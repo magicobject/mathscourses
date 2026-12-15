@@ -8,6 +8,7 @@
 //                                                   marked values; a second curve dashed and a third dotted
 //   comparisonBars({ categories, observed, expected })  observed bars solid beside expected bars hatched
 //   horizontalBars({ categories, values })          one solid horizontal bar per named category (long names fit)
+//   intervalStack({ mu, intervals })                repeated confidence intervals against the true mean; a miss is dashed
 //   scatterWithGuides({ meanLines, meanPoint, residuals, lineOfXOnY, lineLabels })  a scatter diagram with dashed
 //                                                   mean lines, residuals to the given line and a line of x on y
 import { distributionBars, normalCurve, scatter, histogram } from '../stats/figure-lib.mjs';
@@ -290,4 +291,43 @@ export function scatterWithGuides({ meanLines, meanPoint = false, residuals = fa
     extra.push(`<text class="svg-t small line-label" x="${fmt(textX)}" y="${fmt(Y(ly))}" text-anchor="${anchor}">${label(text)}</text>`);
   }
   return svg.replace('</svg>', `${extra.join('')}</svg>`).replace('data-figure="scatter"', 'data-figure="scatterWithGuides"');
+}
+
+/** Repeated confidence intervals, one row each, against a dashed vertical line at the true mean `mu`. An interval that
+ * catches mu is solid with a short upright end mark; one that misses is dashed with an open circle at each end, so the
+ * two never differ by colour alone. Each row carries data-lower, data-upper and data-miss, read back by the tests. */
+export function intervalStack({ mu, intervals, xlabel, mulabel = 'True mean', id, title, desc }) {
+  requireMeta('intervalStack', { id, title, desc });
+  if (!Number.isFinite(mu)) throw new Error('intervalStack: mu must be a number');
+  if (!Array.isArray(intervals) || intervals.length < 2 || intervals.length > 30) throw new Error('intervalStack: give 2 to 30 intervals');
+  for (const interval of intervals) if (!Array.isArray(interval) || interval.length !== 2 || !interval.every(Number.isFinite) || !(interval[1] > interval[0])) throw new Error('intervalStack: each interval is [lower, upper], running upwards');
+  if (!xlabel) throw new Error('intervalStack: the x-axis needs a name');
+  const lowest = Math.min(...intervals.map(([lower]) => lower), mu);
+  const highest = Math.max(...intervals.map(([, upper]) => upper), mu);
+  const step = niceStep(highest - lowest, 6);
+  const [xmin, xmax] = [Math.floor(lowest / step) * step, Math.ceil(highest / step) * step];
+  const rowHeight = 22;
+  const p = plane({ xmin, xmax, ymin: 0, ymax: intervals.length, width: 720, height: 70 + intervals.length * rowHeight + 100, left: 40, right: 40, top: 50, bottom: 100, grid: false, axes: false, ticks: false });
+  const bottom = p.Y(0);
+  p.raw(`<line class="axis" x1="${fmt(p.X(xmin))}" y1="${fmt(bottom)}" x2="${fmt(p.X(xmax))}" y2="${fmt(bottom)}"/>`);
+  for (const x of stepsOf(xmin, xmax, step)) {
+    p.raw(`<line class="tick" x1="${fmt(p.X(x))}" y1="${fmt(bottom)}" x2="${fmt(p.X(x))}" y2="${fmt(bottom + 8)}"/>`);
+    p.raw(`<text class="svg-t small" data-tick-x="${num(x)}" x="${fmt(p.X(x))}" y="${fmt(bottom + 32)}" text-anchor="middle">${label(num(x))}</text>`);
+  }
+  p.raw(`<text class="svg-t alt" data-axis="x" x="${fmt((p.X(xmin) + p.X(xmax)) / 2)}" y="${fmt(bottom + 72)}" text-anchor="middle">${label(xlabel)}</text>`);
+  const [anchor, textX] = anchoredAt(p.X(mu));
+  p.raw(`<line class="guide mu-mark" data-mark="${num(mu)}" x1="${fmt(p.X(mu))}" y1="${fmt(bottom)}" x2="${fmt(p.X(mu))}" y2="${fmt(p.Y(intervals.length) - 8)}"/>`);
+  p.raw(`<text class="svg-t small mean-label" x="${fmt(textX)}" y="${fmt(p.Y(intervals.length) - 16)}" text-anchor="${anchor}">${label(mulabel)}</text>`);
+  intervals.forEach(([lower, upper], i) => {
+    const y = p.Y(i + 0.5);
+    const isMiss = mu < lower || mu > upper;
+    const [x1, x2] = [p.X(lower), p.X(upper)];
+    p.raw(`<line class="${isMiss ? 'curve-b' : 'curve'}" data-row="${i + 1}" data-lower="${num(lower)}" data-upper="${num(upper)}" data-miss="${isMiss}" x1="${fmt(x1)}" y1="${fmt(y)}" x2="${fmt(x2)}" y2="${fmt(y)}"/>`);
+    for (const x of [x1, x2]) {
+      p.raw(isMiss
+        ? `<circle class="pt-open" data-end="miss" cx="${fmt(x)}" cy="${fmt(y)}" r="6"/>`
+        : `<line class="curve" data-end="hit" x1="${fmt(x)}" y1="${fmt(y - 6)}" x2="${fmt(x)}" y2="${fmt(y + 6)}"/>`);
+    }
+  });
+  return p.svg({ id, title, desc }).replace('<svg class="graph-svg"', `<svg class="graph-svg stats-fig" data-figure="intervalStack" data-intervals="${intervals.length}"`);
 }

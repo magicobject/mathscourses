@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import * as fstats from '../src/book/fstats/figure-lib.mjs';
 import * as stats from '../src/book/stats/figure-lib.mjs';
-import { eventLine, barsWithMean, trialStrip, densityCurve, comparisonBars, horizontalBars, scatterWithGuides } from '../src/book/fstats/figure-lib.mjs';
+import { eventLine, barsWithMean, trialStrip, densityCurve, comparisonBars, horizontalBars, intervalStack, scatterWithGuides } from '../src/book/fstats/figure-lib.mjs';
 import { SAMPLES } from '../test/support/fstats-figure-samples.mjs';
 
 const meta = (id) => ({ id, title: 'A figure', desc: 'What it shows, in words.' });
@@ -169,6 +169,30 @@ test('scatterWithGuides adds mean lines, the mean point, residuals to the given 
   assert.throws(() => scatterWithGuides({ points: [[1, 1]], x: [0, 3, 1], y: [0, 3, 1], xlabel: 'x', id: 'p', title: '', desc: 'd' }), /title/);
 });
 
+test('an interval stack draws one row per interval, dashes a miss with open end marks, and keeps the true mean as a dashed line', () => {
+  const svg = SAMPLES.intervalStack();
+  assert.match(svg, /data-figure="intervalStack" data-intervals="4"/);
+  assert.deepEqual(numbers(svg, 'data-lower'), [48.1, 49.4, 52.3, 46.2]);
+  assert.deepEqual(numbers(svg, 'data-upper'), [51.9, 53.2, 56.1, 49.8]);
+  assert.deepEqual(attrs(svg, 'data-miss'), ['false', 'false', 'true', 'true'], 'a row misses when 50 is outside it');
+  assert.match(svg, /data-mark="50"/);
+  assert.equal([...svg.matchAll(/<circle class="pt-open" data-end="miss"/g)].length, 4, 'two open circles on each missing row');
+  assert.equal([...svg.matchAll(/data-end="hit"/g)].length, 4, 'an upright end mark on each end of a hit');
+  assert.match(svg, /class="curve-b" data-row="3"/, 'a miss is the dashed curve');
+  assert.match(svg, /class="curve" data-row="1"/, 'a hit is the solid curve');
+  assert.match(svg, /data-axis="x"[^>]*>Value of the mean</);
+  // each row ends where its limits sit on the axis, read back from two ticks
+  const tickX = (value) => Number(new RegExp(`data-tick-x="${value}" x="([\\d.]+)"`).exec(svg)[1]);
+  const perUnit = (tickX(52) - tickX(50)) / 2;
+  const row = /data-row="1" data-lower="48.1" data-upper="51.9" data-miss="false" x1="([\d.]+)" y1="[\d.]+" x2="([\d.]+)"/.exec(svg).slice(1).map(Number);
+  assert.ok(Math.abs(row[0] - (tickX(50) - 1.9 * perUnit)) < 0.02 && Math.abs(row[1] - (tickX(50) + 1.9 * perUnit)) < 0.02);
+  assert.throws(() => intervalStack({ mu: 'a', intervals: [[1, 2], [2, 3]], xlabel: 'x', ...meta('i') }), /mu must be a number/);
+  assert.throws(() => intervalStack({ mu: 2, intervals: [[1, 2]], xlabel: 'x', ...meta('i') }), /2 to 30/);
+  assert.throws(() => intervalStack({ mu: 2, intervals: [[1, 2], [3, 3]], xlabel: 'x', ...meta('i') }), /running upwards/);
+  assert.throws(() => intervalStack({ mu: 2, intervals: [[1, 2], [2, 3]], ...meta('i') }), /x-axis/);
+  assert.throws(() => intervalStack({ mu: 2, intervals: [[1, 2], [2, 3]], xlabel: 'x', id: 'i', title: 't', desc: ' ' }), /desc/);
+});
+
 const PINNED = {
   eventLine: '1cfd7bf430aae96e',
   barsWithMean: '72c4fa369f441ab1',
@@ -176,6 +200,7 @@ const PINNED = {
   densityCurve: 'd20be44d6f10617b',
   comparisonBars: '3d7d114908fdbbd3',
   horizontalBars: 'fab027d0c8a8bf54',
+  intervalStack: 'fa05b3bc3bab1aa9',
   scatterWithGuides: '4fbc50f4d130a8c8',
 };
 

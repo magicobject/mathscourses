@@ -1,0 +1,939 @@
+<main class="book strand-fs-estimation" data-calc="scientific" data-book-page="topic" data-topic="confidence-intervals">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Sampling and estimation &middot; Part 2</span>
+      <h1>Confidence intervals for a mean</h1>
+      <p class="lead">A sample mean is one number, and it will be a little too high or too low. A confidence interval says how far out it could be, by giving a range of values for the population mean instead of a single guess. This page shows how to build an interval when the standard deviation is known, how the level of confidence changes it, and what &ldquo;95% confident&rdquo; really means. It then builds intervals from a large sample with an estimated standard deviation, finds the sample size that gives an interval of a chosen width, and uses an interval to judge a claim about a mean.</p>
+      <p class="where-use"><b>Where you will use this:</b> in the page on the t-distribution, which builds the same interval for a small sample, and in the page on comparing two means, which builds an interval for a difference. At university, intervals are how nearly every study reports an uncertain result.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Statistics</a> <span aria-hidden="true">/</span> <span>Confidence intervals for a mean</span></nav>
+    {page-facts}
+    <p><b>The letters on this page.</b> A population has mean {m:mu} and standard deviation {m:sigma}, and {m:mu} is the number an interval tries to catch. {m:n} is the size of a random sample, {m:bar(X)} is the sample mean as a random variable and {m:bar(x)} is its value for one sample. {m:s} is the estimate of {m:sigma} from a sample, found with divisor {m:n-1}. {m:Z} is a standard normal variable, with {m:Z sim N(0, 1)}, and {m:z} is a value of it, the multiple of the standard error that a level of confidence needs.</p>
+    <p><b>What to watch for.</b> {m:mu} is a fixed number that nobody knows. It is the interval that changes from sample to sample.</p>
+    {/page-facts}
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="2.4" data-mode="value">
+      <p class="qtext">A population has a standard deviation of 12. Find the standard error of the mean of a random sample of 25 values. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The standard error is the standard deviation of the sample mean.</li><li>Divide the standard deviation of the population by the square root of the sample size.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.48;12/25">That divides by 25. Divide by the square root of the sample size.</li>
+        <li data-if="12">That is the standard deviation of one value. The standard error of the mean is smaller.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(12, sqrt(25))=frac(12, 5)=2.4}.</p></div>
+    </div>
+    <div class="q" data-answers="1.96" data-mode="value">
+      <p class="qtext">{m:Z sim N(0, 1)}. Find the value {m:z} for which {m:P(Z < z)=0.975}. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Use the inverse normal function of your calculator, or the table of normal percentage points.</li><li>A probability of 0.975 below leaves a small probability above.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.64;1.645">That is the value with 0.95 below it. This question has 0.975 below it, so the value is further from 0.</li>
+        <li data-if="0.975">That is the probability. The question asks for the value of {m:z} that has this probability below it.</li>
+      </ul>
+      <div class="solution"><p>The inverse normal function gives {m:z=1.96}, to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="0.159" data-mode="value">
+      <p class="qtext">A population is normal, with mean 120 and standard deviation 15. A random sample of 25 values is taken. Find the probability that the sample mean is more than 123. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The sample mean is normal. Find its mean and its standard deviation.</li><li>Use the standard error as the standard deviation, in your calculator&rsquo;s normal function.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.421;0.42;0.4207">That uses the standard deviation of one value, 15, in place of the standard error. The sample mean varies less than a single value.</li>
+        <li data-if="0.841;0.84;0.8413">That is the probability that the sample mean is less than 123. The question asks for more than 123.</li>
+      </ul>
+      <div class="solution"><p>{m:bar(X) sim N(120, frac(15^2, 25))}, so the standard error is {m:frac(15, 5)=3}. Then {m:P(bar(X) > 123)=P(Z > frac(123-120, 3))=P(Z > 1)=0.159}, to 3 significant figures.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">A population has a variance of 80. Find the variance of the mean of a random sample of 16 values. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The variance of a sample mean is the population variance divided by the sample size.</li><li>Divide once, by the sample size.</li></ol>
+      <ul class="wrong">
+        <li data-if="1280">That multiplies by 16. The variance of the sample mean is divided by the sample size.</li>
+        <li data-if="0.313;0.31;0.3125;5/16">That divides by 16 squared. The variance of the mean is divided by the sample size once.</li>
+      </ul>
+      <div class="solution"><p>{m:Var(bar(X))=frac(80, 16)=5}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">A normal variable has mean 55 and standard deviation 4. Find the standardised value {m:z} of the value 63. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Take away the mean.</li><li>Divide by the standard deviation.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">That is the distance from the mean. Divide it by the standard deviation to standardise.</li>
+        <li data-if="0.5">That divides the standard deviation by the distance. Divide the distance by the standard deviation.</li>
+      </ul>
+      <div class="solution"><p>{m:z=frac(63-55, 4)=2}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. An interval in place of one number</h2>
+    <p><b>An example first.</b> A kettle maker boils 36 kettles and finds that the sample mean of their boiling times is 142 seconds. If the next 36 kettles were tested, the mean would not be exactly 142 again, and no sample mean is exactly the population mean. A single number gives no sign of how far out it might be. The maker would rather report a range of values that the true mean probably lies in, together with how sure it is. That range is a {term:confidence-interval|confidence interval}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a confidence interval for a population mean {m:mu} is built from a sample, in the form</p>
+      <p>{md:bar(x) +- "(a multiple of the standard error)"}</p>
+      <ul class="tick">
+        <li>It is centred on the sample mean {m:bar(x)}, the {term:estimate|estimate} of {m:mu}, and it reaches the same distance either side. The two end values are the {term:confidence-limits|confidence limits}.</li>
+        <li>The distance either side is a multiple of the {term:standard-error|standard error} of the mean, the spread of the sample mean. A larger standard error gives a wider interval.</li>
+        <li>The multiple depends on how sure you want to be, which is the {term:confidence-level|confidence level}. Lessons 2 and 3 find it.</li>
+        <li>A different sample gives a different interval, because {m:bar(x)} changes. The population mean {m:mu} does not change.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the standard error of the kettle times</h3>
+      <p>The standard deviation of a kettle&rsquo;s boiling time is known to be 18 seconds. Find the standard error of the mean of 36 kettles, and the interval that reaches 2 standard errors either side of a sample mean of 142.</p>
+      <ol class="steps"><li>The standard error is {m:frac(18, sqrt(36))=frac(18, 6)=3}.</li><li>Two standard errors is {m:2*3=6}, so the interval is {m:142 +- 6}, from 136 to 148.</li><li>The multiple 2 was chosen here only to show the shape. Lesson 2 shows which multiple gives which level of confidence.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an interval from its limits</h3>
+      <p>A random sample gives the interval from 19.6 to 24.2. Find the sample mean and the half-width of the interval.</p>
+      <ol class="steps"><li>The sample mean is the midpoint, {m:frac(19.6+24.2, 2)=frac(43.8, 2)=21.9}.</li><li>The half-width is the distance from the midpoint to an end, {m:frac(24.2-19.6, 2)=frac(4.6, 2)=2.3}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The population standard deviation is 7.5 and the sample size is 25. Find the standard error of the mean, and the interval that reaches 3 standard errors either side of a sample mean of 50.</p>
+      <ol class="steps"><li>The standard error is {m:frac(7.5, sqrt(25))=frac(7.5, 5)=} <span class="blank" data-answers="1.5">___</span>.</li><li>Three standard errors is {m:3*1.5=} <span class="blank" data-answers="4.5">___</span>, so the interval runs from 45.5 to 54.5.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(7.5, sqrt(25))=1.5} and {m:3*1.5=4.5}. The interval is {m:50 +- 4.5}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: an interval in place of one number</h2>
+    <div class="q" data-answers="1.25" data-mode="value">
+      <p class="qtext">The thickness of a paving slab has a known standard deviation of 10 mm. Find the standard error of the mean thickness of a random sample of 64 slabs. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The standard error is the standard deviation divided by a function of the sample size.</li><li>Which function: the sample size itself, or its square root?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.156;0.16;0.15625;5/32">That divides by 64. The standard error divides by the square root of the sample size.</li>
+        <li data-if="10">That is the standard deviation of one slab. The mean of 64 slabs varies less.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(10, sqrt(64))=frac(10, 8)=1.25}.</p></div>
+    </div>
+    <div class="q" data-answers="33.8" data-mode="value">
+      <p class="qtext">A confidence interval for a mean runs from 31.4 to 36.2. Find the sample mean. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The sample mean is in the middle of the interval.</li><li>Add the two limits and halve the total.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.8">That is the width of the interval, the upper limit less the lower limit. The sample mean is the midpoint.</li>
+        <li data-if="2.4">That is the half-width. The sample mean is the midpoint of the limits.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(31.4+36.2, 2)=frac(67.6, 2)=33.8}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A garden centre measures the height of its sunflowers. Which of these is an interval estimate of the population mean height?</p>
+      <ul class="options">
+        <li data-why="This is a single number, a point estimate. An interval gives a range of values.">The mean height of the sample was 183 cm</li>
+        <li data-correct>The mean height is between 176 and 190 cm</li>
+        <li data-why="This is the sample size. It is not an estimate of the population mean at all.">The sample had 50 sunflowers</li>
+      </ul>
+      <ol class="ladder"><li>An interval estimate gives two end values.</li><li>Which statement gives a range?</li></ol>
+      <div class="solution"><p>A range of values for the population mean is an interval estimate. The sample mean on its own is a point estimate.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why is an interval more useful than the sample mean alone?</p>
+      <ul class="options">
+        <li data-why="The sample mean from another sample would differ, so a single number gives no sign of how far out it might be. The interval makes that visible.">Because the sample mean is always wrong by a large amount</li>
+        <li data-correct>Because it shows how far the sample mean could be from the population mean</li>
+        <li data-why="An interval is built from a sample, so it is never a way of finding the population mean exactly.">Because it gives the population mean exactly</li>
+      </ul>
+      <ol class="ladder"><li>What does a single sample mean not tell you?</li><li>What does the width of an interval show?</li></ol>
+      <div class="solution"><p>A narrow interval means the sample mean is probably close to the population mean, and a wide interval means it could be further out.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Building a 95% interval</h2>
+    <p><b>An example first.</b> A drinks company fills cartons with a mean volume that can change from day to day, but the standard deviation of a carton is known to stay at 4 ml. The volume is normal. A random sample of 25 cartons has a mean of 330 ml. The sample mean of 25 cartons is normal, with mean {m:mu} and standard error {m:frac(4, sqrt(25))=0.8}. A normal variable is within 1.96 standard deviations of its mean with probability 0.95, as the picture shows, so the sample mean is within 1.96 standard errors of {m:mu} for 95% of samples. That is the multiple a 95% interval needs.</p>
+    <figure class="figure-lg">{fig:confidence-intervals-central-area}<figcaption>The standard normal curve. The hatched area in the middle is the probability that {m:Z} lies between {m:-z} and {m:z}. For a level of 95% it is 0.95, and each tail has 0.025.</figcaption></figure>
+    <details class="table-box"><summary>The table of normal percentage points</summary>
+    {table-normal-points}
+    </details>
+    <div class="key">
+      <p><b>Key idea:</b> for a random sample of size {m:n} from a normal population with known standard deviation {m:sigma}, {m:bar(X) sim N(mu, frac(sigma^2, n))}, and a 95% confidence interval for {m:mu} is</p>
+      <p>{md:bar(x) +- 1.96 frac(sigma, sqrt(n))}</p>
+      <ul class="tick">
+        <li><b>Where 1.96 comes from.</b> A 95% interval leaves 5% outside, shared between the two ends, so 2.5% lies in each tail. The value {m:z} with {m:P(Z > z)=0.025} is 1.96, from the table or the inverse normal function.</li>
+        <li><b>The two limits</b> are {m:bar(x) - 1.96 frac(sigma, sqrt(n))} and {m:bar(x) + 1.96 frac(sigma, sqrt(n))}. The part after the plus or minus sign is the half-width.</li>
+        <li><b>The standard error divides by {m:sqrt(n)}.</b> Using {m:sigma} on its own gives an interval for single values, which is far too wide.</li>
+        <li>The population must be normal, with {m:sigma} known, so that {m:bar(X)} is exactly normal. Lesson 5 shows what changes for a large sample.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the carton volumes</h3>
+      <p>The volume of a carton is normal with a known standard deviation of 4 ml. A random sample of 25 cartons has a mean of 330 ml. Find a 95% confidence interval for the population mean, to 1 decimal place.</p>
+      <ol class="steps"><li>The standard error is {m:frac(4, sqrt(25))=0.8}.</li><li>The half-width is {m:1.96*0.8=1.568}.</li><li>The limits are {m:330-1.568=328.432} and {m:330+1.568=331.568}, so the interval is 328.4 to 331.6 ml.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from a total</h3>
+      <p>The lengths of 40 random cuttings have a total of 1620 mm. The standard deviation of a cutting is known to be 3.5 mm. Find a 95% confidence interval for the mean length of a cutting, to 3 significant figures.</p>
+      <ol class="steps"><li>The sample mean is {m:frac(1620, 40)=40.5}.</li><li>The standard error is {m:frac(3.5, sqrt(40))=0.5534}, and the half-width is {m:1.96*0.5534=1.0846}.</li><li>The limits are {m:40.5-1.0846=39.4154} and {m:40.5+1.0846=41.5846}, so the interval is 39.4 to 41.6 mm.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The mass of a parcel has a known standard deviation of 2 kg. A random sample of 16 parcels has a mean mass of 18 kg. Find a 95% confidence interval for the population mean.</p>
+      <ol class="steps"><li>The standard error is {m:frac(2, sqrt(16))=frac(2, 4)=} <span class="blank" data-answers="0.5">___</span>.</li><li>The half-width is {m:1.96*0.5=} <span class="blank" data-answers="0.98">___</span>.</li><li>The lower limit is {m:18-0.98=} <span class="blank" data-answers="17.02">___</span>.</li><li>The upper limit is {m:18+0.98=} <span class="blank" data-answers="18.98">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The standard error is {m:frac(2, 4)=0.5} and the half-width is {m:1.96*0.5=0.98}. The interval is 17.02 to 18.98 kg.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: building a 95% interval</h2>
+    <div class="q" data-answers="70.8" data-mode="value">
+      <p class="qtext">The journey time of a train is normal with a known standard deviation of 5.2 minutes. A random sample of 40 journeys has a mean of 72.4 minutes. Find the lower limit of a 95% confidence interval for the population mean. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the standard error first, using the square root of the sample size.</li><li>Take the half-width away from the sample mean.</li></ol>
+      <ul class="wrong">
+        <li data-if="62.2;62.21;62.208">That uses the standard deviation of one journey in place of the standard error. Divide it by the square root of the sample size first.</li>
+        <li data-if="71;71.05;71.047">That uses 1.645, the value for one tail of 5%. A 95% interval leaves 2.5% in each tail, which needs a larger multiple.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(5.2, sqrt(40))=0.8222}. The half-width is {m:1.96*0.8222=1.6115}, so the lower limit is {m:72.4-1.6115=70.79}, which is 70.8 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="15.9" data-mode="value">
+      <p class="qtext">The height of a seedling is normal with a known standard deviation of 0.9 cm. A random sample of 30 seedlings has a mean height of 15.6 cm. Find the upper limit of a 95% confidence interval for the population mean. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The standard error is the standard deviation divided by the square root of the sample size.</li><li>Add the half-width to the sample mean.</li></ol>
+      <ul class="wrong">
+        <li data-if="17.4;17.36;17.364">That leaves out the division by the square root of the sample size. The half-width is 1.96 standard errors, not 1.96 standard deviations.</li>
+        <li data-if="0.322;0.32;0.3221">That is the half-width. The upper limit is the sample mean plus the half-width.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(0.9, sqrt(30))=0.1643}, and the half-width is {m:1.96*0.1643=0.3221}. The upper limit is {m:15.6+0.3221=15.92}, which is 15.9 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="2.94" data-mode="value">
+      <p class="qtext">The mass of a bundle of firewood is normal with a known standard deviation of 15 kg. Find the half-width of a 95% confidence interval for the mean from a random sample of 100 bundles. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the standard error first.</li><li>The half-width is a multiple of the standard error. Which multiple does a 95% interval use?</li></ol>
+      <ul class="wrong">
+        <li data-if="1.5">That is the standard error. The half-width is a multiple of it.</li>
+        <li data-if="5.88">That is the width, twice the half-width. The half-width is the distance from the centre to one end.</li>
+      </ul>
+      <div class="solution"><p>The standard error is {m:frac(15, sqrt(100))=1.5}, so the half-width is {m:1.96*1.5=2.94}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A random sample of size {m:n} comes from a normal population with known standard deviation {m:sigma}. Which is a 95% confidence interval for {m:mu}?</p>
+      <ul class="options">
+        <li data-why="This leaves out the square root of the sample size. It uses the standard deviation of one value, which is far too wide.">{m:bar(x) +- 1.96 sigma}</li>
+        <li data-correct>{m:bar(x) +- frac(1.96 sigma, sqrt(n))}</li>
+        <li data-why="This divides by the sample size, not its square root. The standard error divides by the square root.">{m:bar(x) +- frac(1.96 sigma, n)}</li>
+      </ul>
+      <ol class="ladder"><li>The multiplier of 1.96 goes with the standard error of the mean.</li><li>What is the standard error in terms of the standard deviation and the sample size?</li></ol>
+      <div class="solution"><p>The interval is the sample mean plus and minus 1.96 standard errors, and the standard error is {m:frac(sigma, sqrt(n))}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Other confidence levels</h2>
+    <p><b>An example first.</b> A bolt maker wants a bolder claim than 95%. A bolt must fit its hole, and the maker wants to be 99% confident about the mean length. To catch the true mean more often, the interval must be wider. A 99% interval leaves only 1% outside, so 0.5% lies in each tail, and the value of {m:z} that cuts off 0.5% is larger than the 1.96 of lesson 2. A smaller level, such as 90%, gives a narrower interval.</p>
+    <details class="table-box"><summary>The table of normal percentage points</summary>
+    {table-normal-points}
+    </details>
+    <div class="key">
+      <p><b>Key idea:</b> for any level, the interval is {m:bar(x) +- z frac(sigma, sqrt(n))}, where {m:z} is found from the tails.</p>
+      <ul class="tick">
+        <li><b>Split the leftover between the two tails.</b> For a level of 99%, 1% is left over and each tail has 0.5%, so {m:P(Z > z)=0.005}. For 90%, each tail has 5%, so {m:P(Z > z)=0.05}.</li>
+        <li>The values from the table are {m:z=1.645} for 90%, {m:z=1.96} for 95% and {m:z=2.576} for 99%.</li>
+        <li><b>A higher level gives a wider interval.</b> The same sample, with a larger {m:z}, gives a larger half-width.</li>
+        <li><b>Never use the one-tail value for a two-sided interval.</b> For 95%, the tail probability is 0.025, not 0.05.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a 99% interval</h3>
+      <p>The length of a bolt is normal with a known standard deviation of 0.12 mm. A random sample of 30 bolts has a mean length of 25.4 mm. Find a 99% confidence interval for the population mean, to 3 significant figures.</p>
+      <ol class="steps"><li>Each tail has 0.5%, so {m:z=2.576}.</li><li>The standard error is {m:frac(0.12, sqrt(30))=0.02191}, so the half-width is {m:2.576*0.02191=0.05644}.</li><li>The limits are {m:25.4-0.05644=25.34} and {m:25.4+0.05644=25.46}, so the interval is 25.3 to 25.5 mm.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a 90% interval</h3>
+      <p>The time of a swimmer over one length is normal with a known standard deviation of 1.8 seconds. A random sample of 50 lengths has a mean time of 9.2 seconds. Find a 90% confidence interval for the population mean, to 3 significant figures.</p>
+      <ol class="steps"><li>Each tail has 5%, so {m:z=1.645}.</li><li>The standard error is {m:frac(1.8, sqrt(50))=0.2546}, so the half-width is {m:1.645*0.2546=0.4188}.</li><li>The limits are {m:9.2-0.4188=8.781} and {m:9.2+0.4188=9.619}, so the interval is 8.78 to 9.62 seconds.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The thickness of a card is normal with a known standard deviation of 3 micrometres. A random sample of 36 cards has a mean thickness of 20 micrometres. Find a 99% confidence interval for the population mean.</p>
+      <ol class="steps"><li>The standard error is {m:frac(3, sqrt(36))=} <span class="blank" data-answers="0.5">___</span>.</li><li>The half-width is {m:2.576*0.5=} <span class="blank" data-answers="1.288">___</span>.</li><li>The lower limit is {m:20-1.288=} <span class="blank" data-answers="18.712">___</span>.</li><li>The upper limit is {m:20+1.288=} <span class="blank" data-answers="21.288">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(3, 6)=0.5} and {m:2.576*0.5=1.288}. The interval is 18.712 to 21.288 micrometres.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: other confidence levels</h2>
+    <div class="q" data-answers="2.33" data-mode="value">
+      <p class="qtext">A 98% confidence interval for a mean uses {m:bar(x) +- z frac(sigma, sqrt(n))}. Find {m:z}. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Split the leftover probability between the two tails.</li><li>Find the value of {m:z} that has that tail probability above it.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.58;2.576">That is the value for 99%, which has 0.5% in each tail. A 98% interval has 1% in each tail.</li>
+        <li data-if="2.05;2.054">That puts 2% in one tail. A 98% interval leaves 2% altogether, shared as 1% in each tail.</li>
+      </ul>
+      <div class="solution"><p>The leftover is 2%, so each tail has 1%. {m:P(Z > z)=0.01} gives {m:z=2.33}, to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="60.8" data-mode="value">
+      <p class="qtext">The breaking force of a cable is normal with a known standard deviation of 6.3 units. A random sample of 49 cables has a mean of 62.3 units. Find the lower limit of a 90% confidence interval for the population mean. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Each tail of a 90% interval has the same probability. Find it, then find {m:z}.</li><li>Take the half-width away from the sample mean.</li></ol>
+      <ul class="wrong">
+        <li data-if="60.5;60.54;60.536">That uses the multiple for a 95% interval. A 90% interval is narrower, so it uses a smaller multiple.</li>
+        <li data-if="61.1;61.15;61.147">That uses the value with 10% in one tail. A 90% interval has 5% in each tail.</li>
+      </ul>
+      <div class="solution"><p>The standard error is {m:frac(6.3, sqrt(49))=0.9} and {m:z=1.645}, so the half-width is {m:1.645*0.9=1.4805}. The lower limit is {m:62.3-1.4805=60.82}, which is 60.8 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="9.02" data-mode="value">
+      <p class="qtext">The width of a tile is normal with a known standard deviation of 1.2 mm. A random sample of 25 tiles has a mean width of 8.4 mm. Find the upper limit of a 99% confidence interval for the population mean. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the standard error, then the multiple for a 99% interval.</li><li>Add the half-width to the sample mean.</li></ol>
+      <ul class="wrong">
+        <li data-if="8.87;8.8704">That uses the multiple for a 95% interval. A 99% interval is wider, so it uses a larger multiple.</li>
+        <li data-if="8.96;8.958">That uses the value with 1% in one tail. A 99% interval has 0.5% in each tail.</li>
+      </ul>
+      <div class="solution"><p>The standard error is {m:frac(1.2, sqrt(25))=0.24} and {m:z=2.576}, so the half-width is {m:2.576*0.24=0.6182}. The upper limit is {m:8.4+0.6182=9.018}, which is 9.02 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Three intervals are built from the same sample, at levels of 90%, 95% and 99%. Which is the widest?</p>
+      <ul class="options">
+        <li data-why="The 90% interval has the smallest multiple of the standard error, so it is the narrowest of the three.">The 90% interval</li>
+        <li data-why="The 95% interval is in the middle. The 99% interval needs a larger multiple.">The 95% interval</li>
+        <li data-correct>The 99% interval</li>
+      </ul>
+      <ol class="ladder"><li>Which level leaves the smallest probability outside the interval?</li><li>What does that do to the multiple of the standard error?</li></ol>
+      <div class="solution"><p>To catch the population mean more often the interval must be wider, so the 99% interval is the widest.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. What &ldquo;95% confident&rdquo; means</h2>
+    <p><b>An example first.</b> A factory takes a random sample of 36 sacks every hour, and builds a 95% interval for the mean mass from each. The population standard deviation is 6, and the true mean never changes. The picture shows the first twenty intervals, each from its own sample. Each one has a different centre, because each sample has a different mean. Most cross the dashed line at the true mean. One misses it.</p>
+    <figure class="figure-lg">{fig:confidence-intervals-twenty}<figcaption>Twenty 95% intervals from twenty samples. The true mean is the dashed line. An interval that misses it is dashed, with an open circle at each end.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> the level describes the method, over many samples, and not one finished interval.</p>
+      <ul class="tick">
+        <li>If you took many random samples and built a 95% interval from each, about 95% of the intervals would contain {m:mu}, and about 5% would miss it.</li>
+        <li><b>For one finished interval, {m:mu} is either inside it or not.</b> The population mean is a fixed number. Do not say &ldquo;the probability that {m:mu} lies in this interval is 0.95&rdquo;. Say that the method captures {m:mu} for 95% of samples, or that you are 95% confident in the method.</li>
+        <li>You never find out whether your own interval is one of the lucky ones, because {m:mu} is never known.</li>
+        <li>A level of 95% does not mean that 95% of the data lie in the interval. The interval is about the mean, and single values spread much more widely.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: how many to expect</h3>
+      <p>A laboratory builds a 95% confidence interval for a mean from each of 200 independent random samples. About how many of the intervals would you expect to contain the true mean, and how many to miss it?</p>
+      <ol class="steps"><li>The level is 95%, so about 95% of the intervals contain the mean: {m:0.95*200=190}.</li><li>About {m:200-190=10} intervals miss it.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: choosing a correct statement</h3>
+      <p>A 95% confidence interval for a population mean is worked out as 4.1 to 4.9. Is it correct to say that there is a 95% probability that the population mean lies between 4.1 and 4.9?</p>
+      <ol class="steps"><li>The population mean is a fixed number, so it either lies between 4.1 and 4.9 or it does not.</li><li>The 95% belongs to the method that produced the interval, not to this one interval.</li><li>So the statement is not correct. A correct statement is that the method gives an interval containing the population mean for 95% of samples.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A 90% confidence interval is built from each of 50 independent random samples. About how many contain the true mean, and how many miss it?</p>
+      <ol class="steps"><li>About {m:0.9*50=} <span class="blank" data-answers="45">___</span> contain the true mean.</li><li>About {m:50-45=} <span class="blank" data-answers="5">___</span> miss it.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:0.9*50=45} contain the mean and {m:50-45=5} miss it. These are averages: any one batch of 50 could have a few more or fewer misses.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: what the level means</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">A 95% confidence interval for a population mean is worked out from a random sample. Which statement about it is correct?</p>
+      <ul class="options">
+        <li data-why="The population mean is fixed, so it does not have a probability of being anywhere. The 95% describes the method, over many samples.">The probability that the population mean is in this interval is 0.95</li>
+        <li data-why="The interval is about the mean, not the data. Single values spread far more widely than the mean does.">95% of the values in the population lie in this interval</li>
+        <li data-correct>If many samples were taken, about 95% of the intervals built in this way would contain the population mean</li>
+      </ul>
+      <ol class="ladder"><li>Is the 95% about the one interval, or about the method over many samples?</li><li>Is the population mean a random quantity?</li></ol>
+      <div class="solution"><p>The level is the long-run proportion of intervals that catch the mean. It is not a probability for one finished interval.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">A 98% confidence interval for a mean is built from each of 400 independent random samples. About how many of the intervals would you expect to miss the true mean? Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The proportion that miss is 100% less the level.</li><li>Find that proportion of 400.</li></ol>
+      <ul class="wrong">
+        <li data-if="392">That is the number expected to contain the mean. The question asks for the number that miss it.</li>
+        <li data-if="2">That is the percentage that miss. Find that percentage of 400.</li>
+      </ul>
+      <div class="solution"><p>{m:0.02*400=8}.</p></div>
+    </div>
+    <div class="q" data-answers="280" data-mode="value">
+      <p class="qtext">An 80% confidence interval for a mean is built from each of 350 independent random samples. About how many of the intervals would you expect to contain the true mean? Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The proportion that contain the mean is the level.</li><li>Find that proportion of 350.</li></ol>
+      <ul class="wrong">
+        <li data-if="70">That is the number expected to miss the mean. The question asks for the number that contain it.</li>
+        <li data-if="80">That is the percentage that contain it. Find that percentage of 350.</li>
+      </ul>
+      <div class="solution"><p>{m:0.8*350=280}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Two analysts build a 95% interval from different samples of the same size from one population, and the two intervals do not overlap. What does this show?</p>
+      <ul class="options">
+        <li data-why="Two intervals that do not overlap cannot both contain the one population mean, so at least one has missed it. Samples vary, and about 5% of intervals miss.">Both intervals contain the population mean</li>
+        <li data-correct>At least one of the intervals has missed the population mean</li>
+        <li data-why="The method is still right on average. A miss happens for about 5% of samples, and does not show that the method has failed.">The method is wrong and cannot be trusted</li>
+      </ul>
+      <ol class="ladder"><li>The population has only one mean.</li><li>Could one number lie in two intervals that share no values?</li></ol>
+      <div class="solution"><p>The population mean cannot be in two intervals that do not overlap. At least one of them is one of the roughly 5% that miss, which is expected to happen sometimes.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>5. Large samples with unknown variance</h2>
+    <p><b>An example first.</b> A courier firm has not measured the standard deviation of its delivery times, and it does not know that the times are normal. It has timed 80 random deliveries, and it has the sample mean and the estimate {m:s}. The <a href="central-limit-theorem.html">central limit theorem</a> says the mean of a large sample is close to normal whatever the shape of the population. The <a href="estimators.html">estimators</a> page showed that {m:s} estimates {m:sigma}. For a large sample the estimate is close enough to use in its place.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for a large random sample with {m:sigma} unknown, replace {m:sigma} by the estimate {m:s}:</p>
+      <p>{md:bar(x) +- z frac(s, sqrt(n))}</p>
+      <ul class="tick">
+        <li>The value of {m:z} comes from the same table as before: 1.96 for 95%.</li>
+        <li><b>The population need not be normal.</b> The central limit theorem makes {m:bar(X)} approximately normal for a large sample. The interval is then approximate.</li>
+        <li>Use {m:s}, the square root of the estimate {m:s^2} with divisor {m:n-1}. From totals, {m:s^2=frac(1, n-1) (sum x^2 - frac((sum x)^2, n))}.</li>
+        <li><b>Say what you assumed.</b> The sample is random, the sample is large and {m:s} stands in for {m:sigma}.</li>
+        <li>For a small sample this method is not reliable, because {m:s} can then be far from {m:sigma}. The page on the t-distribution deals with that.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: delivery times</h3>
+      <p>The delivery times, in minutes, of a random sample of 80 deliveries have a mean of 36.5 and {m:s=9.6}. Find a 95% confidence interval for the population mean delivery time, to 3 significant figures.</p>
+      <ol class="steps"><li>The standard error is estimated by {m:frac(9.6, sqrt(80))=1.0733}.</li><li>The half-width is {m:1.96*1.0733=2.1037}.</li><li>The limits are {m:36.5-2.1037=34.396} and {m:36.5+2.1037=38.604}, so the interval is 34.4 to 38.6 minutes.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from totals</h3>
+      <p>The number of steps taken on a random day, in hundreds, by each of 50 random walkers has a total of 2150 and a total of squares of 94000. Find a 95% confidence interval for the population mean, to 3 significant figures.</p>
+      <ol class="steps"><li>The sample mean is {m:frac(2150, 50)=43}.</li><li>The sum of squared deviations is {m:94000-frac(2150^2, 50)=94000-92450=1550}, so {m:s^2=frac(1550, 49)=31.63} and {m:s=5.624}.</li><li>The standard error is {m:frac(5.624, sqrt(50))=0.7954}, and the half-width is {m:1.96*0.7954=1.559}.</li><li>The interval is {m:43-1.559=41.44} to {m:43+1.559=44.56}, so 41.4 to 44.6.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The lengths in minutes of a random sample of 100 phone calls have a mean of 12.3 and {m:s=4.5}. Find a 95% confidence interval for the population mean.</p>
+      <ol class="steps"><li>The standard error is {m:frac(4.5, sqrt(100))=frac(4.5, 10)=} <span class="blank" data-answers="0.45">___</span>.</li><li>The half-width is {m:1.96*0.45=} <span class="blank" data-answers="0.882">___</span>.</li><li>The lower limit is {m:12.3-0.882=} <span class="blank" data-answers="11.418">___</span>.</li><li>The upper limit is {m:12.3+0.882=} <span class="blank" data-answers="13.182">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(4.5, 10)=0.45} and {m:1.96*0.45=0.882}. The interval is 11.418 to 13.182 minutes.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: large samples with unknown variance</h2>
+    <div class="q" data-answers="124" data-mode="value">
+      <p class="qtext">The fuel used by a random sample of 64 lorries on one journey has a mean of 120 litres and {m:s=17}. Find the upper limit of a 95% confidence interval for the population mean. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The estimate {m:s} stands in for the unknown standard deviation.</li><li>Find the standard error, then add the half-width to the sample mean.</li></ol>
+      <ul class="wrong">
+        <li data-if="153;153.32">That leaves out the division by the square root of the sample size. The half-width is 1.96 standard errors.</li>
+      </ul>
+      <div class="solution"><p>The standard error is {m:frac(17, sqrt(64))=2.125} and the half-width is {m:1.96*2.125=4.165}. The upper limit is {m:120+4.165=124.165}, which is 124 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="36.1" data-mode="value">
+      <p class="qtext">The thicknesses of 45 random sheets of metal have a total of 1710 and a total of squares of 66080. Find the lower limit of a 99% confidence interval for the population mean thickness. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the mean, then {m:s^2} from the two totals, with divisor {m:n-1}.</li><li>Use the multiple for a 99% interval.</li></ol>
+      <ul class="wrong">
+        <li data-if="25.1;25.12">That uses {m:s} on its own, without dividing by the square root of the sample size.</li>
+        <li data-if="36.5;36.54;36.539">That uses the multiple for a 95% interval. A 99% interval is wider, so it needs a larger multiple.</li>
+      </ul>
+      <div class="solution"><p>The mean is {m:frac(1710, 45)=38}. The sum of squared deviations is {m:66080-frac(1710^2, 45)=66080-64980=1100}, so {m:s^2=frac(1100, 44)=25} and {m:s=5}. The standard error is {m:frac(5, sqrt(45))=0.7454}, and the half-width is {m:2.576*0.7454=1.920}. The lower limit is {m:38-1.920=36.08}, which is 36.1 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A confidence interval for a mean is built from a large random sample, using {m:s} for the unknown standard deviation. Which assumption is not needed?</p>
+      <ul class="options">
+        <li data-why="This is needed. Without a random sample, the sample mean has no standard error to work with.">The sample is random</li>
+        <li data-correct>The population is normally distributed</li>
+        <li data-why="This is needed. For a small sample the central limit theorem and the use of s for the population standard deviation are both unreliable.">The sample is large</li>
+      </ul>
+      <ol class="ladder"><li>What does the central limit theorem say about the shape of the sample mean for a large sample?</li><li>Which of the three options does the theorem make unnecessary?</li></ol>
+      <div class="solution"><p>The central limit theorem makes the sample mean approximately normal, whatever the shape of the population, so a normal population is not needed.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">In the interval {m:bar(x) +- z frac(s, sqrt(n))}, what is {m:s}?</p>
+      <ul class="options">
+        <li data-why="The sample mean is written with a bar. The letter s is a measure of spread.">The sample mean</li>
+        <li data-why="The population standard deviation has its own Greek letter. It is not known here, which is why s is used.">The population standard deviation</li>
+        <li data-correct>The estimate of the population standard deviation, found with divisor {m:n-1}</li>
+      </ul>
+      <ol class="ladder"><li>Which letters are for the population, and which quantity comes from the sample?</li><li>Which divisor makes the estimate of the variance unbiased?</li></ol>
+      <div class="solution"><p>{m:s} is the square root of the unbiased estimate {m:s^2} of the population variance, found with divisor {m:n-1}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>6. Width and sample size</h2>
+    <p><b>An example first.</b> A narrow interval is more useful than a wide one, and the way to narrow it for a given level is to take a bigger sample. The half-width {m:z frac(sigma, sqrt(n))} gets smaller as {m:n} grows, but only slowly, because of the square root. A researcher who wants an interval of a chosen width can work out the sample size in advance.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the {term:width-of-an-interval|width} of the interval is {m:2 z frac(sigma, sqrt(n))}, and the half-width is {m:z frac(sigma, sqrt(n))}.</p>
+      <ul class="tick">
+        <li><b>For a given half-width</b> of at most a target, solve {m:z frac(sigma, sqrt(n)) <= "target"} to get {m:sqrt(n) >= frac(z sigma, "target")}, and then square it.</li>
+        <li><b>Round the sample size up.</b> The sample size is a whole number, and rounding down would give an interval that is slightly too wide.</li>
+        <li><b>A width is twice the half-width.</b> If a question gives the width, halve it first.</li>
+        <li><b>To halve the width,</b> you need four times the sample size, because of the square root.</li>
+        <li>A higher level, with a larger {m:z}, needs a larger sample for the same width.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the sample size for a width</h3>
+      <p>The lifetime of a battery is normal with a known standard deviation of 5.4 hours. A researcher wants a 95% confidence interval for the mean lifetime of width at most 2 hours. Find the smallest sample size.</p>
+      <ol class="steps"><li>The width is at most 2, so the half-width is at most 1.</li><li>{m:1.96 frac(5.4, sqrt(n)) <= 1}, so {m:sqrt(n) >= 1.96*5.4=10.584}.</li><li>Squaring gives {m:n >= 10.584^2=112.02}, so {m:n=113}, rounding up.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: what a bigger sample does</h3>
+      <p>From a random sample of 40 fence posts, a 90% interval for the mean length has a width of 3.2 cm. The sample size is increased to 160, with the same standard deviation. What is the new width?</p>
+      <ol class="steps"><li>The sample size is multiplied by {m:frac(160, 40)=4}, so the standard error is divided by {m:sqrt(4)=2}.</li><li>The half-width and the width are halved, so the new width is {m:frac(3.2, 2)=1.6} cm.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The thickness of a wire is normal with a known standard deviation of 3 mm. Find the smallest sample size that gives a 95% confidence interval for the mean with a half-width of at most 0.5 mm.</p>
+      <ol class="steps"><li>{m:sqrt(n) >= frac(1.96*3, 0.5)=} <span class="blank" data-answers="11.76">___</span>.</li><li>{m:n >= 11.76^2=138.3}, so the smallest sample size is <span class="blank" data-answers="139">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(1.96*3, 0.5)=11.76} and {m:11.76^2=138.3}. The sample size must be a whole number and at least 138.3, so it is 139.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: width and sample size</h2>
+    <div class="q" data-answers="2.35" data-mode="value">
+      <p class="qtext">The mass of a bag of compost is normal with a known standard deviation of 6 kg. Find the width of a 95% confidence interval for the mean from a random sample of 100 bags. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the standard error, then the half-width.</li><li>The width is the distance from the lower limit to the upper limit.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.18;1.176">That is the half-width. The width is twice the half-width.</li>
+        <li data-if="11.8;11.76">That leaves out the division by the square root of the sample size, so it is the half-width for single values. Divide by the square root first.</li>
+      </ul>
+      <div class="solution"><p>The standard error is {m:frac(6, sqrt(100))=0.6}, so the half-width is {m:1.96*0.6=1.176} and the width is {m:2*1.176=2.352}, which is 2.35 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="217" data-mode="value">
+      <p class="qtext">The length of a plank is normal with a known standard deviation of 9 mm. Find the smallest sample size that gives a 95% confidence interval for the mean with a half-width of at most 1.2 mm. Type the whole number.</p>
+      <ol class="ladder"><li>Write the half-width as a multiple of the standard error, and make it at most 1.2.</li><li>Solve for the square root of the sample size, then square.</li></ol>
+      <ul class="wrong">
+        <li data-if="216">That rounds down. The sample size must be at least the value found, so round up to the next whole number.</li>
+        <li data-if="14.7">That is the square root of the sample size. Square it to find the sample size.</li>
+      </ul>
+      <div class="solution"><p>{m:sqrt(n) >= frac(1.96*9, 1.2)=14.7}, so {m:n >= 14.7^2=216.09}. Rounding up, {m:n=217}.</p></div>
+    </div>
+    <div class="q" data-answers="201" data-mode="value">
+      <p class="qtext">A sensor reading is normal with a known standard deviation of 2.2 units. Find the smallest sample size that gives a 99% confidence interval for the mean with a half-width of at most 0.4 units. Type the whole number.</p>
+      <ol class="ladder"><li>Use the multiple for a 99% interval.</li><li>Solve for the square root of the sample size, square it, then round up.</li></ol>
+      <ul class="wrong">
+        <li data-if="200">That rounds down. A sample of that size would give an interval that is a little too wide, so round up.</li>
+        <li data-if="14.2;14.17;14.168">That is the square root of the sample size. Square it to find the sample size.</li>
+      </ul>
+      <div class="solution"><p>{m:sqrt(n) >= frac(2.576*2.2, 0.4)=14.168}, so {m:n >= 14.168^2=200.7}. Rounding up, {m:n=201}.</p></div>
+    </div>
+    <div class="q" data-answers="300" data-mode="value">
+      <p class="qtext">An interval from a random sample of 75 values has a certain width. A new sample, from the same population and at the same level, must give an interval of half that width. Find the sample size needed. Type the whole number.</p>
+      <ol class="ladder"><li>The width depends on the square root of the sample size.</li><li>To halve it, the sample size is multiplied by what?</li></ol>
+      <ul class="wrong">
+        <li data-if="150">That doubles the sample size, which divides the width by the square root of 2 only. Halving the width needs the sample size multiplied by 4.</li>
+        <li data-if="5625">That squares the sample size. The sample size is multiplied by 4, not squared.</li>
+      </ul>
+      <div class="solution"><p>The width is proportional to {m:frac(1, sqrt(n))}. Halving it needs {m:sqrt(n)} to double, so {m:n} is multiplied by 4: {m:4*75=300}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The sample size and the standard deviation stay the same, and the level of an interval is increased from 95% to 99%. What happens to the width?</p>
+      <ul class="options">
+        <li data-why="A higher level needs a larger multiple of the standard error, so the interval becomes wider, not narrower.">It decreases</li>
+        <li data-why="The multiple of the standard error changes with the level, so the width changes.">It stays the same</li>
+        <li data-correct>It increases</li>
+      </ul>
+      <ol class="ladder"><li>Does a higher level leave more or less probability in the tails?</li><li>What does that do to the value of {m:z}?</li></ol>
+      <div class="solution"><p>A 99% interval has smaller tails, so {m:z} is larger, and with the standard error unchanged the width is larger.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>7. Using an interval to judge a claim</h2>
+    <p><b>An example first.</b> A cereal company claims that its boxes have a mean mass of 500 g. A trading standards officer weighs a random sample of 50 boxes and builds a 95% interval for the true mean. If the interval contains 500, the sample gives no reason to doubt the claim. If it lies wholly to one side of 500, the claim is hard to believe, because the method catches the true mean for 95% of samples and this interval did not catch 500.</p>
+    <div class="key">
+      <p><b>Key idea:</b> compare the claimed mean with the confidence interval.</p>
+      <ul class="tick">
+        <li><b>Outside the interval:</b> the sample is evidence that the true mean is not the claimed value, at the level of the interval.</li>
+        <li><b>Inside the interval:</b> the claimed value is consistent with the data. This does not prove the claim, because many other values are inside the interval too.</li>
+        <li>Say which level you used. A claimed value can be outside a 90% interval and inside a 99% interval, because the 99% interval is wider.</li>
+        <li>An interval is built for a population mean, so the claim must be about the mean, and not about single values.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a claim outside the interval</h3>
+      <p>The mass of a cereal box has a known standard deviation of 12 g. A random sample of 50 boxes has a mean mass of 494.8 g. Find a 95% confidence interval for the mean, and say what it shows about a claim that the mean is 500 g.</p>
+      <ol class="steps"><li>The standard error is {m:frac(12, sqrt(50))=1.697}, and the half-width is {m:1.96*1.697=3.326}.</li><li>The interval is {m:494.8-3.326=491.47} to {m:494.8+3.326=498.13}, so 491.5 to 498.1 g.</li><li>The claimed 500 is above the upper limit, so it is outside the interval. The sample is evidence, at the 95% level, that the true mean is below 500 g.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a claim inside the interval</h3>
+      <p>A bus timetable claims that the mean wait at a stop is 12 minutes. The wait is normal with a known standard deviation of 3.2 minutes, and a random sample of 64 passengers has a mean wait of 11.4 minutes. Is the claim contradicted at the 95% level?</p>
+      <ol class="steps"><li>The standard error is {m:frac(3.2, sqrt(64))=0.4}, and the half-width is {m:1.96*0.4=0.784}.</li><li>The interval is {m:11.4-0.784=10.616} to {m:11.4+0.784=12.184}.</li><li>The claimed 12 is inside the interval, so the sample is consistent with the claim. It has not proved it.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A phone app claims that the mean daily use is 50 minutes. The standard deviation is known to be 6 minutes, and a random sample of 36 users has a mean of 47.5 minutes. Use a 95% interval to judge the claim.</p>
+      <ol class="steps"><li>The standard error is {m:frac(6, sqrt(36))=frac(6, 6)=} <span class="blank" data-answers="1">___</span>.</li><li>The half-width is {m:1.96*1=} <span class="blank" data-answers="1.96">___</span>, so the interval is 45.54 to 49.46.</li><li>The claimed 50 is outside the interval, so there is evidence that the true mean is below 50 minutes.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(6, 6)=1} and {m:1.96*1=1.96}. The interval runs from {m:47.5-1.96=45.54} to {m:47.5+1.96=49.46}, and 50 is above it.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: using an interval to judge a claim</h2>
+    <div class="q" data-answers="59.1" data-mode="value">
+      <p class="qtext">The fare of a taxi ride is normal with a known standard deviation of 14, in pence. A random sample of 49 rides has a mean of 63. Find the lower limit of a 95% confidence interval for the population mean. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the standard error from the standard deviation and the sample size.</li><li>Take the half-width away from the sample mean.</li></ol>
+      <ul class="wrong">
+        <li data-if="35.6;35.56">That leaves out the division by the square root of the sample size. The half-width is 1.96 standard errors.</li>
+        <li data-if="59.7;59.71">That uses 1.645, the value with 5% in one tail. A 95% interval has 2.5% in each tail, so it needs a larger multiple.</li>
+      </ul>
+      <div class="solution"><p>The standard error is {m:frac(14, sqrt(49))=2} and the half-width is {m:1.96*2=3.92}. The lower limit is {m:63-3.92=59.08}, which is 59.1 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A 95% confidence interval for a mean runs from 8.6 to 9.4. A supplier claims that the mean is 9.8. What does the interval show?</p>
+      <ul class="options">
+        <li data-why="The claimed value is above the upper limit, so it is outside the interval. It is not consistent with the sample at the 95% level.">The claim is consistent with the sample</li>
+        <li data-correct>There is evidence, at the 95% level, that the true mean is not 9.8</li>
+        <li data-why="A confidence interval gives evidence about a value. It does not prove anything for certain, because about 5% of intervals miss the true mean.">The true mean is certainly not 9.8</li>
+      </ul>
+      <ol class="ladder"><li>Is 9.8 inside the interval?</li><li>Does an interval ever give a certain answer?</li></ol>
+      <div class="solution"><p>9.8 lies outside the interval, so there is evidence that the true mean is not 9.8. It is evidence rather than proof.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A 99% confidence interval for a mean runs from 24.1 to 27.9. A claim says that the mean is 25. What can be said?</p>
+      <ul class="options">
+        <li data-correct>The claim is consistent with the sample, but it is not proved</li>
+        <li data-why="The claimed value is inside the interval, so it has not been shown to be wrong. The interval is evidence about values outside it.">The claim has been shown to be false</li>
+        <li data-why="Many values inside an interval are consistent with the data. Being inside does not single out one value as proved.">The claim has been proved to be true</li>
+      </ul>
+      <ol class="ladder"><li>Is 25 between the limits?</li><li>How many other values are inside the interval?</li></ol>
+      <div class="solution"><p>25 is inside the interval, so the sample gives no reason to reject the claim. Many other values inside the interval are also consistent with the data.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A claimed mean lies inside a 99% interval built from a sample. What is certain about the 95% interval built from the same sample?</p>
+      <ul class="options">
+        <li data-why="The 95% interval is narrower, and a claimed value near the edge of the 99% interval can lie outside it. It is not certain to be inside.">The claimed mean is inside it too</li>
+        <li data-why="The claimed mean could be inside the 95% interval as well, so it is not certain to be outside it.">The claimed mean is outside it</li>
+        <li data-correct>Nothing: the claimed mean could be inside it or outside it</li>
+      </ul>
+      <ol class="ladder"><li>Which interval is narrower, 95% or 99%?</li><li>Can a value inside a wide interval lie outside a narrow one?</li></ol>
+      <div class="solution"><p>The 95% interval is narrower than the 99% interval, so a value inside the wide interval may be inside or outside the narrow one. The sample alone does not settle it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from an interval back to its parts</h2>
+    <p>So far you have started with a sample and built the interval. Now turn it round.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the sample mean, the standard deviation, the sample size and the level, the two limits.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the two limits, the sample mean, the half-width, and then the sample size or the level.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> undo the steps of lessons 2 and 3 in reverse order.</p>
+      <ul class="tick">
+        <li>The sample mean is the midpoint of the limits, and the half-width is half the distance between them.</li>
+        <li>Divide the half-width by {m:z} to get the standard error {m:frac(sigma, sqrt(n))}.</li>
+        <li>With {m:sigma} known, {m:sqrt(n)} is {m:sigma} divided by the standard error. Square that to get {m:n}.</li>
+        <li>If the standard error is known and the level is not, divide the half-width by the standard error to get {m:z}, and read the level from the table.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the sample size from the limits</h3>
+      <p>A 95% confidence interval for a mean, from a normal population with known standard deviation 2, runs from 9.11 to 10.09. Find the sample size.</p>
+      <ol class="steps"><li>The half-width is {m:frac(10.09-9.11, 2)=0.49}.</li><li>The standard error is {m:frac(0.49, 1.96)=0.25}.</li><li>{m:frac(2, sqrt(n))=0.25}, so {m:sqrt(n)=8} and {m:n=64}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the level from the limits</h3>
+      <p>The sample mean is 40 and the standard error is 1.5. An interval runs from 36.136 to 43.864. Which level is it?</p>
+      <ol class="steps"><li>The half-width is {m:frac(43.864-36.136, 2)=3.864}.</li><li>{m:z=frac(3.864, 1.5)=2.576}.</li><li>This is the value with 0.5% in each tail, so the level is 99%.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A 95% confidence interval for a mean, with known standard deviation 3.5, runs from 27.02 to 28.98. Find the sample size.</p>
+      <ol class="steps"><li>The sample mean is {m:frac(27.02+28.98, 2)=} <span class="blank" data-answers="28">___</span>.</li><li>The half-width is {m:28.98-28=} <span class="blank" data-answers="0.98">___</span>.</li><li>The standard error is the half-width divided by 1.96, so it is {m:frac(0.98, 1.96)=} <span class="blank" data-answers="0.5">___</span>.</li><li>{m:sqrt(n)=frac(3.5, 0.5)=7}, so {m:n=} <span class="blank" data-answers="49">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The midpoint is 28, the half-width is 0.98 and the standard error is {m:frac(0.98, 1.96)=0.5}. Then {m:sqrt(n)=frac(3.5, 0.5)=7}, so {m:n=49}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="1.88" data-mode="value">
+      <p class="qtext">A confidence interval for a mean runs from 48.12 to 51.88. Find its half-width. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The half-width is half the distance between the limits.</li><li>Subtract the lower limit from the upper limit, then halve.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.76">That is the width. The half-width is half of it.</li>
+        <li data-if="50">That is the sample mean, the midpoint. The half-width is the distance from the midpoint to a limit.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(51.88-48.12, 2)=frac(3.76, 2)=1.88}.</p></div>
+    </div>
+    <div class="q" data-answers="81" data-mode="value">
+      <p class="qtext">A 95% confidence interval for a mean, from a normal population with known standard deviation 9, runs from 103.04 to 106.96. Find the sample size. Type the whole number.</p>
+      <ol class="ladder"><li>Find the half-width, then divide it by the multiple for 95% to get the standard error.</li><li>Use the standard deviation and the standard error to find the square root of the sample size.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">That is the square root of the sample size. Square it to get the sample size.</li>
+        <li data-if="20.25">That uses the width in place of the half-width. Halve the width first.</li>
+      </ul>
+      <div class="solution"><p>The half-width is {m:frac(106.96-103.04, 2)=1.96}, so the standard error is {m:frac(1.96, 1.96)=1}. Then {m:sqrt(n)=frac(9, 1)=9}, so {m:n=81}.</p></div>
+    </div>
+    <div class="q" data-answers="21.3" data-mode="value">
+      <p class="qtext">A confidence interval for a mean has a lower limit of 18.4 and a half-width of 2.9. Find the sample mean. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The lower limit is the sample mean less the half-width.</li><li>Which operation undoes that?</li></ol>
+      <ul class="wrong">
+        <li data-if="15.5">That takes the half-width away again. The lower limit is already below the sample mean, so add it.</li>
+        <li data-if="2.9">That is the half-width. The sample mean is the lower limit plus the half-width.</li>
+      </ul>
+      <div class="solution"><p>{m:18.4+2.9=21.3}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The standard error of a sample mean is 2. An interval built from the sample runs from 53.848 to 64.152. Which level is the interval?</p>
+      <ul class="options">
+        <li data-why="A 90% interval has a half-width of 1.645 standard errors, which is smaller than the half-width here.">90%</li>
+        <li data-why="A 95% interval has a half-width of 1.96 standard errors, which is smaller than the half-width here.">95%</li>
+        <li data-correct>99%</li>
+      </ul>
+      <ol class="ladder"><li>Find the half-width of the interval.</li><li>Divide it by the standard error and compare it with the multiples for 90%, 95% and 99%.</li></ol>
+      <div class="solution"><p>The half-width is {m:frac(64.152-53.848, 2)=5.152}, and {m:frac(5.152, 2)=2.576}. That is the multiple for 99%.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ann says:</b> the standard deviation is 5, the sample size is 25 and the sample mean is 40, so a 95% interval is {m:40 +- 1.96*5}, which is 30.2 to 49.8. What went wrong?</p>
+      <ul class="options">
+        <li data-why="The multiple 1.96 is the right one for 95%. The slip is elsewhere.">The multiple should not be 1.96</li>
+        <li data-correct>She left out the division by {m:sqrt(n)}. The half-width is {m:1.96*frac(5, 5)=1.96}, so the interval is 38.04 to 41.96</li>
+        <li data-why="The interval for a mean is centred on the sample mean. Nothing is wrong with the centre.">The interval should be centred on 5</li>
+      </ul>
+      <ol class="ladder"><li>The half-width is a multiple of the standard error, not of the standard deviation.</li><li>What is the standard error here?</li></ol>
+      <div class="solution"><p>The standard error is {m:frac(5, sqrt(25))=1}, so the half-width is 1.96.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> for a 95% interval the tail probability is 0.05, so I use 1.645 as the multiple. What went wrong?</p>
+      <ul class="options">
+        <li data-why="Nothing is wrong with the tail table. The slip is in using one tail where there are two.">The table does not give 1.645</li>
+        <li data-correct>A 95% interval leaves 5% outside, shared by two tails, so each tail is 0.025 and the multiple is 1.96</li>
+        <li data-why="A 95% interval has a multiple of 1.96, and the multiple does not depend on the sample size.">The multiple should depend on the sample size</li>
+      </ul>
+      <ol class="ladder"><li>How many tails does a two-sided interval have?</li><li>What probability is in each tail?</li></ol>
+      <div class="solution"><p>The value 1.645 has 5% in one tail, and it suits a 90% interval, which has 5% in each of two tails.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cal says:</b> the interval for the mean is 18.4 to 21.6, so the half-width is 3.2. What went wrong?</p>
+      <ul class="options">
+        <li data-why="The half-width is not found by adding. It is found from the distance between the limits.">The half-width is 40, the sum of the limits</li>
+        <li data-correct>3.2 is the width. The half-width is half of it, {m:frac(3.2, 2)=1.6}</li>
+        <li data-why="The limits are correct as given. The slip is in what 3.2 is.">The upper limit should be 24.8</li>
+      </ul>
+      <ol class="ladder"><li>Is the distance between the limits the width or the half-width?</li><li>Halve it for the other one.</li></ol>
+      <div class="solution"><p>The upper limit less the lower limit is the width, 3.2. The half-width is 1.6.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dee says:</b> my 95% confidence interval is 6.2 to 7.4, so there is a 95% probability that the population mean is between 6.2 and 7.4. What went wrong?</p>
+      <ul class="options">
+        <li data-why="The interval can be right as a working. The slip is in how the 95% is described.">The interval should be wider</li>
+        <li data-why="The method needs no extra sample. The slip is in the wording of the conclusion.">She should take a second sample first</li>
+        <li data-correct>The population mean is a fixed number. The 95% describes the method, which catches the mean for 95% of samples</li>
+      </ul>
+      <ol class="ladder"><li>Is the population mean random, or fixed?</li><li>What does the 95% describe: one interval, or the method?</li></ol>
+      <div class="solution"><p>Once the interval is worked out, the population mean is either inside it or not. The 95% is the long-run success rate of the method.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eve says:</b> to meet a target half-width, the sample size needed is {m:n >= 102.55}, so I take {m:n=102}. What went wrong?</p>
+      <ul class="options">
+        <li data-why="102.55 is the right value to round. The rule is about which way to round.">The sample size can be at most 102.55</li>
+        <li data-correct>The sample size must be at least 102.55, so she must round up to 103</li>
+        <li data-why="Rounding to the nearest whole number would give 103 here, but the rule is to round up whenever there is a remainder.">She should round to the nearest whole number</li>
+      </ul>
+      <ol class="ladder"><li>The half-width must be at most the target.</li><li>Would a smaller sample size meet that target?</li></ol>
+      <div class="solution"><p>A sample of 102 gives a half-width a little above the target, so the sample size is rounded up to 103.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="14.5" data-mode="value">
+      <p class="qtext">The time to solve a puzzle is normal with a known standard deviation of 2.4 minutes. A random sample of 36 people has a mean of 15.3 minutes. Find the lower limit of a 95% confidence interval for the population mean. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the standard error from the standard deviation and the sample size.</li><li>Take the half-width away from the sample mean.</li></ol>
+      <ul class="wrong">
+        <li data-if="10.6;10.596">That leaves out the division by the square root of the sample size. The half-width is 1.96 standard errors.</li>
+        <li data-if="14.6;14.64;14.642">That uses 1.645, the value with 5% in one tail. A 95% interval has 2.5% in each tail, so it needs a larger multiple.</li>
+      </ul>
+      <div class="solution"><p>The standard error is {m:frac(2.4, sqrt(36))=0.4} and the half-width is {m:1.96*0.4=0.784}. The lower limit is {m:15.3-0.784=14.516}, which is 14.5 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="26.1" data-mode="value">
+      <p class="qtext">The weekly spend of a random sample of 40 shoppers has a total of 1000 and a total of squares of 25702. Find the upper limit of a 90% confidence interval for the population mean spend. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the mean, then {m:s^2} from the two totals, with divisor {m:n-1}.</li><li>Use the multiple for a 90% interval, and add the half-width to the mean.</li></ol>
+      <ul class="wrong">
+        <li data-if="29.7;29.68;29.682">That uses {m:s^2} in place of the standard error, dividing it by the square root of the sample size. The standard error is {m:frac(s, sqrt(n))}.</li>
+        <li data-if="26.3;26.31;26.315">That uses the multiple for a 95% interval. A 90% interval is narrower, so it needs a smaller multiple.</li>
+      </ul>
+      <div class="solution"><p>The mean is {m:frac(1000, 40)=25}. The sum of squared deviations is {m:25702-frac(1000^2, 40)=25702-25000=702}, so {m:s^2=frac(702, 39)=18}. The standard error is {m:sqrt(frac(18, 40))=0.6708}, and the half-width is {m:1.645*0.6708=1.1035}. The upper limit is {m:25+1.1035=26.10}, which is 26.1 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="34" data-mode="value">
+      <p class="qtext">The error in a measurement is normal with a known standard deviation of 1.5 units. Find the smallest sample size that gives a 98% confidence interval for the mean with a half-width of at most 0.6 units. Type the whole number.</p>
+      <ol class="ladder"><li>Find the multiple for a 98% interval from the tails.</li><li>Solve for the square root of the sample size, square it, then round up.</li></ol>
+      <ul class="wrong">
+        <li data-if="33">That rounds down. The sample size must be at least the value found, so round up.</li>
+        <li data-if="5.82;5.815">That is the square root of the sample size. Square it to find the sample size.</li>
+      </ul>
+      <div class="solution"><p>For 98%, {m:z=2.326}. {m:sqrt(n) >= frac(2.326*1.5, 0.6)=5.815}, so {m:n >= 5.815^2=33.8}. Rounding up, {m:n=34}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which change makes a confidence interval for a mean narrower, with everything else unchanged?</p>
+      <ul class="options">
+        <li data-why="A smaller sample gives a larger standard error, so the interval is wider.">Taking a smaller sample</li>
+        <li data-why="A higher level needs a larger multiple of the standard error, so the interval is wider.">Using a higher level of confidence</li>
+        <li data-correct>Taking a larger sample</li>
+      </ul>
+      <ol class="ladder"><li>The half-width is a multiple of the standard error.</li><li>Which choice makes the standard error or the multiple smaller?</li></ol>
+      <div class="solution"><p>A larger sample divides the standard deviation by a larger square root, so the standard error and the half-width are smaller.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement.</p>
+    <h3>Question 1 (9 marks)</h3>
+    <p>The mass of a tub of margarine is normal with a known standard deviation of 0.64. A random sample of 25 tubs has a mean mass of 24.92.</p>
+    <div class="q" data-answers="24.67" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the lower limit of a 95% confidence interval for the population mean mass, to 2 decimal places. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the standard error of the sample mean.</li><li>Take 1.96 standard errors away from the sample mean.</li></ol>
+      <ul class="wrong">
+        <li data-if="23.67">That leaves out the division by the square root of the sample size. The half-width is 1.96 standard errors.</li>
+      </ul>
+      <div class="solution">
+        <p>The standard error is {m:frac(0.64, sqrt(25))=0.128}, so the lower limit is {m:24.92-1.96*0.128=24.67}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(0.64, sqrt(25))}</li><li><b>M1</b> for {m:24.92-1.96*0.128}</li><li><b>A1</b> for 24.67</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="25.25" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the upper limit of a 99% confidence interval for the population mean mass, to 2 decimal places. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Use the multiple for a 99% interval.</li></ol>
+      <ul class="wrong">
+        <li data-if="26.57">That leaves out the division by the square root of the sample size. The half-width is a multiple of the standard error.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:24.92+2.576*0.128=25.25}, to 2 decimal places.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:24.92+2.576*0.128}</li><li><b>A1</b> for 25.25</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="158" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the smallest sample size that gives a 95% confidence interval for the mean mass with a half-width of at most 0.1. Type the whole number, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Write the half-width as a multiple of the standard error, and make it at most 0.1.</li><li>Solve for the square root of the sample size, then square and round up.</li></ol>
+      <ul class="wrong">
+        <li data-if="157">That rounds down. The sample size must be at least the value found, so round up.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:sqrt(n) >= frac(1.96*0.64, 0.1)=12.544}, so {m:n >= 12.544^2=157.4}. The smallest sample size is 158.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(1.96*0.64, 0.1)}</li><li><b>M1</b> for squaring the value</li><li><b>A1</b> for 158</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="mc" data-marks="1">
+      <p class="qtext"><b>(d)</b> [1 mark] The 95% interval in part (a) is built from this one sample. Which statement about it is correct?</p>
+      <ul class="options">
+        <li data-why="The population mean is fixed, so the 95% is not a probability for the one interval. It describes the method.">There is a probability of 0.95 that the population mean is inside the interval</li>
+        <li data-correct>About 95% of intervals built from repeated samples in this way would contain the population mean</li>
+        <li data-why="The interval is about the mean, and single tubs vary far more than the mean does.">95% of tubs have a mass inside the interval</li>
+      </ul>
+      <ol class="ladder"><li>Is the 95% about this one interval, or about the method?</li></ol>
+      <div class="solution">
+        <p>The level is the long-run proportion of intervals that contain the mean.</p>
+        <ul class="markscheme"><li><b>B1</b> for the method captures the mean for 95% of samples</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (7 marks)</h3>
+    <p>The times, in seconds, of a random sample of 60 sprint starts have a mean of 51.5 and {m:s=6}.</p>
+    <div class="q" data-answers="53.5" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the upper limit of a 99% confidence interval for the population mean time, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The sample is large, so {m:s} stands in for the unknown standard deviation.</li><li>Find the standard error, then add the half-width to the mean.</li></ol>
+      <ul class="wrong">
+        <li data-if="67;66.96;66.956">That leaves out the division by the square root of the sample size. The half-width is a multiple of the standard error.</li>
+        <li data-if="53;53.02;53.018">That uses the multiple for a 95% interval. A 99% interval is wider, so it needs a larger multiple.</li>
+      </ul>
+      <div class="solution">
+        <p>The standard error is {m:frac(6, sqrt(60))=0.7746}, so the upper limit is {m:51.5+2.576*0.7746=53.50}, which is 53.5 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(6, sqrt(60))}</li><li><b>M1</b> for {m:51.5+2.576*0.7746}</li><li><b>A1</b> for 53.5</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="mc" data-marks="1">
+      <p class="qtext"><b>(b)</b> [1 mark] The lower limit of the same interval is 49.5. A coach says that the population mean time is 54. What does the interval show?</p>
+      <ul class="options">
+        <li data-correct>54 is outside the interval, so there is evidence at the 99% level that the mean is not 54</li>
+        <li data-why="54 is above the upper limit, so it is outside the interval. The claim is not consistent with the sample at this level.">54 is inside the interval, so the claim is proved</li>
+        <li data-why="An interval gives evidence, not a certain answer, because about 1% of 99% intervals miss the mean.">The mean is certainly not 54</li>
+      </ul>
+      <ol class="ladder"><li>Is 48 between the two limits?</li></ol>
+      <div class="solution">
+        <p>The interval runs from 49.5 to 53.5, and 54 is above it.</p>
+        <ul class="markscheme"><li><b>B1</b> for 54 is outside the interval, so there is evidence the mean is not 54</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="139" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Take the population standard deviation to be exactly 6. Find the smallest sample size that gives a 95% confidence interval for the mean with a half-width of at most 1. Type the whole number, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Write the half-width as a multiple of the standard error, and make it at most 1.</li><li>Solve for the square root of the sample size, then square and round up.</li></ol>
+      <ul class="wrong">
+        <li data-if="138;138.3;138.2976">That rounds down. The sample size must be at least the value found, so round up.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:sqrt(n) >= 1.96*6=11.76}, so {m:n >= 11.76^2=138.3}. The smallest sample size is 139.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:1.96*6}</li><li><b>M1</b> for squaring the value</li><li><b>A1</b> for 139</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the interval has this form.</b> For a normal population, {m:bar(X) sim N(mu, frac(sigma^2, n))}, so {m:frac(bar(X)-mu, sigma/sqrt(n))} has a standard normal distribution. The probability that this lies between {m:-z} and {m:z} is the level, for example 0.95. Rearranging the inequality to put {m:mu} in the middle gives {m:bar(X) - z frac(sigma, sqrt(n)) < mu < bar(X) + z frac(sigma, sqrt(n))}, and that is the interval.</li>
+      <li><b>Why the probability belongs to the method.</b> The probability statement is about {m:bar(X)}, the random variable. Once a sample is taken and {m:bar(x)} is a number, nothing in the statement is random any more, and {m:mu} is inside the interval or it is not.</li>
+      <li><b>Why the sample size has a square root.</b> The standard error is {m:frac(sigma, sqrt(n))}, because the variance of a mean is {m:frac(sigma^2, n)}. A mean of four times as many values has half the standard error.</li>
+      <li><b>Why use {m:s} for a large sample.</b> When {m:n} is large, {m:s} is very close to {m:sigma}, so replacing it changes the interval very little. For a small sample the difference matters, and a different distribution is needed.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Using {m:sigma} on its own as the half-width multiple, and leaving out the division by {m:sqrt(n)}.</li>
+      <li>Using the one-tail value, such as 1.645 for 95%, in a two-sided interval.</li>
+      <li>Giving the width of the interval when the question asks for the half-width, or the other way round.</li>
+      <li>Saying that the probability that {m:mu} lies in a finished interval is 0.95.</li>
+      <li>Rounding a sample size down to the nearest whole number, when it must be rounded up.</li>
+      <li>Using {m:s^2} in place of {m:s} for a large sample.</li>
+      <li>Saying that a claim inside the interval is proved.</li>
+      <li>Saying that the population must be normal when the sample is large and {m:s} is used.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Intervals are often how an empirical study reports an uncertain result, in medicine, psychology and economics. Statistical inference modules can study interval estimation as a topic in its own right, and physics and engineering labs commonly quote an uncertainty alongside a measurement. Opinion polls can report their margin of error as half the width of an interval.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="confidence-intervals">
+      <li><label><input type="checkbox"> say why an interval is more useful than a single sample mean, and find the midpoint and half-width of an interval</label></li>
+      <li><label><input type="checkbox"> build a 95% confidence interval for a mean when the standard deviation is known</label></li>
+      <li><label><input type="checkbox"> find the multiple for another level, from the tails, and build the interval</label></li>
+      <li><label><input type="checkbox"> say correctly what &ldquo;95% confident&rdquo; means, and how many intervals are expected to miss</label></li>
+      <li><label><input type="checkbox"> build an interval from a large sample using the estimate s, and say what was assumed</label></li>
+      <li><label><input type="checkbox"> find the sample size that gives an interval of a chosen width, rounding up</label></li>
+      <li><label><input type="checkbox"> use an interval to judge a claim about a mean, and work back from an interval to its mean, sample size or level</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
