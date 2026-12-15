@@ -153,6 +153,7 @@ const CHECKS: Check[] = [
   { find: 'length of the chord AB', answer: sf(2 * 8 * Math.sin(PI / 4)), slips: [{ typed: '16', calc: 2 * 8 * Math.sin(PI / 2), says: /sin\(theta\) instead of sin\(frac\(theta, 2\)\)/ }] },
   { find: 'perimeter of the segment cut off', answer: sf(8 * (PI / 2) + 2 * 8 * Math.sin(PI / 4)), slips: [{ typed: '12.6', calc: 8 * (PI / 2), says: /arc only/ }, { typed: '28.6', calc: 8 * (PI / 2) + 16, says: /added the two radii/ }] },
   { find: 'radius 5 cm and angle 1 radian', answer: sf(0.5 * 25 * (1 - Math.sin(1))), slips: [{ typed: '12.3', calc: 0.5 * 25 * (1 - Math.sin(1 * RAD)), says: /degree mode/ }] },
+  { find: 'radius 4 cm and angle frac(5*pi, 6)', answer: sf(2 * 4 * Math.sin((5 * PI) / 12)), slips: [{ typed: '4', calc: 2 * 4 * Math.sin((5 * PI) / 6), says: /sin\(theta\) instead of sin\(frac\(theta, 2\)\)/ }, { typed: '0.183', calc: 2 * 4 * Math.sin(((5 * PI) / 12) * RAD), says: /degree mode/ }] },
   // ----- 6. graphs and equations in radians -----
   { find: 'period of y=sin(x)', answer: 2 * PI, slips: [{ typed: 'pi', calc: PI, says: /period of tan\(x\)/ }, { typed: '360', calc: 360, says: /period in degrees/ }] },
   { find: 'next asymptote', answer: sols((x) => Math.cos(x), 2, 5)[0], slips: [{ typed: 'pi', calc: PI, says: /At pi the tangent is 0/ }, { typed: '2pi', calc: 2 * PI, says: /period of sine/ }] },
@@ -160,6 +161,7 @@ const CHECKS: Check[] = [
   { find: 'Solve sin(x)=0.8', answer: sols((x) => Math.sin(x) - 0.8, 0, 2 * PI).map((v) => sf(v)), slips: [{ typed: '0.927', calc: acute, says: /one solution/ }, { typed: '0.927 or 5.36', calc: [acute, 2 * PI - acute], says: /pair for cosine/ }, { typed: '53.1 or 126.9', calc: [acute / RAD, 180 - acute / RAD], says: /degree mode/ }] },
   { find: 'Solve tan(x)=-1', answer: sols((x) => Math.sin(x) + Math.cos(x), 0.1, 2 * PI - 0.1), slips: [{ typed: '-pi/4 or 3pi/4', calc: [-PI / 4, (3 * PI) / 4], says: /not in the interval/ }] },
   { find: 'Solve sin(2x)=frac(sqrt(3), 2)', answer: sols((x) => Math.sin(2 * x) - sqrt3 / 2, 0, PI), slips: [{ typed: 'pi/3 or 2pi/3', calc: [PI / 3, (2 * PI) / 3], says: /values of 2x/ }] },
+  { find: 'Solve sin(x)=-frac(1, 2) for -pi', answer: sols((x) => Math.sin(x) + 0.5, -PI, PI), slips: [{ typed: '7pi/6 or 11pi/6', calc: [(7 * PI) / 6, (11 * PI) / 6], says: /between 0 and 2\*pi/ }, { typed: '-pi/6', calc: -PI / 6, says: /only one solution/ }, { typed: 'pi/6 or 5pi/6', calc: [PI / 6, (5 * PI) / 6], says: /solve sin\(x\)=frac\(1, 2\)/ }] },
   // ----- 7. small angles -----
   { find: 'estimate cos(0.05)', answer: dp(1 - 0.05 ** 2 / 2, 5), slips: [{ typed: '0.9975', calc: 1 - 0.05 ** 2, says: /did not halve/ }, { typed: '0.975', calc: 1 - 0.05 / 2, says: /halved theta/ }] },
   { find: 'estimate sin(6deg)', answer: sf(6 * RAD), slips: [{ typed: '6', calc: 6, says: /used 6 as the angle/ }] },

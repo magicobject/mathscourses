@@ -161,6 +161,9 @@ const CHECKS: Check[] = [
   { find: 'y=a*sin(x)+c. Find a and c', answer: `${trigA},${trigC}`, slips: [{ value: `${trigC},${trigA}`, says: /gave c first/ }, { value: '5,1', says: /highest and lowest values/ }] },
   { find: 'f(x+k)', answer: String(solve((k) => 4 - k - 1)[0]), slips: [{ value: String(-(4 - 1)), says: /3 to the right/ }, { value: String(4 + 1), says: /added the two numbers/ }] },
   // mixed review
+  { find: 'The new graph passes through the point (k, 16)', answer: String(solve((x) => 2 ** -x - 16)[0]), slips: [{ value: String(solve((x) => 2 ** x - 16)[0]), says: /changes the sign of the x-coordinate/ }] },
+  { find: 'y=2^(x-2) meets the y-axis', answer: String(((x: number) => 2 ** (x - 2))(0)), slips: [{ value: String(2 ** 2), says: /the power is/ }, { value: String(2 ** 0 - 2), says: /inside the power/ }, { value: String(-(2 ** 2)), says: /negative power does not make/ }] },
+  // mixed review (the two above are the more-practice set, for lessons 3 and 6)
   { find: 'y=f(-x)-4', answer: pt(img([-3, 2], { b: -1, d: -4 })), slips: [{ value: pt([-3, 2 - 4]), says: /reflects the graph in the y-axis/ }, { value: pt([3, 2 + 4]), says: /added 4/ }] },
   { find: 'y=frac(2, x+3)-4 meets the x-axis', answer: String(solve((x) => 2 / (x + 3) - 4)[0]), slips: [{ value: String(0.5 + 3), says: /added 3/ }, { value: '0.5', says: /last step/ }] },
   { find: 'y=f(3x) crosses the x-axis. Type them like 1 or 2.', answer: typedList([-3, 3].map((r) => img([r, 0], { b: 3 })[0])), slips: [{ value: typedList([-3, 3].map((r) => r * 3)), says: /multiplied by 3/ }, { value: typedList([-3, 3]), says: /original crossing points/ }] },
@@ -205,7 +208,7 @@ test('every typed key is recomputed, and every wrong-answer value is tied to the
     for (const w of q.wrongs) if (!w.claimed) problems.push(`${c.find}: wrong-answer entry "${w.values.join(' | ')}" has no recomputed slip`);
   }
   for (const q of qs) if (q.answers.length > 0 && !checked.has(q)) problems.push(`no recomputed key for: ${q.plain.slice(0, 70)}`);
-  expect(CHECKS.length).toBe(46);
+  expect(CHECKS.length).toBe(48);
   expect(qs.length).toBeGreaterThanOrEqual(55);
   expect(problems).toEqual([]);
 });
@@ -241,6 +244,10 @@ test('multiple-choice keys: each correct option is the one the function gives, a
   expect(mirror((x) => -f(x))).toBe(false);
   expect(mirror((x) => f(x - 1))).toBe(false);
   expect(correctText('reflection of y=f(x) in the y-axis')).toBe('y = f(-x)');
+  // more practice: y = x^4 - 3x^2 is the only option whose equation is unchanged when x is replaced by -x
+  const ownMirror = (h: (x: number) => number) => [-2, -0.5, 1, 3].every((p) => close(h(-p), h(p)));
+  expect([(x: number) => x ** 4 - 3 * x * x, (x: number) => x ** 3 + x, (x: number) => (x - 2) ** 2, (x: number) => 2 ** x].map(ownMirror)).toEqual([true, false, false, false]);
+  expect(correctText('its own reflection in the y-axis')).toBe('y=x^4-3x^2');
   // y = -4/(x+2) + 1: the asymptotes are x = -2 and y = 1; right of -2 the curve is below y = 1, left of -2 it is above
   const h = (x: number) => -4 / (x + 2) + 1;
   expect(isPole(h, -2)).toBe(true);
