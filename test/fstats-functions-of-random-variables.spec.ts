@@ -12,7 +12,7 @@ const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 
 // a probability through a decreasing function; G(y) as a formula in y; a density of Y as a formula in y
 const DECREASING = '.q[data-answers="0.84375;27/32"]';
-const FORMULA = '.q[data-answers="(y^2+2y)/48;y^2/48+y/24;y(y+2)/48"]';
+const FORMULA = '.q[data-answers="(y^2+2y)/48;y^2/48+y/24;y(y+2)/48;(1/48)(y^2+2y)"]';
 const DENSITY = '.q[data-answers="(4-y)^3/64"]';
 
 async function answer(page: Page, selector: string, typedAnswer: string) {
