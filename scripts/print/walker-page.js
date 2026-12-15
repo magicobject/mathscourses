@@ -16,7 +16,8 @@
   const SKIP_TAG = new Set(['nav', 'button', 'noscript', 'script', 'style', 'template', 'select']);
   const TRANSPARENT_DIV = ['wrap', 'narrow', 'section-head', 'flip-grid', 'flip-side', 'qtable', 'qtable-wide', 'pairs', 'dq', 'grid'];
   const SECTION_KINDS = ['hero', 'ckw', 'flip-section', 'exam-section', 'section-alt', 'print-title', 'print-copyright', 'print-how'];
-  const P_KINDS = ['lead', 'intro', 'muted', 'sum-line', 'where-use', 'qtext', 'ar-keys'];
+  // 'aim': the one-line aim under a lesson heading (docs/course-lessons.md), printed as an ordinary paragraph.
+  const P_KINDS = ['lead', 'intro', 'muted', 'sum-line', 'where-use', 'qtext', 'ar-keys', 'aim'];
   const LIST_KINDS = ['facts', 'tick', 'traps', 'checklist', 'needs', 'steps', 'markscheme', 'method', 'legend'];
   const BLOCK_TAGS = new Set(['p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'ul', 'ol', 'dl', 'table', 'figure', 'div', 'section', 'aside', 'details', 'article', 'hr']);
 

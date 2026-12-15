@@ -885,12 +885,13 @@ test.describe('stretch papers', () => {
   });
 
   test('topic pages have a fast route that folds away recaps and check sets', async ({ page }) => {
-    await page.goto('/courses/gcse/percentages.html'); // no roadmap there: roadmap pages link these from the plan (test/roadmap.spec.ts)
+    await page.goto('/courses/gcse/percentages.html'); // every GCSE topic page has a plan, which links these instead of Jump to links
     const toggle = page.getByRole('button', { name: 'Skip the basics' });
     await toggle.click();
     await expect(page.locator('section.ckw').first()).toBeHidden();
     await expect(page.getByRole('button', { name: 'Show everything again' })).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.getByRole('link', { name: 'Jump to exam style' })).toBeVisible();
+    await expect(page.getByRole('link', { name: /^Jump to/ })).toHaveCount(0);
+    await expect(page.locator('.roadmap-also').getByRole('link', { name: 'Exam style' })).toBeVisible();
   });
 });
 
@@ -1019,7 +1020,8 @@ test.describe('round 4 fixes', () => {
     await page.getByRole('button', { name: 'Skip the basics' }).click();
     await expect(page.locator('section.going-further')).toBeVisible();
     await expect(page.locator('section.warmup-sec')).toBeHidden();
-    await expect(page.getByRole('link', { name: 'Jump to going further' })).toBeVisible();
+    await expect(page.getByRole('link', { name: /^Jump to/ })).toHaveCount(0);
+    await expect(page.locator('.roadmap-also').getByRole('link', { name: 'Going further' })).toBeVisible();
   });
 
   test('Give me five says when you have finished, and offers a kind stop', async ({ page }) => {
