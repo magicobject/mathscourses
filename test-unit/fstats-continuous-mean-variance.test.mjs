@@ -106,16 +106,16 @@ const fallingRival = { f: (x) => (x < 0 || x > 2 ? 0 : (3 * (2 - x) ** 2) / 8), 
 const ALL = { folded, risingRival, fallingRival, quad125, eighteenth, tenth, seventyTwo, balance, cubic8, linear4, quad64, quartic81, sixth, falling25, ninth, eighthLinear, eighthFalling, fourth, plusThree, quintic, coating, fallingTo16, cubic512, call, skew, triangle, stepsQuarter, stepsFaded, stepsCheck, stepsDee, waiting, x8 };
 
 // the discrete variable of the warm-up
-const DISCRETE = [[1, 0.2], [2, 0.5], [3, 0.3]];
+const DISCRETE = [[1, 0.1], [2, 0.6], [3, 0.3]];
 const discreteMean = DISCRETE.reduce((sum, [value, probability]) => sum + value * probability, 0);
 const discreteMeanOfSquare = DISCRETE.reduce((sum, [value, probability]) => sum + value * value * probability, 0);
 
 const CASES = [
   // warm-up and recap
   { q: 'int(0, 3) x^2 dx', keys: [exact(integral((x) => x * x, 0, 3))], wrongs: [exact(3 ** 3)] },
-  { q: 'probabilities 0.2, 0.5 and 0.3. Find {m:E(X)}', keys: [exact(discreteMean)], wrongs: ['2'] },
-  { q: 'the mean is 2.1. Find {m:Var(X)}', keys: [exact(discreteMeanOfSquare - discreteMean ** 2)], wrongs: [exact(discreteMeanOfSquare)] },
-  { q: 'int(1, 3) 2x dx', keys: [exact(integral((x) => 2 * x, 1, 3))], wrongs: [exact(3 ** 2)] },
+  { q: 'probabilities 0.1, 0.6 and 0.3. Find {m:E(X)}', keys: [exact(discreteMean)], wrongs: ['2'] },
+  { q: 'the mean is 2.2. Find {m:Var(X)}', keys: [exact(discreteMeanOfSquare - discreteMean ** 2)], wrongs: [exact(discreteMeanOfSquare)] },
+  { q: 'int(1, 4) 2x dx', keys: [exact(integral((x) => 2 * x, 1, 4))], wrongs: [exact(4 ** 2)] },
   // lesson 1
   { q: 'frac(4x^3, 81)} for {m:x} from 0 to 3. Find {m:E(X)}', keys: [exact(describe(quartic81).mean), '12/5'], wrongs: [exact((quartic81.from + quartic81.to) / 2)] },
   { q: 'frac(2x+1, 6)', keys: [sf(describe(sixth).mean, 3)], wrongs: [exact(describe(sixth).area)], figures: 3, value: describe(sixth).mean },
