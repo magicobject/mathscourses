@@ -120,7 +120,7 @@ const CASES = [
   // exam style
   { q: 'Find the value of R_m, the sum of the ranks of the smaller sample', keys: [String(snails.R)], wrongs: [String(triangle(11) - snails.R)] },
   { q: 'Find the value of the Wilcoxon rank-sum statistic W', keys: [String(snakes.W)], wrongs: [String(snakes.R)] },
-  { q: 'find z, to 3 significant figures. Type the answer', keys: [sf(zOf(reflect(330, 15, 18), 15, 18))], wrongs: [sf(-zOf(reflect(330, 15, 18), 15, 18))], accuracy: [3, 'sf'] },
+  { q: 'find z, to 3 significant figures. Type the answer', keys: [sf(zOf(reflect(330, 15, 18), 15, 18))], wrongs: [sf(-zOf(reflect(330, 15, 18), 15, 18)), sf(zOf(reflect(330, 15, 18), 15, 18, 0))], accuracy: [3, 'sf'] },
   { q: 'smallest sum of the ranks of the kind B kites', keys: [String(triangle(13) - 29)], wrongs: [String(reflect(29, 6, 7))] },
 ];
 
@@ -247,13 +247,13 @@ test('every critical value is the generated table\'s, and every decision keeps t
     assert.ok(Math.abs(z - critical) / Math.abs(critical) > 0.02, `z = ${z} is within 2% of ${critical}`);
   }
   // every rank-sum table cell the page reads or quotes, [level, m, n, printed]
-  const cells = [[0.05, 5, 7, 21], [0.05, 6, 8, 31], [0.025, 6, 8, 29], [0.01, 6, 8, 27], [0.025, 7, 9, 40], [0.05, 7, 9, 43], [0.05, 4, 6, 13], [0.05, 3, 8, 9],
+  const cells = [[0.05, 5, 7, 21], [0.025, 6, 8, 29], [0.05, 7, 10, 45], [0.025, 7, 10, 42], [0.01, 7, 10, 39], [0.025, 7, 9, 40], [0.05, 7, 9, 43], [0.05, 4, 6, 13], [0.05, 3, 8, 9],
     [0.025, 4, 5, 11], [0.025, 5, 9, 22], [0.025, 5, 8, 21], [0.05, 5, 8, 23], [0.05, 4, 7, 14], [0.05, 6, 7, 29], [0.025, 5, 6, 18], [0.05, 3, 5, 7]];
   for (const [level, m, n, printed] of cells) {
     const critical = rankSumCritical(level, m, n);
     assert.equal(critical, printed, `m = ${m}, n = ${n}, ${level}`);
-    // the cells the page uses to decide or to teach sit clear of the level; the wrong options' cells are only quoted
-    if (!(level === 0.01 && m === 6 && n === 8)) assert.ok(level - tail(critical, m, n) >= 0.0005 && tail(critical + 1, m, n) - level >= 0.0005, `m = ${m}, n = ${n} at ${level}`);
+    // every cell the page uses, including the wrong options' cells, sits clear of the level on both sides
+    assert.ok(level - tail(critical, m, n) >= 0.0005 && tail(critical + 1, m, n) - level >= 0.0005, `m = ${m}, n = ${n} at ${level}`);
   }
   // the normal percentage points quoted
   for (const [p, printed] of [[0.05, '1.6449'], [0.01, '2.3263'], [0.025, '1.96']]) assert.ok(page.includes(printed) && normalUpper(p).toFixed(printed.length - 2) === printed, printed);
@@ -301,13 +301,18 @@ test('the board line and the board tags agree with the syllabus: OCR A only, eve
 test('every letter is in the letters paragraph, after a number example, and keeps one meaning', () => {
   const lettersParagraph = /<p><b>The letters on this page\.<\/b>([\s\S]*?)<\/p>/.exec(page)[1];
   assert.ok(lettersParagraph.indexOf('For example') < lettersParagraph.indexOf('{m:m}'), 'a number example comes before the letters');
-  for (const letter of ['{m:m}', '{m:n}', '{m:R_m}', '{m:W}', '{m:Z}', '{m:z}', '{m:H_0}', '{m:H_1}']) assert.ok(lettersParagraph.includes(letter), letter);
+  for (const letter of ['{m:m}', '{m:n}', '{m:R_m}', '{m:k}', '{m:W}', '{m:Z}', '{m:z}', '{m:H_0}', '{m:H_1}']) assert.ok(lettersParagraph.includes(letter), letter);
   assert.match(lettersParagraph, /\{m:R_m\} is the sum of the ranks of the smaller sample/);
   assert.match(lettersParagraph, /\{m:W\} is the smaller of \{m:R_m\} and \{m:m\(m\+n\+1\)-R_m\}/);
   // no other single maths letter is used (k is the dummy rank in Why it works); W never means a signed-rank sum here
   const used = new Set([...page.matchAll(/\{m:([^}]*)\}/g)].flatMap((m) => m[1].replace(/frac|sqrt|sim|nCr|N\(/g, ' ').replace(/R_m/g, 'R').match(/\b[A-Za-z]\b/g) ?? []));
   for (const letter of used) assert.ok(['m', 'n', 'R', 'W', 'Z', 'z', 'H', 'P', 'k'].includes(letter), `letter ${letter}`);
   assert.doesNotMatch(page, /W<sub>|\{m:T\}/, 'no signed-rank sums or T on this page, so W keeps one meaning');
+  // the review's wording fixes
+  assert.match(page, /OCR A does not set tied ranks\./);
+  assert.match(page, /If the data lean the other way, do not reject \{m:H_0\}\./);
+  assert.match(page, /check your formulae booklet\./);
+  assert.match(page, /psychology and biology often use it/);
   // the smaller sample is the one summed, and the page says why
   assert.match(page, /Why the smaller sample\? The table is set out for the smaller sample&rsquo;s sum\. And nothing is lost/);
 });

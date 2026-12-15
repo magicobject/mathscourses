@@ -68,6 +68,8 @@ const MIXED = [131, 114, 128, 107, 137, 124, 119];
 const WASHES = [33.4, 37.9, 39.2, 36.4, 41.1, 32.7, 40.5, 38.4, 42.0];
 const FRIDGES_BEFORE = [78, 66, 82, 71, 69, 87, 75, 80];
 const FRIDGES_AFTER = [71, 69, 70, 67, 78, 72, 65, 75];
+/** The smallest number of plus signs of 17 that rejects at 5% one tail (Flip it): P(X >= 13) < 0.05 <= P(X >= 12). */
+const SIGN_FLIP_CRITICAL_COUNT = 13;
 const FAY = [2.7, -5.3, 1.1, -0.4, 3.6];
 const LETTERS_EXAMPLE = [23, 18, 26];
 
@@ -119,7 +121,7 @@ const CASES = [
   { q: 'has 36 non-zero differences and T = 200', keys: [sf(zOf(200, 36))], wrongs: [sf(zOf(200, 36, 0))], accuracy: [3, 'sf'] },
   // flip it
   { q: 'with 8 differences rejects', keys: [four(wilcoxonTail(1, 8))], wrongs: [four(wilcoxonTail(0, 8))], accuracy: [4, 'dp'] },
-  { q: 'A sign test with 9 values', keys: ['8'], wrongs: ['7'] },
+  { q: 'A sign test with 17 values', keys: [String(SIGN_FLIP_CRITICAL_COUNT)], wrongs: [String(SIGN_FLIP_CRITICAL_COUNT - 1)] },
   { q: 'with 10 non-zero differences, rejects', keys: [String(55 - 10)], wrongs: [String(55 - 11)] },
   // mixed review
   { q: 'The median in H_0 is 120', keys: [String(mixed.T)], wrongs: [String(Math.max(mixed.plus, mixed.minus))] },
@@ -129,7 +131,7 @@ const CASES = [
   { q: 'For a sign test, find the probability, if the median is 6 years', keys: [four(upperTail(14, 19))], wrongs: [four(upperTail(14, 20))], accuracy: [4, 'dp'] },
   { q: 'Find the value of the Wilcoxon signed-rank statistic T. Type', keys: [String(washes.T)], wrongs: [String(Math.max(washes.plus, washes.minus))] },
   { q: 'Taking the fall, before minus after', keys: [String(fridges.T)], wrongs: [String(Math.max(fridges.plus, fridges.minus))] },
-  { q: 'Using a normal approximation with a continuity correction, find z, to 3 significant figures. Type the answer', keys: [sf(zOf(240, 40))], wrongs: [sf(zOf(240, 40, 0))], accuracy: [3, 'sf'] },
+  { q: 'Using a normal approximation with a continuity correction, find z, to 3 significant figures. Type the answer', keys: [sf(zOf(236, 40))], wrongs: [sf(zOf(236, 40, 0))], accuracy: [3, 'sf'] },
 ];
 
 test('every typed-answer question on the page has a recomputed case, and every case is on the page', () => {
@@ -158,8 +160,8 @@ for (const testCase of CASES) {
 }
 
 test('every rounded key is clear of a rounding boundary in its unrounded value', () => {
-  const unrounded = [lowerTail(2, 12), upperTail(9, 10), upperTail(11, 13), upperTail(11, 14), zOf(200, 36), wilcoxonTail(1, 8), zOf(105, 28), upperTail(14, 19), zOf(240, 40), lowerTail(2, 11), upperTail(7, 9), 5 / 128, 0.5 ** 6];
-  const places = [[4, 'dp'], [4, 'dp'], [4, 'dp'], [4, 'dp'], [3, 'sf'], [4, 'dp'], [3, 'sf'], [4, 'dp'], [3, 'sf'], [4, 'dp'], [4, 'dp'], [4, 'dp'], [4, 'dp']];
+  const unrounded = [lowerTail(2, 12), upperTail(9, 10), upperTail(11, 13), upperTail(11, 14), zOf(200, 36), wilcoxonTail(1, 8), zOf(105, 28), upperTail(14, 19), zOf(236, 40), lowerTail(2, 11), upperTail(7, 9), 5 / 128, 0.5 ** 6, zOf(236, 40, 0), upperTail(13, 17)];
+  const places = [[4, 'dp'], [4, 'dp'], [4, 'dp'], [4, 'dp'], [3, 'sf'], [4, 'dp'], [3, 'sf'], [4, 'dp'], [3, 'sf'], [4, 'dp'], [4, 'dp'], [4, 'dp'], [4, 'dp'], [3, 'sf'], [4, 'dp']];
   unrounded.forEach((value, i) => assert.ok(boundaryGap(value, ...places[i]) > 0.001, `${value} is near a rounding boundary`));
 });
 
@@ -213,7 +215,7 @@ test('the numbers printed in the lessons, worked examples and solutions are the 
     `{m:frac(44*45, 4)=frac(1980, 4)=495}`, `{m:frac(25*26*51, 24)=frac(33150, 24)=1381.25}`,
     `Mean {m:frac(36*37, 4)=${meanW(36)}}, variance {m:frac(36*37*73, 24)=${varianceW(36)}}. {m:z=frac(200.5-333, sqrt(4051.5))=${six(zOf(200, 36))}}`,
     `{m:frac(3, 64)=${six(3 / 64)}}, which is ${four(3 / 64)}`, `{m:frac(5, 128)=${six(5 / 128)}}, which is ${four(5 / 128)}`,
-    `{m:frac(2, 256)=0.0078125}`, `{m:P(X>=8)=frac(10, 512)=${four(upperTail(8, 9))}}`, `{m:P(X>=7)=frac(46, 512)=${four(upperTail(7, 9))}}`,
+    `{m:frac(2, 256)=0.0078125}`, `{m:P(X>=13)=frac(2380+680+136+17+1, 131072)=frac(3214, 131072)=${four(upperTail(13, 17))}}`, `{m:P(X>=12)=frac(3214+6188, 131072)=frac(9402, 131072)=${four(upperTail(12, 17))}}`,
     `The differences are ${list(differencesFrom(MIXED, 120))}.`, `W<sub>&minus;</sub> = ${mixed.minus} and W<sub>+</sub> = 28 &minus; ${mixed.minus} = ${mixed.plus}`,
     `{m:P(X<=3)=frac(1+12+66+220, 4096)=frac(299, 4096)=${six(lowerTail(3, 12))}}, which is ${four(lowerTail(3, 12))}`,
     `Mean {m:frac(28*29, 4)=${meanW(28)}}, variance {m:frac(28*29*57, 24)=${varianceW(28)}}. {m:z=frac(105.5-203, sqrt(1928.5))=${six(zOf(105, 28))}}`,
@@ -221,7 +223,7 @@ test('the numbers printed in the lessons, worked examples and solutions are the 
     `{m:P(X>=14)=1-P(X<=13)=${six(upperTail(14, 19))}}`,
     `The differences are ${list(differencesFrom(WASHES, 34)).replace(/, 8$/, ', 8.0')}.`, `W<sub>&minus;</sub> = ${washes.minus} and W<sub>+</sub> = 45 &minus; ${washes.minus} = ${washes.plus}`,
     `The falls are ${list(pairDifferences(FRIDGES_BEFORE, FRIDGES_AFTER))}.`, `W<sub>&minus;</sub> = ${fridges.minus} and W<sub>+</sub> = 36 &minus; ${fridges.minus} = ${fridges.plus}`,
-    `Mean {m:frac(40*41, 4)=${meanW(40)}}, variance {m:frac(40*41*81, 24)=${varianceW(40)}}. {m:z=frac(240.5-410, sqrt(5535))=${six(zOf(240, 40))}}`,
+    `Mean {m:frac(40*41, 4)=${meanW(40)}}, variance {m:frac(40*41*81, 24)=${varianceW(40)}}. {m:z=frac(236.5-410, sqrt(5535))=${six(zOf(236, 40))}}`,
     `{m:1+2+3+4=10=frac(4*5, 2)}`,
   ];
   for (const text of printed) assert.ok(page.includes(text), `the page should print: ${text}`);
@@ -230,7 +232,7 @@ test('the numbers printed in the lessons, worked examples and solutions are the 
   assert.deepEqual([letters.plus, letters.minus], [5, 1]);
   assert.deepEqual([fadedRanks.minus, fadedRanks.plus], [3, 18]);
   // W+ + W- = n(n + 1)/2 wherever both are printed, including the sums given in questions
-  for (const [plus, minus, n] of [[battery.plus, battery.minus, 8], [68, 10, 12], [118, 347, 30], [41, 14, 10], [29, 37, 11], [580, 240, 40]]) assert.equal(plus + minus, (n * (n + 1)) / 2);
+  for (const [plus, minus, n] of [[battery.plus, battery.minus, 8], [98, 22, 15], [118, 347, 30], [41, 14, 10], [29, 37, 11], [584, 236, 40]]) assert.equal(plus + minus, (n * (n + 1)) / 2);
   // Fay's ranking of the signed values, and the right ranking of the sizes
   assert.deepEqual(FAY.map((d) => FAY.filter((e) => e < d).length + 1), [4, 1, 3, 2, 5]);
   assert.deepEqual(ranksOfSizes(FAY), [3, 5, 2, 1, 4]);
@@ -252,7 +254,7 @@ test('no data set has a zero difference or two differences of the same size, so 
 
 test('every critical value is the generated table\'s, every decision keeps the 2%, p-value and table-edge rules', () => {
   // [T, n, one-tail level of the column, the decision the page states]
-  const wilcoxonDecisions = [[battery.T, 8, 0.05, 'keep'], [10, 12, 0.025, 'reject'], [puzzle.T, 10, 0.05, 'reject'], [washes.T, 9, 0.025, 'reject'], [fridges.T, 8, 0.025, 'keep'], [29, 11, 0.05, 'keep']];
+  const wilcoxonDecisions = [[battery.T, 8, 0.05, 'keep'], [22, 15, 0.025, 'reject'], [puzzle.T, 10, 0.05, 'reject'], [washes.T, 9, 0.025, 'reject'], [fridges.T, 8, 0.025, 'keep'], [29, 11, 0.05, 'keep']];
   for (const [T, n, level, decision] of wilcoxonDecisions) {
     const critical = signedRankCritical(level, n);
     assert.equal(T <= critical ? 'reject' : 'keep', decision, `T = ${T}, n = ${n}`);
@@ -267,24 +269,22 @@ test('every critical value is the generated table\'s, every decision keeps the 2
     assert.ok(Math.abs(p - level) >= 0.005, `p-value ${p} is within 0.005 of ${level}`);
   }
   // [z, critical value, decision]
-  for (const [z, critical, decision] of [[zOf(118, 30), -normalUpper(0.05), 'reject'], [zOf(480, 50), -normalUpper(0.01), 'keep'], [zOf(240, 40), -normalUpper(0.025), 'reject']]) {
+  for (const [z, critical, decision] of [[zOf(118, 30), -normalUpper(0.05), 'reject'], [zOf(480, 50), -normalUpper(0.01), 'keep'], [zOf(236, 40), -normalUpper(0.025), 'reject']]) {
     assert.equal(z < critical ? 'reject' : 'keep', decision, `z = ${z}`);
     assert.ok(Math.abs(z - critical) / Math.abs(critical) > 0.02, `z = ${z} is within 2% of ${critical}`);
   }
   assert.equal(sf(zOf(480, 50)), '-1.52');
   // every signed-rank table cell the page reads or quotes, and its two sides of the discrete edge
-  const cells = [[0.05, 8, 5], [0.05, 11, 13], [0.025, 11, 10], [0.01, 11, 7], [0.025, 12, 13], [0.01, 12, 9], [0.05, 10, 10], [0.05, 6, 2], [0.05, 7, 3], [0.01, 8, 1], [0.025, 6, 0],
+  const cells = [[0.05, 8, 5], [0.05, 11, 13], [0.025, 11, 10], [0.01, 11, 7], [0.025, 15, 25], [0.01, 15, 19], [0.05, 10, 10], [0.05, 6, 2], [0.05, 7, 3], [0.01, 8, 1], [0.05, 5, 0],
     [0.025, 9, 5], [0.025, 8, 3], [0.05, 13, 21], [0.025, 13, 17], [0.01, 13, 12]];
   for (const [level, n, printed] of cells) {
     const critical = signedRankCritical(level, n);
     assert.equal(critical, printed, `row ${n}, ${level}`);
-    // the cells the page uses to decide or to teach must sit clear of the level; the wrong options' cells are only quoted
-    if (![[0.01, 11], [0.01, 12], [0.05, 13], [0.01, 13]].some(([l, m]) => l === level && m === n)) {
-      assert.ok(level - wilcoxonTail(critical, n) >= 0.0005 && wilcoxonTail(critical + 1, n) - level >= 0.0005, `row ${n} at ${level}`);
-    }
+    // every cell the page uses, including the wrong options' cells, sits clear of the level on both sides
+    assert.ok(level - wilcoxonTail(critical, n) >= 0.0005 && wilcoxonTail(critical + 1, n) - level >= 0.0005, `row ${n} at ${level}`);
   }
-  // the sign-test critical regions: n = 15 two tails at 5%, n = 16 lower tail at 5%, n = 9 upper tail at 5%
-  for (const [inside, outside, level] of [[lowerTail(3, 15), lowerTail(4, 15), 0.025], [lowerTail(4, 16), lowerTail(5, 16), 0.05], [upperTail(8, 9), upperTail(7, 9), 0.05]]) {
+  // the sign-test critical regions: n = 15 two tails at 5%, n = 16 lower tail at 5%, n = 17 upper tail at 5%
+  for (const [inside, outside, level] of [[lowerTail(3, 15), lowerTail(4, 15), 0.025], [lowerTail(4, 16), lowerTail(5, 16), 0.05], [upperTail(13, 17), upperTail(12, 17), 0.05]]) {
     assert.ok(level - inside >= 0.0005 && outside - level >= 0.0005, `${inside} and ${outside} against ${level}`);
   }
   // the normal percentage points quoted
@@ -292,6 +292,12 @@ test('every critical value is the generated table\'s, every decision keeps the 2
   // the flip-it counts: patterns with W- at most the critical value
   assert.deepEqual([0, 1, 2].map((t) => signedRankCounts(6)[t]), [1, 1, 1]);
   assert.equal(wilcoxonTail(2, 6), 3 / 64);
+  // the 5-difference question: only the empty set sums to 0, 1 pattern in 32
+  assert.equal(signedRankCounts(5)[0], 1);
+  assert.equal(wilcoxonTail(0, 5), 1 / 32);
+  assert.equal(signedRankCritical(0.05, 5), 0);
+  // the largest count that rejects with 17 values at 5% is 13
+  assert.ok(upperTail(SIGN_FLIP_CRITICAL_COUNT, 17) < 0.05 && upperTail(SIGN_FLIP_CRITICAL_COUNT - 1, 17) > 0.05);
 });
 
 test('the Wilcoxon signed-rank table on the page agrees with the OCR A booklet entries recorded in the fixture', () => {
@@ -335,12 +341,21 @@ test('the board line and the board tags agree with the syllabus: OCR A everywher
 test('every letter is in the letters paragraph, after a number example, and keeps one meaning', () => {
   const letters = /<p><b>The letters on this page\.<\/b>([\s\S]*?)<\/p>/.exec(page)[1];
   assert.ok(letters.indexOf('For example') < letters.indexOf('{m:n}'), 'a number example comes before the letters');
-  for (const letter of ['{m:n}', '{m:d}', '{m:X}', 'W<sub>+</sub>', 'W<sub>&minus;</sub>', '{m:T}', '{m:Z}', '{m:z}', '{m:H_0}', '{m:H_1}']) assert.ok(letters.includes(letter), letter);
+  for (const letter of ['{m:n}', '{m:d}', '{m:k}', '{m:p}', '{m:X}', 'W<sub>+</sub>', 'W<sub>&minus;</sub>', '{m:T}', '{m:Z}', '{m:z}', '{m:H_0}', '{m:H_1}']) assert.ok(letters.includes(letter), letter);
   assert.match(letters, /\{m:T\} is the smaller of W<sub>\+<\/sub> and W<sub>&minus;<\/sub>/);
   // no other single maths letter is used on the page (k is the dummy rank in Why it works, p the binomial parameter)
   const used = new Set([...page.matchAll(/\{m:([^}]*)\}/g)].flatMap((m) => m[1].replace(/frac|sqrt|sim|nCr|N\(|B\(/g, ' ').match(/\b[A-Za-z]\b/g) ?? []));
   for (const letter of used) assert.ok(['n', 'd', 'X', 'T', 'Z', 'z', 'H', 'P', 'k', 'p'].includes(letter), `letter ${letter}`);
   assert.doesNotMatch(page, /\{m:t\}/, 't is never a letter of its own');
+  // the review's wording fixes
+  assert.match(page, /OCR A does not set tied ranks\./);
+  assert.match(page, /If the data lean the other way, do not reject \{m:H_0\}\./);
+  // every question that uses the sign test, pairs or the normal approximation outside a tagged lesson carries the board tag
+  for (const start of ['The sizes of the files saved', 'On the same data, a signed-rank test rejects', 'A sign test with 17 values', 'A sign test of {m:H_1}: the median is less than the stated value, at the 5% level, uses 12', 'A signed-rank test has 28 non-zero', 'Twenty people rate their pain', 'A sign test of {m:H_1}: the median is more than the stated value uses 7 values']) {
+    assert.ok(page.includes(`<p class="qtext">[OCR A] ${start}`), start);
+  }
+  // the fridges are numbered 1 to 8
+  assert.match(page, /<th scope="col">Fridge<\/th>(<th scope="col">[1-8]<\/th>){8}/);
 });
 
 test('solutions state hypotheses about the population median, conclusions use the course wording, nothing is "accepted"', () => {

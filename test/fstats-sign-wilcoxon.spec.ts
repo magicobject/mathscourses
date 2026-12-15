@@ -58,8 +58,8 @@ test.describe('the sign and Wilcoxon page marks answers as it promises', () => {
   });
 
   test('a multiple-choice decision explains the wrong sum, then marks the right one', async ({ page }) => {
-    const q = page.locator('.q[data-type="mc"]', { hasText: 'has 12 non-zero differences' });
-    await q.getByRole('button', { name: /T = 68/ }).click();
+    const q = page.locator('.q[data-type="mc"]', { hasText: 'has 15 non-zero differences' });
+    await q.getByRole('button', { name: /T = 98/ }).click();
     await expect(q.locator('.q-feedback.oops')).toContainText('smaller sum');
     await q.getByRole('button', { name: /^Reject/ }).click();
     await expect(q).toHaveClass(/q-correct/);

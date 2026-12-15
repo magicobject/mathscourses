@@ -15,8 +15,8 @@
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Statistics</a> <span aria-hidden="true">/</span> <span>The Wilcoxon rank-sum test</span></nav>
     {page-facts}
-    <p><b>The letters on this page.</b> For example, one sample has the values 12 and 19, and another has 15, 21 and 24. Ranked together, 12 gets rank 1, 15 rank 2, 19 rank 3, 21 rank 4 and 24 rank 5. The first sample is the smaller one, and its ranks add up to 1 + 3 = 4. In general, {m:m} is the size of the smaller sample and {m:n} the size of the other one, so {m:m<=n}. {m:R_m} is the sum of the ranks of the smaller sample, when all {m:m+n} values are ranked together. {m:W} is the smaller of {m:R_m} and {m:m(m+n+1)-R_m}, and it is the test statistic. In lesson 4, {m:Z} is the standard normal variable and {m:z} one of its values. {m:H_0} and {m:H_1} are the null and alternative hypotheses, always about the medians of the two populations.</p>
-    <p><b>Ties.</b> No data set on this page has two equal values, so no two ranks are tied. OCR A leaves tied ranks out.</p>
+    <p><b>The letters on this page.</b> For example, one sample has the values 12 and 19, and another has 15, 21 and 24. Ranked together, 12 gets rank 1, 15 rank 2, 19 rank 3, 21 rank 4 and 24 rank 5. The first sample is the smaller one, and its ranks add up to 1 + 3 = 4. In general, {m:m} is the size of the smaller sample and {m:n} the size of the other one, so {m:m<=n}. {m:R_m} is the sum of the ranks of the smaller sample, when all {m:m+n} values are ranked together, and {m:k} is one rank, from 1 to {m:m+n}. {m:W} is the smaller of {m:R_m} and {m:m(m+n+1)-R_m}, and it is the test statistic. In lesson 4, {m:Z} is the standard normal variable and {m:z} one of its values. {m:H_0} and {m:H_1} are the null and alternative hypotheses, always about the medians of the two populations.</p>
+    <p><b>Ties.</b> No data set on this page has two equal values, so no two ranks are tied. OCR A does not set tied ranks.</p>
     <p><b>Who needs this page.</b> This page is for OCR A only. AQA, Edexcel and OCR MEI do not list the rank-sum test, so students of those boards can skip it. All the questions are for OCR A.</p>
     <p><b>Reading the table.</b> The table of critical values of the Wilcoxon rank-sum statistic is in a box you can open in lesson 3. Each row is a pair of sample sizes, and each column is headed with a one-tail level and the two-tail level that uses the same column.</p>
     {/page-facts}
@@ -217,7 +217,7 @@
       <ul class="tick">
         <li>{m:R_m} is small when the smaller sample&rsquo;s values are mostly low. {m:m(m+n+1)-R_m} is what {m:R_m} would be if the ranks were counted from the largest value down, so it is small when the smaller sample&rsquo;s values are mostly high. Why it works, near the end of the page, shows why.</li>
         <li>If {m:H_0} is true, a very small {m:W} is unlikely. Reject {m:H_0} when {m:W} is at most the critical value in the table, for the row {m:m} and {m:n}.</li>
-        <li>One tail: check that the data lean the way {m:H_1} says. If {m:H_1} says the smaller sample&rsquo;s population has the lower median, {m:R_m} should be the small one; if it says the higher median, {m:m(m+n+1)-R_m} should be. Two tails: use the column for the two-tail level.</li>
+        <li>One tail: check that the data lean the way {m:H_1} says. If {m:H_1} says the smaller sample&rsquo;s population has the lower median, {m:R_m} should be the small one; if it says the higher median, {m:m(m+n+1)-R_m} should be. If the data lean the other way, do not reject {m:H_0}. Two tails: use the column for the two-tail level.</li>
         <li>Do not use the signed-rank table: it is for one sample of differences, not for two samples.</li>
       </ul>
     </div>
@@ -250,14 +250,14 @@
       <div class="solution"><p>{m:m(m+n+1)-R_m=6*16-70=96-70=26}. That is smaller than 70, so {m:W=26}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">A one-tailed rank-sum test at the 5% level has {m:m=6} and {m:n=8}. Use the table. What is the largest value of {m:W} that rejects {m:H_0}?</p>
+      <p class="qtext">A one-tailed rank-sum test at the 5% level has {m:m=7} and {m:n=10}. Use the table. What is the largest value of {m:W} that rejects {m:H_0}?</p>
       <ul class="options">
-        <li data-correct>31</li>
-        <li data-why="29 is in the 2.5% one-tail column. A 5% one-tailed test uses the 5% column.">29</li>
-        <li data-why="27 is in the 1% one-tail column.">27</li>
+        <li data-correct>45</li>
+        <li data-why="42 is in the 2.5% one-tail column. A 5% one-tailed test uses the 5% column.">42</li>
+        <li data-why="39 is in the 1% one-tail column.">39</li>
       </ul>
-      <ol class="ladder"><li>Find the row for {m:m=6}, {m:n=8}.</li><li>Which column is a 5% one-tailed test?</li></ol>
-      <div class="solution"><p>Row {m:m=6}, {m:n=8}, column 5% one tail (10% two tails): 31. Reject {m:H_0} if {m:W} is at most 31.</p></div>
+      <ol class="ladder"><li>Find the row for {m:m=7}, {m:n=10}.</li><li>Which column is a 5% one-tailed test?</li></ol>
+      <div class="solution"><p>Row {m:m=7}, {m:n=10}, column 5% one tail (10% two tails): 45. Reject {m:H_0} if {m:W} is at most 45.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">A rank-sum test of {m:H_1}: the two population medians are different, at the 5% level, has {m:m=7}, {m:n=9} and {m:W=42}. Use the table. What is the decision?</p>
@@ -681,6 +681,7 @@
       <ol class="ladder"><li>Find {m:W}, then the mean and the variance for {m:m=15} and {m:n=18}.</li><li>Add 0.5 to {m:W}, take away the mean and divide by the standard deviation.</li></ol>
       <ul class="wrong">
         <li data-if="2.69">{m:W} is the smaller of the two sums, so {m:z} is negative. Use {m:m(m+n+1)-R_m}.</li>
+        <li data-if="-2.71">That leaves out the continuity correction. Add 0.5 to {m:W} first.</li>
       </ul>
       <div class="solution">
         <p>{m:m(m+n+1)-R_m=15*34-330=180}, so {m:W=180}. Mean {m:frac(15*34, 2)=255}, variance {m:frac(15*18*34, 12)=765}. {m:z=frac(180.5-255, sqrt(765))=-2.693553}, which is {m:-2.69}.</p>
@@ -735,7 +736,7 @@
       <li><b>Why the ranks add up to {m:frac((m+n)(m+n+1), 2)}.</b> Every rank from 1 to {m:m+n} is used once. For 5 values, {m:1+2+3+4+5=15=frac(5*6, 2)}.</li>
       <li><b>Where {m:m(m+n+1)-R_m} comes from.</b> Counting the ranks from the largest value down, the value with rank {m:k} gets rank {m:m+n+1-k} instead. Adding that over the {m:m} values of the smaller sample gives {m:m(m+n+1)-R_m}. So {m:W} is the smaller sample&rsquo;s rank sum counted from whichever end makes it smaller, and one table serves both directions.</li>
       <li><b>Where the mean comes from.</b> If {m:H_0} is true, every rank is equally likely to belong to either sample, so each of the smaller sample&rsquo;s ranks is on average the average rank, {m:frac(m+n+1, 2)}. Adding {m:m} of them gives {m:frac(m(m+n+1), 2)}.</li>
-      <li><b>Where the variance comes from.</b> It is found by the same kind of counting, with the ranks taken without replacement. The working is longer, and the formula is given in the exam.</li>
+      <li><b>Where the variance comes from.</b> It is found by the same kind of counting, with the ranks taken without replacement. The working is longer: check your formulae booklet.</li>
       <li><b>Why the table is exact.</b> If {m:H_0} is true, all {m:nCr(m+n, m)} choices of ranks for the smaller sample are equally likely. Counting how many give each value of {m:R_m} gives the exact chance of a value at most as small as {m:W}.</li>
     </ul>
     <h2>Common traps</h2>
@@ -753,7 +754,7 @@
 <section>
   <div class="wrap narrow">
     <h2>Where this is used at university</h2>
-    <p>Many statistics degrees teach this test in a module on non-parametric methods, where it is often called the Mann-Whitney U test. Clinical trials often use it when an outcome, such as days in hospital, is skewed, and psychology and biology use it for small samples. In machine learning, a common score of how well a classifier ranks cases is a scaled rank sum.</p>
+    <p>Many statistics degrees teach this test in a module on non-parametric methods, where it is often called the Mann-Whitney U test. Clinical trials often use it when an outcome, such as days in hospital, is skewed, and psychology and biology often use it for small samples. In machine learning, a common score of how well a classifier ranks cases is a scaled rank sum.</p>
   </div>
 </section>
 
