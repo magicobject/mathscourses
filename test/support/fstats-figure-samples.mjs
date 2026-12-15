@@ -1,6 +1,6 @@
 // One sample of each figure the Further Statistics library adds (src/book/fstats/figure-lib.mjs), shared by the unit
 // test (test-unit/fstats-figures.test.mjs) and the browser spec (test/fstats-figures.spec.ts).
-import { eventLine, barsWithMean, trialStrip, densityCurve, comparisonBars, horizontalBars, intervalStack, scatterWithGuides } from '../../src/book/fstats/figure-lib.mjs';
+import { eventLine, barsWithMean, trialStrip, densityCurve, twoNormalCurves, comparisonBars, horizontalBars, intervalStack, scatterWithGuides } from '../../src/book/fstats/figure-lib.mjs';
 
 // The chi-squared density with 4 degrees of freedom, written out here (the sample needs no library of its own).
 const chiSquaredFour = (x) => (x <= 0 ? 0 : (x * Math.exp(-x / 2)) / 4);
@@ -13,6 +13,7 @@ export const SAMPLES = {
   barsWithMean: () => barsWithMean({ table: [[0, 0.1], [1, 0.3], [2, 0.4], [3, 0.2]], mark: { at: 1.7, label: 'mean 1.7' }, xlabel: 'x', ...meta('bm') }),
   trialStrip: () => trialStrip({ outcomes: ['F', 'F', 'S', '?'], ...meta('ts') }),
   densityCurve: () => densityCurve({ fn: chiSquaredFour, second: chiSquaredTwo, legend: ['4 degrees of freedom', '2 degrees of freedom'], domain: [0, 16], shade: [{ from: 9.488, to: 16 }], marks: [{ x: 9.488, label: 'critical value 9.488' }], xticks: [0, 4, 8, 12, 16], xlabel: 'Value of the statistic', ...meta('dc') }),
+  twoNormalCurves: () => twoNormalCurves({ nullCurve: { mu: 0, sigma: 1 }, alternativeCurve: { mu: 2.5, sigma: 1 }, critical: 1.5, tail: 'upper', xlabel: 'Value of the statistic', xticks: [-4, -2, 0, 2, 4, 6], ...meta('tn') }),
   comparisonBars: () => comparisonBars({ categories: ['0', '1', '2', '3 or more'], observed: [18, 25, 11, 6], expected: [16.2, 24.3, 13.5, 6], xlabel: 'Number of goals', ...meta('cb') }),
   horizontalBars: () => horizontalBars({ categories: ['Lectures, distinction', 'Lectures, merit', 'Online, pass'], values: [3.6, 0.4, 1.25], xlabel: 'Contribution', ...meta('hb') }),
   intervalStack: () => intervalStack({ mu: 50, intervals: [[48.1, 51.9], [49.4, 53.2], [52.3, 56.1], [46.2, 49.8]], xlabel: 'Value of the mean', ...meta('is') }),

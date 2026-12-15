@@ -6,13 +6,15 @@
 //   trialStrip({ outcomes, labels })                a row of boxes, one per trial (F, S or ?)
 //   densityCurve({ fn, domain, shade, marks, second, third, legend })  a curve from its function, hatched areas,
 //                                                   marked values; a second curve dashed and a third dotted
+//   twoNormalCurves({ nullCurve, alternativeCurve, critical, tail })  two normal curves, the Type I area hatched one way
+//                                                   and the Type II area the other
 //   comparisonBars({ categories, observed, expected })  observed bars solid beside expected bars hatched
 //   horizontalBars({ categories, values })          one solid horizontal bar per named category (long names fit)
 //   intervalStack({ mu, intervals })                repeated confidence intervals against the true mean; a miss is dashed
 //   scatterWithGuides({ meanLines, meanPoint, residuals, lineOfXOnY, lineLabels })  a scatter diagram with dashed
 //                                                   mean lines, residuals to the given line and a line of x on y
 import { distributionBars, normalCurve, scatter, histogram } from '../stats/figure-lib.mjs';
-import { plane, label } from '../alevel/figure-lib.mjs';
+import { plane, label, HATCH_FILL, HATCH_STROKE } from '../alevel/figure-lib.mjs';
 
 export { distributionBars, normalCurve, scatter, histogram };
 
@@ -112,9 +114,10 @@ const anchoredAt = (at) => (at > 540 ? ['end', at - 8] : at < 180 ? ['start', at
 const CURVE_LOOKS = ['curve', 'curve-b', 'curve-c'];
 
 /** Any density (or other curve) drawn from its function over `domain`, with up to two more curves (dashed, then
- * dotted) and a legend naming each, hatched areas under the first curve (data-from/data-to), and marked x values
+ * dotted) and a legend naming each, hatched areas under the first curve (data-from/data-to), areas under the second
+ * curve hatched the other way (shadeSecond, the Type II area of twoNormalCurves), and marked x values
  * (data-mark) such as a critical value. The vertical scale is not labelled: a density's height is rarely read. */
-export function densityCurve({ fn, domain, shade = [], marks = [], second, third, legend, xticks, ymax, xlabel, ylabel = '', id, title, desc }) {
+export function densityCurve({ fn, domain, shade = [], shadeSecond = [], marks = [], second, third, legend, xticks, ymax, xlabel, ylabel = '', id, title, desc }) {
   requireMeta('densityCurve', { id, title, desc });
   if (typeof fn !== 'function') throw new Error('densityCurve: fn must be a function of x');
   if (!Array.isArray(domain) || domain.length !== 2 || !domain.every(Number.isFinite) || !(domain[1] > domain[0])) throw new Error('densityCurve: domain must be [from, to], running upwards');
@@ -136,6 +139,17 @@ export function densityCurve({ fn, domain, shade = [], marks = [], second, third
     if (from < xmin || to > xmax) throw new Error(`densityCurve: the shaded region ${from} to ${to} is outside the domain`);
     p.shade(fn, () => 0, from, to, { cls: 'shade-hatch' });
     p.raw(`<g class="shaded-region" data-from="${num(from)}" data-to="${num(to)}"></g>`);
+  }
+  if (shadeSecond.length > 0 && !second) throw new Error('densityCurve: shadeSecond needs a second curve');
+  for (const { from = xmin, to = xmax } of shadeSecond) {
+    if (!Number.isFinite(from) || !Number.isFinite(to) || !(to > from)) throw new Error('densityCurve: a shaded region must run upwards');
+    if (from < xmin || to > xmax) throw new Error(`densityCurve: the shaded region ${from} to ${to} is outside the domain`);
+    p.defs(`<pattern id="${id}-hatch-b" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="12" height="12" fill="${HATCH_FILL}"/><line x1="0" y1="0" x2="0" y2="12" stroke="${HATCH_STROKE}" stroke-width="3"/></pattern>`);
+    const points = [];
+    for (let i = 0; i <= 240; i += 1) { const x = from + ((to - from) * i) / 240; points.push(`${fmt(p.X(x))},${fmt(p.Y(second(x)))}`); }
+    points.push(`${fmt(p.X(to))},${fmt(bottom)}`, `${fmt(p.X(from))},${fmt(bottom)}`);
+    p.raw(`<polygon class="shade-hatch-b" fill="url(#${id}-hatch-b)" points="${points.join(' ')}"/>`);
+    p.raw(`<g class="shaded-region-b" data-from="${num(from)}" data-to="${num(to)}"></g>`);
   }
   curves.forEach((curve, i) => p.curve(curve, { cls: CURVE_LOOKS[i], samples: 400 }));
   p.raw(`<line class="axis" x1="${fmt(p.X(xmin))}" y1="${fmt(bottom)}" x2="${fmt(p.X(xmax))}" y2="${fmt(bottom)}"/>`);
@@ -162,6 +176,39 @@ export function densityCurve({ fn, domain, shade = [], marks = [], second, third
     p.raw(`<text class="svg-t small" x="${fmt(608)}" y="${fmt(y)}" text-anchor="end">${label(text)}</text>`);
   });
   return p.svg({ id, title, desc }).replace('<svg class="graph-svg"', `<svg class="graph-svg stats-fig" data-figure="densityCurve" data-curves="${curves.length}"`);
+}
+
+const normalDensity = ({ mu, sigma }) => (x) => Math.exp(-(((x - mu) / sigma) ** 2) / 2) / (sigma * Math.sqrt(2 * Math.PI));
+
+/** The sampling distribution of a test statistic if H0 is true (solid) and if H1 is true (dashed), with a marked
+ * critical value. The Type I error area (under the H0 curve, in the critical region) is hatched one way and the
+ * Type II error area (under the H1 curve, outside the critical region) the other, so the two can be told apart without
+ * colour. `tail` is 'upper' when H1 says the mean is larger (the critical region is on the right) or 'lower'. Each
+ * curve is { mu, sigma }; the picture runs four standard deviations beyond the two means. */
+export function twoNormalCurves({ nullCurve, alternativeCurve, critical, tail = 'upper', xlabel, xticks, id, title, desc }) {
+  requireMeta('twoNormalCurves', { id, title, desc });
+  for (const curve of [nullCurve, alternativeCurve]) {
+    if (!curve || !Number.isFinite(curve.mu) || !Number.isFinite(curve.sigma) || !(curve.sigma > 0)) throw new Error('twoNormalCurves: each curve needs a mean mu and a standard deviation sigma above 0');
+  }
+  if (tail !== 'upper' && tail !== 'lower') throw new Error('twoNormalCurves: tail must be "upper" or "lower"');
+  const low = Math.min(nullCurve.mu - 4 * nullCurve.sigma, alternativeCurve.mu - 4 * alternativeCurve.sigma);
+  const high = Math.max(nullCurve.mu + 4 * nullCurve.sigma, alternativeCurve.mu + 4 * alternativeCurve.sigma);
+  if (!Number.isFinite(critical) || critical <= low || critical >= high) throw new Error('twoNormalCurves: the critical value is outside the picture');
+  const isUpper = tail === 'upper';
+  return densityCurve({
+    fn: normalDensity(nullCurve),
+    second: normalDensity(alternativeCurve),
+    legend: ['H0 true', 'H1 true'],
+    domain: [low, high],
+    shade: [isUpper ? { from: critical, to: high } : { from: low, to: critical }],
+    shadeSecond: [isUpper ? { from: low, to: critical } : { from: critical, to: high }],
+    marks: [{ x: critical, label: 'critical value' }],
+    xticks,
+    xlabel,
+    id,
+    title,
+    desc,
+  }).replace('data-figure="densityCurve"', 'data-figure="twoNormalCurves"');
 }
 
 /** Observed frequencies (solid bars) beside expected ones (hatched bars), one pair per category, so the gap between

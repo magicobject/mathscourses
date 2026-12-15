@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import * as fstats from '../src/book/fstats/figure-lib.mjs';
 import * as stats from '../src/book/stats/figure-lib.mjs';
-import { eventLine, barsWithMean, trialStrip, densityCurve, comparisonBars, horizontalBars, intervalStack, scatterWithGuides } from '../src/book/fstats/figure-lib.mjs';
+import { eventLine, barsWithMean, trialStrip, densityCurve, twoNormalCurves, comparisonBars, horizontalBars, intervalStack, scatterWithGuides } from '../src/book/fstats/figure-lib.mjs';
 import { SAMPLES } from '../test/support/fstats-figure-samples.mjs';
 
 const meta = (id) => ({ id, title: 'A figure', desc: 'What it shows, in words.' });
@@ -91,6 +91,27 @@ test('the density curve draws each curve in its own line style, hatches the area
   assert.throws(() => densityCurve({ fn: one, domain: [0, 1], marks: [{ x: 3, label: 'c' }], xlabel: 'x', ...meta('u') }), /outside/);
   assert.throws(() => densityCurve({ fn: one, domain: [0, 1], marks: [{ x: 0.5 }], xlabel: 'x', ...meta('u') }), /label/);
   assert.throws(() => densityCurve({ fn: one, domain: [0, 1], xlabel: 'x', id: 'u', title: '', desc: 'd' }), /title/);
+});
+
+test('two normal curves hatch the Type I area under the first curve and the Type II area under the second, the other way', () => {
+  const svg = SAMPLES.twoNormalCurves();
+  assert.match(svg, /data-figure="twoNormalCurves" data-curves="2"/);
+  assert.equal((svg.match(/<polygon class="shade-hatch" fill="url\(#tn-hatch\)"/g) ?? []).length, 1, 'the Type I area');
+  assert.equal((svg.match(/<polygon class="shade-hatch-b" fill="url\(#tn-hatch-b\)"/g) ?? []).length, 1, 'the Type II area');
+  assert.match(svg, /patternTransform="rotate\(-45\)"/, 'hatched the other way');
+  assert.match(svg, /class="shaded-region" data-from="1.5" data-to="6.5"/);
+  assert.match(svg, /class="shaded-region-b" data-from="-4" data-to="1.5"/);
+  assert.deepEqual(numbers(svg, 'data-mark'), [1.5]);
+  assert.match(svg, /data-legend="2"/);
+  const lower = twoNormalCurves({ nullCurve: { mu: 10, sigma: 2 }, alternativeCurve: { mu: 6, sigma: 2 }, critical: 8, tail: 'lower', xlabel: 'x', ...meta('lo') });
+  assert.match(lower, /class="shaded-region" data-from="-2" data-to="8"/, 'the lower tail is the Type I area');
+  assert.match(lower, /class="shaded-region-b" data-from="8" data-to="18"/);
+  const curve = { mu: 0, sigma: 1 };
+  assert.throws(() => twoNormalCurves({ nullCurve: curve, alternativeCurve: curve, critical: 9, xlabel: 'x', ...meta('t') }), /outside the picture/);
+  assert.throws(() => twoNormalCurves({ nullCurve: { mu: 0, sigma: 0 }, alternativeCurve: curve, critical: 1, xlabel: 'x', ...meta('t') }), /standard deviation/);
+  assert.throws(() => twoNormalCurves({ nullCurve: curve, alternativeCurve: curve, critical: 1, tail: 'both', xlabel: 'x', ...meta('t') }), /tail/);
+  assert.throws(() => twoNormalCurves({ nullCurve: curve, alternativeCurve: curve, critical: 1, xlabel: 'x', id: 't', title: '', desc: 'd' }), /title/);
+  assert.throws(() => densityCurve({ fn: (x) => x, domain: [0, 1], shadeSecond: [{ from: 0, to: 1 }], xlabel: 'x', ...meta('u') }), /second curve/);
 });
 
 test('comparison bars put an observed bar beside a hatched expected bar for every category, with a key', () => {
@@ -202,6 +223,7 @@ const PINNED = {
   horizontalBars: 'fab027d0c8a8bf54',
   intervalStack: 'fa05b3bc3bab1aa9',
   scatterWithGuides: '4fbc50f4d130a8c8',
+  twoNormalCurves: '6eab2d77da2847a1',
 };
 
 test('every added figure is deterministic and its output is pinned', () => {
