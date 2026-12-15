@@ -31,6 +31,12 @@ export const PAGES: SitePage[] = [
     heading: /Choose a maths course/i,
   },
   {
+    path: '/parents.html',
+    navLabel: 'Parents',
+    titleContains: 'For Parents and Carers',
+    heading: /Helping your teenager with maths/i,
+  },
+  {
     path: '/teachers.html',
     navLabel: 'Teachers',
     titleContains: 'For Teachers',
@@ -63,4 +69,19 @@ export const SELF_PACED_PAGE: SitePage = {
   heading: /Why self-paced learning is important/i,
 };
 
-export const ALL_PAGES: SitePage[] = [...PAGES, PRIVACY_PAGE, CONTACT_PAGE, SELF_PACED_PAGE];
+/** The two pages for parents reached from the Parents page, not from the main menu. */
+export const PARENTS_TALK_PAGE: SitePage = {
+  path: '/parents-hate-maths.html',
+  navLabel: 'I hate maths',
+  titleContains: 'I Hate Maths',
+  heading: /When your teenager says/i,
+};
+
+export const PARENTS_HOMEWORK_PAGE: SitePage = {
+  path: '/parents-homework.html',
+  navLabel: 'Homework',
+  titleContains: 'Homework Without the Battle',
+  heading: /Homework without the battle/i,
+};
+
+export const ALL_PAGES: SitePage[] = [...PAGES, PRIVACY_PAGE, CONTACT_PAGE, SELF_PACED_PAGE, PARENTS_TALK_PAGE, PARENTS_HOMEWORK_PAGE];
