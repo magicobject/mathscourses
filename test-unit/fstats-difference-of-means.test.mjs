@@ -490,7 +490,8 @@ test('the university paragraph is 40 to 80 words, hedged, names no institution a
   assert.ok(words >= 40 && words <= 80, `${words} words`);
   assert.doesNotMatch(section, /<a |University of|College|Oxford|Cambridge/);
   assert.match(section, /\b(often|commonly|can)\b/);
-  for (const topic of [/A\/B testing/i, /clinical trials/i, /treatment group with a control group/i, /policy evaluation in economics/i, /psychology/i]) assert.match(section, topic);
+  for (const topic of [/clinical trials/i, /treatment group with a control group/i, /policy evaluation in economics/i, /psychology/i]) assert.match(section, topic);
+  assert.doesNotMatch(section, /A\/B testing/i, 'A/B testing is on the large-sample-tests page only');
   assert.doesNotMatch(section, /\b(every|all|always|never)\b/i, 'hedged: no universal claim');
 });
 
