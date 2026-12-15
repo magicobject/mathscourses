@@ -174,6 +174,7 @@ Read on 14 Dec 2026, at source (section 1): every board's A-level and AS specifi
 Still open (neither blocks a topic):
 1. The standard-print Edexcel booklet (only the large-print edition is public); its table layout is taken from that edition.
 2. A full comparison of every board's Spearman and Wilcoxon table with exact values. The course generates exact values (plan E5) and no question sits near a critical value, so a board's rounding convention cannot change an answer.
+   - Wilcoxon signed-rank (checked 15 Dec 2026, `sign-wilcoxon`): the generated table (the largest T with P(T &le; t) at most the level, from all 2<sup>n</sup> sign patterns) agrees with every OCR A booklet entry recorded in `test-unit/fixtures/fstats-critical-values.json` (n = 6 to 10, one-tail 5%, 2.5%, 1% and 0.5%, including the dash for n = 6 at 1%). No disagreement found. Rows 11 to 20 and MEI's single-sample table were not compared entry by entry; every cell the page uses sits at least 0.0005 from its level on both sides, so a rounding convention cannot change an answer there.
 
 ## 8. Old ids (alevel-statistics-syllabus.md section 6) and where they went
 
