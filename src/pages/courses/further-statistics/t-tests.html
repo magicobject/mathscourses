@@ -1,0 +1,913 @@
+<main class="book strand-fs-testing" data-calc="scientific" data-book-page="topic" data-topic="t-tests">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Hypothesis tests &middot; Part 2</span>
+      <h1>The t-distribution: small samples</h1>
+      <p class="lead">A chemist measures the melting point of a new compound eight times. Eight values are too few for the central limit theorem, and the standard deviation is not known, so the estimate s has to stand in for it. With so few values, s can be well off, and the normal distribution makes an interval too narrow and a test too keen to reject. This page shows why, and how the t-distribution puts it right when the population is normal. It reads the t table, builds confidence intervals with t, carries out the one-sample t-test, says what the test assumes and how to choose between z and t, and then works backwards from an interval to the sample.</p>
+      <p class="where-use"><b>Where you will use this:</b> in the pages on paired and two-sample t-tests and on tests for variances, which build on the t-distribution and its table. At university, the t-test is the standard test in laboratory and clinical reports.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Statistics</a> <span aria-hidden="true">/</span> <span>The t-distribution: small samples</span></nav>
+    {page-facts}
+    <p><b>The letters on this page.</b> A population has mean {m:mu} and standard deviation {m:sigma}. {m:n} is the size of a random sample, {m:bar(X)} is the sample mean as a random variable and {m:bar(x)} is its value for one sample. {m:s} is the estimate of {m:sigma} from a sample, found with divisor {m:n-1}. {m:Z} is a standard normal variable, with {m:Z sim N(0, 1)}, and {m:z} is a value of it. {m:T} is a variable with a t-distribution, and {m:t} is a value of it: a test statistic worked out from a sample, or a percentage point read from the table. {m:nu} (the Greek letter nu) is the number of degrees of freedom, and for one sample {m:nu=n-1}. {m:H_0} is the null hypothesis, which claims a value of {m:mu}, and {m:H_1} is the alternative hypothesis.</p>
+    <p><b>What to watch for.</b> In a hypothesis, {m:mu} is the population mean, never the sample mean. The t-distribution needs a normal population: say so every time you use it.</p>
+    <p><b>Who needs this page.</b> This page is for AQA, Edexcel and OCR MEI. OCR A does not teach the t-distribution, so OCR A students can skip it.</p>
+    <p><b>Reading the table.</b> The table of percentage points of the t-distribution is in a box you can open in lesson 2. Each row is a number of degrees of freedom, and each column a probability in the upper tail.</p>
+    {/page-facts}
+    <div class="key">
+      <p><b>Enough of the large-sample test for this page.</b> You may not have met it yet: AQA does not teach the page <a href="large-sample-tests.html">Testing a mean with a large sample</a>, and lesson 4 below goes through the steps again.</p>
+      <p>When {m:sigma} is unknown, the standard error {m:frac(sigma, sqrt(n))} is estimated by {m:frac(s, sqrt(n))}. A test of a claimed mean measures the gap between the sample mean and the claim in estimated standard errors, and compares that with a critical value. For a large sample the critical value comes from the normal distribution. This page is about what changes when the sample is small.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="2.53" data-mode="value">
+      <p class="qtext">A random sample of 9 values has a sum of squared deviations from the mean of 51.2. Find the estimate {m:s} of the standard deviation. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Divide the sum of squared deviations by one less than the sample size.</li><li>Then take the square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.39;2.385">That divides by 9, the sample size. The estimate {m:s} uses divisor {m:n-1}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:s^2=frac(51.2, 8)=6.4}, so {m:s=sqrt(6.4)=2.5298}, which is 2.53 to 3 significant figures.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A population is normal with a known standard deviation. Which value of {m:z} does a 95% confidence interval for its mean use?</p>
+      <ul class="options">
+        <li data-why="That has 5% above it. A 95% interval leaves 2.5% in each tail, which needs a value further from 0.">1.645</li>
+        <li data-correct>1.960</li>
+        <li data-why="That leaves 0.5% in each tail, which is the value for a 99% interval.">2.576</li>
+      </ul>
+      <ol class="ladder"><li>A 95% interval leaves 5% outside, split between two tails.</li><li>Use the inverse normal function, or the table of normal percentage points.</li></ol>
+      <div class="solution">
+        <p>Each tail has 2.5%, and the value with 0.025 above it is 1.960, to 3 decimal places.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="1.5" data-mode="value">
+      <p class="qtext">A population is normal with a known standard deviation of 8. A random sample of 16 values has a mean of 47, and the null hypothesis is {m:mu=44}. Find the test statistic {m:z}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The standard error is the standard deviation divided by the square root of the sample size.</li><li>Divide the gap between the sample mean and the claimed mean by the standard error.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.375;0.38;3/8">That divides by the standard deviation of one value, 8. Divide by the standard error, which is smaller.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu=44}. The standard error is {m:frac(8, sqrt(16))=2}, so {m:z=frac(47-44, 2)=1.5}.</p>
+      </div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="13.8" data-mode="value">
+      <p class="qtext">A 95% confidence interval for a mean is 12.4 to 15.2. Find the sample mean it was built from. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>An interval is the sample mean plus and minus the same half-width.</li><li>So the sample mean is halfway between the two limits.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.4">That is the half-width. The sample mean is the midpoint of the interval.</li>
+        <li data-if="2.8">That is the width of the interval. The sample mean is the midpoint.</li>
+      </ul>
+      <div class="solution">
+        <p>The midpoint is {m:frac(12.4+15.2, 2)=13.8}.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="0.1151" data-mode="value">
+      <p class="qtext">For a standard normal variable {m:Z}, find {m:P(Z < -1.2)}. Give your answer to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Use the normal distribution function of your calculator.</li><li>Which side of the value does the question ask about?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.8849">That is the probability that {m:Z} is above the value. The question asks for the probability below.</li>
+        <li data-if="0.2301">That doubles the tail, as a two-tailed p-value does. This question asks for one tail only.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:P(Z < -1.2)=0.11507}, which is 0.1151 to 4 decimal places.</p>
+      </div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Small samples: why the normal is not enough</h2>
+    <p><b>An example first.</b> An engineer measures the length of a metal pin four times and wants to know how far the mean could be from the true length. The standard deviation {m:sigma} of the measurements is not known, so it has to be estimated by {m:s}. From a large sample, {m:s} is close to {m:sigma}. From four values it can be much too small or much too large, and that extra uncertainty has to go somewhere.</p>
+    <figure class="figure-lg">{fig:t-tests-curves}<figcaption>The standard normal curve (solid) against the t-distribution with 8 degrees of freedom (dashed) and with 2 degrees of freedom (dotted). The fewer the degrees of freedom, the lower the peak and the heavier the tails.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> with a small sample and {m:sigma} unknown, the standardised mean has a t-distribution, not a normal one.</p>
+      <ul class="tick">
+        <li>With {m:s} in place of {m:sigma}, the statistic is {m:T=frac(bar(X)-mu, s/sqrt(n))}. Here {m:s} changes from sample to sample as well as {m:bar(X)}.</li>
+        <li>So {m:T} varies more than a standard normal variable: values far from 0 are more likely. Its distribution has heavier tails.</li>
+        <li>If the population is normal, {m:T} has the {term:t-distribution|t-distribution} with {m:nu=n-1} degrees of freedom. This is exact for any sample size, not an approximation.</li>
+        <li>The t-distribution is symmetrical about 0, like the standard normal. The more degrees of freedom, the closer it is to the standard normal.</li>
+        <li>The population must be normal. For a small sample from a skewed population, neither the normal nor the t-distribution can be relied on.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: s from four values</h3>
+      <p>Four measurements of the length of a metal pin, in mm, are 12.1, 12.7, 11.8 and 12.6. Find {m:s}, and the number of degrees of freedom of the t-distribution for the mean.</p>
+      <ol class="steps"><li>The sample mean is {m:frac(49.2, 4)=12.3}.</li><li>The deviations from the mean are &minus;0.2, 0.4, &minus;0.5 and 0.3, and their squares add up to {m:0.04+0.16+0.25+0.09=0.54}.</li><li>{m:s^2=frac(0.54, 3)=0.18}, so {m:s=sqrt(0.18)=0.4243} mm.</li><li>There are {m:nu=4-1=3} degrees of freedom. Another four measurements could well give an {m:s} twice as large, or half as large.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: why not z?</h3>
+      <p>A random sample of 5 values comes from a normal population with {m:sigma} unknown. Why should a 95% interval for the mean not use 1.96?</p>
+      <ol class="steps"><li>The value 1.96 assumes that the standard error is known exactly. Here it is estimated from {m:s}, and {m:s} from 5 values can be far from {m:sigma}.</li><li>The statistic has the t-distribution with {m:nu=5-1=4} degrees of freedom, whose tails are heavier than the normal&rsquo;s.</li><li>So the value with 2.5% above it is larger than 1.96, and the interval should be wider. Lesson 2 shows how to read it from the table.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A random sample of 12 values comes from a normal population with {m:sigma} unknown. The sum of squared deviations from the sample mean is 26.4. Find {m:s^2} and the degrees of freedom.</p>
+      <ol class="steps"><li>The degrees of freedom are {m:nu=12-1=} <span class="blank" data-answers="11">___</span>.</li><li>The estimate of the variance is {m:s^2=frac(26.4, 11)=} <span class="blank" data-answers="2.4">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:nu=11} and {m:s^2=frac(26.4, 11)=2.4}. The divisor of {m:s^2} and the degrees of freedom are the same number.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: small samples</h2>
+    <div class="q" data-answers="22" data-mode="value">
+      <p class="qtext">A random sample of 23 values comes from a normal population with {m:sigma} unknown. How many degrees of freedom does the t-distribution for its mean have? Type the whole number.</p>
+      <ol class="ladder"><li>The degrees of freedom are the divisor used for {m:s^2}.</li><li>Take one away from the sample size.</li></ol>
+      <ul class="wrong">
+        <li data-if="23">That is the sample size. For one sample the degrees of freedom are one less.</li>
+        <li data-if="24">That adds one. The degrees of freedom are one less than the sample size.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:nu=n-1=23-1=22}.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="0.689" data-mode="value">
+      <p class="qtext">A random sample of five values is 3.2, 4.1, 2.8, 3.9 and 4.5. Find {m:s}. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the mean, then the squared deviations from it, and add them.</li><li>Divide by one less than the sample size, then take the square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.616;0.62;0.6164">That divides by 5, the sample size. The estimate {m:s} uses divisor {m:n-1}.</li>
+      </ul>
+      <div class="solution">
+        <p>The mean is {m:frac(18.5, 5)=3.7}. The squared deviations add up to {m:0.25+0.16+0.81+0.04+0.64=1.9}, so {m:s^2=frac(1.9, 4)=0.475} and {m:s=0.68920}, which is 0.689 to 3 significant figures.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Compared with the standard normal curve, how does a t-distribution with few degrees of freedom differ?</p>
+      <ul class="options">
+        <li data-why="It is the other way round. Using s adds uncertainty, so extreme values are more likely, not less.">It has thinner tails</li>
+        <li data-why="Like the standard normal, it is symmetrical about 0. Positive and negative errors are equally likely.">It is not symmetrical</li>
+        <li data-correct>It has heavier tails and a lower peak</li>
+      </ul>
+      <ol class="ladder"><li>What does using {m:s} in place of {m:sigma} add?</li><li>Does that make values far from 0 more likely, or less?</li></ol>
+      <div class="solution">
+        <p>The extra uncertainty from {m:s} spreads the distribution out: the peak is lower and the tails are heavier.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">When does {m:frac(bar(X)-mu, s/sqrt(n))} have a t-distribution exactly?</p>
+      <ul class="options">
+        <li data-correct>When the sample is random and the population is normal</li>
+        <li data-why="A large sample makes the statistic close to normal, by the central limit theorem. It does not make it exactly t.">When the sample is large, whatever the population</li>
+        <li data-why="If &sigma; is known you do not need s at all, and the statistic with &sigma; is normal.">When {m:sigma} is known</li>
+      </ul>
+      <ol class="ladder"><li>The t-distribution is worked out from one assumption about the population.</li><li>Which assumption?</li></ol>
+      <div class="solution">
+        <p>The t-distribution is exact for a random sample from a normal population, whatever the sample size.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. The t-distribution and its table</h2>
+    <p><b>An example first.</b> The chemist&rsquo;s eight melting points give 7 degrees of freedom. For a 95% interval she needs the value of {m:t} with 2.5% above it in the t-distribution with 7 degrees of freedom. Calculators rarely give it, so it comes from a table, as chi-squared values do.</p>
+    <details class="table-box"><summary>The table of percentage points of the t-distribution</summary>
+    {table-t}
+    </details>
+    <figure class="figure-lg">{fig:t-tests-upper-tail}<figcaption>The t-distribution with 9 degrees of freedom. The hatched upper tail has an area of 5%, so the marked value is the one in the row for 9 and the column 0.05.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> the table gives, for {m:nu} degrees of freedom and an upper-tail probability {m:p}, the value {m:t} with {m:P(T>t)=p}.</p>
+      <ul class="tick">
+        <li>Go to the row {m:nu=n-1}, then the column for the tail probability.</li>
+        <li>The distribution is symmetrical, so {m:P(T < -t)=p} too. A lower-tail value is the negative of the table&rsquo;s.</li>
+        <li>A two-tailed test at the 5% level, or a 95% interval, splits the 5% into two tails: use the column 0.025. A one-tailed test at 5% uses the column 0.05.</li>
+        <li>In the same way, the 1% level uses the column 0.01 for one tail and 0.005 for two tails, or for a 99% interval.</li>
+        <li>Down a column the values shrink towards the normal values: the last row, for 120 degrees of freedom, is close to the normal table.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a 95% value</h3>
+      <p>Find the value {m:t} with {m:P(T>t)=0.025} for 7 degrees of freedom, and say what it means.</p>
+      <ol class="steps"><li>Go to the row 7 and the column 0.025: {m:t=2.365}.</li><li>By symmetry, {m:P(T < -2.365)=0.025} too, so {m:P(-2.365 < T < 2.365)=0.95}.</li><li>The normal value is 1.96, so the t value is noticeably larger: a small sample gives a wider interval.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a two-tailed test at 1%</h3>
+      <p>A two-tailed test at the 1% level uses a random sample of 12 values from a normal population. Find the critical values.</p>
+      <ol class="steps"><li>There are {m:nu=12-1=11} degrees of freedom.</li><li>Two tails at 1% put 0.5% in each tail, so use the column 0.005: {m:t=3.106}.</li><li>The critical values are &plusmn;3.106. The normal values would be &plusmn;2.576.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A 95% interval is to be built from a random sample of 20 values from a normal population. Find the row and the value of {m:t}.</p>
+      <ol class="steps"><li>The degrees of freedom are {m:nu=20-1=} <span class="blank" data-answers="19">___</span>.</li><li>A 95% interval uses the column 0.025, and in that row the table gives 2.093.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:nu=19}, and the row for 19 in the column 0.025 gives 2.093.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the t-distribution and its table</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">Using the table, which is the value {m:t} with {m:P(T>t)=0.05} for 5 degrees of freedom?</p>
+      <ul class="options">
+        <li data-why="That is in the column 0.1. The question asks for 5% above, so use the column 0.05.">1.476</li>
+        <li data-correct>2.015</li>
+        <li data-why="That is in the column 0.025, which has 2.5% above it.">2.571</li>
+      </ul>
+      <ol class="ladder"><li>Go to the row for 5.</li><li>Which column has 0.05 above the value?</li></ol>
+      <div class="solution">
+        <p>The row 5 and the column 0.05 give 2.015.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A two-tailed test at the 5% level uses a random sample of 16 values from a normal population. Using the table, which is the positive critical value?</p>
+      <ul class="options">
+        <li data-why="That is the row for 16. The degrees of freedom are one less than the sample size.">2.120</li>
+        <li data-correct>2.131</li>
+        <li data-why="That is the column 0.05, for one tail. A two-tailed test at 5% uses the column 0.025.">1.753</li>
+      </ul>
+      <ol class="ladder"><li>Find the degrees of freedom first.</li><li>Split the 5% between two tails to find the column.</li></ol>
+      <div class="solution">
+        <p>{m:nu=15}, and the column 0.025 gives 2.131.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">As the number of degrees of freedom increases, what happens to the values in a column of the t table?</p>
+      <ul class="options">
+        <li data-why="The values go down, not up. More data means s is a better estimate, so less allowance is needed.">They grow without limit</li>
+        <li data-correct>They get closer to the matching values of the normal table</li>
+        <li data-why="The values change from row to row. Fewer degrees of freedom give heavier tails and larger values.">They stay the same</li>
+      </ul>
+      <ol class="ladder"><li>What happens to {m:s} as the sample grows?</li><li>Which distribution does the t-distribution approach?</li></ol>
+      <div class="solution">
+        <p>With more degrees of freedom, {m:s} is closer to {m:sigma}, and the t-distribution gets closer to the standard normal.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="0.9" data-mode="value">
+      <p class="qtext">For 10 degrees of freedom, the table gives {m:P(T > 1.812)=0.05}. Find {m:P(-1.812 < T < 1.812)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The distribution is symmetrical, so the lower tail has the same probability as the upper tail.</li><li>Take both tails away from the whole probability of 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.95">That takes away one tail only. The middle part leaves a tail on each side.</li>
+        <li data-if="0.1">That is the two tails together. The question asks for the middle part.</li>
+      </ul>
+      <div class="solution">
+        <p>Each tail has 0.05, so the middle part is {m:1-2*0.05=0.9}.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Confidence intervals with t</h2>
+    <p><b>An example first.</b> The chemist&rsquo;s eight melting points have a mean and an {m:s}. She builds the interval as on the page on <a href="confidence-intervals.html">confidence intervals</a>, the sample mean plus and minus a multiple of the standard error, with two changes: {m:s} in place of {m:sigma}, and a t value in place of the z value.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a confidence interval for {m:mu} from a small random sample of a normal population, with {m:sigma} unknown, is</p>
+      <ul class="tick">
+        <li>{md:bar(x) +- t frac(s, sqrt(n))}</li>
+        <li>{m:t} comes from the row {m:nu=n-1}. A 95% interval uses the column 0.025, a 99% interval the column 0.005 and a 90% interval the column 0.05.</li>
+        <li>The t value is larger than the z value for the same level, so the interval is wider. That is the price of not knowing {m:sigma}.</li>
+        <li>State the assumptions: the sample is random, and the population is normal.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: eight melting points</h3>
+      <p>Eight measurements of the melting point of a compound, in &deg;C, are 61.2, 60.8, 61.5, 60.9, 61.1, 61.4, 60.7 and 61.2. Assuming the measurements are a random sample from a normal population, find a 95% confidence interval for the mean melting point.</p>
+      <ol class="steps"><li>The sample mean is {m:frac(488.8, 8)=61.1}. The squared deviations add up to 0.56, so {m:s^2=frac(0.56, 7)=0.08} and {m:s=0.2828}.</li><li>The standard error is {m:frac(0.2828, sqrt(8))=0.1}.</li><li>There are 7 degrees of freedom, and the column 0.025 gives {m:t=2.365}. The half-width is {m:2.365*0.1=0.2365}.</li><li>The limits are {m:61.1-0.2365=60.8635} and {m:61.1+0.2365=61.3365}, so the interval is 60.86 to 61.34 &deg;C.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a 99% interval from a summary</h3>
+      <p>A random sample of 6 values from a normal population has a mean of 24.3 and {m:s=1.8}. Find a 99% confidence interval for the mean.</p>
+      <ol class="steps"><li>The standard error is {m:frac(1.8, sqrt(6))=0.73485}.</li><li>There are 5 degrees of freedom, and a 99% interval uses the column 0.005: {m:t=4.032}. The half-width is {m:4.032*0.73485=2.9629}.</li><li>The limits are {m:24.3-2.9629=21.337} and {m:24.3+2.9629=27.263}, so the interval is 21.3 to 27.3, to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A random sample of 9 values from a normal population has a mean of 15.2 and {m:s=2.4}. Find the upper limit of a 95% confidence interval for the mean.</p>
+      <ol class="steps"><li>The standard error is {m:frac(2.4, sqrt(9))=frac(2.4, 3)=} <span class="blank" data-answers="0.8">___</span>.</li><li>There are 8 degrees of freedom and the column 0.025 gives {m:t=2.306}, so the half-width is {m:2.306*0.8=} <span class="blank" data-answers="1.8448">___</span>.</li><li>The upper limit is {m:15.2+1.8448=} <span class="blank" data-answers="17.0448">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(2.4, 3)=0.8}, {m:2.306*0.8=1.8448} and {m:15.2+1.8448=17.0448}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: confidence intervals with t</h2>
+    <div class="q" data-answers="46.5" data-mode="value">
+      <p class="qtext">The masses, in grams, of 12 randomly chosen strawberries have a mean of 48.6 and {m:s=3.3}. The masses are normally distributed. Find the lower limit of a 95% confidence interval for the mean mass. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the standard error, and the t value from the row for the degrees of freedom.</li><li>Take the half-width away from the sample mean.</li></ol>
+      <ul class="wrong">
+        <li data-if="46.7;46.73;46.733">That uses 1.96 from the normal table. With {m:sigma} unknown and a small sample, use the t table.</li>
+        <li data-if="41.3;41.34;41.3367">That uses {m:s} in place of the standard error. Divide {m:s} by the square root of the sample size first.</li>
+      </ul>
+      <div class="solution">
+        <p>The standard error is {m:frac(3.3, sqrt(12))=0.95263}. There are 11 degrees of freedom and the column 0.025 gives {m:t=2.201}, so the half-width is {m:2.201*0.95263=2.0967}. The lower limit is {m:48.6-2.0967=46.503}, which is 46.5 to 3 significant figures.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="8.04" data-mode="value">
+      <p class="qtext">The times, in minutes, that 5 randomly chosen volunteers take to fold a paper crane have a mean of 7.42 and {m:s=0.65}. The times are normally distributed. Find the upper limit of a 90% confidence interval for the mean time. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>A 90% interval leaves 5% in each tail. Which column is that?</li><li>Add the half-width to the sample mean.</li></ol>
+      <ul class="wrong">
+        <li data-if="7.9;7.898">That uses 1.645 from the normal table. With {m:sigma} unknown and a small sample, use the t table.</li>
+        <li data-if="8.23;8.227">That uses the column 0.025, which is for a 95% interval. A 90% interval uses the column 0.05.</li>
+      </ul>
+      <div class="solution">
+        <p>The standard error is {m:frac(0.65, sqrt(5))=0.29069}. There are 4 degrees of freedom and the column 0.05 gives {m:t=2.132}, so the half-width is {m:2.132*0.29069=0.61975}. The upper limit is {m:7.42+0.61975=8.0397}, which is 8.04 to 3 significant figures.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The same small sample gives a 95% interval with t and, wrongly, one with z. Which is wider?</p>
+      <ul class="options">
+        <li data-why="The z value is smaller than the t value, so the z interval is narrower. It claims more precision than the data give.">The z interval</li>
+        <li data-why="The two use different multiples of the same standard error, so they cannot be the same width.">They are the same width</li>
+        <li data-correct>The t interval</li>
+      </ul>
+      <ol class="ladder"><li>Compare the t value and the z value for the same level.</li><li>The larger multiple gives the wider interval.</li></ol>
+      <div class="solution">
+        <p>The t value is larger than 1.96, so the t interval is wider.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">An interval is built with t from a random sample of 26 values. Which row of the table is used?</p>
+      <ul class="options">
+        <li data-why="That is the sample size. The degrees of freedom are one less.">26</li>
+        <li data-correct>25</li>
+        <li data-why="That adds one. The degrees of freedom are the divisor of s squared, one less than the sample size.">27</li>
+      </ul>
+      <ol class="ladder"><li>What is the divisor of {m:s^2}?</li></ol>
+      <div class="solution">
+        <p>{m:nu=n-1}, so the row for 25.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. The one-sample t-test</h2>
+    <p><b>An example first.</b> A seed company says that its cress seeds sprout in 30 hours on average, and a gardener thinks they are quicker. She times 10 seeds. The test is the one you know, with {m:s} in place of {m:sigma}, and with the critical value read from the t table instead of the normal table.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the {term:one-sample-t-test|one-sample t-test} of {m:H_0}: {m:mu} equal to a claimed value uses the {term:test-statistic|test statistic}</p>
+      <ul class="tick">
+        <li>{md:t=frac(bar(x)-mu, s/sqrt(n))}</li>
+        <li>Compare it with the critical value from the row {m:nu=n-1}. A one-tailed test uses the column of its level. A two-tailed test uses the column of half its level, with a critical value in each tail.</li>
+        <li>If {m:H_1} says the mean is smaller than the claim, the critical value is negative: reject {m:H_0} if {m:t} is below it.</li>
+        <li>Write the conclusion in context: &ldquo;There is evidence at the 5% level to suggest that &hellip;&rdquo;, or &ldquo;There is not enough evidence at the 5% level to suggest that &hellip;&rdquo;.</li>
+        <li>State the assumptions: the sample is random, and the population is normal.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a one-tailed test</h3>
+      <p>A seed company says that its cress seeds sprout in 30 hours on average, and a gardener thinks they are quicker. The sprouting times of a random sample of 10 seeds have a mean of 28.9 hours and {m:s=1.6}. The times are normally distributed. Test, at the 5% level, whether the mean sprouting time is less than 30 hours.</p>
+      <ol class="steps"><li>{m:H_0}: {m:mu=30} and {m:H_1}: {m:mu<30}.</li><li>The standard error is {m:frac(1.6, sqrt(10))=0.50596}, so {m:t=frac(28.9-30, 0.50596)=-2.174}.</li><li>There are 9 degrees of freedom. One tail at 5% uses the column 0.05: 1.833, so the critical value is {m:-1.833}.</li><li>{m:-2.174<-1.833}, so reject {m:H_0}.</li></ol>
+      <p>There is evidence at the 5% level to suggest that the mean sprouting time is less than 30 hours. This assumes the sample is random and the sprouting times are normal.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a two-tailed test</h3>
+      <p>A machine fills cartons of juice with 100 ml on average. The volumes of a random sample of 15 cartons have a mean of 102.4 ml and {m:s=4.8}. The volumes are normally distributed. Test, at the 5% level, whether the mean volume is different from 100 ml.</p>
+      <ol class="steps"><li>{m:H_0}: {m:mu=100} and {m:H_1}: {m:mu != 100}.</li><li>The standard error is {m:frac(4.8, sqrt(15))=1.2394}, so {m:t=frac(102.4-100, 1.2394)=1.936}.</li><li>There are 14 degrees of freedom. Two tails at 5% use the column 0.025: the critical values are &plusmn;2.145.</li><li>{m:1.936<2.145}, so do not reject {m:H_0}.</li></ol>
+      <p>There is not enough evidence at the 5% level to suggest that the mean volume is different from 100 ml.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A plant food maker says that its food makes seedlings grow 50 mm in a week on average, and a grower thinks it is more. A random sample of 16 seedlings has a mean growth of 52.1 mm and {m:s=3.2}. The growths are normally distributed. Test at the 5% level.</p>
+      <ol class="steps"><li>{m:H_0}: {m:mu=50} and {m:H_1}: {m:mu>50}. The standard error is {m:frac(3.2, sqrt(16))=frac(3.2, 4)=} <span class="blank" data-answers="0.8">___</span>.</li><li>The test statistic is {m:t=frac(52.1-50, 0.8)=} <span class="blank" data-answers="2.625">___</span>.</li><li>There are 15 degrees of freedom, and the column 0.05 gives the critical value 1.753. The statistic is above it, so reject {m:H_0}: there is evidence at the 5% level to suggest that the mean growth is more than 50 mm.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(3.2, 4)=0.8} and {m:frac(2.1, 0.8)=2.625}, which is above 1.753.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the one-sample t-test</h2>
+    <div class="q" data-answers="-2.08" data-mode="value">
+      <p class="qtext">A tram company says that a trip across the city takes 17 minutes on average. The times of a random sample of 7 trips have a mean of 15.9 minutes and {m:s=1.4}. The times are normally distributed. Find the test statistic for the claim. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the standard error from {m:s} and the square root of the sample size.</li><li>Divide the gap by it, keeping the sign of the gap.</li></ol>
+      <ul class="wrong">
+        <li data-if="-0.786;-0.79;-0.7857;-11/14">That divides by {m:s}, the spread of single trips. Divide by the standard error {m:frac(s, sqrt(n))}.</li>
+        <li data-if="2.08">That has the wrong sign. The sample mean is below the claim, so the test statistic is negative.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu=17}. The standard error is {m:frac(1.4, sqrt(7))=0.52915}, so {m:t=frac(15.9-17, 0.52915)=-2.0788}, which is -2.08 to 3 significant figures.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A two-tailed test at the 5% level uses a random sample of 8 values from a normal population, and gives {m:t=2.21}. Which decision is correct?</p>
+      <ul class="options">
+        <li data-why="1.96 is the normal value. With a small sample and s, the critical value comes from the t table, and it is larger.">Reject {m:H_0}, because 2.21 is above 1.96</li>
+        <li data-correct>Do not reject {m:H_0}, because 2.21 is below the critical value 2.365</li>
+        <li data-why="1.895 is the value for one tail at 5%. A two-tailed test at 5% uses the column 0.025.">Reject {m:H_0}, because 2.21 is above 1.895</li>
+      </ul>
+      <ol class="ladder"><li>Find the degrees of freedom, and the column for two tails at 5%.</li><li>Is the statistic beyond the critical value?</li></ol>
+      <div class="solution">
+        <p>{m:nu=7}, and the column 0.025 gives 2.365. The statistic 2.21 is not beyond it, so there is not enough evidence to reject {m:H_0}.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="1.73" data-mode="value">
+      <p class="qtext">A fish farm says that its young trout are 21.5 cm long on average. The lengths, in cm, of a random sample of six trout are 21.5, 22.7, 20.9, 23.2, 21.8 and 22.5. The lengths are normally distributed. Find the test statistic for the claim. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the sample mean and {m:s}, with divisor {m:n-1}.</li><li>Then divide the gap by the standard error.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.89;1.892">That finds {m:s} with divisor {m:n}. The estimate {m:s} uses divisor {m:n-1}.</li>
+        <li data-if="0.705;0.71;0.7052">That divides by {m:s}, the spread of single trout. Divide by the standard error.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu=21.5}. The sample mean is {m:frac(132.6, 6)=22.1} and the squared deviations add up to 3.62, so {m:s^2=frac(3.62, 5)=0.724} and {m:s=0.85088}. The standard error is {m:frac(0.85088, sqrt(6))=0.34737}, so {m:t=frac(22.1-21.5, 0.34737)=1.7273}, which is 1.73 to 3 significant figures.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A one-tailed test at the 1% level uses a random sample of 13 values from a normal population. Using the table, which is the critical value, as a positive number?</p>
+      <ul class="options">
+        <li data-why="That is the row for 13. The degrees of freedom are one less than the sample size.">2.650</li>
+        <li data-correct>2.681</li>
+        <li data-why="That is the column 0.005, which is for a two-tailed test at 1%. One tail at 1% uses the column 0.01.">3.055</li>
+      </ul>
+      <ol class="ladder"><li>Find the degrees of freedom.</li><li>One tail at 1%: which column?</li></ol>
+      <div class="solution">
+        <p>{m:nu=12}, and the column 0.01 gives 2.681.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Assumptions, and z or t?</h2>
+    <p><b>An example first.</b> Four students each have a sample and a claim to test. One has 50 values, one knows {m:sigma}, one has a small sample from a normal population and one has a small sample from a skewed population. They need different methods, and one of them has no suitable method on this page at all.</p>
+    <div class="key">
+      <p><b>Key idea:</b> choose the method from what you know about the population and the size of the sample.</p>
+      <ul class="tick">
+        <li><b>Normal population, {m:sigma} known:</b> use z. The result is exact, for any sample size.</li>
+        <li><b>Normal population, {m:sigma} unknown:</b> use t with {m:nu=n-1}. The result is exact, for any sample size.</li>
+        <li><b>Large sample, population of unknown shape, {m:sigma} unknown:</b> use z with {m:s}, by the central limit theorem. The result is approximate.</li>
+        <li><b>Small sample, population not normal:</b> neither z nor t is reliable. A larger sample, or a different method, is needed.</li>
+        <li>Every t interval and t-test assumes a random sample from a normal population. Say so in your answer.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: z or t in four situations</h3>
+      <p>Which method suits each sample? (a) 50 values, population of unknown shape, {m:sigma} unknown. (b) 10 values, normal population, {m:sigma} known. (c) 10 values, normal population, {m:sigma} unknown. (d) 10 values, strongly skewed population, {m:sigma} unknown.</p>
+      <ol class="steps"><li>(a) z with {m:s}: the sample is large, so the central limit theorem applies. The result is approximate.</li><li>(b) z with {m:sigma}: the population is normal and {m:sigma} is known, so z is exact.</li><li>(c) t with {m:nu=9}: the population is normal and {m:sigma} has to be estimated.</li><li>(d) Neither: the sample is small and the population is far from normal.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a full test with its assumptions</h3>
+      <p>A dental practice says that a check-up takes 12 minutes on average, and a patient group thinks it takes longer. The times of a random sample of 5 check-ups have a mean of 13.1 minutes and {m:s=0.8}. Test, at the 5% level, whether the mean is more than 12 minutes, and state the assumptions.</p>
+      <ol class="steps"><li>{m:H_0}: {m:mu=12} and {m:H_1}: {m:mu>12}.</li><li>Assumptions: the sample is random and the times are normally distributed. {m:sigma} is unknown, so the test uses t with {m:nu=4}.</li><li>The standard error is {m:frac(0.8, sqrt(5))=0.35777}, so {m:t=frac(13.1-12, 0.35777)=3.0746}.</li><li>The column 0.05 gives 2.132, and {m:3.0746>2.132}, so reject {m:H_0}.</li></ol>
+      <p>There is evidence at the 5% level to suggest that the mean time of a check-up is more than 12 minutes.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A random sample of 25 values comes from a normal population with {m:sigma} unknown. How much larger is the t value for a 95% interval than the z value?</p>
+      <ol class="steps"><li>The degrees of freedom are {m:nu=25-1=} <span class="blank" data-answers="24">___</span>.</li><li>The column 0.025 of that row gives 2.064, so the difference from 1.96 is {m:2.064-1.96=} <span class="blank" data-answers="0.104">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:nu=24} and {m:2.064-1.96=0.104}. With 24 degrees of freedom the t value is already close to the normal value.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: assumptions, and z or t?</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">A random sample of 9 values comes from a normal population whose standard deviation is known. Which method suits a test of its mean?</p>
+      <ul class="options">
+        <li data-correct>z, using the known {m:sigma}</li>
+        <li data-why="t is for when &sigma; has to be estimated by s. Here &sigma; is known, so there is no need.">t, with 8 degrees of freedom</li>
+        <li data-why="The sample is small, but the population is normal, so the sample mean is exactly normal.">Neither, because the sample is small</li>
+      </ul>
+      <ol class="ladder"><li>Is {m:sigma} known?</li><li>Is the population normal?</li></ol>
+      <div class="solution">
+        <p>With a normal population and {m:sigma} known, the z test is exact.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A random sample of 11 values comes from a normal population, and {m:sigma} is unknown. Which method suits a test of its mean?</p>
+      <ul class="options">
+        <li data-why="With s from 11 values, the normal value is too small. The t-distribution allows for the extra uncertainty.">z, using {m:s} in place of {m:sigma}</li>
+        <li data-correct>t, with 10 degrees of freedom</li>
+        <li data-why="The degrees of freedom are one less than the sample size.">t, with 11 degrees of freedom</li>
+      </ul>
+      <ol class="ladder"><li>Is {m:sigma} known?</li><li>What are the degrees of freedom?</li></ol>
+      <div class="solution">
+        <p>A normal population with {m:sigma} unknown needs t with {m:nu=n-1}.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A random sample of 8 values comes from a population that is strongly skewed, and {m:sigma} is unknown. Which statement is right?</p>
+      <ul class="options">
+        <li data-why="The t-distribution needs a normal population. A skewed population does not meet that.">t can be used, because {m:sigma} is unknown</li>
+        <li data-why="The central limit theorem needs a large sample. 8 values from a skewed population is not enough.">z can be used, by the central limit theorem</li>
+        <li data-correct>Neither z nor t is reliable here</li>
+      </ul>
+      <ol class="ladder"><li>Is the population normal?</li><li>Is the sample large?</li></ol>
+      <div class="solution">
+        <p>The sample is small and the population is not normal, so neither method is reliable.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which assumption does a one-sample t-test need?</p>
+      <ul class="options">
+        <li data-why="The t-test is for when &sigma; is unknown. Knowing it would lead to z.">The population standard deviation is known</li>
+        <li data-correct>The population is normal</li>
+        <li data-why="The t-test works for small samples. That is what it is for.">The sample has at least 30 values</li>
+      </ul>
+      <ol class="ladder"><li>The t-distribution is worked out from one assumption about the population.</li></ol>
+      <div class="solution">
+        <p>The test needs a random sample from a normal population.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from an interval back to the sample</h2>
+    <p>So far you have started with a sample and reached an interval or a decision. Now turn it round.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the sample mean, {m:s} and the sample size, the interval or the test.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From an interval, the sample mean and {m:s}; from a sample, the largest or smallest claimed mean that a test would not reject.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> an interval is {m:bar(x) +- t frac(s, sqrt(n))}, so work back from its midpoint and its half-width.</p>
+      <ul class="tick">
+        <li>The sample mean is the midpoint of the interval, and the half-width is half the distance between the limits.</li>
+        <li>The half-width is {m:t frac(s, sqrt(n))}, so {m:s} is the half-width times {m:sqrt(n)}, divided by {m:t}.</li>
+        <li>A two-tailed test does not reject the claimed means inside the matching interval. A one-tailed test with {m:H_1} saying the mean is smaller does not reject a claim up to {m:bar(x)+t frac(s, sqrt(n))}, with {m:t} from the column of its level.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from an interval back to s</h3>
+      <p>A 95% confidence interval for a mean, from a random sample of 10 values of a normal population, is 18.2 to 21.4. Find {m:s}.</p>
+      <ol class="steps"><li>The sample mean is {m:frac(18.2+21.4, 2)=19.8}, and the half-width is {m:21.4-19.8=1.6}.</li><li>There are 9 degrees of freedom and the column 0.025 gives 2.262, so {m:1.6=2.262 frac(s, sqrt(10))}.</li><li>So {m:s=frac(1.6 sqrt(10), 2.262)=2.2368}, which is 2.24 to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the largest claimed mean that is not rejected</h3>
+      <p>A random sample of 12 values from a normal population has a mean of 5.6 and {m:s=0.9}. A test at the 5% level has {m:H_1} saying that the mean is less than the claimed value. Find the largest claimed mean that the test does not reject.</p>
+      <ol class="steps"><li>For a claimed mean {m:mu}, {m:H_0} is rejected when {m:t < -1.796}, from the row 11 and the column 0.05.</li><li>That is when {m:mu > 5.6+1.796 frac(0.9, sqrt(12))=5.6+0.4666=6.0666}.</li><li>So the largest claimed mean that is not rejected is 6.07, to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A 95% confidence interval from a random sample of 9 values of a normal population is 30.4 to 33.6. Find the sample mean and {m:s}.</p>
+      <ol class="steps"><li>The sample mean is the midpoint, {m:frac(30.4+33.6, 2)=} <span class="blank" data-answers="32">___</span>.</li><li>The half-width is {m:33.6-32=} <span class="blank" data-answers="1.6">___</span>.</li><li>There are 8 degrees of freedom and {m:t=2.306}, so {m:s} is the half-width times 3, divided by 2.306, which is about 2.08.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The midpoint is 32 and the half-width is 1.6, so {m:s=frac(1.6*3, 2.306)=2.0815}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="1.32" data-mode="value">
+      <p class="qtext">A 99% confidence interval for a mean, from a random sample of 7 values of a normal population, is 11.2 to 14.9. Find {m:s}. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the half-width, and the t value for a 99% interval from the right row.</li><li>Multiply the half-width by the square root of the sample size, then divide by the t value.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.9;1.9001">That uses 2.576 from the normal table. A small sample with {m:s} uses the t table.</li>
+        <li data-if="0.499;0.5;0.4991">That leaves out the square root of the sample size. The half-width is a multiple of {m:frac(s, sqrt(n))}.</li>
+      </ul>
+      <div class="solution">
+        <p>The half-width is {m:frac(14.9-11.2, 2)=1.85}. There are 6 degrees of freedom and the column 0.005 gives 3.707, so {m:s=frac(1.85 sqrt(7), 3.707)=1.3202}, which is 1.32 to 3 significant figures.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="43.1" data-mode="value">
+      <p class="qtext">A random sample of 10 values from a normal population has a mean of 41.3 and {m:s=2.5}. Find the largest claimed mean that a two-tailed test at the 5% level does not reject. Give your answer to 1 decimal place. Type the number only.</p>
+      <ol class="ladder"><li>A two-tailed test at 5% does not reject the claims inside the 95% interval.</li><li>So find the upper limit of that interval, with t from the right row and column.</li></ol>
+      <ul class="wrong">
+        <li data-if="42.8;42.85;42.8495">That uses 1.96 from the normal table. A small sample with {m:s} uses the t table.</li>
+        <li data-if="42.7;42.75;42.749">That uses the column 0.05, for one tail. A two-tailed test at 5% uses the column 0.025.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu} equal to the claimed value, and {m:H_1}: {m:mu} different from it. There are 9 degrees of freedom and the column 0.025 gives 2.262. The standard error is {m:frac(2.5, sqrt(10))=0.79057}, so the largest claim not rejected is {m:41.3+2.262*0.79057=43.088}, which is 43.1 to 1 decimal place.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">From the same sample, a 99% interval is built as well as a 95% interval. How do they compare?</p>
+      <ul class="options">
+        <li data-why="A higher level needs a larger t value, so the interval gets wider, not narrower.">The 99% interval is narrower</li>
+        <li data-correct>The 99% interval is wider, with the same midpoint</li>
+        <li data-why="The midpoint is the sample mean in both, so it does not move.">The 99% interval has a different midpoint</li>
+      </ul>
+      <ol class="ladder"><li>Which column does a 99% interval use?</li><li>Is that t value larger or smaller?</li></ol>
+      <div class="solution">
+        <p>The column 0.005 gives a larger t than the column 0.025, so the 99% interval is wider about the same sample mean.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ann says:</b> my sample has 10 values, so I used the row 10 of the t table. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The degrees of freedom are {m:n-1}, so she should have used the row 9</li>
+        <li data-why="The degrees of freedom do not depend on the level. The level picks the column, not the row.">The row depends on the significance level</li>
+        <li data-why="The t table is the right table. The slip is which row of it she used.">She should have used the normal table</li>
+      </ul>
+      <ol class="ladder"><li>What are the degrees of freedom for one sample?</li></ol>
+      <div class="solution">
+        <p>For one sample {m:nu=n-1}, so a sample of 10 uses the row 9.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> my 6 values come from a normal population and {m:sigma} is unknown, so my 95% interval is the mean plus and minus 1.96 times {m:frac(s, sqrt(6))}. What went wrong?</p>
+      <ul class="options">
+        <li data-why="The standard error is s over the square root of the sample size, which is what he used.">He should have divided by 6, not its square root</li>
+        <li data-correct>With {m:s} from a small sample he should have used t with 5 degrees of freedom, not 1.96</li>
+        <li data-why="A 95% interval does use a value with 2.5% in each tail. The slip is the table he read it from.">He should have used 1.645</li>
+      </ul>
+      <ol class="ladder"><li>Is {m:sigma} known?</li><li>Which table allows for the extra uncertainty of {m:s}?</li></ol>
+      <div class="solution">
+        <p>With {m:sigma} estimated from 6 values, the multiple comes from the t table, row 5, column 0.025.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cal says:</b> my 5 values have a sum of squared deviations of 2, so {m:s=sqrt(frac(2, 5))}. What went wrong?</p>
+      <ul class="options">
+        <li data-why="The square root is right: s is the square root of the estimated variance.">He should not take the square root</li>
+        <li data-why="The divisor should be smaller than 5, not larger.">The divisor should be 6</li>
+        <li data-correct>The estimate {m:s} uses divisor {m:n-1}, so it is {m:sqrt(frac(2, 4))}</li>
+      </ul>
+      <ol class="ladder"><li>Which divisor does this course use for {m:s^2}?</li></ol>
+      <div class="solution">
+        <p>In this course {m:s^2} always has divisor {m:n-1}, the same number as the degrees of freedom.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dee says:</b> my two-tailed test at the 5% level has 9 degrees of freedom, so the critical values are &plusmn;1.833. What went wrong?</p>
+      <ul class="options">
+        <li data-why="The row 9 is right for 9 degrees of freedom. The slip is the column.">She should have used the row 10</li>
+        <li data-correct>1.833 is in the column 0.05, for one tail. Two tails at 5% use the column 0.025, which gives 2.262</li>
+        <li data-why="A two-tailed test has a critical value in each tail, so &plusmn; is right.">A two-tailed test has only one critical value</li>
+      </ul>
+      <ol class="ladder"><li>How much of the 5% goes in each tail?</li></ol>
+      <div class="solution">
+        <p>Each tail has 2.5%, so the column is 0.025.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Eve says:</b> I worked out {m:t}, compared it with the t table and wrote my conclusion. I did not say anything about the population. What is missing?</p>
+      <ul class="options">
+        <li data-why="Knowing &sigma; would lead to z, not t. The t-test assumes something else.">That the population standard deviation is known</li>
+        <li data-why="The t-test is designed for small samples. It does not need a large one.">That the sample is large</li>
+        <li data-correct>That the population is assumed to be normal, and the sample random</li>
+      </ul>
+      <ol class="ladder"><li>What does the t-distribution need to be exact?</li></ol>
+      <div class="solution">
+        <p>The t-test rests on a random sample from a normal population. A full answer states it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="2.39" data-mode="value">
+      <p class="qtext">A shop says that its bags of birdseed weigh 49.2 kg on average. For a random sample of 8 bags, the masses in kg have {m:sum x=412} and {m:sum x^2=21270}. The masses are normally distributed. Find the test statistic for the claim. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the sample mean and the sum of squared deviations from the totals.</li><li>Use divisor {m:n-1} for {m:s^2}, then divide the gap by the standard error.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.55;2.552">That finds {m:s^2} with divisor {m:n}. The estimate {m:s} uses divisor {m:n-1}.</li>
+        <li data-if="0.844;0.84;0.8439">That divides by {m:s}, the spread of single bags. Divide by the standard error.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu=49.2}. The sample mean is {m:frac(412, 8)=51.5} and the sum of squared deviations is {m:21270-frac(412^2, 8)=52}, so {m:s^2=frac(52, 7)=7.4286} and {m:s=2.7255}. The standard error is {m:frac(2.7255, sqrt(8))=0.96362}, so {m:t=frac(51.5-49.2, 0.96362)=2.3868}, which is 2.39 to 3 significant figures.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A one-tailed test at the 1% level uses a random sample of 8 values from a normal population, and gives {m:t=2.71}. Which decision is correct?</p>
+      <ul class="options">
+        <li data-why="2.326 is the normal value for one tail at 1%. A small sample with s uses the t table.">Reject {m:H_0}, because 2.71 is above 2.326</li>
+        <li data-why="1.895 is the value for one tail at 5%, not 1%.">Reject {m:H_0}, because 2.71 is above 1.895</li>
+        <li data-correct>Do not reject {m:H_0}, because 2.71 is below the critical value 2.998</li>
+      </ul>
+      <ol class="ladder"><li>Find the degrees of freedom and the column for one tail at 1%.</li><li>Is the statistic beyond the critical value?</li></ol>
+      <div class="solution">
+        <p>{m:nu=7}, and the column 0.01 gives 2.998. The statistic is not beyond it, so {m:H_0} is not rejected.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="4.12" data-mode="value">
+      <p class="qtext">The diameters, in mm, of a random sample of 5 ball bearings have a mean of 3.86 and {m:s=0.21}. The diameters are normally distributed. Find the upper limit of a 95% confidence interval for the mean diameter. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the standard error and the t value for a 95% interval.</li><li>Add the half-width to the sample mean.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.04;4.044">That uses 1.96 from the normal table. A small sample with {m:s} uses the t table.</li>
+        <li data-if="4.06;4.0602">That uses the column 0.05, for one tail. A 95% interval uses the column 0.025.</li>
+      </ul>
+      <div class="solution">
+        <p>The standard error is {m:frac(0.21, sqrt(5))=0.093915}. There are 4 degrees of freedom and the column 0.025 gives 2.776, so the half-width is {m:2.776*0.093915=0.26071}. The upper limit is {m:3.86+0.26071=4.1207}, which is 4.12 to 3 significant figures.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement.</p>
+    <h3>Question 1 (8 marks)</h3>
+    <p>A dietitian measures the protein content, in grams, of 9 randomly chosen veggie burgers: 11.2, 12.5, 10.8, 13.1, 11.9, 12.4, 10.6, 12.8 and 12.7. The protein content is normally distributed. The sample mean is 12.</p>
+    <div class="q" data-answers="0.922" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find {m:s}, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the sum of squared deviations, for example from {m:sum x^2} and {m:sum x}.</li><li>Divide by one less than the sample size, then take the square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.869;0.87;0.8692">That finds {m:s^2} with divisor {m:n}. The estimate {m:s} uses divisor {m:n-1}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:sum x^2=1302.8}, so the sum of squared deviations is {m:1302.8-frac(108^2, 9)=6.8}. Then {m:s^2=frac(6.8, 8)=0.85} and {m:s=0.92195}, which is 0.922.</p>
+        <ul class="markscheme"><li><b>M1</b> for the sum of squared deviations 6.8 and divisor 8</li><li><b>A1</b> for 0.922</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="11.3" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the lower limit of a 95% confidence interval for the mean protein content, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the degrees of freedom and the t value for a 95% interval.</li><li>Take the half-width away from the sample mean.</li></ol>
+      <ul class="wrong">
+        <li data-if="11.4;11.398">That uses 1.96 from the normal table. With {m:sigma} unknown and a small sample, use the t table.</li>
+        <li data-if="9.87;9.874">That uses {m:s} in place of the standard error. Divide {m:s} by the square root of the sample size first.</li>
+      </ul>
+      <div class="solution">
+        <p>There are 8 degrees of freedom and the column 0.025 gives 2.306. The standard error is {m:frac(0.92195, 3)=0.30732}, so the lower limit is {m:12-2.306*0.30732=11.291}, which is 11.3.</p>
+        <ul class="markscheme"><li><b>B1</b> for 2.306</li><li><b>M1</b> for {m:12-2.306 frac(0.92195, sqrt(9))}</li><li><b>A1</b> for 11.3</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="mc" data-marks="1">
+      <p class="qtext"><b>(c)</b> [1 mark] Why is the interval built with t and not with z?</p>
+      <ul class="options">
+        <li data-why="The sample is small, so the central limit theorem cannot be relied on. That is not why t is used for a normal population.">Because the sample is large</li>
+        <li data-correct>Because {m:sigma} is unknown and is estimated by {m:s} from a small sample of a normal population</li>
+        <li data-why="The protein content is normal, as stated. That is the condition t needs, not a reason against z.">Because the protein content is not normal</li>
+      </ul>
+      <ol class="ladder"><li>Is {m:sigma} known?</li></ol>
+      <div class="solution">
+        <p>{m:sigma} is estimated by {m:s} from only 9 values, and the population is normal, so t is used.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:sigma} unknown, estimated by {m:s}, with a normal population</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] The maker says that the mean protein content is 12.5 g. The upper limit of the interval is 12.709. Use the interval to say what a two-tailed test of the claim would decide at the 5% level. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Is the claim inside the interval, or outside it?</li><li>A two-tailed test at 5% matches a 95% interval.</li></ol>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu=12.5} and {m:H_1}: {m:mu != 12.5}. The claim of 12.5 is inside the interval from 11.291 to 12.709, so the test does not reject {m:H_0}. There is not enough evidence at the 5% level to suggest that the mean protein content is different from 12.5 g.</p>
+        <ul class="markscheme"><li><b>B1</b> for 12.5 inside the interval</li><li><b>B1</b> for do not reject {m:H_0}, with a conclusion in context</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (7 marks)</h3>
+    <p>A mill says that its bags hold 800 g of porridge oats on average, and a trading standards officer thinks they hold less. A random sample of 12 bags has a mean of 793.4 g and {m:s=9.6}. The masses are normally distributed.</p>
+    <div class="q" data-answers="-2.38" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the test statistic, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the standard error from {m:s} and the sample size.</li><li>The sample mean is below the claim, so the statistic is negative.</li></ol>
+      <ul class="wrong">
+        <li data-if="-0.688;-0.69;-0.6875">That divides by {m:s}, the spread of single bags of oats. Divide by the standard error.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu=800}. The standard error is {m:frac(9.6, sqrt(12))=2.7713}, so {m:t=frac(793.4-800, 2.7713)=-2.3816}, which is -2.38.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(9.6, sqrt(12))}</li><li><b>A1</b> for -2.38</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Test, at the 5% level, whether the mean mass is less than 800 g. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>State the two hypotheses, and find the degrees of freedom.</li><li>Compare the test statistic with the critical value for one tail, and write the conclusion in context.</li></ol>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu=800} and {m:H_1}: {m:mu<800}. There are 11 degrees of freedom and the column 0.05 gives 1.796, so the critical value is {m:-1.796}. The statistic {m:-2.38} is below it, so reject {m:H_0}. There is evidence at the 5% level to suggest that the mean mass is less than 800 g.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:H_0}: {m:mu=800} and {m:H_1}: {m:mu<800}</li><li><b>M1</b> for comparing {m:-2.38} with {m:-1.796}</li><li><b>A1</b> for reject {m:H_0} and a conclusion in context</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="mc" data-marks="1">
+      <p class="qtext"><b>(c)</b> [1 mark] The officer repeats the test at the 1% level. What is the decision?</p>
+      <ul class="options">
+        <li data-why="&minus;1.796 is the critical value for 5%. At 1% the critical value is further from 0.">Reject {m:H_0}, because the statistic is below {m:-1.796}</li>
+        <li data-why="&minus;2.326 is the normal value. A small sample with s uses the t table.">Reject {m:H_0}, because the statistic is below {m:-2.326}</li>
+        <li data-correct>Do not reject {m:H_0}, because the statistic is not below the critical value {m:-2.718}</li>
+      </ul>
+      <ol class="ladder"><li>Which column is one tail at 1%?</li><li>Is the statistic beyond that value?</li></ol>
+      <div class="solution">
+        <p>The row 11 and the column 0.01 give 2.718, and {m:-2.38} is not below {m:-2.718}.</p>
+        <ul class="markscheme"><li><b>B1</b> for do not reject {m:H_0}, as {m:-2.38} is above {m:-2.718}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="mc" data-marks="1">
+      <p class="qtext"><b>(d)</b> [1 mark] Which assumption does the test in part (b) need?</p>
+      <ul class="options">
+        <li data-correct>The masses of the bags are normally distributed, and the sample is random</li>
+        <li data-why="&sigma; is not known: the test uses s. Knowing &sigma; would lead to z.">The standard deviation of the masses is known</li>
+        <li data-why="A sample of 12 is small. The t-test does not need a large sample.">The sample is large enough for the central limit theorem</li>
+      </ul>
+      <ol class="ladder"><li>What does the t-distribution need?</li></ol>
+      <div class="solution">
+        <p>The t-test needs a random sample from a normal population.</p>
+        <ul class="markscheme"><li><b>B1</b> for a normal population and a random sample</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (6 marks)</h3>
+    <p>A gardener says that the carrots in her plot are 5.9 cm long on average. The lengths, in cm, of a random sample of 10 carrots have {m:sum x=63} and {m:sum x^2=400.05}. The lengths are normally distributed.</p>
+    <div class="q" data-answers="0.592" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the estimate {m:s} of the standard deviation of the lengths, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the sum of squared deviations from the totals.</li><li>Divide by one less than the sample size, then take the square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.561;0.56;0.5612">That finds {m:s^2} with divisor {m:n}. The estimate {m:s} uses divisor {m:n-1}.</li>
+      </ul>
+      <div class="solution">
+        <p>The sum of squared deviations is {m:400.05-frac(63^2, 10)=3.15}, so {m:s^2=frac(3.15, 9)=0.35} and {m:s=0.59161}, which is 0.592.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:400.05-frac(63^2, 10)}</li><li><b>A1</b> for 0.592</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2.14" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the test statistic for the gardener&rsquo;s claim, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the sample mean from the total.</li><li>Divide the gap by the standard error, using {m:s} from part (a).</li></ol>
+      <ul class="wrong">
+        <li data-if="2.25;2.254">That uses {m:s} with divisor {m:n}. Use the {m:s} of part (a).</li>
+        <li data-if="0.676;0.68;0.6761">That divides by {m:s}, the spread of single carrots. Divide by the standard error.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu=5.9}. The sample mean is {m:frac(63, 10)=6.3} and the standard error is {m:frac(0.59161, sqrt(10))=0.18708}, so {m:t=frac(6.3-5.9, 0.18708)=2.1381}, which is 2.14.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(6.3-5.9, 0.59161/sqrt(10))}</li><li><b>A1</b> for 2.14</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Test, at the 5% level, whether the mean length is different from 5.9 cm. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>State the hypotheses and find the critical values for two tails.</li><li>Compare, and write the conclusion in context.</li></ol>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu=5.9} and {m:H_1}: {m:mu != 5.9}. There are 9 degrees of freedom and the column 0.025 gives &plusmn;2.262. The statistic 2.14 is not beyond 2.262, so do not reject {m:H_0}. There is not enough evidence at the 5% level to suggest that the mean length is different from 5.9 cm.</p>
+        <ul class="markscheme"><li><b>B1</b> for the hypotheses and the critical value 2.262</li><li><b>A1</b> for do not reject {m:H_0}, with a conclusion in context</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (5 marks)</h3>
+    <p>A 95% confidence interval for the mean time, in seconds, that a laptop takes to start, from a random sample of 14 starts, is 26.1 to 29.7. The times are normally distributed.</p>
+    <div class="q" data-answers="3.12" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find {m:s} for the sample of starts, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the midpoint and the half-width of the interval.</li><li>Set the half-width equal to t times the standard error, with t from the right row, and solve for {m:s}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.44;3.436">That uses 1.96 from the normal table. A small sample with {m:s} uses the t table.</li>
+        <li data-if="0.833;0.83;0.8333">That leaves out the square root of the sample size. That value is the standard error, not {m:s}.</li>
+      </ul>
+      <div class="solution">
+        <p>The midpoint is 27.9 and the half-width is 1.8. There are 13 degrees of freedom and the column 0.025 gives 2.160, so {m:1.8=2.160 frac(s, sqrt(14))} and {m:s=frac(1.8 sqrt(14), 2.160)=3.1180}, which is 3.12.</p>
+        <ul class="markscheme"><li><b>M1</b> for the half-width 1.8 and the midpoint 27.9</li><li><b>M1</b> for {m:1.8=2.160 frac(s, sqrt(14))}</li><li><b>A1</b> for 3.12</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="29.4" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] A test at the 5% level, from the same sample, has {m:H_1} saying that the mean is less than the claimed value. Find the largest claimed mean that the test does not reject, to 1 decimal place. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The standard error is the half-width divided by the t value of part (a).</li><li>Add the one-tailed t value at 5% times the standard error to the sample mean.</li></ol>
+      <ul class="wrong">
+        <li data-if="29.7">That is the upper limit of the 95% interval, which matches a two-tailed test. This test is one-tailed, so it uses the column 0.05.</li>
+        <li data-if="29.3;29.27;29.271">That uses 1.645 from the normal table. A small sample with {m:s} uses the t table.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu} equal to the claimed value and {m:H_1}: {m:mu} less than it. The standard error is {m:frac(1.8, 2.160)=0.83333}, and the row 13 and the column 0.05 give 1.771. The largest claim not rejected is {m:27.9+1.771*0.83333=29.376}, which is 29.4.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:27.9+1.771*0.83333}</li><li><b>A1</b> for 29.4</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the tails are heavier.</b> {m:frac(bar(X)-mu, sigma/sqrt(n))} is exactly standard normal for a normal population. Replacing {m:sigma} by {m:s} divides by a quantity that varies, and is sometimes much too small, which throws more values far from 0.</li>
+      <li><b>Why the degrees of freedom are {m:n-1}.</b> The deviations from the sample mean always add up to 0, so only {m:n-1} of them are free. That is also why {m:s^2} divides by {m:n-1}.</li>
+      <li><b>Why the population must be normal.</b> The t-distribution is worked out assuming normal data, in which {m:bar(X)} and {m:s} vary independently. For a small sample from a skewed population that fails, and the table values are wrong.</li>
+      <li><b>Why t approaches z.</b> As {m:n} grows, {m:s} gets closer to {m:sigma}, so the extra spread disappears and the t values approach the normal values.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Using {m:n} degrees of freedom instead of {m:n-1}.</li>
+      <li>Using a z value for a small sample when {m:sigma} is unknown.</li>
+      <li>Finding {m:s^2} with divisor {m:n}, when this course always uses {m:n-1}.</li>
+      <li>Reading the column 0.05 for a two-tailed test at 5%, when it should be 0.025.</li>
+      <li>Not stating that the population is assumed to be normal.</li>
+      <li>Forgetting that a lower-tail test has a negative critical value.</li>
+      <li>Writing that {m:H_0} is accepted, when the test only fails to reject it.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>The t-test is often the standard test in laboratory science, medicine, psychology and engineering reports, where a few careful measurements are compared with a target or a claim. Statistical inference modules commonly derive the t-distribution, and econometrics courses can use t-tests to judge whether a regression coefficient differs from zero.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="t-tests">
+      <li><label><input type="checkbox"> say why the normal distribution is not enough for a small sample with {m:s}</label></li>
+      <li><label><input type="checkbox"> find the degrees of freedom and read the t table, for one tail or two</label></li>
+      <li><label><input type="checkbox"> build a confidence interval for a mean with t</label></li>
+      <li><label><input type="checkbox"> carry out a one-sample t-test and write the conclusion in context</label></li>
+      <li><label><input type="checkbox"> state the normal assumption, and choose between z and t</label></li>
+      <li><label><input type="checkbox"> work back from an interval to {m:s}, and find the largest claimed mean that is not rejected</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
