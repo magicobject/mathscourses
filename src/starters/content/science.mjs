@@ -753,11 +753,11 @@ export const STARTERS = [
     story: [
       "Until the 1920s many astronomers thought our own galaxy, the Milky Way, was the whole universe. Using the biggest telescope in the world in California, Edwin Hubble showed in 1924 that some of the fuzzy patches called nebulae were other galaxies, far away.",
       "In 1929 he published another discovery. The light from galaxies is stretched to redder colours as they move away from us, and Hubble found that the further away a galaxy is, the faster it is moving away. Double the distance and you double the speed.",
-      "The Belgian priest and astronomer Georges Lema&icirc;tre had suggested this in 1927. The simplest explanation is that space itself is stretching: the universe is expanding. Distances between galaxies are measured in megaparsecs (Mpc). One megaparsec is about 3.3 million light-years.",
+      "The Belgian priest and astronomer Georges Lema&icirc;tre had suggested this in 1927. The simplest explanation is that space itself is stretching: the universe is expanding. Distances between galaxies are measured in megaparsecs (Mpc). One megaparsec is about 3.3 million light-years (a light-year is the distance light travels in a year, about 9.5 million million km).",
     ],
     task: {
-      prompt: "A modern value is that galaxies move away at about 70 km/s for every megaparsec of distance. (a) How fast is a galaxy 100 Mpc away receding? (b) How far away is a galaxy receding at 21,000 km/s? (c) Hubble's own value was about 500 km/s per Mpc. Using it, how far would a galaxy that is really receding at 7,000 km/s appear to be? What does it say about his universe?",
-      answer: "(a) 70 &times; 100 = 7,000 km/s. (b) 21,000 &divide; 70 = 300 Mpc. (c) 7,000 &divide; 500 = 14 Mpc, compared with 7,000 &divide; 70 = 100 Mpc. Hubble's value made distances about 500 &divide; 70 &asymp; 7 times too small, and the universe 7 times too young. His distance measurements were out, and later astronomers corrected them.",
+      prompt: "A modern value is that galaxies move away (astronomers say <em>recede</em>) at about 70 km/s for every megaparsec of distance. (a) How fast is a galaxy 100 Mpc away receding? (b) How far away is a galaxy receding at 21,000 km/s? (c) Hubble's own value was about 500 km/s per Mpc. Using it, how far would a galaxy that is really receding at 7,000 km/s appear to be? What does it say about his universe?",
+      answer: "(a) Speed = 70 &times; distance, so 70 &times; 100 = 7,000 km/s. (b) Distance = speed &divide; 70, so 21,000 &divide; 70 = 300 Mpc. (c) 7,000 &divide; 500 = 14 Mpc, compared with 7,000 &divide; 70 = 100 Mpc. Hubble's value made distances about 500 &divide; 70 &asymp; 7 times too small, and the universe 7 times too young. His distance measurements were out, and later astronomers corrected them.",
     },
     discuss: "If everything is moving away from us, are we at the centre of the universe? Try a balloon with dots drawn on it.",
     notes: "A good practical: draw dots on a balloon, inflate it, and measure the distances between pairs. Every dot sees the others move away, and the far ones move away the fastest.",
@@ -802,7 +802,7 @@ export const STARTERS = [
       "A whisper is around 30 dB, a normal conversation around 60 dB and a rock concert around 110 dB. Very long exposure to sounds above about 85 dB can damage hearing, which is why workers wear ear defenders.",
     ],
     task: {
-      prompt: "(a) How many times more sound power does a rock concert (110 dB) produce than a conversation (60 dB)? (b) Two identical machines are each 70 dB. Together their sound power is doubled. Use your calculator to find 10 &times; log 2, and so say what the combined level is. (c) What is the difference in sound power between 120 dB and 60 dB?",
+      prompt: "(a) How many times more sound power does a rock concert (110 dB) produce than a conversation (60 dB)? (b) Two identical machines are each 70 dB. Together their sound power is doubled. A rise of 10 &times; log(power factor) decibels multiplies the power by that factor, so doubling adds 10 &times; log 2 dB. Use the log button on your calculator to find it, and so say what the combined level is. (c) What is the difference in sound power between 120 dB and 60 dB?",
       answer: "(a) 110 &minus; 60 = 50 dB, which is five steps of 10 dB: 10<sup>5</sup> = 100,000 times the power. (b) 10 &times; log 2 = 10 &times; 0.301 &asymp; 3.0, so doubling the power adds about 3 dB: the two machines together are about 73 dB, not 140 dB. (c) 60 dB is six steps of 10 dB, so 10<sup>6</sup> = a million times the power.",
     },
     figure: {

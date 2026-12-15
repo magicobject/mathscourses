@@ -253,9 +253,19 @@ export const STARTERS = [
       'This is an idea, not a proven fact: scientists still argue about the reasons, and other explanations, such as the ice ages, may also play a part.',
     ],
     task: {
-      prompt: 'A predator has a population peak every 2, 3, 4, 5 or 6 years. A cicada brood emerges every 12 years, and in one year the two happen together. How many years until they next coincide, for each predator cycle? Then do the same for a 13-year brood and a 17-year brood.',
+      prompt: 'A predator has a population peak every 2, 3, 4, 5 or 6 years. A cicada brood emerges every 12 years, and in one year the two happen together. How many years until they next coincide, for each predator cycle? (Hint: list the multiples of both numbers and find the first one they share.) Then do the same for a 13-year brood and a 17-year brood.',
       parts: ['If a predator&rsquo;s cycle is picked at random from 2, 3, 4, 5 and 6, what is the probability that it peaks in <em>every</em> emergence year of a 12-year brood? Of a 13-year brood?', 'How often do a 13-year brood and a 17-year brood emerge in the same year?'],
-      answer: 'This is the lowest common multiple. 12-year brood: 12, 12, 12, 60 and 12 years (for predator cycles 2, 3, 4, 5 and 6). 13-year brood: 26, 39, 52, 65 and 78 years. 17-year brood: 34, 51, 68, 85 and 102 years. Probability: the predator meets every emergence only when its cycle divides the brood&rsquo;s. For 12 that is 2, 3, 4 and 6: 4 out of 5, a probability of 0.8. For 13, no cycle from 2 to 6 divides it: probability 0. Part 3: 13 &times; 17 = 221, so once every 221 years.',
+      answer: 'This is the lowest common multiple. For example, with a 5-year predator, the multiples of 12 are 12, 24, 36, 48, 60 and the multiples of 5 are 5, 10, &hellip;, 55, 60, so they first meet at 60. Because 13 and 17 are prime, they share no factor with 2 to 6, so the answer is simply the two numbers multiplied. 12-year brood: 12, 12, 12, 60 and 12 years (for predator cycles 2, 3, 4, 5 and 6). 13-year brood: 26, 39, 52, 65 and 78 years. 17-year brood: 34, 51, 68, 85 and 102 years. Probability: the predator meets every emergence only when its cycle divides the brood&rsquo;s. For 12 that is 2, 3, 4 and 6: 4 out of 5, a probability of 0.8. For 13, no cycle from 2 to 6 divides it: probability 0. Part 3: 13 &times; 17 = 221, so once every 221 years.',
+    },
+    figure: {
+      kind: 'photo',
+      src: 'periodical-cicada.jpg',
+      width: 900,
+      height: 488,
+      alt: 'A periodical cicada on blades of grass: a black insect with bright red eyes and clear wings with orange veins.',
+      caption: 'A 17-year cicada in Ohio, USA, in 2016.',
+      credit: 'James St. John, via Wikimedia Commons (File:Magicicada cassini (17-year periodical cicada) (Flint Ridge, Ohio, USA) (27294270804).jpg), licensed CC BY 2.0, creativecommons.org/licenses/by/2.0',
+      licence: 'CC BY',
     },
     figure: {
       kind: 'photo',

@@ -326,7 +326,7 @@ export const STARTERS = [
     topics: ['number'],
     level: 'ks3',
     story: [
-      'Whenever you shop online, secret codes protect your payment. Many of them rely on a surprising fact: it is easy to multiply two big prime numbers together, but very hard to take the answer apart again.',
+      'Whenever you shop online, secret codes protect your payment. Many of them rely on a surprising fact: it is easy to multiply two big prime numbers (numbers that only 1 and themselves divide into, like 7 or 13) together, but very hard to take the answer apart again.',
       'In 1977 three scientists at MIT in the USA, Ron Rivest, Adi Shamir and Leonard Adleman, turned this into a code named RSA after their initials. Anyone can use a public number to lock a message, but only someone who knows the two secret primes can unlock it.',
       'Years later it emerged that a British mathematician, Clifford Cocks, working in secret at GCHQ, had found the same idea in 1973. It was kept secret until 1997. Real RSA numbers have hundreds of digits.',
     ],
@@ -365,7 +365,7 @@ export const STARTERS = [
     ],
     task: {
       prompt: 'A tiny web has three pages. Page A links to B and C. Page B links to C. Page C links to A. A surfer starts on A and, at each step, clicks one of the links on the page at random, all equally likely. (a) Where could they be after one click, and with what probabilities? (b) After two clicks? (c) After three clicks? (d) Which page do you think they visit most often in the long run?',
-      answer: '(a) From A: B with probability ½, C with probability ½. (b) From B the surfer must go to C; from C the surfer must go to A. So after two clicks: C has ½ &times; 1 = ½, and A has ½ &times; 1 = ½, and B has 0. (c) From A (probability ½) they go to B or C with ¼ each; from C (probability ½) they go to A. So A ½, B ¼, C ¼. (d) A and C tie as the most visited. In the long run the surfer is on A 40% of the time, on C 40% and on B only 20%. B has just one link in (from A, which sends only half its visitors that way).',
+      answer: '(a) From A: B with probability ½, C with probability ½. (b) From B the surfer must go to C; from C the surfer must go to A. So after two clicks: C has ½ &times; 1 = ½, and A has ½ &times; 1 = ½, and B has 0. (c) From A (probability ½) they go to B or C with ¼ each; from C (probability ½) they go to A. So A ½, B ¼, C ¼. (d) A and C tie as the most visited. In the long run the chances stop changing from click to click. Every visit to A comes from C, so A = C. Half of A&rsquo;s visitors go to B, so B = A &divide; 2. The three add to 1: A + A &divide; 2 + A = 2.5 &times; A = 1, so A = 0.4. The surfer is on A 40% of the time, on C 40% and on B only 20%. B has just one link in (from A, which sends only half its visitors that way).',
     },
     figure: {
       kind: 'svg',
@@ -442,12 +442,12 @@ export const STARTERS = [
     topics: ['geometry', 'ratio'],
     level: 'ks3',
     story: [
-      'GPS uses a fleet of about 30 satellites, orbiting Earth at a height of about 20,200 kilometres. Each one constantly broadcasts its position and the exact time the signal left.',
+      'GPS uses a fleet of about 30 satellites, orbiting (circling) Earth at a height of about 20,200 kilometres. Each one constantly broadcasts its position and the exact time the signal left.',
       'Radio signals travel at the speed of light, nearly 300,000 kilometres every second. Your phone notes how long each signal took to arrive, and so how far away each satellite is. One distance puts you somewhere on a sphere around that satellite. Two spheres overlap in a circle. Three overlap at two points, and a fourth satellite helps to correct your phone’s clock.',
       'All this needs astonishing clocks. The satellites carry atomic clocks, and Einstein’s theory of relativity is needed to keep them right.',
     ],
     task: {
-      prompt: 'Try it on a flat map, with towers instead of satellites. Tower A is at (0, 0) and tower B is at (6, 0), and you are 5 km from each. (a) Where could you be? (b) A third tower C at (3, 10) is 6 km from you. Where are you now?',
+      prompt: 'Try it on a flat map, with towers instead of satellites. Tower A is at (0, 0) and tower B is at (6, 0), and you are 5 km from each. (a) Where could you be? (Hint: you must be halfway across, so draw a right-angled triangle with a hypotenuse of 5 km.) (b) A third tower C at (3, 10) is 6 km from you. Where are you now?',
       parts: [
         'A signal comes from a satellite directly overhead, 20,200 km away. Light travels at 300,000 km every second. How long does the signal take?',
         'Your phone’s clock is wrong by one millionth of a second (0.000001 s). How far wrong is the distance it works out?',
@@ -578,7 +578,7 @@ export const STARTERS = [
     ],
     task: {
       prompt: '(a) How many different 4-digit PINs are there? And 6-digit? (b) How many passwords of 8 lower-case letters are there (26<sup>8</sup>)? (c) How long would the hacker’s computer take to try them all? (d) Now allow capitals, lower-case letters and digits, 62 characters. How many passwords of length 8 (62<sup>8</sup> = 218,340,105,584,896)? How long to try them all? (e) 62<sup>12</sup> is about 3.2 &times; 10<sup>21</sup>. Estimate the time for 12 characters.',
-      answer: '(a) 10 &times; 10 &times; 10 &times; 10 = <strong>10,000</strong>; for six digits, <strong>1,000,000</strong>. (b) 26<sup>8</sup> = <strong>208,827,064,576</strong>, about 209 billion. (c) 208.8 billion &divide; 1 billion per second is about 209 seconds, around <strong>3.5 minutes</strong>. (d) 218,340,105,584,896 &divide; 1 billion = about 218,340 seconds, which is about 2.5 days. (e) 3.2 &times; 10<sup>21</sup> &divide; 10<sup>9</sup> = 3.2 &times; 10<sup>12</sup> seconds. A year is about 3.2 &times; 10<sup>7</sup> seconds, so the time is about 10<sup>5</sup> years: <strong>about 100,000 years</strong>.',
+      answer: '(a) 10 &times; 10 &times; 10 &times; 10 = <strong>10,000</strong>; for six digits, <strong>1,000,000</strong>. (b) 26<sup>8</sup> = <strong>208,827,064,576</strong>, about 209 billion. (c) 208.8 billion &divide; 1 billion per second is about 209 seconds, around <strong>3.5 minutes</strong>. (d) 218,340,105,584,896 &divide; 1 billion = about 218,340 seconds. A day has 86,400 seconds, and 218,340 &divide; 86,400 is about 2.5, so about <strong>2.5 days</strong>. (e) 3.2 &times; 10<sup>21</sup> &divide; 10<sup>9</sup> = 3.2 &times; 10<sup>12</sup> seconds. A year is about 3.2 &times; 10<sup>7</sup> seconds, so the time is about 10<sup>5</sup> years: <strong>about 100,000 years</strong>.',
     },
     discuss: 'People choose passwords they can remember, which makes them easier to guess. How could you make one that is hard to guess and easy to remember?',
     notes: 'These figures assume a hacker tries every possibility. Real attackers try common words and patterns first, which is why a long random password beats a short “clever” one. The speed of one billion a second is only an example.',

@@ -204,7 +204,7 @@ export const STARTERS = [
       'The deck was unusually narrow for its length and rested on shallow solid sides, which the wind could push against. Since then engineers test models of new bridges in wind tunnels.',
     ],
     task: {
-      prompt: 'The main span of the Tacoma Narrows Bridge was 2,800 feet and the deck was 39 feet wide. The Golden Gate Bridge has a main span of 4,200 feet and is 90 feet wide. Write each width to span as a ratio 1 : <em>n</em>.',
+      prompt: 'The main span of the Tacoma Narrows Bridge was 2,800 feet and the deck was 39 feet wide. The Golden Gate Bridge has a main span of 4,200 feet and is 90 feet wide. Write each width to span as a ratio 1 : <em>n</em>. (Hint: divide both parts of the ratio by the width.)',
       parts: [
         'Which bridge is relatively more slender?',
         'A model of each bridge is built with a span of 1 metre. How wide is each deck?',
@@ -411,7 +411,7 @@ export const STARTERS = [
     story: [
       'In 1936 the American magazine <em>Literary Digest</em> sent out 10 million mock ballot papers to find out who would win the US presidential election. About 2.4 million people replied, which is a huge number. The magazine predicted a comfortable win for Alf Landon, by about 57% to 43%.',
       'In fact Franklin D. Roosevelt won with about 61% of the vote and 46 of the 48 states. The magazine had called earlier elections correctly, but this time it was badly wrong, and it closed down not long afterwards.',
-      'Part of the trouble was <em>who</em> was asked. The addresses came mostly from telephone books and car registration lists. In the middle of the Great Depression, richer people were more likely to have a phone or a car, and they voted differently. A young pollster, George Gallup, asked a far smaller group chosen to reflect the whole country, and called it right.',
+      'Part of the trouble was <em>who</em> was asked. The addresses came mostly from telephone books and car registration lists. In the middle of the Great Depression, the hard years of the 1930s when millions were out of work, richer people were more likely to have a phone or a car, and they voted differently. A young pollster, George Gallup, asked a far smaller group chosen to reflect the whole country, and called it right.',
     ],
     task: {
       prompt: 'A town has 10,000 voters. 3,000 have a telephone and 7,000 do not. Imagine that 60% of phone owners and 35% of the others support candidate L. If a poll asks only phone owners, what percentage supports L?',
@@ -546,7 +546,7 @@ export const STARTERS = [
       'Many systems stored that count as a <em>signed 32-bit</em> number, whose biggest value is 2<sup>31</sup> &minus; 1 = 2,147,483,647. One second later the count wraps round to a large negative number, and the clock jumps back to December 1901. Engineers are already fixing it by moving to 64-bit counts.',
     ],
     task: {
-      prompt: 'Warm up: how long is a million seconds, in days, hours, minutes and seconds? Roughly how long is a billion seconds, in years?',
+      prompt: 'Warm up: how long is a million seconds, in days, hours, minutes and seconds? Roughly how long is a billion seconds, in years? (Hint: a day has 24 &times; 60 &times; 60 = 86,400 seconds.)',
       parts: [
         'Y2K: a computer subtracts two-digit years to find an age. Someone is born in 1945 (written 45). What age does it give in 1999? In 2000?',
         'One Y2K fix was a <em>pivot rule</em>: 29 or less means 20&hellip;, and 30 or more means 19&hellip;. In which year will this fix start to go wrong?',
@@ -604,7 +604,7 @@ export const STARTERS = [
     topics: ['number', 'probability'],
     level: 'ks3',
     story: [
-      'In 1994 Thomas Nicely, a maths professor at Lynchburg College in Virginia, was using a computer to study prime numbers. The results did not add up. After weeks of checking he traced the fault to Intel&rsquo;s new Pentium processor chip, which got some divisions very slightly wrong.',
+      'In 1994 Thomas Nicely, a maths professor at Lynchburg College in Virginia, was using a computer to study prime numbers (whole numbers such as 7 and 13 that only 1 and the number itself divide into). The results did not add up. After weeks of checking he traced the fault to Intel&rsquo;s new Pentium processor chip, which got some divisions very slightly wrong.',
       'One famous example is 4,195,835 &divide; 3,145,727. The right answer begins 1.333820. The faulty chip gave 1.333739.',
       'Intel at first said the error was too rare to matter, and offered replacements only to some customers. After a storm of complaints, in December 1994 it offered to replace every faulty chip. The company put aside around 475 million dollars to pay for it.',
     ],

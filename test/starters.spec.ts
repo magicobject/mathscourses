@@ -6,7 +6,8 @@ import { test, expect } from './support/fixtures';
 // The lesson starters (docs/starters.md): today's starter, a chosen number, previous and next (wrapping round), arrow
 // keys, a random starter, the filters, presenting, accessibility and no request to any other host.
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
-const COUNT = 365;
+// Every starter page the build wrote (365 for the calendar, plus any extras).
+const COUNT = readdirSync(join(__dirname, '..', 'public', 'starters')).filter((name) => /^\d+\.html$/.test(name)).length;
 
 async function axeViolations(page: import('@playwright/test').Page) {
   const results = await new AxeBuilder({ page }).withTags(TAGS).analyze();
@@ -90,11 +91,37 @@ test('the filters narrow the list by topic, theme and stage', async ({ page }) =
     expect(topics.split(' ')).toContain('statistics');
   }
   await page.getByLabel('Theme').selectOption('science');
-  await page.getByLabel('Suits').selectOption('ks3');
+  await page.getByLabel('My class').selectOption('ks3');
   for (const card of await visible.evaluateAll((cards) => cards.map((c) => ({ ...(c as HTMLElement).dataset })))) {
     expect(card.theme).toBe('science');
     expect(card.level).toBe('ks3');
   }
+});
+
+test('every starter page has a button back to the list of all starters', async ({ page }) => {
+  await page.goto('/starters/42.html');
+  await page.getByRole('link', { name: 'All starters' }).click();
+  await expect(page).toHaveURL(/\/starters\/(index\.html)?$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Maths lesson starters');
+});
+
+test('the chosen class is remembered on this device and Next, Previous and the list keep to starters that suit it', async ({ page }) => {
+  await page.goto('/starters/');
+  const levels = await page.locator('main').getAttribute('data-levels') ?? '';
+  expect(levels).toHaveLength(COUNT);
+  await page.getByLabel('My class').selectOption('ks3');
+  for (const level of await page.locator('.st-card:visible').evaluateAll((cards) => cards.map((c) => (c as HTMLElement).dataset.level))) expect(level).toBe('ks3');
+  // A KS3 starter followed directly by a GCSE one: Next must jump over the GCSE run to the next KS3 starter.
+  const before = levels.search(/kg/) + 1;
+  expect(before).toBeGreaterThan(0);
+  const gcseNumber = before + 1;
+  let expectedNext = gcseNumber;
+  while (levels[expectedNext - 1] !== 'k') expectedNext = (expectedNext % levels.length) + 1;
+  await page.goto(`/starters/${before}.html`);
+  await expect(page.getByLabel('My class')).toHaveValue('ks3');
+  await expect(page.getByRole('link', { name: /Next/ })).toHaveAttribute('href', `${expectedNext}.html`);
+  await page.getByLabel('My class').selectOption('');
+  await expect(page.getByRole('link', { name: /Next/ })).toHaveAttribute('href', `${gcseNumber}.html`);
 });
 
 test('presenting hides the site’s header and footer and the teacher notes, and can be stopped', async ({ page }) => {
@@ -189,16 +216,17 @@ for (const path of ['/starters/', '/starters/1.html', '/starters/2.html', '/star
 // Every starter with a diagram or photo: it fits a 320px phone without sideways scrolling and passes axe.
 const FIGURE_PAGES = readdirSync(join(__dirname, '..', 'public', 'starters'))
   .filter((name) => /^\d+\.html$/.test(name) && readFileSync(join(__dirname, '..', 'public', 'starters', name), 'utf8').includes('st-figure'));
-test('every starter with a figure fits 320px and has no axe violations', async ({ page }) => {
-  test.setTimeout(300_000);
+test('most starters have a diagram or photo', () => {
   expect(FIGURE_PAGES.length).toBeGreaterThan(50);
-  await page.setViewportSize({ width: 320, height: 700 });
-  for (const name of FIGURE_PAGES) {
+});
+for (const name of FIGURE_PAGES) {
+  test(`starter ${name} with a figure fits 320px and has no axe violations`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
     await page.goto(`/starters/${name}`);
     expect(await page.evaluate(() => document.documentElement.scrollWidth), `${name}: no sideways scroll`).toBeLessThanOrEqual(320);
     expect(await axeViolations(page), name).toEqual([]);
-  }
-});
+  });
+}
 
 test('starter pages link only inside the site and ask no other host for anything', async ({ page, baseURL }) => {
   const ownHost = new URL(baseURL ?? 'http://localhost').host;

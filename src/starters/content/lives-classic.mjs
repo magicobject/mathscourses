@@ -459,7 +459,17 @@ export const STARTERS = [
     ],
     task: {
       prompt: '(a) Write 247 and 34 in Roman numerals and try to multiply them without changing back to our numbers. (b) Now multiply 247 &times; 34 the usual way. (c) Write the answer in Roman numerals.',
-      answer: '(a) CCXLVII &times; XXXIV: there is no sensible way to do it directly, and that is the point. (b) 247 &times; 34 = 247 &times; 30 + 247 &times; 4 = 7410 + 988 = 8398. (c) 8398 = 8000 + 300 + 90 + 8 = MMMMMMMMCCCXCVIII. Place value (a digit&rsquo;s position tells you what it is worth) and the zero make column arithmetic easy.',
+      answer: '(a) CCXLVII &times; XXXIV: there is no sensible way to do it directly, and that is the point. (b) 247 &times; 34 = 247 &times; 30 + 247 &times; 4 = 7410 + 988 = 8398. (c) 8398 = 8000 + 300 + 90 + 8. Using only the usual symbols, where the biggest is M = 1000, 8000 is MMMMMMMM, 300 is CCC, 90 is XC (10 before 100), and 8 is VIII: MMMMMMMMCCCXCVIII. Place value (a digit&rsquo;s position tells you what it is worth) and the zero make column arithmetic easy.',
+    },
+    figure: {
+      kind: 'photo',
+      src: 'liber-abaci-page.jpg',
+      width: 744,
+      height: 1137,
+      alt: 'A page of a medieval handwritten book in Latin, in brown and red ink, with a narrow box of numbers running down the right-hand margin.',
+      caption: 'A page from a handwritten copy of the Liber Abaci.',
+      credit: 'Manuscript of the Liber Abaci, Biblioteca Nazionale Centrale, Florence, via Wikimedia Commons (File:Liber abbaci magliab f124r.jpg), public domain',
+      licence: 'public domain',
     },
     figure: {
       kind: 'photo',
@@ -819,7 +829,7 @@ export const STARTERS = [
     story: [
       '&Eacute;variste Galois was born in 1811 in a village near Paris. He was brilliant, stubborn and furious at unfairness. He twice failed the entrance exam to the top maths school in Paris, the &Eacute;cole Polytechnique.',
       'As a teenager he worked out a new way to understand why some equations can be solved by a formula and others cannot, by studying how the solutions can be swapped around. This became <em>group theory</em>, one of the main parts of modern maths. His papers were lost, or rejected by experts who did not follow them.',
-      'France was in political turmoil and Galois was sent to prison for his republican views. He died in 1832, aged 20. The night before, he wrote a summary of his ideas in a letter to a friend. In 1846 the mathematician Joseph Liouville published his work, and it changed algebra for ever.',
+      'France was in political turmoil and Galois was sent to prison for his republican views. On 30 May 1832 he was badly wounded in a duel, a pistol fight, and he died the next day, aged 20. The night before the duel he wrote a letter to a friend summing up his ideas. A popular legend says he wrote down all his maths in that one night; that part is exaggerated, as most of it was already written. In 1846 the mathematician Joseph Liouville published his work, and it changed algebra for ever.',
     ],
     task: {
       prompt: 'Three cards lie in the order A B C. Move S swaps the first two cards. Move T swaps the last two cards. (a) Start with A B C and do S, then T. What order do you get? (b) Start with A B C again and do T, then S. (c) What does this show? (d) How many different orders can three cards be in? How many for four cards?',
@@ -833,10 +843,11 @@ export const STARTERS = [
       body: '<rect x="130" y="70" width="70" height="90" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><text x="165" y="123" text-anchor="middle"><tspan font-size="22"><tspan font-size="24">A</tspan></tspan></text><rect x="245" y="70" width="70" height="90" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><text x="280" y="123" text-anchor="middle"><tspan font-size="22"><tspan font-size="24">B</tspan></tspan></text><rect x="360" y="70" width="70" height="90" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><text x="395" y="123" text-anchor="middle"><tspan font-size="22"><tspan font-size="24">C</tspan></tspan></text><path d="M165,64 Q222,18 280,64" fill="none" class="st-accent" stroke="currentColor" stroke-width="2.5"/><text x="222" y="28" text-anchor="middle"><tspan font-size="22">S: swap first two</tspan></text><path d="M280,166 Q337,212 395,166" fill="none" class="st-accent" stroke="currentColor" stroke-width="2.5"/><text x="337" y="226" text-anchor="middle"><tspan font-size="22">T: swap last two</tspan></text>',
     },
     discuss: 'Putting on socks then shoes is not the same as shoes then socks. What other everyday pairs of actions depend on the order?',
-    notes: 'Galois&rsquo;s idea was to look at the ways of swapping the solutions of an equation, and how those swaps combine. Swaps that give different results in different orders are central to why the quintic has no general formula.',
+    notes: 'Galois&rsquo;s idea was to look at the ways of swapping the solutions of an equation, and how those swaps combine. Swaps that give different results in different orders are central to why the quintic has no general formula. On the duel: MacTutor says the reason for it is unclear. The letter to his friend Auguste Chevalier, dated 29 May 1832, is real, and in a manuscript he noted in the margin that there was something to complete and he did not have the time. The legend that he wrote out all his group theory in his last night is exaggerated. For younger classes it is enough to say he died after a duel.',
     sources: [
       'MacTutor History of Mathematics archive, University of St Andrews: &Eacute;variste Galois biography',
       'Mario Livio, The Equation That Couldn&rsquo;t Be Solved, Simon and Schuster, 2005',
+      'Tony Rothman, Genius and Biographers: The Fictionalization of Evariste Galois, American Mathematical Monthly 89 (1982), on the duel and the last-night legend',
       'Laura Toti Rigatelli, &Eacute;variste Galois 1811&ndash;1832, Birkh&auml;user, 1996',
     ],
   },

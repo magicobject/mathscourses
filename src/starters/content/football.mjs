@@ -41,7 +41,7 @@ export const STARTERS = [
       "In 1980-81 Aston Villa won the First Division. Here are the top six, each having played 42 games (won, drawn, lost, goal difference):<br>Aston Villa 26, 8, 8, +32<br>Ipswich Town 23, 10, 9, +34<br>Arsenal 19, 15, 8, +16<br>West Bromwich Albion 20, 12, 10, +18<br>Liverpool 17, 17, 8, +20<br>Southampton 20, 10, 12, +20",
     ],
     task: {
-      prompt: "Work out each team's points under the old rule (2 for a win, 1 for a draw) and the new rule (3 for a win, 1 for a draw). Re-rank the six teams under the new rule.",
+      prompt: "Work out each team's points under the old rule (2 for a win, 1 for a draw) and the new rule (3 for a win, 1 for a draw). Re-rank the six teams under the new rule. (Points = wins &times; points for a win + draws &times; 1; a loss scores nothing.)",
       parts: [
         "Which teams change places? If two teams are level on points, goal difference decides.",
       ],
@@ -129,9 +129,9 @@ export const STARTERS = [
     task: {
       prompt: "The diagram shows the goal line, the midpoint of the goal and the penalty spot 11 m away. Use Pythagoras to find the distance from the penalty spot to the foot of a post (marked ?).",
       parts: [
-        "Use trigonometry to find the angle between the lines from the spot to the two posts.",
+        "Use trigonometry to find the angle between the lines from the spot to the two posts. Hint: the dashed line splits it into two right-angled triangles; in each, tan(half the angle) = opposite &divide; adjacent = 3.66 &divide; 11.",
       ],
-      answer: "Half the goal is 7.32 &divide; 2 = 3.66 m. Distance = &radic;(11² + 3.66²) = &radic;(121 + 13.3956) = &radic;134.3956 &approx; 11.59 m. The dashed line splits &theta; into two equal halves. For each half, tan = 3.66 &divide; 11, so each half is about 18.4&deg;. So &theta; &approx; 36.8&deg;: the whole goal fills an angle of about 36.8&deg; from the spot.",
+      answer: "Half the goal is 7.32 &divide; 2 = 3.66 m. The spot, the midpoint and the post make a right-angled triangle with shorter sides 11 m and 3.66 m. Distance = &radic;(11² + 3.66²) = &radic;(121 + 13.3956) = &radic;134.3956 &approx; 11.59 m. The dashed line splits &theta; into two equal halves. For each half, tan = 3.66 &divide; 11, so each half is about 18.4&deg;. So &theta; &approx; 36.8&deg;: the whole goal fills an angle of about 36.8&deg; from the spot.",
     },
     figure: {
       kind: 'svg',

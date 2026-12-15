@@ -47,7 +47,15 @@ export const STARTERS = [
         "Add the numbers 1 to 20. Then find the total of every single, double and treble on the board (leave out the bull).",
         "Challenge: show that you cannot finish on 169.",
       ],
-      answer: "The biggest score for one dart is treble 20 = 60, and 3 &times; 60 = 180. For 170: treble 20 + treble 20 + bullseye = 60 + 60 + 50 = 170. A finish must end on a double or the bull, and the biggest of these is the bull (50), so the most is 60 + 60 + 50 = 170. Numbers 1 to 20 add to 210 (pair them: 10 pairs of 21). Every number can be scored once as a single, twice as a double and three times as a treble, so the total is 210 &times; (1 + 2 + 3) = 210 &times; 6 = 1260. Challenge: the last dart must be a double or bull, at most 50 (the next biggest double is 40, which would leave 129, more than two darts can score). Leaving 169 &minus; 50 = 119 for two darts: the best two darts are 60 + 60 = 120, and 119 would need 60 + 59 or 57 + 62, but 59 and 62 cannot be scored. So 169 cannot be finished.",
+      answer: "The biggest score for one dart is treble 20 = 60, and 3 &times; 60 = 180. For 170: treble 20 + treble 20 + bullseye = 60 + 60 + 50 = 170. A finish must end on a double or the bull, and the biggest of these is the bull (50), so the most is 60 + 60 + 50 = 170. Numbers 1 to 20 add to 210 (pair them: 10 pairs of 21). Every number can be scored once as a single, twice as a double and three times as a treble, so the total is 210 &times; (1 + 2 + 3) = 210 &times; 6 = 1260. Challenge: two darts score at most 60 + 60 = 120. If the last dart is a double of 40 or less, the first two must make 169 &minus; 40 = 129 or more: too many. So the last dart must be the bull, leaving 169 &minus; 50 = 119 for two darts. Since 119 is 1 less than 120, one dart would have to score 60 and the other 59, but no single dart scores 59 (it is not a single, double or treble of 1 to 20, or the bull). Any other split needs one dart above 60. So 169 cannot be finished.",
+    },
+    figure: {
+      kind: 'svg',
+      viewBox: '0 0 560 450',
+      title: 'The numbers round a dartboard',
+      desc: 'A dartboard: a circle cut into 20 equal slices, with the numbers round the edge in this order, going clockwise from the top: 20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5. A thin ring at the outer edge is labelled double. A thin ring about halfway in is labelled treble. The small circle in the centre is labelled bull 50.',
+      body: '<line x1="277.8" y1="211.2" x2="255" y2="67" stroke="currentColor" stroke-width="1.5"/><text x="280" y="50" text-anchor="middle" font-size="20">20</text><path d="M 305 67 A 160 160 0 0 1 352.6 82.4 L 286.4 212.5 A 14 14 0 0 0 282.2 211.2 Z" class="st-soft"/><line x1="282.2" y1="211.2" x2="305" y2="67" stroke="currentColor" stroke-width="1.5"/><text x="336.2" y="58.9" text-anchor="middle" font-size="20">1</text><line x1="286.4" y1="212.5" x2="352.6" y2="82.4" stroke="currentColor" stroke-width="1.5"/><text x="387" y="84.8" text-anchor="middle" font-size="20">18</text><path d="M 393.1 111.9 A 160 160 0 0 1 422.6 152.4 L 292.5 218.6 A 14 14 0 0 0 289.9 215.1 Z" class="st-soft"/><line x1="289.9" y1="215.1" x2="393.1" y2="111.9" stroke="currentColor" stroke-width="1.5"/><text x="427.2" y="125" text-anchor="middle" font-size="20">4</text><line x1="292.5" y1="218.6" x2="422.6" y2="152.4" stroke="currentColor" stroke-width="1.5"/><text x="453.1" y="175.8" text-anchor="middle" font-size="20">13</text><path d="M 438 200 A 160 160 0 0 1 438 250 L 293.8 227.2 A 14 14 0 0 0 293.8 222.8 Z" class="st-soft"/><line x1="293.8" y1="222.8" x2="438" y2="200" stroke="currentColor" stroke-width="1.5"/><text x="462" y="232" text-anchor="middle" font-size="20">6</text><line x1="293.8" y1="227.2" x2="438" y2="250" stroke="currentColor" stroke-width="1.5"/><text x="453.1" y="288.2" text-anchor="middle" font-size="20">10</text><path d="M 422.6 297.6 A 160 160 0 0 1 393.1 338.1 L 289.9 234.9 A 14 14 0 0 0 292.5 231.4 Z" class="st-soft"/><line x1="292.5" y1="231.4" x2="422.6" y2="297.6" stroke="currentColor" stroke-width="1.5"/><text x="427.2" y="339" text-anchor="middle" font-size="20">15</text><line x1="289.9" y1="234.9" x2="393.1" y2="338.1" stroke="currentColor" stroke-width="1.5"/><text x="387" y="379.2" text-anchor="middle" font-size="20">2</text><path d="M 352.6 367.6 A 160 160 0 0 1 305 383 L 282.2 238.8 A 14 14 0 0 0 286.4 237.5 Z" class="st-soft"/><line x1="286.4" y1="237.5" x2="352.6" y2="367.6" stroke="currentColor" stroke-width="1.5"/><text x="336.2" y="405.1" text-anchor="middle" font-size="20">17</text><line x1="282.2" y1="238.8" x2="305" y2="383" stroke="currentColor" stroke-width="1.5"/><text x="280" y="414" text-anchor="middle" font-size="20">3</text><path d="M 255 383 A 160 160 0 0 1 207.4 367.6 L 273.6 237.5 A 14 14 0 0 0 277.8 238.8 Z" class="st-soft"/><line x1="277.8" y1="238.8" x2="255" y2="383" stroke="currentColor" stroke-width="1.5"/><text x="223.8" y="405.1" text-anchor="middle" font-size="20">19</text><line x1="273.6" y1="237.5" x2="207.4" y2="367.6" stroke="currentColor" stroke-width="1.5"/><text x="173" y="379.2" text-anchor="middle" font-size="20">7</text><path d="M 166.9 338.1 A 160 160 0 0 1 137.4 297.6 L 267.5 231.4 A 14 14 0 0 0 270.1 234.9 Z" class="st-soft"/><line x1="270.1" y1="234.9" x2="166.9" y2="338.1" stroke="currentColor" stroke-width="1.5"/><text x="132.8" y="339" text-anchor="middle" font-size="20">16</text><line x1="267.5" y1="231.4" x2="137.4" y2="297.6" stroke="currentColor" stroke-width="1.5"/><text x="106.9" y="288.2" text-anchor="middle" font-size="20">8</text><path d="M 122 250 A 160 160 0 0 1 122 200 L 266.2 222.8 A 14 14 0 0 0 266.2 227.2 Z" class="st-soft"/><line x1="266.2" y1="227.2" x2="122" y2="250" stroke="currentColor" stroke-width="1.5"/><text x="98" y="232" text-anchor="middle" font-size="20">11</text><line x1="266.2" y1="222.8" x2="122" y2="200" stroke="currentColor" stroke-width="1.5"/><text x="106.9" y="175.8" text-anchor="middle" font-size="20">14</text><path d="M 137.4 152.4 A 160 160 0 0 1 166.9 111.9 L 270.1 215.1 A 14 14 0 0 0 267.5 218.6 Z" class="st-soft"/><line x1="267.5" y1="218.6" x2="137.4" y2="152.4" stroke="currentColor" stroke-width="1.5"/><text x="132.8" y="125" text-anchor="middle" font-size="20">9</text><line x1="270.1" y1="215.1" x2="166.9" y2="111.9" stroke="currentColor" stroke-width="1.5"/><text x="173" y="84.8" text-anchor="middle" font-size="20">12</text><path d="M 207.4 82.4 A 160 160 0 0 1 255 67 L 277.8 211.2 A 14 14 0 0 0 273.6 212.5 Z" class="st-soft"/><line x1="273.6" y1="212.5" x2="207.4" y2="82.4" stroke="currentColor" stroke-width="1.5"/><text x="223.8" y="58.9" text-anchor="middle" font-size="20">5</text><circle cx="280" cy="225" r="160" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="280" cy="225" r="150" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="280" cy="225" r="100" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="280" cy="225" r="90" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="280" cy="225" r="14" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="280" cy="225" r="7" class="st-accent-fill"/><line x1="389.6" y1="115.4" x2="470" y2="40" stroke="currentColor" stroke-width="1"/><text x="474" y="46" text-anchor="start" font-size="20">double</text><line x1="347.2" y1="292.2" x2="470" y2="410" stroke="currentColor" stroke-width="1"/><text x="474" y="416" text-anchor="start" font-size="20">treble</text><line x1="275" y1="230" x2="90" y2="410" stroke="currentColor" stroke-width="1"/><text x="86" y="416" text-anchor="end" font-size="20">bull 50</text>',
+      caption: 'The outer thin ring scores double and the inner thin ring scores treble.',
     },
     figure: {
       kind: 'svg',
@@ -113,7 +121,7 @@ export const STARTERS = [
       "How fast is that? To keep up a pace like this, you have to run a kilometre in a little under three minutes, over and over, for almost two hours.",
     ],
     task: {
-      prompt: "A marathon is 42.195 km. What is the average speed in km/h needed to finish in exactly 2 hours? And how long does each kilometre take, in minutes and seconds?",
+      prompt: "A marathon is 42.195 km. What is the average speed in km/h needed to finish in exactly 2 hours? And how long does each kilometre take, in minutes and seconds? (Speed = distance &divide; time. For time per km, share the 120 minutes between the kilometres, then change the decimal part of a minute into seconds by multiplying by 60.)",
       parts: [
         "How long would one 400 m lap of a running track take at that pace?",
         "Kipchoge's time was 1 hour 59 minutes 40 seconds. About how many seconds did each kilometre take?",
@@ -140,7 +148,7 @@ export const STARTERS = [
       "The number that matters for comparing races is the <em>average</em> speed over the whole distance.",
     ],
     task: {
-      prompt: "Work out Bolt's average speed in the 100 m in metres per second, and then in kilometres per hour. Do the same for the 200 m. Which race had the faster average?",
+      prompt: "Work out Bolt's average speed in the 100 m in metres per second (distance &divide; time), and then in kilometres per hour (multiply metres per second by 3.6). Do the same for the 200 m. Which race had the faster average?",
       parts: [
         "If he could hold his 100 m average speed for a marathon (42.195 km), how long would it take? Does that seem possible?",
       ],
@@ -199,7 +207,7 @@ export const STARTERS = [
       "Studies of thousands of professional penalties find that roughly three in four, or a few more, are scored.",
     ],
     task: {
-      prompt: "Suppose every penalty is scored with probability 3/4, independently. In a shoot-out each team takes five kicks. What is the probability that one team scores all five? Give your answer as a fraction and as a percentage.",
+      prompt: "Suppose every penalty is scored with probability 3/4, independently (one kick does not affect the next, so you multiply the probabilities). In a shoot-out each team takes five kicks. What is the probability that one team scores all five? Give your answer as a fraction and as a percentage.",
       parts: [
         "What is the probability that a team misses at least one of its five?",
         "What is the probability that <em>both</em> teams score all five (so the shoot-out is level and goes to sudden death)?",
@@ -314,6 +322,7 @@ export const STARTERS = [
     task: {
       prompt: "You save &pound;100 at 5% interest a year. How much do you have after 10 years with simple interest, and with compound interest?",
       parts: [
+        "Hint: each year at 5% compound interest, multiply the amount by 1.05. After 10 years that is &pound;100 &times; 1.05<sup>10</sup>.",
         "The <em>rule of 72</em> says money doubles in about 72 &divide; (interest rate) years. Estimate the doubling time at 5%, and check it by finding the amount after 14 and 15 years.",
         "Extension: how much is the compound amount after 40 years?",
       ],
@@ -430,10 +439,10 @@ export const STARTERS = [
     task: {
       prompt: "A mini lottery draws 2 balls from 5 balls numbered 1 to 5. List every possible pair (1,2 is the same as 2,1). How many are there? What is the chance of matching the draw?",
       parts: [
-        "How many different pairs are there from 10 balls? Use the pattern to work out the number of pairs from 59 balls.",
+        "How many different pairs are there from 10 balls? Hint: the first ball can be any of 10 and the second any of the other 9, but that counts every pair twice. Use the same idea for 59 balls.",
         "Playing Lotto once every week for 100 years is 5200 plays. Roughly what is the chance of ever winning the jackpot with those plays?",
       ],
-      answer: "From 5 balls the pairs are 12, 13, 14, 15, 23, 24, 25, 34, 35, 45: 10 pairs, so the chance is 1 in 10. For 10 balls: 10 &times; 9 &divide; 2 = 45 pairs (each pair counted twice if you do 10 &times; 9, so halve it). For 59: 59 &times; 58 &divide; 2 = 1711 pairs. For three balls from 59 it is 59 &times; 58 &times; 57 &divide; 6 = 32 509, and for six balls 59 &times; 58 &times; 57 &times; 56 &times; 55 &times; 54 &divide; 720 = 45 057 474. 100 years of weekly plays: 5200 &divide; 45 057 474 &approx; 1 in 8665, about 0.012%. Even after a lifetime of playing, you would almost certainly never win.",
+      answer: "From 5 balls the pairs are 12, 13, 14, 15, 23, 24, 25, 34, 35, 45: 10 pairs, so the chance is 1 in 10. For 10 balls: 10 &times; 9 &divide; 2 = 45 pairs (each pair counted twice if you do 10 &times; 9, so halve it). For 59: 59 &times; 58 &divide; 2 = 1711 pairs. For three balls from 59 it is 59 &times; 58 &times; 57 &divide; 6 = 32 509, and for six balls 59 &times; 58 &times; 57 &times; 56 &times; 55 &times; 54 &divide; 720 = 45 057 474 (divide by 720 = 6 &times; 5 &times; 4 &times; 3 &times; 2 &times; 1, the number of orders six balls can be drawn in). 100 years of weekly plays: 5200 &divide; 45 057 474 &approx; 1 in 8665, about 0.012%. Even after a lifetime of playing, you would almost certainly never win.",
     },
     discuss: "Why do people buy lottery tickets when the maths says they will probably lose? What else might they be paying for?",
     notes: "Keep the lesson about understanding the numbers, never about encouraging play. The same counting idea (choosing without order) appears later as combinations, written 59C6.",
@@ -553,12 +562,20 @@ export const STARTERS = [
       "In 1884 an international conference in Washington chose the line through Greenwich, in London, as the prime meridian, longitude 0&deg;, from which the zones are counted.",
     ],
     task: {
-      prompt: "The Earth turns 360&deg; in 24 hours. How many degrees of longitude does the Sun appear to cross in 1 hour? And how many minutes of time is 1 degree?",
+      prompt: "Longitude says how far east or west of Greenwich a place is, in degrees, from 0&deg; to 180&deg;. The Earth turns 360&deg; in 24 hours. How many degrees of longitude does the Sun appear to cross in 1 hour? And how many minutes of time is 1 degree?",
       parts: [
         "New York is at about 74&deg; W. How many hours behind London does that suggest? Sydney is at about 151&deg; E. How many hours ahead?",
         "A plane leaves London at 09:00 and flies for 8 hours to New York. What is the local time in New York when it lands (use the real gap of 5 hours)?",
       ],
-      answer: "360 &divide; 24 = 15&deg; per hour, and 60 &divide; 15 = 4 minutes per degree. New York: 74 &divide; 15 &approx; 4.9, so about 5 hours behind London. Sydney: 151 &divide; 15 &approx; 10.1, so about 10 hours ahead (the real gap is 10 or 11 hours, depending on daylight saving). The plane lands at 09:00 + 8 h = 17:00 London time, which is 12:00 (noon) in New York.",
+      answer: "360 &divide; 24 = 15&deg; per hour, and 60 &divide; 15 = 4 minutes per degree. Places to the west see the Sun later, so their clocks are behind. New York: 74 &divide; 15 &approx; 4.9, so about 5 hours behind London. Sydney: 151 &divide; 15 &approx; 10.1, so about 10 hours ahead (the real gap is 10 or 11 hours, depending on daylight saving). The plane lands at 09:00 + 8 h = 17:00 London time, which is 12:00 (noon) in New York.",
+    },
+    figure: {
+      kind: 'svg',
+      viewBox: '0 0 560 390',
+      title: 'Longitudes seen from above the North Pole',
+      desc: 'The Earth seen from above the North Pole, as a circle. A line from the pole to London marks longitude 0 degrees. New York is 74 degrees to the west of it and Sydney 151 degrees to the east. An arrow shows the Earth turning from west to east, anticlockwise in this view.',
+      body: '<defs><marker id="tz-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><circle cx="280" cy="190" r="140" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="280" cy="190" r="5" fill="currentColor"/><text x="294" y="216" text-anchor="start" font-size="20">North Pole</text><line x1="280" y1="190" x2="280" y2="330" stroke="currentColor" stroke-width="3" class="st-accent"/><circle cx="280" cy="330" r="6" fill="currentColor"/><text x="280" y="358" text-anchor="middle" font-size="20">London 0&deg;</text><line x1="280" y1="190" x2="145" y2="229" stroke="currentColor" stroke-width="2"/><circle cx="145" cy="229" r="6" fill="currentColor"/><text x="132" y="226" text-anchor="end" font-size="20">New York</text><text x="132" y="250" text-anchor="end" font-size="20">74&deg; W</text><line x1="280" y1="190" x2="348" y2="68" stroke="currentColor" stroke-width="2"/><circle cx="348" cy="68" r="6" fill="currentColor"/><text x="358" y="60" text-anchor="start" font-size="20">Sydney 151&deg; E</text><path d="M 427.4 293.2 A 180 180 0 0 0 460 190" fill="none" stroke="currentColor" stroke-width="2.5" marker-end="url(#tz-arrow)"/><text x="552" y="340" text-anchor="end" font-size="20">the Earth turns</text>',
+      caption: 'Only longitude is shown. Sydney is south of the equator, on the far side of the Earth.',
     },
     figure: {
       kind: 'svg',

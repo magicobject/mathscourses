@@ -48,7 +48,7 @@ export const STARTERS = [
     ],
     task: {
       prompt: 'Find the total number of notches in each of the two rows: (11, 13, 17, 19) and (11, 21, 19, 9). What do you notice?',
-      parts: ['What is special about the numbers in the first row?', 'Find the mean group size in each row.', 'How are the numbers in the second row related to 10 and 20?'],
+      parts: ['What is special about the numbers in the first row? (Hint: which numbers can divide into each of them?)', 'Find the mean group size in each row.', 'How are the numbers in the second row related to 10 and 20?'],
       answer: 'Both rows total 60: 11 + 13 + 17 + 19 = 60 and 11 + 21 + 19 + 9 = 60. The first row is all of the prime numbers between 10 and 20. The mean of each row is 60 ÷ 4 = 15. The second row is 10 − 1, 10 + 1, 20 − 1 and 20 + 1, written in a different order: 9, 11, 19, 21.',
     },
     figure: {
@@ -82,7 +82,7 @@ export const STARTERS = [
       'Around the edge is a ring of 56 pits called the Aubrey holes, named after the seventeenth-century writer John Aubrey, who noticed them. The ring is about 87 metres across.',
     ],
     task: {
-      prompt: 'Suppose the 56 holes are spaced equally round a circle 87 metres across. What angle at the centre is there between neighbouring holes? How far apart are they along the circle?',
+      prompt: 'Suppose the 56 holes are spaced equally round a circle 87 metres across. What angle at the centre is there between neighbouring holes? How far apart are they along the circle? (Hint: the distance round a circle is &pi; &times; its diameter.)',
       parts: ['The outer ring of big stones has 30 upright stones. What angle at the centre is between neighbours there?'],
       answer: 'Angle: 360° ÷ 56 is about 6.4°. Circumference: π × 87 is about 273 metres, and 273 ÷ 56 is about 4.9 metres between holes. For 30 stones: 360° ÷ 30 = 12°.',
     },
@@ -322,7 +322,17 @@ export const STARTERS = [
     task: {
       prompt: 'A year is about 365.25 days. A Moon month is about 29.53 days. Work out how many days are in 19 years, and how many in 235 Moon months. Compare.',
       parts: ['By how many hours do they differ? How many years would it take the error to add up to 1 day?'],
-      answer: '19 × 365.25 = 6,939.75 days. 235 × 29.53 = 6,939.55 days. They differ by 0.2 days, which is about 5 hours (0.2 × 24 = 4.8). The error adds up to a whole day after about 1 ÷ (0.2 ÷ 19), which is 95 years.',
+      answer: '19 × 365.25 = 6,939.75 days. 235 × 29.53 = 6,939.55 days. They differ by 0.2 days, which is about 5 hours (0.2 × 24 = 4.8). The cycle slips by 0.2 days every 19 years. A whole day is 1 ÷ 0.2 = 5 lots of 0.2 days, so it takes 5 cycles: 5 × 19 = 95 years.',
+    },
+    figure: {
+      kind: 'photo',
+      src: 'antikythera-mechanism.jpg',
+      width: 800,
+      height: 713,
+      alt: 'A corroded, green-grey lump of bronze on a clear stand in a museum. A large gear wheel with four spokes can be seen in it.',
+      caption: 'The largest surviving piece of the Antikythera mechanism, in the National Archaeological Museum, Athens.',
+      credit: 'Marsyas, via Wikimedia Commons (File:NAMA Machine d\'Anticythère 1.jpg), resized, licensed CC BY 2.5, creativecommons.org/licenses/by/2.5',
+      licence: 'CC BY',
     },
     figure: {
       kind: 'photo',
@@ -563,7 +573,7 @@ export const STARTERS = [
     topics: ['number', 'logic'],
     level: 'ks3',
     story: [
-      'Julius Caesar’s calendar of 45 BC had a leap year every four years, so an average year was 365.25 days. But the real year, from one spring equinox to the next, is a little shorter: about 365.2422 days.',
+      'Julius Caesar’s calendar of 45 BC had a leap year every four years, so an average year was 365.25 days. But the real year, from one spring equinox (the March day when day and night are roughly equally long) to the next, is a little shorter: about 365.2422 days.',
       'The difference is tiny, about 11 minutes a year, but between AD 325, when church leaders fixed the rules for Easter, and the 1500s it added up to 10 days. Easter, which depends on the date of the spring equinox, was slipping later in the spring.',
       'In 1582 Pope Gregory XIII ordered a fix. In Italy, Spain and Portugal, Thursday 4 October was followed by Friday 15 October. And the leap year rule changed: a century year (like 1900) is a leap year only if it divides by 400. Other countries followed over the next 340 years.',
     ],
@@ -1056,7 +1066,7 @@ export const STARTERS = [
     level: 'gcse',
     story: [
       'In 1944 the Allies planned the biggest invasion by sea in history, to free France in the Second World War. It needed calm seas, low tide at dawn and a bright Moon the night before, and only a few days each month met all the conditions. The date was set for 5 June.',
-      'The chief weather forecaster at the invasion headquarters was a Scottish meteorologist, Group Captain James Stagg. On 4 June he warned General Eisenhower of a storm. The invasion was put off by a day.',
+      'The chief weather forecaster at the invasion headquarters was a Scottish meteorologist (weather scientist), Group Captain James Stagg. On 4 June he warned General Eisenhower of a storm. The invasion was put off by a day.',
       'Then Stagg found a short break in the storm, forecast for 6 June. Eisenhower gave the order. It is often said that the German forecasters missed the break, so the defenders were less ready, though some historians now think the Germans saw it too.',
     ],
     task: {
