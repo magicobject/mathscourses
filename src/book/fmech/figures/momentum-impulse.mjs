@@ -51,7 +51,6 @@ export const FIGURES = {
     positive: 'right',
     wall: 'right',
     impulses: true,
-    key: true,
   }),
   'momentum-impulse-q-buffer': () => collisionLine({
     id: 'momentum-impulse-q-buffer',
