@@ -94,7 +94,7 @@ export function renderRoadmap(html, slug, aimsByLesson = {}) {
   const extras = [...html.slice(firstLesson).matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)]
     .filter((m) => !/^\s*\d+\./.test(m[2]) && !/^\s*(Check your knowledge|Warm-up)/.test(m[2]))
     .map((m) => `<a href="#${m[1]}">${m[2].replace(/<[^>]+>/g, '').trim()}</a>`);
-  const alsoLine = extras.length ? `<p class="roadmap-also"><b>Also on this page:</b> ${extras.join(' &middot; ')}</p>` : '';
+  const alsoLine = extras.length ? `<div class="roadmap-also"><p><b>Also on this page:</b></p><ul>${extras.map((link) => `<li>${link}</li>`).join('')}</ul></div>` : '';
   const nav = `<nav class="roadmap" aria-labelledby="roadmap-title"><h2 id="roadmap-title">The plan for this page</h2><ol>${items.join('')}</ol>${alsoLine}</nav>`;
   return html.replace('{roadmap}', () => nav);
 }

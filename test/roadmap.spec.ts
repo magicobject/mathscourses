@@ -14,7 +14,7 @@ for (const path of PILOTS) {
     expect(links).toEqual(numbered);
     expect(links.length).toBeGreaterThanOrEqual(4);
     await expect(page.locator('details.toc')).toHaveCount(0);
-    // What the old "On this page" box also listed: the practice and review sections, on one line under the plan.
+    // What the old "On this page" box also listed: the practice and review sections, as a list under the plan.
     const also = await page.locator('.roadmap-also a').evaluateAll((as) => as.map((a) => a.textContent));
     expect(also).toContain('Exam style');
     expect(also).toContain('Spot the mistake');

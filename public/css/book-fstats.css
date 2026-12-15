@@ -54,3 +54,18 @@ details .fstats-table{margin-top:12px;}
 @media (forced-colors:active){
   .graph-svg .event-mark{fill:CanvasText;stroke:CanvasText;}
 }
+
+/* On a phone the 720-unit-wide figures shrink to about 0.4 of their size, so the book-alevel.css label sizes (23px small,
+   27px labels) came out near 9px, then 7px at 320px. This course raises them: the figure's own text units become 24 small,
+   29 labels and 32 big, about 8 to 9px at 320px. Only this course's pages (the strand classes), only at phone widths. */
+@media (max-width:480px){
+  .book[class*="strand-fs-"] .graph-svg .svg-t{font-size:29px;}
+  .book[class*="strand-fs-"] .graph-svg .svg-t.small{font-size:24px;}
+  .book[class*="strand-fs-"] .graph-svg .svg-t.big{font-size:32px;}
+}
+
+/* At 320px and below the floating calculator and back-to-top buttons (right edge 14px, 48px wide) sit over the end of a
+   worked example's lines, so a worked example and its steps keep clear of them on the right. */
+@media (max-width:320px){
+  .book[class*="strand-fs-"] .worked{padding-right:56px;}
+}
