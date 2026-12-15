@@ -13,7 +13,7 @@ const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 // a mean; a variance of a multiple; a probability for a sum of two normal variables
 const MEAN = '.q[data-answers="19.5"]';
 const VARIANCE_OF_MULTIPLE = '.q[data-answers="80"]';
-const PROBABILITY = '.q[data-answers="0.933"]';
+const PROBABILITY = '.q[data-answers="0.885"]';
 
 async function answer(page: Page, selector: string, typedAnswer: string) {
   const q = page.locator(selector).first();
@@ -29,7 +29,7 @@ test.describe('the combining random variables page marks answers as it promises'
     await expect(await answer(page, MEAN, '19.5')).toHaveClass(/q-correct/);
     await page.goto(PAGE_PATH);
     await expect(await answer(page, MEAN, '39/2')).toHaveClass(/q-correct/);
-    await expect(await answer(page, PROBABILITY, '0.933')).toHaveClass(/q-correct/);
+    await expect(await answer(page, PROBABILITY, '0.885')).toHaveClass(/q-correct/);
   });
 
   test('multiplying the means in place of adding them gets its own message', async ({ page }) => {
@@ -45,7 +45,7 @@ test.describe('the combining random variables page marks answers as it promises'
   });
 
   test('adding the standard deviations for a sum of normal variables gets its own message', async ({ page }) => {
-    const q = await answer(page, PROBABILITY, '0.858');
+    const q = await answer(page, PROBABILITY, '0.804');
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('standard deviations');
   });

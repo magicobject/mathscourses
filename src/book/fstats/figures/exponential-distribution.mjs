@@ -3,8 +3,8 @@
 // the two densities of lesson 2 are drawn from their own formulae. No description gives a number a question asks for.
 import { eventLine, densityCurve } from '../figure-lib.mjs';
 
-/** Lesson 1: the times, in minutes from the start, of calls to a helpline that comes at random. */
-export const CALL_TIMES = [4, 6, 15, 19, 21, 33, 38, 41, 52];
+/** Lesson 1: the times, in minutes from the start, of calls to a helpline that comes at random, about 3 an hour for 3 hours. */
+export const CALL_TIMES = [12, 18, 45, 57, 63, 99, 114, 123, 156];
 export const CALL_GAPS_MINUTES = CALL_TIMES.map((time, i) => time - (i === 0 ? 0 : CALL_TIMES[i - 1]));
 
 /** Lesson 2: the density of an exponential wait for a rate, 0 below 0. */
@@ -15,12 +15,13 @@ export const SLOW_RATE = 0.5;
 export const FIGURES = {
   // ---- lesson 1: events at random, with the gaps between them ----
   'exponential-distribution-gaps': () => eventLine({
-    length: 60,
+    length: 180,
+    tickEvery: 15,
     events: CALL_TIMES,
     unitLabel: 'Time (minutes)',
     id: 'exponential-distribution-gaps',
-    title: 'Nine calls arriving at random over an hour, with the gaps between them',
-    desc: 'A time line from 0 to 60 minutes with a diamond for each call, at 4, 6, 15, 19, 21, 33, 38, 41 and 52 minutes. The gaps between one call and the next are very uneven: several are short and a few are long. These gaps, and the wait from the start to the first call, are the waiting times that an exponential distribution describes.',
+    title: 'Nine calls arriving at random over three hours, with the gaps between them',
+    desc: 'A time line from 0 to 180 minutes with a diamond for each call, at 12, 18, 45, 57, 63, 99, 114, 123 and 156 minutes. The gaps between one call and the next are very uneven: several are short and a few are long. These gaps, and the wait from the start to the first call, are the waiting times that an exponential distribution describes.',
   }),
 
   // ---- lesson 2: two exponential densities, with a different rate ----

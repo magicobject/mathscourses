@@ -642,7 +642,7 @@ Read with section 6a: every numbered lesson below gets its own check set, and ev
 - Slips: end classes left closed, so the expected values do not add to the total; degrees of freedom not reduced for each estimate; probabilities not multiplied by the total; a class boundary from the rounded data.
 - Figures: `densityCurve` with the classes marked; `comparisonBars`.
 - Glossary: class boundary (continuous), open class.
-- Links: back `chi-squared-goodness-of-fit`, `continuous-random-variables`, `st:normal`.
+- Links: back `chi-squared-goodness-of-fit`, `continuous-random-variables`, `continuous-uniform`, `exponential-distribution`, `st:normal`.
 - Uni: model checking in statistics; reliability and survival data in engineering; checking normality before a t-test in laboratory science.
 
 **`difference-of-means` — Comparing two means** (Edexcel FS2)

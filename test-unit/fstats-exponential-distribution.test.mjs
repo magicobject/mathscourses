@@ -96,11 +96,11 @@ const typed = questions.filter((q) => q.keys !== null);
 
 // ---- the waits on the page ----------------------------------------------------------------------------------------
 const wait = (rate) => exponential(rate);
-const RATES = [0.25, 0.4, 0.5, 0.45, 0.2, 0.6, 0.1, 0.7, 0.3, 0.8, 0.15, 0.16, 0.35, 0.85, 0.45, 0.4, 0.75, 0.08, 0.55, 0.9, 3.2, 1.6];
+const RATES = [0.25, 0.4, 0.5, 0.45, 0.2, 0.6, 0.65, 0.1, 0.7, 0.3, 0.8, 0.15, 0.16, 0.35, 0.85, 0.45, 0.4, 0.75, 0.08, 0.55, 0.9, 3.2, 1.6];
 
 const CASES = [
   // warm-up and recap
-  { q: '{m:X sim "Po"(2.5)}', keys: ['0.0821'], wrongs: roundedWrongForms(1 - poissonProbability(2.5, 0)), figures: 3, value: poissonProbability(2.5, 0) },
+  { q: '{m:N sim "Po"(2.5)}', keys: ['0.0821'], wrongs: roundedWrongForms(1 - poissonProbability(2.5, 0)), figures: 3, value: poissonProbability(2.5, 0) },
   { q: 'int(0, 2) x e^x dx', keys: ['8.39'], wrongs: roundedWrongForms(Math.E ** 2), figures: 3, value: simpson((x) => x * Math.exp(x), 0, 2) },
   { q: 'F(x)=frac(x^2, 16)', keys: ['2.83'], wrongs: ['8'], figures: 3, value: solveArea({ f: (x) => x / 8, cutoff: 4 }, 0.5) },
   { q: 'mean 3 and variance 4', keys: ['13'], wrongs: ['7'], value: 4 + 9 },
@@ -120,13 +120,13 @@ const CASES = [
   // lesson 4
   { q: '{m:X sim "Exp"(0.16)}. Find {m:E(X)}', keys: [exact(mean(wait(0.16))), '25/4'], wrongs: ['0.16', '4/25'] },
   { q: '{m:X sim "Exp"(1.6)}. Find {m:Var(X)}', keys: [exact(variance(wait(1.6))), '25/64'], wrongs: [exact(mean(wait(1.6))), '5/8'] },
-  { q: 'The mean wait for a bus is 8 minutes', keys: [exact(rateWithMean(8)), '1/8'], wrongs: ['8'] },
+  { q: 'The mean wait for a bus is 40 minutes', keys: [exact(rateWithMean(40)), '1/40'], wrongs: ['40'] },
   { q: 'standard deviation of {m:X}, to 3', keys: [sf(Math.sqrt(variance(wait(0.85))), 3)], wrongs: roundedWrongForms(variance(wait(0.85))), figures: 3, value: Math.sqrt(variance(wait(0.85))) },
   { q: '{m:Y=3X+1}', keys: [exact(9 * variance(wait(0.4))), '225/4'], wrongs: [exact(3 * variance(wait(0.4))), '75/4'] },
   // lesson 5
   { q: 'at least one arrives in the next 4 minutes', keys: [sf(1 - poissonProbability(0.6 * 4, 0), 3)], wrongs: roundedWrongForms(poissonProbability(0.6 * 4, 0)), figures: 3, value: 1 - poissonProbability(2.4, 0) },
   { q: 'Trains pass a signal at random, at 5.4 an hour', keys: [sf(poissonProbability(5.4 * (20 / 60), 0), 3)], wrongs: roundedWrongForms(poissonProbability(5.4 * 0.2, 0)), figures: 3, value: poissonProbability(5.4 / 3, 0) },
-  { q: 'at a rate of 8 an hour', keys: [exact(60 * mean(wait(8))), '15/2'], wrongs: [exact(mean(wait(8))), '1/8'] },
+  { q: 'at a rate of 16 an hour', keys: [exact(60 * mean(wait(16))), '15/4'], wrongs: [exact(mean(wait(16))), '1/16'] },
   // lesson 6
   { q: 'already lasted 6 minutes', keys: [sf(probability(wait(0.35), 6 + 2) / probability(wait(0.35), 6), 3)], wrongs: [...roundedWrongForms(probability(wait(0.35), 8)), ...roundedWrongForms(probability(wait(0.35), 6))], figures: 3, value: probability(wait(0.35), 8) / probability(wait(0.35), 6) },
   { q: 'none has come for the last 30 minutes', keys: [exact(mean(wait(0.08))), '25/2'], wrongs: [exact(mean(wait(0.08)) - 30), '-35/2'] },
@@ -145,7 +145,7 @@ const CASES = [
   { q: 'more than half a minute', keys: [sf(probability(wait(3.2), 0.5), 3)], wrongs: roundedWrongForms(areaSoFar(wait(3.2), 0.5)), figures: 3, value: probability(wait(3.2), 0.5) },
   { q: 'between 10 seconds and 25 seconds', keys: [sf(probability(wait(3.2), 10 / 60, 25 / 60), 3)], wrongs: roundedWrongForms(probability(wait(3.2), 25 / 60)), figures: 3, value: probability(wait(3.2), 10 / 60, 25 / 60) },
   { q: 'Find the mean wait, in seconds', keys: [exact(60 * mean(wait(3.2))), '75/4'], wrongs: [exact(mean(wait(3.2))), '5/16'] },
-  { q: 'at least 2 faults in the first 8 metres', keys: [sf(1 - poissonProbability(0.3 * 8, 0) - poissonProbability(0.3 * 8, 1), 3)], wrongs: roundedWrongForms(poissonProbability(2.4, 0) + poissonProbability(2.4, 1)), figures: 3, value: 1 - poissonProbability(2.4, 0) - poissonProbability(2.4, 1) },
+  { q: 'exactly 3 faults in the first 8 metres', keys: [sf(poissonProbability(0.3 * 8, 3), 3)], wrongs: roundedWrongForms([0, 1, 2, 3].reduce((total, count) => total + poissonProbability(2.4, count), 0)), figures: 3, value: poissonProbability(2.4, 3) },
   { q: 'more than 9 metres from the start', keys: [sf(probability(wait(0.3), 9), 3)], wrongs: roundedWrongForms(areaSoFar(wait(0.3), 9)), figures: 3, value: probability(wait(0.3), 9) },
   { q: 'There are no faults in the first 4 metres', keys: [sf(probability(wait(0.3), 6) / probability(wait(0.3), 4), 3)], wrongs: roundedWrongForms(probability(wait(0.3), 6)), figures: 3, value: probability(wait(0.3), 6) / probability(wait(0.3), 4) },
   { q: '(a)</b> [2 marks] Find the rate {m:lambda}', keys: [sf(rateWithMedian(4), 3)], wrongs: [exact(1 / 4), '1/4'], figures: 3, value: rateWithMedian(4) },
@@ -205,13 +205,15 @@ test('every density on the page has total area 1, falls from its rate, and the t
   const gaps = FIGURES['exponential-distribution-gaps']();
   assert.match(gaps, /data-figure="eventLine"/);
   assert.match(gaps, new RegExp(`data-events="${CALL_TIMES.length}"`));
-  assert.deepEqual(CALL_GAPS_MINUTES, [4, 2, 9, 4, 2, 12, 5, 3, 11]);
+  assert.deepEqual(CALL_GAPS_MINUTES, [12, 6, 27, 12, 6, 36, 15, 9, 33]);
+  assert.ok(near(CALL_TIMES.length / (180 / 60), 3, 1e-12), 'nine calls in three hours is 3 an hour, as the page says');
+  assert.match(/<title[^>]*>([\s\S]*?)<\/title>/.exec(gaps)[1], /over three hours/);
   for (const svg of [densities, gaps]) {
     const { title, desc } = { title: /<title[^>]*>([\s\S]*?)<\/title>/.exec(svg)[1], desc: /<desc[^>]*>([\s\S]*?)<\/desc>/.exec(svg)[1] };
     assert.doesNotMatch(`${title} ${desc}`, /e\^|0\.\d{3}|\b3 an hour\b/, 'the figure gives no answer away');
   }
   // the description of the gaps figure lists the same times as the figure
-  assert.match(/<desc[^>]*>([\s\S]*?)<\/desc>/.exec(gaps)[1], /at 4, 6, 15, 19, 21, 33, 38, 41 and 52 minutes/);
+  assert.match(/<desc[^>]*>([\s\S]*?)<\/desc>/.exec(gaps)[1], /from 0 to 180 minutes[^.]*at 12, 18, 45, 57, 63, 99, 114, 123 and 156 minutes/);
   assert.deepEqual(CALL_TIMES.slice().sort((a, b) => a - b), CALL_TIMES, 'the call times run upwards');
   const placed = (id) => page.indexOf(`{fig:${id}}`);
   assert.ok(placed('exponential-distribution-gaps') > page.indexOf('<h2>1. Waiting') && placed('exponential-distribution-gaps') < page.indexOf('<h2>2. The density'));
@@ -223,7 +225,7 @@ test('the numbers printed in the lessons and worked examples are the recomputed 
   assert.ok(near(27 / 6, 4.5, 1e-12) && near(54 / 6, 9, 1e-12) && near(70 / 5, 14, 1e-12));
   // lesson 2
   assert.ok(near(areaSoFar(wait(0.25), 6), 0.7769, 5e-5) && near(Math.exp(-1.5), 0.2231, 5e-5));
-  assert.ok(near(areaSoFar(wait(0.6), 5), 0.950, 5e-4) && near(Math.exp(-3), 0.0498, 5e-5) && 0.6 * 5 === 3);
+  assert.ok(near(areaSoFar(wait(0.65), 2), 0.7275, 5e-5) && near(Math.exp(-1.3), 0.2725, 5e-5) && 0.65 * 2 === 1.3);
   // lesson 3
   assert.ok(near(probability(wait(0.4), 5), 0.1353, 5e-5));
   assert.ok(near(probability(wait(0.5), 1, 3), 0.3834, 5e-5) && near(Math.exp(-0.5), 0.6065, 5e-5));
@@ -260,12 +262,12 @@ test('the numbers printed in the lessons and worked examples are the recomputed 
   assert.ok(near(rateWithMedian(3), 0.231, 5e-4) && near(rateWithTail(2, 0.3), 0.602, 5e-4));
   assert.ok(near(Math.log(0.4), -0.9163, 5e-5) && near(rateWithTail(5, 0.4), 0.183, 5e-4));
   // spot the mistake
-  assert.ok(near(mean(wait(0.5)), 2, 1e-6) && near(rateWithMean(5), 0.2, 1e-6) && near(probability(wait(0.3), 4), 0.301, 5e-4));
+  assert.ok(near(mean(wait(1.25)), 0.8, 1e-6) && near(rateWithMean(5), 0.2, 1e-6) && near(probability(wait(0.3), 4), 0.301, 5e-4));
   assert.ok(near(probability(wait(6), 0.25), 0.223, 5e-4) && near(variance(wait(0.25)), 16, 1e-4) && near(mean(wait(0.25)), 4, 1e-6) && near(median(wait(0.75)), 0.924, 5e-4) && near(mean(wait(0.75)), 1.33, 5e-3));
   // mixed review and exam
   assert.ok(near(probability(wait(0.55), 2), 0.3329, 5e-5) && near(probability(wait(0.55), 5), 0.0639, 5e-5));
   assert.ok(near(probability(wait(3.2), 10 / 60), 0.5866, 5e-5) && near(probability(wait(3.2), 25 / 60), 0.2636, 5e-5) && near(mean(wait(3.2)), 0.3125, 1e-6));
-  assert.ok(near(poissonProbability(2.4, 0) * (1 + 2.4), 1 - 0.692, 5e-4) && near(probability(wait(0.3), 2), 0.549, 5e-4));
+  assert.ok(near(poissonProbability(2.4, 3), 0.209, 5e-4) && near(Math.exp(-2.4) * 2.4 ** 3 / 6, 0.209, 5e-4) && near(probability(wait(0.3), 2), 0.549, 5e-4));
   assert.ok(near(probability(wait(rateWithMedian(4)), 10), 2 ** -2.5, 1e-6) && near(solveArea(wait(rateWithMedian(4)), 0.75), 8, 1e-5));
   assert.ok(near(probability(wait(rateWithMedian(10)), 35), 2 ** -3.5, 1e-6));
   // the memory test of the figure: waiting longer than 4 minutes after a median of 4 halves each time
@@ -276,14 +278,14 @@ test('the faded blanks are recomputed', () => {
   const blanks = [...page.matchAll(/<span class="blank" data-answers="([^"]*)">/g)].map((m) => m[1].split(';'));
   assert.deepEqual(blanks, [
     ['14'],
-    ['3'], ['0.95', '0.950', '0.9502'],
+    ['1.3'], ['0.73', '0.727', '0.7275'],
     ['1'], ['0.368', '0.3679'],
     ['2'], ['4'],
     ['10'],
     ['2'], ['1'],
     ['-0.916', '-0.9163'], ['0.183', '0.1833'],
   ]);
-  assert.ok(near(areaSoFar(wait(0.6), 5), 0.9502, 5e-5) && 0.6 * 5 === 3 && 0.1 * 10 === 1 && near(probability(wait(0.1), 10), 0.3679, 5e-5));
+  assert.ok(near(areaSoFar(wait(0.65), 2), 0.7275, 5e-5) && 0.65 * 2 === 1.3 && 0.1 * 10 === 1 && near(probability(wait(0.1), 10), 0.3679, 5e-5));
   assert.ok(near(mean(wait(0.5)), 2, 1e-6) && near(variance(wait(0.5)), 4, 1e-5));
   assert.ok(6 - 4 === 2 && 0.5 * 2 === 1 && 60 / 6 === 10);
   assert.ok(near(Math.log(0.4), -0.9163, 5e-5) && near(0.9163 / 5, 0.1833, 5e-5));
@@ -391,12 +393,15 @@ test('the letters keep one meaning each: X a wait, lambda the rate, x a value, t
   for (const m of page.matchAll(/\{m:[^}]*(?<![A-Za-z])N(?![A-Za-z])[^}]*\}/g)) assert.match(m[0], /"Po"|P\(N|\{m:N\}|N=0/, m[0]);
 });
 
-test('the board line names AQA and OCR A only, and says the proof depends on the paper', () => {
+test('the board line names AQA and OCR A only, and says the proof is AQA\'s', () => {
   assert.match(TOPIC_EXTRAS.facts.examBoards, /^AQA and OCR A\./);
   assert.doesNotMatch(TOPIC_EXTRAS.facts.examBoards, /Edexcel|MEI/);
-  assert.match(TOPIC_EXTRAS.facts.examBoards, /check your own board&rsquo;s specification/);
-  assert.match(page, /Check your own board&rsquo;s specification for whether the proof is asked for/);
-  assert.match(page, /<h3>Worked example: the proof<\/h3>/);
+  assert.match(TOPIC_EXTRAS.facts.examBoards, /expected by AQA only; OCR A uses the formulae/);
+  assert.match(TOPIC_EXTRAS.facts.examBoards, /Check your own board&rsquo;s specification/);
+  assert.match(page, /AQA asks for the proof\. OCR A uses the formulae/);
+  assert.match(page, /<h3>Worked example: the proof \[AQA\]<\/h3>/);
+  assert.match(page, /the exponential shrinks faster than any power grows\), and the second is/);
+  assert.match(page, /needs the chance of failing soon to rise as the part ages/);
 });
 
 test('the lesson names are the sheet\'s roadmap, in order, and the page has the sections of plan section 6a', () => {
@@ -407,7 +412,7 @@ test('the lesson names are the sheet\'s roadmap, in order, and the page has the 
   assert.match(page, /<h2>Flip it: from a median or a probability to the rate<\/h2>/);
   assert.equal([...page.matchAll(/<h2>Check your knowledge: /g)].length, 8, 'a check set for each lesson, the flip it and the mixed review');
   // the slips on the sheet are each met: mean lambda, mean time as the rate, P(X > x) = 1 - e^(-lambda x), units, variance 1/lambda, median as the mean
-  for (const slip of ['E(X)=0.5}', '{m:X sim "Exp"(5)}', 'P(X>4)=1-e^(-1.2)', 'e^(-6*15)', 'Var(X)=frac(1, 0.25)=4', 'the median is {m:frac(1, 0.75)=1.33}']) assert.ok(page.includes(slip), slip);
+  for (const slip of ['E(X)=1.25}', '{m:X sim "Exp"(5)}', 'P(X>4)=1-e^(-1.2)', 'e^(-6*15)', 'Var(X)=frac(1, 0.25)=4', 'the median is {m:frac(1, 0.75)=1.33}']) assert.ok(page.includes(slip), slip);
   // the "when this model fails" sheet: parts that wear out, a rate that changes
   assert.match(page, /<b>Parts that wear out\.<\/b>/);
   assert.match(page, /<b>A rate that changes\.<\/b>/);
@@ -488,4 +493,14 @@ test('no key equals a number printed in its own question', () => {
     const given = q.text.replace(/<[^>]+>/g, ' ');
     assert.doesNotMatch(given, new RegExp(`(?<![\\d.])${key.replace(/[.^/()-]/g, '\\$&')}(?![\\d])`), `${key} is printed in its own question: ${given.slice(0, 60)}`);
   }
+});
+
+test('the "Enough of integration by parts and improper integrals" box opens the page, links both full pages and works its example through', () => {
+  const box = /<div class="key">\s*<p><b>Enough of integration by parts and improper integrals for this page\.<\/b>[\s\S]*?<\/div>/.exec(page)[0];
+  assert.ok(page.indexOf(box) < page.indexOf('<h2>Warm-up'), 'the box comes before the warm-up');
+  assert.match(box, /<a href="\.\.\/a-level\/integration-parts\.html">/);
+  assert.match(box, /<a href="\.\.\/further-pure\/improper-integrals-mean-value\.html">/);
+  // the box's example: the integral of x e^(-x) from 0 to t is 1 - (t + 1) e^(-t), which tends to 1
+  for (const t of [2, 5, 9]) assert.ok(near(simpson((x) => x * Math.exp(-x), 0, t), 1 - (t + 1) * Math.exp(-t), 1e-9));
+  assert.ok(near(simpson((x) => x * Math.exp(-x), 0, 40), 1, 1e-9));
 });

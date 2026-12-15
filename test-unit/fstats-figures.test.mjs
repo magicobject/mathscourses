@@ -26,6 +26,8 @@ test('the event line has a mark at each event time and a tick for every whole un
   assert.match(eventLine({ length: 3, events: [], unitLabel: 'u', ...meta('none') }), /data-events="0"/);
   assert.throws(() => eventLine({ length: 3, events: [3.5], unitLabel: 'u', ...meta('e') }), /outside/);
   assert.throws(() => eventLine({ length: 0, events: [], unitLabel: 'u', ...meta('e') }), /length/);
+  assert.deepEqual(numbers(eventLine({ length: 6, events: [], unitLabel: 'u', tickEvery: 3, ...meta('t') }), 'data-tick-x'), [0, 3, 6], 'ticks every tickEvery');
+  assert.throws(() => eventLine({ length: 6, events: [], unitLabel: 'u', tickEvery: 0, ...meta('t') }), /tickEvery/);
   assert.throws(() => eventLine({ length: 3, events: [], ...meta('e') }), /unit label/);
   assert.throws(() => eventLine({ length: 3, events: [], unitLabel: 'u', id: 'e', title: ' ', desc: 'd' }), /title/);
   assert.throws(() => eventLine({ length: 3, events: [], unitLabel: 'u', id: 'e', title: 't', desc: '' }), /desc/);

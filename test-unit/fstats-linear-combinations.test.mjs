@@ -120,7 +120,7 @@ const CASES = [
   { q: 'Nine items', keys: [exact(Math.sqrt(9 * 1.5 ** 2))], wrongs: [exact(9 * 1.5), '27/2'] },
   // lesson 4
   { q: '{m:X sim N(36, 25)} and {m:Y sim N(22, 9)}', keys: [exact(25 + 9)], wrongs: [exact(5 + 3), exact((5 + 3) ** 2)] },
-  { q: '{m:P(X+Y<80)}', keys: [sf(below(rule([[1, normal(40, 36)], [1, normal(25, 64)]]), 80), 3)], wrongs: roundedWrongForms(below(normal(65, (6 + 8) ** 2), 80)), figures: 3, value: below(rule([[1, normal(40, 36)], [1, normal(25, 64)]]), 80), independent: numericBelow(normal(40, 36), normal(25, 64), { a: 1, b: 1 }, 80) },
+  { q: '{m:P(X+Y<83)}', keys: [sf(below(rule([[1, normal(40, 81)], [1, normal(25, 144)]]), 83), 3)], wrongs: roundedWrongForms(below(normal(65, (9 + 12) ** 2), 83)), figures: 3, value: below(rule([[1, normal(40, 81)], [1, normal(25, 144)]]), 83), independent: numericBelow(normal(40, 81), normal(25, 144), { a: 1, b: 1 }, 83) },
   { q: '{m:P(2X-Y>80)}', keys: [sf(above(rule([[2, normal(50, 16)], [-1, normal(32, 25)]]), 80), 3)], wrongs: roundedWrongForms(above(normal(68, 4 * 16 - 25), 80)), figures: 3, value: above(rule([[2, normal(50, 16)], [-1, normal(32, 25)]]), 80), independent: numericAbove(normal(50, 16), normal(32, 25), { a: 2, b: -1 }, 80) },
   { q: 'Three independent observations', keys: [sf(above(rule([[1, normal(12, 2.25), 3]]), 38), 3)], wrongs: roundedWrongForms(above(rule([[3, normal(12, 2.25)]]), 38)), figures: 3, value: above(rule([[1, normal(12, 2.25), 3]]), 38) },
   // lesson 5
@@ -322,6 +322,7 @@ test('the numbers printed in the lessons and worked examples are the recomputed 
   assert.ok(near(order.mean, 16.6, 1e-9) && near(order.variance, 0.8425, 1e-9) && near(0.2025 + 0.64, 0.8425) && near(order.sd, 0.918, 5e-4) && near((18 - 16.6) / 0.918, 1.53, 5e-3) && near(above(order, 18), 0.0636, 5e-5));
   assert.ok(near(numericAbove(normal(1.2, 0.0225), normal(6.5, 0.16), { a: 3, b: 2 }, 18), above(order, 18), 1e-8));
   assert.ok(20 + 15 === 35 && 4 + 9 === 13);
+  assert.ok(12 + 5 === 17 && near(rule([[1, normal(0, 12)], [-1, normal(0, 5)]]).variance, 17), 'Ann: the variances of a difference add');
   // lesson 5: the machines, the bolt, Anna and Ben, and the faded example
   assert.ok(12 - 8 === 4 && near(4 + 2.25, 6.25) && near(Math.sqrt(6.25), 2.5));
   const bolt = rule([[1, normal(10.5, 0.0036)], [-1, normal(10.4, 0.0016)]]);
@@ -345,14 +346,14 @@ test('the numbers printed in the lessons and worked examples are the recomputed 
   const sacks = rule([[1, normal(5.5, 0.16), 26]]);
   const moreSacks = rule([[1, normal(5.5, 0.16), 27]]);
   assert.ok(near(sacks.mean, 143, 1e-9) && near(sacks.variance, 4.16, 1e-9) && near(below(sacks, 150), 0.9997, 5e-5) && near(moreSacks.mean, 148.5, 1e-9) && near(moreSacks.variance, 4.32, 1e-9) && near(below(moreSacks, 150), 0.76, 5e-3));
-  assert.ok(near(normalUpper(0.05), 1.645, 5e-4) && near(11 / 1.645, 6.69, 5e-3) && near(6.69 ** 2 - 16, 28.8, 5e-2));
+  assert.ok(near(normalUpper(0.05), 1.645, 5e-4) && near(11 / 1.645, 6.69, 5e-3) && near((11 / normalUpper(0.05)) ** 2 - 16, 28.7, 5e-2) && near(Math.sqrt((11 / normalUpper(0.05)) ** 2 - 16), 5.36, 5e-3));
   // the solutions of the typed questions: intermediate values printed
   assert.ok(near(Math.sqrt(12.8), 3.58, 5e-3) && near(20 * 0.8 ** 2, 12.8) && near(9 * 1.5 ** 2, 20.25));
   assert.ok(near(14 * 5.76, 80.64) && near(6 * 2.25 + 0.64, 14.14) && near(12 * 0.0009 + 0.0064, 0.0172) && near(12 * 0.52 + 1.4, 7.64));
   assert.ok(near(meanOf(THREE_OBSERVATIONS), 1.2) && near(THREE_OBSERVATIONS.reduce((total, { value, probability }) => total + value ** 2 * probability, 0), 2.4) && near(varianceOf(THREE_OBSERVATIONS), 0.96) && near(3 * 0.96, 2.88));
   assert.ok(near(21.6 + 25.6, 47.2) && near(9 * 2.4, 21.6) && near(16 * 1.6, 25.6));
   assert.ok(near(1.5 + 2.25 + 4, 7.75) && near(4 * 16 + 25, 89) && near(4 * 36 + 0 * 1, 144));
-  assert.ok(near(rule([[1, normal(65, 100)]]).sd, 10) && near(rule([[1, normal(40, 36)], [1, normal(25, 64)]]).variance, 100));
+  assert.ok(near(rule([[1, normal(65, 225)]]).sd, 15) && near(rule([[1, normal(40, 81)], [1, normal(25, 144)]]).variance, 225));
   assert.ok(near(rule([[2, normal(50, 16)], [-1, normal(32, 25)]]).mean, 68) && near(rule([[1, normal(40, 25)], [-2, normal(14, 9)]]).variance, 61));
   assert.ok(near(rule([[1, normal(52, 9)], [-1, normal(49, 4)]]).variance, 13) && near(rule([[1, normal(30.4, 0.0144)], [-1, normal(30.1, 0.01)]]).variance, 0.0244, 1e-9));
   assert.ok(near(rule([[1, normal(20, 9)], [-1, normal(12, 16)]]).variance, 25) && near(rule([[1, normal(18, 4)], [1, normal(11, 9)]]).mean, 29));
@@ -494,7 +495,7 @@ test('the lesson names are the sheet\'s roadmap, in order, and the page has the 
   assert.match(page, /<h2>Flip it: from a variance or a limit back to what is missing<\/h2>/);
   assert.equal([...page.matchAll(/<h2>Check your knowledge: /g)].length, 8, 'a check set for each lesson, the flip it and the mixed review');
   // the slips on the sheet are each met: variances subtracted, standard deviations added, Var(3X) = 3 Var(X), 3X as three values (and the reverse), a squared left off, independence
-  for (const slip of ['Var(X-Y)=9-4=5', '{m:3+4=7}', 'Var(3X)=3*6=18', 'Var(3X)=3^2*4=36', 'Var(2X+Y)=2*3+5=11', 'Var(X+Y)=Var(X)+Var(Y)']) assert.ok(page.includes(slip), slip);
+  for (const slip of ['Var(X-Y)=12-5=7', '{m:3+4=7}', 'Var(3X)=3*6=18', 'Var(3X)=3^2*4=36', 'Var(2X+Y)=2*3+5=11', 'Var(X+Y)=Var(X)+Var(Y)']) assert.ok(page.includes(slip), slip);
   assert.match(page, /state that you are assuming the variables are independent/i);
   assert.match(page, /Not saying that the variables are independent and normal/);
   // 2X is told from X1 + X2 early and clearly
@@ -571,4 +572,22 @@ test('no key equals a number printed in its own question', () => {
     const given = q.text.replace(/<[^>]+>/g, ' ');
     assert.doesNotMatch(given, new RegExp(`(?<![\\d.])${key.replace(/[.^/()-]/g, '\\$&')}(?![\\d])`), `${key} is printed in its own question: ${given.slice(0, 60)}`);
   }
+});
+
+test('the exam questions that use a difference carry the tag for the boards that ask for one, and the rounding and wording findings are kept', () => {
+  const tag = '[Edexcel, OCR A, MEI]';
+  for (const heading of ['Question 2 (8 marks)', 'Question 3 (7 marks)']) assert.ok(page.includes(`<h3>${heading} ${tag}</h3>`), heading);
+  const differenceQuestions = page.slice(page.indexOf('<h3>Question 2'), page.indexOf('<h3>Question 4'));
+  const parts = [...differenceQuestions.matchAll(/<p class="qtext"><b>\([a-z]\)<\/b> \[\d marks?\] ([^ ]*[^<]{0,30})/g)];
+  assert.equal(parts.length, 6);
+  for (const [, start] of parts) assert.ok(start.startsWith(tag), `a part of Question 2 or 3 starts without the tag: ${start}`);
+  // the syllabus: AQA asks for the sum only, so no AQA tag
+  assert.doesNotMatch(differenceQuestions, /\[AQA/);
+  // answers that come from an unrounded z or standard deviation say so, and the lesson-6 working prints the unrounded 28.7
+  assert.equal([...page.matchAll(/The answer uses the unrounded \{m:z\}\./g)].length, 2);
+  assert.match(page, /squaring the unrounded value and taking away 16 gives \{m:28\.7\}/);
+  assert.doesNotMatch(page, /28\.8/);
+  assert.match(page, /can lose a mark in an exam/);
+  // a machine is never named with the letter of a variable
+  assert.doesNotMatch(page, /Machine \{m:[XY]\}/);
 });

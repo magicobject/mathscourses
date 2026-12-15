@@ -25,10 +25,11 @@ const requireMeta = (name, { id, title, desc }) => {
 };
 
 /** A time line from 0 to `length` with a mark for each event, so "events at random in an interval" can be seen. */
-export function eventLine({ length, events, unitLabel, id, title, desc }) {
+export function eventLine({ length, events, unitLabel, tickEvery = 1, id, title, desc }) {
   requireMeta('eventLine', { id, title, desc });
   if (!Number.isFinite(length) || !(length > 0)) throw new Error('eventLine: length must be above 0');
   if (!unitLabel) throw new Error('eventLine: the line needs a unit label');
+  if (!Number.isFinite(tickEvery) || !(tickEvery > 0)) throw new Error('eventLine: tickEvery must be above 0');
   if (!Array.isArray(events)) throw new Error('eventLine: events must be a list of times');
   for (const at of events) {
     if (!Number.isFinite(at) || at < 0 || at > length) throw new Error(`eventLine: the event at ${at} is outside 0 to ${length}`);
@@ -36,7 +37,7 @@ export function eventLine({ length, events, unitLabel, id, title, desc }) {
   const p = plane({ xmin: 0, xmax: length, ymin: 0, ymax: 1, width: 720, height: 200, left: 40, right: 40, top: 40, bottom: 80, grid: false, axes: false, ticks: false });
   const baseline = p.Y(0.5);
   p.raw(`<line class="axis" x1="${fmt(p.X(0))}" y1="${fmt(baseline)}" x2="${fmt(p.X(length))}" y2="${fmt(baseline)}"/>`);
-  for (let t = 0; t <= length + 1e-9; t += 1) {
+  for (let t = 0; t <= length + 1e-9; t += tickEvery) {
     p.raw(`<line class="tick" x1="${fmt(p.X(t))}" y1="${fmt(baseline)}" x2="${fmt(p.X(t))}" y2="${fmt(baseline + 8)}"/>`);
     p.raw(`<text class="svg-t small" data-tick-x="${num(t)}" x="${fmt(p.X(t))}" y="${fmt(baseline + 32)}" text-anchor="middle">${label(num(t))}</text>`);
   }

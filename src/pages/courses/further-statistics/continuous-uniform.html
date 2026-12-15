@@ -5,7 +5,7 @@
       <span class="eyebrow">Continuous random variables &middot; Part 2</span>
       <h1>The continuous uniform (rectangular) distribution</h1>
       <p class="lead">Some quantities can land anywhere in an interval, with no part of it favoured: the moment you reach a bus stop, or the amount a measurement was rounded by. Their density is a flat rectangle, so every probability is a ratio of lengths. This page shows you how to write the density, find probabilities and the cumulative distribution function, and find the mean and variance (with a proof, for the boards that ask for one). It then uses the model for rounding errors and waiting times, and finishes by working back from a mean and variance to the ends of the interval.</p>
-      <p class="where-use"><b>Where you will use this:</b> the exponential distribution, the next continuous model, is also found from areas and integrals; here the area is only a rectangle, so it is the best place to practise the idea.</p>
+      <p class="where-use"><b>Where you will use this:</b> the exponential distribution and goodness of fit for continuous models are also found from areas and integrals; here the area is only a rectangle, so it is the best place to practise the idea.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
   </div>
@@ -411,7 +411,7 @@
       <div class="solution"><p>The error is {m:X sim U[-2.5, 2.5]}, so {m:Var(X)=frac(5^2, 12)=frac(25, 12)} and the standard deviation is {m:sqrt(frac(25, 12))=1.4434}, which is 1.44 to 3 significant figures.</p></div>
     </div>
     <div class="q" data-answers="7" data-mode="value">
-      <p class="qtext">Buses run every 14 minutes and you arrive at a random moment. Find the mean wait, in minutes. Type the number only.</p>
+      <p class="qtext">A cable car reaches the station every 14 minutes and you arrive at a random moment. Find the mean wait, in minutes. Type the number only.</p>
       <ol class="ladder"><li>The wait is uniform from 0 to the gap between buses.</li><li>The mean is the middle of the interval.</li></ol>
       <ul class="wrong">
         <li data-if="14">That is the longest wait. The mean is half of it.</li>
@@ -503,22 +503,22 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: flip it</h2>
-    <div class="q" data-answers="9" data-mode="value">
-      <p class="qtext">{m:X sim U[a, b]} has mean 21 and variance 48. Find {m:a}. Type the number only.</p>
+    <div class="q" data-answers="13" data-mode="value">
+      <p class="qtext">{m:X sim U[a, b]} has mean 25 and variance 48. Find {m:a}. Type the number only.</p>
       <ol class="ladder"><li>Find {m:b-a} from the variance.</li><li>The mean is the middle of the interval, so {m:a} is half the width below it.</li></ol>
       <ul class="wrong">
-        <li data-if="33">That is {m:b}. The question asks for the lower end, {m:a}.</li>
+        <li data-if="37">That is {m:b}. The question asks for the lower end, {m:a}.</li>
       </ul>
-      <div class="solution"><p>{m:(b-a)^2=12*48=576}, so {m:b-a=24}. Then {m:a=21-12=9}, and {m:b=33}.</p></div>
+      <div class="solution"><p>{m:(b-a)^2=12*48=576}, so {m:b-a=24}. Then {m:a=25-12=13}, and {m:b=37}.</p></div>
     </div>
-    <div class="q" data-answers="-5" data-mode="value">
-      <p class="qtext">{m:X sim U[a, b]} has mean 4 and variance 27. Find {m:a}. Type the number only.</p>
+    <div class="q" data-answers="-23" data-mode="value">
+      <p class="qtext">{m:X sim U[a, b]} has mean 4 and variance 243. Find {m:a}. Type the number only.</p>
       <ol class="ladder"><li>Find {m:b-a} from the variance.</li><li>Take half the width from the mean.</li></ol>
       <ul class="wrong">
-        <li data-if="13">That is {m:b}. The question asks for the lower end, {m:a}.</li>
-        <li data-if="5">That drops the minus sign. Half the width is more than the mean, so {m:a} is below 0.</li>
+        <li data-if="31">That is {m:b}. The question asks for the lower end, {m:a}.</li>
+        <li data-if="23">That drops the minus sign. Half the width is more than the mean, so {m:a} is below 0.</li>
       </ul>
-      <div class="solution"><p>{m:(b-a)^2=12*27=324}, so {m:b-a=18}. Then {m:a=4-9=-5}, and {m:b=13}.</p></div>
+      <div class="solution"><p>{m:(b-a)^2=12*243=2916}, so {m:b-a=54}. Then {m:a=4-27=-23}, and {m:b=31}.</p></div>
     </div>
     <div class="q" data-answers="4.8" data-mode="value">
       <p class="qtext">{m:X sim U[0, b]} has variance 1.92. Find {m:b}. Type the number only.</p>
@@ -566,14 +566,14 @@
       <div class="solution"><p>The width is 5, so the height is {m:frac(1, 5)=0.2}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Dev says:</b> a time is rounded to the nearest 10 seconds, so the rounding error is {m:X sim U[-10, 10]}. What went wrong?</p>
+      <p class="qtext"><b>Dev says:</b> a time is rounded to the nearest 30 seconds, so the rounding error is {m:X sim U[-30, 30]}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>The error is at most half a step either way, so it should be {m:U[-5, 5]}</li>
-        <li data-why="An error can be above or below the true value, so it goes both ways from 0, not from 0 up to 10.">The error should be {m:U[0, 10]}</li>
+        <li data-correct>The error is at most half a step either way, so it should be {m:U[-15, 15]}</li>
+        <li data-why="An error can be above or below the true value, so it goes both ways from 0, not from 0 up to 30.">The error should be {m:U[0, 30]}</li>
         <li data-why="A rounded value is never more than half a step from the true one, so an error of 10 is not possible.">Nothing: the error can be as large as the step</li>
       </ul>
-      <ol class="ladder"><li>The recorded value is the nearest multiple of 10. How far can the true value be from it?</li><li>How wide is the interval of possible errors?</li></ol>
-      <div class="solution"><p>The true value is within 5 seconds of the recorded one, so the error is {m:U[-5, 5]}, an interval one step wide.</p></div>
+      <ol class="ladder"><li>The recorded value is the nearest multiple of 30. How far can the true value be from it?</li><li>How wide is the interval of possible errors?</li></ol>
+      <div class="solution"><p>The true value is within 15 seconds of the recorded one, so the error is {m:U[-15, 15]}, an interval one step wide.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Eve says:</b> {m:X sim U[1, 6]}, so I list the equally likely values 1, 2, 3, 4, 5 and 6 and find their variance, {m:frac(35, 12)}. What went wrong?</p>
@@ -698,32 +698,32 @@
       </div>
     </div>
     <h3>Question 3 (8 marks) [AQA, Edexcel]</h3>
-    <p>The random variable {m:X sim U[0, w]}.</p>
+    <p>The random variable {m:X sim U[w, 3w]}, where {m:w} is a positive constant, so the interval is {m:2w} wide.</p>
     <div class="q" data-type="show" data-marks="2">
-      <p class="qtext"><b>(a)</b> [2 marks] [AQA, Edexcel] Show that {m:E(X)=frac(w, 2)}, by integration. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>The density is {m:frac(1, w)} from 0 to {m:w}.</li><li>Integrate {m:x} times the density from 0 to {m:w}.</li></ol>
+      <p class="qtext"><b>(a)</b> [2 marks] [AQA, Edexcel] Show that {m:E(X)=2w}, by integration. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>The density is {m:frac(1, 2w)} from {m:w} to {m:3w}.</li><li>Integrate {m:x} times the density from {m:w} to {m:3w}.</li></ol>
       <div class="solution">
-        <p>{m:E(X)=int(0, w) frac(x, w) dx=[frac(x^2, 2w)]_0^w=frac(w^2, 2w)=frac(w, 2)}.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:int(0, w) x*frac(1, w) dx}</li><li><b>A1</b> for {m:frac(w^2, 2w)=frac(w, 2)}, shown with no errors</li></ul>
+        <p>{m:E(X)=int(w, 3w) frac(x, 2w) dx=[frac(x^2, 4w)]_w^(3w)=frac(9w^2-w^2, 4w)=2w}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:int(w, 3w) x*frac(1, 2w) dx}</li><li><b>A1</b> for {m:frac(9w^2-w^2, 4w)=2w}, shown with no errors</li></ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="3">
-      <p class="qtext"><b>(b)</b> [3 marks] [AQA, Edexcel] Show that {m:Var(X)=frac(w^2, 12)}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Find {m:E(X^2)} by integrating {m:x^2} times the density from 0 to {m:w}.</li><li>Take away the square of the mean from part (a).</li></ol>
+      <p class="qtext"><b>(b)</b> [3 marks] [AQA, Edexcel] Show that {m:Var(X)=frac(w^2, 3)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Find {m:E(X^2)} by integrating {m:x^2} times the density from {m:w} to {m:3w}.</li><li>Take away the square of the mean from part (a).</li></ol>
       <div class="solution">
-        <p>{m:E(X^2)=int(0, w) frac(x^2, w) dx=frac(w^2, 3)}, so {m:Var(X)=frac(w^2, 3)-frac(w^2, 4)=frac(w^2, 12)}.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:E(X^2)=int(0, w) x^2*frac(1, w) dx}</li><li><b>A1</b> for {m:E(X^2)=frac(w^2, 3)}</li><li><b>A1</b> for {m:frac(w^2, 3)-frac(w^2, 4)=frac(w^2, 12)}</li></ul>
+        <p>{m:E(X^2)=int(w, 3w) frac(x^2, 2w) dx=[frac(x^3, 6w)]_w^(3w)=frac(26w^3, 6w)=frac(13w^2, 3)}, so {m:Var(X)=frac(13w^2, 3)-(2w)^2=frac(w^2, 3)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:E(X^2)=int(w, 3w) x^2*frac(1, 2w) dx}</li><li><b>A1</b> for {m:E(X^2)=frac(13w^2, 3)}</li><li><b>A1</b> for {m:frac(13w^2, 3)-(2w)^2=frac(w^2, 3)}</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="42" data-mode="value" data-marks="3">
+    <div class="q" data-answers="21" data-mode="value" data-marks="3">
       <p class="qtext"><b>(c)</b> [3 marks] [AQA, Edexcel] {m:X} has variance 147. Find {m:w}. Type the answer, then write the working on paper and open the mark scheme.</p>
       <ol class="ladder"><li>Use the result of part (b).</li><li>Solve for {m:w^2}, then take the positive square root.</li></ol>
       <ul class="wrong">
-        <li data-if="1764">That is {m:w^2}. Take the square root to find {m:w}.</li>
+        <li data-if="441">That is {m:w^2}. Take the square root to find {m:w}.</li>
       </ul>
       <div class="solution">
-        <p>{m:frac(w^2, 12)=147} gives {m:w^2=1764}, so {m:w=42}.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:frac(w^2, 12)=147}</li><li><b>M1</b> for {m:w^2=1764}</li><li><b>A1</b> for 42</li></ul>
+        <p>{m:frac(w^2, 3)=147} gives {m:w^2=441}, so {m:w=21}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(w^2, 3)=147}</li><li><b>M1</b> for {m:w^2=441}</li><li><b>A1</b> for 21</li></ul>
       </div>
     </div>
     <h3>Question 4 (7 marks)</h3>

@@ -352,7 +352,7 @@
     <div class="worked">
       <h3>Worked example: a cost 3X + 2Y</h3>
       <p>A baker pays &pound;{m:X} per kilogram for flour and &pound;{m:Y} per kilogram for butter. {m:X sim N(1.2, 0.0225)} and {m:Y sim N(6.5, 0.16)}, independently. An order is 3 kg of flour and 2 kg of butter, so the cost is {m:C=3X+2Y}. Find the probability that the order costs more than &pound;18.</p>
-      <ol class="steps"><li>The mean is {m:3*1.2+2*6.5=16.6}. The variance is {m:3^2*0.0225+2^2*0.16=0.2025+0.64=0.8425}. So {m:C sim N(16.6, 0.8425)}.</li><li>The standard deviation is {m:sqrt(0.8425)=0.918}, so {m:z=frac(18-16.6, 0.918)=1.53} and {m:P(C>18)=0.0636}, to 3 significant figures.</li></ol>
+      <ol class="steps"><li>The mean is {m:3*1.2+2*6.5=16.6}. The variance is {m:3^2*0.0225+2^2*0.16=0.2025+0.64=0.8425}. So {m:C sim N(16.6, 0.8425)}.</li><li>The standard deviation is {m:sqrt(0.8425)=0.918}, so {m:z=frac(18-16.6, 0.918)=1.53} and {m:P(C>18)=0.0636}, to 3 significant figures. The answer uses the unrounded {m:z}.</li></ol>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
@@ -374,13 +374,13 @@
       </ul>
       <div class="solution"><p>{m:Var(X+Y)=25+9=34}.</p></div>
     </div>
-    <div class="q" data-answers="0.933" data-mode="value">
-      <p class="qtext">{m:X sim N(40, 36)} and {m:Y sim N(25, 64)} are independent. Find {m:P(X+Y<80)}, to 3 significant figures. Type the number only.</p>
-      <ol class="ladder"><li>Find the mean and the variance of {m:X+Y}, then the standard deviation.</li><li>Use the normal cumulative distribution function with 80 as the upper value.</li></ol>
+    <div class="q" data-answers="0.885" data-mode="value">
+      <p class="qtext">{m:X sim N(40, 81)} and {m:Y sim N(25, 144)} are independent. Find {m:P(X+Y<83)}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the mean and the variance of {m:X+Y}, then the standard deviation.</li><li>Use the normal cumulative distribution function with 83 as the upper value.</li></ol>
       <ul class="wrong">
-        <li data-if="0.858;0.86;0.85801">That adds the standard deviations, 6 and 8, to get 14. Add the variances, then take the square root.</li>
+        <li data-if="0.804;0.8;0.8043">That adds the standard deviations, 9 and 12, to get 21. Add the variances, then take the square root.</li>
       </ul>
-      <div class="solution"><p>{m:X+Y sim N(65, 100)}, so the standard deviation is 10 and {m:P(X+Y<80)=0.933}.</p></div>
+      <div class="solution"><p>{m:X+Y sim N(65, 225)}, so the standard deviation is 15 and {m:P(X+Y<83)=0.885}.</p></div>
     </div>
     <div class="q" data-answers="0.102" data-mode="value">
       <p class="qtext">{m:X sim N(50, 16)} and {m:Y sim N(32, 25)} are independent. Find {m:P(2X-Y>80)}, to 3 significant figures. Type the number only.</p>
@@ -415,7 +415,7 @@
   <div class="wrap narrow">
     <h2>5. Comparing two variables: X &minus; Y</h2>
     <p class="muted">AQA students can skip this lesson, because AQA asks for the sum {m:X+Y} only. The other boards use it.</p>
-    <p><b>An example first.</b> Machine {m:X} fills tubs with a mean of 12 and a standard deviation of 2. Machine {m:Y} fills tubs with a mean of 8 and a standard deviation of 1.5. Both are normal and independent. To compare the two machines, look at the difference {m:D=X-Y}. Its mean is {m:12-8=4}, and its variance is {m:4+2.25=6.25}, a standard deviation of 2.5. The curve for {m:D} is wider than either of the other two, because each machine adds its own uncertainty.</p>
+    <p><b>An example first.</b> Two machines fill tubs. The amount from the first machine is {m:X}, with a mean of 12 and a standard deviation of 2. The amount from the second machine is {m:Y}, with a mean of 8 and a standard deviation of 1.5. Both are normal and independent. To compare the two machines, look at the difference {m:D=X-Y}. Its mean is {m:12-8=4}, and its variance is {m:4+2.25=6.25}, a standard deviation of 2.5. The curve for {m:D} is wider than either of the other two, because each machine adds its own uncertainty.</p>
     <figure class="figure-lg">{fig:linear-combinations-difference}<figcaption>The curves for {m:X}, {m:Y} and {m:X-Y}. The difference is centred on the difference of the means, and it is wider than either variable alone.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> to compare two independent variables, form the difference {m:D=X-Y}.</p>
@@ -503,7 +503,7 @@
       </ol>
       <ul class="tick">
         <li>A total of {m:n} separate items has mean {m:n mu} and variance {m:n sigma^2}. A multiple {m:nX} has variance {m:n^2 sigma^2}.</li>
-        <li>An answer that does not state its assumptions loses a mark in an exam. Write &ldquo;assuming that the weights are independent and normal&rdquo;.</li>
+        <li>An answer that does not state its assumptions can lose a mark in an exam. Write &ldquo;assuming that the weights are independent and normal&rdquo;.</li>
       </ul>
     </div>
     <div class="worked">
@@ -514,7 +514,7 @@
     <div class="worked">
       <h3>Worked example: one parcel</h3>
       <p>A box has mass {m:Y sim N(0.8, 0.01)} kg. Four tins go in it, and each tin has mass {m:X sim N(0.45, 0.0025)} kg. All the masses are independent. Find the probability that the parcel has a total mass of over 2.75 kg.</p>
-      <ol class="steps"><li>The total is {m:T=Y+X_1+X_2+X_3+X_4}: one box and four separate tins.</li><li>{m:E(T)=0.8+4*0.45=2.6} and {m:Var(T)=0.01+4*0.0025=0.02}, so {m:T sim N(2.6, 0.02)}.</li><li>The standard deviation is {m:sqrt(0.02)=0.1414}, so {m:z=frac(2.75-2.6, 0.1414)=1.06} and {m:P(T>2.75)=0.144}, to 3 significant figures.</li></ol>
+      <ol class="steps"><li>The total is {m:T=Y+X_1+X_2+X_3+X_4}: one box and four separate tins.</li><li>{m:E(T)=0.8+4*0.45=2.6} and {m:Var(T)=0.01+4*0.0025=0.02}, so {m:T sim N(2.6, 0.02)}.</li><li>The standard deviation is {m:sqrt(0.02)=0.1414}, so {m:z=frac(2.75-2.6, 0.1414)=1.06} and {m:P(T>2.75)=0.144}, to 3 significant figures. The answer uses the unrounded {m:z}.</li></ol>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
@@ -640,7 +640,7 @@
       <ul class="wrong">
         <li data-if="6.69;6.688">That is the standard deviation of {m:X+Y}. Square it, take the variance of {m:X} away, then take the square root.</li>
       </ul>
-      <div class="solution"><p>{m:z=1.645}, so the standard deviation of {m:X+Y} is {m:frac(63-52, 1.645)=6.69}. Then {m:6.69^2-16=28.8}, so {m:sigma=5.36}.</p></div>
+      <div class="solution"><p>{m:z=1.645}, so the standard deviation of {m:X+Y} is {m:frac(63-52, 1.645)=6.69}. Then squaring the unrounded value and taking away 16 gives {m:28.7}, so {m:sigma=5.36}.</p></div>
     </div>
   </div>
 </section>
@@ -650,14 +650,14 @@
     <h2>Spot the mistake</h2>
     <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Ann says:</b> {m:X} and {m:Y} are independent, with {m:Var(X)=9} and {m:Var(Y)=4}, so {m:Var(X-Y)=9-4=5}. What went wrong?</p>
+      <p class="qtext"><b>Ann says:</b> {m:X} and {m:Y} are independent, with {m:Var(X)=12} and {m:Var(Y)=5}, so {m:Var(X-Y)=12-5=7}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>The variances add, even for a difference: {m:9+4=13}</li>
+        <li data-correct>The variances add, even for a difference: {m:12+5=17}</li>
         <li data-why="The means are subtracted for a difference, not the variances. The slip is in the variance.">The means should be subtracted, not the variances</li>
         <li data-why="A subtraction of variances can even be negative, which is impossible for a variance. It is always the sum.">Nothing: the variance of a difference is the difference of the variances</li>
       </ul>
       <ol class="ladder"><li>Write {m:X-Y} as {m:X} plus a multiple of {m:Y}.</li><li>What happens to a multiplier of {m:-1} in a variance?</li></ol>
-      <div class="solution"><p>{m:Var(X-Y)=9+4=13}.</p></div>
+      <div class="solution"><p>{m:Var(X-Y)=12+5=17}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Ben says:</b> {m:X} and {m:Y} are independent, with standard deviations 3 and 4, so the standard deviation of {m:X+Y} is {m:3+4=7}. What went wrong?</p>
@@ -799,10 +799,10 @@
         <ul class="markscheme"><li><b>M1</b> for {m:2^2*1.56}</li><li><b>A1</b> for 6.24</li></ul>
       </div>
     </div>
-    <h3>Question 2 (8 marks)</h3>
+    <h3>Question 2 (8 marks) [Edexcel, OCR A, MEI]</h3>
     <p>A shelf has a width {m:X sim N(80.5, 0.36)} cm. A unit has a width {m:Y sim N(80, 0.16)} cm. The unit fits on the shelf when the shelf is wider than the unit. The widths are independent.</p>
     <div class="q" data-type="show" data-marks="3">
-      <p class="qtext"><b>(a)</b> [3 marks] Show that {m:D=X-Y} has the distribution {m:N(0.5, 0.52)}. Write your answer on paper, then open the mark scheme.</p>
+      <p class="qtext"><b>(a)</b> [3 marks] [Edexcel, OCR A, MEI] Show that {m:D=X-Y} has the distribution {m:N(0.5, 0.52)}. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>Subtract the means. Think about what to do with the variances.</li><li>State that you are using independence.</li></ol>
       <div class="solution">
         <p>The mean is {m:80.5-80=0.5}. The variables are independent, so the variances add: {m:0.36+0.16=0.52}. A difference of normal variables is normal, so {m:D sim N(0.5, 0.52)}.</p>
@@ -810,7 +810,7 @@
       </div>
     </div>
     <div class="q" data-answers="0.756" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(b)</b> [2 marks] Find the probability that the unit fits on the shelf, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <p class="qtext"><b>(b)</b> [2 marks] [Edexcel, OCR A, MEI] Find the probability that the unit fits on the shelf, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
       <ol class="ladder"><li>The unit fits when {m:D} is above 0.</li><li>Use the normal cumulative distribution function with 0 as the lower value.</li></ol>
       <ul class="wrong">
         <li data-if="0.868;0.87;0.8682">That takes the variance of {m:Y} away from the variance of {m:X}. Use the variance you showed in part (a).</li>
@@ -821,7 +821,7 @@
       </div>
     </div>
     <div class="q" data-answers="0.827" data-mode="value" data-marks="3">
-      <p class="qtext"><b>(c)</b> [3 marks] Two separate shelves of this kind are put end to end. Find the probability that their total width is less than 161.8 cm, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <p class="qtext"><b>(c)</b> [3 marks] [Edexcel, OCR A, MEI] Two separate shelves of this kind are put end to end. Find the probability that their total width is less than 161.8 cm, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
       <ol class="ladder"><li>Find the mean and variance of the total of two separate shelves.</li><li>Use the normal cumulative distribution function with 161.8 as the upper value.</li></ol>
       <ul class="wrong">
         <li data-if="0.748;0.75;0.7475">That treats the total as {m:2X}, one shelf counted twice. The shelves are separate, so the variance is doubled, not multiplied by 4.</li>
@@ -831,10 +831,10 @@
         <ul class="markscheme"><li><b>B1</b> for the mean 161 and the variance 0.72</li><li><b>M1</b> for standardising or using the calculator with 161.8</li><li><b>A1</b> for 0.827</li></ul>
       </div>
     </div>
-    <h3>Question 3 (7 marks)</h3>
+    <h3>Question 3 (7 marks) [Edexcel, OCR A, MEI]</h3>
     <p>{m:X} and {m:Y} are independent random variables, with {m:E(X)=6}, {m:Var(X)=2}, {m:E(Y)=2.5} and {m:Var(Y)=1.5}. The variance of {m:aX-2Y} is 78, and {m:a} is positive.</p>
     <div class="q" data-answers="6" data-mode="value" data-marks="3">
-      <p class="qtext"><b>(a)</b> [3 marks] Find the value of {m:a}. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <p class="qtext"><b>(a)</b> [3 marks] [Edexcel, OCR A, MEI] Find the value of {m:a}. Type the answer, then write the working on paper and open the mark scheme.</p>
       <ol class="ladder"><li>Write {m:Var(aX-2Y)} with each multiplier squared, using the given variances.</li><li>Solve for {m:a} squared, then take the positive square root.</li></ol>
       <ul class="wrong">
         <li data-if="6.48;6.481">That takes the {m:Y} term away. The variance of a difference adds both terms.</li>
@@ -845,7 +845,7 @@
       </div>
     </div>
     <div class="q" data-answers="8.83" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(b)</b> [2 marks] Find the standard deviation of {m:aX-2Y}, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <p class="qtext"><b>(b)</b> [2 marks] [Edexcel, OCR A, MEI] Find the standard deviation of {m:aX-2Y}, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
       <ol class="ladder"><li>The variance is given in the question.</li><li>Take its square root.</li></ol>
       <ul class="wrong">
         <li data-if="78">That is the variance. The standard deviation is its square root.</li>
@@ -856,7 +856,7 @@
       </div>
     </div>
     <div class="q" data-answers="31" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(c)</b> [2 marks] Find {m:E(aX-2Y)}, using your value of {m:a}. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <p class="qtext"><b>(c)</b> [2 marks] [Edexcel, OCR A, MEI] Find {m:E(aX-2Y)}, using your value of {m:a}. Type the answer, then write the working on paper and open the mark scheme.</p>
       <ol class="ladder"><li>Multiply each mean by its multiplier.</li><li>Take the second term away from the first.</li></ol>
       <ul class="wrong">
         <li data-if="41">That adds the {m:Y} term. The sign in front of the multiple of {m:Y} is minus.</li>

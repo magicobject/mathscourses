@@ -101,7 +101,7 @@ const OTHER = {
   bus: uniform(0, 12), worked3: uniform(20, 50), faded2: uniform(1, 9), optionA: uniform(2, 6),
   worked4: uniform(6, 14), faded3: uniform(2, 8), centimetre: uniform(-0.5, 0.5), train: uniform(0, 20), faded4: uniform(-5, 5),
   heightOnly: uniform(0, 20), moves: uniform(3, 9),
-  spotAnn: uniform(1, 13), spotBen: uniform(5, 9), spotCal: uniform(4, 9), spotDev: uniform(-5, 5), spotEve: uniform(1, 6),
+  spotAnn: uniform(1, 13), spotBen: uniform(5, 9), spotCal: uniform(4, 9), spotDev: uniform(-15, 15), spotEve: uniform(1, 6),
 };
 const ALL = { u5to25, u7to16, uNeg6to4, u2to10, u0to25, u4to24, u0to40, uNeg5to15, uNeg5to12, u0to30, u4to10, u0to15, kilogram, twoUnits, lift, fiveMillimetres, bus14, u12to38, uNeg3to13, u2to26, tenthSecond, courier, parcel, callBack, ...OTHER };
 
@@ -133,10 +133,10 @@ const CASES = [
   { q: 'nearest 2 units', keys: [sf(variance(twoUnits), 3), '1/3'], wrongs: [...roundedWrongForms(variance(uniform(-0.5, 0.5)), { fraction: '1/12' }), ...roundedWrongForms(2 / 12, { fraction: '1/6' })], figures: 3, value: variance(twoUnits) },
   { q: 'lift arrives every 8 minutes', keys: [exact(probability(lift, 5.5, 8)), '5/16'], wrongs: [exact(probability(lift, 0, 5.5)), '11/16'] },
   { q: 'nearest 5 mm', keys: [sf(Math.sqrt(variance(fiveMillimetres)), 3)], wrongs: [...roundedWrongForms(variance(fiveMillimetres), { fraction: '25/12' }), ...roundedWrongForms(Math.sqrt(variance(uniform(-1.25, 1.25))))], figures: 3, value: Math.sqrt(variance(fiveMillimetres)) },
-  { q: 'Buses run every 14 minutes', keys: [exact(mean(bus14))], wrongs: ['14'] },
+  { q: 'A cable car reaches the station every 14 minutes', keys: [exact(mean(bus14))], wrongs: ['14'] },
   // flip it
-  { q: 'has mean 21 and variance 48', keys: ['9'], wrongs: ['33'] },
-  { q: 'has mean 4 and variance 27', keys: ['-5'], wrongs: ['13', '5'] },
+  { q: 'has mean 25 and variance 48', keys: ['13'], wrongs: ['37'] },
+  { q: 'has mean 4 and variance 243', keys: ['-23'], wrongs: ['31', '23'] },
   { q: '{m:X sim U[0, b]} has variance 1.92', keys: ['4.8'], wrongs: [exact(12 * 1.92)] },
   // mixed review
   { q: '{m:X sim U[12, 38]}. Find {m:P(X>20)}', keys: [sf(probability(u12to38, 20, 38), 3), '9/13'], wrongs: roundedWrongForms(probability(u12to38, 12, 20), { fraction: '4/13' }), figures: 3, value: probability(u12to38, 20, 38) },
@@ -149,7 +149,7 @@ const CASES = [
   { q: 'within one standard deviation of its mean', keys: [sf(probability(courier, mean(courier) - Math.sqrt(variance(courier)), mean(courier) + Math.sqrt(variance(courier))), 3)], wrongs: roundedWrongForms(probability(courier, 18, 18 + Math.sqrt(variance(courier)))), figures: 3, value: probability(courier, 18 - Math.sqrt(108), 18 + Math.sqrt(108)) },
   { q: 'greater than 8 g in size', keys: [exact(probability(parcel, -10, -8) + probability(parcel, 8, 10)), '1/5'], wrongs: [exact(probability(parcel, 8, 10)), '1/10'] },
   { q: '[3 marks] Find the variance of {m:X}, to 3 significant figures', keys: [sf(variance(parcel), 3)], wrongs: roundedWrongForms(variance(uniform(-5, 5)), { fraction: '25/3' }), figures: 3, value: variance(parcel) },
-  { q: 'has variance 147', keys: ['42'], wrongs: ['1764'] },
+  { q: 'has variance 147', keys: ['21'], wrongs: ['441'] },
   { q: 'upper quartile', keys: [exact(solveArea(callBack, 0.75))], wrongs: [exact(solveArea(callBack, 0.5))] },
   { q: 'more than one standard deviation above the mean', keys: [sf(probability(callBack, mean(callBack) + Math.sqrt(variance(callBack)), 14), 3)], wrongs: roundedWrongForms(probability(callBack, 2, mean(callBack) + Math.sqrt(variance(callBack)))), figures: 3, value: probability(callBack, mean(callBack) + Math.sqrt(variance(callBack)), 14) },
 ];
@@ -226,14 +226,14 @@ test('the means, variances and probabilities printed in the lessons and worked e
   assert.ok(near(mean(uniform(6, 24)), 15, 1e-9) && near(variance(uniform(6, 24)), 27, 1e-9));
   assert.ok(near(variance(uniform(0, 6)), 3, 1e-9));
   assert.ok(near(mean(uniform(10, 22)), 16, 1e-9) && near(variance(uniform(10, 22)), 12, 1e-9));
-  assert.ok(near(mean(uniform(9, 33)), 21, 1e-9) && near(variance(uniform(9, 33)), 48, 1e-9));
-  assert.ok(near(mean(uniform(-5, 13)), 4, 1e-9) && near(variance(uniform(-5, 13)), 27, 1e-9));
+  assert.ok(near(mean(uniform(13, 37)), 25, 1e-9) && near(variance(uniform(13, 37)), 48, 1e-9));
+  assert.ok(near(mean(uniform(-23, 31)), 4, 1e-9) && near(variance(uniform(-23, 31)), 243, 1e-9) && 12 * 243 === 54 ** 2);
   assert.ok(near(variance(uniform(0, 4.8)), 1.92, 1e-9));
   // spot the mistake
   assert.ok(near(variance(OTHER.spotAnn), 12, 1e-9) && near((13 - 1) / 12, 1, 1e-12));
   assert.ok(near(variance(OTHER.spotBen), 4 / 3, 1e-9) && near((5 + 9) ** 2 / 12, 16.3333, 5e-5));
   assert.ok(near(OTHER.spotCal.f(5), 0.2, 1e-12));
-  assert.ok(near(variance(OTHER.spotDev), 100 / 12, 1e-9));
+  assert.ok(near(variance(OTHER.spotDev), 75, 1e-9));
   assert.ok(near(variance(OTHER.spotEve), 25 / 12, 1e-9));
   const wholeNumbers = [1, 2, 3, 4, 5, 6];
   const listMean = wholeNumbers.reduce((s, v) => s + v, 0) / 6;
@@ -249,7 +249,12 @@ test('the means, variances and probabilities printed in the lessons and worked e
   assert.ok(near(probability(courier, 18 - Math.sqrt(108), 18 + Math.sqrt(108)), 1 / Math.sqrt(3), 1e-9) && near(20.785 / 36, 0.5774, 5e-5));
   assert.ok(near(mean(callBack), 8, 1e-9) && near(Math.sqrt(variance(callBack)), 3.4641, 5e-5) && near(callBack.f(5) * (14 - 11.4641), 0.2113, 5e-5));
   assert.ok(near(areaSoFar(callBack, 11), 0.75, 1e-9) && near(areaSoFar(callBack, 8), 0.5, 1e-9));
-  assert.ok(near(variance(uniform(0, 42)), 147, 1e-9) && 42 ** 2 === 1764);
+  assert.ok(near(variance(uniform(21, 63)), 147, 1e-9) && 21 ** 2 === 441);
+  // Question 3 on U[w, 3w]: E(X) = 2w, E(X^2) = 13w^2/3 and Var(X) = w^2/3, checked for two values of w
+  for (const w of [5, 8]) {
+    const wide = uniform(w, 3 * w);
+    assert.ok(near(mean(wide), 2 * w, 1e-9) && near(meanOfSquare(wide), 13 * w * w / 3, 1e-8) && near(variance(wide), w * w / 3, 1e-8));
+  }
   assert.ok(near(variance(parcel), 100 / 3, 1e-9) && near(probability(parcel, -10, -8), 0.1, 1e-9));
 });
 
@@ -285,7 +290,7 @@ test('the exam questions: the part marks add up to the question totals, one mark
   // only the parts the question asks: each marked part's mark-scheme lines start with a mark letter
   for (const q of marked) for (const line of q.markscheme) assert.match(line, /^<b>(M1|A1|B1)<\/b>/, line.slice(0, 40));
   // Question 3 uses integration of x f(x) from the continuous mean and variance topic, and Question 4 uses F and a quartile
-  assert.match(page, /int\(0, w\) x\*frac\(1, w\) dx/);
+  assert.match(page, /int\(w, 3w\) x\*frac\(1, 2w\) dx/);
   assert.match(page, /upper quartile/);
 });
 
@@ -398,7 +403,7 @@ test('the lesson names are the sheet\'s roadmap, in order, and the page has the 
   // the figure is placed in lesson 2, before the second worked example
   assert.ok(page.indexOf('{fig:continuous-uniform-rectangle}') > page.indexOf('<h2>2. Probabilities and F') && page.indexOf('{fig:continuous-uniform-rectangle}') < page.indexOf('<h2>3. Mean and variance'));
   // the slips on the sheet are each met: (b - a)/12, (a + b)^2/12, density 1/b, the range of a rounding error, the discrete formula
-  for (const slip of ['frac(13-1, 12)', 'frac((5+9)^2, 12)', 'the density is {m:frac(1, 9)}', 'U[-10, 10]', 'list the equally likely values']) assert.ok(page.includes(slip), slip);
+  for (const slip of ['frac(13-1, 12)', 'frac((5+9)^2, 12)', 'the density is {m:frac(1, 9)}', 'U[-30, 30]', 'list the equally likely values']) assert.ok(page.includes(slip), slip);
 });
 
 test('the wording: not called a book, numerator and denominator, no banned word, plain ASCII with LF line endings', () => {
@@ -429,12 +434,15 @@ test('the university paragraph is 40 to 80 words, hedged, names no institution a
   for (const topic of [/simulation/i, /Monte Carlo/, /numerical analysis/i, /rounding error/, /signal processing/i, /quantisation noise/]) assert.match(section, topic);
 });
 
-test('the page links back to its two prerequisites, names the topic that follows it, and the facts match the needs', () => {
+test('the page links back to its two prerequisites, names the topics that use it, and the facts match the needs', () => {
   for (const back of ['cumulative-distribution-functions', 'continuous-mean-variance']) assert.match(page, new RegExp(`<a href="${back}\\.html">`), back);
   assert.deepEqual(Object.keys(TOPIC_EXTRAS.facts.buildsOn), ['cumulative-distribution-functions', 'continuous-mean-variance']);
   const topicsSource = readFileSync(join(root, 'src', 'book', 'fstats', 'topics.mjs'), 'utf8');
   assert.match(topicsSource, /t\('continuous-uniform'[^\n]*\['cumulative-distribution-functions', 'continuous-mean-variance'\]/);
-  assert.match(page, /<p class="where-use">[^\n]*exponential distribution, the next continuous model/);
+  assert.match(page, /<p class="where-use">[^\n]*exponential distribution and goodness of fit for continuous models/);
+  assert.doesNotMatch(page, /exponential distribution, the next/);
+  // the later topic that fits a uniform model needs this one
+  assert.match(topicsSource, /t\('goodness-of-fit-continuous'[^\n]*'continuous-uniform'/);
   // the page uses only what those two topics (and their own prerequisites) teach: no discrete uniform, factorial or Poisson
   assert.doesNotMatch(page.replace(/<[^>]+>/g, ' '), /binomial|Poisson|geometric|discrete uniform|generating function/i);
   assert.doesNotMatch(page, /\{term:discrete-uniform/);
@@ -489,13 +497,13 @@ test('the numbers printed in the lessons, worked examples, solutions and check-l
     `frac(8-5.5, 8)=frac(2.5, 8)=${exact(probability(lift, 5.5, 8))}}`, `{m:sqrt(frac(25, 12))=${dp(Math.sqrt(variance(fiveMillimetres)), 4)}}`, `{m:E(X)=frac(14, 2)=${exact(mean(bus14))}}`,
     // flip it
     `{m:(b-a)^2=12*27=324}, so {m:b-a=18}`, `{m:a=15-9=6} and {m:b=15+9=24}`, `{m:b^2=36}`, `{m:(b-a)^2=12*12=144}`, `{m:a=16-6=10} and {m:b=16+6=22}`,
-    `{m:(b-a)^2=12*48=576}, so {m:b-a=24}. Then {m:a=21-12=9}`, `{m:(b-a)^2=12*27=324}, so {m:b-a=18}. Then {m:a=4-9=-5}`, `{m:b^2=12*1.92=${exact(12 * 1.92)}}`,
+    `{m:(b-a)^2=12*48=576}, so {m:b-a=24}. Then {m:a=25-12=13}`, `{m:(b-a)^2=12*243=2916}, so {m:b-a=54}. Then {m:a=4-27=-23}`, `{m:b^2=12*1.92=${exact(12 * 1.92)}}`,
     // mixed review and exam
     `frac(18, 26)=frac(9, 13)=${dp(probability(u12to38, 20, 38), 4)}}`, `frac(256, 12)=${dp(variance(uNeg3to13), 3)}}`, `frac(7, 24)=${dp(probability(u2to26, 19, 26), 4)}}`,
     `{m:sqrt(0.00083333)=${dp(Math.sqrt(variance(tenthSecond)), 6)}}`,
     `{m:P(X>24)=frac(36-24, 36)=frac(1, 3)=0.333}`, `{m:Var(X)=frac(36^2, 12)=108} and {m:sqrt(108)=${dp(Math.sqrt(108), 3)}}`, `{m:frac(20.785, 36)=${dp(20.785 / 36, 4)}}`,
     `{m:P(abs(X)>8)=frac(2+2, 20)=${exact(probability(parcel, -10, -8) + probability(parcel, 8, 10))}}`, `{m:Var(X)=frac(20^2, 12)=${dp(variance(parcel), 3)}}`,
-    `{m:frac(w^2, 12)=147} gives {m:w^2=1764}, so {m:w=42}`, `{m:frac(x-2, 12)=0.75} gives {m:x-2=9}, so {m:x=11}`, `{m:P(X>8+3.4641)=frac(14-11.4641, 12)=${dp(probability(callBack, 8 + Math.sqrt(12), 14), 4)}}`,
+    `{m:frac(w^2, 3)=147} gives {m:w^2=441}, so {m:w=21}`, `{m:frac(x-2, 12)=0.75} gives {m:x-2=9}, so {m:x=11}`, `{m:P(X>8+3.4641)=frac(14-11.4641, 12)=${dp(probability(callBack, 8 + Math.sqrt(12), 14), 4)}}`,
   ];
   assert.deepEqual(printed.filter((text) => !page.includes(text)), [], 'the page should print each of these');
 });

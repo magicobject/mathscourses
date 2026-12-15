@@ -15,9 +15,14 @@
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Statistics</a> <span aria-hidden="true">/</span> <span>The exponential distribution</span></nav>
     {page-facts}
-    <p><b>The letters on this page.</b> {m:X} is a wait, a continuous random variable that cannot be negative. This is written {m:X sim "Exp"(lambda)}, where {m:lambda} (the Greek letter lambda) is the <b>rate</b>: the mean number of events per unit of time. The density is {m:f(x)} and the cumulative distribution function is {m:F(x)}. {m:x} is a value of the wait, and {m:t} and {m:s} are times. In lesson 3, {m:a} and {m:b} are the ends of a stretch of time and {m:p} is a probability, and in lesson 4 {m:Y} is a coded variable such as {m:3X+1}. {m:N} is a count of events in a stretch of time, which is the way {m:lambda} is used on the Poisson page; there the number {m:lambda} was the mean for the whole interval, and here it is the mean for one unit of time. The mean is {m:mu} and the standard deviation is {m:sigma}. <b>The wait and the rate must use the same unit of time</b>, and every wait on this page is 0 or more. The page comes after <a href="cumulative-distribution-functions.html">Cumulative distribution functions, medians and quartiles</a>, <a href="continuous-mean-variance.html">Mean and variance of a continuous random variable</a> and <a href="poisson.html">The Poisson distribution</a>.</p>
+    <p><b>The letters on this page.</b> {m:X} is a wait, a continuous random variable that cannot be negative. This is written {m:X sim "Exp"(lambda)}, where {m:lambda} (the Greek letter lambda) is the <b>rate</b>: the mean number of events per unit of time. The density is {m:f(x)} and the cumulative distribution function is {m:F(x)}. {m:x} is a value of the wait, and {m:t} and {m:s} are times. In lesson 3, {m:a} and {m:b} are the ends of a stretch of time and {m:p} is a probability, and in lesson 4 {m:Y} is a coded variable such as {m:3X+1}. {m:N} is a count of events in a stretch of time. On the Poisson page the number {m:lambda} was the mean count for the whole stretch; here {m:lambda} is the mean count for one unit of time, so a stretch of {m:t} units has a mean count of {m:lambda*t}. The mean is {m:mu} and the standard deviation is {m:sigma}. <b>The wait and the rate must use the same unit of time</b>, and every wait on this page is 0 or more. The page comes after <a href="cumulative-distribution-functions.html">Cumulative distribution functions, medians and quartiles</a>, <a href="continuous-mean-variance.html">Mean and variance of a continuous random variable</a> and <a href="poisson.html">The Poisson distribution</a>.</p>
     <p><b>What changes from the Poisson case.</b> A Poisson variable counts the events in a fixed stretch of time. An exponential variable measures the time until the next event. Both come from the same events, so they use the same rate.</p>
     {/page-facts}
+    <div class="key">
+      <p><b>Enough of integration by parts and improper integrals for this page.</b> You may not have met these yet. They are taught in full on the A-level Pure page <a href="../a-level/integration-parts.html">Integration by parts</a> and the Further Pure page <a href="../further-pure/improper-integrals-mean-value.html">Improper integrals and mean value</a>; the proof in lesson 4 needs only the two ideas below.</p>
+      <p><b>By parts.</b> To integrate a product, differentiate one factor and integrate the other. For {m:x e^(-x)}, differentiate {m:x} and integrate {m:e^(-x)}: {m:int(0, t) x e^(-x) dx=[-x e^(-x)]_0^t+int(0, t) e^(-x) dx}. The new integral is a plain exponential.</p>
+      <p><b>To infinity.</b> An integral to infinity is the limit of the integral to {m:t} as {m:t} grows. Here {m:int(0, t) x e^(-x) dx=1-(t+1)e^(-t)}, and both {m:e^(-t)} and {m:t e^(-t)} tend to 0 as {m:t} grows (the exponential shrinks faster than any power grows), so the integral to infinity is 1.</p>
+    </div>
   </div>
 </section>
 
@@ -26,12 +31,12 @@
     <h2>Warm-up: what do you remember?</h2>
     <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
     <div class="q" data-answers="0.0821" data-mode="value">
-      <p class="qtext">{m:X sim "Po"(2.5)}. Find {m:P(X=0)}, to 3 significant figures. Type the number only.</p>
-      <ol class="ladder"><li>Put {m:x} equal to 0 into the Poisson formula.</li><li>The power of the mean and the factorial both come to 1 at {m:x} equal to 0.</li></ol>
+      <p class="qtext">{m:N sim "Po"(2.5)}. Find {m:P(N=0)}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Put {m:N} equal to 0 into the Poisson formula.</li><li>The power of the mean and the factorial both come to 1 when the count is 0.</li></ol>
       <ul class="wrong">
         <li data-if="0.918;0.92;0.9179">That is the probability of at least one event. The question asks for none.</li>
       </ul>
-      <div class="solution"><p>{m:P(X=0)=e^(-2.5)=0.0821}, to 3 significant figures.</p></div>
+      <div class="solution"><p>{m:P(N=0)=e^(-2.5)=0.0821}, to 3 significant figures.</p></div>
     </div>
     <div class="q" data-answers="8.39" data-mode="value">
       <p class="qtext">Work out {m:int(0, 2) x e^x dx}, to 3 significant figures. Type the number only.</p>
@@ -74,7 +79,7 @@
   <div class="wrap narrow">
     <h2>1. Waiting for the next event</h2>
     <p><b>An example first.</b> Calls reach a helpline at random, about 3 an hour. You start a timer now and stop it at the next call. The time can be any value from 0 upwards, so it is continuous. Short waits are common, because many calls come close together, and very long waits are rare. So the density is highest at 0 and falls away, and it is not a rectangle. The picture shows a stretch of calls and the gaps between them: some gaps are short and a few are long.</p>
-    <figure class="figure-lg">{fig:exponential-distribution-gaps}<figcaption>Calls reaching a helpline at random over an hour. The wait from any starting moment to the next call, and each gap between calls, is an exponential wait.</figcaption></figure>
+    <figure class="figure-lg">{fig:exponential-distribution-gaps}<figcaption>Calls reaching a helpline at random over three hours. The wait from any starting moment to the next call, and each gap between calls, is an exponential wait.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> suppose events happen <b>one at a time</b>, <b>at random</b>, <b>independently</b> of each other and at a <b>constant average rate</b> {m:lambda} per unit of time. Then the wait {m:X} from any moment until the next event has an {term:exponential-distribution|exponential distribution}, written {m:X sim "Exp"(lambda)}. The same holds for the gap between one event and the next.</p>
       <ul class="tick">
@@ -173,9 +178,9 @@
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>{m:X sim "Exp"(0.6)}. Find {m:F(5)}.</p>
-      <ol class="steps"><li>The exponent is {m:lambda x=0.6*5=} <span class="blank" data-answers="3">___</span>.</li><li>{m:F(5)=1-e^(-3)=} <span class="blank" data-answers="0.95;0.950;0.9502">___</span>, to 3 significant figures.</li></ol>
-      <details class="check-line"><summary>Check my answer</summary><p>The exponent is 3 and {m:F(5)=1-e^(-3)=1-0.0498=0.950}.</p></details>
+      <p>{m:X sim "Exp"(0.65)}. Find {m:F(2)}.</p>
+      <ol class="steps"><li>The exponent is {m:lambda x=0.65*2=} <span class="blank" data-answers="1.3">___</span>.</li><li>{m:F(2)=1-e^(-1.3)=} <span class="blank" data-answers="0.73;0.727;0.7275">___</span>, to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The exponent is 1.3 and {m:F(2)=1-e^(-1.3)=1-0.2725=0.727}.</p></details>
     </div>
   </div>
 </section>
@@ -316,7 +321,7 @@
       <ul class="tick">
         <li>The mean wait is one over the rate, not the rate. The {m:lambda} must be per unit of time, and the mean is in that unit.</li>
         <li>The standard deviation {m:sigma=frac(1, lambda)} is equal to the mean. The variance is the square of that.</li>
-        <li>The proof uses integration by parts, and the limit of {m:t e^(-lambda t)} as {m:t} grows, which is 0. Check your own board&rsquo;s specification for whether the proof is asked for.</li>
+        <li>The proof uses integration by parts, and the limit of {m:t e^(-lambda t)} as {m:t} grows, which is 0. AQA asks for the proof. OCR A uses the formulae, so its students can read the proof for understanding.</li>
       </ul>
     </div>
     <div class="worked">
@@ -325,13 +330,13 @@
       <ol class="steps"><li>{m:E(X)=frac(1, 0.2)=5} minutes.</li><li>{m:Var(X)=frac(1, 0.2^2)=25}, so the standard deviation is {m:sqrt(25)=5} minutes, the same as the mean.</li></ol>
     </div>
     <div class="worked">
-      <h3>Worked example: the proof</h3>
+      <h3>Worked example: the proof [AQA]</h3>
       <p>Prove that {m:X sim "Exp"(lambda)} has {m:E(X)=frac(1, lambda)} and {m:Var(X)=frac(1, lambda^2)}.</p>
       <ol class="steps">
         <li>The mean is an integral to infinity, so write it as a limit: {m:E(X)=int(0, infinity) x lambda e^(-lambda x) dx=lim(t -> infinity) int(0, t) x lambda e^(-lambda x) dx}.</li>
         <li>Integrate by parts, differentiating {m:x} and integrating {m:lambda e^(-lambda x)}: {m:int(0, t) x lambda e^(-lambda x) dx=[-x e^(-lambda x)]_0^t+int(0, t) e^(-lambda x) dx=-t e^(-lambda t)+frac(1, lambda)(1-e^(-lambda t))}.</li>
         <li>As {m:t} grows, {m:t e^(-lambda t)} and {m:e^(-lambda t)} both tend to 0, so {m:E(X)=frac(1, lambda)}.</li>
-        <li>For {m:E(X^2)}, integrate by parts again, differentiating {m:x^2}: {m:int(0, t) x^2 lambda e^(-lambda x) dx=[-x^2 e^(-lambda x)]_0^t+2 int(0, t) x e^(-lambda x) dx}. The first part tends to 0, and the second is {m:frac(2, lambda)} times the integral for {m:E(X)}, so {m:E(X^2)=frac(2, lambda)*frac(1, lambda)=frac(2, lambda^2)}.</li>
+        <li>For {m:E(X^2)}, integrate by parts again, differentiating {m:x^2}: {m:int(0, t) x^2 lambda e^(-lambda x) dx=[-x^2 e^(-lambda x)]_0^t+2 int(0, t) x e^(-lambda x) dx}. The first part tends to 0 (the exponential shrinks faster than any power grows), and the second is {m:frac(2, lambda)} times the integral for {m:E(X)}, so {m:E(X^2)=frac(2, lambda)*frac(1, lambda)=frac(2, lambda^2)}.</li>
         <li>{m:Var(X)=frac(2, lambda^2)-(frac(1, lambda))^2=frac(1, lambda^2)}.</li>
       </ol>
     </div>
@@ -362,13 +367,13 @@
       </ul>
       <div class="solution"><p>{m:Var(X)=frac(1, 1.6^2)=frac(1, 2.56)=0.390625}.</p></div>
     </div>
-    <div class="q" data-answers="0.125;1/8" data-mode="value">
-      <p class="qtext">The mean wait for a bus is 8 minutes, and buses arrive at random. Find the rate, in buses per minute, as an exact value. Type the number only.</p>
+    <div class="q" data-answers="0.025;1/40" data-mode="value">
+      <p class="qtext">The mean wait for a bus is 40 minutes, and buses arrive at random. Find the rate, in buses per minute, as an exact value. Type the number only.</p>
       <ol class="ladder"><li>The mean wait is one over the rate.</li><li>The rate is one over the mean wait.</li></ol>
       <ul class="wrong">
-        <li data-if="8">That is the mean wait used as the rate. The rate is one over the mean.</li>
+        <li data-if="40">That is the mean wait used as the rate. The rate is one over the mean.</li>
       </ul>
-      <div class="solution"><p>{m:lambda=frac(1, 8)=0.125} per minute.</p></div>
+      <div class="solution"><p>{m:lambda=frac(1, 40)=0.025} per minute.</p></div>
     </div>
     <div class="q" data-answers="1.18" data-mode="value">
       <p class="qtext">{m:X sim "Exp"(0.85)}. Find the standard deviation of {m:X}, to 3 significant figures. Type the number only.</p>
@@ -439,13 +444,13 @@
       </ul>
       <div class="solution"><p>The mean number of trains in one third of an hour is {m:5.4*frac(1, 3)=1.8}, so {m:P(X>frac(1, 3))=e^(-1.8)=0.165}.</p></div>
     </div>
-    <div class="q" data-answers="7.5;15/2" data-mode="value">
-      <p class="qtext">Customers arrive at random, at a rate of 8 an hour. Find the mean wait for the next customer, in minutes. Type the number only.</p>
+    <div class="q" data-answers="3.75;15/4" data-mode="value">
+      <p class="qtext">Customers arrive at random, at a rate of 16 an hour. Find the mean wait for the next customer, in minutes. Type the number only.</p>
       <ol class="ladder"><li>The mean wait is one over the rate, in hours.</li><li>Turn the answer into minutes.</li></ol>
       <ul class="wrong">
-        <li data-if="0.125;1/8">That is the mean wait in hours. The question asks for minutes, so multiply by 60.</li>
+        <li data-if="0.0625;1/16">That is the mean wait in hours. The question asks for minutes, so multiply by 60.</li>
       </ul>
-      <div class="solution"><p>{m:frac(1, 8)} of an hour is {m:frac(60, 8)=7.5} minutes.</p></div>
+      <div class="solution"><p>{m:frac(1, 16)} of an hour is {m:frac(60, 16)=3.75} minutes.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Why is {m:P(X>t)} equal to the Poisson probability {m:P(N=0)} for a time {m:t}?</p>
@@ -541,7 +546,7 @@
       <li><b>A rate that changes.</b> Calls to a shop are busier at lunchtime and quiet overnight. A single rate does not fit the whole day, so the model is better applied to a short stretch where the rate is steady.</li>
       <li><b>Events that bunch or affect each other.</b> If one event makes another more likely, as with aftershocks or a queue that forms after a fault, the events are not independent.</li>
     </ul>
-    <p><b>A context where it is wrong.</b> A student models the lifetime of a car tyre as exponential with a mean of 40 000 km. The model says a tyre that has already done 60 000 km has the same chance of lasting another 10 000 km as a new one, but worn tyres fail sooner. A model for wear needs a density that rises as the part ages.</p>
+    <p><b>A context where it is wrong.</b> A student models the lifetime of a car tyre as exponential with a mean of 40 000 km. The model says a tyre that has already done 60 000 km has the same chance of lasting another 10 000 km as a new one, but worn tyres fail sooner. A model for wear needs the chance of failing soon to rise as the part ages.</p>
     <div class="key">
       <p><b>Key idea:</b> when you are asked to criticise an exponential model, name the condition that fails (a steady rate, independence, or no wear) <em>in this context</em>.</p>
     </div>
@@ -646,14 +651,14 @@
     <h2>Spot the mistake</h2>
     <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Ann says:</b> {m:X sim "Exp"(0.5)}, so the mean wait is {m:E(X)=0.5}. What went wrong?</p>
+      <p class="qtext"><b>Ann says:</b> {m:X sim "Exp"(1.25)}, so the mean wait is {m:E(X)=1.25}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>The mean is one over the rate, {m:frac(1, 0.5)=2}, not the rate</li>
-        <li data-why="The rate 0.5 is right. The slip is that the mean is not the rate.">The rate should be 2</li>
+        <li data-correct>The mean is one over the rate, {m:frac(1, 1.25)=0.8}, not the rate</li>
+        <li data-why="The rate 1.25 is right. The slip is that the mean is not the rate.">The rate should be 0.8</li>
         <li data-why="A mean wait is not the rate. A higher rate means shorter waits.">Nothing: the mean of an exponential wait is its rate</li>
       </ul>
       <ol class="ladder"><li>Does a higher rate mean a longer wait or a shorter one?</li><li>What is the mean wait for a rate of 1?</li></ol>
-      <div class="solution"><p>{m:E(X)=frac(1, 0.5)=2}.</p></div>
+      <div class="solution"><p>{m:E(X)=frac(1, 1.25)=0.8}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Ben says:</b> the gap between calls averages 5 minutes, so {m:X sim "Exp"(5)}. What went wrong?</p>
@@ -812,15 +817,15 @@
     </div>
     <h3>Question 3 (7 marks)</h3>
     <p>Faults occur at random along a cable, at an average of 0.3 a metre. {m:X} metres is the distance from the start of the cable to the first fault, and {m:N} is the number of faults in the first 8 metres.</p>
-    <div class="q" data-answers="0.692" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(a)</b> [2 marks] Find the probability that there are at least 2 faults in the first 8 metres, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
-      <ol class="ladder"><li>Find the mean number of faults in 8 metres, and name the distribution of {m:N}.</li><li>At least 2 is 1 less the chance of 0 and the chance of 1.</li></ol>
+    <div class="q" data-answers="0.209" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the probability that there are exactly 3 faults in the first 8 metres, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the mean number of faults in 8 metres, and name the distribution of {m:N}.</li><li>Use the Poisson formula with the count 3.</li></ol>
       <ul class="wrong">
-        <li data-if="0.308;0.31;0.3084">That is the probability of 0 or 1 faults. The question asks for at least 2.</li>
+        <li data-if="0.779;0.78;0.7787">That is the probability of 3 or fewer faults. The question asks for exactly 3.</li>
       </ul>
       <div class="solution">
-        <p>{m:N sim "Po"(2.4)}, so {m:P(N>=2)=1-e^(-2.4)(1+2.4)=0.692}.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:N sim "Po"(2.4)} and {m:1-P(N=0)-P(N=1)}</li><li><b>A1</b> for 0.692</li></ul>
+        <p>{m:N sim "Po"(2.4)}, so {m:P(N=3)=frac(e^(-2.4)*2.4^3, 3*2*1)=0.209}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:N sim "Po"(2.4)} and {m:frac(e^(-2.4)*2.4^3, 3*2*1)}</li><li><b>A1</b> for 0.209</li></ul>
       </div>
     </div>
     <div class="q" data-answers="0.0672" data-mode="value" data-marks="2">

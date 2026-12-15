@@ -10,7 +10,7 @@ export const TOPIC_EXTRAS = {
       'al:integration-parts': 'integration by parts, for an integral of a product such as x times e<sup>-&lambda;x</sup>',
       'fp:improper-integrals-mean-value': 'an integral that runs to infinity, as a limit, and the fact that t times e<sup>-&lambda;t</sup> tends to 0 as t grows',
     },
-    examBoards: 'AQA and OCR A. Lessons 1 to 6 are for both. Whether you are asked to prove the mean and the variance in lesson 4, or only to use them, depends on the paper, so read the proof for understanding and check your own board&rsquo;s specification.',
+    examBoards: 'AQA and OCR A. Lessons 1 to 6 are for both. The proof of the mean and the variance in lesson 4 is expected by AQA only; OCR A uses the formulae, so its students can read the proof for understanding. Check your own board&rsquo;s specification.',
     calculator: { use: 'e to a power, natural logarithms, adding, multiplying and dividing. The proofs and the integrals in lesson 4 are by hand. The calculator on the page is a scientific one. This page uses no statistical table' },
     accuracyNotes: 'Most answers on this page are probabilities, medians or percentiles that do not come out exactly, and each question says how accurately to give it. A rate, a mean or a variance that comes out exactly is asked for as an exact value.',
   },

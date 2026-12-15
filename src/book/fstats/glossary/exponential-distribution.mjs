@@ -7,7 +7,7 @@ export const GLOSSARY_ENTRIES = [
     id: 'exponential-distribution',
     term: 'Exponential distribution',
     strand: 'fs-continuous',
-    def: 'The distribution of the wait for the next event, when events happen singly, at random and at a constant rate \u03bb per unit of time. It is written Exp(\u03bb). Its density is \u03bbe\u207b\u02e3\u03bb for x \u2265 0, so the chance of waiting more than x is e\u207b\u03bbx. Its mean is 1/\u03bb and its variance is 1/\u03bb\u00b2.',
+    def: 'The distribution of the wait for the next event, when events happen singly, at random and at a constant rate \u03bb per unit of time. It is written Exp(\u03bb). Its density is \u03bbe^(\u2212\u03bbx) for x \u2265 0, so the chance of waiting more than x is e^(\u2212\u03bbx). Its mean is 1/\u03bb and its variance is 1/\u03bb\u00b2.',
     example: 'Customers reach a till at random, at 0.5 a minute. The wait for the next one has X ~ Exp(0.5), with a mean wait of 2 minutes.',
     watch: 'The mean is one over the rate, not the rate. The rate and the wait must use the same unit of time.',
     flip: 'Given the median m, or a probability such as the chance of waiting longer than t, the rate comes from solving the equation for \u03bb with a natural logarithm.',
