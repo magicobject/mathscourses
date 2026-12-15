@@ -1,0 +1,106 @@
+// Figures for the Hooke's law topic page (src/pages/courses/further-mechanics/hookes-law.html). Every figure is drawn by
+// springLine(), forceGraph(), forceDiagram() or inclinedPlane() (src/book/fmech/figure-lib.mjs) from the numbers and
+// letters it shows, so a picture cannot disagree with the working on the page. A force is a solid arrow. A figure on a
+// question carries only the question's given values: no title or description gives an answer.
+import { forceDiagram, forceGraph, inclinedPlane, springLine } from '../figure-lib.mjs';
+
+const RIGHT = 0;
+const UP = 90;
+const LEFT = 180;
+const DOWN = 270;
+
+const weight = { label: 'mg', angle: DOWN };
+
+export const FIGURES = {
+  // ---- lesson 1: natural length and extension ----
+  'hookes-law-natural-length': () => springLine({
+    id: 'hookes-law-natural-length',
+    kind: 'string',
+    naturalLabel: 'l',
+    rows: [
+      { label: 'natural length', length: 1 },
+      { label: 'hanging at rest', length: 1.4, extensionLabel: 'x', bodyLabel: 'particle' },
+    ],
+    title: 'A string at its natural length, and the same string with a particle hanging from it',
+    desc: 'Two vertical strings hang from a ceiling, side by side. On the left the string has its natural length, labelled l, and a dashed line across the picture marks where its end is. On the right the same string has a particle hanging from its end, and the string is longer. The extra length below the dashed line is labelled x: the extension. The stretched length is the natural length l plus the extension x.',
+  }),
+
+  // ---- lesson 2: Hooke's law ----
+  'hookes-law-graph': () => forceGraph({
+    id: 'hookes-law-graph',
+    against: 'distance',
+    forceName: 'T',
+    points: [[0, 0], [0.4, 48]],
+    x: [0, 0.4, 0.1],
+    y: [0, 48, 12],
+    lineLabel: 'T',
+    title: 'The tension in a string against its extension, up to its elastic limit',
+    desc: 'A graph of tension in newtons against extension in metres. A straight line labelled T starts at the origin and rises steadily to the right, up to the elastic limit of the string. Equal steps of extension give equal steps of tension.',
+  }),
+
+  // ---- lesson 4: springs can push; strings go slack ----
+  'hookes-law-spring-states': () => springLine({
+    id: 'hookes-law-spring-states',
+    kind: 'spring',
+    naturalLabel: 'l',
+    rows: [
+      { label: 'natural length', length: 1 },
+      { label: 'stretched', length: 1.5, extensionLabel: 'x', bodyLabel: 'A' },
+      { label: 'compressed', length: 0.7, extensionLabel: 'x', bodyLabel: 'A' },
+    ],
+    title: 'A spring at its natural length, stretched and compressed',
+    desc: 'Three vertical springs hang from a ceiling side by side, with a dashed line across the picture at the natural length l. The first has its natural length. The second is longer, with a particle A at its end below the dashed line, and the extra length is labelled x: the extension. The third is shorter, with a particle A at its end above the dashed line, and the missing length is labelled x: the compression.',
+  }),
+  'hookes-law-string-slack': () => springLine({
+    id: 'hookes-law-string-slack',
+    kind: 'string',
+    orientation: 'horizontal',
+    naturalLabel: 'l',
+    rows: [
+      { label: 'taut', length: 1.4, extensionLabel: 'x', bodyLabel: 'A' },
+      { label: 'slack', length: 0.7, bodyLabel: 'A' },
+    ],
+    title: 'The same string taut and slack',
+    desc: 'Two horizontal strings run from a wall on the left, with a dashed vertical line at the natural length l. The upper string is straight and reaches past the dashed line to a particle A; the extra length is labelled x: the extension. The lower string is shorter than its natural length, so it is drawn as a wave: it is slack.',
+  }),
+
+  // ---- lesson 5: hanging in equilibrium ----
+  'hookes-law-hanging': () => forceDiagram({
+    id: 'hookes-law-hanging',
+    title: 'A particle hanging at rest from an elastic string',
+    desc: 'A particle labelled A, hanging from a string that is not drawn. An arrow labelled T points up: the tension in the string. An arrow labelled mg points down: the weight. The two arrows are the same length because the particle is at rest.',
+    body: 'particle',
+    bodyLabel: 'A',
+    surface: null,
+    forces: [weight, { label: 'T', angle: UP }],
+  }),
+
+  // ---- lesson 6: two strings, and a slope ----
+  'hookes-law-two-strings': () => forceDiagram({
+    id: 'hookes-law-two-strings',
+    title: 'A particle at rest on a smooth table between two elastic strings',
+    desc: 'A block labelled A on a horizontal table. An arrow labelled mg points down and an arrow labelled R points up. An arrow labelled T1 points to the left and an arrow labelled T2 points to the right: the tensions in the two strings. The two arrows are the same length because the particle is at rest and the table is smooth.',
+    body: 'block',
+    bodyLabel: 'A',
+    surface: 'below',
+    forces: [weight, { label: 'R', angle: UP, rightAngle: true }, { label: 'T_1', angle: LEFT }, { label: 'T_2', angle: RIGHT }],
+  }),
+  'hookes-law-slope': () => inclinedPlane({
+    id: 'hookes-law-slope',
+    title: 'A particle held at rest on a smooth slope by an elastic string up the slope',
+    desc: 'A block labelled A on a slope that rises to the right at an angle theta. An arrow labelled mg points straight down: the weight. An arrow labelled R points away from the slope at a right angle: the normal reaction. An arrow labelled T points up the slope: the tension in the string.',
+    angle: 30,
+    angleLabel: 'θ',
+    bodyLabel: 'A',
+    forces: [weight, { label: 'R', angle: UP, frame: 'slope', rightAngle: true }, { label: 'T', angle: RIGHT, frame: 'slope' }],
+  }),
+  'hookes-law-q-slope': () => inclinedPlane({
+    id: 'hookes-law-q-slope',
+    title: 'A particle of mass 8 kilograms held on a smooth slope at 30 degrees by a string up the slope',
+    desc: 'A block labelled 8 kg on a slope that rises to the right at 30 degrees. An arrow labelled mg points straight down: the weight. An arrow labelled R points away from the slope at a right angle: the normal reaction. An arrow labelled T points up the slope: the tension in the string.',
+    angle: 30,
+    angleLabel: '30°',
+    bodyLabel: '8 kg',
+    forces: [weight, { label: 'R', angle: UP, frame: 'slope', rightAngle: true }, { label: 'T', angle: RIGHT, frame: 'slope' }],
+  }),
+};

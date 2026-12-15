@@ -1,7 +1,7 @@
 // One sample of each figure the Further Mechanics library adds (src/book/fmech/figure-lib.mjs), shared by the unit
 // test (test-unit/fmech-figures.test.mjs) and the browser spec (test/fmech-figures.spec.ts). A kind added in a later
 // batch adds its samples here before any page uses it (docs/further-mechanics-plan.md, stage E3).
-import { collisionLine, energyBars, forceGraph, circleFromAbove, conicalPendulum } from '../../src/book/fmech/figure-lib.mjs';
+import { collisionLine, energyBars, forceGraph, circleFromAbove, conicalPendulum, lamina, springLine, momentumTriangle } from '../../src/book/fmech/figure-lib.mjs';
 
 const meta = (id) => ({ id, title: 'A figure', desc: 'What it shows, in words.' });
 
@@ -45,6 +45,16 @@ export const SAMPLES = {
     wall: 'left',
     relative: { approach: 'u', separation: 'v' },
     ...meta('cwr'),
+  }),
+  collisionLineStages: () => collisionLine({
+    bodies: [
+      { label: 'A', mass: '2 kg', velocities: [{ label: '6 m s^-1' }, { label: '2 m s^-1' }, { label: '2 m s^-1' }] },
+      { label: 'B', mass: '1 kg', velocities: [null, { label: '8 m s^-1' }, { label: '1 m s^-1', direction: 'left' }] },
+      { label: 'C', mass: '3 kg', velocities: [null, null, { label: '3 m s^-1' }] },
+    ],
+    positive: 'right',
+    stages: ['Start', 'After A hits B', 'After B hits C'],
+    ...meta('cs'),
   }),
   energyBars: () => energyBars({
     states: [
@@ -164,5 +174,95 @@ export const SAMPLES = {
     forces: [{ label: 'R', along: 'normal' }, { label: 'mg', along: 'weight' }, { label: 'F', along: 'down-slope' }],
     accelerationLabel: 'v^2/r',
     ...meta('cb'),
+  }),
+  lamina: () => lamina({
+    axes: { xmin: 0, xmax: 6, ymin: 0, ymax: 4 },
+    shapes: [{ kind: 'rectangle', from: [0, 0], to: [6, 4] }],
+    particles: [
+      { at: [0, 0], label: 'A', mass: '1 kg', side: 'above' },
+      { at: [6, 0], label: 'B', mass: '2 kg', side: 'above' },
+      { at: [6, 4], label: 'C', mass: '3 kg', side: 'below' },
+      { at: [0, 4], label: 'D', mass: '4 kg', side: 'below' },
+    ],
+    marks: [{ at: [3, 2.8], label: 'G' }],
+    ...meta('lm'),
+  }),
+  laminaLine: () => lamina({
+    axes: { xmin: -5, xmax: 6, ymin: -2, ymax: 2 },
+    particles: [
+      { at: [-4, 0], label: 'A', mass: '6 kg' },
+      { at: [3, 0], label: 'B', mass: '2 kg' },
+    ],
+    marks: [{ at: [-1.5, 0], label: 'G', side: 'above' }],
+    ...meta('ll'),
+  }),
+  laminaTriangle: () => lamina({
+    axes: { xmin: 0, xmax: 8, ymin: 0, ymax: 6, step: 2, xLabel: 'x (m)', yLabel: 'y (m)' },
+    shapes: [{ kind: 'triangle', points: [[0, 0], [8, 0], [4, 6]], style: 'lamina' }],
+    particles: [{ at: [4, 6], label: 'C', side: 'right' }],
+    ...meta('lt'),
+  }),
+  springLine: () => springLine({
+    kind: 'string',
+    naturalLabel: 'l',
+    rows: [
+      { label: 'natural length', length: 1 },
+      { label: 'hanging at rest', length: 1.4, extensionLabel: 'x', bodyLabel: 'm' },
+    ],
+    ...meta('sl'),
+  }),
+  springLineSpring: () => springLine({
+    kind: 'spring',
+    naturalLabel: '0.6 m',
+    rows: [
+      { label: 'natural', length: 1 },
+      { label: 'stretched', length: 1.5, extensionLabel: '0.3 m', bodyLabel: 'A' },
+      { label: 'compressed', length: 0.7, extensionLabel: '0.18 m', bodyLabel: 'A' },
+    ],
+    ...meta('ss'),
+  }),
+  springLineHorizontal: () => springLine({
+    kind: 'spring',
+    orientation: 'horizontal',
+    naturalLabel: 'l',
+    rows: [
+      { label: 'natural length', length: 1 },
+      { label: 'stretched', length: 1.6, extensionLabel: 'x', bodyLabel: 'A' },
+    ],
+    ...meta('sh'),
+  }),
+  springLineSlack: () => springLine({
+    kind: 'string',
+    orientation: 'horizontal',
+    naturalLabel: 'l',
+    rows: [
+      { label: 'taut', length: 1.3, extensionLabel: 'x', bodyLabel: 'A' },
+      { label: 'slack', length: 0.7, bodyLabel: 'A' },
+    ],
+    ...meta('sk'),
+  }),
+  momentumTriangle: () => momentumTriangle({
+    before: { x: 6, y: 4, label: 'mu' },
+    after: { x: -2, y: 10, label: 'mv' },
+    impulseLabel: 'I',
+    step: 2,
+    ...meta('mt'),
+  }),
+  momentumTriangleComponents: () => momentumTriangle({
+    mode: 'components',
+    before: { x: -8, y: 6, label: 'I' },
+    legLabels: ['8', '6'],
+    angleLabel: '36.9°',
+    step: 2,
+    ...meta('mc'),
+  }),
+  momentumTriangleTurn: () => momentumTriangle({
+    mode: 'turn',
+    before: { x: 12, y: 0, label: '12 m s^-1' },
+    after: { x: 0, y: 9, label: '9 m s^-1' },
+    angleLabel: '90°',
+    step: 3,
+    hideTickLabels: true,
+    ...meta('mn'),
   }),
 };

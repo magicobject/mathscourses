@@ -10,11 +10,15 @@
 // test-unit/fmech-figures.test.mjs and a browser check in test/fmech-figures.spec.ts):
 //   collisionLine({ bodies, positive, wall, impulses, relative })   "Before" and "After" rows of a collision on one
 //                                                          track, with optional approach and separation brackets
+//                                                          (or, with stages, one row per stage of a chain)
 //   energyBars({ states, hideValues })                    stacked energy bars at two or three positions
 //   conicalPendulum({ variant, angle, forces, ... })      a horizontal circle seen from the side (plain, table, two
 //                                                          strings, bead-on-cone, banked), horizontal acceleration to C
 //   forceGraph({ against, points, ... })                  force against time, distance or speed, the area hatched (a thin
 //                                                          wrapper of motionGraph)
+//   momentumTriangle({ mode, before, after, ... })        vectors to scale on a grid: the momentum triangle (momentum before,
+//                                                          after and the impulse), one vector with its components and angle,
+//                                                          or two velocities with the angle between them (momentum-vectors)
 //
 // The other kinds the plan names (circleFromAbove, conicalPendulum, springLine, momentumTriangle,
 // obliqueImpact, verticalCircle, referenceCircle, lamina, solidProfile, tiltedBody) are added, each with its sample
@@ -66,13 +70,13 @@ function relativeSvg(fromX, toX, y, name, speed) {
 }
 
 /** A velocity arrow above a body (dashed), or the words "at rest". `velocity` is null (at rest) or { label, direction }. */
-function velocitySvg(bodyX, centreY, velocity, bodyLabel, row) {
+function velocitySvg(bodyX, centreY, velocity, bodyLabel, row, length = VELOCITY_LENGTH) {
   const arrowY = centreY - BODY_RADIUS - 20;
   if (velocity === null) {
     return `<text class="svg-t small" data-at-rest="${esc(bodyLabel)}" data-row="${row}" x="${fmt(bodyX)}" y="${fmt(arrowY - 4)}" text-anchor="middle">at rest</text>`;
   }
   const sign = velocity.direction === 'right' ? 1 : -1;
-  const tipX = bodyX + sign * VELOCITY_LENGTH;
+  const tipX = bodyX + sign * length;
   const data = ` data-kind="velocity" data-of="${esc(bodyLabel)}" data-row="${row}" data-velocity="${esc(velocity.label)}" data-direction="${velocity.direction}"`;
   return arrowSvg(bodyX, arrowY, tipX, arrowY, { kind: 'velocity', data })
     + `<text class="svg-t alt" x="${fmt(tipX)}" y="${fmt(arrowY - 14)}" text-anchor="middle">${label(velocity.label)}</text>`;
@@ -101,11 +105,12 @@ function bodySvg(bodyX, centreY, body, row) {
  *           wall), labelled "approach ..." in the Before row and "separation ..." in the After row. Needs two bodies and
  *           no wall, or one body and a wall.
  */
-export function collisionLine({ bodies, positive, wall = null, impulses = false, impulseLabel = 'I', relative = null, key = false, id, title, desc }) {
+export function collisionLine({ bodies, positive, wall = null, impulses = false, impulseLabel = 'I', relative = null, stages = null, key = false, id, title, desc }) {
   requireMeta('collisionLine', { id, title, desc });
   if (!Array.isArray(bodies) || bodies.length < 1 || bodies.length > 3) throw new Error('collisionLine: give one to three bodies');
   requireDirection('the positive direction', positive);
   if (wall !== null) requireDirection('the wall', wall);
+  if (stages !== null) return stagedCollisionLine({ bodies, positive, wall, impulses, relative, stages, key, id, title, desc });
   const seen = new Set();
   for (const body of bodies) {
     requireLabel('collisionLine', 'a body', body.label);
@@ -144,13 +149,52 @@ export function collisionLine({ bodies, positive, wall = null, impulses = false,
   const xs = bodies.length === 1 ? [(left + right) / 2] : bodies.map((_, i) => left + (i * (right - left)) / (bodies.length - 1));
 
   const rows = [['Before', 'before'], ...(impulses ? [['During the impact', 'during']] : []), ...(hasAfter ? [['After', 'after']] : [])];
+  return drawCollisionRows({ bodies, positive, wall, impulses, impulseLabel, relative, rows, xs, key, id, title, desc });
+}
+
+/**
+ * A chain of collisions as one row per stage (successive collisions): `stages` names the rows, from the top ("Start",
+ * "After A hits B", ...), two to four of them, and each body gives `velocities`, one per stage, each null (at rest) or
+ * { label, direction? } as for `before`. No relative-speed brackets and no impulses: each stage is the velocity table's
+ * column for that moment. Bodies sit at the same places on every row; the picture is a table, not to scale.
+ */
+function stagedCollisionLine({ bodies, positive, wall, impulses, relative, stages, key, id, title, desc }) {
+  if (!Array.isArray(stages) || stages.length < 2 || stages.length > 4) throw new Error('collisionLine: give two to four stages');
+  if (impulses || relative !== null) throw new Error('collisionLine: stages draw no impulses and no relative speeds');
+  stages.forEach((name) => requireLabel('collisionLine', 'a stage', name));
+  const seen = new Set();
+  const drawn = bodies.map((body) => {
+    requireLabel('collisionLine', 'a body', body.label);
+    requireLabel('collisionLine', `the mass of ${body.label}`, body.mass);
+    if (seen.has(body.label)) throw new Error(`collisionLine: two bodies are both labelled "${body.label}"`);
+    seen.add(body.label);
+    if (body.before !== undefined || body.after !== undefined) throw new Error('collisionLine: with stages, give velocities, not before and after');
+    if (!Array.isArray(body.velocities) || body.velocities.length !== stages.length) throw new Error(`collisionLine: give ${body.label} one velocity per stage`);
+    const byRow = { label: body.label, mass: body.mass };
+    body.velocities.forEach((velocity, i) => {
+      if (velocity !== null) {
+        requireLabel('collisionLine', `the velocity of ${body.label} at stage ${i + 1}`, velocity.label);
+        requireDirection(`the velocity of ${body.label} at stage ${i + 1}`, velocity.direction ?? positive);
+      }
+      byRow[`stage-${i + 1}`] = velocity;
+    });
+    return byRow;
+  });
+  // three bodies sit wider apart, with shorter arrows, so two arrows pointing at each other keep their labels apart
+  const left = wall === 'left' ? 200 : drawn.length === 3 ? 120 : 150;
+  const right = wall === 'right' ? 520 : drawn.length === 3 ? 600 : 570;
+  const xs = drawn.length === 1 ? [(left + right) / 2] : drawn.map((_, i) => left + (i * (right - left)) / (drawn.length - 1));
+  const rows = stages.map((name, i) => [name, `stage-${i + 1}`]);
+  return drawCollisionRows({ bodies: drawn, positive, wall, impulses: false, impulseLabel: 'I', relative: null, rows, xs, key, id, title, desc, arrowLength: drawn.length === 3 ? 64 : VELOCITY_LENGTH });
+}
+
+function drawCollisionRows({ bodies, positive, wall, impulses, impulseLabel, relative, rows, xs, key, id, title, desc, arrowLength = VELOCITY_LENGTH }) {
   const parts = [];
   const arrowY = 30;
   const [from, to] = positive === 'right' ? [40, 150] : [680, 570];
   parts.push(`<g class="positive-direction" data-positive="${positive}"><line class="axis" x1="${from}" y1="${arrowY}" x2="${to}" y2="${arrowY}"/>`
     + `<polygon class="arrowhead" points="${to + (positive === 'right' ? 12 : -12)},${arrowY} ${to + (positive === 'right' ? -2 : 2)},${arrowY - 8} ${to + (positive === 'right' ? -2 : 2)},${arrowY + 8}"/>`
     + `<text class="svg-t small" x="${positive === 'right' ? to + 24 : to - 24}" y="${arrowY + 8}" text-anchor="${positive === 'right' ? 'start' : 'end'}">positive direction</text></g>`);
-
   rows.forEach(([rowName, row], index) => {
     const top = TOP_BAND + index * ROW_HEIGHT;
     const trackY = top + TRACK_DROP;
@@ -186,7 +230,7 @@ export function collisionLine({ bodies, positive, wall = null, impulses = false,
       bodies.forEach((body, i) => {
         const velocity = body[row];
         rowParts.push(bodySvg(xs[i], centreY, body, row));
-        rowParts.push(velocitySvg(xs[i], centreY, velocity === null ? null : { label: velocity.label, direction: velocity.direction ?? positive }, body.label, row));
+        rowParts.push(velocitySvg(xs[i], centreY, velocity === null ? null : { label: velocity.label, direction: velocity.direction ?? positive }, body.label, row, arrowLength));
       });
       const relativeName = Object.keys(RELATIVE_ROWS).find((name) => RELATIVE_ROWS[name] === row);
       if (relative && relativeName && relative[relativeName] !== undefined) {
@@ -312,12 +356,13 @@ const FORCE_GRAPH_AXES = Object.freeze({
  * { from, to, split? }, marks [{ t, y, label }] and hideTickLabels for a figure that must not show a value.
  * against: 'time' (the default), 'distance' or 'speed' (the driving force P/v falling as the speed rises, with a
  * resistance line to meet: give `curve` and `domain` instead of `points`, and `lineLabel` with `second` to name two
- * lines, exactly as motionGraph does). xUnit overrides the unit of the horizontal axis (for example 'ms').
+ * lines, exactly as motionGraph does). forceName is the letter on the vertical axis (default F; a page about a string's
+ * tension passes T). xUnit overrides the unit of the horizontal axis (for example 'ms').
  */
-export function forceGraph({ against = 'time', xUnit, points, curve, domain, x, y, shade = null, marks = [], lineLabel = '', labelAt = {}, second = null, hideTickLabels = {}, id, title, desc }) {
+export function forceGraph({ against = 'time', forceName = 'F', xUnit, points, curve, domain, x, y, shade = null, marks = [], lineLabel = '', labelAt = {}, second = null, hideTickLabels = {}, id, title, desc }) {
   if (!(against in FORCE_GRAPH_AXES)) throw new Error(`forceGraph: against is "time", "distance" or "speed", not "${against}"`);
   const axis = FORCE_GRAPH_AXES[against];
-  const svg = motionGraph({ kind: 'velocity-time', yName: 'F', yUnit: 'N', xName: axis.xName, xUnit: xUnit ?? axis.xUnit, points, curve, domain, x, y, shade, marks, lineLabel, labelAt, second, hideTickLabels, tickHalo: true, rightMargin: against === 'speed' ? 150 : undefined, id, title, desc });
+  const svg = motionGraph({ kind: 'velocity-time', yName: forceName, yUnit: 'N', xName: axis.xName, xUnit: xUnit ?? axis.xUnit, points, curve, domain, x, y, shade, marks, lineLabel, labelAt, second, hideTickLabels, tickHalo: true, rightMargin: against === 'speed' ? 150 : undefined, id, title, desc });
   return svg.replace('data-figure="motionGraph"', 'data-figure="forceGraph"').replaceAll('data-kind="velocity-time"', `data-kind="force-${against}"`);
 }
 
@@ -638,4 +683,423 @@ export function conicalPendulum({ variant = 'plain', angle, angleLabel, lowerAng
   const kinds = [...(forces.length ? ['force'] : []), ...(accelerationLabel === null ? [] : ['acceleration'])];
   if (kinds.length) parts.push(keySvg(kinds, PENDULUM_HEIGHT - 12));
   return wrap('conicalPendulum', { id, title, desc }, WIDTH, PENDULUM_HEIGHT, parts.join(''), ` data-variant="${variant}" data-angle="${num(angle)}"${table ? ' data-table="smooth"' : ''}`);
+}
+
+// ---------- lamina ----------
+
+const LAMINA_STYLES = Object.freeze(['lamina', 'frame']);
+const LAMINA_SIDES = Object.freeze(['above', 'below', 'left', 'right']);
+const LAMINA_LEFT = 70;
+const LAMINA_TOP = 36;
+const LAMINA_BOTTOM = 64;
+const LAMINA_MAX_WIDTH = 570;
+const LAMINA_MAX_HEIGHT = 420;
+const LAMINA_MAX_TICKS = 16;
+
+function requirePoint(what, point) {
+  if (!Array.isArray(point) || point.length !== 2 || !point.every(Number.isFinite)) throw new Error(`lamina: ${what} is a point [x, y] of two numbers`);
+}
+
+/**
+ * A plane figure for centres of mass: labelled axes drawn to one scale in both directions, optional uniform shapes (a
+ * filled lamina or an outline frame), particles with their labels and masses, and marks (a cross, for a centre of mass
+ * G). Every position is in the axes' own units; nothing is placed by hand. Added here for the centre of mass of
+ * particles; holes, a strip for integration and a hanging view are added by the topics that need them.
+ *
+ * axes:      { xmin, xmax, ymin, ymax, step = 1, xLabel = 'x', yLabel = 'y' }: the ranges drawn (they include every point).
+ * shapes:    [{ kind: 'rectangle', from: [x, y], to: [x, y], style }] or [{ kind: 'triangle', points: [[x, y], ...three], style }];
+ *            style is 'lamina' (filled) or 'frame' (an outline only, the default).
+ * particles: [{ at: [x, y], label, mass, side }]: `mass` is text ("3 kg", optional); the label goes `side` of the dot
+ *            ('above', 'below', 'left' or 'right'; default above).
+ * marks:     [{ at: [x, y], label, side }]: a cross with a name (G). A figure on a question leaves them out.
+ */
+export function lamina({ axes, shapes = [], particles = [], marks = [], id, title, desc }) {
+  requireMeta('lamina', { id, title, desc });
+  if (typeof axes !== 'object' || axes === null) throw new Error('lamina: give the axes');
+  const { xmin, xmax, ymin, ymax, step = 1, xLabel = 'x', yLabel = 'y' } = axes;
+  requireNumbers('lamina', { xmin, xmax, ymin, ymax, step });
+  if (!(xmax > xmin) || !(ymax > ymin) || !(step > 0)) throw new Error('lamina: each axis must run upwards, with a positive step');
+  if ((xmax - xmin) / step > LAMINA_MAX_TICKS || (ymax - ymin) / step > LAMINA_MAX_TICKS) throw new Error('lamina: too many ticks, raise the step');
+  requireLabel('lamina', 'the x axis', xLabel);
+  requireLabel('lamina', 'the y axis', yLabel);
+  const inside = (what, [x, y]) => {
+    if (x < xmin || x > xmax || y < ymin || y > ymax) throw new Error(`lamina: ${what} (${num(x)}, ${num(y)}) is outside the axes`);
+  };
+  const unit = Math.min(LAMINA_MAX_WIDTH / (xmax - xmin), LAMINA_MAX_HEIGHT / (ymax - ymin));
+  const plotWidth = (xmax - xmin) * unit;
+  const plotHeight = (ymax - ymin) * unit;
+  const originX = LAMINA_LEFT + (LAMINA_MAX_WIDTH - plotWidth) / 2;
+  const toX = (x) => originX + (x - xmin) * unit;
+  const toY = (y) => LAMINA_TOP + (ymax - y) * unit;
+  const axisY = toY(ymin <= 0 && ymax >= 0 ? 0 : ymin);
+  const axisX = toX(xmin <= 0 && xmax >= 0 ? 0 : xmin);
+  const parts = [];
+
+  for (const shape of shapes) {
+    const style = shape.style ?? 'frame';
+    if (!LAMINA_STYLES.includes(style)) throw new Error(`lamina: a shape's style is lamina or frame, not "${style}"`);
+    let corners;
+    if (shape.kind === 'rectangle') {
+      requirePoint('a rectangle corner', shape.from);
+      requirePoint('a rectangle corner', shape.to);
+      inside('a rectangle corner', shape.from);
+      inside('a rectangle corner', shape.to);
+      if (shape.from[0] === shape.to[0] || shape.from[1] === shape.to[1]) throw new Error('lamina: a rectangle needs a width and a height');
+      corners = [[shape.from[0], shape.from[1]], [shape.to[0], shape.from[1]], [shape.to[0], shape.to[1]], [shape.from[0], shape.to[1]]];
+    } else if (shape.kind === 'triangle') {
+      if (!Array.isArray(shape.points) || shape.points.length !== 3) throw new Error('lamina: a triangle has three points');
+      shape.points.forEach((point) => { requirePoint('a triangle point', point); inside('a triangle point', point); });
+      corners = shape.points;
+    } else {
+      throw new Error(`lamina: a shape is a rectangle or a triangle, not "${shape.kind}"`);
+    }
+    const points = corners.map(([x, y]) => `${fmt(toX(x))},${fmt(toY(y))}`).join(' ');
+    parts.push(`<polygon class="${style === 'lamina' ? 'wedge' : 'frame'}" data-shape="${shape.kind}" data-style="${style}" data-points="${corners.map(([x, y]) => `${num(x)},${num(y)}`).join(' ')}" points="${points}"/>`);
+  }
+
+  // axes, ticks and tick labels
+  const xTicks = [];
+  for (let x = Math.ceil(xmin / step) * step; x <= xmax + 1e-9; x += step) xTicks.push(Math.round(x * 1e9) / 1e9);
+  const yTicks = [];
+  for (let y = Math.ceil(ymin / step) * step; y <= ymax + 1e-9; y += step) yTicks.push(Math.round(y * 1e9) / 1e9);
+  parts.push(`<g class="lamina-axes" data-xmin="${num(xmin)}" data-xmax="${num(xmax)}" data-ymin="${num(ymin)}" data-ymax="${num(ymax)}">`
+    + `<line class="axis" x1="${fmt(toX(xmin))}" y1="${fmt(axisY)}" x2="${fmt(toX(xmax))}" y2="${fmt(axisY)}"/>`
+    + `<line class="axis" x1="${fmt(axisX)}" y1="${fmt(toY(ymin))}" x2="${fmt(axisX)}" y2="${fmt(toY(ymax))}"/>`
+    + xTicks.map((x) => `<line class="tick" x1="${fmt(toX(x))}" y1="${fmt(axisY - 6)}" x2="${fmt(toX(x))}" y2="${fmt(axisY + 6)}"/>${x === 0 ? '' : `<text class="svg-t small" x="${fmt(toX(x))}" y="${fmt(axisY + 28)}" text-anchor="middle">${label(num(x))}</text>`}`).join('')
+    + yTicks.map((y) => `<line class="tick" x1="${fmt(axisX - 6)}" y1="${fmt(toY(y))}" x2="${fmt(axisX + 6)}" y2="${fmt(toY(y))}"/>${y === 0 ? '' : `<text class="svg-t small" x="${fmt(axisX - 12)}" y="${fmt(toY(y) + 6)}" text-anchor="end">${label(num(y))}</text>`}`).join('')
+    + `<text class="svg-t small" x="${fmt(toX(xmax) + 14)}" y="${fmt(axisY + 6)}" text-anchor="start">${label(xLabel)}</text>`
+    + `<text class="svg-t small" x="${fmt(axisX + 14)}" y="${fmt(toY(ymax) - 10)}" text-anchor="start">${label(yLabel)}</text>`
+    + (xmin <= 0 && xmax >= 0 && ymin <= 0 && ymax >= 0 ? `<text class="svg-t small" x="${fmt(axisX - 12)}" y="${fmt(axisY + 28)}" text-anchor="end">O</text>` : '')
+    + '</g>');
+
+  const place = (side, x, y, gap) => {
+    if (!LAMINA_SIDES.includes(side)) throw new Error(`lamina: a label side is above, below, left or right, not "${side}"`);
+    return { above: [x, y - gap, 'middle'], below: [x, y + gap + 14, 'middle'], left: [x - gap, y + 6, 'end'], right: [x + gap, y + 6, 'start'] }[side];
+  };
+  const seen = new Set();
+  for (const particle of particles) {
+    requirePoint('a particle', particle.at);
+    inside(`particle ${particle.label}`, particle.at);
+    requireLabel('lamina', 'a particle', particle.label);
+    if (seen.has(particle.label)) throw new Error(`lamina: two particles are both labelled "${particle.label}"`);
+    seen.add(particle.label);
+    if (particle.mass !== undefined) requireLabel('lamina', `the mass of ${particle.label}`, particle.mass);
+    const [x, y] = [toX(particle.at[0]), toY(particle.at[1])];
+    const [lx, ly, anchor] = place(particle.side ?? 'above', x, y, 20);
+    const text = particle.mass === undefined ? particle.label : `${particle.label}: ${particle.mass}`;
+    parts.push(`<g class="lamina-particle" data-particle="${esc(particle.label)}" data-at="${num(particle.at[0])},${num(particle.at[1])}"${particle.mass === undefined ? '' : ` data-mass="${esc(particle.mass)}"`}>`
+      + `<circle class="body-particle" cx="${fmt(x)}" cy="${fmt(y)}" r="9"/><text class="svg-t" x="${fmt(lx)}" y="${fmt(ly)}" text-anchor="${anchor}">${label(text)}</text></g>`);
+  }
+  for (const mark of marks) {
+    requirePoint('a mark', mark.at);
+    inside(`mark ${mark.label}`, mark.at);
+    requireLabel('lamina', 'a mark', mark.label);
+    const [x, y] = [toX(mark.at[0]), toY(mark.at[1])];
+    const [lx, ly, anchor] = place(mark.side ?? 'right', x, y, 18);
+    parts.push(`<g class="lamina-mark" data-mark="${esc(mark.label)}" data-at="${num(mark.at[0])},${num(mark.at[1])}">`
+      + `<path class="mark-cross" d="M ${fmt(x - 10)} ${fmt(y - 10)} L ${fmt(x + 10)} ${fmt(y + 10)} M ${fmt(x - 10)} ${fmt(y + 10)} L ${fmt(x + 10)} ${fmt(y - 10)}"/>`
+      + `<text class="svg-t" x="${fmt(lx)}" y="${fmt(ly)}" text-anchor="${anchor}">${label(mark.label)}</text></g>`);
+  }
+  const height = LAMINA_TOP + plotHeight + LAMINA_BOTTOM;
+  return wrap('lamina', { id, title, desc }, WIDTH, height, parts.join(''), ` data-particles="${particles.length}" data-shapes="${shapes.length}" data-marks="${marks.length}"`);
+}
+
+// ---------- springLine ----------
+
+const SPRING_ORIENTATIONS = Object.freeze(['vertical', 'horizontal']);
+const SPRING_KINDS = Object.freeze(['string', 'spring']);
+const SPRING_NATURAL_PIXELS = 130; // the drawn length of the natural length
+const SPRING_LEAD = 16; // the straight ends of a drawn spring
+const SPRING_TURNS = 7;
+const SPRING_COIL_WIDTH = 10;
+const SPRING_BODY_RADIUS = 14;
+const SPRING_MIN_RATIO = 0.5;
+const SPRING_MAX_RATIO = 2;
+const SPRING_MAX_ROWS = 3;
+const SPRING_START = 30; // the fixed end: the ceiling's height (vertical) or the wall's distance across (horizontal) is set below
+const SPRING_HORIZONTAL_GAP = 110; // between rows of a horizontal figure
+
+/**
+ * One spring or string and the things drawn on it, in the page's own coordinates. `along` runs from the fixed end, `across`
+ * is the line it sits on (a column's x for a vertical figure, a row's y for a horizontal one).
+ */
+function springRowSvg({ orientation, kind, ratio, rowLabel, extensionLabel, bodyLabel, across, firstStart, naturalLabel, isFirst }) {
+  const point = (along, offset) => (orientation === 'vertical' ? [across + offset, along] : [along, across + offset]);
+  const text = (along, offset, words, { anchor, small = true } = {}) => {
+    const [x, y] = point(along, offset);
+    return `<text class="svg-t${small ? ' small' : ''}" x="${fmt(x)}" y="${fmt(y)}" text-anchor="${anchor}">${label(words)}</text>`;
+  };
+  const start = firstStart;
+  const naturalEnd = start + SPRING_NATURAL_PIXELS;
+  const end = start + SPRING_NATURAL_PIXELS * ratio;
+  const pieces = [];
+
+  // the spring or string itself
+  const at = (along, offset) => point(along, offset).map(fmt).join(' ');
+  let path;
+  if (kind === 'spring') {
+    const coil = [`M ${at(start, 0)}`, `L ${at(start + SPRING_LEAD, 0)}`];
+    const steps = SPRING_TURNS * 2;
+    for (let step = 1; step < steps; step += 1) {
+      const along = start + SPRING_LEAD + ((end - start - 2 * SPRING_LEAD) * step) / steps;
+      coil.push(`L ${at(along, step % 2 === 1 ? SPRING_COIL_WIDTH : -SPRING_COIL_WIDTH)}`);
+    }
+    coil.push(`L ${at(end - SPRING_LEAD, 0)}`, `L ${at(end, 0)}`);
+    path = coil.join(' ');
+  } else if (ratio < 1) {
+    const sway = 10 + 40 * (1 - ratio); // a slack string is drawn as a wave, so it cannot be mistaken for a taut one
+    const third = (end - start) / 3;
+    path = `M ${at(start, 0)} C ${at(start + third, sway)} ${at(start + 2 * third, -sway)} ${at(end, 0)}`;
+  } else {
+    path = `M ${at(start, 0)} L ${at(end, 0)}`;
+  }
+  pieces.push(`<path class="line spring-path" d="${path}" fill="none"/>`);
+
+  // the particle (or a plain end)
+  if (bodyLabel === null) {
+    const [x, y] = point(end, 0);
+    pieces.push(`<circle class="body-particle" cx="${fmt(x)}" cy="${fmt(y)}" r="5" data-point="end"/>`);
+  } else {
+    const [x, y] = point(end + SPRING_BODY_RADIUS, 0);
+    pieces.push(`<circle class="body-particle" cx="${fmt(x)}" cy="${fmt(y)}" r="${SPRING_BODY_RADIUS}" data-point="particle"/>`);
+    pieces.push(orientation === 'vertical' ? text(end + SPRING_BODY_RADIUS + 8, -26, bodyLabel, { anchor: 'end' }) : text(end + SPRING_BODY_RADIUS, -22, bodyLabel, { anchor: 'middle' }));
+  }
+
+  // the extension (or compression), as a dimension line between the natural length and the end
+  const dimensionOffset = orientation === 'vertical' ? 40 : -36;
+  const dimension = (from, to, words, name) => {
+    const [x0, y0] = point(from, dimensionOffset);
+    const [x1, y1] = point(to, dimensionOffset);
+    const ticks = [[x0, y0], [x1, y1]].map(([x, y]) => (orientation === 'vertical'
+      ? `<line class="tick" x1="${fmt(x - 7)}" y1="${fmt(y)}" x2="${fmt(x + 7)}" y2="${fmt(y)}"/>`
+      : `<line class="tick" x1="${fmt(x)}" y1="${fmt(y - 7)}" x2="${fmt(x)}" y2="${fmt(y + 7)}"/>`)).join('');
+    const middle = (from + to) / 2;
+    const words16 = orientation === 'vertical' ? text(middle + 8, dimensionOffset + 12, words, { anchor: 'start' }) : text(middle, dimensionOffset - 12, words, { anchor: 'middle' });
+    return `<g class="dimension" data-dimension="${name}" data-label="${esc(words)}"><line class="tick" x1="${fmt(x0)}" y1="${fmt(y0)}" x2="${fmt(x1)}" y2="${fmt(y1)}"/>${ticks}${words16}</g>`;
+  };
+  if (extensionLabel !== null) pieces.push(dimension(Math.min(naturalEnd, end), Math.max(naturalEnd, end), extensionLabel, ratio > 1 ? 'extension' : 'compression'));
+  if (isFirst && naturalLabel !== null) {
+    // for a vertical figure the natural length is drawn at the left of the first column, for a horizontal one just before the extension
+    pieces.push(orientation === 'vertical'
+      ? `<g class="dimension" data-dimension="natural-length" data-label="${esc(naturalLabel)}"><line class="tick" x1="${fmt(across - 56)}" y1="${fmt(start)}" x2="${fmt(across - 56)}" y2="${fmt(naturalEnd)}"/>`
+        + `<line class="tick" x1="${fmt(across - 63)}" y1="${fmt(start)}" x2="${fmt(across - 49)}" y2="${fmt(start)}"/><line class="tick" x1="${fmt(across - 63)}" y1="${fmt(naturalEnd)}" x2="${fmt(across - 49)}" y2="${fmt(naturalEnd)}"/>`
+        + `<text class="svg-t small" x="${fmt(across - 70)}" y="${fmt((start + naturalEnd) / 2 + 8)}" text-anchor="end">${label(naturalLabel)}</text></g>`
+      : dimension(start, naturalEnd, naturalLabel, 'natural-length'));
+  }
+  // the row's name
+  pieces.push(orientation === 'vertical' ? '' : text(start + 4, 40, rowLabel, { anchor: 'start' }));
+  return `<g class="spring-row" data-row="${esc(rowLabel)}" data-length-ratio="${num(ratio)}"${extensionLabel === null ? '' : ` data-extension="${esc(extensionLabel)}"`}>${pieces.join('')}</g>`;
+}
+
+/**
+ * The same spring or string drawn once for each state it is in, side by side (a vertical figure: the natural length, then
+ * hanging with a particle) or one above the other (a horizontal figure), all from one fixed end, so the lengths can be
+ * compared by eye. A dashed line marks the natural length across every row, and each row can carry a dimension line for its
+ * extension (or compression). A string shorter than its natural length is drawn as a slack wave.
+ *
+ * kind:         'string' (a plain line; a wave when it is shorter than its natural length) or 'spring' (a coil).
+ * orientation:  'vertical' (hanging from a ceiling, one column per row) or 'horizontal' (from a wall on the left, one row each).
+ * naturalLabel: text on the natural length ("l", "0.6 m"), drawn once, beside the first row; null to leave it off.
+ * rows:         [{ label, length, extensionLabel, bodyLabel }], one to three. `length` is the drawn length as a MULTIPLE of the
+ *               natural length (1 is the natural length, 1.4 is stretched by a half again), 0.5 to 2. `label` names the state
+ *               ("natural length", "in equilibrium"). `extensionLabel` is the text on the extension or compression ("x",
+ *               "0.3 m"), or null for none. `bodyLabel` draws a particle at the end with that label ("m", "A"), or null for a
+ *               plain end.
+ */
+export function springLine({ kind = 'string', orientation = 'vertical', naturalLabel = null, rows, id, title, desc }) {
+  requireMeta('springLine', { id, title, desc });
+  if (!SPRING_KINDS.includes(kind)) throw new Error(`springLine: kind is "string" or "spring", not "${kind}"`);
+  if (!SPRING_ORIENTATIONS.includes(orientation)) throw new Error(`springLine: orientation is "vertical" or "horizontal", not "${orientation}"`);
+  if (naturalLabel !== null) requireLabel('springLine', 'the natural length', naturalLabel);
+  if (!Array.isArray(rows) || rows.length < 1 || rows.length > SPRING_MAX_ROWS) throw new Error(`springLine: one to ${SPRING_MAX_ROWS} rows`);
+  const checked = rows.map((row) => {
+    requireLabel('springLine', 'a row', row.label);
+    requireNumbers('springLine', { length: row.length });
+    if (row.length < SPRING_MIN_RATIO || row.length > SPRING_MAX_RATIO) throw new Error(`springLine: a length is ${SPRING_MIN_RATIO} to ${SPRING_MAX_RATIO} times the natural length, not ${row.length}`);
+    const extensionLabel = row.extensionLabel ?? null;
+    if (extensionLabel !== null) requireLabel('springLine', 'an extension', extensionLabel);
+    if (extensionLabel !== null && row.length === 1) throw new Error('springLine: a row at the natural length has no extension to label');
+    const bodyLabel = row.bodyLabel ?? null;
+    if (bodyLabel !== null) requireLabel('springLine', 'a particle', bodyLabel);
+    return { rowLabel: row.label, ratio: row.length, extensionLabel, bodyLabel };
+  });
+  const maxRatio = Math.max(...checked.map((row) => row.ratio));
+  const parts = [];
+  let height;
+  if (orientation === 'vertical') {
+    const ceilingY = SPRING_START;
+    const [left, right] = [70, 710];
+    const columnWidth = (right - left) / checked.length;
+    const hatch = [];
+    for (let x = 18; x <= 702; x += 22) hatch.push(`<line class="ground-hatch" x1="${x}" y1="${ceilingY - 2}" x2="${x + 14}" y2="${ceilingY - 16}"/>`);
+    parts.push(`<g class="surface ceiling"><line class="ground" x1="10" y1="${ceilingY}" x2="710" y2="${ceilingY}"/>${hatch.join('')}</g>`);
+    const naturalY = ceilingY + SPRING_NATURAL_PIXELS;
+    parts.push(`<line class="guide" data-line="natural-length" x1="10" y1="${naturalY}" x2="710" y2="${naturalY}"/>`);
+    const labelsY = ceilingY + SPRING_NATURAL_PIXELS * maxRatio + SPRING_BODY_RADIUS * 2 + 44;
+    checked.forEach((row, index) => {
+      const across = left + columnWidth * (index + 0.5) - 20;
+      parts.push(springRowSvg({ orientation, kind, ...row, across, firstStart: ceilingY, naturalLabel, isFirst: index === 0 }));
+      parts.push(`<text class="svg-t small" x="${fmt(across + 20)}" y="${fmt(labelsY)}" text-anchor="middle">${label(row.rowLabel)}</text>`);
+    });
+    height = labelsY + 22;
+  } else {
+    const wallX = 60;
+    const rowY = (index) => 90 + SPRING_HORIZONTAL_GAP * index;
+    height = rowY(checked.length - 1) + 70;
+    const hatch = [];
+    for (let y = 40; y <= height - 30; y += 22) hatch.push(`<line class="ground-hatch" x1="${wallX - 2}" y1="${y}" x2="${wallX - 16}" y2="${y + 14}"/>`);
+    parts.push(`<g class="surface wall"><line class="ground" x1="${wallX}" y1="30" x2="${wallX}" y2="${height - 20}"/>${hatch.join('')}</g>`);
+    const naturalX = wallX + SPRING_NATURAL_PIXELS;
+    parts.push(`<line class="guide" data-line="natural-length" x1="${naturalX}" y1="30" x2="${naturalX}" y2="${height - 20}"/>`);
+    checked.forEach((row, index) => {
+      parts.push(springRowSvg({ orientation, kind, ...row, across: rowY(index), firstStart: wallX, naturalLabel, isFirst: index === 0 }));
+    });
+  }
+  return wrap('springLine', { id, title, desc }, WIDTH, height, parts.join(''), ` data-kind="${kind}" data-orientation="${orientation}" data-rows="${checked.length}"`);
+}
+
+// ---------- momentumTriangle ----------
+
+const VECTOR_MODES = Object.freeze(['triangle', 'components', 'turn']);
+const VECTOR_MAX_WIDTH = 560;
+const VECTOR_MAX_HEIGHT = 320;
+const VECTOR_MAX_SCALE = 64; // drawing units per grid unit
+const VECTOR_TOP = 36;
+const VECTOR_ARC_RADIUS = 46;
+const VECTOR_MIN_WIDTH = 460; // the drawing is no narrower than this, so the key and every label fit
+const VECTOR_SIDE_ROOM = 280; // room beside the grid for the axis names and the labels
+
+/** The frame of a vector figure: the grid range (whole steps, one step of padding), the scale and where the origin falls. */
+function vectorFrame(points, step) {
+  const xs = [0, ...points.map((point) => point[0])];
+  const ys = [0, ...points.map((point) => point[1])];
+  const [xMin, xMax] = [Math.floor(Math.min(...xs) / step) * step - step, Math.ceil(Math.max(...xs) / step) * step + step];
+  const [yMin, yMax] = [Math.floor(Math.min(...ys) / step) * step - step, Math.ceil(Math.max(...ys) / step) * step + step];
+  const scale = Math.min(VECTOR_MAX_WIDTH / (xMax - xMin), VECTOR_MAX_HEIGHT / (yMax - yMin), VECTOR_MAX_SCALE);
+  const plotWidth = scale * (xMax - xMin);
+  const width = Math.min(WIDTH, Math.max(VECTOR_MIN_WIDTH, plotWidth + VECTOR_SIDE_ROOM));
+  const left = (width - plotWidth) / 2;
+  const bottom = VECTOR_TOP + scale * (yMax - yMin);
+  return { xMin, xMax, yMin, yMax, scale, width, left, bottom, X: (x) => left + (x - xMin) * scale, Y: (y) => bottom - (y - yMin) * scale };
+}
+
+/** Where a vector's label goes: beside the middle of the arrow, on the side away from `awayFrom`. */
+function vectorLabelAt([x0, y0], [x1, y1], [awayX, awayY], gap, width) {
+  const [midX, midY] = [(x0 + x1) / 2, (y0 + y1) / 2];
+  const length = Math.hypot(x1 - x0, y1 - y0);
+  let [normalX, normalY] = [-(y1 - y0) / length, (x1 - x0) / length];
+  if (normalX * (midX - awayX) + normalY * (midY - awayY) < 0) [normalX, normalY] = [-normalX, -normalY];
+  const x = Math.min(Math.max(midX + normalX * gap, 70), width - 70);
+  const anchor = normalX > 0.35 ? 'start' : normalX < -0.35 ? 'end' : 'middle';
+  return [x, midY + normalY * gap + (normalY > 0.35 ? 18 : normalY < -0.35 ? -4 : 8), anchor];
+}
+
+/**
+ * Vectors on a square grid, drawn to scale, for the two-dimensional momentum and impulse page.
+ *
+ * mode 'triangle':   the momentum triangle: the momentum before as a dashed arrow from the origin, the momentum after
+ *                    as a dashed arrow from the origin, and the impulse as a solid arrow from the tip of the first to
+ *                    the tip of the second (impulse = after - before). `before` and `after` are { x, y, label }: the
+ *                    components, in the grid's own units, and the text on the arrow.
+ * mode 'components': one vector (`before`), drawn solid from the origin, with its two components as dashed legs along
+ *                    the axes and the acute angle it makes with the horizontal axis (`angleLabel`). `legLabels` is
+ *                    [horizontal, vertical], the text on each leg.
+ * mode 'turn':       two velocities (`before`, `after`) drawn dashed from one point, with the angle between them
+ *                    marked (`angleLabel`), for the angle a path turns through.
+ * step:              the grid spacing, in the same units as the components.
+ * hideTickLabels:    true to leave the numbers off the axes (a figure on a question that must not show a value).
+ * axisLabels:        [horizontal, vertical], the names of the axes ("i", "j" by default).
+ */
+export function momentumTriangle({ mode = 'triangle', before, after = null, impulseLabel = 'I', angleLabel = null, legLabels = null, step = 1, hideTickLabels = false, axisLabels = ['i', 'j'], id, title, desc }) {
+  requireMeta('momentumTriangle', { id, title, desc });
+  if (!VECTOR_MODES.includes(mode)) throw new Error(`momentumTriangle: mode is ${VECTOR_MODES.join(', ')}, not "${mode}"`);
+  if (!(Number.isFinite(step) && step > 0)) throw new Error('momentumTriangle: step must be a positive number');
+  const vectors = mode === 'components' ? { before } : { before, after };
+  for (const [name, vector] of Object.entries(vectors)) {
+    if (!vector) throw new Error(`momentumTriangle: ${mode} needs the vector "${name}"`);
+    requireNumbers('momentumTriangle', { [`${name}.x`]: vector.x, [`${name}.y`]: vector.y });
+    requireLabel('momentumTriangle', `the label of ${name}`, vector.label);
+    if (vector.x === 0 && vector.y === 0) throw new Error(`momentumTriangle: ${name} is the zero vector`);
+  }
+  if (mode === 'components') {
+    if (!Array.isArray(legLabels) || legLabels.length !== 2) throw new Error('momentumTriangle: components needs legLabels [horizontal, vertical]');
+    legLabels.forEach((text) => requireLabel('momentumTriangle', 'a leg', text));
+    if (before.x === 0 || before.y === 0) throw new Error('momentumTriangle: components needs a vector with two non-zero components');
+  }
+  if (mode !== 'components' && before.x === after.x && before.y === after.y) throw new Error('momentumTriangle: before and after are the same vector, so there is no change to draw');
+  if (mode !== 'triangle' && angleLabel === null) throw new Error(`momentumTriangle: ${mode} marks an angle, so give angleLabel`);
+  if (angleLabel !== null) requireLabel('momentumTriangle', 'the angle', angleLabel);
+  requireLabel('momentumTriangle', 'the impulse', impulseLabel);
+  if (!Array.isArray(axisLabels) || axisLabels.length !== 2) throw new Error('momentumTriangle: axisLabels is [horizontal, vertical]');
+
+  const tips = mode === 'components' ? [[before.x, before.y]] : [[before.x, before.y], [after.x, after.y]];
+  const frame = vectorFrame(tips, step);
+  const { X, Y } = frame;
+  const origin = [X(0), Y(0)];
+  const parts = [];
+  for (let x = frame.xMin; x <= frame.xMax + 1e-9; x += step) parts.push(`<line class="grid" x1="${fmt(X(x))}" y1="${fmt(Y(frame.yMin))}" x2="${fmt(X(x))}" y2="${fmt(Y(frame.yMax))}"/>`);
+  for (let y = frame.yMin; y <= frame.yMax + 1e-9; y += step) parts.push(`<line class="grid" x1="${fmt(X(frame.xMin))}" y1="${fmt(Y(y))}" x2="${fmt(X(frame.xMax))}" y2="${fmt(Y(y))}"/>`);
+  parts.push(`<line class="tick" x1="${fmt(X(frame.xMin))}" y1="${fmt(origin[1])}" x2="${fmt(X(frame.xMax))}" y2="${fmt(origin[1])}"/><line class="tick" x1="${fmt(origin[0])}" y1="${fmt(Y(frame.yMin))}" x2="${fmt(origin[0])}" y2="${fmt(Y(frame.yMax))}"/>`);
+  parts.push(`<text class="svg-t small" x="${fmt(X(frame.xMax) + 8)}" y="${fmt(origin[1] + 7)}" text-anchor="start">${label(axisLabels[0])}</text><text class="svg-t small" x="${fmt(origin[0] + 10)}" y="${fmt(Y(frame.yMax) - 8)}" text-anchor="start">${label(axisLabels[1])}</text>`);
+  if (!hideTickLabels) {
+    for (let x = frame.xMin; x <= frame.xMax + 1e-9; x += step) if (Math.abs(x) > 1e-9) parts.push(`<text class="svg-t small" x="${fmt(X(x))}" y="${fmt(frame.bottom + 24)}" text-anchor="middle">${label(String(Math.round(x * 1e6) / 1e6))}</text>`);
+    for (let y = frame.yMin + step; y <= frame.yMax + 1e-9; y += step) if (Math.abs(y) > 1e-9) parts.push(`<text class="svg-t small" x="${fmt(X(frame.xMin) - 10)}" y="${fmt(Y(y) + 7)}" text-anchor="end">${label(String(Math.round(y * 1e6) / 1e6))}</text>`);
+  }
+  const point = (vector) => [X(vector.x), Y(vector.y)];
+  const arrow = (from, to, kind, data) => arrowSvg(from[0], from[1], to[0], to[1], { kind, data });
+  const dashed = (name, vector) => arrow(origin, point(vector), 'velocity', ` data-kind="momentum" data-of="${name}" data-label="${esc(vector.label)}" data-x="${vector.x}" data-y="${vector.y}"`);
+  const arcBetween = (fromDegrees, toDegrees) => {
+    const [startX, startY] = pointAt(origin[0], origin[1], VECTOR_ARC_RADIUS, fromDegrees);
+    const [endX, endY] = pointAt(origin[0], origin[1], VECTOR_ARC_RADIUS, toDegrees);
+    const sweep = toDegrees > fromDegrees ? 0 : 1;
+    return { path: `<path class="angle-mark" d="M ${fmt(startX)} ${fmt(startY)} A ${VECTOR_ARC_RADIUS} ${VECTOR_ARC_RADIUS} 0 0 ${sweep} ${fmt(endX)} ${fmt(endY)}"/>`, middle: pointAt(origin[0], origin[1], VECTOR_ARC_RADIUS + 34, (fromDegrees + toDegrees) / 2) };
+  };
+  const bearing = (vector) => (Math.atan2(vector.y, vector.x) * 180) / Math.PI;
+  let figureData = '';
+
+  if (mode === 'triangle') {
+    const [from, to] = [point(before), point(after)];
+    const centroid = [(origin[0] + from[0] + to[0]) / 3, (origin[1] + from[1] + to[1]) / 3];
+    parts.push(dashed('before', before), dashed('after', after));
+    parts.push(arrow(from, to, 'force', ` data-kind="impulse" data-label="${esc(impulseLabel)}" data-x="${Math.round((after.x - before.x) * 1e6) / 1e6}" data-y="${Math.round((after.y - before.y) * 1e6) / 1e6}"`));
+    for (const [text, start, end] of [[before.label, origin, from], [after.label, origin, to], [impulseLabel, from, to]]) {
+      const [x, y, anchor] = vectorLabelAt(start, end, centroid, 34, frame.width);
+      parts.push(`<text class="svg-t alt" x="${fmt(x)}" y="${fmt(y)}" text-anchor="${anchor}">${label(text)}</text>`);
+    }
+    figureData = ` data-before="${before.x},${before.y}" data-after="${after.x},${after.y}"`;
+  } else if (mode === 'components') {
+    const tip = point(before);
+    const legCorner = [tip[0], origin[1]];
+    parts.push(`<line class="tick" data-leg="horizontal" stroke-dasharray="7 7" x1="${fmt(origin[0])}" y1="${fmt(origin[1])}" x2="${fmt(legCorner[0])}" y2="${fmt(legCorner[1])}"/><line class="tick" data-leg="vertical" stroke-dasharray="7 7" x1="${fmt(legCorner[0])}" y1="${fmt(legCorner[1])}" x2="${fmt(tip[0])}" y2="${fmt(tip[1])}"/>`);
+    parts.push(arrow(origin, tip, 'force', ` data-kind="impulse" data-label="${esc(before.label)}" data-x="${before.x}" data-y="${before.y}"`));
+    const horizontalSide = before.y >= 0 ? 1 : -1;
+    parts.push(`<text class="svg-t small" x="${fmt((origin[0] + legCorner[0]) / 2)}" y="${fmt(origin[1] + (horizontalSide > 0 ? 30 : -14))}" text-anchor="middle">${label(legLabels[0])}</text>`);
+    parts.push(`<text class="svg-t small" x="${fmt(legCorner[0] + (before.x >= 0 ? 12 : -12))}" y="${fmt((legCorner[1] + tip[1]) / 2 + 7)}" text-anchor="${before.x >= 0 ? 'start' : 'end'}">${label(legLabels[1])}</text>`);
+    const axisDegrees = before.x >= 0 ? 0 : 180;
+    const arc = arcBetween(axisDegrees, bearing(before));
+    parts.push(arc.path, `<text class="svg-t small" x="${fmt(arc.middle[0])}" y="${fmt(arc.middle[1] + 7)}" text-anchor="middle">${label(angleLabel)}</text>`);
+    const [x, y, anchor] = vectorLabelAt(origin, tip, legCorner, 30, frame.width);
+    parts.push(`<text class="svg-t alt" x="${fmt(x)}" y="${fmt(y)}" text-anchor="${anchor}">${label(before.label)}</text>`);
+    figureData = ` data-vector="${before.x},${before.y}"`;
+  } else {
+    const [first, second] = [bearing(before), bearing(after)];
+    let [from, to] = first <= second ? [first, second] : [second, first];
+    if (to - from > 180) [from, to] = [to, from + 360];
+    parts.push(dashed('before', before), dashed('after', after));
+    const arc = arcBetween(from, to);
+    parts.push(arc.path, `<text class="svg-t small" x="${fmt(arc.middle[0])}" y="${fmt(arc.middle[1] + 7)}" text-anchor="middle">${label(angleLabel)}</text>`);
+    for (const [vector, other, name] of [[before, after, 'before'], [after, before, 'after']]) {
+      const [x, y, anchor] = vectorLabelAt(origin, point(vector), point(other), 34, frame.width);
+      parts.push(`<text class="svg-t alt" x="${fmt(x)}" y="${fmt(y)}" text-anchor="${anchor}" data-label-of="${name}">${label(vector.label)}</text>`);
+    }
+    figureData = ` data-before="${before.x},${before.y}" data-after="${after.x},${after.y}"`;
+  }
+
+  const keyY = frame.bottom + 62;
+  const keyItems = mode === 'triangle'
+    ? [['velocity', 'momentum'], ['force', 'impulse']]
+    : mode === 'components' ? [['force', 'impulse']] : [['velocity', 'velocity']];
+  parts.push(`<g class="key">${keyItems.map(([kind, name], index) => `<g class="key-item" data-key="${name}">${arrowSvg(40 + index * 220, keyY - 8, 96 + index * 220, keyY - 8, { kind })}<text class="svg-t small" x="${110 + index * 220}" y="${keyY}" text-anchor="start">${name}</text></g>`).join('')}</g>`);
+  const height = keyY + 18;
+  return wrap('momentumTriangle', { id, title, desc }, frame.width, height, parts.join(''), ` data-mode="${mode}" data-step="${step}"${figureData}`);
 }

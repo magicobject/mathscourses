@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import * as fmech from '../src/book/fmech/figure-lib.mjs';
 import * as mech from '../src/book/mech/figure-lib.mjs';
-import { collisionLine, energyBars, forceGraph, circleFromAbove, conicalPendulum, ENERGY_KINDS } from '../src/book/fmech/figure-lib.mjs';
+import { collisionLine, energyBars, forceGraph, circleFromAbove, conicalPendulum, ENERGY_KINDS, momentumTriangle, springLine , lamina } from '../src/book/fmech/figure-lib.mjs';
 import { SAMPLES } from '../test/support/fmech-figure-samples.mjs';
 
 const meta = (id) => ({ id, title: 'A figure', desc: 'What it shows, in words.' });
@@ -77,6 +77,23 @@ test('collisionLine refuses relative speeds it cannot draw', () => {
   assert.throws(() => collisionLine({ bodies: ab(), positive: 'right', relative: { closing: 'w' }, ...meta('x') }), /approach and separation/);
   assert.throws(() => collisionLine({ bodies: ab(), positive: 'right', relative: { approach: '' }, ...meta('x') }), /approach/);
   assert.throws(() => collisionLine({ bodies: [{ label: 'A', mass: '1 kg', before: { label: 'u', direction: 'right' } }, { label: 'B', mass: '1 kg', before: null }], positive: 'right', relative: { separation: 'w' }, ...meta('x') }), /After row/);
+});
+
+test('collisionLine with stages draws one row per stage, each body with its velocity (or "at rest") on every row', () => {
+  const svg = SAMPLES.collisionLineStages();
+  assert.match(svg, /data-bodies="3" data-rows="stage-1,stage-2,stage-3"/);
+  for (const name of ['Start', 'After A hits B', 'After B hits C']) assert.ok(svg.includes(`>${name}</text>`), name);
+  assert.equal([...svg.matchAll(/class="track-body"/g)].length, 9);
+  assert.match(svg, /data-of="B" data-row="stage-3" data-velocity="1 m s\^-1" data-direction="left"/);
+  assert.match(svg, /data-at-rest="C" data-row="stage-2"/);
+  assert.doesNotMatch(svg, /data-relative=|data-impulse=/);
+  const base = { bodies: [{ label: 'A', mass: '1 kg', velocities: [{ label: 'u' }, null] }], positive: 'right', ...meta('s') };
+  assert.throws(() => collisionLine({ ...base, stages: ['Start'] }), /two to four stages/);
+  assert.throws(() => collisionLine({ ...base, stages: ['Start', 'Then', 'Later'] }), /one velocity per stage/);
+  assert.throws(() => collisionLine({ ...base, stages: ['Start', ''] }), /stage/);
+  assert.throws(() => collisionLine({ ...base, stages: ['Start', 'Then'], relative: { approach: 'w' } }), /no relative/);
+  assert.throws(() => collisionLine({ ...base, bodies: [{ label: 'A', mass: '1 kg', before: null, velocities: [null, null] }], stages: ['Start', 'Then'] }), /not before and after/);
+  assert.match(collisionLine({ ...base, stages: ['Start', 'Then'], wall: 'right' }), /data-wall="right"/);
 });
 
 test('collisionLine refuses bad data', () => {
@@ -158,6 +175,57 @@ test('forceGraph against speed draws the driving force falling as a curve, the r
   assert.match(svg, /data-line-label="D"/);
   assert.match(svg, /data-line-label="F"/);
   assert.doesNotMatch(svg, /shade-hatch/, 'no area is shaded: it is not a work or an impulse');
+});
+
+test('forceGraph can name the force axis T, so a page about a string\'s tension does not call it F', () => {
+  const svg = forceGraph({ against: 'distance', forceName: 'T', points: [[0, 0], [0.4, 48]], x: [0, 0.4, 0.1], y: [0, 48, 12], ...meta('fgt') });
+  assert.match(svg, /data-figure="forceGraph" data-kind="force-distance"/);
+  assert.match(svg, />T \(N\)</);
+  assert.doesNotMatch(svg, />F \(N\)</);
+  assert.match(forceGraph({ against: 'distance', points: [[0, 0], [0.4, 48]], x: [0, 0.4, 0.1], y: [0, 48, 12], ...meta('fgf') }), />F \(N\)</, 'F is still the default');
+});
+
+test('springLine draws the same string once for each state, from one fixed end, with a dashed natural-length line and dimension lines', () => {
+  const svg = SAMPLES.springLine();
+  assert.match(svg, /data-figure="springLine" data-kind="string" data-orientation="vertical" data-rows="2"/);
+  assert.deepEqual(attrs(svg, 'data-length-ratio'), ['1', '1.4']);
+  assert.deepEqual(attrs(svg, 'data-dimension'), ['natural-length', 'extension']);
+  assert.equal((svg.match(/data-line="natural-length"/g) ?? []).length, 1, 'one dashed natural-length line across the picture');
+  assert.equal((svg.match(/data-point="particle"/g) ?? []).length, 1, 'a particle only on the row that has one');
+  assert.equal((svg.match(/data-point="end"/g) ?? []).length, 1, 'a plain end on the other row');
+});
+
+test('springLine draws a spring as a coil, a compression as a dimension, and a string shorter than its natural length as a slack wave', () => {
+  const springs = SAMPLES.springLineSpring();
+  assert.match(springs, /data-kind="spring"/);
+  assert.deepEqual(attrs(springs, 'data-dimension'), ['natural-length', 'extension', 'compression']);
+  assert.ok((springs.match(/ L /g) ?? []).length > 20, 'a coil is a zigzag');
+  const slack = SAMPLES.springLineSlack();
+  assert.match(slack, /data-orientation="horizontal"/);
+  assert.ok(/ C /.test(slack), 'the slack string is a wave');
+  assert.ok(!/ C /.test(SAMPLES.springLine()), 'a taut string is straight');
+});
+
+test('springLine in a horizontal figure puts the rows one above the other, from a wall on the left', () => {
+  const svg = SAMPLES.springLineHorizontal();
+  assert.match(svg, /data-orientation="horizontal" data-rows="2"/);
+  assert.match(svg, /class="surface wall"/);
+  assert.doesNotMatch(svg, /class="surface ceiling"/);
+});
+
+test('springLine labels only what it is given and refuses bad data', () => {
+  const rows = [{ label: 'natural', length: 1 }, { label: 'stretched', length: 1.5, extensionLabel: 'x' }];
+  assert.doesNotMatch(springLine({ rows, ...meta('sa') }), /data-dimension="natural-length"/, 'no natural-length label unless asked for');
+  assert.throws(() => springLine({ kind: 'rope', rows, ...meta('sb') }), /string/);
+  assert.throws(() => springLine({ orientation: 'diagonal', rows, ...meta('sc') }), /vertical/);
+  assert.throws(() => springLine({ rows: [], ...meta('sd') }), /one to 3 rows/);
+  assert.throws(() => springLine({ rows: Array.from({ length: 4 }, (_, i) => ({ label: 'r' + i, length: 1 })), ...meta('se') }), /one to 3 rows/);
+  assert.throws(() => springLine({ rows: [{ label: 'long', length: 2.5 }], ...meta('sf') }), /0.5 to 2 times/);
+  assert.throws(() => springLine({ rows: [{ label: 'short', length: 0.3 }], ...meta('sg') }), /0.5 to 2 times/);
+  assert.throws(() => springLine({ rows: [{ label: 'natural', length: 1, extensionLabel: 'x' }], ...meta('sh') }), /no extension/);
+  assert.throws(() => springLine({ rows: [{ label: '', length: 1.2 }], ...meta('si') }), /row/);
+  assert.throws(() => springLine({ rows, id: 'sj', title: '', desc: 'd' }), /title/);
+  assert.throws(() => springLine({ rows, id: 'sk', title: 't', desc: '' }), /desc/);
 });
 
 test('forceGraph refuses bad data, as motionGraph does', () => {
@@ -271,7 +339,103 @@ test('conicalPendulum refuses bad data', () => {
   assert.throws(() => conicalPendulum({ ...base, title: '' }), /title/);
 });
 
+test('momentumTriangle draws the momentum before and after as dashed arrows and the impulse between their tips as a solid one', () => {
+  const svg = SAMPLES.momentumTriangle();
+  assert.match(svg, /data-figure="momentumTriangle" data-mode="triangle" data-step="2" data-before="6,4" data-after="-2,10"/);
+  assert.match(svg, /data-kind="momentum" data-of="before" data-label="mu" data-x="6" data-y="4"/);
+  assert.match(svg, /data-kind="momentum" data-of="after" data-label="mv" data-x="-2" data-y="10"/);
+  assert.match(svg, /data-kind="impulse" data-label="I" data-x="-8" data-y="6"/, 'the impulse is after minus before');
+  assert.equal([...svg.matchAll(/class="motion-arrow velocity-arrow"/g)].length, 3, 'two momentum arrows and the key sample, dashed');
+  assert.equal([...svg.matchAll(/class="force-arrow"/g)].length, 2, 'the impulse and the key sample, solid');
+  assert.match(svg, /data-key="momentum"/);
+  assert.match(svg, /data-key="impulse"/);
+  const bare = momentumTriangle({ before: { x: 3, y: 1, label: 'a' }, after: { x: 1, y: 4, label: 'b' }, hideTickLabels: true, ...meta('b') });
+  assert.doesNotMatch(bare, />\u22122<|>3<|>4</, 'hideTickLabels leaves the numbers off the axes');
+});
+
+test('momentumTriangle components marks the two legs and the acute angle; turn marks the angle between two velocities', () => {
+  const components = SAMPLES.momentumTriangleComponents();
+  assert.match(components, /data-mode="components" data-step="2" data-vector="-8,6"/);
+  assert.match(components, /data-leg="horizontal"/);
+  assert.match(components, /data-leg="vertical"/);
+  assert.ok(components.includes('36.9\u00b0'));
+  const turn = SAMPLES.momentumTriangleTurn();
+  assert.match(turn, /data-mode="turn" data-step="3" data-before="12,0" data-after="0,9"/);
+  assert.ok(turn.includes('90\u00b0'));
+  assert.match(turn, /data-label-of="before"/);
+  assert.doesNotMatch(turn, /<text[^>]*>[\u22120-9]+<\/text>/, 'the sample hides its tick labels');
+});
+
+test('momentumTriangle refuses bad data', () => {
+  const a = { x: 3, y: 1, label: 'a' };
+  const b = { x: 1, y: 4, label: 'b' };
+  assert.throws(() => momentumTriangle({ mode: 'sphere', before: a, after: b, ...meta('x') }), /mode/);
+  assert.throws(() => momentumTriangle({ before: a, ...meta('x') }), /needs the vector "after"/);
+  assert.throws(() => momentumTriangle({ before: a, after: { ...a }, ...meta('x') }), /same vector/);
+  assert.throws(() => momentumTriangle({ before: { x: 0, y: 0, label: 'z' }, after: b, ...meta('x') }), /zero vector/);
+  assert.throws(() => momentumTriangle({ before: { ...a, label: '' }, after: b, ...meta('x') }), /label/);
+  assert.throws(() => momentumTriangle({ before: { ...a, x: Number.NaN }, after: b, ...meta('x') }), /number/);
+  assert.throws(() => momentumTriangle({ before: a, after: b, step: 0, ...meta('x') }), /step/);
+  assert.throws(() => momentumTriangle({ mode: 'components', before: a, ...meta('x') }), /legLabels/);
+  assert.throws(() => momentumTriangle({ mode: 'components', before: { x: 3, y: 0, label: 'a' }, legLabels: ['3', '0'], angleLabel: '0', ...meta('x') }), /two non-zero/);
+  assert.throws(() => momentumTriangle({ mode: 'turn', before: a, after: b, ...meta('x') }), /angleLabel/);
+  assert.throws(() => momentumTriangle({ before: a, after: b, id: 'x', title: '', desc: 'd' }), /title/);
+});
+
+test('lamina draws labelled axes to one scale, a particle for each point with its label and mass, and a cross for a centre of mass', () => {
+  const svg = SAMPLES.lamina();
+  assert.match(svg, /data-figure="lamina" data-particles="4" data-shapes="1" data-marks="1"/);
+  assert.deepEqual(attrs(svg, 'data-particle'), ['A', 'B', 'C', 'D']);
+  assert.deepEqual(attrs(svg, 'data-at'), ['0,0', '6,0', '6,4', '0,4', '3,2.8']);
+  assert.deepEqual(attrs(svg, 'data-mass'), ['1 kg', '2 kg', '3 kg', '4 kg']);
+  assert.deepEqual(attrs(svg, 'data-mark'), ['G']);
+  assert.match(svg, /class="frame" data-shape="rectangle" data-style="frame" data-points="0,0 6,0 6,4 0,4"/);
+  assert.match(svg, /class="mark-cross"/);
+  // one scale in both directions: the 6 by 4 rectangle is drawn 6 : 4
+  const polygon = /points="([\d., -]+)"/.exec(svg)[1].split(' ').map((point) => point.split(',').map(Number));
+  const [width, height] = [polygon[1][0] - polygon[0][0], polygon[0][1] - polygon[3][1]];
+  assert.ok(Math.abs(width / height - 1.5) < 0.01, `the rectangle is drawn ${width} by ${height}`);
+});
+
+test('lamina on a line draws negative tick labels with a minus sign, and a filled lamina uses the wedge style', () => {
+  const line = SAMPLES.laminaLine();
+  assert.match(line, />\u22124</, 'a minus sign, not a hyphen');
+  assert.deepEqual(attrs(line, 'data-at'), ['-4,0', '3,0', '-1.5,0']);
+  const triangle = SAMPLES.laminaTriangle();
+  assert.match(triangle, /class="wedge" data-shape="triangle" data-style="lamina" data-points="0,0 8,0 4,6"/);
+  assert.match(triangle, />x \(m\)</);
+  assert.doesNotMatch(triangle, /data-mass=|data-mark=/, 'a particle with no mass and a figure with no mark carry none');
+});
+
+test('lamina refuses bad data', () => {
+  const base = { axes: { xmin: 0, xmax: 4, ymin: 0, ymax: 4 }, ...meta('x') };
+  assert.throws(() => lamina({ ...base, axes: undefined }), /axes/);
+  assert.throws(() => lamina({ ...base, axes: { xmin: 4, xmax: 0, ymin: 0, ymax: 4 } }), /upwards/);
+  assert.throws(() => lamina({ ...base, axes: { xmin: 0, xmax: 100, ymin: 0, ymax: 4 } }), /too many ticks/);
+  assert.throws(() => lamina({ ...base, particles: [{ at: [5, 1], label: 'A' }] }), /outside the axes/);
+  assert.throws(() => lamina({ ...base, particles: [{ at: [1, 1], label: '' }] }), /label/);
+  assert.throws(() => lamina({ ...base, particles: [{ at: [1, 1], label: 'A', mass: '' }] }), /mass/);
+  assert.throws(() => lamina({ ...base, particles: [{ at: [1, 1], label: 'A' }, { at: [2, 2], label: 'A' }] }), /both labelled/);
+  assert.throws(() => lamina({ ...base, particles: [{ at: [1, 'x'], label: 'A' }] }), /point/);
+  assert.throws(() => lamina({ ...base, particles: [{ at: [1, 1], label: 'A', side: 'middle' }] }), /above, below, left or right/);
+  assert.throws(() => lamina({ ...base, marks: [{ at: [9, 1], label: 'G' }] }), /outside the axes/);
+  assert.throws(() => lamina({ ...base, shapes: [{ kind: 'circle' }] }), /rectangle or a triangle/);
+  assert.throws(() => lamina({ ...base, shapes: [{ kind: 'rectangle', from: [1, 1], to: [1, 3] }] }), /width and a height/);
+  assert.throws(() => lamina({ ...base, shapes: [{ kind: 'triangle', points: [[0, 0], [1, 1]] }] }), /three points/);
+  assert.throws(() => lamina({ ...base, shapes: [{ kind: 'rectangle', from: [0, 0], to: [2, 2], style: 'hollow' }] }), /lamina or frame/);
+  assert.throws(() => lamina({ ...base, title: ' ' }), /title/);
+  assert.throws(() => lamina({ ...base, desc: '' }), /desc/);
+  assert.doesNotMatch(lamina(base), /data-mark=|data-particle=/, 'axes alone');
+});
+
 const PINNED = {
+  lamina: '1f25aae3127cb4ae',
+  laminaLine: 'ba73e50764d203c0',
+  laminaTriangle: 'e2ed74fc1a752b49',
+  springLine: '647caf9e3ad6b912',
+  springLineSpring: 'ede3bd0f6024e398',
+  springLineHorizontal: '32dab2f84b124090',
+  springLineSlack: 'cb1b863be93a97ec',
   circleFromAbove: '8329737e167beb82',
   circleFromAboveCentreC: '57cf2b2809360973',
   circleFromAboveChange: 'a42d20a6ad5bea23',
@@ -286,11 +450,15 @@ const PINNED = {
   conicalPendulumTwoStrings: 'a7bf96d93e4a8c6c',
   collisionLineRelative: '2fa502fa8d3f87ab',
   collisionLineWallRelative: 'd70fa6f54f695ee3',
+  collisionLineStages: 'd10af7f9f5729f10',
   energyBars: '551bd577f8cff8bb',
   energyBarsHidden: '8138593d74cbc338',
   forceGraph: 'd21fe1c18a822211',
   forceGraphDistance: '9c952dc9cd8fb223',
   forceGraphSpeed: '2c64175cc170f3f4',
+  momentumTriangle: '9d757fa439a64491',
+  momentumTriangleComponents: '79e20d6eac89020c',
+  momentumTriangleTurn: '3a39b13b8dc70120',
 };
 
 test('every added figure is deterministic and its output is pinned', () => {
