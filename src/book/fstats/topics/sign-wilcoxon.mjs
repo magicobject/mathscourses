@@ -5,6 +5,7 @@ export const TOPIC_EXTRAS = {
   facts: {
     buildsOn: {
       'st:hypothesis-binomial': 'a hypothesis test with a binomial distribution: hypotheses, a p-value or a critical region, and a conclusion in context',
+      'st:normal': 'finding a probability for a normal distribution from its mean and standard deviation',
       'st:measures': 'the median of a set of data, and why a median suits skewed data better than a mean',
     },
     examBoards: 'OCR A (section 5.07) and OCR MEI (it is in the major, which has the one-sample Wilcoxon signed-rank test only). Lessons 2, 4 and 6 (the sign test, paired samples and a normal approximation) are for OCR A, so OCR MEI students can skip them. Check your own board&rsquo;s specification.',

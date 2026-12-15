@@ -391,7 +391,7 @@ test('the university paragraph is 40 to 80 words, hedged, names no institution a
 
 test('the page links back to its needs and every page whose ideas it uses, and forward to the rank-sum test', () => {
   for (const href of ['spearman-rank.html', 'paired-pooled-t.html', 't-tests.html', '../a-level-statistics/normal.html']) assert.ok(page.includes(`<a href="${href}">`), href);
-  assert.deepEqual(Object.keys(TOPIC_EXTRAS.facts.buildsOn), ['st:hypothesis-binomial', 'st:measures']);
+  assert.deepEqual(Object.keys(TOPIC_EXTRAS.facts.buildsOn).sort(), ['st:hypothesis-binomial', 'st:measures', 'st:normal']);
   assert.match(page, /Wilcoxon rank-sum test \[OCR A\]/);
   assert.ok(page.includes('{unlocks}'));
   assert.match(page, /<p><b>Enough of the normal distribution for this lesson\.<\/b>/);

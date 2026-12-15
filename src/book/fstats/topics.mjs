@@ -80,6 +80,6 @@ export const TOPICS = [
   t('difference-of-means', 'Comparing two means', 'testing', 3, ['large-sample-tests', 'linear-combinations', 'confidence-intervals'], 'Testing whether two means differ, and finding the difference that would count as evidence', ['edexcel-fs2']),
   t('paired-pooled-t', 'Paired and two-sample t-tests', 'testing', 3, ['t-tests', 'difference-of-means'], 'Choosing a test for two small samples, and saying what each test assumes', ['edexcel-fs2', 'mei-major']),
   t('variance-f-tests', 'Tests and intervals for variances', 'testing', 3, ['t-tests', 'chi-squared-contingency'], 'Estimating and testing a spread, and comparing two spreads', ['edexcel-fs2']),
-  t('sign-wilcoxon', 'The sign test and the Wilcoxon signed-rank test', 'testing', 3, ['st:hypothesis-binomial', 'st:measures'], 'Testing a median without assuming a normal population, and choosing when to do so', ['ocr', 'mei-major']),
+  t('sign-wilcoxon', 'The sign test and the Wilcoxon signed-rank test', 'testing', 3, ['st:hypothesis-binomial', 'st:measures', 'st:normal'], 'Testing a median without assuming a normal population, and choosing when to do so', ['ocr', 'mei-major']),
   t('wilcoxon-rank-sum', 'The Wilcoxon rank-sum test', 'testing', 3, ['sign-wilcoxon'], 'Comparing two samples by their ranks, and finding the rank sums that would reject', ['ocr']),
 ];

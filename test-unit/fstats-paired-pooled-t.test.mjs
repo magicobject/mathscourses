@@ -427,7 +427,7 @@ test('the board line, the board tags, the roadmap and the sections follow the sh
   assert.match(syllabus, /`paired-pooled-t`[^\n]*\| edexcel-fs2, mei-major \| Edexcel FS2 7\.2, 7\.3; OCR MEI lists the paired confidence interval only \(lessons 1 and 4\) \(I11\) \|/, 'the syllabus: Edexcel FS2, and MEI paired intervals only');
   assert.match(syllabus, /no pooled t/, 'MEI has no pooled t');
   // the who-needs line says what the syllabus says, and the two pooled lessons carry the Edexcel tag and the skip line
-  assert.match(page, /OCR MEI \(the major\) lists the paired confidence interval only: MEI students need the differences in lesson 1 and the paired interval in lesson 4, and can skip the pooled lessons\. AQA and OCR A do not list this page/);
+  assert.match(page, /OCR MEI \(the major\) lists the paired confidence interval only: MEI students do lessons 1 and 4 and the paired questions, and skip the pooled ones\. AQA and OCR A do not list this page/);
   const lessons = [...page.matchAll(/<h2>(\d)\. ([\s\S]*?)<\/h2>/g)].map((m) => `${m[1]}. ${m[2]}`);
   assert.deepEqual(lessons, [
     '1. Paired data: test the differences',
@@ -440,7 +440,7 @@ test('the board line, the board tags, the roadmap and the sections follow the sh
     const lesson = page.slice(page.indexOf(`<h2>${n}. `));
     assert.match(lesson, /^<h2>[^<]*\[Edexcel\]<\/h2>\s*<p>This lesson is for Edexcel\. OCR MEI does not list the pooled two-sample t-test, so MEI students can skip it\.<\/p>/);
   }
-  assert.equal([...page.matchAll(/\[(?:Edexcel|AQA|OCR|MEI)[^\]]*\]/g)].length, 5, 'two lesson tags, and the pooled parts of lessons 4 and 5');
+  assert.equal([...page.matchAll(/\[(?:Edexcel|AQA|OCR|MEI)[^\]]*\]/g)].length, 7, 'two lesson tags, the pooled parts of lessons 4 and 5, the where-use line and the pooled lesson 4 question');
   for (const heading of ['Where this is used at university', 'Spot the mistake', 'Exam style', 'Why it works', 'Common traps']) assert.ok(page.includes(`<h2>${heading}</h2>`), heading);
   assert.match(page, /<h2>Flip it: from a pooled variance back to one sample&rsquo;s variance<\/h2>/);
   assert.equal([...page.matchAll(/<h2>Check your knowledge: /g)].length, 7, 'a check set for each lesson, the flip it and the mixed review');
@@ -458,7 +458,7 @@ test('the "Enough of" box links the pages whose ideas it uses, and the needs and
   for (const link of ['t-tests', 'difference-of-means', 'estimators', 'linear-combinations', 'confidence-intervals']) assert.match(page, new RegExp(`<a href="${link}\\.html">`), link);
   assert.doesNotMatch(page, /href="(?!index|t-tests|difference-of-means|estimators|linear-combinations|confidence-intervals)[a-z-]+\.html/);
   // the forward page is named, not linked: it is not live yet, and the graph says it uses this topic's ideas
-  assert.match(page, /in the page on tests for variances, which checks the equal variances that pooling assumes/);
+  assert.match(page, /alongside the page on tests for variances \[Edexcel\], which checks the equal variances that pooling assumes/);
   assert.ok(TOPICS.find((candidate) => candidate.id === 'variance-f-tests').needs.includes('t-tests'));
   assert.doesNotMatch(page, /\{term:(?!paired-sample\||pooled-estimate-of-variance\|)/);
 });
