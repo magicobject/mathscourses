@@ -110,7 +110,7 @@ const CASES = [
   { q: 'A menu has 6 starters and 5 mains', dp: null, keys: [num(choose(6, 2) * 5n)], wrongs: [num(choose(6, 2)) + 5] },
   { q: 'Eight people include the twins', dp: null, keys: [num(choose(2, 1) * choose(6, 2))], wrongs: [num(choose(6, 2))] },
   // lesson 6
-  { q: 'Three cards are chosen at random from nine cards', dp: 4, keys: [ratio(choose(5, 3), choose(9, 3))], wrongs: [ratio(fill(5, 3), choose(9, 3)), (5 / 9) ** 3] },
+  { q: 'Three cards are chosen at random from eleven cards', dp: 4, keys: [ratio(choose(6, 3), choose(11, 3))], wrongs: [ratio(fill(6, 3), choose(11, 3)), (6 / 11) ** 3] },
   { q: 'Eight people stand in a line at random', dp: null, keys: [ratio(together(8), factorial(8))], wrongs: [ratio(factorial(7), factorial(8))] },
   { q: 'A bag holds 7 red balls and 5 blue balls', dp: 4, keys: [ratio(choose(7, 2) * choose(5, 1), choose(12, 3))], wrongs: [ratio(choose(7, 2), choose(12, 3))] },
   { q: 'A PIN has 4 different digits', dp: 4, keys: [ratio(fill(5, 4), fill(9, 4))], wrongs: [ratio(choose(5, 4), fill(9, 4))] },
@@ -118,7 +118,7 @@ const CASES = [
   { q: 'Every pair of players in a club plays one game', dp: null, keys: [8], wrongs: [14, 56], check: () => assert.equal(choose(8, 2), 28n) },
   { q: 'A prize is given for first place and another for second place', dp: null, keys: [9], wrongs: [36], check: () => assert.equal(fill(9, 2), 72n) },
   { q: 'A chair and a deputy chair', dp: null, keys: [11], wrongs: [10, 55], check: () => assert.equal(fill(11, 2), 110n) },
-  { q: 'Three of n different trophies', dp: null, keys: [10], wrongs: [120], check: () => assert.equal(fill(10, 3), 720n) },
+  { q: 'Three of n different trophies', dp: null, keys: [13], wrongs: [286], check: () => assert.equal(fill(13, 3), 1716n) },
   // mixed review
   { q: 'the word GEOMETRY', dp: null, keys: [num(alike(8, 2))], wrongs: [num(factorial(8))] },
   { q: 'Hal and Ira', dp: null, keys: [num(choose(7, 3))], wrongs: [num(choose(9, 5)), num(choose(7, 5))] },
@@ -184,13 +184,13 @@ const EXPECTED_BLANKS = [
   [String(factorial(2) * factorial(2)), String(alike(6, 2, 2))],
   [String(5 - 2), String(factorial(3))],
   [String(fill(7, 2)), String(choose(7, 2))],
-  [String(choose(5, 2)), String(choose(6, 2)), String(choose(5, 2) * choose(6, 2))],
-  [String(choose(4, 2)), String(choose(7, 2)), fixed(ratio(choose(4, 2), choose(7, 2)), 4)],
-  [String(fill(12, 2)), String(12)],
+  [String(choose(11, 2)), String(choose(12, 2)), String(choose(11, 2) * choose(12, 2))],
+  [String(choose(10, 2)), String(choose(18, 2)), fixed(ratio(choose(10, 2), choose(18, 2)), 4)],
+  [String(fill(14, 2)), String(14)],
 ];
 test('every faded blank is recomputed', () => {
   assert.deepEqual(fadedBlanks, EXPECTED_BLANKS);
-  assert.equal(choose(12, 2), 66n, 'the flip-it faded example: 66 pairs from 12 players, so n(n - 1) is 132');
+  assert.equal(choose(14, 2), 91n, 'the flip-it faded example: 91 pairs from 14 players, so n(n - 1) is 182');
 });
 
 // ---- the numbers in the teaching text and the multiple-choice solutions ----------------------------------------
@@ -223,20 +223,20 @@ test('the numbers printed in the lessons, worked examples, solutions and check-l
     `{m:nCr(10, 3)=${choose(10, 3)}}`, `{m:nCr(6, 3)=${choose(6, 3)}}`, `{m:${choose(10, 3)}-${choose(6, 3)}=${choose(10, 3) - choose(6, 3)}}`,
     `{m:4*nCr(6, 2)=${4n * choose(6, 2)}}`, `{m:nCr(4, 2)*6=${choose(4, 2) * 6n}}`, `{m:nCr(4, 3)=${choose(4, 3)}}`, `{m:60+36+4=${choose(10, 3) - choose(6, 3)}}`,
     `{m:nCr(8, 2)*nCr(6, 2)=28*15=${choose(8, 2) * choose(6, 2)}}`, `{m:nCr(17, 3)-nCr(9, 3)=${choose(17, 3)}-${choose(9, 3)}=${atLeastOne(3, 9, 8)}}`,
-    `{m:nCr(6, 2)*5=15*5=${choose(6, 2) * 5n}}`, `{m:nCr(2, 1)*nCr(6, 2)=2*15=${choose(2, 1) * choose(6, 2)}}`, `{m:10*15=${choose(5, 2) * choose(6, 2)}}`,
+    `{m:nCr(6, 2)*5=15*5=${choose(6, 2) * 5n}}`, `{m:nCr(2, 1)*nCr(6, 2)=2*15=${choose(2, 1) * choose(6, 2)}}`, `{m:55*66=${choose(11, 2) * choose(12, 2)}}`, `{m:nCr(11, 2)=${choose(11, 2)}}`, `{m:nCr(12, 2)=${choose(12, 2)}}`,
     // lesson 6
     `{m:nCr(5, 2)=10}`, `{m:frac(1, 10)=${exactText(1 / 10)}}`, `{m:nCr(3, 2)*nCr(5, 2)=3*10=${choose(3, 2) * choose(5, 2)}}`, `{m:nCr(8, 4)=${choose(8, 4)}}`,
     `{m:P("exactly 2 women")=frac(30, 70)=frac(3, 7)=${four(3 / 7)}}`, `{m:frac(5!, 2! 2!)=${alike(5, 2, 2)}}`, `{m:frac(4!, 2!)=${alike(4, 2)}}`, `{m:P("Os together")=frac(12, 30)=frac(2, 5)=${exactText(12 / 30)}}`,
-    `{m:nCr(4, 2)=6}`, `{m:nCr(7, 2)=21}`, `{m:frac(6, 21)=frac(2, 7)=${four(2 / 7)}}`,
-    `{m:P("all odd")=frac(nCr(5, 3), nCr(9, 3))=frac(${choose(5, 3)}, ${choose(9, 3)})=${four(ratio(choose(5, 3), choose(9, 3)))}}`, `{m:P("together")=frac(7! *2, 8!)=frac(2, 8)=${exactText(ratio(together(8), factorial(8)))}}`,
+    `{m:nCr(10, 2)=${choose(10, 2)}}`, `{m:nCr(18, 2)=${choose(18, 2)}}`, `{m:frac(45, 153)=frac(5, 17)=${four(ratio(choose(10, 2), choose(18, 2)))}}`,
+    `{m:P("all odd")=frac(nCr(6, 3), nCr(11, 3))=frac(${choose(6, 3)}, ${choose(11, 3)})=${four(ratio(choose(6, 3), choose(11, 3)))}}`, `{m:P("together")=frac(7! *2, 8!)=frac(2, 8)=${exactText(ratio(together(8), factorial(8)))}}`,
     `{m:P("2 red")=frac(nCr(7, 2)*nCr(5, 1), nCr(12, 3))=frac(21*5, ${choose(12, 3)})=${four(ratio(choose(7, 2) * choose(5, 1), choose(12, 3)))}}`,
     `{m:P("all odd")=frac(5*4*3*2, 9*8*7*6)=frac(${fill(5, 4)}, ${fill(9, 4)})=${four(ratio(fill(5, 4), fill(9, 4)))}}`,
     // flip it
-    `{m:n(n-1)=90}`, `{m:nCr(10, 2)=frac(10*9, 2)=${choose(10, 2)}}`, `{m:n(n-1)=210}`, `{m:(n-15)(n+14)=0}`, `{m:n(n-1)=2*66=132}`, `{m:nCr(12, 2)=frac(12*11, 2)=${choose(12, 2)}}`,
-    `{m:n(n-1)=2*28=56}, and {m:8*7=56}`, `{m:n(n-1)=72}, and {m:9*8=72}`, `{m:n(n-1)=2*20=40}`, `{m:6*7=42} and {m:5*6=30}`, `{m:n(n-1)=110}, and {m:11*10=110}`, `{m:n(n-1)(n-2)=720}, and {m:10*9*8=720}`,
+    `{m:n(n-1)=90}`, `{m:nCr(10, 2)=frac(10*9, 2)=${choose(10, 2)}}`, `{m:n(n-1)=210}`, `{m:(n-15)(n+14)=0}`, `{m:n(n-1)=2*91=182}`, `{m:nCr(14, 2)=frac(14*13, 2)=${choose(14, 2)}}`,
+    `{m:n(n-1)=2*28=56}, and {m:8*7=56}`, `{m:n(n-1)=72}, and {m:9*8=72}`, `{m:n(n-1)=2*20=40}`, `{m:6*7=42} and {m:5*6=30}`, `{m:n(n-1)=110}, and {m:11*10=110}`, `{m:n(n-1)(n-2)=1716}, and {m:13*12*11=1716}`,
     // spot the mistake
     `{m:frac(7!, 3! 2!)=${alike(7, 3, 2)}}`, `{m:frac(5040, 12)=${alike(7, 3, 2)}}`, `{m:frac(11880, 24)=${choose(12, 4)}}`, `{m:nCr(12, 4)=${choose(12, 4)}}`, `{m:12*11*10*9=${fill(12, 4)}}`,
-    `{m:10! -2*9! =${apart(10)}}`, `{m:10! -9! =${factorial(10) - factorial(9)}}`, `{m:2*9! =${together(10)}}`, `{m:3628800-725760=${apart(10)}}`,
+    `{m:9! -2*8! =${apart(9)}}`, `{m:9! -8! =${factorial(9) - factorial(8)}}`, `{m:2*8! =${together(9)}}`, `{m:362880-80640=${apart(9)}}`,
     `{m:nCr(3, 1)*nCr(9, 2)=${choose(3, 1) * choose(9, 2)}}`, `{m:nCr(10, 3)-nCr(7, 3)=${atLeastOne(3, 7, 3)}}`, `{m:120-35=${choose(10, 3) - choose(7, 3)}}`,
     // mixed review
     `{m:frac(8!, 2!)=frac(${factorial(8)}, 2)=${alike(8, 2)}}`, `{m:nCr(7, 3)=${choose(7, 3)}}`, `{m:P("all yellow")=frac(nCr(4, 3), nCr(9, 3))=frac(4, 84)=${four(ratio(choose(4, 3), choose(9, 3)))}}`,

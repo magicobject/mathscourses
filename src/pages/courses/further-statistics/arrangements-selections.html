@@ -410,9 +410,9 @@
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>A team of 4 is chosen from 5 juniors and 6 seniors. It has exactly 2 juniors. How many teams are there?</p>
-      <ol class="steps"><li>The juniors can be chosen in {m:nCr(5, 2)=}<span class="blank" data-answers="10">___</span> ways.</li><li>The other places go to seniors, and they can be chosen in {m:nCr(6, 2)=}<span class="blank" data-answers="15">___</span> ways.</li><li>Both choices are made, so the number of teams is {m:10*15=}<span class="blank" data-answers="150">___</span>.</li></ol>
-      <details class="check-line"><summary>Check my answer</summary><p>{m:nCr(5, 2)=10}, {m:nCr(6, 2)=15}, and the ways multiply: {m:10*15=150}.</p></details>
+      <p>A team of 4 is chosen from 11 juniors and 12 seniors. It has exactly 2 juniors. How many teams are there?</p>
+      <ol class="steps"><li>The juniors can be chosen in {m:nCr(11, 2)=}<span class="blank" data-answers="55">___</span> ways.</li><li>The other places go to seniors, and they can be chosen in {m:nCr(12, 2)=}<span class="blank" data-answers="66">___</span> ways.</li><li>Both choices are made, so the number of teams is {m:55*66=}<span class="blank" data-answers="3630">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:nCr(11, 2)=55}, {m:nCr(12, 2)=66}, and the ways multiply: {m:55*66=3630}.</p></details>
     </div>
   </div>
 </section>
@@ -456,7 +456,7 @@
     </div>
     <div class="q" data-answers="30" data-mode="value">
       <p class="qtext">Eight people include the twins Sam and Tom. A group of 3 is chosen, with exactly one of the twins in it. How many groups are there? Type the number only.</p>
-      <ol class="ladder"><li>In how many ways can exactly one twin be chosen?</li><li>The other 2 places go to the 6 people who are not twins.</li></ol>
+      <ol class="ladder"><li>In how many ways can exactly one twin be chosen?</li><li>How many places are left, and how many people can fill them?</li></ol>
       <ul class="wrong">
         <li data-if="15">That is {m:nCr(6, 2)} only. It leaves out the choice of which twin is in the group.</li>
       </ul>
@@ -491,23 +491,23 @@
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>Two pupils are chosen at random from 4 girls and 3 boys. Find the probability that both are girls.</p>
-      <ol class="steps"><li>The number of pairs of girls is {m:nCr(4, 2)=}<span class="blank" data-answers="6">___</span>.</li><li>The number of pairs of pupils in all is {m:nCr(7, 2)=}<span class="blank" data-answers="21">___</span>.</li><li>The probability is {m:frac(6, 21)=}<span class="blank" data-answers="0.2857">___</span> to 4 decimal places.</li></ol>
-      <details class="check-line"><summary>Check my answer</summary><p>{m:nCr(4, 2)=6}, {m:nCr(7, 2)=21}, and {m:frac(6, 21)=frac(2, 7)=0.2857}.</p></details>
+      <p>Two pupils are chosen at random from 10 girls and 8 boys. Find the probability that both are girls.</p>
+      <ol class="steps"><li>The number of pairs of girls is {m:nCr(10, 2)=}<span class="blank" data-answers="45">___</span>.</li><li>The number of pairs of pupils in all is {m:nCr(18, 2)=}<span class="blank" data-answers="153">___</span>.</li><li>The probability is {m:frac(45, 153)=}<span class="blank" data-answers="0.2941">___</span> to 4 decimal places.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:nCr(10, 2)=45}, {m:nCr(18, 2)=153}, and {m:frac(45, 153)=frac(5, 17)=0.2941}.</p></details>
     </div>
   </div>
 </section>
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: probability by counting</h2>
-    <div class="q" data-answers="0.1190" data-mode="value">
-      <p class="qtext">Three cards are chosen at random from nine cards numbered 1 to 9. Find the probability that all three are odd, to 4 decimal places. Type the number only.</p>
+    <div class="q" data-answers="0.1212" data-mode="value">
+      <p class="qtext">Three cards are chosen at random from eleven cards numbered 1 to 11. Find the probability that all three are odd, to 4 decimal places. Type the number only.</p>
       <ol class="ladder"><li>How many of the cards are odd?</li><li>Choose 3 from those, and divide by all the ways of choosing 3.</li></ol>
       <ul class="wrong">
-        <li data-if="0.7143">That counts ordered choices in the numerator, {m:5*4*3}, and unordered in the denominator, {m:nCr(9, 3)}. Count both the same way.</li>
-        <li data-if="0.1715">That is {m:(frac(5, 9))^3}, which puts each card back before the next is chosen. The cards are not replaced, so the chance changes.</li>
+        <li data-if="0.7273">That counts ordered choices in the numerator, {m:6*5*4}, and unordered in the denominator, {m:nCr(11, 3)}. Count both the same way.</li>
+        <li data-if="0.1623">That is {m:(frac(6, 11))^3}, which puts each card back before the next is chosen. The cards are not replaced, so the chance changes.</li>
       </ul>
-      <div class="solution"><p>{m:P("all odd")=frac(nCr(5, 3), nCr(9, 3))=frac(10, 84)=0.1190}, to 4 decimal places.</p></div>
+      <div class="solution"><p>{m:P("all odd")=frac(nCr(6, 3), nCr(11, 3))=frac(20, 165)=0.1212}, to 4 decimal places.</p></div>
     </div>
     <div class="q" data-answers="0.25" data-mode="value">
       <p class="qtext">Eight people stand in a line at random. Find the probability that two particular people, Fay and Gus, are next to each other. Give the exact value. Type the number only.</p>
@@ -549,6 +549,7 @@
 <section class="flip-section">
   <div class="wrap narrow">
     <h2>Flip it: from a number of arrangements back to n</h2>
+    <p class="muted">This section is for OCR A. The other boards do not list this page, so their students can skip it.</p>
     <p>So far you have started with the size of the group and counted the ways. Now turn it round.</p>
     <div class="flip-grid">
       <div class="flip-side"><h3>Forwards</h3><p>From {m:n} to a count: put {m:n} into a factorial, an nCr, or a product of choices.</p></div>
@@ -574,9 +575,9 @@
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>A pair of players is chosen from {m:n} players, and there are 66 different pairs. Find {m:n}.</p>
-      <ol class="steps"><li>{m:frac(n(n-1), 2)=66}, so {m:n(n-1)=}<span class="blank" data-answers="132">___</span>.</li><li>Two consecutive whole numbers with that product are 12 and 11, so {m:n=}<span class="blank" data-answers="12">___</span>.</li></ol>
-      <details class="check-line"><summary>Check my answer</summary><p>{m:n(n-1)=2*66=132}, and {m:12*11=132}, so {m:n=12}. Check: {m:nCr(12, 2)=frac(12*11, 2)=66}.</p></details>
+      <p>A pair of players is chosen from {m:n} players, and there are 91 different pairs. Find {m:n}.</p>
+      <ol class="steps"><li>{m:frac(n(n-1), 2)=91}, so {m:n(n-1)=}<span class="blank" data-answers="182">___</span>.</li><li>Two consecutive whole numbers with that product are 14 and 13, so {m:n=}<span class="blank" data-answers="14">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:n(n-1)=2*91=182}, and {m:14*13=182}, so {m:n=14}. Check: {m:nCr(14, 2)=frac(14*13, 2)=91}.</p></details>
     </div>
   </div>
 </section>
@@ -619,14 +620,13 @@
       </ul>
       <div class="solution"><p>{m:n(n-1)=110}, and {m:11*10=110}, so {m:n=11}.</p></div>
     </div>
-    <div class="q" data-answers="10" data-mode="value">
-      <p class="qtext">Three of {m:n} different trophies are placed in a line in 720 different orders. Find {m:n}. Type the number only.</p>
+    <div class="q" data-answers="13" data-mode="value">
+      <p class="qtext">Three of {m:n} different trophies are placed in a line in 1716 different orders. Find {m:n}. Type the number only.</p>
       <ol class="ladder"><li>The count is {m:n(n-1)(n-2)}, three factors counting down.</li><li>Find three consecutive whole numbers with that product.</li></ol>
       <ul class="wrong">
-        <li data-if="120">That is {m:frac(720, 3!)}, the count of unordered choices, which is not the group size {m:n}. The line has an order, so the count is {m:n(n-1)(n-2)} itself.</li>
+        <li data-if="286">That is {m:frac(1716, 3!)}, the count of unordered choices, which is not the group size {m:n}. The line has an order, so the count is {m:n(n-1)(n-2)} itself.</li>
       </ul>
-      <div class="solution"><p>{m:n(n-1)(n-2)=720}, and {m:10*9*8=720}, so {m:n=10}.</p></div>
-    </div>
+      <div class="solution"><p>{m:n(n-1)(n-2)=1716}, and {m:13*12*11=1716}, so {m:n=13}.</p></div>
     </div>
   </div>
 </section>
@@ -656,14 +656,14 @@
       <div class="solution"><p>Each committee of 4 can be listed in {m:4! =24} orders, and all 24 were counted. {m:frac(11880, 24)=495}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Fay says:</b> ten people stand in a line, and two particular people must not be next to each other, so the number of orders is {m:10! -9! =3265920}. What went wrong?</p>
+      <p class="qtext"><b>Fay says:</b> nine people stand in a line, and two particular people must not be next to each other, so the number of orders is {m:9! -8! =322560}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>The orders with the two together are {m:9! *2}, because the two can swap inside the block. So the answer is {m:10! -2*9! =2903040}</li>
-        <li data-why="The total of 10! is right. The slip is the number of orders with the two together.">The total should be {m:9!}, not {m:10!}</li>
+        <li data-correct>The orders with the two together are {m:8! *2}, because the two can swap inside the block. So the answer is {m:9! -2*8! =282240}</li>
+        <li data-why="The total of 9! is right. The slip is the number of orders with the two together.">The total should be {m:8!}, not {m:9!}</li>
         <li data-why="Apart is found by subtraction, and Fay did subtract. The slip is the size of the number subtracted.">The orders with the two apart should be added to the total</li>
       </ul>
       <ol class="ladder"><li>How many orders have the two together?</li><li>Can the two swap places inside the block?</li></ol>
-      <div class="solution"><p>The block and the other 8 people make 9 objects, {m:9!} orders, and the two can swap, so {m:2*9! =725760} orders have them together. {m:3628800-725760=2903040}.</p></div>
+      <div class="solution"><p>The block and the other 7 people make 8 objects, {m:8!} orders, and the two can swap, so {m:2*8! =80640} orders have them together. {m:362880-80640=282240}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Gus says:</b> a committee of 3 is chosen from 7 boys and 3 girls with at least one girl, in {m:nCr(3, 1)*nCr(9, 2)=108} ways. What went wrong?</p>
