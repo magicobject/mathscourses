@@ -1,7 +1,7 @@
-// Cuts the tangents lesson (lesson 6, "Tangents parallel and perpendicular to the initial line") out of the Further Pure
+// Cuts the tangents lesson (lesson 6, "Horizontal and vertical tangents") out of the Further Pure
 // "Polar coordinates" page source. The lesson is the two sections that start at its heading and end where the "Prove it" section begins.
 // test-unit/further-polar-coordinates.test.mjs checks the rest of the page; test-unit/further-polar-tangents.test.mjs checks this lesson.
-const LESSON_HEADING = '<h2>6. Tangents parallel and perpendicular to the initial line</h2>';
+const LESSON_HEADING = '<h2>6. Horizontal and vertical tangents</h2>';
 const NEXT_SECTION_HEADING = '<h2>Prove it</h2>';
 
 export function splitTangentsLesson(pageSource) {

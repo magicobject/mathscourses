@@ -715,7 +715,7 @@ test('the five lessons each have a Key idea, a worked example, a "Now you finish
   assert.equal([...SOURCE.matchAll(/<h2>(\d+)\.[^<]*<\/h2>[\s\S]*?<h2>Check your knowledge: ([^<]*)<\/h2>/g)].length, 5, 'a check set after each lesson');
   const words = plain(SOURCE);
   for (const word of ['sinh', 'cosh', 'tanh', 'sech', 'cosech', 'coth', 'Osborn', 'asymptote', 'even', 'odd', 'quadratic', 'a cosh', 'exact']) assert.ok(words.includes(word), word);
-  assert.ok(SOURCE.includes('href="#s-1-sinh-cosh-and-tanh-from-e-to-the-x"') && SOURCE.includes('<h2>1. Sinh, cosh and tanh from e to the x</h2>'), 'the skip link goes to the first lesson heading');
+  assert.ok(SOURCE.includes('href="#s-1-sinh-cosh-and-tanh-from-exponentials"') && SOURCE.includes('<h2>1. Sinh, cosh and tanh from exponentials</h2>'), 'the skip link goes to the first lesson heading');
   // the topic leaves inverse functions and calculus to the next two topics
   assert.doesNotMatch(words, /arsinh|arcosh|artanh|inverse hyperbolic function of|differentiat|derivative|integrat/i);
 });

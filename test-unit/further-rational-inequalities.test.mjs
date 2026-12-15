@@ -528,7 +528,7 @@ test('the page has the planned shape: questions, check sets, help and mark schem
   for (const question of typed) assert.ok(question.wrongs.length >= 1, `${readableText(question).slice(0, 60)}: at least one wrong-answer message`);
   const lessonSets = [
     'Check your knowledge: cubic and quartic inequalities',
-    'Check your knowledge: multiply by the square of the denominator',
+    'Check your knowledge: clearing fractions with the denominator squared',
     'Check your knowledge: one fraction and a sign diagram',
     'Check your knowledge: reading the answer from a graph',
   ];

@@ -92,8 +92,8 @@ test.describe('the sums are drawn and the page is navigable', () => {
   test('"Skip to the lesson" goes to the first lesson heading', async ({ page }) => {
     await page.goto(PAGE_PATH);
     await page.getByRole('link', { name: 'Skip to the lesson' }).click();
-    await expect(page).toHaveURL(/#s-1-sigma-notation-and-the-whole-numbers$/);
-    await expect(page.locator('#s-1-sigma-notation-and-the-whole-numbers')).toBeVisible();
+    await expect(page).toHaveURL(/#s-1-sigma-notation-and-summing-whole-numbe$/);
+    await expect(page.locator('#s-1-sigma-notation-and-summing-whole-numbe')).toBeVisible();
   });
 
   test('the A-level topics it builds on are linked and open', async ({ page }) => {

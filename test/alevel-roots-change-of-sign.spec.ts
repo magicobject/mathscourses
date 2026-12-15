@@ -970,7 +970,7 @@ test('the page keeps to its scope: no radians, trigonometry, differentiation, se
 
 test('the page has six numbered lessons in order, each with a Key idea, worked examples and a faded example', () => {
   const lessons = SOURCE.split('<section').filter((sec) => /<h2>\d+\./.test(sec));
-  expect(lessons.map((s) => /<h2>([^<]*)<\/h2>/.exec(s)![1])).toEqual(['1. Roots and sign changes', '2. Showing that a root lies in an interval', '3. Narrowing the interval', '4. When the test fails: breaks in the graph', '5. When there is a root and no sign change', '6. Finding where to look']);
+  expect(lessons.map((s) => /<h2>([^<]*)<\/h2>/.exec(s)![1])).toEqual(['1. Roots and sign changes', '2. Showing a root lies in an interval', '3. Narrowing the interval', '4. A sign change with no root', '5. A root with no sign change', '6. Locating roots with tables and sketches']);
   for (const sec of lessons) {
     const name = /<h2>([^<]*)<\/h2>/.exec(sec)?.[1];
     expect(sec, `${name}: a Key idea box`).toContain('class="key"');

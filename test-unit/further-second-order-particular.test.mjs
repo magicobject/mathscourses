@@ -657,8 +657,8 @@ test('the page has the planned shape: questions, check sets, help and mark schem
     'Check your knowledge: complementary function plus particular integral',
     'Check your knowledge: a polynomial on the right-hand side',
     'Check your knowledge: exponential and trigonometric right-hand sides',
-    'Check your knowledge: when the trial is already in the complementary function',
-    'Check your knowledge: finding A and B from starting values',
+    'Check your knowledge: a trial already in the complementary function',
+    'Check your knowledge: A and B from starting values',
   ];
   for (const heading of lessonSets) assert.ok(QUESTIONS.filter((question) => question.heading === heading).length >= 8, `${heading}: at least 8 questions`);
   assert.equal(QUESTIONS.filter((question) => question.heading === 'Check your knowledge: prove it').length, 4);

@@ -243,7 +243,7 @@ const WARM = 'Warm-up';
 const L1 = 'Check your knowledge: a Taylor series for a first';
 const L2 = 'Check your knowledge: a Taylor series for a second';
 const L3 = 'Check your knowledge: a series with unknown';
-const L4 = 'Check your knowledge: changing the independent';
+const L4 = 'Check your knowledge: the substitution';
 const L5 = 'Check your knowledge: changing the dependent';
 const FLIP = 'Check your knowledge: flip it';
 const MIXED = 'Check your knowledge: mixed review';
@@ -777,7 +777,7 @@ test('every question has hints and a worked solution, and the page has the plann
     'Check your knowledge: a Taylor series for a first-order equation',
     'Check your knowledge: a Taylor series for a second-order equation',
     'Check your knowledge: a series with unknown coefficients',
-    'Check your knowledge: changing the independent variable',
+    'Check your knowledge: the substitution {m:x=e^t}',
     'Check your knowledge: changing the dependent variable',
   ];
   for (const heading of lessonSets) assert.ok(QUESTIONS.filter((question) => question.heading === heading).length >= 8, `${heading}: at least 8 questions`);
@@ -789,7 +789,7 @@ test('every question has hints and a worked solution, and the page has the plann
   assert.equal(written.length, 9, 'written show-that questions');
   // each worked example is followed by its check set: a lesson heading is followed, in order, by its worked examples and then the set
   const headings = [...SOURCE.matchAll(/<h2>([^<]*)<\/h2>/g)].map((found) => found[1]);
-  for (const [lesson, set] of [['1. A Taylor series for a first-order equation', lessonSets[0]], ['2. A Taylor series for a second-order equation', lessonSets[1]], ['3. A series with unknown coefficients', lessonSets[2]], ['4. Changing the independent variable: x = e^t', lessonSets[3]], ['5. Changing the dependent variable', lessonSets[4]]]) {
+  for (const [lesson, set] of [['1. A Taylor series for a first-order equation', lessonSets[0]], ['2. A Taylor series for a second-order equation', lessonSets[1]], ['3. A series with unknown coefficients', lessonSets[2]], ['4. The substitution {m:x=e^t}', lessonSets[3]], ['5. Changing the dependent variable', lessonSets[4]]]) {
     assert.ok(headings.includes(lesson), `the lesson "${lesson}" is on the page`);
     assert.equal(headings.indexOf(set), headings.indexOf(lesson) + 1, `"${set}" follows its lesson`);
   }

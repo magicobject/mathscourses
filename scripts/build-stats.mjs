@@ -72,5 +72,5 @@ await buildTopicBook({
   externalBooks: STATS_EXTERNAL_BOOKS,
   extraTokens: dataTokens,
   partListLabel: (part) => `Year ${part} topics`, // Part 1 is Year 1 (AS) and Part 2 is Year 2, as the hub says
-  roadmapOnEveryTopic: true, // the build refuses a topic page with no roadmap (owner's rollout, 14 Dec 2026)
+  requireRoadmap: true, // the build refuses a topic page with no roadmap (owner's rollout, 14 Dec 2026)
 });

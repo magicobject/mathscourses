@@ -14,6 +14,7 @@
 <section>
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Congruences</span></nav>
+    {roadmap}
     {prereqs}
     <div class="key"><p>This page builds on the topic <a href="divisibility-euclid.html">Divisibility</a>. You need the division statement {m:a=b q+r} with {m:0<=r<b}, the highest common factor and Euclid&rsquo;s algorithm, and Bezout&rsquo;s identity, which writes the HCF of two numbers as a combination of them. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-congruence-and-remainders">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
@@ -392,7 +393,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>3. Tests for divisibility and proofs</h2>
+    <h2>3. Divisibility tests and remainders of squares</h2>
     <p>Every whole number is congruent modulo {m:n} to one of {m:0}, {m:1}, up to {m:n-1}. So a statement about <em>every</em> whole number {m:m} can be proved by trying only those {m:n} remainders, one after another. This is a proof, because each whole number falls into exactly one of the cases. The same idea explains the tests for divisibility that you know, such as adding the digits to test for 9, because {m:10=1~"(mod 9)"} makes every power of 10 leave remainder 1.</p>
     <div class="key">
       <p><b>Key idea:</b> {m:10=1~"(mod 9)"}, so {m:10^k=1~"(mod 9)"} for every {m:k}, and a number is congruent modulo 9 to the <b>sum of its digits</b>. It is divisible by 9 exactly when that sum is. In the same way {m:10=-1~"(mod 11)"}, so {m:10^k=(-1)^k~"(mod 11)"}, and a number is congruent modulo 11 to its <b>alternating sum</b>: units digit, minus tens digit, plus hundreds digit, and so on. To prove a statement for every whole number {m:m}, work out the expression modulo {m:n} for {m:m=0}, 1, up to {m:n-1}, and show that each case gives what you want.</p>
@@ -465,7 +466,7 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: tests for divisibility and proofs</h2>
+    <h2>Check your knowledge: divisibility tests and remainders of squares</h2>
     <div class="q" data-answers="3" data-mode="value">
       <p class="qtext">Find the remainder when 7391568 is divided by 9. Type only the number.</p>
       <ol class="ladder"><li>A number is congruent modulo 9 to the sum of its digits.</li><li>Add the digits 7, 3, 9, 1, 5, 6, 8, and then reduce the total modulo 9.</li></ol>
@@ -543,7 +544,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>4. Solving linear congruences</h2>
+    <h2>4. Linear congruences</h2>
     <p>To solve {m:a x=b~"(mod n)"} you would like to divide by {m:a}. A fraction such as {m:frac(b, a)} has {m:b} as its numerator and {m:a} as its denominator, and it only makes sense modulo {m:n} if there is a whole number {m:u} that acts as {m:frac(1, a)}, that is, with {m:a u=1~"(mod n)"}. Such a {m:u} is the <em>inverse</em> of {m:a} modulo {m:n}. Bezout&rsquo;s identity from the last topic says exactly when it exists: if the HCF of {m:a} and {m:n} is 1, then {m:a u+n v=1} for whole numbers {m:u} and {m:v}, and reducing modulo {m:n} gives {m:a u=1}. Euclid&rsquo;s algorithm, worked back, finds {m:u}.</p>
     <div class="key">
       <p><b>Key idea:</b> let {m:d} be the HCF of {m:a} and {m:n}. If {m:d=1}, then {m:a} has an inverse {m:u}, found by working back through Euclid&rsquo;s algorithm (or by trial for small numbers), and {m:a x=b~"(mod n)"} has exactly one solution from 0 to {m:n-1}, namely {m:x=u b~"(mod n)"}. If {m:d>1}, there is <b>no solution</b> unless {m:d} divides {m:b}. If {m:d} does divide {m:b}, divide {m:a}, {m:b} <em>and</em> {m:n} by {m:d} to get a congruence with an inverse. It has one solution {m:x_1} modulo {m:frac(n, d)}, so the original has {m:d} solutions modulo {m:n}, namely {m:x=x_1+frac(n, d)t} for {m:t=0}, 1, up to {m:d-1}.</p>
@@ -616,7 +617,7 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: solving linear congruences</h2>
+    <h2>Check your knowledge: linear congruences</h2>
     <div class="q" data-answers="2" data-mode="value">
       <p class="qtext">Find the inverse of 9 modulo 17, as a number from 1 to 16. Type only the number.</p>
       <ol class="ladder"><li>You need a whole number {m:u} with {m:9u=1~"(mod 17)"}.</li><li>Try {m:9*2=18}. What is 18 modulo 17?</li></ol>

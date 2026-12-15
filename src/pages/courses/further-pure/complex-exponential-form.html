@@ -14,6 +14,7 @@
 <section>
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Euler's formula</span></nav>
+    {roadmap}
     {prereqs}
     <div class="key"><p>This page builds on the topics <a href="argand-modulus-argument.html">Argand diagram and modulus-argument form</a> and <a href="complex-equations.html">Polynomial equations with complex roots</a>, and on A-level <a href="../a-level/exponentials-logs.html">Exponentials and logarithms</a>. You need to find the modulus and the principal argument of a complex number, to multiply and divide in modulus-argument form, to know that the complex roots of an equation with real coefficients come in conjugate pairs, to know the exact values of sine and cosine at {m:frac(pi, 6)}, {m:frac(pi, 4)} and {m:frac(pi, 3)}, and to use the laws of indices with {m:e^x}. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-euler-s-formula">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
@@ -373,7 +374,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>3. Multiplying and dividing</h2>
+    <h2>3. Multiplying and dividing in exponential form</h2>
     <p>In modulus-argument form you multiply the moduli and add the arguments, and you divide the moduli and subtract the arguments. In exponential form these rules look like the laws of indices you know from {m:e^x}. Multiplying adds the angles, and multiplying powers adds the indices. Why it works, at the end of the page, shows that they really are the same. Take {m:z_1=r_1 e^(i theta_1)} and {m:z_2=r_2 e^(i theta_2)}:</p>
     <p>{m:z_1z_2=r_1 e^(i theta_1)*r_2 e^(i theta_2)=r_1r_2 e^(i(theta_1+theta_2))}</p>
     <p>{m:frac(z_1, z_2)=frac(r_1 e^(i theta_1), r_2 e^(i theta_2))=frac(r_1, r_2)e^(i(theta_1-theta_2))}</p>
@@ -432,7 +433,7 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: multiplying and dividing</h2>
+    <h2>Check your knowledge: multiplying and dividing in exponential form</h2>
     <div class="q" data-answers="(10, 7pi/12)" data-mode="modarg">
       <p class="qtext">{m:z_1=2e^(i frac(pi, 4))} and {m:z_2=5e^(i frac(pi, 3))}. Find {m:z_1z_2} in exponential form, with {m:-pi<theta<=pi}. Type it like <span class="typed">2e^(i pi/3)</span>.</p>
       <ol class="ladder"><li>Multiply the moduli.</li><li>Add the arguments, with a common denominator of 12.</li></ol>
@@ -637,7 +638,8 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>5. Putting the formula to work</h2>
+    <h2>5. Complex powers and sums of exponentials</h2>
+    <p class="aim">Write {m:e^(x+i y)} in the form {m:a+bi}, and add two points on the unit circle by taking out half the sum of their angles.</p>
     <p>Three uses come up again and again.</p>
     <p><b>A complex power.</b> A power can have a real part and an imaginary part. We keep the laws of indices and split it: {m:e^(x+i y)=e^x e^(i y)=e^x(cos y+i sin y)}, for real {m:x} and {m:y}. That is what {m:e^(x+i y)} means. For example {m:e^(2+i pi)=e^2 e^(i pi)=-e^2}. Its modulus is {m:e^x}, which is positive, and its argument is {m:y}. The real part of the power sets the size and the imaginary part sets the angle.</p>
     <p><b>A sum of two exponentials.</b> To add two numbers on the unit circle, take out the angle halfway between them, and then use {m:2cos} from the last section. Start with {m:1+e^(i frac(pi, 2))}. Half the angle is {m:frac(pi, 4)}. Write {m:1=e^(i frac(pi, 4))e^(-i frac(pi, 4))} and {m:e^(i frac(pi, 2))=e^(i frac(pi, 4))e^(i frac(pi, 4))}. Both have the factor {m:e^(i frac(pi, 4))}. Take it out: {m:1+e^(i frac(pi, 2))=e^(i frac(pi, 4))(e^(-i frac(pi, 4))+e^(i frac(pi, 4)))}. The bracket left is {m:2cos(frac(pi, 4))}. The same steps work for any angle {m:theta}, with {m:frac(theta, 2)} in place of {m:frac(pi, 4)}: {m:1+e^(i theta)=2cos(frac(theta, 2))e^(i frac(theta, 2))}. For {m:-pi<theta<pi} the factor {m:2cos(frac(theta, 2))} is positive, so it is the modulus, and the argument is {m:frac(theta, 2)}.</p>
@@ -695,7 +697,7 @@
 
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: putting the formula to work</h2>
+    <h2>Check your knowledge: complex powers and sums of exponentials</h2>
     <div class="q" data-answers="-4i" data-mode="complex">
       <p class="qtext">Write {m:e^(ln 4-i frac(pi, 2))} in the form {m:a+bi}. Type it like <span class="typed">3-2i</span>.</p>
       <ol class="ladder"><li>Split the power: {m:e^(a+b)=e^a e^b}.</li><li>{m:e^(ln 4)=4} and {m:e^(-i frac(pi, 2))=-i}.</li></ol>
