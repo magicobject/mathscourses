@@ -46,7 +46,6 @@ const CASES = [
   { q: 'constant acceleration of 2 metres per second squared', keys: [5 + 2 * 6], wrongs: [2 * 6] },
   { q: 'Change 450 grams to kilograms', keys: [450 / 1000], wrongs: [450 * 1000, 450 / 100] },
   { q: 'Work out 0.5*(-8)-0.5*7', keys: [0.5 * -8 - 0.5 * 7], wrongs: [0.5 * 8 - 0.5 * 7] },
-  { q: 'parallel sides of a trapezium are 4 and 10', keys: [trapezium(4, 10, 3)], wrongs: [(4 + 10) * 3] },
   // lesson 1
   { q: 'van of mass 1200 kilograms', keys: [momentum(1200, 15)], wrongs: [1200 / 15] },
   { q: 'ball of mass 0.4 kilograms moves to the left at 7', keys: [momentum(0.4, -7)], wrongs: [0.4 * 7] },
@@ -64,22 +63,17 @@ const CASES = [
   { q: 'trolley of mass 6 kilograms moves towards a fixed buffer', keys: [Math.abs(impulseFromVelocities(6, 2.5, -1.5))], wrongs: [6 * (2.5 - 1.5)] },
   { q: 'basketball of mass 0.6 kilograms', keys: [Math.abs(impulseFromVelocities(0.6, 8, -5)) / 0.03], wrongs: [0.6 * (8 - 5) / 0.03] },
   { q: 'ball of mass 0.25 kilograms moves to the left at 12', keys: [impulseFromVelocities(0.25, -12, 8)], wrongs: [0.25 * (12 - 8), -impulseFromVelocities(0.25, -12, 8)] },
-  { q: 'football of mass 450 grams', keys: [Math.abs(impulseFromVelocities(0.45, 20, -12)) / 0.008], wrongs: [Math.abs(impulseFromVelocities(0.45, 20, -12)) / 8] },
-  // lesson 5
-  { q: 'The graph shows the force on a particle against time. Find the impulse', keys: [trapezium(5, 3, 9)], wrongs: [9 * 5] },
-  { q: 'force of 6 newtons acts on a particle for 2 seconds', keys: [6 * 2 + ((6 + 14) / 2) * 4], wrongs: [14 * 6] },
-  { q: 'particle of mass 2 kilograms, at rest at first. The force rises uniformly', keys: [triangle(3 + 5, 10) / 2], wrongs: [triangle(8, 10), 8 * 10] },
-  { q: 'Find the net impulse of the force', keys: [triangle(5, 6) - triangle(2, 4)], wrongs: [triangle(5, 6) + triangle(2, 4)] },
+  { q: 'volleyball of mass 270 grams', keys: [Math.abs(impulseFromVelocities(0.27, 20, -12)) / 0.008], wrongs: [Math.abs(impulseFromVelocities(0.27, 20, -12)) / 8] },
   // flip it
   { q: 'particle of mass 3 kilograms moves at 8 metres per second after', keys: [(3 * 8 - 18) / 3], wrongs: [(3 * 8 + 18) / 3] },
   { q: 'impulse of 360 newton seconds acts over 0.4 seconds', keys: [360 / 0.4], wrongs: [360 * 0.4] },
-  { q: 'ball of mass 0.5 kilograms moves towards a wall at 6', keys: [(0.5 * 6 + -8.5) / 0.5], wrongs: [11, (0.5 * 6 + 8.5) / 0.5] },
+  { q: 'ball of mass 0.2 kilograms moves towards a wall at 10', keys: [(0.2 * 10 + -3.4) / 0.2], wrongs: [7, (0.2 * 10 + 3.4) / 0.2] },
   { q: 'particle of mass 5 kilograms is at rest. A constant force of 30', keys: [5 * 12 / 30], wrongs: [30 / (5 * 12)] },
   // mixed review
   { q: 'Particle P of mass 1.5 kilograms', keys: [1.5 * 8 + 2.5 * -4], wrongs: [1.5 * 8 + 2.5 * 4] },
-  { q: 'cricket ball of mass 1.2 kilograms', keys: [Math.abs(impulseFromVelocities(1.2, 5, -11)) / 0.004], wrongs: [1.2 * (11 - 5) / 0.004] },
+  { q: 'medicine ball of mass 1.2 kilograms', keys: [Math.abs(impulseFromVelocities(1.2, 11, -5)) / 0.04], wrongs: [1.2 * (11 - 5) / 0.04] },
   { q: 'dinghy of mass 80 kilograms', keys: [(80 * 3 + 150 * 8) / 80], wrongs: [150 * 8 / 80] },
-  { q: 'particle of mass 4 kilograms, at rest at first. It is 8 newtons', keys: [(8 * 5 + triangle(3, 8)) / 4], wrongs: [8 * 5 / 4] },
+  { q: 'raft of mass 120 kilograms', keys: [(120 * 2 + -90 * 4) / 120], wrongs: [1, (120 * 2 + 90 * 4) / 120] },
   // exam question 1
   { q: 'speed of the ball immediately before it hits the floor', keys: [fallSpeed], sig: true, wrongs: ['62.7'] },
   { q: 'magnitude of the impulse of the floor on the ball', keys: [reboundImpulse], sig: true, wrongs: ['1.49'] },
@@ -89,13 +83,13 @@ const CASES = [
   { q: '(b)</b> [2 marks] Find the average force of the nail', keys: [6 / 0.002], wrongs: [3] },
   { q: 'second blow', keys: [6 / 0.005], wrongs: [1.2] },
   // exam question 3
-  { q: 'Find the impulse of the force on the particle', keys: [triangle(3, 15) + 5 * 15 + triangle(2, 15)], wrongs: [10 * 15] },
-  { q: 'speed of the particle when the force has stopped', keys: [(triangle(3, 15) + 5 * 15 + triangle(2, 15)) / 5], wrongs: [(triangle(3, 15) + 5 * 15 + triangle(2, 15)) * 5] },
-  { q: 'when the time is 8 seconds', keys: [(triangle(3, 15) + 5 * 15) / 5], wrongs: [(triangle(3, 15) + 5 * 15 + triangle(2, 15)) / 5] },
+  { q: 'Find the impulse of the force on the truck', keys: [impulseFromVelocities(3, 4, 14)], wrongs: [3 * (14 + 4)] },
+  { q: 'Find the size of the force', keys: [impulseFromVelocities(3, 4, 14) / 5], wrongs: [impulseFromVelocities(3, 4, 14) * 5] },
+  { q: 'velocity of the truck at the end of the 8 seconds', keys: [(3 * 14 - 6 * 8) / 3], wrongs: [2, (3 * 14 + 6 * 8) / 3] },
   // exam question 4
-  { q: 'impulse of the bat on the ball', keys: [impulseFromVelocities(0.16, 0, 25)], wrongs: [25 / 0.16] },
-  { q: 'Find F_max', keys: [4 / triangle(0.01, 1)], wrongs: [4 / (0.01 * 1)] },
-  { q: 'average force of the bat on the ball over the 0.01 seconds', keys: [4 / 0.01], wrongs: [4 * 0.01] },
+  { q: 'magnitude of the impulse of the side on the car', keys: [Math.abs(impulseFromVelocities(300, 5, -2))], wrongs: [300 * (5 - 2)] },
+  { q: 'Find the average force of the side on the car', keys: [Math.abs(impulseFromVelocities(300, 5, -2)) / 0.4], wrongs: [Math.abs(impulseFromVelocities(300, 5, -2)) * 0.4] },
+  { q: 'velocity of the second car after the contact', keys: [(350 * 7 - 2100) / 350], wrongs: [(350 * 7 + 2100) / 350] },
 ];
 
 test('every typed-answer question on the page has a recomputed case, and every case is on the page', () => {
@@ -130,7 +124,7 @@ for (const testCase of CASES) {
 // ---- the multiple-choice questions ---------------------------------------------------------------------------------
 test('every multiple-choice question has one right option, a reason on each wrong one, and a ladder', () => {
   const multipleChoice = questions.filter((q) => /data-type="mc"/.test(q.opening));
-  assert.equal(multipleChoice.length, 9);
+  assert.equal(multipleChoice.length, 8);
   for (const q of multipleChoice) {
     assert.equal([...q.block.matchAll(/<li data-correct>/g)].length, 1, q.text.slice(0, 50));
     assert.ok([...q.block.matchAll(/<li data-why="/g)].length >= 2, q.text.slice(0, 50));
@@ -149,7 +143,6 @@ test('every faded blank is recomputed', () => {
     [exactText(250 * 12), exactText(600 * 0.04)],
     [exactText(boatMomentumChange), exactText(boatMomentumChange / 4)],
     [exactText(-4), exactText(puckImpulse), exactText(Math.abs(puckImpulse) / 0.01)],
-    [exactText(4 + 2), exactText(triangle(6, 12)), exactText(triangle(6, 12) / 9)],
     [exactText(pastMomentum), exactText(pastMomentum / 5)],
   ]);
 });
@@ -165,19 +158,10 @@ test('the numbers printed in the examples, solutions and check-lines are the rec
     15 / 8, 1.875 * 4, 8 * 7.5, impulseFromVelocities(0.45, 18, 0), impulseFromVelocities(1500, 5, 14), impulseFromVelocities(1500, 5, 14) / 6, 1500 * ((14 - 5) / 6), 2100, 525,
     // lesson 4
     impulseFromVelocities(0.5, 6, -4), impulseFromVelocities(0.3, 14, -9), 6.9 / 0.02, impulseFromVelocities(0.16, 7, -4), 1.76 / 0.01,
-    // lesson 5
-    6 * 4, triangle(2, 10), 4 * 10, 60 / 6, triangle(1, 6), 2 * 6, triangle(3, 3), 18 - 4.5, 13.5 / 3, triangle(6, 12), triangle(6, 12) / 9,
     // flip it, spot the mistake
     (4 * 9 - 20) / 4, 54 / 0.6, (2 * -5 + 16) / 2, 5 * 2 + 15, impulseFromVelocities(0.4, 9, -6), 0.75 * 4, 50 * 0.03,
   ];
   for (const value of printed) assert.ok(page.includes(exactText(value)), `${exactText(value)} is printed on the page`);
-});
-
-test('the two momentum results and the two impulses of lesson 5 are consistent with the figures\' areas', () => {
-  assert.equal(triangle(2, 10) + 4 * 10 + triangle(2, 10), 60);
-  assert.equal(triangle(1, 6) + 2 * 6 + triangle(1, 6) - triangle(3, 3), 13.5);
-  assert.equal(trapezium(8, 4, 10), 60);
-  assert.equal(triangle(3, 15) + 5 * 15 + triangle(2, 15), trapezium(10, 5, 15));
 });
 
 // ---- mark schemes, the page's claims, the figures ----------------------------------------------------------------
@@ -185,13 +169,13 @@ test('every exam part has one mark-scheme line per mark', () => {
   const marked = questions.filter((q) => /data-marks="\d+"/.test(q.opening));
   assert.equal(marked.length, 13);
   for (const q of marked) assert.equal(q.markscheme.length, Number(/data-marks="(\d+)"/.exec(q.opening)[1]), q.text.slice(0, 50));
-  assert.equal(marked.reduce((sum, q) => sum + Number(/data-marks="(\d+)"/.exec(q.opening)[1]), 0), 7 + 7 + 8 + 7);
+  assert.equal(marked.reduce((sum, q) => sum + Number(/data-marks="(\d+)"/.exec(q.opening)[1]), 0), 7 + 7 + 7 + 7);
 });
 
-test('lesson 5 is marked as an extension that no board names, and the board line says so', () => {
-  assert.match(page, /<h2>5\. Impulse from a force and time graph<\/h2>/);
-  assert.match(page, /No exam board&rsquo;s specification names a force and time graph/);
-  assert.match(TOPIC_EXTRAS.facts.examBoards, /lesson 5 is an extension/i);
+test('the force and time graph lesson is gone: it moved to variable-force-work', () => {
+  assert.doesNotMatch(page, /force and time graph|<h2>5\./i);
+  assert.doesNotMatch(TOPIC_EXTRAS.facts.examBoards, /lesson 5|extension|graph/i);
+  assert.deepEqual(Object.keys(FIGURES).filter((name) => /graph/.test(name)), []);
 });
 
 test('the university paragraph is 40 to 80 words, names no institution and has no link', () => {
@@ -216,15 +200,13 @@ test('the figures are drawn from the numbers the page states', () => {
   for (const name of names) assert.ok(page.includes(`{fig:${name}}`), `${name} is on the page`);
   const trolleys = FIGURES['momentum-impulse-trolleys']();
   for (const text of ['2.5 kg', '4 kg', '6 m s', '3 m s']) assert.ok(trolleys.includes(text), `trolleys: ${text}`);
-  const hovercraft = FIGURES['momentum-impulse-graph-hovercraft']();
-  assert.match(hovercraft, /data-figure="forceGraph"/);
-  assert.match(hovercraft, /data-kind="force-time"/);
-  const exam = FIGURES['momentum-impulse-q-exam-graph']();
-  assert.match(exam, /data-kind="force-time"/);
+  const squash = FIGURES['momentum-impulse-squash-ball']();
+  assert.match(squash, /class="key"/);
+  for (const name of ['momentum-impulse-ball-caught', 'momentum-impulse-squash-ball']) assert.match(FIGURES[name](), /data-body="ball"/);
   // a figure on a question never states the answer
   for (const name of names.filter((n) => n.includes('-q-'))) {
     const svg = FIGURES[name]();
-    for (const answer of ['36', '11', '24', '112.5']) assert.doesNotMatch(svg.match(/<desc[^>]*>[\s\S]*?<\/desc>|<title>[\s\S]*?<\/title>/g)?.join(' ') ?? '', new RegExp(`\\b${answer}\\b`), `${name}: ${answer}`);
+    for (const answer of ['24']) assert.doesNotMatch(svg.match(/<desc[^>]*>[\s\S]*?<\/desc>|<title>[\s\S]*?<\/title>/g)?.join(' ') ?? '', new RegExp(`\\b${answer}\\b`), `${name}: ${answer}`);
   }
 });
 
@@ -234,4 +216,23 @@ test('every ladder says what to do and prints no evaluated number', () => {
   for (const ladder of ladders) {
     assert.doesNotMatch(ladder, /\d\s*[*/^+-]\s*\d[^}]*=\s*-?\d/, `a ladder prints a sum worked out: ${ladder.slice(0, 90)}`);
   }
+});
+
+test('no ladder rung prints a number that only the solution works out', () => {
+  const problems = [];
+  for (const q of questions) {
+    const ladder = (/<ol class="ladder">([\s\S]*?)<\/ol>/.exec(q.block)?.[1] ?? '').replace(/<[^>]+>/g, ' ');
+    const given = new Set((`${q.text} ${q.block.slice(0, q.block.indexOf('<ol class="ladder">'))}`.match(/\d+(?:\.\d+)?/g) ?? []).map(Number));
+    for (const span of q.solution.matchAll(/\{m:([^{}]*)\}/g)) {
+      const parts = span[1].split('=');
+      for (const part of parts.slice(1)) {
+        for (const text of part.match(/\d+(?:\.\d+)?/g) ?? []) {
+          const value = Number(text);
+          if (given.has(value) || (Number.isInteger(value) && value < 10)) continue;
+          if (new RegExp(`(?<![\\d.])${text.replace('.', '\\.')}(?![\\d])`).test(ladder)) problems.push(`${q.text.slice(0, 50)}: the ladder prints ${text}`);
+        }
+      }
+    }
+  }
+  assert.deepEqual(problems, [], problems.join('\n'));
 });

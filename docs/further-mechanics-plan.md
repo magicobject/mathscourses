@@ -415,13 +415,13 @@ A **scaffolding plan** (H topics) has three parts: **Steps** (the small steps th
 ### Part 1: momentum, energy and steady circles
 
 **1. `momentum-impulse` — Momentum and impulse in a straight line** (all boards; S, Sonnet)
-- Goals: find momentum as a signed quantity; find the impulse of a constant force; use impulse = change in momentum, including a rebound; read an impulse from a force and time graph; say why a longer impact time means a smaller force.
-- Roadmap: 1. Momentum: mass times velocity, with a sign. 2. Impulse: a force acting for a time. 3. Impulse equals the change in momentum. 4. Rebounds: when the velocity changes sign. 5. Impulse from a force and time graph.
-- Worked and faded: a trolley's momentum both ways along a track; a constant push on a sledge for a given time; a ball caught (final speed zero); a ball hitting a wall and coming back; a trapezium-shaped force and time graph. Faded: one per lesson with new masses and speeds.
+- Goals: find momentum as a signed quantity; find the impulse of a constant force; use impulse = change in momentum, including a rebound; say why a longer impact time means a smaller force.
+- Roadmap: 1. Momentum: mass times velocity, with a sign. 2. Impulse: a force acting for a time. 3. Impulse equals the change in momentum. 4. Rebounds: when the velocity changes sign. (Reading an impulse from a force and time graph moved to `variable-force-work`, owner decision 15 Dec 2026: no board names that graph at this level.)
+- Worked and faded: a trolley's momentum both ways along a track; a constant push on a sledge for a given time; a ball caught (final speed zero); a ball hitting a wall and coming back. Faded: one per lesson with new masses and speeds.
 - Flip it: from the impulse and the final velocity back to the initial velocity; from the impulse and the contact time to the average force.
 - Slips: rebound change found by subtracting speeds (signs ignored); impulse given the sign of the final velocity; grams not changed to kilograms; milliseconds used as seconds; momentum given in newtons.
-- Exam: a ball dropped onto a floor (speeds from `me:vertical-motion`, then the impulse); a hammer driving a nail; a graph question with a missing height.
-- Figures: `collisionLine` with one body and a wall; `forceGraph` (force against time) with the area hatched.
+- Exam: a ball dropped onto a floor (speeds from `me:vertical-motion`, then the impulse); a hammer driving a nail; a force that changes a truck's velocity, reversed; a car rebounding from a padded side and a second car given the same impulse.
+- Figures: `collisionLine` with one body and a wall, with its key.
 - Glossary: momentum, impulse, newton second, impulse-momentum principle.
 - Links: back `me:newton-second` (F = ma rewritten as Ft = mv − mu), `me:suvat`; forward `conservation-of-momentum`, `variable-force-work`, `momentum-vectors`.
 - Uni: many first-year physics and engineering mechanics modules begin with momentum and impulse; it is often used in vehicle safety and sports engineering (impact times and forces), and you may meet it again in fluid mechanics, where the force on a surface comes from a rate of change of momentum.

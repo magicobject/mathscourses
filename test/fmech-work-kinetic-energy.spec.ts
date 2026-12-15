@@ -11,7 +11,7 @@ const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 
 // work by a force along the motion; a force at an angle; a negative work; kinetic energy of a bullet
 const SLEDGE_WORK = '.q[data-answers="324"]';
-const CART_WORK = '.q[data-answers="257"]';
+const CART_WORK = '.q[data-answers="193"]';
 const LIFT_WEIGHT_WORK = '.q[data-answers="-58800"]';
 const BULLET_ENERGY = '.q[data-answers="960"]';
 
@@ -36,7 +36,7 @@ test.describe('the work and kinetic energy page marks answers as it promises', (
   });
 
   test('using the sine for the part along the ground gets its own message', async ({ page }) => {
-    const q = await answer(page, CART_WORK, '216');
+    const q = await answer(page, CART_WORK, '275');
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('cosine');
   });
@@ -75,7 +75,7 @@ test.describe('the work and kinetic energy page is well formed', () => {
 
   test('the resolving-forces box links to the A-level Mechanics page', async ({ page }) => {
     await page.goto(PAGE_PATH);
-    await expect(page.locator('.key', { hasText: 'What you need from resolving forces' }).getByRole('link', { name: 'Resolving forces' })).toHaveAttribute('href', '../a-level-mechanics/resolving-forces.html');
+    await expect(page.locator('.key', { hasText: 'Just enough of resolving forces' }).getByRole('link', { name: 'Resolving forces' })).toHaveAttribute('href', '../a-level-mechanics/resolving-forces.html');
   });
 
   test('the page fits a 320px screen with no sideways scroll, light and dark', async ({ page }) => {

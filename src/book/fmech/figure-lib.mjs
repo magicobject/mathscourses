@@ -164,7 +164,7 @@ export function collisionLine({ bodies, positive, wall = null, impulses = false,
     parts.push(`<g class="collision-row" data-row="${row}">${rowParts.join('')}</g>`);
   });
 
-  const height = TOP_BAND + rows.length * ROW_HEIGHT + (key ? 36 : 0);
+  const height = TOP_BAND + rows.length * ROW_HEIGHT + (key ? 60 : 0);
   if (key) parts.push(keySvg(impulses ? ['force', 'velocity'] : ['velocity'], height - 24));
   return wrap('collisionLine', { id, title, desc }, WIDTH, height, parts.join(''), ` data-bodies="${bodies.length}" data-rows="${rows.map(([, row]) => row).join(',')}"`);
 }

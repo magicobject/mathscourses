@@ -63,7 +63,8 @@ const STUDENT_READ_ATTRIBUTES = /\sdata-(?:why|if|say)="([^"]*)"/g;
 export function bannedWordCounts(html) {
   const withoutScripts = html.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ');
   const attributeText = [...withoutScripts.matchAll(STUDENT_READ_ATTRIBUTES)].map((match) => plainText(match[1].replace(/&quot;/g, '"'))).join(' ');
-  const text = `${plainText(withoutScripts)} ${attributeText}`.toLowerCase();
+  // The one allowed use of "just": the exact title of the resolving-forces box in Further Mechanics (owner decision, 15 Dec 2026).
+  const text = `${plainText(withoutScripts)} ${attributeText}`.replace(/Just enough of resolving forces/g, ' ').toLowerCase();
   const counts = {};
   for (const word of BANNED_WORDS) {
     const count = (text.match(new RegExp(`(?<![\\w-])${word}(?![\\w])`, 'g')) ?? []).length;
@@ -76,6 +77,7 @@ test('the banned-word counter finds the words and leaves similar words alone', (
   assert.deepEqual(bannedWordCounts('<p>This is just easy. It is {m:x} just so, obviously.</p>'), { just: 2, easy: 1, obviously: 1 });
   assert.deepEqual(bannedWordCounts('<p>A justice system is uneasy about clearance.</p>'), {});
   assert.deepEqual(bannedWordCounts('<script>just easy</script><p>Fine.</p>'), {});
+  assert.deepEqual(bannedWordCounts('<p><b>Just enough of resolving forces.</b> Just add them.</p>'), { just: 1 });
 });
 
 test('the banned-word counter also reads the data-why, data-if and data-say attributes', () => {

@@ -32,19 +32,19 @@ export const FIGURES = {
   // ---- lesson 2: a force at an angle ----
   'work-kinetic-energy-mower': () => onFloor({
     id: 'work-kinetic-energy-mower',
-    title: 'A lawnmower pushed along level ground by a force at an angle to the ground',
-    desc: 'A block labelled mower on level ground. An arrow labelled W points down and an arrow labelled R points up. An arrow labelled 60 N points to the right and upwards, at 40 degrees to the ground. A dashed arrow labelled 15 m points to the right along the ground: the way the mower moves.',
+    title: 'A lawnmower pushed along level ground by a force along its handle, down and forwards',
+    desc: 'A block labelled mower on level ground. An arrow labelled W points down and an arrow labelled R points up. An arrow labelled 60 N points to the right and downwards, along the handle, at 40 degrees to the ground. A dashed arrow labelled 15 m points to the right along the ground: the way the mower moves.',
     bodyLabel: 'mower',
-    forces: [weight, reaction, { label: '60 N', angle: 40, length: 1 }, moves('15 m')],
-    marks: [{ from: 0, to: 40, label: '40°' }],
+    forces: [weight, reaction, { label: '60 N', angle: 320, length: 1 }, moves('15 m')],
+    marks: [{ from: 320, to: 360, label: '40°' }],
   }),
   'work-kinetic-energy-q-cart': () => onFloor({
     id: 'work-kinetic-energy-q-cart',
     title: 'A cart pulled along level ground by a handle at an angle to the ground',
-    desc: 'A block labelled cart on level ground. An arrow labelled 28 N points to the right and upwards, at 40 degrees to the ground. A dashed arrow labelled 12 m points to the right along the ground: the way the cart moves.',
+    desc: 'A block labelled cart on level ground. An arrow labelled 28 N points to the right and upwards, at 55 degrees to the ground. A dashed arrow labelled 12 m points to the right along the ground: the way the cart moves.',
     bodyLabel: 'cart',
-    forces: [weight, reaction, { label: '28 N', angle: 40, length: 1 }, moves('12 m')],
-    marks: [{ from: 0, to: 40, label: '40°' }],
+    forces: [weight, reaction, { label: '28 N', angle: 55, length: 1 }, moves('12 m')],
+    marks: [{ from: 0, to: 55, label: '55°' }],
   }),
 
   // ---- lesson 3: forces that do no work, and negative work ----

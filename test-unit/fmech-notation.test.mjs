@@ -30,7 +30,9 @@ export function notationProblems(id, html) {
     const maths = mathOn(question).join(' ').replace(/"[^"]*"/g, ' '); // quoted text (units such as "kg") is not a letter
     if (/\blambda\b/.test(maths) && /(?<![A-Za-z_])k/.test(maths)) problems.push(`${id}: a question mixes lambda and k`);
   }
-  const banned = /\b(just|simply|easy|easily|obviously|clearly)\b/i.exec(text);
+  // The one allowed use of "just" is the title of the resolving-forces box (owner decision 15 Dec 2026): that exact title (and the quotation of it in lesson 2), nowhere else.
+  const textWithoutBoxTitle = text.replace(/Just enough of resolving forces/g, ' ');
+  const banned = /\b(just|simply|easy|easily|obviously|clearly)\b/i.exec(textWithoutBoxTitle);
   if (banned) problems.push(`${id}: the word "${banned[1]}"`);
   if (/\btop and bottom\b/i.test(text)) problems.push(`${id}: "top and bottom": write numerator and denominator`);
   return problems;
@@ -43,6 +45,9 @@ test('the lint catches each slip it is for, and passes the house notation', () =
   assert.equal(notationProblems('simple-harmonic-motion', '{m:a=-omega^2 x}').length, 1);
   assert.equal(notationProblems('t', '<div class="q"><p class="qtext">{m:T=frac(lambda x, l)} and {m:T=kx}</p><ol class="ladder"><li>h</li></ol></div>').length, 1);
   assert.equal(notationProblems('t', '<p>This is simply the area.</p>').length, 1);
+  assert.equal(notationProblems('t', '<p>This is just the area.</p>').length, 1);
+  assert.equal(notationProblems('t', '<p>Just enough of the forces.</p>').length, 1);
+  assert.equal(notationProblems('t', '<p><b>Just enough of resolving forces.</b> A force has two parts.</p>').length, 0);
   assert.equal(notationProblems('t', '<p>Multiply top and bottom by 2.</p>').length, 1);
   assert.deepEqual(notationProblems('simple-harmonic-motion', '<p>The resultant force towards the centre.</p> {m:mv} {m:W=mg} {m:frac(d^2x, dt^2)=-omega^2 x} {m:v^2=omega^2(a^2-x^2)} <div class="q"><p class="qtext">{m:T=kx}</p><ol class="ladder"><li>h</li></ol></div>'), []);
 });

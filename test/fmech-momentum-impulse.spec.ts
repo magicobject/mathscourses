@@ -64,7 +64,7 @@ test.describe('the momentum and impulse page is well formed', () => {
     await page.goto(PAGE_PATH);
     await expect(page.locator('svg.graph-svg[data-figure="collisionLine"]')).toHaveCount(4);
     await expect(page.locator('svg.graph-svg[data-figure="forceDiagram"]')).toHaveCount(1);
-    await expect(page.locator('svg.graph-svg[data-figure="forceGraph"]')).toHaveCount(5);
+    await expect(page.locator('svg.graph-svg[data-figure="forceGraph"]')).toHaveCount(0);
   });
 
   test('the page fits a 320px screen with no sideways scroll, light and dark', async ({ page }) => {

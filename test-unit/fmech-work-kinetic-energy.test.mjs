@@ -55,16 +55,16 @@ const CASES = [
   // lesson 1
   { q: 'force of 36 newtons pushes a sledge', keys: [36 * 9], wrongs: [36 / 9] },
   { q: 'stacker lifts a crate of mass 14 kilograms', keys: [14 * G * 2.5], sig: true, wrongs: [14 * 2.5] },
-  { q: 'boat is pulled along a canal', keys: [250 * 800], wrongs: [250 * 0.8] },
+  { q: 'winch pulls a glider', keys: [250 * 800], wrongs: [250 * 0.8] },
   // lesson 2
-  { q: 'force of 28 newtons acts at 40 degrees', keys: [workAtAngle(28, 12, 40)], sig: true, wrongs: [threeSignificantFigures(28 * 12 * sine(40))] },
+  { q: 'force of 28 newtons acts at 55 degrees', keys: [workAtAngle(28, 12, 55)], sig: true, wrongs: [threeSignificantFigures(28 * 12 * sine(55))] },
   { q: 'wheelbarrow is pushed along horizontal ground', keys: [workAtAngle(35, 14, 90 - 65)], sig: true, wrongs: [threeSignificantFigures(workAtAngle(35, 14, 65))] },
   { q: 'acts at 50 degrees to the direction of movement and does 600 joules', keys: [600 / (30 * cosine(50))], sig: true, wrongs: [600 / 30] },
   // lesson 3
-  { q: 'lift of mass 500 kilograms rises 12 metres', keys: [-500 * G * 12], wrongs: [500 * G * 12] },
+  { q: 'lift of mass 500 kilograms rises 12 metres', keys: [-500 * G * 12], sig: true, wrongs: [500 * G * 12] },
   { q: 'puck slides 4.5 metres across a rough surface', keys: [-0.6 * 4.5], wrongs: [0.6 * 4.5] },
   { q: 'force of 60 newtons acts at 120 degrees', keys: [workAtAngle(60, 5, 120)], wrongs: [-workAtAngle(60, 5, 120)] },
-  { q: 'bucket of mass 25 kilograms is lowered 3 metres', keys: [-25 * G * 3], wrongs: [25 * G * 3] },
+  { q: 'bucket of mass 25 kilograms is lowered 3 metres', keys: [-25 * G * 3], sig: true, wrongs: [25 * G * 3] },
   // lesson 4
   { q: 'runner of mass 62 kilograms', keys: [kineticEnergy(62, 8)], wrongs: [62 * 8 ** 2, 0.5 * 62 * 8] },
   { q: 'bullet of mass 12 grams', keys: [kineticEnergy(0.012, 400)], wrongs: [kineticEnergy(12, 400)] },
@@ -76,7 +76,7 @@ const CASES = [
   { q: 'body of mass 2 kilograms speeds up from 3 to 7', keys: [(kineticEnergy(2, 7) - kineticEnergy(2, 3)) / 5], wrongs: [kineticEnergy(2, 7 - 3) / 5] },
   { q: 'crate of mass 20 kilograms is pushed from rest', keys: [speedFromKineticEnergy(20, (100 - 40) * 5)], sig: true, wrongs: [threeSignificantFigures(speedFromKineticEnergy(20, 100 * 5))] },
   // flip it
-  { q: 'minibus of mass 1200 kilograms', keys: [(kineticEnergy(1200, 18) - kineticEnergy(1200, 12)) / 2700], wrongs: [kineticEnergy(1200, 18 - 12) / 2700] },
+  { q: 'minibus of mass 1400 kilograms', keys: [(kineticEnergy(1400, 18) - kineticEnergy(1400, 12)) / 2800], wrongs: [kineticEnergy(1400, 18 - 12) / 2800] },
   { q: 'constant force of 45 newtons does 1000 joules', keys: [degreesOf(Math.acos(1000 / (45 * 30)))], sig: true, wrongs: [threeSignificantFigures(degreesOf(Math.asin(1000 / (45 * 30))))] },
   { q: 'does 400 joules of work. The force is 25 newtons', keys: [400 / 25], wrongs: [400 * 25] },
   { q: 'rower of mass 85 kilograms', keys: [(kineticEnergy(85, 9) - kineticEnergy(85, 4)) / 34], wrongs: [kineticEnergy(85, 9 - 4) / 34] },
@@ -97,7 +97,7 @@ const CASES = [
   { q: 'speed of the lorry at the end', keys: [Math.sqrt(lorrySpeedSquared)], sig: true, wrongs: [threeSignificantFigures(Math.sqrt((2 * 720000) / 3000))] },
   // exam question 4
   { q: 'kinetic energy of the body at the end of the 6 m', keys: [kineticEnergy(4, 8)], wrongs: [4 * 8 ** 2] },
-  { q: 'value of &alpha;', keys: [degreesOf(Math.acos(kineticEnergy(4, 8) / (35 * 6)))], sig: true, wrongs: [threeSignificantFigures(90 - degreesOf(Math.acos(kineticEnergy(4, 8) / (35 * 6))))] },
+  { q: 'value of theta', keys: [degreesOf(Math.acos(kineticEnergy(4, 8) / (35 * 6)))], sig: true, wrongs: [threeSignificantFigures(90 - degreesOf(Math.acos(kineticEnergy(4, 8) / (35 * 6))))] },
 ];
 
 test('every typed-answer question on the page has a recomputed case, and every case is on the page', () => {
@@ -146,7 +146,7 @@ test('every faded blank is recomputed', () => {
   const startEnergy = kineticEnergy(3, 2);
   const workDone = 14 * 6;
   assert.deepEqual(fadedBlanks, [
-    [exactText(26 * 15), exactText(26 * 0.04 * 1000)],
+    [exactText(480 * 15), exactText(480 * 0.04 * 1000)],
     [threeSignificantFigures(90 * cosine(32)), threeSignificantFigures(76.3 * 25)],
     [exactText(-18 * 14), '0'],
     [exactText(60 ** 2), exactText(kineticEnergy(0.045, 60))],
@@ -164,7 +164,7 @@ test('the faded trailer example gives 1910 whether the cosine part is rounded fi
 test('the numbers printed in the examples, solutions and check-lines are the recomputed ones', () => {
   const printed = [
     // lesson 1
-    [40 * 6, 0], [45 * 7, 0], [12 * G, 1], [12 * G * 3, 1], [26 * 15, 0],
+    [40 * 6, 0], [45 * 7, 0], [12 * G, 1], [12 * G * 3, 1], [480 * 15, 0],
     // lesson 2
     [8 * cosine(30), 2], [8 * sine(30), 0], [40 * cosine(30), 2], [40 * cosine(30) * 12, 1], [workAtAngle(60, 15, 40), 1], [workAtAngle(50, 4, 20), 1], [workAtAngle(50, 4, 70), 1], [90 * cosine(32), 2], [90 * 25 * cosine(32), 0],
     // lesson 3
@@ -200,8 +200,10 @@ test('every exam part has one mark-scheme line per mark', () => {
 
 test('lesson 2 says it is for A-level AQA and the other boards, and the board line says so', () => {
   assert.match(page, /<h2>2\. A force at an angle: only the part along the motion counts<\/h2>/);
-  assert.match(page, /This lesson is for A-level AQA, Edexcel, OCR A and OCR MEI\. AQA&rsquo;s AS course uses a force along or against the motion only/);
-  assert.match(TOPIC_EXTRAS.facts.examBoards, /lesson 2 \(a force at an angle\) is for A-level AQA, Edexcel, OCR A and OCR MEI; AQA AS students can skip it/);
+  assert.match(page, /This lesson is for Edexcel, OCR A and OCR MEI at AS and A-level, and for AQA at A-level only\. AQA&rsquo;s AS course uses a force along or against the motion only: AQA AS students can read the Key idea, then leave out the questions marked &ldquo;force at an angle&rdquo;/);
+  assert.match(TOPIC_EXTRAS.facts.examBoards, /Lesson 2 \(a force at an angle\) is for Edexcel, OCR A and OCR MEI at AS and A-level, and for AQA at A-level only/);
+  assert.match(TOPIC_EXTRAS.facts.examBoards, /leave out the questions marked &ldquo;force at an angle&rdquo;/);
+  assert.equal((page.match(/force at an angle/gi) ?? []).length >= 8, true, 'the dependent questions are tagged');
 });
 
 test('the resolving-forces box is present, links to the A-level Mechanics page, and works one number example', () => {
@@ -255,4 +257,24 @@ test('every ladder says what to do and prints no evaluated number', () => {
   for (const ladder of ladders) {
     assert.doesNotMatch(ladder, /\d\s*[*/^+-]\s*\d[^}]*=\s*-?\d/, `a ladder prints a sum worked out: ${ladder.slice(0, 90)}`);
   }
+});
+
+test('no ladder rung prints a number that only the solution works out', () => {
+  const problems = [];
+  for (const q of questions) {
+    const ladder = (/<ol class="ladder">([\s\S]*?)<\/ol>/.exec(q.block)?.[1] ?? '').replace(/<[^>]+>/g, ' ');
+    const beforeLadder = q.block.slice(0, Math.max(0, q.block.indexOf('<ol class="ladder">')));
+    const given = new Set((`${q.text} ${beforeLadder}`.match(/\d+(?:\.\d+)?/g) ?? []).map(Number));
+    const solution = /<div class="solution">([\s\S]*?)<\/div>/.exec(q.block)?.[1] ?? '';
+    for (const span of solution.matchAll(/\{m:([^{}]*)\}/g)) {
+      for (const part of span[1].split('=').slice(1)) {
+        for (const text of part.match(/\d+(?:\.\d+)?/g) ?? []) {
+          const value = Number(text);
+          if (given.has(value) || (Number.isInteger(value) && value < 10)) continue;
+          if (new RegExp(`(?<![\\d.])${text.replace('.', '\\.')}(?![\\d])`).test(ladder)) problems.push(`${q.text.slice(0, 50)}: the ladder prints ${text}`);
+        }
+      }
+    }
+  }
+  assert.deepEqual(problems, [], problems.join('\n'));
 });

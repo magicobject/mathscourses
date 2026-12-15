@@ -9,7 +9,7 @@ export const TOPIC_EXTRAS = {
       'me:suvat': 'the constant acceleration formula for the speed after a distance, which gives the work-energy principle when it is multiplied by half the mass',
       'me:resolving-forces': 'the part of a force along a direction, which is the part that does work',
     },
-    examBoards: 'Every board: AQA, Edexcel Further Mechanics 1, OCR A and OCR MEI (it is in the minor, and so in the major). It is AS content for all four. AQA&rsquo;s AS course uses a force along or against the motion only, so lesson 2 (a force at an angle) is for A-level AQA, Edexcel, OCR A and OCR MEI; AQA AS students can skip it. Check your own board&rsquo;s specification.',
+    examBoards: 'Every board: AQA, Edexcel Further Mechanics 1, OCR A and OCR MEI (it is in the minor, and so in the major). It is AS content for all four. Lesson 2 (a force at an angle) is for Edexcel, OCR A and OCR MEI at AS and A-level, and for AQA at A-level only: AQA&rsquo;s AS course uses a force along or against the motion only, so AQA AS students can read the Key idea of lesson 2 and leave out the questions marked &ldquo;force at an angle&rdquo;. Check your own board&rsquo;s specification.',
     calculator: { use: 'products, squares and square roots, and cosines and their inverses in lesson 2 and the exam questions' },
     accuracyNotes: 'Work and energy are in joules, forces in newtons, masses in kilograms, distances in metres and speeds in metres per second. Change kilometres per hour to metres per second before using a speed. Type a negative answer with a minus sign, as in -252.',
   },

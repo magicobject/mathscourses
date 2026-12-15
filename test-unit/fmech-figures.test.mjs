@@ -136,7 +136,7 @@ test('forceGraph refuses bad data, as motionGraph does', () => {
 
 const PINNED = {
   collisionLine: '83ecd17ff3fea2e3',
-  collisionLineImpulses: '520d71b998f41893',
+  collisionLineImpulses: 'b5a959a008c92ff2',
   collisionLineWall: 'd193e023fcbd6c4f',
   energyBars: '551bd577f8cff8bb',
   energyBarsHidden: '8138593d74cbc338',
