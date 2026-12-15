@@ -1,0 +1,889 @@
+<main class="book strand-fs-testing" data-calc="scientific" data-book-page="topic" data-topic="difference-of-means">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Hypothesis tests &middot; Part 3</span>
+      <h1>Comparing two means</h1>
+      <p class="lead">A school tries a new way of teaching and wants to know whether it works. One group of pupils is taught the new way and another is taught the old way. Their mean test scores differ, but two samples always differ a little. Is the gap a real difference between the two ways of teaching, or the ordinary wobble of sample means? This page finds how much the difference of two sample means usually varies, and uses it three ways. It tests whether two means differ when the variances are known, and when they are estimated from large samples. It then builds an interval for the difference, and works backwards to the difference that would count as evidence.</p>
+      <p class="where-use"><b>Where you will use this:</b> in the page on paired and two-sample t-tests, which compares two small samples. At university, comparing two groups is the everyday question of experiments.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Statistics</a> <span aria-hidden="true">/</span> <span>Comparing two means</span></nav>
+    {page-facts}
+    <p><b>The letters on this page.</b> For example, a random sample of 50 torch batteries of one brand lasts 21.4 hours on average, and an independent random sample of 60 of another brand lasts 20.1 hours on average. The sample means differ by 1.3 hours. Do the brands really differ, or is that the ordinary wobble of sample means? The first population has variable {m:X}, mean {m:mu_X} and standard deviation {m:sigma_X}. The second has variable {m:Y}, mean {m:mu_Y} and standard deviation {m:sigma_Y}. {m:n_X} and {m:n_Y} are the sizes of the two independent random samples, so each sample has its own size. {m:bar(X)} and {m:bar(Y)} are the sample means as random variables, and {m:bar(x)} and {m:bar(y)} are their values for one pair of samples. {m:x} and {m:y} are values in the two samples. {m:s_X} and {m:s_Y} are the estimates of {m:sigma_X} and {m:sigma_Y} from the samples, each found with divisor one less than its own sample size. {m:D=bar(X)-bar(Y)} is the difference of the sample means as a random variable. {m:E(D)} is its mean and {m:Var(D)} is its variance. {m:Z} is a standard normal variable, with {m:Z sim N(0, 1)}, and {m:z} is a value of it. The test statistic is the value {m:z} worked out from the two samples. {m:H_0} is the null hypothesis and {m:H_1} is the alternative hypothesis.</p>
+    <p><b>What to watch for.</b> In a hypothesis, {m:mu_X} and {m:mu_Y} are the population means, never the sample means. A test never shows that {m:H_0} is true.</p>
+    {/page-facts}
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="34" data-mode="value">
+      <p class="qtext">{m:X} and {m:Y} are independent random variables with {m:Var(X)=9} and {m:Var(Y)=25}. Find {m:Var(X-Y)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The variance of a difference of independent variables follows the rule from the page on combining random variables.</li><li>Does subtracting a variable subtract its variance?</li></ol>
+      <ul class="wrong">
+        <li data-if="-16;16">That subtracts the variances. The variance of a difference of independent variables is the sum of the variances.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:Var(X-Y)=Var(X)+Var(Y)=9+25=34}.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">A random sample of 36 values has {m:s=12}. Find the estimated standard error of the sample mean. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The estimated standard error uses {m:s} and the sample size.</li><li>Which function of the sample size does it use: the size itself, or its square root?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.333;0.33;0.3333;1/3">That divides by 36. The standard error divides by the square root of the sample size.</li>
+        <li data-if="12">That is {m:s}, the spread of single values. The mean of a sample varies less.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(12, sqrt(36))=frac(12, 6)=2}.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="2.4" data-mode="value">
+      <p class="qtext">A random sample of 64 values has a mean of 62.4 and {m:s=8}. For the claim that the population mean is 60, find the test statistic. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Find the estimated standard error first.</li><li>Divide the gap between the sample mean and the claim by it.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.3">That divides by {m:s}, the spread of single values. Divide by the estimated standard error.</li>
+        <li data-if="19.2">That divides by {m:frac(s, n)}, with no square root. The standard error divides by the square root of the sample size.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu=60}. The estimated standard error is {m:frac(8, sqrt(64))=1}, so {m:z=frac(62.4-60, 1)=2.4}.</p>
+      </div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="39.8" data-mode="value">
+      <p class="qtext">A random sample of 100 values has a mean of 41 and {m:s=6}. Find the lower limit of a 95% confidence interval for the population mean. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the estimated standard error from {m:s} and the sample size.</li><li>Which multiple of it gives a 95% interval, and is the lower limit above or below the sample mean?</li></ol>
+      <ul class="wrong">
+        <li data-if="29.2;29.24">That uses {m:s} in place of the estimated standard error. Divide {m:s} by the square root of the sample size first.</li>
+        <li data-if="40;40.01;40.013">That uses 1.645, the value with 5% in one tail. A 95% interval has 2.5% in each tail, which needs a larger multiple.</li>
+      </ul>
+      <div class="solution">
+        <p>The estimated standard error is {m:frac(6, sqrt(100))=0.6}, so the half-width is {m:1.96*0.6=1.176}. The lower limit is {m:41-1.176=39.824}, which is 39.8 to 3 significant figures.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="0.0668" data-mode="value">
+      <p class="qtext">For a standard normal variable {m:Z}, find {m:P(Z < -1.5)}. Give your answer to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Use the normal distribution function of your calculator.</li><li>Which side of the value does the question ask about?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.9332">That is the probability that {m:Z} is above &minus;1.5. The question asks for the probability below it.</li>
+        <li data-if="0.1336">That doubles the tail, as a two-tailed p-value does. This question asks for one tail only.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:P(Z < -1.5)=P(Z > 1.5)=0.0668}, to 4 decimal places.</p>
+      </div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. The difference of two sample means</h2>
+    <p><b>An example first.</b> Take the two torch batteries from the start of the page. One sample of 50 gave a mean of 21.4 hours and the other, of 60, gave 20.1 hours. Another pair of samples would give two different means, and so a different difference. The difference of the sample means is itself a value that wobbles from pair to pair. To judge a gap of 1.3 hours you need to know how much it usually wobbles. That is the standard error of the difference, and it comes from the rules for combining random variables.</p>
+    <div class="key">
+      <p><b>Key idea:</b> take independent random samples of sizes {m:n_X} and {m:n_Y}, and let {m:D=bar(X)-bar(Y)}. Then:</p>
+      <ul class="tick">
+        <li><b>The means subtract:</b> {m:E(D)=mu_X-mu_Y}.</li>
+        <li><b>The variances add,</b> even though the means subtract: {md:Var(D)=frac(sigma_X^2, n_X)+frac(sigma_Y^2, n_Y)}</li>
+        <li>This is the rule {m:Var(X-Y)=Var(X)+Var(Y)} for independent variables, from the page on <a href="linear-combinations.html">combining random variables</a>, with {m:Var(bar(X))=frac(sigma_X^2, n_X)} for each sample mean. Each sample keeps its own size in its own term.</li>
+        <li>The <b>standard error of the difference</b> is the square root of {m:Var(D)}. Never add the two standard deviations, and never subtract the two variances.</li>
+        <li><b>Its shape.</b> If both populations are normal, {m:D} is exactly normal. For two large samples it is approximately normal, by the <a href="central-limit-theorem.html">central limit theorem</a>.</li>
+        <li><b>Independent samples.</b> The samples must be independent: one sample must not tell you anything about the other.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:difference-of-means-curves}<figcaption>The curves of two sample means and of their difference, for the second worked example below. The difference is wider than either sample mean, because the variances add. The hatched part is the case where the sample mean of {m:Y} is the larger.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: the honey jars</h3>
+      <p>A packer fills jars of honey on two lines. The masses, in grams, have {m:sigma_X=6} on the first line and {m:sigma_Y=8} on the second. A random sample of 36 jars is taken from the first line, and an independent random sample of 16 jars from the second. Find the variance and the standard error of {m:D=bar(X)-bar(Y)}.</p>
+      <ol class="steps"><li>For the first sample mean, {m:Var(bar(X))=frac(6^2, 36)=1}. For the second, {m:Var(bar(Y))=frac(8^2, 16)=4}.</li><li>The variances add: {m:Var(D)=1+4=5}.</li><li>The standard error is {m:sqrt(5)=2.236}, to 4 significant figures.</li></ol>
+      <p>Adding the standard errors of the two means, {m:1+2=3}, would give the wrong answer. Only the variances add.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a probability for the difference</h3>
+      <p>The times, in minutes, that users take to finish a task are normal. With the first design, {m:mu_X=10} and {m:sigma_X=4}. With the second, {m:mu_Y=7} and {m:sigma_Y=5}. A random sample of 16 users tries the first design and an independent random sample of 25 tries the second. Find the probability that the sample mean for the first design is less than the sample mean for the second.</p>
+      <ol class="steps"><li>{m:Var(bar(X))=frac(4^2, 16)=1} and {m:Var(bar(Y))=frac(5^2, 25)=1}.</li><li>Both populations are normal, so {m:D=bar(X)-bar(Y)} is normal, with {m:E(D)=10-7=3} and {m:Var(D)=1+1=2}.</li><li>The question asks for {m:P(D<0)}. Standardise: {m:z=frac(0-3, sqrt(2))=-2.121}.</li><li>{m:P(Z<-2.121)=0.0169}, to 4 decimal places.</li></ol>
+      <p>It is unlikely, but possible, that a sample from the better design looks worse.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A joiner cuts planks with two saws. The lengths, in millimetres, have {m:sigma_X=12} for the first saw and {m:sigma_Y=15} for the second. A random sample of 9 planks is cut with the first saw and an independent random sample of 25 with the second. Find the standard error of {m:D=bar(X)-bar(Y)}.</p>
+      <ol class="steps"><li>{m:Var(bar(X))=frac(12^2, 9)=} <span class="blank" data-answers="16">___</span> and {m:Var(bar(Y))=frac(15^2, 25)=} <span class="blank" data-answers="9">___</span>.</li><li>The variances add: {m:Var(D)=16+9=} <span class="blank" data-answers="25">___</span>.</li><li>The standard error is {m:sqrt(25)=} <span class="blank" data-answers="5">___</span> millimetres.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(144, 9)=16}, {m:frac(225, 25)=9}, their sum is 25 and its square root is 5.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the difference of two sample means</h2>
+    <div class="q" data-answers="2.65" data-mode="value">
+      <p class="qtext">The masses of marrows, in grams, have {m:sigma_X=5} in one greenhouse and {m:sigma_Y=7} in another. A random sample of 20 marrows is taken from the first greenhouse, and an independent random sample of 35 from the second. Find {m:Var(bar(X)-bar(Y))}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Find the variance of each sample mean from its own standard deviation and its own sample size.</li><li>Combine them. Does the difference subtract the variances?</li></ol>
+      <ul class="wrong">
+        <li data-if="-0.15;0.15">That subtracts the variances. For a difference of independent sample means the variances add.</li>
+        <li data-if="3.7">That divides both variances by 20. Each sample has its own size: the second term uses 35.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:Var(bar(X))=frac(5^2, 20)=1.25} and {m:Var(bar(Y))=frac(7^2, 35)=1.4}, so {m:Var(D)=1.25+1.4=2.65}.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="1.12" data-mode="value">
+      <p class="qtext">The nitrate levels, in milligrams per litre, have {m:sigma_X=2} in one river and {m:sigma_Y=3} in another. A random sample of 16 water measurements is taken from the first river, and an independent random sample of 9 from the second. Find the standard error of {m:bar(X)-bar(Y)}. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the variance of {m:D} first.</li><li>The standard error is a standard deviation, so what do you do to the variance?</li></ol>
+      <ul class="wrong">
+        <li data-if="1.25">That is the variance of {m:D}. The standard error is its square root.</li>
+        <li data-if="1.5">That adds the two standard errors, {m:frac(2, sqrt(16))} and {m:frac(3, sqrt(9))}. Add the variances, then take the square root.</li>
+        <li data-if="0.866;0.87;0.86603">That subtracts the variances. For a difference the variances add.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:Var(bar(X))=frac(2^2, 16)=0.25} and {m:Var(bar(Y))=frac(3^2, 9)=1}, so {m:Var(D)=1.25} and the standard error is {m:sqrt(1.25)=1.118}, which is 1.12 to 3 significant figures.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="0.8389" data-mode="value">
+      <p class="qtext">The breaking strengths, in newtons, of two yarns are normal, with {m:mu_X=14.2} and {m:sigma_X=1.5} for the first yarn, and {m:mu_Y=13.5} and {m:sigma_Y=2} for the second. A random sample of 9 pieces of the first yarn is tested, and an independent random sample of 16 of the second. Find the probability that the sample mean for the first yarn is greater than the sample mean for the second. Give your answer to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Find the mean and the variance of the difference of the sample means.</li><li>Standardise, then use the normal distribution function. Which side of zero does the question ask about?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.1611">That is the probability that the sample mean for the first yarn is less than the other. The question asks for greater.</li>
+        <li data-if="0.9192">That divides by the variance of the difference. Divide by its standard deviation, the square root of the variance.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:Var(bar(X))=frac(1.5^2, 9)=0.25} and {m:Var(bar(Y))=frac(2^2, 16)=0.25}. {m:D=bar(X)-bar(Y)} is normal with {m:E(D)=14.2-13.5=0.7} and {m:Var(D)=0.5}. So {m:P(D>0)=P(Z>frac(0-0.7, sqrt(0.5)))=P(Z>-0.990)=0.8389}.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which is {m:Var(bar(X)-bar(Y))} for independent random samples of sizes {m:n_X} and {m:n_Y}?</p>
+      <ul class="options">
+        <li data-why="This subtracts the variances. Independent sample means vary in both samples, so the variance of their difference is the sum.">{m:frac(sigma_X^2, n_X)-frac(sigma_Y^2, n_Y)}</li>
+        <li data-why="This uses the size of the first sample for both. Each sample has its own size, in its own term.">{m:frac(sigma_X^2+sigma_Y^2, n_X)}</li>
+        <li data-correct>{m:frac(sigma_X^2, n_X)+frac(sigma_Y^2, n_Y)}</li>
+      </ul>
+      <ol class="ladder"><li>Each sample mean has its own variance.</li><li>Variances of independent variables add, for a sum and for a difference.</li></ol>
+      <div class="solution">
+        <p>{m:Var(bar(X))=frac(sigma_X^2, n_X)} and {m:Var(bar(Y))=frac(sigma_Y^2, n_Y)}, and the variances add.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Both populations are normal, and independent random samples are taken. Which describes {m:D=bar(X)-bar(Y)}?</p>
+      <ul class="options">
+        <li data-why="The mean of a difference is the difference of the means. The means do not add.">Normal, with mean {m:mu_X+mu_Y} and variance {m:frac(sigma_X^2, n_X)+frac(sigma_Y^2, n_Y)}</li>
+        <li data-correct>Normal, with mean {m:mu_X-mu_Y} and variance {m:frac(sigma_X^2, n_X)+frac(sigma_Y^2, n_Y)}</li>
+        <li data-why="The mean is right, but the variances do not subtract. The variance of the difference is the sum.">Normal, with mean {m:mu_X-mu_Y} and variance {m:frac(sigma_X^2, n_X)-frac(sigma_Y^2, n_Y)}</li>
+      </ul>
+      <ol class="ladder"><li>The means subtract, and the variances do something else.</li><li>A difference of independent normal variables is normal.</li></ol>
+      <div class="solution">
+        <p>{m:D} is normal with {m:E(D)=mu_X-mu_Y} and {m:Var(D)=frac(sigma_X^2, n_X)+frac(sigma_Y^2, n_Y)}.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Testing whether two means differ</h2>
+    <p><b>An example first.</b> A teacher thinks that one class takes longer than another to finish a puzzle. A sample from each class has its own mean, and the two means differ. If the classes were really the same, the difference of the sample means would still be rarely exactly zero. What matters is how far the difference is from zero, measured against how much it usually wobbles. The <b>test statistic</b> measures that gap in standard errors of the difference. This lesson takes the case where the standard deviations are known, and the populations are normal.</p>
+    <div class="key">
+      <p><b>Key idea:</b> to test whether two means differ, work out the test statistic from the two samples.</p>
+      <ul class="tick">
+        <li><b>The hypotheses.</b> {m:H_0}: {m:mu_X=mu_Y}, which is the same as {m:mu_X-mu_Y=0}. {m:H_1} is {m:mu_X != mu_Y} for a two-tailed test, or {m:mu_X>mu_Y} or {m:mu_X<mu_Y} for a one-tailed test.</li>
+        <li><b>The test statistic.</b> {md:z=frac(bar(x)-bar(y), "standard error of the difference")} where the standard error of the difference is {md:sqrt(frac(sigma_X^2, n_X)+frac(sigma_Y^2, n_Y))}</li>
+        <li>If {m:H_0} is true, {m:E(D)=0}, so {m:z} is a value of {m:Z sim N(0, 1)}. That is what makes the decision possible. This needs both populations normal with known standard deviations, or large samples.</li>
+        <li><b>The sign.</b> {m:z} is positive when {m:bar(x)} is above {m:bar(y)}, and negative when it is below.</li>
+        <li><b>The decision</b> is as for one mean: a p-value, or a critical value from the table of normal percentage points. Compare the {term:p-value|p-value} with the significance level, or {m:z} with the {term:critical-value|critical value}. For {m:H_1}: {m:mu_X<mu_Y} the critical value is negative.</li>
+        <li><b>The conclusion</b> is written in context, with the wording you know: &ldquo;There is evidence at the 5% level to suggest that &hellip;&rdquo;, or &ldquo;There is not enough evidence at the 5% level to suggest that &hellip;&rdquo;. A {term:two-sample-test|two-sample test} never shows that the two means are equal.</li>
+      </ul>
+    </div>
+    <details class="table-box"><summary>The table of normal percentage points</summary>
+    {table-normal-points}
+    </details>
+    <div class="worked">
+      <h3>Worked example: two classes and a puzzle</h3>
+      <p>The times, in seconds, that students need to finish a puzzle are normal, with {m:sigma_X=12} in the first class and {m:sigma_Y=16} in the second. A random sample of 30 pupils from the first class has a mean of 148, and an independent random sample of 40 pupils from the second has a mean of 142. Test, at the 5% level, whether the mean times differ.</p>
+      <ol class="steps"><li>{m:H_0}: {m:mu_X=mu_Y} and {m:H_1}: {m:mu_X != mu_Y}, because the teacher does not say which class is slower.</li><li>{m:Var(bar(X))=frac(12^2, 30)=4.8} and {m:Var(bar(Y))=frac(16^2, 40)=6.4}, so the standard error of the difference is {m:sqrt(4.8+6.4)=sqrt(11.2)=3.347}.</li><li>The test statistic is {m:z=frac(148-142, 3.347)=1.793}.</li><li>The critical values for two tails at 5% are &plusmn;1.96, and {m:1.793<1.96}, so do not reject {m:H_0}. As a check, the p-value is {m:2 P(Z>1.793)=2*0.0365=0.0730}, which is above 0.05.</li></ol>
+      <p>There is not enough evidence at the 5% level to suggest that the mean times of the two classes differ.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a one-tailed test</h3>
+      <p>The yields, in kilograms per plant, of a crop are normal, with {m:sigma_X=1.8} with a new fertiliser and {m:sigma_Y=1.5} without it. A random sample of 45 plants with the fertiliser has a mean of 12.9, and an independent random sample of 60 plants without it has a mean of 12.3. Test, at the 5% level, whether the fertiliser increases the mean yield.</p>
+      <ol class="steps"><li>{m:H_0}: {m:mu_X=mu_Y} and {m:H_1}: {m:mu_X>mu_Y}.</li><li>{m:Var(bar(X))=frac(1.8^2, 45)=0.072} and {m:Var(bar(Y))=frac(1.5^2, 60)=0.0375}, so the standard error is {m:sqrt(0.1095)=0.3309}.</li><li>The test statistic is {m:z=frac(12.9-12.3, 0.3309)=1.813}.</li><li>The critical value for one tail at 5% is 1.645, and {m:1.813>1.645}, so reject {m:H_0}. The p-value is {m:P(Z>1.813)=0.0349}, which is below 0.05.</li></ol>
+      <p>There is evidence at the 5% level to suggest that the fertiliser increases the mean yield.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The delays, in minutes, of trains on two lines are normal, with {m:sigma_X=3} on the first line and {m:sigma_Y=4} on the second. A random sample of 25 trains on the first line has a mean delay of 14.3, and an independent random sample of 25 on the second has a mean of 17.0. Test, at the 5% level, whether the first line has the smaller mean delay.</p>
+      <ol class="steps"><li>{m:H_0}: {m:mu_X=mu_Y} and {m:H_1}: {m:mu_X<mu_Y}. {m:Var(bar(X))=frac(3^2, 25)=} <span class="blank" data-answers="0.36">___</span> and {m:Var(bar(Y))=frac(4^2, 25)=} <span class="blank" data-answers="0.64">___</span>.</li><li>The standard error of the difference is {m:sqrt(0.36+0.64)=} <span class="blank" data-answers="1">___</span>.</li><li>The test statistic is {m:z=frac(14.3-17.0, 1)=} <span class="blank" data-answers="-2.7">___</span>.</li><li>The critical value for one tail at 5% is &minus;1.645, and the statistic is below it, so reject {m:H_0}. There is evidence at the 5% level to suggest that the first line has the smaller mean delay.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(9, 25)=0.36}, {m:frac(16, 25)=0.64}, the standard error is 1 and {m:z=frac(-2.7, 1)=-2.7}, which is below &minus;1.645.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: testing whether two means differ</h2>
+    <div class="q" data-answers="-2.26" data-mode="value">
+      <p class="qtext">The crossing times, in minutes, of two water taxi routes are normal, with {m:sigma_X=7} on the first route and {m:sigma_Y=6} on the second. A random sample of 50 crossings on the first route has a mean of 42.5, and an independent random sample of 40 on the second has a mean of 45.6. Find the test statistic for {m:H_0}: {m:mu_X=mu_Y}. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the standard error of the difference from the two variances and the two sample sizes.</li><li>Divide the difference of the sample means by it, keeping the sign.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1.65;-1.649">That divides by the variance of the difference. Divide by its square root, the standard error.</li>
+        <li data-if="-1.6;-1.599">That adds the two standard errors of the sample means. Add the variances, then take the square root.</li>
+        <li data-if="2.26">That has the wrong sign. The first sample mean is below the second, so the statistic is negative.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu_X=mu_Y}. {m:Var(bar(X))=frac(7^2, 50)=0.98} and {m:Var(bar(Y))=frac(6^2, 40)=0.9}, so the standard error is {m:sqrt(1.88)=1.3711}. Then {m:z=frac(42.5-45.6, 1.3711)=-2.2609}, which is &minus;2.26 to 3 significant figures.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="0.1077" data-mode="value">
+      <p class="qtext">The queueing times, in minutes, at two post offices are normal, with {m:sigma_X=8} at the first and {m:sigma_Y=9} at the second. A random sample of 64 customers at the first has a mean of 11.9, and an independent random sample of 36 at the second has a mean of 9.0. Find the p-value of a test of whether the mean queueing times differ. Give your answer to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Find the test statistic from the standard error of the difference.</li><li>Is the test one-tailed or two-tailed? Count the tails to match.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0538">That is one tail only. The question asks whether the means differ, which is a two-tailed test.</li>
+        <li data-if="0.8923">That is the probability of a result less extreme than this one. The p-value is the probability of one at least as extreme.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu_X=mu_Y} and {m:H_1}: {m:mu_X != mu_Y}. {m:Var(bar(X))=frac(8^2, 64)=1} and {m:Var(bar(Y))=frac(9^2, 36)=2.25}, so the standard error is {m:sqrt(3.25)=1.8028} and {m:z=frac(11.9-9.0, 1.8028)=1.6086}. The p-value is {m:2 P(Z>1.6086)=2*0.05385=0.1077}.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A two-tailed test of the equality of two population means is made at the 1% level, using the standard normal distribution. Which are the critical values?</p>
+      <ul class="options">
+        <li data-why="Those cut off 1% in one tail only, so 2% in all. A two-tailed test at 1% puts 0.5% in each tail.">&plusmn;2.326</li>
+        <li data-correct>&plusmn;2.576</li>
+        <li data-why="Those cut off 2.5% in each tail, which is a two-tailed test at 5%. A test at 1% needs values further from 0.">&plusmn;1.960</li>
+      </ul>
+      <ol class="ladder"><li>The 1% is shared between the two tails.</li><li>Use the table of normal percentage points, for the value with half of that in the upper tail.</li></ol>
+      <div class="solution">
+        <p>The value with 0.005 above it is 2.576, so the critical values are &plusmn;2.576.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A farmer thinks that the mean milk yield of one breed of cow, {m:mu_X}, is greater than that of another breed, {m:mu_Y}. Which is the alternative hypothesis?</p>
+      <ul class="options">
+        <li data-why="That puts the claim the wrong way round. The farmer thinks breed X gives more, not less.">{m:mu_X<mu_Y}</li>
+        <li data-why="Equality is the null hypothesis, the value to be tested. The alternative holds the claim.">{m:mu_X=mu_Y}</li>
+        <li data-correct>{m:mu_Y<mu_X}</li>
+      </ul>
+      <ol class="ladder"><li>The null hypothesis says there is no difference, so it is not the alternative.</li><li>The farmer&rsquo;s claim has a direction. Which side is larger?</li></ol>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu_X=mu_Y} and {m:H_1}: {m:mu_X>mu_Y}, which is the same as {m:mu_Y<mu_X}. It is a one-tailed test.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A test of {m:H_0}: {m:mu_X=mu_Y} against {m:H_1}: {m:mu_X<mu_Y} at the 5% level gives {m:z=-1.2}. What is the decision?</p>
+      <ul class="options">
+        <li data-why="The critical value is &minus;1.645, and &minus;1.2 is not below it. The statistic is not in the critical region.">Reject {m:H_0}, because {m:z} is negative</li>
+        <li data-correct>Do not reject {m:H_0}, because &minus;1.2 is above &minus;1.645</li>
+        <li data-why="A negative value is expected when the alternative hypothesis says the first mean is smaller. The sign is not the reason. The size of the test statistic against the critical value is.">Do not reject {m:H_0}, because {m:z} is negative</li>
+      </ul>
+      <ol class="ladder"><li>For a lower-tail test the critical value is negative.</li><li>Reject only if {m:z} is below it.</li></ol>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu_X=mu_Y}. The critical value for one tail at 5% is &minus;1.645, and {m:-1.2>-1.645}, so do not reject {m:H_0}.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Large samples with unknown variances</h2>
+    <p><b>An example first.</b> A transport firm compares the journey times on two routes. Nobody knows the standard deviation of every journey on either route, and the times are skewed by a few very long journeys. This is the situation of the page on <a href="large-sample-tests.html">testing a mean with a large sample</a>, with two samples instead of one. The same two changes work: each standard deviation is replaced by its estimate, and the central limit theorem makes each sample mean close to normal.</p>
+    <div class="key">
+      <p><b>Key idea:</b> with two large independent random samples, replace {m:sigma_X} and {m:sigma_Y} by {m:s_X} and {m:s_Y}.</p>
+      <ul class="tick">
+        <li>{md:z=frac(bar(x)-bar(y), sqrt(frac(s_X^2, n_X)+frac(s_Y^2, n_Y)))}</li>
+        <li>If {m:H_0}: {m:mu_X=mu_Y} is true, {m:z} is approximately a value of {m:Z sim N(0, 1)}. The decision is made as in lesson 2, and the result is approximate.</li>
+        <li><b>The assumptions.</b> The two samples are random and independent. Each is large, so that each sample mean is approximately normal and each {m:s} is close to its {m:sigma}. The populations need not be normal.</li>
+        <li><b>From totals.</b> For each sample, {m:s^2=frac(1, n-1) (sum x^2 - frac((sum x)^2, n))}, with that sample&rsquo;s own {m:n}. Work out {m:s_X^2} and {m:s_Y^2} separately.</li>
+        <li>If a sample is small and its population is not known to be normal, the test of this page should not be used.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a full test with its assumptions</h3>
+      <p>The journey times, in minutes, on two routes have unknown shape and unknown standard deviation. A random sample of 120 journeys on the first route has a mean of 35.2 and {m:s_X=7.5}. An independent random sample of 100 journeys on the second has a mean of 33.1 and {m:s_Y=6.4}. Test, at the 5% level, whether the mean journey times differ, and state the assumptions.</p>
+      <ol class="steps"><li>{m:H_0}: {m:mu_X=mu_Y} and {m:H_1}: {m:mu_X != mu_Y}.</li><li>Assumptions: the samples are random and independent, and both are large, so each sample mean is approximately normal by the central limit theorem. The estimates {m:s_X} and {m:s_Y} stand in for the unknown standard deviations.</li><li>{m:frac(7.5^2, 120)=0.46875} and {m:frac(6.4^2, 100)=0.4096}, so the standard error is {m:sqrt(0.87835)=0.9372}.</li><li>The test statistic is {m:z=frac(35.2-33.1, 0.9372)=2.2407}. This is above 1.96, so reject {m:H_0}.</li></ol>
+      <p>There is evidence at the 5% level to suggest that the mean journey times of the two routes differ. This is approximate, because it relies on the central limit theorem and on {m:s_X} and {m:s_Y} for the standard deviations.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from totals</h3>
+      <p>A firm thinks that one team of its call centre handles calls faster than another. The call lengths, in minutes, of a random sample of 40 calls to the first team have {m:sum x=1480} and {m:sum x^2=55384}. For an independent random sample of 50 calls to the second team, {m:sum y=1760} and {m:sum y^2=63177}. Test, at the 5% level, whether the first team has the greater mean call length.</p>
+      <ol class="steps"><li>{m:H_0}: {m:mu_X=mu_Y} and {m:H_1}: {m:mu_X>mu_Y}. The sample means are {m:bar(x)=frac(1480, 40)=37} and {m:bar(y)=frac(1760, 50)=35.2}.</li><li>For the first sample, {m:55384-frac(1480^2, 40)=624}, so {m:s_X^2=frac(624, 39)=16}. For the second, {m:63177-frac(1760^2, 50)=1225}, so {m:s_Y^2=frac(1225, 49)=25}.</li><li>The standard error is {m:sqrt(frac(16, 40)+frac(25, 50))=sqrt(0.9)=0.9487}.</li><li>The test statistic is {m:z=frac(37-35.2, 0.9487)=1.897}, which is above the critical value 1.645, so reject {m:H_0}.</li></ol>
+      <p>There is evidence at the 5% level to suggest that the first team has the greater mean call length.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Pupils in two year groups are asked how many minutes they spend on homework in an evening. A random sample of 225 pupils from the first year group has a mean of 41.6 and {m:s_X=15}. An independent random sample of 80 pupils from the second has a mean of 45.8 and {m:s_Y=10}. Test, at the 1% level, whether the first year group has the smaller mean. Both samples are random and large.</p>
+      <ol class="steps"><li>{m:H_0}: {m:mu_X=mu_Y} and {m:H_1}: {m:mu_X<mu_Y}. {m:frac(15^2, 225)=} <span class="blank" data-answers="1">___</span> and {m:frac(10^2, 80)=} <span class="blank" data-answers="1.25">___</span>.</li><li>The standard error is {m:sqrt(1+1.25)=sqrt(2.25)=} <span class="blank" data-answers="1.5">___</span>.</li><li>The test statistic is {m:z=frac(41.6-45.8, 1.5)=} <span class="blank" data-answers="-2.8">___</span>.</li><li>The critical value for one tail at 1% is &minus;2.326, and the statistic is below it, so reject {m:H_0}. There is evidence at the 1% level to suggest that the first year group has the smaller mean, approximately.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(225, 225)=1}, {m:frac(100, 80)=1.25}, the standard error is 1.5 and {m:frac(-4.2, 1.5)=-2.8}, which is below &minus;2.326.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: large samples with unknown variances</h2>
+    <div class="q" data-answers="-2.61" data-mode="value">
+      <p class="qtext">The daily electricity use, in kilowatt-hours, of households is recorded in two towns. A random sample of 75 households in the first town has a mean of 41.2 and {m:s_X=9.6}. An independent random sample of 90 households in the second has a mean of 44.9 and {m:s_Y=8.4}. Find the test statistic for {m:H_0}: {m:mu_X=mu_Y}. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the standard error from the two estimates and the two sample sizes.</li><li>Divide the difference of the sample means by it, keeping the sign.</li></ol>
+      <ul class="wrong">
+        <li data-if="-5.55;-5.548">That subtracts the two variances under the square root. For a difference the variances add.</li>
+        <li data-if="-1.86;-1.856">That adds the two standard errors of the sample means. Add the variances, then take the square root.</li>
+        <li data-if="-2.51;-2.512">That divides both variances by 75. Each sample has its own size: the second term uses 90.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu_X=mu_Y}. {m:frac(9.6^2, 75)=1.2288} and {m:frac(8.4^2, 90)=0.784}, so the standard error is {m:sqrt(2.0128)=1.4187}. Then {m:z=frac(41.2-44.9, 1.4187)=-2.6080}, which is &minus;2.61 to 3 significant figures.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="0.632" data-mode="value">
+      <p class="qtext">The masses of melons, in kilograms, are recorded on two farms. A random sample of 100 melons from the first has {m:s_X=3.6}. An independent random sample of 75 melons from the second has {m:s_Y=4.5}. Find the estimated standard error of {m:bar(X)-bar(Y)}. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the estimated variance of each sample mean from its own estimate and its own sample size.</li><li>Combine them, then take a square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.88;0.8796">That adds the two standard errors of the sample means. Add the variances, then take the square root.</li>
+        <li data-if="0.4;0.3996">That is the estimated variance of the difference. The standard error is its square root.</li>
+        <li data-if="0.576;0.58;0.5763">That divides both variances by 100. Each sample has its own size: the second term uses 75.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(3.6^2, 100)=0.1296} and {m:frac(4.5^2, 75)=0.27}, so the estimated variance is 0.3996 and the standard error is {m:sqrt(0.3996)=0.6321}, which is 0.632 to 3 significant figures.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="0.0246" data-mode="value">
+      <p class="qtext">The 5 km times, in minutes, of runners in two clubs are recorded. A random sample of 60 runners from the first club has a mean of 29.3 and {m:s_X=5.4}. An independent random sample of 55 runners from the second has a mean of 27.5 and {m:s_Y=4.4}. Find the p-value of a test of whether the first club has the greater mean time. Give your answer to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Find the test statistic from the estimated standard error of the difference.</li><li>The alternative hypothesis has a direction, so how many tails does the p-value use?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0493">That doubles the tail, as a two-tailed test does. The question asks whether the first club has the greater mean, which is one-tailed.</li>
+        <li data-if="0.9754">That is the probability of a result less extreme than this one. The p-value is the probability of one at least as extreme.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu_X=mu_Y} and {m:H_1}: {m:mu_X>mu_Y}. {m:frac(5.4^2, 60)=0.486} and {m:frac(4.4^2, 55)=0.352}, so the standard error is {m:sqrt(0.838)=0.9154} and {m:z=frac(29.3-27.5, 0.9154)=1.9663}. The p-value is {m:P(Z>1.9663)=0.0246}.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which pair of samples can be compared with the test of this lesson? The populations have unknown shape and unknown standard deviations, and the samples are independent and random.</p>
+      <ul class="options">
+        <li data-why="Both samples are small, so the sample means need not be close to normal, and each s can be far from its sigma. The conditions are not met.">Samples of 9 and 12 values</li>
+        <li data-why="One sample is small. The sample mean of 8 values need not be close to normal when the population is skewed, so the conditions are not met.">Samples of 8 and 150 values</li>
+        <li data-correct>Samples of 140 and 160 values</li>
+      </ul>
+      <ol class="ladder"><li>The test needs both samples to be large.</li><li>Which pair has two large samples?</li></ol>
+      <div class="solution">
+        <p>With two large samples, each sample mean is approximately normal and each {m:s} is close to its {m:sigma}.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which assumption is needed for the large-sample test of two means?</p>
+      <ul class="options">
+        <li data-why="The central limit theorem makes the sample means close to normal, so the populations need not be normal.">Both populations must be normal</li>
+        <li data-correct>The two samples must be random, independent and large</li>
+        <li data-why="The variances are not known here. The estimates from the samples stand in for them.">The two population variances must be known exactly</li>
+      </ul>
+      <ol class="ladder"><li>What does the central limit theorem let you avoid assuming?</li><li>What do the estimates {m:s_X} and {m:s_Y} replace?</li></ol>
+      <div class="solution">
+        <p>The samples are random, independent and large, and {m:s_X} and {m:s_Y} stand in for the unknown standard deviations.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. A confidence interval for the difference</h2>
+    <p><b>An example first.</b> A test says only whether a difference is evidence, yes or no. Often you want to know how big the difference could be. In the batteries example the sample means differ by 1.3 hours, but the true difference could be a little more or a little less. An interval for {m:mu_X-mu_Y} gives the range of differences that the samples are consistent with. It is built as on the page about <a href="confidence-intervals.html">confidence intervals</a>, with the difference of the sample means in the centre.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a confidence interval for {m:mu_X-mu_Y} is the difference of the sample means, plus and minus a multiple of its standard error.</p>
+      <ul class="tick">
+        <li>{md:(bar(x)-bar(y)) +- z sqrt(frac(sigma_X^2, n_X)+frac(sigma_Y^2, n_Y))}</li>
+        <li>With estimates, use {m:s_X} and {m:s_Y} for large samples. The multiple {m:z} is 1.645 for a 90% interval, 1.96 for a 95% interval and 2.576 for a 99% interval, from the table of normal percentage points.</li>
+        <li><b>It agrees with the test.</b> A two-tailed test of {m:H_0}: {m:mu_X=mu_Y} at the 5% level rejects exactly when 0 is outside the 95% interval. At the 1% level, use the 99% interval.</li>
+        <li><b>Reading it.</b> If both limits are positive, the samples suggest that {m:mu_X} is larger. If 0 is inside, 0 is a difference the samples are consistent with, so there is not enough evidence of a difference. That does not show the means are equal.</li>
+        <li><b>What the level means.</b> In the long run, 95% of intervals built this way catch the true difference. It is not a 95% chance for one finished interval.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an interval for the difference</h3>
+      <p>The yields of two varieties of wheat are recorded. A random sample of 64 plots of the first variety has a mean of 52.4 and {m:s_X=9.6}. An independent random sample of 81 plots of the second has a mean of 48.9 and {m:s_Y=10.8}. Find a 95% confidence interval for {m:mu_X-mu_Y}, and say what it shows.</p>
+      <ol class="steps"><li>{m:frac(9.6^2, 64)=1.44} and {m:frac(10.8^2, 81)=1.44}, so the standard error is {m:sqrt(2.88)=1.697}.</li><li>The difference of the sample means is {m:52.4-48.9=3.5}, and the half-width is {m:1.96*1.697=3.326}.</li><li>The interval is {m:3.5-3.326} to {m:3.5+3.326}, which is 0.17 to 6.83, to 2 decimal places.</li></ol>
+      <p>Both limits are positive and 0 is outside the interval, so a two-tailed test at the 5% level would reject {m:H_0}: {m:mu_X=mu_Y}. There is evidence at the 5% level that the first variety has the greater mean yield.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the level changes the answer</h3>
+      <p>Pupils taught by two methods sit the same test. A random sample of 100 pupils taught the first way has a mean of 71.2 and {m:s_X=8}. An independent random sample of 100 taught the second way has a mean of 69.0 and {m:s_Y=6}. Find the 95% and the 99% confidence intervals for {m:mu_X-mu_Y}, and decide whether each shows a difference.</p>
+      <ol class="steps"><li>{m:frac(8^2, 100)=0.64} and {m:frac(6^2, 100)=0.36}, so the standard error is {m:sqrt(1)=1}. The difference of the sample means is {m:71.2-69.0=2.2}.</li><li>The 95% interval is {m:2.2 +- 1.96*1}, which is 0.24 to 4.16. It excludes 0.</li><li>The 99% interval is {m:2.2 +- 2.576*1}, which is &minus;0.376 to 4.776. It includes 0.</li></ol>
+      <p>At the 5% level there is evidence of a difference. At the 1% level there is not enough. A wider interval is a more cautious claim, so the decision can depend on the level.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Download speeds, in megabits per second, are recorded for two broadband providers. A random sample of 100 connections from the first provider has a mean of 38.4 and {m:s_X=4}. An independent random sample of 100 from the second has a mean of 36.5 and {m:s_Y=3}. Find a 90% confidence interval for {m:mu_X-mu_Y}.</p>
+      <ol class="steps"><li>{m:frac(4^2, 100)=0.16} and {m:frac(3^2, 100)=0.09}, so the standard error is {m:sqrt(0.25)=} <span class="blank" data-answers="0.5">___</span>.</li><li>The half-width is {m:1.645*0.5=} <span class="blank" data-answers="0.8225">___</span>, and the difference of the sample means is {m:38.4-36.5=1.9}.</li><li>The lower limit is {m:1.9-0.8225=} <span class="blank" data-answers="1.0775">___</span> and the upper limit is {m:1.9+0.8225=} <span class="blank" data-answers="2.7225">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The standard error is {m:sqrt(0.25)=0.5}, the half-width is 0.8225, and the interval is 1.0775 to 2.7225. It excludes 0.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a confidence interval for the difference</h2>
+    <div class="q" data-answers="1.99" data-mode="value">
+      <p class="qtext">The lifetimes, in hours, of light bulbs from two suppliers are recorded. A random sample of 100 bulbs from the first supplier has a mean of 1203.1 and {m:s_X=8.4}. An independent random sample of 80 bulbs from the second has a mean of 1199.0 and {m:s_Y=6}. Find the lower limit of a 95% confidence interval for {m:mu_X-mu_Y}. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the estimated standard error of the difference of the sample means.</li><li>Which multiple of it gives a 95% interval, and is the lower limit above or below the difference of the sample means?</li></ol>
+      <ul class="wrong">
+        <li data-if="2.33;2.332">That uses 1.645, the value with 5% in one tail. A 95% interval has 2.5% in each tail, which needs a larger multiple.</li>
+        <li data-if="6.21;6.207">That is the upper limit. The lower limit subtracts the half-width.</li>
+      </ul>
+      <div class="solution">
+        <p>The estimated standard error is {m:sqrt(frac(8.4^2, 100)+frac(6^2, 80))=sqrt(1.1556)=1.0750}. The difference of the sample means is {m:1203.1-1199.0=4.1}, so the lower limit is {m:4.1-1.96*1.0750=1.9930}, which is 1.99 to 3 significant figures.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="4.44" data-mode="value">
+      <p class="qtext">Two shifts at a bottling plant are compared. A random sample of 120 bottles from the first shift has a mean of 502.6 ml and {m:s_X=5.5}. An independent random sample of 90 bottles from the second has a mean of 500.0 ml and {m:s_Y=4.8}. Find the upper limit of a 99% confidence interval for {m:mu_X-mu_Y}. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the estimated standard error of the difference of the sample means.</li><li>Which multiple of it gives a 99% interval, and which limit does the question ask for?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.764;0.76;0.7638">That is the lower limit. The upper limit adds the half-width.</li>
+        <li data-if="4;3.997">That uses 1.96, the multiple for a 95% interval. A 99% interval needs a larger multiple.</li>
+      </ul>
+      <div class="solution">
+        <p>The estimated standard error is {m:sqrt(frac(5.5^2, 120)+frac(4.8^2, 90))=sqrt(0.50808)=0.7128}. The difference of the sample means is {m:502.6-500.0=2.6}, so the upper limit is {m:2.6+2.576*0.7128=4.4362}, which is 4.44 to 3 significant figures.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A 95% confidence interval for {m:mu_X-mu_Y} is &minus;0.4 to 3.2. What is the decision of a two-tailed test of {m:H_0}: {m:mu_X=mu_Y} at the 5% level?</p>
+      <ul class="options">
+        <li data-why="The interval includes 0, so 0 is a difference the samples are consistent with. That means the test does not reject.">Reject {m:H_0}, because the interval is mostly positive</li>
+        <li data-correct>Do not reject {m:H_0}, because 0 is inside the interval</li>
+        <li data-why="A value inside the interval is consistent with the samples, so it is not rejected. It does not show that the means are equal either.">Reject {m:H_0}, because 0 is inside the interval</li>
+      </ul>
+      <ol class="ladder"><li>Is 0 between the two limits?</li><li>What does the interval say about values inside it?</li></ol>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu_X=mu_Y}. The value 0 is between &minus;0.4 and 3.2, so do not reject {m:H_0}.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A 95% confidence interval for {m:mu_X-mu_Y} is 0.9 to 3.5. Which conclusion is correct?</p>
+      <ul class="options">
+        <li data-why="The interval is a range of plausible differences. It does not say the true difference is 2.2 or that the means are equal.">The two means are probably equal</li>
+        <li data-correct>There is evidence at the 5% level that the means differ, with {m:mu_X} the larger</li>
+        <li data-why="The 95% describes the method, in the long run, not the chance for this one interval. And the interval is about the difference of the means, not about single values.">There is a 95% probability that every value of {m:X} is above every value of {m:Y}</li>
+      </ul>
+      <ol class="ladder"><li>Is 0 inside the interval?</li><li>Is the interval about single values or about the difference of the means?</li></ol>
+      <div class="solution">
+        <p>Both limits are positive, so 0 is outside the interval. A two-tailed test at 5% would reject, and {m:mu_X} is the larger.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from a decision back to the difference</h2>
+    <p>So far you have started with two samples and reached a decision. Now turn it round.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the two sample means, the standard deviations and the sample sizes, the test statistic and the decision.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the decision, the difference of the sample means that would be significant, or the sample size that would make a given difference significant.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> {m:H_0} is rejected when {m:z} reaches the critical value, so work back from that.</p>
+      <ul class="tick">
+        <li>For {m:H_1}: {m:mu_X>mu_Y}, reject when {m:bar(x)-bar(y)} is above the critical value multiplied by the standard error of the difference. For {m:H_1}: {m:mu_X<mu_Y}, reject when it is below the negative of that. For a two-tailed test, reject when the difference is beyond it in either direction.</li>
+        <li>For two samples of the same size {m:n} and the same {m:s}, the variance of the difference is {m:frac(2 s^2, n)}. A difference {m:"g"} is significant when {m:frac("g", s sqrt(frac(2, n)))} reaches the critical value, so solve for {m:n} and round up.</li>
+        <li>Larger samples make the standard error smaller, so a smaller difference is enough.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the least difference that is significant</h3>
+      <p>A baker tests two ovens. The baking times of a random sample of 100 loaves in the first oven and an independent random sample of 100 in the second are to be compared, with {m:s_X=6} and {m:s_Y=8} expected. The baker thinks the first oven is slower. At the 5% level, find the least value of {m:bar(x)-bar(y)} that rejects {m:H_0}: {m:mu_X=mu_Y}.</p>
+      <ol class="steps"><li>{m:H_1}: {m:mu_X>mu_Y}. The standard error is {m:sqrt(frac(6^2, 100)+frac(8^2, 100))=sqrt(1)=1}.</li><li>Reject when {m:z>1.645}, that is {m:bar(x)-bar(y)>1.645*1=1.645}.</li><li>So any difference of the sample means above 1.645 minutes rejects {m:H_0}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the sample size that makes a gap significant</h3>
+      <p>Two diets are tested on two groups of the same size {m:n}, with {m:s=6} expected in each group. Find the least {m:n} for which a difference of 2 kilograms between the sample means is significant in a two-tailed test at the 5% level.</p>
+      <ol class="steps"><li>The gap is significant when {m:frac(2, 6 sqrt(frac(2, n)))>1.96}, that is {m:sqrt(frac(n, 2))>frac(1.96*6, 2)=5.88}.</li><li>So {m:frac(n, 2)>5.88^2=34.5744}, and {m:n>69.1488}.</li><li>The sample size is a whole number and must be at least this, so round up: the least {m:n} is 70.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Two sports drinks are compared. A random sample of 100 athletes takes the first drink and an independent random sample of 80 takes the second, with {m:s_X=8} and {m:s_Y=8} expected. Their heart rates are measured. At the 1% level, find the greatest value of {m:bar(x)-bar(y)} that rejects {m:H_0}: {m:mu_X=mu_Y} in favour of {m:H_1}: {m:mu_X<mu_Y}.</p>
+      <ol class="steps"><li>The variance of the difference is {m:frac(8^2, 100)+frac(8^2, 80)=} <span class="blank" data-answers="1.44">___</span>, so the standard error is its square root, <span class="blank" data-answers="1.2">___</span>.</li><li>The critical value for one tail at 1% is &minus;2.326, so reject when {m:z<-2.326}.</li><li>So {m:bar(x)-bar(y)} must be below &minus;2.326 times the standard error, which is <span class="blank" data-answers="-2.7912">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(64, 100)+frac(64, 80)=0.64+0.8=1.44}, the standard error is 1.2 and {m:-2.326*1.2=-2.7912}, so any difference below &minus;2.7912 rejects {m:H_0}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="2.38" data-mode="value">
+      <p class="qtext">Two petrol additives are compared on the distance, in miles per gallon, a car travels. A random sample of 60 cars is to use the first additive and an independent random sample of 75 the second, with {m:s_X=9} and {m:s_Y=7.5} expected. The makers of the first additive think it improves the distance. At the 5% level, find the least value of {m:bar(x)-bar(y)} that rejects {m:H_0}: {m:mu_X=mu_Y}. Give your answer to 2 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Find the standard error of the difference first.</li><li>Multiply it by the critical value for one tail at 5%.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.84;2.8403">That uses 1.96, the two-tailed value. This test is one-tailed, so the value is 1.645.</li>
+        <li data-if="3.45;3.4545">That multiplies by the variance of the difference. The standard error is its square root.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu_X=mu_Y} and {m:H_1}: {m:mu_X>mu_Y}. The standard error is {m:sqrt(frac(9^2, 60)+frac(7.5^2, 75))=sqrt(2.1)=1.4491}, so reject when {m:bar(x)-bar(y) > 1.645*1.4491=2.3838}, which is 2.38 to 2 decimal places.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="38" data-mode="value">
+      <p class="qtext">A pharmacy compares the recovery times, in days, of patients on two treatments, with two groups of the same size {m:n} and {m:s=5.5} expected in each. Find the least {m:n} for which a difference of 2.5 days between the sample means is significant in a two-tailed test at the 5% level. Type the whole number.</p>
+      <ol class="ladder"><li>Write the variance of the difference in terms of {m:n}.</li><li>Solve the inequality for {m:n}, then decide whether to round up or down.</li></ol>
+      <ul class="wrong">
+        <li data-if="37;37.2;37.19;37.186688">That is the bound itself, or rounded down. A sample size must be at least the bound, so round up.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu_X=mu_Y}. The gap is significant when {m:frac(2.5, 5.5 sqrt(frac(2, n)))>1.96}, so {m:frac(n, 2)>(frac(1.96*5.5, 2.5))^2=18.593} and {m:n>37.19}. The least whole number is 38.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="-2.28" data-mode="value">
+      <p class="qtext">Two kinds of brake pad are compared on their wear life, in thousands of kilometres. A random sample of 45 of the first kind and an independent random sample of 70 of the second are to be tested, with {m:s_X=4.8} and {m:s_Y=5.6} expected. The makers of the second kind think it lasts longer. At the 1% level, find the greatest value of {m:bar(x)-bar(y)} that rejects {m:H_0}: {m:mu_X=mu_Y} in favour of {m:H_1}: {m:mu_X<mu_Y}. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the standard error of the difference first.</li><li>Is the critical value for this alternative positive or negative?</li></ol>
+      <ul class="wrong">
+        <li data-if="-1.61;-1.612">That uses 1.645, the value for 5% in one tail. This test is at the 1% level, which needs a larger multiple.</li>
+        <li data-if="-2.23;-2.23296">That multiplies by the variance of the difference. The standard error is its square root.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu_X=mu_Y} and {m:H_1}: {m:mu_X<mu_Y}. The standard error is {m:sqrt(frac(4.8^2, 45)+frac(5.6^2, 70))=sqrt(0.96)=0.9798}, so reject when {m:bar(x)-bar(y) < -2.326*0.9798=-2.2790}, which is &minus;2.28 to 3 significant figures.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A test compares two means, with the same standard deviations as before. Both sample sizes are made four times as large. What happens to the least difference of sample means that rejects {m:H_0}, at the same level?</p>
+      <ul class="options">
+        <li data-why="The standard error falls with the square root of the sample size, not with the sample size.">It is four times smaller</li>
+        <li data-correct>It is half as large</li>
+        <li data-why="Larger samples make the standard error smaller, so a smaller difference is enough.">It stays the same</li>
+      </ul>
+      <ol class="ladder"><li>The standard error of the difference has the sample sizes under a square root.</li><li>What is the square root of 4 times the variance?</li></ol>
+      <div class="solution">
+        <p>The variance of the difference is divided by 4, so the standard error is halved, and so is the least difference that rejects.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ann says:</b> {m:sigma_X=6}, {m:n_X=9}, {m:sigma_Y=4} and {m:n_Y=16}, so, because {m:D} is a difference, {m:Var(D)=frac(36, 9)-frac(16, 16)=3}. What went wrong?</p>
+      <ul class="options">
+        <li data-why="The sizes are used correctly: 9 goes with the first sample and 16 with the second. The slip is in the sign.">She used the wrong sample size in each term</li>
+        <li data-correct>She subtracted the variances. They add, so {m:Var(D)=4+1=5}</li>
+        <li data-why="The variance of a sample mean is the variance divided by the sample size, not the standard deviation.">She should have divided the standard deviations by the sizes</li>
+      </ul>
+      <ol class="ladder"><li>The means subtract. What happens to the variances?</li><li>A difference of two wobbling values wobbles more, not less.</li></ol>
+      <div class="solution">
+        <p>The variances of independent sample means add, even for a difference: {m:Var(D)=4+1=5}.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ben says:</b> the standard error of {m:D} is {m:frac(sigma_X, sqrt(n_X))+frac(sigma_Y, sqrt(n_Y))}, which is {m:2+1=3} when the two variances of the sample means are 4 and 1. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He added the standard errors of the two sample means. He should add the variances, 5, and then take the square root</li>
+        <li data-why="The standard error is a standard deviation, so it is the square root of a variance, not the variance itself.">He should have used the variance, 5, as the standard error</li>
+        <li data-why="The two sample means are independent, so their variances add. Subtracting would be a different slip.">He should have subtracted the standard errors</li>
+      </ul>
+      <ol class="ladder"><li>Which quantities add for independent variables: standard deviations or variances?</li><li>The standard error comes last, from a square root.</li></ol>
+      <div class="solution">
+        <p>The standard error is {m:sqrt(4+1)=sqrt(5)}, which is not 3.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cara says:</b> {m:sigma_X=3}, {m:n_X=9}, {m:sigma_Y=6} and {m:n_Y=36}, so {m:Var(D)=frac(3^2+6^2, 9)=5}. What went wrong?</p>
+      <ul class="options">
+        <li data-why="The variances do add. The slip is which sample size each is divided by.">She should have subtracted the variances</li>
+        <li data-why="Both sample sizes are used, one in each term. The standard deviations are squared once.">She should have used the standard deviations without squaring</li>
+        <li data-correct>She divided both variances by {m:n_X}. Each has its own size, so {m:Var(D)=frac(9, 9)+frac(36, 36)=2}</li>
+      </ul>
+      <ol class="ladder"><li>Each sample mean has its own variance, with its own sample size.</li><li>Work out the two terms separately, then add.</li></ol>
+      <div class="solution">
+        <p>The first term uses {m:n_X=9} and the second uses {m:n_Y=36}: {m:Var(D)=1+1=2}.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dev says:</b> a 95% confidence interval for {m:mu_X-mu_Y} is &minus;0.8 to 3.4, so {m:H_0}: {m:mu_X=mu_Y} is accepted, because the means are equal. What went wrong?</p>
+      <ul class="options">
+        <li data-why="A 95% interval matches a two-tailed test at the 5% level exactly, so it can be used. The slip is in what the decision means.">A 95% interval cannot be used to test at the 5% level</li>
+        <li data-correct>0 is inside the interval, so there is not enough evidence at the 5% level to suggest a difference. That does not show the means are equal</li>
+        <li data-why="0 being inside the interval is a reason not to reject. It does not make the means equal.">The null hypothesis should be rejected, because 0 is inside the interval</li>
+      </ul>
+      <ol class="ladder"><li>What does a test say when it does not reject?</li><li>Can a sample ever show that two means are exactly equal?</li></ol>
+      <div class="solution">
+        <p>The test does not reject {m:H_0}. A test fails to reject, or rejects; it never shows that {m:H_0} is true.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="1.17" data-mode="value">
+      <p class="qtext">The lengths of adverts, in seconds, on two radio stations are recorded. A random sample of 36 adverts from the first station has {m:s_X=4.5}. An independent random sample of 45 from the second has {m:s_Y=6}. Find the estimated standard error of {m:bar(X)-bar(Y)}. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the estimated variance of each sample mean from its own estimate and its own sample size.</li><li>Combine them, then take a square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.64;1.644">That adds the two standard errors of the sample means. Add the variances, then take the square root.</li>
+        <li data-if="1.25">That divides both variances by 36. Each sample has its own size: the second term uses 45.</li>
+        <li data-if="0.487;0.49;0.4873">That subtracts the variances. For a difference the variances add.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(4.5^2, 36)=0.5625} and {m:frac(6^2, 45)=0.8}, so the estimated variance is 1.3625 and the standard error is {m:sqrt(1.3625)=1.1673}, which is 1.17 to 3 significant figures.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="-2.37" data-mode="value">
+      <p class="qtext">The times, in minutes, that customers wait in two cafes are normal, with {m:sigma_X=3.5} at the first and {m:sigma_Y=4.5} at the second. A random sample of 40 customers at the first has a mean of 6.3, and an independent random sample of 50 at the second has a mean of 8.3. Find the test statistic for {m:H_0}: {m:mu_X=mu_Y}. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the standard error of the difference from the two variances and the two sample sizes.</li><li>Divide the difference of the sample means by it, keeping the sign.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1.68;-1.681">That adds the two standard errors of the sample means. Add the variances, then take the square root.</li>
+        <li data-if="-2.81;-2.812">That divides by the variance of the difference. Divide by its square root, the standard error.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu_X=mu_Y}. {m:frac(3.5^2, 40)=0.30625} and {m:frac(4.5^2, 50)=0.405}, so the standard error is {m:sqrt(0.71125)=0.8434}. Then {m:z=frac(6.3-8.3, 0.8434)=-2.3715}, which is &minus;2.37 to 3 significant figures.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="0.0227" data-mode="value">
+      <p class="qtext">The waiting times, in hours, for an engineer to arrive are recorded for two plumbing firms. A random sample of 100 call-outs of the first firm has a mean of 9.8 and {m:s_X=6.3}. An independent random sample of 105 call-outs of the second has a mean of 7.9 and {m:s_Y=5.6}. Find the p-value of a test of whether the mean waiting times differ. Both samples are large. Give your answer to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Find the test statistic from the estimated standard error of the difference.</li><li>Is the test one-tailed or two-tailed? Count the tails to match.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0114">That is one tail only. The question asks whether the means differ, which is a two-tailed test.</li>
+        <li data-if="0.9773">That is the probability of a result less extreme than this one. The p-value is the probability of one at least as extreme.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu_X=mu_Y} and {m:H_1}: {m:mu_X != mu_Y}. {m:frac(6.3^2, 100)=0.3969} and {m:frac(5.6^2, 105)=0.29867}, so the standard error is {m:sqrt(0.69557)=0.8340} and {m:z=frac(9.8-7.9, 0.8340)=2.2782}. The p-value is {m:2 P(Z>2.2782)=2*0.01136=0.0227}.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="3.67" data-mode="value">
+      <p class="qtext">The numbers of laps that swimmers complete in a session are recorded for two coaches. A random sample of 70 swimmers from the first coach has a mean of 31.0 and {m:s_X=3.2}. An independent random sample of 80 from the second has a mean of 28.5 and {m:s_Y=4.1}. Find the upper limit of a 95% confidence interval for {m:mu_X-mu_Y}. Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the estimated standard error of the difference of the sample means.</li><li>Add the half-width to the difference of the sample means.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.48;3.482">That uses 1.645, the value with 5% in one tail. A 95% interval has 2.5% in each tail, which needs a larger multiple.</li>
+        <li data-if="1.33;1.3299">That is the lower limit. The upper limit adds the half-width.</li>
+      </ul>
+      <div class="solution">
+        <p>The estimated standard error is {m:sqrt(frac(3.2^2, 70)+frac(4.1^2, 80))=sqrt(0.35641)=0.5970}. The difference of the sample means is {m:31.0-28.5=2.5}, so the upper limit is {m:2.5+1.96*0.5970=3.6701}, which is 3.67 to 3 significant figures.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">In a two-tailed test of {m:H_0}: {m:mu_X=mu_Y}, how is the p-value found from a positive test statistic {m:z}?</p>
+      <ul class="options">
+        <li data-why="That is one tail. A two-tailed test counts both tails, so the tail probability is doubled.">It is {m:P(Z>z)}</li>
+        <li data-correct>It is {m:2 P(Z>z)}</li>
+        <li data-why="That is the probability of a result less extreme than the one found. The p-value is the probability of one at least as extreme.">It is {m:P(Z<z)}</li>
+      </ul>
+      <ol class="ladder"><li>A two-tailed test counts values as extreme in either direction.</li><li>The normal curve is symmetrical.</li></ol>
+      <div class="solution">
+        <p>Both tails are counted, and by symmetry they are equal, so the p-value is {m:2 P(Z>z)}.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement.</p>
+    <h3>Question 1 (9 marks)</h3>
+    <p>A teacher compares the typing speeds, in words per minute, of two classes. A random sample of 50 students from the first class has {m:sum x=1020} and {m:sum x^2=21592}. An independent random sample of 60 students from the second class has {m:sum y=1110} and {m:sum y^2=22010}.</p>
+    <div class="q" data-answers="2.21" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the test statistic for {m:H_0}: {m:mu_X=mu_Y}, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the sample means, and each estimate {m:s^2} from its own totals with divisor one less than its own sample size.</li><li>Find the standard error of the difference, then divide.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.57;1.569">That adds the two standard errors of the sample means. Add the variances, then take the square root.</li>
+        <li data-if="2.1;2.098">That divides both variances by 50. Each sample has its own size: the second term uses 60.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu_X=mu_Y}. {m:21592-frac(1020^2, 50)=784}, so {m:s_X^2=frac(784, 49)=16}. {m:22010-frac(1110^2, 60)=1475}, so {m:s_Y^2=frac(1475, 59)=25}. The means are {m:frac(1020, 50)=20.4} and {m:frac(1110, 60)=18.5}. The standard error is {m:sqrt(frac(16, 50)+frac(25, 60))=0.8583}, so {m:z=frac(20.4-18.5, 0.8583)=2.2137}, which is 2.21.</p>
+        <ul class="markscheme"><li><b>M1</b> for the sums of squared deviations {m:21592-frac(1020^2, 50)} and {m:22010-frac(1110^2, 60)}</li><li><b>M1</b> for {m:s_X^2} and {m:s_Y^2} with divisors {m:n_X-1} and {m:n_Y-1}, and the standard error</li><li><b>A1</b> for 2.21</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Test, at the 5% level, whether the mean typing speeds of the two classes differ. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>State the two hypotheses, and say whether the test is one-tailed or two-tailed.</li><li>Compare the test statistic from part (a) with the critical value, and write the conclusion in context.</li></ol>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu_X=mu_Y} and {m:H_1}: {m:mu_X != mu_Y}. The test statistic is 2.21, which is above the critical value of 1.96 for two tails at 5%, so reject {m:H_0}. There is evidence at the 5% level to suggest that the mean typing speeds of the two classes differ.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:H_0}: {m:mu_X=mu_Y} and {m:H_1}: {m:mu_X != mu_Y}</li><li><b>M1</b> for comparing 2.21 with 1.96, or the p-value with 0.05</li><li><b>A1</b> for reject {m:H_0} and a conclusion in context</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.218" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find the lower limit of a 95% confidence interval for {m:mu_X-mu_Y}, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Use the standard error from part (a).</li><li>Subtract the half-width from the difference of the sample means.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.488;0.49;0.4881">That uses 1.645, the value with 5% in one tail. A 95% interval has 2.5% in each tail, which needs a larger multiple.</li>
+        <li data-if="3.58;3.582">That is the upper limit. The lower limit subtracts the half-width.</li>
+      </ul>
+      <div class="solution">
+        <p>The difference of the sample means is {m:20.4-18.5=1.9}, so the lower limit is {m:1.9-1.96*0.8583=0.2177}, which is 0.218.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:1.9-1.96*0.8583}</li><li><b>A1</b> for 0.218</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="mc" data-marks="1">
+      <p class="qtext"><b>(d)</b> [1 mark] Which statement about the assumptions of the test in part (b) is correct?</p>
+      <ul class="options">
+        <li data-why="The samples are large, so the central limit theorem makes each sample mean approximately normal. The populations need not be normal.">Both populations of typing speeds must be normal</li>
+        <li data-correct>The samples must be random, independent and large, and {m:s_X} and {m:s_Y} stand in for the unknown standard deviations</li>
+        <li data-why="The standard deviations are not known here. The estimates from the samples are used in their place.">The two population variances must be known exactly</li>
+      </ul>
+      <ol class="ladder"><li>What does the large sample let you avoid assuming?</li></ol>
+      <div class="solution">
+        <p>The samples are assumed random, independent and large, with {m:s_X} and {m:s_Y} in place of the unknown standard deviations.</p>
+        <ul class="markscheme"><li><b>B1</b> for random, independent and large, with the estimates in place of the standard deviations</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (6 marks)</h3>
+    <p>The masses, in grams, of eggs from two flocks of ducks are normal, with standard deviation known to be 3.2 for the first flock and 4 for the second. A random sample of 32 eggs from the first flock has a mean of 63.4, and an independent random sample of 50 eggs from the second has a mean of 61.2. A farmer thinks that the first flock lays heavier eggs.</p>
+    <div class="q" data-answers="2.75" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the value of the test statistic, when the two population means are assumed equal. Give the exact value. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the standard error of the difference from the two variances and the two sample sizes.</li><li>Divide the difference of the sample means by it.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.94;1.945;1.95">That adds the two standard errors of the sample means. Add the variances, then take the square root.</li>
+        <li data-if="3.4375">That divides by the variance of the difference. Divide by its square root, the standard error.</li>
+        <li data-if="2.43;2.429">That divides both variances by 32. Each sample has its own size: the second term uses 50.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu_X=mu_Y}. {m:frac(3.2^2, 32)=0.32} and {m:frac(4^2, 50)=0.32}, so the standard error is {m:sqrt(0.64)=0.8}. Then {m:z=frac(63.4-61.2, 0.8)=2.75}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the standard error {m:sqrt(frac(3.2^2, 32)+frac(4^2, 50))}</li><li><b>A1</b> for 2.75</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Test, at the 1% level, whether the first flock lays heavier eggs. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>State the two hypotheses, and say whether the test is one-tailed or two-tailed.</li><li>Compare the test statistic from part (a) with the critical value for one tail at 1%, and write the conclusion in context.</li></ol>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu_X=mu_Y} and {m:H_1}: {m:mu_X>mu_Y}. The test statistic is 2.75, which is above the critical value of 2.326 for one tail at 1%, so reject {m:H_0}. There is evidence at the 1% level to suggest that the first flock lays heavier eggs.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:H_0}: {m:mu_X=mu_Y} and {m:H_1}: {m:mu_X>mu_Y}</li><li><b>M1</b> for comparing 2.75 with 2.326, or the p-value with 0.01</li><li><b>A1</b> for reject {m:H_0} and a conclusion in context</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="mc" data-marks="1">
+      <p class="qtext"><b>(c)</b> [1 mark] Why can the test statistic be treated as a value from the standard normal distribution if the null hypothesis is true?</p>
+      <ul class="options">
+        <li data-why="The central limit theorem is about sample means, and it is not needed here. The populations are given as normal, so the difference is exactly normal.">Because the central limit theorem makes both populations normal</li>
+        <li data-why="The sizes of the two samples do not decide the shape. The shape comes from the populations being normal.">Because the two samples are of different sizes</li>
+        <li data-correct>Because the populations are normal with known standard deviations, so {m:D} is normal with mean 0 if {m:H_0} is true</li>
+      </ul>
+      <ol class="ladder"><li>What is given about the populations?</li></ol>
+      <div class="solution">
+        <p>Both populations are normal, so {m:D} is normal, and {m:E(D)=0} if {m:H_0} is true. Standardising with the known variances gives {m:Z sim N(0, 1)}.</p>
+        <ul class="markscheme"><li><b>B1</b> for the populations normal with known standard deviations, so the difference is normal</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (7 marks)</h3>
+    <p>The hours of screen time in a week are recorded for pupils in two year groups. A random sample of 60 pupils from the first year group has a mean of 12.9 and {m:s_X=2.9}. An independent random sample of 49 from the second has a mean of 11.3 and {m:s_Y=2.1}. Both samples are large.</p>
+    <div class="q" data-answers="0.811" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the lower limit of a 90% confidence interval for {m:mu_X-mu_Y}, to 3 significant figures. Take the multiple of the standard error from the table of normal percentage points. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the estimated standard error of the difference of the sample means.</li><li>Which multiple gives a 90% interval? Then subtract the half-width from the difference of the sample means.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.66;0.6597">That uses 1.96, the multiple for a 95% interval. A 90% interval has 5% in each tail, which needs a smaller multiple.</li>
+        <li data-if="2.39;2.389">That is the upper limit. The lower limit subtracts the half-width.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(2.9^2, 60)=0.14017} and {m:frac(2.1^2, 49)=0.09}, so the standard error is {m:sqrt(0.23017)=0.4798}. The difference of the sample means is {m:12.9-11.3=1.6}, so the lower limit is {m:1.6-1.645*0.4798=0.8108}, which is 0.811.</p>
+        <ul class="markscheme"><li><b>M1</b> for the standard error {m:sqrt(frac(2.9^2, 60)+frac(2.1^2, 49))}</li><li><b>M1</b> for {m:1.6-1.645*0.4798}</li><li><b>A1</b> for 0.811</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Use your answer to part (a) to say what a two-tailed test at the 10% level of {m:H_0}: {m:mu_X=mu_Y} would decide. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Is the lower limit above or below 0?</li><li>What does that say about the whole interval, and so about 0?</li></ol>
+      <div class="solution">
+        <p>The lower limit of the 90% interval is above 0, so the whole interval is above 0, and 0 is outside it. A two-tailed test at the 10% level rejects {m:H_0}: there is evidence at the 10% level that the mean for the first year group is greater.</p>
+        <ul class="markscheme"><li><b>M1</b> for noting that 0 is outside the interval, because the lower limit is positive</li><li><b>A1</b> for reject {m:H_0}, with {m:mu_X} the greater, in context</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2.47" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find the width of a 99% confidence interval for {m:mu_X-mu_Y}, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The width is the upper limit minus the lower limit. How many half-widths is that?</li><li>Use the standard error from part (a) and the multiple for 99%.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.24;1.236">That is the half-width. The width is the distance from the lower limit to the upper limit, twice the half-width.</li>
+        <li data-if="1.88;1.881">That is the width of a 95% interval. A 99% interval needs a larger multiple.</li>
+      </ul>
+      <div class="solution">
+        <p>The width is {m:2*2.576*0.4798=2.4717}, which is 2.47.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:2*2.576*0.4798}</li><li><b>A1</b> for 2.47</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (6 marks)</h3>
+    <p>A shoe maker compares the lifetimes, in hundreds of kilometres, of two designs. A random sample of 80 shoes of the first design and an independent random sample of 100 of the second are to be tested, with {m:s_X=7.2} and {m:s_Y=6} expected.</p>
+    <div class="q" data-answers="1.97" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] For a two-tailed test of equal population means at the 5% level, find the least positive value of {m:bar(x)-bar(y)} that rejects {m:H_0}, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the standard error of the difference first.</li><li>Multiply it by the critical value for two tails at 5%.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.65;1.652">That uses 1.645, the value for 5% in one tail. A two-tailed test at 5% uses 1.96.</li>
+        <li data-if="1.98;1.97568">That multiplies by the variance of the difference. The standard error is its square root.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu_X=mu_Y}. The standard error is {m:sqrt(frac(7.2^2, 80)+frac(6^2, 100))=sqrt(1.008)=1.0040}, so reject when {m:bar(x)-bar(y) > 1.96*1.0040=1.9678}, which is 1.97 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:1.96*sqrt(frac(7.2^2, 80)+frac(6^2, 100))}</li><li><b>A1</b> for 1.97</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="61" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] A second trial uses two groups of the same size {m:n}, with {m:s=7} expected in each. Find the least {m:n} for which a difference of 2.5 between the sample means is significant in a two-tailed test at the 5% level. Type the whole number, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Write the variance of the difference in terms of {m:n}.</li><li>Solve the inequality for {m:n}, then round the right way.</li></ol>
+      <ul class="wrong">
+        <li data-if="60;60.2;60.24;60.236288">That is the bound itself, or rounded down. A sample size must be at least the bound, so round up.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu_X=mu_Y}. The gap is significant when {m:frac(2.5, 7 sqrt(frac(2, n)))>1.96}, so {m:sqrt(frac(n, 2))>frac(1.96*7, 2.5)=5.488}, then {m:frac(n, 2)>30.118} and {m:n>60.236}. The least whole number is 61.</p>
+        <ul class="markscheme"><li><b>M1</b> for the inequality {m:frac(2.5, 7 sqrt(frac(2, n)))>1.96}</li><li><b>M1</b> for solving it, {m:n>60.236}</li><li><b>A1</b> for 61</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="mc" data-marks="1">
+      <p class="qtext"><b>(c)</b> [1 mark] The test in part (a) is changed to a one-tailed test at the same level, in the direction that the data point. Is the smallest significant gap now larger, smaller or the same, and why?</p>
+      <ul class="options">
+        <li data-why="The critical value for one tail at 5% is 1.645, which is smaller than 1.96, so the least difference is smaller, not larger.">It is larger</li>
+        <li data-why="The standard error is the same, but the critical value is different, so the least difference changes.">It is the same</li>
+        <li data-correct>It is smaller, because the critical value is smaller</li>
+      </ul>
+      <ol class="ladder"><li>The least difference is the critical value times the standard error.</li></ol>
+      <div class="solution">
+        <p>The standard error is unchanged, and the critical value falls from 1.96 to 1.645, so the least difference is smaller.</p>
+        <ul class="markscheme"><li><b>B1</b> for smaller, because the critical value is smaller</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the variances add for a difference.</b> Each sample mean wobbles on its own. The difference {m:D=bar(X)-bar(Y)} is pushed about by both wobbles, and a minus sign does not cancel one of them. In the rule for combining independent variables, {m:Var(aX+bY)=a^2 Var(X)+b^2 Var(Y)}, and with {m:b=-1} the factor {m:b^2} is 1. So the variances add.</li>
+      <li><b>Why each term has its own sample size.</b> The variance of a sample mean is {m:frac(sigma^2, n)} for that sample, using that sample&rsquo;s own standard deviation and size. A bigger sample makes its own term smaller and leaves the other alone.</li>
+      <li><b>Why the test statistic is close to standard normal.</b> Under {m:H_0}, {m:E(D)=0}, so dividing {m:D} by its standard deviation gives mean 0 and variance 1. With normal populations this is exact. With large samples the central limit theorem makes each sample mean approximately normal, and so their difference.</li>
+      <li><b>Why a test and an interval agree.</b> The test rejects when {m:bar(x)-bar(y)} is more than 1.96 standard errors from 0. The interval holds the values of {m:mu_X-mu_Y} that are within 1.96 standard errors of {m:bar(x)-bar(y)}. 0 is outside the interval exactly when the test rejects.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Subtracting the variances for a difference.</li>
+      <li>Adding the standard deviations, or the standard errors of the two sample means, in place of the variances.</li>
+      <li>Using one sample size for both samples, when each variance has its own.</li>
+      <li>Forgetting to take the square root of the variance to get the standard error.</li>
+      <li>Writing a hypothesis about {m:bar(x)} and {m:bar(y)}, when it is about {m:mu_X} and {m:mu_Y}.</li>
+      <li>Using a one-tailed critical value for a two-tailed test, or the other way round.</li>
+      <li>Reading &ldquo;0 is inside the interval&rdquo; as &ldquo;the means are equal&rdquo;.</li>
+      <li>Rounding a sample size down, when it must be rounded up.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Comparing two means is often the first calculation in A/B testing, where two versions of a web page are shown to different users. Clinical trials commonly compare a treatment group with a control group in the same way, and policy evaluation in economics can compare outcomes for people who did and did not receive a scheme. Psychology courses often use these tests for experiments with two conditions.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="difference-of-means">
+      <li><label><input type="checkbox"> find the mean, variance and standard error of the difference of two sample means</label></li>
+      <li><label><input type="checkbox"> test whether two means differ when the standard deviations are known, with a p-value or a critical value</label></li>
+      <li><label><input type="checkbox"> test two means with large samples and unknown variances, from summaries or from totals, and state the assumptions</label></li>
+      <li><label><input type="checkbox"> build a confidence interval for the difference, and link it to a two-tailed test</label></li>
+      <li><label><input type="checkbox"> find the difference of sample means that would be significant, and the sample size that would make a given difference significant</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
