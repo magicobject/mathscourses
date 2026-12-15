@@ -139,8 +139,8 @@ test.describe('the figures are drawn', () => {
   test('"Skip to the lesson" goes to the first lesson heading', async ({ page }) => {
     await page.goto(PAGE_PATH);
     await page.getByRole('link', { name: 'Skip to the lesson' }).click();
-    await expect(page).toHaveURL(/#s-1-the-three-base-units$/);
-    await expect(page.locator('#s-1-the-three-base-units')).toBeVisible();
+    await expect(page).toHaveURL(/#s-1-changing-to-the-three-base-units$/);
+    await expect(page.locator('#s-1-changing-to-the-three-base-units')).toBeVisible();
   });
 
   test('no id is used twice on the page', async () => {

@@ -158,8 +158,8 @@ test.describe('the page navigation and notation work', () => {
   test('"Skip to the lesson" goes to the first lesson heading', async ({ page }) => {
     await page.goto(PAGE_PATH);
     await page.getByRole('link', { name: 'Skip to the lesson' }).click();
-    await expect(page).toHaveURL(/#s-1-weight-along-and-across-a-slope$/);
-    await expect(page.locator('#s-1-weight-along-and-across-a-slope')).toBeVisible();
+    await expect(page).toHaveURL(/#s-1-weight-down-and-into-the-slope$/);
+    await expect(page.locator('#s-1-weight-down-and-into-the-slope')).toBeVisible();
   });
 
   test('the equations are drawn as maths and read out in words', async ({ page }) => {

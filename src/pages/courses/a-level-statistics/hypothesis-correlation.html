@@ -14,9 +14,10 @@
 <section>
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Statistics</a> <span aria-hidden="true">/</span> <span>Testing correlation</span></nav>
+    {roadmap}
     {prereqs}
     <div class="key"><p>This page builds on three topics: <a href="hypothesis-binomial.html">Hypothesis tests with the binomial</a>, for hypotheses, significance levels, critical values and p-values; <a href="bivariate.html">Scatter diagrams and correlation</a>, for the product-moment correlation coefficient {m:r}; and <a href="../a-level/exponentials-logs.html">Exponentials and logarithms</a> in the A-level Pure course, for the laws of logarithms. The warm-up shows you where to look if you have forgotten any of it.</p></div>
-    <div class="key"><p><b>Before you start.</b> <a href="#s-1-the-population-correlation-coefficient">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
+    <div class="key"><p><b>Before you start.</b> <a href="#s-1-hypotheses-for-a-correlation-test">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
     <p><b>Which exam boards need this?</b> AQA, Edexcel and OCR A ask you to test a given product-moment correlation coefficient. AQA gives a p-value or a critical value. Edexcel gives critical values in its tables, and writes the hypotheses with {m:rho}. OCR A gives a table of critical values. OCR MEI treats correlation more informally, and also includes rank correlation (lesson 4). Lesson 6, straight lines from logarithms, is asked in statistics by Edexcel; every board meets the method in Pure. Check your own board&rsquo;s specification and formula booklet.</p>
     <p><b>Calculator or table?</b> On this page {m:r} is always given: you never work it out (Edexcel also expects you to find {m:r} with your calculator&rsquo;s two-variable statistics mode). The critical values come from the table in lesson 2, and p-values are given, as software prints them. You use the calculator on this page for powers of 10 and logarithms, in lesson 6 and Flip it. In this page, {m:log} means the logarithm to base 10 (the log key on your calculator).</p>
     <p><b>Accuracy.</b> Every question says how accurately to give the answer. Give critical values to 4 decimal places, as the table prints them. Type the number only.</p></div>
@@ -91,7 +92,8 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>1. The population correlation coefficient</h2>
+    <h2>1. Hypotheses for a correlation test</h2>
+    <p class="aim">The hypotheses are about {m:rho}, the correlation coefficient of the whole population, not about the sample&rsquo;s {m:r}.</p>
     <p><b>An example first.</b> A coach wonders whether runners who train for longer run faster. She picks 10 runners from a large running club at random, and records each runner&rsquo;s hours of training a week and time for a 5 km run. The scatter diagram is below. For these 10 pairs, the product-moment correlation coefficient is {m:r=-0.578} (to 3 decimal places): more training goes with shorter times.</p>
     <figure class="figure-lg">{fig:hypothesis-correlation-runners}<figcaption>Ten runners: the points drift downwards from left to right, but they are far from a straight line.</figcaption></figure>
     <p>But 10 runners are a sample. If the coach had picked 10 other runners, she would have got a different value of {m:r}. Even if, across the whole club, training and time had no link at all, a sample of only 10 could show a pattern like this by chance. A hypothesis test decides whether {m:r=-0.578} is too far from 0 to put down to chance.</p>
@@ -120,7 +122,7 @@
 </section>
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: hypotheses</h2>
+    <h2>Check your knowledge: hypotheses for a correlation test</h2>
     <div class="q" data-type="mc">
       <p class="qtext">A caf&eacute; owner thinks that on colder days she sells more bowls of soup. She records the temperature at noon and the bowls sold on 20 days chosen at random. Which hypotheses should she test?</p>
       <ul class="options">
@@ -176,7 +178,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>2. Critical values from a table</h2>
+    <h2>2. Testing with a critical value</h2>
     <p><b>An example first.</b> Back to the coach: {m:H_0}: {m:rho=0}, {m:H_1}: {m:rho<0}, at the 5% level, with 10 pairs. The table below gives <em>critical values</em> of {m:r}. Each one is the size that {m:r} must reach to be significant. It is worked out so that, if {m:rho=0}, a sample {m:r} goes that far from 0 in one direction with probability equal to the one-tailed level. Why it works, near the end of the page, says more.</p>
     <p>Read the row for 10 pairs and the column for a one-tailed test at 5%: the critical value is 0.5494. {m:H_1} says negative, so the <em>critical region</em> is {m:r<=-0.5494}. The coach&rsquo;s {m:r=-0.578} is in it, so reject {m:H_0}. There is evidence at the 5% level to suggest that, in the club, more training goes with shorter 5 km times: negative correlation.</p>
     <div class="data-region" role="region" aria-label="Table: critical values of the product-moment correlation coefficient" tabindex="0">
@@ -228,7 +230,7 @@
 </section>
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: critical values</h2>
+    <h2>Check your knowledge: testing with a critical value</h2>
     <p>These questions use the table of critical values in lesson 2.</p>
     <div class="q" data-answers="0.4683" data-mode="value">
       <p class="qtext">A test of {m:H_0}: {m:rho=0} against {m:H_1}: {m:rho>0} uses a random sample of 18 pairs, at the 2.5% level. Find the critical value from the table, to 4 decimal places. Type the number only.</p>
@@ -382,7 +384,7 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>4. What a correlation test does and does not show</h2>
+    <h2>4. What a correlation test shows</h2>
     <p><b>The conclusion.</b> As in every test, give the decision and then a conclusion in context that claims no more than the evidence: &ldquo;There is evidence at the 5% level to suggest negative correlation between hours of training and 5 km time for runners in the club&rdquo;. Never write that the test proves correlation, or that it shows there is none.</p>
     <p><b>Significant is not the same as strong.</b> The critical values get smaller as the sample gets bigger, because a large sample&rsquo;s {m:r} stays closer to {m:rho}. So with many pairs, a weak correlation can be significant, and with few pairs a strong-looking one may not be.</p>
     <div class="worked">
@@ -401,7 +403,7 @@
 </section>
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: what the test shows</h2>
+    <h2>Check your knowledge: what a correlation test shows</h2>
     <div class="q" data-type="mc">
       <p class="qtext">Over 36 randomly chosen fires in a county, there is significant positive correlation, at the 1% level, between the number of fire engines sent and the cost of the damage. What can you conclude?</p>
       <ul class="options">

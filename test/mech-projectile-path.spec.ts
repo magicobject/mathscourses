@@ -170,8 +170,8 @@ test.describe('the page reads as the lesson says', () => {
   test('"Skip to the lesson" goes to the first lesson heading', async ({ page }) => {
     await page.goto(PAGE_PATH);
     await page.getByRole('link', { name: 'Skip to the lesson' }).click();
-    await expect(page).toHaveURL(/#s-1-from-two-motions-to-one-equation$/);
-    await expect(page.locator('#s-1-from-two-motions-to-one-equation')).toBeVisible();
+    await expect(page).toHaveURL(/#s-1-the-equation-of-the-path$/);
+    await expect(page.locator('#s-1-the-equation-of-the-path')).toBeVisible();
   });
 
   test('the topics it builds on are linked and open', async ({ page }) => {
@@ -186,7 +186,7 @@ test.describe('the page reads as the lesson says', () => {
   test('the sections come in order: warm-up, four lessons, flip it, modelling assumptions, spot the mistake, mixed review, exam style', async ({ page }) => {
     await page.goto(PAGE_PATH);
     const headings = await page.locator('main h2').allTextContents();
-    const order = ['Warm-up', '1. ', 'Check your knowledge: from two', '2. ', 'Check your knowledge: the launch angle', '3. ', 'Check your knowledge: the greatest', '4. ', 'Check your knowledge: hitting', 'Flip it', 'Check your knowledge: flip it', 'Modelling assumptions', 'Spot the mistake', 'Check your knowledge: mixed', 'Exam style'];
+    const order = ['Warm-up', '1. ', 'Check your knowledge: the equation of the path', '2. ', 'Check your knowledge: the launch angle', '3. ', 'Check your knowledge: range, greatest height', '4. ', 'Check your knowledge: clearing a wall', 'Flip it', 'Check your knowledge: flip it', 'Modelling assumptions', 'Spot the mistake', 'Check your knowledge: mixed', 'Exam style'];
     let from = 0;
     for (const start of order) {
       const at = headings.findIndex((text, index) => index >= from && text.startsWith(start));

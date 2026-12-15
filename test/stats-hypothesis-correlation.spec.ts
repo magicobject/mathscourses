@@ -124,8 +124,8 @@ test.describe('the table, the figures and the notation are drawn', () => {
   test('"Skip to the lesson" goes to the first lesson heading', async ({ page }) => {
     await page.goto(PAGE_PATH);
     await page.getByRole('link', { name: 'Skip to the lesson' }).click();
-    await expect(page).toHaveURL(/#s-1-the-population-correlation-coefficient$/);
-    await expect(page.locator('#s-1-the-population-correlation-coefficient')).toBeVisible();
+    await expect(page).toHaveURL(/#s-1-hypotheses-for-a-correlation-test$/);
+    await expect(page.locator('#s-1-hypotheses-for-a-correlation-test')).toBeVisible();
   });
 
   test('the topics it builds on and the data set are linked and open', async ({ page }) => {

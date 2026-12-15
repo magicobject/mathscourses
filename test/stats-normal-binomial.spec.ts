@@ -156,9 +156,9 @@ test.describe('the figures and the notation are drawn', () => {
   test('"Skip to the lesson" goes to the first lesson heading, and the Why it works link to its heading', async ({ page }) => {
     await page.goto(PAGE_PATH);
     await page.getByRole('link', { name: 'Skip to the lesson' }).click();
-    await expect(page).toHaveURL(/#s-1-the-spread-of-a-binomial-distribution$/);
-    await expect(page.locator('#s-1-the-spread-of-a-binomial-distribution')).toBeVisible();
-    await page.locator('a[href="#s-why-it-works"]:not(.toc a)').click(); // the in-text link, not the closed "On this page" list's copy
+    await expect(page).toHaveURL(/#s-1-the-variance-of-a-binomial-distributio$/);
+    await expect(page.locator('#s-1-the-variance-of-a-binomial-distributio')).toBeVisible();
+    await page.locator('a[href="#s-why-it-works"]:not(.roadmap a)').click(); // the in-text link, not the plan's "Also on this page" copy
     await expect(page.locator('#s-why-it-works')).toBeVisible();
   });
 

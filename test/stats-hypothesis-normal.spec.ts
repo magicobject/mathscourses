@@ -154,8 +154,8 @@ test.describe('the figures and the notation are drawn', () => {
   test('"Skip to the lesson" goes to the first lesson heading', async ({ page }) => {
     await page.goto(PAGE_PATH);
     await page.getByRole('link', { name: 'Skip to the lesson' }).click();
-    await expect(page).toHaveURL(/#s-1-the-mean-of-a-sample$/);
-    await expect(page.locator('#s-1-the-mean-of-a-sample')).toBeVisible();
+    await expect(page).toHaveURL(/#s-1-the-distribution-of-a-sample-mean$/);
+    await expect(page.locator('#s-1-the-distribution-of-a-sample-mean')).toBeVisible();
   });
 
   test('the two topics it builds on are named, and any that is linked opens', async ({ page }) => {
