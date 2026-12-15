@@ -19,7 +19,7 @@
     <p><b>Who needs this page.</b> This page is for Edexcel Further Statistics 1 only. AQA, OCR A and OCR MEI do not list size and power functions, so students of those boards can skip it.</p>
     {/page-facts}
     <div class="key">
-      <p><b>Enough of the binomial and Poisson formulas for this page.</b> A power function needs a probability written with {m:p} or {m:lambda} left as a letter, so a calculator&rsquo;s cumulative function is not enough on its own. The formulas are taught on the pages <a href="discrete-uniform-binomial.html">The uniform and binomial distributions: mean and variance</a> and <a href="poisson.html">The Poisson distribution</a>; critical regions for a Poisson count are on <a href="hypothesis-poisson.html">Hypothesis tests with the Poisson distribution</a>, and power at one value on <a href="type-errors-power.html">Type I and Type II errors, and power</a>.</p>
+      <p><b>Enough of the binomial and Poisson formulas for this page.</b> A power function needs a probability written with {m:p} or {m:lambda} left as a letter, so a calculator&rsquo;s cumulative function is not enough on its own. The formulas are taught on the pages <a href="../a-level-statistics/binomial.html">The binomial distribution</a> and <a href="poisson.html">The Poisson distribution</a>; critical regions for a Poisson count are on <a href="hypothesis-poisson.html">Hypothesis tests with the Poisson distribution</a>, and power at one value on <a href="type-errors-power.html">Type I and Type II errors, and power</a>.</p>
       <p>Binomial: if {m:X sim B(n, p)}, then {m:P(X=x)=nCr(n, x) p^x (1-p)^(n-x)}. For example, with 4 trials, {m:P(X=3)=4p^3(1-p)} and {m:P(X=4)=p^4}.</p>
       <p>Poisson: if {m:X sim "Po"(lambda)}, then {m:P(X=x)=frac(e^(-lambda) lambda^x, x!)}. For example, {m:P(X<=1)=e^(-lambda)+lambda e^(-lambda)=e^(-lambda)(1+lambda)}.</p>
     </div>
@@ -102,9 +102,9 @@
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>A kayak hire firm has 4 capsizes a week on average. It tests {m:H_0}: {m:lambda=4} against {m:H_1}: {m:lambda>4}, using the capsizes {m:X} in one week, with critical region {m:X>=9}. Find the size of the test.</p>
-      <ol class="steps"><li>If {m:H_0} is true, {m:X sim "Po"(4)}.</li><li>The size is {m:P(X>=9)=1-P(X<=k)}, where {m:k=} <span class="blank" data-answers="8">___</span>.</li></ol>
-      <details class="check-line"><summary>Check my answer</summary><p>The size is {m:1-P(X<=8)=0.021363}, which is 0.0214.</p></details>
+      <p>A kayak hire firm has 5 capsizes a week on average. It tests {m:H_0}: {m:lambda=5} against {m:H_1}: {m:lambda>5}, using the capsizes {m:X} in one week, with critical region {m:X>=10}. Find the size of the test.</p>
+      <ol class="steps"><li>If {m:H_0} is true, {m:X sim "Po"(5)}.</li><li>The size is {m:P(X>=10)=1-P(X<=k)}, where {m:k=} <span class="blank" data-answers="9">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The size is {m:1-P(X<=9)=0.031828}, which is 0.0318.</p></details>
     </div>
   </div>
 </section>
@@ -136,6 +136,15 @@
       </ul>
       <ol class="ladder"><li>The size is the probability of a Type I error.</li><li>A Type I error can happen only when which hypothesis is true?</li></ol>
       <div class="solution"><p>The size is the probability of rejecting a true {m:H_0}, so it is worked out with the value in {m:H_0}.</p></div>
+    </div>
+    <div class="q" data-answers="0.0468" data-mode="value">
+      <p class="qtext">A cherry farm says that 20% of its cherries split in wet weather. After fitting rain covers, the owner suspects the share is higher in the next wet spell, and tests {m:H_0}: {m:p=0.2} against {m:H_1}: {m:p>0.2} at the 5% level with 25 cherries, where {m:X} is the number that split. Find the size of the test, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Find the smallest {m:c} with {m:P(X>=c)} at most the level.</li><li>The size is that probability, worked out with the value in {m:H_0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0173;0.017;0.01733">That is {m:P(X>=10)}. The region can take one more count and stay under the level: {m:P(X>=9)} is still at most 0.05.</li>
+        <li data-if="0.109;0.11;0.1091">That is {m:P(X>=8)}, which is above the level. The region must start at a count whose probability is at most 0.05.</li>
+      </ul>
+      <div class="solution"><p>{m:H_0}: {m:p=0.2} and {m:H_1}: {m:p>0.2}. If {m:H_0} is true, {m:X sim B(25, 0.2)}. {m:P(X>=9)=1-P(X<=8)=0.046774} is at most 0.05 and {m:P(X>=8)=0.1091} is above it, so the critical region is {m:X>=9} and the size is 0.0468.</p></div>
     </div>
   </div>
 </section>
@@ -202,6 +211,15 @@
       <ol class="ladder"><li>A power function is the probability of rejecting {m:H_0}.</li><li>At the value in {m:H_0}, what is a rejection called?</li></ol>
       <div class="solution"><p>At the value in {m:H_0} a rejection is a Type I error, so the power function there is the size.</p></div>
     </div>
+    <div class="q" data-answers="0.7903" data-mode="value">
+      <p class="qtext">A lighthouse has 7 bulbs, each of which fails in a storm with probability 0.05. After a refit, the keeper tests {m:H_0}: {m:p=0.05} against {m:H_1}: {m:p>0.05} and rejects {m:H_0} if at least one bulb fails, so the power function is {m:1-(1-p)^7}. Find the power if the true probability is 0.2, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Put the true probability into the power function.</li><li>{m:(1-p)^7} is the probability that no bulb fails.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.302;0.3;0.3017">That is the power function at the value in {m:H_0}, which is the size. Put in the true probability, 0.2.</li>
+        <li data-if="0.21;0.2097">That is {m:(1-p)^7}, 1 minus the power. The power is the probability of rejecting.</li>
+      </ul>
+      <div class="solution"><p>{m:H_0}: {m:p=0.05} and {m:H_1}: {m:p>0.05}. The power at {m:p=0.2} is {m:1-0.8^7=1-0.209715=0.790285}, which is 0.7903.</p></div>
+    </div>
   </div>
 </section>
 
@@ -264,6 +282,16 @@
       <ol class="ladder"><li>Which counts make up the critical region of a lower-tail test?</li><li>Are those counts more likely when the mean is small or large?</li></ol>
       <div class="solution"><p>The test rejects for small counts. They become more likely as the true mean falls, so the power rises from the size at 9 towards 1 as {m:lambda} falls.</p></div>
     </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The power function of a test of {m:H_0}: {m:p=0.6} against {m:H_1}: {m:p>0.6} is drawn as a curve. Which statement about the curve is right?</p>
+      <ul class="options">
+        <li data-correct>It starts at the size when {m:p=0.6} and rises as {m:p} moves up into the values {m:H_1} allows</li>
+        <li data-why="The size is where the curve starts, so it is small. The curve then rises as the true value moves into H1.">It starts at 1 when {m:p=0.6} and falls as {m:p} rises</li>
+        <li data-why="A power function changes with the true value. It would be flat only for a test that ignored the data.">It is the same height at every value of {m:p}</li>
+      </ul>
+      <ol class="ladder"><li>What is the power function at the value in {m:H_0}?</li><li>Do larger counts become more or less likely as {m:p} rises?</li></ol>
+      <div class="solution"><p>At {m:p=0.6} the curve is at the size. The test rejects for large counts, which become more likely as {m:p} rises, so the curve rises.</p></div>
+    </div>
   </div>
 </section>
 
@@ -271,7 +299,7 @@
   <div class="wrap narrow">
     <h2>4. Comparing two tests</h2>
     <p><b>An example first.</b> A cookery school says that 20% of its students go on to work in a kitchen, and a new course is meant to raise that. Test A asks 10 students and rejects {m:H_0} if 5 or more work in a kitchen. Test B asks 20 and rejects if 8 or more do. Their sizes are 0.0328 and 0.0321, almost the same. Which is better at finding a rise?</p>
-    <figure class="figure-lg">{fig:power-functions-two-tests}<figcaption>The power functions of test A (solid) and test B (dashed). At the value in {m:H_0} the two curves are almost level; above it the dashed curve is higher.</figcaption></figure>
+    <figure class="figure-lg">{fig:power-functions-two-tests}<figcaption>The power functions of test A (solid) and test B (dashed). At the value in {m:H_0} the two curves are almost level; from about 0.21 upwards the dashed curve is higher.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> to compare two tests of the same hypotheses, compare their sizes, then their power functions over the values that {m:H_1} allows.</p>
       <ul class="tick">
@@ -284,7 +312,7 @@
     <div class="worked">
       <h3>Worked example: the cookery school&rsquo;s two tests</h3>
       <p>Both tests have {m:H_0}: {m:p=0.2} and {m:H_1}: {m:p>0.2}. Find the power of each at {m:p=0.35} and at {m:p=0.5}, and say which test you would choose.</p>
-      <ol class="steps"><li>Test A: {m:X sim B(10, p)}, and the power is {m:P(X>=5)}: 0.2485 at {m:p=0.35} and 0.6230 at {m:p=0.5}.</li><li>Test B: {m:X sim B(20, p)}, and the power is {m:P(X>=8)}: 0.3990 at {m:p=0.35} and 0.8684 at {m:p=0.5}.</li><li>The sizes are almost equal, and test B has the higher power at both values, as the figure shows for every {m:p} above 0.2.</li></ol>
+      <ol class="steps"><li>Test A: {m:X sim B(10, p)}, and the power is {m:P(X>=5)}: 0.2485 at {m:p=0.35} and 0.6230 at {m:p=0.5}.</li><li>Test B: {m:X sim B(20, p)}, and the power is {m:P(X>=8)}: 0.3990 at {m:p=0.35} and 0.8684 at {m:p=0.5}.</li><li>The sizes are almost equal, and test B has the higher power at both values, as the figure shows from about {m:0.21} upwards.</li></ol>
       <p>Choose test B, if asking 20 students is not much harder than asking 10.</p>
     </div>
     <div class="worked">
@@ -331,6 +359,16 @@
       </ul>
       <ol class="ladder"><li>Compare the sizes first.</li><li>Then compare the power over the values that {m:H_1} allows.</li></ol>
       <div class="solution"><p>With sizes this close, the test with the higher power function is better: test F. The cost is waiting three nights for a decision.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Two tests of the same hypotheses have the same size. The power function of test P is above that of test Q at every value {m:H_1} allows. Which is the best advice?</p>
+      <ul class="options">
+        <li data-correct>Use test P: it finds a real change more often at every value, at no extra cost in Type I errors</li>
+        <li data-why="Equal sizes mean equal chances of rejecting a true H0, so the sizes give no reason to prefer Q.">Use test Q, because the sizes are equal</li>
+        <li data-why="Two power functions can be compared at every value, and here one is higher everywhere.">The tests cannot be compared</li>
+      </ul>
+      <ol class="ladder"><li>Compare the sizes first.</li><li>Then compare the power functions over the values {m:H_1} allows.</li></ol>
+      <div class="solution"><p>With equal sizes, the higher power function is better everywhere, so test P is the one to use.</p></div>
     </div>
   </div>
 </section>
@@ -399,6 +437,15 @@
       <ol class="ladder"><li>Which counts are in the region?</li><li>Write {m:P(X=x)} for each and add.</li></ol>
       <div class="solution"><p>The region is 0 and 1, so the power is {m:P(X=0)+P(X=1)=(1-p)^6+nCr(6, 1) p(1-p)^5}.</p></div>
     </div>
+    <div class="q" data-answers="0.0096" data-mode="value">
+      <p class="qtext">A zip wire operator tests {m:H_0}: {m:p=0.01} against {m:H_1}: {m:p>0.01}, where {m:p} is the probability that a harness check fails. The test checks 15 harnesses and has power function {m:1-(1-p)^15-15p(1-p)^14}. Find the size of the test, to four decimal places. Type the number only.</p>
+      <ol class="ladder"><li>The size is the power function at the value in {m:H_0}.</li><li>Which counts do the two subtracted terms stand for?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.14;0.1399">That is {m:1-(1-p)^15} at the value in {m:H_0}, the region {m:X>=1}. The power function also takes away {m:P(X=1)}.</li>
+        <li data-if="0.000416;0.00042;0.0004158">That is {m:P(X>=3)}. The terms taken away are for 0 and 1, so the region is {m:X>=2}.</li>
+      </ul>
+      <div class="solution"><p>{m:H_0}: {m:p=0.01} and {m:H_1}: {m:p>0.02}. The region is {m:X>=2} with {m:X sim B(15, p)}. The size is {m:1-0.99^15-15*0.01*0.99^14=0.009630}, which is 0.0096.</p></div>
+    </div>
   </div>
 </section>
 
@@ -435,6 +482,48 @@
       </ul>
       <ol class="ladder"><li>What should you compare first, before the power?</li><li>Are the two sizes close?</li></ol>
       <div class="solution"><p>A test with a larger size rejects more readily at every value, so it gains power for free. Compare tests at about the same size, or say what the extra Type I errors cost.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="0.0375" data-mode="value">
+      <p class="qtext">A sea-swimming club sees 11 jellyfish a summer on average. After a net is fitted, the club tests {m:H_0}: {m:lambda=11} against {m:H_1}: {m:lambda<11} at the 5% level, using the sightings {m:X} in one summer. Find the size of the test, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Find the largest {m:c} with {m:P(X<=c)} at most the level.</li><li>The size is that probability, worked out with the value in {m:H_0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0151;0.015;0.015105">That is {m:P(X<=4)}. The region can take one more count and stay under the level.</li>
+        <li data-if="0.0786;0.079;0.07861">That is {m:P(X<=6)}, which is above the level, so 6 is not in the region.</li>
+      </ul>
+      <div class="solution"><p>{m:H_0}: {m:lambda=11} and {m:H_1}: {m:lambda<11}. If {m:H_0} is true, {m:X sim "Po"(11)}. {m:P(X<=5)=0.037520} is at most 0.05 and {m:P(X<=6)=0.0786} is above it, so the critical region is {m:X<=5} and the size is 0.0375.</p></div>
+    </div>
+    <div class="q" data-answers="7p^6(1-p)+p^7;7p^6-6p^7;p^7+7p^6(1-p)" data-mode="value">
+      <p class="qtext">A bell foundry casts 7 bells at a time. A tester takes {m:H_0}: {m:p=0.3} against {m:H_1}: {m:p>0.3}, where {m:p} is the probability that a bell cracks, and rejects {m:H_0} if 6 or more crack. Write the power function in terms of {m:p}. Type it like <span class="typed">4p^3(1-p)+p^4</span>.</p>
+      <ol class="ladder"><li>The test rejects for two counts. Which?</li><li>Write {m:P(X=x)} for each with {m:X sim B(7, p)}, and add.</li></ol>
+      <ul class="wrong">
+        <li data-if="7p^6(1-p)">That is {m:P(X=6)} only. The region {m:X>=6} includes 7 as well.</li>
+      </ul>
+      <div class="solution"><p>{m:H_0}: {m:p=0.3} and {m:H_1}: {m:p>0.3}, with {m:X sim B(7, p)}. The power is {m:P(X=6)+P(X=7)=7p^6(1-p)+p^7=7p^6-6p^7}.</p></div>
+    </div>
+    <div class="q" data-answers="0.4013" data-mode="value">
+      <p class="qtext">A planetarium&rsquo;s projector faults 3.5 times a month on average. After a heatwave the manager tests {m:H_0}: {m:lambda=3.5} against {m:H_1}: {m:lambda>3.5} at the 5% level, using the faults {m:X} in one month. Find the power of the test if the true mean is 7 faults a month, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Find the critical region first, with the value in {m:H_0}.</li><li>The power is the probability of that region, worked out with the true mean.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.55;0.5503">That is {m:P(X>=7)}, which is the power of a region that starts one count too early. Check {m:P(X>=7)} against the level under {m:H_0}.</li>
+        <li data-if="0.599;0.6;0.5987">That is the probability of a count outside the region, a Type II error. The power is the other side.</li>
+      </ul>
+      <div class="solution"><p>{m:H_0}: {m:lambda=3.5} and {m:H_1}: {m:lambda>3.5}. If {m:H_0} is true, {m:X sim "Po"(3.5)}. {m:P(X>=8)=0.0267} is at most 0.05 and {m:P(X>=7)=0.0653} is above it, so the region is {m:X>=8}. If the true mean is 7, {m:X sim "Po"(7)} and the power is {m:P(X>=8)=1-P(X<=7)=0.401286}, which is 0.4013.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which statement about the size and the power function of a test of an upper-tail hypothesis is right?</p>
+      <ul class="options">
+        <li data-correct>The size is the power function at the value in {m:H_0}, and the power function rises as the true value moves into the values {m:H_1} allows</li>
+        <li data-why="The size is the value of the power function at the value in H0, which is where it starts. It is not the largest value.">The size is the largest value of the power function</li>
+        <li data-why="The power is the probability of rejecting at one true value, and it changes with the value. It is not 1 minus the size everywhere.">The power is 1 minus the size at every value of the parameter</li>
+      </ul>
+      <ol class="ladder"><li>What is the power function at the value in {m:H_0}?</li><li>Does the chance of rejecting go up or down as the true value moves into {m:H_1}?</li></ol>
+      <div class="solution"><p>At the value in {m:H_0} a rejection is a Type I error, so the power function there is the size. Away from it, in {m:H_1}, the power function is the power at that value, and it rises.</p></div>
     </div>
   </div>
 </section>
@@ -488,77 +577,77 @@
       </div>
     </div>
     <h3>Question 2 (6 marks)</h3>
-    <p>A lifeboat station is launched 5.5 times a month on average. After new warning signs on the beach, the crew tests {m:H_0}: {m:lambda=5.5} against {m:H_1}: {m:lambda<5.5} at the 5% level, using the launches {m:X} in one month.</p>
+    <p>A cycle shop&rsquo;s mobile mechanic is called out 0.8 times a day on average. After a new cycle lane opens, the manager thinks there are more call-outs, and tests {m:H_0}: {m:lambda=0.8} against {m:H_1}: {m:lambda>0.8} at the 5% level, using the call-outs {m:X} in one day.</p>
     <div class="q" data-type="show" data-marks="2">
-      <p class="qtext"><b>(a)</b> [2 marks] Show that the critical region is {m:X<=1}. Write your answer on paper, then open the mark scheme.</p>
+      <p class="qtext"><b>(a)</b> [2 marks] Show that the critical region is {m:X>=3}. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>Which distribution does {m:X} have if {m:H_0} is true?</li><li>Compare the probabilities of the two possible regions with the level.</li></ol>
       <div class="solution">
-        <p>If {m:H_0} is true, {m:X sim "Po"(5.5)}. {m:P(X<=1)=0.0266} is at most 0.05, and {m:P(X<=2)=0.0884} is above it, so the critical region is {m:X<=1}.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:P(X<=1)=0.0266} and {m:P(X<=2)=0.0884}</li><li><b>A1</b> for comparing both with 0.05 and concluding {m:X<=1}</li></ul>
+        <p>If {m:H_0} is true, {m:X sim "Po"(0.8)}. {m:P(X>=3)=0.0474} is at most 0.05, and {m:P(X>=2)=0.1912} is above it, so the critical region is {m:X>=3}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:P(X>=3)=0.0474} and {m:P(X>=2)=0.1912}</li><li><b>A1</b> for comparing both with 0.05 and concluding {m:X>=3}</li></ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="2">
-      <p class="qtext"><b>(b)</b> [2 marks] Show that the power function of the test is {m:e^(-lambda)(1+lambda)}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>The power is the probability of the critical region when the mean is {m:lambda}.</li><li>Write {m:P(X=0)} and {m:P(X=1)} with the Poisson formula.</li></ol>
+      <p class="qtext"><b>(b)</b> [2 marks] Find the power function of the test, in terms of {m:lambda}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>The power is the probability of the critical region when the mean is {m:lambda}.</li><li>The region is the opposite of which counts?</li></ol>
       <div class="solution">
-        <p>If the mean is {m:lambda}, the power is {m:P(X<=1)=e^(-lambda)+lambda e^(-lambda)=e^(-lambda)(1+lambda)}.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:P(X=0)+P(X=1)} with {m:X sim "Po"(lambda)}</li><li><b>A1</b> for {m:e^(-lambda)(1+lambda)} with no errors seen</li></ul>
+        <p>If the mean is {m:lambda}, the power is {m:P(X>=3)=1-P(X<=2)=1-e^(-lambda)(1+lambda+frac(lambda^2, 2))}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:1-P(X<=2)} with {m:X sim "Po"(lambda)}</li><li><b>A1</b> for {m:1-e^(-lambda)(1+lambda+frac(lambda^2, 2))} with no errors seen</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="0.5578" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(c)</b> [2 marks] Find the power of the test if the true mean is 1.5 launches a month. Type the answer, then write the working on paper and open the mark scheme.</p>
-      <ol class="ladder"><li>Put the true mean into the power function.</li><li>The power function is the probability of 0 or 1 launches.</li></ol>
+    <div class="q" data-answers="0.8264" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find the power of the test if the true mean is 4.5 call-outs a day. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Put the true mean into the power function.</li><li>The power function is one minus the probability of 0, 1 or 2 call-outs.</li></ol>
       <ul class="wrong">
-        <li data-if="0.809;0.81;0.8088">That is {m:P(X<=2)}. The region is {m:X<=1}.</li>
-        <li data-if="0.442;0.44;0.4422">That is 1 minus the power, the probability of a Type II error.</li>
+        <li data-if="0.939;0.94;0.9389">That is {m:P(X>=2)}. The region is {m:X>=3}.</li>
+        <li data-if="0.174;0.17;0.1736">That is 1 minus the power, the probability of a Type II error.</li>
       </ul>
       <div class="solution">
-        <p>{m:H_0}: {m:lambda=5.5} and {m:H_1}: {m:lambda<5.5}. The power is {m:e^(-1.5)(1+1.5)=0.223130*2.5=0.557825}, which is 0.5578.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:e^(-1.5)(1+1.5)}</li><li><b>A1</b> for 0.5578</li></ul>
+        <p>{m:H_0}: {m:lambda=0.8} and {m:H_1}: {m:lambda>0.8}. The power is {m:1-e^(-4.5)(1+4.5+10.125)=1-0.011109*15.625=0.826422}, which is 0.8264.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:1-e^(-4.5)(1+4.5+10.125)}</li><li><b>A1</b> for 0.8264</li></ul>
       </div>
     </div>
     <h3>Question 3 (7 marks)</h3>
-    <p>A badminton player wins half of the rallies she serves. With a new racket she serves 8 rallies, to test {m:H_0}: {m:p=0.5} against {m:H_1}: {m:p>0.5}, where {m:p} is the probability that she wins a rally she serves. Test A rejects {m:H_0} only if she wins all 8; test B rejects it if she wins 7 or more.</p>
-    <div class="q" data-answers="9/256;0.03515625" data-mode="value" data-marks="1">
-      <p class="qtext"><b>(a)</b> [1 mark] Find the size of test B, as an exact fraction. Type the answer, then open the mark scheme.</p>
-      <ol class="ladder"><li>The size is the probability of winning 7 or 8 rallies if {m:H_0} is true.</li></ol>
+    <p>A badminton player wins half of the rallies she serves. With a new racket she serves 12 rallies, to test {m:H_0}: {m:p=0.5} against {m:H_1}: {m:p>0.5}, where {m:p} is the probability that she wins a rally she serves. Test J rejects {m:H_0} only if she wins all 12; test K rejects it if she wins 10 or more.</p>
+    <div class="q" data-answers="79/4096;0.019287109375" data-mode="value" data-marks="1">
+      <p class="qtext"><b>(a)</b> [1 mark] Find the size of test K, as an exact fraction. Type the answer, then open the mark scheme.</p>
+      <ol class="ladder"><li>The size is the probability of winning 10, 11 or 12 rallies if {m:H_0} is true.</li></ol>
       <ul class="wrong">
-        <li data-if="0.0313;0.031;0.03125;1/32">That is {m:P(X=7)} only. The region includes 8 as well.</li>
+        <li data-if="0.0161;0.016;0.01611;33/2048">That is {m:P(X=10)} only. The region includes 11 and 12 as well.</li>
       </ul>
       <div class="solution">
-        <p>{m:H_0}: {m:p=0.5} and {m:H_1}: {m:p>0.5}. With {m:X sim B(8, 0.5)}, the size is {m:P(X=7)+P(X=8)=frac(8, 256)+frac(1, 256)=frac(9, 256)}.</p>
-        <ul class="markscheme"><li><b>B1</b> for 9/256</li></ul>
+        <p>{m:H_0}: {m:p=0.5} and {m:H_1}: {m:p>0.5}. With {m:X sim B(12, 0.5)}, the size is {m:P(X=10)+P(X=11)+P(X=12)=frac(66, 4096)+frac(12, 4096)+frac(1, 4096)=frac(79, 4096)}.</p>
+        <ul class="markscheme"><li><b>B1</b> for 79/4096</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="8p^7(1-p)+p^8;8p^7-7p^8;p^8+8p^7(1-p)" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(b)</b> [2 marks] Find the power function of test B, in terms of {m:p}. Type it like <span class="typed">4p^3(1-p)+p^4</span>, then write the working on paper and open the mark scheme.</p>
-      <ol class="ladder"><li>Write {m:P(X=7)} and {m:P(X=8)} with {m:X sim B(8, p)}.</li><li>Add them.</li></ol>
+    <div class="q" data-answers="66p^10(1-p)^2+12p^11(1-p)+p^12;p^12+12p^11(1-p)+66p^10(1-p)^2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the power function of test K, in terms of {m:p}. Type it like <span class="typed">6p^5(1-p)+p^6</span>, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Write {m:P(X=10)}, {m:P(X=11)} and {m:P(X=12)} with {m:X sim B(12, p)}.</li><li>Add them.</li></ol>
       <ul class="wrong">
-        <li data-if="8p^7(1-p)">That is {m:P(X=7)} only. The region includes 8.</li>
+        <li data-if="12p^11(1-p)+p^12">That leaves out {m:P(X=10)}. The region starts at 10.</li>
       </ul>
       <div class="solution">
-        <p>The power is {m:P(X=7)+P(X=8)=8p^7(1-p)+p^8=8p^7-7p^8}.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:nCr(8, 7) p^7(1-p)} or {m:p^8} seen</li><li><b>A1</b> for {m:8p^7(1-p)+p^8}</li></ul>
+        <p>The power is {m:P(X=10)+P(X=11)+P(X=12)=66p^10(1-p)^2+12p^11(1-p)+p^12}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:nCr(12, 10) p^10(1-p)^2} or {m:p^12} seen</li><li><b>A1</b> for {m:66p^10(1-p)^2+12p^11(1-p)+p^12}</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="0.3671" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(c)</b> [2 marks] Find the power of test B if {m:p=0.75}. Type the answer, then write the working on paper and open the mark scheme.</p>
+    <div class="q" data-answers="0.3907" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find the power of test K if {m:p=0.75}. Type the answer, then write the working on paper and open the mark scheme.</p>
       <ol class="ladder"><li>Put the true value into the power function from part (b).</li><li>Work out each term before you add.</li></ol>
       <ul class="wrong">
-        <li data-if="0.267;0.27;0.26697">That is {m:P(X=7)} only. Add {m:P(X=8)}.</li>
-        <li data-if="0.633;0.63;0.6329">That is 1 minus the power.</li>
+        <li data-if="0.158;0.16;0.1584">That is {m:P(X>=11)}. The region starts at 10.</li>
+        <li data-if="0.609;0.61;0.6093">That is 1 minus the power.</li>
       </ul>
       <div class="solution">
-        <p>{m:8*0.75^7*0.25+0.75^8=0.266968+0.100113=0.367081}, which is 0.3671.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:8*0.75^7*0.25+0.75^8}</li><li><b>A1</b> for 0.3671</li></ul>
+        <p>{m:66*0.75^10*0.25^2+12*0.75^11*0.25+0.75^12=0.232293+0.126705+0.031676=0.390675}, which is 0.3907.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:66*0.75^10*0.25^2+12*0.75^11*0.25+0.75^12}</li><li><b>A1</b> for 0.3907</li></ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="2">
-      <p class="qtext"><b>(d)</b> [2 marks] Test A has size {m:frac(1, 256)} and power 0.1001 at {m:p=0.75}. Say which test you would recommend, and why. Write your answer on paper, then open the mark scheme.</p>
+      <p class="qtext"><b>(d)</b> [2 marks] Test J has size {m:frac(1, 4096)} and power 0.0317 at {m:p=0.75}. Say which test you would recommend, and why. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>Compare the sizes: are both under 5%?</li><li>Compare the powers at the same value.</li></ol>
       <div class="solution">
-        <p>Test B: both sizes are under 5%, and test B is far more powerful at {m:p=0.75}, so it is much more likely to find a real improvement. Its larger size is the price, and it is still small.</p>
-        <ul class="markscheme"><li><b>B1</b> for test B, with the power of B larger at {m:p=0.75}</li><li><b>B1</b> for noting that both sizes are under 0.05, or that B&rsquo;s larger size is the cost</li></ul>
+        <p>Test K: both sizes are under 5%, and test K is far more powerful at {m:p=0.75}, so it is much more likely to find a real improvement. Its larger size is the price, and it is still small.</p>
+        <ul class="markscheme"><li><b>B1</b> for test K, with the power of K larger at {m:p=0.75}</li><li><b>B1</b> for noting that both sizes are under 0.05, or that K&rsquo;s larger size is the cost</li></ul>
       </div>
     </div>
     <h3>Question 4 (5 marks)</h3>

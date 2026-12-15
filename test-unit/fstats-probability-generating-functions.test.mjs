@@ -92,11 +92,15 @@ const shiftedPoly = fromTable([[2, 0.4], [3, 0.6]]);
 const chainG = (t) => (1 + 4 * t) ** 2 / 25;
 const scaledPoisson = (t) => t ** 4 * seriesOf((x) => poissonPmf(x, 1.35))(t ** 3);
 const flipNb = seriesOf((x) => nbPmf(x, 2, 0.2));
-const examOne = fromTable([[2, 0.25], [3, 0.5], [4, 0.25]]);
+const examOne = fromTable([[2, 0.1], [3, 0.5], [4, 0.4]]);
 const quizScore = (t) => t ** 3 * seriesOf((x) => binomialPmf(x, 6, 0.45) * (x <= 6))(t ** 2);
 const examNb = seriesOf((x) => nbPmf(x, 4, 0.35));
 const bakery = fromTable([[0, 0.2], [1, 0.5], [2, 0.3]]);
 const bakeryTotal = multiplyPoly(bakery, bakery);
+const reviewOne = fromTable([[0, 0.12], [2, 0.28], [5, 0.4], [6, 0.2]]);
+const reviewThree = fromTable([[2, 0.3], [3, 0.5], [7, 0.2]]);
+const reviewFour = fromTable([[0, 0.6], [1, 0.1], [4, 0.3]]);
+const reviewMixedOne = fromTable([[1, 0.15], [2, 1 - 0.15 - 0.35], [3, 0.35]]);
 const productXY = multiplyPoly(fromTable([[0, 0.4], [1, 0.6]]), fromTable([[0, 0.25], [2, 0.75]]));
 
 /** dp: decimal places the key is written to (null: exact). algebra: the function every key must equal, and each slip must not. */
@@ -126,20 +130,32 @@ const CASES = [
   { q: '"Po"(0.65) and Y sim "Po"(2.95)', algebra: (t) => seriesOf((x) => poissonPmf(x, 0.65))(t) * seriesOf((x) => poissonPmf(x, 2.95))(t), keys: ['e^(3.6(t-1))', 'e^(3.6t-3.6)', 'e^(-3.6+3.6t)'], wrongs: ['e^(0.65(t-1))+e^(2.95(t-1))'] },
   { q: 'G_Y(t)=0.25+0.75t^2. Find P(X+Y=2)', dp: null, keys: [productXY[2]], wrongs: [0.75] },
   // lesson 7
-  { q: 'W=3X. Find G_W(t)', algebra: (t) => evaluatePoly(fromTable([[0, 0.2], [2, 0.8]]))(t ** 3), keys: ['0.2+0.8t^6', '0.8t^6+0.2'], wrongs: ['0.6+2.4t^2', '0.2t^3+0.8t^5'] },
+  { q: 'W=3X. Find G_W(t)', algebra: (t) => evaluatePoly(fromTable([[0, 0.2], [2, 0.8]]))(t ** 3), keys: ['0.2+0.8t^6', '0.8t^6+0.2', '0.2+0.8(t^3)^2'], wrongs: ['0.6+2.4t^2', '0.2t^3+0.8t^5'] },
   { q: '"Po"(1.35)', dp: null, keys: [Number(numericFirst(scaledPoisson).toFixed(6))], wrongs: [1.35 + 4, 3 * 1.35], check: () => assert.ok(close(3 * 1.35 + 4, 8.05)) },
   // flip it
   { q: 'e^(5.6(t-1)). Find P(X=3)', dp: 4, keys: [poissonPmf(3, 5.6)], wrongs: [(Math.exp(-5.6) * 5.6 ** 3) / 3], check: () => assert.ok(sameFunction(seriesOf((x) => poissonPmf(x, 5.6)), (t) => Math.exp(5.6 * (t - 1)))) },
   { q: 'frac(t, 5-4t))^2', dp: null, keys: [Number(numericVariance(flipNb).toFixed(4))], wrongs: [Number(numericFirst(flipNb).toFixed(6)), (2 * 0.8) / 0.2], check: () => { assert.ok(sameFunction(flipNb, (t) => (t / (5 - 4 * t)) ** 2)); assert.ok(close((2 * 0.8) / 0.04, 40)); } },
   // exam style
-  { q: 'Find k. Type the answer', dp: null, keys: [1 / ((1 + 1) ** 2)], wrongs: [1 / (1 + 1)] },
-  { q: 'Use G_X(t) to find E(X)', dp: null, keys: [polyMoments(examOne).mean], wrongs: [1], check: () => assert.ok(close(numericFirst(evaluatePoly(examOne)), 3, 1e-7)) },
-  { q: 'Use G_X(t) to find Var(X)', dp: null, keys: [polyMoments(examOne).variance], wrongs: [polyMoments(examOne).second - polyMoments(examOne).mean ** 2] },
+  { q: 'Find k. Type the answer', dp: null, keys: [1 / ((1 + 1) * (1 + 4))], wrongs: [1 / (1 + 4)], check: () => assert.ok(close(evaluatePoly(examOne)(1), 1) && sameFunction(evaluatePoly(examOne), (t) => 0.1 * t ** 2 * (1 + t) * (1 + 4 * t))) },
+  { q: 'Use G_X(t) to find E(X)', dp: null, keys: [polyMoments(examOne).mean], wrongs: [1], check: () => assert.ok(close(numericFirst(evaluatePoly(examOne)), 3.3, 1e-7)) },
+  { q: 'Use G_X(t) to find Var(X)', dp: null, keys: [polyMoments(examOne).variance], wrongs: [polyMoments(examOne).second - polyMoments(examOne).mean ** 2], check: () => assert.ok(close(numericVariance(evaluatePoly(examOne)), 0.41, 1e-5)) },
   { q: 'Use G_W(t) to find E(W)', dp: null, keys: [Number(numericFirst(quizScore).toFixed(6))], wrongs: [3 + 6 * 0.45, 6 * 0.45 * 2], check: () => assert.ok(close(2 * 6 * 0.45 + 3, 8.4)) },
   { q: 'Find P(X=6)', dp: 4, keys: [nbPmf(6, 4, 0.35)], wrongs: [choose(6, 3) * 0.35 ** 4 * 0.65 ** 2] },
   { q: 'Find Var(X). Type the answer to 3 significant figures', dp: null, keys: [sig(numericVariance(examNb), 3)], wrongs: [sig((4 * 0.65) / 0.35, 3), sig(numericFirst(examNb), 3)], check: () => assert.ok(close(numericVariance(examNb), (4 * 0.65) / 0.35 ** 2, 1e-4)) },
   { q: 'Find P(T=2)', dp: null, keys: [bakeryTotal[2]], wrongs: [0.5 ** 2] },
   { q: 'Find Var(T)', dp: null, keys: [polyMoments(bakeryTotal).variance], wrongs: [4 * polyMoments(bakery).variance], check: () => assert.ok(close(polyMoments(bakeryTotal).variance, 2 * polyMoments(bakery).variance)) },
+  // review fixes: the fourth question of each check set, and the mixed review
+  { q: 'G_X(t)=0.12+0.28t^2+0.4t^5+0.2t^6', dp: null, keys: [reviewOne[5] + reviewOne[6]], wrongs: [reviewOne[5]] },
+  { q: 'k(t+t^2+3t^3)', dp: null, keys: [3 / (1 + 1 + 3)], wrongs: [3] },
+  { q: '0.3t^2+0.5t^3+0.2t^7', dp: null, keys: [polyMoments(reviewThree).mean], wrongs: [(2 + 3 + 7) / 3], check: () => assert.ok(close(numericFirst(evaluatePoly(reviewThree)), 3.5, 1e-7)) },
+  { q: '0.6+0.1t+0.3t^4', dp: null, keys: [polyMoments(reviewFour).variance], wrongs: [polyMoments(reviewFour).second - polyMoments(reviewFour).first ** 2, polyMoments(reviewFour).second], check: () => assert.ok(close(numericVariance(evaluatePoly(reviewFour)), 3.21, 1e-5)) },
+  { q: 'B(15, 0.2)', algebra: seriesOf((x) => binomialPmf(x, 15, 0.2) * (x <= 15)), keys: ['(0.8+0.2t)^15', '(0.2t+0.8)^15'], wrongs: ['(0.2+0.8t)^15'] },
+  { q: 'G_X(t)=0.3+0.7t^2', dp: null, keys: [multiplyPoly(fromTable([[0, 0.3], [2, 0.7]]), fromTable([[0, 0.6], [3, 0.4]]))[5]], wrongs: [0.7 + 0.4] },
+  { q: 'G_W(t)=t^5 G_X(t^2)', dp: null, keys: [2 ** 2 * 1.3], wrongs: [2 * 1.3, 1.3 + 5] },
+  { q: '(0.45+0.55t)^8', dp: null, keys: [Number((8 * 0.55 * 0.45).toFixed(9))], wrongs: [8 * 0.55], check: () => assert.ok(close(numericVariance((t) => (0.45 + 0.55 * t) ** 8), 1.98, 1e-4)) },
+  { q: '0.15t+kt^2+0.35t^3', dp: null, keys: [polyMoments(reviewMixedOne).mean], wrongs: [0.15 + 3 * 0.35], check: () => assert.ok(close(evaluatePoly(reviewMixedOne)(1), 1)) },
+  { q: 'Find P(X+Y=1)', dp: 4, keys: [poissonPmf(1, 1.7 + 2.6)], wrongs: [poissonPmf(1, 1.7) + poissonPmf(1, 2.6)] },
+  { q: 'B(9, 0.4)', dp: null, keys: [2 * 9 * 0.4 + 3], wrongs: [9 * 0.4 + 3] },
 ];
 
 test('every typed-answer question on the page has a recomputed case, and every case is on the page', () => {
@@ -191,7 +207,7 @@ test('the algebraic keys in t: the checker accepts the other ways of writing the
     '"Po"(5.3). Write down': ['e^(5.3(t-1))', 'e^(5.3t-5.3)', 'e^(-5.3+5.3t)'],
     'B(6, 0.15). Write down': ['(0.85+0.15t)^6', '(0.15t+0.85)^6'],
     '"Po"(0.65) and Y sim "Po"(2.95)': ['e^(3.6(t-1))', 'e^(3.6t-3.6)', 'e^(-3.6+3.6t)'],
-    'W=3X. Find G_W(t)': ['0.2+0.8t^6', '0.8t^6+0.2', '0.2+0.8*t^6'],
+    'W=3X. Find G_W(t)': ['0.2+0.8t^6', '0.8t^6+0.2', '0.2+0.8*t^6', '0.2+0.8(t^3)^2'],
   };
   const refused = {
     'Differentiate (2+3t)^4': ['4(2+3t)^3', '12(2+3t)^4', '3(2+3t)^3', '36(2+3t)^3'],
@@ -272,7 +288,11 @@ test('the numbers printed in the lessons, worked examples, solutions and check-l
     `{m:P(X=2)=0.15*0.85=0.1275}`,
     `{m:Var(X)=1.5-1.1^2=0.29}`, `{m:G'(1)=${exactText(ana.first)}}, {m:G''(1)=${exactText(ana.second)}}`, `=1.5+1.1-1.21=${exactText(ana.variance)}}`,
     `{m:0.42+0.28t+0.18t^3+0.12t^4}`, `{m:4*2.2=8.8}`,
-    `{m:E(X)=G'(1)=0.25*12=${exactText(polyMoments(examOne).mean)}}`, `{m:G''(1)=${exactText(polyMoments(examOne).second)}}`, `{m:Var(X)=6.5+3-3^2=0.5}`,
+    `{m:G_X(1)=k*1*2*5=10k=1}, so {m:k=${exactText(1 / 10)}}`, `{m:E(X)=G'(1)=0.1*33=${exactText(polyMoments(examOne).mean)}}`, `{m:G''(1)=${exactText(polyMoments(examOne).second)}}`, `{m:Var(X)=8+3.3-3.3^2=${exactText(polyMoments(examOne).variance)}}`,
+    `{m:P(X>=5)=P(X=5)+P(X=6)=0.4+0.2=${exactText(reviewOne[5] + reviewOne[6])}}`, `{m:G(1)=k(1+1+3)=5k=1}, so {m:k=0.2} and {m:P(X=3)=3k=${exactText(3 / 5)}}`,
+    `{m:G'(t)=0.6t+1.5t^2+1.4t^6}, so {m:E(X)=G'(1)=0.6+1.5+1.4=${exactText(polyMoments(reviewThree).mean)}}`, `{m:G'(1)=0.1+4*0.3=${exactText(polyMoments(reviewFour).first)}} and {m:G''(1)=12*0.3=${exactText(polyMoments(reviewFour).second)}}, so {m:Var(X)=3.6+1.3-1.3^2=${exactText(polyMoments(reviewFour).variance)}}`,
+    `and the only way to make {m:t^5} is {m:0.7t^2*0.4t^3=${exactText(0.7 * 0.4)}t^5}`, `{m:W=2X+5}, so {m:Var(W)=2^2*1.3=${exactText(4 * 1.3)}}`, `so {m:Var(X)=8*0.55*0.45=${exactText(8 * 0.55 * 0.45)}}`.replace(/=([\d.]+)\}$/, (m, v) => `=${exactText(Number(Number(v).toFixed(9)))}}`),
+    `{m:G(1)=0.15+k+0.35=1}, so {m:k=0.5}. {m:G'(1)=0.15+2*0.5+3*0.35=${exactText(polyMoments(reviewMixedOne).mean)}}`, `{m:P(X+Y=1)=4.3e^(-4.3)=${fixed(poissonPmf(1, 4.3), 6)}}`, `{m:E(W)=2*3.6+3=${exactText(2 * 9 * 0.4 + 3)}}`,
     `{m:E(W)=3+5.4=8.4}`, `=10*0.015006*0.4225=${fixed(nbPmf(6, 4, 0.35), 6)}}`, `=frac(2.6, 0.1225)=${fixed((4 * 0.65) / 0.35 ** 2, 3)}}`,
     `{m:0.2*0.3+0.5^2+0.3*0.2=0.06+0.25+0.06=${exactText(bakeryTotal[2])}}`, `{m:Var(X)=0.6+1.1-1.21=${exactText(polyMoments(bakery).variance)}}`, `{m:Var(T)=2*0.49=${exactText(polyMoments(bakeryTotal).variance)}}`,
   ];

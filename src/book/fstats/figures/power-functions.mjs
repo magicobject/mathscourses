@@ -29,6 +29,6 @@ export const FIGURES = {
     ylabel: 'Power',
     id: 'power-functions-two-tests',
     title: 'The power functions of two tests of the same null hypothesis, one solid and one dashed',
-    desc: 'Two S-shaped curves that start at 0 on the left and rise to 1 on the right. A marked line shows the value in H0. At that line both curves are low and almost equal: they are the two sizes. To the right of it the dashed curve, for test B with 20 trials, rises sooner and more steeply than the solid curve, for test A with 10 trials, so test B has the higher power at every value that H1 allows.',
+    desc: 'Two S-shaped curves that start at 0 on the left and rise to 1 on the right. A marked line shows the value in H0. At that line both curves are low and almost equal: they are the two sizes. To the right of it the dashed curve, for test B with 20 trials, rises sooner and more steeply than the solid curve, for test A with 10 trials, so test B has the higher power from about 21 in 100 upwards.',
   }),
 };

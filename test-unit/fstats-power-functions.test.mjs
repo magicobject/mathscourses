@@ -52,8 +52,9 @@ const typed = questions.filter((q) => q.keys !== null);
 /** A power function typed as an expression in p, checked against the engine at several values of p. */
 const binomialPowerAt = (n, region) => (p) => region.reduce((sum, x) => sum + binomialPmf(x, n, p), 0);
 const archerPower = binomialPowerAt(6, [5, 6]);
-const tennisPower = binomialPowerAt(8, [7, 8]);
+const badmintonPower = binomialPowerAt(12, [10, 11, 12]);
 const warmUpTail = binomialPowerAt(8, [0, 1]);
+const bellPower = binomialPowerAt(7, [6, 7]);
 
 const CASES = [
   // warm-up and recap
@@ -64,9 +65,11 @@ const CASES = [
   // lesson 1
   { q: 'A dentist', keys: [dp(binomialCdf(3, 24, 0.3), 4)], wrongs: roundedWrongForms(binomialCdf(2, 24, 0.3)), places: 4, value: binomialCdf(3, 24, 0.3) },
   { q: 'A climbing wall', keys: [dp(poissonUpper(2.8, 7), 4)], wrongs: roundedWrongForms(poissonUpper(2.8, 8)), places: 4, value: poissonUpper(2.8, 7) },
+  { q: 'A cherry farm', keys: [dp(binomialUpper(25, 0.2, 9), 4)], wrongs: [...roundedWrongForms(binomialUpper(25, 0.2, 10)), ...roundedWrongForms(binomialUpper(25, 0.2, 8))], places: 4, value: binomialUpper(25, 0.2, 9) },
   // lesson 2
   { q: 'A bowls player', keys: ['6p^5(1-p)+p^6', '6p^5-5p^6', 'p^6+6p^5(1-p)'], wrongs: ['6p^5(1-p)', 'p^6'], formula: archerPower },
   { q: 'phone repair shop', keys: [dp(binomialUpper(20, 0.35, 7), 4)], wrongs: [...roundedWrongForms(binomialUpper(20, 0.15, 7)), ...roundedWrongForms(binomialCdf(6, 20, 0.35))], places: 4, value: binomialUpper(20, 0.35, 7) },
+  { q: 'A lighthouse has 7 bulbs', keys: [dp(1 - 0.8 ** 7, 4)], wrongs: [...roundedWrongForms(1 - 0.95 ** 7), ...roundedWrongForms(0.8 ** 7)], places: 4, value: 1 - 0.8 ** 7 },
   // lesson 3
   { q: 'A tyre fitter', keys: [dp(0.9 ** 12, 4)], wrongs: [...roundedWrongForms(0.75 ** 12), ...roundedWrongForms(1 - 0.9 ** 12)], places: 4, value: 0.9 ** 12 },
   // lesson 4
@@ -75,14 +78,19 @@ const CASES = [
   // flip it
   { q: 'frac(lambda^3, 6))}. Its critical region', keys: ['4'], wrongs: ['3'] },
   { q: 'p=0.45}', keys: [dp(binomialCdf(1, 9, 0.45), 4)], wrongs: roundedWrongForms(binomialPmf(0, 9, 0.45)), places: 4, value: binomialCdf(1, 9, 0.45) },
+  { q: 'A zip wire operator', keys: [dp(binomialUpper(15, 0.01, 2), 4)], wrongs: [...roundedWrongForms(binomialUpper(15, 0.01, 1)), ...roundedWrongForms(binomialUpper(15, 0.01, 3))], places: 4, value: binomialUpper(15, 0.01, 2) },
+  // mixed review
+  { q: 'sea-swimming club', keys: [dp(poissonCdf(5, 11), 4)], wrongs: [...roundedWrongForms(poissonCdf(4, 11)), ...roundedWrongForms(poissonCdf(6, 11))], places: 4, value: poissonCdf(5, 11) },
+  { q: 'A bell foundry', keys: ['7p^6(1-p)+p^7', '7p^6-6p^7', 'p^7+7p^6(1-p)'], wrongs: ['7p^6(1-p)'], formula: bellPower },
+  { q: 'planetarium', keys: [dp(poissonUpper(7, 8), 4)], wrongs: [...roundedWrongForms(poissonUpper(7, 7)), ...roundedWrongForms(poissonCdf(7, 7))], places: 4, value: poissonUpper(7, 8) },
   // exam style
   { q: '(a)</b> [2 marks] Find the critical region, as its smallest count', keys: ['9'], wrongs: ['8'] },
   { q: 'Write down the size of the test', keys: [dp(binomialUpper(15, 0.35, 9), 4)], wrongs: ['0.05'], places: 4, value: binomialUpper(15, 0.35, 9) },
   { q: 'nest is raided is 0.6', keys: [dp(binomialUpper(15, 0.6, 9), 4)], wrongs: [...roundedWrongForms(binomialUpper(15, 0.6, 8)), ...roundedWrongForms(binomialCdf(8, 15, 0.6))], places: 4, value: binomialUpper(15, 0.6, 9) },
-  { q: 'true mean is 1.5 launches', keys: [dp(poissonCdf(1, 1.5), 4)], wrongs: [...roundedWrongForms(poissonCdf(2, 1.5)), ...roundedWrongForms(1 - poissonCdf(1, 1.5))], places: 4, value: poissonCdf(1, 1.5) },
-  { q: 'size of test B, as an exact fraction', keys: ['9/256', String(9 / 256)], wrongs: roundedWrongForms(1 / 32, { fraction: '1/32' }) },
-  { q: 'power function of test B', keys: ['8p^7(1-p)+p^8', '8p^7-7p^8', 'p^8+8p^7(1-p)'], wrongs: ['8p^7(1-p)'], formula: tennisPower },
-  { q: 'power of test B if', keys: [dp(tennisPower(0.75), 4)], wrongs: [...roundedWrongForms(binomialPmf(7, 8, 0.75)), ...roundedWrongForms(1 - tennisPower(0.75))], places: 4, value: tennisPower(0.75) },
+  { q: 'true mean is 4.5 call-outs', keys: [dp(poissonUpper(4.5, 3), 4)], wrongs: [...roundedWrongForms(poissonUpper(4.5, 2)), ...roundedWrongForms(poissonCdf(2, 4.5))], places: 4, value: poissonUpper(4.5, 3) },
+  { q: 'size of test K, as an exact fraction', keys: ['79/4096', String(79 / 4096)], wrongs: roundedWrongForms(66 / 4096, { fraction: '33/2048' }) },
+  { q: 'power function of test K', keys: ['66p^10(1-p)^2+12p^11(1-p)+p^12', 'p^12+12p^11(1-p)+66p^10(1-p)^2'], wrongs: ['12p^11(1-p)+p^12'], formula: badmintonPower },
+  { q: 'power of test K if', keys: [dp(badmintonPower(0.75), 4)], wrongs: [...roundedWrongForms(binomialUpper(12, 0.75, 11)), ...roundedWrongForms(1 - badmintonPower(0.75))], places: 4, value: badmintonPower(0.75) },
   { q: 'Find the size of the test. Type', keys: [dp(binomialUpper(10, 0.05, 2), 4)], wrongs: roundedWrongForms(binomialUpper(10, 0.05, 1)), places: 4, value: binomialUpper(10, 0.05, 2) },
   { q: '30% of the fuses', keys: [dp(binomialUpper(10, 0.3, 2), 4)], wrongs: roundedWrongForms(1 - 0.7 ** 10), places: 4, value: binomialUpper(10, 0.3, 2) },
 ];
@@ -124,7 +132,8 @@ for (const testCase of CASES) {
 test('the critical regions are right, and no edge probability is within 0.0005 of the level', () => {
   const upper = [
     ['florist, B(20, 0.1)', (c) => binomialUpper(20, 0.1, c), 5],
-    ['kayak hire, Po(4)', (c) => poissonUpper(4, c), 9],
+    ['kayak hire, Po(5)', (c) => poissonUpper(5, c), 10],
+    ['cycle shop, Po(0.8)', (c) => poissonUpper(0.8, c), 3],
     ['climbing wall, Po(2.8)', (c) => poissonUpper(2.8, c), 7],
     ['beekeeper, B(5, 0.25)', (c) => binomialUpper(5, 0.25, c), 4],
     ['bowls, B(6, 0.4)', (c) => binomialUpper(6, 0.4, c), 5],
@@ -134,7 +143,10 @@ test('the critical regions are right, and no edge probability is within 0.0005 o
     ['observatory test E, Po(2.5)', (c) => poissonUpper(2.5, c), 6],
     ['observatory test F, Po(7.5)', (c) => poissonUpper(7.5, c), 13],
     ['nests, B(15, 0.35)', (c) => binomialUpper(15, 0.35, c), 9],
-    ['tennis test B, B(8, 0.5)', (c) => binomialUpper(8, 0.5, c), 7],
+    ['cherry farm, B(25, 0.2)', (c) => binomialUpper(25, 0.2, c), 9],
+    ['zip wire, B(15, 0.01)', (c) => binomialUpper(15, 0.01, c), 2],
+    ['planetarium, Po(3.5)', (c) => poissonUpper(3.5, c), 8],
+    ['badminton test K, B(12, 0.5)', (c) => binomialUpper(12, 0.5, c), 10],
   ];
   for (const [name, tail, edge] of upper) {
     assert.equal(upperEdge(tail), edge, name);
@@ -149,7 +161,7 @@ test('the critical regions are right, and no edge probability is within 0.0005 o
     ['glass test D, B(15, 0.3)', (c) => binomialCdf(c, 15, 0.3), 1],
     ['flip, Po(6.8)', (c) => poissonCdf(c, 6.8), 2],
     ['flip, B(9, 0.45)', (c) => binomialCdf(c, 9, 0.45), 1],
-    ['lifeboat, Po(5.5)', (c) => poissonCdf(c, 5.5), 1],
+    ['sea-swimming club, Po(11)', (c) => poissonCdf(c, 11), 5],
   ];
   for (const [name, cdf, edge] of lower) {
     assert.equal(lowerEdge(cdf), edge, name);
@@ -162,7 +174,7 @@ test('the critical regions are right, and no edge probability is within 0.0005 o
 test('the numbers printed in the lessons and worked examples are the recomputed ones', () => {
   const at4 = (value) => value.toFixed(4);
   // lesson 1
-  assert.deepEqual([binomialUpper(20, 0.1, 5), binomialUpper(20, 0.1, 4), poissonCdf(2, 7), poissonCdf(3, 7), poissonUpper(4, 9)].map(at4), ['0.0432', '0.1330', '0.0296', '0.0818', '0.0214']);
+  assert.deepEqual([binomialUpper(20, 0.1, 5), binomialUpper(20, 0.1, 4), poissonCdf(2, 7), poissonCdf(3, 7), poissonUpper(5, 10)].map(at4), ['0.0432', '0.1330', '0.0296', '0.0818', '0.0318']);
   // lesson 2
   assert.deepEqual([binomialUpper(20, 0.2, 5), binomialUpper(20, 0.3, 5)].map(at4), ['0.3704', '0.7625']);
   const beekeeper = (p) => 5 * p ** 4 - 4 * p ** 5;
@@ -195,13 +207,17 @@ test('the numbers printed in the lessons and worked examples are the recomputed 
   // spot the mistake and the exam
   assert.equal((1 - 0.8 ** 6).toFixed(3), '0.738');
   assert.equal((1 - 0.5 ** 6).toFixed(3), '0.984');
-  assert.deepEqual([binomialUpper(15, 0.35, 9), binomialUpper(15, 0.35, 8), poissonCdf(1, 5.5), poissonCdf(2, 5.5)].map(at4), ['0.0422', '0.1132', '0.0266', '0.0884']);
-  assert.ok(near(binomialUpper(8, 0.5, 8), 1 / 256) && binomialUpper(8, 0.75, 8).toFixed(4) === '0.1001');
+  assert.deepEqual([binomialUpper(15, 0.35, 9), binomialUpper(15, 0.35, 8), poissonUpper(0.8, 3), poissonUpper(0.8, 2)].map(at4), ['0.0422', '0.1132', '0.0474', '0.1912']);
+  assert.ok(near(binomialUpper(12, 0.5, 12), 1 / 4096) && binomialUpper(12, 0.75, 12).toFixed(4) === '0.0317');
+  assert.ok(near(binomialUpper(12, 0.5, 10), 79 / 4096) && near(binomialPmf(10, 12, 0.5), 66 / 4096) && 0.0161 === Number((66 / 4096).toFixed(4)));
+  // the cycle shop's power function 1 - e^(-lambda)(1 + lambda + lambda^2/2) is the engine's P(X >= 3)
+  for (const lambda of [0.8, 2, 3.5, 4.5]) assert.ok(near(1 - Math.exp(-lambda) * (1 + lambda + lambda ** 2 / 2), poissonUpper(lambda, 3)), `the cycle shop's formula at ${lambda}`);
+  assert.equal(at4(1 - Math.exp(-4.5) * (1 + 4.5 + 4.5 ** 2 / 2)), '0.8264');
 });
 
 test('the faded blanks are recomputed, and none has a trailing zero', () => {
   const blanks = [...page.matchAll(/<span class="blank" data-answers="([^"]*)">/g)].map((m) => m[1]);
-  const expected = ['8', dp(5 * 0.5 ** 4, 6), dp(binomialUpper(5, 0.5, 4), 6), dp(binomialUpper(5, 0.6, 4), 3), dp(binomialUpper(5, 0.7, 4), 3), '0.7', dp(binomialCdf(0, 10, 0.2), 4), dp(binomialCdf(1, 15, 0.2), 4), '6', dp(binomialUpper(7, 0.5, 6), 6)];
+  const expected = ['9', dp(5 * 0.5 ** 4, 6), dp(binomialUpper(5, 0.5, 4), 6), dp(binomialUpper(5, 0.6, 4), 3), dp(binomialUpper(5, 0.7, 4), 3), '0.7', dp(binomialCdf(0, 10, 0.2), 4), dp(binomialCdf(1, 15, 0.2), 4), '6', dp(binomialUpper(7, 0.5, 6), 6)];
   assert.deepEqual(blanks, expected);
   for (const value of blanks) assert.doesNotMatch(value, /\.\d*0$/, `the blank ${value} has a trailing zero`);
 });
@@ -329,7 +345,7 @@ test('the board line, the roadmap and the sections follow the sheet, the board t
   ]);
   for (const heading of ['Where this is used at university', 'Spot the mistake', 'Exam style', 'Why it works', 'Common traps']) assert.ok(page.includes(`<h2>${heading}</h2>`), heading);
   assert.equal([...page.matchAll(/<h2>Flip it: from a power function&rsquo;s formula back to the critical region<\/h2>/g)].length, 1);
-  assert.equal([...page.matchAll(/<h2>Check your knowledge: /g)].length, 5, 'a check set for each lesson and the flip it');
+  assert.equal([...page.matchAll(/<h2>Check your knowledge: /g)].length, 6, 'a check set for each lesson, the flip it and the mixed review');
   assert.equal([...page.matchAll(/<b>Enough of /g)].length, 1, 'one "Enough of" box, for the formulas with p or lambda left as a letter');
   assert.doesNotMatch(page.replace(/<[^>]+>/g, ' '), /\b(examiners?|mark schemes? will|often asked|likely to be asked|always asked|appears? on the paper)\b/i);
   for (const slip of [/<b>Ana says:<\/b>/, /<b>Ben says:<\/b>/, /<b>Cal says:<\/b>/]) assert.match(page, slip);
@@ -382,7 +398,8 @@ test('the needs, the back links and the pages linked are the graph\'s, and every
   assert.deepEqual(Object.keys(TOPIC_EXTRAS.facts.buildsOn), topic.needs);
   assert.equal(TOPICS.filter((candidate) => candidate.needs.includes('power-functions')).length, 0, 'no page builds on this one yet, so it names none');
   const linked = [...page.matchAll(/href="([a-z-]+)\.html/g)].map((m) => m[1]).filter((id) => id !== 'index');
-  assert.deepEqual(linked, ['discrete-uniform-binomial', 'poisson', 'hypothesis-poisson', 'type-errors-power']);
+  assert.deepEqual(linked, ['poisson', 'hypothesis-poisson', 'type-errors-power']);
+  assert.match(page, /<a href="\.\.\/a-level-statistics\/binomial\.html">The binomial distribution<\/a>/, 'the binomial formula is taught on the A-level page');
   for (const id of linked) assert.ok(readdirSync(pageFolder).includes(`${id}.html`), `${id} is live`);
   assert.doesNotMatch(page, /\{term:(?!size-of-a-test\||power-function\||type-i-error\||actual-significance-level\||power-of-a-test\|)/);
 });
