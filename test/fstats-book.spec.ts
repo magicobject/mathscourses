@@ -122,10 +122,10 @@ test.describe('the Further Statistics hub', () => {
     await expect(page.locator('ul.legend li')).toHaveCount(6);
   });
 
-  test('the hero buttons jump to the three parts, the pyramid, the glossary and the tables', async ({ page }) => {
+  test('the hero buttons jump to the three parts, the boards page, the pyramid, the glossary and the tables', async ({ page }) => {
     await page.goto(FSTATS_BOOK_PATH);
     const hrefs = await page.locator('.hero-actions a').evaluateAll((links) => links.map((a) => a.getAttribute('href')));
-    expect(hrefs).toEqual(['#part-1', '#part-2', '#part-3', '#pyramid', 'glossary.html', 'tables.html']);
+    expect(hrefs).toEqual(['#part-1', 'boards.html', '#part-2', '#part-3', '#pyramid', 'glossary.html', 'tables.html']);
     for (const id of ['part-1', 'part-2', 'part-3', 'pyramid']) await expect(page.locator(`section#${id}`)).toHaveCount(1);
   });
 
