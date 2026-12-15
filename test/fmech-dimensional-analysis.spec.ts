@@ -13,6 +13,8 @@ const RAINFALL = '.q[data-answers="-1"]:has-text("Rainfall is measured")';
 const SPRING_POWER = '.q[data-answers="0.5"]:has-text("hangs on a spring")';
 const WEIGHT_PER_VOLUME = '.q[data-answers="-2"]:has-text("weight per unit volume")';
 const PRESSURE_DEPTH = '.q[data-answers="1"]:has-text("at depth")';
+const BATTERY = '.q[data-answers="0"]:has-text("energy a battery stores")';
+const PUMP_CONSTANT = '.q[data-answers="-7"]';
 
 async function answer(page: Page, selector: string, typedAnswer: string) {
   const q = page.locator(selector);
@@ -50,6 +52,20 @@ test.describe('the dimensional analysis page marks answers as it promises', () =
     const q = await answer(page, PRESSURE_DEPTH, '3');
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('force divided by area');
+  });
+
+  test('a joule per kilogram: reading the power written on the kilogram gets its own message', async ({ page }) => {
+    const q = await answer(page, BATTERY, '-1');
+    await expect(q).not.toHaveClass(/q-correct/);
+    await expect(q.locator('.q-feedback')).toContainText('They cancel');
+    await expect(await answer(page, BATTERY, '0')).toHaveClass(/q-correct/);
+  });
+
+  test('the pump constant is M L^-7: multiplying by the flow rate cubed gets its own message', async ({ page }) => {
+    const q = await answer(page, PUMP_CONSTANT, '11');
+    await expect(q).not.toHaveClass(/q-correct/);
+    await expect(q.locator('.q-feedback')).toContainText('flow rate cubed');
+    await expect(await answer(page, PUMP_CONSTANT, '-7')).toHaveClass(/q-correct/);
   });
 
   test('a multiple-choice question explains a wrong option, then marks the right one', async ({ page }) => {

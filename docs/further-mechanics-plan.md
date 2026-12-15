@@ -296,7 +296,7 @@ Minimums (`test/fmech-structure.spec.ts`): a check set after every numbered less
 As Further Statistics section 6b: the roadmap is the list of numbered lesson headings, written by the build; names say plainly what the lesson is, as a student would say it ("The force that keeps it turning points to the centre"); an aim line only where the name cannot carry it; never renumber or reorder questions on a live page.
 
 ### 6c. Page facts
-`facts.buildsOn` has one phrase for every need, no more and no fewer. `facts.examBoards` must name every board in the topic's `boards` and no other (`test-unit/fmech-page-facts.test.mjs`), and says "check your own board's specification" for anything the syllabus leaves open. `facts.calculator` is `{ byHand: true }` or `{ use: '...' }`. `usesGravity: false` where g never appears.
+`facts.buildsOn` has one phrase for every need, no more and no fewer. `facts.examBoards` must name every board in the topic's `boards` and no other (`test-unit/fmech-page-facts.test.mjs`), and says "check your own board's specification" for anything the syllabus leaves open. `facts.calculator` is `{ byHand: true }` or `{ use: '...' }`. `usesGravity: false` where no answer uses a value of g (the letter g may still appear as a quantity, as in the dimensions of g; the page must not print 9.8).
 
 ### 6d. "Where this is used at university"
 One short paragraph (40 to 80 words) from the topic's sheet. It names kinds of degree and kinds of module, never an institution, never a link, and hedges ("many", "often", "you may meet"): universities differ, and course-lessons rule 14 (no overclaims) applies.

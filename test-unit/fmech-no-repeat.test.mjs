@@ -9,7 +9,9 @@
 //  4. no faded example's blank has its answer printed later in the same step;
 //  5. no multiple-choice question's right option is, word for word, a sentence or expression printed earlier on the page
 //     outside the questions;
-//  6. no rung of a question's "Help, I'm stuck!" ladder prints the question's key (plan section 6e).
+//  6. no rung of a question's "Help, I'm stuck!" ladder prints the question's key (plan section 6e);
+//  7. no two typed questions in one check set (a section.ckw, its recap included) have the same key;
+//  8. a question that asks for "3 significant figures" has a key written to 3 significant figures (7.00, not 7).
 // A repeat that is intended (a running example asked something genuinely new) goes in ALLOWED_REUSE with its reason.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -24,6 +26,14 @@ const pagesFolder = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', '
 // { page, question: a piece of the question's (or, for a blank, the step's) text,
 //   rule: 'repeat' | 'answer-in-question' | 'blank-answer-shown' | 'choice-printed-earlier', reason }
 const ALLOWED_REUSE = [];
+
+// Rule 7 found these two repeated keys on pages reviewed earlier. They are not fixed here (another change owns those
+// pages); each entry is removed when its page is fixed, and the test below fails if an entry is no longer needed.
+const PENDING_REPEATED_KEYS = [
+  { page: 'momentum-impulse', key: '2', reason: 'two questions in one check set share the key 2; to be changed on that page' },
+  { page: 'work-kinetic-energy', key: '10', reason: 'two questions in one check set share the key 10; to be changed on that page' },
+];
+const isPendingRepeatedKey = (problem) => PENDING_REPEATED_KEYS.some((entry) => problem.startsWith(`${entry.page}:`) && problem.includes(`has the key ${entry.key},`));
 
 const TAG = /<\/?[a-z][a-z0-9]*(?:\s[^<>]*)?>/gi;
 const textOf = (html) => html.replace(TAG, ' ').replace(/&hellip;/g, ' ').replace(/\s+/g, ' ').trim();
@@ -299,6 +309,62 @@ test('rule 6 catches a rung that prints the key, and passes a rung that says wha
   assert.deepEqual(ladderProblems('t', q('3i+2j', 'Add the i parts, then the j parts.')), [], 'a vector key is not a number');
 });
 
+// ---------- rules 7 and 8: keys in one check set, and keys written to the accuracy asked ----------
+
+const keyValue = (key) => String(Number(key.trim()));
+const isNumberKey = (key) => /^-?\d+(?:\.\d+)?$/.test(key.trim());
+/** The significant figures a number key is written with: the digits, without a sign, point or leading zeros. */
+export const significantFiguresWritten = (key) => key.trim().replace(/^-/, '').replace('.', '').replace(/^0+/, '').length;
+
+/** Every check set (section.ckw) in which two typed questions have the same number as their key. */
+export function repeatedKeyProblems(id, html) {
+  const problems = [];
+  for (const section of html.matchAll(/<section class="ckw">([\s\S]*?)<\/section>/g)) {
+    const seen = new Map();
+    for (const opening of section[1].matchAll(/<div class="q"[^>]*data-answers="([^"]*)"[^>]*>/g)) {
+      const keys = [...new Set(opening[1].split(';').filter(isNumberKey).map(keyValue))];
+      if (keys.length === 0) continue;
+      const line = lineAt(html, section.index + section[0].indexOf(opening[0], opening.index));
+      for (const key of keys) {
+        if (seen.has(key)) problems.push(`${id}:${line} has the key ${key}, already the key of the question at line ${seen.get(key)} in the same check set`);
+      }
+      for (const key of keys) seen.set(key, line);
+    }
+  }
+  return problems;
+}
+
+/** Every question that asks for 3 significant figures whose key is written with fewer. */
+export function shortSignificantFigureProblems(id, html) {
+  const problems = [];
+  for (const match of html.matchAll(/<div class="q"[^>]*data-answers="([^"]*)"[^>]*>[\s\S]*?<p class="qtext">([\s\S]*?)<\/p>/g)) {
+    if (!/to 3 significant figures/.test(match[2])) continue;
+    const keys = match[1].split(';').filter(isNumberKey);
+    if (keys.length > 0 && !keys.some((key) => significantFiguresWritten(key) >= 3)) {
+      problems.push(`${id}:${lineAt(html, match.index)} asks for 3 significant figures but its key is written ${keys.join(' or ')}`);
+    }
+  }
+  return problems;
+}
+
+test('rule 7 flags two questions in one check set with the same key, and rule 8 a short key for 3 significant figures', () => {
+  const set = (...keys) => `<section class="ckw">${keys.map((k) => question('Find it.', k)).join('')}</section>`;
+  assert.equal(repeatedKeyProblems('t', set('4', '7', '4')).length, 1);
+  assert.equal(repeatedKeyProblems('t', set('-4', '4', '0.5')).length, 0, 'a minus sign makes a different key');
+  assert.equal(repeatedKeyProblems('t', `${set('4')}${set('4')}`).length, 0, 'a different check set may repeat a key');
+  assert.equal(repeatedKeyProblems('t', set('4.0', '4')).length, 1, '4.0 and 4 are the same key');
+  const asked = (key) => question('Find it, to 3 significant figures.', key);
+  assert.equal(shortSignificantFigureProblems('t', asked('7')).length, 1);
+  assert.equal(shortSignificantFigureProblems('t', asked('2.8')).length, 1);
+  assert.equal(shortSignificantFigureProblems('t', asked('0.5')).length, 1);
+  assert.equal(shortSignificantFigureProblems('t', asked('7.00')).length, 0);
+  assert.equal(shortSignificantFigureProblems('t', asked('26.1')).length, 0);
+  assert.equal(shortSignificantFigureProblems('t', asked('0.0123')).length, 0);
+  assert.equal(shortSignificantFigureProblems('t', asked('120')).length, 0);
+  assert.equal(shortSignificantFigureProblems('t', asked('7;7.00')).length, 0, 'one key written in full is enough');
+  assert.equal(shortSignificantFigureProblems('t', question('Find it, exactly.', '7')).length, 0, 'only a question asking for 3 significant figures');
+});
+
 // ---------- the real pages ----------
 
 const topicIds = new Set(TOPICS.map((t) => t.id));
@@ -307,9 +373,16 @@ const livePages = existsSync(pagesFolder) ? readdirSync(pagesFolder).filter((f) 
 test('every live Further Mechanics topic page keeps the no-repeat rules', () => {
   const problems = livePages.flatMap((id) => {
     const html = readFileSync(join(pagesFolder, `${id}.html`), 'utf8');
-    return [...noRepeatProblems(id, html), ...ladderProblems(id, html)];
+    return [...noRepeatProblems(id, html), ...ladderProblems(id, html), ...repeatedKeyProblems(id, html).filter((problem) => !isPendingRepeatedKey(problem)), ...shortSignificantFigureProblems(id, html)];
   });
   assert.deepEqual(problems, [], problems.join('\n'));
+});
+
+test('every pending repeated key is still there (an entry whose page has been fixed is removed)', () => {
+  for (const entry of PENDING_REPEATED_KEYS) {
+    const html = readFileSync(join(pagesFolder, `${entry.page}.html`), 'utf8');
+    assert.ok(repeatedKeyProblems(entry.page, html).some(isPendingRepeatedKey), `${entry.page}: key ${entry.key} is no longer repeated, so remove its entry`);
+  }
 });
 
 test('every allowed reuse is still needed (an entry that no longer matches anything is removed)', () => {

@@ -33,6 +33,7 @@ const DENSITY = over(MASS, VOLUME);
 const MOMENTUM = times(MASS, VELOCITY);
 const STIFFNESS = over(FORCE, LENGTH);
 const ANGULAR_SPEED = over(NUMBER, TIME);
+const FLOW_RATE = over(VOLUME, TIME);
 const [M, L, T] = [0, 1, 2];
 
 /**
@@ -94,10 +95,10 @@ const CASES = [
   { q: 'x^3*x^(-5)', keys: [3 - 5], wrongs: [3 * -5] },
   { q: 'Solve 2 beta+1=0', keys: [-1 / 2], wrongs: [1 / 2] },
   { q: 'Write sqrt(x)', keys: [1 / 2], wrongs: [2] },
-  { q: 'frac(1, x^2)', keys: [-2], wrongs: [2] },
+  { q: 'frac(1, x^3)', keys: [-3], wrongs: [3] },
   // lesson 1
-  { q: 'tennis court', keys: [AREA[L]], wrongs: [LENGTH[L]] },
-  { q: 'fuel tank holds 60 litres', keys: [VOLUME[L]], wrongs: [AREA[L]] },
+  { q: 'fuel consumption is measured in litres per kilometre', keys: [over(VOLUME, LENGTH)[L]], wrongs: [times(VOLUME, LENGTH)[L]] },
+  { q: 'paint needed for a wall', keys: [over(VOLUME, AREA)[L]], wrongs: [over(AREA, VOLUME)[L]] },
   { q: 'Rainfall is measured', keys: [over(LENGTH, TIME)[T]], wrongs: [times(LENGTH, TIME)[T]] },
   // lesson 2
   { q: 'moment of a force about a point', keys: [times(FORCE, LENGTH)[L]], wrongs: [over(FORCE, LENGTH)[L]] },
@@ -105,37 +106,37 @@ const CASES = [
   { q: 'weight per unit volume', keys: [over(FORCE, VOLUME)[L]], wrongs: [times(FORCE, VOLUME)[L]] },
   { q: 'engine drives it with force', keys: [times(FORCE, VELOCITY)[T]], wrongs: [over(FORCE, VELOCITY)[T]] },
   // lesson 3
-  { q: 'F t=m v-m u', keys: [MOMENTUM[T]], wrongs: [FORCE[T]] },
+  { q: 'In a moving liquid', keys: [times(DENSITY, power(VELOCITY, 2))[L]], wrongs: [DENSITY[L]] },
   { q: 'x=u t+c t^3', keys: [over(LENGTH, power(TIME, 3))[T]], wrongs: [3] },
   // lesson 4
   { q: 'frequency of a spinning wheel', keys: [over(NUMBER, TIME)[T]], wrongs: [1] },
   { q: 'theta=omega t+c t^2', keys: [over(NUMBER, power(TIME, 2))[T]], wrongs: [2] },
-  { q: 'Type the power of "T" in the dimensions of omega t', keys: [times(ANGULAR_SPEED, TIME)[T]], wrongs: [ANGULAR_SPEED[T]] },
+  { q: 'has acceleration r omega^2', keys: [times(LENGTH, power(ANGULAR_SPEED, 2))[L]], wrongs: [power(times(LENGTH, ANGULAR_SPEED), 2)[L]] },
   // lesson 5
   { q: 'hangs on a spring of stiffness', keys: [spring[0]], wrongs: [spring[1]] },
   { q: 'thrown straight up', keys: [thrownUp[1]], wrongs: [-thrownUp[1], thrownUp[0]] },
-  { q: 'pressure p at depth', keys: [pressureDepth[2]], wrongs: [solvePowers(FORCE, [DENSITY, GRAVITY, LENGTH])[2]] },
+  { q: 'pressure B at depth', keys: [pressureDepth[2]], wrongs: [solvePowers(FORCE, [DENSITY, GRAVITY, LENGTH])[2]] },
   { q: 'speed of sound in a gas', keys: [soundSpeed[1]], wrongs: [-soundSpeed[1]] },
   { q: 'wind turbine', keys: [turbine[1]], wrongs: [-turbine[1]] },
   // lesson 6
   { q: 'modulus of elasticity', keys: [times(FORCE, over(LENGTH, LENGTH))[L]], wrongs: [STIFFNESS[L]] },
-  { q: 'fast boat is D=c v^3', keys: [over(FORCE, power(VELOCITY, 3))[T]], wrongs: [times(FORCE, power(VELOCITY, 3))[T]] },
+  { q: 'fast boat is D=c v^3', keys: [over(FORCE, power(VELOCITY, 3))[L]], wrongs: [times(FORCE, power(VELOCITY, 3))[L]] },
   { q: 'D=6 pi c r v', keys: [over(FORCE, times(LENGTH, VELOCITY))[L]], wrongs: [times(FORCE, LENGTH, VELOCITY)[L]] },
   // lesson 7
   { q: 'Lena proposes', keys: [over(power(VELOCITY, 2), ACCELERATION)[L]], wrongs: [power(VELOCITY, 2)[L]] },
   // flip it
   { q: 'D=c A v^2', keys: [over(FORCE, times(AREA, power(VELOCITY, 2)))[L]], wrongs: [over(FORCE, power(VELOCITY, 2))[L]] },
-  { q: 'stiffness of a spring is given in N m', keys: [STIFFNESS[T]], wrongs: [-1] },
+  { q: 'energy a battery stores', keys: [over(ENERGY, MASS)[M]], wrongs: [-1] },
   { q: 'x=h e^(-c t)', keys: [over(NUMBER, TIME)[T]], wrongs: [1] },
   // mixed review
   { q: 'rate of change of momentum', keys: [over(MOMENTUM, TIME)[T]], wrongs: [MOMENTUM[T]] },
   { q: 'bead of mass', keys: [bead[0]], wrongs: [-bead[0]] },
-  { q: 'energy stored in a stretched spring', keys: [times(STIFFNESS, power(LENGTH, 2))[T]], wrongs: [0] },
+  { q: 'energy stored in a stretched spring', keys: [times(STIFFNESS, power(LENGTH, 2))[M]], wrongs: [0] },
   // exam
   { q: 'Find alpha, beta and gamma. Type the value of gamma', keys: [drop[2]], wrongs: [-drop[2], drop[1]] },
   { q: 'Use dimensions to find n', keys: [frictionFactor[0]], wrongs: [2] },
-  { q: 'Find the dimensions of c. Type the power of "L"', keys: [over(POWER, power(VELOCITY, 3))[L]], wrongs: [times(POWER, power(VELOCITY, 3))[L]] },
-  { q: 'P=c v^3+b v', keys: [over(POWER, VELOCITY)[T]], wrongs: [times(POWER, VELOCITY)[T]] },
+  { q: 'Find the dimensions of c. Type the power of "L"', keys: [over(POWER, power(FLOW_RATE, 3))[L]], wrongs: [times(POWER, power(FLOW_RATE, 3))[L]] },
+  { q: 'P=c Q^3+b Q', keys: [over(POWER, FLOW_RATE)[T]], wrongs: [times(POWER, FLOW_RATE)[T]] },
   { q: 'model of the satellite', keys: [satellite[2]], wrongs: [-satellite[2]] },
 ];
 
@@ -157,6 +158,31 @@ for (const testCase of CASES) {
     if (question.markscheme.length > 0) assert.ok(question.keys.some((key) => question.markscheme.at(-1).includes(key)), 'the last mark names the answer');
   });
 }
+
+test('the revised questions: the printed dimensions are the recomputed ones', () => {
+  assert.deepEqual(over(POWER, power(FLOW_RATE, 3)), [1, -7, 0], 'the pump constant is M L^-7');
+  assert.deepEqual(over(POWER, FLOW_RATE), PRESSURE, 'b in P = c Q^3 + b Q is a pressure');
+  assert.deepEqual(times(DENSITY, power(VELOCITY, 2)), PRESSURE, 'rho v^2 is added to a pressure');
+  assert.deepEqual(times(LENGTH, power(ANGULAR_SPEED, 2)), ACCELERATION, 'r omega^2 is an acceleration');
+  assert.deepEqual(over(ENERGY, MASS), power(VELOCITY, 2), 'a joule per kilogram is a speed squared');
+  assert.deepEqual(over(VOLUME, LENGTH), AREA, 'litres per kilometre is an area');
+  assert.deepEqual(over(VOLUME, AREA), LENGTH, 'litres per square metre is a length');
+  assert.ok(page.includes('kg m<sup>&minus;7</sup>'), 'the SI units of c');
+  assert.ok(page.includes('{m:Q}') && page.includes('{m:[Q]="L"^3 "T"^(-1)}'), 'the flow rate is defined where the exam question starts');
+});
+
+test('g is declared before it is used, its value is never printed, and the page uses no stray letters from earlier drafts', () => {
+  const letters = /<b>The letters on this page\.<\/b>[\s\S]*?<\/p>/.exec(page)[0];
+  assert.match(letters, /\{m:g\} is the acceleration due to gravity, so \{m:\[g\]="L" "T"\^\(-2\)\}; this page never needs its value/);
+  assert.ok(page.indexOf('{m:g}') >= page.indexOf('The letters on this page'));
+  assert.doesNotMatch(page, /<i>g<\/i>/, 'g is written as {m:g}');
+  assert.doesNotMatch(page, /9\.8/);
+  assert.match(letters, /\{m:B\} is a pressure/, 'the pressure letter is B, so it is never confused with the power P');
+  assert.doesNotMatch(page, /\{m:p[ ^=}]|\{m:\[p\]/, 'no lower-case p for a pressure');
+  assert.doesNotMatch(page, /f\(theta\)/, 'the function of the angle is not called f, the frequency letter');
+  assert.doesNotMatch(page, /\{m:m=\}|with \{m:m=/, 'm (a mass) is never used as an unknown power');
+  assert.doesNotMatch(/<b>How to type a power\.<\/b>[\s\S]*?<\/p>/.exec(page)[0], /0\.5|1\/2/, 'the typing sample is not a key');
+});
 
 test('the exam powers are the ones the solutions print', () => {
   assert.deepEqual(drop, [0.5, -0.5, -1.5]);

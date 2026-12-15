@@ -9,10 +9,11 @@ import { test, expect } from './support/fixtures';
 const PAGE_PATH = '/courses/further-mechanics/conservation-of-momentum.html';
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 
-// the bowling ball and skittle; the toboggans that collide head-on; the gun's recoil in the exam
+// the bowling ball and skittle; the toboggans that collide head-on; the ball-throwing machine's recoil in the exam
 const BOWLING_BALL = '.q:has-text("bowling ball of mass 6 kilograms")';
 const TOBOGGANS = '.q:has-text("Toboggan A, of mass 4 kilograms")';
-const GUN_RECOIL = '.q:has-text("velocity of the gun immediately after firing")';
+const MACHINE_RECOIL = '.q:has-text("velocity of the machine immediately after firing")';
+const HAMMER_SPEED = '.q:has-text("speed of the hammer immediately before it hits the pile")';
 
 async function answer(page: Page, selector: string, typedAnswer: string) {
   const q = page.locator(selector).first();
@@ -41,10 +42,17 @@ test.describe('the conservation of momentum page marks answers as it promises', 
     await expect(await answer(page, TOBOGGANS, '-1.5')).toHaveClass(/q-correct/);
   });
 
-  test('a recoil written without its sign says the gun moves the other way', async ({ page }) => {
-    const q = await answer(page, GUN_RECOIL, '2.4');
+  test('a recoil written without its sign says the machine moves the other way', async ({ page }) => {
+    const q = await answer(page, MACHINE_RECOIL, '0.1');
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('opposite');
+    await expect(await answer(page, MACHINE_RECOIL, '-0.1')).toHaveClass(/q-correct/);
+  });
+
+  test('an answer to 3 significant figures is right written as 7.00 or as 7', async ({ page }) => {
+    await expect(await answer(page, HAMMER_SPEED, '7.00')).toHaveClass(/q-correct/);
+    await page.reload();
+    await expect(await answer(page, HAMMER_SPEED, '7')).toHaveClass(/q-correct/);
   });
 
   test('a close answer that is not the key is not marked right', async ({ page }) => {

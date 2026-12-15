@@ -92,12 +92,12 @@ export const FIGURES = {
   }),
   'conservation-of-momentum-q-gun': () => collisionLine({
     id: 'conservation-of-momentum-q-gun',
-    title: 'A gun at rest fires a shell horizontally',
-    desc: 'Two rows on one track, with right as the positive direction. Before: the gun, 600 kg, and the shell, 4.5 kg, are both at rest. After: the shell moves right at 320 metres per second and the gun moves with a velocity v that is not known, drawn to the right.',
+    title: 'A ball-throwing machine at rest fires a ball horizontally',
+    desc: 'Two rows on one track, with right as the positive direction. Before: the machine, 48 kg, and the ball, 0.15 kg, are both at rest. After: the ball moves right at 32 metres per second and the machine moves with a velocity v that is not known, drawn to the right.',
     positive: 'right',
     bodies: [
-      { label: 'G', mass: '600 kg', before: null, after: { label: 'v' } },
-      { label: 'S', mass: '4.5 kg', before: null, after: speed('320') },
+      { label: 'M', mass: '48 kg', before: null, after: { label: 'v' } },
+      { label: 'B', mass: '0.15 kg', before: null, after: speed('32') },
     ],
   }),
 

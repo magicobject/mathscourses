@@ -66,7 +66,7 @@ for (const id of liveFmechTopicIds()) {
     const expanded = await expandedFmechPageSource(id);
     const accuracy = facts().usesGravity === false ? ACCURACY_WITHOUT_GRAVITY : ACCURACY_LINE;
     assert.ok(expanded.includes(`<p><b>Accuracy and units.</b> ${accuracy}`), 'the key box has the standard accuracy line, word for word');
-    if (facts().usesGravity === false) assert.doesNotMatch(source, /9\.8|\{m:g\b/, 'a page that says g never appears does not use g');
+    if (facts().usesGravity === false) assert.doesNotMatch(source, /9\.8/, 'a page whose answers never use a value of g does not print 9.8');
     assert.ok(expanded.includes('<b>Calculator or by hand?</b>'));
     const buildsOn = /<div class="key"><p>This page builds on ([\s\S]*?)<\/p><\/div>/.exec(expanded)?.[1] ?? '';
     for (const phrase of Object.values(facts().buildsOn)) assert.ok(buildsOn.includes(`, for ${phrase}`), `the note says: ${phrase.slice(0, 50)}`);

@@ -16,7 +16,8 @@ const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'cours
 const G = 9.8;
 /** An exact value written as the page writes it (no floating point dust). */
 const exactText = (value) => String(Number(value.toFixed(9)));
-const threeSignificantFigures = (value) => String(Number(value.toPrecision(3)));
+// written as the page must write it: 7.00, not 7 (a "to 3 significant figures" key shows all three)
+const threeSignificantFigures = (value) => value.toPrecision(3);
 const momentum = (mass, velocity) => mass * velocity;
 const total = (...pairs) => pairs.reduce((sum, [mass, velocity]) => sum + mass * velocity, 0);
 /** the velocity of B after, when A's velocity after is known (conservation of momentum) */
@@ -48,17 +49,17 @@ const CASES = [
   { q: 'fish crate of mass 6 kilograms', keys: [momentum(6, 2.5)], wrongs: [6 / 2.5] },
   { q: 'Cart A pushes cart B', keys: [-35], wrongs: [35] },
   { q: 'particle of mass 3 kilograms moves at 2 metres per second', keys: [(3 * 2 + 18) / 3], wrongs: [18 / 3, 2 + 18] },
-  { q: 'Solve 4x-9=2x+7', keys: [(7 + 9) / (4 - 2)], wrongs: [(7 - 9) / (4 - 2)] },
+  { q: 'Solve 3x-5=x+9', keys: [(9 + 5) / (3 - 1)], wrongs: [(9 - 5) / (3 - 1)] },
   // lesson 1
-  { q: 'impulse of particle A on particle B is 36', keys: [-36], wrongs: [36] },
-  { q: 'Particle P, of mass 2.5 kilograms', keys: [-impulse(2.5, 6, 2.8)], wrongs: [impulse(2.5, 6, 2.8), 6 - 2.8] },
+  { q: 'impulse of particle A on particle B is 28', keys: [-28], wrongs: [28] },
+  { q: 'Particle A, of mass 2.5 kilograms, moves at 6', keys: [-impulse(2.5, 6, 2.8)], wrongs: [impulse(2.5, 6, 2.8), 6 - 2.8] },
   { q: 'cue ball of mass 0.17 kilograms', keys: [(0.17 * 3.5 - 0.34) / 0.17], wrongs: [(0.17 * 3.5 + 0.34) / 0.17] },
   { q: 'Block A, of mass 4 kilograms, slides at 7', keys: [-impulse(4, 7, 3) / 3.2], wrongs: [(7 - 3) / 3.2] },
   // lesson 2
   { q: 'bowling ball of mass 6 kilograms', keys: [secondAfter(6, 8, 3, 0, 4.5)], wrongs: [6 * 8 / 3] },
   { q: 'Shopping trolley A, of mass 15 kilograms', keys: [secondAfter(15, 4, 12, 2.5, 3)], wrongs: [(15 * 4 - 15 * 3) / 12] },
   { q: 'Particle A, of mass 2.5 kilograms, moves at 8', keys: [2.5 * (8 - 2) / 5 > 0 ? (2.5 * 8 - 2.5 * 2) / 5 : 0], wrongs: [(8 - 2) / 5] },
-  { q: 'Particle A, of mass 4 kilograms, hits particle B, of mass 5', keys: [(4 * 1.5 + 5 * 3.2) / 4], wrongs: [4 * 1.5 + 5 * 3.2] },
+  { q: 'Particle A, of mass 3 kilograms, hits particle B, of mass 2', keys: [(3 * 1.5 + 2 * 4.2) / 3], wrongs: [3 * 1.5 + 2 * 4.2] },
   { q: 'Truck A, of mass 250 kilograms', keys: [(total([250, 6], [350, 1]) - 350 * 3.5) / 250], wrongs: [(250 * 6 - 350 * 3.5) / 250] },
   // lesson 3
   { q: 'van of mass 1500 kilograms', keys: [joined(1500, 12, 1000, 0)], wrongs: [1500 * 12 / 1500] },
@@ -95,7 +96,7 @@ const CASES = [
   // exam question 1
   { q: 'speed of the hammer immediately before it hits the pile', keys: [hammerSpeed], sig: true, wrongs: [hammerSpeed ** 2] },
   { q: 'speed of the hammer and pile immediately after the hit', keys: [hammerAndPile], sig: true, wrongs: [threeSignificantFigures((400 * hammerSpeed) / 600)] },
-  { q: 'magnitude of the deceleration of the pile', keys: [suvatDistance(hammerAndPile, 0.15)], sig: true, wrongs: [threeSignificantFigures(hammerAndPile ** 2 / 0.15)] },
+  { q: 'magnitude of the deceleration of the hammer and pile', keys: [suvatDistance(hammerAndPile, 0.15)], sig: true, wrongs: [threeSignificantFigures(hammerAndPile ** 2 / 0.15)] },
   // exam question 2
   { q: 'speed of B immediately after the collision', keys: [secondAfter(2, 9, 3, 0, 1.5)], wrongs: [2 * 9 / 3] },
   { q: 'magnitude of the impulse of A on B in the collision', keys: [impulse(3, 0, secondAfter(2, 9, 3, 0, 1.5))], wrongs: [secondAfter(2, 9, 3, 0, 1.5)] },
@@ -105,8 +106,8 @@ const CASES = [
   { q: '[2 marks] Find the magnitude of the impulse of A on B, in newton seconds', keys: [impulse(0.8, -3, secondAfter(0.6, 5, 0.8, -3, -1))], wrongs: [0.8 * secondAfter(0.6, 5, 0.8, -3, -1)] },
   { q: 'average force of B on A', keys: [impulse(0.8, -3, secondAfter(0.6, 5, 0.8, -3, -1)) / 0.02], wrongs: [impulse(0.8, -3, secondAfter(0.6, 5, 0.8, -3, -1)) * 0.02] },
   // exam question 4
-  { q: 'velocity of the gun immediately after firing', keys: [-4.5 * 320 / 600], wrongs: [4.5 * 320 / 600] },
-  { q: 'brought to rest by a constant horizontal force', keys: [600 * (2.4 ** 2 / (2 * 0.4))], wrongs: [600 * (2.4 ** 2 / 0.4)] },
+  { q: 'velocity of the machine immediately after firing', keys: [-0.15 * 32 / 48], wrongs: [0.15 * 32 / 48] },
+  { q: 'brought to rest by a constant horizontal force', keys: [48 * (0.1 ** 2 / (2 * 0.02))], wrongs: [48 * (0.1 ** 2 / 0.02)] },
 ];
 
 test('every typed-answer question on the page has a recomputed case, and every case is on the page', () => {
@@ -158,8 +159,8 @@ test('every faded blank is recomputed', () => {
     [exactText(total([2, 9], [3, 1])), exactText(2 + 3), exactText(joined(2, 9, 3, 1))],
     [exactText(total([80, 3], [100, -2])), exactText(total([80, 3], [100, -2]) + 80), exactText(secondAfter(80, 3, 100, -2, -1)), exactText(impulse(100, -2, secondAfter(80, 3, 100, -2, -1)))],
     [exactText(0.016 * 560), exactText(-0.016 * 560 / 3.2)],
-    [exactText(4 * 6.5), exactText(4 * 6.5 / (4 + 2.5)), exactText(2.5 * joined(4, 6.5, 2.5, 0))],
-    [exactText(4 * 5 - 4 * 1), exactText((4 * 5 - 4 * 1) / 2)],
+    [exactText(3 * 6), exactText(3 * 6 / (3 + 1.5)), exactText(1.5 * joined(3, 6, 1.5, 0))],
+    [exactText(4 * 5 - 4 * 0.5), exactText((4 * 5 - 4 * 0.5) / 3)],
   ]);
 });
 
@@ -180,7 +181,7 @@ test('the numbers printed in the examples, solutions and check-lines are the rec
     // lesson 6
     total([2, 5]) / 5, impulse(3, 0, 2), impulse(2, 5, 2), joined(1500, 6, 1000, 0), impulse(1000, 0, 3.6), joined(3000, 8, 5000, 2), impulse(5000, 2, 4.25),
     // flip it, spot the mistake
-    (5 * 8) / 5 - 5, (1500 * 1.2) / 9, (2000 + 1000) * 3.6 / 2000, 4 * 5 - 4 * 1, total([4, 5], [2, -3]), total([3, 4]) / 4, 3 * 5 - 3 * 2, 9 / 2,
+    (5 * 8) / 5 - 5, (1500 * 1.2) / 9, (2000 + 1000) * 3.6 / 2000, 4 * 5 - 4 * 0.5, total([4, 5], [2, -3]), total([3, 4]) / 4, 3 * 5 - 3 * 2, 9 / 2,
   ];
   for (const value of printed) assert.ok(page.includes(exactText(value)), `${exactText(value)} is printed on the page`);
 });
@@ -226,8 +227,37 @@ test('the figures are drawn from the numbers the page states', () => {
   for (const name of names.filter((n) => n.includes('-q-'))) {
     const svg = FIGURES[name]();
     const words = svg.match(/<desc[^>]*>[\s\S]*?<\/desc>|<title>[\s\S]*?<\/title>/g)?.join(' ') ?? '';
-    for (const answer of ['1.5', '2.4']) assert.doesNotMatch(words, new RegExp(`\\b${answer.replace('.', '\\.')}\\b`), `${name}: ${answer}`);
+    for (const answer of ['1.5', '0.1', '0.25', '12']) assert.doesNotMatch(words, new RegExp(`\\b${answer.replace('.', '\\.')}\\b`), `${name}: ${answer}`);
   }
+});
+
+test('the revised questions: the physics and the keys the review asked for', () => {
+  // the string jerks tight only if the particles are moving apart: B, slower, is behind A
+  const stringQuestion = questions.find((q) => q.text.includes('Particle A, of mass 8 kilograms, moves at 9'));
+  assert.match(stringQuestion.text, /behind A\./);
+  assert.doesNotMatch(stringQuestion.text, /ahead of A/);
+  assert.ok(9 > 3, 'the particle in front (A) is the faster, so the gap grows and the string can go tight');
+  // the exam answers asked to 3 significant figures are written to 3 significant figures
+  const exam = typed.filter((q) => q.text.includes('to 3 significant figures') && /data-marks/.test(q.opening));
+  assert.ok(exam.length >= 4);
+  for (const q of exam) assert.ok(q.keys.some((key) => key.replace(/^-|^0\.0*|\./g, '').length >= 3), `${q.keys} has three significant figures`);
+  assert.deepEqual(typed.filter((q) => q.text.includes('immediately before it hits the pile'))[0].keys, ['7.00']);
+  assert.deepEqual(typed.filter((q) => q.text.includes('hammer and pile immediately after the hit'))[0].keys, ['2.80']);
+  // the exam's ball-throwing machine: v = -0.1, a = 0.25 (A1), F = 12, and the figure carries the same numbers
+  assert.equal(exactText(-0.15 * 32 / 48), '-0.1');
+  assert.equal(exactText(0.1 ** 2 / (2 * 0.02)), '0.25');
+  assert.ok(page.includes('for a deceleration of 0.25'));
+  assert.doesNotMatch(page, /\bgun of mass 600|shell of mass 4\.5/, 'the exam no longer reuses the worked example\u2019s gun');
+  const machine = FIGURES['conservation-of-momentum-q-gun']();
+  for (const text of ['48 kg', '0.15 kg', '32 m s']) assert.ok(machine.includes(text), `machine figure: ${text}`);
+  // particles are A and B throughout (no P and Q), and the typing sample is not a key
+  assert.doesNotMatch(page, /particle [PQ]\b|Particle [PQ]\b|\{m:[PQ]\}/);
+  const sample = /as in (-?\d+(?:\.\d+)?)\./.exec(TOPIC_EXTRAS.facts.accuracyNotes)[1];
+  assert.equal(sample, '-7.3');
+  assert.ok(!typed.some((q) => q.keys.some((key) => Number(key) === Number(sample))), 'the sample is not an answer');
+  // the recoil term is the gun or launcher's movement, and the skateboard's mass excludes the ball
+  assert.match(page, /backwards movement of the gun or launcher is called/);
+  assert.match(page, /combined mass of 60 kilograms not counting the ball/);
 });
 
 test('every ladder says what to do and prints no evaluated number', () => {
