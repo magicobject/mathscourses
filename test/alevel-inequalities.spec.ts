@@ -115,3 +115,10 @@ test('a defined word is linked with its plain name, with no bracketed extra in t
   expect(texts.length).toBeGreaterThan(20);
   expect(texts.filter((t) => t.includes('('))).toEqual([]);
 });
+
+test('more practice: kx^2-2x+5=0 has two different real roots exactly when k < 1/5 and k is not 0', () => {
+  const rootCount = (k: number) => (k === 0 ? 1 : Math.sign(4 - 20 * k) + 1);
+  for (const k of [-3, -1, -0.01, 0.01, 0.19]) expect(rootCount(k), `k = ${k}`).toBe(2);
+  for (const k of [0, 0.2, 0.21, 1, 5]) expect(rootCount(k), `k = ${k}`).not.toBe(2);
+  expect(SOURCE).toContain('<li data-correct>{m:k < frac(1, 5)} and {m:k != 0}</li>');
+});

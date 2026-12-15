@@ -165,6 +165,8 @@ const CHECKS: Check[] = [
   { find: 'The curve in the figure has the equation', answer: `${qRecipA}/x`, fn: (x) => qRecipA / x, slips: [{ value: `${-qRecipA}/x`, says: /a is negative/, fn: (x) => -qRecipA / x }, { value: `${qRecipA}x`, says: /straight line/, fn: (x) => qRecipA * x }] },
   { find: 'A quartic has x^4 coefficient 1', answer: '(x-1)^2(x+2)(x-3)', fn: quarticF, slips: [{ value: '(x-1)(x+2)(x-3)', says: /only three factors/, fn: fn(1, [X(-1), X(2), X(-3)]) }, { value: '(x+1)^2(x-2)(x+3)', says: /signs are the wrong way round/, fn: fn(1, [X(1, 2), X(-2), X(3)]) }] },
   // mixed review
+  { find: 'y=(3x+2)(x-1)(x-4) meets the x-axis', answer: ((roots: number[]) => { expect(roots.every((x) => close((3 * x + 2) * (x - 1) * (x - 4), 0, 1e-12))).toBe(true); return '-2/3 or 1 or 4'; })([-2 / 3, 1, 4]), slips: [{ value: '-2 or 1 or 4', says: /3 in front of x/ }, { value: '-4 or -1 or 2/3', says: /Check the signs/ }] },
+  // mixed review (the one above is the more-practice set, for lesson 2)
   { find: 'y=-(x+3)(x-1)(x-2) meets the y-axis', answer: String(yInt(-1, [X(3), X(-1), X(-2)])), slips: [{ value: String(yInt(1, [X(3), X(-1), X(-2)])), says: /minus sign in front/ }] },
   { find: 'y=(2x-1)(x+3)(x-2) meets the x-axis', answer: typedList(rootsOf([B(2, -1), X(3), X(-2)])), slips: [{ value: typedList([-3, -0.5, 2]), says: /x=0\.5, not -0\.5/ }] },
   { find: 'passes through the point (-2, 5)', answer: String(5 * (-2) ** 2), slips: [{ value: String(5 * -2), says: /multiplied 5 by x/ }, { value: String(5 / (-2) ** 2), says: /divided 5 by 4/ }] },

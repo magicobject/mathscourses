@@ -159,6 +159,7 @@ const CHECKS: Check[] = [
   val('u_(n+1)=u_n+n with u_1=5. Find u_4', s(termOf(5, (u, n) => u + n, 4)), [{ value: s(termOf(5, (u, n) => u + n, 3) + 4), says: /added 4 to u_3/ }, { value: s(termOf(5, (u, n) => u + n + 1, 4)), says: /added the position of the new term/ }]),
   val('u_(n+1)=ku_n+1 with u_1=3', s(solve((k) => 3 * k + 1 - 13)[0]), [{ value: s(3 * solve((k) => 3 * k + 1 - 13)[0]), says: /value of 3k/ }]),
   val('Given that u_3=26', s((((26 - 2) / 3) - 2) / 3), [{ value: s((26 - 2) / 3), says: /That is u_2/ }, { value: s(3 * 26 + 2), says: /rule forwards/ }]),
+  val('u_(n+1)=u_n^2-7', s(-Math.sqrt(29 + 7)), [{ value: s(Math.sqrt(29 + 7)), says: /u_1<0/ }, { value: s(29 + 7), says: /That is u_1\^2/ }]),
   val('A sequence has u_1=5 and u_(n+1)=f(u_n)', s(termOf(5, (u) => 2 * u - 3, 4)), [{ value: s(termOf(5, (u) => 2 * u - 3, 3)), says: /That is u_3/ }]),
   // ----- 3. increasing, decreasing, periodic -----
   alg('Simplify u_(n+1)-u_n', '2n+3', (n) => (n + 1) ** 2 + 2 * (n + 1) - n * n - 2 * n, [{ value: '3', fn: (n) => (n * n + 1) + 2 * (n + 1) - n * n - 2 * n, says: /\(n\+1\)\^2 as n\^2\+1/ }, { value: '2n+1', fn: (n) => (n + 1) ** 2 + 2 * n - n * n - 2 * n, says: /did not change the 2n/ }]),
@@ -226,8 +227,8 @@ test('every typed key is recomputed, and every wrong-answer value is tied to the
     for (const w of q.wrongs) if (!w.claimed) problems.push(`${c.find}: wrong-answer entry "${w.values.join(' | ')}" has no recomputed slip`);
   }
   for (const q of qs) if (q.answers.length > 0 && !checked.has(q)) problems.push(`no recomputed key for: ${q.plain.slice(0, 70)}`);
-  expect(CHECKS.length).toBe(50);
-  expect(qs.length).toBe(61);
+  expect(CHECKS.length).toBe(51);
+  expect(qs.length).toBe(62);
   expect(qs.filter((q) => q.type === 'mc').length).toBe(11);
   expect(problems).toEqual([]);
 });
@@ -922,7 +923,7 @@ test('the page has five numbered lessons in order, each with a Key idea, worked 
     expect((sec.match(/class="worked"/g) ?? []).length, `${name}: worked examples`).toBeGreaterThanOrEqual(3);
   }
   // every lesson has a Check-your-knowledge set after it, and there is one for flip-it and one for the mixed review
-  expect((SOURCE.match(/<h2>Check your knowledge:/g) ?? []).length).toBe(7);
+  expect((SOURCE.match(/<h2>Check your knowledge:/g) ?? []).length).toBe(8);
 });
 
 test('the skip link goes to the first lesson heading (heading ids are cut at 40 characters)', () => {
@@ -961,7 +962,7 @@ test('the page has at least 55 questions, one ladder and one solution on each, a
   for (const area of [/ku_n\+5/, /frac\(1, 1-u_n\)/, /5\*3\^n/, /sin\(90n deg\)/, /sqrt\(2u_n\+8\)/, /0\.9u_n\+k/]) expect(text).toMatch(area);
   expect((exam.match(/<ul class="markscheme">/g) ?? []).length).toBe(examQs.length);
   expect((SOURCE.match(/class="flip-section"/g) ?? []).length).toBe(1);
-  expect((SOURCE.match(/class="ckw"/g) ?? []).length).toBe(8); // the warm-up and seven check sets
+  expect((SOURCE.match(/class="ckw"/g) ?? []).length).toBe(9); // the warm-up and eight check sets (one is more practice on earlier sections)
 });
 
 test('every word in the "Words you need" strip and every {term:} on the page is in the glossary', async () => {

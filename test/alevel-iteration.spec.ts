@@ -793,7 +793,7 @@ test('the page has seven numbered lessons in order, each with a Key idea, worked
     expect(sec, `${name}: a faded example`).toContain('class="worked faded"');
     expect((sec.match(/class="worked"/g) ?? []).length, `${name}: worked examples`).toBeGreaterThanOrEqual(3);
   }
-  expect((SOURCE.match(/<h2>Check your knowledge:/g) ?? []).length).toBe(9);
+  expect((SOURCE.match(/<h2>Check your knowledge:/g) ?? []).length).toBe(10);
   expect(SOURCE).toContain('<h3>[OCR] Why the gradient decides</h3>');
   expect(SOURCE).toContain('<h3>Extra: how fast do the errors shrink?</h3>');
   expect((SOURCE.match(/\[Extra\]/g) ?? []).length).toBe(4); // the heading, its opening sentence, the worked example and the question
@@ -801,7 +801,7 @@ test('the page has seven numbered lessons in order, each with a Key idea, worked
   expect(SOURCE.match(/data-calc=/g)?.length).toBe(1);
   expect(SOURCE).toMatch(/<main[^>]*data-calc="scientific"/);
   expect((SOURCE.match(/class="flip-section"/g) ?? []).length).toBe(1);
-  expect((SOURCE.match(/class="ckw"/g) ?? []).length).toBe(10); // the warm-up and nine check sets
+  expect((SOURCE.match(/class="ckw"/g) ?? []).length).toBe(11); // the warm-up and ten check sets (one is more practice on earlier sections)
   // the page says how to iterate with Ans, and to set RAD for angles
   expect(SOURCE).toContain('Ans');
   expect(SOURCE).toContain('set the calculator on this page to RAD');
@@ -934,4 +934,14 @@ test('every sin, cos, tan, sec, cosec and cot on the page and in its figures tak
   const figureText = Object.keys(figures).map((id) => figures[id]());
   const pageSourceWithoutAnswers = SOURCE.replace(/data-(answers|if)="[^"]*"/g, 'data-$1=""');
   expect([...unbracketedTrigSnippets(pageSourceWithoutAnswers), ...figureText.flatMap(unbracketedTrigSnippets)]).toEqual([]);
+});
+
+test('more practice: the roots of e^x=5x are fixed points of g(x)=ln(5x) and of none of the other options', () => {
+  const roots = solve((x) => Math.exp(x) - 5 * x);
+  expect(roots.length).toBe(2);
+  for (const r of roots) {
+    expect(close(Math.log(5 * r), r, 1e-6)).toBe(true);
+    for (const g of [(x: number) => 5 * Math.log(x), (x: number) => Math.exp(x) - 5]) expect(close(g(r), r, 1e-6)).toBe(false);
+  }
+  expect(SOURCE).toContain('<li data-correct>{m:x=ln(5x)}</li>');
 });
