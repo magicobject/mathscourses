@@ -45,17 +45,20 @@ for (const width of [320, 375]) {
   }
 }
 
-// A wider fallback font (Chromium on Linux, some phones) must not push the links onto a second row or off the screen.
+// A wider fallback font (Chromium on Linux, some phones) must not push the links off the screen. With five menu links (Parents added,
+// 15 Dec 2026) the row no longer fits in one line in these fonts, so it may wrap to a second row; it stays under 170px and every link
+// stays whole, inside the screen and 44px tall; the second row (44px) lifts the cap from 170px to 215px, for these fonts only. (In the
+// site font it is still one row, under 170px: the tests above.)
 for (const font of ['Verdana', '"DejaVu Sans"']) {
   for (const path of HEADER_PAGES) {
-    test(`S6: at 320px in ${font} the header on ${path} is still one row, inside the screen, under 170px`, async ({ page }) => {
+    test(`S6: at 320px in ${font} the header on ${path} is at most two rows, inside the screen, under 215px`, async ({ page }) => {
       await page.setViewportSize({ width: 320, height: 700 });
       await page.goto(path);
       await page.addStyleTag({ content: `* { font-family: ${font}, sans-serif !important; }` });
       await page.waitForTimeout(200);
-      expect((await page.locator('.site-header').boundingBox())!.height).toBeLessThanOrEqual(170);
+      expect((await page.locator('.site-header').boundingBox())!.height).toBeLessThanOrEqual(215);
       const boxes = await page.locator('nav.mainnav a').evaluateAll((links) => links.map((link) => { const b = link.getBoundingClientRect(); return { top: Math.round(b.top), right: b.right, height: b.height }; }));
-      expect(new Set(boxes.map((b) => b.top)).size, 'one row').toBe(1);
+      expect(new Set(boxes.map((b) => b.top)).size, 'at most two rows').toBeLessThanOrEqual(2);
       for (const b of boxes) { expect(b.right).toBeLessThanOrEqual(320); expect(b.height).toBeGreaterThanOrEqual(44); }
       // (Only the header is held to 320px here: a wide font can push some course's body text wider, which is outside this item.)
       expect(await page.locator('.site-header').evaluate((header) => header.scrollWidth)).toBeLessThanOrEqual(320);
