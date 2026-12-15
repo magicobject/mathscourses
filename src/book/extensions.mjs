@@ -29,6 +29,7 @@ export const EXTENSIONS = {
       'three-d-pythagoras-trig': 'the same theorem, used twice, finds the longest line inside a box.',
       'circle-equation': 'the distance from the origin to a point is Pythagoras, and it gives the equation x&sup2; + y&sup2; = r&sup2; of a circle.',
       surds: 'a side found with Pythagoras is often a square root that is not a whole number, such as &radic;8, and surds let you keep it exact.',
+      'constructions-loci': 'a distance across a scale drawing or a locus is often the long side of a right-angled triangle.',
     },
     also: [
       { id: 'sine-cosine-rules', why: 'the cosine rule is Pythagoras for any triangle; at 90 degrees its extra term is zero.' },
