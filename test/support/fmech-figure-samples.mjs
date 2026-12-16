@@ -1,7 +1,7 @@
 // One sample of each figure the Further Mechanics library adds (src/book/fmech/figure-lib.mjs), shared by the unit
 // test (test-unit/fmech-figures.test.mjs) and the browser spec (test/fmech-figures.spec.ts). A kind added in a later
 // batch adds its samples here before any page uses it (docs/further-mechanics-plan.md, stage E3).
-import { collisionLine, energyBars, forceGraph, circleFromAbove, conicalPendulum, lamina, springLine, momentumTriangle, verticalCircle, obliqueImpact } from '../../src/book/fmech/figure-lib.mjs';
+import { collisionLine, energyBars, forceGraph, circleFromAbove, conicalPendulum, lamina, springLine, momentumTriangle, verticalCircle, obliqueImpact, referenceCircle } from '../../src/book/fmech/figure-lib.mjs';
 
 const meta = (id) => ({ id, title: 'A figure', desc: 'What it shows, in words.' });
 
@@ -324,5 +324,18 @@ export const SAMPLES = {
     restitution: [0.6, 0.9],
     afterLabels: ['v_1', 'v_2'],
     ...meta('oc'),
+  }),
+  referenceCircle: () => referenceCircle({
+    points: [{ angle: 50, shadowLabel: 'x' }],
+    angleLabel: 'ωt',
+    arrows: { velocity: 'aω', acceleration: 'aω^2', shadow: 'ω^2x' },
+    ...meta('rc'),
+  }),
+  referenceCircleSweep: () => referenceCircle({
+    points: [{ angle: -113.58, shadowLabel: '-0.2' }, { angle: -53.13, shadowLabel: '0.3' }],
+    amplitudeLabel: '0.5',
+    endLabels: ['-0.5', '0.5'],
+    sweep: { label: 'angle turned' },
+    ...meta('rs'),
   }),
 };

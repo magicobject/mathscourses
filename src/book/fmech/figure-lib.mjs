@@ -23,6 +23,9 @@
 //                                                          with component legs and angles from the surface, or a ball
 //                                                          off two cushions at right angles (oblique-impact-surface)
 //
+//   referenceCircle({ points, sweep, arrows, ... })        a point going round a circle and its shadow on the diameter, with
+//                                                          the angle turned between two points (simple-harmonic-motion)
+//
 // The other kinds the plan names (circleFromAbove, conicalPendulum, springLine, momentumTriangle,
 // obliqueImpact, verticalCircle, referenceCircle, lamina, solidProfile, tiltedBody) are added, each with its sample
 // and tests, in the batch whose first page uses it (plan section 9), and reviewed before any page uses them.
@@ -1286,6 +1289,136 @@ export function verticalCircle({ support = 'string', radiusLabel = null, positio
   if (kinds.size > 0) parts.push(keySvg([...kinds], VERTICAL_HEIGHT - 16));
   const levelData = levels === null ? '' : ` data-levels="${num(levels.from)},${num(levels.to)}"`;
   return wrap('verticalCircle', { id, title, desc }, WIDTH, VERTICAL_HEIGHT, parts.join(''), ` data-support="${support}" data-positions="${positions.map((position) => num(position.angle)).join(',')}"${levelData}`);
+}
+
+// ---------- referenceCircle ----------
+
+const REFERENCE_CENTRE_X = 360;
+const REFERENCE_CENTRE_Y = 250;
+const REFERENCE_RADIUS = 160;
+const REFERENCE_ARROW = 74; // the length of the point's velocity and acceleration arrows
+const REFERENCE_HEIGHT_PLAIN = 470;
+const REFERENCE_HEIGHT_KEY = 512;
+
+/**
+ * A point going round a circle at a steady angular speed and its shadow on the horizontal diameter
+ * (docs/further-mechanics-plan.md, section 5 E3), for the simple harmonic motion page. The diameter is the line the
+ * shadow moves on, from -a to a, with the centre O; the dashed circle has the amplitude as its radius.
+ *
+ * points:     one or two points on the circle: [{ angle, label?, shadowLabel? }]. `angle` is in degrees, anticlockwise
+ *             from the right-hand end of the diameter (-180 < angle <= 180), so the shadow is at a cos(angle). Each
+ *             point has a dotted guide line straight to its shadow; `shadowLabel` names the shadow's position.
+ * amplitudeLabel: the label on the radius to the first point (default "a").
+ * endLabels:  the labels at the two ends of the diameter, [left, right] (default ["-a", "a"]).
+ * angleLabel: marks the angle from the right-hand end of the diameter to the first point (null: not marked).
+ * sweep:      null, or { label }: needs two points; an arc from the first point's radius to the second's, the way the
+ *             point turns (anticlockwise), with the label: the angle turned between the two shadows' positions.
+ * arrows:     null, or { velocity?, acceleration?, shadow? }, labels for arrows at the FIRST point: its velocity along
+ *             the tangent (dashed), its acceleration towards O (dotted, double head) and the shadow's acceleration
+ *             along the diameter towards O (dotted), drawn in proportion to the cosine of the angle, so its length is
+ *             the horizontal part of the point's acceleration. A key names the arrow styles drawn.
+ */
+export function referenceCircle({ points, amplitudeLabel = 'a', endLabels = ['-a', 'a'], angleLabel = null, sweep = null, arrows = null, id, title, desc }) {
+  requireMeta('referenceCircle', { id, title, desc });
+  requireLabel('referenceCircle', 'the radius', amplitudeLabel);
+  if (!Array.isArray(endLabels) || endLabels.length !== 2) throw new Error('referenceCircle: give endLabels as [left, right]');
+  endLabels.forEach((text) => requireLabel('referenceCircle', 'an end of the diameter', text));
+  if (angleLabel !== null) requireLabel('referenceCircle', 'the angle', angleLabel);
+  if (!Array.isArray(points) || points.length < 1 || points.length > 2) throw new Error('referenceCircle: give one or two points');
+  for (const point of points) {
+    requireNumbers('referenceCircle', { angle: point.angle });
+    if (!(point.angle > -180 && point.angle <= 180)) throw new Error(`referenceCircle: an angle is more than -180 and at most 180 degrees, not ${point.angle}`);
+    for (const key of ['label', 'shadowLabel']) if (point[key] !== undefined) requireLabel('referenceCircle', key, point[key]);
+  }
+  if (points.length === 2 && points[0].angle === points[1].angle) throw new Error('referenceCircle: the two points are at the same angle');
+  if (sweep !== null) {
+    if (points.length !== 2) throw new Error('referenceCircle: a sweep joins two points');
+    requireLabel('referenceCircle', 'the sweep', sweep.label);
+  }
+  if (arrows !== null) {
+    for (const key of Object.keys(arrows)) {
+      if (!['velocity', 'acceleration', 'shadow'].includes(key)) throw new Error(`referenceCircle: arrows are velocity, acceleration and shadow, not "${key}"`);
+      requireLabel('referenceCircle', `the ${key} arrow`, arrows[key]);
+    }
+    if (arrows.shadow !== undefined && Math.abs(Math.cos((points[0].angle * Math.PI) / 180)) < 0.35) throw new Error('referenceCircle: the shadow\'s acceleration is too short to draw this near the top or bottom; choose another angle');
+  }
+
+  const [cx, cy, r] = [REFERENCE_CENTRE_X, REFERENCE_CENTRE_Y, REFERENCE_RADIUS];
+  const at = (angle) => pointAt(cx, cy, r, angle);
+  const parts = [
+    `<circle class="angle-mark" cx="${cx}" cy="${cy}" r="${r}" stroke-dasharray="3 9" data-circle="reference"/>`,
+    `<line class="axis" data-line="diameter" x1="${cx - r}" y1="${cy}" x2="${cx + r}" y2="${cy}"/>`,
+    `<line class="tick" x1="${cx - r}" y1="${cy - 8}" x2="${cx - r}" y2="${cy + 8}"/><line class="tick" x1="${cx + r}" y1="${cy - 8}" x2="${cx + r}" y2="${cy + 8}"/>`,
+    `<text class="svg-t small" data-end="left" x="${cx - r - 14}" y="${cy + 8}" text-anchor="end">${label(endLabels[0])}</text>`,
+    `<text class="svg-t small" data-end="right" x="${cx + r + 14}" y="${cy + 8}" text-anchor="start">${label(endLabels[1])}</text>`,
+    `<circle class="body-particle" cx="${cx}" cy="${cy}" r="4" data-point="centre"/><text class="svg-t small" x="${cx - 10}" y="${cy + 30}" text-anchor="end">O</text>`,
+  ];
+  // the radius to the first point, labelled at its middle on the side away from the diameter's nearer half
+  const first = points[0];
+  const [fx, fy] = at(first.angle);
+  const [mx, my] = pointAt(cx, cy, r * 0.8, first.angle);
+  const [lx, ly] = pointAt(mx, my, 26, first.angle + (first.angle >= 0 ? 90 : -90));
+  parts.push(`<g class="radius" data-radius="${esc(amplitudeLabel)}"><line class="axis" x1="${cx}" y1="${cy}" x2="${fmt(fx)}" y2="${fmt(fy)}"/><text class="svg-t small" x="${fmt(lx)}" y="${fmt(ly + 8)}" text-anchor="middle">${label(amplitudeLabel)}</text></g>`);
+  if (points.length === 2) {
+    const [sx, sy] = at(points[1].angle);
+    parts.push(`<line class="axis" data-line="second-radius" x1="${cx}" y1="${cy}" x2="${fmt(sx)}" y2="${fmt(sy)}"/>`);
+  }
+  if (angleLabel !== null) parts.push(angleMarkSvg(cx, cy, 40, Math.min(0, first.angle), Math.max(0, first.angle), angleLabel, 'angle'));
+  if (sweep !== null) {
+    const from = points[0].angle;
+    const to = points[1].angle > from ? points[1].angle : points[1].angle + 360;
+    const [x0, y0] = pointAt(cx, cy, 64, from);
+    const [x1, y1] = pointAt(cx, cy, 64, to);
+    const [tx, ty] = pointAt(cx, cy, r + 34, (from + to) / 2); // outside the circle, clear of the radius labels
+    parts.push(`<g class="angle" data-angle-mark="sweep" data-sweep="${num(to - from)}"><path class="angle-mark" d="M ${fmt(x0)} ${fmt(y0)} A 64 64 0 ${to - from > 180 ? 1 : 0} 0 ${fmt(x1)} ${fmt(y1)}"/>`
+      + `<text class="svg-t small" x="${fmt(tx)}" y="${fmt(ty + 8)}" text-anchor="middle">${label(sweep.label)}</text></g>`);
+  }
+  points.forEach((point, index) => {
+    const [px, py] = at(point.angle);
+    const above = py < cy - 1;
+    const group = [`<line class="guide" data-line="to-shadow" x1="${fmt(px)}" y1="${fmt(py)}" x2="${fmt(px)}" y2="${cy}"/>`,
+      `<circle class="body-particle" cx="${fmt(px)}" cy="${fmt(py)}" r="9" data-point="on-circle"/>`,
+      `<circle class="body-particle" cx="${fmt(px)}" cy="${cy}" r="7" data-point="shadow"/>`];
+    if (point.label !== undefined) {
+      const [tx, ty] = pointAt(px, py, 30, point.angle);
+      group.push(`<text class="svg-t" x="${fmt(tx)}" y="${fmt(ty + 8)}" text-anchor="${Math.cos((point.angle * Math.PI) / 180) > 0.3 ? 'start' : Math.cos((point.angle * Math.PI) / 180) < -0.3 ? 'end' : 'middle'}">${label(point.label)}</text>`);
+    }
+    if (point.shadowLabel !== undefined) {
+      // below the diameter for a point above it, and above for a point below, so the guide line never crosses it
+      group.push(`<text class="svg-t small" data-shadow-label="${esc(point.shadowLabel)}" x="${fmt(px)}" y="${above ? cy + 32 : cy - 14}" text-anchor="middle">${label(point.shadowLabel)}</text>`);
+    }
+    parts.push(`<g class="reference-point" data-index="${index}" data-angle="${num(point.angle)}" data-shadow="${num(Math.cos((point.angle * Math.PI) / 180))}">${group.join('')}</g>`);
+  });
+  const kinds = [];
+  if (arrows !== null) {
+    const [px, py] = at(first.angle);
+    if (arrows.velocity !== undefined) {
+      const [x0, y0] = pointAt(px, py, 12, first.angle + 90);
+      const [x1, y1] = pointAt(px, py, 12 + REFERENCE_ARROW, first.angle + 90);
+      parts.push(arrowSvg(x0, y0, x1, y1, { kind: 'velocity', data: ` data-kind="velocity" data-velocity="${esc(arrows.velocity)}"` }) + labelBeyond(x1, y1, first.angle + 90, arrows.velocity, { cls: 'alt' }));
+      kinds.push('velocity');
+    }
+    if (arrows.acceleration !== undefined) {
+      const [x0, y0] = pointAt(px, py, 12, first.angle + 180);
+      const [x1, y1] = pointAt(px, py, 12 + REFERENCE_ARROW, first.angle + 180);
+      const [tx, ty] = pointAt(x1, y1, 24, first.angle + (first.angle >= 0 ? 90 : -90));
+      parts.push(arrowSvg(x0, y0, x1, y1, { kind: 'acceleration', data: ` data-kind="acceleration" data-of="point" data-acceleration="${esc(arrows.acceleration)}"` })
+        + `<text class="svg-t alt" x="${fmt(tx)}" y="${fmt(ty + 8)}" text-anchor="middle">${label(arrows.acceleration)}</text>`);
+      kinds.push('acceleration');
+    }
+    if (arrows.shadow !== undefined) {
+      const cosine = Math.cos((first.angle * Math.PI) / 180);
+      const towards = cosine > 0 ? -1 : 1;
+      const length = REFERENCE_ARROW * Math.abs(cosine) + 12;
+      const y = first.angle >= 0 ? cy + 54 : cy - 46;
+      parts.push(arrowSvg(px, y, px + towards * length, y, { kind: 'acceleration', data: ` data-kind="acceleration" data-of="shadow" data-acceleration="${esc(arrows.shadow)}"` })
+        + `<text class="svg-t alt" x="${fmt(px + towards * length + towards * 12)}" y="${fmt(y + 8)}" text-anchor="${towards < 0 ? 'end' : 'start'}">${label(arrows.shadow)}</text>`);
+      if (!kinds.includes('acceleration')) kinds.push('acceleration');
+    }
+  }
+  if (kinds.length > 0) parts.push(keySvg(kinds, REFERENCE_HEIGHT_KEY - 16));
+  const sweepData = sweep === null ? '' : ` data-sweep-label="${esc(sweep.label)}"`;
+  return wrap('referenceCircle', { id, title, desc }, WIDTH, kinds.length > 0 ? REFERENCE_HEIGHT_KEY : REFERENCE_HEIGHT_PLAIN, parts.join(''), ` data-angles="${points.map((point) => num(point.angle)).join(',')}"${sweepData}`);
 }
 
 // ---------- obliqueImpact ----------

@@ -7,7 +7,7 @@ import { createHash } from 'node:crypto';
 import { FIGURES as OBLIQUE_FIGURES } from '../src/book/fmech/figures/oblique-impact-surface.mjs';
 import * as fmech from '../src/book/fmech/figure-lib.mjs';
 import * as mech from '../src/book/mech/figure-lib.mjs';
-import { collisionLine, energyBars, forceGraph, circleFromAbove, conicalPendulum, ENERGY_KINDS, momentumTriangle, springLine , lamina, verticalCircle, obliqueImpact } from '../src/book/fmech/figure-lib.mjs';
+import { collisionLine, energyBars, forceGraph, circleFromAbove, conicalPendulum, ENERGY_KINDS, momentumTriangle, springLine , lamina, verticalCircle, obliqueImpact, referenceCircle } from '../src/book/fmech/figure-lib.mjs';
 import { SAMPLES } from '../test/support/fmech-figure-samples.mjs';
 
 const meta = (id) => ({ id, title: 'A figure', desc: 'What it shows, in words.' });
@@ -599,7 +599,47 @@ const PINNED = {
   obliqueImpact: '325b17982840db44',
   obliqueImpactSlope: 'b189a5cf6c2328fb',
   obliqueImpactCorner: 'e7394315323e10bb',
+  referenceCircle: '35e832fc2b5a286d',
+  referenceCircleSweep: 'f2247a162eb3a9a3',
 };
+
+test('referenceCircle draws the point, its shadow at a cos(angle), the radius and the arrows: velocity dashed, accelerations dotted', () => {
+  const svg = SAMPLES.referenceCircle();
+  assert.match(svg, /data-figure="referenceCircle" data-angles="50"/);
+  assert.equal(Number(attrs(svg, 'data-shadow')[0]).toFixed(4), Math.cos((50 * Math.PI) / 180).toFixed(4));
+  assert.deepEqual(attrs(svg, 'data-velocity'), ['aω']);
+  assert.deepEqual(attrs(svg, 'data-acceleration'), ['aω^2', 'ω^2x']);
+  assert.deepEqual(attrs(svg, 'data-of'), ['point', 'shadow']);
+  assert.match(svg, /class="motion-arrow velocity-arrow"/);
+  assert.equal((svg.match(/class="motion-arrow acceleration-arrow"/g) ?? []).length, 3, "the point's, the shadow's and the key's");
+  assert.match(svg, /data-angle-mark="angle"/);
+  assert.match(svg, /data-shadow-label="x"/);
+  assert.match(svg, /data-key="velocity"[\s\S]*data-key="acceleration"/);
+  // the shadow's acceleration is the horizontal part of the point's: drawn left (towards O) for a point right of O
+  const shadow = /<g class="motion-arrow-group" data-kind="acceleration" data-of="shadow"[^>]*><line[^>]*x1="([\d.]+)"[^>]*x2="([\d.]+)"/.exec(svg);
+  assert.ok(Number(shadow[2]) < Number(shadow[1]), 'towards O');
+});
+
+test('referenceCircle with two points draws both shadows and the angle turned between them, anticlockwise', () => {
+  const svg = SAMPLES.referenceCircleSweep();
+  assert.match(svg, /data-angles="-113.58,-53.13" data-sweep-label="angle turned"/);
+  assert.equal(attrs(svg, 'data-sweep')[0], String(Math.round((113.58 - 53.13) * 1e6) / 1e6));
+  assert.deepEqual(attrs(svg, 'data-shadow-label'), ['-0.2', '0.3']);
+  assert.deepEqual(attrs(svg, 'data-shadow').map((c) => (Number(c) * 0.5).toFixed(2)), ['-0.20', '0.30']);
+  assert.doesNotMatch(svg, /data-kind=/, 'no arrows unless asked');
+});
+
+test('referenceCircle refuses bad data', () => {
+  const base = { points: [{ angle: 40 }], ...meta('rx') };
+  assert.throws(() => referenceCircle({ ...base, points: [] }), /one or two points/);
+  assert.throws(() => referenceCircle({ ...base, points: [{ angle: 200 }] }), /at most 180/);
+  assert.throws(() => referenceCircle({ ...base, points: [{ angle: 30 }, { angle: 30 }] }), /same angle/);
+  assert.throws(() => referenceCircle({ ...base, sweep: { label: 'θ' } }), /joins two points/);
+  assert.throws(() => referenceCircle({ ...base, arrows: { force: 'T' } }), /velocity, acceleration and shadow/);
+  assert.throws(() => referenceCircle({ ...base, points: [{ angle: 85 }], arrows: { shadow: 'x' } }), /too short/);
+  assert.throws(() => referenceCircle({ ...base, endLabels: ['-a'] }), /\[left, right\]/);
+  assert.throws(() => referenceCircle({ ...base, title: '' }), /title/);
+});
 
 test('every added figure is deterministic and its output is pinned', () => {
   assert.deepEqual(Object.keys(SAMPLES).sort(), Object.keys(PINNED).sort());
