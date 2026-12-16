@@ -306,6 +306,15 @@ export const SAMPLES = {
     positions: [{ angle: 135, angleLabel: '135°', speedLabel: 'v', forces: [{ label: 'R', along: 'centre' }, { label: 'mg', along: 'weight' }] }],
     ...meta('vh'),
   }),
+  verticalCircleLeaves: () => verticalCircle({
+    support: 'outside',
+    motion: 'clockwise',
+    angleFrom: 'up',
+    radiusLabel: 'r',
+    positions: [{ angle: 180, label: 'A' }, { angle: 131.8, label: 'B', angleLabel: 'φ', speedLabel: 'v', forces: [{ label: 'R', along: 'outward' }, { label: 'mg', along: 'weight' }] }],
+    leaves: 131.8,
+    ...meta('vl'),
+  }),
   obliqueImpact: () => obliqueImpact({
     approach: { angle: 50, label: '8 m s^-1', angleLabel: 'α', components: ['u cos α', 'u sin α'] },
     rebound: { angle: 30, label: 'v', angleLabel: 'β', components: [null, 'e u sin α'] },

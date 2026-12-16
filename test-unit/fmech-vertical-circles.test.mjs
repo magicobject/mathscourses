@@ -190,7 +190,7 @@ test('the scaffolding plan: special positions before the general angle, the supp
   assert.match(page, /<caption>What each support can do/);
   assert.match(page, /\{md:T>=0, " so " frac\(m v\^2, r\)>=m g\}/);
   assert.match(page, /<b>Two separate facts do all the work\.<\/b>/);
-  assert.doesNotMatch(page, /href="leaving-the-circle/, 'the next topic is named, not linked, until it is live');
+  assert.match(page, /<a href="leaving-the-circle\.html">Complete circles and leaving the circle<\/a>/, 'the next topic is linked now that it is live');
 });
 
 test('the university paragraph is 40 to 80 words, names no institution and has no link', () => {

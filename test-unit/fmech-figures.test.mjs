@@ -500,6 +500,27 @@ test('verticalCircle refuses bad data', () => {
   assert.throws(() => verticalCircle({ ...base, positions: [{ angle: 30, angleLabel: 'a' }, { angle: 60, angleLabel: 'b' }] }), /one position only/);
   assert.throws(() => verticalCircle({ ...base, levels: { from: 0, to: 90, label: 'h' } }), /two different positions/);
   assert.throws(() => verticalCircle({ ...base, title: '' }), /title/);
+  assert.throws(() => verticalCircle({ ...base, motion: 'sideways' }), /anticlockwise or clockwise/);
+  assert.throws(() => verticalCircle({ ...base, angleFrom: 'left' }), /down or up/);
+  assert.throws(() => verticalCircle({ ...base, leaves: 120 }), /leaves is the angle of a position/);
+  assert.throws(() => verticalCircle({ ...base, positions: [{ angle: 60 }], leaves: 60 }), /between 90 and 180/);
+});
+
+test('verticalCircle draws a particle leaving the outside of a sphere: clockwise, the angle from the upward vertical, and the projectile path from the leaving point', () => {
+  const svg = SAMPLES.verticalCircleLeaves();
+  assert.match(svg, /data-support="outside" data-positions="180,131.8" data-motion="clockwise" data-leaves="131.8"/);
+  assert.match(svg, /data-line="upward-vertical"/);
+  assert.deepEqual(attrs(svg, 'data-along'), ['outward', 'weight']);
+  // the path starts at the leaving point and, sliding clockwise down the right-hand side, moves right and falls
+  const points = /data-path="after-leaving"[^>]*d="([^"]*)"/.exec(svg)[1].split(/[ML]/).filter(Boolean).map((pair) => pair.trim().split(' ').map(Number));
+  assert.ok(points.length > 10, 'a curve, not a point');
+  const [first, last] = [points[0], points.at(-1)];
+  assert.ok(last[0] > first[0] && last[1] > first[1], 'it moves right and down');
+  // a string that goes slack: the path starts up and to the left, inside the circle, and ends back on it
+  const slack = verticalCircle({ positions: [{ angle: 0 }, { angle: 120 }], leaves: 120, ...meta('vs') });
+  const path = /data-path="after-leaving"[^>]*d="([^"]*)"/.exec(slack)[1].split(/[ML]/).filter(Boolean).map((pair) => pair.trim().split(' ').map(Number));
+  assert.ok(path[1][0] < path[0][0] && path[1][1] < path[0][1], 'it leaves up and to the left');
+  assert.ok(Math.abs(Math.hypot(path.at(-1)[0] - 390, path.at(-1)[1] - 285) - 165) < 8, 'it ends where it meets the circle again');
 });
 
 test('obliqueImpact draws the paths before and after at their angles from the surface, with component legs and angle marks', () => {
@@ -637,6 +658,7 @@ const PINNED = {
   verticalCircle: 'a546f29c96013063',
   verticalCircleTop: 'f1422cb0ac42081b',
   verticalCircleHoop: 'c95789002c201b93',
+  verticalCircleLeaves: 'b5447d655fd2a04d',
   obliqueImpact: '325b17982840db44',
   obliqueImpactSlope: 'b189a5cf6c2328fb',
   obliqueImpactCorner: 'e7394315323e10bb',

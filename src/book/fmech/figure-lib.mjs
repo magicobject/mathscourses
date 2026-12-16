@@ -1183,8 +1183,15 @@ const VERTICAL_ALONG = Object.freeze({
  *              [{ label, along }], with along as the support allows (VERTICAL_ALONG).
  * levels:      null, or { from, to, label }: two angles from `positions`; dashed horizontal lines through the two
  *              heights, and a dimension line between them on the left labelled `label` (for the energy equation).
+ * motion:      'anticlockwise' (the default) or 'clockwise' (the particle moves down the right-hand side, as one
+ *              sliding off the outside of a sphere from the top does): which way each velocity arrow points.
+ * angleFrom:   'down' (the default) or 'up': the marked angle is measured from the downward or the upward vertical.
+ * leaves:      null, or the angle of one of `positions`, above the level of O (90 to 180 degrees): the particle
+ *              leaves the circle there with the speed that makes the string's tension, or the surface's reaction,
+ *              zero (v squared = -g r cos(angle)), and its true projectile path is drawn dashed from that point,
+ *              until it meets the circle again (string, rod, inside) or leaves the drawing (outside).
  */
-export function verticalCircle({ support = 'string', radiusLabel = null, positions, levels = null, id, title, desc }) {
+export function verticalCircle({ support = 'string', radiusLabel = null, positions, levels = null, motion = 'anticlockwise', angleFrom = 'down', leaves = null, id, title, desc }) {
   requireMeta('verticalCircle', { id, title, desc });
   if (!VERTICAL_SUPPORTS.includes(support)) throw new Error(`verticalCircle: support is one of ${VERTICAL_SUPPORTS.join(', ')}, not "${support}"`);
   if (radiusLabel !== null) requireLabel('verticalCircle', 'the radius', radiusLabel);
@@ -1206,6 +1213,9 @@ export function verticalCircle({ support = 'string', radiusLabel = null, positio
     if (!angles.has(levels.from) || !angles.has(levels.to) || levels.from === levels.to) throw new Error('verticalCircle: levels joins two different positions');
     requireLabel('verticalCircle', 'the height', levels.label);
   }
+  if (motion !== 'anticlockwise' && motion !== 'clockwise') throw new Error('verticalCircle: motion is anticlockwise or clockwise');
+  if (angleFrom !== 'down' && angleFrom !== 'up') throw new Error('verticalCircle: angleFrom is down or up');
+  if (leaves !== null && (!angles.has(leaves) || !(leaves > 90 && leaves < 180))) throw new Error('verticalCircle: leaves is the angle of a position above the level of O, between 90 and 180 degrees');
 
   const [cx, cy, r] = [VERTICAL_CENTRE_X, VERTICAL_CENTRE_Y, VERTICAL_RADIUS];
   /** the page angle (anticlockwise from the right) of the radius from O to a position */
@@ -1250,10 +1260,11 @@ export function verticalCircle({ support = 'string', radiusLabel = null, positio
     if (support === 'string') group.push(`<line class="string" data-support="string" x1="${cx}" y1="${cy}" x2="${fmt(px)}" y2="${fmt(py)}"/>`);
     if (support === 'rod') group.push(`<line class="ground" data-support="rod" x1="${cx}" y1="${cy}" x2="${fmt(px)}" y2="${fmt(py)}"/>`);
     if (position.angleLabel !== undefined) {
-      const [downX, downY] = pointAt(cx, cy, r * 0.6, -90);
-      group.push(`<line class="guide" data-line="downward-vertical" x1="${cx}" y1="${cy}" x2="${fmt(downX)}" y2="${fmt(downY)}"/>`);
+      const vertical = angleFrom === 'up' ? 90 : -90;
+      const [downX, downY] = pointAt(cx, cy, r * 0.6, vertical);
+      group.push(`<line class="guide" data-line="${angleFrom === 'up' ? 'upward' : 'downward'}-vertical" x1="${cx}" y1="${cy}" x2="${fmt(downX)}" y2="${fmt(downY)}"/>`);
       if (support !== 'string' && support !== 'rod') group.push(`<line class="axis" x1="${cx}" y1="${cy}" x2="${fmt(px)}" y2="${fmt(py)}"/>`);
-      if (position.angle > 0) group.push(angleMarkSvg(cx, cy, 44, -90, radial, position.angleLabel, 'theta'));
+      if (angleFrom === 'up' ? position.angle < 180 : position.angle > 0) group.push(angleFrom === 'up' ? angleMarkSvg(cx, cy, 44, radial, 90, position.angleLabel, 'theta') : angleMarkSvg(cx, cy, 44, -90, radial, position.angleLabel, 'theta'));
     }
     group.push(`<circle class="body-particle" cx="${fmt(px)}" cy="${fmt(py)}" r="10" data-point="particle"/>`);
     if (position.label !== undefined) {
@@ -1261,7 +1272,7 @@ export function verticalCircle({ support = 'string', radiusLabel = null, positio
       group.push(`<text class="svg-t" x="${fmt(lx)}" y="${fmt(ly + 8)}" text-anchor="middle">${label(position.label)}</text>`);
     }
     if (position.speedLabel !== undefined) {
-      const tangent = position.angle; // anticlockwise motion: the radius's page angle plus 90
+      const tangent = position.angle + (motion === 'clockwise' ? 180 : 0); // anticlockwise motion: the radius's page angle plus 90
       const [x0, y0] = pointAt(px, py, 14, tangent);
       const [x1, y1] = pointAt(px, py, 14 + VERTICAL_VELOCITY, tangent);
       const [tx, ty] = pointAt(x1, y1, 22, radial);
@@ -1286,9 +1297,26 @@ export function verticalCircle({ support = 'string', radiusLabel = null, positio
     const speedData = position.speedLabel === undefined ? '' : ` data-speed="${esc(position.speedLabel)}"`;
     parts.push(`<g class="vertical-position" data-angle="${num(position.angle)}"${position.label === undefined ? '' : ` data-label="${esc(position.label)}"`}${speedData}>${group.join('')}</g>`);
   }
+  if (leaves !== null) {
+    // In drawing units with g = 1, the speed squared on leaving is -r cos(angle); the path is the projectile from there.
+    const [sx, sy] = at(leaves);
+    const speed = Math.sqrt(-r * Math.cos((leaves * Math.PI) / 180));
+    const direction = ((leaves + (motion === 'clockwise' ? 180 : 0)) * Math.PI) / 180;
+    const [vx, vy] = [speed * Math.cos(direction), speed * Math.sin(direction)];
+    const points = [[sx, sy]];
+    for (let step = 1; step <= 400; step += 1) {
+      const time = step * 0.25;
+      const [x, y] = [sx + vx * time, sy - (vy * time - 0.5 * time * time)];
+      if (x < 20 || x > WIDTH - 20 || y > VERTICAL_HEIGHT - 50) break;
+      points.push([x, y]);
+      if (support !== 'outside' && step > 4 && Math.hypot(x - cx, y - cy) >= r) break;
+    }
+    parts.push(`<path class="guide" data-path="after-leaving" stroke-dasharray="8 6" fill="none" d="${points.map(([x, y], i) => `${i ? 'L' : 'M'}${fmt(x)} ${fmt(y)}`).join(' ')}"/>`);
+  }
   if (kinds.size > 0) parts.push(keySvg([...kinds], VERTICAL_HEIGHT - 16));
   const levelData = levels === null ? '' : ` data-levels="${num(levels.from)},${num(levels.to)}"`;
-  return wrap('verticalCircle', { id, title, desc }, WIDTH, VERTICAL_HEIGHT, parts.join(''), ` data-support="${support}" data-positions="${positions.map((position) => num(position.angle)).join(',')}"${levelData}`);
+  const extraData = `${motion === 'clockwise' ? ' data-motion="clockwise"' : ''}${leaves === null ? '' : ` data-leaves="${num(leaves)}"`}`;
+  return wrap('verticalCircle', { id, title, desc }, WIDTH, VERTICAL_HEIGHT, parts.join(''), ` data-support="${support}" data-positions="${positions.map((position) => num(position.angle)).join(',')}"${levelData}${extraData}`);
 }
 
 // ---------- referenceCircle ----------
