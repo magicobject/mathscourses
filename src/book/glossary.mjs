@@ -3147,7 +3147,7 @@ export const GLOSSARY = [
       "Use the Ans button on a calculator."
     ],
     "watch": "Keep every digit on the calculator and round only the final answer.",
-    "flip": "Repeating the rule forwards, and putting L in place of both terms in the rule and solving to find where the terms settle.",
+    "flip": "Repeating the rule forwards, and putting L in place of both x<sub>n</sub> and x<sub>n+1</sub> in the rule, then solving, to find where the terms settle.",
     "see": [
       "iterative-formula",
       "root-of-equation"
