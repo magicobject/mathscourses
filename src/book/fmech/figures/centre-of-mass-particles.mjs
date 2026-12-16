@@ -55,13 +55,13 @@ export const FIGURES = {
   'centre-of-mass-particles-q-frame': () => lamina({
     id: 'centre-of-mass-particles-q-frame',
     title: 'Four particles at the corners of a rectangular frame',
-    desc: 'A rectangle 5 metres wide and 3 metres high with a corner at the origin. Particle A, 4 kilograms, is at (0, 0). Particle B, 1 kilogram, is at (5, 0). Particle C, 3 kilograms, is at (5, 3). Particle D, 2 kilograms, is at (0, 3).',
+    desc: 'A rectangle 5 metres wide and 3 metres high with a corner at the origin. Particle A, 1 kilogram, is at (0, 0). Particle B, 5 kilograms, is at (5, 0). Particle C, 2 kilograms, is at (5, 3). Particle D, 2 kilograms, is at (0, 3).',
     axes: { xmin: -1, xmax: 6, ymin: -1, ymax: 4, xLabel: 'x (m)', yLabel: 'y (m)' },
     shapes: [{ kind: 'rectangle', from: [0, 0], to: [5, 3] }],
     particles: [
-      { at: [0, 0], label: 'A', mass: '4 kg', side: 'above' },
-      { at: [5, 0], label: 'B', mass: '1 kg', side: 'above' },
-      { at: [5, 3], label: 'C', mass: '3 kg', side: 'below' },
+      { at: [0, 0], label: 'A', mass: '1 kg', side: 'above' },
+      { at: [5, 0], label: 'B', mass: '5 kg', side: 'above' },
+      { at: [5, 3], label: 'C', mass: '2 kg', side: 'below' },
       { at: [0, 3], label: 'D', mass: '2 kg', side: 'below' },
     ],
   }),

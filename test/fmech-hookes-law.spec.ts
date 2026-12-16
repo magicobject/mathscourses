@@ -12,8 +12,8 @@ const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 // modulus, extension and natural length; a string that goes slack; a particle on a slope; a release from rest
 const TENSION_FROM_MODULUS = '.q[data-answers="9"]';
 const GIVEN_THRUST = '.q[data-answers="0.25"]';
-const STRING_LENGTH_ON_SLOPE = '.q[data-answers="0.900"]';
-const ACCELERATION_AFTER_CUT = '.q[data-answers="26.4"]';
+const STRING_LENGTH_ON_SLOPE = '.q[data-answers="0.750"]';
+const ACCELERATION_AFTER_CUT = '.q[data-answers="22"]';
 
 async function answer(page: Page, selector: string, typedAnswer: string) {
   const q = page.locator(selector);
@@ -30,25 +30,25 @@ test.describe('the Hooke\'s law page marks answers as it promises', () => {
   });
 
   test('leaving out the division by the natural length gets its own message', async ({ page }) => {
-    const q = await answer(page, TENSION_FROM_MODULUS, '8.1');
+    const q = await answer(page, TENSION_FROM_MODULUS, '12.6');
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('division by the natural length');
   });
 
   test('using the stretched length as the extension gets its own message', async ({ page }) => {
-    const q = await answer(page, TENSION_FROM_MODULUS, '63');
+    const q = await answer(page, TENSION_FROM_MODULUS, '72');
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('stretched length where the extension should be');
   });
 
   test('giving the extension when the length is asked for says to add the natural length', async ({ page }) => {
-    const q = await answer(page, STRING_LENGTH_ON_SLOPE, '0.3');
+    const q = await answer(page, STRING_LENGTH_ON_SLOPE, '0.25');
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('add the natural length');
   });
 
   test('using the whole weight on a slope says only the part along the slope matters', async ({ page }) => {
-    const q = await answer(page, STRING_LENGTH_ON_SLOPE, '1.2');
+    const q = await answer(page, STRING_LENGTH_ON_SLOPE, '1');
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('part along the slope');
   });
@@ -60,14 +60,14 @@ test.describe('the Hooke\'s law page marks answers as it promises', () => {
   });
 
   test('giving the tension where the acceleration is asked for says to divide by the mass', async ({ page }) => {
-    const q = await answer(page, ACCELERATION_AFTER_CUT, '13.2');
+    const q = await answer(page, ACCELERATION_AFTER_CUT, '8.8');
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('divides the resultant force by the mass');
   });
 
   test('a close answer that is not the key is not marked right', async ({ page }) => {
-    await expect(await answer(page, STRING_LENGTH_ON_SLOPE, '0.91')).not.toHaveClass(/q-correct/);
-    await expect(await answer(page, STRING_LENGTH_ON_SLOPE, '0.90')).toHaveClass(/q-correct/);
+    await expect(await answer(page, STRING_LENGTH_ON_SLOPE, '0.76')).not.toHaveClass(/q-correct/);
+    await expect(await answer(page, STRING_LENGTH_ON_SLOPE, '0.75')).toHaveClass(/q-correct/);
   });
 
   test('a multiple-choice question explains a wrong option, then marks the right one', async ({ page }) => {

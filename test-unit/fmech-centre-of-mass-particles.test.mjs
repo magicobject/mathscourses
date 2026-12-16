@@ -48,18 +48,18 @@ const examFourH = -(3 * -2 + 2 * 4) / 5; // -2 * 3 + 8 + 5 h = 0
 /** sig: the key is rounded to 3 significant figures; otherwise it is exact. wrongs are written as the page writes them. */
 const CASES = [
   // warm-up
-  { q: 'Find its moment about that point', keys: [15 * 0.4], wrongs: [15 / 0.4] },
+  { q: 'Find its moment about that point', keys: [18 * 0.5], wrongs: [18 / 0.5] },
   { q: 'Find the size of the second force', keys: [(20 * 0.3) / 0.5], wrongs: [20 * 0.3] },
   { q: 'Work out 3 &times; (&minus;2)', keys: [3 * -2 + 4 * 5], wrongs: [3 * 2 + 4 * 5] },
   { q: 'Work out the fraction', keys: [(-8 + 20) / 6], wrongs: [-8 + 20] },
   // lesson 1
   { q: 'from the 10 kilogram particle', keys: [distanceFromFirst(10, 15, 2)], wrongs: [2 / 2, distanceFromFirst(15, 10, 2)] },
-  { q: 'from the 18 kilogram particle', keys: [distanceFromFirst(18, 6, 2.4)], wrongs: [distanceFromFirst(6, 18, 2.4)] },
+  { q: 'from the 18 kilogram particle', keys: [distanceFromFirst(18, 6, 2.8)], wrongs: [distanceFromFirst(6, 18, 2.8)] },
   { q: 'from the 2 kilogram particle', keys: [distanceFromFirst(2, 5, 3.5)], wrongs: [distanceFromFirst(5, 2, 3.5), 3.5 / 2] },
   // lesson 2
   { q: '4 kilograms is at x = 2 metres', keys: [centreX([[4, 2], [6, 7]])], wrongs: [(2 + 7) / 2] },
   { q: 'A, of mass 1 kilogram, is at x = 1 metre', keys: [centreX([[1, 1], [2, 4], [3, 8]])], wrongs: [(1 * 1 + 2 * 4 + 3 * 8) / 3, 1 * 1 + 2 * 4 + 3 * 8] },
-  { q: 'A, of mass 3 kilograms, is at x = &minus;4', keys: [centreX([[3, -4], [5, 2], [2, 6]])], wrongs: [centreX([[3, 4], [5, 2], [2, 6]])] },
+  { q: 'A, of mass 2 kilograms, is at x = &minus;4 metres. B, of mass 5', keys: [centreX([[2, -4], [5, 1], [3, 5]])], wrongs: [centreX([[2, 4], [5, 1], [3, 5]])] },
   { q: 'mass 7 kilograms is at x = &minus;5', keys: [centreX([[7, -5], [3, 1]])], wrongs: [-centreX([[7, -5], [3, 1]]), centreX([[7, 5], [3, 1]])] },
   // lesson 3
   { q: 'uniform rod of mass 3 kilograms', keys: [centreX([[3, (2 + 8) / 2], [2, 8]])], wrongs: [centreX([[3, 2], [2, 8]]), 3 * 5 + 2 * 8] },
@@ -69,7 +69,7 @@ const CASES = [
   // lesson 4
   { q: '3 kilograms is at (3, 1)', keys: [centreX([[3, 3, 1], [1, 7, 5]])], wrongs: [(3 + 7) / 2] },
   { q: '2 kilograms at (1, 4)', keys: [centreY([[2, 1, 4], [3, 3, -2], [5, -2, 0]])], wrongs: [centreX([[2, 1, 4], [3, 3, -2], [5, -2, 0]])] },
-  { q: 'rectangular frame, as in the figure', keys: [centreY([[4, 0, 0], [1, 5, 0], [3, 5, 3], [2, 0, 3]])], wrongs: [centreX([[4, 0, 0], [1, 5, 0], [3, 5, 3], [2, 0, 3]])] },
+  { q: 'rectangular frame, as in the figure', keys: [centreY([[1, 0, 0], [5, 5, 0], [2, 5, 3], [2, 0, 3]])], wrongs: [centreX([[1, 0, 0], [5, 5, 0], [2, 5, 3], [2, 0, 3]])] },
   { q: 'A of mass 2 kilograms at (&minus;3, &minus;2)', keys: [centreX([[2, -3, -2], [3, 2, 5], [5, -1, 1]])], wrongs: [-centreX([[2, -3, -2], [3, 2, 5], [5, -1, 1]]), centreY([[2, -3, -2], [3, 2, 5], [5, -1, 1]])] },
   // lesson 5
   { q: 'a particle of mass m kilograms is at x = 10 metres', keys: [(7 * 3 - 3 * 2) / (10 - 7)], wrongs: [(7 * 3 - 3 * 2) / 10] },
@@ -78,10 +78,10 @@ const CASES = [
   { q: 'on the x-axis at x = 1, 4 and 9 metres', keys: [centreX([[2, 1], [3, 4], [5, 9]])], wrongs: [centreX([[2, 1], [3, 4]])] },
   { q: 'C, of mass m kilograms, is at (7, 8)', keys: [(4 * 6 - 2 * 3 - 4 * 0) / (8 - 4)], wrongs: [(4 * 6 - 2 * 3) / 8] },
   // flip it
-  { q: 'B, of mass m kilograms, is at (5, 8)', keys: [(4 * 6 - 6 * 2) / (8 - 4)], wrongs: [8] },
+  { q: 'B, of mass m kilograms, is at (5, 7)', keys: [(5 * 6 - 6 * 2) / (7 - 5)], wrongs: [7] },
   { q: 'Together they have a mass of 9 kilograms', keys: [9 - (3 * 9 - 1 * 9) / (7 - 1)], wrongs: [(3 * 9 - 1 * 9) / (7 - 1)] },
-  { q: '4 kilograms at (h, 1)', keys: [(3.1 * 10 - 1 * 2 - 5 * 3) / 4], wrongs: [3.1] },
-  { q: 'at x = 10 metres, both on the x-axis. The centre of mass is at x = 4', keys: [(4 * 3 - 3 * 2) / (10 - 4)], wrongs: [(4 * 3 - 3 * 2) / 10] },
+  { q: '2 kilograms at (6, k)', keys: [(4 * 10 - 3 * 4 - 5 * 3) / 2], wrongs: [4] },
+  { q: 'at x = 12 metres, both on the x-axis. The centre of mass is at x = 6', keys: [(6 * 5 - 5 * 3) / (12 - 6)], wrongs: [(6 * 5 - 5 * 3) / 12] },
   // mixed review
   { q: 'x = &minus;1 metre. B, of mass 2', keys: [centreX([[4, -1], [2, 2], [4, 6]])], wrongs: [centreX([[4, 1], [2, 2], [4, 6]])] },
   { q: 'A of mass 2 kilograms at (1, 2)', keys: [centreY([[2, 1, 2], [3, 5, -1], [5, 3, 4]])], wrongs: [centreX([[2, 1, 2], [3, 5, -1], [5, 3, 4]])] },
@@ -258,6 +258,7 @@ test('the figures are drawn from the numbers the page states', () => {
   assert.doesNotMatch(questionRod, /data-kind="pin"/, 'the question rod has no support');
   const questionFrame = FIGURES['centre-of-mass-particles-q-frame']();
   assert.deepEqual(attribute(questionFrame, 'data-at'), ['0,0', '5,0', '5,3', '0,3']);
+  assert.deepEqual(attribute(questionFrame, 'data-mass'), ['1 kg', '5 kg', '2 kg', '2 kg']);
 });
 
 test('every ladder says what to do and prints no evaluated number', () => {

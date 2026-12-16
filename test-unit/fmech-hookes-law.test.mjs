@@ -54,17 +54,17 @@ const TYPED = [
   { key: '6', snippet: 'resultant force of 15 newtons', value: 15 / 2.5, text: exact, slips: [['0.167;0.1667', 2.5 / 15]] },
   { key: '24.5', snippet: 'mass 5 kilograms is held at rest', value: partOfWeightAlongSlope(5, 30), text: sf3, slips: [['42.4', weight(5) * cosineOfDegrees(30)]] },
   // lesson 1
-  { key: '0.3', snippet: 'natural length of 0.75 metres', value: 1.05 - 0.75, text: exact, slips: [['1.8', 1.05 + 0.75]] },
+  { key: '0.55', snippet: 'natural length of 0.65 metres', value: 1.2 - 0.65, text: exact, slips: [['1.85', 1.2 + 0.65]] },
   { key: '0.12', snippet: 'natural length of 40 centimetres', value: (52 - 40) / 100, text: exact, slips: [['12', 52 - 40]] },
   { key: '2.25', snippet: 'natural length of 1.8 metres', value: 1.8 + 0.45, text: exact, slips: [['1.35', 1.8 - 0.45]] },
   // lesson 2
-  { key: '25', snippet: 'pulls with a force of 10 newtons', value: (10 / 0.04) * 0.1, text: exact, slips: [['10.06', 10 + (0.1 - 0.04)]] },
+  { key: '21.6', snippet: 'pulls with a force of 9 newtons', value: (9 / 0.05) * 0.12, text: exact, slips: [['9.07', 9 + (0.12 - 0.05)]] },
   { key: '0.07', snippet: 'tension of 36 newtons', value: 21 / (36 / 0.12), text: exact, slips: [['6300', 21 * (36 / 0.12) / 1]] },
   { key: '45', snippet: 'stretched a further 0.1 metres', value: (30 / 0.2) * (0.2 + 0.1), text: exact, slips: [['15', (30 / 0.2) * 0.1]] },
   // lesson 3
-  { key: '9', snippet: 'natural length of 0.9 metres and a modulus of elasticity of 54', value: tension(54, 1.05 - 0.9, 0.9), text: exact, slips: [['8.1', 54 * (1.05 - 0.9)], ['63', tension(54, 1.05, 0.9)]] },
+  { key: '9', snippet: 'natural length of 1.4 metres and a modulus of elasticity of 63', value: tension(63, 1.6 - 1.4, 1.4), text: exact, slips: [['12.6', 63 * (1.6 - 1.4)], ['72', tension(63, 1.6, 1.4)]] },
   { key: '14', snippet: 'stiffness of 400 newtons per metre', value: 400 * 0.035, text: exact, slips: [['0.0000875', 0.035 / 400]] },
-  { key: '2.6', snippet: 'natural length of 2 metres and a modulus of elasticity of 50', value: 2 + extensionFor(15, 50, 2), text: exact, slips: [['0.6', extensionFor(15, 50, 2)]] },
+  { key: '2.8', snippet: 'natural length of 2 metres and a modulus of elasticity of 50', value: 2 + extensionFor(20, 50, 2), text: exact, slips: [['0.8', extensionFor(20, 50, 2)]] },
   { key: '150', snippet: 'natural length of 0.4 metres and a modulus of elasticity of 60', value: stiffness(60, 0.4), text: exact, slips: [['24', 60 * 0.4]] },
   // lesson 4
   { key: '18', snippet: 'stiffness of 300 newtons per metre', value: 300 * (0.35 - 0.29), text: exact, slips: [['87', 300 * 0.29]] },
@@ -76,21 +76,21 @@ const TYPED = [
   { key: '1.34', snippet: 'natural length 0.9 metres and modulus of elasticity 120', value: 0.9 + extensionFor(weight(6), 120, 0.9), text: sf3, slips: [['0.441', extensionFor(weight(6), 120, 0.9)]] },
   { key: '0.300', snippet: 'mass 12 kilograms rests in equilibrium', value: 0.5 - extensionFor(weight(12), 294, 0.5), text: sf3, slips: [['0.7', 0.5 + extensionFor(weight(12), 294, 0.5)]] },
   // lesson 6
-  { key: '14.4', snippet: 'fixed points that are 4 metres apart', value: (4 - 1.2 - 1.6) / (1 / stiffness(24, 1.2) + 1 / stiffness(48, 1.6)), text: exact, slips: [['24', stiffness(24, 1.2) * (4 - 1.2 - 1.6)], ['36', stiffness(48, 1.6) * (4 - 1.2 - 1.6)]] },
-  { key: '0.900', snippet: 'mass 8 kilograms is held at rest', value: 0.6 + extensionFor(partOfWeightAlongSlope(8, 30), 78.4, 0.6), text: sf3, slips: [['0.3', extensionFor(partOfWeightAlongSlope(8, 30), 78.4, 0.6)], ['1.2', 0.6 + extensionFor(weight(8), 78.4, 0.6)]] },
+  { key: '10', snippet: 'fixed points that are 3 metres apart', value: (3 - 1 - 1.5) / (1 / stiffness(25, 1) + 1 / stiffness(150, 1.5)), text: exact, slips: [['12.5', stiffness(25, 1) * (3 - 1 - 1.5)], ['50', stiffness(150, 1.5) * (3 - 1 - 1.5)]] },
+  { key: '0.750', snippet: 'mass 4 kilograms is held at rest', value: 0.5 + extensionFor(partOfWeightAlongSlope(4, 30), 39.2, 0.5), text: sf3, slips: [['0.25', extensionFor(partOfWeightAlongSlope(4, 30), 39.2, 0.5)], ['1', 0.5 + extensionFor(weight(4), 39.2, 0.5)]] },
   { key: '5', snippet: 'cut into two equal pieces', value: tension(40, 0.1, 1.6 / 2), text: exact, slips: [['2.5', tension(40, 0.1, 1.6)]] },
   { key: '0.0980', snippet: 'mass 7 kilograms rests on a smooth slope', value: (weight(7) * 0.4) / 280, text: sf3, slips: [['0.245', weight(7) / 280]] },
   { key: '0.700', snippet: 'coefficient of friction is 0.5', value: 0.5 + extensionFor(0.5 * weight(2), 24.5, 0.5), text: sf3, slips: [['0.2', extensionFor(0.5 * weight(2), 24.5, 0.5)]] },
   // lesson 7
   { key: '24', snippet: 'mass 0.25 kilograms lies on a smooth', value: tension(18, 1.2 - 0.9, 0.9) / 0.25, text: exact, slips: [['6', tension(18, 1.2 - 0.9, 0.9)]] },
   { key: '29.8', snippet: 'compressed by 0.1 metres, and released', value: (80 * 0.1 + weight(0.4)) / 0.4, text: sf3, slips: [['20', (80 * 0.1) / 0.4], ['9.8;9.80', G]] },
-  { key: '19.6', snippet: 'modulus of elasticity 29.4 newtons', value: (tension(29.4, 0.9 - 0.6, 0.6) - weight(0.5)) / 0.5, text: sf3, slips: [['29.4', tension(29.4, 0.9 - 0.6, 0.6) / 0.5]] },
+  { key: '5.20', snippet: 'modulus of elasticity 17.5 newtons', value: (tension(17.5, 1.0 - 0.7, 0.7) - weight(0.5)) / 0.5, text: sf3, slips: [['15', tension(17.5, 1.0 - 0.7, 0.7) / 0.5]] },
   { key: '10.1', snippet: 'compressed by 0.2 metres', value: (120 * 0.2 - partOfWeightAlongSlope(1.6, 30)) / 1.6, text: sf3, slips: [['15', (120 * 0.2) / 1.6]] },
   // flip it
-  { key: '147', snippet: 'mass 3 kilograms hangs at rest from a vertical elastic string of natural length 1.5', value: (weight(3) * 1.5) / (1.8 - 1.5), text: sf3, slips: [['5.88', (weight(3) * (1.8 - 1.5)) / 1.5], ['176', (weight(3) * 1.8) / (1.8 - 1.5)]] },
+  { key: '39.2', snippet: 'mass 2 kilograms hangs at rest from a vertical elastic string of natural length 0.6', value: (weight(2) * 0.6) / (0.9 - 0.6), text: sf3, slips: [['9.8', (weight(2) * (0.9 - 0.6)) / 0.6], ['58.8', (weight(2) * 0.9) / (0.9 - 0.6)]] },
   { key: '98.0', snippet: 'mass 1.5 kilograms hangs at rest from it', value: weight(1.5) / (0.65 - 0.5), text: sf3, slips: [['22.6', weight(1.5) / 0.65], ['14.7', weight(1.5)]] },
-  { key: '0.440', snippet: 'mass 2.5 kilograms its length is 0.69', value: 0.54 - weight(1) / (((2.5 - 1) * G) / (0.69 - 0.54)), text: sf3, slips: [['0.15', 0.69 - 0.54]] },
-  { key: '4.00', snippet: 'modulus of elasticity of 70 newtons', value: tension(70, 3.9 - 2.5, 2.5) / G, text: sf3, slips: [['39.2', tension(70, 3.9 - 2.5, 2.5)]] },
+  { key: '0.480', snippet: 'mass 3.5 kilograms its length is 0.76', value: 0.6 - weight(1.5) / (((3.5 - 1.5) * G) / (0.76 - 0.6)), text: sf3, slips: [['0.16', 0.76 - 0.6]] },
+  { key: '2.50', snippet: 'modulus of elasticity of 56 newtons', value: tension(56, 2.3 - 1.6, 1.6) / G, text: sf3, slips: [['24.5', tension(56, 2.3 - 1.6, 1.6)]] },
   { key: '84.0', snippet: 'mass 7.5 kilograms is held at rest', value: (partOfWeightAlongSlope(7.5, 30) * 0.8) / (1.15 - 0.8), text: sf3, slips: [['168', (weight(7.5) * 0.8) / (1.15 - 0.8)]] },
   // mixed review
   { key: '4.8', snippet: 'natural length of 60 centimetres', value: tension(24, 0.12, 0.6), text: exact, slips: [['480', (24 * 12) / 0.6]] },
@@ -103,11 +103,11 @@ const TYPED = [
   { key: '0.500', snippet: 'Find the value of {m:mu}', value: tension(39.2, 1.1 - 0.8, 0.8) / weight(3), text: sf3, slips: [['2;2.00', weight(3) / tension(39.2, 1.1 - 0.8, 0.8)]] },
   { key: '0.140', snippet: 'Find the extension of the string, in metres. Type the answer to 3', value: extensionFor(partOfWeightAlongSlope(1.4, 30), 34.3, 0.7), text: sf3, slips: [['0.28;0.280', extensionFor(weight(1.4), 34.3, 0.7)]] },
   { key: '3.50', snippet: 'pulled a further 0.1 m down the slope', value: (tension(34.3, 0.14 + 0.1, 0.7) - partOfWeightAlongSlope(1.4, 30)) / 1.4, text: sf3, slips: [['8.4;8.40', tension(34.3, 0.14 + 0.1, 0.7) / 1.4]] },
-  { key: '13.2', snippet: 'Find the tension in the strings, in newtons. Type the answer, then', value: (3.0 - 0.9 - 1.0) / (1 / stiffness(18, 0.9) + 1 / stiffness(30, 1.0)), text: exact, slips: [['22', stiffness(18, 0.9) * (3.0 - 0.9 - 1.0)], ['33', stiffness(30, 1.0) * (3.0 - 0.9 - 1.0)]] },
-  { key: '0.66', snippet: 'extension of the left string', value: 13.2 / stiffness(18, 0.9), text: exact, slips: [['0.44', 13.2 / stiffness(30, 1.0)]] },
-  { key: '26.4', snippet: 'The right string is cut', value: 13.2 / 0.5, text: exact, slips: [['13.2', 13.2]] },
-  { key: '490', snippet: 'Find the stiffness of the spring, in newtons per metre. Type the answer to 3', value: (weight(5) - weight(2)) / (0.54 - 0.48), text: sf3, slips: [['4.9', (weight(5) - weight(2)) / ((0.54 - 0.48) * 100)]] },
-  { key: '0.580', snippet: 'Find the natural length of the spring, in metres. Type the answer to 3', value: 0.54 + weight(2) / 490, text: sf3, slips: [['0.5', 0.54 - weight(2) / 490]] },
+  { key: '8.8', snippet: 'Find the tension in the strings, in newtons. Type the answer, then', value: (3.0 - 0.9 - 1.0) / (1 / stiffness(36, 0.9) + 1 / stiffness(10, 1.0)), text: exact, slips: [['44', stiffness(36, 0.9) * (3.0 - 0.9 - 1.0)], ['11', stiffness(10, 1.0) * (3.0 - 0.9 - 1.0)]] },
+  { key: '0.22', snippet: 'extension of the left string', value: 8.8 / stiffness(36, 0.9), text: exact, slips: [['0.88', 8.8 / stiffness(10, 1.0)]] },
+  { key: '22', snippet: 'The right string is cut', value: 8.8 / 0.4, text: exact, slips: [['8.8', 8.8]] },
+  { key: '392', snippet: 'Find the stiffness of the spring, in newtons per metre. Type the answer to 3', value: (weight(5) - weight(3)) / (0.525 - 0.475), text: sf3, slips: [['3.92', (weight(5) - weight(3)) / ((0.525 - 0.475) * 100)]] },
+  { key: '0.600', snippet: 'Find the natural length of the spring, in metres. Type the answer to 3', value: 0.525 + weight(3) / 392, text: sf3, slips: [['0.45', 0.525 - weight(3) / 392]] },
 ];
 
 for (const question of TYPED) {
@@ -155,18 +155,19 @@ const PRINTED = [
   ['frac(15, 0.06)=250', 15 / 0.06, 250],
   ['T=250*0.14=35', 250 * 0.14, 35],
   ['x=frac(60, 250)=0.24', 60 / 250, 0.24],
+  ['frac(9, 0.05)=180', 9 / 0.05, 180],
   // lesson 3
   ['frac(0.1, 2)=0.05', 0.1 / 2, 0.05],
   ['200*0.05=10', 200 * 0.05, 10],
   ['T=frac(lambda x, l)=frac(42*0.3, 1.2)=10.5', tension(42, 0.3, 1.2), 10.5],
-  ['T=k x=250*0.08=20', 250 * 0.08, 20],
+  ['T=k x=240*0.08=19.2', 240 * 0.08, 19.2],
   ['k=frac(lambda, l)=frac(30, 1.5)=20', stiffness(30, 1.5), 20],
   ['T=k x=20*0.3=6', 20 * 0.3, 6],
   ['T=frac(45*0.18, 0.6)=13.5', tension(45, 0.18, 0.6), 13.5],
   // lesson 4
   ['200*0.08=16', 200 * 0.08, 16],
   ['T=frac(48*0.15, 0.6)=12', tension(48, 0.15, 0.6), 12],
-  ['T=frac(30*0.3, 1.5)=6', tension(30, 0.3, 1.5), 6],
+  ['T=frac(66*0.4, 1.2)=22', tension(66, 0.4, 1.2), 22],
   ['T=frac(64*0.1, 0.8)=8', tension(64, 0.1, 0.8), 8],
   // lesson 5
   ['x=frac(19.6, 49)=0.4', 19.6 / 49, 0.4],
@@ -206,11 +207,13 @@ for (const [printed, value, expected] of PRINTED) {
 test('the stiffness of the two strings in lesson 6 and the flip-it modulus are consistent', () => {
   // two strings: T/20 + T/30 = 0.6  ->  T = 7.2, and the extensions add up to the gap
   assert.ok(Math.abs(7.2 / 20 + 7.2 / 30 - (2.6 - 0.8 - 1.2)) < 1e-9);
-  // the exam's two strings
-  assert.ok(Math.abs(13.2 / 20 + 13.2 / 30 - 1.1) < 1e-9);
-  // the spring on the floor: 2 kg and 5 kg give k = 490 and a natural length of 0.58
-  assert.ok(Math.abs(0.54 + weight(2) / 490 - 0.58) < 1e-9);
-  assert.ok(Math.abs(0.48 + weight(5) / 490 - 0.58) < 1e-9, 'both blocks agree on the natural length');
+  // the lesson 6 question's two strings: T/25 + T/100 = 0.5  ->  T = 10
+  assert.ok(Math.abs(10 / 25 + 10 / 100 - (3 - 1 - 1.5)) < 1e-9);
+  // the exam's two strings (stiffnesses 40 and 10)
+  assert.ok(Math.abs(8.8 / 40 + 8.8 / 10 - 1.1) < 1e-9);
+  // the spring on the floor: 3 kg and 5 kg give k = 392 and a natural length of 0.6
+  assert.ok(Math.abs(0.525 + weight(3) / 392 - 0.6) < 1e-9);
+  assert.ok(Math.abs(0.475 + weight(5) / 392 - 0.6) < 1e-9, 'both blocks agree on the natural length');
   // the slope exam: the equilibrium extension and the extension at release
   assert.ok(Math.abs(extensionFor(partOfWeightAlongSlope(1.4, 30), 34.3, 0.7) - 0.14) < 1e-9);
 });
@@ -251,7 +254,7 @@ test('the tension graph is a straight line through the origin, and the unknowns 
 
 test('no figure title or description gives the answer to a question on the page', () => {
   const text = Object.values(FIGURES).map((draw) => draw()).join(' ');
-  for (const answer of ['0.900', '0.9 metres', '0.3 metres', '1.34']) assert.ok(!text.includes(answer), `a figure prints ${answer}`);
+  for (const answer of ['0.750', '0.75 metres', '0.25 metres', '1.34']) assert.ok(!text.includes(answer), `a figure prints ${answer}`);
   const questionFigure = FIGURES['hookes-law-q-slope']();
   assert.deepEqual(attrs(questionFigure, 'data-force'), ['mg', 'R', 'T'], 'the tension is a letter, not a value');
 });
@@ -276,4 +279,7 @@ test('the page uses the letters it defines: lambda and k, never e for the extens
   assert.match(page, /The letters on this page/);
   assert.match(page, /\{m:lambda\} is the modulus of elasticity/);
   assert.match(page, /\{m:k\} is the stiffness/);
+  // every subscripted letter and the distance letter the lessons use is defined with the letters
+  const letters = /<b>The letters on this page\.<\/b>([\s\S]*?)<\/p>/.exec(page)[1];
+  for (const letter of ['x_1', 'x_2', 'k_1', 'k_2', 'l_1', 'l_2', 'T_1', 'T_2', 'd']) assert.ok(letters.includes(`{m:${letter}}`), `${letter} is defined in the letters paragraph`);
 });

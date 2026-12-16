@@ -96,11 +96,11 @@ export const FIGURES = {
   }),
   'hookes-law-q-slope': () => inclinedPlane({
     id: 'hookes-law-q-slope',
-    title: 'A particle of mass 8 kilograms held on a smooth slope at 30 degrees by a string up the slope',
-    desc: 'A block labelled 8 kg on a slope that rises to the right at 30 degrees. An arrow labelled mg points straight down: the weight. An arrow labelled R points away from the slope at a right angle: the normal reaction. An arrow labelled T points up the slope: the tension in the string.',
+    title: 'A particle of mass 4 kilograms held on a smooth slope at 30 degrees by a string up the slope',
+    desc: 'A block labelled 4 kg on a slope that rises to the right at 30 degrees. An arrow labelled mg points straight down: the weight. An arrow labelled R points away from the slope at a right angle: the normal reaction. An arrow labelled T points up the slope: the tension in the string.',
     angle: 30,
     angleLabel: '30°',
-    bodyLabel: '8 kg',
+    bodyLabel: '4 kg',
     forces: [weight, { label: 'R', angle: UP, frame: 'slope', rightAngle: true }, { label: 'T', angle: RIGHT, frame: 'slope' }],
   }),
 };
