@@ -60,6 +60,22 @@ test('the warm-up division does not repeat a histogram class sum', () => {
   assert.equal(page.split('36 &divide; 8').length - 1, 0);
 });
 
+test('box plots drawn on a 5-minute grid use grid values only, with the median and quartiles at least 5 apart', () => {
+  const figures = [...page.matchAll(/<figure class="figure qfig">(<svg[\s\S]*?<\/svg>)<\/figure><div class="sr-only">([\s\S]*?)<\/div>/g)];
+  let checked = 0;
+  for (const [, svg, textVersion] of figures) {
+    const gridLines = (/<path d="([^"]*)" fill="none" stroke="#e3e8ef"/.exec(svg) ?? ['', ''])[1].match(/M[\d.]+ 14V146/g) ?? [];
+    if (gridLines.length !== 13) continue; // 0 to 60 in steps of 5
+    for (const five of textVersion.matchAll(/minimum (\d+(?:\.\d+)?), lower quartile (\d+(?:\.\d+)?), median (\d+(?:\.\d+)?), upper quartile (\d+(?:\.\d+)?), maximum (\d+(?:\.\d+)?)/g)) {
+      const [min, lower, median, upper, max] = five.slice(1).map(Number);
+      for (const value of [min, lower, median, upper, max]) assert.equal(value % 5, 0, `${value} is off the 5-minute grid in "${five[0]}"`);
+      assert.ok(median - lower >= 5 && upper - median >= 5, `the median is too close to a quartile in "${five[0]}"`);
+      checked += 1;
+    }
+  }
+  assert.ok(checked >= 2, 'the box plots on the grid are checked');
+});
+
 test('the 4-mark comparison has its own electricians, with a mixed conclusion', () => {
   const q = question('Compare the arrival times of Electrician E and Electrician F');
   const five = (label) => /(?:minimum (\d+), lower quartile (\d+), median (\d+), upper quartile (\d+), maximum (\d+))/.exec(q.split(`${label}:`)[1]).slice(1).map(Number);
