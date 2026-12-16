@@ -8,6 +8,7 @@ export const NAV = [
   { href: 'index.html', label: 'Home' },
   { href: 'introduction.html', label: 'Introduction' },
   { href: 'courses/', label: 'Courses' },
+  { href: 'parents.html', label: 'Parents<span class="nav-more"> &amp; Carers</span>' },
   { href: 'teachers.html', label: 'Teachers' },
 ];
 
@@ -25,10 +26,44 @@ export const PAGES = [
     active: 'introduction.html',
   },
   {
+    slug: 'parents',
+    title: 'For Parents and Carers: Helping Your Teenager with Maths | Maths Courses',
+    description: 'Practical help for parents and carers: what to say when a teenager says they hate maths, homework without the battle, ways to make maths enjoyable, and a guide for each course.',
+    active: 'parents.html',
+  },
+  {
+    // Reached from the Parents page, not from the menu.
+    slug: 'parents-hate-maths',
+    title: 'When Your Teenager Says "I Hate Maths" | Maths Courses',
+    description: 'What "I hate maths" often really means, what to say and what to avoid, how to tell a gap in knowledge from a dislike, and when to talk to the school.',
+    active: null,
+  },
+  {
+    // Reached from the Parents page, not from the menu.
+    slug: 'parents-homework',
+    title: 'Maths Homework Without the Battle | Maths Courses',
+    description: 'Agreeing a time, getting started, what to do when a teenager is stuck, and ending well: calm, practical help with maths homework for parents and carers.',
+    active: null,
+  },
+  {
+    // Reached from the Parents page, not from the menu.
+    slug: 'parents-how-children-learn',
+    title: 'Coaching Your Child in Maths, Even If You Do Not Know the Maths | Maths Courses',
+    description: 'What research says about how children learn maths and how a parent or carer can coach: questions to ask, quizzing from memory, what to check, and sensible rules for using AI chatbots at home.',
+    active: null,
+  },
+  {
     slug: 'teachers',
     title: 'For Teachers: Free Maths Courses and Lesson Plans | Maths Courses',
     description: 'Free maths courses to teach from, KS2 to GCSE, with a page for teachers on each course and ready-to-teach GCSE lesson plans.',
     active: 'teachers.html',
+  },
+  {
+    // Reached from the Teachers page, not from the menu.
+    slug: 'teachers-improving-teaching',
+    title: 'Improving Your Maths Teaching: What the Research Says | Maths Courses',
+    description: 'What the best research on teaching and learning maths supports, what it does not, habits to practise, a lesson-plan checklist, AI in teaching, a glossary and the full list of sources.',
+    active: null,
   },
   {
     // Reached from a pill on the Introduction page, not from the menu.

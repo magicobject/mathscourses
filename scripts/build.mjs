@@ -37,6 +37,7 @@ import { writeSiteSwitchFiles } from './site-switch.mjs';
 import { checkBuiltPrivacyPage } from './privacy-placeholders.mjs';
 import { fillContactRoute } from './privacy-contact.mjs';
 import { fillContactPage } from './contact-page.mjs';
+import { TEACHING_RESEARCH_PAGES, fillTeachingResearchPage } from './teaching-research-page.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (path) => readFileSync(join(root, path), 'utf8');
@@ -254,6 +255,7 @@ for (const page of ordered) {
   // The privacy page's route to the contact page depends on the contact page's own go-live gate.
   if (merged.slug === 'privacy') content = fillContactRoute(content);
   if (merged.slug === 'contact') content = fillContactPage(content);
+  if (Object.hasOwn(TEACHING_RESEARCH_PAGES, merged.slug)) content = fillTeachingResearchPage(content, TEACHING_RESEARCH_PAGES[merged.slug]);
   if (isBook && !merged.keyTopic && !merged.lessonHtml) {
     content = renderBookContent(merged, content);
     if (merged.book === 'glossary') {

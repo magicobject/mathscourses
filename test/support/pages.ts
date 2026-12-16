@@ -16,7 +16,7 @@ export const PAGES: SitePage[] = [
     path: '/index.html',
     navLabel: 'Home',
     titleContains: 'Free Online Maths Courses',
-    heading: /Free online maths courses, from primary school to A level/i,
+    heading: /Free online maths courses, from primary school to A level and Further Maths/i,
   },
   {
     path: '/introduction.html',
@@ -29,6 +29,12 @@ export const PAGES: SitePage[] = [
     navLabel: 'Courses',
     titleContains: 'Courses \| Maths Courses',
     heading: /Choose a maths course/i,
+  },
+  {
+    path: '/parents.html',
+    navLabel: 'Parents & Carers',
+    titleContains: 'For Parents and Carers',
+    heading: /Helping your teenager with maths/i,
   },
   {
     path: '/teachers.html',
@@ -63,4 +69,34 @@ export const SELF_PACED_PAGE: SitePage = {
   heading: /Why self-paced learning is important/i,
 };
 
-export const ALL_PAGES: SitePage[] = [...PAGES, PRIVACY_PAGE, CONTACT_PAGE, SELF_PACED_PAGE];
+/** The two pages for parents reached from the Parents page, not from the main menu. */
+export const PARENTS_TALK_PAGE: SitePage = {
+  path: '/parents-hate-maths.html',
+  navLabel: 'I hate maths',
+  titleContains: 'I Hate Maths',
+  heading: /When your teenager says/i,
+};
+
+export const PARENTS_HOMEWORK_PAGE: SitePage = {
+  path: '/parents-homework.html',
+  navLabel: 'Homework',
+  titleContains: 'Homework Without the Battle',
+  heading: /Homework without the battle/i,
+};
+
+/** The coaching and AI page for parents, and the research page for teachers: reached from their pages, not from the main menu. */
+export const PARENTS_COACHING_PAGE: SitePage = {
+  path: '/parents-how-children-learn.html',
+  navLabel: 'Coaching',
+  titleContains: 'Coaching Your Child in Maths',
+  heading: /You do not need to know the maths to be a good maths coach/i,
+};
+
+export const TEACHERS_RESEARCH_PAGE: SitePage = {
+  path: '/teachers-improving-teaching.html',
+  navLabel: 'Improving your teaching',
+  titleContains: 'Improving Your Maths Teaching',
+  heading: /Improving your maths teaching/i,
+};
+
+export const ALL_PAGES: SitePage[] = [...PAGES, PRIVACY_PAGE, CONTACT_PAGE, SELF_PACED_PAGE, PARENTS_TALK_PAGE, PARENTS_HOMEWORK_PAGE, PARENTS_COACHING_PAGE, TEACHERS_RESEARCH_PAGE];

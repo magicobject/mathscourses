@@ -214,6 +214,7 @@ const CHECKS: Check[] = [
   { find: 'with x=0.08 to estimate sqrt(1.08)', ans: est(n12, dec('0.08'), 3, 4), slips: [{ val: est(n12, dec('0.08'), 2, 4), says: /used two terms/ }, { val: num(decimal(round(ONE.add(n12.mul(dec('0.08'))).add(binom(n12, 2).abs().mul(dec('0.08').mul(dec('0.08')))), 4))), says: /subtracted, not added/ }] },
   { find: 'with x=0.05 to estimate frac(1, 1.05)', ans: est(F(-1), dec('0.05'), 3, 4), slips: [{ val: est(F(-1), dec('0.05'), 2, 4), says: /used two terms/ }, { val: num(decimal(round(ONE.sub(dec('0.05')).sub(dec('0.05').mul(dec('0.05'))), 4))), says: /term in x\^2 is positive/ }] },
   { find: 'Write sqrt(17) as 4(1+x)^(1/2)', ans: num(decimal(round(F(4).mul(partial(n12, ONE, ONE, F(1, 16), 3)), 3))), slips: [{ val: num(decimal(round(partial(n12, ONE, ONE, F(1, 16), 3), 3))), says: /did not multiply by 16\^\(1\/2\)=4/ }] },
+  { find: 'to estimate 27.54^(1/3)', ans: num(decimal(round(F(3).mul(partial(F(1, 3), ONE, ONE, F(1, 50), 3)), 4))), slips: [{ val: num(decimal(round(partial(F(1, 3), ONE, ONE, F(1, 50), 3), 4))), says: /Multiply it by 27\^\(1\/3\)=3/ }, { val: num(decimal(round(F(3).mul(partial(F(1, 3), ONE, ONE, F(1, 50), 2)), 4))), says: /used two terms/ }, { val: num(decimal(round(F(3).mul(partial(F(1, 3), ONE, ONE, F(54, 100), 3)), 4))), says: /Take 27 out first/ }] },
   // ----- 7. fractions and products -----
   { find: 'find the coefficient of x in the expansion of frac(3, (1-x)(2+x))', ans: num(series(F(-1), ONE, F(-1), 2)[1].add(series(F(-1), F(2), ONE, 2)[1])), slips: [{ val: num(series(F(-1), ONE, F(-1), 2)[1].add(coef(F(-1), ONE, 1))), says: /as if the bracket started with 1/ }, { val: num(series(F(-1), ONE, F(-1), 2)[1].add(series(F(-1), F(2), ONE, 2)[1].neg())), says: /negative/ }] },
   { find: 'The expansion of frac(1, 1-x)+frac(1, 2+x) is valid for', ans: num(minFr(limit(ONE, F(1)), limit(F(2), ONE))), slips: [{ val: num(maxFr(limit(ONE, F(1)), limit(F(2), ONE))), says: /range for frac\(1, 2\+x\) only/ }] },
@@ -270,7 +271,7 @@ test('every typed key is recomputed from the maths, and every wrong-answer value
   const typed = QUESTIONS.filter((q) => q.answers.length > 0);
   for (const q of typed) if (!checked.has(q)) problems.push(`no recomputed key for: ${q.plain.slice(0, 70)}`);
   expect(CHECKS.length).toBe(typed.length);
-  expect(typed.length).toBe(49);
+  expect(typed.length).toBe(50);
   expect(QUESTIONS.length).toBeGreaterThanOrEqual(60);
   expect(problems).toEqual([]);
 });

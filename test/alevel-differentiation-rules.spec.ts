@@ -231,6 +231,7 @@ const ECHECKS: ECheck[] = [
   { find: 'tangent to the curve C at the point P', f: tanLine(frac2, 0), slips: [{ typed: '-x/2+1/2', g: (x) => -x / 2 + 0.5, says: /swapping the two products/ }, { typed: 'x+1/2', g: (x) => x + 0.5, says: /not squaring the denominator/ }] },
   { find: 'x=3e^(2y)-y. Find', f: (x) => 1 / D((t) => 3 * ex(2 * t) - t, x), slips: [{ typed: '6e^(2y)-1', g: (x) => 6 * ex(2 * x) - 1, says: /That is frac\(dx, dy\)/ }, { typed: '1/(3e^(2y)-1)', g: (x) => 1 / (3 * ex(2 * x) - 1), says: /left out the factor 2/ }] },
   { find: 'tangent to the curve D at P', f: (x) => (x - 3) / 5, xs: [0.3, 1, 2, 4], slips: [{ typed: '5x-15', g: (x) => 5 * x - 15, says: /gradient 5/ }, { typed: '(x+3)/5', g: (x) => (x + 3) / 5, says: /wrong sign for the x-coordinate/ }] },
+  { find: 'tangent to the curve y=x^2 e^(x-1)', f: tanLine((t) => t * t * Math.exp(t - 1), 1), slips: [{ typed: '2x-1', g: (x) => 2 * x - 1, says: /product rule has two terms/ }, { typed: '3x', g: (x) => 3 * x, says: /passes through the point \(1, 1\)/ }] },
 ];
 // the two "going backwards" keys are checked by differentiating the key itself
 const BACKWARDS = new Set(['8x(x^2-3)^3. Write', '3x^2 e^(x^3). Write']);

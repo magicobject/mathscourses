@@ -150,6 +150,34 @@ Detail and numbers in [test-suite-investigation.md](test-suite-investigation.md)
 
 The independent review found that fractions.html checked students on the same numbers as its worked examples. That page is fixed, and so is every other GCSE page: batch A (algebra-basics, algebraic-fractions, area-perimeter, averages, bearings, bounds, circles, conditional-probability, constructions-loci, direct-inverse-proportion), batch B (four-operations, indices, negative-numbers, order-of-operations, percentages, place-value, quadratic-equations, ratio, surds, trigonometry) and batch C (compound-measures, shapes-angles), all on 2 Dec 2026. Every GCSE page is now done: none has a check question that repeats a worked example. The new questions from these batches still need recordings. `test-unit/book-review-fixes.test.mjs` keeps `REPEATS_STILL_TO_FIX` (now empty), so a new repeat on any page fails the build.
 
+## Idea: show where the maths is used, in every course (owner, 15 Dec 2026)
+
+Not started. The owner's suggestion, from thinking about how to engage students who are disaffected with maths: enjoying maths is half the battle, and a student who can see where an idea is used has a reason to learn it. Be purposeful about pointing out where the maths is used, in every course.
+
+- **Where it goes:** a short "Where you will see this" line near the top of each topic page (not hidden in the optional "I want to know more" panel, because the students who most need it will not open that), so the reason arrives before the method. The "I want to know more" panel keeps the longer version.
+- **Rules:** one honest, specific use per topic (a real thing, named, that the idea does in it), not a vague "used in engineering". No invented facts: each use must be checkable, and the maths-accuracy gate applies to the wording. Prefer uses a teenager meets: games, sport, phones and music, money, maps, medicine, building, the natural world. For A level and beyond, the A-level Mechanics book is the natural showcase, because mechanics is where the pure maths gets used (forces, motion, projectiles); its skeleton exists (`docs/alevel-mechanics-plan.md`), so its topics can lead with a real situation before the equations.
+- **Link back as well as forward:** the "I want to know more" panels already show where a topic turns up in other subjects; the new line should point forwards to the course that uses it (for example a KS3 topic that A-level mechanics needs).
+- **First step:** a short design note and a pilot on ten topics across KS3, GCSE and A level, with the ux-designer checking that it reads as a reason and not as a lecture; then a build-time check that every live topic has one (as for the "I want to know more" panels). Needs an independent check of every claim by someone other than the author.
+
+## Idea: reward and enjoyment across the courses (owner, 15 Dec 2026)
+
+Not started. Same discussion: enjoyment and reward matter. The Parents page (15 Dec 2026) says so for families; the courses themselves should do more.
+
+- **What exists:** the KS2 stickers, the "I can" lists, "Spot the mistake", the optional puzzles in "I want to know more", the lesson starters.
+- **Ideas to design, not a spec:** a visible, private record of "things I could not do before" kept on the device; short sessions with a clear "that is enough for today" finish; small celebrations that are about effort and strategy, never streaks or points that punish a day off; a choice of what to do next; puzzles and games as a normal part of a unit, not only an extra. Review with the ux-designer and the architect first, and check that nothing needs to leave the device (it must not).
+- **Watch-outs:** teenagers spot a gimmick quickly, and reward systems can make the courses feel like a game they are being managed by. Anything that sends data anywhere needs `security-architect` and `security-engineer` first.
+
+## Idea: more for parents and carers (owner, 15 Dec 2026)
+
+The Parents page and its first two pages (`parents-hate-maths.html`, `parents-homework.html`) are done. Still to do, in the order I would do it; each is its own PR:
+
+1. **A "show your parent" card**, made on the child's device from local storage and controlled by the child: what was done today, as a printable or on-screen summary, with one question a parent can ask. Nothing is sent anywhere (so no security gate is needed, but check that no data leaves the device). The one real visibility gap for families.
+2. **"Ask me about..." prompts per topic**: one question a parent with no maths can put to the child.
+3. **"How we do it now"**: the methods that have changed since parents were at school (column methods, the bus stop, the grid method), each with a short reason. Needs the maths-accuracy gate.
+4. **Parents' pages for the A-level, Further Pure and statistics books**, kept short (the routine and encouragement, not the maths).
+5. **A "pathways" page** on what each grade leads to. Every fact must come from official sources; do not write it from memory.
+6. **A plain-English glossary view for adults.**
+
 ## Idea: an introduction to logic course for KS2 and KS3 (decision, 3 Dec 2026)
 
 Not started. **When we start building it, review all these ideas first** (with the architect and ux-designer, and against what KS3 Computing already teaches) rather than taking them as a spec.

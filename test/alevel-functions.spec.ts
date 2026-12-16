@@ -296,8 +296,8 @@ test('every typed key is recomputed, and every wrong-answer value is tied to the
   }
   for (const q of qs) if (q.answers.length > 0 && !checked.has(q)) problems.push(`no recomputed key for: ${q.plain.slice(0, 70)}`);
   expect(CHECKS.length).toBe(49);
-  expect(qs.length).toBe(60);
-  expect(qs.filter((q) => q.type === 'mc').length).toBe(11);
+  expect(qs.length).toBe(61);
+  expect(qs.filter((q) => q.type === 'mc').length).toBe(12);
   expect(problems).toEqual([]);
 });
 
@@ -409,6 +409,11 @@ test('multiple-choice keys: each correct option is the one the maths gives, and 
     if (a !== 0 || b !== 0) expect(close(finv(a), -b) && close(finv(-a), b)).toBe(false);
   }
   expect(correctText('reflected in which line')).toBe('The line y = x');
+  // self-inverse: ff(x) = x for 6/x, but x + 6 and 6x give x + 12 and 36x
+  const selfInv = [(x: number) => 6 / x, (x: number) => x + 6, (x: number) => 6 * x];
+  expect(selfInv.map((g) => [0.5, 2, -3, 7].every((x) => close(g(g(x)), x)))).toEqual([true, false, false]);
+  expect([selfInv[1](selfInv[1](1)), selfInv[2](selfInv[2](1))]).toEqual([1 + 12, 36]);
+  expect(correctText('Which of these functions is self-inverse')).toBe('f(x) = 6 over x, for x not 0');
   expect(options('reflected in which line')[1].text).toBe('The x-axis');
   // V = 20000 e^(-0.3 t) for t >= 0: starts at 20000, falls, never reaches 0
   const V = (t: number) => 20000 * Math.exp(-0.3 * t);
@@ -1043,8 +1048,8 @@ test('the page has six numbered lessons in order, each with a Key idea, worked e
     expect(sec, `${name}: a faded example`).toContain('class="worked faded"');
     expect((sec.match(/class="worked"/g) ?? []).length, `${name}: worked examples`).toBeGreaterThanOrEqual(3);
   }
-  // every lesson has a Check-your-knowledge set after it, and there is one for flip-it and one for the mixed review
-  expect((SOURCE.match(/<h2>Check your knowledge:/g) ?? []).length).toBe(8);
+  // every lesson has a Check-your-knowledge set after it, and there is one for flip-it, one for the mixed review and one of more practice on earlier sections
+  expect((SOURCE.match(/<h2>Check your knowledge:/g) ?? []).length).toBe(9);
 });
 
 test('the skip link goes to the first lesson heading (heading ids are cut at 40 characters)', () => {
@@ -1083,7 +1088,7 @@ test('the page has at least 55 questions, one ladder and one solution on each, a
   for (const area of [/x\^2-6x\+14/, /e\^x/, /sin\(x\)/, /fg\(x\)=gf\(x\)/, /\(x-1\)\(x-5\)/]) expect(text).toMatch(area);
   expect((exam.match(/<ul class="markscheme">/g) ?? []).length).toBe(examQs.length);
   expect((SOURCE.match(/class="flip-section"/g) ?? []).length).toBe(1);
-  expect((SOURCE.match(/class="ckw"/g) ?? []).length).toBe(9); // the warm-up and eight check sets
+  expect((SOURCE.match(/class="ckw"/g) ?? []).length).toBe(10); // the warm-up and nine check sets
 });
 
 test('every word in the "Words you need" strip and every {term:} on the page is in the glossary, and the new terms are Year 2', async () => {

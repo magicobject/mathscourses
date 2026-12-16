@@ -804,7 +804,8 @@ test('every equation of numbers, matrices, inverses or determinants written anyw
   }
   assert.deepEqual(wrong, []);
   assert.ok(checked >= 200, `only ${checked} equations were checked`);
-  assert.ok(matrixEquations >= 80, `only ${matrixEquations} of them were matrix equations`);
+  // 70, not 80: fourteen equations that printed the same inverse twice (=mat(A)=mat(A)) were cut to one (Dec 2026)
+  assert.ok(matrixEquations >= 70, `only ${matrixEquations} of them were matrix equations`);
   assert.ok(determinantEquations >= 60, `only ${determinantEquations} of them were determinants`);
   assert.ok(inverseEquations >= 5, `only ${inverseEquations} of them used an inverse`);
 });

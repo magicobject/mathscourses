@@ -106,7 +106,7 @@ test('every typed number answer is worked out again from the question, and each 
   // lesson 2
   expectNumber('Work out {m:8!}.', factorial(8), [factorial(7) + 8, factorial(7) + 1]);
   expectNumber('{m:1*1!+2*2!+3*3!}', sumTo(3, (r) => r * factorial(r)), [sumTo(3, factorial), 3 * factorial(3)]);
-  expectNumber('Work out it when {m:k=4}', 5 * factorial(5), [5 * 5, 4 * factorial(5)]);
+  expectNumber('Work out its value when {m:k=4}', 5 * factorial(5), [5 * 5, 4 * factorial(5)]);
   const factorialBeatsTwoPower = (n) => factorial(n) > 2 ** n;
   const factorialBeatsSquare = (n) => factorial(n) > n * n;
   worksFrom(factorialBeatsSquare, [3, 1]);
