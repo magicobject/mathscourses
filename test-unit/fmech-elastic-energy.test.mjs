@@ -50,7 +50,7 @@ const TYPED = [
   { key: '20', snippet: 'base of 5 centimetres', value: 0.5 * 5 * 8, text: exact, slips: [['40', 5 * 8]] },
   { key: '5', snippet: 'give the positive root', value: largerRoot(1, -3, -10), text: exact, slips: [['-2', smallerRoot(1, -3, -10)]] },
   { key: '12', snippet: 'modulus of elasticity of 40 newtons. It is stretched by 0.15', value: (40 * 0.15) / 0.5, text: exact, slips: [['6', 40 * 0.15]] },
-  { key: '45', snippet: 'trolley of mass 2.5', value: 0.5 * 2.5 * 36, text: exact, slips: [['90', 2.5 * 36], ['7.5', 0.5 * 2.5 * 6]] },
+  { key: '22.5', snippet: 'sledge of mass 1.8', value: 0.5 * 1.8 * 25, text: exact, slips: [['45', 1.8 * 25], ['4.5', 0.5 * 1.8 * 5]] },
   { key: '44.1', snippet: 'bag of mass 1.5', value: weight(1.5) * 3, text: sf3, slips: [['4.5', 1.5 * 3]] },
   // lesson 1
   { key: '5.25', snippet: 'tension of 42 newtons', value: 0.5 * 0.25 * 42, text: exact, slips: [['10.5', 0.25 * 42]] },
@@ -61,7 +61,7 @@ const TYPED = [
   { key: '1.25', snippet: 'natural length of 1.5 metres and a modulus of elasticity of 60', value: epe(60, 0.25, 1.5), text: exact, slips: [['2.5', (60 * 0.25 ** 2) / 1.5], ['5', (60 * 0.25) / 3]] },
   { key: '0.5', snippet: 'a stiffness of 400 newtons per metre', value: epeK(400, 0.05), text: exact, slips: [['1', 400 * 0.05 ** 2], ['10', 0.5 * 400 * 0.05]] },
   { key: '3.6', snippet: 'stretched to a length of 2.6 metres', value: epe(40, 2.6 - 2, 2), text: exact, slips: [['67.6', epe(40, 2.6, 2)]] },
-  { key: '9.6', snippet: 'a stiffness of 240', value: epeK(240, 0.3) - epeK(240, 0.1), text: exact, slips: [['4.8', epeK(240, 0.2)]] },
+  { key: '25.2', snippet: 'a stiffness of 240', value: epeK(240, 0.5) - epeK(240, 0.2), text: exact, slips: [['10.8', epeK(240, 0.3)]] },
   { key: '50', snippet: 'stores 2.5 joules', value: (2.5 * 2 * 0.9) / 0.3 ** 2, text: exact, slips: [['25', (2.5 * 0.9) / 0.3 ** 2]] },
   // lesson 3
   { key: '2.53', snippet: 'natural length 0.4 metres and modulus of elasticity 16', value: speedFrom(epe(16, 0.2, 0.4), 0.25), text: sf3, slips: [['3.58', speedFrom(2 * epe(16, 0.2, 0.4), 0.25)]] },
@@ -175,8 +175,14 @@ test('the worked examples are consistent', () => {
   assert.ok(Math.abs(speedFrom(weight(70) * 25 - epe(2744, 5, 20), 70) - 21) < 1e-9);
   assert.ok(Math.sqrt(2 * G * 20) < 21, 'slower when the rope becomes taut than at equilibrium');
   // lesson 8: the rough table, the speed and where it stops
-  assert.equal(sf3(speedFrom(epe(12, 0.3, 0.6) - 0.2 * weight(0.5) * 0.3, 0.5)), '1.56');
-  assert.equal(sf3(epe(12, 0.3, 0.6) / (0.2 * weight(0.5))), '0.918');
+  // mu = 0.25: the string goes slack first (0.735 m is more than 0.3 m), and the particle stops before O (0.735 m is less than 0.9 m)
+  const roughSpeed = speedFrom(epe(12, 0.3, 0.6) - 0.25 * weight(0.5) * 0.3, 0.5);
+  assert.equal(sf3(roughSpeed), '1.46');
+  assert.ok(Math.abs(roughSpeed - 1.4595) < 5e-5);
+  const roughDistance = epe(12, 0.3, 0.6) / (0.25 * weight(0.5));
+  assert.equal(sf3(roughDistance), '0.735');
+  assert.ok(roughDistance > 0.3 && roughDistance < 0.9, 'slides past the slack point but stops before reaching O');
+  assert.ok((12 * 0.3) / 0.6 > 0.25 * weight(0.5), 'the tension at the start beats the greatest friction');
   // flip it
   assert.ok(Math.abs((2 * weight(0.4) * 0.75 * 1.25) / 0.5 ** 2 - 29.4) < 1e-9);
   assert.ok(Math.abs(Math.sqrt((0.5 * 0.3 * 4 * 2 * 0.8) / 24) - 0.2) < 1e-12);
@@ -208,6 +214,17 @@ test('the spring and string figures draw the zero level where the text puts it, 
   const three = FIGURES['elastic-energy-three-positions']();
   assert.deepEqual([...three.matchAll(/data-length-ratio="([^"]*)"/g)].map((m) => m[1]), ['1', '1.2', '1.4']);
   assert.match(three, /data-at="1.4"/);
+});
+
+test('the zero level never hides the dashed natural-length line, and is drawn behind the particles', () => {
+  const vertical = FIGURES['elastic-energy-vertical']();
+  assert.match(vertical, /class="zero-band"/, 'a zero level at the natural length is a band');
+  assert.ok(vertical.indexOf('class="zero-band"') < vertical.indexOf('data-line="natural-length"'), 'the dashed line is drawn on top of the band');
+  for (const name of ['elastic-energy-three-positions', 'elastic-energy-bungee']) {
+    const svg = FIGURES[name]();
+    assert.ok(svg.indexOf('class="zero-level"') < svg.indexOf('class="spring-row"'), `${name}: the zero level is drawn before (behind) the particles`);
+    assert.doesNotMatch(svg, /zero-band/);
+  }
 });
 
 test('the energy bars add up to the same total at each position', () => {

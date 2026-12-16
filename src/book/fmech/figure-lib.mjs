@@ -711,11 +711,12 @@ function requirePoint(what, point) {
  * axes:      { xmin, xmax, ymin, ymax, step = 1, xLabel = 'x', yLabel = 'y' }: the ranges drawn (they include every point).
  * shapes:    [{ kind: 'rectangle', from: [x, y], to: [x, y], style }] or [{ kind: 'triangle', points: [[x, y], ...three], style }];
  *            style is 'lamina' (filled) or 'frame' (an outline only, the default).
+ * lines:     [[[x, y], [x, y]], ...]: dashed guide segments drawn over the shapes (the medians of a triangle); none by default.
  * particles: [{ at: [x, y], label, mass, side }]: `mass` is text ("3 kg", optional); the label goes `side` of the dot
  *            ('above', 'below', 'left' or 'right'; default above).
  * marks:     [{ at: [x, y], label, side }]: a cross with a name (G). A figure on a question leaves them out.
  */
-export function lamina({ axes, shapes = [], particles = [], marks = [], id, title, desc }) {
+export function lamina({ axes, shapes = [], lines = [], particles = [], marks = [], id, title, desc }) {
   requireMeta('lamina', { id, title, desc });
   if (typeof axes !== 'object' || axes === null) throw new Error('lamina: give the axes');
   const { xmin, xmax, ymin, ymax, step = 1, xLabel = 'x', yLabel = 'y' } = axes;
@@ -757,6 +758,13 @@ export function lamina({ axes, shapes = [], particles = [], marks = [], id, titl
     }
     const points = corners.map(([x, y]) => `${fmt(toX(x))},${fmt(toY(y))}`).join(' ');
     parts.push(`<polygon class="${style === 'lamina' ? 'wedge' : 'frame'}" data-shape="${shape.kind}" data-style="${style}" data-points="${corners.map(([x, y]) => `${num(x)},${num(y)}`).join(' ')}" points="${points}"/>`);
+  }
+
+  for (const segment of lines) {
+    if (!Array.isArray(segment) || segment.length !== 2) throw new Error('lamina: a guide line has two points');
+    segment.forEach((point) => { requirePoint('a guide line end', point); inside('a guide line end', point); });
+    const [[x1, y1], [x2, y2]] = segment;
+    parts.push(`<line class="guide" data-line="${num(x1)},${num(y1)} ${num(x2)},${num(y2)}" x1="${fmt(toX(x1))}" y1="${fmt(toY(y1))}" x2="${fmt(toX(x2))}" y2="${fmt(toY(y2))}"/>`);
   }
 
   // axes, ticks and tick labels
@@ -803,7 +811,7 @@ export function lamina({ axes, shapes = [], particles = [], marks = [], id, titl
       + `<text class="svg-t" x="${fmt(lx)}" y="${fmt(ly)}" text-anchor="${anchor}">${label(mark.label)}</text></g>`);
   }
   const height = LAMINA_TOP + plotHeight + LAMINA_BOTTOM;
-  return wrap('lamina', { id, title, desc }, WIDTH, height, parts.join(''), ` data-particles="${particles.length}" data-shapes="${shapes.length}" data-marks="${marks.length}"`);
+  return wrap('lamina', { id, title, desc }, WIDTH, height, parts.join(''), ` data-particles="${particles.length}" data-shapes="${shapes.length}" data-marks="${marks.length}${lines.length > 0 ? `" data-lines="${lines.length}` : ''}"`);
 }
 
 // ---------- springLine ----------
@@ -945,18 +953,23 @@ export function springLine({ kind = 'string', orientation = 'vertical', naturalL
     for (let x = 18; x <= 702; x += 22) hatch.push(`<line class="ground-hatch" x1="${x}" y1="${ceilingY - 2}" x2="${x + 14}" y2="${ceilingY - 16}"/>`);
     parts.push(`<g class="surface ceiling"><line class="ground" x1="10" y1="${ceilingY}" x2="710" y2="${ceilingY}"/>${hatch.join('')}</g>`);
     const naturalY = ceilingY + SPRING_NATURAL_PIXELS;
-    parts.push(`<line class="guide" data-line="natural-length" x1="10" y1="${naturalY}" x2="710" y2="${naturalY}"/>`);
+    const guideSvg = `<line class="guide" data-line="natural-length" x1="10" y1="${naturalY}" x2="710" y2="${naturalY}"/>`;
+    // the zero level is drawn behind the particles (each has a white outline), so it never appears to cut one. When it is at the
+    // natural length it is drawn as a wide pale band with the dashed natural-length line on top, so both can be read.
+    const zeroOnGuide = zeroLevel !== null && Math.abs(zeroLevel.at - 1) < 1e-9;
+    if (!zeroOnGuide) parts.push(guideSvg);
+    if (zeroLevel !== null) {
+      const zeroY = ceilingY + SPRING_NATURAL_PIXELS * zeroLevel.at;
+      parts.push(`<g class="zero-level" data-label="${esc(zeroLevel.label)}" data-at="${num(zeroLevel.at)}"><line class="${zeroOnGuide ? 'zero-band' : 'axis'}" x1="10" y1="${fmt(zeroY)}" x2="710" y2="${fmt(zeroY)}"/>`
+        + `<text class="svg-t small" x="14" y="${fmt(zeroY + 24)}" text-anchor="start">${label(zeroLevel.label)}</text></g>`);
+    }
+    if (zeroOnGuide) parts.push(guideSvg);
     const labelsY = ceilingY + SPRING_NATURAL_PIXELS * maxRatio + SPRING_BODY_RADIUS * 2 + 44;
     checked.forEach((row, index) => {
       const across = left + columnWidth * (index + 0.5) - 20;
       parts.push(springRowSvg({ orientation, kind, ...row, across, firstStart: ceilingY, naturalLabel, isFirst: index === 0 }));
       parts.push(`<text class="svg-t small" x="${fmt(across + 20)}" y="${fmt(labelsY)}" text-anchor="middle">${label(row.rowLabel)}</text>`);
     });
-    if (zeroLevel !== null) {
-      const zeroY = ceilingY + SPRING_NATURAL_PIXELS * zeroLevel.at;
-      parts.push(`<g class="zero-level" data-label="${esc(zeroLevel.label)}" data-at="${num(zeroLevel.at)}"><line class="axis" x1="10" y1="${fmt(zeroY)}" x2="710" y2="${fmt(zeroY)}"/>`
-        + `<text class="svg-t small" x="14" y="${fmt(zeroY + 24)}" text-anchor="start">${label(zeroLevel.label)}</text></g>`);
-    }
     height = labelsY + 22;
   } else {
     const wallX = 60;

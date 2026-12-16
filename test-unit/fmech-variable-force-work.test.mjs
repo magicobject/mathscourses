@@ -41,10 +41,10 @@ const work = {
   tenMinusXSquared: integral((x) => 10 * x - x ** 3 / 3, (x) => 10 - x * x, 0, 3),
   sixMinusTwoX: integral((x) => 6 * x - x * x, (x) => 6 - 2 * x, 0, 5),
   fadedCubic: integral((x) => x ** 3 + x ** 2, (x) => 3 * x * x + 2 * x, 1, 2),
-  twoXPlusFive: integral((x) => x * x + 5 * x, (x) => 2 * x + 5, 0, 4),
+  twoXPlusNine: integral((x) => x * x + 9 * x, (x) => 2 * x + 9, 0, 4),
   sixXSquared: integral((x) => 2 * x ** 3, (x) => 6 * x * x, 1, 2),
   tenOverXSquared: integral((x) => -10 / x, (x) => 10 / x ** 2, 2, 5),
-  nineMinusXSquared: integral((x) => 9 * x - x ** 3 / 3, (x) => 9 - x * x, 0, 3),
+  twentySevenMinusThreeXSquared: integral((x) => 27 * x - x ** 3, (x) => 27 - 3 * x * x, 0, 3),
   sixMinusThreeX: integral((x) => 6 * x - 1.5 * x * x, (x) => 6 - 3 * x, 0, 3),
   exampleLesson4: integral((x) => 2 * x * x + 2 * x, (x) => 4 * x + 2, 0, 2),
   quadraticLesson4: integral((x) => 3 * x * x - x ** 3 / 3, (x) => 6 * x - x * x, 0, 3),
@@ -54,7 +54,7 @@ const work = {
   resisting: integral((x) => -(x + x * x), (x) => -(1 + 2 * x), 0, 2),
   fifteenMinusFiveX: integral((x) => 15 * x - 2.5 * x * x, (x) => 15 - 5 * x, 0, 3),
   twelveOverXSquared: integral((x) => -12 / x, (x) => 12 / x ** 2, 2, 6),
-  sortedX: integral((x) => 2 * x * x + 3 * x, (x) => 4 * x + 3, 0, 3),
+  sortedX: integral((x) => 2 * x * x + 5 * x, (x) => 4 * x + 5, 0, 3),
   exampleLesson7X: integral((x) => x ** 3 + x, (x) => 3 * x * x + 1, 0, 2),
   fourXCubed: integral((x) => x ** 4, (x) => 4 * x ** 3, 1, 2),
   exam2: integral((x) => 3.2 / x, (x) => -3.2 / x ** 2, 4, 1),
@@ -67,7 +67,7 @@ const impulse = {
   fadedLesson6: integral((t) => t ** 3 + 2 * t, (t) => 3 * t * t + 2, 0, 2),
   fourTPlusThree: integral((t) => 2 * t * t + 3 * t, (t) => 4 * t + 3, 0, 3),
   twelveTSquared: integral((t) => 4 * t ** 3, (t) => 12 * t * t, 0, 0.5),
-  eightExp: integral((t) => -4 * Math.exp(-2 * t), (t) => 8 * Math.exp(-2 * t), 0, 1),
+  eightExp: integral((t) => -4 * Math.exp(-2 * t), (t) => 8 * Math.exp(-2 * t), 0, 1.5),
   nineTSquared: integral((t) => 3 * t ** 3, (t) => 9 * t * t, 0, 1),
   sortedT: integral((t) => 2 * t * t + t, (t) => 4 * t + 1, 0, 5),
   exampleLesson7T: integral((t) => t ** 3 + t, (t) => 3 * t * t + 1, 0, 2),
@@ -110,10 +110,10 @@ const CASES = [
   { q: 'The graph shows the force on a particle against the distance it has moved', keys: [0.5 * 1 * 8 + 8 * 3 + 0.5 * 1 * 8], wrongs: [8 * 5] },
   { q: 'F=3x+2 newtons', keys: [trapezium(3 * 2 + 2, 3 * 6 + 2, 4)], wrongs: [(3 * 6 + 2) * 4] },
   // lesson 3
-  { q: 'F=2x+5 newtons', keys: [work.twoXPlusFive], wrongs: [(2 * 4 + 5) * 4] },
+  { q: 'F=2x+9 newtons', keys: [work.twoXPlusNine], wrongs: [(2 * 4 + 9) * 4] },
   { q: 'F=6x^2 newtons', keys: [work.sixXSquared], wrongs: [2 * 2 ** 3, -work.sixXSquared] },
   { q: 'F=frac(10, x^2) newtons', keys: [work.tenOverXSquared], wrongs: [-work.tenOverXSquared] },
-  { q: 'F=9-x^2 newtons', keys: [work.nineMinusXSquared], wrongs: [9 * 3, trapezium(9, 0, 3)] },
+  { q: 'F=27-3x^2 newtons', keys: [work.twentySevenMinusThreeXSquared], wrongs: [27 * 3, trapezium(27, 0, 3)] },
   { q: 'F=6-3x newtons', keys: [work.sixMinusThreeX], wrongs: [0.5 * 2 * 6 + 0.5 * 1 * 3] },
   // lesson 4
   { q: 'A force F=3x^2 newtons acts on it as it moves from x=0 to x=2', keys: [speedFromEnergy(2, work.threeXSquared)], sig: true, wrongs: [work.threeXSquared, Math.sqrt(work.threeXSquared / 2)] },
@@ -122,21 +122,21 @@ const CASES = [
   { q: 'F=frac(12, x^2) newtons acts on it, away from O', keys: [speedFromEnergy(5, kineticEnergy(5, 2) + work.twelveOverXSquared)], sig: true, wrongs: [sig(speedFromEnergy(5, work.twelveOverXSquared))] },
   // lesson 5
   { q: 'A force of 12 newtons acts on a particle for 2 seconds', keys: [12 * 2 + 4 * 3], wrongs: [4 * 5, ((12 + 4) / 2) * 5] },
-  { q: 'A ball of mass 0.12 kilograms is at rest', keys: [(0.5 * 0.008 * 600) / 0.12], wrongs: [0.5 * 0.008 * 600, (0.008 * 600) / 0.12] },
+  { q: 'A ball of mass 0.15 kilograms is at rest', keys: [(0.5 * 0.008 * 600) / 0.15], wrongs: [0.5 * 0.008 * 600, (0.008 * 600) / 0.15] },
   { q: 'The graph shows a force that then acts on it in the positive direction', keys: [(8 * 2 + (0.5 * 1 * 20 + 20 * 2 + 0.5 * 1 * 20)) / 8], wrongs: [(0.5 * 1 * 20 + 20 * 2 + 0.5 * 1 * 20) / 8] },
   { q: 'A force acts against its motion: its size rises steadily from 0 to 12 newtons', keys: [(3 * 8 - 0.5 * 3 * 12) / 3], wrongs: [(3 * 8 + 0.5 * 3 * 12) / 3] },
   // lesson 6
   { q: 'F=4t+3 newtons acts on a particle', keys: [impulse.fourTPlusThree], wrongs: [(4 * 3 + 3) * 3] },
   { q: 'F=12t^2 newtons acts on it for 0<=t<=0.5', keys: [impulse.twelveTSquared / 0.2], wrongs: [impulse.twelveTSquared] },
-  { q: 'F=8e^(-2t) newtons', keys: [impulse.eightExp], sig: true, wrongs: [sig(16 * (1 - Math.exp(-2)))] },
+  { q: 'F=8e^(-2t) newtons', keys: [impulse.eightExp], sig: true, wrongs: [sig(16 * (1 - Math.exp(-3)))] },
   { q: 'F=9t^2 newtons acts on it in that direction', keys: [(0.5 * 4 + impulse.nineTSquared) / 0.5], wrongs: [4 + impulse.nineTSquared] },
   // lesson 7
   { q: 'A force F=4t+1 newtons acts on it for 5 seconds', keys: [impulse.sortedT / 5], wrongs: [sig(speedFromEnergy(5, impulse.sortedT))] },
-  { q: 'A force F=4x+3 newtons acts on it as it moves', keys: [speedFromEnergy(2, work.sortedX)], sig: true, wrongs: [work.sortedX / 2] },
+  { q: 'A force F=4x+5 newtons acts on it as it moves', keys: [speedFromEnergy(2, work.sortedX)], sig: true, wrongs: [work.sortedX / 2] },
   // flip it
   { q: 'A force F=k(x+1) newtons acts on it', keys: [kineticEnergy(2, 6) / integral((x) => x * x / 2 + x, (x) => x + 1, 0, 4)], wrongs: [kineticEnergy(2, 6) / (5 * 4)] },
   { q: 'A force F=8t newtons acts on it from t=0 until it reaches 5', keys: [Math.sqrt((4 * 5) / 4)], sig: true, wrongs: [(4 * 5) / 4] },
-  { q: 'A force F=k t newtons acts on it for 3 seconds', keys: [(1.5 * 12) / integral((t) => t * t / 2, (t) => t, 0, 3)], wrongs: [kineticEnergy(1.5, 12) / 4.5] },
+  { q: 'A force F=k t newtons acts on it for 3 seconds', keys: [(1.5 * 15) / integral((t) => t * t / 2, (t) => t, 0, 3)], wrongs: [kineticEnergy(1.5, 15) / 4.5] },
   { q: 'A force F=1.5x^2 newtons acts on it until it is moving at 4', keys: [Math.cbrt(2 * kineticEnergy(2, 4))], sig: true, wrongs: [2 * kineticEnergy(2, 4)] },
   // mixed review
   { q: 'rises steadily from 0 to 16 newtons', keys: [0.5 * 2 * 16 + 16 * 3], wrongs: [16 * 5] },
@@ -151,7 +151,7 @@ const CASES = [
   { q: 'Find the speed of A when x=1', keys: [speedFromEnergy(0.2, work.exam2)], sig: true, wrongs: [2 * work.exam2 / 0.2] },
   // exam question 3: the bat
   { q: 'Find the greatest force of the bat on the ball', keys: [144000 * 0.025 * (0.05 - 0.025)], wrongs: [] },
-  { q: 'Find the speed of the ball as it leaves the bat', keys: [(impulse.bat + 0.1 * -10) / 0.1], wrongs: [(impulse.bat + 0.1 * 10) / 0.1, impulse.bat / 0.1] },
+  { q: 'Find the speed of the ball as it leaves the bat', keys: [(impulse.bat + 0.125 * -10) / 0.125], wrongs: [(impulse.bat + 0.125 * 10) / 0.125, impulse.bat / 0.125] },
   // exam question 4
   { q: 'Find the greatest speed of the particle, in metres per second. Give the answer exactly. Type the number, then', keys: [speedFromEnergy(0.5, work.exam4)], wrongs: [work.exam4, sig(speedFromEnergy(0.5, 12 * 2))] },
 ];
@@ -342,4 +342,15 @@ test('the warm-up has three typed questions outside its recap', () => {
 test('the topic accuracy note gives a negative answer that is not on the page', () => {
   const sample = /as in (-[\d.]+)\./.exec(TOPIC_EXTRAS.facts.accuracyNotes)[1];
   assert.equal(page.includes(sample), false, `${sample} is on the page`);
+});
+
+test('the review fixes are pinned: the squares description, the letters c and s, the printed roots, and no order claim', () => {
+  assert.match(page, /3 whole squares under the line at its left edge, and above them a triangle 1 metre wide and 2 newtons high, which is 1 square/);
+  assert.doesNotMatch(page, /triangle on top/);
+  const letters = /<b>The letters on this page\.<\/b>([\s\S]*?)<\/p>/.exec(page)[1];
+  for (const letter of ['c', 's', 'F_1', 'F_2']) assert.ok(letters.includes(`{m:${letter}}`), `${letter} is defined`);
+  assert.ok(page.includes(String(Number(impulse.eightExp.toPrecision(5)))), '3.8009 is printed');
+  assert.ok(page.includes(String(Number(speedFromEnergy(2, work.sortedX).toPrecision(5)))), '5.7446 is printed');
+  assert.doesNotMatch(/<p class="where-use">([\s\S]*?)<\/p>/.exec(page)[1], /elastic potential energy/, 'elastic energy comes before this topic, so it is not "where you will use this"');
+  assert.ok(Math.abs(impulse.bat + 0.125 * -10 - 0.125 * 14) < 1e-9, 'the exam ball leaves the bat at 14 m/s');
 });

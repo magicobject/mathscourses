@@ -11,7 +11,7 @@ const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 
 // forces in steps; an integral with the limits; the integral taken as the speed; an impulse used as a work done
 const STEPS = '.q[data-answers="126"]';
-const SIX_X_SQUARED = '.q[data-answers="14"]';
+const SIX_X_SQUARED = '.q[data-answers="14"]:not([data-marks])';
 const SPEED_AFTER_WORK = '.q[data-answers="2.83"]';
 const SORTED_BY_TIME = '.q[data-answers="11"]';
 
@@ -51,6 +51,15 @@ test.describe('the variable force page marks answers as it promises', () => {
     const q = await answer(page, SORTED_BY_TIME, '4.69');
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('use momentum');
+  });
+
+  test('the work-from-distance question with F = 4x + 5 marks 5.74 right and names the impulse slip', async ({ page }) => {
+    const q = await answer(page, '.q[data-answers="5.74"]', '16.5');
+    await expect(q).not.toHaveClass(/q-correct/);
+    await expect(q.locator('.q-feedback')).toContainText('treats the integral as an impulse');
+    await q.getByLabel('Your answer').fill('5.74');
+    await q.getByRole('button', { name: 'Check' }).click();
+    await expect(q).toHaveClass(/q-correct/);
   });
 
   test('a sorting question explains a wrong choice, then marks the right one', async ({ page }) => {

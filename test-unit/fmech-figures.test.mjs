@@ -223,6 +223,17 @@ test('springLine draws a zero level across a vertical figure when asked, and ref
   assert.throws(() => springLine({ rows, zeroLevel: { at: 1, label: '' }, ...meta('zz3') }), /zero level/);
 });
 
+test('springLine draws the zero level behind the particles, and as a band under the dashed line when it is at the natural length', () => {
+  const rows = [{ label: 'r', length: 1, bodyLabel: 'A' }, { label: 's', length: 1.2, extensionLabel: 'x', bodyLabel: 'A' }];
+  const behind = springLine({ rows, zeroLevel: { at: 1.2, label: 'zero level' }, ...meta('zb1') });
+  assert.ok(behind.indexOf('class="zero-level"') < behind.indexOf('class="spring-row"'), 'the zero level is drawn before the rows');
+  assert.match(behind, /<line class="axis"/);
+  assert.doesNotMatch(behind, /zero-band/);
+  const onGuide = springLine({ rows, zeroLevel: { at: 1, label: 'zero level' }, ...meta('zb2') });
+  assert.match(onGuide, /<line class="zero-band"/);
+  assert.ok(onGuide.indexOf('zero-band') < onGuide.indexOf('data-line="natural-length"'), 'the dashed natural-length line is drawn on top of the band');
+});
+
 test('springLine labels only what it is given and refuses bad data', () => {
   const rows = [{ label: 'natural', length: 1 }, { label: 'stretched', length: 1.5, extensionLabel: 'x' }];
   assert.doesNotMatch(springLine({ rows, ...meta('sa') }), /data-dimension="natural-length"/, 'no natural-length label unless asked for');
@@ -415,6 +426,9 @@ test('lamina on a line draws negative tick labels with a minus sign, and a fille
   assert.match(triangle, /class="wedge" data-shape="triangle" data-style="lamina" data-points="0,0 8,0 4,6"/);
   assert.match(triangle, />x \(m\)</);
   assert.doesNotMatch(triangle, /data-mass=|data-mark=/, 'a particle with no mass and a figure with no mark carry none');
+  assert.match(triangle, /data-lines="3"/);
+  assert.deepEqual(attrs(triangle, 'data-line'), ['0,0 6,3', '8,0 2,3', '4,6 4,0'], 'the three medians');
+  assert.doesNotMatch(SAMPLES.lamina(), /data-lines=|class="guide"/, 'no guide lines unless asked for');
 });
 
 test('lamina refuses bad data', () => {
@@ -430,6 +444,8 @@ test('lamina refuses bad data', () => {
   assert.throws(() => lamina({ ...base, particles: [{ at: [1, 1], label: 'A', side: 'middle' }] }), /above, below, left or right/);
   assert.throws(() => lamina({ ...base, marks: [{ at: [9, 1], label: 'G' }] }), /outside the axes/);
   assert.throws(() => lamina({ ...base, shapes: [{ kind: 'circle' }] }), /rectangle or a triangle/);
+  assert.throws(() => lamina({ ...base, lines: [[[0, 0]]] }), /two points/);
+  assert.throws(() => lamina({ ...base, lines: [[[0, 0], [9, 1]]] }), /outside the axes/);
   assert.throws(() => lamina({ ...base, shapes: [{ kind: 'rectangle', from: [1, 1], to: [1, 3] }] }), /width and a height/);
   assert.throws(() => lamina({ ...base, shapes: [{ kind: 'triangle', points: [[0, 0], [1, 1]] }] }), /three points/);
   assert.throws(() => lamina({ ...base, shapes: [{ kind: 'rectangle', from: [0, 0], to: [2, 2], style: 'hollow' }] }), /lamina or frame/);
@@ -441,12 +457,12 @@ test('lamina refuses bad data', () => {
 const PINNED = {
   lamina: '1f25aae3127cb4ae',
   laminaLine: 'ba73e50764d203c0',
-  laminaTriangle: 'e2ed74fc1a752b49',
+  laminaTriangle: '6eb1a982430e8bba',
   springLine: '647caf9e3ad6b912',
   springLineSpring: 'ede3bd0f6024e398',
   springLineHorizontal: '32dab2f84b124090',
   springLineSlack: 'cb1b863be93a97ec',
-  springLineZeroLevel: '0ec9624097bfcd2c',
+  springLineZeroLevel: 'db5534b7deb86ce2',
   circleFromAbove: '8329737e167beb82',
   circleFromAboveCentreC: '57cf2b2809360973',
   circleFromAboveChange: 'a42d20a6ad5bea23',

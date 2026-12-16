@@ -58,6 +58,12 @@ test.describe('the elastic potential energy page marks answers as it promises', 
     await expect(await answer(page, GREATEST_SPEED, '6.57')).toHaveClass(/q-correct/);
   });
 
+  test('the half left out of the elastic energy but kept in the kinetic energy is named the right way round', async ({ page }) => {
+    const q = await answer(page, '.q[data-answers="320"]', '160');
+    await expect(q).not.toHaveClass(/q-correct/);
+    await expect(q.locator('.q-feedback')).toContainText('leaves the half out of the elastic potential energy but keeps it in the kinetic energy');
+  });
+
   test('a multiple-choice question explains a wrong option, then marks the right one', async ({ page }) => {
     const q = page.locator('.q[data-type="mc"]', { hasText: 'Why is it moving fastest at the equilibrium position' });
     await q.getByRole('button', { name: /^Because the string has no tension there/ }).click();
@@ -74,6 +80,8 @@ test.describe('the elastic potential energy page is well formed', () => {
     await expect(page.locator('svg.graph-svg[data-figure="springLine"]')).toHaveCount(3);
     await expect(page.locator('svg.graph-svg[data-figure="energyBars"]')).toHaveCount(1);
     await expect(page.locator('svg[data-figure="springLine"] .zero-level')).toHaveCount(3);
+    await expect(page.locator('svg[data-figure="springLine"] .zero-band')).toHaveCount(1);
+    await expect(page.locator('svg[data-figure="springLine"] .guide[data-line="natural-length"]')).toHaveCount(3);
   });
 
   test('the page fits a 320px screen with no sideways scroll, light and dark', async ({ page }) => {
