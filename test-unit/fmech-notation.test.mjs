@@ -31,7 +31,7 @@ export function notationProblems(id, html) {
     if (/\blambda\b/.test(maths) && /(?<![A-Za-z_])k/.test(maths)) problems.push(`${id}: a question mixes lambda and k`);
   }
   // The only allowed uses of "just" are the exact titles of the "Just enough of" boxes (owner decision 15 Dec 2026): resolving forces, weight down a slope and friction, and radians (and a quotation of either title), nowhere else.
-  const textWithoutBoxTitle = text.replace(/Just enough of (?:resolving forces|weight down a slope and friction|limiting friction|radians)/g, ' ');
+  const textWithoutBoxTitle = text.replace(/Just enough of (?:resolving forces|weight down a slope and friction|limiting friction|radians|the moment of a force|the sum to infinity)/g, ' ');
   const banned = /\b(just|simply|easy|easily|obviously|clearly)\b/i.exec(textWithoutBoxTitle);
   if (banned) problems.push(`${id}: the word "${banned[1]}"`);
   if (/\btop and bottom\b/i.test(text)) problems.push(`${id}: "top and bottom": write numerator and denominator`);

@@ -450,7 +450,7 @@ const PINNED = {
   conicalPendulumTwoStrings: 'a7bf96d93e4a8c6c',
   collisionLineRelative: '2fa502fa8d3f87ab',
   collisionLineWallRelative: 'd70fa6f54f695ee3',
-  collisionLineStages: 'd10af7f9f5729f10',
+  collisionLineStages: 'b10205f6e7bbb9d4',
   energyBars: '551bd577f8cff8bb',
   energyBarsHidden: '8138593d74cbc338',
   forceGraph: 'd21fe1c18a822211',

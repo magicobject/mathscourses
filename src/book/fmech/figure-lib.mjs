@@ -38,6 +38,7 @@ const WIDTH = 720;
 const BODY_RADIUS = 26;
 const ROW_HEIGHT = 168; // from the top of a row to the top of the next
 const TRACK_DROP = 128; // from the top of a row to its track
+const STAGE_NAME_BAND = 36; // with stages, the longer row names get a band of their own above the velocity labels
 const VELOCITY_LENGTH = 84;
 const IMPULSE_LENGTH = 84;
 const TOP_BAND = 64; // the positive-direction arrow sits in this band above the first row
@@ -185,10 +186,11 @@ function stagedCollisionLine({ bodies, positive, wall, impulses, relative, stage
   const right = wall === 'right' ? 520 : drawn.length === 3 ? 600 : 570;
   const xs = drawn.length === 1 ? [(left + right) / 2] : drawn.map((_, i) => left + (i * (right - left)) / (drawn.length - 1));
   const rows = stages.map((name, i) => [name, `stage-${i + 1}`]);
-  return drawCollisionRows({ bodies: drawn, positive, wall, impulses: false, impulseLabel: 'I', relative: null, rows, xs, key, id, title, desc, arrowLength: drawn.length === 3 ? 64 : VELOCITY_LENGTH });
+  return drawCollisionRows({ bodies: drawn, positive, wall, impulses: false, impulseLabel: 'I', relative: null, rows, xs, key, id, title, desc, arrowLength: drawn.length === 3 ? 64 : VELOCITY_LENGTH, nameBand: STAGE_NAME_BAND });
 }
 
-function drawCollisionRows({ bodies, positive, wall, impulses, impulseLabel, relative, rows, xs, key, id, title, desc, arrowLength = VELOCITY_LENGTH }) {
+function drawCollisionRows({ bodies, positive, wall, impulses, impulseLabel, relative, rows, xs, key, id, title, desc, arrowLength = VELOCITY_LENGTH, nameBand = 0 }) {
+  const rowHeight = ROW_HEIGHT + nameBand;
   const parts = [];
   const arrowY = 30;
   const [from, to] = positive === 'right' ? [40, 150] : [680, 570];
@@ -196,8 +198,8 @@ function drawCollisionRows({ bodies, positive, wall, impulses, impulseLabel, rel
     + `<polygon class="arrowhead" points="${to + (positive === 'right' ? 12 : -12)},${arrowY} ${to + (positive === 'right' ? -2 : 2)},${arrowY - 8} ${to + (positive === 'right' ? -2 : 2)},${arrowY + 8}"/>`
     + `<text class="svg-t small" x="${positive === 'right' ? to + 24 : to - 24}" y="${arrowY + 8}" text-anchor="${positive === 'right' ? 'start' : 'end'}">positive direction</text></g>`);
   rows.forEach(([rowName, row], index) => {
-    const top = TOP_BAND + index * ROW_HEIGHT;
-    const trackY = top + TRACK_DROP;
+    const top = TOP_BAND + index * rowHeight;
+    const trackY = top + nameBand + TRACK_DROP;
     const centreY = trackY - BODY_RADIUS;
     const rowParts = [`<text class="svg-t small row-name" x="${wall === 'left' ? 70 : 20}" y="${fmt(top + 18)}" text-anchor="start">${esc(rowName)}</text>`];
     rowParts.push(`<line class="axis track" x1="${wall === 'left' ? WALL_LEFT_X : 20}" y1="${fmt(trackY)}" x2="${wall === 'right' ? WALL_RIGHT_X : 700}" y2="${fmt(trackY)}"/>`);
@@ -243,7 +245,7 @@ function drawCollisionRows({ bodies, positive, wall, impulses, impulseLabel, rel
     parts.push(`<g class="collision-row" data-row="${row}">${rowParts.join('')}</g>`);
   });
 
-  const height = TOP_BAND + rows.length * ROW_HEIGHT + (key ? 60 : 0);
+  const height = TOP_BAND + rows.length * rowHeight + (key ? 60 : 0);
   if (key) parts.push(keySvg(impulses ? ['force', 'velocity'] : ['velocity'], height - 24));
   return wrap('collisionLine', { id, title, desc }, WIDTH, height, parts.join(''), ` data-bodies="${bodies.length}" data-rows="${rows.map(([, row]) => row).join(',')}"`);
 }

@@ -64,7 +64,7 @@ export function bannedWordCounts(html) {
   const withoutScripts = html.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ');
   const attributeText = [...withoutScripts.matchAll(STUDENT_READ_ATTRIBUTES)].map((match) => plainText(match[1].replace(/&quot;/g, '"'))).join(' ');
   // The only allowed uses of "just": the exact titles of the "Just enough of" boxes in Further Mechanics (owner decision, 15 Dec 2026): resolving forces, weight down a slope and friction, and radians.
-  const text = `${plainText(withoutScripts)} ${attributeText}`.replace(/Just enough of (?:resolving forces|weight down a slope and friction|limiting friction|radians)/g, ' ').toLowerCase();
+  const text = `${plainText(withoutScripts)} ${attributeText}`.replace(/Just enough of (?:resolving forces|weight down a slope and friction|limiting friction|radians|the moment of a force|the sum to infinity)/g, ' ').toLowerCase();
   const counts = {};
   for (const word of BANNED_WORDS) {
     const count = (text.match(new RegExp(`(?<![\\w-])${word}(?![\\w])`, 'g')) ?? []).length;

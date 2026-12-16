@@ -1,0 +1,968 @@
+<main class="book strand-fm-momentum" data-calc="scientific" data-book-page="topic" data-topic="successive-collisions">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Momentum, impulse and collisions &middot; Part 1</span>
+      <h1>Successive collisions</h1>
+      <p class="lead">A rolls into B, B rolls on into C, and C pulls away. Then A, still moving, catches B again. A chain like this looks complicated, but each collision in it is the two-particle collision you already know, settled by momentum and restitution. This page shows how to keep track of the chain in a table, how to tell whether another collision will happen, how a wall joins in, how to find the values of the coefficient of restitution that give one more collision, and how a bouncing ball keeps bouncing.</p>
+      <p class="where-use"><b>Where you will use this:</b> in oblique impacts, where a ball can strike two walls one after the other, and in any exam question that follows a collision with &ldquo;and then&hellip;&rdquo;.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Mechanics</a> <span aria-hidden="true">/</span> <span>Successive collisions</span></nav>
+    {page-facts}
+    <p><b>Which way is positive?</b> Every collision on this page happens along one straight line. Before the first equation, say which direction is positive, and use that one direction for every velocity in every collision of the chain. On this page right is positive unless a question says otherwise, and the particles sit in the order A, B, C from left to right, so B is in front of A and C is in front of B. A fixed wall, where there is one, is at the right-hand end.</p>
+    <p><b>The letters on this page.</b> The particles are A, B and C, with masses {m:m_A}, {m:m_B} and {m:m_C} in kilograms. At the start their velocities are {m:u_A}, {m:u_B} and {m:u_C}, in metres per second. In each collision, the velocities of the two particles immediately after it are written {m:v_A} and {m:v_B} (or {m:v_B} and {m:v_C}): the velocity table keeps the different collisions apart. In lesson 5, where the velocities are letters, those after the second collision are {m:w_B} and {m:w_C}. {m:e} is the coefficient of restitution between two particles, a number with no unit; a wall&rsquo;s coefficient is given as a number. Where masses are written with a letter, such as {m:3m}, {m:m} is a mass in kilograms, and {m:u} is a speed in metres per second. {m:t} is a time in seconds and {m:s} a distance in metres. In lesson 6, {m:h} is the height a ball is dropped from, in metres, {m:g} is the acceleration due to gravity, and {m:t_0} is the time of the first fall. {m:"KE"} is kinetic energy, in joules (J).</p>
+    <p><b>How to read the figures.</b> Velocities are dashed arrows. In a chain of collisions each row of the figure is one stage, the top row first, so the rows are the columns of the velocity table turned on their side.</p>
+    {/page-facts}
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Particle A, of mass 5 kilograms, moves right at 3 metres per second and hits particle B, of mass 1 kilogram, which is at rest. The coefficient of restitution is 0.6. Right is positive. Find the velocity of B after the collision, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write the momentum equation and the restitution equation, both with right positive.</li><li>Write {m:v_A} from restitution in terms of {m:v_B}, substitute into momentum, and solve.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.8">That is {m:e} times A&rsquo;s speed, as if {m:e} applied to one particle. Use momentum and restitution together.</li>
+        <li data-if="1">That writes restitution with the same order of subtraction on both sides, so B ends up slower than A. After: B minus A; before: A minus B.</li>
+      </ul>
+      <div class="solution"><p>Momentum: {m:5*3=5 v_A+v_B}. Restitution: {m:v_B-v_A=0.6*3=1.8}. So {m:5(v_B-1.8)+v_B=15}, {m:6 v_B=24} and {m:v_B=4} metres per second (and {m:v_A=2.2}).</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Solve the inequality {m:-3x>-12}.</p>
+      <ul class="options">
+        <li data-correct>{m:x<4}</li>
+        <li data-why="Dividing both sides by a negative number turns the inequality round. Check with x = 5: is &minus;15 greater than &minus;12?">{m:x>4}</li>
+        <li data-why="The two minus signs divide out to give a positive 4. Check with x = 0: is 0 greater than &minus;12?">{m:x>-4}</li>
+      </ul>
+      <ol class="ladder"><li>Divide both sides by {m:-3}.</li><li>What happens to an inequality sign when you divide by a negative number?</li></ol>
+      <div class="solution"><p>Dividing by {m:-3} turns the sign round: {m:x<4}. Check: {m:x=0} gives {m:0>-12}, which is true.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="2.8" data-mode="value">
+      <p class="qtext">A particle hits a fixed wall at right angles at 8 metres per second. The coefficient of restitution between the particle and the wall is 0.35. Find the speed at which it rebounds, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>For a wall, the speed of separation is the rebound speed and the speed of approach is the speed in.</li><li>Multiply the speed in by the coefficient.</li></ol>
+      <ul class="wrong">
+        <li data-if="5.2">That is the speed lost. The rebound speed is {m:e} times the speed in.</li>
+      </ul>
+      <div class="solution"><p>{m:v=0.35*8=2.8} metres per second.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>1. One collision at a time: a table of velocities</h2>
+    <p><b>An example first.</b> Three particles sit in a line on a smooth floor: A, of mass 1 kg, B, of mass 1 kg, and C, of mass 2 kg. B and C are at rest. A moves right at 8 metres per second and hits B; then B moves on and hits C. The coefficient of restitution is 0.5 for every collision. Right is positive.</p>
+    <p>A hits B. C is not touching anything, so it takes no part. Momentum: {m:1*8+1*0=v_A+v_B}. Restitution: {m:v_B-v_A=0.5*(8-0)=4}. So {m:v_A=2} and {m:v_B=6}.</p>
+    <p>B hits C. Now B goes in at 6, its velocity <em>after the first collision</em>, not its velocity at the start. A is not touching anything, so it keeps moving at 2. Momentum: {m:1*6+2*0=v_B+2 v_C}. Restitution: {m:v_C-v_B=0.5*(6-0)=3}. So {m:6=v_B+2(v_B+3)}, {m:v_B=0} and {m:v_C=3}.</p>
+    <p>That is nine velocities already, three of them changing. Trying to hold them all in your head is how marks are lost. Write them in a table instead.</p>
+    <table class="data-table"><caption>The velocity table for the chain (right positive, in metres per second)</caption><thead><tr><th scope="col">Particle</th><th scope="col">Start</th><th scope="col">After A hits B</th><th scope="col">After B hits C</th></tr></thead><tbody>
+      <tr><th scope="row">A (1 kg)</th><td>8</td><td>2</td><td>2</td></tr>
+      <tr><th scope="row">B (1 kg)</th><td>0</td><td>6</td><td>0</td></tr>
+      <tr><th scope="row">C (2 kg)</th><td>0</td><td>0</td><td>3</td></tr>
+    </tbody></table>
+    <figure class="figure-lg">{fig:successive-collisions-chain}<figcaption>The same chain, one row per stage. Each row is a column of the table.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> in {term:successive-collisions|successive collisions}, take the collisions one at a time, in the order they happen.</p>
+      <ul class="tick">
+        <li>Only the two bodies touching take part. Write momentum and restitution for that pair alone, using the velocities they have <em>at that moment</em>: the latest column of the table.</li>
+        <li>Keep a velocity table: one row per particle, one column per stage. A particle not in the collision keeps its velocity, so copy it across unchanged.</li>
+        <li>Each pair has its own coefficient of restitution. Why a chain can be split up like this is under &ldquo;Why it works&rdquo; (&ldquo;Each collision on its own&rdquo;).</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two collisions with two coefficients</h3>
+      <p>Particles A, B and C, of masses 2 kg, 2 kg and 1 kg, lie in a line on a smooth table. B and C are at rest. A moves right at 4 m s<sup>&minus;1</sup> and hits B; B then hits C. The coefficient of restitution between A and B is 0.5 and between B and C it is 0.6. Right is positive. Fill in the velocity table.</p>
+      <ol class="steps"><li>A hits B. Momentum: {m:2*4=2 v_A+2 v_B}, so {m:v_A+v_B=4}. Restitution: {m:v_B-v_A=0.5*4=2}. So {m:v_A=1} and {m:v_B=3} metres per second.</li><li>B hits C, with B going in at 3. Momentum: {m:2*3=2 v_B+v_C}. Restitution: {m:v_C-v_B=0.6*3=1.8}. So {m:6=2 v_B+v_B+1.8}, {m:v_B=1.4} and {m:v_C=3.2} metres per second.</li><li>A took no part in the second collision, so its velocity stays at 1.</li></ol>
+      <table class="data-table"><caption>Velocity table (right positive, m s<sup>&minus;1</sup>)</caption><thead><tr><th scope="col">Particle</th><th scope="col">Start</th><th scope="col">After A hits B</th><th scope="col">After B hits C</th></tr></thead><tbody>
+        <tr><th scope="row">A</th><td>4</td><td>1</td><td>1</td></tr>
+        <tr><th scope="row">B</th><td>0</td><td>3</td><td>1.4</td></tr>
+        <tr><th scope="row">C</th><td>0</td><td>0</td><td>3.2</td></tr>
+      </tbody></table>
+      <p>Check each collision as on the restitution page: in each, the particle in front leaves faster than the one behind, and momentum agrees ({m:2*3=6} and {m:2*1.4+3.2=6}).</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Particles A, B and C, of masses 3 kg, 1 kg and 1 kg, lie in a line on a smooth table. B and C are at rest. A moves right at 4 m s<sup>&minus;1</sup> and hits B; B then hits C. The coefficient of restitution between A and B is 0.5 and between B and C it is 0.6. Right is positive.</p>
+      <ol class="steps"><li>A hits B: {m:3 v_A+v_B=12} and {m:v_B-v_A=2}, so {m:4 v_A=10}, {m:v_A=}<span class="blank" data-answers="2.5">___</span> and {m:v_B=}<span class="blank" data-answers="4.5">___</span> metres per second.</li><li>B hits C, going in at its new velocity: {m:v_B+v_C=4.5} and {m:v_C-v_B=0.6*4.5=2.7}, so {m:v_B=}<span class="blank" data-answers="0.9">___</span> metres per second.</li><li>{m:v_C=}<span class="blank" data-answers="3.6">___</span> metres per second.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:v_A=2.5} and {m:v_B=4.5} after the first collision; {m:v_B=0.9} and {m:v_C=3.6} after the second. The table&rsquo;s last column is A 2.5, B 0.9, C 3.6.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: one collision at a time</h2>
+    <div class="q" data-answers="4.5" data-mode="value">
+      <p class="qtext">Particles A, B and C, of masses 2 kilograms, 4 kilograms and 2 kilograms, lie in a line on a smooth floor, with B and C at rest. A moves right at 9 metres per second and hits B; B then hits C. The coefficient of restitution is 0.5 for both collisions. Right is positive. Find the velocity of C after it is hit, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Work out the collision between A and B first, and write B&rsquo;s new velocity in a table.</li><li>B goes into the second collision with that new velocity. Write momentum and restitution for B and C and solve for C.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">That sends B into the second collision with A&rsquo;s velocity. B goes in with its own velocity after the first collision.</li>
+      </ul>
+      <div class="solution"><p>A hits B: {m:2*9=2 v_A+4 v_B} and {m:v_B-v_A=4.5}, so {m:6 v_B=27} and {m:v_B=4.5} (and {m:v_A=0}). B hits C: {m:4*4.5=4 v_B+2 v_C} and {m:v_C-v_B=2.25}, so {m:6 v_C=27} and {m:v_C=4.5} metres per second.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A hits B, and then B hits C. A takes no part in the second collision. In the velocity table, what goes in A&rsquo;s cell in the column &ldquo;After B hits C&rdquo;?</p>
+      <ul class="options">
+        <li data-correct>The same velocity as in the column &ldquo;After A hits B&rdquo;</li>
+        <li data-why="A is not touching anything in the second collision, so nothing changes its velocity. It does not stop.">Zero, because A is not in the collision</li>
+        <li data-why="A&rsquo;s velocity changed in the first collision. The table carries that new velocity forward, not the old one.">A&rsquo;s velocity at the start</li>
+      </ul>
+      <ol class="ladder"><li>Is there any force on A during the collision between B and C?</li><li>With no force on it, what happens to A&rsquo;s velocity?</li></ol>
+      <div class="solution"><p>Nothing acts on A while B and C collide, so its velocity does not change. Copy it across from the previous column.</p></div>
+    </div>
+    <div class="q" data-answers="1.7" data-mode="value">
+      <p class="qtext">Particles A, B and C, of masses 1 kilogram, 4 kilograms and 1 kilogram, lie in a line on a smooth floor, with B and C at rest. A moves right at 10 metres per second and hits B; B then hits C. The coefficient of restitution is 0.25 between A and B and 0.6 between B and C. Right is positive. Find the velocity of B after it hits C, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Use the coefficient between A and B for the first collision, and find B&rsquo;s velocity after it.</li><li>Use the coefficient between B and C for the second collision.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.875">That uses the coefficient between A and B for the second collision as well. Each pair has its own coefficient: B and C have 0.6.</li>
+      </ul>
+      <div class="solution"><p>A hits B: {m:10=v_A+4 v_B} and {m:v_B-v_A=2.5}, so {m:5 v_B=12.5} and {m:v_B=2.5} (and {m:v_A=0}). B hits C: {m:4*2.5=4 v_B+v_C} and {m:v_C-v_B=0.6*2.5=1.5}, so {m:5 v_B=8.5} and {m:v_B=1.7} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="-1.6" data-mode="value">
+      <p class="qtext">Particle A, of mass 4 kilograms, moves right at 5 metres per second. Particle B, of mass 1 kilogram, is ahead of it, moving right at 2 metres per second, and particle C, of mass 6 kilograms, is at rest ahead of B. A hits B, then B hits C. The coefficient of restitution is 0.5 for both collisions. Right is positive. Find the velocity of B after it hits C, in metres per second, with its sign. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>In the first collision B is moving, so its velocity before is not zero. Find B&rsquo;s velocity after A hits it.</li><li>Use that velocity for B in the collision with C, and solve with the velocity of B after drawn to the right.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.6">That has the right size but the wrong sign. B&rsquo;s velocity is drawn to the right, so a negative answer means B moves left.</li>
+      </ul>
+      <div class="solution"><p>A hits B: {m:4*5+1*2=4 v_A+v_B=22} and {m:v_B-v_A=0.5*3=1.5}, so {m:5 v_A=20.5}, {m:v_A=4.1} and {m:v_B=5.6}. B hits C: {m:5.6=v_B+6 v_C} and {m:v_C-v_B=2.8}, so {m:7 v_B=5.6-16.8=-11.2} and {m:v_B=-1.6} metres per second: B moves left at 1.6 metres per second.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A has hit B, and B now moves on towards C, which is at rest. Which velocities go into the equations for the collision between B and C?</p>
+      <ul class="options">
+        <li data-correct>B&rsquo;s velocity after A hit it, and C&rsquo;s velocity at the start</li>
+        <li data-why="B&rsquo;s velocity changed when A hit it. The second collision uses the velocity B has at that moment, not the one it started with.">B&rsquo;s velocity at the start, and C&rsquo;s velocity at the start</li>
+        <li data-why="A is not touching C or B when they collide, so A&rsquo;s velocity does not appear in their equations.">A&rsquo;s velocity after the first collision, and C&rsquo;s velocity at the start</li>
+      </ul>
+      <ol class="ladder"><li>Which two particles touch in the second collision?</li><li>Read their velocities from the latest column of the table.</li></ol>
+      <div class="solution"><p>Each collision uses the velocities the two particles have at that moment: B&rsquo;s from the column &ldquo;After A hits B&rdquo;, and C&rsquo;s, which has not changed since the start.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>2. Will they collide again? Comparing velocities</h2>
+    <p><b>An example first.</b> Go back to the chain in lesson 1. After B hits C the velocities are A 2, B 0 and C 3, all in metres per second with right positive. Many people expect that particles all moving the same way, or at rest, cannot meet again. Look at each pair in turn instead.</p>
+    <ul class="tick">
+      <li>A and B: A is behind B and moving faster (2 is more than 0), so A catches B. There is a third collision.</li>
+      <li>B and C: B is behind C but slower (0 is less than 3), so C pulls away. They do not meet.</li>
+    </ul>
+    <figure class="figure-lg">{fig:successive-collisions-catch-up}<figcaption>After B hits C. A is behind B and faster, so A catches B; C is in front of B and faster, so C pulls away.</figcaption></figure>
+    <p>Work out the third collision as before: A (1 kg, at 2) hits B (1 kg, at rest), with {m:e=0.5}. Momentum {m:v_A+v_B=2}, restitution {m:v_B-v_A=1}, so {m:v_A=0.5} and {m:v_B=1.5}. Now A (0.5) is slower than B (1.5), and B (1.5) is slower than C (3): every particle is slower than the one in front, so there are no more collisions. There were three in all.</p>
+    <div class="key">
+      <p><b>Key idea:</b> with right positive and the particles in order, a particle behind collides with the one in front exactly when its velocity is greater:</p>
+      <p><b>velocity of the one behind &gt; velocity of the one in front</b></p>
+      <ul class="tick">
+        <li>Compare <em>velocities</em>, with their signs, not speeds. A particle moving left at 3 metres per second has velocity {m:-3}, which is less than {m:-1}.</li>
+        <li>The gap between them closes at the velocity of the one behind minus the velocity of the one in front, the speed of approach of the next collision.</li>
+        <li>If every particle&rsquo;s velocity is no greater than the velocity of the one in front, there is no {term:further-collision|further collision}: equal velocities keep the gap the same, and a smaller velocity behind lets it open.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: no further collision</h3>
+      <p>Particles A, B and C, of masses 1 kg, 2 kg and 2 kg, lie in a line on a smooth table, with B and C at rest. A moves right at 8 m s<sup>&minus;1</sup> and hits B; B then hits C. The coefficient of restitution is 0.5 for both collisions. Right is positive. Show that there are only two collisions.</p>
+      <ol class="steps"><li>A hits B: {m:8=v_A+2 v_B} and {m:v_B-v_A=4}, so {m:3 v_B=12}, {m:v_B=4} and {m:v_A=0} metres per second.</li><li>B hits C: {m:2*4=2 v_B+2 v_C} and {m:v_C-v_B=2}, so {m:v_B=1} and {m:v_C=3} metres per second.</li><li>Last column: A 0, B 1, C 3. A is slower than B, and B is slower than C.</li></ol>
+      <p>Every particle is slower than the one in front, so no gap is closing: there is no further collision. All three end up at rest or moving the same way, and still none meets another.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: velocities, not speeds</h3>
+      <p>After some collisions, A moves left at 1 m s<sup>&minus;1</sup> and B, in front of it, moves left at 3 m s<sup>&minus;1</sup>. Right is positive. Will they collide again?</p>
+      <ol class="steps"><li>Velocities: {m:v_A=-1} and {m:v_B=-3}.</li><li>A is behind. Is {m:v_A>v_B}? {m:-1>-3}, yes.</li><li>The gap closes at {m:-1-(-3)=2} metres per second, so they collide again.</li></ol>
+      <p>Comparing speeds would say &ldquo;A is slower than B, so A cannot catch it&rdquo;. But both move left, and B, the one in front, is coming back faster: B catches A from in front.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Particles A and B, of masses 2 kg and 3 kg, and particle C lie in a line in that order. After some collisions, A moves right at 2.4 m s<sup>&minus;1</sup>, B moves left at 0.6 m s<sup>&minus;1</sup> and C moves right at 1.5 m s<sup>&minus;1</sup>. The coefficient of restitution between A and B is 0.5. Right is positive. Decide which pair collides next, and then whether there is another collision.</p>
+      <ol class="steps"><li>A and B: {m:v_A-v_B=2.4-(-0.6)=}<span class="blank" data-answers="3">___</span>, which is positive, so the gap closes.</li><li>B and C: {m:v_B-v_C=-0.6-1.5=}<span class="blank" data-answers="-2.1">___</span>, which is negative, so that gap opens.</li><li>A hits B: {m:2*2.4+3*(-0.6)=2 v_A+3 v_B} and {m:v_B-v_A=0.5*3=1.5}, so {m:v_A=}<span class="blank" data-answers="-0.3">___</span> and {m:v_B=}<span class="blank" data-answers="1.2">___</span> metres per second.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The gap between A and B closes at 3 metres per second; the gap between B and C opens. After A hits B, {m:v_A=-0.3} and {m:v_B=1.2}. Now A ({m:-0.3}) is slower than B ({m:1.2}), and B ({m:1.2}) is slower than C ({m:1.5}), so there is no further collision.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: will they collide again?</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">A is behind B on a line, and right is positive. A moves right at 3 metres per second and B moves right at 5 metres per second. Will A and B collide?</p>
+      <ul class="options">
+        <li data-correct>No: B is in front and moving faster, so the gap opens</li>
+        <li data-why="Moving the same way is not enough. The one behind has to be faster to close the gap, and here it is slower.">Yes: they move the same way, so they meet</li>
+        <li data-why="Being behind is not enough. A would have to be faster than B to catch it.">Yes: A is behind B, so it catches up</li>
+      </ul>
+      <ol class="ladder"><li>Which particle is behind?</li><li>Is the velocity of the one behind greater than the velocity of the one in front?</li></ol>
+      <div class="solution"><p>{m:v_A=3} is less than {m:v_B=5}, so the gap between them opens: no collision.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A is behind B on a line, and right is positive. A moves left at 2 metres per second and B moves left at 4 metres per second. Will A and B collide?</p>
+      <ul class="options">
+        <li data-correct>Yes: B&rsquo;s velocity, &minus;4, is less than A&rsquo;s, &minus;2, so the gap closes</li>
+        <li data-why="That compares speeds. Both move left, and B, in front, moves left faster, so B comes back towards A.">No: A is slower than B, so it cannot catch B</li>
+        <li data-why="Particles moving the same way can still collide, when the one behind has the greater velocity.">No: they move the same way</li>
+      </ul>
+      <ol class="ladder"><li>Write both velocities with their signs.</li><li>Is the velocity of the one behind greater than the velocity of the one in front?</li></ol>
+      <div class="solution"><p>{m:v_A=-2} and {m:v_B=-4}. Since {m:-2>-4}, the particle behind has the greater velocity, so the gap closes at {m:-2-(-4)} metres per second and they collide.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">A moves right at 2.5 metres per second. B, in front of A, moves left at 1.5 metres per second. Right is positive. Find the speed at which the gap between them closes, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write both velocities with their signs.</li><li>The gap closes at the velocity of the one behind minus the velocity of the one in front.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That takes the difference of the speeds. They move towards each other, so with signs the subtraction becomes a sum.</li>
+      </ul>
+      <div class="solution"><p>{m:2.5-(-1.5)=4} metres per second.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Particles A, B and C lie in a line in that order, and right is positive. After some collisions their velocities are A 1.2, B 0.8 and C 2, in metres per second. Which pair collides next?</p>
+      <ul class="options">
+        <li data-correct>A and B</li>
+        <li data-why="B is behind C, but slower: 0.8 is less than 2, so the gap between B and C opens.">B and C</li>
+        <li data-why="A is behind B and faster: 1.2 is more than 0.8, so that gap is closing.">No pair: they all move the same way</li>
+      </ul>
+      <ol class="ladder"><li>Look at each pair that is next to each other: A and B, then B and C.</li><li>For each, is the velocity of the one behind greater?</li></ol>
+      <div class="solution"><p>A ({m:1.2}) is faster than B ({m:0.8}), so A catches B. B is slower than C, so that gap opens.</p></div>
+    </div>
+    <div class="q" data-answers="3.6" data-mode="value">
+      <p class="qtext">Particles A, B and C, of masses 2 kilograms, 3 kilograms and 1 kilogram, lie in a line on a smooth floor, with B and C at rest. A moves right at 5 metres per second and hits B; B then hits C. The coefficient of restitution is 0.6 between A and B and 0.5 between B and C. Right is positive. Find the velocity of C after B hits it, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Work out the first collision and record A&rsquo;s and B&rsquo;s new velocities.</li><li>Work out the second collision with B&rsquo;s new velocity, and solve for C.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.6">That is {m:e} times B&rsquo;s speed, as if C left at {m:e} times B&rsquo;s speed. Use momentum and restitution together.</li>
+      </ul>
+      <div class="solution"><p>A hits B: {m:10=2 v_A+3 v_B} and {m:v_B-v_A=3}, so {m:5 v_B=16}, {m:v_B=3.2} and {m:v_A=0.2}. B hits C: {m:3*3.2=3 v_B+v_C} and {m:v_C-v_B=1.6}, so {m:4 v_B=8}, {m:v_B=2} and {m:v_C=3.6} metres per second. A ({m:0.2}) is slower than B (2), so A does not catch it.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>3. Three particles in a line</h2>
+    <p><b>An example first.</b> Particles A, B and C, of masses 2 kg, 1 kg and 4 kg, lie in a line, with B and C at rest. A moves right at 5 metres per second. The coefficient of restitution is 0.5 for every collision. Right is positive. Follow the chain until no gap is closing.</p>
+    <ol class="steps"><li>A hits B: {m:10=2 v_A+v_B} and {m:v_B-v_A=2.5}, so {m:v_A=2.5} and {m:v_B=5}. Now B (5) is faster than C (0): B hits C.</li><li>B hits C: {m:5=v_B+4 v_C} and {m:v_C-v_B=2.5}, so {m:v_B=-1} and {m:v_C=1.5}. B turns round. Now A (2.5) is faster than B ({m:-1}): A hits B again.</li><li>A hits B again: {m:2*2.5+1*(-1)=2 v_A+v_B=4} and {m:v_B-v_A=0.5*3.5=1.75}, so {m:v_A=0.75} and {m:v_B=2.5}. Now B (2.5) is faster than C (1.5): B hits C again.</li><li>B hits C again: {m:2.5+4*1.5=v_B+4 v_C=8.5} and {m:v_C-v_B=0.5*1=0.5}, so {m:v_B=1.3} and {m:v_C=1.8}. Now A (0.75) is slower than B (1.3), and B is slower than C (1.8). The chain is over.</li></ol>
+    <table class="data-table"><caption>The velocity table for four collisions (right positive, in metres per second)</caption><thead><tr><th scope="col">Particle</th><th scope="col">Start</th><th scope="col">A hits B</th><th scope="col">B hits C</th><th scope="col">A hits B</th><th scope="col">B hits C</th></tr></thead><tbody>
+      <tr><th scope="row">A (2 kg)</th><td>5</td><td>2.5</td><td>2.5</td><td>0.75</td><td>0.75</td></tr>
+      <tr><th scope="row">B (1 kg)</th><td>0</td><td>5</td><td>&minus;1</td><td>2.5</td><td>1.3</td></tr>
+      <tr><th scope="row">C (4 kg)</th><td>0</td><td>0</td><td>1.5</td><td>1.5</td><td>1.8</td></tr>
+    </tbody></table>
+    <p>Four collisions, and each one is the same two equations. After each, the new column is checked with one question per pair: is the one behind faster?</p>
+    <div class="key">
+      <p><b>Key idea:</b> with three particles, after every collision check both pairs, A and B, and B and C.</p>
+      <ul class="tick">
+        <li>Only one of the two pairs can be closing straight after a collision in which the middle particle took part, because it has only now separated from its partner. Work out that collision next.</li>
+        <li>A particle that moves the other way at the start (towards the others) carries its velocity across the table until it is hit.</li>
+        <li>The chain is over when each particle is no faster than the one in front of it.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:successive-collisions-three}<figcaption>C moves left from the start. It keeps that velocity until B reaches it.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: one particle coming the other way</h3>
+      <p>Particles A, B and C, of masses 1 kg, 2 kg and 1 kg, lie in a line on a smooth floor. A moves right at 6 m s<sup>&minus;1</sup>, B is at rest and C moves left at 3 m s<sup>&minus;1</sup>. A reaches B first. The coefficient of restitution is 0.5 between A and B and 0.25 between B and C. Right is positive. Find the velocities after the chain is over.</p>
+      <ol class="steps"><li>A hits B: {m:6=v_A+2 v_B} and {m:v_B-v_A=3}, so {m:v_B=3} and {m:v_A=0} metres per second. C still moves at {m:-3}.</li><li>B (3) and C ({m:-3}) close at {m:3-(-3)=6} metres per second. B hits C: {m:2*3+1*(-3)=2 v_B+v_C} and {m:v_C-v_B=0.25*6=1.5}, so {m:3=3 v_B+1.5}, {m:v_B=0.5} and {m:v_C=2} metres per second.</li><li>Last column: A 0, B 0.5, C 2. A is slower than B and B is slower than C.</li></ol>
+      <p>No further collision. C, which came in moving left, ends up moving right.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Particles A, B and C, of masses 4 kg, 1 kg and 2 kg, lie in a line on a smooth floor, with B and C at rest. A moves right at 3 m s<sup>&minus;1</sup>. The coefficient of restitution is 0.5 for every collision. Right is positive.</p>
+      <ol class="steps"><li>A hits B: {m:12=4 v_A+v_B} and {m:v_B-v_A=1.5}, so {m:5 v_A=10.5}, {m:v_A=}<span class="blank" data-answers="2.1">___</span> and {m:v_B=}<span class="blank" data-answers="3.6">___</span> metres per second.</li><li>B hits C: {m:v_B+2 v_C=3.6} and {m:v_C-v_B=1.8}, so {m:3 v_B=0}, {m:v_B=}<span class="blank" data-answers="0">___</span> and {m:v_C=}<span class="blank" data-answers="1.8">___</span> metres per second.</li><li>Compare: A is behind B and faster, so A hits B again.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:v_A=2.1} and {m:v_B=3.6}; then {m:v_B=0} and {m:v_C=1.8}. A (2.1) is faster than B (0), so they collide again, and the chain goes on: carry on the table to find out how.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: three particles in a line</h2>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Particles A, B and C, of masses 3 kilograms, 1 kilogram and 5 kilograms, lie in a line on a smooth floor, with B and C at rest. A moves right at 5 metres per second. The coefficient of restitution is 0.6 for every collision. A hits B, B hits C, and B, turned round, then meets A. Right is positive. Find the velocity of B after A hits it for the second time, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Fill in the table for the first two collisions: A hits B, then B hits C.</li><li>For A&rsquo;s second collision with B, take B&rsquo;s velocity from the latest column (B has turned round), not from the start.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.6">That gives B its velocity from the start, zero, in the third collision. B has been hit twice since then: use its latest velocity.</li>
+      </ul>
+      <div class="solution"><p>A hits B: {m:15=3 v_A+v_B} and {m:v_B-v_A=3}, so {m:v_A=3} and {m:v_B=6}. B hits C: {m:6=v_B+5 v_C} and {m:v_C-v_B=3.6}, so {m:v_B=-2} and {m:v_C=1.6}. A hits B again: {m:3*3+1*(-2)=3 v_A+v_B} and {m:v_B-v_A=0.6*5=3}, so {m:4 v_A=4}, {m:v_A=1} and {m:v_B=4} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">Three particles A, B and C, each of mass 0.5 kilograms, lie in a line on a smooth floor, with B and C at rest. A moves right at 6 metres per second. Every collision is perfectly elastic. Right is positive. How many collisions are there in all? Type the number only.</p>
+      <ol class="ladder"><li>Two equal masses in a perfectly elastic collision, one at rest: work out the velocities after.</li><li>Carry the table on, and after each collision compare each pair.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">After A hits B, B moves on towards C, which is at rest in front of it, so there is another collision.</li>
+      </ul>
+      <div class="solution"><p>A hits B: they swap velocities, so A stops and B moves at 6. B hits C: they swap again, so B stops and C moves at 6. Last column: A 0, B 0, C 6. No gap is closing, so there are 2 collisions.</p></div>
+    </div>
+    <div class="q" data-answers="-1" data-mode="value">
+      <p class="qtext">Particles A, B and C, three particles of equal mass, 2 kilograms each, lie in a line on a smooth floor. A moves right at 4 metres per second, B is at rest and C moves left at 2 metres per second. A reaches B first. The coefficient of restitution is 0.5 between A and B and 0.6 between B and C. Right is positive. Find the velocity of B after it hits C, in metres per second, with its sign. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find B&rsquo;s velocity after A hits it. C keeps its velocity until then.</li><li>C moves left, so its velocity is negative in the collision with B.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.2">That gives C a positive velocity. C moves left, so its velocity before the collision is negative.</li>
+      </ul>
+      <div class="solution"><p>A hits B: {m:4=v_A+v_B} and {m:v_B-v_A=2}, so {m:v_B=3} (and {m:v_A=1}). B hits C: {m:2*3+2*(-2)=2 v_B+2 v_C}, so {m:v_B+v_C=1}, and {m:v_C-v_B=0.6*5=3}. So {m:2 v_B=-2} and {m:v_B=-1} metre per second: B turns round.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Particles A, B and C lie in a line in that order, and right is positive. After several collisions their velocities are A 0.5, B 0.75 and C 1.25, in metres per second. What can you conclude?</p>
+      <ul class="options">
+        <li data-correct>There are no more collisions: each particle is slower than the one in front</li>
+        <li data-why="They all move the same way, but that is not why. What matters is that each one behind is slower than the one in front.">There are no more collisions, because they all move the same way</li>
+        <li data-why="A is behind B but slower, so it falls further behind. It never catches B.">A will catch B, because A is behind</li>
+      </ul>
+      <ol class="ladder"><li>Compare A with B, and B with C.</li><li>Is any particle behind faster than the one in front of it?</li></ol>
+      <div class="solution"><p>{m:0.5<0.75} and {m:0.75<1.25}, so every gap is opening. The chain is over.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>4. A wall that sends a particle back</h2>
+    <p><b>An example first.</b> Particle A, of mass 1 kg, moves right at 9 metres per second towards particle B, of mass 2 kg, which is at rest. Beyond B is a fixed smooth wall, at right angles to the line. The coefficient of restitution is 0.4 between A and B and 0.5 between B and the wall. Right is positive.</p>
+    <ol class="steps"><li>A hits B: {m:9=v_A+2 v_B} and {m:v_B-v_A=3.6}, so {m:v_A=0.6} and {m:v_B=4.2}. A (0.6) is slower than B, so A does not catch B; but B is heading for the wall.</li><li>B hits the wall at 4.2 and comes back at {m:0.5*4.2=2.1}. Its velocity changes sign: {m:v_B=-2.1}. A is not involved, so it still moves at 0.6.</li><li>Now A (0.6) is faster than B ({m:-2.1}): they move towards each other and collide. Momentum: {m:1*0.6+2*(-2.1)=v_A+2 v_B=-3.6}. Restitution: {m:v_B-v_A=0.4*(0.6-(-2.1))=1.08}. So {m:3 v_A=-3.6-2.16}, {m:v_A=-1.92} and {m:v_B=-0.84}.</li><li>Both now move left, away from the wall. A ({m:-1.92}) is slower than B ({m:-0.84}): A pulls away from B, and B never reaches the wall again. The chain is over.</li></ol>
+    <table class="data-table"><caption>The velocity table with a wall (right positive, in metres per second)</caption><thead><tr><th scope="col">Particle</th><th scope="col">Start</th><th scope="col">After A hits B</th><th scope="col">After B hits the wall</th><th scope="col">After A hits B again</th></tr></thead><tbody>
+      <tr><th scope="row">A (1 kg)</th><td>9</td><td>0.6</td><td>0.6</td><td>&minus;1.92</td></tr>
+      <tr><th scope="row">B (2 kg)</th><td>0</td><td>4.2</td><td>&minus;2.1</td><td>&minus;0.84</td></tr>
+    </tbody></table>
+    <figure class="figure-lg">{fig:successive-collisions-wall}<figcaption>The wall turns B round, and B meets A again.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> a fixed wall is one more collision in the chain, for one particle.</p>
+      <ul class="tick">
+        <li>With the wall on the right and right positive, a particle that hits it with velocity {m:v} leaves with velocity {m:-e v}, where {m:e} is the wall&rsquo;s coefficient: the sign changes and the size is multiplied by {m:e}.</li>
+        <li>After the wall, compare velocities as before. The particle nearest the wall now moves away from it, so it meets the particle behind it unless that one moves away even faster.</li>
+        <li>Times and places come from distance = speed &times; time. Between collisions nothing changes, so each particle moves at a constant velocity. A gap closes at the difference of the two velocities, which is the sum of the speeds when they move towards each other.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: where and when they meet again</h3>
+      <p>Particles A and B, each of mass 0.5 kg, lie on a smooth floor. B is at rest 3 m from a fixed smooth wall, and A moves right at 5 m s<sup>&minus;1</sup> towards B and the wall. The coefficient of restitution is 0.6 between A and B and 0.5 between B and the wall. Right is positive. Find how long after their first collision A and B collide again, and how far from the wall.</p>
+      <ol class="steps"><li>A hits B: {m:v_A+v_B=5} and {m:v_B-v_A=3}, so {m:v_A=1} and {m:v_B=4} metres per second.</li><li>B reaches the wall after {m:t=frac(3, 4)=0.75} seconds. In that time A moves {m:1*0.75=0.75} metres, so A is {m:3-0.75=2.25} metres from the wall.</li><li>B comes back at {m:0.5*4=2} metres per second: {m:v_B=-2}. The gap of 2.25 metres closes at {m:1-(-2)=3} metres per second, so it takes {m:frac(2.25, 3)=0.75} seconds.</li><li>They meet {m:0.75+0.75=1.5} seconds after the first collision, after B has moved {m:2*0.75=1.5} metres back from the wall: 1.5 metres from the wall.</li></ol>
+      <p>Check with A: in 1.5 seconds A moves 1.5 metres from the point of the first collision, which is {m:3-1.5=1.5} metres from the wall.</p>
+    </div>
+    <figure class="figure-lg">{fig:successive-collisions-meeting}<figcaption>At the moment B hits the wall, A has moved 0.75 metres from O, the point of the first collision. The gap to B is closing at the sum of the two speeds.</figcaption></figure>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Particles A and B, each of mass 0.2 kg, lie on a smooth floor. B is at rest 1.2 m from a fixed smooth wall, and A moves right at 8 m s<sup>&minus;1</sup> towards B. The coefficient of restitution is 0.5 between A and B and 0.5 between B and the wall. Right is positive.</p>
+      <ol class="steps"><li>A hits B: {m:v_A+v_B=8} and {m:v_B-v_A=4}, so {m:v_A=}<span class="blank" data-answers="2">___</span> and {m:v_B=}<span class="blank" data-answers="6">___</span> metres per second.</li><li>B reaches the wall after {m:frac(1.2, 6)=}<span class="blank" data-answers="0.2">___</span> seconds.</li><li>In that time A moves {m:2*0.2} metres, so A is {m:1.2-2*0.2=}<span class="blank" data-answers="0.8">___</span> metres from the wall.</li><li>B comes back at 3 metres per second, and the gap closes at {m:2+3=}<span class="blank" data-answers="5">___</span> metres per second.</li><li>They meet {m:frac(0.8, 5)=}<span class="blank" data-answers="0.16">___</span> seconds after B leaves the wall.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:v_A=2}, {m:v_B=6}; B reaches the wall after 0.2 seconds, with A 0.8 metres from it; the gap closes at 5 metres per second, so they meet 0.16 seconds later, {m:3*0.16=0.48} metres from the wall.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a wall that sends a particle back</h2>
+    <div class="q" data-answers="-2" data-mode="value">
+      <p class="qtext">Particle B moves right at 5 metres per second and hits a fixed wall at right angles. The coefficient of restitution between B and the wall is 0.4. Right is positive. Find the velocity of B after the impact, in metres per second, with its sign. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The rebound speed is the wall&rsquo;s coefficient times the speed in.</li><li>B comes back, moving left. What sign does that give its velocity?</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is the right speed but the wrong sign. B comes back from the wall, moving left, so its velocity is negative.</li>
+        <li data-if="-12.5">That divides by the coefficient. The rebound is slower than the speed in, so multiply.</li>
+      </ul>
+      <div class="solution"><p>The speed after is {m:0.4*5=2}, and B moves left, so its velocity is {m:-2} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="0.75" data-mode="value">
+      <p class="qtext">Particle A, of mass 2 kilograms, moves right at 6 metres per second and hits particle B, of mass 1 kilogram, which is at rest. B then hits a fixed wall and comes back to meet A. The coefficient of restitution is 0.5 between A and B and 0.25 between B and the wall. Right is positive. Find the velocity of A after its second collision with B, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Fill in the table: A hits B, then B hits the wall. B&rsquo;s velocity changes sign at the wall.</li><li>In the second collision between A and B, B&rsquo;s velocity is negative. Write momentum and restitution with it.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.25">That gives B a positive velocity after the wall. The wall sends B back, moving left, so its velocity is negative.</li>
+      </ul>
+      <div class="solution"><p>A hits B: {m:12=2 v_A+v_B} and {m:v_B-v_A=3}, so {m:v_A=3} and {m:v_B=6}. The wall: {m:v_B=-0.25*6=-1.5}. A hits B again: {m:2*3+1*(-1.5)=2 v_A+v_B=4.5} and {m:v_B-v_A=0.5*4.5=2.25}, so {m:3 v_A=2.25} and {m:v_A=0.75} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="0.64" data-mode="value">
+      <p class="qtext">Straight after a collision, A moves right at 1 metre per second and B moves right at 3 metres per second, towards a fixed wall 2.4 metres away. The coefficient of restitution between B and the wall is 0.5. Right is positive. Find the time from the moment B leaves the wall until it meets A, in seconds. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find how long B takes to reach the wall, and how far A has moved in that time. Then find the gap between A and the wall.</li><li>Find B&rsquo;s speed back from the wall. The gap closes at the sum of the two speeds, because they move towards each other.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.2">That closes the gap at the difference of the speeds. A and B move towards each other, so the gap closes at the sum.</li>
+      </ul>
+      <div class="solution"><p>B reaches the wall after {m:frac(2.4, 3)=0.8} seconds; A has moved 0.8 metres, so it is 1.6 metres from the wall. B comes back at 1.5 metres per second. The gap closes at {m:1+1.5=2.5} metres per second, so it takes {m:frac(1.6, 2.5)=0.64} seconds.</p></div>
+    </div>
+    <div class="q" data-answers="0.9" data-mode="value">
+      <p class="qtext">Straight after a collision, A moves right at 0.5 metres per second and B moves right at 2.5 metres per second, towards a fixed wall 1.5 metres away. The coefficient of restitution between B and the wall is 0.6. Right is positive. Find how far from the wall A and B meet, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find where A is when B reaches the wall, and B&rsquo;s speed back from the wall.</li><li>Find the time the gap takes to close, then how far B moves from the wall in that time.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.8">That closes the gap at the difference of the speeds, which puts the meeting further from the wall than A is. Moving towards each other, the speeds add.</li>
+      </ul>
+      <div class="solution"><p>B reaches the wall after {m:frac(1.5, 2.5)=0.6} seconds; A has moved 0.3 metres, so it is 1.2 metres from the wall. B comes back at {m:0.6*2.5=1.5} metres per second. The gap closes at {m:0.5+1.5=2} metres per second, taking 0.6 seconds, in which B moves {m:1.5*0.6=0.9} metres. They meet 0.9 metres from the wall.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">B has bounced off a wall on the right and moves left at 2 metres per second. A, on B&rsquo;s left, moves left at 3 metres per second. Right is positive. Will A and B collide again?</p>
+      <ul class="options">
+        <li data-correct>No: A&rsquo;s velocity, &minus;3, is less than B&rsquo;s, &minus;2, so A pulls away</li>
+        <li data-why="Bouncing off the wall sends B towards A, but A is moving away faster, so B never reaches it.">Yes: the wall always sends B back into A</li>
+        <li data-why="That compares speeds. With signs, A behind has the smaller velocity, so the gap opens.">Yes: A is faster than B</li>
+      </ul>
+      <ol class="ladder"><li>Write both velocities with their signs. Which particle is behind?</li><li>Is the velocity of the one behind greater?</li></ol>
+      <div class="solution"><p>A is behind B, and {m:-3<-2}, so the gap between them opens. B is moving away from the wall too, so there are no more collisions.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>5. Conditions on e</h2>
+    <p><b>An example first.</b> Particle A, of mass {m:m}, moves right at speed {m:u} and hits particle B, of mass {m:3m}, which is at rest. B then hits a fixed wall, with coefficient of restitution 0.5. The coefficient of restitution between A and B is {m:e}. Right is positive. Will A and B collide again? Fill in the same table as before, with letters.</p>
+    <ol class="steps"><li>A hits B: {m:m u=m v_A+3m v_B} and {m:v_B-v_A=e u}. So {m:u=v_A+3(v_A+e u)}, {m:4 v_A=(1-3e) u} and {m:v_A=frac(u(1-3e), 4)}; then {m:v_B=frac(u(1+e), 4)}.</li><li>B hits the wall and comes back: {m:-0.5*frac(u(1+e), 4)=-frac(u(1+e), 8)}.</li><li>They collide again exactly when A&rsquo;s velocity is greater than B&rsquo;s: {m:frac(u(1-3e), 4)>-frac(u(1+e), 8)}.</li><li>Multiply by {m:frac(8, u)}, which is positive: {m:2(1-3e)>-(1+e)}, so {m:3>5e} and {m:e<0.6}.</li></ol>
+    <table class="data-table"><caption>The velocity table with letters (right positive)</caption><thead><tr><th scope="col">Particle</th><th scope="col">Start</th><th scope="col">After A hits B</th><th scope="col">After B hits the wall</th></tr></thead><tbody>
+      <tr><th scope="row">A ({m:m})</th><td>{m:u}</td><td>{m:frac(u(1-3e), 4)}</td><td>{m:frac(u(1-3e), 4)}</td></tr>
+      <tr><th scope="row">B ({m:3m})</th><td>0</td><td>{m:frac(u(1+e), 4)}</td><td>{m:-frac(u(1+e), 8)}</td></tr>
+    </tbody></table>
+    <p>So there is a second collision between A and B when {m:0<=e<0.6}, and none when {m:0.6<=e<=1}. With {m:e=0.6}, A turns round and leaves at exactly B&rsquo;s speed back from the wall, so B never quite reaches it.</p>
+    <div class="key">
+      <p><b>Key idea:</b> to find a condition on {m:e}, fill in the velocity table with {m:e} as a letter, then write the test for another collision (velocity of the one behind &gt; velocity of the one in front) as an inequality and solve it.</p>
+      <ul class="tick">
+        <li>Multiplying or dividing an inequality by a negative number turns it round. Multiply by positive things, such as {m:u} and the denominators, and collect the {m:e} terms on the side where they are positive.</li>
+        <li>The answer must sit inside {m:0<=e<=1}. A condition such as {m:e<4} tells you nothing new; {m:e>1.2} means &ldquo;never&rdquo;.</li>
+        <li>With three particles the inequality is often a quadratic in {m:e}. Factorise it, and keep the range that lies between 0 and 1.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the range of e for A and B to meet again</h3>
+      <p>Particles A, B and C, of masses {m:2m}, {m:3m} and {m:2m}, lie in a line on a smooth floor, with B and C at rest. A moves right at speed {m:u}. The coefficient of restitution is {m:e} for every collision. Right is positive. Find the range of values of {m:e} for which A collides with B a second time.</p>
+      <ol class="steps"><li>A hits B: {m:2u=2 v_A+3 v_B} and {m:v_B-v_A=e u}, so {m:5 v_A=(2-3e) u}. Then {m:v_A=frac(u(2-3e), 5)} and {m:v_B=frac(2u(1+e), 5)}.</li><li>B hits C: {m:3 v_B=3 w_B+2 w_C} and {m:w_C-w_B=e v_B}, so {m:5 w_B=(3-2e) v_B} and {m:w_B=frac(2u(1+e)(3-2e), 25)}.</li><li>A hits B again when {m:v_A>w_B}: {m:5(2-3e)>2(1+e)(3-2e)}, so {m:10-15e>6+2e-4e^2}.</li><li>Collect on the left: {m:4e^2-17e+4>0}, which factorises as {m:(4e-1)(e-4)>0}. So {m:e<0.25} or {m:e>4}.</li><li>With {m:0<=e<=1}: A and B collide again when {m:0<=e<0.25}.</li></ol>
+      <p>This is the chain of lesson 3, with {m:e} kept as a letter and other masses. Check with a number: {m:e=0.1} gives {m:v_A=0.34u} and {m:w_B=0.2464u}, so A is faster and does catch B.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Particle A, of mass {m:2m}, moves right at speed {m:u} and hits particle B, of mass {m:7m}, which is at rest. B then hits a fixed wall, with coefficient of restitution 0.5. The coefficient of restitution between A and B is {m:e}. Right is positive. Find the range of values of {m:e} for which A and B collide again.</p>
+      <ol class="steps"><li>{m:2u=2 v_A+7(v_A+e u)}, so {m:v_A=frac(u(2-7e), k)} with {m:k=}<span class="blank" data-answers="9">___</span>.</li><li>{m:v_B=frac(2u(1+e), 9)}, and the wall sends B back with velocity {m:-frac(u(1+e), 9)}.</li><li>{m:2-7e>-(1+e)}, so {m:3>c e} with {m:c=}<span class="blank" data-answers="6">___</span>.</li><li>So {m:e<}<span class="blank" data-answers="0.5">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:9 v_A=(2-7e) u}; the test is {m:2-7e>-1-e}, so {m:3>6e} and {m:e<0.5}. A and B collide again when {m:0<=e<0.5}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: conditions on e</h2>
+    <div class="q" data-answers="0.25" data-mode="value">
+      <p class="qtext">Particle A, of mass {m:m}, moves right at speed {m:u} and hits particle B, of mass {m:5m}, which is at rest. B then hits a fixed wall, where the coefficient of restitution is 0.2. The coefficient of restitution between A and B is {m:e}. Right is positive. A and B collide again exactly when {m:e<k}. Find {m:k}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:v_A} and {m:v_B} in terms of {m:u} and {m:e}, then B&rsquo;s velocity after the wall, with its sign.</li><li>A and B collide again when A&rsquo;s velocity is greater than B&rsquo;s velocity after the wall. Write that as an inequality and solve it for {m:e}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.5">That sends B back from the wall at its full speed. The wall&rsquo;s coefficient, 0.2, multiplies B&rsquo;s speed.</li>
+      </ul>
+      <div class="solution"><p>{m:v_A=frac(u(1-5e), 6)} and {m:v_B=frac(u(1+e), 6)}; after the wall B has velocity {m:-0.2*frac(u(1+e), 6)}. So {m:1-5e>-0.2(1+e)}, {m:1.2>4.8e} and {m:e<0.25}.</p></div>
+    </div>
+    <div class="q" data-answers="0.2" data-mode="value">
+      <p class="qtext">Particle A, of mass {m:m}, moves right at speed {m:u} and hits particle B, of mass {m:8m}, which is at rest. B then hits a fixed wall, where the coefficient of restitution is 0.5. The coefficient of restitution between A and B is {m:e}. Right is positive. A and B collide again exactly when {m:e<k}. Find {m:k}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write the table with letters: A and B after the first collision, then B after the wall.</li><li>Compare A&rsquo;s velocity with B&rsquo;s. A may be moving left: that is allowed, as long as it is slower than B coming back.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.125">That is when A stops. A can turn round and still be met by B, as long as B comes back faster.</li>
+      </ul>
+      <div class="solution"><p>{m:9 v_A=(1-8e) u} and {m:9 v_B=(1+e) u}; after the wall B has velocity {m:-frac(u(1+e), 18)}. So {m:2(1-8e)>-(1+e)}, {m:3>15e} and {m:e<0.2}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A student solving a condition gets to {m:-5e>-3} and writes {m:e>0.6}. What is right?</p>
+      <ul class="options">
+        <li data-correct>{m:e<0.6}, because dividing by &minus;5 turns the inequality round</li>
+        <li data-why="Dividing by a negative number turns the inequality round. Check with e = 1: is &minus;5 greater than &minus;3?">{m:e>0.6} is right</li>
+        <li data-why="Dividing both sides by &minus;5 gives 0.6 on the right, not &minus;0.6.">{m:e>-0.6}</li>
+      </ul>
+      <ol class="ladder"><li>Divide both sides by {m:-5}.</li><li>Check your answer with a value of {m:e}, such as 0.</li></ol>
+      <div class="solution"><p>Dividing by {m:-5} turns the sign round: {m:e<0.6}. Check with {m:e=0}: {m:0>-3} is true, and 0 is less than 0.6.</p></div>
+    </div>
+    <div class="q" data-answers="u(3-e)/4;(3-e)u/4;(3u-eu)/4;(3u-ue)/4;0.75u-0.25eu;0.25u(3-e)" data-mode="value">
+      <p class="qtext">Particle A, of mass {m:3m}, moves right at speed {m:u} and hits particle B, of mass {m:m}, which is at rest. The coefficient of restitution is {m:e}. Right is positive. Find the velocity of A after the collision, in terms of {m:u} and {m:e}. Type it with the letters u and e.</p>
+      <ol class="ladder"><li>Momentum: {m:3u=3 v_A+v_B}. Restitution: {m:v_B-v_A=e u}.</li><li>Take the second equation from the first, and divide by 4.</li></ol>
+      <ul class="wrong">
+        <li data-if="u(3+e)/4">That has the wrong sign on the {m:e} term: restitution was written with the same order of subtraction on both sides.</li>
+      </ul>
+      <div class="solution"><p>Taking away: {m:3u-e u=4 v_A}, so {m:v_A=frac(u(3-e), 4)}.</p></div>
+    </div>
+    <div class="q" data-answers="0.5" data-mode="value">
+      <p class="qtext">Particles A, B and C, of masses {m:4m}, {m:2m} and {m:m}, lie in a line on a smooth floor, with B and C at rest. A moves right at speed {m:u}. The coefficient of restitution is {m:e} for every collision. Right is positive. A collides with B a second time exactly when {m:e<k}. Find {m:k}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:v_A} and {m:v_B} after A hits B, then {m:w_B} after B hits C, each in terms of {m:u} and {m:e}.</li><li>Write {m:v_A>w_B}. Both sides have a factor {m:(2-e)}, which is positive: divide by it.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is the other root of the quadratic. It is bigger than 1, so it is not a possible value of {m:e}.</li>
+      </ul>
+      <div class="solution"><p>{m:v_A=frac(u(2-e), 3)} and {m:v_B=frac(2u(1+e), 3)}. Then {m:3 w_B=(2-e) v_B}, so {m:w_B=frac(2u(1+e)(2-e), 9)}. {m:v_A>w_B} gives {m:3(2-e)>2(1+e)(2-e)}; dividing by {m:2-e}, {m:3>2+2e}, so {m:e<0.5}.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>6. A bouncing ball: heights and times</h2>
+    <p><b>An example first.</b> A ball is dropped from rest from a height of 3 metres onto a horizontal floor, and the coefficient of restitution between the ball and the floor is 0.5. Take {m:g=9.8}. It hits the floor at {m:sqrt(2*9.8*3)=7.6681} metres per second and leaves at {m:0.5*7.6681=3.8341} metres per second, so it rises to {m:frac(3.8341^2, 2*9.8)=0.75} metres. Next time it leaves at half of that speed again and rises to {m:0.1875} metres.</p>
+    <table class="data-table"><caption>The first three heights for a ball dropped from 3 metres with e = 0.5</caption><thead><tr><th scope="col">Height</th><th scope="col">Metres</th><th scope="col">Fraction of the height before</th></tr></thead><tbody>
+      <tr><th scope="row">Dropped from</th><td>3</td><td>&ndash;</td></tr>
+      <tr><th scope="row">After bounce 1</th><td>0.75</td><td>{m:frac(0.75, 3)=0.25}</td></tr>
+      <tr><th scope="row">After bounce 2</th><td>0.1875</td><td>{m:frac(0.1875, 0.75)=0.25}</td></tr>
+    </tbody></table>
+    <p>Each height is a quarter of the one before, and {m:0.25=0.5^2=e^2}. The speed is multiplied by {m:e} at each bounce, and a height goes with the speed squared.</p>
+    <figure class="figure-lg">{fig:successive-collisions-bounces}<figcaption>Height against time. Each peak is {m:e^2} times the one before, and each flight takes {m:e} times as long.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> a bouncing ball is the same rule used again and again: at each bounce the speed is multiplied by {m:e}.</p>
+      <ul class="tick">
+        <li>So each rebound height is {m:e^2} times the height before: {m:h}, {m:e^2 h}, {m:e^4 h}, &hellip;</li>
+        <li>The time in the air between two bounces is proportional to the speed it leaves with, so each is {m:e} times the one before. The first fall takes {m:t_0=sqrt(frac(2h, g))}; the first flight after a bounce takes {m:2e t_0}, the next {m:2e^2 t_0}, and so on.</li>
+        <li>After the drop, every rebound height is travelled twice, up and down. Adding all of them uses the sum to infinity of a geometric series.</li>
+      </ul>
+    </div>
+    <div class="key just-enough">
+      <p><b>Just enough of the sum to infinity.</b> In a geometric series each term is the one before multiplied by the same number {m:r}. If {m:r} is between {m:-1} and 1, the terms shrink so fast that the whole endless sum has a finite value: {m:a+a r+a r^2}&nbsp;+&nbsp;&hellip; {m:=frac(a, 1-r)}, where {m:a} is the first term. For example, {m:0.8+0.4+0.2}&nbsp;+&nbsp;&hellip; has {m:a=0.8} and {m:r=0.5}, so its sum is {m:frac(0.8, 1-0.5)=1.6}. The full lesson is <a href="../a-level/series-geometric.html">Geometric sequences and series</a>.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the total distance travelled</h3>
+      <p>A ball is dropped from rest from a height of 2 m onto a horizontal floor. The coefficient of restitution is 0.6. Find the total distance the ball travels before it comes to rest.</p>
+      <ol class="steps"><li>Heights: {m:e^2=0.36}, so after the bounces it rises to {m:0.36*2=0.72}, then {m:0.36*0.72=0.2592}, then {m:0.36*0.2592=0.093312} metres.</li><li>By hand, three bounces: {m:2+2*0.72+2*0.2592+2*0.093312=4.145024} metres, and each later bounce adds less.</li><li>All of them: the rebound heights form a geometric series with {m:a=0.72} and {m:r=0.36}. Distance {m:=2+2*frac(0.72, 1-0.36)=2+frac(1.44, 0.64)=2+2.25=4.25} metres.</li></ol>
+      <p>The three bounces by hand already come within 0.11 metres of the total. In letters the total is {m:h+frac(2e^2 h, 1-e^2)=frac(h(1+e^2), 1-e^2)}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the total time</h3>
+      <p>A ball is dropped from rest from a height of 2.5 m onto a horizontal floor. The coefficient of restitution is 0.5. Take {m:g=9.8}. Find the time from the drop until the ball comes to rest, to 3 significant figures.</p>
+      <ol class="steps"><li>The first fall: {m:t_0=sqrt(frac(2*2.5, 9.8))=0.71429} seconds.</li><li>The flights after the bounces: {m:2e t_0}, {m:2e^2 t_0}, &hellip;, a geometric series with first term {m:2*0.5*0.71429=0.71429} and ratio {m:0.5}.</li><li>Total: {m:0.71429+frac(0.71429, 1-0.5)=0.71429*3=2.1429} seconds, which is 2.14 seconds to 3 significant figures.</li></ol>
+      <p>In letters the total time is {m:t_0+frac(2e t_0, 1-e)=t_0 frac(1+e, 1-e)}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A ball is dropped from rest from a height of 1.2 m onto a horizontal floor. The coefficient of restitution is 0.5. Find the heights of the first two bounces and the total distance the ball travels.</p>
+      <ol class="steps"><li>{m:e^2=}<span class="blank" data-answers="0.25">___</span>.</li><li>The first rebound height is {m:0.25*1.2=}<span class="blank" data-answers="0.3">___</span> metres.</li><li>The second is {m:0.25*0.3=}<span class="blank" data-answers="0.075">___</span> metres.</li><li>Distance {m:=1.2+2*frac(0.3, 1-0.25)=}<span class="blank" data-answers="2">___</span> metres.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:e^2=0.25}; the heights are 0.3 and 0.075 metres; the distance is {m:1.2+frac(0.6, 0.75)=1.2+0.8=2} metres.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a bouncing ball</h2>
+    <div class="q" data-answers="1.6" data-mode="value">
+      <p class="qtext">A ball is dropped from rest from a height of 2.5 metres onto a horizontal floor. The coefficient of restitution between the ball and the floor is 0.8. Find the height it rises to after the first bounce, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The speed is multiplied by {m:e} at the bounce.</li><li>A height goes with the speed squared, so multiply the height by {m:e^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That multiplies the height by {m:e}. It is the speed that is multiplied by {m:e}, so the height is multiplied by {m:e^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:0.8^2*2.5=0.64*2.5=1.6} metres.</p></div>
+    </div>
+    <div class="q" data-answers="0.648" data-mode="value">
+      <p class="qtext">A ball is dropped from rest from a height of 5 metres onto a horizontal floor. The coefficient of restitution is 0.6. Find the height it rises to after the second bounce, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Each bounce multiplies the height by {m:e^2}.</li><li>There are two bounces, so do it twice.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.8">That is the height after the first bounce. The second bounce multiplies it by {m:e^2} again.</li>
+      </ul>
+      <div class="solution"><p>{m:5*0.36*0.36=5*0.1296=0.648} metres.</p></div>
+    </div>
+    <div class="q" data-answers="8.5" data-mode="value">
+      <p class="qtext">A ball is dropped from rest from a height of 4 metres onto a horizontal floor. The coefficient of restitution is 0.6. Find the total distance the ball travels before it comes to rest, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The rebound heights form a geometric series: find its first term and its ratio.</li><li>Every rebound height is travelled up and down. Add the drop.</li></ol>
+      <ul class="wrong">
+        <li data-if="6.25">That counts each rebound height once. The ball goes up and comes down again, so each is travelled twice.</li>
+      </ul>
+      <div class="solution"><p>First rebound height {m:0.36*4=1.44}, ratio 0.36. Distance {m:=4+2*frac(1.44, 0.64)=4+4.5=8.5} metres.</p></div>
+    </div>
+    <div class="q" data-answers="4.00" data-mode="value">
+      <p class="qtext">A ball is dropped from rest from a height of 1.6 metres onto a horizontal floor. The coefficient of restitution is 0.75. Take {m:g=9.8}. Find the time from the drop until the ball comes to rest, in seconds, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the time of the first fall, from {m:s=u t+frac(1, 2) a t^2} with {m:u=0}.</li><li>The flights after the bounces form a geometric series with ratio {m:e}. Add the first fall and the sum to infinity of the flights.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.04">That multiplies each flight time by {m:e^2}. The time in the air goes with the speed, so each flight is {m:e} times the one before.</li>
+      </ul>
+      <div class="solution"><p>{m:t_0=sqrt(frac(3.2, 9.8))=0.57143} seconds. The flights add up to {m:frac(2*0.75*0.57143, 1-0.75)=3.4286} seconds. Total {m:0.57143+3.4286=4.0000}, which is 4.00 seconds to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why is a ball&rsquo;s rebound height multiplied by {m:e^2}, and not by {m:e}, at each bounce?</p>
+      <ul class="options">
+        <li data-correct>The bounce multiplies the speed by e, and the height it reaches is proportional to the speed squared</li>
+        <li data-why="The bounce changes the ball&rsquo;s speed, not the floor or gravity. The square comes from how height depends on speed.">The floor pushes the ball twice, once going in and once coming out</li>
+        <li data-why="Restitution is about speeds, and it is used once at each bounce. The square comes from how height depends on speed.">The coefficient of restitution is defined using heights</li>
+      </ul>
+      <ol class="ladder"><li>What does restitution multiply by {m:e}: a speed or a height?</li><li>With {m:v^2=u^2+2as}, how does the height reached depend on the speed it starts with?</li></ol>
+      <div class="solution"><p>The rebound speed is {m:e} times the speed in, and the height reached is {m:frac(v^2, 2g)}, proportional to the speed squared. So the height is multiplied by {m:e^2}.</p></div>
+    </div>
+  </div>
+</section>
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from &ldquo;no further collision&rdquo; back to e, and from a time back to a distance</h2>
+    <p>So far you have started with the masses, the speeds and {m:e}, and worked forwards. Now turn it round.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the masses, {m:e} and the distances, find whether there is another collision, and when and where it happens.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From &ldquo;there is no further collision&rdquo;, find the range of {m:e}. From the time between two collisions, find the distance to the wall. From a rebound height, find {m:e}.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> the equations do not change; only the unknown does.</p>
+      <ul class="tick">
+        <li>&ldquo;No further collision&rdquo; means the test fails: the velocity of the one behind is no greater than the velocity of the one in front. Its range of {m:e} is the rest of {m:0<=e<=1} after the range for another collision is taken away.</li>
+        <li>For a time, write each piece of the motion with the unknown distance as a letter, add the times, and solve.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: no further collision, so what is e?</h3>
+      <p>Particle A, of mass {m:m}, moves right at speed {m:u} and hits particle B, of mass {m:4m}, which is at rest. B then hits a fixed wall, where the coefficient of restitution is 0.25. There is no further collision between A and B. Find the range of values of {m:e}, the coefficient of restitution between A and B. Right is positive.</p>
+      <ol class="steps"><li>{m:5 v_A=(1-4e) u} and {m:5 v_B=(1+e) u}; after the wall B has velocity {m:-frac(u(1+e), 20)}.</li><li>No further collision: {m:frac(u(1-4e), 5)<=-frac(u(1+e), 20)}, so {m:4(1-4e)<=-(1+e)} and {m:5<=15e}.</li><li>So {m:e>=frac(1, 3)}, and with {m:e<=1}: {m:frac(1, 3)<=e<=1}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from a time back to the distance to the wall</h3>
+      <p>Straight after a collision, A moves right at 2 m s<sup>&minus;1</sup> and B moves right at 6 m s<sup>&minus;1</sup> towards a fixed wall. The coefficient of restitution between B and the wall is 0.5. A and B collide again 0.6 s after the first collision. Find the distance {m:s}, in metres, from the first collision to the wall. Right is positive.</p>
+      <ol class="steps"><li>B reaches the wall after {m:frac(s, 6)} seconds, when A has moved {m:frac(2s, 6)}, so the gap is {m:s-frac(s, 3)=frac(2s, 3)}.</li><li>B comes back at 3 metres per second; the gap closes at {m:2+3=5}, taking {m:frac(2s, 15)} seconds.</li><li>{m:frac(s, 6)+frac(2s, 15)=frac(3s, 10)=0.6}, so {m:s=2} metres.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Straight after a collision, A moves right at 1 m s<sup>&minus;1</sup> and B moves right at 5 m s<sup>&minus;1</sup> towards a fixed wall. The coefficient of restitution between B and the wall is 0.6. A and B collide again 1 s after the first collision. Find the distance {m:s} from the first collision to the wall. Right is positive.</p>
+      <ol class="steps"><li>B reaches the wall after {m:frac(s, 5)} seconds, when the gap between A and the wall is {m:frac(4s, 5)}.</li><li>B comes back at 3 metres per second, so the gap closes at <span class="blank" data-answers="4">___</span> metres per second.</li><li>{m:frac(s, 5)+frac(4s, 20)=frac(2s, 5)=1}, so {m:s=}<span class="blank" data-answers="2.5">___</span> metres.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The gap closes at {m:1+3=4} metres per second, taking {m:frac(s, 5)} seconds. {m:frac(2s, 5)=1} gives {m:s=2.5} metres.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="0.25" data-mode="value">
+      <p class="qtext">Particle A, of mass {m:m}, moves right at speed {m:u} and hits particle B, of mass {m:6m}, which is at rest. B then hits a fixed wall, where the coefficient of restitution is 0.4. There is no further collision between A and B. Find the least possible value of {m:e}, the coefficient of restitution between A and B. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write the table with letters, including B&rsquo;s velocity after the wall.</li><li>No further collision means A&rsquo;s velocity is no greater than B&rsquo;s. Solve for {m:e}, minding the direction of the inequality.</li></ol>
+      <div class="solution"><p>{m:7 v_A=(1-6e) u} and {m:7 v_B=(1+e) u}; after the wall B has velocity {m:-0.4*frac(u(1+e), 7)}. No further collision: {m:1-6e<=-0.4(1+e)}, so {m:1.4<=5.6e} and {m:e>=0.25}. The least value is 0.25.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">Straight after a collision, A moves right at 0.5 metres per second and B moves right at 3 metres per second towards a fixed wall. The coefficient of restitution between B and the wall is 0.5. A and B collide again 1.5 seconds after the first collision. Right is positive. Find the distance from the first collision to the wall, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Call the distance {m:s}. Write the time for B to reach the wall and the gap left between A and the wall, both in terms of {m:s}.</li><li>Write the time for the gap to close, add the two times, and set the total equal to the time given.</li></ol>
+      <div class="solution"><p>B reaches the wall after {m:frac(s, 3)} seconds; the gap is {m:s-frac(s, 6)=frac(5s, 6)}. B comes back at 1.5, so the gap closes at 2, taking {m:frac(5s, 12)} seconds. {m:frac(s, 3)+frac(5s, 12)=frac(3s, 4)=1.5}, so {m:s=2} metres.</p></div>
+    </div>
+    <div class="q" data-answers="0.5" data-mode="value">
+      <p class="qtext">A ball is dropped from rest from a height of 3.2 metres onto a horizontal floor and rises to a height of 0.8 metres after the bounce. Find the coefficient of restitution between the ball and the floor. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The rebound height is {m:e^2} times the height it was dropped from.</li><li>Find {m:e^2}, then take the square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.25">That is {m:e^2}. Take its square root to find {m:e}.</li>
+      </ul>
+      <div class="solution"><p>{m:e^2=frac(0.8, 3.2)=0.25}, so {m:e=0.5}.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">A ball is dropped from rest onto a horizontal floor. The coefficient of restitution is 0.5, and the ball travels a total distance of 10 metres before it comes to rest. Find the height it was dropped from, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write the total distance in terms of {m:h}: the drop, plus twice the sum of the rebound heights.</li><li>Set it equal to 10 and solve for {m:h}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7.5">That counts each rebound height once. The ball goes up and down, so each is travelled twice.</li>
+      </ul>
+      <div class="solution"><p>Distance {m:=h+2*frac(0.25h, 1-0.25)=h+frac(2h, 3)=frac(5h, 3)}. So {m:frac(5h, 3)=10} and {m:h=6} metres.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ella says:</b> after some collisions, A moves left at 1.5 m s<sup>&minus;1</sup> and B, in front of it, moves left at 2.5 m s<sup>&minus;1</sup>. &ldquo;A is the slower one, so it can never catch B. No further collision.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She compared speeds. With right positive, A&rsquo;s velocity, &minus;1.5, is greater than B&rsquo;s, &minus;2.5, so the gap closes and they collide</li>
+        <li data-why="Particles moving the same way can collide. Here B, in front, comes back towards A faster than A moves away.">Nothing: they move the same way, so they cannot collide</li>
+        <li data-why="A does not need to turn round. The gap closes because B moves left faster than A does.">A must turn round before they can collide</li>
+      </ul>
+      <ol class="ladder"><li>Write both velocities with their signs.</li><li>Is the velocity of the one behind greater?</li></ol>
+      <div class="solution"><p>{m:v_A=-1.5} and {m:v_B=-2.5}, and {m:-1.5>-2.5}. The gap closes at 1 metre per second, so B, coming back faster, meets A.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Femi says:</b> A hits B, which was at rest, and B moves off at 4 m s<sup>&minus;1</sup> towards C. For the collision between B and C he writes B&rsquo;s velocity before as 0, &ldquo;because B was at rest&rdquo;. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>B was at rest only at the start. In the collision with C it moves at 4 m s<sup>&minus;1</sup>, its velocity after A hit it</li>
+        <li data-why="A takes no part in the collision between B and C. Only B and C, at the velocities they have then, are in the equations.">He should have used A&rsquo;s velocity instead</li>
+        <li data-why="B does move after A hits it. Its new velocity is the one that goes into the next collision.">Nothing: B&rsquo;s velocity is always the one from the start</li>
+      </ul>
+      <ol class="ladder"><li>Which column of the table should the velocities come from?</li><li>What was B doing immediately before it reached C?</li></ol>
+      <div class="solution"><p>Each collision uses the velocities at that moment, the latest column of the table. B goes into the collision with C at 4 m s<sup>&minus;1</sup>.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Grace says:</b> for A and B to collide again, {m:1-4e>-0.5(1+e)}. She writes {m:1.5>3.5e}, and so {m:e>frac(3, 7)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Dividing by the positive number 3.5 keeps the sign: {m:e<frac(3, 7)}</li>
+        <li data-why="Her first step is right: 1 + 0.5 = 1.5 and 4 &minus; 0.5 = 3.5. The slip is in the last step.">The first step should give {m:0.5>4.5e}</li>
+        <li data-why="The inequality is not turned round when dividing by a positive number. The slip is that she turned it.">Nothing: the sign always turns round at the end</li>
+      </ul>
+      <ol class="ladder"><li>{m:1.5>3.5e} says {m:3.5e} is less than 1.5. Divide by 3.5.</li><li>Check with {m:e=0}: is there another collision?</li></ol>
+      <div class="solution"><p>{m:1.5>3.5e} gives {m:e<frac(3, 7)}. Check: with {m:e=0}, A keeps moving forward and B comes back, so they must meet again, and 0 is less than {m:frac(3, 7)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Hari says:</b> a ball is dropped from rest from 1.8 m with {m:e=0.5}, so it rises to {m:0.5*1.8=0.9} m after the bounce. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The height is multiplied by {m:e^2}: it rises to {m:0.25*1.8=0.45} m</li>
+        <li data-why="The height depends on the speed squared, so a half of the speed gives a quarter of the height, not double.">It rises to {m:frac(1.8, 0.5)=3.6} m</li>
+        <li data-why="It does lose height at every bounce, but by a factor of e squared, not by a fixed amount.">It rises to {m:1.8-0.5=1.3} m</li>
+      </ul>
+      <ol class="ladder"><li>What does restitution multiply by {m:e}: the speed or the height?</li><li>How does the height reached depend on the speed?</li></ol>
+      <div class="solution"><p>The speed is halved, and the height goes with the speed squared, so it is multiplied by {m:0.5^2=0.25}: {m:0.45} m.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Iris says:</b> B bounces off a wall and moves left at 2 m s<sup>&minus;1</sup>; A moves right at 1 m s<sup>&minus;1</sup>, 3 m away. &ldquo;The gap closes at {m:2-1=1} m s<sup>&minus;1</sup>, so they meet after 3 s.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>They move towards each other, so the gap closes at {m:1-(-2)=3} m s<sup>&minus;1</sup>: they meet after 1 s</li>
+        <li data-why="Both are moving, so both close the gap. B&rsquo;s speed alone would ignore A.">The gap closes at B&rsquo;s speed, 2 m s<sup>&minus;1</sup></li>
+        <li data-why="The time is the gap divided by the speed at which it closes, not multiplied.">The time is {m:3*1=3} s, but for a different reason</li>
+      </ul>
+      <ol class="ladder"><li>Write both velocities with their signs.</li><li>The gap closes at the velocity of the one behind minus the velocity of the one in front.</li></ol>
+      <div class="solution"><p>{m:v_A-v_B=1-(-2)=3} metres per second, so the 3 metre gap closes in 1 second.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="3.6" data-mode="value">
+      <p class="qtext">Three particles A, B and C, each of mass 1 kilogram, lie in a line on a smooth floor, with B and C at rest. A moves right at 10 metres per second. The coefficient of restitution is 0.2 for every collision. Right is positive. Find the velocity of C when all the collisions are over, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Fill in the table collision by collision, and after each one compare each pair.</li><li>C is hit only once if B never catches it again: check B against C after A&rsquo;s second collision with B.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.2">That is {m:e} times B&rsquo;s speed, as if {m:e} applied to one particle. Use momentum and restitution together.</li>
+      </ul>
+      <div class="solution"><p>A hits B: {m:v_A=4}, {m:v_B=6}. B hits C: {m:v_B=2.4}, {m:v_C=3.6}. A (4) is faster than B (2.4): A hits B again, {m:v_A+v_B=6.4} and {m:v_B-v_A=0.32}, so {m:v_A=3.04} and {m:v_B=3.36}. Now {m:3.04<3.36<3.6}, so the chain is over and C moves at 3.6 metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="-1.1" data-mode="value">
+      <p class="qtext">Particles A and B, each of mass 2 kilograms, lie on a smooth floor, with B at rest between A and a fixed wall. A moves right at 4 metres per second and hits B. The coefficient of restitution is 0.5 between A and B and 0.6 between B and the wall. Right is positive. Find the velocity of A after its second collision with B, in metres per second, with its sign. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Fill in the table: A hits B, B hits the wall.</li><li>Use B&rsquo;s velocity after the wall, with its sign, in the second collision between A and B.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.1">That has the right size but the wrong sign. A&rsquo;s velocity is drawn to the right, so a negative answer means A moves left.</li>
+      </ul>
+      <div class="solution"><p>A hits B: {m:v_A=1}, {m:v_B=3}. The wall: {m:v_B=-1.8}. A hits B again: {m:2*1+2*(-1.8)=2 v_A+2 v_B}, so {m:v_A+v_B=-0.8}, and {m:v_B-v_A=0.5*2.8=1.4}. So {m:2 v_A=-2.2} and {m:v_A=-1.1} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="1.71" data-mode="value">
+      <p class="qtext">A ball is dropped from rest from a height of 0.9 metres onto a horizontal floor. The coefficient of restitution is 0.6. Take {m:g=9.8}. Find the time from the drop until the ball comes to rest, in seconds, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the time of the first fall.</li><li>Multiply it by {m:frac(1+e, 1-e)}, or add the first fall to the sum to infinity of the flights.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.429">That is the time of the first fall only. The ball keeps bouncing: add the time of every flight after it.</li>
+      </ul>
+      <div class="solution"><p>{m:t_0=sqrt(frac(1.8, 9.8))=0.42857} seconds. Total {m:0.42857*frac(1.6, 0.4)=1.7143} seconds, which is 1.71 seconds to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="3.375" data-mode="value">
+      <p class="qtext">Particle A, of mass 2 kilograms, moves right at 3 metres per second and hits particle B, of mass 1 kilogram, which is at rest. B then hits a fixed wall. The coefficient of restitution is 0.5 between A and B and 0.5 between B and the wall. Right is positive. Find the kinetic energy lost when B hits the wall, in joules. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find B&rsquo;s speed after A hits it, and its speed back from the wall.</li><li>Find B&rsquo;s kinetic energy before and after the wall, each with its own speed, and subtract.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.125">That uses {m:frac(1, 2) m(u-v)^2}. Square each speed first, then subtract.</li>
+      </ul>
+      <div class="solution"><p>A hits B: {m:6=2 v_A+v_B} and {m:v_B-v_A=1.5}, so {m:v_B=3} (and {m:v_A=1.5}). B comes back at 1.5. Lost: {m:frac(1, 2)*1*(3^2-1.5^2)=0.5*6.75=3.375} J.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Particles A, B and C lie in a line in that order, and right is positive. After several collisions, A and B both move right at 1 metre per second and C moves right at 2 metres per second. Will there be a further collision?</p>
+      <ul class="options">
+        <li data-correct>No: A and B have equal velocities, so their gap stays the same, and C is pulling away from B</li>
+        <li data-why="A and B touch only if the gap closes, which needs A&rsquo;s velocity to be greater than B&rsquo;s. Equal velocities keep the gap the same.">Yes: A and B move at the same speed, so they touch</li>
+        <li data-why="C is in front of B and faster, so that gap opens, not closes.">Yes: B will catch C</li>
+      </ul>
+      <ol class="ladder"><li>For each pair, find the velocity of the one behind minus the velocity of the one in front.</li><li>A collision needs that to be positive.</li></ol>
+      <div class="solution"><p>A and B: {m:1-1=0}, so their gap does not change. B and C: {m:1-2<0}, so it opens. There is no further collision.</p></div>
+    </div>
+  </div>
+</section>
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement. Take g = 9.8 metres per second squared where it is needed, and give answers that use it to 3 significant figures.</p>
+    <h3>Question 1 (11 marks)</h3>
+    <p>Three particles A, B and C, each of mass {m:m}, lie at rest in a straight line on a smooth horizontal table, in that order. A is given a speed {m:u} directly towards B. The coefficient of restitution between any two of the particles is 0.5. Take A&rsquo;s direction as positive.</p>
+    <div class="q" data-answers="3u/4;0.75u" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the velocity of B immediately after A hits it, in terms of {m:u}. Type it with the letter u, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Momentum with equal masses: {m:v_A+v_B=u}.</li><li>Restitution: {m:v_B-v_A=0.5u}. Add the two equations.</li></ol>
+      <ul class="wrong">
+        <li data-if="u/4">That is A&rsquo;s velocity. B leaves faster than A.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:v_A+v_B=u} and {m:v_B-v_A=0.5u}, so {m:2 v_B=1.5u} and {m:v_B=frac(3u, 4)} (and {m:v_A=frac(u, 4)}).</p>
+        <ul class="markscheme"><li><b>M1</b> for conservation of momentum, {m:m u=m v_A+m v_B}</li><li><b>M1</b> for restitution, {m:v_B-v_A=0.5u}</li><li><b>A1</b> for {m:v_B=frac(3u, 4)}, 3u/4</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="3u/16;0.1875u" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] B then hits C. Find the velocity of B immediately after this collision, in terms of {m:u}. Type it with the letter u, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>B goes in with its velocity from part (a); C is at rest.</li><li>Write momentum and restitution for B and C, and take one from the other.</li></ol>
+      <ul class="wrong">
+        <li data-if="9u/16">That is C&rsquo;s velocity. B is behind C after the collision, and slower.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:v_B+v_C=frac(3u, 4)} and {m:v_C-v_B=frac(3u, 8)}, so {m:2 v_B=frac(3u, 8)} and {m:v_B=frac(3u, 16)} (and {m:v_C=frac(9u, 16)}).</p>
+        <ul class="markscheme"><li><b>M1</b> for momentum and restitution for B and C, with B&rsquo;s velocity from part (a)</li><li><b>M1</b> for solving the two together</li><li><b>A1</b> for {m:frac(3u, 16)}, 3u/16</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="15u/64;0.234375u" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] A and B then collide again. Find the velocity of B immediately after this third collision, in terms of {m:u}. Type it with the letter u, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>A still has its velocity from the first collision. B has its velocity from part (b).</li><li>Write momentum and restitution for A and B again, with those velocities before.</li></ol>
+      <ul class="wrong">
+        <li data-if="51u/64">That gives A its velocity from the start, {m:u}. A slowed down in the first collision: it goes in at {m:frac(u, 4)}.</li>
+      </ul>
+      <div class="solution">
+        <p>Before: A {m:frac(u, 4)}, B {m:frac(3u, 16)}. {m:v_A+v_B=frac(7u, 16)} and {m:v_B-v_A=0.5*frac(u, 16)=frac(u, 32)}, so {m:2 v_B=frac(15u, 32)} and {m:v_B=frac(15u, 64)} (and {m:v_A=frac(13u, 64)}).</p>
+        <ul class="markscheme"><li><b>M1</b> for A&rsquo;s velocity {m:frac(u, 4)} and B&rsquo;s {m:frac(3u, 16)} going into the third collision</li><li><b>M1</b> for momentum and restitution with those velocities, solved together</li><li><b>A1</b> for {m:frac(15u, 64)}, 15u/64</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] How many collisions are there in all? Type the number, then write your reasons on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>After the third collision, compare A with B, and B with C.</li><li>Is either gap closing?</li></ol>
+      <ul class="wrong">
+        <li data-if="4">After the third collision B moves at {m:frac(15u, 64)}, slower than C, so B does not catch C again.</li>
+      </ul>
+      <div class="solution">
+        <p>After the third collision: A {m:frac(13u, 64)}, B {m:frac(15u, 64)}, C {m:frac(9u, 16)=frac(36u, 64)}. Each particle is slower than the one in front, so there are no more collisions: 3 in all.</p>
+        <ul class="markscheme"><li><b>B1</b> for comparing A with B after the third collision ({m:frac(13u, 64)<frac(15u, 64)}) and B with C ({m:frac(15u, 64)<frac(36u, 64)})</li><li><b>B1</b> for exactly 3 collisions, with the reason that no gap is closing</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (10 marks)</h3>
+    <p>Two fixed smooth vertical walls, P and Q, are parallel and 3 m apart. Particle A, of mass 0.4 kg, moves on a smooth horizontal floor between them, at right angles to the walls. It leaves wall P at 4 m s<sup>&minus;1</sup> towards wall Q. The coefficient of restitution between A and each wall is 0.5. Take the direction from P to Q as positive.</p>
+    <div class="q" data-answers="2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the speed of A immediately after it hits wall Q, in metres per second. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The rebound speed is the wall&rsquo;s coefficient times the speed in.</li><li>Multiply.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">That divides by {m:e}. The rebound is slower than the speed in.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:0.5*4=2} metres per second, back towards P.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:e} times the speed in</li><li><b>A1</b> for 2</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2.25" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the time from the moment A leaves P until it hits P again, in seconds. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the time to cross from P to Q, and the time to cross back.</li><li>Each crossing is 3 metres at a constant speed. Add the two times.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.5">That uses the speed of 4 metres per second both ways. After the impact with Q, A moves at its slower rebound speed.</li>
+      </ul>
+      <div class="solution">
+        <p>P to Q: {m:frac(3, 4)=0.75} seconds. Q to P: {m:frac(3, 2)=1.5} seconds. Total {m:2.25} seconds.</p>
+        <ul class="markscheme"><li><b>M1</b> for a time as distance over speed, for one crossing</li><li><b>M1</b> for the return crossing at the speed from part (a)</li><li><b>A1</b> for 2.25</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="5.25" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the time from the moment A first leaves P until its third impact with a wall, in seconds. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The third impact is at Q, after A has crossed three times.</li><li>Each impact halves the speed. Find the speed and the time of the third crossing, and add it to part (b).</li></ol>
+      <ul class="wrong">
+        <li data-if="3.75">That keeps the speed of the second crossing for the third. The impact at P halves the speed again.</li>
+      </ul>
+      <div class="solution">
+        <p>After hitting P, A moves at {m:0.5*2=1} metre per second, so the third crossing takes {m:frac(3, 1)=3} seconds. Total {m:2.25+3=5.25} seconds.</p>
+        <ul class="markscheme"><li><b>M1</b> for the speed after the second impact, 1 metre per second</li><li><b>M1</b> for adding the three crossing times</li><li><b>A1</b> for 5.25</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] Find the total kinetic energy lost in the first two impacts, in joules. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the kinetic energy as A leaves P at the start, and after the second impact.</li><li>The loss is the first minus the second.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.4">That is the loss in the first impact only. Add the loss in the second impact, at P.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(1, 2)*0.4*(4^2-1^2)=0.2*15=3} J.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(1, 2) m(u^2-v^2)} with the speeds before the first impact and after the second</li><li><b>A1</b> for 3</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (9 marks)</h3>
+    <p>A ball is thrown vertically downwards at 2.8 m s<sup>&minus;1</sup> from a point 2.1 m above a horizontal floor. The coefficient of restitution between the ball and the floor is 0.6. Model the ball as a particle and ignore air resistance.</p>
+    <div class="q" data-answers="7.00" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the speed of the ball as it first hits the floor, in metres per second, to 3 significant figures. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The ball starts with a downward speed, not from rest.</li><li>Use {m:v^2=u^2+2as}, downwards positive.</li></ol>
+      <ul class="wrong">
+        <li data-if="6.42">That drops the ball from rest. It is thrown down, so its starting speed goes into {m:v^2=u^2+2as}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:v^2=2.8^2+2*9.8*2.1=7.84+41.16=49}, so {m:v=7}, which is 7.00 metres per second.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:v^2=u^2+2as} with {m:u=2.8}, {m:a=9.8} and {m:s=2.1}</li><li><b>A1</b> for 7.00</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.900" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the greatest height the ball reaches after the first bounce, in metres, to 3 significant figures. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The ball leaves the floor at {m:e} times the speed from part (a).</li><li>Find the height at which that speed falls to zero.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.50">That uses the speed it hit the floor with. The rebound speed is {m:e} times that.</li>
+      </ul>
+      <div class="solution">
+        <p>Rebound speed {m:0.6*7=4.2}. {m:0=4.2^2-2*9.8*h}, so {m:h=frac(17.64, 19.6)=0.9}, which is 0.900 metres.</p>
+        <ul class="markscheme"><li><b>M1</b> for the rebound speed {m:0.6} times part (a), used in {m:v^2=u^2+2as}</li><li><b>A1</b> for 0.900</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1.29" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the time from the moment the ball is thrown until it hits the floor for the second time, in seconds, to 3 significant figures. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the time of the first fall from its starting and final speeds.</li><li>Find the time in the air after the bounce: up and back down at the rebound speed. Add the two.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.44">That times the first fall as a drop from rest. The ball is thrown down, so it reaches the floor sooner.</li>
+      </ul>
+      <div class="solution">
+        <p>First fall: {m:t=frac(7-2.8, 9.8)=0.42857} seconds. After the bounce: {m:frac(2*4.2, 9.8)=0.85714} seconds. Total {m:1.2857} seconds, which is 1.29 seconds.</p>
+        <ul class="markscheme"><li><b>M1</b> for the time of the first fall, from {m:v=u+at}</li><li><b>M1</b> for the time in the air after the bounce, {m:frac(2*4.2, 9.8)}</li><li><b>A1</b> for 1.29</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.324" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] Find the greatest height the ball reaches after the second bounce, in metres, to 3 significant figures. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The second bounce multiplies the speed by {m:e} again.</li><li>So the height is multiplied by {m:e^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.540">That multiplies the height by {m:e}. The height goes with the speed squared, so multiply by {m:e^2}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:0.36*0.9=0.324} metres.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:e^2} times the height from part (b)</li><li><b>A1</b> for 0.324</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (8 marks)</h3>
+    <p>Particle A, of mass {m:5m}, moves with speed {m:u} on a smooth horizontal floor and hits particle B, of mass {m:9m}, which is at rest. The coefficient of restitution between A and B is {m:e}. B then hits a fixed smooth wall at right angles; the coefficient of restitution between B and the wall is 0.2. Take A&rsquo;s first direction as positive.</p>
+    <div class="q" data-answers="u(5-9e)/14;(5-9e)u/14;(5u-9eu)/14;(5u-9ue)/14" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the velocity of A immediately after it hits B, in terms of {m:u} and {m:e}. Type it with the letters u and e, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Momentum: {m:5u=5 v_A+9 v_B}. Restitution: {m:v_B-v_A=e u}.</li><li>Write {m:v_B=v_A+e u}, substitute and solve for {m:v_A}.</li></ol>
+      <ul class="wrong">
+        <li data-if="u(5+9e)/14">That has the wrong sign on the {m:e} term: restitution was written with the same order of subtraction on both sides.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:5u=5 v_A+9(v_A+e u)}, so {m:14 v_A=(5-9e) u} and {m:v_A=frac(u(5-9e), 14)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for conservation of momentum with the masses {m:5m} and {m:9m}</li><li><b>M1</b> for restitution, {m:v_B-v_A=e u}, with the same positive direction</li><li><b>A1</b> for {m:frac(u(5-9e), 14)}, u(5-9e)/14</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="u(1+e)/14;(1+e)u/14;(u+eu)/14;(u+ue)/14" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] The wall&rsquo;s coefficient of restitution is 0.2. Find the speed of B immediately after it hits the wall, in terms of {m:u} and {m:e}. Type it with the letters u and e, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find B&rsquo;s velocity after A hits it, from {m:v_B=v_A+e u}.</li><li>Multiply its speed by the wall&rsquo;s coefficient.</li></ol>
+      <ul class="wrong">
+        <li data-if="5u(1+e)/14">That is B&rsquo;s speed before the wall. The wall multiplies it by 0.2.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:v_B=frac(u(5-9e), 14)+e u=frac(5u(1+e), 14)}. After the wall its speed is {m:0.2*frac(5u(1+e), 14)=frac(u(1+e), 14)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:v_B=frac(5u(1+e), 14)} multiplied by 0.2</li><li><b>A1</b> for {m:frac(u(1+e), 14)}, u(1+e)/14</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.75" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] A and B collide again exactly when {m:e<k}. Find {m:k}. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>After the wall B moves in the negative direction. Write its velocity with a minus sign.</li><li>A and B collide again when A&rsquo;s velocity is greater than B&rsquo;s. Solve for {m:e}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.4">That gives B a positive velocity after the wall. B comes back, so its velocity is {m:-frac(u(1+e), 14)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(u(5-9e), 14)>-frac(u(1+e), 14)}, so {m:5-9e>-1-e}, {m:6>8e} and {m:e<0.75}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:v_A>v_B} with B&rsquo;s velocity after the wall negative</li><li><b>M1</b> for solving the linear inequality in {m:e}</li><li><b>A1</b> for 0.75</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Modelling assumptions</h2>
+    <p>Every answer on this page comes from a model: a simplified description of the real situation. Here is what each assumption means, and what changes if it fails.</p>
+    <ul class="tick">
+      <li><b>Each collision is instantaneous and involves only the two bodies touching.</b> That is what lets a chain be split into separate collisions. If three spheres touch at once, as in a Newton&rsquo;s cradle with the balls pressed together, the impacts overlap and the one-at-a-time method can give a different answer from a real cradle.</li>
+      <li><b>Particles, or smooth spheres that do not spin, in a direct line.</b> Every velocity is along one line. A sphere struck off-centre moves off the line, and the later collisions in the chain may not happen at all.</li>
+      <li><b>A smooth floor.</b> Between collisions each particle keeps its velocity, so the times and places come from distance = speed &times; time. With friction the particles slow down between collisions, and a particle might stop before it reaches the next one.</li>
+      <li><b>{m:e} is the same in every impact between the same pair.</b> Real coefficients drop a little at higher speeds, so in a long chain the model is less good for the fast early impacts.</li>
+      <li><b>A bouncing ball bounces for ever.</b> The model gives infinitely many bounces in a finite time. A real ball stops bouncing after a few dozen, when the bounces are too small for a particle model: the ball&rsquo;s size, its squash and the air all matter then. The totals of distance and time are still close, because the last bounces add almost nothing.</li>
+      <li><b>No air resistance.</b> A falling ball has only gravity on it between bounces. With air resistance it rises less high each time than {m:e^2} times the height before.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Each collision on its own.</b> A collision lasts an instant and only the particles touching push on each other, so momentum and restitution apply to that pair alone, with the velocities they have at that moment. The other particles feel nothing and keep their velocities. That is why each column of the table is made from the one before by changing two cells (or one, at a wall).</li>
+      <li><b>Between collisions nothing changes.</b> On a smooth floor no horizontal force acts, so every velocity stays the same until the next collision. So a long problem is the same short problem done again, and the only new skills are keeping the table and comparing velocities.</li>
+      <li><b>Why the test is about velocities.</b> The gap between a particle behind and the one in front changes by the velocity of the one behind minus the velocity of the one in front, each second. It shrinks, and they meet, exactly when that is positive. Speeds lose the signs, and with them the directions.</li>
+      <li><b>Why a condition on e is an inequality.</b> &ldquo;They collide again&rdquo; is the test &ldquo;velocity of the one behind &gt; velocity of the one in front&rdquo; with both velocities written in terms of {m:e}, so it becomes an inequality in {m:e}, kept within {m:0<=e<=1}.</li>
+      <li><b>Why the bounces form a geometric series.</b> Every bounce applies the same rule, speed out = {m:e} &times; speed in, so the speeds are multiplied by {m:e} each time, the heights by {m:e^2} and the times in the air by {m:e}. A quantity multiplied by the same number each time is a geometric sequence, and with {m:e<1} its sum to infinity is finite.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Comparing speeds, not velocities, to decide whether particles collide again.</li>
+      <li>Using a particle&rsquo;s velocity from the start (or another particle&rsquo;s velocity) in a later collision, instead of its latest velocity from the table.</li>
+      <li>Forgetting that a particle not in a collision keeps its velocity.</li>
+      <li>Leaving out the change of sign when a particle bounces off a wall.</li>
+      <li>Not turning an inequality round when multiplying or dividing by a negative number, or keeping a range of {m:e} outside {m:0<=e<=1}.</li>
+      <li>Finding the time for a gap to close with the difference of the speeds when the particles move towards each other: it is the sum.</li>
+      <li>Multiplying a bounce height by {m:e}, not {m:e^2}, or counting each rebound height once instead of twice in a total distance.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Chains of collisions are often the starting point for computer simulations in physics and engineering degrees: event-driven models of gases and of granular flows such as sand and grain find the next collision, work it out, and repeat, exactly as this page does. Computer graphics courses may use the same idea. The bouncing ball is a standard first example of a geometric series in applied mathematics, and of a hybrid system in many control engineering modules.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="successive-collisions">
+      <li><label><input type="checkbox"> keep a velocity table for a chain of collisions, one column per stage</label></li>
+      <li><label><input type="checkbox"> use each particle&rsquo;s latest velocity in each collision, and carry across the velocity of a particle not in it</label></li>
+      <li><label><input type="checkbox"> decide whether there is a further collision by comparing velocities, with their signs</label></li>
+      <li><label><input type="checkbox"> follow a chain of three particles to the end and count the collisions</label></li>
+      <li><label><input type="checkbox"> include a wall in a chain, and find when and where two particles meet again</label></li>
+      <li><label><input type="checkbox"> find the range of {m:e} for which there is, or is not, a further collision</label></li>
+      <li><label><input type="checkbox"> find the heights, total distance and total time of a bouncing ball</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
