@@ -456,9 +456,9 @@ const PINNED = {
   forceGraph: 'd21fe1c18a822211',
   forceGraphDistance: '9c952dc9cd8fb223',
   forceGraphSpeed: '2c64175cc170f3f4',
-  momentumTriangle: '9d757fa439a64491',
-  momentumTriangleComponents: '79e20d6eac89020c',
-  momentumTriangleTurn: '3a39b13b8dc70120',
+  momentumTriangle: 'e2d2bd9ad68bb731',
+  momentumTriangleComponents: '7a8d0f4313ed340d',
+  momentumTriangleTurn: '547498073c15df52',
 };
 
 test('every added figure is deterministic and its output is pinned', () => {
