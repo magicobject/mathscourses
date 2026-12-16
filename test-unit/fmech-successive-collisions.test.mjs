@@ -162,9 +162,9 @@ test('every condition on e on the page is the boundary between "again" and "no f
   assertThreshold('lesson 5 example (m, 3m, wall 0.5)', meetsAgainAfterWall(1, 3, 0.5), 0.6);
   assertThreshold('lesson 5 worked (2m, 3m, 2m)', threeMeetAgain(2, 3, 2), 0.25);
   assertThreshold('lesson 5 faded (2m, 7m, wall 0.5)', meetsAgainAfterWall(2, 7, 0.5), 0.5);
-  assertThreshold('question (m, 5m, wall 0.2)', meetsAgainAfterWall(1, 5, 0.2), 0.25);
+  assertThreshold('question (2m, 9m, wall 0.5)', meetsAgainAfterWall(2, 9, 0.5), 0.375);
   assertThreshold('question (m, 8m, wall 0.5)', meetsAgainAfterWall(1, 8, 0.5), 0.2);
-  assertThreshold('question (4m, 2m, m)', threeMeetAgain(4, 2, 1), 0.5);
+  assertThreshold('question (25m, 10m, 4m)', threeMeetAgain(25, 10, 4), 0.4);
   assertThreshold('flip worked (m, 4m, wall 0.25)', meetsAgainAfterWall(1, 4, 0.25), 1 / 3);
   assertThreshold('flip question (m, 6m, wall 0.4)', meetsAgainAfterWall(1, 6, 0.4), 0.25);
   assertThreshold('exam 4 (5m, 9m, wall 0.2)', meetsAgainAfterWall(5, 9, 0.2), 0.75);
@@ -173,9 +173,10 @@ test('every condition on e on the page is the boundary between "again" and "no f
   assert.deepEqual([exactText(first.vA), exactText(collide(3, first.vB, 2, 0, 0.1).vA)], ['0.34', '0.2464']);
   // with e = 0.6 in the example, A leaves at exactly B's speed back from the wall
   assert.ok(near(collide(1, 1, 3, 0, 0.6).vA, -0.5 * collide(1, 1, 3, 0, 0.6).vB));
-  // the wrong values: the wall taken at full speed (Q 0.25 gives 0.5), and the other root of the quadratic is 2
-  assertThreshold('the wall at full speed', meetsAgainAfterWall(1, 5, 1), 0.5);
-  assert.ok(near((2 - 2) * (1 - 2 * 2), 0));
+  // the wrong values: B's velocity after the wall left positive (2m, 9m, wall 0.5 gives 0.1), and 7/5 with the 1 not taken away
+  assertThreshold('B kept positive after the wall', (e) => collide(2, 1, 9, 0, e).vA > 0.5 * collide(2, 1, 9, 0, e).vB + 1e-12, 0.1);
+  assertThreshold('the wall at full speed (flip question, m, 6m, wall 1)', meetsAgainAfterWall(1, 6, 1), 0.4);
+  assert.ok(near(7 / 5, 1.4));
   assert.ok(near(collide(1, 1, 8, 0, 0.125).vA, 0), 'A stops at e = 0.125');
   assertThreshold('exam 4 with B not turned round', (e) => collide(5, 1, 9, 0, e).vA > 0.2 * collide(5, 1, 9, 0, e).vB + 1e-12, 0.4);
 });
@@ -218,7 +219,7 @@ const questions = page.split(/(?=<div class="q[" ])/).slice(1).map((block) => {
 });
 const typed = questions.filter((q) => q.keys !== null);
 
-const q11 = runChain('Q 2, 4, 2 kg', [2, 4, 2], [9, 0, 0], [0.5, 0.5]);
+const q11 = runChain('Q 2, 4, 1 kg', [2, 4, 1], [9, 0, 0], [0.5, 0.5]);
 const q13 = runChain('Q 1, 4, 1 kg', [1, 4, 1], [10, 0, 0], [0.25, 0.6]);
 const q13Wrong = collide(4, collide(1, 10, 4, 0, 0.25).vB, 1, 0, 0.25).vA;
 const q14 = runChain('Q B moving', [4, 1, 6], [5, 2, 0], [0.5, 0.5], { firstPair: 0, steps: 2 });
@@ -229,8 +230,8 @@ const q33 = runChain('Q C left', [2, 2, 2], [4, 0, -2], [0.5, 0.6], { firstPair:
 const q42 = runChain('Q wall 0.25', [2, 1], [6, 0], [0.5], { wall: 0.25, steps: 3 });
 const q43 = meetAfterWall(1, 3, 2.4, 0.5);
 const q44 = meetAfterWall(0.5, 2.5, 1.5, 0.6);
-const mixed1 = runChain('mixed equal 0.2', [1, 1, 1], [10, 0, 0], [0.2, 0.2]);
-const mixed2 = runChain('mixed wall 0.6', [2, 2], [4, 0], [0.5], { wall: 0.6, steps: 3 });
+const mixed1 = runChain('mixed equal 0.2', [1, 1, 1], [12, 0, 0], [0.2, 0.2]);
+const mixed2 = runChain('mixed wall 0.6', [3, 2], [5, 0], [0.5], { wall: 0.6, steps: 3 });
 const mixed4 = runChain('mixed KE', [2, 1], [3, 0], [0.5], { wall: 0.5, steps: 2 });
 const exam1 = runChain('exam 1', [1, 1, 1], [1, 0, 0], [0.5, 0.5]);
 
@@ -249,7 +250,7 @@ const CASES = [
   { q: 'Particle A, of mass 5 kilograms, moves right at 3', keys: [collide(5, 3, 1, 0, 0.6).vB], wrongs: [0.6 * 3, collide(5, 3, 1, 0, -0.6).vB] },
   { q: 'fixed wall at right angles at 8', keys: [0.35 * 8], wrongs: [8 - 0.35 * 8] },
   // lesson 1
-  { q: 'masses 2 kilograms, 4 kilograms and 2 kilograms', keys: [q11.columns[2][2]], wrongs: [collide(4, 9, 2, 0, 0.5).vB] },
+  { q: 'masses 2 kilograms, 4 kilograms and 1 kilogram', keys: [q11.columns[2][2]], wrongs: [collide(4, 9, 1, 0, 0.5).vB] },
   { q: 'masses 1 kilogram, 4 kilograms and 1 kilogram', keys: [q13.columns[2][1]], wrongs: [q13Wrong] },
   { q: 'is ahead of it, moving right at 2', keys: [q14.columns[2][1]], wrongs: [-q14.columns[2][1]] },
   // lesson 2
@@ -265,30 +266,30 @@ const CASES = [
   { q: 'towards a fixed wall 2.4 metres away', keys: [q43.toMeet], wrongs: [q43.gap / (q43.back - 1)] },
   { q: 'towards a fixed wall 1.5 metres away', keys: [q44.fromWall], wrongs: [q44.back * (q44.gap / (q44.back - 0.5))] },
   // lesson 5
-  { q: 'particle B, of mass 5m', keys: [0.25], wrongs: [0.5] },
+  { q: 'particle B, of mass 9m', keys: [0.375], wrongs: [0.1] },
   { q: 'particle B, of mass 8m', keys: [0.2], wrongs: [0.125] },
-  { q: 'masses 4m, 2m and m', keys: [0.5], wrongs: [2] },
+  { q: 'masses 25m, 10m and 4m', keys: [0.4], wrongs: [1.4] },
   // lesson 6
-  { q: 'height of 2.5 metres onto', keys: [0.8 ** 2 * 2.5], wrongs: [0.8 * 2.5] },
+  { q: 'height of 10 metres onto', keys: [0.7 ** 2 * 10], wrongs: [0.7 * 10] },
   { q: 'height of 5 metres', keys: [5 * 0.36 ** 2], wrongs: [5 * 0.36] },
-  { q: 'height of 4 metres', keys: [bounceDistance(4, 0.6)], wrongs: [4 + (0.36 * 4) / (1 - 0.36)] },
+  { q: 'height of 7.2 metres', keys: [bounceDistance(7.2, 1 / 3)], wrongs: [7.2 + (7.2 / 9) / (1 - 1 / 9)] },
   { q: 'height of 1.6 metres', keys: [bounceTime(1.6, 0.75)], sig: true, wrongs: [threeSignificantFigures(Math.sqrt(3.2 / G) * (1 + 0.75 ** 2) / (1 - 0.75 ** 2))] },
   // flip it
-  { q: 'particle B, of mass 6m', keys: [0.25], wrongs: [] },
-  { q: 'collide again 1.5 seconds after', keys: [2], wrongs: [] },
+  { q: 'particle B, of mass 6m', keys: [0.25], wrongs: [0.4] },
+  { q: 'collide again 3 seconds after', keys: [4], wrongs: [9] },
   { q: 'height of 3.2 metres', keys: [Math.sqrt(0.8 / 3.2)], wrongs: [0.8 / 3.2] },
   { q: 'total distance of 10 metres', keys: [10 / (bounceDistance(1, 0.5))], wrongs: [10 * (1 - 0.25)] },
   // mixed review
-  { q: 'each of mass 1 kilogram', keys: [mixed1.last[2]], wrongs: [0.2 * 6] },
-  { q: 'each of mass 2 kilograms', keys: [mixed2.columns[3][0]], wrongs: [-mixed2.columns[3][0]] },
-  { q: 'height of 0.9 metres', keys: [bounceTime(0.9, 0.6)], sig: true, wrongs: [threeSignificantFigures(Math.sqrt(1.8 / G))] },
+  { q: 'each of mass 1 kilogram', keys: [mixed1.last[2]], wrongs: [0.2 * 7.2] },
+  { q: 'masses 3 kilograms and 2 kilograms, lie on a smooth floor', keys: [mixed2.columns[3][0]], wrongs: [-mixed2.columns[3][0]] },
+  { q: 'height of 3.6 metres', keys: [bounceTime(3.6, 0.4)], sig: true, wrongs: [threeSignificantFigures(Math.sqrt(7.2 / G))] },
   { q: 'Find the kinetic energy lost when B hits the wall', keys: [kinetic([1, mixed4.columns[1][1]]) - kinetic([1, mixed4.columns[2][1]])], wrongs: [0.5 * (mixed4.columns[1][1] + mixed4.columns[2][1]) ** 2] },
   // exam
   { q: '[2 marks] How many collisions', keys: [exam1.events.length], wrongs: [4] },
-  { q: 'immediately after it hits wall Q', keys: [0.5 * 4], wrongs: [4 / 0.5] },
-  { q: 'until it hits P again', keys: [3 / 4 + 3 / 2], wrongs: [3 / 4 + 3 / 4] },
-  { q: 'third impact with a wall', keys: [3 / 4 + 3 / 2 + 3 / 1], wrongs: [3 / 4 + 3 / 2 + 3 / 2] },
-  { q: 'kinetic energy lost in the first two impacts', keys: [kinetic([0.4, 4]) - kinetic([0.4, 1])], wrongs: [kinetic([0.4, 4]) - kinetic([0.4, 2])] },
+  { q: 'immediately after it hits the right wall', keys: [0.5 * 10], wrongs: [10 / 0.5] },
+  { q: 'until it hits the left wall again', keys: [5 / 10 + 5 / 5], wrongs: [5 / 10 + 5 / 10] },
+  { q: 'third impact with a wall', keys: [5 / 10 + 5 / 5 + 5 / 2.5], wrongs: [5 / 10 + 5 / 5 + 5 / 5] },
+  { q: 'kinetic energy lost in the first two impacts', keys: [kinetic([0.4, 10]) - kinetic([0.4, 2.5])], wrongs: [kinetic([0.4, 10]) - kinetic([0.4, 5])] },
   { q: 'as it first hits the floor', keys: [Math.sqrt(2.8 ** 2 + 2 * G * 2.1)], sig: true, wrongs: [threeSignificantFigures(dropSpeed(2.1))] },
   { q: 'reaches after the first bounce', keys: [(0.6 * 7) ** 2 / (2 * G)], sig: true, wrongs: [threeSignificantFigures(49 / (2 * G))] },
   { q: 'hits the floor for the second time', keys: [(7 - 2.8) / G + (2 * 0.6 * 7) / G], sig: true, wrongs: [threeSignificantFigures(Math.sqrt((2 * 2.1) / G) + (2 * 0.6 * dropSpeed(2.1)) / G)] },
@@ -352,7 +353,7 @@ test('the collisions behind the questions are all possible, and the chains end a
   assert.deepEqual(q32.events, ['AB', 'BC']);
   assert.deepEqual(exam1.events, ['AB', 'BC', 'AB']);
   assert.deepEqual(mixed1.events, ['AB', 'BC', 'AB']);
-  sameColumns([mixed1.last], [[3.04, 3.36, 3.6]], 'mixed 1');
+  sameColumns([mixed1.last], [[3.648, 4.032, 4.32]], 'mixed 1');
   assert.equal(q31.events.slice(0, 3).join(','), 'AB,BC,AB');
   assert.ok(q25.columns[2][0] < q25.columns[2][1], 'A does not catch B in the 2, 3, 1 kg question');
   // the exam question 1 fractions

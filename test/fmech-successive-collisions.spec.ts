@@ -10,7 +10,7 @@ import { test, expect } from './support/fixtures';
 const PAGE_PATH = '/courses/further-mechanics/successive-collisions.html';
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 
-const CHAIN_C = '.q:has-text("masses 2 kilograms, 4 kilograms and 2 kilograms")';
+const CHAIN_C = '.q:has-text("masses 2 kilograms, 4 kilograms and 1 kilogram")';
 const WALL_SIGN = '.q:has-text("Particle B moves right at 5 metres per second and hits a fixed wall")';
 const MEET_TIME = '.q:has-text("towards a fixed wall 2.4 metres away")';
 const LETTERS_A_OF_MASS_3M = '.q:has-text("Particle A, of mass 3m")';
@@ -27,10 +27,10 @@ test.describe('the successive collisions page marks answers as it promises', () 
   test.beforeEach(async ({ page }) => { await page.goto(PAGE_PATH); });
 
   test('the right answer is marked right, and using the wrong particle\'s velocity gets its own message', async ({ page }) => {
-    const q = await answer(page, CHAIN_C, '9');
+    const q = await answer(page, CHAIN_C, '10.8');
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('A&rsquo;s velocity'.replace('&rsquo;', '’'));
-    await expect(await answer(page, CHAIN_C, '4.5')).toHaveClass(/q-correct/);
+    await expect(await answer(page, CHAIN_C, '5.4')).toHaveClass(/q-correct/);
   });
 
   test('a wall answer with the wrong sign gets its own message', async ({ page }) => {

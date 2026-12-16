@@ -60,7 +60,7 @@ const SCENARIOS = {
   separateA: { mass: 2, velocity: [6, 1] }, separateB: { mass: 4, velocity: [-2, 3] }, separateAAfter: [-1, 5],
   checkSeparateA: { mass: 3, velocity: [2, 5] }, checkSeparateB: { mass: 2, velocity: [-3, 0] }, checkSeparateAAfter: [-1, 4],
   mixedA: { mass: 2, velocity: [5, 1] }, mixedB: { mass: 6, velocity: [0, 0] }, mixedAAfter: [-1, 1],
-  examA: { mass: 3, velocity: [4, 3] }, examB: { mass: 2, velocity: [0, 0] }, examAAfter: [1, 3],
+  examA: { mass: 3, velocity: [7, 3] }, examB: { mass: 4, velocity: [0, 0] }, examAAfter: [1, 3],
   examJoinA: { mass: 2.5, velocity: [6, 4] }, examJoinB: { mass: 1.5, velocity: [-2, 4] },
 };
 
@@ -73,7 +73,7 @@ const CASES = [
   { q: 'two shorter sides of 5 centimetres', keys: [degrees(Math.atan(5 / 12))], sig: true, wrongs: [threeSignificantFigures(degrees(Math.atan(12 / 5))), threeSignificantFigures(5 / 12)] },
   // lesson 1
   { q: 'skater of mass 60 kilograms', keys: [momentum(60, [2, 1.5])[1]], wrongs: [1.5, momentum(60, [2, 1.5])[0]] },
-  { q: 'Particle A, of mass 0.4 kilograms', keys: [plus(momentum(0.4, [5, 2]), momentum(0.6, [-3, 4]))[0]], wrongs: [momentum(0.4, [5, 2])[0], 0.4 * 5 + 0.6 * 3] },
+  { q: 'Particle A, of mass 0.4 kilograms', keys: [plus(momentum(0.4, [7, 2]), momentum(0.6, [-2, 4]))[0]], wrongs: [momentum(0.4, [7, 2])[0], 0.4 * 7 + 0.6 * 2] },
   { q: 'A particle of mass 4 kilograms has momentum', keys: [magnitude(scale(1 / 4, [6, -8]))], wrongs: [magnitude([6, -8])] },
   // lesson 2
   { q: 'A block of mass 2 kilograms', keys: [impulse(2, [3, 1], [7, -4])[1]], wrongs: [-impulse(2, [3, 1], [7, -4])[1], -4 - 1] },
@@ -92,13 +92,13 @@ const CASES = [
   { q: 'particle A of mass 3 kilograms has velocity (2', keys: [secondAfter(3, [2, 5], 2, [-3, 0], [-1, 4])[1]], wrongs: [3 * 5 - 3 * 4] },
   { q: 'particle A of mass 2 kilograms moves with velocity 9', keys: [magnitude(coalesced(2, [9, 0], 3, [0, 8]))], wrongs: [18 / 5 + 24 / 5] },
   // lesson 6
-  { q: 'A puck moves with velocity 7', keys: [turnedThrough([7, 0], [7, 3])], sig: true, wrongs: [threeSignificantFigures(90 - turnedThrough([7, 0], [7, 3]))] },
+  { q: 'A puck moves with velocity 6', keys: [turnedThrough([6, 0], [6, 5])], sig: true, wrongs: [threeSignificantFigures(90 - turnedThrough([6, 0], [6, 5]))] },
   { q: 'A puck has velocity (4<b>i</b> + <b>j</b>)', keys: [turnedThrough([4, 1], [3, 6])], sig: true, wrongs: [threeSignificantFigures(degrees(Math.atan(3 / 6)) - degrees(Math.atan(1 / 4)))] },
   { q: 'A puck of mass 2 kilograms slides with velocity 3', keys: [turnedThrough([3, 0], velocityAfter(2, [3, 0], [0, 10]))], sig: true, wrongs: [90, threeSignificantFigures(acuteAngleWithJAxis(velocityAfter(2, [3, 0], [0, 10])))] },
   // flip it
   { q: 'A particle of mass 0.5 kilograms has velocity (2<b>i</b>', keys: [2 - -3 / 0.5], wrongs: [2 + -3 / 0.5] },
   { q: 'A particle of mass 2.5 kilograms has velocity (4<b>i</b>', keys: [1 - -20 / 2.5], wrongs: [1 + -20 / 2.5] },
-  { q: 'particle A of mass 2.5 kilograms and particle B', keys: [(4 * 4 - 1.5 * 2) / 2.5], wrongs: [4 * 4 - 1.5 * 2] },
+  { q: 'particle A of mass 2 kilograms and particle B', keys: [(5 * 4 - 3 * 2) / 2], wrongs: [5 * 4 - 3 * 2] },
   { q: 'Find the mass of B, in kilograms', keys: [(2 * 6 - 1.2 * 2) / (2 * 1 + 1.2)], wrongs: [(2 * 6 - 1.2 * 2) / 2] },
   // mixed review
   { q: 'A sledge of mass 20 kilograms', keys: [magnitude(scale(1 / 20, plus([90, -120], [-30, 40])))], wrongs: [magnitude(scale(1 / 20, [90, -120])), magnitude(plus([90, -120], [-30, 40]))] },
@@ -106,9 +106,9 @@ const CASES = [
   { q: 'particle A of mass 2 kilograms moves with velocity (5', keys: [magnitude(scale(6, secondAfter(2, [5, 1], 6, [0, 0], [-1, 1])))], wrongs: [magnitude(secondAfter(2, [5, 1], 6, [0, 0], [-1, 1]))] },
   { q: 'before it hits a bat', keys: [turnedThrough([-4, 3], [4, 3])], sig: true, wrongs: [threeSignificantFigures(degrees(Math.atan(3 / 4)))] },
   // exam question 1
-  { q: 'impulse of the stick on the puck', keys: [impulse(0.17, [12, 0], [0, 9])[0]], wrongs: [-impulse(0.17, [12, 0], [0, 9])[0]] },
-  { q: 'Find the magnitude of the impulse, in newton seconds', keys: [magnitude(impulse(0.17, [12, 0], [0, 9]))], wrongs: [0.17 * (12 - 9)] },
-  { q: 'angle between the impulse and the original direction', keys: [direction(impulse(0.17, [12, 0], [0, 9]))], sig: true, wrongs: [threeSignificantFigures(acuteAngleWithIAxis(impulse(0.17, [12, 0], [0, 9])))] },
+  { q: 'impulse of the stick on the puck', keys: [impulse(0.17, [24, 0], [0, 7])[0]], wrongs: [-impulse(0.17, [24, 0], [0, 7])[0]] },
+  { q: 'Find the magnitude of the impulse, in newton seconds', keys: [magnitude(impulse(0.17, [24, 0], [0, 7]))], wrongs: [0.17 * (24 - 7)] },
+  { q: 'angle between the impulse and the original direction', keys: [direction(impulse(0.17, [24, 0], [0, 7]))], sig: true, wrongs: [threeSignificantFigures(acuteAngleWithIAxis(impulse(0.17, [24, 0], [0, 7])))] },
   // exam question 2
   { q: 'component of the common velocity', keys: [coalesced(2.5, [6, 4], 1.5, [-2, 4])[0]], wrongs: [momentum(2.5, [6, 4])[0] + momentum(1.5, [-2, 4])[0]] },
   { q: 'speed of the combined particle', keys: [magnitude(coalesced(2.5, [6, 4], 1.5, [-2, 4]))], wrongs: [3 + 4] },
@@ -118,9 +118,9 @@ const CASES = [
   { q: 'speed of the probe after the impulse', keys: [magnitude(velocityAfter(50, [-3, 2], scale(250 / magnitude([3, 4]), [3, 4])))], wrongs: [magnitude([3, 4])] },
   { q: 'angle the path of the probe turns through', keys: [turnedThrough([-3, 2], velocityAfter(50, [-3, 2], scale(250 / magnitude([3, 4]), [3, 4])))], sig: true, wrongs: [threeSignificantFigures(acuteAngleWithIAxis([-3, 2]))] },
   // exam question 4
-  { q: 'speed of B after the collision', keys: [magnitude(secondAfter(3, [4, 3], 2, [0, 0], [1, 3]))], wrongs: [2 * 4.5] },
-  { q: 'magnitude of the impulse of A on B, in newton seconds. Type', keys: [magnitude(scale(2, secondAfter(3, [4, 3], 2, [0, 0], [1, 3])))], wrongs: [4.5] },
-  { q: 'angle the path of A turns through', keys: [turnedThrough([4, 3], [1, 3])], sig: true, wrongs: [threeSignificantFigures(degrees(Math.atan(3 / 4)) - degrees(Math.atan(1 / 3)))] },
+  { q: 'speed of B after the collision', keys: [magnitude(secondAfter(3, [7, 3], 4, [0, 0], [1, 3]))], wrongs: [4 * 4.5] },
+  { q: 'magnitude of the impulse of A on B, in newton seconds. Type', keys: [magnitude(scale(4, secondAfter(3, [7, 3], 4, [0, 0], [1, 3])))], wrongs: [4.5] },
+  { q: 'angle the path of A turns through', keys: [turnedThrough([7, 3], [1, 3])], sig: true, wrongs: [threeSignificantFigures(degrees(Math.atan(3 / 7)) - degrees(Math.atan(1 / 3)))] },
 ];
 
 test('every typed-answer question on the page has a recomputed case, and every case is on the page', () => {
@@ -170,7 +170,7 @@ test('every faded blank is recomputed', () => {
   const lesson2 = impulse(0.02, [10, -5], [-2, 3]);
   const lesson4 = velocityAfter(0.4, [-3, 2], [2.4, -1.6]);
   const lesson5 = plus(momentum(1.5, [6, -2]), momentum(0.5, [-2, 8]));
-  const lesson7 = minus([5, -2], scale(1 / 0.6, [2.4, 1.8]));
+  const lesson7 = minus([6, -2], scale(1 / 0.6, [2.4, 1.8]));
   assert.deepEqual(fadedBlanks, [
     [exactText(momentum(0.3, [10, -4])[0]), exactText(momentum(0.3, [10, -4])[1])],
     [exactText(lesson2[0]), exactText(lesson2[1])],
@@ -211,7 +211,7 @@ test('the numbers printed in the examples, solutions and check-lines are the rec
     ...minus([4, 5], scale(1 / 0.3, [0.9, -1.2])), ...scale(6, [3, 1]), ...minus(scale(6, [3, 1]), momentum(2, [-4, 5])),
     ...scale(1 / 4, minus(scale(6, [3, 1]), momentum(2, [-4, 5]))),
     // spot the mistake
-    ...impulse(0.5, [3, 4], [-4, 3]), ...impulse(0.4, [5, 2], [-3, 6]), acuteAngleWithIAxis([6, 8]).toFixed(2),
+    ...impulse(0.5, [3, 4], [-4, 3]), ...impulse(0.4, [4, 2], [-3, 6]), acuteAngleWithIAxis([6, 8]).toFixed(2),
   ];
   for (const value of printed) {
     const text = typeof value === 'string' ? value : exactText(value);
@@ -249,7 +249,7 @@ test('every collision on the page conserves momentum in both directions and gain
   }
   assert.equal(exactText(kineticEnergy(2.5, [6, 4]) + kineticEnergy(1.5, [-2, 4]) - kineticEnergy(4, [3, 4])), '30');
   // the impulse in the last separation is along the line of centres only (i), as a smooth sphere gives
-  assert.deepEqual(scale(2, secondAfter(3, [4, 3], 2, [0, 0], [1, 3])), [9, 0]);
+  assert.deepEqual(scale(4, secondAfter(3, [7, 3], 4, [0, 0], [1, 3])), [18, 0]);
 });
 
 // ---- mark schemes, the page's claims, the figures ----------------------------------------------------------------
@@ -295,10 +295,10 @@ test('the figures are drawn from the numbers the page states', () => {
   assert.ok(turn.includes(`${turnedThrough([5, 2], [4, 4]).toFixed(1)}°`), 'the angle on the turn figure');
   // the exam figure carries only the given values and never an answer
   const puck = FIGURES['momentum-vectors-q-puck']();
-  assert.match(puck, /data-before="12,0" data-after="0,9"/);
+  assert.match(puck, /data-before="24,0" data-after="0,7"/);
   assert.match(puck, /data-hide-tick-labels|data-step="3"/);
   const words = puck.match(/<desc[^>]*>[\s\S]*?<\/desc>|<title>[\s\S]*?<\/title>/g)?.join(' ') ?? '';
-  for (const answer of ['2.04', '1.53', '2.55', '143', '36.9']) assert.doesNotMatch(words, new RegExp(`\\b${answer.replace('.', '\\.')}\\b`), `puck: ${answer}`);
+  for (const answer of ['4.08', '1.19', '4.25', '164', '16.3']) assert.doesNotMatch(words, new RegExp(`\\b${answer.replace('.', '\\.')}\\b`), `puck: ${answer}`);
 });
 
 test('the notation and wording rules of this page', () => {
@@ -317,7 +317,7 @@ test('the notation and wording rules of this page', () => {
   assert.equal(sample, '-4.6');
   assert.ok(!typed.some((q) => q.keys.some((key) => Number(key) === Number(sample))), 'the sample is not an answer');
   // a magnitude is a number, an angle is to 3 significant figures, and no answer uses g
-  assert.doesNotMatch(page, /9\.8/);
+  assert.doesNotMatch(page, /(?<![\d.])9\.8(?!\d)/);
   const angleQuestions = typed.filter((q) => /\bangle\b/.test(q.text) && /degrees/.test(q.text));
   assert.ok(angleQuestions.length >= 8);
   for (const q of angleQuestions) assert.match(q.text, /3 significant figures/, q.text.slice(0, 60));

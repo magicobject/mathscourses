@@ -42,10 +42,10 @@ export const FIGURES = {
   'momentum-vectors-q-puck': () => momentumTriangle({
     id: 'momentum-vectors-q-puck',
     title: 'An ice hockey puck that is deflected through a right angle',
-    desc: 'The i direction is to the right and the j direction is up. Two dashed arrows start at one point. The velocity before points along i and its speed is 12 metres per second. The velocity after points along j and its speed is 9 metres per second. The angle between the two arrows is a right angle.',
+    desc: 'The i direction is to the right and the j direction is up. Two dashed arrows start at one point. The velocity before points along i and its speed is 24 metres per second. The velocity after points along j and its speed is 7 metres per second. The angle between the two arrows is a right angle.',
     mode: 'turn',
-    before: { x: 12, y: 0, label: '12 m s^-1' },
-    after: { x: 0, y: 9, label: '9 m s^-1' },
+    before: { x: 24, y: 0, label: '24 m s^-1' },
+    after: { x: 0, y: 7, label: '7 m s^-1' },
     angleLabel: '90°',
     step: 3,
     hideTickLabels: true,
