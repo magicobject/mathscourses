@@ -80,10 +80,11 @@ const MJ = (joules) => joules / 1e6;
 const PLANET_8_9 = { g: 8.9, R: 6.1e6 };
 const PLANET_2_4 = { g: 2.4, R: 2.6e6 };
 const PLANET_7_2 = { g: 7.2, R: 5.5e6 };
-const PLANET_4_8 = { g: 4.8, R: 2.4e6 };
+const PLANET_4_5 = { g: 4.5, R: 3.1e6 };
+const PLANET_5_5 = { g: 5.5, R: 3.8e6 }; // worked example: released from rest at 2R
 const PLANET_5_2 = { g: 5.2, R: 3.0e6 };
 const PLANET_6_4 = { g: 6.4, R: 4.5e6 };
-const SMALL = { g: 5, R: 2e6 };
+const SMALL = { g: 5, R: 2.8e6 };
 const EXAM4_U = launchFor(MOON, 5 * MOON.R);
 
 // Each case: the key by a closed form, the same key by the numerical route where there is one, and the slips' values.
@@ -96,15 +97,15 @@ const CASES = [
   { q: 'weight, in newtons, of a 15 kg', key: 15 * 9.8, sig: true, wrongs: [15] },
   // lesson 1
   { q: 'weighs 72 newtons', key: 72 / 25, wrongs: [72 / 5] },
-  { q: 'A 20 kg mass is taken to a height', key: (20 * 9.8) / 4, sig: true, wrongs: [196, 98] },
+  { q: 'A 30 kg mass is taken to a height', key: (30 * 9.8) / 16, sig: true, wrongs: [294, 73.5, sf3((30 * 9.8) / 9)] },
   { q: 'one sixteenth', key: 4, wrongs: [3, 16] },
   // lesson 2
-  { q: 'radius 2*10^6 metres and g=5', key: SMALL.g * (SMALL.R / 5e6) ** 2, wrongs: [SMALL.g * (SMALL.R / 5e6), 3 * SMALL.g * (SMALL.R / 5e6) ** 2] },
+  { q: 'radius 2.8*10^6 metres and g=5', key: SMALL.g * (SMALL.R / 7e6) ** 2, wrongs: [SMALL.g * (SMALL.R / 7e6), 3 * SMALL.g * (SMALL.R / 7e6) ** 2] },
   { q: '400 kg lander', key: (400 * MOON.g) / 4, wrongs: [400 * MOON.g, (400 * MOON.g) / 2] },
   { q: 'height of 9.6*10^6 metres above', key: EARTH.g * (EARTH.R / (EARTH.R + 9.6e6)) ** 2, sig: true, wrongs: [sf3(EARTH.g * (EARTH.R / 9.6e6) ** 2)] },
   { q: 'at x=2R is 30 newtons', key: 30 * 4, wrongs: [60] },
   // lesson 3
-  { q: 'at 9000 metres per second', key: speedAt(EARTH, 9000, 1.5 * EARTH.R), sig: true, numeric: fly(EARTH, EARTH.R, 9000, 1.5 * EARTH.R).v, wrongs: [sf3(sqrt(9000 ** 2 - 2 * 9.8 * 3.2e6))] },
+  { q: 'at 9000 metres per second', key: speedAt(EARTH, 9000, 1.5 * EARTH.R), sig: true, numeric: fly(EARTH, EARTH.R, 9000, 1.5 * EARTH.R).v, wrongs: [sf3(sqrt(9000 ** 2 - 2 * 9.8 * 3.2e6)), '4270'] },
   { q: 'at 2100 metres per second', key: speedAt(MOON, 2100, 2 * MOON.R), sig: true, numeric: fly(MOON, MOON.R, 2100, 2 * MOON.R).v, wrongs: [sf3(sqrt(2100 ** 2 - MOON.g * MOON.R / 2))] },
   // lesson 4
   { q: 'u^2=1.5 g R', key: 1 / (1 - 1.5 / 2), wrongs: [3] },
@@ -112,7 +113,7 @@ const CASES = [
   { q: 'at 7000 metres per second', key: km(greatestDistance(EARTH, 7000)), sig: true, numeric: km(fly(EARTH, EARTH.R, 7000).x), wrongs: [sf3(km(greatestDistance(EARTH, 7000) - EARTH.R))] },
   // lesson 5
   { q: 'radius 6.1*10^6 metres and g=8.9', key: escapeSpeed(PLANET_8_9), sig: true, wrongs: [sf3(sqrt(PLANET_8_9.g * PLANET_8_9.R))] },
-  { q: 'at 12 000 metres per second', key: sqrt(12000 ** 2 - 2 * EARTH.g * EARTH.R), sig: true, wrongs: [12000 - escapeSpeed(EARTH)] },
+  { q: 'at 11 500 metres per second', key: sqrt(11500 ** 2 - 2 * EARTH.g * EARTH.R), sig: true, wrongs: [11500 - escapeSpeed(EARTH)] },
   { q: 'at exactly the escape speed', key: speedAt(EARTH, escapeSpeed(EARTH), 4 * EARTH.R), sig: true, numeric: fly(EARTH, EARTH.R, escapeSpeed(EARTH), 4 * EARTH.R).v, wrongs: [escapeSpeed(EARTH) / 4] },
   // lesson 6
   { q: 'A 4 kg mass is lifted', key: MJ(work(EARTH, 4, 1.25 * EARTH.R)), sig: true, numeric: MJ(numericalWork(EARTH, 4, EARTH.R, EARTH.R + 1.6e6)), wrongs: [sf3(MJ(4 * 9.8 * 1.6e6))] },
@@ -124,20 +125,20 @@ const CASES = [
   { q: 'in a circle of radius 5R', key: orbitSpeed(EARTH, 5 * EARTH.R), sig: true, wrongs: [sf3(sqrt(EARTH.g * EARTH.R))] },
   // flip it
   { q: 'escape speed 3000 metres per second', key: km(3000 ** 2 / (2 * 2.5)), wrongs: [km(3000 ** 2 / 2.5)] },
-  { q: 'one Moon radius above the surface. Find its launch speed', key: launchFor(MOON, 2 * MOON.R), sig: true, numeric: launchFor(MOON, fly(MOON, MOON.R, launchFor(MOON, 2 * MOON.R)).x), wrongs: [sf3(sqrt(2 * MOON.g * MOON.R))] },
+  { q: 'two Moon radii above the surface. Find its launch speed', key: launchFor(MOON, 3 * MOON.R), sig: true, numeric: launchFor(MOON, fly(MOON, MOON.R, launchFor(MOON, 3 * MOON.R)).x), wrongs: [sf3(sqrt(2 * MOON.g * 2 * MOON.R))] },
   { q: 'greatest distance of 6R', key: launchFor(EARTH, 6 * EARTH.R), sig: true, wrongs: [sf3(launchFor(EARTH, 7 * EARTH.R))] },
   // mixed review
   { q: 'radius 5.5*10^6 metres and g=7.2', key: escapeSpeed(PLANET_7_2), sig: true, wrongs: [sf3(sqrt(PLANET_7_2.g * PLANET_7_2.R))] },
-  { q: '60 kg mass', key: (60 * 9.8) / 9, sig: true, wrongs: [sf3((60 * 9.8) / 4)] },
+  { q: '70 kg mass', key: (70 * 9.8) / 16, sig: true, wrongs: [sf3((70 * 9.8) / 9)] },
   { q: 'at 6000 metres per second. Find its greatest height', key: km(greatestDistance(EARTH, 6000) - EARTH.R), sig: true, numeric: km(fly(EARTH, EARTH.R, 6000).x - EARTH.R), wrongs: [sf3(km(6000 ** 2 / (2 * 9.8)))] },
-  { q: 'released from rest at 5R', key: sqrt(2 * PLANET_4_8.g * PLANET_4_8.R * (1 - 1 / 5)), sig: true, numeric: -fly(PLANET_4_8, 5 * PLANET_4_8.R, -1e-9, PLANET_4_8.R).v, wrongs: [sf3(sqrt(2 * PLANET_4_8.g * 4 * PLANET_4_8.R))] },
+  { q: 'released from rest at 5R', key: sqrt(2 * PLANET_4_5.g * PLANET_4_5.R * (1 - 1 / 5)), sig: true, numeric: -fly(PLANET_4_5, 5 * PLANET_4_5.R, -1e-9, PLANET_4_5.R).v, wrongs: [sf3(sqrt(2 * PLANET_4_5.g * 4 * PLANET_4_5.R))] },
   // exam
-  { q: 'R=3.0*10^6 metres and g=5.2', key: sqrt(1.5 * PLANET_5_2.g * PLANET_5_2.R), sig: true, numeric: -fly(PLANET_5_2, 4 * PLANET_5_2.R, -1e-9, PLANET_5_2.R).v, wrongs: [sf3(sqrt(2 * PLANET_5_2.g * 3 * PLANET_5_2.R))] },
+  { q: 'R=3.0*10^6 metres and g=5.2', key: sqrt(1.5 * PLANET_5_2.g * PLANET_5_2.R), sig: true, numeric: -fly(PLANET_5_2, 4 * PLANET_5_2.R, -1e-9, PLANET_5_2.R).v, wrongs: [sf3(sqrt(2 * PLANET_5_2.g * 3 * PLANET_5_2.R)), '9680'] },
   { q: 'Find the greatest height of the particle', key: km(greatestDistance(EARTH, 8400) - EARTH.R), sig: true, numeric: km(fly(EARTH, EARTH.R, 8400).x - EARTH.R), wrongs: [sf3(km(greatestDistance(EARTH, 8400)))] },
   { q: 'pull is {m:m g} all the way up'.replace(/\{m:|\}/g, ''), key: km(8400 ** 2 / (2 * 9.8)), sig: true, wrongs: [sf3(km(8400 ** 2 / 9.8))] },
   { q: 'find the escape speed of the planet', key: escapeSpeed(PLANET_6_4), sig: true, wrongs: [sf3(sqrt(PLANET_6_4.g * PLANET_6_4.R))] },
   { q: 'surface at 6000 metres per second. Find its speed at', key: speedAt(PLANET_6_4, 6000, 2 * PLANET_6_4.R), sig: true, numeric: fly(PLANET_6_4, PLANET_6_4.R, 6000, 2 * PLANET_6_4.R).v, wrongs: [sf3(sqrt(6000 ** 2 - PLANET_6_4.g * PLANET_6_4.R / 2))] },
-  { q: '200 kg probe', key: MJ(work(PLANET_6_4, 200, 2 * PLANET_6_4.R)), numeric: MJ(numericalWork(PLANET_6_4, 200, PLANET_6_4.R, 2 * PLANET_6_4.R)), wrongs: [MJ(200 * 6.4 * 4.5e6)] },
+  { q: 'The body in part (b) keeps rising', key: km(greatestDistance(PLANET_6_4, 6000) - PLANET_6_4.R), numeric: km(fly(PLANET_6_4, PLANET_6_4.R, 6000).x - PLANET_6_4.R), wrongs: [km(greatestDistance(PLANET_6_4, 6000))] },
   { q: 'Find U, to 3 significant figures', key: EXAM4_U, sig: true, numeric: launchFor(MOON, fly(MOON, MOON.R, EXAM4_U).x), wrongs: [sf3(launchFor(MOON, 6 * MOON.R))] },
   { q: 'height of one Moon radius above the surface, in metres', key: speedAt(MOON, EXAM4_U, 2 * MOON.R), sig: true, numeric: fly(MOON, MOON.R, EXAM4_U, 2 * MOON.R).v, wrongs: [sf3(EXAM4_U)] },
 ];
@@ -189,7 +190,7 @@ test('every faded blank is recomputed', () => {
     [exactText((2 * PLANET_2_4.g * PLANET_2_4.R) / 1e6), sf3(escapeSpeed(PLANET_2_4))],
     [exactText(MJ(work(MARS, 10, 2 * MARS.R))), exactText(MJ(10 * MARS.g * MARS.R))],
     [exactText((MARS.g * MARS.R) / 2 / 1e6), sf3(orbitSpeed(MARS, 2 * MARS.R))],
-    [exactText(km(8400 ** 2 / 12))],
+    [exactText(km(6600 ** 2 / 12))],
   ]);
   for (const value of [MARS.g * (3.4 / 5.0) ** 2, speedAt(MARS, 4000, 2 * MARS.R), km(greatestDistance(MARS, 3000) - MARS.R), escapeSpeed(PLANET_2_4), orbitSpeed(MARS, 2 * MARS.R)]) {
     const digits = value / 10 ** (Math.floor(Math.log10(value)) - 2);
@@ -210,6 +211,9 @@ test('the worked examples are right', () => {
   assert.equal(greatestDistance({ g: 1, R: 1 }, 1), 2, 'u^2 = gR reaches 2R');
   assert.equal(escapeSpeed(EARTH), 11200);
   near(escapeSpeed(MARS), 5015.97, 'Mars escape speed', 1e-5);
+  near(sqrt(PLANET_5_5.g * PLANET_5_5.R), 4571.65, 'released from rest at 2R, closed form', 1e-5);
+  near(-fly(PLANET_5_5, 2 * PLANET_5_5.R, -1e-9, PLANET_5_5.R).v, 4571.65, 'released from rest at 2R, numerically', 1e-4);
+  assert.equal(sf3(4571.65), '4570');
   near(work(EARTH, 2, EARTH.R + 1000), 19596.94, 'the small height', 1e-6);
   near(numericalWork(EARTH, 2, EARTH.R, EARTH.R + 1000), 19596.94, 'the small height, numerically', 1e-6);
   near(work(EARTH, 1000, 3 * EARTH.R), 4.18133e10, 'to 3R', 1e-5);
@@ -270,7 +274,7 @@ test('the scaffolding plan is carried out in order', () => {
   assert.ok(at('<h2>2. Finding the constant') < at('{m:k=m g R^2}'));
   at('Nothing needs to be looked up');
   // (c) the equation of motion, outwards positive, the force negative; (d) v dv/dx integrated with limits
-  assert.ok(at('{m:m v frac(dv, dx)=-frac(m g R^2, x^2)}. The minus sign') < at('{m:int(u, v) v dv=int(R, x) -frac(g R^2, x^2) dx}'));
+  assert.ok(at('{m:m v frac(dv, dx)=-frac(m g R^2, x^2)}. The minus sign') < at('{m:int(u, v) w dw=int(R, x) -frac(g R^2, s^2) ds}'));
   // (e) the greatest distance where v = 0; (f) the escape speed as a limit; (g) mgh as the approximation
   assert.ok(at('<h2>4. The greatest distance reached</h2>') < at('<h2>5. Escape speed</h2>'));
   at('As {m:x} grows without limit, {m:v^2} tends to {m:u^2-2 g R}');

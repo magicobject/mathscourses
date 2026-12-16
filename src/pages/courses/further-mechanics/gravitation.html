@@ -16,9 +16,10 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Mechanics</a> <span aria-hidden="true">/</span> <span>Newton&rsquo;s law of gravitation</span></nav>
     {page-facts}
     <p><b>Which way is positive.</b> Every body on this page moves along a straight line through the centre {m:O} of a planet. Its distance {m:x} is measured from the centre {m:O}, not from the surface, and the positive direction is away from {m:O}: outwards. The pull of the planet points towards {m:O}, so in an equation of motion it is negative.</p>
-    <p><b>The letters on this page.</b> {m:R} is the radius of the planet in metres; on this page it is never a normal reaction (no normal reaction appears). {m:x} is the distance of a body from the centre {m:O}, in metres, and {m:h} is a height above the surface, so {m:x=R+h}. {m:m} is the mass of the body in kilograms. {m:g} is the acceleration due to gravity <i>at the surface</i> of the planet, in metres per second squared: 9.8 for the Earth, and given in the question for any other planet. {m:k} is the constant in the inverse square law. {m:u} is the speed at the surface, {m:U} a launch speed to be found, and {m:v} the speed at distance {m:x}, all in metres per second. {m:c} is a constant of integration. The pull of the planet is written in words, or as its size {m:frac(k, x^2)}. A body is called {m:A} where it needs a name. In the warm-up, {m:r} is the radius of a circle. One kilometre is 1000 metres, and one megajoule (MJ) is {m:10^6} joules.</p>
+    <p><b>The letters on this page.</b> {m:R} is the radius of the planet in metres; on this page it is never a normal reaction (no normal reaction appears). {m:x} is the distance of a body from the centre {m:O}, in metres, and {m:h} is a height above the surface, so {m:x=R+h}. {m:m} is the mass of the body in kilograms. {m:g} is the acceleration due to gravity <i>at the surface</i> of the planet, in metres per second squared: 9.8 for the Earth, and given in the question for any other planet. {m:k} is the constant in the inverse square law. {m:u} is the speed at the surface, {m:U} a launch speed to be found, and {m:v} the speed at distance {m:x}, all in metres per second. {m:c} is a constant of integration. In one derivation {m:w} and {m:s} stand for the speed and the distance while integrating, so that {m:v} and {m:x} can be the limits. The pull of the planet is written in words, or as its size {m:frac(k, x^2)}. A body is called {m:A} where it needs a name. In the warm-up, {m:r} is the radius of a circle. One kilometre is 1000 metres, and one megajoule (MJ) is {m:10^6} joules.</p>
     <p><b>The Earth.</b> Take the radius of the Earth as {m:6.4*10^6} metres (6400 kilometres) and {m:g=9.8} at its surface. Ignore air resistance and the turning of the planet everywhere on this page.</p>
     <p><b>The Moon.</b> Where a question is about the Moon, take its radius as {m:1.7*10^6} metres and {m:g=1.6} at its surface.</p>
+    <p><b>Other planets.</b> A planet with no name is made up for the question: its radius and {m:g} are given.</p>
     {/page-facts}
   </div>
 </section>
@@ -115,14 +116,15 @@
       </ul>
       <div class="solution"><p>The distance is 5 times as far, so the pull is {m:frac(72, 25)=2.88} newtons.</p></div>
     </div>
-    <div class="q" data-answers="49.0" data-mode="value">
-      <p class="qtext">A 20 kg mass is taken to a height of {m:6.4*10^6} metres above the surface of the Earth. Find the pull of the Earth on it there, in newtons, to 3 significant figures.</p>
+    <div class="q" data-answers="18.4" data-mode="value">
+      <p class="qtext">A 30 kg mass is taken to a height of {m:1.92*10^7} metres above the surface of the Earth. Find the pull of the Earth on it there, in newtons, to 3 significant figures.</p>
       <ol class="ladder"><li>Find its weight on the surface first.</li><li>Its distance from the centre is the radius plus the height. How many Earth radii is that?</li></ol>
       <ul class="wrong">
-        <li data-if="196">That is its weight on the surface. Up there it is further from the centre, so the pull is smaller.</li>
-        <li data-if="98">That halves the weight because the distance doubled. The pull falls with the square of the distance.</li>
+        <li data-if="294">That is its weight on the surface. Up there it is further from the centre, so the pull is smaller.</li>
+        <li data-if="73.5">That divides by the number of radii. The pull falls with the <i>square</i> of the distance.</li>
+        <li data-if="32.7">That uses the height as a distance from the centre. Add the radius to the height first.</li>
       </ul>
-      <div class="solution"><p>On the surface it weighs {m:20*9.8=196} newtons. It is at {m:x=2R}, twice as far from the centre, so the pull is {m:frac(196, 4)=49.0} newtons.</p></div>
+      <div class="solution"><p>On the surface it weighs {m:30*9.8=294} newtons. The distance from the centre is {m:6.4*10^6+1.92*10^7=2.56*10^7} metres, which is {m:x=4R}, so the pull is {m:frac(294, 16)=18.375}, which is 18.4 newtons.</p></div>
     </div>
     <div class="q" data-answers="4" data-mode="value">
       <p class="qtext">At what distance from the centre of a planet, as a multiple of the radius {m:R}, is the pull on a body one sixteenth of its weight on the surface? Give the multiple exactly.</p>
@@ -191,7 +193,7 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: finding the constant</h2>
     <div class="q" data-answers="0.8" data-mode="value">
-      <p class="qtext">A planet has radius {m:2*10^6} metres and {m:g=5} at its surface. A 3 kg body is at {m:x=5*10^6} metres. Find its acceleration due to the planet&rsquo;s pull, in metres per second squared, exactly.</p>
+      <p class="qtext">A planet has radius {m:2.8*10^6} metres and {m:g=5} at its surface. A 3 kg body is at {m:x=7*10^6} metres. Find its acceleration due to the planet&rsquo;s pull, in metres per second squared, exactly.</p>
       <ol class="ladder"><li>The acceleration is {m:g(frac(R, x))^2}, whatever the mass.</li><li>Find {m:frac(R, x)} and square it before multiplying by {m:g}.</li></ol>
       <ul class="wrong">
         <li data-if="2">That uses {m:frac(R, x)} without squaring it. The law is an inverse square.</li>
@@ -248,6 +250,7 @@
         <li>Integrate both sides with respect to {m:x}, from the surface ({m:x=R}, speed {m:u}) to distance {m:x} (speed {m:v}): {m:[frac(1, 2)v^2]=[frac(g R^2, x)]}, each side with its own limits.</li>
         <li>That gives {m:frac(1, 2)v^2-frac(1, 2)u^2=g R^2(frac(1, x)-frac(1, R))}, so {m:v^2=u^2-2 g R^2(frac(1, R)-frac(1, x))}.</li>
         <li>Check the sign: as {m:x} grows, {m:frac(1, x)} falls, the bracket grows, and {m:v} gets smaller. A body moving outwards slows down.</li>
+        <li>The equation holds whichever way the body moves. The pull points towards {m:O} either way, so the minus sign comes from the direction of the pull, not of the velocity. A body moving inwards has a negative {m:v}, and the same formula gives {m:v^2}.</li>
       </ul>
     </div>
     <figure class="figure-lg">{fig:gravitation-rising}<figcaption>Leaving the surface at speed {m:u} (dashed), the body is at distance {m:x} with speed {m:v}, and the pull {m:frac(m g R^2, x^2)} (solid) points back towards {m:O}.</figcaption></figure>
@@ -257,9 +260,14 @@
       <ol class="steps"><li>{m:x=1.28*10^7} metres is {m:2R}, so {m:frac(1, R)-frac(1, x)=frac(1, 2R)}.</li><li>So {m:2 g R^2(frac(1, R)-frac(1, x))=2 g R^2*frac(1, 2R)=g R=9.8*6.4*10^6=6.272*10^7}.</li><li>{m:v^2=6.4*10^7-6.272*10^7=1.28*10^6}, and {m:v=1131.37}, which is 1130 metres per second.</li></ol>
     </div>
     <div class="worked">
+      <h3>Worked example: released from rest and falling in</h3>
+      <p>A planet has radius {m:3.8*10^6} metres and {m:g=5.5} at its surface. A body is released from rest at {m:x=2R} and falls straight towards the planet. Find its speed when it reaches the surface, to 3 significant figures.</p>
+      <ol class="steps"><li>Outwards is positive, so the body moves inwards and {m:v} is negative. The equation of motion is the same: {m:v frac(dv, dx)=-frac(g R^2, x^2)}.</li><li>Integrate from {m:x=2R}, where {m:v=0}, to {m:x=R}: {m:frac(1, 2)v^2=g R^2(frac(1, R)-frac(1, 2R))=frac(1, 2)g R}, so {m:v^2=g R=5.5*3.8*10^6=2.09*10^7}.</li><li>{m:v=-4571.65}, so the speed is 4570 metres per second, inwards.</li></ol>
+    </div>
+    <div class="worked">
       <h3>Worked example: the formula from the start</h3>
       <p>A body leaves the surface of a planet moving straight outwards at speed {m:u}. Show that its speed {m:v} at distance {m:x} from the centre satisfies {m:v^2=u^2-2 g R^2(frac(1, R)-frac(1, x))}.</p>
-      <ol class="steps"><li>Positive outwards, the only force is the pull, {m:frac(m g R^2, x^2)} inwards: {m:m v frac(dv, dx)=-frac(m g R^2, x^2)}.</li><li>Divide by {m:m} and integrate: {m:int(u, v) v dv=int(R, x) -frac(g R^2, x^2) dx}.</li><li>{m:frac(1, 2)v^2-frac(1, 2)u^2=[frac(g R^2, x)]_R^x=frac(g R^2, x)-g R}.</li><li>Double and rearrange: {m:v^2=u^2-2 g R^2(frac(1, R)-frac(1, x))}.</li></ol>
+      <ol class="steps"><li>Positive outwards, the only force is the pull, {m:frac(m g R^2, x^2)} inwards: {m:m v frac(dv, dx)=-frac(m g R^2, x^2)}.</li><li>Divide by {m:m} and integrate: {m:int(u, v) w dw=int(R, x) -frac(g R^2, s^2) ds}.</li><li>{m:frac(1, 2)v^2-frac(1, 2)u^2=[frac(g R^2, s)]_R^x=frac(g R^2, x)-g R}.</li><li>Double and rearrange: {m:v^2=u^2-2 g R^2(frac(1, R)-frac(1, x))}.</li></ol>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
@@ -274,9 +282,9 @@
     <h2>Check your knowledge: speed in terms of distance</h2>
     <div class="q" data-answers="6260" data-mode="value">
       <p class="qtext">A body is fired straight up from the surface of the Earth at 9000 metres per second. Find its speed at a height of half an Earth radius above the surface, in metres per second, to 3 significant figures.</p>
-      <ol class="ladder"><li>A height of half a radius means {m:x=1.5R}. Find {m:frac(1, R)-frac(1, x)} as a fraction of {m:frac(1, R)}.</li><li>Use {m:v^2=u^2-2 g R^2(frac(1, R)-frac(1, x))}.</li></ol>
+      <ol class="ladder"><li>Add the height to the radius to get {m:x} as a multiple of {m:R}. Then write {m:frac(1, R)-frac(1, x)} as a multiple of {m:frac(1, R)}.</li><li>Use {m:v^2=u^2-2 g R^2(frac(1, R)-frac(1, x))}.</li></ol>
       <ul class="wrong">
-        <li data-if="4280">That uses {m:v^2=u^2-2 g h} with {m:g=9.8} all the way up. The pull is weaker higher up, so the body slows down less.</li>
+        <li data-if="4280;4270">That uses {m:v^2=u^2-2 g h} with {m:g=9.8} all the way up. The pull is weaker higher up, so the body slows down less.</li>
       </ul>
       <div class="solution"><p>{m:frac(1, R)-frac(1, 1.5R)=frac(1, 3R)}, so {m:v^2=8.1*10^7-frac(2, 3)g R=8.1*10^7-4.18133*10^7=3.91867*10^7}, and {m:v=6259.93}, which is 6260 metres per second.</p></div>
     </div>
@@ -319,7 +327,7 @@
       <p><b>Key idea:</b> the greatest distance from the centre is where {m:v=0}.</p>
       <ul class="tick">
         <li>{m:0=u^2-2 g R^2(frac(1, R)-frac(1, x))} gives {m:frac(1, x)=frac(1, R)-frac(u^2, 2 g R^2)}.</li>
-        <li>Solve for {m:frac(1, x)} first, then turn it upside down. Then {m:x=frac(2 g R^2, 2 g R-u^2)}.</li>
+        <li>Solve for {m:frac(1, x)} as a single fraction first, then swap its numerator and denominator. Then {m:x=frac(2 g R^2, 2 g R-u^2)}.</li>
         <li>The greatest <i>height</i> above the surface is {m:x-R}. Read the question to see which it asks for.</li>
         <li>This only works when {m:u^2} is less than {m:2 g R}. Lesson 5 is about what happens otherwise.</li>
       </ul>
@@ -347,7 +355,7 @@
     <h2>Check your knowledge: the greatest distance</h2>
     <div class="q" data-answers="4" data-mode="value">
       <p class="qtext">A body leaves the surface of a planet straight outwards with {m:u^2=1.5 g R}. Find its greatest distance from the centre as a multiple of {m:R}, exactly.</p>
-      <ol class="ladder"><li>Put {m:v=0} and {m:u^2=1.5 g R} into the speed formula and find {m:frac(1, x)}.</li><li>Turn {m:frac(1, x)} upside down.</li></ol>
+      <ol class="ladder"><li>Put {m:v=0} and {m:u^2=1.5 g R} into the speed formula and find {m:frac(1, x)}.</li><li>Swap the numerator and denominator of {m:frac(1, x)}.</li></ol>
       <ul class="wrong">
         <li data-if="3">That is the greatest height above the surface. The question asks for the distance from the centre.</li>
       </ul>
@@ -435,13 +443,13 @@
       </ul>
       <div class="solution"><p>{m:sqrt(2*8.9*6.1*10^6)=sqrt(1.0858*10^8)=10420.2}, which is 10400 metres per second.</p></div>
     </div>
-    <div class="q" data-answers="4310" data-mode="value">
-      <p class="qtext">A body is fired straight up from the surface of the Earth at 12 000 metres per second. Find the speed it tends to as it gets very far away, in metres per second, to 3 significant figures.</p>
+    <div class="q" data-answers="2610" data-mode="value">
+      <p class="qtext">A body is fired straight up from the surface of the Earth at 11 500 metres per second. Find the speed it tends to as it gets very far away, in metres per second, to 3 significant figures.</p>
       <ol class="ladder"><li>As {m:x} grows, what does {m:frac(1, x)} tend to?</li><li>So {m:v^2} tends to {m:u^2-2 g R}.</li></ol>
       <ul class="wrong">
-        <li data-if="800">That subtracts the escape speed from the launch speed. It is the squares that subtract.</li>
+        <li data-if="300">That subtracts the escape speed from the launch speed. It is the squares that subtract.</li>
       </ul>
-      <div class="solution"><p>{m:v^2} tends to {m:1.44*10^8-1.2544*10^8=1.856*10^7}, so {m:v} tends to {m:4308.13}, which is 4310 metres per second.</p></div>
+      <div class="solution"><p>{m:v^2} tends to {m:1.3225*10^8-1.2544*10^8=6.81*10^6}, so {m:v} tends to {m:2609.60}, which is 2610 metres per second.</p></div>
     </div>
     <div class="q" data-answers="5600" data-mode="value">
       <p class="qtext">A body is fired straight up from the surface of the Earth at exactly the escape speed. Find its speed when it is {m:4R} from the centre, in metres per second, to 3 significant figures.</p>
@@ -477,17 +485,17 @@
 <section>
   <div class="wrap narrow">
     <h2>6. Work against gravity, and why {m:m g h} is only for small heights</h2>
-    <p><b>An example first.</b> Lifting a body through a height {m:h} in a constant pull {m:m g} takes work {m:m g h}: the area of a rectangle under the force graph. With the inverse square law the pull gets weaker as the body rises, so the area under the graph is less than the rectangle. For a mountain the difference is tiny; for a satellite it is not.</p>
+    <p><b>An example first.</b> Lifting a body through a height {m:h} in a constant pull {m:m g} takes work {m:m g h}. In lesson 3 a body fired up from the surface slowed from speed {m:u} to speed {m:v}, with {m:v^2=u^2-2 g R^2(frac(1, R)-frac(1, x))}. Multiply by {m:frac(1, 2)m} and rearrange: {m:frac(1, 2)m u^2-frac(1, 2)m v^2=m g R^2(frac(1, R)-frac(1, x))}. The kinetic energy the body lost is the work done against the pull (the work-energy principle, from Further Mechanics 1). With the inverse square law the pull gets weaker as the body rises, so this is less than {m:m g h}. For a mountain the difference is tiny; for a satellite it is not.</p>
     <div class="key">
-      <p><b>Key idea:</b> the work done against the pull is the area under the graph of the pull against distance.</p>
+      <p><b>Key idea:</b> the work done against the pull is the kinetic energy lost, which lesson 3 gives.</p>
       <ul class="tick">
-        <li>From the surface to distance {m:x}: {m:int(R, x) frac(m g R^2, x^2) dx=m g R^2(frac(1, R)-frac(1, x))}.</li>
+        <li>From the surface to distance {m:x}, the work is {m:frac(1, 2)m u^2-frac(1, 2)m v^2=m g R^2(frac(1, R)-frac(1, x))}.</li>
         <li>With {m:x=R+h} this is {m:frac(m g R h, R+h)=m g h*frac(R, R+h)}. The factor {m:frac(R, R+h)} is less than 1.</li>
         <li>When {m:h} is small next to {m:R}, {m:frac(R, R+h)} is very close to 1, and the work is very close to {m:m g h}. So the old formula is the new one&rsquo;s approximation for small heights.</li>
-        <li>This is lesson 3 again, as energy: the kinetic energy lost, {m:frac(1, 2)m u^2-frac(1, 2)m v^2}, is the work done against the pull.</li>
+        <li>Beyond the specification: the same work is the area under the graph of the pull against distance, {m:int(R, x) frac(m g R^2, s^2) ds}. You do not need to integrate a force to get it: lesson 3 has already done the work.</li>
       </ul>
     </div>
-    <figure class="figure-lg">{fig:gravitation-work}<figcaption>The pull of the Earth on a 1 kg mass against its distance from the centre, in megametres (Mm): one megametre is {m:10^6} metres. The hatched area, from {m:R} out to {m:2R}, is the work done against the pull: about half of the rectangle {m:m g R} that constant {m:g} would give.</figcaption></figure>
+    <figure class="figure-lg">{fig:gravitation-work}<figcaption>The pull of the Earth on a 1 kg mass against its distance from the centre, in megametres (Mm): one megametre is {m:10^6} metres. The hatched area, from {m:R} out to {m:2R}, is a picture of the work done against the pull (the kinetic energy lost): about half of the rectangle {m:m g R} that constant {m:g} would give.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: a small height</h3>
       <p>A 2 kg mass is lifted 1000 metres above the surface of the Earth. Compare the work done against the pull with {m:m g h}.</p>
@@ -496,12 +504,12 @@
     <div class="worked">
       <h3>Worked example: a large height</h3>
       <p>Find the work done against the Earth&rsquo;s pull in lifting a 1000 kg satellite from the surface to {m:3R} from the centre, in gigajoules ({m:10^9} joules), to 3 significant figures, and compare it with {m:m g h}.</p>
-      <ol class="steps"><li>{m:m g R^2(frac(1, R)-frac(1, 3R))=frac(2, 3)m g R}.</li><li>{m:frac(2, 3)*1000*9.8*6.4*10^6=4.18133*10^10} joules, which is 41.8 gigajoules.</li><li>With {m:h=2R}, {m:m g h=2 m g R}: three times as much. Over large heights {m:m g h} is badly wrong.</li></ol>
+      <ol class="steps"><li>The work is the kinetic energy lost: {m:m g R^2(frac(1, R)-frac(1, 3R))=frac(2, 3)m g R}.</li><li>{m:frac(2, 3)*1000*9.8*6.4*10^6=4.18133*10^10} joules, which is 41.8 gigajoules.</li><li>With {m:h=2R}, {m:m g h=2 m g R}: three times as much. Over large heights {m:m g h} is badly wrong.</li></ol>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>A 10 kg mass is lifted from the surface of Mars ({m:R=3.4*10^6} metres, {m:g=3.7}) to {m:2R} from the centre. Find the work done against the pull, and {m:m g h}, in megajoules, exactly.</p>
-      <ol class="steps"><li>The work is {m:m g R^2(frac(1, R)-frac(1, 2R))=frac(1, 2)m g R}, which is <span class="blank" data-answers="62.9">___</span> MJ.</li><li>{m:m g h} with {m:h=R} is <span class="blank" data-answers="125.8">___</span> MJ, twice as much.</li></ol>
+      <ol class="steps"><li>The work, the kinetic energy lost, is {m:m g R^2(frac(1, R)-frac(1, 2R))=frac(1, 2)m g R}, which is <span class="blank" data-answers="62.9">___</span> MJ.</li><li>{m:m g h} with {m:h=R} is <span class="blank" data-answers="125.8">___</span> MJ, twice as much.</li></ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:frac(1, 2)*10*3.7*3.4*10^6=6.29*10^7} joules, which is 62.9 MJ; {m:m g h=1.258*10^8} joules, which is 125.8 MJ.</p></details>
     </div>
   </div>
@@ -511,7 +519,7 @@
     <h2>Check your knowledge: work against gravity</h2>
     <div class="q" data-answers="50.2" data-mode="value">
       <p class="qtext">A 4 kg mass is lifted from the surface of the Earth to a height of {m:1.6*10^6} metres. Find the work done against the Earth&rsquo;s pull, in megajoules, to 3 significant figures.</p>
-      <ol class="ladder"><li>The height is a quarter of the radius, so {m:x=1.25R}.</li><li>Use {m:m g R^2(frac(1, R)-frac(1, x))}, and divide by {m:10^6} for megajoules.</li></ol>
+      <ol class="ladder"><li>Add the height to the radius to get {m:x} as a multiple of {m:R}.</li><li>Use {m:m g R^2(frac(1, R)-frac(1, x))}, and divide by {m:10^6} for megajoules.</li></ol>
       <ul class="wrong">
         <li data-if="62.7">That is {m:m g h}, which treats the pull as constant. The pull weakens as the mass rises.</li>
       </ul>
@@ -521,7 +529,7 @@
       <p class="qtext">A body is lifted from the surface of a planet to a height {m:h=0.25R}. The true work done against the pull is a fraction of {m:m g h}. Find that fraction, exactly.</p>
       <ol class="ladder"><li>The true work is {m:m g h} times {m:frac(R, R+h)}.</li><li>Put {m:h=0.25R} into that factor.</li></ol>
       <ul class="wrong">
-        <li data-if="1.25">That is the fraction upside down. The true work is less than {m:m g h}, so the fraction is less than 1.</li>
+        <li data-if="1.25">That has the numerator and denominator the wrong way round. The true work is less than {m:m g h}, so the fraction is less than 1.</li>
       </ul>
       <div class="solution"><p>{m:frac(R, R+0.25R)=frac(1, 1.25)=0.8}.</p></div>
     </div>
@@ -579,14 +587,14 @@
     <h2>Check your knowledge: circular orbits</h2>
     <div class="q" data-answers="1360" data-mode="value">
       <p class="qtext">A craft orbits the Moon in a circle of radius {m:2.5*10^6} metres. Find its speed, in metres per second, to 3 significant figures.</p>
-      <ol class="ladder"><li>Set the pull equal to {m:frac(m v^2, x)}.</li><li>So {m:v^2=frac(g R^2, x)}: use the Moon&rsquo;s radius on top and the orbit&rsquo;s radius underneath.</li></ol>
+      <ol class="ladder"><li>Set the pull equal to {m:frac(m v^2, x)}.</li><li>So {m:v^2=frac(g R^2, x)}: the Moon&rsquo;s radius is in the numerator and the orbit&rsquo;s radius in the denominator.</li></ol>
       <ul class="wrong">
         <li data-if="2000">That uses {m:v^2=g x}, with the surface {m:g} at the orbit. The pull at the orbit is weaker than at the surface.</li>
       </ul>
       <div class="solution"><p>{m:v^2=frac(1.6*(1.7*10^6)^2, 2.5*10^6)=1.8496*10^6}, so {m:v=1360} metres per second.</p></div>
     </div>
     <div class="q" data-answers="3.21" data-mode="value">
-      <p class="qtext">The craft in the question before moves at 1360 metres per second. Find the period of its orbit, in hours, to 3 significant figures.</p>
+      <p class="qtext">Use the speed you found for the craft in the question before. Find the period of its orbit, in hours, to 3 significant figures.</p>
       <ol class="ladder"><li>The distance round is {m:2 pi x}.</li><li>Divide by the speed for seconds, then by 3600 for hours.</li></ol>
       <ul class="wrong">
         <li data-if="0.511">That divides {m:x} by the speed, then by 3600. One orbit is the whole distance round, {m:2 pi x}.</li>
@@ -640,9 +648,9 @@
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>A planet has escape speed 8400 metres per second and {m:g=6} at its surface. Find its radius in kilometres, exactly.</p>
-      <ol class="steps"><li>{m:2 g R=8400^2}, so {m:R=frac(8400^2, 12)} metres, which is <span class="blank" data-answers="5880">___</span> kilometres.</li></ol>
-      <details class="check-line"><summary>Check my answer</summary><p>{m:8400^2=7.056*10^7}, and {m:frac(7.056*10^7, 12)=5.88*10^6} metres, which is 5880 kilometres.</p></details>
+      <p>A planet has escape speed 6600 metres per second and {m:g=6} at its surface. Find its radius in kilometres, exactly.</p>
+      <ol class="steps"><li>{m:2 g R=6600^2}, so {m:R=frac(6600^2, 12)} metres, which is <span class="blank" data-answers="3630">___</span> kilometres.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:6600^2=4.356*10^7}, and {m:frac(4.356*10^7, 12)=3.63*10^6} metres, which is 3630 kilometres.</p></details>
     </div>
   </div>
 </section>
@@ -657,13 +665,13 @@
       </ul>
       <div class="solution"><p>{m:R=frac(3000^2, 2*2.5)=frac(9*10^6, 5)=1.8*10^6} metres, which is 1800 kilometres.</p></div>
     </div>
-    <div class="q" data-answers="1650" data-mode="value">
-      <p class="qtext">A body fired straight up from the surface of the Moon rises to a height of one Moon radius above the surface. Find its launch speed, in metres per second, to 3 significant figures.</p>
-      <ol class="ladder"><li>A height of one radius means a greatest distance of {m:2R} from the centre.</li><li>Use {m:u^2=2 g R(1-frac(R, x))}.</li></ol>
+    <div class="q" data-answers="1900" data-mode="value">
+      <p class="qtext">A body fired straight up from the surface of the Moon rises to a height of two Moon radii above the surface. Find its launch speed, in metres per second, to 3 significant figures.</p>
+      <ol class="ladder"><li>Add the radius to the height to get the greatest distance from the centre, as a multiple of {m:R}.</li><li>Use {m:u^2=2 g R(1-frac(R, x))}.</li></ol>
       <ul class="wrong">
-        <li data-if="2330">That uses {m:u^2=2 g h} with the pull at its surface value all the way up. The pull weakens, so less speed is needed.</li>
+        <li data-if="3300">That uses {m:u^2=2 g h} with the pull at its surface value all the way up. The pull weakens, so less speed is needed.</li>
       </ul>
-      <div class="solution"><p>{m:u^2=2 g R(1-frac(1, 2))=g R=2.72*10^6}, so {m:u=1649.24}, which is 1650 metres per second.</p></div>
+      <div class="solution"><p>The greatest distance is {m:3R}, so {m:u^2=2 g R(1-frac(1, 3))=frac(4, 3)g R=3.62667*10^6}, and {m:u=1904.38}, which is 1900 metres per second.</p></div>
     </div>
     <div class="q" data-answers="10200" data-mode="value">
       <p class="qtext">A body fired straight up from the surface of the Earth reaches a greatest distance of {m:6R} from the centre. Find its launch speed, in metres per second, to 3 significant figures.</p>
@@ -691,14 +699,14 @@
     <h2>Spot the mistake</h2>
     <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Ella says:</b> a satellite is at a height of {m:2R} above the surface, so the pull on it is a quarter of its weight on the surface. What went wrong?</p>
+      <p class="qtext"><b>Ella says:</b> a satellite is at a height of {m:7R} above the surface, so the pull on it is a forty-ninth of its weight on the surface. What went wrong?</p>
       <ul class="options">
-        <li data-correct>She measured from the surface; the satellite is {m:3R} from the centre, so the pull is a ninth of the weight</li>
-        <li data-why="The law is an inverse square, so squaring is right. The slip is the distance she squared.">The pull should be a half, not a quarter</li>
+        <li data-correct>She measured from the surface; the satellite is {m:8R} from the centre, so the pull is a sixty-fourth of the weight</li>
+        <li data-why="The law is an inverse square, so squaring is right. The slip is the distance she squared.">The pull should be a seventh, not a forty-ninth</li>
         <li data-why="Above the surface the pull is less than the weight. The slip is where she measured from.">The pull is the same as the weight</li>
       </ul>
       <ol class="ladder"><li>Where is {m:x} measured from in the inverse square law?</li><li>What is the satellite&rsquo;s distance from the centre?</li></ol>
-      <div class="solution"><p>{m:x=R+2R=3R}, so the pull is the surface weight divided by {m:3^2=9}.</p></div>
+      <div class="solution"><p>{m:x=R+7R=8R}, so the pull is the surface weight divided by {m:8^2=64}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Finn says:</b> for a 5 kg body the pull is {m:frac(k, x^2)} with {m:k=g R^2}, so at the surface the pull is {m:g}, which is 9.8 newtons. What went wrong?</p>
@@ -717,8 +725,8 @@
         <li data-why="The height is R, so h = R is right. The slip is assuming the pull is constant.">The height should be {m:2R}</li>
         <li data-why="The true work is less than mg h, not more: the pull gets weaker as the satellite rises.">The true work is {m:2 m g R}</li>
       </ul>
-      <ol class="ladder"><li>Is the pull the same all the way up?</li><li>Integrate the pull from {m:R} to {m:2R}.</li></ol>
-      <div class="solution"><p>{m:int(R, 2R) frac(m g R^2, x^2) dx=m g R^2(frac(1, R)-frac(1, 2R))=frac(1, 2)m g R}: half of Gina&rsquo;s answer.</p></div>
+      <ol class="ladder"><li>Is the pull the same all the way up?</li><li>Use the kinetic energy lost between {m:R} and {m:2R}, from lesson 3.</li></ol>
+      <div class="solution"><p>The work is {m:m g R^2(frac(1, R)-frac(1, 2R))=frac(1, 2)m g R}: half of Gina&rsquo;s answer.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Hari says:</b> taking outwards as positive, {m:v frac(dv, dx)=frac(g R^2, x^2)}, so a body fired upwards speeds up as it rises. What went wrong?</p>
@@ -743,13 +751,13 @@
       </ul>
       <div class="solution"><p>{m:sqrt(2*7.2*5.5*10^6)=sqrt(7.92*10^7)=8899.44}, which is 8900 metres per second.</p></div>
     </div>
-    <div class="q" data-answers="65.3" data-mode="value">
-      <p class="qtext">A 60 kg mass is at a height of {m:2R} above the surface of the Earth. Find the pull of the Earth on it, in newtons, to 3 significant figures.</p>
+    <div class="q" data-answers="42.9" data-mode="value">
+      <p class="qtext">A 70 kg mass is at a height of {m:3R} above the surface of the Earth. Find the pull of the Earth on it, in newtons, to 3 significant figures.</p>
       <ol class="ladder"><li>How far from the centre is it?</li><li>Divide the surface weight by the square of the number of radii.</li></ol>
       <ul class="wrong">
-        <li data-if="147">That uses {m:x=2R}, the height. The distance from the centre is {m:3R}.</li>
+        <li data-if="76.2">That uses {m:x=3R}, the height. The distance from the centre is {m:4R}.</li>
       </ul>
-      <div class="solution"><p>The surface weight is {m:60*9.8=588} newtons, and {m:x=3R}, so the pull is {m:frac(588, 9)=65.33}, which is 65.3 newtons.</p></div>
+      <div class="solution"><p>The surface weight is {m:70*9.8=686} newtons, and {m:x=4R}, so the pull is {m:frac(686, 16)=42.875}, which is 42.9 newtons.</p></div>
     </div>
     <div class="q" data-answers="2580" data-mode="value">
       <p class="qtext">A body is fired straight up from the surface of the Earth at 6000 metres per second. Find its greatest height above the surface, in kilometres, to 3 significant figures.</p>
@@ -769,13 +777,13 @@
       <ol class="ladder"><li>Where is {m:x=R}?</li><li>Read &ldquo;The letters on this page&rdquo; at the top.</li></ol>
       <div class="solution"><p>{m:R} is the radius of the planet: a body on the surface has {m:x=R}.</p></div>
     </div>
-    <div class="q" data-answers="4290" data-mode="value">
-      <p class="qtext">A planet has radius {m:2.4*10^6} metres and {m:g=4.8} at its surface. A body is released from rest at {m:5R} from the centre and falls straight towards the planet. Find its speed when it reaches the surface, in metres per second, to 3 significant figures.</p>
+    <div class="q" data-answers="4720" data-mode="value">
+      <p class="qtext">A planet has radius {m:3.1*10^6} metres and {m:g=4.5} at its surface. A body is released from rest at {m:5R} from the centre and falls straight towards the planet. Find its speed when it reaches the surface, in metres per second, to 3 significant figures.</p>
       <ol class="ladder"><li>Integrate {m:v frac(dv, dx)=-frac(g R^2, x^2)} with {m:v=0} at {m:x=5R}.</li><li>Put {m:x=R} for the surface.</li></ol>
       <ul class="wrong">
-        <li data-if="9600">That uses a constant pull {m:m g} over a fall of {m:4R}. The pull is weaker far out, so the body arrives more slowly.</li>
+        <li data-if="10600">That uses a constant pull {m:m g} over a fall of {m:4R}. The pull is weaker far out, so the body arrives more slowly.</li>
       </ul>
-      <div class="solution"><p>{m:frac(1, 2)v^2=g R^2(frac(1, x)-frac(1, 5R))}. At {m:x=R}, {m:v^2=2 g R*frac(4, 5)=1.6*4.8*2.4*10^6=1.8432*10^7}, and {m:v=4293.25}, which is 4290 metres per second.</p></div>
+      <div class="solution"><p>{m:frac(1, 2)v^2=g R^2(frac(1, x)-frac(1, 5R))}. At {m:x=R}, {m:v^2=2 g R*frac(4, 5)=1.6*4.5*3.1*10^6=2.232*10^7}, and {m:v=4724.40}, which is 4720 metres per second.</p></div>
     </div>
   </div>
 </section>
@@ -806,7 +814,7 @@
       <p class="qtext"><b>(c)</b> [2 marks] For this planet, {m:R=3.0*10^6} metres and {m:g=5.2}. Find the speed with which {m:A} reaches the surface, in metres per second, to 3 significant figures. Type the value, then write the working on paper and open the mark scheme.</p>
       <ol class="ladder"><li>Use the result of part (b).</li><li>Put in {m:g} and {m:R} in metres, then take the square root.</li></ol>
       <ul class="wrong">
-        <li data-if="9670">That uses {m:v^2=2 g h} with a constant pull over a fall of {m:3R}. The pull is weaker far out.</li>
+        <li data-if="9670;9680">That uses {m:v^2=2 g h} with a constant pull over a fall of {m:3R}. The pull is weaker far out.</li>
       </ul>
       <div class="solution">
         <p>{m:v^2=frac(3*5.2*3.0*10^6, 2)=2.34*10^7}, so {m:v=4837.35}, which is 4840 metres per second.</p>
@@ -814,7 +822,7 @@
       </div>
     </div>
     <h3>Question 2 (7 marks)</h3>
-    <p>A particle is fired straight up from the surface of the Earth with speed 8400 metres per second. The Earth is modelled as a sphere of radius {m:6.4*10^6} metres, with {m:g=9.8} at its surface, and the pull on the particle at distance {m:x} from the centre has size {m:frac(m g R^2, x^2)}. Ignore air resistance.</p>
+    <p>A particle of mass {m:m} is fired straight up from the surface of the Earth with speed 8400 metres per second. The Earth is modelled as a sphere of radius {m:6.4*10^6} metres, with {m:g=9.8} at its surface, and the pull on the particle at distance {m:x} from the centre has size {m:frac(m g R^2, x^2)}. Ignore air resistance.</p>
     <div class="q" data-answers="8230" data-mode="value" data-marks="4">
       <p class="qtext"><b>(a)</b> [4 marks] Find the greatest height of the particle above the surface, in kilometres, to 3 significant figures. Type the value, then write the working on paper and open the mark scheme.</p>
       <ol class="ladder"><li>Write the equation of motion with {m:v frac(dv, dx)} and integrate from the surface.</li><li>Put {m:v=0}, solve for {m:x}, then subtract the radius.</li></ol>
@@ -869,15 +877,15 @@
         <ul class="markscheme"><li><b>M1</b> for {m:v^2=u^2-g R} at {m:x=2R}</li><li><b>A1</b> for 2680 metres per second</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="2880" data-mode="value" data-marks="3">
-      <p class="qtext"><b>(c)</b> [3 marks] Find the work done against the planet&rsquo;s pull in moving a 200 kg probe from the surface to {m:x=2R}, in megajoules, exactly. Type the value, then write the working on paper and open the mark scheme.</p>
-      <ol class="ladder"><li>The work is the integral of the pull with respect to {m:x}.</li><li>Integrate {m:frac(m g R^2, x^2)} from {m:R} to {m:2R}.</li></ol>
+    <div class="q" data-answers="7500" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] The body in part (b) keeps rising. Find its greatest height above the surface, in kilometres, exactly. Type the value, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Use the speed formula from part (a), and put {m:v=0}.</li><li>Solve for {m:x}, then subtract the radius, and divide by 1000 for kilometres.</li></ol>
       <ul class="wrong">
-        <li data-if="5760">That is {m:m g h}, which treats the pull as constant. The pull weakens as the probe rises.</li>
+        <li data-if="12000">That is the greatest distance from the centre. The question asks for the height above the surface.</li>
       </ul>
       <div class="solution">
-        <p>{m:int(R, 2R) frac(m g R^2, x^2) dx=m g R^2(frac(1, R)-frac(1, 2R))=frac(1, 2)m g R=frac(1, 2)*200*6.4*4.5*10^6=2.88*10^9} joules, which is 2880 MJ.</p>
-        <ul class="markscheme"><li><b>M1</b> for the work as {m:int(R, 2R) frac(m g R^2, x^2) dx}</li><li><b>M1</b> for {m:m g R^2(frac(1, R)-frac(1, 2R))=frac(1, 2)m g R}</li><li><b>A1</b> for 2880 MJ</li></ul>
+        <p>{m:0=u^2-2 g R^2(frac(1, R)-frac(1, x))}, so {m:x=frac(2 g R^2, 2 g R-u^2)=frac(2*6.4*(4.5*10^6)^2, 5.76*10^7-3.6*10^7)=frac(2.592*10^14, 2.16*10^7)=1.2*10^7} metres. The height is {m:1.2*10^7-4.5*10^6=7.5*10^6} metres, which is 7500 kilometres.</p>
+        <ul class="markscheme"><li><b>M1</b> for putting {m:v=0} into {m:v^2=u^2-2 g R^2(frac(1, R)-frac(1, x))} with {m:u=6000}</li><li><b>M1</b> for solving for {m:x=1.2*10^7}, then subtracting {m:R}</li><li><b>A1</b> for 7500 kilometres</li></ul>
       </div>
     </div>
     <h3>Question 4 (6 marks)</h3>
@@ -895,9 +903,9 @@
     </div>
     <div class="q" data-answers="1280" data-mode="value" data-marks="2">
       <p class="qtext"><b>(b)</b> [2 marks] Find the speed of the probe when it is at a height of one Moon radius above the surface, in metres per second, to 3 significant figures. Type the value, then write the working on paper and open the mark scheme.</p>
-      <ol class="ladder"><li>A height of one radius means {m:x=2R}.</li><li>Use {m:v^2=U^2-g R} at {m:x=2R}.</li></ol>
+      <ol class="ladder"><li>Find {m:x} for a height of one radius: it is measured from the centre.</li><li>Use the speed formula with {m:U} from part (a), and simplify the term with {m:2 g R^2} at that distance.</li></ol>
       <ul class="wrong">
-        <li data-if="2090">That is the launch speed. The probe has slowed down by the time it is at {m:2R}.</li>
+        <li data-if="2090">That is the speed at the surface: it takes a height of one radius as {m:x=R}. But {m:x} is measured from the centre, so the probe is at {m:x=2R}.</li>
       </ul>
       <div class="solution">
         <p>{m:v^2=U^2-g R=4.352*10^6-2.72*10^6=1.632*10^6}, so {m:v=1277.50}, which is 1280 metres per second. (Using {m:U=2090} gives 1280 too.)</p>
@@ -935,9 +943,9 @@
     <ul class="tick">
       <li><b>Why an inverse square.</b> Newton&rsquo;s law says that two masses pull each other with a force proportional to the product of the masses and inversely proportional to the square of the distance between their centres. For one planet and one body, everything except the distance is fixed, and that is the constant {m:k}. Fitting {m:k} to {m:g} at the surface means the planet&rsquo;s own mass never has to be known.</li>
       <li><b>Why {m:v frac(dv, dx)}.</b> The force depends on where the body is, not on the time, so the acceleration is written as a rate of change with distance. {m:v frac(dv, dx)} is the rate of change of {m:frac(1, 2)v^2} with {m:x} (the further kinematics page), so integrating it gives the kinetic energy per kilogram.</li>
-      <li><b>Why energy gives the same answer.</b> The kinetic energy lost on the way up is the work done against the pull, the area under the force graph. That is lesson 3 and lesson 6 together: {m:frac(1, 2)m u^2-frac(1, 2)m v^2=m g R^2(frac(1, R)-frac(1, x))}.</li>
-      <li><b>Why there is an escape speed.</b> The area under {m:frac(1, x^2)} from {m:R} to infinity is finite: it is {m:frac(1, R)}. So the total work needed to get infinitely far away is finite, {m:m g R}, and a body with at least that much kinetic energy, {m:frac(1, 2)m u^2} at least {m:m g R}, never runs out of speed.</li>
-      <li><b>Why {m:m g h} still works on the ground.</b> For a height of a few hundred metres, {m:frac(R, R+h)} differs from 1 by less than one part in 10 000, so the pull hardly changes and the rectangle is almost exactly the area under the curve.</li>
+      <li><b>Why energy gives the same answer.</b> The kinetic energy lost on the way up is the work done against the pull. That is lesson 3 and lesson 6 together: {m:frac(1, 2)m u^2-frac(1, 2)m v^2=m g R^2(frac(1, R)-frac(1, x))}.</li>
+      <li><b>Why there is an escape speed.</b> As {m:x} grows, {m:frac(1, x)} tends to 0, so the work {m:m g R^2(frac(1, R)-frac(1, x))} tends to a finite value, {m:m g R}. So the total work needed to get infinitely far away is finite, and a body with at least that much kinetic energy, {m:frac(1, 2)m u^2} at least {m:m g R}, never runs out of speed.</li>
+      <li><b>Why {m:m g h} still works on the ground.</b> For a height of a few hundred metres, {m:frac(R, R+h)} differs from 1 by less than one part in 10 000, so the pull hardly changes and {m:m g h} is almost exactly the true work.</li>
     </ul>
     <h2>Common traps</h2>
     <ul class="tick traps">
@@ -970,7 +978,7 @@
       <li><label><input type="checkbox"> write the equation of motion with v dv/dx and the right sign, and integrate it with limits</label></li>
       <li><label><input type="checkbox"> find the speed at a given distance, and the greatest distance or height reached</label></li>
       <li><label><input type="checkbox"> find the escape speed of a planet and explain it as a limit</label></li>
-      <li><label><input type="checkbox"> find the work done against the pull by integration, and explain why m g h is only for small heights</label></li>
+      <li><label><input type="checkbox"> find the work done against the pull as the kinetic energy lost, and explain why m g h is only for small heights</label></li>
       <li><label><input type="checkbox"> work backwards from the escape speed or the greatest distance</label></li>
     </ul>
     <p class="muted">Come back in a week and tick again, without looking.</p>

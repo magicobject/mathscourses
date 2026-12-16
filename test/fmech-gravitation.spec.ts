@@ -36,6 +36,13 @@ test.describe('the gravitation page marks answers as it promises', () => {
     await expect(q.locator('.q-feedback')).toContainText('force');
   });
 
+  test('the height used as a distance in the 30 kg question, and the number of radii not squared, get their own messages', async ({ page }) => {
+    const q = await answer(page, '.q[data-answers="18.4"]', '32.7');
+    await expect(q.locator('.q-feedback')).toContainText('height');
+    await answer(page, '.q[data-answers="18.4"]', '73.5');
+    await expect(q.locator('.q-feedback')).toContainText('square');
+  });
+
   test('the escape speed without the 2 says the 2 is missing', async ({ page }) => {
     const q = await answer(page, '.q[data-answers="10400"]', '7370');
     await expect(q.locator('.q-feedback')).toContainText('2 is missing');

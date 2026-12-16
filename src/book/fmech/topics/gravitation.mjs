@@ -8,7 +8,7 @@ export const TOPIC_EXTRAS = {
       'further-kinematics': 'writing the acceleration as v dv/dx when it depends on the distance, and integrating it with limits to find the speed',
       'circular-motion': 'the acceleration v squared over r towards the centre of a circle, which the orbit lesson needs',
     },
-    examBoards: 'Edexcel Further Mechanics 2 (4.1, in the A-level only) is the only board with this topic: its variable-force section may use the inverse square law of gravitation, for motion along a straight line. Students of the other boards can skip this page. Lesson 7 (circular orbits) is not named by any board: it is an extension, and no mixed review or exam-style question uses it. Check your own board&rsquo;s specification.',
+    examBoards: 'Edexcel Further Mechanics 2 (4.1, in the A-level only) is the only board with this topic: its variable-force section may use the inverse square law of gravitation, for motion along a straight line. Students of the other boards can skip this page. Lesson 7 (circular orbits) is not named by any board: it is an extension, and no mixed review or exam-style question uses it. Check your own board&rsquo;s specification. Lesson 6 gets the work done against the pull from the kinetic energy lost (the work-energy principle); writing it as an integral of the pull is beyond the specification.',
     calculator: { use: 'square roots, powers of ten and the pi key' },
     accuracyNotes: 'Distances are in metres unless a question asks for kilometres, speeds in metres per second, forces in newtons and work in joules or megajoules. Type a large number in full, such as 3450, with no spaces or commas.',
   },
