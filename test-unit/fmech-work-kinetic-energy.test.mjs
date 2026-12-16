@@ -118,7 +118,8 @@ for (const testCase of CASES) {
       for (const value of testCase.keys) {
         const magnitude = 10 ** (Math.floor(Math.log10(Math.abs(value))) - 2);
         const scaled = Math.abs(value) / magnitude;
-        assert.ok(Math.abs(scaled - Math.floor(scaled) - 0.5) * magnitude > 1e-3, `${value} is within 0.001 of a rounding boundary`);
+        // relative to the step, so a key below 1 can pass too (an absolute 0.001 is more than half a step there)
+        assert.ok(Math.abs(scaled - Math.floor(scaled) - 0.5) > 0.05, `${value} is too close to a rounding boundary`);
       }
       assert.match(question.text, /3 significant figures/);
     }

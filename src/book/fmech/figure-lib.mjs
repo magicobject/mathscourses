@@ -1435,7 +1435,10 @@ function obliqueSurface({ approach, rebound, slope, slopeLabel, id, title, desc 
       const [from2, to2] = arc.map((angle) => angle - slope);
       const [x0, y0] = pointAt(P[0], P[1], OBLIQUE_ARC_RADIUS, from2);
       const [x1, y1] = pointAt(P[0], P[1], OBLIQUE_ARC_RADIUS, to2);
-      const [lx, ly] = pointAt(P[0], P[1], OBLIQUE_ARC_RADIUS + 34, (from2 + to2) / 2);
+      // a rebound drawn with its component triangle has a dashed leg along the surface just above the arc, so its angle
+      // label sits close in, below that leg, instead of out on the bisector where the leg would run through it
+      const labelRadius = name === 'rebound' && path.components ? OBLIQUE_ARC_RADIUS + 16 : OBLIQUE_ARC_RADIUS + 34;
+      const [lx, ly] = pointAt(P[0], P[1], labelRadius, (from2 + to2) / 2);
       items.push({ box: pointBox(P, OBLIQUE_ARC_RADIUS), draw: (dx, dy) => `<path class="angle-mark" data-angle-mark="${name}" d="M ${fmt(x0 + dx)} ${fmt(y0 + dy)} A ${OBLIQUE_ARC_RADIUS} ${OBLIQUE_ARC_RADIUS} 0 0 0 ${fmt(x1 + dx)} ${fmt(y1 + dy)}"/>` });
       items.push(textItem(lx, ly + 8, 'middle', path.angleLabel, 'small', ` data-label-of="${name}-angle"`));
     }

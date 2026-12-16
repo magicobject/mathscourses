@@ -67,7 +67,7 @@ const EXAM_COURT = impact(18, 24, 0.65, 0.12);
 const EXAM_SLOPE = impact(7, 90 - 20, 0.45);
 const EXAM_HALF_E = Math.sqrt(1 / 3); // sin^2(60) (1 - e^2) = 1/2
 const EXAM_HALF = impact(6, 60, EXAM_HALF_E, 0.2);
-const EXAM_TABLE_AFTER = offWallAlongI([2.5, -6], 0.5);
+const EXAM_TABLE_AFTER = offWallAlongI([2.5, -8], 0.25);
 
 /** sig: the key is rounded to 3 significant figures; otherwise it is exact. wrongs are written as the page writes them. */
 const CASES = [
@@ -78,7 +78,7 @@ const CASES = [
   { q: 'An acute angle', keys: [3 / 5], wrongs: [4 / 5] },
   // lesson 1
   { q: 'at 9 metres per second, with its path at 20 degrees', keys: [impact(9, 20, 1).along], sig: true, wrongs: [sf(impact(9, 20, 1).into)] },
-  { q: 'at 14 metres per second', keys: [impact(14, 35, 1).into], sig: true, wrongs: [sf(impact(14, 35, 1).along)] },
+  { q: 'at 14 metres per second, with its path at 35', keys: [impact(14, 35, 1).into], sig: true, wrongs: [sf(impact(14, 35, 1).along)] },
   { q: 'puck moves at 1.5 metres per second', keys: [Math.hypot(1.5, 2)], wrongs: [1.5 + 2] },
   // lesson 2
   { q: 'at 10 metres per second, with its path at 28 degrees', keys: [impact(10, 28, 0.6).along], sig: true, wrongs: [sf(0.6 * impact(10, 28, 0.6).along)] },
@@ -86,7 +86,7 @@ const CASES = [
   // lesson 3
   { q: 'at 12 metres per second, with its path at 30 degrees', keys: [impact(12, 30, 0.4).away], wrongs: [0.4 * 12, sf(0.4 * 12 * cos(30))] },
   { q: 'component of 5 metres per second towards the wall', keys: [3.5 / 5], wrongs: [sf(5 / 3.5)] },
-  { q: 'at 8 metres per second, with its path at 65 degrees', keys: [impact(8, 65, 0.25).away], sig: true, wrongs: [sf(0.25 * 8 * cos(65))] },
+  { q: 'at 8 metres per second, with its path at 62 degrees', keys: [impact(8, 62, 0.25).away], sig: true, wrongs: [sf(0.25 * 8 * cos(62))] },
   // lesson 4
   { q: 'puck moves at 1.2 metres per second', keys: [Math.hypot(1.2, 0.2 * 3.5)], sig: true, wrongs: [0.2 * Math.hypot(1.2, 3.5)] },
   { q: 'at 13 metres per second', keys: [impact(13, 40, 0.55).angleAfter], sig: true, wrongs: [40] },
@@ -103,7 +103,7 @@ const CASES = [
   { q: 'velocity (4<b>i</b> &minus; 5<b>j</b>)', keys: [offWallAlongI([4, -5], 0.3)[1]], wrongs: [-offWallAlongI([4, -5], 0.3)[1]] },
   { q: 'mass 0.4 kilograms moving with velocity', keys: [0.4 * magnitude([0, offWallAlongI([2, -6], 0.5)[1] - -6])], wrongs: [0.4 * (6 - 3)] },
   { q: 'velocity (3<b>i</b> &minus; 7<b>j</b>)', keys: [offBarrierAlongIPlusJ([3, -7], 0.6)[0]], wrongs: [-2 + 0.6 * 5] },
-  { q: 'inclined at 40 degrees', keys: [impact(5, 90 - 40, 0.6).speedAfter], sig: true, wrongs: [0.6 * 5] },
+  { q: 'inclined at 40 degrees', keys: [impact(6, 90 - 40, 0.7).speedAfter], sig: true, wrongs: [0.7 * 6] },
   // lesson 8
   { q: 'velocity (2<b>i</b> &minus; 5<b>j</b>)', keys: [magnitude(offWallAlongJ(offWallAlongI([2, -5], 0.6), 0.6))], sig: true, wrongs: [sf(magnitude([2, -5]))] },
   { q: 'velocity (6<b>i</b> &minus; 4<b>j</b>)', keys: [offWallAlongJ(offWallAlongI([6, -4], 0.5), 0.75)[0]], wrongs: [0.75 * 6, -0.5 * 6] },
@@ -116,7 +116,7 @@ const CASES = [
   { q: 'mass 0.3 kilograms hits a smooth floor at 12 metres', keys: [impact(12, 38, 0.45, 0.3).impulse], sig: true, wrongs: [sf(0.3 * 1.45 * 12)] },
   { q: 'path at 57 degrees', keys: [angleRule(57, 0.6)], sig: true, wrongs: [57] },
   { q: 'velocity (&minus;3<b>i</b> &minus; 7<b>j</b>)', keys: [magnitude(offWallAlongI([-3, -7], 0.4))], sig: true, wrongs: [sf(0.4 * magnitude([-3, -7]))] },
-  { q: 'Immediately after the impact its speed is 9 metres per second', keys: [Math.sqrt(9 ** 2 - (10 * cos(30)) ** 2) / (10 * sin(30))], sig: true, wrongs: [9 / 10] },
+  { q: 'Immediately after the impact its speed is 12.4 metres per second', keys: [Math.sqrt(12.4 ** 2 - (14 * cos(30)) ** 2) / (14 * sin(30))], sig: true, wrongs: [sf(12.4 / 14)] },
   // exam question 1
   { q: '<b>(a)</b> [3 marks] Find the speed', keys: [EXAM_COURT.speedAfter], sig: true, wrongs: [sf(0.65 * 18)] },
   { q: 'path of the ball and the court', keys: [EXAM_COURT.angleAfter], sig: true, wrongs: [24] },
@@ -131,8 +131,8 @@ const CASES = [
   { q: 'impulse of the wall on the ball, in newton seconds. Type the answer to 3', keys: [EXAM_HALF.impulse], sig: true, wrongs: [sf(0.2 * 6 * sin(60) * (1 - EXAM_HALF_E))] },
   // exam question 4
   { q: 'component of the velocity of the ball immediately after', keys: [EXAM_TABLE_AFTER[1]], wrongs: [-EXAM_TABLE_AFTER[1]] },
-  { q: 'impulse of the wall on the ball, in newton seconds. Type the answer exactly', keys: [0.3 * (EXAM_TABLE_AFTER[1] - -6)], wrongs: [0.3 * (6 - 3)] },
-  { q: 'kinetic energy lost in the impact, in joules. Type', keys: [0.5 * 0.3 * (magnitude([2.5, -6]) ** 2 - magnitude(EXAM_TABLE_AFTER) ** 2)], wrongs: [-4.05] },
+  { q: 'impulse of the wall on the ball, in newton seconds. Type the answer exactly', keys: [0.3 * (EXAM_TABLE_AFTER[1] - -8)], wrongs: [0.3 * (8 - 2)] },
+  { q: 'kinetic energy lost in the impact, in joules. Type', keys: [0.5 * 0.3 * (magnitude([2.5, -8]) ** 2 - magnitude(EXAM_TABLE_AFTER) ** 2)], wrongs: [-9] },
 ];
 
 test('every typed-answer question on the page has a recomputed case, and every case is on the page', () => {
@@ -245,14 +245,14 @@ test('the numbers printed in the examples, solutions and check-lines are the rec
 
 // ---- the physics: every impact is possible -------------------------------------------------------------------------
 test('every impact on the page has 0 <= e <= 1, gains no kinetic energy and leaves the surface', () => {
-  const impacts = [[15, 90, 0.4], [6, 50, 0.5], [10, 45, 0.6], [9, 40, 0.7], [15, 22, 0.45], [12, 30, 0.4], [8, 65, 0.25], [13, 40, 0.55], [7, 55, 0.8], [8, 40, 0.3], [9, 35, 0.6], [10, 30, 0.5], [5, 50, 0.6], [6, 65, 0.5], [12, 38, 0.45], [18, 24, 0.65], [7, 70, 0.45], [6, 60, EXAM_HALF_E]];
+  const impacts = [[15, 90, 0.4], [6, 50, 0.5], [10, 45, 0.6], [9, 40, 0.7], [15, 22, 0.45], [12, 30, 0.4], [8, 62, 0.25], [13, 40, 0.55], [7, 55, 0.8], [8, 40, 0.3], [9, 35, 0.6], [10, 30, 0.5], [6, 50, 0.7], [6, 65, 0.5], [12, 38, 0.45], [18, 24, 0.65], [7, 70, 0.45], [6, 60, EXAM_HALF_E]];
   for (const [speed, angle, e] of impacts) {
     assert.ok(e >= 0 && e <= 1);
     const result = impact(speed, angle, e);
     assert.ok(result.energyLost >= 0 && result.away >= 0 && result.speedAfter <= speed + 1e-12);
   }
   // every e found from the angles or the speeds is between 0 and 1
-  for (const e of [tan(30) / tan(50), tan(30) / tan(55), tan(41) / tan(62), tan(45) / tan(70), 3.5 / 5, EXAM_HALF_E, Math.sqrt(81 - 75) / 5]) assert.ok(e > 0 && e < 1, String(e));
+  for (const e of [tan(30) / tan(50), tan(30) / tan(55), tan(41) / tan(62), tan(45) / tan(70), 3.5 / 5, EXAM_HALF_E, Math.sqrt(12.4 ** 2 - 147) / 7]) assert.ok(e > 0 && e < 1, String(e));
   // the vector impacts move the ball away from the wall afterwards
   assert.ok(offWallAlongI([4, -5], 0.3)[1] > 0 && offWallAlongI([-3, -7], 0.4)[1] > 0 && EXAM_TABLE_AFTER[1] > 0 && offWallAlongJ([-6, 2.5], 0.4)[0] > 0);
   // the barriers along i + j: the part at right angles to the barrier is reversed and no kinetic energy is gained

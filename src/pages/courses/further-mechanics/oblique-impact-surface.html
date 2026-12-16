@@ -16,7 +16,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Mechanics</a> <span aria-hidden="true">/</span> <span>Oblique impact with a smooth surface</span></nav>
     {page-facts}
     <p><b>Which way is positive?</b> Every velocity on this page is split into two parts at right angles. Along the surface, the positive direction is the way the ball is moving along it. At right angles to the surface, the positive direction is away from the surface, so a ball moving into the surface has a negative part in that direction before the impact and a positive part after it. In the lessons that use <b>i</b> and <b>j</b>, those two vectors give the directions instead.</p>
-    <p><b>The letters on this page.</b> {m:u} is the speed of the ball immediately before the impact and {m:v} its speed immediately after, in metres per second. {m:alpha} is the angle between the path before the impact and the surface, and {m:beta} is the angle between the path after the impact and the surface, both in degrees. Every angle on this page is measured from the surface, unless a question says otherwise. {m:e} is the coefficient of restitution between the ball and the surface, a number from 0 to 1 with no unit. {m:m} is the mass of the ball in kilograms, {m:I} is the size of an impulse in newton seconds (N s), and {m:"KE"} is kinetic energy, in joules (J). A bold letter is a vector: <b>u</b> and <b>v</b> are the velocities before and after, and <b>i</b> and <b>j</b> are perpendicular vectors of length 1.</p>
+    <p><b>The letters on this page.</b> {m:u} is the speed of the ball immediately before the impact and {m:v} its speed immediately after, in metres per second. {m:alpha} is the angle between the path before the impact and the surface, and {m:beta} is the angle between the path after the impact and the surface, both in degrees. Every angle on this page is measured from the surface, unless a question says otherwise. {m:e} is the coefficient of restitution between the ball and the surface, a number from 0 to 1 with no unit; {m:e_1} and {m:e_2} are the coefficients for the first and the second wall. {m:theta} is the angle between a sloping surface and the horizontal, in degrees. {m:a} and {m:b} are the numbers of (<b>i</b> + <b>j</b>) and (<b>i</b> &minus; <b>j</b>) that a velocity is made of, in the sloping-wall working. {m:m} is the mass of the ball in kilograms, {m:I} is the size of an impulse in newton seconds (N s), and {m:"KE"} is kinetic energy, in joules (J). A bold letter is a vector: <b>u</b> and <b>v</b> are the velocities before and after, and <b>i</b> and <b>j</b> are perpendicular vectors of length 1.</p>
     {/page-facts}
   </div>
 </section>
@@ -251,13 +251,13 @@
       </ul>
       <div class="solution"><p>{m:e=frac(3.5, 5)=0.7}.</p></div>
     </div>
-    <div class="q" data-answers="1.81" data-mode="value">
-      <p class="qtext">A ball hits a smooth floor at 8 metres per second, with its path at 65 degrees to the floor. The coefficient of restitution is 0.25. Find the component of its velocity perpendicular to the floor immediately after the impact, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+    <div class="q" data-answers="1.77" data-mode="value">
+      <p class="qtext">A ball hits a smooth floor at 8 metres per second, with its path at 62 degrees to the floor. The coefficient of restitution is 0.25. Find the component of its velocity perpendicular to the floor immediately after the impact, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
       <ol class="ladder"><li>Find the part into the floor before the impact. The angle is with the floor.</li><li>Multiply it by {m:e}.</li></ol>
       <ul class="wrong">
-        <li data-if="0.845">That multiplies the part along the floor by {m:e}. The part that bounces is opposite the angle, so it uses the sine.</li>
+        <li data-if="0.939">That multiplies the part along the floor by {m:e}. The part that bounces is opposite the angle, so it uses the sine.</li>
       </ul>
-      <div class="solution"><p>{m:8*sin(65deg)=7.2505}, and {m:0.25*7.2505=1.8126}, which is 1.81 metres per second.</p></div>
+      <div class="solution"><p>{m:8*sin(62deg)=7.0637}, and {m:0.25*7.0637=1.7659}, which is 1.77 metres per second.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">A ball meets a smooth surface at an angle. Which quantity does the coefficient of restitution multiply?</p>
@@ -541,13 +541,13 @@
       </ul>
       <div class="solution"><p>{m:a+b=3} and {m:a-b=-7}, so {m:a=-2} and {m:b=5}. The part at right angles becomes {m:-0.6*5=-3} times (<b>i</b> &minus; <b>j</b>). After: &minus;2(<b>i</b> + <b>j</b>) &minus; 3(<b>i</b> &minus; <b>j</b>) = (&minus;5<b>i</b> + <b>j</b>), so the <b>i</b>-component is {m:-5}.</p></div>
     </div>
-    <div class="q" data-answers="3.95" data-mode="value">
-      <p class="qtext">A ball falls vertically and hits a smooth plane inclined at 40 degrees to the horizontal at 5 metres per second. The coefficient of restitution is 0.6. Find the speed of the ball immediately after the impact, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+    <div class="q" data-answers="5.02" data-mode="value">
+      <p class="qtext">A ball falls vertically and hits a smooth plane inclined at 40 degrees to the horizontal at 6 metres per second. The coefficient of restitution is 0.7. Find the speed of the ball immediately after the impact, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
       <ol class="ladder"><li>Find the angle between the vertical path and the slope.</li><li>Split the velocity along the slope and at right angles to it, bounce only the second part, then use Pythagoras.</li></ol>
       <ul class="wrong">
-        <li data-if="3">That multiplies the whole speed by {m:e}. The part of the velocity along the slope is unchanged, so the speed after is more than that.</li>
+        <li data-if="4.2">That multiplies the whole speed by {m:e}. The part of the velocity along the slope is unchanged, so the speed after is more than that.</li>
       </ul>
-      <div class="solution"><p>The path makes 50 degrees with the slope. Along: {m:5*cos(50deg)=3.2139}. Away after: {m:0.6*5*sin(50deg)=2.2981}. {m:v=sqrt(3.2139^2+2.2981^2)=sqrt(15.611)=3.9511}, which is 3.95 metres per second.</p></div>
+      <div class="solution"><p>The path makes 50 degrees with the slope. Along: {m:6*cos(50deg)=3.8567}. Away after: {m:0.7*6*sin(50deg)=3.2174}. {m:v=sqrt(3.8567^2+3.2174^2)=sqrt(25.225)=5.0225}, which is 5.02 metres per second.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">A ball falls vertically onto a smooth slope. Which two directions should its velocity be split into?</p>
@@ -765,13 +765,13 @@
       </ul>
       <div class="solution"><p>After: (&minus;3<b>i</b> + 2.8<b>j</b>). The speed is {m:sqrt(3^2+2.8^2)=sqrt(16.84)=4.1037}, which is 4.10 metres per second.</p></div>
     </div>
-    <div class="q" data-answers="0.490" data-mode="value">
-      <p class="qtext">A ball hits a smooth floor at 10 metres per second, with its path at 30 degrees to the floor. Immediately after the impact its speed is 9 metres per second. Find the coefficient of restitution. Give the answer to 3 significant figures. Type the number only.</p>
+    <div class="q" data-answers="0.371" data-mode="value">
+      <p class="qtext">A ball hits a smooth floor at 14 metres per second, with its path at 30 degrees to the floor. Immediately after the impact its speed is 12.4 metres per second. Find the coefficient of restitution. Give the answer to 3 significant figures. Type the number only.</p>
       <ol class="ladder"><li>The part along the floor is the same after as before. Use the speed after and Pythagoras to find the part away from the floor after.</li><li>Divide it by the part into the floor before.</li></ol>
       <ul class="wrong">
-        <li data-if="0.9">That divides the speeds. The coefficient of restitution compares only the parts at right angles to the floor.</li>
+        <li data-if="0.886">That divides the speeds. The coefficient of restitution compares only the parts at right angles to the floor.</li>
       </ul>
-      <div class="solution"><p>Along: {m:10*cos(30deg)=8.6603}, with square 75. Away after: {m:sqrt(81-75)=2.4495}. Into before: {m:10*sin(30deg)=5}. {m:e=frac(2.4495, 5)=0.48990}, which is 0.490.</p></div>
+      <div class="solution"><p>Along: {m:14*cos(30deg)=12.124}, with square 147. Away after: {m:sqrt(153.76-147)=2.6}. Into before: {m:14*sin(30deg)=7}. {m:e=frac(2.6, 7)=0.37143}, which is 0.371.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">A ball bounces off a smooth surface at an angle. Which kinetic energy is the same after the impact as before it?</p>
@@ -856,7 +856,7 @@
         <li data-if="9.30">That uses the angle between the path and the horizontal in the rule. The rule needs the angle between the path and the plane.</li>
       </ul>
       <div class="solution">
-        <p>{m:tan(beta)=0.45*tan(70deg)=1.2364}, so {m:beta=51.030}.</p>
+        <p>{m:tan(beta)=0.45*tan(70deg)=1.2364}, so {m:beta=51.033}.</p>
         <ul class="markscheme"><li><b>M1</b> for {m:tan(beta)=0.45 tan(70deg)}, or {m:frac(2.9600, 2.3941)}</li><li><b>A1</b> for 51.0</li></ul>
       </div>
     </div>
@@ -880,7 +880,7 @@
         <li data-if="60">That makes the angle out equal the angle in. The ball lost energy, so {m:e} is less than 1 and the angle shrinks.</li>
       </ul>
       <div class="solution">
-        <p>{m:tan(beta)=frac(1, sqrt(3))*tan(60deg)=frac(1, sqrt(3))*sqrt(3)=1}, so {m:beta=45} degrees. With the rounded {m:e=0.577}, {m:tan(beta)=0.99936} and {m:beta=44.98}: 45.0 either way.</p>
+        <p>{m:tan(beta)=frac(1, sqrt(3))*tan(60deg)=frac(1, sqrt(3))*sqrt(3)=1}, so {m:beta=45} degrees. With the rounded {m:e=0.577}, {m:tan(beta)=0.99939} and {m:beta=44.98}: 45.0 either way.</p>
         <ul class="markscheme"><li><b>M1</b> for {m:tan(beta)=e tan(60deg)}</li><li><b>A1</b> for 45.0</li></ul>
       </div>
     </div>
@@ -896,38 +896,38 @@
       </div>
     </div>
     <h3>Question 4 (7 marks)</h3>
-    <p>A ball of mass 0.3 kg moves on a smooth horizontal table with velocity (2.5<b>i</b> &minus; 6<b>j</b>) m s<sup>&minus;1</sup>. It hits a smooth vertical wall that lies along the <b>i</b> direction. The coefficient of restitution between the ball and the wall is 0.5.</p>
-    <div class="q" data-answers="3" data-mode="value" data-marks="2">
+    <p>A ball of mass 0.3 kg moves on a smooth horizontal table with velocity (2.5<b>i</b> &minus; 8<b>j</b>) m s<sup>&minus;1</sup>. It hits a smooth vertical wall that lies along the <b>i</b> direction. The coefficient of restitution between the ball and the wall is 0.25.</p>
+    <div class="q" data-answers="2" data-mode="value" data-marks="2">
       <p class="qtext"><b>(a)</b> [2 marks] Find the <b>j</b>-component of the velocity of the ball immediately after the impact, in metres per second. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
       <ol class="ladder"><li>Which component is at right angles to the wall?</li><li>Multiply it by {m:-e}.</li></ol>
       <ul class="wrong">
-        <li data-if="-3">That does not reverse the component. The ball bounces away from the wall, so its sign changes.</li>
+        <li data-if="-2">That does not reverse the component. The ball bounces away from the wall, so its sign changes.</li>
       </ul>
       <div class="solution">
-        <p>{m:-0.5*(-6)=3}, so the velocity after is (2.5<b>i</b> + 3<b>j</b>) m s<sup>&minus;1</sup>.</p>
-        <ul class="markscheme"><li><b>M1</b> for the <b>j</b>-component multiplied by {m:-e}, with the <b>i</b>-component unchanged</li><li><b>A1</b> for 3</li></ul>
+        <p>{m:-0.25*(-8)=2}, so the velocity after is (2.5<b>i</b> + 2<b>j</b>) m s<sup>&minus;1</sup>.</p>
+        <ul class="markscheme"><li><b>M1</b> for the <b>j</b>-component multiplied by {m:-e}, with the <b>i</b>-component unchanged</li><li><b>A1</b> for 2</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="2.7" data-mode="value" data-marks="2">
+    <div class="q" data-answers="3" data-mode="value" data-marks="2">
       <p class="qtext"><b>(b)</b> [2 marks] Find the magnitude of the impulse of the wall on the ball, in newton seconds. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
       <ol class="ladder"><li>The impulse is the mass times the velocity after minus the velocity before.</li><li>Only the <b>j</b>-component changes.</li></ol>
       <ul class="wrong">
-        <li data-if="0.9">That takes 3 away from 6 as if the <b>j</b>-component kept its sign. It goes from negative to positive, so the change is 9.</li>
+        <li data-if="1.8">That takes 2 away from 8 as if the <b>j</b>-component kept its sign. It goes from negative to positive, so the change is 10.</li>
       </ul>
       <div class="solution">
-        <p><b>I</b> = {m:0.3*(3-(-6))=2.7}<b>j</b> N s, of magnitude 2.7 N s.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:0.3}((2.5<b>i</b> + 3<b>j</b>) &minus; (2.5<b>i</b> &minus; 6<b>j</b>)) or the equivalent</li><li><b>A1</b> for 2.7</li></ul>
+        <p><b>I</b> = {m:0.3*(2-(-8))=3}<b>j</b> N s, of magnitude 3 N s.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:0.3}((2.5<b>i</b> + 2<b>j</b>) &minus; (2.5<b>i</b> &minus; 8<b>j</b>)) or the equivalent</li><li><b>A1</b> for 3</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="4.05" data-mode="value" data-marks="3">
+    <div class="q" data-answers="9" data-mode="value" data-marks="3">
       <p class="qtext"><b>(c)</b> [3 marks] Find the kinetic energy lost in the impact, in joules. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
       <ol class="ladder"><li>Find the kinetic energy before and after, using the speed squared from both components.</li><li>Take the energy after away from the energy before.</li></ol>
       <ul class="wrong">
-        <li data-if="-4.05">That has the right size but the wrong sign. Energy is lost, so the amount lost is a positive number: before minus after.</li>
+        <li data-if="-9">That has the right size but the wrong sign. Energy is lost, so the amount lost is a positive number: before minus after.</li>
       </ul>
       <div class="solution">
-        <p>Before: {m:frac(1, 2)*0.3*(2.5^2+6^2)=0.15*42.25=6.3375} J. After: {m:frac(1, 2)*0.3*(2.5^2+3^2)=0.15*15.25=2.2875} J. Lost: {m:6.3375-2.2875=4.05} J.</p>
-        <ul class="markscheme"><li><b>M1</b> for the kinetic energy before with the speed squared from both components</li><li><b>M1</b> for the kinetic energy after</li><li><b>A1</b> for 4.05</li></ul>
+        <p>Before: {m:frac(1, 2)*0.3*(2.5^2+8^2)=0.15*70.25=10.5375} J. After: {m:frac(1, 2)*0.3*(2.5^2+2^2)=0.15*10.25=1.5375} J. Lost: {m:10.5375-1.5375=9} J.</p>
+        <ul class="markscheme"><li><b>M1</b> for the kinetic energy before with the speed squared from both components</li><li><b>M1</b> for the kinetic energy after</li><li><b>A1</b> for 9</li></ul>
       </div>
     </div>
   </div>

@@ -4,6 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import { FIGURES as OBLIQUE_FIGURES } from '../src/book/fmech/figures/oblique-impact-surface.mjs';
 import * as fmech from '../src/book/fmech/figure-lib.mjs';
 import * as mech from '../src/book/mech/figure-lib.mjs';
 import { collisionLine, energyBars, forceGraph, circleFromAbove, conicalPendulum, ENERGY_KINDS, momentumTriangle, springLine , lamina, verticalCircle, obliqueImpact } from '../src/book/fmech/figure-lib.mjs';
@@ -519,6 +520,16 @@ test('obliqueImpact draws the paths before and after at their angles from the su
   assert.match(svg, /data-key="velocity"[\s\S]*data-key="component"/);
 });
 
+const FIGURES_BOUNCE = () => OBLIQUE_FIGURES['oblique-impact-surface-bounce']();
+
+test('obliqueImpact keeps the rebound angle label clear of the dashed leg along the surface', () => {
+  for (const svg of [SAMPLES.obliqueImpact(), FIGURES_BOUNCE()]) {
+    const labelBaseline = Number(/data-label-of="rebound-angle" x="[^"]+" y="([^"]+)"/.exec(svg)[1]);
+    const legHeight = Number(/data-component="along" data-of="rebound"[^>]*y1="([^"]+)"/.exec(svg)[1]);
+    assert.ok(labelBaseline - 14 > legHeight, `the label's top (${labelBaseline - 14}) is below the leg (${legHeight})`);
+  }
+});
+
 test('obliqueImpact tilts the surface for a slope, and draws a corner off two cushions from the coefficients', () => {
   const slope = SAMPLES.obliqueImpactSlope();
   assert.match(slope, /data-slope="30" data-approach-angle="60" data-rebound-angle="40"/);
@@ -585,7 +596,7 @@ const PINNED = {
   verticalCircle: 'a546f29c96013063',
   verticalCircleTop: 'f1422cb0ac42081b',
   verticalCircleHoop: 'c95789002c201b93',
-  obliqueImpact: '720b359a6b975395',
+  obliqueImpact: '325b17982840db44',
   obliqueImpactSlope: 'b189a5cf6c2328fb',
   obliqueImpactCorner: 'e7394315323e10bb',
 };

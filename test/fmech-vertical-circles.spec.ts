@@ -9,7 +9,7 @@ import { test, expect } from './support/fixtures';
 const PAGE_PATH = '/courses/further-mechanics/vertical-circles.html';
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 
-const TOP_FROM_ENERGY = '.q:has-text("length 0.45 metres")';
+const TOP_FROM_ENERGY = '.q:has-text("length 0.4 metres moves in a vertical circle, with speed 6.5")';
 const LOWEST = '.q:has-text("length 0.6 metres passes the lowest")';
 const HEIGHT = '.q:has-text("length 1.8 metres goes round")';
 
@@ -24,11 +24,11 @@ test.describe('the vertical circles page marks answers as it promises', () => {
   test.beforeEach(async ({ page }) => { await page.goto(PAGE_PATH); });
 
   test('the right answer is marked right', async ({ page }) => {
-    await expect(await answer(page, TOP_FROM_ENERGY, '6.20')).toHaveClass(/q-correct/);
+    await expect(await answer(page, TOP_FROM_ENERGY, '14.2')).toHaveClass(/q-correct/);
   });
 
   test('the launch speed used at the highest point gets its own message', async ({ page }) => {
-    const q = await answer(page, TOP_FROM_ENERGY, '14.0');
+    const q = await answer(page, TOP_FROM_ENERGY, '24.0');
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('from energy first');
   });

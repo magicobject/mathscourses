@@ -142,7 +142,8 @@ for (const testCase of CASES) {
         // a key must not sit on a rounding edge: the value is clearly inside one 3 s.f. step
         const magnitudeOfStep = 10 ** (Math.floor(Math.log10(Math.abs(value))) - 2);
         const scaled = Math.abs(value) / magnitudeOfStep;
-        assert.ok(Math.abs(scaled - Math.floor(scaled) - 0.5) * magnitudeOfStep > 0.005, `${value} is too close to a rounding boundary`);
+        // relative to the step, so a key below 10 can pass too (an absolute 0.005 was half a step for keys below 10)
+        assert.ok(Math.abs(scaled - Math.floor(scaled) - 0.5) > 0.05, `${value} is too close to a rounding boundary`);
       }
       assert.match(question.text, /3 significant figures/);
     }

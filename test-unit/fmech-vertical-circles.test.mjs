@@ -25,6 +25,8 @@ const speedSquaredAt = (u, radius, angle) => u ** 2 - 2 * G * heightAt(radius, a
 const tensionAt = (mass, radius, speedSquared, angle) => (mass * speedSquared) / radius + mass * G * cos(angle);
 /** the tension as a function of the angle, from the launch speed */
 const tensionFromLaunch = (mass, radius, u, angle) => (mass * u ** 2) / radius - mass * G * (2 - 3 * cos(angle));
+/** the reaction inside a smooth hoop at an angle, from the speed w at the highest point: R = m w^2 / r + m g (2 + 3 cos(theta)) */
+const reactionFromTop = (mass, radius, w, angle) => (mass * w ** 2) / radius + mass * G * (2 + 3 * cos(angle));
 
 const questions = page.split(/(?=<div class="q[" ])/).slice(1).map((block) => {
   const opening = block.slice(0, block.indexOf('>') + 1);
@@ -53,7 +55,7 @@ const CASES = [
   { q: 'length 0.7 metres moves in a vertical circle, with speed 8', key: sf3(Math.sqrt(speedSquaredAt(8, 0.7, 180))), wrongs: ['8', sf3(Math.sqrt(speedSquaredAt(8, 0.7, 90))), sf3(speedSquaredAt(8, 0.7, 180))] },
   { q: 'length 1.4 metres moves in a vertical circle, with speed 7', key: sf3(Math.sqrt(speedSquaredAt(7, 1.4, 90))), wrongs: ['7'] },
   { q: 'length 2 metres moves', key: sf3(Math.sqrt(speedSquaredAt(6, 2, 50))), wrongs: [sf3(Math.sqrt(36 - 2 * G * 2 * cos(50)))] },
-  { q: 'makes 135 degrees', key: sf3(Math.sqrt(speedSquaredAt(5, 0.5, 135))), wrongs: [sf3(Math.sqrt(speedSquaredAt(5, 0.5, 45))).padEnd(4, '0')] },
+  { q: 'makes 135 degrees', key: sf3(Math.sqrt(speedSquaredAt(4.5, 0.4, 135))), wrongs: [sf3(Math.sqrt(speedSquaredAt(4.5, 0.4, 45))).padEnd(4, '0')] },
   { q: 'length 1.8 metres goes round', key: sf3(heightAt(1.8, 70)), wrongs: [sf3(1.8 * cos(70))] },
   // lesson 3
   { q: 'mass 0.5 kilograms on a light string of length 0.6 metres passes the lowest', key: sf3(0.5 * G + (0.5 * 16) / 0.6), wrongs: [sf3((0.5 * 16) / 0.6), sf3((0.5 * 16) / 0.6 - 0.5 * G), 0.5 * G] },
@@ -61,7 +63,7 @@ const CASES = [
   { q: 'its speed is 2 metres per second', key: sf3(0.3 * G + (0.3 * (4 + 2 * G * 0.9)) / 0.9), wrongs: [sf3(0.3 * G + (0.3 * 4) / 0.9)] },
   // lesson 4
   { q: 'passes the highest point of a vertical circle at 5', key: sf3(tensionAt(0.3, 0.7, 25, 180)), wrongs: [sf3((0.3 * 25) / 0.7 + 0.3 * G), sf3((0.3 * 25) / 0.7)] },
-  { q: 'length 0.45 metres', key: tensionAt(0.2, 0.45, speedSquaredAt(6, 0.45, 180), 180).toFixed(2), wrongs: [tensionAt(0.2, 0.45, 36, 180).toFixed(1)] },
+  { q: 'mass 0.25 kilograms on a light string of length 0.4 metres', key: sf3(tensionAt(0.25, 0.4, speedSquaredAt(6.5, 0.4, 180), 180)), wrongs: [tensionAt(0.25, 0.4, 6.5 ** 2, 180).toFixed(1)] },
   { q: 'light rod of length 0.6', key: tensionAt(0.5, 0.6, 1.44, 180).toFixed(2), wrongs: [Math.abs(tensionAt(0.5, 0.6, 1.44, 180)).toFixed(2), ((0.5 * 1.44) / 0.6 + 0.5 * G).toFixed(2)] },
   // lesson 5
   { q: 'moves at 2.5 metres per second', key: exactText((0.6 * 6.25) / 0.5), wrongs: [exactText((0.6 * 6.25) / 0.5 + 0.6 * G), exactText((0.6 * 6.25) / 0.5 - 0.6 * G)] },
@@ -92,8 +94,8 @@ const CASES = [
   { q: 'hoop of radius 0.8', key: sf3(tensionAt(0.3, 0.8, 25, 0)), wrongs: [sf3((0.3 * 25) / 0.8)] },
   { q: 'rollercoaster car', key: sf3(tensionAt(300, 6, 81, 180)), wrongs: [sf3((300 * 81) / 6 + 300 * G)] },
   // exam
-  { q: 'reaction when the radius to the ball makes 60 degrees', key: sf3(tensionFromLaunch(0.6, 0.5, 5, 60)), wrongs: [sf3(30 - 0.6 * G * 3.5)] },
-  { q: 'how much greater the reaction is', key: sf3(6 * 0.6 * G), wrongs: [sf3(2 * 0.6 * G)] },
+  { q: 'reaction when the radius to the ball makes 60 degrees', key: sf3(reactionFromTop(0.8, 0.9, 3.2, 60)), wrongs: [sf3((0.8 * 3.2 ** 2) / 0.9 + 0.8 * G * (2 - 3 * cos(60)))] },
+  { q: 'how much greater the reaction is', key: (reactionFromTop(0.8, 0.9, 3.2, 0) - reactionFromTop(0.8, 0.9, 3.2, 180)).toFixed(1), wrongs: [sf3(2 * 0.8 * G)] },
   { q: 'on the way down', key: sf3(3 * 0.4 * G * cos(60)), wrongs: [exactText(2 * 0.4 * G * cos(60)), sf3(3 * 0.4 * G)] },
   { q: 'speed of the ball at the lowest point of the loop', key: Math.sqrt(2 * G * 2.5).toFixed(2), wrongs: [exactText(2 * G * 2.5)] },
   { q: 'reaction of the track on the ball at the lowest point', key: tensionAt(0.2, 0.75, 2 * G * 2.5, 0).toFixed(1), wrongs: [sf3((0.2 * 49) / 0.75)] },
@@ -129,9 +131,9 @@ test('every faded blank is recomputed', () => {
     [exactText(heightAt(0.6, 120)), exactText(speedSquaredAt(6.5, 0.6, 120)), sf3(Math.sqrt(speedSquaredAt(6.5, 0.6, 120)))],
     [exactText((0.6 * 25) / 1.5), sf3(0.6 * G + 10)],
     [exactText((0.5 * 9) / 0.4), exactText((0.5 * 9) / 0.4 - 0.5 * G)],
-    [exactText(speedSquaredAt(6, 1.1, 90)), sf3(tensionAt(0.4, 1.1, speedSquaredAt(6, 1.1, 90), 90))],
+    [exactText(speedSquaredAt(7, 1.1, 90)), sf3(tensionAt(0.4, 1.1, speedSquaredAt(7, 1.1, 90), 90))],
     [sf3(0.8 * G * cos(40)), sf3(tensionAt(0.8, 1.25, 9, 40))],
-    [exactText((0.5 * 36) / 0.5), exactText(36 - 2 * 0.5 * G)],
+    [exactText((0.5 * 49) / 0.5), exactText(49 - 2 * 0.5 * G)],
     [exactText(sin(150)), (G * sin(150)).toFixed(2)],
     [exactText((4.5 * 0.6) / 0.3), exactText(9 + 2 * G * 0.6), sf3(Math.sqrt(9 + 2 * G * 0.6))],
   ]);
@@ -141,11 +143,27 @@ test('the worked results printed on the page are the recomputed ones', () => {
   const printed = [
     [Math.sqrt(speedSquaredAt(7, 0.8, 180)), 1], [Math.sqrt(speedSquaredAt(6, 0.9, 90)), 4], [Math.sqrt(speedSquaredAt(5, 1.2, 60)), 4],
     [0.4 * G + (0.4 * 36) / 0.8, 2], [tensionAt(0.4, 0.5, 16, 180), 2], [tensionAt(0.2, 0.6, speedSquaredAt(6, 0.6, 180), 180), 1],
-    [tensionAt(0.5, 0.8, speedSquaredAt(5.5, 0.8, 90), 90), 2], [tensionAt(0.5, 0.9, 16, 60), 3], [tensionAt(0.4, 0.5, speedSquaredAt(6, 0.5, 120), 120), 2],
+    [tensionAt(0.5, 0.8, speedSquaredAt(5.5, 0.8, 90), 90), 2], [tensionAt(0.5, 0.9, 16, 60), 3], [tensionAt(0.4, 0.5, speedSquaredAt(7, 0.5, 120), 120), 2],
     [tensionAt(0.2, 1.4, speedSquaredAt(8, 1.4, 120), 120), 4], [tensionFromLaunch(0.4, 0.5, 5, 0), 2], [tensionFromLaunch(0.4, 0.5, 5, 180), 1],
     [G * sin(40), 4], [Math.sqrt(((20 - 0.5 * G) * 0.8) / 0.5), 4], [Math.sqrt(4 * G * 0.5), 4], [Math.sqrt(8 * G * 0.5), 4],
   ];
   for (const [value, places] of printed) assert.ok(page.includes(value.toFixed(places)), `${value.toFixed(places)} is printed`);
+});
+
+test('the review fixes: four times too big, the whole-acceleration example, the AQA skip line and the new letters', () => {
+  const wrongTop = tensionAt(0.2, 0.6, 36, 180) / tensionAt(0.2, 0.6, speedSquaredAt(6, 0.6, 180), 180);
+  assert.ok(wrongTop > 4 && wrongTop < 5, `the slip makes the tension ${wrongTop.toFixed(2)} times too big`);
+  assert.ok(page.includes('more than four times too big'));
+  assert.ok(page.includes(Math.hypot(10, G * sin(30)).toFixed(3)), 'the whole acceleration, 11.136');
+  assert.ok(page.includes('AQA students can skip these questions'));
+  for (const letter of ['{m:w}', '{m:l}', '{m:T_1}', '{m:T_2}']) assert.ok(/<b>The letters on this page\.<\/b>[^]*?\{\/page-facts\}/.exec(page)[0].includes(letter), letter);
+  // the exam hoop question is built on the speed at the highest point, and the lowest minus the highest is 6 m g whatever w is
+  assert.ok(Math.abs(reactionFromTop(0.8, 0.9, 3.2, 0) - reactionFromTop(0.8, 0.9, 3.2, 180) - 6 * 0.8 * G) < 1e-9);
+  // the exam answers are not on a rounding edge
+  for (const value of [reactionFromTop(0.8, 0.9, 3.2, 60), 6 * 0.8 * G, tensionAt(0.25, 0.4, speedSquaredAt(6.5, 0.4, 180), 180), Math.sqrt(speedSquaredAt(4.5, 0.4, 135))]) {
+    const scale = 10 ** (2 - Math.floor(Math.log10(Math.abs(value))));
+    assert.ok(Math.abs((value * scale) % 1 - 0.5) > 0.05, `${value} is on a rounding edge`);
+  }
 });
 
 test('every exam part has one mark-scheme line per mark, 32 marks in all', () => {
