@@ -56,6 +56,21 @@
   .graph-svg .energy-solid{fill:Canvas;}
 }
 
+/* A lamina figure's outline frame (src/book/fmech/figure-lib.mjs, lamina): an unfilled outline in ink, the same stroke as a wedge. */
+.graph-svg .frame{fill:none;stroke:var(--ink);stroke-width:4;stroke-linejoin:round;}
+@media (forced-colors:active){
+  .graph-svg .frame{stroke:CanvasText;}
+}
+
+/* A working table (masses, positions, moments): short cells that wrap, so it fits 320px; the region scrolls if a table is ever wider. */
+.data-region{overflow-x:auto;border:2px solid var(--navy);border-radius:8px;background:var(--white);margin:18px 0;}
+.data-region:focus-visible{outline:3px solid var(--navy);outline-offset:3px;}
+.data-table{border-collapse:collapse;font-size:.92rem;width:100%;}
+.data-table caption{text-align:left;font-weight:700;padding:10px 12px;}
+.data-table th,.data-table td{border-bottom:1px solid var(--paper-dim,#efe9db);padding:6px 8px;text-align:right;color:var(--ink);}
+.data-table th{background:var(--paper);vertical-align:bottom;}
+.data-table th:first-child,.data-table td:first-child{text-align:left;}
+
 /* The "Just enough of resolving forces" box (div.key.just-enough): a recap of what a lesson needs from another topic, not
    one of the lesson's own key ideas, so it is told apart by a dashed ink border on the paper-dim ground instead of the
    strand-coloured bar. Colour pairing, computed: body text --ink #1b2430 on --paper-dim #efe9db = 12.93:1 (AA needs 4.5:1).

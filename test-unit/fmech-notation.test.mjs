@@ -50,6 +50,7 @@ test('the lint catches each slip it is for, and passes the house notation', () =
   assert.equal(notationProblems('t', '<p><b>Just enough of resolving forces.</b> A force has two parts.</p>').length, 0);
   assert.equal(notationProblems('t', '<p><b>Just enough of weight down a slope and friction.</b> A weight has two parts.</p>').length, 0);
   assert.equal(notationProblems('t', '<p><b>Just enough of radians.</b> An angle has a size.</p>').length, 0);
+  assert.equal(notationProblems('t', '<p><b>Just enough of the moment of a force.</b> A force has a moment.</p>').length, 0);
   assert.equal(notationProblems('t', '<p>Just enough of the slope.</p>').length, 1);
   assert.equal(notationProblems('t', '<p>Multiply top and bottom by 2.</p>').length, 1);
   assert.deepEqual(notationProblems('simple-harmonic-motion', '<p>The resultant force towards the centre.</p> {m:mv} {m:W=mg} {m:frac(d^2x, dt^2)=-omega^2 x} {m:v^2=omega^2(a^2-x^2)} <div class="q"><p class="qtext">{m:T=kx}</p><ol class="ladder"><li>h</li></ol></div>'), []);

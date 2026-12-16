@@ -394,7 +394,7 @@ test('lamina draws labelled axes to one scale, a particle for each point with it
   // one scale in both directions: the 6 by 4 rectangle is drawn 6 : 4
   const polygon = /points="([\d., -]+)"/.exec(svg)[1].split(' ').map((point) => point.split(',').map(Number));
   const [width, height] = [polygon[1][0] - polygon[0][0], polygon[0][1] - polygon[3][1]];
-  assert.ok(Math.abs(width / height - 1.5) < 0.01, `the rectangle is drawn ${width} by ${height}`);
+  assert.ok(Math.abs(width / Math.abs(height) - 1.5) < 0.01, `the rectangle is drawn ${width} by ${height}`);
 });
 
 test('lamina on a line draws negative tick labels with a minus sign, and a filled lamina uses the wedge style', () => {

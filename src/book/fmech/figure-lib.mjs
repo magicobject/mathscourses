@@ -776,7 +776,7 @@ export function lamina({ axes, shapes = [], particles = [], marks = [], id, titl
 
   const place = (side, x, y, gap) => {
     if (!LAMINA_SIDES.includes(side)) throw new Error(`lamina: a label side is above, below, left or right, not "${side}"`);
-    return { above: [x, y - gap, 'middle'], below: [x, y + gap + 14, 'middle'], left: [x - gap, y + 6, 'end'], right: [x + gap, y + 6, 'start'] }[side];
+    return { above: [x, y - gap, 'middle'], below: [x, y + gap + (Math.abs(y - axisY) < 1 ? 46 : 14), 'middle'], left: [x - gap, y + 6, 'end'], right: [x + gap, y + 6, 'start'] }[side];
   };
   const seen = new Set();
   for (const particle of particles) {

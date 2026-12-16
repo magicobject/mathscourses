@@ -1,0 +1,908 @@
+<main class="book strand-fm-centres" data-calc="scientific" data-book-page="topic" data-topic="centre-of-mass-particles">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Centres of mass and rigid bodies &middot; Part 3</span>
+      <h1>Centre of mass of particles</h1>
+      <p class="lead">A seesaw balances when a heavy child sits close to the middle and a light child sits far out. A ruler balances on your finger at one point only. A crane keeps its load over its base. Each is about one special point, the place where a whole body behaves as if all its weight were concentrated. This page shows how to find that point for a set of particles, first along a line and then across a plane, and how to work backwards from the point to a missing mass or position.</p>
+      <p class="where-use"><b>Where you will use this:</b> in the centre of mass of laminas, where each piece of a built-up shape is replaced by a particle at its own centre of mass, and in hanging and toppling bodies, where the centre of mass decides which way a body settles.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Mechanics</a> <span aria-hidden="true">/</span> <span>Centre of mass of particles</span></nav>
+    {page-facts}
+    <p><b>Which way is positive?</b> Every position on this page is measured from a stated origin {m:O}. Along a line, {m:x} is measured to the right, so a point to the right of {m:O} has a positive {m:x} and a point to the left has a negative {m:x}. In a plane, {m:x} is measured to the right and {m:y} upwards. Weights act downwards, and a negative coordinate is kept as a negative number all the way through.</p>
+    <p><b>The letters on this page.</b> The particles are named {m:A}, {m:B}, {m:C} and {m:D}. {m:m} is a mass in kilograms, and {m:m_1}, {m:m_2}, {m:m_3} are the masses of the first, second and third particle. {m:M} is the total mass, in kilograms. {m:x_1}, {m:x_2}, {m:x_3} and {m:y_1}, {m:y_2}, {m:y_3} are the coordinates of the particles, in metres. {m:G} is the centre of mass, and {m:bar(x)} and {m:bar(y)} (read &ldquo;x bar&rdquo; and &ldquo;y bar&rdquo;) are its coordinates, in metres. {m:O} is the origin. When a question has an unknown, an unknown mass is {m:m}, and an unknown coordinate is {m:h} or {m:k}. The weight of a mass {m:m} is {m:m g}, and {m:g} is the acceleration due to gravity: it cancels in every calculation on this page.</p>
+    {/page-facts}
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <div class="key just-enough">
+      <p><b>Just enough of the moment of a force.</b> The moment of a force about a point is the force times the perpendicular distance from the point to the line of the force, measured in newton metres. A force of 15 newtons acting at a perpendicular distance of 0.4 metres from a point has a moment of {m:15*0.4=6} newton metres about it. A body that is not turning has equal moments tending to turn it clockwise and anticlockwise about any point, and a light rod resting on a pivot balances when this is true about the pivot. The full lesson is <a href="../a-level-mechanics/moments.html">Moments</a>.</p>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">A force of 15 newtons acts at a perpendicular distance of 0.4 metres from a point. Find its moment about that point, in newton metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The moment of a force is the force times the perpendicular distance.</li><li>Both quantities are already in newtons and metres.</li></ol>
+      <ul class="wrong">
+        <li data-if="37.5">That divides the force by the distance. A moment is the force multiplied by the distance.</li>
+      </ul>
+      <div class="solution"><p>{m:15*0.4=6} newton metres.</p></div>
+    </div>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">A light rod rests on a pivot. A downward force of 20 newtons acts at a distance of 0.3 metres to the left of the pivot. A second downward force acts at a distance of 0.5 metres to the right of the pivot, and the rod balances. Find the size of the second force, in newtons. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The rod balances, so the anticlockwise and clockwise moments about the pivot are equal.</li><li>Write each moment as a force times a distance, and solve for the unknown force.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That is the moment of the 20 newton force. The second force has the same moment, so divide 6 by its distance, 0.5.</li>
+      </ul>
+      <div class="solution"><p>The moments are equal: {m:20*0.3=0.5*F}, so {m:6=0.5 F} and the second force is {m:F=frac(6, 0.5)=12} newtons.</p></div>
+    </div>
+    <div class="q" data-answers="14" data-mode="value">
+      <p class="qtext">Work out 3 &times; (&minus;2) + 4 &times; 5. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Work out each product first, with its sign.</li><li>A positive number times a negative number is negative.</li></ol>
+      <ul class="wrong">
+        <li data-if="26">That treats &minus;2 as 2. The first product is negative.</li>
+      </ul>
+      <div class="solution"><p>{m:3*(-2)+4*5=-6+20=14}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">Work out the fraction {m:frac(-8+20, 6)}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Work out the numerator first, with its signs.</li><li>Then divide by the denominator.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">That finds the numerator but forgets to divide by the denominator.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(-8+20, 6)=frac(12, 6)=2}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>1. The balance point</h2>
+    <p><b>An example first.</b> A light rod 5 metres long has a particle of mass 4 kilograms at one end and a particle of mass 1 kilogram at the other. Where must a support go so that the rod balances? Call its distance from the heavy end {m:d} metres, so the distance from the light end is {m:5-d}. The weights are {m:4 g} and {m:1 g} newtons, and they turn the rod in opposite directions. For balance the moments about the support are equal: {m:4 g d=1 g (5-d)}. The {m:g} is on both sides, so it cancels: {m:4 d=5-d}, so {m:5 d=5} and {m:d=1}. The support goes 1 metre from the heavy end, and the rod balances there.</p>
+    <p>The point where a support balances the particles is called the {term:centre-of-mass|centre of mass}. For this rod it is 1 metre from the 4 kilogram particle and 4 metres from the 1 kilogram particle. It is not in the middle: it is much nearer the heavier particle.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the {term:centre-of-mass|centre of mass} of a set of particles is the point where their total weight can be taken to act. A support there balances them.</p>
+      <ul class="tick">
+        <li>For two particles joined by a light rod, the centre of mass is on the rod, nearer the heavier particle.</li>
+        <li>Take moments about the centre of mass: {m:m_1 d_1=m_2 d_2}, where {m:d_1} and {m:d_2} are the distances of the two particles from it. The product of mass and distance is the same on both sides.</li>
+        <li>The weights are {m:m_1 g} and {m:m_2 g}, but {m:g} is the same for both and cancels, so the working uses the masses.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:centre-of-mass-particles-seesaw}<figcaption>The 4 kilogram and 1 kilogram particles on a light rod. The support is at the centre of mass, G, 1 metre from the heavy end.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: two particles on a light rod</h3>
+      <p>A light rod is 2.4 m long. A particle of mass 5 kg is attached at one end, {m:A}, and a particle of mass 3 kg at the other end, {m:B}. Find the distance of the centre of mass from {m:A}.</p>
+      <ol class="steps"><li>Let the distance from {m:A} be {m:d} metres, so the distance from {m:B} is {m:2.4-d} metres.</li><li>Moments about the centre of mass are equal: {m:5 d=3(2.4-d)}.</li><li>Expand: {m:5 d=7.2-3 d}, so {m:8 d=7.2} and {m:d=frac(7.2, 8)=0.9}.</li></ol>
+      <p>The centre of mass is 0.9 metres from the 5 kilogram particle and 1.5 metres from the 3 kilogram particle. Check: {m:5*0.9=4.5} and {m:3*1.5=4.5}, equal as they must be.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two particles with the distance between them</h3>
+      <p>A particle of mass 3 kg and a particle of mass 7 kg are 1.5 m apart on a light rod. Find the distance of the centre of mass from the 3 kg particle.</p>
+      <ol class="steps"><li>Let the distance from the 3 kg particle be {m:d} metres, so the distance from the 7 kg particle is {m:1.5-d} metres.</li><li>{m:3 d=7(1.5-d)}, so {m:3 d=10.5-7 d} and {m:10 d=10.5}.</li><li>{m:d=frac(10.5, 10)=1.05} metres.</li></ol>
+      <p>The centre of mass is 1.05 metres from the lighter particle, so it is 0.45 metres from the heavier one. It is nearer the heavier particle, as it should be.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A light rod is 3 m long. A particle of mass 8 kg is at one end and a particle of mass 2 kg is at the other end. Find the distance of the centre of mass from the 8 kg particle.</p>
+      <ol class="steps"><li>Let the distance be {m:d} metres. Moments about the centre of mass: {m:8 d=2(3-d)}, so {m:8 d=6-2 d}.</li><li>{m:10 d=}<span class="blank" data-answers="6">___</span>, so {m:d=}<span class="blank" data-answers="0.6">___</span> metres.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:10 d=6}, so {m:d=frac(6, 10)=0.6} metres from the 8 kilogram particle. Check: {m:8*0.6=4.8} and {m:2*2.4=4.8}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the balance point</h2>
+    <figure class="figure-lg">{fig:centre-of-mass-particles-q-rod}<figcaption>For the first question: the rod and its two particles.</figcaption></figure>
+    <div class="q" data-answers="1.2" data-mode="value">
+      <p class="qtext">A light rod is 2 metres long. A particle of mass 10 kilograms is attached at one end and a particle of mass 15 kilograms at the other end. Find the distance of the centre of mass from the 10 kilogram particle, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Call the distance from the 10 kilogram particle a letter, and write the distance from the other particle in terms of it.</li><li>Moments about the centre of mass are equal. Solve the equation.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That is the midpoint of the rod. The centre of mass is nearer the heavier particle, so it is not in the middle.</li>
+        <li data-if="0.8">That is the distance from the 15 kilogram particle. The question asks for the distance from the 10 kilogram particle.</li>
+      </ul>
+      <div class="solution"><p>{m:10 d=15(2-d)}, so {m:25 d=30} and {m:d=frac(30, 25)=1.2} metres.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Two particles of mass 1 kg and 4 kg are joined by a light rod. Where is their centre of mass?</p>
+      <ul class="options">
+        <li data-correct>Nearer the 4 kg particle</li>
+        <li data-why="A light rod has no mass, so it does not pull the centre of mass to its middle. The centre of mass is found from the particles, and it is nearer the heavier one.">At the midpoint of the rod, because the rod is light</li>
+        <li data-why="It is the other way round. The lighter particle must be farther from the support to balance the heavier one, so the centre of mass is nearer the heavier particle.">Nearer the 1 kg particle, because it is the lighter one</li>
+      </ul>
+      <ol class="ladder"><li>Compare the moments of the two particles about the centre of mass.</li><li>Which particle must be closer to give the same product of mass and distance?</li></ol>
+      <div class="solution"><p>The moments about the centre of mass are equal, so {m:m_1 d_1=m_2 d_2}. The larger mass has the smaller distance, so the centre of mass is nearer the 4 kilogram particle.</p></div>
+    </div>
+    <div class="q" data-answers="0.6" data-mode="value">
+      <p class="qtext">A light rod is 2.4 metres long. A particle of mass 6 kilograms is attached at one end and a particle of mass 18 kilograms at the other end. Find the distance of the centre of mass from the 18 kilogram particle, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Let the distance from the 18 kilogram particle be a letter, and write the other distance in terms of it.</li><li>Set the two moments equal and solve.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.8">That is the distance from the 6 kilogram particle. The question asks for the distance from the 18 kilogram particle, the heavier one.</li>
+      </ul>
+      <div class="solution"><p>{m:18 d=6(2.4-d)}, so {m:24 d=14.4} and {m:d=frac(14.4, 24)=0.6} metres.</p></div>
+    </div>
+    <div class="q" data-answers="2.5" data-mode="value">
+      <p class="qtext">Particles of mass 2 kilograms and 5 kilograms are 3.5 metres apart on a light rod. Find the distance of the centre of mass from the 2 kilogram particle, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Let the distance from the 2 kilogram particle be a letter.</li><li>The other distance is the total distance minus that letter. Equate the moments.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That is the distance from the 5 kilogram particle. The question asks for the distance from the 2 kilogram particle.</li>
+        <li data-if="1.75">That is the midpoint. The centre of mass is nearer the heavier particle, so it is farther from the lighter one than the midpoint is.</li>
+      </ul>
+      <div class="solution"><p>{m:2 d=5(3.5-d)}, so {m:7 d=17.5} and {m:d=frac(17.5, 7)=2.5} metres.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A light rod has a particle of mass 2 kg at one end and a particle of mass 6 kg at the other. A support is placed at the centre of mass and the rod balances. Which statement is correct?</p>
+      <ul class="options">
+        <li data-correct>The moments of the two particles about the support are equal in size</li>
+        <li data-why="The particles have different masses, so equal distances would give unequal moments and the rod would tip. The lighter particle is farther from the support.">The two particles are the same distance from the support</li>
+        <li data-why="The support must carry the weight of both particles. It is the moments, not the weights, that are equal in size.">The support carries the weight of only the heavier particle</li>
+      </ul>
+      <ol class="ladder"><li>What does it mean for a rod to balance on a support?</li><li>Think about the turning effect of each particle about the support.</li></ol>
+      <div class="solution"><p>The rod balances, so the turning effects of the two weights about the support are equal and opposite. The moments are equal in size, and the distances are in the inverse ratio of the masses.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>2. Particles on a line: moments about the origin</h2>
+    <p><b>An example first.</b> A particle of mass 2 kilograms is at {m:x=1} and a particle of mass 3 kilograms is at {m:x=5}, both on the x-axis. The total mass is {m:M=2+3=5} kilograms. Suppose the centre of mass is at {m:bar(x)}. Its weight {m:M g} acts there, and it has the same turning effect about {m:O} as the two separate weights: {m:M g bar(x)=2 g*1+3 g*5}. The {m:g} cancels, so {m:5 bar(x)=2+15=17} and {m:bar(x)=frac(17, 5)=3.4}. The centre of mass is at {m:x=3.4}, between the two particles and nearer the heavier one at {m:x=5}.</p>
+    <p>Each product {m:m x} is the {term:moment-of-a-mass|moment of a mass} about {m:O}. It is the mass times the distance from the origin, with the sign of the coordinate.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for particles on a line, the total mass times the position of the centre of mass equals the sum of the moments of the masses about the origin:</p>
+      <ul class="tick">
+        <li>{md:M bar(x)=m_1 x_1+m_2 x_2+m_3 x_3} so {md:bar(x)=frac(m_1 x_1+m_2 x_2+m_3 x_3, M)} where {m:M=m_1+m_2+m_3}.</li>
+        <li>Measure every coordinate from the same origin, and keep the sign of a negative coordinate: a particle on the left of the origin has a negative moment.</li>
+        <li>Divide by the total mass, not by the number of particles.</li>
+        <li>The answer {m:bar(x)} is a coordinate from the same origin. A negative answer means the centre of mass is on the left of the origin.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: three particles on a line</h3>
+      <p>Three particles lie on the x-axis. {m:A}, of mass 3 kg, is at {m:x=2}. {m:B}, of mass 5 kg, is at {m:x=6}. {m:C}, of mass 2 kg, is at {m:x=9}. Find the position of the centre of mass.</p>
+      <ol class="steps"><li>The total mass is {m:M=3+5+2=10} kg.</li><li>{m:bar(x)=frac(3*2+5*6+2*9, 3+5+2)=frac(54, 10)=5.4}.</li></ol>
+      <p>The centre of mass is at {m:x=5.4} m. It lies between {m:A} and {m:C}, as it must.</p>
+    </div>
+    <figure class="figure-lg">{fig:centre-of-mass-particles-line}<figcaption>The three particles of the next example on the x-axis. G is the centre of mass.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a particle on the negative side</h3>
+      <p>Three particles lie on the x-axis. {m:A}, of mass 6 kg, is at {m:x=-4}. {m:B}, of mass 2 kg, is at {m:x=3}. {m:C}, of mass 2 kg, is at {m:x=5}. Find the position of the centre of mass.</p>
+      <ol class="steps"><li>The total mass is {m:M=6+2+2=10} kg.</li><li>The moment of {m:A} is negative, because {m:A} is on the left of the origin: {m:6*(-4)=-24}.</li><li>{m:bar(x)=frac(6*(-4)+2*3+2*5, 6+2+2)=frac(-8, 10)=-0.8}.</li></ol>
+      <p>The centre of mass is at {m:x=-0.8} m, a little to the left of the origin. The heavy particle on the left outweighs the two lighter ones on the right.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: choosing a different origin</h3>
+      <p>Use the three particles of the first example, but measure from {m:A}. Find the distance of the centre of mass from {m:A}.</p>
+      <ol class="steps"><li>Measured from {m:A}, the coordinates are {m:0}, {m:6-2=4} and {m:9-2=7}. The masses are still 3 kg, 5 kg and 2 kg.</li><li>{m:bar(x)=frac(3*0+5*4+2*7, 10)=frac(34, 10)=3.4}.</li></ol>
+      <p>The centre of mass is 3.4 m from {m:A}. In the first example it was at {m:x=5.4}, and {m:A} was at {m:x=2}, so it is {m:5.4-2=3.4} m from {m:A} there too. The origin you choose changes the coordinates, not the point.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Three particles lie on the x-axis. {m:A}, of mass 5 kg, is at {m:x=-2}. {m:B}, of mass 3 kg, is at {m:x=4}. {m:C}, of mass 2 kg, is at {m:x=7}. Find the position of the centre of mass.</p>
+      <ol class="steps"><li>The total mass is {m:M=5+3+2=10} kg.</li><li>The sum of the moments is {m:5*(-2)+3*4+2*7=-10+12+14=}<span class="blank" data-answers="16">___</span>.</li><li>{m:bar(x)=frac(16, 10)=}<span class="blank" data-answers="1.6">___</span> metres.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:-10+12+14=16} and {m:bar(x)=frac(16, 10)=1.6} metres. The centre of mass is at {m:x=1.6}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: particles on a line</h2>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">A particle of mass 4 kilograms is at x = 2 metres and a particle of mass 6 kilograms is at x = 7 metres. Find the x-coordinate of the centre of mass, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the moment of each particle about the origin, and add them.</li><li>Divide by the total mass.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.5">That is the mean of the two coordinates, which ignores the masses. The heavier particle pulls the centre of mass towards itself.</li>
+      </ul>
+      <div class="solution"><p>{m:bar(x)=frac(4*2+6*7, 4+6)=frac(50, 10)=5} metres.</p></div>
+    </div>
+    <div class="q" data-answers="5.5" data-mode="value">
+      <p class="qtext">Three particles lie on the x-axis. A, of mass 1 kilogram, is at x = 1 metre. B, of mass 2 kilograms, is at x = 4 metres. C, of mass 3 kilograms, is at x = 8 metres. Find the x-coordinate of the centre of mass, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write the moment of each particle: mass times coordinate.</li><li>Add the moments and divide by the total mass.</li></ol>
+      <ul class="wrong">
+        <li data-if="11">That divides by 3, the number of particles. Divide by the total mass of the particles.</li>
+        <li data-if="33">That is the sum of the moments. It still has to be divided by the total mass.</li>
+      </ul>
+      <div class="solution"><p>{m:bar(x)=frac(1*1+2*4+3*8, 1+2+3)=frac(33, 6)=5.5} metres.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">Three particles lie on the x-axis. A, of mass 3 kilograms, is at x = &minus;4 metres. B, of mass 5 kilograms, is at x = 2 metres. C, of mass 2 kilograms, is at x = 6 metres. Find the x-coordinate of the centre of mass, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The moment of A is negative, because its coordinate is negative.</li><li>Add the three moments with their signs, then divide by the total mass.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.4">That treats the coordinate &minus;4 as 4. The moment of A is negative.</li>
+      </ul>
+      <div class="solution"><p>{m:bar(x)=frac(3*(-4)+5*2+2*6, 3+5+2)=frac(10, 10)=1} metres.</p></div>
+    </div>
+    <div class="q" data-answers="-3.2" data-mode="value">
+      <p class="qtext">A particle of mass 7 kilograms is at x = &minus;5 metres and a particle of mass 3 kilograms is at x = 1 metre, both on the x-axis. Find the x-coordinate of the centre of mass, in metres, with its sign. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The moment of the first particle is negative.</li><li>The total of the moments is negative, so the centre of mass is on the left of the origin.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.2">That is the size without its sign. The total moment is negative, so the centre of mass is to the left of the origin.</li>
+        <li data-if="3.8">That treats &minus;5 as 5. The moment of the first particle is negative.</li>
+      </ul>
+      <div class="solution"><p>{m:bar(x)=frac(7*(-5)+3*1, 7+3)=frac(-32, 10)=-3.2} metres.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A particle of mass 2 kg is at x = 1 and a particle of mass 3 kg is at x = 6. Which expression gives the x-coordinate of the centre of mass?</p>
+      <ul class="options">
+        <li data-correct>{m:frac(2*1+3*6, 2+3)}</li>
+        <li data-why="This is the mean of the two coordinates. It ignores the masses, so it would put the centre of mass at the midpoint whatever the masses are.">{m:frac(1+6, 2)}</li>
+        <li data-why="This divides by the number of particles. The sum of the moments must be divided by the total mass, 2 + 3.">{m:frac(2*1+3*6, 2)}</li>
+      </ul>
+      <ol class="ladder"><li>Write the moment of each particle.</li><li>Which quantity do you divide the sum of the moments by?</li></ol>
+      <div class="solution"><p>The sum of the moments, {m:2*1+3*6}, divided by the total mass, {m:2+3}.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>3. A table for the working</h2>
+    <p><b>An example first.</b> With three or four particles it is hard to keep track of every sign and product, so write the working in a table with one row for each particle. Three particles lie on the x-axis: {m:A} of mass 2 kg at {m:x=2}, {m:B} of mass 3 kg at {m:x=4} and {m:C} of mass 5 kg at {m:x=6}.</p>
+    <div class="data-region" role="region" aria-label="Table of masses, positions and moments" tabindex="0"><table class="data-table"><caption>Masses, positions and moments for three particles on a line</caption><thead><tr><th scope="col">Particle</th><th scope="col">Mass m (kg)</th><th scope="col">Position x (m)</th><th scope="col">Moment m x</th></tr></thead><tbody>
+      <tr><th scope="row">A</th><td>2</td><td>2</td><td>{m:2*2=4}</td></tr>
+      <tr><th scope="row">B</th><td>3</td><td>4</td><td>{m:3*4=12}</td></tr>
+      <tr><th scope="row">C</th><td>5</td><td>6</td><td>{m:5*6=30}</td></tr>
+      <tr><th scope="row">Total</th><td>{m:M=10}</td><td></td><td>{m:4+12+30=46}</td></tr>
+    </tbody></table></div>
+    <p>The centre of mass is the total of the moment column divided by the total of the mass column: {m:bar(x)=frac(46, 10)=4.6} metres.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a table keeps the working in order.</p>
+      <ul class="tick">
+        <li>One row for each particle, with its mass {m:m}, its coordinate and the moment, the mass times the coordinate.</li>
+        <li>A particle at the origin has a moment of 0, but its mass still goes into the total.</li>
+        <li>A {term:uniform|uniform} rod is one row: its whole mass, at its midpoint. A light rod has no row, because it has no mass.</li>
+        <li>Add the mass column and the moment column, then divide the second total by the first.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a uniform rod and two particles</h3>
+      <p>A uniform rod of mass 4 kg lies along the x-axis from {m:x=0} to {m:x=6}. A particle of mass 1 kg is attached at the end {m:x=0} and a particle of mass 5 kg at the end {m:x=6}. Find the position of the centre of mass.</p>
+      <ol class="steps"><li>The rod is uniform, so it acts as a particle of mass 4 kg at its midpoint, {m:x=3}.</li><li>Rod: {m:4*3=12}. Particle at the left end: {m:1*0=0}. Particle at the right end: {m:5*6=30}.</li><li>The total mass is {m:M=4+1+5=10} kg and the total moment is {m:12+0+30=42}, so {m:bar(x)=frac(42, 10)=4.2} metres.</li></ol>
+      <p>The centre of mass is at {m:x=4.2}, to the right of the rod&rsquo;s midpoint, because the heavier particle is at the right end.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: four particles, one at the origin</h3>
+      <p>Four particles lie on the x-axis. {m:A}, of mass 2 kg, is at {m:x=-3}. {m:B}, of mass 3 kg, is at the origin. {m:C}, of mass 1 kg, is at {m:x=4}. {m:D}, of mass 4 kg, is at {m:x=6}. Find the position of the centre of mass.</p>
+      <ol class="steps"><li>The moments are {m:2*(-3)=-6}, {m:3*0=0}, {m:1*4=4} and {m:4*6=24}.</li><li>The total mass is {m:M=2+3+1+4=10} kg and the total moment is {m:-6+0+4+24=22}.</li><li>{m:bar(x)=frac(22, 10)=2.2} metres.</li></ol>
+      <p>The particle {m:B} at the origin has no moment, but its 3 kg is in the total mass. Leaving its mass out would give {m:frac(22, 7)}, which is wrong.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Three particles lie on the x-axis. {m:A}, of mass 2 kg, is at {m:x=-1}. {m:B}, of mass 4 kg, is at {m:x=3}. {m:C}, of mass 4 kg, is at {m:x=5}. Complete the table and find the position of the centre of mass.</p>
+      <div class="data-region" role="region" aria-label="Table of masses, positions and moments" tabindex="0"><table class="data-table"><caption>Masses, positions and moments for the faded example</caption><thead><tr><th scope="col">Particle</th><th scope="col">Mass m (kg)</th><th scope="col">Position x (m)</th><th scope="col">Moment m x</th></tr></thead><tbody>
+        <tr><th scope="row">A</th><td>2</td><td>&minus;1</td><td><span class="blank" data-answers="-2">___</span></td></tr>
+        <tr><th scope="row">B</th><td>4</td><td>3</td><td><span class="blank" data-answers="12">___</span></td></tr>
+        <tr><th scope="row">C</th><td>4</td><td>5</td><td><span class="blank" data-answers="20">___</span></td></tr>
+        <tr><th scope="row">Total</th><td><span class="blank" data-answers="10">___</span></td><td></td><td><span class="blank" data-answers="30">___</span></td></tr>
+      </tbody></table></div>
+      <p>The centre of mass is the total of the moment column divided by the total of the mass column: {m:bar(x)=}<span class="blank" data-answers="3">___</span> metres.</p>
+      <details class="check-line"><summary>Check my answer</summary><p>The moments are {m:2*(-1)=-2}, {m:4*3=12} and {m:4*5=20}. The totals are {m:2+4+4=10} and {m:-2+12+20=30}, so {m:bar(x)=frac(30, 10)=3} metres.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a table for the working</h2>
+    <div class="q" data-answers="6.2" data-mode="value">
+      <p class="qtext">A uniform rod of mass 3 kilograms lies along the x-axis from x = 2 metres to x = 8 metres. A particle of mass 2 kilograms is attached at the end x = 8. Find the x-coordinate of the centre of mass, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The rod acts as a particle at its midpoint. Find the midpoint of the rod.</li><li>Make a table with one row for the rod and one for the particle.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.4">That puts the rod at its end, x = 2. A uniform rod acts at its midpoint.</li>
+        <li data-if="31">That is the total moment. Divide it by the total mass.</li>
+      </ul>
+      <div class="solution"><p>The rod is at its midpoint, {m:x=5}. {m:bar(x)=frac(3*5+2*8, 3+2)=frac(31, 5)=6.2} metres.</p></div>
+    </div>
+    <div class="q" data-answers="2.9" data-mode="value">
+      <p class="qtext">Four particles lie on the x-axis. Their masses are 1, 2, 3 and 4 kilograms, and they are at x = &minus;2, 1, 3 and 5 metres in that order. Find the x-coordinate of the centre of mass, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Make a table with one row for each particle.</li><li>Add the moment column and the mass column, then divide.</li></ol>
+      <ul class="wrong">
+        <li data-if="29">That is the total moment. The centre of mass is the total moment divided by the total mass.</li>
+      </ul>
+      <div class="solution"><p>{m:bar(x)=frac(1*(-2)+2*1+3*3+4*5, 1+2+3+4)=frac(29, 10)=2.9} metres.</p></div>
+    </div>
+    <div class="q" data-answers="-1.3" data-mode="value">
+      <p class="qtext">Three particles lie on the x-axis. A, of mass 2 kilograms, is at x = &minus;6 metres. B, of mass 3 kilograms, is at x = &minus;2 metres. C, of mass 5 kilograms, is at x = 1 metre. Find the x-coordinate of the centre of mass, in metres, with its sign. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Two of the three moments are negative.</li><li>Add the moments with their signs, and divide by the total mass.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.3">That is the size without its sign. The total moment is negative, so the centre of mass is on the left of the origin.</li>
+      </ul>
+      <div class="solution"><p>{m:bar(x)=frac(2*(-6)+3*(-2)+5*1, 2+3+5)=frac(-13, 10)=-1.3} metres.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A uniform rod of mass 4 kg lies along the x-axis from x = 1 to x = 8. In a table of masses and moments, which value of x goes in the rod&rsquo;s row?</p>
+      <ul class="options">
+        <li data-correct>4.5</li>
+        <li data-why="A uniform rod acts at its midpoint, not at one end. The midpoint of the rod is halfway between x = 1 and x = 8.">1, the end nearest the origin</li>
+        <li data-why="Half the length is how far the midpoint is from an end. The row needs the coordinate of the midpoint, measured from the origin: 1 plus 3.5.">3.5, half the length of the rod</li>
+      </ul>
+      <ol class="ladder"><li>A uniform rod acts as a particle at its midpoint.</li><li>Find the coordinate of the point halfway between the two ends.</li></ol>
+      <div class="solution"><p>The midpoint is {m:frac(1+8, 2)=4.5}.</p></div>
+    </div>
+    <div class="q" data-answers="0.8" data-mode="value">
+      <p class="qtext">Three particles lie on the x-axis. A, of mass 6 kilograms, is at the origin. B, of mass 2 kilograms, is at x = 8 metres. C, of mass 2 kilograms, is at x = &minus;4 metres. Find the x-coordinate of the centre of mass, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The particle at the origin has a moment of zero, but it still has a mass.</li><li>Include every mass in the total.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That leaves out the 6 kilograms at the origin. A particle at the origin adds nothing to the moments, but its mass goes into the total.</li>
+      </ul>
+      <div class="solution"><p>{m:bar(x)=frac(6*0+2*8+2*(-4), 6+2+2)=frac(8, 10)=0.8} metres.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>4. Particles in a plane: x&#772; and y&#772; separately</h2>
+    <p><b>An example first.</b> A particle of mass 1 kilogram is at {m:(2, 3)} and a particle of mass 3 kilograms is at {m:(6, 1)}, with the coordinates in metres. The total mass is {m:M=4} kilograms. To find the position of the centre of mass across the page, use the x-coordinates only: {m:bar(x)=frac(1*2+3*6, 4)=frac(20, 4)=5}. To find its height, use the y-coordinates only: {m:bar(y)=frac(1*3+3*1, 4)=frac(6, 4)=1.5}. The centre of mass is at {m:(5, 1.5)}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for particles in a plane, find each coordinate of the centre of mass on its own, with the same total mass:</p>
+      <ul class="tick">
+        <li>{md:bar(x)=frac(m_1 x_1+m_2 x_2+m_3 x_3, M)} and {md:bar(y)=frac(m_1 y_1+m_2 y_2+m_3 y_3, M)}</li>
+        <li>The centre of mass is the point {m:G=(bar(x), bar(y))}.</li>
+        <li>{m:bar(x)} uses only the x-coordinates and the masses. {m:bar(y)} uses only the y-coordinates and the masses.</li>
+        <li>Both coordinates are measured from the same origin and the same axes. A table with two moment columns, one for x and one for y, does both at once.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: four particles at the corners of a rectangle</h3>
+      <p>A rectangle is 6 m wide and 4 m high, with one corner at the origin. Particles {m:A}, {m:B}, {m:C} and {m:D} of masses 1 kg, 2 kg, 3 kg and 4 kg are at the corners {m:(0, 0)}, {m:(6, 0)}, {m:(6, 4)} and {m:(0, 4)}. Find the position of the centre of mass.</p>
+      <ol class="steps"><li>The total mass is {m:M=1+2+3+4=10} kg.</li><li>{m:bar(x)=frac(1*0+2*6+3*6+4*0, 10)=frac(30, 10)=3} metres.</li><li>{m:bar(y)=frac(1*0+2*0+3*4+4*4, 10)=frac(28, 10)=2.8} metres.</li></ol>
+      <p>The centre of mass is at {m:(3, 2.8)}. It is inside the rectangle, nearer the top than the bottom because the heavier particles {m:C} and {m:D} are at the top.</p>
+    </div>
+    <figure class="figure-lg">{fig:centre-of-mass-particles-rectangle}<figcaption>The four particles at the corners of the rectangle. G is the centre of mass.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: negative coordinates</h3>
+      <p>Three particles are in a plane. {m:A}, of mass 4 kg, is at {m:(-2, 3)}. {m:B}, of mass 2 kg, is at {m:(1, -1)}. {m:C}, of mass 4 kg, is at {m:(3, 2)}. Find the position of the centre of mass.</p>
+      <ol class="steps"><li>The total mass is {m:M=4+2+4=10} kg.</li><li>{m:bar(x)=frac(4*(-2)+2*1+4*3, 4+2+4)=frac(6, 10)=0.6}.</li><li>{m:bar(y)=frac(4*3+2*(-1)+4*2, 4+2+4)=frac(18, 10)=1.8}.</li></ol>
+      <p>The centre of mass is at {m:(0.6, 1.8)}. Each negative coordinate gave a negative moment in its own sum.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a table with two moment columns</h3>
+      <p>Particle {m:A} of mass 4 kg is at {m:(0, 0)}, particle {m:B} of mass 2 kg is at {m:(10, 0)} and particle {m:C} of mass 4 kg is at {m:(5, 8)}. Find the position of the centre of mass.</p>
+      <div class="data-region" role="region" aria-label="Table of masses, positions and moments" tabindex="0"><table class="data-table"><caption>Masses, positions and moments for three particles in a plane</caption><thead><tr><th scope="col">Particle</th><th scope="col">Mass m (kg)</th><th scope="col">x (m)</th><th scope="col">y (m)</th><th scope="col">Moment m x</th><th scope="col">Moment m y</th></tr></thead><tbody>
+        <tr><th scope="row">A</th><td>4</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><th scope="row">B</th><td>2</td><td>10</td><td>0</td><td>20</td><td>0</td></tr>
+        <tr><th scope="row">C</th><td>4</td><td>5</td><td>8</td><td>20</td><td>32</td></tr>
+        <tr><th scope="row">Total</th><td>10</td><td></td><td></td><td>40</td><td>32</td></tr>
+      </tbody></table></div>
+      <ol class="steps"><li>{m:bar(x)=frac(40, 10)=4} metres.</li><li>{m:bar(y)=frac(32, 10)=3.2} metres.</li></ol>
+      <p>The centre of mass is at {m:(4, 3.2)}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Particle {m:A} of mass 2 kg is at {m:(-1, 4)}, particle {m:B} of mass 5 kg is at {m:(3, 2)} and particle {m:C} of mass 3 kg is at {m:(6, -2)}. Find the position of the centre of mass.</p>
+      <ol class="steps"><li>The total mass is {m:M=2+5+3=}<span class="blank" data-answers="10">___</span> kg.</li><li>The sum of the x moments is {m:2*(-1)+5*3+3*6=}<span class="blank" data-answers="31">___</span>, so {m:bar(x)=}<span class="blank" data-answers="3.1">___</span> metres.</li><li>The sum of the y moments is {m:2*4+5*2+3*(-2)=}<span class="blank" data-answers="12">___</span>, so {m:bar(y)=}<span class="blank" data-answers="1.2">___</span> metres.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:-2+15+18=31} and {m:8+10-6=12}, so the centre of mass is at {m:(3.1, 1.2)}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: particles in a plane</h2>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">A particle of mass 3 kilograms is at (3, 1) and a particle of mass 1 kilogram is at (7, 5), with the coordinates in metres. Find the x-coordinate of the centre of mass, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The x-coordinate of the centre of mass uses only the x-coordinates and the masses.</li><li>Add the moments about the y-axis and divide by the total mass.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That is the mean of the two x-coordinates. It ignores the masses.</li>
+      </ul>
+      <div class="solution"><p>{m:bar(x)=frac(3*3+1*7, 3+1)=frac(16, 4)=4} metres.</p></div>
+    </div>
+    <div class="q" data-answers="0.2" data-mode="value">
+      <p class="qtext">Three particles have these masses and positions, in metres: 2 kilograms at (1, 4), 3 kilograms at (3, &minus;2) and 5 kilograms at (&minus;2, 0). Find the y-coordinate of the centre of mass, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The y-coordinate of the centre of mass uses only the y-coordinates and the masses.</li><li>The moment of the second particle is negative, and the moment of the third is zero.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.1">That is the x-coordinate of the centre of mass. The question asks for the y-coordinate, so use the y-coordinates of the particles.</li>
+      </ul>
+      <div class="solution"><p>{m:bar(y)=frac(2*4+3*(-2)+5*0, 2+3+5)=frac(2, 10)=0.2} metres.</p></div>
+    </div>
+    <figure class="figure-lg">{fig:centre-of-mass-particles-q-frame}<figcaption>For the next question: four particles at the corners of a rectangular frame.</figcaption></figure>
+    <div class="q" data-answers="1.5" data-mode="value">
+      <p class="qtext">Four particles are at the corners of a rectangular frame, as in the figure: A of mass 4 kilograms at (0, 0), B of mass 1 kilogram at (5, 0), C of mass 3 kilograms at (5, 3) and D of mass 2 kilograms at (0, 3), with the coordinates in metres. Find the y-coordinate of the centre of mass, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Use only the y-coordinates of the four particles.</li><li>Two of the particles are on the x-axis, so their moments about it are zero.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is the x-coordinate of the centre of mass. The question asks for the y-coordinate.</li>
+      </ul>
+      <div class="solution"><p>{m:bar(y)=frac(4*0+1*0+3*3+2*3, 4+1+3+2)=frac(15, 10)=1.5} metres.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which statement about finding the centre of mass of particles in a plane is correct?</p>
+      <ul class="options">
+        <li data-correct>The x-coordinate uses only the x-coordinates and the masses</li>
+        <li data-why="The x-coordinate of the centre of mass depends only on how far each particle is from the y-axis. The y-coordinates play no part in it.">The x-coordinate needs both the x and the y coordinate of each particle</li>
+        <li data-why="Each sum of moments is divided by the total mass, not by the number of particles.">Each coordinate is divided by the number of particles</li>
+      </ul>
+      <ol class="ladder"><li>Which axis do you take moments about to find the x-coordinate?</li><li>What do you divide by?</li></ol>
+      <div class="solution"><p>{m:bar(x)} comes from the moments about the y-axis, which use the x-coordinates and the masses, divided by the total mass.</p></div>
+    </div>
+    <div class="q" data-answers="-0.5" data-mode="value">
+      <p class="qtext">Three particles have these masses and positions, in metres: A of mass 2 kilograms at (&minus;3, &minus;2), B of mass 3 kilograms at (2, 5) and C of mass 5 kilograms at (&minus;1, 1). Find the x-coordinate of the centre of mass, in metres, with its sign. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write the moment of each particle about the y-axis, with its sign.</li><li>Add them and divide by the total mass.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.5">That is the size without its sign. The total moment is negative, so the centre of mass is to the left of the y-axis.</li>
+        <li data-if="1.6">That is the y-coordinate of the centre of mass. The question asks for the x-coordinate.</li>
+      </ul>
+      <div class="solution"><p>{m:bar(x)=frac(2*(-3)+3*2+5*(-1), 2+3+5)=frac(-5, 10)=-0.5} metres.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>5. Working backwards: a missing mass or position</h2>
+    <p><b>An example first.</b> A particle of mass 2 kilograms is at {m:x=1}, and a second particle of unknown mass {m:m} kilograms is at {m:x=7}. The centre of mass is at {m:x=5}. The total mass is {m:2+m}, and the equation for the centre of mass is {m:frac(2*1+7 m, 2+m)=5}. Multiply both sides by the total mass: {m:2+7 m=5(2+m)}, so {m:2+7 m=10+5 m}, and {m:2 m=8}, so {m:m=4}. Check: {m:frac(2+7*4, 2+4)=frac(30, 6)=5}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> when the centre of mass is known and one mass or one coordinate is not, put the unknown into the same equation and solve for it.</p>
+      <ul class="tick">
+        <li>Write {m:M bar(x)=m_1 x_1+m_2 x_2+m_3 x_3} with the known {m:bar(x)}, so there is no fraction to carry.</li>
+        <li>An unknown mass appears twice: in the total mass {m:M} and in its own moment. Expand the brackets and collect the unknown on one side.</li>
+        <li>An unknown coordinate appears only in its own moment.</li>
+        <li>To move the centre of mass to a stated point by adding a particle, treat the added particle as one more row, and write one equation for {m:bar(x)} and one for {m:bar(y)}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a missing mass on a line</h3>
+      <p>Three particles lie on the x-axis. {m:A}, of mass 4 kg, is at {m:x=2}. {m:B}, of mass 2 kg, is at {m:x=8}. {m:C}, of mass {m:m} kg, is at {m:x=11}. The centre of mass is at {m:x=5}. Find {m:m}.</p>
+      <ol class="steps"><li>The total mass is {m:M=4+2+m=6+m}.</li><li>{m:M bar(x)=m_1 x_1+m_2 x_2+m_3 x_3} gives {m:5(6+m)=4*2+2*8+11 m}.</li><li>{m:30+5 m=24+11 m}, so {m:6=6 m} and {m:m=1}.</li></ol>
+      <p>The mass of {m:C} is 1 kg. Check: {m:frac(8+16+11, 7)=frac(35, 7)=5}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a missing coordinate</h3>
+      <p>Three particles are in a plane. {m:A}, of mass 3 kg, is at {m:(1, 2)}. {m:B}, of mass 5 kg, is at {m:(4, 6)}. {m:C}, of mass 2 kg, is at {m:(h, 1)}. The x-coordinate of the centre of mass is 3.1. Find {m:h}.</p>
+      <ol class="steps"><li>The total mass is {m:M=3+5+2=10} kg.</li><li>{m:10*3.1=3*1+5*4+2 h}, so {m:31=23+2 h}.</li><li>{m:2 h=8}, so {m:h=4}.</li></ol>
+      <p>The particle {m:C} is at {m:(4, 1)}. Only the x-coordinates were needed, so the y-coordinate of {m:C} played no part.</p>
+    </div>
+    <figure class="figure-lg">{fig:centre-of-mass-particles-added}<figcaption>The next example: particles A and B, and the added particle C that moves the centre of mass to G.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: adding a particle to move the centre of mass</h3>
+      <p>Particle {m:A}, of mass 2 kg, is at {m:(1, 1)} and particle {m:B}, of mass 3 kg, is at {m:(4, 2)}. A particle {m:C} of mass 5 kg is added at the point {m:(h, k)} so that the centre of mass of the three particles is at {m:(3, 2.6)}. Find {m:h} and {m:k}.</p>
+      <ol class="steps"><li>The total mass is {m:M=2+3+5=10} kg.</li><li>For the x-coordinate: {m:10*3=2*1+3*4+5 h}, so {m:30=14+5 h} and {m:h=3.2}.</li><li>For the y-coordinate: {m:10*2.6=2*1+3*2+5 k}, so {m:26=8+5 k} and {m:k=3.6}.</li></ol>
+      <p>The added particle goes at {m:(3.2, 3.6)}. Each coordinate has its own equation.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Three particles lie on the x-axis. {m:A}, of mass 2 kg, is at {m:x=-3}. {m:B}, of mass 6 kg, is at {m:x=1}. {m:C}, of mass {m:m} kg, is at {m:x=5}. The centre of mass is at {m:x=2.5}. Find {m:m}.</p>
+      <ol class="steps"><li>The total mass is {m:M=2+6+m=8+m}. {m:2.5(8+m)=2*(-3)+6*1+5 m}, so {m:20+2.5 m=}<span class="blank" data-answers="5">___</span>{m: m}.</li><li>{m:20=}<span class="blank" data-answers="2.5">___</span>{m: m}, so the mass of {m:C} is {m:m=}<span class="blank" data-answers="8">___</span> kilograms.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The right-hand side is {m:-6+6+5 m=5 m}, so {m:20+2.5 m=5 m}, {m:20=2.5 m} and {m:m=8} kilograms. Check: {m:frac(-6+6+40, 16)=frac(40, 16)=2.5}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: working backwards</h2>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">A particle of mass 3 kilograms is at x = 2 metres and a particle of mass m kilograms is at x = 10 metres, both on the x-axis. The centre of mass is at x = 7 metres. Find m. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The total mass is 3 plus the unknown mass.</li><li>Write total mass times 7 equals the sum of the moments, expand the bracket and collect the unknown.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.5">That leaves the unknown mass out of the total mass. The total mass is 3 + m, not 3.</li>
+      </ul>
+      <div class="solution"><p>{m:7(3+m)=3*2+10 m}, so {m:21+7 m=6+10 m}, {m:15=3 m} and {m:m=5}.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">Three particles lie on the x-axis: 2 kilograms at x = 1 metre, 5 kilograms at x = h metres and 3 kilograms at x = 8 metres. The x-coordinate of the centre of mass is 5.6 metres. Find h. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The total mass is known: add the three masses.</li><li>Write total mass times the position of the centre of mass equals the sum of the moments, with the unknown in the middle moment.</li></ol>
+      <ul class="wrong">
+        <li data-if="5.6">That is the position of the centre of mass. The question asks for the position of the middle particle.</li>
+      </ul>
+      <div class="solution"><p>{m:10*5.6=2*1+5 h+3*8}, so {m:56=26+5 h}, {m:5 h=30} and {m:h=6}.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">Three particles are in a plane. A, of mass 4 kilograms, is at (1, 1). B, of mass 1 kilogram, is at (3, k). C, of mass 5 kilograms, is at (5, 3). The y-coordinate of the centre of mass is 2.7. All coordinates are in metres. Find k. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Only the y-coordinates and the masses are needed.</li><li>Write total mass times the y-coordinate of the centre of mass equals the sum of the moments about the x-axis.</li></ol>
+      <ul class="wrong">
+        <li data-if="19">That is the sum of the other two moments. Subtract it from the total moment, not from the total mass.</li>
+      </ul>
+      <div class="solution"><p>{m:10*2.7=4*1+1*k+5*3}, so {m:27=19+k} and {m:k=8}.</p></div>
+    </div>
+    <div class="q" data-answers="5.9" data-mode="value">
+      <p class="qtext">Particles of mass 2 kilograms, 3 kilograms and 5 kilograms are on the x-axis at x = 1, 4 and 9 metres in that order. Find the x-coordinate of the centre of mass of all three, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Treat the third particle as one more row in the table.</li><li>Add the moments of all three and divide by the total mass of all three.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.8">That is the centre of mass of the first two particles only. Include the third particle in the moments and in the total mass.</li>
+      </ul>
+      <div class="solution"><p>{m:bar(x)=frac(2*1+3*4+5*9, 2+3+5)=frac(59, 10)=5.9} metres.</p></div>
+    </div>
+    <div class="q" data-answers="4.5" data-mode="value">
+      <p class="qtext">Three particles are in a plane, with the coordinates in metres. A, of mass 2 kilograms, is at (1, 3). B, of mass 4 kilograms, is at (4, 0). C, of mass m kilograms, is at (7, 8). The y-coordinate of the centre of mass is 4. Find m. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The total mass is 6 plus the unknown mass.</li><li>Write total mass times 4 equals the sum of the moments about the x-axis. Collect the terms in the unknown.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.25">That leaves the unknown mass out of the total mass. The total mass is 2 + 4 + m.</li>
+      </ul>
+      <div class="solution"><p>{m:4(6+m)=2*3+4*0+8 m}, so {m:24+4 m=6+8 m}, {m:18=4 m} and {m:m=4.5}.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Flip it: from the centre of mass back to the masses</h2>
+    <p>Finding the centre of mass from the masses and positions is one direction. The other direction starts from the centre of mass and finds what is missing. The same equation does both jobs.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the masses and the positions, find {m:bar(x)} and {m:bar(y)}: add the moments and divide by the total mass.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the centre of mass, find a missing mass or coordinate, or two unknown masses. Write {m:M bar(x)=m_1 x_1+m_2 x_2+m_3 x_3} and solve for the unknown. With two unknown masses, use the total mass as a second equation.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> write the equation of the centre of mass with the known values in it, and solve for what is unknown.</p>
+      <ul class="tick">
+        <li>One unknown mass: it is in {m:M} and in its own moment, so expand and collect.</li>
+        <li>Two unknown masses on a line: write {m:m_1+m_2=M} as one equation and {m:M bar(x)=m_1 x_1+m_2 x_2} as the other.</li>
+        <li>In a plane, either coordinate of the centre of mass is enough to find a missing mass. The other coordinate then checks the answer.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a missing mass from a y-coordinate</h3>
+      <p>Particle {m:A}, of mass 3 kg, is at {m:(2, 1)} and particle {m:B}, of mass {m:m} kg, is at {m:(6, 5)}. The y-coordinate of the centre of mass is 3. Find {m:m}, and then the x-coordinate of the centre of mass.</p>
+      <ol class="steps"><li>{m:3(3+m)=3*1+5 m}, so {m:9+3 m=3+5 m} and {m:6=2 m}, so {m:m=3}.</li><li>{m:bar(x)=frac(3*2+3*6, 6)=frac(24, 6)=4}.</li></ol>
+      <p>The mass of {m:B} is 3 kg and the centre of mass is at {m:(4, 3)}. With equal masses it is at the midpoint of {m:A} and {m:B}, which confirms the answer.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two unknown masses</h3>
+      <p>Particle {m:A} is at {m:x=2} and particle {m:B} is at {m:x=8}, both on the x-axis. Together they have a mass of 12 kg, and the centre of mass is at {m:x=4}. Find the mass of each.</p>
+      <ol class="steps"><li>Let the masses be {m:m_1} and {m:m_2}. The first equation is {m:m_1+m_2=12}.</li><li>The second equation is {m:12*4=2 m_1+8 m_2}, so {m:48=2 m_1+8 m_2}.</li><li>Replace {m:m_1} with {m:12-m_2}: {m:48=2(12-m_2)+8 m_2=24+6 m_2}, so {m:m_2=4} and {m:m_1=8}.</li></ol>
+      <p>The masses are 8 kg at {m:A} and 4 kg at {m:B}. Check: {m:frac(8*2+4*8, 12)=frac(48, 12)=4}. The centre of mass is nearer the heavier particle {m:A}, as it should be.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Particle {m:A} is at {m:x=3} and particle {m:B} is at {m:x=9}, both on the x-axis. Together they have a mass of 12 kg, and the centre of mass is at {m:x=7}. Find the mass of {m:A}.</p>
+      <ol class="steps"><li>{m:m_1+m_2=12} and {m:12*7=3 m_1+9 m_2}, so {m:84=3(12-m_2)+9 m_2=36+6 m_2}.</li><li>The equation for {m:m_2} is {m:6 m_2=84-36=}<span class="blank" data-answers="48">___</span>.</li><li>So {m:m_2=}<span class="blank" data-answers="8">___</span> kg.</li><li>The mass of {m:A} is the total minus this: {m:m_1=}<span class="blank" data-answers="4">___</span> kg.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:6 m_2=84-36=48}, so {m:m_2=8} kg and the mass of {m:A} is {m:12-8=4} kg. Check: {m:frac(4*3+8*9, 12)=frac(84, 12)=7}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Particle A, of mass 6 kilograms, is at (1, 2) and particle B, of mass m kilograms, is at (5, 8), with the coordinates in metres. The y-coordinate of the centre of mass is 4. Find m. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The total mass is 6 plus the unknown mass.</li><li>Write total mass times the y-coordinate of the centre of mass equals the sum of the moments about the x-axis, and collect the unknown.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">That is the y-coordinate of B. The question asks for its mass.</li>
+      </ul>
+      <div class="solution"><p>{m:4(6+m)=6*2+8 m}, so {m:24+4 m=12+8 m}, {m:12=4 m} and {m:m=3}.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">Particles A and B lie on the x-axis, A at x = 1 metre and B at x = 7 metres. Together they have a mass of 9 kilograms, and the centre of mass is at x = 3 metres. Find the mass of A, in kilograms. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write one equation for the total mass and one for the moments about the origin.</li><li>Replace the mass of B with the total minus the mass of A.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is the mass of B. The question asks for the mass of A, the particle nearer the centre of mass, which is the heavier one.</li>
+      </ul>
+      <div class="solution"><p>{m:m_1+m_2=9} and {m:9*3=1 m_1+7 m_2}, so {m:27=(9-m_2)+7 m_2=9+6 m_2}, {m:m_2=3} and {m:m_1=6} kilograms.</p></div>
+    </div>
+    <div class="q" data-answers="3.5" data-mode="value">
+      <p class="qtext">Three particles have these masses and positions, in metres: 1 kilogram at (2, 5), 4 kilograms at (h, 1) and 5 kilograms at (3, 2). The x-coordinate of the centre of mass is 3.1. Find h. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Only the x-coordinates and the masses are needed.</li><li>Write total mass times the x-coordinate of the centre of mass equals the sum of the moments, and solve for the unknown.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.1">That is the x-coordinate of the centre of mass. The question asks for the x-coordinate of the middle particle.</li>
+      </ul>
+      <div class="solution"><p>{m:10*3.1=1*2+4 h+5*3}, so {m:31=17+4 h}, {m:4 h=14} and {m:h=3.5}.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">Particle A, of mass 3 kilograms, is at x = 2 metres and particle B, of mass m kilograms, is at x = 10 metres, both on the x-axis. The centre of mass is at x = 4 metres. Find m. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The total mass is 3 plus the unknown mass.</li><li>Write total mass times the position of the centre of mass equals the sum of the moments, expand and collect.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.6">That leaves the unknown mass out of the total mass. The total mass is 3 + m.</li>
+      </ul>
+      <div class="solution"><p>{m:4(3+m)=3*2+10 m}, so {m:12+4 m=6+10 m}, {m:6=6 m} and {m:m=1}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Particles of mass 2 kg and 5 kg are at x = 3 and x = 9 on the x-axis. A student finds the centre of mass and gets x = 10. Which statement is correct?</p>
+      <ul class="options">
+        <li data-correct>The answer is wrong: the centre of mass lies between the two particles, so it must be between 3 and 9</li>
+        <li data-why="The centre of mass of particles is a weighted average of their positions. A weighted average with positive weights lies between the smallest and largest value, so it cannot be beyond the heavier particle.">The answer could be right, because the heavier particle pulls the centre of mass beyond it</li>
+        <li data-why="The total mass is the divisor, and it does not move the answer outside the particles. The centre of mass of two particles lies between them.">The answer could be right, because the total mass is larger than either mass</li>
+      </ul>
+      <ol class="ladder"><li>Where must the centre of mass of two particles on a line be?</li><li>Compare the answer with the positions of the particles.</li></ol>
+      <div class="solution"><p>The centre of mass of particles is a weighted average of their positions, so it lies between the smallest and the largest position. The correct value is {m:frac(2*3+5*9, 7)=frac(51, 7)}, about 7.3.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ali says:</b> particles of mass 2 kg, 3 kg and 5 kg are at {m:x=1}, {m:x=4} and {m:x=6} on the x-axis. He finds the centre of mass as {m:bar(x)=frac(1+4+6, 3)=3.67}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He ignored the masses: each coordinate must be multiplied by its mass, and the total divided by the total mass 10, to give 4.4</li>
+        <li data-why="Dividing by 10 alone would still ignore the masses. Each coordinate must be multiplied by its mass first.">He should have divided by 10 but kept the coordinates unweighted</li>
+        <li data-why="A mass is not added to a coordinate. A moment is a mass times a coordinate.">He should have added the masses to the coordinates</li>
+      </ul>
+      <ol class="ladder"><li>Look at what he did with the masses.</li><li>The centre of mass is nearer the heavier particles. Is his answer?</li></ol>
+      <div class="solution"><p>{m:bar(x)=frac(2*1+3*4+5*6, 10)=frac(44, 10)=4.4}. A plain mean of the coordinates would be right only if the masses were equal.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Beth says:</b> particles of mass 1 kg, 4 kg and 5 kg are at {m:x=2}, {m:x=3} and {m:x=7}. She finds the sum of the moments, {m:1*2+4*3+5*7=49}, and divides by 3 because there are three particles, to get 16.3. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She should divide by the total mass, 10, to get 4.9</li>
+        <li data-why="The sum of the moments is divided by the total mass of all the particles, not by the largest one.">She should divide by the largest mass, 5</li>
+        <li data-why="The moments are right. The mistake is the number she divided by.">She should not have multiplied by the masses</li>
+      </ul>
+      <ol class="ladder"><li>Is a position of 16.3 sensible for particles that lie between 2 and 7?</li><li>What does the sum of the moments have to be divided by?</li></ol>
+      <div class="solution"><p>{m:bar(x)=frac(49, 1+4+5)=frac(49, 10)=4.9}. The answer must lie between 2 and 7.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Chen says:</b> particle {m:A}, of mass 2 kg, is at {m:(2, 5)} and particle {m:B}, of mass 3 kg, is at {m:(4, 1)}. He finds {m:bar(x)=frac(2*5+3*1, 5)=2.6}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He used the y-coordinates for the x-coordinate of the centre of mass. It is (2 &times; 2 + 3 &times; 4) divided by 5, which is 3.2</li>
+        <li data-why="The total mass, 5, is the correct divisor. The mistake is which coordinates he used.">He should have divided by 2, the number of particles</li>
+        <li data-why="Masses are not multiplied together. The mistake is that he used the y-coordinates, 5 and 1, for the x-coordinate.">He should have multiplied the two masses together</li>
+      </ul>
+      <ol class="ladder"><li>Which coordinates did he multiply by the masses?</li><li>Which coordinates does the x-coordinate of the centre of mass use?</li></ol>
+      <div class="solution"><p>{m:bar(x)=frac(2*2+3*4, 5)=frac(16, 5)=3.2}. The 2.6 he found is the y-coordinate, {m:bar(y)=frac(2*5+3*1, 5)=2.6}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dev says:</b> a light rod is 10 m long. Particle {m:A}, of mass 2 kg, is 3 m from the left end. Particle {m:B}, of mass 3 kg, is 2 m from the right end. He uses {m:x=3} and {m:x=2} and finds {m:bar(x)=frac(2*3+3*2, 5)=2.4}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The two distances are measured from different ends. From the left end B is at 8, and the answer is (2 &times; 3 + 3 &times; 8) divided by 5, which is 6</li>
+        <li data-why="A light rod has no mass, so it adds nothing to the total mass. The mistake is that the two distances are measured from different ends.">The rod is light, so its length should have been added to the total mass</li>
+        <li data-why="The divisor is the total mass, 5. The mistake is that the two distances are measured from different ends.">He should have used the length of the rod as the divisor</li>
+      </ul>
+      <ol class="ladder"><li>Where is the origin for each coordinate he used?</li><li>Every coordinate must be measured from the same point.</li></ol>
+      <div class="solution"><p>Measured from the left end, {m:B} is at {m:10-2=8}, so {m:bar(x)=frac(2*3+3*8, 5)=frac(30, 5)=6} metres from the left end.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="2.4" data-mode="value">
+      <p class="qtext">Three particles lie on the x-axis. A, of mass 4 kilograms, is at x = &minus;1 metre. B, of mass 2 kilograms, is at x = 2 metres. C, of mass 4 kilograms, is at x = 6 metres. Find the x-coordinate of the centre of mass, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write a table of masses and moments.</li><li>The first moment is negative.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.2">That treats the coordinate &minus;1 as 1. The moment of A is negative.</li>
+      </ul>
+      <div class="solution"><p>{m:bar(x)=frac(4*(-1)+2*2+4*6, 4+2+4)=frac(24, 10)=2.4} metres.</p></div>
+    </div>
+    <div class="q" data-answers="2.1" data-mode="value">
+      <p class="qtext">Three particles have these masses and positions, in metres: A of mass 2 kilograms at (1, 2), B of mass 3 kilograms at (5, &minus;1) and C of mass 5 kilograms at (3, 4). Find the y-coordinate of the centre of mass, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Use only the y-coordinates and the masses.</li><li>The moment of B is negative.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.2">That is the x-coordinate of the centre of mass. The question asks for the y-coordinate.</li>
+      </ul>
+      <div class="solution"><p>{m:bar(y)=frac(2*2+3*(-1)+5*4, 2+3+5)=frac(21, 10)=2.1} metres.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">Three particles lie on the x-axis. A, of mass 2 kilograms, is at x = &minus;4 metres. B, of mass 3 kilograms, is at x = 1 metre. C, of mass m kilograms, is at x = 7 metres. The centre of mass is at x = 3 metres. Find m. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The total mass includes the unknown mass.</li><li>Write total mass times the position of the centre of mass equals the sum of the moments, then collect the unknown.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That treats the moment of A as positive. A is on the left of the origin, so its moment is negative.</li>
+      </ul>
+      <div class="solution"><p>{m:3(5+m)=2*(-4)+3*1+7 m}, so {m:15+3 m=-5+7 m}, {m:20=4 m} and {m:m=5}.</p></div>
+    </div>
+    <div class="q" data-answers="3.5" data-mode="value">
+      <p class="qtext">A uniform rod of mass 5 kilograms lies along the x-axis from x = &minus;1 metre to x = 5 metres. A particle of mass 5 kilograms is attached to the rod at x = 5. Find the x-coordinate of the centre of mass of the rod and the particle, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The rod acts as a particle at its midpoint.</li><li>Add a row for the rod and a row for the particle.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That puts the rod at its end, x = &minus;1. A uniform rod acts at its midpoint.</li>
+      </ul>
+      <div class="solution"><p>The midpoint of the rod is {m:x=2}. {m:bar(x)=frac(5*2+5*5, 5+5)=frac(35, 10)=3.5} metres.</p></div>
+    </div>
+    <div class="q" data-answers="2.5" data-mode="value">
+      <p class="qtext">Three particles have these masses and positions, in metres: A of mass 5 kilograms at (0, 2), B of mass 3 kilograms at (3, 1) and C of mass 2 kilograms at (3, 3.5). Find the distance of the centre of mass from the origin, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the x-coordinate and the y-coordinate of the centre of mass separately.</li><li>The distance from the origin is the square root of the sum of their squares.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.5">That adds the two coordinates. The distance from the origin is found with Pythagoras, from the square root of the sum of the squares.</li>
+      </ul>
+      <div class="solution"><p>{m:bar(x)=frac(5*0+3*3+2*3, 5+3+2)=frac(15, 10)=1.5} and {m:bar(y)=frac(5*2+3*1+2*3.5, 5+3+2)=frac(20, 10)=2}. The distance is {m:sqrt(1.5^2+2^2)=sqrt(6.25)=2.5} metres.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Particles lie on the x-axis at x = 2 and x = 9, and a third lies at a point between them. Which of these could not be the x-coordinate of their centre of mass?</p>
+      <ul class="options">
+        <li data-correct>10.5</li>
+        <li data-why="The centre of mass of particles on a line lies between the smallest and the largest coordinate, and 2.4 is between 2 and 9. It could be right if the particle at x = 2 is heavy.">2.4</li>
+        <li data-why="The centre of mass of particles on a line lies between the smallest and the largest coordinate, and 8.6 is between 2 and 9. It could be right if the particle at x = 9 is heavy.">8.6</li>
+      </ul>
+      <ol class="ladder"><li>Is the centre of mass a weighted average of the positions?</li><li>A weighted average cannot lie outside the range of the values.</li></ol>
+      <div class="solution"><p>Every mass is positive, so the centre of mass is a weighted average of the coordinates and lies between 2 and 9. The value 10.5 is outside that range.</p></div>
+    </div>
+  </div>
+</section>
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement. Give answers that need rounding to 3 significant figures.</p>
+    <h3>Question 1 (7 marks)</h3>
+    <p>Three particles are in a plane, with the coordinates in metres. Particle {m:A}, of mass 2 kg, is at {m:(0, 0)}. Particle {m:B}, of mass 3 kg, is at {m:(8, 0)}. Particle {m:C}, of mass {m:m} kg, is at {m:(4, 6)}. The y-coordinate of the centre of mass of the three particles is 3.</p>
+    <div class="q" data-answers="5" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the mass of {m:C}, in kilograms. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The total mass is the given mass plus the unknown mass.</li><li>Write total mass times the y-coordinate of the centre of mass equals the sum of the moments about the x-axis.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.5">That leaves the unknown mass out of the total mass. The total mass is 2 + 3 + m.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:3(5+m)=2*0+3*0+6 m}, so {m:15+3 m=6 m}, {m:15=3 m} and {m:m=5}.</p>
+        <ul class="markscheme"><li><b>M1</b> for moments about the x-axis with the y-coordinates 0, 0 and 6</li><li><b>M1</b> for {m:3(5+m)=6 m}, with the total mass including {m:m}</li><li><b>A1</b> for 5</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="4.4" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the x-coordinate of the centre of mass of the three particles, in metres. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Use the value of the mass of C from part (a).</li><li>Use only the x-coordinates and the masses.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is the y-coordinate of the centre of mass. The question asks for the x-coordinate.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:bar(x)=frac(2*0+3*8+5*4, 10)=frac(44, 10)=4.4} metres.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:bar(x)=frac(2*0+3*8+5*4, 10)}</li><li><b>A1</b> for 4.4</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="4.69" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find the distance of the centre of mass from {m:B}, in metres, to 3 significant figures. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The centre of mass is the point whose coordinates you have found in parts (a) and (b).</li><li>Use Pythagoras with the differences between the coordinates of the centre of mass and of B.</li></ol>
+      <ul class="wrong">
+        <li data-if="6.6">That adds the two differences, 3.6 and 3. The distance is the square root of the sum of their squares.</li>
+      </ul>
+      <div class="solution">
+        <p>The centre of mass is at {m:(4.4, 3)} and {m:B} is at {m:(8, 0)}. The distance is {m:sqrt((8-4.4)^2+(0-3)^2)=sqrt(12.96+9)=sqrt(21.96)=4.6862}, which is 4.69 metres to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:sqrt((8-4.4)^2+3^2)}</li><li><b>A1</b> for 4.69</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (7 marks)</h3>
+    <p>A light rectangular frame {m:ABCD} has {m:AB=7} m and {m:AD=4} m. Particles of masses 1 kg, 2 kg, 4 kg and 3 kg are attached at {m:A}, {m:B}, {m:C} and {m:D} respectively. Take {m:A} as the origin, with the x-axis along {m:AB} and the y-axis along {m:AD}, and write the position of the centre of mass as {m:(bar(x), bar(y))}.</p>
+    <div class="q" data-answers="4.2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find {m:bar(x)}, in metres. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Write down the coordinates of the four particles.</li><li>Use only the x-coordinates and the masses, and divide by the total mass.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.5">That is half of the length of the frame, the position of its middle. The masses are not equal, so the centre of mass is not at the middle.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:bar(x)=frac(1*0+2*7+4*7+3*0, 10)=frac(42, 10)=4.2} metres.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:bar(x)=frac(1*0+2*7+4*7+3*0, 10)}</li><li><b>A1</b> for 4.2</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2.8" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find {m:bar(y)}, in metres. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Use only the y-coordinates and the masses.</li><li>Two of the particles are on the x-axis, so their moments about it are zero.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.2">That is the x-coordinate of the centre of mass. The question asks for the y-coordinate.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:bar(y)=frac(1*0+2*0+4*4+3*4, 10)=frac(28, 10)=2.8} metres.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:bar(y)=frac(1*0+2*0+4*4+3*4, 10)}</li><li><b>A1</b> for 2.8</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="5.05" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the distance {m:A G} from corner {m:A} to the centre of mass {m:G}, in metres, to 3 significant figures. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The coordinates of G are the answers to parts (a) and (b).</li><li>A is at the origin, so the distance is the square root of the sum of the squares of the coordinates.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">That adds the two coordinates. The distance is the square root of the sum of their squares.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:A G^2=4.2^2+2.8^2=17.64+7.84=25.48}, so {m:A G=sqrt(25.48)=5.0478}, which is 5.05 metres to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:A G^2=bar(x)^2+bar(y)^2}</li><li><b>M1</b> for {m:4.2^2+2.8^2}</li><li><b>A1</b> for 5.05</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (7 marks)</h3>
+    <p>A uniform rod {m:AB} has mass 6 kg and length 4 m. A particle of mass 2 kg is attached to the rod at {m:A}, and a particle of mass {m:m} kg is attached at {m:B}. The centre of mass of the loaded rod is 2.4 m from {m:A}.</p>
+    <div class="q" data-answers="4.5" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the mass of the particle at {m:B}, in kilograms. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Measure every distance from A. The rod acts as a particle at its midpoint.</li><li>Write total mass times 2.4 equals the sum of the moments about A.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That leaves the mass of the rod out of the total mass and out of the moments. The rod is uniform, with mass 6 kg acting at its midpoint.</li>
+      </ul>
+      <div class="solution">
+        <p>Measured from {m:A}, the rod acts at 2 m. {m:2.4(8+m)=6*2+2*0+4 m}, so {m:19.2+2.4 m=12+4 m}, {m:7.2=1.6 m} and {m:m=4.5}.</p>
+        <ul class="markscheme"><li><b>B1</b> for the mass of the rod, 6 kg, acting 2 m from {m:A}</li><li><b>M1</b> for {m:2.4(8+m)=6*2+4 m}, with the total mass including the rod and {m:m}</li><li><b>A1</b> for 4.5</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2.86" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] The particle at {m:A} is removed from the rod {m:AB}. Find the distance of the new centre of mass from {m:A}, in metres, to 3 significant figures. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Use the value of m from part (a), and the rod and the particle at B only.</li><li>Find the new total mass and the new sum of the moments about A.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.4">That is the distance in the original problem. The particle at A has been removed, so the centre of mass has moved.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:bar(x)=frac(6*2+4.5*4, 6+4.5)=frac(30, 10.5)=2.8571}, which is 2.86 metres to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(6*2+4.5*4, 6+4.5)}</li><li><b>A1</b> for 2.86</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Explain why the centre of mass in part (b) is farther from {m:A} than the centre of mass of the original loaded rod. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>What has been taken away, and on which side of the centre of mass was it?</li><li>Which way must the balance point move when mass is removed from one side?</li></ol>
+      <div class="solution">
+        <p>The particle removed from A was on the A side of the centre of mass. With less mass on that side, the balance point moves away from A, towards B.</p>
+        <ul class="markscheme"><li><b>B1</b> for the removed particle being at A, on the side nearer A, so there is less mass on that side</li><li><b>B1</b> for the balance point moving away from A, towards B, where the remaining mass is</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (7 marks)</h3>
+    <p>A particle {m:A} of mass 3 kg is at {m:(-2, 1)} and a particle {m:B} of mass 2 kg is at {m:(4, 3)}, with the coordinates in metres. A third particle {m:C} of mass 5 kg is placed at {m:(h, 2)}.</p>
+    <div class="q" data-answers="0.4" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the x-coordinate of the centre of mass of {m:A} and {m:B} alone, in metres. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Use only the x-coordinates of A and B and their masses.</li><li>Divide by the total mass of A and B only.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That is the mean of the two x-coordinates, which ignores the masses.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:bar(x)=frac(3*(-2)+2*4, 5)=frac(2, 5)=0.4} metres.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(3*(-2)+2*4, 5)}, with the negative coordinate of A</li><li><b>A1</b> for 0.4</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-0.4" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] The centre of mass of all three particles lies on the y-axis. Find {m:h}. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>A point on the y-axis has an x-coordinate of zero.</li><li>Write the sum of the moments about the y-axis for all three particles, and equate it to zero.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.4">That has the wrong sign. The total moment 2 + 5h must be zero, so 5h is negative.</li>
+      </ul>
+      <div class="solution">
+        <p>The x-coordinate of the centre of mass is 0, so the total moment about the y-axis is 0: {m:3*(-2)+2*4+5 h=0}, so {m:2+5 h=0} and {m:h=-0.4}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the x-coordinate of the centre of mass being zero, so the sum of the moments is zero</li><li><b>M1</b> for {m:3*(-2)+2*4+5 h=0}</li><li><b>A1</b> for -0.4</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1.9" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find the y-coordinate of the centre of mass of all three particles, in metres. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The y-coordinates of the three particles are 1, 3 and 2.</li><li>The total mass is the sum of all three masses.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.8">That is the y-coordinate of the centre of mass of A and B alone. Include the third particle.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:bar(y)=frac(3*1+2*3+5*2, 10)=frac(19, 10)=1.9} metres.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(3*1+2*3+5*2, 10)}</li><li><b>A1</b> for 1.9</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Modelling assumptions</h2>
+    <p>Every answer on this page comes from a model: a simplified description of the real situation. Here is what each assumption means, and what changes if it fails.</p>
+    <ul class="tick">
+      <li><b>Particle.</b> Each object is treated as a point with all its mass at one place. A real object has a size, and its own centre of mass is somewhere inside it. For a lamina or a solid, that is the subject of the next topics.</li>
+      <li><b>Light rod or frame.</b> A light rod or frame has no mass, so it adds no row to the table and does not move the centre of mass. A real rod has some mass, and if it is not small compared with the particles it must be included as a uniform rod.</li>
+      <li><b>Uniform rod.</b> A uniform rod has its mass spread evenly, so it acts as a particle at its midpoint. A rod that is thicker at one end would have its centre of mass nearer that end.</li>
+      <li><b>The same gravity everywhere.</b> The weight of every particle is its mass times the same {m:g}, and every weight acts straight down. That is why {m:g} cancels and the centre of mass is the same as the centre of gravity. Over the size of a building this is true to a very good approximation.</li>
+      <li><b>Exact positions.</b> The masses and coordinates are taken as exact. Measured values have errors, and so does the centre of mass found from them.</li>
+      <li><b>All in one plane.</b> The particles in this topic lie on a line or in a plane. Particles in space need a third coordinate, found in the same way.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the moments of the weights decide the centre of mass.</b> The weights of the particles are parallel forces. A single force {m:M g} acting at {m:bar(x)} has the same turning effect about {m:O} as all the separate weights together, which is what &ldquo;the whole weight acts there&rdquo; means. That gives {m:M g bar(x)=m_1 g x_1+m_2 g x_2+m_3 g x_3}. Every term has a {m:g}, which divides out, leaving {m:M bar(x)=m_1 x_1+m_2 x_2+m_3 x_3}.</li>
+      <li><b>Why x and y are found separately.</b> The turning effect about the y-axis depends only on how far each weight is from that axis, which is its x-coordinate. The y-coordinates do not come into it. So {m:bar(x)} uses only the x-coordinates, and in the same way {m:bar(y)} uses only the y-coordinates, taking moments about the x-axis.</li>
+      <li><b>Why the centre of mass lies among the particles.</b> {m:bar(x)} is the sum of the moments divided by the total mass, so it is each coordinate multiplied by its share of the total mass, added up. The shares are positive and add to 1, so the result is a weighted average and cannot be smaller than the smallest coordinate or larger than the largest. This is a quick check on any answer.</li>
+      <li><b>Why the origin does not matter.</b> Move the origin a distance {m:d} to the left. Every coordinate grows by {m:d}, so the sum of the moments grows by {m:d} times the total mass, and {m:bar(x)} grows by {m:d} as well. The centre of mass is the same point in space, described from a different starting place.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Taking the plain mean of the coordinates, which ignores the masses.</li>
+      <li>Dividing the sum of the moments by the number of particles instead of the total mass.</li>
+      <li>Losing the sign of a negative coordinate, or the sign of a negative answer.</li>
+      <li>Using the y-coordinates for the x-coordinate of the centre of mass, or the other way round.</li>
+      <li>Measuring some distances from one point and some from another.</li>
+      <li>Leaving out the mass of a particle at the origin, or leaving the unknown mass out of the total when working backwards.</li>
+      <li>Putting a uniform rod at its end instead of its midpoint, or giving a light rod a mass.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Many engineering and physics courses use the centre of mass, from the balance of vehicles and aircraft to the stability of ships and cranes. Robotics and biomechanics courses often use it to analyse posture, walking and jumping. In later modules you may meet the idea that a whole system moves as if its mass were at its centre of mass, which is why it is so useful.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="centre-of-mass-particles">
+      <li><label><input type="checkbox"> say what the centre of mass is, and find it for two particles on a light rod by taking moments</label></li>
+      <li><label><input type="checkbox"> find the position of the centre of mass of particles on a line, with negative coordinates</label></li>
+      <li><label><input type="checkbox"> use a table of masses and moments, and treat a uniform rod as a particle at its midpoint</label></li>
+      <li><label><input type="checkbox"> find both coordinates of the centre of mass of particles in a plane</label></li>
+      <li><label><input type="checkbox"> find a missing mass, a missing coordinate or the position of an added particle from a given centre of mass</label></li>
+      <li><label><input type="checkbox"> check an answer: the centre of mass lies among the particles, nearer the heavier ones</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
