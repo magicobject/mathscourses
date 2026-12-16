@@ -11,7 +11,7 @@ const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 
 // x bar of the solid under y = x^2 from 0 to 3; the cone on a hemisphere, measured from the common face
 const X_BAR = '.q[data-answers="2.5"]';
-const COMMON_FACE = '.q[data-answers="0.55"]';
+const COMMON_FACE = '.q[data-answers="1.39"]';
 
 async function answer(page: Page, selector: string, typedAnswer: string) {
   const q = page.locator(selector);
@@ -33,10 +33,10 @@ test.describe('the centre of mass of solids page marks answers as it promises', 
     await expect(q.locator('.q-feedback')).toContainText('flat region');
   });
 
-  test('the triangle rule for the cone says one quarter of the way up', async ({ page }) => {
-    const q = await answer(page, COMMON_FACE, '0.283');
+  test('the half-disc rule for the hemisphere gets its own message', async ({ page }) => {
+    const q = await answer(page, COMMON_FACE, '1.58');
     await expect(q).not.toHaveClass(/q-correct/);
-    await expect(q.locator('.q-feedback')).toContainText('one quarter of the way up');
+    await expect(q.locator('.q-feedback')).toContainText('half disc');
   });
 
   test('a close answer that is not the key is not marked right', async ({ page }) => {

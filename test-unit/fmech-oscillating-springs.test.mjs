@@ -73,9 +73,9 @@ const typed = questions.filter((q) => q.keys !== null);
 const E2 = { m: 0.5, k: 28 / 0.4, release: 0.24 };
 E2.e = (E2.m * G) / E2.k; E2.a = E2.release - E2.e; E2.w = sqrt(E2.k / E2.m);
 E2.v = E2.w * sqrt(E2.a ** 2 - E2.e ** 2); E2.t = acos(-E2.e / E2.a) / E2.w; E2.cycle = 2 * E2.t + (2 * E2.v) / G;
-// lesson 7's check set: m 0.25, k 16, released 0.25 below equilibrium
-const L7 = { m: 0.25, k: 16 };
-L7.e = (L7.m * G) / L7.k; L7.w = sqrt(L7.k / L7.m); L7.v = L7.w * sqrt(0.25 ** 2 - L7.e ** 2);
+// lesson 7's check set: m 0.25, k 9, released 0.45 below equilibrium
+const L7 = { m: 0.25, k: 9, a: 0.45 };
+L7.e = (L7.m * G) / L7.k; L7.w = sqrt(L7.k / L7.m); L7.v = L7.w * sqrt(L7.a ** 2 - L7.e ** 2);
 
 const CASES = [
   // warm-up
@@ -104,29 +104,29 @@ const CASES = [
   // lesson 5
   { q: 'stiffness 45 and 35', key: sqrt((45 + 35) / 0.2), wrongs: [sf3(sqrt((45 - 35) / 0.2))] },
   { q: 'Find the period of small oscillations along the line of the strings', key: period(40 / 0.25), sig: true, wrongs: [sf3(period(20 / 0.25))] },
-  { q: 'What is the greatest amplitude', key: (1.6 - 1) / 2, wrongs: [0.5] },
+  { q: 'What is the greatest amplitude', key: (1.75 - 1.3) / 2, wrongs: [0.65] },
   // lesson 6
   { q: 'mass 0.6 kilograms hangs on an elastic string of stiffness 42', key: 0.25 - (0.6 * G) / 42, sig: true, wrongs: [0.25] },
   { q: 'mass 0.45 kilograms hangs on an elastic string', key: (0.45 * G) / 35, sig: true, wrongs: [sf3((2 * 0.45 * G) / 35)] },
-  { q: 'stiffness 90', key: sqrt(90 / 0.4) * ((0.4 * G) / 90), sig: true, wrongs: [sf3((0.4 * G) / 90)] },
+  { q: 'stiffness 245', key: sqrt(245 / 0.8) * ((0.8 * G) / 245), sig: true, wrongs: [(0.8 * G) / 245] },
   // lesson 7
-  { q: 'Find the time, in seconds, until the string goes slack', key: acos(-L7.e / 0.25) / L7.w, sig: true, numeric: slackPoint(L7.m, L7.k, L7.e + 0.25).t, wrongs: [sf3(acos(L7.e / 0.25) / L7.w)] },
-  { q: 'as the string goes slack', key: L7.v, sig: true, numeric: Math.abs(slackPoint(L7.m, L7.k, L7.e + 0.25).v), wrongs: [L7.w * 0.25] },
-  { q: 'how long, in seconds, the string stays slack', key: (2 * L7.v) / G, sig: true, wrongs: [sf3(L7.v / G)] },
+  { q: 'Find the time, in seconds, until the string goes slack', key: acos(-L7.e / L7.a) / L7.w, sig: true, numeric: slackPoint(L7.m, L7.k, L7.e + L7.a).t, wrongs: [sf3(acos(L7.e / L7.a) / L7.w)] },
+  { q: 'as the string goes slack', key: L7.v, sig: true, numeric: Math.abs(slackPoint(L7.m, L7.k, L7.e + L7.a).v), wrongs: [L7.w * L7.a] },
+  { q: 'how long, in seconds, the string stays slack', key: (2 * L7.v) / G, sig: true, wrongs: [sf3(L7.v / G)] /* the rounded speed 2.15 gives the same 3 s.f. */ },
   // lesson 8
   { q: '1.6 metres long', key: 2 * PI * sqrt(1.6 / G), sig: true, wrongs: [sf3(2 * PI * sqrt(G / 1.6))] },
   { q: 'period of 3 seconds', key: G * (3 / (2 * PI)) ** 2, sig: true, wrongs: [sf3((G * 3) / (2 * PI))] },
   { q: '0.7 metres long', key: (0.5 * G) / 0.7, sig: true, wrongs: [sf3((0.5 * 0.7) / G)] },
   // flip it
-  { q: 'period of 0.9 seconds', key: 0.4 * 0.5 * ((2 * PI) / 0.9) ** 2, sig: true, wrongs: [sf3(0.4 * ((2 * PI) / 0.9) ** 2)] },
+  { q: 'period of 0.9 seconds', key: 0.3 * 0.5 * ((2 * PI) / 0.9) ** 2, sig: true, wrongs: [sf3(0.3 * ((2 * PI) / 0.9) ** 2)] },
   { q: 'mass 0.75 kilograms hangs on an elastic string', key: (2 * 0.75 * G) / 30, sig: true, wrongs: [(0.75 * G) / 30] },
-  { q: '2 complete oscillations', key: 0.3 * (4 * PI) ** 2, sig: true, wrongs: [sf3(0.3 * 4)] },
+  { q: '3 complete oscillations every 2 seconds', key: 0.5 * (3 * PI) ** 2, sig: true, wrongs: [sf3(0.5 * 1.5 ** 2)] },
   { q: '0.7 metres per second', key: (2 * PI) / (G / 0.7), sig: true, wrongs: [G / 0.7] },
   // mixed review
   { q: 'mass 0.9 kilograms hangs on a spring of stiffness 50', key: period(50 / 0.9), sig: true, wrongs: [sf3((2 * PI) / (50 / 0.9))] },
   { q: 'mass 0.625 kilograms', key: 0.15 * (16 / (0.625 * 0.4)), wrongs: [0.15 * 8] },
   { q: 'stiffness 32.4', key: 0.6 / sqrt(32.4 / 0.4), sig: true, wrongs: [0.6 * 9] },
-  { q: 'first passes its equilibrium position', key: period(60) / 4, sig: true, numeric: hang({ m: 0.5, kind: 'spring', k: 30, y0: (0.5 * G) / 30 + 0.1, until: (now, next) => (now.y - (0.5 * G) / 30) * (next.y - (0.5 * G) / 30) <= 0 && now.t > 0 }).t, wrongs: [sf3(period(60) / 2)] },
+  { q: 'first passes its equilibrium position', key: period(44) / 4, sig: true, numeric: hang({ m: 0.5, kind: 'spring', k: 22, y0: (0.5 * G) / 22 + 0.1, until: (now, next) => (now.y - (0.5 * G) / 22) * (next.y - (0.5 * G) / 22) <= 0 && now.t > 0 }).t, wrongs: [sf3(period(44) / 2)] },
   // exam
   { q: 'Find the extension of the spring in equilibrium', key: (0.4 * G * 0.8) / 39.2, sig: true, wrongs: [(0.4 * G) / 39.2] },
   { q: 'Find the period of the motion, in seconds', key: period(39.2 / (0.4 * 0.8)), sig: true, wrongs: [sf3((2 * PI) / 122.5)] },
@@ -134,7 +134,7 @@ const CASES = [
   { q: 'when the string goes slack, in metres per second', key: E2.v, sig: true, numeric: Math.abs(slackPoint(E2.m, E2.k, E2.release).v), wrongs: [sf3(E2.a * E2.w)] },
   { q: 'from release until the string goes slack', key: E2.t, sig: true, numeric: slackPoint(E2.m, E2.k, E2.release).t, wrongs: [sf3(acos(E2.e / E2.a) / E2.w)] },
   { q: 'one complete cycle', key: E2.cycle, sig: true, numeric: cycleTime(E2.m, E2.k, E2.release), wrongs: [sf3(2 * PI / E2.w)] },
-  { q: 'when the particle rests in equilibrium', key: (0.8 * G * 0.5) / 44, sig: true, wrongs: [sf3((0.8 * G) / 44)] },
+  { q: 'when the particle rests in equilibrium', key: (0.8 * G * 0.28) / 44, sig: true, wrongs: [sf3((0.8 * G) / 44)] },
   { q: 'released from rest 0.12 metres down the slope', key: 0.12 * sqrt(55), sig: true, wrongs: [0.12 * 55] },
   { q: 'distance of the particle from the left-hand point', key: 0.6 + 0.4, wrongs: [2.1 / 2] },
   { q: 'Find the time for one complete oscillation', key: period(150), sig: true, wrongs: [sf3(period(75))] },
@@ -247,9 +247,12 @@ test('the worked examples are right, and checked numerically where the forces ar
   near(G / PI ** 2, 0.992948, 'the 2 second pendulum', 1e-5);
   // flip it
   near(0.5 * 0.6 * ((2 * PI) / 0.8) ** 2, 18.5055, 'modulus from the period', 1e-5);
-  near((2 * 0.4 * G) / 49, 0.16, 'only just taut');
+  near((2 * 0.45 * G) / 49, 0.18, 'only just taut');
   // spot the mistake
+  assert.equal(20 + 45, 65, 'Nia: the two stiffnesses add');
   near((0.5 * G) / 40, 0.1225, 'Omar: e');
+  // lesson 7 check set: the three rounding routes agree, none near an edge
+  assert.equal(sf3((2 * Number(sf3(L7.v))) / G), sf3((2 * L7.v) / G));
   // exam
   near(acos(-7 / 17), 1.99520, 'exam 2(c) angle', 1e-5);
   near(E2.cycle, 0.711336, 'exam 2(d)', 1e-5);

@@ -101,12 +101,12 @@ const CASES = [
   { q: 'a slice of a sphere of radius 4', keys: [solid((x) => Math.sqrt(Math.max(0, 16 - x * x)), 0, 3).xBar], sig: true, wrongs: [1.5] },
   // lesson 6
   { q: 'standing on the middle of its top face', keys: [balance([[cylinder(5, 2), 1], [cylinder(2, 10), 7]])], sig: true, wrongs: [balance([[10 * 2, 1], [4 * 10, 7]])] },
-  { q: 'hemisphere of radius 6 centimetres with a cone', keys: [Math.abs(balance([[cone(6, 8), coneCentreAboveBase(8)], [hemisphere(6), -hemisphereCentre(6)]]))], wrongs: [Math.abs(balance([[cone(6, 8), 8 / 3], [hemisphere(6), -hemisphereCentre(6)]])), balance([[cone(6, 8), coneCentreAboveBase(8)], [hemisphere(6), -hemisphereCentre(6)]])], sigWrongs: true },
+  { q: 'two solid hemispheres', keys: [Math.abs(balance([[hemisphere(6), -hemisphereCentre(6)], [hemisphere(4), hemisphereCentre(4)]]))], sig: true, wrongs: [Math.abs(balance([[hemisphere(6), -(4 * 6) / (3 * Math.PI)], [hemisphere(4), (4 * 4) / (3 * Math.PI)]])), balance([[hemisphere(6), -hemisphereCentre(6)], [hemisphere(4), hemisphereCentre(4)]])] },
   { q: 'spinning top', keys: [balance([[cone(3, 6), coneCentreAboveBase(6)], [cone(3, 2), -coneCentreAboveBase(2)]])], wrongs: [balance([[cone(3, 6), 2], [cone(3, 2), -2 / 3]])], sigWrongs: true },
   // lesson 7
   { q: 'cylindrical hole', keys: [balance([[cylinder(4, 10), 5], [-cylinder(2, 5), 7.5]])], sig: true, wrongs: [(cylinder(4, 10) * 5 + cylinder(2, 5) * 7.5) / (cylinder(4, 10) - cylinder(2, 5))] },
   { q: 'four times as dense', keys: [balance([[cylinder(3, 4), 2], [4 * hemisphere(3), 4 + hemisphereCentre(3)]])], sig: true, wrongs: [balance([[cylinder(3, 4), 2], [hemisphere(3), 4 + hemisphereCentre(3)]])] },
-  { q: 'thick bowl', keys: [balance([[hemisphere(6), hemisphereCentre(6)], [-hemisphere(3), hemisphereCentre(3)]])], sig: true, wrongs: [(hemisphere(6) * hemisphereCentre(6) + hemisphere(3) * hemisphereCentre(3)) / (hemisphere(6) - hemisphere(3))] },
+  { q: 'thick bowl', keys: [balance([[hemisphere(8), hemisphereCentre(8)], [-hemisphere(2), hemisphereCentre(2)]])], sig: true, wrongs: [(hemisphere(8) * hemisphereCentre(8) + hemisphere(2) * hemisphereCentre(2)) / (hemisphere(8) - hemisphere(2))] },
   // lesson 8 (Edexcel)
   { q: 'mass of 3 + x kilograms per metre', keys: [rod((x) => 3 + x, 4).xBar], sig: true, wrongs: [2] },
   { q: 'in proportion to x&sup2;', keys: [rod((x) => x * x, 6).xBar], wrongs: [3] },
@@ -117,8 +117,8 @@ const CASES = [
   { q: 'the cube root of x', keys: [solve((a) => solid((x) => Math.cbrt(x), 0, a).xBar, 5, 1, 30)], wrongs: [solve((a) => laminaXBar((x) => Math.cbrt(x), 0, a), 5, 1, 30)], sigWrongs: true },
   // mixed review
   { q: 'under y = &radic;(x + 1)', keys: [solid((x) => Math.sqrt(x + 1), 0, 3).xBar], wrongs: [1.5] },
-  { q: 'mushroom-shaped', keys: [balance([[cylinder(2, 4), 2], [hemisphere(5), 4 + hemisphereCentre(5)]])], sig: true, wrongs: [balance([[cylinder(2, 4), 2], [hemisphere(5), 4 + (4 * 5) / (3 * Math.PI)]])] },
-  { q: 'height 9 centimetres standing on the plane face', keys: [balance([[cone(3, 9), coneCentreAboveBase(9)], [hemisphere(3), -hemisphereCentre(3)]])], wrongs: [balance([[cone(3, 9), 3], [hemisphere(3), -hemisphereCentre(3)]])] },
+  { q: 'mushroom-shaped', keys: [balance([[cylinder(2, 6), 3], [hemisphere(4), 6 + hemisphereCentre(4)]])], sig: true, wrongs: [balance([[cylinder(2, 6), 3], [hemisphere(4), 6 + (4 * 4) / (3 * Math.PI)]])] },
+  { q: 'drilled out of its base', keys: [balance([[cone(3, 16), coneCentreAboveBase(16)], [-cone(3, 4), coneCentreAboveBase(4)]])], wrongs: [(cone(3, 16) * coneCentreAboveBase(16) + cone(3, 4) * coneCentreAboveBase(4)) / (cone(3, 16) - cone(3, 4)), balance([[cone(3, 16), 16 / 3], [-cone(3, 4), 4 / 3]])], sigWrongs: true },
   // exam question 1
   { q: 'radius 0.4 metres', keys: [0.4 - hemisphereCentre(0.4)], wrongs: [hemisphereCentre(0.4)] },
   // exam question 2
@@ -166,6 +166,12 @@ test('the cone and hemisphere fractions the cases use are the standard results',
   assert.equal(exactText(HEMISPHERE_FRACTION), '0.375');
   // the paraboloid of the lesson 4 faded example, two thirds of the way from its vertex
   assert.equal(exactText(solid((x) => 2 * Math.sqrt(x), 0, 12).xBar), '8');
+  // exam question 1(a): with the origin at the pole, y squared is 2rx - x squared; integrals 2/3 and 5/12 (r = 1), centre 5/8
+  const fromPole = solid((x) => Math.sqrt(Math.max(0, 2 * x - x * x)), 0, 1);
+  assert.equal(exactText(fromPole.volume), exactText(2 / 3));
+  assert.equal(exactText(fromPole.moment), exactText(5 / 12));
+  assert.equal(exactText(fromPole.xBar), '0.625');
+  assert.equal(exactText(1 - fromPole.xBar), exactText(HEMISPHERE_FRACTION));
 });
 
 test('no two keys in a check set are alike, and each set has 4 to 6 questions', () => {
@@ -206,19 +212,19 @@ test('the spot-the-mistake corrections are the recomputed values', () => {
 
 const fadedBlanks = [...page.matchAll(/<div class="worked faded">([\s\S]*?)<\/details>/g)].map((m) => [...m[1].matchAll(/<span class="blank" data-answers="([^"]*)"/g)].map((b) => b[1]));
 test('every faded blank is recomputed', () => {
-  const linePlusOne = solid((x) => x + 1, 0, 2);
+  const linePlusThree = solid((x) => x + 3, 0, 3);
   const paraboloid = solid((x) => 2 * Math.sqrt(x), 0, 12);
   const halfEgg = solid((x) => Math.sqrt(Math.max(0, 9 - (x * x) / 4)), 0, 6);
-  const fadedRod = rod((x) => 1 + x * x, 2);
+  const fadedRod = rod((x) => 2 + x * x, 3);
   assert.deepEqual(fadedBlanks, [
     [exactText(solid((x) => 3 * x, 0, 1).volume), threeSignificantFigures(Math.PI * solid((x) => 3 * x, 0, 1).volume)],
     [exactText(2 * Math.sqrt(4)), exactText((2 * Math.sqrt(4)) ** 2 * 0.05), '0'],
-    [threeSignificantFigures(linePlusOne.volume), threeSignificantFigures(linePlusOne.moment), threeSignificantFigures(linePlusOne.xBar)],
+    [exactText(linePlusThree.volume), exactText(linePlusThree.moment), threeSignificantFigures(linePlusThree.xBar)],
     [exactText(paraboloid.volume), exactText(paraboloid.moment), exactText(paraboloid.xBar)],
     [exactText(halfEgg.volume), exactText(halfEgg.moment), exactText(halfEgg.xBar)],
     [threeSignificantFigures(hemisphere(2)), exactText(5 + hemisphereCentre(2)), threeSignificantFigures(balance([[cylinder(2, 5), 2.5], [hemisphere(2), 5 + hemisphereCentre(2)]]))],
-    [exactText(cylinder(3, 8) - cone(3, 6)), exactText(cylinder(3, 8) * 4 - cone(3, 6) * coneCentreAboveBase(6)), threeSignificantFigures(balance([[cylinder(3, 8), 4], [-cone(3, 6), coneCentreAboveBase(6)]]))],
-    [threeSignificantFigures(fadedRod.mass), exactText(integrate((x) => x * (1 + x * x), 0, 2)), threeSignificantFigures(fadedRod.xBar)],
+    [exactText(cylinder(4, 9) - cone(4, 6)), exactText(cylinder(4, 9) * 4.5 - cone(4, 6) * coneCentreAboveBase(6)), threeSignificantFigures(balance([[cylinder(4, 9), 4.5], [-cone(4, 6), coneCentreAboveBase(6)]]))],
+    [exactText(fadedRod.mass), exactText(integrate((x) => x * (2 + x * x), 0, 3)), exactText(fadedRod.xBar)],
     [exactText(5 * 4), exactText(solve((a) => solid((x) => x ** 1.5, 0, a).xBar, 4, 1, 20))],
   ]);
 });

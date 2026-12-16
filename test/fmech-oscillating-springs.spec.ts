@@ -37,7 +37,7 @@ test.describe('the oscillating springs page marks answers as it promises', () =>
   });
 
   test('the slack time for the way up only says it falls back too', async ({ page }) => {
-    const q = await answer(page, '.q[data-answers="0.323"]', '0.161');
+    const q = await answer(page, '.q[data-answers="0.439"]', '0.219');
     await expect(q.locator('.q-feedback')).toContainText('same time');
   });
 
