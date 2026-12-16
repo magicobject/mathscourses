@@ -32,7 +32,7 @@ export const PAGES: SitePage[] = [
   },
   {
     path: '/parents.html',
-    navLabel: 'Parents',
+    navLabel: 'Parents & Carers',
     titleContains: 'For Parents and Carers',
     heading: /Helping your teenager with maths/i,
   },
@@ -84,4 +84,19 @@ export const PARENTS_HOMEWORK_PAGE: SitePage = {
   heading: /Homework without the battle/i,
 };
 
-export const ALL_PAGES: SitePage[] = [...PAGES, PRIVACY_PAGE, CONTACT_PAGE, SELF_PACED_PAGE, PARENTS_TALK_PAGE, PARENTS_HOMEWORK_PAGE];
+/** The coaching and AI page for parents, and the research page for teachers: reached from their pages, not from the main menu. */
+export const PARENTS_COACHING_PAGE: SitePage = {
+  path: '/parents-how-children-learn.html',
+  navLabel: 'Coaching',
+  titleContains: 'Coaching Your Child in Maths',
+  heading: /You do not need to know the maths to be a good maths coach/i,
+};
+
+export const TEACHERS_RESEARCH_PAGE: SitePage = {
+  path: '/teachers-improving-teaching.html',
+  navLabel: 'Improving your teaching',
+  titleContains: 'Improving Your Maths Teaching',
+  heading: /Improving your maths teaching/i,
+};
+
+export const ALL_PAGES: SitePage[] = [...PAGES, PRIVACY_PAGE, CONTACT_PAGE, SELF_PACED_PAGE, PARENTS_TALK_PAGE, PARENTS_HOMEWORK_PAGE, PARENTS_COACHING_PAGE, TEACHERS_RESEARCH_PAGE];
