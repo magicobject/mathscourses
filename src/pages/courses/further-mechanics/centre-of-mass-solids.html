@@ -1,0 +1,983 @@
+<main class="book strand-fm-centres" data-calc="scientific" data-book-page="topic" data-topic="centre-of-mass-solids">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Centres of mass and rigid bodies &middot; Part 3</span>
+      <h1>Centre of mass of solids</h1>
+      <p class="lead">A spinning top, a traffic cone, a toy that always rolls back upright: each is a solid, and where its centre of mass lies decides how it balances. Many solids are made by turning a curve about an axis. This page cuts such a solid into very thin discs, treats each disc as a particle on the axis, and adds up their moments by integration, exactly as the last topic did with strips. That gives the famous results for the cone and the hemisphere, and then solids built from several pieces.</p>
+      <p class="where-use"><b>Where you will use this:</b> in toppling and sliding, where the height of the centre of mass decides whether a solid tips over, and in any question about a solid hanging or resting on a slope.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Mechanics</a> <span aria-hidden="true">/</span> <span>Centre of mass of solids</span></nav>
+    {page-facts}
+    <p><b>Which way is positive?</b> For a solid made by turning a region about the x-axis, {m:x} is measured along the axis from the origin {m:O}, positive to the right, and {m:y} is the height of the curve, which is the radius of the solid at {m:x}. For a solid built from pieces, every distance is measured along the axis from one stated point, such as the centre of the base, and the question says which way is positive. A negative answer then means the other side of that point.</p>
+    <p><b>The letters on this page.</b> {m:O} is the origin and {m:G} is the centre of mass of the whole solid, a distance {m:bar(x)} (read &ldquo;x bar&rdquo;) along the axis. {m:y} is the height of the curve at {m:x}, so the solid has radius {m:y} there. {m:delta x} (read &ldquo;delta x&rdquo;) is the thickness of one thin disc, and {m:C} is the centre of one disc. {m:V} is a volume, {m:M} the mass of the whole solid, and {m:rho} (the Greek letter rho) the {term:density|density}, the mass of each cubic metre, in kilograms per cubic metre. {m:h} is the height of a cone or a cylinder and {m:r} the radius of its base or of a hemisphere; in the Flip it lesson {m:H} is the height of a second piece. {m:a} is the right-hand end of a region, as in &ldquo;from {m:x=0} to {m:x=a}&rdquo;. In lesson 8, {m:A} and {m:B} are the ends of a rod, and {m:k} is a constant number in the mass of each metre of the rod. The acceleration due to gravity does not appear on this page: it cancels, as it did for particles.</p>
+    <p><b>Reading the figures.</b> Each solid is drawn as its section through the axis: the region under the curve and its mirror image below the axis. An outline rectangle across the solid is one thin disc. A dot is the centre of a disc or of one piece of a built-up solid, and a cross marks the centre of mass {m:G}.</p>
+    {/page-facts}
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="24" data-mode="value">
+      <p class="qtext">The region under y = 3x from x = 0 to x = 2 is turned a full turn about the x-axis. Find the volume of the solid, as a multiple of {m:pi}. Type only the number in front of {m:pi}.</p>
+      <ol class="ladder"><li>The volume of a solid of revolution is {m:pi} times the integral of {m:y^2}.</li><li>Square the expression for {m:y} first, then integrate it between the limits.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That integrates {m:y}, not {m:y^2}. Each disc has area {m:pi y^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:V=pi int(0, 2) 9x^2 dx=pi [3x^3]_0^2=24 pi}.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">A particle of mass 3 kilograms is at x = 1 and a particle of mass 5 kilograms is at x = 9, on the x-axis. Find the x-coordinate of their centre of mass, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Multiply each mass by its x-coordinate and add.</li><li>Divide by the total mass.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That is the mean of the two positions. The heavier particle counts for more.</li>
+      </ul>
+      <div class="solution"><p>{m:bar(x)=frac(3*1+5*9, 3+5)=frac(48, 8)=6} metres.</p></div>
+    </div>
+    <div class="q" data-answers="0.5" data-mode="value">
+      <p class="qtext">Work out {m:int(1, 2) frac(1, x^2) dx}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write the integrand as {m:x^(-2)} and integrate it: the result is {m:-frac(1, x)}.</li><li>Put in the upper limit, then take away the value at the lower limit.</li></ol>
+      <ul class="wrong">
+        <li data-if="-0.5">That has the limits the wrong way round, or a lost minus sign: the integral of {m:x^(-2)} is {m:-x^(-1)}.</li>
+      </ul>
+      <div class="solution"><p>{m:[-frac(1, x)]_1^2=-frac(1, 2)-(-1)=0.5}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="9.6" data-mode="value">
+      <p class="qtext">A uniform lamina fills the region under y = &radic;x from x = 0 to x = 16, in metres. Find the x-coordinate of its centre of mass, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the area, the integral of {m:y}, then the moment, the integral of {m:x y}, with the same limits.</li><li>Divide the moment by the area.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">That is the middle of the interval. The region is taller on the right, so the centre of mass is further right.</li>
+      </ul>
+      <div class="solution"><p>The area is {m:[frac(2, 3) x^(3/2)]_0^16=frac(128, 3)} and the moment is {m:[frac(2, 5) x^(5/2)]_0^16=frac(2048, 5)}, so {m:bar(x)=frac(2048, 5) / frac(128, 3)=9.6} metres.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. A solid of revolution is a stack of discs</h2>
+    <p><b>An example first.</b> Turn the region under {m:y=sqrt(x)} from {m:x=0} to {m:x=4} a full turn about the x-axis. The result is a {term:solid-of-revolution|solid of revolution}, shaped like the end of a bullet. In Further Pure you found its volume by cutting it into thin {term:disc|discs} at right angles to the axis. The disc at {m:x} has radius {m:y}, so its volume is {m:pi y^2 delta x}, and adding the discs gives {m:V=pi int(0, 4) x dx=pi [frac(x^2, 2)]_0^4=8 pi} cubic metres.</p>
+    <figure class="figure-lg">{fig:centre-of-mass-solids-disc}<figcaption>The solid made by turning {m:y=sqrt(x)} about the x-axis, drawn as its section through the axis. One thin disc of thickness {m:delta x} stands across it, with its centre {m:C} on the axis.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> a solid of revolution is a stack of thin discs, and this page uses the same discs as the volume, with one new step.</p>
+      <ul class="tick">
+        <li>The disc at {m:x} has radius {m:y}, the height of the curve there, and volume {m:pi y^2 delta x}.</li>
+        <li>The volume of the solid is {m:V=pi int y^2 dx}, between the ends of the region. That is the Further Pure result, and it is the denominator of every centre of mass on this page.</li>
+        <li>What is new: each disc is also weighed by its distance {m:x} along the axis, exactly as each strip of a lamina was weighed by its distance. The volume alone does not say where the solid balances.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the volume of the stack</h3>
+      <p>Find the volume of the solid made by turning the region under {m:y=sqrt(x)} from {m:x=0} to {m:x=4} about the x-axis.</p>
+      <ol class="steps"><li>The disc at {m:x} has area {m:pi y^2=pi x}.</li><li>{m:V=pi int(0, 4) x dx=pi [frac(x^2, 2)]_0^4=8 pi}.</li></ol>
+      <p>The volume is {m:8 pi}, about 25.1 cubic metres. Lesson 3 uses the same {m:int y^2 dx} as the denominator of {m:bar(x)} for this solid.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the volume of the solid made by turning the region under {m:y=3x} from {m:x=0} to {m:x=1} about the x-axis.</p>
+      <ol class="steps"><li>{m:y^2=9x^2}, so {m:int(0, 1) 9x^2 dx=[3x^3]_0^1=}<span class="blank" data-answers="3">___</span>.</li><li>So the volume is {m:3 pi}, which is <span class="blank" data-answers="9.42">___</span> cubic metres to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The integral is 3, so {m:V=3 pi=9.4248}, which is 9.42 cubic metres. The solid is a cone of radius 3 and height 1, and {m:frac(1, 3) pi*3^2*1=3 pi} agrees.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a stack of discs</h2>
+    <div class="q" data-answers="25" data-mode="value">
+      <p class="qtext">The region under y = &radic;(2x) from x = 0 to x = 5 is turned a full turn about the x-axis. Find the volume of the solid, as a multiple of {m:pi}. Type only the number in front of {m:pi}.</p>
+      <ol class="ladder"><li>Square the expression for {m:y}: the square root goes.</li><li>Integrate {m:y^2} from 0 to 5.</li></ol>
+      <ul class="wrong">
+        <li data-if="10.5">That integrates {m:y}, not {m:y^2}. Each disc has area {m:pi y^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:y^2=2x}, so {m:V=pi int(0, 5) 2x dx=pi [x^2]_0^5=25 pi}.</p></div>
+    </div>
+    <div class="q" data-answers="20.1" data-mode="value">
+      <p class="qtext">The region under y = x&sup2; from x = 0 to x = 2 is turned a full turn about the x-axis. Find the volume of the solid in cubic metres, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Square {m:y} to get {m:x} to the power four.</li><li>Integrate it from 0 to 2, multiply by {m:pi}, and round at the end.</li></ol>
+      <ul class="wrong">
+        <li data-if="8.38">That is {m:pi} times the integral of {m:y}, not of {m:y^2}. Each disc has area {m:pi y^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:V=pi int(0, 2) x^4 dx=pi [frac(x^5, 5)]_0^2=frac(32 pi, 5)=20.106}, which is 20.1 cubic metres to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The volume of a solid of revolution comes from adding up thin discs. What more is needed to find its centre of mass?</p>
+      <ul class="options">
+        <li data-correct>Each disc&rsquo;s volume must also be multiplied by its distance {m:x} along the axis, and the total divided by the volume</li>
+        <li data-why="The volume integral adds up the discs&rsquo; volumes but not where they are. Two solids of the same volume can balance at different places.">Nothing: the volume integral already gives the centre of mass</li>
+        <li data-why="The discs are at right angles to the axis, and the centre of mass is on the axis. The distance that matters is along the axis, x, not the radius.">Each disc must be multiplied by its radius {m:y}</li>
+      </ul>
+      <ol class="ladder"><li>For a lamina, what did each strip&rsquo;s area get multiplied by?</li><li>Where along the axis is each disc?</li></ol>
+      <div class="solution"><p>As with strips, each disc is a particle at its own distance {m:x}. Its moment is its volume times {m:x}, and the sum of the moments divided by the total volume gives {m:bar(x)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Two thin discs of a solid of revolution have the same thickness, and one has twice the radius of the other. How do their volumes compare?</p>
+      <ul class="options">
+        <li data-correct>The wider disc has four times the volume of the other</li>
+        <li data-why="Doubling the radius doubles the height of the curve, but the face is a circle, whose area goes with the radius squared.">The wider disc has twice the volume of the other</li>
+        <li data-why="The thickness is the same, but the faces are not: a wider disc has a bigger face.">They have the same volume, because they have the same thickness</li>
+      </ul>
+      <ol class="ladder"><li>Write the volume of a disc in terms of its radius and its thickness.</li><li>What happens to a square when the number is doubled?</li></ol>
+      <div class="solution"><p>A disc&rsquo;s volume is {m:pi y^2 delta x}. Doubling {m:y} multiplies {m:y^2} by 4, so the wider disc has four times the volume. That is why the discs near the fat end of a solid count for so much.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. One disc: its mass and where its centre is</h2>
+    <p><b>An example first.</b> A uniform solid made of a wood of density 700 kilograms per cubic metre is formed by turning the region under {m:y=x+2} about the x-axis, in metres. Take the disc at {m:x=1}, of thickness 0.01 metres. Its radius is {m:1+2=3} metres, so its volume is {m:pi*3^2*0.01=0.09 pi=0.28274} cubic metres and its mass is {m:700*0.28274=197.92} kilograms. The disc is the same all the way round, so it balances at the middle of its face, on the axis, at {m:x=1}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the disc at {m:x} has volume {m:pi y^2 delta x}, mass {m:rho pi y^2 delta x}, and its centre on the axis at {m:x}.</p>
+      <ul class="tick">
+        <li>Its centre is on the axis: a disc is symmetric about its centre, so it cannot balance anywhere else.</li>
+        <li>So every disc&rsquo;s centre is on the axis, and so is the centre of mass of the whole solid. By symmetry, only its distance along the axis, {m:bar(x)}, is unknown.</li>
+        <li>For a uniform solid, {m:rho} is the same for every disc, and so is {m:pi}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the mass and moment of one disc</h3>
+      <p>A uniform solid of density 400 kilograms per cubic metre is made by turning the region under {m:y=2x} about the x-axis. Find the mass of the disc at {m:x=0.5} of thickness 0.02 metres, and its moment about the origin {m:O}.</p>
+      <ol class="steps"><li>The radius is {m:2*0.5=1} metre, so the volume is {m:pi*1^2*0.02=0.02 pi} cubic metres.</li><li>The mass is {m:400*0.02 pi=8 pi=25.133} kilograms.</li><li>The centre is on the axis at {m:x=0.5}, so the moment about {m:O} is {m:8 pi*0.5=4 pi=12.566} kilogram metres.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A uniform solid is made by turning the region under {m:y=2 sqrt(x)} about the x-axis. Find the radius and the volume of the disc at {m:x=4} of thickness 0.05 metres, and say where its centre is.</p>
+      <ol class="steps"><li>The radius is {m:2 sqrt(4)=}<span class="blank" data-answers="4">___</span> metres.</li><li>The volume is {m:pi*4^2*0.05}, which is <span class="blank" data-answers="0.8">___</span> times {m:pi} cubic metres.</li><li>The centre is on the axis, so its y-coordinate is <span class="blank" data-answers="0">___</span>, with {m:x=4}.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The radius is 4, the volume is {m:0.8 pi} cubic metres and the centre is at {m:(4, 0)}, on the axis.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: one disc</h2>
+    <div class="q" data-answers="201" data-mode="value">
+      <p class="qtext">A uniform solid of density 800 kilograms per cubic metre is made by turning the region under y = x&sup2; + 1 about the x-axis, in metres. Find the mass of the disc at x = 1 of thickness 0.02 metres, in kilograms, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the radius of the disc from the equation of the curve.</li><li>The volume is {m:pi} times the radius squared times the thickness. The mass is the density times the volume.</li></ol>
+      <ul class="wrong">
+        <li data-if="101">That uses the radius, not the radius squared. The face of a disc has area {m:pi y^2}.</li>
+      </ul>
+      <div class="solution"><p>The radius is {m:1^2+1=2}, the volume is {m:pi*4*0.02=0.08 pi} and the mass is {m:800*0.08 pi=64 pi=201.06} kilograms, which is 201 kilograms to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="0.2" data-mode="value">
+      <p class="qtext">A solid is made by turning the region under y = &radic;x about the x-axis, in metres. Find the volume of the disc at x = 4 of thickness 0.05 metres, as a multiple of {m:pi}. Type only the number in front of {m:pi}.</p>
+      <ol class="ladder"><li>Find {m:y^2} at {m:x=4}: the square root goes.</li><li>Multiply by the thickness.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.1">That uses the radius, not the radius squared. The face of a disc has area {m:pi y^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:y^2=4} at {m:x=4}, so the volume is {m:pi*4*0.05=0.2 pi} cubic metres.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Where is the centre of the thin disc at {m:x} of a uniform solid of revolution?</p>
+      <ul class="options">
+        <li data-correct>On the axis, at distance {m:x} from the origin</li>
+        <li data-why="That is the centre of a strip of a lamina. A disc goes all the way round the axis, so its centre is on the axis.">At height {m:frac(1, 2) y} above the axis</li>
+        <li data-why="The rim is the edge of the disc. A uniform disc balances at the middle of its face, on the axis.">On its rim, at height {m:y}</li>
+      </ul>
+      <ol class="ladder"><li>Is the disc the same on every side of the axis?</li><li>Where does a uniform round plate balance?</li></ol>
+      <div class="solution"><p>The disc is a thin round plate centred on the axis, the same in every direction, so it balances at the middle of its face: on the axis, at {m:x}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The mass of a disc is {m:rho pi y^2 delta x}. Why can {m:rho} and {m:pi} be left out when finding {m:bar(x)} for a uniform solid?</p>
+      <ul class="options">
+        <li data-correct>They are factors of every disc&rsquo;s moment and of the total mass, so they cancel when one is divided by the other</li>
+        <li data-why="The solid has a mass, so rho is not zero. It can be left out only because it is in both the numerator and the denominator.">Because a solid of revolution has no density</li>
+        <li data-why="Leaving pi out of only the numerator, or only the denominator, gives an answer pi times too big or too small. It cancels only from both.">They can be left out of the moment and kept in the total mass</li>
+      </ul>
+      <ol class="ladder"><li>Write the total mass and the total moment, each with {m:rho} and {m:pi} in it.</li><li>What happens to a factor that is in the numerator and the denominator?</li></ol>
+      <div class="solution"><p>The moment is {m:rho pi int x y^2 dx} and the total mass is {m:rho pi int y^2 dx}. Dividing cancels {m:rho pi}, so both may be left out, of both integrals or of neither.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. The centre of mass by integration</h2>
+    <p><b>An example first.</b> Go back to the solid of lesson 1, under {m:y=sqrt(x)} from 0 to 4. Each disc is a particle on the axis at {m:x}, with mass {m:rho pi y^2 delta x}. The solid is now a row of particles on a line, and the particle formula gives {m:bar(x)} as the sum of mass times {m:x}, divided by the total mass. As {m:delta x} shrinks, both sums become integrals, and {m:rho pi} cancels.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for the uniform solid made by turning the region under {m:y} from {m:x=a_1} to {m:x=a_2} about the x-axis:</p>
+      <p>{md:bar(x)=frac(int(a_1, a_2) pi x y^2 dx, int(a_1, a_2) pi y^2 dx)=frac(int(a_1, a_2) x y^2 dx, int(a_1, a_2) y^2 dx)}</p>
+      <ul class="tick">
+        <li>Square {m:y} before you integrate. Using {m:y} in place of {m:y^2} gives the centre of mass of the flat region, not of the solid.</li>
+        <li>{m:pi} and {m:rho} cancel because they are in both integrals. Keep them in both, or leave them out of both.</li>
+        <li>Find the volume integral first and say what it is: it is the denominator. Use the same limits in both integrals.</li>
+        <li>Check: {m:bar(x)} must lie between the ends of the solid, on its fatter side.</li>
+      </ul>
+      <p>Here {m:a_1} and {m:a_2} are the left-hand and right-hand ends of the region.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the solid under a square root</h3>
+      <p>Find {m:bar(x)} for the uniform solid made by turning the region under {m:y=sqrt(x)} from {m:x=0} to {m:x=4} about the x-axis.</p>
+      <ol class="steps"><li>{m:y^2=x}, so {m:int(0, 4) y^2 dx=[frac(x^2, 2)]_0^4=8}. (The volume is {m:8 pi}.)</li><li>{m:int(0, 4) x y^2 dx=int(0, 4) x^2 dx=[frac(x^3, 3)]_0^4=frac(64, 3)}.</li><li>{m:bar(x)=frac(64, 3) / 8=frac(8, 3)=2.6667}.</li></ol>
+      <p>{m:G} is on the axis, 2.67 metres from {m:O}, to 3 significant figures. The solid is fatter on the right, so {m:G} is to the right of the middle, 2. The flat region under the same curve has its centre at 2.4: the solid&rsquo;s centre is further right, because the discs grow with {m:y^2}, faster than the strips grow with {m:y}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a solid that narrows</h3>
+      <p>Find {m:bar(x)} for the uniform solid made by turning the region under {m:y=frac(1, x)} from {m:x=1} to {m:x=3} about the x-axis.</p>
+      <ol class="steps"><li>{m:y^2=frac(1, x^2)}, so {m:int(1, 3) frac(1, x^2) dx=[-frac(1, x)]_1^3=-frac(1, 3)+1=frac(2, 3)}.</li><li>{m:int(1, 3) x*frac(1, x^2) dx=int(1, 3) frac(1, x) dx=[ln x]_1^3=ln 3}.</li><li>{m:bar(x)=ln 3 / frac(2, 3)=frac(3 ln 3, 2)=1.6479}.</li></ol>
+      <p>{m:bar(x)=1.65} metres to 3 significant figures. The solid is fatter at {m:x=1}, so {m:G} is to the left of the middle, 2.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find {m:bar(x)} for the uniform solid made by turning the region under {m:y=x+1} from {m:x=0} to {m:x=2} about the x-axis.</p>
+      <ol class="steps"><li>{m:y^2=x^2+2x+1}, so {m:int(0, 2) y^2 dx=frac(8, 3)+4+2=frac(26, 3)}, which is <span class="blank" data-answers="8.67">___</span> to 3 significant figures.</li><li>{m:int(0, 2) (x^3+2x^2+x) dx=4+frac(16, 3)+2=frac(34, 3)}, which is <span class="blank" data-answers="11.3">___</span> to 3 significant figures.</li><li>So {m:bar(x)=frac(34, 26)=}<span class="blank" data-answers="1.31">___</span> metres, to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(26, 3)=8.6667} and {m:frac(34, 3)=11.333}, so {m:bar(x)=frac(17, 13)=1.3077}, which is 1.31 metres. The solid widens to the right, so {m:G} is right of the middle, 1.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the centre of mass by integration</h2>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">A uniform solid is made by turning the region under y = &radic;(5x) from x = 0 to x = 6 about the x-axis, in metres. Find the distance of its centre of mass from the origin, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Square {m:y} first, and find the integral of {m:y^2} between the limits.</li><li>Find the integral of {m:x y^2} with the same limits, and divide.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.6">That uses {m:y} in place of {m:y^2}: it is the centre of mass of the flat region, not of the solid.</li>
+      </ul>
+      <div class="solution"><p>{m:int(0, 6) 5x dx=90} and {m:int(0, 6) 5x^2 dx=360}, so {m:bar(x)=frac(360, 90)=4} metres.</p></div>
+    </div>
+    <div class="q" data-answers="2.5" data-mode="value">
+      <p class="qtext">A uniform solid is made by turning the region under y = x&sup2; from x = 0 to x = 3 about the x-axis, in metres. Find the distance of its centre of mass from the origin, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>{m:y^2} is {m:x} to the power four. Integrate it for the denominator.</li><li>Multiply by {m:x} before integrating for the numerator, then divide.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.25">That uses {m:y} in place of {m:y^2}: it is the centre of mass of the flat region, not of the solid.</li>
+        <li data-if="1.5">That is the middle of the interval. The solid is much fatter on the right.</li>
+      </ul>
+      <div class="solution"><p>{m:int(0, 3) x^4 dx=frac(243, 5)=48.6} and {m:int(0, 3) x^5 dx=frac(729, 6)=121.5}, so {m:bar(x)=frac(121.5, 48.6)=2.5} metres.</p></div>
+    </div>
+    <div class="q" data-answers="0.625" data-mode="value">
+      <p class="qtext">A uniform solid is made by turning the region under y = x&sup2; + 1 from x = 0 to x = 1 about the x-axis, in metres. Find the distance of its centre of mass from the origin, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Square the bracket: three terms.</li><li>Integrate {m:y^2} and {m:x y^2} from 0 to 1, then divide.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.5625">That uses {m:y} in place of {m:y^2}: it is the centre of mass of the flat region, not of the solid.</li>
+      </ul>
+      <div class="solution"><p>{m:y^2=x^4+2x^2+1}. {m:int(0, 1) y^2 dx=frac(1, 5)+frac(2, 3)+1=frac(28, 15)} and {m:int(0, 1) x y^2 dx=frac(1, 6)+frac(1, 2)+frac(1, 2)=frac(7, 6)}. {m:bar(x)=frac(7, 6) / frac(28, 15)=frac(105, 168)=0.625} metres.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A student finds {m:bar(x)} for a uniform solid of revolution by working out {m:frac(int x y dx, int y dx)}. What has the student found?</p>
+      <ul class="options">
+        <li data-correct>The centre of mass of the flat region under the curve, not of the solid</li>
+        <li data-why="The solid&rsquo;s discs have mass in proportion to y squared. With y in place of y squared, the integrals weigh strips, not discs.">The centre of mass of the solid, because {m:pi} cancels</li>
+        <li data-why="The volume is pi times the integral of y squared. Neither integral here is the volume.">The volume of the solid</li>
+      </ul>
+      <ol class="ladder"><li>What is the mass of a strip of a lamina, and of a disc of a solid?</li><li>Which one grows with {m:y^2}?</li></ol>
+      <div class="solution"><p>{m:int x y dx / int y dx} weighs strips of height {m:y}, so it is the lamina&rsquo;s {m:bar(x)}. The solid&rsquo;s discs weigh {m:pi y^2 delta x}, so it needs {m:y^2} in both integrals.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. The cone: one quarter of the way up</h2>
+    <p><b>An example first.</b> Turn the line {m:y=frac(x, 2)} from {m:x=0} to {m:x=4} about the x-axis. The result is a solid cone with its vertex at {m:O}, height 4 and base radius 2. Then {m:int(0, 4) frac(x^2, 4) dx=frac(16, 3)} and {m:int(0, 4) frac(x^3, 4) dx=16}, so {m:bar(x)=16 / frac(16, 3)=3}: three quarters of the way from the vertex to the base.</p>
+    <figure class="figure-lg">{fig:centre-of-mass-solids-cone-vertex}<figcaption>The cone made by turning {m:y=frac(x, 2)} about the x-axis, vertex at {m:O}. {m:G} is three quarters of the way from the vertex to the base.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> the centre of mass of a uniform solid cone of height {m:h} is on its axis, {m:frac(3, 4) h} from the vertex, which is {m:frac(1, 4) h} above the base.</p>
+      <ul class="tick">
+        <li>It is not the triangle&rsquo;s one third. A cone and a triangle have the same outline, but not the same centre of mass.</li>
+        <li>Say which end you measure from. &ldquo;One quarter of the height&rdquo; is from the base; &ldquo;three quarters&rdquo; is from the vertex.</li>
+        <li>The result does not depend on the radius: a wide cone and a narrow one of the same height balance at the same height.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the cone in general</h3>
+      <p>Show that the centre of mass of a uniform solid cone of height {m:h} and base radius {m:r} is {m:frac(3, 4) h} from its vertex.</p>
+      <ol class="steps"><li>Put the vertex at {m:O} and the axis along the x-axis. The sloping edge is the line from {m:(0, 0)} to {m:(h, r)}, which is {m:y=frac(r, h) x}, from {m:x=0} to {m:x=h}.</li><li>{m:int(0, h) frac(r^2, h^2) x^2 dx=frac(r^2, h^2)*frac(h^3, 3)=frac(r^2 h, 3)}. (Times {m:pi}, that is the volume of a cone, {m:frac(1, 3) pi r^2 h}, as it should be.)</li><li>{m:int(0, h) frac(r^2, h^2) x^3 dx=frac(r^2, h^2)*frac(h^4, 4)=frac(r^2 h^2, 4)}.</li><li>{m:bar(x)=frac(r^2 h^2, 4) / frac(r^2 h, 3)=frac(3 h, 4)}.</li></ol>
+      <p>{m:G} is {m:frac(3, 4) h} from the vertex, so it is {m:h-frac(3, 4) h=frac(1, 4) h} above the base. The {m:r} cancelled, so the answer does not depend on the radius.</p>
+    </div>
+    <figure class="figure-lg">{fig:centre-of-mass-solids-cone-base}<figcaption>The same cone standing on its base. Measured from the base, {m:G} is one quarter of the way up the axis.</figcaption></figure>
+    <p><b>Why lower than the triangle?</b> Slice a triangle into strips parallel to its base, and each strip&rsquo;s length grows in step with its distance from the vertex. Slice a cone into discs, and each disc&rsquo;s radius grows in step with its distance, so its area grows with the square of the distance: the discs near the base are bigger in two directions, not one. So more of a cone&rsquo;s mass is near its base, and its centre of mass is lower, at one quarter of the height, not one third.</p>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find {m:bar(x)} for the uniform solid made by turning the region under {m:y=2 sqrt(x)} from {m:x=0} to {m:x=12} about the x-axis. (This solid, a paraboloid, is the shape of a rounded nose cone.)</p>
+      <ol class="steps"><li>{m:y^2=4x}, so {m:int(0, 12) 4x dx=[2x^2]_0^12=}<span class="blank" data-answers="288">___</span>.</li><li>{m:int(0, 12) 4x^2 dx=[frac(4x^3, 3)]_0^12=}<span class="blank" data-answers="2304">___</span>.</li><li>So {m:bar(x)=}<span class="blank" data-answers="8">___</span> metres from the vertex.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:bar(x)=frac(2304, 288)=8}, which is {m:frac(2, 3)} of the length 12. A paraboloid&rsquo;s centre is two thirds of the way from its vertex, nearer the vertex than a cone&rsquo;s three quarters, because its discs grow more slowly near the base.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the cone</h2>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">A uniform solid cone of height 20 centimetres stands on its base. How far above the base is its centre of mass, in centimetres? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Recall where a solid cone balances, measured from its base.</li><li>Take that fraction of the height.</li></ol>
+      <ul class="wrong">
+        <li data-if="6.67">That uses one third, the triangle&rsquo;s rule. A solid cone&rsquo;s centre of mass is one quarter of the way up.</li>
+        <li data-if="15">That is three quarters of the height, measured from the vertex. The question asks for the height above the base.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 4)*20=5} centimetres above the base.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">A uniform solid cone is made by turning the line y = 0.75x from x = 0 to x = 8 about the x-axis, in metres. Find the distance of its centre of mass from the origin by integration, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Integrate {m:y^2} and {m:x y^2} from 0 to 8. The constant squared is a factor of both.</li><li>Divide, and compare with the cone result.</li></ol>
+      <ul class="wrong">
+        <li data-if="5.33">That is two thirds of the length, the triangle&rsquo;s rule. Integrating with {m:y^2} gives three quarters.</li>
+      </ul>
+      <div class="solution"><p>{m:int(0, 8) 0.5625 x^2 dx=0.5625*frac(512, 3)=96} and {m:int(0, 8) 0.5625 x^3 dx=0.5625*1024=576}, so {m:bar(x)=frac(576, 96)=6} metres, three quarters of 8.</p></div>
+    </div>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">The centre of mass of a uniform solid cone is 3 centimetres above its base. How tall is the cone, in centimetres? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>What fraction of the height is the centre of mass above the base?</li><li>Write that fraction of {m:h} equal to the distance given, and solve.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">That uses one third, the triangle&rsquo;s rule. A solid cone&rsquo;s centre of mass is one quarter of the way up.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 4) h=3}, so {m:h=12} centimetres.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why is a solid cone&rsquo;s centre of mass one quarter of the way up, while a triangle&rsquo;s is one third of the way up?</p>
+      <ul class="options">
+        <li data-correct>A disc&rsquo;s mass grows with the square of its radius, so a cone has more of its mass near the base than a triangle does</li>
+        <li data-why="Both are exact results. The difference is that discs grow in two directions while strips grow in one.">The cone result is only an estimate</li>
+        <li data-why="The triangle and the cone have the same outline, so the outline cannot explain the difference. What differs is how the mass grows towards the base.">A cone has a curved surface, which is heavier</li>
+      </ul>
+      <ol class="ladder"><li>How does a triangle&rsquo;s strip grow as you move away from the vertex? How does a cone&rsquo;s disc grow?</li><li>Which shape has more of its mass near its base?</li></ol>
+      <div class="solution"><p>A triangle&rsquo;s strips grow in proportion to the distance from the vertex, but a cone&rsquo;s discs grow with the square of the distance. More of the cone is near its base, so it balances lower.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. The hemisphere</h2>
+    <p><b>An example first.</b> Turn the quarter circle {m:y=sqrt(9-x^2)} from {m:x=0} to {m:x=3} about the x-axis, and the result is a solid hemisphere of radius 3, with its plane face on the y-axis. Each disc is a particle on the axis, so its centre of mass is on the axis. Most of its volume is near the plane face, where the discs are widest, so {m:G} should be nearer the plane face than the middle, 1.5.</p>
+    <figure class="figure-lg">{fig:centre-of-mass-solids-hemisphere}<figcaption>The solid hemisphere of radius 3, made by turning a quarter circle about the x-axis. {m:G} is three eighths of the radius from the plane face.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> the centre of mass of a uniform solid hemisphere of radius {m:r} is on its axis, {m:frac(3 r, 8)} from the centre of its plane face.</p>
+      <ul class="tick">
+        <li>Measure it from the plane face. From the pole, the point of the curved surface on the axis, it is {m:frac(5, 8) r}.</li>
+        <li>It is not {m:frac(4 r, 3 pi)}, which is the centre of mass of a flat half disc.</li>
+        <li>When you show it by integration, {m:y^2=r^2-x^2}: there is no square root left to integrate.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the hemisphere in general</h3>
+      <p>Show by integration that the centre of mass of a uniform solid hemisphere of radius {m:r} is {m:frac(3 r, 8)} from its plane face.</p>
+      <ol class="steps"><li>Put the centre of the plane face at {m:O} with the axis along the x-axis. The hemisphere is made by turning {m:y=sqrt(r^2-x^2)} from {m:x=0} to {m:x=r}, and {m:y^2=r^2-x^2}.</li><li>{m:int(0, r) (r^2-x^2) dx=r^3-frac(r^3, 3)=frac(2 r^3, 3)}. (Times {m:pi}, that is half the volume of a sphere, as it should be.)</li><li>{m:int(0, r) (r^2 x-x^3) dx=frac(r^4, 2)-frac(r^4, 4)=frac(r^4, 4)}.</li><li>{m:bar(x)=frac(r^4, 4) / frac(2 r^3, 3)=frac(3 r, 8)}.</li></ol>
+      <p>{m:G} is {m:frac(3 r, 8)} from the plane face. For the hemisphere in the figure, radius 3, that is 1.125: less than the middle, 1.5, as the discs said.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find {m:bar(x)} for the uniform solid made by turning the region under {m:y=sqrt(9-frac(x^2, 4))} from {m:x=0} to {m:x=6} about the x-axis. This is half of an egg-shaped solid, 6 metres long and 3 metres in radius at its flat face.</p>
+      <ol class="steps"><li>{m:int(0, 6) (9-frac(x^2, 4)) dx=54-18=}<span class="blank" data-answers="36">___</span>.</li><li>{m:int(0, 6) (9x-frac(x^3, 4)) dx=162-81=}<span class="blank" data-answers="81">___</span>.</li><li>So {m:bar(x)=}<span class="blank" data-answers="2.25">___</span> metres from the flat face.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:bar(x)=frac(81, 36)=2.25}, which is {m:frac(3, 8)} of its length, 6. Stretching a hemisphere along its axis stretches its centre of mass by the same factor, so it stays three eighths of the way along.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the hemisphere</h2>
+    <div class="q" data-answers="4.5" data-mode="value">
+      <p class="qtext">A uniform solid hemisphere has radius 12 centimetres. How far is its centre of mass from its plane face, in centimetres? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Recall the fraction of the radius for a solid hemisphere, from its plane face.</li><li>Multiply the radius by it.</li></ol>
+      <ul class="wrong">
+        <li data-if="5.09">That is {m:frac(4 r, 3 pi)}, the result for a flat half disc. A solid hemisphere&rsquo;s centre is {m:frac(3 r, 8)} from its plane face.</li>
+        <li data-if="7.5">That is {m:frac(5, 8) r}, the distance from the pole. The question asks for the distance from the plane face.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(3, 8)*12=4.5} centimetres from the plane face.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">A uniform solid hemisphere of radius 8 centimetres rests with its curved surface on a table and its plane face horizontal, on top. How high above the table is its centre of mass, in centimetres? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the distance of the centre of mass from the plane face.</li><li>The plane face is a radius above the table. Take the first distance from it.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is the distance below the plane face. The table touches the hemisphere at its pole, a whole radius below the plane face.</li>
+      </ul>
+      <div class="solution"><p>{m:G} is {m:frac(3, 8)*8=3} centimetres below the plane face, which is 8 centimetres above the table, so {m:G} is {m:8-3=5} centimetres above the table.</p></div>
+    </div>
+    <div class="q" data-answers="1.33" data-mode="value">
+      <p class="qtext">A uniform solid is made by turning the region under y = &radic;(16 &minus; x&sup2;) from x = 0 to x = 3 about the x-axis, in metres: a slice of a sphere of radius 4. Find the distance of its centre of mass from the origin, in metres, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Write {m:y^2} without the square root, then integrate it from 0 to 3.</li><li>Integrate {m:x y^2} with the same limits, divide, and round at the end.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.5">That is the middle of the interval. The slice is fatter near the origin, so its centre of mass is nearer the origin.</li>
+      </ul>
+      <div class="solution"><p>{m:int(0, 3) (16-x^2) dx=48-9=39} and {m:int(0, 3) (16x-x^3) dx=72-20.25=51.75}, so {m:bar(x)=frac(51.75, 39)=1.3269}, which is 1.33 metres to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why is a solid hemisphere&rsquo;s centre of mass less than half of its radius from the plane face?</p>
+      <ul class="options">
+        <li data-correct>The discs near the plane face are the widest, so most of the volume is near the plane face</li>
+        <li data-why="The curved surface is far from the plane face, but the discs there are small. Most of the mass is near the plane face.">The curved surface pulls it towards the plane face</li>
+        <li data-why="A uniform solid has the same density everywhere; the hemisphere is not denser near the plane face. It has more volume there.">The plane face is made of denser material</li>
+      </ul>
+      <ol class="ladder"><li>Where are the widest discs of a hemisphere?</li><li>Where is most of its volume?</li></ol>
+      <div class="solution"><p>The discs are widest at the plane face and shrink to nothing at the pole, so most of the volume is near the plane face, and {m:G} is {m:frac(3 r, 8)} from it, less than half way.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>6. Composite solids: a particle for each piece</h2>
+    <p><b>An example first.</b> A solid is a cylinder with a cone on top. Each piece is uniform, so each acts as a particle at its own centre of mass, on the common axis, with a mass in proportion to its volume. The solid is then a row of particles on the axis, and the table of the laminas topic finds its centre of mass, with volumes in place of areas.</p>
+    <figure class="figure-lg">{fig:centre-of-mass-solids-cylinder-cone}<figcaption>A cylinder of radius 3 and height 10 with a cone of height 6 on top. Dot 1 and dot 2 are the centres of the two pieces; {m:G} is the centre of mass of the whole.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> a {term:composite-body|built-up solid} is a table: the mass of each piece, its distance from one stated point, and the mass times the distance.</p>
+      <ul class="tick">
+        <li>The masses are volumes (times the density): a cylinder&rsquo;s volume is {m:pi r^2 h}, a cone&rsquo;s {m:frac(1, 3) pi r^2 h} and a hemisphere&rsquo;s {m:frac(2, 3) pi r^3}. Areas of the section through the axis are not the masses.</li>
+        <li>Measure every distance from the same point, such as the centre of the base, along the axis. A cone on top of a cylinder of height 10 has its centre 10 plus a quarter of the cone&rsquo;s height above the base.</li>
+        <li>{m:pi} is in every volume, so it can be left out of the whole table.</li>
+        <li>Check: {m:G} lies between the centres of the pieces, nearer the heavier one.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a cylinder with a cone on its top face</h3>
+      <p>A uniform solid is a cylinder of radius 3 centimetres and height 10 centimetres with a cone of radius 3 centimetres and height 6 centimetres on its top face. Find the height of its centre of mass above the base.</p>
+      <div class="data-region" role="region" aria-label="Table of the cylinder and the cone" tabindex="0"><table class="data-table"><caption>The two pieces, with the volumes as multiples of pi</caption><thead><tr><th scope="col">Piece</th><th scope="col">Volume (multiple of pi, cm&sup3;)</th><th scope="col">Height of its centre (cm)</th><th scope="col">Volume times height</th></tr></thead><tbody>
+        <tr><th scope="row">Cylinder</th><td>{m:9*10=90}</td><td>5</td><td>450</td></tr>
+        <tr><th scope="row">Cone</th><td>{m:frac(1, 3)*9*6=18}</td><td>{m:10+frac(6, 4)=11.5}</td><td>207</td></tr>
+        <tr><th scope="row">Whole solid</th><td>108</td><td>{m:bar(x)}</td><td>657</td></tr>
+      </tbody></table></div>
+      <ol class="steps"><li>{m:108 bar(x)=657}, so {m:bar(x)=frac(657, 108)=6.0833}.</li></ol>
+      <p>{m:G} is 6.08 centimetres above the base, to 3 significant figures: inside the cylinder, which has five times the volume of the cone.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the same solid measured from the other end</h3>
+      <p>Check the last answer by measuring every distance from the vertex of the cone, 16 centimetres above the base.</p>
+      <ol class="steps"><li>From the vertex, the cone&rsquo;s centre is {m:frac(3, 4)*6=4.5} down, and the cylinder&rsquo;s centre is {m:6+5=11} down.</li><li>{m:108 bar(x)=90*11+18*4.5=990+81=1071}, so {m:bar(x)=frac(1071, 108)=9.9167} below the vertex.</li><li>{m:16-9.9167=6.0833}, the same point as before.</li></ol>
+      <p>Measuring from the other end is a good check. The two answers must add up to the total height.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A uniform solid is a cylinder of radius 2 centimetres and height 5 centimetres with a hemisphere of radius 2 centimetres on its top face. Find the height of its centre of mass above the base.</p>
+      <ol class="steps"><li>As multiples of {m:pi}: the cylinder&rsquo;s volume is {m:4*5=20}, at a height of 2.5. The hemisphere&rsquo;s volume is {m:frac(2, 3)*8=frac(16, 3)}, which is <span class="blank" data-answers="5.33">___</span> to 3 significant figures.</li><li>The hemisphere&rsquo;s centre is {m:frac(3, 8)*2} above its plane face, so its height above the base is <span class="blank" data-answers="5.75">___</span>.</li><li>{m:bar(x)=frac(20*2.5+frac(16, 3)*5.75, 20+frac(16, 3))=}<span class="blank" data-answers="3.18">___</span> centimetres, to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The hemisphere&rsquo;s centre is {m:5+0.75=5.75} above the base. {m:bar(x)=frac(50+30.667, 25.333)=3.1842}, which is 3.18 centimetres.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: composite solids</h2>
+    <div class="q" data-answers="3.67" data-mode="value">
+      <p class="qtext">A uniform solid is a cylinder of radius 5 centimetres and height 2 centimetres, with a cylinder of radius 2 centimetres and height 10 centimetres standing on the middle of its top face. Find the height of its centre of mass above the base, in centimetres, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find each cylinder&rsquo;s volume, as a multiple of {m:pi}.</li><li>Find each centre&rsquo;s height above the base, then make the table and divide.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That uses the areas of the two rectangles in the section as the masses. The masses go with the volumes.</li>
+      </ul>
+      <div class="solution"><p>The volumes are {m:25*2=50} and {m:4*10=40} (times {m:pi}), with centres 1 and {m:2+5=7} above the base. {m:bar(x)=frac(50*1+40*7, 90)=frac(330, 90)=3.6667}, which is 3.67 centimetres to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="0.55" data-mode="value">
+      <p class="qtext">A uniform solid is a hemisphere of radius 6 centimetres with a cone of radius 6 centimetres and height 8 centimetres standing on its plane face. Find the distance of its centre of mass from the common face, in centimetres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Take the common face as the starting point, with the cone&rsquo;s side positive. The hemisphere&rsquo;s centre is then a negative distance.</li><li>Make the table of volumes and distances, and divide. The sign of the answer says which piece {m:G} is in.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.283">That puts the cone&rsquo;s centre one third of its height from its base. A solid cone&rsquo;s centre is one quarter of the way up.</li>
+        <li data-if="-0.55">The size is right. The question asks for a distance, so type it without the minus sign.</li>
+      </ul>
+      <div class="solution"><p>The cone has volume {m:frac(1, 3)*36*8=96} (times {m:pi}) with its centre at {m:+2}; the hemisphere has volume {m:frac(2, 3)*216=144} with its centre at {m:-frac(3, 8)*6=-2.25}. {m:bar(x)=frac(96*2-144*2.25, 240)=frac(-132, 240)=-0.55}. So {m:G} is 0.55 centimetres from the common face, inside the hemisphere.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">A spinning top is two uniform solid cones of radius 3 centimetres joined base to base: one has height 6 centimetres and the other height 2 centimetres. Find the distance of its centre of mass from the common base, in centimetres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The cones have the same radius, so their volumes are in the ratio of their heights.</li><li>Measure from the common base, positive towards the taller cone, and make the table.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.33">That puts each cone&rsquo;s centre one third of its height from its base. A solid cone&rsquo;s centre is one quarter of the way up.</li>
+      </ul>
+      <div class="solution"><p>The volumes are {m:frac(1, 3)*9*6=18} and {m:frac(1, 3)*9*2=6} (times {m:pi}), with centres at {m:+1.5} and {m:-0.5}. {m:bar(x)=frac(18*1.5-6*0.5, 24)=frac(24, 24)=1} centimetre, in the taller cone.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">In the table for a composite solid, what stands for the mass of each piece when all the pieces are made of the same material?</p>
+      <ul class="options">
+        <li data-correct>Its volume</li>
+        <li data-why="The section through the axis is a flat shape, but the solid&rsquo;s mass goes with its volume. A cone and a triangle of the same outline have different mass shares.">The area of its section through the axis</li>
+        <li data-why="Height alone leaves out the width. Two pieces of the same height can have very different volumes.">Its height</li>
+      </ul>
+      <ol class="ladder"><li>For a lamina the mass went with the area. What does it go with for a solid?</li><li>What is the mass of a piece in terms of its density?</li></ol>
+      <div class="solution"><p>The mass of a piece is its density times its volume. With one density throughout, the density cancels and the volumes stand in for the masses.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>7. Pieces taken out, different densities and hollow shapes</h2>
+    <p><b>An example first.</b> A hemisphere is scooped out of the top of a cylinder. The whole cylinder is what is left plus the piece taken out, so what is left is the whole cylinder with the scooped piece subtracted: a negative volume in the table, with the piece&rsquo;s own centre. When two pieces are made of different materials, each volume is multiplied by its own density before it goes in the table.</p>
+    <figure class="figure-lg">{fig:centre-of-mass-solids-scooped}<figcaption>A cylinder of radius 5 and height 12 with a hemisphere scooped out of its top. Dot 1 is the centre of the whole cylinder and dot 2 the centre of the piece taken out. {m:G} is the centre of mass of what is left.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> a piece taken out has a negative mass in the table, and a piece of a different material has its volume times its own density.</p>
+      <ul class="tick">
+        <li>For a piece taken out, subtract its volume and subtract its moment. Adding the moment while subtracting the volume is the commonest slip.</li>
+        <li>For different densities, add a density column: mass equals volume times density. If one material is twice as dense, its volume counts twice.</li>
+        <li>A hollow shape, a shell, has a different centre of mass from the solid shape: the results are in the box below.</li>
+      </ul>
+    </div>
+    {standard-results}
+    <p>The two shells in the box are thin, uniform surfaces: a hemispherical bowl and a hollow cone with no base. Use the shell results only for a hollow shape, and the solid results only for a solid one.</p>
+    <div class="worked">
+      <h3>Worked example: a hemisphere scooped out of a cylinder</h3>
+      <p>A hemisphere of radius 5 centimetres is scooped out of the top face of a uniform solid cylinder of radius 5 centimetres and height 12 centimetres. Find the height of the centre of mass of what is left above the base.</p>
+      <div class="data-region" role="region" aria-label="Table of the cylinder and the scooped piece" tabindex="0"><table class="data-table"><caption>The whole cylinder, the piece taken out and what is left, with the volumes as multiples of pi</caption><thead><tr><th scope="col">Piece</th><th scope="col">Volume (multiple of pi, cm&sup3;)</th><th scope="col">Height of its centre (cm)</th><th scope="col">Volume times height</th></tr></thead><tbody>
+        <tr><th scope="row">Whole cylinder</th><td>{m:25*12=300}</td><td>6</td><td>1800</td></tr>
+        <tr><th scope="row">Hemisphere taken out</th><td>{m:-frac(2, 3)*125=-83.333}</td><td>{m:12-frac(3, 8)*5=10.125}</td><td>{m:-843.75}</td></tr>
+        <tr><th scope="row">What is left</th><td>216.667</td><td>{m:bar(x)}</td><td>956.25</td></tr>
+      </tbody></table></div>
+      <ol class="steps"><li>The hemisphere&rsquo;s plane face is the top of the cylinder, and its centre is {m:frac(3, 8)*5} below that face, inside the cylinder.</li><li>{m:bar(x)=frac(956.25, 216.667)=4.4135}.</li></ol>
+      <p>{m:G} is 4.41 centimetres above the base, to 3 significant figures: lower than the cylinder&rsquo;s own centre, 6, because mass was taken from the top.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a cone on a denser hemisphere</h3>
+      <p>A toy is a cone of radius 4 centimetres and height 10 centimetres standing on the plane face of a hemisphere of radius 4 centimetres. The hemisphere is made of a material twice as dense as the cone&rsquo;s. Is the centre of mass of the toy in the hemisphere or in the cone?</p>
+      <ol class="steps"><li>Measure from the common face, positive towards the vertex. Take the cone&rsquo;s density as {m:rho}, so the hemisphere&rsquo;s is {m:2 rho}.</li><li>The cone&rsquo;s mass is {m:rho*frac(1, 3) pi*16*10=frac(160, 3) rho pi}, at {m:+frac(10, 4)=+2.5}.</li><li>The hemisphere&rsquo;s mass is {m:2 rho*frac(2, 3) pi*64=frac(256, 3) rho pi}, at {m:-frac(3, 8)*4=-1.5}.</li><li>{m:bar(x)=frac(frac(160, 3)*2.5-frac(256, 3)*1.5, frac(160, 3)+frac(256, 3))=frac(400-384, 416)=0.038462}.</li></ol>
+      <p>{m:bar(x)} is positive, so {m:G} is in the cone, 0.0385 centimetres above the common face. Even with the heavier hemisphere, {m:G} is not quite in it. The topic on toppling uses this: a toy like this rolls back upright only if {m:G} is in the hemisphere.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A cone of radius 3 centimetres and height 6 centimetres is drilled out of the base of a uniform solid cylinder of radius 3 centimetres and height 8 centimetres, so the cone&rsquo;s base is the cylinder&rsquo;s base. Find the height of the centre of mass of what is left above the base.</p>
+      <ol class="steps"><li>As multiples of {m:pi}: the cylinder&rsquo;s volume is 72, at height 4. The cone&rsquo;s is 18, at height {m:frac(6, 4)=1.5}. What is left has volume <span class="blank" data-answers="54">___</span>.</li><li>The moment of what is left is {m:72*4-18*1.5=}<span class="blank" data-answers="261">___</span>.</li><li>So {m:bar(x)=}<span class="blank" data-answers="4.83">___</span> centimetres, to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The volume left is 54 and the moment is {m:288-27=261}, so {m:bar(x)=frac(261, 54)=4.8333}, which is 4.83 centimetres: higher than 4, because mass was taken from near the base.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: pieces taken out and different densities</h2>
+    <div class="q" data-answers="4.64" data-mode="value">
+      <p class="qtext">A cylindrical hole of radius 2 centimetres and depth 5 centimetres is drilled down the axis from the top face of a uniform solid cylinder of radius 4 centimetres and height 10 centimetres. Find the height of the centre of mass of what is left above the base, in centimetres, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the volume of the whole cylinder and of the hole, and the height of each one&rsquo;s centre.</li><li>Subtract the hole&rsquo;s volume and its moment, then divide.</li></ol>
+      <ul class="wrong">
+        <li data-if="6.79">That subtracts the hole&rsquo;s volume but adds its moment. Subtract both.</li>
+      </ul>
+      <div class="solution"><p>The volumes are {m:16*10=160} and {m:4*5=20} (times {m:pi}), with centres at 5 and {m:10-2.5=7.5}. {m:bar(x)=frac(800-150, 140)=frac(650, 140)=4.6429}, which is 4.64 centimetres to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="4.08" data-mode="value">
+      <p class="qtext">A solid is a cylinder of radius 3 centimetres and height 4 centimetres with a hemisphere of radius 3 centimetres on its top face. The hemisphere is made of a material four times as dense as the cylinder&rsquo;s. Find the height of the centre of mass above the base, in centimetres, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find each piece&rsquo;s volume, then multiply it by its density, taking the cylinder&rsquo;s density as 1.</li><li>Find the height of each centre above the base, then make the table and divide.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.04">That uses the volumes as the masses. The hemisphere is four times as dense, so its volume counts four times.</li>
+      </ul>
+      <div class="solution"><p>The cylinder&rsquo;s mass is {m:9*4=36} units at height 2. The hemisphere&rsquo;s volume is {m:frac(2, 3)*27=18}, so its mass is {m:4*18=72} units, at height {m:4+frac(3, 8)*3=5.125}. {m:bar(x)=frac(72+369, 108)=frac(441, 108)=4.0833}, which is 4.08 centimetres to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="2.41" data-mode="value">
+      <p class="qtext">A thick bowl is made from a uniform solid hemisphere of radius 6 centimetres by taking out a hemisphere of radius 3 centimetres with the same centre and the same plane face. Find the distance of the bowl&rsquo;s centre of mass from its plane face, in centimetres, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Both hemispheres have their centres on the axis, three eighths of their own radius from the common plane face.</li><li>Subtract the small one&rsquo;s volume and moment from the large one&rsquo;s, then divide.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.73">That subtracts the small hemisphere&rsquo;s volume but adds its moment. Subtract both.</li>
+      </ul>
+      <div class="solution"><p>The volumes are {m:frac(2, 3)*216=144} and {m:frac(2, 3)*27=18} (times {m:pi}), with centres at 2.25 and 1.125. {m:bar(x)=frac(324-20.25, 126)=frac(303.75, 126)=2.4107}, which is 2.41 centimetres to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A piece is taken out of a uniform solid. How does it go into the table?</p>
+      <ul class="options">
+        <li data-correct>With a negative volume, at the position of its own centre, so its moment is subtracted too</li>
+        <li data-why="The volume is subtracted, so the moment must be subtracted too. Adding the moment treats the piece as still there.">With a negative volume but a positive moment</li>
+        <li data-why="The piece is taken out, so it is not there to put at the centre of the hole. It goes in with its own centre and a negative volume.">It is left out, and the position of the hole is ignored</li>
+      </ul>
+      <ol class="ladder"><li>The whole solid is what is left plus the piece taken out. Rearrange that.</li><li>What happens to the moment when the volume is negative?</li></ol>
+      <div class="solution"><p>What is left is the whole solid minus the piece, so the piece has a negative volume, and its volume times its position is a negative moment.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>8. A rod that is denser at one end [Edexcel]</h2>
+    <p class="muted"><b>Boards.</b> A body whose density changes along it is named by Edexcel. AQA, OCR A and OCR MEI students can skip this lesson (MEI excludes it), and the questions on this page that come from it are marked. Check your own board&rsquo;s specification.</p>
+    <p><b>An example first.</b> A thin rod {m:AB} of length 3 metres is made so that it gets heavier towards {m:B}: at a distance {m:x} from {m:A}, each metre of it has a mass of {m:2x} kilograms. Cut it into short pieces of length {m:delta x}. The piece at {m:x} has mass {m:2x delta x} and is a particle at {m:x}. Adding the pieces gives the mass, {m:int(0, 3) 2x dx=9} kilograms, and the moment about {m:A}, {m:int(0, 3) 2x^2 dx=18}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> if each metre of a rod at distance {m:x} from {m:A} has mass {m:m(x)}, then the rod&rsquo;s mass is {m:M=int m(x) dx} and {m:bar(x)=frac(int x m(x) dx, M)}, from {m:A}.</p>
+      <ul class="tick">
+        <li>The mass of each metre stays inside both integrals: it is not a constant, so it does not cancel.</li>
+        <li>{m:bar(x)} is nearer the heavier end. Check it is on the right side of the middle.</li>
+        <li>A thin rod has no width to speak of, so there is no {m:pi} and no {m:y^2}: each piece is a particle on a line.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: mass per metre in proportion to the distance</h3>
+      <p>The rod {m:AB} above has length 3 metres, and each metre at distance {m:x} from {m:A} has mass {m:2x} kilograms. Find the distance of its centre of mass from {m:A}.</p>
+      <ol class="steps"><li>{m:M=int(0, 3) 2x dx=[x^2]_0^3=9} kilograms.</li><li>The moment about {m:A} is {m:int(0, 3) 2x^2 dx=[frac(2x^3, 3)]_0^3=18}.</li><li>{m:bar(x)=frac(18, 9)=2}.</li></ol>
+      <p>{m:G} is 2 metres from {m:A}, two thirds of the way along: nearer {m:B}, the heavier end. A uniform rod would balance at its middle, 1.5.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A rod {m:AB} of length 2 metres has, at distance {m:x} from {m:A}, a mass of {m:1+x^2} kilograms per metre. Find the distance of its centre of mass from {m:A}.</p>
+      <ol class="steps"><li>{m:M=int(0, 2) (1+x^2) dx=2+frac(8, 3)}, which is <span class="blank" data-answers="4.67">___</span> kilograms to 3 significant figures.</li><li>The moment is {m:int(0, 2) (x+x^3) dx=2+4=}<span class="blank" data-answers="6">___</span>.</li><li>So {m:bar(x)=}<span class="blank" data-answers="1.29">___</span> metres from {m:A}, to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:M=frac(14, 3)=4.6667}, the moment is 6, and {m:bar(x)=frac(18, 14)=1.2857}, which is 1.29 metres: past the middle, towards the heavier end {m:B}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a rod that is denser at one end</h2>
+    <p class="muted">For Edexcel. AQA, OCR A and OCR MEI students can skip these questions.</p>
+    <div class="q" data-answers="2.27" data-mode="value">
+      <p class="qtext">A rod AB of length 4 metres has, at distance x from A, a mass of 3 + x kilograms per metre. Find the distance of its centre of mass from A, in metres, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Integrate the mass per metre from 0 to 4 for the mass.</li><li>Integrate {m:x} times the mass per metre for the moment, then divide.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is the middle of the rod. The rod is heavier towards B, so its centre of mass is past the middle.</li>
+      </ul>
+      <div class="solution"><p>{m:M=int(0, 4) (3+x) dx=12+8=20} and the moment is {m:int(0, 4) (3x+x^2) dx=24+frac(64, 3)=frac(136, 3)}. {m:bar(x)=frac(136, 60)=2.2667}, which is 2.27 metres to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="4.5" data-mode="value">
+      <p class="qtext">A rod AB of length 6 metres has, at distance x from A, a mass per metre in proportion to x&sup2;. Find the distance of its centre of mass from A, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write the mass per metre as {m:k x^2}, where {m:k} is a constant. It cancels.</li><li>Integrate {m:x^2} and {m:x^3} from 0 to 6, then divide.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is the middle of the rod. The rod is heavier towards B, so its centre of mass is past the middle.</li>
+      </ul>
+      <div class="solution"><p>{m:int(0, 6) k x^2 dx=72 k} and {m:int(0, 6) k x^3 dx=324 k}, so {m:bar(x)=frac(324, 72)=4.5} metres from A.</p></div>
+    </div>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">A rod AB of length 2 metres has, at distance x from A, a mass of 5x kilograms per metre. Find the mass of the rod, in kilograms. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The mass of a short piece is the mass per metre times its length.</li><li>Add the pieces: integrate the mass per metre from 0 to 2.</li></ol>
+      <ul class="wrong">
+        <li data-if="20">That is the mass per metre at B times the length, as if the whole rod were as heavy as its heaviest end.</li>
+      </ul>
+      <div class="solution"><p>{m:M=int(0, 2) 5x dx=[frac(5x^2, 2)]_0^2=10} kilograms.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why does the mass per metre not cancel when finding {m:bar(x)} for a rod whose density changes along it?</p>
+      <ul class="options">
+        <li data-correct>It changes with {m:x}, so it is part of what is integrated, not a constant factor that can come out</li>
+        <li data-why="It would cancel only if it were the same at every point. Here it changes along the rod.">It does cancel, as it does for a uniform rod</li>
+        <li data-why="The rod is thin and has no pi in it, but that is not why the density stays. It stays because it changes with x.">Because a rod has no {m:pi} in its mass</li>
+      </ul>
+      <ol class="ladder"><li>When could a factor come outside both integrals?</li><li>Is the mass per metre the same at every {m:x}?</li></ol>
+      <div class="solution"><p>A constant factor comes out of both integrals and cancels. A mass per metre that depends on {m:x} cannot come out, so it stays inside both and changes the answer.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Flip it: from the centre of mass back to the solid</h2>
+    <p>Finding {m:G} from the solid is one direction. The other starts from where {m:G} is and finds an unknown in the solid: a height that puts {m:G} on the face where two pieces meet, or the right-hand end {m:a} of a region.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the pieces or the curve, find the volumes and the moments, then divide.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>Keep the unknown as a letter. For {m:G} on a common face, the moments of the two pieces about that face must be equal and opposite. For a given {m:bar(x)}, write {m:bar(x)} in terms of the letter and set it equal to the value.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> {m:G} on the common face means the total moment about that face is zero.</p>
+      <ul class="tick">
+        <li>Measure from the common face: one piece is on the positive side and one on the negative side. Their moments must cancel.</li>
+        <li>{m:pi} and any radius shared by both pieces cancel, leaving an equation in the unknown height.</li>
+        <li>Check the answer is a positive length, and that {m:G} moves the way you expect if the height changes.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a cone on a cylinder balanced at the common face</h3>
+      <p>A uniform solid is a cylinder of radius {m:r} and height {m:H} with a cone of radius {m:r} and height {m:h} on its top face. Its centre of mass is on the common face. Find {m:h} in terms of {m:H}.</p>
+      <ol class="steps"><li>Measure from the common face, positive upwards. The cone has volume {m:frac(1, 3) pi r^2 h} at {m:+frac(h, 4)}; the cylinder has volume {m:pi r^2 H} at {m:-frac(H, 2)}.</li><li>The total moment is zero: {m:frac(1, 3) pi r^2 h*frac(h, 4)=pi r^2 H*frac(H, 2)}.</li><li>Cancel {m:pi r^2}: {m:frac(h^2, 12)=frac(H^2, 2)}, so {m:h^2=6 H^2} and {m:h=H sqrt(6)}.</li></ol>
+      <p>The cone must be about 2.45 times as tall as the cylinder. The radius cancelled, so the answer holds for any radius.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the right-hand end</h3>
+      <p>The uniform solid made by turning the region under {m:y=sqrt(x)} from {m:x=0} to {m:x=a} about the x-axis has {m:bar(x)=5}. Find {m:a}.</p>
+      <ol class="steps"><li>{m:int(0, a) x dx=frac(a^2, 2)} and {m:int(0, a) x^2 dx=frac(a^3, 3)}.</li><li>{m:bar(x)=frac(a^3, 3) / frac(a^2, 2)=frac(2 a, 3)}.</li><li>{m:frac(2 a, 3)=5}, so {m:a=7.5}.</li></ol>
+      <p>{m:a=7.5}, and {m:bar(x)=5} is on the fatter side of the middle, 3.75, as it should be.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The uniform solid made by turning the region under {m:y=x^(3/2)} from {m:x=0} to {m:x=a} about the x-axis has {m:bar(x)=4}. Find {m:a}.</p>
+      <ol class="steps"><li>{m:y^2=x^3}, so {m:int(0, a) x^3 dx=frac(a^4, 4)} and {m:int(0, a) x^4 dx=frac(a^5, 5)}, giving {m:bar(x)=frac(4 a, 5)}.</li><li>{m:frac(4 a, 5)=4}, so {m:4 a=}<span class="blank" data-answers="20">___</span>.</li><li>So {m:a=}<span class="blank" data-answers="5">___</span> metres.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:4 a=20} and {m:a=5}. Check: {m:frac(4*5, 5)=4}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">The uniform solid made by turning the region under y = x&sup2; from x = 0 to x = a about the x-axis, in metres, has its centre of mass 7.5 metres from the origin. Find a. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the two integrals with the limit {m:a} kept as a letter. {m:y^2} is {m:x} to the power four.</li><li>Divide to get {m:bar(x)} in terms of {m:a}, set it equal to the value given, and solve.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">That uses {m:y} in place of {m:y^2}, giving the flat region&rsquo;s three quarters. The solid&rsquo;s fraction is larger.</li>
+      </ul>
+      <div class="solution"><p>{m:int(0, a) x^4 dx=frac(a^5, 5)} and {m:int(0, a) x^5 dx=frac(a^6, 6)}, so {m:bar(x)=frac(5 a, 6)}. {m:frac(5 a, 6)=7.5} gives {m:a=9}.</p></div>
+    </div>
+    <div class="q" data-answers="2.83" data-mode="value">
+      <p class="qtext">A uniform solid is a hemisphere of radius 4 centimetres with a cylinder of radius 4 centimetres and height h centimetres on its plane face. Its centre of mass is on the common face. Find h, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Measure from the common face. Write each piece&rsquo;s volume and the distance of its centre, with {m:h} as a letter.</li><li>Set the two moments equal, cancel {m:pi}, and solve for {m:h}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.27">That puts the hemisphere&rsquo;s centre at half its radius from the plane face. It is three eighths of the radius.</li>
+      </ul>
+      <div class="solution"><p>{m:16 pi h*frac(h, 2)=frac(2, 3) pi*64*frac(3, 8)*4}, so {m:8 h^2=64} and {m:h=sqrt(8)=2.8284}, which is 2.83 centimetres to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">The uniform solid made by turning the region under y = x<sup>1/3</sup> (the cube root of x) from x = 0 to x = a about the x-axis, in metres, has its centre of mass 5 metres from the origin. Find a. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>{m:y^2} is {m:x} to the power two thirds. Integrate it, and {m:x} times it, from 0 to {m:a}.</li><li>Divide to get {m:bar(x)} as a fraction of {m:a}, then solve.</li></ol>
+      <ul class="wrong">
+        <li data-if="8.75">That uses {m:y} in place of {m:y^2}: it is the flat region&rsquo;s centre of mass, not the solid&rsquo;s.</li>
+      </ul>
+      <div class="solution"><p>{m:int(0, a) x^(2/3) dx=frac(3, 5) a^(5/3)} and {m:int(0, a) x^(5/3) dx=frac(3, 8) a^(8/3)}, so {m:bar(x)=frac(5 a, 8)}. {m:frac(5 a, 8)=5} gives {m:a=8}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A solid made of two pieces has its centre of mass on the face where they meet. What equation does that give?</p>
+      <ul class="options">
+        <li data-correct>The moments of the two pieces about the common face are equal and opposite</li>
+        <li data-why="The volumes can be very different: a small piece far from the face can balance a big piece close to it. It is the moments that must balance.">The two pieces have equal volumes</li>
+        <li data-why="Equal heights do not make equal moments: the shapes and their centres differ.">The two pieces have equal heights</li>
+      </ul>
+      <ol class="ladder"><li>Measured from the common face, what is the centre of mass of the whole solid?</li><li>So what must the total moment about that face be?</li></ol>
+      <div class="solution"><p>With {m:G} on the face, {m:bar(x)=0} measured from it, so the total moment is zero: one piece&rsquo;s moment cancels the other&rsquo;s.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ali says:</b> for the uniform solid made by turning the region under {m:y=2x^2} from {m:x=0} to {m:x=1} about the x-axis, {m:bar(x)=frac(int(0, 1) 2x^3 dx, int(0, 1) 2x^2 dx)=0.75}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He used {m:y} in place of {m:y^2}. With {m:y^2=4x^4}, {m:bar(x)=frac(5, 6)=0.833}</li>
+        <li data-why="The limits 0 and 1 are the ends of the region. The mistake is in what is integrated.">He should have used the limits 0 and 2</li>
+        <li data-why="Pi cancels, so leaving it out of both integrals is fine. The mistake is y in place of y squared.">He left out {m:pi}</li>
+      </ul>
+      <ol class="ladder"><li>What is the volume of one disc?</li><li>Which power of {m:y} should be in both integrals?</li></ol>
+      <div class="solution"><p>{m:int(0, 1) 4x^4 dx=frac(4, 5)} and {m:int(0, 1) 4x^5 dx=frac(2, 3)}, so {m:bar(x)=frac(2, 3) / frac(4, 5)=frac(5, 6)=0.8333}, which is 0.833. His 0.75 is the flat region&rsquo;s centre of mass.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Beth says:</b> a uniform solid cone of height 9 centimetres stands on its base, so its centre of mass is 3 centimetres above the base. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She used the triangle&rsquo;s one third. A solid cone&rsquo;s centre is one quarter of the way up, 2.25 centimetres</li>
+        <li data-why="Three quarters is measured from the vertex. From the base it is one quarter.">The answer should be three quarters of 9, measured from the base</li>
+        <li data-why="The height is enough: a cone&rsquo;s centre of mass does not depend on its radius.">She needed the radius to find it</li>
+      </ul>
+      <ol class="ladder"><li>Is a cone&rsquo;s centre of mass the same fraction of the height as a triangle&rsquo;s?</li><li>Where are the biggest discs of a cone standing on its base?</li></ol>
+      <div class="solution"><p>{m:frac(1, 4)*9=2.25} centimetres above the base. The cone&rsquo;s big discs are near its base, so it balances lower than a triangle.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Chen says:</b> a cone of radius 4 centimetres and height 2 centimetres is cut out of the plane face of a uniform solid hemisphere of radius 4 centimetres. Measuring from the plane face, he writes {m:bar(x)=frac(frac(128, 3)*1.5+frac(32, 3)*0.5, frac(128, 3)-frac(32, 3))=2.17}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He added the moment of the piece taken out. Subtracting it gives {m:bar(x)=1.83}</li>
+        <li data-why="The cone&rsquo;s centre is a quarter of its height from its base, which is on the plane face: 0.5 is right.">The cone&rsquo;s centre should be at 1.5</li>
+        <li data-why="The volumes are right, and so is subtracting the cone&rsquo;s volume. The slip is in the moment.">He should have added the volumes</li>
+      </ul>
+      <ol class="ladder"><li>The volume of the cone is subtracted. What about its moment?</li><li>Taking mass from near the plane face should move {m:G} which way?</li></ol>
+      <div class="solution"><p>{m:bar(x)=frac(64-frac(16, 3), 32)=frac(176, 96)=1.8333}, which is 1.83. Taking mass from near the plane face moves {m:G} away from it, from 1.5 to 1.83, not to 2.17.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dev says:</b> for the uniform cone made by turning {m:y=x} from {m:x=0} to {m:x=2} about the x-axis, he writes {m:bar(x)=frac(pi int(0, 2) x^3 dx, int(0, 2) x^2 dx)} and gets 4.71. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He kept {m:pi} in the numerator only. It cancels from both, so {m:bar(x)=1.5}</li>
+        <li data-why="The integrals are right. The mistake is pi on one side only.">The numerator should be the integral of {m:x^2}</li>
+        <li data-why="Pi must be in both or in neither. Dividing the answer by 2 does not fix a missing pi.">He should have divided by 2</li>
+      </ul>
+      <ol class="ladder"><li>Is 4.71 on the solid at all? The solid runs from 0 to 2.</li><li>Write the volume integral with {m:pi} in it too.</li></ol>
+      <div class="solution"><p>{m:bar(x)=frac(pi*4, pi*frac(8, 3))=1.5}, three quarters of 2, as for every cone. His 4.71, which is {m:1.5 pi}, is outside the solid.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="1.8" data-mode="value">
+      <p class="qtext">A uniform solid is made by turning the region under y = &radic;(x + 1) from x = 0 to x = 3 about the x-axis, in metres. Find the distance of its centre of mass from the origin, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>{m:y^2} has no square root in it. Integrate it from 0 to 3.</li><li>Integrate {m:x y^2} with the same limits, then divide.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.5">That is the middle of the interval. The solid is fatter on the right, so its centre of mass is further right.</li>
+      </ul>
+      <div class="solution"><p>{m:int(0, 3) (x+1) dx=4.5+3=7.5} and {m:int(0, 3) (x^2+x) dx=9+4.5=13.5}, so {m:bar(x)=frac(13.5, 7.5)=1.8} metres.</p></div>
+    </div>
+    <div class="q" data-answers="5.25" data-mode="value">
+      <p class="qtext">A mushroom-shaped solid is a cylinder of radius 2 centimetres and height 4 centimetres, standing on its base, with a hemisphere of radius 5 centimetres on top, plane face down, its centre on the cylinder&rsquo;s axis. Find the height of its centre of mass above the base, in centimetres, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find each piece&rsquo;s volume, and the height of each centre above the base. The hemisphere&rsquo;s plane face is at the top of the cylinder.</li><li>Make the table and divide.</li></ol>
+      <ul class="wrong">
+        <li data-if="5.46">That puts the hemisphere&rsquo;s centre at {m:frac(4 r, 3 pi)}, the flat half disc&rsquo;s result. A solid hemisphere&rsquo;s is {m:frac(3 r, 8)}.</li>
+      </ul>
+      <div class="solution"><p>The cylinder has volume {m:4*4=16} (times {m:pi}) at height 2. The hemisphere has volume {m:frac(2, 3)*125=83.333} at height {m:4+frac(3, 8)*5=5.875}. {m:bar(x)=frac(32+489.58, 99.333)=5.2508}, which is 5.25 centimetres to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="0.9" data-mode="value">
+      <p class="qtext">A uniform solid is a cone of radius 3 centimetres and height 9 centimetres standing on the plane face of a hemisphere of radius 3 centimetres. Find the distance of its centre of mass from the common face, in centimetres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Measure from the common face, positive towards the vertex of the cone.</li><li>Make the table of volumes and distances, then divide.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.35">That puts the cone&rsquo;s centre one third of its height from its base. A solid cone&rsquo;s centre is one quarter of the way up.</li>
+      </ul>
+      <div class="solution"><p>The cone has volume {m:frac(1, 3)*9*9=27} (times {m:pi}) at {m:+2.25}; the hemisphere has volume {m:frac(2, 3)*27=18} at {m:-1.125}. {m:bar(x)=frac(60.75-20.25, 45)=0.9} centimetres, in the cone.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A student finds the centre of mass of a cylinder with a cone on top, measuring the cylinder&rsquo;s centre from its base and the cone&rsquo;s centre from the cone&rsquo;s own base. What is wrong?</p>
+      <ul class="options">
+        <li data-correct>The distances are from two different points. Every distance must be from the same point</li>
+        <li data-why="The particle formula needs all positions from one origin; mixing origins puts the cone in the wrong place.">Nothing, as long as the volumes are right</li>
+        <li data-why="The pieces may be measured from any one point, the vertex included. The slip is using two different points.">Distances must always be measured from the vertex</li>
+      </ul>
+      <ol class="ladder"><li>In the particle formula, where is every position measured from?</li><li>Where is the cone&rsquo;s base, measured from the cylinder&rsquo;s base?</li></ol>
+      <div class="solution"><p>The table is the particle formula, which needs every position from one origin. The cone&rsquo;s centre is the cylinder&rsquo;s height plus a quarter of the cone&rsquo;s height above the base.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement. Give answers that need rounding to 3 significant figures.</p>
+    <h3>Question 1 (7 marks)</h3>
+    <p>A uniform solid hemisphere has radius {m:r}.</p>
+    <div class="q" data-type="show" data-marks="5">
+      <p class="qtext"><b>(a)</b> [5 marks] Show by integration that the centre of mass of the hemisphere is three eighths of its radius from its plane face. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Put the centre of the plane face at the origin and turn a quarter circle about the x-axis. Write {m:y^2} in terms of {m:x}.</li><li>Find the integral of {m:y^2} and of {m:x y^2} from 0 to {m:r}, then divide.</li></ol>
+      <div class="solution">
+        <p>The hemisphere is made by turning {m:y=sqrt(r^2-x^2)} from 0 to {m:r}. {m:int(0, r) pi(r^2-x^2) dx=frac(2 pi r^3, 3)} and {m:int(0, r) pi x(r^2-x^2) dx=frac(pi r^4, 4)}, so {m:bar(x)=frac(pi r^4, 4) / frac(2 pi r^3, 3)=frac(3 r, 8)}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:y^2=r^2-x^2} from a quarter circle turned about the x-axis</li><li><b>M1</b> for {m:bar(x)=frac(int x y^2 dx, int y^2 dx)} (with or without {m:pi}, the same in both)</li><li><b>A1</b> for {m:int(0, r) (r^2-x^2) dx=frac(2 r^3, 3)}</li><li><b>A1</b> for {m:int(0, r) (r^2 x-x^3) dx=frac(r^4, 4)}</li><li><b>A1</b> for dividing to reach {m:frac(3 r, 8)} with no error seen</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.25" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] A hemisphere of radius 0.4 metres rests with its curved surface on level ground and its plane face horizontal. Find the height of its centre of mass above the ground, in metres. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Use part (a) for the distance below the plane face.</li><li>The plane face is one radius above the ground.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.15">That is the distance below the plane face. The ground is a whole radius below the plane face.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:G} is {m:frac(3, 8)*0.4=0.15} metres below the plane face, so {m:0.4-0.15=0.25} metres above the ground.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:r-frac(3 r, 8)}</li><li><b>A1</b> for 0.25</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (7 marks)</h3>
+    <p>A toy is a uniform solid hemisphere of radius 5 centimetres with a uniform solid cone of radius 5 centimetres and height 6 centimetres standing on its plane face. Both are made of the same material. When the toy is tilted on its curved surface, it rolls back upright if its centre of mass is inside the hemisphere, below the common face.</p>
+    <figure class="figure-lg">{fig:centre-of-mass-solids-q-toy}<figcaption>The toy of question 2: a cone standing on the plane face of a hemisphere.</figcaption></figure>
+    <div class="q" data-answers="0.609" data-mode="value" data-marks="4">
+      <p class="qtext"><b>(a)</b> [4 marks] Find the distance of the centre of mass of the toy from the common face, in centimetres, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Measure from the common face, positive towards the vertex. Find each piece&rsquo;s volume and the distance of its centre.</li><li>Make the table and divide. The sign tells you which piece {m:G} is in.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.422">That puts the cone&rsquo;s centre one third of its height from its base. A solid cone&rsquo;s centre is one quarter of the way up.</li>
+      </ul>
+      <div class="solution">
+        <p>The cone has volume {m:frac(1, 3)*25*6=50} (times {m:pi}) at {m:+1.5}; the hemisphere has volume {m:frac(2, 3)*125=frac(250, 3)} at {m:-frac(15, 8)}. {m:bar(x)=frac(75-156.25, frac(400, 3))=-0.609375}, so {m:G} is 0.609 centimetres below the common face, in the hemisphere.</p>
+        <ul class="markscheme"><li><b>B1</b> for the volumes {m:50 pi} and {m:frac(250, 3) pi}</li><li><b>B1</b> for the distances {m:frac(6, 4)} and {m:frac(3, 8)*5} on opposite sides of the common face</li><li><b>M1</b> for {m:bar(x)=frac(sum V x, sum V)} with the signs</li><li><b>A1</b> for 0.609</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="8.66" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] The cone is replaced by a cone of the same material and radius 5 centimetres but height {m:h} centimetres. Find the greatest value of {m:h} for which the toy still rolls back upright, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>At the greatest height, {m:G} is on the common face: the two moments about it are equal.</li><li>Write the cone&rsquo;s moment with {m:h} in it, set it equal to the hemisphere&rsquo;s, and solve.</li></ol>
+      <ul class="wrong">
+        <li data-if="7.5">That puts the cone&rsquo;s centre one third of its height from its base. A solid cone&rsquo;s centre is one quarter of the way up.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(1, 3) pi*25 h*frac(h, 4)=frac(250, 3) pi*frac(15, 8)}, so {m:frac(25 h^2, 12)=156.25}, {m:h^2=75} and {m:h=sqrt(75)=8.6603}. The greatest height is 8.66 centimetres.</p>
+        <ul class="markscheme"><li><b>M1</b> for setting the moments about the common face equal</li><li><b>A1</b> for {m:h^2=75}, or {m:h=5 sqrt(3)}</li><li><b>A1</b> for 8.66</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (6 marks)</h3>
+    <p>A uniform solid cone has base radius 6 centimetres and height 12 centimetres. The upper part is cut off by a cut parallel to the base, half way up, leaving a {term:frustum|frustum} of height 6 centimetres whose top face has radius 3 centimetres. The frustum stands on its larger face.</p>
+    <figure class="figure-lg">{fig:centre-of-mass-solids-q-frustum}<figcaption>The frustum of question 3, with the small cone that was cut off drawn dashed.</figcaption></figure>
+    <div class="q" data-answers="126" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the volume of the frustum, as a multiple of {m:pi}. Type only the number in front of {m:pi}, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the volume of the whole cone and of the small cone cut off.</li><li>Subtract.</li></ol>
+      <ul class="wrong">
+        <li data-if="72">That takes the small cone as half the whole cone. It is half the height and half the radius, so it is one eighth of the volume.</li>
+      </ul>
+      <div class="solution">
+        <p>The whole cone has volume {m:frac(1, 3) pi*36*12=144 pi} and the small cone {m:frac(1, 3) pi*9*6=18 pi}, so the frustum has volume {m:126 pi} cubic centimetres.</p>
+        <ul class="markscheme"><li><b>M1</b> for the large cone minus the small cone</li><li><b>A1</b> for 126</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2.36" data-mode="value" data-marks="4">
+      <p class="qtext"><b>(b)</b> [4 marks] Find the height of the centre of mass of the frustum above its larger face, in centimetres, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Each cone&rsquo;s centre is a quarter of its own height above its own base. The small cone&rsquo;s base is half way up.</li><li>Subtract the small cone&rsquo;s volume and its moment, then divide.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.5">That subtracts the small cone&rsquo;s volume but adds its moment. Subtract both.</li>
+      </ul>
+      <div class="solution">
+        <p>The large cone&rsquo;s centre is {m:frac(12, 4)=3} above the base and the small cone&rsquo;s is {m:6+frac(6, 4)=7.5}. {m:bar(x)=frac(144*3-18*7.5, 126)=frac(297, 126)=2.3571}, which is 2.36 centimetres.</p>
+        <ul class="markscheme"><li><b>B1</b> for the centres at 3 and 7.5 above the base</li><li><b>M1</b> for subtracting the small cone&rsquo;s moment from the large cone&rsquo;s</li><li><b>A1</b> for 297 (or {m:297 pi})</li><li><b>A1</b> for 2.36</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (8 marks)</h3>
+    <p>The region bounded by the curve {m:y=sqrt(9-x)}, the x-axis and the y-axis is turned a full turn about the x-axis to make a uniform solid, with lengths in metres.</p>
+    <div class="q" data-answers="40.5" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the volume of the solid in cubic metres. It is a multiple of {m:pi}: type only the number in front of it, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The curve meets the x-axis where {m:9-x} is zero. Those are the limits, with 0.</li><li>Integrate {m:y^2} between them.</li></ol>
+      <ul class="wrong">
+        <li data-if="18">That integrates {m:y}, not {m:y^2}: it is the area of the region, not the volume of the solid.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:V=pi int(0, 9) (9-x) dx=pi [9x-frac(x^2, 2)]_0^9=40.5 pi} cubic metres.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:pi int(0, 9) (9-x) dx}</li><li><b>A1</b> for 40.5</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the distance of the centre of mass of the solid from its plane face, which is on the y-axis, in metres. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Integrate {m:x y^2} with the same limits as part (a).</li><li>Divide by the integral of {m:y^2} from part (a).</li></ol>
+      <ul class="wrong">
+        <li data-if="3.6">That uses {m:y} in place of {m:y^2}: it is the flat region&rsquo;s centre of mass, not the solid&rsquo;s.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:int(0, 9) (9x-x^2) dx=364.5-243=121.5}, so {m:bar(x)=frac(121.5, 40.5)=3} metres.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:int(0, 9) x(9-x) dx}</li><li><b>A1</b> for 121.5</li><li><b>A1</b> for 3</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1.77" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] A uniform solid cylinder of radius 3 metres and length 2 metres, of the same material, is joined to the plane face of the solid, on the other side of the y-axis, with the same axis. Find the distance of the centre of mass of the combined solid from the y-axis, in metres, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The cylinder&rsquo;s centre is on the negative side of the y-axis. Find its volume as a multiple of {m:pi}.</li><li>Make the table with the solid from parts (a) and (b), and divide.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.38">That puts the cylinder&rsquo;s centre on the same side as the first solid. It is on the other side of the y-axis, at a negative distance.</li>
+      </ul>
+      <div class="solution">
+        <p>The cylinder has volume {m:9*2=18} (times {m:pi}) with its centre at {m:-1}. {m:bar(x)=frac(40.5*3-18*1, 40.5+18)=frac(103.5, 58.5)=1.7692}, which is 1.77 metres, on the side of the first solid.</p>
+        <ul class="markscheme"><li><b>B1</b> for the cylinder&rsquo;s volume {m:18 pi} at {m:-1}</li><li><b>M1</b> for {m:frac(40.5*3-18*1, 58.5)}</li><li><b>A1</b> for 1.77</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Modelling assumptions</h2>
+    <p>Every answer on this page comes from a model: a simplified description of the real situation. Here is what each assumption means, and what changes if it fails.</p>
+    <ul class="tick">
+      <li><b>Uniform.</b> Every cubic metre of a piece has the same mass, so the density cancels. A real casting may have air bubbles or a denser core, which move the centre of mass a little; lesson 7 and lesson 8 show what to do when the density is known to change.</li>
+      <li><b>Exact shapes.</b> The solid is exactly the shape the curve or the pieces describe. A real cone has a rounded tip and a real hemisphere a slightly flattened face, which move {m:G} slightly.</li>
+      <li><b>Thin discs are particles on the axis.</b> Each disc is treated as being all at one {m:x}. That is exact in the limit, as the discs get thinner, which is what the integral is.</li>
+      <li><b>Pieces joined perfectly.</b> Glue, welds or joints are taken to have no mass and to leave no gap.</li>
+      <li><b>The same gravity everywhere.</b> The weight of each disc is its mass times the same {m:g}, so {m:g} cancels and the centre of mass is the same as the centre of gravity.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why {m:G} is on the axis.</b> A solid of revolution is the same in every direction round its axis. Every disc balances at its middle, on the axis, so the whole solid balances on the axis too. Only the distance along the axis, {m:bar(x)}, is unknown.</li>
+      <li><b>Why discs.</b> Slicing at right angles to the axis gives discs, each so thin that all its mass is at the same {m:x}. The solid is then a row of particles on a line, with masses in proportion to {m:y^2}, and the particle formula, sum of mass times distance over total mass, does the rest. Integration is that sum with the discs made thinner and thinner.</li>
+      <li><b>Why {m:y^2}.</b> A disc&rsquo;s face is a circle of radius {m:y}, so its mass grows with the square of {m:y}. That is the only change from the lamina, where a strip&rsquo;s mass grows with {m:y}.</li>
+      <li><b>Why the cone is lower than the triangle.</b> A cone&rsquo;s centre is nearer its base than a triangle&rsquo;s because a disc&rsquo;s mass grows with the square of its radius, while a strip&rsquo;s grows only with its height. More of the cone is near its base, so it balances at one quarter of the height, not one third.</li>
+      <li><b>Why the tables work.</b> A uniform piece acts, for moments, exactly like a particle of its own mass at its own centre of mass. A built-up solid is then a few particles on the axis, a hole is a piece of negative mass, and a denser piece is a heavier particle.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Using {m:y} in place of {m:y^2} in the disc&rsquo;s mass, which gives the flat region&rsquo;s centre of mass.</li>
+      <li>Keeping {m:pi} in one integral but not the other.</li>
+      <li>Putting a cone&rsquo;s centre one third of the way up, the triangle&rsquo;s rule, instead of one quarter.</li>
+      <li>Using a half disc&rsquo;s {m:frac(4 r, 3 pi)} for a solid hemisphere instead of {m:frac(3 r, 8)}.</li>
+      <li>Using areas of the section as the masses of solids, instead of volumes.</li>
+      <li>Measuring one piece from the vertex and another from the base.</li>
+      <li>Adding the moment of a piece taken out instead of subtracting it.</li>
+      <li>Forgetting to multiply by the density when pieces are made of different materials.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Centres of mass of solids are needed throughout mechanical and aerospace engineering design: balancing rotating parts such as wheels and turbines, keeping vehicles, ships and spacecraft stable, and placing fuel tanks and engines. In physics and mathematics degrees the same method usually becomes a triple integral over a solid, and it leads on to moments of inertia, which describe how hard a body is to spin.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="centre-of-mass-solids">
+      <li><label><input type="checkbox"> explain why a solid of revolution is a stack of thin discs with centres on the axis</label></li>
+      <li><label><input type="checkbox"> write the volume, mass and centre of one disc</label></li>
+      <li><label><input type="checkbox"> find {m:bar(x)} for a solid of revolution using {m:y^2} in both integrals</label></li>
+      <li><label><input type="checkbox"> show that a solid cone&rsquo;s centre of mass is one quarter of its height above its base</label></li>
+      <li><label><input type="checkbox"> show that a solid hemisphere&rsquo;s centre of mass is {m:frac(3 r, 8)} from its plane face</label></li>
+      <li><label><input type="checkbox"> find the centre of mass of a built-up solid with a table of volumes</label></li>
+      <li><label><input type="checkbox"> deal with a piece taken out, and with pieces of different densities</label></li>
+      <li><label><input type="checkbox"> find the centre of mass of a rod whose density changes along it (Edexcel)</label></li>
+      <li><label><input type="checkbox"> work backwards from where the centre of mass is to a height or a limit</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
