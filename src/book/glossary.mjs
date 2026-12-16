@@ -3147,7 +3147,7 @@ export const GLOSSARY = [
       "Use the Ans button on a calculator."
     ],
     "watch": "Keep every digit on the calculator and round only the final answer.",
-    "flip": "Repeating the rule forwards, and solving L = f(L) to find where the terms settle.",
+    "flip": "Repeating the rule forwards, and putting L in place of both terms in the rule and solving to find where the terms settle.",
     "see": [
       "iterative-formula",
       "root-of-equation"
@@ -3158,7 +3158,7 @@ export const GLOSSARY = [
     "term": "Iterative formula",
     "strand": "a",
     "level": "H",
-    "def": "A rule written x<sub>n+1</sub> = f(x<sub>n</sub>) that gives the next term from the current one.",
+    "def": "A rule written x<sub>n+1</sub> = ... that gives the next term, x<sub>n+1</sub>, from the current term, x<sub>n</sub>.",
     "example": [
       "x<sub>n+1</sub> = &#8731;(3 &minus; x<sub>n</sub>) comes from x&sup3; + x &minus; 3 = 0."
     ],

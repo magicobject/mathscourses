@@ -1083,7 +1083,7 @@ export const LESSONS = {
       questions: '40-53',
       can: [1, 2, 3, 6],
       hook: `A rule says: the next term is 4 times the term minus 1. The fourth term is 27. What were the third and the second terms? (Undo the rule: add 1, then divide by 4. The third term is 7 and the second is 2.) Then ask: does this rule settle on a number? If L = 4L minus 1 then L = 1 over 3, yet starting from 2 the terms are 7, 27, 107 and grow. What does that tell us?`,
-      notes: `To run a rule backwards, undo it in the reverse order: for "times 4, then minus 1", add 1 first, then divide by 4. Writing L in place of both terms and solving L = f(L) finds the only number the terms could settle at, but the terms might not settle at all, so check by calculating a few terms. The Spot the mistake slips include rounding too early, typing the rule without brackets, and stopping after one step. In mixed practice, ask students to say what the question wants: terms, a value to a stated accuracy, a change of sign, or a rearrangement.`,
+      notes: `To run a rule backwards, undo it in the reverse order: for "times 4, then minus 1", add 1 first, then divide by 4. Putting L in place of both terms in the rule and solving finds the only number the terms could settle at, but the terms might not settle at all, so check by calculating a few terms. The Spot the mistake slips include rounding too early, typing the rule without brackets, and stopping after one step. In mixed practice, ask students to say what the question wants: terms, a value to a stated accuracy, a change of sign, or a rearrangement.`,
     },
     {
       title: 'Real problems, exam questions, and going further',
