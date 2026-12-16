@@ -24,23 +24,23 @@ const sorted = (values) => [...values].sort((a, b) => a - b);
 /** Integer x from -20 to 20 where x^2 + bx + c equals the target: the graph-reading answers. */
 const solve = (b, c, target) => [...Array(41).keys()].map((i) => i - 20).filter((x) => x * x + b * x + c === target);
 
-test('FG-1: the section 5 questions read a new curve, y = x^2 - 2x - 8', () => {
+test('FG-1: the section 5 questions read a new curve, y = x^2 + 4x - 5 (not x^2 - 2x - 8, a quadratic-equations example)', () => {
   const cases = [
-    ['= 0.', [-2, 4]],
-    ['= &minus;5.', [-1, 3]],
-    ['= &minus;9.', [1]],
-    ['= 7.', [-3, 5]],
+    ['= 0.', [-5, 1]],
+    ['= &minus;5.', [-4, 0]],
+    ['= &minus;9.', [-2]],
+    ['= 7.', [-6, 2]],
   ];
   for (const [ending, roots] of cases) {
-    assert.deepEqual(sorted(solve(-2, -8, Number(ending.replace('&minus;', '-').replace(/[=. ]/g, '')))), roots);
-    const q = question(`solve x&sup2; &minus; 2x &minus; 8 ${ending}`);
+    assert.deepEqual(sorted(solve(4, -5, Number(ending.replace('&minus;', '-').replace(/[=. ]/g, '')))), roots);
+    const q = question(`solve x&sup2; + 4x &minus; 5 ${ending}`);
     const typed = roots.map((r) => String(r)).join(' or ');
     assert.ok(answers(q).includes(typed), `${ending} accepts ${typed}`);
-    assert.match(q, /y = x&sup2; &minus; 2x &minus; 8/);
+    assert.match(q, /y = x&sup2; \+ 4x &minus; 5/);
   }
-  assert.deepEqual(solve(-2, -8, -10), []);
-  assert.deepEqual(answers(question('How many solutions does x&sup2; &minus; 2x &minus; 8 = &minus;10 have?')), ['0']);
-  assert.equal(questions.filter((q) => /solve x&sup2; &minus; 4x \+ 3 = /.test(qtextOf(q))).length, 0);
+  assert.deepEqual(solve(4, -5, -10), []);
+  assert.deepEqual(answers(question('How many solutions does x&sup2; + 4x &minus; 5 = &minus;10 have?')), ['0']);
+  assert.equal(questions.filter((q) => /solve x&sup2; &minus; (4x \+ 3|2x &minus; 8) = /.test(qtextOf(q))).length, 0);
 });
 
 test('FG-2: x^2 - 6x + 5 (a prerequisite worked example) is gone from the page', () => {
@@ -111,8 +111,8 @@ test('FG-13, FG-14: smaller repeats have numbers of their own', () => {
   assert.deepEqual(answers(question('f(x) = x&sup2; + 2. Work out f(&minus;4)')), ['18']);
   assert.match(qtextOf(question('Show that the graphs of y = x&sup2; &minus; 4x + 3 and y = x + 3 meet')), /x = 0 and x = 5/);
   assert.deepEqual(solve(-5, 0, 0), [0, 5]);
-  const ball = question('h = 30t &minus; 5t&sup2;');
-  assert.deepEqual(answers(ball), [String(30 * 3 - 5 * 3 ** 2)]);
+  const ball = question('h = 40t &minus; 5t&sup2;');
+  assert.deepEqual(answers(ball), [String(40 * 4 - 5 * 4 ** 2)]);
 });
 
 test('FG-15, FG-16, FG-17, FG-18, FG-19, FG-20: wording', () => {
@@ -120,6 +120,6 @@ test('FG-15, FG-16, FG-17, FG-18, FG-19, FG-20: wording', () => {
   assert.doesNotMatch(question('f(x) = 3x + 4. Find f'), /Let y = 3x \+ 4/);
   assert.match(page, /For y = 0\.5<sup>x<\/sup>, each step right halves y: 1, 0\.5, 0\.25\./);
   assert.match(page, /The graph of y = x&sup3; is an S-shape\./);
-  assert.match(page, /solving f\(x\) = k means finding where the line y = k meets the curve/);
+  assert.match(page, /solving f\(x\) = c means finding where the line y = c meets the curve/);
   assert.doesNotMatch(page, /Prices are typical/);
 });

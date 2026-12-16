@@ -106,7 +106,10 @@ test('BD-16: division is written with the divide sign, never "over"', () => {
   assert.doesNotMatch(page, /upper a over lower b/);
 });
 
-test('BD-17: the justify worked example goes up from 1 s.f., as the rule says', () => {
+test('BD-17: the justify worked example, hints and solutions go up from 1 s.f., as the rule says', () => {
   const worked = /A car goes 36 m[\s\S]*?<\/ol>/.exec(page)[0];
   assert.ok(worked.indexOf('To 1 s.f.') < worked.indexOf('To 2 s.f.'));
+  const drone = question('A drone flies 300 m');
+  assert.ok(drone.indexOf('To 1 s.f.') < drone.indexOf('To 2 s.f.') && drone.indexOf('To 2 s.f.') < drone.indexOf('To 3 s.f.'));
+  assert.doesNotMatch(page, /round both to 2 s\.f\. and to 1 s\.f\.|Round both bounds to 2 s\.f\. Do they match|round both to 2 s\.f\., then to 1 s\.f\./);
 });
