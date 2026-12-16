@@ -47,7 +47,11 @@ const questions = page.split(/(?=<div class="q[" ])/).slice(1).map((block) => {
 });
 const typed = questions.filter((q) => q.keys !== null);
 
-const examOneHeight = cylinderAndCone(6, 8, 8);
+const twoCylinders = (largeRadius, largeHeight, smallRadius, smallHeight) => {
+  const [large, small] = [largeRadius ** 2 * largeHeight, smallRadius ** 2 * smallHeight];
+  return (large * largeHeight / 2 + small * (largeHeight + smallHeight / 2)) / (large + small);
+};
+const examOneHeight = twoCylinders(4, 10, 2, 8);
 const examThreeTension = pullToTopple(700, 0.6, 1.4, 12 / 13);
 const examThreeReaction = 700 - (5 / 13) * examThreeTension;
 
@@ -73,8 +77,8 @@ const CASES = [
   { q: '26 cm wide and 80 cm high', keys: [13 / 40], wrongs: [26 / 40, 13 / 80] },
   // lesson 5
   { q: 'weight 320 newtons and height 1.8 m', keys: [pushToTopple(320, 0.45, 1.5)], wrongs: [pushToTopple(320, 0.9, 1.5), pushToTopple(320, 0.45, 1.8 / 2)] },
-  { q: 'weight 450 newtons', keys: [Math.min(0.32 * 450, pushToTopple(450, 0.7, 1.4))], wrongs: [0.32 * 450] },
-  { q: 'weight 280 newtons', keys: [pushToTopple(280, 0.6, 1.5) / 280], wrongs: [pushToTopple(280, 1.2, 1.5) / 280] },
+  { q: 'weight 450 newtons', keys: [Math.min(0.32 * 450, pushToTopple(450, 0.7, 1.5))], wrongs: [0.32 * 450] },
+  { q: 'weight 280 newtons', keys: [pushToTopple(280, 0.66, 1.5) / 280], wrongs: [pushToTopple(280, 1.32, 1.5) / 280] },
   // lesson 6
   { q: 'weight 380 newtons', keys: [380 - 120 * Math.sin(toRadians(30))], wrongs: [380] },
   { q: 'weight 440 newtons rests on a rough level floor with mu=0.5', keys: [pullToSlide(440, 0.5, Math.cos(toRadians(30)), Math.sin(toRadians(30)))], sig: true, wrongs: [(0.5 * 440) / Math.cos(toRadians(30))] },
@@ -91,12 +95,12 @@ const CASES = [
   { q: 'weight 520 newtons', keys: [Math.min(0.28 * 520, pushToTopple(520, 0.45, 1.3))], wrongs: [0.28 * 520] },
   { q: 'weight 200 newtons rests on a rough slope at 22 degrees', keys: [200 * Math.sin(toRadians(22))], sig: true, wrongs: [200 * Math.cos(toRadians(22))] },
   // exam
-  { q: 'Find the height of the centre of mass of the solid', keys: [examOneHeight], wrongs: [(4 + 10) / 2] },
-  { q: 'Decide whether the solid slides or topples first', keys: [Math.min(toppleAngle(6, examOneHeight), slideAngle(0.85))], sig: true, wrongs: [toppleAngle(6, examOneHeight)] },
+  { q: 'Find the height of the centre of mass of the solid', keys: [examOneHeight], wrongs: [(5 + 14) / 2, Number(((4 * 10 * 5 + 2 * 8 * 14) / (4 * 10 + 2 * 8)).toFixed(2))] },
+  { q: 'Decide whether the solid slides or topples first', keys: [Math.min(toppleAngle(4, examOneHeight), slideAngle(0.75))], sig: true, wrongs: [slideAngle(0.75)] },
   { q: 'Assuming the crate does not slide, find the push', keys: [pushToTopple(640, 0.8, 1.6)], wrongs: [pushToTopple(640, 1.6, 1.6)] },
-  { q: 'Find the least value mu could take, and say', keys: [pushToTopple(640, 0.8, 1.6) / 640], wrongs: [pushToTopple(640, 1.6, 1.6) / 640] },
+  { q: 'topples before it slides, so mu must be greater than a certain value. Find that value. Type', keys: [pushToTopple(640, 0.8, 1.6) / 640], wrongs: [pushToTopple(640, 1.6, 1.6) / 640] },
   { q: 'find T when it is on the point of toppling', keys: [examThreeTension], wrongs: [(700 * 0.3) / 1.4] },
-  { q: 'Find the least value mu could take, to 3', keys: [(12 / 13) * examThreeTension / examThreeReaction], sig: true, wrongs: [(12 / 13) * examThreeTension / 700] },
+  { q: 'topples before it slides, so mu must be greater than a certain value. Find that value, to 3', keys: [(12 / 13) * examThreeTension / examThreeReaction], sig: true, wrongs: [(12 / 13) * examThreeTension / 700] },
   { q: 'Assuming the block does not slide, find the angle', keys: [toppleAngle(0.35, 0.8)], sig: true, wrongs: [toppleAngle(0.7, 0.8)] },
   { q: 'The block slides before it topples', keys: [0.35 / 0.8], wrongs: [0.7 / 0.8] },
 ];
@@ -169,18 +173,18 @@ test('every question has a ladder, and no ladder prints an evaluated number with
 const fadedBlanks = [...page.matchAll(/<div class="worked faded">([\s\S]*?)<\/details>/g)].map((m) => [...m[1].matchAll(/<span class="blank" data-answers="([^"]*)"/g)].map((b) => b[1]));
 test('every faded blank is recomputed', () => {
   const sig = threeSignificantFigures;
-  const reaction = 150 * Math.cos(toRadians(20));
+  const reaction = 260 * Math.cos(toRadians(20));
   assert.deepEqual(fadedBlanks, [
     [exactText(25 * 1), exactText(200 * 0.4), exactText(reactionDistance(200, 0.8, 25, 1))],
     [exactText(50 / 2), exactText(80 / 2), exactText(25 / 40), sig(toppleAngle(25, 40))],
-    [sig(reaction), sig(150 * Math.sin(toRadians(20))), sig(0.45 * reaction), sig(slideAngle(0.45))],
-    [exactText(15 / 37.5), sig(toppleAngle(15, 37.5)), sig(slideAngle(0.55))],
+    [sig(reaction), sig(260 * Math.sin(toRadians(20))), sig(0.45 * reaction), sig(slideAngle(0.45))],
+    [exactText(17 / 40), sig(toppleAngle(17, 40)), sig(slideAngle(0.55))],
     [exactText(0.45 * 250), exactText(250 * 0.25), exactText(pushToTopple(250, 0.5, 1.25))],
     [exactText(Number((0.8 * 0.9).toFixed(9))), exactText(pullToTopple(300, 0.6, 0.9, 0.8)), sig(pullToSlide(300, 0.4, 0.8, 0.6))],
     [exactText(40 / 4), exactText(9 / 10), sig(toppleAngle(9, 10))],
     [exactText(0.8 / 2), sig(0.4 / Math.tan(toRadians(28)))],
   ]);
-  for (const value of [reaction, 150 * Math.sin(toRadians(20)), 0.45 * reaction, slideAngle(0.45), toppleAngle(25, 40), pullToSlide(300, 0.4, 0.8, 0.6), toppleAngle(9, 10)]) {
+  for (const value of [reaction, 260 * Math.sin(toRadians(20)), 0.45 * reaction, 0.45 * Number(reaction.toPrecision(3)), toppleAngle(17, 40), toppleAngle(25, 40), pullToSlide(300, 0.4, 0.8, 0.6), toppleAngle(9, 10)]) {
     const magnitude = 10 ** (Math.floor(Math.log10(value)) - 2);
     assert.ok(Math.abs(value / magnitude - Math.floor(value / magnitude) - 0.5) > 0.05, `${value} is on a rounding edge`);
   }
@@ -194,9 +198,9 @@ test('the numbers printed in the examples, solutions and check-lines are the rec
     // lesson 2
     '23.96': toppleAngle(20, 45), '23.20': toppleAngle(15, 35), '21.80': toppleAngle(16, 40), '47.73': toppleAngle(44, 40), '32.005': toppleAngle(25, 40),
     // lesson 3
-    '26.57': slideAngle(0.5), '33.02': slideAngle(0.65), '0.5317': Math.tan(toRadians(28)), '140.95': 150 * Math.cos(toRadians(20)), '51.30': 150 * Math.sin(toRadians(20)), '63.43': 0.45 * 150 * Math.cos(toRadians(20)), '24.23': slideAngle(0.45),
+    '26.57': slideAngle(0.5), '33.02': slideAngle(0.65), '0.5317': Math.tan(toRadians(28)), '244.32': 260 * Math.cos(toRadians(20)), '88.93': 260 * Math.sin(toRadians(20)), '109.94': 0.45 * 260 * Math.cos(toRadians(20)), '24.23': slideAngle(0.45),
     // lesson 4
-    '16.70': slideAngle(0.3), '19.29': slideAngle(0.35), '0.4286': 15 / 35, '28.81': slideAngle(0.55),
+    '16.70': slideAngle(0.3), '19.29': slideAngle(0.35), '0.4286': 15 / 35, '0.425': 17 / 40, '23.03': toppleAngle(17, 40), '0.42': 21 / 50, '28.81': slideAngle(0.55),
     // lesson 5
     '80': pushToTopple(400, 0.6, 1.5), '240': pushToTopple(600, 0.8, 1), '210': 0.35 * 600,
     // lesson 6
@@ -206,7 +210,7 @@ test('the numbers printed in the examples, solutions and check-lines are the rec
     // flip it
     '0.4167': 0.25 / 0.6, '17.88': 15 / Math.tan(toRadians(40)), '0.7523': 0.4 / Math.tan(toRadians(28)), '15.92': 12 / Math.tan(toRadians(37)),
     // mixed and exam
-    '42.61': toppleAngle(23, 25), '43.53': slideAngle(0.95), '74.92': 200 * Math.sin(toRadians(22)), '47.49': toppleAngle(6, examOneHeight), '40.36': slideAngle(0.85), '637.5': examThreeReaction, '0.2353': 150 / examThreeReaction, '23.63': toppleAngle(0.35, 0.8),
+    '42.61': toppleAngle(23, 25), '43.53': slideAngle(0.95), '74.92': 200 * Math.sin(toRadians(22)), '31.61': toppleAngle(4, examOneHeight), '36.87': slideAngle(0.75), '637.5': examThreeReaction, '0.2353': 150 / examThreeReaction, '23.63': toppleAngle(0.35, 0.8),
     '28.61': toppleAngle(0.3, 0.55), '25.64': slideAngle(0.48), '19.80': toppleAngle(18, 50), '14.42': toppleAngle(9, 35), '32.62': toppleAngle(0.32, 0.5), '20.81': slideAngle(0.38), '27.81': 90 * Math.sin(toRadians(18)), '34.24': 0.4 * 90 * Math.cos(toRadians(18)),
   };
   for (const [text, value] of Object.entries(printed)) {
@@ -217,7 +221,8 @@ test('the numbers printed in the examples, solutions and check-lines are the rec
   assert.equal(toppleAngle(20, 45) < slideAngle(0.5), true, 'the running block topples first with mu = 0.5');
   assert.equal(slideAngle(0.3) < toppleAngle(20, 45), true, 'and slides first with mu = 0.3');
   assert.ok(pullToTopple(480, 0.8, 1.2, 0.8) < pullToSlide(480, 0.5, 0.8, 0.6) && 480 - 0.6 * 200 > 0, 'the pulled crate topples first, still pressing on the floor');
-  assert.ok(Math.abs(cylinderAndCone(6, 8, 8) - 5.5) < 1e-12);
+  assert.ok(Math.abs(examOneHeight - 6.5) < 1e-12);
+  assert.ok(toppleAngle(4, 6.5) < slideAngle(0.75), 'the exam solid topples first');
 });
 
 // ---- mark schemes, facts, glossary, figures ----------------------------------------------------------------------

@@ -41,6 +41,13 @@ function climbDistance({ weight, foot, height, length, mu, person }) {
   const wallPush = mu * (weight + person); // limiting: F = mu R, and F = R_w
   return (wallPush * height - weight * (foot / 2)) / (person * (foot / length));
 }
+/** Both contacts limiting, with the ladder's angle given by its tangent: moments about the foot give the wall's push. */
+function bothRoughAtTangent({ weight, tangent, muWall }) {
+  const wallPush = weight / 2 / (tangent + muWall);
+  const wallFriction = muWall * wallPush;
+  const normal = weight - wallFriction;
+  return { wallPush, wallFriction, normal, mu: wallPush / normal };
+}
 /** Both contacts rough and limiting: the ground's push from resolving, and the angle with the ground from moments. */
 function bothRough({ weight, mu, muWall }) {
   const normal = weight / (1 + mu * muWall);
@@ -76,8 +83,8 @@ const questions = page.split(/(?=<div class="q[" ])/).slice(1).map((block) => {
 const typed = questions.filter((q) => q.keys !== null);
 
 // the exam situations
-const examOne = bothRough({ weight: 220, mu: 0.4, muWall: 0.25 });
-const examTwoPeg = (75 * 2 * 0.8) / 3.2; // moments about A: 3.2 N_C = 75 * 2 cos(theta), cos(theta) = 0.8
+const examOne = bothRoughAtTangent({ weight: 420, tangent: 1.1, muWall: 0.3 });
+const examTwoPeg = (75 * 2 * 0.8) / 3.2; // moments about A: 3.2 R_C = 75 * 2 cos(theta), cos(theta) = 0.8
 const examTwoMu = (examTwoPeg * 0.6) / (75 - examTwoPeg * 0.8);
 const examThreeCos = 2.7 / 4.5;
 const examFourTensionB = 68 / (Math.sqrt(3) * sin(60) + sin(30)); // T_A = sqrt(3) T_B from resolving horizontally
@@ -95,7 +102,7 @@ const CASES = [
   // lesson 2
   { q: 'A vertical force of 30 N acts at', keys: [30 * 4 * 0.6], wrongs: [30 * 4, 30 * 4 * 0.8] },
   { q: 'A horizontal force of 35 N acts at', keys: [35 * 2 * 0.6], wrongs: [35 * 2, 35 * 2 * 0.8] },
-  { q: '3 m long, of weight 50 N', keys: [(50 * 1.5 * 0.8) / 3], wrongs: [(50 * 1.5) / 3, (50 * 1.5 * 0.6) / 3] },
+  { q: '3.4 m long, of weight 119 N', keys: [(119 * 1.7 * (8 / 17)) / 3.4], wrongs: [(119 * 1.7) / 3.4, (119 * 1.7 * (15 / 17)) / 3.4] },
   // lesson 3
   { q: '2.6 m long and of weight 168 N', keys: [smoothWallLadder({ weight: 168, foot: 1, height: 2.4 }).friction], wrongs: [(168 * 1) / 2.4] },
   { q: 'weight 300 N and length 4 m', sig: true, keys: [(300 * 2 * cos(70)) / (4 * sin(70))], wrongs: [(300 * 2 * sin(70)) / (4 * cos(70))] },
@@ -110,7 +117,7 @@ const CASES = [
   // lesson 6
   { q: '1.6 m long and of weight 50 N', sig: true, keys: [hingedRod({ weight: 50, length: 1.6, angle: 40 }).tension], wrongs: [(50 * 0.8) / (cos(40) * 1.6)] },
   { q: 'at 35&deg; to the rod', keys: [hingedRod({ weight: 40, length: 2, angle: 35, loads: [[30, 1.5]] }).y], wrongs: [(40 * 1 + 30 * 1.5) / 2, 70] },
-  { q: '1.6 m long and of weight 48 N', keys: [hingedRod({ weight: 48, length: 1.6, sine: 0.6, cosine: 0.8 }).x], wrongs: [hingedRod({ weight: 48, length: 1.6, sine: 0.6, cosine: 0.8 }).tension] },
+  { q: '1.8 m long and of weight 100 N', keys: [hingedRod({ weight: 100, length: 1.8, sine: 5 / 13, cosine: 12 / 13 }).x], wrongs: [hingedRod({ weight: 100, length: 1.8, sine: 5 / 13, cosine: 12 / 13 }).tension] },
   // lesson 7
   { q: 'horizontal part of 15 N', keys: [Math.hypot(15, 8)], wrongs: [15 + 8] },
   { q: 'horizontal part of 20 N', sig: true, keys: [degrees(Math.atan(9 / 20))], wrongs: [degrees(Math.atan(20 / 9))] },
@@ -121,14 +128,14 @@ const CASES = [
   // flip it
   { q: 'coefficient of friction 0.35', sig: true, keys: [smallestAngle(0.35)], wrongs: [degrees(Math.atan(2 * 0.35))] },
   { q: 'acts at 20&deg; above the horizontal', sig: true, keys: [Math.hypot(30 / tan(20), 60 - 30)], wrongs: [30 / tan(20)] },
-  { q: 'coefficient of friction 0.6,', sig: true, keys: [smallestAngle(0.6)], wrongs: [degrees(Math.atan(2 * 0.6))] },
+  { q: 'pushes on it with a force of 39 N', sig: true, keys: [degrees(Math.atan(150 / (2 * 39)))], wrongs: [degrees(Math.atan((2 * 39) / 150))] },
   // mixed review
   { q: 'at 75&deg; to the ground', sig: true, keys: [leastMuAt(75)], wrongs: [0.5 * tan(75)] },
   { q: '2.5 m long and of weight 64 N', keys: [(64 * 1.25 * 0.6) / 2.5], wrongs: [(64 * 1.25 * 0.8) / 2.5, (64 * 1.25) / 2.5] },
   { q: '0.3 at the ground and 0.5 at the wall', sig: true, keys: [bothRough({ weight: 1, mu: 0.3, muWall: 0.5 }).angle], wrongs: [smallestAngle(0.3)] },
   // exam question 1
-  { q: 'Find the normal reaction of the ground', keys: [examOne.normal], wrongs: [220] },
-  { q: 'Find the angle between the ladder and the ground', sig: true, keys: [examOne.angle], wrongs: [degrees(Math.atan(110 / examOne.wallPush)), degrees(Math.atan(examOne.wallPush / (110 - examOne.wallFriction)))] },
+  { q: 'Find the normal reaction of the ground', keys: [examOne.normal], wrongs: [420] },
+  { q: '[3 marks] Find the coefficient of friction between the ladder', keys: [examOne.mu], wrongs: [Number((examOne.wallPush / 420).toFixed(3))] },
   // exam question 2
   { q: 'Find the force from the peg', keys: [examTwoPeg], wrongs: [(75 * 2) / 3.2] },
   { q: 'coefficient of friction between the rod and the ground', keys: [examTwoMu], wrongs: [(examTwoPeg * 0.6) / 75] },
@@ -136,7 +143,7 @@ const CASES = [
   { q: 'stands 1 m up the ladder', keys: [smoothWallLadder({ weight: 90, foot: 2.7, height: 3.6, loads: [[450, 1 * examThreeCos]] }).wallPush], wrongs: [smoothWallLadder({ weight: 90, foot: 2.7, height: 3.6, loads: [[450, 1]] }).wallPush] },
   { q: 'Find how far up the ladder, along it', keys: [climbDistance({ weight: 90, foot: 2.7, height: 3.6, length: 4.5, mu: 0.45, person: 450 })], wrongs: [(0.45 * 90 * 3.6 - 90 * 1.35) / (450 * examThreeCos)] },
   // exam question 4
-  { q: 'tension in the string at', keys: [examFourTensionB], wrongs: [] },
+  { q: 'tension in the string at', keys: [examFourTensionB], wrongs: [68, 136, Number((examFourTensionB * Math.sqrt(3)).toFixed(1))] },
   { q: 'distance of the centre of mass of the rod from', keys: [examFourCentre], wrongs: [2.8 / 2] },
 ];
 
@@ -219,7 +226,7 @@ test('every faded blank is recomputed', () => {
     [exactText(2.6 * (12 / 13)), exactText(26 * 2.6 * (12 / 13))],
     [exactText(4.5 / 2), exactText(160 * 2.25), exactText(lessonThree.wallPush)],
     [exactText(1.8 / 2), exactText(lessonFour.wallPush), exactText(lessonFour.leastMu)],
-    [exactText(280 + 680), exactText(0.3 * 960), exactText(climbDistance({ weight: 280, foot: 3.2, height: 6, length: 6.8, mu: 0.3, person: 680 }))],
+    [exactText(340 + 680), exactText(0.4 * 1020), exactText(climbDistance({ weight: 340, foot: 3.2, height: 6, length: 6.8, mu: 0.4, person: 680 }))],
     [exactText(lessonSix.tension), exactText(lessonSix.x), exactText(lessonSix.y)],
     [exactText(Math.hypot(24, 7)), threeSignificantFigures(degrees(Math.atan(7 / 24)))],
     [exactText(1.2 * 0.6), exactText(25 * 1.2 * 0.6)],
@@ -236,6 +243,8 @@ test('the numbers printed in the examples are the recomputed ones', () => {
   const roughWorked = bothRough({ weight: 300, mu: 0.5, muWall: 0.4 });
   const peg = (90 * 1.5 * cos(30)) / 2;
   const printed = [
+    // lesson 2: the smooth peg in the key idea
+    (42 * 1.5) / 2.5,
     // lesson 1
     (90 * 1.5) / 2, 90 - (90 * 1.5) / 2, 7 * 0.75 * 2,
     // lesson 2: the rod with a string at right angles, both ways
@@ -268,17 +277,18 @@ test('the numbers printed in the examples are the recomputed ones', () => {
   // every person can reach the place found, and each ladder stands with nobody on it
   assert.ok(smoothWallLadder({ weight: 160, foot: 6, height: 8 }).leastMu <= 0.4);
   assert.ok(smoothWallLadder({ weight: 192, foot: 2.5, height: 6 }).leastMu <= 0.25);
-  assert.ok(smoothWallLadder({ weight: 280, foot: 3.2, height: 6 }).leastMu <= 0.3);
+  assert.ok(smoothWallLadder({ weight: 340, foot: 3.2, height: 6 }).leastMu <= 0.4);
   assert.ok(smoothWallLadder({ weight: 120, foot: 2.4, height: 3.2 }).leastMu <= 0.4);
   assert.ok(smoothWallLadder({ weight: 90, foot: 2.7, height: 3.6 }).leastMu <= 0.45);
   assert.ok(climbDistance({ weight: 90, foot: 2.7, height: 3.6, length: 4.5, mu: 0.45, person: 450 }) > 1, 'the person of exam question 3 can stand 1 m up');
 });
 
 test('the exam numbers do not sit on a rounding edge when a later part uses an earlier one', () => {
-  // question 1 (b) from the exact 200 N of part (a); question 3 (b) does not use (a); question 4 (b) from the exact 34 N
-  assert.ok(Math.abs(examOne.normal - 200) < 1e-9);
-  assert.ok(Math.abs(examOne.wallPush - 80) < 1e-9);
-  assert.ok(Math.abs(examOne.wallFriction - 20) < 1e-9);
+  // question 1 (b) from the exact 150 N and 375 N of part (a); question 3 (b) does not use (a); question 4 (b) from the exact 34 N
+  assert.ok(Math.abs(examOne.normal - 375) < 1e-9);
+  assert.ok(Math.abs(examOne.wallPush - 150) < 1e-9);
+  assert.ok(Math.abs(examOne.wallFriction - 45) < 1e-9);
+  assert.ok(Math.abs(examOne.mu - 0.4) < 1e-12);
   assert.ok(Math.abs(examFourTensionB - 34) < 1e-12);
   assert.ok(Math.abs(examFourCentre - 0.7) < 1e-12);
   assert.ok(Math.abs(examTwoPeg - 37.5) < 1e-12 && Math.abs(examTwoMu - 0.5) < 1e-12);
@@ -351,7 +361,8 @@ test('the figures are drawn from the numbers the page states', () => {
   const rough = FIGURES['rigid-body-equilibrium-rough-wall']();
   assert.match(rough, /data-wall="rough"/);
   assert.match(rough, /data-force="F_w" data-angle="90"/, 'the wall\u2019s friction acts up the wall');
-  assert.equal(3.2 / 4, 0.8, 'the rough-wall figure is drawn at the angle the worked example finds, tan = 0.8');
+  assert.notEqual(3 / 4, 0.8, 'the rough-wall figure is not drawn at the angle the worked example finds (tan = 0.8), so it gives nothing away');
+  assert.match(rough, /data-foot-to-wall="3" data-height="4"/);
   const hinge = FIGURES['rigid-body-equilibrium-hinge']();
   assert.match(hinge, /data-figure="rod" data-length="2" data-rise="1.5"/);
   assert.match(hinge, /data-force="X" data-angle="0"/);
@@ -381,7 +392,7 @@ test('the page keeps to the house wording: a positive direction, no forbidden wo
   assert.match(page, /<b>Which way is positive\?<\/b>/);
   assert.doesNotMatch(page.replace(/(?:class|data-[a-z-]+)="[^"]*"/g, ''), /\bbook\b|centrifugal/i);
   const letters = /<b>The letters on this page\.<\/b>([\s\S]*?)<\/p>/.exec(page)[1];
-  for (const letter of ['A B', 'A', 'B', 'C', 'R', 'F', 'R_w', 'F_w', 'mu', 'mu_w', 'T', 'T_A', 'T_C', 'X', 'Y', 'theta', 'alpha', 'd', 'L', 'x', 'N_C', 'm', 'g', 'm g']) {
+  for (const letter of ['A B', 'A', 'B', 'C', 'R', 'F', 'R_w', 'F_w', 'mu', 'mu_w', 'T', 'T_A', 'T_B', 'T_C', 'X', 'Y', 'theta', 'alpha', 'd', 'L', 'x', 'R_C', 'm', 'g', 'm g']) {
     assert.ok(letters.includes(`{m:${letter}}`), `${letter} is defined`);
   }
   // the letters keep one meaning across the course: no P or Q for a particle or a point, no W for a weight

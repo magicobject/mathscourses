@@ -178,8 +178,8 @@ export const FIGURES = {
   'rigid-body-equilibrium-rough-wall': () => ladderFigure({
     id: 'rigid-body-equilibrium-rough-wall',
     title: 'A uniform ladder with both the ground and the wall rough, and the five forces on it',
-    desc: 'A ladder A B with its foot A on rough horizontal ground and its top B against a rough vertical wall, making an angle theta with the ground. Its weight, 300 newtons, acts down at its middle. The ground pushes up on A with the force R, and its friction F acts on A towards the wall. The wall pushes on B with the force R w, away from the wall, and its friction F w acts on B up the wall. The figure shows the forces, not the size of the angle: the foot is drawn 4 metres from the wall and the top 3.2 metres up, and the dimension lines give those lengths.',
-  }, { footToWall: 4, height: 3.2, weight: '300 N', footText: '4 m', halfText: '2 m', heightText: '3.2 m', roughWall: true }),
+    desc: 'A ladder A B with its foot A on rough horizontal ground and its top B against a rough vertical wall, making an angle theta with the ground. Its weight, 300 newtons, acts down at its middle. The ground pushes up on A with the force R, and its friction F acts on A towards the wall. The wall pushes on B with the force R w, away from the wall, and its friction F w acts on B up the wall. The figure shows the forces, not the size of the angle: the foot is drawn 3 metres from the wall and the top 4 metres up, and the dimension lines give those lengths.',
+  }, { footToWall: 3, height: 4, weight: '300 N', footText: '3 m', halfText: '1.5 m', heightText: '4 m', roughWall: true }),
   'rigid-body-equilibrium-hinge': () => rodFigure({
     id: 'rigid-body-equilibrium-hinge',
     title: 'A uniform rod hinged to a wall and held horizontal by a string, with the forces on it',
