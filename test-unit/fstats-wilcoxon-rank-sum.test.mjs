@@ -15,7 +15,7 @@ import { TOPIC_EXTRAS } from '../src/book/fstats/topics/wilcoxon-rank-sum.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fstats/glossary/wilcoxon-rank-sum.mjs';
 
 const pageFolder = join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-statistics');
-const page = readFileSync(join(pageFolder, 'wilcoxon-rank-sum.html'), 'utf8');
+const page = readFileSync(join(pageFolder, 'wilcoxon-rank-sum.html'), 'utf8').replace(/\r\n/g, '\n'); // CRLF on a Windows checkout
 
 // ---- independent working --------------------------------------------------------------------------------------
 const sum = (values) => values.reduce((total, value) => total + value, 0);
