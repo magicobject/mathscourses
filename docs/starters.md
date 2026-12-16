@@ -79,6 +79,16 @@ must never give the answer away: label unknowns `?` or with a letter, and use on
 7. Broadly engaging: the themes reach well beyond maths (medicine, art, music, sport, nature, codes, money), and
    women and mathematicians from outside Europe are well represented.
 
+
+## Games (decision, 16 Dec 2026)
+
+The starters front page has a Games section, and `/starters/games/` lists two games. Each is a page built by `scripts/build-starters.mjs` with a script in `public/js/`, styles in `public/css/games.css`, and nothing stored or sent anywhere.
+
+- **Target Number** (`target-number.html`): six numbers and a target from 101 to 999, thirty seconds on a clock, and music. Choose 0 to 4 large numbers (25, 50, 75, 100); the rest are small (two each of 1 to 10). The player types or taps a working such as `(100 + 6) × 4 - 7`. The rules are checked by a small parser in `target-number-logic.mjs` that never uses `eval`: every number comes from the six and is used at most once, and each step must give a whole number above zero. Scoring: 10 on the target, 7 within 5, 5 within 10, otherwise 0. After the time is up, "Show a best answer" searches every way of combining the numbers. The music is a thirty-second tune made for this site and played by the browser's Web Audio (`target-number-music.mjs`): no sound file, nothing fetched. It begins when Start is pressed, because browsers only allow sound after a click. The game is its own: its name, music and look are this site's, and it does not use any television programme's name, theme or branding. Never add a recording of someone else's music.
+- **Maths word search** (`word-search.html`): twelve words hidden in a 14 by 14 grid, a new random puzzle each visit and each press of "Make a new puzzle". Topics: Number, ratio and money; Algebra and graphs; Shape and space; Probability and statistics; or Mixed. The words are the **one-word terms of the GCSE glossary** (`src/starters/word-bank.mjs`, which reads `src/book/glossary.mjs`, the single source), apart from a short list left out (exam command words such as "Explain", and words that are not maths in themselves). Pressing a word in the list shows its glossary meaning and a link to its glossary entry; finding a word on screen shows it too. A player selects a word by dragging across its letters (mouse, pen or finger) or with the keyboard (arrow keys, Enter on the first and last letter). The puzzle's code (for example `shape-easier-48213`) goes after the # in the address, so a teacher can make the same puzzle again; "Show the answers" marks every hidden word. Print shows only the sheet: name and date line, grid and the word list with tick boxes.
+
+Adding a glossary term adds it to the word search automatically. Keep the games' text plain: no external links, and no third-party script, font or sound.
+
 ## Accuracy
 No starter is published until someone other than its author has checked every fact and every answer against its
 sources (the repo's maths accuracy gate). The reviewer's corrections go into the same file.

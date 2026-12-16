@@ -1,0 +1,84 @@
+/* The starters' games (docs/starters.md). Colours are the site's own tokens: navy #0f2440 on white 15.9:1, ink #1b2430 on
+   white 15.65:1, navy-dark #081627 on gold #c19a49 7.6:1 (the gold buttons). Answer cells: white on navy-mid #1c3a5e, 11.56:1. */
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+.st-games-teaser{background:var(--white);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:var(--radius);padding:14px 22px;margin-bottom:22px;}
+.st-games-teaser h2{margin:0 0 .2em;}
+.st-games-teaser p{margin:0;color:var(--ink);}
+
+.cd-setup{border:1px solid var(--line);border-radius:var(--radius);padding:10px 18px 14px;margin:0 0 14px;background:var(--white);}
+.cd-setup legend{font-weight:700;color:var(--navy);padding:0 6px;}
+.cd-choices{display:flex;flex-wrap:wrap;gap:6px 18px;}
+.cd-choice{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--ink);font-size:1.05rem;}
+.cd-choice input,.ws-answers input{width:22px;height:22px;}
+.cd-buttons{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px;}
+.cd-buttons .btn,.cd-key,.cd-check,.cd-reveal,.cd-backspace,.cd-clear{min-height:44px;cursor:pointer;font-family:inherit;}
+.cd-board{background:var(--white);border:1px solid var(--line);border-left:6px solid var(--navy-mid);border-radius:var(--radius);padding:18px 22px;box-shadow:var(--shadow);}
+.cd-top{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:flex-start;margin-bottom:10px;}
+.cd-label{display:block;margin:0;font-weight:700;color:var(--navy);font-size:.95rem;}
+.cd-target{margin:0;font-size:clamp(3rem,10vw,5.5rem);font-weight:800;line-height:1;color:var(--navy);font-variant-numeric:tabular-nums;}
+.cd-seconds{margin:0;font-size:clamp(3rem,10vw,5.5rem);font-weight:800;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums;}
+.cd-hurry .cd-seconds{color:var(--navy-dark);text-decoration:underline;text-decoration-thickness:4px;}
+.cd-clock{min-width:200px;flex:1 1 220px;}
+.cd-bar{height:14px;background:var(--paper-dim);border:1px solid var(--navy-mid);border-radius:999px;overflow:hidden;margin-top:8px;}
+.cd-fill{height:100%;width:100%;background:var(--navy-mid);}
+.cd-tiles{list-style:none;padding:0;margin:14px 0;display:flex;flex-wrap:wrap;gap:10px;}
+.cd-tile{min-width:68px;min-height:68px;font:inherit;font-size:1.8rem;font-weight:800;color:var(--white);background:var(--navy-mid);border:3px solid var(--navy);border-radius:10px;cursor:pointer;}
+.cd-tile:hover{background:var(--navy);}
+.cd-help{color:var(--ink-soft);margin:.4em 0;}
+.cd-working{width:100%;max-width:560px;min-height:48px;font:inherit;font-size:1.25rem;padding:6px 12px;border:2px solid var(--navy-mid);border-radius:8px;background:var(--white);color:var(--ink);}
+.cd-keys{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;}
+.cd-key{min-width:48px;font-size:1.2rem;}
+.cd-check-result,.cd-final,.cd-best{font-size:1.15rem;color:var(--ink);margin:.5em 0;}
+.cd-final{font-weight:700;color:var(--navy);}
+.cd-music-note{color:var(--ink);}
+
+.ws-options{align-items:flex-end;}
+.ws-answers{flex-direction:row !important;align-items:center;gap:8px !important;min-height:44px;}
+.ws-sheet{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px;box-shadow:var(--shadow);}
+.ws-name{color:var(--ink);}
+.ws-grid{border-collapse:collapse;margin:10px auto;width:100%;max-width:520px;table-layout:fixed;font-family:ui-monospace,Consolas,Menlo,monospace;}
+.ws-grid td{text-align:center;font-size:clamp(.65rem,3.6vw,1.25rem);line-height:1;font-weight:700;color:var(--ink);border:1px solid var(--line);padding:.45em 0;}
+.ws-grid td.ws-answer{background:var(--navy-mid);color:var(--white);}
+.ws-words{list-style:none;padding:0;margin:0;columns:3 160px;}
+.ws-words li{break-inside:avoid;padding:3px 0;color:var(--ink);font-size:1.1rem;}
+.ws-words input{width:20px;height:20px;vertical-align:middle;margin-right:4px;}
+.ws-code{color:var(--ink-soft);font-size:.9rem;}
+
+/* Printing a word search: only the sheet, in black on white. */
+@media print{
+  .game .hero,.game .st-controls,.game .st-teacher,.game .ws-options,.game .cd-buttons,.game noscript,.site-header,footer,.skip-link,.page-feedback{display:none !important;}
+  .ws-sheet{border:0;box-shadow:none;padding:0;}
+  .ws-grid{max-width:none;}
+  .ws-grid td{font-size:15pt;border:1px solid #000;color:#000;}
+  .ws-grid td.ws-answer{background:#ccc;color:#000;}
+  .ws-words{columns:3;}
+  .ws-words li,.ws-name{color:#000;}
+  .ws-code{color:#000;}
+}
+
+/* Playing the word search on screen. Found letters: --ink on #f3e3bd (a light gold tint) with a heavy underline so the
+   cue is not colour alone; a letter being selected: white on --navy-mid #1c3a5e, 11.56:1. */
+.ws-status{font-weight:700;color:var(--navy);min-height:1.6em;margin:.2em 0 .6em;}
+.ws-grid{touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;}
+.ws-grid td{cursor:pointer;}
+.ws-grid td:focus{outline:3px solid var(--navy);outline-offset:-3px;}
+.ws-grid td.ws-found-cell{background:#f3e3bd;color:var(--ink);text-decoration:underline;text-decoration-thickness:3px;}
+.ws-grid td.ws-preview,.ws-grid td.ws-anchor{background:var(--navy-mid);color:var(--white);}
+.ws-howto{color:var(--ink-soft);font-size:.95rem;margin:.4em 0 1em;}
+.ws-words li{display:flex;align-items:center;gap:8px;}
+.ws-box{display:inline-block;width:18px;height:18px;border:2px solid var(--navy);border-radius:3px;flex:none;}
+.ws-found .ws-box{background:var(--navy-mid);}
+.ws-word{font:inherit;font-weight:700;color:var(--navy);background:none;border:0;border-bottom:2px dotted var(--navy-mid);padding:6px 2px;min-height:44px;cursor:pointer;text-align:left;}
+.ws-found .ws-word{text-decoration:line-through;text-decoration-thickness:2px;}
+.ws-found-note{color:var(--ink);font-size:.9rem;}
+.ws-meaning{background:var(--white);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:var(--radius);padding:10px 22px;margin-top:16px;}
+.ws-meaning p{color:var(--ink);font-size:1.1rem;margin:.4em 0;}
+@media print{
+  .ws-status,.ws-meaning,.ws-howto{display:none !important;}
+  .ws-word{border:0;color:#000;text-decoration:none;}
+  .ws-box{border-color:#000;background:none !important;}
+  .ws-found-note{display:none;}
+  .ws-grid td.ws-found-cell,.ws-grid td.ws-preview{background:none;text-decoration:none;color:#000;}
+}
+
+.ws-options label,.ws-options select{max-width:100%;min-width:0;}
