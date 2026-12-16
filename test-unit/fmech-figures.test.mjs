@@ -544,9 +544,50 @@ test('obliqueImpact tilts the surface for a slope, and draws a corner off two cu
   assert.doesNotMatch(question, /data-angle-mark|data-path="rebound"/);
 });
 
+test('obliqueImpact draws two spheres at impact, with the line of centres and velocities before and after', () => {
+  const svg = SAMPLES.obliqueImpactSpheres();
+  assert.match(svg, /data-figure="obliqueImpact" data-kind="spheres" data-before="40,rest" data-after="75,0"/);
+  assert.deepEqual(attrs(svg, 'data-line-of-centres'), ['before', 'after']);
+  assert.deepEqual(attrs(svg, 'data-row-name'), ['before', 'after']);
+  assert.deepEqual(attrs(svg, 'data-path'), ['before', 'after', 'after']);
+  assert.deepEqual(attrs(svg, 'data-at-rest'), ['B']);
+  assert.deepEqual(attrs(svg, 'data-angle-mark'), ['before-A', 'after-A']);
+  // the drawn directions are the data: A arrives moving at 40 degrees to the line of centres, leaves at 75; B leaves along it
+  const direction = (row, of) => {
+    const [x1, y1, x2, y2] = new RegExp(`data-path="${row}" data-of="${of}"[^>]*><line[^>]*x1="([^"]+)" y1="([^"]+)" x2="([^"]+)" y2="([^"]+)"`).exec(svg).slice(1).map(Number);
+    return (Math.atan2(y1 - y2, x2 - x1) * 180) / Math.PI; // anticlockwise from the line of centres, the page's y running down
+  };
+  assert.ok(Math.abs(direction('before', 'A') - 40) < 0.05);
+  assert.ok(Math.abs(direction('after', 'A') - 75) < 0.05);
+  assert.ok(Math.abs(direction('after', 'B')) < 0.05);
+  // the spheres touch: their centres are two radii apart on the line of centres
+  const centres = [...svg.matchAll(/<circle class="body-block" cx="([^"]+)" cy="([^"]+)" r="([^"]+)"/g)].map((m) => m.slice(1).map(Number));
+  assert.equal(centres.length, 4);
+  assert.ok(Math.abs(centres[1][0] - centres[0][0] - 2 * centres[0][2]) < 0.01 && centres[0][1] === centres[1][1]);
+  // every label and arrow stays inside the 720-wide picture
+  for (const [, x] of svg.matchAll(/ x[12]?="([^"]+)"/g)) assert.ok(Number(x) >= 0 && Number(x) <= 720, x);
+  assert.match(svg, /data-key="velocity"[\s\S]*data-key="line-of-centres"/);
+  // a Before row only, and the existing kinds are unchanged by the new one
+  const beforeOnly = obliqueImpact({ kind: 'spheres', spheres: [{ label: 'A', mass: '1 kg', before: { angle: 30, label: 'u' } }, { label: 'B', mass: '1 kg', before: { angle: 150, label: 'w' } }], ...meta('b') });
+  assert.match(beforeOnly, /data-before="30,150"(?! data-after)/);
+  assert.deepEqual(attrs(beforeOnly, 'data-row-name'), ['before']);
+});
+
+test('obliqueImpact refuses bad sphere data', () => {
+  const sphere = (label, before, after) => ({ label, mass: 'm', before, ...(after === undefined ? {} : { after }) });
+  const draw = (spheres) => () => obliqueImpact({ kind: 'spheres', spheres, ...meta('x') });
+  assert.throws(draw([sphere('A', null)]), /spheres are \[first, second\]/);
+  assert.throws(draw([sphere('A', null), sphere('A', null)]), /different labels/);
+  assert.throws(draw([{ label: 'A', mass: 'm' }, sphere('B', null)]), /needs before/);
+  assert.throws(draw([sphere('A', { angle: 200, label: 'u' }), sphere('B', null)]), /at most 180/);
+  assert.throws(draw([sphere('A', { angle: 0, label: 'u', angleLabel: 'a' }), sphere('B', null)]), /no angle to mark/);
+  assert.throws(draw([sphere('A', { angle: 30, label: '' }), sphere('B', null)]), /label/);
+  assert.throws(draw([sphere('A', { angle: 30, label: 'u' }, null), sphere('B', null)]), /both spheres or for neither/);
+});
+
 test('obliqueImpact refuses bad data', () => {
   const approach = { angle: 40, label: 'u' };
-  assert.throws(() => obliqueImpact({ kind: 'spheres', approach, ...meta('x') }), /kind is surface or corner/);
+  assert.throws(() => obliqueImpact({ kind: 'balls', approach, ...meta('x') }), /kind is surface, corner or spheres/);
   assert.throws(() => obliqueImpact({ ...meta('x') }), /needs the approach/);
   assert.throws(() => obliqueImpact({ approach: { angle: 90, label: 'u' }, ...meta('x') }), /between 0 and 90/);
   assert.throws(() => obliqueImpact({ approach: { angle: 40, label: '' }, ...meta('x') }), /label/);
@@ -599,6 +640,7 @@ const PINNED = {
   obliqueImpact: '325b17982840db44',
   obliqueImpactSlope: 'b189a5cf6c2328fb',
   obliqueImpactCorner: 'e7394315323e10bb',
+  obliqueImpactSpheres: 'cf31958915dba63b',
   referenceCircle: '35e832fc2b5a286d',
   referenceCircleSweep: 'f2247a162eb3a9a3',
 };

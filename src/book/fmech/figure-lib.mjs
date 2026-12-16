@@ -1423,7 +1423,7 @@ export function referenceCircle({ points, amplitudeLabel = 'a', endLabels = ['-a
 
 // ---------- obliqueImpact ----------
 
-const OBLIQUE_KINDS = Object.freeze(['surface', 'corner']);
+const OBLIQUE_KINDS = Object.freeze(['surface', 'corner', 'spheres']);
 const OBLIQUE_APPROACH_LENGTH = 230;
 const OBLIQUE_REBOUND_LENGTH = 190;
 const OBLIQUE_GAP = 30; // the arrows stop this far from the centre of the ball
@@ -1468,10 +1468,20 @@ function requireObliqueAngle(what, angle) {
  *   right-hand one. approach is { angle, label, angleLabel? } (the angle with the lower cushion); restitution is
  *   [e1, e2], the coefficient at each cushion (each 0 to 1), from which the two later directions are drawn;
  *   afterLabels is [after the first, after the second].
+ * kind 'spheres': two smooth spheres at the moment they touch (oblique-impact-spheres), seen from above, with the line of
+ *   centres dashed through both centres, in a "Before" row and (optionally) an "Immediately after" row beneath it.
+ *   spheres:    [first, second], each { label, mass, before, after? }. The first is on the left, the second on the
+ *               right, and the line of centres runs from the first to the second. before and after are null (at
+ *               rest) or { angle, label, angleLabel? }: angle is the direction of the velocity in degrees,
+ *               anticlockwise from the line of centres pointing from the first sphere to the second (more than -180,
+ *               at most 180); angleLabel marks the angle between the path and the line of centres. Leave after out
+ *               on both spheres to draw the Before row only. A velocity before ends at its sphere; a velocity after
+ *               starts from it. approach is not used.
  */
-export function obliqueImpact({ kind = 'surface', approach, rebound = null, slope = 0, slopeLabel = null, restitution = null, afterLabels = null, id, title, desc }) {
+export function obliqueImpact({ kind = 'surface', approach, rebound = null, slope = 0, slopeLabel = null, restitution = null, afterLabels = null, spheres = null, id, title, desc }) {
   requireMeta('obliqueImpact', { id, title, desc });
-  if (!OBLIQUE_KINDS.includes(kind)) throw new Error(`obliqueImpact: kind is ${OBLIQUE_KINDS.join(' or ')}, not "${kind}"`);
+  if (!OBLIQUE_KINDS.includes(kind)) throw new Error(`obliqueImpact: kind is ${OBLIQUE_KINDS.join(', ').replace(/, (?=[^,]*$)/, ' or ')}, not "${kind}"`);
+  if (kind === 'spheres') return obliqueSpheres({ spheres, id, title, desc });
   if (!approach) throw new Error('obliqueImpact: needs the approach');
   requireObliqueAngle('the approach angle', approach.angle);
   requireLabel('obliqueImpact', 'the approach', approach.label);
@@ -1651,4 +1661,108 @@ function obliqueCorner({ approach, restitution, afterLabels, id, title, desc }) 
   const keyY = frame.height + 10;
   const key = `<g class="key"><g class="key-item" data-key="velocity">${arrowSvg(40, keyY - 8, 96, keyY - 8, { kind: 'velocity' })}<text class="svg-t small" x="110" y="${keyY}" text-anchor="start">velocity</text></g></g>`;
   return wrap('obliqueImpact', { id, title, desc }, frame.width, keyY + 22, frame.svg + key, ` data-kind="corner" data-approach-angle="${approach.angle}" data-restitution="${e1},${e2}"`);
+}
+
+// ---------- obliqueImpact, kind 'spheres' ----------
+
+const SPHERE_RADIUS = 42;
+const SPHERE_ARROW_LENGTH = 110;
+const SPHERE_ARROW_GAP = SPHERE_RADIUS + 6; // an arrow stops (or starts) this far from its sphere's centre
+const SPHERE_ARC_RADIUS = SPHERE_RADIUS + 20;
+const SPHERE_FAR_ARC_RADIUS = 3 * SPHERE_RADIUS + 16; // clear of the other sphere, whose far side is 3 radii away
+const SPHERE_ROW_GAP = 24;
+const SPHERE_ROWS = Object.freeze([['before', 'Before'], ['after', 'Immediately after']]);
+
+function requireSphereVelocity(what, velocity) {
+  if (velocity === null) return;
+  if (typeof velocity !== 'object') throw new Error(`obliqueImpact: ${what} is null (at rest) or { angle, label, angleLabel? }`);
+  requireNumbers('obliqueImpact', { [`${what} angle`]: velocity.angle });
+  if (!(velocity.angle > -180 && velocity.angle <= 180)) throw new Error(`obliqueImpact: ${what} angle is more than -180 and at most 180 degrees, not ${velocity.angle}`);
+  requireLabel('obliqueImpact', what, velocity.label);
+  if (velocity.angleLabel != null) {
+    requireLabel('obliqueImpact', `${what} angle`, velocity.angleLabel);
+    if (velocity.angle === 0 || velocity.angle === 180) throw new Error(`obliqueImpact: ${what} is along the line of centres, so it has no angle to mark`);
+  }
+}
+
+/** The ray (degrees) from a sphere's centre that its arrow is drawn along: behind it before the impact, ahead after. */
+const sphereArrowRay = (row, angle) => (row === 'before' ? (angle <= 0 ? angle + 180 : angle - 180) : angle);
+
+function obliqueSpheres({ spheres, id, title, desc }) {
+  if (!Array.isArray(spheres) || spheres.length !== 2) throw new Error('obliqueImpact: spheres are [first, second]');
+  for (const sphere of spheres) {
+    requireLabel('obliqueImpact', 'a sphere', sphere?.label);
+    requireLabel('obliqueImpact', `the mass of ${sphere.label}`, sphere.mass);
+    if (sphere.before === undefined) throw new Error(`obliqueImpact: sphere ${sphere.label} needs before (null if at rest)`);
+    requireSphereVelocity(`${sphere.label} before`, sphere.before);
+    if (sphere.after !== undefined) requireSphereVelocity(`${sphere.label} after`, sphere.after);
+  }
+  if (spheres[0].label === spheres[1].label) throw new Error('obliqueImpact: the two spheres need different labels');
+  const hasAfter = spheres.map((sphere) => sphere.after !== undefined);
+  if (hasAfter[0] !== hasAfter[1]) throw new Error('obliqueImpact: give after for both spheres or for neither');
+  const rows = SPHERE_ROWS.filter(([row]) => row === 'before' || hasAfter[0]);
+
+  const parts = [];
+  let top = 16;
+  for (const [row, heading] of rows) {
+    const cy = 0;
+    const centres = [[WIDTH / 2 - SPHERE_RADIUS, cy], [WIDTH / 2 + SPHERE_RADIUS, cy]];
+    const items = [];
+    items.push(textItem(24, -SPHERE_ARROW_GAP - SPHERE_ARROW_LENGTH + 4, 'start', heading, '', ` data-row-name="${row}"`));
+    items.push({ box: [60, cy - 2, WIDTH - 60, cy + 2], draw: (dx, dy) => `<line class="guide" data-line-of-centres="${row}" stroke-dasharray="10 8" x1="${fmt(60 + dx)}" y1="${fmt(cy + dy)}" x2="${fmt(WIDTH - 60 + dx)}" y2="${fmt(cy + dy)}"/>` });
+    spheres.forEach((sphere, index) => {
+      const [x, y] = centres[index];
+      items.push({
+        box: pointBox([x, y], SPHERE_RADIUS),
+        draw: (dx, dy) => `<g class="track-body" data-body="${esc(sphere.label)}" data-mass="${esc(sphere.mass)}" data-row="${row}"><circle class="body-block" cx="${fmt(x + dx)}" cy="${fmt(y + dy)}" r="${SPHERE_RADIUS}"/>`
+          + `<text class="svg-t" x="${fmt(x + dx)}" y="${fmt(y + dy - 9)}" text-anchor="middle">${label(sphere.label)}</text>`
+          + `<text class="svg-t small" x="${fmt(x + dx)}" y="${fmt(y + dy + 26)}" text-anchor="middle">${label(sphere.mass)}</text></g>`,
+      });
+    });
+    spheres.forEach((sphere, index) => {
+      const [x, y] = centres[index];
+      const velocity = sphere[row];
+      if (velocity === null) {
+        items.push(textItem(x, y - SPHERE_RADIUS - 14, 'middle', 'at rest', 'small', ` data-at-rest="${esc(sphere.label)}" data-row="${row}"`));
+        return;
+      }
+      const ray = sphereArrowRay(row, velocity.angle);
+      const near = pointAt(x, y, SPHERE_ARROW_GAP, ray);
+      const far = pointAt(x, y, SPHERE_ARROW_GAP + SPHERE_ARROW_LENGTH, ray);
+      const [from, to] = row === 'before' ? [far, near] : [near, far];
+      const data = ` data-path="${row}" data-of="${esc(sphere.label)}" data-angle="${num(velocity.angle)}" data-label="${esc(velocity.label)}"`;
+      items.push({ box: [Math.min(from[0], to[0]), Math.min(from[1], to[1]), Math.max(from[0], to[0]), Math.max(from[1], to[1])], draw: (dx, dy) => arrowSvg(from[0] + dx, from[1] + dy, to[0] + dx, to[1] + dy, { kind: 'velocity', data }) });
+      // the label sits beyond the far end of the arrow, on the side the arrow points to (above the dashed line of
+      // centres when the arrow runs along it)
+      const [lx, ly] = pointAt(x, y, SPHERE_ARROW_GAP + SPHERE_ARROW_LENGTH + 16, ray);
+      const c = Math.cos((ray * Math.PI) / 180);
+      const s = Math.sin((ray * Math.PI) / 180);
+      const anchor = c > 0.3 ? 'start' : c < -0.3 ? 'end' : 'middle';
+      items.push(textItem(lx, ly + (s > 0.3 ? -4 : s < -0.3 ? 22 : -12), anchor, velocity.label, 'alt', ` data-label-of="${row}-${esc(sphere.label)}"`));
+      if (velocity.angleLabel != null) {
+        // the angle between the arrow and the nearer half of the line of centres
+        const reference = Math.abs(ray) <= 90 ? 0 : ray > 0 ? 180 : -180;
+        const [start, end] = [Math.min(reference, ray), Math.max(reference, ray)];
+        // an arc towards the other sphere goes round outside it, so the sphere does not hide it
+        const towardsOther = (index === 0) === (reference === 0);
+        const radius = towardsOther ? SPHERE_FAR_ARC_RADIUS : SPHERE_ARC_RADIUS;
+        const [x0, y0] = pointAt(x, y, radius, start);
+        const [x1, y1] = pointAt(x, y, radius, end);
+        const [ax, ay] = pointAt(x, y, radius + 26, (start + end) / 2);
+        items.push({ box: pointBox([x, y], radius), draw: (dx, dy) => `<path class="angle-mark" data-angle-mark="${row}-${esc(sphere.label)}" d="M ${fmt(x0 + dx)} ${fmt(y0 + dy)} A ${radius} ${radius} 0 0 0 ${fmt(x1 + dx)} ${fmt(y1 + dy)}"/>` });
+        items.push(textItem(ax, ay + 8, 'middle', velocity.angleLabel, 'small', ` data-label-of="${row}-${esc(sphere.label)}-angle"`));
+      }
+    });
+    const rowTop = Math.min(...items.map((item) => item.box[1]));
+    const rowBottom = Math.max(...items.map((item) => item.box[3]));
+    const dy = top - rowTop;
+    parts.push(`<g class="sphere-row" data-row="${row}">${items.map((item) => item.draw(0, dy)).join('')}</g>`);
+    top += rowBottom - rowTop + SPHERE_ROW_GAP;
+  }
+  const keyY = top + 16;
+  const key = `<g class="key"><g class="key-item" data-key="velocity">${arrowSvg(40, keyY - 8, 96, keyY - 8, { kind: 'velocity' })}<text class="svg-t small" x="110" y="${keyY}" text-anchor="start">velocity</text></g>`
+    + `<g class="key-item" data-key="line-of-centres"><line class="guide" stroke-dasharray="10 8" x1="260" y1="${keyY - 8}" x2="316" y2="${keyY - 8}"/><text class="svg-t small" x="330" y="${keyY}" text-anchor="start">line of centres</text></g></g>`;
+  const angles = (row) => spheres.map((sphere) => (sphere[row] === null ? 'rest' : num(sphere[row].angle))).join(',');
+  const data = ` data-kind="spheres" data-before="${angles('before')}"${hasAfter[0] ? ` data-after="${angles('after')}"` : ''}`;
+  return wrap('obliqueImpact', { id, title, desc }, WIDTH, keyY + 22, parts.join('') + key, data);
 }

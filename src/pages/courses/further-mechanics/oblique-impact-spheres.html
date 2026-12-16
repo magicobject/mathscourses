@@ -1,0 +1,987 @@
+<main class="book strand-fm-momentum" data-calc="scientific" data-book-page="topic" data-topic="oblique-impact-spheres">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Momentum, impulse and collisions &middot; Part 2</span>
+      <h1>Oblique impact of two smooth spheres</h1>
+      <p class="lead">A snooker ball strikes another off-centre, and the two run off in different directions. Neither goes where the first ball was heading. This page finds out why. Two smooth spheres can push on each other only along the line through their centres, so each velocity is split into a part along that line and a part across it. Across the line nothing changes; along it the spheres have a direct collision, which you can already solve. Put back together, the parts give both velocities after the impact, the angle each path turns through, the impulse and the energy lost.</p>
+      <p class="where-use"><b>Where you will use this:</b> in every collision question where two spheres meet at an angle, and in any later study of collisions in physics or engineering.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Mechanics</a> <span aria-hidden="true">/</span> <span>Oblique impact of two smooth spheres</span></nav>
+    {page-facts}
+    <p><b>Which way is positive?</b> Every velocity on this page is split into two parts at right angles: one along the line of centres and one across it. Along the line of centres, the positive direction is from the centre of A towards the centre of B. Across it, the positive direction is the side A is moving towards before the impact, unless a question says otherwise; a part across the line on the other side is negative. In the lesson that uses <b>i</b> and <b>j</b>, those two vectors give the directions instead.</p>
+    <p><b>The letters on this page.</b> The two spheres are called A and B. They are smooth, they have the same radius, and they move on a smooth horizontal surface, seen from above. {m:m_A} and {m:m_B} are their masses, in kilograms. {m:u_A} and {m:u_B} are their speeds immediately before the impact and {m:v_A} and {m:v_B} their speeds immediately after, in metres per second. {m:alpha} is the angle between the path of A before the impact and the line of centres, and {m:theta} is the angle between the path of A after the impact and the line of centres, measured from the positive direction along it, both in degrees. {m:e} is the coefficient of restitution between the spheres, a number from 0 to 1 with no unit. {m:x} and {m:y} are the components along the line of centres of the velocities of A and B immediately after the impact, in metres per second. {m:r} is the radius of each sphere and {m:d} is the distance from the centre of B to the line along which the centre of A moves, both in centimetres. {m:I} is the size of an impulse in newton seconds (N s), and {m:"KE"} is kinetic energy, in joules (J). A bold letter is a vector: <b>i</b> and <b>j</b> are perpendicular vectors of length 1.</p>
+    {/page-facts}
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="3.2" data-mode="value">
+      <p class="qtext">A particle A of mass 2 kilograms moving at 5 metres per second hits a particle B of mass 3 kilograms, which is at rest, directly. The coefficient of restitution between them is 0.6. Find the speed of B immediately after the collision, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write the momentum equation and Newton&rsquo;s law of restitution, with the direction A is moving as positive.</li><li>Solve the two equations together for the velocity of B.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is the speed if the two particles moved off together. They separate, because the coefficient of restitution is more than 0.</li>
+        <li data-if="3">That is the speed of separation, {m:e} times the speed of approach. It is the difference of the two velocities after, not the velocity of B.</li>
+      </ul>
+      <div class="solution"><p>Momentum: {m:2*5=2 v_A+3 v_B}. Restitution: {m:v_B-v_A=0.6*5=3}. So {m:10=2(v_B-3)+3 v_B=5 v_B-6}, and {m:v_B=frac(16, 5)=3.2} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="8.19" data-mode="value">
+      <p class="qtext">A ball hits a smooth wall at 10 metres per second, with its path at 35 degrees to the wall. Find the component of its velocity along the wall immediately after the impact, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>A smooth wall does not change the part of the velocity along it.</li><li>The angle is with the wall, so the part along the wall uses the cosine.</li></ol>
+      <ul class="wrong">
+        <li data-if="5.74">That uses the sine, which gives the part into the wall. The part along the wall is next to the angle, so use the cosine.</li>
+      </ul>
+      <div class="solution"><p>{m:10*cos(35deg)=8.1915}, the same before and after the impact, which is 8.19 metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="1.18" data-mode="value">
+      <p class="qtext">Two acute angles have tangents 3 and 0.4. Find the tangent of the difference between the two angles. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Use the formula for the tangent of a difference: {m:tan(A-B)=frac(tan(A)-tan(B), 1+tan(A) tan(B))}.</li><li>Put the two tangents in, with the larger first.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.6">That takes one tangent away from the other and stops. The tangent of a difference also divides by one plus the product of the two tangents.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(3-0.4, 1+3*0.4)=frac(2.6, 2.2)=1.1818}, which is 1.18.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="6.71" data-mode="value">
+      <p class="qtext">Immediately before it hits a smooth wall, a ball moves at 6 metres per second along the wall and 5 metres per second into it. The coefficient of restitution is 0.6. Find its speed immediately after the impact, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The part along the wall is unchanged. The part into the wall is reversed and multiplied by {m:e}.</li><li>Put the two parts after together with Pythagoras.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.69">That multiplies the whole speed by {m:e}. Only the part into the wall is multiplied by {m:e}.</li>
+      </ul>
+      <div class="solution"><p>After: 6 along and {m:0.6*5=3} away. The speed is {m:sqrt(6^2+3^2)=sqrt(45)=6.7082}, which is 6.71 metres per second.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>1. The line of centres: where the push acts</h2>
+    <p><b>An example first.</b> On a snooker table, ball A rolls towards ball B, which is at rest, but A is aimed a little to one side of B&rsquo;s centre. At the moment they touch, draw the straight line through the two centres. The balls are smooth, so neither can grip the other: each can only push straight out from its own surface, and at the point where they touch, straight out from the surface means along that line. So B is pushed along the line through the two centres, and B moves off along that line, not in the direction A was travelling. Play it with two coins on a table and you will see the same thing.</p>
+    <figure class="figure-lg">{fig:oblique-impact-spheres-line}<figcaption>The moment of impact. The dashed line through the two centres is the line of centres. A arrives at an angle {m:alpha} to it; B is at rest.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> the {term:line-of-centres|line of centres} is the line through the centres of the two spheres at the moment they touch. Two smooth spheres push on each other only along it.</p>
+      <ul class="tick">
+        <li>A sphere that is at rest before the impact moves off along the line of centres.</li>
+        <li>The line of centres is set by where the spheres touch, not by the direction either one is moving.</li>
+        <li>For two spheres of radius {m:r}, the centres are {m:2 r} apart when they touch. If the centre of A moves along a line that passes a distance {m:d} from the centre of B, then {m:sin(alpha)=frac(d, 2 r)}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: where the line of centres points</h3>
+      <p>Two smooth snooker balls each have radius 2.6 cm. Ball B is at rest. The centre of ball A moves along a straight line that passes 3.9 cm from the centre of B. Find the angle between the path of A and the line of centres at the moment of impact, and say which way B moves.</p>
+      <ol class="steps"><li>When they touch, the centres are {m:2*2.6=5.2} cm apart, and the line of centres is the longest side of a right-angled triangle whose side opposite {m:alpha} is 3.9 cm.</li><li>{m:sin(alpha)=frac(3.9, 5.2)=0.75}, so {m:alpha=48.590}, which is 48.6&deg; to 3 significant figures.</li><li>B moves off along the line of centres: at 48.6&deg; to the path of A.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Two smooth spheres each have radius 3 cm. B is at rest, and the centre of A moves along a line that passes 2.4 cm from the centre of B. Find the angle between the path of A and the line of centres at impact, to 3 significant figures.</p>
+      <ol class="steps"><li>The centres are 6 cm apart when the spheres touch, so {m:sin(alpha)=frac(2.4, 6)}.</li><li>{m:alpha=}<span class="blank" data-answers="23.6">___</span> degrees.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:sin(alpha)=0.4}, so {m:alpha=23.578}, which is 23.6&deg;. B moves off at that angle to the path of A.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the line of centres</h2>
+    <div class="q" data-answers="44.4" data-mode="value">
+      <p class="qtext">Two smooth spheres each have radius 5 centimetres. B is at rest, and the centre of A moves along a straight line that passes 7 centimetres from the centre of B. Find the angle between the path of A and the line of centres at the moment of impact, in degrees. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>When the spheres touch, how far apart are their centres?</li><li>The 7 centimetres is opposite the angle, and the distance between the centres is the longest side: use the sine.</li></ol>
+      <ul class="wrong">
+        <li data-if="45.6">That uses the cosine, which gives the angle between the line of centres and the line at right angles to the path. The 7 centimetres is opposite the angle you want, so use the sine.</li>
+      </ul>
+      <div class="solution"><p>The centres are 10 centimetres apart. {m:sin(alpha)=frac(7, 10)}, so {m:alpha=44.427}, which is 44.4 degrees.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A smooth sphere moving across a smooth table strikes an identical smooth sphere at rest, off-centre. In which direction does the second sphere move immediately after the impact?</p>
+      <ul class="options">
+        <li data-correct>Along the line through the two centres at the moment of impact</li>
+        <li data-why="The first sphere pushes on the second only along the line of centres. Nothing pushes the second sphere in the first one&rsquo;s direction of travel.">In the direction the first sphere was moving</li>
+        <li data-why="A smooth sphere cannot push along the surface where the spheres touch. It pushes at right angles to it, which is along the line of centres.">At right angles to the line through the two centres</li>
+      </ul>
+      <ol class="ladder"><li>Which way can a smooth surface push?</li><li>At the point of contact, what direction is at right angles to both surfaces?</li></ol>
+      <div class="solution"><p>The only push between smooth spheres is along the line of centres, and the second sphere started from rest, so it moves along that line.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why do two smooth spheres push on each other only along the line of centres?</p>
+      <ul class="options">
+        <li data-correct>A smooth surface pushes only at right angles to itself, and at the point of contact that direction is along the line of centres</li>
+        <li data-why="The direction of motion does not decide the push. A sphere struck off-centre is pushed at an angle to the path of the sphere that strikes it.">Because the push always acts along the direction the moving sphere is travelling</li>
+        <li data-why="Equal masses are not needed. Spheres of any masses push along the line of centres, because of the shape of the surfaces and their smoothness.">Because the two spheres have equal masses</li>
+      </ul>
+      <ol class="ladder"><li>What does &ldquo;smooth&rdquo; mean about the direction of a push?</li><li>The radius of a sphere meets its surface at right angles.</li></ol>
+      <div class="solution"><p>The surfaces touch at a point where both are at right angles to the line through the centres, and a smooth surface pushes only at right angles to itself.</p></div>
+    </div>
+    <div class="q" data-answers="5.07" data-mode="value">
+      <p class="qtext">Two smooth spheres each have radius 6 centimetres. B is at rest. At the moment of impact, the path of A makes an angle of 25 degrees with the line of centres. Find the distance from the centre of B to the line along which the centre of A moved, in centimetres. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Use {m:sin(alpha)=frac(d, 2 r)}.</li><li>The centres are two radii apart when the spheres touch.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.54">That uses one radius as the distance between the centres. When the spheres touch, their centres are two radii apart.</li>
+      </ul>
+      <div class="solution"><p>{m:d=2*6*sin(25deg)=12*0.42262=5.0714}, which is 5.07 centimetres.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>2. Across the line of centres nothing changes</h2>
+    <p><b>An example first.</b> Two smooth spheres, each of mass 0.3 kg, are on a smooth table. B is at rest, and A hits it at 13 m s<sup>&minus;1</sup>, moving 12 m s<sup>&minus;1</sup> along the line of centres and 5 m s<sup>&minus;1</sup> across it ({m:sqrt(12^2+5^2)=13}). The coefficient of restitution is 0.5. Set the axes along and across the line of centres, not along the path of A, and fill in what is known before the impact. B is at rest, so both its parts are 0.</p>
+    <div class="data-region" role="region" aria-label="Table of components for the running example, before only" tabindex="0"><table class="data-table"><caption>Components, in metres per second, before the impact</caption><thead><tr><th scope="col">Direction</th><th scope="col">A before</th><th scope="col">B before</th><th scope="col">A after</th><th scope="col">B after</th></tr></thead><tbody>
+      <tr><th scope="row">Along the line of centres</th><td>12</td><td>0</td><td>?</td><td>?</td></tr>
+      <tr><th scope="row">Across it</th><td>5</td><td>0</td><td>5</td><td>0</td></tr>
+    </tbody></table></div>
+    <p>The &ldquo;across&rdquo; row has been copied straight across. This is the same reason as with a smooth wall: the push between the spheres is along the line of centres, so the impulse on each sphere has no part across that line, and neither sphere&rsquo;s momentum across the line can change.</p>
+    <div class="key">
+      <p><b>Key idea:</b> in the impact of two smooth spheres, each sphere&rsquo;s component of velocity across the line of centres is the same immediately after the impact as immediately before it.</p>
+      <ul class="tick">
+        <li>Split every velocity along the line of centres and across it, never along a sphere&rsquo;s direction of motion.</li>
+        <li>A sphere at rest before the impact has 0 across the line of centres, so it still has 0 across it afterwards: it moves along the line of centres.</li>
+        <li>The coefficient of restitution does not touch the across parts. It belongs to the push, and the push is along the line of centres.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the across row</h3>
+      <p>A smooth sphere A moving at 8 m s<sup>&minus;1</sup> hits an identical smooth sphere B, which is at rest. The path of A makes 35&deg; with the line of centres. Find the components of the velocity of A along and across the line of centres before the impact, and the across components of both spheres after it.</p>
+      <ol class="steps"><li>Along the line of centres: {m:8*cos(35deg)=6.5532}. Across it: {m:8*sin(35deg)=4.5886}.</li><li>After the impact, A still has 4.5886 across the line of centres, which is 4.59 m s<sup>&minus;1</sup> to 3 significant figures.</li><li>B had 0 across the line, so it still has 0: it moves along the line of centres.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A smooth sphere A hits a smooth sphere B, at rest, at 10 m s<sup>&minus;1</sup>, with its path at 52&deg; to the line of centres. Find the component of A&rsquo;s velocity along the line of centres before the impact and across it after the impact, to 3 significant figures.</p>
+      <ol class="steps"><li>Along, before: {m:10*cos(52deg)=}<span class="blank" data-answers="6.16">___</span> m s<sup>&minus;1</sup>.</li><li>Across, after (the same as before): {m:10*sin(52deg)=}<span class="blank" data-answers="7.88">___</span> m s<sup>&minus;1</sup>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:10*cos(52deg)=6.1566} and {m:10*sin(52deg)=7.8801}, which are 6.16 and 7.88 m s<sup>&minus;1</sup>.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: across the line of centres</h2>
+    <div class="q" data-answers="3.80" data-mode="value">
+      <p class="qtext">A smooth sphere A moving at 9 metres per second hits a smooth sphere B, which is at rest. The path of A makes 25 degrees with the line of centres. Find the component of the velocity of A across the line of centres immediately after the impact, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the part of A&rsquo;s velocity across the line of centres before the impact. The angle is with the line of centres.</li><li>Does the impact change that part?</li></ol>
+      <ul class="wrong">
+        <li data-if="8.16">That uses the cosine, which gives the part along the line of centres. The part across it is opposite the angle, so use the sine.</li>
+      </ul>
+      <div class="solution"><p>{m:9*sin(25deg)=3.8036}, unchanged by the impact, which is 3.80 metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="0" data-mode="value">
+      <p class="qtext">A smooth sphere A moving at 6 metres per second, with its path at 40 degrees to the line of centres, hits a smooth sphere B, which is at rest. Find the component of the velocity of B across the line of centres immediately after the impact, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>What was B&rsquo;s component across the line of centres before the impact?</li><li>Can the push from A change it?</li></ol>
+      <ul class="wrong">
+        <li data-if="3.86">That gives B the part of A&rsquo;s velocity across the line of centres. A keeps that part; B is pushed only along the line of centres.</li>
+      </ul>
+      <div class="solution"><p>B had 0 across the line of centres, and the push is along the line, so B still has 0 across it: B moves along the line of centres.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">In an oblique impact of two smooth spheres, which two directions should each velocity be split into?</p>
+      <ul class="options">
+        <li data-correct>Along the line of centres and at right angles to it</li>
+        <li data-why="The path of a sphere does not decide what the impact changes. The push is along the line of centres, so that line and the direction at right angles to it are the two to use.">Along the path of the moving sphere and at right angles to it</li>
+        <li data-why="Fixed directions on the table do not match the push. Split along the line of centres, where the push acts, and across it, where nothing acts.">Parallel to the edges of the table</li>
+      </ul>
+      <ol class="ladder"><li>In which direction does the push between the spheres act?</li><li>In which direction does no push act?</li></ol>
+      <div class="solution"><p>Along the line of centres the spheres push on each other; across it nothing acts. Those are the two directions in which each part does one clear thing.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why does each sphere keep its component of velocity across the line of centres?</p>
+      <ul class="options">
+        <li data-correct>The impulse on each sphere is along the line of centres, so it has no part across that line</li>
+        <li data-why="Momentum is conserved in both directions for the two spheres together, but that alone does not stop one sphere passing some of its across momentum to the other. It is the direction of the push that stops it.">Because momentum is conserved</li>
+        <li data-why="The coefficient of restitution is about the push along the line of centres. It does not say anything about the parts across it.">Because the coefficient of restitution is less than 1</li>
+      </ul>
+      <ol class="ladder"><li>Which way does the impulse on each sphere point?</li><li>An impulse changes momentum only in its own direction.</li></ol>
+      <div class="solution"><p>The impulse on each sphere is along the line of centres, so neither sphere&rsquo;s momentum across that line changes, and its mass is the same, so its velocity across the line is the same.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>3. Along the line of centres: a direct impact</h2>
+    <p><b>An example first.</b> Go back to the two spheres of lesson 2, each 0.3 kg, with {m:e=0.5}. Along the line of centres, A moves at 12 and B is at rest. The spheres do not &ldquo;know&rdquo; that anything is happening across the line: along it, this is a direct collision, solved exactly as in <a href="restitution.html">Newton&rsquo;s law of restitution</a>, with the positive direction from A to B. Call the parts along the line after the impact {m:x} for A and {m:y} for B. Momentum: {m:0.3*12+0=0.3 x+0.3 y}, so {m:x+y=12}. Restitution: {m:y-x=0.5*(12-0)=6}. So {m:y=9} and {m:x=3}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> along the line of centres, use the two equations of a direct collision, with the components along the line in place of the velocities.</p>
+      <ul class="tick">
+        <li>Conservation of momentum along the line of centres: {m:m_A}(A&rsquo;s part before) + {m:m_B}(B&rsquo;s part before) = {m:m_A}(A&rsquo;s part after) + {m:m_B}(B&rsquo;s part after).</li>
+        <li>Newton&rsquo;s law of restitution along the line: (B&rsquo;s part after &minus; A&rsquo;s part after) = {m:e} &times; (A&rsquo;s part before &minus; B&rsquo;s part before).</li>
+        <li>Use only the parts along the line of centres, never the whole speeds, and one positive direction for all four.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the along row</h3>
+      <p>A smooth sphere A of mass 1 kg hits a smooth sphere B of mass 2 kg, which is at rest. Immediately before the impact A has a component of 6 m s<sup>&minus;1</sup> along the line of centres. The coefficient of restitution is 0.5. Find the components of the two velocities along the line of centres immediately after the impact.</p>
+      <ol class="steps"><li>Positive from A to B. Momentum: {m:1*6+2*0=1 x+2 y}, so {m:x+2 y=6}.</li><li>Restitution: {m:y-x=0.5*(6-0)=3}.</li><li>Adding: {m:3 y=9}, so {m:y=3} and {m:x=0}. B moves at 3 m s<sup>&minus;1</sup> along the line, and A has nothing left along it: after the impact A moves straight across the line of centres.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Two smooth spheres each of mass 0.5 kg collide. Immediately before, A has 8 m s<sup>&minus;1</sup> along the line of centres and B is at rest. The coefficient of restitution is 0.25. Find the parts of the two velocities along the line of centres afterwards.</p>
+      <ol class="steps"><li>Momentum: {m:x+y=8}. Restitution: {m:y-x=0.25*8=2}.</li><li>So A has <span class="blank" data-answers="3">___</span> m s<sup>&minus;1</sup> and B has <span class="blank" data-answers="5">___</span> m s<sup>&minus;1</sup> along the line.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>Adding the equations gives {m:2 y=10}, so {m:y=5} and {m:x=3}. Check: {m:3+5=8} and {m:5-3=2}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: along the line of centres</h2>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">Two smooth spheres of equal mass collide. Immediately before the impact, A has a component of 10 metres per second along the line of centres and B is at rest. The coefficient of restitution is 0.4. Find the component of the velocity of B along the line of centres immediately after the impact, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write the momentum equation and the restitution equation along the line of centres.</li><li>Add them to find B&rsquo;s part.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That is {m:e} times the part of A before: the speed of separation. B&rsquo;s part is found from both equations.</li>
+        <li data-if="5">That shares the momentum equally, as if the spheres moved together. With {m:e} more than 0 they separate.</li>
+      </ul>
+      <div class="solution"><p>{m:x+y=10} and {m:y-x=0.4*10=4}, so {m:2 y=14} and {m:y=7} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="2.2" data-mode="value">
+      <p class="qtext">A smooth sphere A of mass 3 kilograms moving at 5 metres per second hits a smooth sphere B of mass 1 kilogram, which is at rest. The path of A makes an angle {m:alpha} with the line of centres, where {m:cos(alpha)=0.8}. The coefficient of restitution is 0.8. Find the component of the velocity of A along the line of centres immediately after the impact, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the part of A&rsquo;s velocity along the line of centres before the impact.</li><li>Use momentum and restitution with that part, not with the whole speed.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.75">That uses the whole speed, 5, in the momentum and restitution equations. Along the line of centres only the part along it counts.</li>
+      </ul>
+      <div class="solution"><p>Along: {m:5*0.8=4}. Momentum: {m:3*4=3 x+y}. Restitution: {m:y-x=0.8*4=3.2}. So {m:12=3 x+x+3.2}, {m:4 x=8.8} and {m:x=2.2} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Two smooth spheres each of mass 2 kilograms collide. Immediately before the impact, A has a component of 5 metres per second along the line of centres towards B, and B has a component of 3 metres per second along the line of centres towards A. The coefficient of restitution is 0.75. Find the component of the velocity of B along the line of centres immediately after the impact, in the direction from A to B, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>With the positive direction from A to B, B&rsquo;s part before is negative.</li><li>Write both equations with that sign, then solve.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.75">That gives B&rsquo;s part before as +3. B moves towards A, so with the positive direction from A to B its part is &minus;3.</li>
+      </ul>
+      <div class="solution"><p>Momentum: {m:2*5+2*(-3)=2 x+2 y}, so {m:x+y=2}. Restitution: {m:y-x=0.75*(5-(-3))=6}. So {m:y=4} and {m:x=-2}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The positive direction along the line of centres is from A to B. Before the impact, B is moving along the line of centres towards A at 2 metres per second. What is B&rsquo;s component along the line of centres?</p>
+      <ul class="options">
+        <li data-correct>&minus;2 metres per second</li>
+        <li data-why="Moving towards A is the opposite way to the positive direction, which goes from A to B. So the part is negative.">+2 metres per second</li>
+        <li data-why="B is moving along the line of centres, so all of its velocity is along that line. It is not zero.">0, because the impact has not happened yet</li>
+      </ul>
+      <ol class="ladder"><li>Which way does the positive direction point?</li><li>Is B moving that way, or the other way?</li></ol>
+      <div class="solution"><p>From A to B is positive, and B moves from B towards A, so its part is &minus;2.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>4. One sphere at rest</h2>
+    <p><b>An example first.</b> Put lessons 2 and 3 together for the spheres of mass 0.3 kg. The across row was copied straight over, and the along row is the direct collision. Every cell of the table is now filled in.</p>
+    <div class="data-region" role="region" aria-label="Table of components for the running example" tabindex="0"><table class="data-table"><caption>Components, in metres per second, for A at 13 m s<sup>&minus;1</sup> hitting B at rest, e = 0.5</caption><thead><tr><th scope="col">Direction</th><th scope="col">A before</th><th scope="col">B before</th><th scope="col">A after</th><th scope="col">B after</th></tr></thead><tbody>
+      <tr><th scope="row">Along the line of centres</th><td>12</td><td>0</td><td>3</td><td>9</td></tr>
+      <tr><th scope="row">Across it</th><td>5</td><td>0</td><td>5</td><td>0</td></tr>
+    </tbody></table></div>
+    <div class="key">
+      <p><b>Key idea:</b> one table, four steps, for every oblique impact of two smooth spheres.</p>
+      <ul class="tick">
+        <li>Resolve each velocity before the impact along and across the line of centres, and fill in the two &ldquo;before&rdquo; columns.</li>
+        <li>Copy the across row into the &ldquo;after&rdquo; columns unchanged.</li>
+        <li>Solve the along row with momentum and restitution, as a direct collision.</li>
+        <li>Read each velocity after the impact down its own column.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: equal masses</h3>
+      <p>Two smooth spheres A and B each have mass 0.4 kg. B is at rest. A hits B at 6 m s<sup>&minus;1</sup>, with its path at 30&deg; to the line of centres. The coefficient of restitution is 0.8. Find the components of both velocities after the impact.</p>
+      <ol class="steps"><li>Before: A has {m:6*cos(30deg)=5.1962} along and {m:6*sin(30deg)=3} across.</li><li>Along: {m:x+y=5.1962} and {m:y-x=0.8*5.1962=4.1569}, so {m:y=4.6765} and {m:x=0.51962}.</li></ol>
+      <div class="data-region" role="region" aria-label="Table of components for the equal-mass worked example" tabindex="0"><table class="data-table"><caption>Components, in metres per second, for the equal masses</caption><thead><tr><th scope="col">Direction</th><th scope="col">A before</th><th scope="col">B before</th><th scope="col">A after</th><th scope="col">B after</th></tr></thead><tbody>
+        <tr><th scope="row">Along the line of centres</th><td>5.1962</td><td>0</td><td>0.51962</td><td>4.6765</td></tr>
+        <tr><th scope="row">Across it</th><td>3</td><td>0</td><td>3</td><td>0</td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="worked">
+      <h3>Worked example: unequal masses</h3>
+      <p>A smooth sphere A of mass 1 kg hits a smooth sphere B of mass 3 kg, which is at rest, at 10 m s<sup>&minus;1</sup>, with its path at 60&deg; to the line of centres. The coefficient of restitution is 0.5. Find the components of both velocities after the impact.</p>
+      <ol class="steps"><li>Before: A has {m:10*cos(60deg)=5} along and {m:10*sin(60deg)=8.6603} across.</li><li>Along: momentum {m:5=x+3 y}; restitution {m:y-x=0.5*5=2.5}. So {m:5=(y-2.5)+3 y}, {m:4 y=7.5}, {m:y=1.875} and {m:x=-0.625}.</li><li>A&rsquo;s part along the line is negative: A bounces back along the line of centres while keeping all of its part across it.</li></ol>
+      <div class="data-region" role="region" aria-label="Table of components for the unequal-mass worked example" tabindex="0"><table class="data-table"><caption>Components, in metres per second, for the unequal masses</caption><thead><tr><th scope="col">Direction</th><th scope="col">A before</th><th scope="col">B before</th><th scope="col">A after</th><th scope="col">B after</th></tr></thead><tbody>
+        <tr><th scope="row">Along the line of centres</th><td>5</td><td>0</td><td>&minus;0.625</td><td>1.875</td></tr>
+        <tr><th scope="row">Across it</th><td>8.6603</td><td>0</td><td>8.6603</td><td>0</td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Two smooth spheres of equal mass collide. B is at rest, and A hits it at 4 m s<sup>&minus;1</sup> with its path at 45&deg; to the line of centres. The coefficient of restitution is 0.6. Fill in the &ldquo;after&rdquo; columns, to 3 significant figures.</p>
+      <ol class="steps"><li>Before: A has {m:4*cos(45deg)=2.8284} along and the same across.</li><li>Along: {m:x+y=2.8284} and {m:y-x=0.6*2.8284}. So A has <span class="blank" data-answers="0.566">___</span> and B has <span class="blank" data-answers="2.26">___</span> along the line.</li><li>Across: A has <span class="blank" data-answers="2.83">___</span> and B has 0.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:y=frac(2.8284*1.6, 2)=2.2627} and {m:x=frac(2.8284*0.4, 2)=0.56569}. A keeps 2.8284 across. So 0.566, 2.26 and 2.83.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: one sphere at rest</h2>
+    <div class="q" data-answers="7.81" data-mode="value">
+      <p class="qtext">Two smooth spheres of equal mass collide. B is at rest, and A hits it at 12 metres per second with its path at 40 degrees to the line of centres. The coefficient of restitution is 0.7. Find the speed of B immediately after the impact, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>B moves along the line of centres, so its speed is its part along the line.</li><li>Find A&rsquo;s part along the line before, then solve the along row.</li></ol>
+      <ul class="wrong">
+        <li data-if="10.2">That uses the whole speed of A in the along row. Only A&rsquo;s part along the line of centres takes part in the direct collision.</li>
+      </ul>
+      <div class="solution"><p>Along: {m:12*cos(40deg)=9.1925}. {m:y=frac(9.1925*(1+0.7), 2)=7.8137}, which is 7.81 metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="2.89" data-mode="value">
+      <p class="qtext">A smooth sphere A of mass 2 kilograms hits a smooth sphere B of mass 1 kilogram, which is at rest, at 9 metres per second, with its path at 50 degrees to the line of centres. The coefficient of restitution is 0.5. Find the component of the velocity of A along the line of centres immediately after the impact, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find A&rsquo;s part along the line before the impact.</li><li>Write momentum and restitution along the line and solve for A&rsquo;s part.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.5">That uses the whole speed of A, 9, in the equations. Use its part along the line of centres.</li>
+      </ul>
+      <div class="solution"><p>Along: {m:9*cos(50deg)=5.7851}. Momentum: {m:2*5.7851=2 x+y}. Restitution: {m:y-x=0.5*5.7851}. So {m:3 x=2*5.7851-0.5*5.7851=8.6777} and {m:x=2.8925}, which is 2.89 metres per second.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A smooth sphere hits an identical smooth sphere that is at rest. Which statement about the sphere that was at rest is correct?</p>
+      <ul class="options">
+        <li data-correct>It moves off along the line of centres, with no part of its velocity across that line</li>
+        <li data-why="It had no velocity across the line before the impact, and the push from the other sphere is along the line, so it gains none across it.">It moves off with the same part across the line of centres as the moving sphere had</li>
+        <li data-why="The moving sphere pushes along the line of centres, not along its own path, so the sphere at rest goes along the line of centres.">It moves off in the direction the other sphere was moving</li>
+      </ul>
+      <ol class="ladder"><li>What were its two parts before the impact?</li><li>Which of the two can the push change?</li></ol>
+      <div class="solution"><p>Both its parts were 0. Only the along part can change, so it moves along the line of centres.</p></div>
+    </div>
+    <div class="q" data-answers="3.29" data-mode="value">
+      <p class="qtext">Two smooth spheres of equal mass collide. B is at rest, and A hits it at 7 metres per second with its path at 28 degrees to the line of centres. The coefficient of restitution is 0.9. Find the component of the velocity of A across the line of centres immediately after the impact, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Which row of the table does this part belong to?</li><li>Does the coefficient of restitution touch that row?</li></ol>
+      <ul class="wrong">
+        <li data-if="2.96">That multiplies the part across the line by {m:e}. The coefficient of restitution belongs to the along row; the across part is unchanged.</li>
+      </ul>
+      <div class="solution"><p>{m:7*sin(28deg)=3.2863}, unchanged by the impact, which is 3.29 metres per second.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>5. Both spheres moving</h2>
+    <p><b>An example first.</b> When both spheres are moving, the table works in the same way. The only difference is that B&rsquo;s column has numbers in it before the impact, and the across row has two numbers to copy instead of one. Take care with signs: a part across the line on the other side from A&rsquo;s is negative, and a part along the line towards A is negative.</p>
+    <figure class="figure-lg">{fig:oblique-impact-spheres-both}<figcaption>Both spheres moving. A arrives from the lower left and B from the upper right; after the impact each keeps its own part across the line of centres.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> with both spheres moving, fill in all four &ldquo;before&rdquo; cells, copy both across parts, and solve the along row as a direct collision of two moving bodies.</p>
+      <ul class="tick">
+        <li>Use one positive direction along the line (from A to B) and one across it, for both spheres.</li>
+        <li>Each sphere keeps its own across part. The two across parts are not shared or swapped.</li>
+        <li>A negative answer along the line means that sphere moves towards A&rsquo;s side, against the positive direction.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: both moving</h3>
+      <p>A smooth sphere A of mass 1 kg collides with a smooth sphere B of mass 2 kg. Immediately before the impact, A moves at 10 m s<sup>&minus;1</sup> with components 6 along the line of centres and 8 across it. B moves at 2.5 m s<sup>&minus;1</sup> with components 1.5 along the line of centres towards A and 2 across it, on the other side from A&rsquo;s. The coefficient of restitution is 0.5. Find the components of both velocities after the impact.</p>
+      <ol class="steps"><li>Before, with the positive directions of this page: A has 6 along and 8 across; B has {m:-1.5} along and {m:-2} across.</li><li>Momentum along: {m:1*6+2*(-1.5)=x+2 y}, so {m:x+2 y=3}. Restitution: {m:y-x=0.5*(6-(-1.5))=3.75}.</li><li>So {m:3 y=6.75}, {m:y=2.25} and {m:x=-1.5}.</li></ol>
+      <div class="data-region" role="region" aria-label="Table of components with both spheres moving" tabindex="0"><table class="data-table"><caption>Components, in metres per second, with both spheres moving</caption><thead><tr><th scope="col">Direction</th><th scope="col">A before</th><th scope="col">B before</th><th scope="col">A after</th><th scope="col">B after</th></tr></thead><tbody>
+        <tr><th scope="row">Along the line of centres</th><td>6</td><td>&minus;1.5</td><td>&minus;1.5</td><td>2.25</td></tr>
+        <tr><th scope="row">Across it</th><td>8</td><td>&minus;2</td><td>8</td><td>&minus;2</td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A smooth sphere A of mass 3 kg collides with a smooth sphere B of mass 1 kg. Before the impact, A has 4 m s<sup>&minus;1</sup> along the line of centres and 2 across it; B has 2 m s<sup>&minus;1</sup> along the line of centres towards A and 1 across it, on the same side as A&rsquo;s. The coefficient of restitution is 0.25. Find the parts along the line of centres after the impact.</p>
+      <ol class="steps"><li>Momentum: {m:3*4+1*(-2)=3 x+y}, so {m:3 x+y=10}. Restitution: {m:y-x=0.25*(4-(-2))=1.5}.</li><li>So A has <span class="blank" data-answers="2.125">___</span> and B has <span class="blank" data-answers="3.625">___</span> along the line. The across parts stay 2 and 1.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:3 x+x+1.5=10}, so {m:x=2.125} and {m:y=3.625}. Check: {m:3*2.125+3.625=10}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: both spheres moving</h2>
+    <div class="q" data-answers="3.5" data-mode="value">
+      <p class="qtext">Two smooth spheres each of mass 1 kilogram collide. Before the impact, A has 5 metres per second along the line of centres towards B and 2 across it; B has 1 metre per second along the line of centres towards A and 3 across it. The coefficient of restitution is 0.5. Find the component of the velocity of B along the line of centres immediately after the impact, in the direction from A to B, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>B moves towards A along the line, so its part is negative.</li><li>Solve the along row with momentum and restitution.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That gives B&rsquo;s part along the line as +1. B moves towards A, so its part is &minus;1.</li>
+      </ul>
+      <div class="solution"><p>{m:x+y=5+(-1)=4} and {m:y-x=0.5*(5-(-1))=3}, so {m:y=3.5} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="2.55" data-mode="value">
+      <p class="qtext">A smooth sphere A of mass 2 kilograms collides with a smooth sphere B of mass 1 kilogram. Before the impact, A has 3 metres per second along the line of centres towards B and 2.5 across it; B has 3 metres per second along the line of centres towards A. The coefficient of restitution is 0.25. Find the speed of A immediately after the impact, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Solve the along row to find A&rsquo;s part along the line after.</li><li>Put A&rsquo;s two parts after together with Pythagoras.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.91">That is A&rsquo;s speed before the impact. Its part along the line changes in the impact.</li>
+      </ul>
+      <div class="solution"><p>Momentum: {m:2*3+1*(-3)=2 x+y}, so {m:2 x+y=3}. Restitution: {m:y-x=0.25*6=1.5}. So {m:3 x=1.5} and {m:x=0.5}. A keeps 2.5 across, so its speed is {m:sqrt(0.5^2+2.5^2)=sqrt(6.5)=2.5495}, which is 2.55 metres per second.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Both spheres are moving before an oblique impact. Which entries of the &ldquo;after&rdquo; columns can be written down before any equation is solved?</p>
+      <ul class="options">
+        <li data-correct>Both parts across the line of centres: each is the same as that sphere&rsquo;s part across the line before</li>
+        <li data-why="The parts along the line of centres change in the impact. They need the momentum and restitution equations.">Both parts along the line of centres</li>
+        <li data-why="Each sphere keeps its own part across the line. The parts are not swapped, because no push acts across the line.">The parts across the line, swapped between the two spheres</li>
+      </ul>
+      <ol class="ladder"><li>Which row does the push not touch?</li><li>Whose part is each entry in that row?</li></ol>
+      <div class="solution"><p>The across row is copied unchanged, each sphere keeping its own part. The along row needs the two equations.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The positive direction along the line of centres is from A to B. After an impact, A&rsquo;s component along the line of centres is &minus;0.4 metres per second. What does that mean?</p>
+      <ul class="options">
+        <li data-correct>A is moving back along the line of centres, away from B, while it moves across the line too</li>
+        <li data-why="A negative part means a direction, not a mistake. A light sphere hitting a heavier one often bounces back along the line.">The working must be wrong, because a part cannot be negative</li>
+        <li data-why="A still has its part across the line, so it is not at rest. Only its part along the line is negative.">A is at rest after the impact</li>
+      </ul>
+      <ol class="ladder"><li>Which way does the positive direction point?</li><li>Does A still have a part across the line?</li></ol>
+      <div class="solution"><p>The minus sign means A&rsquo;s part along the line is in the direction from B to A, so A comes back along the line while it still moves across it.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>6. Putting the components back together</h2>
+    <p><b>An example first.</b> In the table for the spheres of mass 0.3 kg, A&rsquo;s column after the impact reads 3 along and 5 across. Its speed is {m:sqrt(3^2+5^2)=sqrt(34)=5.8310}, which is 5.83 m s<sup>&minus;1</sup>, and its path makes {m:theta=tan^(-1)(frac(5, 3))=59.04} degrees with the line of centres. B&rsquo;s column reads 9 along and 0 across: B moves along the line of centres at 9 m s<sup>&minus;1</sup>. The impulse on B is {m:0.3*9-0=2.7} N s along the line of centres, and the impulse on A is 2.7 N s the other way. The kinetic energy before is {m:frac(1, 2)*0.3*13^2=25.35} J and after is {m:frac(1, 2)*0.3*(34+81)=17.25} J, so 8.1 J is lost.</p>
+    <figure class="figure-lg">{fig:oblique-impact-spheres-running}<figcaption>Before: A at 13 m s<sup>&minus;1</sup> and B at rest. After: A leaves more steeply to the line of centres, and B moves along it at 9 m s<sup>&minus;1</sup>.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> read each velocity after the impact down its own column of the table.</p>
+      <ul class="tick">
+        <li>Speed by Pythagoras: square the along part and the across part, add, and take the square root.</li>
+        <li>Direction: {m:tan(theta)=frac("part across", "part along")}. If the part along is negative, the path makes an angle of more than 90&deg; with the positive direction of the line of centres.</li>
+        <li>The impulse on each sphere is along the line of centres: its mass times the change in its part along the line. The two impulses are equal and opposite.</li>
+        <li>The kinetic energy lost comes from the along parts alone: the across parts carry the same kinetic energy before and after.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: speed, direction, impulse and energy</h3>
+      <p>For the spheres of mass 0.4 kg in lesson 4 (A at 6 m s<sup>&minus;1</sup> at 30&deg; to the line of centres, B at rest, {m:e=0.8}), find the speed and direction of A after the impact, the impulse on B and the kinetic energy lost.</p>
+      <ol class="steps"><li>A after: 0.51962 along and 3 across. Speed {m:sqrt(0.51962^2+3^2)=sqrt(9.27)=3.0447}, which is 3.04 m s<sup>&minus;1</sup>.</li><li>Direction: {m:tan(theta)=frac(3, 0.51962)=5.7735}, so {m:theta=80.17} degrees with the line of centres.</li><li>Impulse on B: {m:0.4*4.6765=1.8706} N s, which is 1.87 N s along the line of centres.</li><li>Energy lost, from the along parts: they carry {m:frac(1, 2)*0.4*5.1962^2=5.4} J before and {m:0.2*(0.51962^2+4.6765^2)=4.428} J after, so {m:5.4-4.428=0.972} J is lost.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: checking the answers</h3>
+      <p>Check the both-moving example of lesson 5: momentum must be the same before and after in both directions, and no kinetic energy can be gained.</p>
+      <ol class="steps"><li>Along: before {m:1*6+2*(-1.5)=3}; after {m:1*(-1.5)+2*2.25=3}.</li><li>Across: before {m:1*8+2*(-2)=4}; after {m:1*8+2*(-2)=4}.</li><li>Kinetic energy: before {m:frac(1, 2)*1*10^2+frac(1, 2)*2*2.5^2=56.25} J; after {m:frac(1, 2)*1*(1.5^2+8^2)+frac(1, 2)*2*(2.25^2+2^2)=42.1875} J. That is a loss of 14.0625 J, so nothing is gained.</li></ol>
+      <p>A table that fails either check has a sign wrong or a row changed that should not have been.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>After an oblique impact, sphere A has 1.5 m s<sup>&minus;1</sup> along the line of centres and 3.6 m s<sup>&minus;1</sup> across it. Find its speed, and the angle its path makes with the line of centres, to 3 significant figures.</p>
+      <ol class="steps"><li>The speed: {m:sqrt(1.5^2+3.6^2)=}<span class="blank" data-answers="3.9">___</span> m s<sup>&minus;1</sup>.</li><li>The angle: {m:tan(theta)=frac(3.6, 1.5)}, so {m:theta=}<span class="blank" data-answers="67.4">___</span> degrees.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:sqrt(15.21)=3.9} m s<sup>&minus;1</sup> exactly, and {m:tan(theta)=2.4}, so {m:theta=67.380}, which is 67.4&deg;.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: speed, direction, impulse and energy</h2>
+    <div class="q" data-answers="4.03" data-mode="value">
+      <p class="qtext">After an oblique impact, sphere A has 2 metres per second along the line of centres and 3.5 metres per second across it. Find its speed, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The two parts are at right angles.</li><li>Use Pythagoras.</li></ol>
+      <ul class="wrong">
+        <li data-if="5.5">That adds the two parts. They are at right angles, so use Pythagoras.</li>
+      </ul>
+      <div class="solution"><p>{m:sqrt(2^2+3.5^2)=sqrt(16.25)=4.0311}, which is 4.03 metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="73.3" data-mode="value">
+      <p class="qtext">After an oblique impact, sphere A has 1.2 metres per second along the line of centres and 4 metres per second across it. Find the angle between its path and the line of centres, in degrees. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The tangent of the angle with the line of centres is the part across over the part along.</li><li>Take the inverse tangent.</li></ol>
+      <ul class="wrong">
+        <li data-if="16.7">That is the part along over the part across, which gives the angle with the direction at right angles to the line of centres.</li>
+      </ul>
+      <div class="solution"><p>{m:tan(theta)=frac(4, 1.2)}, so {m:theta=73.301}, which is 73.3 degrees.</p></div>
+    </div>
+    <div class="q" data-answers="1.5" data-mode="value">
+      <p class="qtext">A smooth sphere B of mass 0.6 kilograms is at rest when it is struck by another smooth sphere. Immediately after the impact, B moves at 2.5 metres per second along the line of centres. Find the magnitude of the impulse on B, in newton seconds. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The impulse is the mass times the change in velocity.</li><li>B started from rest.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.24">That divides the mass by the speed. The impulse is the mass times the change in velocity.</li>
+      </ul>
+      <div class="solution"><p>{m:I=0.6*(2.5-0)=1.5} N s, along the line of centres.</p></div>
+    </div>
+    <div class="q" data-answers="3.375" data-mode="value">
+      <p class="qtext">Two smooth spheres each of mass 0.5 kilograms collide. B is at rest. Before the impact, A has 6 metres per second along the line of centres and 2 metres per second across it. The coefficient of restitution is 0.5. Find the kinetic energy lost in the impact, in joules. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Fill in the table: solve the along row, and copy the across row.</li><li>Find the total kinetic energy before and after, using both parts of each velocity.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.375">That leaves A&rsquo;s part across the line out of the energy after the impact. A keeps that part, and its kinetic energy.</li>
+      </ul>
+      <div class="solution"><p>Along after: {m:x+y=6}, {m:y-x=3}, so A has 1.5 and B has 4.5. Before: {m:frac(1, 2)*0.5*(6^2+2^2)=10} J. After: {m:frac(1, 2)*0.5*(1.5^2+2^2)+frac(1, 2)*0.5*4.5^2=1.5625+5.0625=6.625} J. Lost: {m:10-6.625=3.375} J.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">In which direction is the impulse that sphere A gives to sphere B in an oblique impact of two smooth spheres?</p>
+      <ul class="options">
+        <li data-correct>Along the line of centres, from A towards B</li>
+        <li data-why="The impulse is the push between the spheres, and smooth spheres push only along the line of centres, whatever A&rsquo;s path.">Along the path of A before the impact</li>
+        <li data-why="Nothing acts across the line of centres, so the impulse has no part in that direction.">Across the line of centres</li>
+      </ul>
+      <ol class="ladder"><li>Which way does A push on B?</li><li>An impulse has the direction of the force that gave it.</li></ol>
+      <div class="solution"><p>A pushes B along the line of centres, away from A, so the impulse on B is along the line from A towards B.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>7. The angle of deflection</h2>
+    <p><b>An example first.</b> For the spheres of mass 0.3 kg, A&rsquo;s path made {m:alpha=tan^(-1)(frac(5, 12))=22.62} degrees with the line of centres before the impact and {m:theta=59.04} degrees after it, on the same side. So A&rsquo;s path has turned through {m:59.04-22.62=36.42} degrees. B started from rest, so it has no path before the impact to turn from.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the {term:angle-of-deflection|angle of deflection} is the angle between a sphere&rsquo;s path before and its path after the impact. Find each direction from the table, measured from the same line, and take one from the other.</p>
+      <ul class="tick">
+        <li>Both angles measured from the positive direction of the line of centres: the angle of deflection is {m:theta-alpha}.</li>
+        <li>The angle of the new path, {m:theta}, is not the angle of deflection unless the path started along the line of centres.</li>
+        <li>Another way: {m:tan(theta-alpha)=frac(tan(theta)-tan(alpha), 1+tan(theta) tan(alpha))}, with the two tangents read from the table. For the example, {m:frac(frac(5, 3)-frac(5, 12), 1+frac(5, 3)*frac(5, 12))=frac(45, 61)}, and {m:tan^(-1)(frac(45, 61))=36.42} degrees.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: deflection with equal masses</h3>
+      <p>For the spheres of mass 0.4 kg in lesson 4 (A at 30&deg; to the line of centres before the impact, {m:e=0.8}), find the angle through which A is deflected.</p>
+      <ol class="steps"><li>From lesson 6, A&rsquo;s path after makes {m:theta=80.17} degrees with the line of centres, on the same side as before.</li><li>Deflection: {m:80.17-30=50.17} degrees, which is 50.2&deg; to 3 significant figures.</li><li>Check with the formula: {m:tan(theta-alpha)=frac(5.7735-0.57735, 1+5.7735*0.57735)=frac(5.1962, 4.3333)=1.1991}, and {m:tan^(-1)(1.1991)=50.17}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a path that turns past the perpendicular</h3>
+      <p>For the unequal masses in lesson 4 (A of mass 1 kg at 60&deg; to the line of centres, B of mass 3 kg at rest), A has &minus;0.625 along and 8.6603 across after the impact. Find the angle through which A is deflected.</p>
+      <ol class="steps"><li>A&rsquo;s part along is negative, so its path makes more than 90&deg; with the positive direction of the line of centres. The angle with the negative direction is {m:tan^(-1)(frac(8.6603, 0.625))=85.872} degrees.</li><li>So {m:theta=180-85.872=94.128} degrees.</li><li>Deflection: {m:94.128-60=34.128} degrees, which is 34.1&deg;.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>For the equal masses in the lesson 4 faded example (A at 45&deg; to the line of centres, after the impact 0.56569 along and 2.8284 across), find the angle A&rsquo;s path makes with the line of centres after the impact and the angle through which it is deflected, to 3 significant figures.</p>
+      <ol class="steps"><li>{m:tan(theta)=frac(2.8284, 0.56569)}, so {m:theta=}<span class="blank" data-answers="78.7">___</span> degrees.</li><li>Deflection: {m:theta-45=}<span class="blank" data-answers="33.7">___</span> degrees.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:tan(theta)=5}, so {m:theta=78.690} and the deflection is {m:78.690-45=33.690} degrees: 78.7&deg; and 33.7&deg;.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the angle of deflection</h2>
+    <div class="q" data-answers="36.8" data-mode="value">
+      <p class="qtext">Two smooth spheres of equal mass collide. B is at rest, and A hits it with its path at 25 degrees to the line of centres. The coefficient of restitution is 0.5. Find the angle through which the path of A is deflected, in degrees. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Take A&rsquo;s speed as {m:u} and fill in the table with letters: A&rsquo;s part along after is {m:frac(1-e, 2)} times its part along before.</li><li>Find the angle of A&rsquo;s path after with the line of centres, then take away the angle before.</li></ol>
+      <ul class="wrong">
+        <li data-if="61.8">That is the angle of A&rsquo;s new path with the line of centres. The deflection is the angle it has turned through: take away the 25 degrees it started at.</li>
+      </ul>
+      <div class="solution"><p>After: {m:frac(u cos(25deg)*0.5, 2)} along and {m:u sin(25deg)} across, so {m:tan(theta)=frac(2 tan(25deg), 0.5)=1.8652}, {m:theta=61.803} and the deflection is {m:61.803-25=36.803}, which is 36.8 degrees.</p></div>
+    </div>
+    <div class="q" data-answers="48.2" data-mode="value">
+      <p class="qtext">Before an oblique impact, the path of sphere A makes 20 degrees with the line of centres. After the impact, A has 2 metres per second along the line of centres and 5 metres per second across it, on the same side as before. Find the angle through which the path of A is deflected, in degrees. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the angle between A&rsquo;s path after and the line of centres.</li><li>Take away the angle before.</li></ol>
+      <ul class="wrong">
+        <li data-if="68.2">That is the angle of the new path with the line of centres. Take away the 20 degrees the path made before the impact.</li>
+      </ul>
+      <div class="solution"><p>{m:theta=tan^(-1)(frac(5, 2))=68.199}, so the deflection is {m:68.199-20=48.199}, which is 48.2 degrees.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">What is the angle of deflection of a sphere in an impact?</p>
+      <ul class="options">
+        <li data-correct>The angle between its direction of motion immediately before the impact and immediately after it</li>
+        <li data-why="That is one of the two angles needed. The deflection is how far the path turns, so the angle before has to be taken away.">The angle between its path after the impact and the line of centres</li>
+        <li data-why="The line of centres is fixed by where the spheres touch. The deflection is about the sphere&rsquo;s own path, before and after.">The angle between the line of centres and the path of the other sphere</li>
+      </ul>
+      <ol class="ladder"><li>&ldquo;Deflected&rdquo; means turned aside. Turned from what, to what?</li><li>Measure both directions from the same line.</li></ol>
+      <div class="solution"><p>The deflection is how far the path turns: the angle between the direction before and the direction after.</p></div>
+    </div>
+    <div class="q" data-answers="45.6" data-mode="value">
+      <p class="qtext">Before an impact, the path of a sphere has a tangent of 0.4 with the line of centres. After it, the path is on the same side and its tangent with the line of centres is 2.4. Use the formula for the tangent of a difference to find the angle of deflection, in degrees. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Write {m:tan(theta-alpha)=frac(tan(theta)-tan(alpha), 1+tan(theta) tan(alpha))}.</li><li>Put in the two tangents, then take the inverse tangent.</li></ol>
+      <ul class="wrong">
+        <li data-if="63.4">That takes the inverse tangent of the difference of the tangents. The difference has to be divided by one plus their product first.</li>
+      </ul>
+      <div class="solution"><p>{m:tan(theta-alpha)=frac(2.4-0.4, 1+2.4*0.4)=frac(2, 1.96)=1.0204}, so the deflection is {m:45.579}, which is 45.6 degrees.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>8. Vectors: the line of centres along i or j</h2>
+    <p><b>An example first.</b> Put the spheres of mass 0.3 kg on axes with the line of centres along <b>i</b>, B in the <b>i</b> direction from A. Before the impact A has velocity (12<b>i</b> + 5<b>j</b>) m s<sup>&minus;1</sup> and B is at rest. The <b>j</b>-components are across the line of centres, so they are copied: A keeps 5<b>j</b> and B keeps 0. The <b>i</b>-components are the direct collision of lesson 3. After the impact A has (3<b>i</b> + 5<b>j</b>) and B has 9<b>i</b> m s<sup>&minus;1</sup>. The table and the vectors are the same working, written two ways.</p>
+    <div class="key">
+      <p><b>Key idea:</b> when the line of centres is along <b>i</b>, the <b>i</b>-components are the along row and the <b>j</b>-components are the across row. When it is along <b>j</b>, the other way round.</p>
+      <ul class="tick">
+        <li>Keep every component across the line of centres. Solve the components along it with momentum and restitution.</li>
+        <li>The impulse on B is {m:m_B}(<b>v</b> &minus; <b>u</b>) for B, and it is parallel to the line of centres.</li>
+        <li>Read a speed after the impact as the magnitude of the vector.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the line of centres along i</h3>
+      <p>Smooth spheres A, of mass 2 kg, and B, of mass 1 kg, collide when the line of centres is parallel to <b>i</b>, with B in the <b>i</b> direction from A. Immediately before the impact A has velocity (5<b>i</b> + 2<b>j</b>) m s<sup>&minus;1</sup> and B has velocity (&minus;<b>i</b> + 3<b>j</b>) m s<sup>&minus;1</sup>. The coefficient of restitution is 0.5. Find the velocities after the impact and the impulse on B.</p>
+      <ol class="steps"><li>Across (<b>j</b>): A keeps 2 and B keeps 3.</li><li>Along (<b>i</b>): momentum {m:2*5+1*(-1)=2 x+y}, so {m:2 x+y=9}. Restitution: {m:y-x=0.5*(5-(-1))=3}. So {m:3 x=6}, {m:x=2} and {m:y=5}.</li><li>After: A has (2<b>i</b> + 2<b>j</b>) and B has (5<b>i</b> + 3<b>j</b>) m s<sup>&minus;1</sup>. The impulse on B is {m:1}((5<b>i</b> + 3<b>j</b>) &minus; (&minus;<b>i</b> + 3<b>j</b>)) = 6<b>i</b> N s, along the line of centres.</li></ol>
+      <div class="data-region" role="region" aria-label="Table of components for the vector worked example" tabindex="0"><table class="data-table"><caption>Components, in metres per second, with the line of centres along i</caption><thead><tr><th scope="col">Direction</th><th scope="col">A before</th><th scope="col">B before</th><th scope="col">A after</th><th scope="col">B after</th></tr></thead><tbody>
+        <tr><th scope="row"><b>i</b> (along the line of centres)</th><td>5</td><td>&minus;1</td><td>2</td><td>5</td></tr>
+        <tr><th scope="row"><b>j</b> (across it)</th><td>2</td><td>3</td><td>2</td><td>3</td></tr>
+      </tbody></table></div>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Smooth spheres A, of mass 1 kg, and B, of mass 4 kg, collide when the line of centres is parallel to <b>j</b>, with B in the <b>j</b> direction from A. Before the impact A has velocity (2<b>i</b> + 5<b>j</b>) m s<sup>&minus;1</sup> and B is at rest. The coefficient of restitution is 0.25. Find the <b>j</b>-components of the two velocities after the impact.</p>
+      <ol class="steps"><li>The <b>i</b>-components are across the line: A keeps 2 and B keeps 0.</li><li>Along (<b>j</b>): {m:5=x+4 y} and {m:y-x=0.25*5}. So A&rsquo;s <b>j</b>-component is <span class="blank" data-answers="0">___</span> and B&rsquo;s is <span class="blank" data-answers="1.25">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:5=x+4(x+1.25)=5 x+5}, so {m:x=0} and {m:y=1.25}. A moves off with velocity 2<b>i</b> m s<sup>&minus;1</sup>, straight across the line of centres, and B with 1.25<b>j</b> m s<sup>&minus;1</sup>.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: vectors</h2>
+    <div class="q" data-answers="3.16" data-mode="value">
+      <p class="qtext">Two smooth spheres of equal mass collide when the line of centres is parallel to <b>i</b>, with B in the <b>i</b> direction from A. Before the impact A has velocity (8<b>i</b> &minus; 3<b>j</b>) metres per second and B is at rest. The coefficient of restitution is 0.75. Find the speed of A immediately after the impact, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Keep the <b>j</b>-component. Solve the <b>i</b>-components with momentum and restitution.</li><li>Find the magnitude of A&rsquo;s velocity after.</li></ol>
+      <ul class="wrong">
+        <li data-if="8.54">That is A&rsquo;s speed before the impact. Its <b>i</b>-component changes in the impact.</li>
+      </ul>
+      <div class="solution"><p>{m:x+y=8} and {m:y-x=0.75*8=6}, so {m:x=1}. A has (<b>i</b> &minus; 3<b>j</b>), with speed {m:sqrt(1^2+3^2)=sqrt(10)=3.1623}, which is 3.16 metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="2.5" data-mode="value">
+      <p class="qtext">Two smooth spheres each of mass 2 kilograms collide when the line of centres is parallel to <b>j</b>, with B in the <b>j</b> direction from A. Before the impact A has velocity (<b>i</b> + 4<b>j</b>) metres per second and B has velocity (2<b>i</b> &minus; 2<b>j</b>) metres per second. The coefficient of restitution is 0.5. Find the <b>j</b>-component of the velocity of B after the impact, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Which components are along the line of centres here?</li><li>Write momentum and restitution with those components, keeping their signs.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.5">That uses B&rsquo;s <b>j</b>-component before as +2. It is &minus;2: B is moving towards A.</li>
+      </ul>
+      <div class="solution"><p>Momentum: {m:2*4+2*(-2)=2 x+2 y}, so {m:x+y=2}. Restitution: {m:y-x=0.5*(4-(-2))=3}. So {m:y=2.5}, and B has (2<b>i</b> + 2.5<b>j</b>) metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="2.8" data-mode="value">
+      <p class="qtext">A smooth sphere A of mass 0.5 kilograms collides with a smooth sphere B of mass 1 kilogram, which is at rest, when the line of centres is parallel to <b>i</b>, with B in the <b>i</b> direction from A. Before the impact A has velocity (6<b>i</b> + 2<b>j</b>) metres per second. The coefficient of restitution is 0.4. Find the magnitude of the impulse on B, in newton seconds. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Only the <b>i</b>-components take part in the collision. Find B&rsquo;s <b>i</b>-component after.</li><li>The impulse on B is its mass times its change in velocity.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.95">That uses the whole speed of A along the line of centres. Only A&rsquo;s <b>i</b>-component, 6, is along it.</li>
+      </ul>
+      <div class="solution"><p>Momentum: {m:0.5*6=0.5 x+y}. Restitution: {m:y-x=0.4*6=2.4}. So {m:3=0.5(y-2.4)+y}, {m:1.5 y=4.2} and {m:y=2.8}. The impulse on B is {m:1*2.8=2.8}<b>i</b> N s, of magnitude 2.8 N s.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Two smooth spheres collide when the line of centres is parallel to <b>j</b>. Which components of their velocities are the same after the impact as before it?</p>
+      <ul class="options">
+        <li data-correct>The <b>i</b>-components of both spheres</li>
+        <li data-why="The j-components are along the line of centres, where the spheres push on each other, so they change.">The <b>j</b>-components of both spheres</li>
+        <li data-why="Neither sphere&rsquo;s velocity stays the same as a whole: the parts along the line of centres change.">Both components of the sphere that was moving faster</li>
+      </ul>
+      <ol class="ladder"><li>Which direction is across the line of centres?</li><li>Which components does the push leave alone?</li></ol>
+      <div class="solution"><p>The line of centres is along <b>j</b>, so <b>i</b> is across it, and the <b>i</b>-components are unchanged.</p></div>
+    </div>
+  </div>
+</section>
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the paths after back to e</h2>
+    <p>So far you have started with the spheres before the impact and found what happens after. Now turn it round.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the velocities before and {m:e}, find the velocities after and the deflection.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the direction of A after the impact, find {m:e}. From &ldquo;the spheres move off at right angles&rdquo;, find a condition on the masses and {m:e}.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> work with letters, then put in what you know.</p>
+      <ul class="tick">
+        <li>Equal masses, B at rest, A at speed {m:u} and angle {m:alpha}: A has {m:frac(1-e, 2) u cos(alpha)} along and {m:u sin(alpha)} across after the impact, so {m:tan(theta)=frac(2 tan(alpha), 1-e)}, and {m:e=1-frac(2 tan(alpha), tan(theta))}.</li>
+        <li>B starts at rest, so it moves along the line of centres. The two paths after are at right angles exactly when A has nothing left along the line: {m:m_A u cos(alpha)-e m_B u cos(alpha)=0}, so {m:m_A=e m_B}.</li>
+        <li>For equal masses that needs {m:e=1}: a perfectly elastic impact.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: e from the direction after</h3>
+      <p>A smooth sphere A hits an identical smooth sphere B, which is at rest. Before the impact A&rsquo;s path makes 30&deg; with the line of centres; after it, 75&deg;. Find {m:e}.</p>
+      <ol class="steps"><li>{m:tan(75deg)=frac(2 tan(30deg), 1-e)}, so {m:1-e=frac(2*0.57735, 3.7321)=0.30940}.</li><li>{m:e=0.69060}, which is 0.691 to 3 significant figures. It is between 0 and 1, as it must be.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: paths at right angles</h3>
+      <p>A smooth sphere A of mass 1.5 kg hits a smooth sphere B, at rest, obliquely. The coefficient of restitution is 0.6, and after the impact the two spheres move at right angles to each other. Find the mass of B.</p>
+      <ol class="steps"><li>B moves along the line of centres, so A must move straight across it: A&rsquo;s part along the line after is 0.</li><li>Then {m:m_A=e m_B}, so {m:m_B=frac(1.5, 0.6)=2.5} kg.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A smooth sphere A hits an identical smooth sphere B, at rest. A&rsquo;s path makes 40&deg; with the line of centres before the impact and 80&deg; after it. Find {m:e}, to 3 significant figures.</p>
+      <ol class="steps"><li>{m:1-e=frac(2 tan(40deg), tan(80deg))=frac(1.6782, 5.6713)}.</li><li>{m:e=}<span class="blank" data-answers="0.704">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(1.6782, 5.6713)=0.29591}, so {m:e=0.70409}, which is 0.704.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="0.490" data-mode="value">
+      <p class="qtext">A smooth sphere A hits an identical smooth sphere B, which is at rest. Before the impact the path of A makes 20 degrees with the line of centres, and after it 55 degrees, on the same side. Find the coefficient of restitution. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Use {m:tan(theta)=frac(2 tan(alpha), 1-e)}.</li><li>Rearrange for {m:1-e}, then for {m:e}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.510">That is {m:1-e}. Take it away from 1 to find {m:e}.</li>
+      </ul>
+      <div class="solution"><p>{m:1-e=frac(2 tan(20deg), tan(55deg))=frac(0.72794, 1.42815)=0.50971}, so {m:e=0.49029}, which is 0.490.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">A smooth sphere A of mass 3 kilograms hits a smooth sphere B, which is at rest, obliquely. The coefficient of restitution is 0.75. After the impact the two spheres move at right angles to each other. Find the mass of B, in kilograms. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>B moves along the line of centres. What must A&rsquo;s part along the line be after the impact?</li><li>Use {m:m_A=e m_B}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.25">That multiplies the mass of A by {m:e}. The condition is {m:m_A=e m_B}, so divide by {m:e}.</li>
+      </ul>
+      <div class="solution"><p>{m:m_B=frac(m_A, e)=frac(3, 0.75)=4} kilograms.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A smooth sphere hits an identical smooth sphere at rest, obliquely, and afterwards the two move at right angles to each other. What can you say about the impact?</p>
+      <ul class="options">
+        <li data-correct>It is perfectly elastic: the coefficient of restitution is 1</li>
+        <li data-why="With e less than 1 and equal masses, the moving sphere keeps some of its part along the line of centres, so the paths are not at right angles.">The coefficient of restitution can be any value</li>
+        <li data-why="With e equal to 0 the two spheres share their parts along the line of centres equally, so the first sphere keeps half of its part along the line.">The coefficient of restitution is 0</li>
+      </ul>
+      <ol class="ladder"><li>Right angles need the moving sphere to have nothing left along the line of centres.</li><li>Use {m:m_A=e m_B} with equal masses.</li></ol>
+      <div class="solution"><p>With {m:m_A=m_B}, the condition {m:m_A=e m_B} gives {m:e=1}.</p></div>
+    </div>
+    <div class="q" data-answers="0.4" data-mode="value">
+      <p class="qtext">A smooth sphere A of mass 0.8 kilograms hits a smooth sphere B of mass 2 kilograms, which is at rest, obliquely. After the impact the two spheres move at right angles to each other. Find the coefficient of restitution. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The paths are at right angles when A has nothing left along the line of centres.</li><li>Use {m:m_A=e m_B} and solve for {m:e}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.5">That divides the mass of B by the mass of A. The coefficient of restitution is at most 1: divide the mass of A by the mass of B.</li>
+      </ul>
+      <div class="solution"><p>{m:e=frac(m_A, m_B)=frac(0.8, 2)=0.4}.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ali says:</b> two smooth spheres of equal mass collide; B is at rest and A hits it at 10 m s<sup>&minus;1</sup> at 30&deg; to the line of centres, with {m:e=0.5}. &ldquo;Along the line, {m:x+y=10} and {m:y-x=5}, so B moves off at 7.5 m s<sup>&minus;1</sup>.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He used A&rsquo;s whole speed in the along row. Only {m:10 cos(30deg)=8.6603} is along the line of centres, so B moves off at about 6.50 m s<sup>&minus;1</sup></li>
+        <li data-why="The restitution equation has the right shape. The slip is the number put into both equations: the whole speed, not the part along the line.">The restitution equation should be {m:x-y=5}</li>
+        <li data-why="Equal masses do share the momentum equation this way. The slip is that 10 is the whole speed of A, not its part along the line of centres.">Momentum is not conserved along the line of centres</li>
+      </ul>
+      <ol class="ladder"><li>Which part of A&rsquo;s velocity takes part in the direct collision?</li><li>Find that part, then redo the two equations.</li></ol>
+      <div class="solution"><p>Along: {m:10*cos(30deg)=8.6603}. {m:y=frac(8.6603*1.5, 2)=6.4952} m s<sup>&minus;1</sup>.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Beth says:</b> a smooth sphere A hits an identical smooth sphere B, at rest. A has 6 m s<sup>&minus;1</sup> along the line of centres and 4 m s<sup>&minus;1</sup> across it. &ldquo;Across the line, the momentum is shared: A and B each move at 2 m s<sup>&minus;1</sup> across it.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Nothing pushes across the line of centres, so each sphere keeps its own part across it: A keeps 4 and B keeps 0</li>
+        <li data-why="Momentum across the line is conserved for the two together, 4 times the mass before and after, but each sphere keeps its own share because no impulse acts across the line.">The across parts should be multiplied by {m:e}</li>
+        <li data-why="B started from rest. Nothing acts across the line, so B cannot gain any part across it at all.">B should have all 4 across the line, and A none</li>
+      </ul>
+      <ol class="ladder"><li>Which way does the push between the spheres act?</li><li>Can anything change a sphere&rsquo;s part across the line?</li></ol>
+      <div class="solution"><p>The impulse on each sphere is along the line of centres, so A keeps 4 across and B keeps 0: B moves along the line of centres.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Chen says:</b> a sphere moves at 35&deg; to the line of centres before an impact and at 70&deg; to it afterwards, on the same side. &ldquo;The sphere is deflected through 70&deg;.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>70&deg; is the angle of the new path with the line of centres. The path has turned from 35&deg; to 70&deg;, so it is deflected through 35&deg;</li>
+        <li data-why="The angles are added only if the paths are on opposite sides of the line of centres. Here they are on the same side.">The deflection is {m:35+70=105} degrees</li>
+        <li data-why="The angle of deflection is not 90 degrees minus anything here. It is the difference between the angles before and after.">The deflection is {m:90-70=20} degrees</li>
+      </ul>
+      <ol class="ladder"><li>What does the angle of deflection measure?</li><li>Both angles are from the same line, on the same side.</li></ol>
+      <div class="solution"><p>The deflection is {m:70-35=35} degrees.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="4.11" data-mode="value">
+      <p class="qtext">Two smooth spheres of equal mass collide. B is at rest, and A hits it at 8 metres per second with its path at 50 degrees to the line of centres. The coefficient of restitution is 0.6. Find the speed of B immediately after the impact, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find A&rsquo;s part along the line of centres.</li><li>Solve the along row for B.</li></ol>
+      <ul class="wrong">
+        <li data-if="6.4">That uses A&rsquo;s whole speed in the along row. Use its part along the line of centres.</li>
+      </ul>
+      <div class="solution"><p>{m:8*cos(50deg)=5.1423}. {m:y=frac(5.1423*1.6, 2)=4.1138}, which is 4.11 metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="2.68" data-mode="value">
+      <p class="qtext">A smooth sphere A of mass 3 kilograms hits a smooth sphere B of mass 2 kilograms, which is at rest, at 5 metres per second, with its path at 20 degrees to the line of centres. The coefficient of restitution is 0.4. Find the speed of A immediately after the impact, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Fill in the table: copy A&rsquo;s part across, and solve the along row.</li><li>Put A&rsquo;s two parts after together with Pythagoras.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.18">That multiplies A&rsquo;s part across the line by {m:e}. The across part is unchanged.</li>
+      </ul>
+      <div class="solution"><p>Along: {m:5*cos(20deg)=4.6985}. {m:3 x+2 y=3*4.6985} and {m:y-x=0.4*4.6985}, so {m:5 x=4.6985*(3-0.8)} and {m:x=2.0673}. Across: {m:5*sin(20deg)=1.7101}. Speed {m:sqrt(2.0673^2+1.7101^2)=2.6830}, which is 2.68 metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="27.4" data-mode="value">
+      <p class="qtext">Two smooth spheres of equal mass collide. B is at rest, and A hits it with its path at 40 degrees to the line of centres. The coefficient of restitution is 0.3. Find the angle through which the path of A is deflected, in degrees. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the angle of A&rsquo;s path after with the line of centres.</li><li>Take away the angle before.</li></ol>
+      <ul class="wrong">
+        <li data-if="67.4">That is the angle of A&rsquo;s new path with the line of centres. Take away the 40 degrees it made before.</li>
+      </ul>
+      <div class="solution"><p>{m:tan(theta)=frac(2 tan(40deg), 1-0.3)=2.3975}, so {m:theta=67.358}, and the deflection is {m:67.358-40=27.358}, which is 27.4 degrees.</p></div>
+    </div>
+    <div class="q" data-answers="4.12" data-mode="value">
+      <p class="qtext">Smooth spheres A, of mass 1 kilogram, and B, of mass 2 kilograms, collide when the line of centres is parallel to <b>j</b>, with B in the <b>j</b> direction from A. Before the impact A has velocity (&minus;2<b>i</b> + 6<b>j</b>) metres per second and B has velocity (<b>i</b> &minus; 3<b>j</b>) metres per second. The coefficient of restitution is 0.6. Find the speed of A immediately after the impact, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Keep the <b>i</b>-components. Solve the <b>j</b>-components with momentum and restitution.</li><li>Find the magnitude of A&rsquo;s velocity after.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.79">That multiplies A&rsquo;s speed before by {m:e}. The <b>i</b>-component is across the line of centres and is not changed.</li>
+      </ul>
+      <div class="solution"><p>Momentum: {m:1*6+2*(-3)=x+2 y=0}. Restitution: {m:y-x=0.6*(6-(-3))=5.4}. So {m:3 y=5.4}, {m:y=1.8} and {m:x=-3.6}. A has (&minus;2<b>i</b> &minus; 3.6<b>j</b>), of speed {m:sqrt(2^2+3.6^2)=sqrt(16.96)=4.1183}, which is 4.12 metres per second.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Two smooth spheres have an oblique impact with a coefficient of restitution less than 1. Where is the kinetic energy lost?</p>
+      <ul class="options">
+        <li data-correct>Only in the parts of the velocities along the line of centres</li>
+        <li data-why="The parts across the line of centres are unchanged, so they carry the same kinetic energy before and after.">Only in the parts across the line of centres</li>
+        <li data-why="The parts across the line keep their kinetic energy. The loss is the same as in the direct collision along the line.">Equally in both directions</li>
+      </ul>
+      <ol class="ladder"><li>Which parts of the velocities change?</li><li>Kinetic energy splits into the two parts, because they are at right angles.</li></ol>
+      <div class="solution"><p>Only the parts along the line of centres change, so all of the loss is there: it is the loss in the direct collision along the line.</p></div>
+    </div>
+  </div>
+</section>
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement. Give answers that are not exact to 3 significant figures.</p>
+    <h3>Question 1 (7 marks)</h3>
+    <p>Two smooth spheres A and B, of equal radius, lie on a smooth horizontal surface. A has mass {m:m} and B has mass {m:2 m}. B is at rest. A moves with speed {m:u} and strikes B. Immediately before the impact, the direction of motion of A makes an angle {m:alpha} with the line of centres. The coefficient of restitution between the spheres is {m:e}. Immediately after the impact, the direction of motion of A makes an angle {m:theta} with the line of centres.</p>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext"><b>(a)</b> [4 marks] Show that {m:tan(theta)=frac(3 tan(alpha), 1-2 e)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Write momentum and restitution along the line of centres, and solve for A&rsquo;s part along the line after.</li><li>A&rsquo;s part across the line is unchanged. Divide the across part by the along part.</li></ol>
+      <div class="solution">
+        <p>Along the line of centres: {m:m u cos(alpha)=m x+2 m y} and {m:y-x=e u cos(alpha)}. So {m:u cos(alpha)=x+2(x+e u cos(alpha))}, {m:3 x=u cos(alpha)(1-2 e)} and {m:x=frac(1, 3) u cos(alpha)(1-2 e)}. Across the line, A keeps {m:u sin(alpha)}. So {m:tan(theta)=frac(u sin(alpha), frac(1, 3) u cos(alpha)(1-2 e))=frac(3 tan(alpha), 1-2 e)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for momentum along the line of centres with {m:u cos(alpha)} and the masses {m:m} and {m:2 m}</li><li><b>M1</b> for restitution along the line of centres with {m:e u cos(alpha)}</li><li><b>B1</b> for A&rsquo;s part across the line unchanged, {m:u sin(alpha)}</li><li><b>A1</b> for reaching the given result with correct working</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="76.6" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Given that {m:alpha=35} degrees and {m:e=0.25}, find the angle between the paths of A and B immediately after the impact, in degrees. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Which way does B move after the impact?</li><li>Use the result of part (a) for the direction of A.</li></ol>
+      <ul class="wrong">
+        <li data-if="41.6">That is the angle through which A is deflected. B moves along the line of centres, so the angle between the two paths is {m:theta} itself.</li>
+      </ul>
+      <div class="solution">
+        <p>B moves along the line of centres, so the angle between the paths is {m:theta}. {m:tan(theta)=frac(3 tan(35deg), 0.5)=4.2012}, so {m:theta=76.611}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:tan(theta)=frac(3 tan(35deg), 0.5)} and B moving along the line of centres</li><li><b>A1</b> for 76.6</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.5" data-mode="value" data-marks="1">
+      <p class="qtext"><b>(c)</b> [1 mark] State the value of {m:e} for which A and B move at right angles to each other after the impact. Type the answer exactly, then open the mark scheme.</p>
+      <ol class="ladder"><li>Right angles need A to have nothing left along the line of centres.</li><li>For which {m:e} is A&rsquo;s part along the line, from part (a), zero?</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That is the value for spheres of equal mass. Here B has twice the mass of A.</li>
+      </ul>
+      <div class="solution">
+        <p>A&rsquo;s part along the line is {m:frac(1, 3) u cos(alpha)(1-2 e)}, which is 0 when {m:e=frac(1, 2)}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:e=0.5}</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (7 marks)</h3>
+    <p>Two smooth spheres A and B, of equal mass and equal radius, are on a smooth horizontal table. B is at rest. A strikes B with its direction of motion at 20&deg; to the line of centres. As a result of the impact, the direction of motion of A is turned through 40&deg;.</p>
+    <div class="q" data-answers="0.580" data-mode="value" data-marks="4">
+      <p class="qtext"><b>(a)</b> [4 marks] Find the coefficient of restitution between the spheres. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>After the impact the angle between A&rsquo;s path and the line of centres is the angle before plus the 40 degrees it turned through.</li><li>Use momentum and restitution along the line, A&rsquo;s unchanged part across it, and the tangent of the angle after.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.420">That is {m:1-e}. Take it away from 1 to find {m:e}.</li>
+      </ul>
+      <div class="solution">
+        <p>With A&rsquo;s speed {m:u}: along the line after, A has {m:frac(1, 2) u cos(20deg)(1-e)}; across, {m:u sin(20deg)}. Its path after makes 60&deg; with the line, so {m:tan(60deg)=frac(2 tan(20deg), 1-e)}, {m:1-e=frac(0.72794, 1.73205)=0.42028} and {m:e=0.57972}.</p>
+        <ul class="markscheme"><li><b>M1</b> for momentum and restitution along the line of centres</li><li><b>B1</b> for A&rsquo;s part across the line unchanged</li><li><b>M1</b> for {m:tan(60deg)} as the part across over the part along</li><li><b>A1</b> for 0.580</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.293" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the fraction of the kinetic energy of A that is lost in the impact. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Only the parts along the line of centres lose kinetic energy.</li><li>Write the energy lost in terms of A&rsquo;s part along the line before, then divide by A&rsquo;s kinetic energy before.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.664">That is {m:1-e^2}, the fraction lost if the whole velocity took part. Only A&rsquo;s part along the line of centres does, and it is shared with B.</li>
+      </ul>
+      <div class="solution">
+        <p>With each mass {m:m}: along the line, A goes from {m:u cos(20deg)} to {m:frac(1, 2) u cos(20deg)(1-e)}, and B from 0 to {m:frac(1, 2) u cos(20deg)(1+e)}; the across parts do not change. The energy lost is {m:frac(1, 2) m u^2 cos^2(20deg)(1-frac((1-e)^2+(1+e)^2, 4))=frac(1, 4) m u^2 cos^2(20deg)(1-e^2)}. Divided by {m:frac(1, 2) m u^2}: {m:frac(1, 2) cos^2(20deg)(1-e^2)=0.29313}. With the rounded {m:e=0.580} it is 0.29299: 0.293 either way.</p>
+        <ul class="markscheme"><li><b>M1</b> for the kinetic energy after from both spheres, with A&rsquo;s part across the line unchanged</li><li><b>M1</b> for dividing the energy lost by A&rsquo;s kinetic energy before</li><li><b>A1</b> for 0.293</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (8 marks)</h3>
+    <p>Two smooth spheres A and B, of equal radius, have masses 3 kg and 1 kg. They collide on a smooth horizontal surface when their line of centres is parallel to <b>i</b>, with B in the <b>i</b> direction from A. Immediately before the impact A has velocity (5<b>i</b> + <b>j</b>) m s<sup>&minus;1</sup> and B has velocity (&minus;2<b>i</b> + 4<b>j</b>) m s<sup>&minus;1</sup>. The coefficient of restitution between the spheres is 0.5.</p>
+    <div class="q" data-answers="5.875" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the <b>i</b>-component of the velocity of B immediately after the impact, in metres per second. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The <b>i</b>-components are along the line of centres: write momentum and restitution with them.</li><li>Keep the sign of B&rsquo;s <b>i</b>-component before.</li></ol>
+      <ul class="wrong">
+        <li data-if="5.375">That gives B&rsquo;s <b>i</b>-component before as +2. B is moving towards A, so it is &minus;2.</li>
+      </ul>
+      <div class="solution">
+        <p>Momentum: {m:3*5+1*(-2)=3 x+y}, so {m:3 x+y=13}. Restitution: {m:y-x=0.5*(5-(-2))=3.5}. So {m:4 x=9.5}, {m:x=2.375} and {m:y=5.875}.</p>
+        <ul class="markscheme"><li><b>M1</b> for momentum with the <b>i</b>-components</li><li><b>M1</b> for restitution with the <b>i</b>-components</li><li><b>A1</b> for 5.875</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="7.875" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the magnitude of the impulse on B in the impact, in newton seconds. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The impulse is the mass times the change in velocity.</li><li>Only the <b>i</b>-component changes.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.875">That takes 2 away from B&rsquo;s new <b>i</b>-component as if it had been +2 before. It was &minus;2, so the change is the sum.</li>
+      </ul>
+      <div class="solution">
+        <p>B&rsquo;s <b>j</b>-component stays 4, so <b>I</b> = {m:1*(5.875-(-2))=7.875}<b>i</b> N s, of magnitude 7.875 N s.</p>
+        <ul class="markscheme"><li><b>M1</b> for the mass times the change in B&rsquo;s velocity</li><li><b>A1</b> for 7.875</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="13.78125" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the kinetic energy lost in the impact, in joules. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the total kinetic energy before and after, using both components of each velocity.</li><li>Take the energy after away from the energy before.</li></ol>
+      <ul class="wrong">
+        <li data-if="-13.78125">That has the right size but the wrong sign. Energy is lost, so the amount lost is before minus after.</li>
+      </ul>
+      <div class="solution">
+        <p>Before: {m:frac(1, 2)*3*(5^2+1^2)+frac(1, 2)*1*(2^2+4^2)=39+10=49} J. After: A has (2.375<b>i</b> + <b>j</b>) and B has (5.875<b>i</b> + 4<b>j</b>), so {m:frac(1, 2)*3*(2.375^2+1^2)+frac(1, 2)*1*(5.875^2+4^2)=9.9609375+25.2578125=35.21875} J. Lost: {m:49-35.21875=13.78125} J.</p>
+        <ul class="markscheme"><li><b>M1</b> for the kinetic energy before with both components</li><li><b>M1</b> for the kinetic energy after with the <b>j</b>-components unchanged</li><li><b>A1</b> for 13.78125</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (7 marks)</h3>
+    <p>Two smooth spheres A and B, each of mass 0.5 kg and of equal radius, move on a smooth horizontal surface and collide. Immediately before the impact, A moves at 6 m s<sup>&minus;1</sup> at 60&deg; to the line of centres, and B moves at 2 m s<sup>&minus;1</sup> along the line of centres towards A. The coefficient of restitution between the spheres is 0.5.</p>
+    <figure class="figure-lg">{fig:oblique-impact-spheres-q-both}<figcaption>The two spheres at the moment of impact, with their velocities immediately before it.</figcaption></figure>
+    <div class="q" data-answers="1.75" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the speed of B immediately after the impact, in metres per second. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>B has no part across the line of centres before, so none after: its speed is its part along the line.</li><li>Write momentum and restitution along the line, with B&rsquo;s part before negative.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.75">That gives B&rsquo;s part before as +2. B moves towards A, so with the direction from A to B positive it is &minus;2.</li>
+      </ul>
+      <div class="solution">
+        <p>A&rsquo;s part along the line: {m:6*cos(60deg)=3}. Momentum: {m:0.5*3+0.5*(-2)=0.5 x+0.5 y}, so {m:x+y=1}. Restitution: {m:y-x=0.5*(3-(-2))=2.5}. So {m:y=1.75} and {m:x=-0.75}.</p>
+        <ul class="markscheme"><li><b>M1</b> for momentum along the line of centres with {m:6 cos(60deg)} and &minus;2</li><li><b>M1</b> for restitution along the line of centres</li><li><b>A1</b> for 1.75</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="5.25" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the speed of A immediately after the impact, in metres per second. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>A keeps its part across the line of centres.</li><li>Put A&rsquo;s two parts after together with Pythagoras.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That is A&rsquo;s speed before the impact. Its part along the line of centres has changed.</li>
+      </ul>
+      <div class="solution">
+        <p>Across: {m:6*sin(60deg)=5.1962}, with square 27. Speed {m:sqrt(0.75^2+27)=sqrt(27.5625)=5.25} m s<sup>&minus;1</sup>.</p>
+        <ul class="markscheme"><li><b>M1</b> for Pythagoras with {m:6 sin(60deg)} and A&rsquo;s part along the line after</li><li><b>A1</b> for 5.25</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="38.2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find the angle through which the direction of motion of A is deflected, in degrees. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>A&rsquo;s part along the line after is negative, so its path makes more than 90 degrees with the positive direction of the line of centres.</li><li>Take the angle before away from the angle after.</li></ol>
+      <ul class="wrong">
+        <li data-if="98.2">That is the angle of A&rsquo;s new path with the line of centres. Take away the 60 degrees it made before.</li>
+      </ul>
+      <div class="solution">
+        <p>With the negative direction of the line, A&rsquo;s path makes {m:tan^(-1)(frac(5.1962, 0.75))=81.787} degrees, so {m:theta=180-81.787=98.213}. Deflection: {m:98.213-60=38.213}.</p>
+        <ul class="markscheme"><li><b>M1</b> for A&rsquo;s direction after, with the obtuse angle {m:theta}, and the difference with 60 degrees</li><li><b>A1</b> for 38.2</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Modelling assumptions</h2>
+    <p>Every answer on this page comes from a model: a simplified description of the real situation. Here is what each assumption means, and what changes if it fails.</p>
+    <ul class="tick">
+      <li><b>Smooth spheres.</b> There is no friction between the spheres, so they push only along the line of centres and the parts across it are unchanged. Real balls rub a little where they touch, which sets them spinning and moves some momentum across the line.</li>
+      <li><b>Equal radius.</b> The spheres are the same size, as every board sets them. With different sizes the line of centres is still the direction of the push, but it is found differently from the paths.</li>
+      <li><b>A smooth table.</b> Nothing else acts along the table during the impact, so momentum is conserved in both directions.</li>
+      <li><b>The impact is instant.</b> The spheres touch for a very short time, and the line of centres does not move while they do.</li>
+      <li><b>One coefficient of restitution.</b> The same {m:e} is used whatever the speeds and angles. Real balls bounce a little differently at different speeds.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the push is along the line of centres.</b> A smooth surface pushes only at right angles to itself. Where two spheres touch, the surface of each is at right angles to its radius, and both radii lie on the line of centres. So the only push between them is along that line.</li>
+      <li><b>Why the across parts do not change.</b> No impulse acts across the line of centres, so neither sphere&rsquo;s momentum across that line changes, and with its mass the same, neither does its velocity across it. It is the same reason a smooth wall leaves the part along it alone.</li>
+      <li><b>Why the along parts are a direct collision.</b> Along the line of centres, the spheres do not &ldquo;know&rdquo; that anything is happening sideways. The two equations of the head-on collision in Part 1, momentum and restitution, hold with the parts along the line in place of the velocities.</li>
+      <li><b>Why the table is enough.</b> Two directions at right angles do not affect each other. Each row of the table can be done on its own, and Pythagoras and the tangent put each column back together.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Using whole speeds in the momentum or restitution equation. Only the parts along the line of centres go in.</li>
+      <li>Changing the parts across the line of centres, or sharing them between the spheres. Each sphere keeps its own.</li>
+      <li>Giving a sphere that was at rest a part across the line of centres. It moves off along the line.</li>
+      <li>Splitting a velocity along a sphere&rsquo;s path instead of along and across the line of centres.</li>
+      <li>Taking the angle of the new path as the angle of deflection. Take away the angle before.</li>
+      <li>Not using one positive direction along the line: a sphere moving towards A has a negative part.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Two-body oblique collisions are a starting point for scattering in physics, where the paths of particles after a collision are read to learn what happened, and for models of gas molecules in physical chemistry and chemical engineering. You may meet them in simulation and computer games, which decide how objects bounce off each other, and engineering courses often use cue sports as the standard worked example.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="oblique-impact-spheres">
+      <li><label><input type="checkbox"> find the line of centres at the moment of impact, and explain why smooth spheres push only along it</label></li>
+      <li><label><input type="checkbox"> split each velocity along and across the line of centres, and fill in a table of components</label></li>
+      <li><label><input type="checkbox"> explain why each sphere&rsquo;s part across the line of centres does not change</label></li>
+      <li><label><input type="checkbox"> use momentum and restitution along the line of centres, with one positive direction</label></li>
+      <li><label><input type="checkbox"> find both velocities after the impact, with one sphere at rest or both moving</label></li>
+      <li><label><input type="checkbox"> find the angle of deflection, the impulse and the kinetic energy lost</label></li>
+      <li><label><input type="checkbox"> do the same with velocities in <b>i</b> and <b>j</b></label></li>
+      <li><label><input type="checkbox"> work backwards from the directions after the impact to {m:e}, or to a condition on the masses</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>

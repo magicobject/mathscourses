@@ -325,6 +325,14 @@ export const SAMPLES = {
     afterLabels: ['v_1', 'v_2'],
     ...meta('oc'),
   }),
+  obliqueImpactSpheres: () => obliqueImpact({
+    kind: 'spheres',
+    spheres: [
+      { label: 'A', mass: '2m', before: { angle: 40, label: 'u', angleLabel: 'α' }, after: { angle: 75, label: 'v_A', angleLabel: 'θ' } },
+      { label: 'B', mass: 'm', before: null, after: { angle: 0, label: 'v_B' } },
+    ],
+    ...meta('osp'),
+  }),
   referenceCircle: () => referenceCircle({
     points: [{ angle: 50, shadowLabel: 'x' }],
     angleLabel: 'ωt',
