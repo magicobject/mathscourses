@@ -1,0 +1,58 @@
+// Glossary entries owned by the simple-harmonic-motion topic (src/pages/courses/further-mechanics/simple-harmonic-motion.html).
+// A term taught by two topics is defined once, in the earlier topic; later topics link to it with {term:id}.
+export const GLOSSARY_ENTRIES = [
+  {
+    id: 'simple-harmonic-motion',
+    term: 'Simple harmonic motion',
+    strand: 'fm-variable',
+    def: 'Motion along a line in which the acceleration always points towards a fixed point O and is proportional to the distance from O. In symbols, the second derivative of x with respect to t is minus omega squared times x, where omega is a positive constant.',
+    example: 'If the second derivative of x is −9x, the motion is simple harmonic with omega = 3 radians per second, and the period is 2π/3 seconds.',
+    watch: 'The minus sign means the acceleration points towards O. It does not mean the particle is slowing down: it speeds up whenever it moves towards O.',
+    see: ['amplitude', 'centre-of-oscillation', 'angular-frequency'],
+  },
+  {
+    id: 'amplitude',
+    term: 'Amplitude',
+    strand: 'fm-variable',
+    def: 'The greatest distance of an oscillating particle from the centre of oscillation: the distance from the centre to either end of the motion. This course writes it a; OCR MEI writes A.',
+    example: 'A particle that swings between two points 1.2 metres apart has amplitude 0.6 metres.',
+    watch: 'The amplitude is half the distance between the ends, not the whole distance.',
+    see: ['simple-harmonic-motion', 'centre-of-oscillation'],
+  },
+  {
+    id: 'centre-of-oscillation',
+    term: 'Centre of oscillation',
+    strand: 'fm-variable',
+    def: 'The fixed point O that a particle in simple harmonic motion moves back and forth about: halfway between the ends, where the acceleration is zero and the speed is greatest.',
+    example: 'A particle that moves between points 2 metres and 3 metres from a wall has its centre of oscillation 2.5 metres from the wall.',
+    watch: 'Measure the displacement x from the centre, not from an end or from some other fixed point.',
+    see: ['simple-harmonic-motion', 'amplitude'],
+  },
+  {
+    id: 'period-of-oscillation',
+    term: 'Period of an oscillation',
+    strand: 'fm-variable',
+    def: 'The time for one complete oscillation: from any point, all the way round the motion and back to the same point moving the same way. In simple harmonic motion it is 2π divided by omega, whatever the amplitude.',
+    example: 'With omega = 4 radians per second the period is 2π/4, about 1.57 seconds.',
+    watch: 'The time from one end to the other is half a period, not a whole one.',
+    see: ['frequency', 'angular-frequency'],
+  },
+  {
+    id: 'frequency',
+    term: 'Frequency',
+    strand: 'fm-variable',
+    def: 'The number of complete oscillations each second: one divided by the period, or omega divided by 2π.',
+    example: 'A period of 0.25 seconds is a frequency of 4 oscillations per second.',
+    watch: 'Frequency and angular frequency are different: the angular frequency is 2π times the frequency.',
+    see: ['period-of-oscillation', 'angular-frequency'],
+  },
+  {
+    id: 'angular-frequency',
+    term: 'Angular frequency',
+    strand: 'fm-variable',
+    def: 'The constant omega in simple harmonic motion, in radians per second. It is the angular speed of the point on the reference circle whose shadow makes the motion, although nothing in the motion itself turns.',
+    example: 'If the second derivative of x is −25x, the angular frequency is 5 radians per second.',
+    watch: 'The number in the defining equation is omega squared, so take its square root to get omega.',
+    see: ['simple-harmonic-motion', 'period-of-oscillation', 'frequency'],
+  },
+];

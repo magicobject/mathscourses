@@ -1,0 +1,754 @@
+<main class="book strand-fm-momentum" data-calc="scientific" data-book-page="topic" data-topic="momentum-impulse">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Momentum, impulse and collisions &middot; Part 1</span>
+      <h1>Momentum and impulse in a straight line</h1>
+      <p class="lead">A tennis ball hits a wall and comes straight back. A fielder catches a hard ball and feels a sting. A hammer drives in a nail. In each, something has been pushed hard for a very short time, and the motion changes. Two ideas describe it. Momentum says how much motion a body has. Impulse says how much push it has been given. This page shows how to find each one, why the impulse equals the change in momentum, and what happens when a body bounces back.</p>
+      <p class="where-use"><b>Where you will use this:</b> in collisions in a line, where the impulses on two bodies are equal and opposite, and in work and impulse from a variable force, where the area under a graph becomes an integral.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Mechanics</a> <span aria-hidden="true">/</span> <span>Momentum and impulse in a straight line</span></nav>
+    {page-facts}
+    <p><b>Which way is positive?</b> Everything on this page happens along one straight line. Before the first equation, say which direction is positive. A velocity, a momentum, a force and an impulse are then positive in that direction and negative the other way. A negative answer means &ldquo;the other way&rdquo;, and the figures show the positive direction as an arrow.</p>
+    <p><b>The letters on this page.</b> {m:m} is a mass in kilograms. {m:u} is the velocity at the start and {m:v} the velocity at the end, in metres per second. {m:F} is a constant force in newtons, or the average force during an impact, {m:t} is the time it acts in seconds, and {m:I} is the impulse. In a rebound the velocity {m:v} after has the opposite sign to the velocity {m:u} before.</p>
+    {/page-facts}
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">A resultant force of 18 newtons acts on a particle of mass 4.5 kilograms. Find its acceleration, in metres per second squared. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Newton&rsquo;s second law says that the resultant force equals the mass times the acceleration.</li><li>Divide the force by the mass.</li></ol>
+      <ul class="wrong">
+        <li data-if="81">That multiplies the force by the mass. The acceleration is the force divided by the mass: {m:a=frac(F, m)}.</li>
+      </ul>
+      <div class="solution"><p>{m:a=frac(F, m)=frac(18, 4.5)=4} metres per second squared.</p></div>
+    </div>
+    <div class="q" data-answers="17" data-mode="value">
+      <p class="qtext">A particle moves in a straight line with a constant acceleration of 2 metres per second squared. At one moment its speed is 5 metres per second. Find its speed 6 seconds later, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Use {m:v=u+at}.</li><li>Here {m:u} is the speed at the first moment, and {m:t} is the time between the two moments.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">That is {m:a t}, the speed gained. Add the speed it already had, {m:u}.</li>
+      </ul>
+      <div class="solution"><p>{m:v=u+at=5+2*6=17} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="0.45" data-mode="value">
+      <p class="qtext">Change 450 grams to kilograms. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>There are 1000 grams in a kilogram.</li><li>To change grams to kilograms, divide by 1000.</li></ol>
+      <ul class="wrong">
+        <li data-if="450000">That multiplies by 1000. A gram is smaller than a kilogram, so the number of kilograms is smaller than the number of grams.</li>
+        <li data-if="4.5">That divides by 100. There are 1000 grams in a kilogram.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(450, 1000)=0.45} kilograms.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="-7.5" data-mode="value">
+      <p class="qtext">Work out {m:0.5*(-8)-0.5*7}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Work out each product first, with its sign.</li><li>{m:0.5*(-8)} is negative, and taking away {m:0.5*7} makes it more negative.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.5">That treats {m:-8} as 8, so the two products nearly cancel. A negative number times a positive number is negative.</li>
+      </ul>
+      <div class="solution"><p>{m:0.5*(-8)-0.5*7=-4-3.5=-7.5}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>1. Momentum: mass times velocity, with a sign</h2>
+    <p><b>An example first.</b> A trolley of mass 3 kilograms moves along a straight track to the right at 4 metres per second. Call right the positive direction. Its velocity is {m:4}, and its {term:momentum|momentum} is mass times velocity: {m:3*4=12} kilogram metres per second. If the trolley moves to the left at the same speed, its velocity is {m:-4}, and its momentum is {m:3*(-4)=-12} kilogram metres per second. The size is the same. The sign says which way it is going.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the momentum of a body of mass {m:m} and velocity {m:v} is {m:m v}.</p>
+      <ul class="tick">
+        <li>Its unit is the kilogram metre per second (kg m s<sup>&minus;1</sup>).</li>
+        <li>Along a line it has a sign, because the velocity has a sign: positive in the positive direction, negative the other way.</li>
+        <li>The mass must be in kilograms. Change grams to kilograms first.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:momentum-impulse-trolleys}<figcaption>Two trolleys on a track. Right is positive, so the velocity of A is positive and the velocity of B is negative.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: two trolleys</h3>
+      <p>Trolley A has mass 2.5 kg and moves to the right at 6 m s<sup>&minus;1</sup>. Trolley B has mass 4 kg and moves to the left at 3 m s<sup>&minus;1</sup>. Right is positive. Find the momentum of each, and their total.</p>
+      <ol class="steps"><li>A moves to the right, so its velocity is {m:6}. Its momentum is {m:m v=2.5*6=15} kilogram metres per second.</li><li>B moves to the left, so its velocity is {m:-3}. Its momentum is {m:m v=4*(-3)=-12} kilogram metres per second.</li><li>The total is {m:15+(-12)=3} kilogram metres per second.</li></ol>
+      <p>A positive total means the pair has momentum to the right overall. B is slower, but it is heavier, so its momentum is not much smaller than A&rsquo;s.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a mass in grams</h3>
+      <p>A hockey ball has mass 160 grams and moves at 25 m s<sup>&minus;1</sup> in the positive direction. Find its momentum.</p>
+      <ol class="steps"><li>Change the mass to kilograms: {m:frac(160, 1000)=0.16} kilograms.</li><li>The momentum is {m:m v=0.16*25=4} kilogram metres per second.</li></ol>
+      <p>Using 160 instead of 0.16 would give 4000, which is a thousand times too large.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A truck of mass 800 kg moves to the left at 5 m s<sup>&minus;1</sup>. A motorbike of mass 200 kg moves to the right at 12 m s<sup>&minus;1</sup>. Right is positive. Find the momentum of each.</p>
+      <ol class="steps"><li>The truck moves to the left, so its velocity is {m:-5}. Its momentum is {m:800*(-5)=}<span class="blank" data-answers="-4000">___</span> kilogram metres per second.</li><li>The motorbike moves to the right, so its velocity is {m:12}. Its momentum is {m:200*12=}<span class="blank" data-answers="2400">___</span> kilogram metres per second.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:800*(-5)=-4000} and {m:200*12=2400}, both in kilogram metres per second. The truck&rsquo;s momentum is negative because it moves in the negative direction.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: momentum</h2>
+    <div class="q" data-answers="18000" data-mode="value">
+      <p class="qtext">A van of mass 1200 kilograms travels at 15 metres per second in the positive direction. Find its momentum, in kilogram metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Momentum is mass times velocity.</li><li>The mass is already in kilograms.</li></ol>
+      <ul class="wrong">
+        <li data-if="80">That is {m:frac(1200, 15)}. Momentum is the mass multiplied by the velocity, not divided.</li>
+      </ul>
+      <div class="solution"><p>{m:m v=1200*15=18000} kilogram metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="-2.8" data-mode="value">
+      <p class="qtext">A ball of mass 0.4 kilograms moves to the left at 7 metres per second. Right is positive. Find its momentum, in kilogram metres per second, with its sign. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Left is the negative direction, so write the velocity with a minus sign.</li><li>Multiply the mass by that velocity.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.8">That is the size of the momentum, without its sign. The ball moves to the left, and left is negative, so the momentum is negative.</li>
+      </ul>
+      <div class="solution"><p>The velocity is {m:-7}, so {m:m v=0.4*(-7)=-2.8} kilogram metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">A stone has mass 250 grams and moves at 12 metres per second in the positive direction. Find its momentum, in kilogram metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Change the mass to kilograms first.</li><li>There are 1000 grams in a kilogram, so divide by 1000.</li></ol>
+      <ul class="wrong">
+        <li data-if="3000">That uses 250 without changing grams to kilograms. Divide by 1000 first.</li>
+      </ul>
+      <div class="solution"><p>{m:m v=0.25*12=3} kilogram metres per second.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Particle P has mass 3 kg and moves to the left at 8 m s<sup>&minus;1</sup>. Particle Q has mass 6 kg and moves to the right at 5 m s<sup>&minus;1</sup>. Right is positive. Which statement is correct?</p>
+      <ul class="options">
+        <li data-correct>Q has the momentum of greater size</li>
+        <li data-why="P is faster, but Q has twice the mass. The size of the momentum of P is 3 &times; 8 = 24, and for Q it is 6 &times; 5 = 30.">P has the momentum of greater size, because it is moving faster</li>
+        <li data-why="Moving does not make momenta equal. They are 3 &times; 8 = 24 and 6 &times; 5 = 30 in size.">The two momenta are the same size, because both particles are moving</li>
+      </ul>
+      <ol class="ladder"><li>Find the momentum of each particle, with its sign.</li><li>To compare sizes, ignore the minus sign. It shows direction, not size.</li></ol>
+      <div class="solution"><p>The momentum of P is {m:3*(-8)=-24} and the momentum of Q is {m:6*5=30}, in kilogram metres per second. The size of {m:-24} is 24, which is less than 30.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>2. Impulse: a force acting for a time</h2>
+    <p><b>An example first.</b> A constant force of 16 newtons pushes a block of ice for 3 seconds. The push is bigger if the force is bigger, and bigger if it lasts longer. Multiply the two: {m:16*3=48}. This is the {term:impulse|impulse} of the force, 48 newton seconds, in the direction of the push.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a constant force {m:F} acting for a time {m:t} has an impulse {m:I=F t}.</p>
+      <ul class="tick">
+        <li>Its unit is the {term:newton-second|newton second} (N s).</li>
+        <li>It has the direction of the force, so it has a sign: the impulse of a force in the negative direction is negative.</li>
+        <li>The time must be in seconds. One millisecond is a thousandth of a second, so 5 milliseconds is 0.005 seconds.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:momentum-impulse-sledge-push}<figcaption>A sledge on level ice. The push of 35 N acts for 4 seconds, so its impulse is the force times the time.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a push for a time</h3>
+      <p>A constant horizontal force of 35 N pushes a sledge for 4 s. Find the impulse of the force.</p>
+      <ol class="steps"><li>{m:I=F t=35*4=140} N s.</li></ol>
+      <p>The impulse is 140 newton seconds, in the direction of the push. The weight and the reaction at right angles to the motion have impulses too, but they cancel each other.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a force in the negative direction</h3>
+      <p>A cyclist brakes. The brake gives a constant force of 60 N to the left for 0.5 s. Right is positive. Find the impulse of the brake force.</p>
+      <ol class="steps"><li>The force is to the left, so it is {m:-60} N.</li><li>{m:I=F t=(-60)*0.5=-30} N s.</li></ol>
+      <p>The negative sign means the impulse is to the left.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a time in milliseconds</h3>
+      <p>A golf club hits a ball with an average force of 900 N for 15 milliseconds. Find the impulse.</p>
+      <ol class="steps"><li>Change the time to seconds: 15 milliseconds is {m:frac(15, 1000)=0.015} s.</li><li>{m:I=F t=900*0.015=13.5} N s.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A rope pulls a barge with a constant force of 250 N for 12 s. Later, a different force of 600 N acts on it for 40 milliseconds. Find the impulse of each force.</p>
+      <ol class="steps"><li>The first impulse is {m:I=250*12=}<span class="blank" data-answers="3000">___</span> N s.</li><li>The second time in seconds is {m:frac(40, 1000)=0.04}. The second impulse is {m:I=600*0.04=}<span class="blank" data-answers="24">___</span> N s.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:250*12=3000} N s and {m:600*0.04=24} N s.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: impulse</h2>
+    <div class="q" data-answers="270" data-mode="value">
+      <p class="qtext">A constant force of 45 newtons acts for 6 seconds. Find the impulse of the force, in newton seconds. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Impulse is force times time.</li><li>Both quantities are already in newtons and seconds.</li></ol>
+      <ul class="wrong">
+        <li data-if="7.5">That is {m:frac(45, 6)}. Impulse is the force multiplied by the time, not divided.</li>
+      </ul>
+      <div class="solution"><p>{m:I=F t=45*6=270} N s.</p></div>
+    </div>
+    <div class="q" data-answers="16" data-mode="value">
+      <p class="qtext">A constant force of 800 newtons acts on a ball for 20 milliseconds. Find the impulse of the force, in newton seconds. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Change the time to seconds first.</li><li>A millisecond is a thousandth of a second.</li></ol>
+      <ul class="wrong">
+        <li data-if="16000">That uses 20 as the time in seconds. 20 milliseconds is 0.02 seconds.</li>
+      </ul>
+      <div class="solution"><p>20 milliseconds is 0.02 seconds, so {m:I=800*0.02=16} N s.</p></div>
+    </div>
+    <div class="q" data-answers="-165" data-mode="value">
+      <p class="qtext">A constant force of 55 newtons acts to the left for 3 seconds. Right is positive. Find the impulse of the force, in newton seconds, with its sign. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The force is to the left, and left is negative.</li><li>Multiply the force, with its sign, by the time.</li></ol>
+      <ul class="wrong">
+        <li data-if="165">That is the size of the impulse. The force acts to the left, which is the negative direction, so the impulse is negative.</li>
+      </ul>
+      <div class="solution"><p>{m:I=F t=(-55)*3=-165} N s.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these is a unit of impulse?</p>
+      <ul class="options">
+        <li data-correct>newton seconds (N s)</li>
+        <li data-why="The newton is the unit of force. Impulse is a force times a time, so its unit includes a second.">newtons (N)</li>
+        <li data-why="A newton metre is a force times a distance. That is the unit of work or of a moment, not of impulse.">newton metres (N m)</li>
+      </ul>
+      <ol class="ladder"><li>Impulse is force times time.</li><li>What are the units of force and of time?</li></ol>
+      <div class="solution"><p>Impulse is a force (in newtons) times a time (in seconds), so its unit is the newton second.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>3. Impulse equals the change in momentum</h2>
+    <p><b>An example first.</b> A cart of mass 8 kilograms is at rest on a smooth horizontal track. A constant horizontal force of 15 newtons pushes it for 4 seconds. By Newton&rsquo;s second law its acceleration is {m:frac(15, 8)=1.875} metres per second squared, so its speed after 4 seconds is {m:0+1.875*4=7.5} metres per second. Its momentum has gone from 0 to {m:8*7.5=60} kilogram metres per second: a change of 60. The impulse of the force is {m:15*4=60} newton seconds. The two are equal.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the {term:impulse-momentum-principle|impulse&ndash;momentum principle}. The impulse of the resultant force on a body equals the change in its momentum:</p>
+      <p>{md:I=m v-m u}</p>
+      <ul class="tick">
+        <li>{m:u} is the velocity at the start and {m:v} is the velocity at the end, each with its sign. Always take the end minus the start.</li>
+        <li>This is why a newton second is the same unit as a kilogram metre per second.</li>
+        <li>The impulse of the resultant force is the total. Other forces that cancel, such as a weight and a reaction, add nothing.</li>
+      </ul>
+    </div>
+    <p>The reason is Newton&rsquo;s second law with a constant acceleration: it is set out under &ldquo;Why impulse equals the change in momentum&rdquo; in &ldquo;Why it works&rdquo;.</p>
+    <figure class="figure-lg">{fig:momentum-impulse-ball-caught}<figcaption>A ball is caught and comes to rest. The impulse on it is its final momentum minus its starting momentum.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a ball is caught</h3>
+      <p>A ball of mass 0.45 kg travels at 18 m s<sup>&minus;1</sup> and is caught by a fielder, so it stops. Take the direction the ball was travelling as positive. Find the impulse of the fielder&rsquo;s hands on the ball.</p>
+      <ol class="steps"><li>At the start {m:u=18}. At the end the ball is at rest, so {m:v=0}.</li><li>{m:I=m v-m u=0.45*0-0.45*18=-8.1} N s.</li></ol>
+      <p>The impulse is negative: the hands push the ball against its direction of travel, with an impulse of size 8.1 newton seconds.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding an impulse and a force</h3>
+      <p>A car of mass 1500 kg increases its speed from 5 m s<sup>&minus;1</sup> to 14 m s<sup>&minus;1</sup>, in the same direction, in 6 s, under a constant force. Take the direction of travel as positive. Find the impulse and the force.</p>
+      <ol class="steps"><li>{m:I=m v-m u=1500*14-1500*5=21000-7500=13500} N s.</li><li>The impulse is also {m:F t}, so {m:F=frac(I, t)=frac(13500, 6)=2250} N.</li><li>Check by another route: the acceleration is {m:frac(14-5, 6)=1.5} metres per second squared, and {m:F=m a=1500*1.5=2250} N.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A boat of mass 600 kg moves at 2 m s<sup>&minus;1</sup>. A constant force acts on it for 4 s, and it then moves at 5.5 m s<sup>&minus;1</sup> in the same direction. Take the direction of motion as positive. Find the impulse and the force.</p>
+      <ol class="steps"><li>{m:I=m v-m u=600*5.5-600*2=}<span class="blank" data-answers="2100">___</span> N s.</li><li>{m:F=frac(I, t)=frac(2100, 4)=}<span class="blank" data-answers="525">___</span> N.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:600*5.5-600*2=3300-1200=2100} N s, and {m:frac(2100, 4)=525} N.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: impulse and momentum</h2>
+    <div class="q" data-answers="110" data-mode="value">
+      <p class="qtext">A skater of mass 55 kilograms glides at 3 metres per second. A push in the direction of motion increases the speed to 5 metres per second. Find the magnitude of the impulse of the push, in newton seconds. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The impulse is the final momentum minus the starting momentum.</li><li>The skater keeps moving the same way, so both velocities are positive.</li></ol>
+      <ul class="wrong">
+        <li data-if="440">That adds the speeds, {m:3+5}. The impulse is the change in momentum, so take the starting momentum away from the final momentum.</li>
+      </ul>
+      <div class="solution"><p>{m:I=m v-m u=55*5-55*3=275-165=110} N s.</p></div>
+    </div>
+    <div class="q" data-answers="-6" data-mode="value">
+      <p class="qtext">A bullet of mass 0.02 kilograms travels at 300 metres per second and is stopped by a block of wood. Take the direction the bullet travels as positive. Find the impulse of the block on the bullet, in newton seconds, with its sign. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>At the end the bullet is at rest, so the final velocity is zero.</li><li>Work out {m:m v-m u}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That is the size, without its sign. The block pushes the bullet against its direction of travel, so the impulse is negative.</li>
+      </ul>
+      <div class="solution"><p>{m:I=m v-m u=0.02*0-0.02*300=-6} N s.</p></div>
+    </div>
+    <div class="q" data-answers="24" data-mode="value">
+      <p class="qtext">A crate of mass 40 kilograms is at rest on a smooth horizontal floor. A constant horizontal force acts on it for 5 seconds, and it then moves at 3 metres per second. Find the force, in newtons. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the impulse first: the change in momentum.</li><li>The impulse is the force times the time, so divide the impulse by the time.</li></ol>
+      <ul class="wrong">
+        <li data-if="120">That is the impulse, in newton seconds. Divide it by the 5 seconds to get the force.</li>
+      </ul>
+      <div class="solution"><p>{m:I=m v-m u=40*3-40*0=120} N s, and {m:F=frac(I, t)=frac(120, 5)=24} N.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">A wagon of mass 90 kilograms is at rest on a smooth track. It receives an impulse of 270 newton seconds along the track. Find its speed, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The impulse equals the change in momentum, and the starting momentum is zero.</li><li>Divide the impulse by the mass to find the final velocity.</li></ol>
+      <ul class="wrong">
+        <li data-if="24300">That multiplies the impulse by the mass. The impulse is {m:m v}, so {m:v} is the impulse divided by the mass.</li>
+      </ul>
+      <div class="solution"><p>{m:270=90*v-90*0}, so {m:v=frac(270, 90)=3} metres per second.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The momentum of a particle changes from 8 to 20 kilogram metres per second, in the same direction. Which statement about the impulse on it is correct?</p>
+      <ul class="options">
+        <li data-correct>It is 12 N s, in the direction of motion</li>
+        <li data-why="That adds the two momenta. The impulse is the change: the final momentum minus the starting momentum.">It is 28 N s, in the direction of motion</li>
+        <li data-why="The momentum grew in the direction of motion, so the impulse is in that direction. Final minus starting is positive here.">It is 12 N s, against the direction of motion</li>
+      </ul>
+      <ol class="ladder"><li>The impulse is the final momentum minus the starting momentum.</li><li>Is the result positive or negative, with the direction of motion as positive?</li></ol>
+      <div class="solution"><p>{m:I=20-8=12} N s. It is positive, so it is in the direction of motion.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>4. Rebounds: when the velocity changes sign</h2>
+    <p><b>An example first.</b> A ball of mass 0.5 kilograms hits a wall at 6 metres per second and bounces back at 4 metres per second. Take the direction towards the wall as positive. Before, the velocity is {m:u=6}. After, the ball moves away from the wall, so {m:v=-4}. The impulse of the wall on the ball is {m:I=m v-m u=0.5*(-4)-0.5*6=-2-3=-5} N s. It is negative: the wall pushes the ball away from itself. Subtracting the speeds, {m:0.5*(6-4)=1}, would be wrong: the ball is first stopped and then sent back, so both parts of the change count.</p>
+    <div class="key">
+      <p><b>Key idea:</b> when a body rebounds, its velocity after has the opposite sign to its velocity before.</p>
+      <ul class="tick">
+        <li>Take the direction of travel before the impact as positive. Then {m:u} is positive and {m:v} is negative, and {m:I=m v-m u} adds the two speeds in size: the size of the impulse is the mass times the sum of the speed before and the speed after.</li>
+        <li>The average force during the impact is the impulse divided by the contact time: {m:F=frac(I, t)}.</li>
+        <li>The same impulse over a longer time means a smaller average force. This is why a catcher&rsquo;s hands move back with the ball, and a car has crumple zones.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:momentum-impulse-squash-ball}<figcaption>A squash ball hits a wall and comes back. The dashed arrows are velocities. The solid arrow is the wall&rsquo;s impulse on the ball, drawn away from the wall, in the negative direction.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: an impulse on a rebound</h3>
+      <p>A squash ball of mass 0.3 kg hits a wall at 14 m s<sup>&minus;1</sup> and rebounds at 9 m s<sup>&minus;1</sup>. Take the direction towards the wall as positive. Find the impulse of the wall on the ball.</p>
+      <ol class="steps"><li>Before: {m:u=14}. After the ball moves away from the wall, so {m:v=-9}.</li><li>{m:I=m v-m u=0.3*(-9)-0.3*14=-2.7-4.2=-6.9} N s.</li></ol>
+      <p>The impulse has size 6.9 newton seconds, away from the wall.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the average force</h3>
+      <p>The ball in the last example is in contact with the wall for 0.02 s. Find the average force of the wall on the ball.</p>
+      <ol class="steps"><li>The size of the impulse is 6.9 N s.</li><li>{m:F=frac(I, t)=frac(6.9, 0.02)=345} N.</li></ol>
+      <p>The average force is 345 newtons, away from the wall. If the contact lasted twice as long, the average force would be half as large.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A hockey puck of mass 0.16 kg hits a cushion at 7 m s<sup>&minus;1</sup> and rebounds at 4 m s<sup>&minus;1</sup>. Take the direction towards the cushion as positive. The contact lasts 0.01 s. Find the impulse of the cushion on the puck, and the average force.</p>
+      <ol class="steps"><li>Before: {m:u=7}. After the puck moves away, so {m:v=}<span class="blank" data-answers="-4">___</span>.</li><li>{m:I=m v-m u=0.16*(-4)-0.16*7=}<span class="blank" data-answers="-1.76">___</span> N s.</li><li>The size of the impulse is 1.76 N s, so the average force is {m:frac(1.76, 0.01)=}<span class="blank" data-answers="176">___</span> N.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:v=-4}, {m:I=-0.64-1.12=-1.76} N s, and {m:F=frac(1.76, 0.01)=176} N, away from the cushion.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: rebounds</h2>
+    <div class="q" data-answers="24" data-mode="value">
+      <p class="qtext">A trolley of mass 6 kilograms moves towards a fixed buffer at 2.5 metres per second and moves away from it at 1.5 metres per second. Find the magnitude of the impulse of the buffer on the trolley, in newton seconds. Give the answer exactly. Type the number only.</p>
+      <figure class="qfig-lg">{fig:momentum-impulse-q-buffer}</figure>
+      <ol class="ladder"><li>Take the direction towards the buffer as positive. After the impact the velocity is negative.</li><li>Work out {m:m v-m u} and then take its size.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That subtracts the speeds, {m:6*(2.5-1.5)}. The velocity after has the opposite sign, so the two speeds add in the change: {m:2.5+1.5}.</li>
+      </ul>
+      <div class="solution"><p>Towards the buffer is positive, so {m:u=2.5} and {m:v=-1.5}. {m:I=m v-m u=6*(-1.5)-6*2.5=-9-15=-24} N s. The magnitude is 24 N s.</p></div>
+    </div>
+    <div class="q" data-answers="260" data-mode="value">
+      <p class="qtext">A basketball of mass 0.6 kilograms hits a backboard at 8 metres per second and rebounds at 5 metres per second. The contact lasts 0.03 seconds. Find the magnitude of the average force of the backboard on the ball, in newtons. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the impulse first. The ball changes direction, so take the two velocities with opposite signs.</li><li>Divide the size of the impulse by the contact time.</li></ol>
+      <ul class="wrong">
+        <li data-if="60">That subtracts the speeds, so it finds the average force for a change in speed of 3 metres per second. The ball reverses, so the change in velocity is {m:8+5}.</li>
+      </ul>
+      <div class="solution"><p>Towards the backboard is positive: {m:I=0.6*(-5)-0.6*8=-3-4.8=-7.8} N s. The size is 7.8 N s, so {m:F=frac(7.8, 0.03)=260} N.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">A ball of mass 0.25 kilograms moves to the left at 12 metres per second and hits a wall. It rebounds to the right at 8 metres per second. Right is positive. Find the impulse of the wall on the ball, in newton seconds, with its sign. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The velocity before is to the left, so it is negative. The velocity after is to the right, so it is positive.</li><li>Work out {m:m v-m u}, with each velocity written with its sign.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That subtracts the speeds, {m:12-8}. The velocities have opposite signs, so the change is {m:8-(-12)}.</li>
+        <li data-if="-5">That has the sign the wrong way round. The ball ends up moving to the right, which is positive, so the wall&rsquo;s impulse is to the right.</li>
+      </ul>
+      <div class="solution"><p>{m:u=-12} and {m:v=8}. {m:I=m v-m u=0.25*8-0.25*(-12)=2+3=5} N s, to the right.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A ball hits a floor and rebounds. The contact can last a short time or a longer time, with the same speeds before and after. Why is the average force smaller when the contact lasts longer?</p>
+      <ul class="options">
+        <li data-correct>The impulse is fixed by the change in momentum, and the average force is the impulse divided by the time</li>
+        <li data-why="The impulse is the change in momentum, and the speeds before and after are the same. A longer time does not change it.">A longer contact makes the impulse smaller</li>
+        <li data-why="The change in momentum is the same. It is shared over a longer time, which makes the average force smaller.">Momentum is lost when the contact lasts longer</li>
+      </ul>
+      <ol class="ladder"><li>What does the impulse equal?</li><li>The average force is the impulse divided by the contact time.</li></ol>
+      <div class="solution"><p>The speeds are the same, so the change in momentum, and so the impulse, is the same. The average force is that impulse divided by the time, so a larger time gives a smaller force.</p></div>
+    </div>
+    <div class="q" data-answers="1080" data-mode="value">
+      <p class="qtext">A volleyball of mass 270 grams moves at 20 metres per second and hits a net post. It rebounds at 12 metres per second, and the contact lasts 8 milliseconds. Find the magnitude of the average force of the post on the ball, in newtons. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Change the mass to kilograms and the time to seconds.</li><li>The ball reverses, so the two speeds add in the change in momentum.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.08">That uses 8 as the time in seconds. 8 milliseconds is 0.008 seconds.</li>
+      </ul>
+      <div class="solution"><p>The mass is 0.27 kg and the time is 0.008 s. {m:I=0.27*(-12)-0.27*20=-3.24-5.4=-8.64} N s. {m:F=frac(8.64, 0.008)=1080} N.</p></div>
+    </div>
+  </div>
+</section>
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the impulse back to the start or to the force</h2>
+    <p>So far you have started with the motion and found the impulse. Now turn it round.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the velocities before and after, find the impulse. From the impulse and the contact time, find the force.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the impulse and the velocity after, find the velocity before. From the impulse and the contact time, find the average force. From the force, find the time that gives a stated speed.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> write the impulse equation, {m:I=m v-m u}, and solve it for the one thing you do not know.</p>
+      <ul class="tick">
+        <li>For the velocity before: {m:m u=m v-I}, and then divide by {m:m}.</li>
+        <li>For the velocity after: {m:m v=m u+I}, and then divide by {m:m}.</li>
+        <li>For the average force: {m:F=frac(I, t)}. For the time: {m:t=frac(I, F)}.</li>
+        <li>Keep the signs: an impulse against the positive direction is negative.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the velocity before</h3>
+      <p>A particle of mass 4 kg moves at 9 m s<sup>&minus;1</sup> after receiving an impulse of 20 N s in the direction of its motion. Find its velocity before the impulse.</p>
+      <ol class="steps"><li>{m:m u=m v-I=4*9-20=16}.</li><li>{m:u=frac(16, 4)=4} metres per second.</li></ol>
+      <p>Check: {m:4*9-4*4=20}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the average force</h3>
+      <p>An impulse of 54 N s acts over 0.6 s. Find the average force.</p>
+      <ol class="steps"><li>{m:F=frac(I, t)=frac(54, 0.6)=90} N.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the velocity after, with a sign</h3>
+      <p>A particle of mass 2 kg moves at 5 m s<sup>&minus;1</sup> to the left. It receives an impulse of 16 N s to the right. Right is positive. Find its velocity after.</p>
+      <ol class="steps"><li>The velocity before is {m:u=-5}.</li><li>{m:m v=m u+I=2*(-5)+16=6}, so {m:v=3} metres per second, to the right.</li></ol>
+      <p>The impulse first stops the particle and then sends it the other way.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle of mass 5 kg moves at 2 m s<sup>&minus;1</sup> after receiving an impulse of &minus;15 N s along its line of motion. Take its direction of motion as positive. Find its velocity before the impulse.</p>
+      <ol class="steps"><li>{m:m v=5*2=10}, so {m:m u=m v-I=10-(-15)=}<span class="blank" data-answers="25">___</span>.</li><li>{m:u=frac(25, 5)=}<span class="blank" data-answers="5">___</span> metres per second.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:m u=10+15=25}, so {m:u=5} metres per second. The impulse was against the motion, so the particle was moving faster before it.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">A particle of mass 3 kilograms moves at 8 metres per second after receiving an impulse of 18 newton seconds in the direction of its motion. Find its speed before the impulse, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write {m:I=m v-m u} and rearrange it for {m:u}.</li><li>Find {m:m u} first, then divide by the mass.</li></ol>
+      <ul class="wrong">
+        <li data-if="14">That adds the impulse to the final momentum. The impulse is the final momentum minus the starting momentum, so the starting momentum is the final one minus the impulse.</li>
+      </ul>
+      <div class="solution"><p>{m:m u=m v-I=3*8-18=6}, so {m:u=frac(6, 3)=2} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="900" data-mode="value">
+      <p class="qtext">An impulse of 360 newton seconds acts over 0.4 seconds. Find the average force, in newtons. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The impulse is the average force times the time.</li><li>Divide the impulse by the time.</li></ol>
+      <ul class="wrong">
+        <li data-if="144">That multiplies the impulse by the time. The force is the impulse divided by the time.</li>
+      </ul>
+      <div class="solution"><p>{m:F=frac(I, t)=frac(360, 0.4)=900} N.</p></div>
+    </div>
+    <div class="q" data-answers="-7" data-mode="value">
+      <p class="qtext">A ball of mass 0.2 kilograms moves towards a wall at 10 metres per second. Towards the wall is positive. The wall gives the ball an impulse of &minus;3.4 newton seconds. Find the velocity of the ball after the impact, in metres per second, with its sign. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write {m:m v=m u+I}, using the sign of each term.</li><li>Divide by the mass. A negative answer means the ball moves away from the wall.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">That is the speed, without its sign. The velocity after the impact is negative, because the ball moves away from the wall.</li>
+        <li data-if="27">That uses an impulse of +3.4. The wall pushes the ball back, so the impulse is negative.</li>
+      </ul>
+      <div class="solution"><p>{m:m v=m u+I=0.2*10+(-3.4)=2-3.4=-1.4}, so {m:v=frac(-1.4, 0.2)=-7} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="1.5" data-mode="value">
+      <p class="qtext">A sledge of mass 2.5 kilograms is at rest on smooth ice. A constant push of 15 newtons acts on it until its speed is 9 metres per second. For how many seconds does the force act? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the impulse needed: the change in momentum.</li><li>The impulse is the force times the time, so divide by the force.</li></ol>
+      <ul class="wrong">
+        <li data-if="337.5">That is {m:15*22.5}, the force times the impulse. The time is the impulse divided by the force.</li>
+      </ul>
+      <div class="solution"><p>{m:I=2.5*9-2.5*0=22.5} N s, and {m:t=frac(I, F)=frac(22.5, 15)=1.5} seconds.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ali says:</b> a ball of mass 0.4 kg hits a wall at 9 m s<sup>&minus;1</sup> and rebounds at 6 m s<sup>&minus;1</sup>. He works out the impulse of the wall as {m:I=0.4*(9-6)=1.2} N s. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The velocity after the rebound should be &minus;6, so the impulse is {m:0.4*(-6)-0.4*9=-6} N s</li>
+        <li data-why="Momentum is the mass times a velocity. Two velocities are never multiplied together. The slip is the sign of the velocity after.">He should have multiplied the two speeds together, to get 54</li>
+        <li data-why="The mass is in kilograms already, which is what the formulae need. The slip is the sign of the velocity after.">The mass should have been in grams</li>
+      </ul>
+      <ol class="ladder"><li>Ask what the ball does at the wall. Does it keep going the same way?</li><li>Take the direction towards the wall as positive. What is the velocity after?</li></ol>
+      <div class="solution"><p>The ball bounces back, so after the impact its velocity has the opposite sign: {m:v=-6}. Then {m:I=0.4*(-6)-0.4*9=-2.4-3.6=-6} N s.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Beth says:</b> a hockey ball of mass 750 grams moves at 4 m s<sup>&minus;1</sup>, so its momentum is {m:750*4=3000} kilogram metres per second. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The mass must be in kilograms: 750 grams is 0.75 kilograms, so the momentum is 3 kilogram metres per second</li>
+        <li data-why="Momentum is not a force. Its unit is the kilogram metre per second. The slip is the unit of mass.">The momentum is a force, so it should be in newtons</li>
+        <li data-why="Momentum is mass times velocity, not velocity squared. The slip is that the mass is in grams.">The velocity should have been squared</li>
+      </ul>
+      <ol class="ladder"><li>Look at the unit of the mass.</li><li>Momentum needs the mass in kilograms.</li></ol>
+      <div class="solution"><p>750 grams is 0.75 kilograms, and {m:0.75*4=3} kilogram metres per second.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Chen says:</b> a constant force of 50 N acts for 30 milliseconds, so the impulse is {m:50*30=1500} N s. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The time must be in seconds: 30 milliseconds is 0.03 seconds, so the impulse is 1.5 N s</li>
+        <li data-why="Impulse is the force multiplied by the time. The slip is the unit of the time.">Impulse is force divided by time, so it is {m:frac(50, 30)}</li>
+        <li data-why="A force is measured in newtons. The slip is that the time is in milliseconds, not seconds.">The force should be in kilograms</li>
+      </ul>
+      <ol class="ladder"><li>Look at the unit of the time.</li><li>A millisecond is a thousandth of a second.</li></ol>
+      <div class="solution"><p>{m:I=50*0.03=1.5} N s.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">Particle P of mass 1.5 kilograms moves to the right at 8 metres per second. Particle Q of mass 2.5 kilograms moves to the left at 4 metres per second. Right is positive. Find the total momentum of the two particles, in kilogram metres per second, with its sign. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the momentum of each, with its sign, and add.</li><li>Q moves to the left, so its velocity is negative.</li></ol>
+      <ul class="wrong">
+        <li data-if="22">That adds the sizes of the two momenta. Q moves in the negative direction, so its momentum is negative.</li>
+      </ul>
+      <div class="solution"><p>{m:1.5*8+2.5*(-4)=12-10=2} kilogram metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="480" data-mode="value">
+      <p class="qtext">A medicine ball of mass 1.2 kilograms moves at 11 metres per second towards a wall and rebounds at 5 metres per second. The contact lasts 0.04 seconds. Find the magnitude of the average force of the wall on the ball, in newtons. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Take the direction towards the wall as positive, so the velocity after is negative.</li><li>Find the impulse, then divide by the time.</li></ol>
+      <ul class="wrong">
+        <li data-if="180">That subtracts the speeds, {m:11-5}. The ball changes direction, so the change in velocity is {m:11+5}.</li>
+      </ul>
+      <div class="solution"><p>{m:I=1.2*(-5)-1.2*11=-6-13.2=-19.2} N s. The size is 19.2 N s, so {m:F=frac(19.2, 0.04)=480} N.</p></div>
+    </div>
+    <div class="q" data-answers="18" data-mode="value">
+      <p class="qtext">A dinghy of mass 80 kilograms moves at 3 metres per second. A constant force of 150 newtons acts on it in its direction of motion for 8 seconds. Find its speed afterwards, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The impulse is the force times the time.</li><li>The impulse equals the change in momentum, so the final momentum is the starting momentum plus the impulse.</li></ol>
+      <ul class="wrong">
+        <li data-if="15">That is the increase in speed, {m:frac(1200, 80)}. The dinghy was already moving at 3 metres per second, so add that.</li>
+      </ul>
+      <div class="solution"><p>{m:I=150*8=1200} N s. {m:80 v=80*3+1200=1440}, so {m:v=18} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="-1" data-mode="value">
+      <p class="qtext">A raft of mass 120 kilograms moves at 2 metres per second. A constant force of 90 newtons acts on it against its direction of motion for 4 seconds. Take the direction of motion as positive. Find the velocity of the raft afterwards, in metres per second, with its sign. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The force acts against the motion, so its impulse is negative.</li><li>The impulse equals the final momentum minus the starting momentum.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That is the speed, without its sign. The force was big enough to stop the raft and send it back, so the velocity is negative.</li>
+        <li data-if="5">That adds the impulse. The force acts against the motion, so its impulse is negative.</li>
+      </ul>
+      <div class="solution"><p>{m:I=(-90)*4=-360} N s. {m:120 v=120*2+(-360)=-120}, so {m:v=-1} metres per second.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these has the same unit as the momentum of a body?</p>
+      <ul class="options">
+        <li data-correct>The impulse of a force</li>
+        <li data-why="The unit of force is the newton. Momentum has the unit of a force times a time.">The force</li>
+        <li data-why="Energy is measured in joules, which is force times distance. Momentum is a force times a time.">The kinetic energy</li>
+      </ul>
+      <ol class="ladder"><li>Impulse equals the change in momentum.</li><li>Quantities that are equal have the same unit.</li></ol>
+      <div class="solution"><p>The impulse equals the change in momentum, so the two have the same unit: the newton second is the kilogram metre per second.</p></div>
+    </div>
+  </div>
+</section>
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement. Take g = 9.8 metres per second squared where it is needed, and give answers that use it to 3 significant figures.</p>
+    <h3>Question 1 (7 marks)</h3>
+    <p>A ball of mass 0.4 kg is released from rest at a height of 3.2 m above a horizontal floor. It hits the floor and rebounds vertically upwards with a speed of 4.2 m s<sup>&minus;1</sup>. Take upwards as positive. The weight of the ball can be ignored during the impact.</p>
+    <div class="q" data-answers="7.92" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the speed of the ball immediately before it hits the floor, in metres per second, to 3 significant figures. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The ball falls with a constant acceleration {m:g}.</li><li>Use {m:v^2=u^2+2as}, with {m:u=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="62.7">That is {m:v^2}. Take the square root to find the speed.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:v^2=0+2*9.8*3.2=62.72}, so {m:v=7.9196}, which is 7.92 metres per second to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:v^2=u^2+2as} with {m:u=0}, {m:a=9.8} and {m:s=3.2}</li><li><b>A1</b> for 7.92</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="4.85" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the magnitude of the impulse of the floor on the ball, in newton seconds, to 3 significant figures. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Immediately before the impact the ball is moving downwards, so its velocity is negative.</li><li>Work out {m:m v-m u} with both velocities written with their signs.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.49">That subtracts the speeds. The ball reverses direction, so the velocity before is {m:-7.92} and the velocity after is {m:4.2}, and the change is {m:4.2+7.92}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:u=-7.9196} and {m:v=4.2}. {m:I=0.4*4.2-0.4*(-7.9196)=1.68+3.1678=4.8478} N s, which is 4.85 N s to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for the velocity before as negative (or the two speeds added)</li><li><b>M1</b> for {m:I=m v-m u} with the mass 0.4</li><li><b>A1</b> for 4.85</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="162" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] The contact between the ball and the floor lasts 0.03 seconds. Find the average force of the floor on the ball, in newtons, to 3 significant figures. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The average force is the impulse divided by the time.</li><li>Use the impulse from part (b).</li></ol>
+      <ul class="wrong">
+        <li data-if="49.6">That uses 1.49 as the impulse, which comes from subtracting the speeds. The change in velocity is the sum of the two speeds.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:F=frac(I, t)=frac(4.8478, 0.03)=161.59} N, which is 162 N to 3 significant figures. Using 4.85 for the impulse gives 161.67, which is also 162.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:F=frac(I, t)}</li><li><b>A1</b> for 162</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (7 marks)</h3>
+    <p>A hammer of mass 0.8 kg hits a nail with a speed of 7.5 m s<sup>&minus;1</sup> and comes to rest. The contact lasts 0.002 s.</p>
+    <div class="q" data-answers="6" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the magnitude of the impulse of the nail on the hammer, in newton seconds. Give the answer exactly. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The hammer ends at rest, so its final momentum is zero.</li><li>The impulse is the change in momentum.</li></ol>
+      <ul class="wrong">
+        <li data-if="7.5">That is the speed of the hammer. Momentum is the mass times the velocity, so multiply by the mass, 0.8.</li>
+      </ul>
+      <div class="solution">
+        <p>Take the direction of the hammer&rsquo;s motion as positive. {m:I=0.8*0-0.8*7.5=-6} N s. The magnitude is 6 N s.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:I=m v-m u} with {m:v=0}</li><li><b>A1</b> for 6 (the sign shows the impulse is against the motion)</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="3000" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the average force of the nail on the hammer, in newtons. Give the answer exactly. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The average force is the impulse divided by the contact time.</li><li>Use the size of the impulse from part (a).</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That divides by 2 instead of 0.002. The time is 0.002 seconds, already in seconds.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:F=frac(I, t)=frac(6, 0.002)=3000} N.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:F=frac(I, t)}</li><li><b>A1</b> for 3000</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1200" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] In a second blow, the hammer hits the nail at the same speed, but the contact lasts 0.005 seconds. Find the average force of the nail on the hammer, in newtons. Give the answer exactly. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The hammer still stops, so the impulse is the same as in part (a).</li><li>Divide that impulse by the new time.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.2">That divides by 5 instead of 0.005. The time is 0.005 seconds, already in seconds.</li>
+      </ul>
+      <div class="solution">
+        <p>The impulse has the same size, 6 N s. {m:F=frac(6, 0.005)=1200} N.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:F=frac(I, t)} with the same impulse</li><li><b>A1</b> for 1200</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="1">
+      <p class="qtext"><b>(d)</b> [1 mark] Explain why the average force in part (c) is smaller than the average force in part (b). Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>What stays the same in the two blows?</li><li>What is different?</li></ol>
+      <div class="solution">
+        <p>The impulse is the same in both blows, because the hammer stops each time. The same impulse over a longer time means a smaller average force.</p>
+        <ul class="markscheme"><li><b>B1</b> for the same impulse (change in momentum) acting over a longer time</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (7 marks)</h3>
+    <p>A model truck of mass 3 kg moves along a smooth horizontal track at 4 m s<sup>&minus;1</sup>. A constant force acts on it, in its direction of motion, for 5 s, and its speed becomes 14 m s<sup>&minus;1</sup>. Take the direction of motion as positive.</p>
+    <div class="q" data-answers="30" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the impulse of the force on the truck, in newton seconds. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The impulse is the change in momentum.</li><li>Take the starting momentum away from the final momentum.</li></ol>
+      <ul class="wrong">
+        <li data-if="54">That adds the speeds. The impulse is the final momentum minus the starting momentum, and the truck keeps moving the same way.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:I=m v-m u=3*14-3*4=42-12=30} N s.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:I=m v-m u}</li><li><b>A1</b> for 30</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the size of the force, in newtons. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The impulse is the force times the time.</li><li>Divide the impulse from part (a) by the time.</li></ol>
+      <ul class="wrong">
+        <li data-if="150">That multiplies the impulse by the time. The force is the impulse divided by the time.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:F=frac(I, t)=frac(30, 5)=6} N.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:F=frac(I, t)}</li><li><b>A1</b> for 6</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-2" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] The force is then reversed, with the same size, and acts for a further 8 seconds. Find the velocity of the truck at the end of the 8 seconds, in metres per second, with its sign. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The reversed force acts against the direction of motion, so its impulse is negative.</li><li>Use the impulse equals the change in momentum, starting from the velocity at the end of the first 5 seconds.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is the speed, without its sign. The impulse of the reversed force is large enough to stop the truck and send it back, so the velocity is negative.</li>
+        <li data-if="30">That gives the reversed force an impulse in the same direction as before. It acts against the motion, so its impulse is negative.</li>
+      </ul>
+      <div class="solution">
+        <p>The impulse of the reversed force is {m:(-6)*8=-48} N s. {m:3 v=3*14+(-48)=-6}, so {m:v=-2} metres per second.</p>
+        <ul class="markscheme"><li><b>M1</b> for the impulse of the reversed force as negative, {m:(-6)*8}</li><li><b>M1</b> for {m:m v=m u+I} with the velocity of 14 at the start of this stage</li><li><b>A1</b> for -2</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (7 marks)</h3>
+    <p>A bumper car of mass 300 kg moves at 5 m s<sup>&minus;1</sup> towards the padded side of a fairground track and rebounds at 2 m s<sup>&minus;1</sup>. The contact lasts 0.4 s. Take the direction towards the side as positive.</p>
+    <div class="q" data-answers="2100" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the magnitude of the impulse of the side on the car, in newton seconds. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The car reverses, so the velocity after has the opposite sign to the velocity before.</li><li>Work out {m:m v-m u} and take its size.</li></ol>
+      <ul class="wrong">
+        <li data-if="900">That subtracts the speeds. The car reverses, so the two speeds add in the change in velocity.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:I=300*(-2)-300*5=-600-1500=-2100} N s. The magnitude is 2100 N s.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:I=m v-m u} with the velocity after negative</li><li><b>A1</b> for 2100</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="5250" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the average force of the side on the car, in newtons. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The average force is the impulse divided by the contact time.</li><li>Use the size of the impulse from part (a).</li></ol>
+      <ul class="wrong">
+        <li data-if="840">That multiplies the impulse by the time. The average force is the impulse divided by the time.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:F=frac(2100, 0.4)=5250} N.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:F=frac(I, t)}</li><li><b>A1</b> for 5250</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] A second car of mass 350 kg moves towards the side at 7 m s<sup>&minus;1</sup>. The side gives it an impulse of the same size, and in the same direction, as the impulse in part (a). Find the velocity of the second car after the contact, in metres per second, with its sign. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The impulse of the side is directed away from the side, so it is negative.</li><li>Use the impulse equals the change in momentum, and divide by the mass of the second car.</li></ol>
+      <ul class="wrong">
+        <li data-if="13">That gives the impulse the wrong sign. The side pushes the car away from itself, so the impulse is negative.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:350 v=350*7+(-2100)=350}, so {m:v=1} metre per second. The car is still moving towards the side, but much more slowly.</p>
+        <ul class="markscheme"><li><b>M1</b> for the impulse as negative</li><li><b>M1</b> for {m:m v=m u+I} with the mass 350</li><li><b>A1</b> for 1</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Modelling assumptions</h2>
+    <p>Every answer on this page comes from a model: a simplified description of the real situation. Here is what each assumption means, and what changes if it fails.</p>
+    <ul class="tick">
+      <li><b>Particle.</b> A ball, a trolley or a hammer is treated as a point with all its mass at one place, so its size, its spin and any bending of it are ignored. A ball that spins or squashes takes some of the energy and momentum a particle could not.</li>
+      <li><b>One straight line.</b> All the motion and all the forces are along one line, so a velocity is described by a number and a sign. A real ball that hits a wall at an angle has a second direction to think about.</li>
+      <li><b>Constant, or average, force.</b> A real impact force starts at zero, rises to a peak and falls again. The model uses the average force over the contact, which gives the same impulse over the same time.</li>
+      <li><b>A short contact.</b> During a very short impact, the impact force is much larger than the weight or the friction, so those are ignored while the impact lasts. For a long contact, they are not small any more.</li>
+      <li><b>A fixed wall or floor.</b> The wall does not move, so the ball&rsquo;s momentum changes and the wall&rsquo;s does not, in the model. A wall on rollers, or a floor that gives way, takes some of the momentum.</li>
+      <li><b>Smooth track, no air resistance.</b> Between impacts, nothing slows a body down. If there were air resistance, the speeds would change on the way to and from an impact.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why impulse equals the change in momentum.</b> A constant resultant force {m:F} on a mass {m:m} gives a constant acceleration {m:a=frac(F, m)}. The speed after a time {m:t} is {m:v=u+a t}. So {m:v-u=frac(F, m)*t}, and multiplying by {m:m} gives {m:m v-m u=F t}. For a force that changes, cut the time into pieces so short that the force is constant in each, and add: the same result holds for the total.</li>
+      <li><b>Why the sign matters on a rebound.</b> A velocity is a signed number. A ball that arrives at 14 and leaves at 9 in the opposite direction has had its velocity changed from {m:14} to {m:-9}, a change of {m:-9-14=-23}. It was stopped, and then sent back. The speeds alone, 14 and 9, would suggest a change of only 5.</li>
+      <li><b>Why a longer contact means a smaller average force.</b> The impulse is fixed by the change in momentum. Since {m:I=F t}, a larger {m:t} means a smaller {m:F}. A padded glove, a bent knee and a crumple zone all stretch the time.</li>
+      <li><b>Why a newton second is a kilogram metre per second.</b> A newton is a kilogram metre per second squared, because {m:F=m a}. Multiplying by a second leaves a kilogram metre per second.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Giving the impulse of a rebound by taking the speeds away from each other. After a rebound, the velocity has the opposite sign, so the speeds add in size.</li>
+      <li>Leaving out the sign of a velocity or an impulse, or not saying which direction is positive.</li>
+      <li>Using the mass in grams, or the time in milliseconds, without changing the unit.</li>
+      <li>Writing impulse as a force in newtons. The unit is the newton second.</li>
+      <li>Finding the average force without dividing by the contact time, or dividing the wrong way round.</li>
+      <li>Thinking that a long contact time changes the impulse. It changes the average force only.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Many first-year physics and engineering mechanics modules begin with momentum and impulse. You may meet the same ideas again in vehicle safety and sports engineering, where designers lengthen the impact time to lower the force. Fluid mechanics often uses them too, because the force on a surface comes from the rate at which momentum is carried to it. Later modules usually write the law as force equals the rate of change of momentum.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="momentum-impulse">
+      <li><label><input type="checkbox"> find the momentum of a body, with its sign, after changing the mass to kilograms</label></li>
+      <li><label><input type="checkbox"> find the impulse of a constant force acting for a time, with its sign</label></li>
+      <li><label><input type="checkbox"> use the impulse equals the change in momentum, for a body that speeds up, slows down or stops</label></li>
+      <li><label><input type="checkbox"> find the impulse and the average force when a body rebounds, with the velocity after of the opposite sign</label></li>
+      <li><label><input type="checkbox"> say why a longer contact time gives a smaller average force</label></li>
+      <li><label><input type="checkbox"> work backwards: find a velocity before or after, an average force or a time from an impulse</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>

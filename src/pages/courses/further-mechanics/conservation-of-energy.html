@@ -1,0 +1,925 @@
+<main class="book strand-fm-energy" data-calc="scientific" data-book-page="topic" data-topic="conservation-of-energy">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Work, energy and power &middot; Part 1</span>
+      <h1>Potential energy and conservation of energy</h1>
+      <p class="lead">A ball thrown up slows down, stops and falls back. A child on a slide speeds up as she goes down. A cyclist freewheeling down a hill reaches a speed that depends on how far down she has gone, not on the twists of the road. In each case energy changes form, from the energy of height to the energy of motion and back. This page shows how to count the energy of height, when the total stays the same, and how to find what friction takes away.</p>
+      <p class="where-use"><b>Where you will use this:</b> in power, where the work done is shared out over a time, in elastic potential energy, where a stretched string stores energy as well, and in vertical circles, where the speed at each height comes from energy.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Mechanics</a> <span aria-hidden="true">/</span> <span>Potential energy and conservation of energy</span></nav>
+    {page-facts}
+    <p><b>Which way is positive?</b> Heights are measured upwards from a zero level, so a point above the zero level has a positive height and a point below it has a negative height. Every question on this page says where its zero level is, and the figures that need one mark it.</p>
+    <p><b>The letters on this page.</b> {m:m} is a mass in kilograms, {m:g} is 9.8 metres per second squared, {m:h} is a height in metres above the zero level, {m:u} and {m:v} are the speed at the start and at the end in metres per second, {m:a} is an acceleration in metres per second squared, {m:t} is a time in seconds, and {m:theta} is the angle of a slope to the horizontal. {m:R} is the normal reaction, {m:F} is a friction force and {m:D} is a constant resistance to the motion, all in newtons, and {m:mu} is the coefficient of friction. Energy is in joules (J). The work done is always written in words, never as {m:W}, because {m:W} is a weight in this course. The weight of a body is written {m:m g}.</p>
+    {/page-facts}
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <div class="key just-enough">
+      <p><b>Just enough of weight down a slope and friction.</b> A body of mass {m:m} on a slope at an angle {m:theta} to the horizontal has a weight {m:m g} straight down. The part of the weight along the slope is {m:m g sin(theta)}, and the part at a right angle to the slope is {m:m g cos(theta)}, which is the normal reaction {m:R} when nothing else pushes or pulls across the slope. Friction has a greatest size {m:mu R}, where {m:mu} is the coefficient of friction, and acts against the movement. For a 3 kg body on a slope at 30 degrees, the part of the weight along the slope is {m:3*9.8*sin(30deg)=14.7} newtons, the reaction is {m:3*9.8*cos(30deg)=25.46} newtons, and with {m:mu=0.4} the friction is {m:0.4*25.46=10.18} newtons. When a body moves a distance {m:d} down a slope, its height falls by {m:d sin(theta)}. The full lessons are <a href="../a-level-mechanics/inclined-planes.html">Inclined planes</a> and <a href="../a-level-mechanics/friction.html">Friction</a>.</p>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="39.2" data-mode="value">
+      <p class="qtext">Find the weight of a body of mass 4 kilograms, in newtons. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The weight of a body is its mass times {m:g}.</li><li>The mass is already in kilograms.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That is the mass. A weight is a force in newtons, found by multiplying the mass by {m:g}.</li>
+      </ul>
+      <div class="solution"><p>{m:m g=4*9.8=39.2} newtons.</p></div>
+    </div>
+    <div class="q" data-answers="24" data-mode="value">
+      <p class="qtext">Find the kinetic energy of a body of mass 3 kilograms moving at 4 metres per second, in joules. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Kinetic energy is half the mass times the speed squared.</li><li>Square the speed first, then multiply.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That does not square the speed. Kinetic energy is {m:frac(1, 2) m v^2}.</li>
+        <li data-if="48">That leaves out the half. Kinetic energy is {m:frac(1, 2) m v^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:"KE"=frac(1, 2)*3*4^2=24} joules.</p></div>
+    </div>
+    <div class="q" data-answers="4.47" data-mode="value">
+      <p class="qtext">A body of mass 2 kilograms is at rest on a smooth horizontal surface. A horizontal force of 5 newtons acts on it over a distance of 4 metres. Use the work-energy principle to find its speed at the end, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The work done by the force equals the gain in kinetic energy.</li><li>The body starts at rest, so the starting kinetic energy is zero.</li></ol>
+      <ul class="wrong">
+        <li data-if="20">That is the square of the speed. Take the square root.</li>
+      </ul>
+      <div class="solution"><p>The work done is {m:5*4=20} J, so {m:20=frac(1, 2)*2*v^2} and {m:v^2=20}. {m:v=sqrt(20)=4.472}, which is 4.47 metres per second to 3 significant figures.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">Work out {m:12 sin(30deg)}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The sine of 30 degrees is a value you can work out from the 30, 60, 90 triangle.</li><li>Multiply that value by 12.</li></ol>
+      <ul class="wrong">
+        <li data-if="10.4;10.39">That uses the cosine of 30 degrees. The sine of 30 degrees is one half.</li>
+      </ul>
+      <div class="solution"><p>{m:12*sin(30deg)=12*0.5=6}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>1. Gravitational potential energy</h2>
+    <p><b>An example first.</b> A box of mass 2 kilograms is lifted 1.5 metres at a steady speed. The lifting force equals the weight, {m:2*9.8=19.6} newtons, so the work done by the lifting force is {m:19.6*1.5=29.4} joules. Now the box is 1.5 metres higher. If it is let go, it falls back, and its weight does {m:19.6*1.5=29.4} joules of work on the way down. The box has stored 29.4 joules of the energy of height: this is its {term:gravitational-potential-energy|gravitational potential energy}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the gravitational potential energy of a body of mass {m:m}, at a height {m:h} above the {term:zero-level|zero level}, is</p>
+      <p>{md:"GPE"=m g h}</p>
+      <ul class="tick">
+        <li>Its unit is the joule (J). The mass is in kilograms and the height is in metres.</li>
+        <li>It is the work the weight can do as the body moves down to the zero level. A body above the zero level has positive potential energy, and a body below it has negative potential energy (lesson 2).</li>
+        <li>When a body goes up by {m:d} metres, its gravitational potential energy goes up by {m:m g d}. When it comes down, it goes down by the same amount.</li>
+        <li>This formula holds near the Earth’s surface, where {m:g} is the same at every height used here.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:conservation-of-energy-box-lift}<figcaption>A box lifted 1.5 m at a steady speed. The lifting force of 19.6 N equals the weight, and the box gains 29.4 J of potential energy.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a pot on a shelf</h3>
+      <p>A flowerpot of mass 3 kg stands on a shelf 2.4 m above the floor. The zero level is the floor. Find its gravitational potential energy.</p>
+      <ol class="steps"><li>The height above the zero level is 2.4 m.</li><li>{m:"GPE"=m g h=3*9.8*2.4=70.56} J.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a gain in height</h3>
+      <p>A climber of mass 70 kg climbs from a hut at a height of 1200 m above sea level to a ridge at 1350 m above sea level. Find the gain in her gravitational potential energy, to 3 significant figures.</p>
+      <ol class="steps"><li>The height gained is {m:1350-1200=150} m.</li><li>{m:"GPE" "gained"=m g d=70*9.8*150=102900} J, which is 103000 J to 3 significant figures.</li></ol>
+      <p>Only the height gained matters: the climber’s distance along the path is not needed.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A crate of mass 15 kg is lifted from the floor onto a platform 1.2 m high, then lowered back to the floor. Find the change in its gravitational potential energy on the way up, and on the way down.</p>
+      <ol class="steps"><li>The weight is {m:15*9.8=}<span class="blank" data-answers="147">___</span> N.</li><li>On the way up the height rises by 1.2 m, so the potential energy changes by {m:147*1.2=}<span class="blank" data-answers="176.4">___</span> J.</li><li>On the way down the same height is lost, so the change is {m:-147*1.2=}<span class="blank" data-answers="-176.4">___</span> J.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The weight is {m:15*9.8=147} N, the change going up is {m:147*1.2=176.4} J, and the change coming down is {m:-176.4} J.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: gravitational potential energy</h2>
+    <div class="q" data-answers="11.8" data-mode="value">
+      <p class="qtext">A tray of mass 0.8 kilograms is held 1.5 metres above the floor. The zero level is the floor. Find the gravitational potential energy of the tray, in joules. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Gravitational potential energy is mass times {m:g} times height.</li><li>The height is measured from the zero level, which is the floor.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.2">That leaves out {m:g}. The potential energy is {m:m g h}.</li>
+      </ul>
+      <div class="solution"><p>{m:"GPE"=0.8*9.8*1.5=11.76} J, which is 11.8 J to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="5390" data-mode="value">
+      <p class="qtext">A diver of mass 55 kilograms stands on a platform 10 metres above the surface of the water. The zero level is the surface of the water. Find the diver’s gravitational potential energy, in joules. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Multiply the mass, {m:g} and the height above the zero level.</li><li>The surface of the water is the zero level, so the height is the height of the platform.</li></ol>
+      <ul class="wrong">
+        <li data-if="550">That multiplies the mass by the height only. The weight, {m:m g}, is the force to multiply by the height.</li>
+      </ul>
+      <div class="solution"><p>{m:"GPE"=55*9.8*10=5390} J, which is 5390 J to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="314" data-mode="value">
+      <p class="qtext">A window cleaner’s bucket of mass 4 kilograms is raised from 3 metres above the ground to 11 metres above the ground. Find the gain in its gravitational potential energy, in joules. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The gain depends on the height gained, not on either height alone.</li><li>Subtract the starting height from the final height.</li></ol>
+      <ul class="wrong">
+        <li data-if="431">That uses the final height. The gain is found from the height gained, the difference between the two heights.</li>
+      </ul>
+      <div class="solution"><p>The height gained is {m:11-3=8} m. {m:4*9.8*8=313.6} J, which is 314 J to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="-206000" data-mode="value">
+      <p class="qtext">A parachutist of mass 70 kilograms falls from a height of 800 metres to a height of 500 metres above the ground. Find the change in her gravitational potential energy, in joules, with its sign. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The parachutist goes down, so the height changes by a negative amount.</li><li>The change is {m:m g} times the change in height.</li></ol>
+      <ul class="wrong">
+        <li data-if="206000">That is the size of the change without its sign. She goes down, so the potential energy falls, and the change is negative.</li>
+      </ul>
+      <div class="solution"><p>The change in height is {m:500-800=-300} m. {m:70*9.8*(-300)=-205800} J, which is -206000 J to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A body of mass 2 kilograms is held at rest 3 metres above the zero level. What does its gravitational potential energy tell you?</p>
+      <ul class="options">
+        <li data-correct>The work its weight can do as it moves down to the zero level</li>
+        <li data-why="The potential energy is not the work done by the person holding the body, who may hold it still and do no work at all. It is the work the weight can do as the body falls.">The work done by the person holding it</li>
+        <li data-why="The speed of a body is found from its kinetic energy. The body is at rest, so its kinetic energy is zero, but its potential energy is not.">How fast it is moving now</li>
+      </ul>
+      <ol class="ladder"><li>The potential energy is mass times {m:g} times height.</li><li>Which force does work as the body moves down?</li></ol>
+      <div class="solution"><p>The weight does work as the body moves down, and the potential energy is the amount of that work between the body’s height and the zero level.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>2. Choosing the zero level</h2>
+    <p><b>An example first.</b> A pot of mass 3 kilograms is held 2 metres above the floor, 1.2 metres above a desk top that is 0.8 metres above the floor. With the zero level at the floor, its potential energy is {m:3*9.8*2=58.8} joules. With the zero level at the desk top, it is {m:3*9.8*1.2=35.28} joules. The two answers differ, and both are right: the zero level is a choice, and the answer only means something once it says which level was chosen. The two answers differ by {m:58.8-35.28=23.52} joules, which is the potential energy of a pot at the height of the desk, {m:3*9.8*0.8=23.52} joules.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the zero level is chosen by you, stated, and then kept for the whole problem.</p>
+      <ul class="tick">
+        <li>A point above the zero level has a positive height, so positive potential energy. A point below it has a negative height, so negative potential energy.</li>
+        <li>The change in potential energy between two points does not depend on the zero level, because both heights move by the same amount.</li>
+        <li>Mixing two zero levels in one problem gives wrong answers. Choose one at the start, often the lowest point or the starting point.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:conservation-of-energy-bars-zero}<figcaption>The same pot, 2 m above the floor and 1.2 m above the desk. The potential energy is 58.8 J with the zero level at the floor and 35.28 J with it at the desk.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: below the zero level</h3>
+      <p>A pebble of mass 0.5 kg rests on a ledge in a quarry, 12 m below the top edge. The zero level is the top edge. Find the gravitational potential energy of the pebble.</p>
+      <ol class="steps"><li>The ledge is below the zero level, so its height is {m:h=-12} m.</li><li>{m:"GPE"=m g h=0.5*9.8*(-12)=-58.8} J.</li></ol>
+      <p>The negative sign says the pebble is below the zero level. Lifting it up to the zero level would take 58.8 J of work.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the same change, two zero levels</h3>
+      <p>A skier of mass 65 kg goes down from a hut 1800 m above sea level to a lift station 1650 m above sea level. Find the change in her gravitational potential energy when the zero level is (a) the hut and (b) sea level.</p>
+      <ol class="steps"><li>(a) At the hut the height is 0, so the potential energy is 0. At the station the height is {m:h=-150} m, so the potential energy is {m:65*9.8*(-150)=-95550} J. The change is -95550 J.</li><li>(b) At the hut, {m:65*9.8*1800=1146600} J. At the station, {m:65*9.8*1650=1051050} J. The change is {m:1051050-1146600=-95550} J.</li></ol>
+      <p>The change is the same whichever zero level is chosen.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A lamp of mass 6 kg hangs in a mine shaft 9 m below ground level. The zero level is ground level. Find its potential energy, then its potential energy when it has been raised 4 m.</p>
+      <ol class="steps"><li>The weight is {m:6*9.8=}<span class="blank" data-answers="58.8">___</span> N.</li><li>The height is {m:-9} m, so the potential energy is {m:58.8*(-9)=}<span class="blank" data-answers="-529.2">___</span> J.</li><li>After the lift the height is {m:-9+4=-5} m, so the potential energy is {m:58.8*(-5)=}<span class="blank" data-answers="-294">___</span> J.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:58.8*(-9)=-529.2} J, then {m:58.8*(-5)=-294} J. The lamp is still below ground level, so both are negative.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: choosing the zero level</h2>
+    <div class="q" data-answers="49.0" data-mode="value">
+      <p class="qtext">A pot of paint of mass 2.5 kilograms is on a platform 6 metres above the ground. A window ledge 4 metres above the ground is the zero level. Find the gravitational potential energy of the pot, in joules. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The height is measured from the zero level, not from the ground.</li><li>Subtract the height of the zero level from the height of the pot.</li></ol>
+      <ul class="wrong">
+        <li data-if="147">That measures the height from the ground. The zero level is the window ledge, so the height is measured from the ledge.</li>
+      </ul>
+      <div class="solution"><p>The height above the ledge is {m:6-4=2} m. {m:"GPE"=2.5*9.8*2=49} J, which is 49.0 J to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="-1410000" data-mode="value">
+      <p class="qtext">A ski lift cabin of mass 800 kilograms is at a station 180 metres below the top station. The zero level is the top station. Find the gravitational potential energy of the cabin, in joules, with its sign. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The cabin is below the zero level, so its height is negative.</li><li>Multiply the mass, {m:g} and the height, keeping the sign.</li></ol>
+      <ul class="wrong">
+        <li data-if="1410000">That leaves out the sign. The cabin is below the zero level, so its height and its potential energy are negative.</li>
+      </ul>
+      <div class="solution"><p>{m:"GPE"=800*9.8*(-180)=-1411200} J, which is -1410000 J to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="47.0" data-mode="value">
+      <p class="qtext">A parcel of mass 4 kilograms is moved from a shelf 0.9 metres above the floor to a shelf 2.1 metres above the floor. Find the gain in its gravitational potential energy, in joules. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The gain does not depend on where the zero level is.</li><li>Use the height gained.</li></ol>
+      <ul class="wrong">
+        <li data-if="82.3">That uses the height of the upper shelf from the floor. The gain is found from the height gained, the difference between the shelves.</li>
+      </ul>
+      <div class="solution"><p>The height gained is {m:2.1-0.9=1.2} m. {m:4*9.8*1.2=47.04} J, which is 47.0 J to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">With the zero level at the floor, a body has gravitational potential energy of −30 joules. What does the negative sign tell you?</p>
+      <ul class="options">
+        <li data-correct>The body is below the floor level</li>
+        <li data-why="A body can have negative potential energy while it is at rest, and the sign does not describe motion. It describes where the body is compared with the zero level.">The body is moving downwards</li>
+        <li data-why="The mass of a body cannot be negative. The sign comes from the height, which is negative below the zero level.">The body has a negative mass</li>
+      </ul>
+      <ol class="ladder"><li>Which quantity in {m:m g h} can be negative?</li><li>When is it negative?</li></ol>
+      <div class="solution"><p>The mass and {m:g} are positive, so the sign comes from the height. A negative height means the body is below the zero level.</p></div>
+    </div>
+    <div class="q" data-answers="62500" data-mode="value">
+      <p class="qtext">A cyclist and her bicycle have a total mass of 85 kilograms. She climbs from a point 120 metres above sea level to a point 195 metres above sea level. Find the gain in her gravitational potential energy, in joules. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the height gained.</li><li>Multiply the mass, {m:g} and the height gained.</li></ol>
+      <ul class="wrong">
+        <li data-if="162000">That uses the final height above sea level. The gain is found from the height gained, not from either height alone.</li>
+      </ul>
+      <div class="solution"><p>The height gained is {m:195-120=75} m. {m:85*9.8*75=62475} J, which is 62500 J to 3 significant figures.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>3. Conservation of mechanical energy</h2>
+    <p><b>An example first.</b> A ball of mass 0.5 kilograms is thrown straight up from the ground at 7 metres per second. At the start its kinetic energy is {m:frac(1, 2)*0.5*7^2=12.25} joules and its gravitational potential energy is 0. At the highest point its speed is 0, so its kinetic energy is 0, and all the energy has become gravitational potential energy: {m:0.5*9.8*h=12.25} gives {m:h=2.5} metres. Halfway up, the energy is shared equally. The total, kinetic plus potential, is the same at every height.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the {term:mechanical-energy|mechanical energy} of a body is its kinetic energy plus its gravitational potential energy. If the only force that does work is the weight, the mechanical energy stays the same:</p>
+      <p>{md:frac(1, 2) m u^2+m g h_1=frac(1, 2) m v^2+m g h_2}</p>
+      <p>Here {m:h_1} and {m:h_2} are the heights at the start and the end, and {m:u} and {m:v} are the speeds there.</p>
+      <ul class="tick">
+        <li>A force that is at a right angle to the movement does no work, so a normal reaction on a smooth surface, or the tension in a string that swings a body along a circle, does not change the mechanical energy.</li>
+        <li>Choose one zero level, write the energy at the start and at the end, and set them equal.</li>
+        <li>The mass is in every term, so it cancels when only the weight does work: the speed does not depend on the mass.</li>
+        <li>The reason is under &ldquo;Why conservation of energy holds&rdquo; in &ldquo;Why it works&rdquo;.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:conservation-of-energy-bars-ball}<figcaption>The ball thrown up at 7 m s<sup>&minus;1</sup>. The three bars are the same height: the kinetic energy becomes potential energy and the total stays at 12.25 J.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: the greatest height above a starting point</h3>
+      <p>A tennis ball of mass 0.06 kg is hit straight up at 12 m s<sup>&minus;1</sup> from a point 1 m above the ground. Ignore air resistance. Find the greatest height of the ball above the ground, to 3 significant figures.</p>
+      <ol class="steps"><li>Take the zero level as the ground. At the start the height is 1 m, and at the highest point the speed is 0.</li><li>{m:frac(1, 2)*0.06*12^2+0.06*9.8*1=0+0.06*9.8*H}, where {m:H} is the greatest height above the ground.</li><li>The mass cancels, so {m:frac(1, 2)*144+9.8=9.8*H}, which gives {m:H=frac(72+9.8, 9.8)=8.347} m, which is 8.35 m to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the speed on landing</h3>
+      <p>A coconut of mass 1.2 kg falls from rest from a branch 6.5 m above the ground. Ignore air resistance. Find its speed when it reaches the ground, to 3 significant figures.</p>
+      <ol class="steps"><li>Take the zero level as the ground. At the start the height is 6.5 m and the speed is 0. At the end the height is 0.</li><li>{m:0+1.2*9.8*6.5=frac(1, 2)*1.2*v^2+0}, so {m:v^2=2*9.8*6.5=127.4}.</li><li>{m:v=sqrt(127.4)=11.29} m s<sup>&minus;1</sup>, which is 11.3 to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A pebble of mass 0.05 kg is thrown straight down at 4 m s<sup>&minus;1</sup> from a bridge 15 m above the water. Ignore air resistance. Find its speed when it hits the water, to 3 significant figures.</p>
+      <ol class="steps"><li>Take the zero level as the water. The kinetic energy at the start is {m:frac(1, 2)*0.05*4^2=}<span class="blank" data-answers="0.4">___</span> J.</li><li>The potential energy lost is {m:0.05*9.8*15=}<span class="blank" data-answers="7.35">___</span> J.</li><li>The kinetic energy at the end is {m:0.4+7.35=7.75} J, so {m:frac(1, 2)*0.05*v^2=7.75} and {m:v^2=}<span class="blank" data-answers="310">___</span>.</li><li>The speed is {m:v=sqrt(310)=}<span class="blank" data-answers="17.6">___</span> m s<sup>&minus;1</sup> to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:v^2=310}, so {m:v=17.61}, which is 17.6 metres per second to 3 significant figures.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: conservation of mechanical energy</h2>
+    <div class="q" data-answers="11.5" data-mode="value">
+      <p class="qtext">A stone is thrown vertically upwards at 15 metres per second. Ignore air resistance. Find the greatest height of the stone above the point it was thrown from, in metres. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>At the highest point the speed is zero.</li><li>The kinetic energy at the start becomes potential energy at the top. The mass cancels.</li></ol>
+      <ul class="wrong">
+        <li data-if="23">That divides by {m:g} instead of {m:2 g}. From {m:frac(1, 2) m u^2=m g h}, the height is {m:frac(u^2, 2 g)}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2)*15^2=9.8*h}, so {m:h=frac(15^2, 2*9.8)=11.48} m, which is 11.5 m to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="29.7" data-mode="value">
+      <p class="qtext">A bolt falls from rest from the top of a tower 45 metres above the ground. Ignore air resistance. Find its speed when it reaches the ground, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The potential energy lost becomes kinetic energy. The mass cancels.</li><li>Find the square of the speed first, then take the square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="882">That is the square of the speed. Take the square root.</li>
+      </ul>
+      <div class="solution"><p>{m:v^2=2*9.8*45=882}, so {m:v=29.7} m s<sup>&minus;1</sup>, which is 29.7 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="7.92" data-mode="value">
+      <p class="qtext">A diver of mass 60 kilograms leaves a board 3 metres above the water, moving upwards at 2 metres per second. Ignore air resistance. Find her speed when she reaches the water, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>She already has kinetic energy at the start, and she loses potential energy as she goes down to the water.</li><li>The kinetic energy at the end is the starting kinetic energy plus the potential energy lost. The mass cancels.</li></ol>
+      <ul class="wrong">
+        <li data-if="7.67">That leaves out the kinetic energy she already had at the start. Add it, as {m:u^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:v^2=u^2+2*9.8*3=2^2+58.8=62.8}, so {m:v=7.9246} m s<sup>&minus;1</sup>, which is 7.92 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="8.24" data-mode="value">
+      <p class="qtext">A beanbag of mass 0.4 kilograms is thrown vertically upwards from the ground at 10 metres per second. Ignore air resistance. Find its kinetic energy when it is 3 metres above the ground, in joules. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The total of the kinetic and potential energy stays the same.</li><li>Find the potential energy at 3 metres, and subtract it from the starting kinetic energy.</li></ol>
+      <ul class="wrong">
+        <li data-if="11.8">That is the potential energy at 3 metres, not the kinetic energy. Subtract it from the starting kinetic energy.</li>
+        <li data-if="31.8">That adds the potential energy. The beanbag has risen, so some kinetic energy has become potential energy: subtract.</li>
+      </ul>
+      <div class="solution"><p>The starting kinetic energy is {m:frac(1, 2)*0.4*10^2=20} J. The potential energy at 3 m is {m:0.4*9.8*3=11.76} J. The kinetic energy is {m:20-11.76=8.24} J, which is 8.24 J to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Two stones of different masses are dropped from the same height at the same moment. Ignore air resistance. Which statement about their speeds when they reach the ground is correct?</p>
+      <ul class="options">
+        <li data-correct>They reach the ground at the same speed, because the mass cancels</li>
+        <li data-why="The heavier stone loses more potential energy, but it also has more mass to speed up, and the two effects cancel. The speed does not depend on the mass.">The heavier stone is faster, because it loses more potential energy</li>
+        <li data-why="The lighter stone gains more speed from each joule, but it has fewer joules to gain. The two effects cancel.">The lighter stone is faster, because it is easier to speed up</li>
+      </ul>
+      <ol class="ladder"><li>Write the energy equation for each stone.</li><li>Is the mass in every term?</li></ol>
+      <div class="solution"><p>{m:m g h=frac(1, 2) m v^2} has {m:m} in both terms. It cancels, so {m:v^2=2 g h} for any mass.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>4. Slopes and curved paths: only the height matters</h2>
+    <p><b>An example first.</b> A child of mass 25 kilograms starts from rest at the top of a smooth slide 4 metres long, set at 30 degrees to the horizontal. She goes down a height of {m:4*sin(30deg)=2} metres. Her weight does work {m:25*9.8*2=490} joules, and the normal reaction, at a right angle to her movement, does none. So her kinetic energy at the end is 490 joules: {m:frac(1, 2)*25*v^2=490} gives {m:v^2=39.2} and {m:v=6.261} metres per second. The length of the slide appeared only in finding the height.</p>
+    <div class="key">
+      <p><b>Key idea:</b> on a smooth slope or a smooth curved track, only the change in height matters, not the shape of the path or its length.</p>
+      <ul class="tick">
+        <li>The normal reaction on a smooth surface is at a right angle to the movement, so it does no work. The tension in a string that holds a body on a circle is also at a right angle to the movement and does no work.</li>
+        <li>The weight does work {m:m g} times the fall in height. This is true along any path, because the weight is a {term:conservative-force|conservative force}: the work it does between two points is the same along every path.</li>
+        <li>A body that moves a distance {m:d} along a slope at an angle {m:theta} falls a height {m:d sin(theta)}. Use this height in the energy equation, never the distance along the slope.</li>
+        <li>On a path with a curve, such as a pendulum or a bowl, find the height fallen from the geometry of the figure, then use the energy equation.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:conservation-of-energy-slide}<figcaption>A child on a smooth slide, 4 m long, at 30&deg; to the horizontal. The height fallen is {m:h}, measured up from the zero level at the bottom. The weight does the work. The normal reaction R is at a right angle to the movement and does none.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a pendulum bob</h3>
+      <p>A bob of mass 0.2 kg hangs from a light string 0.8 m long. It is pulled aside until the string makes an angle of 60&deg; with the downward vertical, and released from rest. Find its speed at the lowest point.</p>
+      <ol class="steps"><li>The bob is at a height {m:0.8*cos(60deg)=0.4} m below the point where the string is fixed. At the lowest point it is 0.8 m below that point. So it falls {m:0.8-0.4=0.4} m.</li><li>The tension is at a right angle to the movement and does no work, so {m:frac(1, 2)*0.2*v^2=0.2*9.8*0.4}, and {m:v^2=2*9.8*0.4=7.84}.</li><li>{m:v=sqrt(7.84)=2.8} m s<sup>&minus;1</sup>.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a slope with a starting speed</h3>
+      <p>A wagon is moving at 3 m s<sup>&minus;1</sup> down a smooth railway incline of 25&deg; to the horizontal. It moves 20 m down the incline. Find its speed after the 20 m, to 3 significant figures.</p>
+      <ol class="steps"><li>The height fallen is {m:20*sin(25deg)=8.452} m. The reaction does no work.</li><li>{m:frac(1, 2) m v^2=frac(1, 2) m*3^2+m*9.8*8.452}, so {m:v^2=9+2*9.8*8.452=174.7}.</li><li>{m:v=13.22} m s<sup>&minus;1</sup>, which is 13.2 to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A skateboarder of mass 55 kg starts from rest at the rim of a smooth curved bowl. The lowest point of the bowl is 1.4 m below the rim. Find her speed at the lowest point, to 3 significant figures.</p>
+      <ol class="steps"><li>The potential energy lost is {m:55*9.8*1.4=}<span class="blank" data-answers="754.6">___</span> J.</li><li>The reaction does no work, so this is the kinetic energy at the bottom: {m:frac(1, 2)*55*v^2=754.6}, and {m:v^2=}<span class="blank" data-answers="27.44">___</span>.</li><li>The speed is {m:v=sqrt(27.44)=}<span class="blank" data-answers="5.24">___</span> m s<sup>&minus;1</sup> to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:v^2=27.44}, so {m:v=5.238}, which is 5.24 metres per second to 3 significant figures.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: slopes and curved paths</h2>
+    <div class="q" data-answers="8.69" data-mode="value">
+      <p class="qtext">A trolley starts from rest at the top of a smooth slope inclined at 40 degrees to the horizontal and slides 6 metres down the slope. Find its speed after the 6 metres, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:conservation-of-energy-q-slope}</figure>
+      <ol class="ladder"><li>Find the height fallen, not the distance along the slope.</li><li>The normal reaction does no work, so the potential energy lost becomes kinetic energy.</li></ol>
+      <ul class="wrong">
+        <li data-if="10.8">That uses the distance along the slope as the height. The height fallen is the distance times the sine of the angle.</li>
+      </ul>
+      <div class="solution"><p>The height fallen is {m:6*sin(40deg)=3.857} m. {m:v^2=2*9.8*3.857=75.59}, so {m:v=8.694} m s<sup>&minus;1</sup>, which is 8.69 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="3.96" data-mode="value">
+      <p class="qtext">A ball is released from rest at the top of a smooth curved ramp, 0.8 metres above the bottom of the ramp. Find its speed at the bottom, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The reaction of the ramp is at a right angle to the movement and does no work.</li><li>The ball falls 0.8 metres. The mass cancels.</li></ol>
+      <ul class="wrong">
+        <li data-if="15.68">That is the square of the speed. Take the square root.</li>
+      </ul>
+      <div class="solution"><p>{m:v^2=2*9.8*0.8=15.68}, so {m:v=3.96} m s<sup>&minus;1</sup>, which is 3.96 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="4.20" data-mode="value">
+      <p class="qtext">A child on a swing is released from rest with the seat 0.9 metres above its lowest position. Ignore resistance. Find the speed of the seat at its lowest position, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The tension in the ropes is at a right angle to the movement and does no work.</li><li>The seat falls 0.9 metres, so use the energy equation with that height.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.97">That leaves out the 2. From {m:frac(1, 2) m v^2=m g h}, the square of the speed is {m:2 g h}.</li>
+      </ul>
+      <div class="solution"><p>{m:v^2=2*9.8*0.9=17.64}, so {m:v=4.2} m s<sup>&minus;1</sup>, which is 4.20 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="7.95" data-mode="value">
+      <p class="qtext">A cart is moving at 1.5 metres per second when it starts down a smooth straight track inclined at 15 degrees to the horizontal. It moves 12 metres along the track. Find its speed after the 12 metres, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The cart already has kinetic energy at the start.</li><li>Find the height fallen, then add the potential energy lost to the starting kinetic energy.</li></ol>
+      <ul class="wrong">
+        <li data-if="15.4">That uses the distance along the track as the height. The height fallen is the distance times the sine of the angle.</li>
+      </ul>
+      <div class="solution"><p>The height fallen is {m:12*sin(15deg)=3.106} m. {m:v^2=1.5^2+2*9.8*3.106=63.12}, so {m:v=7.945} m s<sup>&minus;1</sup>, which is 7.95 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Two smooth slides start at the same height and end at the same lower height. One is a straight ramp and the other is a long curve. A child starts from rest at the top of each in turn. Which statement about her speed at the end is correct?</p>
+      <ul class="options">
+        <li data-correct>It is the same on both, because the fall in height is the same</li>
+        <li data-why="The length of the path does not appear in the energy equation. Only the fall in height does, and that is the same.">It is greater on the long curve, because the path is longer</li>
+        <li data-why="A steeper start does not give a greater speed at the bottom. The speed at the bottom depends only on the fall in height.">It is greater on the straight ramp, because it is steeper</li>
+      </ul>
+      <ol class="ladder"><li>What work does the weight do on each slide?</li><li>Does the normal reaction do any work?</li></ol>
+      <div class="solution"><p>On each slide the reaction does no work, and the weight does {m:m g} times the fall in height, which is the same. So the speed at the end is the same.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>5. When friction or resistance does work</h2>
+    <p><b>An example first.</b> A sledge of mass 2 kilograms starts from rest at the top of a rough slope and slides down it, falling a height of 1.5 metres. Its potential energy falls by {m:2*9.8*1.5=29.4} joules. Friction does 20 joules of work against the movement, so only {m:29.4-20=9.4} joules are left as kinetic energy. Then {m:frac(1, 2)*2*v^2=9.4} gives {m:v^2=9.4} and {m:v=3.066} metres per second. The 20 joules did not vanish: friction turns it into heat in the sledge and the snow.</p>
+    <div class="key">
+      <p><b>Key idea:</b> when a resistance does work, the mechanical energy falls by the work done against it:</p>
+      <p>{md:"KE at the start"+"GPE at the start"="KE at the end"+"GPE at the end"+"work done against resistance"}</p>
+      <ul class="tick">
+        <li>The work done against a constant resistance is the resistance times the distance moved along the path, not the height fallen.</li>
+        <li>On a slope with friction, the normal reaction is {m:R=m g cos(theta)} and the friction is {m:F=mu R}. Both are in &ldquo;Just enough of weight down a slope and friction&rdquo; above.</li>
+        <li>Mechanical energy is not conserved when there is friction or other resistance. The total energy is, because the lost mechanical energy becomes heat and sound.</li>
+        <li>The same equation works for a body going up a slope: the work done against resistance is still taken off.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:conservation-of-energy-bars-rough}<figcaption>A 2 kg sledge on a rough slope. The 29.4 J of potential energy at the start becomes 9.4 J of kinetic energy and 20 J of work done against friction.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a block on a rough slope</h3>
+      <p>A block of mass 3 kg is released from rest on a slope inclined at 20&deg; to the horizontal. The coefficient of friction is 0.25. The block slides 8 m down the slope. Find its speed after the 8 m, to 3 significant figures.</p>
+      <ol class="steps"><li>The reaction is {m:R=3*9.8*cos(20deg)=27.63} N, and the friction is {m:F=0.25*27.63=6.907} N.</li><li>The work done against friction is {m:6.907*8=55.25} J. The height fallen is {m:8*sin(20deg)=2.736} m, so the potential energy lost is {m:3*9.8*2.736=80.44} J.</li><li>The kinetic energy at the end is {m:80.44-55.25=25.19} J, so {m:v^2=frac(2*25.19, 3)=16.79}.</li><li>{m:v=4.098} m s<sup>&minus;1</sup>, which is 4.10 to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a skier against a resistance</h3>
+      <p>A skier of mass 72 kg is moving at 4 m s<sup>&minus;1</sup> at the top of a straight slope inclined at 12&deg; to the horizontal. She skis 150 m down the slope against a constant resistance of 45 N. Find her speed after the 150 m, to 3 significant figures.</p>
+      <ol class="steps"><li>The height fallen is {m:150*sin(12deg)=31.19} m. The potential energy lost is {m:72*9.8*31.19=22010} J.</li><li>The starting kinetic energy is {m:frac(1, 2)*72*4^2=576} J. The work done against the resistance is {m:45*150=6750} J (the distance along the slope, not the height).</li><li>The kinetic energy at the end is {m:576+22010-6750=15830} J, so {m:v^2=frac(2*15830, 72)=439.8}.</li><li>{m:v=20.97} m s<sup>&minus;1</sup>, which is 21.0 to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A box of mass 5 kg is released from rest at the top of a rough chute. It falls a height of 2 m, and friction does 30 J of work against its movement. Find its speed at the bottom, to 3 significant figures.</p>
+      <ol class="steps"><li>The potential energy lost is {m:5*9.8*2=}<span class="blank" data-answers="98">___</span> J.</li><li>The kinetic energy at the end is {m:98-30=}<span class="blank" data-answers="68">___</span> J.</li><li>{m:frac(1, 2)*5*v^2=68}, so {m:v^2=}<span class="blank" data-answers="27.2">___</span>.</li><li>The speed is {m:v=sqrt(27.2)=}<span class="blank" data-answers="5.22">___</span> m s<sup>&minus;1</sup> to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:v^2=27.2}, so {m:v=5.215}, which is 5.22 metres per second to 3 significant figures.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: friction and resistance</h2>
+    <div class="q" data-answers="4.64" data-mode="value">
+      <p class="qtext">A crate of mass 8 kilograms starts from rest and slides 5 metres down a rough ramp inclined at 30 degrees to the horizontal. The friction force is a constant 22 newtons. Find the speed of the crate after the 5 metres, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:conservation-of-energy-q-ramp}</figure>
+      <ol class="ladder"><li>Find the height fallen from the distance along the ramp.</li><li>The work done against friction is the friction force times the distance along the ramp.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">That leaves out the friction. The kinetic energy at the end is the potential energy lost minus the work done against friction.</li>
+        <li data-if="5.94">That finds the work done against friction with the height. Use the distance moved along the ramp.</li>
+      </ul>
+      <div class="solution"><p>The height fallen is {m:5*sin(30deg)=2.5} m, so the potential energy lost is {m:8*9.8*2.5=196} J. The work done against friction is {m:22*5=110} J. The kinetic energy at the end is {m:196-110=86} J, so {m:v^2=frac(2*86, 8)=21.5} and {m:v=4.637} m s<sup>&minus;1</sup>, which is 4.64 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="26900" data-mode="value">
+      <p class="qtext">A go-kart and driver have a total mass of 80 kilograms. The go-kart freewheels down a hill and its speed rises from 3 metres per second to 11 metres per second while it falls a vertical height of 40 metres. Find the work done against the resistance to its motion, in joules. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the potential energy lost and the kinetic energy gained.</li><li>The difference is the work done against the resistance.</li></ol>
+      <ul class="wrong">
+        <li data-if="31400">That is the potential energy lost. Some of it became kinetic energy, so only the rest was lost to the resistance.</li>
+        <li data-if="35800">That adds the gain in kinetic energy. The gain in kinetic energy is part of what the potential energy provided, so subtract it.</li>
+      </ul>
+      <div class="solution"><p>The potential energy lost is {m:80*9.8*40=31360} J. The kinetic energy gained is {m:frac(1, 2)*80*(11^2-3^2)=4480} J. The work done against the resistance is {m:31360-4480=26880} J, which is 26900 J to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="3.92" data-mode="value">
+      <p class="qtext">A ball of mass 0.2 kilograms is dropped from rest from a window 12 metres above the ground, and hits the ground at 14 metres per second. Find the work done against air resistance, in joules. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the potential energy lost and the kinetic energy at the ground.</li><li>The difference is the work done against air resistance.</li></ol>
+      <ul class="wrong">
+        <li data-if="23.5">That is the potential energy lost. Some of it became kinetic energy, so only the rest was lost to air resistance.</li>
+        <li data-if="19.6">That is the kinetic energy at the ground. Subtract it from the potential energy lost.</li>
+      </ul>
+      <div class="solution"><p>The potential energy lost is {m:0.2*9.8*12=23.52} J. The kinetic energy at the ground is {m:frac(1, 2)*0.2*14^2=19.6} J. The work done against air resistance is {m:23.52-19.6=3.92} J, which is 3.92 J to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A block slides down a rough slope. Which statement about its mechanical energy is correct?</p>
+      <ul class="options">
+        <li data-correct>It falls by the work done against friction</li>
+        <li data-why="Mechanical energy is only conserved when no friction or other resistance does work. Here friction does work against the movement.">It stays the same, because energy is always conserved</li>
+        <li data-why="The block moves down, so it loses potential energy, and friction takes energy away. Nothing adds energy to it.">It rises, because the block speeds up</li>
+      </ul>
+      <ol class="ladder"><li>Does friction do work on the block?</li><li>Is that work positive or negative?</li></ol>
+      <div class="solution"><p>Friction acts against the movement, so it does negative work, and the mechanical energy falls by that amount. The lost energy becomes heat.</p></div>
+    </div>
+    <div class="q" data-answers="5.07" data-mode="value">
+      <p class="qtext">A block of mass 2 kilograms is released from rest on a rough slope inclined at 35 degrees to the horizontal. The coefficient of friction between the block and the slope is 0.3. The block slides 4 metres down the slope. Find its speed after the 4 metres, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the normal reaction from the part of the weight at a right angle to the slope.</li><li>The friction is the coefficient times the reaction. Then use the energy equation.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.63">That uses the weight as the normal reaction. On a slope the reaction is the part of the weight at a right angle to the slope, {m:m g cos(theta)}.</li>
+      </ul>
+      <div class="solution"><p>The reaction is {m:R=2*9.8*cos(35deg)=16.06} N, so the friction is {m:F=0.3*16.06=4.817} N. The work done against it is {m:4.817*4=19.27} J. The potential energy lost is {m:2*9.8*4*sin(35deg)=44.97} J. The kinetic energy at the end is {m:44.97-19.27=25.7} J, so {m:v^2=frac(2*25.7, 2)=25.7} and {m:v=5.07} m s<sup>&minus;1</sup>, which is 5.07 to 3 significant figures.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>6. Energy or constant acceleration?</h2>
+    <p><b>An example first.</b> A parcel slides from rest down a smooth chute 20 metres long, inclined at 30 degrees to the horizontal. By energy: the height fallen is {m:20*sin(30deg)=10} metres, so {m:v^2=2*9.8*10=196} and {m:v=14} metres per second. By constant acceleration: the acceleration down the slope is {m:a=9.8*sin(30deg)=4.9} metres per second squared, so {m:v^2=0+2*4.9*20=196} and {m:v=14}. The two methods agree. Energy needed no acceleration. But to find the time, you need the acceleration: {m:t=frac(14, 4.9)=2.857} seconds.</p>
+    <div class="key">
+      <p><b>Key idea:</b> choose the method that fits what you are asked for.</p>
+      <ul class="tick">
+        <li>Use energy for a speed, a height, or the work done against a resistance, when you know the positions. It does not need the time, and it works on any path, however curved.</li>
+        <li>Use {m:F=m a} and the constant acceleration formulae for a time or an acceleration, or when a force at an instant, such as a tension or a reaction, is asked for.</li>
+        <li>When both work, use one to check the other. For connected bodies that move at the same speed, the energy equation uses the total mass for the kinetic energy.</li>
+      </ul>
+    </div>
+
+    <div class="worked">
+      <h3>Worked example: two bodies on a rope</h3>
+      <p>Two sacks, of mass 3 kg and 2 kg, hang from the ends of a light inextensible rope that passes over a smooth fixed pulley. They are released from rest. The heavier sack falls 1.5 m. Find the speed of the sacks at that moment, to 3 significant figures, and check by constant acceleration.</p>
+      <ol class="steps"><li>The rope is inextensible, so both sacks move at the same speed {m:v}. The heavier sack loses {m:3*9.8*1.5=44.1} J of potential energy, and the lighter sack gains {m:2*9.8*1.5=29.4} J.</li><li>The net loss is {m:44.1-29.4=14.7} J, and it becomes the kinetic energy of both: {m:14.7=frac(1, 2)*(3+2)*v^2}, so {m:v^2=frac(2*14.7, 5)=5.88}.</li><li>{m:v=2.4249} m s<sup>&minus;1</sup>, which is 2.42 to 3 significant figures.</li><li>Check: {m:a=frac((3-2)*9.8, 3+2)=1.96} m s<sup>&minus;2</sup>, and {m:v^2=2*1.96*1.5=5.88}, the same.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a time needs the acceleration</h3>
+      <p>A toboggan is released from rest on a smooth slope inclined at 20&deg; to the horizontal and slides 6 m. Find its speed after the 6 m and the time taken, each to 3 significant figures.</p>
+      <ol class="steps"><li>The height fallen is {m:6*sin(20deg)=2.052} m, so {m:v^2=2*9.8*2.052=40.22} and {m:v=6.342} m s<sup>&minus;1</sup>, which is 6.34 to 3 significant figures.</li><li>For the time, find the acceleration down the slope: {m:a=9.8*sin(20deg)=3.352} m s<sup>&minus;2</sup>.</li><li>{m:t=frac(v, a)=frac(6.342, 3.352)=1.892} s, which is 1.89 s to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle A of mass 2 kg lies on a smooth horizontal table, joined by a light inextensible string over a smooth pulley at the edge of the table to a particle B of mass 3 kg, which hangs 0.9 m above the floor. The system is released from rest. Find the speed of B when it reaches the floor, to 3 significant figures.</p>
+      <ol class="steps"><li>B loses {m:3*9.8*0.9=}<span class="blank" data-answers="26.46">___</span> J of potential energy. A stays at the same height, so it gains none.</li><li>Both move at the same speed, so {m:26.46=frac(1, 2)*(2+3)*v^2}, and {m:v^2=}<span class="blank" data-answers="10.584">___</span>.</li><li>The speed is {m:v=sqrt(10.584)=}<span class="blank" data-answers="3.25">___</span> m s<sup>&minus;1</sup> to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:v^2=10.584}, so {m:v=3.253}, which is 3.25 metres per second to 3 significant figures.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: energy or constant acceleration</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these questions is best answered by an energy equation, without finding the acceleration?</p>
+      <ul class="options">
+        <li data-correct>The speed of a bead at the bottom of a smooth curved wire, given the height it falls</li>
+        <li data-why="The time needs the acceleration, and on a curved wire the acceleration changes all the time, so an energy equation does not give it.">The time the bead takes to reach the bottom of a smooth curved wire</li>
+        <li data-why="The reaction at an instant is a force, and a force at an instant comes from Newton’s second law, not from an energy equation.">The normal reaction of the wire on the bead at the bottom</li>
+      </ul>
+      <ol class="ladder"><li>What does the energy equation give?</li><li>Does it give a time or a force at an instant?</li></ol>
+      <div class="solution"><p>The energy equation links speeds and heights at two positions. It needs only the fall in height, so it gives the speed at the bottom of any smooth path.</p></div>
+    </div>
+    <div class="q" data-answers="5.42" data-mode="value">
+      <p class="qtext">A builder’s bucket of sand of mass 4 kilograms is joined by a light inextensible rope, which passes over a smooth fixed pulley, to a counterweight of mass 1 kilogram. The system is released from rest and the bucket falls 2.5 metres. Find the speed of the bucket at that moment, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the net loss in potential energy of the two bodies.</li><li>Both bodies move at the same speed, so the kinetic energy uses the total mass.</li></ol>
+      <ul class="wrong">
+        <li data-if="6.06">That uses only the mass of the bucket for the kinetic energy. Both bodies move, so the total mass must be used.</li>
+      </ul>
+      <div class="solution"><p>The net loss in potential energy is {m:(4-1)*9.8*2.5=73.5} J. {m:73.5=frac(1, 2)*(4+1)*v^2}, so {m:v^2=29.4} and {m:v=5.422} m s<sup>&minus;1</sup>, which is 5.42 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="1.27" data-mode="value">
+      <p class="qtext">A toy car is released from rest on a smooth straight track inclined at 35 degrees to the horizontal, and runs 4.5 metres down the track. Find the time it takes, in seconds. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the acceleration down the slope from the part of the weight along it.</li><li>Find the speed after 4.5 metres by energy or by constant acceleration, then use the speed and the acceleration to find the time.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.726">That divides the speed by {m:g}. The acceleration down the slope is {m:g sin(theta)}, not {m:g}.</li>
+      </ul>
+      <div class="solution"><p>The acceleration is {m:a=9.8*sin(35deg)=5.621} m s<sup>&minus;2</sup>. The height fallen is {m:4.5*sin(35deg)=2.581} m, so {m:v^2=2*9.8*2.581=50.59} and {m:v=7.113} m s<sup>&minus;1</sup>. {m:t=frac(v, a)=1.265} s, which is 1.27 s to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why can the constant acceleration formulae not be used to find the speed at the bottom of a smooth curved slide?</p>
+      <ul class="options">
+        <li data-correct>The acceleration changes as the slope of the slide changes, so it is not constant</li>
+        <li data-why="The normal reaction does no work, and that is not the reason. The acceleration along the slide depends on its slope, which changes along a curve.">The normal reaction does work on the child</li>
+        <li data-why="Gravity is the same at every point on the slide. The acceleration changes because the slope changes, not because gravity does.">Gravity is different at each point on the slide</li>
+      </ul>
+      <ol class="ladder"><li>What does a constant acceleration formula assume?</li><li>Is the slope the same along a curve?</li></ol>
+      <div class="solution"><p>The constant acceleration formulae need a constant acceleration. On a curve the slope, and so the acceleration along the path, changes. The energy equation needs only the heights.</p></div>
+    </div>
+  </div>
+</section>
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the speed back to the height</h2>
+    <p>So far you have started with the heights and found a speed. Now turn it round.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the heights and the starting speed, find the speed at another height. From the resistance and the distance, find the speed that is left.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the speed at the bottom, find the height fallen. From the energy lost, find the resistance or the distance.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> write the energy equation with the one thing you do not know, and solve it.</p>
+      <ul class="tick">
+        <li>For a height: with no resistance, {m:h=frac(v^2-u^2, 2 g)}. For a body that starts at rest, {m:h=frac(v^2, 2 g)}.</li>
+        <li>For a resistance: the work done against it is the potential energy lost minus the kinetic energy gained, and a constant resistance is that work divided by the distance moved along the path.</li>
+        <li>For a distance along a slope: find the height first, then divide by {m:sin(theta)}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the height from the speed</h3>
+      <p>A rock rolls from rest down a smooth hillside and reaches 11 m s<sup>&minus;1</sup> at the bottom. Ignore resistance. Find the height of the hillside, to 3 significant figures.</p>
+      <ol class="steps"><li>The potential energy lost becomes kinetic energy, so {m:m g h=frac(1, 2) m*11^2}.</li><li>The mass cancels: {m:h=frac(11^2, 2*9.8)=6.173} m, which is 6.17 m to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the resistance from the energy lost</h3>
+      <p>A cyclist and her bicycle have a mass of 75 kg. She freewheels from rest 90 m down a slope inclined at 12&deg; to the horizontal and reaches 9 m s<sup>&minus;1</sup>. Find the constant resistance to her motion, to 3 significant figures.</p>
+      <ol class="steps"><li>The height fallen is {m:90*sin(12deg)=18.71} m, so the potential energy lost is {m:75*9.8*18.71=13750} J.</li><li>The kinetic energy gained is {m:frac(1, 2)*75*9^2=3037.5} J, so the work done against the resistance is {m:13750-3037.5=10720} J.</li><li>The resistance acts over the 90 m along the slope: {m:D*90=10720}, so {m:D=119.1} N, which is 119 N to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A parcel of mass 6 kg slides from rest down a rough chute 4 m long that falls a height of 1.5 m. It reaches 3 m s<sup>&minus;1</sup> at the bottom. Find the constant friction force on the parcel.</p>
+      <ol class="steps"><li>The potential energy lost is {m:6*9.8*1.5=}<span class="blank" data-answers="88.2">___</span> J.</li><li>The kinetic energy at the end is {m:frac(1, 2)*6*3^2=}<span class="blank" data-answers="27">___</span> J.</li><li>The work done against friction is {m:88.2-27=61.2} J, over 4 m, so {m:F=frac(61.2, 4)=}<span class="blank" data-answers="15.3">___</span> N.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The work done against friction is {m:88.2-27=61.2} J, and {m:F=frac(61.2, 4)=15.3} N.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="1.54" data-mode="value">
+      <p class="qtext">A marble is released from rest at the top of a smooth curved ramp and reaches the bottom at 5.5 metres per second. Find the height of the top of the ramp above the bottom, in metres. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The potential energy lost becomes kinetic energy, and the mass cancels.</li><li>Rearrange {m:m g h=frac(1, 2) m v^2} for the height.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.09">That leaves out the 2. From {m:g h=frac(1, 2) v^2}, the height is {m:frac(v^2, 2 g)}.</li>
+      </ul>
+      <div class="solution"><p>{m:h=frac(v^2, 2 g)=frac(5.5^2, 2*9.8)=1.543} m, which is 1.54 m to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="9.80" data-mode="value">
+      <p class="qtext">A volleyball is thrown vertically upwards and reaches a height of 4.9 metres above the point it was thrown from. Ignore air resistance. Find the speed it was thrown at, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>At the highest point the speed is zero, and the kinetic energy at the start has become potential energy.</li><li>Find the square of the speed first, then take the square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="96.04;96.0">That is the square of the speed. Take the square root.</li>
+      </ul>
+      <div class="solution"><p>{m:u^2=2*9.8*4.9=96.04}, so {m:u=9.8} m s<sup>&minus;1</sup>, which is 9.80 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="34.2" data-mode="value">
+      <p class="qtext">A loaded barrow of mass 40 kilograms runs from rest down a rough path 25 metres long, falling a vertical height of 3 metres. It reaches 4 metres per second at the bottom. Find the constant resistance to its motion, in newtons. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the potential energy lost and the kinetic energy gained.</li><li>The difference is the work done against the resistance. Divide it by the distance moved along the path.</li></ol>
+      <ul class="wrong">
+        <li data-if="47">That leaves out the kinetic energy gained. Only the difference between the potential energy lost and the kinetic energy gained was lost to the resistance.</li>
+        <li data-if="285">That divides by the height. The resistance acts over the distance moved along the path, 25 metres.</li>
+      </ul>
+      <div class="solution"><p>The potential energy lost is {m:40*9.8*3=1176} J, and the kinetic energy gained is {m:frac(1, 2)*40*4^2=320} J. The work done against the resistance is {m:1176-320=856} J. {m:D=frac(856, 25)=34.24} N, which is 34.2 N to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="1.83" data-mode="value">
+      <p class="qtext">A puck is released from rest on a smooth ramp inclined at 20 degrees to the horizontal, and reaches 3.5 metres per second. Find the distance it has slid along the ramp, in metres. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the height fallen from the speed, using energy.</li><li>The distance along the slope is the height divided by the sine of the angle.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.625">That is the height fallen. The puck slid further than that, along the slope: divide the height by the sine of the angle.</li>
+      </ul>
+      <div class="solution"><p>{m:h=frac(3.5^2, 2*9.8)=0.625} m. {m:d=frac(h, sin(20deg))=frac(0.625, 0.342)=1.827} m, which is 1.83 m to 3 significant figures.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ali says:</b> a ball of mass 0.25 kg is thrown straight up at 10 m s<sup>&minus;1</sup>. At 4 m above the point of throw its potential energy is {m:0.25*9.8*4=9.8} J, so its kinetic energy is {m:frac(1, 2)*0.25*10^2+9.8=22.3} J. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The potential energy gained must be taken off: {m:12.5-9.8=2.7} J</li>
+        <li data-why="The mass is already in kilograms, which is what both energies need. The slip is the sign.">The mass must be changed to grams</li>
+        <li data-why="The kinetic energy at the start is worked out correctly. The slip is in what is done with the potential energy.">The kinetic energy at the start should be {m:0.25*10^2}</li>
+      </ul>
+      <ol class="ladder"><li>As the ball rises, does it gain or lose kinetic energy?</li><li>Where does the potential energy gained come from?</li></ol>
+      <div class="solution"><p>The total stays the same, so the kinetic energy at 4 m is the starting kinetic energy minus the potential energy gained: {m:12.5-9.8=2.7} J.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Beth says:</b> a smooth slope is 8 m long and inclined at 30&deg; to the horizontal. A body slides from rest from the top to the bottom. She finds its speed at the bottom as {m:v=sqrt(2*9.8*8)=12.52} m s<sup>&minus;1</sup>. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The fall in height is {m:8*sin(30deg)=4} m, not 8 m, so {m:v=sqrt(2*9.8*4)=8.854} m s<sup>&minus;1</sup></li>
+        <li data-why="The reaction does no work on a smooth slope, so it is not a reason to change the 8. The slip is the height.">The normal reaction must be subtracted from the weight</li>
+        <li data-why="The mass cancels from the energy equation, and it is not given. The slip is the height used.">The mass of the body must be known before the speed can be found</li>
+      </ul>
+      <ol class="ladder"><li>Which quantity does the energy equation need: the distance along the slope or the fall in height?</li><li>How is the fall in height found from the distance along the slope?</li></ol>
+      <div class="solution"><p>The weight does work {m:m g} times the fall in height. The fall is {m:8*sin(30deg)=4} m, so {m:v^2=2*9.8*4=78.4} and {m:v=8.854} m s<sup>&minus;1</sup>.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Chen says:</b> a block of mass 2 kg falls a height of 4 m down a rough slope, starting from rest, and friction does 10 J of work against it. He finds its kinetic energy at the bottom as {m:2*9.8*4+10=88.4} J. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The work done against friction must be taken off the potential energy lost: {m:78.4-10=68.4} J</li>
+        <li data-why="Friction does not add energy to the block. It acts against the movement, so the work done against it is a loss.">The 10 J is correct to add, because friction does work on the block</li>
+        <li data-why="The potential energy lost is correct: it is the mass times g times the height. The slip is the work done against friction.">The potential energy lost should be found with the length of the slope</li>
+      </ul>
+      <ol class="ladder"><li>Does friction help the block to move or oppose it?</li><li>Is the kinetic energy at the bottom more or less than the potential energy lost?</li></ol>
+      <div class="solution"><p>The kinetic energy at the end is the potential energy lost minus the work done against friction: {m:78.4-10=68.4} J.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dana says:</b> a ball of mass 0.5 kg is thrown straight up at 12 m s<sup>&minus;1</sup> from a point 2 m above the ground. She finds its speed when it is 6 m above the ground from {m:frac(1, 2)*0.5*12^2+0.5*9.8*2=frac(1, 2)*0.5*v^2+0.5*9.8*4}, which gives {m:v=10.24} m s<sup>&minus;1</sup>. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She measured the starting height from the ground but the final height from the start. Both must be from the ground: the final height is 6 m, and {m:v=8.099} m s<sup>&minus;1</sup></li>
+        <li data-why="The ball has not stopped at 6 m: it is still going up, so its speed is not zero there. The slip is in the heights.">The speed at 6 m should be set to zero</li>
+        <li data-why="The mass cancels, and the kinetic energy at the start is correct. The slip is that the two heights use different zero levels.">The kinetic energy at the start should use 6 m</li>
+      </ul>
+      <ol class="ladder"><li>Where is the zero level for the starting height she used?</li><li>Where is it for the final height she used?</li></ol>
+      <div class="solution"><p>With the zero level at the ground, the start is 2 m and the end is 6 m: {m:frac(1, 2)*0.5*12^2+0.5*9.8*2=frac(1, 2)*0.5*v^2+0.5*9.8*6}, so {m:v^2=65.6} and {m:v=8.099} m s<sup>&minus;1</sup>.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="309" data-mode="value">
+      <p class="qtext">A stack of bricks of mass 3.5 kilograms sits on scaffolding 9 metres above the ground. The zero level is the ground. Find the gravitational potential energy of the bricks, in joules. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Multiply the mass, {m:g} and the height above the zero level.</li></ol>
+      <ul class="wrong">
+        <li data-if="31.5">That leaves out {m:g}. The potential energy is {m:m g h}.</li>
+      </ul>
+      <div class="solution"><p>{m:"GPE"=3.5*9.8*9=308.7} J, which is 309 J to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="2.97" data-mode="value">
+      <p class="qtext">A toy train is released from rest at the top of a smooth hill on a model railway, 0.45 metres above the lowest point of the track. Find its speed at the lowest point, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The reaction of the track does no work, so only the fall in height matters.</li><li>Find the square of the speed first, then take the square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="8.82">That is the square of the speed. Take the square root.</li>
+      </ul>
+      <div class="solution"><p>{m:v^2=2*9.8*0.45=8.82}, so {m:v=2.97} m s<sup>&minus;1</sup>, which is 2.97 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="7.96" data-mode="value">
+      <p class="qtext">A basketball of mass 0.2 kilograms is thrown vertically upwards from the ground at 16 metres per second. Ignore air resistance. Find its height above the ground when its speed is 10 metres per second, in metres. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The kinetic energy lost between the ground and this height is the potential energy gained.</li><li>Find the two kinetic energies, subtract, and divide by {m:m g}.</li></ol>
+      <ul class="wrong">
+        <li data-if="13.1">That is the greatest height, where the speed is zero. At 10 metres per second the ball has not yet reached it.</li>
+      </ul>
+      <div class="solution"><p>The kinetic energy lost is {m:frac(1, 2)*0.2*(16^2-10^2)=15.6} J. {m:0.2*9.8*h=15.6}, so {m:h=7.959} m, which is 7.96 m to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="575" data-mode="value">
+      <p class="qtext">A girl of mass 40 kilograms slides from rest down a playground slide of vertical height 2.5 metres. She reaches the bottom at 4.5 metres per second. Find the work done against friction on the slide, in joules. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the potential energy lost and the kinetic energy at the bottom.</li><li>The difference is the work done against friction.</li></ol>
+      <ul class="wrong">
+        <li data-if="980">That is the potential energy lost. Some of it became kinetic energy, so only the rest was lost to friction.</li>
+        <li data-if="405">That is the kinetic energy at the bottom. Subtract it from the potential energy lost.</li>
+      </ul>
+      <div class="solution"><p>The potential energy lost is {m:40*9.8*2.5=980} J, and the kinetic energy at the end is {m:frac(1, 2)*40*4.5^2=405} J. The work done against friction is {m:980-405=575} J, which is 575 J to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A block is projected up a rough slope from the bottom. Its speed falls from {m:u} to {m:v} while it rises a height {m:h}. Which energy equation is correct?</p>
+      <ul class="options">
+        <li data-correct>{m:frac(1, 2) m u^2=frac(1, 2) m v^2+m g h+"work done against friction"}</li>
+        <li data-why="The block gains potential energy as it rises, so that term belongs on the side of the end position, with the energy at the end. It cannot be added to the starting kinetic energy.">{m:frac(1, 2) m u^2+m g h=frac(1, 2) m v^2+"work done against friction"}</li>
+        <li data-why="This is the equation for a smooth slope. It leaves out the work done against friction.">{m:frac(1, 2) m u^2=frac(1, 2) m v^2+m g h}</li>
+      </ul>
+      <ol class="ladder"><li>What does the block start with, and where does that energy go?</li><li>Is there a loss to friction?</li></ol>
+      <div class="solution"><p>The starting kinetic energy becomes kinetic energy at the end, potential energy gained, and the work done against friction.</p></div>
+    </div>
+    <div class="q" data-answers="-141000" data-mode="value">
+      <p class="qtext">A lift of mass 600 kilograms descends 24 metres. Find the change in its gravitational potential energy, in joules, with its sign. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The lift goes down, so the height changes by a negative amount.</li><li>Multiply the mass, {m:g} and the change in height.</li></ol>
+      <ul class="wrong">
+        <li data-if="141000">That is the size of the change without its sign. The lift goes down, so the potential energy falls and the change is negative.</li>
+      </ul>
+      <div class="solution"><p>{m:600*9.8*(-24)=-141120} J, which is -141000 J to 3 significant figures.</p></div>
+    </div>
+  </div>
+</section>
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement. Take g = 9.8 metres per second squared where it is needed, and give answers that use it to 3 significant figures.</p>
+    <h3>Question 1 (7 marks)</h3>
+    <p>A particle of mass 0.6 kg is released from rest at a point A on a smooth curved track. The point A is 1.6 m above the horizontal section BC of the track, and B is the lowest point of the curve. The section BC is rough: the friction force on the particle is a constant 1.8 N. The particle comes to rest at C. Ignore air resistance.</p>
+    <div class="q" data-answers="5.60" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the speed of the particle at B, in metres per second. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The track is smooth from A to B, so the reaction does no work.</li><li>Equate the potential energy lost to the kinetic energy gained.</li></ol>
+      <ul class="wrong">
+        <li data-if="31.4;31.36">That is the square of the speed. Take the square root.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:0.6*9.8*1.6=frac(1, 2)*0.6*v^2}, so {m:v^2=31.36} and {m:v=5.6} metres per second, which is 5.60 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for the potential energy lost equal to the kinetic energy gained</li><li><b>A1</b> for 5.60</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="5.23" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the length of BC, in metres. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the kinetic energy of the particle at B, which is all taken away by friction.</li><li>The work done against friction is the friction force times the length of BC.</li></ol>
+      <ul class="wrong">
+        <li data-if="9.41;9.408">That is the kinetic energy at B, which is the work done against friction. Divide it by the friction force to get the distance.</li>
+      </ul>
+      <div class="solution">
+        <p>The kinetic energy at B is {m:frac(1, 2)*0.6*5.6^2=9.408} J. All of it is lost to friction: {m:1.8*d=9.408}, so {m:d=5.227} m, which is 5.23 m to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for the kinetic energy at B (or the potential energy lost from A)</li><li><b>M1</b> for the work done against friction, {m:1.8 d}, equal to the kinetic energy at B</li><li><b>A1</b> for 5.23</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Show that the speed of the particle at B does not depend on its mass. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Write the energy equation from A to B with the mass as {m:m}.</li><li>Is {m:m} in every term?</li></ol>
+      <div class="solution">
+        <p>From A to B only the weight does work: {m:m g h=frac(1, 2) m v^2}. The mass {m:m} is a factor of both sides and cancels, leaving {m:v^2=2 g h}, which does not contain the mass.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:m g h=frac(1, 2) m v^2}, using that the reaction does no work</li><li><b>B1</b> for the mass cancelling, leaving {m:v^2=2 g h}</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (8 marks)</h3>
+    <p>Two particles A and B, of mass 2 kg and 5 kg, are joined by a light inextensible string that passes over a smooth fixed pulley. Both hang freely with the string taut. The system is released from rest, and B falls 1.4 m before it hits the floor.</p>
+    <div class="q" data-answers="3.43" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Use an energy equation to find the speed of the particles when B hits the floor, in metres per second. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the net loss in potential energy: B goes down and A goes up by the same distance.</li><li>Both particles move at the same speed, so the kinetic energy uses the total mass.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.06">That uses only the mass of B for the kinetic energy. Both particles move, so use the total mass.</li>
+      </ul>
+      <div class="solution">
+        <p>The net loss in potential energy is {m:(5-2)*9.8*1.4=41.16} J. {m:41.16=frac(1, 2)*(2+5)*v^2}, so {m:v^2=11.76} and {m:v=3.4293} metres per second, which is 3.43 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for the net loss in potential energy of the two particles, {m:(5-2) g*1.4}</li><li><b>M1</b> for the kinetic energy of both particles, {m:frac(1, 2)*(2+5)*v^2}, equal to it</li><li><b>A1</b> for 3.43</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="4.20" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Check your answer to part (a) by finding the acceleration of the particles from Newton&rsquo;s second law, in metres per second squared. Type the acceleration to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Write Newton&rsquo;s second law for each particle, with the tension in the string.</li><li>Add the two equations so that the tension cancels.</li></ol>
+      <ul class="wrong">
+        <li data-if="5.88">That divides by the mass of B only. The two particles move together, so divide by the total mass.</li>
+      </ul>
+      <div class="solution">
+        <p>For B: {m:5*9.8-T=5*a}. For A: {m:T-2*9.8=2*a}. Adding: {m:(5-2)*9.8=(5+2)*a}, so {m:a=4.2} m s<sup>&minus;2</sup>, which is 4.20 to 3 significant figures. Then {m:v^2=2*4.2*1.4=11.76}, the same as in part (a).</p>
+        <ul class="markscheme"><li><b>M1</b> for Newton&rsquo;s second law for A or for B, with the tension</li><li><b>M1</b> for adding the equations, or eliminating the tension</li><li><b>A1</b> for 4.20</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.600" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] When B hits the floor it stops and the string goes slack. A then moves freely upwards. Find the further height A rises before it comes to rest, in metres. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>After the string goes slack, only the weight of A does work on A.</li><li>The kinetic energy of A at that moment becomes potential energy. The mass cancels.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.2">That divides by {m:g} instead of {m:2 g}. From {m:frac(1, 2) m v^2=m g h}, the height is {m:frac(v^2, 2 g)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(1, 2) m*11.76=m*9.8*h}, so {m:h=frac(11.76, 2*9.8)=0.6} metres, which is 0.600 to 3 significant figures. (The rounded speed 3.43 gives 0.6002, which is also 0.600.)</p>
+        <ul class="markscheme"><li><b>M1</b> for the kinetic energy of A equal to the potential energy gained, {m:frac(1, 2) m v^2=m g h}</li><li><b>A1</b> for 0.600</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (8 marks)</h3>
+    <p>A lorry of mass 5000 kg is moving down a straight hill that is inclined at 4&deg; to the horizontal. At the point A its speed is 6 m s<sup>&minus;1</sup>. The point B is 120 m further down the hill, measured along the road. The resistance to the motion of the lorry is a constant 1500 N, and the driver does not use the engine.</p>
+    <div class="q" data-answers="11.3" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the speed of the lorry at B, in metres per second. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the height fallen from the distance along the road.</li><li>The kinetic energy at B is the kinetic energy at A, plus the potential energy lost, minus the work done against the resistance.</li></ol>
+      <ul class="wrong">
+        <li data-if="9.6">That leaves out the kinetic energy at A when finding the speed. The lorry already had kinetic energy at A, so include it.</li>
+      </ul>
+      <div class="solution">
+        <p>The height fallen is {m:120*sin(4deg)=8.371} m, so the potential energy lost is {m:5000*9.8*8.371=410200} J. The kinetic energy at A is {m:frac(1, 2)*5000*6^2=90000} J and the work done against the resistance is {m:1500*120=180000} J. The kinetic energy at B is {m:90000+410200-180000=320200} J, so {m:v^2=frac(2*320200, 5000)=128.1} and {m:v=11.32} m s<sup>&minus;1</sup>, which is 11.3 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for the potential energy lost, using the height {m:120 sin(4deg)}</li><li><b>M1</b> for an energy equation with the kinetic energy at A, the potential energy lost and the work done against the resistance {m:1500*120}</li><li><b>A1</b> for 11.3</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2480" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] The speed of the lorry at B is measured and found to be 9 metres per second, not the value in part (a). Assuming the resistance is still constant, find its value, in newtons. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The work done against the resistance is the energy that is not accounted for by the kinetic energy at B.</li><li>Divide the work by the distance along the road.</li></ol>
+      <ul class="wrong">
+        <li data-if="35600">That divides by the height. The resistance acts over the distance moved along the road, 120 metres.</li>
+      </ul>
+      <div class="solution">
+        <p>The kinetic energy at B is {m:frac(1, 2)*5000*9^2=202500} J. The work done against the resistance is {m:90000+410200-202500=297700} J. {m:D=frac(297700, 120)=2481} N, which is 2480 N to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for the kinetic energy at B, {m:frac(1, 2)*5000*9^2}</li><li><b>M1</b> for the energy equation with the work done against the resistance, {m:D*120}</li><li><b>A1</b> for 2480</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] On a smooth hill the mass of the lorry would not affect its speed at B. Explain why the mass of the lorry does affect its speed at B here. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Which of the terms in the energy equation contain the mass?</li><li>Does the work done against the resistance contain the mass?</li></ol>
+      <div class="solution">
+        <p>The kinetic energy and the potential energy both contain the mass, but the work done against a constant resistance does not: it is the resistance times the distance. So the mass cannot be cancelled from every term, and the speed depends on it.</p>
+        <ul class="markscheme"><li><b>B1</b> for the kinetic energy and potential energy being proportional to the mass</li><li><b>B1</b> for the work done against the resistance not containing the mass, so the mass does not cancel</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (7 marks)</h3>
+    <p>A roller-coaster car of mass 400 kg passes a point A at the top of a hill at 3 m s<sup>&minus;1</sup>. The point A is 22 m above the lowest point O of the track. Model the track as smooth and the car as a particle, and ignore air resistance.</p>
+    <div class="q" data-answers="21.0" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the speed of the car at O, in metres per second. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The car has kinetic energy at A as well as potential energy.</li><li>Write the energy equation from A to O. The mass cancels.</li></ol>
+      <ul class="wrong">
+        <li data-if="20.8">That leaves out the kinetic energy the car has at A. Add {m:u^2}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(1, 2) m*3^2+m*9.8*22=frac(1, 2) m v^2}, so {m:v^2=9+2*9.8*22=440.2} and {m:v=20.98} m s<sup>&minus;1</sup>, which is 21.0 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for the energy equation from A to O, with the kinetic energy at A</li><li><b>M1</b> for {m:v^2=9+2*9.8*22}, or an equivalent</li><li><b>A1</b> for 21.0</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="12.1" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] The car then climbs to a point B on the next hill, 15 m above O. Find its speed at B, in metres per second. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the height of B below A.</li><li>Use the energy equation from A to B, or from O to B.</li></ol>
+      <ul class="wrong">
+        <li data-if="17.4">That starts from the speed at O but takes off only the 7 metres between A and B. From O the car rises 15 metres; or start from A, from where it falls 7 metres.</li>
+      </ul>
+      <div class="solution">
+        <p>B is {m:22-15=7} m below A, so {m:v^2=3^2+2*9.8*7=146.2} and {m:v=12.09} m s<sup>&minus;1</sup>, which is 12.1 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for the energy equation from A to B (or O to B) with the correct fall in height</li><li><b>A1</b> for 12.1</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Show that the car cannot reach a point on the track 25 m above O. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>The car rises as far as it can when its speed is zero. Find that height above O.</li><li>Compare it with 25 m.</li></ol>
+      <div class="solution">
+        <p>At the greatest height {m:H} above O the speed is 0: {m:frac(1, 2) m*3^2+m*9.8*22=m*9.8*H}, so {m:H=22+frac(9, 2*9.8)=22.46} m. This is less than 25 m, so the car cannot reach a point 25 m above O.</p>
+        <ul class="markscheme"><li><b>B1</b> for the greatest height above O, {m:H=22.46}, found with the speed zero</li><li><b>B1</b> for the comparison: {m:22.46<25}, so the car cannot reach it</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Modelling assumptions</h2>
+    <p>Every answer on this page comes from a model: a simplified description of the real situation. Here is what each assumption means, and what changes if it fails.</p>
+    <ul class="tick">
+      <li><b>Particle.</b> A ball, a sledge or a car is treated as a point with all its mass at one place. A rolling wheel stores some energy in its turning, so a real car or a rolling ball has less speed than the model gives for the same fall in height.</li>
+      <li><b>Constant g.</b> The weight of a body is the same at every height used here. Over a few kilometres this is accurate, and over thousands of kilometres it is not.</li>
+      <li><b>Smooth means no friction.</b> A smooth surface does no work on the body, because its reaction is at a right angle to the movement. A real surface is rough, and the speed at the end is less than the model gives.</li>
+      <li><b>No air resistance.</b> Unless a resistance is given, only the weight does work. In the real world air resistance takes energy from a fast body, and the model gives a speed that is too high.</li>
+      <li><b>Constant resistance.</b> Where a resistance or friction force is given as a number, it is taken as the same size for the whole movement. A real air resistance grows with speed, and the model uses its average.</li>
+      <li><b>Light, inextensible string and smooth pulley.</b> The string has no mass and does not stretch, so both bodies move at the same speed, and the pulley takes no energy.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the potential energy is {m:m g h}.</b> To raise a body of mass {m:m} at a steady speed, the lifting force equals the weight {m:m g}. Lifting it through a height {m:h} does work {m:m g h}. The weight can do the same work on the way back down, so that is the energy stored.</li>
+      <li><b>Why the zero level does not matter for a change.</b> Moving the zero level adds the same amount to every height. A change in height is a difference between two heights, so the amount cancels, and so does the effect on {m:m g} times the change.</li>
+      <li><b>Why conservation of energy holds.</b> If only the weight does work, the work-energy principle says the work done by the weight equals the gain in kinetic energy. The weight does work {m:m g} times the fall in height, which is {m:m g (h_1-h_2)}. So {m:m g (h_1-h_2)=frac(1, 2) m v^2-frac(1, 2) m u^2}, which rearranges to {m:frac(1, 2) m u^2+m g h_1=frac(1, 2) m v^2+m g h_2}.</li>
+      <li><b>Why only the height matters on a slope.</b> The part of the weight along a slope at an angle {m:theta} is {m:m g sin(theta)}. Over a distance {m:d} along the slope it does work {m:m g sin(theta)*d}, which is {m:m g} times {m:d sin(theta)}, the fall in height. The same is true on every small piece of a curve, so adding the pieces gives {m:m g} times the total fall in height, whatever the shape.</li>
+      <li><b>Why a normal reaction and a string tension do no work.</b> Each is at a right angle to the movement, so the part of it along the movement is zero. The work done is the force times the distance times the cosine of 90 degrees, which is zero.</li>
+      <li><b>Why friction is different.</b> Friction acts against the movement all along the path, so every piece of the path takes some energy away. A longer path means more energy lost, so the length of the path matters here, and the energy equation needs the work done against friction as a term of its own.</li>
+      <li><b>Why the mass cancels only without resistance.</b> The kinetic energy and the potential energy both contain the mass. A constant resistance does not, so when it does work the mass cannot be cancelled.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Using the distance along a slope as the height. The height is the distance times the sine of the angle.</li>
+      <li>Finding the work done against friction with the height fallen. It is the friction force times the distance moved along the path.</li>
+      <li>Adding the work done against friction to the kinetic energy at the end, instead of taking it off the energy at the start.</li>
+      <li>Using the weight as the normal reaction on a slope. The reaction is {m:m g cos(theta)}.</li>
+      <li>Cancelling the mass when a resistance is present. It only cancels when the weight is the only force that does work.</li>
+      <li>Measuring one height from one zero level and another from a different one. Choose one zero level and keep it.</li>
+      <li>Forgetting the starting kinetic energy when a body is moving at the start, or forgetting the sign of a height below the zero level.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Conservation of energy is used in nearly every physical science and engineering module. Many courses later replace force diagrams with energy functions, an approach called Lagrangian mechanics in some physics and applied mathematics degrees. Mechanical and civil engineers often use energy methods for structures, machines and fluid flow, and the idea that lost mechanical energy becomes heat leads on to thermodynamics. Your own course may differ.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="conservation-of-energy">
+      <li><label><input type="checkbox"> find the gravitational potential energy of a body from its mass and its height above a stated zero level</label></li>
+      <li><label><input type="checkbox"> say why the zero level is a choice, give a negative potential energy below it, and find a change that does not depend on it</label></li>
+      <li><label><input type="checkbox"> use conservation of mechanical energy to find a speed or a height when only the weight does work</label></li>
+      <li><label><input type="checkbox"> find the height fallen on a slope or a curve, and say why the shape of the path does not matter</label></li>
+      <li><label><input type="checkbox"> include the work done against friction or a resistance in an energy equation, using the distance along the path</label></li>
+      <li><label><input type="checkbox"> choose between an energy equation and constant acceleration, and use one to check the other</label></li>
+      <li><label><input type="checkbox"> work backwards: find a height from a speed, or a resistance from the energy lost</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>

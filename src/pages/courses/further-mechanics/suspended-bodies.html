@@ -1,0 +1,896 @@
+<main class="book strand-fm-centres" data-calc="scientific" data-book-page="topic" data-topic="suspended-bodies">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Centres of mass and rigid bodies &middot; Part 3</span>
+      <h1>Hanging and resting bodies</h1>
+      <p class="lead">A sheet of card hung from a pin, a framed picture on a nail, a sign propped on a hillside. Each one settles into a position, and the centre of mass decides which. A body that hangs freely turns until its centre of mass is straight below the point it hangs from, and a body that rests on a slope stays put until the centre of mass is straight above the edge it would turn over. This page uses the centre of mass you can already find to work out the angle a hanging lamina makes with the vertical, how steep a slope a lamina can rest on, and how a particle added to a lamina changes the way it hangs.</p>
+      <p class="where-use"><b>Where you will use this:</b> in toppling and sliding, where the same picture of the vertical through the centre of mass decides whether a body turns over before it slides, and in rigid bodies in equilibrium, where moments about a point decide the forces at a hinge or a ladder.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Mechanics</a> <span aria-hidden="true">/</span> <span>Hanging and resting bodies</span></nav>
+    {page-facts}
+    <p><b>Which way is positive?</b> Every position on this page is measured from a stated origin {m:O}, with {m:x} to the right and {m:y} upwards. When a body hangs or rests on a slope it is turned, and then the words &ldquo;vertical&rdquo; and &ldquo;horizontal&rdquo; mean true vertical and true horizontal in the room, not along the page&rsquo;s axes. An angle is always the acute angle between two named lines, read in degrees.</p>
+    <p><b>The letters on this page.</b> The corners of a lamina are named {m:A}, {m:B}, {m:C} and {m:D}, and the point it hangs from is called the pivot. When a question says a lamina hangs from a corner, that corner is the pivot, and on this page it is called {m:A} unless the question names another. {m:G} is the centre of mass of the lamina, and {m:A G} is the distance from {m:A} to {m:G}. {m:O} is the origin, and {m:bar(x)} and {m:bar(y)} (read &ldquo;x bar&rdquo; and &ldquo;y bar&rdquo;) are the coordinates of {m:G} in the lamina&rsquo;s own picture. {m:theta} is an angle in degrees: the angle an edge makes with the vertical in lessons 2, 3, 4 and 6, and the angle of the slope in lesson 5. {m:m} is the mass of an added particle in kilograms, and the mass of a lamina is a number of kilograms given in the question. {m:M} is the total mass. {m:N} is the midpoint of an edge, {m:E} is a point on an edge that a lamina hangs from, and {m:K} is the foot of a perpendicular. An unknown length is {m:b} or {m:d}. Lengths are in metres or centimetres, as each question says. The acceleration due to gravity does not appear on this page: a weight is in proportion to a mass, so it cancels from every equation.</p>
+    {/page-facts}
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">A uniform triangular lamina has vertices at (2, 3), (8, 3) and (5, 12), with the coordinates in metres. Find the y-coordinate of its centre of mass, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The y-coordinate of the centre of mass of a triangle is the mean of the three y-coordinates of its vertices.</li><li>Add the three y-coordinates and divide by the number of vertices.</li></ol>
+      <ul class="wrong">
+        <li data-if="7.5">That puts the centre of mass halfway up the triangle. It is a third of the way up from the base, which is what the mean of the vertices gives.</li>
+      </ul>
+      <div class="solution"><p>{m:bar(y)=frac(3+3+12, 3)=6} metres.</p></div>
+    </div>
+    <div class="q" data-answers="16.3" data-mode="value">
+      <p class="qtext">In a right-angled triangle, the side opposite an angle {m:theta} is 7 cm long and the side next to it, beside the right angle, is 24 cm long. Find {m:theta}, in degrees, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The tangent of an angle is the opposite side divided by the adjacent side.</li><li>Use the inverse tangent key on the calculator, with the calculator set to degrees.</li></ol>
+      <ul class="wrong">
+        <li data-if="73.7">That turns the fraction upside down, so it is the other acute angle of the triangle. The tangent is the opposite side divided by the adjacent side.</li>
+      </ul>
+      <div class="solution"><p>{m:tan(theta)=frac(7, 24)}, so {m:theta=tan^(-1)(frac(7, 24))=16.26}, which is 16.3 degrees to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Where does the weight of a uniform lamina act?</p>
+      <ul class="options">
+        <li data-correct>Straight down through its centre of mass, as if all its mass were there</li>
+        <li data-why="The weight of the whole lamina acts through its centre of mass. A pivot or a support is a different point, where another force acts.">Straight down through the point it is held up by</li>
+        <li data-why="The corners are where the lamina ends, not where its mass balances. The weight acts through the centre of mass.">Straight down through its nearest corner</li>
+      </ul>
+      <ol class="ladder"><li>Recall what the centre of mass of a body is.</li><li>The weight of every piece can be replaced by one force at a single point. Which point?</li></ol>
+      <div class="solution"><p>All the pieces of the lamina have a weight, and together they act like one weight through the centre of mass.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="13" data-mode="value">
+      <p class="qtext">Find the distance between the points (2, 3) and (14, 8), in the same units as the coordinates. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the difference between the x-coordinates and between the y-coordinates.</li><li>The distance is the square root of the sum of the squares of the two differences.</li></ol>
+      <ul class="wrong">
+        <li data-if="17">That adds the two differences. The distance is found with Pythagoras, from the square root of the sum of their squares.</li>
+      </ul>
+      <div class="solution"><p>{m:sqrt(12^2+5^2)=sqrt(169)=13}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>1. Hanging freely: the centre of mass is below the pivot</h2>
+    <p><b>An example first.</b> A uniform rectangular lamina {m:A B C D} has {m:A B=12} cm and {m:B C=5} cm. A smooth pin through the corner {m:A} holds it up, and the lamina is free to swing about the pin. It swings, and then it comes to rest. Two forces act on it: its weight, which acts at the centre of mass {m:G}, and the force from the pin at {m:A}. For the lamina to be at rest these two forces must be equal and opposite and must act along the same line. The pin&rsquo;s force acts at {m:A}, and the weight is vertical, so the vertical line through {m:A} must pass through {m:G}. The centre of mass of a rectangle is the midpoint of a diagonal, so the diagonal {m:A C} hangs vertical. Its length is {m:sqrt(12^2+5^2)=13} cm, and {m:G} is its midpoint, so {m:A G=frac(13, 2)=6.5} cm.</p>
+    <figure class="figure-lg">{fig:suspended-bodies-rectangle-hanging}<figcaption>The rectangle of the example, hanging from A, with its corners named. The dashed vertical line runs from A down to G, the middle of the diagonal AC.</figcaption></figure>
+    <p>A body that hangs from one point and is free to turn about it is {term:freely-suspended|freely suspended}. The vertical line through its centre of mass, along which its weight acts, is the {term:line-of-action|line of action of the weight}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a freely suspended body at rest has its centre of mass vertically below the pivot.</p>
+      <ul class="tick">
+        <li>Only two forces act: the weight at {m:G}, and the force at the pivot. At rest, they are equal and opposite, along one line.</li>
+        <li>The pivot is smooth, so it has no turning effect about itself. The moment of the weight about the pivot must therefore be zero, which means the line of action of the weight passes through the pivot.</li>
+        <li>So the line from the pivot to {m:G} is vertical. If it were not, the weight would turn the body until it was.</li>
+        <li>The body turns, but its shape does not change. {m:G} stays at the same place in the lamina, whichever way the lamina is turned.</li>
+        <li>If the pivot is on a line of symmetry, that line hangs vertical. A rectangle hung from the middle of a side hangs with that side horizontal.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a triangle hung from its apex</h3>
+      <p>A uniform triangular lamina {m:A B C} has {m:A B=A C=13} cm and {m:B C=10} cm. It hangs freely from {m:A}. Find the distance of {m:G} below {m:A}.</p>
+      <ol class="steps"><li>The triangle is isosceles, so the line from {m:A} to the midpoint {m:N} of {m:B C} is its line of symmetry. {m:G} is on it, and it hangs vertical.</li><li>{m:N} is 5 cm from {m:B}, so {m:A N=sqrt(13^2-5^2)=sqrt(144)=12} cm.</li><li>{m:G} is two thirds of the way along the median from the vertex, so {m:A G=frac(2, 3)*12=8} cm.</li></ol>
+      <p>{m:G} is 8 cm below {m:A}. The side {m:B C} hangs horizontal, because it is at right angles to the vertical line of symmetry.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a rectangle hung from the middle of a side</h3>
+      <p>A uniform rectangular lamina is 16 cm long and 6 cm wide. It hangs freely from the midpoint {m:N} of one of its long sides. Find how far {m:G} is below {m:N}, and say how the long side hangs.</p>
+      <ol class="steps"><li>The line from {m:N} at right angles to the long side is a line of symmetry of the rectangle, so {m:G} is on it, and it hangs vertical.</li><li>The width is 6 cm, so {m:G} is half of it from {m:N}: {m:frac(6, 2)=3} cm.</li></ol>
+      <p>{m:G} is 3 cm below {m:N}. The long side is at right angles to the vertical, so it hangs horizontal.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A uniform rectangular lamina {m:A B C D} has {m:A B=24} cm and {m:B C=7} cm. It hangs freely from {m:A}. Find the distance of {m:G} below {m:A}.</p>
+      <ol class="steps"><li>The diagonal {m:A C} hangs vertical. Its length is {m:sqrt(24^2+7^2)=sqrt(625)=}<span class="blank" data-answers="25">___</span> cm.</li><li>{m:G} is the midpoint of {m:A C}, so {m:A G=}<span class="blank" data-answers="12.5">___</span> cm.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:sqrt(576+49)=25}, and {m:G} is halfway along it, so {m:A G=frac(25, 2)=12.5} cm.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: hanging freely</h2>
+    <div class="q" data-answers="17" data-mode="value">
+      <p class="qtext">A uniform rectangular lamina {m:A B C D} has {m:A B=30} cm and {m:B C=16} cm. It hangs freely from {m:A}. Find the distance of {m:G} below {m:A}, in centimetres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The diagonal from the pivot hangs vertical. Find its length with Pythagoras.</li><li>{m:G} is the midpoint of that diagonal.</li></ol>
+      <ul class="wrong">
+        <li data-if="34">That is the whole length of the diagonal. The centre of mass is at its midpoint, so only half of it is below the pivot.</li>
+      </ul>
+      <div class="solution"><p>{m:A C=sqrt(30^2+16^2)=sqrt(1156)=34} cm, so {m:A G=frac(34, 2)=17} centimetres.</p></div>
+    </div>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">A uniform triangular lamina {m:A B C} has {m:A B=A C=17} cm and {m:B C=16} cm. It hangs freely from {m:A}. Find the distance of {m:G} below {m:A}, in centimetres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The line of symmetry from {m:A} hangs vertical. Find its length with Pythagoras, using half of the base.</li><li>{m:G} is a fixed fraction of the way along that line from {m:A}.</li></ol>
+      <ul class="wrong">
+        <li data-if="15">That is the length of the whole line of symmetry from {m:A} to the base. The centre of mass is two thirds of the way along it.</li>
+        <li data-if="7.5">That is half of the line of symmetry. The centre of mass of a triangle is two thirds of the way along a median from the vertex, not halfway.</li>
+      </ul>
+      <div class="solution"><p>The midpoint of {m:B C} is 8 cm from {m:B}, so the line of symmetry has length {m:sqrt(17^2-8^2)=sqrt(225)=15} cm, and {m:A G=frac(2, 3)*15=10} centimetres.</p></div>
+    </div>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">A uniform rectangular lamina is 10 cm wide and 24 cm long. It hangs freely from the midpoint of one of its short sides. Find how far its centre of mass is below the pivot, in centimetres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The line through the pivot, along the length of the rectangle, is a line of symmetry.</li><li>The centre of mass is at the middle of the rectangle, on that line.</li></ol>
+      <ul class="wrong">
+        <li data-if="24">That is the whole length of the rectangle. The centre of mass is at its middle, so it is only half of the length below the pivot.</li>
+      </ul>
+      <div class="solution"><p>{m:G} is half of the length from the pivot: {m:frac(24, 2)=12} centimetres.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A lamina hangs freely and at rest from a smooth pin. Which statement about the forces on it is correct?</p>
+      <ul class="options">
+        <li data-correct>Its weight acts at the centre of mass and the pin pushes up with an equal force, along the same vertical line</li>
+        <li data-why="The pin holds the lamina up, so it exerts a force. Without it the lamina would fall, and the weight alone could not keep it at rest.">Only its weight acts, because the pin has no force on it</li>
+        <li data-why="The two forces must be equal for the lamina to be at rest. If the pin&rsquo;s force were smaller than the weight, the lamina would fall.">The pin&rsquo;s force is smaller than the weight, which lets the lamina settle</li>
+      </ul>
+      <ol class="ladder"><li>The lamina is at rest, so the forces on it balance.</li><li>Think about the line along which the two forces must act.</li></ol>
+      <div class="solution"><p>At rest, the force from the pin balances the weight, and the two act along one vertical line, so the pin is directly above the centre of mass.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why must the centre of mass be vertically below the pivot when a lamina hangs freely at rest?</p>
+      <ul class="options">
+        <li data-correct>Otherwise the weight would have a moment about the pivot, and the lamina would turn</li>
+        <li data-why="The pivot can be anywhere on the lamina, such as a corner. Where the lamina is held does not decide where its centre of mass is.">Because the pivot is always at the centre of the lamina</li>
+        <li data-why="The weight acts at the centre of mass, not at the pivot. It is the pin&rsquo;s force that acts at the pivot.">Because the weight acts at the pivot</li>
+      </ul>
+      <ol class="ladder"><li>Take moments about the pivot. Which force has a moment?</li><li>What must the total moment be for the lamina to be at rest?</li></ol>
+      <div class="solution"><p>The force at the pivot has no moment about the pivot. For no turning, the weight must have no moment either, so its line of action passes through the pivot.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>2. The vertical through the pivot</h2>
+    <p><b>An example first.</b> An L-shaped lamina is made of two rectangles, the first from {m:(0, 0)} to {m:(12, 3)} and the second from {m:(0, 3)} to {m:(3, 9)}, with the coordinates in metres. The areas are {m:12*3=36} and {m:3*6=18} square metres, and the centres are {m:(6, 1.5)} and {m:(1.5, 6)}. {m:bar(x)=frac(36*6+18*1.5, 54)=frac(243, 54)=4.5} and {m:bar(y)=frac(36*1.5+18*6, 54)=frac(162, 54)=3}, so {m:G} is at {m:(4.5, 3)}. The lamina hangs freely from the corner {m:A} at {m:(0, 9)}. The line {m:A G} is vertical. In the picture, {m:G} is {m:9-3=6} metres below {m:A} and {m:4.5} metres across, so {m:A G=sqrt(4.5^2+6^2)=sqrt(56.25)=7.5} metres. When the lamina hangs, {m:G} is 7.5 metres directly below {m:A}.</p>
+    <figure class="figure-lg">{fig:suspended-bodies-l-original}<figcaption>The L-shaped lamina in its own picture, with the pivot A at the top left. The dashed line from A to G is the line that hangs vertical.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> to see how a lamina hangs, find {m:G}, then draw the line from the pivot to {m:G}. That line is vertical.</p>
+      <ul class="tick">
+        <li>First find the centre of mass of the whole lamina, with a table if it is built up, exactly as in the last topic.</li>
+        <li>The difference between the coordinates of {m:G} and of the pivot gives the two sides of a right-angled triangle, with {m:A G} as its hypotenuse. Use the positive size of each difference.</li>
+        <li>{m:A G=sqrt(d_1^2+d_2^2)}, where {m:d_1} is the distance across and {m:d_2} the distance up or down between {m:A} and {m:G} in the lamina&rsquo;s own picture.</li>
+        <li>The lamina is turned, but it keeps its shape. {m:G} is always the same distance {m:A G} from the pivot, and it hangs straight below it.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a triangle hung from a vertex</h3>
+      <p>A uniform triangular lamina {m:A B C} has {m:A} at {m:(18, 0)}, {m:B} at {m:(0, 0)} and {m:C} at {m:(0, 15)}, with the coordinates in centimetres. It hangs freely from {m:A}. Find how far {m:G} is below {m:A}.</p>
+      <ol class="steps"><li>{m:bar(x)=frac(18+0+0, 3)=6} and {m:bar(y)=frac(0+0+15, 3)=5}, so {m:G} is at {m:(6, 5)}.</li><li>From {m:A} to {m:G} the lamina&rsquo;s picture goes {m:18-6=12} across and 5 up.</li><li>{m:A G=sqrt(12^2+5^2)=sqrt(169)=13} cm.</li></ol>
+      <p>{m:G} hangs 13 cm directly below {m:A}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a lamina with a corner cut out</h3>
+      <p>A uniform rectangular lamina runs from {m:(0, 0)} to {m:(12, 9)}, with the coordinates in metres. A square of side 6 m is cut from its bottom right corner, so the piece cut out runs from {m:(6, 0)} to {m:(12, 6)}. The lamina that is left hangs freely from the corner {m:A} at {m:(0, 9)}. Find how far {m:G} is below {m:A}, to 3 significant figures.</p>
+      <ol class="steps"><li>The whole rectangle has area {m:12*9=108} and centre {m:(6, 4.5)}. The piece has area {m:6*6=36} and centre {m:(9, 3)}.</li><li>{m:bar(x)=frac(108*6-36*9, 108-36)=frac(324, 72)=4.5} and {m:bar(y)=frac(108*4.5-36*3, 72)=frac(378, 72)=5.25}.</li><li>From {m:A} to {m:G} is 4.5 across and {m:9-5.25=3.75} down.</li><li>{m:A G=sqrt(4.5^2+3.75^2)=sqrt(34.3125)=5.8577}.</li></ol>
+      <p>{m:G} hangs 5.86 metres below {m:A}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A uniform triangular lamina has vertices at {m:(0, 0)}, {m:(9, 0)} and {m:(0, 24)}, with the coordinates in centimetres. It hangs freely from the vertex {m:A} at {m:(9, 0)}. Find how far {m:G} is below {m:A}.</p>
+      <ol class="steps"><li>The mean of the x-coordinates is {m:bar(x)=}<span class="blank" data-answers="3">___</span>, and the mean of the y-coordinates is {m:bar(y)=}<span class="blank" data-answers="8">___</span>.</li><li>From {m:A} to {m:G} is {m:9-3=}<span class="blank" data-answers="6">___</span> across and 8 up.</li><li>{m:A G=sqrt(6^2+8^2)=}<span class="blank" data-answers="10">___</span> cm.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:G} is at {m:(3, 8)}, so the lamina&rsquo;s picture goes 6 across and 8 up from {m:A}, and {m:A G=sqrt(36+64)=sqrt(100)=10} cm.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the vertical through the pivot</h2>
+    <div class="q" data-answers="15" data-mode="value">
+      <p class="qtext">A uniform lamina has its centre of mass {m:G} at (11, 5) and hangs freely from the point {m:A} at (2, 17), with the coordinates in centimetres in the lamina&rsquo;s own picture. Find how far {m:G} hangs below {m:A}, in centimetres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the difference between the x-coordinates and the difference between the y-coordinates, as positive sizes.</li><li>Use Pythagoras on the two differences.</li></ol>
+      <ul class="wrong">
+        <li data-if="21">That adds the two differences. The distance is the hypotenuse of the right-angled triangle, found by Pythagoras.</li>
+      </ul>
+      <div class="solution"><p>{m:A G=sqrt((11-2)^2+(17-5)^2)=sqrt(81+144)=sqrt(225)=15} centimetres.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">A uniform triangular lamina has vertices at (0, 0), (6, 0) and (0, 9), with the coordinates in centimetres. It hangs freely from the vertex {m:A} at (6, 0). Find how far its centre of mass hangs below {m:A}, in centimetres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the centre of mass from the mean of the vertices.</li><li>Use the two differences in the coordinates between the pivot and the centre of mass.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">That adds the two differences, 4 and 3. The distance between the points is found with Pythagoras.</li>
+      </ul>
+      <div class="solution"><p>{m:G} is at {m:(frac(0+6+0, 3), frac(0+0+9, 3))=(2, 3)}, so from {m:A} it is {m:6-2=4} across and 3 up, and {m:A G=sqrt(4^2+3^2)=5} centimetres.</p></div>
+    </div>
+    <div class="q" data-answers="6.5" data-mode="value">
+      <p class="qtext">A uniform lamina is made of two rectangles, the first from (0, 0) to (10, 3) and the second from (0, 3) to (2, 8), with the coordinates in metres. It hangs freely from the corner {m:A} at (10, 0). Find how far its centre of mass hangs below {m:A}, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the area and the centre of each rectangle, then the centre of mass of the whole lamina.</li><li>Then find the distance from the pivot to the centre of mass.</li></ol>
+      <ul class="wrong">
+        <li data-if="8.5">That adds the two differences in the coordinates. The distance from {m:A} to {m:G} is found with Pythagoras.</li>
+      </ul>
+      <div class="solution"><p>The areas are {m:10*3=30} and {m:2*5=10}, with centres {m:(5, 1.5)} and {m:(1, 5.5)}. {m:bar(x)=frac(30*5+10*1, 40)=4} and {m:bar(y)=frac(30*1.5+10*5.5, 40)=2.5}. From {m:A}: 6 across and 2.5 up, so {m:A G=sqrt(6^2+2.5^2)=sqrt(42.25)=6.5} metres.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A lamina hangs freely from the corner {m:A}. Which line is vertical?</p>
+      <ul class="options">
+        <li data-correct>The line from {m:A} to the centre of mass {m:G}</li>
+        <li data-why="An edge of the lamina is vertical only if G happens to lie directly below the pivot along it. In general the edges lean.">The longest edge of the lamina through {m:A}</li>
+        <li data-why="The line from the pivot to G is the one that hangs vertical. A line at right angles to an edge has nothing to do with the weight.">The line through {m:A} at right angles to the longest edge</li>
+      </ul>
+      <ol class="ladder"><li>The weight acts at G, and its line of action must pass through the pivot.</li><li>Which two points does a vertical line have to pass through?</li></ol>
+      <div class="solution"><p>The line of action of the weight is vertical and passes through {m:G}. It must also pass through the pivot {m:A}, so the line {m:A G} is vertical.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>3. The angle with the vertical: a right-angled triangle</h2>
+    <p><b>An example first.</b> The L-shaped lamina of the last lesson hangs freely from {m:A} at {m:(0, 9)}, with {m:G} at {m:(4.5, 3)}. How far does the long left-hand edge {m:A O}, from {m:A} down to {m:O} at {m:(0, 0)}, lean from the vertical? Let {m:K} be the point {m:(0, 3)} on that edge, level with {m:G}. Then {m:A K G} is a right-angled triangle with the right angle at {m:K}. The side {m:A K=9-3=6} lies along the edge, the side {m:K G=4.5} is at right angles to it, and the angle {m:theta} at {m:A} is the angle between the edge {m:A O} and the line {m:A G}, which is vertical. So {m:tan(theta)=frac(K G, A K)=frac(4.5, 6)=0.75}, and {m:theta=tan^(-1)(0.75)=36.87}. The edge {m:A O} makes an angle of 36.9 degrees with the vertical.</p>
+    <figure class="figure-lg">{fig:suspended-bodies-l-hanging}<figcaption>The same lamina hanging from A. The dashed vertical line runs from A to G, and the long left-hand edge, from A down to the foot of the L, leans away from it.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> draw the right-angled triangle with the pivot, {m:G} and the foot of the perpendicular from {m:G} to the edge, then use the tangent.</p>
+      <ul class="tick">
+        <li>The angle {m:theta} is at the pivot, between the edge and the line {m:A G}.</li>
+        <li>The tangent of {m:theta} is the opposite side divided by the adjacent side: the opposite side is the distance of {m:G} from the edge, measured at right angles, and the adjacent side is the distance along the edge from the pivot to the foot of the perpendicular.</li>
+        <li>For an edge along an axis of the lamina&rsquo;s picture, these are the two coordinate differences between the pivot and {m:G}: the difference across the edge over the difference along it.</li>
+        <li>Use the inverse tangent, with the calculator in degrees. The angle the edge makes with the horizontal is {m:90-theta}, because the vertical and the horizontal are at right angles.</li>
+        <li>Check that the angle is sensible: the closer {m:G} is to the edge, the closer to the vertical the edge hangs.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a triangle hung from its top vertex</h3>
+      <p>A uniform triangular lamina has vertices {m:A} at {m:(0, 12)}, {m:B} at {m:(0, 0)} and {m:C} at {m:(9, 0)}, with the coordinates in centimetres. It hangs freely from {m:A}. Find the angle that the edge {m:A B} makes with the vertical, to 3 significant figures.</p>
+      <ol class="steps"><li>{m:G} is at {m:(frac(0+0+9, 3), frac(12+0+0, 3))=(3, 4)}.</li><li>The edge {m:A B} runs straight down the y-axis. From {m:A}, {m:G} is {m:12-4=8} along the edge and 3 across it.</li><li>{m:tan(theta)=frac(3, 8)=0.375}, so {m:theta=tan^(-1)(0.375)=20.56}.</li></ol>
+      <p>The edge {m:A B} makes an angle of 20.6 degrees with the vertical.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an angle with the horizontal</h3>
+      <p>The L-shaped lamina of the example hangs from {m:A} at {m:(0, 9)}. The short top edge {m:A B} runs from {m:A} to {m:B} at {m:(3, 9)}. Find the angles that {m:A B} makes with the vertical and with the horizontal, to 3 significant figures.</p>
+      <ol class="steps"><li>The edge {m:A B} runs across the picture. From {m:A}, {m:G} is 4.5 along the edge and 6 across it, at right angles to the edge.</li><li>{m:tan(theta)=frac(6, 4.5)=frac(4, 3)}, so {m:theta=tan^(-1)(frac(4, 3))=53.13}, which is 53.1 degrees with the vertical.</li><li>The angle with the horizontal is {m:90-53.13=36.87}, which is 36.9 degrees.</li></ol>
+      <p>The edge {m:A B} makes 53.1 degrees with the vertical, so it slopes at 36.9 degrees below the horizontal.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A uniform triangular lamina has vertices at {m:(0, 0)}, {m:(24, 0)} and {m:(0, 9)}, with the coordinates in centimetres. It hangs freely from the vertex {m:A} at {m:(24, 0)}. Find the angle that the edge {m:A O} makes with the vertical, where {m:O} is the origin, to 3 significant figures.</p>
+      <ol class="steps"><li>The mean of the x-coordinates is {m:bar(x)=}<span class="blank" data-answers="8">___</span>, and the mean of the y-coordinates is {m:bar(y)=}<span class="blank" data-answers="3">___</span>.</li><li>From {m:A}, {m:G} is {m:24-8=}<span class="blank" data-answers="16">___</span> along the edge and 3 across it.</li><li>{m:tan(theta)=frac(3, 16)=}<span class="blank" data-answers="0.1875">___</span>, so {m:theta=}<span class="blank" data-answers="10.6">___</span> degrees.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:tan(theta)=frac(3, 16)=0.1875}, so {m:theta=tan^(-1)(0.1875)=10.62}, which is 10.6 degrees to 3 significant figures.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the angle with the vertical</h2>
+    <div class="q" data-answers="33.7" data-mode="value">
+      <p class="qtext">A uniform rectangular lamina {m:A B C D} has {m:A B=12} cm and {m:B C=8} cm. It hangs freely from {m:A}. Find the angle that {m:A B} makes with the vertical, in degrees, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The centre of mass is the middle of the rectangle. Find how far it is along {m:A B} and how far across it, measured from {m:A}.</li><li>The angle is between {m:A B} and the line {m:A G}. Use the tangent: across over along.</li></ol>
+      <ul class="wrong">
+        <li data-if="56.3">That is the angle that {m:A D} makes with the vertical, found by using the tangent upside down. The question asks for the angle with {m:A B}, so the distance across the edge goes in the numerator of the fraction.</li>
+      </ul>
+      <div class="solution"><p>{m:G} is 6 along {m:A B} and 4 across it. {m:tan(theta)=frac(4, 6)}, so {m:theta=tan^(-1)(frac(2, 3))=33.69}, which is 33.7 degrees to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="0.35" data-mode="value">
+      <p class="qtext">A uniform lamina is made of two rectangles, the first from (0, 0) to (13, 1) and the second from (0, 1) to (1, 14), with the coordinates in metres. It hangs freely from the corner {m:A} at (0, 14). The edge from {m:A} down the y-axis to the origin makes an angle {m:theta} with the vertical. Find {m:tan(theta)}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the centre of mass of the lamina first, with a table of areas and moments.</li><li>The opposite side is the distance of {m:G} from the edge, and the adjacent side is the distance of {m:G} below the pivot, measured along the edge.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.875">That uses the height of {m:G} above the base, 4, in place of the distance of {m:G} below the pivot, 10. Measure down from the pivot, not up from the base.</li>
+      </ul>
+      <div class="solution"><p>The areas are {m:13*1=13} and {m:1*13=13}, with centres {m:(6.5, 0.5)} and {m:(0.5, 7.5)}. {m:bar(x)=frac(13*6.5+13*0.5, 26)=3.5} and {m:bar(y)=frac(13*0.5+13*7.5, 26)=4}. From {m:A}, {m:G} is {m:14-4=10} down and 3.5 across, so {m:tan(theta)=frac(3.5, 10)=0.35}.</p></div>
+    </div>
+    <div class="q" data-answers="32.0" data-mode="value">
+      <p class="qtext">A uniform rectangular lamina {m:A B C D} has {m:A B=10} cm and {m:B C=16} cm. It hangs freely from {m:A}. Find the angle that {m:A B} makes with the horizontal, in degrees, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>First find the angle that {m:A B} makes with the vertical, using the right-angled triangle {m:A}, {m:G} and the middle of {m:A B}.</li><li>The vertical and the horizontal are at right angles.</li></ol>
+      <ul class="wrong">
+        <li data-if="58.0">That is the angle that {m:A B} makes with the vertical. The question asks for the angle with the horizontal, which is the angle that remains up to a right angle.</li>
+      </ul>
+      <div class="solution"><p>{m:G} is 5 along {m:A B} and 8 across it, so with the vertical {m:theta=tan^(-1)(frac(8, 5))=57.99}. With the horizontal the angle is {m:90-57.99=32.01}, which is 32.0 degrees to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A lamina hangs freely from {m:A} with the line {m:A G} vertical. The edge {m:A B} makes an angle {m:theta} with the vertical. {m:G} is 3 cm from {m:A B}, measured at right angles, and the foot of that perpendicular is 4 cm from {m:A} along {m:A B}. Which gives {m:tan(theta)}?</p>
+      <ul class="options">
+        <li data-correct>{m:frac(3, 4)}, the distance from the edge over the distance along it</li>
+        <li data-why="That turns the fraction upside down. The opposite side to the angle at the pivot is the distance of G from the edge, 3, and the adjacent side is the distance along the edge, 4.">{m:frac(4, 3)}</li>
+        <li data-why="5 is the length of A G, the hypotenuse. The tangent uses the two shorter sides of the right-angled triangle, not the hypotenuse.">{m:frac(3, 5)}</li>
+      </ul>
+      <ol class="ladder"><li>Sketch the right-angled triangle with the angle at the pivot.</li><li>Which side is opposite the angle, and which is adjacent?</li></ol>
+      <div class="solution"><p>The side opposite {m:theta} is the perpendicular distance of {m:G} from the edge, and the side adjacent is the distance along the edge, so {m:tan(theta)=frac(3, 4)}.</p></div>
+    </div>
+    <figure class="figure-lg">{fig:suspended-bodies-q-l}<figcaption>For the last question: a uniform lamina made of two rectangles, hung from the corner A.</figcaption></figure>
+    <div class="q" data-answers="28.1" data-mode="value">
+      <p class="qtext">A uniform lamina is made of two rectangles, as in the figure. The first runs from (0, 0) to (12, 4) and the second from (0, 4) to (3, 12), with the coordinates in metres. It hangs freely from the corner {m:A} at (12, 0). Find the angle that the bottom edge makes with the vertical, in degrees, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the centre of mass with a table of areas and moments.</li><li>The bottom edge runs along the x-axis. Find how far {m:G} is along it from {m:A}, and how far above it.</li></ol>
+      <ul class="wrong">
+        <li data-if="61.9">That is the angle that {m:A G} makes with the horizontal edge, measured from the wrong side. The angle between the edge and the vertical has the height of {m:G} as the numerator of the fraction.</li>
+      </ul>
+      <div class="solution"><p>The areas are {m:12*4=48} and {m:3*8=24}, with centres {m:(6, 2)} and {m:(1.5, 8)}. {m:bar(x)=frac(48*6+24*1.5, 72)=frac(324, 72)=4.5} and {m:bar(y)=frac(48*2+24*8, 72)=frac(288, 72)=4}. From {m:A}, {m:G} is {m:12-4.5=7.5} along the edge and 4 above it, so {m:tan(theta)=frac(4, 7.5)}, and {m:theta=tan^(-1)(frac(4, 7.5))=28.07}, which is 28.1 degrees to 3 significant figures.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>4. Hanging from a different point</h2>
+    <p><b>An example first.</b> The L-shaped lamina has {m:G} at {m:(4.5, 3)} in its own picture, and {m:G} does not move in the lamina when the pivot changes. Hang the same lamina from the corner {m:B} at {m:(12, 0)}. From {m:B}, {m:G} is {m:12-4.5=7.5} along the bottom edge {m:B O} and 3 above it. The line {m:B G} is now the vertical, and the angle between the bottom edge and the vertical has {m:tan(theta)=frac(3, 7.5)=0.4}, so {m:theta=tan^(-1)(0.4)=21.80}. Hung from {m:A} the long left-hand edge leaned at 36.9 degrees, and hung from {m:B} the bottom edge leans at 21.8 degrees. The same lamina hangs differently from every pivot.</p>
+    <div class="key">
+      <p><b>Key idea:</b> {m:G} is a fixed point of the lamina, and every pivot gives a new line from the pivot to {m:G}, which is the new vertical.</p>
+      <ul class="tick">
+        <li>Find {m:G} once. Then, for each pivot, draw a new right-angled triangle from that pivot to {m:G}.</li>
+        <li>The pivot need not be a corner. It can be any point of the lamina, such as the midpoint of an edge: use its coordinates in the same way.</li>
+        <li>Name the edge you are asked about, and measure the angle between that edge and the line from the pivot to {m:G}.</li>
+        <li>If the pivot is level with {m:G} in the picture, the line {m:A G} is parallel to the x-axis, and an edge along the y-axis hangs horizontal.</li>
+        <li>Hanging a lamina from two different points, and marking the vertical through each, finds {m:G} by experiment: the two vertical lines cross at {m:G}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a different corner</h3>
+      <p>The L-shaped lamina of the example hangs from the corner {m:C} at {m:(3, 9)}, the top right corner of the vertical bar. The edge {m:C D} runs straight down from {m:C} to {m:D} at {m:(3, 3)}. Find the angle that {m:C D} makes with the vertical, to 3 significant figures.</p>
+      <ol class="steps"><li>From {m:C}, {m:G} at {m:(4.5, 3)} is {m:9-3=6} along the edge {m:C D} and {m:4.5-3=1.5} across it.</li><li>{m:tan(theta)=frac(1.5, 6)=0.25}, so {m:theta=tan^(-1)(0.25)=14.04}.</li></ol>
+      <p>The edge {m:C D} makes an angle of 14.0 degrees with the vertical.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a pivot at the midpoint of an edge</h3>
+      <p>The same lamina hangs from the midpoint {m:N} of its bottom edge, at {m:(6, 0)}. Find the angle that the part of the bottom edge from {m:N} towards {m:O} makes with the vertical, to 3 significant figures.</p>
+      <ol class="steps"><li>From {m:N}, {m:G} is {m:6-4.5=1.5} along the edge towards {m:O} and 3 above it.</li><li>{m:tan(theta)=frac(3, 1.5)=2}, so {m:theta=tan^(-1)(2)=63.43}.</li></ol>
+      <p>That part of the edge makes an angle of 63.4 degrees with the vertical. {m:G} is close to the line above {m:N}, so the lamina hangs with the edge leaning a long way.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A uniform triangular lamina has vertices at {m:(0, 0)}, {m:(24, 0)} and {m:(0, 15)}, with the coordinates in centimetres. It hangs freely from the midpoint {m:N} of its base, at {m:(12, 0)}. Find the angle that the base makes with the vertical, to 3 significant figures.</p>
+      <ol class="steps"><li>The mean of the x-coordinates is {m:bar(x)=}<span class="blank" data-answers="8">___</span>, and the mean of the y-coordinates is {m:bar(y)=}<span class="blank" data-answers="5">___</span>.</li><li>From {m:N}, {m:G} is {m:12-8=}<span class="blank" data-answers="4">___</span> along the base and 5 above it.</li><li>{m:tan(theta)=frac(5, 4)=}<span class="blank" data-answers="1.25">___</span>, so {m:theta=}<span class="blank" data-answers="51.3">___</span> degrees.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:tan(theta)=frac(5, 4)=1.25}, so {m:theta=tan^(-1)(1.25)=51.34}, which is 51.3 degrees to 3 significant figures.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: hanging from a different point</h2>
+    <div class="q" data-answers="56.3" data-mode="value">
+      <p class="qtext">A uniform lamina is made of two rectangles, the first from (0, 0) to (9, 3) and the second from (0, 3) to (3, 12), with the coordinates in metres. It hangs freely from the corner at the origin {m:O}. Find the angle that the bottom edge makes with the vertical, in degrees, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the centre of mass with a table of areas and moments.</li><li>The bottom edge is the x-axis. Find how far {m:G} is along it from {m:O}, and how far above it.</li></ol>
+      <ul class="wrong">
+        <li data-if="33.7">That puts the distance along the edge as the numerator of the fraction. The angle between the bottom edge and the vertical has the height of {m:G} above the edge as the numerator.</li>
+      </ul>
+      <div class="solution"><p>The areas are {m:9*3=27} and {m:3*9=27}, with centres {m:(4.5, 1.5)} and {m:(1.5, 7.5)}. {m:bar(x)=frac(27*4.5+27*1.5, 54)=3} and {m:bar(y)=frac(27*1.5+27*7.5, 54)=4.5}. {m:tan(theta)=frac(4.5, 3)=1.5}, so {m:theta=tan^(-1)(1.5)=56.31}, which is 56.3 degrees to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="50.2" data-mode="value">
+      <p class="qtext">A uniform triangular lamina has vertices at (0, 0), (30, 0) and (0, 18), with the coordinates in centimetres. It hangs freely from the midpoint of its base, at (15, 0). Find the angle that the base makes with the vertical, in degrees, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the centre of mass from the mean of the vertices.</li><li>Find how far {m:G} is along the base from the pivot, and how far above it, then use the tangent.</li></ol>
+      <ul class="wrong">
+        <li data-if="39.8">That turns the fraction upside down, giving the angle of the other side of the right-angled triangle. The distance above the base is the numerator.</li>
+      </ul>
+      <div class="solution"><p>{m:G} is at {m:(frac(0+30+0, 3), frac(0+0+18, 3))=(10, 6)}. From the pivot, {m:G} is {m:15-10=5} along the base and 6 above it, so {m:tan(theta)=frac(6, 5)=1.2}, and {m:theta=tan^(-1)(1.2)=50.19}, which is 50.2 degrees to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A lamina is hung from a point {m:A}, and the vertical through {m:A} is marked on its face. It is then hung from a second point {m:B}, and the vertical through {m:B} is marked. Where is the centre of mass?</p>
+      <ul class="options">
+        <li data-correct>Where the two marked lines cross</li>
+        <li data-why="The centre of mass is on each marked vertical line, so it is where they meet. The midpoint of A and B is not on either line in general.">At the midpoint of {m:A} and {m:B}</li>
+        <li data-why="Each marked line passes through the centre of mass, but each starts at a pivot. The centre of mass is not at a pivot, which would only be so if the lamina hung with it directly on the pin.">At {m:B}, the last pivot used</li>
+      </ul>
+      <ol class="ladder"><li>The centre of mass is on the vertical through every pivot the lamina hangs from.</li><li>What point do two lines share?</li></ol>
+      <div class="solution"><p>The centre of mass lies on both marked lines, so it is at their crossing point.</p></div>
+    </div>
+    <div class="q" data-answers="18.4" data-mode="value">
+      <p class="qtext">A uniform lamina has its centre of mass at (6, 4), in coordinates measured in centimetres with the x-axis along one straight edge of the lamina. It hangs freely from the point on that edge at (18, 0). Find the angle that the edge makes with the vertical, in degrees, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find how far {m:G} is along the edge from the pivot, and how far above it.</li><li>The angle is at the pivot, between the edge and the line to {m:G}. Use the tangent.</li></ol>
+      <ul class="wrong">
+        <li data-if="71.6">That turns the fraction upside down. The distance of {m:G} from the edge is the numerator, and the distance along the edge is the denominator.</li>
+      </ul>
+      <div class="solution"><p>From the pivot, {m:G} is {m:18-6=12} along the edge and 4 above it. {m:tan(theta)=frac(4, 12)=frac(1, 3)}, so {m:theta=tan^(-1)(frac(1, 3))=18.43}, which is 18.4 degrees to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">In a lamina&rsquo;s own picture the centre of mass {m:G} is directly below the point {m:A}, and the lamina is hung freely from {m:A}. What does it do?</p>
+      <ul class="options">
+        <li data-correct>It hangs without turning, in the position in which it is drawn</li>
+        <li data-why="G is already directly below the pivot, so the weight has no moment about the pivot and nothing makes the lamina turn.">It turns until {m:A} is level with {m:G}</li>
+        <li data-why="A freely suspended lamina settles into equilibrium. With G already below the pivot it is in equilibrium as drawn.">It swings backwards and forwards for ever</li>
+      </ul>
+      <ol class="ladder"><li>Is the line from the pivot to {m:G} already vertical?</li><li>What must the weight&rsquo;s moment about the pivot be for the lamina to stay at rest?</li></ol>
+      <div class="solution"><p>The line {m:A G} is already vertical, so the weight has no moment about {m:A}, and the lamina is at rest as drawn.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>5. Resting on an edge on a slope</h2>
+    <p><b>An example first.</b> A thin rectangular lamina has a base 12 cm wide and is 20 cm high. It stands with its base on a rough slope, with the slope at an angle {m:theta} to the horizontal, in a vertical plane up the line of greatest slope. The slope is rough enough that the lamina does not slide. (On a steeper slope, picture a small stop fixed at the lower corner of the base: it prevents sliding but does not stop the tipping.) {m:G} is 10 cm above the middle of the base, so it is {m:frac(12, 2)=6} cm up the slope from the lower corner {m:A} of the base, along the base. While the vertical through {m:G} meets the slope between the two ends of the base, the lamina is held down by the weight and stays where it is. As the slope gets steeper, that vertical moves down the slope, and when it reaches {m:A} the lamina is on the point of tipping about {m:A}. In the right-angled triangle formed by {m:G}, the foot of the perpendicular from {m:G} to the slope, and {m:A}, the angle at {m:G} is {m:theta}, so {m:tan(theta)=frac(6, 10)=0.6} and {m:theta=tan^(-1)(0.6)=30.96}. The lamina is on the point of tipping when the slope is at 31.0 degrees.</p>
+    <figure class="figure-lg">{fig:suspended-bodies-slope-rectangle}<figcaption>The lamina on the point of tipping. The dashed vertical line from G passes through the lower corner A of the base.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> a lamina resting on a slope is on the point of tipping when the vertical through {m:G} passes through the lowest point of its base.</p>
+      <ul class="tick">
+        <li>The lamina is {term:on-the-point-of-tipping|on the point of tipping} about the lower corner of its base. The slope pushes on it only at that corner, so the weight has no moment about the corner.</li>
+        <li>The angle {m:theta} of the slope appears again in the triangle at {m:G}: it is the angle between the perpendicular to the slope and the vertical.</li>
+        <li>The tangent of {m:theta} is the distance of {m:G} along the base from the lower corner, divided by the height of {m:G} above the base.</li>
+        <li>Which corner is the lower one matters: the distance of {m:G} from the lower corner is the one to use. For a body that is not symmetrical the two corners give different answers.</li>
+        <li>Below this angle the lamina stays; above it, it tips. The slope is assumed rough enough that the lamina does not slide first, or a small stop at the lower corner prevents sliding without stopping the tipping.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a rectangle</h3>
+      <p>A thin uniform rectangular lamina has a base {m:A B} of length 16 cm and a height of 30 cm. It stands with {m:A B} on a rough slope. Find the angle of the slope at which it is on the point of tipping, to 3 significant figures.</p>
+      <ol class="steps"><li>{m:G} is the middle of the rectangle, 15 cm above the base and {m:frac(16, 2)=8} cm along it from either corner.</li><li>{m:tan(theta)=frac(8, 15)}, so {m:theta=tan^(-1)(frac(8, 15))=28.07}.</li></ol>
+      <p>The lamina tips when the slope reaches 28.1 degrees.</p>
+    </div>
+    <figure class="figure-lg">{fig:suspended-bodies-slope-triangle}<figcaption>The triangle of the next example, on the point of tipping about A.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a triangle, and which corner is lower</h3>
+      <p>A thin uniform triangular lamina has a base {m:A B} of length 12 cm, and its top vertex {m:C} is 9 cm above the base, directly above the point 3 cm from {m:A}. It stands with {m:A B} on a rough slope with {m:A} at the lower end. Find the angle of the slope at which it is on the point of tipping, to 3 significant figures, and the angle if {m:B} were the lower end.</p>
+      <ol class="steps"><li>Take {m:A} as the origin along the base. The vertices are at {m:(0, 0)}, {m:(12, 0)} and {m:(3, 9)}, so {m:G} is at {m:(frac(0+12+3, 3), frac(0+0+9, 3))=(5, 3)}.</li><li>With {m:A} lower, {m:G} is 5 along the base from {m:A} and 3 above it. {m:tan(theta)=frac(5, 3)}, so {m:theta=tan^(-1)(frac(5, 3))=59.04}.</li><li>With {m:B} lower, {m:G} is {m:12-5=7} from {m:B}, so {m:tan(theta)=frac(7, 3)} and {m:theta=tan^(-1)(frac(7, 3))=66.80}.</li></ol>
+      <p>With {m:A} lower the lamina tips at 59.0 degrees, and with {m:B} lower at 66.8 degrees. The angle is greater when {m:G} is further from the lower corner, because the vertical through {m:G} then has further to move before it reaches that corner.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A thin uniform rectangular lamina has a base 21 cm wide and a height of 30 cm. It stands with its base on a rough slope. Find the angle of the slope at which it is on the point of tipping, to 3 significant figures.</p>
+      <ol class="steps"><li>{m:G} is <span class="blank" data-answers="15">___</span> cm above the base and <span class="blank" data-answers="10.5">___</span> cm along it from the lower corner.</li><li>{m:tan(theta)=frac(10.5, 15)=}<span class="blank" data-answers="0.7">___</span>, so {m:theta=}<span class="blank" data-answers="35.0">___</span> degrees.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:G} is half the height, 15 cm, above the base and half the width, {m:frac(21, 2)=10.5} cm, along it. {m:tan(theta)=frac(10.5, 15)=0.7}, so {m:theta=tan^(-1)(0.7)=34.99}, which is 35.0 degrees to 3 significant figures.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: resting on a slope</h2>
+    <div class="q" data-answers="29.4" data-mode="value">
+      <p class="qtext">A thin uniform rectangular lamina has a base 18 cm wide and a height of 32 cm. It stands with its base on a rough slope. Find the angle of the slope at which it is on the point of tipping, in degrees, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The centre of mass is the middle of the rectangle. Find its height above the base and its distance along the base from the lower corner.</li><li>The angle of the slope is the angle at {m:G}, so the tangent is the distance along the base over the height.</li></ol>
+      <ul class="wrong">
+        <li data-if="60.6">That turns the fraction upside down. The distance along the base is the numerator, and the height of the centre of mass is the denominator.</li>
+        <li data-if="48.4">That uses the whole width of the base, where the centre of mass is only half of it from the lower corner.</li>
+      </ul>
+      <div class="solution"><p>{m:G} is 16 cm above the base and {m:frac(18, 2)=9} cm along it from the lower corner. {m:tan(theta)=frac(9, 16)}, so {m:theta=tan^(-1)(frac(9, 16))=29.36}, which is 29.4 degrees to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="56.3" data-mode="value">
+      <p class="qtext">A thin uniform lamina is a right-angled triangle {m:A B C}, with the right angle at {m:A}, {m:A B=18} cm and {m:A C=12} cm. It stands with {m:A B} on a rough slope and {m:A} at the lower end. Find the angle of the slope at which it is on the point of tipping, in degrees, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Take {m:A} as the origin, with {m:A B} along the base. Find the centre of mass from the mean of the vertices.</li><li>Use the distance of {m:G} along the base from {m:A}, over its height above the base.</li></ol>
+      <ul class="wrong">
+        <li data-if="33.7">That turns the fraction upside down. The distance along the base from the lower corner is the numerator.</li>
+      </ul>
+      <div class="solution"><p>The vertices are at {m:(0, 0)}, {m:(18, 0)} and {m:(0, 12)}, so {m:G} is at {m:(6, 4)}. {m:tan(theta)=frac(6, 4)=1.5}, so {m:theta=tan^(-1)(1.5)=56.31}, which is 56.3 degrees to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="41.6" data-mode="value">
+      <p class="qtext">A thin uniform lamina is made of two rectangles, the first from (0, 0) to (6, 3) and the second from (0, 3) to (2, 12), with the coordinates in centimetres. It stands with its bottom edge, along the x-axis, on a rough slope, with the end at (6, 0) the lower end. Find the angle of the slope at which it is on the point of tipping, in degrees, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the centre of mass of the lamina with a table of areas and moments.</li><li>Use the distance of {m:G} from the lower corner, along the base, over its height above the base.</li></ol>
+      <ul class="wrong">
+        <li data-if="24.0">That uses the distance of {m:G} from the upper end of the base, at the origin. The lower corner is at (6, 0).</li>
+      </ul>
+      <div class="solution"><p>The areas are {m:6*3=18} and {m:2*9=18}, with centres {m:(3, 1.5)} and {m:(1, 7.5)}. {m:bar(x)=frac(18*3+18*1, 36)=2} and {m:bar(y)=frac(18*1.5+18*7.5, 36)=4.5}. From the lower corner, {m:G} is {m:6-2=4} along the base and 4.5 above it, so {m:tan(theta)=frac(4, 4.5)=0.8889}, and {m:theta=tan^(-1)(frac(4, 4.5))=41.63}, which is 41.6 degrees to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A lamina rests with its base on a rough slope, and the vertical through its centre of mass meets the slope between the two ends of the base. What happens?</p>
+      <ul class="options">
+        <li data-correct>It stays at rest, because the weight holds the base down</li>
+        <li data-why="It would tip about the lower corner only if the vertical through G passed beyond that corner. Here the vertical meets the base, so the weight pushes the base onto the slope.">It tips about the lower corner</li>
+        <li data-why="The weight would tip it about the higher corner only if the vertical through G passed beyond that corner, up the slope. It meets the slope between the corners, so it does not.">It tips about the higher corner</li>
+      </ul>
+      <ol class="ladder"><li>Think about the moment of the weight about the lower corner.</li><li>Which way does it turn the lamina, if the vertical through G is on the uphill side of that corner?</li></ol>
+      <div class="solution"><p>With the vertical through {m:G} inside the base, the weight turns the lamina onto the slope about the lower corner, so it stays down.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A lamina is on the point of tipping on a slope. Through which point does the vertical from its centre of mass pass?</p>
+      <ul class="options">
+        <li data-correct>The lower corner of its base, the point it would turn about</li>
+        <li data-why="If the vertical passed through the middle of the base, the lamina would be well inside the tipping limit. On the point of tipping, the vertical has reached the edge of the base.">The middle of its base</li>
+        <li data-why="Tipping happens down the slope, about the lower corner. The vertical through G reaches the lower corner before it could reach the higher one.">The higher corner of its base</li>
+      </ul>
+      <ol class="ladder"><li>On the point of tipping, the weight has no moment about the point the lamina would turn about.</li><li>Which corner of the base is lowest down the slope?</li></ol>
+      <div class="solution"><p>The lamina would turn about its lower corner, and the weight has no moment about it, so the vertical through {m:G} passes through that corner.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>6. Adding a mass to change the angle</h2>
+    <p><b>An example first.</b> A uniform square lamina {m:A B C D} has sides of 8 m and a mass of 6 kg, with {m:A} at {m:(0, 0)}, {m:B} at {m:(8, 0)}, {m:C} at {m:(8, 8)} and {m:D} at {m:(0, 8)}. It hangs freely from {m:A}. On its own, {m:G} is at {m:(4, 4)}, so {m:A D} makes 45 degrees with the vertical. A particle of mass 3 kg is attached at {m:D}. The lamina acts as a particle of 6 kg at {m:(4, 4)}, and the new centre of mass {m:G} is found from the sum of the moments divided by the total mass {m:M=6+3=9} kg. The sum of the moments about the y-axis is {m:6*4+3*0=24} and about the x-axis is {m:6*4+3*8=48}, so {m:bar(x)=frac(24, 9)} and {m:bar(y)=frac(48, 9)}. The edge {m:A D} is up the y-axis, so {m:tan(theta)=frac(bar(x), bar(y))=frac(24, 48)=0.5} and {m:theta=tan^(-1)(0.5)=26.57}. The particle makes {m:A D} hang at 26.6 degrees to the vertical, closer to the vertical than before.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the lamina acts as a particle of its own mass at its own centre, so the lamina and the added particle are two particles, and the combined {m:G} is found as before.</p>
+      <ul class="tick">
+        <li>The lamina&rsquo;s mass counts. The total mass is the mass of the lamina plus the mass of the particle, and the lamina has its own moment.</li>
+        <li>The new centre of mass lies on the line joining {m:G} of the lamina to the particle, nearer to whichever is heavier.</li>
+        <li>For an angle, find the new {m:bar(x)} and {m:bar(y)}, and use the tangent in the same triangle as before. The total mass divides out of the ratio of {m:bar(x)} to {m:bar(y)}, so the two moment sums are enough.</li>
+        <li>For an unknown mass {m:m}, put the condition on {m:G} (an edge horizontal or vertical, or a given {m:tan(theta)}) into an equation, with {m:m} in the total mass and in its own moment, and solve it.</li>
+        <li>A particle at the pivot has no moment about it, and it lies on the line {m:A G}, so it leaves the angle unchanged.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an edge made horizontal</h3>
+      <p>A uniform rectangular lamina {m:A B C D} has {m:A B=8} m, {m:A D=6} m and a mass of 3 kg. It hangs freely from the point {m:E} on {m:A B}, with {m:A E=2.5} m. A particle of mass {m:m} kg is attached at {m:A}, so that {m:A B} hangs horizontal. Find {m:m}.</p>
+      <ol class="steps"><li>Take {m:A} as the origin, with {m:A B} along the x-axis. The lamina acts as 3 kg at {m:(4, 3)}, and the particle is at {m:(0, 0)}.</li><li>{m:A B} hangs horizontal, so the vertical through {m:E} is perpendicular to {m:A B}, and it passes through {m:G}. So {m:bar(x)=2.5}.</li><li>{m:2.5(3+m)=3*4+m*0}, so {m:7.5+2.5 m=12}, {m:2.5 m=4.5} and {m:m=1.8}.</li></ol>
+      <p>The particle has a mass of 1.8 kg. Check: {m:frac(12, 4.8)=2.5}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an edge at a given angle</h3>
+      <p>A uniform rectangular lamina {m:A B C D} has {m:A B=12} cm, {m:A D=6} cm and a mass of 4 kg. It hangs freely from {m:A}. A particle of mass {m:m} kg is attached at {m:D}, so that {m:A D} makes an angle of 45 degrees with the vertical. Find {m:m}.</p>
+      <ol class="steps"><li>The lamina acts as 4 kg at {m:(6, 3)}, and the particle is at {m:(0, 6)}.</li><li>The sum of the moments about the y-axis is {m:4*6+m*0=24}, and about the x-axis is {m:4*3+m*6=12+6 m}.</li><li>{m:tan(45deg)=1}, and {m:tan(theta)=frac(bar(x), bar(y))}, so {m:bar(x)=bar(y)} and the two moment sums are equal: {m:24=12+6 m}.</li><li>{m:6 m=12}, so {m:m=2}.</li></ol>
+      <p>The particle has a mass of 2 kg. Without it, {m:tan(theta)=frac(6, 3)=2}, an angle of 63.4 degrees, so the particle has brought {m:A D} closer to the vertical.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A uniform rectangular lamina {m:A B C D} has {m:A B=10} cm, {m:A D=6} cm and a mass of 4 kg. It hangs freely from {m:A}. A particle of mass 2 kg is attached at {m:B}. Find the angle that {m:A B} makes with the vertical, to 3 significant figures.</p>
+      <ol class="steps"><li>The lamina acts as 4 kg at {m:(5, 3)}, and the particle is at {m:(10, 0)}.</li><li>The sum of the moments about the y-axis is {m:4*5+2*10=}<span class="blank" data-answers="40">___</span>, and about the x-axis is {m:4*3+2*0=}<span class="blank" data-answers="12">___</span>.</li><li>The edge {m:A B} is along the x-axis, so {m:tan(theta)=frac(bar(y), bar(x))=frac(12, 40)=}<span class="blank" data-answers="0.3">___</span>, and {m:theta=}<span class="blank" data-answers="16.7">___</span> degrees.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The total mass 6 kg divides out of the ratio, so {m:tan(theta)=frac(12, 40)=0.3} and {m:theta=tan^(-1)(0.3)=16.70}, which is 16.7 degrees to 3 significant figures.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: adding a mass</h2>
+    <div class="q" data-answers="35.5" data-mode="value">
+      <p class="qtext">A uniform square lamina {m:A B C D} has sides of 12 m and a mass of 5 kg, with {m:A} at the origin, {m:B} at (12, 0) and {m:D} at (0, 12). It hangs freely from {m:A}. A particle of mass 1 kg is attached at {m:D}. Find the angle that {m:A D} makes with the vertical, in degrees, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The lamina acts as a particle at its centre, with its own mass. Find the two sums of moments.</li><li>The edge {m:A D} is along the y-axis, so the tangent is the sum about the y-axis over the sum about the x-axis.</li></ol>
+      <ul class="wrong">
+        <li data-if="54.5">That turns the fraction upside down. For the edge {m:A D} along the y-axis, the horizontal moment sum is the numerator.</li>
+      </ul>
+      <div class="solution"><p>The sums of the moments are {m:5*6+1*0=30} about the y-axis and {m:5*6+1*12=42} about the x-axis. {m:tan(theta)=frac(30, 42)=frac(5, 7)}, so {m:theta=tan^(-1)(frac(5, 7))=35.54}, which is 35.5 degrees to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="18.9" data-mode="value">
+      <p class="qtext">A uniform rectangular lamina {m:A B C D} has {m:A B=10} cm, {m:A D=8} cm and a mass of 3 kg. It hangs freely from {m:A}. A particle of mass 2 kg is attached at {m:B}. Find the angle that {m:A B} makes with the vertical, in degrees, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The lamina acts as a particle at its centre. Take {m:A} as the origin, with {m:A B} along the x-axis.</li><li>The tangent is the sum of the moments about the x-axis over the sum about the y-axis.</li></ol>
+      <ul class="wrong">
+        <li data-if="38.7">That is the angle for the lamina on its own. The particle at {m:B} moves the centre of mass towards {m:B}, so the edge {m:A B} hangs closer to the vertical.</li>
+      </ul>
+      <div class="solution"><p>The sums of the moments are {m:3*5+2*10=35} about the y-axis and {m:3*4+2*0=12} about the x-axis. {m:tan(theta)=frac(12, 35)}, so {m:theta=tan^(-1)(frac(12, 35))=18.92}, which is 18.9 degrees to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">A uniform rectangular lamina {m:A B C D} has {m:A B=12} cm, {m:A D=8} cm and a mass of 2 kg. It hangs freely from {m:A}. A particle of mass {m:m} kg is attached at {m:D}, so that the edge {m:A D} makes an angle {m:theta} with the vertical, where {m:tan(theta)=0.75}. Find {m:m}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the two sums of moments, with {m:m} in the moment about the x-axis.</li><li>For the edge {m:A D} along the y-axis, the tangent is the sum about the y-axis over the sum about the x-axis. Put in the value of the tangent, then solve.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That leaves the lamina out of the moment about the x-axis, so the equation has only the particle&rsquo;s moment. The lamina&rsquo;s own moment is in both sums.</li>
+      </ul>
+      <div class="solution"><p>The lamina acts as 2 kg at {m:(6, 4)}, and the particle is at {m:(0, 8)}. The sums of the moments are {m:2*6+m*0=12} about the y-axis and {m:2*4+8 m=8+8 m} about the x-axis. {m:0.75=frac(12, 8+8 m)}, so {m:8+8 m=16} and {m:m=1}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A particle is attached at a corner of a uniform lamina. Which statement about the new centre of mass is correct?</p>
+      <ul class="options">
+        <li data-correct>It lies on the line from the lamina&rsquo;s own centre of mass to the particle, nearer to the heavier of the two</li>
+        <li data-why="It is halfway only if the lamina and the particle have the same mass. In general it is nearer to the heavier one.">It lies halfway between the lamina&rsquo;s centre of mass and the particle</li>
+        <li data-why="The lamina has mass too, so the new centre of mass is between the two. It would be at the particle only if the lamina had no mass.">It is at the particle</li>
+      </ul>
+      <ol class="ladder"><li>The lamina and the particle are two particles with their own masses.</li><li>Where is the centre of mass of two particles?</li></ol>
+      <div class="solution"><p>The centre of mass of two particles is on the line joining them, nearer the heavier, so the new {m:G} is on the line from the lamina&rsquo;s {m:G} to the particle.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A lamina of mass 6 kg has its centre of mass at x = 4, and a particle of mass 2 kg is at x = 10. Which equation gives the x-coordinate {m:bar(x)} of the combined centre of mass?</p>
+      <ul class="options">
+        <li data-correct>{m:(6+2) bar(x)=6*4+2*10}</li>
+        <li data-why="That divides by the mass of the particle alone. The total mass is the lamina and the particle together.">{m:2 bar(x)=6*4+2*10}</li>
+        <li data-why="That adds the positions, with no masses. The positions must be multiplied by the masses.">{m:(6+2) bar(x)=4+10}</li>
+      </ul>
+      <ol class="ladder"><li>The total of the moments is each mass times its position.</li><li>The total of the moments equals the total mass times {m:bar(x)}.</li></ol>
+      <div class="solution"><p>The total mass is {m:6+2} and the total moment is {m:6*4+2*10}, so {m:(6+2) bar(x)=6*4+2*10}.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Flip it: from the angle or the position back to a length or a mass</h2>
+    <p>Finding the angle from the lamina is one direction. The other direction starts from how the lamina hangs, and finds what is missing: a length of the lamina, a position, or a mass. The same right-angled triangle and the same moment equation do both jobs.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the lamina, find {m:G}, then the right-angled triangle from the pivot to {m:G}, then the angle with {m:tan(theta)}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the angle, write {m:tan(theta)} as the ratio of two distances, one of which holds the unknown, and solve. From &ldquo;this edge is horizontal or vertical&rdquo;, write that the coordinate of {m:G} equals that of the pivot, and solve for the mass or the position.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> put the angle or the condition into the same equation as before, with the unknown in it, and solve.</p>
+      <ul class="tick">
+        <li>For a rectangle hung from a corner, {m:G} is half way along each side, so the ratio of the two sides is the tangent.</li>
+        <li>An unknown mass is in the total mass and in its own moment, so expand the bracket and collect the unknown on one side.</li>
+        <li>An unknown position is only in its own moment.</li>
+        <li>Check the answer is possible: a mass must be positive, and a particle must be attached on the lamina.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the size of a lamina</h3>
+      <p>A uniform rectangular lamina {m:A B C D} has {m:A B=8} cm. It hangs freely from {m:A}, and {m:A B} makes an angle {m:theta} with the vertical, where {m:tan(theta)=1.5}. Find {m:B C}.</p>
+      <ol class="steps"><li>{m:G} is the middle of the rectangle, so it is {m:frac(8, 2)=4} along {m:A B} and {m:frac(B C, 2)} across it.</li><li>{m:tan(theta)=frac(frac(B C, 2), 4)=1.5}, so {m:frac(B C, 2)=6}.</li><li>{m:B C=12}.</li></ol>
+      <p>{m:B C} is 12 cm. Check: {m:frac(12, 8)=1.5}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: where to attach the particle</h3>
+      <p>A uniform rectangular lamina {m:A B C D} has {m:A B=12} m and a mass of 6 kg. It hangs freely from the point {m:E} on {m:A B}, with {m:A E=7} m. A particle of mass 2 kg is attached to {m:A B} at a distance {m:d} from {m:A}, so that {m:A B} hangs horizontal. Find {m:d}.</p>
+      <ol class="steps"><li>{m:A B} hangs horizontal, so the vertical through {m:E} passes through {m:G}, and {m:bar(x)=7}.</li><li>The total mass is {m:6+2=8} kg. {m:8*7=6*6+2 d}, so {m:56=36+2 d}.</li><li>{m:2 d=20}, so {m:d=10}.</li></ol>
+      <p>The particle is attached 10 m from {m:A}, which is on the edge, as it must be. Check: {m:frac(36+20, 8)=7}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A uniform rectangular lamina {m:A B C D} has {m:A B=18} cm. It hangs freely from {m:A}, and {m:A B} makes an angle {m:theta} with the vertical, where {m:tan(theta)=0.75}. Find {m:B C}.</p>
+      <ol class="steps"><li>{m:G} is {m:frac(18, 2)=}<span class="blank" data-answers="9">___</span> cm along {m:A B}, and {m:frac(B C, 2)} cm across it.</li><li>{m:frac(frac(B C, 2), 9)=0.75}, so {m:frac(B C, 2)=}<span class="blank" data-answers="6.75">___</span>.</li><li>{m:B C=}<span class="blank" data-answers="13.5">___</span> cm.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(B C, 2)=0.75*9=6.75}, so {m:B C=13.5}. Check: {m:frac(13.5, 18)=0.75}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">A uniform rectangular lamina {m:A B C D} has {m:A D=14} cm. It hangs freely from {m:A}, and {m:A D} makes an angle {m:theta} with the vertical, where {m:tan(theta)=0.5}. Find {m:A B}, in centimetres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The centre of mass is the middle of the rectangle. Find how far it is along {m:A D} and across it, in terms of {m:A B}.</li><li>The tangent is the distance across the edge over the distance along it. Put in the given value and solve.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.5">That is half of the answer. The centre of mass is half of {m:A B} across, so {m:A B} is twice the value found.</li>
+      </ul>
+      <div class="solution"><p>{m:G} is {m:frac(14, 2)=7} along {m:A D} and {m:frac(A B, 2)} across it. {m:frac(frac(A B, 2), 7)=0.5}, so {m:frac(A B, 2)=3.5} and {m:A B=7} centimetres.</p></div>
+    </div>
+    <div class="q" data-answers="27" data-mode="value">
+      <p class="qtext">A uniform triangular lamina has vertices at {m:O} at the origin, {m:B} at (b, 0) and {m:C} at (0, 18), in centimetres. It hangs freely from {m:C}, and the edge {m:C O} makes an angle {m:theta} with the vertical, where {m:tan(theta)=0.75}. Find {m:b}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the centre of mass from the mean of the vertices, with {m:b} in its x-coordinate.</li><li>From {m:C}, find how far {m:G} is along {m:C O} and across it. The tangent is across over along.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">That is the x-coordinate of the centre of mass, one third of {m:b}. The question asks for {m:b} itself.</li>
+      </ul>
+      <div class="solution"><p>{m:G} is at {m:(frac(b, 3), 6)}. From {m:C}, it is {m:18-6=12} along {m:C O} and {m:frac(b, 3)} across it. {m:frac(frac(b, 3), 12)=0.75}, so {m:frac(b, 3)=9} and {m:b=27}.</p></div>
+    </div>
+    <div class="q" data-answers="4.5" data-mode="value">
+      <p class="qtext">A uniform rectangular lamina {m:A B C D} has {m:A B=10} m and a mass of 3 kg. It hangs freely from the point {m:E} on {m:A B}, with {m:A E=8} m. A particle of mass {m:m} kg is attached at {m:B}, so that {m:A B} hangs horizontal. Find {m:m}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>{m:A B} horizontal means the x-coordinate of the combined centre of mass equals that of {m:E}.</li><li>The unknown mass is in the total mass and in its own moment. Expand and collect it on one side.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.9">That leaves the particle out of the total mass. The total mass on the left-hand side is the lamina plus the particle.</li>
+      </ul>
+      <div class="solution"><p>The lamina acts as 3 kg at {m:x=5}, and the particle is at {m:x=10}. {m:8(3+m)=3*5+10 m}, so {m:24+8 m=15+10 m}, {m:9=2 m} and {m:m=4.5}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A particle is attached to a lamina to make an edge {m:A B} hang horizontal when it is hung from a point {m:E} on {m:A B}. Which condition gives the equation?</p>
+      <ul class="options">
+        <li data-correct>The x-coordinate of the combined centre of mass equals the x-coordinate of {m:E}, with {m:x} along {m:A B}</li>
+        <li data-why="The y-coordinate is measured across the edge, so it does not decide whether the edge is horizontal. The coordinate along the edge does.">The y-coordinate of the combined centre of mass equals that of {m:E}</li>
+        <li data-why="The particle&rsquo;s weight does not have to be zero about E. It is the combined weight, acting at the new centre of mass, that has no moment about E.">The moment of the particle about {m:E} is zero</li>
+      </ul>
+      <ol class="ladder"><li>The edge is horizontal when the vertical through {m:E} is at right angles to it.</li><li>That vertical must pass through the combined centre of mass.</li></ol>
+      <div class="solution"><p>The vertical through {m:E} is at right angles to {m:A B}, and it passes through the combined centre of mass, so their coordinates along {m:A B} are equal.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ali says:</b> a lamina hangs freely from {m:A}. {m:G} is 9 cm from the edge {m:A B}, at right angles, and the foot of that perpendicular is 40 cm from {m:A} along the edge. He finds {m:theta=tan^(-1)(frac(40, 9))=77.3}, as the angle that {m:A B} makes with the vertical. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He turned the fraction upside down: {m:tan(theta)=frac(9, 40)}, so {m:theta=12.7} degrees</li>
+        <li data-why="The tangent already uses the two shorter sides. The mistake is that the fraction is upside down.">He should have used Pythagoras to find {m:A G} first</li>
+        <li data-why="The fraction is the wrong way up, and the sine of the angle is a different ratio again. The tangent of the angle is 9 over 40.">He should have used the sine, not the tangent</li>
+      </ul>
+      <ol class="ladder"><li>Which side is opposite the angle at the pivot, and which is adjacent?</li><li>Is an edge that is nearly along the vertical at a big angle or a small one?</li></ol>
+      <div class="solution"><p>The opposite side is the 9 cm from {m:G} to the edge, and the adjacent side is the 40 cm along the edge. {m:tan(theta)=frac(9, 40)=0.225}, so {m:theta=12.68}. His 77.3 degrees is the angle with the other side of the triangle.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Beth says:</b> a uniform lamina has {m:G} at (6, 2), in centimetres from the corner {m:O} at the origin. It hangs freely from the corner {m:A} at (0, 14), on the y-axis. She finds the angle that {m:A O} makes with the vertical as {m:tan^(-1)(frac(6, 2))=71.6}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She used the height of {m:G} above {m:O}, 2, in place of its distance below {m:A}, 12. The angle is {m:tan^(-1)(frac(6, 12))=26.6} degrees</li>
+        <li data-why="14 is the height of the pivot above O, not how far G is below the pivot. G is 14 minus 2 below the pivot.">She should have used 14 in place of 2</li>
+        <li data-why="The 6 is right: it is the distance of G from the edge A O. The mistake is the 2, which is measured from the wrong point.">She should have used 6 in place of 2</li>
+      </ul>
+      <ol class="ladder"><li>The angle is at the pivot {m:A}. Measure both distances from the pivot.</li><li>How far below {m:A} is {m:G}?</li></ol>
+      <div class="solution"><p>From {m:A}, {m:G} is {m:14-2=12} cm down the edge and 6 cm across it, so {m:tan(theta)=frac(6, 12)=0.5} and {m:theta=26.57}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Chen says:</b> a thin uniform rectangular lamina has a base 22 cm wide and a height of 40 cm. It is on the point of tipping on a rough slope at {m:theta}, where he finds {m:tan(theta)=frac(22, 20)} and so {m:theta=47.7} degrees. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He used the whole width of the base, where {m:G} is only half of it from the lower corner. {m:tan(theta)=frac(11, 20)} gives {m:theta=28.8} degrees</li>
+        <li data-why="The height of G above the base is half of 40, which is 20, and he used it correctly. The mistake is the 22, which should be half of it.">He should have used the whole height, 40, in place of 20</li>
+        <li data-why="The angle of the slope is the angle at G between the perpendicular to the slope and the vertical, so a tangent is right. The mistake is the 22.">He should have used the sine of the angle</li>
+      </ul>
+      <ol class="ladder"><li>How far along the base from the lower corner is the centre of mass?</li><li>How far above the base?</li></ol>
+      <div class="solution"><p>{m:G} is {m:frac(22, 2)=11} cm along the base from the lower corner and 20 cm above it. {m:tan(theta)=frac(11, 20)=0.55}, so {m:theta=28.81}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dev says:</b> a uniform rectangular lamina {m:A B C D} has {m:A B=12} cm, {m:A D=8} cm and a mass of 6 kg. A particle of mass 2 kg is attached at {m:D}. Taking {m:A} as the origin, he puts the new centre of mass halfway between the lamina&rsquo;s centre, (6, 4), and {m:D}, (0, 8), so at (3, 6). What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The lamina and the particle have different masses. The centre of mass is nearer the heavier lamina, at (4.5, 5)</li>
+        <li data-why="The centre of the lamina is at (6, 4), which is right. The mistake is that he ignored the masses.">The lamina&rsquo;s centre should be at (12, 8)</li>
+        <li data-why="The particle is at D, which is the point (0, 8), as he used. The mistake is that he ignored the masses.">The particle should be at the origin</li>
+      </ul>
+      <ol class="ladder"><li>Is the lamina or the particle heavier?</li><li>The centre of mass of two particles is a weighted mean, not a plain mean.</li></ol>
+      <div class="solution"><p>{m:bar(x)=frac(6*6+2*0, 8)=4.5} and {m:bar(y)=frac(6*4+2*8, 8)=5}. The lamina has three times the mass of the particle, so the new centre of mass is three times closer to the lamina&rsquo;s centre than to the particle.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="29.7" data-mode="value">
+      <p class="qtext">A uniform lamina is made of two rectangles, the first from (0, 0) to (10, 2) and the second from (0, 2) to (2, 12), with the coordinates in centimetres. It hangs freely from the corner {m:A} at (10, 0). Find the angle that the bottom edge makes with the vertical, in degrees, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the centre of mass with a table of areas and moments.</li><li>Find how far {m:G} is along the bottom edge from {m:A}, and how far above it, then use the tangent.</li></ol>
+      <ul class="wrong">
+        <li data-if="60.3">That turns the fraction upside down. The height of {m:G} above the bottom edge is the numerator.</li>
+      </ul>
+      <div class="solution"><p>The areas are {m:10*2=20} and {m:2*10=20}, with centres {m:(5, 1)} and {m:(1, 7)}. {m:bar(x)=frac(20*5+20*1, 40)=3} and {m:bar(y)=frac(20*1+20*7, 40)=4}. From {m:A}, {m:G} is {m:10-3=7} along the edge and 4 above it, so {m:tan(theta)=frac(4, 7)} and {m:theta=tan^(-1)(frac(4, 7))=29.74}, which is 29.7 degrees to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="38.7" data-mode="value">
+      <p class="qtext">A thin uniform isosceles triangular lamina has a base of 24 cm and a height of 45 cm, with its top vertex directly above the middle of the base. It stands with its base on a rough slope. Find the angle of the slope at which it is on the point of tipping, in degrees, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The centre of mass is a third of the way up from the base, on the line of symmetry.</li><li>The line of symmetry is above the middle of the base. Use the distance from the middle to a corner over the height of {m:G}.</li></ol>
+      <ul class="wrong">
+        <li data-if="51.3">That turns the fraction upside down. The distance along the base from the lower corner is the numerator.</li>
+      </ul>
+      <div class="solution"><p>{m:G} is {m:frac(45, 3)=15} cm above the base and {m:frac(24, 2)=12} cm along it from either corner. {m:tan(theta)=frac(12, 15)=0.8}, so {m:theta=tan^(-1)(0.8)=38.66}, which is 38.7 degrees to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="0.5" data-mode="value">
+      <p class="qtext">A uniform rectangular lamina {m:A B C D} has {m:A B=15} cm, {m:A D=10} cm and a mass of 4 kg. It hangs freely from {m:A}. A particle of mass {m:m} kg is attached at {m:D}, so that {m:A D} makes an angle {m:theta} with the vertical, where {m:tan(theta)=1.2}. Find {m:m}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the two sums of moments, with {m:m} in the moment about the x-axis.</li><li>For the edge {m:A D} along the y-axis, the tangent is the sum about the y-axis over the sum about the x-axis.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.6">That turns the tangent upside down. For the edge {m:A D} along the y-axis, the moment about the y-axis is the numerator.</li>
+      </ul>
+      <div class="solution"><p>The lamina acts as 4 kg at {m:(7.5, 5)}, and the particle is at {m:(0, 10)}. The sums are {m:4*7.5+m*0=30} about the y-axis and {m:4*5+10 m=20+10 m} about the x-axis. {m:1.2=frac(30, 20+10 m)}, so {m:20+10 m=25} and {m:m=0.5}.</p></div>
+    </div>
+    <div class="q" data-answers="6.25" data-mode="value">
+      <p class="qtext">A uniform lamina is made of two rectangles, the first from (0, 0) to (8, 3) and the second from (0, 3) to (4, 9), with the coordinates in metres. It hangs freely from the corner {m:A} at (8, 0). Find how far its centre of mass hangs below {m:A}, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the centre of mass of the lamina with a table of areas and moments.</li><li>Then use Pythagoras on the two differences in the coordinates between {m:A} and {m:G}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8.75">That adds the two differences in the coordinates. The distance between two points is found with Pythagoras.</li>
+      </ul>
+      <div class="solution"><p>The areas are {m:8*3=24} and {m:4*6=24}, with centres {m:(4, 1.5)} and {m:(2, 6)}. {m:bar(x)=frac(24*4+24*2, 48)=3} and {m:bar(y)=frac(24*1.5+24*6, 48)=3.75}. From {m:A}, {m:G} is {m:8-3=5} across and 3.75 up, so {m:A G=sqrt(5^2+3.75^2)=sqrt(39.0625)=6.25} metres.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A uniform lamina hangs freely from the corner {m:A}, and the edge {m:A B} makes some angle with the vertical. A particle is now attached at {m:A} itself. What happens to the angle that {m:A B} makes with the vertical?</p>
+      <ul class="options">
+        <li data-correct>It stays the same, because {m:A} is on the line {m:A G}, so the new centre of mass is still on that line</li>
+        <li data-why="The new centre of mass is nearer A, but it stays on the line A G, which is the vertical. The edge A B still makes the same angle with that line.">It gets bigger, because the extra mass pulls the lamina down</li>
+        <li data-why="The angle depends on where the new centre of mass is, relative to the pivot and the edge. It stays on the line A G, so the angle does not change.">It gets smaller, because the extra mass is at the pivot</li>
+      </ul>
+      <ol class="ladder"><li>Where is the new centre of mass, relative to the lamina&rsquo;s own {m:G} and the particle?</li><li>Is it still on the line from the pivot to {m:G}?</li></ol>
+      <div class="solution"><p>The particle is at {m:A} and the lamina&rsquo;s centre of mass is {m:G}, so the new centre of mass is on the line {m:A G}. The line from the pivot to the new centre of mass is the same line, so the angle does not change.</p></div>
+    </div>
+  </div>
+</section>
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement. Give answers that need rounding to 3 significant figures.</p>
+    <h3>Question 1 (7 marks)</h3>
+    <p>A uniform rectangular lamina has vertices at {m:O} at the origin, (12, 0), {m:C} at (12, 8) and {m:D} at (0, 8), with the coordinates in centimetres. A square of side 4 cm is cut out of it, so the piece cut out runs from (7, 2) to (11, 6).</p>
+    <div class="q" data-answers="5.4" data-mode="value" data-marks="4">
+      <p class="qtext"><b>(a)</b> [4 marks] Find the x-coordinate of the centre of mass of the lamina that is left, in centimetres. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Treat the lamina that is left as the whole rectangle with the piece cut out as a piece of negative area.</li><li>Find the area and the centre of each piece. Divide the total of the moments by the area that is left.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That is the x-coordinate of the centre of the whole rectangle. The piece that was cut out is on the right of the centre, so it moves the centre of mass to the left.</li>
+      </ul>
+      <div class="solution">
+        <p>The whole rectangle has area {m:12*8=96} and centre {m:x=6}. The piece has area {m:4*4=16} and centre {m:x=9}. {m:bar(x)=frac(96*6-16*9, 96-16)=frac(432, 80)=5.4}.</p>
+        <ul class="markscheme"><li><b>B1</b> for the areas {m:96} and {m:16}, with the piece cut out taking the negative sign</li><li><b>B1</b> for the centres at {m:x=6} and {m:x=9}</li><li><b>M1</b> for {m:frac(96*6-16*9, 96-16)}, the moments divided by the area that is left</li><li><b>A1</b> for 5.4</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="31.2" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] The y-coordinate of the centre of mass is 4. The lamina hangs freely from {m:C}. Find the angle that {m:C D} makes with the vertical, in degrees, to 3 significant figures. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Use the value of the x-coordinate from part (a). The line from {m:C} to {m:G} is vertical.</li><li>Find how far {m:G} is along {m:C D} from {m:C} and how far below it, then use the tangent.</li></ol>
+      <ul class="wrong">
+        <li data-if="58.8">That turns the fraction upside down. The distance of {m:G} below the edge is the numerator, and the distance along the edge is the denominator.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:G} is at {m:(5.4, 4)}. From {m:C} it is {m:12-5.4=6.6} along {m:C D} and {m:8-4=4} below it. {m:tan(theta)=frac(4, 6.6)=0.6061}, so {m:theta=tan^(-1)(frac(4, 6.6))=31.22}, which is 31.2 degrees to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>B1</b> for the vertical through {m:C} passing through {m:G}, with the distances 6.6 and 4</li><li><b>M1</b> for {m:tan(theta)=frac(4, 6.6)}</li><li><b>A1</b> for 31.2</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (7 marks)</h3>
+    <p>A uniform rectangular lamina {m:A B C D} has {m:A B=20} cm, {m:A D=14} cm and a mass of 7 kg. It hangs freely from {m:A}.</p>
+    <div class="q" data-answers="55.0" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the angle that {m:A D} makes with the vertical, in degrees, to 3 significant figures. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The centre of mass is the middle of the rectangle. Find how far it is along {m:A D} and across it, from {m:A}.</li><li>The tangent is the distance across the edge over the distance along it.</li></ol>
+      <ul class="wrong">
+        <li data-if="35.0">That turns the fraction upside down. For the edge {m:A D}, the distance of {m:G} across it is the half of {m:A B}, and it is the numerator.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:G} is 7 along {m:A D} and 10 across it. {m:tan(theta)=frac(10, 7)}, so {m:theta=tan^(-1)(frac(10, 7))=55.01}, which is 55.0 degrees to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:G} at the middle, 7 along {m:A D} and 10 across it, with {m:A G} vertical</li><li><b>M1</b> for {m:tan(theta)=frac(10, 7)}</li><li><b>A1</b> for 55.0</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2.75" data-mode="value" data-marks="4">
+      <p class="qtext"><b>(b)</b> [4 marks] A particle of mass {m:m} kg is attached to the lamina at {m:D}, so that {m:A D} makes an angle {m:theta} with the vertical, where {m:tan(theta)=0.8}. Find {m:m}. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The lamina acts as a particle at its centre, with its own mass. Find the two sums of moments about {m:A}, with {m:m} in one of them.</li><li>The tangent is the sum of the moments about {m:A D} over the sum about {m:A B}. Put in the value of the tangent, then solve.</li></ol>
+      <ul class="wrong">
+        <li data-if="6.25">That leaves the moment of the lamina about {m:A B} out of the equation. The lamina&rsquo;s own mass has a moment in both sums.</li>
+      </ul>
+      <div class="solution">
+        <p>The lamina acts as 7 kg at {m:(10, 7)} and the particle is at {m:(0, 14)}. The sum of the moments about {m:A D} is {m:7*10+m*0=70}, and about {m:A B} it is {m:7*7+14 m=49+14 m}. The tangent is the first over the second, so {m:frac(70, 49+14 m)=0.8}, {m:49+14 m=87.5}, {m:14 m=38.5} and {m:m=2.75}.</p>
+        <ul class="markscheme"><li><b>B1</b> for the lamina as 7 kg at {m:(10, 7)} and the particle at {m:(0, 14)}</li><li><b>M1</b> for the sum of the moments {m:70} about {m:A D}, with the particle contributing nothing</li><li><b>M1</b> for {m:frac(70, 49+14 m)=0.8}</li><li><b>A1</b> for 2.75</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (7 marks)</h3>
+    <p>A thin uniform triangular lamina {m:A B C} has {m:A B=30} cm. The perpendicular distance of {m:C} from {m:A B} is 36 cm, and the foot of the perpendicular from {m:C} is 9 cm from {m:A} along {m:A B}. The lamina stands with {m:A B} on a rough slope, with {m:A} at the lower end and the lamina in a vertical plane up a line of greatest slope.</p>
+    <div class="q" data-answers="13" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the distance, in centimetres, along {m:A B} from {m:A} to the foot of the perpendicular from the centre of mass {m:G} to {m:A B}. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Take {m:A} as the origin along the base, and write the coordinates of the three vertices.</li><li>The centre of mass is the mean of the vertices.</li></ol>
+      <ul class="wrong">
+        <li data-if="15">That is the distance from {m:A} to the midpoint of {m:A B}. The centre of mass of a triangle is the mean of its three vertices, and the third vertex is not above the midpoint.</li>
+      </ul>
+      <div class="solution">
+        <p>With {m:A} as the origin along the base, the vertices are at {m:(0, 0)}, {m:(30, 0)} and {m:(9, 36)}. {m:bar(x)=frac(0+30+9, 3)=13} centimetres.</p>
+        <ul class="markscheme"><li><b>B1</b> for the vertices at {m:x=0}, {m:30} and {m:9} along the base</li><li><b>M1</b> for the mean of the three x-coordinates, {m:frac(0+30+9, 3)}</li><li><b>A1</b> for 13</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="47.3" data-mode="value" data-marks="4">
+      <p class="qtext"><b>(b)</b> [4 marks] The angle of the slope is increased until the lamina is on the point of tipping. Find the angle of the slope, in degrees, to 3 significant figures. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find how far {m:G} is above {m:A B}. Then say which corner the lamina tips about.</li><li>The tangent of the angle of the slope is the distance along the base from the lower corner, over the height of {m:G}.</li></ol>
+      <ul class="wrong">
+        <li data-if="42.7">That turns the fraction upside down. The distance along the base is the numerator, and the height of {m:G} above the base is the denominator.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:G} is {m:frac(36, 3)=12} cm above {m:A B}. The lamina tips about {m:A}, the lower end, when the vertical through {m:G} passes through {m:A}. {m:tan(theta)=frac(13, 12)}, so {m:theta=tan^(-1)(frac(13, 12))=47.29}, which is 47.3 degrees to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:G} a height of {m:frac(36, 3)=12} above {m:A B}</li><li><b>B1</b> for the lamina tipping about {m:A}, the lower end, with the vertical through {m:G} passing through {m:A}</li><li><b>M1</b> for {m:tan(theta)=frac(13, 12)}</li><li><b>A1</b> for 47.3</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (7 marks)</h3>
+    <p>A uniform lamina is made of two rectangles, the first from (0, 0) to (9, 2) and the second from (0, 2) to (1, 8), with the coordinates in metres. The x-coordinate of its centre of mass {m:G} is 3.5.</p>
+    <div class="q" data-answers="2" data-mode="value" data-marks="4">
+      <p class="qtext"><b>(a)</b> [4 marks] Find the y-coordinate of {m:G}, in metres. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the area of each rectangle and the y-coordinate of its centre.</li><li>The areas are not equal, so the larger one counts for more.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is the mean of the two heights of the centres. The two rectangles have different areas, so the larger one counts for more.</li>
+      </ul>
+      <div class="solution">
+        <p>The areas are {m:9*2=18} and {m:1*6=6}, and the centres are at heights 1 and 5. {m:bar(y)=frac(18*1+6*5, 18+6)=frac(48, 24)=2}.</p>
+        <ul class="markscheme"><li><b>B1</b> for the areas {m:18} and {m:6}</li><li><b>B1</b> for the heights of the centres, 1 and 5</li><li><b>M1</b> for {m:frac(18*1+6*5, 24)}, the sum of the moments divided by the total area</li><li><b>A1</b> for 2</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="22.6" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] The lamina hangs freely from the corner {m:C} at (1, 8). The edge from {m:C} down to {m:D} at (1, 2) makes an angle with the vertical. Find this angle, in degrees, to 3 significant figures. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Use the value from part (a). The line from {m:C} to {m:G} is vertical.</li><li>Find how far {m:G} is along {m:C D} from {m:C} and how far across it, then use the tangent.</li></ol>
+      <ul class="wrong">
+        <li data-if="67.4">That turns the fraction upside down. The distance of {m:G} across the edge is the numerator, and the distance down the edge is the denominator.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:G} is at {m:(3.5, 2)}. From {m:C}, it is {m:8-2=6} down {m:C D} and {m:3.5-1=2.5} across it. {m:tan(theta)=frac(2.5, 6)}, so {m:theta=tan^(-1)(frac(2.5, 6))=22.62}, which is 22.6 degrees to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>B1</b> for the vertical through {m:C} passing through {m:G}, with the distances 6 and 2.5</li><li><b>M1</b> for {m:tan(theta)=frac(2.5, 6)}</li><li><b>A1</b> for 22.6</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Modelling assumptions</h2>
+    <p>Every answer on this page comes from a model: a simplified description of the real situation. Here is what each assumption means, and what changes if it fails.</p>
+    <ul class="tick">
+      <li><b>Lamina.</b> The body is flat and so thin that its thickness does not matter. A real sheet has a thickness, but if it is the same all over, the centre of mass is in the middle layer and the answers are close.</li>
+      <li><b>Uniform.</b> The mass is spread evenly, so it is in proportion to area. A sheet that is thicker at one end would hang differently, with its centre of mass moved towards the thick end.</li>
+      <li><b>A smooth pivot.</b> The pin can push on the lamina but cannot twist it. A pin that grips or rusts would hold the lamina at an angle other than the one found, because the pivot would have a turning effect of its own.</li>
+      <li><b>Rigid.</b> The lamina does not bend, so {m:G} stays at the same place in it as it turns. A sheet of floppy card would change shape as it hangs.</li>
+      <li><b>At rest.</b> Every angle here is for the lamina when it has stopped. A lamina that has been released a moment ago swings about this position first.</li>
+      <li><b>A rough slope.</b> In lesson 5 the slope is rough enough that the lamina does not slide before it tips. On a smoother slope it may slide first, which is the subject of the next topic.</li>
+      <li><b>A particle.</b> An added mass is all at one point, with no size. A real object has a size, and its own centre of mass is where its weight acts.</li>
+      <li><b>The same gravity everywhere.</b> The weight of each part acts straight down and is in proportion to its mass, which is why the weight cancels and the centre of mass is the same as the centre of gravity.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the centre of mass hangs below the pivot.</b> The weight of a lamina acts through its centre of mass. The force from a smooth pivot acts at the pivot, so it has no moment about the pivot. For the lamina to stay at rest, the total moment about the pivot must be zero, so the weight must have no moment about the pivot either. The moment of a force about a point is the force times the perpendicular distance from the point to its line of action, so this happens only when the line of action of the weight passes through the pivot. The line of action is vertical, so the pivot is directly above the centre of mass.</li>
+      <li><b>Why the angle comes from a tangent.</b> The line from the pivot to {m:G} is vertical, and an edge of the lamina is a straight line through the pivot. Drop a perpendicular from {m:G} to the edge, and the pivot, {m:G} and the foot of the perpendicular form a right-angled triangle. The angle at the pivot between the edge and the vertical is one of its acute angles, so its tangent is the opposite side over the adjacent side. The two sides are lengths you can read from the lamina&rsquo;s own picture.</li>
+      <li><b>Why the lamina is turned but the picture still works.</b> Turning a rigid lamina does not change any distance in it. The distances between the pivot, {m:G} and the foot of the perpendicular are the same in the hanging position as in the picture, so the triangle drawn in the picture is the triangle in the hanging position.</li>
+      <li><b>Why the tipping limit has the vertical through the lower corner.</b> A lamina resting on a slope touches it along its base, and the slope can push anywhere on the base. As the slope steepens, the push moves towards the lower corner, because the weight&rsquo;s line of action moves that way. When the line of action reaches the lower corner, the push is at that corner, and no further movement of the push is possible. Beyond that the weight has a moment about the corner that turns the lamina over it.</li>
+      <li><b>Why an added particle can be treated as a lamina plus a particle.</b> For moments, a uniform lamina is exactly like a particle of its own mass at its own centre of mass. The lamina and the added particle are two particles, and the centre of mass of two particles is the weighted mean of their positions. The new centre of mass is what is used to find where the combination hangs.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Taking the angle with the horizontal when the question asks for the angle with the vertical, or the other way round.</li>
+      <li>Turning the tangent upside down: the distance of {m:G} from the edge is the numerator.</li>
+      <li>Measuring the coordinates of {m:G} from a corner other than the pivot. Both distances must be measured from the pivot.</li>
+      <li>Drawing the lamina tilted, but with {m:G} no longer below the pivot. The line from the pivot to {m:G} must be the vertical.</li>
+      <li>Using the whole base, instead of half of it, for the distance of the centre of mass from the lower corner of a symmetrical lamina on a slope.</li>
+      <li>Using the distance from the wrong corner, the one that is higher up the slope, when the lamina is not symmetrical.</li>
+      <li>Leaving the lamina&rsquo;s own weight out when a particle is added, so that the total mass is only the particle&rsquo;s.</li>
+      <li>Using areas for a body whose mass is given in kilograms in the same table as an added particle. Use masses throughout in that case.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Finding how a body hangs or rests is often an early step in statics modules in civil, mechanical and aerospace engineering. It can be used in the safe lifting and rigging of loads, in the stability of cranes, and in the weight and balance of an aircraft. The hanging method is also how the centre of mass of an awkward shape is found by experiment: hang the shape from two points and see where the vertical lines cross.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="suspended-bodies">
+      <li><label><input type="checkbox"> explain why a lamina hanging freely has its centre of mass vertically below the pivot</label></li>
+      <li><label><input type="checkbox"> find the distance from the pivot to the centre of mass and say which line is vertical</label></li>
+      <li><label><input type="checkbox"> find the angle that a named edge makes with the vertical, or the horizontal, from a right-angled triangle</label></li>
+      <li><label><input type="checkbox"> find how a lamina hangs from a different pivot, including the midpoint of an edge</label></li>
+      <li><label><input type="checkbox"> find the angle of a slope at which a lamina resting on an edge is on the point of tipping</label></li>
+      <li><label><input type="checkbox"> add a particle to a lamina to change the angle at which it hangs, or find the mass needed for a given angle</label></li>
+      <li><label><input type="checkbox"> work backwards from a hanging angle to a length of the lamina, a mass or a position</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>

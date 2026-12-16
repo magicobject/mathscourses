@@ -1,0 +1,1035 @@
+<main class="book strand-fm-elastic" data-calc="scientific" data-book-page="topic" data-topic="hookes-law">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Elastic strings and springs &middot; Part 2</span>
+      <h1>Hooke&rsquo;s law: elastic strings and springs</h1>
+      <p class="lead">A trampoline, a bungee rope, a catapult and a door spring all work because something stretches and then pulls back. The further it is stretched, the harder it pulls. Hooke&rsquo;s law turns that into one rule that you can calculate with. This page shows how to find the tension in an elastic string, or the thrust in a spring, from how far it has stretched or been squashed. It then uses the rule for a particle hanging at rest, held on a slope or between two strings, and for the acceleration of a particle at the instant it is let go.</p>
+      <p class="where-use"><b>Where you will use this:</b> in elastic potential energy, where the energy stored in a stretched string comes from the area under the tension graph, and in simple harmonic motion on springs and strings.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Mechanics</a> <span aria-hidden="true">/</span> <span>Hooke&rsquo;s law</span></nav>
+    {page-facts}
+    <p><b>Which way is positive?</b> Each lesson says it where it matters. For a particle hanging from a string, up is positive. On a slope, up the slope is positive. For a particle that is let go, the positive direction is the way it starts to move. A force or an acceleration that points the other way is negative.</p>
+    <p><b>The letters on this page.</b> {m:T} is the tension in a string, or the thrust in a spring (its push), in newtons. {m:l} is the natural length in metres and {m:x} is the extension, or the compression, in metres. {m:lambda} is the modulus of elasticity, in newtons, and {m:k} is the stiffness, in newtons per metre. {m:m} is a mass in kilograms, {m:g} is 9.8 metres per second squared and {m:a} is an acceleration in metres per second squared. {m:R} is a normal reaction, {m:F} is a friction force and {m:mu} is a coefficient of friction. {m:theta} is the angle of a slope to the horizontal. A small number below a letter, as in {m:x_1}, {m:x_2}, {m:k_1}, {m:k_2}, {m:l_1}, {m:l_2}, {m:T_1} and {m:T_2}, marks the first or the second of two strings, springs or situations, and {m:d} is the distance between two fixed points. Some specifications write the natural length as {m:l_0}: it means the same as {m:l}. Particles are called A and B. The weight of a particle is {m:m g}. The stretched length of a string has no letter of its own: it is the natural length plus the extension, {m:l+x}.</p>
+    {/page-facts}
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="39.2" data-mode="value">
+      <p class="qtext">A particle of mass 4 kilograms hangs at rest from a vertical string. Find the tension in the string, in newtons. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>At rest the acceleration is zero, so the forces balance.</li><li>The tension must equal the weight, which is the mass times {m:g}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That is the mass. The tension balances the weight, {m:m g}, which is a force in newtons.</li>
+      </ul>
+      <div class="solution"><p>{m:T=m g=4*9.8=39.2} N, which is 39.2 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="0.35" data-mode="value">
+      <p class="qtext">A string is 35 centimetres long. Write its length in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>There are 100 centimetres in one metre.</li><li>Changing to the larger unit gives a smaller number.</li></ol>
+      <ul class="wrong">
+        <li data-if="3500">That multiplies by 100. A metre is bigger than a centimetre, so the number of metres is smaller: divide by 100.</li>
+        <li data-if="0.035">That divides by 1000. There are 100 centimetres in a metre, not 1000.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(35, 100)=0.35} metres.</p></div>
+    </div>
+    <div class="q" data-answers="15" data-mode="value">
+      <p class="qtext">A quantity {m:y} is directly proportional to {m:x}. When {m:x} is 4, {m:y} is 10. Find {m:y} when {m:x} is 6. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Direct proportion means that {m:y} divided by {m:x} never changes.</li><li>Find {m:y} divided by {m:x}, then multiply by the new {m:x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">That adds the same amount to {m:y} that was added to {m:x}. In direct proportion {m:y} is multiplied by the same factor as {m:x}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(y, x)=frac(10, 4)=2.5}, so {m:y=2.5*6=15}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">A resultant force of 15 newtons acts on a particle of mass 2.5 kilograms. Find its acceleration, in metres per second squared. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Use Newton&rsquo;s second law: the resultant force is the mass times the acceleration.</li><li>Divide the force by the mass.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.167;0.1667">That divides the mass by the force. The acceleration is the force divided by the mass.</li>
+      </ul>
+      <div class="solution"><p>{m:a=frac(15, 2.5)=6} metres per second squared.</p></div>
+    </div>
+    <div class="q" data-answers="24.5" data-mode="value">
+      <p class="qtext"><b>For the lesson on slopes.</b> A particle of mass 5 kilograms is held at rest on a smooth slope inclined at 30 degrees to the horizontal by a force that acts up the slope. Find the force, in newtons. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>At rest the force up the slope balances the part of the weight along the slope.</li><li>That part is the weight times the sine of the angle of the slope.</li></ol>
+      <ul class="wrong">
+        <li data-if="42.4">That uses the cosine of the angle. The part along the slope uses the sine; the cosine gives the part at a right angle to the slope.</li>
+      </ul>
+      <div class="solution"><p>{m:m g sin(theta)=5*9.8*sin(30deg)=24.5} N, which is 24.5 to 3 significant figures.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>1. Natural length and extension</h2>
+    <p><b>An example first.</b> A string hangs loose from a hook, and it is 0.8 metres long. That is its {term:natural-length|natural length}: the length it has when nothing is pulling on it. A particle is tied to the end and the string stretches until it is 1.05 metres long. It is {m:1.05-0.8=0.25} metres longer than before. That 0.25 metres is the {term:extension|extension}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> an elastic string or spring has a natural length {m:l}, the length it has when it is neither stretched nor squashed. When it is stretched, its extension is how much longer it has become:</p>
+      <p>{md:x="stretched length"-l}</p>
+      <ul class="tick">
+        <li>The stretched length is the natural length plus the extension, {m:l+x}. The extension is not the stretched length.</li>
+        <li>Lengths in a formula are in metres. Change centimetres to metres first.</li>
+        <li>An elastic string goes back to its natural length when it is let go, as long as it has not been stretched past its {term:elastic-limit|elastic limit}. Every question on this page stays within the limit.</li>
+        <li>A string can only be stretched. A spring can also be squashed, which lesson 4 deals with.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:hookes-law-natural-length}<figcaption>The same string twice. On the left it has its natural length l. On the right a particle hangs from it, and the string is longer by the extension x.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a stretched string</h3>
+      <p>A string has a natural length of 1.5 m. It is stretched to a length of 1.85 m. Find the extension.</p>
+      <ol class="steps"><li>The extension is the stretched length minus the natural length.</li><li>{m:x=1.85-1.5=0.35} m.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: centimetres</h3>
+      <p>A string of natural length 20 cm is stretched to a length of 27 cm. Find the extension in metres.</p>
+      <ol class="steps"><li>The extension is {m:27-20=7} cm.</li><li>Change to metres by dividing by 100: {m:x=frac(7, 100)=0.07} m.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A spring has a natural length of 45 cm. It is stretched to a length of 53 cm. Find the extension in metres.</p>
+      <ol class="steps"><li>The extension in centimetres is {m:53-45=}<span class="blank" data-answers="8">___</span> cm.</li><li>In metres, the extension is {m:x=}<span class="blank" data-answers="0.08">___</span> m.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:53-45=8} cm, which is {m:frac(8, 100)=0.08} m.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: natural length and extension</h2>
+    <div class="q" data-answers="0.55" data-mode="value">
+      <p class="qtext">An elastic string has a natural length of 0.65 metres. It is stretched to a length of 1.2 metres. Find the extension, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The extension is the stretched length minus the natural length.</li><li>Both lengths are already in metres.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.85">That adds the two lengths. The extension is the stretched length minus the natural length.</li>
+      </ul>
+      <div class="solution"><p>{m:x=1.2-0.65=0.55} m.</p></div>
+    </div>
+    <div class="q" data-answers="0.12" data-mode="value">
+      <p class="qtext">A string has a natural length of 40 centimetres. It is stretched to a length of 52 centimetres. Find the extension, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the extension in centimetres first.</li><li>Then change it to metres.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">That is the extension in centimetres. The question asks for metres: divide by 100.</li>
+      </ul>
+      <div class="solution"><p>{m:52-40=12} cm, which is {m:frac(12, 100)=0.12} m.</p></div>
+    </div>
+    <div class="q" data-answers="2.25" data-mode="value">
+      <p class="qtext">A spring has a natural length of 1.8 metres. It is stretched by an extension of 0.45 metres. Find its stretched length, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The stretched length is the natural length plus the extension.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.35">That subtracts the extension. A stretched spring is longer than its natural length, so the extension is added.</li>
+      </ul>
+      <div class="solution"><p>{m:1.8+0.45=2.25} m.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A string of natural length 2 metres is stretched to a length of 2.6 metres. What is its extension?</p>
+      <ul class="options">
+        <li data-correct>0.6 metres</li>
+        <li data-why="That is the stretched length. The extension is how much longer the string has become, which is the stretched length minus the natural length.">2.6 metres</li>
+        <li data-why="That adds the two lengths together. The extension is the difference between them.">4.6 metres</li>
+      </ul>
+      <ol class="ladder"><li>The extension is the stretched length minus the natural length.</li></ol>
+      <div class="solution"><p>{m:2.6-2=0.6} metres.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>2. Hooke&rsquo;s law: tension is proportional to extension</h2>
+    <p><b>An example first.</b> A string is pulled and the tension is measured. At an extension of 0.1 metres the tension is 12 newtons. At 0.2 metres it is 24 newtons, and at 0.3 metres it is 36 newtons. Each time the extension is doubled or trebled, the tension is too. The tension divided by the extension is {m:frac(12, 0.1)=120} newtons for each metre, every time. This is {term:hookes-law|Hooke&rsquo;s law}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for an elastic string or spring within its elastic limit, the tension is proportional to the extension. If the extension changes from {m:x_1} to {m:x_2}, the tension changes from {m:T_1} to {m:T_2} in the same ratio:</p>
+      <p>{md:frac(T_2, T_1)=frac(x_2, x_1)}</p>
+      <ul class="tick">
+        <li>Stretch it twice as far and it pulls twice as hard. With no extension there is no tension, so the graph is a straight line through the origin.</li>
+        <li>The tension is a force in newtons and the extension is a length in metres. They are never added or subtracted, only compared as a ratio.</li>
+        <li>Past the elastic limit the law stops working. Every question on this page stays inside it.</li>
+        <li>Lesson 3 gives the constant that turns the ratio into a formula. The reason for the law is under &ldquo;Why it works&rdquo;.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:hookes-law-graph}<figcaption>The tension T against the extension x for an elastic string. The line is straight and starts at the origin, so equal steps of extension give equal steps of tension.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a new tension</h3>
+      <p>A string has a tension of 15 N when its extension is 0.06 m. Find the tension when its extension is 0.14 m.</p>
+      <ol class="steps"><li>The tension for each metre of extension is {m:frac(15, 0.06)=250} N.</li><li>{m:T=250*0.14=35} N.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a new extension</h3>
+      <p>The same string has a tension of 60 N. Find its extension.</p>
+      <ol class="steps"><li>Divide by the tension for each metre: {m:x=frac(60, 250)=0.24} m.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A spring has a tension of 18 N when its extension is 0.09 m. Find the tension when its extension is 0.15 m.</p>
+      <ol class="steps"><li>The tension for each metre of extension is {m:frac(18, 0.09)=}<span class="blank" data-answers="200">___</span> N.</li><li>{m:T=200*0.15=}<span class="blank" data-answers="30">___</span> N.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(18, 0.09)=200} N for each metre, so {m:T=200*0.15=30} N.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: tension is proportional to extension</h2>
+    <div class="q" data-answers="21.6" data-mode="value">
+      <p class="qtext">A spring pulls with a force of 9 newtons when its extension is 0.05 metres. Find the force when its extension is 0.12 metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the force for each metre of extension.</li><li>Multiply by the new extension.</li></ol>
+      <ul class="wrong">
+        <li data-if="9.07">That adds the increase in the extension to the force. The force is proportional to the extension, so it is multiplied, not added to.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(9, 0.05)=180} N for each metre, so {m:T=180*0.12=21.6} N.</p></div>
+    </div>
+    <div class="q" data-answers="0.07" data-mode="value">
+      <p class="qtext">An elastic string has a tension of 36 newtons when its extension is 0.12 metres. Find its extension when the tension is 21 newtons. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the tension for each metre of extension.</li><li>To find an extension, divide the tension by that number.</li></ol>
+      <ul class="wrong">
+        <li data-if="6300">That multiplies the tension by the tension for each metre. To find the extension, divide by it.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(36, 0.12)=300} N for each metre, so {m:x=frac(21, 300)=0.07} m.</p></div>
+    </div>
+    <div class="q" data-answers="45" data-mode="value">
+      <p class="qtext">A string has a tension of 30 newtons when its extension is 0.2 metres. It is then stretched a further 0.1 metres. Find the new tension, in newtons. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the new extension first: the further stretch is added to the old extension.</li><li>Then use the tension for each metre of extension.</li></ol>
+      <ul class="wrong">
+        <li data-if="15">That uses the further stretch as the whole extension. The new extension is the old one plus the further stretch.</li>
+      </ul>
+      <div class="solution"><p>The new extension is {m:0.2+0.1=0.3} m. {m:frac(30, 0.2)=150} N for each metre, so {m:T=150*0.3=45} N.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">An elastic string obeys Hooke&rsquo;s law. Its extension is changed from 0.05 metres to 0.15 metres. What happens to the tension?</p>
+      <ul class="options">
+        <li data-correct>It becomes three times as large</li>
+        <li data-why="The tension is a force and the extension is a length, so one cannot be added to the other. The tension is multiplied by the same factor as the extension, which is 3.">It increases by 0.10 newtons</li>
+        <li data-why="It is the same string, but pulling it further stretches it more and the tension depends on the extension. The extension has been multiplied by 3, so the tension has too.">It stays the same, because it is the same string</li>
+      </ul>
+      <ol class="ladder"><li>Find the factor by which the extension is multiplied.</li><li>The tension is multiplied by the same factor.</li></ol>
+      <div class="solution"><p>{m:frac(0.15, 0.05)=3}, so the tension is multiplied by 3.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>3. Modulus of elasticity and stiffness</h2>
+    <p><b>An example first.</b> Take two strings made of the same material, one 1 metre long and one 2 metres long. A pull of 10 newtons stretches the short one by 0.05 metres. The long string is two short strings joined end to end, and each of them is pulled by the same 10 newtons, so each stretches by 0.05 metres. The long string stretches by {m:0.05+0.05=0.1} metres. For the same pull the longer string stretches twice as far. What stays the same is the extension compared with the natural length: {m:frac(0.05, 1)=0.05} for one and {m:frac(0.1, 2)=0.05} for the other. So the tension depends on {m:frac(x, l)}. For this material the tension is {m:200*0.05=10} newtons when {m:frac(x, l)=0.05}. The number 200 is the {term:modulus-of-elasticity|modulus of elasticity} of the material, in newtons.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the tension in an elastic string, or the thrust in a spring, is</p>
+      <p>{md:T=frac(lambda x, l)}</p>
+      <p>where {m:lambda} is the modulus of elasticity in newtons, {m:l} is the natural length and {m:x} is the extension, both in metres. The same law can be written with the {term:stiffness|stiffness} {m:k}, in newtons per metre:</p>
+      <p>{md:T=k x} {md:k=frac(lambda, l)}</p>
+      <ul class="tick">
+        <li>These are one law written two ways: put {m:k=frac(lambda, l)} into {m:T=k x} and you get the first form.</li>
+        <li>The modulus {m:lambda} depends on the material and the thickness of the string. The stiffness {m:k} depends on the natural length as well: a shorter piece of the same string is stiffer.</li>
+        <li>The modulus is the tension the string would have if it were stretched to twice its natural length ({m:x=l}), if the law held that far.</li>
+        <li>Use whichever form the question gives you. If it gives {m:lambda} and {m:l}, you can find {m:k} first.</li>
+        <li>This page uses {m:lambda} and {m:k}. A question always says what its letters mean, so follow the letters it gives. The reason for the formula is under &ldquo;Why it works&rdquo;.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: using the modulus</h3>
+      <p>A string has a natural length of 1.2 m and a modulus of elasticity of 42 N. Find the tension when it is stretched by 0.3 m.</p>
+      <ol class="steps"><li>{m:T=frac(lambda x, l)=frac(42*0.3, 1.2)=10.5} N.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: using the stiffness</h3>
+      <p>A spring has a stiffness of 240 N m<sup>&minus;1</sup>. Find the tension when it is stretched by 0.08 m.</p>
+      <ol class="steps"><li>{m:T=k x=240*0.08=19.2} N.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from the modulus to the stiffness</h3>
+      <p>A string has a modulus of 30 N and a natural length of 1.5 m. Find its stiffness, and the tension when its length is 1.8 m.</p>
+      <ol class="steps"><li>The stiffness is {m:k=frac(lambda, l)=frac(30, 1.5)=20} N m<sup>&minus;1</sup>.</li><li>The extension is {m:1.8-1.5=0.3} m, so {m:T=k x=20*0.3=6} N.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A string of natural length 0.6 m and modulus 45 N is stretched to a length of 0.78 m. Find the tension.</p>
+      <ol class="steps"><li>The extension is {m:0.78-0.6=}<span class="blank" data-answers="0.18">___</span> m.</li><li>{m:T=frac(45*0.18, 0.6)=}<span class="blank" data-answers="13.5">___</span> N.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:0.78-0.6=0.18} m, so {m:T=frac(45*0.18, 0.6)=13.5} N.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: modulus and stiffness</h2>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">An elastic string has a natural length of 1.4 metres and a modulus of elasticity of 63 newtons. It is stretched to a length of 1.6 metres. Find the tension, in newtons. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the extension from the two lengths.</li><li>Use the tension formula with the modulus, the extension and the natural length.</li></ol>
+      <ul class="wrong">
+        <li data-if="12.6">That leaves out the division by the natural length. The tension is the modulus times the extension, divided by the natural length.</li>
+        <li data-if="72">That uses the stretched length where the extension should be. The extension is the stretched length minus the natural length.</li>
+      </ul>
+      <div class="solution"><p>The extension is {m:1.6-1.4=0.2} m. {m:T=frac(63*0.2, 1.4)=9} N.</p></div>
+    </div>
+    <div class="q" data-answers="14" data-mode="value">
+      <p class="qtext">A spring has a stiffness of 400 newtons per metre. It is stretched by 0.035 metres. Find the tension in the spring, in newtons. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The tension is the stiffness times the extension.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0000875">That divides the extension by the stiffness. The tension is the stiffness multiplied by the extension.</li>
+      </ul>
+      <div class="solution"><p>{m:T=k x=400*0.035=14} N.</p></div>
+    </div>
+    <div class="q" data-answers="2.8" data-mode="value">
+      <p class="qtext">An elastic string has a natural length of 2 metres and a modulus of elasticity of 50 newtons. The tension in it is 20 newtons. Find the length of the string, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Rearrange the tension formula to find the extension.</li><li>The length of the string is the natural length plus the extension.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.8">That is the extension. The question asks for the length of the string, so add the natural length.</li>
+      </ul>
+      <div class="solution"><p>{m:20=frac(50 x, 2)}, so {m:x=frac(20*2, 50)=0.8} m. The length is {m:2+0.8=2.8} m.</p></div>
+    </div>
+    <div class="q" data-answers="150" data-mode="value">
+      <p class="qtext">A spring has a natural length of 0.4 metres and a modulus of elasticity of 60 newtons. Find its stiffness, in newtons per metre. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The stiffness is the modulus divided by the natural length.</li></ol>
+      <ul class="wrong">
+        <li data-if="24">That multiplies the modulus by the natural length. The stiffness is the modulus divided by the natural length.</li>
+      </ul>
+      <div class="solution"><p>{m:k=frac(lambda, l)=frac(60, 0.4)=150} N m<sup>&minus;1</sup>.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Two springs are made of the same material and have the same modulus of elasticity. The first has a natural length of 0.5 metres and the second has a natural length of 1 metre. Which is the stiffer spring?</p>
+      <ul class="options">
+        <li data-correct>The first, because it has the shorter natural length</li>
+        <li data-why="The longer spring has the same modulus, so dividing it by a larger natural length gives a smaller stiffness. A longer spring is less stiff, not stiffer.">The second, because it is longer</li>
+        <li data-why="The modulus is the same, but the stiffness is the modulus divided by the natural length, so the natural length matters too.">Neither, because they have the same modulus</li>
+      </ul>
+      <ol class="ladder"><li>Write the stiffness in terms of the modulus and the natural length.</li><li>Which natural length makes the result larger?</li></ol>
+      <div class="solution"><p>The stiffness is the modulus divided by the natural length, so the shorter natural length gives the larger stiffness.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>4. Springs can push; strings go slack</h2>
+    <p><b>An example first.</b> A spring has a natural length of 0.5 metres and a stiffness of 200 newtons per metre. It is squashed to a length of 0.42 metres. It is {m:0.5-0.42=0.08} metres shorter than its natural length: a {term:compression|compression} of 0.08 metres. The spring pushes back with a thrust of {m:200*0.08=16} newtons. A string is different. If the two ends of an elastic string are closer together than its natural length, the string goes slack. It cannot push, so its tension is zero.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for a spring, the thrust when it is squashed is given by the same law as the tension when it is stretched, with the compression in place of the extension:</p>
+      <p>{md:T=frac(lambda x, l)=k x}</p>
+      <ul class="tick">
+        <li>First compare the distance between the ends with the natural length. Longer means extension and a pull. Shorter means compression and, for a spring, a push.</li>
+        <li>The compression is the natural length minus the length of the spring: {m:x=l-"length"}.</li>
+        <li>A string can only pull. If its ends are closer than its natural length it is slack, and the tension is zero.</li>
+        <li>A thrust pushes outwards on whatever squashes the spring, at both ends.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:hookes-law-spring-states}<figcaption>A spring at its natural length l, stretched by an extension x and compressed by a compression x. The dashed line marks the natural length.</figcaption></figure>
+    <figure class="figure-lg">{fig:hookes-law-string-slack}<figcaption>The same string taut and slack. Past its natural length it is straight and pulls. Shorter than its natural length it is slack, and it does not push.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a compressed spring</h3>
+      <p>A spring has a natural length of 0.6 m and a modulus of elasticity of 48 N. It is squashed to a length of 0.45 m. Find the thrust in the spring.</p>
+      <ol class="steps"><li>The compression is {m:x=0.6-0.45=0.15} m.</li><li>{m:T=frac(48*0.15, 0.6)=12} N.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: stretched or slack?</h3>
+      <p>An elastic string has a natural length of 1.2 m and a modulus of 66 N. Find the tension when its ends are 1.0 m apart, and when they are 1.6 m apart.</p>
+      <ol class="steps"><li>At 1.0 m the ends are closer than the natural length of 1.2 m, so the string is slack: {m:T=0} N.</li><li>At 1.6 m the extension is {m:1.6-1.2=0.4} m, so {m:T=frac(66*0.4, 1.2)=22} N.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A spring has a natural length of 0.8 m and a modulus of elasticity of 64 N. It is squashed to a length of 0.7 m. Find the thrust in the spring.</p>
+      <ol class="steps"><li>The compression is {m:0.8-0.7=}<span class="blank" data-answers="0.1">___</span> m.</li><li>{m:T=frac(64*0.1, 0.8)=}<span class="blank" data-answers="8">___</span> N.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:0.8-0.7=0.1} m, so {m:T=frac(64*0.1, 0.8)=8} N.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: springs and slack strings</h2>
+    <div class="q" data-answers="18" data-mode="value">
+      <p class="qtext">A spring has a natural length of 0.35 metres and a stiffness of 300 newtons per metre. It is squashed to a length of 0.29 metres. Find the thrust in the spring, in newtons. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the compression: the natural length minus the length of the spring.</li><li>The thrust is the stiffness times the compression.</li></ol>
+      <ul class="wrong">
+        <li data-if="87">That uses the length of the spring where the compression should be. The compression is how much shorter the spring is than its natural length.</li>
+      </ul>
+      <div class="solution"><p>The compression is {m:0.35-0.29=0.06} m. {m:T=k x=300*0.06=18} N.</p></div>
+    </div>
+    <div class="q" data-answers="0" data-mode="value">
+      <p class="qtext">A light elastic string has a natural length of 2.4 metres and a modulus of elasticity of 72 newtons. Its ends are 2.1 metres apart. Find the tension in the string, in newtons. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Compare the distance between the ends with the natural length.</li><li>What can a string that is not stretched do?</li></ol>
+      <ul class="wrong">
+        <li data-if="9">That treats the string as if it were stretched by 0.3 metres. The ends are closer than the natural length, so the string is slack and has no tension.</li>
+      </ul>
+      <div class="solution"><p>The ends are closer than the natural length, so the string is slack and {m:T=0} N.</p></div>
+    </div>
+    <div class="q" data-answers="0.25" data-mode="value">
+      <p class="qtext">A spring has a natural length of 0.45 metres and a modulus of elasticity of 90 newtons. The thrust in it is 40 newtons. Find the length of the spring, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Rearrange the formula to find the compression.</li><li>A spring in thrust is shorter than its natural length.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.65">That adds the compression to the natural length. A spring that pushes has been squashed, so it is shorter than its natural length.</li>
+        <li data-if="0.2">That is the compression. The question asks for the length of the spring.</li>
+      </ul>
+      <div class="solution"><p>{m:40=frac(90 x, 0.45)}, so {m:x=frac(40*0.45, 90)=0.2} m. The length is {m:0.45-0.2=0.25} m.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The two ends of an elastic string are held at a distance apart that is less than the natural length of the string. Which statement is correct?</p>
+      <ul class="options">
+        <li data-correct>The string is slack, and there is no tension in it</li>
+        <li data-why="A string can only pull. If its ends are closer than its natural length, it goes slack instead of pushing.">The string pushes outwards on both ends</li>
+        <li data-why="Hooke&rsquo;s law applies to a string that is stretched. A string that is shorter than its natural length is not stretched, so it has no tension to calculate.">The tension is the modulus times the shortfall, divided by the natural length</li>
+      </ul>
+      <ol class="ladder"><li>Can a string push?</li><li>What does a string do when its ends are brought closer than its natural length?</li></ol>
+      <div class="solution"><p>The string goes slack and has no tension.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>5. Hanging in equilibrium</h2>
+    <p><b>Which way is positive?</b> Up is positive in this lesson. The tension or thrust acts up on the particle and the weight acts down.</p>
+    <p><b>An example first.</b> A particle of mass 2 kilograms hangs at rest from a vertical elastic string of natural length 1 metre and modulus of elasticity 49 newtons. At rest the forces balance, so the tension equals the weight, which is {m:2*9.8=19.6} newtons. Hooke&rsquo;s law then gives {m:19.6=frac(49 x, 1)}, so the extension is {m:x=frac(19.6, 49)=0.4} metres and the string is {m:1+0.4=1.4} metres long.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a particle at rest has no acceleration, so the forces on it balance. For a particle hanging from a string or spring:</p>
+      <p>{md:T=m g}</p>
+      <p>{md:frac(lambda x, l)=m g}</p>
+      <ul class="tick">
+        <li>Solve the second equation for the extension, then add it to the natural length for the length of the string.</li>
+        <li>A particle resting on top of a vertical spring is squashed onto it. The spring pushes up with a thrust equal to the weight, and the spring is shorter than its natural length.</li>
+        <li>Draw the particle and the forces on it before you write anything.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:hookes-law-hanging}<figcaption>A particle hanging at rest. The tension T acts up and the weight mg acts down, and they are equal.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a particle on a string</h3>
+      <p>A particle of mass 0.5 kg hangs at rest from a string of natural length 0.6 m and modulus of elasticity 14.7 N. Find the extension and the length of the string.</p>
+      <ol class="steps"><li>The tension is {m:T=0.5*9.8=4.9} N.</li><li>{m:4.9=frac(14.7 x, 0.6)}, so {m:x=frac(4.9*0.6, 14.7)=0.2} m.</li><li>The length is {m:0.6+0.2=0.8} m.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a block on a spring</h3>
+      <p>A block of mass 3 kg rests on top of a vertical spring of stiffness 490 N m<sup>&minus;1</sup>. Find the compression of the spring.</p>
+      <ol class="steps"><li>The thrust equals the weight: {m:T=3*9.8=29.4} N.</li><li>{m:29.4=490 x}, so {m:x=frac(29.4, 490)=0.06} m.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle of mass 1.5 kg hangs at rest from a vertical spring of stiffness 350 N m<sup>&minus;1</sup>. Find the extension of the spring.</p>
+      <ol class="steps"><li>The tension equals the weight: {m:T=1.5*9.8=}<span class="blank" data-answers="14.7">___</span> N.</li><li>{m:14.7=350 x}, so {m:x=}<span class="blank" data-answers="0.042">___</span> m.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:T=1.5*9.8=14.7} N, so {m:x=frac(14.7, 350)=0.042} m.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: hanging in equilibrium</h2>
+    <div class="q" data-answers="0.350" data-mode="value">
+      <p class="qtext">A particle of mass 2.5 kilograms hangs at rest from a vertical elastic string of natural length 1.4 metres and modulus of elasticity 98 newtons. Find the extension of the string, in metres. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The tension equals the weight of the particle.</li><li>Rearrange the tension formula to find the extension.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.25">That leaves out the natural length. The tension is the modulus times the extension divided by the natural length.</li>
+      </ul>
+      <div class="solution"><p>{m:T=2.5*9.8=24.5} N. {m:24.5=frac(98 x, 1.4)}, so {m:x=frac(24.5*1.4, 98)=0.35} m, which is 0.350 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="0.0400" data-mode="value">
+      <p class="qtext">A particle of mass 0.8 kilograms hangs at rest from a vertical spring of stiffness 196 newtons per metre. Find the extension of the spring, in metres. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The tension equals the weight of the particle.</li><li>The tension is the stiffness times the extension.</li></ol>
+      <ul class="wrong">
+        <li data-if="7.84">That is the tension. Divide it by the stiffness to find the extension.</li>
+      </ul>
+      <div class="solution"><p>{m:T=0.8*9.8=7.84} N. {m:7.84=196 x}, so {m:x=frac(7.84, 196)=0.04} m, which is 0.0400 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="1.34" data-mode="value">
+      <p class="qtext">A particle of mass 6 kilograms hangs at rest from a vertical elastic string of natural length 0.9 metres and modulus of elasticity 120 newtons. Find the length of the string, in metres. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the extension from the weight, then add the natural length.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.441">That is the extension. The question asks for the length of the string, so add the natural length.</li>
+      </ul>
+      <div class="solution"><p>{m:T=6*9.8=58.8} N. {m:58.8=frac(120 x, 0.9)}, so {m:x=frac(58.8*0.9, 120)=0.441} m. The length is {m:0.9+0.441=1.341} m, which is 1.34 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="0.300" data-mode="value">
+      <p class="qtext">A block of mass 12 kilograms rests in equilibrium on top of a vertical spring of natural length 0.5 metres and modulus of elasticity 294 newtons. Find the length of the spring, in metres. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The thrust equals the weight of the block.</li><li>The block squashes the spring, so its length is the natural length minus the compression.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.7">That adds the compression to the natural length. A block on top of a spring squashes it, so the spring is shorter than its natural length.</li>
+      </ul>
+      <div class="solution"><p>{m:T=12*9.8=117.6} N. {m:117.6=frac(294 x, 0.5)}, so {m:x=frac(117.6*0.5, 294)=0.2} m. The length is {m:0.5-0.2=0.3} m, which is 0.300 to 3 significant figures.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>6. Two strings, and strings on slopes</h2>
+    <p class="muted"><b>Boards.</b> The second part of this lesson resolves a weight along a slope. If your course does not need resolving, leave out that part and the questions marked &ldquo;on a slope&rdquo;. Check your own board&rsquo;s specification.</p>
+    <p><b>Which way is positive?</b> In the part on two strings, to the right is positive. On a slope, up the slope is positive.</p>
+    <p><b>An example first.</b> A particle rests on a smooth horizontal table between two fixed points, with a string to each. Each string pulls the particle towards its own fixed point. The table is smooth and the particle is at rest, so the two horizontal forces balance, and the two tensions are equal. Each string stretches in its own way, because each has its own natural length and its own modulus. The two extensions together fill the gap between the natural lengths and the distance between the points.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for a particle at rest between two strings on a smooth horizontal line:</p>
+      <ul class="tick">
+        <li>The tensions are equal: call each {m:T}.</li>
+        <li>Each string has its own extension: {m:x_1=frac(T, k_1)} and {m:x_2=frac(T, k_2)}, where {m:k_1} and {m:k_2} are the two stiffnesses.</li>
+        <li>The natural lengths plus the two extensions make up the distance between the points: {m:l_1+x_1+l_2+x_2=d}.</li>
+        <li>Put the extensions into the last equation and solve for {m:T}.</li>
+        <li>If a string is cut into pieces, each piece has the same modulus as the whole string but a shorter natural length. The reason is under &ldquo;Why it works&rdquo;.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:hookes-law-two-strings}<figcaption>A particle at rest on a smooth table between two strings. The two tensions are equal in size, so T1 and T2 are drawn the same length.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: two strings</h3>
+      <p>A particle rests on a smooth horizontal table between two fixed points that are 2.6 m apart. The left string has a natural length of 0.8 m and a modulus of 16 N. The right string has a natural length of 1.2 m and a modulus of 36 N. Both are taut. Find the tension.</p>
+      <ol class="steps"><li>The stiffnesses are {m:k_1=frac(16, 0.8)=20} N m<sup>&minus;1</sup> and {m:k_2=frac(36, 1.2)=30} N m<sup>&minus;1</sup>.</li><li>The extensions together are {m:2.6-0.8-1.2=0.6} m, so {m:frac(T, 20)+frac(T, 30)=0.6}.</li><li>{m:frac(T, 20)+frac(T, 30)=frac(T, 12)}, so {m:T=0.6*12=7.2} N.</li></ol>
+      <p>Check: the extensions are {m:frac(7.2, 20)=0.36} m and {m:frac(7.2, 30)=0.24} m, and {m:0.36+0.24=0.6} m.</p>
+    </div>
+    <div class="key just-enough">
+      <p><b>Just enough of weight down a slope and friction.</b> A particle of mass {m:m} on a slope at an angle {m:theta} to the horizontal has a weight {m:m g} straight down. The part of the weight that acts down the slope is {m:m g sin(theta)}. For a 30 kg particle on a slope where {m:sin(theta)=0.2}, that part is {m:30*9.8*0.2=58.8} newtons. In this lesson the slope is smooth, so there is no friction and only the part of the weight down the slope is needed. The full lesson is <a href="../a-level-mechanics/inclined-planes.html">Inclined planes</a>.</p>
+    </div>
+    <p><b>An example, on a slope.</b> A particle of mass 8 kilograms is held at rest on a smooth slope at 30 degrees by an elastic string up the slope. Along the slope the tension up the slope balances the part of the weight down it, so {m:T=m g sin(theta)}. The weight is {m:8*9.8=78.4} newtons, and the part along the slope is {m:78.4*sin(30deg)=39.2} newtons. That is the tension, and Hooke&rsquo;s law turns it into an extension.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for a particle held at rest on a smooth slope by a string or spring along the slope, take up the slope as positive:</p>
+      <p>{md:T-m g sin(theta)=0}</p>
+      <ul class="tick">
+        <li>The string or spring is along the slope, so its force is along the slope too. Only the part of the weight along the slope balances it.</li>
+        <li>The normal reaction {m:R} is at a right angle to the slope and does not come into this equation.</li>
+        <li>If the particle rests against a spring below it, the spring pushes up the slope with a thrust, and the same equation holds.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:hookes-law-slope}<figcaption>A particle held at rest on a smooth slope by a string up the slope. Along the slope, the tension {m:T} balances the part of the weight, {m:m g sin(theta)}, where {m:theta} is the angle of the slope.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: held on a slope (on a slope)</h3>
+      <p>A particle of mass 6 kg is held at rest on a smooth slope at 30 degrees to the horizontal by an elastic string of natural length 0.7 m and modulus of elasticity 98 N, along the slope and up it. Find the extension.</p>
+      <ol class="steps"><li>The tension balances the part of the weight along the slope: {m:T=6*9.8*sin(30deg)=29.4} N.</li><li>{m:29.4=frac(98 x, 0.7)}, so {m:x=frac(29.4*0.7, 98)=0.21} m.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it (on a slope)</h3>
+      <p>A particle of mass 10 kg is held at rest on a smooth slope at 30 degrees to the horizontal by an elastic string of natural length 0.6 m and modulus of elasticity 98 N, along the slope and up it. Find the extension.</p>
+      <ol class="steps"><li>The tension is the part of the weight along the slope: {m:T=10*9.8*sin(30deg)=}<span class="blank" data-answers="49">___</span> N.</li><li>{m:49=frac(98 x, 0.6)}, so {m:x=}<span class="blank" data-answers="0.3">___</span> m.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:T=10*9.8*sin(30deg)=49} N, so {m:x=frac(49*0.6, 98)=0.3} m.</p></details>
+    </div>
+    <div class="key just-enough">
+      <p><b>Just enough of limiting friction.</b> A friction force between two rough surfaces can be any size up to a greatest value {m:mu R}, where {m:R} is the normal reaction and {m:mu} is the coefficient of friction. When a particle is on the point of sliding, the friction is at that greatest value, {m:F=mu R}, and it acts against the way the particle would slide. With {m:mu=0.4} and {m:R=25} newtons, the friction is at most 10 newtons. The full lesson is <a href="../a-level-mechanics/friction.html">Friction</a>.</p>
+    </div>
+    <p><b>An example, on a rough table.</b> A particle on a rough horizontal table is joined to a fixed point on the table by an elastic string. As the string stretches, its tension grows. The particle stays at rest until the tension reaches the greatest friction, {m:mu R}. At that moment it is in limiting equilibrium, and the tension equals the friction.</p>
+    <div class="worked">
+      <h3>Worked example: a rough table</h3>
+      <p>A particle of mass 1.5 kg lies on a rough horizontal table, where the coefficient of friction is 0.6. It is joined to a fixed point on the table by an elastic string of natural length 0.6 m and modulus of elasticity 29.4 N. Find the length of the string when the particle is in limiting equilibrium.</p>
+      <ol class="steps"><li>The normal reaction is {m:R=1.5*9.8=14.7} N, so the friction is {m:F=0.6*14.7=8.82} N.</li><li>The tension equals the friction: {m:8.82=frac(29.4 x, 0.6)}, so {m:x=frac(8.82*0.6, 29.4)=0.18} m.</li><li>The length is {m:0.6+0.18=0.78} m.</li></ol>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: two strings, slopes and friction</h2>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">A particle rests on a smooth horizontal table between two fixed points that are 3 metres apart. The left string has a natural length of 1 metre and a modulus of elasticity of 25 newtons. The right string has a natural length of 1.5 metres and a modulus of elasticity of 150 newtons. Both strings are taut. Find the tension in the strings, in newtons. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the stiffness of each string. The two tensions are equal.</li><li>The two extensions together equal the distance between the points minus the two natural lengths.</li></ol>
+      <ul class="wrong">
+        <li data-if="12.5">That puts the whole extension into the left string only. The extension is shared between the two strings.</li>
+        <li data-if="50">That puts the whole extension into the right string only. The extension is shared between the two strings.</li>
+      </ul>
+      <div class="solution"><p>{m:k_1=frac(25, 1)=25} and {m:k_2=frac(150, 1.5)=100}. The extensions together are {m:3-1-1.5=0.5} m, so {m:frac(T, 25)+frac(T, 100)=frac(T, 20)=0.5} and {m:T=10} N.</p></div>
+    </div>
+    <div class="q" data-answers="0.750" data-mode="value">
+      <p class="qtext"><b>On a slope.</b> A particle of mass 4 kilograms is held at rest on a smooth slope inclined at 30 degrees to the horizontal by a light elastic string along the slope and up it. The string has a natural length of 0.5 metres and a modulus of elasticity of 39.2 newtons. Find the length of the string, in metres. Give the answer to 3 significant figures. Type the number only.</p>
+      <figure class="figure qfig">{fig:hookes-law-q-slope}</figure>
+      <ol class="ladder"><li>The tension balances the part of the weight along the slope.</li><li>Find the extension, then add the natural length.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.25">That is the extension. The question asks for the length of the string, so add the natural length.</li>
+        <li data-if="1">That uses the whole weight instead of the part along the slope. Only the part along the slope balances the tension.</li>
+      </ul>
+      <div class="solution"><p>{m:T=4*9.8*sin(30deg)=19.6} N. {m:19.6=frac(39.2 x, 0.5)}, so {m:x=frac(19.6*0.5, 39.2)=0.25} m. The length is {m:0.5+0.25=0.75} m, which is 0.750 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">A light elastic string has a natural length of 1.6 metres and a modulus of elasticity of 40 newtons. It is cut into two equal pieces. One piece has one end fixed and is stretched by 0.1 metres. Find the tension in that piece, in newtons. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Each piece has the same modulus as the whole string.</li><li>Each piece has half the natural length of the whole string.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.5">That uses the natural length of the whole string. The piece is half as long, so its natural length is 0.8 metres.</li>
+      </ul>
+      <div class="solution"><p>The piece has a natural length of {m:frac(1.6, 2)=0.8} m and the same modulus, 40 N. {m:T=frac(40*0.1, 0.8)=5} N.</p></div>
+    </div>
+    <div class="q" data-answers="0.0980" data-mode="value">
+      <p class="qtext"><b>On a slope.</b> A particle of mass 7 kilograms rests on a smooth slope against the upper end of a spring that lies along the slope with its lower end fixed. The slope is inclined at an angle {m:theta} to the horizontal, where {m:sin(theta)=0.4}, and the spring has a stiffness of 280 newtons per metre. Find the compression of the spring, in metres. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The thrust of the spring balances the part of the weight along the slope.</li><li>The thrust is the stiffness times the compression.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.245">That uses the whole weight instead of the part along the slope. Only the part along the slope balances the thrust.</li>
+      </ul>
+      <div class="solution"><p>{m:T=7*9.8*0.4=27.44} N. {m:27.44=280 x}, so {m:x=frac(27.44, 280)=0.098} m, which is 0.0980 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="0.700" data-mode="value">
+      <p class="qtext">A particle of mass 2 kilograms lies on a rough horizontal table, where the coefficient of friction is 0.5. It is joined to a fixed point on the table by a light elastic string of natural length 0.5 metres and modulus of elasticity 24.5 newtons. Find the greatest length of the string for which the particle can stay at rest, in metres. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>At the greatest length the particle is in limiting equilibrium, so the tension equals the greatest friction.</li><li>Find the extension, then add the natural length.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.2">That is the extension. The question asks for the length of the string, so add the natural length.</li>
+      </ul>
+      <div class="solution"><p>{m:R=2*9.8=19.6} N, so the greatest friction is {m:F=0.5*19.6=9.8} N. {m:9.8=frac(24.5 x, 0.5)}, so {m:x=frac(9.8*0.5, 24.5)=0.2} m. The length is {m:0.5+0.2=0.7} m, which is 0.700 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A particle rests on a smooth horizontal table between two fixed points, joined to each by a taut elastic string. The strings have different moduli of elasticity and different natural lengths. Which statement is correct?</p>
+      <ul class="options">
+        <li data-correct>The two strings pull on the particle with equal tensions</li>
+        <li data-why="The strings have different stiffnesses, so equal tensions mean different extensions. The tensions are the quantities that balance.">The two strings have equal extensions</li>
+        <li data-why="The particle is at rest and the table is smooth, so the two horizontal forces balance. If one tension were larger the particle would accelerate.">The string with the larger modulus has the larger tension</li>
+      </ul>
+      <ol class="ladder"><li>The particle is at rest, so the horizontal forces on it balance.</li><li>Which forces act along the table?</li></ol>
+      <div class="solution"><p>The only horizontal forces are the two tensions, and they balance, so they are equal.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>7. Released from rest: the first instant</h2>
+    <p><b>Which way is positive?</b> In each question the positive direction is the way the particle starts to move, and the question says so.</p>
+    <p><b>An example first.</b> A particle on a smooth horizontal table is joined to a fixed point on the table by a string that has been stretched. The particle is held still and then let go. At the instant it is let go it is at rest, so it has no speed, but it still has an acceleration, because the string is pulling it. The tension at that instant comes from Hooke&rsquo;s law with the extension the string has at that instant. Newton&rsquo;s second law then turns that tension into an acceleration.</p>
+    <div class="key">
+      <p><b>Key idea:</b> to find the initial acceleration of a particle released from rest, use the extension (or compression) it has at the instant it is released:</p>
+      <p>{md:"resultant force"=m a}</p>
+      <ul class="tick">
+        <li>Find the tension or thrust from Hooke&rsquo;s law at that extension. Do not use the equilibrium extension: the particle is not at the equilibrium position.</li>
+        <li>Add up all the forces along the line of motion, with their signs, and divide by the mass.</li>
+        <li>If the string has exactly its natural length when the particle is released, the tension is zero, and only the weight acts.</li>
+        <li>This acceleration is only for the instant of release. As the particle moves, the extension changes, so the tension and the acceleration change.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: on a smooth table</h3>
+      <p>A particle of mass 0.4 kg lies on a smooth horizontal table, joined to a fixed point on the table by a light elastic string of natural length 0.5 m and modulus of elasticity 20 N. The particle is held with the string 0.8 m long and released from rest. Find its initial acceleration, taking the direction towards the fixed point as positive.</p>
+      <ol class="steps"><li>The extension is {m:0.8-0.5=0.3} m, so {m:T=frac(20*0.3, 0.5)=12} N.</li><li>This is the only horizontal force: {m:12=0.4 a}.</li><li>{m:a=frac(12, 0.4)=30} m s<sup>&minus;2</sup>, towards the fixed point.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: pulled down and released</h3>
+      <p>A particle of mass 2.5 kg hangs from a vertical spring of stiffness 490 N m<sup>&minus;1</sup>. It is pulled down until the extension of the spring is 0.2 m and released from rest. Find its initial acceleration, taking up as positive.</p>
+      <ol class="steps"><li>The tension is {m:T=490*0.2=98} N, up, and the weight is {m:2.5*9.8=24.5} N, down.</li><li>The resultant force up is {m:98-24.5=73.5} N, so {m:73.5=2.5 a}.</li><li>{m:a=frac(73.5, 2.5)=29.4} m s<sup>&minus;2</sup>, upwards.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle of mass 3 kg hangs from a vertical string of natural length 1 m and modulus of elasticity 60 N. It is held with the string 1.9 m long and released from rest. Find its initial acceleration, taking up as positive, to 3 significant figures.</p>
+      <ol class="steps"><li>The extension is 0.9 m, so the tension is {m:T=frac(60*0.9, 1)=}<span class="blank" data-answers="54">___</span> N.</li><li>The resultant force up is {m:T-3*9.8=}<span class="blank" data-answers="24.6">___</span> N.</li><li>{m:a=frac(24.6, 3)=}<span class="blank" data-answers="8.2;8.20">___</span> m s<sup>&minus;2</sup>, upwards.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:T=frac(60*0.9, 1)=54} N, and {m:54-29.4=24.6} N, so {m:a=frac(24.6, 3)=8.2} m s<sup>&minus;2</sup>, which is 8.20 to 3 significant figures.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the first instant</h2>
+    <div class="q" data-answers="24" data-mode="value">
+      <p class="qtext">A particle of mass 0.25 kilograms lies on a smooth horizontal table, joined to a fixed point on the table by a light elastic string of natural length 0.9 metres and modulus of elasticity 18 newtons. The particle is held with the string 1.2 metres long and released from rest. Find its initial acceleration towards the fixed point, in metres per second squared. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the extension at the instant of release, then the tension.</li><li>The tension is the only horizontal force, so divide it by the mass.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That is the tension. Newton&rsquo;s second law divides the resultant force by the mass to find the acceleration.</li>
+      </ul>
+      <div class="solution"><p>{m:T=frac(18*0.3, 0.9)=6} N, so {m:a=frac(6, 0.25)=24} m s<sup>&minus;2</sup>.</p></div>
+    </div>
+    <div class="q" data-answers="29.8" data-mode="value">
+      <p class="qtext">A particle of mass 0.4 kilograms is attached to the lower end of a vertical spring of stiffness 80 newtons per metre, with the upper end fixed. The particle is held so that the spring is compressed by 0.1 metres, and released from rest. Find the magnitude of its initial acceleration, in metres per second squared. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The compressed spring pushes the particle downwards.</li><li>The weight also acts downwards, so add the two forces before dividing by the mass.</li></ol>
+      <ul class="wrong">
+        <li data-if="20">That leaves out the weight. The weight acts downwards too, in the same direction as the thrust.</li>
+        <li data-if="9.8;9.80">That is only the acceleration due to the weight. The thrust of the spring pushes the particle downwards as well.</li>
+      </ul>
+      <div class="solution"><p>The thrust is {m:T=80*0.1=8} N, down, and the weight is {m:0.4*9.8=3.92} N, down. The resultant is {m:8+3.92=11.92} N, so {m:a=frac(11.92, 0.4)=29.8} m s<sup>&minus;2</sup>, downwards.</p></div>
+    </div>
+    <div class="q" data-answers="5.20" data-mode="value">
+      <p class="qtext">A particle of mass 0.5 kilograms is attached to the lower end of a vertical elastic string of natural length 0.7 metres and modulus of elasticity 17.5 newtons, with the upper end fixed. The particle is held with the string 1.0 metres long and released from rest. Find its initial acceleration, in metres per second squared, taking up as positive. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the extension, then the tension, which acts upwards.</li><li>The resultant force is the tension minus the weight.</li></ol>
+      <ul class="wrong">
+        <li data-if="15">That is the tension divided by the mass, so it leaves out the weight. The weight acts downwards, against the tension.</li>
+      </ul>
+      <div class="solution"><p>{m:T=frac(17.5*0.3, 0.7)=7.5} N and the weight is {m:0.5*9.8=4.9} N. The resultant up is {m:7.5-4.9=2.6} N, so {m:a=frac(2.6, 0.5)=5.2} m s<sup>&minus;2</sup>, which is 5.20 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="10.1" data-mode="value">
+      <p class="qtext"><b>On a slope.</b> A particle of mass 1.6 kilograms rests on a smooth slope inclined at 30 degrees to the horizontal, pressed against the upper end of a spring that lies along the slope with its lower end fixed. The spring has a stiffness of 120 newtons per metre and is compressed by 0.2 metres. The particle is released from rest. Find its initial acceleration up the slope, in metres per second squared. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The thrust acts up the slope. The part of the weight along the slope acts down it.</li><li>Find the resultant up the slope, then divide by the mass.</li></ol>
+      <ul class="wrong">
+        <li data-if="15">That leaves out the part of the weight along the slope. It acts down the slope, against the thrust.</li>
+      </ul>
+      <div class="solution"><p>The thrust is {m:T=120*0.2=24} N, up the slope. The part of the weight along the slope is {m:1.6*9.8*sin(30deg)=7.84} N, down it. The resultant up the slope is {m:24-7.84=16.16} N, so {m:a=frac(16.16, 1.6)=10.1} m s<sup>&minus;2</sup>, which is 10.1 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A particle on a smooth table is released from rest from a stretched elastic string. Why can the constant acceleration formulae not be used for the whole of its motion?</p>
+      <ul class="options">
+        <li data-correct>The tension changes as the extension changes, so the acceleration changes</li>
+        <li data-why="The particle starts at rest, but the constant acceleration formulae can start from rest. What stops them working is that the acceleration does not stay the same.">The particle starts from rest</li>
+        <li data-why="The formulae need no particular type of string. They need the acceleration to be constant, and here it changes as the extension changes.">The string is elastic, so the formulae never apply to it</li>
+      </ul>
+      <ol class="ladder"><li>What do the constant acceleration formulae need?</li><li>What happens to the tension as the string shortens?</li></ol>
+      <div class="solution"><p>The tension depends on the extension, which changes as the particle moves, so the acceleration changes.</p></div>
+    </div>
+  </div>
+</section>
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the equilibrium length back to the modulus</h2>
+    <p>So far you have started with the modulus and the natural length and found the extension. Now turn it round.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the modulus, the natural length and a weight, find the extension at equilibrium. From the extension, find the tension.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the length at equilibrium, find the modulus or the stiffness. From two equilibrium lengths with two masses, find the natural length.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> at equilibrium the tension equals the weight, so the modulus is found by rearranging the tension formula:</p>
+      <p>{md:lambda=frac(T l, x)}</p>
+      <ul class="tick">
+        <li>When the natural length is not given, use two equilibrium positions. The extra weight is carried by the extra extension, so the difference of the two weights divided by the difference of the two lengths is the stiffness {m:k}.</li>
+        <li>Then put the stiffness back into one equilibrium: the extension is the weight divided by {m:k}, and the natural length is the length minus that extension.</li>
+        <li>The two lengths are both stretched lengths, so their difference is the difference of the extensions, and the natural length cancels.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the modulus from one equilibrium</h3>
+      <p>A string of natural length 0.9 m has a particle of mass 1.2 kg hanging at rest from it, and its length is 1.14 m. Find the modulus of elasticity.</p>
+      <ol class="steps"><li>The tension is {m:T=1.2*9.8=11.76} N and the extension is {m:1.14-0.9=0.24} m.</li><li>{m:lambda=frac(T l, x)=frac(11.76*0.9, 0.24)=44.1} N.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the natural length from two equilibria</h3>
+      <p>A spring hangs from a ceiling. With a particle of mass 2 kg at its end its length is 0.70 m. With a particle of mass 3 kg its length is 0.75 m. Find its natural length.</p>
+      <ol class="steps"><li>The extra weight is {m:1*9.8=9.8} N and the extra length is {m:0.75-0.70=0.05} m, so {m:k=frac(9.8, 0.05)=196} N m<sup>&minus;1</sup>.</li><li>With the 2 kg particle the extension is {m:x=frac(2*9.8, 196)=0.1} m.</li><li>The natural length is {m:0.70-0.1=0.6} m.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A spring hangs from a ceiling. With a particle of mass 0.5 kg at its end its length is 0.62 m. With a particle of mass 1.5 kg its length is 0.82 m. Find its natural length.</p>
+      <ol class="steps"><li>The extra weight is {m:1*9.8=}<span class="blank" data-answers="9.8">___</span> N.</li><li>The extra length is 0.2 m, so the stiffness is {m:k=frac(9.8, 0.2)=}<span class="blank" data-answers="49">___</span> N m<sup>&minus;1</sup>.</li><li>With the 0.5 kg particle the extension is {m:x=frac(0.5*9.8, 49)=0.1} m, and the natural length is {m:0.62-0.1=}<span class="blank" data-answers="0.52">___</span> m.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:k=frac(9.8, 0.2)=49} N m<sup>&minus;1</sup>, so the extension is {m:x=frac(0.5*9.8, 49)=0.1} m and the natural length is {m:0.62-0.1=0.52} m.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="39.2" data-mode="value">
+      <p class="qtext">A particle of mass 2 kilograms hangs at rest from a vertical elastic string of natural length 0.6 metres. The length of the string is 0.9 metres. Find the modulus of elasticity of the string, in newtons. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The tension equals the weight, and the extension is the length minus the natural length.</li><li>Rearrange the tension formula for the modulus.</li></ol>
+      <ul class="wrong">
+        <li data-if="9.8">That has the ratio of the extension to the natural length the wrong way up. The modulus is the tension times the natural length, divided by the extension.</li>
+        <li data-if="58.8">That uses the stretched length where the natural length should be. The natural length is the one given as the length of the loose string.</li>
+      </ul>
+      <div class="solution"><p>{m:T=2*9.8=19.6} N and {m:x=0.9-0.6=0.3} m. {m:lambda=frac(19.6*0.6, 0.3)=39.2} N.</p></div>
+    </div>
+    <div class="q" data-answers="98.0" data-mode="value">
+      <p class="qtext">A spring has a natural length of 0.5 metres. When a particle of mass 1.5 kilograms hangs at rest from it, its length is 0.65 metres. Find the stiffness of the spring, in newtons per metre. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The tension equals the weight.</li><li>The stiffness is the tension divided by the extension.</li></ol>
+      <ul class="wrong">
+        <li data-if="22.6">That divides by the length of the spring. The stiffness is the tension divided by the extension.</li>
+        <li data-if="14.7">That is the tension. Divide it by the extension to find the stiffness.</li>
+      </ul>
+      <div class="solution"><p>{m:T=1.5*9.8=14.7} N and {m:x=0.65-0.5=0.15} m. {m:k=frac(14.7, 0.15)=98} N m<sup>&minus;1</sup>, which is 98.0 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="0.480" data-mode="value">
+      <p class="qtext">A spring hangs from a ceiling. With a particle of mass 1.5 kilograms at its end its length is 0.60 metres. With a particle of mass 3.5 kilograms its length is 0.76 metres. Find the natural length of the spring, in metres. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the stiffness from the extra weight and the extra length.</li><li>Find the extension with the lighter particle, and subtract it from the length.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.16">That is the difference of the two lengths. Use it to find the stiffness, then the natural length.</li>
+      </ul>
+      <div class="solution"><p>The extra weight is {m:2*9.8=19.6} N and the extra length is {m:0.76-0.60=0.16} m, so {m:k=frac(19.6, 0.16)=122.5} N m<sup>&minus;1</sup>. The extension with 1.5 kg is {m:x=frac(14.7, 122.5)=0.12} m, so the natural length is {m:0.60-0.12=0.48} m, which is 0.480 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="2.50" data-mode="value">
+      <p class="qtext">A light elastic string has a natural length of 1.6 metres and a modulus of elasticity of 56 newtons. A particle hangs at rest from it, and the length of the string is 2.3 metres. Find the mass of the particle, in kilograms. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the tension from the extension.</li><li>The tension equals the weight, which is the mass times {m:g}.</li></ol>
+      <ul class="wrong">
+        <li data-if="24.5">That is the tension, which is a force in newtons. Divide it by {m:g} to find the mass.</li>
+      </ul>
+      <div class="solution"><p>{m:x=2.3-1.6=0.7} m, so {m:T=frac(56*0.7, 1.6)=24.5} N. {m:24.5=m*9.8}, so {m:m=2.5} kg, which is 2.50 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="84.0" data-mode="value">
+      <p class="qtext"><b>On a slope.</b> A particle of mass 7.5 kilograms is held at rest on a smooth slope inclined at 30 degrees to the horizontal by a light elastic string of natural length 0.8 metres, along the slope and up it. The length of the string is 1.15 metres. Find the modulus of elasticity of the string, in newtons. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The tension balances the part of the weight along the slope.</li><li>Find the extension, then rearrange the tension formula for the modulus.</li></ol>
+      <ul class="wrong">
+        <li data-if="168">That uses the whole weight instead of the part along the slope. Only the part along the slope balances the tension.</li>
+      </ul>
+      <div class="solution"><p>{m:T=7.5*9.8*sin(30deg)=36.75} N and {m:x=1.15-0.8=0.35} m. {m:lambda=frac(36.75*0.8, 0.35)=84} N, which is 84.0 to 3 significant figures.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ali says:</b> a string of natural length 1.5 m and modulus of elasticity 30 N is stretched to a length of 2 m. He finds the tension as {m:T=frac(30*2, 1.5)=40} N. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He used the stretched length as the extension. The extension is 0.5 m, so {m:T=frac(30*0.5, 1.5)=10} N</li>
+        <li data-why="The modulus is already in newtons, which is what the formula needs. The slip is the length he put in the numerator.">The modulus must be changed to newtons per metre</li>
+        <li data-why="The formula is right, with the natural length in the denominator. The slip is in the length in the numerator.">The natural length should be in the numerator</li>
+      </ul>
+      <ol class="ladder"><li>Which length goes in the numerator of the tension formula?</li><li>Find the extension from the two lengths.</li></ol>
+      <div class="solution"><p>The extension is {m:2-1.5=0.5} m, so {m:T=frac(30*0.5, 1.5)=10} N.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Beth says:</b> a spring has a modulus of elasticity of 45 N and a natural length of 0.3 m. She finds its stiffness as {m:k=45*0.3=13.5} N m<sup>&minus;1</sup>. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The stiffness is the modulus divided by the natural length: {m:k=frac(45, 0.3)=150} N m<sup>&minus;1</sup></li>
+        <li data-why="The numbers are in the right units already, since the modulus is in newtons and the length is in metres. The slip is the operation she used.">The natural length must be changed to centimetres</li>
+        <li data-why="The stiffness depends on both the modulus and the natural length. The slip is in how she combined them.">The stiffness is the same as the modulus</li>
+      </ul>
+      <ol class="ladder"><li>Write the stiffness in terms of the modulus and the natural length.</li><li>Is a shorter natural length stiffer or less stiff?</li></ol>
+      <div class="solution"><p>{m:k=frac(lambda, l)=frac(45, 0.3)=150} N m<sup>&minus;1</sup>.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Chen says:</b> an elastic string has a natural length of 1 m and a modulus of 20 N. Its ends are fixed 0.8 m apart. He finds the tension as {m:T=frac(20*0.2, 1)=4} N, pushing outwards. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The ends are closer than the natural length, so the string is slack and the tension is 0 N</li>
+        <li data-why="The numbers in the formula are right for a spring that is squashed. The slip is that this is a string, which cannot push.">The modulus should be divided by 0.2</li>
+        <li data-why="A string cannot push whichever way the answer is written. A string that is not stretched has no tension at all.">The tension should be written with a minus sign</li>
+      </ul>
+      <ol class="ladder"><li>Compare the distance between the ends with the natural length.</li><li>Can a string push?</li></ol>
+      <div class="solution"><p>The string is slack, so the tension is zero.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dev says:</b> a string has a natural length of 0.4 m and a modulus of elasticity of 50 N. It is stretched by 8 cm. He finds the tension as {m:T=frac(50*8, 0.4)=1000} N. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The extension must be in metres: {m:T=frac(50*0.08, 0.4)=10} N</li>
+        <li data-why="The modulus is in newtons, as the formula needs. The slip is the unit of the extension.">The modulus must be in newtons per centimetre</li>
+        <li data-why="The natural length is in metres, which is right. The slip is in the extension, which is in centimetres.">The natural length must be in centimetres</li>
+      </ul>
+      <ol class="ladder"><li>Are all the lengths in the same unit?</li><li>Change the extension to metres.</li></ol>
+      <div class="solution"><p>8 cm is {m:frac(8, 100)=0.08} metres, so {m:T=frac(50*0.08, 0.4)=10} N.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="4.8" data-mode="value">
+      <p class="qtext">An elastic string has a natural length of 60 centimetres and a modulus of elasticity of 24 newtons. It is stretched to a length of 72 centimetres. Find the tension, in newtons. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the extension, then change the lengths to the same unit.</li><li>Use the tension formula with the modulus, the extension and the natural length.</li></ol>
+      <ul class="wrong">
+        <li data-if="480">That uses the extension in centimetres with the natural length in metres. Change both lengths to the same unit.</li>
+      </ul>
+      <div class="solution"><p>The extension is {m:72-60=12} cm, which is 0.12 m, and the natural length is 0.6 m. {m:T=frac(24*0.12, 0.6)=4.8} N.</p></div>
+    </div>
+    <div class="q" data-answers="0.47" data-mode="value">
+      <p class="qtext">A spring has a stiffness of 125 newtons per metre and a natural length of 0.35 metres. The tension in it is 15 newtons. Find the length of the spring, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the extension from the tension and the stiffness.</li><li>The length is the natural length plus the extension.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.12">That is the extension. The question asks for the length of the spring, so add the natural length.</li>
+      </ul>
+      <div class="solution"><p>{m:15=125 x}, so {m:x=frac(15, 125)=0.12} m. The length is {m:0.35+0.12=0.47} m.</p></div>
+    </div>
+    <div class="q" data-answers="0.294" data-mode="value">
+      <p class="qtext">A particle of mass 1.8 kilograms hangs at rest from a vertical elastic string of natural length 1 metre and modulus of elasticity 60 newtons. Find the extension of the string, in metres. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The tension equals the weight.</li><li>Rearrange the tension formula for the extension.</li></ol>
+      <ul class="wrong">
+        <li data-if="17.64;17.6">That is the tension. Use Hooke&rsquo;s law to turn it into an extension.</li>
+      </ul>
+      <div class="solution"><p>{m:T=1.8*9.8=17.64} N. {m:17.64=frac(60 x, 1)}, so {m:x=frac(17.64, 60)=0.294} m.</p></div>
+    </div>
+    <div class="q" data-answers="112" data-mode="value">
+      <p class="qtext"><b>On a slope.</b> A particle of mass 3.2 kilograms is held at rest on a smooth slope inclined at 30 degrees to the horizontal by a spring that lies along the slope below it. The spring is compressed by 0.14 metres. Find the stiffness of the spring, in newtons per metre. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The thrust of the spring balances the part of the weight along the slope.</li><li>The stiffness is the thrust divided by the compression.</li></ol>
+      <ul class="wrong">
+        <li data-if="224">That uses the whole weight instead of the part along the slope. Only the part along the slope balances the thrust.</li>
+      </ul>
+      <div class="solution"><p>{m:T=3.2*9.8*sin(30deg)=15.68} N. {m:k=frac(15.68, 0.14)=112} N m<sup>&minus;1</sup>.</p></div>
+    </div>
+    <div class="q" data-answers="20" data-mode="value">
+      <p class="qtext">A particle of mass 0.3 kilograms lies on a smooth horizontal table, joined to a fixed point on the table by a light elastic string of natural length 0.4 metres and modulus of elasticity 12 newtons. The string is stretched to a length of 0.6 metres and the particle is released from rest. Find its initial acceleration, in metres per second squared. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the extension and then the tension.</li><li>The tension is the resultant force, so divide it by the mass.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That is the tension. Divide the resultant force by the mass to find the acceleration.</li>
+      </ul>
+      <div class="solution"><p>{m:T=frac(12*0.2, 0.4)=6} N, so {m:a=frac(6, 0.3)=20} m s<sup>&minus;2</sup>.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">In which unit is the modulus of elasticity of a string measured?</p>
+      <ul class="options">
+        <li data-correct>Newtons</li>
+        <li data-why="Newtons per metre is the unit of stiffness, which is the modulus divided by the natural length. The modulus itself is a force.">Newtons per metre</li>
+        <li data-why="Metres is a unit of length. The modulus is the tension at twice the natural length, so it is a force.">Metres</li>
+      </ul>
+      <ol class="ladder"><li>Look at the formula for the tension: the modulus times a ratio of two lengths.</li><li>A ratio of two lengths has no unit.</li></ol>
+      <div class="solution"><p>The tension is {m:T=frac(lambda x, l)} and {m:frac(x, l)} has no unit, so the modulus has the unit of a force: newtons.</p></div>
+    </div>
+  </div>
+</section>
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement. Take g = 9.8 metres per second squared where it is needed, and give answers that use it to 3 significant figures.</p>
+    <h3>Question 1 (8 marks)</h3>
+    <p>A particle of mass 3 kg lies on a rough horizontal table. The coefficient of friction between the particle and the table is {m:mu}. The particle is attached to one end of a light elastic string of natural length 0.8 m and modulus of elasticity 39.2 N. The other end of the string is fixed to a point on the table. The particle is in limiting equilibrium when the length of the string is 1.1 m.</p>
+    <div class="q" data-answers="14.7" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the tension in the string, in newtons. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the extension from the two lengths.</li><li>Use the tension formula with the modulus and the natural length.</li></ol>
+      <ul class="wrong">
+        <li data-if="11.76">That leaves out the division by the natural length. The tension is the modulus times the extension, divided by the natural length.</li>
+      </ul>
+      <div class="solution">
+        <p>The extension is {m:1.1-0.8=0.3} m, so {m:T=frac(39.2*0.3, 0.8)=14.7} N.</p>
+        <ul class="markscheme"><li><b>M1</b> for the extension, {m:1.1-0.8}</li><li><b>M1</b> for Hooke&rsquo;s law, {m:T=frac(39.2*0.3, 0.8)}</li><li><b>A1</b> for 14.7</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.500" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the value of {m:mu}. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the normal reaction from the weight of the particle.</li><li>In limiting equilibrium the friction equals the tension, and the friction is {m:mu R}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2;2.00">That divides the normal reaction by the friction. The coefficient of friction is the friction divided by the normal reaction.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:R=3*9.8=29.4} N. In limiting equilibrium {m:F=mu R=14.7} N, so {m:mu=frac(14.7, 29.4)=0.5}, which is 0.500 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for the normal reaction, {m:R=3*9.8=29.4} N</li><li><b>M1</b> for the friction equal to the tension, {m:mu R=14.7} N</li><li><b>A1</b> for 0.500</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Show that the particle stays at rest when the length of the string is 1.0 m. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Find the tension at the new length.</li><li>Compare it with the greatest friction that the table can give.</li></ol>
+      <div class="solution">
+        <p>The extension is 0.2 m, so the tension is {m:T=frac(39.2*0.2, 0.8)=9.8} N. The greatest friction is 14.7 N, which is more than 9.8 N, so the friction can balance the tension and the particle stays at rest.</p>
+        <ul class="markscheme"><li><b>B1</b> for the tension at 1.0 m, {m:frac(39.2*0.2, 0.8)=9.8}</li><li><b>B1</b> for comparing it with the greatest friction, 14.7 N, and concluding that the particle stays at rest</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (8 marks): on a slope</h3>
+    <p>A particle of mass 1.4 kg is attached to one end of a light elastic string of natural length 0.7 m and modulus of elasticity 34.3 N. The other end of the string is fixed to a point at the top of a smooth slope inclined at 30 degrees to the horizontal. The particle rests in equilibrium on the slope, with the string along a line of greatest slope.</p>
+    <div class="q" data-answers="0.140" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the extension of the string, in metres. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The tension balances the part of the weight along the slope.</li><li>Rearrange the tension formula for the extension.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.28;0.280">That uses the whole weight instead of the part along the slope. Only the part along the slope balances the tension.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:T=1.4*9.8*sin(30deg)=6.86} N. {m:6.86=frac(34.3 x, 0.7)}, so {m:x=frac(6.86*0.7, 34.3)=0.14} m, which is 0.140 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for the tension equal to the part of the weight along the slope, {m:1.4*9.8*sin(30deg)}</li><li><b>M1</b> for Hooke&rsquo;s law with the tension, {m:6.86=frac(34.3 x, 0.7)}</li><li><b>A1</b> for 0.140</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="3.50" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] The particle is pulled a further 0.1 m down the slope and released from rest. Find its initial acceleration up the slope, in metres per second squared. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the extension at the instant of release.</li><li>The resultant force up the slope is the tension minus the part of the weight along the slope.</li></ol>
+      <ul class="wrong">
+        <li data-if="8.4;8.40">That is the tension divided by the mass, so it leaves out the part of the weight along the slope.</li>
+      </ul>
+      <div class="solution">
+        <p>The extension is {m:0.14+0.1=0.24} m, so {m:T=frac(34.3*0.24, 0.7)=11.76} N. The resultant up the slope is {m:11.76-6.86=4.9} N, so {m:a=frac(4.9, 1.4)=3.5} m s<sup>&minus;2</sup>, which is 3.50 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for the tension at the new extension, {m:frac(34.3*0.24, 0.7)}</li><li><b>M1</b> for Newton&rsquo;s second law up the slope, {m:11.76-6.86=1.4 a}</li><li><b>A1</b> for 3.50</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Explain why the constant acceleration formulae cannot be used to find the speed of the particle when it has moved 0.05 m up the slope. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>What happens to the extension as the particle moves up the slope?</li><li>What does that do to the tension, and so to the acceleration?</li></ol>
+      <div class="solution">
+        <p>As the particle moves up the slope the extension of the string decreases, so the tension decreases. The resultant force changes, so the acceleration is not constant, and the formulae for constant acceleration do not apply.</p>
+        <ul class="markscheme"><li><b>B1</b> for the tension changing as the extension changes</li><li><b>B1</b> for the acceleration therefore not being constant</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (8 marks)</h3>
+    <p>A particle of mass 0.4 kg rests on a smooth horizontal table between two fixed points on the table that are 3.0 m apart. It is joined to the left point by a light elastic string of natural length 0.9 m and modulus of elasticity 36 N, and to the right point by a light elastic string of natural length 1.0 m and modulus of elasticity 10 N. Both strings are taut, and the particle is in equilibrium.</p>
+    <div class="q" data-answers="8.8" data-mode="value" data-marks="4">
+      <p class="qtext"><b>(a)</b> [4 marks] Find the tension in the strings, in newtons. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Why are the two tensions equal?</li><li>Write each extension in terms of the tension and the stiffness, and make them add up to the right total.</li></ol>
+      <ul class="wrong">
+        <li data-if="44">That puts the whole extension into the left string only. The extension is shared between the two strings.</li>
+        <li data-if="11">That puts the whole extension into the right string only. The extension is shared between the two strings.</li>
+      </ul>
+      <div class="solution">
+        <p>The particle is at rest on a smooth table, so the two tensions are equal. The stiffnesses are {m:k_1=frac(36, 0.9)=40} and {m:k_2=frac(10, 1.0)=10}. The extensions together are {m:3.0-0.9-1.0=1.1} m, so {m:frac(T, 40)+frac(T, 10)=frac(T, 8)=1.1} and {m:T=8.8} N.</p>
+        <ul class="markscheme"><li><b>M1</b> for the two tensions being equal</li><li><b>M1</b> for each extension in terms of the tension, {m:x_1=frac(T, 40)} and {m:x_2=frac(T, 10)}</li><li><b>M1</b> for the extensions adding up to {m:3.0-0.9-1.0=1.1}</li><li><b>A1</b> for 8.8</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.22" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the extension of the left string, in metres. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Use the stiffness of the left string and the tension you found.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.88">That is the extension of the right string. The right string has the smaller stiffness, so it stretches more than the left string.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:x_1=frac(8.8, 40)=0.22} m.</p>
+        <ul class="markscheme"><li><b>M1</b> for the extension as the tension divided by the stiffness of the left string</li><li><b>A1</b> for 0.22</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="22" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] The right string is cut. Find the initial acceleration of the particle, in metres per second squared. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>At the instant the string is cut, the left string has not changed its length.</li><li>The tension in the left string is now the only horizontal force.</li></ol>
+      <ul class="wrong">
+        <li data-if="8.8">That is the tension. Newton&rsquo;s second law divides the resultant force by the mass to find the acceleration.</li>
+      </ul>
+      <div class="solution">
+        <p>The tension in the left string is still 8.8 N, and it is now the only horizontal force. {m:8.8=0.4 a}, so {m:a=frac(8.8, 0.4)=22} m s<sup>&minus;2</sup>.</p>
+        <ul class="markscheme"><li><b>M1</b> for Newton&rsquo;s second law with the tension of the left string only, {m:8.8=0.4 a}</li><li><b>A1</b> for 22</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (8 marks)</h3>
+    <p>A light spring stands vertically on a horizontal floor. When a block of mass 3 kg rests on top of the spring, the length of the spring is 0.525 m. When a block of mass 5 kg rests on top of it instead, the length of the spring is 0.475 m. The spring obeys Hooke&rsquo;s law.</p>
+    <div class="q" data-answers="392" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the stiffness of the spring, in newtons per metre. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the extra weight and the extra compression.</li><li>The stiffness is the extra force divided by the extra compression.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.92">That divides by the difference of the lengths in centimetres. Change the difference to metres first.</li>
+      </ul>
+      <div class="solution">
+        <p>The extra weight is {m:2*9.8=19.6} N and the extra compression is {m:0.525-0.475=0.05} m. {m:k=frac(19.6, 0.05)=392} N m<sup>&minus;1</sup>.</p>
+        <ul class="markscheme"><li><b>M1</b> for the extra weight, {m:2*9.8}</li><li><b>M1</b> for the stiffness as the extra weight divided by the extra compression, {m:frac(19.6, 0.05)}</li><li><b>A1</b> for 392</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.600" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the natural length of the spring, in metres. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the compression with the lighter block.</li><li>The natural length is the length plus the compression.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.45">That subtracts the compression from the length. The spring is squashed, so its natural length is longer than its length.</li>
+      </ul>
+      <div class="solution">
+        <p>With the 3 kg block the thrust is {m:3*9.8=29.4} N, so the compression is {m:x=frac(29.4, 392)=0.075} m. The natural length is {m:0.525+0.075=0.6} m, which is 0.600 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for the thrust equal to the weight, {m:3*9.8=29.4}</li><li><b>M1</b> for the compression, {m:frac(29.4, 392)=0.075}</li><li><b>A1</b> for 0.600</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] State two assumptions that the model makes about the spring. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Does the model count the mass of the spring itself?</li><li>What does Hooke&rsquo;s law need the spring not to be stretched or squashed past?</li></ol>
+      <div class="solution">
+        <p>The spring is light, so its own weight is ignored. It is not squashed beyond its elastic limit, so Hooke&rsquo;s law holds.</p>
+        <ul class="markscheme"><li><b>B1</b> for the spring being light, with no mass of its own</li><li><b>B1</b> for the spring staying within its elastic limit, so that Hooke&rsquo;s law holds</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Modelling assumptions</h2>
+    <p>Every answer on this page comes from a model: a simplified description of the real situation. Here is what each assumption means, and what changes if it fails.</p>
+    <ul class="tick">
+      <li><b>Light string or spring.</b> The string or spring has no mass, so the tension is the same all along it. A real spring has mass, and its coils near the top carry the weight of the coils below, so the tension is not quite the same everywhere.</li>
+      <li><b>Hooke&rsquo;s law holds.</b> The tension is exactly proportional to the extension. A real string follows the law for small extensions only, and it stops following it near its elastic limit.</li>
+      <li><b>Within the elastic limit.</b> The string returns to its natural length whenever it is let go. A string stretched too far stays longer for good, and the law no longer applies.</li>
+      <li><b>A string cannot push.</b> A string goes slack when its ends are closer than its natural length. A spring can push, but only until its coils touch.</li>
+      <li><b>Particle.</b> A block or a ball is treated as a point, so the force acts at one place and the particle does not turn.</li>
+      <li><b>Smooth surfaces.</b> Where a table or a slope is smooth there is no friction. A real surface has some, which would take part of the pull.</li>
+      <li><b>The same modulus all along.</b> A piece cut from a string has the same modulus as the whole. A real string may be less even from one place to another.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the tension is proportional to the extension.</b> This is an observation about real springs and strings, found by Robert Hooke by measuring: hang equal weights and the extensions are equal steps. It is a model that works well for small extensions, and the elastic limit is where it stops working. The straight line through the origin on the graph is the same fact drawn.</li>
+      <li><b>Why the natural length is in the formula.</b> A string of natural length {m:2 l} is two strings of natural length {m:l} joined end to end. The same tension acts in both halves, so each half stretches by the same extension and the whole string stretches by twice as much. So for the same tension the extension is proportional to the natural length, which means the tension depends on {m:frac(x, l)}, and {m:T=frac(lambda x, l)} follows, with {m:lambda} depending only on the material and its thickness.</li>
+      <li><b>Why {m:lambda} is the tension at twice the natural length.</b> Put {m:x=l} into {m:T=frac(lambda x, l)}. The {m:l} cancels and {m:T=lambda}. If the law held that far, the modulus would be the tension that doubles the length.</li>
+      <li><b>Why the stiffness is {m:frac(lambda, l)}.</b> Writing {m:T=frac(lambda, l) x} puts the law in the form {m:T=k x}, with {m:k} the tension for each metre of extension. A shorter natural length gives a larger {m:k}: a short string needs a bigger pull for each metre it stretches.</li>
+      <li><b>Why a piece of a string keeps the modulus.</b> The two halves of a string have the same material and thickness as the whole, so the modulus is the same. Only the natural length is shared out. Each half has half the natural length, so each half is twice as stiff.</li>
+      <li><b>Why a string cannot push.</b> A string folds up when its ends are brought together. Nothing in it resists being squashed, so it goes slack and the tension is zero. A spring is a coil of stiff wire that resists being squashed.</li>
+      <li><b>Why the equilibrium extension is not the release extension.</b> A particle at rest in equilibrium has a tension equal to its weight. A particle pulled further and let go is at a larger extension, where the tension is larger than the weight, so there is a resultant force and an acceleration.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Using the stretched length as the extension. The extension is the stretched length minus the natural length.</li>
+      <li>Writing {m:T=lambda x} and leaving out the natural length. The tension is {m:frac(lambda x, l)}.</li>
+      <li>Using the stretched length for {m:l}. The natural length is the length of the loose string, and it never changes.</li>
+      <li>Giving a slack string a tension. If its ends are closer than its natural length, the tension is zero.</li>
+      <li>Using centimetres for the extension with a natural length in metres. Change all lengths to metres first.</li>
+      <li>Giving each piece of a cut string the natural length of the whole. Each piece has the same modulus and a shorter natural length.</li>
+      <li>Using the equilibrium extension for a particle that is released from another position. Use the extension at the instant of release.</li>
+      <li>Using the whole weight on a slope. Only the part along the slope balances the tension.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Hooke&rsquo;s law is often the first model met in materials science and structural engineering, where the tension and the extension are replaced by stress and strain, and the modulus of elasticity becomes the Young modulus. Physics courses use a spring as the model for anything that is pushed a little from a position where it rests, from the atoms in a solid to a circuit, and biomechanics often models a tendon or a muscle as a spring. Your own course may differ.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="hookes-law">
+      <li><label><input type="checkbox"> find the extension from the stretched length and the natural length, with lengths in metres</label></li>
+      <li><label><input type="checkbox"> say that the tension is proportional to the extension, and use the ratio to find a new tension or extension</label></li>
+      <li><label><input type="checkbox"> use T = &lambda;x/l and T = kx, and say how the modulus and the stiffness are linked</label></li>
+      <li><label><input type="checkbox"> find the thrust in a compressed spring, and see that a slack string has no tension</label></li>
+      <li><label><input type="checkbox"> find the extension or the length of a string or spring for a particle hanging at rest</label></li>
+      <li><label><input type="checkbox"> find the tension in two strings on either side of a particle, and use a string held on a slope or against friction [the slope and friction parts are not needed if your course leaves out resolving]</label></li>
+      <li><label><input type="checkbox"> find the initial acceleration of a particle released from rest, and say why the acceleration then changes</label></li>
+      <li><label><input type="checkbox"> work backwards from an equilibrium length to the modulus, the stiffness or the natural length</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>

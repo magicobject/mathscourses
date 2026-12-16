@@ -1,0 +1,1031 @@
+<main class="book strand-fm-circular" data-calc="scientific" data-book-page="topic" data-topic="leaving-the-circle">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Circular motion &middot; Part 2</span>
+      <h1>Complete circles and leaving the circle</h1>
+      <p class="lead">Whirl a conker on a string too slowly and, somewhere near the top, the string goes floppy and the conker drops inside the circle. Put it on a stiff rod instead and it will crawl over the top however slowly it goes. This page shows why a string and a rod are different, how fast a particle must go to describe complete circles, where a string goes slack or a particle slides off a smooth sphere, and what path it follows after that.</p>
+      <p class="where-use"><b>Where you will use this:</b> in every exam question that asks whether a particle completes its circle, in loop-the-loop and rollercoaster problems, and later in contact problems, where a support that can only push may stop pushing.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Mechanics</a> <span aria-hidden="true">/</span> <span>Complete circles and leaving the circle</span></nav>
+    {page-facts}
+    <p><b>Which way is positive?</b> In every equation along the radius, the direction towards the centre {m:O} is positive. Heights are measured upwards from the lowest point of the circle, which is the zero level for gravitational potential energy. After a particle leaves the circle, upwards is positive for its vertical motion.</p>
+    <p><b>How the figures are drawn.</b> Every circle stands in a vertical plane and is seen from the side, with its centre {m:O}. On a string or a rod the particle goes round anticlockwise, so at the lowest point it moves to the right. On the outside of a sphere it slides down the right-hand side from the top. A solid arrow is a force and a dashed arrow is a velocity. Where the particle leaves the circle, a dashed curve shows the path it really follows after that.</p>
+    <p><b>The letters on this page.</b> {m:r} is the radius of the circle, in metres. {m:theta} (the Greek letter theta) is the angle between the string, or the radius, and the downward vertical through {m:O}, in degrees: 0 at the lowest point, 90 degrees level with {m:O}, 180 degrees at the highest point. On the outside of a sphere, {m:phi} (the Greek letter phi) is the angle between the radius and the upward vertical, in degrees. {m:u} is the speed at the lowest point, {m:v} the speed at a general point and {m:w} the speed at the highest point, all in metres per second. {m:v_y} is the upward part of a velocity, in metres per second. {m:h} is a height above the lowest point, in metres. {m:m} is the mass in kilograms and {m:g} the acceleration due to gravity. {m:T} is the tension in a string or rod (a negative {m:T} in a rod is a thrust) and {m:R} is a normal reaction, both in newtons. KE is kinetic energy and GPE is gravitational potential energy, in joules.</p>
+    {/page-facts}
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="1.14" data-mode="value">
+      <p class="qtext">A particle of mass 0.3 kilograms on a light string of length 0.9 metres passes the highest point of a vertical circle at 3.5 metres per second. Find the tension in the string there, in newtons. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>At the highest point the tension and the weight both point down, to the centre.</li><li>Write {m:T+m g=frac(m v^2, r)} and solve for {m:T}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7.02">That adds the weight. At the highest point the weight points to the centre, so it is subtracted to find {m:T}.</li>
+        <li data-if="4.08">That is {m:frac(m v^2, r)}, the whole resultant. Part of it is the weight, so subtract {m:m g}.</li>
+      </ul>
+      <div class="solution"><p>{m:T+0.3*9.8=frac(0.3*3.5^2, 0.9)=4.0833}, so {m:T=4.0833-2.94=1.1433} newtons (N), which is 1.14 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="0.527" data-mode="value">
+      <p class="qtext">A ball is projected at 5 metres per second at 40 degrees above the horizontal. How high above the point of projection does it rise, in metres? Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Only the vertical part of the velocity takes the ball up. Find it with the sine.</li><li>At the greatest height the vertical part is zero: use {m:0=v_y^2-2 g h} for the vertical motion.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.28">That uses the whole speed. At the greatest height the ball is still moving sideways, so only the vertical part of the velocity becomes zero.</li>
+      </ul>
+      <div class="solution"><p>The vertical part is {m:5 sin(40deg)=3.2139} metres per second, so {m:h=frac(3.2139^2, 2*9.8)=0.52701} metres, which is 0.527 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="120" data-mode="value">
+      <p class="qtext">Solve {m:2-3 cos(theta)=3.5} for {m:theta} between 0 and 180 degrees. Give the answer exactly, in degrees. Type the number only.</p>
+      <ol class="ladder"><li>Make {m:cos(theta)} the subject first.</li><li>A negative cosine means an angle between 90 and 180 degrees.</li></ol>
+      <ul class="wrong">
+        <li data-if="60">That takes the cosine as positive. Here {m:cos(theta)} is negative, so the angle is more than 90 degrees.</li>
+      </ul>
+      <div class="solution"><p>{m:3 cos(theta)=-1.5}, so {m:cos(theta)=-0.5} and {m:theta=120} degrees.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="4.43" data-mode="value">
+      <p class="qtext">A particle on a light string of length 0.75 metres moves in a vertical circle, with speed 7 metres per second at the lowest point. Find its speed at the highest point, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>How far above the lowest point is the highest point?</li><li>Use {m:w^2=u^2-2 g h}, then take the square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="5.86">That uses a height of one radius. The highest point is a diameter above the lowest point.</li>
+      </ul>
+      <div class="solution"><p>{m:h=1.5} m, so {m:w^2=49-2*9.8*1.5=19.6} and {m:w=4.4272} metres per second, which is 4.43 to 3 significant figures.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>1. Strings and rods are different</h2>
+    <p><b>An example first.</b> A particle of mass 0.5 kg on a light rod of length 0.4 m passes the highest point at 1 m s<sup>&minus;1</sup>. Towards the centre, {m:T+0.5*9.8=frac(0.5*1^2, 0.4)=1.25}, so {m:T=-3.65} newtons. The rod would have to push the particle up, away from the centre. A rod can do that. A string cannot: on a string, the particle could not be at the top at that speed.</p>
+    <div class="key">
+      <p><b>Key idea:</b> what holds the particle on the circle decides what can go wrong.</p>
+      <ul class="tick">
+        <li>A rod can pull or push, and so can a bead threaded on a wire ring. The particle can never leave the circle. The only way to fail is to run out of speed before the top.</li>
+        <li>A string can only pull. Where the circle would need it to push, it goes slack and the particle leaves the circle.</li>
+        <li>The inside of a track can only push in, towards the centre, and the outside of a sphere can only push out, away from the centre. In both cases, where the reaction would have to change sign, the particle leaves the surface.</li>
+      </ul>
+    </div>
+    <div class="data-region" role="region" aria-label="What each support can do" tabindex="0"><table class="data-table"><caption>What each support can do, and when the particle stops following the circle</caption><thead><tr><th scope="col">What holds the particle</th><th scope="col">Pull towards {m:O}?</th><th scope="col">Push away from {m:O}?</th><th scope="col">It stops following the circle when</th></tr></thead><tbody>
+      <tr><th scope="row">A light rod, or a bead on a wire ring</th><td>Yes</td><td>Yes</td><td>Never: it can only run out of speed</td></tr>
+      <tr><th scope="row">A light string</th><td>Yes</td><td>No</td><td>{m:T} reaches 0: the string goes slack</td></tr>
+      <tr><th scope="row">The inside of a smooth track</th><td>Yes: {m:R} pushes in</td><td>No</td><td>{m:R} reaches 0: it leaves the track</td></tr>
+      <tr><th scope="row">The outside of a smooth sphere</th><td>No</td><td>Yes: {m:R} pushes out</td><td>{m:R} reaches 0: it leaves the surface</td></tr>
+    </tbody></table></div>
+    <figure class="figure-lg">{fig:leaving-the-circle-rod}<figcaption>At the top, a slow particle on a rod is held up by a thrust: the rod pushes it away from {m:O}. A string could not do this.</figcaption></figure>
+    <figure class="figure-lg">{fig:leaving-the-circle-outside}<figcaption>On the outside of a sphere the reaction {m:R} points away from {m:O}, out of the surface. It can never point in.</figcaption></figure>
+    <figure class="figure-lg">{fig:leaving-the-circle-inside}<figcaption>On the inside of a smooth track the reaction {m:R} points towards {m:O}. It can push the particle in, but it can never pull it back out.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a rod that pushes</h3>
+      <p>For the particle on the rod above, say what the force in the rod is, and whether a string could hold it there.</p>
+      <ol class="steps"><li>Take the force in the rod as a tension {m:T} towards {m:O}. Towards the centre is positive: {m:T+4.9=1.25}, so {m:T=-3.65} N.</li><li>A negative tension is a push: the rod pushes the particle away from {m:O} with a thrust of 3.65 N.</li><li>A string cannot push, so on a string of the same length the particle could not pass the top at 1 m s<sup>&minus;1</sup>.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A bead of mass 0.1 kg is threaded on a smooth wire ring of radius 0.5 m, fixed in a vertical plane. It passes the highest point at 1.5 m s<sup>&minus;1</sup>. Take the reaction {m:R} of the wire towards {m:O} as positive, and find it.</p>
+      <ol class="steps"><li>The resultant towards the centre is {m:frac(0.1*1.5^2, 0.5)=}<span class="blank" data-answers="0.45">___</span> N.</li><li>{m:R+0.1*9.8=0.45}, so {m:R=}<span class="blank" data-answers="-0.530">___</span> N, to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(0.225, 0.5)=0.45} N and {m:R=0.45-0.98=-0.530} N, to 3 significant figures: the wire pushes the bead up, away from {m:O}, with 0.530 N. A wire ring can do that, so the bead goes on round.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: strings and rods are different</h2>
+    <div class="q" data-answers="-1.92" data-mode="value">
+      <p class="qtext">A particle of mass 0.4 kilograms is fixed to the end of a light rod of length 0.8 metres, which turns in a vertical plane about its other end. It passes the highest point at 2 metres per second. Find the force in the rod, in newtons, counting a tension as positive and a thrust as negative. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Take the force in the rod as a tension {m:T} towards the centre and write the equation at the highest point.</li><li>If {m:T} comes out negative, the rod is pushing: keep the minus sign.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.92">That is the size, but the rod is pushing, not pulling. A thrust counts as negative here.</li>
+        <li data-if="5.92">That adds the weight. At the highest point the weight points to the centre: {m:T+m g=frac(m v^2, r)}.</li>
+      </ul>
+      <div class="solution"><p>{m:T+0.4*9.8=frac(0.4*2^2, 0.8)=2}, so {m:T=2-3.92=-1.92} N: a thrust of 1.92 N.</p></div>
+    </div>
+    <div class="q" data-answers="0.177" data-mode="value">
+      <p class="qtext">A bead of mass 0.05 kilograms is threaded on a smooth wire ring of radius 0.3 metres, fixed in a vertical plane. It passes the highest point at 2 metres per second. Find the reaction of the wire on the bead, in newtons, taking towards the centre as positive. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>At the highest point the weight points to the centre. Write the radial equation with {m:R}.</li><li>Solve for {m:R}, keeping its sign.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.16">That adds the weight. At the highest point it points to the centre, so it is part of the resultant and is subtracted to find {m:R}.</li>
+      </ul>
+      <div class="solution"><p>{m:R+0.05*9.8=frac(0.05*2^2, 0.3)=0.66667}, so {m:R=0.66667-0.49=0.17667} N, which is 0.177 to 3 significant figures: the wire pulls the bead towards the centre.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For which of these does the condition at the top involve a force staying at least zero, not only the speed?</p>
+      <ul class="options">
+        <li data-correct>A particle on a light string</li>
+        <li data-why="A rod can push as well as pull, so its force can take either sign. Only the speed matters.">A particle on a light rod</li>
+        <li data-why="A wire ring can push the bead either way, so the bead cannot leave it. Only the speed matters.">A bead threaded on a smooth wire ring</li>
+      </ul>
+      <ol class="ladder"><li>Which of these can only pull?</li></ol>
+      <div class="solution"><p>A string can only pull, so its tension must stay at least zero. A rod and a wire ring can push or pull.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A small ball slides on the outside of a smooth sphere. Which way does the normal reaction on the ball point?</p>
+      <ul class="options">
+        <li data-correct>Out from the centre of the sphere, at a right angle to the surface</li>
+        <li data-why="The sphere is under the ball: its surface can only push the ball outwards, never pull it in.">In towards the centre of the sphere</li>
+        <li data-why="A smooth surface pushes at a right angle to itself. There is no force along the surface.">Along the surface, against the motion</li>
+      </ul>
+      <ol class="ladder"><li>Which side of the surface is the ball on?</li><li>Can a surface pull?</li></ol>
+      <div class="solution"><p>The ball is on the outside, so the surface pushes it out, along the radius away from the centre.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A student finds a negative value of {m:T} for a particle on a light rod at the highest point. What does it mean?</p>
+      <ul class="options">
+        <li data-correct>The rod pushes the particle away from the centre</li>
+        <li data-why="A rod can push, so a negative T is possible. The circle goes on.">The particle cannot be at the top at that speed</li>
+        <li data-why="A rod does not go slack: it stays straight and pushes.">The rod goes slack</li>
+      </ul>
+      <ol class="ladder"><li>{m:T} was taken as a pull towards the centre. What is a negative pull?</li></ol>
+      <div class="solution"><p>A negative tension is a thrust: the rod pushes the particle away from the centre, and it goes on round.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>2. A rod: reaching the highest point is enough</h2>
+    <p><b>An example first.</b> A particle on a light rod of length 0.7 m leaves the lowest point at 5 m s<sup>&minus;1</sup>. The rod can push or pull, so it never leaves the circle. Will it reach the top? The highest point is 1.4 m up, and energy gives {m:w^2=5^2-2*9.8*1.4=-2.44} there. A speed squared cannot be negative, so it never gets there: it stops on the way up and swings back.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for a rod or a bead on a wire, the particle goes over the top when it still has some speed there. With speed {m:u} at the lowest point,</p>
+      <p>{md:w^2=u^2-4 g r>0, " so " u^2>4 g r}</p>
+      <ul class="tick">
+        <li>This is energy only. The force in the rod does not matter, because it can take any sign.</li>
+        <li>{m:u^2=4 g r} is the boundary: the particle would arrive at the top with zero speed. That boundary speed, {m:sqrt(4 g r)}, is the {term:critical-speed|critical speed} for a rod.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the least speed for a rod</h3>
+      <p>A particle on a light rod of length 0.9 m moves in a vertical circle. Find the critical speed at the lowest point, to 3 significant figures.</p>
+      <ol class="steps"><li>To reach the top, {m:u^2>4 g r=4*9.8*0.9=35.28}.</li><li>{m:sqrt(35.28)=5.9397} metres per second, which is 5.94 to 3 significant figures. Any speed above that takes the particle over the top.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: does it go round?</h3>
+      <p>A particle on a light rod of length 0.8 m leaves the lowest point at 6.5 m s<sup>&minus;1</sup>. Show that it goes over the top, and find its speed there, to 3 significant figures.</p>
+      <ol class="steps"><li>{m:4 g r=4*9.8*0.8=31.36} and {m:6.5^2=42.25}, which is more, so it goes over the top.</li><li>{m:w^2=42.25-31.36=10.89}, so {m:w=3.3} metres per second, which is 3.30 to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle on a light rod of length 0.6 m moves in a vertical circle. Find the critical speed at the lowest point, to 3 significant figures.</p>
+      <ol class="steps"><li>{m:4 g r=4*9.8*0.6=}<span class="blank" data-answers="23.52">___</span>.</li><li>The critical speed is <span class="blank" data-answers="4.85">___</span> metres per second, to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:4*9.8*0.6=23.52} and {m:sqrt(23.52)=4.8497} metres per second, which is 4.85 to 3 significant figures.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a rod</h2>
+    <div class="q" data-answers="6.86" data-mode="value">
+      <p class="qtext">A particle on a light rod of length 1.2 metres moves in a vertical circle. Find the critical speed at the lowest point, above which the particle goes over the top, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>A rod can push, so the particle only needs some speed left at the top.</li><li>Use energy: the speed squared at the highest point is {m:u^2-4 g r}. Set it to zero at the boundary.</li></ol>
+      <ul class="wrong">
+        <li data-if="7.67">That is the condition for a string, {m:u^2=5 g r}. A rod can push, so it only needs {m:u^2>4 g r}.</li>
+      </ul>
+      <div class="solution"><p>{m:u^2=4*9.8*1.2=47.04}, so {m:u=6.8586} metres per second, which is 6.86 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="129" data-mode="value">
+      <p class="qtext">A particle on a light rod of length 0.5 metres leaves the lowest point of a vertical circle at 4 metres per second. It does not reach the top. Find the greatest angle the rod makes with the downward vertical, in degrees. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>At the greatest angle the speed is zero. The rod can push, so the particle is still on the circle there.</li><li>Use energy with the height {m:r(1-cos(theta))}, and solve for {m:cos(theta)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="50.8">That takes {m:cos(theta)} as positive. The particle rises above the level of the centre, so the cosine is negative.</li>
+      </ul>
+      <div class="solution"><p>{m:16=2*9.8*0.5(1-cos(theta))}, so {m:1-cos(theta)=1.6327} and {m:cos(theta)=-0.63265}, giving {m:theta=129.25} degrees, which is 129 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="3.62" data-mode="value">
+      <p class="qtext">A ball fixed to a light rod of length 1.1 metres leaves the lowest point of a vertical circle at 7.5 metres per second. Find its speed at the highest point, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Check it reaches the top: compare {m:u^2} with {m:4 g r}.</li><li>Then {m:w^2=u^2-4 g r}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5.89">That uses a height of one length of the rod. The highest point is a diameter above the lowest.</li>
+      </ul>
+      <div class="solution"><p>{m:4*9.8*1.1=43.12}, less than {m:56.25}, so it goes over. {m:w^2=56.25-43.12=13.13} and {m:w=3.6235} metres per second, which is 3.62 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="3.70" data-mode="value">
+      <p class="qtext">A bead is threaded on a smooth wire ring of radius 0.35 metres, fixed in a vertical plane. Find the critical speed at the lowest point, above which the bead goes all the way round, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Can the bead leave the wire? What is the only way it can fail to go round?</li><li>Set the speed squared at the top, {m:u^2-4 g r}, to zero.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.14">That uses {m:5 g r}, the condition for a string. The wire can push the bead either way, so it only needs {m:u^2>4 g r}.</li>
+      </ul>
+      <div class="solution"><p>{m:u^2=4*9.8*0.35=13.72}, so {m:u=3.7041} metres per second, which is 3.70 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A particle on a light rod is launched from the lowest point at exactly the critical speed for a rod. What happens?</p>
+      <ul class="options">
+        <li data-correct>It arrives at the top with zero speed, and does not go over</li>
+        <li data-why="With exactly this speed there is nothing left over at the top: the kinetic energy is all gravitational potential energy there.">It goes over the top and on round</li>
+        <li data-why="A rod can push, so the particle cannot leave the circle. It can only run out of speed.">The rod goes slack below the top</li>
+      </ul>
+      <ol class="ladder"><li>Find {m:w^2=u^2-4 g r} with this value of {m:u^2}.</li></ol>
+      <div class="solution"><p>{m:w^2=4 g r-4 g r=0}: it reaches the top with no speed left. This is the boundary: any faster and it goes round.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>3. A string: it must stay taut at the top</h2>
+    <p><b>An example first.</b> A particle of mass 0.2 kg on a light string of length 0.5 m is launched with {m:u^2=19.6}, which is {m:4 g r}: enough for a rod to reach the top with zero speed. Put {m:w=0} into the equation at the top: {m:T+0.2*9.8=0}, so {m:T=-1.96} newtons. A string cannot push, so this cannot happen. The string goes slack before the top, and the particle falls inside the circle.</p>
+    <figure class="figure-lg">{fig:leaving-the-circle-string-top}<figcaption>At the top both forces point to {m:O}. The string can add to the weight, but it cannot take anything away from it.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> a string can only pull, so the tension can never be negative. At the highest point,</p>
+      <p>{md:T=frac(m w^2, r)-m g>=0, " so " w^2>=g r}</p>
+      <ul class="tick">
+        <li>The weight alone gives a resultant {m:m g} towards the centre. If the circle needs less than that, {m:frac(m w^2, r)<m g}, the string would have to push. So the particle must still be moving at least {m:sqrt(g r)} at the top.</li>
+        <li>The same holds for the inside of a track: {m:R>=0} at the top, so {m:w^2>=g r}.</li>
+        <li>Reaching the top with zero speed is not enough for a string, though it is for a rod.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the least speed at the top</h3>
+      <p>A particle on a light string of length 0.7 m goes all the way round a vertical circle. Find the least speed it can have at the highest point, to 3 significant figures.</p>
+      <ol class="steps"><li>The string stays taut at the top when {m:w^2>=g r=9.8*0.7=6.86}.</li><li>{m:sqrt(6.86)=2.6192} metres per second, which is 2.62 to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a speed that cannot happen</h3>
+      <p>A particle of mass 0.3 kg on a light string of length 0.6 m is said to pass the highest point at 2 m s<sup>&minus;1</sup>. Show that this cannot happen.</p>
+      <ol class="steps"><li>Towards the centre: {m:T+0.3*9.8=frac(0.3*2^2, 0.6)=2}.</li><li>{m:T=2-2.94=-0.94} N, which is negative. A string cannot push, so the particle cannot be at the top at this speed: the string goes slack before the top.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle on a light string of length 1.1 m goes all the way round a vertical circle. Find the least speed it can have at the highest point, to 3 significant figures.</p>
+      <ol class="steps"><li>{m:g r=9.8*1.1=}<span class="blank" data-answers="10.78">___</span>.</li><li>The least speed is <span class="blank" data-answers="3.28">___</span> metres per second, to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:g r=10.78} and {m:sqrt(10.78)=3.2833} metres per second, which is 3.28 to 3 significant figures.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a string at the top</h2>
+    <div class="q" data-answers="4.20" data-mode="value">
+      <p class="qtext">A particle on a light string of length 1.8 metres goes all the way round a vertical circle. Find the least speed it can have at the highest point, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>At the highest point the tension must be at least zero.</li><li>That gives {m:w^2>=g r}. Take the square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="17.6;17.64">That is {m:w^2}. Take the square root to find the speed.</li>
+        <li data-if="0">Zero speed at the highest point is enough for a rod, not a string. The string must still be taut there.</li>
+      </ul>
+      <div class="solution"><p>{m:w^2=9.8*1.8=17.64}, so {m:w=4.2} metres per second, which is 4.20 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="1.38" data-mode="value">
+      <p class="qtext">A particle of mass 0.25 kilograms on a light string of length 0.8 metres passes the highest point of a vertical circle at 3.5 metres per second. Find the tension in the string there, in newtons. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Both the tension and the weight point to the centre at the top.</li><li>Write {m:T+m g=frac(m w^2, r)}. If {m:T} came out negative, the string would have gone slack.</li></ol>
+      <ul class="wrong">
+        <li data-if="6.28">That adds the weight. At the highest point the weight points to the centre, so subtract it to find {m:T}.</li>
+      </ul>
+      <div class="solution"><p>{m:T=frac(0.25*3.5^2, 0.8)-0.25*9.8=3.8281-2.45=1.3781} N, which is 1.38 to 3 significant figures. It is positive, so the string is taut.</p></div>
+    </div>
+    <div class="q" data-answers="9.39" data-mode="value">
+      <p class="qtext">A rollercoaster loop is modelled as the inside of a smooth vertical circle of radius 9 metres. Find the least speed a car can have at the highest point without leaving the track, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The track can only push in. At the highest point, {m:R>=0}.</li><li>So {m:w^2>=g r}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">The track can only push the car in, like a string pulling. Zero speed at the top would need the track to pull the car up.</li>
+      </ul>
+      <div class="solution"><p>{m:w^2=9.8*9=88.2}, so {m:w=9.3915} metres per second, which is 9.39 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why is reaching the top with zero speed not enough for a particle on a string?</p>
+      <ul class="options">
+        <li data-correct>At that speed the radial equation needs a negative tension, which a string cannot give</li>
+        <li data-why="Energy is the same for a string and a rod. The difference is what the string can do.">A string loses energy that a rod does not</li>
+        <li data-why="The particle could reach the top with zero speed on a rod. A string is different because it cannot push.">A particle can never have zero speed on a vertical circle</li>
+      </ul>
+      <ol class="ladder"><li>Put {m:w=0} into {m:T+m g=frac(m w^2, r)}. What is {m:T}?</li></ol>
+      <div class="solution"><p>With {m:w=0}, {m:T=-m g}: a push. A string cannot push, so it goes slack before the top.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A particle on a string passes the highest point with {m:w^2=g r} exactly. What is the tension there?</p>
+      <ul class="options">
+        <li data-correct>Zero: the weight alone turns the particle</li>
+        <li data-why="Put w squared = g r into T + mg = m w squared over r: the two terms on the right cancel.">{m:m g}</li>
+        <li data-why="A negative tension would mean the string pushes. Here the tension is exactly zero.">{m:-m g}</li>
+      </ul>
+      <ol class="ladder"><li>Put {m:w^2=g r} into {m:T+m g=frac(m w^2, r)}.</li></ol>
+      <div class="solution"><p>{m:T+m g=frac(m g r, r)=m g}, so {m:T=0} N. The string is taut but carries no load: this is the boundary case.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>4. The least speed for complete circles</h2>
+    <p><b>An example first.</b> A particle on a light string of length 0.5 m needs {m:w^2>=9.8*0.5=4.9} at the top. The highest point is 1 m above the lowest point, so energy gives {m:u^2=w^2+2*9.8*1>=4.9+19.6=24.5}. The particle must leave the lowest point at no less than {m:sqrt(24.5)=4.9497} metres per second to describe {term:complete-circle|complete circles}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> put the condition at the top into energy.</p>
+      <p>{md:u^2=w^2+4 g r>=g r+4 g r, " so " u^2>=5 g r}</p>
+      <ul class="tick">
+        <li>For a string, or the inside of a track, the particle describes complete circles when {m:u^2>=5 g r}. For a rod or a bead on a wire, {m:u^2>4 g r} is enough.</li>
+        <li>Why check only the top? The tension is least there: the particle is slowest at the top, and the weight helps most there. If the tension is not negative at the top, it is not negative anywhere (see Why it works).</li>
+        <li>At the least speed, the tension at the lowest point is {m:m g+frac(m*5 g r, r)=6 m g}.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:leaving-the-circle-round}<figcaption>With enough speed at the lowest point, the particle passes the top with the tension still pulling, and goes all the way round.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: the least launch speed on a string</h3>
+      <p>A particle on a light string of length 0.6 m moves in a vertical circle. Find the least speed at the lowest point for complete circles, to 3 significant figures.</p>
+      <ol class="steps"><li>{m:u^2>=5 g r=5*9.8*0.6=29.4}.</li><li>{m:sqrt(29.4)=5.4222} metres per second, which is 5.42 to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: does it complete circles, and how taut is it at the top?</h3>
+      <p>A particle of mass 0.3 kg on a light string of length 0.4 m leaves the lowest point at 4.6 m s<sup>&minus;1</sup>. Show that it describes complete circles, and find the least tension, to 3 significant figures.</p>
+      <ol class="steps"><li>{m:5 g r=5*9.8*0.4=19.6} and {m:4.6^2=21.16}, which is more, so it goes round.</li><li>The tension is least at the top: {m:T=frac(m u^2, r)-5 m g=frac(0.3*21.16, 0.4)-5*0.3*9.8=15.87-14.7=1.17} N, which is 1.17 N to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle on a light string of length 1.3 m moves in a vertical circle. Find the least speed at the lowest point for complete circles, to 3 significant figures.</p>
+      <ol class="steps"><li>{m:5 g r=5*9.8*1.3=}<span class="blank" data-answers="63.7">___</span>.</li><li>The least speed is <span class="blank" data-answers="7.98">___</span> metres per second, to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:5 g r=63.7} and {m:sqrt(63.7)=7.9812} metres per second, which is 7.98 to 3 significant figures.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the least speed for complete circles</h2>
+    <div class="q" data-answers="8.57" data-mode="value">
+      <p class="qtext">A particle on a light string of length 1.5 metres moves in a vertical circle. Find the least speed at the lowest point for complete circles, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The string must be taut at the top: {m:w^2>=g r}.</li><li>Add the energy for the climb of {m:2 r}: {m:u^2>=5 g r}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7.67">That is {m:sqrt(4 g r)}, enough for a rod. A string must still be taut at the top, so {m:u^2>=5 g r}.</li>
+      </ul>
+      <div class="solution"><p>{m:u^2=5*9.8*1.5=73.5}, so {m:u=8.5732} metres per second, which is 8.57 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="14.0" data-mode="value">
+      <p class="qtext">A rollercoaster car enters a loop of track at its lowest point. The loop is modelled as the inside of a smooth vertical circle of radius 4 metres. Find the least speed at the lowest point for the car to go all the way round, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The track can only push in, so {m:R>=0} at the top: the same condition as a string.</li><li>Use {m:u^2>=5 g r}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6.26">That is the least speed at the top, {m:sqrt(g r)}. The question asks for the speed at the lowest point, which is larger.</li>
+      </ul>
+      <div class="solution"><p>{m:u^2=5*9.8*4=196}, so {m:u=14} metres per second, which is 14.0 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="1.12" data-mode="value">
+      <p class="qtext">A string and a rod have the same length. How many times greater is the least launch speed at the lowest point for complete circles on the string than the critical speed for the rod? Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Write the two boundary speeds in terms of {m:g r}.</li><li>Divide one by the other: {m:g r} cancels.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.25">That is the ratio of the speeds squared. Take the square root.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(sqrt(5 g r), sqrt(4 g r))=sqrt(1.25)=1.1180}, which is 1.12 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A particle on a light string of length 0.75 metres leaves the lowest point of a vertical circle at 5.5 metres per second. Does it describe complete circles?</p>
+      <ul class="options">
+        <li data-correct>No: {m:u^2} is less than {m:5 g r}, so the string goes slack before the top</li>
+        <li data-why="u squared is 30.25, which is more than 4gr = 29.4. That would be enough for a rod, but a string needs 5gr = 36.75.">Yes: {m:u^2} is more than {m:4 g r}</li>
+        <li data-why="It is not too slow to rise above the centre: that would need u squared at most 2gr = 14.7.">No: it never rises above the level of the centre</li>
+      </ul>
+      <ol class="ladder"><li>Work out {m:u^2} and {m:5 g r}, and compare.</li></ol>
+      <div class="solution"><p>{m:u^2=30.25} and {m:5 g r=36.75}. It is short of {m:5 g r}, so it does not go round: the string goes slack somewhere above the level of the centre.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>5. Where does the string go slack?</h2>
+    <p><b>An example first.</b> A particle of mass 0.2 kg on a light string of length 0.5 m leaves the lowest point at 4.2 m s<sup>&minus;1</sup>. That is less than {m:sqrt(5 g r)=4.9497}, so it cannot go round. From Motion in a vertical circle, the tension at angle {m:theta} is {m:T=frac(m u^2, r)-m g(2-3 cos(theta))=frac(0.2*17.64, 0.5)-1.96(2-3 cos(theta))=3.136+5.88 cos(theta)}. Level with the centre, {m:cos(theta)=0} and {m:T=3.136} N. At the top, {m:cos(theta)=-1} and the formula gives a negative tension. Somewhere in between, the tension reaches zero and the string goes {term:slack|slack}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the string goes slack where the tension found from energy and the radial equation reaches zero:</p>
+      <p>{md:frac(m u^2, r)-m g(2-3 cos(theta))=0, " so " cos(theta)=frac(1, 3)(2-frac(u^2, g r))}</p>
+      <ul class="tick">
+        <li>It always happens above the level of the centre, where {m:cos(theta)} is negative. Below that level, the weight&rsquo;s radial part points away from {m:O} and the string has to pull harder, not less.</li>
+        <li>At that point {m:T=0} N, so the radial equation is {m:-m g cos(theta)=frac(m v^2, r)}: the weight&rsquo;s radial part alone turns the particle, and {m:v^2=-g r cos(theta)}.</li>
+        <li>For the inside of a track, set {m:R=0} N in the same way: the particle leaves the track there.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:leaving-the-circle-slack}<figcaption>The string goes slack at the angle {m:theta}, above the level of {m:O}. The dashed curve is where the particle goes next: it no longer follows the circle.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: the slack point</h3>
+      <p>For the particle above, find the angle {m:theta} at which the string goes slack, and its speed and height there, to 3 significant figures.</p>
+      <ol class="steps"><li>{m:3.136+5.88 cos(theta)=0}, so {m:cos(theta)=-0.53333} and {m:theta=122.23} degrees, which is 122 degrees to 3 significant figures.</li><li>At that point {m:v^2=-g r cos(theta)=9.8*0.5*0.53333=2.6133}, so {m:v=1.6166} metres per second, which is 1.62 to 3 significant figures.</li><li>Its height above the lowest point is {m:r(1-cos(theta))=0.5*1.53333=0.76667} metres, which is 0.767 m to 3 significant figures.</li></ol>
+      <p>Check with energy: {m:17.64-2*9.8*0.76667=2.6133}, the same {m:v^2}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle on a light string of length 0.8 m leaves the lowest point of a vertical circle at 5 m s<sup>&minus;1</sup>. Find the angle at which the string goes slack, to 3 significant figures.</p>
+      <ol class="steps"><li>{m:frac(u^2, g r)=frac(25, 7.84)=}<span class="blank" data-answers="3.19">___</span>, to 3 significant figures.</li><li>{m:cos(theta)=frac(1, 3)(2-3.1888)=}<span class="blank" data-answers="-0.396">___</span>, to 3 significant figures.</li><li>{m:theta=}<span class="blank" data-answers="113">___</span> degrees, to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(25, 7.84)=3.1888}, {m:cos(theta)=-0.39626} and {m:theta=113.34} degrees, which is 113 to 3 significant figures.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: where the string goes slack</h2>
+    <div class="q" data-answers="119" data-mode="value">
+      <p class="qtext">A particle on a light string of length 0.6 metres leaves the lowest point of a vertical circle at 4.5 metres per second. Find the angle the string makes with the downward vertical when it goes slack, in degrees. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Write the tension in terms of {m:theta} and set it to zero.</li><li>Solve for {m:cos(theta)}. It should be negative: the slack point is above the centre.</li></ol>
+      <ul class="wrong">
+        <li data-if="61.2">That has the sign of {m:cos(theta)} the wrong way round. A string goes slack above the level of the centre, where the cosine is negative.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(u^2, g r)=frac(20.25, 5.88)=3.4439}, so {m:cos(theta)=frac(1, 3)(2-3.4439)=-0.48129} and {m:theta=118.77} degrees, which is 119 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="1.56" data-mode="value">
+      <p class="qtext">A particle on a light string of length 1 metre leaves the lowest point of a vertical circle at 6 metres per second. How high above the lowest point is it when the string goes slack, in metres? Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:cos(theta)} at the slack point first.</li><li>The height above the lowest point is {m:r(1-cos(theta))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.558">That is how far the particle is above the centre. The centre is one radius above the lowest point, so add the radius.</li>
+      </ul>
+      <div class="solution"><p>{m:cos(theta)=frac(1, 3)(2-frac(36, 9.8))=-0.55782}, so {m:h=1(1+0.55782)=1.5578} m, which is 1.56 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="1.94" data-mode="value">
+      <p class="qtext">A particle on a light string of length 0.7 metres leaves the lowest point of a vertical circle at 5 metres per second. Find its speed at the moment the string goes slack, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:cos(theta)} at the slack point.</li><li>There {m:T=0} N, so {m:v^2=-g r cos(theta)}. Or use energy with the height there.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.76">That is {m:v^2}. Take the square root to find the speed.</li>
+      </ul>
+      <div class="solution"><p>{m:cos(theta)=frac(1, 3)(2-frac(25, 6.86))=-0.54810}, so {m:v^2=6.86*0.54810=3.76} and {m:v=1.9391} metres per second, which is 1.94 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="96.9" data-mode="value">
+      <p class="qtext">A small ball runs round the inside of a smooth hoop of radius 2 metres, fixed in a vertical plane. It passes the lowest point at 6.8 metres per second. Find the angle from the downward vertical at which it leaves the hoop, in degrees. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The hoop pushes in, like a string pulling, so the same equation holds with {m:R} in place of {m:T}.</li><li>Set {m:R=0} N and solve for {m:cos(theta)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="83.1">That has the sign of {m:cos(theta)} the wrong way round. The ball leaves above the level of the centre.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(u^2, g r)=frac(46.24, 19.6)=2.3592}, so {m:cos(theta)=frac(1, 3)(2-2.3592)=-0.11973} and {m:theta=96.876} degrees, which is 96.9 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Can a string go slack while the particle is below the level of the centre {m:O}?</p>
+      <ul class="options">
+        <li data-correct>No: there the string must supply the whole resultant and more, so the tension is positive</li>
+        <li data-why="Below the centre, the weight&rsquo;s radial part points away from O, so the tension is at least m v squared over r, which is positive while the particle moves.">Yes, if the particle is slow enough</li>
+        <li data-why="The slack point can be anywhere above the level of O, not only at the top.">Only at the lowest point</li>
+      </ul>
+      <ol class="ladder"><li>Below the centre, which way does the weight&rsquo;s radial part point?</li><li>Write {m:T=frac(m v^2, r)+m g cos(theta)}. What is the sign of each term when {m:theta} is less than 90 degrees?</li></ol>
+      <div class="solution"><p>Below the centre {m:cos(theta)>0}, so {m:T=frac(m v^2, r)+m g cos(theta)} is positive. A slow particle stops and swings back there instead.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>6. Oscillate, go slack or go round: three outcomes</h2>
+    <p><b>An example first.</b> Take the same string of length 0.5 m, so {m:2 g r=9.8} and {m:5 g r=24.5}, and three launch speeds. At 2.8 m s<sup>&minus;1</sup>, {m:u^2=7.84}. At 4.2 m s<sup>&minus;1</sup>, {m:u^2=17.64}: that is the slack case of lesson 5. At 5.5 m s<sup>&minus;1</sup>, {m:u^2=30.25}. Compare each with 9.8 and 24.5.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for a string, or the inside of a track, compare {m:u^2} with {m:2 g r} and {m:5 g r}.</p>
+      <div class="data-region" role="region" aria-label="The three outcomes" tabindex="0"><table class="data-table"><caption>What happens for each launch speed on a string</caption><thead><tr><th scope="col">Launch speed</th><th scope="col">What happens</th><th scope="col">How to find where</th></tr></thead><tbody>
+        <tr><th scope="row">{m:u^2<=2 g r}</th><td>It stops at or below the level of {m:O} and swings to and fro, with the string taut</td><td>Set {m:v=0} in energy</td></tr>
+        <tr><th scope="row">{m:2 g r<u^2<5 g r}</th><td>It rises above {m:O}, the string goes slack, and it becomes a projectile</td><td>Set {m:T=0} N in the tension formula</td></tr>
+        <tr><th scope="row">{m:u^2>=5 g r}</th><td>It describes complete circles</td><td>Nothing: the tension is never negative</td></tr>
+      </tbody></table></div>
+      <ul class="tick">
+        <li>Why {m:2 g r}? With {m:u^2=2 g r} the particle has enough energy to rise one radius, to the level of {m:O}, and stops there. Up to that level the tension cannot reach zero (lesson 5), so it swings back with the string taut.</li>
+        <li>Above {m:O}, the speed reaching zero would make the tension {m:m g cos(theta)}, which is negative there. So the tension always reaches zero first: the string goes slack while the particle is still moving.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:leaving-the-circle-outcomes}<figcaption>The three outcomes side by side. The solid curve is the path the particle really follows; the dashed curve in the middle is the projectile path after the string goes slack.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: three launches, one string</h3>
+      <p>For the string of length 0.5 m, say what happens for launch speeds of 2.8, 4.2 and 5.5 m s<sup>&minus;1</sup>, and find the greatest angle for the slowest.</p>
+      <ol class="steps"><li>{m:7.84<=9.8}: the particle at 2.8 m s<sup>&minus;1</sup> oscillates.</li><li>{m:9.8<17.64<24.5}: at 4.2 m s<sup>&minus;1</sup> the string goes slack, at 122 degrees (lesson 5).</li><li>{m:30.25>=24.5}: at 5.5 m s<sup>&minus;1</sup> it describes complete circles.</li><li>For the slowest, the speed is zero at the greatest angle: {m:7.84=2*9.8*0.5(1-cos(theta))}, so {m:1-cos(theta)=0.8}, {m:cos(theta)=0.2} and {m:theta=78.463} degrees, which is 78.5 degrees to 3 significant figures.</li></ol>
+    </div>
+    <figure class="figure-lg">{fig:leaving-the-circle-oscillates}<figcaption>At 2.8 metres per second the particle stops below the level of {m:O} and swings back: it never needs the string to push.</figcaption></figure>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle on a light string of length 1.2 m leaves the lowest point of a vertical circle at 3.6 m s<sup>&minus;1</sup>. Show that it oscillates, and find the greatest angle the string makes with the downward vertical, to 3 significant figures.</p>
+      <ol class="steps"><li>{m:2 g r=23.52} and {m:u^2=12.96}, which is less, so it oscillates.</li><li>{m:1-cos(theta)=frac(12.96, 23.52)=}<span class="blank" data-answers="0.551">___</span>, to 3 significant figures.</li><li>{m:theta=}<span class="blank" data-answers="63.3">___</span> degrees, to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:1-cos(theta)=0.55102}, so {m:cos(theta)=0.44898} and {m:theta=63.322} degrees, which is 63.3 to 3 significant figures.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: three outcomes</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">A particle on a light string of length 0.9 metres leaves the lowest point of a vertical circle at 5 metres per second. What happens?</p>
+      <ul class="options">
+        <li data-correct>The string goes slack above the level of the centre</li>
+        <li data-why="u squared is 25, which is more than 2gr = 17.64, so it rises above the level of the centre before anything else happens.">It oscillates below the level of the centre</li>
+        <li data-why="u squared is 25, which is less than 5gr = 44.1, so it cannot go all the way round.">It describes complete circles</li>
+      </ul>
+      <ol class="ladder"><li>Work out {m:2 g r} and {m:5 g r}.</li><li>Where does {m:u^2} lie compared with them?</li></ol>
+      <div class="solution"><p>{m:2 g r=17.64}, {m:u^2=25} and {m:5 g r=44.1}. It lies between, so the string goes slack above the level of the centre.</p></div>
+    </div>
+    <div class="q" data-answers="69.9" data-mode="value">
+      <p class="qtext">A particle on a light string of length 0.7 metres leaves the lowest point of a vertical circle at 3 metres per second. Find the greatest angle the string makes with the downward vertical, in degrees. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Compare {m:u^2} with {m:2 g r} first: does it oscillate?</li><li>At the greatest angle the speed is zero. Use energy and solve for {m:cos(theta)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="110">That has the sign of {m:cos(theta)} the wrong way round. A particle that oscillates stays below the level of the centre.</li>
+      </ul>
+      <div class="solution"><p>{m:2 g r=13.72>9}, so it oscillates. {m:1-cos(theta)=frac(9, 13.72)=0.65598}, so {m:cos(theta)=0.34402} and {m:theta=69.878} degrees, which is 69.9 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="0.816" data-mode="value">
+      <p class="qtext">A particle on a light string of length 1.5 metres leaves the lowest point of a vertical circle at 4 metres per second. How high above the lowest point does it rise, in metres? Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Does it rise above the level of the centre? Compare {m:u^2} with {m:2 g r}.</li><li>If not, all its kinetic energy becomes gravitational potential energy: {m:h=frac(u^2, 2 g)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.63">That leaves out the 2 in {m:frac(1, 2) m u^2=m g h}.</li>
+      </ul>
+      <div class="solution"><p>{m:2 g r=29.4>16}, so it oscillates and the string stays taut. {m:h=frac(16, 19.6)=0.81633} m, which is 0.816 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="5.60" data-mode="value">
+      <p class="qtext">A particle hangs on a light string of length 1.6 metres. Find the least speed it must be given at the lowest point for it to rise above the level of the fixed end of the string, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The level of the fixed end is the level of the centre, one radius up.</li><li>The boundary is {m:u^2=2 g r}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.96">That is {m:sqrt(g r)}, the least speed at the top of a complete circle. To reach the level of the centre needs {m:u^2=2 g r}.</li>
+      </ul>
+      <div class="solution"><p>{m:u^2=2*9.8*1.6=31.36}, so {m:u=5.6} metres per second, which is 5.60 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A particle on a light string of length 0.3 metres leaves the lowest point of a vertical circle at 2 metres per second. What happens?</p>
+      <ul class="options">
+        <li data-correct>It swings to and fro below the level of the centre</li>
+        <li data-why="u squared is 4, less than 2gr = 5.88: it never rises above the level of the centre, so the string cannot go slack.">The string goes slack above the level of the centre</li>
+        <li data-why="u squared is 4, far less than 5gr = 14.7.">It describes complete circles</li>
+      </ul>
+      <ol class="ladder"><li>Compare {m:u^2} with {m:2 g r}.</li></ol>
+      <div class="solution"><p>{m:u^2=4} and {m:2 g r=5.88}, so it stops below the level of the centre and swings back.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>7. Sliding off the outside of a sphere</h2>
+    <p><b>An example first.</b> A small particle rests at the top of a smooth sphere of radius 1.5 m and is given the slightest nudge. When the radius to it makes 30 degrees with the upward vertical it has fallen {m:1.5(1-cos(30deg))=0.20096} m, so {m:v^2=2*9.8*0.20096=3.9388}. The sphere pushes out, so towards the centre the resultant is the weight&rsquo;s radial part take away the reaction: {m:m g cos(30deg)-R=frac(m v^2, 1.5)}, which gives {m:R=m(8.4870-2.6259)}, still positive. At 50 degrees the same steps give {m:R=m(6.2993-7.0016)}, which is negative. The sphere cannot pull, so the particle has already left the surface.</p>
+    <div class="key">
+      <p><b>Key idea:</b> on the outside of a sphere, with {m:phi} from the upward vertical and towards the centre positive,</p>
+      <p>{md:m g cos(phi)-R=frac(m v^2, r), " and the particle " "leaves the surface" " where " R=0}</p>
+      <ul class="tick">
+        <li>The particle {term:leaves-the-surface|leaves the surface} where the weight&rsquo;s radial part alone is no longer enough: {m:g r cos(phi)=v^2}.</li>
+        <li>With speed {m:w} at the top, energy gives {m:v^2=w^2+2 g r(1-cos(phi))}. Putting the two together, {m:cos(phi)=frac(2, 3)+frac(w^2, 3 g r)}.</li>
+        <li>From rest at the top, {m:cos(phi)=frac(2, 3)}. That value is for a start from rest only.</li>
+        <li>If {m:w^2>=g r}, the reaction is not positive even at the top: the particle leaves the sphere at once.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:leaving-the-circle-sphere}<figcaption>From rest at the top A, the particle slides to B, where the reaction is zero, and then falls clear of the sphere along the dashed curve.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: from rest at the top</h3>
+      <p>A particle of mass {m:m} slips from rest at the top of a smooth sphere of radius {m:r}. Show that it leaves the surface where {m:cos(phi)=frac(2, 3)}, and find how far below the top that is.</p>
+      <ol class="steps"><li>It has fallen {m:r(1-cos(phi))}, so energy gives {m:v^2=2 g r(1-cos(phi))}.</li><li>Towards the centre: {m:m g cos(phi)-R=frac(m v^2, r)=2 m g(1-cos(phi))}, so {m:R=m g(3 cos(phi)-2)}.</li><li>{m:R=0} N when {m:cos(phi)=frac(2, 3)}, so {m:phi=48.190} degrees, which is 48.2 degrees to 3 significant figures.</li><li>It has fallen {m:r(1-frac(2, 3))=frac(r, 3)} below the top.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: with a speed at the top</h3>
+      <p>A particle is projected horizontally at 2 m s<sup>&minus;1</sup> from the top of a smooth sphere of radius 2 m. Find the angle {m:phi} at which it leaves the surface, to 3 significant figures.</p>
+      <ol class="steps"><li>{m:w^2=4<g r=19.6}, so it stays on at first.</li><li>{m:cos(phi)=frac(2, 3)+frac(4, 3*19.6)=0.66667+0.06803=0.73469}.</li><li>{m:phi=42.719} degrees, which is 42.7 degrees to 3 significant figures: earlier than from rest, because it started faster.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle is projected horizontally at 1.2 m s<sup>&minus;1</sup> from the top of a smooth sphere of radius 1.5 m. Find the angle {m:phi} at which it leaves the surface, to 3 significant figures.</p>
+      <ol class="steps"><li>{m:frac(w^2, 3 g r)=frac(1.44, 44.1)=}<span class="blank" data-answers="0.0327">___</span>, to 3 significant figures.</li><li>{m:cos(phi)=frac(2, 3)+0.03265=}<span class="blank" data-answers="0.699">___</span>, to 3 significant figures.</li><li>{m:phi=}<span class="blank" data-answers="45.6">___</span> degrees, to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(1.44, 44.1)=0.032653}, {m:cos(phi)=0.69932} and {m:phi=45.628} degrees, which is 45.6 to 3 significant figures.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the outside of a sphere</h2>
+    <div class="q" data-answers="0.267" data-mode="value">
+      <p class="qtext">A particle slips from rest at the top of a smooth sphere of radius 0.8 metres. How far below the highest point is it when it leaves the surface, in metres? Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>From rest, it leaves where {m:cos(phi)=frac(2, 3)}.</li><li>The distance below the highest point is {m:r(1-cos(phi))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.533">That is {m:r cos(phi)}, how far the point is above the centre. The distance below the highest point is {m:r-r cos(phi)}.</li>
+      </ul>
+      <div class="solution"><p>{m:0.8(1-frac(2, 3))=0.26667} m, which is 0.267 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="2.80" data-mode="value">
+      <p class="qtext">A particle slips from rest at the top of a smooth sphere of radius 1.2 metres. Find its speed as it leaves the surface, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Where it leaves, {m:R=0} N, so {m:v^2=g r cos(phi)}.</li><li>From rest, {m:cos(phi)=frac(2, 3)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7.84">That is {m:v^2}. Take the square root to find the speed.</li>
+      </ul>
+      <div class="solution"><p>{m:v^2=9.8*1.2*frac(2, 3)=7.84}, so {m:v=2.8} metres per second, which is 2.80 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="39.8" data-mode="value">
+      <p class="qtext">A particle is projected horizontally at 3 metres per second from the top of a smooth sphere of radius 3 metres. Find the angle between the radius to the particle and the upward vertical when it leaves the surface, in degrees. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Check it does not leave at once: compare {m:w^2} with {m:g r}.</li><li>Use {m:cos(phi)=frac(2, 3)+frac(w^2, 3 g r)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="48.2">{m:cos(phi)=frac(2, 3)} is for a start from rest. This particle starts at 3 metres per second, so it leaves sooner.</li>
+      </ul>
+      <div class="solution"><p>{m:cos(phi)=frac(2, 3)+frac(9, 88.2)=0.76871}, so {m:phi=39.762} degrees, which is 39.8 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="2.97" data-mode="value">
+      <p class="qtext">A particle is projected horizontally from the top of a smooth sphere of radius 0.9 metres. Find the least speed of projection for which it leaves the surface at once, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>At the top, {m:m g-R=frac(m w^2, r)}.</li><li>It leaves at once if {m:R} would not be positive there: {m:w^2>=g r}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8.82">That is {m:w^2}. Take the square root.</li>
+      </ul>
+      <div class="solution"><p>{m:w^2=9.8*0.9=8.82}, so {m:w=2.9698} metres per second, which is 2.97 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A student writes {m:R-m g cos(phi)=frac(m v^2, r)} for a particle on the outside of a smooth sphere. What is wrong?</p>
+      <ul class="options">
+        <li data-correct>On the outside the reaction points away from the centre, so it is subtracted: {m:m g cos(phi)-R=frac(m v^2, r)}</li>
+        <li data-why="The weight&rsquo;s radial part for an angle from the upward vertical is mg cos phi, pointing to the centre. The slip is the reaction&rsquo;s direction.">The weight&rsquo;s part should be {m:m g sin(phi)}</li>
+        <li data-why="The particle is moving on a circle while it is on the surface, so the acceleration towards the centre is v squared over r.">There should be no {m:frac(m v^2, r)} term</li>
+      </ul>
+      <ol class="ladder"><li>Which side of the surface is the particle on? Which way can the surface push it?</li></ol>
+      <div class="solution"><p>The surface can only push the particle out, away from the centre. The weight&rsquo;s radial part points in, so {m:m g cos(phi)-R=frac(m v^2, r)}.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>8. After leaving: a projectile</h2>
+    <p><b>An example first.</b> Back to the string of length 0.5 m, launched at 4.2 m s<sup>&minus;1</sup>. At the slack point the tension is zero and the particle is moving at 1.6166 m s<sup>&minus;1</sup> along the tangent. From then on the only force on it is its weight. So it is a projectile, launched from that point with that velocity. It does not fall straight down, and it does not stop.</p>
+    <div class="key">
+      <p><b>Key idea:</b> after leaving the circle, use projectile motion, starting from the leaving point with the velocity along the tangent.</p>
+      <ul class="tick">
+        <li>The tangent is at a right angle to the radius. At an angle {m:theta} from the downward vertical, the velocity makes an angle {m:180deg-theta} with the horizontal, upwards and away from the side the particle was on.</li>
+        <li>The particle goes on rising while its vertical part of velocity is upwards. Only that part becomes zero at the greatest height; the horizontal part stays the same.</li>
+        <li>On a string the particle then moves inside the circle until the string is taut again. On a sphere it falls clear of the surface.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:leaving-the-circle-projectile}<figcaption>At the slack point the velocity is along the tangent, up and to the left. The particle rises a little further along a parabola before it falls back inside the circle.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: the greatest height after the string goes slack</h3>
+      <p>For the particle above, the string goes slack at {m:theta=122.23} degrees, 0.76667 m above the lowest point, with {m:v^2=2.6133}. Find the greatest height above the lowest point that the particle reaches, to 3 significant figures.</p>
+      <ol class="steps"><li>The velocity makes {m:180deg-122.23deg=57.77deg} with the horizontal, upwards. Its vertical part is {m:1.6166 sin(57.77deg)=1.3675} metres per second.</li><li>Upwards positive, the vertical part becomes zero after rising {m:frac(1.3675^2, 2*9.8)=0.095407} m.</li><li>The greatest height above the lowest point is {m:0.76667+0.095407=0.86207} metres, which is 0.862 m to 3 significant figures.</li></ol>
+      <p>The particle never reaches the top of the circle, 1 m up: it falls back inside.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle slips from rest at the top of a smooth sphere of radius 0.75 m. It leaves the surface where {m:cos(phi)=frac(2, 3)}, moving along the tangent at an angle {m:phi} below the horizontal. Find the horizontal part of its velocity as it leaves, to 3 significant figures.</p>
+      <ol class="steps"><li>{m:v^2=g r cos(phi)=9.8*0.75*frac(2, 3)=}<span class="blank" data-answers="4.90">___</span>, to 3 significant figures.</li><li>The horizontal part is {m:v cos(phi)=sqrt(4.9)*frac(2, 3)=}<span class="blank" data-answers="1.48">___</span> metres per second, to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:v^2=4.90}, {m:v=2.2136} metres per second, and the horizontal part is {m:2.2136*frac(2, 3)=1.4757} metres per second, which is 1.48 to 3 significant figures.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: after leaving</h2>
+    <div class="q" data-answers="1.10" data-mode="value">
+      <p class="qtext">A particle on a light string of length 0.6 metres leaves the lowest point of a vertical circle at 4.8 metres per second. The string goes slack. Find the greatest height above the lowest point that the particle reaches, in metres. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:cos(theta)} at the slack point, then the height there and {m:v^2=-g r cos(theta)}.</li><li>The vertical part of the velocity is {m:v sin(theta)}. Find how much higher that takes it, and add.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.18">That uses the whole speed at the slack point. At the greatest height the particle is still moving sideways: use only the vertical part.</li>
+      </ul>
+      <div class="solution"><p>{m:cos(theta)=frac(1, 3)(2-frac(23.04, 5.88))=-0.63946}, so the height there is {m:0.6*1.63946=0.98367} m and {m:v^2=5.88*0.63946=3.76}. The vertical part squared is {m:3.76(1-0.63946^2)=2.2225}, which rises {m:frac(2.2225, 19.6)=0.11339} m more. The greatest height is {m:1.0971} m, which is 1.10 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="40.3" data-mode="value">
+      <p class="qtext">A particle on a light string of length 0.4 metres leaves the lowest point of a vertical circle at 4.1 metres per second, and the string goes slack. Find the angle its velocity makes with the horizontal at that moment, in degrees. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the slack angle {m:theta} from the downward vertical.</li><li>The velocity is along the tangent, at {m:180deg-theta} to the horizontal.</li></ol>
+      <ul class="wrong">
+        <li data-if="49.7">That is the angle with the vertical. The angle with the horizontal is {m:180deg-theta}.</li>
+      </ul>
+      <div class="solution"><p>{m:cos(theta)=frac(1, 3)(2-frac(16.81, 3.92))=-0.76276}, so {m:theta=139.71} degrees and the velocity makes {m:180-139.71=40.292} degrees with the horizontal, which is 40.3 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="0.120" data-mode="value">
+      <p class="qtext">A particle leaves a vertical circle moving at 2 metres per second at 50 degrees above the horizontal. How much higher does it rise after leaving, in metres? Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Only the vertical part of the velocity takes it higher.</li><li>Use {m:frac((2 sin(50deg))^2, 2 g)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.204">That uses the whole speed. Use the vertical part, {m:2 sin(50deg)}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac((2 sin(50deg))^2, 19.6)=0.11976} m, which is 0.120 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The string of a particle moving in a vertical circle goes slack above the level of the centre. What path does the particle follow next?</p>
+      <ul class="options">
+        <li data-correct>A parabola, starting along the tangent with the speed it had</li>
+        <li data-why="It still has its speed along the tangent: it does not lose it when the string goes slack.">It falls straight down</li>
+        <li data-why="With no tension, nothing pulls it towards the centre, so it cannot keep to the circle.">It carries on round the circle</li>
+      </ul>
+      <ol class="ladder"><li>Which forces act once the tension is zero?</li></ol>
+      <div class="solution"><p>Only the weight acts, so it is a projectile launched along the tangent: its path is a parabola.</p></div>
+    </div>
+  </div>
+</section>
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from where it leaves back to the launch</h2>
+    <p>So far you have started with the launch speed and found where the particle leaves the circle. Now turn it round.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the launch speed, find the angle where the tension or the reaction becomes zero.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the angle where it leaves, find the launch speed. From the fact that the speed is the least for complete circles, find the tension at the lowest point.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> the same equation, solved for the other letter.</p>
+      <ul class="tick">
+        <li>{m:T=0} N at {m:theta} gives {m:u^2=g r(2-3 cos(theta))}.</li>
+        <li>On a sphere, {m:R=0} N at {m:phi} gives {m:w^2=g r(3 cos(phi)-2)}.</li>
+        <li>With the least speed for complete circles, {m:u^2=5 g r}, the tension at the lowest point is {m:6 m g}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from the slack angle</h3>
+      <p>A particle on a light string of length 0.5 m goes slack when the string makes 130 degrees with the downward vertical. Find the launch speed at the lowest point, to 3 significant figures.</p>
+      <ol class="steps"><li>{m:2-3 cos(130deg)=3.9284}, so {m:u^2=g r(2-3 cos(130deg))=4.9*3.9284=19.249}.</li><li>{m:u=4.3874} metres per second, which is 4.39 to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the least speed for complete circles</h3>
+      <p>A particle of mass 0.25 kg on a light string is launched with the least speed for complete circles. Find the tension at the lowest point, to 3 significant figures.</p>
+      <ol class="steps"><li>{m:u^2=5 g r}, so {m:T-m g=frac(m*5 g r, r)=5 m g}.</li><li>{m:T=6 m g=6*0.25*9.8=14.7} N, which is 14.7 N to 3 significant figures, whatever the length of the string.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle on a light string of length 0.8 m goes slack when the string makes 135 degrees with the downward vertical. Find the launch speed at the lowest point, to 3 significant figures.</p>
+      <ol class="steps"><li>{m:u^2=7.84(2-3 cos(135deg))=}<span class="blank" data-answers="32.3">___</span>, to 3 significant figures.</li><li>{m:u=}<span class="blank" data-answers="5.68">___</span> metres per second, to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:2-3 cos(135deg)=4.1213}, so {m:u^2=32.311} and {m:u=5.6843} metres per second, which is 5.68 to 3 significant figures.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="5.20" data-mode="value">
+      <p class="qtext">A particle on a light string of length 0.6 metres goes slack when the string makes 150 degrees with the downward vertical. Find its speed at the lowest point, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Set {m:T=0} N at that angle in the tension formula.</li><li>That gives {m:u^2=g r(2-3 cos(theta))}, with the sign of the cosine.</li></ol>
+      <ul class="wrong">
+        <li data-if="27.0;27.04">That is {m:u^2}. Take the square root.</li>
+      </ul>
+      <div class="solution"><p>{m:u^2=5.88(2+2.5981)=27.037}, so {m:u=5.1997} metres per second, which is 5.20 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="26.5" data-mode="value">
+      <p class="qtext">A particle of mass 0.45 kilograms on a light string is launched from the lowest point with the least speed for complete circles. Find the tension at the lowest point, in newtons. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The least speed for complete circles has {m:u^2=5 g r}.</li><li>Put it into {m:T-m g=frac(m u^2, r)}: the radius cancels.</li></ol>
+      <ul class="wrong">
+        <li data-if="22.1;22.05">That is {m:5 m g}, the resultant only. Add the weight.</li>
+        <li data-if="4.41">That is the weight. The tension at the lowest point also has to turn the particle.</li>
+      </ul>
+      <div class="solution"><p>{m:T=6 m g=6*0.45*9.8=26.46} N, which is 26.5 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="1.71" data-mode="value">
+      <p class="qtext">A particle is projected horizontally from the top of a smooth sphere of radius 1 metre. It leaves the surface when the radius to it makes 40 degrees with the upward vertical. Find its speed of projection, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Use {m:cos(phi)=frac(2, 3)+frac(w^2, 3 g r)} and solve for {m:w^2}.</li><li>That gives {m:w^2=g r(3 cos(phi)-2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.92">That is {m:w^2}. Take the square root.</li>
+      </ul>
+      <div class="solution"><p>{m:w^2=9.8(3 cos(40deg)-2)=9.8*0.29813=2.9217}, so {m:w=1.7093} metres per second, which is 1.71 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="5.17" data-mode="value">
+      <p class="qtext">A particle on a light string of length 0.9 metres goes slack when the string makes 110 degrees with the downward vertical. Find its speed at the lowest point, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Use {m:u^2=g r(2-3 cos(theta))}.</li><li>The cosine of 110 degrees is negative.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.93">That takes the cosine as positive. At 110 degrees it is negative, so the bracket is more than 2.</li>
+      </ul>
+      <div class="solution"><p>{m:u^2=8.82(2+1.0261)=26.690}, so {m:u=5.1662} metres per second, which is 5.17 to 3 significant figures.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Kai says:</b> a particle on a string of length 1.7 m goes round if it reaches the top, so {m:u^2>=4 g r=66.64} and the least launch speed is 8.16 m s<sup>&minus;1</sup>. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>That is the rod condition; a string must still be taut at the top, so {m:u^2>=5 g r}</li>
+        <li data-why="The height of the top above the lowest point is 2r, and that is what he used. The slip is the condition at the top.">The height should be {m:r}, not {m:2 r}</li>
+        <li data-why="Energy is the right way to link the two speeds. The slip is what is needed at the top.">He should have used the radial equation at the lowest point</li>
+      </ul>
+      <ol class="ladder"><li>With zero speed at the top, what would the tension be?</li></ol>
+      <div class="solution"><p>With zero speed at the top, {m:T=-m g}, which a string cannot give. It needs {m:w^2>=g r}, so {m:u^2>=5*9.8*1.7=83.3} and {m:u>=9.13} metres per second.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Lena says:</b> a particle is projected horizontally at 1 m s<sup>&minus;1</sup> from the top of a smooth sphere, so it leaves the surface where the cosine of {m:phi} is two thirds. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Two thirds is for a start from rest; with a speed at the top, {m:cos(phi)=frac(2, 3)+frac(w^2, 3 g r)}</li>
+        <li data-why="The particle is on the outside, so it leaves where R = 0; that part is right. The slip is the starting speed.">It leaves where {m:R} is greatest, not where {m:R=0} N</li>
+        <li data-why="Projected at 1 metre per second it does not leave at once unless w squared is at least gr. The slip is the starting speed.">It leaves the surface at the top</li>
+      </ul>
+      <ol class="ladder"><li>Where did the two thirds come from? What speed did the particle have at the top there?</li></ol>
+      <div class="solution"><p>The two thirds came from {m:w=0}. With {m:w=1}, energy adds {m:w^2} to {m:v^2}, and the particle leaves sooner, where {m:cos(phi)} is more than two thirds.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Sam says:</b> a particle leaves a circle moving at 2 m s<sup>&minus;1</sup> at 40 degrees above the horizontal, so it rises a further {m:frac(2^2, 2*9.8)=0.204} m. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Only the vertical part of the velocity, {m:2 sin(40deg)}, becomes zero at the greatest height</li>
+        <li data-why="Upwards is the motion being found, so g acts against it; the size 9.8 is right. The slip is the speed used.">He should have used {m:g=-9.8}</li>
+        <li data-why="A slack string pulls nothing, so the particle is a projectile. The slip is the speed used.">The string still pulls it, so it does not rise</li>
+      </ul>
+      <ol class="ladder"><li>At the greatest height, is the particle at rest?</li></ol>
+      <div class="solution"><p>At the greatest height it still moves sideways. Only the vertical part, {m:2 sin(40deg)}, is lost, so the rise is {m:frac((2 sin(40deg))^2, 19.6)}.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="3.50" data-mode="value">
+      <p class="qtext">A small ball enters a smooth vertical loop of radius 0.25 metres at its lowest point and runs round the inside. Find the least speed at the lowest point for it to go all the way round, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The loop can only push in, so it is like a string: {m:R>=0} at the top.</li><li>Use {m:u^2>=5 g r}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.13">That is {m:sqrt(4 g r)}, the condition for a rod. The loop cannot pull the ball in.</li>
+      </ul>
+      <div class="solution"><p>{m:u^2=5*9.8*0.25=12.25}, so {m:u=3.5} metres per second, which is 3.50 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="97.2" data-mode="value">
+      <p class="qtext">A particle on a light string of length 1.3 metres leaves the lowest point of a vertical circle at 5.5 metres per second. Find the angle the string makes with the downward vertical when it goes slack, in degrees. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Check it goes slack: compare {m:u^2} with {m:2 g r} and {m:5 g r}.</li><li>Then {m:cos(theta)=frac(1, 3)(2-frac(u^2, g r))}.</li></ol>
+      <ul class="wrong">
+        <li data-if="82.8">That has the sign of {m:cos(theta)} the wrong way round. The string goes slack above the level of the centre.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(30.25, 12.74)=2.3744}, so {m:cos(theta)=frac(1, 3)(2-2.3744)=-0.12480} and {m:theta=97.169} degrees, which is 97.2 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="4.04" data-mode="value">
+      <p class="qtext">A particle slips from rest at the top of a smooth sphere of radius 2.5 metres. Find its speed as it leaves the surface, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>It leaves where {m:cos(phi)=frac(2, 3)}.</li><li>There {m:v^2=g r cos(phi)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.95">That uses {m:v^2=g r}, as if it left at the top. From rest it leaves where {m:cos(phi)=frac(2, 3)}.</li>
+      </ul>
+      <div class="solution"><p>{m:v^2=9.8*2.5*frac(2, 3)=16.333}, so {m:v=4.0415} metres per second, which is 4.04 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="85.3" data-mode="value">
+      <p class="qtext">A particle on a light rod of length 0.5 metres leaves the lowest point of a vertical circle at 3 metres per second. Find the greatest angle the rod makes with the downward vertical, in degrees. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Does it reach the top? Compare {m:u^2} with {m:4 g r}.</li><li>If not, set the speed to zero in energy and solve for {m:cos(theta)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="94.7">That has the sign of {m:cos(theta)} the wrong way round. Check whether the particle rises above the level of the centre.</li>
+      </ul>
+      <div class="solution"><p>{m:4 g r=19.6>9}, so it does not reach the top. {m:1-cos(theta)=frac(9, 9.8)=0.91837}, so {m:cos(theta)=0.081633} and {m:theta=85.318} degrees, which is 85.3 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A bead threaded on a smooth wire ring of radius 0.4 metres, fixed in a vertical plane, leaves the lowest point at 4 metres per second. Does it go all the way round?</p>
+      <ul class="options">
+        <li data-correct>Yes: {m:u^2} is more than {m:4 g r}, and the wire can push either way</li>
+        <li data-why="5gr is the condition for a string or a track that can only push one way. A bead on a wire cannot leave it.">No: {m:u^2} is less than {m:5 g r}</li>
+        <li data-why="u squared is 16, more than 2gr = 7.84, so it does rise above the level of the centre.">No: it never rises above the level of the centre</li>
+      </ul>
+      <ol class="ladder"><li>Can the bead leave the wire?</li><li>Compare {m:u^2} with {m:4 g r}.</li></ol>
+      <div class="solution"><p>{m:u^2=16} and {m:4 g r=15.68}. The bead cannot leave the wire, and it still has speed at the top, so it goes round.</p></div>
+    </div>
+  </div>
+</section>
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement. Take g = 9.8 metres per second squared where it is needed, and give answers that use it to 3 significant figures.</p>
+    <h3>Question 1 (9 marks)</h3>
+    <p>A particle of mass 0.5 kg is attached to one end of a light inextensible string of length 1 m. The other end is fixed at O. The particle hangs at rest and is then given a horizontal speed {m:u} at the lowest point, so that it moves in a vertical circle.</p>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Show that the particle describes complete circles when {m:u} is at least {m:sqrt(5 g r)}, where {m:r} is the length of the string. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>The tension is least at the highest point. Write the radial equation there.</li><li>Use energy to link the speed at the top to {m:u}.</li></ol>
+      <div class="solution">
+        <p>At the top, {m:T+m g=frac(m w^2, r)}, and a string needs {m:T>=0}, so {m:w^2>=g r}. Energy: {m:u^2=w^2+4 g r>=5 g r}. The tension is least at the top, so it is not negative anywhere.</p>
+        <ul class="markscheme"><li><b>M1</b> for the radial equation at the top with {m:T>=0}</li><li><b>M1</b> for the energy equation {m:u^2=w^2+4 g r}</li><li><b>A1</b> for {m:u^2>=5 g r} with correct working</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Say what happens when {m:u} is 4, 6.4 and 7.2 metres per second, giving a reason for each. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Work out {m:2 g r} and {m:5 g r} for this string.</li><li>Compare each {m:u^2} with them.</li></ol>
+      <div class="solution">
+        <p>{m:2 g r=19.6} and {m:5 g r=49}. At 4, {m:u^2=16<=19.6}: it oscillates below the level of O. At 6.4, {m:u^2=40.96}, between them: the string goes slack above the level of O. At 7.2, {m:u^2=51.84>=49}: it describes complete circles.</p>
+        <ul class="markscheme"><li><b>B1</b> for 4: oscillates, with {m:u^2<=2 g r}</li><li><b>B1</b> for 6.4: goes slack, with {m:2 g r<u^2<5 g r}</li><li><b>B1</b> for 7.2: complete circles, with {m:u^2>=5 g r}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="137" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] For {m:u=6.4}, find the angle the string makes with the downward vertical when it goes slack, in degrees. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Write the tension in terms of {m:theta} and set it to zero.</li><li>Solve for {m:cos(theta)}, which is negative.</li></ol>
+      <ul class="wrong">
+        <li data-if="43.4">That has the sign of {m:cos(theta)} the wrong way round. The string goes slack above the level of O.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(m u^2, r)-m g(2-3 cos(theta))=0}, so {m:cos(theta)=frac(1, 3)(2-frac(40.96, 9.8))=-0.72653} and {m:theta=136.60} degrees, which is 137 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for the tension at {m:theta} from energy and the radial equation, set to zero</li><li><b>M1</b> for {m:cos(theta)=-0.72653}</li><li><b>A1</b> for 137</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (8 marks)</h3>
+    <p>A smooth sphere with centre O and radius {m:r} is fixed to a horizontal floor. A particle of mass {m:m} is projected horizontally with speed {m:w} from the top of the sphere, and slides down its outside surface. The radius to the particle makes an angle {m:phi} with the upward vertical.</p>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext"><b>(a)</b> [4 marks] Given that {m:w^2<g r}, show that the particle leaves the surface where {m:cos(phi)=frac(w^2+2 g r, 3 g r)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Find {m:v^2} at angle {m:phi} from energy: it has fallen {m:r(1-cos(phi))}.</li><li>Resolve towards O, with the reaction pointing out, and set {m:R=0} N.</li></ol>
+      <div class="solution">
+        <p>Energy: {m:v^2=w^2+2 g r(1-cos(phi))}. Towards O: {m:m g cos(phi)-R=frac(m v^2, r)}. With {m:R=0} N: {m:g r cos(phi)=w^2+2 g r-2 g r cos(phi)}, so {m:3 g r cos(phi)=w^2+2 g r} and {m:cos(phi)=frac(w^2+2 g r, 3 g r)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for energy with the fall {m:r(1-cos(phi))}</li><li><b>M1</b> for resolving towards O with the reaction outward</li><li><b>M1</b> for setting {m:R=0} N</li><li><b>A1</b> for the given result with correct working</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="41.3" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Given that {m:r=1.6} and {m:w=2}, find {m:phi} when the particle leaves the surface, in degrees. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Put the numbers into the result of part (a).</li></ol>
+      <ul class="wrong">
+        <li data-if="48.2">That uses {m:cos(phi)=frac(2, 3)}, for a start from rest. This particle starts at 2 metres per second.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:cos(phi)=frac(4+31.36, 47.04)=0.75170}, so {m:phi=41.262} degrees, which is 41.3 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for substituting into the result of part (a)</li><li><b>A1</b> for 41.3</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="3.96" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] With {m:r=1.6}, find the least value of {m:w} for which the particle leaves the surface at once, in metres per second. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>At the top, {m:R=m g-frac(m w^2, r)}. When is it not positive?</li></ol>
+      <ul class="wrong">
+        <li data-if="15.7;15.68">That is {m:w^2}. Take the square root.</li>
+      </ul>
+      <div class="solution">
+        <p>It leaves at once when {m:w^2>=g r=15.68}, so {m:w=3.9598} metres per second, which is 3.96 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:w^2=g r}, from {m:R=0} N at the top</li><li><b>A1</b> for 3.96</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (8 marks)</h3>
+    <p>A particle of mass 0.5 kg is attached to one end of a light inextensible string of length 1.4 m, whose other end is fixed at O. A small smooth peg is fixed 0.95 m vertically below O. The particle is held with the string taut and horizontal, and released from rest. When the string reaches the vertical it meets the peg, and the particle then moves in a circle about the peg.</p>
+    <div class="q" data-answers="5.24" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the speed of the particle at its lowest point, in metres per second. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The particle falls the whole length of the string. The string does no work.</li></ol>
+      <ul class="wrong">
+        <li data-if="27.4;27.44">That is the speed squared. Take the square root.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:u^2=2*9.8*1.4=27.44}, so {m:u=5.2383} metres per second, which is 5.24 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for energy with a fall of 1.4 m</li><li><b>A1</b> for 5.24</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Show that the particle describes complete circles about the peg. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>The radius of the new circle is the part of the string below the peg.</li><li>Compare {m:u^2} with {m:5 g r} for that radius. The speed does not change when the string meets the peg.</li></ol>
+      <div class="solution">
+        <p>The new radius is {m:1.4-0.95=0.45} m. The peg is smooth and the string pulls at a right angle to the motion, so the speed squared stays {m:u^2=27.44}. {m:5 g r=5*9.8*0.45=22.05} and {m:27.44>=22.05}, so the string stays taut all the way round the peg.</p>
+        <ul class="markscheme"><li><b>B1</b> for the new radius 0.45 m, with the speed unchanged</li><li><b>M1</b> for the condition {m:u^2>=5 g r}</li><li><b>A1</b> for {m:27.44>=22.05}, so complete circles</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="35.4" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the tension in the string immediately after it meets the peg, in newtons. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>At the lowest point the tension is up and the weight down.</li><li>Use the new radius in {m:T-m g=frac(m u^2, r)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="14.7">That uses the old radius, 1.4 metres. Once the string meets the peg, the particle turns about the peg on a radius of 0.45 metres.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:T=0.5*9.8+frac(0.5*27.44, 0.45)=4.9+30.489=35.389} N, which is 35.4 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:T-m g=frac(m u^2, r)}</li><li><b>M1</b> for using {m:r=0.45}</li><li><b>A1</b> for 35.4</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (9 marks)</h3>
+    <p>A particle hangs on a light inextensible string of length {m:r} from a fixed point O. It is given a horizontal speed {m:u} at its lowest point, where {m:u^2=3.5 g r}.</p>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext"><b>(a)</b> [4 marks] Show that the string goes slack when it makes 120 degrees with the downward vertical. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Find {m:v^2} at angle {m:theta} from energy, and put it into the radial equation.</li><li>Set {m:T=0} N and solve for {m:cos(theta)}.</li></ol>
+      <div class="solution">
+        <p>{m:v^2=u^2-2 g r(1-cos(theta))=1.5 g r+2 g r cos(theta)}. Towards O: {m:T=frac(m v^2, r)+m g cos(theta)=1.5 m g+3 m g cos(theta)}. {m:T=0} N when {m:cos(theta)=-0.5}, so {m:theta=120} degrees.</p>
+        <ul class="markscheme"><li><b>M1</b> for energy with the height {m:r(1-cos(theta))}</li><li><b>M1</b> for the radial equation with {m:m g cos(theta)}</li><li><b>M1</b> for setting {m:T=0} N</li><li><b>A1</b> for {m:cos(theta)=-0.5}, 120 degrees, with correct working</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1.98" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Given that {m:r=0.8}, find the speed of the particle when the string goes slack, in metres per second. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>At the slack point {m:T=0} N, so {m:v^2=-g r cos(theta)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.92">That is {m:v^2}. Take the square root.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:v^2=9.8*0.8*0.5=3.92}, so {m:v=1.9799} metres per second, which is 1.98 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:v^2=-g r cos(theta)} or energy</li><li><b>A1</b> for 1.98</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1.35" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] For the same string, find the greatest height above the lowest point that the particle reaches, in metres. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the height of the slack point above the lowest point.</li><li>The velocity there makes 60 degrees with the horizontal. Find how much higher its vertical part takes it.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.40;1.4">That uses the whole speed at the slack point. Only the vertical part, {m:v sin(60deg)}, becomes zero at the greatest height.</li>
+      </ul>
+      <div class="solution">
+        <p>The slack point is {m:0.8(1+0.5)=1.2} m above the lowest point. The vertical part of the velocity squared is {m:3.92*sin^2(60deg)=2.94}, which rises {m:frac(2.94, 19.6)=0.15} m more. The greatest height is {m:1.2+0.15=1.35} m, which is 1.35 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>B1</b> for the slack point 1.2 m above the lowest point</li><li><b>M1</b> for the rise from the vertical part of the velocity only</li><li><b>A1</b> for 1.35</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Modelling assumptions</h2>
+    <p>Every answer on this page comes from a model: a simplified description of the real situation. Here is what each assumption means, and what changes if it fails.</p>
+    <ul class="tick">
+      <li><b>Particles.</b> Each body is treated as a point, so it goes round a circle of exactly the string&rsquo;s length, and it leaves a sphere at a single point. A real ball has a size, and rolls rather than slides on a real sphere, which changes where it leaves.</li>
+      <li><b>Light inextensible string or light rod.</b> The string has no mass, does not stretch and folds up the moment it is not pulled. A real string has some mass and stiffness, so it does not go slack quite so suddenly.</li>
+      <li><b>Smooth sphere or track.</b> The reaction is at a right angle to the surface, so it does no work. Friction would take energy away and the particle would leave later.</li>
+      <li><b>No air resistance.</b> Only the weight does work while the particle is on the circle, and only the weight acts after it leaves, so its path is a parabola. Real air slows it a little.</li>
+      <li><b>A fixed centre and a fixed peg.</b> The point O and any peg do not move, so the string&rsquo;s pull stays at a right angle to the motion.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>The circle demands a force.</b> The radial equation tells us what force towards the centre the circle needs at each point: whatever the weight&rsquo;s radial part does not supply, the string, rod or surface must. A string that would need to push to supply it cannot, so the particle stops following the circle at the first point where the needed tension reaches zero. A surface that would need to pull cannot either, and the particle leaves it where the reaction reaches zero.</li>
+      <li><b>Why checking the highest point is enough.</b> The tension is {m:frac(m u^2, r)-m g(2-3 cos(theta))}, smallest where {m:cos(theta)} is smallest, at the top. There the speed is least, so the circle needs the least force, and the weight points straight at the centre, so it helps the most. If the tension is not negative at the top, it is not negative anywhere.</li>
+      <li><b>Why a rod only needs speed.</b> A rod can push or pull, so any force the circle demands can be supplied. The particle stays on the circle; energy alone decides whether it gets over the top.</li>
+      <li><b>Why the slack point is above the centre.</b> Below the centre the weight&rsquo;s radial part points away from {m:O}, so the string must supply all of {m:frac(m v^2, r)} and more. Only above the centre can the weight supply part of the turning, and only there can the string&rsquo;s share fall to zero.</li>
+      <li><b>Why the particle becomes a projectile.</b> Once the string or the surface pushes or pulls no more, the only force is the weight. The particle keeps the velocity it had, along the tangent, and moves as any projectile does.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Using {m:w=0} at the top for a string. That is the rod condition; a string needs {m:w^2>=g r}.</li>
+      <li>Using {m:T=0} N at the top for a rod. A rod can push, so it only needs some speed at the top.</li>
+      <li>Assuming the string goes slack at the top, or level with the centre. Find where {m:T=0} N.</li>
+      <li>Assuming that after going slack the particle falls straight down or stops. It is a projectile, launched along the tangent.</li>
+      <li>Drawing the reaction inwards on the outside of a sphere. It points out.</li>
+      <li>Quoting {m:cos(phi)=frac(2, 3)} for a particle that does not start from rest at the top.</li>
+      <li>Finding the greatest height after leaving with the whole speed, not the vertical part.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>The &ldquo;does it stay on the track&rdquo; condition is a first example of a constraint that can switch off: a support that pushes only while it is needed. Many engineering dynamics and robotics modules develop this idea as contact and loss of contact. Rollercoaster and vehicle design often use it directly, and applied mathematics courses may return to it with the phase diagram of a pendulum.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="leaving-the-circle">
+      <li><label><input type="checkbox"> say what a string, a rod, a track and a sphere can do, and what that means for the motion</label></li>
+      <li><label><input type="checkbox"> find the critical speed for a rod or a bead from energy alone</label></li>
+      <li><label><input type="checkbox"> explain why a string needs w² ≥ gr at the top, and show that u² ≥ 5gr</label></li>
+      <li><label><input type="checkbox"> find the angle at which a string goes slack, and the speed and height there</label></li>
+      <li><label><input type="checkbox"> decide whether a particle oscillates, goes slack or goes round</label></li>
+      <li><label><input type="checkbox"> find where a particle leaves the outside of a smooth sphere, from rest or with a speed at the top</label></li>
+      <li><label><input type="checkbox"> treat the particle as a projectile after it leaves, and find its greatest height</label></li>
+      <li><label><input type="checkbox"> work backwards from where it leaves to the launch speed</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
