@@ -78,7 +78,7 @@ const typed = questions.filter((q) => q.keys !== null);
 // the regions used more than once
 const examOne = under((x) => x ** 1.5, 0, 4);
 const examTwo = under(Math.sin, 0, Math.PI);
-const examThree = under((x) => 4 - x * x, 0, 2);
+const examThree = under((x) => 16 - x * x, 0, 4);
 const examFourYBar = (k) => centroid((x) => k * x, (x) => x * x, 0, k).yBar;
 const examFourK = solve(examFourYBar, 3.6, 0.5, 6);
 
@@ -88,7 +88,7 @@ const CASES = [
   { q: 'Work out int(0, 3) x^2 dx', keys: [integrate((x) => x * x, 0, 3)], wrongs: [27] },
   { q: 'One has area 6 square metres', keys: [(6 * 1 + 2 * 7) / 8], wrongs: [(1 + 7) / 2] },
   { q: 'int(0, 2) (3x^2+1) dx', keys: [integrate((x) => 3 * x * x + 1, 0, 2)], wrongs: [integrate((x) => 3 * x * x, 0, 2)] },
-  { q: 'int(0, pi) sin x dx', keys: [integrate(Math.sin, 0, Math.PI)], wrongs: [-integrate(Math.sin, 0, Math.PI)] },
+  { q: 'int(0, frac(pi, 2)) sin x dx', keys: [integrate(Math.sin, 0, Math.PI / 2)], wrongs: [-integrate(Math.sin, 0, Math.PI / 2)] },
   // lesson 1
   { q: 'three rectangular strips, each 2 metres wide', keys: [stripXBar([[10, 1], [6, 3], [4, 5]])], wrongs: [3] },
   { q: 'under y = x&sup2; + 1 from x = 0 to x = 3', keys: [stripXBar(midpointStrips((x) => x * x + 1, 0, 3, 3))], sig: true, wrongs: [1.5] },
@@ -106,7 +106,7 @@ const CASES = [
   { q: 'under y = 3 + x from x = 0 to x = 3', keys: [under((x) => 3 + x, 0, 3).yBar], sig: true, wrongs: [yBarWithoutHalf((x) => 3 + x, ground, 0, 3)] },
   // lesson 5
   { q: 'under y = 3x &minus; x&sup2;', keys: [under((x) => 3 * x - x * x, 0, 3).yBar], wrongs: [yBarWithoutHalf((x) => 3 * x - x * x, ground, 0, 3)] },
-  { q: 'under y = 4x &minus; x&sup2;', keys: [Math.hypot(under((x) => 4 * x - x * x, 0, 4).xBar, under((x) => 4 * x - x * x, 0, 4).yBar)], sig: true, wrongs: [under((x) => 4 * x - x * x, 0, 4).xBar + under((x) => 4 * x - x * x, 0, 4).yBar] },
+  { q: 'under y = 5x &minus; x&sup2;', keys: [Math.hypot(under((x) => 5 * x - x * x, 0, 5).xBar, under((x) => 5 * x - x * x, 0, 5).yBar)], sig: true, wrongs: [under((x) => 5 * x - x * x, 0, 5).xBar + under((x) => 5 * x - x * x, 0, 5).yBar] },
   // lesson 6
   { q: 'between y = x&sup2; and y = x&sup3;', keys: [centroid((x) => x * x, (x) => x ** 3, 0, 1).xBar], wrongs: [0.5, centroid((x) => x * x, (x) => x ** 3, 0, 1).momentY / 1] },
   { q: 'between the line y = 9 and the curve', keys: [centroid(() => 9, (x) => x * x, 0, 3).yBar], wrongs: [yBarHalfSquareOfDifference(() => 9, (x) => x * x, 0, 3)] },
@@ -116,13 +116,13 @@ const CASES = [
   { q: 'semicircle of radius 4 metres', keys: [under((x) => Math.sqrt(Math.max(0, 16 - x * x)), -4, 4).yBar], sig: true, wrongs: [yBarWithoutHalf((x) => Math.sqrt(Math.max(0, 16 - x * x)), ground, -4, 4)] },
   // flip it
   { q: 'The x-coordinate of its centre of mass is 4.5', keys: [solve((a) => under((x) => x * x, 0, a).xBar, 4.5, 1, 20)], wrongs: [2 * 4.5] },
-  { q: 'under y = k&radic;x from x = 0 to x = 4', keys: [solve((k) => under((x) => k * Math.sqrt(x), 0, 4).yBar, 1.5, 0.1, 10)], wrongs: [solve((k) => yBarWithoutHalf((x) => k * Math.sqrt(x), ground, 0, 4), 1.5, 0.1, 10)] },
+  { q: 'under y = k&radic;x from x = 0 to x = 16', keys: [solve((k) => under((x) => k * Math.sqrt(x), 0, 16).yBar, 4.5, 0.1, 10)], wrongs: [solve((k) => yBarWithoutHalf((x) => k * Math.sqrt(x), ground, 0, 16), 4.5, 0.1, 10)] },
   { q: 'The x-coordinate of its centre of mass is 3. Find a', keys: [solve((a) => under(Math.sqrt, 0, a).xBar, 3, 1, 20)], wrongs: [2 * 3] },
   // mixed review
   { q: 'under y = &radic;x from x = 1 to x = 4', keys: [under(Math.sqrt, 1, 4).xBar], sig: true, wrongs: [2.5] },
   { q: 'under y = e<sup>x</sup>', keys: [under(Math.exp, 0, 1).yBar], sig: true, wrongs: [yBarWithoutHalf(Math.exp, ground, 0, 1)] },
   { q: 'between the line y = 1 and the curve', keys: [centroid(() => 1, (x) => x * x, -1, 1).yBar], wrongs: [yBarHalfSquareOfDifference(() => 1, (x) => x * x, -1, 1)] },
-  { q: 'The y-coordinate of its centre of mass is 2.7', keys: [solve((a) => under((x) => x * x, 0, a).yBar, 2.7, 0.5, 10)], sig: false, wrongs: [threeSignificantFigures(solve((a) => yBarWithoutHalf((x) => x * x, ground, 0, a), 2.7, 0.5, 10))], wrongsAreText: true },
+  { q: 'The y-coordinate of its centre of mass is 14.7', keys: [solve((a) => under((x) => x * x, 0, a).yBar, 14.7, 0.5, 20)], sig: false, wrongs: [threeSignificantFigures(solve((a) => yBarWithoutHalf((x) => x * x, ground, 0, a), 14.7, 0.5, 20))], wrongsAreText: true },
   // exam question 1
   { q: '[2 marks] Find the area of the lamina', keys: [examOne.area], wrongs: [4 ** 2.5] },
   { q: 'Find the x-coordinate of the centre of mass of the lamina, in metres, to 3 significant figures', keys: [examOne.xBar], sig: true, wrongs: [2] },
@@ -131,7 +131,7 @@ const CASES = [
   { q: 'Find the area under the sine curve', keys: [examTwo.area], wrongs: [0] },
   { q: 'by symmetry. Find the y-coordinate', keys: [examTwo.yBar], sig: true, wrongs: [2 * examTwo.yBar] },
   // exam question 3
-  { q: '[3 marks] Find the x-coordinate of the centre of mass of the lamina, in metres. Type the answer exactly', keys: [examThree.xBar], wrongs: [1] },
+  { q: '[3 marks] Find the x-coordinate of the centre of mass of the lamina, in metres. Type the answer exactly', keys: [examThree.xBar], wrongs: [2] },
   { q: 'height of the centre of mass above the x-axis', keys: [examThree.yBar], wrongs: [2 * examThree.yBar] },
   { q: 'hung freely from O', keys: [degrees(Math.atan2(examThree.yBar, examThree.xBar))], sig: true, wrongs: [degrees(Math.atan2(examThree.xBar, examThree.yBar))] },
   // exam question 4
@@ -192,7 +192,7 @@ test('every multiple-choice question has one right option, a reason on each wron
 });
 
 test('the spot-the-mistake corrections are the recomputed values', () => {
-  assert.equal(exactText(under((x) => x * x, 0, 2).xBar), '1.5');
+  assert.equal(exactText(under((x) => x * x, 0, 8).xBar), '6');
   const beth = under((x) => x + 1, 0, 2);
   assert.equal(threeSignificantFigures(2 * beth.yBar), '2.17');
   assert.equal(threeSignificantFigures(beth.yBar), '1.08');
@@ -203,7 +203,7 @@ test('the spot-the-mistake corrections are the recomputed values', () => {
   const dev = under((x) => x ** 3, 0, 1);
   assert.equal(exactText((5 * dev.momentY) / dev.area), '4');
   assert.equal(exactText(dev.xBar), '0.8');
-  for (const text of ['frac(26, 3)', '2.17', '1.08', 'frac(32, 3)', '2.67', '1.33', '0.8']) assert.ok(page.includes(text), text);
+  for (const text of ['frac(26, 3)', '2.17', '1.08', 'frac(32, 3)', '2.67', '1.33', '0.8', 'frac(512, 3)', '1024']) assert.ok(page.includes(text), text);
 });
 
 // ---- the faded examples ----------------------------------------------------------------------------------------
@@ -339,7 +339,7 @@ test('the figures are drawn from the curves the page states', () => {
   // a figure on a question carries no centre of mass and no answer
   const questionFigure = FIGURES['centre-of-mass-integration-q-exam']();
   assert.doesNotMatch(questionFigure, /data-mark=|lamina-mark/);
-  assert.ok(onCurve(pointsOf(questionFigure)[0], (x) => 4 - x * x));
+  assert.ok(onCurve(pointsOf(questionFigure)[0], (x) => 16 - x * x));
 });
 
 test('every ladder says what to do and prints no evaluated number', () => {
@@ -362,4 +362,24 @@ test('the page keeps the course letters: no P or Q particles, no "book", no "cen
   assert.doesNotMatch(text, /\bbook\b/i);
   assert.doesNotMatch(text, /centrifugal/i);
   assert.doesNotMatch(page, /\{m:[PQ]\}/);
+});
+
+test('the four-strip table, the lesson 2 worked example and the defined letters (batch 7 review)', () => {
+  // the table under the four-strip example is the midpoint strips of y = x^2 / 4
+  const strips = midpointStrips((x) => (x * x) / 4, 0, 4, 4);
+  const table = /<caption>The four strips under y = x squared over 4<\/caption>([\s\S]*?)<\/table>/.exec(page)[1];
+  const cells = [...table.matchAll(/<t[dh][^>]*>([^<]*)<\/t[dh]>/g)].map((m) => m[1]);
+  for (const [area, x] of strips) for (const value of [x, area, area * x]) assert.ok(cells.includes(String(value)), `${value} is in the table`);
+  assert.ok(cells.includes('5.25') && cells.includes('15.5'));
+  // lesson 2: rho = 4, y = 10 - 2x, the strip at x = 3 of width 0.1
+  const height = 10 - 2 * 3;
+  const mass = 4 * height * 0.1;
+  for (const value of [height, height * 0.1, mass, height / 2, mass * 3, mass * (height / 2)]) assert.ok(page.includes(exactText(value)), `${exactText(value)} is printed in the strip example`);
+  // every letter the page uses is defined in its letters paragraph
+  const letters = /<p><b>The letters on this page\.<\/b>([\s\S]*?)<\/p>/.exec(page)[1];
+  for (const letter of ['{m:a_1}', '{m:a_2}', '{m:c}', '{m:t}', '{m:a}', '{m:k}']) assert.ok(letters.includes(letter), `${letter} is defined`);
+  // ladders and messages say "upper limit" and "lower limit"
+  assert.doesNotMatch(page, /top limit|bottom limit/);
+  // the calculator line names the exponential key
+  assert.match(TOPIC_EXTRAS.facts.calculator.use, /exponential key/);
 });

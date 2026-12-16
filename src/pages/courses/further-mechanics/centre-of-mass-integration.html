@@ -16,7 +16,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Mechanics</a> <span aria-hidden="true">/</span> <span>Centre of mass of a lamina by integration</span></nav>
     {page-facts}
     <p><b>Which way is positive?</b> Every position on this page is measured from the origin {m:O}. {m:x} is measured to the right and {m:y} upwards. Every region on this page lies above the x-axis, so every strip has a positive height.</p>
-    <p><b>The letters on this page.</b> {m:O} is the origin and {m:G} is the centre of mass of the whole lamina, with coordinates {m:bar(x)} and {m:bar(y)} (read &ldquo;x bar&rdquo; and &ldquo;y bar&rdquo;) in metres. {m:y} is the height of the curve at {m:x}, so a strip at {m:x} has height {m:y}. {m:delta x} (read &ldquo;delta x&rdquo;) is the width of one thin strip, in metres. {m:rho} (the Greek letter rho) is the mass of each square metre of the lamina, in kilograms per square metre, and {m:M} is the mass of the whole lamina in kilograms. {m:C} is the centre of one strip. {m:a} is the right-hand end of a region, as in &ldquo;from {m:x=0} to {m:x=a}&rdquo;, and {m:k} is a constant number in the equation of a curve or a line, as in {m:y=k x^2}. {m:r} is the radius of a circle, and in lesson 7 {m:b} is the length of the base of a triangle and {m:h} its height. {m:theta} is an angle in degrees. Areas are in square metres. The acceleration due to gravity does not appear on this page: it cancels, as it did for particles.</p>
+    <p><b>The letters on this page.</b> {m:O} is the origin and {m:G} is the centre of mass of the whole lamina, with coordinates {m:bar(x)} and {m:bar(y)} (read &ldquo;x bar&rdquo; and &ldquo;y bar&rdquo;) in metres. {m:y} is the height of the curve at {m:x}, so a strip at {m:x} has height {m:y}. {m:delta x} (read &ldquo;delta x&rdquo;) is the width of one thin strip, in metres. {m:rho} (the Greek letter rho) is the mass of each square metre of the lamina, in kilograms per square metre, and {m:M} is the mass of the whole lamina in kilograms. {m:C} is the centre of one strip. {m:a} is the right-hand end of a region, as in &ldquo;from {m:x=0} to {m:x=a}&rdquo;; when a region starts and ends at other values, {m:a_1} is its left-hand end and {m:a_2} its right-hand end, as in &ldquo;from {m:x=a_1} to {m:x=a_2}&rdquo;. {m:c} is the x-value of a vertical line of symmetry, the line {m:x=c}, and {m:t} is a small distance measured either side of such a line, as in the points {m:1-t} and {m:1+t}. {m:k} is a constant number in the equation of a curve or a line, as in {m:y=k x^2}. {m:r} is the radius of a circle, and in lesson 7 {m:b} is the length of the base of a triangle and {m:h} its height. {m:theta} is an angle in degrees. Areas are in square metres. The acceleration due to gravity does not appear on this page: it cancels, as it did for particles.</p>
     <p><b>Reading the figures.</b> The shaded part is the lamina. An outline rectangle standing in it is a strip, and a dot is the centre of a strip. A cross marks the centre of mass {m:G}.</p>
     {/page-facts}
   </div>
@@ -28,9 +28,9 @@
     <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
     <div class="q" data-answers="9" data-mode="value">
       <p class="qtext">Work out {m:int(0, 3) x^2 dx}. Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>Integrate {m:x^2}: add one to the power and divide by the new power.</li><li>Put in the top limit, then take away the value at the bottom limit.</li></ol>
+      <ol class="ladder"><li>Integrate {m:x^2}: add one to the power and divide by the new power.</li><li>Put in the upper limit, then take away the value at the lower limit.</li></ol>
       <ul class="wrong">
-        <li data-if="27">That is {m:x^3} at the top limit, without dividing by the new power, 3.</li>
+        <li data-if="27">That is {m:x^3} at the upper limit, without dividing by the new power, 3.</li>
       </ul>
       <div class="solution"><p>{m:int(0, 3) x^2 dx=[frac(x^3, 3)]_0^3=frac(27, 3)-0=9}.</p></div>
     </div>
@@ -44,20 +44,20 @@
     </div>
     <div class="q" data-answers="10" data-mode="value">
       <p class="qtext">Work out {m:int(0, 2) (3x^2+1) dx}. Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>Integrate each term on its own. The integral of a constant is the constant times {m:x}.</li><li>Put in the top limit, then take away the value at the bottom limit.</li></ol>
+      <ol class="ladder"><li>Integrate each term on its own. The integral of a constant is the constant times {m:x}.</li><li>Put in the upper limit, then take away the value at the lower limit.</li></ol>
       <ul class="wrong">
         <li data-if="8">That leaves out the integral of the constant 1, which is {m:x}.</li>
       </ul>
       <div class="solution"><p>{m:int(0, 2) (3x^2+1) dx=[x^3+x]_0^2=8+2=10}.</p></div>
     </div>
     <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
-    <div class="q" data-answers="2" data-mode="value">
-      <p class="qtext">Work out {m:int(0, pi) sin x dx}. Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>The integral of {m:sin x} is {m:-cos x}.</li><li>Put in the top limit, then take away the value at the bottom limit. Watch the two minus signs.</li></ol>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">Work out {m:int(0, frac(pi, 2)) sin x dx}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The integral of {m:sin x} is {m:-cos x}.</li><li>Put in the upper limit, then take away the value at the lower limit. Watch the two minus signs.</li></ol>
       <ul class="wrong">
-        <li data-if="-2">That has the sign the wrong way round: the integral of {m:sin x} is {m:-cos x}, not {m:cos x}.</li>
+        <li data-if="-1">That has the sign the wrong way round: the integral of {m:sin x} is {m:-cos x}, not {m:cos x}.</li>
       </ul>
-      <div class="solution"><p>{m:[-cos x]_0^pi=-cos pi-(-cos 0)=1+1=2}.</p></div>
+      <div class="solution"><p>{m:[-cos x]_0^(frac(pi, 2))=-cos(frac(pi, 2))-(-cos 0)=0+1=1}.</p></div>
     </div>
     </details>
   </div>
@@ -81,6 +81,13 @@
       <h3>Worked example: four strips</h3>
       <p>Estimate {m:bar(x)} for the lamina under {m:y=frac(x^2, 4)} from {m:x=0} to {m:x=4}, using four strips 1 metre wide.</p>
       <ol class="steps"><li>The middles of the strips are at {m:x=0.5}, 1.5, 2.5 and 3.5. The heights there are {m:frac(0.5^2, 4)=0.0625}, then 0.5625, 1.5625 and 3.0625. Each strip is 1 metre wide, so its area is its height.</li><li>The total area is {m:0.0625+0.5625+1.5625+3.0625=5.25}.</li><li>The sum of the moments is {m:0.0625*0.5+0.5625*1.5+1.5625*2.5+3.0625*3.5=15.5}.</li><li>{m:bar(x) ~= frac(15.5, 5.25)=2.9524}.</li></ol>
+      <div class="data-region" role="region" aria-label="Table of the four strips" tabindex="0"><table class="data-table"><caption>The four strips under y = x squared over 4</caption><thead><tr><th scope="col">Strip</th><th scope="col">x of its centre (m)</th><th scope="col">Area (m&sup2;)</th><th scope="col">Area times x</th></tr></thead><tbody>
+        <tr><th scope="row">1</th><td>0.5</td><td>0.0625</td><td>0.03125</td></tr>
+        <tr><th scope="row">2</th><td>1.5</td><td>0.5625</td><td>0.84375</td></tr>
+        <tr><th scope="row">3</th><td>2.5</td><td>1.5625</td><td>3.90625</td></tr>
+        <tr><th scope="row">4</th><td>3.5</td><td>3.0625</td><td>10.71875</td></tr>
+        <tr><th scope="row">Total</th><td></td><td>5.25</td><td>15.5</td></tr>
+      </tbody></table></div>
       <p>The estimate is {m:bar(x) ~= 2.95} metres. In lesson 3 the integral gives exactly 3 for this lamina. The four strips are already close, and thinner strips would be closer still. The centre of mass is well to the right of the middle of the interval, 2, because the region is taller on the right.</p>
     </div>
     <div class="worked faded">
@@ -148,6 +155,11 @@
       </ul>
     </div>
     <figure class="figure-lg">{fig:centre-of-mass-integration-six-strips}<figcaption>The same region cut into six strips. Each dot is half way up its strip, so the dots lie well below the curve.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: the mass, centre and moment of one strip</h3>
+      <p>A uniform lamina with {m:rho=4} kilograms per square metre fills the region under {m:y=10-2x}. Find the mass and the centre of the strip at {m:x=3}, of width 0.1 metres, and its moment about each axis.</p>
+      <ol class="steps"><li>The height of the line at {m:x=3} is {m:10-6=4} metres, so the area of the strip is {m:4*0.1=0.4} square metres and its mass is {m:4*0.4=1.6} kilograms.</li><li>Its centre is half way up, at {m:(3, frac(1, 2)*4)=(3, 2)}.</li><li>The moment about the y-axis is the mass times the distance from that axis: {m:1.6*3=4.8} kilogram metres. The moment about the x-axis is the mass times the height of the centre: {m:1.6*2=3.2} kilogram metres.</li></ol>
+    </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>A uniform lamina with {m:rho=5} kilograms per square metre fills the region under {m:y=12-x^2}. Find the mass and the centre of the strip at {m:x=3}, of width 0.1 metres.</p>
@@ -389,13 +401,13 @@
       </ul>
       <div class="solution"><p>The area is {m:[frac(3x^2, 2)-frac(x^3, 3)]_0^3=13.5-9=4.5}. {m:int(0, 3) frac(1, 2)(9x^2-6x^3+x^4) dx=frac(1, 2)(81-121.5+48.6)=4.05}. {m:bar(y)=frac(4.05, 4.5)=0.9} metres.</p></div>
     </div>
-    <div class="q" data-answers="2.56" data-mode="value">
-      <p class="qtext">A uniform lamina fills the region under y = 4x &minus; x&sup2; from x = 0 to x = 4, in metres. Find the distance of its centre of mass from the origin, in metres, to 3 significant figures. Type the number only.</p>
+    <div class="q" data-answers="3.54" data-mode="value">
+      <p class="qtext">A uniform lamina fills the region under y = 5x &minus; x&sup2; from x = 0 to x = 5, in metres. Find the distance of its centre of mass from the origin, in metres, to 3 significant figures. Type the number only.</p>
       <ol class="ladder"><li>Use the line of symmetry of the region for one coordinate, and integration for the other.</li><li>The distance from the origin is the square root of the sum of the squares of the two coordinates.</li></ol>
       <ul class="wrong">
-        <li data-if="3.6">That adds the two coordinates. The distance from the origin is found with Pythagoras.</li>
+        <li data-if="5">That adds the two coordinates. The distance from the origin is found with Pythagoras.</li>
       </ul>
-      <div class="solution"><p>By symmetry {m:bar(x)=2}. The area is {m:[2x^2-frac(x^3, 3)]_0^4=frac(32, 3)}, and {m:int(0, 4) frac(1, 2)(16x^2-8x^3+x^4) dx=frac(256, 15)}, so {m:bar(y)=frac(256, 15) / frac(32, 3)=1.6}. The distance is {m:sqrt(2^2+1.6^2)=sqrt(6.56)=2.5612}, which is 2.56 metres to 3 significant figures.</p></div>
+      <div class="solution"><p>By symmetry {m:bar(x)=2.5}. The area is {m:[frac(5x^2, 2)-frac(x^3, 3)]_0^5=frac(125, 6)}, and {m:int(0, 5) frac(1, 2)(25x^2-10x^3+x^4) dx=frac(625, 12)}, so {m:bar(y)=frac(625, 12) / frac(125, 6)=2.5}. The distance is {m:sqrt(2.5^2+2.5^2)=sqrt(12.5)=3.5355}, which is 3.54 metres to 3 significant figures.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">A uniform lamina fills a region that is symmetric about the y-axis. Which coordinate of its centre of mass needs an integral?</p>
@@ -611,13 +623,13 @@
       </ul>
       <div class="solution"><p>The area is {m:frac(a^3, 3)} and the moment is {m:frac(a^4, 4)}, so {m:bar(x)=frac(3 a, 4)}. {m:frac(3 a, 4)=4.5} gives {m:a=6}.</p></div>
     </div>
-    <div class="q" data-answers="2" data-mode="value">
-      <p class="qtext">A uniform lamina fills the region under y = k&radic;x from x = 0 to x = 4, in metres, where k is a positive constant. The y-coordinate of its centre of mass is 1.5. Find k. Give the answer exactly. Type the number only.</p>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">A uniform lamina fills the region under y = k&radic;x from x = 0 to x = 16, in metres, where k is a positive constant. The y-coordinate of its centre of mass is 4.5. Find k. Give the answer exactly. Type the number only.</p>
       <ol class="ladder"><li>Find the area and the integral of a half times y squared, with k kept as a letter.</li><li>Divide to get y bar in terms of k, set it equal to the value given, and solve.</li></ol>
       <ul class="wrong">
-        <li data-if="1">That leaves out the half in the integral for y bar. Each strip&rsquo;s centre is half way up.</li>
+        <li data-if="1.5">That leaves out the half in the integral for y bar. Each strip&rsquo;s centre is half way up.</li>
       </ul>
-      <div class="solution"><p>The area is {m:k*frac(2, 3)*8=frac(16 k, 3)}. {m:int(0, 4) frac(1, 2) k^2 x dx=4 k^2}. {m:bar(y)=4 k^2 / frac(16 k, 3)=frac(3 k, 4)}, so {m:frac(3 k, 4)=1.5} and {m:k=2}.</p></div>
+      <div class="solution"><p>The area is {m:k*frac(2, 3)*64=frac(128 k, 3)}. {m:int(0, 16) frac(1, 2) k^2 x dx=64 k^2}. {m:bar(y)=64 k^2 / frac(128 k, 3)=frac(3 k, 2)}, so {m:frac(3 k, 2)=4.5} and {m:k=3}.</p></div>
     </div>
     <div class="q" data-answers="5" data-mode="value">
       <p class="qtext">A uniform lamina fills the region under y = &radic;x from x = 0 to x = a, in metres. The x-coordinate of its centre of mass is 3. Find a. Give the answer exactly. Type the number only.</p>
@@ -645,14 +657,14 @@
     <h2>Spot the mistake</h2>
     <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Ali says:</b> the uniform lamina under {m:y=x^2} from {m:x=0} to {m:x=2} has {m:bar(x)=1}, because 1 is half way between the limits. What went wrong?</p>
+      <p class="qtext"><b>Ali says:</b> the uniform lamina under {m:y=x^2} from {m:x=0} to {m:x=8} has {m:bar(x)=4}, because 4 is half way between the limits. What went wrong?</p>
       <ul class="options">
-        <li data-correct>He took the middle of the interval. The region is taller on the right, and the integrals give {m:bar(x)=1.5}</li>
-        <li data-why="The limits are right. The mistake is that x bar is not the middle of the interval: it is the moment divided by the area.">He should have used the limits 0 and 4</li>
-        <li data-why="The middle of the interval is 1, so that is not where he went wrong. He should not have used the middle at all.">The middle of the interval is 2, so {m:bar(x)=2}</li>
+        <li data-correct>He took the middle of the interval. The region is taller on the right, and the integrals give {m:bar(x)=6}</li>
+        <li data-why="The limits are right. The mistake is that x bar is not the middle of the interval: it is the moment divided by the area.">He should have used the limits 0 and 16</li>
+        <li data-why="The middle of the interval is 4, so that is not where he went wrong. He should not have used the middle at all.">The middle of the interval is 8, so {m:bar(x)=8}</li>
       </ul>
-      <ol class="ladder"><li>Is the region the same height on both sides of {m:x=1}?</li><li>Divide the moment by the area.</li></ol>
-      <div class="solution"><p>The area is {m:frac(8, 3)} and the moment is {m:int(0, 2) x^3 dx=4}, so {m:bar(x)=4 / frac(8, 3)=1.5}. The middle of the interval is the answer only for a region that is symmetric about it.</p></div>
+      <ol class="ladder"><li>Is the region the same height on both sides of {m:x=4}?</li><li>Divide the moment by the area.</li></ol>
+      <div class="solution"><p>The area is {m:frac(512, 3)} and the moment is {m:int(0, 8) x^3 dx=1024}, so {m:bar(x)=1024 / frac(512, 3)=6}. The middle of the interval is the answer only for a region that is symmetric about it.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Beth says:</b> for the uniform lamina under {m:y=x+1} from {m:x=0} to {m:x=2}, the area is 4 and {m:int(0, 2) (x+1)^2 dx=frac(26, 3)}, so {m:bar(y)=frac(26, 3) / 4=2.17}. What went wrong?</p>
@@ -692,7 +704,7 @@
     <h2>Check your knowledge: mixed review</h2>
     <div class="q" data-answers="2.66" data-mode="value">
       <p class="qtext">A uniform lamina fills the region under y = &radic;x from x = 1 to x = 4, in metres. Find the x-coordinate of its centre of mass, in metres, to 3 significant figures. Type the number only.</p>
-      <ol class="ladder"><li>The region starts at x = 1, so use 1 as the bottom limit in both integrals.</li><li>Find the area and the moment, then divide.</li></ol>
+      <ol class="ladder"><li>The region starts at x = 1, so use 1 as the lower limit in both integrals.</li><li>Find the area and the moment, then divide.</li></ol>
       <ul class="wrong">
         <li data-if="2.5">That is the middle of the interval. The region is taller on the right, so the centre of mass is further right.</li>
       </ul>
@@ -714,13 +726,13 @@
       </ul>
       <div class="solution"><p>The area is {m:int(-1, 1) (1-x^2) dx=frac(4, 3)}. {m:int(-1, 1) frac(1, 2)(1-x^4) dx=frac(1, 2)(2-0.4)=0.8}. {m:bar(y)=0.8 / frac(4, 3)=0.6} metres.</p></div>
     </div>
-    <div class="q" data-answers="3" data-mode="value">
-      <p class="qtext">A uniform lamina fills the region under y = x&sup2; from x = 0 to x = a, in metres. The y-coordinate of its centre of mass is 2.7. Find a. Give the answer exactly. Type the number only.</p>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">A uniform lamina fills the region under y = x&sup2; from x = 0 to x = a, in metres. The y-coordinate of its centre of mass is 14.7. Find a. Give the answer exactly. Type the number only.</p>
       <ol class="ladder"><li>Find the area and the integral of a half times y squared with a kept as a letter.</li><li>Divide to get y bar in terms of a, set it equal to the value given, and solve.</li></ol>
       <ul class="wrong">
-        <li data-if="2.12">That leaves out the half in the integral for y bar. Each strip&rsquo;s centre is half way up.</li>
+        <li data-if="4.95">That leaves out the half in the integral for y bar. Each strip&rsquo;s centre is half way up.</li>
       </ul>
-      <div class="solution"><p>The area is {m:frac(a^3, 3)} and {m:int(0, a) frac(1, 2) x^4 dx=frac(a^5, 10)}, so {m:bar(y)=frac(3 a^2, 10)}. {m:frac(3 a^2, 10)=2.7} gives {m:a^2=9} and {m:a=3}, as {m:a} is positive.</p></div>
+      <div class="solution"><p>The area is {m:frac(a^3, 3)} and {m:int(0, a) frac(1, 2) x^4 dx=frac(a^5, 10)}, so {m:bar(y)=frac(3 a^2, 10)}. {m:frac(3 a^2, 10)=14.7} gives {m:a^2=49} and {m:a=7}, as {m:a} is positive.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Which of these must be the same in the integral for the area and the integral for the moment?</p>
@@ -799,39 +811,39 @@
       </div>
     </div>
     <h3>Question 3 (9 marks)</h3>
-    <p>A uniform lamina fills the region bounded by the curve {m:y=4-x^2}, the x-axis and the y-axis, for {m:x} from 0 to 2, with lengths in metres. The origin {m:O} is a corner of the lamina.</p>
+    <p>A uniform lamina fills the region bounded by the curve {m:y=16-x^2}, the x-axis and the y-axis, for {m:x} from 0 to 4, with lengths in metres. The origin {m:O} is a corner of the lamina.</p>
     <figure class="figure-lg">{fig:centre-of-mass-integration-q-exam}<figcaption>The lamina of question 3. Its straight edges lie along the axes.</figcaption></figure>
-    <div class="q" data-answers="0.75" data-mode="value" data-marks="3">
+    <div class="q" data-answers="1.5" data-mode="value" data-marks="3">
       <p class="qtext"><b>(a)</b> [3 marks] Find the x-coordinate of the centre of mass of the lamina, in metres. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
       <ol class="ladder"><li>Find the area first.</li><li>Integrate x times y with the same limits and divide.</li></ol>
       <ul class="wrong">
-        <li data-if="1">That is the middle of the interval. The region is taller on the left.</li>
+        <li data-if="2">That is the middle of the interval. The region is taller on the left.</li>
       </ul>
       <div class="solution">
-        <p>The area is {m:[4x-frac(x^3, 3)]_0^2=frac(16, 3)}. The moment is {m:int(0, 2) (4x-x^3) dx=8-4=4}. {m:bar(x)=4 / frac(16, 3)=0.75} metres.</p>
-        <ul class="markscheme"><li><b>B1</b> for the area {m:frac(16, 3)}</li><li><b>M1</b> for {m:int(0, 2) x(4-x^2) dx=4}</li><li><b>A1</b> for 0.75</li></ul>
+        <p>The area is {m:[16x-frac(x^3, 3)]_0^4=frac(128, 3)}. The moment is {m:int(0, 4) (16x-x^3) dx=128-64=64}. {m:bar(x)=64 / frac(128, 3)=1.5} metres.</p>
+        <ul class="markscheme"><li><b>B1</b> for the area {m:frac(128, 3)}</li><li><b>M1</b> for {m:int(0, 4) x(16-x^2) dx=64}</li><li><b>A1</b> for 1.5</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="1.6" data-mode="value" data-marks="3">
+    <div class="q" data-answers="6.4" data-mode="value" data-marks="3">
       <p class="qtext"><b>(b)</b> [3 marks] Find the height of the centre of mass above the x-axis, in metres. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
       <ol class="ladder"><li>Square the bracket, then integrate a half times it.</li><li>Divide by the area from part (a).</li></ol>
       <ul class="wrong">
-        <li data-if="3.2">That leaves out the half: it puts the centre of every strip at its top.</li>
+        <li data-if="12.8">That leaves out the half: it puts the centre of every strip at its top.</li>
       </ul>
       <div class="solution">
-        <p>{m:int(0, 2) frac(1, 2)(16-8x^2+x^4) dx=frac(1, 2)(32-frac(64, 3)+frac(32, 5))=frac(128, 15)}. {m:bar(y)=frac(128, 15) / frac(16, 3)=1.6} metres.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:int frac(1, 2)(4-x^2)^2 dx} with the limits 0 and 2</li><li><b>A1</b> for {m:frac(128, 15)}</li><li><b>A1</b> for 1.6</li></ul>
+        <p>{m:int(0, 4) frac(1, 2)(256-32x^2+x^4) dx=frac(1, 2)(1024-frac(2048, 3)+frac(1024, 5))=frac(4096, 15)}. {m:bar(y)=frac(4096, 15) / frac(128, 3)=6.4} metres.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:int frac(1, 2)(16-x^2)^2 dx} with the limits 0 and 4</li><li><b>A1</b> for {m:frac(4096, 15)}</li><li><b>A1</b> for 6.4</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="64.9" data-mode="value" data-marks="3">
+    <div class="q" data-answers="76.8" data-mode="value" data-marks="3">
       <p class="qtext"><b>(c)</b> [3 marks] The lamina is hung freely from {m:O}. When a lamina hangs freely from a point, its centre of mass is vertically below that point. Find the angle {m:theta} between the edge along the x-axis and the vertical, in degrees, to 3 significant figures. Type the answer, then write the working on paper and open the mark scheme.</p>
       <ol class="ladder"><li>The line from {m:O} to {m:G} is vertical. Draw the right-angled triangle with sides {m:bar(x)} and {m:bar(y)}.</li><li>The angle between the x-axis edge and {m:O G} has the opposite side {m:bar(y)} and the adjacent side {m:bar(x)}.</li></ol>
       <ul class="wrong">
-        <li data-if="25.1">That is the angle between {m:O G} and the y-axis edge: the tangent is the wrong way up.</li>
+        <li data-if="13.2">That is the angle between {m:O G} and the y-axis edge: the tangent is the wrong way up.</li>
       </ul>
       <div class="solution">
-        <p>{m:O G} is vertical, so {m:theta} is the angle between the x-axis and {m:O G}: {m:tan theta=frac(1.6, 0.75)}, and {m:theta=64.885} degrees, which is 64.9 degrees.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:G} vertically below {m:O}</li><li><b>M1</b> for {m:tan theta=frac(bar(y), bar(x))}</li><li><b>A1</b> for 64.9</li></ul>
+        <p>{m:O G} is vertical, so {m:theta} is the angle between the x-axis and {m:O G}: {m:tan theta=frac(6.4, 1.5)}, and {m:theta=76.809} degrees, which is 76.8 degrees.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:G} vertically below {m:O}</li><li><b>M1</b> for {m:tan theta=frac(bar(y), bar(x))}</li><li><b>A1</b> for 76.8</li></ul>
       </div>
     </div>
     <h3>Question 4 (7 marks)</h3>

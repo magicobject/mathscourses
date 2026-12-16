@@ -27,7 +27,7 @@ export const rootCurve = (x) => Math.sqrt(x); // lessons 2 and 3: y = sqrt(x), 0
 export const lineTwoX = (x) => 2 * x; // lesson 6: the upper edge
 export const squareCurve = (x) => x * x; // lesson 6: the lower edge
 export const quarterCircleOfThree = (x) => Math.sqrt(Math.max(0, 9 - x * x)); // lesson 7: radius 3
-export const examThreeCurve = (x) => 4 - x * x; // exam question 3: y = 4 - x^2, 0 <= x <= 2
+export const examThreeCurve = (x) => 16 - x * x; // exam question 3: y = 16 - x^2, 0 <= x <= 4
 
 const FOUR_STRIP_MIDDLES = [0.5, 1.5, 2.5, 3.5];
 const SIX_STRIP_WIDTH = 4 / 6;
@@ -102,9 +102,9 @@ export const FIGURES = {
   // ---- exam question 3 ----
   'centre-of-mass-integration-q-exam': () => lamina({
     id: 'centre-of-mass-integration-q-exam',
-    title: 'The region under y = 4 minus x squared in the first quarter of the axes',
-    desc: 'Axes from 0 to 3 metres across and 0 to 4.5 metres up. The shaded region lies under the curve y = 4 minus x squared, from x = 0, where the curve is 4 metres high, to x = 2, where it meets the x-axis. The straight edges run along the x-axis from O to 2 and the part of the y-axis from O up to 4. No centre of mass is marked.',
-    axes: { xmin: 0, xmax: 3, ymin: 0, ymax: 4.5, step: 0.5, xLabel: 'x (m)', yLabel: 'y (m)' },
-    shapes: [{ kind: 'polygon', points: regionUnder(examThreeCurve, 0, 2), style: 'lamina' }],
+    title: 'The region under y = 16 minus x squared in the first quarter of the axes',
+    desc: 'Axes from 0 to 5 metres across and 0 to 18 metres up. The shaded region lies under the curve y = 16 minus x squared, from x = 0, where the curve is 16 metres high, to x = 4, where it meets the x-axis. The straight edges run along the x-axis from O to 4 and the part of the y-axis from O up to 16. No centre of mass is marked.',
+    axes: { xmin: 0, xmax: 5, ymin: 0, ymax: 18, step: 2, xLabel: 'x (m)', yLabel: 'y (m)' },
+    shapes: [{ kind: 'polygon', points: regionUnder(examThreeCurve, 0, 4), style: 'lamina' }],
   }),
 };

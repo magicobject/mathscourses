@@ -83,7 +83,9 @@ const MIXED_VECTOR = impact(1, 2, [6, -2], [-3, 1], 0.6); // the line of centres
 const EXAM_1_ANGLE = directionOf(impact(1, 2, resolved(1, 35), atRest, 0.25).afterA);
 const EXAM_2_E = 1 - (2 * tan(20)) / tan(60);
 const EXAM_2_FRACTION = (e) => impact(1, 1, resolved(1, 20), atRest, e).energyLost / 0.5;
-const EXAM_3 = impact(3, 1, [5, 1], [-2, 4], 0.5);
+const EXAM_3 = impact(5, 3, [10, 1], [-2, 3], 0.5);
+/** The slip of leaving the across parts out of the energy after the impact but not before. */
+const EXAM_3_ENERGY_SLIP = 0.5 * 5 * (10 ** 2 + 1 ** 2) + 0.5 * 3 * (2 ** 2 + 3 ** 2) - (0.5 * 5 * EXAM_3.afterA[0] ** 2 + 0.5 * 3 * EXAM_3.afterB[0] ** 2);
 const EXAM_4 = impact(0.5, 0.5, resolved(6, 60), [-2, 0], 0.5);
 
 /** sig: the key is rounded to 3 significant figures; otherwise it is exact. wrongs are written as the page writes them. */
@@ -104,7 +106,7 @@ const CASES = [
   { q: 'cos(alpha)=0.8', keys: [alongLine(3, 1, 5 * 0.8, 0, 0.8)[0]], wrongs: [alongLine(3, 1, 5, 0, 0.8)[0]] },
   { q: 'each of mass 2 kilograms collide. Immediately', keys: [alongLine(2, 2, 5, -3, 0.75)[1]], wrongs: [alongLine(2, 2, 5, 3, 0.75)[1]] },
   // lesson 4
-  { q: 'hits it at 12 metres per second', keys: [alongLine(1, 1, 12 * cos(40), 0, 0.7)[1]], sig: true, wrongs: [alongLine(1, 1, 12, 0, 0.7)[1]] },
+  { q: 'hits it at 12 metres per second', keys: [alongLine(1, 1, 12 * cos(36), 0, 0.7)[1]], sig: true, wrongs: [alongLine(1, 1, 12, 0, 0.7)[1]] },
   { q: 'which is at rest, at 9 metres per second', keys: [alongLine(2, 1, 9 * cos(50), 0, 0.5)[0]], sig: true, wrongs: [alongLine(2, 1, 9, 0, 0.5)[0]] },
   { q: 'hits it at 7 metres per second', keys: [7 * sin(28)], sig: true, wrongs: [sf(0.9 * 7 * sin(28))] },
   // lesson 5
@@ -113,7 +115,7 @@ const CASES = [
   // lesson 6
   { q: '2 metres per second along the line of centres and 3.5', keys: [Math.hypot(2, 3.5)], sig: true, wrongs: [2 + 3.5] },
   { q: '1.2 metres per second along', keys: [atan(4 / 1.2)], sig: true, wrongs: [sf(atan(1.2 / 4))] },
-  { q: 'mass 0.6 kilograms is at rest', keys: [0.6 * (2.5 - 0)], wrongs: [0.6 / 2.5] },
+  { q: 'mass 0.6 kilograms is at rest', keys: [0.6 * (2.5 - 0)], wrongs: [sf(2.5 / 0.6)] },
   { q: 'each of mass 0.5 kilograms collide. B is at rest', keys: [Q_ENERGY.energyLost], wrongs: [0.5 * 0.5 * 40 - 0.5 * 0.5 * (Q_ENERGY.afterA[0] ** 2 + Q_ENERGY.afterB[0] ** 2)] },
   // lesson 7
   { q: 'path at 25 degrees to the line of centres. The coefficient of restitution is 0.5', keys: [equalMassAngleAfter(25, 0.5) - 25], sig: true, wrongs: [sf(equalMassAngleAfter(25, 0.5))] },
@@ -130,22 +132,22 @@ const CASES = [
   // mixed review
   { q: 'hits it at 8 metres per second with its path at 50', keys: [alongLine(1, 1, 8 * cos(50), 0, 0.6)[1]], sig: true, wrongs: [alongLine(1, 1, 8, 0, 0.6)[1]] },
   { q: 'mass 3 kilograms hits a smooth sphere B of mass 2 kilograms', keys: [speedOf(MIXED_UNEQUAL.afterA)], sig: true, wrongs: [sf(Math.hypot(MIXED_UNEQUAL.afterA[0], 0.4 * 5 * sin(20)))] },
-  { q: 'path at 40 degrees to the line of centres. The coefficient of restitution is 0.3', keys: [equalMassAngleAfter(40, 0.3) - 40], sig: true, wrongs: [sf(equalMassAngleAfter(40, 0.3))] },
+  { q: 'path at 65 degrees to the line of centres. The coefficient of restitution is 0.35', keys: [equalMassAngleAfter(65, 0.35) - 65], sig: true, wrongs: [sf(equalMassAngleAfter(65, 0.35))] },
   { q: '(&minus;2<b>i</b> + 6<b>j</b>)', keys: [speedOf(MIXED_VECTOR.afterA)], sig: true, wrongs: [sf(0.6 * Math.hypot(2, 6))] },
   // exam question 1 (A of mass m, B of mass 2m at rest)
   { q: 'Given that alpha=35 degrees and e=0.25', keys: [EXAM_1_ANGLE], sig: true, wrongs: [sf(EXAM_1_ANGLE - 35)] },
   { q: 'State the value of e', keys: [0.5], wrongs: [1] },
   // exam question 2
-  { q: 'Find the coefficient of restitution between the spheres', keys: [EXAM_2_E], sig: true, wrongs: [sf(1 - EXAM_2_E)] },
+  { q: 'Find the coefficient of restitution between the spheres', keys: [EXAM_2_E], sig: true, wrongs: [sf(1 - EXAM_2_E), sf(1 - (2 * tan(20)) / tan(40))] },
   { q: 'fraction of the kinetic energy of A', keys: [EXAM_2_FRACTION(EXAM_2_E)], sig: true, wrongs: [sf(1 - EXAM_2_E ** 2)] },
   // exam question 3
-  { q: 'Find the <b>i</b>-component of the velocity of B', keys: [EXAM_3.afterB[0]], wrongs: [impact(3, 1, [5, 1], [2, 4], 0.5).afterB[0]] },
-  { q: 'magnitude of the impulse on B in the impact', keys: [1 * (EXAM_3.afterB[0] - -2)], wrongs: [EXAM_3.afterB[0] - 2] },
-  { q: 'kinetic energy lost in the impact, in joules. Type', keys: [EXAM_3.energyLost], wrongs: [-EXAM_3.energyLost] },
+  { q: 'Find the <b>i</b>-component of the velocity of B', keys: [EXAM_3.afterB[0]], wrongs: [impact(5, 3, [10, 1], [2, 3], 0.5).afterB[0]] },
+  { q: 'magnitude of the impulse on B in the impact', keys: [3 * (EXAM_3.afterB[0] - -2)], wrongs: [3 * (EXAM_3.afterB[0] - 2)] },
+  { q: 'kinetic energy lost in the impact, in joules. Type', keys: [EXAM_3.energyLost], wrongs: [EXAM_3_ENERGY_SLIP] },
   // exam question 4
   { q: 'Find the speed of B immediately after the impact, in metres per second. Type', keys: [speedOf(EXAM_4.afterB)], wrongs: [impact(0.5, 0.5, resolved(6, 60), [2, 0], 0.5).afterB[0]] },
   { q: 'Find the speed of A immediately after the impact, in metres per second. Type', keys: [speedOf(EXAM_4.afterA)], wrongs: [6] },
-  { q: 'direction of motion of A is deflected', keys: [directionOf(EXAM_4.afterA) - 60], sig: true, wrongs: [sf(directionOf(EXAM_4.afterA))] },
+  { q: 'direction of motion of A is deflected', keys: [directionOf(EXAM_4.afterA) - 60], sig: true, wrongs: [sf(directionOf(EXAM_4.afterA)), sf(atan(Math.abs(EXAM_4.afterA[1] / EXAM_4.afterA[0])) - 60)] },
 ];
 
 test('every typed-answer question on the page has a recomputed case, and every case is on the page', () => {
@@ -220,11 +222,12 @@ test('every faded blank is recomputed', () => {
     [sf(asin(2.4 / 6))],
     [sf(10 * cos(52)), sf(10 * sin(52))],
     alongLine(0.5, 0.5, 8, 0, 0.25).map(exactText),
-    [sf(lesson4.afterA[0]), sf(lesson4.afterB[0]), sf(lesson4.afterA[1])],
-    [exactText(lesson5.afterA[0]), exactText(lesson5.afterB[0])],
-    [exactText(Math.hypot(1.5, 3.6)), sf(atan(3.6 / 1.5))],
+    // the faded examples of lessons 4, 5 and 8 are tables: the four "after" cells in reading order
+    [sf(lesson4.afterA[0]), sf(lesson4.afterB[0]), sf(lesson4.afterA[1]), exactText(lesson4.afterB[1])],
+    [exactText(lesson5.afterA[0]), exactText(lesson5.afterB[0]), exactText(lesson5.afterA[1]), exactText(lesson5.afterB[1])],
+    [sf(Math.hypot(1.5, 3.6)), sf(atan(3.6 / 1.5))],
     [sf(directionOf(lesson4.afterA)), sf(directionOf(lesson4.afterA) - 45)],
-    [exactText(lesson8.afterA[0]), exactText(lesson8.afterB[0])],
+    [exactText(lesson8.afterA[1]), exactText(lesson8.afterB[1]), exactText(lesson8.afterA[0]), exactText(lesson8.afterB[0])], // the i row (across) then the j row (along)
     [sf(1 - (2 * tan(40)) / tan(80))],
   ]);
 });
@@ -275,8 +278,8 @@ test('every impact on the page has 0 <= e <= 1, the spheres approaching, and no 
     [1, 4, [5, 2], atRest, 0.25], [1, 2, [6, 0], atRest, 0.5], [0.5, 0.5, [8, 0], atRest, 0.25], [2, 3, [5, 0], atRest, 0.6],
     [1, 1, [5, 2], [-1, 3], 0.5], [2, 1, [3, 2.5], [-3, 0], 0.25], [0.5, 0.5, [6, 2], atRest, 0.5], [1, 1, [8, -3], atRest, 0.75],
     [2, 2, [4, 1], [-2, 2], 0.5], [0.5, 1, [6, 2], atRest, 0.4], [3, 2, resolved(5, 20), atRest, 0.4], [1, 2, [6, -2], [-3, 1], 0.6],
-    [3, 1, [5, 1], [-2, 4], 0.5], [0.5, 0.5, resolved(6, 60), [-2, 0], 0.5], [3, 1, [4, 0], atRest, 0.8], [2, 2, [5, 0], [-3, 0], 0.75],
-    [1, 1, resolved(12, 40), atRest, 0.7], [2, 1, resolved(9, 50), atRest, 0.5], [1, 1, resolved(8, 50), atRest, 0.6],
+    [5, 3, [10, 1], [-2, 3], 0.5], [0.5, 0.5, resolved(6, 60), [-2, 0], 0.5], [3, 1, [4, 0], atRest, 0.8], [2, 2, [5, 0], [-3, 0], 0.75],
+    [1, 1, resolved(12, 36), atRest, 0.7], [2, 1, resolved(9, 50), atRest, 0.5], [1, 1, resolved(8, 50), atRest, 0.6],
   ];
   for (const [massA, massB, before, beforeB, e] of impacts) {
     assert.ok(e >= 0 && e <= 1);
@@ -350,7 +353,9 @@ test('the notation and wording rules of this page', () => {
   assert.doesNotMatch(page.replace(/<[^>]+>/g, ' '), /\bbook\b|centrifugal/i);
   assert.match(page, /the positive direction is from the centre of A towards the centre of B/);
   // the table of components is used in the worked examples (at rest equal, at rest unequal, both moving, vectors)
-  assert.ok((page.match(/<table class="data-table">/g) ?? []).length >= 6);
+  assert.ok((page.match(/<table class="data-table">/g) ?? []).length >= 9);
+  // and the faded examples of lessons 4, 5 and 8 each hold a table of blanks to fill in
+  assert.equal([...page.matchAll(/<div class="worked faded">[\s\S]*?<\/details>/g)].filter((m) => /<table class="data-table">[\s\S]*class="blank"/.test(m[0])).length, 3);
   // the board line: Edexcel, OCR A and OCR MEI (major), A-level only, spheres of the same radius
   assert.match(TOPIC_EXTRAS.facts.examBoards, /A-level content/);
   assert.match(TOPIC_EXTRAS.facts.examBoards, /same radius/);

@@ -29,7 +29,7 @@ test.describe('the oblique impact of spheres page marks answers as it promises',
     const wrong = await answer(page, WHOLE_SPEED, '10.2');
     await expect(wrong).not.toHaveClass(/q-correct/);
     await expect(wrong.locator('.q-feedback')).toContainText('whole speed');
-    await expect(await answer(page, WHOLE_SPEED, '7.81')).toHaveClass(/q-correct/);
+    await expect(await answer(page, WHOLE_SPEED, '8.25')).toHaveClass(/q-correct/);
   });
 
   test('the new angle taken as the deflection is caught', async ({ page }) => {
@@ -64,7 +64,7 @@ test.describe('the oblique impact of spheres page is well formed', () => {
     await page.goto(PAGE_PATH);
     await expect(page.locator('svg.graph-svg[data-figure="obliqueImpact"]')).toHaveCount(4);
     await expect(page.locator('svg.graph-svg[data-figure="obliqueImpact"][data-kind="spheres"]')).toHaveCount(4);
-    await expect(page.locator('table.data-table')).toHaveCount(6);
+    await expect(page.locator('table.data-table')).toHaveCount(9);
   });
 
   test('the page fits a 320px screen with no sideways scroll, light and dark', async ({ page }) => {

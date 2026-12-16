@@ -12,7 +12,7 @@ export const TOPIC_EXTRAS = {
       'al:integration-standard': 'integrating powers, sines and cosines, the reverse chain rule and the square of a sine, which the integrals on this page need',
     },
     examBoards: 'AQA (ME3, A-level only), Edexcel Further Mechanics 2 (3.1, A-level only), OCR A (6.04, A-level only) and OCR MEI (in the major only, MG6 to G10) all have this topic. It is not in Edexcel&rsquo;s AS Further Mechanics 2, and MEI has it in the major only. All seven lessons are on every board that has the topic. Check your own board&rsquo;s specification.',
-    calculator: { use: 'powers, square roots, the pi key, and the inverse tangent key for angles in degrees' },
+    calculator: { use: 'powers, square roots, the pi key, the exponential key (e to the power x), and the inverse tangent key for angles in degrees' },
     accuracyNotes: 'Lengths and coordinates are in metres, areas in square metres, masses in kilograms and angles in degrees. Type a decimal with a point, as in 0.45. Where a question gives no accuracy, the answer is exact. Where it asks for 3 significant figures, keep the unrounded values of the area and the integrals on the calculator until the last step.',
   },
 };
