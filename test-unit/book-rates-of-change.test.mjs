@@ -74,16 +74,16 @@ const exactArea = (fn, from, to) => equalStrips(fn, from, to, 200000); // so man
 
 // ---------- each numeric key, recomputed ----------
 const KEYS = [
-  ['A car travels 150 km in 2.5 hours', () => 150 / 2.5, 0],
+  ['A car travels 130 km in 2.5 hours', () => 130 / 2.5, 0],
   ['passes through the points (2, 3) and (6, 11)', () => gradient([2, 3], [6, 11]), 0],
-  ['parallel sides of 4 cm and 10 cm', () => trapeziaArea([0, 5], [4, 10]), 0],
-  ['Write 45 minutes as a number of hours', () => 45 / 60, 2],
+  ['parallel sides of 7 cm and 13 cm', () => trapeziaArea([0, 5], [7, 13]), 0],
+  ['Write 39 minutes as a number of hours', () => 39 / 60, 2],
   ['the fuel used by a generator', (q) => { const [a, b] = labelledPoints(q); return gradient(a, b); }, 1],
   ['Water drains from a tank', (q) => { const [a, b] = labelledPoints(q); return gradient(a, b); }, 0],
   ['The graph shows a cycle ride', (q) => { const [a, b] = labelledPoints(q); return gradient(a, b) * 60; }, 0],
   ['water runs into the bath between 2 and 6 minutes', (q) => { const [a, b] = labelledPoints(q); return gradient(a, b); }, 0],
   ['At 1 pm a phone battery is at 90%', () => (45 - 90) / (4 - 1), 0],
-  ['after a pump that speeds up is switched on to empty it. Find the average rate of change of the volume between t = 2 and t = 6', (q) => { const [a, b] = labelledPoints(q); return gradient(a, b); }, 0],
+  ['after a pump that speeds up is switched on to empty it. Find the average rate of change of the volume between t = 1 and t = 5', (q) => { const [a, b] = labelledPoints(q); return gradient(a, b); }, 0],
   ['average rate of change of the savings between t = 0 and t = 4', (q) => { const [a, b] = labelledPoints(q); return gradient(a, b); }, 0],
   ['Find the average rate of change of its temperature between 0 and 10 minutes', () => (48 - 80) / (10 - 0), 1],
   ['Find the average speed between t = 3 and t = 5', (q) => { const [a, b] = labelledPoints(q); return gradient(a, b); }, 0],
@@ -91,10 +91,10 @@ const KEYS = [
   ['average rate of change of the savings between t = 4 and t = 8', (q) => { const [a, b] = labelledPoints(q); return gradient(a, b); }, 0],
   ['The tangent at t = 4 is drawn. Find the rate of change of the volume', (q) => { const [a, b] = labelledPoints(q); return gradient(a, b); }, 0],
   ['The tangent at t = 4 is drawn. Find the rate of change of the savings', (q) => { const [a, b] = labelledPoints(q); return gradient(a, b); }, 0],
-  ['Find its average speed between t = 3 and t = 3.1', () => averageRate(distanceSquared, 3, 3.1), 1],
-  ['What number are the average speeds getting close to', () => rateAtPoint(distanceSquared, 3), 0],
+  ['Find its average speed between t = 5 and t = 5.1', () => averageRate(distanceSquared, 5, 5.1), 1],
+  ['What number are the average speeds getting close to', () => rateAtPoint(distanceSquared, 5), 0],
   ['Find the rate of change of the height at t = 2', () => rateAtPoint(ballHeight, 2), 0],
-  ['The tangent at t = 6 is drawn. Find the rate of change of the savings', (q) => { const [a, b] = labelledPoints(q); return gradient(a, b); }, 0],
+  ['The tangent at t = 5 is drawn. Find the rate of change of the savings', (q) => { const [a, b] = labelledPoints(q); return gradient(a, b); }, 0],
   ['Find its acceleration in m/s^2', (q) => { const [point] = labelledPoints(q); return gradient([0, 0], point); }, 0],
   ['Find the gradient of the graph between t = 10 and t = 15', (q) => { const [peak] = labelledPoints(q); return gradient(peak, [15, 0]); }, 0],
   ['Find the distance travelled in these 6 seconds', (q) => { const [top] = labelledPoints(q); return areaUnder([[0, 0], top]); }, 0],
@@ -105,14 +105,14 @@ const KEYS = [
   ['Use trapezia to estimate the total volume of water, in litres.', () => equalStrips(pondFlow, 0, 6, 3), 0],
   ['0, 6, 10, 12 and 12 m/s at 0, 5, 10, 15 and 20 seconds', () => trapeziaArea([0, 5, 10, 15, 20], [0, 6, 10, 12, 12]), 0],
   ['Find the energy used in 12 hours', () => areaUnder([[0, 2], [6, 2], [8, 6], [12, 6]]), 0],
-  ['Each kWh costs 28p', () => (44 * 28) / 100, 2],
+  ['costs 26p for each kWh', () => (44 * 26) / 100, 2],
   ['speed is 2, 4, 6 and 6 m/s at 0, 1, 3 and 6 seconds', () => trapeziaArea([0, 1, 3, 6], [2, 4, 6, 6]), 0],
   ['only 2 strips of width 4', () => equalStrips(speedCurve, 0, 8, 2), 0],
-  ['The total distance is 80 m. Find V', () => { const unknownSpeed = (distance, rise, hold) => distance / (rise / 2 + hold); return unknownSpeed(80, 4, 6); }, 0],
+  ['The total distance is 135 m. Find V', () => { const unknownSpeed = (distance, rise, hold) => distance / (rise / 2 + hold); return unknownSpeed(135, 2, 8); }, 0],
   ['How far from the start is she at 7 seconds', () => 12 + 5 * (7 - 3), 0],
   ['How much is in the account at t = 10', () => 250 + 30 * (10 - 4), 0],
   ['How many seconds does it take to stop', () => 100 / (20 / 2), 0],
-  ['The graph shows s = t^2, with the tangent at t = 2 drawn', (q) => { const [a, b] = labelledPoints(q); return gradient(a, b); }, 0],
+  ['s = 2t^2 metres after t seconds, with the tangent at t = 3 drawn', (q) => { const [a, b] = labelledPoints(q); return gradient(a, b); }, 0],
   ['rises steadily from 3 m/s to 15 m/s in 4 seconds', (q) => { const [start, end] = labelledPoints(q); return areaUnder([start, end]); }, 0],
   ['Find the average rate of change of the height between t = 2 and t = 4', (q) => { const [a, b] = labelledPoints(q); return gradient(a, b); }, 0],
   ['from 0 to 60 km/h in half an hour', (q) => { const [top] = labelledPoints(q); return areaUnder([[0, 0], top]); }, 0],
@@ -142,9 +142,10 @@ for (const [needle, expected, places] of KEYS) {
 }
 
 test('the "Find V" question: the total distance, the speeds and the time agree when the answer is put back', () => {
-  const question = findQuestion('The total distance is 80 m. Find V');
+  const question = findQuestion('The total distance is 135 m. Find V');
   const speed = numberOf(acceptedAnswers(question)[0]);
-  assert.equal(areaUnder([[0, 0], [4, speed], [10, speed]]), 80);
+  assert.equal(areaUnder([[0, 0], [2, speed], [10, speed]]), 135);
+  assert.deepEqual(wrongValues(question), ['67.5', '13.5']); assert.equal(135 / 2, 67.5); assert.equal(135 / 10, 13.5);
 });
 
 test('the stretch question 6 + h is the average speed of s = t squared between 3 and 3 + h, for several h', () => {
@@ -225,11 +226,31 @@ test('the trapezia estimates are too small on curves that bend downwards and too
   assert.deepEqual([...strengthOfMoreStrips].sort((a, b) => b - a), strengthOfMoreStrips, 'more strips, a smaller error');
 });
 
+// ---------- the redrawn chord and tangents (batch 11b): each labelled point is on its curve or its tangent ----------
+test('the chord on the tank curve, and the tangents to the savings and rolling-ball curves, pass through their labelled points', () => {
+  const chord = labelledPoints(findQuestion('between t = 1 and t = 5, in litres per minute'));
+  assert.deepEqual(chord, [[1, 63], [5, 39]]);
+  for (const [t, volume] of chord) assert.equal(tankVolume(t), volume);
+  const ballDistance = (t) => 2 * t * t;
+  for (const [needle, fn, at] of [['The tangent at t = 5 is drawn. Find the rate of change of the savings', savings, 5], ['s = 2t^2 metres after t seconds', ballDistance, 3]]) {
+    const points = labelledPoints(findQuestion(needle));
+    const rate = rateAtPoint(fn, at);
+    assert.equal(points.length, 2, needle);
+    for (const [t, value] of points) assert.ok(Math.abs(fn(at) + rate * (t - at) - value) < 1e-6, `${needle}: (${t}, ${value}) is on the tangent`);
+  }
+  const ball = findQuestion('s = 2t^2 metres after t seconds');
+  assert.ok(wrongValues(ball).includes('18')); assert.equal(ballDistance(3), 18, 'the distance at t = 3, not the speed');
+  const nearFive = findQuestion('What number are the average speeds getting close to');
+  for (const [gap, written] of [[1, 11], [0.5, 10.5], [0.01, 10.01], [0.001, 10.001]]) assert.equal(roundHalfUp(averageRate(distanceSquared, 5, 5 + gap), 3), written, `h = ${gap}`);
+  assert.deepEqual(wrongValues(nearFive), ['10.001']);
+});
+
 // ---------- the mistake-spotting questions and the multiple choice ----------
 test('the spot-the-mistake questions: the corrections are right', () => {
-  assert.equal(averageRate(distanceSquared, 1, 3), 4, 'Mia: (9 - 1) / (3 - 1)');
-  assert.equal(9 / 3, 3, "Mia's wrong working");
-  assert.equal(areaUnder([[0, 0], [6, 8]]), 24, 'Ben: half of 6 x 8');
+  assert.equal(averageRate(distanceSquared, 2, 4), 6, 'Mia: (16 - 4) / (4 - 2)');
+  assert.equal(16 / 4, 4, "Mia's wrong working");
+  assert.equal(areaUnder([[0, 0], [7, 12]]), 42, 'Ben: half of 7 x 12');
+  assert.equal(7 * 12, 84, "Ben's wrong working");
 });
 test('the cooling-tea question: the biggest fall in a 5-minute period is the first', () => {
   const temperatures = [80, 60, 48, 40];
@@ -422,7 +443,7 @@ test('every time, point and speed given in a stem is drawn in its figure (a labe
 
 test('every question that refers to a graph, curve, tangent, chord or strips has a figure, apart from the multiple choice that are about ideas', () => {
   const missing = questions.filter((question) => figuresIn(question.markup).length === 0 && !/data-type="mc"/.test(question.attributes)
-    && /\bthe graph\b|curve|tangent|chord|strips?\b/i.test(plain(stemOf(question))) && !/Stretch: beyond GCSE\. A car is s = t\^2 metres from a junction/.test(plain(stemOf(question))));
+    && /\bthe graph\b|curve|tangent|chord|strips?\b/i.test(plain(stemOf(question))) && !/^Stretch\. A car is s = t\^2 metres from a junction/.test(plain(stemOf(question))));
   assert.deepEqual(missing.map((question) => plain(stemOf(question)).slice(0, 70)), []);
   for (const question of questions.filter((candidate) => /^The graph shows/.test(plain(stemOf(candidate))))) assert.ok(figuresIn(question.markup).length > 0, plain(stemOf(question)).slice(0, 60));
 });
@@ -516,15 +537,15 @@ const modeOf = (question) => /data-mode="(\w+)"/.exec(question.attributes)?.[1] 
 const valueQuestions = questions.filter((question) => /data-answers="/.test(question.attributes) && !/data-type="(?:mc|show)"/.test(question.attributes));
 const typedIsAccepted = (question, typed) => matches(typed, acceptedAnswers(question), modeOf(question), plain(stemOf(question)));
 
-test('the page tells students to type just the number, before the first question, because the answer matcher does not take every spelling of a unit', () => {
-  const boxStart = html.indexOf('Type just the number');
-  assert.ok(boxStart > 0, 'the box says "Type just the number"');
+test('the page tells students to type only the number, before the first question, because the answer matcher does not take every spelling of a unit', () => {
+  const boxStart = html.indexOf('Type only the number');
+  assert.ok(boxStart > 0, 'the box says "Type only the number"');
   assert.ok(boxStart < html.indexOf('<div class="q"'), 'the box comes before the first question');
   assert.doesNotMatch(html, /Always write the units with a rate/, 'the old advice to type units is gone');
 });
 test('every value question whose stem names a unit is covered: the page says to type only the number, or data-answers accepts the unit form', () => {
   const unitInStem = /\bin (?:litres|metres|pounds|kWh|km|m\/s|km\/h|percentage points|&deg;C|seconds|minutes|hours|[a-z]+ per [a-z]+)|\d (?:m\/s|km\/h|kWh|litres|km)\b/;
-  const boxSaysNumberOnly = html.includes('Type just the number');
+  const boxSaysNumberOnly = html.includes('Type only the number');
   const uncovered = valueQuestions.filter((question) => unitInStem.test(stemOf(question)) && !boxSaysNumberOnly && !acceptedAnswers(question).some((answer) => /[a-z]/i.test(answer)));
   assert.deepEqual(uncovered.map((question) => plain(stemOf(question)).slice(0, 60)), []);
   assert.ok(valueQuestions.filter((question) => unitInStem.test(stemOf(question))).length >= 15, 'the rule has questions to apply to');
