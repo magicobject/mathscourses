@@ -866,7 +866,7 @@ A **scaffolding plan** (H topics) has three parts: **Steps** (the small steps th
   - Extra: the ladder worked with moments about the foot and again about the top; two faded ladders; two worked hinge problems and one faded; a worked example where friction is not limiting.
   - Why this works: a rigid body at rest must not start to move in any direction and must not start to turn. "Not move" is two conditions, one for each of two directions. "Not turn" is a third: the moments about any one point balance. Any point will do, because if the forces balance, having zero total moment about one point makes it zero about every point; so we are free to pick the point that removes the forces we do not want.
 
-**31. `work-power-vectors` — Work and power with vectors** (OCR A ◇, MEI major ◇; S, Sonnet)
+**31. `work-power-vectors` — Work and power with vectors** (OCR A only; S, Sonnet)
 - Goals: work done by a constant force **F** over a displacement **d** as **F**·**d**; power as **F**·**v**; kinetic energy from a velocity vector; the work-energy principle in vector problems; a force that does no work (perpendicular to the motion).
 - Roadmap: 1. Work when force and displacement are vectors. 2. Several forces: the work done by the resultant. 3. Kinetic energy from a velocity vector. 4. Power: **F**·**v**. 5. Forces that do no work.
 - Worked and faded: a force in **i** and **j** moving a particle between two points; two forces and the total work; the speed after, from the work-energy principle; the power of a force at an instant from the velocity vector; a force at right angles to the velocity (zero power).

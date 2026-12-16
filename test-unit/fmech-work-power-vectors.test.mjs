@@ -43,12 +43,12 @@ const typed = questions.filter((q) => q.keys !== null);
 
 // the data of the page's scenarios, named so a number is read from one place
 const SCENARIOS = {
-  lesson3Check3: { mass: 1.5, velocity: [2, 2], force: [9, -3], displacement: [2, 2] },
-  lesson3Check2: { mass: 2, velocity: [6, 8], work: 44 },
-  mixedStart: { mass: 2, force: [10, 5], displacement: [2, 6] },
-  examOne: { mass: 3, start: [2, 1], end: [10, 7], force: [6, 3] },
-  examTwo: { force: [6, -4], velocityAt: (t) => [2 * t, 9 - t] },
-  examThree: { mass: 1.5, velocity: [4, -2], forces: [[3, 5], [-1, 2]], displacement: [5, 2], seconds: 2.5 },
+  lesson3Check3: { mass: 1.5, velocity: [2, 2], force: [12, 3], displacement: [6, 3] },
+  lesson3Check2: { mass: 2, velocity: [8, 15], work: 35 },
+  mixedStart: { mass: 2, force: [10, 5], displacement: [4, 2] },
+  examOne: { mass: 3, velocity: [2, 2], start: [2, 1], end: [10, 7], force: [6, 3] },
+  examTwo: { mass: 2, force: [4, 4], velocityAt: (t) => [2 * t, 2 * t - 9] },
+  examThree: { mass: 1.5, velocity: [2, -1], forces: [[4, 5], [-1, -2]], displacement: [8, 2], seconds: 2 },
   examFour: { start: [1, 2], end: [5, 5], work: 8 },
 };
 
@@ -63,47 +63,47 @@ const CASES = [
   { q: 'moves a trolley through a displacement (5<b>i</b> + 12<b>j</b>)', keys: [dot([6, 8], [5, 12])], wrongs: [magnitude([6, 8]) * magnitude([5, 12])] },
   { q: 'from the point with position vector (2<b>i</b> + 7<b>j</b>)', keys: [dot([4, -3], minus([6, 1], [2, 7]))], wrongs: [dot([4, -3], [6, 1]), dot([4, -3], minus([2, 7], [6, 1]))] },
   { q: 'A constant force (&minus;8<b>i</b>', keys: [dot([-8, 5], [3, 2])], wrongs: [8 * 3 + 5 * 2, -dot([-8, 5], [3, 2])] },
-  { q: 'A constant force (12<b>i</b> + 5<b>j</b>)', keys: [angleBetween([12, 5], [3, 4])], sig: true, wrongs: [threeSignificantFigures(dot([12, 5], [3, 4]) / 65), threeSignificantFigures(90 - angleBetween([12, 5], [3, 4]))] },
+  { q: 'A constant force (7<b>i</b> + 24<b>j</b>)', keys: [angleBetween([7, 24], [9, 12])], sig: true, wrongs: [threeSignificantFigures(dot([7, 24], [9, 12]) / 375), threeSignificantFigures(90 - angleBetween([7, 24], [9, 12]))] },
   // lesson 2
   { q: 'Two forces, (8<b>i</b> + <b>j</b>)', keys: [dot(plus([8, 1], [-2, 3]), [2, 5])], wrongs: [dot([8, 1], [2, 5])] },
   { q: 'Three forces act on a particle', keys: [dot(sumOf([[4, -2], [-7, 1], [5, 6]]), [-2, 3])], wrongs: [dot([4, -2], [-2, 3])] },
   { q: 'One of them does 36 joules', keys: [-20 - 36], wrongs: [20 - 36, 20 + 36] },
   // lesson 3
   { q: 'A particle of mass 10 kilograms has velocity', keys: [kineticEnergy(10, [5, -12])], wrongs: [10 * 169, kineticEnergy(10, [5, 0])] },
-  { q: 'The total work done on it is 44 joules', keys: [speedAfter(2, [6, 8], 44)], wrongs: [threeSignificantFigures(Math.sqrt(44)), magnitude([6, 8])] },
-  { q: 'A particle of mass 1.5 kilograms has velocity (2', keys: [speedAfter(1.5, [2, 2], dot([9, -3], [2, 2]))], sig: true, wrongs: [threeSignificantFigures(Math.sqrt((2 * 12) / 1.5)), threeSignificantFigures(magnitude([2, 2]))] },
-  { q: 'changes from (3<b>i</b> + 4<b>j</b>) metres per second to (6', keys: [kineticEnergy(2, [6, 8]) - kineticEnergy(2, [3, 4])], wrongs: [kineticEnergy(2, [6, 0]) - kineticEnergy(2, [3, 0]), 0.5 * 2 * (magnitude([6, 8]) - magnitude([3, 4])) ** 2] },
+  { q: 'The total work done on it is 35 joules', keys: [speedAfter(2, [8, 15], 35)], wrongs: [threeSignificantFigures(Math.sqrt(35)), magnitude([8, 15])] },
+  { q: 'A particle of mass 1.5 kilograms has velocity (2', keys: [speedAfter(1.5, [2, 2], dot([12, 3], [6, 3]))], sig: true, wrongs: [threeSignificantFigures(Math.sqrt((2 * 81) / 1.5)), threeSignificantFigures(magnitude([2, 2]))] },
+  { q: 'of mass 6 kilograms changes from', keys: [kineticEnergy(6, [3, 4]) - kineticEnergy(6, [2, 1])], wrongs: [kineticEnergy(6, [3, 0]) - kineticEnergy(6, [2, 0])] },
   // lesson 4
   { q: 'acts on a body moving with velocity (2<b>i</b> &minus; 3<b>j</b>)', keys: [dot([9, 4], [2, -3])], wrongs: [9 * 2, 9 * 2 + 4 * 3] },
-  { q: 'A resistance force', keys: [dot([-6, -8], [4, 3])], wrongs: [-dot([-6, -8], [4, 3])] },
+  { q: 'A resistance force', keys: [dot([-6, -8], [3, 4])], wrongs: [-dot([-6, -8], [3, 4])] },
   { q: 'when t = 2, in watts', keys: [dot([3, 2], [4 * 2, 10 - 2])], wrongs: [3 * 8 + 2 * 10] },
   { q: 'moves a particle through a displacement (10<b>i</b> + 5<b>j</b>)', keys: [dot([4, 3], [10, 5]) / 5], wrongs: [dot([4, 3], [10, 5]), dot([4, 3], [10, 5]) * 5] },
   // lesson 5
-  { q: 'is pulled by a string with force', keys: [dot(plus([-6, 8], [2, 1]), [4, 3])], wrongs: [magnitude([-6, 8]) * magnitude([4, 3]) + dot([2, 1], [4, 3])] },
+  { q: 'is pulled by a string with force', keys: [dot(plus([-4, 10], [2, 3]), [5, 2])], wrongs: [magnitude([-4, 10]) * magnitude([5, 2]) + dot([2, 3], [5, 2])] },
   { q: 'Two forces, (3<b>i</b> &minus; <b>j</b>)', keys: [dot(plus([3, -1], [4, 1]), [2, 6])], wrongs: [3 * 2 + dot([4, 1], [2, 6])] },
   // flip it
   { q: 'A force (k<b>i</b> &minus; 7<b>j</b>)', keys: [(10 + 7 * 2) / 2], wrongs: [10 / 2, (10 - 7 * 2) / 2] },
   { q: 'A force (4<b>i</b> + 5<b>j</b>) newtons does 6 joules', keys: [(6 - 5 * 2) / 4], wrongs: [6 / 4, (6 + 5 * 2) / 4] },
-  { q: 'A force (3<b>i</b> + 6<b>j</b>) newtons has no power', keys: [(0 - 6 * 2) / 3], wrongs: [(6 * 2) / 3] },
+  { q: 'A force (4<b>i</b> + 6<b>j</b>) newtons has no power', keys: [(0 - 6 * 2) / 4], wrongs: [(6 * 2) / 4] },
   { q: 'has power 24 watts', keys: [(24 + 2 * 3) / 6], wrongs: [24 / 6, (24 - 2 * 3) / 6] },
-  { q: 'starts from rest and is moved through a displacement', keys: [(kineticEnergy(2, [6, 0]) - 2 * 5) / 2], wrongs: [kineticEnergy(2, [6, 0]) / 2, (2 * kineticEnergy(2, [6, 0]) - 2 * 5) / 2] },
+  { q: 'The kinetic energy of a particle rises by 36 joules', keys: [(36 - 2 * 5) / 2], wrongs: [36 / 2, (36 + 2 * 5) / 2] },
   // mixed review
   { q: 'rest. A constant force (10<b>i</b>', keys: [speedAfter(2, [0, 0], dot(SCENARIOS.mixedStart.force, SCENARIOS.mixedStart.displacement))], sig: true, wrongs: ['50.0'] },
   { q: 'Two forces, (5<b>i</b> + <b>j</b>)', keys: [dot(plus([5, 1], [-2, 3]), [4, 2])], wrongs: [dot([5, 1], [4, 2])] },
-  { q: 'A force (k<b>i</b> + 2<b>j</b>) newtons moves a particle', keys: [(20 - 2 * 4) / 3], wrongs: [(20 - 2 * 3) / 5] },
+  { q: 'A force (k<b>i</b> + 2<b>j</b>) newtons moves a particle', keys: [(29 - 2 * 4) / 3], wrongs: [(29 - 2 * 3) / 5] },
   { q: 'of mass 0.5 kilograms changes from', keys: [kineticEnergy(0.5, [6, 3]) - kineticEnergy(0.5, [2, 4])], wrongs: [kineticEnergy(0.5, [6, 0]) - kineticEnergy(0.5, [2, 0])] },
   // exam question 1
   { q: 'Find the work done by the force, in joules. Type', keys: [dot(SCENARIOS.examOne.force, minus(SCENARIOS.examOne.end, SCENARIOS.examOne.start))], wrongs: [dot(SCENARIOS.examOne.force, SCENARIOS.examOne.end)] },
   { q: 'Find the angle between the force and the displacement, in degrees. Type', keys: [angleBetween(SCENARIOS.examOne.force, minus(SCENARIOS.examOne.end, SCENARIOS.examOne.start))], sig: true, wrongs: [threeSignificantFigures(Math.cos((angleBetween(SCENARIOS.examOne.force, [8, 6]) * Math.PI) / 180))] },
-  { q: 'speed of the particle when it reaches the second point', keys: [speedAfter(3, [0, 0], 66)], sig: true, wrongs: ['44.0'] },
+  { q: 'speed of the particle when it reaches the second point', keys: [speedAfter(3, SCENARIOS.examOne.velocity, 66)], sig: true, wrongs: ['6.63', '52.0'] },
   // exam question 2
-  { q: 'power of the force when t = 4', keys: [dot(SCENARIOS.examTwo.force, SCENARIOS.examTwo.velocityAt(4))], wrongs: [dot(SCENARIOS.examTwo.force, [8, 9])] },
-  { q: 'time at which the force has no power', keys: [36 / 16], wrongs: [36 / 8] },
+  { q: 'power of the force when t = 4', keys: [dot(SCENARIOS.examTwo.force, SCENARIOS.examTwo.velocityAt(4))], wrongs: [dot(SCENARIOS.examTwo.force, [8, -9])] },
+  { q: 'time at which the force has no power', keys: [36 / 16], wrongs: [9 / 2] },
   { q: 'power of the force when t = 1', keys: [dot(SCENARIOS.examTwo.force, SCENARIOS.examTwo.velocityAt(1))], wrongs: [-dot(SCENARIOS.examTwo.force, SCENARIOS.examTwo.velocityAt(1))] },
   // exam question 3
   { q: 'by the two forces, in joules. Type', keys: [dot(sumOf(SCENARIOS.examThree.forces), SCENARIOS.examThree.displacement)], wrongs: [dot(SCENARIOS.examThree.forces[0], SCENARIOS.examThree.displacement)] },
-  { q: 'speed of the particle at the end of the displacement', keys: [speedAfter(1.5, [4, -2], 24)], sig: true, wrongs: [threeSignificantFigures(Math.sqrt((2 * 24) / 1.5))] },
-  { q: 'average power of the two forces over the 2.5 seconds', keys: [24 / SCENARIOS.examThree.seconds], wrongs: [24 * SCENARIOS.examThree.seconds] },
+  { q: 'speed of the particle at the end of the displacement', keys: [speedAfter(1.5, SCENARIOS.examThree.velocity, 30)], sig: true, wrongs: [threeSignificantFigures(Math.sqrt((2 * 30) / 1.5))] },
+  { q: 'average power of the two forces over the 2 seconds', keys: [30 / SCENARIOS.examThree.seconds], wrongs: [30 * SCENARIOS.examThree.seconds] },
   // exam question 4
   { q: 'Find the value of k. Type', keys: [(SCENARIOS.examFour.work + 4 * 3) / 4], wrongs: [(SCENARIOS.examFour.work + 4 * 5) / 5] },
   { q: 'Using your value of k', keys: [dot([5, -4], [3, 2])], wrongs: [5 * 3] },
@@ -156,7 +156,7 @@ const fadedBlanks = [...page.matchAll(/<div class="worked faded">([\s\S]*?)<\/de
 test('every faded blank is recomputed', () => {
   const lesson1 = [10 * 3, -4 * 6, dot([10, -4], [3, 6])];
   const lesson2 = dot(plus([5, -3], [2, 8]), [6, 1]);
-  const lesson3Work = dot([3, 2], [2, 3]);
+  const lesson3Work = dot([3, 3], [6, -2]);
   const lesson3Before = kineticEnergy(3, [2, -2]);
   const lesson4 = [7 * 3, -2 * 5, dot([7, -2], [3, 5])];
   const lesson5 = [8 * 3, -6 * 4, dot([8, -6], [3, 4])];
@@ -184,8 +184,8 @@ test('the numbers printed in the examples, solutions and check-lines are the rec
     dot(plus([5, -3], [2, 8]), [6, 1]),
     // lesson 3: the puck, the sledge, the trolley, the particle
     magnitude([6, 8]), kineticEnergy(0.5, [6, 8]), kineticEnergy(12, [-2, 5]), dot([-2, 5], [-2, 5]),
-    dot([6, 4], [4, 4]), kineticEnergy(4, [1, 2]), kineticEnergy(4, [1, 2]) + dot([6, 4], [4, 4]), speedAfter(4, [1, 2], dot([6, 4], [4, 4])),
-    speedAfter(3, [2, -2], dot([3, 2], [2, 3])),
+    dot([6, 2], [5, 5]), kineticEnergy(4, [1, 2]), kineticEnergy(4, [1, 2]) + dot([6, 2], [5, 5]), speedAfter(4, [1, 2], dot([6, 2], [5, 5])),
+    speedAfter(3, [2, -2], dot([3, 3], [6, -2])),
     // lesson 4: the example, the cable car, average power, the body
     dot([2, 6], [3, 1]), dot([14, -5], [2, 4]), dot([5, 3], [12, 8]), dot([5, 3], [12, 8]) / 4, dot([7, -2], [3, 5]),
     // lesson 5: the string, two forces, the force with no power
@@ -193,7 +193,7 @@ test('the numbers printed in the examples, solutions and check-lines are the rec
     // flip it
     dot([4, 3], [4, 5]), (31 - 15) / 4, (24 + 6) / 5,
     // spot the mistake
-    dot([4, 3], [2, 6]), ...minus([5, 8], [1, 2]), dot([3, -1], minus([5, 8], [1, 2])), kineticEnergy(2, [6, 8]),
+    dot([4, 3], [2, 6]), ...minus([5, 8], [1, 2]), dot([3, -1], minus([5, 8], [1, 2])), kineticEnergy(2, [12, 16]),
   ];
   for (const value of printed) {
     const text = typeof value === 'string' ? value : exactText(value);
@@ -206,6 +206,7 @@ test('the numbers printed in the examples, solutions and check-lines are the rec
   assert.equal(dot([8, -6], [3, 4]), 0);
   assert.equal(dot([-6, 8], [4, 3]), 0);
   assert.equal(dot([-4, 3], [6, 8]), 0);
+  assert.equal(dot([-4, 10], [5, 2]), 0);
   assert.equal(dot([-3, 4], [8, 6]), 0);
   assert.equal(dot([3, -1], [4, 1]) , 11);
   // the scalar product spreads over a sum, which both routes in lesson 2 rely on
@@ -213,13 +214,36 @@ test('the numbers printed in the examples, solutions and check-lines are the rec
 });
 
 test('the physics is possible: kinetic energy never goes negative, and the speed squared is never negative', () => {
-  for (const [mass, velocity, work] of [[4, [1, 2], 40], [3, [2, -2], 12], [2, [6, 8], 44], [1.5, [2, 2], 12], [1.5, [4, -2], 24], [3, [0, 0], 66], [2, [0, 0], 50]]) {
+  for (const [mass, velocity, work] of [[4, [1, 2], 40], [3, [2, -2], 12], [2, [8, 15], 35], [1.5, [2, 2], 81], [1.5, [2, -1], 30], [3, [2, 2], 66], [2, [0, 0], 50], [6, [2, 1], 60]]) {
     assert.ok(kineticEnergy(mass, velocity) + work > 0);
   }
+  // F = ma: each set-up that gives a force, a start velocity and a displacement is one the force can really produce.
+  // The displacement is u t + half a t squared with a = F / m, for one time t that fits both components.
+  const displacementAfter = (mass, velocity, force, seconds) => [0, 1].map((axis) => velocity[axis] * seconds + 0.5 * (force[axis] / mass) * seconds ** 2);
+  const setUps = [
+    { name: 'worked example, lesson 3', mass: 4, velocity: [1, 2], force: [6, 2], seconds: 2, displacement: [5, 5] },
+    { name: 'faded example, lesson 3', mass: 3, velocity: [2, -2], force: [3, 3], seconds: 2, displacement: [6, -2] },
+    { name: 'check question, lesson 3', mass: 1.5, velocity: [2, 2], force: [12, 3], seconds: 1, displacement: [6, 3] },
+    { name: 'exam question 1', mass: 3, velocity: SCENARIOS.examOne.velocity, force: SCENARIOS.examOne.force, seconds: 2, displacement: minus(SCENARIOS.examOne.end, SCENARIOS.examOne.start) },
+    { name: 'exam question 3', mass: 1.5, velocity: SCENARIOS.examThree.velocity, force: sumOf(SCENARIOS.examThree.forces), seconds: SCENARIOS.examThree.seconds, displacement: SCENARIOS.examThree.displacement },
+  ];
+  for (const setUp of setUps) {
+    const reached = displacementAfter(setUp.mass, setUp.velocity, setUp.force, setUp.seconds);
+    assert.ok(reached.every((value, axis) => Math.abs(value - setUp.displacement[axis]) < 1e-9), `${setUp.name}: F = ma gives ${reached}`);
+    // the work done is the rise in kinetic energy, so the final speed squared is consistent with v = u + a t
+    const finalVelocity = [0, 1].map((axis) => setUp.velocity[axis] + (setUp.force[axis] / setUp.mass) * setUp.seconds);
+    assert.ok(Math.abs(kineticEnergy(setUp.mass, finalVelocity) - kineticEnergy(setUp.mass, setUp.velocity) - dot(setUp.force, setUp.displacement)) < 1e-9, `${setUp.name}: work-energy`);
+  }
+  // from rest the displacement lies along the force (mixed review question 1)
+  const { force: restForce, displacement: restDisplacement } = SCENARIOS.mixedStart;
+  assert.equal(restForce[0] * restDisplacement[1], restForce[1] * restDisplacement[0]);
+  // exam question 2: the velocity changes by F / m each second, so the one force on the particle is (4, 4) N
+  const { mass: examTwoMass, force: examTwoForce, velocityAt } = SCENARIOS.examTwo;
+  assert.deepEqual(minus(velocityAt(1), velocityAt(0)).map((value) => value * examTwoMass), examTwoForce);
   // the power of the three exam moments follows the expression 16 t - 36 on the page
   for (const t of [1, 2.25, 4]) assert.ok(Math.abs(dot(SCENARIOS.examTwo.force, SCENARIOS.examTwo.velocityAt(t)) - (16 * t - 36)) < 1e-9);
   assert.equal(SCENARIOS.lesson3Check3.mass, 1.5);
-  assert.equal(SCENARIOS.lesson3Check2.work, 44);
+  assert.equal(SCENARIOS.lesson3Check2.work, 35);
 });
 
 // ---- mark schemes, the page's claims, the figures ----------------------------------------------------------------
