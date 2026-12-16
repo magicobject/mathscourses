@@ -1,0 +1,929 @@
+<main class="book strand-fm-centres" data-calc="scientific" data-book-page="topic" data-topic="centre-of-mass-laminas">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Centres of mass and rigid bodies &middot; Part 3</span>
+      <h1>Centre of mass of laminas</h1>
+      <p class="lead">A sheet of metal cut into the shape of a letter L, a wooden plank with a hole drilled through it, a cardboard sign shaped like a house. Each is flat, and each balances on a single point. This page shows how to find that point for a flat shape. You split the shape into pieces whose centres you already know, treat each piece as a particle, and use the method for particles from the last topic. A piece cut out of the shape counts as a piece with negative mass.</p>
+      <p class="where-use"><b>Where you will use this:</b> in hanging and resting bodies, where the centre of mass decides which way a lamina hangs from a corner, and in finding a centre of mass by integration, which is where the standard results on this page come from.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Mechanics</a> <span aria-hidden="true">/</span> <span>Centre of mass of laminas</span></nav>
+    {page-facts}
+    <p><b>Which way is positive?</b> Every position on this page is measured from a stated origin {m:O}. {m:x} is measured to the right and {m:y} upwards, so a point to the left of {m:O} has a negative {m:x} and a point below it has a negative {m:y}. Keep a negative coordinate as a negative number all the way through the working.</p>
+    <p><b>The letters on this page.</b> The corners of a lamina are named {m:A}, {m:B}, {m:C} and {m:D}. {m:O} is the origin and {m:G} is the centre of mass of the whole lamina, with coordinates {m:bar(x)} and {m:bar(y)} (read &ldquo;x bar&rdquo; and &ldquo;y bar&rdquo;) in metres. A piece of a lamina has its own centre, with coordinates {m:x_1} and {m:y_1} for the first piece, {m:x_2} and {m:y_2} for the second, and so on. {m:m} is a mass in kilograms, {m:m_1} and {m:m_2} are the masses of the first and second piece, and {m:M} is the total mass. {m:r} is the radius of a circle in metres, and {m:alpha} is half the angle at the centre of a sector, in radians, so the whole angle is {m:2alpha}. An unknown mass is {m:m}, and an unknown length or coordinate is {m:h} or {m:t}. Areas are in square metres. The acceleration due to gravity does not appear on this page: it cancels, as it did for particles.</p>
+    {/page-facts}
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <div class="key just-enough">
+      <p><b>Just enough of radians.</b> An angle in radians is the length of the arc divided by the radius. One full turn is {m:2 pi} radians, which is about 6.28, so half a turn is {m:pi} and a quarter turn is {m:frac(pi, 2)}. An arc of length 3 metres on a circle of radius 2 metres has an angle of {m:frac(3, 2)=1.5} radians, and in general the arc length is the radius times the angle: {m:s=r theta}. A sector of a circle of radius {m:r} with angle {m:theta} at the centre has area {m:frac(1, 2) r^2 theta}, and a full circle has area {m:pi r^2}. These work only when the angle is in radians, not degrees. The full lesson is <a href="../a-level/radians.html">Radians</a>.</p>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">A particle of mass 2 kilograms is at x = 1 metre and a particle of mass 4 kilograms is at x = 7 metres, both on the x-axis. Find the x-coordinate of their centre of mass, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the moment of each particle about the origin: mass times coordinate.</li><li>Add the moments and divide by the total mass.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That is the mean of the two coordinates, which ignores the masses. The heavier particle pulls the centre of mass towards itself.</li>
+      </ul>
+      <div class="solution"><p>{m:bar(x)=frac(2*1+4*7, 2+4)=frac(30, 6)=5} metres.</p></div>
+    </div>
+    <div class="q" data-answers="30" data-mode="value">
+      <p class="qtext">Work out the area of a triangle with a base of 10 metres and a perpendicular height of 6 metres, in square metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The area of a triangle is half the base times the perpendicular height.</li><li>Multiply the base by the height, then halve.</li></ol>
+      <ul class="wrong">
+        <li data-if="60">That is the base times the height, which is the area of a rectangle. The area of a triangle is half of it.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2)*10*6=30} square metres.</p></div>
+    </div>
+    <div class="q" data-answers="0.5" data-mode="value">
+      <p class="qtext">Work out {m:sin(pi/6)}, where the angle is in radians. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Change the angle from radians to degrees.</li><li>Use the exact value of the sine of that angle.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.866">That is the cosine of {m:pi/6}. The question asks for the sine.</li>
+      </ul>
+      <div class="solution"><p>{m:sin(pi/6)=sin(30deg)=0.5}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="28.3" data-mode="value">
+      <p class="qtext">Work out the area of a circle of radius 3 metres, in square metres, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The area of a circle is {m:pi r^2}.</li><li>Square the radius first, then multiply by {m:pi}.</li></ol>
+      <ul class="wrong">
+        <li data-if="18.8">That is the circumference, {m:2 pi r}. The area is {m:pi r^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:pi*3^2=28.274}, which is 28.3 square metres to 3 significant figures.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>1. Mass goes with area, and symmetry comes first</h2>
+    <p><b>An example first.</b> A sheet of metal of the same thickness all over is 6 metres by 4 metres and has a mass of 48 kilograms. Its area is {m:6*4=24} square metres, so every square metre has a mass of {m:frac(48, 24)=2} kilograms. A piece of 5 square metres has a mass of {m:5*2=10} kilograms. The mass of any piece is the same number times its area.</p>
+    <p>A flat body so thin that its thickness does not matter is called a {term:lamina|lamina}, and a lamina made of the same material all the way through is {term:uniform|uniform}. For a uniform lamina the mass of a piece is in proportion to its area. That means areas can stand in for masses when you find a centre of mass: the number that turns an area into a mass is the same for every piece, so it cancels, in the same way that {m:g} cancelled for particles.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for a uniform lamina, mass is in proportion to area, and the centre of mass lies on any line of symmetry.</p>
+      <ul class="tick">
+        <li>The mass of a piece is its share of the area times the mass of the whole: a piece with a fifth of the area has a fifth of the mass.</li>
+        <li>If the lamina has a line of symmetry, the centre of mass is on that line, because every piece on one side has a matching piece on the other.</li>
+        <li>If it has two lines of symmetry, the centre of mass is where they cross.</li>
+        <li>The centre of mass of a uniform rectangle is where its diagonals cross, the midpoint of a diagonal. The centre of mass of a uniform circle is its centre.</li>
+        <li>The {term:centre-of-mass|centre of mass} is a point in the plane of the lamina. It is found by calculation, and for a lamina of an awkward shape it need not lie on the lamina itself.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the mass of a piece</h3>
+      <p>A uniform rectangular lamina is 5 m by 2 m and has a mass of 20 kg. A rectangular piece 1.5 m by 2 m is cut from it. Find the mass of the piece.</p>
+      <ol class="steps"><li>The area of the whole lamina is {m:5*2=10} square metres, and the area of the piece is {m:1.5*2=3} square metres.</li><li>The mass is in proportion to area, so the piece has {m:frac(3, 10)} of the mass: {m:20*frac(3, 10)=6}.</li></ol>
+      <p>The piece has a mass of 6 kg. Each square metre has a mass of 2 kg, and the piece has 3 of them.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the centre of a rectangle</h3>
+      <p>A uniform rectangular lamina {m:ABCD} has opposite corners {m:A} at {m:(1, 2)} and {m:C} at {m:(9, 8)}, with the coordinates in metres. Find the centre of mass.</p>
+      <ol class="steps"><li>The centre of mass is where the diagonals cross, the midpoint of the diagonal {m:A C}.</li><li>{m:bar(x)=frac(1+9, 2)=5} and {m:bar(y)=frac(2+8, 2)=5}.</li></ol>
+      <p>The centre of mass is at {m:(5, 5)}. The lamina has a line of symmetry through its centre in each direction, and the centre of mass is on both.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A uniform rectangular lamina is 4 m by 3 m and has a mass of 18 kg. A rectangular piece 1 m by 3 m is cut from one end. Find the mass of the piece.</p>
+      <ol class="steps"><li>The area of the whole lamina is {m:4*3=}<span class="blank" data-answers="12">___</span> square metres, and the area of the piece is {m:1*3=}<span class="blank" data-answers="3">___</span> square metres.</li><li>The piece has {m:frac(3, 12)} of the mass, so its mass is {m:18*frac(3, 12)=}<span class="blank" data-answers="4.5">___</span> kilograms.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The areas are 12 and 3 square metres, so the piece has a quarter of the mass: {m:frac(18, 4)=4.5} kilograms.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mass goes with area, and symmetry</h2>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">A uniform rectangular lamina has opposite corners at (&minus;3, 2) and (5, 8), with the coordinates in metres. Find the x-coordinate of its centre of mass, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The centre of mass of a rectangle is the midpoint of a diagonal.</li><li>Use the two x-coordinates only. Keep the sign of the negative one.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That adds the two x-coordinates without halving. The midpoint is half of the sum.</li>
+        <li data-if="4">That is half the width of the rectangle. The question asks for the coordinate of the centre, measured from the origin.</li>
+      </ul>
+      <div class="solution"><p>{m:bar(x)=frac(-3+5, 2)=1} metre.</p></div>
+    </div>
+    <div class="q" data-answers="7.5" data-mode="value">
+      <p class="qtext">A uniform rectangular lamina is 8 metres by 3 metres and has a mass of 30 kilograms. A rectangular piece 4 metres by 1.5 metres is cut from it. Find the mass of the piece, in kilograms. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The mass is in proportion to the area. Find the area of the whole lamina and of the piece.</li><li>The piece has the same share of the mass as it has of the area.</li></ol>
+      <ul class="wrong">
+        <li data-if="15">That uses the ratio of one pair of sides only. The piece is shorter and narrower, so compare the areas.</li>
+      </ul>
+      <div class="solution"><p>The areas are {m:8*3=24} and {m:4*1.5=6} square metres, so the piece has a quarter of the mass: {m:30*frac(6, 24)=7.5} kilograms.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">A uniform lamina has a line of symmetry x = 3 and a line of symmetry y = 4, with the coordinates in metres. Find the distance of its centre of mass from the origin, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The centre of mass is on both lines of symmetry. Where do they cross?</li><li>The distance from the origin to a point is the square root of the sum of the squares of its coordinates.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">That adds the two coordinates. The distance from the origin is found with Pythagoras, from the square root of the sum of the squares.</li>
+      </ul>
+      <div class="solution"><p>The centre of mass is at {m:(3, 4)}. The distance from the origin is {m:sqrt(3^2+4^2)=sqrt(25)=5} metres.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A uniform lamina has exactly one line of symmetry. Which statement is correct?</p>
+      <ul class="options">
+        <li data-correct>The centre of mass is on the line of symmetry, but its position along the line needs more working</li>
+        <li data-why="The centre of mass is on the line, but not usually at its midpoint. Where it lies along the line depends on the shape.">The centre of mass is at the midpoint of the line of symmetry</li>
+        <li data-why="Every piece on one side of the line has a matching piece on the other, so the turning effects balance about the line. The centre of mass is on it even when there is only one line.">The centre of mass is not on the line unless there is a second line of symmetry</li>
+      </ul>
+      <ol class="ladder"><li>Think about a piece of the lamina on one side of the line, and the matching piece on the other side.</li><li>Does a single line of symmetry fix both coordinates?</li></ol>
+      <div class="solution"><p>The matching pieces balance about the line, so the centre of mass is on it. One line fixes only one coordinate, so the other needs the method of the next lessons.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why can areas be used in place of masses when finding the centre of mass of a uniform lamina?</p>
+      <ul class="options">
+        <li data-correct>The mass of every piece is the same number times its area, so that number cancels</li>
+        <li data-why="The lamina does have mass, and every piece has a mass in kilograms. What lets you use areas is that mass is in proportion to area, so the constant of proportion cancels.">A lamina has no mass, so only its area matters</li>
+        <li data-why="An area in square metres and a mass in kilograms are different quantities, and they are not equal. They are in proportion, and the number that links them cancels from the working.">An area in square metres equals the mass in kilograms</li>
+      </ul>
+      <ol class="ladder"><li>Write the mass of each piece as a number times its area.</li><li>What happens to that number when you divide the sum of the moments by the total mass?</li></ol>
+      <div class="solution"><p>If each piece has a mass of {m:k} times its area, then {m:k} is in every moment and in the total mass, and it divides out. This is the same reason that {m:g} cancelled for particles.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>2. Triangles: a third of the way up</h2>
+    <p><b>An example first.</b> A uniform triangular lamina has vertices at {m:(0, 0)}, {m:(6, 0)} and {m:(0, 3)}. A line from a vertex to the midpoint of the opposite side is a {term:median|median}. The median from {m:(0, 0)} goes to the midpoint of the side from {m:(6, 0)} to {m:(0, 3)}, which is {m:(3, 1.5)}. The centre of mass is two thirds of the way along this median from the vertex, at {m:(frac(2, 3)*3, frac(2, 3)*1.5)=(2, 1)}. The mean of the three vertices gives the same point: {m:(frac(0+6+0, 3), frac(0+0+3, 3))=(2, 1)}.</p>
+    {standard-results}
+    <div class="key">
+      <p><b>Key idea:</b> the centre of mass of a uniform triangle is two thirds of the way along each median from its vertex. Three useful forms of the same fact:</p>
+      <ul class="tick">
+        <li>It is the mean of the three vertices: {md:bar(x)=frac(x_1+x_2+x_3, 3)} and {md:bar(y)=frac(y_1+y_2+y_3, 3)}.</li>
+        <li>Its distance from any side is one third of the height of the triangle above that side. It is not at half the height.</li>
+        <li>On each median, it is twice as far from the vertex as from the midpoint of the side.</li>
+        <li>A triangle is not symmetrical in general, so the two coordinates need this result: there is no line of symmetry to use.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:centre-of-mass-laminas-triangle}<figcaption>The triangle of the first worked example. G is the centre of mass, one third of the way up and one third of the way across.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a right-angled triangle</h3>
+      <p>A uniform triangular lamina has vertices at {m:(0, 0)}, {m:(9, 0)} and {m:(0, 6)}, with the right angle at the origin. Find the centre of mass.</p>
+      <ol class="steps"><li>The height above the side along the x-axis is 6 m, so {m:bar(y)=frac(6, 3)=2}.</li><li>The distance from the side along the y-axis is 9 m, so {m:bar(x)=frac(9, 3)=3}.</li><li>As a check, the mean of the vertices gives {m:bar(x)=frac(0+9+0, 3)=3} and {m:bar(y)=frac(0+0+6, 3)=2}.</li></ol>
+      <p>The centre of mass is at {m:(3, 2)}, a third of the way in from each of the two sides that meet at the right angle.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a triangle given by its vertices</h3>
+      <p>A uniform triangular lamina has vertices at {m:(1, 1)}, {m:(7, 4)} and {m:(4, 10)}. Find the centre of mass.</p>
+      <ol class="steps"><li>Add the x-coordinates: {m:1+7+4=12}, so {m:bar(x)=frac(12, 3)=4}.</li><li>Add the y-coordinates: {m:1+4+10=15}, so {m:bar(y)=frac(15, 3)=5}.</li></ol>
+      <p>The centre of mass is at {m:(4, 5)}. The same rule works for any triangle, however it is tilted.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A uniform triangular lamina has vertices at {m:(-1, 1)}, {m:(5, -4)} and {m:(11, 6)}. Find the centre of mass.</p>
+      <ol class="steps"><li>The sum of the x-coordinates is {m:-1+5+11=}<span class="blank" data-answers="15">___</span>, so {m:bar(x)=}<span class="blank" data-answers="5">___</span>.</li><li>The sum of the y-coordinates is {m:1+(-4)+6=}<span class="blank" data-answers="3">___</span>, so {m:bar(y)=}<span class="blank" data-answers="1">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:-1+5+11=15} and {m:1-4+6=3}, so the centre of mass is at {m:(frac(15, 3), frac(3, 3))=(5, 1)}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: triangles</h2>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">A uniform triangular lamina has vertices at (0, 0), (12, 0) and (4, 9), with the coordinates in metres. Find the y-coordinate of its centre of mass, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The y-coordinate of the centre of mass is the mean of the three y-coordinates.</li><li>Add the three y-coordinates and divide by the number of vertices.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.5">That puts the centre of mass at half the height. It is one third of the way up from the base.</li>
+      </ul>
+      <div class="solution"><p>{m:bar(y)=frac(0+0+9, 3)=3} metres, a third of the height of 9 metres.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">A uniform triangular lamina has vertices at (&minus;3, 5), (6, &minus;2) and (9, 6), with the coordinates in metres. Find the x-coordinate of its centre of mass, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Use only the three x-coordinates, and keep the sign of the negative one.</li><li>Add them and divide by the number of vertices.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">That is the sum of the x-coordinates. Divide it by 3, the number of vertices.</li>
+        <li data-if="3">That is the y-coordinate of the centre of mass. The question asks for the x-coordinate.</li>
+      </ul>
+      <div class="solution"><p>{m:bar(x)=frac(-3+6+9, 3)=frac(12, 3)=4} metres.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">A uniform triangular lamina has vertices at (0, 0), (15, 0) and (0, 6), with the coordinates in metres. Find the distance of its centre of mass from the x-axis, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The x-axis is the side of the triangle that is 15 metres long.</li><li>The distance of the centre of mass from a side is a fixed fraction of the height above that side.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is half the height. The centre of mass of a triangle is a third of the way up, not halfway.</li>
+        <li data-if="5">That is the distance of the centre of mass from the y-axis. The question asks for the distance from the x-axis.</li>
+      </ul>
+      <div class="solution"><p>The height above the x-axis is 6 metres, so the distance is {m:frac(6, 3)=2} metres.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">In a uniform triangular lamina {m:A B C} the median from {m:A} is 12 centimetres long. {m:G} is the centre of mass. Find the distance {m:A G}, in centimetres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The centre of mass is a fixed fraction of the way along each median from the vertex.</li><li>Take that fraction of the length of the median.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That is halfway along the median. The centre of mass is two thirds of the way from the vertex.</li>
+        <li data-if="4">That is the distance from the centre of mass to the midpoint of the side, one third of the median. The question asks for the distance from the vertex {m:A}.</li>
+      </ul>
+      <div class="solution"><p>{m:A G=frac(2, 3)*12=8} centimetres.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Where is the centre of mass of a uniform triangular lamina?</p>
+      <ul class="options">
+        <li data-correct>On each median, two thirds of the way from the vertex to the midpoint of the opposite side</li>
+        <li data-why="The midpoint of a median is closer to the vertex than the centre of mass is. The centre of mass is two thirds of the way along, not halfway.">On each median, halfway between the vertex and the midpoint of the opposite side</li>
+        <li data-why="That puts the centre of mass too close to the vertex. It is two thirds of the way from the vertex, which is one third of the way from the midpoint of the side.">On each median, one third of the way from the vertex</li>
+      </ul>
+      <ol class="ladder"><li>Recall what the three medians do.</li><li>Is the centre of mass nearer the vertex or nearer the side?</li></ol>
+      <div class="solution"><p>The centre of mass is two thirds of the way along each median from the vertex, which is one third of the way up from the midpoint of the side.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>3. Sectors and semicircles</h2>
+    <p><b>An example first.</b> A sector of a circle is the shape of a slice of pizza. If the angle at the centre is {m:2alpha} radians, the formulae booklets give the distance of its centre of mass from the centre of the circle, along the line of symmetry. That result is in the box above, and a semicircle is the sector with {m:alpha=pi/2}, because half a turn is {m:pi} radians and {m:2 alpha=pi}. For a semicircle of radius {m:r} the sector result becomes {m:frac(2 r sin(pi/2), 3*(pi/2))=frac(2 r*1, frac(3 pi, 2))=frac(4 r, 3 pi)}, which is about {m:0.42 r}. So the centre of mass of a semicircular lamina is a little less than half the way from the diameter to the arc.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for a sector, put the half angle {m:alpha} in radians into the booklet result.</p>
+      <ul class="tick">
+        <li>The angle at the centre is {m:2alpha}, so {m:alpha} is half the angle. For a sector with an angle of 120 degrees, {m:alpha=frac(pi, 3)}, not {m:frac(2 pi, 3)}.</li>
+        <li>The distance is measured from the centre of the circle, along the line of symmetry. A semicircle is the case {m:alpha=frac(pi, 2)}: its centre of mass is {m:frac(4 r, 3 pi)} from the middle of the diameter.</li>
+        <li>The area of a sector with angle {m:2alpha} is {m:frac(1, 2) r^2*2alpha=r^2 alpha}. A semicircle has area {m:frac(1, 2) pi r^2}.</li>
+        <li>Keep {m:pi} in the working as long as possible. In the moment of a semicircle the {m:pi} cancels, which keeps the numbers neat.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a sector</h3>
+      <p>A uniform sector of a circle has radius 6 m and an angle of {m:frac(2 pi, 3)} at the centre. Find the distance of its centre of mass from the centre of the circle, to 3 significant figures.</p>
+      <ol class="steps"><li>The angle at the centre is {m:2alpha=frac(2 pi, 3)}, so {m:alpha=frac(pi, 3)}.</li><li>The distance is {m:frac(2*6*sin(pi/3), 3*(pi/3))=frac(12*frac(sqrt(3), 2), pi)=frac(6 sqrt(3), pi)=3.3080}.</li></ol>
+      <p>The centre of mass is 3.31 metres from the centre of the circle, on the line of symmetry. This is a little over half of the radius, 6 metres.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a semicircle</h3>
+      <p>Find the distance of the centre of mass of a uniform semicircular lamina of radius 9 m from the middle of its diameter, to 3 significant figures.</p>
+      <ol class="steps"><li>A semicircle has {m:alpha=frac(pi, 2)}, and the distance is {m:frac(4 r, 3 pi)}.</li><li>{m:frac(4*9, 3 pi)=frac(12, pi)=3.8197}.</li></ol>
+      <p>The centre of mass is 3.82 metres from the middle of the diameter, on the line of symmetry. A quick check: {m:frac(4, 3 pi)} is about 0.42, and 0.42 of 9 is about 3.8.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the distance of the centre of mass of a uniform semicircular lamina of radius 15 m from the middle of its diameter, to 3 significant figures.</p>
+      <ol class="steps"><li>The distance is {m:frac(4 r, 3 pi)=frac(4*15, 3 pi)=frac(60, 3 pi)}. Dividing 60 by 3 gives <span class="blank" data-answers="20">___</span> in the numerator.</li><li>So the distance is {m:frac(20, pi)}, which is <span class="blank" data-answers="6.37">___</span> metres to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(60, 3 pi)=frac(20, pi)=6.3662}, which is 6.37 metres to 3 significant figures.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: sectors and semicircles</h2>
+    <div class="q" data-answers="5.09" data-mode="value">
+      <p class="qtext">Find the distance of the centre of mass of a uniform semicircular lamina of radius 12 metres from the middle of its diameter, in metres, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>A semicircle is the sector with {m:alpha=frac(pi, 2)}.</li><li>Put {m:alpha} and the radius into the sector result, and keep {m:pi} on the calculator until the end.</li></ol>
+      <ul class="wrong">
+        <li data-if="16">That leaves {m:pi} out of the denominator. The distance is {m:frac(4 r, 3 pi)}.</li>
+        <li data-if="6">That is half the radius. The centre of mass of a semicircle is nearer the diameter than that.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(4*12, 3 pi)=frac(16, pi)=5.0930}, which is 5.09 metres to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="5.73" data-mode="value">
+      <p class="qtext">A uniform sector of a circle has radius 9 metres and an angle of {m:frac(pi, 3)} at the centre. Find the distance of its centre of mass from the centre of the circle, in metres, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The angle at the centre is {m:2alpha}. Find {m:alpha}.</li><li>Put {m:alpha} in radians and the radius into the sector result, and keep {m:pi} on the calculator until the end.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.96">That puts the whole angle in place of the half angle. The result needs {m:alpha}, half of {m:frac(pi, 3)}.</li>
+      </ul>
+      <div class="solution"><p>{m:alpha=frac(pi, 6)}, so the distance is {m:frac(2*9*sin(pi/6), 3*(pi/6))=frac(9, frac(pi, 2))=frac(18, pi)=5.7296}, which is 5.73 metres to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="25.1" data-mode="value">
+      <p class="qtext">Find the area of a semicircular lamina of radius 4 metres, in square metres, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>A semicircle is half of a circle.</li><li>Find the area of the whole circle first, then halve it.</li></ol>
+      <ul class="wrong">
+        <li data-if="50.3">That is the area of the whole circle. A semicircle is half of it.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2) pi*4^2=8 pi=25.133}, which is 25.1 square metres to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A uniform sector has an angle of 120 degrees at the centre. Which value of {m:alpha}, in radians, goes into the sector result?</p>
+      <ul class="options">
+        <li data-correct>{m:frac(pi, 3)}</li>
+        <li data-why="That is the whole angle at the centre, 120 degrees, in radians. The sector result uses half the angle, called alpha.">{m:frac(2 pi, 3)}</li>
+        <li data-why="The result needs the angle in radians, not degrees. 60 is half of 120 degrees, but it must be changed to radians first.">60</li>
+      </ul>
+      <ol class="ladder"><li>Change 120 degrees to radians, then take half.</li><li>Half of the angle at the centre is {m:alpha}.</li></ol>
+      <div class="solution"><p>120 degrees is {m:frac(2 pi, 3)} radians, and half of it is {m:alpha=frac(pi, 3)}.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>4. Built-up shapes: a particle for each piece</h2>
+    <p><b>An example first.</b> An L-shaped lamina is made of two rectangles. The first runs from {m:(0, 0)} to {m:(8, 2)}, and the second from {m:(0, 2)} to {m:(2, 6)}, with the coordinates in metres. The first has an area of {m:8*2=16} square metres and its centre is at {m:(4, 1)}. The second has an area of {m:2*4=8} square metres and its centre is at {m:(1, 4)}. Treat each rectangle as a particle at its centre, with a mass in proportion to its area, so that the areas stand in for the masses. Then {m:bar(x)=frac(16*4+8*1, 16+8)=frac(72, 24)=3} and {m:bar(y)=frac(16*1+8*4, 16+8)=frac(48, 24)=2}. The centre of mass of the L is at {m:(3, 2)}.</p>
+    <figure class="figure-lg">{fig:centre-of-mass-laminas-l-shape}<figcaption>The L-shape as two rectangles. The crosses marked 1 and 2 are the centres of the pieces, and G is the centre of mass of the whole L.</figcaption></figure>
+    <p>A shape made of simpler pieces like this is a {term:composite-body|composite body}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> split the shape into pieces whose centres you know, put each piece in one row of a table, and treat the rows as particles.</p>
+      <ul class="tick">
+        <li>{md:bar(x)=frac(m_1 x_1+m_2 x_2, m_1+m_2)} and {md:bar(y)=frac(m_1 y_1+m_2 y_2, m_1+m_2)}, where each mass is in proportion to its area, so the areas can be used.</li>
+        <li>Each row gives the area of a piece, the coordinates of its centre, and the area times each coordinate. Add the columns and divide.</li>
+        <li>Measure every coordinate from the same origin. A good origin is a corner of the shape, or the point where the shape has a line of symmetry, because it makes the working shorter.</li>
+        <li>If the shape has a line of symmetry, one coordinate of the centre of mass is already known, and only the other needs a table.</li>
+        <li>The centre of mass of a built-up shape can lie outside the shape, for example in the gap inside a thin L.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:centre-of-mass-laminas-rectangle-triangle}<figcaption>The rectangle and triangle of the next example. The crosses marked 1 and 2 are the centres of the pieces, and G is the centre of mass of the whole shape.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a rectangle with a triangle above it</h3>
+      <p>A uniform lamina is a rectangle 6 m wide and 3 m high, with an isosceles triangle above it. The triangle has the top side of the rectangle as its base and a height of 6 m. Take the origin at the bottom left corner of the rectangle. Find the centre of mass.</p>
+      <div class="data-region" role="region" aria-label="Table of areas, centres and moments" tabindex="0"><table class="data-table"><caption>Areas and moments for a rectangle with a triangle above it</caption><thead><tr><th scope="col">Piece</th><th scope="col">Area (m&sup2;)</th><th scope="col">y (m)</th><th scope="col">Area &times; y</th></tr></thead><tbody>
+        <tr><th scope="row">Rectangle</th><td>{m:6*3=18}</td><td>{m:frac(3, 2)=1.5}</td><td>{m:18*1.5=27}</td></tr>
+        <tr><th scope="row">Triangle</th><td>{m:frac(1, 2)*6*6=18}</td><td>{m:3+frac(6, 3)=5}</td><td>{m:18*5=90}</td></tr>
+        <tr><th scope="row">Total</th><td>{m:36}</td><td></td><td>{m:27+90=117}</td></tr>
+      </tbody></table></div>
+      <ol class="steps"><li>The shape is symmetrical about the vertical line through the middle of the rectangle, so {m:bar(x)=3}.</li><li>The centre of the triangle is a third of its height above its base, which is {m:frac(6, 3)=2} above the top of the rectangle, so at height {m:3+2=5}.</li><li>{m:bar(y)=frac(117, 36)=3.25}.</li></ol>
+      <p>The centre of mass is at {m:(3, 3.25)}. It is a little above the join, because the triangle and the rectangle have the same area, and the triangle&rsquo;s centre is higher up.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a semicircle on a rectangle</h3>
+      <p>A uniform lamina is a rectangle 6 m wide and 4 m high with a semicircle of radius 3 m above it, the diameter of the semicircle being the top side of the rectangle. Find the distance of the centre of mass from the bottom side, to 3 significant figures.</p>
+      <ol class="steps"><li>The rectangle has area {m:6*4=24} and its centre is at height {m:frac(4, 2)=2}, so its moment about the bottom side is {m:24*2=48}.</li><li>The semicircle has area {m:frac(1, 2) pi*3^2=4.5 pi}, and its centre is at height {m:4+frac(4*3, 3 pi)=4+frac(4, pi)}. Its moment is {m:4.5 pi*(4+frac(4, pi))=18 pi+18}, because the {m:pi} cancels in the second part.</li><li>The total area is {m:24+4.5 pi=38.137} and the total moment is {m:48+18 pi+18=122.55}.</li><li>{m:bar(y)=frac(122.55, 38.137)=3.2134}.</li></ol>
+      <p>The centre of mass is 3.21 metres above the bottom side, on the line of symmetry. The semicircle is lighter than the rectangle, so the centre of mass is below the join at 4 metres.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A uniform lamina is made of two rectangles. The first runs from {m:(0, 0)} to {m:(6, 4)}. The second runs from {m:(0, 4)} to {m:(3, 6)}. Find the centre of mass.</p>
+      <div class="data-region" role="region" aria-label="Table of areas, centres and moments" tabindex="0"><table class="data-table"><caption>Areas and moments for the faded example</caption><thead><tr><th scope="col">Piece</th><th scope="col">Area (m&sup2;)</th><th scope="col">x (m)</th><th scope="col">y (m)</th><th scope="col">Area &times; x</th><th scope="col">Area &times; y</th></tr></thead><tbody>
+        <tr><th scope="row">First</th><td>24</td><td>3</td><td>2</td><td><span class="blank" data-answers="72">___</span></td><td>48</td></tr>
+        <tr><th scope="row">Second</th><td>6</td><td>1.5</td><td>5</td><td>9</td><td><span class="blank" data-answers="30">___</span></td></tr>
+        <tr><th scope="row">Total</th><td><span class="blank" data-answers="30">___</span></td><td></td><td></td><td><span class="blank" data-answers="81">___</span></td><td><span class="blank" data-answers="78">___</span></td></tr>
+      </tbody></table></div>
+      <p>So {m:bar(x)=}<span class="blank" data-answers="2.7">___</span> metres and {m:bar(y)=}<span class="blank" data-answers="2.6">___</span> metres.</p>
+      <details class="check-line"><summary>Check my answer</summary><p>The moments are {m:24*3=72}, {m:6*1.5=9}, {m:24*2=48} and {m:6*5=30}. The totals are 30, {m:72+9=81} and {m:48+30=78}, so {m:bar(x)=frac(81, 30)=2.7} and {m:bar(y)=frac(78, 30)=2.6}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: built-up shapes</h2>
+    <figure class="figure-lg">{fig:centre-of-mass-laminas-q-l}<figcaption>For the first question: a uniform lamina made of two rectangles.</figcaption></figure>
+    <div class="q" data-answers="3.375" data-mode="value">
+      <p class="qtext">A uniform lamina is made of two rectangles, as in the figure. The first runs from (0, 0) to (6, 3) and the second from (3, 3) to (6, 5), with the coordinates in metres. Find the x-coordinate of its centre of mass, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the area of each rectangle and the x-coordinate of its centre.</li><li>Add the areas times the x-coordinates, and divide by the total area.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.75">That is the mean of the two centres. The rectangles have different areas, so the larger one counts for more.</li>
+      </ul>
+      <div class="solution"><p>The areas are {m:6*3=18} and {m:3*2=6}, and the centres have x-coordinates 3 and 4.5. {m:bar(x)=frac(18*3+6*4.5, 18+6)=frac(81, 24)=3.375} metres.</p></div>
+    </div>
+    <div class="q" data-answers="3.8" data-mode="value">
+      <p class="qtext">A uniform lamina is a rectangle from (0, 0) to (6, 4) with a right-angled triangle attached to its right-hand side. The triangle has vertices at (6, 0), (6, 4) and (9, 0). Find the x-coordinate of the centre of mass of the whole lamina, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The centre of the triangle is the mean of its three vertices.</li><li>Use the areas of the rectangle and the triangle as the masses.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That is the mean of the two centres. The rectangle has the larger area, so the centre of mass is nearer to it.</li>
+        <li data-if="3.9">That puts the centre of the triangle halfway along its base, at x = 7.5. The centre of a triangle is the mean of its vertices.</li>
+      </ul>
+      <div class="solution"><p>The rectangle has area 24 and its centre is at {m:x=3}. The triangle has area {m:frac(1, 2)*3*4=6} and its centre is at {m:x=frac(6+6+9, 3)=7}. {m:bar(x)=frac(24*3+6*7, 24+6)=frac(114, 30)=3.8} metres.</p></div>
+    </div>
+    <div class="q" data-answers="4.61" data-mode="value">
+      <p class="qtext">A uniform lamina is a rectangle 8 metres wide and 6 metres high with a semicircle of radius 4 metres above it, the diameter of the semicircle being the top side of the rectangle. Find the distance of its centre of mass from the bottom side, in metres, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the area of each piece and the height of its centre above the bottom side.</li><li>The centre of a semicircle is measured from the middle of its diameter, so add the height of the diameter.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.55">That measures the centre of the semicircle from the bottom side instead of from its own diameter. The diameter is 6 metres above the bottom side.</li>
+      </ul>
+      <div class="solution"><p>The rectangle has area 48 and its centre is at height 3. The semicircle has area {m:8 pi=25.133} and its centre is at height {m:6+frac(16, 3 pi)=7.6977}. {m:bar(y)=frac(48*3+25.133*7.6977, 48+25.133)=frac(337.46, 73.133)=4.6144}, which is 4.61 metres to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A uniform right-angled triangular lamina has vertices at (0, 0), (12, 0) and (0, 9). Which row of a table of areas and centres is correct for this triangle?</p>
+      <ul class="options">
+        <li data-correct>Area 54, centre at (4, 3)</li>
+        <li data-why="The area of a triangle is half the base times the height. 108 is the area of the rectangle 12 by 9.">Area 108, centre at (4, 3)</li>
+        <li data-why="The point (6, 4.5) is the centre of the rectangle with the same corners, halfway across and halfway up. The centre of a triangle is a third of the way up and a third of the way across.">Area 54, centre at (6, 4.5)</li>
+      </ul>
+      <ol class="ladder"><li>The area of a triangle is half the base times the perpendicular height.</li><li>The centre of a triangle is the mean of its three vertices.</li></ol>
+      <div class="solution"><p>The area is {m:frac(1, 2)*12*9=54}, and the centre is {m:(frac(0+12+0, 3), frac(0+0+9, 3))=(4, 3)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A thin L-shaped lamina has two long, narrow arms of equal length. Which statement about its centre of mass is correct?</p>
+      <ul class="options">
+        <li data-correct>It can lie outside the lamina, in the gap between the arms</li>
+        <li data-why="The centre of mass is a point found by calculation, and it need not be on the body. For a thin L it falls in the gap inside the corner.">It must lie on the lamina, because the lamina is where the mass is</li>
+        <li data-why="A hole is not needed. The centre of mass of an L with narrow arms already lies in the gap between them.">It can lie outside the lamina only if the lamina has a hole</li>
+      </ul>
+      <ol class="ladder"><li>Where is the centre of mass of two equal narrow arms?</li><li>Think of two particles joined by a light rod.</li></ol>
+      <div class="solution"><p>Each arm acts as a particle at its middle. The centre of mass of the two is halfway between them, which is in the gap inside the L.</p></div>
+    </div>
+    <div class="q" data-answers="5.7" data-mode="value">
+      <p class="qtext">A uniform T-shaped lamina is made of two rectangles. The stem runs from (&minus;1, 0) to (1, 6) and the bar runs from (&minus;3, 6) to (3, 9), with the coordinates in metres. Find the y-coordinate of its centre of mass, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The lamina is symmetrical about the y-axis, so only the y-coordinate needs a table.</li><li>Find the area of the stem and of the bar, and the height of each centre.</li></ol>
+      <ul class="wrong">
+        <li data-if="5.25">That is the mean of the two heights of the centres. The bar has the larger area, so the centre of mass is nearer to it.</li>
+      </ul>
+      <div class="solution"><p>The stem has area {m:2*6=12} and its centre is at height 3. The bar has area {m:6*3=18} and its centre is at height 7.5. {m:bar(y)=frac(12*3+18*7.5, 12+18)=frac(171, 30)=5.7} metres.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>5. A piece cut out, folded or added</h2>
+    <p><b>An example first.</b> Cut a square of side 4 metres from the bottom right corner of a rectangle 8 metres wide and 6 metres high, with the origin at the bottom left corner. The whole rectangle has area {m:8*6=48} and centre {m:(4, 3)}. The piece cut out has area {m:4*4=16} and centre {m:(6, 2)}. The whole is the lamina that is left plus the piece, so the lamina that is left behaves like the whole with a piece of negative area added. The negative area means that the piece is taken away. {m:bar(x)=frac(48*4-16*6, 48-16)=frac(96, 32)=3} and {m:bar(y)=frac(48*3-16*2, 48-16)=frac(112, 32)=3.5}. The centre of mass of what is left is at {m:(3, 3.5)}.</p>
+    <figure class="figure-lg">{fig:centre-of-mass-laminas-notch}<figcaption>The rectangle with a square cut from its bottom right corner. The outline shows the piece that is cut out, and G is the centre of mass of what is left.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> a piece cut out is a piece with negative area, and a body added to a lamina is one more row.</p>
+      <ul class="tick">
+        <li>Put the whole shape in the first row and the piece that was cut out in a second row with a negative area. The total area is what is left.</li>
+        <li>A negative area gives a negative moment: its sign is the opposite of the moment the piece would have had.</li>
+        <li>A particle attached to a lamina is one more row with its own mass. When the lamina has a mass in kilograms, use masses in the table, not areas.</li>
+        <li>A lamina folded over has two layers where it overlaps. Treat each layer as part of the mass: the folded part moves to where it now lies, and the mass stays the same.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a square with a circular hole</h3>
+      <p>A uniform square lamina has corners at {m:(0, 0)} and {m:(10, 10)}. A circular hole of radius 2 m is cut with its centre at {m:(7, 5)}. Find the x-coordinate of the centre of mass of what is left, to 3 significant figures.</p>
+      <div class="data-region" role="region" aria-label="Table of areas, centres and moments" tabindex="0"><table class="data-table"><caption>Areas and moments for a square with a circular hole</caption><thead><tr><th scope="col">Piece</th><th scope="col">Area (m&sup2;)</th><th scope="col">x (m)</th><th scope="col">Area &times; x</th></tr></thead><tbody>
+        <tr><th scope="row">Square</th><td>{m:10*10=100}</td><td>5</td><td>{m:100*5=500}</td></tr>
+        <tr><th scope="row">Hole</th><td>{m:-4 pi=-12.566}</td><td>7</td><td>{m:-4 pi*7=-87.965}</td></tr>
+        <tr><th scope="row">Total</th><td>{m:100-4 pi=87.434}</td><td></td><td>{m:500-87.965=412.035}</td></tr>
+      </tbody></table></div>
+      <ol class="steps"><li>The area of the hole is {m:pi*2^2=4 pi}, taken as negative because it has been removed.</li><li>{m:bar(x)=frac(412.035, 87.434)=4.7126}.</li></ol>
+      <p>The centre of mass is 4.71 metres from the left side. It is to the left of the middle of the square, away from the hole on the right. The square is symmetrical about the line {m:y=5}, so {m:bar(y)=5}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a particle attached to a lamina</h3>
+      <p>A uniform rectangular lamina {m:ABCD} has mass 12 kg, with {m:A} at {m:(0, 0)}, {m:B} at {m:(8, 0)}, {m:C} at {m:(8, 6)} and {m:D} at {m:(0, 6)}. A particle of mass 3 kg is attached at {m:C}. Find the centre of mass of the lamina and the particle together.</p>
+      <ol class="steps"><li>The lamina acts as a particle of mass 12 kg at its centre, {m:(4, 3)}. The total mass is {m:M=12+3=15} kg.</li><li>{m:bar(x)=frac(12*4+3*8, 15)=frac(72, 15)=4.8}.</li><li>{m:bar(y)=frac(12*3+3*6, 15)=frac(54, 15)=3.6}.</li></ol>
+      <p>The centre of mass is at {m:(4.8, 3.6)}, a little towards the corner {m:C} where the particle is.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a folded lamina</h3>
+      <p>A uniform rectangular lamina runs from {m:(0, 0)} to {m:(12, 6)}. The part with {m:x} between 9 and 12 is folded over along the line {m:x=9}, so that it lies over the rest of the lamina. Find the x-coordinate of the centre of mass of the folded lamina.</p>
+      <ol class="steps"><li>The part that stays in place runs from {m:x=0} to {m:x=9}. Its area is {m:9*6=54} and its centre is at {m:x=4.5}.</li><li>The part that is folded had its centre at {m:x=10.5}. Folding reflects it in the line {m:x=9}, so its centre is now at {m:x=9-1.5=7.5}. Its area is {m:3*6=18}.</li><li>{m:bar(x)=frac(54*4.5+18*7.5, 54+18)=frac(378, 72)=5.25}.</li></ol>
+      <p>The centre of mass is at {m:x=5.25}. The total mass has not changed, but it is now spread over a shorter lamina, so the centre of mass has moved to the right of the unfolded value 6.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A uniform rectangular lamina runs from {m:(0, 0)} to {m:(12, 8)}. A square of side 4 m is cut from its bottom right corner, so the piece cut out runs from {m:(8, 0)} to {m:(12, 4)}. Find the centre of mass of what is left.</p>
+      <ol class="steps"><li>The whole rectangle has area {m:12*8=96} and centre {m:(6, 4)}. The piece has area {m:4*4=16} and centre {m:(10, 2)}. What is left has area {m:96-16=}<span class="blank" data-answers="80">___</span>.</li><li>The sum of the x moments is {m:96*6-16*10=}<span class="blank" data-answers="416">___</span>, so {m:bar(x)=}<span class="blank" data-answers="5.2">___</span> metres.</li><li>The sum of the y moments is {m:96*4-16*2=}<span class="blank" data-answers="352">___</span>, so {m:bar(y)=}<span class="blank" data-answers="4.4">___</span> metres.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:576-160=416} and {m:384-32=352}, so the centre of mass is at {m:(frac(416, 80), frac(352, 80))=(5.2, 4.4)}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a piece cut out, folded or added</h2>
+    <div class="q" data-answers="5.51" data-mode="value">
+      <p class="qtext">A uniform square lamina has corners at (0, 0) and (12, 12). A circular hole of radius 3 metres is cut with its centre at (8, 6). Find the x-coordinate of the centre of mass of what is left, in metres, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Make a table with a row for the square and a row for the hole, and give the hole a negative area.</li><li>Divide the total of the moments by the total area, and keep {m:pi} on the calculator until the end.</li></ol>
+      <ul class="wrong">
+        <li data-if="6.33">That adds the moment of the hole instead of taking it away. The hole has been removed, so its area and its moment are negative.</li>
+      </ul>
+      <div class="solution"><p>The hole has area {m:pi*3^2=9 pi}. {m:bar(x)=frac(144*6-9 pi*8, 144-9 pi)=frac(637.81, 115.73)=5.5114}, which is 5.51 metres to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="3.75" data-mode="value">
+      <p class="qtext">A uniform rectangular lamina runs from (0, 0) to (9, 5). A square of side 3 metres is cut from its bottom right corner, so the piece cut out runs from (6, 0) to (9, 3). Find the x-coordinate of the centre of mass of what is left, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the area and the centre of the whole rectangle and of the piece cut out.</li><li>Give the piece a negative area, add the moments and divide by what is left.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That adds the moment of the piece instead of taking it away. A piece cut out has a negative area.</li>
+      </ul>
+      <div class="solution"><p>{m:bar(x)=frac(45*4.5-9*7.5, 45-9)=frac(135, 36)=3.75} metres.</p></div>
+    </div>
+    <div class="q" data-answers="4.6" data-mode="value">
+      <p class="qtext">A uniform rectangular lamina is 4 metres wide and runs from x = 0 to x = 10. The part with x between 8 and 10 is folded over along the line x = 8, so that it lies on the rest of the lamina. Find the x-coordinate of the centre of mass of the folded lamina, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Split the lamina into the part that stays and the part that is folded over.</li><li>Find where the centre of the folded part is after the fold, by reflecting it in the line of the fold.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That is the centre of the lamina before it was folded. The fold has moved part of the mass towards the left.</li>
+      </ul>
+      <div class="solution"><p>The part that stays runs from 0 to 8, with area 32 and centre at 4. The folded part had its centre at 9, so it is now at {m:8-1=7}, with area 8. {m:bar(x)=frac(32*4+8*7, 40)=frac(184, 40)=4.6} metres.</p></div>
+    </div>
+    <div class="q" data-answers="3.6" data-mode="value">
+      <p class="qtext">A uniform rectangular lamina has mass 8 kilograms and runs from (0, 0) to (6, 4), with the coordinates in metres. A particle of mass 2 kilograms is attached at the corner (6, 4). Find the x-coordinate of the centre of mass of the lamina and the particle together, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The lamina acts as a particle at its centre. Make a table with a row for the lamina and a row for the particle.</li><li>This time use the masses in kilograms, not the areas.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is the x-coordinate of the centre of the lamina alone. The particle pulls the centre of mass towards the corner.</li>
+      </ul>
+      <div class="solution"><p>{m:bar(x)=frac(8*3+2*6, 8+2)=frac(36, 10)=3.6} metres.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A uniform lamina has a hole cut out of it. In a table of areas and moments, how is the hole entered?</p>
+      <ul class="options">
+        <li data-correct>As a row with a negative area, so that its moment is also negative</li>
+        <li data-why="A hole has no mass, but it is the whole shape minus a piece. Entering it with a positive area would count the hole as extra material.">As a row with zero area, because a hole has no mass</li>
+        <li data-why="Adding the hole as extra material would move the centre of mass towards the hole. Taking away the piece moves it away from the hole.">As a row with a positive area, in the same way as any other piece</li>
+      </ul>
+      <ol class="ladder"><li>The shape that is left is the whole shape take away the piece.</li><li>Which sign does a piece take away have in the table?</li></ol>
+      <div class="solution"><p>The lamina that is left plus the hole is the whole shape, so the lamina that is left is the whole shape plus a piece with negative area in the place of the hole.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>6. Frameworks made of wire [Edexcel]</h2>
+    <p class="muted"><b>Boards.</b> Wire frameworks are named by Edexcel. AQA, OCR A and OCR MEI students can skip this lesson, and the questions on this page that come from it are marked. Check your own board&rsquo;s specification.</p>
+    <p><b>An example first.</b> A uniform wire is bent into a triangle with vertices at {m:(0, 0)}, {m:(4, 0)} and {m:(0, 3)}. The wire is a {term:framework|framework}: it has length but no area, so the mass of each side is in proportion to its length, and each straight side acts as a particle at its midpoint. The three sides have lengths 4, 3 and {m:sqrt(4^2+3^2)=5} metres, and their midpoints are at {m:(2, 0)}, {m:(0, 1.5)} and {m:(2, 1.5)}. {m:bar(x)=frac(4*2+3*0+5*2, 12)=frac(18, 12)=1.5} and {m:bar(y)=frac(4*0+3*1.5+5*1.5, 12)=frac(12, 12)=1}. The centre of mass of the wire is at {m:(1.5, 1)}. A triangular lamina with the same corners has its centre of mass at {m:(frac(4, 3), 1)}, which is a different point.</p>
+    <figure class="figure-lg">{fig:centre-of-mass-laminas-wire}<figcaption>The wire triangle. G is the centre of mass of the wire.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> for a framework of uniform wire, use lengths in place of masses, and put each straight piece at its midpoint.</p>
+      <ul class="tick">
+        <li>A framework has length and no area. A lamina has area and no length: do not use areas for a wire, or lengths for a lamina.</li>
+        <li>A straight piece of wire acts as a particle at its midpoint, with a mass in proportion to its length.</li>
+        <li>For a curved piece, use the result for an arc in the box above, with the half angle {m:alpha} in radians. A semicircular arc has {m:alpha=frac(pi, 2)}, so its centre of mass is {m:frac(2 r, pi)} from the middle of the diameter.</li>
+        <li>Include every piece of wire, even a side that lies on an axis. It has a moment of zero about that axis, but its length counts in the total.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a wire with three sides of a rectangle</h3>
+      <p>A uniform wire is bent into three sides of a rectangle: a base 6 m long on the x-axis from {m:(0, 0)} to {m:(6, 0)}, and two sides 3 m long going straight up from its ends. Find the distance of the centre of mass from the base.</p>
+      <ol class="steps"><li>The base has length 6 and its midpoint is at height 0. Each side has length 3 and its midpoint is at height {m:frac(3, 2)=1.5}.</li><li>The total length is {m:6+3+3=12}.</li><li>{m:bar(y)=frac(6*0+3*1.5+3*1.5, 12)=frac(9, 12)=0.75}.</li></ol>
+      <p>The centre of mass is 0.75 metres above the base, on the line of symmetry {m:x=3}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a semicircular arc with its diameter</h3>
+      <p>A uniform wire is bent into a semicircle of radius 4 m, with a straight wire along its diameter. Find the distance of the centre of mass from the diameter, to 3 significant figures.</p>
+      <ol class="steps"><li>The arc has length {m:pi*4=4 pi}. Its centre of mass is {m:frac(2*4, pi)=frac(8, pi)} from the diameter, so its moment about the diameter is {m:4 pi*frac(8, pi)=32}.</li><li>The diameter has length 8 and lies on the line, so its moment is {m:8*0=0}.</li><li>The total length is {m:4 pi+8=20.566}, so {m:bar(y)=frac(32, 20.566)=1.5559}.</li></ol>
+      <p>The centre of mass is 1.56 metres from the diameter. The arc alone would have its centre of mass at {m:frac(8, pi)=2.55} metres, and the straight wire pulls it closer.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A uniform wire is bent into a triangle with vertices at {m:(0, 0)}, {m:(12, 0)} and {m:(0, 5)}. Find the centre of mass of the wire.</p>
+      <ol class="steps"><li>The sides have lengths 12, 5 and {m:sqrt(12^2+5^2)=}<span class="blank" data-answers="13">___</span>, and the total length is <span class="blank" data-answers="30">___</span>. Their midpoints are {m:(6, 0)}, {m:(0, 2.5)} and {m:(6, 2.5)}.</li><li>The sum of the x moments is {m:12*6+5*0+13*6=}<span class="blank" data-answers="150">___</span>, so {m:bar(x)=}<span class="blank" data-answers="5">___</span> metres.</li><li>The sum of the y moments is {m:12*0+5*2.5+13*2.5=45}, so {m:bar(y)=frac(45, 30)=}<span class="blank" data-answers="1.5">___</span> metres.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The hypotenuse is {m:sqrt(144+25)=13}, so the total is {m:12+5+13=30}. {m:72+0+78=150} gives {m:bar(x)=5}, and {m:0+12.5+32.5=45} gives {m:bar(y)=1.5}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: frameworks made of wire</h2>
+    <p class="muted">For Edexcel. AQA, OCR A and OCR MEI students can skip these questions.</p>
+    <div class="q" data-answers="1.25" data-mode="value">
+      <p class="qtext">A uniform wire is bent into three sides of a rectangle: a base 10 metres long and two sides 5 metres long going straight up from its ends. Find the distance of the centre of mass from the base, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Each side acts as a particle at its midpoint, with a mass in proportion to its length.</li><li>The base lies on the line you are measuring from.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.5">That is the height of the midpoint of one side. The base has length but no height, and it counts in the total length.</li>
+      </ul>
+      <div class="solution"><p>{m:bar(y)=frac(10*0+5*2.5+5*2.5, 20)=frac(25, 20)=1.25} metres.</p></div>
+    </div>
+    <div class="q" data-answers="1.8" data-mode="value">
+      <p class="qtext">A uniform wire is bent into an L-shape. One piece is 6 metres long, from (0, 0) to (6, 0), and the other is 4 metres long, from (0, 0) to (0, 4). Find the x-coordinate of the centre of mass, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Each straight piece acts as a particle at its midpoint.</li><li>The piece along the y-axis has an x-coordinate of zero, but its length is in the total.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is the x-coordinate of the midpoint of the longer piece. The shorter piece also has mass, and it pulls the centre of mass towards the y-axis.</li>
+      </ul>
+      <div class="solution"><p>{m:bar(x)=frac(6*3+4*0, 10)=frac(18, 10)=1.8} metres.</p></div>
+    </div>
+    <div class="q" data-answers="2.33" data-mode="value">
+      <p class="qtext">A uniform wire is bent into a semicircle of radius 6 metres, with a straight wire along its diameter. Find the distance of the centre of mass from the diameter, in metres, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Use the arc result with {m:alpha=frac(pi, 2)} for the curved wire.</li><li>The straight wire lies on the line you are measuring from, but its length is in the total.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.82">That is the distance of the arc alone. The straight wire along the diameter is part of the framework.</li>
+      </ul>
+      <div class="solution"><p>The arc has length {m:6 pi} and its centre of mass is {m:frac(12, pi)} from the diameter. {m:bar(y)=frac(6 pi*frac(12, pi), 6 pi+12)=frac(72, 30.850)=2.3339}, which is 2.33 metres to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A uniform wire is bent into the same triangle as a uniform triangular lamina. Which statement is correct?</p>
+      <ul class="options">
+        <li data-correct>Their centres of mass are usually different points, because the wire is made of the three sides only</li>
+        <li data-why="The lamina has its mass spread over the area, and the wire only along the sides, so the centres of mass differ. The wire triangle of the example, for instance, has G at (1.5, 1), the lamina at (4/3, 1).">Their centres of mass are the same point, because the corners are the same</li>
+        <li data-why="Both have a centre of mass, and it is found in a different way for each: from areas for a lamina and from lengths for a wire.">The wire has no centre of mass, because it has no area</li>
+      </ul>
+      <ol class="ladder"><li>Where is the mass of a lamina, and where is the mass of a wire?</li><li>Compare the first example of this lesson with the triangle lamina of lesson 2.</li></ol>
+      <div class="solution"><p>The lamina has its mass over the whole area and the wire only along the three sides. In general they give different points, and a wire uses lengths where a lamina uses areas.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Flip it: from the centre of mass back to the size or position of a piece</h2>
+    <p>Finding the centre of mass of a shape from its pieces is one direction. The other direction starts from the centre of mass and finds what is missing: the size of a hole, where a hole is cut, or a mass to add. The same equation does both jobs.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the shape and the piece cut out, find {m:bar(x)} and {m:bar(y)}: add the moments, with the hole negative, and divide by what is left.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the centre of mass, find a missing size, position or mass. Write {m:M bar(x)=m_1 x_1+m_2 x_2} with the known {m:bar(x)} and the unknown in its own row, then solve. Remember that an unknown size also changes the total.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> write the equation for the centre of mass with every known value in it, and solve for the one unknown.</p>
+      <ul class="tick">
+        <li>An unknown area appears in the total and in its own moment. Expand the bracket and collect the unknown on one side.</li>
+        <li>An unknown position appears only in its own moment.</li>
+        <li>To put the centre of mass on a given line, make the coordinate that the line fixes equal to its value, and leave the other coordinate alone.</li>
+        <li>Check that the answer is possible: a piece cut out must lie inside the lamina.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the size of a hole</h3>
+      <p>A uniform rectangular lamina runs from {m:(0, 0)} to {m:(12, 6)}. A rectangular hole 3 m wide and {m:t} m high is cut with its centre at {m:(9, 3)}. The x-coordinate of the centre of mass of what is left is 5.4. Find {m:t}.</p>
+      <ol class="steps"><li>The hole has area {m:3 t}. The whole rectangle has area {m:12*6=72} and its centre is at {m:x=6}.</li><li>{m:5.4(72-3 t)=72*6-3 t*9}, so {m:388.8-16.2 t=432-27 t}.</li><li>{m:10.8 t=43.2}, so {m:t=4}.</li></ol>
+      <p>The hole is 4 m high. Check: the hole has area 12 and {m:frac(432-108, 60)=5.4}. The hole runs from height 1 to height 5, so it lies inside the lamina.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: where to cut the hole</h3>
+      <p>A uniform rectangular lamina runs from {m:(0, 0)} to {m:(14, 6)}. A square hole of side 2 m is cut with its centre at {m:(h, 3)}. The centre of mass of what is left lies on the line {m:x=6.8}. Find {m:h}.</p>
+      <ol class="steps"><li>The whole rectangle has area {m:14*6=84} and centre {m:x=7}. The hole has area 4, so what is left has area {m:84-4=80}.</li><li>{m:6.8*80=84*7-4 h}, so {m:544=588-4 h}.</li><li>{m:4 h=44}, so {m:h=11}.</li></ol>
+      <p>The hole is centred at {m:x=11}, so it runs from {m:x=10} to {m:x=12}, inside the lamina. Taking mass from the right moves the centre of mass to the left of 7, as it should.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A uniform rectangular lamina runs from {m:(0, 0)} to {m:(8, 5)}. A hole of area 8 m&sup2; is cut with its centre at {m:(h, 2.5)}. The x-coordinate of the centre of mass of what is left is 3.5. Find {m:h}.</p>
+      <ol class="steps"><li>The whole rectangle has area 40 and its centre is at {m:x=4}. What is left has area {m:40-8=}<span class="blank" data-answers="32">___</span>.</li><li>{m:3.5*32=40*4-8 h}, so {m:112=160-8 h}, and {m:8 h=}<span class="blank" data-answers="48">___</span>.</li><li>So {m:h=}<span class="blank" data-answers="6">___</span> metres.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:8 h=160-112=48}, so {m:h=6}. Check: {m:frac(160-8*6, 32)=frac(112, 32)=3.5}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="7.8" data-mode="value">
+      <p class="qtext">A uniform rectangular lamina runs from (0, 0) to (10, 4). A hole of area 5 square metres is cut with its centre at (h, 2). The x-coordinate of the centre of mass of what is left is 4.6. Find h. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>What is left has an area equal to the whole area minus the area of the hole.</li><li>Write what is left times 4.6 equals the moment of the whole minus the moment of the hole, and solve for the unknown.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.2">That divides by the area of the whole rectangle instead of the area of what is left. The total area is the area of the lamina that remains.</li>
+      </ul>
+      <div class="solution"><p>{m:4.6*35=40*5-5 h}, so {m:161=200-5 h}, {m:5 h=39} and {m:h=7.8}.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">A uniform rectangular lamina runs from (0, 0) to (10, 6). A rectangular hole 2 metres wide and t metres high is cut with its centre at (8, 3). The x-coordinate of the centre of mass of what is left is 4.4. Find t. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The area of the hole is its width times its height, and the height is unknown.</li><li>The unknown appears in the area that is left and in the moment of the hole. Expand and collect it.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That is the height of the whole lamina, which would make the hole as tall as the lamina. A hole that tall would cut it in two.</li>
+      </ul>
+      <div class="solution"><p>{m:4.4(60-2 t)=60*5-2 t*8}, so {m:264-8.8 t=300-16 t}, {m:7.2 t=36} and {m:t=5}.</p></div>
+    </div>
+    <div class="q" data-answers="2.5" data-mode="value">
+      <p class="qtext">A uniform rectangular lamina of mass 10 kilograms runs from (0, 0) to (12, 5). A particle of mass m kilograms is attached at the corner (12, 5). The y-coordinate of the centre of mass of the lamina and the particle together is 3. Find m. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The total mass is the mass of the lamina plus the unknown mass.</li><li>Write total mass times 3 equals the sum of the moments about the x-axis, and collect the unknown.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That leaves the unknown mass out of the total mass. The total mass is 10 + m.</li>
+      </ul>
+      <div class="solution"><p>{m:3(10+m)=10*2.5+5 m}, so {m:30+3 m=25+5 m}, {m:5=2 m} and {m:m=2.5}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The centre of mass of a lamina with a hole is known, and the size of the hole is unknown. Which equation would you write?</p>
+      <ul class="options">
+        <li data-correct>The area that is left times the known coordinate equals the moment of the whole minus the moment of the hole</li>
+        <li data-why="The area that is left, not the area of the whole, is the total that the moments are divided by. The area of the hole also changes the total.">The area of the whole times the known coordinate equals the moment of the whole minus the moment of the hole</li>
+        <li data-why="The moment of the hole must be taken away, not added. The hole has been removed.">The area that is left times the known coordinate equals the moment of the whole plus the moment of the hole</li>
+      </ul>
+      <ol class="ladder"><li>What is the total area when a piece has been removed?</li><li>What happens to the moment of a piece that has been removed?</li></ol>
+      <div class="solution"><p>The lamina that is left has the area of the whole minus the hole, and its moment is the moment of the whole minus the moment of the hole.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ali says:</b> a uniform square lamina has corners at (0, 0) and (10, 10), and a square hole of side 2 m is cut with its centre at (8, 5). He finds {m:bar(x)=frac(100*5+4*8, 100+4)=5.12}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He added the hole. It has negative area, so the result is (500 &minus; 32) divided by 96, which is 4.875</li>
+        <li data-why="The hole has area 4 and the total area is 96, not 100. The mistake is the sign of the hole.">He should have divided by 100 only</li>
+        <li data-why="The centre of the hole is at x = 8, as the question says. The mistake is the sign of the hole.">He should have used x = 5 for the hole</li>
+      </ul>
+      <ol class="ladder"><li>Does the hole make the total area bigger or smaller?</li><li>Is his answer to the left or to the right of the middle of the square?</li></ol>
+      <div class="solution"><p>{m:bar(x)=frac(100*5-4*8, 100-4)=frac(468, 96)=4.875}. The hole is on the right, so the centre of mass of what is left moves to the left of 5.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Beth says:</b> a uniform triangular lamina has vertices at (0, 0), (12, 0) and (5, 6). She puts the centre of mass at half the height, so {m:bar(y)=3}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The centre of mass of a triangle is a third of the way up, so {m:bar(y)=2}</li>
+        <li data-why="The height 6 is already the height of the triangle. The centre of mass is one third of it above the base, not two thirds.">The centre of mass is two thirds of the way up, so {m:bar(y)=4}</li>
+        <li data-why="Half the height is the centre of the rectangle with the same base and height, not of the triangle. The rule for a triangle is one third.">She should have used the centre of the base, {m:bar(y)=0}</li>
+      </ul>
+      <ol class="ladder"><li>Use the mean of the three y-coordinates of the vertices.</li><li>How far up a triangle is its centre of mass, as a fraction of its height?</li></ol>
+      <div class="solution"><p>{m:bar(y)=frac(0+0+6, 3)=2}. A third of the height is the rule for any triangle.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Chen says:</b> a uniform sector of radius 6 m has an angle of {m:frac(pi, 2)} at the centre. He puts {m:alpha=frac(pi, 2)} in the sector result and finds the distance 2.55 m. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He used the whole angle in place of the half angle: with {m:alpha=frac(pi, 4)} the distance is 3.60 m</li>
+        <li data-why="The angle is already in radians. The mistake is that he used the whole angle where the result needs the half angle.">He should have used the angle in degrees</li>
+        <li data-why="The radius is correct. The mistake is that he used the whole angle where the result needs the half angle.">He should have used a different radius</li>
+      </ul>
+      <ol class="ladder"><li>What is {m:alpha} in the sector result: the whole angle or half of it?</li><li>A semicircle has {m:alpha=frac(pi, 2)}. Is a quarter circle the same as a semicircle?</li></ol>
+      <div class="solution"><p>The angle at the centre is {m:2alpha=frac(pi, 2)}, so {m:alpha=frac(pi, 4)}. The distance is {m:frac(2*6*sin(pi/4), 3*(pi/4))=3.6013}. His 2.55 is the answer for a semicircle of radius 6.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dev says:</b> an L-shaped lamina is a rectangle of area 12 square metres from (0, 0) to (6, 2), and a rectangle of area 8 square metres from (0, 2) to (2, 6). For the first piece he measures {m:x=3} from the left edge. For the second he measures {m:x=5} from the right end of the lamina. He finds {m:bar(x)=frac(12*3+8*5, 20)=3.8}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The two coordinates are measured from different edges. From the left edge the second centre is at 1, and the result is (36 + 8) divided by 20, which is 2.2</li>
+        <li data-why="The total area of the two rectangles is 20, as he used. The mistake is that his two coordinates are measured from different edges.">He should have divided by 18</li>
+        <li data-why="The areas 12 and 8 are right. The mistake is that his two coordinates are measured from different edges.">He should have used areas of 6 and 4</li>
+      </ul>
+      <ol class="ladder"><li>Where is the origin for each of the two coordinates he used?</li><li>Every coordinate must be measured from the same point.</li></ol>
+      <div class="solution"><p>The second rectangle runs from {m:x=0} to {m:x=2}, so its centre is at {m:x=1}. {m:bar(x)=frac(12*3+8*1, 20)=frac(44, 20)=2.2}.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">A uniform lamina is made of two rectangles. The first runs from (0, 0) to (4, 6) and the second from (4, 0) to (8, 2), with the coordinates in metres. Find the x-coordinate of its centre of mass, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the area of each rectangle and the x-coordinate of its centre.</li><li>The two areas are not equal, so the larger one counts for more.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That is the mean of the two centres. The rectangles have different areas.</li>
+      </ul>
+      <div class="solution"><p>The areas are 24 and 8, and the centres have x-coordinates 2 and 6. {m:bar(x)=frac(24*2+8*6, 32)=frac(96, 32)=3} metres.</p></div>
+    </div>
+    <div class="q" data-answers="2.5" data-mode="value">
+      <p class="qtext">A uniform square lamina has corners at (0, 0) and (6, 6). A square hole of side 3 metres is cut with its centre at (4.5, 4.5). Find the x-coordinate of the centre of mass of what is left, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Give the hole a negative area.</li><li>Divide the total of the moments by the area that is left.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.3">That adds the hole instead of taking it away. A piece cut out has a negative area.</li>
+      </ul>
+      <div class="solution"><p>{m:bar(x)=frac(36*3-9*4.5, 36-9)=frac(67.5, 27)=2.5} metres.</p></div>
+    </div>
+    <div class="q" data-answers="7.62" data-mode="value">
+      <p class="qtext">A uniform triangular lamina has vertices at (2, 3), (8, &minus;1) and (11, 7), with the coordinates in metres. Find the distance of its centre of mass from the origin, in metres, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the x-coordinate and the y-coordinate of the centre of mass from the mean of the vertices.</li><li>The distance from the origin is the square root of the sum of their squares.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">That adds the two coordinates. The distance from the origin is found with Pythagoras.</li>
+      </ul>
+      <div class="solution"><p>{m:bar(x)=frac(2+8+11, 3)=7} and {m:bar(y)=frac(3-1+7, 3)=3}. The distance is {m:sqrt(7^2+3^2)=sqrt(58)=7.6158}, which is 7.62 metres to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="2.76" data-mode="value">
+      <p class="qtext">A uniform sector of a circle has radius 10 metres and an angle of {m:frac(4 pi, 3)} at the centre. Find the distance of its centre of mass from the centre of the circle, in metres, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The angle at the centre is {m:2alpha}. Find {m:alpha}.</li><li>Put {m:alpha} in radians into the sector result and keep {m:pi} on the calculator until the end.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1.38">That puts the whole angle in place of the half angle. The result needs {m:alpha}, half of {m:frac(4 pi, 3)}.</li>
+      </ul>
+      <div class="solution"><p>{m:alpha=frac(2 pi, 3)}, so the distance is {m:frac(2*10*sin(2 pi/3), 3*(2 pi/3))=frac(20*0.86603, 2 pi)=2.7566}, which is 2.76 metres to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="2.25" data-mode="value">
+      <p class="qtext">A uniform square lamina of mass 9 kilograms has corners at (0, 0) and (6, 6), with the coordinates in metres. A particle of mass 3 kilograms is attached at the corner (0, 6). Find the x-coordinate of the centre of mass of the lamina and the particle together, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The lamina acts as a particle at its centre. Use the masses in kilograms.</li><li>The particle is on the y-axis, so its x-coordinate is zero.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is the x-coordinate of the centre of the lamina alone. The particle pulls the centre of mass towards the y-axis.</li>
+      </ul>
+      <div class="solution"><p>{m:bar(x)=frac(9*3+3*0, 9+3)=frac(27, 12)=2.25} metres.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A uniform lamina has a circular hole cut out of it on the right-hand side. Where does the centre of mass of what is left lie, compared with the centre of mass of the whole lamina?</p>
+      <ul class="options">
+        <li data-correct>Further to the left, away from the hole</li>
+        <li data-why="Taking material away from the right leaves more of the mass on the left, so the centre of mass moves away from the hole, not towards it.">Further to the right, towards the hole</li>
+        <li data-why="Removing a piece that is not at the centre changes the balance. The centre of mass moves away from the hole.">At the same place, because the lamina is uniform</li>
+      </ul>
+      <ol class="ladder"><li>Think of the hole as a piece with negative mass on the right.</li><li>Which way does a negative mass on the right move the balance point?</li></ol>
+      <div class="solution"><p>The hole has negative area on the right, so the moments of what is left are reduced on the right, and the centre of mass moves to the left.</p></div>
+    </div>
+  </div>
+</section>
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement. Give answers that need rounding to 3 significant figures.</p>
+    <h3>Question 1 (7 marks)</h3>
+    <p>A uniform lamina {m:ABCD} is a trapezium, with {m:A} at {m:(0, 0)}, {m:B} at {m:(8, 0)}, {m:C} at {m:(2, 5)} and {m:D} at {m:(0, 5)}, with the coordinates in metres. The lamina is split into a rectangle and a triangle by the line from {m:(2, 0)} to {m:C}.</p>
+    <div class="q" data-answers="2.8" data-mode="value" data-marks="4">
+      <p class="qtext"><b>(a)</b> [4 marks] Find the x-coordinate of the centre of mass of the lamina, in metres. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the area of the rectangle and of the triangle, and the x-coordinate of each centre.</li><li>Use the areas as the masses, add the moments and divide by the total area.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.4">That puts the centre of the triangle at the midpoint of its base, at x = 5. The centre of a triangle is the mean of its vertices.</li>
+      </ul>
+      <div class="solution">
+        <p>The rectangle has area {m:2*5=10} and its centre is at {m:x=1}. The triangle has area {m:frac(1, 2)*6*5=15} and its centre is at {m:x=frac(2+8+2, 3)=4}. {m:bar(x)=frac(10*1+15*4, 25)=frac(70, 25)=2.8}.</p>
+        <ul class="markscheme"><li><b>B1</b> for the areas 10 and 15</li><li><b>B1</b> for the centres at {m:x=1} and {m:x=4}, using the mean of the vertices for the triangle</li><li><b>M1</b> for {m:frac(10*1+15*4, 10+15)}, the sum of the moments divided by the total area</li><li><b>A1</b> for 2.8</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the distance of the centre of mass from {m:A B}, in metres. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The rectangle and the triangle have the same base line {m:A B}. Find the height of each centre above it.</li><li>The centre of a triangle is a third of its height above its base.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.5">That is the height of the centre of the rectangle. The triangle has its centre lower, a third of the way up.</li>
+      </ul>
+      <div class="solution">
+        <p>The rectangle has its centre at height 2.5 and the triangle at height {m:frac(5, 3)}. {m:bar(y)=frac(10*2.5+15*frac(5, 3), 25)=frac(50, 25)=2} metres.</p>
+        <ul class="markscheme"><li><b>B1</b> for the centre of the triangle at height {m:frac(5, 3)}, a third of its height</li><li><b>M1</b> for {m:frac(10*2.5+15*frac(5, 3), 25)}</li><li><b>A1</b> for 2</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (7 marks)</h3>
+    <p>A uniform circular lamina has centre {m:O} at the origin and radius 6 m. A circular hole of radius 2 m is cut with its centre at {m:(3, 0)}, so that the lamina that is left has a mass of 8 kg and is symmetrical about the x-axis.</p>
+    <div class="q" data-answers="-0.375" data-mode="value" data-marks="4">
+      <p class="qtext"><b>(a)</b> [4 marks] Find the x-coordinate of the centre of mass of the lamina that is left, in metres, with its sign. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Treat the lamina that is left as the whole circle together with the hole as a piece of negative area.</li><li>Both circles have {m:pi} in their areas. It cancels.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.375">That has the wrong sign. The hole is on the right, so the centre of mass of what is left is on the left of {m:O}.</li>
+      </ul>
+      <div class="solution">
+        <p>The whole circle has area {m:pi*6^2=36 pi} and its centre is at the origin. The hole has area {m:pi*2^2=4 pi}. {m:bar(x)=frac(36 pi*0-4 pi*3, 36 pi-4 pi)=frac(-12 pi, 32 pi)=-0.375} metres.</p>
+        <ul class="markscheme"><li><b>B1</b> for the areas {m:36 pi} and {m:4 pi}</li><li><b>M1</b> for the hole entered with a negative area</li><li><b>M1</b> for {m:frac(36 pi*0-4 pi*3, 36 pi-4 pi)}</li><li><b>A1</b> for -0.375</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.5" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] A particle of mass {m:m} kg is attached to the lamina that is left at the point (6, 0) on its rim, so that the centre of mass of the lamina and the particle together is at the origin. Find {m:m}. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The lamina acts as a particle at the centre of mass found in part (a).</li><li>The centre of mass of the two together is at the origin, so the sum of the moments about {m:O} is zero.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0625">That leaves the mass of the lamina out of its moment. The lamina acts as a particle of mass 8 kg at its centre of mass.</li>
+      </ul>
+      <div class="solution">
+        <p>The moments about {m:O} sum to zero: {m:8*(-0.375)+m*6=0}, so {m:6 m=3} and {m:m=0.5}.</p>
+        <ul class="markscheme"><li><b>B1</b> for the lamina as a particle of mass 8 kg at {m:x=-0.375}</li><li><b>M1</b> for {m:8*(-0.375)+6 m=0}, the sum of the moments being zero</li><li><b>A1</b> for 0.5</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (7 marks)</h3>
+    <p>A uniform lamina is the region between two semicircles with the same centre {m:O} and the same diameter line. The larger semicircle has radius 8 cm and the smaller has radius 4 cm. The line of symmetry is the y-axis, and {m:O} is the middle of the diameter.</p>
+    <div class="q" data-answers="4" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] The area of the larger semicircle is {m:k} times the area of the smaller. Find {m:k}. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The area of a semicircle is half of {m:pi r^2}.</li><li>Divide the larger area by the smaller. Does {m:pi} cancel?</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is the ratio of the radii. The area depends on the square of the radius.</li>
+      </ul>
+      <div class="solution">
+        <p>The areas are {m:frac(1, 2) pi*8^2=32 pi} and {m:frac(1, 2) pi*4^2=8 pi}, so {m:k=frac(32 pi, 8 pi)=4}.</p>
+        <ul class="markscheme"><li><b>B1</b> for the areas {m:32 pi} and {m:8 pi}, or the ratio {m:frac(8^2, 4^2)}</li><li><b>A1</b> for 4</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="3.96" data-mode="value" data-marks="5">
+      <p class="qtext"><b>(b)</b> [5 marks] Find the distance of the centre of mass of the lamina from {m:O}, in centimetres, to 3 significant figures. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The lamina is the large semicircle with the small semicircle taken away. Use the area ratio from part (a) as the masses.</li><li>Each semicircle has its centre of mass on the y-axis, found from the sector result with {m:alpha=frac(pi, 2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.4">That is the distance of the centre of mass of the larger semicircle alone. The smaller semicircle has been removed, which moves the centre of mass away from {m:O}.</li>
+      </ul>
+      <div class="solution">
+        <p>The larger semicircle has mass 4 units and its centre of mass is at {m:frac(4*8, 3 pi)=frac(32, 3 pi)}. The smaller has mass 1 unit and its centre is at {m:frac(4*4, 3 pi)=frac(16, 3 pi)}. The lamina has mass {m:4-1=3} units. {m:bar(y)=frac(4*frac(32, 3 pi)-1*frac(16, 3 pi), 3)=frac(112, 9 pi)=3.9612}, which is 3.96 centimetres to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>B1</b> for the distances {m:frac(32, 3 pi)} and {m:frac(16, 3 pi)}, using {m:alpha=frac(pi, 2)}</li><li><b>B1</b> for masses 4 and 1, from part (a), so the lamina has mass 3</li><li><b>M1</b> for the smaller semicircle entered with a negative mass</li><li><b>M1</b> for {m:frac(4*frac(32, 3 pi)-1*frac(16, 3 pi), 3)}</li><li><b>A1</b> for 3.96</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (7 marks)</h3>
+    <p>A uniform triangular lamina {m:O A B} has mass 24 kg, with {m:O} at the origin, {m:A} at {m:(8, 0)} and {m:B} at {m:(0, 12)}, with the coordinates in metres.</p>
+    <div class="q" data-answers="4" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the y-coordinate of the centre of mass of the lamina, in metres. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The centre of mass is the mean of the three vertices.</li><li>Use only the y-coordinates.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That is half the height. The centre of mass of a triangle is a third of the way up.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:bar(y)=frac(0+0+12, 3)=4} metres.</p>
+        <ul class="markscheme"><li><b>B1</b> for using the mean of the vertices, or one third of the height</li><li><b>A1</b> for 4</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1.6" data-mode="value" data-marks="5">
+      <p class="qtext"><b>(b)</b> [5 marks] A particle of mass {m:m} kg is attached to the lamina at {m:A}. The centre of mass of the lamina and the particle together lies on the line {m:x=3}. Find {m:m}. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the x-coordinate of the centre of mass of the lamina alone, then treat the lamina as a particle there.</li><li>The total mass is 24 plus the unknown mass. Write total mass times 3 equals the sum of the moments about the y-axis.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That is the y-coordinate found in part (a). The line {m:x=3} fixes the x-coordinate.</li>
+      </ul>
+      <div class="solution">
+        <p>The centre of the lamina is at {m:x=frac(0+8+0, 3)=frac(8, 3)}. The sum of the moments about the y-axis is {m:24*frac(8, 3)+8 m=64+8 m}, and the total mass is {m:24+m}, so {m:3(24+m)=64+8 m}, {m:72+3 m=64+8 m}, {m:8=5 m} and {m:m=1.6}.</p>
+        <ul class="markscheme"><li><b>B1</b> for the x-coordinate of the centre of the lamina, {m:frac(8, 3)}</li><li><b>B1</b> for the particle at {m:x=8}</li><li><b>M1</b> for total mass times 3 equal to the sum of the moments</li><li><b>M1</b> for {m:3(24+m)=64+8 m}, with the total mass including {m:m}</li><li><b>A1</b> for 1.6</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Modelling assumptions</h2>
+    <p>Every answer on this page comes from a model: a simplified description of the real situation. Here is what each assumption means, and what changes if it fails.</p>
+    <ul class="tick">
+      <li><b>Lamina.</b> The body is flat and so thin that its thickness does not matter. A real sheet has thickness, but if it is the same all over, the centre of mass still lies in the middle layer, directly above the point the model finds.</li>
+      <li><b>Uniform.</b> The mass is spread evenly, so it is in proportion to area (or to length for a wire). A sheet that is thicker at one end, or two materials joined, would need masses in place of areas, as in lesson 5, where a particle is added.</li>
+      <li><b>Exact shapes.</b> A rectangle, a triangle and a sector are exact, with straight sides and perfect arcs. A real shape is cut with rounded corners and small errors, which move the centre of mass a little.</li>
+      <li><b>A hole removes its mass completely.</b> A piece cut out takes all its mass with it. A hole filled with a lighter material would be a piece with a smaller positive mass instead.</li>
+      <li><b>A folded lamina.</b> Folding is treated as moving part of the lamina to a new place while the mass stays the same. A real fold has a small thickness at the crease.</li>
+      <li><b>The same gravity everywhere.</b> The weight of each piece is its mass times the same {m:g} and acts straight down, which is why {m:g} cancels and the centre of mass is the same as the centre of gravity.</li>
+      <li><b>Wire has no thickness.</b> A framework is a line of mass. A real wire has a thickness, which is small compared with its length.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why each piece can be replaced by a particle.</b> For turning effects, a uniform piece acts exactly like a particle of the same mass at its own centre of mass. That is what the centre of mass means: the whole weight of the piece can be taken to act there. So a lamina made of three pieces has the same turning effect as three particles, and the method for particles gives its centre of mass. The pieces must be uniform, with the same material all through, so that each piece&rsquo;s mass is in proportion to its area.</li>
+      <li><b>Why a hole is a negative piece.</b> The whole shape is the lamina that is left plus the piece that was cut out. So the moment of the whole is the moment of what is left plus the moment of the piece, and the moment of what is left is the moment of the whole minus the moment of the piece. Writing the piece with a negative area does exactly this subtraction, and it also subtracts the area from the total.</li>
+      <li><b>Why the centre of a triangle is the mean of its vertices.</b> Take a triangle whose vertices have x-coordinates {m:x_1}, {m:x_2} and {m:x_3}. The midpoint of the side opposite the first vertex has x-coordinate {m:frac(x_2+x_3, 2)}. The point two thirds of the way along the median from the first vertex has x-coordinate {m:x_1+frac(2, 3)(frac(x_2+x_3, 2)-x_1)=frac(x_1+x_2+x_3, 3)}. The same working applies to the y-coordinates, and starting from any vertex gives the same point. So the rule &ldquo;two thirds of the way along a median&rdquo; and the rule &ldquo;the mean of the vertices&rdquo; say the same thing. That the centre of mass is two thirds of the way along a median at all is the booklet result, and the later topic on integration shows where results of this kind come from.</li>
+      <li><b>Why the sector and semicircle results are not derived here.</b> They come from adding up thin strips or thin sectors of the shape, which needs integration. The later topic on the centre of mass of a lamina by integration shows where the sector result comes from. Until then, the booklet result is a tool you are given, and you only need to put the half angle {m:alpha} in radians into it.</li>
+      <li><b>Why the half angle, not the whole angle.</b> The sector is symmetrical about its line of symmetry, and {m:alpha} is the angle from that line to either edge. The result is written in terms of this angle, so the whole angle at the centre is {m:2alpha}. Putting the whole angle in place of {m:alpha} describes a sector twice as wide.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Putting the centre of mass of a triangle at half its height, instead of a third, or measuring a third from the wrong side.</li>
+      <li>Adding the moment of a hole, instead of taking it away, or forgetting to take its area out of the total.</li>
+      <li>Using areas for a wire framework, or lengths for a lamina.</li>
+      <li>Putting the whole angle at the centre into the sector result, or using degrees, in place of the half angle in radians.</li>
+      <li>Measuring the centre of one piece from one edge and the centre of another from a different edge.</li>
+      <li>Using areas when the question gives masses in kilograms, so that a particle or a lamina of a different material counts for too little.</li>
+      <li>Forgetting that the centre of mass of a built-up shape may lie outside the shape.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Finding the centre of mass of a built-up shape, and its close relative the centroid, is a standard step in engineering degrees. Structural and mechanical engineers use it for beam cross-sections and the loading of components. Naval architects use it to study the stability of a hull, and aerospace engineers use it to keep an aircraft balanced as fuel is used.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="centre-of-mass-laminas">
+      <li><label><input type="checkbox"> use mass in proportion to area, and use symmetry to find a centre of mass of a uniform lamina</label></li>
+      <li><label><input type="checkbox"> find the centre of mass of a triangle, from its medians or the mean of its vertices</label></li>
+      <li><label><input type="checkbox"> use the booklet result for a sector, with the half angle in radians, and for a semicircle</label></li>
+      <li><label><input type="checkbox"> find the centre of mass of a built-up lamina with a table of areas and moments</label></li>
+      <li><label><input type="checkbox"> find the centre of mass of a lamina with a hole, a folded lamina and a lamina with a particle attached</label></li>
+      <li><label><input type="checkbox"> work backwards from a given centre of mass to the size or position of a missing piece</label></li>
+      <li><label><input type="checkbox"> find the centre of mass of a wire framework (Edexcel)</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
