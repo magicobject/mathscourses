@@ -1019,8 +1019,8 @@ export const LESSONS = {
       notes: `The rules for number fractions work for algebraic ones. Multiply the tops and multiply the bottoms, and cancel matching factors before or after. To divide, flip the second fraction and multiply. For 3x over 4, divided by 9 over x: 3x over 4 times x over 9 = 3x squared over 36 = x squared over 12. To add or subtract, use a common denominator and multiply each top by the same as its bottom. When the denominators are already the same, add or subtract the tops and keep the denominator. When you subtract, put the whole of the second top in a bracket: (x + 4) over 5 minus (x minus 3) over 2 = (2(x + 4) minus 5(x minus 3)) over 10 = (2x + 8 minus 5x + 15) over 10 = (23 minus 3x) over 10. Slips to expect: adding the tops and the bottoms, flipping the first fraction instead of the second, and a sign slip from a missing bracket (2x + 8 minus 5x minus 15).`,
     },
     {
-      title: 'Higher: adding fractions with bracketed denominators, and solving equations with fractions',
-      sections: ['s-5-adding-fractions-with-bracketed-denomi', 's-check-your-knowledge-adding-fractions-wi', 's-6-equations-with-fractions', 's-check-your-knowledge-equations-with-frac'],
+      title: 'Higher: adding and subtracting with bracketed denominators, and solving equations with fractions',
+      sections: ['s-5-adding-and-subtracting-with-bracketed-', 's-check-your-knowledge-adding-and-subtract-x', 's-6-equations-with-fractions', 's-check-your-knowledge-equations-with-frac'],
       questions: '32-40',
       can: [5, 6],
       hook: `Ask students to solve 20 over x = 4, and then 20 over (x + 1) = 4. (x = 5; then 20 = 4(x + 1), so x + 1 = 5 and x = 4.) What did they multiply both sides by each time? Why does the second one need a bracket?`,

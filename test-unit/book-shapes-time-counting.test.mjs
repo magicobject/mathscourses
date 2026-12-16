@@ -1,7 +1,7 @@
 // The sections added to three GCSE pages:
 //   shapes-angles.html:      6. Special quadrilaterals, 7. Angles in the special quadrilaterals, and a flip-it set
-//   compound-measures.html:  10. The 12-hour and 24-hour clock, 11. How long does it take?, 12. Timetables,
-//                            13. Metric and imperial, and a flip-it set
+//   compound-measures.html:  10. The 12-hour and 24-hour clock, 11. Durations and decimal hours, 12. Bus and train timetables,
+//                            13. Metric and imperial units, and a flip-it set
 //   probability-basics.html: 14. The product rule for counting, 15. Counting with restrictions, and a flip-it set
 // Every key and every wrong-answer slip is recomputed in test-unit/fixtures/shapes-time-counting-spec.mjs (clock
 // arithmetic in whole minutes, and counting by listing every code), so a mistyped key, or a slip that is not the
