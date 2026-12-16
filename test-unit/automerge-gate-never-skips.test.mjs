@@ -20,3 +20,12 @@ test('the test jobs run for every branch of this repo, not only claude/ ones', (
 test('only claude/ and dependabot/ branches can auto-merge', () => {
   assert.match(jobBlock('gate'), /"\$HEAD_REF" != claude\/\* && "\$HEAD_REF" != dependabot\/\*/);
 });
+
+// The ruleset "main: gate must pass" needs the gate check green before a merge, so the merge cannot run inside the
+// gate job (GitHub refused it: "base branch policy prohibits the merge"). It runs in its own job afterwards.
+test('the merge happens in its own job after the gate, never inside the gate job', () => {
+  assert.doesNotMatch(jobBlock('gate'), /gh pr merge/);
+  assert.match(jobBlock('merge'), /\n    needs: gate\n/);
+  assert.match(jobBlock('merge'), /needs\.gate\.result == 'success' && needs\.gate\.outputs\.action == 'merge'/);
+  assert.match(jobBlock('merge'), /gh pr merge --squash --delete-branch --match-head-commit/);
+});
