@@ -1,0 +1,1091 @@
+<main class="book strand-fm-variable" data-calc="scientific" data-book-page="topic" data-topic="oscillating-springs">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Variable forces and motion &middot; Part 2</span>
+      <h1>Simple harmonic motion on springs and strings</h1>
+      <p class="lead">A particle on a spring bounces up and down; a particle on an elastic string does too, until the string goes slack. This page starts from the forces: it writes Newton&rsquo;s second law at a general position, measured from the equilibrium position, and shows that the result is the simple harmonic motion of the last page. Then it finds the amplitude from how the motion starts, deals with two springs at once, and follows a string through the part of the motion when it is slack.</p>
+      <p class="where-use"><b>Where you will use this:</b> in every question that asks you to show that a motion is simple harmonic, and in Further Pure, where the same oscillations are slowed down by a resistance.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Mechanics</a> <span aria-hidden="true">/</span> <span>Simple harmonic motion on springs and strings</span></nav>
+    {page-facts}
+    <p><b>Which way is positive.</b> The displacement {m:x} is always measured from the equilibrium position {m:O}, the place where the particle could stay at rest. On a table it is positive in the direction that stretches the spring (away from the fixed end). For a hanging particle it is positive downwards, and on a slope it is positive down the slope. Between two fixed points it is positive towards the right-hand one. A velocity or an acceleration is positive when it points in the positive direction.</p>
+    <p><b>The letters on this page.</b> {m:m} is a mass in kilograms and {m:g} is 9.8 metres per second squared. {m:l} is the natural length of a spring or an elastic string in metres; in lesson 8 it is the length of a pendulum&rsquo;s string, which does not stretch. {m:lambda} is the modulus of elasticity in newtons and {m:k} the stiffness in newtons per metre, with {m:k=frac(lambda, l)}. {m:T} is the tension in a string or spring (or the thrust of a compressed spring) in newtons. {m:e} is the extension at the equilibrium position, in metres, so a hanging spring whose particle is a distance {m:x} below {m:O} has extension {m:e+x}. {m:y} is a displacement measured from the natural-length position instead of from {m:O}, where a lesson needs one. {m:t} is the time in seconds, {m:v} the velocity in metres per second and {m:u} a speed given to a particle at {m:O}. As on the last page, {m:a} is the <i>amplitude</i> in metres, never the acceleration: the acceleration is written {m:frac(d^2x, dt^2)} or in words. {m:omega} is the angular frequency in radians per second, and the period is written in words. {m:theta} is the angle of a slope to the horizontal, or of a pendulum&rsquo;s string to the vertical. A small number below a letter, as in {m:k_1}, {m:k_2}, {m:e_1} and {m:e_2}, marks the first or the second of two springs or strings. Particles are called A and B.</p>
+    <p><b>Radians.</b> Every sine, cosine and inverse on this page is in radians.</p>
+    {/page-facts}
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">A spring of natural length 0.8 metres and modulus of elasticity 36 newtons is stretched by 0.2 metres. Find the tension in newtons.</p>
+      <ol class="ladder"><li>Use Hooke&rsquo;s law, {m:T=frac(lambda x, l)}.</li><li>Multiply the modulus by the extension, then divide by the natural length.</li></ol>
+      <ul class="wrong">
+        <li data-if="7.2">That leaves out the natural length. The tension is the modulus times the extension, divided by {m:l}.</li>
+      </ul>
+      <div class="solution"><p>{m:T=frac(36*0.2, 0.8)=9} N.</p></div>
+    </div>
+    <div class="q" data-answers="1.40" data-mode="value">
+      <p class="qtext">A particle moves with {m:frac(d^2x, dt^2)=-20.25x}. Find its period in seconds, to 3 significant figures.</p>
+      <ol class="ladder"><li>The number in front of {m:x} is {m:omega^2}: take its square root.</li><li>The period is {m:2 pi} divided by {m:omega}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.310">That divides by {m:omega^2}. Take the square root first.</li>
+      </ul>
+      <div class="solution"><p>{m:omega=4.5} radians per second, so the period is {m:frac(2 pi, 4.5)=1.39626}, which is 1.40 seconds.</p></div>
+    </div>
+    <div class="q" data-answers="1.2" data-mode="value">
+      <p class="qtext">A particle moves with simple harmonic motion of amplitude 0.24 metres and {m:omega=5} radians per second. Find its greatest speed in metres per second.</p>
+      <ol class="ladder"><li>Where is the speed greatest?</li><li>Use the greatest speed {m:a omega}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That is {m:a omega^2}, the greatest acceleration. The greatest speed is {m:a omega}.</li>
+      </ul>
+      <div class="solution"><p>The greatest speed is {m:a omega=0.24*5=1.2} metres per second, at the centre.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="0.147" data-mode="value">
+      <p class="qtext">A particle of mass 0.9 kilograms hangs at rest on a spring of stiffness 60 newtons per metre. Find the extension of the spring in metres, to 3 significant figures.</p>
+      <ol class="ladder"><li>At rest, the tension balances the weight.</li><li>Write {m:k} times the extension equal to {m:m g}, and divide.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.015">That leaves out {m:g}. The tension balances the weight, {m:m g}, not the mass.</li>
+      </ul>
+      <div class="solution"><p>{m:60e=0.9*9.8=8.82}, so the extension is {m:frac(8.82, 60)=0.147} metres.</p></div>
+    </div>
+    <div class="q" data-answers="0.72" data-mode="value">
+      <p class="qtext">A particle moves with simple harmonic motion of amplitude 0.5 metres and {m:omega=2.4} radians per second. Find its speed, in metres per second, when it is 0.4 metres from the centre.</p>
+      <ol class="ladder"><li>Use {m:v^2=omega^2(a^2-x^2)}.</li><li>Square the amplitude and the displacement before subtracting.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.24">That uses {m:omega} times the distance left to the end. The formula has the difference of the squares.</li>
+      </ul>
+      <div class="solution"><p>{m:v^2=5.76(0.25-0.16)=0.5184}, so the speed is 0.72 metres per second.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. A spring on a smooth table: the equation of motion</h2>
+    <p><b>An example first.</b> A particle of mass 0.4 kilograms lies on a smooth horizontal table, fixed to a wall by a spring of stiffness 25 newtons per metre. With the spring at its natural length the particle could stay at rest: that point is {m:O}, the {term:equilibrium-position|equilibrium position}. Pull the particle 0.1 metres away from the wall and let go. When it is a distance {m:x} from {m:O}, the spring is stretched by {m:x}, so its tension is {m:25x}, pulling towards the wall, the negative direction. Newton&rsquo;s second law gives {m:0.4 frac(d^2x, dt^2)=-25x}, so {m:frac(d^2x, dt^2)=-62.5x}. That is the defining equation of simple harmonic motion, with {m:omega^2=62.5}: {m:omega=7.9057} radians per second and a period of {m:frac(2 pi, 7.9057)=0.79477} seconds, about 0.795 seconds.</p>
+    <div class="key">
+      <p><b>Key idea:</b> on a smooth table the equilibrium position is where the spring has its natural length, so the displacement from {m:O} is the extension.</p>
+      <ul class="tick">
+        <li>At a displacement {m:x} from {m:O} the spring&rsquo;s force is {m:kx}, or {m:frac(lambda x, l)}, back towards {m:O}. If {m:x} is negative the spring is compressed and pushes, again towards {m:O}.</li>
+        <li>The {term:equation-of-motion|equation of motion} is Newton&rsquo;s second law at that general position: {m:m frac(d^2x, dt^2)=-kx}. Nothing else acts along the table.</li>
+        <li>So {m:frac(d^2x, dt^2)=-frac(k, m)x}: simple harmonic motion about {m:O} with {m:omega^2=frac(k, m)=frac(lambda, m l)}.</li>
+        <li>A stiffer spring gives a larger {m:omega} and a shorter period; a heavier particle gives a longer one.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:oscillating-springs-table}<figcaption>On the table the spring has its natural length at {m:O}, so when the particle is a distance {m:x} from {m:O} the extension is {m:x} too.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a particle on a spring on a table</h3>
+      <p>A particle of mass 0.25 kilograms lies on a smooth horizontal table, attached to one end of a spring of natural length 0.6 metres and modulus of elasticity 15 newtons. The other end of the spring is fixed. The particle is pulled away from the fixed end until the spring is 0.75 metres long, and released. Find the equation of motion, {m:omega} and the period.</p>
+      <ol class="steps"><li>Positive is away from the fixed end, and {m:x} is measured from {m:O}, where the spring has its natural length.</li><li>At a displacement {m:x}, the tension is {m:frac(15x, 0.6)=25x} newtons, towards the fixed end.</li><li>Newton&rsquo;s second law: {m:0.25 frac(d^2x, dt^2)=-25x}, so {m:frac(d^2x, dt^2)=-100x}.</li><li>{m:omega^2=100}, so {m:omega=10} radians per second, and the period is {m:frac(2 pi, 10)=0.62832}, which is 0.628 seconds. The particle was released 0.15 metres from {m:O}, so it moves between 0.15 metres either side of {m:O}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the same thing with letters</h3>
+      <p>A particle of mass {m:m} on a smooth table is attached to a spring of natural length {m:l} and modulus {m:lambda}. Find {m:omega^2} and the period.</p>
+      <ol class="steps"><li>At a displacement {m:x} from {m:O}, the tension is {m:frac(lambda x, l)} towards {m:O}.</li><li>{m:m frac(d^2x, dt^2)=-frac(lambda x, l)}, so {m:frac(d^2x, dt^2)=-frac(lambda, m l)x}.</li><li>{m:omega^2=frac(lambda, m l)}, which is {m:frac(k, m)} with the stiffness, and the period is {m:frac(2 pi, omega)=2 pi sqrt(frac(m l, lambda))}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle of mass 0.5 kilograms on a smooth table is attached to a spring of stiffness 32 newtons per metre. Find {m:omega}.</p>
+      <ol class="steps"><li>{m:0.5 frac(d^2x, dt^2)=-32x}, so {m:frac(d^2x, dt^2)=-c x} with {m:c=}<span class="blank" data-answers="64">___</span>.</li><li>{m:omega=}<span class="blank" data-answers="8">___</span> radians per second.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(d^2x, dt^2)=-64x}, so {m:omega=8} radians per second, and the period is {m:frac(2 pi, 8)=0.785} seconds.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a spring on a smooth table</h2>
+    <div class="q" data-answers="15" data-mode="value">
+      <p class="qtext">A particle of mass 0.2 kilograms on a smooth horizontal table is attached to a spring of stiffness 45 newtons per metre. Find {m:omega} in radians per second.</p>
+      <ol class="ladder"><li>Write the equation of motion: the mass times the acceleration equals minus {m:k} times {m:x}.</li><li>Divide by the mass to find {m:omega^2}, then take its square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="225">That is {m:omega^2}. Take the square root.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(d^2x, dt^2)=-frac(45, 0.2)x=-225x}, so {m:omega=15} radians per second.</p></div>
+    </div>
+    <div class="q" data-answers="0.811" data-mode="value">
+      <p class="qtext">A particle of mass 2 kilograms on a smooth horizontal table is attached to a spring of natural length 0.5 metres and modulus of elasticity 60 newtons. Find the period of its oscillations in seconds, to 3 significant figures.</p>
+      <ol class="ladder"><li>Find {m:omega^2} from {m:frac(lambda, m l)}.</li><li>Take the square root, then divide {m:2 pi} by it.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.105">That divides by {m:omega^2}. Take the square root first.</li>
+      </ul>
+      <div class="solution"><p>{m:omega^2=frac(60, 2*0.5)=60}, so {m:omega=7.7460} radians per second and the period is {m:frac(2 pi, 7.7460)=0.81116}, which is 0.811 seconds.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A particle of mass {m:m} on a smooth table is attached to a spring of stiffness {m:k}, and {m:x} is its displacement from the natural-length position, positive away from the fixed end. Which is its equation of motion?</p>
+      <ul class="options">
+        <li data-correct>{m:m frac(d^2x, dt^2)+kx=0}</li>
+        <li data-why="With x positive the spring is stretched and pulls back towards the fixed end, the negative direction, so the force needs a minus sign.">{m:m frac(d^2x, dt^2)=kx}</li>
+        <li data-why="Newton's second law has the mass times the acceleration on the left; leaving out m gives the wrong omega.">{m:frac(d^2x, dt^2)=-kx}</li>
+      </ul>
+      <ol class="ladder"><li>Which way does the spring pull when {m:x} is positive?</li><li>Newton&rsquo;s second law: the resultant force equals the mass times the acceleration.</li></ol>
+      <div class="solution"><p>The spring&rsquo;s force is {m:kx} back towards {m:O}, the negative direction when {m:x} is positive, so the mass times the acceleration is {m:-kx}: rearranged, {m:m frac(d^2x, dt^2)+kx=0}.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">A particle of mass 0.3 kilograms on a smooth table is attached to a spring of stiffness 30 newtons per metre. It is held 0.08 metres from its equilibrium position and released. Find the size of its acceleration, in metres per second squared, at the instant it is released.</p>
+      <ol class="ladder"><li>Find the spring&rsquo;s force at that displacement.</li><li>Divide the force by the mass.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.4">That is the force in newtons. Divide by the mass to get the acceleration.</li>
+      </ul>
+      <div class="solution"><p>The force is {m:30*0.08=2.4} newtons towards {m:O}, so the acceleration is {m:frac(2.4, 0.3)=8} metres per second squared, towards {m:O}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A particle on a spring on a smooth table is between the wall and {m:O}, so the spring is shorter than its natural length. Which way does the spring push the particle?</p>
+      <ul class="options">
+        <li data-correct>Away from the wall, back towards {m:O}</li>
+        <li data-why="A compressed spring pushes outwards at both ends. At the particle's end that is away from the wall.">Towards the wall</li>
+        <li data-why="A spring that is shorter than its natural length pushes. Only a string has no force when it is short.">It does not push at all, because it is not stretched</li>
+      </ul>
+      <ol class="ladder"><li>Is the spring stretched or compressed?</li><li>Which way does a compressed spring push its ends?</li></ol>
+      <div class="solution"><p>The spring is compressed, so it pushes the particle away from the wall, towards {m:O}. The force is still {m:-kx}: with {m:x} negative, {m:-kx} is positive.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. What &ldquo;show that it is simple harmonic&rdquo; means</h2>
+    <p><b>An example first.</b> A question says: &ldquo;Show that the particle moves with simple harmonic motion.&rdquo; Rhys writes: &ldquo;{m:omega^2=frac(k, m)}, so the motion is simple harmonic.&rdquo; That earns nothing. The formula {m:omega^2=frac(k, m)} is what you get <i>after</i> showing the motion is simple harmonic; quoting it assumes the very thing the question asks you to show. What earns the marks is the working from the forces to the defining equation.</p>
+    <div class="key">
+      <p><b>Key idea:</b> to show a motion is simple harmonic, reach</p>
+      <ul class="tick">
+        <li>{m:frac(d^2x, dt^2)=-omega^2 x}, where {m:omega^2} is a positive constant that you name, and {m:x} is the displacement from a fixed point that you name;</li>
+        <li>from Newton&rsquo;s second law at a <i>general</i> position: a diagram, the positive direction, {m:x} as a letter, every force on the particle;</li>
+        <li>then say it in words: &ldquo;this is the form {m:-omega^2 x}, so the motion is simple harmonic about {m:O}, with {m:omega^2=}&hellip;&rdquo;.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a full answer</h3>
+      <p>A particle of mass 0.8 kilograms on a smooth horizontal table is attached to a spring of natural length 1.2 metres and modulus of elasticity 48 newtons, whose other end is fixed. It is pulled out and released. Show that it moves with simple harmonic motion, and find the period.</p>
+      <ol class="steps"><li>Let {m:O} be the position where the spring has its natural length. Let {m:x} be the displacement from {m:O}, positive away from the fixed end.</li><li>At a general position the extension is {m:x}, so the tension is {m:frac(48x, 1.2)=40x} newtons, towards the fixed end.</li><li>Newton&rsquo;s second law: {m:0.8 frac(d^2x, dt^2)=-40x}, so {m:frac(d^2x, dt^2)=-50x}.</li><li>This is {m:-omega^2 x} with {m:omega^2=50}, a positive constant, and {m:x} measured from the fixed point {m:O}: the motion is simple harmonic about {m:O}.</li><li>{m:omega=sqrt(50)=7.0711} radians per second, so the period is {m:frac(2 pi, 7.0711)=0.88858}, which is 0.889 seconds.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle of mass 0.6 kilograms on a smooth table is attached to a spring of natural length 0.9 metres and modulus 24.3 newtons. Show that it moves with simple harmonic motion.</p>
+      <ol class="steps"><li>At a displacement {m:x} from the natural-length position, the tension is {m:frac(24.3x, 0.9)=c x} with {m:c=}<span class="blank" data-answers="27">___</span>.</li><li>{m:0.6 frac(d^2x, dt^2)=-27x}, so {m:frac(d^2x, dt^2)=-omega^2 x} with {m:omega^2=}<span class="blank" data-answers="45">___</span>, a positive constant: simple harmonic about the natural-length position.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The tension is {m:27x} newtons, and {m:frac(d^2x, dt^2)=-45x}: simple harmonic motion with {m:omega^2=45}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: showing it is simple harmonic</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these is a complete last line for &ldquo;show that the motion is simple harmonic&rdquo;?</p>
+      <ul class="options">
+        <li data-correct>So {m:frac(d^2x, dt^2)=-35x}: the form {m:-omega^2 x} with {m:omega^2=35}, and {m:x} is measured from the fixed point {m:O}, so the motion is simple harmonic about {m:O}</li>
+        <li data-why="This quotes the result instead of showing it. The marks are for getting from the forces to the defining equation.">{m:omega^2=frac(k, m)=35}, so the motion is simple harmonic</li>
+        <li data-why="Many motions go back and forth without being simple harmonic. The acceleration must be minus a positive constant times the displacement from a fixed point.">The particle goes back and forth about {m:O}, so the motion is simple harmonic</li>
+      </ul>
+      <ol class="ladder"><li>What exactly must the acceleration be?</li><li>Which answer reaches that from an equation, and names the constant and the fixed point?</li></ol>
+      <div class="solution"><p>Only the first reaches {m:frac(d^2x, dt^2)=-omega^2 x} and names both {m:omega^2} and the point the displacement is measured from.</p></div>
+    </div>
+    <div class="q" data-answers="90" data-mode="value">
+      <p class="qtext">A particle of mass 0.4 kilograms on a smooth table is attached to a spring of natural length 0.5 metres and modulus of elasticity 18 newtons. Find the constant {m:omega^2} in its defining equation.</p>
+      <ol class="ladder"><li>Write the tension at a displacement {m:x}, then Newton&rsquo;s second law.</li><li>Divide by the mass.</li></ol>
+      <ul class="wrong">
+        <li data-if="45">That divides the modulus by the mass but leaves out the natural length. The tension is {m:frac(lambda x, l)}.</li>
+        <li data-if="36">That is the stiffness, {m:frac(lambda, l)}. Divide by the mass as well.</li>
+      </ul>
+      <div class="solution"><p>The tension is {m:frac(18x, 0.5)=36x}, so {m:0.4 frac(d^2x, dt^2)=-36x} and {m:omega^2=90}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">An equation of motion leads to {m:frac(d^2x, dt^2)=12x}. What does this show?</p>
+      <ul class="options">
+        <li data-correct>The motion is not simple harmonic: the acceleration points away from {m:O}</li>
+        <li data-why="The sign matters. With a plus sign the acceleration is in the same direction as the displacement, so the particle is pushed further out.">The motion is simple harmonic with {m:omega^2=12}</li>
+        <li data-why="omega squared would be minus 12, which is not a positive constant, and no real omega squares to a negative number.">The motion is simple harmonic with {m:omega^2=-12}</li>
+      </ul>
+      <ol class="ladder"><li>When {m:x} is positive, which way does the acceleration point?</li><li>Simple harmonic motion needs the acceleration to point towards {m:O}.</li></ol>
+      <div class="solution"><p>With {m:x} positive the acceleration is positive, away from {m:O}. The defining equation needs {m:-omega^2 x} with {m:omega^2} positive, so this is not simple harmonic motion.</p></div>
+    </div>
+    <div class="q" data-answers="1.19" data-mode="value">
+      <p class="qtext">A particle of mass 0.75 kilograms on a smooth table is attached to a spring of stiffness 21 newtons per metre. Find the period of its oscillations in seconds, to 3 significant figures.</p>
+      <ol class="ladder"><li>Find {m:omega^2} from the equation of motion, then {m:omega}.</li><li>The period is {m:2 pi} divided by {m:omega}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.224">That divides by {m:omega^2}. Take the square root first.</li>
+      </ul>
+      <div class="solution"><p>{m:omega^2=frac(21, 0.75)=28}, so {m:omega=5.2915} radians per second and the period is {m:frac(2 pi, 5.2915)=1.18741}, which is 1.19 seconds.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Hanging springs: measure from the equilibrium position</h2>
+    <p><b>An example first.</b> A particle of mass 0.5 kilograms hangs from a spring of stiffness 49 newtons per metre. At rest, the tension balances the weight: {m:49e=0.5*9.8=4.9}, so the extension at the equilibrium position is {m:e=0.1} metres. Now pull the particle down and let go, and look at it when it is a distance {m:x} below {m:O}, the equilibrium position, with downwards positive. The extension is {m:0.1+x}, so the tension is {m:49(0.1+x)=4.9+49x} newtons, upwards. Newton&rsquo;s second law, downwards: {m:0.5 frac(d^2x, dt^2)=4.9-(4.9+49x)=-49x}. The 4.9 newtons of weight has cancelled with the 4.9 newtons of tension that held the particle up at {m:O}. What is left, {m:frac(d^2x, dt^2)=-98x}, is exactly what the same spring and particle would give on a table.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for a hanging particle, measure {m:x} from the equilibrium position, not from the natural length.</p>
+      <ul class="tick">
+        <li>First find the equilibrium extension {m:e} from {m:ke=m g} (or {m:frac(lambda e, l)=m g}).</li>
+        <li>At a distance {m:x} below {m:O} the extension is {m:e+x}, and Newton&rsquo;s second law downwards is {m:m frac(d^2x, dt^2)=m g-k(e+x)}.</li>
+        <li>Because {m:ke=m g}, the weight cancels and {m:m frac(d^2x, dt^2)=-kx}: the same {m:omega^2=frac(k, m)} as on a table.</li>
+        <li>Gravity moves the centre of the oscillation down to {m:O}, but does not change {m:omega} or the period. &ldquo;The weight only moves the centre&rdquo; in &ldquo;Why it works&rdquo; says why.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:oscillating-springs-hanging}<figcaption>The displacement {m:x} is measured from the equilibrium position, so the extension is {m:e+x}, not {m:x}.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a spring below a support</h3>
+      <p>A particle of mass 0.4 kilograms hangs from a fixed point on a spring of natural length 0.6 metres and modulus of elasticity 14.7 newtons. It is pulled down and released. Show that it moves with simple harmonic motion, and find the period.</p>
+      <ol class="steps"><li>The stiffness is {m:frac(14.7, 0.6)=24.5} newtons per metre. At equilibrium {m:24.5e=0.4*9.8=3.92}, so {m:e=0.16} metres.</li><li>Let {m:x} be the displacement below the equilibrium position {m:O}, downwards positive. The extension is {m:0.16+x}, so the tension is {m:24.5(0.16+x)=3.92+24.5x} newtons, upwards.</li><li>Newton&rsquo;s second law, downwards: {m:0.4 frac(d^2x, dt^2)=3.92-(3.92+24.5x)=-24.5x}.</li><li>So {m:frac(d^2x, dt^2)=-61.25x}: simple harmonic motion about {m:O} with {m:omega^2=61.25}, a positive constant.</li><li>{m:omega=7.8262} radians per second, and the period is {m:frac(2 pi, 7.8262)=0.80284}, which is 0.803 seconds.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the same thing with letters</h3>
+      <p>A particle of mass {m:m} hangs on a spring of natural length {m:l} and modulus {m:lambda}. Show that, measured from the equilibrium position, it moves with simple harmonic motion.</p>
+      <ol class="steps"><li>At equilibrium {m:frac(lambda e, l)=m g}.</li><li>At a distance {m:x} below {m:O}, downwards: {m:m frac(d^2x, dt^2)=m g-frac(lambda(e+x), l)=m g-frac(lambda e, l)-frac(lambda x, l)}.</li><li>The first two terms cancel, by step 1, so {m:frac(d^2x, dt^2)=-frac(lambda, m l)x}: simple harmonic about {m:O} with {m:omega^2=frac(lambda, m l)}. No {m:g} is left.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a spring on a smooth slope</h3>
+      <p>A particle of mass 0.5 kilograms rests on a smooth plane inclined at 30 degrees to the horizontal. It is attached to a spring of stiffness 20 newtons per metre, whose other end is fixed further up the slope. Show that, if it is pulled down the slope and released, it moves with simple harmonic motion, and find the period.</p>
+      <ol class="steps"><li>Down the slope is positive. The weight&rsquo;s part down the slope is {m:0.5*9.8*sin(30deg)=2.45} newtons. At equilibrium {m:20e=2.45}, so {m:e=0.1225} metres.</li><li>At a distance {m:x} below {m:O} along the slope the tension is {m:20(0.1225+x)} newtons, up the slope. The normal reaction is across the slope and plays no part.</li><li>Newton&rsquo;s second law, down the slope: {m:0.5 frac(d^2x, dt^2)=2.45-20(0.1225+x)=-20x}, so {m:frac(d^2x, dt^2)=-40x}.</li><li>Simple harmonic about {m:O} with {m:omega^2=40}. The period is {m:frac(2 pi, sqrt(40))=0.99346}, which is 0.993 seconds: the slope moves the centre, not the period.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: measured from the wrong point</h3>
+      <p>A particle of mass 0.6 kilograms hangs on a spring of stiffness 36 newtons per metre. Zara measures {m:y}, downwards, from the end of the spring at its natural length.</p>
+      <ol class="steps"><li><b>The slip.</b> Zara writes {m:0.6 frac(d^2y, dt^2)=0.6*9.8-36y}, so {m:frac(d^2y, dt^2)=9.8-60y}. &ldquo;There is a 9.8 left over, so it is not simple harmonic,&rdquo; she says.</li><li><b>The fix.</b> The acceleration is zero where {m:9.8-60y=0}, at {m:y=0.16333}: that is the equilibrium position, {m:e=frac(0.6*9.8, 36)} below the natural length.</li><li>Measure from there instead: let {m:x=y-0.16333}. Then {m:frac(d^2x, dt^2)=frac(d^2y, dt^2)=9.8-60(x+0.16333)=-60x}.</li><li>The motion is simple harmonic about the equilibrium position, with {m:omega^2=60}. Her working was right; her origin was not.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle of mass 0.32 kilograms hangs on a spring of stiffness 40 newtons per metre. Find the equilibrium extension, and the constant in the defining equation.</p>
+      <ol class="steps"><li>{m:40e=0.32*9.8}, so {m:e=}<span class="blank" data-answers="0.0784">___</span> metres, to 3 significant figures.</li><li>Measured from equilibrium, {m:0.32 frac(d^2x, dt^2)=-40x}, so {m:omega^2=}<span class="blank" data-answers="125">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:e=frac(3.136, 40)=0.0784} metres, and {m:omega^2=frac(40, 0.32)=125}.</p></details>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it: on a slope</h3>
+      <p>A particle of mass 1 kilogram rests on a smooth plane inclined at an angle {m:theta} to the horizontal, where {m:sin theta=0.6}. It is attached to a spring of natural length 0.4 metres and modulus 26 newtons, fixed further up the slope. Find the equilibrium extension and {m:omega^2}.</p>
+      <ol class="steps"><li>The stiffness is 65 newtons per metre, and {m:65e=1*9.8*0.6}, so {m:e=}<span class="blank" data-answers="0.0905">___</span> metres, to 3 significant figures.</li><li>The weight&rsquo;s part down the slope cancels with {m:65e}, so {m:1 frac(d^2x, dt^2)=-65x} and {m:omega^2=}<span class="blank" data-answers="65">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:e=frac(5.88, 65)=0.090462}, which is 0.0905 metres, and {m:omega^2=65}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: hanging springs</h2>
+    <div class="q" data-answers="0.137" data-mode="value">
+      <p class="qtext">A particle of mass 0.7 kilograms hangs at rest on a spring of stiffness 50 newtons per metre. Find the extension at the equilibrium position, in metres, to 3 significant figures.</p>
+      <ol class="ladder"><li>At equilibrium the tension balances the weight.</li><li>Solve {m:ke=m g} for {m:e}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.014">That leaves out {m:g}: the tension balances the weight {m:m g}.</li>
+      </ul>
+      <div class="solution"><p>{m:50e=0.7*9.8=6.86}, so {m:e=0.1372}, which is 0.137 metres.</p></div>
+    </div>
+    <div class="q" data-answers="0.596" data-mode="value">
+      <p class="qtext">A particle of mass 0.45 kilograms hangs from a fixed point on a spring of natural length 0.8 metres and modulus of elasticity 40 newtons. It is pulled down and released. Find the period of its oscillations in seconds, to 3 significant figures.</p>
+      <ol class="ladder"><li>Measured from equilibrium, the weight cancels and {m:omega^2=frac(lambda, m l)}.</li><li>Then the period is {m:2 pi} divided by {m:omega}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.666">That leaves out the natural length: {m:omega^2} is {m:frac(lambda, m l)}, not {m:frac(lambda, m)}.</li>
+      </ul>
+      <div class="solution"><p>{m:omega^2=frac(40, 0.45*0.8)=111.11}, so {m:omega=10.541} radians per second and the period is {m:frac(2 pi, 10.541)=0.59607}, which is 0.596 seconds.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A spring and particle oscillate on a smooth table with some period. The same spring and particle are then hung from a ceiling and set oscillating. What happens to the period?</p>
+      <ul class="options">
+        <li data-correct>It stays the same: the weight only moves the equilibrium position</li>
+        <li data-why="Gravity stretches the spring further, but measured from the new equilibrium position the weight cancels, and omega squared is still k over m.">It is longer, because gravity stretches the spring</li>
+        <li data-why="Gravity does not speed the oscillation up: the extra pull of the weight is balanced at equilibrium by the extra tension.">It is shorter, because gravity adds to the pull</li>
+      </ul>
+      <ol class="ladder"><li>Write the equation of motion measured from the equilibrium position.</li><li>Is there any {m:g} left in it?</li></ol>
+      <div class="solution"><p>Measured from equilibrium, {m:m frac(d^2x, dt^2)=-kx} in both cases, so {m:omega^2=frac(k, m)} and the period are the same. Only the centre has moved down.</p></div>
+    </div>
+    <div class="q" data-answers="0.14" data-mode="value">
+      <p class="qtext">A particle on a spring lies on a smooth slope. Measuring {m:y} down the slope from the natural-length position, Sami finds {m:frac(d^2y, dt^2)=4.9-35y}. How far down the slope from the natural-length position, in metres, is the centre of the oscillation?</p>
+      <ol class="ladder"><li>The centre is where the acceleration is zero.</li><li>Set the right-hand side equal to zero and solve for {m:y}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7.14">That divides the wrong way round. Solve {m:4.9-35y=0} for {m:y}.</li>
+      </ul>
+      <div class="solution"><p>{m:4.9-35y=0} at {m:y=0.14}: the centre is 0.14 metres down the slope from the natural-length position, and with {m:x=y-0.14}, {m:frac(d^2x, dt^2)=-35x}.</p></div>
+    </div>
+    <div class="q" data-answers="6.93" data-mode="value">
+      <p class="qtext">A particle of mass 0.5 kilograms lies on a smooth plane inclined at 20 degrees to the horizontal, attached to a spring of stiffness 24 newtons per metre whose other end is fixed further up the slope. Find {m:omega}, in radians per second, for its oscillations along the slope, to 3 significant figures.</p>
+      <ol class="ladder"><li>Write the equation of motion measured from the equilibrium position: what happens to the weight&rsquo;s part down the slope?</li><li>Divide the stiffness by the mass, then take the square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.05">That puts the sine of the slope angle into {m:omega^2}. The weight&rsquo;s part down the slope cancels at equilibrium, so the angle does not appear.</li>
+      </ul>
+      <div class="solution"><p>Measured from equilibrium, {m:0.5 frac(d^2x, dt^2)=-24x}, so {m:omega^2=48} and {m:omega=6.9282} radians per second, which is 6.93.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Amplitude from how the motion starts</h2>
+    <p><b>An example first.</b> Take the 0.5 kilogram particle of lesson 3 again, on the spring of stiffness 49 newtons per metre, with its equilibrium extension of 0.1 metres. Pull it down until the extension is 0.25 metres and let go. It is released from rest, so that point is an end of the motion. But the centre is the equilibrium position, where the extension is 0.1 metres, so the amplitude is {m:0.25-0.1=0.15} metres, not 0.25 metres. The particle rises to 0.15 metres above {m:O}, where the extension is {m:0.1-0.15}: the spring is then compressed by 0.05 metres.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the amplitude is measured from the equilibrium position, so read it from how the motion starts.</p>
+      <ul class="tick">
+        <li><b>Released from rest:</b> the release point is an end, so the amplitude is its distance from {m:O}, not the extension there.</li>
+        <li><b>Set moving at {m:O} with speed {m:u}</b> (struck, or jerked): {m:O} is where the speed is greatest, so {m:a omega=u} and the amplitude is {m:frac(u, omega)}.</li>
+        <li><b>Anywhere else:</b> put the displacement and the speed into {m:v^2=omega^2(a^2-x^2)}, so {m:a^2=x^2+frac(v^2, omega^2)}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: released from rest below equilibrium</h3>
+      <p>A particle of mass 0.25 kilograms hangs on a spring of natural length 0.5 metres and modulus of elasticity 14 newtons. It is pulled down until the spring is 0.75 metres long, and released from rest. Find the amplitude and the greatest speed.</p>
+      <ol class="steps"><li>The stiffness is {m:frac(14, 0.5)=28} newtons per metre. At equilibrium {m:28e=0.25*9.8}, so {m:e=0.0875} metres.</li><li>The release point has extension 0.25 metres, so it is {m:0.25-0.0875=0.1625} metres below {m:O}. Released from rest, that is the amplitude: 0.1625 metres.</li><li>{m:omega^2=frac(28, 0.25)=112}, so {m:omega=10.583} radians per second.</li><li>The greatest speed is {m:a omega=0.1625*10.583=1.71974}, which is 1.72 metres per second, at {m:O}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: struck at the equilibrium position</h3>
+      <p>A particle of mass 0.5 kilograms hangs at rest on a spring of stiffness 72 newtons per metre. It is struck so that it starts moving downwards at 1.2 metres per second. Find the amplitude, and the greatest extension of the spring.</p>
+      <ol class="steps"><li>{m:omega^2=frac(72, 0.5)=144}, so {m:omega=12} radians per second.</li><li>It starts at {m:O} with speed 1.2 metres per second, the greatest speed, so {m:a omega=1.2} with {m:omega=12} radians per second, and the amplitude is 0.1 metres.</li><li>The equilibrium extension is {m:frac(0.5*9.8, 72)=0.068056} metres, so the greatest extension is {m:0.068056+0.1=0.168056}, which is 0.168 metres.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a start that is neither</h3>
+      <p>A particle of mass 0.4 kilograms on a smooth table is attached to a spring of stiffness 10 newtons per metre. It is 0.12 metres from {m:O} when it is pushed outwards at 0.8 metres per second. Find the amplitude.</p>
+      <ol class="steps"><li>{m:omega^2=frac(10, 0.4)=25}.</li><li>{m:v^2=omega^2(a^2-x^2)} gives {m:0.64=25(a^2-0.0144)}, so {m:a^2=0.0256+0.0144=0.04}.</li><li>The amplitude is 0.2 metres: more than the starting distance, because the particle is still moving outwards.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle of mass 0.25 kilograms hangs on a spring of stiffness 50 newtons per metre. It is pulled down until the extension is 0.15 metres and released from rest. Find the amplitude.</p>
+      <ol class="steps"><li>{m:50e=0.25*9.8}, so {m:e=}<span class="blank" data-answers="0.0490">___</span> metres, to 3 significant figures.</li><li>The amplitude is the distance from {m:O} to the release point: <span class="blank" data-answers="0.101">___</span> metres, to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:e=0.049} metres, and the amplitude is {m:0.15-0.049=0.101} metres.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: amplitude from the start</h2>
+    <div class="q" data-answers="0.0780" data-mode="value">
+      <p class="qtext">A particle of mass 0.3 kilograms hangs on a spring of stiffness 70 newtons per metre. It is pulled down until the extension is 0.12 metres and released from rest. Find the amplitude in metres, to 3 significant figures.</p>
+      <ol class="ladder"><li>Find the equilibrium extension first.</li><li>The amplitude is the distance from the equilibrium position to the release point.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.12">That is the extension at the release point. The amplitude is measured from the equilibrium position, not from the natural length.</li>
+      </ul>
+      <div class="solution"><p>{m:e=frac(0.3*9.8, 70)=0.042} metres, so the amplitude is {m:0.12-0.042=0.0780} metres.</p></div>
+    </div>
+    <div class="q" data-answers="0.15" data-mode="value">
+      <p class="qtext">A particle of mass 1.5 kilograms hangs at rest on a spring of stiffness 54 newtons per metre. It is struck so that it starts moving downwards at 0.9 metres per second. Find the amplitude in metres.</p>
+      <ol class="ladder"><li>Find {m:omega} first.</li><li>It starts at {m:O}, so its starting speed is the greatest speed, {m:a omega}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5.4">That multiplies the speed by {m:omega}. The greatest speed is {m:a omega}, so divide the speed by {m:omega}.</li>
+      </ul>
+      <div class="solution"><p>{m:omega^2=frac(54, 1.5)=36}, so {m:omega=6} radians per second, and the amplitude is {m:frac(0.9, 6)=0.15} metres.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A particle hangs on a spring with equilibrium extension {m:e}. It is pulled down until the extension is {m:3e} and released from rest. What is the amplitude?</p>
+      <ul class="options">
+        <li data-correct>{m:2e}</li>
+        <li data-why="That is the extension at the release point, measured from the natural length. The amplitude is measured from the equilibrium position.">{m:3e}</li>
+        <li data-why="That is the distance from the natural length to the equilibrium position, which has nothing to do with how far it was pulled.">{m:e}</li>
+      </ul>
+      <ol class="ladder"><li>Where is the centre of the motion?</li><li>How far is the release point from there?</li></ol>
+      <div class="solution"><p>The centre is where the extension is {m:e}; the release point has extension {m:3e}, so it is {m:2e} below the centre, and that is the amplitude.</p></div>
+    </div>
+    <div class="q" data-answers="0.13" data-mode="value">
+      <p class="qtext">A particle of mass 0.5 kilograms on a smooth table is attached to a spring of stiffness 18 newtons per metre. It passes the point 0.05 metres from {m:O} with speed 0.72 metres per second. Find the amplitude in metres.</p>
+      <ol class="ladder"><li>Find {m:omega^2} from the stiffness and the mass.</li><li>Put the displacement and the speed into {m:v^2=omega^2(a^2-x^2)} and solve for {m:a^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.17">That adds the distance and the speed divided by {m:omega}. It is the squares that add: {m:a^2=x^2+frac(v^2, omega^2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:omega^2=36}, and {m:0.5184=36(a^2-0.0025)}, so {m:a^2=0.0144+0.0025=0.0169} and the amplitude is 0.13 metres.</p></div>
+    </div>
+    <div class="q" data-answers="0.6" data-mode="value">
+      <p class="qtext">A particle of mass 0.8 kilograms hangs on a spring of natural length 0.5 metres and modulus of elasticity 40 newtons. It is pulled 0.06 metres below its equilibrium position and released from rest. Find its greatest speed in metres per second.</p>
+      <ol class="ladder"><li>What is the amplitude, and what is {m:omega}?</li><li>The greatest speed is {m:a omega}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That is {m:a omega^2}, the greatest acceleration.</li>
+      </ul>
+      <div class="solution"><p>The amplitude is 0.06 metres and {m:omega^2=frac(40, 0.8*0.5)=100}, so {m:omega=10} radians per second and the greatest speed is {m:0.06*10=0.6} metres per second.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Two springs or two strings</h2>
+    <p><b>An example first.</b> A particle on a smooth table sits between two springs, one of stiffness 30 newtons per metre fixed to a wall on the left, one of stiffness 50 newtons per metre fixed to a wall on the right. At {m:O} both springs have their natural length. Move the particle a distance {m:x} to the right. The left spring is now stretched by {m:x}, so it pulls the particle left with {m:30x}. The right spring is <i>compressed</i> by {m:x}, so it pushes the particle left with {m:50x}. Both forces point back towards {m:O}: the resultant is {m:80x} to the left. They do not cancel; they add.</p>
+    <div class="key">
+      <p><b>Key idea:</b> when the particle moves {m:x} towards one fixed point, one spring or string gets longer by {m:x} and the other shorter by {m:x}.</p>
+      <ul class="tick">
+        <li>Write each extension at the general position: {m:e_1+x} for the one that lengthens, {m:e_2-x} for the one that shortens. Never give both the same sign.</li>
+        <li>Each change pushes the particle back towards {m:O}, so the resultant is {m:-(k_1+k_2)x} and {m:omega^2=frac(k_1+k_2, m)}.</li>
+        <li>With strings, both must stay taut: the shortening string reaches its natural length when {m:x=e_2}, so the amplitude must be at most the smaller equilibrium extension (lesson 6).</li>
+        <li>Hung vertically, the weight cancels exactly as in lesson 3: the equilibrium tensions balance it.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two strings across a table</h3>
+      <p>A particle of mass 0.9 kilograms lies on a smooth table, attached to two elastic strings, each of natural length 0.8 metres and modulus of elasticity 12 newtons. The other ends are fixed to two points on the table 2.4 metres apart. Show that the particle can move with simple harmonic motion along the line of the strings, and find the period.</p>
+      <ol class="steps"><li>Each string has stiffness {m:frac(12, 0.8)=15} newtons per metre. By symmetry {m:O} is the midpoint, where each extension is {m:frac(2.4-1.6, 2)=0.4} metres.</li><li>Positive is towards the right-hand point. At a displacement {m:x}, the left string has extension {m:0.4+x} and pulls left with {m:15(0.4+x)}; the right string has extension {m:0.4-x} and pulls right with {m:15(0.4-x)}.</li><li>Newton&rsquo;s second law: {m:0.9 frac(d^2x, dt^2)=15(0.4-x)-15(0.4+x)=-30x}, so {m:frac(d^2x, dt^2)=-frac(100, 3)x}.</li><li>Simple harmonic about the midpoint while both strings are taut, that is while the particle stays within 0.4 metres of it. {m:omega=5.7735} radians per second and the period is {m:frac(2 pi, 5.7735)=1.08828}, which is 1.09 seconds.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two strings, one above and one below</h3>
+      <p>A particle of mass 0.625 kilograms is fixed to two elastic strings, each of natural length 0.6 metres. The upper string, of modulus 18 newtons, is fixed to a point on a ceiling; the lower string, of modulus 12 newtons, to a point on the floor 2 metres directly below. Show that the particle can move with simple harmonic motion along the vertical line.</p>
+      <ol class="steps"><li>The stiffnesses are 30 and 20 newtons per metre. In equilibrium, with extensions {m:e_1} (upper) and {m:e_2} (lower), {m:e_1+e_2=2-1.2=0.8} and the upward tension balances the weight and the lower tension: {m:30e_1=20e_2+0.625*9.8}.</li><li>So {m:30e_1=20(0.8-e_1)+6.125}, {m:50e_1=22.125}, {m:e_1=0.4425} and {m:e_2=0.3575} metres.</li><li>Downwards positive. At a distance {m:x} below {m:O}: {m:0.625 frac(d^2x, dt^2)=6.125+20(0.3575-x)-30(0.4425+x)}.</li><li>The constant terms are {m:6.125+7.15-13.275=0}, so {m:0.625 frac(d^2x, dt^2)=-50x} and {m:frac(d^2x, dt^2)=-80x}: simple harmonic about {m:O} with {m:omega=sqrt(80)=8.9443} radians per second, while the lower string stays taut ({m:x} less than 0.3575 metres).</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle of mass 2.4 kilograms on a smooth table is between two springs, of stiffness 24 and 36 newtons per metre, each at its natural length when the particle is at {m:O}. Find {m:omega}.</p>
+      <ol class="steps"><li>At a displacement {m:x} the resultant force is {m:c x} back towards {m:O}, with {m:c=}<span class="blank" data-answers="60">___</span>.</li><li>{m:2.4 frac(d^2x, dt^2)=-60x}, so {m:omega=}<span class="blank" data-answers="5">___</span> radians per second.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The resultant is {m:(24+36)x=60x} towards {m:O}; {m:omega^2=frac(60, 2.4)=25}, so {m:omega=5} radians per second.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: two springs or two strings</h2>
+    <div class="q" data-answers="20" data-mode="value">
+      <p class="qtext">A particle of mass 0.2 kilograms on a smooth table is between two springs, of stiffness 45 and 35 newtons per metre, each at its natural length when the particle is at {m:O}. Find {m:omega} in radians per second.</p>
+      <ol class="ladder"><li>When the particle moves {m:x} towards one spring, which way does each spring push or pull it?</li><li>Add the two forces, then divide by the mass.</li></ol>
+      <ul class="wrong">
+        <li data-if="7.07">That subtracts the two forces, as if both springs were stretched. One is stretched and one is compressed, and both push back towards {m:O}.</li>
+      </ul>
+      <div class="solution"><p>The resultant is {m:(45+35)x=80x} towards {m:O}, so {m:omega^2=frac(80, 0.2)=400} and {m:omega=20} radians per second.</p></div>
+    </div>
+    <div class="q" data-answers="0.497" data-mode="value">
+      <p class="qtext">A particle of mass 0.25 kilograms lies on a smooth table between two elastic strings, each of natural length 0.5 metres and modulus of elasticity 10 newtons, whose other ends are fixed 1.6 metres apart. Find the period of small oscillations along the line of the strings, in seconds, to 3 significant figures.</p>
+      <ol class="ladder"><li>Find each string&rsquo;s stiffness, and write each tension at a displacement {m:x}.</li><li>The two changes in tension add: find {m:omega^2}, then the period.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.702">That uses one string only. Both strings pull the particle back towards the middle.</li>
+      </ul>
+      <div class="solution"><p>Each stiffness is 20 newtons per metre, so the resultant is {m:20(0.3-x)-20(0.3+x)=-40x}. {m:omega^2=frac(40, 0.25)=160} and the period is {m:frac(2 pi, sqrt(160))=0.49673}, which is 0.497 seconds.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A particle on a smooth table is between two springs, each at its natural length when the particle is at {m:O}. The particle moves a distance {m:x} towards the right-hand spring. Which describes the springs?</p>
+      <ul class="options">
+        <li data-correct>The left spring is stretched and pulls left; the right spring is compressed and pushes left</li>
+        <li data-why="The particle moved towards the right-hand spring, so that spring is shorter, not longer.">Both springs are stretched, so their pulls partly cancel</li>
+        <li data-why="A compressed spring pushes its ends apart, so the right spring pushes the particle away from it, to the left.">The left spring pulls left and the right spring pulls right</li>
+      </ul>
+      <ol class="ladder"><li>Which spring got longer and which got shorter?</li><li>Which way does a compressed spring push?</li></ol>
+      <div class="solution"><p>The left spring is longer by {m:x} and pulls the particle left; the right spring is shorter by {m:x} and pushes it left. Both act towards {m:O}.</p></div>
+    </div>
+    <div class="q" data-answers="0.3" data-mode="value">
+      <p class="qtext">Two elastic strings, each of natural length 0.5 metres, are stretched across a smooth table between two points 1.6 metres apart, with a particle tied to both at the middle. What is the greatest amplitude, in metres, for which both strings stay taut?</p>
+      <ol class="ladder"><li>Find each string&rsquo;s extension when the particle is in equilibrium.</li><li>A string goes slack when its extension falls to zero.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.5">That is the natural length. The string that shortens goes slack when it loses its whole equilibrium extension.</li>
+      </ul>
+      <div class="solution"><p>Each extension in equilibrium is {m:frac(1.6-1, 2)=0.3} metres. Moving {m:x} towards one point shortens that string&rsquo;s extension to {m:0.3-x}, which reaches zero when {m:x=0.3}. So the greatest amplitude is 0.3 metres.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>6. A string, not a spring: does it go slack?</h2>
+    <p><b>An example first.</b> A particle of mass 0.5 kilograms hangs on an elastic string of stiffness 49 newtons per metre, so its equilibrium extension is 0.1 metres. Pull it 0.08 metres below {m:O} and let go: the amplitude is 0.08 metres, so the particle rises to 0.08 metres above {m:O}, where the string is still stretched by 0.02 metres. The string stays taut and the motion is simple harmonic throughout. Pull it 0.15 metres below {m:O} instead: the amplitude would be 0.15 metres, but at 0.1 metres above {m:O} the string reaches its natural length. Above that it is slack and pulls with no force at all, so lesson 3&rsquo;s equation of motion stops being true there.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a string gives simple harmonic motion only while it is taut. Compare the amplitude {m:a} with the equilibrium extension {m:e}.</p>
+      <ul class="tick">
+        <li>If {m:a} is at most {m:e}, the string never gets shorter than its natural length: simple harmonic motion all the time.</li>
+        <li>If {m:a} is more than {m:e}, the string goes slack when the particle is a distance {m:e} above {m:O}, at {m:x=-e}. From there the motion is free motion under gravity (lesson 7).</li>
+        <li>A spring does not have this problem: compressed, it pushes, so its force is {m:-kx} on both sides of {m:O}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: taut all the time?</h3>
+      <p>A particle of mass 0.3 kilograms hangs on an elastic string of natural length 1 metre and modulus of elasticity 21 newtons. It is pulled 0.1 metres below its equilibrium position and released. Does the string stay taut? Find the least tension.</p>
+      <ol class="steps"><li>The stiffness is 21 newtons per metre, and {m:21e=0.3*9.8=2.94}, so {m:e=0.14} metres.</li><li>The amplitude is 0.1 metres, less than 0.14 metres, so the string stays taut and the motion is simple harmonic throughout.</li><li>The tension is least at the top, 0.1 metres above {m:O}, where the extension is {m:0.14-0.1=0.04} metres: {m:T=21*0.04=0.84} N.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the greatest speed it can be given</h3>
+      <p>A particle of mass 0.3 kilograms hangs at rest on an elastic string of natural length 0.6 metres and modulus 18 newtons. It is struck so that it moves downwards. Find the greatest starting speed for which the string never goes slack.</p>
+      <ol class="steps"><li>The stiffness is 30 newtons per metre, {m:e=frac(0.3*9.8, 30)=0.098} metres, and {m:omega^2=frac(30, 0.3)=100}, so {m:omega=10} radians per second.</li><li>The string stays taut if the amplitude is at most {m:e}. Starting at {m:O}, the speed is {m:a omega}.</li><li>So the greatest starting speed is {m:e omega=0.098*10=0.98} metres per second.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle of mass 0.2 kilograms hangs on an elastic string of stiffness 28 newtons per metre. It is pulled down until the extension is 0.16 metres and released. Does the string go slack?</p>
+      <ol class="steps"><li>{m:e=frac(0.2*9.8, 28)=}<span class="blank" data-answers="0.0700">___</span> metres, to 3 significant figures.</li><li>The amplitude is <span class="blank" data-answers="0.0900">___</span> metres, to 3 significant figures, which is more than {m:e}, so the string goes slack.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:e=0.07} metres and the amplitude is {m:0.16-0.07=0.09} metres. That is more than 0.07 metres, so the string goes slack 0.07 metres above the equilibrium position.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: does it go slack?</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why can a particle on a vertical spring oscillate with simple harmonic motion even when the spring is shorter than its natural length, while a particle on an elastic string cannot?</p>
+      <ul class="options">
+        <li data-correct>A compressed spring pushes with force {m:kx}, but a string shorter than its natural length is slack and exerts no force</li>
+        <li data-why="A string and a spring of the same stiffness pull equally hard when stretched. The difference is what happens when they are short.">A string is always weaker than a spring</li>
+        <li data-why="Gravity acts the same way in both. The difference is the force the string or spring exerts when it is short.">Gravity acts on the string but not on the spring</li>
+      </ul>
+      <ol class="ladder"><li>What force does each exert when it is shorter than its natural length?</li><li>What does the defining equation need on both sides of {m:O}?</li></ol>
+      <div class="solution"><p>The equation {m:m frac(d^2x, dt^2)=-kx} needs the force {m:kx} on both sides of {m:O}. A compressed spring gives it by pushing; a slack string gives no force, so the equation fails once the string is slack.</p></div>
+    </div>
+    <div class="q" data-answers="0.110" data-mode="value">
+      <p class="qtext">A particle of mass 0.6 kilograms hangs on an elastic string of stiffness 42 newtons per metre. It is pulled down until the extension is 0.25 metres and released from rest. Find the amplitude in metres, to 3 significant figures, and decide whether the string goes slack.</p>
+      <ol class="ladder"><li>Find the equilibrium extension.</li><li>The amplitude is the distance from the equilibrium position to the release point. Compare it with the equilibrium extension.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.25">That is the extension at the release point. Measure the amplitude from the equilibrium position.</li>
+      </ul>
+      <div class="solution"><p>{m:e=frac(0.6*9.8, 42)=0.14} metres, so the amplitude is {m:0.25-0.14=0.110} metres. That is less than 0.14 metres, so the string stays taut.</p></div>
+    </div>
+    <div class="q" data-answers="0.126" data-mode="value">
+      <p class="qtext">A particle of mass 0.45 kilograms hangs on an elastic string of stiffness 35 newtons per metre. How far below its equilibrium position, in metres, can it be pulled and released without the string ever going slack? Give your answer to 3 significant figures.</p>
+      <ol class="ladder"><li>The string stays taut if the amplitude is at most the equilibrium extension.</li><li>Find the equilibrium extension.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.252">That is twice the equilibrium extension. Pulled that far below {m:O}, the particle would rise that far above it, past the natural length.</li>
+      </ul>
+      <div class="solution"><p>{m:e=frac(0.45*9.8, 35)=0.126} metres. Pulled down at most 0.126 metres, the particle rises at most 0.126 metres above {m:O}, where the string has reached its natural length.</p></div>
+    </div>
+    <div class="q" data-answers="0.653" data-mode="value">
+      <p class="qtext">A particle of mass 0.4 kilograms hangs at rest on an elastic string of stiffness 90 newtons per metre. Find the greatest speed, in metres per second, it can be given downwards without the string ever going slack, to 3 significant figures.</p>
+      <ol class="ladder"><li>Find {m:omega} and the equilibrium extension.</li><li>The amplitude must be at most the equilibrium extension; the starting speed at {m:O} is the amplitude times {m:omega}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0436">That is the equilibrium extension, a distance. Multiply it by {m:omega} to get the speed.</li>
+      </ul>
+      <div class="solution"><p>{m:omega^2=frac(90, 0.4)=225}, so {m:omega=15} radians per second, and {m:e=frac(0.4*9.8, 90)=0.043556} metres. The greatest speed is {m:15*0.043556=0.65333}, which is 0.653 metres per second.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>7. Motion after the string goes slack</h2>
+    <p><b>An example first.</b> Think of a bungee jumper bouncing back up. While the rope is stretched it pulls, and the motion is simple harmonic about the equilibrium position. When the rope reaches its natural length it goes slack: from then on the only force is the weight, so the jumper moves up and falls back like a ball thrown upwards. When the rope is taut again, the simple harmonic motion starts again. One complete cycle is made of three stages, and each stage needs its own method.</p>
+    <div class="key">
+      <p><b>Key idea:</b> split the cycle at the moments the string goes slack and becomes taut again.</p>
+      <ul class="tick">
+        <li><b>Taut, going up.</b> Simple harmonic motion from the lowest point, {m:x=a cos omega t}, until {m:x=-e}. The time comes from {m:cos omega t=-frac(e, a)}, in radians; the speed there from {m:v^2=omega^2(a^2-e^2)}.</li>
+        <li><b>Slack.</b> Only the weight acts: constant acceleration {m:g} downwards, so use the constant-acceleration formulas, not the simple harmonic ones. The particle rises, stops and comes back to the natural-length point at the same speed, after a time of twice the speed divided by {m:g}.</li>
+        <li><b>Taut again, going down.</b> Simple harmonic motion again, back to the lowest point, taking as long as the first stage.</li>
+        <li>So the time for a complete cycle is longer than {m:frac(2 pi, omega)}: the slack stage replaces the top part of the circle with a slower trip under gravity.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a full cycle with a slack string</h3>
+      <p>A particle of mass 0.3 kilograms hangs from a fixed point on an elastic string of natural length 0.6 metres and modulus of elasticity 8.82 newtons. It is pulled down until the extension is 0.55 metres and released from rest. Find the time until the string goes slack, the speed then, how far above the natural-length point the particle rises, and the time for one complete cycle.</p>
+      <ol class="steps"><li>The stiffness is {m:frac(8.82, 0.6)=14.7} newtons per metre, {m:e=frac(0.3*9.8, 14.7)=0.2} metres and {m:omega^2=frac(14.7, 0.3)=49}, so {m:omega=7} radians per second.</li><li>Downwards positive, {m:x} from {m:O}. The amplitude is {m:0.55-0.2=0.35} metres, more than {m:e}, so the string goes slack. From the lowest point, {m:x=0.35 cos 7t}.</li><li><b>Stage 1.</b> Slack when {m:x=-0.2}: {m:cos 7t=-frac(0.2, 0.35)}, so {m:7t=2.17904} and {m:t=0.311292} seconds, 0.311 seconds. Then {m:v^2=49(0.1225-0.04)=4.0425}, so the speed is 2.0106 metres per second, upwards.</li><li><b>Stage 2.</b> Under gravity alone, it rises a further {m:frac(4.0425, 2*9.8)=0.20625} metres above the natural-length point, 0.206 metres, taking {m:frac(2.0106, 9.8)=0.205163} seconds to stop, and the same time to fall back: the string is slack for 0.410326 seconds.</li><li><b>Stage 3.</b> Taut again, it takes another 0.311292 seconds back down to the lowest point.</li><li>One complete cycle takes {m:2*0.311292+0.410326=1.03291}, which is 1.03 seconds, compared with {m:frac(2 pi, 7)=0.898} seconds if the string never went slack.</li></ol>
+      <figure class="figure-lg">{fig:oscillating-springs-slack-circle}<figcaption>Stage 1 on the reference circle: from the lowest point, the point turns until its shadow reaches {m:-0.2}, where the string goes slack.</figcaption></figure>
+      <figure class="figure-lg">{fig:oscillating-springs-slack-graph}<figcaption>The first two stages: part of a cosine curve while the string is taut, then a parabola (dashed) while it is slack. The third stage mirrors the first.</figcaption></figure>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle hangs on an elastic string with {m:omega=5} radians per second and equilibrium extension 0.392 metres. It is pulled 0.5 metres below its equilibrium position and released. Find the time until the string goes slack, and how far above the natural-length point the particle then rises.</p>
+      <ol class="steps"><li>{m:cos 5t=-frac(0.392, 0.5)}, so {m:t=}<span class="blank" data-answers="0.494">___</span> seconds, to 3 significant figures.</li><li>{m:v^2=25(0.25-0.392^2)=2.4084}, so it rises <span class="blank" data-answers="0.123">___</span> metres above the natural-length point, to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:5t=cos^(-1)(-0.784)=2.47188}, so {m:t=0.494376}, which is 0.494 seconds. Then it rises {m:frac(2.4084, 19.6)=0.122878}, which is 0.123 metres.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: after the string goes slack</h2>
+    <div class="q" data-answers="0.279" data-mode="value">
+      <p class="qtext">A particle of mass 0.25 kilograms hangs on an elastic string of stiffness 16 newtons per metre. It is pulled 0.25 metres below its equilibrium position and released. Find the time, in seconds, until the string goes slack, to 3 significant figures.</p>
+      <ol class="ladder"><li>Find {m:omega} and the equilibrium extension.</li><li>From the lowest point, {m:x=a cos omega t}: solve for the time when {m:x} is minus the equilibrium extension, in radians.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.114">That solves for {m:x} equal to plus the equilibrium extension, which is below {m:O}. The string goes slack above {m:O}, at minus the equilibrium extension.</li>
+      </ul>
+      <div class="solution"><p>{m:omega=8} radians per second and {m:e=frac(0.25*9.8, 16)=0.153125} metres. {m:cos 8t=-frac(0.153125, 0.25)=-0.6125}, so {m:t=frac(2.23002, 8)=0.278752}, which is 0.279 seconds.</p></div>
+    </div>
+    <div class="q" data-answers="1.58" data-mode="value">
+      <p class="qtext">For the same particle and string, find its speed, in metres per second, as the string goes slack, to 3 significant figures.</p>
+      <ol class="ladder"><li>Use {m:v^2=omega^2(a^2-x^2)} with {m:x} the equilibrium extension.</li><li>Take the square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is {m:a omega}, the speed at {m:O}. The string goes slack above {m:O}, where the particle is slower.</li>
+      </ul>
+      <div class="solution"><p>{m:v^2=64(0.0625-0.153125^2)=2.49941}, so the speed is 1.58094, which is 1.58 metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="0.323" data-mode="value">
+      <p class="qtext">For the same particle and string, find how long, in seconds, the string stays slack, to 3 significant figures.</p>
+      <ol class="ladder"><li>While slack, only the weight acts: constant acceleration {m:g} downwards.</li><li>It goes up and comes back to the natural-length point at the same speed; find the time up, then double it.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.161">That is the time to go up only. It falls back to the natural-length point in the same time.</li>
+      </ul>
+      <div class="solution"><p>The time up is {m:frac(1.58094, 9.8)=0.161321} seconds, and the time back down is the same, so the string is slack for 0.322641, which is 0.323 seconds.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Once a string has gone slack, how should you find how high the particle rises?</p>
+      <ul class="options">
+        <li data-correct>With constant acceleration {m:g} downwards, from its speed as the string went slack</li>
+        <li data-why="The simple harmonic formulas need the string's pull. Once it is slack there is no pull, so the particle would not reach the top of the simple harmonic motion.">With {m:v^2=omega^2(a^2-x^2)}, setting {m:v=0}</li>
+        <li data-why="Above the natural length the string exerts no force, so it cannot stop the particle there: it carries on up.">It stops where the string goes slack</li>
+      </ul>
+      <ol class="ladder"><li>What forces act while the string is slack?</li><li>What kind of motion does that give?</li></ol>
+      <div class="solution"><p>While slack, only the weight acts, so the acceleration is {m:g} downwards and the constant-acceleration formulas apply.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>8. The simple pendulum</h2>
+    <p class="muted"><b>Boards.</b> The simple pendulum is named by OCR MEI only. Edexcel students can skip this lesson, and no exam-style question on this page uses it. Check your own board&rsquo;s specification.</p>
+    <p><b>An example first.</b> A small heavy ball on a light string 0.9 metres long swings to and fro through a small angle. Lesson 3 found the period of a spring from its stiffness; a pendulum has no spring, but its weight pulls it back towards the lowest point. Measured on a calculator in radians, {m:sin 0.1=0.0998}, very close to 0.1, and for small swings that makes the pull back proportional to the angle. The period comes out as {m:2 pi sqrt(frac(0.9, 9.8))=1.90409} seconds, about 1.90 seconds, whatever the mass of the ball.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a {term:simple-pendulum|simple pendulum} of length {m:l} swings with approximately simple harmonic motion for small angles.</p>
+      <ul class="tick">
+        <li>The bob moves on a circle of radius {m:l}. With {m:theta} the angle of the string to the vertical, in radians, its distance along the path from the lowest point is {m:l theta}, and its acceleration along the path is {m:l frac(d^2theta, dt^2)}.</li>
+        <li>The tension is along the string, so it has no part along the path. The weight&rsquo;s part along the path is {m:m g sin theta}, back towards the lowest point: {m:m l frac(d^2theta, dt^2)=-m g sin theta}.</li>
+        <li>The {term:small-angle-approximation|small-angle approximation} {m:sin theta~=theta} gives {m:frac(d^2theta, dt^2)=-frac(g, l)theta}: simple harmonic with {m:omega^2=frac(g, l)} and a period of {m:2 pi sqrt(frac(l, g))}.</li>
+        <li>The mass cancels, so the period does not depend on it. For a wide swing the approximation fails and the motion is not simple harmonic.</li>
+      </ul>
+    </div>
+    <figure>{fig:oscillating-springs-pendulum}<figcaption>The string makes an angle {m:theta} with the vertical. Only the weight has a part along the bob&rsquo;s path; the tension is at right angles to it.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: the period from the length</h3>
+      <p>A simple pendulum is 1.2 metres long. Find its period for small swings.</p>
+      <ol class="steps"><li>{m:omega^2=frac(9.8, 1.2)=8.1667}, so {m:omega=2.8577} radians per second.</li><li>The period is {m:frac(2 pi, 2.8577)=2.19866}, which is 2.20 seconds.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the length from the period</h3>
+      <p>A pendulum in a clock should have a period of 2 seconds, so that each swing one way takes 1 second. How long should it be?</p>
+      <ol class="steps"><li>{m:2 pi sqrt(frac(l, 9.8))=2}, so {m:sqrt(frac(l, 9.8))=frac(1, pi)}.</li><li>Square: {m:l=frac(9.8, pi^2)=0.992948}, which is 0.993 metres.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A simple pendulum is 0.4 metres long. Find {m:omega^2} and the period for small swings.</p>
+      <ol class="steps"><li>{m:omega^2=frac(9.8, 0.4)=}<span class="blank" data-answers="24.5">___</span>.</li><li>The period is <span class="blank" data-answers="1.27">___</span> seconds, to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:omega^2=24.5}, so {m:omega=4.9497} radians per second and the period is {m:frac(2 pi, 4.9497)=1.26940}, which is 1.27 seconds.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the simple pendulum</h2>
+    <div class="q" data-answers="2.54" data-mode="value">
+      <p class="qtext">Find the period, in seconds, of a simple pendulum 1.6 metres long swinging through small angles, to 3 significant figures.</p>
+      <ol class="ladder"><li>{m:omega^2} is {m:g} divided by the length.</li><li>The period is {m:2 pi} divided by {m:omega}.</li></ol>
+      <ul class="wrong">
+        <li data-if="15.6">That has the fraction upside down: the period is {m:2 pi sqrt(frac(l, g))}, with the length in the numerator.</li>
+      </ul>
+      <div class="solution"><p>{m:omega^2=frac(9.8, 1.6)=6.125}, so {m:omega=2.4749} radians per second and the period is {m:frac(2 pi, 2.4749)=2.53879}, which is 2.54 seconds.</p></div>
+    </div>
+    <div class="q" data-answers="2.23" data-mode="value">
+      <p class="qtext">How long, in metres, must a simple pendulum be to have a period of 3 seconds? Give your answer to 3 significant figures.</p>
+      <ol class="ladder"><li>Set {m:2 pi sqrt(frac(l, g))} equal to the period and divide by {m:2 pi}.</li><li>Square both sides before multiplying by {m:g}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.68">That forgets to square. Square both sides to remove the square root.</li>
+      </ul>
+      <div class="solution"><p>{m:sqrt(frac(l, 9.8))=frac(3, 2 pi)}, so {m:l=9.8(frac(3, 2 pi))^2=2.23413}, which is 2.23 metres.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The bob of a simple pendulum is replaced by one with twice the mass, on the same string. What happens to the period of small swings?</p>
+      <ul class="options">
+        <li data-correct>It stays the same, because the mass cancels from the equation of motion</li>
+        <li data-why="A heavier bob is pulled back harder, but it also needs more force for the same acceleration: the two cancel.">It is longer, because a heavier bob is harder to move</li>
+        <li data-why="The pull back is larger, but so is the mass it has to move, so the acceleration is the same.">It is shorter, because the weight pulls it back harder</li>
+      </ul>
+      <ol class="ladder"><li>Write the equation of motion along the path.</li><li>Does {m:m} appear on both sides?</li></ol>
+      <div class="solution"><p>{m:m l frac(d^2theta, dt^2)=-m g sin theta}: the mass is on both sides and cancels, so {m:omega^2=frac(g, l)} and the period are unchanged.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why is a pendulum&rsquo;s motion only approximately simple harmonic?</p>
+      <ul class="options">
+        <li data-correct>The pull back is proportional to {m:sin theta}, which is close to {m:theta} only for small angles</li>
+        <li data-why="The tension acts along the string, at right angles to the path, so it does not slow the bob along the path.">The tension slows the bob down</li>
+        <li data-why="The weight is constant; what changes is how much of it acts along the path, which is mg sin theta.">The weight changes as the bob swings</li>
+      </ul>
+      <ol class="ladder"><li>What is the force along the path?</li><li>Is it exactly proportional to {m:theta}?</li></ol>
+      <div class="solution"><p>The force along the path is {m:m g sin theta}. Simple harmonic motion needs it proportional to {m:theta}, which is true only when {m:sin theta~=theta}, for small angles in radians.</p></div>
+    </div>
+    <div class="q" data-answers="7.00" data-mode="value">
+      <p class="qtext">A simple pendulum is 0.7 metres long. A particle of mass 0.5 kilograms on a spring on a smooth table oscillates with the same period as the pendulum&rsquo;s small swings. Find the stiffness of the spring, in newtons per metre, to 3 significant figures.</p>
+      <ol class="ladder"><li>The same period means the same {m:omega^2}.</li><li>Set {m:frac(k, m)} equal to {m:frac(g, l)} and solve for {m:k}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0357">That has {m:frac(l, g)} where {m:omega^2} is {m:frac(g, l)}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(k, 0.5)=frac(9.8, 0.7)=14}, so the stiffness is 7.00 newtons per metre.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the period back to the modulus, and from &ldquo;barely taut&rdquo; back to the start</h2>
+    <p>So far you have started from the spring or string and found the motion. Now turn it round.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the mass, the modulus and the natural length, find {m:omega}, the period and whether the string goes slack.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the period, find the modulus or the stiffness. From &ldquo;the string barely stays taut&rdquo;, find where the particle was released.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> undo each step in turn.</p>
+      <ul class="tick">
+        <li>Period to {m:omega}: {m:omega=frac(2 pi, "period")}. Then {m:k=m omega^2}, and {m:lambda=k l=m l omega^2}.</li>
+        <li>&ldquo;Barely taut&rdquo; means the string reaches its natural length at the top and no further: the amplitude equals {m:e}. Released from rest, the release point is {m:e} below {m:O}, where the extension is {m:2e}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from the period back to the modulus</h3>
+      <p>A particle of mass 0.5 kilograms on a spring of natural length 0.6 metres oscillates with a period of 0.8 seconds. Find the modulus of elasticity.</p>
+      <ol class="steps"><li>{m:omega=frac(2 pi, 0.8)=7.8540} radians per second, so {m:omega^2=61.685}.</li><li>{m:frac(lambda, m l)=omega^2}, so {m:lambda=0.5*0.6*61.685=18.5055}, which is 18.5 newtons.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: barely taut</h3>
+      <p>A particle of mass 0.4 kilograms hangs on an elastic string of natural length 0.5 metres and modulus 24.5 newtons. It is pulled down and released from rest, and the string barely stays taut. Find the extension at the release point.</p>
+      <ol class="steps"><li>The stiffness is 49 newtons per metre, so {m:e=frac(0.4*9.8, 49)=0.08} metres.</li><li>Barely taut: the amplitude is {m:e}, 0.08 metres.</li><li>The release point is 0.08 metres below {m:O}, so the extension there is {m:2*0.08=0.16} metres.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle of mass 0.6 kilograms on a spring oscillates with a period of 1.5 seconds. Find {m:omega} and the stiffness.</p>
+      <ol class="steps"><li>{m:omega=frac(2 pi, 1.5)=}<span class="blank" data-answers="4.19">___</span> radians per second, to 3 significant figures.</li><li>The stiffness is {m:m omega^2=}<span class="blank" data-answers="10.5">___</span> newtons per metre, to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:omega=4.18879} radians per second, which is 4.19, and the stiffness is {m:0.6*4.18879^2=10.5276}, which is 10.5 newtons per metre.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="9.75" data-mode="value">
+      <p class="qtext">A particle of mass 0.4 kilograms on a spring of natural length 0.5 metres oscillates with a period of 0.9 seconds. Find the modulus of elasticity, in newtons, to 3 significant figures.</p>
+      <ol class="ladder"><li>Find {m:omega} from the period, then {m:omega^2}.</li><li>The modulus is {m:m l omega^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="19.5">That is the stiffness, {m:m omega^2}. Multiply by the natural length to get the modulus.</li>
+      </ul>
+      <div class="solution"><p>{m:omega=frac(2 pi, 0.9)=6.9813} radians per second, so {m:lambda=0.4*0.5*6.9813^2=9.74776}, which is 9.75 newtons.</p></div>
+    </div>
+    <div class="q" data-answers="0.490" data-mode="value">
+      <p class="qtext">A particle of mass 0.75 kilograms hangs on an elastic string of stiffness 30 newtons per metre. It is pulled down and released from rest, and the string barely stays taut. Find the extension at the release point, in metres, to 3 significant figures.</p>
+      <ol class="ladder"><li>Barely taut means the amplitude equals the equilibrium extension.</li><li>The release point is that far below the equilibrium position.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.245">That is the equilibrium extension. The release point is a further amplitude below the equilibrium position.</li>
+      </ul>
+      <div class="solution"><p>{m:e=frac(0.75*9.8, 30)=0.245} metres; the amplitude is also 0.245 metres, so the extension at release is {m:2*0.245=0.490} metres.</p></div>
+    </div>
+    <div class="q" data-answers="47.4" data-mode="value">
+      <p class="qtext">A particle of mass 0.3 kilograms on a spring makes 2 complete oscillations every second. Find the stiffness of the spring, in newtons per metre, to 3 significant figures.</p>
+      <ol class="ladder"><li>Find the period, then {m:omega}; or multiply the frequency by {m:2 pi}.</li><li>The stiffness is {m:m omega^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.20">That uses the frequency, 2, as {m:omega}. {m:omega} is {m:2 pi} times the frequency.</li>
+      </ul>
+      <div class="solution"><p>{m:omega=2 pi*2=4 pi} radians per second, so the stiffness is {m:0.3(4 pi)^2=47.3741}, which is 47.4 newtons per metre.</p></div>
+    </div>
+    <div class="q" data-answers="0.449" data-mode="value">
+      <p class="qtext">A particle hangs at rest on an elastic string. It is struck so that it starts moving downwards at 0.7 metres per second, and the string barely stays taut. Find the period of the motion in seconds, to 3 significant figures.</p>
+      <ol class="ladder"><li>Barely taut: the amplitude equals the equilibrium extension, and the equilibrium extension is {m:frac(g, omega^2)}.</li><li>The starting speed is the amplitude times {m:omega}: write it in terms of {m:omega} and solve.</li></ol>
+      <ul class="wrong">
+        <li data-if="14">That is {m:omega}, in radians per second. The period is {m:2 pi} divided by it.</li>
+      </ul>
+      <div class="solution"><p>{m:e=frac(m g, k)=frac(g, omega^2)} and the amplitude is {m:e}, so the starting speed is {m:e omega=frac(9.8, omega)=0.7}. So {m:omega=14} radians per second and the period is {m:frac(2 pi, 14)=0.448799}, which is 0.449 seconds.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Omar says:</b> a 0.5 kilogram particle hangs on a spring of stiffness 40 newtons per metre. With {m:x} measured down from the equilibrium position, &ldquo;{m:0.5 frac(d^2x, dt^2)=4.9-40x}, so there is a constant left over and it is not simple harmonic.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The extension at {m:x} is {m:e+x}, not {m:x}; with tension {m:40(e+x)} the 4.9 cancels</li>
+        <li data-why="The weight does act on the particle, and must be in the equation. It cancels with the equilibrium tension, which Omar left out.">He should have left the weight out</li>
+        <li data-why="A constant left over does not stop a motion from being simple harmonic; it means x was measured from the wrong point, or a force is missing.">He is right: it is not simple harmonic</li>
+      </ul>
+      <ol class="ladder"><li>What is the extension of the spring when the particle is at {m:O}?</li><li>So what is the extension at a distance {m:x} below {m:O}?</li></ol>
+      <div class="solution"><p>At {m:O} the spring is already stretched by {m:e=0.1225} metres, so at {m:x} the tension is {m:40(0.1225+x)=4.9+40x}. Then {m:0.5 frac(d^2x, dt^2)=4.9-4.9-40x=-40x}: simple harmonic with {m:omega^2=80}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Priya says:</b> a particle hanging on a spring with equilibrium extension 0.12 metres is pulled down until the extension is 0.3 metres and released, &ldquo;so the amplitude is 0.3 metres.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The amplitude is measured from the equilibrium position: it is {m:0.3-0.12=0.18} metres</li>
+        <li data-why="The amplitude is not half the extension: it is the distance from the centre, the equilibrium position, to the release point.">The amplitude is half of 0.3, which is 0.15 metres</li>
+        <li data-why="Released from rest, the release point is an end of the motion, so its distance from the centre is the amplitude.">The amplitude cannot be found without the speed</li>
+      </ul>
+      <ol class="ladder"><li>Where is the centre of the oscillation?</li><li>How far is the release point from it?</li></ol>
+      <div class="solution"><p>The centre is the equilibrium position, where the extension is 0.12 metres, so the amplitude is {m:0.3-0.12=0.18} metres.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Leo says:</b> a particle on an elastic string has amplitude 0.3 metres and equilibrium extension 0.2 metres, &ldquo;so it rises to 0.3 metres above the equilibrium position, by the simple harmonic formula.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The string goes slack 0.2 metres above equilibrium; after that the particle moves freely under gravity, so the simple harmonic formula does not apply</li>
+        <li data-why="The particle does not stop where the string goes slack: it is still moving upwards there, and carries on.">It rises only 0.2 metres above equilibrium, where the string goes slack</li>
+        <li data-why="The amplitude is not changed by the string going slack: the motion above the natural length is not simple harmonic at all.">The amplitude should be 0.5 metres</li>
+      </ul>
+      <ol class="ladder"><li>Compare the amplitude with the equilibrium extension.</li><li>What force acts once the string is slack?</li></ol>
+      <div class="solution"><p>The amplitude is more than the equilibrium extension, so the string goes slack 0.2 metres above {m:O}, where the particle is still moving up. From there only gravity acts; the height reached comes from the constant-acceleration formulas.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Nia says:</b> a particle between two springs of stiffness 30 and 50 newtons per metre moves {m:x} towards the second spring, &ldquo;so both extensions grow by {m:x} and the resultant is {m:50x-30x=20x}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>One spring lengthens by {m:x} and the other shortens by {m:x}; both forces point back to {m:O}, so the resultant is {m:80x}</li>
+        <li data-why="Neither spring's force can be left out: both act on the particle.">Only the stretched spring counts, so it is {m:30x}</li>
+        <li data-why="The two springs do not pull equally hard: each force is its own stiffness times the change in length.">The forces cancel, so the resultant is zero</li>
+      </ul>
+      <ol class="ladder"><li>Which spring got shorter?</li><li>Which way does each spring&rsquo;s force point?</li></ol>
+      <div class="solution"><p>Moving towards the second spring compresses it by {m:x} and stretches the first by {m:x}. The first pulls back and the second pushes back, so the resultant is {m:(30+50)x=80x} towards {m:O}.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="0.843" data-mode="value">
+      <p class="qtext">A particle of mass 0.9 kilograms hangs on a spring of stiffness 50 newtons per metre. It is pulled down and released. Find the period of its oscillations, in seconds, to 3 significant figures.</p>
+      <ol class="ladder"><li>Measured from equilibrium, the weight cancels and {m:omega^2=frac(k, m)}.</li><li>The period is {m:2 pi} divided by {m:omega}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.113">That divides by {m:omega^2}. Take the square root first.</li>
+      </ul>
+      <div class="solution"><p>{m:omega^2=frac(50, 0.9)=55.556}, so {m:omega=7.4536} radians per second and the period is {m:frac(2 pi, 7.4536)=0.842978}, which is 0.843 seconds.</p></div>
+    </div>
+    <div class="q" data-answers="9.6" data-mode="value">
+      <p class="qtext">A particle of mass 0.625 kilograms on a smooth table is attached to a spring of natural length 0.4 metres and modulus of elasticity 16 newtons. It is released from rest 0.15 metres from its equilibrium position. Find its greatest acceleration in metres per second squared.</p>
+      <ol class="ladder"><li>Find {m:omega^2} from {m:frac(lambda, m l)}.</li><li>The greatest acceleration is at an end: {m:a omega^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.2">That is {m:a omega}, the greatest speed. The greatest acceleration is {m:a omega^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:omega^2=frac(16, 0.625*0.4)=64}, so the greatest acceleration is {m:0.15*64=9.6} metres per second squared, at the ends.</p></div>
+    </div>
+    <div class="q" data-answers="0.0667" data-mode="value">
+      <p class="qtext">A particle of mass 0.4 kilograms hangs at rest on an elastic string of stiffness 32.4 newtons per metre. It is struck so that it starts moving downwards at 0.6 metres per second. Find the amplitude, in metres, to 3 significant figures.</p>
+      <ol class="ladder"><li>Find {m:omega}.</li><li>It starts at {m:O}, so the starting speed is {m:a omega}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5.4">That multiplies by {m:omega}. Divide the speed by {m:omega}.</li>
+      </ul>
+      <div class="solution"><p>{m:omega^2=frac(32.4, 0.4)=81}, so {m:omega=9} radians per second and the amplitude is {m:frac(0.6, 9)=0.066667}, which is 0.0667 metres. That is less than the equilibrium extension, about 0.121 metres, so the string stays taut.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A particle on a spring hanging from a ceiling is set oscillating on the Moon, where {m:g} is about a sixth of its value on Earth. How does its period compare with its period on Earth?</p>
+      <ul class="options">
+        <li data-correct>It is the same: {m:omega^2=frac(k, m)} has no {m:g} in it</li>
+        <li data-why="Weaker gravity moves the equilibrium position up, but measured from there the weight cancels and the period is unchanged.">It is longer, because gravity is weaker</li>
+        <li data-why="A pendulum's period depends on g; a spring's does not.">It is longer by a factor of the square root of 6, as for a pendulum</li>
+      </ul>
+      <ol class="ladder"><li>Write {m:omega^2} for a hanging spring.</li><li>Is there a {m:g} in it?</li></ol>
+      <div class="solution"><p>The weight only sets where the equilibrium position is; {m:omega^2=frac(k, m)}, so the period is the same on the Moon.</p></div>
+    </div>
+    <div class="q" data-answers="0.203" data-mode="value">
+      <p class="qtext">A particle of mass 0.5 kilograms hangs on a spring of stiffness 30 newtons per metre. It is pulled down and released from rest. Find the time, in seconds, until it first passes its equilibrium position, to 3 significant figures.</p>
+      <ol class="ladder"><li>How much of a complete oscillation is it from an end to the centre?</li><li>Find the period first.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.406">That is half a period, from one end to the other. From an end to the centre is a quarter.</li>
+      </ul>
+      <div class="solution"><p>{m:omega=sqrt(60)=7.7460} radians per second, so the period is 0.811156 seconds, and a quarter of it is 0.202789, which is 0.203 seconds.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement.</p>
+    <h3>Question 1 (10 marks)</h3>
+    <p>A particle of mass 0.4 kilograms is attached to one end of a light spring of natural length 0.8 metres and modulus of elasticity 39.2 newtons. The other end of the spring is fixed to a ceiling, and the particle hangs in equilibrium.</p>
+    <div class="q" data-answers="0.0800" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the extension of the spring in equilibrium, in metres, to 3 significant figures. Type the value, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>In equilibrium the tension balances the weight.</li><li>Use Hooke&rsquo;s law for the tension and solve for the extension.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.1">That leaves out the natural length: the tension is {m:frac(lambda e, l)}, not {m:lambda e}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(39.2e, 0.8)=0.4*9.8}, so {m:49e=3.92} and {m:e=0.0800} metres.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(lambda e, l)=m g} with the values</li><li><b>A1</b> for 0.0800 metres</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext"><b>(b)</b> [4 marks] The particle is pulled down a further 0.05 metres and released from rest. Show that it moves with simple harmonic motion about its equilibrium position. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Let {m:x} be the displacement below the equilibrium position, and write the extension there.</li><li>Write Newton&rsquo;s second law downwards and use part (a) to cancel the constant terms.</li></ol>
+      <div class="solution">
+        <p>At a distance {m:x} below {m:O} the extension is {m:0.08+x}, so the tension is {m:49(0.08+x)=3.92+49x}. Downwards, {m:0.4 frac(d^2x, dt^2)=3.92-(3.92+49x)=-49x}, so {m:frac(d^2x, dt^2)=-122.5x}. This is {m:-omega^2 x} with {m:omega^2=122.5}, a positive constant, and {m:x} is measured from the fixed point {m:O}: simple harmonic motion about the equilibrium position.</p>
+        <ul class="markscheme"><li><b>B1</b> for the tension {m:frac(39.2(0.08+x), 0.8)}</li><li><b>M1</b> for Newton&rsquo;s second law at a general position, with the weight and the tension</li><li><b>A1</b> for {m:frac(d^2x, dt^2)=-122.5x}</li><li><b>A1</b> for the conclusion: simple harmonic about {m:O}, with {m:omega^2} a positive constant</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.568" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find the period of the motion, in seconds, to 3 significant figures. Type the value, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Take the square root of the constant from part (b).</li><li>The period is {m:2 pi} over {m:omega}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0513">That divides by {m:omega^2}. Take the square root first.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:omega=sqrt(122.5)=11.0680} radians per second, so the period is {m:frac(2 pi, 11.0680)=0.567691}, which is 0.568 seconds.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(2 pi, omega)} with {m:omega=sqrt(122.5)}</li><li><b>A1</b> for 0.568 seconds</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.553" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] Find the greatest speed of the particle, in metres per second, to 3 significant figures. Type the value, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Released from rest: the amplitude is the distance from the equilibrium position to the release point.</li><li>The greatest speed is {m:a omega}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.44">That takes the whole extension at release as the amplitude. The amplitude is measured from the equilibrium position.</li>
+      </ul>
+      <div class="solution">
+        <p>The amplitude is 0.05 metres, so the greatest speed is {m:0.05*11.0680=0.553399}, which is 0.553 metres per second.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:a omega} with amplitude 0.05</li><li><b>A1</b> for 0.553 metres per second</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (9 marks)</h3>
+    <p>A particle of mass 0.5 kilograms hangs from a fixed point on a light elastic string of natural length 0.4 metres and modulus of elasticity 28 newtons. It is pulled down until the extension is 0.24 metres, and released from rest. Downwards is positive.</p>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Show that the string goes slack during the motion. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Find the equilibrium extension and the amplitude.</li><li>Compare them.</li></ol>
+      <div class="solution">
+        <p>The stiffness is 70 newtons per metre, so {m:e=frac(0.5*9.8, 70)=0.07} metres. The amplitude is {m:0.24-0.07=0.17} metres, more than 0.07 metres, so the particle would rise above the natural-length point: the string goes slack.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:e=0.07} metres</li><li><b>B1</b> for the amplitude 0.17 metres, more than {m:e}, so the string goes slack</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1.83" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the speed of the particle when the string goes slack, in metres per second, to 3 significant figures. Type the value, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find {m:omega^2} from the stiffness and the mass.</li><li>Use {m:v^2=omega^2(a^2-x^2)} where the string goes slack.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.01">That is {m:a omega}, the speed at the equilibrium position. The string goes slack higher up, where the particle is slower.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:omega^2=frac(70, 0.5)=140}, and {m:v^2=140(0.17^2-0.07^2)=3.36}, so the speed is {m:1.83303}, which is 1.83 metres per second.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:v^2=omega^2(a^2-x^2)} with {m:omega^2=140}, the amplitude 0.17 and {m:x=0.07}</li><li><b>A1</b> for 1.83 metres per second</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.169" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find the time from release until the string goes slack, in seconds, to 3 significant figures. Type the value, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>From the lowest point, {m:x} is the amplitude times {m:cos omega t}.</li><li>The string goes slack at {m:x} equal to minus the equilibrium extension; solve in radians.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0969">That solves for {m:x} equal to plus 0.07, below the equilibrium position. The string goes slack above it, at {m:x=-0.07}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:0.17 cos(sqrt(140)t)=-0.07}, so {m:sqrt(140)t=cos^(-1)(-frac(7, 17))=1.99520} and {m:t=frac(1.99520, 11.8322)=0.168624}, which is 0.169 seconds.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:0.17 cos(omega t)=-0.07} solved in radians</li><li><b>A1</b> for 0.169 seconds</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.711" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] Find the time for one complete cycle of the motion, in seconds, to 3 significant figures. Type the value, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>While slack, the particle moves under gravity alone: find how long it takes to go up and come back to the natural-length point.</li><li>Add the time taut on the way up and on the way down, from part (c).</li></ol>
+      <ul class="wrong">
+        <li data-if="0.531">That is {m:frac(2 pi, omega)}, the period if the string never went slack. While slack the motion is not simple harmonic.</li>
+      </ul>
+      <div class="solution">
+        <p>Slack for {m:frac(2*1.83303, 9.8)=0.374088} seconds. One cycle takes {m:2*0.168624+0.374088=0.711336}, which is 0.711 seconds. (Using the rounded 1.83 and 0.169 gives 0.711 seconds too.)</p>
+        <ul class="markscheme"><li><b>M1</b> for the time slack, {m:frac(2v, g)} with their speed</li><li><b>M1</b> for the total, twice the time taut plus the time slack</li><li><b>A1</b> for 0.711 seconds</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (7 marks)</h3>
+    <p>A particle of mass 0.8 kilograms rests on a smooth plane inclined at 30 degrees to the horizontal. It is attached to one end of a light spring of natural length 0.6 metres and modulus of elasticity 26.4 newtons, whose other end is fixed to a point further up the slope, so that the spring lies along a line of greatest slope.</p>
+    <div class="q" data-answers="0.0891" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the extension of the spring when the particle rests in equilibrium, in metres, to 3 significant figures. Type the value, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Resolve along the slope: the tension balances the weight&rsquo;s part down the slope.</li><li>The weight&rsquo;s part down the slope is {m:m g sin(30deg)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.178">That uses the whole weight. Only the part down the slope, {m:m g sin(30deg)}, is balanced by the spring.</li>
+      </ul>
+      <div class="solution">
+        <p>The stiffness is {m:frac(26.4, 0.6)=44} newtons per metre, and {m:44e=0.8*9.8*0.5=3.92}, so {m:e=0.0890909}, which is 0.0891 metres.</p>
+        <ul class="markscheme"><li><b>M1</b> for resolving along the slope: {m:frac(lambda e, l)=m g sin(30deg)}</li><li><b>A1</b> for 0.0891 metres</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] The particle is pulled down the slope and released. Show that, while it moves along the line of greatest slope, it moves with simple harmonic motion about its equilibrium position, and state {m:omega^2}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Let {m:x} be the displacement down the slope from the equilibrium position, and write the extension there.</li><li>Write Newton&rsquo;s second law down the slope and use part (a).</li></ol>
+      <div class="solution">
+        <p>At a distance {m:x} down the slope from {m:O}, the tension is {m:44(e+x)} up the slope. Down the slope: {m:0.8 frac(d^2x, dt^2)=3.92-44(e+x)=-44x}, because {m:44e=3.92}. So {m:frac(d^2x, dt^2)=-55x}: simple harmonic motion about {m:O} with {m:omega^2=55}.</p>
+        <ul class="markscheme"><li><b>M1</b> for Newton&rsquo;s second law along the slope at a general position</li><li><b>A1</b> for the constant terms cancelling, leaving {m:0.8 frac(d^2x, dt^2)=-44x}</li><li><b>A1</b> for {m:frac(d^2x, dt^2)=-55x}, simple harmonic about {m:O}, with {m:omega^2=55}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.890" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] The particle was released from rest 0.12 metres down the slope from its equilibrium position. Find its greatest speed, in metres per second, to 3 significant figures. Type the value, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Released from rest: what is the amplitude?</li><li>The greatest speed is {m:a omega}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6.6">That is {m:a omega^2}, the greatest acceleration. The greatest speed is {m:a omega}.</li>
+      </ul>
+      <div class="solution">
+        <p>The amplitude is 0.12 metres and {m:omega=sqrt(55)=7.4162} radians per second, so the greatest speed is {m:0.12*7.4162=0.889944}, which is 0.890 metres per second.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:a omega} with amplitude 0.12 and {m:omega=sqrt(55)}</li><li><b>A1</b> for 0.890 metres per second</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (9 marks)</h3>
+    <p>Two fixed points are 2.1 metres apart on a smooth horizontal table. A particle of mass 0.5 kilograms is attached to the left-hand point by a light elastic string of natural length 0.6 metres and modulus of elasticity 15 newtons, and to the right-hand point by a light elastic string of natural length 0.9 metres and modulus of elasticity 45 newtons. The particle rests in equilibrium on the line between the points.</p>
+    <div class="q" data-answers="1" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the distance of the particle from the left-hand point, in metres. Type the value, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>In equilibrium the two tensions are equal. Write each with Hooke&rsquo;s law.</li><li>The two extensions add up to the distance between the points minus the two natural lengths.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.05">That is the midpoint. The strings are not the same, so the tensions balance somewhere else.</li>
+      </ul>
+      <div class="solution">
+        <p>The stiffnesses are 25 and 50 newtons per metre. With extensions {m:e_1} and {m:e_2}, {m:25e_1=50e_2} and {m:e_1+e_2=2.1-1.5=0.6}, so {m:e_1=0.4} and {m:e_2=0.2} metres. The particle is {m:0.6+0.4=1} metre from the left-hand point.</p>
+        <ul class="markscheme"><li><b>M1</b> for equal tensions and {m:e_1+e_2=0.6}</li><li><b>A1</b> for 1 metre</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] The particle is moved along the line between the points and released. Show that, while both strings are taut, it moves with simple harmonic motion. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Let {m:x} be the displacement from equilibrium towards the right-hand point. Write each string&rsquo;s extension at {m:x}.</li><li>Write Newton&rsquo;s second law and use the equal tensions of part (a).</li></ol>
+      <div class="solution">
+        <p>At {m:x}, the left string has extension {m:0.4+x} and tension {m:25(0.4+x)} to the left; the right string has extension {m:0.2-x} and tension {m:50(0.2-x)} to the right. {m:0.5 frac(d^2x, dt^2)=50(0.2-x)-25(0.4+x)=10-50x-10-25x=-75x}, so {m:frac(d^2x, dt^2)=-150x}: simple harmonic about the equilibrium position with {m:omega^2=150}.</p>
+        <ul class="markscheme"><li><b>M1</b> for both tensions at a general position, one extension increased and one decreased by {m:x}</li><li><b>A1</b> for the resultant {m:-75x}</li><li><b>A1</b> for {m:frac(d^2x, dt^2)=-150x}, simple harmonic about the equilibrium position</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.513" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find the time for one complete oscillation, in seconds, to 3 significant figures. Type the value, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Take the square root of the constant from part (b).</li><li>The time for one oscillation is the period, {m:2 pi} over {m:omega}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.726">That leaves out the mass: divide the resultant force by 0.5 to get the acceleration.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:omega=sqrt(150)=12.2474} radians per second, so the period is {m:frac(2 pi, 12.2474)=0.513020}, which is 0.513 seconds.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(2 pi, omega)} with {m:omega=sqrt(150)}</li><li><b>A1</b> for 0.513 seconds</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] Find the greatest amplitude, in metres, for which both strings stay taut throughout the motion. Type the value, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>A string goes slack when its extension falls to zero.</li><li>Which string&rsquo;s extension reaches zero first?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.4">That is the left string&rsquo;s equilibrium extension. The right string, with the smaller extension, goes slack first.</li>
+      </ul>
+      <div class="solution">
+        <p>Moving towards the right-hand point, the right string&rsquo;s extension {m:0.2-x} reaches zero at {m:x=0.2}; moving the other way, the left string&rsquo;s reaches zero at {m:x=-0.4}. Both stay taut for every displacement if the amplitude is at most 0.2 metres.</p>
+        <ul class="markscheme"><li><b>M1</b> for the smaller equilibrium extension limiting the amplitude</li><li><b>A1</b> for 0.2 metres</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Modelling assumptions</h2>
+    <p>Every answer on this page rests on assumptions about the model. Here is what each one means, and what changes if it fails.</p>
+    <ul class="tick">
+      <li><b>No resistance.</b> There is no friction or air resistance, so the amplitude never changes and the oscillation never dies away. A real one does; Further Pure&rsquo;s page on damping adds a resistance to the equation and shows how the oscillation fades.</li>
+      <li><b>The spring or string is light.</b> Its mass is ignored. A real spring has mass, and some of it moves too, so a real period is a little longer than {m:frac(2 pi, omega)}.</li>
+      <li><b>Hooke&rsquo;s law holds.</b> The tension is exactly proportional to the extension. A real spring obeys it only up to its elastic limit; stretched further, it is permanently damaged and the motion is no longer simple harmonic.</li>
+      <li><b>The body is a particle and the table or slope is smooth.</b> Friction would take energy away each cycle, like resistance.</li>
+      <li><b>A pendulum swings through small angles, on a light inextensible string.</b> The small-angle approximation makes its motion simple harmonic; for wide swings the period is longer than {m:2 pi sqrt(frac(l, g))}.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>The weight only moves the centre.</b> At the equilibrium position the spring&rsquo;s pull already balances the weight. Move the particle a further distance {m:x} and the pull changes by {m:k} times {m:x}, while the weight does not change at all. So the resultant force is {m:k} times {m:x} back towards equilibrium, whatever the weight is. Gravity only decides where the centre is; the spring alone decides how quickly the particle oscillates about it.</li>
+      <li><b>Why {m:omega^2=frac(k, m)}.</b> A stiffer spring pulls back harder for the same displacement, so the particle returns sooner; a heavier particle needs more force for the same acceleration, so it returns later. The defining equation puts both into one number.</li>
+      <li><b>Why the origin matters.</b> Simple harmonic motion is about a centre, the point where the resultant force is zero. Measured from anywhere else, the equation has a constant left over, which is a sign that the origin is wrong, not that the motion is something else.</li>
+      <li><b>Why a string is different.</b> A string behaves like the spring only while it is stretched. Once it is slack it exerts no force, and the particle is a projectile until the string tightens again. That is why a slack string needs three stages and the constant-acceleration formulas in the middle one.</li>
+      <li><b>Why a pendulum is only nearly simple harmonic.</b> Its pull back along the path is {m:m g sin theta}, which is proportional to {m:sin theta}, not to {m:theta}. For small angles in radians the two are almost equal; for wide swings they are not.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Measuring {m:x} from the natural length on a hanging or sloping spring, then deciding a constant left over means it is not simple harmonic.</li>
+      <li>Leaving the weight out, or keeping it and leaving out the equilibrium tension it cancels with.</li>
+      <li>Quoting {m:omega^2=frac(k, m)} instead of showing the motion is simple harmonic from the forces.</li>
+      <li>Taking the amplitude as the extension at the release point instead of the distance from the equilibrium position.</li>
+      <li>Using the simple harmonic formulas after the string has gone slack.</li>
+      <li>Giving two springs&rsquo; changes in length the same sign: one lengthens and the other shortens.</li>
+      <li>Thinking the period of a spring depends on {m:g} or on the amplitude.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Mass-spring models are a working tool in mechanical, civil and aerospace engineering, where many courses use them for vehicle suspension, the response of buildings to earthquakes and resonance in machines, and in the design of measuring instruments. Physics and chemistry students often meet the same model for atoms vibrating in molecules and solids. Later modules usually add damping and driving forces, which you may meet first in Further Pure.</p>
+    <p>See also: in Further Pure, <a href="../further-pure/shm-damping.html">simple harmonic motion and damping</a> shows what a resistance does to these oscillations, and <a href="../further-pure/second-order-homogeneous.html">second order differential equations</a> solves their equation in general.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="oscillating-springs">
+      <li><label><input type="checkbox"> write the equation of motion of a particle on a spring on a smooth table, and read omega from it</label></li>
+      <li><label><input type="checkbox"> show from the forces that a motion is simple harmonic, naming omega squared and the centre</label></li>
+      <li><label><input type="checkbox"> find the equilibrium extension of a hanging or sloping spring, and show that the weight cancels when x is measured from there</label></li>
+      <li><label><input type="checkbox"> find the amplitude from a release from rest, a speed given at equilibrium, or a speed at another point</label></li>
+      <li><label><input type="checkbox"> deal with two springs or two strings, one lengthening and one shortening</label></li>
+      <li><label><input type="checkbox"> decide whether an elastic string goes slack, by comparing the amplitude with the equilibrium extension</label></li>
+      <li><label><input type="checkbox"> follow a slack string through a whole cycle: simple harmonic, free motion under gravity, simple harmonic again</label></li>
+      <li><label><input type="checkbox"> find the period of a simple pendulum for small swings (OCR MEI)</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
