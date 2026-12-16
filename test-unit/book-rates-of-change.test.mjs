@@ -74,7 +74,7 @@ const exactArea = (fn, from, to) => equalStrips(fn, from, to, 200000); // so man
 
 // ---------- each numeric key, recomputed ----------
 const KEYS = [
-  ['A car travels 130 km in 2.5 hours', () => 130 / 2.5, 0],
+  ['A car travels 135 km in 2.5 hours', () => 135 / 2.5, 0],
   ['passes through the points (2, 3) and (6, 11)', () => gradient([2, 3], [6, 11]), 0],
   ['parallel sides of 7 cm and 13 cm', () => trapeziaArea([0, 5], [7, 13]), 0],
   ['Write 39 minutes as a number of hours', () => 39 / 60, 2],
