@@ -199,6 +199,7 @@ export const SAMPLES = {
   laminaTriangle: () => lamina({
     axes: { xmin: 0, xmax: 8, ymin: 0, ymax: 6, step: 2, xLabel: 'x (m)', yLabel: 'y (m)' },
     shapes: [{ kind: 'triangle', points: [[0, 0], [8, 0], [4, 6]], style: 'lamina' }],
+    lines: [[[0, 0], [6, 3]], [[8, 0], [2, 3]], [[4, 6], [4, 0]]],
     particles: [{ at: [4, 6], label: 'C', side: 'right' }],
     ...meta('lt'),
   }),

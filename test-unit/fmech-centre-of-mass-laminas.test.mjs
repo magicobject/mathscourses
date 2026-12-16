@@ -70,7 +70,7 @@ const CASES = [
   // lesson 2
   { q: 'vertices at (0, 0), (12, 0) and (4, 9)', keys: [triangle([0, 0], [12, 0], [4, 9])[2]], wrongs: [9 / 2] },
   { q: 'vertices at (&minus;3, 5), (6, &minus;2) and (9, 6)', keys: [triangle([-3, 5], [6, -2], [9, 6])[1]], wrongs: [-3 + 6 + 9, triangle([-3, 5], [6, -2], [9, 6])[2]] },
-  { q: 'vertices at (0, 0), (15, 0) and (0, 6)', keys: [triangle([0, 0], [15, 0], [0, 6])[2]], wrongs: [6 / 2, triangle([0, 0], [15, 0], [0, 6])[1]] },
+  { q: 'vertices at (0, 0), (15, 0) and (0, 18)', keys: [triangle([0, 0], [15, 0], [0, 18])[2]], wrongs: [18 / 2, triangle([0, 0], [15, 0], [0, 18])[1]] },
   { q: 'the median from A is 12 centimetres', keys: [(2 / 3) * 12], wrongs: [12 / 2, 12 / 3] },
   // lesson 3
   { q: 'radius 12 metres from the middle of its diameter', keys: [semicircleCentre(12)], sig: true, wrongs: [(4 * 12) / 3, 12 / 2] },
@@ -85,9 +85,9 @@ const CASES = [
   { q: 'circular hole of radius 3 metres', keys: [centreX(squareWithCircularHole)], sig: true, wrongs: [centreX([[144, 6], [circle(3, 8, 6)[0], 8]])] },
   { q: 'square of side 3 metres is cut from its bottom right corner', keys: [centreX([rectangle(0, 0, 9, 5), [-9, 7.5, 1.5]])], wrongs: [centreX([rectangle(0, 0, 9, 5), [9, 7.5, 1.5]])] },
   { q: 'is folded over along the line x = 8', keys: [centreX([[8 * 4, 4], [2 * 4, 8 - (9 - 8)]])], wrongs: [5] },
-  { q: 'mass 8 kilograms and runs from (0, 0) to (6, 4)', keys: [centreX([[8, 3], [2, 6]])], wrongs: [3] },
+  { q: 'mass 6 kilograms and runs from (0, 0) to (10, 4)', keys: [centreX([[6, 5], [4, 10]])], wrongs: [5] },
   // lesson 6
-  { q: 'three sides of a rectangle: a base 10 metres long', keys: [centreY([[10, 0, 0], [5, 0, 2.5], [5, 0, 2.5]])], wrongs: [2.5] },
+  { q: 'three sides of a rectangle: a base 12 metres long', keys: [centreY([[12, 0, 0], [4, 0, 2], [4, 0, 2]])], wrongs: [2] },
   { q: 'L-shape. One piece is 6 metres long', keys: [centreX([[6, 3], [4, 0]])], wrongs: [3] },
   { q: 'semicircle of radius 6 metres, with a straight wire', keys: [centreY([[Math.PI * 6, 0, arcCentre(6, Math.PI / 2)], [12, 0, 0]])], sig: true, wrongs: [arcCentre(6, Math.PI / 2)] },
   // flip it
@@ -354,7 +354,22 @@ test('no ladder rung prints a number that only the solution works out', () => {
 });
 
 test('the "type it like" sample in the accuracy notes is not a key', () => {
-  const sample = /as in (-?[\d.]+)/.exec(TOPIC_EXTRAS.facts.accuracyNotes)?.[1];
+  const sample = /as in (-?\d+(?:\.\d+)?)/.exec(TOPIC_EXTRAS.facts.accuracyNotes)?.[1];
   assert.ok(sample, 'the notes give a sample');
   for (const q of typed) assert.ok(!q.keys.includes(sample), `${sample} is a key`);
+});
+
+test('the review fixes of batch 5 are pinned: the sector multiple choice, the folded lamina, the medians, the letter k', () => {
+  const sectorQuestion = questions.find((q) => q.text.includes('has an angle of 90 degrees at the centre'));
+  assert.ok(sectorQuestion, 'the 90 degree sector question');
+  assert.match(sectorQuestion.block, /<li data-correct>\{m:frac\(pi, 4\)\}<\/li>/);
+  assert.match(sectorQuestion.block, /\{m:frac\(pi, 2\)\}<\/li>/, 'the whole angle is a distractor');
+  assert.match(sectorQuestion.block, />45<\/li>/, 'degrees are a distractor');
+  assert.equal(exactText(Math.PI / 4), exactText((Math.PI / 2) / 2));
+  assert.match(page, /moved to the left, from the unfolded value 6 to 5\.25/);
+  assert.equal(centreX([[54, 4.5], [18, 7.5]]), 5.25);
+  assert.match(page, /\{fig:centre-of-mass-laminas-triangle\}[\s\S]{0,200}with its three medians dashed/);
+  assert.match(page, /\{m:k\} is a number that two areas or masses are compared by/);
+  assert.match(page, /The lamina that is left is symmetrical about the x-axis and has a mass of 8 kg\./);
+  assert.match(page, /adds the hole&rsquo;s area and moment|adds the hole's area and moment/);
 });

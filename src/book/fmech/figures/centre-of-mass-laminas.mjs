@@ -10,9 +10,10 @@ export const FIGURES = {
   'centre-of-mass-laminas-triangle': () => lamina({
     id: 'centre-of-mass-laminas-triangle',
     title: 'A right-angled triangular lamina with its centre of mass marked',
-    desc: 'A triangle with vertices at (0, 0), (9, 0) and (0, 6), the right angle at the origin. The centre of mass G is marked at (3, 2), one third of the way up from the base and one third of the way across from the vertical side.',
+    desc: 'A triangle with vertices at (0, 0), (9, 0) and (0, 6), the right angle at the origin. Its three medians are drawn as dashed lines, each from a vertex to the midpoint of the opposite side. They cross at the centre of mass G, marked at (3, 2), one third of the way up from the base and one third of the way across from the vertical side.',
     axes: { xmin: -1, xmax: 9, ymin: -1, ymax: 7, xLabel: 'x (m)', yLabel: 'y (m)' },
     shapes: [{ kind: 'triangle', points: [[0, 0], [9, 0], [0, 6]], style: 'lamina' }],
+    lines: [[[0, 0], [4.5, 3]], [[9, 0], [0, 3]], [[0, 6], [4.5, 0]]],
     marks: [{ at: [3, 2], label: 'G', side: 'right' }],
   }),
 

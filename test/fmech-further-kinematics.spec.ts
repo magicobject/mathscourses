@@ -11,7 +11,7 @@ const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 
 const HALF_LOST = '.q[data-answers="5.39"]';
 const DV_DX_ONLY = '.q[data-answers="4"]:has-text("rising by 0.5 metres per second")';
-const MODULUS = '.q[data-answers="6.93"]';
+const MODULUS = '.q[data-answers="11.0"]';
 const MOTOR = '.q[data-answers="5.49"]';
 
 async function answer(page: Page, selector: string, typedAnswer: string) {
@@ -42,7 +42,7 @@ test.describe('the further kinematics page marks answers as it promises', () => 
   });
 
   test('a dropped modulus sign gets its own message', async ({ page }) => {
-    const q = await answer(page, MODULUS, '-6.93');
+    const q = await answer(page, MODULUS, '-11.0');
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('modulus');
   });

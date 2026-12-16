@@ -58,7 +58,7 @@ const CASES = [
   { q: 'v=2t^3+5t', key: 6 * 2 ** 2 + 5, wrongs: [2 * 2 ** 3 + 5 * 2] },
   { q: 'frac(d, dx)(5x+1)^4', key: 4 * 5 * 1 ** 3, wrongs: [4] },
   { q: 'int(0, ln 3) e^x dx', key: exp(ln(3)) - exp(0), wrongs: [3] },
-  { q: 'frac(dy, dx)=2y', key: 5 * exp(2), sig: true, numeric: speedAfterTime((y) => 2 * y, 5, 1), wrongs: [7] },
+  { q: 'frac(dy, dx)=2y', key: 5 * exp(2), sig: true, numeric: speedAfterTime((y) => 2 * y, 5, 1), wrongs: [5 + 2 * 5] },
   { q: 'int(0, 1) (4-2x) dx', key: 4 - 1, wrongs: [2] },
   // lesson 1
   { q: 'x=2t^3-5t^2', key: 12 * 4 - 10, wrongs: [6 * 16 - 10 * 4] },
@@ -88,10 +88,10 @@ const CASES = [
   // lesson 7
   { q: 'a=15-3v', key: 15 / 3, wrongs: [15] },
   { q: 'a=4-0.8v', key: 1.25 * ln(4 / (4 - 0.8 * 2.5)), sig: true, numeric: timeBetween((v) => 4 - 0.8 * v, 0, 2.5), wrongs: [sf3(-1.25 * ln(2))] },
-  { q: 'a=2-0.1v', key: 10 * ln((0.1 * 30 - 2) / (0.1 * 25 - 2)), sig: true, numeric: timeBetween((v) => 2 - 0.1 * v, 30, 25), wrongs: [sf3(-10 * ln(2))] },
+  { q: 'a=2-0.1v', key: 10 * ln((0.1 * 35 - 2) / (0.1 * 25 - 2)), sig: true, numeric: timeBetween((v) => 2 - 0.1 * v, 35, 25), wrongs: [sf3(-10 * ln(3))] },
   // lesson 8
   { q: 'v=6(1-e^(-0.5t))', key: 6 * 2 + 12 * exp(-1) - 12, sig: true, numeric: simpson((t) => 6 * (1 - exp(-0.5 * t)), 0, 2), wrongs: [sf3(6 * 2 + 12 * exp(-1))] },
-  { q: 'a=-3v^2', key: ln(25) / 3, sig: true, numeric: simpson((t) => 2 / (6 * t + 1), 0, 4), wrongs: [sf3(ln(25))] },
+  { q: 'a=-3v^2', key: ln(25) / 3, sig: true, numeric: simpson((t) => 2 / (6 * t + 1), 0, 4), wrongs: [sf3(2 * ln(25))] },
   { q: 'v=9 e^(-0.3t)', key: 9 / 0.3, wrongs: [9 * 0.3] },
   // flip it
   { q: 'v^2=16+6x-x^2', key: 3 - 0.5, wrongs: [6 - 1] },
@@ -240,6 +240,7 @@ test('the page facts: boards, no g, and the Edexcel AS line matches the syllabus
   assert.doesNotMatch(page, /9\.8/);
   assert.doesNotMatch(TOPIC_EXTRAS.facts.examBoards, /AQA/);
   assert.match(TOPIC_EXTRAS.facts.examBoards, /AS Further Mechanics 2 has acceleration given in terms of time or velocity only/);
+  assert.match(TOPIC_EXTRAS.facts.examBoards, /lessons 3 and 8, the mixed review and the exam questions, leave out anything that uses v dv\/dx: exam questions 2\(a\) and 3\(a\)/);
   assert.doesNotMatch(TOPIC_EXTRAS.facts.accuracyNotes.replace('3 significant', ' ').replace(/[^\d.\s-]/g, ' '), new RegExp(`(^|\\s)(${typed.flatMap((q) => q.keys).map((k) => k.replace('.', '\\.')).join('|')})(\\s|$)`), 'the typing samples are not keys');
 });
 

@@ -10,7 +10,7 @@ export const TOPIC_EXTRAS = {
       'al:differential-equations': 'separating the variables in a differential equation, and using a starting value to find the constant',
       'al:integration-standard': 'the integrals of 1 over x, which gives a natural logarithm, and of the exponential function',
     },
-    examBoards: 'Edexcel Further Mechanics 2, OCR A and OCR MEI (in the Mechanics major only) have this topic. Edexcel&rsquo;s AS Further Mechanics 2 has acceleration given in terms of time or velocity only, found with dv/dt, and no v dv/dx. Check your own board&rsquo;s specification.',
+    examBoards: 'Edexcel Further Mechanics 2, OCR A and OCR MEI (in the Mechanics major only) have this topic. Edexcel&rsquo;s AS Further Mechanics 2 has acceleration given in terms of time or velocity only, found with dv/dt, and no v dv/dx. In lessons 3 and 8, the mixed review and the exam questions, leave out anything that uses v dv/dx: exam questions 2(a) and 3(a) are the ones for you. Check your own board&rsquo;s specification.',
     calculator: { use: 'natural logarithms, the exponential key and square roots' },
     accuracyNotes: 'Speeds are in metres per second, distances in metres, times in seconds and accelerations in metres per second squared. Give an answer that is not exact to 3 significant figures, and keep the unrounded value on the calculator until the last step. Type a decimal such as 4.27, or a negative value such as -1.5.',
     usesGravity: false,

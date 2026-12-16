@@ -11,6 +11,6 @@ export const TOPIC_EXTRAS = {
     },
     examBoards: 'AQA (ME1, A-level only), Edexcel Further Mechanics 2 (AS and A-level), OCR A (6.04, A-level only) and OCR MEI (in the minor, and so in the major) all have this topic. It is AS content for Edexcel&rsquo;s AS Further Mechanics 2 and for MEI, and A-level only for AQA and OCR A. The AQA, Edexcel and OCR A formulae booklets print the triangle, sector and arc results. MEI&rsquo;s booklet prints none: MEI expects the rod, rectangle and triangle to be known and gives any other part in the question. Lessons 1 to 5 are on every board. Lesson 6 (wire frameworks) is named by Edexcel only, so students of the other boards can skip it. Check your own board&rsquo;s specification.',
     calculator: { use: 'products, sums and quotients, the pi key, sines of angles in radians, and square roots' },
-    accuracyNotes: 'Lengths and coordinates are in metres, areas in square metres and masses in kilograms. Type a negative coordinate with a minus sign, as in -0.375. Where a question gives no accuracy, the answer is exact. Where it asks for 3 significant figures, keep the unrounded values of the areas and the centres on the calculator until the last step.',
+    accuracyNotes: 'Lengths and coordinates are in metres, areas in square metres and masses in kilograms. Type a negative coordinate with a minus sign, as in -2.4. Where a question gives no accuracy, the answer is exact. Where it asks for 3 significant figures, keep the unrounded values of the areas and the centres on the calculator until the last step.',
   },
 };
