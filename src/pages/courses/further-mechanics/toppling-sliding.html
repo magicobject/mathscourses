@@ -1,0 +1,902 @@
+<main class="book strand-fm-centres" data-calc="scientific" data-book-page="topic" data-topic="toppling-sliding">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Centres of mass and rigid bodies &middot; Part 3</span>
+      <h1>Toppling and sliding</h1>
+      <p class="lead">A filing cabinet on a ramp, a wardrobe pushed across a floor, a crate dragged by a rope. Each can fail in two ways: it can slide along the surface, or it can turn over about an edge. Sliding is decided by friction, and turning over by where the vertical through the centre of mass meets the base. This page finds the angle of a slope, or the size of a push or pull, at which each one happens, and decides which happens first.</p>
+      <p class="where-use"><b>Where you will use this:</b> in rigid bodies in equilibrium, where the same three conditions (two directions of resolving and one of moments) decide the forces on a ladder or a hinged rod, and in any problem where a body must be checked for both slipping and turning.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Mechanics</a> <span aria-hidden="true">/</span> <span>Toppling and sliding</span></nav>
+    {page-facts}
+    <p><b>Which way is positive?</b> On a level floor, a push or pull acts to the right, so the body would slide to the right and turn over about its bottom right-hand edge. On a slope, the slope falls to the right, and a body on it would slide down the slope and turn over about its lower edge. Every force here is found as a size in newtons, acting in the direction drawn on its figure. An angle is the acute angle between two named lines, read in degrees.</p>
+    <p><b>The letters on this page.</b> {m:G} is the centre of mass of the body, and the bodies are uniform unless a question says otherwise. {m:A} is the edge of the base the body would turn about: the lower edge on a slope, or the front edge on a floor (in the direction of a push or pull). {m:K} is the foot of the perpendicular from {m:G} to the base. {m:R} is the normal reaction, {m:F} the friction and {m:mu} (read &ldquo;mew&rdquo;) the coefficient of friction, all as in A-level Mechanics. {m:T} is the tension in a rope, {m:X} the size of a horizontal push in newtons, and {m:d} a distance along the base from {m:A}. {m:theta} is the angle of a slope to the horizontal, and {m:alpha} the angle of a rope above the horizontal. A weight is given in newtons, or written {m:m g} for a body of mass {m:m} kilograms; the value of {m:g} is never needed here, because every weight is given or cancels. Lengths are in metres or centimetres, as each question says.</p>
+    {/page-facts}
+    <div class="key just-enough">
+      <p><b>Just enough of limiting friction.</b> Friction acts along a surface, against the way a body would move. It is only as large as it needs to be to stop the body moving, up to a greatest value {m:mu R}, where {m:R} is the normal reaction. A crate of weight 200 newtons on a level floor with {m:mu=0.3} has {m:R=200} newtons, so friction can be up to {m:0.3*200=60} newtons. Pull it sideways with 45 newtons and the friction is 45 newtons, and the crate stays put; pull with more than 60 newtons and it slides. When the friction has reached {m:mu R} the friction is limiting, and the body is on the point of sliding. On a slope at {m:theta} to the horizontal, the weight {m:m g} has a part {m:m g sin(theta)} down the slope and a part {m:m g cos(theta)} into it, so with nothing else pressing on the body, {m:R=m g cos(theta)}. The full lessons are <a href="../a-level-mechanics/friction.html">Friction</a> and <a href="../a-level-mechanics/inclined-planes.html">Inclined planes</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext">A crate of weight 250 newtons rests on a rough level floor, with {m:mu=0.4}. A horizontal rope pulls it with a force of 60 newtons, and the crate does not move. What is the friction on the crate?</p>
+      <ul class="options">
+        <li data-correct>60 newtons, the size needed to balance the pull</li>
+        <li data-why="0.4 times 250 is the greatest friction there can be. The crate is not moving, so the friction only has to balance the pull, which is less than that.">100 newtons, which is {m:mu R}</li>
+        <li data-why="The weight acts straight down and is balanced by the normal reaction. The friction acts along the floor and balances the pull.">250 newtons, the weight of the crate</li>
+      </ul>
+      <ol class="ladder"><li>The crate is at rest, so the horizontal forces on it balance.</li><li>Is the friction as large as it can be, or only as large as it needs to be?</li></ol>
+      <div class="solution"><p>The crate is at rest, so the friction balances the pull: 60 newtons. It could be as large as {m:0.4*250=100} newtons, but it only needs to be 60, so it is not limiting.</p></div>
+    </div>
+    <div class="q" data-answers="65.5" data-mode="value">
+      <p class="qtext">A box of weight 80 newtons rests on a rough slope at 35 degrees to the horizontal, with nothing else pushing on it. Find the normal reaction on the box, in newtons, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Resolve the weight at right angles to the slope.</li><li>The part of the weight into the slope uses the cosine of the angle of the slope.</li></ol>
+      <ul class="wrong">
+        <li data-if="45.9">That uses the sine, which gives the part of the weight down the slope. The part into the slope, which the normal reaction balances, uses the cosine.</li>
+      </ul>
+      <div class="solution"><p>{m:R=80 cos(35deg)=65.53} newtons, which is 65.5 newtons to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="32.7" data-mode="value">
+      <p class="qtext">In a right-angled triangle, the side opposite an angle {m:theta} is 9 cm long and the side next to it, beside the right angle, is 14 cm long. Find {m:theta}, in degrees, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The tangent of an angle is the opposite side divided by the adjacent side.</li><li>Use the inverse tangent key, with the calculator set to degrees.</li></ol>
+      <ul class="wrong">
+        <li data-if="57.3">That turns the fraction upside down, so it is the other acute angle of the triangle. The opposite side is the numerator.</li>
+      </ul>
+      <div class="solution"><p>{m:tan(theta)=frac(9, 14)}, so {m:theta=tan^(-1)(frac(9, 14))=32.74}, which is 32.7 degrees to 3 significant figures.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">A force of 48 newtons acts at a perpendicular distance of 0.25 metres from a point. Find its moment about the point, in newton metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The moment of a force is the force times the perpendicular distance from the point to its line of action.</li><li>Multiply the two numbers.</li></ol>
+      <ul class="wrong">
+        <li data-if="192">That divides the force by the distance. The moment is the force times the distance.</li>
+      </ul>
+      <div class="solution"><p>The moment is {m:48*0.25=12} newton metres.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>1. Where does the reaction act?</h2>
+    <p><b>An example first.</b> A uniform block of weight 300 newtons stands on a rough level floor. Its base is 0.6 m wide, and it is 1.2 m high. With nothing pushing it, the floor pushes up all over the base, and all those small pushes add up to one force {m:R=300} newtons acting straight up through the middle of the base, in line with the weight. Now push the block to the right with a horizontal force of 50 newtons, at its top edge, 1.2 m above the floor, and suppose it stays at rest. Friction of 50 newtons acts to the left along the floor, and {m:R} is still 300 newtons, but it no longer acts at the middle. Take moments about the bottom right-hand edge {m:A}: the friction acts along the floor through {m:A}, so it has no moment about {m:A}. Let {m:R} act a distance {m:d} from {m:A}. The push turns the block clockwise about {m:A} with moment {m:50*1.2=60} newton metres. The weight acts 0.3 m from {m:A} and turns it anticlockwise with moment {m:300*0.3=90} newton metres, and {m:R} turns it anticlockwise with moment {m:300 d}. At rest, {m:60=90-300 d}, so {m:300 d=30} and {m:d=0.1} m. The reaction has moved from 0.3 m to 0.1 m from {m:A}, towards the edge the push would turn the block about.</p>
+    <figure class="figure-lg">{fig:toppling-sliding-floor-gentle}<figcaption>The block pushed gently near its top. The reaction R has moved from the middle of the base towards the right-hand edge A.</figcaption></figure>
+    <p>Push harder, with 75 newtons. The moment of the push about {m:A} is {m:75*1.2=90} newton metres, which equals the moment of the weight, so {m:300 d=0} and {m:d=0}: the reaction has reached the edge {m:A}. It cannot go any further, because the floor can only push on the block where they touch. The block is now {term:on-the-point-of-toppling|on the point of toppling} about {m:A}, its {term:pivot-edge|pivot edge}. Any larger push and it turns over: it is {term:toppling|toppling}.</p>
+    <figure class="figure-lg">{fig:toppling-sliding-floor-edge}<figcaption>Pushed with 75 newtons, the block is on the point of toppling, and the reaction acts at the edge A.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> the normal reaction is the total of the pushes over the whole base, and acts as one force whose position moves. It cannot act outside the base.</p>
+      <ul class="tick">
+        <li>With no sideways force on a level floor, {m:R} acts straight below {m:G}, in line with the weight. It does not always act at the middle of the base.</li>
+        <li>A push or pull that tends to turn the body moves {m:R} towards the edge it would turn about.</li>
+        <li>On the point of toppling, {m:R} acts at that edge. That gives the condition: take moments about the pivot edge, with {m:R} and the friction passing through it.</li>
+        <li>Moments about the pivot edge leave out {m:R} and {m:F}, the two forces you do not yet know, so that is the point to choose.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: where the reaction acts</h3>
+      <p>A uniform cabinet of weight 400 newtons stands on a rough level floor, with a base 0.5 m wide. A horizontal force of 30 newtons pushes it at a height of 1.5 m, and the cabinet stays at rest. Find how far from the pivot edge {m:A} the normal reaction acts.</p>
+      <ol class="steps"><li>Resolving vertically, {m:R=400} newtons. The friction acts along the floor through {m:A}.</li><li>Moments about {m:A}: the push gives {m:30*1.5=45} newton metres clockwise, the weight {m:400*0.25=100} newton metres anticlockwise, and {m:R} gives {m:400 d} anticlockwise.</li><li>{m:45=100-400 d}, so {m:400 d=55} and {m:d=0.1375} m.</li></ol>
+      <p>The reaction acts 0.1375 m from {m:A}, which is inside the base, so the cabinet does not topple.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A uniform box of weight 200 newtons stands on a rough level floor, with a base 0.8 m wide. A horizontal force of 25 newtons pushes it at a height of 1 m, and the box stays at rest. Find how far from the pivot edge {m:A} the normal reaction acts.</p>
+      <ol class="steps"><li>The push has a moment about {m:A} of {m:25*1=}<span class="blank" data-answers="25">___</span> newton metres.</li><li>The weight acts 0.4 m from {m:A}, so its moment is <span class="blank" data-answers="80">___</span> newton metres.</li><li>{m:25=80-200 d}, so {m:d=}<span class="blank" data-answers="0.275">___</span> m.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:200 d=80-25=55}, so {m:d=frac(55, 200)=0.275} m, inside the base.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: where the reaction acts</h2>
+    <div class="q" data-answers="0.04" data-mode="value">
+      <p class="qtext">A uniform crate of weight 500 newtons stands on a rough level floor, with a base 0.4 m wide. A horizontal force of 50 newtons pushes it at a height of 1.6 m, and the crate stays at rest. Find how far from the pivot edge the normal reaction acts, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Take moments about the pivot edge, where the friction acts. Write the moment of {m:R} with the unknown distance {m:d}.</li><li>The push turns the crate one way, and the weight and the reaction turn it the other way. Solve for {m:d}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.16">That is how far the reaction has moved from the middle of the base. The question asks for its distance from the pivot edge.</li>
+      </ul>
+      <div class="solution"><p>{m:R=500} newtons. Moments about {m:A}: {m:50*1.6=500*0.2-500 d}, so {m:80=100-500 d}, {m:500 d=20} and {m:d=0.04} metres.</p></div>
+    </div>
+    <div class="q" data-answers="135" data-mode="value">
+      <p class="qtext">A uniform cupboard of weight 360 newtons stands on a rough level floor, with a base 0.9 m wide. A horizontal force pushes it at a height of 1.2 m. Find the size of the force, in newtons, that puts the normal reaction at the pivot edge, assuming the cupboard does not slide. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>With the reaction at the pivot edge, it has no moment about that edge.</li><li>The moment of the push about the edge equals the moment of the weight. The weight acts above the middle of the base.</li></ol>
+      <ul class="wrong">
+        <li data-if="270">That uses the whole width of the base as the weight&rsquo;s distance from the edge. The weight acts above the middle, half the width from the edge.</li>
+      </ul>
+      <div class="solution"><p>Moments about {m:A}: {m:X*1.2=360*0.45=162}, so {m:X=135} newtons.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A uniform block rests on a rough level floor with nothing pushing or pulling it. Where does the normal reaction act?</p>
+      <ul class="options">
+        <li data-correct>Straight below the centre of mass, in line with the weight</li>
+        <li data-why="The reaction moves to an edge only when something tends to turn the block about that edge. With nothing pushing, it balances the weight in line with it.">At one edge of the base</li>
+        <li data-why="The floor pushes up, not along. The reaction is at right angles to the floor, below the centre of mass.">Along the floor, towards the middle</li>
+      </ul>
+      <ol class="ladder"><li>Only two forces act. What must be true of two forces that keep a body at rest?</li><li>The weight acts straight down through {m:G}.</li></ol>
+      <div class="solution"><p>The weight and the reaction are the only forces, so they are equal, opposite and in line: the reaction acts straight up below {m:G}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A block on a rough level floor is pushed to the right near its top, harder and harder, and does not slide. What happens to the normal reaction?</p>
+      <ul class="options">
+        <li data-correct>It moves towards the bottom right-hand edge, and when it reaches that edge the block is on the point of toppling</li>
+        <li data-why="The push has a turning effect about the bottom right-hand edge, so the reaction must move to balance it. It does not stay at the middle.">It stays at the middle of the base, and only its size changes</li>
+        <li data-why="The push tends to turn the block about its right-hand edge, lifting the left-hand side. The reaction moves towards the right, not the left.">It moves towards the bottom left-hand edge</li>
+      </ul>
+      <ol class="ladder"><li>About which edge would the push turn the block?</li><li>The reaction must have a moment that, with the weight&rsquo;s, balances the push. Which way must it move?</li></ol>
+      <div class="solution"><p>The push turns the block about the bottom right-hand edge. To balance it, the reaction moves towards that edge, and it can go no further than the edge: there, the block is on the point of toppling.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>2. Toppling on a slope: the vertical through the centre of mass</h2>
+    <p><b>An example first.</b> A uniform block 40 cm wide and 90 cm high stands on a rough slope, with its base along the slope, and the slope is rough enough that the block does not slide. Three forces act on it: the weight at {m:G}, the normal reaction and the friction. The reaction and the friction both act on the base, so for the block to be at rest their total must act straight up, along the same line as the weight, through a point of the base. That point is where the vertical through {m:G} meets the slope. As the slope is made steeper, this vertical moves down the slope, towards the lower edge {m:A}. When it reaches {m:A}, the block is on the point of toppling. In the right-angled triangle {m:G K A}, where {m:K} is the foot of the perpendicular from {m:G} to the base, the angle at {m:G} between {m:G K} and the vertical {m:G A} is the angle of the slope {m:theta}, because {m:G K} is at right angles to the slope and the vertical is at right angles to the horizontal. {m:K A=frac(40, 2)=20} cm and {m:G K=frac(90, 2)=45} cm, so {m:tan(theta)=frac(20, 45)=0.4444} and {m:theta=tan^(-1)(frac(20, 45))=23.96}. The block is on the point of toppling when the slope is at 24.0 degrees.</p>
+    <figure class="figure-lg">{fig:toppling-sliding-slope-stable}<figcaption>On a gentle slope, the dashed vertical through G meets the slope inside the base, up the slope from A. The block stays.</figcaption></figure>
+    <figure class="figure-lg">{fig:toppling-sliding-slope-toppling}<figcaption>At about 24 degrees, the vertical through G passes through the lower edge A: the block is on the point of toppling.</figcaption></figure>
+    <figure class="figure-lg">{fig:toppling-sliding-slope-past}<figcaption>Steeper still, the vertical through G meets the slope below A, outside the base, and the block turns over.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> a body on a slope is on the point of toppling when the vertical through {m:G} passes through its lower edge. Then {m:tan(theta)=frac(K A, G K)}: the distance along the base from {m:K} to the lower edge, over the height of {m:G} above the base.</p>
+      <ul class="tick">
+        <li>For a uniform block, {m:G} is at the middle, so {m:K A} is half the width and {m:G K} is half the height. Use the half width, not the whole width.</li>
+        <li>For a cylinder standing on its end, {m:K A} is the radius. For any body, {m:G K} is the height of {m:G}, not the height of the body.</li>
+        <li>If {m:G} is not above the middle of the base, use its distance from the lower edge. The answer changes with which edge is lower.</li>
+        <li>This is the same picture as a lamina on the point of tipping, from the last topic. A solid is turned about an edge in the same way a lamina is turned about a corner.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a cylinder on its end</h3>
+      <p>A uniform solid cylinder of diameter 30 cm and height 70 cm stands on its end on a rough slope, and does not slide. Find the angle of the slope at which it is on the point of toppling, to 3 significant figures.</p>
+      <ol class="steps"><li>{m:G} is on the axis, halfway up: {m:G K=frac(70, 2)=35} cm. The lower edge is a radius from {m:K}: {m:K A=frac(30, 2)=15} cm.</li><li>{m:tan(theta)=frac(15, 35)}, so {m:theta=tan^(-1)(frac(15, 35))=23.20}.</li></ol>
+      <p>The cylinder is on the point of toppling at 23.2 degrees.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a centre of mass that is not in the middle</h3>
+      <p>A packing case has a base 60 cm wide. It is loaded unevenly, so that its centre of mass is 40 cm above the base, and {m:K} is 16 cm from one bottom edge {m:A} and 44 cm from the other, {m:B}. It stands on a rough slope and does not slide. Find the angle of the slope at which it is on the point of toppling, to 3 significant figures, when {m:A} is the lower edge, and again when {m:B} is.</p>
+      <ol class="steps"><li>With {m:A} lower: {m:tan(theta)=frac(16, 40)=0.4}, so {m:theta=tan^(-1)(0.4)=21.80}.</li><li>With {m:B} lower: {m:tan(theta)=frac(44, 40)=1.1}, so {m:theta=tan^(-1)(1.1)=47.73}.</li></ol>
+      <p>With {m:A} lower the case topples at 21.8 degrees, and with {m:B} lower at 47.7 degrees. It is more stable with the heavy side up the slope, because the vertical through {m:G} has further to go before it reaches the lower edge.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A uniform block 50 cm wide and 80 cm high stands on a rough slope and does not slide. Find the angle of the slope at which it is on the point of toppling, to 3 significant figures.</p>
+      <ol class="steps"><li>{m:K A=}<span class="blank" data-answers="25">___</span> cm and {m:G K=}<span class="blank" data-answers="40">___</span> cm.</li><li>{m:tan(theta)=frac(25, 40)=}<span class="blank" data-answers="0.625">___</span>, so {m:theta=}<span class="blank" data-answers="32.0">___</span> degrees.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>Half the width is 25 cm and half the height is 40 cm. {m:tan(theta)=frac(25, 40)=0.625}, so {m:theta=tan^(-1)(0.625)=32.005}, which is 32.0 degrees to 3 significant figures.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: toppling on a slope</h2>
+    <div class="q" data-answers="19.8" data-mode="value">
+      <p class="qtext">A uniform block 36 cm wide and 1 m high stands on a rough slope and does not slide. Find the angle of the slope at which it is on the point of toppling, in degrees, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:K A}, half the width, and {m:G K}, half the height, in the same units.</li><li>The tangent of the angle is {m:K A} over {m:G K}.</li></ol>
+      <ul class="wrong">
+        <li data-if="35.8">That uses the whole width of the base. {m:G} is above the middle, so it is half the width from the lower edge.</li>
+        <li data-if="10.2">That uses the whole height of the block. {m:G} is halfway up, so its height is half of the block&rsquo;s.</li>
+        <li data-if="70.2">That turns the fraction upside down. The distance along the base is the numerator, and the height of {m:G} the denominator.</li>
+      </ul>
+      <div class="solution"><p>{m:K A=18} cm and {m:G K=50} cm. {m:tan(theta)=frac(18, 50)=0.36}, so {m:theta=tan^(-1)(0.36)=19.80}, which is 19.8 degrees to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="14.4" data-mode="value">
+      <p class="qtext">A uniform solid cylinder of radius 9 cm and height 70 cm stands on its end on a rough slope and does not slide. Find the angle of the slope at which it is on the point of toppling, in degrees, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The lower edge is a radius from the point below {m:G}.</li><li>{m:G} is halfway up the axis. Use the tangent.</li></ol>
+      <ul class="wrong">
+        <li data-if="27.2">That uses the diameter. The lower edge of the base is one radius from the axis.</li>
+      </ul>
+      <div class="solution"><p>{m:K A=9} cm and {m:G K=35} cm, so {m:tan(theta)=frac(9, 35)} and {m:theta=tan^(-1)(frac(9, 35))=14.42}, which is 14.4 degrees to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="32.6" data-mode="value">
+      <p class="qtext">A loaded crate has a base 0.9 m wide. Its centre of mass is 0.5 m above the base, and the foot of the perpendicular from it to the base is 0.32 m from the lower edge. The slope is rough enough that the crate does not slide. Find the angle of the slope at which it is on the point of toppling, in degrees, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Use the distance from {m:K} to the lower edge, not to the other edge.</li><li>The tangent of the angle is that distance over the height of {m:G}.</li></ol>
+      <ul class="wrong">
+        <li data-if="49.2">That uses the distance to the upper edge, 0.58 m. The crate turns about the lower edge, so use 0.32 m.</li>
+      </ul>
+      <div class="solution"><p>{m:tan(theta)=frac(0.32, 0.5)=0.64}, so {m:theta=tan^(-1)(0.64)=32.62}, which is 32.6 degrees to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A body resting on a rough slope is on the point of toppling. Where does the vertical through its centre of mass meet the slope?</p>
+      <ul class="options">
+        <li data-correct>At the lower edge of its base</li>
+        <li data-why="At the middle of the base the body is far from toppling. On the point of toppling the vertical has moved down to the lower edge.">At the middle of its base</li>
+        <li data-why="A body on a slope turns over down the slope, about its lower edge. The vertical reaches the lower edge first.">At the upper edge of its base</li>
+      </ul>
+      <ol class="ladder"><li>The reaction acts where the vertical through {m:G} meets the base.</li><li>How far along the base can the reaction go before the body turns?</li></ol>
+      <div class="solution"><p>The reaction can go no further than the lower edge. On the point of toppling it is there, and the vertical through {m:G} passes through the lower edge.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Two uniform blocks stand on the same rough slope. The first is 20 cm wide and 60 cm high, the second 40 cm wide and 30 cm high. Which topples at the smaller angle of slope?</p>
+      <ul class="options">
+        <li data-correct>The first, because its centre of mass is higher and its base is narrower</li>
+        <li data-why="The tangent of the toppling angle is half the width over half the height. A high, narrow body has the smaller value, so it topples sooner.">The second, because it is wider</li>
+        <li data-why="The two blocks have different shapes, so their toppling angles differ. Only the ratio of width to height matters, not the size.">They topple at the same angle, because they are on the same slope</li>
+      </ul>
+      <ol class="ladder"><li>Write {m:tan(theta)} for each block as half the width over half the height.</li><li>A smaller tangent means a smaller angle.</li></ol>
+      <div class="solution"><p>The first has {m:tan(theta)=frac(10, 30)}, the second {m:tan(theta)=frac(20, 15)}. The first is smaller, so the tall narrow block topples at the smaller angle.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>3. Sliding on a slope: tan &theta; and &mu;</h2>
+    <p><b>An example first.</b> Put the running block, 40 cm wide and 90 cm high, on a slope with {m:mu=0.5}, and forget toppling for the moment. Its weight is {m:m g}. Resolving at right angles to the slope, {m:R=m g cos(theta)}. Down the slope, the weight has a part {m:m g sin(theta)}, which the friction must balance: {m:F=m g sin(theta)}. Friction can be no more than {m:mu R}, so the block stays while {m:m g sin(theta) <= mu m g cos(theta)}. Divide both sides by {m:m g cos(theta)}: {m:tan(theta) <= mu}. It is on the point of sliding when {m:tan(theta)=0.5}, so {m:theta=tan^(-1)(0.5)=26.57}. The block slides when the slope reaches 26.6 degrees, whatever its weight and whatever its shape.</p>
+    <figure class="figure-lg">{fig:toppling-sliding-slide-forces}<figcaption>A block on a rough slope: its weight, the normal reaction at right angles to the slope, and friction up the slope.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> a body on a rough slope, with nothing but its weight, the reaction and friction acting, is {term:on-the-point-of-sliding|on the point of sliding} when {m:tan(theta)=mu}.</p>
+      <ul class="tick">
+        <li>The weight cancels, so the sliding angle does not depend on the mass. It does not depend on the shape either: only {m:mu} matters.</li>
+        <li>Below this angle the friction is less than {m:mu R}: it is only as large as it needs to be, {m:m g sin(theta)}.</li>
+        <li>From a sliding angle you can find {m:mu}: {m:mu=tan(theta)}.</li>
+        <li>This uses the tangent of the angle of the slope, as toppling does, but with a different number on the other side. That is what lets the two be compared directly.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the sliding angle</h3>
+      <p>A crate rests on a rough slope with {m:mu=0.65}. Find the angle of the slope at which it is on the point of sliding, to 3 significant figures, assuming it does not topple.</p>
+      <ol class="steps"><li>On the point of sliding, {m:tan(theta)=mu=0.65}.</li><li>{m:theta=tan^(-1)(0.65)=33.02}.</li></ol>
+      <p>The crate slides once the slope reaches 33.0 degrees.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the coefficient from the angle</h3>
+      <p>A plank is tilted slowly, and a brick on it starts to slide when the plank is at 28 degrees to the horizontal. Find {m:mu} between the brick and the plank, to 3 significant figures.</p>
+      <ol class="steps"><li>At 28 degrees the brick is on the point of sliding, so {m:mu=tan(28deg)}.</li><li>{m:mu=0.5317}.</li></ol>
+      <p>The coefficient of friction is 0.532, to 3 significant figures.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A box of weight 150 newtons rests on a rough slope at 20 degrees, with {m:mu=0.45}. Show that it does not slide, and find the angle at which it would be on the point of sliding, to 3 significant figures.</p>
+      <ol class="steps"><li>{m:R=150 cos(20deg)=}<span class="blank" data-answers="141">___</span> newtons, to 3 significant figures.</li><li>The friction needed is {m:150 sin(20deg)=}<span class="blank" data-answers="51.3">___</span> newtons, and the greatest friction is {m:0.45*140.95=}<span class="blank" data-answers="63.4">___</span> newtons, so the box does not slide.</li><li>It is on the point of sliding when {m:tan(theta)=0.45}, at {m:theta=}<span class="blank" data-answers="24.2">___</span> degrees.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:R=140.95} newtons, the friction needed is 51.30 newtons and the greatest friction is 63.43 newtons, which is more, so the box stays. {m:theta=tan^(-1)(0.45)=24.23}, which is 24.2 degrees to 3 significant figures.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: sliding on a slope</h2>
+    <div class="q" data-answers="20.8" data-mode="value">
+      <p class="qtext">A block rests on a rough slope with {m:mu=0.38}, and does not topple. Find the angle of the slope at which it is on the point of sliding, in degrees, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>On the point of sliding, the tangent of the angle of the slope equals {m:mu}.</li><li>Use the inverse tangent, in degrees.</li></ol>
+      <ul class="wrong">
+        <li data-if="69.2">That uses the tangent the wrong way up. The tangent of the angle is {m:mu} itself, not one over {m:mu}.</li>
+      </ul>
+      <div class="solution"><p>{m:tan(theta)=0.38}, so {m:theta=tan^(-1)(0.38)=20.81}, which is 20.8 degrees to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="0.601" data-mode="value">
+      <p class="qtext">A ramp is raised slowly, and a parcel on it starts to slide when the ramp is at 31 degrees to the horizontal. Find the coefficient of friction between the parcel and the ramp, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>At that angle the parcel is on the point of sliding.</li><li>The coefficient of friction is the tangent of the angle.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.515">That is the sine of the angle. The weight cancels to give {m:mu} as the tangent: the sine over the cosine.</li>
+      </ul>
+      <div class="solution"><p>{m:mu=tan(31deg)=0.60086}, which is 0.601 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="27.8" data-mode="value">
+      <p class="qtext">A box of weight 90 newtons rests on a rough slope at 18 degrees to the horizontal, with {m:mu=0.4}. It does not move. Find the friction on the box, in newtons, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The box is at rest, so the friction balances the part of the weight down the slope.</li><li>Check that this is no more than {m:mu R}. If it is less, the friction is not limiting.</li></ol>
+      <ul class="wrong">
+        <li data-if="34.2">That is {m:mu R}, the greatest friction there can be. The box is at rest and the friction is not limiting, so it only balances the weight down the slope.</li>
+      </ul>
+      <div class="solution"><p>The friction is {m:90 sin(18deg)=27.81} newtons. The greatest friction is {m:0.4*90 cos(18deg)=34.24} newtons, which is more, so the box stays and the friction is 27.8 newtons to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Two boxes made of the same material rest on the same rough slope. One has twice the weight of the other. How do the angles at which they are on the point of sliding compare?</p>
+      <ul class="options">
+        <li data-correct>They are the same, because the weight cancels and {m:tan(theta)=mu}</li>
+        <li data-why="The heavier box needs more friction, but it also presses harder on the slope, so it can have more. The weight cancels.">The heavier box slides at a smaller angle</li>
+        <li data-why="The heavier box can have more friction, but it also has more weight down the slope. The two grow together, and the weight cancels.">The heavier box slides at a larger angle</li>
+      </ul>
+      <ol class="ladder"><li>Write the condition for sliding with the weight {m:m g} in it.</li><li>Does {m:m g} survive when you divide?</li></ol>
+      <div class="solution"><p>{m:m g sin(theta)=mu m g cos(theta)} gives {m:tan(theta)=mu}, with no weight in it, so both boxes slide at the same angle.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>4. Which happens first?</h2>
+    <p><b>An example first.</b> The running block, 40 cm wide and 90 cm high, with {m:mu=0.5}: lesson 2 found it is on the point of toppling at 23.96 degrees, and lesson 3 that it is on the point of sliding at 26.57 degrees. Raise the slope slowly from level. Picture the angles on a number line from 0 to 90 degrees: 24.0 comes before 26.6. At 24.0 degrees the friction needed is less than {m:mu R}, because {m:tan(23.96deg)=0.444} is less than 0.5, so the block has not slid, but the vertical through {m:G} has reached the lower edge. The block topples first, at 24.0 degrees. Now make the slope smoother, with {m:mu=0.3}. The sliding angle is {m:tan^(-1)(0.3)=16.70}, which comes before 23.96 on the number line, so this time the block slides first, at 16.7 degrees, and never reaches its toppling angle while it rests on the slope.</p>
+    <div class="key">
+      <p><b>Key idea:</b> find both angles. The smaller one is reached first, so that is what happens. In tangents: the body topples first if {m:mu > frac(K A, G K)}, and slides first if {m:mu < frac(K A, G K)}.</p>
+      <ul class="tick">
+        <li>The two limits are separate questions. Toppling depends on the shape; sliding depends on the surface.</li>
+        <li>The smaller angle wins, not the larger. As the slope rises, the smaller one is reached on the way to the larger one.</li>
+        <li>You can compare the tangents instead of the angles: {m:tan(theta)} grows as {m:theta} grows, so the smaller tangent is the smaller angle.</li>
+        <li>If the two are equal, the body slides and topples at the same angle. Exam questions avoid this, and so does this page.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the same body on two surfaces</h3>
+      <p>The cylinder of lesson 2, of diameter 30 cm and height 70 cm, stands on its end on a slope. Decide what happens first as the slope is raised, with {m:mu=0.35}, and give the angle to 3 significant figures.</p>
+      <ol class="steps"><li>Toppling: {m:tan(theta)=frac(15, 35)=0.4286}, at 23.20 degrees.</li><li>Sliding: {m:tan(theta)=0.35}, at {m:tan^(-1)(0.35)=19.29} degrees.</li><li>{m:0.35 < 0.4286}, so the sliding angle is smaller.</li></ol>
+      <p>The cylinder slides first, at 19.3 degrees. With a rougher slope, {m:mu} above 0.4286, it would topple first instead.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A uniform block 30 cm wide and 75 cm high stands on a slope with {m:mu=0.55}. Decide whether it slides or topples first as the slope is raised, and at what angle, to 3 significant figures.</p>
+      <ol class="steps"><li>Toppling: {m:tan(theta)=frac(15, 37.5)=}<span class="blank" data-answers="0.4">___</span>, at <span class="blank" data-answers="21.8">___</span> degrees.</li><li>Sliding: {m:tan(theta)=0.55}, at <span class="blank" data-answers="28.8">___</span> degrees.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:tan^(-1)(0.4)=21.80} and {m:tan^(-1)(0.55)=28.81}. The toppling angle is smaller, so the block topples first, at 21.8 degrees.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: which happens first?</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">A uniform block 40 cm wide and 1 m high stands on a slope with {m:mu=0.6}. As the slope is raised slowly, what happens first?</p>
+      <ul class="options">
+        <li data-correct>It topples, because the tangent of its toppling angle is less than 0.6</li>
+        <li data-why="It would slide first only if 0.6 were less than the tangent of the toppling angle, half the width over half the height. Work that tangent out and compare.">It slides, because 0.6 is the smaller number</li>
+        <li data-why="The two would happen together only if the two tangents were equal. Work out the toppling tangent and compare it with 0.6.">It slides and topples at the same angle</li>
+      </ul>
+      <ol class="ladder"><li>Find the tangent of the toppling angle: half the width over half the height.</li><li>Compare it with {m:mu}. The smaller tangent is the smaller angle, which is reached first.</li></ol>
+      <div class="solution"><p>Toppling: {m:tan(theta)=frac(20, 50)=0.4}. Sliding: {m:tan(theta)=0.6}. The toppling tangent is smaller, so the block topples first, at 21.8 degrees.</p></div>
+    </div>
+    <div class="q" data-answers="25.6" data-mode="value">
+      <p class="qtext">A uniform crate has a base 0.6 m wide, with its centre of mass 0.55 m above the base. It stands on a slope with {m:mu=0.48}. The slope is raised slowly. Find the angle of the slope, in degrees, at which the crate first moves, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the toppling angle and the sliding angle.</li><li>The crate first moves at the smaller of the two.</li></ol>
+      <ul class="wrong">
+        <li data-if="28.6">That is the toppling angle, the larger of the two. The slope reaches the smaller angle first, and there the crate slides.</li>
+      </ul>
+      <div class="solution"><p>Toppling: {m:tan(theta)=frac(0.3, 0.55)}, at 28.61 degrees. Sliding: {m:tan(theta)=0.48}, at {m:tan^(-1)(0.48)=25.64} degrees. The crate slides first, at 25.6 degrees to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="0.325" data-mode="value">
+      <p class="qtext">A uniform block 26 cm wide and 80 cm high stands on a slope that is raised slowly. It topples before it slides if {m:mu} is greater than a certain value. Find that value. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The block topples first when the sliding angle is the larger one.</li><li>So {m:mu} must be greater than the tangent of the toppling angle.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.65">That uses the whole width. {m:G} is half the width from the lower edge.</li>
+        <li data-if="0.1625">That uses the whole height. {m:G} is halfway up the block.</li>
+      </ul>
+      <div class="solution"><p>The toppling tangent is {m:frac(13, 40)=0.325}. The block topples first when {m:mu > 0.325}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>A claim:</b> &ldquo;A body on a slope does whichever has the larger angle, because that is the stronger effect.&rdquo; Is it right?</p>
+      <ul class="options">
+        <li data-correct>No: as the slope rises it reaches the smaller angle first, so the smaller angle decides</li>
+        <li data-why="The body never reaches the larger angle while still resting on the slope: it has already slid or toppled at the smaller one.">Yes: the larger angle is the stronger effect</li>
+        <li data-why="The two angles are different in general, and the body does what happens at the smaller one.">It depends only on the weight of the body</li>
+      </ul>
+      <ol class="ladder"><li>Picture the angle of the slope going up from 0.</li><li>Which of the two angles does it pass first?</li></ol>
+      <div class="solution"><p>The angle of the slope grows from 0, so it reaches the smaller of the two limits first. The body slides or topples there, and never gets to the larger one.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>5. A push on a level floor: slide or topple?</h2>
+    <p><b>An example first.</b> A uniform crate of weight 400 newtons stands on a rough level floor with {m:mu=0.3}. Its base is 0.6 m wide and it is 1.5 m high. A horizontal force {m:X} pushes it at its top edge. To slide: resolving vertically, {m:R=400} newtons, and the friction can be up to {m:0.3*400=120} newtons, so the crate slides when {m:X=120} newtons. To topple: on the point of toppling, {m:R} and {m:F} act at the front edge {m:A}, so take moments about {m:A}. The push turns the crate over with moment {m:1.5 X}, and the weight turns it back with moment {m:400*0.3=120} newton metres. So the crate is on the point of toppling when {m:1.5 X=120}, at {m:X=80} newtons. The push grows from 0, reaches 80 newtons first, and the crate topples before it slides.</p>
+    <div class="key">
+      <p><b>Key idea:</b> find the push needed to slide (resolve horizontally, with friction limiting) and the push needed to topple (moments about the pivot edge). The smaller push wins.</p>
+      <ul class="tick">
+        <li>Sliding: {m:X=mu R}, with {m:R} equal to the weight when the push is horizontal.</li>
+        <li>Toppling: moments about the pivot edge, {m:X} times its height equals the weight times its distance from the edge, half the width for a uniform body.</li>
+        <li>The weight has a moment about the pivot edge, and it is what holds the body down. Leave it out and the push to topple comes out as nothing.</li>
+        <li>The higher the push, the larger its moment, and the smaller the push that topples the body. A push low down tends to slide it.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a push lower down</h3>
+      <p>A uniform cabinet of weight 600 newtons stands on a rough level floor with {m:mu=0.35}. Its base is 0.8 m wide. A horizontal force {m:X} pushes it at a height of 1 m. Does it slide or topple first, and at what push?</p>
+      <ol class="steps"><li>Sliding: {m:X=0.35*600=210} newtons.</li><li>Toppling: moments about the front edge, {m:X*1=600*0.4}, so {m:X=240} newtons.</li><li>{m:210 < 240}, so the smaller push is the one for sliding.</li></ol>
+      <p>The cabinet slides first, when the push reaches 210 newtons.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A uniform box of weight 250 newtons stands on a rough level floor with {m:mu=0.45}. Its base is 0.5 m wide. A horizontal force {m:X} pushes it at a height of 1.25 m. Does it slide or topple first?</p>
+      <ol class="steps"><li>Sliding: {m:X=0.45*250=}<span class="blank" data-answers="112.5">___</span> newtons.</li><li>Toppling: the weight&rsquo;s moment about the front edge is {m:250*0.25=}<span class="blank" data-answers="62.5">___</span> newton metres. The push&rsquo;s moment {m:1.25 X} equals it, so {m:X=}<span class="blank" data-answers="50">___</span> newtons.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>Sliding needs 112.5 newtons and toppling needs {m:frac(62.5, 1.25)=50} newtons, so the box topples first, at 50 newtons.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a push on a level floor</h2>
+    <div class="q" data-answers="48" data-mode="value">
+      <p class="qtext">A uniform cupboard of weight 320 newtons and height 1.8 m stands on a rough level floor, with a base 0.45 m wide. A horizontal force pushes it at a height of 1.5 m, and the floor is rough enough that it does not slide. Find the push, in newtons, at which it is on the point of toppling. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Take moments about the front bottom edge. The reaction and the friction pass through it.</li><li>The push acts at its own height, which is not the height of {m:G}. The weight acts half the width from the edge.</li></ol>
+      <ul class="wrong">
+        <li data-if="96">That uses the whole width of the base for the weight&rsquo;s distance from the edge. The weight acts above the middle, half the width away.</li>
+        <li data-if="80">That puts the push at the height of the centre of mass. The push acts at 1.5 m, so that is its distance from the edge.</li>
+      </ul>
+      <div class="solution"><p>Moments about the front edge: {m:1.5 X=320*0.225=72}, so {m:X=48} newtons.</p></div>
+    </div>
+    <div class="q" data-answers="112.5" data-mode="value">
+      <p class="qtext">A uniform crate of weight 450 newtons stands on a rough level floor with {m:mu=0.32}. Its base is 0.7 m wide, and a horizontal force pushes it at a height of 1.4 m. Find the push, in newtons, at which the crate first moves. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the push to slide and the push to topple.</li><li>The push grows from 0, so the crate moves at the smaller of the two.</li></ol>
+      <ul class="wrong">
+        <li data-if="144">That is the push to slide, the larger of the two. The push reaches the smaller value first, and the crate topples there.</li>
+      </ul>
+      <div class="solution"><p>Sliding: {m:0.32*450=144} newtons. Toppling: {m:1.4 X=450*0.35=157.5}, so {m:X=112.5} newtons. The crate topples first, at 112.5 newtons.</p></div>
+    </div>
+    <div class="q" data-answers="0.2" data-mode="value">
+      <p class="qtext">A uniform crate of weight 280 newtons stands on a rough level floor. Its base is 0.6 m wide, and a horizontal force pushes it at a height of 1.5 m. The crate topples before it slides if {m:mu} is greater than a certain value. Find that value. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the push that topples the crate, by moments about the front edge.</li><li>For the crate not to slide before then, the greatest friction must be more than that push.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.4">That uses the whole width of the base for the weight&rsquo;s distance from the edge. Use half of it.</li>
+      </ul>
+      <div class="solution"><p>Toppling: {m:1.5 X=280*0.3=84}, so {m:X=56} newtons. The crate does not slide before this if {m:280 mu > 56}, so {m:mu > 0.2}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A crate pushed on a level floor is on the point of toppling. Where does the normal reaction act?</p>
+      <ul class="options">
+        <li data-correct>At the front bottom edge, the edge it is about to turn about</li>
+        <li data-why="The reaction acts at the middle only when nothing tends to turn the crate. On the point of toppling it has moved all the way to the front edge.">At the middle of the base</li>
+        <li data-why="The push tends to lift the back edge, so the floor stops pushing there. The reaction moves to the front edge.">At the back bottom edge</li>
+      </ul>
+      <ol class="ladder"><li>Which edge would the crate turn about?</li><li>How far can the reaction move?</li></ol>
+      <div class="solution"><p>The reaction moves towards the front edge as the push grows, and on the point of toppling it is at that edge.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">To find the push that topples a crate on a rough floor, about which point is it best to take moments?</p>
+      <ul class="options">
+        <li data-correct>The front bottom edge, because the reaction and the friction both pass through it</li>
+        <li data-why="Moments about G leave the reaction and the friction in the equation, with the friction&rsquo;s size unknown. The front edge removes both.">The centre of mass</li>
+        <li data-why="Moments about the middle of the base leave the reaction in the equation at an unknown distance. The front edge removes it.">The middle of the base</li>
+      </ul>
+      <ol class="ladder"><li>Which forces do you not know?</li><li>Where do they act when the crate is on the point of toppling?</li></ol>
+      <div class="solution"><p>On the point of toppling the reaction and the friction act at the front edge, so neither has a moment about it, and the equation has only the push and the weight.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>6. A pull at an angle</h2>
+    <p><b>An example first.</b> A uniform crate of weight 480 newtons stands on a rough level floor with {m:mu=0.5}. It is 0.8 m wide and 1.2 m high. A rope tied to its top front corner pulls it with tension {m:T} at an angle {m:alpha} above the horizontal, where {m:tan(alpha)=frac(3, 4)}, so {m:cos(alpha)=0.8} and {m:sin(alpha)=0.6}. The rope has a horizontal part {m:0.8 T} and a vertical part {m:0.6 T}. To topple: take moments about the front bottom edge {m:A}. The vertical part of the pull acts along the vertical through {m:A}, because the corner is straight above {m:A}, so it has no moment about {m:A}. The horizontal part has moment {m:0.8 T*1.2=0.96 T}, and the weight {m:480*0.4=192} newton metres. So {m:0.96 T=192} and {m:T=200} newtons. To slide: resolving vertically, {m:R=480-0.6 T}, because the rope lifts the crate a little. Friction is limiting when {m:0.8 T=0.5(480-0.6 T)}, so {m:0.8 T=240-0.3 T}, {m:1.1 T=240} and {m:T=218.18} newtons. The smaller tension is 200 newtons, so the crate topples first.</p>
+    <figure class="figure-lg">{fig:toppling-sliding-pull}<figcaption>The crate pulled by a rope from its top front corner, drawn on the point of toppling, with the reaction at the front edge.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> split the pull into a horizontal part and a vertical part. The vertical part changes the normal reaction, and so the friction; its moment depends on where the rope is tied.</p>
+      <ul class="tick">
+        <li>{m:R} is the weight minus the upward part of the pull, {m:T sin(alpha)}. The friction can be up to {m:mu R}, which is less than for a horizontal pull.</li>
+        <li>For toppling, take moments about the pivot edge, with each part of the pull at its own distance from it.</li>
+        <li>A rope tied to the corner straight above the pivot edge has a vertical part with no moment about that edge.</li>
+        <li>Check that {m:R} is positive at the answer: a pull that lifts the whole weight would raise the crate off the floor.</li>
+      </ul>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A uniform crate of weight 300 newtons, 0.6 m wide and 0.9 m high, stands on a rough level floor with {m:mu=0.4}. A rope tied to its top front corner pulls it at {m:alpha} above the horizontal, with {m:cos(alpha)=0.8} and {m:sin(alpha)=0.6}. Does it slide or topple first?</p>
+      <ol class="steps"><li>Toppling: the horizontal part has moment {m:0.8 T*0.9=}<span class="blank" data-answers="0.72">___</span>{m:T} about the front edge, and the weight {m:300*0.3=90} newton metres, so {m:T=}<span class="blank" data-answers="125">___</span> newtons.</li><li>Sliding: {m:0.8 T=0.4(300-0.6 T)}, so {m:1.04 T=120} and {m:T=}<span class="blank" data-answers="115">___</span> newtons, to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>Toppling needs {m:T=frac(90, 0.72)=125} newtons, and sliding {m:T=frac(120, 1.04)=115.38} newtons. The smaller is for sliding, so the crate slides first, at 115 newtons.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a pull at an angle</h2>
+    <div class="q" data-answers="320" data-mode="value">
+      <p class="qtext">A crate of weight 380 newtons rests on a rough level floor. A rope pulls it with a tension of 120 newtons at 30 degrees above the horizontal, and it does not move. Find the normal reaction, in newtons. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Resolve vertically: the reaction and the upward part of the pull together balance the weight.</li><li>The upward part of the pull uses the sine of the angle.</li></ol>
+      <ul class="wrong">
+        <li data-if="380">That takes the reaction as the weight. The rope pulls partly upwards, so the floor does not have to hold up all of the weight.</li>
+      </ul>
+      <div class="solution"><p>{m:R=380-120 sin(30deg)=380-60=320} newtons.</p></div>
+    </div>
+    <div class="q" data-answers="197" data-mode="value">
+      <p class="qtext">A crate of weight 440 newtons rests on a rough level floor with {m:mu=0.5}. A rope pulls it at 30 degrees above the horizontal, and it does not topple. Find the tension, in newtons, at which it is on the point of sliding, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Write {m:R} as the weight minus the upward part of {m:T}.</li><li>On the point of sliding, the horizontal part of {m:T} equals {m:mu R}. Collect the terms in {m:T}.</li></ol>
+      <ul class="wrong">
+        <li data-if="254">That takes {m:R} as the whole weight. The rope lifts the crate a little, so {m:R} is less and so is the friction.</li>
+      </ul>
+      <div class="solution"><p>{m:R=440-T sin(30deg)=440-0.5 T} newtons. {m:T cos(30deg)=0.5(440-0.5 T)}, so {m:0.8660 T+0.25 T=220} and {m:T=frac(220, 1.1160)=197.13} newtons, which is 197 newtons to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="167" data-mode="value">
+      <p class="qtext">A uniform crate of weight 600 newtons, 0.5 m wide and 1.5 m high, stands on a rough level floor and does not slide. A rope tied to its top front corner pulls it at {m:alpha} above the horizontal, with {m:cos(alpha)=0.6} and {m:sin(alpha)=0.8}. Find the tension, in newtons, at which the crate is on the point of toppling, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Take moments about the front bottom edge. The vertical part of the pull acts through that edge.</li><li>The horizontal part of the pull acts at the height of the corner.</li></ol>
+      <ul class="wrong">
+        <li data-if="100">That uses the whole tension as if it were horizontal. Only the horizontal part, {m:T cos(alpha)}, has a moment about the front edge.</li>
+      </ul>
+      <div class="solution"><p>Moments about the front edge: {m:0.6 T*1.5=600*0.25}, so {m:0.9 T=150} and {m:T=166.67} newtons, which is 167 newtons to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A rope tied to the top front corner of a crate pulls it up and forwards. Why does the vertical part of the pull have no moment about the front bottom edge?</p>
+      <ul class="options">
+        <li data-correct>Its line of action is the vertical through that edge, so its distance from the edge is zero</li>
+        <li data-why="A vertical force can have a moment, if its line of action is to one side of the point. Here the line passes through the edge.">Vertical forces never have a moment</li>
+        <li data-why="The vertical part is smaller than the horizontal part here, but that is not why it has no moment. Its line passes through the edge.">It is smaller than the horizontal part</li>
+      </ul>
+      <ol class="ladder"><li>The moment of a force is the force times the perpendicular distance to its line of action.</li><li>Where is the corner, compared with the front bottom edge?</li></ol>
+      <div class="solution"><p>The corner is straight above the front bottom edge, so the vertical part of the pull acts along a line through that edge, and has no moment about it.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>7. Bodies from earlier topics: cones, cylinders and composites</h2>
+    <p><b>An example first.</b> A solid is made of a uniform cylinder of radius 5 cm and height 6 cm, with a uniform cone of the same material, of base radius 5 cm and height 12 cm, fixed to its upper face. A solid cone&rsquo;s centre of mass is on its axis, a quarter of its height above its base (a result from the topic on centres of mass of solids, given here). The cylinder&rsquo;s volume is {m:pi*5^2*6=150 pi} with its centre 3 cm up; the cone&rsquo;s is {m:frac(1, 3) pi*5^2*12=100 pi} with its centre {m:6+frac(12, 4)=9} cm up. So {m:G} is {m:frac(150*3+100*9, 250)=5.4} cm above the base, on the axis. On a slope, {m:tan(theta)=frac(5, 5.4)=0.9259}, so the solid is on the point of toppling at {m:tan^(-1)(frac(5, 5.4))=42.80} degrees. With {m:mu=0.8} it slides at {m:tan^(-1)(0.8)=38.66} degrees, so it slides first, at 38.7 degrees.</p>
+    <div class="key">
+      <p><b>Key idea:</b> find {m:G} first, from a standard result or with a table of masses and moments, then use its height and its distance from the lower edge exactly as for a block.</p>
+      <ul class="tick">
+        <li>A solid cone standing on its base has {m:G} a quarter of its height up, not a third (a third is for a triangle).</li>
+        <li>A body of revolution standing on its flat base has {m:K} at the centre of the base, so {m:K A} is the radius.</li>
+        <li>A heavy part low down lowers {m:G}, which makes the toppling angle larger: the body is more stable.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a cone</h3>
+      <p>A uniform solid cone of base radius 5 cm and height 30 cm stands on its base on a rough slope, and does not slide. Find the angle at which it is on the point of toppling, to 3 significant figures.</p>
+      <ol class="steps"><li>{m:G} is {m:frac(30, 4)=7.5} cm above the base, and {m:K A=5} cm.</li><li>{m:tan(theta)=frac(5, 7.5)}, so {m:theta=tan^(-1)(frac(5, 7.5))=33.69}.</li></ol>
+      <p>The cone is on the point of toppling at 33.7 degrees.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A uniform solid cone of base radius 9 cm and height 40 cm stands on its base on a rough slope, and does not slide. Find the angle at which it is on the point of toppling, to 3 significant figures.</p>
+      <ol class="steps"><li>{m:G K=frac(40, 4)=}<span class="blank" data-answers="10">___</span> cm.</li><li>{m:tan(theta)=frac(9, 10)=}<span class="blank" data-answers="0.9">___</span>, so {m:theta=}<span class="blank" data-answers="42.0">___</span> degrees.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:theta=tan^(-1)(0.9)=41.99}, which is 42.0 degrees to 3 significant figures.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: bodies from earlier topics</h2>
+    <div class="q" data-answers="39.8" data-mode="value">
+      <p class="qtext">A uniform solid cone of base radius 10 cm and height 48 cm stands on its base on a rough slope, and does not slide. Find the angle of the slope at which it is on the point of toppling, in degrees, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>{m:G} is on the axis, a quarter of the height above the base.</li><li>The tangent is the radius over the height of {m:G}.</li></ol>
+      <ul class="wrong">
+        <li data-if="32.0">That puts {m:G} a third of the way up, as for a triangle. For a solid cone it is a quarter of the way up.</li>
+      </ul>
+      <div class="solution"><p>{m:G K=frac(48, 4)=12} cm, so {m:tan(theta)=frac(10, 12)} and {m:theta=tan^(-1)(frac(10, 12))=39.81}, which is 39.8 degrees to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="37.2" data-mode="value">
+      <p class="qtext">A uniform solid made of a cylinder with a hemisphere fixed to its upper face has a flat circular base of radius 6 cm, and its centre of mass is on its axis, 7.4 cm above the base. It stands on its base on a slope with {m:mu=0.76}, and the slope is raised slowly. Find the angle of the slope, in degrees, at which the solid first moves, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the toppling angle from the radius and the height of {m:G}, and the sliding angle from {m:mu}.</li><li>It moves at the smaller of the two.</li></ol>
+      <ul class="wrong">
+        <li data-if="39.0">That is the toppling angle, which is the larger. The slope reaches the sliding angle first.</li>
+      </ul>
+      <div class="solution"><p>Toppling: {m:tan(theta)=frac(6, 7.4)}, at 39.04 degrees. Sliding: {m:tan(theta)=0.76}, at {m:tan^(-1)(0.76)=37.23} degrees. The solid slides first, at 37.2 degrees to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Where is the centre of mass of a uniform solid cone standing on its base?</p>
+      <ul class="options">
+        <li data-correct>On its axis, a quarter of its height above the base</li>
+        <li data-why="A third of the way up is the centre of mass of a triangle. A cone has more of its volume near its base, so its centre of mass is lower.">On its axis, a third of its height above the base</li>
+        <li data-why="Halfway up would be right for a cylinder. A cone narrows towards the top, so its centre of mass is lower.">On its axis, halfway up</li>
+      </ul>
+      <ol class="ladder"><li>Recall the standard result for a solid cone.</li><li>Is more of the cone&rsquo;s volume near its base or near its vertex?</li></ol>
+      <div class="solution"><p>A solid cone&rsquo;s centre of mass is on its axis, a quarter of its height above its base.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A uniform cylinder stands on a rough slope. A heavy disc is fixed to its bottom face, inside it, without changing its shape. What happens to the angle at which it would topple?</p>
+      <ul class="options">
+        <li data-correct>It gets larger, because {m:G} is lower and the tangent, the radius over the height of {m:G}, is larger</li>
+        <li data-why="The extra mass is at the bottom, so it lowers G. A lower G means a larger toppling angle, not a smaller one.">It gets smaller, because the cylinder is heavier</li>
+        <li data-why="The weight cancels from the condition, but the position of G does not. The heavy base moves G down.">It stays the same, because the weight cancels</li>
+      </ul>
+      <ol class="ladder"><li>What does the heavy disc do to the height of {m:G}?</li><li>How does the tangent of the toppling angle change when {m:G} is lower?</li></ol>
+      <div class="solution"><p>The disc lowers {m:G}. The radius stays the same, so the tangent of the toppling angle, the radius over the height of {m:G}, increases, and so does the angle.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Flip it: from what happens back to the body or the surface</h2>
+    <p>Finding the angle from the body is one direction. The other starts from what is seen to happen, and works back to what is missing: a range for {m:mu}, or the height of {m:G}. The same two conditions do both jobs.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the body, find {m:tan(theta)=frac(K A, G K)} for toppling and {m:tan(theta)=mu} for sliding, then compare.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From &ldquo;it slides first&rdquo;, write {m:mu < frac(K A, G K)}. From a toppling angle, write {m:G K=frac(K A, tan(theta))} and solve.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> what happens gives an inequality or an equation with the unknown in it. Solve it, and check the answer is possible.</p>
+      <ul class="tick">
+        <li>&ldquo;Slides before it topples&rdquo; means the sliding angle is the smaller, so {m:mu} is less than the toppling tangent.</li>
+        <li>&ldquo;Topples before it slides&rdquo; means {m:mu} is greater than the toppling tangent.</li>
+        <li>A toppling angle gives the ratio {m:frac(K A, G K)}, so knowing one length gives the other.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a range for &mu;</h3>
+      <p>A uniform block 50 cm wide and 1.2 m high stands on a slope that is raised slowly, and it slides before it topples. Find the range of possible values of {m:mu}.</p>
+      <ol class="steps"><li>The toppling tangent is {m:frac(0.25, 0.6)=frac(5, 12)=0.4167}.</li><li>Sliding first means {m:mu < frac(5, 12)}.</li></ol>
+      <p>{m:mu} is less than {m:frac(5, 12)}, which is about 0.417.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the height of G</h3>
+      <p>A body with a base 30 cm wide, symmetrical about a vertical line through the middle of the base, is on the point of toppling on a slope at 40 degrees. Find the height of its centre of mass above the base, to 3 significant figures.</p>
+      <ol class="steps"><li>{m:K A=15} cm, and {m:tan(40deg)=frac(15, G K)}.</li><li>{m:G K=frac(15, tan(40deg))=17.88} cm.</li></ol>
+      <p>{m:G} is 17.9 cm above the base.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A body with a base 0.8 m wide, symmetrical about a vertical line through the middle of the base, is on the point of toppling on a slope at 28 degrees. Find the height of its centre of mass above the base, in metres, to 3 significant figures.</p>
+      <ol class="steps"><li>{m:K A=}<span class="blank" data-answers="0.4">___</span> m.</li><li>{m:G K=frac(0.4, tan(28deg))=}<span class="blank" data-answers="0.752">___</span> m.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:G K=frac(0.4, 0.5317)=0.7523}, which is 0.752 m to 3 significant figures.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="0.24" data-mode="value">
+      <p class="qtext">A uniform block 0.36 m wide and 1.5 m high stands on a slope that is raised slowly, and it slides before it topples. {m:mu} must be less than a certain value. Find that value. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the tangent of the toppling angle.</li><li>Sliding first means {m:mu} is less than it.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.48">That uses the whole width. {m:G} is half the width from the lower edge.</li>
+        <li data-if="0.12">That uses the whole height. {m:G} is halfway up the block.</li>
+      </ul>
+      <div class="solution"><p>The toppling tangent is {m:frac(0.18, 0.75)=0.24}, so {m:mu < 0.24}.</p></div>
+    </div>
+    <div class="q" data-answers="15.9" data-mode="value">
+      <p class="qtext">A body with a base 24 cm wide, symmetrical about a vertical line through the middle of the base, is on the point of toppling on a slope at 37 degrees. Find the height of its centre of mass above the base, in centimetres, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The tangent of the angle is half the width over the height of {m:G}.</li><li>Rearrange to make the height of {m:G} the subject.</li></ol>
+      <ul class="wrong">
+        <li data-if="9.04">That multiplies by the tangent. The height of {m:G} is half the width divided by the tangent.</li>
+      </ul>
+      <div class="solution"><p>{m:G K=frac(12, tan(37deg))=15.92} cm, which is 15.9 cm to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="80" data-mode="value">
+      <p class="qtext">A uniform solid cone of base radius 7 cm stands on its base on a rough slope and does not slide. It is on the point of toppling when the tangent of the angle of the slope is 0.35. Find the height of the cone, in centimetres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the height of {m:G} from the radius and the tangent.</li><li>{m:G} is a fixed fraction of the cone&rsquo;s height above its base.</li></ol>
+      <ul class="wrong">
+        <li data-if="20">That is the height of the centre of mass. The cone is four times as tall.</li>
+        <li data-if="60">That takes {m:G} a third of the way up. For a solid cone it is a quarter of the way up.</li>
+      </ul>
+      <div class="solution"><p>{m:G K=frac(7, 0.35)=20} cm, and {m:G} is a quarter of the height up, so the cone is {m:4*20=80} cm tall.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A body on a slope that is raised slowly topples before it slides. What does that say about {m:mu}?</p>
+      <ul class="options">
+        <li data-correct>{m:mu} is greater than the tangent of the toppling angle</li>
+        <li data-why="If mu were less than the toppling tangent, the sliding angle would be the smaller, and the body would slide first.">{m:mu} is less than the tangent of the toppling angle</li>
+        <li data-why="Equal tangents would make it slide and topple together. Toppling first needs the sliding angle to be larger.">{m:mu} equals the tangent of the toppling angle</li>
+      </ul>
+      <ol class="ladder"><li>Toppling first means the toppling angle is the smaller.</li><li>The sliding angle has tangent {m:mu}.</li></ol>
+      <div class="solution"><p>The toppling angle is the smaller, so its tangent is less than the sliding tangent, {m:mu}.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ali says:</b> a uniform block 50 cm wide and 1 m high on a rough slope is on the point of toppling when {m:tan(theta)=frac(50, 50)}, so at 45 degrees. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He used the whole width. {m:G} is 25 cm from the lower edge, so {m:tan(theta)=frac(25, 50)} and {m:theta=26.6} degrees</li>
+        <li data-why="He used half the height, 50 cm, correctly. The mistake is the width.">He should have used the whole height, 100 cm</li>
+        <li data-why="The tangent is right for this triangle. The mistake is the width he put in it.">He should have used the sine</li>
+      </ul>
+      <ol class="ladder"><li>How far is {m:G} from the lower edge, along the base?</li><li>How high is {m:G}?</li></ol>
+      <div class="solution"><p>{m:G} is 25 cm along the base from the lower edge and 50 cm above it, so {m:tan(theta)=0.5} and {m:theta=26.57}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Beth says:</b> a block on a slope topples at 24 degrees and slides at 30 degrees. &ldquo;30 is bigger, so it slides.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She took the larger angle. The slope reaches 24 degrees first, so the block topples, at 24 degrees</li>
+        <li data-why="The two angles are different, so the block does one of them first, the one at the smaller angle.">Nothing: it slides at 30 degrees</li>
+        <li data-why="The block does whichever happens at the smaller angle, not both together.">It slides and topples together at 27 degrees</li>
+      </ul>
+      <ol class="ladder"><li>The angle of the slope rises from 0.</li><li>Which limit does it reach first?</li></ol>
+      <div class="solution"><p>The slope reaches 24 degrees before 30 degrees, so the block topples at 24 degrees and never gets to its sliding angle.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Chen says:</b> a crate of weight 500 newtons is pulled by a rope at 30 degrees above the horizontal with {m:mu=0.4}. He writes the greatest friction as {m:0.4*500=200} newtons. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The rope lifts the crate a little, so {m:R=500-T sin(30deg)}, which is less than 500 newtons</li>
+        <li data-why="mu is right. The mistake is R, which is less than the weight.">{m:mu} should be 0.5</li>
+        <li data-why="Friction acts along the floor, against the pull. The mistake is in R.">The friction should act upwards</li>
+      </ul>
+      <ol class="ladder"><li>Resolve vertically. Which forces act up?</li><li>Is the reaction the whole weight?</li></ol>
+      <div class="solution"><p>The rope pulls partly upwards, so the reaction is the weight minus {m:T sin(30deg)}, and the greatest friction is {m:0.4(500-0.5 T)} newtons.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dev says:</b> a uniform crate pushed at its top is on the point of toppling. He takes moments about the front bottom edge and writes {m:X h=0}, so {m:X=0}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He left out the moment of the weight about the edge, which is the weight times half the width</li>
+        <li data-why="The reaction is at the front edge on the point of toppling, so it has no moment there. The missing moment is the weight&rsquo;s.">He left out the moment of the reaction</li>
+        <li data-why="The friction acts through the front edge, so it has no moment there. The missing moment is the weight&rsquo;s.">He left out the moment of the friction</li>
+      </ul>
+      <ol class="ladder"><li>List every force and where it acts.</li><li>Which one has a moment about the front edge besides the push?</li></ol>
+      <div class="solution"><p>The weight acts half the width from the front edge, so the equation is {m:X h} equals the weight times half the width.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="42.6" data-mode="value">
+      <p class="qtext">A uniform solid cylinder of diameter 46 cm and height 50 cm stands on its end on a slope with {m:mu=0.95}, and the slope is raised slowly. Find the angle of the slope, in degrees, at which it first moves, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the toppling angle and the sliding angle.</li><li>It moves at the smaller one.</li></ol>
+      <ul class="wrong">
+        <li data-if="43.5">That is the sliding angle, the larger of the two. The cylinder topples first.</li>
+      </ul>
+      <div class="solution"><p>Toppling: {m:tan(theta)=frac(23, 25)=0.92}, at {m:tan^(-1)(0.92)=42.61} degrees. Sliding: at {m:tan^(-1)(0.95)=43.53} degrees. It topples first, at 42.6 degrees to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="90" data-mode="value">
+      <p class="qtext">A uniform crate of weight 520 newtons stands on a rough level floor with {m:mu=0.28}. Its base is 0.45 m wide, and a horizontal force pushes it at a height of 1.3 m. Find the push, in newtons, at which it first moves. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the push to slide and the push to topple.</li><li>The smaller push is reached first.</li></ol>
+      <ul class="wrong">
+        <li data-if="145.6">That is the push to slide, the larger. The crate topples first.</li>
+      </ul>
+      <div class="solution"><p>Sliding: {m:0.28*520=145.6} newtons. Toppling: {m:1.3 X=520*0.225=117}, so {m:X=90} newtons. It topples first, at 90 newtons.</p></div>
+    </div>
+    <div class="q" data-answers="74.9" data-mode="value">
+      <p class="qtext">A box of weight 200 newtons rests on a rough slope at 22 degrees, and does not move. Find the friction on it, in newtons, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The friction balances the part of the weight down the slope.</li><li>That part uses the sine of the angle.</li></ol>
+      <ul class="wrong">
+        <li data-if="185">That uses the cosine, which gives the part of the weight into the slope. Down the slope uses the sine.</li>
+      </ul>
+      <div class="solution"><p>{m:F=200 sin(22deg)=74.92} newtons, which is 74.9 newtons to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A body rests on a slope that is raised slowly. The vertical through its centre of mass reaches its lower edge while {m:tan(theta)} is still less than {m:mu}. What happens?</p>
+      <ul class="options">
+        <li data-correct>It topples, about its lower edge</li>
+        <li data-why="The friction needed is still less than mu R, so the body cannot slide yet.">It slides down the slope</li>
+        <li data-why="Once the vertical through G passes the lower edge, the weight turns the body over. It cannot stay.">It stays where it is, whatever the angle</li>
+      </ul>
+      <ol class="ladder"><li>Has the toppling limit been reached?</li><li>Has the sliding limit been reached?</li></ol>
+      <div class="solution"><p>The toppling limit is reached before the sliding one, so the body topples about its lower edge.</p></div>
+    </div>
+  </div>
+</section>
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement. Give answers that need rounding to 3 significant figures.</p>
+    <h3>Question 1 (7 marks)</h3>
+    <p>A uniform solid is made of a cylinder of radius 6 cm and height 8 cm, with a cone of the same material, of base radius 6 cm and height 8 cm, fixed to its top. The centre of mass of a solid cone is a quarter of its height above its base. The solid stands with the flat face of the cylinder on a rough slope, with {m:mu=0.85}.</p>
+    <div class="q" data-answers="5.5" data-mode="value" data-marks="4">
+      <p class="qtext"><b>(a)</b> [4 marks] Find the height of the centre of mass of the solid above its base, in centimetres. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the volume and the height of the centre of each part.</li><li>Divide the total of the moments by the total volume.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">That is the mean of the two heights, 4 and 10. The cylinder has the larger volume, so it counts for more.</li>
+      </ul>
+      <div class="solution">
+        <p>The cylinder has volume {m:pi*6^2*8=288 pi} and centre 4 cm up. The cone has volume {m:frac(1, 3) pi*6^2*8=96 pi} and centre {m:8+2=10} cm up. {m:bar(y)=frac(288*4+96*10, 384)=frac(2112, 384)=5.5}.</p>
+        <ul class="markscheme"><li><b>B1</b> for the volumes {m:288 pi} and {m:96 pi}</li><li><b>B1</b> for the centres at 4 and 10 cm above the base</li><li><b>M1</b> for {m:frac(288*4+96*10, 384)}, the moments over the total volume</li><li><b>A1</b> for 5.5</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="40.4" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] The slope is raised slowly. Decide whether the solid slides or topples first, and find the angle of the slope at which it first moves, in degrees, to 3 significant figures. Type the angle to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Use the height from part (a) and the radius for the toppling angle.</li><li>Compare with the sliding angle. The smaller is reached first.</li></ol>
+      <ul class="wrong">
+        <li data-if="47.5">That is the toppling angle, which is the larger. The solid slides first.</li>
+      </ul>
+      <div class="solution">
+        <p>Toppling: {m:tan(theta)=frac(6, 5.5)}, at 47.49 degrees. Sliding: {m:tan(theta)=0.85}, at {m:tan^(-1)(0.85)=40.36} degrees. The solid slides first, at 40.4 degrees.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:tan(theta)=frac(6, 5.5)} for toppling</li><li><b>M1</b> for {m:tan(theta)=0.85} for sliding, and comparing the two</li><li><b>A1</b> for slides first, at 40.4</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (6 marks)</h3>
+    <p>A uniform crate of weight 640 newtons stands on a rough level floor. Its base is 0.8 m wide and it is 1.6 m high. A horizontal force {m:X} newtons pushes it at its top edge.</p>
+    <div class="q" data-answers="160" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Assuming the crate does not slide, find the push, in newtons, at which it is on the point of toppling. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Take moments about the front bottom edge.</li><li>The weight acts above the middle of the base.</li></ol>
+      <ul class="wrong">
+        <li data-if="320">That uses the whole width for the weight&rsquo;s distance from the edge. Use half of it.</li>
+      </ul>
+      <div class="solution">
+        <p>On the point of toppling, the reaction and friction act at the front edge. Moments about it: {m:1.6 X=640*0.4=256}, so {m:X=160} newtons.</p>
+        <ul class="markscheme"><li><b>B1</b> for the reaction and friction at the front edge on the point of toppling</li><li><b>M1</b> for {m:1.6 X=640*0.4}</li><li><b>A1</b> for 160</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.25" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] The crate topples before it slides. Find the least value {m:mu} could take, and say whether it can equal that value. Type the value exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The crate must not slide while the push rises to the value in part (a).</li><li>So the greatest friction must be more than that push.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.5">That uses the push with the whole width from part (a). Use the push found with half the width.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:R=640} newtons. The crate does not slide before toppling if {m:640 mu > 160}, so {m:mu > 0.25}: the least value is 0.25, and {m:mu} must be greater than it, not equal (at 0.25 it would slide and topple together).</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:R=640} newtons</li><li><b>M1</b> for {m:640 mu > 160}</li><li><b>A1</b> for {m:mu > 0.25}</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (7 marks)</h3>
+    <p>A uniform crate of weight 700 newtons stands on a rough level floor. It is 0.6 m wide and 1.4 m high. A rope tied to its top front corner pulls it with tension {m:T} newtons at an angle {m:alpha} above the horizontal, where {m:sin(alpha)=frac(5, 13)} and {m:cos(alpha)=frac(12, 13)}.</p>
+    <div class="q" data-answers="162.5" data-mode="value" data-marks="4">
+      <p class="qtext"><b>(a)</b> [4 marks] Assuming the crate does not slide, find {m:T} when it is on the point of toppling. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Take moments about the front bottom edge. Split the tension into its two parts.</li><li>The vertical part acts through that edge. The horizontal part acts at the height of the corner.</li></ol>
+      <ul class="wrong">
+        <li data-if="150">That uses the whole tension as if it were horizontal. Only the horizontal part has a moment about the front edge.</li>
+      </ul>
+      <div class="solution">
+        <p>Moments about the front edge: {m:frac(12, 13) T*1.4=700*0.3=210}, so {m:T=frac(210*13, 12*1.4)=162.5} newtons.</p>
+        <ul class="markscheme"><li><b>B1</b> for the vertical part of the tension having no moment about the front edge</li><li><b>M1</b> for the horizontal part {m:frac(12, 13) T} at a height of 1.4 m</li><li><b>M1</b> for {m:frac(12, 13) T*1.4=700*0.3}</li><li><b>A1</b> for 162.5</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.235" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] The crate topples before it slides. Find the least value {m:mu} could take, to 3 significant figures. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>At the tension in part (a), find the horizontal part of the pull and the normal reaction.</li><li>The friction needed must be less than {m:mu R}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.214">That takes the reaction as the whole weight. The rope lifts the crate a little, so the reaction is less.</li>
+      </ul>
+      <div class="solution">
+        <p>At {m:T=162.5} newtons, the horizontal part is {m:frac(12, 13)*162.5=150} newtons and {m:R=700-frac(5, 13)*162.5=637.5} newtons. Not sliding needs {m:150 < 637.5 mu}, so {m:mu > 0.2353}, and the least value is 0.235 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:R=700-frac(5, 13) T=637.5} newtons</li><li><b>M1</b> for {m:150 < 637.5 mu}</li><li><b>A1</b> for 0.235</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (7 marks)</h3>
+    <p>A uniform block 0.7 m wide and 1.6 m high stands on a rough slope. The angle of the slope is raised slowly.</p>
+    <div class="q" data-answers="23.6" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Assuming the block does not slide, find the angle of the slope at which it is on the point of toppling, in degrees, to 3 significant figures. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find how far {m:G} is from the lower edge along the base, and how high it is.</li><li>Use the tangent.</li></ol>
+      <ul class="wrong">
+        <li data-if="41.2">That uses the whole width. {m:G} is half the width from the lower edge.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:K A=0.35} m and {m:G K=0.8} m. {m:tan(theta)=frac(0.35, 0.8)=0.4375}, so {m:theta=tan^(-1)(0.4375)=23.63}, which is 23.6 degrees.</p>
+        <ul class="markscheme"><li><b>B1</b> for the vertical through {m:G} passing through the lower edge</li><li><b>M1</b> for {m:tan(theta)=frac(0.35, 0.8)}</li><li><b>A1</b> for 23.6</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.4375" data-mode="value" data-marks="4">
+      <p class="qtext"><b>(b)</b> [4 marks] The block slides before it topples. Show that {m:mu} is less than a certain value, and find it. Type the value exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the condition for sliding on a slope, by resolving.</li><li>Sliding first means the sliding angle is the smaller one.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.875">That uses the whole width of the base. Use the tangent from part (a).</li>
+      </ul>
+      <div class="solution">
+        <p>Resolving, {m:R=m g cos(theta)}, and sliding happens when {m:m g sin(theta)=mu m g cos(theta)}, so at {m:tan(theta)=mu}. Sliding first needs {m:mu < 0.4375}.</p>
+        <ul class="markscheme"><li><b>M1</b> for resolving along and at right angles to the slope</li><li><b>A1</b> for {m:tan(theta)=mu} on the point of sliding</li><li><b>M1</b> for comparing {m:mu} with the toppling tangent, the smaller first</li><li><b>A1</b> for {m:mu < 0.4375}</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Modelling assumptions</h2>
+    <p>Every answer on this page comes from a model: a simplified description of the real situation. Here is what each assumption means, and what changes if it fails.</p>
+    <ul class="tick">
+      <li><b>Rigid.</b> The body does not bend or squash, so {m:G} stays at the same place in it. A soft sack would sag, and its base would change shape.</li>
+      <li><b>Uniform.</b> The mass is spread evenly, so {m:G} is at the middle of a block. A loaded crate has its {m:G} where the load puts it, as in lesson 2.</li>
+      <li><b>A flat base on a flat surface.</b> The reaction can act anywhere on the base. A base on feet can only be pushed at the feet, so the pivot edge is the line through the outer feet.</li>
+      <li><b>Friction up to {m:mu R}.</b> The law of friction from A-level Mechanics. Real friction may vary over the surface, and starting friction is often a little greater than moving friction.</li>
+      <li><b>Slow changes.</b> The slope is raised, or the push grows, so slowly that the body is in equilibrium at each moment. A sudden shove can topple a body that a slow push would not.</li>
+      <li><b>A light rope.</b> The rope has no weight, so its tension is the same all along it and acts along the rope.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why this works.</b> For a body to stay at rest the forces must balance and so must their moments. The ground can only push up on the body somewhere within its base. While the weight&rsquo;s line of action passes through the base, the reaction can sit directly under it and cancel its turning effect. Once that line falls outside the base no position of the reaction can do so, and the weight turns the body over. Sliding is a separate question about whether friction can supply the force along the surface; whichever limit is reached first decides what the body does.</li>
+      <li><b>Why the angle of the slope appears at {m:G}.</b> {m:G K} is at right angles to the slope, and the vertical through {m:G} is at right angles to the horizontal. Turning both lines by the same right angle keeps the angle between them, so the angle between {m:G K} and the vertical is the angle between the slope and the horizontal, {m:theta}.</li>
+      <li><b>Why sliding gives {m:tan(theta)=mu}.</b> The weight down the slope is {m:m g sin(theta)} and the greatest friction is {m:mu m g cos(theta)}. Both are proportional to {m:m g}, so the weight cancels and only the ratio of sine to cosine, the tangent, is left.</li>
+      <li><b>Why the smaller limit wins.</b> As the slope rises from level, or a push grows from zero, it passes through every value in turn. It must reach the smaller limit before the larger one, and at the smaller one the body moves, so the larger one never comes.</li>
+      <li><b>Why moments are taken about the pivot edge.</b> On the point of toppling, the reaction and the friction both act at the pivot edge, so they have no moment about it. The equation then holds only the push or pull and the weight, which is one equation in one unknown.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Using the whole width of the base, where {m:G} is only half of it from the edge.</li>
+      <li>Using the height of the body for the height of {m:G}.</li>
+      <li>Turning the tangent upside down: the distance along the base is the numerator, and the height of {m:G} the denominator.</li>
+      <li>Saying the body does whichever has the larger angle or the larger force. The smaller is reached first.</li>
+      <li>Putting the reaction at the middle of the base when the body is on the point of toppling. It is at the pivot edge.</li>
+      <li>Taking moments about {m:G} or the middle of the base, which leaves the unknown reaction and friction in the equation.</li>
+      <li>Leaving out the moment of the weight when finding the push that topples a body.</li>
+      <li>Taking the reaction as the whole weight when a rope pulls partly upwards.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Toppling and sliding checks are often part of statics and design modules in civil and mechanical engineering: the stability of retaining walls and cranes, vehicles on slopes, and the safe stacking and transport of loads. Product design and robotics courses may use the same ideas to keep a machine, or a walking robot, upright.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="toppling-sliding">
+      <li><label><input type="checkbox"> explain why the normal reaction moves towards an edge, and why it cannot pass the edge</label></li>
+      <li><label><input type="checkbox"> find the angle of a slope at which a body is on the point of toppling</label></li>
+      <li><label><input type="checkbox"> find the angle at which a body slides, from {m:tan(theta)=mu}</label></li>
+      <li><label><input type="checkbox"> decide whether a body slides or topples first as a slope is raised</label></li>
+      <li><label><input type="checkbox"> find the push on a level floor that slides or topples a body, and say which happens first</label></li>
+      <li><label><input type="checkbox"> do the same for a rope pulling at an angle, with the reaction changed by the pull</label></li>
+      <li><label><input type="checkbox"> use the centre of mass of a cone or a composite solid in a toppling problem</label></li>
+      <li><label><input type="checkbox"> work backwards to a range for {m:mu} or the height of the centre of mass</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>
