@@ -108,6 +108,23 @@ function putTablesInScrollBoxes(html, missionId) {
   });
 }
 
+// The Challenge section (owner's request, 16 Dec 2026): every mission ends with one, and a child should see at a glance
+// that these questions are genuinely hard and extra. The build marks the section (class ks2-challenge, data-challenge) and
+// puts a badge and a short note under its heading, so every mission gets the same treatment from one place. The heading
+// itself is left as "Challenge": the roadmap, the sticker count (public/js/ks2-rewards.mjs) and the tests find it by that.
+// The colours are in public/css/ks2.css, with their contrast ratios beside them and in docs/ks2-design.md.
+const CHALLENGE_FLAG = '<svg class="ks2-challenge-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+  + '<path d="M2 21 L9 8 L13 15 L16 11 L22 21 Z"/><path d="M9 8 V2 L14 4 L9 6"/></svg>';
+const CHALLENGE_NOTE = 'These are genuinely tricky. Take your time: it is fine to need the clues. They are extra, so you can win your sticker without them.';
+
+function markChallengeSection(html, missionId) {
+  const opening = /<section class="ckw">(\s*<div class="wrap narrow">\s*<h2[^>]*>Challenge[^<]*<\/h2>)/g;
+  const found = [...html.matchAll(opening)];
+  if (found.length !== 1) throw new Error(`ks2 ${missionId}: expected one Challenge section (a ckw section whose h2 starts "Challenge"), found ${found.length}`);
+  return html.replace(opening, (_, head) => `<section class="ckw ks2-challenge" data-challenge>${head}
+<p class="ks2-challenge-note"><span class="ks2-challenge-badge">${CHALLENGE_FLAG}Extra hard</span> ${CHALLENGE_NOTE}</p>`);
+}
+
 // Years whose every mission page has the roadmap. The owner's rollout (14 Dec 2026) adds one year at a time; when all
 // four are here, every KS2 mission has one, and a new mission must too.
 const ROADMAP_YEARS = [3, 4, 5, 6];
@@ -124,6 +141,7 @@ function renderMission(m) {
   // The roadmap ("Your mission plan"): every mission in a year listed in ROADMAP_YEARS must have one (docs/course-lessons.md).
   if (ROADMAP_YEARS.includes(m.year) && !html.includes('{roadmap}')) throw new Error(`ks2 ${m.id}: a Year ${m.year} mission needs {roadmap} after its breadcrumb`);
   html = renderRoadmap(html, `ks2 ${m.id}`, {}, { title: 'Your mission plan' });
+  html = markChallengeSection(html, m.id);
   html = addStartButton(html, m.id, { book: BOOK, cls: 'ks2-start', label: 'Start the mission' });
   html = expandInline(html, { glossaryById, page: m.id });
   html = putTablesInScrollBoxes(html, m.id);

@@ -15,6 +15,7 @@ import { enhanceFaded } from './book-blanks.mjs';
 import { calcAllowed, layoutFor, createCalculator, usesPageCalculator } from './book-calc.mjs';
 import { parseRanges, rangeBanner } from './book-ranges.mjs';
 import { isReviewMode, annotateForReview, startReviewMode } from './book-review.mjs';
+import { ks2Praise, routeTo } from './book-praise.mjs';
 
 const REVIEW = isReviewMode(window.location.search);
 
@@ -110,6 +111,8 @@ function keysForAnswers(answers, questionText) {
   return [['-', 'minus'], ...(needsPointAndBar ? [['/', 'fraction bar'], ['.', 'decimal point']] : []), ...(needsPercent ? [['%', 'percent']] : [])];
 }
 
+// KS2: how many right answers on this page took each route (book-praise.mjs), so the praise does not repeat itself.
+const praiseTurns = new Map();
 const hashOf = (text) => [...text].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 let uid = 0;
 
@@ -148,6 +151,31 @@ function duckRung(li, q) {
   li.innerHTML = '<div class="duck-body-text"><p class="duck-title"><b>Think it through</b> <span class="muted">(optional)</span></p>'
     + '<p>Type what you know so far, even half an answer.</p>'
     + '<p>Write it on paper (or say it quietly in your head). Putting it into words often shows the next step.</p></div>';
+  addNotesAndTryAgain(li, q);
+}
+
+// KS2 only (owner's request, 16 Dec 2026): the last clue of every question is "Explain it to the duck". Saying a problem
+// out loud, to a rubber duck or to a person, often shows the next step. It takes the place of the "think it through" and
+// "show a friend" clues, so it is the final clue; the written clues before it are all kept.
+// The duck is decorative (the words beside it say what it is), so it is hidden from screen readers and has no title.
+const DUCK_ICON = '<svg class="duck-icon" viewBox="0 0 64 56" aria-hidden="true" focusable="false">'
+  + '<path class="duck-body" d="M5 27 Q11 34 19 31 Q27 28 35 31 L49 33 Q59 37 57 45 Q54 53 38 53 L23 53 Q7 52 6 40 Z"/>'
+  + '<circle class="duck-body" cx="41" cy="20" r="12"/>'
+  + '<path class="duck-beak" d="M51 17 Q60 16 62 21 Q58 26 51 24 Z"/>'
+  + '<circle class="duck-eye" cx="44" cy="16" r="2.3"/>'
+  + '<path class="duck-wing" d="M19 40 Q29 33 40 41 Q30 47 19 40 Z"/>'
+  + '</svg>';
+
+function explainToDuckRung(li, q) {
+  li.className = 'duck-rung ks2-duck-rung';
+  li.innerHTML = `<div class="duck-body-text"><p class="duck-title">${DUCK_ICON}<b>Explain it to the duck</b></p>`
+    + '<p>Explain the question out loud to a rubber duck (a toy or a pretend one is fine). Say what it asks, what you know, and where you got stuck.</p>'
+    + '<p>Saying it out loud often shows you the next step. You could explain it to a grown-up or another student instead.</p></div>';
+  addNotesAndTryAgain(li, q);
+}
+
+// Under either kind of "say it in words" clue: sentence starters, a box to type in, and "Done: let me try again".
+function addNotesAndTryAgain(li, q) {
   const starts = ['The question asks me to find\u2026', 'I already know\u2026', 'I tried\u2026 and then\u2026', 'I got stuck when\u2026'];
   const chips = el('div', { class: 'duck-chips', role: 'group', 'aria-label': 'Sentence starters' });
   const area = el('textarea', {
@@ -207,11 +235,16 @@ export function enhanceQuestion(q, index) {
   text?.prepend(number);
 
   const feedback = el('div', { class: 'q-feedback', role: 'status', 'aria-live': 'polite' });
+  const isKs2Mission = Boolean(q.closest('main.ks2'));
   const rungs = ladder ? [...ladder.children].map((li) => li.innerHTML) : [];
-  if ((ladder?.children.length ?? 0) > 1) rungs.push({ duck: true });
-  rungs.push('Still stuck? Show a friend, or take a photo of the question to show your teacher. Everyone gets stuck, and a person can often unstick you in a minute.');
+  if (isKs2Mission) rungs.push({ duck: 'explain' }); // KS2: every ladder ends with "Explain it to the duck"
+  else {
+    if ((ladder?.children.length ?? 0) > 1) rungs.push({ duck: 'think' });
+    rungs.push('Still stuck? Show a friend, or take a photo of the question to show your teacher. Everyone gets stuck, and a person can often unstick you in a minute.');
+  }
   let rungsShown = 0;
   let wrongCount = 0;
+  let usedClue = false;
   let solved = false;
   let resetAnswer = () => {}; // each kind of question (typed, multiple choice, show) clears its own answer: set below
 
@@ -229,7 +262,8 @@ export function enhanceQuestion(q, index) {
       const li = el('li');
       const rung = rungs[rungsShown];
       const asking = typeof rung === 'string' && rung.startsWith('Still stuck?');
-      if (typeof rung === 'object') duckRung(li, q);
+      if (!solved) usedClue = true;
+      if (typeof rung === 'object') (rung.duck === 'explain' ? explainToDuckRung : duckRung)(li, q);
       else {
         li.innerHTML = rung;
         if (asking) li.className = 'ask-rung';
@@ -315,12 +349,22 @@ export function enhanceQuestion(q, index) {
     }, 40);
   }
 
+  // KS2: warm, varied praise that is true of how the child got there (public/js/book-praise.mjs). Called before the
+  // worked answer opens, so it can tell whether the child had already seen it.
+  function nextKs2Praise() {
+    const attempt = { wrongAnswers: wrongCount, usedClue, sawAnswer: Boolean(solution?.classList.contains('open')) };
+    const route = routeTo(attempt);
+    const turn = praiseTurns.get(route) ?? 0;
+    praiseTurns.set(route, turn + 1);
+    return ks2Praise(attempt, turn, hashOf(pageKey()));
+  }
+
   function success() {
     solved = true;
     q.classList.add('q-correct');
     q.dispatchEvent(new CustomEvent('mc-solved', { bubbles: true }));
     const isKs2 = Boolean(q.closest('main.ks2, main.ks3')); // the small books: shorter success message, Check switched off
-    say('q-feedback ok', q.closest('main.ks3') ? 'Right. Here is why:' : isKs2 ? 'Well done. Here is why:' : `${CHEERS[hashOf(qid) % CHEERS.length]} The worked solution is below.`);
+    say('q-feedback ok', q.closest('main.ks3') ? 'Right. Here is why:' : isKs2Mission ? `${nextKs2Praise()} Here is why:` : `${CHEERS[hashOf(qid) % CHEERS.length]} The worked solution is below.`);
     if (isKs2) q.querySelector('.btn-check')?.setAttribute('disabled', '');
     showSolution();
     markDone(qid, wrongCount === 0 && rungsShown === 0);
