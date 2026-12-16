@@ -8,7 +8,9 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { STRANDS, PARTS, BOARDS, TOPICS } from '../src/book/fmech/topics.mjs';
 import { GLOSSARY, GLOSSARY_BY_TOPIC } from '../src/book/fmech/glossary.mjs';
-import { FMECH_PAGES, NOINDEX_UNTIL_LINKED, SKELETON_ROBOTS } from '../src/book/fmech/pages.mjs';
+import { FMECH_PAGES } from '../src/book/fmech/pages.mjs';
+import { GOING_FURTHER, goingFurtherNote } from '../src/book/mech/going-further.mjs';
+import { TOPICS as MECH_TOPICS } from '../src/book/mech/topics.mjs';
 import { FMECH_EXTERNAL_BOOKS } from '../src/book/fmech/external-books.mjs';
 import { buildGraph } from '../scripts/book-lib.mjs';
 import { validateTopics, checkEveryPageHasATopic, checkEveryExtrasFileHasATopic, makeExternalResolver } from '../scripts/topic-book-lib.mjs';
@@ -114,24 +116,36 @@ test('the resolver links an A-level Mechanics or Further Pure page only when its
   for (const topic of FMECH_EXTERNAL_BOOKS.al.topics) assert.equal('href' in resolveExternal('al', topic.id), topic.status === 'live', `al:${topic.id}`);
 });
 
-test('the hub and the glossary are the only non-topic pages (the boards page comes in batch 10), and every page file belongs to a topic or to them', () => {
+test('the hub, the glossary and the boards page are the only non-topic pages, and every page file belongs to a topic or to them', () => {
   const hubIds = FMECH_PAGES.map((p) => p.slug.replace('courses/further-mechanics/', ''));
-  assert.deepEqual(hubIds, ['index', 'glossary']);
+  assert.deepEqual(hubIds, ['index', 'glossary', 'boards']);
   const pageIds = readdirSync(PAGES).filter((f) => f.endsWith('.html')).map((f) => f.replace(/\.html$/, ''));
   assert.doesNotThrow(() => checkEveryPageHasATopic(pageIds, TOPICS.map((t) => t.id), hubIds, FMECH));
 });
 
-test('until the links stage (plan batch 10) the course is a skeleton: linked from nowhere, not in the sitemap, and noindex', () => {
-  assert.equal(NOINDEX_UNTIL_LINKED, true);
-  assert.equal(SKELETON_ROBOTS, 'noindex, nofollow');
-  for (const page of FMECH_PAGES) assert.equal(page.robots, 'noindex, nofollow', `${page.slug} is noindex`);
-  assert.match(readFileSync(join(root, 'scripts/build-fmech.mjs'), 'utf8'), /topicRobots: SKELETON_ROBOTS/, 'topic pages are noindex too');
-  const sources = (dir) => readdirSync(join(root, dir), { recursive: true }).filter((f) => String(f).endsWith('.html')).map((f) => join(dir, String(f)));
-  for (const file of [...sources('src/pages').filter((f) => !f.replaceAll('\\', '/').includes('courses/further-mechanics/')), ...sources('templates')]) {
-    assert.ok(!readFileSync(join(root, file), 'utf8').includes('further-mechanics'), `${file} does not link to the course`);
+test('since the links stage (plan batch 10) the course is linked once from the home page, the Courses page and the A-level Mechanics home page, is in the sitemap, and its pages are indexable', () => {
+  for (const page of FMECH_PAGES) assert.equal('robots' in page, false, `${page.slug} can be indexed`);
+  assert.doesNotMatch(readFileSync(join(root, 'scripts/build-fmech.mjs'), 'utf8'), /topicRobots/, 'topic pages are indexable too');
+  for (const file of ['src/pages/index.html', 'src/pages/courses/index.html', 'src/pages/courses/a-level-mechanics/index.html']) {
+    assert.equal(readFileSync(join(root, file), 'utf8').split('further-mechanics/').length - 1, 1, `${file} links to the course once`);
   }
-  assert.ok(!readFileSync(join(root, 'public/sitemap.xml'), 'utf8').includes('further-mechanics'), 'not in the sitemap');
+  const sitemap = readFileSync(join(root, 'public/sitemap.xml'), 'utf8');
+  for (const page of [...FMECH_PAGES.map((p) => p.slug.replace('courses/further-mechanics/', '')), ...TOPICS.map((t) => t.id)]) {
+    const path = page === 'index' ? '' : `${page}.html`;
+    assert.ok(sitemap.includes(`<loc>https://mathscourses.uk/courses/further-mechanics/${path}</loc>`), `${page} is in the sitemap`);
+  }
+  assert.ok(!sitemap.includes('further-mechanics/key/'), 'no answer key in the sitemap');
   assert.equal(readFileSync(join(root, 'src/pages.config.mjs'), 'utf8').includes('further-mechanics'), false, 'not in the feedback form\'s page list');
+});
+
+test('the "Going further" line is on exactly the five A-level Mechanics pages the plan names, generated from one list, and the pages do not type it', () => {
+  assert.deepEqual(Object.keys(GOING_FURTHER), ['newton-second', 'friction', 'moments', 'kinematics-calculus', 'projectiles']);
+  for (const id of Object.keys(GOING_FURTHER)) {
+    assert.ok(MECH_TOPICS.some((t) => t.id === id), `${id} is an A-level Mechanics topic`);
+    assert.match(goingFurtherNote(id), /^<p class="going-further muted"><b>Going further\.<\/b> .*<a href="\.\.\/further-mechanics\/">Further Mechanics<\/a>/, id);
+    assert.ok(!readFileSync(join(root, 'src/pages/courses/a-level-mechanics', `${id}.html`), 'utf8').includes('further-mechanics'), `${id} source does not type the link`);
+  }
+  assert.equal(goingFurtherNote('suvat'), '');
 });
 
 // ---------- the per-topic files that let topics be written in parallel ----------

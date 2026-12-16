@@ -22,9 +22,9 @@ test.describe('the GCSE book is public (decision, 27 Nov 2026)', () => {
       }
       if (sitePage.path === '/index.html') {
         // the owner's decision (6 Dec 2026): the home page's first section lists every live course, so outside the menu and
-        // footer it links to exactly the Courses page and the eight course home pages, never deeper into a course.
+        // footer it links to exactly the Courses page and the nine course home pages, never deeper into a course.
         const homeLinks = await page.locator('a[href*="courses"]:not(header a):not(footer a)').evaluateAll((links) => links.map((a) => a.getAttribute('href')));
-        expect(homeLinks).toEqual(['courses/ks2/', 'courses/ks3/', 'courses/gcse/', 'courses/a-level/', 'courses/a-level-statistics/', 'courses/a-level-mechanics/', 'courses/further-pure/', 'courses/further-statistics/', 'courses/']);
+        expect(homeLinks).toEqual(['courses/ks2/', 'courses/ks3/', 'courses/gcse/', 'courses/a-level/', 'courses/a-level-statistics/', 'courses/a-level-mechanics/', 'courses/further-pure/', 'courses/further-statistics/', 'courses/further-mechanics/', 'courses/']);
         continue;
       }
       // the owner's decision (24 Nov 2026): Books (now Courses, 27 Nov 2026) is in the main menu (and so the footer); the GCSE book is one click further on.
@@ -925,6 +925,9 @@ test.describe('the Courses page', () => {
     const furtherStatistics = page.locator('.card', { hasText: 'Further Statistics' });
     await expect(furtherStatistics.getByRole('link')).toHaveCount(1);
     await expect(furtherStatistics.getByRole('link', { name: /Open the Further Statistics topics/ })).toHaveAttribute('href', 'further-statistics/');
+    const furtherMechanics = page.locator('.card', { hasText: 'Further Mechanics' });
+    await expect(furtherMechanics.getByRole('link')).toHaveCount(1);
+    await expect(furtherMechanics.getByRole('link', { name: /Open the Further Mechanics topics/ })).toHaveAttribute('href', 'further-mechanics/');
     await page.getByRole('link', { name: /Open the GCSE Maths Course/ }).click();
     await expect(page).toHaveURL(/\/courses\/gcse\/$/);
     const response = await page.goto('/this-page-does-not-exist.html');

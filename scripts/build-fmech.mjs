@@ -9,15 +9,16 @@
 // (src/book/fmech/external-books.mjs). Every topic names its exam boards (there is no common core).
 // The page facts use the default (A-level Mechanics) wording: g = 9.8 and "Calculator or by hand?".
 // The {standard-results} token is the "Formulae you are given" box, from src/book/fmech/standard-results.mjs.
-// Until plan batch 10 the course is an unlinked skeleton, and every page is noindex (src/book/fmech/pages.mjs).
+// The course is linked and indexed (plan batch 10); its pages carry no robots line (the teacher answer keys do).
 
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { STRANDS, PARTS, BOARDS, TOPICS } from '../src/book/fmech/topics.mjs';
 import { GLOSSARY } from '../src/book/fmech/glossary.mjs';
-import { FMECH_PAGES, SKELETON_ROBOTS, fmechTopicTitle, fmechTopicDescription } from '../src/book/fmech/pages.mjs';
+import { FMECH_PAGES, fmechTopicTitle, fmechTopicDescription } from '../src/book/fmech/pages.mjs';
 import { FMECH_EXTERNAL_BOOKS, FMECH_EXTERNAL_BOOK_NAMES } from '../src/book/fmech/external-books.mjs';
 import { standardResultsBox } from '../src/book/fmech/standard-results.mjs';
+import { FMECH_BOARD_TOKENS } from './fmech-boards.mjs';
 import { buildTopicBook } from './build-topic-book.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -39,8 +40,7 @@ await buildTopicBook({
   courseName: 'Further Mechanics Course',
   extraCss: ['css/book.css', 'css/book-alevel.css', 'css/book-mech.css', 'css/book-fmech.css'],
   externalBooks: FMECH_EXTERNAL_BOOKS,
-  extraTokens: { 'standard-results': standardResultsBox },
+  extraTokens: { 'standard-results': standardResultsBox, ...FMECH_BOARD_TOKENS },
   pageFacts: { externalBookNames: FMECH_EXTERNAL_BOOK_NAMES },
   requireRoadmap: true,
-  topicRobots: SKELETON_ROBOTS,
 });

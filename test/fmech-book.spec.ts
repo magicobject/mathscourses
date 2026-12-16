@@ -7,9 +7,10 @@ import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { FMECH_BOOK_PATH, FMECH_PAGES, FMECH_TOPICS, FMECH_TOPIC_DATA } from './support/fmech-pages';
 
-// The Further Mechanics book (docs/further-mechanics-plan.md, section 10). Until the links stage (batch 10) it is a skeleton: no page
-// links to it, it is not in the sitemap and every page is noindex. Nothing is sent anywhere. Batch 10 turns the first block of tests
-// into the "linked once from the Courses page, the home page and the A-level Mechanics home page" checks of Further Statistics.
+// The Further Mechanics book (docs/further-mechanics-plan.md, section 10). Since the links stage (batch 10) the home page, the Courses
+// page and the A-level Mechanics home page link to it once each (and five A-level Mechanics topic pages carry one "Going further" line),
+// and its pages are in the sitemap; its pages are indexable like the other books' (no noindex, no title that says preview or pilot),
+// its teacher answer keys are noindex, and nothing is sent anywhere.
 const PUBLIC = join(__dirname, '..', 'public');
 const BOOK_FOLDER = join(PUBLIC, 'courses', 'further-mechanics');
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
@@ -33,15 +34,29 @@ async function violations(page: import('@playwright/test').Page) {
   return results.violations.map((v) => `${v.id}: ${v.help} (${v.nodes.length}) ${v.nodes[0]?.target.join(' ')}`);
 }
 
-test.describe('until the links stage (plan batch 10) the Further Mechanics book is a skeleton: linked from nowhere, not in the sitemap, every page noindex', () => {
-  test('no page of the site links to it, and the sitemap does not list it', async ({ page }) => {
+test.describe('the Further Mechanics book is public: linked from the home, Courses and A-level Mechanics pages only, indexed, and its answer keys stay noindex', () => {
+  test('only the home page, the Courses page, the A-level Mechanics home page and five A-level Mechanics topic pages link to it, once each, to its home page; the sitemap lists every page of the book', async ({ page }) => {
     const toBook = 'a[href*="further-mechanics"]';
-    const otherHubs = ['/courses/', '/courses/gcse/', '/courses/a-level/', '/courses/a-level-statistics/', '/courses/a-level-mechanics/', '/courses/further-pure/', '/courses/further-statistics/', '/courses/ks2/', '/courses/ks3/', '/404.html'];
+    const goingFurtherTopics = ['newton-second', 'friction', 'moments', 'kinematics-calculus', 'projectiles'];
+    const linkedFrom: Record<string, string> = {
+      '/index.html': 'courses/further-mechanics/',
+      '/courses/': 'further-mechanics/',
+      '/courses/a-level-mechanics/': '../further-mechanics/',
+      ...Object.fromEntries(goingFurtherTopics.map((id) => [`/courses/a-level-mechanics/${id}.html`, '../further-mechanics/'])),
+    };
+    const otherHubs = ['/courses/', '/courses/gcse/', '/courses/a-level/', '/courses/a-level-statistics/', '/courses/a-level-mechanics/', '/courses/further-pure/', '/courses/further-statistics/', '/courses/ks2/', '/courses/ks3/', '/404.html', '/courses/a-level-mechanics/glossary.html', '/courses/a-level-mechanics/suvat.html', ...goingFurtherTopics.map((id) => `/courses/a-level-mechanics/${id}.html`)];
     for (const path of [...ALL_PAGES.map((p) => p.path), ...otherHubs]) {
       await page.goto(path);
-      await expect(page.locator(toBook), `${path} links to the Further Mechanics book`).toHaveCount(0);
+      const expected = linkedFrom[path];
+      await expect(page.locator(toBook), `${path} links to the Further Mechanics book`).toHaveCount(expected ? 1 : 0);
+      if (expected) await expect(page.locator(toBook)).toHaveAttribute('href', expected);
     }
-    expect(readFileSync(join(PUBLIC, 'sitemap.xml'), 'utf8')).not.toContain('further-mechanics');
+    const sitemap = readFileSync(join(PUBLIC, 'sitemap.xml'), 'utf8');
+    const listed = [...sitemap.matchAll(/<loc>https:\/\/mathscourses\.uk\/courses\/further-mechanics\/([^<]*)<\/loc>/g)].map((found) => found[1]);
+    const expectedPages = ['', ...FMECH_PAGES.map((p) => p.path.replace(FMECH_BOOK_PATH, '')).filter((name) => name !== '')];
+    expect(listed.sort(), 'the home page, boards, glossary and every live topic: no answer key').toEqual(expectedPages.sort());
+    expect(sitemap).not.toMatch(/further-mechanics\/key\//);
+    expect(readFileSync(join(PUBLIC, 'robots.txt'), 'utf8'), 'robots.txt does not block the book').not.toMatch(/Disallow:\s*\/courses/i);
   });
 
   test('the selectors other books use to find their own links do not match this book', () => {
@@ -49,9 +64,10 @@ test.describe('until the links stage (plan batch 10) the Further Mechanics book 
   });
 
   for (const bookPage of FMECH_PAGES) {
-    test(`${bookPage.path} is noindex, has its own title and heading, and no nav item is highlighted`, async ({ page }) => {
+    test(`${bookPage.path} can be indexed, has its own title and heading, and no nav item is highlighted`, async ({ page }) => {
       await page.goto(bookPage.path);
-      await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
+      await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+      await expect(page).not.toHaveTitle(/pilot|preview/i);
       await expect(page).toHaveTitle(new RegExp(bookPage.titleContains));
       await expect(page.locator('h1')).toHaveText(bookPage.heading);
       await expect(page.locator('nav.mainnav a[aria-current="page"]')).toHaveCount(0);
@@ -133,10 +149,10 @@ test.describe('the Further Mechanics hub', () => {
     await expect(page.locator('ul.legend li')).toHaveCount(7);
   });
 
-  test('the hero buttons jump to the four parts, the pyramid and the glossary', async ({ page }) => {
+  test('the hero buttons jump to the four parts, the pyramid, the boards page and the glossary', async ({ page }) => {
     await page.goto(FMECH_BOOK_PATH);
     const hrefs = await page.locator('.hero-actions a').evaluateAll((links) => links.map((a) => a.getAttribute('href')));
-    expect(hrefs).toEqual(['#part-1', '#part-2', '#part-3', '#part-4', '#pyramid', 'glossary.html']);
+    expect(hrefs).toEqual(['#part-1', 'boards.html', '#part-2', '#part-3', '#part-4', '#pyramid', 'glossary.html']);
     for (const id of ['part-1', 'part-2', 'part-3', 'part-4', 'pyramid']) await expect(page.locator(`section#${id}`)).toHaveCount(1);
   });
 

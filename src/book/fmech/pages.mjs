@@ -1,16 +1,9 @@
 // The non-topic pages of the Further Mechanics course (at /courses/further-mechanics/). Topic pages come from the
 // graph in topics.mjs, not from this list. Design: docs/further-mechanics-plan.md, sections 3, 4 and 10.
-// Until the links stage (plan batch 10) the course is a skeleton: no page links to it, it is not in the sitemap, and
-// every page carries noindex (SKELETON_ROBOTS below; scripts/build-fmech.mjs passes it on to topic pages as topicRobots).
-// The boards page ("Which topics does my board need?") is added in batch 10.
+// Linked from the home page, the Courses page and the A-level Mechanics home page, and in the sitemap (plan section 10,
+// batch 10). Like the other books, the pages are indexable; the teacher answer keys are noindex.
 
 const TITLE_TAIL = 'Further Mechanics Course | Maths Courses';
-
-/** True until plan batch 10 links the course and puts it in the sitemap; then set false in that one PR. */
-export const NOINDEX_UNTIL_LINKED = true;
-
-/** The robots line every page of the course carries while it is a skeleton (undefined, so none, once it is linked). */
-export const SKELETON_ROBOTS = NOINDEX_UNTIL_LINKED ? 'noindex, nofollow' : undefined;
 
 export const FMECH_PAGES = [
   {
@@ -21,7 +14,6 @@ export const FMECH_PAGES = [
     title: `Further Mechanics, topic by topic | ${TITLE_TAIL}`,
     description: 'An online course for the mechanics options of A-level Further Mathematics: momentum and collisions, work, energy and power, circular motion, elastic strings, variable forces and centres of mass.',
     canonicalPath: 'courses/further-mechanics/',
-    robots: SKELETON_ROBOTS,
   },
   {
     slug: 'courses/further-mechanics/glossary',
@@ -29,7 +21,13 @@ export const FMECH_PAGES = [
     book: 'glossary',
     title: `Further Mechanics Glossary | ${TITLE_TAIL}`,
     description: 'Every term in the Further Mechanics course in plain English, with an example and a warning about common slips.',
-    robots: SKELETON_ROBOTS,
+  },
+  {
+    slug: 'courses/further-mechanics/boards',
+    searchWords: 'exam boards which topics does my board need AQA Edexcel OCR MEI specification coverage checklist',
+    book: 'hub',
+    title: `Which topics does my board need? | ${TITLE_TAIL}`,
+    description: 'For each exam board, the Further Mechanics topics it needs, in teaching order, with a link to each topic.',
   },
 ];
 

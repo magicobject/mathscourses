@@ -1,6 +1,6 @@
 // The Further Mechanics book (/courses/further-mechanics/). Like the other topic books it is kept out of pages.ts.
-// Until the links stage (docs/further-mechanics-plan.md, section 10, batch 10) it is a skeleton: linked from nowhere,
-// not in the sitemap, every page noindex; test-unit/fmech.test.mjs and test/fmech-book.spec.ts check that.
+// It is linked from the home page, the Courses page and the A-level Mechanics home page, and is in the sitemap
+// (docs/further-mechanics-plan.md, section 10, batch 10); test-unit/fmech.test.mjs and test/fmech-book.spec.ts check that.
 //
 // Live topic pages are DERIVED, never listed by hand: a topic is live when src/pages/courses/further-mechanics/<id>.html
 // exists (the same rule scripts/build-fmech.mjs uses), so a topic's PR needs no edit here. The expected title and
@@ -16,6 +16,7 @@ export const FMECH_BOOK_PATH = '/courses/further-mechanics/';
 export const FMECH_HUB_PAGES: BookPage[] = [
   { path: FMECH_BOOK_PATH, titleContains: 'Further Mechanics, topic by topic', heading: /^Further Mechanics, topic by topic$/ },
   { path: `${FMECH_BOOK_PATH}glossary.html`, titleContains: 'Further Mechanics Glossary', heading: /^The language of further mechanics$/ },
+  { path: `${FMECH_BOOK_PATH}boards.html`, titleContains: 'Which topics does my board need\\?', heading: /^Which topics does my board need\?$/ },
 ];
 
 const escapeForRegExp = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/-/g, '[-\\u2013]');
