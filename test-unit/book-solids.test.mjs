@@ -203,11 +203,11 @@ test('the dice net: the face opposite 2 is the one two along the row, and opposi
 test('the faces, edges and vertices questions follow the solids they name', () => {
   for (const [name, solid] of [['cube', prism(4)], ['triangular prism', prism(3)], ['hexagonal prism', prism(6)], ['octagonal prism', prism(8)], ['square-based pyramid', pyramid(4)], ['tetrahedron', pyramid(3)], ['pentagonal pyramid', pyramid(5)], ['dodecahedron', dodecahedron]]) assert.ok(eulerHolds(solid), name);
   const prismQuestion = find(/How many faces and how many vertices does it have/);
-  assert.deepEqual(prismQuestion.keys, ['5, 6', '5 and 6']);
+  assert.deepEqual(prismQuestion.keys, ['5, 6']);
   assert.ok(!prismQuestion.keys.some((key) => key.split(/[\s,]+/).includes('or')), 'a hedged "5 or 6" is not written into the answers');
   assert.equal(prism(3).faces, 5);
   assert.equal(prism(3).vertices, 6);
-  assert.deepEqual(prismQuestion.slips[0].values, ['5, 9', '5 and 9']);
+  assert.deepEqual(prismQuestion.slips[0].values, ['5, 9']);
   assert.equal(prism(3).edges, 9);
 });
 
@@ -268,6 +268,7 @@ test('the worked examples quote the right numbers', () => {
 test('a typed answer is accepted when it is right, and the labelled pair only with each value against its own name', () => {
   const faces = find(/How many faces and how many vertices does it have/);
   for (const typed of ['5 and 6', '5, 6']) assert.ok(matches(typed, faces.keys, 'value', faces.text), typed);
+  for (const typed of ['6, 5', '6 and 5']) assert.ok(!matches(typed, faces.keys, 'value', faces.text), 'faces first: ' + typed);
   for (const typed of ['5, 9', '6, 6']) assert.ok(!matches(typed, faces.keys, 'value', faces.text), typed);
   for (const question of questions.filter((q) => q.keys.length > 0 && !q.attrs.includes('data-type'))) {
     for (const key of question.keys) assert.ok(matches(key, question.keys, 'value', question.text), `${question.text.slice(0, 50)}: key ${key}`);
