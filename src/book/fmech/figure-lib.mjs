@@ -43,6 +43,16 @@ const { fmt, num, esc, wrap, arrowSvg, labelBeyond, keySvg, requireMeta, require
 
 const WIDTH = 720;
 
+/**
+ * Mark a finished figure so that, on a phone, its text is drawn larger (public/css/book-fmech.css, `.fig-phone-text`).
+ * A 720-wide drawing shown 288px wide shrinks 24px labels to about 9px; these figures carry many small labels, so they
+ * ask for about 11px. Wider screens are unchanged.
+ */
+export function largerTextOnPhones(svg) {
+  if (!svg.startsWith('<svg class="graph-svg mech-fig"')) throw new Error('largerTextOnPhones: expects a finished figure <svg class="graph-svg mech-fig"');
+  return svg.replace('<svg class="graph-svg mech-fig"', '<svg class="graph-svg mech-fig fig-phone-text"');
+}
+
 // ---------- collisionLine ----------
 
 const BODY_RADIUS = 26;
@@ -1522,7 +1532,7 @@ export function referenceCircle({ points, amplitudeLabel = 'a', endLabels = ['-a
       const cosine = Math.cos((first.angle * Math.PI) / 180);
       const towards = cosine > 0 ? -1 : 1;
       const length = REFERENCE_ARROW * Math.abs(cosine) + 12;
-      const y = first.angle >= 0 ? cy + 54 : cy - 46;
+      const y = first.angle >= 0 ? cy + 66 : cy - 46; // clear of the O label, which is larger on a phone
       parts.push(arrowSvg(px, y, px + towards * length, y, { kind: 'acceleration', data: ` data-kind="acceleration" data-of="shadow" data-acceleration="${esc(arrows.shadow)}"` })
         + `<text class="svg-t alt" x="${fmt(px + towards * length + towards * 12)}" y="${fmt(y + 8)}" text-anchor="${towards < 0 ? 'end' : 'start'}">${label(arrows.shadow)}</text>`);
       if (!kinds.includes('acceleration')) kinds.push('acceleration');

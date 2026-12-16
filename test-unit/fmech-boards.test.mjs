@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { BOARDS, TOPICS } from '../src/book/fmech/topics.mjs';
-import { renderBoardTopics, renderAllBoards, renderBoardJumpLinks, renderAsOptions, AS_OPTIONS, FMECH_BOARD_TOKENS } from '../scripts/fmech-boards.mjs';
+import { BACK_TO_BOARD_LIST, renderBoardTopics, renderAllBoards, renderBoardJumpLinks, renderAsOptions, AS_OPTIONS, FMECH_BOARD_TOKENS } from '../scripts/fmech-boards.mjs';
 
 const linkedIds = (html) => [...html.matchAll(/<a href="([a-z-]+)\.html">/g)].map((match) => match[1]);
 
@@ -59,4 +59,14 @@ test('the boards page says that MEI major students need both lists, points to Fu
   assert.match(page, /<a href="\.\.\/further-pure\/shm-damping\.html">/);
   assert.match(page, /\{boards-as\}/);
   assert.doesNotMatch(page, /Further Statistics/);
+});
+
+test('every board section and the AS section end with a link back to the board list, and the AS lists name each topic\'s part like the A-level lists', () => {
+  assert.equal(renderAllBoards().split(BACK_TO_BOARD_LIST).length - 1, Object.keys(BOARDS).length);
+  assert.ok(renderAsOptions().endsWith(BACK_TO_BOARD_LIST));
+  const page = readFileSync(new URL('../src/pages/courses/further-mechanics/boards.html', import.meta.url), 'utf8');
+  assert.match(page, /<h2 id="board-list">Jump to your board<\/h2>/);
+  assert.ok(page.indexOf('{boards-jump}') < page.indexOf('<div class="key">'), 'the jump list comes before the notes');
+  const asItems = [...renderAsOptions().matchAll(/<li><a href="[a-z-]+\.html">[^<]+<\/a>([^<]*)<\/li>/g)].map((match) => match[1]);
+  assert.ok(asItems.length > 20 && asItems.every((tail) => /^ \(Part [1-4][;)]/.test(tail)), 'every AS item names its part');
 });

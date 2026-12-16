@@ -154,6 +154,10 @@ test.describe('the Further Mechanics hub', () => {
     const hrefs = await page.locator('.hero-actions a').evaluateAll((links) => links.map((a) => a.getAttribute('href')));
     expect(hrefs).toEqual(['#part-1', 'boards.html', '#part-2', '#part-3', '#part-4', '#pyramid', 'glossary.html']);
     for (const id of ['part-1', 'part-2', 'part-3', 'part-4', 'pyramid']) await expect(page.locator(`section#${id}`)).toHaveCount(1);
+    // Parts 2 to 4 are named on their buttons, not a bare number
+    const labels = await page.locator('.hero-actions a[href^="#part-"]').allTextContents();
+    expect(labels.slice(1).map((text) => text.replace(/: .+/, ''))).toEqual(['Part 2', 'Part 3', 'Part 4']);
+    for (const text of labels.slice(1)) expect(text, 'a part button says what the part is').toMatch(/^Part \d: \S/);
   });
 
   test('the search index covers the hub and has no entry for a topic that is not live', async () => {

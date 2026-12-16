@@ -2,7 +2,7 @@
 // The graphs are motionGraphs drawn from the formulas the lessons state, and the reference circles are drawn from the
 // displacements the worked examples use (the angle of each point is the inverse cosine of x over the amplitude), so a
 // picture cannot disagree with its working. No figure sits on a question.
-import { motionGraph, motionLine, referenceCircle } from '../figure-lib.mjs';
+import { motionGraph, motionLine, referenceCircle, largerTextOnPhones } from '../figure-lib.mjs';
 
 /** Lesson 4: amplitude 0.5 metres and omega = pi/2 radians per second (period 4 seconds). */
 export const SINE_START = (t) => 0.5 * Math.sin((Math.PI / 2) * t);
@@ -13,7 +13,7 @@ export const SPEED_AT = (x) => 2 * Math.sqrt(Math.max(0, 0.25 - x * x));
 export const lowerAngle = (x, amplitude) => -(Math.acos(x / amplitude) * 180) / Math.PI;
 const twoPlaces = (degrees) => Math.round(degrees * 100) / 100;
 
-export const FIGURES = {
+const DRAWN_FIGURES = {
   // ---- lesson 1: back and forth about a centre ----
   'simple-harmonic-motion-line': () => motionLine({
     id: 'simple-harmonic-motion-line',
@@ -69,8 +69,8 @@ export const FIGURES = {
     xUnit: 'm',
     curve: SPEED_AT,
     domain: [-0.5, 0.5],
-    x: [-0.6, 0.6, 0.2],
-    y: [-1.2, 1.2, 0.4],
+    x: [-0.6, 0.6, 0.3],
+    y: [-1.2, 1.4, 0.6],
     lineLabel: 'moving right',
     labelAt: { dx: -150, dy: -60, anchor: 'start' },
     second: { curve: (x) => -SPEED_AT(x), domain: [-0.5, 0.5], label: 'moving left', labelAt: { dx: -150, dy: 74, anchor: 'start' } },
@@ -97,3 +97,6 @@ export const FIGURES = {
     sweep: { label: 'angle turned' },
   }),
 };
+
+/** Every figure on this page, with the larger phone text (see largerTextOnPhones in figure-lib.mjs). */
+export const FIGURES = Object.fromEntries(Object.entries(DRAWN_FIGURES).map(([name, draw]) => [name, () => largerTextOnPhones(draw())]));

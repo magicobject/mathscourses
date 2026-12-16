@@ -75,10 +75,13 @@ export function renderBoardTopics(boardId, topics = TOPICS) {
   return `<ol class="board-topics">\n${items.join('\n')}\n</ol>`;
 }
 
-/** One heading and list for every board. */
+/** The link at the foot of each section that returns to the list of boards at the top of the page. */
+export const BACK_TO_BOARD_LIST = '<p class="back-to-boards"><a href="#board-list">Back to board list</a></p>';
+
+/** One heading and list for every board, each followed by a link back to the list of boards. */
 export function renderAllBoards(boards = BOARDS, topics = TOPICS) {
   return Object.entries(boards)
-    .map(([boardId, board]) => `<h2 id="${boardId}">${board.name}</h2>\n${renderBoardTopics(boardId, topics)}`)
+    .map(([boardId, board]) => `<h2 id="${boardId}">${board.name}</h2>\n${renderBoardTopics(boardId, topics)}\n${BACK_TO_BOARD_LIST}`)
     .join('\n\n');
 }
 
@@ -86,8 +89,8 @@ export function renderAllBoards(boards = BOARDS, topics = TOPICS) {
 function renderOptionTopic(optionTopic, topics) {
   const topic = topics.find((candidate) => candidate.id === optionTopic.id);
   if (!topic) throw new Error(`AS option names an unknown topic: ${optionTopic.id}`);
-  const note = optionTopic.note ? ` (${optionTopic.note})` : '';
-  return `<li><a href="${topic.id}.html">${topic.title}</a>${note}</li>`;
+  const partLabel = optionTopic.note ? `Part ${topic.part}; ${optionTopic.note}` : `Part ${topic.part}`;
+  return `<li><a href="${topic.id}.html">${topic.title}</a> (${partLabel})</li>`;
 }
 
 /** The AS options: each heading with its topics, then OCR MEI's from the topic data. */
@@ -95,7 +98,7 @@ export function renderAsOptions(options = AS_OPTIONS, topics = TOPICS) {
   const mei = { name: 'OCR MEI AS (Mechanics a)', topics: topics.filter((topic) => topic.boards.includes('mei-minor')).map((topic) => ({ id: topic.id })) };
   return [...options, mei]
     .map((option) => `<h3>${option.name}</h3>\n<ul class="board-topics">\n${option.topics.map((optionTopic) => renderOptionTopic(optionTopic, topics)).join('\n')}\n</ul>`)
-    .join('\n\n');
+    .join('\n\n') + `\n\n${BACK_TO_BOARD_LIST}`;
 }
 
 /** A short list of links to each board's heading, for the top of the page. */

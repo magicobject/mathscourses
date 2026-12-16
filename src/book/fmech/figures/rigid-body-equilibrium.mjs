@@ -9,6 +9,7 @@
 //  - An unknown force is drawn at a neutral length; a figure on a worked example may show the answer's direction only.
 //  - Directions are degrees anticlockwise from the right (0 right, 90 up, 180 left, 270 down).
 import { label } from '../../alevel/figure-lib.mjs';
+import { largerTextOnPhones } from '../figure-lib.mjs';
 
 const fmt = (n) => (Math.round(n * 100) / 100).toString();
 const esc = (t) => String(t).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -159,7 +160,7 @@ function rodFigure(meta, { length, string = null, arrows = [], loads = [], dista
 // alpha with the rod, with tan(alpha) = 0.75)
 const HINGE_STRING_ANGLE = (Math.atan2(1.5, 2) * 180) / Math.PI;
 
-export const FIGURES = {
+const DRAWN_FIGURES = {
   'rigid-body-equilibrium-couple': () => rodFigure({
     id: 'rigid-body-equilibrium-couple',
     title: 'Two equal and opposite forces on a rod, not along the same line',
@@ -197,3 +198,6 @@ export const FIGURES = {
     distances: [{ from: 0, to: 1, text: '1 m' }, { from: 0, to: 2, text: '2 m' }],
   }),
 };
+
+/** Every figure on this page, with the larger phone text (see largerTextOnPhones in figure-lib.mjs). */
+export const FIGURES = Object.fromEntries(Object.entries(DRAWN_FIGURES).map(([name, draw]) => [name, () => largerTextOnPhones(draw())]));

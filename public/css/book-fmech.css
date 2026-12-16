@@ -87,3 +87,12 @@
 @media (max-width:320px){
   .book[class*="strand-fm-"] .worked{padding-right:56px;}
 }
+
+/* Figures that ask for larger text on a phone (largerTextOnPhones in figure-lib.mjs): a 720-wide drawing at 288px wide
+   scales 24px text to 9px, so these are raised to 30px, 29px for the small labels and 34px for the big ones, which is
+   11px on screen at 320px. No colour changes, so the contrast pairings stay as they are. */
+@media (max-width:520px){
+  svg.graph-svg.mech-fig.fig-phone-text .svg-t{font-size:30px;}
+  svg.graph-svg.mech-fig.fig-phone-text .svg-t.small{font-size:29px;}
+  svg.graph-svg.mech-fig.fig-phone-text .svg-t.big{font-size:34px;}
+}

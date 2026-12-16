@@ -694,7 +694,7 @@ const PINNED = {
   obliqueImpactSlope: 'b189a5cf6c2328fb',
   obliqueImpactCorner: 'e7394315323e10bb',
   obliqueImpactSpheres: 'cf31958915dba63b',
-  referenceCircle: '35e832fc2b5a286d',
+  referenceCircle: '2c9b488b8617fdeb',
   referenceCircleSweep: 'f2247a162eb3a9a3',
   planetLine: '562d24565d16ce39',
   planetLineRising: '9ea23b384cac0975',
@@ -772,4 +772,12 @@ test('every added figure is deterministic and its output is pinned', () => {
     const digest = createHash('sha256').update(first).digest('hex').slice(0, 16);
     assert.equal(digest, PINNED[name], `${name} digest`);
   }
+});
+
+test('largerTextOnPhones marks a finished figure, and refuses anything else', async () => {
+  const { FIGURES } = await import('../src/book/fmech/figures/simple-harmonic-motion.mjs');
+  for (const name of Object.keys(FIGURES)) assert.match(FIGURES[name](), /^<svg class="graph-svg mech-fig fig-phone-text"/, name);
+  const { FIGURES: ladders } = await import('../src/book/fmech/figures/rigid-body-equilibrium.mjs');
+  for (const name of Object.keys(ladders)) assert.match(ladders[name](), /^<svg class="graph-svg mech-fig fig-phone-text"/, name);
+  assert.throws(() => fmech.largerTextOnPhones('<svg class="other"></svg>'), /finished figure/);
 });
