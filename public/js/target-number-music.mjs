@@ -1,4 +1,4 @@
-// The thirty seconds of music for the Target Number game. It is a short tune made for this site (an arpeggio over four
+// The sixty seconds of music for the Target Number game. It is a short tune made for this site (an arpeggio over four
 // chords, a bass line, a ticking clock and a bell at the end), played by the browser's own Web Audio. No sound file is
 // fetched and nothing is sent anywhere.
 

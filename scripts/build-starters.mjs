@@ -10,7 +10,6 @@ import { NAV } from '../src/pages.config.mjs';
 import { MATHS_TOPICS, THEMES, LEVELS, INTERACTIVES } from '../src/starters/taxonomy.mjs';
 import { loadStarters } from '../src/starters/load.mjs';
 import { loadShell, renderShell } from './page-shell.mjs';
-import { buildWordBank, TOPIC_LABELS } from '../src/starters/word-bank.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const shell = loadShell(root);
@@ -133,10 +132,6 @@ function renderIndex() {
       <p class="st-today-link"></p>
     </div>
     ${renderControls(null)}
-    <section class="st-games-teaser" aria-labelledby="st-games-h">
-      <h2 id="st-games-h">Games</h2>
-      <p>Two games for a class: a number game with a thirty-second clock, and a word search of maths words to print. <a href="games/">See the games</a>.</p>
-    </section>
     <h2 id="st-all">Every starter</h2>
     <form class="st-filters" aria-labelledby="st-all" role="search">
       <label class="st-search">Search <input type="search" name="q" autocomplete="off" spellcheck="false" placeholder="for example football, Nightingale, pi"></label>
@@ -211,158 +206,6 @@ function decodeForSearch(reference) {
   return numeric ? String.fromCodePoint(Number(numeric[1])) : ' ';
 }
 
-/** The games under /starters/games/. Each is a page of its own; the Games page lists them. */
-const GAMES = [
-  { slug: 'target-number', title: 'Target Number game', summary: 'Six numbers, a target and thirty seconds on the clock, with music. Get as close to the target as you can using + &minus; &times; &divide;.' },
-  { slug: 'word-search', title: 'Maths word search', summary: 'A fresh word search of maths words every time, ready to print, with an answer sheet for the teacher.' },
-];
-
-/** The "back to the starters" strip every game page starts with. */
-const gamesNav = `<nav class="st-controls" aria-label="Games">
-      <a class="btn btn-navy" href="../">All starters</a>
-      <a class="btn btn-navy" href="./">All games</a>
-    </nav>`;
-
-function renderGamesIndex() {
-  return `<main class="games-index">
-<section class="hero st-hero">
-  <div class="wrap">
-    <div>
-      <p class="eyebrow">Lesson starters</p>
-      <h1>Maths games</h1>
-      <p class="lead">Games to play as a class, on the board or on screens. Nothing is saved or sent anywhere: a game is just a page in your browser.</p>
-    </div>
-  </div>
-</section>
-<section class="st-body">
-  <div class="wrap">
-    <nav class="st-controls" aria-label="Back to the starters"><a class="btn btn-navy" href="../">All starters</a></nav>
-    <ul class="st-cards">
-      ${GAMES.map((game) => `<li class="st-card"><a href="${game.slug}.html">${game.title}</a><p>${game.summary}</p></li>`).join('\n      ')}
-    </ul>
-  </div>
-</section>
-</main>`;
-}
-
-function renderTargetNumber() {
-  const largeChoices = [0, 1, 2, 3, 4].map((large) => `<label class="cd-choice"><input type="radio" name="large" value="${large}"${large === 2 ? ' checked' : ''}> ${large} large, ${6 - large} small</label>`).join('\n          ');
-  const keys = [['+', 'plus', '+'], ['-', 'minus', '&minus;'], ['×', 'times', '&times;'], ['÷', 'divided by', '&divide;'], ['(', 'open bracket', '('], [')', 'close bracket', ')']]
-    .map(([insert, name, label]) => `<button type="button" class="btn btn-navy cd-key" data-insert="${insert}" aria-label="${name}">${label}</button>`).join('\n          ');
-  return `<main class="game target-number">
-<section class="hero st-hero">
-  <div class="wrap">
-    <div>
-      <p class="eyebrow">Game</p>
-      <h1>Target Number game</h1>
-      <p class="lead">You get six numbers and a target. Make the target, or get as near as you can, in thirty seconds, with a clock and music.</p>
-    </div>
-  </div>
-</section>
-<section class="st-body">
-  <div class="wrap">
-    ${gamesNav}
-    <noscript><p class="note-box">This game needs JavaScript. It runs in your browser and sends nothing anywhere.</p></noscript>
-    <div class="cd-game" data-target-number hidden>
-      <fieldset class="cd-setup">
-        <legend>How many large numbers (25, 50, 75, 100)?</legend>
-        <div class="cd-choices">
-          ${largeChoices}
-        </div>
-      </fieldset>
-      <p class="cd-buttons">
-        <button type="button" class="btn btn-gold cd-start">Start</button>
-        <button type="button" class="btn btn-navy cd-sound" aria-pressed="false">Sound on</button>
-      </p>
-      <p class="cd-music-note" hidden>This browser cannot play the music, but the clock still works.</p>
-      <p class="cd-announce visually-hidden" role="status"></p>
-      <div class="cd-board" hidden>
-        <div class="cd-top">
-          <div class="cd-target-box"><p class="cd-label">Target</p><p class="cd-target">000</p></div>
-          <div class="cd-clock"><p class="cd-label">Seconds left</p><p class="cd-seconds">30</p><div class="cd-bar" aria-hidden="true"><div class="cd-fill"></div></div></div>
-        </div>
-        <ul class="cd-tiles" aria-label="Your six numbers"></ul>
-        <p class="cd-help">Click the numbers and signs, or type them. Each number can be used once, and every step must make a whole number above zero.</p>
-        <label class="cd-label" for="cd-working">Your working</label>
-        <input id="cd-working" class="cd-working" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="for example (100 + 6) &times; 4 &minus; 7">
-        <p class="cd-keys">
-          ${keys}
-          <button type="button" class="btn btn-navy cd-backspace" aria-label="delete the last character">&#9003;</button>
-          <button type="button" class="btn btn-navy cd-clear">Clear</button>
-        </p>
-        <p><button type="button" class="btn btn-gold cd-check">Check my working</button></p>
-        <p class="cd-check-result" role="status"></p>
-        <p class="cd-final" role="status"></p>
-        <p><button type="button" class="btn btn-navy cd-reveal" hidden>Show a best answer</button></p>
-        <p class="cd-best" role="status"></p>
-      </div>
-    </div>
-    <details class="st-teacher">
-      <summary>For the teacher: rules and scoring</summary>
-      <div>
-        <h3>The rules</h3>
-        <p>Choose how many large numbers, then press Start. Six numbers are dealt (large ones from 25, 50, 75 and 100, the rest from two each of 1 to 10) with a target from 101 to 999, and the thirty seconds begin. Only + &minus; &times; &divide; and brackets are allowed. Each number may be used once, and every step must give a whole number above zero, so there are no fractions and no negatives on the way.</p>
-        <h3>Scoring</h3>
-        <p>10 points for the target, 7 for an answer within 5 of it, 5 for within 10, and none for anything further away. When the time is up, the page scores whatever is in the working box. &ldquo;Show a best answer&rdquo; searches every way to combine the numbers and shows the nearest. A target is sometimes impossible.</p>
-        <h3>On the board</h3>
-        <p>The numbers and clock are large. Leave the working box empty and have the class work on paper, then press Show a best answer.</p>
-        <h3>The music</h3>
-        <p>A thirty-second tune made for this site, played by your browser, with a ticking clock and a bell at the end. Sound can be switched off with the Sound button. Browsers only allow sound after a click, so it begins when you press Start.</p>
-      </div>
-    </details>
-  </div>
-</section>
-</main>`;
-}
-
-function renderWordSearch() {
-  const topicOptions = [`<option value="mixed">Mixed</option>`, ...Object.entries(TOPIC_LABELS).map(([id, label]) => `<option value="${id}">${label}</option>`)].join('');
-  // Every word the puzzle can hide and its meaning, from the glossary, for the page script to read. Hidden: it is data.
-  const bank = buildWordBank().map((entry) => `<li data-word="${entry.word}" data-term="${entry.term}" data-topic="${entry.topic}" data-href="../../courses/gcse/glossary.html#${entry.id}"><span>${entry.definition}</span></li>`).join('\n        ');
-  return `<main class="game word-search">
-<section class="hero st-hero">
-  <div class="wrap">
-    <div>
-      <p class="eyebrow">Game</p>
-      <h1>Maths word search</h1>
-      <p class="lead">Twelve maths words hidden in a grid, a different puzzle every time. Drag across a word to find it and see what it means, or print the puzzle for the class.</p>
-    </div>
-  </div>
-</section>
-<section class="st-body">
-  <div class="wrap">
-    ${gamesNav}
-    <noscript><p class="note-box">This page makes the puzzle in your browser, so it needs JavaScript. It sends nothing anywhere.</p></noscript>
-    <div class="ws-game" data-word-search hidden>
-      <form class="st-filters ws-options" onsubmit="return false">
-        <label>Topic <select name="topic">${topicOptions}</select></label>
-        <label>Level <select name="level"><option value="easier">Easier: forwards</option><option value="harder">Harder: backwards too</option></select></label>
-        <label class="ws-answers"><input type="checkbox" name="answers"> Show the answers</label>
-      </form>
-      <p class="cd-buttons">
-        <button type="button" class="btn btn-gold ws-new">Make a new puzzle</button>
-        <button type="button" class="btn btn-navy ws-print">Print this puzzle</button>
-      </p>
-      <p class="ws-status" role="status"></p>
-      <section class="ws-sheet" aria-labelledby="ws-title">
-        <h2 id="ws-title" class="ws-puzzle-title">Maths word search</h2>
-        <p class="ws-name">Name: ______________________ &nbsp; Date: ______________</p>
-        <table class="ws-grid" role="grid" aria-label="Word search: a grid of fourteen rows of fourteen letters" aria-describedby="ws-howto"></table>
-        <p id="ws-howto" class="ws-howto">Drag across the letters of a word to select it. With a keyboard, move with the arrow keys, press Enter on the first letter and Enter again on the last. Press a word in the list to see what it means.</p>
-        <h3>Find these words</h3>
-        <ul class="ws-words"></ul>
-        <p class="ws-code"></p>
-      </section>
-      <section class="ws-meaning" aria-live="polite" aria-label="What the word means" hidden></section>
-      <ul class="ws-bank" hidden>
-        ${bank}
-      </ul>
-    </div>
-  </div>
-</section>
-</main>`;
-}
-
 const common = {
   base: '../',
   active: null,
@@ -394,28 +237,4 @@ for (const starter of starters) {
     } : {}),
   }, renderStarterPage(starter));
 }
-mkdirSync(join(outDir, 'games'), { recursive: true });
-const gamePage = { base: '../../', extraCss: ['css/starters.css', 'css/games.css'] };
-write({
-  ...gamePage,
-  slug: 'starters/games/index',
-  canonicalPath: 'starters/games/',
-  extraModuleScripts: [],
-  title: 'Maths Games for the Classroom | Maths Courses',
-  description: 'Free maths games for a class: a number game with a thirty-second clock and music, and a printable word search of maths words.',
-}, renderGamesIndex());
-write({
-  ...gamePage,
-  slug: 'starters/games/target-number',
-  title: 'Target Number Game: Make the Target | Maths Courses',
-  description: 'A free maths number game: six numbers, a target and thirty seconds with music. Make the target, or get as close as you can.',
-  extraModuleScripts: ['js/target-number.mjs'],
-}, renderTargetNumber());
-write({
-  ...gamePage,
-  slug: 'starters/games/word-search',
-  title: 'Maths Word Search to Print | Maths Courses',
-  description: 'A free printable word search of maths words, a new puzzle each time, with an answer sheet for the teacher.',
-  extraModuleScripts: ['js/word-search.mjs'],
-}, renderWordSearch());
-console.log(`built public/starters/ (${count} starters, ${GAMES.length} games)`);
+console.log(`built public/starters/ (${count} starters)`);

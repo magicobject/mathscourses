@@ -4,8 +4,8 @@ import { test, expect } from './support/fixtures';
 // The starters' games (docs/starters.md): the Games page, the Target Number game with its clock and music, and the
 // printable word search that can also be played on screen. Both games run in the browser and ask no other host for anything.
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
-const TARGET_NUMBER = '/starters/games/target-number.html';
-const WORD_SEARCH = '/starters/games/word-search.html';
+const TARGET_NUMBER = '/games/target-number.html';
+const WORD_SEARCH = '/games/word-search.html';
 
 async function axeViolations(page: import('@playwright/test').Page) {
   const results = await new AxeBuilder({ page }).withTags(TAGS).analyze();
@@ -36,23 +36,25 @@ async function fakeAudio(page: import('@playwright/test').Page) {
 type AudioRecord = { oscillators: number; closed: number; masters: { gain: { value: number } }[] };
 const audioRecord = (page: import('@playwright/test').Page) => page.evaluate(() => (window as unknown as { __audio: AudioRecord }).__audio);
 
-test('the starters page links to the games, and the Games page links to each game and back', async ({ page }) => {
+test('the Teachers page links to the games, the Games page links to each game and back, and the starters page no longer has Games', async ({ page }) => {
   await page.goto('/starters/');
-  await page.getByRole('link', { name: 'See the games' }).click();
+  await expect(page.getByRole('heading', { name: 'Games' })).toHaveCount(0);
+  await page.goto('/teachers.html');
+  await page.getByRole('link', { name: /See the games/ }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Maths games');
   await expect(page.locator('.st-card')).toHaveCount(2);
-  await expect(page.getByRole('link', { name: 'All starters' })).toHaveAttribute('href', '../');
+  await expect(page.getByRole('link', { name: 'Teachers', exact: true }).last()).toHaveAttribute('href', '../teachers.html');
   await page.getByRole('link', { name: 'Target Number game' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Target Number game');
   await page.getByRole('link', { name: 'All games' }).click();
   await page.getByRole('link', { name: 'Maths word search' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Maths word search');
-  await page.getByRole('link', { name: 'All starters' }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Maths lesson starters');
+  await page.locator('.st-controls').getByRole('link', { name: 'Teachers' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Free maths courses to teach from.');
 });
 
 test.describe('Target Number', () => {
-  test('Start deals six numbers and a target, runs a thirty-second clock with music, and scores the working', async ({ page }) => {
+  test('Start deals six numbers and a target, runs a sixty-second clock with music, and scores the working', async ({ page }) => {
     await fakeAudio(page);
     await page.clock.install();
     await page.goto(TARGET_NUMBER);
@@ -67,7 +69,7 @@ test.describe('Target Number', () => {
     const target = Number(await page.locator('.cd-target').textContent());
     expect(target).toBeGreaterThanOrEqual(101);
     expect(target).toBeLessThanOrEqual(999);
-    await expect(page.locator('.cd-seconds')).toHaveText('30');
+    await expect(page.locator('.cd-seconds')).toHaveText('60');
     await expect(page.getByRole('button', { name: 'Restart' })).toBeVisible();
     // The music: a tune of hundreds of notes starts with the clock.
     expect((await audioRecord(page)).oscillators).toBeGreaterThan(200);
@@ -83,7 +85,7 @@ test.describe('Target Number', () => {
     await page.getByRole('button', { name: 'Check my working' }).click();
     await expect(page.locator('.cd-check-result')).toContainText(`${numbers[0] + numbers[1]}`);
 
-    await page.clock.runFor(21_000);
+    await page.clock.runFor(51_000);
     await expect(page.locator('.cd-seconds')).toHaveText('9');
     await expect(page.locator('.cd-announce')).toHaveText('10 seconds left.');
     await page.clock.runFor(10_000);
@@ -100,7 +102,7 @@ test.describe('Target Number', () => {
     await page.getByRole('button', { name: 'Start again' }).click();
     await expect(page.getByLabel('Your working')).toHaveJSProperty('readOnly', false);
     await expect(page.locator('.cd-final')).toHaveText('');
-    await expect(page.locator('.cd-seconds')).toHaveText('30');
+    await expect(page.locator('.cd-seconds')).toHaveText('60');
     expect((await audioRecord(page)).masters).toHaveLength(2);
   });
 
@@ -114,7 +116,7 @@ test.describe('Target Number', () => {
     const record = await audioRecord(page);
     expect(record.closed).toBe(1);
     expect(record.masters).toHaveLength(2);
-    await expect(page.locator('.cd-seconds')).toHaveText('30');
+    await expect(page.locator('.cd-seconds')).toHaveText('60');
   });
 
   test('the Sound button mutes and unmutes the music', async ({ page }) => {
@@ -280,6 +282,6 @@ test.describe('Word search', () => {
 });
 
 test('the Games page is accessible', async ({ page }) => {
-  await page.goto('/starters/games/');
+  await page.goto('/games/');
   expect(await axeViolations(page)).toEqual([]);
 });

@@ -1,4 +1,4 @@
-// The maths word search (starters/games/word-search.html): a puzzle maker and the checks for a word a player selects, with
+// The maths word search (games/word-search.html): a puzzle maker and the checks for a word a player selects, with
 // no page in them, so the unit tests can run them. The words come from the page (built from the site's glossary,
 // src/starters/word-bank.mjs). A puzzle is fixed by its code (topic, level and a number), so a teacher can make the same
 // puzzle again to get its answers.

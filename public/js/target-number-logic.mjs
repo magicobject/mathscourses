@@ -1,4 +1,4 @@
-// The Target Number game (starters/games/target-number.html): dealing the numbers and the target, checking a
+// The Target Number game (games/target-number.html): dealing the numbers and the target, checking a
 // player's working, scoring, and finding the best answer there is. Plain functions with no page in them, so the unit tests
 // can run them. Nothing here uses eval: the working is read by a small parser that only knows whole numbers, + - × ÷ and brackets.
 
