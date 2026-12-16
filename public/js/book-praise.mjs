@@ -40,8 +40,8 @@ export const KS2_PRAISE = Object.freeze({
   ]),
   // The worked answer was already showing.
   'after-the-answer': Object.freeze([
-    'Right. Reading the worked answer is a good way to learn.',
-    'Right. Now you have seen how it works, try the next one.',
+    'Right. Reading a worked answer is a good way to learn.',
+    'That is right. Seeing how it works helps it stick.',
   ]),
 });
 
