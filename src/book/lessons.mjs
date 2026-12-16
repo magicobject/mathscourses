@@ -315,7 +315,7 @@ export const LESSONS = {
     },
     {
       title: 'Higher: negatives, powers and hidden brackets',
-      sections: ['s-negatives-powers-and-hidden-brackets-hig'],
+      sections: ['s-3-negatives-powers-and-hidden-brackets-h'],
       questions: '35-37',
       can: [3],
       hook: `Ask what minus 7 squared is. Some will say 49 and some will say minus 49. On most scientific calculators, typing minus 7 squared gives minus 49, but typing the bracket first, (minus 7) squared, gives 49. Why? The power belongs only to the 7, so the first one means minus (7 squared).`,
@@ -518,7 +518,7 @@ export const LESSONS = {
     },
     {
       title: 'Calculating with standard form',
-      sections: ['s-7-calculating-with-standard-form', 's-check-your-knowledge-multiplying-and-div-x', 's-adding-and-subtracting-in-standard-form-', 's-check-your-knowledge-adding-and-subtract'],
+      sections: ['s-7-calculating-with-standard-form', 's-check-your-knowledge-multiplying-and-div-x', 's-8-adding-and-subtracting-in-standard-for', 's-check-your-knowledge-adding-and-subtract'],
       questions: '52-62',
       can: [5],
       hook: `Multiply 9 times 10 to the power 4 by 7 times 10 to the power 5. Students multiply 9 by 7 to get 63 and add the powers to get 9, giving 63 times 10 to the power 9. Is that standard form? Fix it: 6.3 times 10 to the power 10.`,
@@ -526,7 +526,7 @@ export const LESSONS = {
     },
     {
       title: 'Powers of ten in units, and taking numbers apart',
-      sections: ['s-8-changing-units-with-metric-prefixes', 's-check-your-knowledge-changing-units-with', 's-flip-it-put-powers-together-take-them-ap', 's-check-your-knowledge-flip-it', 's-spot-the-mistake'],
+      sections: ['s-9-changing-units-with-metric-prefixes', 's-check-your-knowledge-changing-units-with', 's-flip-it-put-powers-together-take-them-ap', 's-check-your-knowledge-flip-it', 's-spot-the-mistake'],
       questions: '63-80',
       can: [6],
       hook: `A number is 2 squared times 3 times 7 squared. What is it? (4 times 3 times 7 squared is 588.) Ask how you can tell, without dividing, that it divides exactly by 7 and by 4.`,
@@ -1019,8 +1019,8 @@ export const LESSONS = {
       notes: `The rules for number fractions work for algebraic ones. Multiply the tops and multiply the bottoms, and cancel matching factors before or after. To divide, flip the second fraction and multiply. For 3x over 4, divided by 9 over x: 3x over 4 times x over 9 = 3x squared over 36 = x squared over 12. To add or subtract, use a common denominator and multiply each top by the same as its bottom. When the denominators are already the same, add or subtract the tops and keep the denominator. When you subtract, put the whole of the second top in a bracket: (x + 4) over 5 minus (x minus 3) over 2 = (2(x + 4) minus 5(x minus 3)) over 10 = (2x + 8 minus 5x + 15) over 10 = (23 minus 3x) over 10. Slips to expect: adding the tops and the bottoms, flipping the first fraction instead of the second, and a sign slip from a missing bracket (2x + 8 minus 5x minus 15).`,
     },
     {
-      title: 'Higher: bigger bottoms, and solving equations with fractions',
-      sections: ['s-bigger-bottoms-higher', 's-check-your-knowledge-bigger-bottoms-high', 's-5-equations-with-fractions', 's-check-your-knowledge-equations-with-frac'],
+      title: 'Higher: adding fractions with bracketed denominators, and solving equations with fractions',
+      sections: ['s-5-adding-fractions-with-bracketed-denomi', 's-check-your-knowledge-adding-fractions-wi', 's-6-equations-with-fractions', 's-check-your-knowledge-equations-with-frac'],
       questions: '32-40',
       can: [5, 6],
       hook: `Ask students to solve 20 over x = 4, and then 20 over (x + 1) = 4. (x = 5; then 20 = 4(x + 1), so x + 1 = 5 and x = 4.) What did they multiply both sides by each time? Why does the second one need a bracket?`,
@@ -1028,7 +1028,7 @@ export const LESSONS = {
     },
     {
       title: 'Rates, and proof with algebraic fractions',
-      sections: ['s-6-combined-rates-of-work', 's-check-your-knowledge-combined-rates-of-w', 's-7-proof-with-algebraic-fractions-higher', 's-check-your-knowledge-proof-higher'],
+      sections: ['s-7-combined-rates-of-work', 's-check-your-knowledge-combined-rates-of-w', 's-8-proof-with-algebraic-fractions-higher', 's-check-your-knowledge-proof-higher'],
       questions: '41-47',
       can: [7, 8],
       hook: `One tap fills a bath in 9 minutes and a second tap fills it in 18 minutes. Before any calculation, ask: with both taps on, will the time be more or less than 9 minutes? (Less: the second tap only helps.) Ask students to estimate, then work out how much of the bath each tap fills in 1 minute. (1 over 9 and 1 over 18, which add to 3 over 18, or 1 over 6. So 6 minutes.)`,
@@ -1342,7 +1342,7 @@ export const LESSONS = {
     },
     {
       title: 'Higher: changing density units',
-      sections: ['s-5b-density-in-kg-m-higher', 's-check-your-knowledge-density-units-highe'],
+      sections: ['s-6-density-in-kg-m-higher', 's-check-your-knowledge-density-units-highe'],
       questions: '36-39',
       can: [6],
       hook: `Milk has a density of about 1.03 g per cubic centimetre. What is that in kilograms per cubic metre? Many guess 103. Take 1 cubic metre as 1 000 000 cubic centimetres of milk, with a mass of 1 030 000 g, which is 1030 kg, so the density is 1030 kg per cubic metre.`,
@@ -1350,7 +1350,7 @@ export const LESSONS = {
     },
     {
       title: 'Pressure',
-      sections: ['s-6-pressure-force-and-area', 's-check-your-knowledge-pressure-force-and-'],
+      sections: ['s-7-pressure-force-and-area', 's-check-your-knowledge-pressure-force-and-'],
       questions: '40-45',
       can: [4],
       hook: `A person with a weight of 450 newtons stands on both flat feet, with a total area of 0.03 square metres, and then on the heel of one shoe with an area of 0.0015 square metres. Which hurts the floor more? Pressure is force divided by area: 15 000 newtons per square metre for the feet, and 300 000 for the heel.`,
@@ -1358,7 +1358,7 @@ export const LESSONS = {
     },
     {
       title: 'Rates of pay, unit pricing, power and energy',
-      sections: ['s-7-rates-of-pay-and-unit-pricing', 's-check-your-knowledge-rates-and-unit-pric', 's-8-power-energy-and-kwh', 's-check-your-knowledge-power-and-energy'],
+      sections: ['s-8-rates-of-pay-and-unit-pricing', 's-check-your-knowledge-rates-and-unit-pric', 's-9-power-energy-and-kwh', 's-check-your-knowledge-power-and-energy'],
       questions: '46-57',
       can: [5],
       hook: `A plasterer earns 94.50 pounds for a 7 hour day. What is the rate of pay per hour? Divide: 13.50 pounds. Then ask what 1.2 kilowatts of heating costs for 6 hours at 30 pence per kilowatt hour: 1.2 times 6 = 7.2 kilowatt hours, and 7.2 times 0.30 is 2.16 pounds.`,
@@ -1382,14 +1382,14 @@ export const LESSONS = {
     },
     {
       title: 'The clock and how long things take',
-      sections: ['s-9-the-12-hour-and-24-hour-clock', 's-check-your-knowledge-the-12-hour-and-24-', 's-10-durations-and-decimal-hours', 's-check-your-knowledge-durations-and-decim'],
+      sections: ['s-10-the-12-hour-and-24-hour-clock', 's-check-your-knowledge-the-12-hour-and-24-', 's-11-durations-and-decimal-hours', 's-check-your-knowledge-durations-and-decim'],
       questions: '89-103',
       hook: `A film starts at 18:40 and lasts 1 hour 50 minutes. What time does it end? Ask for the method: add 1 hour to get 19:40, then 50 minutes to get 20:30. Ask how the same time would be said in the evening, with am or pm.`,
       notes: `On the 24-hour clock, times after noon add 12 to the hour (for 7 pm the hour is 7 more than 12) and midnight starts a new day at zero hours. Time is not decimal: there are sixty minutes in an hour, so never subtract times as if they were decimals. To find a duration, count up to the next whole hour, then the whole hours, then the rest: 09:20 to 14:05 is 40 minutes, then 4 hours, then 5 minutes, 4 hours 45 minutes in all, whereas the calculator slip 14.05 minus 9.20 gives 4.85. Also, 3.5 hours is 3 hours 30 minutes, not 3 hours 50 minutes.`,
     },
     {
       title: 'Timetables, and metric and imperial units',
-      sections: ['s-11-bus-and-train-timetables', 's-check-your-knowledge-bus-and-train-timet', 's-12-metric-and-imperial-units', 's-check-your-knowledge-metric-and-imperial'],
+      sections: ['s-12-bus-and-train-timetables', 's-check-your-knowledge-bus-and-train-timet', 's-13-metric-and-imperial-units', 's-check-your-knowledge-metric-and-imperial'],
       questions: '104-117',
       hook: `A train runs from 09:48 to 12:10. How long is the journey? Count on in steps: 12 minutes to reach the hour, then 2 hours, then 10 more minutes, which makes 2 hours 22 minutes. Then ask: a road sign says 30 miles. Is that more or less than 30 km?`,
       notes: `A timetable is read down a column for one journey and across a row for one stop; find the column for the right bus, then the rows for the stops. Use the count-on method for the time between two times. For metric and imperial units, the conversion fact is given in the question or is one students are expected to remember: 1 inch is about 2.5 cm, and 1 kg is about 2.2 pounds. To go to the smaller unit, multiply; to go back, divide: 45 cm is about 45 divided by 2.5 = 18 inches, and 5 kg is about 5 times 2.2 = 11 pounds. A sense check is that a smaller unit needs a bigger number.`,
@@ -1572,7 +1572,7 @@ export const LESSONS = {
     },
     {
       title: 'Semicircles, quarter circles and circles inside shapes',
-      sections: ['s-4-semicircles-and-quarter-circles', 's-check-your-knowledge-semicircles-and-qua', 's-circles-inside-other-shapes', 's-check-your-knowledge-circles-inside-othe'],
+      sections: ['s-4-semicircles-and-quarter-circles', 's-check-your-knowledge-semicircles-and-qua', 's-5-circles-inside-other-shapes', 's-check-your-knowledge-circles-inside-othe'],
       questions: '24-31',
       can: [4],
       hook: `A semicircular patio against a house wall has a diameter of 11 m. Edging goes along the curved edge only, not along the wall. Ask students which edge is the curved one and which is not part of the edging. The edging is pi times 11 divided by 2 = 17.3 m to 1 decimal place.`,
@@ -1588,7 +1588,7 @@ export const LESSONS = {
     },
     {
       title: 'Arc length and sector area (Higher)',
-      sections: ['s-5-arc-length-and-sector-area-higher', 's-check-your-knowledge-arcs-and-sectors-hi'],
+      sections: ['s-6-arc-length-and-sector-area-higher', 's-check-your-knowledge-arcs-and-sectors-hi'],
       questions: '40-44',
       can: [6],
       hook: `A garden sprinkler turns through an angle of 80 degrees and reaches 6 m. What fraction of a full circle does it water? 80 divided by 360 = 2 ninths. The area is 2 ninths of pi times 36 = 8 pi = 25.1 square metres, and the curved edge is 2 ninths of 2 times pi times 6 = 8.4 m, both to 1 decimal place.`,
@@ -1596,7 +1596,7 @@ export const LESSONS = {
     },
     {
       title: 'Answers in terms of pi, and cylinders',
-      sections: ['s-6-answers-in-terms-of', 's-check-your-knowledge-answers-in-terms-of', 's-7-volume-of-a-cylinder', 's-check-your-knowledge-volume-of-a-cylinde'],
+      sections: ['s-7-answers-in-terms-of', 's-check-your-knowledge-answers-in-terms-of', 's-8-volume-of-a-cylinder', 's-check-your-knowledge-volume-of-a-cylinde'],
       questions: '45-52',
       can: [6],
       hook: `What is the volume of a tin of paint with a radius of 5.5 cm and a height of 8 cm? Let students find the area of the circular base first and then multiply by the height, as they did for prisms. In terms of pi the volume is 242 pi cubic centimetres (30.25 times 8). On a calculator it is 760.3 cubic centimetres to 1 decimal place. Ask which answer is exact.`,
@@ -1797,7 +1797,7 @@ export const LESSONS = {
     },
     {
       title: 'Reflecting in y = x (Higher)',
-      sections: ['s-3b-reflection-in-y-x-and-y-x-higher', 's-check-your-knowledge-reflection-in-y-x-a'],
+      sections: ['s-4-reflection-in-y-x-and-y-x-higher', 's-check-your-knowledge-reflection-in-y-x-a'],
       questions: '23-26',
       can: [7],
       hook: `Draw the line y = x, the diagonal through the origin where every point has equal coordinates. Ask students to reflect the point (7, 2) by counting squares, and then to look at the answer, (2, 7). What has happened to the two numbers? Ask them to predict the image of (1, 9) before checking. Then ask which points will not move at all, and why.`,
@@ -1805,7 +1805,7 @@ export const LESSONS = {
     },
     {
       title: 'Rotation',
-      sections: ['s-4-rotation-about-a-centre', 's-check-your-knowledge-rotation-about-a-ce'],
+      sections: ['s-5-rotation-about-a-centre', 's-check-your-knowledge-rotation-about-a-ce'],
       questions: '27-33',
       can: [3],
       hook: `The hour hand of a clock turns from the 2 to the 5. Through what angle has it turned, and in which direction? (3 hours at 30 degrees an hour is 90 degrees, clockwise.) Ask students how to describe a turn completely: the angle, the direction and the point it turns about, which is the centre of rotation.`,
@@ -1813,7 +1813,7 @@ export const LESSONS = {
     },
     {
       title: 'Enlargement',
-      sections: ['s-5-enlargement-by-a-scale-factor', 's-check-your-knowledge-enlargement-by-a-sc'],
+      sections: ['s-6-enlargement-by-a-scale-factor', 's-check-your-knowledge-enlargement-by-a-sc'],
       questions: '34-40',
       can: [4],
       hook: `A photo is 8 cm wide and 6 cm tall. It is enlarged by scale factor 3.5. How wide and how tall is the copy? (28 cm by 21 cm.) Ask which measurements change and which stay the same: lengths are multiplied by the scale factor, but angles are not changed, so the shape is the same.`,
@@ -1821,7 +1821,7 @@ export const LESSONS = {
     },
     {
       title: 'Negative scale factors and area (Higher)',
-      sections: ['s-5b-negative-scale-factors-and-area-highe', 's-check-your-knowledge-negative-scale-fact'],
+      sections: ['s-7-negative-scale-factors-and-area-higher', 's-check-your-knowledge-negative-scale-fact'],
       questions: '41-44',
       can: [7],
       hook: `Make a pinhole viewer: a box with a small hole in one end and tracing paper over the other end. Point the hole at a bright window. The picture on the tracing paper is upside down and back to front. Ask which side of the hole the picture is on, compared with the object. This is what a negative scale factor does: the image is on the opposite side of the centre. Then ask students how many small squares of side 1 cm fit into a square of side 4 cm, and what that tells them about area when lengths are multiplied.`,
@@ -1829,7 +1829,7 @@ export const LESSONS = {
     },
     {
       title: 'Describing a single transformation fully',
-      sections: ['s-6-describing-a-single-transformation-ful', 's-check-your-knowledge-describing-a-transf'],
+      sections: ['s-8-describing-a-single-transformation-ful', 's-check-your-knowledge-describing-a-transf'],
       questions: '45-50',
       can: [5],
       hook: `A triangle has corners at (3, 1), (3, 3) and (5, 1). Its image has corners at (11, 1), (11, 3) and (9, 1). Reveal only the first pair, (3, 1) goes to (11, 1), and ask for every transformation that could do it: a translation by (8, 0), a reflection in x = 7, an enlargement of scale factor 2 about (-5, 1), and more. Reveal the second pair, (3, 3) goes to (11, 3), and the enlargement is ruled out. Reveal the third pair, (5, 1) goes to (9, 1), and the translation is ruled out. Only the reflection in x = 7 is left. One corner is never enough.`,
@@ -1837,7 +1837,7 @@ export const LESSONS = {
     },
     {
       title: 'Combining transformations (Higher)',
-      sections: ['s-7-combining-transformations-higher', 's-check-your-knowledge-combining-transform'],
+      sections: ['s-9-combining-transformations-higher', 's-check-your-knowledge-combining-transform'],
       questions: '51-54',
       can: [7],
       hook: `Take the point (2, 3). Translate it by (4, 0) and then reflect it in the y-axis: it ends at (-6, 3). Now reflect it in the y-axis first and then translate it by (4, 0): it ends at (2, 3). Ask which order students would pick if the result mattered, and what this says about doing transformations in order. Compare with putting on socks and shoes.`,
@@ -1845,7 +1845,7 @@ export const LESSONS = {
     },
     {
       title: 'Symmetry, tiles and patterns',
-      sections: ['s-8-symmetry-tiles-and-patterns', 's-check-your-knowledge-symmetry-and-patter'],
+      sections: ['s-10-symmetry-tiles-and-patterns', 's-check-your-knowledge-symmetry-and-patter'],
       questions: '55-60',
       can: [6],
       hook: `Write the capital letters H, N, A and E in a plain font on the board. Ask which have a line of symmetry and which fit onto themselves after a half turn. H has both, N has a half turn but no line, and A and E have a line but cannot be turned and fit. Ask how many lines and what order for each, with the order counted as the number of times it fits in one full turn.`,
