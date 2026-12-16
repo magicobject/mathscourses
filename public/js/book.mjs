@@ -245,6 +245,7 @@ export function enhanceQuestion(q, index) {
   let rungsShown = 0;
   let wrongCount = 0;
   let usedClue = false;
+  let hasSeenSolution = false;
   let solved = false;
   let resetAnswer = () => {}; // each kind of question (typed, multiple choice, show) clears its own answer: set below
 
@@ -254,7 +255,10 @@ export function enhanceQuestion(q, index) {
   help.append(helpBtn, hintList);
 
   function showSolution() {
-    if (solution) solution.classList.add('open');
+    if (solution) {
+      solution.classList.add('open');
+      hasSeenSolution = true; // stays true after "Done: let me try again", so later praise never says "first go"
+    }
   }
 
   function revealRung() {
@@ -352,7 +356,7 @@ export function enhanceQuestion(q, index) {
   // KS2: warm, varied praise that is true of how the child got there (public/js/book-praise.mjs). Called before the
   // worked answer opens, so it can tell whether the child had already seen it.
   function nextKs2Praise() {
-    const attempt = { wrongAnswers: wrongCount, usedClue, sawAnswer: Boolean(solution?.classList.contains('open')) };
+    const attempt = { wrongAnswers: wrongCount, usedClue, sawAnswer: hasSeenSolution || Boolean(solution?.classList.contains('open')) };
     const route = routeTo(attempt);
     const turn = praiseTurns.get(route) ?? 0;
     praiseTurns.set(route, turn + 1);
