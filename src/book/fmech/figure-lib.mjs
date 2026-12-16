@@ -19,6 +19,9 @@
 //   momentumTriangle({ mode, before, after, ... })        vectors to scale on a grid: the momentum triangle (momentum before,
 //                                                          after and the impulse), one vector with its components and angle,
 //                                                          or two velocities with the angle between them (momentum-vectors)
+//   obliqueImpact({ kind, approach, rebound, slope, ... }) a ball meeting a smooth surface at an angle (level or sloping),
+//                                                          with component legs and angles from the surface, or a ball
+//                                                          off two cushions at right angles (oblique-impact-surface)
 //
 // The other kinds the plan names (circleFromAbove, conicalPendulum, springLine, momentumTriangle,
 // obliqueImpact, verticalCircle, referenceCircle, lamina, solidProfile, tiltedBody) are added, each with its sample
@@ -709,9 +712,12 @@ function requirePoint(what, point) {
  * particles; holes, a strip for integration and a hanging view are added by the topics that need them.
  *
  * axes:      { xmin, xmax, ymin, ymax, step = 1, xLabel = 'x', yLabel = 'y' }: the ranges drawn (they include every point).
- * shapes:    [{ kind: 'rectangle', from: [x, y], to: [x, y], style }] or [{ kind: 'triangle', points: [[x, y], ...three], style }];
- *            style is 'lamina' (filled) or 'frame' (an outline only, the default).
- * lines:     [[[x, y], [x, y]], ...]: dashed guide segments drawn over the shapes (the medians of a triangle); none by default.
+ * shapes:    [{ kind: 'rectangle', from: [x, y], to: [x, y], style }], [{ kind: 'triangle', points: [[x, y], ...three], style }] or
+ *            [{ kind: 'polygon', points: [[x, y], ...three or more], style }] (a body drawn tilted, as when it hangs or rests on a
+ *            slope); style is 'lamina' (filled) or 'frame' (an outline only, the default).
+ * lines:     [[[x, y], [x, y]], ...]: dashed guide segments drawn over the shapes (the medians of a triangle, or the vertical
+ *            through the pivot of a hanging body); none by default.
+ * axes.hidden: true draws no axes, ticks or labels (a hanging or tilted view has no x and y); the scale is still the axes' range.
  * particles: [{ at: [x, y], label, mass, side }]: `mass` is text ("3 kg", optional); the label goes `side` of the dot
  *            ('above', 'below', 'left' or 'right'; default above).
  * marks:     [{ at: [x, y], label, side }]: a cross with a name (G). A figure on a question leaves them out.
@@ -719,10 +725,10 @@ function requirePoint(what, point) {
 export function lamina({ axes, shapes = [], lines = [], particles = [], marks = [], id, title, desc }) {
   requireMeta('lamina', { id, title, desc });
   if (typeof axes !== 'object' || axes === null) throw new Error('lamina: give the axes');
-  const { xmin, xmax, ymin, ymax, step = 1, xLabel = 'x', yLabel = 'y' } = axes;
+  const { xmin, xmax, ymin, ymax, step = 1, xLabel = 'x', yLabel = 'y', hidden = false } = axes;
   requireNumbers('lamina', { xmin, xmax, ymin, ymax, step });
   if (!(xmax > xmin) || !(ymax > ymin) || !(step > 0)) throw new Error('lamina: each axis must run upwards, with a positive step');
-  if ((xmax - xmin) / step > LAMINA_MAX_TICKS || (ymax - ymin) / step > LAMINA_MAX_TICKS) throw new Error('lamina: too many ticks, raise the step');
+  if (!hidden && ((xmax - xmin) / step > LAMINA_MAX_TICKS || (ymax - ymin) / step > LAMINA_MAX_TICKS)) throw new Error('lamina: too many ticks, raise the step');
   requireLabel('lamina', 'the x axis', xLabel);
   requireLabel('lamina', 'the y axis', yLabel);
   const inside = (what, [x, y]) => {
@@ -753,8 +759,12 @@ export function lamina({ axes, shapes = [], lines = [], particles = [], marks = 
       if (!Array.isArray(shape.points) || shape.points.length !== 3) throw new Error('lamina: a triangle has three points');
       shape.points.forEach((point) => { requirePoint('a triangle point', point); inside('a triangle point', point); });
       corners = shape.points;
+    } else if (shape.kind === 'polygon') {
+      if (!Array.isArray(shape.points) || shape.points.length < 3) throw new Error('lamina: a polygon has at least three points');
+      shape.points.forEach((point) => { requirePoint('a polygon point', point); inside('a polygon point', point); });
+      corners = shape.points;
     } else {
-      throw new Error(`lamina: a shape is a rectangle or a triangle, not "${shape.kind}"`);
+      throw new Error(`lamina: a shape is a rectangle or a triangle (or, for a tilted body, a polygon), not "${shape.kind}"`);
     }
     const points = corners.map(([x, y]) => `${fmt(toX(x))},${fmt(toY(y))}`).join(' ');
     parts.push(`<polygon class="${style === 'lamina' ? 'wedge' : 'frame'}" data-shape="${shape.kind}" data-style="${style}" data-points="${corners.map(([x, y]) => `${num(x)},${num(y)}`).join(' ')}" points="${points}"/>`);
@@ -772,7 +782,7 @@ export function lamina({ axes, shapes = [], lines = [], particles = [], marks = 
   for (let x = Math.ceil(xmin / step) * step; x <= xmax + 1e-9; x += step) xTicks.push(Math.round(x * 1e9) / 1e9);
   const yTicks = [];
   for (let y = Math.ceil(ymin / step) * step; y <= ymax + 1e-9; y += step) yTicks.push(Math.round(y * 1e9) / 1e9);
-  parts.push(`<g class="lamina-axes" data-xmin="${num(xmin)}" data-xmax="${num(xmax)}" data-ymin="${num(ymin)}" data-ymax="${num(ymax)}">`
+  if (!hidden) parts.push(`<g class="lamina-axes" data-xmin="${num(xmin)}" data-xmax="${num(xmax)}" data-ymin="${num(ymin)}" data-ymax="${num(ymax)}">`
     + `<line class="axis" x1="${fmt(toX(xmin))}" y1="${fmt(axisY)}" x2="${fmt(toX(xmax))}" y2="${fmt(axisY)}"/>`
     + `<line class="axis" x1="${fmt(axisX)}" y1="${fmt(toY(ymin))}" x2="${fmt(axisX)}" y2="${fmt(toY(ymax))}"/>`
     + xTicks.map((x) => `<line class="tick" x1="${fmt(toX(x))}" y1="${fmt(axisY - 6)}" x2="${fmt(toX(x))}" y2="${fmt(axisY + 6)}"/>${x === 0 ? '' : `<text class="svg-t small" x="${fmt(toX(x))}" y="${fmt(axisY + 28)}" text-anchor="middle">${label(num(x))}</text>`}`).join('')
@@ -811,7 +821,7 @@ export function lamina({ axes, shapes = [], lines = [], particles = [], marks = 
       + `<text class="svg-t" x="${fmt(lx)}" y="${fmt(ly)}" text-anchor="${anchor}">${label(mark.label)}</text></g>`);
   }
   const height = LAMINA_TOP + plotHeight + LAMINA_BOTTOM;
-  return wrap('lamina', { id, title, desc }, WIDTH, height, parts.join(''), ` data-particles="${particles.length}" data-shapes="${shapes.length}" data-marks="${marks.length}${lines.length > 0 ? `" data-lines="${lines.length}` : ''}"`);
+  return wrap('lamina', { id, title, desc }, WIDTH, height, parts.join(''), ` data-particles="${particles.length}" data-shapes="${shapes.length}" data-marks="${marks.length}${lines.length > 0 ? `" data-lines="${lines.length}` : ''}"${hidden ? ' data-axes="hidden"' : ''}`);
 }
 
 // ---------- springLine ----------
@@ -1131,4 +1141,378 @@ export function momentumTriangle({ mode = 'triangle', before, after = null, impu
   parts.push(`<g class="key">${keyItems.map(([kind, name], index) => `<g class="key-item" data-key="${name}">${arrowSvg(40 + index * 220, keyY - 8, 96 + index * 220, keyY - 8, { kind })}<text class="svg-t small" x="${110 + index * 220}" y="${keyY}" text-anchor="start">${name}</text></g>`).join('')}</g>`);
   const height = keyY + 18;
   return wrap('momentumTriangle', { id, title, desc }, frame.width, height, parts.join(''), ` data-mode="${mode}" data-step="${step}"${figureData}`);
+}
+
+// ---------- verticalCircle ----------
+
+const VERTICAL_CENTRE_X = 390;
+const VERTICAL_CENTRE_Y = 285;
+const VERTICAL_RADIUS = 165;
+const VERTICAL_HEIGHT = 610;
+const VERTICAL_FORCE = 72; // the length of a force arrow on the particle
+const VERTICAL_VELOCITY = 80; // the length of a velocity arrow along the tangent
+const VERTICAL_SUPPORTS = Object.freeze(['string', 'rod', 'inside', 'outside']);
+/** Which force directions each support can draw: 'centre' (a tension, a rod's pull or the reaction of a track the
+ * particle runs inside), 'outward' (a rod's thrust, or the reaction of a surface the particle is on the outside of),
+ * and 'weight' (straight down). */
+const VERTICAL_ALONG = Object.freeze({
+  string: ['centre', 'weight'],
+  rod: ['centre', 'outward', 'weight'],
+  inside: ['centre', 'weight'],
+  outside: ['outward', 'weight'],
+});
+
+/**
+ * A circle in a VERTICAL plane, seen from the side (docs/further-mechanics-plan.md, section 5 E3), with the particle
+ * going round ANTICLOCKWISE (at the lowest point it moves to the right). The centre O is marked, the path is a dashed
+ * circle, and the particle is drawn at one to four positions. Each position's angle is measured from the DOWNWARD
+ * vertical through O (plan section 7): 0 is the lowest point, 90 level with O on the right, 180 the highest point.
+ * Forces are solid arrows, a velocity is a dashed arrow along the tangent, and every label is the text it is given,
+ * so a question's figure shows only given values and letters.
+ *
+ * support:     'string' (a light string from O to the particle), 'rod' (a light rod, drawn thicker), 'inside' (a
+ *              smooth circular track drawn solid, the particle on its inside) or 'outside' (the particle on the
+ *              outside of a smooth circular surface).
+ * radiusLabel: text on the radius, drawn from O to the lower left; or null.
+ * positions:   [{ angle, label?, angleLabel?, speedLabel?, forces? }]: angle 0 to 180 degrees; label names the particle
+ *              there ("A"); angleLabel marks the angle from the downward vertical at O ("θ", "60°"), and at most one
+ *              position may mark it; speedLabel puts a dashed velocity arrow on the tangent; forces is
+ *              [{ label, along }], with along as the support allows (VERTICAL_ALONG).
+ * levels:      null, or { from, to, label }: two angles from `positions`; dashed horizontal lines through the two
+ *              heights, and a dimension line between them on the left labelled `label` (for the energy equation).
+ */
+export function verticalCircle({ support = 'string', radiusLabel = null, positions, levels = null, id, title, desc }) {
+  requireMeta('verticalCircle', { id, title, desc });
+  if (!VERTICAL_SUPPORTS.includes(support)) throw new Error(`verticalCircle: support is one of ${VERTICAL_SUPPORTS.join(', ')}, not "${support}"`);
+  if (radiusLabel !== null) requireLabel('verticalCircle', 'the radius', radiusLabel);
+  if (!Array.isArray(positions) || positions.length < 1 || positions.length > 4) throw new Error('verticalCircle: give one to four positions');
+  const angles = new Set();
+  for (const position of positions) {
+    requireNumbers('verticalCircle', { angle: position.angle });
+    if (position.angle < 0 || position.angle > 180) throw new Error('verticalCircle: an angle is 0 to 180 degrees from the downward vertical');
+    if (angles.has(position.angle)) throw new Error(`verticalCircle: two positions at ${position.angle} degrees`);
+    angles.add(position.angle);
+    for (const key of ['label', 'angleLabel', 'speedLabel']) if (position[key] !== undefined) requireLabel('verticalCircle', key, position[key]);
+    for (const force of position.forces ?? []) {
+      requireLabel('verticalCircle', 'a force', force.label);
+      if (!VERTICAL_ALONG[support].includes(force.along)) throw new Error(`verticalCircle: a ${support} draws forces along ${VERTICAL_ALONG[support].join(', ')}, not "${force.along}"`);
+    }
+  }
+  if (positions.filter((position) => position.angleLabel !== undefined).length > 1) throw new Error('verticalCircle: mark the angle at one position only');
+  if (levels !== null) {
+    if (!angles.has(levels.from) || !angles.has(levels.to) || levels.from === levels.to) throw new Error('verticalCircle: levels joins two different positions');
+    requireLabel('verticalCircle', 'the height', levels.label);
+  }
+
+  const [cx, cy, r] = [VERTICAL_CENTRE_X, VERTICAL_CENTRE_Y, VERTICAL_RADIUS];
+  /** the page angle (anticlockwise from the right) of the radius from O to a position */
+  const pageAngle = (angle) => angle - 90;
+  const at = (angle) => pointAt(cx, cy, r, pageAngle(angle));
+  const parts = [];
+  if (support === 'inside' || support === 'outside') {
+    parts.push(`<circle class="ground" data-track="${support}" cx="${cx}" cy="${cy}" r="${support === 'inside' ? r + 14 : r - 14}" fill="none"/>`);
+  }
+  parts.push(`<circle class="angle-mark" cx="${cx}" cy="${cy}" r="${r}" stroke-dasharray="3 9" data-circle="path"/>`);
+  parts.push(`<circle class="body-particle" cx="${cx}" cy="${cy}" r="5" data-point="centre"/><text class="svg-t small" x="${cx + 12}" y="${cy - 10}" text-anchor="start">O</text>`);
+  if (radiusLabel !== null && (support === 'string' || support === 'rod')) {
+    // the radius is the string (or rod) of the first position: its label sits beside it, not on a second line
+    // on a string whose angle is not marked, on its side away from the angle mark; with one position, on that
+    // string, on the side away from its angle mark and its force labels
+    const unmarked = positions.length > 1 ? positions.find((position) => position.angleLabel === undefined) : undefined;
+    const along = pageAngle((unmarked ?? positions[0]).angle);
+    const [mx, my] = pointAt(cx, cy, r * 0.3, along);
+    const [lx, ly] = pointAt(mx, my, 34, along + (unmarked === undefined ? 90 : -90));
+    parts.push(`<g class="radius" data-radius="${esc(radiusLabel)}"><text class="svg-t small" x="${fmt(lx)}" y="${fmt(ly + 8)}" text-anchor="middle">${label(radiusLabel)}</text></g>`);
+  } else if (radiusLabel !== null) {
+    const [sx, sy] = pointAt(cx, cy, r, 215);
+    parts.push(`<g class="radius" data-radius="${esc(radiusLabel)}"><line class="axis" x1="${cx}" y1="${cy}" x2="${fmt(sx)}" y2="${fmt(sy)}"/><text class="svg-t small" x="${fmt((cx + sx) / 2 + 6)}" y="${fmt((cy + sy) / 2 + 26)}" text-anchor="start">${label(radiusLabel)}</text></g>`);
+  }
+  if (levels !== null) {
+    const [, fromY] = at(levels.from);
+    const [, toY] = at(levels.to);
+    const lineX = cx - r - 46;
+    for (const [angle, y] of [[levels.from, fromY], [levels.to, toY]]) {
+      const [px] = at(angle);
+      parts.push(`<line class="guide" data-level="${angle}" x1="${fmt(lineX - 12)}" y1="${fmt(y)}" x2="${fmt(px)}" y2="${fmt(y)}"/>`);
+    }
+    const ticks = [fromY, toY].map((y) => `<line class="tick" x1="${fmt(lineX - 8)}" y1="${fmt(y)}" x2="${fmt(lineX + 8)}" y2="${fmt(y)}"/>`).join('');
+    parts.push(`<g class="dimension" data-dimension="height" data-label="${esc(levels.label)}"><line class="tick" x1="${fmt(lineX)}" y1="${fmt(fromY)}" x2="${fmt(lineX)}" y2="${fmt(toY)}"/>${ticks}`
+      + `<text class="svg-t small" x="${fmt(lineX - 14)}" y="${fmt((fromY + toY) / 2 + 8)}" text-anchor="end">${label(levels.label)}</text></g>`);
+  }
+  const kinds = new Set();
+  for (const position of positions) {
+    const radial = pageAngle(position.angle);
+    const [px, py] = at(position.angle);
+    const group = [];
+    if (support === 'string') group.push(`<line class="string" data-support="string" x1="${cx}" y1="${cy}" x2="${fmt(px)}" y2="${fmt(py)}"/>`);
+    if (support === 'rod') group.push(`<line class="ground" data-support="rod" x1="${cx}" y1="${cy}" x2="${fmt(px)}" y2="${fmt(py)}"/>`);
+    if (position.angleLabel !== undefined) {
+      const [downX, downY] = pointAt(cx, cy, r * 0.6, -90);
+      group.push(`<line class="guide" data-line="downward-vertical" x1="${cx}" y1="${cy}" x2="${fmt(downX)}" y2="${fmt(downY)}"/>`);
+      if (support !== 'string' && support !== 'rod') group.push(`<line class="axis" x1="${cx}" y1="${cy}" x2="${fmt(px)}" y2="${fmt(py)}"/>`);
+      if (position.angle > 0) group.push(angleMarkSvg(cx, cy, 44, -90, radial, position.angleLabel, 'theta'));
+    }
+    group.push(`<circle class="body-particle" cx="${fmt(px)}" cy="${fmt(py)}" r="10" data-point="particle"/>`);
+    if (position.label !== undefined) {
+      const [lx, ly] = pointAt(px, py, 36, radial - 40);
+      group.push(`<text class="svg-t" x="${fmt(lx)}" y="${fmt(ly + 8)}" text-anchor="middle">${label(position.label)}</text>`);
+    }
+    if (position.speedLabel !== undefined) {
+      const tangent = position.angle; // anticlockwise motion: the radius's page angle plus 90
+      const [x0, y0] = pointAt(px, py, 14, tangent);
+      const [x1, y1] = pointAt(px, py, 14 + VERTICAL_VELOCITY, tangent);
+      const [tx, ty] = pointAt(x1, y1, 22, radial);
+      group.push(arrowSvg(x0, y0, x1, y1, { kind: 'velocity', data: ` data-kind="velocity" data-direction="tangent" data-velocity="${esc(position.speedLabel)}"` })
+        + `<text class="svg-t alt" x="${fmt(tx)}" y="${fmt(ty + 8)}" text-anchor="middle">${label(position.speedLabel)}</text>`);
+      kinds.add('velocity');
+    }
+    const forces = (position.forces ?? []).map((force) => ({ ...force, direction: force.along === 'weight' ? -90 : force.along === 'centre' ? radial + 180 : radial }));
+    forces.forEach((force, index) => {
+      const near = forces.find((other, otherIndex) => otherIndex !== index && Math.abs(((other.direction - force.direction + 540) % 360) - 180) < 30);
+      const side = near === undefined ? 0 : (forces.indexOf(near) > index ? -1 : 1) * 12;
+      const [ox, oy] = pointAt(px, py, side, force.direction + 90);
+      const [x0, y0] = pointAt(ox, oy, 13, force.direction);
+      const [x1, y1] = pointAt(ox, oy, 13 + VERTICAL_FORCE, force.direction);
+      // the label sits beside the arrow, two thirds of the way along it (beyond the tip it could land on O)
+      const [ax, ay] = pointAt(ox, oy, 13 + VERTICAL_FORCE * 0.65, force.direction);
+      const [lx, ly] = pointAt(ax, ay, 24, force.direction + (side < 0 ? -90 : 90));
+      group.push(arrowSvg(x0, y0, x1, y1, { kind: 'force', data: ` data-kind="force" data-force="${esc(force.label)}" data-along="${force.along}"` })
+        + `<text class="svg-t alt" x="${fmt(lx)}" y="${fmt(ly + 8)}" text-anchor="middle">${label(force.label)}</text>`);
+      kinds.add('force');
+    });
+    const speedData = position.speedLabel === undefined ? '' : ` data-speed="${esc(position.speedLabel)}"`;
+    parts.push(`<g class="vertical-position" data-angle="${num(position.angle)}"${position.label === undefined ? '' : ` data-label="${esc(position.label)}"`}${speedData}>${group.join('')}</g>`);
+  }
+  if (kinds.size > 0) parts.push(keySvg([...kinds], VERTICAL_HEIGHT - 16));
+  const levelData = levels === null ? '' : ` data-levels="${num(levels.from)},${num(levels.to)}"`;
+  return wrap('verticalCircle', { id, title, desc }, WIDTH, VERTICAL_HEIGHT, parts.join(''), ` data-support="${support}" data-positions="${positions.map((position) => num(position.angle)).join(',')}"${levelData}`);
+}
+
+// ---------- obliqueImpact ----------
+
+const OBLIQUE_KINDS = Object.freeze(['surface', 'corner']);
+const OBLIQUE_APPROACH_LENGTH = 230;
+const OBLIQUE_REBOUND_LENGTH = 190;
+const OBLIQUE_GAP = 30; // the arrows stop this far from the centre of the ball
+const OBLIQUE_BALL_RADIUS = 14;
+const OBLIQUE_ARC_RADIUS = 46;
+const OBLIQUE_MARGIN = 40;
+
+/** Turn a point of the figure's own frame (surface along x, y down) clockwise by `degrees` about `centre`. */
+function turnClockwise([x, y], [cx, cy], degrees) {
+  const angle = (degrees * Math.PI) / 180;
+  const [dx, dy] = [x - cx, y - cy];
+  return [cx + dx * Math.cos(angle) - dy * Math.sin(angle), cy + dx * Math.sin(angle) + dy * Math.cos(angle)];
+}
+
+/** The box a label at [x, y] with `anchor` fills (drawing units, at its largest on a phone). */
+function obliqueLabelBox(x, y, anchor, text) {
+  const width = String(text).replace(/[\^_]/g, '').length * 17;
+  const left = anchor === 'start' ? x : anchor === 'end' ? x - width : x - width / 2;
+  return [left, y - 26, left + width, y + 8];
+}
+
+function requireObliqueAngle(what, angle) {
+  requireNumbers('obliqueImpact', { [what]: angle });
+  if (!(angle > 0 && angle < 90)) throw new Error(`obliqueImpact: ${what} is between 0 and 90 degrees (measured from the surface), not ${angle}`);
+}
+
+/**
+ * A ball meeting a smooth surface at an angle (docs/further-mechanics-plan.md, section 5 E3), for the oblique impact
+ * page. Velocities are dashed arrows (the A-level Mechanics standard); their DIRECTIONS are drawn from the data, their
+ * lengths are not to scale. Every angle is measured from the surface (the page's one convention).
+ *
+ * kind 'surface': one impact. The surface is a hatched line with the ball on it at the point of impact.
+ *   approach:   { angle, label, angleLabel?, components? }: the angle in degrees (0 to 90) between the path before
+ *               and the surface, the text on the arrow, the text on the angle (null or left out: not marked) and the
+ *               component labels [along, perpendicular] (left out: no components drawn). Components are thin dashed
+ *               legs of a right-angled triangle on the arrow; a leg whose label is null is drawn unlabelled.
+ *   rebound:    null, or the same for the path after (the angle between it and the surface).
+ *   slope:      degrees (0 to 60): the surface falls to the right at this angle to the horizontal, with a dashed
+ *               horizontal line at its lower end. 0 (the default) is a level floor.
+ *   slopeLabel: the text on the slope's angle (needs a slope), or null.
+ * kind 'corner': a ball seen from above, meeting two smooth cushions at right angles: the lower one first, then the
+ *   right-hand one. approach is { angle, label, angleLabel? } (the angle with the lower cushion); restitution is
+ *   [e1, e2], the coefficient at each cushion (each 0 to 1), from which the two later directions are drawn;
+ *   afterLabels is [after the first, after the second].
+ */
+export function obliqueImpact({ kind = 'surface', approach, rebound = null, slope = 0, slopeLabel = null, restitution = null, afterLabels = null, id, title, desc }) {
+  requireMeta('obliqueImpact', { id, title, desc });
+  if (!OBLIQUE_KINDS.includes(kind)) throw new Error(`obliqueImpact: kind is ${OBLIQUE_KINDS.join(' or ')}, not "${kind}"`);
+  if (!approach) throw new Error('obliqueImpact: needs the approach');
+  requireObliqueAngle('the approach angle', approach.angle);
+  requireLabel('obliqueImpact', 'the approach', approach.label);
+  if (approach.angleLabel != null) requireLabel('obliqueImpact', 'the approach angle', approach.angleLabel);
+  return kind === 'surface'
+    ? obliqueSurface({ approach, rebound, slope, slopeLabel, id, title, desc })
+    : obliqueCorner({ approach, restitution, afterLabels, id, title, desc });
+}
+
+/** The figure's parts, placed in its own frame, then shifted so the whole drawing (labels included) fits with a margin. */
+function obliqueFrame(items) {
+  const boxes = items.map((item) => item.box);
+  const [left, top] = [Math.min(...boxes.map((b) => b[0])), Math.min(...boxes.map((b) => b[1]))];
+  const [right, bottom] = [Math.max(...boxes.map((b) => b[2])), Math.max(...boxes.map((b) => b[3]))];
+  const width = Math.max(WIDTH, right - left + 2 * OBLIQUE_MARGIN);
+  const dx = (width - (right - left)) / 2 - left;
+  const dy = OBLIQUE_MARGIN - top;
+  return { width, height: bottom - top + 2 * OBLIQUE_MARGIN, svg: items.map((item) => item.draw(dx, dy)).join('') };
+}
+
+const pointBox = ([x, y], pad = 0) => [x - pad, y - pad, x + pad, y + pad];
+
+function textItem(x, y, anchor, text, cls = 'small', data = '') {
+  return { box: obliqueLabelBox(x, y, anchor, text), draw: (dx, dy) => `<text class="svg-t ${cls}"${data} x="${fmt(x + dx)}" y="${fmt(y + dy)}" text-anchor="${anchor}">${label(text)}</text>` };
+}
+
+function obliqueSurface({ approach, rebound, slope, slopeLabel, id, title, desc }) {
+  if (rebound !== null) {
+    requireObliqueAngle('the rebound angle', rebound.angle);
+    requireLabel('obliqueImpact', 'the rebound', rebound.label);
+    if (rebound.angleLabel != null) requireLabel('obliqueImpact', 'the rebound angle', rebound.angleLabel);
+  }
+  requireNumbers('obliqueImpact', { slope });
+  if (slope < 0 || slope > 60) throw new Error(`obliqueImpact: slope is 0 to 60 degrees, not ${slope}`);
+  if (slopeLabel !== null && slope === 0) throw new Error('obliqueImpact: a slopeLabel needs a slope');
+  for (const [name, path] of [['approach', approach], ['rebound', rebound]]) {
+    if (!path?.components) continue;
+    if (!Array.isArray(path.components) || path.components.length !== 2) throw new Error(`obliqueImpact: the ${name} components are [along, perpendicular]`);
+    for (const text of path.components) if (text !== null) requireLabel('obliqueImpact', `a ${name} component`, text);
+  }
+
+  // the figure's own frame: the surface along x through the impact point P, y down, the ball above it
+  const P = [360, 300];
+  const turn = (point) => turnClockwise(point, P, slope);
+  const C = [P[0], P[1] - OBLIQUE_BALL_RADIUS];
+  const rad = (degrees) => (degrees * Math.PI) / 180;
+  const inward = [Math.cos(rad(approach.angle)), Math.sin(rad(approach.angle))]; // moving right and down
+  const tail = [C[0] - (OBLIQUE_APPROACH_LENGTH + OBLIQUE_GAP) * inward[0], C[1] - (OBLIQUE_APPROACH_LENGTH + OBLIQUE_GAP) * inward[1]];
+  const tip = [C[0] - OBLIQUE_GAP * inward[0], C[1] - OBLIQUE_GAP * inward[1]];
+  const items = [];
+  const surfaceEnds = [[P[0] - 300, P[1]], [P[0] + 300, P[1]]].map(turn);
+  items.push({
+    box: [Math.min(surfaceEnds[0][0], surfaceEnds[1][0]), Math.min(surfaceEnds[0][1], surfaceEnds[1][1]), Math.max(surfaceEnds[0][0], surfaceEnds[1][0]), Math.max(surfaceEnds[0][1], surfaceEnds[1][1]) + 22],
+    draw: (dx, dy) => {
+      const hatch = [];
+      for (let x = P[0] - 290; x <= P[0] + 290; x += 22) {
+        const [a, b] = [turn([x, P[1] + 3]), turn([x - 14, P[1] + 17])];
+        hatch.push(`<line class="ground-hatch" x1="${fmt(a[0] + dx)}" y1="${fmt(a[1] + dy)}" x2="${fmt(b[0] + dx)}" y2="${fmt(b[1] + dy)}"/>`);
+      }
+      return `<g class="surface" data-surface="smooth"><line class="ground" x1="${fmt(surfaceEnds[0][0] + dx)}" y1="${fmt(surfaceEnds[0][1] + dy)}" x2="${fmt(surfaceEnds[1][0] + dx)}" y2="${fmt(surfaceEnds[1][1] + dy)}"/>${hatch.join('')}</g>`;
+    },
+  });
+  if (slope > 0) {
+    const low = surfaceEnds[1];
+    const baseEnd = [low[0] - 260, low[1]];
+    items.push({ box: [baseEnd[0], low[1] - 2, low[0], low[1] + 2], draw: (dx, dy) => `<line class="guide" data-horizontal="true" stroke-dasharray="8 8" x1="${fmt(low[0] + dx)}" y1="${fmt(low[1] + dy)}" x2="${fmt(baseEnd[0] + dx)}" y2="${fmt(baseEnd[1] + dy)}"/>` });
+    if (slopeLabel !== null) {
+      const [labelX, labelY] = pointAt(low[0], low[1], 150, 180 - slope / 2);
+      items.push({ box: [low[0] - 110, low[1] - 110, low[0], low[1] + 2], draw: (dx, dy) => `<path class="angle-mark" d="M ${fmt(low[0] - 110 + dx)} ${fmt(low[1] + dy)} A 110 110 0 0 1 ${fmt(pointAt(low[0], low[1], 110, 180 - slope)[0] + dx)} ${fmt(pointAt(low[0], low[1], 110, 180 - slope)[1] + dy)}"/>` });
+      items.push(textItem(labelX, labelY + 8, 'middle', slopeLabel, 'small', ' data-label-of="slope"'));
+    }
+  }
+  const ball = turn(C);
+  items.push({ box: pointBox(ball, OBLIQUE_BALL_RADIUS), draw: (dx, dy) => `<circle class="body-particle" cx="${fmt(ball[0] + dx)}" cy="${fmt(ball[1] + dy)}" r="${OBLIQUE_BALL_RADIUS}"/>` });
+
+  /** One path (approach or rebound): its arrow, its label beyond the far end, its components and its angle with the surface. */
+  const drawPath = (name, path, from, to, far, triangleCorner, legLabelPlaces, arc) => {
+    const [a, b] = [turn(from), turn(to)];
+    items.push({ box: [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[0], b[0]), Math.max(a[1], b[1])], draw: (dx, dy) => arrowSvg(a[0] + dx, a[1] + dy, b[0] + dx, b[1] + dy, { kind: 'velocity', data: ` data-path="${name}" data-angle="${path.angle}" data-label="${esc(path.label)}"` }) });
+    const farPoint = turn(far.point);
+    items.push(textItem(farPoint[0], farPoint[1], far.anchor, path.label, 'alt', ` data-label-of="${name}"`));
+    if (path.components) {
+
+      const legs = [[turn(triangleCorner.along[0]), turn(triangleCorner.along[1]), 'along', path.components[0], legLabelPlaces.along], [turn(triangleCorner.perpendicular[0]), turn(triangleCorner.perpendicular[1]), 'perpendicular', path.components[1], legLabelPlaces.perpendicular]];
+      for (const [start, end, leg, text, place] of legs) {
+        items.push({ box: [Math.min(start[0], end[0]), Math.min(start[1], end[1]), Math.max(start[0], end[0]), Math.max(start[1], end[1])], draw: (dx, dy) => `<line class="tick" data-component="${leg}" data-of="${name}" stroke-dasharray="6 6" x1="${fmt(start[0] + dx)}" y1="${fmt(start[1] + dy)}" x2="${fmt(end[0] + dx)}" y2="${fmt(end[1] + dy)}"/>` });
+        if (text !== null) {
+          const [x, y] = turn(place.point);
+          items.push(textItem(x, y, place.anchor, text, 'small', ` data-label-of="${name}-${leg}"`));
+        }
+      }
+    }
+    if (path.angleLabel != null) {
+      const [from2, to2] = arc.map((angle) => angle - slope);
+      const [x0, y0] = pointAt(P[0], P[1], OBLIQUE_ARC_RADIUS, from2);
+      const [x1, y1] = pointAt(P[0], P[1], OBLIQUE_ARC_RADIUS, to2);
+      const [lx, ly] = pointAt(P[0], P[1], OBLIQUE_ARC_RADIUS + 34, (from2 + to2) / 2);
+      items.push({ box: pointBox(P, OBLIQUE_ARC_RADIUS), draw: (dx, dy) => `<path class="angle-mark" data-angle-mark="${name}" d="M ${fmt(x0 + dx)} ${fmt(y0 + dy)} A ${OBLIQUE_ARC_RADIUS} ${OBLIQUE_ARC_RADIUS} 0 0 0 ${fmt(x1 + dx)} ${fmt(y1 + dy)}"/>` });
+      items.push(textItem(lx, ly + 8, 'middle', path.angleLabel, 'small', ` data-label-of="${name}-angle"`));
+    }
+  };
+
+  // the approach: the triangle's legs are along the top (the part along the surface) and down the right (the part into it)
+  const approachCorner = [tip[0], tail[1]];
+  drawPath('approach', approach, tail, tip,
+    { point: [tail[0] - 10, tail[1] - 8], anchor: 'end' },
+    { point: approachCorner, along: [tail, approachCorner], perpendicular: [approachCorner, tip] },
+    { along: { point: [(tail[0] + approachCorner[0]) / 2, tail[1] - 14], anchor: 'middle' }, perpendicular: { point: [approachCorner[0] + 12, (approachCorner[1] + tip[1]) / 2 + 8], anchor: 'start' } },
+    [180 - approach.angle, 180]);
+  let data = ` data-kind="surface" data-slope="${slope}" data-approach-angle="${approach.angle}"`;
+  if (rebound !== null) {
+    const outward = [Math.cos(rad(rebound.angle)), -Math.sin(rad(rebound.angle))];
+    const start = [C[0] + OBLIQUE_GAP * outward[0], C[1] + OBLIQUE_GAP * outward[1]];
+    const end = [C[0] + (OBLIQUE_REBOUND_LENGTH + OBLIQUE_GAP) * outward[0], C[1] + (OBLIQUE_REBOUND_LENGTH + OBLIQUE_GAP) * outward[1]];
+    // the rebound: the triangle's legs are along the bottom (along the surface) and up the right (away from it)
+    const reboundCorner = [end[0], start[1]];
+    drawPath('rebound', rebound, start, end,
+      { point: [end[0] + 12, end[1] - 10], anchor: 'start' },
+      { point: reboundCorner, along: [start, reboundCorner], perpendicular: [reboundCorner, end] },
+      { along: { point: [reboundCorner[0] - 8, start[1] - 10], anchor: 'end' }, perpendicular: { point: [reboundCorner[0] + 12, (start[1] + end[1]) / 2 + 8], anchor: 'start' } },
+      [0, rebound.angle]);
+    data += ` data-rebound-angle="${rebound.angle}"`;
+  }
+  const frame = obliqueFrame(items);
+  const keyY = frame.height + 10;
+  const key = `<g class="key"><g class="key-item" data-key="velocity">${arrowSvg(40, keyY - 8, 96, keyY - 8, { kind: 'velocity' })}<text class="svg-t small" x="110" y="${keyY}" text-anchor="start">velocity</text></g>${(approach.components || rebound?.components) ? `<g class="key-item" data-key="component"><line class="tick" stroke-dasharray="6 6" x1="260" y1="${keyY - 8}" x2="316" y2="${keyY - 8}"/><text class="svg-t small" x="330" y="${keyY}" text-anchor="start">component</text></g>` : ''}</g>`;
+  return wrap('obliqueImpact', { id, title, desc }, frame.width, keyY + 22, frame.svg + key, data);
+}
+
+function obliqueCorner({ approach, restitution, afterLabels, id, title, desc }) {
+  if (!Array.isArray(restitution) || restitution.length !== 2) throw new Error('obliqueImpact: a corner needs restitution [e1, e2]');
+  restitution.forEach((e, index) => {
+    requireNumbers('obliqueImpact', { [`e${index + 1}`]: e });
+    if (!(e > 0 && e <= 1)) throw new Error(`obliqueImpact: e${index + 1} is more than 0 and at most 1, not ${e}`);
+  });
+  if (!Array.isArray(afterLabels) || afterLabels.length !== 2) throw new Error('obliqueImpact: a corner needs afterLabels [after the first cushion, after the second]');
+  afterLabels.forEach((text) => requireLabel('obliqueImpact', 'a velocity after', text));
+  const [e1, e2] = restitution;
+  const rad = (degrees) => (degrees * Math.PI) / 180;
+  const [c, s] = [Math.cos(rad(approach.angle)), Math.sin(rad(approach.angle))];
+  const [lowerY, rightX] = [330, 600];
+  const first = [rightX - 220, lowerY];
+  const rise = 220 * (e1 * s) / c;
+  const second = [rightX, lowerY - rise];
+  const start = [first[0] - 230 * c, first[1] - 230 * s];
+  const outLength = Math.hypot(e2 * c, e1 * s);
+  const leave = [second[0] - 200 * (e2 * c) / outLength, second[1] - 200 * (e1 * s) / outLength];
+  const items = [];
+  items.push({
+    box: [rightX - 420, lowerY - Math.max(rise + 140, 280), rightX + 22, lowerY + 22],
+    draw: (dx, dy) => {
+      const hatch = [];
+      for (let x = rightX - 400; x <= rightX; x += 22) hatch.push(`<line class="ground-hatch" x1="${fmt(x + dx)}" y1="${fmt(lowerY + 3 + dy)}" x2="${fmt(x - 14 + dx)}" y2="${fmt(lowerY + 17 + dy)}"/>`);
+      for (let y = lowerY; y >= lowerY - Math.max(rise + 140, 280); y -= 22) hatch.push(`<line class="ground-hatch" x1="${fmt(rightX + 3 + dx)}" y1="${fmt(y + dy)}" x2="${fmt(rightX + 17 + dx)}" y2="${fmt(y - 14 + dy)}"/>`);
+      const topY = lowerY - Math.max(rise + 140, 280);
+      return `<g class="surface" data-surface="cushions"><line class="ground" data-cushion="first" x1="${fmt(rightX - 410 + dx)}" y1="${fmt(lowerY + dy)}" x2="${fmt(rightX + dx)}" y2="${fmt(lowerY + dy)}"/><line class="ground" data-cushion="second" x1="${fmt(rightX + dx)}" y1="${fmt(lowerY + dy)}" x2="${fmt(rightX + dx)}" y2="${fmt(topY + dy)}"/>${hatch.join('')}</g>`;
+    },
+  });
+  const segments = [[start, first, 'approach', approach.label], [first, second, 'after-first', afterLabels[0]], [second, leave, 'after-second', afterLabels[1]]];
+  for (const [from, to, name, text] of segments) {
+    items.push({ box: [Math.min(from[0], to[0]), Math.min(from[1], to[1]), Math.max(from[0], to[0]), Math.max(from[1], to[1])], draw: (dx, dy) => arrowSvg(from[0] + dx, from[1] + dy, to[0] + dx, to[1] + dy, { kind: 'velocity', data: ` data-path="${name}"` }) });
+  }
+  items.push(textItem(start[0] - 10, start[1] - 8, 'end', approach.label, 'alt', ' data-label-of="approach"'));
+  items.push(textItem((first[0] + second[0]) / 2 - 14, (first[1] + second[1]) / 2 - 12, 'end', afterLabels[0], 'alt', ' data-label-of="after-first"'));
+  items.push(textItem(leave[0] - 10, leave[1] - 8, 'end', afterLabels[1], 'alt', ' data-label-of="after-second"'));
+  for (const point of [first, second]) items.push({ box: pointBox(point, 8), draw: (dx, dy) => `<circle class="body-particle" cx="${fmt(point[0] + dx)}" cy="${fmt(point[1] + dy)}" r="7"/>` });
+  if (approach.angleLabel != null) {
+    const [x0, y0] = pointAt(first[0], first[1], OBLIQUE_ARC_RADIUS, 180 - approach.angle);
+    const [lx, ly] = pointAt(first[0], first[1], OBLIQUE_ARC_RADIUS + 34, 180 - approach.angle / 2);
+    items.push({ box: pointBox(first, OBLIQUE_ARC_RADIUS), draw: (dx, dy) => `<path class="angle-mark" data-angle-mark="approach" d="M ${fmt(x0 + dx)} ${fmt(y0 + dy)} A ${OBLIQUE_ARC_RADIUS} ${OBLIQUE_ARC_RADIUS} 0 0 0 ${fmt(first[0] - OBLIQUE_ARC_RADIUS + dx)} ${fmt(first[1] + dy)}"/>` });
+    items.push(textItem(lx, ly + 8, 'middle', approach.angleLabel, 'small', ' data-label-of="approach-angle"'));
+  }
+  const frame = obliqueFrame(items);
+  const keyY = frame.height + 10;
+  const key = `<g class="key"><g class="key-item" data-key="velocity">${arrowSvg(40, keyY - 8, 96, keyY - 8, { kind: 'velocity' })}<text class="svg-t small" x="110" y="${keyY}" text-anchor="start">velocity</text></g></g>`;
+  return wrap('obliqueImpact', { id, title, desc }, frame.width, keyY + 22, frame.svg + key, ` data-kind="corner" data-approach-angle="${approach.angle}" data-restitution="${e1},${e2}"`);
 }

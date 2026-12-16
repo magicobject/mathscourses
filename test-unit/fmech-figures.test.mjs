@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import * as fmech from '../src/book/fmech/figure-lib.mjs';
 import * as mech from '../src/book/mech/figure-lib.mjs';
-import { collisionLine, energyBars, forceGraph, circleFromAbove, conicalPendulum, ENERGY_KINDS, momentumTriangle, springLine , lamina } from '../src/book/fmech/figure-lib.mjs';
+import { collisionLine, energyBars, forceGraph, circleFromAbove, conicalPendulum, ENERGY_KINDS, momentumTriangle, springLine , lamina, verticalCircle, obliqueImpact } from '../src/book/fmech/figure-lib.mjs';
 import { SAMPLES } from '../test/support/fmech-figure-samples.mjs';
 
 const meta = (id) => ({ id, title: 'A figure', desc: 'What it shows, in words.' });
@@ -431,6 +431,18 @@ test('lamina on a line draws negative tick labels with a minus sign, and a fille
   assert.doesNotMatch(SAMPLES.lamina(), /data-lines=|class="guide"/, 'no guide lines unless asked for');
 });
 
+test('lamina draws a polygon for a body that hangs, with the axes hidden when asked, and refuses a bad polygon', () => {
+  const svg = SAMPLES.laminaTilted();
+  assert.match(svg, /data-shape="polygon" data-style="lamina" data-points="1,1 5,2 4.5,4 0.5,3"/);
+  assert.match(svg, /data-axes="hidden"/);
+  assert.doesNotMatch(svg, /axis-label|lamina-axes|class="tick/, 'no axes drawn');
+  assert.doesNotMatch(SAMPLES.lamina(), /data-axes=/, 'axes shown unless hidden');
+  const base = { axes: { xmin: 0, xmax: 4, ymin: 0, ymax: 4, hidden: true }, ...meta('x') };
+  assert.doesNotThrow(() => lamina({ ...base, axes: { xmin: 0, xmax: 400, ymin: 0, ymax: 4, hidden: true } }), 'hidden axes need no tick count');
+  assert.throws(() => lamina({ ...base, shapes: [{ kind: 'polygon', points: [[0, 0], [1, 1]] }] }), /polygon/);
+  assert.throws(() => lamina({ ...base, shapes: [{ kind: 'polygon', points: [[0, 0], [1, 1], [9, 9]] }] }), /outside the axes/);
+});
+
 test('lamina refuses bad data', () => {
   const base = { axes: { xmin: 0, xmax: 4, ymin: 0, ymax: 4 }, ...meta('x') };
   assert.throws(() => lamina({ ...base, axes: undefined }), /axes/);
@@ -454,9 +466,93 @@ test('lamina refuses bad data', () => {
   assert.doesNotMatch(lamina(base), /data-mark=|data-particle=/, 'axes alone');
 });
 
+test('verticalCircle draws the positions anticlockwise from the downward vertical, forces solid, velocities dashed along the tangent, and the height between two levels', () => {
+  const svg = SAMPLES.verticalCircle();
+  assert.match(svg, /data-figure="verticalCircle" data-support="string" data-positions="0,60" data-levels="0,60"/);
+  assert.deepEqual(attrs(svg, 'data-force'), ['T', 'mg']);
+  assert.deepEqual(attrs(svg, 'data-along'), ['centre', 'weight']);
+  assert.deepEqual(attrs(svg, 'data-velocity'), ['u', 'v']);
+  assert.match(svg, /data-dimension="height" data-label="r\(1 - cos θ\)"/);
+  assert.match(svg, /data-angle-mark="theta"/);
+  assert.equal(attrs(svg, 'data-support').filter((s) => s === 'string').length, 3, 'the figure and one string per position');
+  // at the lowest point the velocity points right (anticlockwise) and the tension up
+  const low = /<g class="vertical-position" data-angle="0"[\s\S]*?<\/g><\/g>|<g class="vertical-position" data-angle="0"[\s\S]*?(?=<g class="vertical-position")/.exec(svg)[0];
+  assert.match(low, /data-velocity="u"/);
+});
+
+test('verticalCircle at the highest point puts the tension and the weight side by side, and draws a rod and a hoop', () => {
+  const top = SAMPLES.verticalCircleTop();
+  assert.match(top, /data-support="rod"/);
+  assert.deepEqual(attrs(top, 'data-force'), ['T', 'mg']);
+  const hoop = SAMPLES.verticalCircleHoop();
+  assert.match(hoop, /data-track="inside"/);
+  assert.deepEqual(attrs(hoop, 'data-force'), ['R', 'mg']);
+});
+
+test('verticalCircle refuses bad data', () => {
+  const base = { positions: [{ angle: 0 }], ...meta('v') };
+  assert.throws(() => verticalCircle({ ...base, support: 'chain' }), /support is one of/);
+  assert.throws(() => verticalCircle({ ...base, positions: [] }), /one to four/);
+  assert.throws(() => verticalCircle({ ...base, positions: [{ angle: 200 }] }), /0 to 180/);
+  assert.throws(() => verticalCircle({ ...base, positions: [{ angle: 10 }, { angle: 10 }] }), /two positions/);
+  assert.throws(() => verticalCircle({ ...base, positions: [{ angle: 0, forces: [{ label: 'R', along: 'outward' }] }] }), /a string draws forces/);
+  assert.throws(() => verticalCircle({ ...base, positions: [{ angle: 30, angleLabel: 'a' }, { angle: 60, angleLabel: 'b' }] }), /one position only/);
+  assert.throws(() => verticalCircle({ ...base, levels: { from: 0, to: 90, label: 'h' } }), /two different positions/);
+  assert.throws(() => verticalCircle({ ...base, title: '' }), /title/);
+});
+
+test('obliqueImpact draws the paths before and after at their angles from the surface, with component legs and angle marks', () => {
+  const svg = SAMPLES.obliqueImpact();
+  assert.match(svg, /data-figure="obliqueImpact" data-kind="surface" data-slope="0" data-approach-angle="50" data-rebound-angle="30"/);
+  assert.match(svg, /data-path="approach" data-angle="50" data-label="8 m s\^-1"/);
+  assert.match(svg, /data-path="rebound" data-angle="30" data-label="v"/);
+  assert.equal(attrs(svg, 'data-component').length, 4, 'two legs for each path');
+  assert.deepEqual(attrs(svg, 'data-label-of').filter((name) => /-(along|perpendicular)$/.test(name)), ['approach-along', 'approach-perpendicular', 'rebound-perpendicular'], 'a null leg label is drawn unlabelled');
+  assert.deepEqual(attrs(svg, 'data-angle-mark'), ['approach', 'rebound']);
+  // the drawn directions are the data: the approach arrow comes down at 50 degrees, the rebound leaves at 30
+  const direction = (name) => {
+    const [x1, y1, x2, y2] = new RegExp(`data-path="${name}"[^>]*><line[^>]*x1="([^"]+)" y1="([^"]+)" x2="([^"]+)" y2="([^"]+)"`).exec(svg).slice(1).map(Number);
+    return (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI; // degrees below the surface, the page's y running down
+  };
+  assert.ok(Math.abs(direction('approach') - 50) < 0.01, 'the approach goes down at 50 degrees to the surface');
+  assert.ok(Math.abs(direction('rebound') + 30) < 0.01, 'the rebound goes up at 30 degrees to the surface');
+  assert.match(svg, /data-key="velocity"[\s\S]*data-key="component"/);
+});
+
+test('obliqueImpact tilts the surface for a slope, and draws a corner off two cushions from the coefficients', () => {
+  const slope = SAMPLES.obliqueImpactSlope();
+  assert.match(slope, /data-slope="30" data-approach-angle="60" data-rebound-angle="40"/);
+  assert.match(slope, /data-horizontal="true"/);
+  assert.match(slope, /data-label-of="slope"[^>]*>30°</);
+  assert.doesNotMatch(slope, /data-component/);
+  const corner = SAMPLES.obliqueImpactCorner();
+  assert.match(corner, /data-kind="corner" data-approach-angle="35" data-restitution="0.6,0.9"/);
+  assert.deepEqual(attrs(corner, 'data-path'), ['approach', 'after-first', 'after-second']);
+  assert.deepEqual(attrs(corner, 'data-cushion'), ['first', 'second']);
+  const question = obliqueImpact({ slope: 20, slopeLabel: '20°', approach: { angle: 70, label: '7 m s^-1' }, ...meta('q') });
+  assert.doesNotMatch(question, /data-angle-mark|data-path="rebound"/);
+});
+
+test('obliqueImpact refuses bad data', () => {
+  const approach = { angle: 40, label: 'u' };
+  assert.throws(() => obliqueImpact({ kind: 'spheres', approach, ...meta('x') }), /kind is surface or corner/);
+  assert.throws(() => obliqueImpact({ ...meta('x') }), /needs the approach/);
+  assert.throws(() => obliqueImpact({ approach: { angle: 90, label: 'u' }, ...meta('x') }), /between 0 and 90/);
+  assert.throws(() => obliqueImpact({ approach: { angle: 40, label: '' }, ...meta('x') }), /label/);
+  assert.throws(() => obliqueImpact({ approach, rebound: { angle: 0, label: 'v' }, ...meta('x') }), /between 0 and 90/);
+  assert.throws(() => obliqueImpact({ approach, slope: 70, ...meta('x') }), /slope is 0 to 60/);
+  assert.throws(() => obliqueImpact({ approach, slopeLabel: '10°', ...meta('x') }), /needs a slope/);
+  assert.throws(() => obliqueImpact({ approach: { ...approach, components: ['a'] }, ...meta('x') }), /along, perpendicular/);
+  assert.throws(() => obliqueImpact({ kind: 'corner', approach, restitution: [0.5], afterLabels: ['a', 'b'], ...meta('x') }), /restitution \[e1, e2\]/);
+  assert.throws(() => obliqueImpact({ kind: 'corner', approach, restitution: [0.5, 1.2], afterLabels: ['a', 'b'], ...meta('x') }), /at most 1/);
+  assert.throws(() => obliqueImpact({ kind: 'corner', approach, restitution: [0.5, 0.5], ...meta('x') }), /afterLabels/);
+  assert.throws(() => obliqueImpact({ approach, id: 'x', title: '', desc: 'd' }), /title/);
+});
+
 const PINNED = {
   lamina: '1f25aae3127cb4ae',
   laminaLine: 'ba73e50764d203c0',
+  laminaTilted: '28be1b7e4a9bdd3b',
   laminaTriangle: '6eb1a982430e8bba',
   springLine: '647caf9e3ad6b912',
   springLineSpring: 'ede3bd0f6024e398',
@@ -486,6 +582,12 @@ const PINNED = {
   momentumTriangle: 'e2d2bd9ad68bb731',
   momentumTriangleComponents: '7a8d0f4313ed340d',
   momentumTriangleTurn: '547498073c15df52',
+  verticalCircle: 'a546f29c96013063',
+  verticalCircleTop: 'f1422cb0ac42081b',
+  verticalCircleHoop: 'c95789002c201b93',
+  obliqueImpact: '720b359a6b975395',
+  obliqueImpactSlope: 'b189a5cf6c2328fb',
+  obliqueImpactCorner: 'e7394315323e10bb',
 };
 
 test('every added figure is deterministic and its output is pinned', () => {

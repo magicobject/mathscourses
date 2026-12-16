@@ -1,7 +1,7 @@
 // One sample of each figure the Further Mechanics library adds (src/book/fmech/figure-lib.mjs), shared by the unit
 // test (test-unit/fmech-figures.test.mjs) and the browser spec (test/fmech-figures.spec.ts). A kind added in a later
 // batch adds its samples here before any page uses it (docs/further-mechanics-plan.md, stage E3).
-import { collisionLine, energyBars, forceGraph, circleFromAbove, conicalPendulum, lamina, springLine, momentumTriangle } from '../../src/book/fmech/figure-lib.mjs';
+import { collisionLine, energyBars, forceGraph, circleFromAbove, conicalPendulum, lamina, springLine, momentumTriangle, verticalCircle, obliqueImpact } from '../../src/book/fmech/figure-lib.mjs';
 
 const meta = (id) => ({ id, title: 'A figure', desc: 'What it shows, in words.' });
 
@@ -196,6 +196,14 @@ export const SAMPLES = {
     marks: [{ at: [-1.5, 0], label: 'G', side: 'above' }],
     ...meta('ll'),
   }),
+  laminaTilted: () => lamina({
+    axes: { xmin: 0, xmax: 6, ymin: 0, ymax: 6, hidden: true },
+    shapes: [{ kind: 'polygon', points: [[1, 1], [5, 2], [4.5, 4], [0.5, 3]], style: 'lamina' }],
+    lines: [[[1, 1], [2.5, 0.2]]],
+    particles: [{ at: [1, 1], label: 'A', side: 'left' }],
+    marks: [{ at: [2.75, 2.5], label: 'G' }],
+    ...meta('lg'),
+  }),
   laminaTriangle: () => lamina({
     axes: { xmin: 0, xmax: 8, ymin: 0, ymax: 6, step: 2, xLabel: 'x (m)', yLabel: 'y (m)' },
     shapes: [{ kind: 'triangle', points: [[0, 0], [8, 0], [4, 6]], style: 'lamina' }],
@@ -275,5 +283,46 @@ export const SAMPLES = {
     step: 3,
     hideTickLabels: true,
     ...meta('mn'),
+  }),
+  verticalCircle: () => verticalCircle({
+    support: 'string',
+    radiusLabel: 'r',
+    positions: [
+      { angle: 0, label: 'A', speedLabel: 'u', forces: [{ label: 'T', along: 'centre' }, { label: 'mg', along: 'weight' }] },
+      { angle: 60, label: 'B', angleLabel: 'θ', speedLabel: 'v' },
+    ],
+    levels: { from: 0, to: 60, label: 'r(1 - cos θ)' },
+    ...meta('vc'),
+  }),
+  verticalCircleTop: () => verticalCircle({
+    support: 'rod',
+    radiusLabel: '0.5 m',
+    positions: [{ angle: 180, speedLabel: '2 m s^-1', forces: [{ label: 'T', along: 'centre' }, { label: 'mg', along: 'weight' }] }],
+    ...meta('vt'),
+  }),
+  verticalCircleHoop: () => verticalCircle({
+    support: 'inside',
+    radiusLabel: '1.2 m',
+    positions: [{ angle: 135, angleLabel: '135°', speedLabel: 'v', forces: [{ label: 'R', along: 'centre' }, { label: 'mg', along: 'weight' }] }],
+    ...meta('vh'),
+  }),
+  obliqueImpact: () => obliqueImpact({
+    approach: { angle: 50, label: '8 m s^-1', angleLabel: 'α', components: ['u cos α', 'u sin α'] },
+    rebound: { angle: 30, label: 'v', angleLabel: 'β', components: [null, 'e u sin α'] },
+    ...meta('oi'),
+  }),
+  obliqueImpactSlope: () => obliqueImpact({
+    slope: 30,
+    slopeLabel: '30°',
+    approach: { angle: 60, label: '5 m s^-1', angleLabel: '60°' },
+    rebound: { angle: 40, label: 'v', angleLabel: 'β' },
+    ...meta('os'),
+  }),
+  obliqueImpactCorner: () => obliqueImpact({
+    kind: 'corner',
+    approach: { angle: 35, label: 'u', angleLabel: 'α' },
+    restitution: [0.6, 0.9],
+    afterLabels: ['v_1', 'v_2'],
+    ...meta('oc'),
   }),
 };
