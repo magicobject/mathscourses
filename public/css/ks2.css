@@ -418,3 +418,30 @@ body:has(main.ks2) .to-top { bottom: 14px; }
   .ks2 .ks2-earned { gap: .5rem; font-size: 1.1rem; }
   .ks2 .ks2-earned p, .ks2 .ks2-sticker-panel p { margin: .1rem 0; }
 }
+
+/* ---- The Challenge section and the "Explain it to the duck" clue (owner's request, 16 Dec 2026). Contrast, computed (WCAG),
+   also in docs/ks2-design.md:
+   - "Challenge" heading in the year accent on the year tint: light 4.61 (Y4, lowest) to 5.84 (Y6); dark 7.19 (Y3) to 7.84 (Y4).
+     It is large text (3:1 needed), and clears 4.5:1 too.
+   - "Extra hard" badge, paper on the year accent: light #ffffff 5.38 (Y4) to 7.36 (Y6), cream reading tint #fdf1d6 4.80 (Y4);
+     dark #15131f 8.35 (Y6) to 10.02 (Y4).
+   - The note, ink on paper: 16.82 light, 15.00 on the cream reading tint, 16.59 dark.
+   - The section's accent borders on the tint (UI, 3:1 needed): 4.61 or more light, 7.19 or more dark.
+   - The duck icon is decorative (aria-hidden): yellow #ffd23f with a #3b2a00 outline (12.87 on the light clue box #fff7d6);
+     in dark mode the yellow body on the clue box #33290d is 9.94. ---- */
+.ks2 .ks2-challenge { border-top: 6px solid var(--acc); border-bottom: 6px solid var(--acc); }
+.ks2 .ks2-challenge h2 { color: var(--acc); }
+.ks2 .ks2-challenge h2::before { content: none; }
+.ks2 .ks2-challenge-note { margin: .25rem 0 1.25rem; padding: .6rem 1rem; color: var(--ks2-ink); background: var(--ks2-paper);
+  border-left: 6px solid var(--acc); border-radius: .5rem; font-size: 1.1rem; }
+.ks2 .ks2-challenge-badge { display: inline-flex; align-items: center; gap: .35rem; margin-right: .35rem; padding: .1rem .7rem;
+  border-radius: 999px; background: var(--acc); color: var(--ks2-paper); font-weight: 800; white-space: nowrap; }
+.ks2 .ks2-challenge-icon { width: 1.1em; height: 1.1em; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2;
+  stroke-linejoin: round; stroke-linecap: round; }
+.ks2 .duck-title { display: flex; align-items: center; gap: .5rem; }
+.ks2 .duck-icon { width: 3rem; height: auto; flex: none; }
+.ks2 .duck-icon .duck-body { fill: #ffd23f; stroke: #3b2a00; stroke-width: 2; stroke-linejoin: round; }
+.ks2 .duck-icon .duck-beak { fill: #f08a24; stroke: #3b2a00; stroke-width: 2; stroke-linejoin: round; }
+.ks2 .duck-icon .duck-eye { fill: #3b2a00; }
+.ks2 .duck-icon .duck-wing { fill: #ffc21a; stroke: #3b2a00; stroke-width: 1.6; stroke-linejoin: round; }
+@media print { .ks2 .ks2-challenge-note { border: 2px solid #000; } }

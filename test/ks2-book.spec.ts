@@ -4,6 +4,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
+import { KS2_PRAISE } from '../public/js/book-praise.mjs';
 
 const ROOT = join(__dirname, '..');
 const MISSIONS = join(ROOT, 'src/book/ks2/missions');
@@ -421,7 +422,7 @@ test('hero on a phone: Start comes first and is on the first screen, then Voice,
   expect(await page.locator('.hero .ks2-start').evaluate((el) => `${getComputedStyle(el).outlineWidth} ${getComputedStyle(el).outlineColor}`)).toBe('3px rgb(255, 255, 255)');
 });
 
-test('a right answer says "Well done. Here is why:", switches Check off and leaves room for the badge', async ({ page }) => {
+test('a right answer gets warm KS2 praise ending "Here is why:", switches Check off and leaves room for the badge', async ({ page }) => {
   const id = LIVE.find((m) => hasTypedAnswer(readFileSync(join(MISSIONS, m, 'page.html'), 'utf8')));
   test.skip(!id, 'no live mission with a typed warm-up question');
   await page.setViewportSize({ width: 320, height: 800 });
@@ -429,10 +430,143 @@ test('a right answer says "Well done. Here is why:", switches Check off and leav
   const q = page.locator('.q[data-mode="value"]').filter({ has: page.locator('.q-form') }).first();
   await q.locator('.q-form input').fill((await q.getAttribute('data-answers'))!.split(';')[0].trim());
   await q.getByRole('button', { name: 'Check' }).click();
-  await expect(q.locator('.q-feedback')).toHaveText('Well done. Here is why:');
+  await expect(q.locator('.q-feedback')).toHaveText(new RegExp(` Here is why:$`));
+  expect(KS2_PRAISE['first-go'].map((line) => `${line} Here is why:`)).toContain(await q.locator('.q-feedback').textContent());
   await expect(q.locator('.btn-check')).toBeDisabled();
   expect(await q.evaluate((el) => parseFloat(getComputedStyle(el).paddingTop))).toBeGreaterThanOrEqual(32);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
+
+// Owner's request, 16 Dec 2026 (public/js/book-praise.mjs): praise only on a right answer, true to how the child got there,
+// in the polite live region and with a tick (not colour alone), and varied from one right answer to the next.
+test('praise is said only after a right answer, is true to how the child got there, and varies', async ({ page }) => {
+  await page.goto('/courses/ks2/y6-equations.html');
+  const allPraise = Object.values(KS2_PRAISE).flat();
+  const warmUp = (answer: string) => page.locator(`.q[data-answers="${answer}"]`).first();
+  const feedbackOf = (q: import('@playwright/test').Locator) => q.locator('.q-feedback');
+  const answer = async (q: import('@playwright/test').Locator, typed: string) => {
+    await q.locator('.q-form input').fill(typed);
+    await q.getByRole('button', { name: 'Check' }).click();
+  };
+
+  // A slip first: its own message, no praise, no tick.
+  const slipped = warmUp('17');
+  await answer(slipped, '35');
+  await expect(feedbackOf(slipped)).toContainText('Multiplication comes before addition');
+  for (const line of allPraise) await expect(feedbackOf(slipped)).not.toContainText(line);
+  await expect(feedbackOf(slipped)).not.toHaveClass(/\bok\b/);
+  // Then right: praise for keeping going, in the live region, with a tick drawn before it.
+  await answer(slipped, '17');
+  await expect(feedbackOf(slipped)).toHaveText(/Here is why:$/);
+  await expect(feedbackOf(slipped)).toHaveClass(/\bok\b/);
+  await expect(feedbackOf(slipped)).toHaveAttribute('aria-live', 'polite');
+  expect(KS2_PRAISE['after-a-slip'].map((line) => `${line} Here is why:`)).toContain(await feedbackOf(slipped).textContent());
+  expect(await feedbackOf(slipped).evaluate((el) => getComputedStyle(el, '::before').content)).toContain('✓');
+
+  // A clue opened, then right: praise for using the clues.
+  const withClue = warmUp('12');
+  await withClue.getByRole('button', { name: 'Give me a clue' }).click();
+  await answer(withClue, '12');
+  await expect(feedbackOf(withClue)).toHaveText(/Here is why:$/);
+  expect(KS2_PRAISE['after-clues'].map((line) => `${line} Here is why:`)).toContain(await feedbackOf(withClue).textContent());
+
+  // Two clean right answers in a row: first-go praise, and not the same line twice.
+  const clean = warmUp('6');
+  await answer(clean, '6');
+  await expect(feedbackOf(clean)).toHaveText(/Here is why:$/);
+  const firstLine = await feedbackOf(clean).textContent();
+  expect(KS2_PRAISE['first-go'].map((line) => `${line} Here is why:`)).toContain(firstLine);
+  const next = page.locator('.q').nth(3);
+  await answer(next, (await next.getAttribute('data-answers'))!.split(';')[0].trim());
+  await expect(feedbackOf(next)).toHaveText(/Here is why:$/);
+  const secondLine = await feedbackOf(next).textContent();
+  expect(KS2_PRAISE['first-go'].map((line) => `${line} Here is why:`)).toContain(secondLine);
+  expect(secondLine).not.toBe(firstLine);
+});
+
+// Owner's request, 16 Dec 2026: every KS2 clue ladder ends with "Explain it to the duck" (public/js/book.mjs). The written
+// clues are all kept before it, and it replaces the "think it through" and "show a friend" steps the other books have.
+test('the last clue on a KS2 question is "Explain it to the duck", after every written clue', async ({ page }) => {
+  await page.goto('/courses/ks2/y6-equations.html');
+  const q = page.locator('.q', { hasText: 'How many pairs have 3x + 2y = 26?' });
+  const help = q.locator('.btn-stuck');
+  for (let i = 0; i < 3; i += 1) await help.click();
+  const rungs = q.locator('.rungs li');
+  await expect(rungs).toHaveCount(3);
+  await expect(rungs.nth(0)).toContainText('subtract 2y from both sides');
+  await expect(rungs.nth(1)).toContainText('largest x so that 3x is less than 26');
+  await expect(rungs.nth(2)).toContainText('Put the two clues together');
+  await expect(help).toHaveText('Another clue');
+  await help.click();
+  const duck = rungs.nth(3);
+  await expect(duck).toHaveClass(/duck-rung/);
+  await expect(duck.locator('.sr-only').first()).toHaveText('Clue D: ');
+  await expect(duck.locator('.duck-title')).toContainText('Explain it to the duck');
+  await expect(duck).toContainText('out loud to a rubber duck');
+  await expect(duck).toContainText('a grown-up or another student');
+  const icon = duck.locator('svg.duck-icon');
+  await expect(icon).toBeVisible();
+  await expect(icon).toHaveAttribute('aria-hidden', 'true');
+  await expect(icon.locator('title')).toHaveCount(0);
+  await expect(q.locator('.ask-rung')).toHaveCount(0);
+  await expect(help).toHaveText('Show me the answer');
+  await help.click();
+  await expect(q.locator('.solution')).toBeVisible();
+
+  // A question with one written clue still ends with the duck, as Clue B.
+  // (The page takes the written ladder out when it builds the clues, so the question is found from its source.)
+  const source = readFileSync(join(MISSIONS, 'y3-compare-order', 'page.html'), 'utf8').split('<div class="q"').slice(1);
+  const oneClueNumber = source.findIndex((q) => (q.match(/<ol class="ladder">[\s\S]*?<\/ol>/)?.[0].match(/<li[ >]/g) ?? []).length === 1) + 1;
+  expect(oneClueNumber).toBeGreaterThan(0);
+  await page.goto('/courses/ks2/y3-compare-order.html');
+  const oneClue = page.locator(`.q[data-qid="y3-compare-order-${oneClueNumber}"]`);
+  await oneClue.locator('.btn-stuck').click();
+  await oneClue.locator('.btn-stuck').click();
+  await expect(oneClue.locator('.rungs li')).toHaveCount(2);
+  await expect(oneClue.locator('.rungs li').last()).toHaveClass(/duck-rung/);
+  await expect(oneClue.locator('.rungs li .sr-only').last()).toHaveText('Clue B: ');
+  await expect(oneClue.locator('.btn-stuck')).toHaveText('Show me the answer');
+});
+
+test('the Challenge section stands out in words and colour, light and dark, at 320px, and passes axe with the duck and praise showing', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  for (const scheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.goto('/courses/ks2/y6-equations.html');
+    const challenge = page.locator('section.ks2-challenge[data-challenge]');
+    await expect(challenge).toHaveCount(1);
+    await expect(challenge.getByRole('heading', { level: 2 })).toHaveText('Challenge');
+    const note = challenge.locator('.ks2-challenge-note');
+    await expect(note).toBeVisible();
+    await expect(note).toContainText('Extra hard These are genuinely tricky. Take your time: it is fine to need the clues.');
+    // The badge and the note are text on a solid colour: work out their contrast from the page's own colours.
+    const ratios = await challenge.evaluate((section) => {
+      const rgb = (css: string) => (css.match(/\d+(\.\d+)?/g) ?? []).slice(0, 3).map(Number);
+      const lum = ([r, g, b]: number[]) => {
+        const [R, G, B] = [r, g, b].map((v) => { const c = v / 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; });
+        return 0.2126 * R + 0.7152 * G + 0.0722 * B;
+      };
+      const ratio = (a: string, b: string) => { const [x, y] = [lum(rgb(a)), lum(rgb(b))].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+      const badge = getComputedStyle(section.querySelector('.ks2-challenge-badge')!);
+      const note = getComputedStyle(section.querySelector('.ks2-challenge-note')!);
+      const heading = getComputedStyle(section.querySelector('h2')!);
+      const sectionStyle = getComputedStyle(section);
+      return { badge: ratio(badge.color, badge.backgroundColor), note: ratio(note.color, note.backgroundColor), heading: ratio(heading.color, sectionStyle.backgroundColor) };
+    });
+    expect(ratios.badge, `${scheme} badge`).toBeGreaterThanOrEqual(4.5);
+    expect(ratios.note, `${scheme} note`).toBeGreaterThanOrEqual(4.5);
+    expect(ratios.heading, `${scheme} heading`).toBeGreaterThanOrEqual(4.5);
+    // Open the duck on the last Challenge question and answer a warm-up right, then check axe and the width.
+    const q = challenge.locator('.q').last();
+    for (let i = 0; i < 4; i += 1) await q.locator('.btn-stuck').click();
+    await expect(q.locator('.duck-rung')).toBeVisible();
+    const warmUp = page.locator('.q[data-answers="17"]').first();
+    await warmUp.locator('.q-form input').fill('17');
+    await warmUp.getByRole('button', { name: 'Check' }).click();
+    await expect(warmUp.locator('.q-feedback')).toHaveText(/Here is why:$/);
+    expect(await axe(page), scheme).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), `${scheme}: no sideways scroll`).toBeLessThanOrEqual(320);
+  }
 });
 
 test('tool instructions are readable and not repeated by the page; the number line marker never covers a label', async ({ page }) => {
