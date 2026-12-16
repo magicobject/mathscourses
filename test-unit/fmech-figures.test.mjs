@@ -7,7 +7,7 @@ import { createHash } from 'node:crypto';
 import { FIGURES as OBLIQUE_FIGURES } from '../src/book/fmech/figures/oblique-impact-surface.mjs';
 import * as fmech from '../src/book/fmech/figure-lib.mjs';
 import * as mech from '../src/book/mech/figure-lib.mjs';
-import { collisionLine, energyBars, forceGraph, circleFromAbove, conicalPendulum, ENERGY_KINDS, momentumTriangle, springLine , lamina, verticalCircle, verticalOutcomes, obliqueImpact, referenceCircle } from '../src/book/fmech/figure-lib.mjs';
+import { collisionLine, energyBars, forceGraph, circleFromAbove, conicalPendulum, ENERGY_KINDS, momentumTriangle, springLine , lamina, verticalCircle, verticalOutcomes, obliqueImpact, referenceCircle, planetLine } from '../src/book/fmech/figure-lib.mjs';
 import { SAMPLES } from '../test/support/fmech-figure-samples.mjs';
 
 const meta = (id) => ({ id, title: 'A figure', desc: 'What it shows, in words.' });
@@ -696,6 +696,8 @@ const PINNED = {
   obliqueImpactSpheres: 'cf31958915dba63b',
   referenceCircle: '35e832fc2b5a286d',
   referenceCircleSweep: 'f2247a162eb3a9a3',
+  planetLine: '562d24565d16ce39',
+  planetLineRising: '9ea23b384cac0975',
 };
 
 test('referenceCircle draws the point, its shadow at a cos(angle), the radius and the arrows: velocity dashed, accelerations dotted', () => {
@@ -734,6 +736,32 @@ test('referenceCircle refuses bad data', () => {
   assert.throws(() => referenceCircle({ ...base, points: [{ angle: 85 }], arrows: { shadow: 'x' } }), /too short/);
   assert.throws(() => referenceCircle({ ...base, endLabels: ['-a'] }), /\[left, right\]/);
   assert.throws(() => referenceCircle({ ...base, title: '' }), /title/);
+});
+
+test('planetLine puts each body at its distance in planet radii, the pull solid towards O and the velocity dashed', () => {
+  const svg = SAMPLES.planetLine();
+  assert.match(svg, /data-figure="planetLine" data-bodies="3"/);
+  const centre = Number(/<circle class="body-particle" cx="([\d.]+)"[^>]*data-point="centre"/.exec(svg)[1]);
+  const radius = Number(/<circle class="body-block"[^>]* r="([\d.]+)" data-planet/.exec(svg)[1]);
+  const particle = Number(/<circle class="body-particle" cx="([\d.]+)"[^>]*data-point="particle"/.exec(svg)[1]);
+  assert.equal(particle - centre, 3 * radius, 'the body is 3 radii from O');
+  assert.match(svg, /data-kind="force" data-direction="centre" data-force="k\/x\^2"/);
+  assert.match(svg, /data-distance="x"/);
+  assert.match(svg, /data-positive="out"/);
+  const rising = SAMPLES.planetLineRising();
+  assert.equal((rising.match(/data-kind="velocity" data-direction="out"/g) ?? []).length, 2);
+  assert.match(rising, /velocity-arrow/, 'velocities dashed');
+});
+
+test('planetLine refuses bad data', () => {
+  const base = { bodies: [{ at: 2 }], id: 'p', title: 'A figure', desc: 'In words.' };
+  assert.throws(() => planetLine({ ...base, bodies: [] }), /one or two bodies/);
+  assert.throws(() => planetLine({ ...base, bodies: [{ at: 0.5 }] }), /on or outside the surface/);
+  assert.throws(() => planetLine({ ...base, bodies: [{ at: 9 }] }), /on or outside the surface/);
+  assert.throws(() => planetLine({ ...base, bodies: [{ at: 2 }, { at: 3 }] }), /2\.2 planet radii/);
+  assert.throws(() => planetLine({ ...base, bodies: [{ at: 2, velocity: { label: 'v', direction: 'up' } }] }), /"out" or "in"/);
+  assert.throws(() => planetLine({ ...base, radiusLabel: '' }), /radius/);
+  assert.throws(() => planetLine({ ...base, title: '' }), /title/);
 });
 
 test('every added figure is deterministic and its output is pinned', () => {

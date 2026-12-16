@@ -25,6 +25,8 @@
 //
 //   referenceCircle({ points, sweep, arrows, ... })        a point going round a circle and its shadow on the diameter, with
 //                                                          the angle turned between two points (simple-harmonic-motion)
+//   planetLine({ radiusLabel, bodies })                     a planet and a particle on a line through its centre, the
+//                                                          pull towards O and the distance from O (gravitation)
 //   verticalOutcomes({ panels })                           three panels side by side: a particle on a string oscillates, goes
 //                                                          slack or goes all the way round (leaving-the-circle)
 //
@@ -367,12 +369,13 @@ const FORCE_GRAPH_AXES = Object.freeze({
  * against: 'time' (the default), 'distance' or 'speed' (the driving force P/v falling as the speed rises, with a
  * resistance line to meet: give `curve` and `domain` instead of `points`, and `lineLabel` with `second` to name two
  * lines, exactly as motionGraph does). forceName is the letter on the vertical axis (default F; a page about a string's
- * tension passes T). xUnit overrides the unit of the horizontal axis (for example 'ms').
+ * tension passes T). xUnit overrides the unit of the horizontal axis (for example 'ms'); rightMargin (as motionGraph)
+ * leaves more room for a longer axis label.
  */
-export function forceGraph({ against = 'time', forceName = 'F', xUnit, points, curve, domain, x, y, shade = null, marks = [], lineLabel = '', labelAt = {}, second = null, hideTickLabels = {}, id, title, desc }) {
+export function forceGraph({ against = 'time', forceName = 'F', xUnit, points, curve, domain, x, y, shade = null, marks = [], lineLabel = '', labelAt = {}, second = null, hideTickLabels = {}, rightMargin, id, title, desc }) {
   if (!(against in FORCE_GRAPH_AXES)) throw new Error(`forceGraph: against is "time", "distance" or "speed", not "${against}"`);
   const axis = FORCE_GRAPH_AXES[against];
-  const svg = motionGraph({ kind: 'velocity-time', yName: forceName, yUnit: 'N', xName: axis.xName, xUnit: xUnit ?? axis.xUnit, points, curve, domain, x, y, shade, marks, lineLabel, labelAt, second, hideTickLabels, tickHalo: true, rightMargin: against === 'speed' ? 150 : undefined, id, title, desc });
+  const svg = motionGraph({ kind: 'velocity-time', yName: forceName, yUnit: 'N', xName: axis.xName, xUnit: xUnit ?? axis.xUnit, points, curve, domain, x, y, shade, marks, lineLabel, labelAt, second, hideTickLabels, tickHalo: true, rightMargin: rightMargin ?? (against === 'speed' ? 150 : undefined), id, title, desc });
   return svg.replace('data-figure="motionGraph"', 'data-figure="forceGraph"').replaceAll('data-kind="velocity-time"', `data-kind="force-${against}"`);
 }
 
@@ -1874,4 +1877,82 @@ function obliqueSpheres({ spheres, id, title, desc }) {
   const angles = (row) => spheres.map((sphere) => (sphere[row] === null ? 'rest' : num(sphere[row].angle))).join(',');
   const data = ` data-kind="spheres" data-before="${angles('before')}"${hasAfter[0] ? ` data-after="${angles('after')}"` : ''}`;
   return wrap('obliqueImpact', { id, title, desc }, WIDTH, keyY + 22, parts.join('') + key, data);
+}
+
+// ---------- planetLine ----------
+
+const PLANET_CENTRE_X = 120;
+const PLANET_CENTRE_Y = 210;
+const PLANET_RADIUS = 76; // drawing units for one planet radius
+const PLANET_LINE_END = 690;
+const PLANET_MAX_DISTANCE = (PLANET_LINE_END - 40 - PLANET_CENTRE_X) / PLANET_RADIUS;
+const PLANET_ARROW = 84;
+const PLANET_HEIGHT = 440;
+
+/**
+ * A planet and a particle on a straight line through its centre (docs/further-mechanics-plan.md, `gravitation`): the
+ * planet is a circle with its centre O marked and its radius labelled, the line runs from O out to the right, and each
+ * body sits on it at a distance from O given in planet radii, so the picture's proportions come from the data. The
+ * positive direction (away from O) is drawn at the top. The pull of the planet is a solid force arrow towards O; a
+ * velocity is a dashed arrow along the line. Each distance from O is a dimension line under the line.
+ *
+ * radiusLabel: text on the planet's radius ("R", "3.4 × 10^6 m").
+ * bodies:      one or two: [{ at, label?, distanceLabel?, force?, velocity? }]. `at` is the distance from O in planet
+ *              radii (1 is on the surface, at most about 6.9). distanceLabel names the dimension line from O (null or
+ *              left out: none). force is the text on the pull towards O; velocity is { label, direction: 'out' | 'in' }.
+ */
+export function planetLine({ radiusLabel = 'R', bodies, id, title, desc }) {
+  requireMeta('planetLine', { id, title, desc });
+  requireLabel('planetLine', 'the radius', radiusLabel);
+  if (!Array.isArray(bodies) || bodies.length < 1 || bodies.length > 2) throw new Error('planetLine: give one or two bodies');
+  for (const body of bodies) {
+    requireNumbers('planetLine', { at: body.at });
+    if (!(body.at >= 1 && body.at <= PLANET_MAX_DISTANCE)) throw new Error(`planetLine: a body is 1 to ${PLANET_MAX_DISTANCE.toFixed(1)} planet radii from O (on or outside the surface), not ${body.at}`);
+    for (const key of ['label', 'distanceLabel', 'force']) if (body[key] !== undefined && body[key] !== null) requireLabel('planetLine', key, body[key]);
+    if (body.velocity !== undefined && body.velocity !== null) {
+      requireLabel('planetLine', 'a velocity', body.velocity.label);
+      if (!['out', 'in'].includes(body.velocity.direction)) throw new Error(`planetLine: a velocity points "out" or "in", not "${body.velocity.direction}"`);
+    }
+  }
+  if (bodies.length === 2 && Math.abs(bodies[0].at - bodies[1].at) < 2.2) throw new Error('planetLine: two bodies need at least 2.2 planet radii between them, so their arrows do not overlap');
+
+  const [cx, cy, r] = [PLANET_CENTRE_X, PLANET_CENTRE_Y, PLANET_RADIUS];
+  const parts = [];
+  // the positive direction, away from O
+  parts.push(`<g class="positive-direction" data-positive="out"><line class="axis" x1="300" y1="34" x2="410" y2="34"/>`
+    + `<polygon class="arrowhead" points="422,34 408,26 408,42"/><text class="svg-t small" x="434" y="42" text-anchor="start">positive direction</text></g>`);
+  parts.push(`<circle class="body-block" cx="${cx}" cy="${cy}" r="${r}" data-planet="planet"/>`);
+  parts.push(`<line class="axis" data-line="through-centre" x1="${cx}" y1="${cy}" x2="${PLANET_LINE_END}" y2="${cy}"/>`);
+  parts.push(`<circle class="body-particle" cx="${cx}" cy="${cy}" r="5" data-point="centre"/><text class="svg-t small" x="${cx - 12}" y="${cy + 30}" text-anchor="end">O</text>`);
+  const [rx, ry] = pointAt(cx, cy, r, 125);
+  const [lx, ly] = pointAt(cx, cy, r * 0.55, 160);
+  parts.push(`<g class="radius" data-radius="${esc(radiusLabel)}"><line class="axis" x1="${cx}" y1="${cy}" x2="${fmt(rx)}" y2="${fmt(ry)}"/><text class="svg-t small" x="${fmt(lx)}" y="${fmt(ly)}" text-anchor="middle">${label(radiusLabel)}</text></g>`);
+  const kinds = [];
+  bodies.forEach((body, index) => {
+    const px = cx + body.at * r;
+    const group = [`<circle class="body-particle" cx="${fmt(px)}" cy="${cy}" r="10" data-point="particle"/>`];
+    if (body.label !== undefined && body.label !== null) group.push(`<text class="svg-t" x="${fmt(px)}" y="${cy - 22}" text-anchor="middle">${label(body.label)}</text>`);
+    if (body.force !== undefined && body.force !== null) {
+      const tip = Math.max(px - 14 - PLANET_ARROW, cx + r + 6);
+      group.push(arrowSvg(px - 14, cy, tip, cy, { kind: 'force', data: ` data-kind="force" data-direction="centre" data-force="${esc(body.force)}"` })
+        + `<text class="svg-t alt" x="${fmt((px - 14 + tip) / 2)}" y="${cy + 34}" text-anchor="middle">${label(body.force)}</text>`);
+      if (!kinds.includes('force')) kinds.push('force');
+    }
+    if (body.velocity !== undefined && body.velocity !== null) {
+      const y = cy - 60;
+      const [from, to] = body.velocity.direction === 'out' ? [px, px + PLANET_ARROW] : [px, px - PLANET_ARROW];
+      group.push(arrowSvg(from, y, to, y, { kind: 'velocity', data: ` data-kind="velocity" data-direction="${body.velocity.direction}" data-velocity="${esc(body.velocity.label)}"` })
+        + `<text class="svg-t alt" x="${fmt(to + (body.velocity.direction === 'out' ? 12 : -12))}" y="${y + 8}" text-anchor="${body.velocity.direction === 'out' ? 'start' : 'end'}">${label(body.velocity.label)}</text>`);
+      if (!kinds.includes('velocity')) kinds.push('velocity');
+    }
+    if (body.distanceLabel !== undefined && body.distanceLabel !== null) {
+      const y = cy + 116 + index * 48;
+      group.push(`<g class="dimension" data-distance="${esc(body.distanceLabel)}"><line class="axis" x1="${cx}" y1="${y}" x2="${fmt(px)}" y2="${y}"/>`
+        + `<line class="tick" x1="${cx}" y1="${y - 8}" x2="${cx}" y2="${y + 8}"/><line class="tick" x1="${fmt(px)}" y1="${y - 8}" x2="${fmt(px)}" y2="${y + 8}"/>`
+        + `<text class="svg-t small" x="${fmt((cx + px) / 2)}" y="${y - 10}" text-anchor="middle">${label(body.distanceLabel)}</text></g>`);
+    }
+    parts.push(`<g class="planet-body" data-index="${index}" data-at="${num(body.at)}">${group.join('')}</g>`);
+  });
+  if (kinds.length > 0) parts.push(keySvg(kinds, PLANET_HEIGHT - 16));
+  return wrap('planetLine', { id, title, desc }, WIDTH, PLANET_HEIGHT, parts.join(''), ` data-bodies="${bodies.map((body) => num(body.at)).join(',')}"`);
 }

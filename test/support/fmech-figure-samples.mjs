@@ -1,7 +1,7 @@
 // One sample of each figure the Further Mechanics library adds (src/book/fmech/figure-lib.mjs), shared by the unit
 // test (test-unit/fmech-figures.test.mjs) and the browser spec (test/fmech-figures.spec.ts). A kind added in a later
 // batch adds its samples here before any page uses it (docs/further-mechanics-plan.md, stage E3).
-import { collisionLine, energyBars, forceGraph, circleFromAbove, conicalPendulum, lamina, springLine, momentumTriangle, verticalCircle, verticalOutcomes, obliqueImpact, referenceCircle } from '../../src/book/fmech/figure-lib.mjs';
+import { collisionLine, energyBars, forceGraph, circleFromAbove, conicalPendulum, lamina, springLine, momentumTriangle, verticalCircle, verticalOutcomes, obliqueImpact, referenceCircle, planetLine } from '../../src/book/fmech/figure-lib.mjs';
 
 const meta = (id) => ({ id, title: 'A figure', desc: 'What it shows, in words.' });
 
@@ -362,5 +362,13 @@ export const SAMPLES = {
     endLabels: ['-0.5', '0.5'],
     sweep: { label: 'angle turned' },
     ...meta('rs'),
+  }),
+  planetLine: () => planetLine({
+    bodies: [{ at: 3, label: 'A', distanceLabel: 'x', force: 'k/x^2' }],
+    ...meta('pl'),
+  }),
+  planetLineRising: () => planetLine({
+    bodies: [{ at: 1, velocity: { label: 'u', direction: 'out' } }, { at: 4.4, distanceLabel: 'x', force: 'mgR^2/x^2', velocity: { label: 'v', direction: 'out' } }],
+    ...meta('pr'),
   }),
 };
