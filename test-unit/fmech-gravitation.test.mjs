@@ -255,7 +255,7 @@ test('every exam part has one mark-scheme line per mark, and the four questions 
 test('the optional orbit lesson feeds no mixed review or exam question', () => {
   const after = page.slice(page.indexOf('<h2>Check your knowledge: mixed review</h2>'));
   assert.doesNotMatch(after.slice(0, after.indexOf('<h2>Modelling assumptions</h2>')), /orbit/i);
-  assert.match(page, /<h2>7\. Circular orbits \[check your own board\]<\/h2>\s*<p class="muted"><b>Boards\.<\/b>/);
+  assert.match(page, /<h2>7\. Circular orbits<\/h2>\s*<p class="muted"><b>Boards\.<\/b>/);
 });
 
 test('every multiple-choice question has one right option and a reason on each wrong one', () => {

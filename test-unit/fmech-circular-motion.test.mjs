@@ -248,8 +248,9 @@ test('the page keeps its two words apart: the period is never written with the l
 });
 
 test('the just-enough box is the one place the page uses the word "just"', () => {
-  assert.equal([...page.matchAll(/class="key just-enough"/g)].length, 1);
+  assert.equal([...page.matchAll(/class="key just-enough"/g)].length, 2);
   assert.match(page, /<b>Just enough of radians\.<\/b>/);
+  assert.match(page, /<b>Just enough of limiting friction\.<\/b>/);
 });
 
 test('every ladder says what to do and prints no evaluated number', () => {

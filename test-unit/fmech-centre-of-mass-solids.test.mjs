@@ -96,7 +96,7 @@ const CASES = [
   { q: 'the line y = 0.75x', keys: [solid((x) => 0.75 * x, 0, 8).xBar], wrongs: [laminaXBar((x) => 0.75 * x, 0, 8)], sigWrongs: true },
   { q: 'is 3 centimetres above its base', keys: [solve(coneCentreAboveBase, 3, 1, 100)], wrongs: [9] },
   // lesson 5
-  { q: 'radius 12 centimetres', keys: [hemisphereCentre(12)], wrongs: [(4 * 12) / (3 * Math.PI), 12 - hemisphereCentre(12)], sigWrongs: true },
+  { q: 'hemisphere has radius 12 centimetres', keys: [hemisphereCentre(12)], wrongs: [(4 * 12) / (3 * Math.PI), 12 - hemisphereCentre(12)], sigWrongs: true },
   { q: 'radius 8 centimetres rests', keys: [8 - hemisphereCentre(8)], wrongs: [hemisphereCentre(8)] },
   { q: 'a slice of a sphere of radius 4', keys: [solid((x) => Math.sqrt(Math.max(0, 16 - x * x)), 0, 3).xBar], sig: true, wrongs: [1.5] },
   // lesson 6
@@ -106,7 +106,7 @@ const CASES = [
   // lesson 7
   { q: 'cylindrical hole', keys: [balance([[cylinder(4, 10), 5], [-cylinder(2, 5), 7.5]])], sig: true, wrongs: [(cylinder(4, 10) * 5 + cylinder(2, 5) * 7.5) / (cylinder(4, 10) - cylinder(2, 5))] },
   { q: 'four times as dense', keys: [balance([[cylinder(3, 4), 2], [4 * hemisphere(3), 4 + hemisphereCentre(3)]])], sig: true, wrongs: [balance([[cylinder(3, 4), 2], [hemisphere(3), 4 + hemisphereCentre(3)]])] },
-  { q: 'thick bowl', keys: [balance([[hemisphere(8), hemisphereCentre(8)], [-hemisphere(2), hemisphereCentre(2)]])], sig: true, wrongs: [(hemisphere(8) * hemisphereCentre(8) + hemisphere(2) * hemisphereCentre(2)) / (hemisphere(8) - hemisphere(2))] },
+  { q: 'thick bowl', keys: [balance([[hemisphere(12), hemisphereCentre(12)], [-hemisphere(6), hemisphereCentre(6)]])], sig: true, wrongs: [(hemisphere(12) * hemisphereCentre(12) + hemisphere(6) * hemisphereCentre(6)) / (hemisphere(12) - hemisphere(6)), hemisphereCentre(12), (hemisphere(12) * hemisphereCentre(12) - hemisphere(6) * hemisphereCentre(6)) / hemisphere(12)] },
   // lesson 8 (Edexcel)
   { q: 'mass of 3 + x kilograms per metre', keys: [rod((x) => 3 + x, 4).xBar], sig: true, wrongs: [2] },
   { q: 'in proportion to x&sup2;', keys: [rod((x) => x * x, 6).xBar], wrongs: [3] },

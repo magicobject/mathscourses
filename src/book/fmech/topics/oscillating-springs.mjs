@@ -8,7 +8,7 @@ export const TOPIC_EXTRAS = {
       'simple-harmonic-motion': 'the defining equation, the period 2π/ω, v² = ω²(a² − x²), the greatest speed aω and finding times with sine or cosine on the reference circle',
       'elastic-energy': 'Hooke&rsquo;s law for strings and springs, the extension at the equilibrium position, and a string that is slack until it reaches its natural length',
     },
-    examBoards: 'Edexcel Further Mechanics 2 (A-level only) and OCR MEI (in the Mechanics major only) have this topic. The simple pendulum in lesson 8 is for OCR MEI only. Edexcel writes the modulus of elasticity λ; OCR MEI uses the stiffness k as well. Check your own board&rsquo;s specification.',
+    examBoards: 'Edexcel Further Mechanics 2 (A-level only) and OCR MEI (in the Mechanics major only) have this topic. The simple pendulum in lesson 8 is for OCR MEI only. This page uses the modulus λ and the stiffness k = λ/l, as OCR MEI does; Edexcel&rsquo;s specification gives no formula, so check which letters your own papers use. Check your own board&rsquo;s specification.',
     calculator: { use: 'square roots, the pi key, and inverse cosines in radians' },
     accuracyNotes: 'Lengths, extensions and displacements are in metres, masses in kilograms, times in seconds, speeds in metres per second, the modulus in newtons, the stiffness in newtons per metre and angular frequencies in radians per second. Put your calculator in radians for every sine and cosine. Type a decimal such as 3.14.',
   },

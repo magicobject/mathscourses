@@ -5,6 +5,7 @@ export const TOPIC_EXTRAS = {
   aka: 'momentum and impulse as vectors i and j components magnitude direction angle impulse equals change in momentum m v minus m u conservation of momentum in two dimensions each direction separately coalesce particles join collision on a table plane velocity after an impulse velocity before an impulse path turns through angle deflected deflection puck bat thruster space probe size of an impulse tan inverse Pythagoras unit vectors column vector',
   facts: {
     buildsOn: {
+      'work-kinetic-energy': 'kinetic energy as half m v squared, which the energy lost in a collision needs',
       'conservation-of-momentum': 'momentum and impulse along a line, equal and opposite impulses and conservation of momentum, which this page writes for two directions at once',
       'me:vectors-kinematics': 'velocity and displacement as vectors in <b>i</b> and <b>j</b> form, and the magnitude and direction of a vector',
       'al:vectors-2d': 'adding and subtracting vectors, multiplying a vector by a number, and finding the magnitude of a vector by Pythagoras',

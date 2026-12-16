@@ -87,7 +87,7 @@ export const FIGURES = {
   'centre-of-mass-solids-cylinder-cone': () => lamina({
     id: 'centre-of-mass-solids-cylinder-cone',
     title: 'A cylinder with a cone on top, with the centre of each piece and the centre of mass of the whole',
-    desc: 'The shaded shape is the section through the axis of a solid cylinder of radius 3 and height 10 standing on its base, with a solid cone of radius 3 and height 6 on top, so the vertex is 16 centimetres up. Dot 1, the centre of the cylinder, is 5 centimetres up. Dot 2, the centre of the cone, is 11.5 centimetres up, one quarter of the cone&rsquo;s height above its base. The centre of mass G of the whole solid is on the axis at about 6.08 centimetres up.',
+    desc: 'The shaded shape is the section through the axis of a solid cylinder of radius 3 and height 10 standing on its base, with a solid cone of radius 3 and height 6 on top, so the vertex is 16 centimetres up. Dot 1, the centre of the cylinder, is 5 centimetres up. Dot 2, the centre of the cone, is 11.5 centimetres up, one quarter of the cone’s height above its base. The centre of mass G of the whole solid is on the axis at about 6.08 centimetres up.',
     axes: { xmin: -4, xmax: 4, ymin: 0, ymax: 18, hidden: true },
     shapes: [
       { kind: 'rectangle', from: [-3, 0], to: [3, 10], style: 'lamina' },

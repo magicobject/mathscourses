@@ -200,7 +200,7 @@ test('every exam part has one mark-scheme line per mark', () => {
 });
 
 test('lesson 2 says it is for A-level AQA and the other boards, and the board line says so', () => {
-  assert.match(page, /<h2>2\. A force at an angle: only the part along the motion counts<\/h2>/);
+  assert.match(page, /<h2>2\. A force at an angle<\/h2>/);
   assert.match(page, /This lesson is for Edexcel, OCR A and OCR MEI at AS and A-level, and for AQA at A-level only\. AQA&rsquo;s AS course uses a force along or against the motion only: AQA AS students can read the Key idea, then leave out the questions marked &ldquo;force at an angle&rdquo;/);
   assert.match(TOPIC_EXTRAS.facts.examBoards, /Lesson 2 \(a force at an angle\) is for Edexcel, OCR A and OCR MEI at AS and A-level, and for AQA at A-level only/);
   assert.match(TOPIC_EXTRAS.facts.examBoards, /leave out the questions marked &ldquo;force at an angle&rdquo;/);

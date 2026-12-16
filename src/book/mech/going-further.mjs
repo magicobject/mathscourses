@@ -16,5 +16,5 @@ export const GOING_FURTHER = {
 export function goingFurtherNote(topicId) {
   const sentence = GOING_FURTHER[topicId];
   if (!sentence) return '';
-  return `<p class="going-further muted"><b>Going further.</b> If you take A-level Further Mathematics, the <a href="../further-mechanics/">Further Mechanics</a> course takes this on: ${sentence}</p>`;
+  return `<p class="going-further muted"><b>Going further.</b> If you take A-level Further Mathematics with a mechanics option, the <a href="../further-mechanics/">Further Mechanics</a> course takes this on: ${sentence}</p>`;
 }

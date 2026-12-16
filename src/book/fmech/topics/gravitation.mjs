@@ -5,6 +5,7 @@ export const TOPIC_EXTRAS = {
   aka: 'gravitation gravity Newton law of gravitation inverse square law one over x squared pull of a planet pull of the Earth weight far from the surface g at the surface constant k equals m g R squared planet radius distance from the centre height above the surface rocket fired straight up satellite probe speed at a distance greatest height greatest distance escape speed escape velocity square root of 2 g R work done against gravity mgh for small heights orbit circular orbit Moon Mars v dv/dx',
   facts: {
     buildsOn: {
+      'work-kinetic-energy': 'the work-energy principle: work done equals the change in kinetic energy',
       'further-kinematics': 'writing the acceleration as v dv/dx when it depends on the distance, and integrating it with limits to find the speed',
       'circular-motion': 'the acceleration v squared over r towards the centre of a circle, which the orbit lesson needs',
     },
