@@ -20,7 +20,7 @@ test.describe('the GCSE book is public (decision, 27 Nov 2026)', () => {
         expect(teacherLinks).toEqual(['courses/gcse/lessons/index.html', 'courses/gcse/teachers.html', 'courses/ks3/teachers.html', 'courses/ks2/teachers.html']);
         continue;
       }
-      if (['/parents.html', '/parents-hate-maths.html', '/parents-homework.html'].includes(sitePage.path)) {
+      if (['/parents.html', '/parents-hate-maths.html', '/parents-homework.html', '/parents-how-children-learn.html'].includes(sitePage.path)) {
         // the owner's decision (15 Dec 2026): the Parents page is a way in for families. Outside the menu and footer it links
         // only to the Courses page, the three parents' guides (KS2, KS3, GCSE) and the "ready" checks they name: no topic,
         // answer key or A-level page.
