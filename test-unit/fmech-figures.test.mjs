@@ -213,6 +213,16 @@ test('springLine in a horizontal figure puts the rows one above the other, from 
   assert.doesNotMatch(svg, /class="surface ceiling"/);
 });
 
+test('springLine draws a zero level across a vertical figure when asked, and refuses one it cannot place', () => {
+  const svg = SAMPLES.springLineZeroLevel();
+  assert.match(svg, /<g class="zero-level" data-label="zero level" data-at="1.5">/);
+  assert.doesNotMatch(SAMPLES.springLine(), /zero-level/, 'no zero level unless asked for');
+  const rows = [{ label: 'r', length: 1.2 }];
+  assert.throws(() => springLine({ rows, orientation: 'horizontal', zeroLevel: { at: 1, label: 'zero level' }, ...meta('zz1') }), /vertical figure only/);
+  assert.throws(() => springLine({ rows, zeroLevel: { at: 1.5, label: 'zero level' }, ...meta('zz2') }), /0 to 1.2 times/);
+  assert.throws(() => springLine({ rows, zeroLevel: { at: 1, label: '' }, ...meta('zz3') }), /zero level/);
+});
+
 test('springLine labels only what it is given and refuses bad data', () => {
   const rows = [{ label: 'natural', length: 1 }, { label: 'stretched', length: 1.5, extensionLabel: 'x' }];
   assert.doesNotMatch(springLine({ rows, ...meta('sa') }), /data-dimension="natural-length"/, 'no natural-length label unless asked for');
@@ -436,6 +446,7 @@ const PINNED = {
   springLineSpring: 'ede3bd0f6024e398',
   springLineHorizontal: '32dab2f84b124090',
   springLineSlack: 'cb1b863be93a97ec',
+  springLineZeroLevel: '0ec9624097bfcd2c',
   circleFromAbove: '8329737e167beb82',
   circleFromAboveCentreC: '57cf2b2809360973',
   circleFromAboveChange: 'a42d20a6ad5bea23',

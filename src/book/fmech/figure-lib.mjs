@@ -907,8 +907,11 @@ function springRowSvg({ orientation, kind, ratio, rowLabel, extensionLabel, body
  *               ("natural length", "in equilibrium"). `extensionLabel` is the text on the extension or compression ("x",
  *               "0.3 m"), or null for none. `bodyLabel` draws a particle at the end with that label ("m", "A"), or null for a
  *               plain end.
+ * zeroLevel:    (vertical figures only) { at, label }: a solid line across the figure at `at` times the natural length
+ *               below the fixed end (where the end of a row of that length is), with its label below it at the left ("zero level"),
+ *               so an energy page can show the level its heights are measured from. null (the default) draws none.
  */
-export function springLine({ kind = 'string', orientation = 'vertical', naturalLabel = null, rows, id, title, desc }) {
+export function springLine({ kind = 'string', orientation = 'vertical', naturalLabel = null, rows, zeroLevel = null, id, title, desc }) {
   requireMeta('springLine', { id, title, desc });
   if (!SPRING_KINDS.includes(kind)) throw new Error(`springLine: kind is "string" or "spring", not "${kind}"`);
   if (!SPRING_ORIENTATIONS.includes(orientation)) throw new Error(`springLine: orientation is "vertical" or "horizontal", not "${orientation}"`);
@@ -926,6 +929,12 @@ export function springLine({ kind = 'string', orientation = 'vertical', naturalL
     return { rowLabel: row.label, ratio: row.length, extensionLabel, bodyLabel };
   });
   const maxRatio = Math.max(...checked.map((row) => row.ratio));
+  if (zeroLevel !== null) {
+    if (orientation !== 'vertical') throw new Error('springLine: a zero level is drawn on a vertical figure only');
+    requireLabel('springLine', 'the zero level', zeroLevel.label);
+    requireNumbers('springLine', { 'zero level': zeroLevel.at });
+    if (zeroLevel.at < 0 || zeroLevel.at > maxRatio) throw new Error(`springLine: the zero level is 0 to ${maxRatio} times the natural length below the fixed end, not ${zeroLevel.at}`);
+  }
   const parts = [];
   let height;
   if (orientation === 'vertical') {
@@ -943,6 +952,11 @@ export function springLine({ kind = 'string', orientation = 'vertical', naturalL
       parts.push(springRowSvg({ orientation, kind, ...row, across, firstStart: ceilingY, naturalLabel, isFirst: index === 0 }));
       parts.push(`<text class="svg-t small" x="${fmt(across + 20)}" y="${fmt(labelsY)}" text-anchor="middle">${label(row.rowLabel)}</text>`);
     });
+    if (zeroLevel !== null) {
+      const zeroY = ceilingY + SPRING_NATURAL_PIXELS * zeroLevel.at;
+      parts.push(`<g class="zero-level" data-label="${esc(zeroLevel.label)}" data-at="${num(zeroLevel.at)}"><line class="axis" x1="10" y1="${fmt(zeroY)}" x2="710" y2="${fmt(zeroY)}"/>`
+        + `<text class="svg-t small" x="14" y="${fmt(zeroY + 24)}" text-anchor="start">${label(zeroLevel.label)}</text></g>`);
+    }
     height = labelsY + 22;
   } else {
     const wallX = 60;

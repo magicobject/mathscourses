@@ -241,6 +241,16 @@ export const SAMPLES = {
     ],
     ...meta('sk'),
   }),
+  springLineZeroLevel: () => springLine({
+    kind: 'spring',
+    naturalLabel: 'l',
+    rows: [
+      { label: 'released', length: 1, bodyLabel: 'A' },
+      { label: 'lowest point', length: 1.5, extensionLabel: 'x', bodyLabel: 'A' },
+    ],
+    zeroLevel: { at: 1.5, label: 'zero level' },
+    ...meta('sz'),
+  }),
   momentumTriangle: () => momentumTriangle({
     before: { x: 6, y: 4, label: 'mu' },
     after: { x: -2, y: 10, label: 'mv' },
