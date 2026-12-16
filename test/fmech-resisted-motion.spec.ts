@@ -13,7 +13,7 @@ const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 const STONE = '.q[data-answers="4.80"]';
 const THROWN = '.q[data-answers="-22.6"]';
 const DROPPED = '.q[data-answers="20.5"]';
-const CAR = '.q[data-answers="7.62"]';
+const CAR = '.q[data-answers="5.75"]';
 
 async function answer(page: Page, selector: string, typedAnswer: string) {
   const q = page.locator(selector);
@@ -49,10 +49,10 @@ test.describe('the resisted motion page marks answers as it promises', () => {
   });
 
   test('a lost half in the constant-power exam question gets its own message', async ({ page }) => {
-    const q = await answer(page, CAR, '15.2');
+    const q = await answer(page, CAR, '11.5');
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('loses a half');
-    await expect(await answer(page, CAR, '7.62')).toHaveClass(/q-correct/);
+    await expect(await answer(page, CAR, '5.75')).toHaveClass(/q-correct/);
   });
 
   test('a multiple-choice question explains a wrong option, then marks the right one', async ({ page }) => {
@@ -65,9 +65,9 @@ test.describe('the resisted motion page marks answers as it promises', () => {
 });
 
 test.describe('the resisted motion page is well formed', () => {
-  test('the five force diagrams and three graphs are drawn, rising and falling side by side', async ({ page }) => {
+  test('the seven force diagrams and three graphs are drawn, rising and falling side by side', async ({ page }) => {
     await page.goto(PAGE_PATH);
-    await expect(page.locator('svg[data-figure="forceDiagram"]')).toHaveCount(5);
+    await expect(page.locator('svg[data-figure="forceDiagram"]')).toHaveCount(7);
     await expect(page.locator('svg.graph-svg[data-figure="motionGraph"]')).toHaveCount(3);
     await expect(page.locator('.flip-grid .flip-side svg[data-figure="forceDiagram"]')).toHaveCount(2);
   });

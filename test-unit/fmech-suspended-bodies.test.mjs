@@ -49,9 +49,9 @@ const questions = page.split(/(?=<div class="q[" ])/).slice(1).map((block) => {
 const typed = questions.filter((q) => q.keys !== null);
 
 // the geometry of the exam parts
-const examOneLamina = [rectangle(0, 0, 9, 8), [-36, 6, 3]]; // the 6 by 6 piece cut out of the corner at (9, 0)
-const examTwoCentre = [10, 6]; // a rectangle 20 by 12, hung from A at the origin
-const examTwoMass = (60 - 6 * 6) / 12; // equal moment sums at 45 degrees: 60 = 36 + 12 m
+const examOneLamina = [rectangle(0, 0, 12, 8), [-16, 9, 4]]; // the 4 by 4 piece cut out, from (7, 2) to (11, 6)
+const examTwoCentre = [10, 7]; // a rectangle 20 by 14, hung from A at the origin
+const examTwoMass = (70 / 0.8 - 7 * 7) / 14; // 70 / (49 + 14 m) = 0.8
 const examThreeCentre = triangle([0, 0], [30, 0], [9, 36]); // along the base from A, and the height
 const examFourLamina = [rectangle(0, 0, 9, 2), rectangle(0, 2, 1, 8)];
 const mixedLamina = lShape(10, 2, 2, 12);
@@ -59,7 +59,7 @@ const mixedLamina = lShape(10, 2, 2, 12);
 /** sig: the key is an angle written to 3 significant figures (and so are the wrong values); otherwise all are exact. */
 const CASES = [
   // warm-up
-  { q: 'vertices at (1, 1), (7, 1) and (4, 13)', keys: [triangle([1, 1], [7, 1], [4, 13])[2]], wrongs: [1 + (13 - 1) / 2] },
+  { q: 'vertices at (2, 3), (8, 3) and (5, 12)', keys: [triangle([2, 3], [8, 3], [5, 12])[2]], wrongs: [3 + (12 - 3) / 2] },
   { q: 'the side opposite an angle', keys: [angleOf(7, 24)], sig: true, wrongs: [angleOf(24, 7)] },
   { q: 'between the points (2, 3) and (14, 8)', keys: [Math.hypot(14 - 2, 8 - 3)], wrongs: [(14 - 2) + (8 - 3)] },
   // lesson 1
@@ -72,7 +72,7 @@ const CASES = [
   { q: 'first from (0, 0) to (10, 3)', keys: [Math.hypot(10 - gOf(lShape(10, 3, 2, 8))[0], gOf(lShape(10, 3, 2, 8))[1])], wrongs: [(10 - gOf(lShape(10, 3, 2, 8))[0]) + gOf(lShape(10, 3, 2, 8))[1]] },
   // lesson 3
   { q: 'A B=12 cm and B C=8 cm', keys: [angleOf(8 / 2, 12 / 2)], sig: true, wrongs: [angleOf(12 / 2, 8 / 2)] },
-  { q: 'first from (0, 0) to (8, 4)', keys: [gOf(lShape(8, 4, 2, 12))[0] / (12 - gOf(lShape(8, 4, 2, 12))[1])], wrongs: [gOf(lShape(8, 4, 2, 12))[0] / gOf(lShape(8, 4, 2, 12))[1]] },
+  { q: 'first from (0, 0) to (13, 1)', keys: [gOf(lShape(13, 1, 1, 14))[0] / (14 - gOf(lShape(13, 1, 1, 14))[1])], wrongs: [gOf(lShape(13, 1, 1, 14))[0] / gOf(lShape(13, 1, 1, 14))[1]] },
   { q: 'A B=10 cm and B C=16 cm', keys: [90 - angleOf(16 / 2, 10 / 2)], sig: true, wrongs: [angleOf(16 / 2, 10 / 2)] },
   { q: 'The first runs from (0, 0) to (12, 4)', keys: [angleOf(gOf(lShape(12, 4, 3, 12))[1], 12 - gOf(lShape(12, 4, 3, 12))[0])], sig: true, wrongs: [angleOf(12 - gOf(lShape(12, 4, 3, 12))[0], gOf(lShape(12, 4, 3, 12))[1])] },
   // lesson 4
@@ -82,26 +82,26 @@ const CASES = [
   // lesson 5
   { q: 'base 18 cm wide and a height of 32 cm', keys: [angleOf(18 / 2, 32 / 2)], sig: true, wrongs: [angleOf(32 / 2, 18 / 2), angleOf(18, 32 / 2)] },
   { q: 'right-angled triangle A B C, with the right angle at A', keys: [angleOf(triangle([0, 0], [18, 0], [0, 12])[1], triangle([0, 0], [18, 0], [0, 12])[2])], sig: true, wrongs: [angleOf(triangle([0, 0], [18, 0], [0, 12])[2], triangle([0, 0], [18, 0], [0, 12])[1])] },
-  { q: 'first from (0, 0) to (8, 2) and the second from (0, 2) to (2, 6)', keys: [angleOf(8 - gOf(lShape(8, 2, 2, 6))[0], gOf(lShape(8, 2, 2, 6))[1])], sig: true, wrongs: [angleOf(gOf(lShape(8, 2, 2, 6))[0], gOf(lShape(8, 2, 2, 6))[1])] },
+  { q: 'first from (0, 0) to (6, 3) and the second from (0, 3) to (2, 12)', keys: [angleOf(6 - gOf(lShape(6, 3, 2, 12))[0], gOf(lShape(6, 3, 2, 12))[1])], sig: true, wrongs: [angleOf(gOf(lShape(6, 3, 2, 12))[0], gOf(lShape(6, 3, 2, 12))[1])] },
   // lesson 6
-  { q: 'sides of 12 m and a mass of 3 kg', keys: [angleOf(3 * 6 + 1 * 0, 3 * 6 + 1 * 12)], sig: true, wrongs: [angleOf(3 * 6 + 1 * 12, 3 * 6 + 1 * 0)] },
-  { q: 'A B=10 cm, A D=8 cm and a mass of 4 kg', keys: [angleOf(4 * 4 + 1 * 0, 4 * 5 + 1 * 10)], sig: true, wrongs: [angleOf(4, 5)] },
+  { q: 'sides of 12 m and a mass of 5 kg', keys: [angleOf(5 * 6 + 1 * 0, 5 * 6 + 1 * 12)], sig: true, wrongs: [angleOf(5 * 6 + 1 * 12, 5 * 6 + 1 * 0)] },
+  { q: 'A B=10 cm, A D=8 cm and a mass of 3 kg', keys: [angleOf(3 * 4 + 2 * 0, 3 * 5 + 2 * 10)], sig: true, wrongs: [angleOf(4, 5)] },
   { q: 'attached at D, so that the edge A D makes an angle theta with the vertical, where tan(theta)=0.75', keys: [(12 / 0.75 - 8) / 8], wrongs: [(12 / 0.75) / 8] },
   // flip it
   { q: 'A D=14 cm', keys: [(0.5 * (14 / 2)) * 2], wrongs: [0.5 * (14 / 2)] },
   { q: 'C at (0, 18)', keys: [3 * 0.75 * (18 - 18 / 3)], wrongs: [0.75 * (18 - 18 / 3)] },
-  { q: 'A E=7 m', keys: [(7 * 6 - 6 * 5) / (10 - 7)], wrongs: [] },
+  { q: 'A E=8 m', keys: [(8 * 3 - 3 * 5) / (10 - 8)], wrongs: [(8 * 3 - 3 * 5) / 10] },
   // mixed review
   { q: 'first from (0, 0) to (10, 2)', keys: [angleOf(gOf(mixedLamina)[1], 10 - gOf(mixedLamina)[0])], sig: true, wrongs: [angleOf(10 - gOf(mixedLamina)[0], gOf(mixedLamina)[1])] },
   { q: 'base of 24 cm and a height of 45 cm', keys: [angleOf(24 / 2, 45 / 3)], sig: true, wrongs: [angleOf(45 / 3, 24 / 2)] },
   { q: 'A B=15 cm, A D=10 cm and a mass of 4 kg', keys: [(4 * 7.5 / 1.2 - 4 * 5) / 10], wrongs: [(4 * 7.5 * 1.2 - 4 * 5) / 10] },
-  { q: 'first from (0, 0) to (16, 1)', keys: [Math.hypot(16 - gOf(lShape(16, 1, 4, 9))[0], gOf(lShape(16, 1, 4, 9))[1])], wrongs: [(16 - gOf(lShape(16, 1, 4, 9))[0]) + gOf(lShape(16, 1, 4, 9))[1]] },
+  { q: 'first from (0, 0) to (8, 3)', keys: [Math.hypot(8 - gOf(lShape(8, 3, 4, 9))[0], gOf(lShape(8, 3, 4, 9))[1])], wrongs: [(8 - gOf(lShape(8, 3, 4, 9))[0]) + gOf(lShape(8, 3, 4, 9))[1]] },
   // exam question 1
-  { q: 'x-coordinate of the centre of mass of the lamina that is left', keys: [centreX(examOneLamina)], wrongs: [4.5] },
-  { q: 'The y-coordinate of the centre of mass is 5', keys: [angleOf(8 - centreY(examOneLamina), 9 - centreX(examOneLamina))], sig: true, wrongs: [angleOf(9 - centreX(examOneLamina), 8 - centreY(examOneLamina))] },
+  { q: 'x-coordinate of the centre of mass of the lamina that is left', keys: [centreX(examOneLamina)], wrongs: [6] },
+  { q: 'The y-coordinate of the centre of mass is 4', keys: [angleOf(8 - centreY(examOneLamina), 12 - centreX(examOneLamina))], sig: true, wrongs: [angleOf(12 - centreX(examOneLamina), 8 - centreY(examOneLamina))] },
   // exam question 2
   { q: '[3 marks] Find the angle that A D makes with the vertical', keys: [angleOf(examTwoCentre[0], examTwoCentre[1])], sig: true, wrongs: [angleOf(examTwoCentre[1], examTwoCentre[0])] },
-  { q: 'attached to the lamina at D', keys: [examTwoMass], wrongs: [60 / 12] },
+  { q: 'attached to the lamina at D', keys: [examTwoMass], wrongs: [70 / 0.8 / 14] },
   // exam question 3
   { q: 'Find the distance, in centimetres, along A B', keys: [examThreeCentre[1]], wrongs: [30 / 2] },
   { q: 'The angle of the slope is increased', keys: [angleOf(examThreeCentre[1], examThreeCentre[2])], sig: true, wrongs: [angleOf(examThreeCentre[2], examThreeCentre[1])] },
@@ -141,14 +141,14 @@ for (const testCase of CASES) {
 test('the centres of mass the page states for its laminas are the recomputed ones', () => {
   assert.deepEqual(gOf(runningL), [4.5, 3]);
   assert.deepEqual(gOf(lShape(10, 3, 2, 8)), [4, 2.5]);
-  assert.deepEqual(gOf(lShape(8, 4, 2, 12)), [3, 4]);
+  assert.deepEqual(gOf(lShape(13, 1, 1, 14)), [3.5, 4]);
   assert.deepEqual(gOf(lShape(12, 4, 3, 12)), [4.5, 4]);
   assert.deepEqual(gOf(lShape(9, 3, 3, 12)), [3, 4.5]);
-  assert.deepEqual(gOf(lShape(8, 2, 2, 6)), [3, 2]);
+  assert.deepEqual(gOf(lShape(6, 3, 2, 12)), [2, 4.5]);
   assert.deepEqual(gOf(mixedLamina), [3, 4]);
-  assert.deepEqual(gOf(lShape(16, 1, 4, 9)), [4, 3.5]);
+  assert.deepEqual(gOf(lShape(8, 3, 4, 9)), [3, 3.75]);
   assert.deepEqual(gOf(examFourLamina), [3.5, 2]);
-  assert.deepEqual([centreX(examOneLamina), centreY(examOneLamina)], [3, 5]);
+  assert.deepEqual([centreX(examOneLamina), centreY(examOneLamina)], [5.4, 4]);
   assert.deepEqual(triangle([18, 0], [0, 0], [0, 15]).slice(1), [6, 5]);
   assert.deepEqual(triangle([0, 0], [9, 0], [0, 24]).slice(1), [3, 8]);
   assert.deepEqual(triangle([0, 12], [0, 0], [9, 0]).slice(1), [3, 4]);
@@ -206,7 +206,7 @@ test('every faded blank is recomputed', () => {
     [exactText(lessonFour[1]), exactText(lessonFour[2]), exactText(12 - lessonFour[1]), exactText(lessonFour[2] / (12 - lessonFour[1])), threeSignificantFigures(angleOf(lessonFour[2], 12 - lessonFour[1]))],
     [exactText(30 / 2), exactText(21 / 2), exactText(21 / 2 / 15), threeSignificantFigures(angleOf(21 / 2, 15))],
     [exactText(lessonSixSums[0]), exactText(lessonSixSums[1]), exactText(lessonSixSums[1] / lessonSixSums[0]), threeSignificantFigures(angleOf(lessonSixSums[1], lessonSixSums[0]))],
-    [exactText(15 / 2), exactText(0.8 * (15 / 2)), exactText(2 * 0.8 * (15 / 2))],
+    [exactText(18 / 2), exactText(0.75 * (18 / 2)), exactText(2 * 0.75 * (18 / 2))],
   ]);
 });
 
@@ -385,7 +385,35 @@ test('the page keeps to the house wording: a positive direction, no forbidden wo
   assert.match(page, /<b>Which way is positive\?<\/b>/);
   assert.doesNotMatch(page.replace(/(?:class|data-[a-z-]+)="[^"]*"/g, ''), /\bbook\b|centrifugal/i);
   const letters = /<b>The letters on this page\.<\/b>([\s\S]*?)<\/p>/.exec(page)[1];
-  for (const letter of ['A', 'B', 'C', 'D', 'G', 'O', 'theta', 'm', 'M', 'N', 'E', 'F', 'b', 'd']) assert.ok(letters.includes(`{m:${letter}}`), `${letter} is defined`);
+  for (const letter of ['A', 'B', 'C', 'D', 'G', 'O', 'theta', 'm', 'M', 'N', 'E', 'K', 'b', 'd']) assert.ok(letters.includes(`{m:${letter}}`), `${letter} is defined`);
   // the letters keep one meaning across the course: no P or Q for a particle, no P for a point
   assert.doesNotMatch(page, /\{m:[^}]*\b[PQ]\b[^}]*\}/);
+});
+
+test('the batch 6 review fixes are pinned', () => {
+  // the lesson 2 worked example prints the right value, and F is no longer used for the foot of a perpendicular
+  assert.equal(Math.sqrt(4.5 ** 2 + 3.75 ** 2).toFixed(4), '5.8577');
+  assert.match(page, /AG=sqrt\(34\.3125\)=5\.8577|\{m:A G=sqrt\(4\.5\^2\+3\.75\^2\)=sqrt\(34\.3125\)=5\.8577\}/);
+  assert.doesNotMatch(page, /\{m:[^}]*\bF\b[^}]*\}/, 'no F: the foot of a perpendicular is K');
+  // exam question 1: a 4 by 4 piece out of a 12 by 8 rectangle, with the greatest-care numbers
+  assert.equal(centreX(examOneLamina), 5.4);
+  assert.equal(centreY(examOneLamina), 4);
+  assert.equal(threeSignificantFigures(angleOf(4, 12 - 5.4)), '31.2');
+  assert.equal(threeSignificantFigures(angleOf(12 - 5.4, 4)), '58.8');
+  // exam question 2: tan(theta) = 0.8 gives 2.75, and the "moments about A D" wording matches the mark scheme
+  assert.equal(examTwoMass, 2.75);
+  assert.equal(threeSignificantFigures(angleOf(10, 7)), '55.0');
+  assert.equal(threeSignificantFigures(angleOf(7, 10)), '35.0');
+  const examTwoSolution = typed.find((q) => q.text.includes('attached to the lamina at D')).solution;
+  assert.match(examTwoSolution, /sum of the moments about \{m:A D\} is/);
+  assert.doesNotMatch(examTwoSolution, /along/);
+  // the mixed-review and flip-it answers are not printed in a worked example or check-line earlier on the page
+  const beforeMixed = page.slice(0, page.indexOf('<h2>Check your knowledge: mixed review</h2>'));
+  assert.doesNotMatch(beforeMixed, /=\s*6\.25\}|A G=6\.25/);
+  assert.ok(page.slice(0, page.indexOf('<h2>Check your knowledge: flip it</h2>')).split('B C=13.5').length - 1 === 1, 'only the faded example check-line prints B C=13.5 before the flip-it check');
+  // the worked example of the tipping lesson says what stops the slope sliding
+  assert.match(page, /small stop fixed at the lower corner of the base/);
+  // the hanging rectangle's corners are named, with A B 12 and B C 5
+  const named = FIGURES['suspended-bodies-rectangle-hanging']();
+  for (const corner of ['A', 'B', 'C', 'D']) assert.match(named, new RegExp(`data-particle="${corner}" `), `corner ${corner} is named`);
 });

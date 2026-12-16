@@ -84,6 +84,17 @@ export const FIGURES = {
     tickHalo: true,
   }),
 
+  'resisted-motion-puck': () => forceDiagram({
+    id: 'resisted-motion-puck',
+    title: 'A puck sliding on level ice: the resistance and the way it moves',
+    desc: 'A block labelled puck. An arrow labelled D points to the left: the resistance. A dashed arrow labelled v points to the right: the way the puck slides. The positive direction is to the right. The weight and the push of the ice balance, so they are left out.',
+    body: 'block',
+    bodyLabel: 'puck',
+    spreadParallel: true,
+    key: true,
+    forces: [{ label: 'D', angle: LEFT, length: 0.8 }, moves('v', RIGHT)],
+  }),
+
   // ---- lesson 4: falling ----
   'resisted-motion-falling': () => falling('resisted-motion-falling', 'A stone falling: the weight down, the resistance up'),
 
@@ -101,6 +112,18 @@ export const FIGURES = {
     labelAt: { dx: -10, dy: 26, anchor: 'end' },
     second: { curve: () => 24.5, domain: [0, 12], label: 'terminal' },
     tickHalo: true,
+  }),
+
+  // ---- lesson 8: an engine at constant power ----
+  'resisted-motion-car': () => forceDiagram({
+    id: 'resisted-motion-car',
+    title: 'A car on a level road: the driving force, the resistance and the way it moves',
+    desc: 'A block labelled car. An arrow labelled F points to the right: the driving force of the engine. A shorter arrow labelled D points to the left: the resistance. A dashed arrow labelled v points to the right: the way the car moves. The positive direction is to the right. The weight and the push of the road balance, so they are left out.',
+    body: 'block',
+    bodyLabel: 'car',
+    spreadParallel: true,
+    key: true,
+    forces: [{ label: 'F', angle: RIGHT, length: 1.1 }, { label: 'D', angle: LEFT, length: 0.7 }, moves('v', RIGHT)],
   }),
 
   // ---- lesson 6: rising ----

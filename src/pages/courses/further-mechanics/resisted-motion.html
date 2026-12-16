@@ -16,7 +16,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Mechanics</a> <span aria-hidden="true">/</span> <span>Motion under a variable force: resistance and terminal speed</span></nav>
     {page-facts}
     <p><b>Which way is positive.</b> Every example and question says which way is positive. On a level surface it is the way the body moves. For a falling body it is downwards; for a body moving upwards it is upwards. A force or a velocity in the positive direction is positive, and a negative acceleration means the body is slowing down. Every figure draws the way the body moves as a dashed arrow.</p>
-    <p><b>The letters on this page.</b> {m:m} is a mass in kilograms and {m:g} is 9.8 metres per second squared, so the weight of a body is {m:m g} newtons. {m:D} is the resistance to the motion, in newtons: it always acts against the way the body is moving. {m:v} is the velocity in metres per second, {m:t} the time in seconds and {m:x} the distance travelled, or the height, in metres. {m:k} is a positive constant in the rule for the resistance, such as {m:D=k v}, {m:D=k v^2} or {m:D=m k v}; its units make {m:D} come out in newtons. {m:u} is the velocity when {m:t=0}, {m:w} is a later speed, {m:V} is a terminal speed and {m:H} is a greatest height. {m:c} is a constant of integration, {m:t_1} is a time to be found, and {m:alpha} and {m:beta} are the numbers found when a fraction is split into partial fractions. {m:P} is a power in watts and {m:F} is the driving force of an engine, in newtons. {m:e} is the base of natural logarithms and {m:ln} is the natural logarithm. The acceleration is written in words, as {m:a}, or as {m:frac(dv, dt)} or {m:v frac(dv, dx)}.</p>
+    <p><b>The letters on this page.</b> {m:m} is a mass in kilograms and {m:g} is 9.8 metres per second squared, so the weight of a body is {m:m g} newtons. {m:D} is the resistance to the motion, in newtons: it always acts against the way the body is moving. {m:v} is the velocity in metres per second, {m:t} the time in seconds and {m:x} the distance travelled, or the height, in metres. {m:k} is a positive constant in the rule for the resistance, such as {m:D=k v}, {m:D=k v^2} or {m:D=m k v}; its units make {m:D} come out in newtons. {m:b} is the positive constant in an acceleration written {m:-b v}, in per second. {m:u} is the velocity when {m:t=0}, {m:w} is a later speed, {m:V} is a terminal speed and {m:H} is a greatest height. {m:c} is a constant of integration, {m:t_1} is a time to be found, and {m:alpha} and {m:beta} are the numbers found when a fraction is split into partial fractions. {m:P} is a power in watts and {m:F} is the driving force of an engine, in newtons. {m:e} is the base of natural logarithms and {m:ln} is the natural logarithm. The acceleration is written in words, as {m:a}, or as {m:frac(dv, dt)} or {m:v frac(dv, dx)}.</p>
     {/page-facts}
   </div>
 </section>
@@ -97,7 +97,7 @@
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>A sledge of mass 25 kilograms slides across level snow with the rope slack. The resistance is {m:D=5v} newtons and the positive direction is the way it slides. Write the equation of motion and find the acceleration when the speed is 4 metres per second.</p>
-      <ol class="steps"><li>25 &times; acceleration {m:=-5v}, so the acceleration is {m:-k v} with {m:k=}<span class="blank" data-answers="0.2">___</span>.</li><li>At 4 metres per second the acceleration is <span class="blank" data-answers="-0.8">___</span> metres per second squared.</li></ol>
+      <ol class="steps"><li>25 &times; acceleration {m:=-5v}, so the acceleration is {m:-b v} with {m:b=}<span class="blank" data-answers="0.2">___</span>.</li><li>At 4 metres per second the acceleration is <span class="blank" data-answers="-0.8">___</span> metres per second squared.</li></ol>
       <details class="check-line"><summary>Check my answer</summary><p>Dividing by 25 gives {m:-0.2v}, and at 4 metres per second that is {m:-0.8} metres per second squared: the sledge is slowing down.</p></details>
     </div>
   </div>
@@ -184,13 +184,13 @@
       </ul>
       <div class="solution"><p>{m:frac(dv, dt)=-0.45v}, so {m:v=4 e^(-0.45t)}. After 2 seconds {m:v=4 e^(-0.9)=1.6263}, which is 1.63 metres per second.</p></div>
     </div>
-    <div class="q" data-answers="10" data-mode="value">
-      <p class="qtext">A cart of mass 50 kilograms rolls on a level floor with resistance {m:20v} newtons. How far, in metres, does it travel while its speed falls from 6 to 2 metres per second?</p>
+    <div class="q" data-answers="11.25" data-mode="value">
+      <p class="qtext">A cart of mass 50 kilograms rolls on a level floor with resistance {m:20v} newtons. How far, in metres, does it travel while its speed falls from 6 to 1.5 metres per second?</p>
       <ol class="ladder"><li>A distance is wanted: write {m:50v frac(dv, dx)=-20v}.</li><li>Divide by {m:50v}, integrate with respect to {m:x}, and put in the two speeds.</li></ol>
       <ul class="wrong">
-        <li data-if="0.2">That does not divide by the mass. Divide both sides by 50 before integrating.</li>
+        <li data-if="0.225">That does not divide by the mass. Divide both sides by 50 before integrating.</li>
       </ul>
-      <div class="solution"><p>{m:frac(dv, dx)=-0.4}, so {m:v=6-0.4x}. When {m:v=2}, {m:x=frac(4, 0.4)=10} metres.</p></div>
+      <div class="solution"><p>{m:frac(dv, dx)=-0.4}, so {m:v=6-0.4x}. When {m:v=1.5}, {m:x=frac(4.5, 0.4)=11.25} metres.</p></div>
     </div>
     <div class="q" data-answers="15" data-mode="value">
       <p class="qtext">A rowing boat of mass 250 kilograms coasts with resistance {m:50v} newtons, starting at 3 metres per second. What distance, in metres, does the model say it gets closer and closer to?</p>
@@ -228,6 +228,7 @@
     <div class="worked">
       <h3>Worked example: a puck with resistance proportional to v squared</h3>
       <p>A puck of mass 0.15 kilograms slides on level ice with resistance {m:0.012v^2} newtons, starting at 10 metres per second. The positive direction is the way it slides. Find (a) the time for its speed to fall to 4 metres per second and (b) the distance it travels meanwhile.</p>
+      <figure class="figure-lg">{fig:resisted-motion-puck}<figcaption>The puck: one horizontal force, the resistance {m:D}, against the way it slides. The weight and the push of the ice balance, so they are left out.</figcaption></figure>
       <ol class="steps"><li>(a) {m:0.15 frac(dv, dt)=-0.012v^2}, so {m:frac(dv, dt)=-0.08v^2}. Separate: {m:int() v^(-2) dv=int() -0.08 dt}, so {m:-frac(1, v)=-0.08t-c}, that is {m:frac(1, v)=0.08t+c}.</li><li>At {m:t=0}, {m:frac(1, 10)=c}. When {m:v=4}: {m:0.25=0.08t+0.1}, so {m:t=frac(0.15, 0.08)=1.875} seconds.</li><li>(b) {m:0.15v frac(dv, dx)=-0.012v^2}, so {m:frac(dv, dx)=-0.08v}. Separate: {m:ln(frac(v, 10))=-0.08x}.</li><li>When {m:v=4}: {m:x=frac(ln 2.5, 0.08)=11.4536}, which is 11.5 metres.</li></ol>
     </div>
     <figure class="figure-lg">{fig:resisted-motion-two-laws}<figcaption>The puck&rsquo;s law, {m:frac(dv, dt)=-0.08v^2} (dashed), against {m:frac(dv, dt)=-0.8v} (solid), which slows it equally hard at the start. Once the speed is low, the square law hardly slows it at all.</figcaption></figure>
@@ -423,7 +424,7 @@
     </div>
     <div class="q" data-answers="17.5" data-mode="value">
       <p class="qtext">A falling body has {m:frac(dv, dt)=9.8-0.56v}, downwards positive, and starts from rest. A solution is claimed to be {m:v=alpha(1-e^(-0.56t))}. Put it back into the equation to find the value of {m:alpha} that makes it fit, to 3 significant figures.</p>
-      <ol class="ladder"><li>Differentiate the claimed solution, and work out {m:9.8-0.8v} from it.</li><li>For the two to agree at every time, the terms without an exponential must cancel.</li></ol>
+      <ol class="ladder"><li>Differentiate the claimed solution, and work out {m:9.8-0.56v} from it.</li><li>For the two to agree at every time, the terms without an exponential must cancel.</li></ol>
       <ul class="wrong">
         <li data-if="5.49">That multiplies {m:g} by 0.56. The constant term {m:9.8-0.56 alpha} must be zero, so divide.</li>
       </ul>
@@ -587,6 +588,7 @@
     <div class="worked">
       <h3>Worked example: the time to go from 10 to 20 metres per second</h3>
       <p>A car of mass 1200 kilograms has an engine working at a constant 36 kilowatts on a level road. The resistance is {m:D=40v} newtons. The positive direction is the way the car moves. Find its greatest speed, and the time to go from 10 to 20 metres per second.</p>
+      <figure class="figure-lg">{fig:resisted-motion-car}<figcaption>The car: the driving force {m:F} along the motion and the resistance {m:D} against it. The weight and the push of the road balance, so they are left out.</figcaption></figure>
       <ol class="steps"><li>{m:P=36000} watts, so {m:1200 frac(dv, dt)=frac(36000, v)-40v}. Divide by 40: {m:30 frac(dv, dt)=frac(900-v^2, v)}.</li><li>Greatest speed: {m:900-v^2=0}, so {m:v=30} metres per second.</li><li>Separate: {m:t_1=int(10, 20) frac(30v, 900-v^2) dv}. Partial fractions: {m:frac(30v, (30-v)(30+v))=frac(alpha, 30-v)+frac(beta, 30+v)} with {m:30v=alpha(30+v)+beta(30-v)}. {m:v=30} gives {m:alpha=15}; {m:v=-30} gives {m:beta=-15}.</li><li>Integrating gives {m:-15 ln(30-v)-15 ln(30+v)}, which is {m:-15 ln(900-v^2)}.</li><li>{m:t_1=[-15 ln(900-v^2)]_10^20=15 ln(frac(800, 500))=7.0501}, which is 7.05 seconds.</li></ol>
     </div>
     <div class="worked faded">
@@ -662,13 +664,19 @@
       <p>A body falls from rest with resistance {m:m k v} and reaches half its terminal speed after 1.5 seconds. Find {m:k}.</p>
       <ol class="steps"><li>Half the terminal speed is reached at {m:t=frac(ln 2, k)}.</li><li>{m:frac(ln 2, k)=1.5}, so {m:k=frac(ln 2, 1.5)=0.46210}, which is 0.462 per second.</li></ol>
     </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A parachute and its load, of total mass 30 kilograms, fall at a measured terminal speed of 6 metres per second. Downwards is positive. Modelling the resistance as {m:k v^2} newtons, find {m:k}.</p>
+      <ol class="steps"><li>At the terminal speed, {m:k*6^2=30*9.8=}<span class="blank" data-answers="294">___</span>.</li><li>So {m:k=frac(294, 36)=}<span class="blank" data-answers="8.17">___</span> kilograms per metre, to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:30*9.8=294} and {m:k=frac(294, 36)=8.1667}, which is 8.17 kilograms per metre.</p></details>
+    </div>
   </div>
 </section>
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: flip it</h2>
     <div class="q" data-answers="0.242" data-mode="value">
-      <p class="qtext">A skydiver of mass 72 kilograms has a terminal speed of 54 metres per second. Modelling the resistance as {m:k v^2} newtons, find {m:k}, to 3 significant figures.</p>
+      <p class="qtext">A crate of mass 72 kilograms, dropped from a hovering helicopter, has a terminal speed of 54 metres per second. Modelling the resistance as {m:k v^2} newtons, find {m:k}, to 3 significant figures.</p>
       <ol class="ladder"><li>At the terminal speed, the resistance equals the weight.</li><li>Divide the weight by the square of the terminal speed.</li></ol>
       <ul class="wrong">
         <li data-if="13.1">That divides by the speed, not its square. The resistance is {m:k v^2}.</li>
@@ -683,13 +691,13 @@
       </ul>
       <div class="solution"><p>{m:e^(-2.5k)=frac(1, 2)}, so {m:k=frac(ln 2, 2.5)=0.27726}, which is 0.277.</p></div>
     </div>
-    <div class="q" data-answers="0.280" data-mode="value">
-      <p class="qtext">A falling body with resistance {m:m k v} has a terminal speed of 35 metres per second. Find {m:k}, to 3 significant figures.</p>
+    <div class="q" data-answers="0.175" data-mode="value">
+      <p class="qtext">A falling body with resistance {m:m k v} has a terminal speed of 56 metres per second. Find {m:k}, to 3 significant figures.</p>
       <ol class="ladder"><li>At the terminal speed, {m:m k v=m g}: the mass cancels.</li><li>Solve for {m:k}.</li></ol>
       <ul class="wrong">
-        <li data-if="3.57">That divides the speed by {m:g}. {m:k} is {m:g} divided by the terminal speed.</li>
+        <li data-if="5.71">That divides the speed by {m:g}. {m:k} is {m:g} divided by the terminal speed.</li>
       </ul>
-      <div class="solution"><p>{m:k=frac(9.8, 35)=0.28}, which is 0.280.</p></div>
+      <div class="solution"><p>{m:k=frac(9.8, 56)=0.175}, which is 0.175 to 3 significant figures.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Two falling bodies have resistance {m:m k v}, one with {m:k=0.2} and one with {m:k=0.4}. Which reaches half its terminal speed sooner?</p>
@@ -777,13 +785,13 @@
       <ol class="ladder"><li>What is the driving force when the power is {m:P} and the speed is {m:v}?</li><li>Mass &times; acceleration = driving force &minus; resistance.</li></ol>
       <div class="solution"><p>The driving force is {m:frac(P, v)}, so {m:m frac(dv, dt)=frac(P, v)-k v}.</p></div>
     </div>
-    <div class="q" data-answers="26.2" data-mode="value">
-      <p class="qtext">A body falls from rest with resistance {m:m k v^2}, where {m:k=0.01}. Downwards is positive. How far, in metres, does it fall before its speed is 20 metres per second? Give your answer to 3 significant figures.</p>
-      <ol class="ladder"><li>A distance is wanted: {m:v frac(dv, dx)=9.8-0.01v^2}.</li><li>Separate and integrate from rest; the numerator is a multiple of the derivative of the denominator.</li></ol>
+    <div class="q" data-answers="22.8" data-mode="value">
+      <p class="qtext">A body falls from rest with resistance {m:m k v^2}, where {m:k=0.015}. Downwards is positive. How far, in metres, does it fall before its speed is 18 metres per second? Give your answer to 3 significant figures.</p>
+      <ol class="ladder"><li>A distance is wanted: {m:v frac(dv, dx)=9.8-0.015v^2}.</li><li>Separate and integrate from rest; the numerator is a multiple of the derivative of the denominator.</li></ol>
       <ul class="wrong">
-        <li data-if="20.4">That is the distance with no resistance. The resistance slows the speeding up, so it takes further.</li>
+        <li data-if="16.5">That is the distance with no resistance. The resistance slows the speeding up, so it takes further.</li>
       </ul>
-      <div class="solution"><p>{m:x=[-50 ln(9.8-0.01v^2)]_0^20=50 ln(frac(9.8, 5.8))=26.226}, which is 26.2 metres.</p></div>
+      <div class="solution"><p>{m:x=[-frac(100, 3) ln(9.8-0.015v^2)]_0^18=frac(100, 3) ln(frac(9.8, 4.94))=22.83}, which is 22.8 metres.</p></div>
     </div>
   </div>
 </section>
@@ -852,7 +860,7 @@
       <p class="qtext"><b>(a)</b> [3 marks] Find the time it takes for the speed to fall to 4 metres per second, to 3 significant figures. Type the value in seconds, then write the working on paper and open the mark scheme.</p>
       <ol class="ladder"><li>A time is wanted: write {m:80 frac(dv, dt)=-0.48v^2} and divide by the mass.</li><li>Separate: integrating {m:v^(-2)} gives {m:-frac(1, v)}. Use the two speeds.</li></ol>
       <ul class="wrong">
-        <li data-if="183">That is the distance in metres. A time needs {m:frac(dv, dt)}.</li>
+        <li data-if="183">That comes from {m:v frac(dv, dx)}; a time needs {m:frac(dv, dt)}.</li>
       </ul>
       <div class="solution">
         <p>{m:frac(dv, dt)=-0.006v^2}, so {m:frac(1, v)=0.006t+frac(1, 12)}. With {m:v=4}: {m:0.006t=frac(1, 4)-frac(1, 12)=frac(1, 6)}, so {m:t=27.778}, which is 27.8 seconds.</p>
@@ -879,24 +887,24 @@
       </div>
     </div>
     <h3>Question 4 (6 marks)</h3>
-    <p>A car of mass 1000 kilograms moves along a level road with its engine working at a constant 20 kilowatts. The resistance is modelled as {m:50v} newtons. The positive direction is the way the car moves.</p>
+    <p>A car of mass 960 kilograms moves along a level road with its engine working at a constant 30 kilowatts. The resistance is modelled as {m:48v} newtons. The positive direction is the way the car moves.</p>
     <div class="q" data-type="show" data-marks="2">
-      <p class="qtext"><b>(a)</b> [2 marks] Show that the greatest speed of the car is 20 metres per second. Write your answer on paper, then open the mark scheme.</p>
+      <p class="qtext"><b>(a)</b> [2 marks] Show that the greatest speed of the car is 25 metres per second. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>The driving force is the power in watts divided by {m:v}.</li><li>At the greatest speed the acceleration is zero: set the driving force equal to the resistance.</li></ol>
       <div class="solution">
-        <p>{m:frac(20000, v)=50v}, so {m:v^2=400} and {m:v=20} metres per second.</p>
-        <ul class="markscheme"><li><b>M1</b> for driving force {m:frac(20000, v)} equal to the resistance</li><li><b>A1</b> for {m:v=20} from {m:v^2=400}</li></ul>
+        <p>{m:frac(30000, v)=48v}, so {m:v^2=625} and {m:v=25} metres per second.</p>
+        <ul class="markscheme"><li><b>M1</b> for driving force {m:frac(30000, v)} equal to the resistance</li><li><b>A1</b> for {m:v=25} from {m:v^2=625}</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="7.62" data-mode="value" data-marks="4">
-      <p class="qtext"><b>(b)</b> [4 marks] Find the time the car takes to increase its speed from 5 to 15 metres per second, to 3 significant figures. Type the value in seconds, then write the working on paper and open the mark scheme.</p>
+    <div class="q" data-answers="5.75" data-mode="value" data-marks="4">
+      <p class="qtext"><b>(b)</b> [4 marks] Find the time the car takes to increase its speed from 15 to 20 metres per second, to 3 significant figures. Type the value in seconds, then write the working on paper and open the mark scheme.</p>
       <ol class="ladder"><li>Write the equation of motion with the driving force as the power divided by {m:v}, and multiply through by {m:v}.</li><li>Separate, then integrate using partial fractions, or by spotting that the numerator is a multiple of the derivative of the denominator.</li></ol>
       <ul class="wrong">
-        <li data-if="15.2">That loses a half when integrating: the derivative of {m:400-v^2} is {m:-2v}.</li>
+        <li data-if="11.5">That loses a half when integrating: the derivative of {m:625-v^2} is {m:-2v}.</li>
       </ul>
       <div class="solution">
-        <p>{m:1000 frac(dv, dt)=frac(20000, v)-50v}, so {m:20 frac(dv, dt)=frac(400-v^2, v)} and {m:t_1=int(5, 15) frac(20v, 400-v^2) dv=[-10 ln(400-v^2)]_5^15=10 ln(frac(375, 175))=7.6214}, which is 7.62 seconds.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:1000 frac(dv, dt)=frac(20000, v)-50v}</li><li><b>M1</b> for separating to {m:int() frac(20v, 400-v^2) dv}</li><li><b>M1</b> for integrating to {m:-10 ln(400-v^2)}, or the partial fraction form, with limits 5 and 15</li><li><b>A1</b> for 7.62 seconds</li></ul>
+        <p>{m:960 frac(dv, dt)=frac(30000, v)-48v}, so {m:20 frac(dv, dt)=frac(625-v^2, v)} and {m:t_1=int(15, 20) frac(20v, 625-v^2) dv=[-10 ln(625-v^2)]_15^20=10 ln(frac(400, 225))=5.7536}, which is 5.75 seconds.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:960 frac(dv, dt)=frac(30000, v)-48v}</li><li><b>M1</b> for separating to {m:int() frac(20v, 625-v^2) dv}</li><li><b>M1</b> for integrating to {m:-10 ln(625-v^2)}, or the partial fraction form, with limits 15 and 20</li><li><b>A1</b> for 5.75 seconds</li></ul>
       </div>
     </div>
   </div>

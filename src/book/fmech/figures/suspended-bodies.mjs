@@ -11,6 +11,16 @@ const turnPoint = ([x, y], [aboutX, aboutY], angleRadians) => {
   return [aboutX + dx * Math.cos(angleRadians) - dy * Math.sin(angleRadians), aboutY + dx * Math.sin(angleRadians) + dy * Math.cos(angleRadians)];
 };
 
+/** Named corners of a hanging body (the name goes on the side facing away from the centre of mass), so an edge can be called A B. */
+function cornerNames(hanging, named) {
+  return named.map(([name, index]) => {
+    const [x, y] = hanging.corners[index];
+    const [dx, dy] = [x - hanging.centreAt[0], y - hanging.centreAt[1]];
+    const side = Math.abs(dx) >= Math.abs(dy) ? (dx >= 0 ? 'right' : 'left') : (dy >= 0 ? 'above' : 'below');
+    return { at: [x, y], label: name, side };
+  });
+}
+
 /** The axes (hidden) that just contain every point, with a margin. */
 function fitHiddenAxes(points, margin = 1.5) {
   const xs = points.map(([x]) => x);
@@ -67,11 +77,11 @@ export const FIGURES = {
     return lamina({
       id: 'suspended-bodies-rectangle-hanging',
       title: 'A rectangular lamina hanging freely from the corner A, with the vertical through A passing through its centre of mass',
-      desc: 'A rectangle 12 centimetres by 5 centimetres hanging from the corner A at the top, turned so that its diagonal from A is vertical. A dashed vertical line runs from A straight down to the centre of mass G, marked with a cross. The centre of mass is at the middle of the diagonal, 6.5 centimetres below A.',
+      desc: 'A rectangle 12 centimetres by 5 centimetres hanging from the corner A at the top, turned so that its diagonal from A is vertical. A dashed vertical line runs from A straight down to the centre of mass G, marked with a cross. The corners are named A, B, C and D, with A B 12 centimetres and B C 5 centimetres. The centre of mass is at the middle of the diagonal A C, 6.5 centimetres below A.',
       axes: hanging.axes,
       shapes: [{ kind: 'polygon', points: hanging.corners, style: 'lamina' }],
       lines: [[hanging.pivotAt, hanging.centreAt]],
-      particles: [{ at: hanging.pivotAt, label: 'A', side: 'left' }],
+      particles: [{ at: hanging.pivotAt, label: 'A', side: 'left' }, ...cornerNames(hanging, [['D', 0], ['C', 1], ['B', 2]])],
       marks: [{ at: hanging.centreAt, label: 'G', side: 'right' }],
     });
   },

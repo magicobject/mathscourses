@@ -76,7 +76,7 @@ const CASES = [
   { q: 'A stone of mass 0.3', key: (0.3 * G - 0.06 * 25) / 0.3, sig: true, wrongs: [sf3((0.3 * G + 0.06 * 25) / 0.3), -0.06 * 25 / 0.3] },
   // lesson 2
   { q: 'canoe and its paddler', key: 4 * exp(-0.9), sig: true, numeric: speedAfterTime((v) => (-54 * v) / 120, 4, 2), wrongs: [4 - (54 / 120) * 4 * 2] },
-  { q: 'A cart of mass 50', key: (6 - 2) / (20 / 50), numeric: distanceBetween((v) => (-20 * v) / 50, 6, 2), wrongs: [(6 - 2) / 20] },
+  { q: 'A cart of mass 50', key: (6 - 1.5) / (20 / 50), numeric: distanceBetween((v) => (-20 * v) / 50, 6, 1.5), wrongs: [(6 - 1.5) / 20] },
   { q: 'rowing boat of mass 250', key: 3 / (50 / 250), numeric: distanceBetween((v) => (-50 * v) / 250, 3, 1e-9), wrongs: [3 * (50 / 250)] },
   // lesson 3
   { q: 'toboggan', key: (1 / 3 - 1 / 12) / (2.1 / 30), sig: true, numeric: timeBetween((v) => (-2.1 * v * v) / 30, 12, 3), wrongs: [sf3(ln(4) / (2.1 / 30))] },
@@ -104,19 +104,19 @@ const CASES = [
   // flip it
   { q: 'mass 72 kilograms', key: (72 * G) / 54 ** 2, sig: true, numericCheck: () => near(speedAfterTime((v) => G - ((72 * G) / 54 ** 2 / 72) * v * v, 0, 200), 54, 'that k gives a terminal speed of 54'), wrongs: [sf3((72 * G) / 54)] },
   { q: 'half its terminal speed after 2.5', key: ln(2) / 2.5, sig: true, numericCheck: () => near(speedAfterTime((v) => G - (ln(2) / 2.5) * v, 0, 2.5), G / (ln(2) / 2.5) / 2, 'half the terminal speed at 2.5 s'), wrongs: [1 / 2.5] },
-  { q: 'terminal speed of 35 metres', key: G / 35, sig: true, wrongs: [sf3(35 / G)] },
+  { q: 'terminal speed of 56 metres', key: G / 56, sig: true, numericCheck: () => near(speedAfterTime((v) => G - (G / 56) * v, 0, 400), 56, 'that k gives a terminal speed of 56'), wrongs: [sf3(56 / G)] },
   // mixed review
   { q: 'k=0.008', key: sqrt(G / 0.008), sig: true, wrongs: [G / 0.008] },
   { q: 'A block of mass 4 kilograms', key: ln(3) / (2.2 / 4), sig: true, numeric: timeBetween((v) => (-2.2 * v) / 4, 9, 3), wrongs: [sf3(-ln(3) / (2.2 / 4))] },
   { q: 'upwards at 24.5', key: 10 * ln(1.25), sig: true, numeric: timeBetween((v) => -(G + 0.1 * v), 24.5, 0), wrongs: [sf3(24.5 / G)] },
-  { q: 'before its speed is 20 metres per second', key: 50 * ln(G / (G - 4)), sig: true, numeric: distanceBetween((v) => G - 0.01 * v * v, 0, 20), wrongs: [sf3(400 / (2 * G))] },
+  { q: 'before its speed is 18 metres per second', key: (100 / 3) * ln(G / 4.94), sig: true, numeric: distanceBetween((v) => G - 0.015 * v * v, 0, 18), wrongs: [sf3(324 / (2 * G))] },
   // exam
   { q: 'thrown at 25 metres per second and', key: 125 * ln(1 + 2.5 / G), sig: true, numeric: distanceBetween((v) => -(G + 0.004 * v * v), 25, 0), wrongs: [sf3(625 / (2 * G))] },
   { q: '8 seconds after stepping out', key: (G / 0.3) * (1 - exp(-2.4)), sig: true, numeric: speedAfterTime((v) => G - (22.5 * v) / 75, 0, 8), wrongs: [G * 8, sf3(G / 0.3)] },
   { q: 'new terminal speed', key: sqrt((75 * G) / 60), sig: true, wrongs: [(75 * G) / 60] },
   { q: 'speed to fall to 4 metres per second, to 3', key: (1 / 4 - 1 / 12) / (0.48 / 80), sig: true, numeric: timeBetween((v) => (-0.48 * v * v) / 80, 12, 4), wrongs: [sf3(ln(3) / 0.006)] },
   { q: 'distance travelled in that time', key: ln(3) / (0.48 / 80), sig: true, numeric: distanceBetween((v) => (-0.48 * v * v) / 80, 12, 4), wrongs: [sf3((12 - 4) / 0.006)] },
-  { q: 'increase its speed from 5 to 15', key: 10 * ln(375 / 175), sig: true, numeric: timeBetween((v) => (20000 / v - 50 * v) / 1000, 5, 15), wrongs: [sf3(20 * ln(375 / 175))] },
+  { q: 'increase its speed from 15 to 20', key: 10 * ln(400 / 225), sig: true, numeric: timeBetween((v) => (30000 / v - 48 * v) / 960, 15, 20), wrongs: [sf3(20 * ln(400 / 225))] },
 ];
 
 test('every typed-answer question on the page has a recomputed case, and every case is on the page once', () => {
@@ -161,7 +161,9 @@ test('every faded blank is recomputed', () => {
     [sf3(G / 0.2), sf3((G / 0.2) * (1 - exp(-1)))],
     [sf3(-(G + 0.5 * 9.8)), sf3(2 * ln(1.5))],
     [exactText(sqrt(32000 / 80)), sf3(12.5 * ln(384 / 256))],
+    [exactText(30 * G), sf3((30 * G) / 36)],
   ]);
+  near(speedAfterTime((v) => G - ((30 * G) / 36 / 30) * v * v, 0, 100), 6, 'the parachute and load reach a terminal speed of 6');
   near(speedAfterTime((v) => (-0.05 * v * v) / 0.5, 5, 2), 2.5, 'the toy car');
   near(timeBetween((v) => -(G + 0.5 * v), 9.8, 0), 2 * ln(1.5), 'the faded rising ball');
   near(timeBetween((v) => (32000 / v - 80 * v) / 2000, 4, 12), 12.5 * ln(1.5), 'the van');
@@ -325,4 +327,30 @@ test('no two typed keys in one check set are the same, and each set has 4 to 6 q
   }
   const warmUp = page.split(/<section class="ckw">/)[1].split('<details class="recap">')[0];
   assert.ok((warmUp.match(/<div class="q"/g) ?? []).length <= 3, 'at most three warm-up questions outside the recap');
+});
+
+test('the batch 6 review fixes are pinned', () => {
+  // the exam greatest speed is 25 (960 kg, 30 kW, 48v), and the time from 15 to 20 is 5.75
+  assert.ok(sqrt(30000 / 48) === 25);
+  near(timeBetween((v) => (30000 / v - 48 * v) / 960, 15, 20), 5.753641449, 'the exam time');
+  assert.match(page, /Show that the greatest speed of the car is 25 metres per second/);
+  // the ladder of the "put it back" question works out the equation's own constant, 0.56
+  assert.match(page, /work out \{m:9\.8-0\.56v\} from it/);
+  assert.doesNotMatch(page, /9\.8-0\.8v/);
+  // the exam time wrong message does not print an earlier answer, and names the form
+  assert.match(page, /That comes from \{m:v frac\(dv, dx\)\}; a time needs \{m:frac\(dv, dt\)\}\./);
+  // the lesson 1 faded example names its constant b, defined in the letters, not k
+  assert.match(page, /acceleration is \{m:-b v\} with \{m:b=\}/);
+  assert.match(page, /\{m:b\} is the positive constant in an acceleration written/);
+  // the puck and the car worked examples each have a force figure
+  const puck = FIGURES['resisted-motion-puck']();
+  const car = FIGURES['resisted-motion-car']();
+  for (const svg of [puck, car]) assert.match(svg, /data-figure="forceDiagram"/);
+  assert.ok(page.indexOf('{fig:resisted-motion-puck}') > page.indexOf('Worked example: a puck with resistance'));
+  assert.ok(page.indexOf('{fig:resisted-motion-puck}') < page.indexOf('<li>(a) {m:0.15 frac(dv, dt)'));
+  assert.ok(page.indexOf('{fig:resisted-motion-car}') > page.indexOf('Worked example: the time to go from 10 to 20'));
+  // the Flip it section has a faded example, and its first check no longer starts with a skydiver
+  const flip = page.slice(page.indexOf('<h2>Flip it:'), page.indexOf('<h2>Check your knowledge: flip it'));
+  assert.equal((flip.match(/<div class="worked faded">/g) ?? []).length, 1);
+  assert.doesNotMatch(page.slice(page.indexOf('<h2>Check your knowledge: flip it'), page.indexOf('<h2>Spot the mistake')), /skydiver/);
 });
