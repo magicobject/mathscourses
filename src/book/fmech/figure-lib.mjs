@@ -25,6 +25,8 @@
 //
 //   referenceCircle({ points, sweep, arrows, ... })        a point going round a circle and its shadow on the diameter, with
 //                                                          the angle turned between two points (simple-harmonic-motion)
+//   verticalOutcomes({ panels })                           three panels side by side: a particle on a string oscillates, goes
+//                                                          slack or goes all the way round (leaving-the-circle)
 //
 // The other kinds the plan names (circleFromAbove, conicalPendulum, springLine, momentumTriangle,
 // obliqueImpact, verticalCircle, referenceCircle, lamina, solidProfile, tiltedBody) are added, each with its sample
@@ -1317,6 +1319,85 @@ export function verticalCircle({ support = 'string', radiusLabel = null, positio
   const levelData = levels === null ? '' : ` data-levels="${num(levels.from)},${num(levels.to)}"`;
   const extraData = `${motion === 'clockwise' ? ' data-motion="clockwise"' : ''}${leaves === null ? '' : ` data-leaves="${num(leaves)}"`}`;
   return wrap('verticalCircle', { id, title, desc }, WIDTH, VERTICAL_HEIGHT, parts.join(''), ` data-support="${support}" data-positions="${positions.map((position) => num(position.angle)).join(',')}"${levelData}${extraData}`);
+}
+
+// ---------- verticalOutcomes ----------
+
+const OUTCOME_PANEL_WIDTH = 240;
+const OUTCOME_CENTRE_Y = 110;
+const OUTCOME_RADIUS = 90;
+const OUTCOME_HEIGHT = 292;
+const OUTCOMES = Object.freeze(['oscillates', 'slack', 'round']);
+const OUTCOME_SWING = 70; // degrees either side of the lowest point reached by the swinging particle
+const OUTCOME_SLACK_ANGLE = 122; // degrees from the downward vertical at which the drawn string goes slack
+
+/**
+ * The three things that can happen to a particle on a string in a vertical circle, side by side in three panels of
+ * ONE picture (lesson 6 of "Complete circles and leaving the circle"): it swings to and fro below the level of O,
+ * the string goes slack above that level and the particle follows a projectile path, or it goes all the way round.
+ * Each panel is a dashed circle with its centre O and a dashed line through O (the level of O), the path the particle
+ * really follows drawn solid, and for 'slack' the projectile path drawn dashed from the leaving point (speed squared
+ * is minus r cos(angle) in units where g is 1, the same as verticalCircle). Every label is the text it is given.
+ *
+ * panels: exactly three, [{ outcome, name, caption }]: outcome is 'oscillates', 'slack' or 'round'; name is the
+ *         words under the circle ("Swings to and fro"); caption is the condition on the launch speed ("u^2 <= 2gr").
+ */
+export function verticalOutcomes({ panels, id, title, desc }) {
+  requireMeta('verticalOutcomes', { id, title, desc });
+  if (!Array.isArray(panels) || panels.length !== 3) throw new Error('verticalOutcomes: give exactly three panels');
+  const seen = new Set();
+  for (const panel of panels) {
+    if (!OUTCOMES.includes(panel.outcome)) throw new Error(`verticalOutcomes: an outcome is one of ${OUTCOMES.join(', ')}, not "${panel.outcome}"`);
+    if (seen.has(panel.outcome)) throw new Error(`verticalOutcomes: two panels are both "${panel.outcome}"`);
+    seen.add(panel.outcome);
+    requireLabel('verticalOutcomes', 'a name', panel.name);
+    requireLabel('verticalOutcomes', 'a caption', panel.caption);
+  }
+  const [cy, r] = [OUTCOME_CENTRE_Y, OUTCOME_RADIUS];
+  const arcPath = (cx, from, to) => {
+    const [x0, y0] = pointAt(cx, cy, r, from);
+    const [x1, y1] = pointAt(cx, cy, r, to);
+    return `M ${fmt(x0)} ${fmt(y0)} A ${r} ${r} 0 0 0 ${fmt(x1)} ${fmt(y1)}`;
+  };
+  const dot = (cx, angleFromDown) => {
+    const [px, py] = pointAt(cx, cy, r, angleFromDown - 90);
+    return `<circle class="body-particle" cx="${fmt(px)}" cy="${fmt(py)}" r="7" data-point="particle"/>`;
+  };
+  const stringTo = (cx, angleFromDown) => {
+    const [px, py] = pointAt(cx, cy, r, angleFromDown - 90);
+    return `<line class="string" data-support="string" x1="${cx}" y1="${cy}" x2="${fmt(px)}" y2="${fmt(py)}"/>`;
+  };
+  const parts = panels.map((panel, index) => {
+    const cx = OUTCOME_PANEL_WIDTH * index + OUTCOME_PANEL_WIDTH / 2;
+    const body = [
+      `<line class="guide" data-level="centre" x1="${cx - r - 10}" y1="${cy}" x2="${cx + r + 10}" y2="${cy}"/>`,
+      `<circle class="angle-mark" cx="${cx}" cy="${cy}" r="${r}" stroke-dasharray="3 9" data-circle="path"/>`,
+      `<circle class="body-particle" cx="${cx}" cy="${cy}" r="4" data-point="centre"/><text class="svg-t small" x="${cx + 9}" y="${cy - 8}" text-anchor="start">O</text>`,
+    ];
+    if (panel.outcome === 'oscillates') {
+      body.push(`<path class="axis" data-path="swing" fill="none" d="${arcPath(cx, -90 - OUTCOME_SWING, -90 + OUTCOME_SWING)}"/>`, stringTo(cx, OUTCOME_SWING), dot(cx, OUTCOME_SWING), dot(cx, -OUTCOME_SWING));
+    } else if (panel.outcome === 'round') {
+      body.push(`<circle class="axis" data-path="all-the-way-round" cx="${cx}" cy="${cy}" r="${r}" fill="none"/>`, stringTo(cx, 180), dot(cx, 180));
+    } else {
+      body.push(`<path class="axis" data-path="travelled" fill="none" d="${arcPath(cx, -90, OUTCOME_SLACK_ANGLE - 90)}"/>`);
+      const [sx, sy] = pointAt(cx, cy, r, OUTCOME_SLACK_ANGLE - 90);
+      const speed = Math.sqrt(-r * Math.cos((OUTCOME_SLACK_ANGLE * Math.PI) / 180));
+      const direction = ((OUTCOME_SLACK_ANGLE) * Math.PI) / 180;
+      const [vx, vy] = [speed * Math.cos(direction), speed * Math.sin(direction)];
+      const points = [[sx, sy]];
+      for (let step = 1; step <= 400; step += 1) {
+        const time = step * 0.1;
+        const [x, y] = [sx + vx * time, sy - (vy * time - 0.5 * time * time)];
+        points.push([x, y]);
+        if (step > 8 && Math.hypot(x - cx, y - cy) >= r) break;
+      }
+      body.push(`<path class="guide" data-path="after-leaving" stroke-dasharray="8 6" fill="none" d="${points.map(([x, y], i) => `${i ? 'L' : 'M'}${fmt(x)} ${fmt(y)}`).join(' ')}"/>`, stringTo(cx, OUTCOME_SLACK_ANGLE), dot(cx, OUTCOME_SLACK_ANGLE));
+    }
+    body.push(`<text class="svg-t small" x="${cx}" y="${cy + r + 30}" text-anchor="middle">${label(panel.name)}</text>`);
+    body.push(`<text class="svg-t small" x="${cx}" y="${cy + r + 72}" text-anchor="middle">${label(panel.caption)}</text>`);
+    return `<g class="outcome-panel" data-outcome="${panel.outcome}" data-caption="${esc(panel.caption)}">${body.join('')}</g>`;
+  });
+  return wrap('verticalOutcomes', { id, title, desc }, WIDTH, OUTCOME_HEIGHT, parts.join(''), ` data-outcomes="${panels.map((panel) => panel.outcome).join(',')}"`);
 }
 
 // ---------- referenceCircle ----------

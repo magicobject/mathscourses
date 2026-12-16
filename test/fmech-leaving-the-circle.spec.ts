@@ -45,6 +45,13 @@ test.describe('the leaving the circle page marks answers as it promises', () => 
     await expect(q.locator('.q-feedback')).toContainText('vertical part');
   });
 
+  test('the exam string slack point: the sign slip gets its own message', async ({ page }) => {
+    const q = await answer(page, '.q[data-answers="137"]', '43.4');
+    await expect(q).not.toHaveClass(/q-correct/);
+    await expect(q.locator('.q-feedback')).toContainText('wrong way round');
+    await expect(await answer(page, '.q[data-answers="137"]', '137')).toHaveClass(/q-correct/);
+  });
+
   test('a multiple-choice question explains a wrong option, then marks the right one', async ({ page }) => {
     const q = page.locator('.q[data-type="mc"]', { hasText: 'What path does the particle follow next' });
     await q.getByRole('button', { name: /falls straight down/ }).click();
@@ -57,8 +64,9 @@ test.describe('the leaving the circle page marks answers as it promises', () => 
 test.describe('the leaving the circle page is well formed', () => {
   test('the figures are drawn', async ({ page }) => {
     await page.goto(PAGE_PATH);
-    await expect(page.locator('svg.graph-svg[data-figure="verticalCircle"]')).toHaveCount(8);
-    await expect(page.locator('path[data-path="after-leaving"]')).toHaveCount(3);
+    await expect(page.locator('svg.graph-svg[data-figure="verticalCircle"]')).toHaveCount(9);
+    await expect(page.locator('svg.graph-svg[data-figure="verticalOutcomes"] g.outcome-panel')).toHaveCount(3);
+    await expect(page.locator('path[data-path="after-leaving"]')).toHaveCount(4);
   });
 
   test('the page fits a 320px screen with no sideways scroll, light and dark', async ({ page }) => {

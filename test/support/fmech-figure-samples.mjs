@@ -1,7 +1,7 @@
 // One sample of each figure the Further Mechanics library adds (src/book/fmech/figure-lib.mjs), shared by the unit
 // test (test-unit/fmech-figures.test.mjs) and the browser spec (test/fmech-figures.spec.ts). A kind added in a later
 // batch adds its samples here before any page uses it (docs/further-mechanics-plan.md, stage E3).
-import { collisionLine, energyBars, forceGraph, circleFromAbove, conicalPendulum, lamina, springLine, momentumTriangle, verticalCircle, obliqueImpact, referenceCircle } from '../../src/book/fmech/figure-lib.mjs';
+import { collisionLine, energyBars, forceGraph, circleFromAbove, conicalPendulum, lamina, springLine, momentumTriangle, verticalCircle, verticalOutcomes, obliqueImpact, referenceCircle } from '../../src/book/fmech/figure-lib.mjs';
 
 const meta = (id) => ({ id, title: 'A figure', desc: 'What it shows, in words.' });
 
@@ -314,6 +314,14 @@ export const SAMPLES = {
     positions: [{ angle: 180, label: 'A' }, { angle: 131.8, label: 'B', angleLabel: 'φ', speedLabel: 'v', forces: [{ label: 'R', along: 'outward' }, { label: 'mg', along: 'weight' }] }],
     leaves: 131.8,
     ...meta('vl'),
+  }),
+  verticalOutcomes: () => verticalOutcomes({
+    panels: [
+      { outcome: 'oscillates', name: 'Swings to and fro', caption: 'u^2 ≤ 2gr' },
+      { outcome: 'slack', name: 'String goes slack', caption: '2gr < u^2 < 5gr' },
+      { outcome: 'round', name: 'Goes right round', caption: 'u^2 ≥ 5gr' },
+    ],
+    ...meta('vo'),
   }),
   obliqueImpact: () => obliqueImpact({
     approach: { angle: 50, label: '8 m s^-1', angleLabel: 'α', components: ['u cos α', 'u sin α'] },

@@ -4,7 +4,7 @@
 // slides clockwise down from the top. Angles are measured from the downward vertical through O, except on the sphere,
 // where the angle is from the upward vertical. Where the particle leaves the circle, the dashed curve is its true
 // projectile path, worked out from the speed it has there (the tension or the reaction is zero at that point).
-import { verticalCircle } from '../figure-lib.mjs';
+import { verticalCircle, verticalOutcomes } from '../figure-lib.mjs';
 
 const weight = { label: 'mg', along: 'weight' };
 
@@ -27,6 +27,15 @@ export const FIGURES = {
     angleFrom: 'up',
     radiusLabel: 'r',
     positions: [{ angle: 140, angleLabel: 'φ', speedLabel: 'v', forces: [{ label: 'R', along: 'outward' }, weight] }],
+  }),
+
+  'leaving-the-circle-inside': () => verticalCircle({
+    id: 'leaving-the-circle-inside',
+    title: 'A particle on the inside of a smooth track at the highest point: the reaction points to the centre',
+    desc: 'A smooth circular track in a vertical plane with centre O and radius r. A particle on its inside is at the highest point, moving to the left at speed w. The normal reaction R of the track points down, towards O, and the weight mg also points down. The track can push the particle in, but it can never pull it out.',
+    support: 'inside',
+    radiusLabel: 'r',
+    positions: [{ angle: 180, speedLabel: 'w', forces: [{ label: 'R', along: 'centre' }, weight] }],
   }),
 
   // ---- lesson 3: a string at the top ----
@@ -58,6 +67,16 @@ export const FIGURES = {
     support: 'string',
     radiusLabel: '0.5 m',
     positions: [{ angle: 0, speedLabel: '2.8 m s^-1' }, { angle: 78.5, angleLabel: 'θ' }],
+  }),
+  'leaving-the-circle-outcomes': () => verticalOutcomes({
+    id: 'leaving-the-circle-outcomes',
+    title: 'The three outcomes for a particle on a string: swings to and fro, the string goes slack, goes all the way round',
+    desc: 'Three circles side by side, each in a vertical plane with centre O and a dashed line through O for its level. In the first, the particle swings to and fro along a solid arc below the level of O. In the second, the particle travels up the right-hand side to above the level of O, where the string goes slack, and a dashed curve shows it moving as a projectile inside the circle. In the third, the whole circle is solid: the particle goes all the way round with the string taut.',
+    panels: [
+      { outcome: 'oscillates', name: 'Swings to and fro', caption: 'u^2 ≤ 2gr' },
+      { outcome: 'slack', name: 'String goes slack', caption: '2gr < u^2 < 5gr' },
+      { outcome: 'round', name: 'Goes right round', caption: 'u^2 ≥ 5gr' },
+    ],
   }),
   'leaving-the-circle-round': () => verticalCircle({
     id: 'leaving-the-circle-round',

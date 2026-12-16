@@ -19,6 +19,8 @@ const sin = (degrees) => Math.sin((degrees * Math.PI) / 180);
 const acosDegrees = (value) => (Math.acos(value) * 180) / Math.PI;
 const exactText = (value) => String(Number(value.toFixed(9)));
 const sf3 = (value) => String(Number(value.toPrecision(3)));
+/** a 3 significant figure answer written in full, as the page writes it (4.90, -0.530, 0.0327) */
+const full3 = (value) => value.toPrecision(3);
 /** the cosine of the slack angle on a string (from the downward vertical): T = m u^2/r - m g (2 - 3 cos theta) = 0 */
 const slackCos = (radius, u) => (2 - u ** 2 / (G * radius)) / 3;
 const slackAngle = (radius, u) => acosDegrees(slackCos(radius, u));
@@ -57,7 +59,7 @@ const CASES = [
   { q: 'Solve', key: exactText(acosDegrees(-0.5)), wrongs: ['60'] },
   { q: 'length 0.75 metres moves in a vertical circle, with speed 7', key: sf3(Math.sqrt(49 - 4 * G * 0.75)), wrongs: [sf3(Math.sqrt(49 - 2 * G * 0.75))] },
   // lesson 1
-  { q: 'length 0.8 metres, which turns', key: exactText((0.4 * 4) / 0.8 - 0.4 * G), wrongs: [exactText(0.4 * G - (0.4 * 4) / 0.8), exactText((0.4 * 4) / 0.8 + 0.4 * G)] },
+  { q: 'length 0.8 metres, which turns', key: full3((0.4 * 4) / 0.8 - 0.4 * G), wrongs: [exactText(0.4 * G - (0.4 * 4) / 0.8), exactText((0.4 * 4) / 0.8 + 0.4 * G)] },
   { q: 'mass 0.05 kilograms', key: sf3((0.05 * 4) / 0.3 - 0.05 * G), wrongs: [sf3((0.05 * 4) / 0.3 + 0.05 * G)] },
   // lesson 2
   { q: 'rod of length 1.2', key: sf3(Math.sqrt(4 * G * 1.2)), wrongs: [sf3(Math.sqrt(5 * G * 1.2))] },
@@ -76,7 +78,7 @@ const CASES = [
   { q: 'length 0.6 metres leaves the lowest point of a vertical circle at 4.5', key: sf3(slackAngle(0.6, 4.5)), wrongs: [sf3(acosDegrees(-slackCos(0.6, 4.5)))] },
   { q: 'length 1 metre leaves', key: sf3(1 * (1 - slackCos(1, 6))), wrongs: [sf3(-slackCos(1, 6))] },
   { q: 'length 0.7 metres leaves the lowest point of a vertical circle at 5', key: sf3(Math.sqrt(-G * 0.7 * slackCos(0.7, 5))), wrongs: [sf3(-G * 0.7 * slackCos(0.7, 5))] },
-  { q: 'hoop of radius 2 metres', key: sf3(slackAngle(2, 8)), wrongs: [sf3(acosDegrees(-slackCos(2, 8)))] },
+  { q: 'hoop of radius 2 metres', key: sf3(slackAngle(2, 6.8)), wrongs: [sf3(acosDegrees(-slackCos(2, 6.8)))] },
   // lesson 6
   { q: 'length 0.7 metres leaves the lowest point of a vertical circle at 3', key: sf3(stopAngle(0.7, 3)), wrongs: [sf3(acosDegrees(-(1 - 9 / (2 * G * 0.7))))] },
   { q: 'length 1.5 metres leaves', key: sf3(16 / (2 * G)), wrongs: [sf3(16 / G)] },
@@ -88,7 +90,7 @@ const CASES = [
   { q: 'radius 0.9 metres', key: sf3(Math.sqrt(G * 0.9)), wrongs: [exactText(G * 0.9)] },
   // lesson 8
   { q: 'length 0.6 metres leaves the lowest point of a vertical circle at 4.8', key: greatestHeightAfterSlack(0.6, 4.8).toFixed(2), wrongs: [sf3(0.6 * (1 - slackCos(0.6, 4.8)) - (G * 0.6 * slackCos(0.6, 4.8)) / (2 * G))] },
-  { q: 'length 0.4 metres leaves', key: sf3(180 - slackAngle(0.4, 4.2)), wrongs: [sf3(slackAngle(0.4, 4.2) - 90)] },
+  { q: 'length 0.4 metres leaves', key: sf3(180 - slackAngle(0.4, 4.1)), wrongs: [sf3(slackAngle(0.4, 4.1) - 90)] },
   { q: '2 metres per second at 50', key: ((2 * sin(50)) ** 2 / (2 * G)).toFixed(3), wrongs: [sf3(4 / (2 * G))] },
   // flip it
   { q: 'makes 150 degrees', key: launchFromSlack(0.6, 150).toFixed(2), wrongs: [sf3(launchFromSlack(0.6, 150) ** 2)] },
@@ -101,11 +103,11 @@ const CASES = [
   { q: 'radius 2.5 metres', key: sf3(Math.sqrt((2 / 3) * G * 2.5)), wrongs: [sf3(Math.sqrt(G * 2.5))] },
   { q: 'rod of length 0.5 metres leaves the lowest point of a vertical circle at 3', key: sf3(stopAngle(0.5, 3)), wrongs: [sf3(acosDegrees(-(1 - 9 / (2 * G * 0.5))))] },
   // exam
-  { q: 'For {m:u=5.5}', key: sf3(slackAngle(0.8, 5.5)), wrongs: [sf3(acosDegrees(-slackCos(0.8, 5.5)))] },
+  { q: 'For {m:u=6.4}', key: sf3(slackAngle(1, 6.4)), wrongs: [sf3(acosDegrees(-slackCos(1, 6.4)))] },
   { q: 'Given that {m:r=1.6} and {m:w=2}', key: sf3(sphereAngle(1.6, 2)), wrongs: [sf3(sphereAngle(1, 0))] },
   { q: 'leaves the surface at once, in metres per second. Type', key: sf3(Math.sqrt(G * 1.6)), wrongs: [sf3(G * 1.6)] },
   { q: 'speed of the particle at its lowest point', key: sf3(Math.sqrt(2 * G * 1.4)), wrongs: [sf3(2 * G * 1.4)] },
-  { q: 'immediately after it meets the peg', key: sf3(0.5 * G + (0.5 * 2 * G * 1.4) / 0.5), wrongs: [sf3(0.5 * G + (0.5 * 2 * G * 1.4) / 1.4)] },
+  { q: 'immediately after it meets the peg', key: sf3(0.5 * G + (0.5 * 2 * G * 1.4) / 0.45), wrongs: [sf3(0.5 * G + (0.5 * 2 * G * 1.4) / 1.4)] },
   { q: 'when the string goes slack, in metres per second. Type', key: sf3(Math.sqrt(-G * 0.8 * cos(120))), wrongs: [sf3(-G * 0.8 * cos(120))] },
   { q: 'greatest height above the lowest point that the particle reaches, in metres. Type', key: greatestHeightAfterSlack(0.8, Math.sqrt(3.5 * G * 0.8)).toFixed(2), wrongs: [(0.8 * 1.5 + (-G * 0.8 * cos(120)) / (2 * G)).toFixed(2)] },
 ];
@@ -133,14 +135,14 @@ for (const testCase of CASES) {
 test('every faded blank is recomputed', () => {
   const blanks = [...page.matchAll(/<div class="worked faded">([\s\S]*?)<\/details>/g)].map((m) => [...m[1].matchAll(/<span class="blank" data-answers="([^"]*)"/g)].map((b) => b[1]));
   assert.deepEqual(blanks, [
-    [exactText((0.1 * 2.25) / 0.5), exactText((0.1 * 2.25) / 0.5 - 0.1 * G)],
+    [exactText((0.1 * 2.25) / 0.5), full3((0.1 * 2.25) / 0.5 - 0.1 * G)],
     [exactText(4 * G * 0.6), sf3(Math.sqrt(4 * G * 0.6))],
     [exactText(G * 1.1), sf3(Math.sqrt(G * 1.1))],
     [exactText(5 * G * 1.3), sf3(Math.sqrt(5 * G * 1.3))],
     [sf3(25 / (G * 0.8)), sf3(slackCos(0.8, 5)), sf3(slackAngle(0.8, 5))],
     [sf3(12.96 / (2 * G * 1.2)), sf3(stopAngle(1.2, 3.6))],
-    [(2.25 / (3 * G * 1.5)).toFixed(4), sf3(2 / 3 + 2.25 / (3 * G * 1.5)), sf3(sphereAngle(1.5, 1.5))],
-    [exactText((2 / 3) * G * 0.75), sf3(Math.sqrt((2 / 3) * G * 0.75) * (2 / 3))],
+    [full3(1.44 / (3 * G * 1.5)), full3(2 / 3 + 1.44 / (3 * G * 1.5)), full3(sphereAngle(1.5, 1.2))],
+    [full3((2 / 3) * G * 0.75), sf3(Math.sqrt((2 / 3) * G * 0.75) * (2 / 3))],
     [sf3(launchFromSlack(0.8, 135) ** 2), sf3(launchFromSlack(0.8, 135))],
   ]);
 });
@@ -151,7 +153,7 @@ test('the worked results printed on the page are the recomputed ones', () => {
     [Math.sqrt(G * 0.7), 4], [(0.3 * 4) / 0.6 - 0.3 * G, 2], [Math.sqrt(5 * G * 0.5), 4], [Math.sqrt(5 * G * 0.6), 4],
     [(0.3 * 4.6 ** 2) / 0.4 - 5 * 0.3 * G, 2], [slackAngle(0.5, 4.2), 2], [Math.sqrt(-G * 0.5 * slackCos(0.5, 4.2)), 4],
     [0.5 * (1 - slackCos(0.5, 4.2)), 5], [stopAngle(0.5, 2.8), 3], [acosDegrees(2 / 3), 3], [sphereAngle(2, 2), 3],
-    [greatestHeightAfterSlack(0.5, 4.2), 5], [launchFromSlack(0.5, 120), 4], [6 * 0.25 * G, 1],
+    [greatestHeightAfterSlack(0.5, 4.2), 5], [launchFromSlack(0.5, 130), 4], [6 * 0.25 * G, 1],
   ];
   for (const [value, places] of printed) assert.ok(page.includes(value.toFixed(places)), `${value.toFixed(places)} is printed`);
   // the slack point's speed from T = 0 agrees with energy
@@ -166,20 +168,21 @@ test('the running example: one string of length 0.5 m and three launch speeds, o
   assert.ok(2.8 ** 2 <= twoGr, '2.8 oscillates');
   assert.ok(4.2 ** 2 > twoGr && 4.2 ** 2 < fiveGr, '4.2 goes slack');
   assert.ok(5.5 ** 2 >= fiveGr, '5.5 goes round');
-  // exam question 1: 0.8 m with 3.8, 5.5 and 6.5
-  assert.ok(3.8 ** 2 <= 2 * G * 0.8 && 5.5 ** 2 > 2 * G * 0.8 && 5.5 ** 2 < 5 * G * 0.8 && 6.5 ** 2 >= 5 * G * 0.8);
+  // exam question 1: 1 m with 4, 6.4 and 7.2 (2gr = 19.6, 5gr = 49)
+  assert.ok(4 ** 2 <= 2 * G && 6.4 ** 2 > 2 * G && 6.4 ** 2 < 5 * G && 7.2 ** 2 >= 5 * G);
   // exam question 3: the peg's circle is complete; exam question 4 goes slack at 120 degrees
-  assert.ok(2 * G * 1.4 >= 5 * G * 0.5);
+  assert.ok(2 * G * 1.4 >= 5 * G * 0.45, 'the peg 0.95 m below O leaves a circle of radius 0.45 m, which is complete');
   assert.ok(Math.abs(slackCos(0.8, Math.sqrt(3.5 * G * 0.8)) + 0.5) < 1e-12);
   // every slack question really goes slack, and every sphere question stays on at first
-  for (const [radius, u] of [[0.6, 4.5], [1, 6], [0.7, 5], [2, 8], [1.3, 5.5], [0.6, 4.8], [0.4, 4.2], [0.8, 5]]) assert.ok(u ** 2 > 2 * G * radius && u ** 2 < 5 * G * radius, `${radius}, ${u}`);
-  for (const [radius, w] of [[2, 2], [1.5, 1.5], [3, 3], [1.6, 2]]) assert.ok(w ** 2 < G * radius);
+  for (const [radius, u] of [[0.6, 4.5], [1, 6], [0.7, 5], [2, 6.8], [1.3, 5.5], [0.6, 4.8], [0.4, 4.1], [0.8, 5], [1, 6.4]]) assert.ok(u ** 2 > 2 * G * radius && u ** 2 < 5 * G * radius, `${radius}, ${u}`);
+  for (const [radius, w] of [[2, 2], [1.5, 1.2], [3, 3], [1.6, 2]]) assert.ok(w ** 2 < G * radius);
 });
 
 test('the exam and later-step answers are not on a rounding edge', () => {
-  const values = [slackAngle(0.8, 5.5), sphereAngle(1.6, 2), Math.sqrt(G * 1.6), Math.sqrt(2 * G * 1.4), 0.5 * G + 2 * G * 1.4,
+  const values = [slackAngle(1, 6.4), sphereAngle(1.6, 2), Math.sqrt(G * 1.6), Math.sqrt(2 * G * 1.4), 0.5 * G + (0.5 * 2 * G * 1.4) / 0.45,
+    180 - slackAngle(0.4, 4.1), launchFromSlack(0.5, 130), sphereAngle(1.5, 1.2), Math.sqrt(4 * G * 1.7), Math.sqrt(5 * G * 1.7),
     Math.sqrt(-G * 0.8 * cos(120)), greatestHeightAfterSlack(0.8, Math.sqrt(3.5 * G * 0.8)), greatestHeightAfterSlack(0.6, 4.8),
-    greatestHeightAfterSlack(0.5, 4.2), stopAngle(1.2, 3.6), stopAngle(0.5, 4), slackAngle(2, 8), 6 * 0.45 * G];
+    greatestHeightAfterSlack(0.5, 4.2), stopAngle(1.2, 3.6), stopAngle(0.5, 4), slackAngle(2, 6.8), 6 * 0.45 * G];
   for (const value of values) {
     const scale = 10 ** (2 - Math.floor(Math.log10(Math.abs(value))));
     const fraction = (value * scale) % 1;
@@ -250,4 +253,41 @@ test('the letters keep one meaning: w is the speed at the top, no period as T, n
   const text = page.replace(/\{md?:[^}]*\}/g, ' ').replace(/<[^>]+>/g, ' ');
   assert.doesNotMatch(text, /centrifugal|\bbook\b|\bjust\b/i);
   assert.doesNotMatch(page, /particle[s]? P\b|\bQ\b/);
+});
+
+test('review fixes are pinned: the exam string is 1 m, the peg leaves 0.45 m, the apostrophes are curly and v_y is defined', () => {
+  // exam 1(c): u = 6.4 on 1 m gives cos theta = -0.72653, 136.60 degrees, and the sign slip gives 43.4
+  assert.equal(slackCos(1, 6.4).toFixed(5), '-0.72653');
+  assert.equal(slackAngle(1, 6.4).toFixed(2), '136.60');
+  assert.equal(2 * G * 1, 19.6);
+  assert.equal(5 * G * 1, 49);
+  // exam 3: the peg leaves 0.45 m, whose complete circle needs 5gr = 22.05, no more than 27.44
+  assert.equal((5 * G * 0.45).toFixed(2), '22.05');
+  assert.ok(5 * G * 0.45 <= 2 * G * 1.4);
+  assert.equal((0.5 * G + (0.5 * 2 * G * 1.4) / 0.45).toFixed(3), '35.389');
+  // the flip worked example: 130 degrees on 0.5 m
+  assert.equal(launchFromSlack(0.5, 130).toFixed(2), '4.39');
+  assert.equal((G * 0.5 * (2 - 3 * cos(130))).toFixed(3), '19.249');
+  // Kai's string: 1.7 m
+  assert.equal((4 * G * 1.7).toFixed(2), '66.64');
+  assert.equal(Math.sqrt(4 * G * 1.7).toFixed(2), '8.16');
+  assert.equal((5 * G * 1.7).toFixed(1), '83.3');
+  assert.equal(Math.sqrt(5 * G * 1.7).toFixed(2), '9.13');
+  assert.doesNotMatch(page, /[A-Za-z]'s\b/, 'apostrophes in prose are curly');
+  const letters = /<b>The letters on this page\.<\/b>[^]*?\{\/page-facts\}/.exec(page)[0];
+  assert.ok(letters.includes('{m:v_y} is the upward part of a velocity'), 'v_y is defined before the warm-up uses it');
+  assert.doesNotMatch(page, /Give the answer exactly\. Type the number only\.<\/p>\s*<ol class="ladder"><li>Take the force in the rod/, 'the rod force is asked to 3 significant figures');
+});
+
+test('the two added figures: the inside of a track beside the support table, and the three outcomes in lesson 6', () => {
+  const inside = FIGURES['leaving-the-circle-inside']();
+  assert.match(inside, /data-figure="verticalCircle" data-support="inside" data-positions="180"/);
+  assert.match(inside, /data-force="R" data-along="centre"/);
+  assert.ok(page.indexOf('{fig:leaving-the-circle-inside}') > page.indexOf('<caption>What each support can do') && page.indexOf('{fig:leaving-the-circle-inside}') < page.indexOf('<h2>2. A rod'));
+  const outcomes = FIGURES['leaving-the-circle-outcomes']();
+  assert.match(outcomes, /data-figure="verticalOutcomes" data-outcomes="oscillates,slack,round"/);
+  assert.equal((outcomes.match(/data-path="after-leaving"/g) ?? []).length, 1, 'only the slack panel has a projectile path');
+  assert.deepEqual([...outcomes.matchAll(/data-caption="([^"]*)"/g)].map((m) => m[1]), ["u^2 ≤ 2gr", "2gr &lt; u^2 &lt; 5gr", "u^2 ≥ 5gr"]);
+  const lesson6 = page.slice(page.indexOf('<h2>6. Oscillate'), page.indexOf('<h2>Check your knowledge: three outcomes'));
+  assert.ok(lesson6.includes('{fig:leaving-the-circle-outcomes}'));
 });

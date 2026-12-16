@@ -7,7 +7,7 @@ import { createHash } from 'node:crypto';
 import { FIGURES as OBLIQUE_FIGURES } from '../src/book/fmech/figures/oblique-impact-surface.mjs';
 import * as fmech from '../src/book/fmech/figure-lib.mjs';
 import * as mech from '../src/book/mech/figure-lib.mjs';
-import { collisionLine, energyBars, forceGraph, circleFromAbove, conicalPendulum, ENERGY_KINDS, momentumTriangle, springLine , lamina, verticalCircle, obliqueImpact, referenceCircle } from '../src/book/fmech/figure-lib.mjs';
+import { collisionLine, energyBars, forceGraph, circleFromAbove, conicalPendulum, ENERGY_KINDS, momentumTriangle, springLine , lamina, verticalCircle, verticalOutcomes, obliqueImpact, referenceCircle } from '../src/book/fmech/figure-lib.mjs';
 import { SAMPLES } from '../test/support/fmech-figure-samples.mjs';
 
 const meta = (id) => ({ id, title: 'A figure', desc: 'What it shows, in words.' });
@@ -490,6 +490,36 @@ test('verticalCircle at the highest point puts the tension and the weight side b
   assert.deepEqual(attrs(hoop, 'data-force'), ['R', 'mg']);
 });
 
+test('verticalOutcomes draws three panels: a swing below the level of O, a slack point with its projectile path, and a full circle', () => {
+  const svg = SAMPLES.verticalOutcomes();
+  assert.match(svg, /data-figure="verticalOutcomes" data-outcomes="oscillates,slack,round"/);
+  assert.equal((svg.match(/class="outcome-panel"/g) ?? []).length, 3);
+  assert.equal((svg.match(/data-level="centre"/g) ?? []).length, 3, 'a dashed level of O in each panel');
+  assert.equal((svg.match(/data-path="swing"/g) ?? []).length, 1);
+  assert.equal((svg.match(/data-path="after-leaving"/g) ?? []).length, 1, 'only the slack panel has a projectile path');
+  assert.equal((svg.match(/data-path="all-the-way-round"/g) ?? []).length, 1);
+  assert.deepEqual(attrs(svg, 'data-caption'), ['u^2 ≤ 2gr', '2gr &lt; u^2 &lt; 5gr', 'u^2 ≥ 5gr']);
+  // the swing stays below the level of O: its two end points are below the dashed line (a larger y than O)
+  const swing = /data-path="swing"[^>]* d="M ([\d.]+) ([\d.]+) A/.exec(svg);
+  assert.ok(Number(swing[2]) > 110, 'the swing starts below the level of O');
+  // the projectile path starts on the circle above the level of O and stays inside the picture
+  const pathData = /data-path="after-leaving"[^>]* d="([^"]*)"/.exec(svg)[1];
+  const points = [...pathData.matchAll(/(-?[\d.]+) (-?[\d.]+)/g)].map((m) => [Number(m[1]), Number(m[2])]);
+  assert.ok(points[0][1] < 110, "the slack point is above the level of O");
+  for (const [x, y] of points) assert.ok(x > 0 && x < 720 && y > 0 && y < 292, `${x},${y}`);
+  assert.match(svg, /^<svg[^>]* viewBox="0 0 720 292"/);
+});
+
+test('verticalOutcomes refuses bad data', () => {
+  const panels = [{ outcome: 'oscillates', name: 'a', caption: 'b' }, { outcome: 'slack', name: 'a', caption: 'b' }, { outcome: 'round', name: 'a', caption: 'b' }];
+  assert.throws(() => verticalOutcomes({ panels: panels.slice(0, 2), ...meta('x') }), /exactly three/);
+  assert.throws(() => verticalOutcomes({ panels: [...panels.slice(0, 2), { ...panels[2], outcome: 'slack' }], ...meta('x') }), /both "slack"/);
+  assert.throws(() => verticalOutcomes({ panels: [{ ...panels[0], outcome: 'falls' }, ...panels.slice(1)], ...meta('x') }), /an outcome is one of/);
+  assert.throws(() => verticalOutcomes({ panels: [{ ...panels[0], name: '' }, ...panels.slice(1)], ...meta('x') }), /a name needs a label/);
+  assert.throws(() => verticalOutcomes({ panels: [{ ...panels[0], caption: ' ' }, ...panels.slice(1)], ...meta('x') }), /a caption needs a label/);
+  assert.throws(() => verticalOutcomes({ panels, id: 'x', title: '', desc: 'd' }), /title/);
+});
+
 test('verticalCircle refuses bad data', () => {
   const base = { positions: [{ angle: 0 }], ...meta('v') };
   assert.throws(() => verticalCircle({ ...base, support: 'chain' }), /support is one of/);
@@ -623,6 +653,7 @@ test('obliqueImpact refuses bad data', () => {
 });
 
 const PINNED = {
+  verticalOutcomes: '50b1469fdc514190',
   lamina: '1f25aae3127cb4ae',
   laminaLine: 'ba73e50764d203c0',
   laminaTilted: '28be1b7e4a9bdd3b',

@@ -61,7 +61,7 @@ const typed = questions.filter((q) => q.keys !== null);
 // exam question 4's motion
 const EXAM4_W2 = (9 - 4) / (4 - 1);
 const EXAM4_AMPLITUDE = sqrt(1 + 9 / EXAM4_W2);
-const exam4Time = (amplitude) => asin(2 / amplitude) / sqrt(EXAM4_W2);
+const exam4Time = (amplitude) => asin(1 / amplitude) / sqrt(EXAM4_W2);
 const TIDE_ONE_SIDE = (6 / PI) * acos(1.2 / 2.8);
 
 // Each case: the key by a closed form, the same key by the numerical route where there is one, and the slips' values.
@@ -71,7 +71,7 @@ const CASES = [
   { q: 'radius 0.5 metres at a constant angular speed of 4', key: 0.5 * 16, wrongs: [0.5 * 4] },
   { q: 'v frac(dv, dx)=-2x', key: 16 - 2, wrongs: [15] },
   { q: 'sin theta=0.7', key: asin(0.7), sig: true, wrongs: [sf3(asin(0.7) / DEGREE)] },
-  { q: 'y=sin 4t', key: (2 * PI) / 4, sig: true, wrongs: [sf3(2 * PI * 4)] },
+  { q: 'y=sin 6t', key: (2 * PI) / 6, sig: true, wrongs: [sf3(2 * PI * 6)] },
   // lesson 1
   { q: '1.8 metres apart', key: 1.8 / 2, wrongs: [1.8] },
   { q: '1.5 metres and 3.1 metres', key: (1.5 + 3.1) / 2, wrongs: [(3.1 - 1.5) / 2] },
@@ -94,13 +94,13 @@ const CASES = [
   { q: '2.5 complete oscillations', key: 2 * PI * 2.5, sig: true, wrongs: [2.5] },
   // lesson 6
   { q: 'amplitude 0.65 metres', key: sqrt(4 * (0.65 ** 2 - 0.6 ** 2)), numeric: Math.abs(shm(4, 0.65, 0, acos(0.6 / 0.65) / 2).v), wrongs: [sf3(sqrt(2 * (0.65 ** 2 - 0.6 ** 2)))] },
-  { q: 'amplitude 0.5 metres and omega=4', key: sqrt(16 * (0.25 - 0.09)), wrongs: [4 * (0.5 - 0.3)] },
+  { q: 'amplitude 0.5 metres and omega=4', key: sqrt(16 * (0.25 - 0.14 ** 2)), wrongs: [4 * (0.5 - 0.14)] },
   { q: 'Its speed is 0.6 metres per second when it is 0.15', key: sqrt(0.15 ** 2 + 0.36 / 9), wrongs: [0.15 + 0.6 / 3, 0.15 ** 2 + 0.36 / 9] },
   { q: 'amplitude 0.8 metres and omega=2.5', key: sqrt(0.64 - 1.5 ** 2 / 2.5 ** 2), sig: true, wrongs: [0.64 - 1.5 ** 2 / 2.5 ** 2] },
   // lesson 7
   { q: 'amplitude 0.45 metres', key: 0.45 * 4, wrongs: [0.45 * 16] },
   { q: 'amplitude 0.3 metres and a period of 2 seconds', key: 0.3 * PI ** 2, sig: true, wrongs: [sf3(0.3 * PI)] },
-  { q: 'greatest speed is 2 metres per second', key: (2 * PI) / (2 / 0.5), sig: true, wrongs: [sf3(2 * PI)] },
+  { q: 'greatest speed is 2 metres per second', key: (2 * PI) / (2 / 0.5), sig: true, wrongs: [sf3(2 * PI * 0.5 * 2), sf3((2 * PI) / (0.5 / 2)), sf3((2 * PI) / 2)] },
   { q: 'buoy', key: 0.8 * ((2 * PI) / 8), sig: true, wrongs: [sf3(1.6 * ((2 * PI) / 8))] },
   // lesson 8
   { q: 'amplitude 0.9 metres', key: asin(0.5) / 4, sig: true, numeric: firstTimeAt(16, 0, 3.6, 0.45), wrongs: [sf3(((2 * PI) / 4 / 4) / 2)] },
@@ -108,8 +108,8 @@ const CASES = [
   { q: 'amplitude 1.2 metres', key: (asin(1 / 1.2) - asin(0.25)) / (PI / 3), sig: true, numeric: firstTimeAt((PI / 3) ** 2, 0, 1.2 * (PI / 3), 1) - firstTimeAt((PI / 3) ** 2, 0, 1.2 * (PI / 3), 0.3), wrongs: [sf3((asin(1 / 1.2) + asin(0.25)) / (PI / 3))] },
   { q: 'straight from x=-0.35', key: (asin(0.7) + asin(0.3)) / 2.5, sig: true, numeric: firstTimeAt(6.25, -0.35, 2.5 * sqrt(0.25 - 0.35 ** 2), 0.15), wrongs: [sf3((asin(0.7) - asin(0.3)) / 2.5)] },
   // lesson 9
-  { q: 'speed 1.6 metres per second when 0.6', key: sqrt((1.6 ** 2 - 1.2 ** 2) / (0.8 ** 2 - 0.6 ** 2)), wrongs: [4] },
-  { q: 'speed 1.2 metres per second when 0.3', key: sqrt(0.09 + 1.44 / ((1.44 - 0.81) / (0.16 - 0.09))), wrongs: [0.25] },
+  { q: 'speed 3.6 metres per second when 0.5', key: sqrt((3.6 ** 2 - 1.5 ** 2) / (1.2 ** 2 - 0.5 ** 2)), wrongs: [9] },
+  { q: 'speed 3 metres per second when 0.8', key: sqrt(0.64 + 9 / ((9 - 1.6 ** 2) / (1.5 ** 2 - 0.8 ** 2))), wrongs: [0.64 + 9 / ((9 - 1.6 ** 2) / (1.5 ** 2 - 0.8 ** 2))] },
   { q: 'greatest speed 1.5 metres per second', key: (2 * PI) / sqrt((1.5 ** 2 - 1.2 ** 2) / 0.36), sig: true, wrongs: [sf3((2 * PI) / ((1.5 ** 2 - 1.2 ** 2) / 0.36))] },
   // flip it
   { q: 'greatest speed 0.8', key: 0.8 / (3.2 / 0.8), wrongs: [3.2 / 0.8] },
@@ -118,20 +118,20 @@ const CASES = [
   { q: 'takes 1.5 seconds to go straight', key: 1.5 / ((2 * asin(0.5)) / (2 * PI)), wrongs: [1.5 * 4] },
   // mixed review
   { q: '-2.25x', key: 0.6 * 1.5, wrongs: [0.6 * 2.25] },
-  { q: 'period of 4 seconds', key: (PI / 2) * sqrt(0.09 - 0.0324), sig: true, wrongs: [4 * sqrt(0.09 - 0.0324)] },
+  { q: 'period of 4 seconds', key: (PI / 2) * sqrt(0.26 ** 2 - 0.1 ** 2), sig: true, wrongs: [4 * sqrt(0.26 ** 2 - 0.1 ** 2)] },
   { q: 'released from rest 0.3 metres from', key: PI / 4, sig: true, numeric: firstTimeAt(4, 0.3, 0, 0), wrongs: [sf3(PI / 2)] },
-  { q: 'from x=0.2 to x=-0.2', key: (2 * asin(0.5)) / 2.5, sig: true, numeric: firstTimeAt(6.25, 0.2, -2.5 * sqrt(0.16 - 0.04), -0.2), wrongs: [0] },
+  { q: 'from x=0.2 to x=-0.2', key: (2 * asin(0.5)) / 2.5, sig: true, numeric: firstTimeAt(6.25, 0.2, -2.5 * sqrt(0.16 - 0.04), -0.2), wrongs: [sf3(asin(0.5) / 2.5), sf3(PI / 2 / 2.5)] },
   // exam
   { q: 'greatest rate at which the depth', key: 2.8 * (PI / 6), sig: true, wrongs: [sf3(5.6 * (PI / 6))] },
-  { q: 'at least 7.2 metres', key: 2 * TIDE_ONE_SIDE, sig: true, numeric: 2 * firstTimeAt((PI / 6) ** 2, 2.8, 0, 1.2), wrongs: [sf3(TIDE_ONE_SIDE)] },
-  { q: 'greatest speed of the piston', key: 0.04 * 50 * PI, sig: true, wrongs: [sf3(0.08 * 50 * PI)] },
-  { q: 'greatest acceleration of the piston', key: 0.04 * (50 * PI) ** 2, sig: true, wrongs: [sf3(0.08 * (50 * PI) ** 2)] },
-  { q: '0.03 metres from the centre', key: 50 * PI * sqrt(0.0016 - 0.0009), sig: true, wrongs: [sf3(50 * PI * 0.01)] },
+  { q: 'at least 7.2 metres', key: 2 * TIDE_ONE_SIDE, sig: true, numeric: 2 * firstTimeAt((PI / 6) ** 2, 2.8, 0, 1.2), wrongs: [sf3(TIDE_ONE_SIDE), sf3(2 * (6 / PI) * acos(7.2 / 8.8))] },
+  { q: 'greatest speed of the piston', key: 0.06 * 48 * PI, sig: true, wrongs: [sf3(0.12 * 48 * PI)] },
+  { q: 'greatest acceleration of the piston', key: 0.06 * (48 * PI) ** 2, sig: true, wrongs: [sf3(0.12 * (48 * PI) ** 2)] },
+  { q: '0.03 metres from the centre', key: 48 * PI * sqrt(0.0036 - 0.0009), sig: true, numeric: Math.abs(shm((48 * PI) ** 2, 0.06, 0, acos(0.5) / (48 * PI)).v), wrongs: [sf3(48 * PI * 0.03), sf3(48 * PI * sqrt(0.0144 - 0.0009))] },
   { q: 'Find the period of the motion', key: (2 * PI) / sqrt(3), sig: true, wrongs: [sf3((2 * PI) / 3)] },
   { q: 'By writing the acceleration', key: sqrt(24 * 4 - 3 * 16 - 36), sig: true, numeric: Math.abs(shm(3, 2, 0, PI / 2 / sqrt(3)).v), wrongs: [sf3(4 * sqrt(3))] },
   { q: 'Find the amplitude of the motion', key: EXAM4_AMPLITUDE, sig: true, wrongs: [EXAM4_AMPLITUDE ** 2] },
   { q: 'Find the period, in seconds', key: (2 * PI) / sqrt(EXAM4_W2), sig: true, wrongs: [sf3((2 * PI) / EXAM4_W2)] },
-  { q: 'go straight from O to a point 2 metres', key: exam4Time(EXAM4_AMPLITUDE), sig: true, numeric: firstTimeAt(EXAM4_W2, 0, EXAM4_AMPLITUDE * sqrt(EXAM4_W2), 2), wrongs: [sf3(acos(2 / EXAM4_AMPLITUDE) / sqrt(EXAM4_W2))] },
+  { q: 'go straight from O to a point 1 metre', key: exam4Time(EXAM4_AMPLITUDE), sig: true, numeric: firstTimeAt(EXAM4_W2, 0, EXAM4_AMPLITUDE * sqrt(EXAM4_W2), 1), wrongs: [sf3(acos(1 / EXAM4_AMPLITUDE) / sqrt(EXAM4_W2))] },
 ];
 
 test('every typed-answer question on the page has a recomputed case, and every case is on the page once', () => {
@@ -184,6 +184,11 @@ test('every faded blank is recomputed', () => {
 
 test('the worked examples are right', () => {
   near(0.5 * cos(0.8), 0.348353, 'the shadow example first', 1e-5);
+  near(shm(16, 0.6, 0, 0.35).x, 0.6 * cos(1.4), 'Ella: radians', 1e-5);
+  near(0.6 * cos(1.4 * DEGREE), 0.59982, 'Ella: degrees', 1e-5);
+  assert.equal(sf3(0.6 * cos(1.4)), '0.102');
+  assert.equal(sf3(0.15 * cos(1.5 * DEGREE)), '0.150', 'lesson 4: cosine in degrees gives the same value as sine in radians');
+  assert.equal(sf3(0.15 * sin(1.5)), '0.150');
   near(shm(25, 0.3, 0, 0.2).x, 0.162091, 'the shadow of 0.3 at 5', 1e-5);
   near(3.6 * cos(PI / 3), 9 * 0.4 * cos(PI / 3), 'the shadow acceleration two ways');
   near(shm(9, 0, 1.2, 0.5).x, 0.398998, 'start at the centre', 1e-5);
@@ -195,7 +200,8 @@ test('the worked examples are right', () => {
   near(sqrt(9 * (0.16 - 0.0625)), 0.93675, 'speed at 0.25', 1e-5);
   near(2.5 * ((2 * PI) / 12.4), 1.26677, 'the tide', 1e-5);
   near(firstTimeAt(4, 0, 1.2, 0.3), PI / 12, 'O to half the amplitude', 1e-5);
-  near(firstTimeAt(9, 0, 1.5, 0.4) - firstTimeAt(9, 0, 1.5, 0.1), 0.241979, 'same side', 1e-5);
+  near(firstTimeAt(9, 0, 1.5, 0.1), 0.067119, 'same side: the first time', 1e-5);
+  near(firstTimeAt(9, 0, 1.5, 0.4) - firstTimeAt(9, 0, 1.5, 0.1), 0.24198, 'same side', 1e-5);
   near(firstTimeAt(9, -0.2, 3 * sqrt(0.25 - 0.04), 0.3), 0.351673, 'opposite sides', 1e-5);
   near(asin(0.625) / 1.5, PI / 3 - acos(0.625) / 1.5, 'sine from the centre and cosine from the end');
   near(firstTimeAt(4, -0.6, 0, -0.3), PI / 6, 'from the end nearer the wall');
@@ -307,4 +313,18 @@ test('no two typed keys in one check set are the same', () => {
     const keys = [...section.split('</section>')[0].matchAll(/<div class="q" data-answers="([^"]*)"/g)].map((m) => m[1]);
     assert.equal(new Set(keys).size, keys.length, keys.join(', '));
   }
+});
+
+test('review fixes are pinned: the lesson 2 options, the recap key, and the 0.12 metre piston', () => {
+  const lesson2 = questions.find((q) => q.text.includes('Which of these acceleration laws'));
+  assert.match(lesson2.block, /<li data-correct>\{m:frac\(d\^2x, dt\^2\)=-7x\}<\/li>/);
+  assert.match(lesson2.block, /=-7x\^2\}/);
+  assert.match(lesson2.block, /=-frac\(7, x\)\}/);
+  const recap = typed.find((q) => q.text.includes('y=sin 6t'));
+  const buoyPeriod = typed.find((q) => q.text.includes('greatest speed is 2 metres per second'));
+  assert.notDeepEqual(recap.keys, buoyPeriod.keys, 'the recap and lesson 7 question 4 do not share a key');
+  const piston = questions.find((q) => q.text.includes('greatest speed of the piston'));
+  assert.deepEqual(piston.keys, ['9.05']);
+  assert.match(page, /0\.12 metres, and it makes 24 complete oscillations/);
+  assert.match(page, /\(the angle 1 is in radians\)/, 'the angle in radians is said in words');
 });

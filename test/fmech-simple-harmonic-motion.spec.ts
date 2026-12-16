@@ -36,6 +36,22 @@ test.describe('the simple harmonic motion page marks answers as it promises', ()
     await expect(q.locator('.q-feedback')).toContainText('half');
   });
 
+  test('one of two symmetric points taken as the whole journey says to double it', async ({ page }) => {
+    const q = await answer(page, '.q[data-answers="0.419"]', '0.209');
+    await expect(q).not.toHaveClass(/q-correct/);
+    await expect(q.locator('.q-feedback')).toContainText('double');
+  });
+
+  test('the tide measured from the sea bed gets its own message', async ({ page }) => {
+    const q = await answer(page, '.q[data-answers="4.31"]', '2.34');
+    await expect(q.locator('.q-feedback')).toContainText('sea bed');
+  });
+
+  test('the piston: the whole distance between the ends as the amplitude says so', async ({ page }) => {
+    const q = await answer(page, '.q[data-answers="9.05"]', '18.1');
+    await expect(q.locator('.q-feedback')).toContainText('half');
+  });
+
   test('a multiple-choice question explains a wrong option, then marks the right one', async ({ page }) => {
     const q = page.locator('.q[data-type="mc"]', { hasText: 'Where is the acceleration of an oscillating particle zero?' });
     await q.getByRole('button', { name: /^At each end/ }).click();
