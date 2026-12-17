@@ -2,6 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { ROUND_SECONDS } from '../public/js/target-number.mjs';
 import { dealNumbers, dealTarget, evaluateWorking, scoreFor, bestAnswer, shuffled, LOWEST_TARGET, HIGHEST_TARGET, LARGE_NUMBERS } from '../public/js/target-number-logic.mjs';
 import { tuneNotes } from '../public/js/target-number-music.mjs';
 import { makePuzzle, answerCells, occurrences, seededRandom, parsePuzzleCode, puzzleCode, lineBetween, wordSelected, GRID_SIZE, WORDS_PER_PUZZLE, LEVELS } from '../public/js/word-search-logic.mjs';
@@ -91,18 +92,18 @@ test('the best answer is a real working that makes its value, and finds a known 
   assert.equal(bestAnswer([7, 1, 1, 1, 1, 1], 7).working, '7', 'a number already on the board needs no sum');
 });
 
-test('the tune lasts thirty seconds, with a bell at the end and no note outside it', () => {
-  const notes = tuneNotes(30);
+test('the tune lasts as long as the round, with a bell at the end and no note outside it', () => {
+  const notes = tuneNotes(ROUND_SECONDS);
   assert.ok(notes.length > 200);
-  const bells = notes.filter((note) => note.time === 30);
+  const bells = notes.filter((note) => note.time === ROUND_SECONDS);
   assert.equal(bells.length, 3);
   for (const note of notes) {
-    assert.ok(note.time >= 0 && note.time <= 30);
+    assert.ok(note.time >= 0 && note.time <= ROUND_SECONDS);
     assert.ok(note.frequency > 50 && note.frequency < 3000);
     assert.ok(note.gain > 0 && note.gain < 0.5 && note.duration > 0);
-    if (note.time !== 30) assert.ok(note.time < 30);
+    if (note.time !== ROUND_SECONDS) assert.ok(note.time < ROUND_SECONDS);
   }
-  assert.equal(notes.filter((note) => note.frequency === 1500 || note.frequency === 900).length, 60, 'a tick on every beat');
+  assert.equal(notes.filter((note) => note.frequency === 1500 || note.frequency === 900).length, ROUND_SECONDS * 2, 'a tick on every beat');
 });
 
 test('the word bank is the glossary’s one-word terms, each with its meaning, and every topic has plenty', () => {
@@ -175,14 +176,17 @@ test('selecting letters: only a straight line counts, and a word reads either wa
   assert.equal(wordSelected(puzzle.grid, lineBetween({ row: 0, column: 0 }, { row: 0, column: 1 }), puzzle.words), null);
 });
 
-test('the game pages are built, link back to the starters, and send nothing anywhere', () => {
+test('the game pages are built under Teachers, linked from the Teachers page and not from the starters, and send nothing anywhere', () => {
   for (const name of ['index', 'target-number', 'word-search']) {
-    const html = readFileSync(new URL(`../public/starters/games/${name}.html`, import.meta.url), 'utf8');
-    assert.match(html, /href="\.\.\/"/, `${name} links back to all starters`);
+    const html = readFileSync(new URL(`../public/games/${name}.html`, import.meta.url), 'utf8');
+    assert.match(html, /href="\.\.\/teachers\.html"/, `${name} links back to the Teachers page`);
     assert.doesNotMatch(html, /<(?:script|img|iframe|audio|source|link rel="stylesheet")\b[^>]*\b(?:src|href)="(?:https?:)?\/\//, `${name} loads nothing from another host`);
   }
-  const index = readFileSync(new URL('../public/starters/index.html', import.meta.url), 'utf8');
-  assert.match(index, /href="games\/"/);
+  const teachers = readFileSync(new URL('../public/teachers.html', import.meta.url), 'utf8');
+  assert.match(teachers, /href="games\/"/);
+  const starters = readFileSync(new URL('../public/starters/index.html', import.meta.url), 'utf8');
+  assert.doesNotMatch(starters, /games\//, 'the lesson starters page no longer has Games');
+  assert.equal(ROUND_SECONDS, 60, 'the round is sixty seconds');
   const logic = readFileSync(new URL('../public/js/target-number-logic.mjs', import.meta.url), 'utf8');
   assert.doesNotMatch(logic, /\beval\s*\(|new Function|localStorage|fetch\(/, 'the game never runs text, stores anything or sends anything');
 });

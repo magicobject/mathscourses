@@ -1,4 +1,4 @@
-// The word-search page (starters/games/word-search.html): make a random puzzle, play it on screen by dragging across
+// The word-search page (games/word-search.html): make a random puzzle, play it on screen by dragging across
 // letters (or with the keyboard), see what each word means, show the answers and print it. The words and their meanings
 // are in the page (built from the site's glossary). A puzzle's code goes in the address after the # so it can be made again;
 // nothing is stored or sent anywhere.

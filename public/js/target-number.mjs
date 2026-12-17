@@ -1,9 +1,9 @@
-// The Target Number game page (starters/games/target-number.html): deal six numbers and a target, run a thirty-second clock with
+// The Target Number game page (games/target-number.html): deal six numbers and a target, run a sixty-second clock with
 // music, check the player's working and show a best answer. All of it runs in the browser; nothing is stored or sent.
 import { dealNumbers, dealTarget, evaluateWorking, scoreFor, bestAnswer } from './target-number-logic.mjs';
 import { startMusic } from './target-number-music.mjs';
 
-export const ROUND_SECONDS = 30;
+export const ROUND_SECONDS = 60;
 const WARNING_SECONDS = 10;
 const TICK_MS = 200;
 
