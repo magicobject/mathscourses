@@ -218,6 +218,35 @@ Low priority: pick up only after the clarity review and the open priority items.
 - **Interactives worth having:** step-through algorithm players on a network, a critical path builder, a feasible-region plotter. All on-device, no third-party requests.
 - **First step when started:** a syllabus check across the four boards (like `ks3-syllabus-check.md`), then a one-topic pilot (for example Kruskal and Prim) before committing to a book. Stop and ask the owner before starting, as for section 7.
 
+## Ideas from the owner's review (17 Dec 2026)
+
+Not started. Added to the backlog only; nothing here is planned yet.
+
+### Diagrams in the glossaries
+
+Review every course glossary for terms where a diagram would help the meaning, as the GCSE glossary's **parallelogram** and **percentile** entries suggest. Each new figure follows the course's figure standard and passes the maths-accuracy gate. Start by listing the candidate terms per course, then add figures in batches.
+
+### Word search game: definitions, glossary links and print
+
+The game's purpose is to learn the language of mathematics, not to be a word search, so it should be built around the terms.
+
+- **Hover:** hovering over a word reveals its definition, and the word links to its glossary entry, which opens in a new window.
+- **Print:** a print icon sends the puzzle to a printer or to PDF. On the printed sheet the definitions appear alongside the words.
+- **Layout:** words run in all directions, not mostly vertical (across, down, diagonal, and backwards), and some words cross over one another.
+- **Richer definitions:** the definitions are longer where a short one would mislead. For example, the definition of speed should say that mathematicians treat speed and velocity as different things, because velocity is speed in a particular direction.
+- **Watch-outs:** the definitions come from the glossary, one source of truth, so the printed and on-screen text cannot drift apart. The maths-accuracy gate applies to any new wording. Check that the hover text works by keyboard and on touch screens, not only with a mouse.
+
+### Positive feedback when a game is completed (all games)
+
+Every online game gives a clear, positive reaction when it is completed. For example, a tada sound and a short celebration for finishing the word search, or for getting the target number exactly right. Keep it to effort and success, never points or penalties, and make it optional for sound and motion (reduced motion and sound-off must still show the result in words).
+
+### Target number game: timers and a better tune
+
+- **Tune:** replace the current tune with a better one, in the style of the Countdown tune.
+- **End of timer:** the game comes to a proper end when the timer runs out.
+- **Timers:** add 30, 60 and 90 second options.
+- **Typing:** the owner found the game surprisingly difficult to play by typing. Investigate what makes typing hard (the input, the answer format or the time pressure) before changing it.
+
 ## Plan: "Explain it", the Feynman technique, in every course (owner, 17 Dec 2026)
 
 The plan is in [explain-it-plan.md](explain-it-plan.md). At the end of each topic, the student explains the big idea, either out loud to a friend, carer or parent, or as notes for their future self. They then check it against a model explanation and a short checklist, and each gap links back to the lesson that covers it. Notes stay on the device, and nothing is marked or sent anywhere. It needs `security-architect` and `security-engineer` first, because the notes are a child's own words. Pilot on five GCSE topics, then roll it out course by course. Waiting on the owner's priority call.
