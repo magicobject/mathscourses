@@ -82,7 +82,7 @@ export function dimensionBalance({ left, right, id, title, desc }) {
     pan('right', right),
     `<text class="svg-t small" x="${pivotX}" y="${beamY - 24}" text-anchor="middle">level: the same dimensions</text>`,
   ];
-  return wrap('dimensionBalance', { id, title, desc }, WIDTH, 360, body.join(''), ' data-level="true"', '', 140);
+  return wrap('dimensionBalance', { id, title, desc }, WIDTH, 360, body.join(''), ' data-level="true"', '', 132);
 }
 
 export const FIGURES = {

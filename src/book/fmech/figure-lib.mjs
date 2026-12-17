@@ -56,7 +56,7 @@ export function largerTextOnPhones(svg) {
 // ---------- collisionLine ----------
 
 const BODY_RADIUS = 26;
-const ROW_HEIGHT = 168; // from the top of a row to the top of the next
+const ROW_HEIGHT = 200; // from the top of a row to the top of the next
 const TRACK_DROP = 128; // from the top of a row to its track
 const STAGE_NAME_BAND = 36; // with stages, the longer row names get a band of their own above the velocity labels
 const VELOCITY_LENGTH = 84;
@@ -103,11 +103,14 @@ function velocitySvg(bodyX, centreY, velocity, bodyLabel, row, length = VELOCITY
     + `<text class="svg-t alt" x="${fmt(tipX)}" y="${fmt(arrowY - 14)}" text-anchor="middle">${label(velocity.label)}</text>`;
 }
 
-function bodySvg(bodyX, centreY, body, row) {
+/** massSide: 'left' or 'right' puts the mass label to that side of the body's centre, for two bodies touching; null centres it. */
+function bodySvg(bodyX, centreY, body, row, massSide = null) {
+  const massX = massSide === 'left' ? bodyX + 8 : massSide === 'right' ? bodyX - 8 : bodyX;
+  const massAnchor = massSide === 'left' ? 'end' : massSide === 'right' ? 'start' : 'middle';
   return `<g class="track-body" data-body="${esc(body.label)}" data-mass="${esc(body.mass)}" data-row="${row}">`
     + `<circle class="body-block" cx="${fmt(bodyX)}" cy="${fmt(centreY)}" r="${BODY_RADIUS}"/>`
     + `<text class="svg-t" x="${fmt(bodyX)}" y="${fmt(centreY + 9)}" text-anchor="middle">${label(body.label)}</text>`
-    + `<text class="svg-t small" x="${fmt(bodyX)}" y="${fmt(centreY + BODY_RADIUS + 30)}" text-anchor="middle">${label(body.mass)}</text></g>`;
+    + `<text class="svg-t small" x="${fmt(massX)}" y="${fmt(centreY + BODY_RADIUS + 30)}" text-anchor="${massAnchor}">${label(body.mass)}</text></g>`;
 }
 
 /**
@@ -229,7 +232,7 @@ function drawCollisionRows({ bodies, positive, wall, impulses, impulseLabel, rel
         const contactX = (xs[0] + xs[1]) / 2;
         const placed = [contactX - BODY_RADIUS, contactX + BODY_RADIUS];
         bodies.forEach((body, i) => {
-          rowParts.push(bodySvg(placed[i], centreY, body, row));
+          rowParts.push(bodySvg(placed[i], centreY, body, row, i === 0 ? 'left' : 'right'));
           const sign = i === 0 ? -1 : 1; // each impulse pushes its body away from the other
           const startX = placed[i] + sign * BODY_RADIUS;
           const tipX = startX + sign * IMPULSE_LENGTH;
@@ -282,7 +285,7 @@ export const ENERGY_KINDS = Object.freeze({
 
 const BAR_AREA_TOP = 24;
 const BAR_AREA_HEIGHT = 260;
-const BAR_WIDTH = 64;
+const BAR_WIDTH = 56;
 const MIN_SEGMENT_HEIGHT = 30; // a segment thinner than this could not hold its label
 const KEY_ROW = 34;
 
@@ -332,7 +335,7 @@ export function energyBars({ states, hideValues = false, unit = 'J', id, title, 
 
   const parts = [`<line class="axis" x1="20" y1="${baseY}" x2="${WIDTH - 20}" y2="${baseY}"/>`];
   states.forEach((state, index) => {
-    const barX = 20 + index * columnWidth + 24;
+    const barX = 20 + index * columnWidth + 12;
     let y = baseY;
     const segments = [];
     for (const part of [...state.parts].sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind))) {
@@ -346,7 +349,7 @@ export function energyBars({ states, hideValues = false, unit = 'J', id, title, 
         + `<text class="svg-t small" x="${fmt(barX + BAR_WIDTH + 10)}" y="${fmt(y + height / 2 + 8)}" text-anchor="start">${label(text)}</text></g>`);
     }
     parts.push(`<g class="energy-state" data-state="${esc(state.label)}"${hideValues ? '' : ` data-total="${num(totals[index])}"`}>${segments.join('')}`
-      + `<text class="svg-t small state-name" x="${fmt(barX + BAR_WIDTH / 2)}" y="${baseY + 32}" text-anchor="middle">${label(state.label)}</text></g>`);
+      + `<text class="svg-t small state-name" x="${fmt(index === 0 ? 20 : barX + BAR_WIDTH / 2)}" y="${baseY + 32}" text-anchor="${index === 0 ? 'start' : 'middle'}">${label(state.label)}</text></g>`);
   });
 
   const present = order.filter((kind) => states.some((state) => state.parts.some((part) => part.kind === kind && part.value > 0)));
@@ -711,9 +714,9 @@ export function conicalPendulum({ variant = 'plain', angle, angleLabel, lowerAng
 // ---------- lamina ----------
 
 const LAMINA_STYLES = Object.freeze(['lamina', 'frame']);
-const LAMINA_SIDES = Object.freeze(['above', 'below', 'left', 'right']);
+const LAMINA_SIDES = Object.freeze(['above', 'below', 'below-right', 'left', 'right']);
 const LAMINA_LEFT = 70;
-const LAMINA_TOP = 36;
+const LAMINA_TOP = 42;
 const LAMINA_BOTTOM = 64;
 const LAMINA_MAX_WIDTH = 570;
 const LAMINA_MAX_HEIGHT = 420;
@@ -812,7 +815,7 @@ export function lamina({ axes, shapes = [], lines = [], particles = [], marks = 
 
   const place = (side, x, y, gap) => {
     if (!LAMINA_SIDES.includes(side)) throw new Error(`lamina: a label side is above, below, left or right, not "${side}"`);
-    return { above: [x, y - gap, 'middle'], below: [x, y + gap + (Math.abs(y - axisY) < 1 ? 46 : 14), 'middle'], left: [x - gap, y + 6, 'end'], right: [x + gap, y + 6, 'start'] }[side];
+    return { above: [x, y - gap, 'middle'], below: [x, y + gap + (Math.abs(y - axisY) < 1 ? 46 : 14), 'middle'], 'below-right': [x + 8, y + gap + 14, 'start'], left: [x - gap, y + 6, 'end'], right: [x + gap, y + 6, 'start'] }[side];
   };
   const seen = new Set();
   for (const particle of particles) {
