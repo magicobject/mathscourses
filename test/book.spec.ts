@@ -153,14 +153,43 @@ test.describe('the book is well formed', () => {
     });
   }
 
-  test('the pyramid shows the live topics as links, the planned ones as "coming soon", base layer last', async ({ page }) => {
+  test('the map shows the live topics as links, the planned ones as "coming soon", foundations first', async ({ page }) => {
     await page.goto('/courses/gcse/');
     const live = page.locator('.pyr-node.live a');
     await expect(live).toHaveCount(BOOK_TOPICS.length);
     // Every topic on the pyramid is written: nothing is left marked "coming soon" (a future planned topic would show here).
     expect(await page.locator('.pyr-node.planned .soon').count()).toBe(0);
     const labels = await page.locator('.layer-label').allTextContents();
-    expect(labels[labels.length - 1]).toBe('Base layer');
+    expect(labels[0]).toBe('Step 1: start here');
+    expect(labels).toEqual(labels.map((_, index) => (index === 0 ? 'Step 1: start here' : `Step ${index + 1}`)));
+  });
+
+  test('the map says "Start here" on a fresh device, then "Ready for you" once a topic\'s foundations are finished', async ({ page }) => {
+    await page.goto('/courses/gcse/');
+    const placeValue = page.locator('.pyr-node', { has: page.locator('[data-topic-id="place-value"]') });
+    const fourOperations = page.locator('.pyr-node', { has: page.locator('[data-topic-id="four-operations"]') });
+    await expect(placeValue.locator('.next-mark')).toHaveText('Start here');
+    await expect(page.locator('.next-mark')).toHaveCount(1); // one place to begin, not every step 1 topic
+    await expect(fourOperations.locator('.next-mark')).toHaveCount(0);
+    // Finish most of Place value (4 in 5 of its questions), the share book.mjs counts as finished.
+    const total = Number(await page.locator('[data-progress-for="place-value"]').getAttribute('data-total'));
+    const finishedCount = Math.ceil(total * 0.8);
+    await page.evaluate(([count]) => {
+      const done: Record<string, number> = {};
+      for (let n = 1; n <= count; n += 1) done[`place-value-${n}`] = 1;
+      window.localStorage.setItem('mc-gcse-v1', JSON.stringify({ done, ticks: {}, days: [], rq: {}, diag: [], marks: {} }));
+    }, [finishedCount]);
+    await page.reload();
+    await expect(placeValue.locator('.next-mark')).toHaveCount(0);
+    await expect(fourOperations.locator('.next-mark')).toHaveText('Ready for you');
+    // One question short of the share: not ready yet.
+    await page.evaluate(([count]) => {
+      const done: Record<string, number> = {};
+      for (let n = 1; n < count; n += 1) done[`place-value-${n}`] = 1;
+      window.localStorage.setItem('mc-gcse-v1', JSON.stringify({ done, ticks: {}, days: [], rq: {}, diag: [], marks: {} }));
+    }, [finishedCount]);
+    await page.reload();
+    await expect(fourOperations.locator('.next-mark')).toHaveCount(0);
   });
 
   test('each topic page names what it stands on and what it unlocks, matching the pyramid', async ({ page }) => {

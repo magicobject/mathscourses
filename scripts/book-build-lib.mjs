@@ -26,7 +26,7 @@ export async function loadGlossaryFolder(dir, label, defaultStrand) {
 /**
  * The prerequisite box lists only units that are live: a link to a page that does not exist helps nobody.
  * Returns the graph to hand to renderPrereqs, or null when the unit has prerequisites but none is live yet
- * (the box is then left out). A unit with no prerequisites at all keeps the "base of the pyramid" box.
+ * (the box is then left out). A unit with no prerequisites at all keeps the "Before you start: step 1" box.
  */
 export function graphForLivePrereqs(graph, id) {
   const topic = graph.get(id);

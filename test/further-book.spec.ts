@@ -119,7 +119,7 @@ test.describe('the Further Pure hub', () => {
 
   test('the part links jump to their sections', async ({ page }) => {
     await page.goto('/courses/further-pure/');
-    for (const [name, id] of [['See the Part 1 topics', 'part-1'], ['Part 2', 'part-2'], ['Part 3', 'part-3'], ['Open the pyramid', 'pyramid']]) {
+    for (const [name, id] of [['See the Part 1 topics', 'part-1'], ['Part 2', 'part-2'], ['Part 3', 'part-3'], ['Open the map', 'pyramid']]) {
       await expect(page.getByRole('link', { name, exact: true })).toHaveAttribute('href', `#${id}`);
       await expect(page.locator(`section#${id}`)).toHaveCount(1);
     }

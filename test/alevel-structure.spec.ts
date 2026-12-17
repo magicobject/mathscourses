@@ -145,7 +145,7 @@ test('wording fixes from the whole-course review hold', () => {
   expect(text('differentiation-basics')).toContain('(see <a href="binomial-positive.html">Binomial expansion</a>)');
   const hub = readFileSync(join(PAGES, 'index.html'), 'utf8');
   expect(hub).not.toContain('marked "coming soon"');
-  expect(hub).toContain('Work through them in the order of the pyramid');
+  expect(hub).toContain('Work through them in the order of the map');
   // a hint never names the answer to the question it helps with
   expect(text('proof-methods')).not.toMatch(/<li>Try \{m:n=(?:1|40)\}\.<\/li>/);
   expect(text('trig-graphs')).toContain('{m:frac(360deg, 3)=120deg}');
