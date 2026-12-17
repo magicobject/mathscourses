@@ -365,7 +365,7 @@ export function renderLessonPage(plan) {
   const minutes = LESSON_MINUTES;
   const needs = summary.prior.length
     ? list(summary.prior.map((p) => `<a href="${p.href}">${esc(p.title)}</a>`))
-    : '<p>Nothing: this topic is the base of the pyramid.</p>';
+    : '<p>Nothing: this topic is in step 1, a foundation of the course.</p>';
   const resources = list([
     `<a href="../${plan.topicId}.html">The topic page</a> on the board, or on students' own devices`,
     `<a href="${questionsHref(plan.topicId, summary.questions)}">Questions ${esc(summary.questions)}</a> as a worksheet: open it, then use &ldquo;Print worksheet (questions only)&rdquo;`,

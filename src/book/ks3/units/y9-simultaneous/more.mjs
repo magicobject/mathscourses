@@ -3,7 +3,7 @@ export const MORE = {
   deeper: `<p>Two straight lines can meet in three different ways. Most pairs cross at exactly one point, so there is one solution. Parallel lines never meet, so there is no solution: {nb:y = 2x + 1} and {nb:y = 2x + 4} are like this. And two equations can describe the same line written in different ways, such as {nb:y = 2x + 1} and {nb:2y = 4x + 2}. Every point on that line fits both equations, so there are infinitely many solutions.</p>
 <p>Two straight lines cannot cross twice. If they shared two points, there would be only one straight line through those two points, so the lines would be the same line.</p>`,
   next: {
-    'y9-ready-gcse': `a check across the base layer, with links to every GCSE topic it leads into.`,
+    'y9-ready-gcse': `a check across the GCSE course's first step, with links to every GCSE topic it leads into.`,
   },
   gcse: [
     { id: 'simultaneous-equations', why: `solving pairs of equations exactly, by elimination and by substitution, without drawing graphs.` },

@@ -103,14 +103,14 @@ test('the resolver links an A-level page only when it is live, and names the A-l
   assert.equal(resolve('gcse', 'x'), undefined);
 });
 
-test('renderPrereqs lists an A-level prerequisite with an "A-level" chip, and never says "base of the pyramid" for it', () => {
+test('renderPrereqs lists an A-level prerequisite with an "A-level" chip, and never says "Before you start: step 1" for it', () => {
   const resolve = makeExternalResolver(alevelBook([{ id: 'x', title: 'Quad X' }, { id: 'y', title: 'Quad Y' }], (id) => id === 'x'));
   const graph = buildGraph([withDefaults({ id: 'a', needs: ['al:x', 'al:y'] }), withDefaults({ id: 'b' })], { resolveExternal: resolve });
   const html = renderPrereqs('a', graph);
   assert.match(html, /<a href="\.\.\/a-level\/x\.html">Quad X<\/a> <span class="chip chip-other-book">A-level<\/span>/);
   assert.match(html, /Quad Y <span class="soon">coming soon<\/span> <span class="chip chip-other-book">A-level<\/span>/);
-  assert.doesNotMatch(html, /base of the pyramid/);
-  assert.match(renderPrereqs('b', graph), /base of the pyramid/);
+  assert.doesNotMatch(html, /Before you start: step 1/);
+  assert.match(renderPrereqs('b', graph), /Before you start: step 1/);
 });
 
 test('the pyramid says what a topic builds on in the A-level book, and the unlocks box is unaffected', () => {
