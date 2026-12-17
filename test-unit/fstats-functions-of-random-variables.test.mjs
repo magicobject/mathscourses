@@ -431,7 +431,7 @@ test('the page links the pages whose ideas it uses, with an "Enough of" box for 
 test('the glossary term is the page word this topic owns, used in teaching text, and no question uses a {term:...}', () => {
   assert.deepEqual(GLOSSARY_ENTRIES.map((entry) => entry.id), TOPIC_EXTRAS.words);
   for (const id of TOPIC_EXTRAS.words) assert.ok(page.includes(`{term:${id}|`), `${id} is used on the page`);
-  for (const q of questions) assert.doesNotMatch(q.block.split(/\n    <\/div>\n/)[0], /\{term:/);
+  for (const q of questions) assert.doesNotMatch(q.block.split(/\r?\n    <\/div>\r?\n/)[0], /\{term:/);
   const numbersOf = (text) => (text.match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number);
   for (const entry of GLOSSARY_ENTRIES) {
     assert.doesNotMatch(JSON.stringify(entry), /[^\x00-\x7f]/);

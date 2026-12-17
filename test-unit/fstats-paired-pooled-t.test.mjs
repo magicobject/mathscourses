@@ -331,7 +331,7 @@ test('no key is printed as data before it is asked, in a Key idea, the prose, an
       const key = rawKey.replace(/^-/, '');
       const earlier = stripAnswers(page.slice(0, page.indexOf(q.block))).replace(/<[^>]+>/g, ' ');
       const otherQuestionsInSet = (sets.find((s) => s.includes(q.block)) ?? '').split(/(?=<div class="q[" ])/).slice(1).filter((b) => b !== q.block && !b.startsWith(q.block.slice(0, 40)));
-      const sameSet = stripAnswers(otherQuestionsInSet.map((b) => b.split(/\n    <\/div>\n/)[0]).join(' ')).replace(/<[^>]+>/g, ' ');
+      const sameSet = stripAnswers(otherQuestionsInSet.map((b) => b.split(/\r?\n    <\/div>\r?\n/)[0]).join(' ')).replace(/<[^>]+>/g, ' ');
       const hits = [];
       if (numberToken(key).test(sameSet)) hits.push('another question of its set');
       if (key.replace(/^0*\.?0*/, '').replace('.', '').length >= 2 && numberToken(key).test(earlier)) hits.push('earlier text');
@@ -512,7 +512,7 @@ test('the glossary terms are the sheet\'s, used on the page, and the borrowed te
 });
 
 test('no question or option uses a {term:...}, and no glossary example shares three numbers with a question', () => {
-  for (const q of questions) assert.doesNotMatch(q.block.split(/\n    <\/div>\n/)[0], /\{term:/);
+  for (const q of questions) assert.doesNotMatch(q.block.split(/\r?\n    <\/div>\r?\n/)[0], /\{term:/);
   const numbersOf = (text) => (text.match(/-?\d+(?:\.\d+)?/g) ?? []).map((n) => Math.abs(Number(n)));
   for (const entry of GLOSSARY_ENTRIES) {
     const exampleNumbers = new Set(numbersOf(entry.example));
