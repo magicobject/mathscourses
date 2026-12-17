@@ -259,3 +259,70 @@ The plan is in [igcse-further-gcse-plan.md](igcse-further-gcse-plan.md).
 3. Build a new short book for AQA Level 2 Further Maths.
 
 Owner decisions: whether to include Edexcel Further Pure (4PM1), the public names, and whether the International GCSE content goes in the GCSE book or a separate book. Waiting on the owner's priority call.
+
+## Open items from the clarity review and the 16–17 Dec 2026 sessions
+
+Added 17 Dec 2026 so the backlog holds everything in one place. The detail is in each PR's description and in the batch reports.
+
+### Clarity review (top priority, in progress)
+
+- **KS2:** batch 1 is done (#300, #301). Batch 2 is in review: number and place value problems, mental add and take away, add and take away problems, estimate and check, times tables 3, 4 and 8, and 2-digit by 1-digit multiplying. KS3 follows KS2.
+- **"Answer printed in the next question":** `test-unit/ks2-answer-nearby` pins 30 known cases across KS2 in a list that can only shrink. Each batch removes its own missions' entries. The check does not yet read multiple-choice questions.
+- **Re-record narration** for the sentences changed in GCSE clarity batches 3 to 11 and KS2 batch 1. About 1,100 old recordings across the books are no longer used. Prune them per page, not per course, because the prune command works on a whole course.
+- **KS2 batch 1, low items left over:**
+  - Counting Q5 is word for word a Year 4 warm-up.
+  - Section 2 uses three-digit numbers before section 3 teaches them.
+  - "Stopped at 120" gives away Counting Q13's answer.
+  - One solution skips the tens.
+  - The 4s and 8s keys list every multiple.
+
+### Decisions waiting for the owner
+
+- **KS2 tone sign-off** (already live, #296 and #298): the praise lines, the "Extra hard" label, the duck picture, and "a grown-up" instead of "an adult".
+- **Prerequisites suggested by the reviews:**
+  - Pythagoras and trigonometry, and Solving equations, before Circle theorems.
+  - Indices before Functions and graphs.
+  - Quadratic equations before Iteration.
+  - Percentages before Iteration and before Rates of change.
+  - Solving equations before Solids.
+  - Place value before KS2 Counting.
+- **KS2:**
+  - How a carry or an exchange is written on paper, with one convention for both column pages and Year 4.
+  - Exchanging across a zero, which is asked before it is taught.
+  - Ascending versus descending order.
+  - The Flip panels' wording.
+  - The "turn it round" rule.
+  - Whether multiply and subtract become glossary terms on y3-ready.
+  - Number lines that label every multiple.
+  - Three-digit numbers in Counting Q5 and Q10 before hundreds are taught.
+- **GCSE:**
+  - Linking conditional probability's "A and B" to ∩.
+  - The "Higher" chips on an all-Higher page.
+  - The modal class with unequal class widths.
+  - The 1.5 × IQR outlier rule, and "in an exam you will be told the rule".
+  - Quartiles for list sizes other than 7 or 11.
+  - Iteration and rates of change: the figure of all three roots, the letters s, S, V and h, and the claim about tangents in exams.
+  - Batches 8 and 9: compound measures section order, vector bolding, unsourced tolerances and "Prices are typical", the bearings "I can" line and recap, the prism ridge line, the solids section 8 and Flip it overlap, circle equation point-gradient form and shortcut, the 3D trig pyramid example and question order.
+- **Topic map, step 2:** what counts as a "Secure" topic, before building Secure states, progress per step and "Due for review" badges (step 1, base-first with "Start here" and "Ready for you", is live, #302).
+- **Cloudflare (owner only):** turn off preview builds for every PR. Workers & Pages → mathscourses → Settings → Build → Branch control → untick "Builds for non-production branches".
+
+### Tests and tooling
+
+- **Flaky test:** the personal-details timing test ("0.22 ms became 0.70 ms") has failed on its own three times in CI (#287, #301 and others). Make it robust without loosening what it checks.
+- **Local Playwright start-up:** the web-server start limit is 90 s, but with several sessions running a build takes about 98 s, so local runs time out. CI is not affected.
+- **Line endings:** Windows checkouts made before #306 keep CRLF copies of the Further Statistics sources until those files are checked out again.
+- **Worktrees:** about 30 worktrees are left beside the repo. Remove the merged ones with `git worktree remove`.
+
+### Small content fixes
+
+- **Sine and cosine rules:**
+  - Two figures are still drawn to the old proportions (both say "Not drawn to scale").
+  - Two "Stretch: beyond GCSE" labels are left on 3D Pythagoras and trigonometry.
+- **Circle equation Q56:** the figure description names a radius "OP" that the question never names.
+- **Banned-word allowances:** a test should fail when an allowance is higher than its page needs, so the list keeps shrinking (tester's suggestion, #287).
+- **Course map:**
+  - Cards on phones could use the full width (pre-existing).
+  - The nav reads "Parents& Carers" (missing space).
+  - The A-level hub's intro could link to the map.
+- **KS2 parents page:** it says every clue has a Listen button, but Listen reads only the question and the key ideas.
+- **The cyclic quadrilateral proof on circle theorems** prints the proof that a later question asks for. The owner chose to keep it (17 Dec 2026). That question could be reworded to test something new.
