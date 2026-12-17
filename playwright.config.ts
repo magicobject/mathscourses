@@ -45,7 +45,9 @@ export default defineConfig({
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
     // Already built (npm test, test:quick, test:changed): the server answers in under a second (0.3 s measured), so 30 s is
-    // plenty and a server that cannot start fails fast. Run on its own, the command builds first (about 18 s, longer on a busy machine).
-    timeout: hasJustBuilt ? 30_000 : 90_000,
+    // plenty and a server that cannot start fails fast. Run on its own, the command builds first: about 18 s on CI, but 100 to
+    // 175 s on a busy developer laptop (measured Dec 2026), which timed out the old flat 90 s. So CI keeps 90 s and a local run
+    // allows 5 minutes. Playwright stops waiting the moment the server answers, so the longer limit costs nothing when it is not needed.
+    timeout: hasJustBuilt ? 30_000 : process.env.CI ? 90_000 : 300_000,
   },
 });
