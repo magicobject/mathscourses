@@ -265,7 +265,7 @@ test('no key is printed as data before it is asked, in a Key idea, the prose, an
     const at = page.indexOf(q.block);
     const earlier = strip(page.slice(0, at)).replace(/<[^>]+>/g, ' ');
     const otherQuestionsInSet = (sets.find((s) => s.includes(q.block)) ?? '').split(/(?=<div class="q[" ])/).slice(1).filter((b) => b !== q.block);
-    const sameSet = strip(otherQuestionsInSet.map((b) => b.split(/\n    <\/div>\n/)[0]).join(' ')).replace(/<[^>]+>/g, ' ');
+    const sameSet = strip(otherQuestionsInSet.map((b) => b.split(/\r?\n    <\/div>\r?\n/)[0]).join(' ')).replace(/<[^>]+>/g, ' ');
     const hits = [];
     if (numberToken(key).test(sameSet)) hits.push('another question of its set');
     const significant = key.replace(/^0*\.?0*/, '').replace('.', '').length >= 2;
@@ -420,7 +420,7 @@ test('the glossary terms are the sheet\'s, used on the page, and the borrowed te
 });
 
 test('no question or option uses a {term:...}', () => {
-  for (const q of questions) assert.doesNotMatch(q.block.split(/\n    <\/div>\n/)[0], /\{term:/);
+  for (const q of questions) assert.doesNotMatch(q.block.split(/\r?\n    <\/div>\r?\n/)[0], /\{term:/);
 });
 
 test('the power at 0.65, 0.75 and 0.85 of the check question, and the beekeeper\'s power, come from the engine', () => {

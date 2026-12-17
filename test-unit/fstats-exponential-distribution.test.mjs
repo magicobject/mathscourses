@@ -324,7 +324,7 @@ test('no key is printed as data before it is asked, in a Key idea, the prose, an
     const at = page.indexOf(q.block);
     const earlier = strip(page.slice(0, at)).replace(/<[^>]+>/g, ' ');
     const otherQuestionsInSet = (sets.find((s) => s.includes(q.block)) ?? '').split(/(?=<div class="q[" ])/).slice(1).filter((b) => b !== q.block && !b.startsWith(q.block.slice(0, 40)));
-    const sameSet = strip(otherQuestionsInSet.map((b) => b.split(/\n    <\/div>\n/)[0]).join(' ')).replace(/<[^>]+>/g, ' ');
+    const sameSet = strip(otherQuestionsInSet.map((b) => b.split(/\r?\n    <\/div>\r?\n/)[0]).join(' ')).replace(/<[^>]+>/g, ' ');
     const hits = [];
     if (numberToken(key).test(sameSet)) hits.push('another question of its set');
     if (key.replace(/^-?0*\.?0*/, '').replace('.', '').length >= 2 && numberToken(key).test(earlier)) hits.push('earlier text');
@@ -470,7 +470,7 @@ test('the glossary terms are the page words this topic owns, they are used on th
 });
 
 test('no question or option uses a {term:...} (terms are for teaching text only)', () => {
-  for (const q of questions) assert.doesNotMatch(q.block.split(/\n    <\/div>\n/)[0], /\{term:/);
+  for (const q of questions) assert.doesNotMatch(q.block.split(/\r?\n    <\/div>\r?\n/)[0], /\{term:/);
 });
 
 test('no glossary example uses three numbers of a question on the page (a linked term would give the answer away)', () => {

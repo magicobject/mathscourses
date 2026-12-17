@@ -78,36 +78,38 @@ const KEYS = [
   ['x^2 + y^2 = 100. Find the radius', () => Math.sqrt(100), 0],
   ['x^2 + y^2 = 50. Find its radius', () => Math.sqrt(50), 1],
   ['passes through the point (-8, 15). Its equation is x^2 + y^2 = k', () => radiusSquaredThrough([-8, 15]), 0],
-  ['The point (12, k) is on the circle x^2 + y^2 = 169', () => otherCoordinate(169, 12, 1), 0],
+  ['The point (7, k) is on the circle x^2 + y^2 = 130', () => otherCoordinate(130, 7, 1), 0],
   ['The point (k, -4) is on the circle x^2 + y^2 = 41', () => otherCoordinate(41, -4, 1), 0],
   ['The point (-7, k) is on the circle x^2 + y^2 = 625', () => otherCoordinate(625, -7, -1), 0],
   ['x^2 + y^2 = 36 crosses the negative y-axis', () => otherCoordinate(36, 0, -1), 0],
   ['The point (2, k) is on the circle x^2 + y^2 = 30', () => otherCoordinate(30, 2, 1), 1],
-  ['The point (-5, 12) is on the circle. The circle crosses the positive x-axis', () => Math.sqrt(radiusSquaredThrough([-5, 12])), 0],
+  ['The point (-24, 10) is on the circle. The circle crosses the positive x-axis', () => Math.sqrt(radiusSquaredThrough([-24, 10])), 0],
   ['The point P(20, 15) is on the circle x^2 + y^2 = 625. Find the gradient of the radius OP', () => 15 / 20, 2],
   ['The point P(7, 24) is on the circle x^2 + y^2 = 625. Find the gradient of the tangent', () => tangentAt([7, 24]).gradient, 'fraction'],
-  ['The point P(-4, 3) is on the circle x^2 + y^2 = 25. Find the gradient of the tangent', () => tangentAt([-4, 3]).gradient, 'fraction'],
-  ['The point P(-12, -5) is on the circle x^2 + y^2 = 169. Find the gradient of the tangent', () => tangentAt([-12, -5]).gradient, 'fraction'],
-  ['vertical line with equation x = k', () => 5, 0],
+  ['The point P(-5, 11) is on the circle x^2 + y^2 = 146. Find the gradient of the tangent', () => tangentAt([-5, 11]).gradient, 'fraction'],
+  ['The point P(-4, -11) is on the circle x^2 + y^2 = 137. Find the gradient of the tangent', () => tangentAt([-4, -11]).gradient, 'fraction'],
+  // A is where x^2 + y^2 = 196 meets the negative x-axis; the vertical tangent there is x = (the x-coordinate of A)
+  ['vertical line with equation x = k', () => otherCoordinate(196, 0, -1), 0],
   ['at the point P(3, 5) crosses the y-axis', () => yInterceptOfTangent([3, 5]), 1],
-  ['at the point P(7, 1) has equation y = mx + c. Find the value of c', () => tangentAt([7, 1]).intercept, 0],
-  ['at the point P(-3, 4) crosses the y-axis', () => yInterceptOfTangent([-3, 4]), 2],
-  ['at the point P(-3, -4) crosses the y-axis', () => yInterceptOfTangent([-3, -4]), 2],
+  ['at the point P(6, 2) has equation y = mx + c. Find the value of c', () => tangentAt([6, 2]).intercept, 0],
+  ['at the point P(-2, 8) crosses the y-axis', () => yInterceptOfTangent([-2, 8]), 2],
+  ['at the point P(-4, -10) crosses the y-axis', () => yInterceptOfTangent([-4, -10]), 2],
   ['meets the x-axis at the point T. Find the distance OT', () => xInterceptOfTangent([16, 12]), 0],
   ['meets the x-axis at the point T. Find the length PT', () => distance([16, 12], [xInterceptOfTangent([16, 12]), 0]), 0],
   ['meets the x-axis at the point T. Find the area of triangle OPT', () => triangleArea(ORIGIN, [16, 12], [xInterceptOfTangent([16, 12]), 0]), 0],
-  ['at the point P(-8, 6) meets the y-axis at the point S', () => triangleArea(ORIGIN, [0, yInterceptOfTangent([-8, 6])], [xInterceptOfTangent([-8, 6]), 0]), 1],
-  ['has gradient -1/2. It touches the circle at a point P in the first quadrant. Find the x-coordinate', () => firstQuadrantPointWithTangentGradient(45, -0.5)[0], 0],
+  ['at the point P(-6, 4) meets the y-axis at the point S', () => triangleArea(ORIGIN, [0, yInterceptOfTangent([-6, 4])], [xInterceptOfTangent([-6, 4]), 0]), 1],
+  ['has gradient -1/2. It touches the circle at a point P in the first quadrant (x and y both positive). Find the x-coordinate', () => firstQuadrantPointWithTangentGradient(45, -0.5)[0], 0],
   ['x^2 + y^2 = 80 has gradient -1/2', () => firstQuadrantPointWithTangentGradient(80, -0.5)[1], 0],
-  ['radius 13. The point (k, -5) is on the circle', () => otherCoordinate(169, -5, -1) , 0],
-  ['The tangent at the point (9, k)', () => yInterceptOfTangent([9, otherCoordinate(225, 9, 1)]), 2],
+  ['radius 61. The point (k, -11) is on the circle', () => otherCoordinate(61 ** 2, -11, -1), 0],
+  ['The tangent at the point (9, k)', () => yInterceptOfTangent([9, otherCoordinate(117, 9, 1)]), 2],
   ['x^2 + y^2 = 144 meets the positive x-axis', () => Math.sqrt(144), 0],
   ['P(-9, 40) is a point on a circle with centre O', () => tangentAt([-9, 40]).gradient, 3],
   ['at the point P(-5, -12) crosses the y-axis', () => yInterceptOfTangent([-5, -12]), 1],
   ['Find the diameter of the circle x^2 + y^2 = 75', () => 2 * Math.sqrt(75), 1],
-  ['passes through the point (-20, 21). Work out the radius', () => distance([-20, 21], ORIGIN), 0],
-  ['at the point P(9, 12) meets the y-axis at S', () => triangleArea(ORIGIN, [0, yInterceptOfTangent([9, 12])], [xInterceptOfTangent([9, 12]), 0]), 1],
-  ['x^2 + y^2 = 100 at the point P has gradient 3/4', () => { const [x, y] = firstQuadrantPointWithTangentGradient(100, -3 / 4); return y + 0 * x; }, 0],
+  ['passes through the point (-21, 28). Work out the radius', () => distance([-21, 28], ORIGIN), 0],
+  ['at the point P(4, 12) meets the y-axis at S', () => triangleArea(ORIGIN, [0, yInterceptOfTangent([4, 12])], [xInterceptOfTangent([4, 12]), 0]), 1],
+  // second quadrant: reflect in the y-axis, so a tangent of gradient 2/3 there mirrors a first-quadrant tangent of gradient -2/3 (y is unchanged)
+  ['x^2 + y^2 = 208 at the point P has gradient 2/3', () => { const [x, y] = firstQuadrantPointWithTangentGradient(208, -2 / 3); return y + 0 * x; }, 0],
   ['y = -x + k touches the circle x^2 + y^2 = 18', () => { const [x, y] = firstQuadrantPointWithTangentGradient(18, -1); return x + y; }, 0],
 ];
 
@@ -134,7 +136,17 @@ const SLIPS = [
   ['The point (k, -4) is on the circle x^2 + y^2 = 41', '37', () => 41 - 4],
   ['The point (2, k) is on the circle x^2 + y^2 = 30', '28', () => 30 - 2],
   ['The point P(7, 24) is on the circle x^2 + y^2 = 625. Find the gradient of the tangent', '24/7', () => 24 / 7],
-  ['The point P(-4, 3) is on the circle x^2 + y^2 = 25. Find the gradient of the tangent', '-3/4', () => 3 / -4],
+  ['The point P(-5, 11) is on the circle x^2 + y^2 = 146. Find the gradient of the tangent', '-11/5', () => 11 / -5],
+  ['The point (7, k) is on the circle x^2 + y^2 = 130', '123', () => 130 - 7],
+  ['The point (-24, 10) is on the circle. The circle crosses the positive x-axis', '-14', () => -24 + 10],
+  ['at the point P(6, 2) has equation y = mx + c. Find the value of c', '-16', () => 2 - 18],
+  ['at the point P(-2, 8) crosses the y-axis', '7.5', () => 8 + 0.25 * -2],
+  ['at the point P(-2, 8) crosses the y-axis', '8.25', () => Math.sqrt(68)],
+  ['at the point P(-4, -10) crosses the y-axis', '-8.4', () => -10 + 1.6],
+  ['The tangent at the point (9, k)', '-7.5', () => 6 - 1.5 * 9],
+  ['at the point P(-6, 4) meets the y-axis at the point S', '112.7', () => roundHalfUp(13 * 26 / 3, 1)],
+  ['at the point P(4, 12) meets the y-axis at S', '533.3', () => roundHalfUp(40 / 3 * 40, 1)],
+  ['passes through the point (-21, 28). Work out the radius', '49', () => 21 + 28],
   ['meets the x-axis at the point T. Find the distance OT', '33.3', () => roundHalfUp(400 / 12, 1)],
   ['meets the x-axis at the point T. Find the area of triangle OPT', '300', () => 20 * 15],
   ['Find the diameter of the circle x^2 + y^2 = 75', '8.7', () => roundHalfUp(Math.sqrt(75), 1)],
@@ -151,7 +163,7 @@ for (const [needle, wrongText, slip] of SLIPS) {
 const parseLine = (text) => { const parts = /^y=(-?[\d.]+)?x([+-][\d.]+)$/.exec(text.replace(/\s/g, '').replace(/&minus;/g, '-')); return parts ? { gradient: parts[1] === undefined ? 1 : Number(parts[1]), intercept: Number(parts[2]) } : null; };
 test('the tangent equations are tangents: at the stated point, with a zero discriminant, and every spelling is the same line', () => {
   const tangents = [
-    ['at the point P(4, 1) has equation y = mx + c. Write down the equation', [4, 1], 17],
+    ['at the point P(-9, 3) has equation y = mx + c. Find the equation', [-9, 3], 90],
     ['at the point P(-1, 5). Give your answer in the form y = mx + c', [-1, 5], 26],
   ];
   for (const [needle, point, radiusSquared] of tangents) {
@@ -180,8 +192,8 @@ test('the worked, faded and flip examples recompute', () => {
   // worked 1 and faded 1
   assert.equal(radiusSquaredThrough([7, 0]), 49);
   assert.equal(radiusSquaredThrough([5, 12]), 169); assert.equal(Math.sqrt(169), 13);
-  // worked 2: (8, k) on x^2 + y^2 = 289 with k > 0; faded 2: (-6, k) on x^2 + y^2 = 100 with k < 0
-  assert.equal(otherCoordinate(289, 8, 1), 15); assert.equal(otherCoordinate(100, -6, -1), -8);
+  // worked 2: (5, k) on x^2 + y^2 = 89 with k > 0; faded 2: (-3, k) on x^2 + y^2 = 109 with k < 0
+  assert.equal(otherCoordinate(89, 5, 1), 8); assert.equal(otherCoordinate(109, -3, -1), -10);
   // worked 3: P(4, 3) on x^2 + y^2 = 25; faded 3: P(12, 5) on x^2 + y^2 = 169
   assert.equal(tangentAt([4, 3]).gradient, -4 / 3); assert.equal(3 / 4 * tangentAt([4, 3]).gradient, -1);
   assert.equal(12 === 12 && tangentAt([12, 5]).gradient, -12 / 5);
@@ -196,15 +208,21 @@ test('the worked, faded and flip examples recompute', () => {
   assert.ok(Math.abs(triangleArea(ORIGIN, [8, 6], worked5) - 37.5) < 1e-9);
   // faded 5: P(12, 9) on x^2 + y^2 = 225; T(18.75, 0); PT = 11.25
   assert.equal(xInterceptOfTangent([12, 9]), 18.75); assert.ok(Math.abs(distance([12, 9], [18.75, 0]) - 11.25) < 1e-9);
-  // flip: gradient -8/15 on x^2 + y^2 = 289 gives P(8, 15); gradient -20/21 on x^2 + y^2 = 841 gives P(20, 21)
-  const flipWorked = firstQuadrantPointWithTangentGradient(289, -8 / 15); assert.ok(Math.abs(flipWorked[0] - 8) < 1e-6 && Math.abs(flipWorked[1] - 15) < 1e-6);
+  // flip: gradient -1/4 on x^2 + y^2 = 153 gives P(3, 12); gradient -20/21 on x^2 + y^2 = 841 gives P(20, 21)
+  const flipWorked = firstQuadrantPointWithTangentGradient(153, -1 / 4); assert.ok(Math.abs(flipWorked[0] - 3) < 1e-6 && Math.abs(flipWorked[1] - 12) < 1e-6);
   const flipFaded = firstQuadrantPointWithTangentGradient(841, -20 / 21); assert.ok(Math.abs(flipFaded[0] - 20) < 1e-6 && Math.abs(flipFaded[1] - 21) < 1e-6);
-  // parallel tangents at opposite ends of a diameter
-  assert.equal(tangentAt([3, 4]).gradient, tangentAt([-3, -4]).gradient);
+  // parallel tangents at opposite ends of a diameter (the worked example), and perpendicular ones at P(2, 11) and Q(11, -2) on x^2 + y^2 = 125
+  assert.equal(tangentAt([1, 3]).gradient, tangentAt([-1, -3]).gradient);
+  assert.deepEqual([radiusSquaredThrough([2, 11]), radiusSquaredThrough([11, -2])], [125, 125]);
+  assert.ok(Math.abs(tangentAt([2, 11]).gradient * tangentAt([11, -2]).gradient + 1) < 1e-12);
+  // the inside-or-on question: (4, -9) is on x^2 + y^2 = 97; the lesson's (1, 3) is inside x^2 + y^2 = 20 and the Try it point (3, 4) outside
+  assert.equal(radiusSquaredThrough([4, -9]), 97); assert.ok(radiusSquaredThrough([1, 3]) < 20 && radiusSquaredThrough([3, 4]) > 20);
+  // Spot the mistake: (3, 8) is on x^2 + y^2 = 73; Ben's radius to P(2, 7) on x^2 + y^2 = 53 has gradient 7/2, so the tangent has -2/7
+  assert.equal(radiusSquaredThrough([3, 8]), 73); assert.equal(radiusSquaredThrough([2, 7]), 53); assert.ok(Math.abs(tangentAt([2, 7]).gradient + 2 / 7) < 1e-12);
   // the show-that question: y = 10 - x is the tangent to x^2 + y^2 = 50 at (5, 5)
   assert.deepEqual(tangentAt([5, 5]), { gradient: -1, intercept: 10, radiusSquared: 50 });
-  // an outside point: 6^2 + 7^2 = 85 > 81, while 5^2 + 12^2 = 169 is on
-  assert.ok(36 + 49 > 81 && 25 + 144 === 169 && 16 + 25 === 41);
+  // an outside point: 6^2 + 7^2 = 85 > 81
+  assert.ok(36 + 49 > 81);
   // the point that is outside x^2 + y^2 = 50, and the three that are on it
   assert.deepEqual([[1, -7], [-5, -5], [7, -1], [6, -4]].map((point) => radiusSquaredThrough(point)), [50, 50, 50, 52]);
 });
@@ -421,8 +439,8 @@ test('every typed gap in a faded example holds the number recomputed from the ex
   const expected = [
     // faded 1: circle through (5, 12)
     radiusSquaredThrough([5, 12]), Math.sqrt(radiusSquaredThrough([5, 12])),
-    // faded 2: (-6, k) on x^2 + y^2 = 100 with k negative
-    100 - 6 ** 2, otherCoordinate(100, -6, -1),
+    // faded 2: (-3, k) on x^2 + y^2 = 109 with k negative
+    109 - 3 ** 2, otherCoordinate(109, -3, -1),
     // faded 3: tangent at (12, 5): the radius gradient 5/12 and the tangent gradient -12/5
     '5/12', '-12/5',
     // faded 4: tangent at (2, 4) to x^2 + y^2 = 20: radius gradient 2, tangent gradient -1/2, then c = 5

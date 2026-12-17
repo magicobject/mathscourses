@@ -45,6 +45,8 @@ import { loadShell, renderShell } from './page-shell.mjs';
  * @property {Record<string, () => string>} [extraTokens] `{name}` tokens this book's pages may use, e.g. { 'data-table': () => html }
  * @property {{ externalBookNames?: Record<string, string>, wording?: import('./page-facts.mjs').PageFactsWording }} [pageFacts] opt in to {page-facts} on this book's topic pages (scripts/page-facts.mjs); externalBookNames: how a cross-book prerequisite names its book, by prefix; wording: the calculator and accuracy paragraphs (default: the Mechanics wording)
  * @property {boolean} [requireRoadmap] every topic page must have {roadmap} ("The plan for this page"; docs/course-lessons.md); checked after {page-facts}, which writes it
+ * @property {(topicId: string) => string} [topicEndNote] html added at the foot of a topic page's last section (the "Going further" line); return '' for none
+ * @property {string} [topicRobots] a robots line for every topic page (e.g. 'noindex, nofollow' while a course is an unlinked skeleton); none by default
  * @property {(part: number) => string} [partListLabel] the accessible name of a part's topic list on the hub (default "Part N topics")
  */
 
@@ -162,6 +164,12 @@ export async function buildTopicBook(config) {
     if (config.pageFacts) html = expandPageFacts(html, { slug: page.slug, topic, graph, externalBookNames: config.pageFacts.externalBookNames, wording: config.pageFacts.wording });
     if (config.requireRoadmap && topic && !html.includes('{roadmap}')) throw new Error(`${label} ${topic.id}: a topic page needs {roadmap} after its breadcrumb`);
     html = renderRoadmap(html, page.slug, topic?.facts?.lessonAims);
+    const endNote = topic && config.topicEndNote ? config.topicEndNote(topic.id) : '';
+    if (endNote) {
+      const closing = /(\s*<\/div>\s*<\/section>\s*<\/main>\s*)$/;
+      if (!closing.test(html)) throw new Error(`${label} ${topic.id}: no closing section to add the end note to`);
+      html = html.replace(closing, (_, tail) => `\n    ${endNote}${tail}`);
+    }
     html = expandInline(html, { glossaryById, usage: topic ? usage : undefined, page: topic?.id ?? page.slug });
     const leftover = html.match(leftoverPattern);
     if (leftover) throw new Error(`${page.slug}: unexpanded shorthand ${leftover[0]}`);
@@ -173,6 +181,7 @@ export async function buildTopicBook(config) {
     bookTopic: t.id,
     title: topicTitle(t),
     description: topicDescription(t),
+    ...(config.topicRobots ? { robots: config.topicRobots } : {}),
   }));
   const keyPages = liveTopics.map((t) => ({
     slug: `courses/${BOOK}/key/${t.id}`,

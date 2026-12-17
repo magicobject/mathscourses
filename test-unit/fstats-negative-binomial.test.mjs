@@ -230,7 +230,7 @@ test('the page words are the glossary ids, in order, and every term is used on t
 });
 
 test('no question or option uses a {term:...} (terms are for teaching text only)', () => {
-  for (const q of questions) assert.doesNotMatch(q.block.split(/\n    <\/div>\n/)[0], /\{term:/);
+  for (const q of questions) assert.doesNotMatch(q.block.split(/\r?\n    <\/div>\r?\n/)[0], /\{term:/);
 });
 
 test('no ladder prints an evaluated number: a step is a formula or a hint, never a value that earns a mark', () => {

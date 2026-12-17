@@ -1,0 +1,1053 @@
+<main class="book strand-fm-momentum" data-calc="scientific" data-book-page="topic" data-topic="restitution">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Momentum, impulse and collisions &middot; Part 1</span>
+      <h1>Newton&rsquo;s law of restitution</h1>
+      <p class="lead">A tennis ball bounces back from a wall, but more slowly than it went in. Two snooker balls collide and both move on. Conservation of momentum gives one equation for a collision, but there are two speeds to find, so something else must decide what happens. That something is how bouncy the collision is. This page measures it with one number, the coefficient of restitution, and uses it with momentum to find the speeds after any collision in a straight line.</p>
+      <p class="where-use"><b>Where you will use this:</b> in successive collisions, where a chain of impacts is the same two equations again and again, and in oblique impacts, where the law is used along one direction.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Mechanics</a> <span aria-hidden="true">/</span> <span>Newton&rsquo;s law of restitution</span></nav>
+    {page-facts}
+    <p><b>Which way is positive?</b> Every collision on this page happens along one straight line. Before the first equation, say which direction is positive, and use that one direction for every velocity in every equation. A velocity is then positive in that direction and negative the other way. A velocity after a collision that is not known is drawn in the positive direction on the figure, and a negative answer means &ldquo;the other way&rdquo;.</p>
+    <p><b>The letters on this page.</b> Two particles are called A and B, with masses {m:m_A} and {m:m_B} in kilograms. Their velocities before the collision are {m:u_A} and {m:u_B}, and after it {m:v_A} and {m:v_B}, in metres per second. For one particle and a fixed wall, {m:u} is its speed towards the wall and {m:v} its speed away from it. {m:e} is the coefficient of restitution, a number with no unit. {m:I} is an impulse, in newton seconds (N s). {m:h} is a height in metres, {m:g} is the acceleration due to gravity, and {m:"KE"} is kinetic energy, in joules (J). Where the masses are written with a letter, such as {m:2m}, {m:m} is a mass in kilograms.</p>
+    <p><b>How to read the figures.</b> Velocities are dashed arrows. A bracket between the two bodies, or between a body and the wall, shows how fast the gap is closing (&ldquo;approach&rdquo;, in the Before row) or opening (&ldquo;separation&rdquo;, in the After row).</p>
+    {/page-facts}
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="4.5" data-mode="value">
+      <p class="qtext">Particle A, of mass 5 kilograms, moves at 4 metres per second and hits particle B, of mass 2 kilograms, which is at rest. Afterwards A moves on in the same direction at 2.2 metres per second. Take that direction as positive. Find the velocity of B after the collision, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write the total momentum before and the total momentum after, with B&rsquo;s velocity after unknown.</li><li>The two totals are equal. Solve for B&rsquo;s velocity.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">That gives all of A&rsquo;s momentum to B. A is still moving afterwards, so it keeps some of the momentum.</li>
+      </ul>
+      <div class="solution"><p>{m:5*4+2*0=5*2.2+2*v_B}, so {m:20=11+2 v_B} and {m:v_B=4.5} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="7.2" data-mode="value">
+      <p class="qtext">A ball of mass 0.4 kilograms moves at 6 metres per second. Find its kinetic energy, in joules. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Kinetic energy is half the mass times the speed squared.</li><li>Square the speed first, then multiply by the mass and halve.</li></ol>
+      <ul class="wrong">
+        <li data-if="14.4">That leaves out the half. Kinetic energy is {m:frac(1, 2) m v^2}.</li>
+        <li data-if="1.2">That multiplies by the speed without squaring it. Kinetic energy uses the speed squared.</li>
+      </ul>
+      <div class="solution"><p>{m:"KE"=frac(1, 2)*0.4*6^2=7.2} J.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">Solve the simultaneous equations {m:x+y=9} and {m:y-x=3}. Find {m:y}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Add the two equations, so that {m:x} cancels.</li><li>Divide by the number in front of {m:y}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is {m:x}. The question asks for {m:y}.</li>
+      </ul>
+      <div class="solution"><p>Adding gives {m:2y=12}, so {m:y=6} (and {m:x=3}).</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>1. How bouncy?</h2>
+    <p><b>An example first.</b> Throw a tennis ball straight at a wall at 12 metres per second. Many people expect it to come back at 12 metres per second. It never does: it comes back at about 9. Here are three balls thrown at the same wall, each measured going in and coming out.</p>
+    <table class="data-table"><caption>How fast in, how fast out, for three balls and one wall</caption><thead><tr><th scope="col">Ball</th><th scope="col">Speed in (m s<sup>&minus;1</sup>)</th><th scope="col">Speed out (m s<sup>&minus;1</sup>)</th><th scope="col">Out divided by in</th></tr></thead><tbody>
+      <tr><th scope="row">Tennis ball</th><td>12</td><td>9</td><td>{m:frac(9, 12)=0.75}</td></tr>
+      <tr><th scope="row">Squash ball</th><td>10</td><td>4</td><td>{m:frac(4, 10)=0.4}</td></tr>
+      <tr><th scope="row">Lump of clay</th><td>6</td><td>0</td><td>{m:frac(0, 6)=0}</td></tr>
+    </tbody></table>
+    <p>Each ball comes out slower than it went in, and throwing it harder changes both speeds but not the fraction: the tennis ball thrown at 8 comes back at about 6, still 0.75 of its speed in. That fraction is a property of the ball and the wall.</p>
+    <figure class="figure-lg">{fig:restitution-wall-bounce}<figcaption>The tennis ball and the wall. The gap closes at 12 metres per second before the impact and opens at 9 metres per second after it.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> the {term:speed-of-approach|speed of approach} is how fast the gap between two bodies is closing immediately before they collide, and the {term:speed-of-separation|speed of separation} is how fast it opens immediately after. For a {term:direct-impact|direct impact}, the {term:coefficient-of-restitution|coefficient of restitution} is</p>
+      <p>{md:e=frac("speed of separation", "speed of approach")}</p>
+      <ul class="tick">
+        <li>Newton&rsquo;s law of restitution says that {m:e} is fixed for a given pair of surfaces, whatever the speeds. It is a law from experiment, not from a proof.</li>
+        <li>{m:0<=e<=1}. The bodies cannot separate faster than they approached, because that would make kinetic energy from nothing.</li>
+        <li>For a ball and a fixed wall, the speed of approach is the ball&rsquo;s speed in and the speed of separation is its speed out.</li>
+      </ul>
+    </div>
+    <p><b>Two particles moving the same way.</b> Now there is no wall: both bodies move. A, of mass 2 kg, moves right at 7 metres per second and catches B, of mass 2 kg, which moves right at 3 metres per second. Each second A gains 4 metres on B, so the speed of approach is {m:7-3=4} metres per second. After the collision A moves right at 4.5 and B at 5.5, so B pulls away at {m:5.5-4.5=1} metre per second. Then {m:e=frac(1, 4)=0.25}.</p>
+    <figure class="figure-lg">{fig:restitution-same-way}<figcaption>A catches B. The brackets show how fast the gap between them closes before and opens after.</figcaption></figure>
+    <p>The coefficient compares how fast the <em>gap</em> changes. It is not one particle&rsquo;s speed out over its own speed in: A went in at 7 and came out at 4.5, and {m:frac(4.5, 7)} has nothing to do with {m:e}.</p>
+    <p><b>Two particles meeting head-on.</b> A, of mass 1 kg, moves right at 5 metres per second and B, of mass 2 kg, moves left at 3 metres per second. They move towards each other, so the gap closes at {m:5+3=8} metres per second: a sum, not a difference. After the collision A moves left at 3 and B moves right at 1, so the gap opens at {m:3+1=4}. Then {m:e=frac(4, 8)=0.5}.</p>
+    <figure class="figure-lg">{fig:restitution-head-on}<figcaption>A and B meet head-on. Moving towards each other, they approach at the sum of their speeds; moving apart, they separate at the sum.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: two trucks moving the same way</h3>
+      <p>Truck A, of mass 5 kg, runs at 6 m s<sup>&minus;1</sup> along a smooth track and catches truck B, of mass 5 kg, which runs the same way at 2 m s<sup>&minus;1</sup>. Afterwards A runs at 3 m s<sup>&minus;1</sup> and B at 5 m s<sup>&minus;1</sup>, both the same way. Find the speed of approach, the speed of separation and {m:e}.</p>
+      <ol class="steps"><li>Same way, A behind and faster: the speed of approach is {m:6-2=4} metres per second.</li><li>After, B is in front and faster: the speed of separation is {m:5-3=2} metres per second.</li><li>{m:e=frac(2, 4)=0.5}.</li></ol>
+      <p>B is in front after the collision and moving faster than A, so the trucks are moving apart, as they must.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a head-on collision that stops A</h3>
+      <p>Trolley A, of mass 3 kg, moves right at 4 m s<sup>&minus;1</sup>. Trolley B, of mass 2 kg, moves left at 2 m s<sup>&minus;1</sup>. They collide, A stops, and B moves right at 4 m s<sup>&minus;1</sup>. Find {m:e}.</p>
+      <ol class="steps"><li>They move towards each other, so the speed of approach is {m:4+2=6} metres per second.</li><li>After, A is at rest and B moves away at 4, so the speed of separation is {m:4-0=4} metres per second.</li><li>{m:e=frac(4, 6)=frac(2, 3)}, about 0.667.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Puck A, of mass 3.5 kg, slides at 9 m s<sup>&minus;1</sup> and catches puck B, of mass 4 kg, which slides the same way at 4 m s<sup>&minus;1</sup>. Afterwards A slides at 5 m s<sup>&minus;1</sup> and B at 7.5 m s<sup>&minus;1</sup>, both the same way. Find {m:e}.</p>
+      <ol class="steps"><li>The speed of approach is {m:9-4=}<span class="blank" data-answers="5">___</span> metres per second.</li><li>The speed of separation is {m:7.5-5=}<span class="blank" data-answers="2.5">___</span> metres per second.</li><li>So {m:e=frac(2.5, 5)=}<span class="blank" data-answers="0.5">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>Approach {m:9-4=5}, separation {m:7.5-5=2.5}, so {m:e=0.5}. B is in front after, and faster, so the pucks are moving apart.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: speed of approach and speed of separation</h2>
+    <div class="q" data-answers="0.35" data-mode="value">
+      <p class="qtext">A ball hits a fixed wall at 20 metres per second and bounces straight back at 7 metres per second. Find the coefficient of restitution between the ball and the wall. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>For a wall, the speed of approach is the speed in and the speed of separation is the speed out.</li><li>Divide the speed of separation by the speed of approach.</li></ol>
+      <ul class="wrong">
+        <li data-if="13">That is the speed the ball lost. The coefficient is a fraction: the speed out divided by the speed in.</li>
+      </ul>
+      <div class="solution"><p>{m:e=frac(7, 20)=0.35}.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">Particle A moves right at 8 metres per second and catches particle B, which moves right at 3 metres per second, ahead of A. Find the speed of approach, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Both move the same way. How many metres does A gain on B each second?</li><li>Moving the same way, the speed of approach is a difference.</li></ol>
+      <ul class="wrong">
+        <li data-if="11">That adds the speeds. They move the same way, so A gains on B only by the difference of their speeds.</li>
+      </ul>
+      <div class="solution"><p>{m:8-3=5} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">Particle A moves right at 6 metres per second and particle B moves left at 4 metres per second, towards A. Find the speed of approach, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>They move towards each other, so both speeds close the gap.</li><li>Moving towards each other, the speed of approach is a sum.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is the difference of the speeds. They move towards each other, so both close the gap and the speeds add.</li>
+      </ul>
+      <div class="solution"><p>{m:6+4=10} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">After a collision, particle A moves left at 2 metres per second and particle B, on its right, moves right at 5 metres per second. Find the speed of separation, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Do A and B move the same way or in opposite directions after the collision?</li><li>Moving apart in opposite directions, both speeds open the gap.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is the difference of the speeds. They move in opposite directions, away from each other, so the speeds add.</li>
+      </ul>
+      <div class="solution"><p>{m:2+5=7} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="0.6" data-mode="value">
+      <p class="qtext">Disc A, of mass 7 kilograms, slides at 10 metres per second and hits disc B, of mass 9 kilograms, which is at rest. Afterwards A slides at 1 metre per second and B at 7 metres per second, both in A&rsquo;s first direction. Find the coefficient of restitution. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the speed of approach: B is at rest, so only A closes the gap.</li><li>Find the speed of separation: both move the same way after. Divide.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.1">That is A&rsquo;s own speed out over its own speed in. The coefficient compares how fast the gap opens with how fast it closed.</li>
+      </ul>
+      <div class="solution"><p>Approach {m:10-0=10}, separation {m:7-1=6}, so {m:e=frac(6, 10)=0.6}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A ball hits a fixed wall at 6 metres per second and bounces straight back. Which rebound speed is impossible?</p>
+      <ul class="options">
+        <li data-correct>7 metres per second</li>
+        <li data-why="A rebound at the same speed is e = 1, a perfectly elastic impact. Real balls come close to it, so it is possible in the model.">6 metres per second</li>
+        <li data-why="A ball that does not bounce at all, like a lump of clay, has e = 0. That is possible.">0 metres per second</li>
+      </ul>
+      <ol class="ladder"><li>Work out {m:e} for each option.</li><li>Which value of {m:e} is outside the range from 0 to 1?</li></ol>
+      <div class="solution"><p>A rebound at 7 would make {m:e=frac(7, 6)}, more than 1: the ball would leave with more kinetic energy than it arrived with. So 7 is impossible.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>2. A ball and a wall</h2>
+    <p><b>An example first.</b> A ball of mass 0.25 kg hits a fixed wall at 8 metres per second, and {m:e=0.75}. The speed of separation is {m:e} times the speed of approach, so the ball comes back at {m:0.75*8=6} metres per second. The ball&rsquo;s momentum is not conserved: the wall pushes it back, and the wall is fixed, so there is no second particle to share the momentum with. Take the direction away from the wall as positive. The impulse of the wall on the ball is its change in momentum, {m:I=0.25*6-0.25*(-8)=3.5} N s, away from the wall.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a particle that hits a fixed wall at speed {m:u} rebounds at speed</p>
+      <p>{md:v=e u}</p>
+      <ul class="tick">
+        <li>The particle&rsquo;s momentum changes: the wall gives it an impulse. So momentum cannot find {m:v}; restitution gives it on its own.</li>
+        <li>With the direction away from the wall as positive, the impulse on the particle is {m:I=m v-m(-u)=m(v+u)}. The two speeds add, because the particle turns round.</li>
+        <li>A floor is a wall lying down. A ball dropped from a height {m:h} hits the floor at {m:u=sqrt(2 g h)} and rises to a height of {m:e^2 h}, because the rebound height goes with the square of the speed.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:restitution-wall}<figcaption>A ball hits a fixed wall at 8 metres per second. Its rebound speed {m:v} is {m:e} times its speed of approach.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a football and a wall</h3>
+      <p>A football of mass 0.45 kg is kicked straight at a wall and hits it at 12 m s<sup>&minus;1</sup>. The coefficient of restitution between the ball and the wall is 0.5. Take the direction away from the wall as positive. Find the rebound speed and the impulse of the wall on the ball.</p>
+      <ol class="steps"><li>Rebound speed: {m:v=e u=0.5*12=6} metres per second.</li><li>Velocities: {m:-12} before, {m:6} after.</li><li>{m:I=0.45*6-0.45*(-12)=2.7+5.4=8.1} N s, away from the wall.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a ball dropped onto a floor</h3>
+      <p>A ball is dropped from rest from a height of 0.9 m onto a horizontal floor. The coefficient of restitution between the ball and the floor is 0.5. Ignore air resistance and take {m:g=9.8}. Find the speed at which it rebounds, and the height it rises to.</p>
+      <ol class="steps"><li>Speed hitting the floor: {m:u^2=2*9.8*0.9=17.64}, so {m:u=4.2} metres per second.</li><li>Rebound speed: {m:v=0.5*4.2=2.1} metres per second.</li><li>Height: {m:2.1^2=2*9.8*h}, so {m:h=frac(4.41, 19.6)=0.225} metres.</li></ol>
+      <p>Check: {m:e^2 h=0.25*0.9=0.225}. The ball rises to a quarter of the height, because the height goes with the square of the speed.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A ball of mass 0.15 kg hits a fixed wall at 14 m s<sup>&minus;1</sup>. The coefficient of restitution is 0.5. Take the direction away from the wall as positive. Find the rebound speed and the impulse of the wall on the ball.</p>
+      <ol class="steps"><li>{m:v=0.5*14=}<span class="blank" data-answers="7">___</span> metres per second.</li><li>{m:I=0.15*7-0.15*(-14)=}<span class="blank" data-answers="3.15">___</span> N s.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:v=7} metres per second, and {m:I=1.05+2.1=3.15} N s, away from the wall.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a ball and a wall</h2>
+    <div class="q" data-answers="5.4" data-mode="value">
+      <p class="qtext">A particle hits a fixed wall at 9 metres per second. The coefficient of restitution is 0.6. Find the speed at which it rebounds, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The speed of separation is {m:e} times the speed of approach.</li><li>Multiply the speed in by {m:e}.</li></ol>
+      <ul class="wrong">
+        <li data-if="15">That divides by {m:e}. The rebound is slower than the speed in, so multiply by {m:e}.</li>
+      </ul>
+      <div class="solution"><p>{m:v=0.6*9=5.4} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="4.5" data-mode="value">
+      <p class="qtext">A ball of mass 0.3 kilograms hits a fixed wall at 12 metres per second. The coefficient of restitution is 0.25. Find the magnitude of the impulse of the wall on the ball, in newton seconds. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the rebound speed first.</li><li>The ball turns round, so its change in velocity is the speed out plus the speed in. Multiply by the mass.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.7">That subtracts the speeds. The ball turns round, so its velocity changes from one sign to the other and the speeds add.</li>
+      </ul>
+      <div class="solution"><p>{m:v=0.25*12=3}. Away from the wall positive: {m:I=0.3*3-0.3*(-12)=0.9+3.6=4.5} N s.</p></div>
+    </div>
+    <div class="q" data-answers="0.900" data-mode="value">
+      <p class="qtext">A ball is dropped from rest from a height of 1.6 metres onto a horizontal floor. The coefficient of restitution between the ball and the floor is 0.75. Ignore air resistance and take {m:g=9.8}. Find the height it rises to after the bounce, in metres, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the speed it hits the floor with, from {m:v^2=u^2+2as}.</li><li>Multiply by {m:e} for the rebound speed, then find the height that speed reaches.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.2">That multiplies the height by {m:e}. It is the speed that is multiplied by {m:e}; the height goes with the speed squared.</li>
+      </ul>
+      <div class="solution"><p>{m:u^2=2*9.8*1.6=31.36}, so {m:u=5.6}. {m:v=0.75*5.6=4.2}. {m:h=frac(4.2^2, 19.6)=frac(17.64, 19.6)=0.9}, so 0.900 metres to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="0.400" data-mode="value">
+      <p class="qtext">A ball is dropped from rest from a height of 4.5 metres onto a horizontal floor and rises to a height of 0.72 metres after the bounce. Ignore air resistance and take {m:g=9.8}. Find the coefficient of restitution between the ball and the floor, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the speed hitting the floor and the speed leaving it, each from its height.</li><li>Divide the speed leaving by the speed hitting.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.16">That divides the heights. The coefficient divides the speeds, and a height goes with a speed squared.</li>
+      </ul>
+      <div class="solution"><p>{m:u=sqrt(2*9.8*4.5)=sqrt(88.2)=9.391} and {m:v=sqrt(2*9.8*0.72)=sqrt(14.112)=3.757}, so {m:e=frac(3.757, 9.391)=0.4000}, which is 0.400 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why can conservation of momentum not find the rebound speed of a ball that hits a fixed wall?</p>
+      <ul class="options">
+        <li data-correct>The wall gives the ball an impulse and does not move, so the ball&rsquo;s momentum changes and no second moving body shares it</li>
+        <li data-why="Momentum does change: the ball goes in one way and comes out the other. The wall&rsquo;s impulse causes that change.">The ball&rsquo;s momentum is the same before and after, so there is nothing to find</li>
+        <li data-why="Momentum applies to every collision between two moving bodies. The trouble here is that the wall is fixed, so it is not one of two moving bodies.">Momentum is only conserved when the particles stick together</li>
+      </ul>
+      <ol class="ladder"><li>Is there an outside force on the ball during the impact?</li><li>What does an impulse do to momentum?</li></ol>
+      <div class="solution"><p>The wall exerts an impulse on the ball, so the ball&rsquo;s momentum changes. The wall is fixed, so there is no second moving body to share the momentum. Restitution, {m:v=e u}, gives the rebound speed.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>3. Two moving particles</h2>
+    <p><b>An example first.</b> Go back to the two examples in lesson 1, with right as the positive direction. Same way: {m:u_A=7}, {m:u_B=3}, {m:v_A=4.5}, {m:v_B=5.5}. Then {m:u_A-u_B=7-3=4}, the speed of approach, and {m:v_B-v_A=5.5-4.5=1}, the speed of separation. Head-on: {m:u_A=5}, {m:u_B=-3}, {m:v_A=-3}, {m:v_B=1}. Then {m:u_A-u_B=5-(-3)=8} and {m:v_B-v_A=1-(-3)=4}. The signs do the work: the same two subtractions give the difference in one case and the sum in the other, with no need to decide which.</p>
+    <div class="key">
+      <p><b>Key idea:</b> with one positive direction for all four velocities, Newton&rsquo;s law of restitution is</p>
+      <p>{md:v_B-v_A=e(u_A-u_B)}</p>
+      <ul class="tick">
+        <li>After: B minus A. Before: A minus B. The order swaps between the two sides, and that matters: write {m:v_B-v_A=e(u_B-u_A)} and the answer comes out with the wrong sign.</li>
+        <li>The equation holds whichever particle is in front. Multiply both sides by {m:-1} and it reads {m:v_A-v_B=e(u_B-u_A)}: the same law, with the names swapped.</li>
+        <li>An unknown velocity is drawn in the positive direction and solved for with its sign. Why the law is about the gap and not about each particle is under &ldquo;Why it works&rdquo;.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:restitution-signed}<figcaption>All four velocities drawn in the positive direction. The approach is {m:u_A-u_B} and the separation is {m:v_B-v_A}.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: the same way</h3>
+      <p>Particle A, of mass 3 kg, moves right at 6 m s<sup>&minus;1</sup> and catches particle B, of mass 4 kg, which moves right at 1 m s<sup>&minus;1</sup>. The coefficient of restitution is 0.4. After the collision A moves right at 2 m s<sup>&minus;1</sup>. Right is positive. Find the velocity of B after the collision.</p>
+      <ol class="steps"><li>{m:u_A=6}, {m:u_B=1}, {m:v_A=2}.</li><li>{m:v_B-2=0.4*(6-1)=2}.</li><li>{m:v_B=4} metres per second.</li></ol>
+      <p>Check with the speeds: approach {m:6-1=5}, separation {m:4-2=2}, and {m:frac(2, 5)=0.4}. Momentum agrees too: {m:3*6+4*1=22} before and {m:3*2+4*4=22} after.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: head-on</h3>
+      <p>Particle A, of mass 1.3 kg, moves right at 4 m s<sup>&minus;1</sup>. Particle B, of mass 1.4 kg, moves left at 5 m s<sup>&minus;1</sup>. The coefficient of restitution is 0.5. After the collision B moves right at 1.5 m s<sup>&minus;1</sup>. Right is positive. Find the velocity of A after the collision.</p>
+      <ol class="steps"><li>{m:u_A=4}, {m:u_B=-5}, {m:v_B=1.5}.</li><li>{m:1.5-v_A=0.5*(4-(-5))=4.5}.</li><li>{m:v_A=1.5-4.5=-3} metres per second.</li></ol>
+      <p>A moves left at 3 metres per second. Check: approach {m:4+5=9}, separation {m:3+1.5=4.5}, and {m:frac(4.5, 9)=0.5}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it: the same way</h3>
+      <p>Particle A, of mass 2 kg, moves right at 8 m s<sup>&minus;1</sup> and catches particle B, of mass 3 kg, which moves right at 2 m s<sup>&minus;1</sup>. The coefficient of restitution is 0.25. After the collision A moves right at 3.5 m s<sup>&minus;1</sup>. Right is positive. Find the velocity of B.</p>
+      <ol class="steps"><li>{m:u_A-u_B=8-2=}<span class="blank" data-answers="6">___</span>.</li><li>{m:v_B-3.5=0.25*6=}<span class="blank" data-answers="1.5">___</span>.</li><li>{m:v_B=}<span class="blank" data-answers="5">___</span> metres per second.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:u_A-u_B=6}, {m:v_B-3.5=1.5}, so {m:v_B=5} metres per second. Momentum: {m:2*8+3*2=22} and {m:2*3.5+3*5=22}.</p></details>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it: head-on</h3>
+      <p>Particle A, of mass 5 kg, moves right at 3 m s<sup>&minus;1</sup>. Particle B, of mass 4 kg, moves left at 6 m s<sup>&minus;1</sup>. The coefficient of restitution is 0.4. After the collision B moves right at 1 m s<sup>&minus;1</sup>. Right is positive. Find the velocity of A.</p>
+      <ol class="steps"><li>{m:u_A-u_B=3-(-6)=}<span class="blank" data-answers="9">___</span>.</li><li>{m:1-v_A=0.4*9=}<span class="blank" data-answers="3.6">___</span>.</li><li>{m:v_A=}<span class="blank" data-answers="-2.6">___</span> metres per second.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:u_A-u_B=9}, {m:1-v_A=3.6}, so {m:v_A=-2.6}: A moves left at 2.6 metres per second. Momentum: {m:5*3+4*(-6)=-9} and {m:5*(-2.6)+4*1=-9}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the restitution equation with signs</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">Particle A moves right at 5 m s<sup>&minus;1</sup> and particle B moves left at 2 m s<sup>&minus;1</sup>. The coefficient of restitution is 0.5. Right is positive. Which restitution equation is correct?</p>
+      <ul class="options">
+        <li data-correct>{m:v_B-v_A=0.5(5-(-2))}</li>
+        <li data-why="B moves left, so its velocity before is &minus;2, not 2. This equation uses the difference of the speeds, but they move towards each other.">{m:v_B-v_A=0.5(5-2)}</li>
+        <li data-why="The order must swap between the sides: after, B minus A; before, A minus B. This equation keeps the same order on both sides, so its sign is wrong.">{m:v_B-v_A=0.5(-2-5)}</li>
+      </ul>
+      <ol class="ladder"><li>Write {m:u_A} and {m:u_B} with their signs.</li><li>After: B minus A. Before: A minus B.</li></ol>
+      <div class="solution"><p>{m:u_A=5} and {m:u_B=-2}, so {m:v_B-v_A=0.5(u_A-u_B)=0.5(5-(-2))}.</p></div>
+    </div>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">Two particles of equal mass move right. A, at 11 metres per second, catches B, at 6 metres per second. The coefficient of restitution is 0.6, and after the collision A moves right at 7 metres per second. Right is positive. Find the velocity of B after the collision, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write {m:v_B-v_A=e(u_A-u_B)} with the numbers.</li><li>Solve for {m:v_B}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That uses the wrong order on one side, so B comes out behind A and slower: A would pass through it. After: B minus A; before: A minus B.</li>
+      </ul>
+      <div class="solution"><p>{m:v_B-7=0.6*(11-6)=3}, so {m:v_B=10} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="-1" data-mode="value">
+      <p class="qtext">Particle A, of mass 5 kilograms, moves right at 7 metres per second. Particle B, of mass 8 kilograms, moves left at 3 metres per second. The coefficient of restitution is 0.3. After the collision B moves right at 2 metres per second. Right is positive. Find the velocity of A after the collision, in metres per second, with its sign. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>B moves left before, so {m:u_B} is negative.</li><li>Write {m:2-v_A=e(u_A-u_B)} and solve for {m:v_A}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.8">That uses 4 for the speed of approach. They move towards each other, so {m:u_A-u_B=7-(-3)}.</li>
+      </ul>
+      <div class="solution"><p>{m:2-v_A=0.3*(7-(-3))=3}, so {m:v_A=-1} metre per second. A moves left at 1 metre per second.</p></div>
+    </div>
+    <div class="q" data-answers="0.4" data-mode="value">
+      <p class="qtext">Particle A moves right at 9 metres per second and catches particle B, which moves right at 4 metres per second. After the collision A moves right at 6 metres per second and B at 8 metres per second. Right is positive. Find the coefficient of restitution. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:v_B-v_A} and {m:u_A-u_B}.</li><li>{m:e} is the first divided by the second.</li></ol>
+      <ul class="wrong">
+        <li data-if="-0.4">That keeps the same order on both sides, so it comes out negative. After: B minus A; before: A minus B.</li>
+      </ul>
+      <div class="solution"><p>{m:e=frac(8-6, 9-4)=frac(2, 5)=0.4}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Two particles of equal mass move right along a line, with A in front. B, behind, moves at 6 metres per second and catches A, which moves at 2 metres per second. The coefficient of restitution is 0.5, and after the collision A moves right at 5 metres per second. Right is positive. Find the velocity of B after the collision, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The law {m:v_B-v_A=e(u_A-u_B)} holds whichever particle is in front. Put in the four velocities with their signs.</li><li>Here {m:u_A-u_B} is negative. Solve for {m:v_B}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">That puts B in front of A and faster after the collision, but B is behind: it would have passed through A. Keep the law as it is, {m:v_B-v_A=e(u_A-u_B)}, with {m:u_A=2} and {m:u_B=6}.</li>
+      </ul>
+      <div class="solution"><p>{m:v_B-5=0.5*(2-6)=-2}, so {m:v_B=3} metres per second. B, behind, is now slower than A, so the gap opens.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>4. Two equations, two unknowns</h2>
+    <p><b>An example first.</b> A, of mass 2 kg, moves right at 6 metres per second and hits B, of mass 1 kg, which is at rest. {m:e=0.5}. Both velocities after are unknown, so two equations are needed. Right is positive for both. Momentum: {m:2*6+1*0=2 v_A+v_B}, so {m:2 v_A+v_B=12}. Restitution: {m:v_B-v_A=0.5*(6-0)=3}. Take the second from the first: {m:3 v_A=9}, so {m:v_A=3} and {m:v_B=6}.</p>
+    <table class="data-table"><caption>The velocity table for this collision (right positive, in metres per second)</caption><thead><tr><th scope="col">Particle</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody>
+      <tr><th scope="row">A (2 kg)</th><td>6</td><td>3</td></tr>
+      <tr><th scope="row">B (1 kg)</th><td>0</td><td>6</td></tr>
+    </tbody></table>
+    <p>Read the table back. B is in front and faster after, so the particles move apart. The separation, 3, is half the approach, 6. And kinetic energy fell, from {m:frac(1, 2)*2*6^2=36} J to {m:frac(1, 2)*2*3^2+frac(1, 2)*1*6^2=27} J.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a direct collision has two unknowns and two equations, both written with the same positive direction:</p>
+      <p>{md:m_A u_A+m_B u_B=m_A v_A+m_B v_B} and {md:v_B-v_A=e(u_A-u_B)}</p>
+      <ul class="tick">
+        <li>Momentum alone cannot decide the collision; restitution is the second equation. Solve the pair as simultaneous equations.</li>
+        <li>Mixing directions breaks it: if right is positive in one equation and left in the other, the answers are wrong even though each equation looks fine.</li>
+        <li>Then check the answer is possible: the particle in front must not be slower than the one behind after the collision (they cannot pass through each other), {m:e} must be between 0 and 1, and the kinetic energy must not go up.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:restitution-at-rest}<figcaption>A strikes B, which is at rest. Both velocities after are drawn in the positive direction.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a moving particle strikes one at rest</h3>
+      <p>Particle A, of mass 3 kg, moves right at 5 m s<sup>&minus;1</sup> and hits particle B, of mass 2 kg, which is at rest. The coefficient of restitution is 0.4. Right is positive. Find the velocities of A and B after the collision.</p>
+      <ol class="steps"><li>Momentum: {m:3*5+2*0=3 v_A+2 v_B}, so {m:3 v_A+2 v_B=15}.</li><li>Restitution: {m:v_B-v_A=0.4*(5-0)=2}, so {m:v_B=v_A+2}.</li><li>Substitute: {m:3 v_A+2(v_A+2)=15}, so {m:5 v_A=11} and {m:v_A=2.2}; then {m:v_B=4.2} metres per second.</li></ol>
+      <table class="data-table"><caption>Velocity table (right positive, m s<sup>&minus;1</sup>)</caption><thead><tr><th scope="col">Particle</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody>
+        <tr><th scope="row">A</th><td>5</td><td>2.2</td></tr>
+        <tr><th scope="row">B</th><td>0</td><td>4.2</td></tr>
+      </tbody></table>
+      <p>Check: B is in front and faster after; the separation {m:4.2-2.2=2} is 0.4 of the approach, 5.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: head-on</h3>
+      <p>Particle A, of mass 2 kg, moves right at 4 m s<sup>&minus;1</sup>. Particle B, of mass 3 kg, moves left at 2 m s<sup>&minus;1</sup>. The coefficient of restitution is 0.5. Right is positive. Find the velocities of A and B after the collision.</p>
+      <ol class="steps"><li>Momentum: {m:2*4+3*(-2)=2 v_A+3 v_B}, so {m:2 v_A+3 v_B=2}.</li><li>Restitution: {m:v_B-v_A=0.5*(4-(-2))=3}, so {m:v_B=v_A+3}.</li><li>{m:2 v_A+3(v_A+3)=2}, so {m:5 v_A=-7}, {m:v_A=-1.4} and {m:v_B=1.6} metres per second.</li></ol>
+      <table class="data-table"><caption>Velocity table (right positive, m s<sup>&minus;1</sup>)</caption><thead><tr><th scope="col">Particle</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody>
+        <tr><th scope="row">A</th><td>4</td><td>&minus;1.4</td></tr>
+        <tr><th scope="row">B</th><td>&minus;2</td><td>1.6</td></tr>
+      </tbody></table>
+      <p>Both particles turn round. A moves left at 1.4 metres per second and B right at 1.6.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an answer the checks catch</h3>
+      <p>Particle A, of mass 1 kg, moves right at 6 m s<sup>&minus;1</sup> and hits particle B, of mass 2 kg, which is at rest. {m:e=0.5}. A student writes restitution as {m:v_B-v_A=0.5*(0-6)=-3}, solves it with momentum, {m:v_A+2 v_B=6}, and gets {m:v_A=4} and {m:v_B=1}.</p>
+      <ol class="steps"><li>Velocity table: A goes from 6 to 4, B from 0 to 1, both to the right.</li><li>Check: B is in front of A, but after the collision A (4) is faster than B (1). A would pass straight through B. The answer is impossible.</li><li>The slip: the order of subtraction is the same on both sides. Correctly, {m:v_B-v_A=0.5*(6-0)=3}, so {m:v_A+2(v_A+3)=6}, {m:v_A=0} and {m:v_B=3} metres per second.</li></ol>
+      <p>The correct answer passes every check: B is in front and faster, and the kinetic energy fell from 18 J to 9 J.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Particle A, of mass 4 kg, moves right at 3 m s<sup>&minus;1</sup>. Particle B, of mass 2 kg, moves left at 3 m s<sup>&minus;1</sup>. The coefficient of restitution is 0.25. Right is positive. Find the velocities of A and B after the collision.</p>
+      <ol class="steps"><li>Momentum: the total before is {m:4*3+2*(-3)=}<span class="blank" data-answers="6">___</span>, and the total after is {m:4 v_A+2 v_B}.</li><li>Restitution: {m:v_B-v_A=0.25*(3-(-3))=}<span class="blank" data-answers="1.5">___</span>.</li><li>{m:4 v_A+2(v_A+1.5)=6}, so {m:v_A=}<span class="blank" data-answers="0.5">___</span> and {m:v_B=}<span class="blank" data-answers="2">___</span> metres per second.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>Total momentum {m:6}; {m:v_B-v_A=1.5}; {m:6 v_A=3}, so {m:v_A=0.5} and {m:v_B=2}. B is in front and faster after, and the separation 1.5 is a quarter of the approach 6.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: two equations, two unknowns</h2>
+    <div class="q" data-answers="6.4" data-mode="value">
+      <p class="qtext">Particle A, of mass 2 kilograms, moves right at 10 metres per second and hits particle B, of mass 3 kilograms, which is at rest. The coefficient of restitution is 0.6. Right is positive. Find the velocity of B after the collision, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write the momentum equation and the restitution equation, both with right positive.</li><li>Use restitution to write {m:v_A} in terms of {m:v_B}, and substitute into momentum.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That is {m:e} times A&rsquo;s speed, as if {m:e} applied to one particle. Restitution is about both: {m:v_B-v_A=e(u_A-u_B)}.</li>
+        <li data-if="1.6">That uses the wrong order of subtraction on one side, so B ends up slower than A, in front of it. After: B minus A; before: A minus B.</li>
+      </ul>
+      <div class="solution"><p>{m:2 v_A+3 v_B=20} and {m:v_B-v_A=6}. So {m:2(v_B-6)+3 v_B=20}, {m:5 v_B=32} and {m:v_B=6.4} metres per second (and {m:v_A=0.4}).</p></div>
+    </div>
+    <div class="q" data-answers="-0.2" data-mode="value">
+      <p class="qtext">Particle A, of mass 2 kilograms, moves right at 7 metres per second. Particle B, of mass 3 kilograms, moves left at 1 metre per second. The coefficient of restitution is 0.5. Right is positive. Find the velocity of A after the collision, in metres per second, with its sign. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>B moves left, so {m:u_B} is negative in both equations.</li><li>Write {m:v_B=v_A+e(u_A-u_B)} and substitute into the momentum equation.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.2">That has the right size but the wrong sign. A&rsquo;s velocity is drawn to the right, so a negative answer means A moves left.</li>
+      </ul>
+      <div class="solution"><p>Momentum: {m:2*7+3*(-1)=11=2 v_A+3 v_B}. Restitution: {m:v_B-v_A=0.5*8=4}. So {m:2 v_A+3(v_A+4)=11}, {m:5 v_A=-1} and {m:v_A=-0.2} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="0.5" data-mode="value">
+      <p class="qtext">Two particles each of mass 0.4 kilograms lie on a smooth table. A moves at 5 metres per second and hits B, which is at rest. The coefficient of restitution is 0.8. Take A&rsquo;s direction as positive. Find the velocity of A after the collision, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Equal masses: the momentum equation becomes {m:v_A+v_B=5}.</li><li>Restitution gives {m:v_B-v_A}. Take one equation from the other.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That is {m:e} times A&rsquo;s speed, as if {m:e} applied to one particle. Use the two equations together.</li>
+      </ul>
+      <div class="solution"><p>{m:v_A+v_B=5} and {m:v_B-v_A=0.8*5=4}. Taking away: {m:2 v_A=1}, so {m:v_A=0.5} metres per second (and {m:v_B=4.5}).</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">B is in front of A on a line, and right is positive. A student solves a collision and gets {m:v_A=4} and {m:v_B=2}, both to the right. What is wrong?</p>
+      <ul class="options">
+        <li data-correct>A would be faster than B, which is in front of it, so A would pass through B</li>
+        <li data-why="Both particles can move the same way after a collision. The trouble is which one is faster.">Two particles cannot move the same way after a collision</li>
+        <li data-why="The speeds can be anything that passes the checks. The trouble is that the particle behind is faster than the one in front.">The velocities should add up to the speed before</li>
+      </ul>
+      <ol class="ladder"><li>Which particle is in front after the collision?</li><li>Compare the speed of the one behind with the speed of the one in front.</li></ol>
+      <div class="solution"><p>After the collision the one in front, B, must be at least as fast as A. Here A is faster, so A would pass through B: the answer is impossible, and the restitution equation was probably written in the wrong order.</p></div>
+    </div>
+    <div class="q" data-answers="4.4" data-mode="value">
+      <p class="qtext">Particle A, of mass 4 kilograms, moves right at 2 metres per second. Particle B, of mass 1 kilogram, moves left at 4 metres per second. The coefficient of restitution is 0.75. Right is positive. Find the velocity of B after the collision, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write both equations with right positive, so {m:u_B=-4}.</li><li>Write {m:v_A} from restitution in terms of {m:v_B}, substitute into momentum, and solve.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.2">That uses the speeds without signs. B moves left, so {m:u_B=-4}: its momentum is negative and the speed of approach is a sum.</li>
+      </ul>
+      <div class="solution"><p>Momentum: {m:4*2+1*(-4)=4=4 v_A+v_B}. Restitution: {m:v_B-v_A=0.75*6=4.5}. So {m:4 v_A+v_A+4.5=4}, {m:v_A=-0.1} and {m:v_B=4.4} metres per second.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>5. Perfectly elastic and perfectly inelastic collisions</h2>
+    <p><b>An example first.</b> Two steel balls, each of mass 1 kg, hang side by side. A swings in at 3 metres per second and hits B, at rest. With {m:e=1}: momentum {m:v_A+v_B=3} and restitution {m:v_B-v_A=3}. So {m:v_B=3} and {m:v_A=0}: A stops dead and B leaves at A&rsquo;s speed, which is what a Newton&rsquo;s cradle does. Kinetic energy is {m:frac(1, 2)*1*3^2=4.5} J before and after.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the two ends of the range of {m:e} are special.</p>
+      <ul class="tick">
+        <li>{m:e=1}: {term:perfectly-elastic|perfectly elastic}. The bodies separate as fast as they approached, and no kinetic energy is lost.</li>
+        <li>{m:e=0}: perfectly inelastic. The speed of separation is zero, so {m:v_B=v_A}: the bodies move on together, as particles that coalesce.</li>
+        <li>{m:0<e<1}: an {term:inelastic|inelastic} collision. The bodies separate, and some kinetic energy is lost.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:restitution-cradle}<figcaption>Two equal balls with {m:e=1}. A stops and B moves off at A&rsquo;s speed: approach and separation are both 3 metres per second.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a perfectly elastic collision</h3>
+      <p>Particle A, of mass 3 kg, moves right at 4 m s<sup>&minus;1</sup> and hits particle B, of mass 1 kg, which is at rest. The collision is perfectly elastic. Right is positive. Find the velocities after, and show that no kinetic energy is lost.</p>
+      <ol class="steps"><li>Momentum: {m:3 v_A+v_B=12}. Restitution with {m:e=1}: {m:v_B-v_A=4}.</li><li>{m:3 v_A+v_A+4=12}, so {m:v_A=2} and {m:v_B=6} metres per second.</li><li>{m:"KE"} before: {m:frac(1, 2)*3*4^2=24} J. After: {m:frac(1, 2)*3*2^2+frac(1, 2)*1*6^2=6+18=24} J.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a perfectly inelastic collision</h3>
+      <p>Particle A, of mass 5 kg, moves right at 2 m s<sup>&minus;1</sup>. Particle B, of mass 3 kg, moves left at 6 m s<sup>&minus;1</sup>. The coefficient of restitution is 0. Right is positive. Find their velocity after.</p>
+      <ol class="steps"><li>{m:e=0}, so {m:v_A=v_B=v}.</li><li>{m:5*2+3*(-6)=8 v}, so {m:8 v=-8} and {m:v=-1} metre per second.</li></ol>
+      <p>They move left together at 1 metre per second. Kinetic energy falls from 64 J to 4 J.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Particle A, of mass 4 kg, moves right at 3 m s<sup>&minus;1</sup> and hits particle B, of mass 2 kg, which is at rest. The collision is perfectly elastic. Right is positive. Find the velocities after, and the kinetic energy after.</p>
+      <ol class="steps"><li>{m:4 v_A+2 v_B=12} and {m:v_B-v_A=3}, so {m:6 v_A=6} and {m:v_A=}<span class="blank" data-answers="1">___</span>.</li><li>{m:v_B=}<span class="blank" data-answers="4">___</span> metres per second.</li><li>{m:"KE"} after: {m:frac(1, 2)*4*1^2+frac(1, 2)*2*4^2=}<span class="blank" data-answers="18">___</span> J.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:v_A=1}, {m:v_B=4}, and the kinetic energy after is {m:2+16=18} J, the same as before, {m:frac(1, 2)*4*3^2=18} J.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: perfectly elastic and perfectly inelastic</h2>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Particle A, of mass 6 kilograms, moves at 4 metres per second and hits particle B, of mass 2 kilograms, which is at rest. The coefficient of restitution is 0. Find their speed after the collision, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>With {m:e=0} the speed of separation is zero, so they move together.</li><li>Divide the total momentum by the total mass.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">That divides by the mass of B only. With {m:e=0} both move on together, so divide by the total mass.</li>
+      </ul>
+      <div class="solution"><p>{m:6*4=(6+2) v}, so {m:v=3} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="-4" data-mode="value">
+      <p class="qtext">Two particles of equal mass lie on a smooth table. A moves right at 7 metres per second and B moves left at 4 metres per second. They collide head-on and the collision is perfectly elastic. Right is positive. Find the velocity of A after the collision, in metres per second, with its sign. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write the momentum equation and the restitution equation with {m:e=1}. B moves left, so its velocity before is negative.</li><li>The masses are equal, so they cancel from the momentum equation. Add or subtract the two equations.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.5">That shares the momentum out as if they moved together. That is {m:e=0}; here {m:e=1}.</li>
+        <li data-if="4">That has the right size but the wrong sign. A is drawn moving right, so a negative answer means it moves left.</li>
+      </ul>
+      <div class="solution"><p>{m:v_A+v_B=7+(-4)=3} and {m:v_B-v_A=7-(-4)=11}, so {m:v_B=7} and {m:v_A=-4}: the particles swap velocities, and A moves left at 4 metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="-2" data-mode="value">
+      <p class="qtext">Particle A, of mass 1 kilogram, moves right at 4 metres per second and hits particle B, of mass 3 kilograms, which is at rest. The collision is perfectly elastic. Right is positive. Find the velocity of A after the collision, in metres per second, with its sign. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Momentum: {m:v_A+3 v_B} equals the total before. Restitution with {m:e=1}.</li><li>Write {m:v_B=v_A+4} and substitute.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That has the right size but the wrong sign. A bounces back off the heavier particle, so its velocity is negative.</li>
+      </ul>
+      <div class="solution"><p>{m:v_A+3 v_B=4} and {m:v_B=v_A+4}, so {m:4 v_A+12=4}, {m:v_A=-2} metres per second (and {m:v_B=2}).</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">After a direct collision, two particles move on with the same velocity. What is the coefficient of restitution?</p>
+      <ul class="options">
+        <li data-correct>Zero</li>
+        <li data-why="With e = 1 the particles separate as fast as they approached. Moving with the same velocity, they do not separate at all.">One</li>
+        <li data-why="It can be found: the speed of separation is zero, so e is zero divided by the speed of approach.">It cannot be found without the masses</li>
+      </ul>
+      <ol class="ladder"><li>Moving with the same velocity, how fast is the gap between them opening?</li><li>{m:e} is the speed of separation divided by the speed of approach.</li></ol>
+      <div class="solution"><p>The speed of separation is 0, so {m:e=0}: a perfectly inelastic collision.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">Particle A, of mass 2 kilograms, moves right at 6 metres per second. Particle B, of mass 4 kilograms, moves left at 1.5 metres per second. The coefficient of restitution is 0. Right is positive. Find their velocity after the collision, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>With {m:e=0} they move together. B&rsquo;s velocity before is negative.</li><li>Divide the total momentum by the total mass.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That takes B&rsquo;s momentum as positive. B moves left, so its momentum takes away from the total.</li>
+      </ul>
+      <div class="solution"><p>{m:2*6+4*(-1.5)=6=(2+4) v}, so {m:v=1} metre per second, to the right.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>6. Kinetic energy lost</h2>
+    <p><b>An example first.</b> In the worked example in lesson 4, A (3 kg) went from 5 to 2.2 metres per second and B (2 kg) from 0 to 4.2. Kinetic energy before: {m:frac(1, 2)*3*5^2=37.5} J. After: {m:frac(1, 2)*3*2.2^2+frac(1, 2)*2*4.2^2=7.26+17.64=24.9} J. The loss is {m:37.5-24.9=12.6} J, which goes into heat, sound and the squashing of the bodies.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the kinetic energy lost in a collision is the total kinetic energy before minus the total after.</p>
+      <ul class="tick">
+        <li>Work out each particle&rsquo;s {m:frac(1, 2) m v^2} on its own, with its own speed, and add.</li>
+        <li>Never {m:frac(1, 2) m(u-v)^2}: kinetic energy goes with the square of the speed, and the square of a difference is not the difference of the squares. For a wall the loss is {m:frac(1, 2) m(u^2-v^2)}.</li>
+        <li>The loss is never negative. If a calculation shows a gain, look for a slip, or an {m:e} bigger than 1.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:restitution-energy}<figcaption>The head-on collision from lesson 4. Both particles turn round.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a head-on collision</h3>
+      <p>In the head-on worked example of lesson 4, A (2 kg) went from 4 m s<sup>&minus;1</sup> to 1.4 m s<sup>&minus;1</sup> the other way, and B (3 kg) from 2 m s<sup>&minus;1</sup> to 1.6 m s<sup>&minus;1</sup> the other way. Find the kinetic energy lost.</p>
+      <ol class="steps"><li>Before: {m:frac(1, 2)*2*4^2+frac(1, 2)*3*2^2=16+6=22} J.</li><li>After: {m:frac(1, 2)*2*1.4^2+frac(1, 2)*3*1.6^2=1.96+3.84=5.8} J.</li><li>Lost: {m:22-5.8=16.2} J.</li></ol>
+      <p>The directions do not matter for kinetic energy: a speed squared is the same either way.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the football and the wall</h3>
+      <p>The football of lesson 2, of mass 0.45 kg, hit the wall at 12 m s<sup>&minus;1</sup> and rebounded at 6 m s<sup>&minus;1</sup>. Find the kinetic energy lost.</p>
+      <ol class="steps"><li>{m:frac(1, 2)*0.45*(12^2-6^2)=0.225*108=24.3} J.</li></ol>
+      <p>The wrong formula, {m:frac(1, 2)*0.45*(12-6)^2}, gives 8.1 J, a third of the true loss.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>In the faded example of lesson 4, A (4 kg) went from 3 m s<sup>&minus;1</sup> to 0.5 m s<sup>&minus;1</sup>, and B (2 kg) from 3 m s<sup>&minus;1</sup> the other way to 2 m s<sup>&minus;1</sup>. Find the kinetic energy lost.</p>
+      <ol class="steps"><li>Before: {m:frac(1, 2)*4*3^2+frac(1, 2)*2*3^2=}<span class="blank" data-answers="27">___</span> J.</li><li>After: {m:frac(1, 2)*4*0.5^2+frac(1, 2)*2*2^2=}<span class="blank" data-answers="4.5">___</span> J.</li><li>Lost: <span class="blank" data-answers="22.5">___</span> J.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:18+9=27} J before, {m:0.5+4=4.5} J after, so {m:22.5} J is lost.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: kinetic energy lost</h2>
+    <div class="q" data-answers="29.4" data-mode="value">
+      <p class="qtext">Particle A, of mass 2 kilograms, moves at 7 metres per second and hits particle B, of mass 5 kilograms, which is at rest. Afterwards A is at rest and B moves at 2.8 metres per second. Find the kinetic energy lost in the collision, in joules. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the total kinetic energy before and after, particle by particle.</li><li>Take the total after from the total before.</li></ol>
+      <ul class="wrong">
+        <li data-if="49">That is the kinetic energy before. B still has kinetic energy after the collision: take it away.</li>
+      </ul>
+      <div class="solution"><p>Before: {m:frac(1, 2)*2*7^2=49} J. After: {m:frac(1, 2)*5*2.8^2=19.6} J. Lost: {m:49-19.6=29.4} J.</p></div>
+    </div>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">A ball of mass 0.6 kilograms hits a fixed wall at 7 metres per second and rebounds at 3 metres per second. Find the kinetic energy lost, in joules. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the kinetic energy before and after, each with its own speed.</li><li>Subtract.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.8">That uses {m:frac(1, 2) m(u-v)^2}. Square each speed first, then subtract.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2)*0.6*(7^2-3^2)=0.3*40=12} J.</p></div>
+    </div>
+    <div class="q" data-answers="24" data-mode="value">
+      <p class="qtext">Particle A, of mass 3 kilograms, moves right at 6 metres per second. Particle B, of mass 1 kilogram, moves left at 2 metres per second. They collide and coalesce. Find the kinetic energy lost, in joules. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the common velocity after, from momentum, with B&rsquo;s velocity negative.</li><li>Find the kinetic energy before and after, and subtract.</li></ol>
+      <ul class="wrong">
+        <li data-if="32">That is the kinetic energy after. The loss is the kinetic energy before minus the kinetic energy after.</li>
+      </ul>
+      <div class="solution"><p>{m:3*6+1*(-2)=4 v}, so {m:v=4}. Before: {m:54+2=56} J. After: {m:frac(1, 2)*4*4^2=32} J. Lost: {m:24} J.</p></div>
+    </div>
+    <div class="q" data-answers="18" data-mode="value">
+      <p class="qtext">Particle A, of mass 1 kilogram, moves right at 8 metres per second and hits particle B, of mass 3 kilograms, which is at rest. The coefficient of restitution is 0.5. Find the kinetic energy lost, in joules. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find both velocities after, from momentum and restitution.</li><li>Find the kinetic energy before and after, and subtract.</li></ol>
+      <ul class="wrong">
+        <li data-if="14">That is the kinetic energy after. Take it from the kinetic energy before.</li>
+      </ul>
+      <div class="solution"><p>{m:v_A+3 v_B=8} and {m:v_B-v_A=4}, so {m:v_B=3} and {m:v_A=-1}. Before: {m:32} J. After: {m:frac(1, 2)*1*1^2+frac(1, 2)*3*3^2=0.5+13.5=14} J. Lost: {m:18} J.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A particle of mass {m:m} hits a fixed wall at speed {m:u} and rebounds at speed {m:v}. Which expression gives the kinetic energy lost?</p>
+      <ul class="options">
+        <li data-correct>{m:frac(1, 2) m u^2-frac(1, 2) m v^2}</li>
+        <li data-why="This squares the difference of the speeds. Kinetic energy goes with each speed squared, so square each speed first, then subtract.">{m:frac(1, 2) m(u-v)^2}</li>
+        <li data-why="Adding the speeds is right for the impulse, because the particle turns round, but not for kinetic energy, which does not depend on direction.">{m:frac(1, 2) m(u+v)^2}</li>
+      </ul>
+      <ol class="ladder"><li>Write the kinetic energy before and the kinetic energy after.</li><li>Subtract, and take out the common factor.</li></ol>
+      <div class="solution"><p>{m:frac(1, 2) m u^2-frac(1, 2) m v^2=frac(1, 2) m(u^2-v^2)}.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>7. Finding e, and conditions on e</h2>
+    <p><b>An example first.</b> A, of mass 4 kg, moves right at 5 metres per second and hits B, of mass 1 kg, at rest. Afterwards A moves right at 3.5. Momentum gives B: {m:4*5=4*3.5+v_B}, so {m:v_B=6}. Then {m:e=frac(6-3.5, 5-0)=frac(2.5, 5)=0.5}. Two speeds after and momentum are enough to find {m:e}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> to find {m:e}, find the velocities after (using momentum for any that is missing), then divide the speed of separation by the speed of approach. To find a condition on {m:e}, solve with {m:e} as a letter and ask when the answer has the sign you want.</p>
+      <ul class="tick">
+        <li>&ldquo;A turns round&rdquo; means {m:v_A<0}, with A&rsquo;s first direction positive. &ldquo;A is brought to rest&rdquo; means {m:v_A=0}.</li>
+        <li>A condition found this way must still sit inside {m:0<=e<=1}. If it cannot, that outcome is impossible.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:restitution-reverse}<figcaption>A strikes a heavier particle at rest. Whether A turns round depends on {m:e}.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a collision that stops A</h3>
+      <p>Particle A, of mass 3 kg, moves at 4 m s<sup>&minus;1</sup> and hits particle B, of mass 5 kg, which is at rest. A is brought to rest. Find {m:e}.</p>
+      <ol class="steps"><li>Momentum: {m:3*4=5 v_B}, so {m:v_B=2.4} metres per second.</li><li>Approach {m:4}, separation {m:2.4-0=2.4}.</li><li>{m:e=frac(2.4, 4)=0.6}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: when does A turn round?</h3>
+      <p>Particle A, of mass 2 kg, moves at speed {m:u} and hits particle B, of mass 5 kg, which is at rest. The coefficient of restitution is {m:e}. Take A&rsquo;s direction as positive. Find the range of values of {m:e} for which A turns round.</p>
+      <ol class="steps"><li>Momentum: {m:2u=2 v_A+5 v_B}. Restitution: {m:v_B-v_A=e u}, so {m:v_B=v_A+e u}.</li><li>{m:2u=2 v_A+5 v_A+5e u}, so {m:7 v_A=(2-5e) u} and {m:v_A=frac((2-5e) u, 7)}.</li><li>A turns round when {m:v_A<0}, so {m:2-5e<0} and {m:e>0.4}. With {m:e<=1}: {m:0.4<e<=1}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Particle A, of mass 3 kg, moves at speed {m:u} and hits particle B, of mass 4 kg, which is at rest. The coefficient of restitution is {m:e}. Find the least value that {m:e} must exceed for A to turn round.</p>
+      <ol class="steps"><li>{m:3u=3 v_A+4(v_A+e u)}, so <span class="blank" data-answers="7">___</span>{m:v_A=(3-4e) u}.</li><li>A turns round when {m:3-4e<0}, so {m:e>}<span class="blank" data-answers="0.75">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:7 v_A=(3-4e) u}, and {m:3-4e<0} gives {m:e>0.75}. With {m:e<=1}, A turns round when {m:0.75<e<=1}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: finding e, and conditions on e</h2>
+    <div class="q" data-answers="0.5" data-mode="value">
+      <p class="qtext">Particle A, of mass 5 kilograms, moves right at 6 metres per second. Particle B, of mass 3 kilograms, moves left at 2 metres per second. After the collision A moves right at 1.5 metres per second. Right is positive. Find the coefficient of restitution. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Use momentum to find B&rsquo;s velocity after.</li><li>Find the speed of approach and the speed of separation, and divide.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That takes the speed of approach as a difference. A and B move towards each other, so the speed of approach is a sum.</li>
+      </ul>
+      <div class="solution"><p>{m:5*6+3*(-2)=24=5*1.5+3 v_B}, so {m:v_B=5.5}. Approach {m:6+2=8}, separation {m:5.5-1.5=4}, so {m:e=0.5}.</p></div>
+    </div>
+    <div class="q" data-answers="0.25" data-mode="value">
+      <p class="qtext">Particle A, of mass 2 kilograms, moves at 5 metres per second and hits particle B, of mass 8 kilograms, which is at rest. A is brought to rest by the collision. Find the coefficient of restitution. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>A stops, so all the momentum goes to B. Find B&rsquo;s speed.</li><li>Divide the speed of separation by the speed of approach.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That is the speed of approach divided by the speed of separation. Separation goes on the top.</li>
+      </ul>
+      <div class="solution"><p>{m:2*5=8 v_B}, so {m:v_B=1.25}. {m:e=frac(1.25, 5)=0.25}.</p></div>
+    </div>
+    <div class="q" data-answers="0.2" data-mode="value">
+      <p class="qtext">Particle A, of mass {m:m}, moves at speed {m:u} and hits particle B, of mass {m:5m}, which is at rest. The coefficient of restitution is {m:e}. A turns round. Find the least value that {m:e} must exceed. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write momentum and restitution with A&rsquo;s direction positive, and find {m:v_A} in terms of {m:e} and {m:u}.</li><li>A turns round when {m:v_A<0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That is the ratio of the masses the wrong way up. {m:v_A} is negative when {m:1-5e<0}.</li>
+      </ul>
+      <div class="solution"><p>{m:m u=m v_A+5m(v_A+e u)}, so {m:6 v_A=(1-5e) u}. {m:v_A<0} when {m:e>0.2}.</p></div>
+    </div>
+    <div class="q" data-answers="u(1+e)/4;(1+e)u/4;(u+eu)/4;(u+ue)/4;0.25u(1+e);0.25(1+e)u;0.25u+0.25eu" data-mode="value">
+      <p class="qtext">Particle A, of mass {m:m}, moves at speed {m:u} and hits particle B, of mass {m:3m}, which is at rest on a smooth table. The coefficient of restitution is {m:e}. Find the speed of B after the collision, in terms of {m:u} and {m:e}. Type it with the letters u and e.</p>
+      <ol class="ladder"><li>Momentum gives {m:v_A+3 v_B=u}. Restitution gives {m:v_B-v_A=e u}.</li><li>Add the two equations and divide by 4.</li></ol>
+      <ul class="wrong">
+        <li data-if="eu">That applies {m:e} to B alone, as if B left at {m:e} times A&rsquo;s speed. Use momentum and restitution together.</li>
+      </ul>
+      <div class="solution"><p>Adding: {m:4 v_B=u+e u}, so {m:v_B=frac(u(1+e), 4)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A student works out a collision and finds {m:e=1.25}. What should the student conclude?</p>
+      <ul class="options">
+        <li data-correct>There is a mistake: e cannot be more than 1, because the particles would gain kinetic energy</li>
+        <li data-why="A very bouncy collision has e close to 1, not above it. Above 1 the particles would separate faster than they approached and gain energy from nowhere.">The collision is very bouncy, so the answer is fine</li>
+        <li data-why="Momentum being conserved does not make every e possible. Any e above 1 means kinetic energy is gained, which no collision on this page can do.">Momentum is conserved, so any value of e is possible</li>
+      </ul>
+      <ol class="ladder"><li>What range must {m:e} lie in?</li><li>What would {m:e} greater than 1 say about the kinetic energy?</li></ol>
+      <div class="solution"><p>{m:e} must be between 0 and 1. A value of 1.25 would mean the particles separate faster than they approached, gaining kinetic energy. Look for a sign or an order of subtraction that has gone wrong.</p></div>
+    </div>
+  </div>
+</section>
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the speeds after back to e</h2>
+    <p>So far you have mostly started with {m:e} and found the speeds after. Now turn it round.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the masses, the velocities before and {m:e}, find the velocities after.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the velocities after, find {m:e}. From the fact that A is brought to rest, find the ratio of the masses. From a rebound speed and {m:e}, find the speed before.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> the two equations do not change; only the unknown does. When A hits B at rest and stops, momentum gives {m:m_A u=m_B v_B} and restitution gives {m:v_B=e u}, so {m:m_A=e m_B}.</p>
+      <ul class="tick">
+        <li>To find {m:e}: find every velocity after first, then divide separation by approach.</li>
+        <li>For &ldquo;A stops&rdquo;, the ratio {m:frac(m_A, m_B)} equals {m:e}, so A must be the lighter particle (or equal, when {m:e=1}).</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: e from the speeds after</h3>
+      <p>Particle A, of mass 4 kg, moves right at 3 m s<sup>&minus;1</sup>. Particle B, of mass 6 kg, moves left at 2 m s<sup>&minus;1</sup>. After the collision A moves left at 1.5 m s<sup>&minus;1</sup>. Right is positive. Find {m:e}.</p>
+      <ol class="steps"><li>Momentum: {m:4*3+6*(-2)=0=4*(-1.5)+6 v_B}, so {m:v_B=1}.</li><li>Approach {m:3+2=5}; separation {m:1+1.5=2.5}.</li><li>{m:e=frac(2.5, 5)=0.5}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the masses from &ldquo;A stops&rdquo;</h3>
+      <p>Particle A, of mass 2 kg, hits particle B, which is at rest. The coefficient of restitution is 0.4, and A is brought to rest. Find the mass of B.</p>
+      <ol class="steps"><li>{m:m_A=e m_B}, so {m:2=0.4 m_B}.</li><li>{m:m_B=5} kilograms.</li></ol>
+      <p>Check with a speed: if A moves at 10, B leaves at {m:0.4*10=4}, and momentum {m:2*10=5*4}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Particle A, of mass 1.5 kg, moves at 4 m s<sup>&minus;1</sup> and hits particle B, which is at rest. The coefficient of restitution is 0.75, and A is brought to rest. Find the mass of B.</p>
+      <ol class="steps"><li>B leaves at {m:e u=0.75*4=}<span class="blank" data-answers="3">___</span> metres per second.</li><li>Momentum: {m:1.5*4=3 m_B}, so {m:m_B=}<span class="blank" data-answers="2">___</span> kilograms.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:v_B=3}, and {m:6=3 m_B} gives {m:m_B=2} kilograms. Check: {m:frac(1.5, 2)=0.75=e}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="0.5" data-mode="value">
+      <p class="qtext">Particle A, of mass 2 kilograms, moves right at 6 metres per second. Particle B, of mass 3 kilograms, moves left at 4 metres per second. After the collision A moves left at 3 metres per second. Right is positive. Find the coefficient of restitution. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Use momentum to find B&rsquo;s velocity after.</li><li>They approach head-on and separate in opposite directions. Find both speeds and divide.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.5">That takes the speed of approach as the difference of the speeds. They move towards each other, so it is a sum.</li>
+      </ul>
+      <div class="solution"><p>{m:2*6+3*(-4)=0=2*(-3)+3 v_B}, so {m:v_B=2}. Approach {m:6+4=10}, separation {m:3+2=5}, {m:e=0.5}.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">Particle A, of mass 4.2 kilograms, hits particle B, which is at rest. The coefficient of restitution is 0.7, and A is brought to rest. Find the mass of B, in kilograms. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Momentum and restitution together give {m:m_A=e m_B}.</li><li>Solve for {m:m_B}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.94">That multiplies the mass of A by {m:e}. The rule is {m:m_A=e m_B}, so divide by {m:e}.</li>
+      </ul>
+      <div class="solution"><p>{m:4.2=0.7 m_B}, so {m:m_B=6} kilograms.</p></div>
+    </div>
+    <div class="q" data-answers="0.8" data-mode="value">
+      <p class="qtext">Particle A, of mass 2.4 kilograms, hits particle B, of mass 3 kilograms, which is at rest. A is brought to rest. Find the coefficient of restitution. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Momentum and restitution together give {m:m_A=e m_B}.</li><li>Divide the mass of A by the mass of B.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.25">That is the mass of B over the mass of A, which is more than 1. Divide the mass of A by the mass of B.</li>
+      </ul>
+      <div class="solution"><p>{m:e=frac(m_A, m_B)=frac(2.4, 3)=0.8}.</p></div>
+    </div>
+    <div class="q" data-answers="0.6" data-mode="value">
+      <p class="qtext">A ball hits a fixed wall at 7.5 metres per second and rebounds at 4.5 metres per second. Find the coefficient of restitution. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>For a wall, approach is the speed in and separation is the speed out.</li><li>Divide.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is the speed lost. The coefficient is a fraction: the speed out divided by the speed in.</li>
+      </ul>
+      <div class="solution"><p>{m:e=frac(4.5, 7.5)=0.6}.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">A ball rebounds from a fixed wall at 3.6 metres per second. The coefficient of restitution is 0.45. Find the speed at which it hit the wall, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The rebound speed is {m:e} times the speed in.</li><li>Divide the rebound speed by {m:e}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.62">That multiplies by {m:e}. The speed in is faster than the rebound, so divide by {m:e}.</li>
+      </ul>
+      <div class="solution"><p>{m:3.6=0.45 u}, so {m:u=8} metres per second.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ali says:</b> A moves right at 8 m s<sup>&minus;1</sup> and hits B, at rest, with {m:e=0.25}. Right is positive. He writes {m:v_B-v_A=0.25(0-8)=-2}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The order must swap between the sides: {m:v_B-v_A=0.25(8-0)=2}</li>
+        <li data-why="e is 0.25, as given. The slip is the order of subtraction before the collision.">He should have used e = 0.5</li>
+        <li data-why="B is at rest, so its velocity before is 0, as he wrote. The slip is the order of subtraction.">B&rsquo;s velocity before should be 8</li>
+      </ul>
+      <ol class="ladder"><li>After: B minus A. Before: which way round?</li><li>Check the sign of the speed of separation he would get.</li></ol>
+      <div class="solution"><p>The law is {m:v_B-v_A=e(u_A-u_B)}. With the same order on both sides, the separation comes out negative and B ends up behind and slower than A.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Beth says:</b> a ball of mass 0.2 kg hits a wall at 10 m s<sup>&minus;1</sup> and rebounds at 4 m s<sup>&minus;1</sup>. The kinetic energy lost is {m:frac(1, 2)*0.2*(10-4)^2=3.6} J. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She squared the difference of the speeds. The loss is {m:frac(1, 2)*0.2*(10^2-4^2)=8.4} J</li>
+        <li data-why="The speeds are subtracted, not added, for kinetic energy: KE does not depend on direction. The slip is squaring the difference instead of the speeds.">The speeds should have been added, as the ball turns round</li>
+        <li data-why="The half is right: kinetic energy is half the mass times the speed squared. The slip is where the square goes.">She should not have halved</li>
+      </ul>
+      <ol class="ladder"><li>Write the kinetic energy before and the kinetic energy after on their own.</li><li>Is {m:(10-4)^2} the same as {m:10^2-4^2}?</li></ol>
+      <div class="solution"><p>Before: {m:frac(1, 2)*0.2*100=10} J. After: {m:frac(1, 2)*0.2*16=1.6} J. Lost: 8.4 J.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Chen says:</b> A, of mass 1 kg, moves at 6 m s<sup>&minus;1</sup> and hits B, of mass 1 kg, at rest, with {m:e=0.5}. He says A moves on at {m:0.5*6=3} m s<sup>&minus;1</sup>, because {m:e} is how much of its speed it keeps. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:e} compares the speed of separation with the speed of approach. It needs both equations: {m:v_A=1.5} and {m:v_B=4.5}</li>
+        <li data-why="The coefficient applies to the gap between the particles, not to B&rsquo;s speed either.">{m:e} applies to B, so B moves at 3 m s<sup>&minus;1</sup></li>
+        <li data-why="With e = 0.5 the particles do separate. Moving together is the case e = 0.">They move together at 3 m s<sup>&minus;1</sup></li>
+      </ul>
+      <ol class="ladder"><li>What does {m:e} compare?</li><li>Write momentum and restitution, and solve.</li></ol>
+      <div class="solution"><p>{m:v_A+v_B=6} and {m:v_B-v_A=3}, so {m:v_A=1.5} and {m:v_B=4.5}. A keeps a quarter of its speed, not half.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dana says:</b> A moves right at 4 m s<sup>&minus;1</sup> and B moves left at 1 m s<sup>&minus;1</sup>. She writes momentum with right positive, {m:2*4+3*(-1)=2 v_A+3 v_B}, and restitution with left positive, {m:v_B-v_A=e(-4-1)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The two equations use different positive directions. Both must use the same one: {m:v_B-v_A=e(4-(-1))}</li>
+        <li data-why="Momentum is written correctly, with B&rsquo;s velocity negative. The slip is in the second equation.">B&rsquo;s velocity in the momentum equation should be positive</li>
+        <li data-why="Either direction can be positive, but it must be the same one in both equations.">Left must always be the positive direction</li>
+      </ul>
+      <ol class="ladder"><li>In each equation, which way is positive?</li><li>Can the unknowns {m:v_A} and {m:v_B} mean one thing in one equation and the opposite in the other?</li></ol>
+      <div class="solution"><p>{m:v_A} and {m:v_B} must mean the same in both equations, so one positive direction is used throughout. With right positive, restitution is {m:v_B-v_A=e(4-(-1))=5e}.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="3.8" data-mode="value">
+      <p class="qtext">Particle A, of mass 3 kilograms, moves right at 4 metres per second. Particle B, of mass 2 kilograms, moves left at 1 metre per second. The coefficient of restitution is 0.6. Right is positive. Find the velocity of B after the collision, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write the momentum and restitution equations with right positive.</li><li>Write {m:v_A=v_B-e(u_A-u_B)}, substitute and solve for {m:v_B}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.08">That uses {m:4-1} for the speed of approach. They move towards each other, so {m:u_A-u_B=4-(-1)}.</li>
+      </ul>
+      <div class="solution"><p>{m:3 v_A+2 v_B=12-2=10} and {m:v_B-v_A=0.6*5=3}. So {m:3(v_B-3)+2 v_B=10}, {m:5 v_B=19} and {m:v_B=3.8} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="5.1" data-mode="value">
+      <p class="qtext">A ball of mass 0.2 kilograms hits a fixed wall at 10 metres per second. The coefficient of restitution is 0.7. Find the kinetic energy lost in the impact, in joules. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the rebound speed.</li><li>Find the kinetic energy before and after, and subtract.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.9">That uses {m:frac(1, 2) m(u-v)^2}. Square each speed first, then subtract.</li>
+      </ul>
+      <div class="solution"><p>{m:v=0.7*10=7}. Lost: {m:frac(1, 2)*0.2*(10^2-7^2)=0.1*51=5.1} J.</p></div>
+    </div>
+    <div class="q" data-answers="18" data-mode="value">
+      <p class="qtext">Particle A, of mass 2 kilograms, moves at 9 metres per second and hits particle B, of mass 4 kilograms, which is at rest. The coefficient of restitution is 0.5. Find the magnitude of the impulse of A on B, in newton seconds. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find B&rsquo;s velocity after, from momentum and restitution.</li><li>The impulse on B is its change in momentum.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.5">That is B&rsquo;s speed after. The impulse is its mass times its change in velocity.</li>
+      </ul>
+      <div class="solution"><p>{m:2 v_A+4 v_B=18} and {m:v_B-v_A=4.5}, so {m:6 v_B=27} and {m:v_B=4.5} (and {m:v_A=0}). {m:I=4*4.5-4*0=18} N s.</p></div>
+    </div>
+    <div class="q" data-answers="2.97" data-mode="value">
+      <p class="qtext">A ball is dropped from rest from a height of 1.8 metres onto a horizontal floor. The coefficient of restitution is 0.5. Ignore air resistance and take {m:g=9.8}. Find the speed at which the ball leaves the floor, in metres per second, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the speed it hits the floor with, from {m:v^2=u^2+2as}.</li><li>Multiply by {m:e}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5.94">That is the speed it hits the floor with. The rebound speed is {m:e} times that.</li>
+      </ul>
+      <div class="solution"><p>{m:u=sqrt(2*9.8*1.8)=sqrt(35.28)=5.9397}, so {m:v=0.5*5.9397=2.9698}, which is 2.97 metres per second to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Two particles collide with {m:e=0.5}. Which statement is true?</p>
+      <ul class="options">
+        <li data-correct>Total momentum is conserved and some kinetic energy is lost</li>
+        <li data-why="Only a perfectly elastic collision, e = 1, keeps all the kinetic energy. With e = 0.5 some is lost.">Total momentum and total kinetic energy are both conserved</li>
+        <li data-why="Momentum is conserved whatever e is, as long as no outside force acts along the line during the collision.">Neither momentum nor kinetic energy is conserved</li>
+      </ul>
+      <ol class="ladder"><li>Does {m:e} change whether momentum is conserved?</li><li>For which value of {m:e} is no kinetic energy lost?</li></ol>
+      <div class="solution"><p>Momentum is conserved in every collision on this page. Kinetic energy is kept only when {m:e=1}; with {m:e=0.5} some is lost.</p></div>
+    </div>
+  </div>
+</section>
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement. Take g = 9.8 metres per second squared where it is needed, and give answers that use it to 3 significant figures.</p>
+    <h3>Question 1 (8 marks)</h3>
+    <p>Two particles A and B, each of mass {m:m}, lie on a smooth horizontal table. A moves at speed {m:u} and hits B, which is at rest. The coefficient of restitution between them is {m:e}. Take A&rsquo;s direction as positive.</p>
+    <div class="q" data-answers="u(1-e)/2;(1-e)u/2;(u-eu)/2;(u-ue)/2;0.5u(1-e);0.5(1-e)u;0.5u-0.5eu" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the velocity of A after the collision, in terms of {m:u} and {m:e}. Type it with the letters u and e, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Momentum, with the masses equal: {m:v_A+v_B=u}.</li><li>Restitution: {m:v_B-v_A=e u}. Take one equation from the other.</li></ol>
+      <ul class="wrong">
+        <li data-if="eu">That applies {m:e} to A alone. A&rsquo;s velocity comes from momentum and restitution together.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:v_A+v_B=u} and {m:v_B-v_A=e u}. Subtracting: {m:2 v_A=u-e u}, so {m:v_A=frac(u(1-e), 2)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for conservation of momentum, {m:m u=m v_A+m v_B}</li><li><b>M1</b> for Newton&rsquo;s law of restitution, {m:v_B-v_A=e u}, with the same positive direction</li><li><b>A1</b> for {m:v_A=frac(u(1-e), 2)}, u(1-e)/2</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="u(1+e)/2;(1+e)u/2;(u+eu)/2;(u+ue)/2;0.5u(1+e);0.5(1+e)u;0.5u+0.5eu" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the velocity of B after the collision, {m:v_B}, in terms of {m:u} and {m:e}. Type it with the letters u and e, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Use either equation from part (a), with the velocity of A found there.</li><li>Collect the terms over 2.</li></ol>
+      <ul class="wrong">
+        <li data-if="u(1-e)/2">That is A&rsquo;s velocity. B moves on faster than A: {m:v_B=v_A+e u}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:v_B=v_A+e u=frac(u-e u+2e u, 2)=frac(u(1+e), 2)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for using {m:v_B=v_A+e u} or {m:v_B=u-v_A} with part (a)</li><li><b>A1</b> for {m:v_B=frac(u(1+e), 2)}, u(1+e)/2</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.32" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Given that {m:e=0.6}, find the fraction of the kinetic energy that is lost in the collision. Type the answer exactly as a decimal, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Write the kinetic energy before and after, using parts (a) and (b), each as a multiple of {m:frac(1, 2) m u^2}.</li><li>The fraction lost is the loss divided by the kinetic energy before.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.68">That is the fraction kept. The fraction lost is 1 minus it.</li>
+      </ul>
+      <div class="solution">
+        <p>With {m:e=0.6}: {m:v_A=0.2u} and {m:v_B=0.8u}. KE after {m:=frac(1, 2) m u^2(0.2^2+0.8^2)=0.68*frac(1, 2) m u^2}. The fraction lost is {m:1-0.68=0.32}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the kinetic energy after, {m:frac(1, 2) m v_A^2+frac(1, 2) m v_B^2}, with {m:e=0.6} in parts (a) and (b)</li><li><b>M1</b> for (before minus after) divided by before</li><li><b>A1</b> for 0.32</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (8 marks)</h3>
+    <p>Particle A, of mass {m:m}, moves at speed {m:u} on a smooth horizontal surface and hits particle B, of mass {m:2m}, which is at rest. The coefficient of restitution between them is {m:e}. Take A&rsquo;s direction as positive.</p>
+    <div class="q" data-answers="u(1-2e)/3;(1-2e)u/3;(u-2eu)/3;(u-2ue)/3" data-mode="value" data-marks="4">
+      <p class="qtext"><b>(a)</b> [4 marks] Find {m:v_A}, the velocity of A after the collision, in terms of {m:e} and {m:u}. Type it with the letters u and e, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Write momentum, {m:m u=m v_A+2m v_B}, and restitution, {m:v_B-v_A=e u}.</li><li>Write {m:v_B=v_A+e u}, substitute and solve for {m:v_A}.</li></ol>
+      <ul class="wrong">
+        <li data-if="u(1+2e)/3">That has the wrong sign on the {m:e} term: restitution was written with the order of subtraction the same on both sides.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:u=v_A+2(v_A+e u)}, so {m:3 v_A=u-2e u} and {m:v_A=frac(u(1-2e), 3)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for conservation of momentum with the mass {m:2m}</li><li><b>M1</b> for Newton&rsquo;s law of restitution with the order correct</li><li><b>M1</b> for eliminating {m:v_B}</li><li><b>A1</b> for {m:v_A=frac(u(1-2e), 3)}, u(1-2e)/3</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.5" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] A turns round. Find the least value that {m:e} must exceed. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>A turns round when its velocity in part (a) is negative.</li><li>Solve {m:1-2e<0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is the ratio of the masses the wrong way up. Solve {m:1-2e<0} for {m:e}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:v_A<0} when {m:1-2e<0}, so {m:e>0.5}. With {m:e<=1}, A turns round when {m:0.5<e<=1}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:1-2e<0}</li><li><b>A1</b> for {m:e>0.5}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1.2mu;1.2um;6mu/5;6um/5" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Given that {m:e=0.8}, find the magnitude of the impulse of A on B, in terms of {m:m} and {m:u}. Type it with the letters m and u, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find B&rsquo;s velocity after, with {m:e=0.8}.</li><li>The impulse on B is its mass times its change in velocity.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.6mu">That uses the mass {m:m}. B&rsquo;s mass is {m:2m}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:v_A=frac(u(1-1.6), 3)=-0.2u}, so {m:v_B=v_A+0.8u=0.6u}. {m:I=2m*0.6u-0=1.2m u} N s.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:2m v_B} with {m:v_B} found using {m:e=0.8}</li><li><b>A1</b> for {m:1.2m u}</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (8 marks)</h3>
+    <p>Particle A, of mass 4 kg, moves at 2.5 m s<sup>&minus;1</sup> along a smooth horizontal floor towards particle B, of mass 1 kg, which is at rest. The coefficient of restitution between A and B is 0.6. After the collision B moves on and hits a fixed smooth wall at right angles; the coefficient of restitution between B and the wall is 0.5. Take A&rsquo;s first direction as positive.</p>
+    <figure class="qfig-lg">{fig:restitution-q-wall-after}</figure>
+    <div class="q" data-answers="3.2" data-mode="value" data-marks="4">
+      <p class="qtext"><b>(a)</b> [4 marks] Find the speed of B immediately after it is hit by A, in metres per second. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Write momentum and restitution for the collision between A and B.</li><li>Write {m:v_A=v_B-e(u_A-u_B)}, substitute and solve.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.5">That is {m:e} times A&rsquo;s speed, as if {m:e} applied to one particle. Use the two equations together.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:4 v_A+v_B=10} and {m:v_B-v_A=0.6*2.5=1.5}. So {m:4(v_B-1.5)+v_B=10}, {m:5 v_B=16} and {m:v_B=3.2} metres per second (and {m:v_A=1.7}).</p>
+        <ul class="markscheme"><li><b>M1</b> for conservation of momentum, {m:4*2.5=4 v_A+v_B}</li><li><b>M1</b> for restitution, {m:v_B-v_A=0.6*2.5}</li><li><b>M1</b> for solving the two together</li><li><b>A1</b> for 3.2</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1.6" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the speed of B immediately after it rebounds from the wall, in metres per second. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>B hits the wall at the speed from part (a).</li><li>The rebound speed is the wall&rsquo;s coefficient times that.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.92">That uses the coefficient between A and B. The wall has its own coefficient, 0.5.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:v=0.5*3.2=1.6} metres per second, away from the wall.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:v=e u} with {m:e=0.5} and the speed from part (a)</li><li><b>A1</b> for 1.6</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="3.84" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find the kinetic energy lost by B in its impact with the wall, in joules. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>B&rsquo;s speed before and after the wall are the answers to parts (a) and (b).</li><li>Use {m:frac(1, 2) m(u^2-v^2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.28">That uses {m:frac(1, 2) m(u-v)^2}. Square each speed first, then subtract.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(1, 2)*1*(3.2^2-1.6^2)=0.5*(10.24-2.56)=3.84} J.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(1, 2) m(u^2-v^2)} with B&rsquo;s mass and the speeds from parts (a) and (b)</li><li><b>A1</b> for 3.84</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (8 marks)</h3>
+    <p>A ball of mass 0.2 kg is dropped from rest from a height of 2 m above a horizontal floor. The coefficient of restitution between the ball and the floor is 0.7. Ignore air resistance and model the ball as a particle.</p>
+    <div class="q" data-answers="6.26" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the speed of the ball as it hits the floor, in metres per second, to 3 significant figures. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The ball falls with acceleration {m:g} from rest.</li><li>Use {m:v^2=u^2+2as} with {m:u=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="39.2">That is the speed squared. Take the square root.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:v^2=2*9.8*2=39.2}, so {m:v=6.2610}, which is 6.26 metres per second.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:v^2=u^2+2as} with {m:u=0}, {m:a=9.8} and {m:s=2}</li><li><b>A1</b> for 6.26</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.980" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the height the ball rises to after the bounce, in metres, to 3 significant figures. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The rebound speed is {m:e} times the speed from part (a).</li><li>Find the height at which that speed becomes zero, with {m:v^2=u^2+2as}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.4">That multiplies the height by {m:e}. It is the speed that is multiplied by {m:e}, and the height goes with the speed squared.</li>
+      </ul>
+      <div class="solution">
+        <p>Rebound speed {m:0.7*6.2610=4.3827}. {m:0=4.3827^2-2*9.8*h}, so {m:h=frac(19.208, 19.6)=0.9800}, which is 0.980 metres.</p>
+        <ul class="markscheme"><li><b>M1</b> for the rebound speed {m:0.7} times part (a), used in {m:v^2=u^2+2as}</li><li><b>A1</b> for 0.980</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2.13" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find the magnitude of the impulse of the floor on the ball, in newton seconds, to 3 significant figures. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The ball turns round, so take upwards as positive: its velocity goes from negative to positive.</li><li>The impulse is its mass times the change in velocity.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.376">That subtracts the speeds. The ball turns round, so the speeds add.</li>
+      </ul>
+      <div class="solution">
+        <p>Upwards positive: {m:I=0.2*4.3827-0.2*(-6.2610)=0.2*10.6437=2.1287} N s, which is 2.13 N s.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:m(v+u)} with the two speeds, or {m:m v-m u} with signs</li><li><b>A1</b> for 2.13</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2.00" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] Find the kinetic energy lost in the bounce, in joules, to 3 significant figures. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Use the speeds immediately before and immediately after the bounce, from parts (a) and (b).</li><li>The loss is the kinetic energy before minus the kinetic energy after, each with its own speed.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.353">That uses {m:frac(1, 2) m(u-v)^2}. Square each speed first, then subtract.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(1, 2)*0.2*(39.2-19.208)=0.1*19.992=1.9992} J, which is 2.00 J.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(1, 2) m(u^2-v^2)} with the speeds from parts (a) and (b)</li><li><b>A1</b> for 2.00</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Modelling assumptions</h2>
+    <p>Every answer on this page comes from a model: a simplified description of the real situation. Here is what each assumption means, and what changes if it fails.</p>
+    <ul class="tick">
+      <li><b>Particles, or smooth spheres that do not spin.</b> Each body is a point, or a sphere whose spin is ignored. A spinning ball can come off a wall faster along it or with a different angle, which a single number {m:e} cannot describe.</li>
+      <li><b>Direct impact.</b> The bodies move along the line joining their centres. If they meet off-centre, they move off in different directions, and the law is used along the line of centres only.</li>
+      <li><b>{m:e} is a constant for the pair of surfaces.</b> In reality {m:e} drops a little at high speeds and changes with temperature: a cold squash ball is much less bouncy. The model takes one value.</li>
+      <li><b>The impact is instantaneous.</b> The collision takes so short a time that the bodies do not move during it, and outside forces such as weight or friction have no time to act. This is why momentum is conserved between two particles and why a ball&rsquo;s weight is ignored at the instant it bounces.</li>
+      <li><b>A fixed wall does not move.</b> A wall or a floor is treated as having infinite mass, so it takes any impulse without moving. A light board that flexes would carry away some energy and the model would be wrong.</li>
+      <li><b>No air resistance.</b> A dropped ball reaches the floor and rises again with only gravity acting. With air resistance it would rise less high than {m:e^2 h}.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why momentum is not enough.</b> A direct collision has two unknown velocities after it, but conservation of momentum gives only one equation. Many pairs of velocities satisfy it, from the particles sticking together to the particles flying apart, so momentum alone does not decide what happens.</li>
+      <li><b>What does decide it.</b> How much the surfaces spring back. During the impact the bodies squash together and then push apart again, and some of the energy of the squash is lost. Experiments show that, for a given pair of surfaces, the speed at which they separate is a fixed fraction of the speed at which they approached. That fraction is {m:e}, and Newton&rsquo;s law of restitution is the second equation.</li>
+      <li><b>Why it is about the gap and not each particle.</b> Seen from one of the particles, the other comes in at the speed of approach and leaves at {m:e} times that. The wall case is the two-particle case seen from the wall: the wall does not move, so the speed of approach is the ball&rsquo;s speed and the speed of separation is its rebound speed. So {m:e} is always about the relative speed, never one particle&rsquo;s own speeds.</li>
+      <li><b>Why the signed form needs the order swapped.</b> With B in front, the gap closes at {m:u_A-u_B} (A catching B) and opens at {m:v_B-v_A} (B pulling away). Both are positive numbers in a real collision, so the equation {m:v_B-v_A=e(u_A-u_B)} has a positive number on each side.</li>
+      <li><b>Why {m:e} is at most 1.</b> With {m:e=1} the kinetic energy after equals the kinetic energy before (try it in Exam question 1: the fraction lost is {m:frac(1-e^2, 2)}, which is 0 when {m:e=1}). A value above 1 would give the bodies more kinetic energy than they had, from nowhere.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Writing the restitution equation with the same order on both sides, so the speed of separation has the wrong sign.</li>
+      <li>Applying {m:e} to one particle, as if A kept {m:e} of its speed or B left at {m:e} times A&rsquo;s speed.</li>
+      <li>Taking the speed of approach as a difference when the particles move towards each other: it is a sum.</li>
+      <li>Using right as positive in the momentum equation and left as positive in the restitution equation.</li>
+      <li>Finding the kinetic energy lost as {m:frac(1, 2) m(u-v)^2} instead of {m:frac(1, 2) m(u^2-v^2)}.</li>
+      <li>Accepting an answer without checking it: a particle behind going faster than the one in front, an {m:e} above 1, or a gain in kinetic energy all mean a slip.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Restitution is a model that many engineering dynamics modules use for impacts: designing sports equipment, reconstructing vehicle crashes, and simulating granular materials such as powders and grain, where millions of particles collide. Physics degrees often treat elastic collisions in particle physics and in the kinetic theory of gases, where {m:e=1} is the standard case. You may meet {m:e} again in computer game and animation physics.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="restitution">
+      <li><label><input type="checkbox"> find the speed of approach and the speed of separation, for particles moving the same way or towards each other</label></li>
+      <li><label><input type="checkbox"> use {m:v=e u} for a particle hitting a fixed wall or floor, and find the rebound height and the impulse</label></li>
+      <li><label><input type="checkbox"> write Newton&rsquo;s law of restitution with signs, {m:v_B-v_A=e(u_A-u_B)}, using one positive direction</label></li>
+      <li><label><input type="checkbox"> solve momentum and restitution together for both velocities after a collision</label></li>
+      <li><label><input type="checkbox"> check an answer: the particle in front is not slower, {m:e} is between 0 and 1, and kinetic energy is not gained</label></li>
+      <li><label><input type="checkbox"> describe perfectly elastic and perfectly inelastic collisions</label></li>
+      <li><label><input type="checkbox"> find the kinetic energy lost in a collision</label></li>
+      <li><label><input type="checkbox"> find {m:e} from the speeds, and a condition on {m:e} for a particle to turn round</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the map</a></p>
+  </div>
+</section>
+</main>

@@ -246,3 +246,16 @@ Every online game gives a clear, positive reaction when it is completed. For exa
 - **End of timer:** the game comes to a proper end when the timer runs out.
 - **Timers:** add 30, 60 and 90 second options.
 - **Typing:** the owner found the game surprisingly difficult to play by typing. Investigate what makes typing hard (the input, the answer format or the time pressure) before changing it.
+
+## Plan: "Explain it", the Feynman technique, in every course (owner, 17 Dec 2026)
+
+The plan is in [explain-it-plan.md](explain-it-plan.md). At the end of each topic, the student explains the big idea, either out loud to a friend, carer or parent, or as notes for their future self. They then check it against a model explanation and a short checklist, and each gap links back to the lesson that covers it. Notes stay on the device, and nothing is marked or sent anywhere. It needs `security-architect` and `security-engineer` first, because the notes are a child's own words. Pilot on five GCSE topics, then roll it out course by course. Waiting on the owner's priority call.
+
+## Plan: International GCSE and AQA Level 2 Further Maths (owner, 17 Dec 2026)
+
+The plan is in [igcse-further-gcse-plan.md](igcse-further-gcse-plan.md).
+1. A syllabus check, verified at source, of the Edexcel International GCSE (4MA1), Cambridge IGCSE (0580 and 0980) and AQA Level 2 Further Maths (8365) specifications. The codes are still to be confirmed.
+2. Fill the International GCSE gaps inside the GCSE book, labelled by qualification, and add a GCSE Boards page.
+3. Build a new short book for AQA Level 2 Further Maths.
+
+Owner decisions: whether to include Edexcel Further Pure (4PM1), the public names, and whether the International GCSE content goes in the GCSE book or a separate book. Waiting on the owner's priority call.

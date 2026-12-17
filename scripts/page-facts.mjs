@@ -8,7 +8,7 @@
 //   examBoards    html: what to say about the exam boards (after "Which exam boards need this?")
 //   calculator    { byHand: true } or { use: '<what to use it for>' }
 //   accuracyNotes (optional) html: a page's own sentences about accuracy, units and how to type an answer
-//   usesGravity   (optional, default true) false for a page where g never appears: the g sentences are left out
+//   usesGravity   (optional, default true) false for a page where no answer uses a value of g (the letter g may still appear, as a quantity): the g sentences are left out
 //   lessonAims    (optional) { <lesson number>: 'one line' } shown under that lesson's name in the roadmap
 // The page itself keeps only what is its own: the paragraphs between {page-facts} and {/page-facts} (which way is
 // positive, the letters, how to read the figures) are placed in the same box, above the accuracy line.

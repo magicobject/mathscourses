@@ -21,7 +21,7 @@ test.describe('the Further Pure book is public: linked from the home, Courses an
   test('only the home page, the Courses page and the A-level home page link to it, once each, to its home page; the sitemap lists its home page but no answer key', async ({ page }) => {
     const toBook = 'a[href*="further-pure"]';
     const linkedFrom: Record<string, string> = { '/index.html': 'courses/further-pure/', '/courses/': 'further-pure/', '/courses/a-level/': '../further-pure/' };
-    for (const sitePage of [...ALL_PAGES, { path: '/courses/' }, { path: '/courses/a-level/' }, { path: '/courses/further-statistics/' }, { path: '/404.html' }]) {
+    for (const sitePage of [...ALL_PAGES, { path: '/courses/' }, { path: '/courses/a-level/' }, { path: '/courses/further-statistics/' }, { path: '/courses/further-mechanics/' }, { path: '/404.html' }]) {
       await page.goto(sitePage.path);
       const expected = linkedFrom[sitePage.path];
       await expect(page.locator(toBook), `${sitePage.path} links to the Further Pure book`).toHaveCount(expected ? 1 : 0);
@@ -119,7 +119,7 @@ test.describe('the Further Pure hub', () => {
 
   test('the part links jump to their sections', async ({ page }) => {
     await page.goto('/courses/further-pure/');
-    for (const [name, id] of [['See the Part 1 topics', 'part-1'], ['Part 2', 'part-2'], ['Part 3', 'part-3'], ['Open the pyramid', 'pyramid']]) {
+    for (const [name, id] of [['See the Part 1 topics', 'part-1'], ['Part 2', 'part-2'], ['Part 3', 'part-3'], ['Open the map', 'pyramid']]) {
       await expect(page.getByRole('link', { name, exact: true })).toHaveAttribute('href', `#${id}`);
       await expect(page.locator(`section#${id}`)).toHaveCount(1);
     }

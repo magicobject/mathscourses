@@ -54,11 +54,11 @@ const ALGEBRA_KEYS = [
   ['next even number after 2n', 'n', (n) => 2 * n + 2],
   ['Factorise 6n + 6 completely', 'n', (n) => 6 * n + 6],
   ['odd number that comes after 2n + 5', 'n', (n) => 2 * n + 7],
-  ['Write n + (n + 1) + (n + 2) in its simplest form', 'n', (n) => n + (n + 1) + (n + 2)],
-  ['Four consecutive even numbers are 2n', 'n', (n) => 2 * n + (2 * n + 2) + (2 * n + 4) + (2 * n + 6)],
+  ['Write (n + 3) + (n + 4) + (n + 5) in its simplest form', 'n', (n) => (n + 3) + (n + 4) + (n + 5)],
+  ['Five consecutive even numbers are 2n', 'n', (n) => 2 * n + (2 * n + 2) + (2 * n + 4) + (2 * n + 6) + (2 * n + 8)],
   ['Expand and simplify (n + 4)^2 - (n - 2)^2', 'n', (n) => (n + 4) ** 2 - (n - 2) ** 2],
   ['Expand (2n + 1)^2', 'n', (n) => (2 * n + 1) ** 2],
-  ['Three consecutive odd numbers are 2n + 1, 2n + 3 and 2n + 5. Write their sum', 'n', (n) => (2 * n + 1) + (2 * n + 3) + (2 * n + 5)],
+  ['Four consecutive odd numbers are 2n + 1, 2n + 3, 2n + 5 and 2n + 7. Write their sum', 'n', (n) => (2 * n + 1) + (2 * n + 3) + (2 * n + 5) + (2 * n + 7)],
   ['Expand and simplify (n + 5)^2 - (n - 5)^2', 'n', (n) => (n + 5) ** 2 - (n - 5) ** 2],
   ['Four consecutive integers start at n', 'n', (n) => n + (n + 1) + (n + 2) + (n + 3)],
   ['Write x^2 + 3x + 1 in the form (x + p)^2 + q', 'x', (x) => x * x + 3 * x + 1],
@@ -140,10 +140,10 @@ const smallestNotPrime = (expression) => { for (let n = 1; n < 1000; n += 1) if 
 const solveLinearForInteger = (expression, target) => { for (let n = -200; n <= 200; n += 1) if (expression(n) === target) return n; return null; };
 
 const NUMERIC_KEYS = [
-  ['Find the smallest positive whole number n for which n^2 - n + 11 is not prime', () => smallestNotPrime((n) => n * n - n + 11)],
+  ['Find the smallest positive whole number n for which n^2 - n + 5 is not prime', () => smallestNotPrime((n) => n * n - n + 5)],
   ['Find the smallest positive whole number n for which n^2 + 1 is not prime', () => smallestNotPrime((n) => n * n + 1)],
   ['sum of three consecutive integers is 51. Find the smallest', () => solveLinearForInteger((n) => n + (n + 1) + (n + 2), 51)],
-  ['difference between the squares of two consecutive integers is 31. Find the larger', () => solveLinearForInteger((n) => (n + 1) ** 2 - n ** 2, 31) + 1],
+  ['difference between the squares of two consecutive integers is 53. Find the larger', () => solveLinearForInteger((n) => (n + 1) ** 2 - n ** 2, 53) + 1],
   ['sum of two consecutive odd numbers is 84. Find the larger', () => 2 * solveLinearForInteger((n) => (2 * n + 1) + (2 * n + 3), 84) + 3],
   ['(n - 1)^2 + k. Find the value of k', () => { const k = (n) => n * n - 2 * n + 9 - (n - 1) ** 2; return k(0); }],
 ];
@@ -188,6 +188,12 @@ const IDENTITIES = [
   ['(2n + 1) + (2n + 3) = 4(n + 1)', (n) => (2 * n + 1) + (2 * n + 3), (n) => 4 * (n + 1)],
   ['three consecutive odd numbers: 6n + 9 = 2(3n + 4) + 1', (n) => (2 * n + 1) + (2 * n + 3) + (2 * n + 5), (n) => 2 * (3 * n + 4) + 1],
   ['five consecutive integers: 5n + 10 = 5(n + 2)', (n) => n + (n + 1) + (n + 2) + (n + 3) + (n + 4), (n) => 5 * (n + 2)],
+  ['6n + 9 = 6n + 8 + 1', (n) => 6 * n + 9, (n) => 6 * n + 8 + 1],
+  ['(n + 3) + (n + 4) + (n + 5) = 3n + 12', (n) => (n + 3) + (n + 4) + (n + 5), (n) => 3 * n + 12],
+  ['five consecutive even numbers: 10n + 20', (n) => 2 * n + (2 * n + 2) + (2 * n + 4) + (2 * n + 6) + (2 * n + 8), (n) => 10 * n + 20],
+  ['four consecutive odd numbers: 8n + 16', (n) => (2 * n + 1) + (2 * n + 3) + (2 * n + 5) + (2 * n + 7), (n) => 8 * n + 16],
+  ['(2n + 5)^2 = 4n^2 + 20n + 25', (n) => (2 * n + 5) ** 2, (n) => 4 * n ** 2 + 20 * n + 25],
+  ['n^2 + 6n + 9 - n^2 + 2n - 1 = 8n + 8', (n) => n ** 2 + 6 * n + 9 - n ** 2 + 2 * n - 1, (n) => 8 * n + 8],
   // section 3
   ['(n + 3)^2 - (n - 1)^2 = 8(n + 1)', (n) => (n + 3) ** 2 - (n - 1) ** 2, (n) => 8 * (n + 1)],
   ['(n + 5)^2 - (n - 1)^2 = 12(n + 2)', (n) => (n + 5) ** 2 - (n - 1) ** 2, (n) => 12 * (n + 2)],
@@ -200,7 +206,7 @@ const IDENTITIES = [
   ['n^2 - 8n + 19 = (n - 4)^2 + 3', (n) => n ** 2 - 8 * n + 19, (n) => (n - 4) ** 2 + 3],
   ['n^2 + 6n + 14 = (n + 3)^2 + 5', (n) => n ** 2 + 6 * n + 14, (n) => (n + 3) ** 2 + 5],
   ['6x - x^2 - 10 = -(x - 3)^2 - 1', (x) => 6 * x - x ** 2 - 10, (x) => -((x - 3) ** 2) - 1],
-  ['8x - x^2 - 20 = -(x - 4)^2 - 4', (x) => 8 * x - x ** 2 - 20, (x) => -((x - 4) ** 2) - 4],
+  ['8x - x^2 - 23 = -(x - 4)^2 - 7', (x) => 8 * x - x ** 2 - 23, (x) => -((x - 4) ** 2) - 7],
   ['n^2 - 10n + 32 = (n - 5)^2 + 7', (n) => n ** 2 - 10 * n + 32, (n) => (n - 5) ** 2 + 7],
   ['n^2 - 6n + 11 = (n - 3)^2 + 2', (n) => n ** 2 - 6 * n + 11, (n) => (n - 3) ** 2 + 2],
   ['n^2 + 4n + 9 = (n + 2)^2 + 5', (n) => n ** 2 + 4 * n + 9, (n) => (n + 2) ** 2 + 5],
@@ -281,9 +287,14 @@ test('the counter-examples work: n^2 + n + 11 is prime for 0 to 9 and not at 10;
   assert.equal(6 * 0.5, 3); assert.ok(3 < 6);
   assert.equal(3 + 5, 8); assert.ok(isPrime(3) && isPrime(5) && !isPrime(8));
   assert.equal(6 + (-4), 2); assert.ok(2 < 6);
-  assert.ok(0.5 ** 2 < 0.5);
-  for (const wrong of [9, 15, 7]) assert.ok(wrong !== 2 && (wrong % 2 === 1), 'the other options are odd, so are not counter-examples to "all primes are odd"');
-  assert.ok(!isPrime(9) && !isPrime(15) && isPrime(7));
+  // the square root of 0.25 is 0.5, bigger than 0.25; the other options have a smaller square root
+  assert.equal(Math.sqrt(0.25), 0.5); assert.ok(Math.sqrt(0.25) > 0.25);
+  for (const fits of [4, 9, 100]) assert.ok(Math.sqrt(fits) < fits, `${fits} fits the claim`);
+  // 9 is odd, bigger than 1 and not prime; 7 and 13 are odd primes (they fit), and 2 is even (not covered)
+  assert.ok(9 % 2 === 1 && !isPrime(9)); assert.ok(isPrime(7) && isPrime(13)); assert.equal(2 % 2, 0);
+  // n^2 - n + 5 is 5, 7, 11, 17 for n = 1 to 4, all prime, and 25 = 5 x 5 at n = 5
+  assert.deepEqual([1, 2, 3, 4, 5].map((n) => n * n - n + 5), [5, 7, 11, 17, 25]);
+  assert.ok([5, 7, 11, 17].every(isPrime) && !isPrime(25));
 });
 
 test('the claim in the Spot the mistake set: the sum of two even numbers is even, and the consecutive-prime claim', () => {
@@ -314,16 +325,17 @@ test('the flip-it examples: 23, 24 and 25; 20, 22, 24 and 26; and the three chec
   assert.equal(23 + 24 + 25, 72); assert.equal(20 + 22 + 24 + 26, 92);
   assert.deepEqual([16, 17, 18].reduce((a, b) => a + b), 51);
   assert.equal(16 ** 2 - 15 ** 2, 31); assert.equal(41 + 43, 84);
+  assert.equal(27 ** 2 - 26 ** 2, 53); assert.equal(2 * 26 + 1, 53);
 });
 
 // ---------- the gap boxes in the worked examples ----------
 test('every gap in a faded example holds the value that makes the line true', () => {
   const gaps = [...html.matchAll(/<span class="blank" data-answers="([^"]*)">/g)].map((match) => match[1].split(';')[0]);
-  const expected = ['n+2', '3n+3', 'n+1', '4ab', '2ab+a+b', '2n+3', '4n+4', 'n+1', '12n+24', 'n+2', '2n+1', 'odd', '5', '5', '4', '-4', '1681', '41', '3', '180-a-b', 'a+b', 'AM', 'SSS', 'k/2', 'k/2', '8n+12', '10', '20'];
+  const expected = ['n+2', '3n+3', 'n+1', '4ab', '2ab+a+b', '2n+3', '4n+4', 'n+1', '12n+24', 'n+2', '2n+1', 'odd', '5', '5', '7', '-7', '1681', '41', '3', '180-a-b', 'a+b', 'AM', 'SSS', 'k/2', 'k/2', '8n+12', '10', '20'];
   assert.deepEqual(gaps, expected);
   // the arithmetic behind the numeric gaps
   assert.equal(1600 + 40 + 41, 1681); assert.equal(8 * 10 + 12, 92); assert.equal(2 * 10, 20); assert.equal(6 * 0.5, 3);
-  assert.equal(14 - 9, 5); assert.equal(20 - 16, 4);
+  assert.equal(14 - 9, 5); assert.equal(23 - 16, 7);
 });
 
 // ---------- wrong-answer messages name slips that really give the wrong value ----------
@@ -331,16 +343,19 @@ const SLIPS = [
   ['Expand and simplify (n + 2)^2. Type', ['n^2+4'], (n) => n * n + 4, 'squares each term'],
   ['Expand and simplify (n + 2)^2. Type', ['n^2+2n+4'], (n) => n * n + 2 * n + 4, 'forgets that two products make 4n'],
   ['odd number that comes after 2n + 5', ['2n+6'], (n) => 2 * n + 6, 'adds one'],
-  ['Write n + (n + 1) + (n + 2) in its simplest form', ['3n'], (n) => 3 * n, 'drops the 1 and 2'],
-  ['Write n + (n + 1) + (n + 2) in its simplest form', ['3n+2'], (n) => 3 * n + 2, 'adds the numbers wrongly'],
-  ['Four consecutive even numbers are 2n', ['8n+6'], (n) => 8 * n + 6, 'adds 6 instead of 12'],
+  ['Write (n + 3) + (n + 4) + (n + 5) in its simplest form', ['3n'], (n) => 3 * n, 'drops the 3, 4 and 5'],
+  ['Write (n + 3) + (n + 4) + (n + 5) in its simplest form', ['3n+9'], (n) => 3 * n + 4 + 5, 'adds only 4 and 5'],
+  ['Write (n + 3) + (n + 4) + (n + 5) in its simplest form', ['n+12'], (n) => n + 12, 'one n, not three'],
+  ['Five consecutive even numbers are 2n', ['10n+12'], (n) => 10 * n + 2 + 4 + 6, 'adds 2 + 4 + 6 and leaves out the 8'],
+  ['Five consecutive even numbers are 2n', ['10n'], (n) => 10 * n, 'drops the numbers'],
   // subtracting the bracket without changing the sign of -4n: n^2 + 8n + 16 - n^2 - 4n + 4
   ['Expand and simplify (n + 4)^2 - (n - 2)^2', ['4n+20'], (n) => (n * n + 8 * n + 16) - n * n - 4 * n + 4, 'does not change every sign'],
   // (n - 2)^2 written as n^2 - 4: n^2 + 8n + 16 - (n^2 - 4)
   ['Expand and simplify (n + 4)^2 - (n - 2)^2', ['8n+20'], (n) => (n * n + 8 * n + 16) - (n * n - 4), 'no middle term in (n - 2)^2'],
   ['Expand (2n + 1)^2', ['4n^2+1'], (n) => 4 * n * n + 1, 'no middle term'],
   ['Expand (2n + 1)^2', ['2n^2+4n+1'], (n) => 2 * n * n + 4 * n + 1, '(2n)^2 as 2n^2'],
-  ['Three consecutive odd numbers are 2n + 1, 2n + 3 and 2n + 5. Write their sum', ['6n+8'], (n) => 6 * n + 8, '1 + 3 + 5 as 8'],
+  ['Four consecutive odd numbers are 2n + 1, 2n + 3, 2n + 5 and 2n + 7. Write their sum', ['8n'], (n) => 8 * n, 'drops the numbers'],
+  ['Four consecutive odd numbers are 2n + 1, 2n + 3, 2n + 5 and 2n + 7. Write their sum', ['4n+16'], (n) => 4 * n + 16, 'n for each number, not 2n'],
   ['Expand and simplify (n + 5)^2 - (n - 5)^2', ['10n'], (n) => 10 * n, 'only one middle term'],
   ['Four consecutive integers start at n', ['4n+4'], (n) => 4 * n + 4, '1 + 2 + 3 as 4'],
 ];
@@ -407,8 +422,8 @@ test('the typed questions accept their listed spellings and the superscript form
   const question = findQuestion('Expand (2n + 1)^2');
   for (const typed of ['4n^2+4n+1', '4n²+4n+1', '4n^2 + 4n + 1', '1+4n+4n^2']) assert.ok(matches(typed, acceptedAnswers(question), 'exact', plain(stemOf(question))), typed);
   for (const typed of ['4n^2+1', '2n^2+4n+1', '4n^2+4n']) assert.ok(!matches(typed, acceptedAnswers(question), 'exact', plain(stemOf(question))), typed);
-  const sums = findQuestion('Four consecutive even numbers are 2n');
-  for (const typed of ['8n+12', '12+8n']) assert.ok(matches(typed, acceptedAnswers(sums), 'exact', plain(stemOf(sums))), typed);
+  const sums = findQuestion('Five consecutive even numbers are 2n');
+  for (const typed of ['10n+20', '20+10n']) assert.ok(matches(typed, acceptedAnswers(sums), 'exact', plain(stemOf(sums))), typed);
   const root = findQuadraticQuestion('Use this to solve x^2 - 10x + 21 = 0');
   for (const typed of ['3 and 7', '7 and 3', '3,7', '3 or 7']) assert.ok(matches(typed, acceptedAnswers(root), 'exact', plain(stemOf(root))), typed);
   for (const typed of ['3', '7', '-3 and -7', '3 and 5']) assert.ok(!matches(typed, acceptedAnswers(root), 'exact', plain(stemOf(root))), typed);
