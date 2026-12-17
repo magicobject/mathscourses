@@ -2,8 +2,8 @@
 // Builds the Games section (public/games/) for teachers: a Games page and the games it lists. scripts/build.mjs runs this
 // after the lesson starters. Each game is a page with a script in public/js/ and styles in public/css/games.css. See docs/starters.md.
 
-import { writeFileSync, mkdirSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import { writeFileSync, mkdirSync, readdirSync } from 'node:fs';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join } from 'node:path';
 import { NAV } from '../src/pages.config.mjs';
 import { buildWordBank, TOPIC_LABELS } from '../src/starters/word-bank.mjs';
@@ -25,7 +25,20 @@ const GAMES = [
   { slug: 'word-search', title: 'Maths word search', summary: 'A fresh word search of maths words every time, ready to print, with an answer sheet for the teacher.' },
 ];
 
-/** The "back to the starters" strip every game page starts with. */
+/**
+ * The puzzles: one file each in src/games/puzzles/, found here without a list, so a new puzzle touches only its own files.
+ * A file's default export is { id, order, title, summary, description, lead, howTo, teacher } (see docs/starters.md, "Puzzles").
+ * @typedef {{ id: string, order: number, title: string, pageTitle: string, summary: string, description: string, lead: string, howTo: string, teacher: string, css?: string, printable?: boolean }} PuzzlePage
+ */
+const puzzlesDir = join(root, 'src/games/puzzles');
+/** @type {PuzzlePage[]} */
+const PUZZLES = [];
+for (const name of readdirSync(puzzlesDir).filter((file) => file.endsWith('.mjs')).sort()) {
+  PUZZLES.push((await import(pathToFileURL(join(puzzlesDir, name)).href)).default);
+}
+PUZZLES.sort((a, b) => a.order - b.order);
+
+/** The "back to the Teachers page" strip every game page starts with. */
 const gamesNav = `<nav class="st-controls" aria-label="Games">
       <a class="btn btn-navy" href="../teachers.html">Teachers</a>
       <a class="btn btn-navy" href="./">All games</a>
@@ -37,16 +50,21 @@ function renderGamesIndex() {
   <div class="wrap">
     <div>
       <p class="eyebrow">For teachers</p>
-      <h1>Maths games</h1>
-      <p class="lead">Games to play as a class, on the board or on screens. Nothing is saved or sent anywhere: a game is just a page in your browser.</p>
+      <h1>Maths games and puzzles</h1>
+      <p class="lead">Games and puzzles to do as a class, on the board or on screens, or to print. Nothing is saved or sent anywhere: a game or puzzle is just a page in your browser.</p>
     </div>
   </div>
 </section>
 <section class="st-body">
   <div class="wrap">
     <nav class="st-controls" aria-label="Back to the Teachers page"><a class="btn btn-navy" href="../teachers.html">Teachers</a></nav>
+    <h2>Games</h2>
     <ul class="st-cards">
       ${GAMES.map((game) => `<li class="st-card"><a href="${game.slug}.html">${game.title}</a><p>${game.summary}</p></li>`).join('\n      ')}
+    </ul>
+    <h2>Puzzles</h2>
+    <ul class="st-cards">
+      ${PUZZLES.map((puzzle) => `<li class="st-card"><a href="${puzzle.id}.html">${puzzle.title}</a><p>${puzzle.summary}</p></li>`).join('\n      ')}
     </ul>
   </div>
 </section>
@@ -171,14 +189,63 @@ function renderWordSearch() {
 </main>`;
 }
 
+/** One puzzle's page: the shared toolbar, a sheet the puzzle's script draws in, and notes for the teacher. @param {PuzzlePage} puzzle */
+function renderPuzzlePage(puzzle) {
+  return `<main class="game puzzle ${puzzle.id}">
+<section class="hero st-hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Puzzle</p>
+      <h1>${puzzle.title}</h1>
+      <p class="lead">${puzzle.lead}</p>
+    </div>
+  </div>
+</section>
+<section class="st-body">
+  <div class="wrap">
+    ${gamesNav}
+    <noscript><p class="note-box">This puzzle is made in your browser, so it needs JavaScript. It sends nothing anywhere.</p></noscript>
+    <div class="pz-game" data-puzzle="${puzzle.id}" hidden>
+      <form class="st-filters pz-options" onsubmit="return false">
+        <label>Level <select name="level"><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></label>
+      </form>
+      <p class="cd-buttons">
+        <button type="button" class="btn btn-gold pz-new">New puzzle</button>
+        <button type="button" class="btn btn-navy pz-check">Check</button>
+        <button type="button" class="btn btn-navy pz-hint">Hint</button>
+        <button type="button" class="btn btn-navy pz-reveal">Show the answer</button>
+        ${puzzle.printable === false ? '' : '<button type="button" class="btn btn-navy pz-print">Print</button>'}
+      </p>
+      <p class="pz-status" role="status"></p>
+      <section class="pz-sheet" aria-labelledby="pz-title">
+        <h2 id="pz-title" class="pz-title">${puzzle.title}</h2>
+        <p class="ws-name">Name: ______________________ &nbsp; Date: ______________</p>
+        <p class="pz-howto">${puzzle.howTo}</p>
+        <div class="pz-body"></div>
+        <p class="pz-code"></p>
+      </section>
+    </div>
+    <details class="st-teacher">
+      <summary>For the teacher: levels, answers${puzzle.printable === false ? '' : ' and printing'}</summary>
+      <div>
+        ${puzzle.teacher}
+        <h3>Levels, codes and printing</h3>
+        <p>Every puzzle is made fresh from a number. The puzzle code under the puzzle (for example <strong>medium-48213</strong>) goes after the # in the page address to make the same puzzle again, so you can print a puzzle and keep its answer. &ldquo;Show the answer&rdquo; fills in everything. Print gives just the sheet. Nothing is saved or sent anywhere.</p>
+      </div>
+    </details>
+  </div>
+</section>
+</main>`;
+}
+
 const gamePage = {};
 write({
   ...gamePage,
   slug: 'games/index',
   canonicalPath: 'games/',
   extraModuleScripts: [],
-  title: 'Maths Games for the Classroom | Maths Courses',
-  description: 'Free maths games for a class: a number game with a sixty-second clock and music, and a printable word search of maths words.',
+  title: 'Maths Games and Puzzles for the Classroom | Maths Courses',
+  description: 'Free maths games and puzzles for a class: a number game with a sixty-second clock and music, a word search, magic squares, number pyramids and more, to play on screen or print.',
 }, renderGamesIndex());
 write({
   ...gamePage,
@@ -194,4 +261,14 @@ write({
   description: 'A free printable word search of maths words, a new puzzle each time, with an answer sheet for the teacher.',
   extraModuleScripts: ['js/word-search.mjs'],
 }, renderWordSearch());
-console.log(`built public/games/ (${GAMES.length} games)`);
+for (const puzzle of PUZZLES) {
+  write({
+    ...gamePage,
+    slug: `games/${puzzle.id}`,
+    title: puzzle.pageTitle,
+    description: puzzle.description,
+    extraModuleScripts: [`js/${puzzle.id}.mjs`],
+    ...(puzzle.css ? { extraCss: ['css/starters.css', 'css/games.css', puzzle.css] } : {}),
+  }, renderPuzzlePage(puzzle));
+}
+console.log(`built public/games/ (${GAMES.length} games, ${PUZZLES.length} puzzles)`);

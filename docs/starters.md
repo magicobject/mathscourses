@@ -89,6 +89,16 @@ Games are a section under Teachers, not under Lesson starters: the Teachers page
 
 Adding a glossary term adds it to the word search automatically. Keep the games' text plain: no external links, and no third-party script, font or sound.
 
+## Puzzles (decisions, 17 Dec 2026)
+
+Puzzles sit on the same Games page, under a "Puzzles" heading, each on a page of its own (owner decision, 17 Dec 2026): `magic-square.html`, `number-pyramid.html` and `cross-number.html`. Defaults chosen without the owner's say, to revisit if wanted: every puzzle has a **Check** button (marks wrong entries with a dashed border, never colour alone) and **Hint** (fills in one entry), plus "Show the answer"; and the levels are **Easy / Medium / Hard**, not key stages.
+
+- **One file per puzzle.** `src/games/puzzles/<id>.mjs` (the page's words), `public/js/<id>-logic.mjs` (making and checking the puzzle, no page code, unit-tested) and `public/js/<id>.mjs` (the page). `scripts/build-games.mjs` finds every file in `src/games/puzzles/` and builds its page, so a new puzzle adds no line to a shared list apart from its sitemap entry. `public/js/puzzle-common.mjs` is the shared part: seeded random helpers, the level menu, the buttons and the puzzle code in the address.
+- **Puzzle codes.** `level-number` (such as `medium-48213`) after the # in the address makes the same puzzle again, so a teacher can print a puzzle and keep its answer.
+- **One answer each.** The magic square and number pyramid give just enough numbers (checked with a rank test in `rankOf`) for exactly one solution. The cross-number's answers are fixed by its clues: each clue is stored as its parts and `clueValue` works it out again, so the unit tests check every clue equals its answer.
+- **Hard limits as for the games**: nothing stored or sent, no external link, no third-party script, font or sound.
+
+
 ## Accuracy
 No starter is published until someone other than its author has checked every fact and every answer against its
 sources (the repo's maths accuracy gate). The reviewer's corrections go into the same file.
