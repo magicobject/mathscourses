@@ -86,13 +86,23 @@
    so a worked example keeps clear of them on the right (as Further Statistics). */
 @media (max-width:320px){
   .book[class*="strand-fm-"] .worked{padding-right:56px;}
+  /* ... but a figure in it takes the whole box (the extra 34px of padding is given back), so its text stays about 11px. */
+  .book[class*="strand-fm-"] .worked > :is(.figure-lg,.qfig-lg){margin-right:-52px;}
+}
+/* On a phone a figure in a "Flip it" box or in a question box takes the whole box, as one in a worked example does. */
+@media (max-width:480px){
+  .book[class*="strand-fm-"] .flip-side > .figure-lg,.book[class*="strand-fm-"] .q > .qfig{margin-left:-18px;margin-right:-18px;}
 }
 
 /* Figures that ask for larger text on a phone (largerTextOnPhones in figure-lib.mjs): a 720-wide drawing at 288px wide
    scales 24px text to 9px, so these are raised to 30px, 29px for the small labels and 34px for the big ones, which is
    11px on screen at 320px. No colour changes, so the contrast pairings stay as they are. */
 @media (max-width:520px){
-  svg.graph-svg.mech-fig.fig-phone-text .svg-t{font-size:30px;}
-  svg.graph-svg.mech-fig.fig-phone-text .svg-t.small{font-size:29px;}
-  svg.graph-svg.mech-fig.fig-phone-text .svg-t.big{font-size:34px;}
+  svg.graph-svg.mech-fig.fig-phone-text .svg-t,.book[class*="strand-fm-"] svg.graph-svg.mech-fig .svg-t{font-size:30px;}
+  svg.graph-svg.mech-fig.fig-phone-text .svg-t.small,.book[class*="strand-fm-"] svg.graph-svg.mech-fig .svg-t.small{font-size:29px;}
+  svg.graph-svg.mech-fig.fig-phone-text .svg-t.big,.book[class*="strand-fm-"] svg.graph-svg.mech-fig .svg-t.big{font-size:34px;}
+  /* A graph's two axis names: at the larger size the vertical one sits on the top tick number and the horizontal one on the last, so
+     the vertical name moves to the right of its axis (clear of the numbers on the left, and of a number written beside the curve) and the horizontal one a little further out. */
+  .book[class*="strand-fm-"] svg.graph-svg.mech-fig[data-figure="motionGraph"] .svg-t[data-axis="y"]{transform:translate(80px,0);}
+  .book[class*="strand-fm-"] svg.graph-svg.mech-fig[data-figure="motionGraph"] .svg-t[data-axis="x"]{transform:translate(10px,0);}
 }

@@ -654,10 +654,10 @@ test('obliqueImpact refuses bad data', () => {
 
 const PINNED = {
   verticalOutcomes: '50b1469fdc514190',
-  lamina: '1f25aae3127cb4ae',
-  laminaLine: 'ba73e50764d203c0',
-  laminaTilted: '28be1b7e4a9bdd3b',
-  laminaTriangle: '6eb1a982430e8bba',
+  lamina: '652fc6aa43aa7bf0',
+  laminaLine: '1b7c2b481cb6cd14',
+  laminaTilted: '312c4e8b01dbf5a1',
+  laminaTriangle: 'b791fd5dc9e6ce87',
   springLine: '647caf9e3ad6b912',
   springLineSpring: 'ede3bd0f6024e398',
   springLineHorizontal: '32dab2f84b124090',
@@ -666,20 +666,20 @@ const PINNED = {
   circleFromAbove: '8329737e167beb82',
   circleFromAboveCentreC: '57cf2b2809360973',
   circleFromAboveChange: 'a42d20a6ad5bea23',
-  collisionLine: '83ecd17ff3fea2e3',
-  collisionLineImpulses: 'b5a959a008c92ff2',
-  collisionLineWall: 'd193e023fcbd6c4f',
+  collisionLine: '6ed3a2489ebc0414',
+  collisionLineImpulses: 'f2ebf99ed13fdfc3',
+  collisionLineWall: '6db7e49d3c1328d6',
   conicalPendulum: 'ccec6c01036d6eef',
   conicalPendulumBanked: '74b849463e7770db',
   conicalPendulumCone: 'e53195c47d5e7a8e',
   conicalPendulumRing: 'a07407db82d17a86',
   conicalPendulumTable: 'dece93474ff75f68',
   conicalPendulumTwoStrings: 'a7bf96d93e4a8c6c',
-  collisionLineRelative: '2fa502fa8d3f87ab',
-  collisionLineWallRelative: 'd70fa6f54f695ee3',
-  collisionLineStages: 'b10205f6e7bbb9d4',
-  energyBars: '551bd577f8cff8bb',
-  energyBarsHidden: '8138593d74cbc338',
+  collisionLineRelative: 'b70f017602a6db7a',
+  collisionLineWallRelative: 'a8ad6e73b4258c87',
+  collisionLineStages: '01b7651f23a3656f',
+  energyBars: '6730f2cbe84bfa97',
+  energyBarsHidden: '29265c003d887eff',
   forceGraph: 'd21fe1c18a822211',
   forceGraphDistance: '9c952dc9cd8fb223',
   forceGraphSpeed: '2c64175cc170f3f4',
@@ -780,4 +780,11 @@ test('largerTextOnPhones marks a finished figure, and refuses anything else', as
   const { FIGURES: ladders } = await import('../src/book/fmech/figures/rigid-body-equilibrium.mjs');
   for (const name of Object.keys(ladders)) assert.match(ladders[name](), /^<svg class="graph-svg mech-fig fig-phone-text"/, name);
   assert.throws(() => fmech.largerTextOnPhones('<svg class="other"></svg>'), /finished figure/);
+});
+
+test('on a phone every Further Mechanics figure (not only the marked ones) has its text raised by book-fmech.css, and a graph keeps its axis names apart', async () => {
+  const { readFileSync } = await import('node:fs');
+  const css = readFileSync(new URL('../public/css/book-fmech.css', import.meta.url), 'utf8');
+  assert.match(css, /@media \(max-width:520px\)\{[^@]*\.book\[class\*="strand-fm-"\] svg\.graph-svg\.mech-fig \.svg-t\{font-size:30px;\}/);
+  assert.match(css, /data-figure="motionGraph"\] \.svg-t\[data-axis="y"\]\{transform:translate\(80px,0\);\}/);
 });

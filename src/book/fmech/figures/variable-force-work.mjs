@@ -79,7 +79,7 @@ export const FIGURES = {
     against: 'distance',
     points: [[0, 6], [5, -4]],
     x: [0, 6, 1],
-    y: [-6, 8, 2],
+    y: [-8, 8, 4],
     shade: { from: 0, to: 5, split: 3 },
     title: 'The force F = 6 − 2x from x = 0 to x = 5: positive at first, then negative',
     desc: 'A graph of force in newtons against distance in metres. A straight line falls from 6 newtons at 0 metres, crosses the distance axis at 3 metres, and reaches minus 4 newtons at 5 metres. The area is hatched in two triangles: one above the axis from 0 to 3 metres, and one below the axis from 3 to 5 metres.',
