@@ -304,7 +304,7 @@ function numbersIn(text) {
 /** The page cut into blocks: one per question, and one per heading or worked-example step between them. */
 function pageBlocks(raw) {
   return raw.split(/(?=<div class="q"|<h3|<h2)/).map((block) => ({
-    numbers: numbersIn(block.replace(/<script[\s\S]*?<\/script>|<svg[\s\S]*?<\/svg>/g, ' ')),
+    numbers: numbersIn(block.replace(/<script[\s\S]*?<\/script>|<svg[\s\S]*?<\/svg>/g, ' ').replace(/^(<h2[^>]*>)\s*\d+\.\s/, '$1')), // a heading's own section number ("10. Name") is not a number from a question
     answers: [...block.matchAll(/data-answers="([^"]*)"/g)].flatMap((m) => numbersIn(m[1])),
   })).filter((block) => block.numbers.length);
 }
@@ -347,6 +347,12 @@ test('no hook or note holds a check answer with its question numbers, or three n
     });
   }
   assert.deepEqual(copies, []);
+});
+
+test('a section heading number is not counted as a number in its block, but body numbers still are', () => {
+  const [heading, body] = pageBlocks('<h2>10. Clocks</h2><p>Take 30 and 20.</p><h2>Plain heading</h2><p>Then 45.</p>');
+  assert.deepEqual(heading.numbers, ['30', '20']);
+  assert.deepEqual(body.numbers, ['45']);
 });
 
 test('the block copy check flags a copied question and lets a fresh one through', () => {

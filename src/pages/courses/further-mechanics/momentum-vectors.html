@@ -1,0 +1,868 @@
+<main class="book strand-fm-momentum" data-calc="scientific" data-book-page="topic" data-topic="momentum-vectors">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Momentum, impulse and collisions &middot; Part 2</span>
+      <h1>Momentum and impulse in two dimensions</h1>
+      <p class="lead">A hockey puck is struck sideways and goes off in a new direction. A space probe fires a thruster at an angle. Two lumps of ice slide across a frozen pond and stick together. Along a straight line a velocity needs only a sign, but here it needs a direction as well. This page shows how momentum and impulse become vectors, how to find the size and direction of an impulse, and how to use conservation of momentum when the motion is not along one line.</p>
+      <p class="where-use"><b>Where you will use this:</b> in oblique impact with a smooth surface, where a ball meets a wall at an angle, and in work and power with vectors.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Mechanics</a> <span aria-hidden="true">/</span> <span>Momentum and impulse in two dimensions</span></nav>
+    {page-facts}
+    <p><b>Which way are <b>i</b> and <b>j</b>?</b> Everything on this page happens on a smooth horizontal surface, seen from above, with no friction. <b>i</b> points east and <b>j</b> points north: two perpendicular vectors, each of length 1, both horizontal. Every vector is written as a number of <b>i</b> plus a number of <b>j</b>. The number in front of <b>i</b> is the <b>i</b>-component and the number in front of <b>j</b> is the <b>j</b>-component, and either can be negative. Because the surface is horizontal and smooth, nothing but the pushes in the question changes the motion, and weight does not come into it.</p>
+    <p><b>The letters on this page.</b> {m:m} is a mass, in kilograms. A bold letter is a vector: <b>u</b> is a velocity before, <b>v</b> is a velocity after, both in metres per second, and <b>I</b> is an impulse, in newton seconds (N s). Two particles are called A and B, with masses {m:m_A} and {m:m_B}. {m:theta} is an angle, in degrees. {m:a} and {m:b} are the numbers in front of <b>i</b> and <b>j</b> in a vector, and {m:v} and {m:w} (not bold) are the <b>i</b>-part and the <b>j</b>-part of a velocity that a solution is finding, in metres per second.</p>
+    {/page-facts}
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="-2" data-mode="value">
+      <p class="qtext">A trolley of mass 2 kilograms moves at 5 metres per second to the right. Right is positive. It is given an impulse of 14 newton seconds to the left. Find its velocity afterwards, in metres per second, with its sign. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Impulse equals the final momentum minus the starting momentum: {m:I=m v-m u}.</li><li>The impulse is to the left, so it is negative. Solve for {m:v}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">That treats the impulse as if it were to the right. The impulse is to the left, so it is negative.</li>
+        <li data-if="2">That has the right size but the wrong direction. The trolley ends up moving to the left, so its velocity is negative.</li>
+      </ul>
+      <div class="solution"><p>{m:2 v-2*5=-14}, so {m:2 v=-4} and {m:v=-2} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="-14" data-mode="value">
+      <p class="qtext">Work out 3(2<b>i</b> &minus; 5<b>j</b>) &minus; (4<b>i</b> &minus; <b>j</b>). What is the number in front of <b>j</b>? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Multiply out the first bracket first: every part is multiplied by 3.</li><li>A minus sign in front of a bracket changes the sign of every part inside it.</li></ol>
+      <ul class="wrong">
+        <li data-if="-16">That subtracts 1 from the <b>j</b> part instead of adding it. Taking away &minus;<b>j</b> adds <b>j</b>.</li>
+        <li data-if="14">That has the right size but the wrong sign. The first bracket gives &minus;15 and taking away &minus;1 adds 1, so the total is negative.</li>
+      </ul>
+      <div class="solution"><p>3(2<b>i</b> &minus; 5<b>j</b>) = 6<b>i</b> &minus; 15<b>j</b>. Taking away (4<b>i</b> &minus; <b>j</b>) gives 2<b>i</b> &minus; 14<b>j</b>, so the number in front of <b>j</b> is {m:-14}.</p></div>
+    </div>
+    <div class="q" data-answers="17" data-mode="value">
+      <p class="qtext">Find the magnitude of the vector 8<b>i</b> &minus; 15<b>j</b>. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Square each number in front of <b>i</b> and <b>j</b>, and add the squares.</li><li>Then take the square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">That is the difference of the two numbers. The magnitude uses Pythagoras: square them, add them, then take the square root.</li>
+        <li data-if="23">That adds the two numbers, ignoring the sign. The magnitude needs the squares added, then the square root.</li>
+      </ul>
+      <div class="solution"><p>{m:sqrt(8^2+(-15)^2)=sqrt(64+225)=sqrt(289)=17}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="22.6" data-mode="value">
+      <p class="qtext">A right-angled triangle has two shorter sides of 5 centimetres and 12 centimetres. Find the angle opposite the 5 centimetre side, in degrees. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Tangent is the side opposite the angle divided by the side next to it.</li><li>Use the inverse tangent key, with the calculator in degrees.</li></ol>
+      <ul class="wrong">
+        <li data-if="67.4">That is the other acute angle, opposite the 12 centimetre side. The angle opposite the 5 centimetre side is the smaller one.</li>
+        <li data-if="0.417">That is the value of the tangent. Use the inverse tangent to turn it into an angle.</li>
+      </ul>
+      <div class="solution"><p>{m:tan(theta)=frac(5, 12)}, so {m:theta=tan^(-1)(frac(5, 12))=22.62}, which is 22.6 degrees to 3 significant figures.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>1. Momentum as a vector</h2>
+    <p><b>An example first.</b> A hockey puck of mass 0.16 kg slides on smooth ice with velocity (5<b>i</b> + 2<b>j</b>) m s<sup>&minus;1</sup>. Its momentum is 0.16(5<b>i</b> + 2<b>j</b>) = (0.8<b>i</b> + 0.32<b>j</b>) kg m s<sup>&minus;1</sup>. The mass multiplies the number in front of <b>i</b> and the number in front of <b>j</b>.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the momentum of a particle of mass {m:m} and velocity <b>v</b> is the vector {m:m}<b>v</b>. Written in {term:component-form|component form}, each part of the velocity is multiplied by the mass.</p>
+      <ul class="tick">
+        <li>Momentum has the direction of the velocity, because the mass is positive. It is measured in kilogram metres per second.</li>
+        <li>The momentum of two or more particles together is found by adding their momentum vectors: add the <b>i</b>-components, and add the <b>j</b>-components.</li>
+        <li>The size of the momentum is the mass times the speed. The speed is the magnitude of the velocity, found by Pythagoras.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a curling stone</h3>
+      <p>A curling stone of mass 19 kg slides with velocity (0.8<b>i</b> &minus; 0.6<b>j</b>) m s<sup>&minus;1</sup>. Find its momentum, and the size of its momentum.</p>
+      <ol class="steps"><li>Multiply both parts by 19: {m:19*0.8=15.2} and {m:19*(-0.6)=-11.4}.</li><li>The momentum is (15.2<b>i</b> &minus; 11.4<b>j</b>) kg m s<sup>&minus;1</sup>.</li><li>The speed is {m:sqrt(0.8^2+0.6^2)=sqrt(1)=1} metre per second, so the size of the momentum is {m:19*1=19} kg m s<sup>&minus;1</sup>.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two particles</h3>
+      <p>Particle A has mass 2 kg and velocity (3<b>i</b> + 4<b>j</b>) m s<sup>&minus;1</sup>. Particle B has mass 5 kg and velocity (&minus;2<b>i</b> + <b>j</b>) m s<sup>&minus;1</sup>. Find the total momentum of the two particles.</p>
+      <ol class="steps"><li>A: {m:2*3=6} and {m:2*4=8}, so the momentum of A is (6<b>i</b> + 8<b>j</b>).</li><li>B: {m:5*(-2)=-10} and {m:5*1=5}, so the momentum of B is (&minus;10<b>i</b> + 5<b>j</b>).</li><li>Add the <b>i</b> parts: {m:6-10=-4}. Add the <b>j</b> parts: {m:8+5=13}. The total is (&minus;4<b>i</b> + 13<b>j</b>) kg m s<sup>&minus;1</sup>.</li></ol>
+      <p>The momentum of the pair is not found by adding the two speeds: the vectors are added, so the directions matter.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A puck of mass 0.3 kg slides with velocity (10<b>i</b> &minus; 4<b>j</b>) m s<sup>&minus;1</sup>. Find its momentum.</p>
+      <ol class="steps"><li>The <b>i</b>-component: {m:0.3*10=}<span class="blank" data-answers="3">___</span>.</li><li>The <b>j</b>-component: {m:0.3*(-4)=}<span class="blank" data-answers="-1.2">___</span>.</li><li>The momentum is (3<b>i</b> &minus; 1.2<b>j</b>) kg m s<sup>&minus;1</sup>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:0.3*10=3} and {m:0.3*(-4)=-1.2}, so the momentum is (3<b>i</b> &minus; 1.2<b>j</b>) kg m s<sup>&minus;1</sup>. Its direction is the direction of the velocity.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: momentum as a vector</h2>
+    <div class="q" data-answers="90" data-mode="value">
+      <p class="qtext">A skater of mass 60 kilograms glides with velocity (2<b>i</b> + 1.5<b>j</b>) metres per second. Find the <b>j</b>-component of her momentum, in kilogram metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Momentum is the mass times the velocity.</li><li>The mass multiplies the number in front of <b>j</b>.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.5">That is the <b>j</b>-component of the velocity. The mass multiplies both parts of the velocity.</li>
+        <li data-if="120">That is the <b>i</b>-component of the momentum. The question asks for the number in front of <b>j</b>.</li>
+      </ul>
+      <div class="solution"><p>{m:60*1.5=90} kilogram metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="1.6" data-mode="value">
+      <p class="qtext">Particle A, of mass 0.4 kilograms, has velocity (7<b>i</b> + 2<b>j</b>) metres per second. Particle B, of mass 0.6 kilograms, has velocity (&minus;2<b>i</b> + 4<b>j</b>) metres per second. Find the <b>i</b>-component of their total momentum, in kilogram metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the <b>i</b>-component of the momentum of each particle, with its sign.</li><li>Add the two <b>i</b>-components.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.8">That is the <b>i</b>-component of the momentum of A alone. Add the <b>i</b>-component of the momentum of B too.</li>
+        <li data-if="4">That ignores the sign of the velocity of B. B moves in the negative <b>i</b> direction, so its <b>i</b>-component is negative.</li>
+      </ul>
+      <div class="solution"><p>{m:0.4*7+0.6*(-2)=2.8-1.2=1.6} kilogram metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="2.5" data-mode="value">
+      <p class="qtext">A particle of mass 4 kilograms has momentum (6<b>i</b> &minus; 8<b>j</b>) kilogram metres per second. Find its speed, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Divide the momentum by the mass to get the velocity.</li><li>The speed is the magnitude of the velocity.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">That is the size of the momentum. Divide by the mass to turn momentum into velocity before finding the speed.</li>
+      </ul>
+      <div class="solution"><p>The velocity is (1.5<b>i</b> &minus; 2<b>j</b>), so the speed is {m:sqrt(1.5^2+2^2)=sqrt(6.25)=2.5} metres per second.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which statement about the momentum of a particle is correct?</p>
+      <ul class="options">
+        <li data-correct>It has the same direction as the velocity, because it is the velocity multiplied by a positive mass</li>
+        <li data-why="A force changes the momentum, but the momentum itself points the way the particle is moving. A particle can be moving east while a force pulls it north.">It has the same direction as the force acting on the particle</li>
+        <li data-why="Momentum is the mass times a vector, so it is a vector. It has both a size and a direction.">It has a size but no direction</li>
+      </ul>
+      <ol class="ladder"><li>Momentum is the mass times the velocity. Does multiplying by a positive number change a direction?</li><li>Think about what a force does to momentum, as opposed to what momentum is.</li></ol>
+      <div class="solution"><p>The mass is a positive number, so {m:m}<b>v</b> points the same way as <b>v</b>.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>2. Impulse as a vector</h2>
+    <p><b>An example first.</b> A cart of mass 2 kg moves on a smooth horizontal air table with velocity (3<b>i</b> + 2<b>j</b>) m s<sup>&minus;1</sup>. A mallet hits it, and afterwards its velocity is (&minus;<b>i</b> + 5<b>j</b>) m s<sup>&minus;1</sup>. The momentum before is (6<b>i</b> + 4<b>j</b>) and after is (&minus;2<b>i</b> + 10<b>j</b>). The impulse is the change: (&minus;2 &minus; 6)<b>i</b> + (10 &minus; 4)<b>j</b> = (&minus;8<b>i</b> + 6<b>j</b>) N s.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the {term:vector-impulse|impulse} on a particle is its change in momentum as a vector: <b>I</b> = {m:m}<b>v</b> &minus; {m:m}<b>u</b> = {m:m}(<b>v</b> &minus; <b>u</b>).</p>
+      <ul class="tick">
+        <li>Take the momentum before away from the momentum after, never the other way round. Subtract the <b>i</b>-components and subtract the <b>j</b>-components separately.</li>
+        <li>The impulse has the direction of the force that acted. It is the third side of the momentum triangle in the figure.</li>
+        <li>Use the velocity vectors, not the speeds. A particle that keeps the same speed but turns still has an impulse.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:momentum-vectors-triangle}<figcaption>The momentum triangle for the cart. The two dashed arrows are the momentum before and after. The solid arrow runs from the end of the first to the end of the second: it is the impulse.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: an ice hockey puck</h3>
+      <p>A puck of mass 0.15 kg slides with velocity (8<b>i</b> + 2<b>j</b>) m s<sup>&minus;1</sup>. A stick hits it and afterwards its velocity is (&minus;4<b>i</b> + 6<b>j</b>) m s<sup>&minus;1</sup>. Find the impulse of the stick on the puck.</p>
+      <ol class="steps"><li>The change in velocity: <b>i</b> part {m:-4-8=-12}, <b>j</b> part {m:6-2=4}. So <b>v</b> &minus; <b>u</b> = (&minus;12<b>i</b> + 4<b>j</b>).</li><li>Multiply by the mass: {m:0.15*(-12)=-1.8} and {m:0.15*4=0.6}.</li><li>The impulse is (&minus;1.8<b>i</b> + 0.6<b>j</b>) N s.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a space probe</h3>
+      <p>A space probe of mass 500 kg, far from any planet, drifts with velocity (30<b>i</b> &minus; 10<b>j</b>) m s<sup>&minus;1</sup>. A short burst of its thrusters changes its velocity to (24<b>i</b> + 2<b>j</b>) m s<sup>&minus;1</sup>. Find the impulse of the thrusters on the probe.</p>
+      <ol class="steps"><li>The change in velocity: {m:24-30=-6} and {m:2-(-10)=12}, so (&minus;6<b>i</b> + 12<b>j</b>).</li><li>Multiply by 500: {m:500*(-6)=-3000} and {m:500*12=6000}.</li><li>The impulse is (&minus;3000<b>i</b> + 6000<b>j</b>) N s.</li></ol>
+      <p>The <b>j</b>-component of the velocity went from negative to positive, which is a change of 12, not of 8.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A ball bearing of mass 0.02 kg rolls on a smooth glass table with velocity (10<b>i</b> &minus; 5<b>j</b>) m s<sup>&minus;1</sup>. A hammer taps it and afterwards its velocity is (&minus;2<b>i</b> + 3<b>j</b>) m s<sup>&minus;1</sup>. Find the impulse of the hammer.</p>
+      <ol class="steps"><li>The <b>i</b>-component: {m:0.02*(-2-10)=}<span class="blank" data-answers="-0.24">___</span>.</li><li>The <b>j</b>-component: {m:0.02*(3-(-5))=}<span class="blank" data-answers="0.16">___</span>.</li><li>The impulse is (&minus;0.24<b>i</b> + 0.16<b>j</b>) N s.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:0.02*(-12)=-0.24} and {m:0.02*8=0.16}, so the impulse is (&minus;0.24<b>i</b> + 0.16<b>j</b>) N s.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: impulse as a vector</h2>
+    <div class="q" data-answers="-10" data-mode="value">
+      <p class="qtext">A block of mass 2 kilograms changes its velocity from (3<b>i</b> + <b>j</b>) metres per second to (7<b>i</b> &minus; 4<b>j</b>) metres per second. Find the <b>j</b>-component of the impulse on it, in newton seconds. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Take the <b>j</b>-component before away from the <b>j</b>-component after.</li><li>Then multiply by the mass.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">That has the right size but the wrong sign. Take the momentum before away from the momentum after: after minus before.</li>
+        <li data-if="-5">That is the change in the <b>j</b>-component of the velocity. The impulse is the change in momentum, so multiply by the mass.</li>
+      </ul>
+      <div class="solution"><p>{m:2*(-4-1)=-10} N s.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">A particle of mass 0.5 kilograms changes its velocity from (&minus;6<b>i</b> + 2<b>j</b>) metres per second to (2<b>i</b> + 2<b>j</b>) metres per second. Find the <b>i</b>-component of the impulse on it, in newton seconds. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Take the <b>i</b>-component before away from the <b>i</b>-component after. One of them is negative.</li><li>Then multiply by the mass.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2">That treats the starting <b>i</b>-component as if it were positive. It is negative, so taking it away adds its size.</li>
+        <li data-if="1">That is the momentum after in the <b>i</b> direction. The impulse is the change, so take the momentum before away as well.</li>
+      </ul>
+      <div class="solution"><p>{m:0.5*(2-(-6))=0.5*8=4} N s.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">The velocity of a particle changes from (2<b>i</b> + 4<b>j</b>) metres per second to (8<b>i</b> &minus; 5<b>j</b>) metres per second. The <b>i</b>-component of the impulse on it is 18 newton seconds. Find the mass of the particle, in kilograms. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the change in the <b>i</b>-component of the velocity.</li><li>The <b>i</b>-component of the impulse is the mass times that change. Solve for the mass.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">That divides by the starting <b>i</b>-component of the velocity. Divide by the change in it.</li>
+        <li data-if="2.25">That divides by the final <b>i</b>-component of the velocity. Divide by the change in it.</li>
+      </ul>
+      <div class="solution"><p>The change in the <b>i</b>-component is {m:8-2=6}, so {m:m*6=18} and {m:m=3} kilograms.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A particle of mass {m:m} has velocity <b>u</b> before and <b>v</b> after an impulse <b>I</b>. Which expression is correct?</p>
+      <ul class="options">
+        <li data-correct><b>I</b> = {m:m}<b>v</b> &minus; {m:m}<b>u</b></li>
+        <li data-why="That is the impulse with the wrong sign. The impulse is the momentum after minus the momentum before."><b>I</b> = {m:m}<b>u</b> &minus; {m:m}<b>v</b></li>
+        <li data-why="That divides by the mass instead of multiplying. Impulse is a change in momentum, and momentum is mass times velocity."><b>I</b> = (<b>v</b> &minus; <b>u</b>) &divide; {m:m}</li>
+      </ul>
+      <ol class="ladder"><li>Impulse is the change in momentum: final minus initial.</li><li>Momentum is the mass multiplied by the velocity.</li></ol>
+      <div class="solution"><p>The impulse is the momentum after minus the momentum before, {m:m}<b>v</b> &minus; {m:m}<b>u</b>.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>3. The size and direction of an impulse</h2>
+    <p><b>An example first.</b> The impulse on the cart in the last lesson was <b>I</b> = (&minus;8<b>i</b> + 6<b>j</b>) N s. Its size is {m:sqrt(8^2+6^2)=sqrt(100)=10} N s. In the figure the vector goes 8 to the left and 6 up, so it makes a right-angled triangle. The acute angle between the impulse and the <b>i</b> line has {m:tan(theta)=frac(6, 8)=0.75}, so {m:theta=tan^(-1)(0.75)=36.87}, which is 36.9 degrees, above the negative <b>i</b> direction.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the magnitude of an impulse ({m:a}<b>i</b> + {m:b}<b>j</b>) is {m:sqrt(a^2+b^2)}, and its direction comes from a right-angled triangle made from its two components.</p>
+      <ul class="tick">
+        <li>Square the two components, add, and take the square root. The magnitude is never negative.</li>
+        <li>For the acute angle with the <b>i</b> line, use {m:tan(theta)=frac("j-component", "i-component")}, ignoring signs. For the angle with the <b>j</b> line, turn the fraction upside down.</li>
+        <li>Sketch the vector to see which way it points. The signs of the components say whether it is above or below, and to the left or to the right.</li>
+        <li>The magnitude of a change is not the change in the magnitudes. Find the vector first, then its size.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:momentum-vectors-components}<figcaption>The impulse (&minus;8<b>i</b> + 6<b>j</b>) N s: 8 to the left, 6 up, and an acute angle of 36.9 degrees with the <b>i</b> line.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a shot that goes down and to the left</h3>
+      <p>An impulse is <b>I</b> = (&minus;5<b>i</b> &minus; 12<b>j</b>) N s. Find its magnitude, and the acute angle it makes with the <b>i</b> line.</p>
+      <ol class="steps"><li>The magnitude is {m:sqrt(5^2+12^2)=sqrt(169)=13} N s.</li><li>With the <b>i</b> line: {m:tan(theta)=frac(12, 5)=2.4}, so {m:theta=tan^(-1)(2.4)=67.38}, which is 67.4 degrees to 3 significant figures.</li><li>Both components are negative, so the impulse points down and to the left.</li></ol>
+      <p>The acute angle with the <b>j</b> line is {m:90-67.4=22.6} degrees. The two acute angles add to 90 degrees.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from the velocities</h3>
+      <p>A puck of mass 0.4 kg has velocity (<b>i</b> &minus; 4<b>j</b>) m s<sup>&minus;1</sup> before it is hit and (9<b>i</b> + 11<b>j</b>) m s<sup>&minus;1</sup> after it. Find the magnitude of the impulse, and the acute angle it makes with the <b>i</b> line.</p>
+      <ol class="steps"><li>The change in velocity: {m:9-1=8} and {m:11-(-4)=15}. The impulse is 0.4(8<b>i</b> + 15<b>j</b>) = (3.2<b>i</b> + 6<b>j</b>) N s.</li><li>The magnitude is {m:sqrt(3.2^2+6^2)=sqrt(46.24)=6.8} N s.</li><li>{m:tan(theta)=frac(6, 3.2)=1.875}, so {m:theta=tan^(-1)(1.875)=61.93}, which is 61.9 degrees to 3 significant figures.</li></ol>
+      <p>Taking the speed before (about 4.12) away from the speed after (about 14.2) would give about 10.1 for the change in velocity. The magnitude of the change is the square root of {m:8^2+15^2=289}, which is 17, so the speeds are not the way to find it.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>An impulse is <b>I</b> = (&minus;7.5<b>i</b> + 10<b>j</b>) N s. Find its magnitude, and the acute angle it makes with the <b>i</b> line.</p>
+      <ol class="steps"><li>The magnitude is {m:sqrt(7.5^2+10^2)=sqrt(156.25)=}<span class="blank" data-answers="12.5">___</span> N s.</li><li>With the <b>i</b> line: {m:tan(theta)=frac(10, 7.5)}, so {m:theta=tan^(-1)(frac(10, 7.5))=}<span class="blank" data-answers="53.1">___</span> degrees to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The magnitude is {m:sqrt(56.25+100)=12.5} N s. {m:tan^(-1)(1.3333)=53.13}, so the angle with the <b>i</b> line is 53.1 degrees.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the size and direction of an impulse</h2>
+    <div class="q" data-answers="15" data-mode="value">
+      <p class="qtext">An impulse is (9<b>i</b> &minus; 12<b>j</b>) newton seconds. Find its magnitude, in newton seconds. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Square each number in front of <b>i</b> and <b>j</b>, and add.</li><li>Then take the square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is the difference of the two numbers. The magnitude uses squares, added, then the square root.</li>
+        <li data-if="21">That adds the two numbers without their signs. The magnitude needs the squares added, then the square root.</li>
+      </ul>
+      <div class="solution"><p>{m:sqrt(9^2+12^2)=sqrt(225)=15} N s.</p></div>
+    </div>
+    <div class="q" data-answers="6.5" data-mode="value">
+      <p class="qtext">A particle of mass 0.5 kilograms changes its velocity from (7<b>i</b> + <b>j</b>) metres per second to (&minus;5<b>i</b> + 6<b>j</b>) metres per second. Find the magnitude of the impulse on it, in newton seconds. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the change in velocity as a vector first.</li><li>Find its magnitude, then multiply by the mass.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.5">That takes the two components of the change away from each other. Square them and add instead.</li>
+        <li data-if="8.5">That adds the two components of the change. Square them, add, and take the square root.</li>
+      </ul>
+      <div class="solution"><p>The change in velocity is (&minus;12<b>i</b> + 5<b>j</b>), with magnitude {m:sqrt(12^2+5^2)=13}. The impulse has magnitude {m:0.5*13=6.5} N s.</p></div>
+    </div>
+    <div class="q" data-answers="32.0" data-mode="value">
+      <p class="qtext">An impulse is (5<b>i</b> + 8<b>j</b>) newton seconds. Find the acute angle it makes with the <b>j</b> line, in degrees. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Sketch the right-angled triangle. The side next to the angle, along the <b>j</b> line, is the <b>j</b>-component.</li><li>Tangent is the side opposite the angle divided by the side next to it. Use the inverse tangent.</li></ol>
+      <ul class="wrong">
+        <li data-if="58.0">That is the angle with the <b>i</b> line. The question asks for the angle with the <b>j</b> line, so turn the fraction upside down.</li>
+      </ul>
+      <div class="solution"><p>{m:tan(theta)=frac(5, 8)}, so {m:theta=tan^(-1)(0.625)=32.005}, which is 32.0 degrees to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">An impulse is (<em>a</em><b>i</b> + <em>b</em><b>j</b>) N s. Which expression gives its magnitude?</p>
+      <ul class="options">
+        <li data-correct>The square root of (<em>a</em><sup>2</sup> + <em>b</em><sup>2</sup>)</li>
+        <li data-why="That adds the two components. A vector with components 3 and 4 has magnitude 5, not 7: use Pythagoras.">The sum <em>a</em> + <em>b</em></li>
+        <li data-why="Pythagoras adds the squares, it does not take them away. A vector with components 3 and 4 has magnitude 5, not the root of 7.">The square root of (<em>a</em><sup>2</sup> &minus; <em>b</em><sup>2</sup>)</li>
+      </ul>
+      <ol class="ladder"><li>The two components are the two shorter sides of a right-angled triangle.</li><li>The magnitude is the longest side of that triangle.</li></ol>
+      <div class="solution"><p>The magnitude is the hypotenuse, so Pythagoras gives the square root of {m:a^2+b^2}.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>4. The velocity after a given impulse</h2>
+    <p><b>An example first.</b> A probe of mass 40 kg drifts with velocity (6<b>i</b> + 3<b>j</b>) m s<sup>&minus;1</sup>. A thruster gives it an impulse of (80<b>i</b> &minus; 40<b>j</b>) N s. The change in velocity is the impulse divided by the mass: (2<b>i</b> &minus; <b>j</b>) m s<sup>&minus;1</sup>. The new velocity is (6 + 2)<b>i</b> + (3 &minus; 1)<b>j</b> = (8<b>i</b> + 2<b>j</b>) m s<sup>&minus;1</sup>.</p>
+    <div class="key">
+      <p><b>Key idea:</b> rearrange <b>I</b> = {m:m}<b>v</b> &minus; {m:m}<b>u</b> to give <b>v</b> = <b>u</b> + <b>I</b> &divide; {m:m}.</p>
+      <ul class="tick">
+        <li>Divide both components of the impulse by the mass to get the change in velocity, then add it to the velocity before.</li>
+        <li>Work with the <b>i</b>-components, then the <b>j</b>-components. Two small sums are easier than one large vector.</li>
+        <li>The speed afterwards is the magnitude of the new velocity, found with Pythagoras. It is not the old speed plus the size of the change.</li>
+        <li>An impulse can be given as a magnitude and a direction. Divide the direction vector by its own length to get a unit vector, then multiply by the magnitude.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an air-hockey puck</h3>
+      <p>An air-hockey puck of mass 0.25 kg slides with velocity (2<b>i</b> &minus; 2<b>j</b>) m s<sup>&minus;1</sup>. A paddle gives it an impulse of (1.5<b>i</b> + 2<b>j</b>) N s. Find its velocity afterwards, and its speed.</p>
+      <ol class="steps"><li>The change in velocity: {m:frac(1.5, 0.25)=6} and {m:frac(2, 0.25)=8}, so (6<b>i</b> + 8<b>j</b>).</li><li>The new velocity: {m:2+6=8} and {m:-2+8=6}, so (8<b>i</b> + 6<b>j</b>) m s<sup>&minus;1</sup>.</li><li>The speed is {m:sqrt(8^2+6^2)=sqrt(100)=10} metres per second.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an impulse along a known direction</h3>
+      <p>A sledge of mass 3 kg moves on frozen ground with velocity 2<b>i</b> m s<sup>&minus;1</sup>. It is given an impulse of magnitude 15 N s in the direction of the vector (&minus;4<b>i</b> + 3<b>j</b>). Find its velocity afterwards.</p>
+      <ol class="steps"><li>The length of (&minus;4<b>i</b> + 3<b>j</b>) is {m:sqrt(4^2+3^2)=5}, so the unit vector in that direction is (&minus;0.8<b>i</b> + 0.6<b>j</b>).</li><li>The impulse is 15(&minus;0.8<b>i</b> + 0.6<b>j</b>) = (&minus;12<b>i</b> + 9<b>j</b>) N s.</li><li>The change in velocity is {m:frac(-12, 3)=-4} and {m:frac(9, 3)=3}, so the new velocity is (2 &minus; 4)<b>i</b> + 3<b>j</b> = (&minus;2<b>i</b> + 3<b>j</b>) m s<sup>&minus;1</sup>.</li></ol>
+      <p>The sledge was moving east and is now moving north-west. The impulse points the way the push was given, not the way the sledge ends up moving.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A puck of mass 0.4 kg slides with velocity (&minus;3<b>i</b> + 2<b>j</b>) m s<sup>&minus;1</sup>. It is given an impulse of (2.4<b>i</b> &minus; 1.6<b>j</b>) N s. Find its velocity afterwards.</p>
+      <ol class="steps"><li>The change in velocity: <b>i</b> part {m:frac(2.4, 0.4)=}<span class="blank" data-answers="6">___</span>, <b>j</b> part {m:frac(-1.6, 0.4)=}<span class="blank" data-answers="-4">___</span>.</li><li>The new <b>i</b>-component: {m:-3+6=}<span class="blank" data-answers="3">___</span>. The new <b>j</b>-component: {m:2+(-4)=}<span class="blank" data-answers="-2">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The change is (6<b>i</b> &minus; 4<b>j</b>), so the new velocity is (3<b>i</b> &minus; 2<b>j</b>) m s<sup>&minus;1</sup>.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the velocity after a given impulse</h2>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">A particle of mass 5 kilograms has velocity (1.5<b>i</b> + 4<b>j</b>) metres per second. It is given an impulse of (&minus;20<b>i</b> + 10<b>j</b>) newton seconds. Find the <b>j</b>-component of its velocity afterwards, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Divide the <b>j</b>-component of the impulse by the mass to find the change in the <b>j</b>-component of the velocity.</li><li>Add that change to the <b>j</b>-component before.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is only the change in the <b>j</b>-component of the velocity. Add it to the <b>j</b>-component the particle already had.</li>
+        <li data-if="14">That adds the impulse to the velocity. Divide the impulse by the mass first, to get a change in velocity.</li>
+      </ul>
+      <div class="solution"><p>{m:4+frac(10, 5)=4+2=6} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">A particle of mass 2 kilograms has velocity (&minus;2<b>i</b> + <b>j</b>) metres per second. It is given an impulse of (16<b>i</b> + 14<b>j</b>) newton seconds. Find its speed afterwards, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the new velocity, one component at a time.</li><li>The speed is the magnitude of the new velocity.</li></ol>
+      <ul class="wrong">
+        <li data-if="14">That adds the two components of the new velocity. The speed is the magnitude: square them, add, and take the square root.</li>
+      </ul>
+      <div class="solution"><p>The change in velocity is (8<b>i</b> + 7<b>j</b>), so the new velocity is (6<b>i</b> + 8<b>j</b>), with speed {m:sqrt(6^2+8^2)=10} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="4.5" data-mode="value">
+      <p class="qtext">The velocity of a particle changes from (<b>i</b> + 3<b>j</b>) metres per second to (7<b>i</b> &minus; 5<b>j</b>) metres per second. The impulse on it has magnitude 45 newton seconds. Find the mass of the particle, in kilograms. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the change in velocity as a vector, then its magnitude.</li><li>The magnitude of the impulse is the mass times the magnitude of the change in velocity.</li></ol>
+      <ul class="wrong">
+        <li data-if="7.5">That uses only the <b>i</b>-component of the change in velocity. The change in velocity has two components, so use its magnitude.</li>
+        <li data-if="450">That multiplies the impulse by the magnitude of the change in velocity. The mass is the impulse divided by it.</li>
+      </ul>
+      <div class="solution"><p>The change in velocity is (6<b>i</b> &minus; 8<b>j</b>), with magnitude {m:sqrt(6^2+8^2)=10}. So {m:m*10=45} and {m:m=4.5} kilograms.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A particle of mass {m:m} has velocity <b>u</b> and receives an impulse <b>I</b>. Which expression gives its velocity afterwards?</p>
+      <ul class="options">
+        <li data-correct><b>u</b> + <b>I</b> &divide; {m:m}</li>
+        <li data-why="That adds the impulse to the velocity. An impulse is a change in momentum, so divide it by the mass to get a change in velocity first."><b>u</b> + <b>I</b></li>
+        <li data-why="That is the change in velocity only. The new velocity is the old velocity plus the change."><b>I</b> &divide; {m:m}</li>
+      </ul>
+      <ol class="ladder"><li>Start from <b>I</b> = {m:m}<b>v</b> &minus; {m:m}<b>u</b> and solve for <b>v</b>.</li><li>Divide by the mass at the right moment.</li></ol>
+      <div class="solution"><p>{m:m}<b>v</b> = {m:m}<b>u</b> + <b>I</b>, so <b>v</b> = <b>u</b> + <b>I</b> &divide; {m:m}.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>5. Collisions in a plane</h2>
+    <p><b>An example first.</b> On a smooth table, particle A of mass 2 kg moves with velocity (4<b>i</b> + 3<b>j</b>) m s<sup>&minus;1</sup> and particle B of mass 3 kg moves with velocity (&minus;<b>i</b> + 2<b>j</b>) m s<sup>&minus;1</sup>. They collide and {term:coalesce|coalesce}. The total momentum before is 2(4<b>i</b> + 3<b>j</b>) + 3(&minus;<b>i</b> + 2<b>j</b>) = (8 &minus; 3)<b>i</b> + (6 + 6)<b>j</b> = (5<b>i</b> + 12<b>j</b>) kg m s<sup>&minus;1</sup>. After the collision the two move as one body of mass 5 kg with velocity <b>v</b>, so 5<b>v</b> = 5<b>i</b> + 12<b>j</b> and <b>v</b> = (<b>i</b> + 2.4<b>j</b>) m s<sup>&minus;1</sup>.</p>
+    <div class="key">
+      <p><b>Key idea:</b> in a collision between two particles on a smooth horizontal surface, the total momentum is the same after the collision as before, in each direction separately. This is {term:conservation-of-momentum|conservation of momentum} written for the <b>i</b> direction and for the <b>j</b> direction.</p>
+      <ul class="tick">
+        <li>As vectors: {m:m_A}<b>u</b><sub>A</sub> + {m:m_B}<b>u</b><sub>B</sub> = {m:m_A}<b>v</b><sub>A</sub> + {m:m_B}<b>v</b><sub>B</sub>. Written out, that is two equations: one for the <b>i</b>-components and one for the <b>j</b>-components.</li>
+        <li>If the particles coalesce, both have the same velocity afterwards, so the right-hand side is ({m:m_A} + {m:m_B})<b>v</b>.</li>
+        <li>The impulses on the two particles are equal in size and opposite in direction, as they were along a line.</li>
+        <li>Kinetic energy is not conserved when particles coalesce, and the kinetic energy never goes up in any collision.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two pucks that stick together</h3>
+      <p>On a smooth table, puck A of mass 0.6 kg has velocity (5<b>i</b> &minus; 2<b>j</b>) m s<sup>&minus;1</sup> and puck B of mass 0.9 kg has velocity (&minus;2<b>i</b> + 3<b>j</b>) m s<sup>&minus;1</sup>. They collide and coalesce. Find their common velocity and the impulse of A on B.</p>
+      <ol class="steps"><li>The <b>i</b> parts: {m:0.6*5+0.9*(-2)=3-1.8=1.2}. The <b>j</b> parts: {m:0.6*(-2)+0.9*3=-1.2+2.7=1.5}. The total momentum is (1.2<b>i</b> + 1.5<b>j</b>).</li><li>The mass afterwards is {m:0.6+0.9=1.5} kg, so the common velocity is (0.8<b>i</b> + <b>j</b>) m s<sup>&minus;1</sup>.</li><li>For B: {m:0.9*(0.8-(-2))=2.52} and {m:0.9*(1-3)=-1.8}. The impulse of A on B is (2.52<b>i</b> &minus; 1.8<b>j</b>) N s.</li></ol>
+      <p>For A the change is {m:0.6*(0.8-5)=-2.52} and {m:0.6*(1-(-2))=1.8}, which is the opposite vector, as it must be.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two particles that separate</h3>
+      <p>On a smooth table, A of mass 2 kg moves with velocity (6<b>i</b> + <b>j</b>) m s<sup>&minus;1</sup> and B of mass 4 kg with velocity (&minus;2<b>i</b> + 3<b>j</b>) m s<sup>&minus;1</sup>. A is to the left of B. After the collision A has velocity (&minus;<b>i</b> + 5<b>j</b>) m s<sup>&minus;1</sup>. Find the velocity of B.</p>
+      <ol class="steps"><li>The total before: {m:2*6+4*(-2)=4} in the <b>i</b> direction and {m:2*1+4*3=14} in the <b>j</b> direction.</li><li>The momentum of A after: {m:2*(-1)=-2} and {m:2*5=10}.</li><li>The momentum of B after: {m:4+2=6} and {m:14-10=4}. Divide by 4: the velocity of B is (1.5<b>i</b> + <b>j</b>) m s<sup>&minus;1</sup>.</li></ol>
+      <p>The impulse on B is 4[(1.5<b>i</b> + <b>j</b>) &minus; (&minus;2<b>i</b> + 3<b>j</b>)] = (14<b>i</b> &minus; 8<b>j</b>) N s, and the impulse on A is (&minus;14<b>i</b> + 8<b>j</b>) N s.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>On a smooth table, A of mass 1.5 kg has velocity (6<b>i</b> &minus; 2<b>j</b>) m s<sup>&minus;1</sup> and B of mass 0.5 kg has velocity (&minus;2<b>i</b> + 8<b>j</b>) m s<sup>&minus;1</sup>. They collide and coalesce. Find the common velocity.</p>
+      <ol class="steps"><li>The total <b>i</b>-momentum: {m:1.5*6+0.5*(-2)=}<span class="blank" data-answers="8">___</span>.</li><li>The total <b>j</b>-momentum: {m:1.5*(-2)+0.5*8=}<span class="blank" data-answers="1">___</span>.</li><li>The mass afterwards is 2 kg. The common velocity is ({m:frac(8, 2)=}<span class="blank" data-answers="4">___</span>)<b>i</b> + ({m:frac(1, 2)=}<span class="blank" data-answers="0.5">___</span>)<b>j</b>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The total momentum is (8<b>i</b> + <b>j</b>), and dividing by 2 gives (4<b>i</b> + 0.5<b>j</b>) m s<sup>&minus;1</sup>.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: collisions in a plane</h2>
+    <div class="q" data-answers="1.8" data-mode="value">
+      <p class="qtext">On a smooth table, particle A of mass 1.2 kilograms has velocity (5<b>i</b> + 2<b>j</b>) metres per second and particle B of mass 0.8 kilograms has velocity (&minus;3<b>i</b> + 4<b>j</b>) metres per second. They collide and coalesce. Find the <b>i</b>-component of their common velocity, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the total momentum in the <b>i</b> direction before the collision.</li><li>Divide by the combined mass.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.6">That is the total momentum in the <b>i</b> direction. Divide by the combined mass to get the velocity.</li>
+        <li data-if="1">That adds the velocities without their masses. Momentum is mass times velocity, so use the masses.</li>
+      </ul>
+      <div class="solution"><p>{m:1.2*5+0.8*(-3)=6-2.4=3.6}, and the combined mass is 2, so {m:frac(3.6, 2)=1.8} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="1.5" data-mode="value">
+      <p class="qtext">On a smooth table, particle A of mass 3 kilograms has velocity (2<b>i</b> + 5<b>j</b>) metres per second and particle B of mass 2 kilograms has velocity &minus;3<b>i</b> metres per second. After they collide, A has velocity (&minus;<b>i</b> + 4<b>j</b>) metres per second. Find the <b>j</b>-component of the velocity of B after the collision, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Use only the <b>j</b> direction: the total <b>j</b>-momentum is the same before and after.</li><li>B has no <b>j</b>-component of velocity before the collision.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is the <b>j</b>-momentum of B. Divide by the mass of B to get its velocity.</li>
+      </ul>
+      <div class="solution"><p>{m:3*5+2*0=3*4+2*v}, so {m:15=12+2 v} and {m:v=1.5} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">On a smooth table, particle A of mass 2 kilograms moves with velocity 9<b>i</b> metres per second and particle B of mass 3 kilograms moves with velocity 8<b>j</b> metres per second. They collide and coalesce. Find their speed afterwards, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the total momentum as a vector, then divide by the combined mass.</li><li>The speed is the magnitude of the common velocity.</li></ol>
+      <ul class="wrong">
+        <li data-if="8.4">That adds the two components of the common velocity. The speed is the magnitude: square them, add, and take the square root.</li>
+      </ul>
+      <div class="solution"><p>The total momentum is (18<b>i</b> + 24<b>j</b>), so the common velocity is (3.6<b>i</b> + 4.8<b>j</b>), with speed {m:sqrt(3.6^2+4.8^2)=sqrt(36)=6} metres per second.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Two particles collide on a smooth horizontal table. Which statement is correct?</p>
+      <ul class="options">
+        <li data-correct>The total momentum is the same after the collision as before, in the <b>i</b> direction and in the <b>j</b> direction</li>
+        <li data-why="The momentum of one particle changes, because the other pushes it. Only the total of the two is the same after as before.">Each particle has the same momentum after the collision as before</li>
+        <li data-why="Kinetic energy is lost when particles coalesce, and it is never gained. Only the total momentum is the same after as before.">The total kinetic energy is the same after the collision as before</li>
+      </ul>
+      <ol class="ladder"><li>The two particles push on each other with equal and opposite impulses.</li><li>Which quantity do those impulses leave unchanged in the total?</li></ol>
+      <div class="solution"><p>The equal and opposite impulses cancel in the total momentum, in each direction.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>6. The angle a path turns through</h2>
+    <p><b>An example first.</b> A puck changes its velocity from <b>u</b> = (5<b>i</b> + 2<b>j</b>) m s<sup>&minus;1</sup> to <b>v</b> = (4<b>i</b> + 4<b>j</b>) m s<sup>&minus;1</sup>. Before, it moved at {m:tan^(-1)(frac(2, 5))=21.80} degrees above the <b>i</b> direction. After, it moves at {m:tan^(-1)(frac(4, 4))=45} degrees above it. The path turned through {m:45-21.80=23.20}, which is 23.2 degrees to 3 significant figures.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the {term:angle-turned-through|angle turned through} is the angle between the direction of the velocity before and the direction of the velocity after.</p>
+      <ul class="tick">
+        <li>Find the direction of each velocity as an angle from the <b>i</b> line, with the inverse tangent of the <b>j</b>-component over the <b>i</b>-component. Sketch each one to place it in the right quadrant.</li>
+        <li>Subtract the two angles to find the angle between them. If you find more than 180 degrees, take it away from 360 degrees.</li>
+        <li>The speeds do not matter, only the directions. The direction of the impulse is a different angle: do not use it for this.</li>
+        <li>This does not need the scalar product. Work out the two directions and compare them.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:momentum-vectors-turn}<figcaption>The velocity before, <b>u</b>, and the velocity after, <b>v</b>, drawn from one point. The angle between them is the angle the path turns through.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a puck turned up the table</h3>
+      <p>A puck has velocity (6<b>i</b> &minus; 2<b>j</b>) m s<sup>&minus;1</sup> before a hit and (4<b>i</b> + 4<b>j</b>) m s<sup>&minus;1</sup> after it. Find the angle the path turns through.</p>
+      <ol class="steps"><li>Before: {m:tan^(-1)(frac(2, 6))=18.43} degrees below the <b>i</b> direction.</li><li>After: {m:tan^(-1)(frac(4, 4))=45} degrees above the <b>i</b> direction.</li><li>One is below and one is above, so add the angles: {m:18.43+45=63.43}. The path turns through 63.4 degrees to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a path that turns back</h3>
+      <p>A puck has velocity (7<b>i</b> + <b>j</b>) m s<sup>&minus;1</sup> before a collision and (&minus;3<b>i</b> &minus; 4<b>j</b>) m s<sup>&minus;1</sup> after it. Find the angle the path turns through.</p>
+      <ol class="steps"><li>Before: {m:tan^(-1)(frac(1, 7))=8.13} degrees above the <b>i</b> direction.</li><li>After: both components are negative, so the puck moves down and to the left. The acute angle with the negative <b>i</b> direction is {m:tan^(-1)(frac(4, 3))=53.13} degrees, so the direction is {m:180-53.13=126.87} degrees below the <b>i</b> direction, measured clockwise.</li><li>One is above and one is below, so add the angles: {m:8.13+126.87=135}. The path turns through 135 degrees, which is less than 180.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A puck has velocity (2<b>i</b> + 2<b>j</b>) m s<sup>&minus;1</sup> before a hit and (3<b>i</b> &minus; 2<b>j</b>) m s<sup>&minus;1</sup> after it. Find the angle the path turns through.</p>
+      <ol class="steps"><li>Before: {m:tan^(-1)(frac(2, 2))=}<span class="blank" data-answers="45">___</span> degrees above the <b>i</b> direction.</li><li>After: {m:tan^(-1)(frac(2, 3))=33.69}, so about <span class="blank" data-answers="33.7">___</span> degrees below it.</li><li>One is above and one is below, so add: <span class="blank" data-answers="78.7">___</span> degrees to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:45+33.69=78.69}, so the path turns through 78.7 degrees.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the angle a path turns through</h2>
+    <div class="q" data-answers="39.8" data-mode="value">
+      <p class="qtext">A puck moves with velocity 6<b>i</b> metres per second. After a hit its velocity is (6<b>i</b> + 5<b>j</b>) metres per second. Find the angle its path turns through, in degrees. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The velocity before is along the <b>i</b> line, so its angle from the <b>i</b> line is zero.</li><li>Find the angle of the velocity after from the <b>i</b> line with the inverse tangent.</li></ol>
+      <ul class="wrong">
+        <li data-if="50.2">That is the angle with the <b>j</b> line. The question asks for the angle from the <b>i</b> line, which is where the puck started.</li>
+      </ul>
+      <div class="solution"><p>{m:tan(theta)=frac(5, 6)}, so {m:theta=tan^(-1)(frac(5, 6))=39.806} degrees, which is 39.8 degrees to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="49.4" data-mode="value">
+      <p class="qtext">A puck has velocity (4<b>i</b> + <b>j</b>) metres per second before a collision and (3<b>i</b> + 6<b>j</b>) metres per second after it. Find the angle its path turns through, in degrees. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the angle of each velocity from the <b>i</b> line, using the <b>j</b>-component over the <b>i</b>-component.</li><li>Both are above the <b>i</b> line, so the angle between them is their difference.</li></ol>
+      <ul class="wrong">
+        <li data-if="12.5">That takes the angle after as {m:tan^(-1)(frac(3, 6))}, the wrong way up. The tangent is the <b>j</b>-component over the <b>i</b>-component.</li>
+      </ul>
+      <div class="solution"><p>Before: {m:tan^(-1)(frac(1, 4))=14.04}. After: {m:tan^(-1)(frac(6, 3))=63.43}. The difference is {m:63.43-14.04=49.39}, which is 49.4 degrees to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="59.0" data-mode="value">
+      <p class="qtext">A puck of mass 2 kilograms slides with velocity 3<b>i</b> metres per second. It is given an impulse of 10<b>j</b> newton seconds. Find the angle its path turns through, in degrees. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the velocity after the impulse first.</li><li>The velocity before is along the <b>i</b> line. Find the angle of the new velocity from it.</li></ol>
+      <ul class="wrong">
+        <li data-if="90">That is the direction of the impulse, not the angle the path turns through. Use the velocity before and the velocity after.</li>
+        <li data-if="31.0">That is the angle of the new velocity with the <b>j</b> line. The path turns from the <b>i</b> line, so use the angle with the <b>i</b> line.</li>
+      </ul>
+      <div class="solution"><p>The change in velocity is {m:frac(10, 2)=5} in the <b>j</b> direction, so the new velocity is (3<b>i</b> + 5<b>j</b>). {m:tan^(-1)(frac(5, 3))=59.04}, so the path turns through 59.0 degrees to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A puck's velocity changes from <b>u</b> to <b>v</b>. Which statement describes the angle its path turns through?</p>
+      <ul class="options">
+        <li data-correct>The angle between the direction of <b>u</b> and the direction of <b>v</b></li>
+        <li data-why="The direction of the impulse is a different angle. The impulse is the change in momentum, and it does not point the way the puck is moving.">The angle the impulse makes with the <b>i</b> line</li>
+        <li data-why="The speeds say how fast the puck moves, not which way. A puck can turn through a large angle without changing its speed.">The difference between the speed before and the speed after</li>
+      </ul>
+      <ol class="ladder"><li>The path is the line the puck moves along. Which way does it point before, and after?</li><li>Do speeds have a direction?</li></ol>
+      <div class="solution"><p>The path turns from the direction of <b>u</b> to the direction of <b>v</b>, so the angle between those two directions is the angle turned through.</p></div>
+    </div>
+  </div>
+</section>
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the velocity after back to the velocity before</h2>
+    <p>So far you have started with the velocity before and found something after. Now turn it round.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the velocity before and the impulse, find the velocity after.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the velocity after and the impulse, find the velocity before. From the common velocity of two particles that coalesce, find the velocity or the mass of one of them.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> write the equation with the unknown in it, one component at a time, and solve it for that one thing.</p>
+      <ul class="tick">
+        <li>Before an impulse: <b>u</b> = <b>v</b> &minus; <b>I</b> &divide; {m:m}. Take the change away from the velocity after.</li>
+        <li>For a coalescence: the total momentum of the pair equals ({m:m_A} + {m:m_B})<b>v</b>. Take away the momentum you know to find the momentum you want, then divide by its mass.</li>
+        <li>An unknown mass appears in both the left and the right of the equation. Collect the terms in {m:m_B} on one side.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the velocity before a hit</h3>
+      <p>A puck of mass 0.3 kg moves with velocity (4<b>i</b> + 5<b>j</b>) m s<sup>&minus;1</sup> after it is hit. The impulse on it was (0.9<b>i</b> &minus; 1.2<b>j</b>) N s. Find its velocity before it was hit.</p>
+      <ol class="steps"><li>The change in velocity: {m:frac(0.9, 0.3)=3} and {m:frac(-1.2, 0.3)=-4}, so (3<b>i</b> &minus; 4<b>j</b>).</li><li>Take it away from the velocity after: {m:4-3=1} and {m:5-(-4)=9}.</li><li>The velocity before was (<b>i</b> + 9<b>j</b>) m s<sup>&minus;1</sup>.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the velocity of one particle before</h3>
+      <p>On a smooth table, particle A of mass 4 kg moves with an unknown velocity and particle B of mass 2 kg moves with velocity (&minus;4<b>i</b> + 5<b>j</b>) m s<sup>&minus;1</sup>. They collide and coalesce, and move with velocity (3<b>i</b> + <b>j</b>) m s<sup>&minus;1</sup>. Find the velocity of A before the collision.</p>
+      <ol class="steps"><li>The total momentum after: {m:6*3=18} and {m:6*1=6}, so (18<b>i</b> + 6<b>j</b>).</li><li>The momentum of B before: {m:2*(-4)=-8} and {m:2*5=10}.</li><li>The momentum of A before: {m:18-(-8)=26} and {m:6-10=-4}. Divide by 4: the velocity of A was (6.5<b>i</b> &minus; <b>j</b>) m s<sup>&minus;1</sup>.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle of mass 0.6 kg has velocity (6<b>i</b> &minus; 2<b>j</b>) m s<sup>&minus;1</sup> after an impulse of (2.4<b>i</b> + 1.8<b>j</b>) N s. Find its velocity before.</p>
+      <ol class="steps"><li>The change in velocity: {m:frac(2.4, 0.6)=}<span class="blank" data-answers="4">___</span> and {m:frac(1.8, 0.6)=}<span class="blank" data-answers="3">___</span>.</li><li>The velocity before: {m:6-4=}<span class="blank" data-answers="2">___</span> and {m:-2-3=}<span class="blank" data-answers="-5">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The change is (4<b>i</b> + 3<b>j</b>), and taking it away gives a velocity before of (2<b>i</b> &minus; 5<b>j</b>) m s<sup>&minus;1</sup>.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">A particle of mass 0.5 kilograms has velocity (2<b>i</b> + 6<b>j</b>) metres per second after an impulse of (&minus;3<b>i</b> + <b>j</b>) newton seconds. Find the <b>i</b>-component of its velocity before the impulse, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Divide the <b>i</b>-component of the impulse by the mass to find the change in the <b>i</b>-component of the velocity.</li><li>The velocity after is the velocity before plus the change. Rearrange.</li></ol>
+      <ul class="wrong">
+        <li data-if="-4">That adds the change instead of taking it away. The change is what happened to reach the velocity after.</li>
+      </ul>
+      <div class="solution"><p>The change is {m:frac(-3, 0.5)=-6}, so {m:u+(-6)=2} and {m:u=8} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">A particle of mass 2.5 kilograms has velocity (4<b>i</b> + <b>j</b>) metres per second after an impulse of (10<b>i</b> &minus; 20<b>j</b>) newton seconds. Find the <b>j</b>-component of its velocity before the impulse, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Divide the <b>j</b>-component of the impulse by the mass to find the change in the <b>j</b>-component of the velocity.</li><li>Take that change away from the <b>j</b>-component after.</li></ol>
+      <ul class="wrong">
+        <li data-if="-7">That adds the change instead of taking it away. The velocity before is the velocity after minus the change.</li>
+      </ul>
+      <div class="solution"><p>The change is {m:frac(-20, 2.5)=-8}, so the velocity before is {m:1-(-8)=9} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">On a smooth table, particle A of mass 2 kilograms and particle B of mass 3 kilograms collide and coalesce. B has velocity (2<b>i</b> &minus; 3<b>j</b>) metres per second before the collision. The common velocity afterwards is (4<b>i</b> + 2<b>j</b>) metres per second. Find the <b>i</b>-component of the velocity of A before the collision, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Use the <b>i</b> direction: the total momentum after is the combined mass times the <b>i</b>-component of the common velocity.</li><li>Take away the <b>i</b>-momentum of B, then divide by the mass of A.</li></ol>
+      <ul class="wrong">
+        <li data-if="14">That is the <b>i</b>-momentum of A. Divide by its mass to find its velocity.</li>
+      </ul>
+      <div class="solution"><p>{m:5*4=20}, and B has {m:3*2=6}, so A has {m:20-6=14}. Then {m:frac(14, 2)=7} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">On a smooth table, particle A of mass 2 kilograms has velocity (6<b>i</b> + 2<b>j</b>) metres per second. It collides with particle B, which has velocity (&minus;2<b>i</b> + 4<b>j</b>) metres per second, and they coalesce. The common velocity afterwards is (1.2<b>i</b> + 3.2<b>j</b>) metres per second. Find the mass of B, in kilograms. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write the equation for the <b>i</b> direction, with the mass of B as the unknown.</li><li>The mass after is the sum of both masses, and it includes the unknown.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.8">That leaves the mass of B out of the mass afterwards. After the collision the combined mass is {m:2+m_B}.</li>
+      </ul>
+      <div class="solution"><p>{m:2*6+m_B*(-2)=(2+m_B)*1.2}, so {m:12-2 m_B=2.4+1.2 m_B}. Then {m:9.6=3.2 m_B} and {m:m_B=3} kilograms.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ali says:</b> a puck of mass 0.5 kg has velocity (3<b>i</b> + 4<b>j</b>) m s<sup>&minus;1</sup> before it is hit and (&minus;4<b>i</b> + 3<b>j</b>) m s<sup>&minus;1</sup> after. &ldquo;The speed is 5 before and 5 after, so the impulse is zero.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Impulse is the change in momentum as a vector, and the direction changed. The impulse is 0.5(&minus;7<b>i</b> &minus; <b>j</b>) = (&minus;3.5<b>i</b> &minus; 0.5<b>j</b>) N s</li>
+        <li data-why="The mass does multiply the change, but that is not the slip. The slip is using the speeds: the speed is the same but the velocity is not.">The mass should have been multiplied by 5 first</li>
+        <li data-why="The speed has not changed, but impulse depends on the velocity, which includes the direction. Ali has used the speeds, which have no direction.">Nothing: a speed that does not change means no impulse</li>
+      </ul>
+      <ol class="ladder"><li>Impulse is {m:m}<b>v</b> &minus; {m:m}<b>u</b>, a vector subtraction.</li><li>Are the two velocity vectors the same?</li></ol>
+      <div class="solution"><p>The velocities are different vectors, so the change in momentum is not zero: {m:0.5*(-4-3)=-3.5} in the <b>i</b> direction and {m:0.5*(3-4)=-0.5} in the <b>j</b> direction.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Beth says:</b> a particle of mass 0.4 kg changes its velocity from (4<b>i</b> + 2<b>j</b>) m s<sup>&minus;1</sup> to (&minus;3<b>i</b> + 6<b>j</b>) m s<sup>&minus;1</sup>. She writes <b>I</b> = 0.4(&minus;3 &minus; 4)<b>i</b> + (6 &minus; 2)<b>j</b> = (&minus;2.8<b>i</b> + 4<b>j</b>) N s. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The mass multiplies both components, so the <b>j</b>-component is {m:0.4*4=1.6}, not 4</li>
+        <li data-why="Her i-component is right: 0.4 &times; (&minus;7) is &minus;2.8. The slip is in the j-component, where the mass is missing.">The <b>i</b>-component should be positive</li>
+        <li data-why="Taking the momentum before away from the momentum after is the right order. The slip is that the mass was not multiplied into the j-component.">She should have taken the velocity after away from the velocity before</li>
+      </ul>
+      <ol class="ladder"><li>Look at each component of her answer. Is the mass in both?</li><li>The bracket should cover the whole change in velocity.</li></ol>
+      <div class="solution"><p>The impulse is 0.4(&minus;7<b>i</b> + 4<b>j</b>) = (&minus;2.8<b>i</b> + 1.6<b>j</b>) N s.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Chen says:</b> an impulse is (6<b>i</b> + 8<b>j</b>) N s. &ldquo;The acute angle with the <b>i</b> line has tangent 6 over 8, so it is 36.9 degrees.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The tangent of the angle with the <b>i</b> line is the <b>j</b>-component over the <b>i</b>-component, 8 over 6, so the angle is 53.1 degrees</li>
+        <li data-why="The magnitude has nothing to do with this angle. The slip is in which component is the numerator of the fraction.">The magnitude should have been divided out first</li>
+        <li data-why="A tangent always uses the component opposite the angle over the component next to it. The angle with the i line is opposite the j-component, so 6 over 8 is the angle with the j line.">Nothing: 6 over 8 is correct for the <b>i</b> line</li>
+      </ul>
+      <ol class="ladder"><li>Sketch the triangle. Which side is opposite the angle with the <b>i</b> line?</li><li>Tangent is the opposite side over the side next to the angle.</li></ol>
+      <div class="solution"><p>{m:tan(theta)=frac(8, 6)}, so {m:theta=tan^(-1)(frac(8, 6))=53.13} degrees. Chen found the angle with the <b>j</b> line instead.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">A sledge of mass 20 kilograms has momentum (90<b>i</b> &minus; 120<b>j</b>) kilogram metres per second. It is given an impulse of (&minus;30<b>i</b> + 40<b>j</b>) newton seconds. Find its speed afterwards, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Add the impulse to the momentum to find the momentum afterwards.</li><li>Divide by the mass to find the velocity, then find its magnitude.</li></ol>
+      <ul class="wrong">
+        <li data-if="7.5">That is the speed before the impulse. Add the impulse to the momentum first.</li>
+        <li data-if="100">That is the size of the momentum afterwards. Divide by the mass to turn it into a speed.</li>
+      </ul>
+      <div class="solution"><p>The momentum afterwards is (60<b>i</b> &minus; 80<b>j</b>), so the velocity is (3<b>i</b> &minus; 4<b>j</b>) and the speed is {m:sqrt(3^2+4^2)=5} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">A particle of mass 0.6 kilograms changes its velocity from (4<b>i</b> + 5<b>j</b>) metres per second to (&minus;2<b>i</b> &minus; 3<b>j</b>) metres per second. Find the magnitude of the impulse on it, in newton seconds. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the change in velocity as a vector.</li><li>Find its magnitude, then multiply by the mass.</li></ol>
+      <ul class="wrong">
+        <li data-if="8.4">That adds the two components of the change in velocity. Use Pythagoras: square them, add, and take the square root.</li>
+      </ul>
+      <div class="solution"><p>The change in velocity is (&minus;6<b>i</b> &minus; 8<b>j</b>), with magnitude {m:sqrt(6^2+8^2)=10}. The impulse has magnitude {m:0.6*10=6} N s.</p></div>
+    </div>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">On a smooth table, particle A of mass 2 kilograms moves with velocity (5<b>i</b> + <b>j</b>) metres per second and hits particle B, of mass 6 kilograms, which is at rest. Afterwards A moves with velocity (&minus;<b>i</b> + <b>j</b>) metres per second. Find the magnitude of the impulse of A on B, in newton seconds. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Use conservation of momentum to find the velocity of B afterwards. Think about each direction separately.</li><li>The impulse on B is its mass times its change in velocity.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is the speed of B afterwards. Multiply by the mass of B to get the impulse.</li>
+      </ul>
+      <div class="solution"><p>The <b>i</b> direction: {m:2*5=2*(-1)+6 v}, so {m:v=2}. The <b>j</b> direction: {m:2*1=2*1+6 w}, so B has no <b>j</b>-component. B moves with velocity 2<b>i</b>, so the impulse is 12<b>i</b> N s, with magnitude {m:6*2=12} N s.</p></div>
+    </div>
+    <div class="q" data-answers="106" data-mode="value">
+      <p class="qtext">A puck has velocity (&minus;4<b>i</b> + 3<b>j</b>) metres per second before it hits a bat and (4<b>i</b> + 3<b>j</b>) metres per second after it. Find the angle its path turns through, in degrees. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the direction of each velocity from the <b>i</b> line, and sketch them.</li><li>One velocity points to the left and one to the right. Both are above the <b>i</b> line.</li></ol>
+      <ul class="wrong">
+        <li data-if="36.9">That is the angle of one velocity with the <b>i</b> line. The path turns from one direction to the other, so use both.</li>
+      </ul>
+      <div class="solution"><p>After: {m:tan^(-1)(frac(3, 4))=36.87} degrees above the <b>i</b> direction. Before: {m:180-36.87=143.13} degrees. The difference is {m:143.13-36.87=106.26}, which is 106 degrees to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">An impulse is (&minus;6<b>i</b> + 8<b>j</b>) N s. Which statement is correct?</p>
+      <ul class="options">
+        <li data-correct>Its magnitude is 10 N s</li>
+        <li data-why="That adds &minus;6 and 8. The magnitude comes from Pythagoras: the square root of 36 + 64.">Its magnitude is 2 N s</li>
+        <li data-why="That adds the two numbers without their signs. The magnitude comes from Pythagoras: the square root of 36 + 64.">Its magnitude is 14 N s</li>
+      </ul>
+      <ol class="ladder"><li>Square each component and add the squares.</li><li>Take the square root.</li></ol>
+      <div class="solution"><p>{m:sqrt(6^2+8^2)=sqrt(100)=10}, so the magnitude is 10 N s.</p></div>
+    </div>
+  </div>
+</section>
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement. Give answers that are not exact to 3 significant figures.</p>
+    <h3>Question 1 (7 marks)</h3>
+    <p>An ice hockey puck of mass 0.17 kg slides on smooth ice with velocity 24<b>i</b> m s<sup>&minus;1</sup>. It is struck by a stick and afterwards moves with velocity 7<b>j</b> m s<sup>&minus;1</sup>, so its path has turned through a right angle.</p>
+    <figure class="figure-lg">{fig:momentum-vectors-q-puck}<figcaption>The velocity of the puck before and after the stick hits it.</figcaption></figure>
+    <div class="q" data-answers="-4.08" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the <b>i</b>-component of the impulse of the stick on the puck, in newton seconds. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The impulse is the momentum after minus the momentum before.</li><li>Take the <b>i</b>-component of each momentum.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.08">That has the right size but the wrong sign. The momentum before is in the positive <b>i</b> direction and nothing is left in that direction afterwards, so the change is negative.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:0.17*0-0.17*24=-4.08} N s.</p>
+        <ul class="markscheme"><li><b>M1</b> for momentum after minus momentum before in the <b>i</b> direction, with the mass in both</li><li><b>A1</b> for &minus;4.08</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="4.25" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the magnitude of the impulse, in newton seconds. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the <b>j</b>-component of the impulse as well.</li><li>Use Pythagoras on the two components.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.89">That takes the speeds away from each other, 24 &minus; 7, and multiplies by the mass. Find the impulse as a vector first, then its magnitude.</li>
+      </ul>
+      <div class="solution">
+        <p>The <b>j</b>-component is {m:0.17*7=1.19}. The magnitude is {m:sqrt(4.08^2+1.19^2)=sqrt(18.0625)=4.25}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the square root of the sum of the squares of the two components</li><li><b>A1</b> for 4.25</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="164" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the angle between the impulse and the original direction of motion of the puck, in degrees. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The original direction is the positive <b>i</b> direction. Sketch the impulse: it points left and up.</li><li>Find the acute angle with the <b>i</b> line first, then use it to find the angle from the positive <b>i</b> direction.</li></ol>
+      <ul class="wrong">
+        <li data-if="16.3">That is the acute angle between the impulse and the <b>i</b> line. The impulse points to the left, so the angle from the positive <b>i</b> direction is larger than 90 degrees.</li>
+      </ul>
+      <div class="solution">
+        <p>The acute angle with the <b>i</b> line has {m:tan(theta)=frac(1.19, 4.08)=0.2917}, so it is 16.26 degrees. The impulse points left and up, so the angle from the positive <b>i</b> direction is {m:180-16.26=163.74}, which is 164 degrees.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:tan(theta)} as the <b>j</b>-component over the <b>i</b>-component, or the equivalent</li><li><b>A1</b> for 16.3 degrees</li><li><b>A1</b> for 164 degrees</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (7 marks)</h3>
+    <p>On a smooth horizontal table, particle A of mass 2.5 kg moves with velocity (6<b>i</b> + 4<b>j</b>) m s<sup>&minus;1</sup> and particle B of mass 1.5 kg moves with velocity (&minus;2<b>i</b> + 4<b>j</b>) m s<sup>&minus;1</sup>. The particles collide and coalesce.</p>
+    <div class="q" data-answers="3" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the <b>i</b>-component of the common velocity, in metres per second. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Write the total momentum in the <b>i</b> direction before the collision.</li><li>It equals the combined mass times the <b>i</b>-component of the common velocity.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">That is the total momentum in the <b>i</b> direction. Divide by the combined mass to get the velocity.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:2.5*6+1.5*(-2)=(2.5+1.5) v}, so {m:12=4 v} and {m:v=3} metres per second.</p>
+        <ul class="markscheme"><li><b>M1</b> for conservation of momentum in the <b>i</b> direction, with the combined mass</li><li><b>A1</b> for 3</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the speed of the combined particle, in metres per second. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the <b>j</b>-component of the common velocity in the same way.</li><li>The speed is the magnitude of the common velocity.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">That adds the two components of the common velocity. The speed is the magnitude: square them, add, and take the square root.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:2.5*4+1.5*4=4 w}, so {m:16=4 w} and {m:w=4}. The speed is {m:sqrt(3^2+4^2)=5} metres per second.</p>
+        <ul class="markscheme"><li><b>M1</b> for the <b>j</b>-component of the common velocity, or the magnitude of the velocity as the square root of the sum of squares</li><li><b>A1</b> for 5</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="30" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the kinetic energy lost in the collision, in joules. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Kinetic energy is half the mass times the speed squared. Find the speed of each particle before the collision.</li><li>Find the total kinetic energy before and after, then take one away from the other.</li></ol>
+      <ul class="wrong">
+        <li data-if="-30">That has the right size but the wrong sign. Energy is lost, so the amount lost is a positive number: before minus after.</li>
+      </ul>
+      <div class="solution">
+        <p>Before: A has speed squared {m:6^2+4^2=52} and B has {m:2^2+4^2=20}. The total is {m:frac(1, 2)*2.5*52+frac(1, 2)*1.5*20=65+15=80} J. After: {m:frac(1, 2)*4*5^2=50} J. The loss is {m:80-50=30} J.</p>
+        <ul class="markscheme"><li><b>M1</b> for the kinetic energy of one particle before the collision using its speed squared from both components</li><li><b>M1</b> for the kinetic energy after the collision, using the combined mass</li><li><b>A1</b> for 30</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (7 marks)</h3>
+    <p>A space probe of mass 50 kg, far from any planet, drifts with velocity (&minus;3<b>i</b> + 2<b>j</b>) m s<sup>&minus;1</sup>. A thruster gives it an impulse of magnitude 250 N s in the direction of the vector (3<b>i</b> + 4<b>j</b>).</p>
+    <div class="q" data-answers="150" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the <b>i</b>-component of the impulse, in newton seconds. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the length of the direction vector (3<b>i</b> + 4<b>j</b>) to make a unit vector.</li><li>Multiply the unit vector by the magnitude of the impulse.</li></ol>
+      <ul class="wrong">
+        <li data-if="750">That multiplies the magnitude by 3 without making the direction vector a unit vector first. Divide by its length, so the vector has length 1.</li>
+      </ul>
+      <div class="solution">
+        <p>The length of (3<b>i</b> + 4<b>j</b>) is {m:sqrt(3^2+4^2)=5}. The impulse is {m:250*frac(3, 5)=150} in the <b>i</b> direction and {m:250*frac(4, 5)=200} in the <b>j</b> direction.</p>
+        <ul class="markscheme"><li><b>M1</b> for the unit vector in the direction of (3<b>i</b> + 4<b>j</b>), or the magnitude times the ratio of the <b>i</b>-component to the length</li><li><b>A1</b> for 150</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the speed of the probe after the impulse, in metres per second. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Divide the impulse by the mass to find the change in velocity, and add it to the velocity before.</li><li>The speed is the magnitude of the new velocity.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That is the size of the change in velocity, not the new speed. The probe was already moving, so add the change to the velocity before.</li>
+      </ul>
+      <div class="solution">
+        <p>The change in velocity is {m:frac(150, 50)=3} and {m:frac(200, 50)=4}. The new velocity is {m:-3+3=0} and {m:2+4=6}, so it is 6<b>j</b>, with speed 6 metres per second.</p>
+        <ul class="markscheme"><li><b>M1</b> for the impulse divided by the mass, added to the velocity before</li><li><b>A1</b> for 6</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="56.3" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the angle the path of the probe turns through, in degrees. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the direction of the velocity before from the <b>i</b> line, with a sketch.</li><li>The velocity after is along the <b>j</b> line. Subtract the two directions.</li></ol>
+      <ul class="wrong">
+        <li data-if="33.7">That is the acute angle between the velocity before and the negative <b>i</b> direction. The velocity before points to the left, so its direction is 180 degrees less that angle. Take the direction after, 90 degrees, away from it.</li>
+      </ul>
+      <div class="solution">
+        <p>Before: the velocity (&minus;3<b>i</b> + 2<b>j</b>) makes {m:tan^(-1)(frac(2, 3))=33.69} degrees with the negative <b>i</b> direction, so it is at {m:180-33.69=146.31} degrees. After: the velocity is along <b>j</b>, at 90 degrees. The path turns through {m:146.31-90=56.31}, which is 56.3 degrees.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:tan^(-1)(frac(2, 3))} or the equivalent for the velocity before</li><li><b>M1</b> for the angle between the two directions, using the direction of the velocity after as 90 degrees</li><li><b>A1</b> for 56.3</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (7 marks)</h3>
+    <p>On a smooth horizontal table, particle A of mass 3 kg moves with velocity (7<b>i</b> + 3<b>j</b>) m s<sup>&minus;1</sup> and collides with particle B, of mass 4 kg, which is at rest. After the collision A moves with velocity (<b>i</b> + 3<b>j</b>) m s<sup>&minus;1</sup>.</p>
+    <div class="q" data-answers="4.5" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the speed of B after the collision, in metres per second. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Use conservation of momentum in the <b>i</b> direction, and then in the <b>j</b> direction.</li><li>Find the velocity of B as a vector, then its speed.</li></ol>
+      <ul class="wrong">
+        <li data-if="18">That is the momentum of B in the <b>i</b> direction. Divide by the mass of B to get its velocity.</li>
+      </ul>
+      <div class="solution">
+        <p>The <b>i</b> direction: {m:3*7+4*0=3*1+4 v}, so {m:21=3+4 v} and {m:v=4.5}. The <b>j</b> direction: {m:3*3=3*3+2 w}, so {m:w=0}. B moves with velocity 4.5<b>i</b>, so its speed is 4.5 metres per second.</p>
+        <ul class="markscheme"><li><b>M1</b> for conservation of momentum in the <b>i</b> direction</li><li><b>A1</b> for 4.5</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="18" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the magnitude of the impulse of A on B, in newton seconds. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The impulse on B is its mass times its change in velocity.</li><li>B starts at rest.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.5">That is the speed of B. The impulse is the mass of B times its change in velocity.</li>
+      </ul>
+      <div class="solution">
+        <p>The impulse on B is {m:4*4.5=18}<b>i</b> N s, so its magnitude is 18 N s.</p>
+        <ul class="markscheme"><li><b>M1</b> for the mass of B times its change in velocity, or the change in momentum of A</li><li><b>A1</b> for 18</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="48.4" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the angle the path of A turns through, in degrees. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the direction of each velocity of A from the <b>i</b> line.</li><li>Both are above the <b>i</b> line, so subtract the two angles.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.76">That takes the angle before as {m:tan^(-1)(frac(3, 7))}, which is right, but the angle after as {m:tan^(-1)(frac(1, 3))}, the wrong way up. The tangent is the <b>j</b>-component over the <b>i</b>-component.</li>
+      </ul>
+      <div class="solution">
+        <p>Before: {m:tan^(-1)(frac(3, 7))=23.20}. After: {m:tan^(-1)(frac(3, 1))=71.57}. The path turns through {m:71.57-23.20=48.37}, which is 48.4 degrees.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:tan^(-1)(frac(3, 7))} for the direction before</li><li><b>M1</b> for {m:tan^(-1)(frac(3, 1))} for the direction after</li><li><b>A1</b> for 48.4</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Modelling assumptions</h2>
+    <p>Every answer on this page comes from a model: a simplified description of the real situation. Here is what each assumption means, and what changes if it fails.</p>
+    <ul class="tick">
+      <li><b>Particles.</b> Each puck, probe or sledge is treated as a point with all its mass in one place, so its size and its spin are ignored. A puck that spins after being hit carries off some of the energy that a particle could not.</li>
+      <li><b>A smooth horizontal surface.</b> The motion is seen from above, with <b>i</b> and <b>j</b> both horizontal and no friction. On a rough surface friction would give every particle a small impulse against its motion.</li>
+      <li><b>Impulses are instant.</b> A hit or a collision lasts a very short time and its impulse is much larger than any other, so the velocity before and after are the velocities immediately before and immediately after.</li>
+      <li><b>No outside impulse during a collision.</b> Momentum is the same after as before in each direction only if nothing outside the two particles gives either of them an impulse. A third particle, or a wall, would break that.</li>
+      <li><b>Far from any planet.</b> For a space probe, gravity is ignored, so the thruster impulse is the only change in its momentum. Near a planet its weight would give it a small impulse every second.</li>
+      <li><b>Particles that coalesce.</b> The two stay together and move with one velocity. If they bounced a little, they would not.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the same equations work in each direction.</b> Newton&rsquo;s second law is a vector equation. The <b>i</b> part of a force changes only the <b>i</b> part of the momentum, and the <b>j</b> part changes only the <b>j</b> part, so each direction can be treated as a separate straight-line problem.</li>
+      <li><b>Why impulse is momentum after minus momentum before.</b> The impulse of a force acting for a short time is the force times the time, and it equals the change in momentum. This is a vector fact: both sides have a direction, and they match.</li>
+      <li><b>Why the total momentum is the same in a collision.</b> A pushes B and B pushes A with equal and opposite forces for the same time, so the impulses are equal and opposite vectors. Each impulse is a change in momentum, so the two changes add to the zero vector.</li>
+      <li><b>Why the angle turned is not the direction of the impulse.</b> The impulse is the difference of two momentum vectors. It points along the third side of the momentum triangle, which is not the direction of either velocity, so the direction of the impulse and the angle turned are different angles.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Subtracting the speeds when the velocities are vectors. A particle can turn without changing its speed and still receive an impulse.</li>
+      <li>Taking the momentum after away from the momentum before, which gives the impulse with the wrong sign.</li>
+      <li>Multiplying the mass into only one component of the velocity.</li>
+      <li>Finding the angle from the wrong pair of components, so that the tangent is upside down.</li>
+      <li>Taking the magnitude of a change as the difference of the two magnitudes.</li>
+      <li>Treating the direction of the impulse as the angle the path turns through.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Momentum and impulse as vectors are the standard form in university physics and engineering. You may meet them in collisions in two and three dimensions, in the analysis of particle tracks, and in spacecraft manoeuvres. Computer games and animation courses often use the same idea to decide how objects bounce off one another.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="momentum-vectors">
+      <li><label><input type="checkbox"> write the momentum of a particle as a vector, and add the momenta of two particles</label></li>
+      <li><label><input type="checkbox"> find an impulse as the momentum after minus the momentum before, one component at a time</label></li>
+      <li><label><input type="checkbox"> find the magnitude of an impulse and the acute angle it makes with the <b>i</b> line or the <b>j</b> line</label></li>
+      <li><label><input type="checkbox"> find the velocity after an impulse, including an impulse given as a magnitude along a known direction</label></li>
+      <li><label><input type="checkbox"> use conservation of momentum in the <b>i</b> and <b>j</b> directions for a collision on a smooth table</label></li>
+      <li><label><input type="checkbox"> find the angle a path turns through from the velocities before and after</label></li>
+      <li><label><input type="checkbox"> work backwards to a velocity before, or an unknown mass</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>

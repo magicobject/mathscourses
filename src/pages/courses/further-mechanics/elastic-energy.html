@@ -1,0 +1,1057 @@
+<main class="book strand-fm-elastic" data-calc="scientific" data-book-page="topic" data-topic="elastic-energy">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Elastic strings and springs &middot; Part 2</span>
+      <h1>Elastic potential energy</h1>
+      <p class="lead">A bungee jumper falls, the rope goes tight, and she slows down and stops above the river. A catapult turns a stretch into speed. In both, energy is stored in something stretched and then given back. This page shows where the formula for that stored energy comes from, and then uses it with kinetic and gravitational energy to find speeds, the lowest point a particle reaches, and the point where it moves fastest.</p>
+      <p class="where-use"><b>Where you will use this:</b> in work done by a variable force, where the same area under a graph is found by integration, and in simple harmonic motion on springs and strings.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Mechanics</a> <span aria-hidden="true">/</span> <span>Elastic potential energy</span></nav>
+    {page-facts}
+    <p><b>Which way is positive?</b> Heights are measured upwards from a zero level, and every vertical example says where its zero level is. The extension {m:x} is always measured from the natural length: it is how much longer the string or spring is than its natural length, and a compression is how much shorter a spring is.</p>
+    <p><b>The letters on this page.</b> {m:T} is the tension in a string, or the thrust in a spring, in newtons. {m:l} is the natural length in metres and {m:x} is the extension, or the compression, in metres, always measured from the natural length. {m:lambda} is the modulus of elasticity, in newtons, and {m:k} is the stiffness, in newtons per metre, with {m:k=frac(lambda, l)}. {m:m} is a mass in kilograms and {m:g} is 9.8 metres per second squared. {m:u} and {m:v} are speeds in metres per second, and {m:h} is a height in metres above the zero level. {m:R} is a normal reaction, {m:F} is a friction force, {m:mu} is a coefficient of friction, {m:d} is a distance moved along a rough surface in metres and {m:theta} is the angle of a slope to the horizontal. Particles are called A and B, and O is the fixed end of a string or spring. Energy is in joules (J), and KE, GPE and EPE stand for kinetic, gravitational potential and elastic potential energy. The work done is always written in words.</p>
+    {/page-facts}
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="20" data-mode="value">
+      <p class="qtext">A triangle has a base of 5 centimetres and a height of 8 centimetres. Find its area, in square centimetres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The area of a triangle is half the base times the height.</li></ol>
+      <ul class="wrong">
+        <li data-if="40">That is the base times the height, which is the area of a rectangle. A triangle is half of that rectangle.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2)*5*8=20} square centimetres.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">Solve {m:x^2-3 x-10=0}, and give the positive root. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find two numbers that multiply to give the constant term and add to give the coefficient of {m:x}.</li><li>Factorise, then set each bracket equal to zero.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2">That is the negative root. The question asks for the positive one.</li>
+      </ul>
+      <div class="solution"><p>{m:x^2-3 x-10=(x-5)(x+2)=0}, so {m:x=5} or {m:x=-2}. The positive root is 5.</p></div>
+    </div>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">An elastic string has a natural length of 0.5 metres and a modulus of elasticity of 40 newtons. It is stretched by 0.15 metres. Find the tension, in newtons. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Use Hooke&rsquo;s law: the modulus times the extension, divided by the natural length.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That leaves out the division by the natural length.</li>
+      </ul>
+      <div class="solution"><p>{m:T=frac(40*0.15, 0.5)=12} N.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="22.5" data-mode="value">
+      <p class="qtext">A sledge of mass 1.8 kilograms moves at 5 metres per second. Find its kinetic energy, in joules. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Kinetic energy is half the mass times the square of the speed.</li></ol>
+      <ul class="wrong">
+        <li data-if="45">That leaves out the half.</li>
+        <li data-if="4.5">That does not square the speed.</li>
+      </ul>
+      <div class="solution"><p>{m:"KE"=frac(1, 2)*1.8*5^2=22.5} J.</p></div>
+    </div>
+    <div class="q" data-answers="44.1" data-mode="value">
+      <p class="qtext">A bag of mass 1.5 kilograms is lifted 3 metres. Find the gain in its gravitational potential energy, in joules. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The gain in gravitational potential energy is the mass times {m:g} times the height gained.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.5">That leaves out {m:g}. The weight is the mass times {m:g}.</li>
+      </ul>
+      <div class="solution"><p>{m:"GPE"=1.5*9.8*3=44.1} J, which is 44.1 to 3 significant figures.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>1. Stretching takes work: the area under the tension graph</h2>
+    <p><b>An example first.</b> A spring has a stiffness of 200 newtons per metre. It is stretched from its natural length by 0.4 metres. How much work does that take? Work is force times distance, but the force is not constant: the tension is 0 at the start and {m:200*0.4=80} newtons at the end. Multiplying 80 newtons by 0.4 metres would count the end tension for the whole stretch, which is too much. So stretch it in four equal steps of 0.1 metres, and in each step use the tension halfway through that step.</p>
+    <div class="data-region" role="region" aria-label="Table of the work done in each step" tabindex="0"><table class="data-table"><caption>The work done in four equal steps of the stretch</caption>
+      <thead><tr><th scope="col">Step</th><th scope="col">Tension at the start (N)</th><th scope="col">Tension at the end (N)</th><th scope="col">Tension halfway (N)</th><th scope="col">Work in the step (J)</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">0 to 0.1 m</th><td>0</td><td>20</td><td>10</td><td>{m:10*0.1=1}</td></tr>
+        <tr><th scope="row">0.1 to 0.2 m</th><td>20</td><td>40</td><td>30</td><td>{m:30*0.1=3}</td></tr>
+        <tr><th scope="row">0.2 to 0.3 m</th><td>40</td><td>60</td><td>50</td><td>{m:50*0.1=5}</td></tr>
+        <tr><th scope="row">0.3 to 0.4 m</th><td>60</td><td>80</td><td>70</td><td>{m:70*0.1=7}</td></tr>
+      </tbody>
+    </table></div>
+    <p>The total work is {m:1+3+5+7=16} joules. The end tension times the extension is {m:80*0.4=32} joules, exactly twice as much. Each strip in the figure is the work done in one step, and the four strips together fill the triangle under the line: {m:frac(1, 2)*0.4*80=16} joules.</p>
+    <figure class="figure-lg">{fig:elastic-energy-steps}<figcaption>The tension against the extension for the spring of stiffness 200 N m<sup>&minus;1</sup>. Each hatched strip is the work done in one 0.1 m step. Together they make a triangle of base 0.4 m and height 80 N.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> the work done in stretching a string or spring from its natural length is the area under the graph of tension against extension. The graph is a straight line through the origin, so the area is a triangle:</p>
+      <p>{md:"work done"=frac(1, 2)*"extension"*"tension at that extension"}</p>
+      <ul class="tick">
+        <li>The half is not a rule to learn by heart. It is there because the tension grows steadily from zero, so on average it is half its final value.</li>
+        <li>Splitting into more, thinner steps gives the same total: for a straight line, the tension halfway through a step is the average over that step.</li>
+        <li>A spring that is squashed stores energy in the same way, with the compression in place of the extension.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the area of the triangle</h3>
+      <p>An elastic string has a tension of 36 N when its extension is 0.3 m. Find the work done in stretching it from its natural length to that extension.</p>
+      <ol class="steps"><li>The graph is a triangle with base 0.3 m and height 36 N.</li><li>The work done is {m:frac(1, 2)*0.3*36=5.4} J.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A spring has a tension of 50 N when its extension is 0.24 m. Find the work done in stretching it from its natural length to that extension.</p>
+      <ol class="steps"><li>The end tension times the extension is {m:50*0.24=}<span class="blank" data-answers="12">___</span> J.</li><li>The work done is half of that: <span class="blank" data-answers="6">___</span> J.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:50*0.24=12}, and half of 12 is 6 J.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the area under the tension graph</h2>
+    <div class="q" data-answers="5.25" data-mode="value">
+      <p class="qtext">An elastic string has a tension of 42 newtons when its extension is 0.25 metres. Find the work done, in joules, in stretching it from its natural length to that extension. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The work done is the area of the triangle under the tension graph.</li><li>The triangle has the extension as its base and the tension as its height.</li></ol>
+      <ul class="wrong">
+        <li data-if="10.5">That is the tension times the extension, the area of a rectangle. The tension grows from zero, so the area is a triangle: halve it.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2)*0.25*42=5.25} J.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">A spring has a stiffness of 160 newtons per metre. It is stretched from its natural length by 0.25 metres. Find the work done, in joules. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the tension at the end of the stretch first.</li><li>Then find the area of the triangle under the tension graph.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">That is the end tension times the extension, with no half.</li>
+      </ul>
+      <div class="solution"><p>The end tension is {m:T=160*0.25=40} N, so the work done is {m:frac(1, 2)*0.25*40=5} J.</p></div>
+    </div>
+    <div class="q" data-answers="4.5" data-mode="value">
+      <p class="qtext">A spring has a stiffness of 300 newtons per metre. It is stretched from an extension of 0.1 metres to an extension of 0.2 metres. Using the tension halfway through this step, find the work done in the step, in joules. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the tension at the start and at the end of the step.</li><li>The tension halfway is midway between them. Multiply it by the length of the step.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That uses the tension at the end of the step for the whole step, which is too large.</li>
+        <li data-if="3">That uses the tension at the start of the step for the whole step, which is too small.</li>
+      </ul>
+      <div class="solution"><p>The tension rises from {m:300*0.1=30} N to {m:300*0.2=60} N, so halfway it is 45 N. The work done is {m:45*0.1=4.5} J.</p></div>
+    </div>
+    <div class="q" data-answers="32" data-mode="value">
+      <p class="qtext">The work done in stretching an elastic string from its natural length by 0.5 metres is 8 joules. Find the tension in the string at that extension, in newtons. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The work done is half the extension times the tension.</li><li>Rearrange to find the tension.</li></ol>
+      <ul class="wrong">
+        <li data-if="16">That divides the work by the extension with no half, so it treats the area as a rectangle.</li>
+      </ul>
+      <div class="solution"><p>{m:8=frac(1, 2)*0.5*T}, so {m:T=frac(2*8, 0.5)=32} N.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why is the work done in stretching a string not the final tension times the extension?</p>
+      <ul class="options">
+        <li data-correct>The tension starts at zero and grows as the string stretches, so most of the stretch is done with a smaller tension</li>
+        <li data-why="Energy is not lost as heat in an elastic string that obeys Hooke&rsquo;s law. The reason is that the force is smaller than its final value for most of the stretch.">Half the work is lost as heat in the string</li>
+        <li data-why="The tension does act along the string, in the direction of the stretch. The trouble is that it is not constant.">The tension acts at a right angle to the stretch</li>
+      </ul>
+      <ol class="ladder"><li>Is the tension the same all through the stretch?</li><li>What is the tension at the very start?</li></ol>
+      <div class="solution"><p>Force times distance needs a constant force. The tension grows from zero, so its average over the stretch is half its final value.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>2. The formula for elastic potential energy</h2>
+    <p><b>An example first.</b> An elastic string has a natural length of 0.8 metres and a modulus of elasticity of 24 newtons. It is stretched by 0.2 metres, so by Hooke&rsquo;s law the tension is {m:frac(24*0.2, 0.8)=6} newtons. The triangle under the tension graph has base 0.2 and height 6, so the work done is {m:frac(1, 2)*0.2*6=0.6} joules. That work is stored in the string as {term:elastic-potential-energy|elastic potential energy}, and the string gives it back as it returns to its natural length.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the triangle has base {m:x} and height {m:frac(lambda x, l)}, so a string or spring with extension (or compression) {m:x} stores</p>
+      <p>{md:"EPE"=frac(lambda x^2, 2 l)=frac(1, 2) k x^2}</p>
+      <ul class="tick">
+        <li>{m:x} is measured from the natural length. Never put the stretched length in the formula.</li>
+        <li>The two forms are one formula: put {m:k=frac(lambda, l)} into {m:frac(1, 2) k x^2}. Use whichever matches the letters the question gives.</li>
+        <li>The extension is squared, so twice the stretch stores four times the energy. A slack string stores none.</li>
+        <li>The work done in stretching further, from {m:x_1} to {m:x_2}, is the difference of the two stored energies, {m:frac(lambda(x_2^2-x_1^2), 2 l)}, not the formula with {m:x_2-x_1}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: using the modulus</h3>
+      <p>A string has a natural length of 1.2 m and a modulus of elasticity of 30 N. Find the elastic potential energy when it is stretched by 0.4 m.</p>
+      <ol class="steps"><li>{m:"EPE"=frac(30*0.4^2, 2*1.2)=frac(4.8, 2.4)=2} J.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: using the stiffness</h3>
+      <p>A spring has a stiffness of 250 N m<sup>&minus;1</sup> and is squashed by 0.12 m. Find the elastic potential energy.</p>
+      <ol class="steps"><li>{m:"EPE"=frac(1, 2)*250*0.12^2=1.8} J.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: stretching further</h3>
+      <p>A string has a natural length of 0.5 m and a modulus of elasticity of 20 N. Find the work done in stretching it from an extension of 0.1 m to an extension of 0.3 m.</p>
+      <ol class="steps"><li>At 0.3 m it stores {m:frac(20*0.3^2, 2*0.5)=1.8} J. At 0.1 m it stores {m:frac(20*0.1^2, 2*0.5)=0.2} J.</li><li>The work done is the difference: {m:1.8-0.2=1.6} J.</li><li>Putting the 0.2 m between them into the formula would give {m:frac(20*0.2^2, 2*0.5)=0.8} J, which is wrong: the last 0.2 m is stretched against a larger tension than the first.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A string of natural length 0.8 m and modulus 20 N is stretched to a length of 1.1 m. Find the elastic potential energy.</p>
+      <ol class="steps"><li>The extension is {m:1.1-0.8=}<span class="blank" data-answers="0.3">___</span> m.</li><li>{m:"EPE"=frac(20*0.3^2, 2*0.8)=}<span class="blank" data-answers="1.125">___</span> J.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The extension is 0.3 m, so {m:frac(20*0.09, 1.6)=1.125} J.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the formula</h2>
+    <div class="q" data-answers="1.25" data-mode="value">
+      <p class="qtext">An elastic string has a natural length of 1.5 metres and a modulus of elasticity of 60 newtons. It is stretched by 0.25 metres. Find the elastic potential energy, in joules. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Use the modulus times the square of the extension, divided by twice the natural length.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.5">That leaves out the 2 in the denominator, which is the half from the area of the triangle.</li>
+        <li data-if="5">That does not square the extension.</li>
+      </ul>
+      <div class="solution"><p>{m:"EPE"=frac(60*0.25^2, 2*1.5)=1.25} J.</p></div>
+    </div>
+    <div class="q" data-answers="0.5" data-mode="value">
+      <p class="qtext">A spring has a stiffness of 400 newtons per metre. It is squashed by 0.05 metres. Find the elastic potential energy, in joules. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Use half the stiffness times the square of the compression.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That leaves out the half.</li>
+        <li data-if="10">That does not square the compression.</li>
+      </ul>
+      <div class="solution"><p>{m:"EPE"=frac(1, 2)*400*0.05^2=0.5} J.</p></div>
+    </div>
+    <div class="q" data-answers="3.6" data-mode="value">
+      <p class="qtext">An elastic string has a natural length of 2 metres and a modulus of elasticity of 40 newtons. It is stretched to a length of 2.6 metres. Find the elastic potential energy, in joules. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the extension from the two lengths first.</li><li>Then use the formula with the modulus.</li></ol>
+      <ul class="wrong">
+        <li data-if="67.6">That uses the stretched length in the formula. The extension is the stretched length minus the natural length.</li>
+      </ul>
+      <div class="solution"><p>The extension is {m:2.6-2=0.6} m, so {m:"EPE"=frac(40*0.6^2, 2*2)=3.6} J.</p></div>
+    </div>
+    <div class="q" data-answers="25.2" data-mode="value">
+      <p class="qtext">A spring has a stiffness of 240 newtons per metre. Find the work done, in joules, in stretching it from an extension of 0.2 metres to an extension of 0.5 metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the elastic potential energy at each extension.</li><li>The work done is the difference between them.</li></ol>
+      <ul class="wrong">
+        <li data-if="10.8">That puts the change in extension into the formula. Find the energy at each extension and subtract.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2)*240*0.5^2-frac(1, 2)*240*0.2^2=30-4.8=25.2} J.</p></div>
+    </div>
+    <div class="q" data-answers="50" data-mode="value">
+      <p class="qtext">An elastic string of natural length 0.9 metres stores 2.5 joules of elastic potential energy when it is stretched by 0.3 metres. Find its modulus of elasticity, in newtons. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write the formula with the modulus as the unknown.</li><li>Multiply both sides by twice the natural length, then divide by the square of the extension.</li></ol>
+      <ul class="wrong">
+        <li data-if="25">That leaves out the 2 in the denominator of the formula.</li>
+      </ul>
+      <div class="solution"><p>{m:2.5=frac(lambda*0.3^2, 2*0.9)}, so {m:lambda=frac(2.5*1.8, 0.09)=50} N.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>3. Horizontal motion: kinetic and elastic</h2>
+    <p><b>Which way is positive?</b> On a horizontal table the height does not change, so there is no gravitational potential energy to count. Only the size of the speed matters.</p>
+    <p><b>An example first.</b> A toy launcher has a spring of stiffness 500 newtons per metre, squashed by 0.1 metres. It stores {m:frac(1, 2)*500*0.1^2=2.5} joules. When it is let go, the spring pushes a ball of mass 0.2 kilograms along a smooth horizontal track. By the time the spring is back at its natural length, all 2.5 joules have become kinetic energy: {m:frac(1, 2)*0.2*v^2=2.5}, so {m:v^2=25} and the ball leaves at 5 metres per second.</p>
+    <div class="key">
+      <p><b>Key idea:</b> on a smooth horizontal surface the only forces that do work are the tension or thrust, so</p>
+      <p>{md:"KE at the start"+"EPE at the start"="KE at the end"+"EPE at the end"}</p>
+      <ul class="tick">
+        <li>Work out the extension at each end of the motion, from the natural length, and put each into the formula separately.</li>
+        <li>Once a string is slack it stores no energy and does no work, so on a smooth table the particle then moves at a steady speed.</li>
+        <li>The weight and the normal reaction are at a right angle to the motion, so they do no work.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: released from a stretched string</h3>
+      <p>A particle A of mass 0.2 kg lies on a smooth horizontal table. It is joined to a fixed point O on the table by an elastic string of natural length 0.6 m and modulus 27 N. A is held with the string stretched by 0.2 m and released from rest. Find the speed of A when the string becomes slack.</p>
+      <ol class="steps"><li>At the start: {m:"KE"=0} J and {m:"EPE"=frac(27*0.2^2, 2*0.6)=0.9} J.</li><li>When the string becomes slack its extension is 0, so {m:"EPE"=0} J and all 0.9 J is kinetic.</li><li>{m:frac(1, 2)*0.2*v^2=0.9}, so {m:v^2=9} and {m:v=3} m s<sup>&minus;1</sup>.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: part of the way</h3>
+      <p>For the same particle and string, find the speed of A when the extension is 0.1 m, to 3 significant figures.</p>
+      <ol class="steps"><li>At an extension of 0.1 m the string still stores {m:frac(27*0.1^2, 2*0.6)=0.225} J.</li><li>{m:0.9=frac(1, 2)*0.2*v^2+0.225}, so {m:0.1 v^2=0.675} and {m:v^2=6.75}.</li><li>{m:v=2.598} m s<sup>&minus;1</sup>, which is 2.60 to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a block hits a spring</h3>
+      <p>A block of mass 2 kg slides at 3 m s<sup>&minus;1</sup> along a smooth floor into a horizontal spring of stiffness 800 N m<sup>&minus;1</sup>. Find the greatest compression of the spring.</p>
+      <ol class="steps"><li>At the greatest compression the block is momentarily at rest, so all its kinetic energy is stored in the spring.</li><li>{m:frac(1, 2)*2*3^2=frac(1, 2)*800*x^2}, so {m:9=400 x^2} and {m:x^2=0.0225}.</li><li>{m:x=0.15} m.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle of mass 0.5 kg on a smooth horizontal table is joined to a fixed point on the table by an elastic string of natural length 0.6 m and modulus 15 N. It is released from rest with the string stretched by 0.2 m. Find its speed when the string becomes slack, to 3 significant figures.</p>
+      <ol class="steps"><li>{m:"EPE"=frac(15*0.2^2, 2*0.6)=}<span class="blank" data-answers="0.5">___</span> J.</li><li>{m:frac(1, 2)*0.5*v^2=0.5}, so {m:v^2=}<span class="blank" data-answers="2">___</span>.</li><li>{m:v=}<span class="blank" data-answers="1.41">___</span> m s<sup>&minus;1</sup> to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The string stores 0.5 J, so {m:v^2=2} and {m:v=1.414}, which is 1.41 m s<sup>&minus;1</sup>.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: horizontal motion</h2>
+    <div class="q" data-answers="2.53" data-mode="value">
+      <p class="qtext">A particle of mass 0.25 kilograms lies on a smooth horizontal table, joined to a fixed point on the table by a light elastic string of natural length 0.4 metres and modulus of elasticity 16 newtons. It is held with the string 0.6 metres long and released from rest. Find its speed when the string becomes slack, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the extension, then the elastic potential energy at the start.</li><li>When the string is slack, all of that energy is kinetic.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.58">That leaves the 2 out of the elastic potential energy, so it doubles the energy stored.</li>
+      </ul>
+      <div class="solution"><p>The extension is 0.2 m, so {m:"EPE"=frac(16*0.2^2, 2*0.4)=0.8} J. {m:frac(1, 2)*0.25*v^2=0.8} gives {m:v^2=6.4} and {m:v=2.530}, which is 2.53 m s<sup>&minus;1</sup>.</p></div>
+    </div>
+    <div class="q" data-answers="0.1" data-mode="value">
+      <p class="qtext">A block of mass 1.5 kilograms slides at 2 metres per second along a smooth floor into a horizontal spring of stiffness 600 newtons per metre. Find the greatest compression of the spring, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>At the greatest compression the block is momentarily at rest.</li><li>Set its kinetic energy at the start equal to the energy stored in the spring.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.141;0.1414">That leaves the half out of the kinetic energy but keeps it in the elastic energy. Use the half in both.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2)*1.5*2^2=3=frac(1, 2)*600*x^2}, so {m:x^2=0.01} and {m:x=0.1} m.</p></div>
+    </div>
+    <div class="q" data-answers="1.26" data-mode="value">
+      <p class="qtext">A particle of mass 0.2 kilograms rests against the end of a horizontal spring of stiffness 50 newtons per metre on a smooth table. The spring is squashed by 0.08 metres and released. Find the speed of the particle when the spring reaches its natural length, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the energy stored in the squashed spring.</li><li>At the natural length all of it is kinetic.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.79">That leaves the half out of the elastic potential energy.</li>
+      </ul>
+      <div class="solution"><p>{m:"EPE"=frac(1, 2)*50*0.08^2=0.16} J, so {m:0.1 v^2=0.16}, {m:v^2=1.6} and {m:v=1.2649}, which is 1.26 m s<sup>&minus;1</sup>.</p></div>
+    </div>
+    <div class="q" data-answers="2.24" data-mode="value">
+      <p class="qtext">A particle of mass 0.1 kilograms on a smooth horizontal table is joined to a fixed point on the table by a light elastic string of natural length 1 metre and modulus of elasticity 10 newtons. It is released from rest with the string stretched by 0.3 metres. Find its speed when the extension is 0.2 metres, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the elastic potential energy at each of the two extensions.</li><li>The kinetic energy gained is the elastic energy given up between them.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That puts the change in extension into the formula. The energy at each extension has to be found separately.</li>
+      </ul>
+      <div class="solution"><p>At 0.3 m the string stores {m:frac(10*0.3^2, 2)=0.45} J and at 0.2 m it stores {m:frac(10*0.2^2, 2)=0.2} J. {m:frac(1, 2)*0.1*v^2=0.25}, so {m:v^2=5} and {m:v=2.236}, which is 2.24 m s<sup>&minus;1</sup>.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A particle on a smooth horizontal table is released from rest with an elastic string stretched. Where is it moving fastest?</p>
+      <ul class="options">
+        <li data-correct>From the moment the string becomes slack, and it keeps that speed afterwards</li>
+        <li data-why="At the start it is at rest. The string speeds it up the whole time it is stretched.">At the instant it is released</li>
+        <li data-why="Halfway, the string still stores some energy, which it goes on giving to the particle until it is slack.">Halfway between the start and the natural length</li>
+      </ul>
+      <ol class="ladder"><li>While the string is stretched, which way does the tension act compared with the motion?</li><li>What force does work once the string is slack?</li></ol>
+      <div class="solution"><p>The tension speeds the particle up for as long as the string is stretched. Once it is slack no horizontal force acts, so the speed stays at its greatest value.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>4. Vertical motion: three kinds of energy</h2>
+    <p><b>Which way is positive?</b> Up is positive for heights. Each example draws or names its zero level, and every height is measured from that one level. The extension {m:x} is measured down from the natural length.</p>
+    <p><b>An example first.</b> A particle hangs on a vertical spring. As it moves down, it loses gravitational potential energy and the spring stores elastic potential energy, and the difference is kinetic energy. So three kinds of energy now share the total. Gravity acts all the time, whether the spring is stretched or not, so the gravitational energy is counted over the whole movement.</p>
+    <div class="key">
+      <p><b>Key idea:</b> when only the weight and the tension or thrust do work,</p>
+      <p>{md:"KE"+"GPE"+"EPE"="constant"}</p>
+      <ul class="tick">
+        <li>Draw the positions, mark one zero level, and measure every height from it. Below the zero level a height is negative.</li>
+        <li>Measure {m:x} from the natural length, every time. The height and the extension are different lengths, so write each one from the figure.</li>
+        <li>A spring that is squashed above its natural length stores energy too; a string above its natural length is slack and stores none.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:elastic-energy-vertical}<figcaption>A particle A on a vertical spring, released at the natural length l, where the zero level is drawn. At the lowest point A is a distance x below the zero level, and x is also the extension.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: released at the natural length</h3>
+      <p>A particle A of mass 2 kg is attached to the lower end of a light vertical spring of natural length 1 m and modulus 98 N, whose upper end is fixed. A is held with the spring at its natural length and released from rest. Find the greatest extension.</p>
+      <ol class="steps"><li>Take the zero level where A is released, as in the figure. At the start every energy is 0.</li><li>At the lowest point A is at rest, at a height of {m:-x}, with extension {m:x}: {m:0=0-2*9.8*x+frac(98 x^2, 2*1)}.</li><li>{m:49 x^2-19.6 x=0}, so {m:x(49 x-19.6)=0}, giving {m:x=0} or {m:x=0.4}.</li><li>{m:x=0} is the starting point, where A is also at rest. The lowest point is at an extension of 0.4 m.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: projected up from equilibrium</h3>
+      <p>A particle A of mass 0.5 kg hangs at rest on a vertical spring of stiffness 98 N m<sup>&minus;1</sup>, whose upper end is fixed. It is projected vertically upwards at 1 m s<sup>&minus;1</sup>. Find its speed as it passes the point where the spring has its natural length, to 3 significant figures.</p>
+      <ol class="steps"><li>At rest the tension balances the weight: {m:98 x=0.5*9.8}, so the extension at the start is {m:x=0.05} m.</li><li>Take the zero level at the start. At the natural length A has risen 0.05 m and the spring stores no energy.</li><li>{m:frac(1, 2)*0.5*1^2+frac(1, 2)*98*0.05^2=frac(1, 2)*0.5*v^2+0.5*9.8*0.05}, so {m:0.25+0.1225=0.25 v^2+0.245}.</li><li>{m:v^2=0.51} and {m:v=0.7141} m s<sup>&minus;1</sup>, which is 0.714 to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle of mass 0.6 kg is attached to the lower end of a vertical spring of stiffness 147 N m<sup>&minus;1</sup>, whose upper end is fixed. It is released from rest with the spring at its natural length. Find the greatest extension.</p>
+      <ol class="steps"><li>Zero level at the start. At the lowest point the gravitational energy is {m:-0.6*9.8*x=-5.88 x} J.</li><li>{m:0=-5.88 x+frac(1, 2)*147 x^2}, so {m:x(73.5 x-5.88)=0}.</li><li>The root that is not the start is {m:x=}<span class="blank" data-answers="0.08">___</span> m.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:x=frac(5.88, 73.5)=0.08} m.</p></details>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle A of mass 0.4 kg is attached to the lower end of a vertical elastic string of natural length 0.5 m and modulus 25 N, whose upper end is fixed. It is pulled down until the extension is 0.3 m and released from rest. Find its speed when the string reaches its natural length, to 3 significant figures.</p>
+      <ol class="steps"><li>Zero level at the start. The string stores {m:frac(25*0.3^2, 2*0.5)=}<span class="blank" data-answers="2.25">___</span> J at the start.</li><li>At the natural length A has risen 0.3 m and gained {m:0.4*9.8*0.3=}<span class="blank" data-answers="1.176">___</span> J of gravitational energy.</li><li>{m:frac(1, 2)*0.4*v^2=2.25-1.176=1.074}, so {m:v=}<span class="blank" data-answers="2.32">___</span> m s<sup>&minus;1</sup> to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:v^2=frac(1.074, 0.2)=5.37}, so {m:v=2.317}, which is 2.32 m s<sup>&minus;1</sup>.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: vertical motion</h2>
+    <div class="q" data-answers="0.160" data-mode="value">
+      <p class="qtext">A particle of mass 1.5 kilograms is attached to the lower end of a light vertical spring of natural length 0.8 metres and modulus of elasticity 147 newtons, whose upper end is fixed. It is released from rest with the spring at its natural length. Find the greatest extension, in metres. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Take the zero level at the start. At the lowest point the particle is at rest.</li><li>The gravitational energy lost equals the elastic energy stored. Divide out the root that is the starting point.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.08;0.0800">That is the equilibrium extension, where the forces balance. The particle is still moving there and goes further down.</li>
+        <li data-if="0">That root is the starting point, where the particle is also at rest. The lowest point is the other root.</li>
+      </ul>
+      <div class="solution"><p>{m:1.5*9.8*x=frac(147 x^2, 2*0.8)}, so {m:14.7 x=91.875 x^2} and, for {m:x} not 0, {m:x=frac(14.7, 91.875)=0.16} m, which is 0.160 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="0.383" data-mode="value">
+      <p class="qtext">A particle of mass 0.5 kilograms is attached to the lower end of a light vertical spring of stiffness 245 newtons per metre, whose upper end is fixed. It is released from rest with the spring at its natural length. Find its speed when the extension is 0.01 metres, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Take the zero level at the start. Write the three energies at the point where the extension is 0.01 metres.</li><li>The kinetic energy is the gravitational energy lost minus the elastic energy stored.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.313">That leaves the half out of the elastic potential energy.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2)*0.5*v^2=0.5*9.8*0.01-frac(1, 2)*245*0.01^2=0.049-0.01225=0.03675}, so {m:v^2=0.147} and {m:v=0.3834}, which is 0.383 m s<sup>&minus;1</sup>.</p></div>
+    </div>
+    <div class="q" data-answers="1.43" data-mode="value">
+      <p class="qtext">A particle of mass 0.3 kilograms is attached to the lower end of a light vertical spring of stiffness 120 newtons per metre, whose upper end is fixed. It is pulled down until the extension is 0.1 metres and released from rest. Find its speed as the spring reaches its natural length, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Take the zero level at the start. The particle rises as the spring shortens.</li><li>The elastic energy given up is shared between the kinetic energy and the gravitational energy gained.</li></ol>
+      <ul class="wrong">
+        <li data-if="2;2.00">That leaves out the gravitational energy gained as the particle rises. Gravity acts the whole time.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2)*120*0.1^2=0.6} J is given up, and {m:0.3*9.8*0.1=0.294} J is gained as gravitational energy. {m:0.15 v^2=0.306}, so {m:v^2=2.04} and {m:v=1.428}, which is 1.43 m s<sup>&minus;1</sup>.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">In an energy equation for a particle on a vertical string, which statement about the lengths is correct?</p>
+      <ul class="options">
+        <li data-correct>The extension is always measured from the natural length; the heights are measured from one chosen zero level</li>
+        <li data-why="The extension in the elastic energy formula must be the stretch beyond the natural length, wherever the zero level is put.">The extension can be measured from the zero level, whichever is handier</li>
+        <li data-why="Gravity acts on the particle all the time, so its height changes count over the whole movement, not only while the string is stretched.">The heights are only counted while the string is stretched</li>
+      </ul>
+      <ol class="ladder"><li>What does the elastic energy formula need {m:x} to be?</li><li>Does the weight stop acting when the string is slack?</li></ol>
+      <div class="solution"><p>The formula needs the stretch beyond the natural length. Heights can come from any one zero level, as long as it stays the same for the whole equation.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>5. Slack then taut: the string only counts when stretched</h2>
+    <p><b>Which way is positive?</b> Up is positive for heights, and the zero level is drawn at the lowest point.</p>
+    <p><b>An example first.</b> A bungee jumper steps off a platform. For the first part of the fall the rope is slack: it stores no energy and she is in free fall. Once she has fallen the natural length of the rope, it starts to stretch. There is no need to stop at that point and find her speed: one energy equation from the platform to the lowest point covers the whole fall, because the slack rope does no work and gravity acts the whole way.</p>
+    <figure class="figure-lg">{fig:elastic-energy-bungee}<figcaption>A particle A on an elastic string from O. While A falls the string is slack. At the natural length l it becomes taut. At the lowest point it has stretched by x, and A has fallen l + x from O. The zero level is drawn at the lowest point.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> for a particle that falls from the fixed end O of a string of natural length {m:l}, with the zero level at the lowest point,</p>
+      <p>{md:m g(l+x)=frac(lambda x^2, 2 l)}</p>
+      <ul class="tick">
+        <li>The gravitational energy lost is for the whole fall, {m:l+x}, not for the stretched part only.</li>
+        <li>The elastic energy uses the extension {m:x} only, because the string stores nothing while it is slack.</li>
+        <li>This gives a quadratic in {m:x}. Lesson 6 is about choosing its root.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a bungee jump</h3>
+      <p>A jumper of mass 70 kg is attached to a light elastic rope of natural length 20 m and modulus 2744 N. The other end is fixed at the platform O, and she steps off from O. Model her as a particle. Find how far below O she reaches.</p>
+      <ol class="steps"><li>Zero level at the lowest point, as in the figure. She falls {m:20+x} metres and is at rest at the start and at the lowest point.</li><li>{m:70*9.8*(20+x)=frac(2744 x^2, 2*20)}, so {m:686(20+x)=68.6 x^2}.</li><li>Divide by 68.6: {m:x^2-10 x-200=0}, so {m:(x-20)(x+10)=0}.</li><li>{m:x=-10} would be a compression of a rope, which is impossible, so {m:x=20}. She reaches {m:20+20=40} m below O.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle of mass 0.5 kg is attached to one end of a light elastic string of natural length 0.8 m and modulus 58.8 N. The other end is fixed at O, and the particle is released from rest at O. Find how far below O it reaches.</p>
+      <ol class="steps"><li>Zero level at the lowest point: {m:0.5*9.8*(0.8+x)=frac(58.8 x^2, 2*0.8)}, which is {m:3.92+4.9 x=36.75 x^2}.</li><li>Dividing by 4.9: {m:7.5 x^2-x-0.8=0}, with roots {m:-frac(4, 15)} and <span class="blank" data-answers="0.4">___</span>.</li><li>The particle reaches <span class="blank" data-answers="1.2">___</span> m below O.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:x=frac(1+5, 15)=0.4}, so the lowest point is {m:0.8+0.4=1.2} m below O.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: slack then taut</h2>
+    <div class="q" data-answers="0.750" data-mode="value">
+      <p class="qtext">A particle of mass 2 kilograms is attached to one end of a light elastic string of natural length 1.5 metres and modulus of elasticity 235.2 newtons. The other end is fixed at O, and the particle is released from rest at O. Find the greatest extension of the string, in metres. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Put the zero level at the lowest point. The particle falls the natural length plus the extension.</li><li>Set the gravitational energy lost equal to the elastic energy stored, and solve the quadratic.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.25;0.250">That counts the gravitational energy over the stretched part only. The particle falls the natural length first, and gravity acts then too.</li>
+      </ul>
+      <div class="solution"><p>{m:19.6(1.5+x)=78.4 x^2}, which is {m:4 x^2-x-1.5=0}, so {m:x=frac(1+5, 8)=0.75} m (the other root is negative). That is 0.750 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="7.00" data-mode="value">
+      <p class="qtext">A particle is attached to one end of a light elastic string of natural length 2.5 metres. The other end is fixed at O, and the particle is released from rest at O. Find its speed at the instant the string becomes taut, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>While the string is slack it stores no energy, so the particle is in free fall.</li><li>Set the gravitational energy lost over the natural length equal to the kinetic energy.</li></ol>
+      <ul class="wrong">
+        <li data-if="49">That is the square of the speed. Take the square root.</li>
+      </ul>
+      <div class="solution"><p>{m:m*9.8*2.5=frac(1, 2) m v^2}, so {m:v^2=49} and {m:v=7} m s<sup>&minus;1</sup>, which is 7.00 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="2.24" data-mode="value">
+      <p class="qtext">A particle of mass 0.3 kilograms is attached to one end of a light elastic string of natural length 1.2 metres and modulus of elasticity 14.7 newtons. The other end is fixed at O, and the particle is released from rest at O. Find the distance below O of the lowest point it reaches, in metres. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Write one energy equation from O to the lowest point, with the fall as the natural length plus the extension.</li><li>Solve the quadratic, keep the positive root, then add the natural length.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.04">That is the extension. The question asks for the distance below O, so add the natural length.</li>
+      </ul>
+      <div class="solution"><p>{m:2.94(1.2+x)=frac(14.7 x^2, 2.4)}, which is {m:6.125 x^2-2.94 x-3.528=0}, so {m:x=frac(2.94+sqrt(2.94^2+4*6.125*3.528), 12.25)=1.0360} m. The distance below O is {m:1.2+1.0360=2.2360} m, which is 2.24 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="4.69" data-mode="value">
+      <p class="qtext">A particle of mass 0.5 kilograms is attached to one end of a light elastic string of natural length 1 metre and modulus of elasticity 19.6 newtons. The other end is fixed at O, and the particle is released from rest at O. Find its speed when the extension is 0.2 metres, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>How far below O is the particle when the extension is 0.2 metres?</li><li>The kinetic energy is the gravitational energy lost over that whole fall minus the elastic energy stored.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.53">That counts the gravitational energy over the stretched part only. The particle has fallen the natural length as well.</li>
+      </ul>
+      <div class="solution"><p>The particle has fallen {m:1+0.2=1.2} m. {m:frac(1, 2)*0.5*v^2=0.5*9.8*1.2-frac(19.6*0.2^2, 2*1)=5.88-0.392=5.488}, so {m:v^2=21.952} and {m:v=4.685}, which is 4.69 m s<sup>&minus;1</sup>.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A particle falls from the fixed end of an elastic string. For the part of the fall before the string is taut, what elastic potential energy does the string store?</p>
+      <ul class="options">
+        <li data-correct>None, because its extension is zero while it is slack</li>
+        <li data-why="The formula needs the extension beyond the natural length. A slack string has none, so the formula is not used with the distance fallen.">The modulus times the square of the distance fallen, divided by twice the natural length</li>
+        <li data-why="A string cannot be squashed: it goes slack. Only a spring stores energy when it is shorter than its natural length.">The same as when it is squashed by that amount</li>
+      </ul>
+      <ol class="ladder"><li>What is the extension of a slack string?</li></ol>
+      <div class="solution"><p>A slack string has no extension, so it stores no elastic potential energy.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>6. Greatest extension: where the speed is zero</h2>
+    <p><b>Which way is positive?</b> Up is positive for heights. Each example says where its zero level is.</p>
+    <p><b>An example first.</b> At the lowest point a falling particle stops for an instant before it comes back up, so its kinetic energy there is zero. Setting the kinetic energy to zero in the energy equation gives an equation in the extension. Because the elastic energy has {m:x^2} in it, the equation is a quadratic, and a quadratic has two roots. Only one of them is the lowest point. The other may be negative, or may be a point the particle has already left, so test each root against the figure.</p>
+    <div class="key">
+      <p><b>Key idea:</b> to find the greatest extension or compression,</p>
+      <ul class="tick">
+        <li>Write the energy at the start and at the lowest point, with the speed at the lowest point equal to zero.</li>
+        <li>Solve the quadratic in {m:x}. A string cannot have a negative extension; a negative root may be a point above the start, or the start itself. Keep the root that matches the figure.</li>
+        <li>The lowest point is not the equilibrium point. At the lowest point the speed is zero but the forces do not balance, so the particle goes back up.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a ball dropped onto a spring</h3>
+      <p>A ball of mass 0.5 kg is dropped from rest 0.6 m above the top of a light vertical spring of stiffness 98 N m<sup>&minus;1</sup>, which stands on the floor. Find the greatest compression of the spring.</p>
+      <ol class="steps"><li>Zero level at the lowest point. The ball falls {m:0.6+x} metres and is at rest at both ends.</li><li>{m:0.5*9.8*(0.6+x)=frac(1, 2)*98 x^2}, so {m:49 x^2-4.9 x-2.94=0}.</li><li>Dividing by 4.9: {m:10 x^2-x-0.6=0}, so {m:x=frac(1+5, 20)=0.3} or {m:x=frac(1-5, 20)=-0.2}.</li><li>{m:x=-0.2} would put the ball 0.2 m above the top of the spring, which it never touches there. The greatest compression is 0.3 m.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: projected downwards</h3>
+      <p>A particle of mass 0.4 kg is attached to the lower end of a light vertical elastic string of natural length 0.5 m and modulus 39.2 N, whose upper end is fixed. It is held at the natural length and projected vertically downwards at 2 m s<sup>&minus;1</sup>. Find the greatest extension, to 3 significant figures.</p>
+      <ol class="steps"><li>Zero level at the start. At the lowest point the height is {m:-x} and the speed is 0.</li><li>{m:frac(1, 2)*0.4*2^2=-0.4*9.8*x+frac(39.2 x^2, 2*0.5)}, so {m:39.2 x^2-3.92 x-0.8=0}.</li><li>{m:x=frac(3.92+sqrt(3.92^2+4*39.2*0.8), 2*39.2)=0.20135} m. The other root is negative, a point above the start, where a string would be slack.</li><li>The greatest extension is 0.201 m to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A stone of mass 0.1 kg is dropped from rest 0.3 m above the top of a light vertical spring of stiffness 39.2 N m<sup>&minus;1</sup>, which stands on the floor. Find the greatest compression.</p>
+      <ol class="steps"><li>Zero level at the lowest point: {m:0.1*9.8*(0.3+x)=frac(1, 2)*39.2 x^2}, which is {m:19.6 x^2-0.98 x-0.294=0}.</li><li>Dividing by 0.98: {m:20 x^2-x-0.3=0}, with roots {m:-0.1} and <span class="blank" data-answers="0.15">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:x=frac(1+5, 40)=0.15} m; the root {m:-0.1} is above the top of the spring.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: greatest extension</h2>
+    <div class="q" data-answers="0.135" data-mode="value">
+      <p class="qtext">A particle of mass 0.2 kilograms is attached to the lower end of a light vertical spring of stiffness 40 newtons per metre, whose upper end is fixed. With the spring at its natural length, the particle is projected vertically downwards at 1 metre per second. Find the greatest extension, in metres. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Take the zero level at the start. At the lowest point the speed is zero.</li><li>The kinetic energy at the start plus the gravitational energy lost equals the elastic energy stored. Solve the quadratic and keep the positive root.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0707">That leaves out the gravitational energy lost as the particle falls.</li>
+      </ul>
+      <div class="solution"><p>{m:0.1+1.96 x=20 x^2}, so {m:20 x^2-1.96 x-0.1=0} and {m:x=frac(1.96+sqrt(1.96^2+8), 40)=0.13503} m, which is 0.135 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="0.112" data-mode="value">
+      <p class="qtext">A block of mass 1 kilogram is dropped from rest 0.2 metres above the top of a light vertical spring of stiffness 490 newtons per metre, which stands on the floor. Find the greatest compression of the spring, in metres. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Put the zero level at the lowest point. The block falls 0.2 metres plus the compression.</li><li>Solve the quadratic, and test each root against the picture.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0894">That counts the fall as 0.2 metres only. The block keeps falling while it squashes the spring.</li>
+        <li data-if="-0.0717">That is the negative root, which would put the block above the top of the spring. The compression is the positive root.</li>
+      </ul>
+      <div class="solution"><p>{m:9.8(0.2+x)=245 x^2}, so {m:245 x^2-9.8 x-1.96=0} and {m:x=frac(9.8+sqrt(9.8^2+4*245*1.96), 490)=0.11165} m, which is 0.112 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A student&rsquo;s energy equation for a particle falling on an elastic string gives two roots for the extension, 0.25 metres and &minus;0.15 metres. What is the greatest extension?</p>
+      <ul class="options">
+        <li data-correct>0.25 metres, because a string cannot have a negative extension</li>
+        <li data-why="A negative extension would mean the string is shorter than its natural length, so it would be slack and store no energy. That root does not fit the situation.">&minus;0.15 metres, because it is the smaller root</li>
+        <li data-why="The two roots are not two ends of one stretch to be added. Only one of them fits the situation.">0.40 metres, the gap between the two roots</li>
+      </ul>
+      <ol class="ladder"><li>What would a negative extension of a string mean?</li><li>Which root fits the picture of the lowest point?</li></ol>
+      <div class="solution"><p>A string cannot be squashed, so the negative root does not fit. The greatest extension is the positive root.</p></div>
+    </div>
+    <div class="q" data-answers="0.649" data-mode="value">
+      <p class="qtext">A particle of mass 0.5 kilograms is attached to one end of a light elastic string of natural length 1 metre and modulus of elasticity 49 newtons. The other end is fixed at O. The particle is projected vertically downwards from O at 3 metres per second. Find the greatest extension, in metres. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Put the zero level at the lowest point. The particle falls the natural length plus the extension.</li><li>The particle has kinetic energy at the start as well as gravitational energy.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.558">That leaves out the kinetic energy at the start.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2)*0.5*3^2+4.9(1+x)=frac(49 x^2, 2)}, so {m:24.5 x^2-4.9 x-7.15=0} and {m:x=frac(4.9+sqrt(4.9^2+4*24.5*7.15), 49)=0.64940} m, which is 0.649 to 3 significant figures.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>7. Greatest speed: where the forces balance</h2>
+    <p><b>Which way is positive?</b> Down is the way the particle moves in these examples. Heights are measured up from the zero level at the lowest point.</p>
+    <p><b>An example first.</b> Go back to the 2 kg particle of lesson 4, released at the natural length of a spring of natural length 1 m and modulus 98 N. Its lowest point is at an extension of 0.4 m. It balances where the tension equals the weight: {m:frac(98 x, 1)=2*9.8}, at an extension of 0.2 m, which is not the lowest point. With the zero level at the lowest point, the total energy is {m:2*9.8*0.4=7.84} joules. At an extension of 0.2 m the particle is 0.2 m above the zero level, so the gravitational energy is {m:2*9.8*0.2=3.92} joules and the spring stores {m:frac(98*0.2^2, 2)=1.96} joules. The rest, {m:7.84-3.92-1.96=1.96} joules, is kinetic: {m:frac(1, 2)*2*v^2=1.96} gives {m:v=1.4} metres per second.</p>
+    <figure class="figure-lg">{fig:elastic-energy-three-positions}<figcaption>The 2 kg particle released at the natural length, 1 m. It balances at an extension of 0.2 m and stops for an instant at 0.4 m. The zero level is at the lowest point.</figcaption></figure>
+    <figure class="figure-lg">{fig:elastic-energy-bars}<figcaption>The energy of the 2 kg particle at the three positions, to one scale. The total is 7.84 J each time. Only at the equilibrium position are all three kinds of energy present together.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> the speed is greatest where the acceleration is zero: the equilibrium position, where the tension balances the weight,</p>
+      <p>{md:frac(lambda x, l)=m g}</p>
+      <ul class="tick">
+        <li>Above that point the weight is larger than the tension, so the resultant force is down and the particle speeds up. Below it the tension is larger, so the particle slows down.</li>
+        <li>It is not where the string becomes taut. At the natural length the tension is zero, so the particle is still speeding up.</li>
+        <li>Find the equilibrium extension from the forces, then put it into the energy equation to find the speed there.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the bungee jumper&rsquo;s greatest speed</h3>
+      <p>For the 70 kg jumper of lesson 5 (rope of natural length 20 m and modulus 2744 N, stepping off from O), find her greatest speed, and compare it with her speed when the rope becomes taut.</p>
+      <ol class="steps"><li>At equilibrium {m:frac(2744 x, 20)=70*9.8}, so {m:x=frac(686*20, 2744)=5} m.</li><li>Take the zero level at O. At an extension of 5 m she has fallen 25 m: {m:0=frac(1, 2)*70 v^2-686*25+frac(2744*5^2, 2*20)}.</li><li>{m:35 v^2=17150-1715=15435}, so {m:v^2=441} and {m:v=21} m s<sup>&minus;1</sup>.</li><li>When the rope becomes taut she has fallen 20 m in free fall, so {m:v^2=2*9.8*20=392} and {m:v=19.80} m s<sup>&minus;1</sup>. She is still speeding up after the rope goes taut.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle of mass 0.4 kg is attached to one end of a light elastic string of natural length 0.6 m and modulus 23.52 N. The other end is fixed at O, and the particle is released from rest at O. Find its greatest speed, to 3 significant figures.</p>
+      <ol class="steps"><li>At equilibrium {m:frac(23.52 x, 0.6)=0.4*9.8}, so {m:x=}<span class="blank" data-answers="0.1">___</span> m.</li><li>Zero level at O. The particle has fallen 0.7 m, and {m:frac(1, 2)*0.4*v^2=0.4*9.8*0.7-frac(23.52*0.1^2, 2*0.6)=}<span class="blank" data-answers="2.548">___</span> J.</li><li>{m:v=}<span class="blank" data-answers="3.57">___</span> m s<sup>&minus;1</sup> to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:2.744-0.196=2.548}, so {m:v^2=12.74} and {m:v=3.569}, which is 3.57 m s<sup>&minus;1</sup>.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: greatest speed</h2>
+    <div class="q" data-answers="0.626" data-mode="value">
+      <p class="qtext">A particle of mass 0.8 kilograms is attached to the lower end of a light vertical spring of stiffness 196 newtons per metre, whose upper end is fixed. It is released from rest with the spring at its natural length. Find its greatest speed, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The greatest speed is where the tension balances the weight. Find that extension first.</li><li>Write the energy equation from the start to that point.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.885">That leaves out the elastic energy stored by the time the particle reaches equilibrium.</li>
+      </ul>
+      <div class="solution"><p>At equilibrium {m:196 x=7.84}, so {m:x=0.04} m. {m:frac(1, 2)*0.8*v^2=7.84*0.04-frac(1, 2)*196*0.04^2=0.3136-0.1568=0.1568}, so {m:v^2=0.392} and {m:v=0.6261}, which is 0.626 m s<sup>&minus;1</sup>.</p></div>
+    </div>
+    <div class="q" data-answers="0.150" data-mode="value">
+      <p class="qtext">A particle of mass 0.5 kilograms is attached to one end of a light elastic string of natural length 1.2 metres and modulus of elasticity 39.2 newtons. The other end is fixed at O, and the particle is released from rest at O. Find the extension of the string when the particle is moving fastest, in metres. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The particle is fastest where its acceleration is zero.</li><li>There the tension equals the weight.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">That is where the string becomes taut. The tension there is zero, so the particle is still speeding up.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(39.2 x, 1.2)=0.5*9.8}, so {m:x=frac(4.9*1.2, 39.2)=0.15} m, which is 0.150 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="6.57" data-mode="value">
+      <p class="qtext">A particle of mass 1 kilogram is attached to one end of a light elastic string of natural length 2 metres and modulus of elasticity 49 newtons. The other end is fixed at O, and the particle is released from rest at O. Find its greatest speed, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the extension at the equilibrium position.</li><li>Use one energy equation from O to that point, counting the whole fall.</li></ol>
+      <ul class="wrong">
+        <li data-if="6.26">That is the speed when the string becomes taut. The particle is still speeding up there, because the tension is less than the weight.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(49 x, 2)=9.8}, so {m:x=0.4} m. The particle has fallen 2.4 m: {m:frac(1, 2) v^2=9.8*2.4-frac(49*0.4^2, 2*2)=23.52-1.96=21.56}, so {m:v^2=43.12} and {m:v=6.567}, which is 6.57 m s<sup>&minus;1</sup>.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A particle falls on an elastic string from its fixed end. Why is it moving fastest at the equilibrium position?</p>
+      <ul class="options">
+        <li data-correct>Above that point the weight is larger than the tension, so it speeds up; below it the tension is larger, so it slows down</li>
+        <li data-why="At the natural length the tension is zero, so the weight still speeds the particle up. It goes on speeding up until the tension has grown to equal the weight.">Because the string has no tension there</li>
+        <li data-why="The equilibrium position is not halfway to the lowest point in general, and halfway is not the reason. The reason is the balance of forces.">Because it is halfway between O and the lowest point</li>
+      </ul>
+      <ol class="ladder"><li>Which way is the resultant force above the equilibrium position, and which way below it?</li></ol>
+      <div class="solution"><p>The particle speeds up while the resultant force is down and slows down once it is up. The change happens where the forces balance.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>8. Rough surfaces</h2>
+    <p><b>Which way is positive?</b> On a horizontal table the height does not change, and only the size of the speed matters.</p>
+    <p><b>An example first.</b> On a rough table some of the energy the string gives back is used up against friction and turns into heat. The friction on a particle sliding on a horizontal table is {m:mu R}, with {m:R=m g}, and the work done against it is that force times the distance the particle slides.</p>
+    <div class="key">
+      <p><b>Key idea:</b> with friction,</p>
+      <p>{md:"energy at the start"="energy at the end"+"work done against friction"}</p>
+      <ul class="tick">
+        <li>The work done against friction uses the distance slid, which may be more than the extension if the particle carries on after the string is slack.</li>
+        <li>Check that the particle starts to move: the tension at the start must be larger than the greatest friction.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the speed as the string goes slack</h3>
+      <p>A particle of mass 0.5 kg lies on a rough horizontal table, where the coefficient of friction is 0.25. It is joined to a fixed point on the table by an elastic string of natural length 0.6 m and modulus 12 N, and released from rest with the string stretched by 0.3 m. Find its speed when the string becomes slack, to 3 significant figures.</p>
+      <ol class="steps"><li>At the start the tension is {m:T=frac(12*0.3, 0.6)=6} N and the greatest friction is {m:F=0.25*0.5*9.8=1.225} N, so the particle moves.</li><li>The string stores {m:frac(12*0.3^2, 2*0.6)=0.9} J. The work done against friction over 0.3 m is {m:1.225*0.3=0.3675} J.</li><li>{m:frac(1, 2)*0.5*v^2=0.9-0.3675=0.5325}, so {m:v^2=2.13} and {m:v=1.4595} m s<sup>&minus;1</sup>, which is 1.46 to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: where it stops</h3>
+      <p>For the same particle, find the total distance it slides before it comes to rest, to 3 significant figures.</p>
+      <ol class="steps"><li>After the string is slack, friction takes the rest of the kinetic energy. From the start to the stop, all 0.9 J goes in work against friction.</li><li>{m:1.225 d=0.9}, so {m:d=0.7347} m, which is 0.735 m to 3 significant figures. That is more than 0.3 m, so the string does go slack first. It is less than the 0.9 m from the start to O, so the particle stops before it reaches O.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A block of mass 1 kg on a rough horizontal floor, with coefficient of friction 0.3, rests against a horizontal spring of stiffness 500 N m<sup>&minus;1</sup> squashed by 0.12 m. It is released. Find its speed when the spring reaches its natural length, to 3 significant figures.</p>
+      <ol class="steps"><li>The spring stores {m:frac(1, 2)*500*0.12^2=}<span class="blank" data-answers="3.6">___</span> J.</li><li>The work done against friction is {m:0.3*1*9.8*0.12=}<span class="blank" data-answers="0.3528">___</span> J.</li><li>{m:frac(1, 2)*1*v^2=3.6-0.3528}, so {m:v=}<span class="blank" data-answers="2.55">___</span> m s<sup>&minus;1</sup> to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:v^2=2*3.2472=6.4944}, so {m:v=2.548}, which is 2.55 m s<sup>&minus;1</sup>.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: rough surfaces</h2>
+    <div class="q" data-answers="2.24" data-mode="value">
+      <p class="qtext">A particle of mass 0.4 kilograms lies on a rough horizontal table, where the coefficient of friction is 0.25. It is joined to a fixed point on the table by a light elastic string of natural length 0.5 metres and modulus of elasticity 30 newtons, and released from rest with the string stretched by 0.2 metres. Find its speed when the string becomes slack, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the energy stored at the start and the work done against friction over the extension.</li><li>The kinetic energy is what is left.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.45">That leaves out the work done against friction.</li>
+      </ul>
+      <div class="solution"><p>{m:"EPE"=frac(30*0.2^2, 2*0.5)=1.2} J and the work against friction is {m:0.25*0.4*9.8*0.2=0.196} J. {m:0.2 v^2=1.004}, so {m:v^2=5.02} and {m:v=2.241}, which is 2.24 m s<sup>&minus;1</sup>.</p></div>
+    </div>
+    <div class="q" data-answers="0.510" data-mode="value">
+      <p class="qtext">A block of mass 0.5 kilograms on a rough horizontal floor, with coefficient of friction 0.4, rests against a horizontal spring of stiffness 200 newtons per metre squashed by 0.1 metres. The block is not fixed to the spring. It is released. Find the total distance it slides before it stops, in metres. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>From the start to the stop, all the energy stored in the spring is used against friction.</li><li>Divide that energy by the friction force.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That uses the coefficient times the mass as the friction, leaving out {m:g}. The normal reaction is the weight.</li>
+      </ul>
+      <div class="solution"><p>The spring stores {m:frac(1, 2)*200*0.1^2=1} J and the friction is {m:F=0.4*0.5*9.8=1.96} N. {m:1.96 d=1}, so {m:d=0.5102} m, which is 0.510 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="0.143" data-mode="value">
+      <p class="qtext">A particle of mass 0.5 kilograms lies on a rough horizontal table. It is joined to a fixed point on the table by a light elastic string of natural length 0.4 metres and modulus of elasticity 10 newtons, and released from rest with the string stretched by 0.2 metres. Its speed when the string becomes slack is 1.2 metres per second. Find the coefficient of friction. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the energy stored at the start and the kinetic energy at the end. The difference is the work done against friction.</li><li>The work done against friction is the coefficient times the weight times the distance slid.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0286">That divides the work done by the weight only. It also has to be divided by the distance slid.</li>
+      </ul>
+      <div class="solution"><p>{m:"EPE"=frac(10*0.2^2, 2*0.4)=0.5} J and {m:"KE"=frac(1, 2)*0.5*1.2^2=0.36} J, so the work against friction is 0.14 J. {m:mu*0.5*9.8*0.2=0.14}, so {m:mu=0.1429}, which is 0.143 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A particle on a rough table is released from a stretched string, goes past the point where the string becomes slack and slides on until it stops. Which distance is used for the work done against friction over the whole motion?</p>
+      <ul class="options">
+        <li data-correct>The total distance slid, from the start to where it stops</li>
+        <li data-why="Friction acts for as long as the particle slides, including after the string is slack.">The extension of the string at the start</li>
+        <li data-why="The natural length is not how far the particle moves. Friction acts over the distance the particle slides.">The natural length of the string</li>
+      </ul>
+      <ol class="ladder"><li>When does friction stop acting on a sliding particle?</li></ol>
+      <div class="solution"><p>Friction acts the whole time the particle slides, so the work done against it uses the whole distance slid.</p></div>
+    </div>
+  </div>
+</section>
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the lowest point back to the modulus</h2>
+    <p>So far you have started with the string and found the motion. Now turn it round.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the modulus and the natural length, find the lowest point. From the stretch, find the speed when the string becomes slack.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the lowest point reached, find the modulus. From the speed when the string becomes slack, find the stretch it started with.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> the energy equation is the same; only the unknown changes. For a particle released from O that reaches an extension {m:x} at its lowest point,</p>
+      <p>{md:lambda=frac(2 m g l(l+x), x^2)}</p>
+      <ul class="tick">
+        <li>When the modulus is the unknown, the equation is linear in it: no quadratic to solve.</li>
+        <li>The extension is the distance below O minus the natural length.</li>
+        <li>For a speed on a smooth table, set the kinetic energy equal to the energy stored, and solve for {m:x}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the modulus from the lowest point</h3>
+      <p>A particle of mass 0.4 kg is released from rest at O, the fixed end of a light elastic string of natural length 0.75 m. Its lowest point is 1.25 m below O. Find the modulus.</p>
+      <ol class="steps"><li>The extension at the lowest point is {m:1.25-0.75=0.5} m.</li><li>{m:0.4*9.8*1.25=frac(lambda*0.5^2, 2*0.75)}, so {m:4.9=frac(lambda, 6)} and {m:lambda=29.4} N.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the stretch from the speed</h3>
+      <p>A particle of mass 0.3 kg on a smooth horizontal table is joined to a fixed point by an elastic string of natural length 0.8 m and modulus 24 N. Released from rest, it is moving at 2 m s<sup>&minus;1</sup> when the string becomes slack. Find the extension it started with.</p>
+      <ol class="steps"><li>{m:frac(1, 2)*0.3*2^2=frac(24 x^2, 2*0.8)}, so {m:0.6=15 x^2}.</li><li>{m:x^2=0.04} and {m:x=0.2} m.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A block of mass 0.6 kg leaves a horizontal spring of stiffness 240 N m<sup>&minus;1</sup> on a smooth floor at 1.5 m s<sup>&minus;1</sup>. Find how far the spring was squashed.</p>
+      <ol class="steps"><li>The kinetic energy is {m:frac(1, 2)*0.6*1.5^2=}<span class="blank" data-answers="0.675">___</span> J.</li><li>{m:120 x^2=0.675}, so {m:x=}<span class="blank" data-answers="0.075">___</span> m.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:x^2=0.005625}, so {m:x=0.075} m.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="18.4" data-mode="value">
+      <p class="qtext">A particle of mass 0.25 kilograms is released from rest at O, the fixed end of a light elastic string of natural length 0.6 metres. Its lowest point is 1 metre below O. Find the modulus of elasticity of the string, in newtons. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the extension at the lowest point.</li><li>The gravitational energy lost over the whole fall equals the elastic energy stored. Solve for the modulus.</li></ol>
+      <ul class="wrong">
+        <li data-if="7.35">That counts the gravitational energy over the stretched part only. The particle falls the whole metre.</li>
+      </ul>
+      <div class="solution"><p>The extension is 0.4 m. {m:0.25*9.8*1=frac(lambda*0.4^2, 2*0.6)}, so {m:lambda=frac(2.45*1.2, 0.16)=18.375} N, which is 18.4 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="0.375" data-mode="value">
+      <p class="qtext">A particle of mass 0.5 kilograms on a smooth horizontal table is joined to a fixed point on the table by a light elastic string of natural length 1.25 metres and modulus of elasticity 40 newtons. Released from rest, it is moving at 3 metres per second when the string becomes slack. Find the extension the string started with, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Set the kinetic energy at the end equal to the elastic energy at the start.</li><li>Solve for the square of the extension, then take the square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.265">That leaves the 2 out of the elastic potential energy.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2)*0.5*3^2=2.25=frac(40 x^2, 2.5)=16 x^2}, so {m:x^2=0.140625} and {m:x=0.375} m.</p></div>
+    </div>
+    <div class="q" data-answers="320" data-mode="value">
+      <p class="qtext">A block of mass 0.8 kilograms rests against a horizontal spring on a smooth floor. The spring is squashed by 0.1 metres and released, and the block leaves it at 2 metres per second. Find the stiffness of the spring, in newtons per metre. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Set the energy stored in the spring equal to the kinetic energy of the block.</li><li>Solve for the stiffness.</li></ol>
+      <ul class="wrong">
+        <li data-if="160">That leaves the half out of the elastic potential energy but keeps it in the kinetic energy.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2) k*0.1^2=frac(1, 2)*0.8*2^2=1.6}, so {m:0.005 k=1.6} and {m:k=320} N m<sup>&minus;1</sup>.</p></div>
+    </div>
+    <div class="q" data-answers="94.1" data-mode="value">
+      <p class="qtext">A particle of mass 1.2 kilograms is attached to the lower end of a light vertical spring of natural length 0.6 metres, whose upper end is fixed. It is released from rest with the spring at its natural length, and its greatest extension is 0.15 metres. Find the modulus of elasticity of the spring, in newtons. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>At the lowest point the particle is at rest: the gravitational energy lost equals the elastic energy stored.</li><li>Solve for the modulus.</li></ol>
+      <ul class="wrong">
+        <li data-if="47;47.0;47.04">That treats the lowest point as the equilibrium point, where the tension equals the weight. The particle is at rest there for an instant only, and the forces do not balance.</li>
+      </ul>
+      <div class="solution"><p>{m:1.2*9.8*0.15=frac(lambda*0.15^2, 2*0.6)}, so {m:lambda=frac(1.764*1.2, 0.0225)=94.08} N, which is 94.1 to 3 significant figures.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ali says:</b> a string of natural length 0.5 m and modulus 30 N is stretched by 0.2 m. The tension is 12 N, so the energy stored is {m:12*0.2=2.4} J. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The tension grows from zero, so the energy is half of that: {m:frac(30*0.2^2, 2*0.5)=1.2} J</li>
+        <li data-why="The tension is right: Hooke&rsquo;s law gives 12 N. The slip is in turning it into energy.">The tension should be {m:30*0.2=6} N</li>
+        <li data-why="The extension is the right length to use. The slip is that the force is not constant over the stretch.">He should have used the stretched length, 0.7 m</li>
+      </ul>
+      <ol class="ladder"><li>Is the tension 12 N all the way through the stretch?</li><li>What shape is the area under the tension graph?</li></ol>
+      <div class="solution"><p>The area under the tension graph is a triangle, so the energy is half the tension times the extension, 1.2 J.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Beth says:</b> a particle of mass {m:m} is released from O, the fixed end of a string of natural length 0.8 m. For the lowest point she writes {m:m g x=frac(lambda x^2, 2*0.8)}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The particle falls {m:0.8+x}, so the gravitational energy lost is {m:m g(0.8+x)}</li>
+        <li data-why="The elastic term is right: the string stores energy only for the stretch beyond its natural length. The slip is in the gravitational term.">The elastic term should use {m:0.8+x}</li>
+        <li data-why="The particle starts at rest and is at rest at the lowest point, so there is no kinetic energy in this equation. The slip is elsewhere.">She has left out the kinetic energy at the lowest point</li>
+      </ul>
+      <ol class="ladder"><li>How far does the particle fall from O to the lowest point?</li><li>Does gravity act while the string is slack?</li></ol>
+      <div class="solution"><p>Gravity acts over the whole fall of {m:0.8+x}, so the left-hand side is {m:m g(0.8+x)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Chen says:</b> a particle falls from the fixed end of an elastic string. It is fastest at the instant the string becomes taut, because after that the string pulls it back. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>At first the tension is less than the weight, so the particle keeps speeding up until the tension equals the weight</li>
+        <li data-why="Before the string is taut the particle is in free fall and speeding up, so it is not fastest at the start.">The particle is fastest when it is released</li>
+        <li data-why="At the lowest point the particle is at rest for an instant, so it is slowest there, not fastest.">The particle is fastest at its lowest point</li>
+      </ul>
+      <ol class="ladder"><li>What is the tension at the instant the string becomes taut?</li><li>When does the resultant force on the particle change direction?</li></ol>
+      <div class="solution"><p>The greatest speed is at the equilibrium position, below the point where the string becomes taut.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dev says:</b> a particle hangs on a vertical spring and is released from rest at the natural length. To find the lowest point he writes {m:frac(lambda x, l)=m g}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>That gives the equilibrium position. At the lowest point the speed is zero, so he needs the energy equation {m:m g x=frac(lambda x^2, 2 l)}</li>
+        <li data-why="The equation itself is Hooke&rsquo;s law with the forces balanced, which is correct for equilibrium. The slip is using it for the lowest point.">The tension should be {m:frac(lambda x^2, 2 l)}</li>
+        <li data-why="Equilibrium and the lowest point are different places. The particle moves through equilibrium and carries on down.">Nothing: the lowest point is where the forces balance</li>
+      </ul>
+      <ol class="ladder"><li>Is the particle at rest at the equilibrium position, if it was released from the natural length?</li><li>What is zero at the lowest point: the resultant force or the speed?</li></ol>
+      <div class="solution"><p>At the lowest point the speed is zero, not the resultant force. Use energy: {m:m g x=frac(lambda x^2, 2 l)}.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="4.05" data-mode="value">
+      <p class="qtext">A spring has a stiffness of 360 newtons per metre. It is stretched by 0.15 metres. Find the elastic potential energy, in joules. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Use half the stiffness times the square of the extension.</li></ol>
+      <ul class="wrong">
+        <li data-if="8.1">That leaves out the half.</li>
+      </ul>
+      <div class="solution"><p>{m:"EPE"=frac(1, 2)*360*0.15^2=4.05} J.</p></div>
+    </div>
+    <div class="q" data-answers="2.12" data-mode="value">
+      <p class="qtext">A particle of mass 0.6 kilograms rests against a horizontal spring of stiffness 270 newtons per metre on a smooth table. The spring is squashed by 0.1 metres and released. Find the speed of the particle when it leaves the spring, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>All the energy stored in the spring becomes kinetic energy.</li></ol>
+      <ul class="wrong">
+        <li data-if="3;3.00">That leaves the half out of the elastic potential energy.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2)*270*0.1^2=1.35=0.3 v^2}, so {m:v^2=4.5} and {m:v=2.121}, which is 2.12 m s<sup>&minus;1</sup>.</p></div>
+    </div>
+    <div class="q" data-answers="1.59" data-mode="value">
+      <p class="qtext">A particle of mass 0.3 kilograms is attached to one end of a light elastic string of natural length 0.9 metres and modulus of elasticity 17.64 newtons. The other end is fixed at O, and the particle is released from rest at O. Find the distance below O of the lowest point, in metres. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>One energy equation from O to the lowest point, with the fall as the natural length plus the extension.</li><li>Keep the positive root, then add the natural length.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.691">That is the extension. Add the natural length for the distance below O.</li>
+      </ul>
+      <div class="solution"><p>{m:2.94(0.9+x)=frac(17.64 x^2, 1.8)=9.8 x^2}, so {m:9.8 x^2-2.94 x-2.646=0} and {m:x=0.69083} m. The distance below O is {m:0.9+0.69083=1.59083} m, which is 1.59 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="0.495" data-mode="value">
+      <p class="qtext">A particle of mass 1 kilogram is attached to the lower end of a light vertical spring of stiffness 392 newtons per metre, whose upper end is fixed. It is released from rest with the spring at its natural length. Find its greatest speed, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find where the tension balances the weight.</li><li>Write the energy equation from the start to that point.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.7;0.700">That leaves out the elastic energy stored by the time the particle reaches equilibrium.</li>
+      </ul>
+      <div class="solution"><p>{m:392 x=9.8}, so {m:x=0.025} m. {m:frac(1, 2) v^2=9.8*0.025-frac(1, 2)*392*0.025^2=0.245-0.1225=0.1225}, so {m:v^2=0.245} and {m:v=0.49497}, which is 0.495 m s<sup>&minus;1</sup>.</p></div>
+    </div>
+    <div class="q" data-answers="0.780" data-mode="value">
+      <p class="qtext">A particle of mass 0.2 kilograms lies on a rough horizontal table, where the coefficient of friction is 0.2. It is joined to a fixed point on the table by a light elastic string of natural length 0.3 metres and modulus of elasticity 6 newtons, and released from rest with the string stretched by 0.1 metres. Find its speed when the string becomes slack, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the energy stored and the work done against friction over the extension.</li><li>The kinetic energy is what is left.</li></ol>
+      <ul class="wrong">
+        <li data-if="1;1.00">That leaves out the work done against friction.</li>
+      </ul>
+      <div class="solution"><p>{m:"EPE"=frac(6*0.1^2, 2*0.3)=0.1} J and the work against friction is {m:0.2*0.2*9.8*0.1=0.0392} J. {m:0.1 v^2=0.0608}, so {m:v^2=0.608} and {m:v=0.7797}, which is 0.780 m s<sup>&minus;1</sup>.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which expression is the elastic potential energy of a spring of stiffness {m:k} squashed by {m:x}?</p>
+      <ul class="options">
+        <li data-correct>Half the stiffness times the square of the compression</li>
+        <li data-why="That is the thrust, a force in newtons, not an energy.">The stiffness times the compression</li>
+        <li data-why="A squashed spring stores energy in the same way as a stretched one does. Only a string stores none when it is shorter than its natural length.">Zero, because the spring is not stretched</li>
+      </ul>
+      <ol class="ladder"><li>What is the area of the triangle under the thrust graph?</li></ol>
+      <div class="solution"><p>The area under the thrust graph is a triangle of base {m:x} and height {m:k x}, so the energy is {m:frac(1, 2) k x^2}.</p></div>
+    </div>
+  </div>
+</section>
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement. Take g = 9.8 metres per second squared where it is needed, and give answers that use it to 3 significant figures.</p>
+    <h3>Question 1 (9 marks)</h3>
+    <p>A bungee jumper of mass 60 kg is attached to one end of a light elastic rope of natural length 15 m and modulus of elasticity 1470 N. The other end of the rope is fixed to a bridge at O, 45 m above a river. She steps off from O and falls vertically. Model her as a particle and ignore air resistance.</p>
+    <div class="q" data-answers="17.1" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find her speed at the instant the rope becomes taut, in metres per second. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The rope is slack for the first part of the fall.</li><li>Set the gravitational energy lost equal to the kinetic energy gained.</li></ol>
+      <ul class="wrong">
+        <li data-if="294">That is the square of the speed. Take the square root.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:60*9.8*15=frac(1, 2)*60 v^2}, so {m:v^2=294} and {m:v=17.146} m s<sup>&minus;1</sup>, which is 17.1 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for the gravitational energy lost over 15 m equal to the kinetic energy</li><li><b>A1</b> for 17.1</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext"><b>(b)</b> [4 marks] The greatest extension of the rope is {m:x} metres. Show that {m:x^2-12 x-180=0}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>How far below O is the lowest point?</li><li>At the lowest point she is at rest, so write one energy equation from O to there.</li></ol>
+      <div class="solution">
+        <p>Zero level at the lowest point. She falls {m:15+x} metres and is at rest at both ends: {m:60*9.8*(15+x)=frac(1470 x^2, 2*15)}. So {m:588(15+x)=49 x^2}, and dividing by 49 gives {m:12(15+x)=x^2}, which is {m:x^2-12 x-180=0}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the gravitational energy lost over the whole fall, {m:60*9.8*(15+x)}</li><li><b>M1</b> for the elastic energy {m:frac(1470 x^2, 2*15)}</li><li><b>M1</b> for equating them, with zero kinetic energy at both ends</li><li><b>A1</b> for reaching {m:x^2-12 x-180=0} with no errors</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="35.7" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the greatest distance below O that she reaches, in metres, and say whether she reaches the river. Type the distance to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Solve the quadratic and choose the root that fits.</li><li>Add the natural length, then compare with the height of the bridge.</li></ol>
+      <ul class="wrong">
+        <li data-if="20.7">That is the greatest extension. Add the natural length for the distance below O.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:x=frac(12+sqrt(144+720), 2)=20.697} m; the other root is negative, which a rope cannot have. The distance below O is {m:15+20.697=35.697} m, which is 35.7 m to 3 significant figures. This is less than 45 m, so she does not reach the river.</p>
+        <ul class="markscheme"><li><b>M1</b> for solving the quadratic and rejecting the negative root</li><li><b>A1</b> for 35.7</li><li><b>B1</b> for comparing with 45 m and concluding that she does not reach the river</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (8 marks)</h3>
+    <p>A smooth slope is inclined at an angle {m:theta} to the horizontal, where {m:sin(theta)=0.2}. A light spring of natural length 0.4 m and modulus of elasticity 40 N lies along a line of greatest slope, with its lower end fixed. A particle of mass 0.5 kg is attached to the upper end of the spring. The particle is pushed down the slope until the spring is squashed by 0.1 m, and released from rest. Take up the slope as the positive direction.</p>
+    <div class="q" data-answers="1.27" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the speed of the particle as the spring passes its natural length, in metres per second. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the energy stored in the squashed spring.</li><li>The particle moves up the slope, so it gains height: the distance along the slope times the sine of the angle.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.41">That leaves out the gravitational energy gained as the particle moves up the slope.</li>
+      </ul>
+      <div class="solution">
+        <p>The spring stores {m:frac(40*0.1^2, 2*0.4)=0.5} J. The particle rises {m:0.1*0.2=0.02} m, gaining {m:0.5*9.8*0.02=0.098} J. {m:frac(1, 2)*0.5*v^2=0.5-0.098=0.402}, so {m:v^2=1.608} and {m:v=1.268} m s<sup>&minus;1</sup>, which is 1.27 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for the elastic energy at the start, {m:frac(40*0.1^2, 2*0.4)}</li><li><b>M1</b> for the energy equation with the gravitational energy gained over a rise of {m:0.1 sin(theta)}</li><li><b>A1</b> for 1.27</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] At its highest point the extension of the spring is {m:x} metres. Show that {m:50 x^2+0.98 x-0.402=0}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>How far up the slope has the particle moved from the start to the highest point?</li><li>At the highest point the particle is at rest and the spring is stretched.</li></ol>
+      <div class="solution">
+        <p>From the start the particle moves {m:0.1+x} up the slope and rises {m:0.2(0.1+x)}. Zero level at the start: {m:0.5=0.5*9.8*0.2(0.1+x)+frac(40 x^2, 2*0.4)}, which is {m:0.5=0.098+0.98 x+50 x^2}, so {m:50 x^2+0.98 x-0.402=0}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the distance moved up the slope, {m:0.1+x}, and the rise {m:0.2(0.1+x)}</li><li><b>M1</b> for the energy equation with the elastic energy {m:frac(40 x^2, 2*0.4)} at the highest point</li><li><b>A1</b> for reaching the given equation with no errors</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.0804" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Solve the equation to find the greatest extension, in metres, and say what the other root means. Type the extension to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Use the quadratic formula.</li><li>A negative extension is a compression. Where was the spring squashed by that much?</li></ol>
+      <ul class="wrong">
+        <li data-if="-0.1;-0.100">That root is a compression of 0.1 metres, which is where the particle started. The highest point is the other root.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:x=frac(-0.98+sqrt(0.98^2+4*50*0.402), 100)=frac(-0.98+9.02, 100)=0.0804} m, which is 0.0804 to 3 significant figures. The other root, {m:-0.1}, is a compression of 0.1 m: the starting point, where the particle was also at rest.</p>
+        <ul class="markscheme"><li><b>A1</b> for 0.0804</li><li><b>B1</b> for the other root being the starting position, a compression of 0.1 m</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (8 marks)</h3>
+    <p>A particle of mass {m:m} is attached to the lower end of a light vertical spring of natural length {m:l} and modulus of elasticity {m:lambda}, whose upper end is fixed. The particle is held with the spring at its natural length and released from rest.</p>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the extension of the spring when the particle is in equilibrium. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>In equilibrium the tension balances the weight.</li></ol>
+      <div class="solution">
+        <p>{m:frac(lambda x, l)=m g}, so the equilibrium extension is {m:frac(m g l, lambda)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the tension equal to the weight, {m:frac(lambda x, l)=m g}</li><li><b>A1</b> for {m:frac(m g l, lambda)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Show that the greatest extension is twice the extension in equilibrium. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>At the greatest extension the particle is at rest, as it was at the start.</li><li>Write one energy equation, then divide by {m:x}, which is not zero there.</li></ol>
+      <div class="solution">
+        <p>Zero level at the start. At the lowest point, {m:0=-m g x+frac(lambda x^2, 2 l)}. Since {m:x} is not 0 there, {m:frac(lambda x, 2 l)=m g}, so {m:x=frac(2 m g l, lambda)}, which is twice {m:frac(m g l, lambda)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the energy equation with zero kinetic energy at both ends</li><li><b>M1</b> for dividing by {m:x}, the root {m:x=0} being the start</li><li><b>A1</b> for {m:frac(2 m g l, lambda)} and the comparison with part (a)</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1.21" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Given that {m:m=0.6} kg, {m:l=0.5} m and {m:lambda=19.6} N, find the greatest speed of the particle, in metres per second. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Where is the particle moving fastest?</li><li>Write the energy equation from the start to that point.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.71">That leaves out the elastic energy stored by the equilibrium position.</li>
+      </ul>
+      <div class="solution">
+        <p>The greatest speed is at equilibrium, at an extension of {m:frac(0.6*9.8*0.5, 19.6)=0.15} m. {m:frac(1, 2)*0.6*v^2=0.6*9.8*0.15-frac(19.6*0.15^2, 2*0.5)=0.882-0.441=0.441}, so {m:v^2=1.47} and {m:v=1.2124} m s<sup>&minus;1</sup>, which is 1.21 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>B1</b> for the greatest speed being at the equilibrium extension, 0.15 m</li><li><b>M1</b> for the energy equation from the start to that point</li><li><b>A1</b> for 1.21</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (8 marks)</h3>
+    <p>A particle of mass 0.4 kg is attached to the lower end of a light elastic string of natural length 1.2 m and modulus of elasticity 96 N. The upper end of the string is fixed at O. The particle is pulled down until the extension is 0.5 m, and released from rest. Take the zero level at the point of release.</p>
+    <div class="q" data-answers="6.34" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the speed of the particle when the string becomes slack, in metres per second. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the energy stored at the start.</li><li>When the string becomes slack the particle has risen by the extension it started with.</li></ol>
+      <ul class="wrong">
+        <li data-if="7.07">That leaves out the gravitational energy gained as the particle rises.</li>
+      </ul>
+      <div class="solution">
+        <p>The string stores {m:frac(96*0.5^2, 2*1.2)=10} J. The particle rises 0.5 m, gaining {m:0.4*9.8*0.5=1.96} J. {m:0.2 v^2=10-1.96=8.04}, so {m:v^2=40.2} and {m:v=6.3403} m s<sup>&minus;1</sup>, which is 6.34 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for the elastic energy at the start, 10 J</li><li><b>M1</b> for the energy equation with the gravitational energy gained over 0.5 m</li><li><b>A1</b> for 6.34</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="4.08" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the speed of the particle as it reaches O, in metres per second. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Above the natural length the string is slack and stores nothing.</li><li>From the start to O the particle rises the extension plus the natural length.</li></ol>
+      <ul class="wrong">
+        <li data-if="5.15">That counts the gravitational energy over the natural length only. From the release point the particle rises 1.7 metres to O.</li>
+      </ul>
+      <div class="solution">
+        <p>From the start to O the particle rises {m:0.5+1.2=1.7} m, gaining {m:0.4*9.8*1.7=6.664} J. {m:0.2 v^2=10-6.664=3.336}, so {m:v^2=16.68} and {m:v=4.0841} m s<sup>&minus;1</sup>, which is 4.08 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for the rise of 1.7 m from the release point to O</li><li><b>M1</b> for the energy equation with no elastic energy at O</li><li><b>A1</b> for 4.08</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Explain why the string does no work on the particle between the instant it becomes slack and the instant the particle reaches O, and state one assumption of the model. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>What is the tension in a slack string?</li><li>What does the model ignore about the air or the string?</li></ol>
+      <div class="solution">
+        <p>Above the natural length the string is slack, so its tension is zero and it does no work. The model assumes, for example, that there is no air resistance (or that the string is light, or that the particle is a particle).</p>
+        <ul class="markscheme"><li><b>B1</b> for the slack string having zero tension, so it does no work</li><li><b>B1</b> for one assumption, such as no air resistance or a light string</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Modelling assumptions</h2>
+    <p>Every answer on this page comes from a model: a simplified description of the real situation. Here is what each assumption means, and what changes if it fails.</p>
+    <ul class="tick">
+      <li><b>Light string or spring.</b> The string or spring has no mass, so it has no kinetic or gravitational energy of its own. A real bungee rope is heavy, and some energy goes into moving it.</li>
+      <li><b>Hooke&rsquo;s law holds.</b> The tension is proportional to the extension, so the area under the graph is a triangle. Past the elastic limit the graph bends and the formula stops working.</li>
+      <li><b>The string gives back all its energy.</b> A real string warms up a little each time it is stretched, so it gives back less than it took, and the bounces get smaller.</li>
+      <li><b>No air resistance.</b> Only the weight and the tension do work. A real jumper loses some energy to the air, so she stops a little higher.</li>
+      <li><b>Particle.</b> The body is treated as a point. A real jumper is about as tall as a person, and her centre of mass is not at her feet.</li>
+      <li><b>Constant friction.</b> On a rough surface the friction is {m:mu R} the whole time the particle slides.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the stored energy is the area under the tension graph.</b> Work adds up force times a small distance. Over each small step the tension is almost constant, so the work in that step is a thin strip under the graph, and the strips add up to the area. The four-step table of lesson 1 is this with wide strips; with thin strips it is the definite integral {m:int_0^x frac(lambda s, l) ds=frac(lambda x^2, 2 l)}, where {m:s} is the extension part of the way through the stretch.</li>
+      <li><b>Why the area is a triangle.</b> By Hooke&rsquo;s law the graph is a straight line from the origin, rising to {m:frac(lambda x, l)} at an extension {m:x}. The triangle has base {m:x} and height {m:frac(lambda x, l)}, so its area is {m:frac(1, 2)*x*frac(lambda x, l)=frac(lambda x^2, 2 l)}.</li>
+      <li><b>Why energy is conserved.</b> The only forces that do work are the weight and the tension. Each gives back exactly what it takes: the weight gives back the work done lifting the particle, and the string gives back the work done stretching it. So kinetic plus gravitational plus elastic energy stays the same. Friction does not give energy back, which is why its work is taken off.</li>
+      <li><b>Why the greatest speed is at the equilibrium position.</b> Before that point the weight is larger than the tension, so the resultant force is in the direction of motion and speeds the particle up. After it the tension is larger, so the resultant force is against the motion and slows it down. The speed stops rising and starts falling where the resultant is zero.</li>
+      <li><b>Why the quadratic has a root you throw away.</b> The energy equation does not know that a string goes slack. A root with a negative extension describes a string being squashed, which a string cannot do, or a point the particle never reaches.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Taking the energy as the tension times the extension, with no half.</li>
+      <li>Counting the gravitational energy over the stretched part only, when the particle falls the natural length as well.</li>
+      <li>Counting elastic energy while the string is slack.</li>
+      <li>Putting the greatest speed at the natural length. The particle is still speeding up there.</li>
+      <li>Keeping the negative root, or the root that is the starting point, of the quadratic.</li>
+      <li>Treating the lowest point as the equilibrium point. At the lowest point the speed is zero; at equilibrium the forces balance.</li>
+      <li>Measuring {m:x} from two different places in one equation. The extension is always measured from the natural length.</li>
+      <li>Putting the change in extension into the formula when a string is stretched further. Find the energy at each extension and subtract.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Stored elastic energy is used in structural and mechanical engineering, where springs, buffers and beams are designed to soak up energy, and in materials science, where the energy stored by stretching a material helps explain when it breaks. Physics courses often treat the energy near any position of rest as if it came from a spring. Sports engineering often models vaulting poles, bows and trampolines in this way. Your own course may differ.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="elastic-energy">
+      <li><label><input type="checkbox"> explain why the work done in stretching a string is the area under the tension graph, and why that gives a half</label></li>
+      <li><label><input type="checkbox"> use EPE = &lambda;x&sup2;/(2l) = &frac12;kx&sup2;, with x measured from the natural length</label></li>
+      <li><label><input type="checkbox"> find a speed on a smooth horizontal surface from the energy stored</label></li>
+      <li><label><input type="checkbox"> write one energy equation with kinetic, gravitational and elastic energy, with a stated zero level</label></li>
+      <li><label><input type="checkbox"> handle a string that is slack for part of the motion</label></li>
+      <li><label><input type="checkbox"> find the greatest extension from a quadratic and choose the root that fits</label></li>
+      <li><label><input type="checkbox"> find the greatest speed at the equilibrium position, and say why it is there</label></li>
+      <li><label><input type="checkbox"> include the work done against friction on a rough surface</label></li>
+      <li><label><input type="checkbox"> work backwards from a lowest point or a speed to the modulus or the stretch</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>

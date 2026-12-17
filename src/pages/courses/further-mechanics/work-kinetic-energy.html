@@ -1,0 +1,825 @@
+<main class="book strand-fm-energy" data-calc="scientific" data-book-page="topic" data-topic="work-kinetic-energy">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Work, energy and power &middot; Part 1</span>
+      <h1>Work and kinetic energy</h1>
+      <p class="lead">A tug pulls a barge along a canal. A cyclist brakes to a stop. A lift raises a load. In each, a force acts while something moves, and the speed or the height changes. Two ideas link the force to the motion. Work says how much a force has done, and kinetic energy says how much motion a body has. This page shows how to find the work done by a force along the motion and at an angle to it, when a force does no work or negative work, how to find kinetic energy, and how the work done equals the change in kinetic energy. That last fact finds a speed or a distance without finding the acceleration.</p>
+      <p class="where-use"><b>Where you will use this:</b> in potential energy and conservation of energy, where work done against resistance joins the picture, in power, where the work done each second matters, and in restitution, where kinetic energy is lost in an impact.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Mechanics</a> <span aria-hidden="true">/</span> <span>Work and kinetic energy</span></nav>
+    {page-facts}
+    <p><b>Which way is positive?</b> Every body on this page moves along a straight line, and the figures draw the way it moves as a dashed arrow. A force that acts the same way as the movement does positive work. A force that acts the opposite way does negative work.</p>
+    <p><b>The letters on this page.</b> {m:F} is a constant force in newtons. {m:d} is the distance the body moves, in metres: it is the {m:s} of the constant acceleration formulae. {m:theta} is the angle between the force and the direction the body moves. {m:m} is a mass in kilograms, {m:u} and {m:v} are the speed at the start and at the end, in metres per second, and {m:a} is the acceleration. The work done is always written in words, never as {m:W}, because {m:W} is a weight in this course. Take {m:g=9.8} metres per second squared.</p>
+    {/page-facts}
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <div class="key just-enough">
+      <p><b>Just enough of resolving forces.</b> A force that is not along a line has two parts: one along the line and one at a right angle to it. The part along the line is the force times the cosine of the angle between the force and the line: {m:F cos(theta)}. For a force of 8 newtons at 30 degrees to the ground, the part along the ground is {m:8*cos(30deg)=6.93} newtons, and the part at a right angle to the ground is {m:8*sin(30deg)=4} newtons. Only the part along the movement matters on this page. The full lesson is <a href="../a-level-mechanics/resolving-forces.html">Resolving forces</a>.</p>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">A particle starts from rest and accelerates uniformly at 2 metres per second squared over a distance of 9 metres. Find its speed at the end of the distance, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Use {m:v^2=u^2+2as}, with {m:u=0}.</li><li>That gives the square of the speed. Take the square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="36">That is {m:v^2}. Take the square root to find the speed.</li>
+      </ul>
+      <div class="solution"><p>{m:v^2=0+2*2*9=36}, so {m:v=6} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">A force of 20 newtons acts at 60 degrees to the horizontal. Find the part of the force along the horizontal, in newtons. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The part along a line is the force times the cosine of the angle between the force and the line.</li><li>The angle given is already the angle with the horizontal.</li></ol>
+      <ul class="wrong">
+        <li data-if="17.3;17.32">That uses the sine, the part at a right angle to the horizontal. The part along the horizontal uses the cosine of the angle with the horizontal.</li>
+      </ul>
+      <div class="solution"><p>{m:20*cos(60deg)=10} newtons.</p></div>
+    </div>
+    <div class="q" data-answers="15" data-mode="value">
+      <p class="qtext">Change 54 kilometres per hour to metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>There are 1000 metres in a kilometre and 3600 seconds in an hour.</li><li>To change kilometres per hour to metres per second, divide by 3.6.</li></ol>
+      <ul class="wrong">
+        <li data-if="194.4">That multiplies by 3.6. A speed in metres per second is a smaller number than the same speed in kilometres per hour, so divide.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(54, 3.6)=15} metres per second.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="150" data-mode="value">
+      <p class="qtext">Work out {m:frac(1, 2)*12*5^2}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Square the 5 first, then multiply.</li><li>Half of 12 is a whole number.</li></ol>
+      <ul class="wrong">
+        <li data-if="300">That leaves out the half.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2)*12*5^2=frac(1, 2)*12*25=150}.</p></div>
+    </div>
+    <div class="q" data-answers="6.71" data-mode="value">
+      <p class="qtext">Solve {m:x^2=45} for the positive value of {m:x}. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Take the square root of both sides.</li><li>Use the square root key of a calculator, and round at the end.</li></ol>
+      <ul class="wrong">
+        <li data-if="22.5">That divides by 2. To undo a square, take the square root.</li>
+      </ul>
+      <div class="solution"><p>{m:x=sqrt(45)=6.7082}, which is 6.71 to 3 significant figures.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>1. Work: a force moving its point of application</h2>
+    <p><b>An example first.</b> A trolley is pushed along a straight track by a force of 40 newtons in the direction it moves, and it moves 6 metres. A bigger force does more, and so does a longer distance. Multiply the two: {m:40*6=240}. The {term:work-done|work done} by the force is 240 {term:joule|joules (J)}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a constant force {m:F} that acts along the direction of movement, while the body moves a distance {m:d}, does work {m:"work done"=F d}.</p>
+      <ul class="tick">
+        <li>Its unit is the joule (J). One joule is one newton times one metre.</li>
+        <li>The force must move its point of application, the place on the body where the force acts. A force whose point of application does not move does no work, however hard it pushes.</li>
+        <li>The distance must be in metres. Change kilometres to metres first.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:work-kinetic-energy-crate-push}<figcaption>A crate pushed along a level floor. The dashed arrow shows the way it moves. The push of 45 N acts along it.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a push along a floor</h3>
+      <p>A horizontal force of 45 N pushes a crate 7 m along a level floor. Find the work done by the force.</p>
+      <ol class="steps"><li>The force acts along the movement, so {m:"work done"=F d=45*7=315} J.</li></ol>
+      <p>The weight and the normal reaction also act on the crate. They are at a right angle to the movement, and lesson 3 shows that they do no work.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: raising a load</h3>
+      <p>A motor raises a load of mass 12 kg through 3 m at a constant speed. Find the work done by the lifting force, to 3 significant figures.</p>
+      <ol class="steps"><li>The speed is constant, so there is no resultant force: the lifting force equals the weight, {m:12*9.8=117.6} N.</li><li>The force acts up and the load moves up, so {m:"work done"=117.6*3=352.8} J, which is 353 J to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A horse pulls a barge along a canal with a constant force of 480 N, along its line of movement, for 15 m. The horse then pulls with the same force along the next 0.04 km. Find the work done by the force over each stretch.</p>
+      <ol class="steps"><li>The first work done is {m:480*15=}<span class="blank" data-answers="7200">___</span> J.</li><li>The second distance in metres is {m:0.04*1000=40}. The second work done is {m:480*40=}<span class="blank" data-answers="19200">___</span> J.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:480*15=7200} J and {m:480*40=19200} J.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: work done by a force along the motion</h2>
+    <div class="q" data-answers="324" data-mode="value">
+      <p class="qtext">A force of 36 newtons pushes a sledge 9 metres along its line of movement. Find the work done by the force, in joules. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The force acts along the movement, so the work done is the force times the distance.</li><li>Both quantities are already in newtons and metres.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That divides the force by the distance. Work done is the force multiplied by the distance.</li>
+      </ul>
+      <div class="solution"><p>{m:36*9=324} J.</p></div>
+    </div>
+    <div class="q" data-answers="343" data-mode="value">
+      <p class="qtext">A stacker lifts a crate of mass 14 kilograms through 2.5 metres at a constant speed. Find the work done by the lifting force, in joules. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>At a constant speed the lifting force equals the weight of the crate.</li><li>Find the weight in newtons first, then multiply by the distance.</li></ol>
+      <ul class="wrong">
+        <li data-if="35">That uses the mass, 14, as if it were a force. A mass in kilograms must be turned into a weight in newtons first, by multiplying by 9.8.</li>
+      </ul>
+      <div class="solution"><p>The weight is {m:14*9.8=137.2} N, and {m:137.2*2.5=343} J.</p></div>
+    </div>
+    <div class="q" data-answers="200000" data-mode="value">
+      <p class="qtext">A winch pulls a glider along a runway with a constant force of 250 newtons, along the line of movement, for 0.8 kilometres. Find the work done by the force, in joules. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Change the distance to metres first.</li><li>A kilometre is 1000 metres.</li></ol>
+      <ul class="wrong">
+        <li data-if="200">That uses 0.8 as the distance in metres. 0.8 kilometres is 800 metres.</li>
+      </ul>
+      <div class="solution"><p>0.8 kilometres is 800 metres, so {m:250*800=200000} J.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A person holds a bag of shopping still, at arm&rsquo;s length, for a minute. How much work does the person&rsquo;s upward force on the bag do in that time?</p>
+      <ul class="options">
+        <li data-correct>None, because the bag does not move</li>
+        <li data-why="A force does work only if its point of application moves. The bag does not move, so the work done is the force times a distance of zero.">A lot, because the person is pushing up all the time</li>
+        <li data-why="Work depends on the distance moved, not on the time. The bag does not move, so the distance is zero.">The weight of the bag times 60, one for each second</li>
+      </ul>
+      <ol class="ladder"><li>Work done is the force times the distance moved.</li><li>How far does the bag move?</li></ol>
+      <div class="solution"><p>The bag does not move, so the distance is zero and the work done is zero, however tired the person gets.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>2. A force at an angle</h2>
+    <p class="muted"><b>Boards.</b> This lesson is for Edexcel, OCR A and OCR MEI at AS and A-level, and for AQA at A-level only. AQA&rsquo;s AS course uses a force along or against the motion only: AQA AS students can read the Key idea, then leave out the questions marked &ldquo;force at an angle&rdquo;. Check your own board&rsquo;s specification.</p>
+    <p><b>An example first.</b> A rope pulls a sledge along level ground with a force of 40 newtons, at 30 degrees to the ground, and the sledge moves 12 metres. Only the part of the force along the ground moves the sledge forwards: {m:40*cos(30deg)=34.64} newtons. The part at a right angle to the ground does no work, because the sledge does not move that way. The work done is {m:34.64*12=415.7} joules.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a constant force {m:F} acting at an angle {m:theta} to the direction of movement, while the body moves a distance {m:d}, does work</p>
+      <p>{md:"work done"=F d cos(theta)}</p>
+      <ul class="tick">
+        <li>{m:theta} is the angle between the force and the movement, not the angle with the ground or the vertical. If you are given the angle with the vertical, subtract it from 90 degrees first.</li>
+        <li>The part {m:F cos(theta)} is the part of the force along the movement. This is the part you resolved in &ldquo;Just enough of resolving forces&rdquo;.</li>
+        <li>With {m:theta=0} degrees this is lesson 1 again, because {m:cos(0deg)=1}.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:work-kinetic-energy-mower}<figcaption>A mower pushed along level ground by a force along its handle, down and forwards at 40 degrees to the ground. The angle for the work is the angle between the force and the dashed arrow.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a push at an angle to the ground</h3>
+      <p>A lawnmower is pushed along level ground by a force of 60 N along its handle, which points down and forwards at 40&deg; to the ground. The mower moves 15 m. Find the work done by the force, to 3 significant figures.</p>
+      <ol class="steps"><li>The angle between the force and the movement is {m:theta=40} degrees.</li><li>{m:"work done"=F d cos(theta)=60*15*cos(40deg)=689.4} J, which is 689 J to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an angle given with the vertical</h3>
+      <p>A force of 50 N acts at 70&deg; to the upward vertical on a block that moves 4 m along horizontal ground. Find the work done by the force, to 3 significant figures.</p>
+      <ol class="steps"><li>The movement is horizontal, at 90&deg; to the vertical, so the angle between the force and the movement is {m:90-70=20} degrees.</li><li>{m:"work done"=50*4*cos(20deg)=187.9} J, which is 188 J to 3 significant figures.</li></ol>
+      <p>Using 70 degrees directly would give {m:50*4*cos(70deg)=68.4} J, the work for the wrong angle.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A trailer is pulled by a rope with a constant force of 90 N, at 32&deg; to the horizontal, along 25 m of level ground. Find the part of the force along the ground, and the work done, each to 3 significant figures.</p>
+      <ol class="steps"><li>The part along the ground is {m:90*cos(32deg)=}<span class="blank" data-answers="76.3">___</span> N.</li><li>The work done is {m:76.3*25=}<span class="blank" data-answers="1910">___</span> J to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:90*cos(32deg)=76.32} N, and {m:90*25*cos(32deg)=1908} J, which is 1910 J to 3 significant figures.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a force at an angle</h2>
+    <div class="q" data-answers="193" data-mode="value">
+      <p class="qtext">A force of 28 newtons acts at 55 degrees to the ground on a cart that moves 12 metres along level ground. Find the work done by the force, in joules. Give the answer to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:work-kinetic-energy-q-cart}</figure>
+      <ol class="ladder"><li>The angle between the force and the movement is the angle given.</li><li>Multiply the force, the distance and the cosine of the angle.</li></ol>
+      <ul class="wrong">
+        <li data-if="275">That uses the sine of the angle, which gives the part of the force at a right angle to the ground. The part along the ground uses the cosine.</li>
+      </ul>
+      <div class="solution"><p>{m:"work done"=28*12*cos(55deg)=192.7} J, which is 193 J to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="444" data-mode="value">
+      <p class="qtext">A wheelbarrow is pushed along horizontal ground by a force of 35 newtons at 65 degrees to the upward vertical. The wheelbarrow moves 14 metres. Find the work done by the force, in joules. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the angle between the force and the horizontal movement. It is not the angle given.</li><li>The vertical and the horizontal are at 90 degrees to each other.</li></ol>
+      <ul class="wrong">
+        <li data-if="207">That uses 65 degrees as the angle with the movement. The angle given is with the vertical, so the angle with the horizontal is 90 degrees minus it.</li>
+      </ul>
+      <div class="solution"><p>The angle with the movement is {m:90-65=25} degrees. {m:"work done"=35*14*cos(25deg)=444.1} J, which is 444 J to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The first force of 10 newtons acts along a movement of 5 metres. The second force of 12 newtons acts at 60 degrees to a different movement of 5 metres. Which force does more work?</p>
+      <ul class="options">
+        <li data-correct>The first force</li>
+        <li data-why="The second force is larger, but only the part of it along the movement does work. That part is 12 cos 60&deg;, which is smaller than 10.">The second force, because 12 N is the larger force</li>
+        <li data-why="The distance is the same, but the force that does the work is not. The part of the second force along its movement is smaller than the first force.">They do the same work, because both movements are 5 m</li>
+      </ul>
+      <ol class="ladder"><li>Find the work done by each force.</li><li>For the second force, use the cosine of the angle between the force and the movement.</li></ol>
+      <div class="solution"><p>The first force does {m:10*5=50} J. The second force does {m:12*5*cos(60deg)=30} J. The first force does more.</p></div>
+    </div>
+    <div class="q" data-answers="31.1" data-mode="value">
+      <p class="qtext">A force of 30 newtons acts at 50 degrees to the direction of movement and does 600 joules of work. Find the distance the body moves, in metres. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Write the work done as the force times the distance times the cosine of the angle.</li><li>Rearrange to find the distance.</li></ol>
+      <ul class="wrong">
+        <li data-if="20">That leaves out the cosine of the angle. Only the part of the force along the movement does work.</li>
+      </ul>
+      <div class="solution"><p>{m:600=30*d*cos(50deg)}, so {m:d=frac(600, 30*cos(50deg))=31.11} metres, which is 31.1 m to 3 significant figures.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>3. Forces that do no or negative work</h2>
+    <p><b>An example first.</b> A magazine of mass 2 kilograms slides 3 metres across a table. Its weight is {m:2*9.8=19.6} newtons, downwards. The magazine moves along the table, at a right angle to the weight. The work done by the weight is {m:19.6*3*cos(90deg)=0} joules, because {m:cos(90deg)=0}. The table pushes up on the magazine with the normal reaction, also at a right angle to the movement, and does no work either.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the sign of {m:cos(theta)} gives the sign of the work done.</p>
+      <ul class="tick">
+        <li>A force at a right angle to the movement does no work: {m:theta=90} degrees, so {m:cos(theta)=0}. The weight and the normal reaction do no work on a body that moves along a level surface.</li>
+        <li>A force against the movement does negative work: {m:theta=180} degrees, so {m:cos(theta)=-1} and the work done is {m:-F d}. Friction and air resistance do negative work. It takes energy away from the body.</li>
+        <li>A force that acts in the direction of the movement does positive work. It gives energy to the body.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:work-kinetic-energy-box-level}<figcaption>A box sliding along a level floor. The weight and the normal reaction are at a right angle to the dashed arrow, so neither does any work.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: weight and reaction on a level floor</h3>
+      <p>A box of mass 20 kg slides 5 m along a level floor. Find the work done by the weight and by the normal reaction.</p>
+      <ol class="steps"><li>The box does not move up or down, so the normal reaction equals the weight: {m:20*9.8=196} N.</li><li>Each force is at 90&deg; to the movement: {m:196*5*cos(90deg)=0} J for each.</li></ol>
+      <p>The only forces that can do work on the box are the ones with a part along the floor.</p>
+    </div>
+    <figure class="figure-lg">{fig:work-kinetic-energy-cyclist-brake}<figcaption>A cyclist braking. The braking force and the movement are in opposite directions.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a braking force</h3>
+      <p>A cyclist brakes with a constant force of 150 N against the movement while she travels 20 m. Find the work done by the braking force.</p>
+      <ol class="steps"><li>The force is against the movement, so the angle is 180&deg; and {m:cos(180deg)=-1}.</li><li>{m:"work done"=-150*20=-3000} J.</li></ol>
+      <p>The work done is negative, because the force takes energy away from the cyclist.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A curling stone slides 14 m along level ice against a constant friction force of 18 N. Find the work done by the friction force, and by the weight of the stone.</p>
+      <ol class="steps"><li>Friction acts against the movement, so its work is negative: {m:-18*14=}<span class="blank" data-answers="-252">___</span> J.</li><li>The weight is at a right angle to the movement, so its work done is <span class="blank" data-answers="0">___</span> J.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:-18*14=-252} J for friction, and 0 J for the weight.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: no work and negative work</h2>
+    <div class="q" data-answers="-58800" data-mode="value">
+      <p class="qtext">A lift of mass 500 kilograms rises 12 metres. Find the work done by the weight of the lift, in joules, with its sign. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The weight acts downwards and the lift moves upwards, so the force is against the movement.</li><li>Work done by a force against the movement is negative.</li></ol>
+      <ul class="wrong">
+        <li data-if="58800">That is the size of the work, without its sign. The weight acts against the upward movement, so the work done by it is negative.</li>
+      </ul>
+      <div class="solution"><p>The weight is {m:500*9.8=4900} N. {m:"work done"=-4900*12=-58800} J.</p></div>
+    </div>
+    <div class="q" data-answers="-2.7" data-mode="value">
+      <p class="qtext">A puck slides 4.5 metres across a rough surface against a constant friction force of 0.6 newtons. Find the work done by the friction force, in joules, with its sign. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Friction acts against the movement.</li><li>Multiply the force by the distance, and give the result the sign for a force against the movement.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.7">That is the size of the work, without its sign. Friction acts against the movement, so the work done by it is negative.</li>
+      </ul>
+      <div class="solution"><p>{m:"work done"=-0.6*4.5=-2.7} J.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A porter carries a heavy case along a level platform at a constant speed. How much work does the porter&rsquo;s upward force on the case do?</p>
+      <ul class="options">
+        <li data-correct>None, because the force is at a right angle to the movement</li>
+        <li data-why="The upward force does not push the case forwards. It is at a right angle to the movement, and the work done by a force at a right angle is zero.">Positive, equal to the weight of the case times the distance walked</li>
+        <li data-why="The sign depends on the angle between the force and the movement, not on the weight. The angle is 90 degrees, so the work done is zero.">Negative, because it works against the weight of the case</li>
+      </ul>
+      <ol class="ladder"><li>Which way does the porter&rsquo;s force act, and which way does the case move?</li><li>What is the work done by a force at a right angle to the movement?</li></ol>
+      <div class="solution"><p>The force acts upwards and the case moves horizontally, so {m:theta=90} degrees and the work done is zero.</p></div>
+    </div>
+    <div class="q" data-answers="-150" data-mode="value">
+      <p class="qtext">A force of 60 newtons acts at 120 degrees to the direction in which a body moves, and the body moves 5 metres. Find the work done by the force, in joules, with its sign. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The angle between the force and the movement is more than 90 degrees, so the cosine is negative.</li><li>Find the cosine of 120 degrees on a calculator, and keep its sign.</li></ol>
+      <ul class="wrong">
+        <li data-if="150">That is the size of the work, without its sign. The angle is more than 90 degrees, so the force partly acts against the movement and the work done is negative.</li>
+      </ul>
+      <div class="solution"><p>{m:"work done"=60*5*cos(120deg)=60*5*(-0.5)=-150} J.</p></div>
+    </div>
+    <div class="q" data-answers="-735" data-mode="value">
+      <p class="qtext">A bucket of mass 25 kilograms is lowered 3 metres down a well at a constant speed. Find the work done by the tension in the rope, in joules, with its sign. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>At a constant speed the tension equals the weight.</li><li>The tension acts upwards and the bucket moves downwards.</li></ol>
+      <ul class="wrong">
+        <li data-if="735">That is the size of the work, without its sign. The tension acts upwards and the bucket moves downwards, so the tension does negative work.</li>
+      </ul>
+      <div class="solution"><p>The tension is {m:25*9.8=245} N. {m:"work done"=-245*3=-735} J.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>4. Kinetic energy</h2>
+    <p><b>An example first.</b> A body of mass 6 kilograms is at rest on a smooth horizontal table. A constant horizontal force of 18 newtons pushes it for 4 metres. The work done is {m:18*4=72} joules. The acceleration is {m:frac(18, 6)=3} metres per second squared, so {m:v^2=0+2*3*4=24}. Half the mass times {m:v^2} is {m:frac(1, 2)*6*24=72}. The same number: the work done has become the energy of the movement, the {term:kinetic-energy|kinetic energy}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the kinetic energy of a body of mass {m:m} moving at speed {m:v} is</p>
+      <p>{md:"KE"=frac(1, 2) m v^2}</p>
+      <ul class="tick">
+        <li>Its unit is the joule. Kinetic energy is never negative, because {m:v^2} is never negative.</li>
+        <li>The speed is squared, and only the speed is squared. Doubling the speed makes the kinetic energy four times as large.</li>
+        <li>The speed must be in metres per second. Divide a speed in kilometres per hour by 3.6.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:work-kinetic-energy-bars-cyclist}<figcaption>The kinetic energy of the same cyclist at two speeds, to one scale. The second bar is four times as tall as the first.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a car</h3>
+      <p>A car of mass 1500 kg moves at 20 m s<sup>&minus;1</sup>. Find its kinetic energy.</p>
+      <ol class="steps"><li>{m:"KE"=frac(1, 2) m v^2=frac(1, 2)*1500*20^2=frac(1, 2)*1500*400=300000} J.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: doubling the speed</h3>
+      <p>A cyclist of mass 80 kg rides at 6 m s<sup>&minus;1</sup> and then at 12 m s<sup>&minus;1</sup>. Find the kinetic energy each time, and compare them.</p>
+      <ol class="steps"><li>At 6: {m:"KE"=frac(1, 2)*80*6^2=1440} J.</li><li>At 12: {m:"KE"=frac(1, 2)*80*12^2=5760} J.</li><li>The ratio is {m:frac(5760, 1440)=4}: twice the speed gives four times the kinetic energy.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a speed in kilometres per hour</h3>
+      <p>A van of mass 2400 kg travels at 54 km h<sup>&minus;1</sup>. Find its kinetic energy.</p>
+      <ol class="steps"><li>Change the speed first: {m:frac(54, 3.6)=15} metres per second.</li><li>{m:"KE"=frac(1, 2)*2400*15^2=270000} J.</li></ol>
+      <p>Using 54 directly would give a number 12.96 times too large.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A golf ball of mass 0.045 kg leaves the club at 60 m s<sup>&minus;1</sup>. Find its kinetic energy.</p>
+      <ol class="steps"><li>The speed squared is {m:60^2=}<span class="blank" data-answers="3600">___</span>.</li><li>{m:"KE"=frac(1, 2)*0.045*3600=}<span class="blank" data-answers="81">___</span> J.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:60^2=3600} and {m:frac(1, 2)*0.045*3600=81} J.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: kinetic energy</h2>
+    <div class="q" data-answers="1984" data-mode="value">
+      <p class="qtext">A runner of mass 62 kilograms runs at 8 metres per second. Find the kinetic energy of the runner, in joules. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The kinetic energy is half the mass times the speed squared.</li><li>Square the speed first, then multiply by the mass and halve.</li></ol>
+      <ul class="wrong">
+        <li data-if="3968">That leaves out the half.</li>
+        <li data-if="248">That does not square the speed. The speed is squared in the formula.</li>
+      </ul>
+      <div class="solution"><p>{m:"KE"=frac(1, 2)*62*8^2=1984} J.</p></div>
+    </div>
+    <div class="q" data-answers="960" data-mode="value">
+      <p class="qtext">A bullet of mass 12 grams moves at 400 metres per second. Find its kinetic energy, in joules. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Change the mass to kilograms first.</li><li>There are 1000 grams in a kilogram, so divide by 1000.</li></ol>
+      <ul class="wrong">
+        <li data-if="960000">That uses 12 as the mass without changing grams to kilograms. Divide by 1000 first.</li>
+      </ul>
+      <div class="solution"><p>{m:"KE"=frac(1, 2)*0.012*400^2=960} J.</p></div>
+    </div>
+    <div class="q" data-answers="2812500" data-mode="value">
+      <p class="qtext">A coach of mass 9000 kilograms travels at 90 kilometres per hour. Find its kinetic energy, in joules. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Change the speed to metres per second before anything else.</li><li>Divide kilometres per hour by 3.6.</li></ol>
+      <ul class="wrong">
+        <li data-if="36450000">That uses 90 as a speed in metres per second. Change kilometres per hour to metres per second first.</li>
+      </ul>
+      <div class="solution"><p>The speed is {m:frac(90, 3.6)=25} metres per second. {m:"KE"=frac(1, 2)*9000*25^2=2812500} J.</p></div>
+    </div>
+    <div class="q" data-answers="360" data-mode="value">
+      <p class="qtext">A body has kinetic energy 40 joules. Its speed is then tripled. Find its new kinetic energy, in joules. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The kinetic energy depends on the square of the speed.</li><li>If the speed is multiplied by 3, the kinetic energy is multiplied by the square of 3.</li></ol>
+      <ul class="wrong">
+        <li data-if="120">That multiplies by 3. The kinetic energy has the speed squared in it, so it is multiplied by 3 squared.</li>
+      </ul>
+      <div class="solution"><p>The kinetic energy is multiplied by {m:3^2=9}, so it is {m:40*9=360} J.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Body A has mass 4 kg and speed 5 m s<sup>&minus;1</sup>. Body B has mass 1 kg and speed 9 m s<sup>&minus;1</sup>. Which has the greater kinetic energy?</p>
+      <ul class="options">
+        <li data-correct>Body A</li>
+        <li data-why="B is faster, but the speed is squared and A has four times the mass. B has half of 1 times 81, which is less than half of 4 times 25.">Body B, because it is faster</li>
+        <li data-why="Compare half the mass times the speed squared for each. They are not equal.">They have the same kinetic energy</li>
+      </ul>
+      <ol class="ladder"><li>Work out half the mass times the speed squared for each body.</li><li>Compare the two results.</li></ol>
+      <div class="solution"><p>A: {m:frac(1, 2)*4*5^2=50} J. B: {m:frac(1, 2)*1*9^2=40.5} J. A has more.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>5. The work-energy principle</h2>
+    <p><b>An example first.</b> A car of mass 1000 kilograms speeds up from 10 to 15 metres per second over 100 metres, under a constant driving force and with no other force along the road. Its kinetic energy goes from {m:frac(1, 2)*1000*10^2=50000} joules to {m:frac(1, 2)*1000*15^2=112500} joules, a gain of 62500 joules. This is the work done by the driving force, so {m:F*100=62500} and {m:F=625} newtons. Check with the constant acceleration formulae: {m:a=frac(15^2-10^2, 2*100)=0.625}, and {m:F=m a=1000*0.625=625} newtons.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the {term:work-energy-principle|work-energy principle}. The total work done by all the forces on a body equals the gain in its kinetic energy:</p>
+      <p>{md:"work done"=frac(1, 2) m v^2-frac(1, 2) m u^2}</p>
+      <ul class="tick">
+        <li>Use the work done by every force, each with its sign, or the work done by the resultant force. Do not use some of each.</li>
+        <li>Forces at a right angle to the movement, such as the weight and the normal reaction on a level floor, do no work and can be left out.</li>
+        <li>The reason is under &ldquo;Why the work-energy principle holds&rdquo; in &ldquo;Why it works&rdquo;.</li>
+        <li>It finds a speed or a distance without finding the acceleration or the time.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:work-kinetic-energy-bars-block}<figcaption>A block pushed from rest by a force of 30 N over 9 m. The kinetic energy at the end equals the work done by the force.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a speed from the work done</h3>
+      <p>A block of mass 4 kg is at rest on a smooth horizontal surface. A horizontal force of 30 N acts on it along 9 m. Find its speed at the end, to 3 significant figures.</p>
+      <ol class="steps"><li>The work done by the force is {m:30*9=270} J. The weight and the normal reaction do no work.</li><li>The block starts at rest, so {m:270=frac(1, 2)*4*v^2-0}.</li><li>{m:v^2=frac(270, 2)=135}, so {m:v=sqrt(135)=11.62} metres per second, which is 11.6 to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a force from a change in speed</h3>
+      <p>A car of mass 1200 kg is travelling at 25 m s<sup>&minus;1</sup> and brakes to rest over 50 m, under a constant braking force. Find the braking force.</p>
+      <ol class="steps"><li>The kinetic energy falls from {m:frac(1, 2)*1200*25^2=375000} J to 0, a change of {m:-375000} J.</li><li>The braking force acts against the movement, so the work done is {m:-F*50}.</li><li>{m:-F*50=-375000}, so {m:F=7500} N.</li></ol>
+    </div>
+    <figure class="figure-lg">{fig:work-kinetic-energy-handcart}<figcaption>A handcart pulled by a rope at 30 degrees to the ground, against friction. The rope and friction do work. The weight and the normal reaction do none.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: several forces (force at an angle)</h3>
+      <p>A handcart of mass 15 kg starts from rest on level ground. A rope pulls it with a force of 50 N at 30&deg; to the ground. Friction of 20 N acts against the movement. The cart moves 10 m. Find its speed, to 3 significant figures.</p>
+      <ol class="steps"><li>The work done by the rope is {m:50*10*cos(30deg)=433.0} J.</li><li>The work done by friction is {m:-20*10=-200} J. The weight and the normal reaction do no work.</li><li>The total work done is {m:433.0-200=233.0} J, so {m:233.0=frac(1, 2)*15*v^2}.</li><li>{m:v^2=frac(233.0, 7.5)=31.07}, so {m:v=5.574} metres per second, which is 5.57 to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A body of mass 3 kg moves at 2 m s<sup>&minus;1</sup>. A constant force of 14 N acts on it in the direction of its movement for 6 m. Find its speed afterwards, to 3 significant figures.</p>
+      <ol class="steps"><li>The kinetic energy at the start is {m:frac(1, 2)*3*2^2=}<span class="blank" data-answers="6">___</span> J.</li><li>The work done by the force is {m:14*6=}<span class="blank" data-answers="84">___</span> J.</li><li>The final kinetic energy is {m:6+84=90} J, so {m:frac(1, 2)*3*v^2=90} and {m:v^2=}<span class="blank" data-answers="60">___</span>.</li><li>The speed is {m:v=sqrt(60)=}<span class="blank" data-answers="7.75">___</span> metres per second to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:v^2=60}, so {m:v=7.746}, which is 7.75 metres per second to 3 significant figures.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the work-energy principle</h2>
+    <div class="q" data-answers="7.55" data-mode="value">
+      <p class="qtext">A body of mass 5 kilograms moves at 3 metres per second on a smooth horizontal surface. A horizontal force of 12 newtons acts on it, in the direction of movement, for 10 metres. Find its speed afterwards, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the kinetic energy at the start, and the work done by the force.</li><li>Add them to get the final kinetic energy, then find the speed.</li></ol>
+      <ul class="wrong">
+        <li data-if="6.93">That leaves out the kinetic energy the body already had. The work done is added to the starting kinetic energy.</li>
+      </ul>
+      <div class="solution"><p>Start: {m:frac(1, 2)*5*3^2=22.5} J. Work done: {m:12*10=120} J. {m:frac(1, 2)*5*v^2=142.5}, so {m:v^2=57} and {m:v=7.550} metres per second, which is 7.55 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="180" data-mode="value">
+      <p class="qtext">A cricket ball of mass 0.16 kilograms travelling at 30 metres per second is stopped by a glove that moves back 0.4 metres. Find the average force of the glove on the ball, in newtons. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the kinetic energy lost by the ball.</li><li>The force is against the movement, so the work done is minus the force times the distance.</li></ol>
+      <ul class="wrong">
+        <li data-if="360">That leaves out the half in the kinetic energy.</li>
+      </ul>
+      <div class="solution"><p>The kinetic energy lost is {m:frac(1, 2)*0.16*30^2=72} J, so {m:F*0.4=72} and {m:F=180} N.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">A body of mass 2 kilograms speeds up from 3 to 7 metres per second under a constant force in its direction of movement. The force acts over 5 metres. Find the force, in newtons. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the change in kinetic energy: the final kinetic energy minus the starting kinetic energy.</li><li>Divide the change by the distance.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.2">That squares the change in speed. The change in kinetic energy is half the mass times the difference of the squares of the speeds, not the square of the difference.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2)*2*7^2-frac(1, 2)*2*3^2=49-9=40} J, and {m:F=frac(40, 5)=8} N.</p></div>
+    </div>
+    <div class="q" data-answers="5.48" data-mode="value">
+      <p class="qtext">A crate of mass 20 kilograms is pushed from rest along rough level ground by a horizontal force of 100 newtons, against a friction force of 40 newtons, for 5 metres. Find its speed at the end, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <figure class="qfig-lg">{fig:work-kinetic-energy-q-crate}</figure>
+      <ol class="ladder"><li>Find the work done by each force that does work, with its sign.</li><li>Add the two, and use the result as the gain in kinetic energy.</li></ol>
+      <ul class="wrong">
+        <li data-if="7.07">That leaves out the friction. The friction does negative work and takes energy away.</li>
+      </ul>
+      <div class="solution"><p>The push does {m:100*5=500} J and friction does {m:-40*5=-200} J. The total is 300 J, so {m:300=frac(1, 2)*20*v^2}, {m:v^2=30} and {m:v=5.477} metres per second, which is 5.48 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A block slides down a rough slope. Which forces on it do work?</p>
+      <ul class="options">
+        <li data-correct>The weight and the friction, but not the normal reaction</li>
+        <li data-why="The friction acts against the movement, so it does negative work. The weight is not the only force that does work.">Only the weight</li>
+        <li data-why="The normal reaction is at a right angle to the slope, and so at a right angle to the movement. It does no work.">The weight, the friction and the normal reaction</li>
+      </ul>
+      <ol class="ladder"><li>For each force, ask whether it has a part along the movement.</li><li>A force at a right angle to the movement does no work.</li></ol>
+      <div class="solution"><p>The weight has a part down the slope and does positive work. Friction acts up the slope and does negative work. The normal reaction is at a right angle to the movement and does no work.</p></div>
+    </div>
+  </div>
+</section>
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the speeds back to the distance, or from the work back to the angle</h2>
+    <p>So far you have started with the force and the distance and found the work or the speed. Now turn it round.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the force, the angle and the distance, find the work done. From the work done and the starting kinetic energy, find the speed.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the change in kinetic energy, find the distance or the force. From the work done, the force and the distance, find the angle.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> write the work-energy principle with the one thing you do not know, and solve it.</p>
+      <ul class="tick">
+        <li>For a distance: the work done is the force times the distance, so {m:d=frac("change in KE", F)}, with the sign of the work taken into account.</li>
+        <li>For an angle: {m:cos(theta)=frac("work done", F d)}, then use the inverse cosine on a calculator.</li>
+        <li>A cosine is at most 1. If your value is larger, check the numbers.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the distance from the change in speed</h3>
+      <p>A skier of mass 40 kg slows from 14 m s<sup>&minus;1</sup> to 6 m s<sup>&minus;1</sup> on a flat patch of snow, under a constant resistance of 250 N. Find the distance she travels while slowing.</p>
+      <ol class="steps"><li>The kinetic energy falls by {m:frac(1, 2)*40*14^2-frac(1, 2)*40*6^2=3920-720=3200} J.</li><li>The resistance does negative work, {m:-250*d}, so {m:-250*d=-3200}.</li><li>{m:d=frac(3200, 250)=12.8} metres.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the angle from the work done (force at an angle)</h3>
+      <p>A rope pulls a barrow with a constant force of 80 N. The barrow moves 25 m along level ground, and the work done by the rope is 1600 J. Find the angle between the rope and the ground, to 3 significant figures.</p>
+      <ol class="steps"><li>{m:1600=80*25*cos(theta)}, so {m:cos(theta)=frac(1600, 2000)=0.8}.</li><li>{m:theta=arccos(0.8)=36.87} degrees, which is 36.9 degrees to 3 significant figures.</li></ol>
+      <p>Check: the cosine of 36.9 degrees is about 0.8.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A puck of mass 2 kg is at rest on smooth ice. A constant horizontal force of 24 N pushes it until its speed is 6 m s<sup>&minus;1</sup>. Find the distance over which the force acts.</p>
+      <ol class="steps"><li>The final kinetic energy is {m:frac(1, 2)*2*6^2=}<span class="blank" data-answers="36">___</span> J, and the puck starts at rest.</li><li>The work done is {m:24*d=36}, so {m:d=}<span class="blank" data-answers="1.5">___</span> metres.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(1, 2)*2*6^2=36} J, and {m:d=frac(36, 24)=1.5} metres.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="45" data-mode="value">
+      <p class="qtext">A minibus of mass 1400 kilograms slows from 18 to 12 metres per second under a constant braking force of 2800 newtons. Find the distance it travels while slowing, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the kinetic energy lost, the difference of the two kinetic energies.</li><li>The braking force does negative work equal to that loss, so divide by the force.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">That squares the change in speed. The change in kinetic energy comes from the squares of the two speeds taken separately.</li>
+      </ul>
+      <div class="solution"><p>The loss is {m:frac(1, 2)*1400*18^2-frac(1, 2)*1400*12^2=226800-100800=126000} J, and {m:d=frac(126000, 2800)=45} metres.</p></div>
+    </div>
+    <div class="q" data-answers="42.2" data-mode="value">
+      <p class="qtext"><b>Force at an angle.</b> A constant force of 45 newtons does 1000 joules of work as the body it acts on moves 30 metres. Find the angle between the force and the movement, in degrees. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Write the work done as the force times the distance times the cosine of the angle.</li><li>Find the cosine, then use the inverse cosine on a calculator.</li></ol>
+      <ul class="wrong">
+        <li data-if="47.8">That uses the inverse sine. The work done involves the cosine of the angle.</li>
+      </ul>
+      <div class="solution"><p>{m:cos(theta)=frac(1000, 45*30)=0.7407}, so {m:theta=42.21} degrees, which is 42.2 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="16" data-mode="value">
+      <p class="qtext">A force acts along the movement of a body and does 400 joules of work. The force is 25 newtons. Find the distance the body moves, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The force acts along the movement, so the work done is the force times the distance.</li><li>Divide the work done by the force.</li></ol>
+      <ul class="wrong">
+        <li data-if="10000">That multiplies the work by the force. The distance is the work done divided by the force.</li>
+      </ul>
+      <div class="solution"><p>{m:d=frac(400, 25)=16} metres.</p></div>
+    </div>
+    <div class="q" data-answers="81.25" data-mode="value">
+      <p class="qtext">A rower of mass 85 kilograms increases her speed from 4 to 9 metres per second under a constant force of 34 newtons in the direction of movement. Find the distance over which the force acts, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the gain in kinetic energy: the final minus the starting.</li><li>The force does positive work equal to the gain, so divide by the force.</li></ol>
+      <ul class="wrong">
+        <li data-if="31.25">That squares the change in speed. The gain in kinetic energy comes from the squares of the two speeds taken separately.</li>
+      </ul>
+      <div class="solution"><p>The gain is {m:frac(1, 2)*85*9^2-frac(1, 2)*85*4^2=3442.5-680=2762.5} J, and {m:d=frac(2762.5, 34)=81.25} metres.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ali says:</b> a force of 30 N acts at 40&deg; to the ground and moves a box 10 m along the ground. He works out the work done as {m:30*10*sin(40deg)=192.8} J. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He should have used the cosine of the angle, because the part along the ground is the cosine part: {m:30*10*cos(40deg)=229.8} J</li>
+        <li data-why="The angle is used inside a cosine. The angle itself is not a factor in the work done.">He should have multiplied by the angle itself, 40</li>
+        <li data-why="The force is 30 newtons and the distance is 10 metres. Swapping them gives the same product and does not fix the error.">He should have used 10 m as the force and 30 N as the distance</li>
+      </ul>
+      <ol class="ladder"><li>Which part of the force moves the box along the ground?</li><li>Is that the cosine or the sine of the angle with the ground?</li></ol>
+      <div class="solution"><p>The part of the force along the ground is {m:30*cos(40deg)}, not {m:30*sin(40deg)}, which is the part at a right angle to the ground. The work done is {m:229.8} J.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Beth says:</b> a body of mass 2 kg increases its speed from 3 to 5 metres per second. She works out the gain in kinetic energy as {m:frac(1, 2)*2*(5-3)^2=4} J. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The speeds must be squared separately: {m:frac(1, 2)*2*(5^2-3^2)=16} J</li>
+        <li data-why="The mass is already in kilograms, which is what kinetic energy needs. The slip is in how the speeds are combined.">She should have used the mass in grams</li>
+        <li data-why="The kinetic energy at each speed is worked out separately and then subtracted. Adding the speeds first does not do that.">She should have added the two speeds before squaring</li>
+      </ul>
+      <ol class="ladder"><li>Write down the kinetic energy at the start and at the end separately.</li><li>Subtract the start from the end.</li></ol>
+      <div class="solution"><p>The kinetic energy at the end is {m:frac(1, 2)*2*5^2=25} J, and at the start {m:frac(1, 2)*2*3^2=9} J. The gain is {m:25-9=16} J.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Chen says:</b> a car of mass 800 kg travels at 72 km h<sup>&minus;1</sup>, so its kinetic energy is {m:frac(1, 2)*800*72^2=2073600} J. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The speed must be in metres per second: 72 km h<sup>&minus;1</sup> is 20 m s<sup>&minus;1</sup>, so the kinetic energy is 160000 J</li>
+        <li data-why="The half is in the formula already, and the mass is in kilograms. The slip is the unit of the speed.">The mass must be halved before it is multiplied by anything</li>
+        <li data-why="It does: kinetic energy is half the mass times the speed squared. The slip is the unit of the speed.">Kinetic energy does not need the speed squared</li>
+      </ul>
+      <ol class="ladder"><li>Look at the unit of the speed.</li><li>Divide kilometres per hour by 3.6 to get metres per second.</li></ol>
+      <div class="solution"><p>{m:frac(72, 3.6)=20} metres per second, and {m:frac(1, 2)*800*20^2=160000} J.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="19600" data-mode="value">
+      <p class="qtext">A crane raises a load of mass 250 kilograms through 8 metres at a constant speed. Find the work done by the lifting force, in joules. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>At a constant speed the lifting force equals the weight.</li><li>Multiply the weight by the distance.</li></ol>
+      <ul class="wrong">
+        <li data-if="2000">That uses the mass as a force. Multiply the mass by 9.8 to get the weight in newtons.</li>
+      </ul>
+      <div class="solution"><p>{m:250*9.8=2450} N, and {m:2450*8=19600} J.</p></div>
+    </div>
+    <div class="q" data-answers="860" data-mode="value">
+      <p class="qtext"><b>Force at an angle.</b> A force of 42 newtons acts at 35 degrees to the horizontal on a skip that moves 25 metres along horizontal ground. Find the work done by the force, in joules. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the angle between the force and the movement.</li><li>Multiply the force, the distance and the cosine of the angle.</li></ol>
+      <ul class="wrong">
+        <li data-if="602">That uses the sine of the angle. Only the part along the movement does work, and that part uses the cosine.</li>
+      </ul>
+      <div class="solution"><p>{m:"work done"=42*25*cos(35deg)=860.1} J, which is 860 J to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="2940" data-mode="value">
+      <p class="qtext">A sprinter of mass 70 kilograms speeds up from 4 to 10 metres per second. Find the work done by the resultant force on the sprinter, in joules. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The work done by the resultant force equals the gain in kinetic energy.</li><li>Work out the kinetic energy at each speed separately.</li></ol>
+      <ul class="wrong">
+        <li data-if="1260">That squares the change in speed. The kinetic energy at each speed is worked out separately.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2)*70*10^2-frac(1, 2)*70*4^2=3500-560=2940} J.</p></div>
+    </div>
+    <div class="q" data-answers="16" data-mode="value">
+      <p class="qtext">A tractor of mass 1800 kilograms moves along level ground at 6 metres per second. Its driving force is 3000 newtons and the resistance to its motion is 800 newtons, both along the line of movement. Find its speed after it has moved 90 metres, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the resultant force along the movement, and the work it does.</li><li>Use the work-energy principle, with the starting kinetic energy.</li></ol>
+      <ul class="wrong">
+        <li data-if="18.3">That leaves out the resistance, which does negative work. Use the resultant force.</li>
+      </ul>
+      <div class="solution"><p>The resultant force is {m:3000-800=2200} N, so the work done is {m:2200*90=198000} J. {m:frac(1, 2)*1800*v^2=frac(1, 2)*1800*6^2+198000=32400+198000=230400}, so {m:v^2=256} and {m:v=16} metres per second.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A force acts against the movement of a body that moves 8 metres. Which statement about the work done by that force is correct?</p>
+      <ul class="options">
+        <li data-correct>It is negative, and the body loses kinetic energy because of it</li>
+        <li data-why="The sign depends on the direction of the force compared with the movement, not on whether the force is acting. A force against the movement does negative work.">It is positive, because the force is acting</li>
+        <li data-why="The body moves 8 metres, so the distance is not zero. The work done is the force times the distance, with a negative sign.">It is zero, because the body ends where it started</li>
+      </ul>
+      <ol class="ladder"><li>What is the angle between a force and the movement when the force acts against it?</li><li>What is the cosine of that angle?</li></ol>
+      <div class="solution"><p>The angle is 180 degrees and its cosine is {m:-1}, so the work done is negative. By the work-energy principle, the kinetic energy falls.</p></div>
+    </div>
+  </div>
+</section>
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement. Take g = 9.8 metres per second squared where it is needed, and give answers that use it to 3 significant figures.</p>
+    <h3>Question 1 (7 marks)</h3>
+    <p>A car of mass 900 kg moves along a straight horizontal road at 28 m s<sup>&minus;1</sup>. The driver brakes, and the car is brought to rest by a constant braking force of 4500 N. No other horizontal force acts on the car. Model the car as a particle.</p>
+    <div class="q" data-answers="78.4" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Use the work-energy principle to find the distance the car travels while it is braking, in metres. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the kinetic energy of the car before it brakes.</li><li>The braking force does negative work equal to the loss of kinetic energy.</li></ol>
+      <ul class="wrong">
+        <li data-if="352800">That is the kinetic energy at the start. Divide it by the braking force to get the distance.</li>
+      </ul>
+      <div class="solution">
+        <p>The kinetic energy lost is {m:frac(1, 2)*900*28^2=352800} J. The work done by the braking force is {m:-4500*d}, so {m:-4500*d=0-352800} and {m:d=78.4} metres.</p>
+        <ul class="markscheme"><li><b>M1</b> for the kinetic energy at the start, {m:frac(1, 2) m v^2}</li><li><b>M1</b> for the work done by the braking force equal to the change in kinetic energy</li><li><b>A1</b> for 78.4</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the deceleration of the car, in metres per second squared. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Use Newton&rsquo;s second law with the braking force as the resultant force.</li><li>Divide the force by the mass.</li></ol>
+      <ul class="wrong">
+        <li data-if="4050000">That multiplies the force by the mass. The acceleration is the force divided by the mass.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:4500=900 a}, so {m:a=5} metres per second squared. Check: {m:0=28^2-2*5*s} gives {m:s=78.4} metres, the same as part (a).</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:F=m a} with the braking force</li><li><b>A1</b> for 5</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] The driver is told that if the car were travelling twice as fast, with the same braking force, it would need four times the distance to stop. Show that this is correct. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Write the kinetic energy at the start in terms of the speed.</li><li>What happens to the speed squared when the speed is doubled?</li></ol>
+      <div class="solution">
+        <p>The kinetic energy is half the mass times the speed squared. Doubling the speed multiplies it by 4. The braking force is the same, so the work it must do, and so the distance, is multiplied by 4.</p>
+        <ul class="markscheme"><li><b>B1</b> for the kinetic energy at the start being four times as large when the speed is doubled, because it depends on the square of the speed</li><li><b>B1</b> for the same braking force, so the distance, which is the loss of kinetic energy divided by the force, is four times as large</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (8 marks): force at an angle</h3>
+    <p>A block of mass 5 kg is at rest on a rough horizontal floor. A rope pulls it with a force of 30 N at 20&deg; to the floor. A friction force of 14 N acts against the movement. The block moves 12 m along the floor.</p>
+    <div class="q" data-answers="338" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the work done by the force in the rope, in joules, to 3 significant figures. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <figure class="qfig-lg">{fig:work-kinetic-energy-q-exam-block}</figure>
+      <ol class="ladder"><li>Only the part of the force along the floor does work.</li><li>Use the force, the distance and the cosine of the angle between the force and the movement.</li></ol>
+      <ul class="wrong">
+        <li data-if="123">That uses the sine of the angle, the part of the force at a right angle to the floor. The part along the floor uses the cosine.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:"work done"=30*12*cos(20deg)=338.3} J, which is 338 J to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for the part of the force along the floor, {m:30 cos(20deg)}</li><li><b>M1</b> for multiplying by the distance, 12</li><li><b>A1</b> for 338</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-168" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the work done by the friction force, in joules, with its sign. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Friction acts against the movement.</li><li>Multiply the force by the distance, and give the result the sign for a force against the movement.</li></ol>
+      <ul class="wrong">
+        <li data-if="168">That is the size of the work, without its sign. Friction acts against the movement, so the work done by it is negative.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:"work done"=-14*12=-168} J.</p>
+        <ul class="markscheme"><li><b>M1</b> for friction times distance, {m:14*12}</li><li><b>A1</b> for -168</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="8.25" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the speed of the block after it has moved 12 m, in metres per second, to 3 significant figures. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Add the work done by the rope and the work done by friction, each with its sign.</li><li>Use the work-energy principle with the block starting at rest.</li></ol>
+      <ul class="wrong">
+        <li data-if="11.6">That leaves out the friction, which does negative work. Use the total work done.</li>
+      </ul>
+      <div class="solution">
+        <p>The total work done is {m:338.3-168=170.3} J, so {m:frac(1, 2)*5*v^2=170.3}, {m:v^2=68.1} and {m:v=8.253} metres per second, which is 8.25 to 3 significant figures. Using 338 and 168 gives {m:v^2=68} and {m:v=8.246}, which is also 8.25.</p>
+        <ul class="markscheme"><li><b>M1</b> for the total work done, the sum of the two results with their signs</li><li><b>M1</b> for equating it to {m:frac(1, 2) m v^2} with the block starting at rest</li><li><b>A1</b> for 8.25</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (7 marks)</h3>
+    <p>A lorry of mass 3000 kg travels along a straight horizontal road. At one moment its speed is 8 m s<sup>&minus;1</sup>. The driving force is 5400 N and the total resistance to its motion is 1800 N, both along the road. The lorry then travels 200 m.</p>
+    <div class="q" data-answers="720000" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the work done by the resultant force on the lorry over the 200 m, in joules. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the resultant force along the road.</li><li>Multiply it by the distance.</li></ol>
+      <ul class="wrong">
+        <li data-if="1080000">That is the work done by the driving force alone. The resistance does negative work, so use the resultant force.</li>
+      </ul>
+      <div class="solution">
+        <p>The resultant force is {m:5400-1800=3600} N, and {m:3600*200=720000} J.</p>
+        <ul class="markscheme"><li><b>M1</b> for the resultant force, driving force minus resistance, multiplied by 200</li><li><b>A1</b> for 720000</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="23.3" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the speed of the lorry at the end of the 200 m, in metres per second, to 3 significant figures. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Use the work-energy principle with the result of part (a).</li><li>The lorry already has kinetic energy at the start.</li></ol>
+      <ul class="wrong">
+        <li data-if="21.9">That leaves out the kinetic energy the lorry already had. The work done is added to the starting kinetic energy.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:720000=frac(1, 2)*3000*v^2-frac(1, 2)*3000*8^2}, so {m:v^2=64+480=544} and {m:v=23.32} metres per second, which is 23.3 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for the work-energy principle with the starting kinetic energy included</li><li><b>M1</b> for {m:v^2=544} or an equivalent</li><li><b>A1</b> for 23.3</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Explain why the weight of the lorry and the normal reaction of the road on the lorry do not appear in your working. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Which way does each force act, and which way does the lorry move?</li><li>What is the work done by a force at a right angle to the movement?</li></ol>
+      <div class="solution">
+        <p>Both forces act at a right angle to the movement, because the road is horizontal. The work done by a force is the force times the distance times the cosine of the angle, and the cosine of 90 degrees is zero, so they do no work.</p>
+        <ul class="markscheme"><li><b>B1</b> for both forces being at a right angle to the movement of the lorry</li><li><b>B1</b> for the work done by a force at a right angle being zero, because {m:cos(90deg)=0}</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (5 marks): force at an angle</h3>
+    <p>A body of mass 4 kg is at rest on a smooth horizontal surface. A force of 35 N acts on it at an angle {m:theta} to the surface, and the body moves 6 m along the surface. Its speed at the end of the 6 m is 8 m s<sup>&minus;1</sup>.</p>
+    <div class="q" data-answers="128" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the kinetic energy of the body at the end of the 6 m, in joules. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The kinetic energy is half the mass times the speed squared.</li><li>Square the speed first.</li></ol>
+      <ul class="wrong">
+        <li data-if="256">That leaves out the half.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:"KE"=frac(1, 2)*4*8^2=128} J.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(1, 2) m v^2}</li><li><b>A1</b> for 128</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="52.4" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the value of {m:theta}, in degrees, to 3 significant figures. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The surface is smooth, so the only force that does work is the pulling force.</li><li>The work done equals the kinetic energy gained, because the body starts at rest.</li></ol>
+      <ul class="wrong">
+        <li data-if="37.6">That is the angle with the vertical, 90 degrees minus the angle with the surface. The angle asked for is the angle between the force and the surface.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:35*6*cos(theta)=128}, so {m:cos(theta)=frac(128, 210)=0.6095} and {m:theta=52.44} degrees, which is 52.4 degrees to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for the work done {m:35*6*cos(theta)}</li><li><b>M1</b> for equating it to the kinetic energy gained, 128</li><li><b>A1</b> for 52.4</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Modelling assumptions</h2>
+    <p>Every answer on this page comes from a model: a simplified description of the real situation. Here is what each assumption means, and what changes if it fails.</p>
+    <ul class="tick">
+      <li><b>Particle.</b> A crate, a car or a cyclist is treated as a point with all its mass at one place. Its size, its spin and the turning of its wheels are ignored. A rolling wheel stores some energy in its turning, so a real car has a little more kinetic energy than the model gives.</li>
+      <li><b>Constant force.</b> The force on the body is the same size and in the same direction for the whole distance. A real push or pull changes, and the model uses its average.</li>
+      <li><b>Light, inextensible rope.</b> The rope has no mass and does not stretch, so it passes on the force it is given and stores no energy of its own.</li>
+      <li><b>Smooth or rough, as stated.</b> Where the question says a surface is smooth, there is no friction. Where a friction force is given as a number, it is constant and acts against the movement.</li>
+      <li><b>No air resistance.</b> Unless a resistance is given, nothing but the stated forces does work. In the real world air resistance takes energy from a fast body, and the model gives a speed that is too high.</li>
+      <li><b>Constant speed means no resultant force.</b> For a load raised at a constant speed, the lifting force equals the weight. The load starts and stops in the real world, and the model ignores those short stretches.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why only the part along the movement does work.</b> A force at an angle has a part along the movement and a part at a right angle to it. The part at a right angle pushes the body sideways, and the body does not move that way, so that part moves nothing and does no work. The part along the movement is {m:F cos(theta)}, so the work done is {m:F cos(theta)*d}.</li>
+      <li><b>Why the work-energy principle holds.</b> Take a constant resultant force {m:F} along a line, so that {m:F=m a}. The constant acceleration formula {m:v^2=u^2+2a d} gives {m:a d=frac(1, 2)v^2-frac(1, 2)u^2}. Multiply by the mass: {m:m a d=frac(1, 2) m v^2-frac(1, 2) m u^2}. The left side is {m:F d}, the work done by the resultant force, and the right side is the gain in kinetic energy. The work done by the resultant force is the sum of the work done by the separate forces, which is why you may use either.</li>
+      <li><b>Why work can be negative.</b> If the resultant force acts against the movement, {m:a} is negative and the body slows down, so {m:v^2} is less than {m:u^2}. The same working gives a negative {m:F d} and a loss of kinetic energy. A force against the movement takes energy away.</li>
+      <li><b>Why the weight and the normal reaction do no work on level ground.</b> Both act at a right angle to a horizontal movement, so the part of each along the movement is zero. This is why they are left out of every working on a level surface, and why a slope, where the weight has a part along the movement, is different.</li>
+      <li><b>Why doubling the speed quadruples the kinetic energy.</b> The speed is squared in {m:frac(1, 2) m v^2}. A body twice as fast has {m:2^2=4} times the kinetic energy, so it needs four times the work to stop, and four times the stopping distance for the same braking force.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Using the sine instead of the cosine, and so finding the part of the force at a right angle to the movement.</li>
+      <li>Using the angle with the vertical, or with the ground, when the angle needed is the one between the force and the movement.</li>
+      <li>Forgetting the half in the kinetic energy, or not squaring the speed.</li>
+      <li>Writing the change in kinetic energy as half the mass times the square of the change in speed. Square each speed separately, then subtract.</li>
+      <li>Leaving a speed in kilometres per hour, or a mass in grams, or a distance in kilometres.</li>
+      <li>Counting the work done by the normal reaction, which is zero on a level floor, or leaving out the sign of the work done by friction.</li>
+      <li>Using the work done by one force as if it were the work done by the resultant force.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Energy methods run through most engineering and physics degrees. In structures, machines and thermodynamics they are often the quickest way to a speed or a force when the path is complicated. You may meet the same idea again in electricity, where work is done on a charge, and in chemistry, where energy is stored in bonds. Later modules often write the work done as an integral of the force along the path.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="work-kinetic-energy">
+      <li><label><input type="checkbox"> find the work done by a constant force along the movement, with the distance in metres</label></li>
+      <li><label><input type="checkbox"> find the work done by a force at an angle to the movement, using the cosine of the angle between them [A-level for AQA]</label></li>
+      <li><label><input type="checkbox"> say when a force does no work, and when it does negative work, and give the sign</label></li>
+      <li><label><input type="checkbox"> find the kinetic energy of a body, changing a speed in kilometres per hour to metres per second</label></li>
+      <li><label><input type="checkbox"> use the work-energy principle to find a speed, a force or a distance</label></li>
+      <li><label><input type="checkbox"> work backwards: find a distance from a change in speed, or an angle from the work done</label></li>
+      <li><label><input type="checkbox"> say why doubling the speed makes the kinetic energy four times as large</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>

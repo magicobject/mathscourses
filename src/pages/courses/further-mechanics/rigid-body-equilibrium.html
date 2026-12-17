@@ -1,0 +1,1035 @@
+<main class="book strand-fm-centres" data-calc="scientific" data-book-page="topic" data-topic="rigid-body-equilibrium">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Centres of mass and rigid bodies &middot; Part 3</span>
+      <h1>Rigid bodies in equilibrium</h1>
+      <p class="lead">A ladder leaning on a wall, a shelf held up by a chain, a plank resting over a fence. Each one stays still because the forces on it balance and their turning effects balance too. A particle can only move, but a body with a size can also turn, so it needs one more equation than a particle. This page uses three equations, two from resolving and one from moments, to find the forces that hold a body still, the least friction that will do it, and how far a person can climb a ladder before it slips.</p>
+      <p class="where-use"><b>Where you will use this:</b> in toppling and sliding, where the same three equations decide whether a body turns over or slides first, and in any statics problem with a beam, a ladder or a hinged rod.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Mechanics</a> <span aria-hidden="true">/</span> <span>Rigid bodies in equilibrium</span></nav>
+    {page-facts}
+    <p><b>Which way is positive?</b> When resolving, up and to the right are positive, unless a question says otherwise. Each unknown force is drawn in a direction chosen first (friction at the foot of a ladder towards the wall, the parts of a hinge&rsquo;s force away from the wall and up), and if it comes out negative it acts the other way. For moments about a point, the page writes &ldquo;clockwise moments equal anticlockwise moments&rdquo;, with the turning direction of each force named in words.</p>
+    <p><b>The letters on this page.</b> A ladder or a rod is {m:A B}. For a ladder, {m:A} is its foot, on the ground, and {m:B} is its top, against the wall. For a rod, {m:A} is the end at the wall or on the ground. {m:C} is a named point: a point on a wall, a support or a smooth peg. {m:R} is the normal reaction of the ground and {m:F} is the friction of the ground; {m:R_w} is the normal reaction of a wall and {m:F_w} is the friction of a rough wall. {m:mu} is the coefficient of friction of the ground and {m:mu_w} that of a wall. {m:T} is the tension in a string, and {m:T_A}, {m:T_B} and {m:T_C} are the tensions in strings at {m:A}, at {m:B} and at {m:C}. {m:X} and {m:Y} are the horizontal and vertical parts of the force from a hinge. {m:theta} is the angle between a ladder or rod and the horizontal ground, and {m:alpha} is the angle between a string and a rod, both in degrees. {m:d} is the distance a person has climbed up a ladder, measured along it, in metres, {m:L} is the length of a ladder in metres, {m:x} is the distance of a centre of mass from {m:A}, and {m:R_C} is the push of a smooth peg at {m:C}, at right angles to the rod. Every weight in a question is given in newtons. Where a weight is left as a letter, it is {m:m g}, for a mass of {m:m} kilograms, with {m:g} the acceleration due to gravity; it always cancels, so no value of {m:g} is needed. Moments are in newton metres (N m).</p>
+    {/page-facts}
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">A force of 15 N acts on a rod. The perpendicular distance from a point {m:C} to the line of action of the force is 0.4 m. Find the moment of the force about {m:C}, in newton metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The moment of a force about a point is the force times the perpendicular distance from the point to its line of action.</li><li>Multiply the force by the distance.</li></ol>
+      <ul class="wrong">
+        <li data-if="37.5">That divides the force by the distance. The moment is the force times the distance.</li>
+      </ul>
+      <div class="solution"><p>The moment is {m:15*0.4=6} N m.</p></div>
+    </div>
+    <div class="q" data-answers="25" data-mode="value">
+      <p class="qtext">A string pulls on a body with a tension of 50 N, at 30&deg; above the horizontal. Find the vertical part of the tension, in newtons. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The part of a force at right angles to the angle&rsquo;s base line uses the sine of the angle.</li><li>Multiply the tension by the sine of 30&deg;.</li></ol>
+      <ul class="wrong">
+        <li data-if="43.3">That uses the cosine, which gives the horizontal part. The vertical part is opposite the 30&deg; angle, so it uses the sine.</li>
+      </ul>
+      <div class="solution"><p>The vertical part is {m:50 sin(30deg)=25} N.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A box rests on rough ground with normal reaction {m:R}. The coefficient of friction is {m:mu}. What can you say about the friction force {m:F} on the box?</p>
+      <ul class="options">
+        <li data-correct>{m:F<=mu R}, with {m:F=mu R} only when the box is on the point of slipping</li>
+        <li data-why="Friction takes whatever value is needed to stop slipping, up to a limit. It reaches mu R only when the box is about to slip.">{m:F=mu R} always</li>
+        <li data-why="The greatest friction is mu R. Friction can be less than this, but never more.">{m:F>=mu R} always</li>
+      </ul>
+      <ol class="ladder"><li>Recall what limiting friction means.</li><li>Is friction always as big as it can be?</li></ol>
+      <div class="solution"><p>Friction is as big as it needs to be, up to its greatest value {m:mu R}. It equals {m:mu R} only in limiting equilibrium.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="0.6" data-mode="value">
+      <p class="qtext">In a right-angled triangle, the hypotenuse is 3.5 m and the side next to the angle {m:theta} is 2.1 m. Find {m:cos(theta)}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The cosine of an angle is the adjacent side divided by the hypotenuse.</li><li>Divide the side next to the angle by the hypotenuse.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.8">That is the sine of the angle, the opposite side over the hypotenuse. The cosine uses the adjacent side.</li>
+      </ul>
+      <div class="solution"><p>{m:cos(theta)=frac(2.1, 3.5)=0.6}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>1. Three conditions for equilibrium</h2>
+    <p><b>An example first.</b> A rod {m:A B} 2 m long lies on a smooth horizontal table. Two forces of 5 N act on it, at right angles to the rod: one at {m:A} pointing one way, and one at {m:B} pointing the opposite way. Resolve in the direction of the forces: {m:5-5=0}. Resolve along the rod: there is nothing. So the forces balance, and the rod does not start to move along. But it does start to turn. About {m:A}, the force at {m:A} has no moment, and the force at {m:B} has a moment of {m:5*2=10} N m. The rod spins. Two equations from resolving are not enough for a body with a size.</p>
+    <figure class="figure-lg">{fig:rigid-body-equilibrium-couple}<figcaption>The rod seen from above. The two 5 N forces balance, but they do not act along the same line, so together they turn the rod.</figcaption></figure>
+    <p>A body that keeps its size and shape whatever forces act on it is a {term:rigid-body|rigid body}. A ladder, a plank or a rod is modelled as one.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a rigid body is in equilibrium when the forces balance in two directions and their moments balance about one point. That is three equations.</p>
+      <ul class="tick">
+        <li>Resolve in two directions at right angles, usually horizontally and vertically: the forces in each direction add up to zero.</li>
+        <li>Take moments about one point: clockwise moments equal anticlockwise moments.</li>
+        <li>Three equations can find at most three unknowns. Count the unknowns before you start.</li>
+        <li>Force balance alone is not enough. Two forces can balance and still turn a body, if they do not act along the same line.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a plank on two strings</h3>
+      <p>A uniform plank {m:A B} is 3 m long and has weight 90 N. It hangs horizontally from two vertical strings, one at {m:A} and one at the point {m:C}, 1 m from {m:B}. Find the tensions {m:T_A} and {m:T_C}.</p>
+      <ol class="steps"><li>The unknowns are {m:T_A} and {m:T_C}: two unknowns, and all the forces are vertical, so one resolving equation and one moment equation are enough.</li><li>Take moments about {m:A}, which removes {m:T_A}. The weight acts at the middle, 1.5 m from {m:A}, and turns the plank clockwise; {m:T_C} acts 2 m from {m:A} and turns it anticlockwise. {m:T_C*2=90*1.5}, so {m:T_C=67.5} N.</li><li>Resolve vertically: {m:T_A+67.5=90}, so {m:T_A=22.5} N.</li></ol>
+      <p>{m:T_A} is 22.5 N and {m:T_C} is 67.5 N. The string nearer the middle takes more of the weight.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: balanced, but not in equilibrium</h3>
+      <p>Forces of 7 N act at right angles to a rod at its ends, 1.5 m apart, in opposite directions, as in the example. Find the total moment about the middle of the rod.</p>
+      <ol class="steps"><li>Each force is 0.75 m from the middle, and both turn the rod the same way about it.</li><li>The total moment is {m:7*0.75+7*0.75=10.5} N m.</li></ol>
+      <p>The forces balance, but the total moment is 10.5 N m, not zero, so the rod turns.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A uniform plank {m:A B} is 5 m long and has weight 96 N. It hangs horizontally from a vertical string at {m:A} and another at the point {m:C}, 1 m from {m:B}. Find {m:T_A} and {m:T_C}.</p>
+      <ol class="steps"><li>Moments about {m:A}: the weight is 2.5 m from {m:A} and {m:C} is <span class="blank" data-answers="4">___</span> m from {m:A}.</li><li>{m:4 T_C=96*2.5}, so {m:T_C=}<span class="blank" data-answers="60">___</span> N.</li><li>Resolve vertically: {m:T_A=96-60=}<span class="blank" data-answers="36">___</span> N.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:T_C=frac(240, 4)=60} N and {m:T_A=96-60=36} N. Check with moments about {m:C}: {m:36*4=144} and {m:96*1.5=144}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: three conditions</h2>
+    <div class="q" data-answers="24" data-mode="value">
+      <p class="qtext">Two forces of 8 N act at right angles to a rod, at its ends, which are 3 m apart. They point in opposite directions. Find the total moment of the two forces about one end of the rod, in newton metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>About one end, the force at that end has no moment.</li><li>The other force is the length of the rod from that end.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">That is the resultant force, which is zero. The forces balance, but their moments do not.</li>
+        <li data-if="48">That counts the force at the end you take moments about. It acts through that point, so it has no moment about it.</li>
+      </ul>
+      <div class="solution"><p>About one end, the only moment is from the force at the other end: {m:8*3=24} N m.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The forces on a rigid body add up to zero. Must it be in equilibrium?</p>
+      <ul class="options">
+        <li data-correct>No: it can still turn, if the moments of the forces do not balance</li>
+        <li data-why="A resultant of zero stops the body moving along, but two forces that are not in line can still turn it.">Yes: if the forces balance, nothing can happen</li>
+        <li data-why="Equilibrium does not need a body to be at a pivot. It needs the forces and their moments to balance.">Only if it is fixed at a pivot</li>
+      </ul>
+      <ol class="ladder"><li>Think of two equal and opposite forces that are not along the same line.</li><li>What does the third equation, from moments, check?</li></ol>
+      <div class="solution"><p>Zero resultant means the body does not start to move along. It can still turn, so the moments must balance as well.</p></div>
+    </div>
+    <div class="q" data-answers="50" data-mode="value">
+      <p class="qtext">A uniform plank {m:A B} is 6 m long and has weight 150 N. It hangs horizontally from a vertical string at {m:A} and another at the point {m:C}, 1.5 m from {m:B}. Find {m:T_A}, in newtons. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Take moments about {m:A} to find the tension at {m:C} first.</li><li>Then resolve vertically.</li></ol>
+      <ul class="wrong">
+        <li data-if="100">That is the tension at {m:C}. Resolve vertically to find the tension at {m:A}.</li>
+      </ul>
+      <div class="solution"><p>{m:C} is 4.5 m from {m:A}. Moments about {m:A}: {m:4.5 T_C=150*3}, so {m:T_C=100} N. Then {m:T_A=150-100=50} N.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A rigid body is held still by forces in one plane. At most how many unknown forces, or parts of forces, can be found from the equations of equilibrium alone?</p>
+      <ul class="options">
+        <li data-correct>Three: two from resolving and one from moments</li>
+        <li data-why="Resolving gives two equations, but moments give a third, independent one.">Two, from resolving in two directions</li>
+        <li data-why="Taking moments about a second or third point gives no new information once the forces balance. There are only three independent equations.">As many as you like, by taking moments about more points</li>
+      </ul>
+      <ol class="ladder"><li>Count the independent equations for a body in one plane.</li><li>Do extra moment equations give anything new?</li></ol>
+      <div class="solution"><p>There are three independent equations, so at most three unknowns. A moment equation about a second point can replace a resolving equation, but it never adds a fourth.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>2. Choosing where to take moments, and the moment arm</h2>
+    <p><b>An example first.</b> A uniform rod {m:A B}, 2 m long, of weight 40 N, rests with {m:A} on rough horizontal ground. It is held at an angle {m:theta} to the ground, where {m:sin(theta)=0.6} and {m:cos(theta)=0.8}, by a light string at {m:B} at right angles to the rod. At {m:A} there are two unknowns, {m:R} and {m:F}, and the string adds {m:T}. Take moments about {m:A}: {m:R} and {m:F} act at {m:A}, so they have no moment, and one equation gives {m:T}. The string is at right angles to the rod, so its moment arm is the whole rod, 2 m. The weight is vertical, so its moment arm is the horizontal distance from {m:A} to the middle, {m:1*cos(theta)=0.8} m. {m:T*2=40*0.8}, so {m:T=16} N. Now resolve: horizontally {m:F=16 sin(theta)=9.6} N, and vertically {m:R=40-16 cos(theta)=40-12.8=27.2} N. The same problem with moments about the middle of the rod has {m:R}, {m:F} and {m:T} all in one equation: {m:0.8 R=0.6 F+1*T}. It is true ({m:21.76=5.76+16}), but it cannot be solved on its own.</p>
+    <div class="key">
+      <p><b>Key idea:</b> take moments about the point where the most unknown forces act, and measure each moment arm at right angles to the force.</p>
+      <ul class="tick">
+        <li>A force through the point has no moment about it, so taking moments there removes it from the equation.</li>
+        <li>The moment arm is the perpendicular distance from the point to the line of action of the force. It is not the distance along the rod, unless the force is at right angles to the rod.</li>
+        <li>For a vertical force on a rod at {m:theta} to the horizontal, the arm is the distance along the rod times {m:cos(theta)}. For a horizontal force, it is the distance along the rod times {m:sin(theta)}.</li>
+        <li>A smooth peg pushes at right angles to the rod it touches, so its arm about the end {m:A} is the distance along the rod from {m:A} to the peg. For example, a uniform rod {m:A B}, 3 m long and of weight 42 N, lies horizontal on a support at {m:A} and over a smooth peg {m:C}, with {m:A C=2.5} m. The peg pushes up with {m:R_C}, and moments about {m:A} give {m:R_C*2.5=42*1.5=63}, so {m:R_C=25.2} N.</li>
+        <li>Another way to the same answer: split the force into a part along the rod and a part at right angles to it. The part along the rod passes through the point, so only the part at right angles has a moment, times the distance along the rod.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two ways to the moment arm</h3>
+      <p>A rod {m:A B} is 3 m long, at an angle {m:theta} to the horizontal with {m:cos(theta)=0.8} and {m:sin(theta)=0.6}. Find the moment about {m:A} of a vertical force of 20 N at {m:B}, and of a horizontal force of 15 N at {m:B}.</p>
+      <ol class="steps"><li>The vertical force: its arm is the horizontal distance from {m:A} to {m:B}, {m:3 cos(theta)=2.4} m, so its moment is {m:20*2.4=48} N m.</li><li>The same by splitting the force: its part at right angles to the rod is {m:20 cos(theta)=16} N, and {m:16*3=48} N m.</li><li>The horizontal force: its arm is the vertical distance from {m:A} to {m:B}, {m:3 sin(theta)=1.8} m, so its moment is {m:15*1.8=27} N m.</li></ol>
+      <p>The moments are 48 N m and 27 N m. Using the length of the rod, 3 m, as the arm would give 60 and 45, both too big.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A rod {m:A B} is 2.6 m long, at an angle {m:theta} to the horizontal with {m:cos(theta)=frac(12, 13)} and {m:sin(theta)=frac(5, 13)}. Find the moment about {m:A} of a vertical force of 26 N at {m:B}.</p>
+      <ol class="steps"><li>The arm is the horizontal distance {m:2.6 cos(theta)=}<span class="blank" data-answers="2.4">___</span> m.</li><li>The moment is {m:26*2.4=}<span class="blank" data-answers="62.4">___</span> N m.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:2.6*frac(12, 13)=2.4} m, so the moment is {m:26*2.4=62.4} N m.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: where to take moments</h2>
+    <div class="q" data-answers="72" data-mode="value">
+      <p class="qtext">A rod {m:A B} is 4 m long, at an angle {m:theta} to the horizontal with {m:cos(theta)=0.6} and {m:sin(theta)=0.8}. A vertical force of 30 N acts at {m:B}. Find its moment about {m:A}, in newton metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The force is vertical, so its arm is the horizontal distance from {m:A} to {m:B}.</li><li>The horizontal distance is the length of the rod times the cosine of the angle.</li></ol>
+      <ul class="wrong">
+        <li data-if="120">That uses the length of the rod as the arm. The arm is the perpendicular distance from {m:A} to the vertical line through {m:B}.</li>
+        <li data-if="96">That uses the sine of the angle, which gives the height of {m:B}. A vertical force needs the horizontal distance, with the cosine.</li>
+      </ul>
+      <div class="solution"><p>The arm is {m:4*0.6=2.4} m, so the moment is {m:30*2.4=72} N m.</p></div>
+    </div>
+    <div class="q" data-answers="42" data-mode="value">
+      <p class="qtext">A rod {m:A B} is 2 m long, at an angle {m:theta} to the horizontal with {m:sin(theta)=0.6} and {m:cos(theta)=0.8}. A horizontal force of 35 N acts at {m:B}. Find its moment about {m:A}, in newton metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The force is horizontal, so its arm is the vertical distance from {m:A} to {m:B}.</li><li>The vertical distance is the length of the rod times the sine of the angle.</li></ol>
+      <ul class="wrong">
+        <li data-if="70">That uses the length of the rod as the arm. The arm is the perpendicular distance from {m:A} to the line of the force.</li>
+        <li data-if="56">That uses the cosine. A horizontal force needs the height of {m:B} above {m:A}, with the sine.</li>
+      </ul>
+      <div class="solution"><p>The arm is {m:2*0.6=1.2} m, so the moment is {m:35*1.2=42} N m.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A rod rests with one end {m:A} on rough ground and is held by a string at its other end {m:B}. The tension, the normal reaction and the friction are unknown. About which point should you take moments first?</p>
+      <ul class="options">
+        <li data-correct>{m:A}, because two of the three unknown forces act there</li>
+        <li data-why="About the middle, all three unknowns have moments, so one equation holds three unknowns.">The middle of the rod, where the weight acts</li>
+        <li data-why="About B, the tension has no moment, but the normal reaction and friction both do: two unknowns in one equation.">{m:B}, where the string is</li>
+      </ul>
+      <ol class="ladder"><li>A force through the point has no moment about it.</li><li>Which point has the most unknown forces through it?</li></ol>
+      <div class="solution"><p>The normal reaction and the friction both act at {m:A}, so moments about {m:A} leave only the tension, and one equation finds it.</p></div>
+    </div>
+    <div class="q" data-answers="28" data-mode="value">
+      <p class="qtext">A uniform rod {m:A B}, 3.4 m long, of weight 119 N, rests with {m:A} on rough horizontal ground, at an angle {m:theta} to the ground with {m:cos(theta)=frac(8, 17)}. It is held by a light string at {m:B}, at right angles to the rod. Find the tension, in newtons. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Take moments about {m:A}. The string is at right angles to the rod, so its arm is the length of the rod.</li><li>The weight is vertical, so its arm is the horizontal distance from {m:A} to the middle of the rod.</li></ol>
+      <ul class="wrong">
+        <li data-if="59.5">That uses half of the rod as the arm of the weight. The weight is vertical, so its arm is the horizontal distance, half of the rod times the cosine.</li>
+        <li data-if="52.5">That uses the sine of the angle for the weight&rsquo;s arm. A vertical force needs the cosine, which gives the horizontal distance.</li>
+      </ul>
+      <div class="solution"><p>Moments about {m:A}: {m:T*3.4=119*1.7*frac(8, 17)=95.2}, so {m:T=28} N.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">What is the moment arm of a force about a point?</p>
+      <ul class="options">
+        <li data-correct>The perpendicular distance from the point to the line of action of the force</li>
+        <li data-why="The distance to where the force acts is the arm only when the force is at right angles to that line. In general it is too big.">The distance from the point to where the force acts</li>
+        <li data-why="The length of the body has nothing to do with it. The arm depends on the point and the direction of the force.">The length of the body the force acts on</li>
+      </ul>
+      <ol class="ladder"><li>Draw the line of action of the force, and extend it if you need to.</li><li>How do you measure the shortest distance from a point to a line?</li></ol>
+      <div class="solution"><p>The moment arm is measured at right angles to the line of action of the force, from the point to that line.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>3. A ladder against a smooth wall</h2>
+    <p><b>An example first.</b> A uniform ladder {m:A B}, 6.5 m long and of weight 192 N, rests with {m:A} on rough horizontal ground, 2.5 m from a smooth vertical wall, and {m:B} against the wall, 6 m above the ground. The wall is smooth, so it pushes at right angles to itself, horizontally: {m:R_w}. The ground pushes up, {m:R}, and its friction {m:F} stops the foot sliding away from the wall, so it acts towards the wall. Three unknowns, three equations. Take moments about {m:A}, which removes {m:R} and {m:F}. The weight turns the ladder clockwise, with arm {m:frac(2.5, 2)=1.25} m, the horizontal distance to the middle. {m:R_w} turns it anticlockwise, with arm 6 m, the height of {m:B}. {m:R_w*6=192*1.25=240}, so {m:R_w=40} N. Resolve horizontally: {m:F=R_w=40} N. Resolve vertically: {m:R=192} N.</p>
+    <figure class="figure-lg">{fig:rigid-body-equilibrium-ladder}<figcaption>The ladder of the example with its four forces. The dimension lines are the moment arms about A: 1.25 m for the weight and 6 m for the push of the wall.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> for a ladder on rough ground against a smooth wall, take moments about the foot.</p>
+      <ul class="tick">
+        <li>Four forces: the weight at the middle, {m:R} up and {m:F} towards the wall at the foot, and {m:R_w} away from the wall at the top.</li>
+        <li>Moments about the foot remove {m:R} and {m:F}, and give {m:R_w}.</li>
+        <li>Resolving horizontally gives {m:F=R_w}, and resolving vertically gives {m:R} equal to the weight.</li>
+        <li>The arms are the horizontal distance for the weight and the height of the top for {m:R_w}, never the length along the ladder.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the friction at the foot</h3>
+      <p>A uniform ladder {m:A B}, 8.5 m long and of weight 180 N, rests with {m:A} on rough horizontal ground, 4 m from a smooth vertical wall, and {m:B} against the wall, 7.5 m above the ground. Find the friction at {m:A}.</p>
+      <ol class="steps"><li>Moments about {m:A}: the weight&rsquo;s arm is {m:frac(4, 2)=2} m, and {m:R_w}&rsquo;s arm is 7.5 m.</li><li>{m:R_w*7.5=180*2=360}, so {m:R_w=48} N.</li><li>Resolve horizontally: {m:F=R_w=48} N, towards the wall.</li></ol>
+      <p>The friction at the foot is 48 N, towards the wall.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the same ladder, moments about the top</h3>
+      <p>Take the ladder of the example, 6.5 m long, with weight 192 N, and find {m:F} by taking moments about {m:B} instead.</p>
+      <ol class="steps"><li>Resolve vertically first: {m:R=192} N.</li><li>About {m:B}, {m:R_w} has no moment. {m:R} acts at {m:A}, 2.5 m across from {m:B}, and turns the ladder clockwise; {m:F} acts at {m:A}, 6 m below {m:B}, and turns it anticlockwise; the weight is 1.25 m across from {m:B} and turns it anticlockwise.</li><li>{m:192*2.5=192*1.25+F*6}, so {m:480=240+6 F} and {m:F=40} N.</li></ol>
+      <p>The same 40 N. Moments about the top work, but they need {m:R} from resolving first: the foot is the better point, because it removes two unknowns at once.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A uniform ladder {m:A B}, 7.5 m long and of weight 160 N, rests with {m:A} on rough horizontal ground, 4.5 m from a smooth vertical wall, and {m:B} against the wall, 6 m above the ground. Find the friction at {m:A}.</p>
+      <ol class="steps"><li>The weight&rsquo;s arm about {m:A} is half of 4.5, which is <span class="blank" data-answers="2.25">___</span> m.</li><li>{m:R_w*6=160*2.25=}<span class="blank" data-answers="360">___</span>.</li><li>So {m:R_w=}<span class="blank" data-answers="60">___</span> N, and {m:F=R_w}.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:160*2.25=360}, so {m:R_w=frac(360, 6)=60} N and the friction is 60 N, towards the wall.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a ladder against a smooth wall</h2>
+    <div class="q" data-answers="35" data-mode="value">
+      <p class="qtext">A uniform ladder {m:A B}, 2.6 m long and of weight 168 N, rests with {m:A} on rough horizontal ground, 1 m from a smooth vertical wall, and {m:B} against the wall, 2.4 m above the ground. Find the friction at {m:A}, in newtons. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Take moments about {m:A}. The weight acts at the middle of the ladder.</li><li>The arm of the weight is half of the distance from the foot to the wall, and the arm of the wall&rsquo;s push is the height of the top.</li></ol>
+      <ul class="wrong">
+        <li data-if="70">That uses the whole distance from the foot to the wall as the arm of the weight. The weight acts at the middle, so its arm is half of it.</li>
+      </ul>
+      <div class="solution"><p>{m:R_w*2.4=168*0.5=84}, so {m:R_w=35} N, and {m:F=R_w=35} N.</p></div>
+    </div>
+    <div class="q" data-answers="54.6" data-mode="value">
+      <p class="qtext">A uniform ladder of weight 300 N and length 4 m rests on rough horizontal ground against a smooth vertical wall, at 70&deg; to the ground. Find the push of the wall on the ladder, in newtons, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Take moments about the foot. The arm of the weight is 2 m times the cosine of 70&deg;.</li><li>The arm of the wall&rsquo;s push is the height of the top, 4 m times the sine of 70&deg;.</li></ol>
+      <ul class="wrong">
+        <li data-if="412">That swaps the sine and the cosine. The weight is vertical, so its arm is horizontal, with the cosine; the wall&rsquo;s push is horizontal, so its arm is vertical, with the sine.</li>
+      </ul>
+      <div class="solution"><p>{m:R_w*4 sin(70deg)=300*2 cos(70deg)}, so {m:R_w=frac(600 cos(70deg), 4 sin(70deg))=54.596} N, which is 54.6 N to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A uniform ladder rests on rough horizontal ground against a smooth vertical wall, with nobody on it. Why is the normal reaction of the ground equal to the weight of the ladder?</p>
+      <ul class="options">
+        <li data-correct>The wall is smooth, so it pushes horizontally, and the ground&rsquo;s push is the only upward force</li>
+        <li data-why="The friction at the ground is horizontal, so it has no part in the vertical equation.">Because the friction at the ground acts upwards</li>
+        <li data-why="The moments do not set R. It comes from resolving vertically, where R is the only upward force.">Because the moments about the foot balance</li>
+      </ul>
+      <ol class="ladder"><li>Resolve vertically. Which forces have a vertical part?</li><li>Which way does a smooth wall push?</li></ol>
+      <div class="solution"><p>A smooth wall pushes at right angles to itself, horizontally. The friction at the ground is horizontal too. So the only vertical forces are the weight and the ground&rsquo;s push, and they are equal.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A ladder rests on rough horizontal ground against a smooth vertical wall. In which direction does the friction at its foot act?</p>
+      <ul class="options">
+        <li data-correct>Horizontally, towards the wall</li>
+        <li data-why="The foot tends to slide away from the wall, so friction acts against that: towards the wall.">Horizontally, away from the wall</li>
+        <li data-why="Friction acts along the surface in contact, which is the horizontal ground, not up the ladder.">Along the ladder, up towards the wall</li>
+      </ul>
+      <ol class="ladder"><li>If the ground were smooth, which way would the foot slide?</li><li>Friction opposes the slide.</li></ol>
+      <div class="solution"><p>The wall pushes the top away from it, so without friction the foot would slide away from the wall. Friction acts along the ground, towards the wall.</p></div>
+    </div>
+    <div class="q" data-answers="32.5" data-mode="value">
+      <p class="qtext">A uniform ladder {m:A B}, 3.9 m long and of weight 156 N, rests with {m:A} on rough horizontal ground, 1.5 m from a smooth vertical wall, and {m:B} against the wall, 3.6 m above the ground. Find {m:R_w}, the push of the wall, in newtons. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Take moments about {m:A}, the foot.</li><li>The arm of {m:R_w} is the height of {m:B}, not the length of the ladder.</li></ol>
+      <ul class="wrong">
+        <li data-if="30">That uses the length of the ladder as the arm of the wall&rsquo;s push. The push is horizontal, so its arm is the height of the top.</li>
+      </ul>
+      <div class="solution"><p>{m:R_w*3.6=156*0.75=117}, so {m:R_w=32.5} N.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>4. Will it slip? Limiting friction</h2>
+    <p><b>An example first.</b> The ladder of the last lesson needs a friction force of 40 N at its foot, with {m:R=192} N. If the ground has coefficient of friction 0.3, the greatest friction it can give is {m:mu R=0.3*192=57.6} N. That is more than the 40 N needed, so the ladder does not slip, and the friction is 40 N, not 57.6 N. Friction is whatever the other equations need, up to its greatest value. The ladder is on the point of slipping only if the friction needed equals {m:mu R}: here, if {m:mu=frac(40, 192)=0.2083}. So for this ladder the least coefficient of friction is 0.208, to 3 significant figures. A body on the point of moving is in {term:limiting-equilibrium|limiting equilibrium}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> find the friction needed from the equations of equilibrium. It must be at most {m:mu R}. Use {m:F=mu R} only when the question says the body is on the point of slipping, or to find the least {m:mu}.</p>
+      <ul class="tick">
+        <li>Find {m:F} and {m:R} with the three equations, without using {m:mu}.</li>
+        <li>The body stays still if {m:F<=mu R}. The least coefficient of friction that will do is {m:mu=frac(F, R)}.</li>
+        <li>In limiting equilibrium, {m:F=mu R} is a fourth equation, so a fourth unknown, such as an angle, can be found.</li>
+        <li>If a wall is rough too, it has friction {m:F_w} along it. The top of a ladder tends to slide down, so {m:F_w} acts up the wall. With both rough and limiting, {m:F=mu R} and {m:F_w=mu_w R_w}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the least coefficient of friction</h3>
+      <p>A uniform ladder of length {m:L} metres rests on rough horizontal ground against a smooth vertical wall, at 68&deg; to the ground. Find the least coefficient of friction between the ladder and the ground, to 3 significant figures.</p>
+      <ol class="steps"><li>Let the ladder have mass {m:m} kilograms, so its weight is {m:m g}. Moments about the foot: {m:R_w*L sin(68deg)=m g*frac(L, 2) cos(68deg)}, so {m:R_w=frac(m g, 2 tan(68deg))}.</li><li>Resolve: {m:F=R_w} and {m:R=m g}.</li><li>{m:mu=frac(F, R)=frac(1, 2 tan(68deg))=0.20201}.</li></ol>
+      <p>The least coefficient of friction is 0.202. Neither the length nor the mass matters: only the angle does.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: friction that is not limiting</h3>
+      <p>The ladder of the worked example of the last lesson, 8.5 m long, with weight 180 N, needs 48 N of friction at its foot. The ground has coefficient of friction 0.4. Does the ladder slip, and what is the friction?</p>
+      <ol class="steps"><li>{m:R=180} N, so the greatest friction is {m:mu R=0.4*180=72} N.</li><li>The friction needed, 48 N, is less than 72 N.</li></ol>
+      <p>The ladder does not slip, and the friction is 48 N. It would be wrong to say the friction is 72 N: that is only its greatest possible value.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: both the ground and the wall rough</h3>
+      <p>A uniform ladder of weight 300 N rests on rough horizontal ground against a rough vertical wall. The coefficient of friction is 0.5 at the ground and 0.4 at the wall. The ladder is on the point of slipping. Find {m:R}, and the angle {m:theta} between the ladder and the ground, to 3 significant figures.</p>
+      <ol class="steps"><li>Both contacts are limiting: {m:F=0.5 R} and {m:F_w=0.4 R_w}.</li><li>Resolve horizontally: {m:R_w=F=0.5 R}. Resolve vertically: {m:R+F_w=300}, and {m:F_w=0.4*0.5 R=0.2 R}, so {m:1.2 R=300} and {m:R=250} N. Then {m:R_w=125} N and {m:F_w=50} N.</li><li>Let the ladder have length {m:L}. Moments about {m:A}: {m:R_w} turns it anticlockwise with arm {m:L sin(theta)}, {m:F_w} turns it anticlockwise with arm {m:L cos(theta)}, and the weight turns it clockwise with arm {m:frac(L, 2) cos(theta)}.</li><li>{m:125 L sin(theta)+50 L cos(theta)=150 L cos(theta)}. Divide by {m:L cos(theta)}: {m:125 tan(theta)=100}, so {m:tan(theta)=0.8} and {m:theta=38.66}.</li></ol>
+      <p>{m:R=250} N, and the ladder is on the point of slipping at 38.7&deg; to the ground. The wall&rsquo;s friction acts up the wall, because the top would slide down.</p>
+    </div>
+    <figure class="figure-lg">{fig:rigid-body-equilibrium-rough-wall}<figcaption>A ladder with both contacts rough. The wall&rsquo;s friction F w acts up the wall, against the top sliding down.</figcaption></figure>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A uniform ladder {m:A B}, 3 m long and of weight 110 N, rests with {m:A} on rough horizontal ground, 1.8 m from a smooth vertical wall, and {m:B} against the wall, 2.4 m above the ground. Find the least coefficient of friction at the ground.</p>
+      <ol class="steps"><li>The arm of the weight about {m:A} is <span class="blank" data-answers="0.9">___</span> m.</li><li>{m:R_w*2.4=110*0.9}, so {m:R_w=}<span class="blank" data-answers="41.25">___</span> N, and {m:F} is the same.</li><li>{m:R=110} N, so {m:mu=frac(41.25, 110)=}<span class="blank" data-answers="0.375">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:R_w=frac(99, 2.4)=41.25} N, and {m:mu=frac(41.25, 110)=0.375}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: will it slip?</h2>
+    <div class="q" data-answers="0.289" data-mode="value">
+      <p class="qtext">A uniform ladder rests on rough horizontal ground against a smooth vertical wall, at 60&deg; to the ground. Find the least coefficient of friction between the ladder and the ground, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Take moments about the foot, with the weight and the length as letters.</li><li>The least coefficient is the friction needed divided by the normal reaction. The letters cancel.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.866">That swaps the sine and the cosine in the moment arms. The weight&rsquo;s arm is horizontal, with the cosine of 60&deg;.</li>
+        <li data-if="0.577">That puts the weight at the top of the ladder. It acts at the middle, so its arm is half of the horizontal distance.</li>
+      </ul>
+      <div class="solution"><p>{m:mu=frac(1, 2 tan(60deg))=0.28868}, which is 0.289 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="14" data-mode="value">
+      <p class="qtext">A uniform ladder {m:A B}, 2.5 m long and of weight 96 N, rests with {m:A} on rough horizontal ground, 0.7 m from a smooth vertical wall, and {m:B} against the wall, 2.4 m above the ground. The coefficient of friction at the ground is 0.5. Find the friction force at {m:A}, in newtons. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the push of the wall by taking moments about {m:A}, and so the friction needed.</li><li>Check that it is less than the greatest friction. If it is, the friction is the value needed.</li></ol>
+      <ul class="wrong">
+        <li data-if="48">That is the greatest friction the ground can give. The ladder is not on the point of slipping, so the friction is only what is needed.</li>
+      </ul>
+      <div class="solution"><p>{m:R_w*2.4=96*0.35=33.6}, so {m:F=R_w=14} N. The greatest friction is {m:0.5*96=48} N, which is more, so the ladder does not slip and the friction is 14 N.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">When is it right to write {m:F=mu R} for the friction at the foot of a ladder?</p>
+      <ul class="options">
+        <li data-correct>Only when the ladder is on the point of slipping</li>
+        <li data-why="Friction is only as big as it needs to be. It reaches mu R only in limiting equilibrium.">Always, because that is what friction is</li>
+        <li data-why="A rough wall adds its own friction, but it does not make the friction at the ground limiting.">Whenever the wall is rough</li>
+      </ul>
+      <ol class="ladder"><li>What is the greatest friction the ground can give?</li><li>Does friction always reach its greatest value?</li></ol>
+      <div class="solution"><p>{m:F=mu R} is true only in limiting equilibrium. Otherwise {m:F<mu R}, and {m:F} is found from the other equations.</p></div>
+    </div>
+    <div class="q" data-answers="0.3125" data-mode="value">
+      <p class="qtext">A uniform ladder rests on rough horizontal ground against a smooth vertical wall, at an angle {m:theta} to the ground with {m:tan(theta)=1.6}. It is on the point of slipping. Find the coefficient of friction between the ladder and the ground. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Take moments about the foot with letters for the weight and the length, then divide by the cosine of the angle.</li><li>The friction equals the push of the wall, and the normal reaction equals the weight. Divide one by the other.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.625">That leaves out the half: the weight acts at the middle of the ladder, so its arm is half of the horizontal distance.</li>
+        <li data-if="0.8">That turns the tangent the wrong way. The least coefficient is 1 over twice the tangent of the angle.</li>
+      </ul>
+      <div class="solution"><p>{m:mu=frac(1, 2 tan(theta))=frac(1, 3.2)=0.3125}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A ladder needs a coefficient of friction of at least 0.25 to stand at a certain angle. The ground has a coefficient of friction of 0.5. What is true?</p>
+      <ul class="options">
+        <li data-correct>The ladder stands, and the friction is the same as it would be on ground with a coefficient of 0.25</li>
+        <li data-why="Rougher ground gives more friction only if it is needed. The friction stays at the value the equations of equilibrium give.">The friction is twice as big as on ground with a coefficient of 0.25</li>
+        <li data-why="A coefficient of 0.5 is more than enough. A ladder slips when the coefficient is less than it needs, not more.">The ladder slips, because the coefficient is not 0.25</li>
+      </ul>
+      <ol class="ladder"><li>Is the coefficient of friction more or less than the least needed?</li><li>Does the friction depend on the coefficient, if the ladder does not slip?</li></ol>
+      <div class="solution"><p>The coefficient is more than enough, so the ladder stands. The friction is fixed by the equations of equilibrium, so it is the same as on any ground rough enough to hold the ladder.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>5. A person climbing the ladder</h2>
+    <p><b>An example first.</b> A uniform ladder {m:A B}, 10 m long and of weight 160 N, rests with {m:A} on rough horizontal ground, 6 m from a smooth vertical wall, and {m:B} against the wall, 8 m above the ground. The coefficient of friction at the ground is 0.4. A person of weight 800 N climbs the ladder. How far up can she go before it slips? Let {m:d} be her distance from {m:A}, along the ladder. Her arm about {m:A} is horizontal: {m:cos(theta)=frac(6, 10)}, so her arm is {m:0.6 d}. Resolve vertically: {m:R=160+800=960} N. On the point of slipping, {m:F=0.4*960=384} N, and resolving horizontally, {m:R_w=384} N. Moments about {m:A}: {m:384*8=160*3+800*0.6 d}, so {m:3072=480+480 d} and {m:d=5.4} m. She can climb 5.4 m up the ladder, a little over halfway.</p>
+    <div class="key">
+      <p><b>Key idea:</b> as a person climbs, the friction needed grows. Set the friction at its greatest value, {m:mu R}, and solve for the distance.</p>
+      <ul class="tick">
+        <li>The normal reaction {m:R} is the weight of the ladder plus the weight of the person, wherever the person stands.</li>
+        <li>The person&rsquo;s arm about the foot is the horizontal distance, the distance along the ladder times {m:cos(theta)}, not the distance along the ladder.</li>
+        <li>The higher the person, the bigger the moment about the foot, so the bigger the push of the wall and the friction needed.</li>
+        <li>If the answer is more than the length of the ladder, the person can reach the top: the ladder never slips.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: how far up?</h3>
+      <p>The ladder of lesson 3, 6.5 m long, with weight 192 N, foot 2.5 m from the wall and top 6 m up, stands on ground with coefficient of friction 0.25. A person of weight 624 N climbs it. How far up the ladder can the person go?</p>
+      <ol class="steps"><li>{m:R=192+624=816} N. On the point of slipping, {m:F=R_w=0.25*816=204} N.</li><li>{m:cos(theta)=frac(2.5, 6.5)}, so the person&rsquo;s arm about {m:A} is {m:frac(2.5, 6.5) d}, and the moment is {m:624*frac(2.5, 6.5) d=240 d}.</li><li>Moments about {m:A}: {m:204*6=192*1.25+240 d}, so {m:1224=240+240 d} and {m:d=4.1} m.</li></ol>
+      <p>The person can climb 4.1 m up the ladder, of its 6.5 m.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: can she reach the top?</h3>
+      <p>The ladder of the worked example of lesson 3, 8.5 m long, with weight 180 N, foot 4 m from the wall and top 7.5 m up, stands on ground with coefficient of friction 0.5. A person of weight 720 N climbs to the top. Does the ladder slip?</p>
+      <ol class="steps"><li>{m:R=180+720=900} N, so the greatest friction is {m:0.5*900=450} N.</li><li>With the person at the top, her arm is the whole 4 m. Moments about {m:A}: {m:R_w*7.5=180*2+720*4=3240}, so {m:R_w=432} N.</li><li>The friction needed is 432 N, less than 450 N.</li></ol>
+      <p>The ladder does not slip, even with the person at the top, though it is close.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A uniform ladder {m:A B}, 6.8 m long and of weight 340 N, rests with {m:A} on rough horizontal ground, 3.2 m from a smooth vertical wall, and {m:B} against the wall, 6 m above the ground. The coefficient of friction is 0.4. A person of weight 680 N climbs the ladder. How far up can the person go?</p>
+      <ol class="steps"><li>{m:R=340+680=}<span class="blank" data-answers="1020">___</span> N.</li><li>On the point of slipping, {m:F=R_w=0.4 R=}<span class="blank" data-answers="408">___</span> N.</li><li>The person&rsquo;s moment about {m:A} is {m:680*frac(3.2, 6.8) d=320 d}.</li><li>{m:408*6=340*1.6+320 d}, so {m:d=}<span class="blank" data-answers="5.95">___</span> m.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:2448=544+320 d}, so {m:320 d=1904} and {m:d=5.95} m, which is on the 6.8 m ladder.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a person climbing</h2>
+    <div class="q" data-answers="2.16" data-mode="value">
+      <p class="qtext">A uniform ladder {m:A B}, 4 m long and of weight 120 N, rests with {m:A} on rough horizontal ground, 2.4 m from a smooth vertical wall, and {m:B} against the wall, 3.2 m above the ground. The coefficient of friction is 0.4. A person of weight 600 N climbs the ladder. Find how far up the ladder, in metres, the person can go before it slips. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the normal reaction from both weights, then the greatest friction, which equals the push of the wall.</li><li>Take moments about {m:A}, with the person&rsquo;s arm the distance along the ladder times the cosine of the angle.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.296">That uses the distance along the ladder as the person&rsquo;s arm. The arm is the horizontal distance, the distance along the ladder times the cosine of the angle.</li>
+      </ul>
+      <div class="solution"><p>{m:R=720} N, so {m:R_w=F=0.4*720=288} N. {m:cos(theta)=frac(2.4, 4)=0.6}. Moments about {m:A}: {m:288*3.2=120*1.2+600*0.6 d}, so {m:921.6=144+360 d} and {m:d=2.16} m.</p></div>
+    </div>
+    <div class="q" data-answers="0.578" data-mode="value">
+      <p class="qtext">A uniform ladder {m:A B}, 5.3 m long and of weight 106 N, rests with {m:A} on rough horizontal ground, 2.8 m from a smooth vertical wall, and {m:B} against the wall, 4.5 m above the ground. A person of weight 636 N stands at the top. Find the least coefficient of friction at the ground for the ladder not to slip, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Take moments about {m:A}. At the top, the person&rsquo;s arm is the whole distance from the foot to the wall.</li><li>The normal reaction holds up the ladder and the person. Divide the friction needed by it.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.04">That leaves the person out of the normal reaction. The ground holds up the person as well as the ladder.</li>
+      </ul>
+      <div class="solution"><p>{m:R_w*4.5=106*1.4+636*2.8=1929.2}, so {m:R_w=428.71} N. {m:R=106+636=742} N. {m:mu=frac(428.71, 742)=0.57778}, which is 0.578 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A person climbs a ladder that rests on rough ground against a smooth wall. As the person goes higher, what happens to the friction needed at the foot?</p>
+      <ul class="options">
+        <li data-correct>It increases, because the person&rsquo;s moment about the foot increases</li>
+        <li data-why="The person&rsquo;s weight is the same, but the moment about the foot grows with the horizontal distance, and so does the push of the wall.">It stays the same, because the person&rsquo;s weight does not change</li>
+        <li data-why="The higher the person, the bigger their moment about the foot, so the wall must push harder, not less.">It decreases, because the person is nearer the wall</li>
+      </ul>
+      <ol class="ladder"><li>Take moments about the foot. Which arm changes as the person climbs?</li><li>The friction equals the push of the wall.</li></ol>
+      <div class="solution"><p>The person&rsquo;s arm about the foot grows, so the push of the wall grows, and the friction, which equals it, grows too. That is why a ladder slips when someone is high up on it.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A person stands a distance {m:d} up a ladder, measured along it. The ladder is at {m:theta} to the horizontal ground. What is the arm of the person&rsquo;s weight about the foot?</p>
+      <ul class="options">
+        <li data-correct>{m:d cos(theta)}</li>
+        <li data-why="The weight is vertical, so its arm is the horizontal distance from the foot. The distance along the ladder is too big.">{m:d}</li>
+        <li data-why="d sin(theta) is the person&rsquo;s height above the ground. A vertical force needs the horizontal distance.">{m:d sin(theta)}</li>
+      </ul>
+      <ol class="ladder"><li>The weight acts vertically. Which distance is at right angles to it?</li><li>Use the right-angled triangle with the ladder as its hypotenuse.</li></ol>
+      <div class="solution"><p>The arm of a vertical force is the horizontal distance, which is {m:d cos(theta)}.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>6. Hinged rods: the reaction has two parts</h2>
+    <p class="muted"><b>Boards.</b> Hinged rods are named by AQA and OCR MEI. OCR A&rsquo;s specification is not clear about hinged bodies, so OCR A students should check it. The exam questions on this page do not use a hinge.</p>
+    <p><b>An example first.</b> A uniform rod {m:A B}, 2 m long and of weight 60 N, is fixed to a vertical wall at {m:A} by a smooth {term:hinge|hinge}, and held horizontal by a light string from {m:B} to the point {m:C} on the wall, 1.5 m above {m:A}. The string makes an angle {m:alpha} with the rod, and the triangle {m:A B C} has sides 1.5, 2 and 2.5 m, so {m:sin(alpha)=0.6} and {m:cos(alpha)=0.8}. The hinge can push in any direction, so its force is not known: draw it as two parts, {m:X} horizontal, away from the wall, and {m:Y} vertical, up. Moments about {m:A} remove both. The tension&rsquo;s part at right angles to the rod is {m:T sin(alpha)}, at 2 m from {m:A}: {m:T*0.6*2=60*1}, so {m:T=50} N. Resolve horizontally: {m:X=T cos(alpha)=40} N. Resolve vertically: {m:Y+T sin(alpha)=60}, so {m:Y=60-30=30} N. The hinge pushes up as well as out: its force is not along the rod.</p>
+    <figure class="figure-lg">{fig:rigid-body-equilibrium-hinge}<figcaption>The hinged rod of the example. The force at the hinge is drawn as its two parts, X away from the wall and Y up.</figcaption></figure>
+    <p>The force that a hinge exerts on a body is the {term:reaction-at-a-hinge|reaction at the hinge}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> draw the reaction at a hinge as two unknown parts, {m:X} and {m:Y}, take moments about the hinge, then resolve to find each part.</p>
+      <ul class="tick">
+        <li>Three unknowns: {m:X}, {m:Y} and the tension. Moments about the hinge remove {m:X} and {m:Y}, and give the tension.</li>
+        <li>Then resolve horizontally for {m:X} and vertically for {m:Y}.</li>
+        <li>The reaction at a hinge is not along the rod in general. Do not assume a direction for it: find both parts.</li>
+        <li>If a part comes out negative, it acts the other way from the way you drew it.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a hinged shelf held by a string</h3>
+      <p>A uniform shelf {m:A B}, 1.2 m deep and of weight 36 N, is hinged to a wall at {m:A} and held horizontal by a string from {m:B} to the wall, at 60&deg; to the shelf. Find the tension and the two parts of the reaction at the hinge, to 3 significant figures where needed.</p>
+      <ol class="steps"><li>Moments about {m:A}: {m:T sin(60deg)*1.2=36*0.6=21.6}, so {m:T sin(60deg)=18} and {m:T=frac(18, sin(60deg))=20.785} N.</li><li>Resolve horizontally: {m:X=T cos(60deg)=10.392} N, away from the wall.</li><li>Resolve vertically: {m:Y=36-T sin(60deg)=36-18=18} N, up.</li></ol>
+      <p>The tension is 20.8 N, and the hinge pushes with 10.4 N away from the wall and 18 N up.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a hinged rod resting on a smooth peg</h3>
+      <p>A uniform rod {m:A B}, 3 m long and of weight 90 N, is hinged to the ground at {m:A} and rests on a smooth peg {m:C}, with {m:A C=2} m, at 30&deg; to the horizontal. Find the force from the peg, and the two parts of the reaction at the hinge, to 3 significant figures.</p>
+      <ol class="steps"><li>The peg is smooth, so its push is at right angles to the rod. Its arm about {m:A} is {m:A C=2} m. The weight&rsquo;s arm is {m:1.5 cos(30deg)}.</li><li>Moments about {m:A}: {m:2 R_C=90*1.5 cos(30deg)}, where {m:R_C} is the push of the peg, so {m:R_C=58.457} N.</li><li>The push of the peg is at 30&deg; to the vertical, leaning away from {m:B}. Resolve horizontally: {m:X=R_C sin(30deg)=29.228} N, towards {m:B}. Resolve vertically: {m:Y=90-R_C cos(30deg)=39.375} N, up.</li></ol>
+      <p>The peg pushes with 58.5 N, and the hinge with 29.2 N horizontally and 39.4 N vertically.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A uniform rod {m:A B}, 4 m long and of weight 72 N, is hinged to a wall at {m:A} and held horizontal by a string from {m:B} to the point {m:C} on the wall, 3 m above {m:A}. Find {m:T}, {m:X} and {m:Y}.</p>
+      <ol class="steps"><li>{m:B C=5} m, so {m:sin(alpha)=0.6} and {m:cos(alpha)=0.8}. Moments about {m:A}: {m:T*0.6*4=72*2}, so {m:T=}<span class="blank" data-answers="60">___</span> N.</li><li>{m:X=T cos(alpha)=}<span class="blank" data-answers="48">___</span> N.</li><li>{m:Y=72-T sin(alpha)=}<span class="blank" data-answers="36">___</span> N.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:2.4 T=144}, so {m:T=60} N. {m:X=60*0.8=48} N and {m:Y=72-36=36} N.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: hinged rods</h2>
+    <p class="muted">For AQA and OCR MEI. OCR A students should check their own specification.</p>
+    <div class="q" data-answers="38.9" data-mode="value">
+      <p class="qtext">A uniform rod {m:A B}, 1.6 m long and of weight 50 N, is hinged to a wall at {m:A} and held horizontal by a string from {m:B}, at 40&deg; to the rod. Find the tension in the string, in newtons, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Take moments about the hinge, so that its two parts drop out.</li><li>Only the part of the tension at right angles to the rod has a moment: the tension times the sine of 40&deg;.</li></ol>
+      <ul class="wrong">
+        <li data-if="32.6">That uses the cosine of 40&deg;, which gives the part of the tension along the rod. That part passes through the hinge and has no moment.</li>
+      </ul>
+      <div class="solution"><p>{m:T sin(40deg)*1.6=50*0.8=40}, so {m:T=frac(25, sin(40deg))=38.893} N, which is 38.9 N to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="27.5" data-mode="value">
+      <p class="qtext">A uniform rod {m:A B}, 2 m long and of weight 40 N, is hinged to a wall at {m:A} and held horizontal by a string from {m:B}, at 35&deg; to the rod. A load of 30 N hangs from the rod 1.5 m from {m:A}. Find {m:Y}, the vertical part of the reaction at the hinge, in newtons. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Take moments about {m:A} to find the vertical part of the tension, without finding the tension itself.</li><li>Resolve vertically: the vertical part of the tension and {m:Y} together hold up both weights.</li></ol>
+      <ul class="wrong">
+        <li data-if="42.5">That is the vertical part of the tension. The hinge holds up the rest of the two weights.</li>
+        <li data-if="70">That is the total weight. The string holds up part of it.</li>
+      </ul>
+      <div class="solution"><p>Moments about {m:A}: {m:2 T sin(35deg)=40*1+30*1.5=85}, so {m:T sin(35deg)=42.5}. Then {m:Y=70-42.5=27.5} N.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A uniform rod is hinged to a wall and held horizontal by a string from its far end to the wall. In which direction does the reaction at the hinge act?</p>
+      <ul class="options">
+        <li data-correct>Away from the wall and up, at an angle that has to be worked out</li>
+        <li data-why="Along the rod is horizontal here. Then nothing at the hinge would help hold up the weight, and the moments about the far end would not balance.">Along the rod, away from the wall</li>
+        <li data-why="Straight up would leave nothing to balance the string&rsquo;s pull towards the wall.">Straight up</li>
+      </ul>
+      <ol class="ladder"><li>Resolve horizontally. What balances the string&rsquo;s pull towards the wall?</li><li>Take moments about the far end. Which force holds up part of the weight?</li></ol>
+      <div class="solution"><p>The hinge must balance the horizontal part of the tension, so it pushes away from the wall, and it holds up part of the weight, so it pushes up. Its direction comes from the two parts.</p></div>
+    </div>
+    <div class="q" data-answers="120" data-mode="value">
+      <p class="qtext">A uniform rod {m:A B}, 1.8 m long and of weight 100 N, is hinged to a wall at {m:A} and held horizontal by a string from {m:B} to the point {m:C} on the wall, 0.75 m above {m:A}. Find {m:X}, the horizontal part of the reaction at the hinge, in newtons. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the length of {m:B C}, and so the sine and cosine of the angle between the string and the rod.</li><li>Take moments about {m:A} for the tension, then resolve horizontally.</li></ol>
+      <ul class="wrong">
+        <li data-if="130">That is the tension. The horizontal part of the reaction balances only the horizontal part of the tension.</li>
+      </ul>
+      <div class="solution"><p>{m:B C=1.95} m, so {m:sin(alpha)=frac(5, 13)} and {m:cos(alpha)=frac(12, 13)}. {m:T*frac(5, 13)*1.8=100*0.9}, so {m:T=130} N, and {m:X=130*frac(12, 13)=120} N.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>7. The size and direction of the reaction at a hinge</h2>
+    <p class="muted"><b>Boards.</b> This lesson is for AQA and OCR MEI. OCR A students should check their own specification.</p>
+    <p><b>An example first.</b> In the example of the last lesson, the hinge pushed with {m:X=40} N away from the wall and {m:Y=30} N up. These are two parts of one force. Its size is {m:sqrt(40^2+30^2)=50} N, by Pythagoras, and it makes an angle with the horizontal whose tangent is {m:frac(Y, X)=frac(30, 40)=0.75}, so the angle is {m:tan^(-1)(0.75)=36.87}. The hinge pushes with 50 N at 36.9&deg; above the horizontal. The rod is horizontal, so this force is not along the rod.</p>
+    <div class="key">
+      <p><b>Key idea:</b> combine the two parts: the size is {m:sqrt(X^2+Y^2)}, and the angle with the horizontal has tangent {m:frac(Y, X)}.</p>
+      <ul class="tick">
+        <li>Sketch the two parts as the sides of a right-angled triangle. The force is the hypotenuse.</li>
+        <li>Say which way the force points: away from or towards the wall, and up or down, from the signs of {m:X} and {m:Y}.</li>
+        <li>The angle with the vertical is {m:90} degrees minus the angle with the horizontal.</li>
+        <li>Keep the unrounded {m:X} and {m:Y} on the calculator for the size and the angle.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a load at the end</h3>
+      <p>A uniform rod {m:A B}, 2 m long and of weight 50 N, is hinged to a wall at {m:A} and held horizontal by a string from {m:B} at 30&deg; to the rod. A load of 70 N hangs from {m:B}. Find the size and direction of the reaction at the hinge, to 3 significant figures.</p>
+      <ol class="steps"><li>Moments about {m:A}: {m:2 T sin(30deg)=50*1+70*2=190}, so {m:T=190} N.</li><li>{m:X=190 cos(30deg)=164.54} N, away from the wall. {m:Y=120-190 sin(30deg)=120-95=25} N, up.</li><li>Size: {m:sqrt(164.54^2+25^2)=166.43} N. Angle: {m:tan^(-1)(frac(25, 164.54))=8.6391} above the horizontal.</li></ol>
+      <p>The hinge pushes with 166 N, at 8.64&deg; above the horizontal, away from the wall.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The reaction at a hinge has a horizontal part of 24 N, away from the wall, and a vertical part of 7 N, up. Find its size, and its angle with the horizontal to 3 significant figures.</p>
+      <ol class="steps"><li>Size: {m:sqrt(24^2+7^2)=}<span class="blank" data-answers="25">___</span> N.</li><li>Angle: {m:tan^(-1)(frac(7, 24))=}<span class="blank" data-answers="16.3">___</span> degrees above the horizontal.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:sqrt(576+49)=sqrt(625)=25} N, and {m:tan^(-1)(0.29167)=16.26}, which is 16.3&deg;.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the size and direction</h2>
+    <p class="muted">For AQA and OCR MEI. OCR A students should check their own specification.</p>
+    <div class="q" data-answers="17" data-mode="value">
+      <p class="qtext">The reaction at a hinge has a horizontal part of 15 N and a vertical part of 8 N. Find its size, in newtons. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The two parts are at right angles.</li><li>Use Pythagoras.</li></ol>
+      <ul class="wrong">
+        <li data-if="23">That adds the two parts. They are at right angles, so the size comes from Pythagoras.</li>
+      </ul>
+      <div class="solution"><p>{m:sqrt(15^2+8^2)=sqrt(289)=17} N.</p></div>
+    </div>
+    <div class="q" data-answers="24.2" data-mode="value">
+      <p class="qtext">The reaction at a hinge has a horizontal part of 20 N and a vertical part of 9 N. Find the angle it makes with the horizontal, in degrees, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Sketch the right-angled triangle with the horizontal part along the bottom.</li><li>The tangent of the angle with the horizontal is the vertical part over the horizontal part.</li></ol>
+      <ul class="wrong">
+        <li data-if="65.8">That is the angle with the vertical, from the fraction the wrong way up. The angle with the horizontal has the vertical part as the numerator.</li>
+      </ul>
+      <div class="solution"><p>{m:tan^(-1)(frac(9, 20))=24.228}, which is 24.2&deg; to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="44.7" data-mode="value">
+      <p class="qtext">A uniform rod {m:A B}, 1.5 m long and of weight 40 N, is hinged to a wall at {m:A} and held horizontal by a string from {m:B} at 45&deg; to the rod. A load of 20 N hangs from {m:B}. Find the size of the reaction at the hinge, in newtons, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Take moments about {m:A} for the tension. Then resolve for the two parts of the reaction.</li><li>Combine the two parts with Pythagoras.</li></ol>
+      <ul class="wrong">
+        <li data-if="60">That is the total weight. The string holds up part of it, and the hinge also pushes horizontally.</li>
+      </ul>
+      <div class="solution"><p>{m:1.5 T sin(45deg)=40*0.75+20*1.5=60}, so {m:T sin(45deg)=40} and {m:T cos(45deg)=40}. {m:X=40} N and {m:Y=60-40=20} N. The size is {m:sqrt(40^2+20^2)=44.721}, which is 44.7 N to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The parts of the reaction at a hinge are found to be {m:X=12} N and {m:Y=-5} N, with {m:X} drawn away from the wall and {m:Y} drawn up. What does the minus sign mean?</p>
+      <ul class="options">
+        <li data-correct>The vertical part acts down, with size 5 N</li>
+        <li data-why="A negative answer does not mean a mistake. It says the part acts the other way from the way it was drawn.">The working has gone wrong, because a force cannot be negative</li>
+        <li data-why="The sign of Y says nothing about X. Each part has its own direction.">The horizontal part acts towards the wall</li>
+      </ul>
+      <ol class="ladder"><li>Which way was {m:Y} drawn?</li><li>What does a negative value of a force drawn one way tell you?</li></ol>
+      <div class="solution"><p>{m:Y} was drawn up, so a negative value means it acts down. The hinge pulls the rod down with 5 N while pushing it away from the wall with 12 N.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>8. Couples</h2>
+    <p class="muted"><b>Boards.</b> Couples are named by AQA and OCR MEI. OCR A students can skip this lesson. Check your own board&rsquo;s specification.</p>
+    <p><b>An example first.</b> Two forces of 6 N act on a spanner, at right angles to it, in opposite directions, 0.5 m apart: a {term:couple|couple}. About one of the forces, the moment is {m:6*0.5=3} N m. About the middle, each force is 0.25 m away and both turn the same way: {m:6*0.25+6*0.25=3} N m. About a point on the line of the spanner 0.2 m beyond one force, the far force turns one way with arm 0.7 m and the near one the other way with arm 0.2 m: {m:6*0.7-6*0.2=3} N m. The moment of a couple is the same about every point, and its resultant force is zero.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a couple is two equal, opposite, parallel forces not in line. Its moment is one force times the distance between them, about any point.</p>
+      <ul class="tick">
+        <li>The moment of a couple is the size of one of its forces times the perpendicular distance between their lines of action. On this page a couple is given by its moment, in newton metres.</li>
+        <li>A couple turns a body but does not move it along: in a resolving equation it adds nothing.</li>
+        <li>In a moment equation, a couple adds its moment, whichever point you take moments about.</li>
+        <li>A couple can be balanced only by moments: another couple, or forces whose moments add up to an equal and opposite turning effect.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a couple that holds a rod</h3>
+      <p>A uniform rod {m:A B}, 2 m long and of weight 30 N, is free to turn about a smooth pivot at {m:A}. It is held at rest at 40&deg; above the horizontal by a couple. Find the moment of the couple, to 3 significant figures.</p>
+      <ol class="steps"><li>Moments about {m:A}: the pivot&rsquo;s force has no moment. The weight&rsquo;s arm is {m:1 cos(40deg)}.</li><li>The couple balances the weight&rsquo;s moment: {m:30*cos(40deg)=22.981} N m.</li></ol>
+      <p>The couple has moment 23.0 N m, turning the rod the opposite way from the weight. The pivot pushes up with 30 N, because the couple adds nothing to the resolving.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a couple and a force</h3>
+      <p>A light rod {m:A B}, 1.2 m long, is pivoted at {m:A}. A couple of moment 9 N m acts on it, and it is held still by a force at {m:B} at right angles to the rod. Find the force.</p>
+      <ol class="steps"><li>Moments about {m:A}: the force at {m:B} has arm 1.2 m, and the couple&rsquo;s moment is the same about {m:A} as about any point.</li><li>The force times 1.2 must equal 9, so the force is {m:frac(9, 1.2)=7.5} N.</li></ol>
+      <p>The force is 7.5 N. The pivot then pushes with 7.5 N the other way, so the force at {m:B} and the pivot&rsquo;s force form a couple that balances the first.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A uniform rod {m:A B}, 2.4 m long and of weight 25 N, is free to turn about a smooth pivot at {m:A}. It is held at an angle {m:theta} to the horizontal, with {m:cos(theta)=0.6}, by a couple. Find the moment of the couple.</p>
+      <ol class="steps"><li>The weight&rsquo;s arm about {m:A} is {m:1.2*0.6=}<span class="blank" data-answers="0.72">___</span> m.</li><li>The couple&rsquo;s moment is {m:25*0.72=}<span class="blank" data-answers="18">___</span> N m.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:1.2 cos(theta)=0.72} m, and {m:25*0.72=18} N m.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: couples</h2>
+    <p class="muted">For AQA and OCR MEI. OCR A students can skip these questions.</p>
+    <div class="q" data-answers="4.2" data-mode="value">
+      <p class="qtext">Two forces of 12 N form a couple. Their lines of action are 0.35 m apart. Find the moment of the couple, in newton metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The moment of a couple is one of the forces times the distance between their lines.</li><li>Use one force, not both.</li></ol>
+      <ul class="wrong">
+        <li data-if="8.4">That uses both forces with the whole distance. About one of the forces, only the other has a moment.</li>
+      </ul>
+      <div class="solution"><p>{m:12*0.35=4.2} N m.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">What is the resultant force of a couple?</p>
+      <ul class="options">
+        <li data-correct>Zero</li>
+        <li data-why="The two forces point in opposite directions, so they cancel. Adding their sizes gives the wrong answer.">Twice the size of one of the forces</li>
+        <li data-why="The moment is a turning effect in newton metres, not a force.">The moment of the couple</li>
+      </ul>
+      <ol class="ladder"><li>Add the two forces as forces, with their directions.</li><li>They are equal and opposite.</li></ol>
+      <div class="solution"><p>The two forces are equal and opposite, so they add to zero. A couple turns a body without moving it along.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A couple has moment 5 N m about one point of a body. What is its moment about another point of the body?</p>
+      <ul class="options">
+        <li data-correct>5 N m, the same about every point</li>
+        <li data-why="For a single force the moment changes with the point, but for a couple the changes from the two forces cancel.">It depends on the distance from the first point</li>
+        <li data-why="A couple has a moment about every point, not only about the middle between its forces.">Zero, unless the point is between the forces</li>
+      </ul>
+      <ol class="ladder"><li>Write the moments of the two forces about any point a distance from one of them.</li><li>What happens to the terms with that distance in them?</li></ol>
+      <div class="solution"><p>Move the point, and the moment of one force grows by as much as the other shrinks. The total, the moment of the couple, stays the same.</p></div>
+    </div>
+    <div class="q" data-answers="45" data-mode="value">
+      <p class="qtext">A uniform rod, 1.8 m long and of weight 50 N, is free to turn about a smooth pivot at one end. It is held horizontal by a couple. Find the moment of the couple, in newton metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Take moments about the pivot. The weight acts at the middle.</li><li>The couple balances the moment of the weight.</li></ol>
+      <ul class="wrong">
+        <li data-if="90">That puts the weight at the far end. It acts at the middle of the rod.</li>
+      </ul>
+      <div class="solution"><p>The weight&rsquo;s moment about the pivot is {m:50*0.9=45} N m, so the couple has moment 45 N m.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Flip it: from the least friction back to the angle</h2>
+    <p>Finding the least coefficient of friction from the angle is one direction. The other starts from the coefficient, or from the direction of a force, and finds what is missing: the steepest or shallowest angle, or a tension. The same three equations do both jobs, with one extra fact: on the point of slipping, {m:F=mu R}.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the angle, find {m:F} and {m:R} with the three equations, then {m:mu=frac(F, R)}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From {m:mu}, write {m:F=mu R} as a fourth equation, and solve for the angle. From the direction of a hinge&rsquo;s force, write {m:frac(Y, X)} as its tangent, and solve for the tension.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> put the given value into the same equations, with the unknown in them, and solve.</p>
+      <ul class="tick">
+        <li>For a uniform ladder on rough ground against a smooth wall, {m:mu=frac(1, 2 tan(theta))} on the point of slipping, so {m:tan(theta)=frac(1, 2 mu)}.</li>
+        <li>This is the smallest angle with the ground at which the ladder can stand. At any steeper angle it needs less friction.</li>
+        <li>For a hinge, the direction gives the ratio of the two parts, and each part is linked to the tension by resolving. The second worked example uses a hinge (lessons 6 and 7).</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the smallest angle</h3>
+      <p>A uniform ladder rests on rough horizontal ground, with coefficient of friction 0.25, against a smooth vertical wall. Find the smallest angle with the ground at which it can rest, to 3 significant figures.</p>
+      <ol class="steps"><li>On the point of slipping, {m:mu=frac(1, 2 tan(theta))}, so {m:tan(theta)=frac(1, 2*0.25)=2}.</li><li>{m:theta=tan^(-1)(2)=63.435}.</li></ol>
+      <p>The smallest angle is 63.4&deg;. At a shallower angle the ladder slips.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from the hinge&rsquo;s direction back to the tension</h3>
+      <p>A uniform rod {m:A B}, 2 m long and of weight 40 N, is hinged to a wall at {m:A} and held horizontal by a string at {m:B}. The reaction at the hinge acts at 30&deg; above the horizontal. Find the tension.</p>
+      <ol class="steps"><li>Moments about {m:B}: the tension has no moment, and {m:Y*2=40*1}, so {m:Y=20} N.</li><li>The direction gives {m:tan(30deg)=frac(Y, X)}, so {m:X=frac(20, tan(30deg))=34.641} N.</li><li>Resolve: the tension has a horizontal part of 34.641 N and a vertical part of {m:40-20=20} N, so {m:T=sqrt(34.641^2+20^2)=40} N.</li></ol>
+      <p>The tension is 40 N, and its parts show that the string is at 30&deg; to the rod.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A uniform ladder rests on rough horizontal ground, with coefficient of friction 0.4, against a smooth vertical wall. Find the smallest angle with the ground at which it can rest, to 3 significant figures.</p>
+      <ol class="steps"><li>{m:tan(theta)=frac(1, 2*0.4)=}<span class="blank" data-answers="1.25">___</span>.</li><li>{m:theta=tan^(-1)(1.25)=}<span class="blank" data-answers="51.3">___</span> degrees.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:tan(theta)=1.25}, so {m:theta=51.340}, which is 51.3&deg; to 3 significant figures.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="55.0" data-mode="value">
+      <p class="qtext">A uniform ladder rests on rough horizontal ground, with coefficient of friction 0.35, against a smooth vertical wall. Find the smallest angle with the ground at which it can rest, in degrees, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>On the point of slipping, the tangent of the angle is 1 over twice the coefficient of friction.</li><li>Use the inverse tangent, with the calculator in degrees.</li></ol>
+      <ul class="wrong">
+        <li data-if="35.0">That uses twice the coefficient as the tangent, the fraction upside down. The tangent of the angle is 1 over twice the coefficient.</li>
+      </ul>
+      <div class="solution"><p>{m:tan(theta)=frac(1, 0.7)=1.4286}, so {m:theta=55.008}, which is 55.0&deg; to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="87.7" data-mode="value">
+      <p class="qtext">For AQA and OCR MEI. A uniform rod {m:A B}, 3 m long and of weight 60 N, is hinged to a wall at {m:A} and held horizontal by a string at {m:B}. The reaction at the hinge acts at 20&deg; above the horizontal. Find the tension, in newtons, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Take moments about {m:B} to find the vertical part of the hinge&rsquo;s force.</li><li>Use the angle to find the horizontal part, then resolve and combine the two parts of the tension with Pythagoras.</li></ol>
+      <ul class="wrong">
+        <li data-if="82.4">That is the horizontal part of the tension. The tension also has a vertical part, and its size combines the two.</li>
+      </ul>
+      <div class="solution"><p>{m:3 Y=60*1.5}, so {m:Y=30} N. {m:X=frac(30, tan(20deg))=82.424} N. The tension has parts 82.424 N and {m:60-30=30} N, so {m:T=sqrt(82.424^2+30^2)=87.714} N, which is 87.7 N.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A uniform ladder rests on rough ground against a smooth wall. The ground is made rougher. What happens to the smallest angle with the ground at which it can rest?</p>
+      <ul class="options">
+        <li data-correct>It gets smaller, so the ladder can lean further over</li>
+        <li data-why="More friction lets the ladder stand at shallower angles, which need more friction. The smallest angle goes down.">It gets bigger</li>
+        <li data-why="The smallest angle depends on the coefficient of friction: the tangent is 1 over twice it.">It stays the same</li>
+      </ul>
+      <ol class="ladder"><li>Write the tangent of the smallest angle in terms of the coefficient of friction.</li><li>What happens to it as the coefficient grows?</li></ol>
+      <div class="solution"><p>{m:tan(theta)=frac(1, 2 mu)}, so a bigger {m:mu} gives a smaller tangent and a smaller angle.</p></div>
+    </div>
+    <div class="q" data-answers="62.5" data-mode="value">
+      <p class="qtext">A uniform ladder of weight 150 N rests on rough horizontal ground against a smooth vertical wall, and the wall pushes on it with a force of 39 N. Find the angle between the ladder and the ground, in degrees, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Take moments about the foot, with the length of the ladder as a letter.</li><li>Divide by the length times the cosine of the angle, to find the tangent of the angle.</li></ol>
+      <ul class="wrong">
+        <li data-if="27.5">That has the tangent upside down. The push of the wall is horizontal, so it goes with the sine, and the weight goes with the cosine: the tangent is the weight over twice the push.</li>
+      </ul>
+      <div class="solution"><p>{m:R_w L sin(theta)=150*frac(L, 2) cos(theta)}, so {m:tan(theta)=frac(75, 39)=1.9231} and {m:theta=62.526}, which is 62.5&deg; to 3 significant figures.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ali says:</b> a uniform ladder, 4 m long and of weight 120 N, rests at 50&deg; to the ground. The moment of its weight about the foot is {m:120*2=240} N m. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He used the distance along the ladder as the arm. The arm is {m:2 cos(50deg)}, so the moment is 154 N m</li>
+        <li data-why="The weight acts at the middle, 2 m along the ladder, which he used. The mistake is that he did not take the horizontal distance.">He should have used the whole length, 4 m</li>
+        <li data-why="The sine gives the height of the middle, which is the arm of a horizontal force. The weight is vertical, so it needs the cosine.">The arm is {m:2 sin(50deg)}</li>
+      </ul>
+      <ol class="ladder"><li>Is the weight at right angles to the ladder?</li><li>The arm of a vertical force is a horizontal distance.</li></ol>
+      <div class="solution"><p>The arm is the horizontal distance from the foot to the middle, {m:2 cos(50deg)=1.2856} m, so the moment is {m:120*1.2856=154.27}, which is 154 N m.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Beth says</b> (for AQA and OCR MEI)<b>:</b> a uniform rod is hinged to a wall and held horizontal by a string from its far end to the wall. The rod is horizontal, so the reaction at the hinge acts along the rod, and its vertical part is zero. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The reaction at a hinge need not be along the rod. Here it has an upward part as well</li>
+        <li data-why="The hinge does push away from the wall, but that is only one of its two parts.">The reaction acts towards the wall, not away from it</li>
+        <li data-why="The string&rsquo;s pull has an upward part, but it does not hold up all the weight on its own: moments about the far end show the hinge pushes up too.">The vertical part is the whole weight</li>
+      </ul>
+      <ol class="ladder"><li>Take moments about the far end of the rod. Which force at the hinge has a moment?</li><li>Could the weight be balanced about the far end if the hinge only pushed horizontally?</li></ol>
+      <div class="solution"><p>About the far end, the weight has a moment, and only an upward push at the hinge can balance it. So the reaction has a vertical part, and is not along the rod.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Chen says:</b> a uniform ladder of weight 250 N rests on ground with coefficient of friction 0.6 against a smooth wall, and the push of the wall is 70 N. The friction at the foot is {m:0.6*250=150} N. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The ladder is not on the point of slipping, so the friction is 70 N, the push of the wall</li>
+        <li data-why="The normal reaction is 250 N, as he used. The mistake is using the greatest friction when the ladder is not about to slip.">He should have used the push of the wall as the normal reaction</li>
+        <li data-why="The coefficient is 0.6. The mistake is that friction is not at its greatest value.">He should have used a coefficient of 0.4</li>
+      </ul>
+      <ol class="ladder"><li>Resolve horizontally. Which force does the friction balance?</li><li>Is the ladder said to be on the point of slipping?</li></ol>
+      <div class="solution"><p>Resolving horizontally, the friction equals the push of the wall, 70 N. That is less than the greatest friction, 150 N, so the ladder does not slip.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dev says:</b> a ladder rests on rough ground against a rough wall, on the point of slipping. He draws the friction at the wall acting down the wall. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The top of the ladder tends to slide down the wall, so the friction there acts up</li>
+        <li data-why="Friction acts along the surface in contact, which is the vertical wall, so it is up or down, not horizontal.">The friction at the wall acts horizontally, away from the wall</li>
+        <li data-why="A rough wall gives friction when the ladder is about to slip. Leaving it out is the smooth-wall model.">A wall never has friction</li>
+      </ul>
+      <ol class="ladder"><li>If the ladder slipped, which way would its top move?</li><li>Friction opposes that movement.</li></ol>
+      <div class="solution"><p>As the foot slides out, the top slides down the wall, so the wall&rsquo;s friction acts up the wall, against that.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="0.134" data-mode="value">
+      <p class="qtext">A uniform ladder rests on rough horizontal ground against a smooth vertical wall, at 75&deg; to the ground. Find the least coefficient of friction at the ground, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Take moments about the foot with letters for the weight and the length.</li><li>Divide the friction needed by the normal reaction.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.87">That swaps the sine and the cosine in the moment arms. The weight is vertical, so its arm uses the cosine of 75&deg;.</li>
+      </ul>
+      <div class="solution"><p>{m:mu=frac(1, 2 tan(75deg))=0.13397}, which is 0.134 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="19.2" data-mode="value">
+      <p class="qtext">A uniform rod {m:A B}, 2.5 m long and of weight 64 N, rests with {m:A} on rough horizontal ground, at an angle {m:theta} to the ground with {m:cos(theta)=0.6}. It is held by a light string at {m:B}, at right angles to the rod. Find the tension, in newtons. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Take moments about {m:A}, so that the forces from the ground drop out.</li><li>The string&rsquo;s arm is the length of the rod; the weight&rsquo;s arm is the horizontal distance to the middle.</li></ol>
+      <ul class="wrong">
+        <li data-if="25.6">That uses the sine of the angle for the weight&rsquo;s arm. The weight is vertical, so the arm is horizontal, with the cosine.</li>
+        <li data-if="32">That uses half of the rod as the weight&rsquo;s arm. The arm is the horizontal distance, half of the rod times the cosine.</li>
+      </ul>
+      <div class="solution"><p>{m:T*2.5=64*1.25*0.6=48}, so {m:T=19.2} N.</p></div>
+    </div>
+    <div class="q" data-answers="54.8" data-mode="value">
+      <p class="qtext">A uniform ladder rests on rough horizontal ground against a rough vertical wall. The coefficient of friction is 0.3 at the ground and 0.5 at the wall. The ladder is on the point of slipping. Find its angle with the ground, in degrees, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Write both frictions as the coefficient times the normal reaction, and resolve in both directions to find the pushes in terms of the weight.</li><li>Take moments about the foot. The wall&rsquo;s friction acts up the wall and has a moment too.</li></ol>
+      <ul class="wrong">
+        <li data-if="59.0">That leaves out the friction at the wall. With a rough wall, its friction helps to hold the ladder.</li>
+      </ul>
+      <div class="solution"><p>Let the weight be {m:m g}. {m:R_w=0.3 R} and {m:F_w=0.15 R}, so {m:1.15 R=m g}. Moments about the foot, divided by the length times {m:cos(theta)}: {m:0.3 R tan(theta)+0.15 R=0.5 m g=0.575 R}, so {m:tan(theta)=frac(0.425, 0.3)=1.4167} and {m:theta=54.782}, which is 54.8&deg; to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A ladder rests on rough ground against a smooth wall. Which equation, used alone, finds the push of the wall?</p>
+      <ul class="options">
+        <li data-correct>Moments about the foot</li>
+        <li data-why="Resolving horizontally gives F equal to the push of the wall, but both are unknown.">Resolving horizontally</li>
+        <li data-why="Resolving vertically finds the normal reaction of the ground. The wall&rsquo;s push is horizontal, so it is not in that equation.">Resolving vertically</li>
+      </ul>
+      <ol class="ladder"><li>Which forces act at the foot?</li><li>Which equation leaves only one unknown?</li></ol>
+      <div class="solution"><p>Moments about the foot remove the normal reaction and the friction, leaving the push of the wall as the only unknown.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A plank rests on two supports and is not on the point of tipping. Which statement is true?</p>
+      <ul class="options">
+        <li data-correct>The forces balance and their moments balance about every point</li>
+        <li data-why="Moments balance about every point when a body is in equilibrium, not only about the supports.">The moments balance only about the supports</li>
+        <li data-why="If the moments balance about one point and the forces balance, they balance about every point.">The moments balance about the middle only</li>
+      </ul>
+      <ol class="ladder"><li>The plank is in equilibrium. What does that say about the forces?</li><li>If the moments balance about one point and the forces balance, what about another point?</li></ol>
+      <div class="solution"><p>In equilibrium the forces balance and the moments balance about one point, which means they balance about every point. That is why we are free to choose the point.</p></div>
+    </div>
+  </div>
+</section>
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement. Give answers that need rounding to 3 significant figures.</p>
+    <h3>Question 1 (7 marks)</h3>
+    <p>A uniform ladder of weight 420 N rests with its foot on rough horizontal ground and its top against a rough vertical wall. The ladder makes an angle {m:theta} with the ground, where {m:tan(theta)=1.1}. The coefficient of friction is 0.3 at the wall. The ladder is on the point of slipping, with friction limiting at both the ground and the wall.</p>
+    <div class="q" data-answers="375" data-mode="value" data-marks="4">
+      <p class="qtext"><b>(a)</b> [4 marks] Find the normal reaction of the ground, in newtons. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The wall&rsquo;s friction is limiting, so it is 0.3 times the wall&rsquo;s push. Take moments about the foot, with the length of the ladder as a letter.</li><li>Then resolve vertically, with the wall&rsquo;s friction acting up.</li></ol>
+      <ul class="wrong">
+        <li data-if="420">That leaves out the friction at the wall. It acts up the wall and holds up part of the weight.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:F_w=0.3 R_w}. Let the length be {m:L}. Moments about the foot: {m:R_w L sin(theta)+0.3 R_w L cos(theta)=420*frac(L, 2) cos(theta)}. Dividing by {m:L cos(theta)}: {m:1.1 R_w+0.3 R_w=210}, so {m:R_w=150} N and {m:F_w=45} N. Resolving vertically: {m:R+45=420}, so {m:R=375} N.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:F_w=0.3 R_w}, the wall&rsquo;s friction limiting</li><li><b>M1</b> for moments about the foot with all three moments, {m:R_w L sin(theta)}, {m:F_w L cos(theta)} and the weight&rsquo;s</li><li><b>M1</b> for resolving vertically, {m:R+F_w=420}, with the wall&rsquo;s friction up</li><li><b>A1</b> for 375</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.4" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the coefficient of friction between the ladder and the ground. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Resolve horizontally to link the friction at the ground to the push of the wall found in part (a).</li><li>On the point of slipping, the friction at the ground is the coefficient times the normal reaction.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.357">That uses the whole weight as the normal reaction. The wall&rsquo;s friction holds up part of the weight, so the normal reaction is less.</li>
+      </ul>
+      <div class="solution">
+        <p>Resolving horizontally, {m:F=R_w=150} N. On the point of slipping, {m:F=mu R}, so {m:mu=frac(150, 375)=0.4}.</p>
+        <ul class="markscheme"><li><b>M1</b> for resolving horizontally, {m:F=R_w}</li><li><b>M1</b> for {m:F=mu R} on the point of slipping</li><li><b>A1</b> for 0.4</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (7 marks)</h3>
+    <p>A uniform rod {m:A B}, 4 m long and of weight 75 N, rests with {m:A} on rough horizontal ground and touches a smooth peg {m:C}, where {m:A C=3.2} m. The rod makes an angle {m:theta} with the ground, where {m:tan(theta)=0.75}. The rod is in a vertical plane at right angles to the peg.</p>
+    <div class="q" data-answers="37.5" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the force from the peg on the rod, in newtons. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The peg is smooth, so it pushes at right angles to the rod. Its arm about {m:A} is the distance along the rod.</li><li>Take moments about {m:A}. The weight&rsquo;s arm is the horizontal distance to the middle.</li></ol>
+      <ul class="wrong">
+        <li data-if="46.875">That uses half of the rod as the weight&rsquo;s arm. The weight is vertical, so its arm is half of the rod times the cosine of the angle.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:sin(theta)=0.6} and {m:cos(theta)=0.8}. Let the peg&rsquo;s push be {m:R_C}. Moments about {m:A}: {m:3.2 R_C=75*2*0.8=120}, so {m:R_C=37.5} N.</p>
+        <ul class="markscheme"><li><b>B1</b> for the peg&rsquo;s push at right angles to the rod, with arm 3.2 m</li><li><b>M1</b> for {m:3.2 R_C=75*2 cos(theta)}</li><li><b>A1</b> for 37.5</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.5" data-mode="value" data-marks="4">
+      <p class="qtext"><b>(b)</b> [4 marks] The rod is on the point of slipping. Find the coefficient of friction between the rod and the ground. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Resolve the peg&rsquo;s push into a horizontal part and a vertical part. It is at right angles to the rod, so it makes the angle of the rod with the vertical.</li><li>Resolve horizontally for the friction and vertically for the normal reaction, then divide.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.3">That uses the weight as the normal reaction. The peg holds up part of the rod, so the ground pushes up with less than the weight.</li>
+      </ul>
+      <div class="solution">
+        <p>Resolve horizontally: {m:F=37.5 sin(theta)=22.5} N. Resolve vertically: {m:R=75-37.5 cos(theta)=75-30=45} N. On the point of slipping, {m:mu=frac(22.5, 45)=0.5}.</p>
+        <ul class="markscheme"><li><b>M1</b> for resolving horizontally, {m:F=37.5 sin(theta)}</li><li><b>M1</b> for resolving vertically, {m:R+37.5 cos(theta)=75}</li><li><b>M1</b> for {m:F=mu R}</li><li><b>A1</b> for 0.5</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (7 marks)</h3>
+    <p>A uniform ladder {m:A B}, 4.5 m long and of weight 90 N, rests with {m:A} on rough horizontal ground, 2.7 m from a smooth vertical wall, and {m:B} against the wall, 3.6 m above the ground. The coefficient of friction at the ground is 0.45. A person of weight 450 N climbs the ladder.</p>
+    <div class="q" data-answers="108.75" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] The person stands 1 m up the ladder, measured along it. Find the push of the wall, in newtons. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Take moments about {m:A}. Find the cosine of the angle from the distance to the wall and the length.</li><li>The person&rsquo;s arm is 1 m times that cosine.</li></ol>
+      <ul class="wrong">
+        <li data-if="158.75">That uses 1 m, the distance along the ladder, as the person&rsquo;s arm. The arm is the horizontal distance.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:cos(theta)=frac(2.7, 4.5)=0.6}. Moments about {m:A}: {m:R_w*3.6=90*1.35+450*0.6=391.5}, so {m:R_w=108.75} N.</p>
+        <ul class="markscheme"><li><b>B1</b> for the arms 1.35 m for the ladder&rsquo;s weight and 0.6 m for the person</li><li><b>M1</b> for moments about {m:A} with three terms</li><li><b>A1</b> for 108.75</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2.79" data-mode="value" data-marks="4">
+      <p class="qtext"><b>(b)</b> [4 marks] Find how far up the ladder, along it, the person can climb before it slips, in metres. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the normal reaction, then the greatest friction, which equals the push of the wall on the point of slipping.</li><li>Take moments about {m:A}, with the person a distance {m:d} up the ladder.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.09">That leaves the person out of the normal reaction. The ground holds up the person as well as the ladder.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:R=90+450=540} N, so {m:F=R_w=0.45*540=243} N. Moments about {m:A}: {m:243*3.6=121.5+450*0.6 d}, so {m:874.8=121.5+270 d} and {m:d=2.79} m.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:R=540} N</li><li><b>M1</b> for {m:F=0.45 R} and {m:R_w=F}</li><li><b>M1</b> for {m:243*3.6=90*1.35+450*0.6 d}</li><li><b>A1</b> for 2.79</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (7 marks)</h3>
+    <p>A non-uniform rod {m:A B}, 2.8 m long and of weight 68 N, is held horizontal by two light strings. The string at {m:A} makes an angle of 60&deg; with the rod and the string at {m:B} makes an angle of 30&deg; with the rod, and the strings lean away from each other.</p>
+    <div class="q" data-answers="34" data-mode="value" data-marks="4">
+      <p class="qtext"><b>(a)</b> [4 marks] Find the tension in the string at {m:B}, in newtons. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The position of the centre of mass is unknown, so moments do not help yet. Resolve horizontally and vertically.</li><li>Resolving horizontally links the two tensions. Put that into the vertical equation.</li></ol>
+      <ul class="wrong">
+        <li data-if="68">That swaps sine and cosine in the horizontal equation. The horizontal part of each tension uses the cosine of its angle with the rod.</li>
+        <li data-if="136">That leaves out the string at {m:A}. It holds up part of the weight, so the vertical part of {m:T_B} is not the whole of it.</li>
+        <li data-if="58.9">That is the tension in the string at {m:A}. The question asks for the string at {m:B}.</li>
+      </ul>
+      <div class="solution">
+        <p>Horizontally: {m:T_A cos(60deg)=T_B cos(30deg)}, so {m:T_A=sqrt(3) T_B}. Vertically: {m:T_A sin(60deg)+T_B sin(30deg)=68}, so {m:frac(3, 2) T_B+frac(1, 2) T_B=68} and {m:T_B=34} N.</p>
+        <ul class="markscheme"><li><b>M1</b> for resolving horizontally, {m:T_A cos(60deg)=T_B cos(30deg)}</li><li><b>M1</b> for resolving vertically, {m:T_A sin(60deg)+T_B sin(30deg)=68}</li><li><b>M1</b> for putting one into the other to get one equation in {m:T_B}</li><li><b>A1</b> for 34</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.7" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the distance of the centre of mass of the rod from {m:A}, in metres. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Take moments about {m:A}, so that the string at {m:A} drops out.</li><li>Only the vertical part of the tension at {m:B} has a moment about {m:A}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.4">That is the middle of the rod. The rod is not uniform, so its centre of mass need not be at the middle.</li>
+      </ul>
+      <div class="solution">
+        <p>Moments about {m:A}, with the centre of mass a distance {m:x} from {m:A}: {m:68 x=34 sin(30deg)*2.8=47.6}, so {m:x=0.7} m.</p>
+        <ul class="markscheme"><li><b>M1</b> for moments about {m:A} with the vertical part of {m:T_B}</li><li><b>A1</b> for {m:68 x=47.6}</li><li><b>A1</b> for 0.7</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Modelling assumptions</h2>
+    <p>Every answer on this page comes from a model: a simplified description of the real situation. Here is what each assumption means, and what changes if it fails.</p>
+    <ul class="tick">
+      <li><b>Rigid.</b> The ladder or rod does not bend, so each force acts at a fixed point of it. A long, springy ladder bends a little, and the points where the forces act move with it.</li>
+      <li><b>Uniform.</b> The weight acts at the middle. A ladder with a heavy base, or a rod with a thick end, has its centre of mass nearer that end, and the moments change.</li>
+      <li><b>A smooth wall.</b> The wall can only push at right angles to itself. A real wall has some friction, which helps the ladder, so the smooth-wall answer is on the safe side.</li>
+      <li><b>Rough ground, with a single coefficient of friction.</b> The greatest friction is {m:mu R}. Real ground can be uneven, wet or loose, so the coefficient is only an estimate, and a real ladder is set up with friction to spare.</li>
+      <li><b>A smooth hinge or pivot.</b> It can push in any direction but cannot twist the body. A stiff or rusty hinge has a turning effect of its own.</li>
+      <li><b>Light strings and smooth pegs.</b> A string has no weight and pulls along itself; a smooth peg pushes at right angles to the rod. A heavy chain would sag, and a rough peg would add friction along the rod.</li>
+      <li><b>A person as a particle.</b> Their weight acts at one point on the ladder. A real person has feet on one rung and hands on another, and leans, which moves the line of their weight.</li>
+      <li><b>All forces in one vertical plane.</b> The ladder does not twist sideways. A ladder can also slip sideways along the wall, which this model leaves out.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why three equations.</b> A rigid body at rest must not start to move in any direction, and it must not start to turn. &ldquo;Not move&rdquo; is two conditions, one for each of two directions at right angles: the forces balance horizontally and vertically. &ldquo;Not turn&rdquo; is a third: the moments about one point balance. A particle has no size, so it cannot turn, and two equations are enough for it. A rigid body needs all three.</li>
+      <li><b>Why any point will do for moments.</b> Suppose the forces balance and their total moment about a point {m:C} is zero. Move to another point a distance away. Each force&rsquo;s moment changes by that force times the shift, measured at right angles, and because the forces add up to zero, all those changes add up to zero too. So the total moment is zero about every point, and we are free to pick the point that removes the forces we do not want.</li>
+      <li><b>Why the moment arm is the perpendicular distance.</b> Split a force into a part along the line from the point and a part at right angles to it. The part along the line pulls straight towards or away from the point, so it cannot turn the body about it. Only the part at right angles turns it, and that part times the distance is the same as the whole force times the perpendicular distance.</li>
+      <li><b>Why friction is not always {m:mu R}.</b> Friction is a reaction: it is as big as it needs to be to stop slipping, up to a limit. The three equations say how big it needs to be. Only when that reaches the limit is the body on the point of slipping, and then {m:F=mu R} is a fourth fact that can find a fourth unknown.</li>
+      <li><b>Why a hinge needs two parts.</b> A smooth hinge can push in any direction, so both the size and the direction of its force are unknown. Two parts at right angles, {m:X} and {m:Y}, are two unknowns that resolving can find, and together they give the size and the direction.</li>
+      <li><b>Why a couple has the same moment about every point.</b> The two forces are equal and opposite. Moving the point increases the arm of one force by exactly as much as it decreases the other, so the total moment does not change, while the forces add to zero.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Using the distance along the ladder or rod as the moment arm, instead of the perpendicular distance.</li>
+      <li>Swapping sine and cosine in the arms: a vertical force needs the horizontal distance, and a horizontal force the vertical one.</li>
+      <li>Writing {m:F=mu R} when the body is not on the point of slipping.</li>
+      <li>Drawing the friction at a rough wall down the wall: the top tends to slide down, so it acts up.</li>
+      <li>Assuming the reaction at a hinge acts along the rod.</li>
+      <li>Taking moments about a point that leaves three unknowns in one equation, such as the middle of a ladder.</li>
+      <li>Putting the weight of a uniform rod at its end instead of its middle.</li>
+      <li>Leaving a person&rsquo;s weight out of the normal reaction of the ground.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Equilibrium of rigid bodies is often most of a first statics module in civil, mechanical and aerospace engineering, where the same three equations are used for beams, frames and machines. Architecture and product design courses may include it too. Biomechanics can use the same equations for limbs and joints, treating a forearm as a rod hinged at the elbow and held by a muscle.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="rigid-body-equilibrium">
+      <li><label><input type="checkbox"> explain why a rigid body needs three equations, and why forces that balance can still turn a body</label></li>
+      <li><label><input type="checkbox"> choose the point to take moments about, and find the perpendicular distance to a force</label></li>
+      <li><label><input type="checkbox"> find the forces on a ladder against a smooth wall</label></li>
+      <li><label><input type="checkbox"> decide whether friction is limiting, and find the least coefficient of friction</label></li>
+      <li><label><input type="checkbox"> solve a ladder problem with a rough wall as well as rough ground</label></li>
+      <li><label><input type="checkbox"> find how far a person can climb a ladder before it slips</label></li>
+      <li><label><input type="checkbox"> find the two parts of the reaction at a hinge, and its size and direction</label></li>
+      <li><label><input type="checkbox"> find the moment of a couple, and the couple that holds a body still</label></li>
+      <li><label><input type="checkbox"> work backwards from a coefficient of friction to the smallest angle</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>

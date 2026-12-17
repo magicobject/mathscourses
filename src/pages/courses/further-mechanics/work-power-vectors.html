@@ -1,0 +1,829 @@
+<main class="book strand-fm-energy" data-calc="scientific" data-book-page="topic" data-topic="work-power-vectors">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Work, energy and power &middot; Part 4</span>
+      <h1>Work and power with vectors</h1>
+      <p class="lead">A tug pulls a raft across a lake at an angle. A skater is pushed by the wind and slowed by the ice at the same time. A force is given as a vector, and so is the motion it acts on. This page shows how work and power become a single multiplication of vectors, how to find the speed of a particle from its velocity vector, and how to work backwards to a force component that is missing.</p>
+      <p class="where-use"><b>Where you will use this:</b> in any problem where a force, a displacement or a velocity is given in <b>i</b> and <b>j</b> form, including exam questions where a particle&rsquo;s velocity is a function of time, and in university physics and engineering, where work is always written as a scalar product.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Mechanics</a> <span aria-hidden="true">/</span> <span>Work and power with vectors</span></nav>
+    {page-facts}
+    <p><b>Which way are <b>i</b> and <b>j</b>?</b> Everything on this page happens on a smooth horizontal surface, seen from above. <b>i</b> points east and <b>j</b> points north: two perpendicular vectors, each of length 1, both horizontal. Every vector is written as a number of <b>i</b> plus a number of <b>j</b>, and either number can be negative. Because the surface is horizontal and smooth, the weight of a particle and the reaction of the surface are both vertical and both do no work, so only the horizontal forces in the question matter and the weight does not come into it. Every force on this page is constant, and no other force acts unless the question says so.</p>
+    <p><b>The letters on this page.</b> {m:m} is a mass, in kilograms. A bold letter is a vector: <b>F</b> is a force, in newtons (N), <b>d</b> is a displacement, in metres (m), <b>u</b> is a velocity before and <b>v</b> is a velocity after (or at a given instant), in metres per second. {m:P} is power, in watts (W), and {m:t} is a time, in seconds. {m:theta} is an angle, in degrees. Plain {m:v} is a speed, the size of a velocity, in metres per second, and {m:x} is an unknown amount of work, in joules. {m:T} is the pull of a string, in newtons. {m:k} and {m:c} are unknown numbers that a question asks you to find, and each is the number in front of <b>i</b> or <b>j</b>. In a general vector, {m:a} and {m:b} are the numbers in front of <b>i</b> and <b>j</b> in a force or a velocity, and {m:p} and {m:q} are those of a displacement. A dot between two bold letters, such as <b>F</b>&middot;<b>d</b>, means the scalar product, which is explained in lesson 1.</p>
+    {/page-facts}
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="75" data-mode="value">
+      <p class="qtext">A trolley of mass 6 kilograms moves at 5 metres per second. Find its kinetic energy, in joules. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Kinetic energy is half the mass times the speed squared.</li><li>Square the speed first, then multiply.</li></ol>
+      <ul class="wrong">
+        <li data-if="150">That leaves out the half. Kinetic energy is half the mass times the speed squared.</li>
+        <li data-if="15">That does not square the speed. Square the speed before multiplying.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2)*6*5^2=75} joules.</p></div>
+    </div>
+    <div class="q" data-answers="144" data-mode="value">
+      <p class="qtext">A constant force of 36 newtons pulls a sledge along its own line at 4 metres per second. Find the power of the force, in watts. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Power is the force times the speed when the force acts along the motion.</li><li>Multiply the two numbers.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">That divides the force by the speed. Power is the force times the speed.</li>
+        <li data-if="40">That adds the force and the speed. Power is the force times the speed.</li>
+      </ul>
+      <div class="solution"><p>{m:36*4=144} watts.</p></div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">Work out (6<b>i</b> + 2<b>j</b>) &minus; (3<b>i</b> &minus; 5<b>j</b>). What is the number in front of <b>j</b>? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Take the <b>j</b> parts away from each other: the second is negative.</li><li>Taking away a negative number adds its size.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3">That takes the second number away from the first as if it were positive. Taking away a negative adds.</li>
+        <li data-if="-7">That has the right size but the wrong sign. Taking away a negative number adds its size to the first.</li>
+      </ul>
+      <div class="solution"><p>{m:2-(-5)=7}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="53.1" data-mode="value">
+      <p class="qtext">Find the acute angle whose cosine is 0.6, in degrees. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Use the inverse cosine key.</li><li>Check that the calculator is in degrees.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.927">That is the angle in radians. Put the calculator in degrees mode.</li>
+        <li data-if="36.9">That is the angle whose sine is 0.6. Use the inverse cosine, not the inverse sine.</li>
+      </ul>
+      <div class="solution"><p>{m:theta=cos^(-1)(0.6)=53.13}, which is 53.1 degrees to 3 significant figures.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>1. Work as a scalar product</h2>
+    <p><b>An example first.</b> A force <b>F</b> = (3<b>i</b> + 4<b>j</b>) N moves a body through a displacement <b>d</b> = (8<b>i</b> + 6<b>j</b>) m. Multiply the <b>i</b> parts, 3 &times; 8 = 24, and the <b>j</b> parts, 4 &times; 6 = 24, and add: the work done is 48 J. The sizes are 5 N and 10 m, so the angle between the force and the movement has cosine 48 &divide; 50 = 0.96, which is 16.3 degrees.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the work done by a constant force <b>F</b> over a {term:displacement-vector|displacement} <b>d</b> is the {term:work-as-a-scalar-product|scalar product} <b>F</b>&middot;<b>d</b>: multiply the <b>i</b>-components, multiply the <b>j</b>-components, and add the two products.</p>
+      <ul class="tick">
+        <li>If <b>F</b> = a<b>i</b> + b<b>j</b> and <b>d</b> = p<b>i</b> + q<b>j</b>, then <b>F</b>&middot;<b>d</b> = ap + bq. The answer is a single number, in joules, and not a vector.</li>
+        <li>The displacement is the change in position: the final position vector take away the starting position vector. It is not the final position.</li>
+        <li>It is the same quantity as before: <b>F</b>&middot;<b>d</b> = |<b>F</b>| |<b>d</b>| cos {m:theta}, where {m:theta} is the angle between the two vectors, and |<b>F</b>| and |<b>d</b>| are their sizes. Positive work means the force helps the motion, negative work means it opposes it, and zero means the force is at right angles to the movement.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:work-power-vectors-angle}<figcaption>The force and the displacement of the example, drawn from one point so that the angle between them can be seen. The force is in newtons and the displacement is in metres, so the lengths of the two arrows are not comparable.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a crate on a smooth floor</h3>
+      <p>A crate is pushed by a constant force (12<b>i</b> + 5<b>j</b>) N. It moves from the point with position vector (<b>i</b> + 2<b>j</b>) m to the point with position vector (4<b>i</b> + 6<b>j</b>) m. Find the work done by the force.</p>
+      <ol class="steps"><li>The displacement is the final position take away the starting position: {m:4-1=3} and {m:6-2=4}, so <b>d</b> = (3<b>i</b> + 4<b>j</b>) m.</li><li>The <b>i</b> products: {m:12*3=36}. The <b>j</b> products: {m:5*4=20}.</li><li>The work done is {m:36+20=56} J.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a force that works against the movement</h3>
+      <p>A bead is moved through a displacement (5<b>i</b> + 2<b>j</b>) m by a constant force (&minus;6<b>i</b> + 9<b>j</b>) N. Find the work done by the force.</p>
+      <ol class="steps"><li>The <b>i</b> products: {m:(-6)*5=-30}. The <b>j</b> products: {m:9*2=18}.</li><li>The work done is {m:-30+18=-12} J.</li></ol>
+      <p>The answer is negative, so the force acts against the movement overall: it takes energy from the bead.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A cart is pulled by a constant force (10<b>i</b> &minus; 4<b>j</b>) N through a displacement (3<b>i</b> + 6<b>j</b>) m. Find the work done.</p>
+      <ol class="steps"><li>The <b>i</b> products: {m:10*3=}<span class="blank" data-answers="30">___</span>.</li><li>The <b>j</b> products: {m:(-4)*6=}<span class="blank" data-answers="-24">___</span>.</li><li>The work done is <span class="blank" data-answers="6">___</span> J.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:30+(-24)=6}, so the work done is 6 J. It is small because the <b>j</b> part of the force works against the movement.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: work as a scalar product</h2>
+    <div class="q" data-answers="126" data-mode="value">
+      <p class="qtext">A constant force (6<b>i</b> + 8<b>j</b>) newtons moves a trolley through a displacement (5<b>i</b> + 12<b>j</b>) metres. Find the work done by the force, in joules. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Multiply the <b>i</b>-components of the two vectors, and multiply the <b>j</b>-components.</li><li>Add the two products.</li></ol>
+      <ul class="wrong">
+        <li data-if="130">That multiplies the size of the force by the size of the displacement. That would be the work only if the two were in the same direction. Use the components.</li>
+      </ul>
+      <div class="solution"><p>{m:6*5+8*12=30+96=126} J.</p></div>
+    </div>
+    <div class="q" data-answers="34" data-mode="value">
+      <p class="qtext">A constant force (4<b>i</b> &minus; 3<b>j</b>) newtons moves a body from the point with position vector (2<b>i</b> + 7<b>j</b>) metres to the point with position vector (6<b>i</b> + <b>j</b>) metres. Find the work done by the force, in joules. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the displacement first: the final position take away the starting position, one component at a time.</li><li>Then multiply the matching components of the force and the displacement, and add.</li></ol>
+      <ul class="wrong">
+        <li data-if="21">That uses the final position as the displacement. The displacement is the change in position.</li>
+        <li data-if="-34">That takes the final position away from the starting position, which reverses the displacement. Take the starting position away from the final one.</li>
+      </ul>
+      <div class="solution"><p>The displacement is ({m:6-2=4})<b>i</b> + ({m:1-7=-6})<b>j</b>. The work done is {m:4*4+(-3)*(-6)=16+18=34} J.</p></div>
+    </div>
+    <div class="q" data-answers="-14" data-mode="value">
+      <p class="qtext">A constant force (&minus;8<b>i</b> + 5<b>j</b>) newtons acts on a particle while its displacement is (3<b>i</b> + 2<b>j</b>) metres. Find the work done by the force, in joules. Give the answer exactly. Type the number only, with its sign.</p>
+      <ol class="ladder"><li>Multiply the matching components. One of the products is negative.</li><li>Add the two products, keeping their signs.</li></ol>
+      <ul class="wrong">
+        <li data-if="34">That ignores the minus sign on the first number. A negative <b>i</b>-component of the force gives a negative product.</li>
+        <li data-if="14">That has the right size but the wrong sign. The negative product is larger than the positive one.</li>
+      </ul>
+      <div class="solution"><p>{m:(-8)*3+5*2=-24+10=-14} J.</p></div>
+    </div>
+    <div class="q" data-answers="20.6" data-mode="value">
+      <p class="qtext">A constant force (7<b>i</b> + 24<b>j</b>) newtons moves a body through a displacement (9<b>i</b> + 12<b>j</b>) metres. Find the angle between the force and the displacement, in degrees. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the work done, which is the scalar product, and the size of each vector by Pythagoras.</li><li>The work done equals the size of the force times the size of the displacement times the cosine of the angle. Rearrange for the cosine, then use the inverse cosine.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.936">That is the value of the cosine. Use the inverse cosine to turn it into an angle.</li>
+        <li data-if="69.4">That is the angle taken away from 90 degrees. The cosine of the angle between the vectors is the work done divided by the product of the sizes.</li>
+      </ul>
+      <div class="solution"><p>The work done is {m:7*9+24*12=63+288=351}. The sizes are {m:sqrt(7^2+24^2)=25} and {m:sqrt(9^2+12^2)=15}. So {m:cos theta=frac(351, 375)=0.936} and {m:theta=cos^(-1)(0.936)=20.61}, which is 20.6 degrees to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which statement about the work done by a constant force, written <b>F</b>&middot;<b>d</b>, is correct?</p>
+      <ul class="options">
+        <li data-correct>It is a single number, and it can be positive, negative or zero</li>
+        <li data-why="The scalar product multiplies matching components and adds the products, so it has no direction. It is a number in joules, not a vector.">It is a vector, with an <b>i</b> part and a <b>j</b> part</li>
+        <li data-why="Work is negative when the force acts against the movement, for example a brake. It can also be zero when the force is at right angles to the movement.">It is always positive, because a force and a displacement both have a size</li>
+      </ul>
+      <ol class="ladder"><li>Multiply the <b>i</b> parts, multiply the <b>j</b> parts, and add. How many numbers are left?</li><li>Think about a force that acts against the movement.</li></ol>
+      <div class="solution"><p>The two products are added into one number, which has the sign of the cosine of the angle between the vectors.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>2. Several forces: the work done by the resultant</h2>
+    <p><b>An example first.</b> A sledge is pulled by a rope with force (10<b>i</b> + 4<b>j</b>) N and pushed by a skater with force (&minus;3<b>i</b> + 6<b>j</b>) N, while it moves through (5<b>i</b> + 2<b>j</b>) m. The rope does 50 + 8 = 58 J and the skater does &minus;15 + 12 = &minus;3 J, which is 55 J together. The resultant force is (7<b>i</b> + 10<b>j</b>) N, and 7 &times; 5 + 10 &times; 2 is 55 J as well.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the total work done by several constant forces over one displacement is the work done by their resultant: add the forces as vectors first, then take the scalar product with <b>d</b>. Adding the separate amounts of work gives the same answer.</p>
+      <ul class="tick">
+        <li>The scalar product spreads over a sum: (<b>F</b><sub>1</sub> + <b>F</b><sub>2</sub>)&middot;<b>d</b> = <b>F</b><sub>1</sub>&middot;<b>d</b> + <b>F</b><sub>2</sub>&middot;<b>d</b>. This is why both routes agree, and why one of them is a check on the other.</li>
+        <li>Adding the resultant first is quicker when there are three or more forces, because there is one scalar product instead of several.</li>
+        <li>The total work, not the work of one force, is what changes the kinetic energy.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: three forces on a puck</h3>
+      <p>Three forces act on a puck: (6<b>i</b> + 2<b>j</b>) N, (&minus;<b>i</b> + 7<b>j</b>) N and (&minus;2<b>i</b> &minus; 4<b>j</b>) N. The puck moves through a displacement (4<b>i</b> + 2<b>j</b>) m. Find the total work done.</p>
+      <ol class="steps"><li>Add the forces: {m:6-1-2=3} for <b>i</b> and {m:2+7-4=5} for <b>j</b>. The resultant is (3<b>i</b> + 5<b>j</b>) N.</li><li>The total work done is {m:3*4+5*2=12+10=22} J.</li></ol>
+      <p>As a check, the three forces do {m:6*4+2*2=28} J, {m:(-1)*4+7*2=10} J and {m:(-2)*4+(-4)*2=-16} J, and {m:28+10-16=22}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: wind and water</h3>
+      <p>A boat is driven by the wind with force (9<b>i</b> + 4<b>j</b>) N and held back by the water with force (&minus;5<b>i</b> + 2<b>j</b>) N. It moves through (7<b>i</b> + 3<b>j</b>) m. Find the total work done, and the work done by the wind.</p>
+      <ol class="steps"><li>The resultant is {m:9-5=4} in <b>i</b> and {m:4+2=6} in <b>j</b>. The total work is {m:4*7+6*3=28+18=46} J.</li><li>The wind alone does {m:9*7+4*3=63+12=75} J. The water does {m:46-75=-29} J, so it takes energy from the boat.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A trolley is acted on by forces (5<b>i</b> &minus; 3<b>j</b>) N and (2<b>i</b> + 8<b>j</b>) N while it moves through (6<b>i</b> + <b>j</b>) m. Find the total work done.</p>
+      <ol class="steps"><li>The resultant has <b>i</b>-component {m:5+2=}<span class="blank" data-answers="7">___</span> and <b>j</b>-component {m:-3+8=}<span class="blank" data-answers="5">___</span>.</li><li>The total work is <span class="blank" data-answers="47">___</span> J.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:7*6+5*1=42+5=47}, so the total work done is 47 J.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: several forces</h2>
+    <div class="q" data-answers="32" data-mode="value">
+      <p class="qtext">Two forces, (8<b>i</b> + <b>j</b>) newtons and (&minus;2<b>i</b> + 3<b>j</b>) newtons, act on a cart while its displacement is (2<b>i</b> + 5<b>j</b>) metres. Find the total work done by the two forces, in joules. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Add the two forces as vectors, one component at a time.</li><li>Then take the scalar product of the resultant with the displacement.</li></ol>
+      <ul class="wrong">
+        <li data-if="21">That is the work done by the first force alone. The total includes the work done by the second force too.</li>
+      </ul>
+      <div class="solution"><p>The resultant is (6<b>i</b> + 4<b>j</b>) N, so the work is {m:6*2+4*5=12+20=32} J.</p></div>
+    </div>
+    <div class="q" data-answers="11" data-mode="value">
+      <p class="qtext">Three forces act on a particle: (4<b>i</b> &minus; 2<b>j</b>) newtons, (&minus;7<b>i</b> + <b>j</b>) newtons and (5<b>i</b> + 6<b>j</b>) newtons. The particle&rsquo;s displacement is (&minus;2<b>i</b> + 3<b>j</b>) metres. Find the total work done by the three forces, in joules. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Add the three forces, one component at a time.</li><li>Then take the scalar product of the resultant with the displacement, keeping the signs.</li></ol>
+      <ul class="wrong">
+        <li data-if="-14">That is the work done by the first force alone. The total includes the other two forces.</li>
+      </ul>
+      <div class="solution"><p>The resultant is ({m:4-7+5=2})<b>i</b> + ({m:-2+1+6=5})<b>j</b>, so the work is {m:2*(-2)+5*3=-4+15=11} J.</p></div>
+    </div>
+    <div class="q" data-answers="-56" data-mode="value">
+      <p class="qtext">Two forces act on a particle and no other force does. One of them does 36 joules of work, and the kinetic energy of the particle falls by 20 joules. Find the work done by the other force, in joules. Give the answer exactly. Type the number only, with its sign.</p>
+      <ol class="ladder"><li>The total work equals the change in kinetic energy. The kinetic energy falls, so the change is negative.</li><li>The total work is the sum of the work of the two forces. Solve for the one you do not know.</li></ol>
+      <ul class="wrong">
+        <li data-if="-16">That takes the total work as positive. The kinetic energy falls, so the total work is negative.</li>
+        <li data-if="56">That has the right size but the wrong sign. The total is negative and the first force does positive work, so the other force does a larger negative amount.</li>
+      </ul>
+      <div class="solution"><p>The total work is &minus;20 J, so {m:36+x=-20} and {m:x=-56} J.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Several constant forces act on a particle. Which statement about the total work done on it over one displacement is correct?</p>
+      <ul class="options">
+        <li data-correct>It equals the work done by the resultant force, and also the sum of the work done by each force</li>
+        <li data-why="Each force does its own work and they are added with their signs, so the total is not the largest one. A force that works against the movement takes some away.">It equals the largest of the amounts of work done by the separate forces</li>
+        <li data-why="The sizes of the forces ignore their directions. Forces are added as vectors, so two forces in opposite directions would partly cancel.">It is found by adding the sizes of the forces and multiplying by the size of the displacement</li>
+      </ul>
+      <ol class="ladder"><li>The scalar product spreads over a sum of vectors.</li><li>Do the forces keep their directions when they are added?</li></ol>
+      <div class="solution"><p>(<b>F</b><sub>1</sub> + <b>F</b><sub>2</sub>)&middot;<b>d</b> = <b>F</b><sub>1</sub>&middot;<b>d</b> + <b>F</b><sub>2</sub>&middot;<b>d</b>, so adding the forces first or the works first gives one answer.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>3. Kinetic energy from a velocity vector</h2>
+    <p><b>An example first.</b> A puck of mass 0.5 kg has velocity (6<b>i</b> + 8<b>j</b>) m s<sup>&minus;1</sup>. Its speed is the square root of 36 + 64, which is 10 m s<sup>&minus;1</sup>, so its kinetic energy is &frac12; &times; 0.5 &times; 100 = 25 J.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for a particle of mass {m:m} and velocity <b>v</b> = a<b>i</b> + b<b>j</b>, the speed squared is a<sup>2</sup> + b<sup>2</sup>, so the {term:kinetic-energy|kinetic energy} is &frac12;{m:m}(a<sup>2</sup> + b<sup>2</sup>). This is &frac12;{m:m}<b>v</b>&middot;<b>v</b>.</p>
+      <ul class="tick">
+        <li>Use both components. Kinetic energy has no direction: a particle going east and a particle going north at the same speed have the same kinetic energy.</li>
+        <li>The {term:work-energy-principle|work-energy principle} still holds: the total work done on the particle equals its kinetic energy after minus its kinetic energy before. Find each kinetic energy from the velocity vector.</li>
+        <li>To find a speed after, find the kinetic energy after, then solve half the mass times the speed squared for the speed.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a sledge</h3>
+      <p>A sledge of mass 12 kg slides with velocity (&minus;2<b>i</b> + 5<b>j</b>) m s<sup>&minus;1</sup>. Find its kinetic energy.</p>
+      <ol class="steps"><li>The speed squared is {m:(-2)^2+5^2=4+25=29}.</li><li>The kinetic energy is {m:frac(1, 2)*12*29=174} J.</li></ol>
+      <p>The minus sign disappears when the component is squared.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the speed after a push</h3>
+      <p>A trolley of mass 4 kg moves with velocity (<b>i</b> + 2<b>j</b>) m s<sup>&minus;1</sup>. A constant force (6<b>i</b> + 2<b>j</b>) N pushes it through a displacement (5<b>i</b> + 5<b>j</b>) m. Find its speed afterwards.</p>
+      <ol class="steps"><li>The work done is {m:6*5+2*5=30+10=40} J.</li><li>The kinetic energy before is {m:frac(1, 2)*4*(1^2+2^2)=10} J, so the kinetic energy after is {m:10+40=50} J.</li><li>{m:frac(1, 2)*4*v^2=50} gives {m:v^2=25}, so the speed is 5 m s<sup>&minus;1</sup>.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle of mass 3 kg moves with velocity (2<b>i</b> &minus; 2<b>j</b>) m s<sup>&minus;1</sup>. A constant force (3<b>i</b> + 3<b>j</b>) N acts on it through a displacement (6<b>i</b> &minus; 2<b>j</b>) m. Find its speed afterwards.</p>
+      <ol class="steps"><li>The work done is {m:3*6+3*(-2)=}<span class="blank" data-answers="12">___</span> J.</li><li>The kinetic energy before is {m:frac(1, 2)*3*(2^2+2^2)=}<span class="blank" data-answers="12">___</span> J, so after it is <span class="blank" data-answers="24">___</span> J.</li><li>{m:frac(1, 2)*3*v^2=24} gives a speed of <span class="blank" data-answers="4">___</span> m s<sup>&minus;1</sup>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:v^2=frac(2*24, 3)=16}, so the speed is 4 m s<sup>&minus;1</sup>.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: kinetic energy from a velocity vector</h2>
+    <div class="q" data-answers="845" data-mode="value">
+      <p class="qtext">A particle of mass 10 kilograms has velocity (5<b>i</b> &minus; 12<b>j</b>) metres per second. Find its kinetic energy, in joules. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Square each component of the velocity and add, to find the speed squared.</li><li>Then multiply by half the mass.</li></ol>
+      <ul class="wrong">
+        <li data-if="1690">That leaves out the half. Kinetic energy is half the mass times the speed squared.</li>
+        <li data-if="125">That uses the <b>i</b>-component only. The speed squared needs both components.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2)*10*(5^2+12^2)=5*169=845} J.</p></div>
+    </div>
+    <div class="q" data-answers="18" data-mode="value">
+      <p class="qtext">A particle of mass 2 kilograms has velocity (8<b>i</b> + 15<b>j</b>) metres per second. The total work done on it is 35 joules. Find its speed afterwards, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the kinetic energy before from the velocity vector, then add the work done.</li><li>Solve half the mass times the speed squared for the speed.</li></ol>
+      <ul class="wrong">
+        <li data-if="5.92">That treats the work done as the whole kinetic energy afterwards. The particle already had kinetic energy before.</li>
+        <li data-if="17">That is the speed before. The work done makes the kinetic energy, and so the speed, larger.</li>
+      </ul>
+      <div class="solution"><p>The kinetic energy before is {m:frac(1, 2)*2*(64+225)=289} J, and after it is {m:289+35=324} J. {m:v^2=324} so the speed is 18 m s<sup>&minus;1</sup>.</p></div>
+    </div>
+    <div class="q" data-answers="10.8" data-mode="value">
+      <p class="qtext">A particle of mass 1.5 kilograms has velocity (2<b>i</b> + 2<b>j</b>) metres per second. A constant force (12<b>i</b> + 3<b>j</b>) newtons acts on it through a displacement (6<b>i</b> + 3<b>j</b>) metres. Find its speed afterwards, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the work done, then the kinetic energy before, from the velocity vector.</li><li>Add them to get the kinetic energy after, then solve for the speed.</li></ol>
+      <ul class="wrong">
+        <li data-if="10.4">That treats the work done as the whole kinetic energy afterwards. Add the kinetic energy the particle already had.</li>
+        <li data-if="2.83">That is the speed before the force acted. The work done makes the particle faster.</li>
+      </ul>
+      <div class="solution"><p>The work is {m:12*6+3*3=81} J and the kinetic energy before is {m:frac(1, 2)*1.5*8=6} J. After: {m:6+81=87} J. {m:v^2=frac(2*87, 1.5)=116}, so {m:v=sqrt(116)=10.77}, which is 10.8 metres per second to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="60" data-mode="value">
+      <p class="qtext">The velocity of a particle of mass 6 kilograms changes from (2<b>i</b> + <b>j</b>) metres per second to (3<b>i</b> + 4<b>j</b>) metres per second. Find the total work done on it, in joules. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The total work is the change in kinetic energy.</li><li>Find the kinetic energy at each moment from the whole velocity vector, then take the first away from the second.</li></ol>
+      <ul class="wrong">
+        <li data-if="15">That uses only the <b>i</b>-components of the velocities. Kinetic energy depends on the whole speed.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2)*6*(9+16)-frac(1, 2)*6*(4+1)=75-15=60} J.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The velocity of a particle changes from (3<b>i</b> + 4<b>j</b>) metres per second to (&minus;3<b>i</b> &minus; 4<b>j</b>) metres per second. What is the total work done on it?</p>
+      <ul class="options">
+        <li data-correct>Zero, because the speed is the same before and after</li>
+        <li data-why="The direction reversed, but work depends on the change in kinetic energy, which depends on the speed only. The speed is the same before and after.">Negative, because the particle now moves the opposite way</li>
+        <li data-why="The mass is not needed. The kinetic energy is the same before and after whatever the mass is, so the change is zero.">It cannot be found without the mass</li>
+      </ul>
+      <ol class="ladder"><li>Work out the speed squared before and after.</li><li>Work done is the change in kinetic energy.</li></ol>
+      <div class="solution"><p>Both speeds squared are {m:3^2+4^2=25}, so the kinetic energy does not change and the total work is zero.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>4. Power as a scalar product</h2>
+    <p><b>An example first.</b> A force (2<b>i</b> + 6<b>j</b>) N acts on a body that is moving with velocity (3<b>i</b> + <b>j</b>) m s<sup>&minus;1</sup>. Multiply the <b>i</b> parts, 2 &times; 3 = 6, and the <b>j</b> parts, 6 &times; 1 = 6, and add: the power of the force at that instant is 12 W.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the {term:power-as-a-scalar-product|power} of a constant force <b>F</b> on a particle whose velocity at that instant is <b>v</b> is the scalar product <b>F</b>&middot;<b>v</b>, in watts.</p>
+      <ul class="tick">
+        <li>When the velocity changes with time, the power changes with it. Put the time into <b>v</b> first, then take the scalar product, or take it first and then put the time in.</li>
+        <li>Positive power means the force is increasing the kinetic energy, negative power means it is decreasing it.</li>
+        <li>The average power over a time is the work done divided by the time: <b>F</b>&middot;<b>d</b> &divide; {m:t}. It is not <b>F</b>&middot;<b>v</b> at one moment.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:work-power-vectors-power}<figcaption>The force and the velocity of the example, drawn from one point so that the angle between them can be seen. The force is in newtons and the velocity is in metres per second, so the lengths of the two arrows are not comparable. The angle is less than 90 degrees, so the power is positive.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a cable car</h3>
+      <p>A cable pulls a cabin with force (14<b>i</b> &minus; 5<b>j</b>) N. At one instant the cabin has velocity (2<b>i</b> + 4<b>j</b>) m s<sup>&minus;1</sup>. Find the power of the force at that instant.</p>
+      <ol class="steps"><li>The <b>i</b> products: {m:14*2=28}. The <b>j</b> products: {m:(-5)*4=-20}.</li><li>The power is {m:28+(-20)=8} W.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: average power</h3>
+      <p>A constant force (5<b>i</b> + 3<b>j</b>) N moves a trolley through a displacement (12<b>i</b> + 8<b>j</b>) m in 4 seconds. Find the average power of the force.</p>
+      <ol class="steps"><li>The work done is {m:5*12+3*8=60+24=84} J.</li><li>The average power is {m:frac(84, 4)=21} W.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A force (7<b>i</b> &minus; 2<b>j</b>) N acts on a body moving with velocity (3<b>i</b> + 5<b>j</b>) m s<sup>&minus;1</sup>. Find the power of the force.</p>
+      <ol class="steps"><li>The <b>i</b> products: {m:7*3=}<span class="blank" data-answers="21">___</span>.</li><li>The <b>j</b> products: {m:(-2)*5=}<span class="blank" data-answers="-10">___</span>.</li><li>The power is <span class="blank" data-answers="11">___</span> W.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:21+(-10)=11}, so the power is 11 W.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: power as a scalar product</h2>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">A force (9<b>i</b> + 4<b>j</b>) newtons acts on a body moving with velocity (2<b>i</b> &minus; 3<b>j</b>) metres per second. Find the power of the force at that instant, in watts. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Multiply the matching components of the force and the velocity.</li><li>Add the products, keeping their signs.</li></ol>
+      <ul class="wrong">
+        <li data-if="18">That uses the <b>i</b>-components only. The <b>j</b>-components contribute to the power too.</li>
+        <li data-if="30">That ignores the minus sign on the <b>j</b>-component of the velocity. A negative component gives a negative product.</li>
+      </ul>
+      <div class="solution"><p>{m:9*2+4*(-3)=18-12=6} W.</p></div>
+    </div>
+    <div class="q" data-answers="-50" data-mode="value">
+      <p class="qtext">A resistance force (&minus;6<b>i</b> &minus; 8<b>j</b>) newtons acts on a skier who has velocity (3<b>i</b> + 4<b>j</b>) metres per second. Find the power of the force, in watts. Give the answer exactly. Type the number only, with its sign.</p>
+      <ol class="ladder"><li>Multiply the matching components. Both products are negative.</li><li>Add them.</li></ol>
+      <ul class="wrong">
+        <li data-if="50">That has the right size but the wrong sign. A resistance acts against the motion, so its power is negative.</li>
+      </ul>
+      <div class="solution"><p>{m:(-6)*3+(-8)*4=-18-32=-50} W.</p></div>
+    </div>
+    <div class="q" data-answers="40" data-mode="value">
+      <p class="qtext">One of the forces on a particle is the constant force (3<b>i</b> + 2<b>j</b>) newtons. The velocity of the particle at time {m:t} seconds is (4{m:t}<b>i</b> + (10 &minus; {m:t})<b>j</b>) metres per second. Find the power of this force when {m:t} = 2, in watts. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Put the time into both components of the velocity.</li><li>Then take the scalar product with the force.</li></ol>
+      <ul class="wrong">
+        <li data-if="44">That puts the time into the <b>i</b>-component only. The <b>j</b>-component of the velocity changes with {m:t} too.</li>
+      </ul>
+      <div class="solution"><p>The velocity is (8<b>i</b> + 8<b>j</b>), so the power is {m:3*8+2*8=24+16=40} W.</p></div>
+    </div>
+    <div class="q" data-answers="11" data-mode="value">
+      <p class="qtext">A constant force (4<b>i</b> + 3<b>j</b>) newtons moves a particle through a displacement (10<b>i</b> + 5<b>j</b>) metres in 5 seconds. Find the average power of the force, in watts. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the work done as a scalar product.</li><li>Divide the work by the time.</li></ol>
+      <ul class="wrong">
+        <li data-if="55">That is the work done. Average power is the work done divided by the time.</li>
+        <li data-if="275">That multiplies the work done by the time. Average power divides by the time.</li>
+      </ul>
+      <div class="solution"><p>The work is {m:4*10+3*5=55} J, so the average power is {m:frac(55, 5)=11} W.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The power of a force on a particle is negative at one instant. What does that tell you?</p>
+      <ul class="options">
+        <li data-correct>The force is working against the motion, so it is decreasing the kinetic energy at that instant</li>
+        <li data-why="The sign of the power depends on the angle between the force and the velocity, not on the direction of the force alone. A force along negative i has positive power on a particle that is also moving along negative i.">The force points in the negative <b>i</b> direction</li>
+        <li data-why="Power is a scalar product, so it does not say which way the particle is going. A particle can move forwards and still have a force working against it.">The particle is moving backwards</li>
+      </ul>
+      <ol class="ladder"><li>Power is the scalar product of the force and the velocity. When is it negative?</li><li>What does the kinetic energy do when the force and the velocity oppose?</li></ol>
+      <div class="solution"><p>Negative <b>F</b>&middot;<b>v</b> means the force has a component against the velocity, so it takes energy from the particle.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>5. Forces that do no work</h2>
+    <p><b>An example first.</b> A puck is whirled on a string on a smooth table. At one instant the string pulls with force (&minus;3<b>i</b> + 4<b>j</b>) N and the puck moves with velocity (4<b>i</b> + 3<b>j</b>) m s<sup>&minus;1</sup>. The scalar product is &minus;3 &times; 4 + 4 &times; 3 = &minus;12 + 12 = 0. The pull of the string does no work and has no power at that instant.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a force does no work over a displacement when <b>F</b>&middot;<b>d</b> = 0, and has no power at an instant when <b>F</b>&middot;<b>v</b> = 0. In both cases the force is at right angles to the motion, because the cosine of 90 degrees is zero.</p>
+      <ul class="tick">
+        <li>Test for it with the scalar product: multiply the matching components and add. If the answer is zero, the two vectors are perpendicular.</li>
+        <li>A force with zero power cannot change the speed of the particle at that instant, but it can change its direction. The tension of a string on a puck going round in a circle is the standard example.</li>
+        <li>When a force does no work it can be left out of a work-energy calculation, and when it has no power it can be left out of a total power.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:work-power-vectors-perpendicular}<figcaption>The pull of the string, {m:T}, and the velocity of the puck, <b>v</b>, in the example. The angle between them is a right angle, so the string has no power at that instant.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a force with no power</h3>
+      <p>A force (6<b>i</b> &minus; 4<b>j</b>) N acts on a particle with velocity (2<b>i</b> + 3<b>j</b>) m s<sup>&minus;1</sup>. Find the power of the force, and say what it shows.</p>
+      <ol class="steps"><li>The <b>i</b> products: {m:6*2=12}. The <b>j</b> products: {m:(-4)*3=-12}.</li><li>The power is {m:12+(-12)=0} W.</li></ol>
+      <p>The force is at right angles to the velocity. It does not change the speed at that instant, and the particle only turns.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: which force does no work?</h3>
+      <p>A particle has velocity (5<b>i</b> + 12<b>j</b>) m s<sup>&minus;1</sup>. Which of the forces (12<b>i</b> &minus; 5<b>j</b>) N and (3<b>i</b> + 2<b>j</b>) N has no power at that instant?</p>
+      <ol class="steps"><li>The first: {m:12*5+(-5)*12=60-60=0}.</li><li>The second: {m:3*5+2*12=15+24=39}.</li></ol>
+      <p>The first force has no power, so it is the one at right angles to the velocity.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Show that a force (8<b>i</b> &minus; 6<b>j</b>) N does no work on a particle whose displacement is (3<b>i</b> + 4<b>j</b>) m.</p>
+      <ol class="steps"><li>The <b>i</b> products: {m:8*3=}<span class="blank" data-answers="24">___</span>.</li><li>The <b>j</b> products: {m:(-6)*4=}<span class="blank" data-answers="-24">___</span>.</li><li>The work done is <span class="blank" data-answers="0">___</span> J, so the force is at right angles to the movement.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:24+(-24)=0}, so the work done is 0 J.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: forces that do no work</h2>
+    <div class="q" data-answers="16" data-mode="value">
+      <p class="qtext">A puck of velocity (5<b>i</b> + 2<b>j</b>) metres per second is pulled by a string with force (&minus;4<b>i</b> + 10<b>j</b>) newtons and pushed by a second force (2<b>i</b> + 3<b>j</b>) newtons. Find the total power of the two forces, in watts. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the power of each force as a scalar product with the velocity.</li><li>Add the two powers.</li></ol>
+      <ul class="wrong">
+        <li data-if="74">That counts the string as if it worked: the size of the pull times the speed. The string is at right angles to the velocity, so its power is zero.</li>
+      </ul>
+      <div class="solution"><p>The string: {m:(-4)*5+10*2=-20+20=0}. The push: {m:2*5+3*2=16}. The total power is 16 W.</p></div>
+    </div>
+    <div class="q" data-answers="14" data-mode="value">
+      <p class="qtext">Two forces, (3<b>i</b> &minus; <b>j</b>) newtons and (4<b>i</b> + <b>j</b>) newtons, act on a particle while its displacement is (2<b>i</b> + 6<b>j</b>) metres. Find the total work done by the two forces, in joules. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the work done by each force as a scalar product with the displacement.</li><li>Add the two amounts of work.</li></ol>
+      <ul class="wrong">
+        <li data-if="20">That counts only the <b>i</b>-part of the first force&rsquo;s work. Its <b>j</b>-part is negative and cancels it, so the first force does no work.</li>
+      </ul>
+      <div class="solution"><p>The first force: {m:3*2+(-1)*6=6-6=0}. The second: {m:4*2+1*6=14}. The total is 14 J.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A particle has velocity (6<b>i</b> + 8<b>j</b>) metres per second. Which force has no power at that instant?</p>
+      <ul class="options">
+        <li data-correct>(&minus;4<b>i</b> + 3<b>j</b>) N</li>
+        <li data-why="This force points the same way as the velocity, so the scalar product is as large as it can be. It is the force with the most power, not none.">(3<b>i</b> + 4<b>j</b>) N</li>
+        <li data-why="The scalar product is 36 &minus; 64, which is not zero. A force with no power needs the products to add to zero.">(6<b>i</b> &minus; 8<b>j</b>) N</li>
+      </ul>
+      <ol class="ladder"><li>Work out the scalar product of each force with the velocity.</li><li>Choose the force whose scalar product is zero.</li></ol>
+      <div class="solution"><p>{m:(-4)*6+3*8=-24+24=0}. The others give {m:3*6+4*8=50} and {m:6*6+(-8)*8=-28}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A force does no work as a particle moves. Which statement must be true?</p>
+      <ul class="options">
+        <li data-correct>The force can change the direction of the velocity, but not the speed</li>
+        <li data-why="A force at right angles to the motion changes the direction of the velocity. Think of a puck on a string going round in a circle: its velocity changes all the time.">The force cannot change the velocity at all</li>
+        <li data-why="A force can be large and still do no work, if it is at right angles to the movement. The tension of a string is the standard example.">The force must be zero</li>
+      </ul>
+      <ol class="ladder"><li>Work done is the change in kinetic energy when it is the only force. What does that say about the speed?</li><li>Can the velocity change when the speed does not?</li></ol>
+      <div class="solution"><p>Zero work means the kinetic energy and so the speed does not change, but a force at right angles to the motion turns the velocity.</p></div>
+    </div>
+  </div>
+</section>
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the work done back to a missing component</h2>
+    <p>So far you have started with the force and found the work or the power. Now turn it round.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the force and the displacement, find the work done. From the force and the velocity, find the power.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the work done or the power, find a missing component of the force or the velocity. From zero power, find the direction the velocity must have.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> write the scalar product with the missing number in it. This gives one equation, and you solve it.</p>
+      <ul class="tick">
+        <li>Work done 31 J with <b>F</b> = ({m:k}<b>i</b> + 3<b>j</b>) and <b>d</b> = (4<b>i</b> + 5<b>j</b>) gives {m:4 k+15=31}. Take away the known product first, then divide.</li>
+        <li>Zero power means the scalar product is zero, so the equation has 0 on the right.</li>
+        <li>When the work done is the change in kinetic energy, write the kinetic energy from the velocity vector first, then the scalar product.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a missing force component</h3>
+      <p>A force ({m:k}<b>i</b> + 3<b>j</b>) N moves a particle through (4<b>i</b> + 5<b>j</b>) m and does 31 J of work. Find {m:k}.</p>
+      <ol class="steps"><li>The work done is {m:4 k+3*5=31}, so {m:4 k+15=31}.</li><li>{m:4 k=16}, so {m:k=4}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from zero power to the velocity</h3>
+      <p>A force (6<b>i</b> &minus; 9<b>j</b>) N has no power when the velocity of the particle is ({m:c}<b>i</b> + 4<b>j</b>) m s<sup>&minus;1</sup>. Find {m:c}.</p>
+      <ol class="steps"><li>The power is zero: {m:6 c+(-9)*4=0}, so {m:6 c-36=0}.</li><li>{m:6 c=36}, so {m:c=6}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A force ({m:k}<b>i</b> &minus; 2<b>j</b>) N moves a particle through (5<b>i</b> + 3<b>j</b>) m and does 24 J of work. Find {m:k}.</p>
+      <ol class="steps"><li>The work done is {m:5 k-2*3=24}, so {m:5 k-6=24}.</li><li>{m:5 k=}<span class="blank" data-answers="30">___</span>, so {m:k=}<span class="blank" data-answers="6">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:5*6-6=24}, so {m:k=6}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">A force ({m:k}<b>i</b> &minus; 7<b>j</b>) newtons acts on a particle while its displacement is (2<b>i</b> + 2<b>j</b>) metres. The work done by the force is 10 joules. Find {m:k}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write the work done as a scalar product with {m:k} in it, and put it equal to the work.</li><li>Add the known product to both sides, then divide.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That leaves out the <b>j</b> products. The <b>j</b>-components of the force and the displacement are multiplied too.</li>
+        <li data-if="-2">That has the sign of the <b>j</b> product wrong. The <b>j</b> product is negative, so moving it to the other side adds it.</li>
+      </ul>
+      <div class="solution"><p>{m:2 k+(-7)*2=10}, so {m:2 k=24} and {m:k=12}.</p></div>
+    </div>
+    <div class="q" data-answers="-1" data-mode="value">
+      <p class="qtext">A force (4<b>i</b> + 5<b>j</b>) newtons does 6 joules of work on a particle whose displacement is ({m:c}<b>i</b> + 2<b>j</b>) metres. Find {m:c}. Give the answer exactly. Type the number only, with its sign.</p>
+      <ol class="ladder"><li>Write the work done as a scalar product with {m:c} in it.</li><li>Take away the known product from both sides, then divide by the number in front of {m:c}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.5">That leaves out the <b>j</b> products. The <b>j</b>-components are multiplied too.</li>
+        <li data-if="4">That adds the <b>j</b> product to the work instead of taking it away.</li>
+      </ul>
+      <div class="solution"><p>{m:4 c+5*2=6}, so {m:4 c=-4} and {m:c=-1}.</p></div>
+    </div>
+    <div class="q" data-answers="-3" data-mode="value">
+      <p class="qtext">A force (4<b>i</b> + 6<b>j</b>) newtons has no power when the velocity of the particle is ({m:c}<b>i</b> + 2<b>j</b>) metres per second. Find {m:c}. Give the answer exactly. Type the number only, with its sign.</p>
+      <ol class="ladder"><li>No power means the scalar product is zero. Write it with {m:c} in it.</li><li>Solve the equation. Keep the sign.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That has the wrong sign. The equation has a positive number added to a multiple of {m:c} and the total is zero, so {m:c} is negative.</li>
+      </ul>
+      <div class="solution"><p>{m:4 c+6*2=0}, so {m:4 c=-12} and {m:c=-3}.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">A force (6<b>i</b> + 2<b>j</b>) newtons has power 24 watts when the velocity of the particle is ({m:c}<b>i</b> &minus; 3<b>j</b>) metres per second. Find {m:c}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write the power as a scalar product with {m:c} in it, and put it equal to the power.</li><li>One product is negative. Add it to both sides, then divide.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That leaves out the <b>j</b> products. The <b>j</b>-components are multiplied too.</li>
+        <li data-if="3">That has the sign of the <b>j</b> product wrong. The <b>j</b> product is negative.</li>
+      </ul>
+      <div class="solution"><p>{m:6 c+2*(-3)=24}, so {m:6 c=30} and {m:c=5}.</p></div>
+    </div>
+    <div class="q" data-answers="13" data-mode="value">
+      <p class="qtext">The kinetic energy of a particle rises by 36 joules while the only force on it, ({m:k}<b>i</b> + 2<b>j</b>) newtons, moves it through a displacement (2<b>i</b> + 5<b>j</b>) metres. Find {m:k}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The only force on the particle does all the work, so the work done is the rise in kinetic energy.</li><li>Write the work done as a scalar product with {m:k} in it and put it equal to the rise.</li></ol>
+      <ul class="wrong">
+        <li data-if="18">That leaves out the <b>j</b> products. The <b>j</b>-components are multiplied too.</li>
+        <li data-if="23">That adds the <b>j</b> product to the work instead of taking it away.</li>
+      </ul>
+      <div class="solution"><p>The work done is 36 J. {m:2 k+2*5=36}, so {m:2 k=26} and {m:k=13}.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ali says:</b> a force (4<b>i</b> + 3<b>j</b>) N acts through a displacement (2<b>i</b> + 6<b>j</b>) m. &ldquo;The work done is 8<b>i</b> + 18<b>j</b> joules.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Work is a single number. The two products are added: 8 + 18 = 26 J</li>
+        <li data-why="The products are right: 4 times 2 is 8, and 3 times 6 is 18. The slip is in leaving them as the parts of a vector instead of adding them.">The products should be 4 &times; 6 and 3 &times; 2</li>
+        <li data-why="A scalar product does not keep a direction. Keeping 8i + 18j would make the work a vector, which it is not.">Nothing: the work done does have <b>i</b> and <b>j</b> parts</li>
+      </ul>
+      <ol class="ladder"><li>Work is a scalar product. What kind of answer does that give?</li><li>What happens to the two products?</li></ol>
+      <div class="solution"><p>{m:4*2+3*6=8+18=26} J.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Beth says:</b> a force (3<b>i</b> &minus; <b>j</b>) N moves a particle from the point with position vector (<b>i</b> + 2<b>j</b>) m to the point with position vector (5<b>i</b> + 8<b>j</b>) m. &ldquo;The work done is 3 &times; 5 &minus; 8 = 7 J.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>She used the final position as the displacement. The displacement is (4<b>i</b> + 6<b>j</b>) m, so the work is 12 &minus; 6 = 6 J</li>
+        <li data-why="The products she made are correct for the vector she used. The slip is the vector itself: the displacement is the change in position, not the final position.">She should have added the products instead of taking one away</li>
+        <li data-why="The work is positive here, as the scalar product with the true displacement is 6. The slip is in the displacement, not in the sign.">The answer should be negative</li>
+      </ul>
+      <ol class="ladder"><li>What is a displacement in terms of the two positions?</li><li>Find it, then multiply the matching components.</li></ol>
+      <div class="solution"><p>The displacement is ({m:5-1=4})<b>i</b> + ({m:8-2=6})<b>j</b>, and {m:3*4+(-1)*6=6} J.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Chen says:</b> a particle of mass 2 kg has velocity (12<b>i</b> + 16<b>j</b>) m s<sup>&minus;1</sup>. &ldquo;Its kinetic energy is &frac12; &times; 2 &times; 12<sup>2</sup> = 144 J.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He used the <b>i</b>-component only. The speed squared is 144 + 256 = 400, so the kinetic energy is 400 J</li>
+        <li data-why="The half is there: half of 2 is 1. The slip is that only one component of the velocity was used.">He left out the half</li>
+        <li data-why="A kinetic energy is never negative, and 36 is positive. The slip is that the j-component of the velocity was left out.">The kinetic energy should be negative</li>
+      </ul>
+      <ol class="ladder"><li>The speed is the size of the whole velocity vector.</li><li>Use both components when you square.</li></ol>
+      <div class="solution"><p>{m:frac(1, 2)*2*(12^2+16^2)=400} J.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="7.07" data-mode="value">
+      <p class="qtext">A particle of mass 2 kilograms starts from rest. A constant force (10<b>i</b> + 5<b>j</b>) newtons moves it through a displacement (4<b>i</b> + 2<b>j</b>) metres. Find its speed afterwards, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the work done. It equals the kinetic energy afterwards, because the particle started from rest.</li><li>Solve half the mass times the speed squared for the speed.</li></ol>
+      <ul class="wrong">
+        <li data-if="50.0">That is the work done, which is not the speed. Solve half the mass times the speed squared for the speed.</li>
+      </ul>
+      <div class="solution"><p>The work is {m:10*4+5*2=50} J, so {m:frac(1, 2)*2*v^2=50}, {m:v^2=50} and {m:v=sqrt(50)=7.071}, which is 7.07 metres per second to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="20" data-mode="value">
+      <p class="qtext">Two forces, (5<b>i</b> + <b>j</b>) newtons and (&minus;2<b>i</b> + 3<b>j</b>) newtons, act on a particle moving with velocity (4<b>i</b> + 2<b>j</b>) metres per second. Find the total power of the two forces, in watts. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Add the two forces as vectors.</li><li>Take the scalar product of the resultant with the velocity.</li></ol>
+      <ul class="wrong">
+        <li data-if="22">That is the power of the first force alone. The total includes the power of the second force.</li>
+      </ul>
+      <div class="solution"><p>The resultant is (3<b>i</b> + 4<b>j</b>) N, so the power is {m:3*4+4*2=12+8=20} W.</p></div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">A force ({m:k}<b>i</b> + 2<b>j</b>) newtons moves a particle from the point with position vector (2<b>i</b> &minus; <b>j</b>) metres to the point with position vector (5<b>i</b> + 3<b>j</b>) metres, and does 29 joules of work. Find {m:k}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the displacement first, as the change in position.</li><li>Write the work done as a scalar product with {m:k} in it and solve.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.6">That uses the final position as the displacement. The displacement is the change in position.</li>
+      </ul>
+      <div class="solution"><p>The displacement is (3<b>i</b> + 4<b>j</b>) m, so {m:3 k+2*4=29}, {m:3 k=21} and {m:k=7}.</p></div>
+    </div>
+    <div class="q" data-answers="6.25" data-mode="value">
+      <p class="qtext">The velocity of a particle of mass 0.5 kilograms changes from (2<b>i</b> + 4<b>j</b>) metres per second to (6<b>i</b> + 3<b>j</b>) metres per second. Find the total work done on it, in joules. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The total work is the change in kinetic energy.</li><li>Find each kinetic energy from the whole velocity vector.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">That uses only the <b>i</b>-components of the velocities. Kinetic energy depends on the whole speed.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2)*0.5*(36+9)-frac(1, 2)*0.5*(4+16)=11.25-5=6.25} J.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A particle has velocity (8<b>i</b> + 6<b>j</b>) metres per second. Which force would turn its path without changing its speed at that instant?</p>
+      <ul class="options">
+        <li data-correct>(&minus;3<b>i</b> + 4<b>j</b>) N</li>
+        <li data-why="The scalar product is 24 + 24, which is not zero. This force points the same way as the velocity, so it would speed the particle up.">(3<b>i</b> + 4<b>j</b>) N</li>
+        <li data-why="The scalar product is 64 &minus; 36, which is not zero, so this force has power and changes the speed.">(8<b>i</b> &minus; 6<b>j</b>) N</li>
+      </ul>
+      <ol class="ladder"><li>The force must have no power: its scalar product with the velocity is zero.</li><li>Test each option.</li></ol>
+      <div class="solution"><p>{m:(-3)*8+4*6=-24+24=0}. The others give {m:3*8+4*6=48} and {m:8*8+(-6)*6=28}.</p></div>
+    </div>
+  </div>
+</section>
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement. Give answers that are not exact to 3 significant figures.</p>
+    <h3>Question 1 (7 marks)</h3>
+    <p>A particle of mass 3 kg moves on a smooth horizontal surface. It passes through the point with position vector (2<b>i</b> + <b>j</b>) m with velocity (2<b>i</b> + 2<b>j</b>) m s<sup>&minus;1</sup>. A constant horizontal force (6<b>i</b> + 3<b>j</b>) N then moves it to the point with position vector (10<b>i</b> + 7<b>j</b>) m.</p>
+    <div class="q" data-answers="66" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the work done by the force, in joules. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the displacement from the two positions.</li><li>Take the scalar product of the force with the displacement.</li></ol>
+      <ul class="wrong">
+        <li data-if="81">That uses the final position as the displacement. The displacement is the change in position.</li>
+      </ul>
+      <div class="solution">
+        <p>The displacement is (8<b>i</b> + 6<b>j</b>) m, so the work is {m:6*8+3*6=48+18=66} J.</p>
+        <ul class="markscheme"><li><b>M1</b> for the displacement as the final position take away the starting position, then the scalar product with the force</li><li><b>A1</b> for 66</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="10.3" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the angle between the force and the displacement, in degrees. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The work done equals the size of the force times the size of the displacement times the cosine of the angle.</li><li>Find the two sizes by Pythagoras, rearrange for the cosine, then use the inverse cosine.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.984">That is the value of the cosine. Use the inverse cosine to turn it into an angle.</li>
+      </ul>
+      <div class="solution">
+        <p>The sizes are {m:sqrt(6^2+3^2)=sqrt(45)} and {m:sqrt(8^2+6^2)=10}. {m:cos theta=frac(66, 10 sqrt(45))=0.9839}, so {m:theta=10.30}, which is 10.3 degrees.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:cos theta} as the work done divided by the product of the two sizes</li><li><b>A1</b> for 10.3</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="7.21" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the speed of the particle when it reaches the second point, in metres per second. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the kinetic energy at the first point from the velocity vector.</li><li>Add the work done to get the kinetic energy at the second point, then solve for the speed.</li></ol>
+      <ul class="wrong">
+        <li data-if="6.63">That leaves out the kinetic energy the particle had at the first point. The work done changes the kinetic energy, it is not the whole of it.</li>
+        <li data-if="52.0">That is the speed squared. Take the square root to find the speed.</li>
+      </ul>
+      <div class="solution">
+        <p>The kinetic energy at the first point is {m:frac(1, 2)*3*(4+4)=12} J, so at the second point it is {m:12+66=78} J. {m:frac(1, 2)*3*v^2=78} gives {m:v^2=52} and {m:v=sqrt(52)=7.211}, which is 7.21 metres per second.</p>
+        <ul class="markscheme"><li><b>M1</b> for the kinetic energy at the first point from both components of the velocity</li><li><b>M1</b> for the work-energy principle, with {m:frac(1, 2)*3*v^2=78}</li><li><b>A1</b> for 7.21</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (7 marks)</h3>
+    <p>A particle of mass 2 kg moves on a smooth horizontal surface. The only horizontal force on it is the constant force (4<b>i</b> + 4<b>j</b>) N. At time {m:t} seconds the velocity of the particle is (2{m:t}<b>i</b> + (2{m:t} &minus; 9)<b>j</b>) m s<sup>&minus;1</sup>.</p>
+    <div class="q" data-answers="28" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the power of the force when {m:t} = 4, in watts. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Put the time into both components of the velocity.</li><li>Take the scalar product of the force with the velocity.</li></ol>
+      <ul class="wrong">
+        <li data-if="-4">That puts the time into the <b>i</b>-component only. The <b>j</b>-component of the velocity changes with {m:t} too.</li>
+      </ul>
+      <div class="solution">
+        <p>The velocity is (8<b>i</b> &minus; <b>j</b>), so the power is {m:4*8+4*(-1)=32-4=28} W.</p>
+        <ul class="markscheme"><li><b>M1</b> for the scalar product of the force with the velocity at {m:t} = 4</li><li><b>A1</b> for 28</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2.25" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the time at which the force has no power, in seconds. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Write the power at time {m:t} as an expression in {m:t}.</li><li>Put it equal to zero and solve.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.5">That makes only the <b>j</b>-component of the velocity zero. The power is zero when the two products add to zero, and the <b>i</b> product is not zero.</li>
+      </ul>
+      <div class="solution">
+        <p>The power is {m:4*2 t+4(2 t-9)=8 t+8 t-36=16 t-36}. {m:16 t-36=0} gives {m:t=2.25} seconds.</p>
+        <ul class="markscheme"><li><b>M1</b> for the power as an expression in {m:t}, equal to zero</li><li><b>A1</b> for 2.25</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-20" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the power of the force when {m:t} = 1, in watts, and write down what its sign shows about the speed of the particle at that instant. Type the power, with its sign, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Use the expression for the power, or put the time into the velocity first.</li><li>A negative power means the force is working against the motion. What does that do to the kinetic energy?</li></ol>
+      <ul class="wrong">
+        <li data-if="20">That has the right size but the wrong sign. At this time the <b>j</b> product is larger than the <b>i</b> product, so the power is negative.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:16*1-36=-20} W. The power is negative, so the force is decreasing the kinetic energy: the particle is slowing down.</p>
+        <ul class="markscheme"><li><b>M1</b> for the scalar product of the force with the velocity at {m:t} = 1, or for the power expression at {m:t} = 1</li><li><b>B1</b> for the power being negative, so the kinetic energy is decreasing and the speed is falling</li><li><b>A1</b> for &minus;20</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (7 marks)</h3>
+    <p>A particle of mass 1.5 kg moves on a smooth horizontal surface with velocity (2<b>i</b> &minus; <b>j</b>) m s<sup>&minus;1</sup>. Two constant forces, (4<b>i</b> + 5<b>j</b>) N and (&minus;<b>i</b> &minus; 2<b>j</b>) N, act on it, and no other horizontal force does. While they act, the particle moves through a displacement (8<b>i</b> + 2<b>j</b>) m in 2 s.</p>
+    <div class="q" data-answers="30" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the total work done by the two forces, in joules. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Add the two forces as vectors.</li><li>Take the scalar product of the resultant with the displacement.</li></ol>
+      <ul class="wrong">
+        <li data-if="42">That is the work done by the first force alone. The total includes the work done by the second force.</li>
+      </ul>
+      <div class="solution">
+        <p>The resultant is (3<b>i</b> + 3<b>j</b>) N, so the work is {m:3*8+3*2=24+6=30} J.</p>
+        <ul class="markscheme"><li><b>M1</b> for the resultant of the two forces, or the work done by each force, then the scalar products with the displacement</li><li><b>A1</b> for 30</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="6.71" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the speed of the particle at the end of the displacement, in metres per second. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the kinetic energy at the start from the velocity vector.</li><li>Add the work done to get the kinetic energy at the end, then solve for the speed.</li></ol>
+      <ul class="wrong">
+        <li data-if="6.32">That leaves out the kinetic energy the particle had at the start. The work done changes the kinetic energy, it is not the whole of it.</li>
+      </ul>
+      <div class="solution">
+        <p>The kinetic energy at the start is {m:frac(1, 2)*1.5*(4+1)=3.75} J, so at the end it is {m:3.75+30=33.75} J. {m:frac(1, 2)*1.5*v^2=33.75} gives {m:v^2=45} and {m:v=sqrt(45)=6.708}, which is 6.71 metres per second.</p>
+        <ul class="markscheme"><li><b>M1</b> for the kinetic energy at the start from both components of the velocity</li><li><b>M1</b> for the work-energy principle, with the kinetic energy at the end set equal to {m:frac(1, 2)*1.5*v^2}</li><li><b>A1</b> for 6.71</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="15" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find the average power of the two forces over the 2 seconds, in watts. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Average power is the work done divided by the time taken.</li><li>Use the total work done from part (a).</li></ol>
+      <ul class="wrong">
+        <li data-if="60">That multiplies the work done by the time. Average power divides the work by the time.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(30, 2)=15} W.</p>
+        <ul class="markscheme"><li><b>M1</b> for the work done divided by the time</li><li><b>A1</b> for 15</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (7 marks)</h3>
+    <p>A particle moves from the point with position vector (<b>i</b> + 2<b>j</b>) m to the point with position vector (5<b>i</b> + 5<b>j</b>) m on a smooth horizontal surface, while one of the forces on it is the constant horizontal force ({m:k}<b>i</b> &minus; 4<b>j</b>) N. The work done by this force is 8 J.</p>
+    <div class="q" data-answers="5" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the value of {m:k}. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the displacement from the two positions.</li><li>Write the work done as a scalar product with {m:k} in it, put it equal to the work and solve.</li></ol>
+      <ul class="wrong">
+        <li data-if="5.6">That uses the final position as the displacement. The displacement is the change in position.</li>
+      </ul>
+      <div class="solution">
+        <p>The displacement is (4<b>i</b> + 3<b>j</b>) m. {m:4 k+(-4)*3=8}, so {m:4 k=20} and {m:k=5}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the displacement as the final position take away the starting position</li><li><b>M1</b> for the scalar product with the displacement, set equal to 8</li><li><b>A1</b> for 5</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] At one instant the velocity of the particle is (3<b>i</b> + 2<b>j</b>) m s<sup>&minus;1</sup>. Using your value of {m:k}, find the power of the force at that instant, in watts. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Write the force with the value of {m:k} put in.</li><li>Take the scalar product of the force with the velocity.</li></ol>
+      <ul class="wrong">
+        <li data-if="15">That leaves out the <b>j</b> products. The <b>j</b>-components of the force and the velocity are multiplied too.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:5*3+(-4)*2=15-8=7} W.</p>
+        <ul class="markscheme"><li><b>M1</b> for the scalar product of the force with the velocity</li><li><b>A1</b> for 7</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] At a later instant the velocity of the particle is ({m:c}<b>i</b> + 5<b>j</b>) m s<sup>&minus;1</sup> and the force has no power. Find {m:c}. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>No power means the scalar product of the force and the velocity is zero.</li><li>Write it with {m:c} in it, using the value of {m:k}, and solve.</li></ol>
+      <ul class="wrong">
+        <li data-if="-4">That has the wrong sign. The equation takes a positive number away from a multiple of {m:c} and the result is zero, so {m:c} is positive.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:5 c+(-4)*5=0}, so {m:5 c=20} and {m:c=4}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the scalar product set equal to zero</li><li><b>A1</b> for 4</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Modelling assumptions</h2>
+    <p>Every answer on this page comes from a model: a simplified description of the real situation. Here is what each assumption means, and what changes if it fails.</p>
+    <ul class="tick">
+      <li><b>Particles.</b> Each puck, cart or sledge is treated as a point with all its mass in one place, so its size and its spin are ignored. A real puck that spins stores some of its kinetic energy in the spin, which a particle cannot do.</li>
+      <li><b>A smooth horizontal surface.</b> The motion is seen from above, with <b>i</b> and <b>j</b> both horizontal. The weight and the reaction of the surface are vertical, so they are at right angles to every displacement and do no work. On a rough surface friction would do negative work.</li>
+      <li><b>Constant forces.</b> The work done is <b>F</b>&middot;<b>d</b> only when the force does not change while the body moves. If the force changed, the work would be an integral, as in the topic on variable forces.</li>
+      <li><b>Only the forces stated.</b> The work-energy principle uses the total work done by every force on the particle. A force the question does not mention is taken to be zero.</li>
+      <li><b>A straight displacement.</b> For a constant force, the work depends only on the change in position and not on the path taken. A curved path between the same two points gives the same work.</li>
+      <li><b>Instants.</b> The power <b>F</b>&middot;<b>v</b> is the rate of working at one instant. A force that works at a steady rate over a time is described by its average power instead.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the products are added.</b> Only the part of the force along the displacement does work, and that part is |<b>F</b>| cos {m:theta}. Splitting both vectors into <b>i</b> and <b>j</b> parts, the part along <b>i</b> does work on the <b>i</b>-movement and the part along <b>j</b> on the <b>j</b>-movement, and the two amounts of work add to the total. The result is the same as |<b>F</b>| |<b>d</b>| cos {m:theta}.</li>
+      <li><b>Why the resultant gives the total work.</b> Each component is multiplied by the same displacement component and the products are added, so adding the forces first changes nothing: multiplication spreads over addition.</li>
+      <li><b>Why the kinetic energy uses both components.</b> The speed squared of a vector is the sum of the squares of its components, by Pythagoras, and that is the scalar product of the velocity with itself.</li>
+      <li><b>Why power is the scalar product of force and velocity.</b> In a very short time the particle moves a displacement of its velocity times that time, so the work done in that time is <b>F</b>&middot;<b>v</b> times the time, and the work per second is <b>F</b>&middot;<b>v</b>.</li>
+      <li><b>Why a force at right angles does no work.</b> It has no part along the movement, so it neither speeds the particle up nor slows it down. It only turns it, which is why a string can keep a puck going round at a constant speed.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Multiplying the sizes of the force and the displacement, which ignores the angle between them.</li>
+      <li>Leaving the work as a number of <b>i</b> plus a number of <b>j</b>. The scalar product is one number.</li>
+      <li>Using the final position as the displacement, instead of the change in position.</li>
+      <li>Finding the kinetic energy from one component of the velocity only.</li>
+      <li>Adding the works as vectors, or adding the sizes of the forces before taking the scalar product.</li>
+      <li>Taking a force that does no work as one that does nothing: it can still turn the particle.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Writing work as a scalar product is the form used from the first week of university physics and engineering mechanics. It extends to line integrals in vector calculus, where the work done along a curved path in a changing field is found by adding up the scalar product over tiny steps. Robotics and computer graphics use the same products routinely.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="work-power-vectors">
+      <li><label><input type="checkbox"> find the work done by a constant force as the scalar product of the force and the displacement</label></li>
+      <li><label><input type="checkbox"> find a displacement from two position vectors</label></li>
+      <li><label><input type="checkbox"> find the total work done by several forces, through the resultant or force by force</label></li>
+      <li><label><input type="checkbox"> find the kinetic energy of a particle from its velocity vector, and a speed from the work-energy principle</label></li>
+      <li><label><input type="checkbox"> find the power of a force as the scalar product of the force and the velocity, including when the velocity depends on time</label></li>
+      <li><label><input type="checkbox"> recognise a force that does no work or has no power, and use a zero scalar product to find a missing component</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the pyramid</a></p>
+  </div>
+</section>
+</main>

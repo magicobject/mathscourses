@@ -29,3 +29,4 @@ Before this file existed, each release PR recorded its check in one summary line
 |---|---|---|---|---|---|
 | y3-compare-order | 2 put-in-order questions (#187) | independent agent | 1 Dec 2026 | none | n/a |
 | y4-decimals-compare-round | 2 put-in-order questions (#187) | independent agent | 1 Dec 2026 | none | n/a |
+| y6-equations | Challenge Q32 (3x + 2y = 26): clues rewritten (parity, bound, systematic), slip 5 added (counts x = 0), solution rewritten (#296) | independent agent (tester) | 16 Dec 2026 | none: answer 4 recomputed ((2,10), (4,7), (6,4), (8,1)); slips 8, 3, 5 each true for the slip named; no clue gives the count | n/a |

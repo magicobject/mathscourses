@@ -4,7 +4,7 @@
 // such as {m:k=13}) that number must be one of the question's keys.
 //
 // Decision (12 Dec 2026, shared changes after clarity batches 4 to 6b): the check covers every course with mark
-// schemes: GCSE, A-level, Further Pure and Further Statistics (added 15 Dec 2026), every page. A key may hold several values ("4, -2", "x=4,y=3", "6 or 18");
+// schemes: GCSE, A-level, Further Pure, Further Statistics (added 15 Dec 2026) and Further Mechanics (added 16 Dec 2026), every page. A key may hold several values ("4, -2", "x=4,y=3", "6 or 18");
 // the named number must then be one of them. Alternative keys are separated by ";", as the answer checker reads them.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -13,7 +13,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const coursesFolder = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'pages', 'courses');
-const COURSES_WITH_MARK_SCHEMES = ['gcse', 'a-level', 'further-pure', 'further-statistics'];
+const COURSES_WITH_MARK_SCHEMES = ['gcse', 'a-level', 'further-pure', 'further-statistics', 'further-mechanics'];
 
 /** Each question on the page: its alternative keys, its line and its text up to the next question or section end. */
 function questionsOf(source) {
