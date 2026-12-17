@@ -217,3 +217,16 @@ Low priority: pick up only after the clarity review and the open priority items.
 - **Overlap:** proof by induction and recurrence relations are already in Further Pure; link rather than repeat.
 - **Interactives worth having:** step-through algorithm players on a network, a critical path builder, a feasible-region plotter. All on-device, no third-party requests.
 - **First step when started:** a syllabus check across the four boards (like `ks3-syllabus-check.md`), then a one-topic pilot (for example Kruskal and Prim) before committing to a book. Stop and ask the owner before starting, as for section 7.
+
+## Plan: "Explain it", the Feynman technique, in every course (owner, 17 Dec 2026)
+
+The plan is in [explain-it-plan.md](explain-it-plan.md). At the end of each topic, the student explains the big idea, either out loud to a friend, carer or parent, or as notes for their future self. They then check it against a model explanation and a short checklist, and each gap links back to the lesson that covers it. Notes stay on the device, and nothing is marked or sent anywhere. It needs `security-architect` and `security-engineer` first, because the notes are a child's own words. Pilot on five GCSE topics, then roll it out course by course. Waiting on the owner's priority call.
+
+## Plan: International GCSE and AQA Level 2 Further Maths (owner, 17 Dec 2026)
+
+The plan is in [igcse-further-gcse-plan.md](igcse-further-gcse-plan.md).
+1. A syllabus check, verified at source, of the Edexcel International GCSE (4MA1), Cambridge IGCSE (0580 and 0980) and AQA Level 2 Further Maths (8365) specifications. The codes are still to be confirmed.
+2. Fill the International GCSE gaps inside the GCSE book, labelled by qualification, and add a GCSE Boards page.
+3. Build a new short book for AQA Level 2 Further Maths.
+
+Owner decisions: whether to include Edexcel Further Pure (4PM1), the public names, and whether the International GCSE content goes in the GCSE book or a separate book. Waiting on the owner's priority call.
