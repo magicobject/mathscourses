@@ -611,14 +611,49 @@ function updateProgress() {
     bar.append(el('span', { class: 'bar-fill', style: `width:${qs.length ? Math.round((got / qs.length) * 100) : 0}%` }));
     line.append(bar, el('span', { text: ` You have finished ${got} of ${qs.length} questions on this page.` }));
   }
+  const doneCountByTopic = new Map();
   for (const node of document.querySelectorAll('[data-progress-for]')) {
     const id = node.dataset.progressFor;
     const total = Number(node.dataset.total);
     const got = Object.keys(store.done).filter((k) => k.startsWith(`${id}-`)).length;
+    doneCountByTopic.set(id, { got, total });
     node.textContent = got > 0 ? `${got} of ${total} done` : `${total} questions`;
     node.classList.toggle('has-progress', got > 0);
   }
+  markNextTopics(doneCountByTopic);
   return key;
+}
+
+// A topic counts as finished, for the map, once most of its questions are done (not every one: the
+// stretch questions at the end should not hold a student back from the next step).
+const FINISHED_SHARE = 0.8;
+
+// On the topic map: "Ready for you" on a topic not started yet whose every same-book foundation is
+// finished, and "Start here" on the first step 1 topic on the map while nothing in the book has been started
+// (one mark, so it says where to begin, not five places at once).
+// Words, not colour alone, carry the meaning. Progress is read from this device only.
+function markNextTopics(doneCountByTopic) {
+  const mapNodes = [...document.querySelectorAll('.pyr-node[data-needs]')];
+  if (!mapNodes.length) return;
+  const isFinished = (id) => {
+    const counts = doneCountByTopic.get(id);
+    return Boolean(counts && counts.total > 0 && counts.got >= Math.ceil(counts.total * FINISHED_SHARE));
+  };
+  const hasStartedAnything = [...doneCountByTopic.values()].some((counts) => counts.got > 0);
+  let hasMarkedStart = false;
+  for (const node of mapNodes) {
+    node.querySelector('.next-mark')?.remove();
+    node.classList.remove('is-next');
+    const id = node.querySelector('[data-topic-id]')?.dataset.topicId;
+    if (!id || (doneCountByTopic.get(id)?.got ?? 0) > 0) continue;
+    const needs = node.dataset.needs.split(' ').filter(Boolean);
+    let markText = '';
+    if (!hasStartedAnything && needs.length === 0 && !hasMarkedStart) { markText = 'Start here'; hasMarkedStart = true; }
+    else if (hasStartedAnything && needs.length > 0 && needs.every(isFinished)) markText = 'Ready for you';
+    if (!markText) continue;
+    node.classList.add('is-next');
+    node.querySelector('.node-title')?.append(' ', el('span', { class: 'next-mark', text: markText }));
+  }
 }
 
 // ---------- tick lists ----------

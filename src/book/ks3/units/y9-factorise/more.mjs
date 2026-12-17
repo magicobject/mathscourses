@@ -3,7 +3,7 @@ export const MORE = {
   deeper: `<p>A picture shows why {nb:x&sup2; + 5x = x(x + 5)}. Draw a rectangle that is x units high and x + 5 units wide. Cut it into a square, x by x, and a rectangle, x by 5. The areas are {nb:x&sup2;} and {nb:5x}, and together they make the whole rectangle. Factorising finds the sides of a rectangle when you know its area.</p>
 <p>A product written as brackets can also tell you when it equals zero. If two numbers multiply to make 0, at least one of them must be 0. So {nb:x(x + 5) = 0} means that x = 0 or x + 5 = 0, which gives x = 0 or x = &minus;5. At GCSE this is how many equations with x&sup2; in them are solved, and it is the reason factorising is so useful.</p>`,
   next: {
-    'y9-ready-gcse': `a check across the base layer, with links to every GCSE topic it leads into.`,
+    'y9-ready-gcse': `a check across the GCSE course's first step, with links to every GCSE topic it leads into.`,
   },
   gcse: [
     { id: 'quadratic-equations', why: `factorising is a main way to solve equations with an x&sup2; term.` },
