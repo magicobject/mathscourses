@@ -326,3 +326,18 @@ Added 17 Dec 2026 so the backlog holds everything in one place. The detail is in
   - The A-level hub's intro could link to the map.
 - **KS2 parents page:** it says every clue has a Listen button, but Listen reads only the question and the key ideas.
 - **The cyclic quadrilateral proof on circle theorems** prints the proof that a later question asks for. The owner chose to keep it (17 Dec 2026). That question could be reworded to test something new.
+
+### Owner decisions, 17 Dec 2026
+
+- **KS2 tone:** signed off as live (praise lines, "Extra hard", the duck, "a grown-up").
+- **Prerequisites:** all seven added (this PR). Circle theorems needs Pythagoras, Trigonometry and Solving equations; Functions and graphs needs Indices; Iteration needs Quadratic equations and Percentages; Rates of change needs Percentages; Solids needs Solving equations; KS2 Counting needs Place value.
+- **Map step 2, "Secure":** at least 80% of a topic's questions done, and most of those right before the worked answer was opened.
+- **KS2 carrying and exchanging:** the carried or exchanged digit is written small above the next column, on both column pages and in Year 4.
+- **KS2 exchanging across a zero:** add a short lesson (worked and faded example) before the questions that need it.
+- **KS2 number lines:** label the ends and a few landmarks only, never the point being asked for.
+- **KS2 Counting Q5 and Q10:** keep the three-digit numbers.
+- **GCSE histograms:** keep 1.5 × IQR, worded "a question will usually tell you the rule to use"; add a modal-class example with unequal widths and a quartile example with 10 values.
+- **GCSE conditional probability:** say once that P(A and B) is written P(A ∩ B), with a glossary link. The Higher chips stay.
+- **Unsourced claims:** neutral wording ("Prices are made up for this question"); claim a formula is given only where the board's sheet confirms it.
+- **Smaller review calls** (order words, Flip wording, "turn it round", iteration letters, compound measures order, vector bolding, 3D trig order and the rest): take each reviewer's written recommendation.
+- **Cloudflare preview builds:** the owner will turn them off.
