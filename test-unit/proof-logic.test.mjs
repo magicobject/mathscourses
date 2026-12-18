@@ -91,7 +91,7 @@ test('warm-up: the keys and the facts behind them', () => {
   assert.ok(implies(POSITIVE_INTEGERS, isMultipleOf(100), isMultipleOf(25)));
   assert.equal(counterexamples(POSITIVE_INTEGERS, isMultipleOf(25), isMultipleOf(100))[0], 25);
   assert.ok(isMultipleOf(25)(50) && !isMultipleOf(100)(50));
-  checkMultipleChoice('converse of &ldquo;if n is a multiple of 100', [
+  checkMultipleChoice('of &ldquo;if n is a multiple of 100', [
     ['If n is a multiple of 25, then n is a multiple of 100', true],
     ['If n is not a multiple of 100', false],
     ['n is a multiple of 100 and n is a multiple of 25', false],
@@ -221,12 +221,12 @@ test('lesson 4: necessary and sufficient conditions', () => {
   assert.match(PAGE, /also true when \{m:x=\}<span class="blank" data-answers="-2">/);
 
   const conditionQuestions = [
-    ['the condition &ldquo;n is a multiple of 8&rdquo;', conditionFor(POSITIVE_INTEGERS, isMultipleOf(8), isMultipleOf(4))],
-    ['the condition {m:x<1}', conditionFor(REALS, (x) => x < 1, (x) => x * x < 1)],
-    ['the condition &ldquo;n is odd&rdquo;', conditionFor(POSITIVE_INTEGERS, isOdd, isPrime)],
-    ['the condition &ldquo;{m:n+3} is even&rdquo;', conditionFor(POSITIVE_INTEGERS, (n) => isEven(n + 3), isOdd)],
-    ['the condition {m:x>0}', conditionFor(REALS, (x) => x > 0, (x) => x ** 3 > 0)],
-    ['the condition &ldquo;{m:n^2} is a multiple of 12&rdquo;', conditionFor(POSITIVE_INTEGERS, (n) => isMultipleOf(12)(n * n), isMultipleOf(6))],
+    ['&ldquo;n is a multiple of 8&rdquo; is &hellip;', conditionFor(POSITIVE_INTEGERS, isMultipleOf(8), isMultipleOf(4))],
+    ['&ldquo;{m:x<1}&rdquo; is &hellip;', conditionFor(REALS, (x) => x < 1, (x) => x * x < 1)],
+    ['&ldquo;n is odd&rdquo; is &hellip;', conditionFor(POSITIVE_INTEGERS, isOdd, isPrime)],
+    ['&ldquo;{m:n+3} is even&rdquo; is &hellip;', conditionFor(POSITIVE_INTEGERS, (n) => isEven(n + 3), isOdd)],
+    ['&ldquo;{m:x>0}&rdquo; is &hellip;', conditionFor(REALS, (x) => x > 0, (x) => x ** 3 > 0)],
+    ['&ldquo;{m:n^2} is a multiple of 12&rdquo; is &hellip;', conditionFor(POSITIVE_INTEGERS, (n) => isMultipleOf(12)(n * n), isMultipleOf(6))],
   ];
   for (const [find, computed] of conditionQuestions) {
     const question = questionWith(find);
@@ -266,8 +266,8 @@ test('lesson 5: for all and there exists', () => {
   checkTypedKey('{m:n^2+2} is not a multiple of 9', smallest((n) => isMultipleOf(9)(n * n + 2)));
   const small = POSITIVE_INTEGERS.slice(0, 60);
   checkMultipleChoice('n and m are positive integers. Which statement is true?', [
-    ['For every n, there is an m with', small.every((n) => small.some((m) => isEven(n + m)))],
-    ['There is an m with', small.some((m) => small.every((n) => isEven(n + m)))],
+    ['For every n, there is an m such that', small.every((n) => small.some((m) => isEven(n + m)))],
+    ['There is an m such that, for every n,', small.some((m) => small.every((n) => isEven(n + m)))],
     ['For every n, {m:n+1} is even', small.every((n) => isEven(n + 1))],
   ]);
   assert.ok(isMultipleOf(7)(21) && 21 % 5 === 1 && isMultipleOf(7)(14) && 14 % 5 !== 1);
@@ -342,9 +342,9 @@ test('exam style', () => {
   const secondTrue = grid.some((y) => grid.every((x) => x * y === 0));
   const thirdTrue = grid.some((y) => grid.every((x) => x + y === 0));
   checkMultipleChoice('Which of these statements is false?', [
-    ['For every x, there is a y with', !firstTrue],
-    ['There is a y with {m:x*y=0}', !secondTrue],
-    ['There is a y with {m:x+y=0}', !thirdTrue],
+    ['For every x, there is a y such that', !firstTrue],
+    ['There is a y such that, for every x, {m:x*y=0}', !secondTrue],
+    ['There is a y such that, for every x, {m:x+y=0}', !thirdTrue],
   ]);
   // the proof question: for every integer tried, n^2 - 6n + 5 even forces n odd, and the identity in the mark scheme holds
   assert.ok(implies(INTEGERS, (n) => isEven(n * n - 6 * n + 5), (n) => !isEven(n)));
