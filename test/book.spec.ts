@@ -10,7 +10,7 @@ const PUBLIC = join(__dirname, '..', 'public');
 const BOOK_CRAWL_PARTS = 8;
 
 test.describe('the GCSE book is public (decision, 27 Nov 2026)', () => {
-  test('the main site reaches it through the Courses page (menu and footer); the sitemap lists it and its answer keys stay noindex', async ({ page }) => {
+  test('the main site reaches it through the Courses page (menu and footer); the sitemap lists it and its answer keys stay noindex', { tag: '@site-links' }, async ({ page }) => {
     for (const sitePage of ALL_PAGES) {
       await page.goto(sitePage.path);
       if (sitePage.path === '/teachers.html') {

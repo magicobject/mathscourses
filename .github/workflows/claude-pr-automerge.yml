@@ -57,6 +57,8 @@ jobs:
     outputs:
       course: ${{ steps.scope.outputs.course }}
       playwright: ${{ steps.scope.outputs.playwright }}
+      shards: ${{ steps.scope.outputs.shards }}
+      main_sha: ${{ steps.main.outputs.sha }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -75,12 +77,32 @@ jobs:
           cat "$RUNNER_TEMP/changed.txt"
           node scripts/test-scope.mjs "$RUNNER_TEMP/changed.txt" | tee -a "$GITHUB_OUTPUT"
 
-  # The browser tests, split twelve ways so they run at the same time (the whole suite outgrew one 20-minute job
-  # in Dec 2026, then four shards: on 8 Dec 2026 one quarter ran past 45 minutes while every test was passing;
-  # then eight: on 15 Dec 2026 one eighth ran past 45 minutes, again with every test passing, after the roadmap
-  # tests added a check per topic page).
-  # Each shard builds the site, then runs its twelfth (fullyParallel, so Playwright splits by test, not by file).
-  # The time limit stays 45 minutes; each shard should now need well under half of it.
+      # Before any test machine starts: a PR that cannot merge is stopped here, in under a minute. (On 17 Dec 2026 a PR
+      # passed every test in 28 minutes and only then failed to merge, with conflicts.) The commit of main found here is
+      # the one every test job below merges in, so all of them test the same thing.
+      - name: Stop now if this PR conflicts with main
+        id: main
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          main_sha=$(git rev-parse origin/main)
+          if ! git merge-tree --write-tree "$main_sha" "$HEAD_SHA" > "$RUNNER_TEMP/merge.txt"; then
+            cat "$RUNNER_TEMP/merge.txt"
+            echo "::error::This PR conflicts with main. Merge main into the branch, settle the conflicts and push; no tests were run."
+            exit 1
+          fi
+          echo "sha=$main_sha" >> "$GITHUB_OUTPUT"
+
+  # The browser tests, shared between up to twelve machines that run at the same time (the whole suite outgrew one
+  # 20-minute job in Dec 2026, then four shards, then eight: each time one shard ran past 45 minutes with every test
+  # passing).
+  # Until 18 Dec 2026 Playwright's own --shard split them, which gives every machine the same number of tests. The
+  # tests are far from equal, so one machine took 3 minutes and another 26, and a PR waits for the slowest. Now each
+  # machine lists the tests in scope and takes its share by how long they take (scripts/shard-plan.mjs, from the
+  # timings in test/support/shard-weights.json), then checks that every test it was given ran.
+  # How many machines is the scope's decision (scripts/test-scope.mjs): twelve, or one for the main site's simple pages.
+  # Each machine tests the PR as it will be once merged: its own commit with the latest main merged in.
   tests:
     needs: scope
     if: needs.scope.outputs.playwright != 'none'
@@ -89,12 +111,19 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+        shard: ${{ fromJSON(needs.scope.outputs.shards) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
           persist-credentials: false
+
+      - name: Merge in the latest main, so the tests see what main will hold after this PR
+        env:
+          MAIN_SHA: ${{ needs.scope.outputs.main_sha }}
+        # Nothing is committed or pushed: the merge only has to be in the files. Git still wants a name before it merges.
+        run: git -c user.name=gate -c user.email=gate@invalid merge --no-commit --no-ff "$MAIN_SHA"
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -114,16 +143,44 @@ jobs:
 
       - run: node scripts/build.mjs
 
-      - name: Browser tests, shard ${{ matrix.shard }} of 12
+      - name: Work out this machine's share of the tests (${{ matrix.shard }} of ${{ strategy.job-total }})
+        id: plan
+        env:
+          SCOPE: ${{ needs.scope.outputs.playwright }}
+          SHARD: ${{ matrix.shard }}
+          SHARDS: ${{ strategy.job-total }}
+        run: |
+          set -euo pipefail
+          if [[ "$SCOPE" == "all" ]]; then filters=(); else read -ra filters <<<"$SCOPE"; fi
+          PLAYWRIGHT_JSON_OUTPUT_NAME="$RUNNER_TEMP/tests-in-scope.json" npx playwright test "${filters[@]}" --list --reporter=json > /dev/null
+          node scripts/shard-plan.mjs "$RUNNER_TEMP/tests-in-scope.json" "$SHARD" "$SHARDS" "$RUNNER_TEMP/planned-count.txt" > "$RUNNER_TEMP/shard-tests.txt"
+          echo "count=$(cat "$RUNNER_TEMP/planned-count.txt")" >> "$GITHUB_OUTPUT"
+
+      # A narrow scope can have fewer tests than machines; a machine with none has nothing to do.
+      - name: Browser tests, share ${{ matrix.shard }} of ${{ strategy.job-total }}
+        if: steps.plan.outputs.count != '0'
         env:
           WM_ALREADY_BUILT: '1'
-          SCOPE: ${{ needs.scope.outputs.playwright }}
-        run: |
-          if [[ "$SCOPE" == "all" ]]; then filters=(); else read -ra filters <<<"$SCOPE"; fi
-          npx playwright test "${filters[@]}" --shard=${{ matrix.shard }}/12
+        run: npx playwright test --test-list="$RUNNER_TEMP/shard-tests.txt"
+
+      # A test list line that matches no test selects nothing and raises no error, so count what ran.
+      - name: Check that every test in the share ran
+        if: steps.plan.outputs.count != '0'
+        run: node scripts/shard-ran-all.mjs "$RUNNER_TEMP/planned-count.txt"
+
+      # How long each spec took on this machine, for scripts/shard-weights.mjs to rebalance the shares from.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() && steps.plan.outputs.count != '0' }}
+        with:
+          name: test-timings-${{ matrix.shard }}
+          path: test-timings/history.jsonl
+          retention-days: 14
+          if-no-files-found: ignore
 
   # The unit tests (they read the built pages), the type check and the security audit.
   unit-and-audit:
+    # After scope, for the commit of main to merge in.
+    needs: scope
     # Every branch of this repo is tested, whatever its name (PR 220, a fix/ branch, once merged with every check skipped).
     if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
@@ -132,7 +189,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
           persist-credentials: false
+
+      - name: Merge in the latest main, so the tests see what main will hold after this PR
+        env:
+          MAIN_SHA: ${{ needs.scope.outputs.main_sha }}
+        # Nothing is committed or pushed: the merge only has to be in the files. Git still wants a name before it merges.
+        run: git -c user.name=gate -c user.email=gate@invalid merge --no-commit --no-ff "$MAIN_SHA"
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:

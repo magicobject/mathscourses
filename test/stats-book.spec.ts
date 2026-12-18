@@ -19,7 +19,7 @@ async function violations(page: import('@playwright/test').Page) {
 }
 
 test.describe('the Statistics book is public: linked from the home, Courses and A-level Pure pages only, indexed, answer keys stay noindex', () => {
-  test('only the home page, the Courses page and the A-level Pure home page link to it, once each, to its hub; the sitemap lists its hub and data page but no answer key', async ({ page }) => {
+  test('only the home page, the Courses page and the A-level Pure home page link to it, once each, to its hub; the sitemap lists its hub and data page but no answer key', { tag: '@site-links' }, async ({ page }) => {
     const toBook = 'a[href*="a-level-statistics"]';
     const linkedFrom: Record<string, string> = { '/index.html': 'courses/a-level-statistics/', '/courses/': 'a-level-statistics/', '/courses/a-level/': '../a-level-statistics/' };
     const otherHubs = ['/courses/', '/courses/gcse/', '/courses/a-level/', '/courses/further-pure/', '/courses/further-statistics/', '/courses/further-mechanics/', '/courses/ks2/', '/courses/ks3/', '/404.html'];

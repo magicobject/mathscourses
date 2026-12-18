@@ -4,8 +4,9 @@
 // 1 Dec 2026: a PR that only touches one course needs a green build for that course; anything shared runs everything.
 //
 // As a command: `node scripts/test-scope.mjs <file-with-changed-paths>` prints one line, `playwright=<args>`,
-// where <args> is `none`, `all`, or the space-separated filters to pass to `playwright test`.
-import { existsSync, readFileSync } from 'node:fs';
+// where <args> is `none`, `all`, or the space-separated filters to pass to `playwright test` (so no filter may
+// contain a space), and a line `shards=[1,2,...]`, the machines the CI gate shares those tests between.
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 const isDoc = (f) => f.startsWith('docs/') || (f.endsWith('.md') && !f.startsWith('public/') && !f.startsWith('src/'));
@@ -30,11 +31,43 @@ const alevelTopicOf = (f) => f.match(/^(?:src\/pages\/courses\/a-level\/|test\/a
 const sharedAlevelSpecs = ['alevel-book', 'alevel-structure', 'alevel-layout', 'alevel-language', 'alevel-mc', 'alevel-key', 'alevel-math-fit'];
 const isGcsePage = (f) => /^src\/pages\/courses\/gcse\/[a-z0-9-]+\.html$/.test(f);
 
+// The simple pages of the main site (the "site" scope, owner decision 18 Dec 2026): a top-level page such as
+// /introduction.html that no course test names. A change to one runs the main site's own specs and the tests tagged
+// @site-links (each course's "which pages link to this course" check, which reads every main page), not the books.
+//   - never simple: the home page and the 404 page (most course specs read them), and the privacy and contact pages
+//     (CLAUDE.md: any change to the contact form runs the whole suite).
+//   - never simple: a page that a spec outside SITE_SPECS names (the Parents and Teachers pages, for example).
+export const SITE_SPECS = ['accessibility-site', 'nav', 'footer', 'not-found', 'page-content', 'no-third-party'];
+export const SITE_LINKS_TAG = '@site-links';
+const neverSimplePages = new Set(['index', '404', 'privacy', 'contact']);
+const topLevelPageOf = (f) => f.match(/^src\/pages\/([a-z0-9-]+)\.html$/)?.[1];
+const isSiteTestFile = (f) => f === 'test/support/pages.ts' || SITE_SPECS.some((spec) => f === `test/${spec}.spec.ts`);
+
+/** The spec files outside SITE_SPECS, as `{ name, text }`, read from test/. A seam for the unit tests. */
+function readOtherSpecs() {
+  if (!existsSync('test')) return [];
+  return readdirSync('test')
+    .filter((name) => name.endsWith('.spec.ts') && !SITE_SPECS.includes(name.replace(/\.spec\.ts$/, '')))
+    .map((name) => ({ name, text: readFileSync(`test/${name}`, 'utf8') }));
+}
+
+/** True when the page (a file name without .html) is one no spec outside SITE_SPECS mentions by name. */
+function isSimplePage(pageName, otherSpecs) {
+  if (neverSimplePages.has(pageName)) return false;
+  // "parents" must not be found inside "parents-homework.html", so the name has to start after a quote or a slash.
+  const namesThePage = new RegExp(`['"\`/]${pageName}\\.html`);
+  return !otherSpecs.some((spec) => namesThePage.test(spec.text));
+}
+
+/** The one Playwright argument that selects the site scope: every test in SITE_SPECS, and every test tagged @site-links. */
+export const sitePlaywrightFilter = `--grep=[\\\\/\\s](${SITE_SPECS.join('|')})[.]spec[.]ts|${SITE_LINKS_TAG}`;
+
 /**
  * @param {string[]} changedFiles paths relative to the repo root
- * @returns {{ course: 'docs' | 'ks2' | 'ks3' | 'alevel' | 'further' | 'stats' | 'gcse' | 'starters' | 'mech' | 'fstats' | 'fmech' | 'all', unitTests: string, playwrightFilters: string[] | 'all' | 'none' }}
+ * @param {{ otherSpecs?: { name: string, text: string }[] }} [options] the specs outside SITE_SPECS (read from test/ when left out)
+ * @returns {{ course: 'docs' | 'ks2' | 'ks3' | 'alevel' | 'further' | 'stats' | 'gcse' | 'starters' | 'mech' | 'fstats' | 'fmech' | 'site' | 'all', unitTests: string, playwrightFilters: string[] | 'all' | 'none' }}
  */
-export function testScopeFor(changedFiles) {
+export function testScopeFor(changedFiles, { otherSpecs = readOtherSpecs() } = {}) {
   const files = changedFiles.map((f) => f.trim().replace(/\\/g, '/')).filter(Boolean);
   const code = files.filter((f) => !isDoc(f));
   if (files.length && code.length === 0) return { course: 'docs', unitTests: '', playwrightFilters: 'none' };
@@ -68,6 +101,10 @@ export function testScopeFor(changedFiles) {
   if (code.length && code.every(isGcsePage)) {
     return { course: 'gcse', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/book.spec.ts', 'test/book-search.spec.ts'] };
   }
+  const hasPage = code.some((f) => topLevelPageOf(f));
+  if (hasPage && code.every((f) => isSiteTestFile(f) || (topLevelPageOf(f) && isSimplePage(topLevelPageOf(f), otherSpecs)))) {
+    return { course: 'site', unitTests: 'test-unit/*.test.mjs', playwrightFilters: [sitePlaywrightFilter] };
+  }
   return { course: 'all', unitTests: 'test-unit/*.test.mjs', playwrightFilters: 'all' };
 }
 
@@ -78,4 +115,8 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const args = Array.isArray(scope.playwrightFilters) ? scope.playwrightFilters.join(' ') : scope.playwrightFilters;
   console.log(`course=${scope.course}`);
   console.log(`playwright=${args}`);
+  // How many machines the CI gate shares the browser tests between (a JSON list for its matrix): the site scope is about
+  // seventy quick tests, so one; every other scope has twelve (a machine left with no tests stops at once).
+  const shardCount = scope.course === 'site' ? 1 : 12;
+  console.log(`shards=${JSON.stringify(Array.from({ length: shardCount }, (_, index) => index + 1))}`);
 }

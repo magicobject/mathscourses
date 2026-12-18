@@ -18,7 +18,7 @@ async function violations(page: import('@playwright/test').Page) {
 }
 
 test.describe('the Mechanics book is linked in, is indexable, and its answer keys stay noindex', () => {
-  test('only the Courses page, the home page and the A-level Pure home page link to it, and the sitemap lists its home page and glossary', async ({ page }) => {
+  test('only the Courses page, the home page and the A-level Pure home page link to it, and the sitemap lists its home page and glossary', { tag: '@site-links' }, async ({ page }) => {
     const toBook = 'a[href*="a-level-mechanics"]';
     const linkingPaths = ['/index.html', '/courses/', '/courses/a-level/'];
     const otherHubs = ['/courses/gcse/', '/courses/a-level-statistics/', '/courses/further-pure/', '/courses/further-statistics/', '/courses/further-mechanics/', '/courses/ks2/', '/courses/ks3/', '/404.html'];

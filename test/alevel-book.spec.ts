@@ -7,7 +7,7 @@ import { ALEVEL_PAGES, ALEVEL_TOPICS } from './support/alevel-pages';
 const PUBLIC = join(__dirname, '..', 'public');
 
 test.describe('the A-level book is public (decision, 9 Dec 2026): linked from the Courses and home pages, indexed, answer keys stay noindex', () => {
-  test('only the Courses page links to it, once, to its home page; the sitemap lists its home page and glossary but no answer key', async ({ page }) => {
+  test('only the Courses page links to it, once, to its home page; the sitemap lists its home page and glossary but no answer key', { tag: '@site-links' }, async ({ page }) => {
     // a-level/ (with the slash), so a link to the Statistics book (a-level-statistics/) is not counted as one to this book
     const toBook = 'a:not([href^="http"])[href*="a-level/"], a:not([href^="http"])[href*="alevel"]';
     for (const sitePage of [...ALL_PAGES, { path: '/404.html' }]) {

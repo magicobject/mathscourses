@@ -35,7 +35,7 @@ async function violations(page: import('@playwright/test').Page) {
 }
 
 test.describe('the Further Mechanics book is public: linked from the home, Courses and A-level Mechanics pages only, indexed, and its answer keys stay noindex', () => {
-  test('only the home page, the Courses page, the A-level Mechanics home page and five A-level Mechanics topic pages link to it, once each, to its home page; the sitemap lists every page of the book', async ({ page }) => {
+  test('only the home page, the Courses page, the A-level Mechanics home page and five A-level Mechanics topic pages link to it, once each, to its home page; the sitemap lists every page of the book', { tag: '@site-links' }, async ({ page }) => {
     const toBook = 'a[href*="further-mechanics"]';
     const goingFurtherTopics = ['newton-second', 'friction', 'moments', 'kinematics-calculus', 'projectiles'];
     const linkedFrom: Record<string, string> = {
