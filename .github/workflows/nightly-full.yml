@@ -9,6 +9,7 @@
 #   the changes merged since the last run that passed, and the run itself goes red.
 # - When a later run passes, it closes that issue.
 # - It never changes code, and it never merges or reverts anything.
+# - Started by hand on another branch, it runs that branch's tests and leaves the issue alone.
 #
 # Its machines upload the same timing files as the gate's, so scripts/shard-weights.mjs can be refreshed from any
 # night's run. docs/ci-gate.md explains the whole scheme in plain English.
@@ -143,10 +144,13 @@ jobs:
   # Says what happened, where the owner will see it: an issue when the night failed, closed again when one passes.
   report:
     needs: [changed, tests, unit-and-audit]
-    if: ${{ !cancelled() && needs.changed.outputs.run == 'true' }}
+    # Only for main: a run started by hand on another branch must not open or close main's issue.
+    # "!= 'false'", not "== 'true'": if the first job itself failed there is no answer, and that is reported too.
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.changed.outputs.run != 'false' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
+      CHANGED_RESULT: ${{ needs.changed.result }}
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
       TESTS_RESULT: ${{ needs.tests.result }}
@@ -160,7 +164,7 @@ jobs:
           set -euo pipefail
           gh label create nightly-full-run --color B60205 --description "The nightly run of the whole suite on main failed" --force
           open_issue=$(gh issue list --label nightly-full-run --state open --limit 1 --json number --jq '.[0].number // ""')
-          if [[ "$TESTS_RESULT" == "success" && "$UNIT_RESULT" == "success" ]]; then
+          if [[ "$CHANGED_RESULT" == "success" && "$TESTS_RESULT" == "success" && "$UNIT_RESULT" == "success" ]]; then
             echo "The whole suite passed on main at $THIS_SHA."
             if [[ -n "$open_issue" ]]; then
               gh issue close "$open_issue" --comment "The whole suite passed on main at $THIS_SHA: $RUN_URL"
@@ -170,6 +174,7 @@ jobs:
           {
             echo "The nightly run of the whole suite failed on main at $THIS_SHA."
             echo
+            echo "- Finding the last night that passed: $CHANGED_RESULT"
             echo "- Browser tests: $TESTS_RESULT"
             echo "- Unit tests, type check and audit: $UNIT_RESULT"
             echo "- The run, with the failing tests: $RUN_URL"

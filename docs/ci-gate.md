@@ -54,6 +54,7 @@ How deeply an affected application is tested (the owner's decision, 18 Dec 2026:
 
 - **In full**, when something of its own changed: one of its pages, its source, or a stylesheet or script that only one or two applications load (`ks2-stickers.mjs` is KS2's; `book-stats.css` belongs to the two statistics books).
 - **The smoke set only**, when its pages are the same as `main`'s and the change reaches it through a file that three or more applications share, such as the book script (`book.mjs`) or the main stylesheet. Its own long tests wait for the nightly run (below).
+- **The main site is the exception:** it is tested in full whenever a changed file reaches it. The files nearly every application loads (the menu script, the main stylesheet) are its own, and its tests are quick.
 
 The whole smoke set runs whenever a change reaches any application, so every application is at least smoke tested. A change to a template that rewrites every course's pages still tests every course in full, because their pages differ.
 
@@ -64,7 +65,7 @@ Which tests belong to an application:
 - a test whose title names one of its pages (this is how the one accessibility check of every book is split);
 - for the main site, the tests tagged `@site-links`, and any test file that names a main-site page, the Courses page or the sitemap.
 
-Test files about no application in particular (the printables, the contact form) run whenever any application is affected or shared source changed.
+Test files about no application in particular (the printables' checks, for example) run whenever any application is affected or shared source changed. The contact form's tests are the main site's.
 
 Two kinds of shared file get their own rule:
 
@@ -113,11 +114,12 @@ Because a PR no longer runs every test, the whole suite runs on `main` every nig
 - If anything fails, it opens an issue labelled `nightly-full-run` (or adds a comment to the open one). The issue links to the run and lists the changes merged since the last night that passed, which is where to look first. The run itself shows red.
 - When a later night passes, it closes the issue.
 - It never changes code, reverts or merges anything. Fixing what it finds is an ordinary PR.
-- It can be started by hand at any time: `gh workflow run nightly-full.yml`.
+- A night that failed runs again the next night, even if `main` has not changed, and adds a comment to the issue, until a night passes.
+- It can be started by hand at any time: `gh workflow run nightly-full.yml`. Started on another branch, it tests that branch and leaves the issue alone.
 
 **What this means in practice.** A fault in one application caused by a change to widely shared code, and too deep for the smoke set to see, can reach the live site and stay there until the next morning's issue. That is the price of faster merges, and the owner accepted it (18 Dec 2026).
 
-**Asking for everything.** For a deep change to shared code (the book script's marking, say), put the label `full-suite` on the PR: the gate then runs every test, as it used to. Adding the label restarts the gate.
+**Asking for everything.** For a deep change to shared code (the book script's marking, say), put the label `full-suite` on the PR: the gate then runs every test, as it used to. Adding the label restarts the gate (taking it off does not; push again or re-add it).
 
 ## How the tests are shared between machines
 

@@ -134,13 +134,14 @@ test('a changed stylesheet or script affects the applications of the pages that 
 test('a changed file that three or more applications share is tested in full nowhere: those applications get the smoke set', () => {
   // the image is loaded by style.css, which every page here but the starters loads
   const sharedImage = affected({ 'images/paper.png': 'new png' }, ['public/images/paper.png']);
-  assert.deepEqual(sharedImage.apps, []);
-  assert.deepEqual(sharedImage.smokeApps, ['ks2', 'ks3', 'site']);
+  // the main site is the exception: the widely shared files (the menu script, the main stylesheet) are its own
+  assert.deepEqual(sharedImage.apps, ['site']);
+  assert.deepEqual(sharedImage.smokeApps, ['ks2', 'ks3']);
   assert.equal(sharedImage.everything, false);
   // an application with a change of its own as well is tested in full, and is not listed twice
   const withKs2Page = affected({ 'images/paper.png': 'new png', 'courses/ks2/index.html': '<p>new</p>' }, ['public/images/paper.png', 'src/pages/courses/ks2/index.html']);
-  assert.deepEqual(withKs2Page.apps, ['ks2']);
-  assert.deepEqual(withKs2Page.smokeApps, ['ks3', 'site']);
+  assert.deepEqual(withKs2Page.apps, ['ks2', 'site']);
+  assert.deepEqual(withKs2Page.smokeApps, ['ks3']);
   // a file only one or two applications load is theirs: no smoke-only application
   assert.deepEqual(affected({ 'js/built/book.mjs': 'export const mark = 2;' }, ['public/js/book.mjs']).smokeApps, []);
   // a change the built site cannot show still runs everything, in full

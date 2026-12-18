@@ -162,8 +162,8 @@ describe('nightly-full.yml', () => {
   test('a failed night opens or adds to an issue and goes red; a night that passes closes the issue', () => {
     const report = job('report');
     assert.match(report, /needs: \[changed, tests, unit-and-audit\]/);
-    assert.match(report, /if: \$\{\{ !cancelled\(\) && needs\.changed\.outputs\.run == 'true' \}\}/, 'it reports even when a test job failed');
-    assert.match(report, /"\$TESTS_RESULT" == "success" && "\$UNIT_RESULT" == "success"/);
+    assert.match(report, /if: \$\{\{ !cancelled\(\) && github\.ref == 'refs\/heads\/main' && needs\.changed\.outputs\.run != 'false' \}\}/, 'it reports even when a job failed, the first one included, and only ever about main');
+    assert.match(report, /"\$CHANGED_RESULT" == "success" && "\$TESTS_RESULT" == "success" && "\$UNIT_RESULT" == "success"/);
     assert.match(report, /gh issue close "\$open_issue"/);
     assert.match(report, /gh issue comment "\$open_issue" --body-file/);
     assert.match(report, /gh issue create --title "Nightly full run failed on main" --label nightly-full-run --body-file/);

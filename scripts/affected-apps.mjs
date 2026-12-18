@@ -13,8 +13,10 @@
 // the other apps"):
 //   - in full: an application whose own files changed (a page, its source), or that is one of only one or two to
 //     load a changed script or stylesheet (ks2-stickers.mjs is KS2's; book-stats.css is the two statistics books');
-//   - the smoke set only (test/smoke.spec.ts): an application whose pages are the same as main's but load a script or
-//     stylesheet that three or more applications share (book.mjs, style.css).
+//   - the smoke set only (test/smoke.spec.ts): a course, the starters or the games, when its pages are the same as
+//     main's but load a script or stylesheet that three or more applications share (book.mjs, style.css);
+//   - the main site is always tested in full when a changed file reaches it: the files most applications share (the
+//     menu script, the main stylesheet) are its own, and its tests are quick.
 // The whole smoke set runs whenever any application is tested, and the whole suite runs on main every night
 // (.github/workflows/nightly-full.yml) to catch what a smoke test cannot.
 //
@@ -54,6 +56,9 @@ const isNarrationRecording = (builtPath) => builtPath.startsWith('audio/book/');
 
 /** A changed script or stylesheet that this many applications load, or fewer, is theirs: they are tested in full. */
 const MOST_APPS_A_FILE_OF_THEIR_OWN_HAS = 2;
+/** The main site's own script and stylesheet (main.js, style.css) are loaded by nearly every application, so a count
+ * cannot tell they are its own: it is tested in full whenever a changed file reaches it. */
+const MAIN_SITE = 'site';
 
 /**
  * @typedef {{ fingerprints: Record<string, string>, references: Record<string, string[]> }} Snapshot
@@ -129,7 +134,7 @@ export function affectedAppsFor({ baseSnapshot, headSnapshot, changedFiles }) {
     if (pages.size === 0 && isNarrationRecording(builtPath)) { narrationChanged = true; continue; }
     if (pages.size === 0 || loadingApps.has(null)) return everythingBecause(`${builtPath} changed, and it is not clear which pages load it`);
     const isTheirOwn = loadingApps.size <= MOST_APPS_A_FILE_OF_THEIR_OWN_HAS;
-    for (const app of loadingApps) (isTheirOwn ? apps : reachedThroughSharedFiles).add(app);
+    for (const app of loadingApps) (isTheirOwn || app === MAIN_SITE ? apps : reachedThroughSharedFiles).add(app);
     reasons.push(`${builtPath} changed: loaded by ${[...loadingApps].sort().join(', ')}${isTheirOwn ? '' : ' (shared: the smoke set for those with no change of their own)'}`);
   }
   if (narrationChanged) reasons.push('narration recordings changed: every spec that names them runs');
