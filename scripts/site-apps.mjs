@@ -40,6 +40,8 @@ const APP_OF_PAGE_LIST = /** @type {Record<string, AppId>} */ ({
 /** The list of the main site's pages. A spec that imports it reads those pages in its tests tagged @site-links. */
 const MAIN_PAGE_LIST = 'pages';
 export const SITE_LINKS_TAG = '@site-links';
+/** The smoke set (test/smoke.spec.ts): a broad, quick check that every application still works at all. */
+export const SMOKE_TAG = '@smoke';
 
 const appsWithFolder = SITE_APPS.filter((app) => app.folder !== null);
 
@@ -154,10 +156,11 @@ export function appsOfTest(test, spec) {
 }
 
 /**
- * The listed tests a selection needs: every test of a changed spec, every test that depends on an affected
- * application, and (when any application is affected) every test of a spec that is about no application in particular.
+ * The listed tests a selection needs: every test of a changed spec, every test that depends on an application tested
+ * in full, every test of a spec that is about no application in particular, and the whole smoke set (so every other
+ * application is at least smoke tested), whenever the change reaches any application at all.
  * @param {{ writtenInFile: string, specFilesToLoad: string[], titlePath: string, tags: string[] }[]} listedTests entries of parseListedTests (scripts/shard-plan.mjs)
- * @param {{ everything: boolean, apps: string[], changedSpecs: string[], sharedSourceChanged: boolean, narrationChanged: boolean }} selection the `selection=` line of scripts/affected-apps.mjs
+ * @param {{ everything: boolean, apps: string[], smokeApps?: string[], changedSpecs: string[], sharedSourceChanged: boolean, narrationChanged: boolean }} selection the `selection=` line of scripts/affected-apps.mjs
  * @param {(specFile: string) => string} readSpecText the source of a spec, by its path relative to test/
  */
 export function testsFor(listedTests, selection, readSpecText) {
@@ -173,6 +176,8 @@ export function testsFor(listedTests, selection, readSpecText) {
     const specFiles = entry.specFilesToLoad.length ? entry.specFilesToLoad : [entry.writtenInFile];
     if (specFiles.some((specFile) => selection.changedSpecs.includes(specFile))) return true;
     const runsSpecsAboutNoApp = affected.size > 0 || selection.sharedSourceChanged;
+    const reachesAnApplication = runsSpecsAboutNoApp || (selection.smokeApps ?? []).length > 0;
+    if (reachesAnApplication && entry.tags.includes(SMOKE_TAG)) return true;
     return specFiles.some((specFile) => {
       const spec = factsOf(specFile);
       if (selection.narrationChanged && spec.readsNarration) return true;

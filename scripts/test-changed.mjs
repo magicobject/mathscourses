@@ -23,7 +23,7 @@
 import { spawnSync, execSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { testScopeFor } from './test-scope.mjs';
+import { SMOKE_SPEC, testScopeFor } from './test-scope.mjs';
 import { isLockAbandoned, releaseLock, takeOverAbandonedLock, tryTakeLock } from './test-lock.mjs';
 import { filtersKey, fingerprintWorkTree, hasAlreadyPassed, passedMarkerPathFor, playwrightRunLockDirFor, recordPassed } from './test-run-state.mjs';
 
@@ -79,7 +79,8 @@ const sh = (cmd) => {
 const scope = testScopeFor(files);
 // No list of changed files at all (git could not say) is treated as a shared change.
 const course = files.length ? scope.course : 'all';
-const filters = course !== 'all' && Array.isArray(scope.playwrightFilters) ? scope.playwrightFilters : QUICK_SPECS;
+// The smoke set runs with the quick specs too (owner decision, 18 Dec 2026): every application is at least smoke tested.
+const filters = course !== 'all' && Array.isArray(scope.playwrightFilters) ? scope.playwrightFilters : [...QUICK_SPECS, SMOKE_SPEC];
 if (course === 'docs') {
   console.log('test:changed: only docs changed, no tests to run.');
   process.exit(0);
