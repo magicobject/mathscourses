@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
-import { ALL_PAGES } from './support/pages';
+import { ALL_PAGES, PAGES_FREE_TO_LINK_TO_COURSES } from './support/pages';
 import { FSTATS_BOOK_PATH, FSTATS_PAGES, FSTATS_TOPICS, FSTATS_TOPIC_DATA } from './support/fstats-pages';
 
 // The Further Statistics book (docs/further-statistics-plan.md, section 10). Since the links stage (batch 12) the home page, the Courses
@@ -18,11 +18,12 @@ async function violations(page: import('@playwright/test').Page) {
 }
 
 test.describe('the Further Statistics book is public: linked from the home, Courses and A-level Statistics pages only, indexed, and its answer keys stay noindex', () => {
-  test('only the home page, the Courses page and the A-level Statistics home page link to it, once each, to its home page; the sitemap lists every page of the book', async ({ page }) => {
+  test('only the home page, the Courses page and the A-level Statistics home page link to it, once each, to its home page; the sitemap lists every page of the book', { tag: '@site-links' }, async ({ page }) => {
     const toBook = 'a[href*="further-statistics"]';
     const linkedFrom: Record<string, string> = { '/index.html': 'courses/further-statistics/', '/courses/': 'further-statistics/', '/courses/a-level-statistics/': '../further-statistics/' };
     const otherHubs = ['/courses/', '/courses/gcse/', '/courses/a-level/', '/courses/a-level-statistics/', '/courses/a-level-mechanics/', '/courses/further-pure/', '/courses/further-mechanics/', '/courses/ks2/', '/courses/ks3/', '/404.html'];
     for (const path of [...ALL_PAGES.map((p) => p.path), ...otherHubs]) {
+      if (PAGES_FREE_TO_LINK_TO_COURSES.includes(path)) continue;
       await page.goto(path);
       const expected = linkedFrom[path];
       await expect(page.locator(toBook), `${path} links to the Further Statistics book`).toHaveCount(expected ? 1 : 0);

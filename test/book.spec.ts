@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { test, expect } from './support/fixtures';
-import { ALL_PAGES } from './support/pages';
+import { ALL_PAGES, PAGES_FREE_TO_LINK_TO_COURSES } from './support/pages';
 import { BOOK_PAGES, BOOK_TOPICS } from './support/book-pages';
 import { ALEVEL_PAGES } from './support/alevel-pages';
 import { inChunks } from './support/chunks';
@@ -10,7 +10,7 @@ const PUBLIC = join(__dirname, '..', 'public');
 const BOOK_CRAWL_PARTS = 8;
 
 test.describe('the GCSE book is public (decision, 27 Nov 2026)', () => {
-  test('the main site reaches it through the Courses page (menu and footer); the sitemap lists it and its answer keys stay noindex', async ({ page }) => {
+  test('the main site reaches it through the Courses page (menu and footer); the sitemap lists it and its answer keys stay noindex', { tag: '@site-links' }, async ({ page }) => {
     for (const sitePage of ALL_PAGES) {
       await page.goto(sitePage.path);
       if (sitePage.path === '/teachers.html') {
@@ -39,6 +39,7 @@ test.describe('the GCSE book is public (decision, 27 Nov 2026)', () => {
         expect(homeLinks).toEqual(['courses/ks2/', 'courses/ks3/', 'courses/gcse/', 'courses/a-level/', 'courses/a-level-statistics/', 'courses/a-level-mechanics/', 'courses/further-pure/', 'courses/further-statistics/', 'courses/further-mechanics/', 'courses/']);
         continue;
       }
+      if (PAGES_FREE_TO_LINK_TO_COURSES.includes(sitePage.path)) continue;
       // the owner's decision (24 Nov 2026): Books (now Courses, 27 Nov 2026) is in the main menu (and so the footer); the GCSE book is one click further on.
       // Every link into the courses goes to the Courses page itself (the menu, the footer and any button): never straight into a course.
       const courseLinks = await page.locator('a[href*="courses"]:not([href^="http"])').evaluateAll((links) => links.map((a) => a.getAttribute('href') ?? ''));

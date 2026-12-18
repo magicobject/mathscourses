@@ -8,8 +8,9 @@ Free online maths courses (KS2, KS3, GCSE and the A-level Pure and Further Pure 
 npm ci            # install exactly what package-lock.json says
 npm run build     # generate public/*.html, robots.txt and _headers from templates/, src/ and site.config.mjs
 npm run serve     # serve public/ locally at http://localhost:4173
-npm test          # build, run the unit tests, then the whole Playwright suite (the full gate, before any push)
-npm run test:quick  # build, the unit tests and a sitewide browser smoke test (nav, footer, 404, page content, no third-party requests, contact): a few minutes, not a replacement for npm test
+npm run test:changed  # build, then the tests your changes need (never the whole browser suite): run this before a push
+npm test          # build, the unit tests, then the whole Playwright suite: about 8,000 tests and two to three hours on a laptop. The CI gate runs it on every PR, on twelve machines; do not run it locally as a matter of course
+npm run test:quick  # build, the unit tests and a sitewide browser smoke test (nav, footer, 404, page content, no third-party requests, contact): a few minutes
 npm run test:ks3:fast  # the KS3 book's fast tier: build, the KS3 unit tests and lints, then one smoke page per year and structure lints over every unit page (docs/ks3-plan.md section 8)
 ```
 
@@ -53,6 +54,8 @@ There is no build number, pre-commit hook, release tag or `/updates` page any mo
 [Playwright](https://playwright.dev) specs in `test/` cover navigation state, 404 handling, and that each page renders its own title/heading/canonical URL (a regression guard — pages once served each other's content by mistake). `test/support/pages.ts` is the shared list of expected page metadata used across specs; add an entry there when adding a new page.
 
 Unit tests in `test-unit/` (Node's built-in runner, `npm run test:unit`) cover the vulnerability watch below and guard the GitHub Actions workflows (actions pinned to commit SHAs, explicit permissions). `npm test` runs them first.
+
+What happens to a pull request on GitHub (which tests run, on how many machines, and when it merges) is explained step by step in [docs/ci-gate.md](docs/ci-gate.md).
 
 ## Vulnerability watch
 

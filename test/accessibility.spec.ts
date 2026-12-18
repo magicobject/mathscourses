@@ -1,6 +1,4 @@
-import AxeBuilder from '@axe-core/playwright';
 import { test, expect } from './support/fixtures';
-import { ALL_PAGES, SELF_PACED_PAGE } from './support/pages';
 import { BOOK_PAGES, LESSON_PAGES } from './support/book-pages';
 import { ALEVEL_PAGES } from './support/alevel-pages';
 import { FURTHER_PAGES } from './support/further-pages';
@@ -9,56 +7,10 @@ import { MECH_PAGES } from './support/mech-pages';
 import { FSTATS_PAGES } from './support/fstats-pages';
 import { FMECH_PAGES } from './support/fmech-pages';
 import { axeTimeoutMs } from './support/axe-timeout';
+import { violations } from './support/axe-violations';
 
-// WCAG 2.1 A and AA rules (colour contrast included). Each page is checked as
-// it loads; the book pages are also checked in their interactive open states.
-const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
-
-async function violations(page: import('@playwright/test').Page, ignore: string[] = []) {
-  const results = await new AxeBuilder({ page }).withTags(TAGS).analyze();
-  return results.violations
-    .filter((v) => !ignore.includes(v.id))
-    .map((v) => `${v.id}: ${v.help} (${v.nodes.length}) ${v.nodes[0]?.target.join(' ')}`);
-}
-
-// KNOWN, NOT FIXED HERE: the main site's pages have two colour-contrast failures
-// that exist in style.css today: the gold ".kicker" labels on the cream sections
-// (about 2.4:1) and the footer's first paragraph (grey on navy). Every other axe
-// rule is enforced on them. Remove this ignore once style.css is fixed (the owner's call:
-// it changes how the live site looks). The book's pages carry their own fixes in
-// book.css and are checked with every rule.
-const MAIN_SITE_KNOWN = ['color-contrast'];
-
-for (const sitePage of [...ALL_PAGES, { path: '/404.html' }]) {
-  test(`${sitePage.path} has no axe violations (colour contrast excepted: see note)`, async ({ page }) => {
-    await page.goto(sitePage.path);
-    expect(await violations(page, MAIN_SITE_KNOWN)).toEqual([]);
-  });
-}
-
-// The self-paced learning page and the Introduction page that links to it, light and dark and at a 320px phone width.
-for (const sitePage of [SELF_PACED_PAGE, { path: '/introduction.html' }]) {
-  test(`${sitePage.path} has no axe violations, light and dark, at 320px wide`, async ({ page }) => {
-    await page.setViewportSize({ width: 320, height: 640 });
-    for (const scheme of ['light', 'dark'] as const) {
-      await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(sitePage.path);
-      expect(await violations(page, MAIN_SITE_KNOWN), `${sitePage.path} ${scheme}`).toEqual([]);
-      expect(await page.evaluate(() => document.documentElement.scrollWidth), `${scheme}: no sideways scroll`).toBeLessThanOrEqual(320);
-    }
-  });
-}
-
-test('the Introduction page links to the self-paced learning page, which shows its photo and credit from this site', async ({ page }) => {
-  await page.goto('/introduction.html');
-  await page.getByRole('link', { name: 'Self-paced learning' }).click();
-  await expect(page).toHaveURL(/\/self-paced-learning\.html$/);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Why self-paced learning is important');
-  const photo = page.getByRole('img', { name: 'Philip Duffy' });
-  await expect(photo).toHaveAttribute('src', 'images/philip-duffy.png');
-  expect(await photo.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(142);
-  await expect(page.getByText('Photo: Nephrolithiasis, CC BY-SA 4.0, via Wikimedia Commons')).toBeVisible();
-});
+// The course books: each page is checked as it loads, and the book pages also in their interactive open states.
+// The main site's pages are in test/accessibility-site.spec.ts.
 
 for (const bookPage of [...BOOK_PAGES, ...ALEVEL_PAGES, ...FURTHER_PAGES, ...STATS_PAGES, ...MECH_PAGES, ...FSTATS_PAGES, ...FMECH_PAGES]) {
   test(`${bookPage.path} has no axe violations`, async ({ page }) => {

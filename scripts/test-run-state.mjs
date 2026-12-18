@@ -67,9 +67,9 @@ export function recordPassed(markerPath, fingerprint, course, filters = '') {
 export const filtersKey = (filters) => [...filters].sort().join(' ');
 
 /**
- * True when this exact state has already passed a run that covered at least this scope: the full suite ('all'), which
- * covers every narrower scope, or the same course with exactly the same Playwright filters (an A-level run's filters
- * depend on which topics changed).
+ * True when this exact state has already passed a run that covered at least this scope: the full suite ('all', from a
+ * whole `npm test` run; test:changed itself never records it), which covers every narrower scope, or the same course
+ * with exactly the same Playwright filters (an A-level run's filters depend on which topics changed).
  */
 export function hasAlreadyPassed(markerPath, fingerprint, course, filters = '') {
   const marker = readPassedMarker(markerPath);
