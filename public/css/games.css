@@ -217,3 +217,24 @@ button:disabled.cd-tile,.cd-over .cd-key:disabled{cursor:not-allowed;}
   .pz-digit,.pz-cc-guess span,.pz-sudoku td{border-color:#000;color:#000;background:none;}
   .pz-sudoku,.pz-sudoku td.pz-box-right,.pz-sudoku td.pz-box-bottom,.pz-rule{border-color:#000;}
 }
+
+/* Reading scales and the logic puzzle. Ink on white; the dashed border marks a wrong choice as it does for the entry boxes. */
+.pz-scales{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 28px;counter-reset:scale;}
+.pz-scales li{counter-increment:scale;color:var(--ink);}
+.pz-scales li::before{content:counter(scale) ".";font-weight:800;color:var(--navy);}
+.pz-scale{margin:4px 0;}
+.pz-scale-svg{display:block;width:100%;height:auto;color:var(--ink);}
+.pz-scales label{display:flex;align-items:center;gap:8px;font-size:1.05rem;}
+.pz-scales input{width:6.5em;box-sizing:border-box;}
+.pz-scales input.pz-wrong{border:3px dashed #8a1f11;}
+.pz-logic{display:grid;gap:10px;margin:12px 0;}
+.pz-logic-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;}
+.pz-logic-row strong{min-width:4.5em;color:var(--navy);font-size:1.1rem;}
+.pz-logic select{font:inherit;font-size:1.05rem;color:var(--ink);background:var(--white);border:2px solid var(--navy-mid);border-radius:6px;min-height:44px;padding:4px 8px;}
+.pz-logic select.pz-wrong{border:3px dashed #8a1f11;background:#fdf1ee;}
+.pz-logic select:focus{outline:3px solid var(--navy);outline-offset:1px;}
+.pz-logic-clues{list-style:decimal;padding-left:1.4em;}
+@media print{
+  .pz-scale-svg{color:#000;}
+  .pz-logic select{border-color:#000;color:#000;background:none;}
+}
