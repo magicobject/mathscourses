@@ -156,7 +156,7 @@ test.describe('Word search', () => {
     await expect(page.locator('.ws-words li')).toHaveCount(12);
     const first = await page.locator('.ws-words li').allTextContents();
     const firstCode = page.url().split('#')[1];
-    expect(firstCode).toMatch(/^mixed-easier-\d+$/);
+    expect(firstCode).toMatch(/^mixed-harder-\d+$/);
     await page.getByRole('button', { name: 'Make a new puzzle' }).click();
     const second = await page.locator('.ws-words li').allTextContents();
     expect(page.url().split('#')[1]).not.toBe(firstCode);
@@ -172,9 +172,9 @@ test.describe('Word search', () => {
     await page.getByLabel('Topic').selectOption('data');
     const words = (await page.locator('.ws-word').allTextContents()).map((text) => text.trim());
     expect(words).toHaveLength(12);
-    expect(page.url()).toContain('#data-easier-');
-    await page.getByLabel('Level').selectOption('harder');
     expect(page.url()).toContain('#data-harder-');
+    await page.getByLabel('Level').selectOption('easier');
+    expect(page.url()).toContain('#data-easier-');
   });
 
   test('dragging across a word finds it, ticks it off and shows what it means, with a link to the glossary', async ({ page }) => {
@@ -191,7 +191,7 @@ test.describe('Word search', () => {
     await expect(page.locator('.ws-status')).toHaveText('Found 0 of 12 words.');
     // Drag from the first letter to the last, as a pupil would.
     // The site scrolls smoothly; switch that off so the cells stay where they were measured.
-    await page.locator('.ws-grid').evaluate((grid) => { document.documentElement.style.scrollBehavior = 'auto'; grid.scrollIntoView({ block: 'start' }); });
+    await page.locator('.ws-grid').evaluate((grid) => { document.documentElement.style.scrollBehavior = 'auto'; grid.scrollIntoView({ block: 'center' }); });
     const startBox = (await cell(target.row, target.column).boundingBox())!;
     const endBox = (await cell(target.last.row, target.last.column).boundingBox())!;
     await page.mouse.move(startBox.x + startBox.width / 2, startBox.y + startBox.height / 2);

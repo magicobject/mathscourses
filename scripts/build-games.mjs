@@ -96,6 +96,12 @@ function renderTargetNumber() {
           ${largeChoices}
         </div>
       </fieldset>
+      <fieldset class="cd-setup">
+        <legend>How long do you want?</legend>
+        <div class="cd-choices">
+          ${[30, 60, 90].map((seconds) => `<label class="cd-choice"><input type="radio" name="seconds" value="${seconds}"${seconds === 60 ? ' checked' : ''}> ${seconds} seconds</label>`).join('\n          ')}
+        </div>
+      </fieldset>
       <p class="cd-buttons">
         <button type="button" class="btn btn-gold cd-start">Start</button>
         <button type="button" class="btn btn-navy cd-sound" aria-pressed="false">Sound on</button>
@@ -111,6 +117,7 @@ function renderTargetNumber() {
         <p class="cd-help">Click the numbers and signs, or type them. Each number can be used once, and every step must make a whole number above zero.</p>
         <label class="cd-label" for="cd-working">Your working</label>
         <input id="cd-working" class="cd-working" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="for example (100 + 6) &times; 4 &minus; 7">
+        <p class="cd-preview" aria-hidden="true"></p>
         <p class="cd-keys">
           ${keys}
           <button type="button" class="btn btn-navy cd-backspace" aria-label="delete the last character">&#9003;</button>
@@ -127,13 +134,13 @@ function renderTargetNumber() {
       <summary>For the teacher: rules and scoring</summary>
       <div>
         <h3>The rules</h3>
-        <p>Choose how many large numbers, then press Start. Six numbers are dealt (large ones from 25, 50, 75 and 100, the rest from two each of 1 to 10) with a target from 101 to 999, and the sixty seconds begin. Only + &minus; &times; &divide; and brackets are allowed. Each number may be used once, and every step must give a whole number above zero, so there are no fractions and no negatives on the way.</p>
+        <p>Choose how many large numbers, then press Start. Six numbers are dealt (large ones from 25, 50, 75 and 100, the rest from two each of 1 to 10) with a target from 101 to 999, and the clock begins (30, 60 or 90 seconds, as you choose). Only + &minus; &times; &divide; and brackets are allowed. Each number may be used once, and every step must give a whole number above zero, so there are no fractions and no negatives on the way.</p>
         <h3>Scoring</h3>
         <p>10 points for the target, 7 for an answer within 5 of it, 5 for within 10, and none for anything further away. When the time is up, the page scores whatever is in the working box. &ldquo;Show a best answer&rdquo; searches every way to combine the numbers and shows the nearest. A target is sometimes impossible.</p>
         <h3>On the board</h3>
         <p>The numbers and clock are large. Leave the working box empty and have the class work on paper, then press Show a best answer.</p>
         <h3>The music</h3>
-        <p>A sixty-second tune made for this site, played by your browser, with a ticking clock and a bell at the end. Sound can be switched off with the Sound button. Browsers only allow sound after a click, so it begins when you press Start.</p>
+        <p>A tune made for this site, as long as the round,, played by your browser, with a ticking clock and a bell at the end. Sound can be switched off with the Sound button. Browsers only allow sound after a click, so it begins when you press Start.</p>
       </div>
     </details>
   </div>
@@ -162,12 +169,13 @@ function renderWordSearch() {
     <div class="ws-game" data-word-search hidden>
       <form class="st-filters ws-options" onsubmit="return false">
         <label>Topic <select name="topic">${topicOptions}</select></label>
-        <label>Level <select name="level"><option value="easier">Easier: forwards</option><option value="harder">Harder: backwards too</option></select></label>
+        <label>Level <select name="level"><option value="easier">Easier: forwards</option><option value="harder" selected>Harder: backwards too</option></select></label>
         <label class="ws-answers"><input type="checkbox" name="answers"> Show the answers</label>
       </form>
       <p class="cd-buttons">
         <button type="button" class="btn btn-gold ws-new">Make a new puzzle</button>
         <button type="button" class="btn btn-navy ws-print">Print this puzzle</button>
+        <button type="button" class="btn btn-navy ws-sound" aria-pressed="false">Sound on</button>
       </p>
       <p class="ws-status" role="status"></p>
       <section class="ws-sheet" aria-labelledby="ws-title">
@@ -175,7 +183,7 @@ function renderWordSearch() {
         <p class="ws-name">Name: ______________________ &nbsp; Date: ______________</p>
         <table class="ws-grid" role="grid" aria-label="Word search: a grid of fourteen rows of fourteen letters" aria-describedby="ws-howto"></table>
         <p id="ws-howto" class="ws-howto">Drag across the letters of a word to select it. With a keyboard, move with the arrow keys, press Enter on the first letter and Enter again on the last. Press a word in the list to see what it means.</p>
-        <h3>Find these words</h3>
+        <h3>Find these words <span class="ws-hover-hint">(hover over or tab to a word to see what it means)</span></h3>
         <ul class="ws-words"></ul>
         <p class="ws-code"></p>
       </section>
@@ -214,6 +222,7 @@ function renderPuzzlePage(puzzle) {
         <button type="button" class="btn btn-navy pz-check">Check</button>
         <button type="button" class="btn btn-navy pz-hint">Hint</button>
         <button type="button" class="btn btn-navy pz-reveal">Show the answer</button>
+        <button type="button" class="btn btn-navy pz-sound" aria-pressed="false">Sound on</button>
         ${puzzle.printable === false ? '' : '<button type="button" class="btn btn-navy pz-print">Print</button>'}
       </p>
       <p class="pz-status" role="status"></p>

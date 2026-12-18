@@ -2506,7 +2506,7 @@ export const GLOSSARY = [
     "term": "Speed",
     "strand": "r",
     "level": "F",
-    "def": "How far something travels in each unit of time. Speed = distance &divide; time.",
+    "def": "How far something travels in each unit of time. Speed = distance &divide; time. Mathematicians treat speed and velocity as different things: speed says only how fast, while velocity is speed in a particular direction. A car doing 60 km/h has a speed of 60 km/h; doing 60 km/h north, it has a velocity of 60 km/h north.",
     "example": [
       "150 km in 2.5 hours is 150 &divide; 2.5 = 60 km/h.",
       "Rearranged: distance = speed &times; time, and time = distance &divide; speed."
