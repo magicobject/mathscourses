@@ -129,8 +129,46 @@ test('a changed stylesheet or script affects the applications of the pages that 
   assert.deepEqual(affected({ 'css/ks2.css': '.ks2 { color: black }' }, ['public/css/ks2.css']).apps, ['ks2']);
   // book.mjs is loaded by the KS3 page, and by the KS2 page through ks2.mjs
   assert.deepEqual(affected({ 'js/built/book.mjs': 'export const mark = 2;' }, ['public/js/book.mjs']).apps, ['ks2', 'ks3']);
+});
+
+test('a changed file that three or more applications share is tested in full nowhere: those applications get the smoke set', () => {
   // the image is loaded by style.css, which every page here but the starters loads
-  assert.deepEqual(affected({ 'images/paper.png': 'new png' }, ['public/images/paper.png']).apps, ['ks2', 'ks3', 'site']);
+  const sharedImage = affected({ 'images/paper.png': 'new png' }, ['public/images/paper.png']);
+  // the main site is the exception: the widely shared files (the menu script, the main stylesheet) are its own
+  assert.deepEqual(sharedImage.apps, ['site']);
+  assert.deepEqual(sharedImage.smokeApps, ['ks2', 'ks3']);
+  assert.equal(sharedImage.everything, false);
+  // an application with a change of its own as well is tested in full, and is not listed twice
+  const withKs2Page = affected({ 'images/paper.png': 'new png', 'courses/ks2/index.html': '<p>new</p>' }, ['public/images/paper.png', 'src/pages/courses/ks2/index.html']);
+  assert.deepEqual(withKs2Page.apps, ['ks2', 'site']);
+  assert.deepEqual(withKs2Page.smokeApps, ['ks3']);
+  // a file only one or two applications load is theirs: no smoke-only application
+  assert.deepEqual(affected({ 'js/built/book.mjs': 'export const mark = 2;' }, ['public/js/book.mjs']).smokeApps, []);
+  // a change the built site cannot show still runs everything, in full
+  const packages = affected({}, ['package-lock.json']);
+  assert.equal(packages.everything, true);
+  assert.deepEqual(packages.smokeApps, []);
+});
+
+test('the whole smoke set runs whenever a change reaches any application, and never for a changed spec alone', () => {
+  const smokeTests = [
+    listed('smoke.spec.ts', '/courses/ks2/ loads with one heading', { tags: ['@smoke'] }),
+    listed('smoke.spec.ts', '/courses/gcse/ loads with one heading', { tags: ['@smoke'] }),
+    listed('ks3-book.spec.ts', 'the Year 7 page links back to KS2'),
+    listed('gcse-book.spec.ts', 'the hub lists every topic'),
+  ];
+  const texts = { 'smoke.spec.ts': "import { SMOKE_SETS } from './support/smoke-pages.mjs';", 'ks3-book.spec.ts': "page.goto('/courses/ks2/')", 'gcse-book.spec.ts': '' };
+  const chosen = (selection) => testsFor(smokeTests, { everything: false, apps: [], smokeApps: [], changedSpecs: [], sharedSourceChanged: false, narrationChanged: false, ...selection }, (specFile) => texts[specFile]).map((entry) => entry.titlePath);
+  const bothSmokeTests = ['/courses/ks2/ loads with one heading', '/courses/gcse/ loads with one heading'];
+  // reached only through shared files: the smoke set, and none of the applications' own tests
+  assert.deepEqual(chosen({ smokeApps: ['ks2', 'ks3', 'gcse'] }), bothSmokeTests);
+  // one application in full: its tests, and the smoke set for the others
+  assert.deepEqual(chosen({ apps: ['ks2'] }), [...bothSmokeTests, 'the Year 7 page links back to KS2']);
+  assert.deepEqual(chosen({ sharedSourceChanged: true }), bothSmokeTests);
+  // a selection written before smokeApps existed still works
+  assert.deepEqual(testsFor(smokeTests, { everything: false, apps: ['gcse'], changedSpecs: [], sharedSourceChanged: false, narrationChanged: false }, (specFile) => texts[specFile]).length, 3);
+  assert.deepEqual(chosen({ changedSpecs: ['ks3-book.spec.ts'] }), ['the Year 7 page links back to KS2']);
+  assert.deepEqual(chosen({}), []);
 });
 
 test('a changed shared file that no page is seen to load runs everything, and so do the security headers', () => {

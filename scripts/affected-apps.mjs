@@ -9,6 +9,17 @@
 // tested. A change the built site cannot show (the Worker, the test tools, the packages, the gate itself) still runs
 // everything.
 //
+// How deeply (owner decision, 18 Dec 2026: "run the application that has changed with full testing and smoke test
+// the other apps"):
+//   - in full: an application whose own files changed (a page, its source), or that is one of only one or two to
+//     load a changed script or stylesheet (ks2-stickers.mjs is KS2's; book-stats.css is the two statistics books');
+//   - the smoke set only (test/smoke.spec.ts): a course, the starters or the games, when its pages are the same as
+//     main's but load a script or stylesheet that three or more applications share (book.mjs, style.css);
+//   - the main site is always tested in full when a changed file reaches it: the files most applications share (the
+//     menu script, the main stylesheet) are its own, and its tests are quick.
+// The whole smoke set runs whenever any application is tested, and the whole suite runs on main every night
+// (.github/workflows/nightly-full.yml) to catch what a smoke test cannot.
+//
 // As a command: `node scripts/affected-apps.mjs <main's snapshot> <the PR's snapshot> <file of changed paths>
 // <Playwright's JSON listing of every test>` prints `selection=`, `playwright=` and `shards=` lines for the gate.
 import { readFileSync } from 'node:fs';
@@ -43,9 +54,17 @@ const isLoadedOnlyWhenAPageNamesIt = (builtPath) => /^(js|css)\//.test(builtPath
  */
 const isNarrationRecording = (builtPath) => builtPath.startsWith('audio/book/');
 
+/** A changed script or stylesheet that this many applications load, or fewer, is theirs: they are tested in full. */
+const MOST_APPS_A_FILE_OF_THEIR_OWN_HAS = 2;
+/** The main site's own script and stylesheet (main.js, style.css) are loaded by nearly every application, so a count
+ * cannot tell they are its own: it is tested in full whenever a changed file reaches it. */
+const MAIN_SITE = 'site';
+
 /**
  * @typedef {{ fingerprints: Record<string, string>, references: Record<string, string[]> }} Snapshot
- * @typedef {{ everything: boolean, apps: string[], changedSpecs: string[], sharedSourceChanged: boolean, narrationChanged: boolean, reasons: string[] }} Selection
+ * @typedef {{ everything: boolean, apps: string[], smokeApps: string[], changedSpecs: string[], sharedSourceChanged: boolean, narrationChanged: boolean, reasons: string[] }} Selection
+ * `apps`: the applications tested in full. `smokeApps`: those a change reaches only through a script or stylesheet
+ * that many applications share; they get the smoke set.
  * `narrationChanged`: a narration recording, their list or their review file changed, so every spec that names them runs.
  * `sharedSourceChanged`: a source file that belongs to no application changed, so the specs that are about no
  * application in particular (the printables, for one) run even when no page differs.
@@ -82,7 +101,7 @@ function referrersIn(snapshot) {
 export function affectedAppsFor({ baseSnapshot, headSnapshot, changedFiles }) {
   const files = changedFiles.map((f) => f.trim().replace(/\\/g, '/')).filter(Boolean);
   const reasons = [];
-  const everythingBecause = (reason) => ({ everything: true, apps: [...ALL_APP_IDS], changedSpecs: [], sharedSourceChanged: true, narrationChanged: true, reasons: [reason] });
+  const everythingBecause = (reason) => ({ everything: true, apps: [...ALL_APP_IDS], smokeApps: [], changedSpecs: [], sharedSourceChanged: true, narrationChanged: true, reasons: [reason] });
 
   const changedSpecs = [];
   const apps = new Set();
@@ -100,6 +119,7 @@ export function affectedAppsFor({ baseSnapshot, headSnapshot, changedFiles }) {
   }
 
   let narrationChanged = false;
+  const reachedThroughSharedFiles = new Set();
   const referrersInHead = referrersIn(headSnapshot);
   const referrersInBase = referrersIn(baseSnapshot);
   const everyBuiltPath = new Set([...Object.keys(baseSnapshot.fingerprints), ...Object.keys(headSnapshot.fingerprints)]);
@@ -113,14 +133,16 @@ export function affectedAppsFor({ baseSnapshot, headSnapshot, changedFiles }) {
     if (pages.size === 0 && isLoadedOnlyWhenAPageNamesIt(builtPath)) { reasons.push(`${builtPath} changed: no page loads it`); continue; }
     if (pages.size === 0 && isNarrationRecording(builtPath)) { narrationChanged = true; continue; }
     if (pages.size === 0 || loadingApps.has(null)) return everythingBecause(`${builtPath} changed, and it is not clear which pages load it`);
-    for (const app of loadingApps) apps.add(app);
-    reasons.push(`${builtPath} changed: loaded by ${[...loadingApps].sort().join(', ')}`);
+    const isTheirOwn = loadingApps.size <= MOST_APPS_A_FILE_OF_THEIR_OWN_HAS;
+    for (const app of loadingApps) (isTheirOwn || app === MAIN_SITE ? apps : reachedThroughSharedFiles).add(app);
+    reasons.push(`${builtPath} changed: loaded by ${[...loadingApps].sort().join(', ')}${isTheirOwn ? '' : ' (shared: the smoke set for those with no change of their own)'}`);
   }
   if (narrationChanged) reasons.push('narration recordings changed: every spec that names them runs');
   reasons.unshift(`${changedBuiltPaths.length} built file(s) differ from main's`);
   if (changedSpecs.length) reasons.push(`changed specs, run whole: ${changedSpecs.join(', ')}`);
   const everything = ALL_APP_IDS.every((id) => apps.has(id));
-  return { everything, apps: ALL_APP_IDS.filter((id) => apps.has(id)), changedSpecs: changedSpecs.sort(), sharedSourceChanged, narrationChanged, reasons };
+  const smokeApps = ALL_APP_IDS.filter((id) => reachedThroughSharedFiles.has(id) && !apps.has(id));
+  return { everything, apps: ALL_APP_IDS.filter((id) => apps.has(id)), smokeApps, changedSpecs: changedSpecs.sort(), sharedSourceChanged, narrationChanged, reasons };
 }
 
 /** The gate aims for a machine to spend about this long on its share (two tests run at a time on each machine). */
@@ -148,8 +170,9 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const weights = readJson(new URL('../test/support/shard-weights.json', import.meta.url));
   const shardCount = shardCountFor(tests, weights.msPerTest);
   for (const reason of selection.reasons) console.error(`affected-apps: ${reason}`);
-  console.error(`affected-apps: ${selection.everything ? 'every application' : selection.apps.join(', ') || 'no application'}; ${testCount} of ${listedTests.reduce((sum, entry) => sum + entry.testCount, 0)} browser tests, on ${shardCount} machine(s).`);
-  console.log(`selection=${JSON.stringify({ everything: selection.everything, apps: selection.apps, changedSpecs: selection.changedSpecs, sharedSourceChanged: selection.sharedSourceChanged, narrationChanged: selection.narrationChanged })}`);
+  if (selection.smokeApps.length) console.error(`affected-apps: the smoke set only for ${selection.smokeApps.join(', ')}`);
+  console.error(`affected-apps: in full: ${selection.everything ? 'every application' : selection.apps.join(', ') || 'no application'}; ${testCount} of ${listedTests.reduce((sum, entry) => sum + entry.testCount, 0)} browser tests, on ${shardCount} machine(s).`);
+  console.log(`selection=${JSON.stringify({ everything: selection.everything, apps: selection.apps, smokeApps: selection.smokeApps, changedSpecs: selection.changedSpecs, sharedSourceChanged: selection.sharedSourceChanged, narrationChanged: selection.narrationChanged })}`);
   console.log(`playwright=${testCount === 0 ? 'none' : 'all'}`);
   console.log(`shards=${JSON.stringify(Array.from({ length: shardCount }, (_, index) => index + 1))}`);
 }

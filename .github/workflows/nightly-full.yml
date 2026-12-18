@@ -1,0 +1,198 @@
+# The whole browser suite, on main, every night (owner decision, 18 Dec 2026).
+#
+# The PR gate (claude-pr-automerge.yml) no longer runs every test for every change: it tests in full only the
+# applications a change touches, and gives the rest the smoke set. This run is what catches anything that slips
+# through: every browser test, the unit tests, the type check and the audit, against main as it stands.
+#
+# - It does nothing on a night when main has not changed since the last run that passed.
+# - If anything fails, it opens an issue labelled `nightly-full-run` (or adds to the open one) naming the run and
+#   the changes merged since the last run that passed, and the run itself goes red.
+# - When a later run passes, it closes that issue.
+# - It never changes code, and it never merges or reverts anything.
+# - Started by hand on another branch, it runs that branch's tests and leaves the issue alone.
+#
+# Its machines upload the same timing files as the gate's, so scripts/shard-weights.mjs can be refreshed from any
+# night's run. docs/ci-gate.md explains the whole scheme in plain English.
+#
+# Actions are pinned to exact commits, not tags. Dependabot (.github/dependabot.yml) proposes updates to these pins.
+name: Nightly full run
+
+on:
+  schedule:
+    - cron: '41 2 * * *'   # 02:41 UTC every night; off the hour to avoid GitHub's busiest minute
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+  issues: write
+
+concurrency:
+  group: nightly-full
+  cancel-in-progress: false
+
+jobs:
+  # Has main changed since the last night that passed? A run started by hand always runs.
+  changed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+      last_green: ${{ steps.check.outputs.last_green }}
+    steps:
+      - name: Find the last commit of main that passed this run
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          EVENT: ${{ github.event_name }}
+          THIS_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          last_green=$(gh run list --workflow nightly-full.yml --branch main --status success --limit 1 --json headSha --jq '.[0].headSha // ""')
+          echo "last_green=$last_green" >> "$GITHUB_OUTPUT"
+          if [[ "$EVENT" == "schedule" && "$last_green" == "$THIS_SHA" ]]; then
+            echo "main has not changed since the last run that passed ($THIS_SHA): nothing to do."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  # Every browser test, shared between twelve machines by how long they take, exactly as the gate shares them.
+  tests:
+    needs: changed
+    if: needs.changed.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          cache: npm
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - run: npm ci
+
+      - run: npx playwright install --with-deps chromium
+
+      - run: node scripts/build.mjs
+
+      - name: Work out this machine's share of the tests (${{ matrix.shard }} of ${{ strategy.job-total }})
+        env:
+          SHARD: ${{ matrix.shard }}
+          SHARDS: ${{ strategy.job-total }}
+        run: |
+          set -euo pipefail
+          PLAYWRIGHT_JSON_OUTPUT_NAME="$RUNNER_TEMP/every-test.json" npx playwright test --list --reporter=json > /dev/null
+          node scripts/shard-plan.mjs "$RUNNER_TEMP/every-test.json" "$SHARD" "$SHARDS" "$RUNNER_TEMP/planned-count.txt" > "$RUNNER_TEMP/shard-tests.txt"
+
+      - name: Browser tests, share ${{ matrix.shard }} of ${{ strategy.job-total }}
+        env:
+          WM_ALREADY_BUILT: '1'
+        run: npx playwright test --test-list="$RUNNER_TEMP/shard-tests.txt"
+
+      # A test list line that matches no test selects nothing and raises no error, so count what ran.
+      - name: Check that every test in the share ran
+        run: node scripts/shard-ran-all.mjs "$RUNNER_TEMP/planned-count.txt"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ !cancelled() }}
+        with:
+          name: test-timings-${{ matrix.shard }}
+          path: test-timings/history.jsonl
+          retention-days: 14
+          if-no-files-found: ignore
+
+  unit-and-audit:
+    needs: changed
+    if: needs.changed.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          cache: npm
+
+      - run: npm ci
+
+      - run: node scripts/build.mjs
+
+      - name: Unit tests
+        run: npm run test:unit
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Security audit
+        run: npm audit --omit=dev
+
+  # Says what happened, where the owner will see it: an issue when the night failed, closed again when one passes.
+  report:
+    needs: [changed, tests, unit-and-audit]
+    # Only for main: a run started by hand on another branch must not open or close main's issue.
+    # "!= 'false'", not "== 'true'": if the first job itself failed there is no answer, and that is reported too.
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.changed.outputs.run != 'false' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      CHANGED_RESULT: ${{ needs.changed.result }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TESTS_RESULT: ${{ needs.tests.result }}
+      UNIT_RESULT: ${{ needs.unit-and-audit.result }}
+      LAST_GREEN: ${{ needs.changed.outputs.last_green }}
+      THIS_SHA: ${{ github.sha }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - name: Open, add to or close the issue
+        run: |
+          set -euo pipefail
+          gh label create nightly-full-run --color B60205 --description "The nightly run of the whole suite on main failed" --force
+          open_issue=$(gh issue list --label nightly-full-run --state open --limit 1 --json number --jq '.[0].number // ""')
+          if [[ "$CHANGED_RESULT" == "success" && "$TESTS_RESULT" == "success" && "$UNIT_RESULT" == "success" ]]; then
+            echo "The whole suite passed on main at $THIS_SHA."
+            if [[ -n "$open_issue" ]]; then
+              gh issue close "$open_issue" --comment "The whole suite passed on main at $THIS_SHA: $RUN_URL"
+            fi
+            exit 0
+          fi
+          {
+            echo "The nightly run of the whole suite failed on main at $THIS_SHA."
+            echo
+            echo "- Finding the last night that passed: $CHANGED_RESULT"
+            echo "- Browser tests: $TESTS_RESULT"
+            echo "- Unit tests, type check and audit: $UNIT_RESULT"
+            echo "- The run, with the failing tests: $RUN_URL"
+            echo
+            if [[ -n "$LAST_GREEN" ]]; then
+              echo "Merged since the last night that passed ($LAST_GREEN):"
+              echo
+              # The first line of each commit message, as text: nothing in it is run.
+              gh api "repos/$GH_REPO/compare/$LAST_GREEN...$THIS_SHA" --jq '.commits[] | "- " + (.commit.message | split("\n")[0])' || echo "- (the list could not be read)"
+            else
+              echo "No earlier night has passed yet, so there is no list of changes to point at."
+            fi
+            echo
+            echo "The PR gate tests in full only the applications a change touches, so a failure here is most likely in one of the changes above, in an application that change reached through shared code. @magicobject"
+          } > "$RUNNER_TEMP/report.md"
+          if [[ -n "$open_issue" ]]; then
+            gh issue comment "$open_issue" --body-file "$RUNNER_TEMP/report.md"
+          else
+            gh issue create --title "Nightly full run failed on main" --label nightly-full-run --body-file "$RUNNER_TEMP/report.md"
+          fi
+          exit 1

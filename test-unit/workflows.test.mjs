@@ -88,7 +88,7 @@ describe('claude-pr-automerge.yml', () => {
 
   test('when the file names say "everything", scope compares the built PR with built main and hands the choice of applications to every test machine', () => {
     const scope = jobText('scope');
-    assert.match(scope, /id: compare\n\s+if: steps\.scope\.outputs\.playwright == 'all'/);
+    assert.match(scope, /id: compare\n\s+if: steps\.scope\.outputs\.playwright == 'all' && !contains\(github\.event\.pull_request\.labels\.\*\.name, 'full-suite'\)/);
     assert.match(scope, /WM_BUILD_ID: compare/, 'both builds use one build id, or every page would differ');
     assert.match(scope, /merge --no-commit --no-ff "\$MAIN_SHA"/, 'the PR is compared as it will be once merged');
     assert.match(scope, /node scripts\/built-site-snapshot\.mjs public /);
@@ -104,5 +104,71 @@ describe('claude-pr-automerge.yml', () => {
     const gate = jobText('gate');
     assert.match(gate, /needs: \[scope, tests, unit-and-audit\]/);
     assert.match(gate, /if: \$\{\{ !cancelled\(\) \}\}/);
+  });
+});
+
+describe('the full-suite label', () => {
+  const text = readFileSync(join(dir, 'claude-pr-automerge.yml'), 'utf8').replace(/\r\n/g, '\n');
+  test('a PR that carries it runs every test on twelve machines, and the comparison does not narrow it', () => {
+    assert.match(text, /FULL_SUITE: \$\{\{ contains\(github\.event\.pull_request\.labels\.\*\.name, 'full-suite'\) \}\}/);
+    assert.match(text, /if \[\[ "\$FULL_SUITE" == "true" \]\]; then\n[^\n]*\n\s+printf 'course=all\\nplaywright=all\\nshards=\[1,2,3,4,5,6,7,8,9,10,11,12\]\\n' \| tee -a "\$GITHUB_OUTPUT"/);
+    assert.match(text, /types: \[opened, synchronize, reopened, labeled\]/, 'adding the label starts the gate again');
+  });
+});
+
+describe('nightly-full.yml', () => {
+  const text = readFileSync(join(dir, 'nightly-full.yml'), 'utf8').replace(/\r\n/g, '\n');
+  const job = (name) => text.slice(text.indexOf(`\n  ${name}:\n`)).split(/\n  [a-z-]+:\n/)[1];
+
+  test('runs every night and can be run on demand, on main only', () => {
+    assert.match(text, /schedule:\s*\n\s*-\s*cron:\s*'\d+ \d+ \* \* \*'/);
+    assert.match(text, /workflow_dispatch:/);
+    assert.doesNotMatch(text, /pull_request/);
+  });
+
+  test('can read the code and past runs and write issues, nothing more: it never changes code or merges', () => {
+    assert.match(text, /permissions:\n  contents: read\n  actions: read\n  issues: write\n\n/);
+    assert.doesNotMatch(text, /contents: write|pull-requests: write|gh pr merge|git push|git revert/);
+    assert.doesNotMatch(text, /persist-credentials: true/);
+    assert.equal(text.split('persist-credentials: false').length - 1, text.split('actions/checkout@').length - 1, 'every checkout drops its credentials');
+  });
+
+  test('skips a night when main has not changed since the last run that passed', () => {
+    const changed = job('changed');
+    assert.match(changed, /gh run list --workflow nightly-full\.yml --branch main --status success --limit 1/);
+    assert.match(changed, /"\$EVENT" == "schedule" && "\$last_green" == "\$THIS_SHA"/, 'a run started by hand always runs');
+    assert.match(job('tests'), /needs: changed\n\s+if: needs\.changed\.outputs\.run == 'true'/);
+  });
+
+  test('runs every browser test on twelve machines, shared by the plan with no selection, and checks all of them ran', () => {
+    const tests = job('tests');
+    assert.match(tests, /shard: \[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12\]/);
+    assert.match(tests, /fail-fast: false/);
+    assert.match(tests, /npx playwright test --list --reporter=json/);
+    assert.match(tests, /node scripts\/shard-plan\.mjs "\$RUNNER_TEMP\/every-test\.json" "\$SHARD" "\$SHARDS"/);
+    assert.doesNotMatch(text, /TEST_SELECTION/, 'nothing narrows the nightly run');
+    assert.match(tests, /npx playwright test --test-list="\$RUNNER_TEMP\/shard-tests\.txt"/);
+    assert.match(tests, /node scripts\/shard-ran-all\.mjs/);
+    assert.match(tests, /name: test-timings-\$\{\{ matrix\.shard \}\}/, 'the timings can refresh the shard weights');
+  });
+
+  test('runs the unit tests, the type check and the audit too', () => {
+    const unit = job('unit-and-audit');
+    assert.match(unit, /npm run test:unit/);
+    assert.match(unit, /npm run typecheck/);
+    assert.match(unit, /npm audit --omit=dev/);
+  });
+
+  test('a failed night opens or adds to an issue and goes red; a night that passes closes the issue', () => {
+    const report = job('report');
+    assert.match(report, /needs: \[changed, tests, unit-and-audit\]/);
+    assert.match(report, /if: \$\{\{ !cancelled\(\) && github\.ref == 'refs\/heads\/main' && needs\.changed\.outputs\.run != 'false' \}\}/, 'it reports even when a job failed, the first one included, and only ever about main');
+    assert.match(report, /"\$CHANGED_RESULT" == "success" && "\$TESTS_RESULT" == "success" && "\$UNIT_RESULT" == "success"/);
+    assert.match(report, /gh issue close "\$open_issue"/);
+    assert.match(report, /gh issue comment "\$open_issue" --body-file/);
+    assert.match(report, /gh issue create --title "Nightly full run failed on main" --label nightly-full-run --body-file/);
+    assert.match(report, /\n\s+exit 1\n?$/, 'the run itself is red when the night failed');
+    // nothing from a commit message or the event is written into the script itself
+    assert.doesNotMatch(report.slice(report.indexOf('run: |')), /\$\{\{/);
   });
 });

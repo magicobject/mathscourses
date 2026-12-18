@@ -38,6 +38,10 @@ const isGcsePage = (f) => /^src\/pages\/courses\/gcse\/[a-z0-9-]+\.html$/.test(f
 //     (CLAUDE.md: any change to the contact form runs the whole suite).
 //   - never simple: a page that a spec outside SITE_SPECS names (the Parents and Teachers pages, for example).
 export const SITE_SPECS = ['accessibility-site', 'nav', 'footer', 'not-found', 'page-content', 'no-third-party'];
+/** The smoke set (owner decision, 18 Dec 2026): it runs with every scope that runs browser tests, so a change to one
+ * application still smoke tests the others. */
+export const SMOKE_SPEC = 'test/smoke.spec.ts';
+export const SMOKE_TAG = '@smoke';
 export const SITE_LINKS_TAG = '@site-links';
 const neverSimplePages = new Set(['index', '404', 'privacy', 'contact']);
 const topLevelPageOf = (f) => f.match(/^src\/pages\/([a-z0-9-]+)\.html$/)?.[1];
@@ -59,8 +63,8 @@ function isSimplePage(pageName, otherSpecs) {
   return !otherSpecs.some((spec) => namesThePage.test(spec.text));
 }
 
-/** The one Playwright argument that selects the site scope: every test in SITE_SPECS, and every test tagged @site-links. */
-export const sitePlaywrightFilter = `--grep=[\\\\/\\s](${SITE_SPECS.join('|')})[.]spec[.]ts|${SITE_LINKS_TAG}`;
+/** The one Playwright argument that selects the site scope: every test in SITE_SPECS, every test tagged @site-links, and the smoke set. */
+export const sitePlaywrightFilter = `--grep=[\\\\/\\s](${SITE_SPECS.join('|')})[.]spec[.]ts|${SITE_LINKS_TAG}|${SMOKE_TAG}`;
 
 /**
  * @param {string[]} changedFiles paths relative to the repo root
@@ -71,35 +75,35 @@ export function testScopeFor(changedFiles, { otherSpecs = readOtherSpecs() } = {
   const files = changedFiles.map((f) => f.trim().replace(/\\/g, '/')).filter(Boolean);
   const code = files.filter((f) => !isDoc(f));
   if (files.length && code.length === 0) return { course: 'docs', unitTests: '', playwrightFilters: 'none' };
-  if (code.length && code.every(isKs2)) return { course: 'ks2', unitTests: 'test-unit/ks2.test.mjs', playwrightFilters: ['ks2'] };
-  if (code.length && code.every(isKs3)) return { course: 'ks3', unitTests: 'test-unit/ks3*.test.mjs', playwrightFilters: ['ks3'] };
+  if (code.length && code.every(isKs2)) return { course: 'ks2', unitTests: 'test-unit/ks2.test.mjs', playwrightFilters: ['ks2', SMOKE_SPEC] };
+  if (code.length && code.every(isKs3)) return { course: 'ks3', unitTests: 'test-unit/ks3*.test.mjs', playwrightFilters: ['ks3', SMOKE_SPEC] };
   if (code.length && code.every(isFurther)) {
-    return { course: 'further', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/further-'] };
+    return { course: 'further', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/further-', SMOKE_SPEC] };
   }
   if (code.length && code.every(isStats)) {
-    return { course: 'stats', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/stats-'] };
+    return { course: 'stats', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/stats-', SMOKE_SPEC] };
   }
   if (code.length && code.every(isFstats)) {
-    return { course: 'fstats', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/fstats-'] };
+    return { course: 'fstats', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/fstats-', SMOKE_SPEC] };
   }
   if (code.length && code.every(isFmech)) {
-    return { course: 'fmech', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/fmech-'] };
+    return { course: 'fmech', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/fmech-', SMOKE_SPEC] };
   }
   if (code.length && code.every(isMech)) {
-    return { course: 'mech', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/mech-'] };
+    return { course: 'mech', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/mech-', SMOKE_SPEC] };
   }
   if (code.length && code.every(isStarters)) {
-    return { course: 'starters', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/starters.spec.ts'] };
+    return { course: 'starters', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/starters.spec.ts', SMOKE_SPEC] };
   }
   if (code.length && code.every((f) => alevelTopicOf(f))) {
     const topicSpecs = [...new Set(code.map(alevelTopicOf))]
       .map((topic) => `alevel-${topic}`)
       .filter((spec) => existsSync(`test/${spec}.spec.ts`));
     const specs = [...new Set([...topicSpecs, ...sharedAlevelSpecs])];
-    return { course: 'alevel', unitTests: 'test-unit/*.test.mjs', playwrightFilters: specs.map((spec) => `test/${spec}.spec.ts`) };
+    return { course: 'alevel', unitTests: 'test-unit/*.test.mjs', playwrightFilters: [...specs.map((spec) => `test/${spec}.spec.ts`), SMOKE_SPEC] };
   }
   if (code.length && code.every(isGcsePage)) {
-    return { course: 'gcse', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/book.spec.ts', 'test/book-search.spec.ts'] };
+    return { course: 'gcse', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/book.spec.ts', 'test/book-search.spec.ts', SMOKE_SPEC] };
   }
   const hasPage = code.some((f) => topLevelPageOf(f));
   if (hasPage && code.every((f) => isSiteTestFile(f) || (topLevelPageOf(f) && isSimplePage(topLevelPageOf(f), otherSpecs)))) {

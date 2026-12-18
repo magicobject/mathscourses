@@ -2,9 +2,9 @@
 // that course's tests; anything shared runs everything; docs run nothing.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { SITE_LINKS_TAG, SITE_SPECS, sitePlaywrightFilter, testScopeFor } from '../scripts/test-scope.mjs';
+import { SITE_LINKS_TAG, SITE_SPECS, SMOKE_SPEC, sitePlaywrightFilter, testScopeFor } from '../scripts/test-scope.mjs';
 
 test('docs and Markdown only: no browser tests', () => {
   assert.deepEqual(testScopeFor(['docs/further-pure-plan.md', 'README.md']), { course: 'docs', unitTests: '', playwrightFilters: 'none' });
@@ -17,7 +17,7 @@ test('KS2-only and KS3-only changes run that course\'s tests', () => {
 
 test('the KS3 fast tier and its lints are KS3 files: they run the KS3 unit tests (including the lints) and the KS3 browser specs, nothing more', () => {
   const files = ['test/ks3-fast.spec.ts', 'test/support/ks3-pages.ts', 'test-unit/ks3-lints.test.mjs', 'test-unit/ks3-lints-known.json', 'test-unit/support/ks3-lints.mjs', 'src/book/ks3/units/y7-ready/page.html'];
-  assert.deepEqual(testScopeFor(files), { course: 'ks3', unitTests: 'test-unit/ks3*.test.mjs', playwrightFilters: ['ks3'] });
+  assert.deepEqual(testScopeFor(files), { course: 'ks3', unitTests: 'test-unit/ks3*.test.mjs', playwrightFilters: ['ks3', SMOKE_SPEC] });
 });
 
 test('the Playwright config and the package scripts are shared, so they run everything', () => {
@@ -28,7 +28,7 @@ test('the Playwright config and the package scripts are shared, so they run ever
 test('a GCSE topic page alone runs the GCSE book specs', () => {
   const scope = testScopeFor(['src/pages/courses/gcse/fractions.html']);
   assert.equal(scope.course, 'gcse');
-  assert.deepEqual(scope.playwrightFilters, ['test/book.spec.ts', 'test/book-search.spec.ts']);
+  assert.deepEqual(scope.playwrightFilters, ['test/book.spec.ts', 'test/book-search.spec.ts', SMOKE_SPEC]);
 });
 
 test('A-level topic pages run their own spec and the shared A-level specs', () => {
@@ -45,12 +45,12 @@ test('Further Pure-only changes run the Further Pure book spec and nothing else'
     ['public/css/book-further.css', 'test/further-book.spec.ts', 'test/support/further-pages.ts', 'test-unit/further.test.mjs'],
     ['src/book/further/glossary.mjs', 'docs/further-pure-plan.md'],
   ]) {
-    assert.deepEqual(testScopeFor(files), { course: 'further', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/further-'] }, files.join(', '));
+    assert.deepEqual(testScopeFor(files), { course: 'further', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/further-', SMOKE_SPEC] }, files.join(', '));
   }
 });
 
 test('every Further Pure spec is in scope, not only the book spec', () => {
-  assert.deepEqual(testScopeFor(['test/further-structure.spec.ts']).playwrightFilters, ['test/further-']);
+  assert.deepEqual(testScopeFor(['test/further-structure.spec.ts']).playwrightFilters, ['test/further-', SMOKE_SPEC]);
 });
 
 test('shared engine files, even with Further Pure files beside them, run everything', () => {
@@ -73,7 +73,7 @@ test('Statistics-only changes run the Statistics specs and nothing else', () => 
     ['test/stats-book.spec.ts', 'test/support/stats-pages.ts', 'test-unit/stats.test.mjs', 'test-unit/stats-figures.test.mjs'],
     ['src/book/stats/glossary.mjs', 'docs/alevel-statistics-plan.md'],
   ]) {
-    assert.deepEqual(testScopeFor(files), { course: 'stats', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/stats-'] }, files.join(', '));
+    assert.deepEqual(testScopeFor(files), { course: 'stats', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/stats-', SMOKE_SPEC] }, files.join(', '));
   }
 });
 
@@ -98,7 +98,7 @@ test('Further Statistics-only changes run the Further Statistics specs and nothi
     ['public/css/book-fstats.css', 'test/fstats-book.spec.ts', 'test/support/fstats-pages.ts', 'test/support/fstats-figure-samples.mjs', 'test-unit/fstats.test.mjs', 'test-unit/fstats-poisson.test.mjs', 'test-unit/support/fstats-page-source.mjs'],
     ['src/book/fstats/glossary.mjs', 'docs/further-statistics-plan.md'],
   ]) {
-    assert.deepEqual(testScopeFor(files), { course: 'fstats', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/fstats-'] }, files.join(', '));
+    assert.deepEqual(testScopeFor(files), { course: 'fstats', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/fstats-', SMOKE_SPEC] }, files.join(', '));
   }
 });
 
@@ -119,7 +119,7 @@ test('Mechanics-only changes run the Mechanics specs and nothing else', () => {
     ['test/mech-book.spec.ts', 'test/support/mech-pages.ts', 'test/support/mech-figure-samples.mjs', 'test-unit/mech.test.mjs', 'test-unit/mech-figures.test.mjs'],
     ['src/book/mech/glossary.mjs', 'docs/alevel-mechanics-plan.md'],
   ]) {
-    assert.deepEqual(testScopeFor(files), { course: 'mech', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/mech-'] }, files.join(', '));
+    assert.deepEqual(testScopeFor(files), { course: 'mech', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/mech-', SMOKE_SPEC] }, files.join(', '));
   }
 });
 
@@ -144,7 +144,7 @@ test('Further Mechanics-only changes run the Further Mechanics specs and nothing
     ['public/css/book-fmech.css', 'test/fmech-book.spec.ts', 'test/support/fmech-pages.ts', 'test/support/fmech-figure-samples.mjs', 'test-unit/fmech.test.mjs', 'test-unit/fmech-power.test.mjs', 'test-unit/support/fmech-page-source.mjs'],
     ['src/book/fmech/glossary.mjs', 'docs/further-mechanics-plan.md'],
   ]) {
-    assert.deepEqual(testScopeFor(files), { course: 'fmech', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/fmech-'] }, files.join(', '));
+    assert.deepEqual(testScopeFor(files), { course: 'fmech', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/fmech-', SMOKE_SPEC] }, files.join(', '));
   }
 });
 
@@ -163,7 +163,7 @@ test('an empty change list runs everything', () => {
 test('lesson starter files alone run the starters spec; with a shared file they run everything', () => {
   const scope = testScopeFor(['src/starters/content/nature.mjs', 'src/starters/calendar.mjs', 'public/js/starters.mjs', 'test/starters.spec.ts']);
   assert.equal(scope.course, 'starters');
-  assert.deepEqual(scope.playwrightFilters, ['test/starters.spec.ts']);
+  assert.deepEqual(scope.playwrightFilters, ['test/starters.spec.ts', SMOKE_SPEC]);
   assert.equal(testScopeFor(['src/starters/calendar.mjs', 'scripts/page-shell.mjs']).playwrightFilters, 'all');
   assert.equal(testScopeFor(['src/starters/calendar.mjs', 'src/pages/teachers.html']).playwrightFilters, 'all');
 });
@@ -230,4 +230,19 @@ test('every spec that reads the list of main pages is a site spec or has a test 
     const taggedTests = (text.match(/tag: '@site-links'/g) ?? []).length;
     assert.ok(taggedTests >= 1 && taggedTests >= usesOfThePageList, `${name} reads the main pages in ${usesOfThePageList} place(s) but tags ${taggedTests} test(s) ${SITE_LINKS_TAG}`);
   }
+});
+
+test('every scope that runs browser tests also runs the smoke set, so the other applications are at least smoke tested', () => {
+  assert.ok(existsSync(SMOKE_SPEC), 'the smoke spec is where the scopes say it is');
+  const oneCourseChanges = [
+    'src/book/ks2/load.mjs', 'src/book/ks3/topics.mjs', 'src/book/further/topics.mjs', 'src/book/stats/topics.mjs',
+    'src/book/fstats/topics.mjs', 'src/book/mech/topics.mjs', 'src/book/fmech/topics.mjs', 'src/starters/calendar.mjs',
+    'src/pages/courses/a-level/quadratics.html', 'src/pages/courses/gcse/fractions.html',
+  ];
+  for (const file of oneCourseChanges) {
+    const scope = testScopeFor([file]);
+    assert.notEqual(scope.course, 'all', file);
+    assert.ok(scope.playwrightFilters.includes(SMOKE_SPEC), `${file}: the ${scope.course} scope runs the smoke set`);
+  }
+  assert.ok(sitePlaywrightFilter.endsWith('|@smoke'), 'the site scope selects the tests tagged @smoke');
 });
