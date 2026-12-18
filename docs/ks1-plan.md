@@ -166,11 +166,11 @@ Design for concrete-pictorial-abstract in that order on every idea: a real-thing
 
 ## 8. Coverage
 
-National Curriculum **Key Stage 1**, Years 1 and 2, by strand. A draft list of about **50 missions** (about 25 per year) is in section 8.1; it is *proposed* and is checked against the DfE programme of study by a second agent as phase 0, in `docs/ks1-syllabus.md`, exactly as KS2's was (the build then fails on an unknown or cyclic `needs`). Ids are `y1-...` and `y2-...`; every file and test of the course is prefixed `ks1` (never `key-stage-1`, which `scripts/test-scope.mjs` would not recognise).
+National Curriculum **Key Stage 1**, Years 1 and 2, by strand. The list of **66 missions** (28 in Year 1, 38 in Year 2) is in section 8.1 and in full in `docs/ks1-syllabus.md`, exactly as KS2's was (the build then fails on an unknown or cyclic `needs`). Ids are `y1-...` and `y2-...`; every file and test of the course is prefixed `ks1` (never `key-stage-1`, which `scripts/test-scope.mjs` would not recognise).
 
 Strands, with the strand icon and label always shown: **npv** number and place value · **as** addition and subtraction · **md** multiplication and division · **fr** fractions · **ms** measurement (length, mass, capacity, temperature, money, time) · **gs** geometry: shape · **gp** geometry: position and direction · **st** statistics (Year 2). There is no ratio, algebra or Year 6 strand. The number of reasoning missions is the distinctive part: each strand has at least one mission whose point is *thinking* (a conjecture, a systematic search, an explanation).
 
-### 8.1 Draft mission outline (to be confirmed in `ks1-syllabus.md`)
+### 8.1 Early mission outline (superseded: `ks1-syllabus.md` is the list)
 
 | Strand | Year 1 (draft) | Year 2 (draft) |
 |---|---|---|
@@ -238,7 +238,7 @@ Phases. Each phase is a set of small PRs, each with its own branch and worktree,
 
 | Phase | What | Exit test |
 |---|---|---|
-| **0. Plan and design** | Agree this plan. `docs/ks1-syllabus.md` (about 50 missions, `needs`, checked by a second agent against the DfE programme). `docs/ks1-design.md` (characters, two year colours with every contrast computed, motion rules, the stage mock at 320px and desktop, light and dark). **Voice trial** (section 4.1). The KS1 word list. A clickable prototype of one stage (Prototype skill): hook, play, Pip shows you, try it, sticker. `ux-designer` review, and the owner watches a child, or a teacher does, with the prototype (D4). | Owner approves plan, voice and prototype |
+| **0. Plan and design** | Agree this plan. `docs/ks1-syllabus.md` (66 missions, `needs`, checked by a second agent against the DfE programme: done). `docs/ks1-design.md` (characters, two year colours with every contrast computed, motion rules, the stage mock at 320px and desktop, light and dark). **Voice trial** (section 4.1). The KS1 word list. A clickable prototype of one stage (Prototype skill): hook, play, Pip shows you, try it, sticker. `ux-designer` review, and the owner watches a child, or a teacher does, with the prototype (D4). | Owner approves plan, voice and prototype |
 | **1. Engine** | `build-ks1.mjs`, load, page shell, `ks1.css`, the stage, `ks1-motion.mjs`, sounds, rewards and the island map, the shared-module generalisation PRs, the first eight tools (counters, number line, ten frame, part whole, balance, array, place value, number track), the new answer types (property, claim, build), lints, registration in every place listed in section 12, a hub with all missions as placeholders (not yet linked, `noindex` until the pilot passes, as for the others). | Build, unit tests and smoke pass; hub renders; axe clean |
 | **2. Pilot** | **Year 1 Number**, five missions end to end, recorded, maths-checked by a different agent, clarity-reviewed by a Fable reviewer, `tester` keyboard and screen-reader and reduced-motion pass, `ux-designer` child-perspective pass, and children (D4). Findings fixed and written into `docs/ks1-authoring.md`. | Go or no-go from the owner |
 | **3. Roll out** | Year 1, then Year 2, one strand per PR, remaining tools as their first mission needs them. Two rounds of review per area, then to the owner. | All missions live and checked |
