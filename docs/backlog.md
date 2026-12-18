@@ -135,7 +135,7 @@ Detail and numbers in [test-suite-investigation.md](test-suite-investigation.md)
 - `docs/gcse-extension-plan.md` — the GCSE "I want to know more" panels: done for all 43 live topics (pilot #144; link rule #158), and the build plus `test-unit/book-know-more.test.mjs` now fail if one is missing or broken. Still to do: reverse links from the A-level book ("where you met this before").
 - `docs/extension-plan.md` — "I want to know more" panels for A-level, KS3 and KS2 (done, checked 5 Dec 2026): all 47 A-level topics, all 94 KS3 units and all 115 KS2 missions have a panel, and the coverage flag is on for every course, so the build fails if one is missing. What remains is the maths accuracy check by someone other than the author, for any panel not yet checked.
 - `docs/gcse-lesson-plans-plan.md` — teacher lesson plans.
-- `docs/university-bridge-plan.md` and `docs/entrance-exam-bridge-plan.md` — bridge courses above A-level (Year 2 and Further Pure are the prerequisite).
+- `docs/university-bridge-plan.md` and `docs/step-tmua-plan.md` (was `entrance-exam-bridge-plan.md`) — bridge courses above A-level (Year 2 and Further Pure are the prerequisite).
 - `docs/print-edition.md` — GCSE print edition; A-level and Further Pure have no print edition by decision.
 - Proofread passes for the GCSE book (`gcse-proofread-2026-11-26.md`, `proofread-gcse-2026-11-25.md`).
 - A hub-level "where am I" tracker for students (progress is kept in `mc-a-level-v1`; nothing shows overall progress across Year 1, Year 2 and Further).
