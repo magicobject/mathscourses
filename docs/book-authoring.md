@@ -8,7 +8,9 @@ The book lives at `/courses/gcse/`, public since 27 Nov 2026 (linked from the Bo
 
 Topics are listed once in `src/book/topics.mjs` with what they **need**. Terms are defined once in `src/book/glossary.mjs`. A topic page is plain HTML in `src/pages/courses/gcse/<id>.html` using a few shorthands. `npm run build` stitches it all together and **fails loudly** if a prerequisite is missing, there is a cycle, a term is unknown, or a live topic has no page.
 
-## Why a pyramid
+## Why a pyramid (shown to students as "the map")
+
+On the hub the pyramid is drawn foundations first and called **the map**, with its layers shown as "Step 1: start here", "Step 2" and so on (decision, 17 Dec 2026): a page is read from the top, so the first box a student meets is where to start. The section keeps the id `pyramid` so old links still work. `book.mjs` (`markNextTopics`) marks "Start here" on the step 1 topics while nothing in the book is started, and "Ready for you" on a topic not yet started whose same-book foundations each have at least 80% of their questions done (`FINISHED_SHARE`), from progress saved on the device only. In code and docs it is still the pyramid and `{pyramid}`.
 
 Maths stands on itself: fractions on factors, equations on fractions and negatives, trigonometry on Pythagoras and ratio. So every topic declares what it needs, and the build works out two things for us:
 

@@ -1,0 +1,1017 @@
+<main class="book strand-fm-variable" data-calc="scientific" data-book-page="topic" data-topic="further-kinematics">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Variable forces and motion &middot; Part 2</span>
+      <h1>Acceleration that depends on velocity or displacement</h1>
+      <p class="lead">In A-level Mechanics the acceleration was given in terms of time, and you integrated it with respect to time. Real accelerations often depend on where the particle is, or on how fast it is going: a spring pulls harder the further it is stretched, and air resistance grows with speed. This page shows the second way of writing acceleration, {m:v frac(dv, dx)}, where it comes from, how to choose between the forms, and how to go from the acceleration back to the speed, the distance and the time.</p>
+      <p class="where-use"><b>Where you will use this:</b> in resisted motion, simple harmonic motion and gravitation, where Newton&rsquo;s second law gives an acceleration in terms of the speed or the distance, and you have to solve for the motion.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Mechanics</a> <span aria-hidden="true">/</span> <span>Acceleration that depends on velocity or displacement</span></nav>
+    {page-facts}
+    <p><b>Which way is positive.</b> Every particle on this page moves along a straight line through a fixed point {m:O}. The displacement {m:x}, in metres, is measured from {m:O}, and the positive direction is the direction the particle is moving at the start. A velocity is positive when the particle moves that way. A negative acceleration means the particle is slowing down.</p>
+    <p><b>The letters on this page.</b> {m:t} is the time in seconds, {m:x} the displacement in metres and {m:v} the velocity in metres per second. {m:a} is the acceleration in metres per second squared. {m:u} is the velocity when {m:t=0}. {m:k} is a positive constant in a rule for the acceleration, and {m:c} is a constant of integration, and {m:t_1} is a time to be found. {m:e} is the base of natural logarithms, about 2.718, and {m:ln} is the natural logarithm. In a rule such as {m:a=-0.4v} the number carries units (here, per second) so that {m:a} comes out in metres per second squared.</p>
+    <p><b>Edexcel AS students.</b> Edexcel&rsquo;s AS Further Mechanics 2 has acceleration in terms of time or velocity only, solved with {m:frac(dv, dt)}. Lessons 1, 3, 5, 7 and 8 are what you need; lessons 2, 4 and 6, which use {m:v frac(dv, dx)}, are for the full A-level. Students of OCR A and Edexcel&rsquo;s A-level need the whole page. OCR MEI students form the equation (including {m:v frac(dv, dx)}) and check a given solution; solving it is for the other boards.</p>
+    {/page-facts}
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="29" data-mode="value">
+      <p class="qtext">A particle has velocity {m:v=2t^3+5t} metres per second at time {m:t} seconds. Find its acceleration, in metres per second squared, when {m:t=2}.</p>
+      <ol class="ladder"><li>Acceleration is the rate of change of velocity: differentiate {m:v} with respect to {m:t}.</li><li>Then put the time into your derivative.</li></ol>
+      <ul class="wrong">
+        <li data-if="26">That is the velocity at that time. Differentiate first to get the acceleration.</li>
+      </ul>
+      <div class="solution"><p>{m:a=frac(dv, dt)=6t^2+5}, so when {m:t=2}, {m:a=24+5=29} metres per second squared.</p></div>
+    </div>
+    <div class="q" data-answers="20" data-mode="value">
+      <p class="qtext">Find {m:frac(d, dx)(5x+1)^4} when {m:x=0}.</p>
+      <ol class="ladder"><li>Use the chain rule: differentiate the outside power, then multiply by the derivative of the inside.</li><li>The derivative of the inside, {m:5x+1}, is the number in front of {m:x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That leaves out the derivative of the inside. The chain rule multiplies by it.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(d, dx)(5x+1)^4=4(5x+1)^3*5=20(5x+1)^3}, which is 20 when {m:x=0}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">Find {m:int(0, ln 3) e^x dx}.</p>
+      <ol class="ladder"><li>The integral of {m:e^x} is {m:e^x}.</li><li>Put in the top limit, then take away the value at the bottom limit; {m:e^(ln 3)} is 3 and {m:e^0} is 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That leaves out the value at the bottom limit, {m:e^0}.</li>
+      </ul>
+      <div class="solution"><p>{m:[e^x]_0^(ln 3)=e^(ln 3)-e^0=3-1=2}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="36.9" data-mode="value">
+      <p class="qtext">Solve {m:frac(dy, dx)=2y}, given {m:y=5} when {m:x=0}. Find {m:y} when {m:x=1}, to 3 significant figures.</p>
+      <ol class="ladder"><li>Separate the variables: {m:int() frac(1, y) dy=int() 2 dx}.</li><li>Integrate to get {m:ln y=2x+c}, use the starting value to find {m:c}, then make {m:y} the subject.</li></ol>
+      <ul class="wrong">
+        <li data-if="15">That treats {m:y} as staying at its starting value. The rate of change grows as {m:y} grows, so separate the variables.</li>
+      </ul>
+      <div class="solution"><p>{m:ln y=2x+c}, and {m:y=5} at {m:x=0} gives {m:c=ln 5}. So {m:y=5 e^(2x)}, and at {m:x=1}, {m:y=5 e^2=36.945}, which is 36.9 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Find {m:int(0, 1) (4-2x) dx}.</p>
+      <ol class="ladder"><li>Integrate each term: {m:4x-x^2}.</li><li>Put in the top limit, then take away the value at the bottom limit.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is the value of {m:4-2x} at the top limit. Integrate first.</li>
+      </ul>
+      <div class="solution"><p>{m:[4x-x^2]_0^1=(4-1)-0=3}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Three ways to write acceleration</h2>
+    <p><b>An example first.</b> In A-level Mechanics a particle might have velocity {m:v=5t^2+2} metres per second. Its acceleration is the rate of change of velocity with time, {m:a=frac(dv, dt)=10t}. Going the other way, an acceleration given in terms of {m:t}, such as {m:a=10t}, is integrated with respect to {m:t} to give the velocity. That works because the right-hand side contains only {m:t}.</p>
+    <p>Now suppose a particle slows down with acceleration {m:a=-0.4v}: the faster it goes, the harder it is slowed, as with air resistance. Integrating {m:-0.4v} with respect to {m:t} needs {m:v} in terms of {m:t}, which is exactly what we do not know yet. So &ldquo;integrate the acceleration to get the velocity&rdquo; no longer works. This page is about what to do instead.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the acceleration of a particle moving in a straight line can be written in three ways.</p>
+      <ul class="tick">
+        <li>{m:a=frac(dv, dt)}: the rate of change of velocity with time.</li>
+        <li>{m:a=frac(d^2x, dt^2)}: the second derivative of displacement, because {m:v=frac(dx, dt)}.</li>
+        <li>{m:a=v frac(dv, dx)}: the velocity times the rate of change of velocity with distance. Lesson 2 shows where it comes from.</li>
+        <li>An acceleration given in terms of {m:t} can be integrated with respect to {m:t}, as at A-level. An acceleration given in terms of {m:v} or {m:x} cannot: you must first choose a form that puts the right letters together.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: acceleration from displacement</h3>
+      <p>A particle has displacement {m:x=t^3-6t^2+9t} metres from {m:O} at time {m:t} seconds. Find its acceleration when {m:t=1}.</p>
+      <ol class="steps"><li>Differentiate once for the velocity: {m:v=frac(dx, dt)=3t^2-12t+9}.</li><li>Differentiate again for the acceleration: {m:a=frac(d^2x, dt^2)=6t-12}.</li><li>When {m:t=1}, {m:a=6-12=-6} metres per second squared. The negative sign means the acceleration is in the negative direction.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: where &ldquo;integrate with respect to time&rdquo; gets stuck</h3>
+      <p>A particle moves with acceleration {m:a=4-v}. A student tries to find {m:v} by integrating the acceleration with respect to {m:t}.</p>
+      <ol class="steps"><li>{m:v=int() (4-v) dt=4t-int() v dt}.</li><li>The student writes {m:int() v dt=v t}. That is wrong: {m:v} changes with {m:t}, so it cannot be treated as a constant. In fact {m:int() v dt} is the displacement, which is unknown.</li><li>The method is stuck, because the right-hand side holds {m:v}, not {m:t}. Lesson 5 shows the way through: keep {m:frac(dv, dt)} and move the {m:v} terms to the left before integrating.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle starts from rest at {m:O} with acceleration {m:a=12-6t} metres per second squared. Find its velocity when {m:t=3}.</p>
+      <ol class="steps"><li>The acceleration is in terms of {m:t}, so integrate with respect to {m:t}: {m:v=12t-3t^2+c}. The particle starts from rest, so {m:c=}<span class="blank" data-answers="0">___</span>.</li><li>When {m:t=3}, {m:v=}<span class="blank" data-answers="9">___</span> metres per second.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:c=0}, and {m:v=36-27=9} metres per second.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: three ways to write acceleration</h2>
+    <div class="q" data-answers="38" data-mode="value">
+      <p class="qtext">A particle has displacement {m:x=2t^3-5t^2} metres at time {m:t} seconds. Find its acceleration, in metres per second squared, when {m:t=4}.</p>
+      <ol class="ladder"><li>Differentiate {m:x} with respect to {m:t} to get the velocity.</li><li>Differentiate again to get the acceleration, then put in the time.</li></ol>
+      <ul class="wrong">
+        <li data-if="56">That is the velocity, the first derivative. Differentiate a second time for the acceleration.</li>
+      </ul>
+      <div class="solution"><p>{m:v=6t^2-10t} and {m:a=12t-10}. When {m:t=4}, {m:a=48-10=38} metres per second squared.</p></div>
+    </div>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">A particle has acceleration {m:a=3t^2} metres per second squared, and its velocity is 2 metres per second when {m:t=0}. Find its velocity, in metres per second, when {m:t=2}.</p>
+      <ol class="ladder"><li>The acceleration is in terms of {m:t}, so integrate it with respect to {m:t}, with a constant.</li><li>Use the velocity at {m:t=0} to find the constant.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">That leaves out the constant of integration. The particle was already moving when {m:t=0}.</li>
+      </ul>
+      <div class="solution"><p>{m:v=t^3+c}, and {m:v=2} at {m:t=0} gives {m:c=2}. When {m:t=2}, {m:v=8+2=10} metres per second.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For which of these accelerations can you find {m:v} by integrating the acceleration with respect to {m:t} straight away?</p>
+      <ul class="options">
+        <li data-correct>{m:a=5-2t}, because its right-hand side holds only {m:t}</li>
+        <li data-why="The right-hand side holds v, which changes with t in a way you do not know yet. Integrating it with respect to t is stuck.">{m:a=5-2v}</li>
+        <li data-why="The right-hand side holds x, which changes with t in a way you do not know yet. Integrating it with respect to t is stuck.">{m:a=5-2x}</li>
+      </ul>
+      <ol class="ladder"><li>To integrate with respect to {m:t}, the right-hand side must be a function of {m:t}.</li><li>Which rule holds only {m:t}?</li></ol>
+      <div class="solution"><p>Only {m:a=5-2t} is a function of {m:t}. The other two need a different form of the acceleration, as the rest of this page shows.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A particle has acceleration {m:a=10-0.2v}. Ben writes {m:v=10t-0.2 v t+c}. What is wrong?</p>
+      <ul class="options">
+        <li data-correct>He has treated {m:v} as a constant when integrating with respect to {m:t}, but {m:v} changes with {m:t}</li>
+        <li data-why="The constant is there. The slip is in the v term: v is not a constant, so its integral with respect to t is not v t.">He has left out the constant of integration</li>
+        <li data-why="Integrating 10 with respect to t does give 10t. The slip is in the v term.">The integral of 10 should be 10, not 10t</li>
+      </ul>
+      <ol class="ladder"><li>Which letters in the acceleration change as time goes on?</li><li>Can you integrate a quantity with respect to {m:t} if you do not know how it depends on {m:t}?</li></ol>
+      <div class="solution"><p>{m:v} changes with {m:t}, so {m:int() v dt} is not {m:v t}: it is the displacement, which is unknown. An acceleration in terms of {m:v} needs the method of lesson 5.</p></div>
+    </div>
+    <div class="q" data-answers="48" data-mode="value">
+      <p class="qtext">A particle has displacement {m:x=t^4-8t} metres at time {m:t} seconds. Find {m:frac(d^2x, dt^2)} when {m:t=2}.</p>
+      <ol class="ladder"><li>Differentiate {m:x} twice with respect to {m:t}.</li><li>Then put in the time.</li></ol>
+      <ul class="wrong">
+        <li data-if="24">That is {m:frac(dx, dt)}, the velocity. Differentiate a second time.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(dx, dt)=4t^3-8} and {m:frac(d^2x, dt^2)=12t^2}, which is 48 metres per second squared when {m:t=2}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Where v dv/dx comes from: the chain rule</h2>
+    <p><b>An example first.</b> A particle is moving at 4 metres per second, and at this point its speed goes up by 3 metres per second for every metre it travels. How fast is its speed going up each second? In one second it covers about 4 metres, and each metre adds 3 metres per second to its speed, so each second adds about {m:3*4=12} metres per second. Its acceleration is 12 metres per second squared, not 3. The 3 is the rate of change of velocity <i>per metre</i>, {m:frac(dv, dx)}; the acceleration is the rate <i>per second</i>.</p>
+    <div class="key">
+      <p><b>Key idea:</b> by the chain rule, {m:frac(dv, dt)=frac(dv, dx)*frac(dx, dt)}, and {m:frac(dx, dt)=v}, so</p>
+      <ul class="tick">
+        <li>{m:a=v frac(dv, dx)}: (change of velocity per metre) times (metres per second).</li>
+        <li>{m:frac(dv, dx)} on its own is <i>not</i> the acceleration. It must be multiplied by {m:v}.</li>
+        <li>{m:v frac(dv, dx)=frac(d, dx)(frac(1, 2)v^2)}. Differentiate {m:frac(1, 2)v^2} with respect to {m:x} by the chain rule: {m:frac(1, 2)*2v*frac(dv, dx)=v frac(dv, dx)}. So the acceleration is the rate of change of {m:frac(1, 2)v^2} with distance.</li>
+        <li>The reason the chain rule fits motion is under &ldquo;Why the chain rule fits&rdquo; in &ldquo;Why it works&rdquo;.</li>
+      </ul>
+    </div>
+    <p><b>A check with numbers.</b> Suppose {m:v=x^2}. At {m:x=3}, {m:v=9} and {m:frac(dv, dx)=2x=6}, so {m:v frac(dv, dx)=54}. The other way: {m:frac(1, 2)v^2=frac(1, 2)x^4}, whose derivative is {m:2x^3}, also 54 at {m:x=3}. The two forms agree.</p>
+    <div class="worked">
+      <h3>Worked example: acceleration from velocity in terms of distance</h3>
+      <p>A particle moves so that {m:v=2x+1} when it is {m:x} metres from {m:O}. Find its acceleration when {m:x=3}.</p>
+      <ol class="steps"><li>{m:frac(dv, dx)=2}. This is the change of velocity per metre, not the acceleration.</li><li>When {m:x=3}, {m:v=7} metres per second.</li><li>{m:a=v frac(dv, dx)=7*2=14} metres per second squared.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a velocity that falls with distance</h3>
+      <p>A particle moves away from {m:O} with {m:v=frac(6, x)} for {m:x>0}. Find its acceleration when {m:x=2}.</p>
+      <ol class="steps"><li>{m:v=6x^(-1)}, so {m:frac(dv, dx)=-6x^(-2)=-frac(6, x^2)}.</li><li>When {m:x=2}, {m:v=3} metres per second and {m:frac(dv, dx)=-1.5}.</li><li>{m:a=v frac(dv, dx)=3*(-1.5)=-4.5} metres per second squared: the particle is slowing down.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle moves with {m:v=x^2+2}. Find its acceleration when {m:x=1}.</p>
+      <ol class="steps"><li>When {m:x=1}, {m:v=3}, and {m:frac(dv, dx)=2x=}<span class="blank" data-answers="2">___</span>.</li><li>{m:a=v frac(dv, dx)=}<span class="blank" data-answers="6">___</span> metres per second squared.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(dv, dx)=2} and {m:a=3*2=6} metres per second squared.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: where v dv/dx comes from</h2>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">A particle is moving at 8 metres per second, and its speed is rising by 0.5 metres per second for every metre it travels. Find its acceleration in metres per second squared.</p>
+      <ol class="ladder"><li>The rise per metre is {m:frac(dv, dx)}. How many metres does the particle cover each second?</li><li>Use {m:a=v frac(dv, dx)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.5">That is {m:frac(dv, dx)}, the rise per metre. Multiply by the number of metres covered each second.</li>
+        <li data-if="16">That divides by the rise per metre. The acceleration is the speed multiplied by it.</li>
+      </ul>
+      <div class="solution"><p>{m:a=v frac(dv, dx)=8*0.5=4} metres per second squared.</p></div>
+    </div>
+    <div class="q" data-answers="15" data-mode="value">
+      <p class="qtext">A particle moves with {m:v=3x+2}. Find its acceleration, in metres per second squared, when {m:x=1}.</p>
+      <ol class="ladder"><li>Find {m:frac(dv, dx)}, and the velocity at that point.</li><li>Multiply them: {m:a=v frac(dv, dx)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is {m:frac(dv, dx)}. The acceleration is {m:v} times it.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(dv, dx)=3} and {m:v=5} when {m:x=1}, so {m:a=5*3=15} metres per second squared.</p></div>
+    </div>
+    <div class="q" data-answers="-0.8" data-mode="value">
+      <p class="qtext">A particle moves with {m:v=frac(10, x)} for {m:x>0}. Find its acceleration, in metres per second squared, when {m:x=5}.</p>
+      <ol class="ladder"><li>Write {m:v} as a power of {m:x} and differentiate.</li><li>Find {m:v} at that point too, then multiply.</li></ol>
+      <ul class="wrong">
+        <li data-if="-0.4">That is {m:frac(dv, dx)} on its own. Multiply by the velocity at that point.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(dv, dx)=-frac(10, x^2)=-0.4} and {m:v=2} when {m:x=5}, so {m:a=2*(-0.4)=-0.8} metres per second squared.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A particle&rsquo;s velocity {m:v} depends on its displacement {m:x}. You differentiate one half of the square of the velocity with respect to {m:x}. What do you get?</p>
+      <ul class="options">
+        <li data-correct>The velocity times the rate of change of velocity with distance, which is the acceleration</li>
+        <li data-why="Differentiating v squared over 2 with respect to x needs the chain rule: the derivative of the inside, dv/dx, is multiplied in.">{m:v}, as if {m:v} were the variable</li>
+        <li data-why="The chain rule gives 2v times one half times dv/dx: the v does not disappear.">Half of {m:frac(dv, dx)}</li>
+      </ul>
+      <ol class="ladder"><li>Use the chain rule, with {m:v} as the inside function.</li><li>Differentiate as if {m:v} were the variable, then multiply by the derivative of {m:v} with respect to {m:x}.</li></ol>
+      <div class="solution"><p>{m:frac(d, dx)(frac(1, 2)v^2)=v frac(dv, dx)}, which is the acceleration.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">A particle moves so that {m:v^2=2x+5}. Find its acceleration in metres per second squared.</p>
+      <ol class="ladder"><li>The acceleration is the derivative of half of the square of the velocity, with respect to {m:x}.</li><li>Halve the expression you are given, then differentiate it.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That differentiates {m:v^2}, not {m:frac(1, 2)v^2}. Halve it first.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2)v^2=x+frac(5, 2)}, so {m:a=frac(d, dx)(frac(1, 2)v^2)=1} metre per second squared, the same everywhere.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Which form? A choosing table</h2>
+    <p><b>An example first.</b> A particle has acceleration {m:a=-4x} and is moving at 10 metres per second as it passes {m:O}. How fast is it moving when {m:x=3}? The worked example below first tries the wrong form, to show where it gets stuck, then uses the right one.</p>
+    <div class="key">
+      <p><b>Key idea:</b> choose the form that holds the letter the acceleration is given in and the letter you want. Then each side of the equation has one letter, and both can be integrated.</p>
+      <table class="data-table"><caption>Which form of the acceleration to use</caption><thead><tr><th scope="col">The acceleration is given in terms of</th><th scope="col">You want</th><th scope="col">Write the acceleration as</th></tr></thead><tbody>
+        <tr><th scope="row">time {m:t}</th><td>velocity in terms of time</td><td>{m:frac(dv, dt)}, and integrate with respect to {m:t}</td></tr>
+        <tr><th scope="row">displacement {m:x}</th><td>velocity in terms of displacement</td><td>{m:v frac(dv, dx)}</td></tr>
+        <tr><th scope="row">velocity {m:v}</th><td>a time, or velocity in terms of time</td><td>{m:frac(dv, dt)}</td></tr>
+        <tr><th scope="row">velocity {m:v}</th><td>a distance, or velocity in terms of displacement</td><td>{m:v frac(dv, dx)}</td></tr>
+      </tbody></table>
+      <ul class="tick">
+        <li>There is no one form that fits every question. {m:frac(dv, dt)} links {m:v} with {m:t}; {m:v frac(dv, dx)} links {m:v} with {m:x}.</li>
+        <li>With the right form, move every {m:v} to one side and every {m:t} or {m:x} to the other: this is {term:separating-variables|separating the variables}, as in A-level Pure.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the wrong form first, then the right one</h3>
+      <p>A particle has acceleration {m:a=-4x}. Its velocity is 10 metres per second when {m:x=0}. Find its speed when {m:x=3}.</p>
+      <ol class="steps"><li><b>Try {m:frac(dv, dt)}.</b> {m:frac(dv, dt)=-4x}. To integrate with respect to {m:t} we need {m:x} in terms of {m:t}, and we do not have it. Stuck.</li><li><b>Use the table.</b> The acceleration is given in terms of {m:x} and we want {m:v} at a value of {m:x}, so write {m:v frac(dv, dx)=-4x}.</li><li>Separate: {m:int() v dv=int() -4x dx}, so {m:frac(1, 2)v^2=-2x^2+c}.</li><li>{m:v=10} when {m:x=0} gives {m:c=50}. So {m:v^2=100-4x^2}.</li><li>When {m:x=3}, {m:v^2=100-36=64}, so the speed is 8 metres per second.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle has acceleration {m:a=2x}, and its velocity is 1 metre per second when {m:x=0}. Find {m:v^2} when {m:x=2}.</p>
+      <ol class="steps"><li>The acceleration is in terms of {m:x}, so {m:v frac(dv, dx)=2x}, and {m:frac(1, 2)v^2=x^2+c}. At {m:x=0}, {m:c=}<span class="blank" data-answers="0.5">___</span>.</li><li>So {m:v^2=2x^2+1}, and when {m:x=2}, {m:v^2=}<span class="blank" data-answers="9">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:c=frac(1, 2)}, and {m:v^2=8+1=9}, so the speed is 3 metres per second.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: which form?</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">A car has acceleration {m:a=3-0.1v}. You want the time it takes to reach 20 metres per second from rest. Which form should you use?</p>
+      <ul class="options">
+        <li data-correct>The rate of change of velocity with time, because the acceleration is in terms of {m:v} and a time is wanted</li>
+        <li data-why="v dv/dx links velocity with distance. It would give the distance travelled, not the time.">The velocity times the rate of change of velocity with distance</li>
+        <li data-why="The acceleration holds v, so integrating it with respect to t straight away is stuck.">Integrate the acceleration with respect to {m:t} straight away</li>
+      </ul>
+      <ol class="ladder"><li>What is the acceleration given in terms of?</li><li>What do you want: a time or a distance? Read the row of the table that matches.</li></ol>
+      <div class="solution"><p>The acceleration is in terms of {m:v} and the time is wanted, so use {m:frac(dv, dt)=3-0.1v} and separate the variables.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A puck has acceleration {m:a=-0.5v}. You want the distance it slides while its speed halves. Which form should you use?</p>
+      <ul class="options">
+        <li data-correct>The velocity times the rate of change of velocity with distance, because a distance is wanted</li>
+        <li data-why="dv/dt would give the time taken, not the distance. You would then need another step to find the distance.">The rate of change of velocity with time</li>
+        <li data-why="The acceleration holds v, which changes with time, so that integral is stuck.">Integrate the acceleration with respect to {m:t} straight away</li>
+      </ul>
+      <ol class="ladder"><li>The acceleration is in terms of {m:v}. Is a time or a distance wanted?</li><li>Which form contains {m:x}?</li></ol>
+      <div class="solution"><p>A distance is wanted, so use {m:v frac(dv, dx)=-0.5v}, which links {m:v} with {m:x}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A particle has acceleration {m:a=frac(6, (x+1)^2)}. You want its speed when {m:x=4}. Which form should you use?</p>
+      <ul class="options">
+        <li data-correct>The velocity times the rate of change of velocity with distance, because the acceleration is in terms of {m:x}</li>
+        <li data-why="With dv/dt the right-hand side holds x, and you do not know x in terms of t, so the integral is stuck.">The rate of change of velocity with time</li>
+        <li data-why="The second derivative of x leaves the right-hand side in terms of x with nothing to integrate it against.">The second derivative of displacement, integrated twice with respect to {m:t}</li>
+      </ul>
+      <ol class="ladder"><li>What is the acceleration given in terms of?</li><li>Which form puts {m:v} and {m:x} in one equation?</li></ol>
+      <div class="solution"><p>The acceleration is in terms of {m:x}, so use {m:v frac(dv, dx)=frac(6, (x+1)^2)} and integrate both sides.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A particle has acceleration {m:a=2t+7}. You want its velocity when {m:t=3}. Which method should you use?</p>
+      <ul class="options">
+        <li data-correct>Integrate the acceleration with respect to {m:t}, as at A-level</li>
+        <li data-why="v dv/dx brings in x, but the acceleration is given in terms of t. That puts three letters in one equation.">Write it as the velocity times the rate of change of velocity with distance</li>
+        <li data-why="There is no v on the right-hand side to move across: the right-hand side holds only t, so it can be integrated as it is.">Separate the variables, moving {m:v} to the left first</li>
+      </ul>
+      <ol class="ladder"><li>Look at the right-hand side: which letter does it hold?</li><li>Read the first row of the table.</li></ol>
+      <div class="solution"><p>The acceleration is a function of {m:t} only, so {m:v=int() (2t+7) dt=t^2+7t+c}, as at A-level.</p></div>
+    </div>
+    <div class="q" data-answers="3.32" data-mode="value">
+      <p class="qtext">A particle has acceleration {m:a=4x^3}, and its velocity is 3 metres per second when {m:x=0}. Find its speed when {m:x=1}, to 3 significant figures.</p>
+      <ol class="ladder"><li>The acceleration is in terms of {m:x}: write {m:v frac(dv, dx)=4x^3} and integrate both sides.</li><li>Use the starting velocity to find the constant, then double to get {m:v^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.16">That loses the half: {m:int() v dv} is {m:frac(1, 2)v^2}, not {m:v^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2)v^2=x^4+c}, and {m:v=3} at {m:x=0} gives {m:c=4.5}. So {m:v^2=2x^4+9}, which is 11 when {m:x=1}, and {m:v=sqrt(11)=3.3166}, which is 3.32 metres per second.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Acceleration given in terms of displacement</h2>
+    <p><b>An example first.</b> A particle starts from rest at {m:O} with acceleration {m:a=6x}. Write {m:v frac(dv, dx)=6x} and integrate both sides with respect to {m:x}: {m:frac(1, 2)v^2=3x^2+c}. At {m:O} the particle is at rest, so {m:c=0} and {m:v^2=6x^2}. At {m:x=1} the speed is {m:sqrt(6)}, about 2.45 metres per second. An {term:acceleration-of-displacement|acceleration given in terms of displacement} always leads straight to {m:v^2} in terms of {m:x}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> when {m:a} is a function of {m:x}, write {m:v frac(dv, dx)=a(x)}, then</p>
+      <ul class="tick">
+        <li>{m:int() v dv=int() a(x) dx}, so {m:frac(1, 2)v^2=int() a(x) dx+c};</li>
+        <li>use a known velocity at a known displacement to find {m:c};</li>
+        <li>double to get {m:v^2} in terms of {m:x}. The particle is at rest where {m:v^2=0}, which is where it turns round.</li>
+        <li>Never integrate {m:a(x)} with respect to {m:t}: you do not know {m:x} in terms of {m:t}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a polynomial acceleration</h3>
+      <p>A particle has acceleration {m:a=3x^2+2} metres per second squared when it is {m:x} metres from {m:O}. Its velocity is 2 metres per second at {m:O}. Find {m:v^2} in terms of {m:x}, and the speed when {m:x=2}.</p>
+      <ol class="steps"><li>{m:v frac(dv, dx)=3x^2+2}, so {m:frac(1, 2)v^2=x^3+2x+c}.</li><li>{m:v=2} at {m:x=0}: {m:frac(1, 2)*4=c}, so {m:c=2}.</li><li>{m:v^2=2x^3+4x+4}.</li><li>When {m:x=2}, {m:v^2=16+8+4=28}, so the speed is {m:sqrt(28)=5.2915}, which is 5.29 metres per second to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an acceleration like {m:-frac(k, x^2)}</h3>
+      <p>A particle moves away from {m:O} with acceleration {m:a=-frac(8, x^2)} for {m:x>0}, so it slows down. Its velocity is 3 metres per second when {m:x=1}. How far from {m:O} does it get?</p>
+      <ol class="steps"><li>{m:v frac(dv, dx)=-8x^(-2)}, so {m:frac(1, 2)v^2=8x^(-1)+c=frac(8, x)+c}.</li><li>{m:v=3} at {m:x=1}: {m:4.5=8+c}, so {m:c=-3.5}, and {m:v^2=frac(16, x)-7}.</li><li>It stops where {m:v^2=0}: {m:frac(16, x)=7}, so {m:x=frac(16, 7)=2.2857}. It gets 2.29 metres from {m:O}, to 3 significant figures.</li></ol>
+      <p>With a letter for the constant, {m:a=-frac(k, x^2)} gives {m:frac(1, 2)v^2=frac(k, x)+c} in the same way. The gravitation page uses exactly this.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle starts from rest at {m:O} with acceleration {m:a=12-6x}. Find {m:v^2} when {m:x=2}, and where the particle next comes to rest.</p>
+      <ol class="steps"><li>{m:frac(1, 2)v^2=12x-3x^2}, with no constant because it starts from rest at {m:O}. So {m:v^2=24x-6x^2}, and at {m:x=2}, {m:v^2=}<span class="blank" data-answers="24">___</span>.</li><li>It is at rest again where {m:24x-6x^2=0} with {m:x>0}, at {m:x=}<span class="blank" data-answers="4">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:v^2=48-24=24}, and {m:6x(4-x)=0} gives {m:x=4} metres.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: acceleration in terms of displacement</h2>
+    <div class="q" data-answers="5.39" data-mode="value">
+      <p class="qtext">A particle has acceleration {m:a=4x+1}, and its velocity is 3 metres per second at {m:O}. Find its speed when {m:x=2}, to 3 significant figures.</p>
+      <ol class="ladder"><li>Write {m:v frac(dv, dx)=4x+1} and integrate both sides with respect to {m:x}.</li><li>Find the constant from the velocity at {m:O}, then double for {m:v^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.36">That loses the half: {m:int() v dv=frac(1, 2)v^2}, so double the right-hand side to get {m:v^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2)v^2=2x^2+x+4.5}, so {m:v^2=4x^2+2x+9}. When {m:x=2}, {m:v^2=29} and {m:v=5.385}, which is 5.39 metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="2.83" data-mode="value">
+      <p class="qtext">A particle is released from rest at {m:x=1} and moves away from {m:O} with acceleration {m:a=frac(5, x^2)}. Find its speed when {m:x=5}, to 3 significant figures.</p>
+      <ol class="ladder"><li>Write {m:frac(5, x^2)} as a power of {m:x}, then integrate {m:v frac(dv, dx)=5x^(-2)}.</li><li>It is at rest where it is released: use that to find the constant.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That loses the half when integrating {m:v dv}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2)v^2=-frac(5, x)+c}, and {m:v=0} at {m:x=1} gives {m:c=5}. So {m:v^2=10-frac(10, x)}, which is 8 at {m:x=5}, and {m:v=2.828}, which is 2.83 metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">A particle starts from rest at {m:O} with acceleration {m:a=10-4x}. How far from {m:O}, in metres, is it when it next comes to rest?</p>
+      <ol class="ladder"><li>Find {m:v^2} in terms of {m:x}, using {m:v frac(dv, dx)}.</li><li>Set {m:v^2=0} and take the solution that is not {m:x=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.5">That is where the acceleration is zero, where the speed is greatest. The particle carries on past it and stops later.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2)v^2=10x-2x^2}, so {m:v^2=4x(5-x)}, which is zero again at {m:x=5} metres.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">A particle has acceleration {m:a=-9x}, and passes {m:O} moving at 6 metres per second. Find its greatest distance from {m:O} in metres.</p>
+      <ol class="ladder"><li>Find the square of the velocity in terms of {m:x}, using {m:v frac(dv, dx)}.</li><li>The greatest distance is where the particle stops for an instant.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.41">That integrates {m:-9x} to {m:-9x^2}. The integral of {m:x} is {m:frac(1, 2)x^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2)v^2=-4.5x^2+18}, so {m:v^2=36-9x^2}, which is zero when {m:x^2=4}: 2 metres from {m:O}.</p></div>
+    </div>
+    <div class="q" data-answers="1.59" data-mode="value">
+      <p class="qtext">A particle starts from rest at {m:O} with acceleration {m:a=2 e^(-x)}. Find its speed when {m:x=1}, to 3 significant figures.</p>
+      <ol class="ladder"><li>Integrate {m:v frac(dv, dx)=2 e^(-x)}: the integral of {m:e^(-x)} is {m:-e^(-x)}.</li><li>At rest at {m:O} gives the constant; remember {m:e^0=1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.12">That loses the half when integrating {m:v dv}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2)v^2=-2 e^(-x)+c}, and {m:v=0} at {m:x=0} gives {m:c=2}. So {m:v^2=4(1-e^(-x))}, which is {m:4(1-e^(-1))=2.528} at {m:x=1}, and {m:v=1.590}, which is 1.59 metres per second.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Acceleration given in terms of velocity: finding time</h2>
+    <p><b>An example first.</b> A particle has {m:frac(dv, dt)=-2v} and starts at 10 metres per second. The right-hand side holds {m:v}, so divide both sides by {m:v} and integrate with respect to {m:t}: {m:int() frac(1, v) dv=int() -2 dt}, which gives {m:ln v=-2t+c}. At {m:t=0}, {m:ln 10=c}. So {m:ln(frac(v, 10))=-2t} and {m:v=10 e^(-2t)}. The speed falls quickly at first, then more and more slowly.</p>
+    <div class="key">
+      <p><b>Key idea:</b> when an {term:acceleration-of-velocity|acceleration is given in terms of velocity} and a time is wanted, write {m:frac(dv, dt)=a(v)} and separate the variables:</p>
+      <ul class="tick">
+        <li>{m:int() frac(1, a(v)) dv=int() 1 dt=t+c}.</li>
+        <li>Separate before you integrate: every {m:v} on the left, every {m:t} on the right.</li>
+        <li>{m:int() frac(1, v) dv=ln abs(v)}. While the particle moves in the positive direction {m:v>0}, so this is {m:ln v}.</li>
+        <li>Do not use a constant-acceleration formula: the acceleration changes as {m:v} changes.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:further-kinematics-decay-time}<figcaption>{m:v=15 e^(-0.4t)}: the speed falls by the same fraction in each second, so it never reaches zero.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: speed that dies away</h3>
+      <p>A particle moving in the positive direction has acceleration {m:a=-0.4v}, and its velocity is 15 metres per second when {m:t=0}. Find {m:v} in terms of {m:t}, and the time it takes to slow to 5 metres per second.</p>
+      <ol class="steps"><li>The acceleration is in terms of {m:v} and a time is wanted, so {m:frac(dv, dt)=-0.4v}.</li><li>Separate: {m:int() frac(1, v) dv=int() -0.4 dt}, so {m:ln v=-0.4t+c}.</li><li>{m:v=15} at {m:t=0} gives {m:c=ln 15}. So {m:ln(frac(v, 15))=-0.4t}, and {m:v=15 e^(-0.4t)}.</li><li>When {m:v=5}: {m:ln(frac(5, 15))=-0.4t}, so {m:t=frac(ln 3, 0.4)=2.7465}. It takes 2.75 seconds, to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the same with a letter, {m:a=-k v}</h3>
+      <p>A particle has acceleration {m:a=-k v}, where {m:k} is a positive constant, and starts with velocity {m:u}. Find {m:v} in terms of {m:t}, and the time for the speed to halve.</p>
+      <ol class="steps"><li>{m:int() frac(1, v) dv=int() -k dt}, so {m:ln v=-k t+c}, and {m:v=u} at {m:t=0} gives {m:c=ln u}.</li><li>{m:ln(frac(v, u))=-k t}, so {m:v=u e^(-k t)}.</li><li>Halving: {m:frac(v, u)=frac(1, 2)}, so {m:-k t=ln(frac(1, 2))=-ln 2} and {m:t=frac(ln 2, k)}. The time to halve does not depend on the starting speed.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A puck has acceleration {m:a=-0.02v^2} and starts at 20 metres per second. Find the time for its speed to fall to 10 metres per second.</p>
+      <ol class="steps"><li>{m:int() v^(-2) dv=int() -0.02 dt} gives {m:-frac(1, v)=-0.02t-c}, that is {m:frac(1, v)=0.02t+c}. At {m:t=0}, {m:c=}<span class="blank" data-answers="0.05">___</span>.</li><li>When {m:v=10}, {m:0.1=0.02t+c}, so {m:t=}<span class="blank" data-answers="2.5">___</span> seconds.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:c=frac(1, 20)=0.05}, and {m:0.02t=0.1-0.05=0.05}, so {m:t=2.5} seconds.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: acceleration in terms of velocity, finding time</h2>
+    <div class="q" data-answers="5.55" data-mode="value">
+      <p class="qtext">A particle has acceleration {m:a=-0.25v} and starts at 12 metres per second. Find the time, in seconds, for its speed to fall to 3 metres per second, to 3 significant figures.</p>
+      <ol class="ladder"><li>Write {m:frac(dv, dt)=-0.25v}, separate the variables and integrate.</li><li>Use the starting speed for the constant, then put in the final speed.</li></ol>
+      <ul class="wrong">
+        <li data-if="-5.55">That has the logarithm upside down. The speed falls, so {m:ln(frac(v, u))} is negative, and so is {m:-0.25t}: the time comes out positive.</li>
+      </ul>
+      <div class="solution"><p>{m:ln(frac(v, 12))=-0.25t}. With {m:v=3}, {m:t=frac(ln 4, 0.25)=5.545}, which is 5.55 seconds.</p></div>
+    </div>
+    <div class="q" data-answers="20.1" data-mode="value">
+      <p class="qtext">A particle has acceleration {m:a=-0.1v} and starts at 30 metres per second. Find its speed after 4 seconds, to 3 significant figures.</p>
+      <ol class="ladder"><li>Solve {m:frac(dv, dt)=-0.1v} for {m:v} in terms of {m:t}.</li><li>Put in the time.</li></ol>
+      <ul class="wrong">
+        <li data-if="18">That keeps the starting acceleration all the way, as if it were constant. The acceleration shrinks as the particle slows.</li>
+      </ul>
+      <div class="solution"><p>{m:v=30 e^(-0.1t)}, so after 4 seconds {m:v=30 e^(-0.4)=20.109}, which is 20.1 metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="3.08" data-mode="value">
+      <p class="qtext">A particle has acceleration {m:a=-0.04v^2} and starts at 8 metres per second. Find its speed after 5 seconds, to 3 significant figures.</p>
+      <ol class="ladder"><li>Separate: {m:int() v^(-2) dv=int() -0.04 dt}.</li><li>Find {m:frac(1, v)} in terms of {m:t}, then turn it the right way up.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.325">That is {m:frac(1, v)}. Take its reciprocal to get {m:v}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, v)=0.04t+frac(1, 8)}. After 5 seconds {m:frac(1, v)=0.2+0.125=0.325}, so {m:v=3.076}, which is 3.08 metres per second.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A particle has acceleration {m:a=-3v} and starts at 7 metres per second. Which is its velocity at time {m:t}?</p>
+      <ul class="options">
+        <li data-correct>{m:v=7 e^(-3t)}</li>
+        <li data-why="That treats v as a constant while integrating with respect to t. Separate the variables first.">{m:v=7-3v t}</li>
+        <li data-why="That uses a constant acceleration of -3. The acceleration is -3 times the velocity, so it changes.">{m:v=7-3t}</li>
+      </ul>
+      <ol class="ladder"><li>Separate the variables: {m:int() frac(1, v) dv=int() -3 dt}.</li><li>Find the constant from the starting velocity, then take the exponential of both sides.</li></ol>
+      <div class="solution"><p>{m:ln(frac(v, 7))=-3t}, so {m:v=7 e^(-3t)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>6. Acceleration given in terms of velocity: finding distance</h2>
+    <p><b>An example first.</b> Take the particle of lesson 5 again: {m:a=-0.4v}, starting at 15 metres per second. This time we want the distance it travels while slowing to 5 metres per second, not the time. The table says: acceleration in terms of {m:v}, distance wanted, so write the acceleration as {m:v frac(dv, dx)}. The {m:v} in front then cancels with the {m:v} in the law, which is what makes this form so quick here.</p>
+    <div class="worked">
+      <h3>Worked example: the same law, the distance this time</h3>
+      <p>A particle has acceleration {m:a=-0.4v} and passes {m:O} at 15 metres per second. Find {m:v} in terms of {m:x}, and the distance it travels while slowing to 5 metres per second.</p>
+      <ol class="steps"><li>A distance is wanted, so {m:v frac(dv, dx)=-0.4v}.</li><li>Divide both sides by {m:v}, which is not zero while the particle moves: {m:frac(dv, dx)=-0.4}.</li><li>Integrate: {m:v=-0.4x+c}, and {m:v=15} at {m:x=0} gives {m:c=15}. So {m:v=15-0.4x}: the speed falls by 0.4 metres per second for every metre.</li><li>When {m:v=5}, {m:0.4x=10}, so {m:x=25} metres.</li></ol>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> when the acceleration is in terms of {m:v} and a distance is wanted, write {m:v frac(dv, dx)=a(v)} and separate:</p>
+      <ul class="tick">
+        <li>{m:int() frac(v, a(v)) dv=int() 1 dx=x+c}.</li>
+        <li>Cancel a {m:v} on the two sides first where you can, as in {m:v frac(dv, dx)=-k v^2}, which becomes {m:frac(dv, dx)=-k v}.</li>
+        <li>The time and the distance come from different forms of the same law. Lesson 8 checks that they agree.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:further-kinematics-decay-distance}<figcaption>The same law, {m:a=-0.4v}, against distance: a straight line, {m:v=15-0.4x}.</figcaption></figure>
+    <p>The two graphs look very different, though they describe one motion. Against time the speed never reaches zero; against distance it reaches zero at 37.5 metres. The particle creeps ever more slowly towards that point and never quite gets there in any finite time.</p>
+    <div class="worked">
+      <h3>Worked example: resistance like {m:k v^2}, the distance to halve the speed</h3>
+      <p>A particle has acceleration {m:a=-k v^2}, where {m:k} is a positive constant, and starts with velocity {m:u}. Find the distance it travels while its speed halves, then the distance when {m:k=0.05}.</p>
+      <ol class="steps"><li>A distance is wanted: {m:v frac(dv, dx)=-k v^2}. Cancel one {m:v}: {m:frac(dv, dx)=-k v}.</li><li>Separate: {m:int() frac(1, v) dv=int() -k dx}, so {m:ln v=-k x+c}, and {m:c=ln u}.</li><li>{m:ln(frac(v, u))=-k x}. When the speed halves, {m:ln(frac(1, 2))=-k x}, so {m:x=frac(ln 2, k)}.</li><li>With {m:k=0.05}: {m:x=frac(ln 2, 0.05)=13.8629}, which is 13.9 metres. It does not depend on {m:u}.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle has acceleration {m:a=-0.3v} and starts at 9 metres per second from {m:O}. How far does it travel while slowing to 3 metres per second?</p>
+      <ol class="steps"><li>{m:v frac(dv, dx)=-0.3v}. Divide both sides by {m:v}: {m:frac(dv, dx)=}<span class="blank" data-answers="-0.3">___</span>.</li><li>Integrating and using the start gives {m:v=9-0.3x}. When {m:v=3}, {m:x=}<span class="blank" data-answers="20">___</span> metres.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(dv, dx)=-0.3} and {m:0.3x=6}, so {m:x=20} metres.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: acceleration in terms of velocity, finding distance</h2>
+    <div class="q" data-answers="28" data-mode="value">
+      <p class="qtext">A particle has acceleration {m:a=-0.5v} and starts from {m:O} at 14 metres per second. How far, in metres, would it travel before coming to rest?</p>
+      <ol class="ladder"><li>Write {m:v frac(dv, dx)=-0.5v} and cancel the {m:v}.</li><li>Find {m:v} in terms of {m:x}, then set {m:v=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">That multiplies the speed by the constant. The speed falls by 0.5 metres per second for each metre, so divide.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(dv, dx)=-0.5}, so {m:v=14-0.5x}, which is zero when {m:x=28} metres.</p></div>
+    </div>
+    <div class="q" data-answers="161" data-mode="value">
+      <p class="qtext">A particle has acceleration {m:a=-0.01v^2} and starts from {m:O} at 25 metres per second. How far does it travel while slowing to 5 metres per second? Give your answer in metres to 3 significant figures.</p>
+      <ol class="ladder"><li>Write {m:v frac(dv, dx)=-0.01v^2}, cancel one {m:v}, then separate the variables.</li><li>You should get a logarithm of the ratio of the two speeds.</li></ol>
+      <ul class="wrong">
+        <li data-if="2000">That treats the law as {m:-0.01v}, a straight-line fall. With {m:v^2}, cancelling one {m:v} leaves {m:frac(dv, dx)=-0.01v}, which needs a logarithm.</li>
+      </ul>
+      <div class="solution"><p>{m:ln(frac(v, 25))=-0.01x}. With {m:v=5}, {m:x=frac(ln 5, 0.01)=160.94}, which is 161 metres.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">A particle has acceleration {m:a=-0.2v} and starts from {m:O} at 6 metres per second. Find its speed, in metres per second, when {m:x=10}.</p>
+      <ol class="ladder"><li>Write {m:v frac(dv, dx)=-0.2v} and cancel the {m:v}.</li><li>Integrate with respect to {m:x}, find the constant, then put in the distance.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">That has the sign of {m:frac(dv, dx)} wrong. The particle is slowing down, so its speed falls with distance.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(dv, dx)=-0.2}, so {m:v=6-0.2x}, which is 4 metres per second when {m:x=10}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">With acceleration {m:-k v}, the speed in terms of time is never zero, but the speed in terms of distance reaches zero after a finite distance. How can both be true?</p>
+      <ul class="options">
+        <li data-correct>The particle slows ever more, covering less and less distance each second, so it approaches a finite distance without reaching it in any finite time</li>
+        <li data-why="Both forms come from the same law, and both are right. They answer different questions: how the speed depends on time, and how it depends on distance.">One of the two methods must be wrong</li>
+        <li data-why="The particle is still moving at every time, however small its speed, so it has not stopped at any finite time.">The particle stops after a finite time and then waits</li>
+      </ul>
+      <ol class="ladder"><li>How far does the particle go in each second once it is very slow?</li><li>Can a total distance be finite even if the motion never ends?</li></ol>
+      <div class="solution"><p>The distances covered in later seconds get smaller and smaller, and their total stays below a finite limit, the distance at which {m:v} would be zero. The particle approaches that point for ever.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>7. Using the starting conditions: a constant or limits</h2>
+    <p><b>An example first.</b> A particle starts from rest with acceleration {m:a=6-2v}. At first the acceleration is 6 metres per second squared, but as {m:v} grows it falls, and it is zero when {m:v=3}. So the speed rises towards 3 metres per second, a limiting speed, without reaching it. How long does it take to reach 2 metres per second? Here are two ways to bring in the start, side by side.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>With a constant</h3><p>{m:int() frac(1, 6-2v) dv=int() 1 dt}, so {m:-frac(1, 2) ln abs(6-2v)=t+c}. At {m:t=0}, {m:v=0}: {m:c=-frac(1, 2) ln 6}. So {m:t=frac(1, 2) ln(frac(6, 6-2v))}, and at {m:v=2}, {m:t=frac(1, 2) ln 3}.</p></div>
+      <div class="flip-side"><h3>With limits</h3><p>The velocity runs from 0 to 2 while the time runs from 0 to the time wanted, {m:t_1}: {m:int(0, 2) frac(1, 6-2v) dv=int(0, t_1) 1 dt}. So {m:t_1=[-frac(1, 2) ln abs(6-2v)]_0^2=frac(1, 2) ln 6-frac(1, 2) ln 2=frac(1, 2) ln 3}.</p></div>
+    </div>
+    <p>Both give {m:frac(1, 2) ln 3=0.549}, which is 0.549 seconds to 3 significant figures. Limits match the start with the start and the end with the end, so no constant is needed; a constant is better when you want a formula for {m:v} at every time.</p>
+    <div class="key">
+      <p><b>Key idea:</b> bring in the starting conditions either way, but do it properly.</p>
+      <ul class="tick">
+        <li><b>A constant:</b> add {m:c} as soon as you integrate, and find it from the starting values <i>before</i> you take exponentials. A constant added after taking exponentials is the wrong shape: it should multiply, not add.</li>
+        <li><b>Limits:</b> the lower limits are the starting values and the upper limits are the values at the end, on both sides, matched in pairs.</li>
+        <li><b>The modulus.</b> {m:int() frac(1, 6-2v) dv=-frac(1, 2) ln abs(6-2v)}. When the bracket is negative, for a particle that starts above its limiting speed, the modulus matters: keep the modulus bars inside the logarithm until you know the sign.</li>
+        <li>An acceleration of the form (a positive number) minus (a positive number) times {m:v} has a limiting speed where the acceleration is zero: the first number divided by the second.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:further-kinematics-limit}<figcaption>{m:v=3(1-e^(-2t))} gets closer and closer to the limiting speed, 3 metres per second, dashed.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: the formula for the speed, and its limit</h3>
+      <p>Carry on with {m:a=6-2v} from rest. Find {m:v} in terms of {m:t}.</p>
+      <ol class="steps"><li>From the constant method, {m:-frac(1, 2) ln(6-2v)=t-frac(1, 2) ln 6}; while {m:v<3} the bracket is positive.</li><li>Multiply by {m:-2}: {m:ln(frac(6-2v, 6))=-2t}, so {m:6-2v=6 e^(-2t)}.</li><li>{m:v=3(1-e^(-2t))}. As {m:t} grows, {m:e^(-2t)} gets closer to 0, so {m:v} gets closer to 3 metres per second, the limiting speed.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: starting above the limiting speed</h3>
+      <p>A particle has acceleration {m:a=10-0.5v} and starts at 30 metres per second. Find the time it takes to slow to 25 metres per second.</p>
+      <ol class="steps"><li>The acceleration is zero at {m:v=20}. The particle starts above that, so its acceleration is negative and it slows towards 20.</li><li>With limits: {m:t_1=int(30, 25) frac(1, 10-0.5v) dv=[-2 ln abs(10-0.5v)]_30^25}.</li><li>At {m:v=25} the bracket is {m:-2.5} and at {m:v=30} it is {m:-5}: both negative, which is why the modulus is needed. {m:t_1=-2 ln 2.5+2 ln 5=2 ln 2=1.386}, which is 1.39 seconds.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle starts from rest with acceleration {m:a=8-2v}. Find its limiting speed, and the time to reach 2 metres per second.</p>
+      <ol class="steps"><li>The acceleration is zero when {m:v=}<span class="blank" data-answers="4">___</span>.</li><li>{m:t_1=int(0, 2) frac(1, 8-2v) dv}, which is <span class="blank" data-answers="0.347">___</span> seconds to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The limiting speed is 4 metres per second, and {m:t_1=frac(1, 2) ln 2=0.3466}, which is 0.347 seconds.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: using the starting conditions</h2>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">A particle starts from rest with acceleration {m:a=15-3v}. Find its limiting speed in metres per second.</p>
+      <ol class="ladder"><li>The speed stops changing when the acceleration is zero.</li><li>Solve: acceleration equals zero.</li></ol>
+      <ul class="wrong">
+        <li data-if="15">That is the acceleration at the start. The limiting speed is where the acceleration falls to zero.</li>
+      </ul>
+      <div class="solution"><p>{m:15-3v=0} when {m:v=5} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="0.866" data-mode="value">
+      <p class="qtext">A particle starts from rest with acceleration {m:a=4-0.8v}. Find the time, in seconds, to reach 2.5 metres per second, to 3 significant figures.</p>
+      <ol class="ladder"><li>Write {m:frac(dv, dt)=4-0.8v} and separate, using limits for {m:v} and {m:t}.</li><li>{m:int() frac(1, 4-0.8v) dv=-frac(1, 0.8) ln abs(4-0.8v)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-0.866">That puts the limits the wrong way round. The lower limits are the values at the start.</li>
+      </ul>
+      <div class="solution"><p>{m:t_1=[-1.25 ln abs(4-0.8v)]_0^2.5=-1.25 ln 2+1.25 ln 4=1.25 ln 2=0.8664}, which is 0.866 seconds.</p></div>
+    </div>
+    <div class="q" data-answers="11.0" data-mode="value">
+      <p class="qtext">A particle has acceleration {m:a=2-0.1v} and starts at 35 metres per second. Find the time, in seconds, to slow to 25 metres per second, to 3 significant figures.</p>
+      <ol class="ladder"><li>Where is the acceleration zero? Is the particle above or below that speed?</li><li>Integrate {m:frac(1, 2-0.1v)} with limits from the starting speed to the final one, keeping the modulus.</li></ol>
+      <ul class="wrong">
+        <li data-if="-11.0">That has the sign wrong. With the modulus, both logarithms are of positive numbers; the time must come out positive.</li>
+      </ul>
+      <div class="solution"><p>{m:t_1=[-10 ln abs(2-0.1v)]_35^25=-10 ln 0.5+10 ln 1.5=10 ln 3=10.986}, which is 11.0 seconds.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A particle has acceleration {m:a=5-v} and starts at 8 metres per second. Why must you write {m:-ln abs(5-v)} rather than {m:-ln(5-v)}?</p>
+      <ul class="options">
+        <li data-correct>The particle starts above its limiting speed, so {m:5-v} is negative throughout, and the logarithm of a negative number is not defined</li>
+        <li data-why="The modulus is needed whatever the starting speed could be; here it matters because the bracket is negative for the whole motion.">Because the modulus always changes the answer</li>
+        <li data-why="The particle starts at 8 metres per second and slows towards 5, so it never passes 5: the bracket stays negative.">Because the particle passes through 5 metres per second</li>
+      </ul>
+      <ol class="ladder"><li>What is the sign of {m:5-v} when {m:v} is 8?</li><li>Does {m:v} ever drop below the speed where the acceleration is zero?</li></ol>
+      <div class="solution"><p>{m:v} falls from 8 towards 5, so {m:5-v} is negative for the whole motion. {m:int() frac(1, 5-v) dv=-ln abs(5-v)}, and only the modulus keeps the logarithm defined.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>8. From velocity back to displacement and time</h2>
+    <p><b>An example first.</b> Lesson 7 gave {m:v=3(1-e^(-2t))} for a particle starting from rest at {m:O}. Velocity is {m:frac(dx, dt)}, so integrate with respect to {m:t}: {m:x=3t+frac(3, 2)e^(-2t)+c}. At {m:t=0}, {m:x=0}, so {m:0=frac(3, 2)+c} and {m:c=-frac(3, 2)}. This is the A-level step, and it works because {m:v} is now a function of {m:t}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> go on to {m:x} in terms of {m:t} only once {m:v} is a function of {m:t} that you can integrate.</p>
+      <ul class="tick">
+        <li>{m:v} in terms of {m:t}: integrate with respect to {m:t}, then find the constant from the starting displacement.</li>
+        <li>{m:v} in terms of {m:x}: write {m:frac(dx, dt)=v(x)} and separate the variables, {m:int() frac(1, v(x)) dx=int() 1 dt}.</li>
+        <li>If neither integral can be done, stop: the question will not ask for {m:x} in terms of {m:t}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the time and the distance checked against each other</h3>
+      <p>Lessons 5 and 6 solved {m:a=-0.4v}, starting at 15 metres per second from {m:O}, two ways. The time to slow to 5 metres per second was {m:frac(ln 3, 0.4)} seconds, and the distance was 25 metres. Check that they agree.</p>
+      <ol class="steps"><li>{m:v=15 e^(-0.4t)}, so {m:x=int() 15 e^(-0.4t) dt=-37.5 e^(-0.4t)+c}. At {m:t=0}, {m:x=0}: {m:c=37.5}, so {m:x=37.5(1-e^(-0.4t))}.</li><li>At {m:t=frac(ln 3, 0.4)}, {m:e^(-0.4t)=e^(-ln 3)=frac(1, 3)}.</li><li>{m:x=37.5*frac(2, 3)=25} metres, the distance lesson 6 found from {m:v frac(dv, dx)}. The two forms of the same law agree.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a full problem, ending with {m:x} in terms of {m:t}</h3>
+      <p>A particle leaves {m:O} at 4 metres per second with acceleration {m:a=-2v^2}. Find {m:v} in terms of {m:t}, then {m:x} in terms of {m:t}, and its displacement after 1 second.</p>
+      <ol class="steps"><li>{m:frac(dv, dt)=-2v^2}: {m:int() v^(-2) dv=int() -2 dt}, so {m:frac(1, v)=2t+c}, and {m:c=frac(1, 4)}.</li><li>{m:frac(1, v)=frac(8t+1, 4)}, so {m:v=frac(4, 8t+1)}.</li><li>{m:x=int() frac(4, 8t+1) dt=frac(1, 2) ln(8t+1)+c}, and {m:x=0} at {m:t=0} gives {m:c=0} because {m:ln 1=0}.</li><li>After 1 second, {m:x=frac(1, 2) ln 9=ln 3=1.0986}, which is 1.10 metres.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle leaves {m:O} at 6 metres per second with acceleration {m:a=-0.15v}. Lesson 6&rsquo;s method gives {m:v=6-0.15x}. Find {m:x} in terms of {m:t}, and the displacement after 4 seconds.</p>
+      <ol class="steps"><li>{m:frac(dx, dt)=6-0.15x}. Separating and using {m:x=0} at {m:t=0} gives {m:x=40(1-e^(-0.15t))}. As {m:t} grows, {m:x} gets closer to <span class="blank" data-answers="40">___</span> metres.</li><li>After 4 seconds, {m:x=40(1-e^(-0.6))}, which is <span class="blank" data-answers="18.0">___</span> metres to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:x} approaches 40 metres, where {m:v=0}. After 4 seconds {m:x=40(1-0.5488)=18.047}, which is 18.0 metres.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: from velocity back to displacement</h2>
+    <div class="q" data-answers="4.41" data-mode="value">
+      <p class="qtext">A particle leaves {m:O} from rest with {m:v=6(1-e^(-0.5t))}. Find its displacement, in metres, when {m:t=2}, to 3 significant figures.</p>
+      <ol class="ladder"><li>Integrate {m:v} with respect to {m:t}, remembering the constant.</li><li>Use {m:x=0} at {m:t=0} to find the constant, then put in the time.</li></ol>
+      <ul class="wrong">
+        <li data-if="16.4">That leaves out the constant of integration. At {m:t=0} the displacement must be 0.</li>
+      </ul>
+      <div class="solution"><p>{m:x=6t+12 e^(-0.5t)+c}, and {m:x=0} at {m:t=0} gives {m:c=-12}. When {m:t=2}, {m:x=12+12 e^(-1)-12=4.414}, which is 4.41 metres.</p></div>
+    </div>
+    <div class="q" data-answers="1.07" data-mode="value">
+      <p class="qtext">A particle leaves {m:O} at 2 metres per second with acceleration {m:a=-3v^2}. Find its displacement, in metres, after 4 seconds, to 3 significant figures.</p>
+      <ol class="ladder"><li>Find {m:frac(1, v)} in terms of {m:t}, then {m:v}.</li><li>Integrate {m:v} with respect to {m:t}. Integrating one over a linear expression in {m:t} gives a logarithm, divided by the number in front of {m:t}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6.44">That leaves out a factor when integrating: the logarithm must be divided by the number in front of {m:t} inside it.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, v)=3t+frac(1, 2)}, so {m:v=frac(2, 6t+1)} and {m:x=frac(1, 3) ln(6t+1)}. After 4 seconds, {m:x=frac(1, 3) ln 25=1.0729}, which is 1.07 metres.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">You have found {m:v^2=36-9x^2} for a particle. Which is the next step to find {m:x} in terms of {m:t}?</p>
+      <ul class="options">
+        <li data-correct>Write the velocity as the rate of change of {m:x} with time, separate, and integrate the reciprocal of the speed with respect to {m:x}</li>
+        <li data-why="v is given in terms of x, not t, so integrating it with respect to t is stuck.">Integrate the velocity with respect to {m:t}</li>
+        <li data-why="Differentiating would give the acceleration, not the displacement.">Differentiate {m:v^2} with respect to {m:x}</li>
+      </ul>
+      <ol class="ladder"><li>Is the velocity a function of {m:t} or of {m:x}?</li><li>Read the second line of the Key idea in lesson 8.</li></ol>
+      <div class="solution"><p>{m:v} is a function of {m:x}, so write {m:frac(dx, dt)=sqrt(36-9x^2)} and separate the variables. (A later page, on simple harmonic motion, finishes this integral.)</p></div>
+    </div>
+    <div class="q" data-answers="30" data-mode="value">
+      <p class="qtext">A particle leaves {m:O} with {m:v=9 e^(-0.3t)}. What distance, in metres, does its displacement get closer and closer to as {m:t} grows?</p>
+      <ol class="ladder"><li>Integrate {m:v} with respect to {m:t} and use {m:x=0} at {m:t=0}.</li><li>What happens to the exponential term as {m:t} grows?</li></ol>
+      <ul class="wrong">
+        <li data-if="2.7">That multiplies the starting speed by the constant. Integrating divides by it.</li>
+      </ul>
+      <div class="solution"><p>{m:x=30(1-e^(-0.3t))}, and as {m:t} grows {m:e^(-0.3t)} gets closer to 0, so {m:x} gets closer to 30 metres.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the motion back to the acceleration</h2>
+    <p>So far you have started with the acceleration and found the motion. Now turn it round.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the acceleration, find {m:v^2} in terms of {m:x}, or {m:v} in terms of {m:t}, or a time or a distance.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From {m:v} in terms of {m:x}, find the acceleration. From a time or a distance to halve the speed, find the constant {m:k} in the law.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> differentiating undoes integrating.</p>
+      <ul class="tick">
+        <li>From {m:v^2} in terms of {m:x}: the acceleration is {m:frac(d, dx)(frac(1, 2)v^2)}, by lesson 2.</li>
+        <li>From a measured time or distance: put it into the solved law and solve for {m:k}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from the speed back to the acceleration</h3>
+      <p>A particle moves so that {m:v^2=50-2x^2}. Find its acceleration in terms of {m:x}.</p>
+      <ol class="steps"><li>{m:frac(1, 2)v^2=25-x^2}.</li><li>{m:a=frac(d, dx)(25-x^2)=-2x}. The acceleration points back towards {m:O} and grows with the distance.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from the time to halve back to the constant</h3>
+      <p>A particle has acceleration {m:a=-k v}, and its speed halves in 8 seconds. Find {m:k}.</p>
+      <ol class="steps"><li>Lesson 5 gave the time to halve as {m:frac(ln 2, k)}.</li><li>{m:frac(ln 2, k)=8}, so {m:k=frac(ln 2, 8)=0.0866}, which is 0.0866 per second.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle moves so that {m:v^2=3x^3+7}. Find its acceleration when {m:x=2}.</p>
+      <ol class="steps"><li>{m:frac(1, 2)v^2=1.5x^3+3.5}, so {m:a=}<span class="blank" data-answers="4.5">___</span>{m:x^2}.</li><li>When {m:x=2}, {m:a=}<span class="blank" data-answers="18">___</span> metres per second squared.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:a=4.5x^2}, which is {m:4.5*4=18} metres per second squared at {m:x=2}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="2.5" data-mode="value">
+      <p class="qtext">A particle moves so that {m:v^2=16+6x-x^2}. Find its acceleration, in metres per second squared, when {m:x=0.5}.</p>
+      <ol class="ladder"><li>Halve the expression first.</li><li>Differentiate with respect to {m:x}, then put in the displacement.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That differentiates {m:v^2}, not {m:frac(1, 2)v^2}. Halve it first.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2)v^2=8+3x-frac(1, 2)x^2}, so {m:a=3-x}, which is 2.5 metres per second squared at {m:x=0.5}.</p></div>
+    </div>
+    <div class="q" data-answers="0.220" data-mode="value">
+      <p class="qtext">A particle has acceleration {m:a=-k v}. Its speed falls from 18 metres per second to 6 metres per second in 5 seconds. Find {m:k}, to 3 significant figures.</p>
+      <ol class="ladder"><li>Use {m:ln(frac(v, u))=-k t} from lesson 5.</li><li>Put in the two speeds and the time, then solve for {m:k}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.10">That is {m:k t}, not {m:k}. Divide by the time.</li>
+      </ul>
+      <div class="solution"><p>{m:ln(frac(6, 18))=-5k}, so {m:k=frac(ln 3, 5)=0.2197}, which is 0.220 per second.</p></div>
+    </div>
+    <div class="q" data-answers="0.5" data-mode="value">
+      <p class="qtext">A particle has acceleration {m:a=-k v}. Its speed falls from 12 metres per second to 9 metres per second while it travels 6 metres. Find {m:k}.</p>
+      <ol class="ladder"><li>A distance is given, so use {m:v frac(dv, dx)=-k v}: the speed falls by {m:k} for each metre.</li><li>Divide the fall in speed by the distance.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That divides the distance by the fall in speed. The speed falls by {m:k} for each metre, so divide the fall by the distance.</li>
+      </ul>
+      <div class="solution"><p>{m:v=12-k x}, so {m:9=12-6k} and {m:k=0.5} per second.</p></div>
+    </div>
+    <div class="q" data-answers="0.0198" data-mode="value">
+      <p class="qtext">A particle has acceleration {m:a=-k v^2}. Its speed halves while it travels 35 metres. Find {m:k}, to 3 significant figures.</p>
+      <ol class="ladder"><li>Lesson 6 gave the distance to halve the speed in terms of {m:k}.</li><li>Set that equal to the distance and solve.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0286">That leaves out the logarithm: the distance to halve is {m:frac(ln 2, k)}, not {m:frac(1, k)}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(ln 2, k)=35}, so {m:k=frac(ln 2, 35)=0.01980}, which is 0.0198 per metre.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ali says:</b> {m:a=10x}, so {m:v frac(dv, dx)=10x}, and {m:int() v dv=v^2}, giving {m:v^2=5x^2+c}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:int() v dv} is half of {m:v^2}, so the right-hand side must be doubled</li>
+        <li data-why="Integrating 10x with respect to x does give 5x squared. The slip is on the left.">The integral of {m:10x} should be {m:10x^2}</li>
+        <li data-why="v dv/dx is the right form for an acceleration in terms of x. The slip is in integrating it.">He should have used {m:frac(dv, dt)}</li>
+      </ul>
+      <ol class="ladder"><li>Differentiate {m:v^2} with respect to {m:v}. Do you get {m:v}?</li><li>What must you integrate to get {m:v}?</li></ol>
+      <div class="solution"><p>{m:int() v dv=frac(1, 2)v^2}, so {m:frac(1, 2)v^2=5x^2+c} and {m:v^2=10x^2+2c}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Beth says:</b> the acceleration is {m:a=frac(dv, dx)}, so with {m:v=4x+3} the acceleration is 4 everywhere. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The acceleration is {m:v frac(dv, dx)}: she must multiply by {m:v}, so it is {m:4(4x+3)}</li>
+        <li data-why="The derivative of 4x + 3 is 4; that part is right. The slip is calling dv/dx the acceleration.">The derivative of {m:4x+3} is not 4</li>
+        <li data-why="A rate of change of velocity per metre is not the same as per second. The particle covers v metres each second.">Nothing: {m:frac(dv, dx)} and {m:frac(dv, dt)} are the same</li>
+      </ul>
+      <ol class="ladder"><li>{m:frac(dv, dx)} is the change of velocity per metre. How many metres does the particle cover each second?</li><li>Write the chain rule for {m:frac(dv, dt)}.</li></ol>
+      <div class="solution"><p>{m:a=v frac(dv, dx)=(4x+3)*4}, which changes with {m:x}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Cal says:</b> for {m:a=-0.5v} starting at 6 metres per second, I integrated {m:frac(dv, dt)=-0.5v} to get {m:ln v=-0.5t}, then wrote {m:v=e^(-0.5t)+c} and found {m:c=5}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The constant belongs in {m:ln v=-0.5t+c}, found before taking exponentials, which gives {m:v=6 e^(-0.5t)}</li>
+        <li data-why="Separating to the integral of 1 over v is right, and so is the logarithm. The slip is where the constant goes.">The integral of {m:frac(1, v)} is not {m:ln v}</li>
+        <li data-why="The question asks about the speed over time, so dv/dt is the right form. The slip is the constant.">He should have used {m:v frac(dv, dx)}</li>
+      </ul>
+      <ol class="ladder"><li>Where should the constant of integration appear, as soon as you integrate?</li><li>What does {m:e^(-0.5t+c)} become?</li></ol>
+      <div class="solution"><p>{m:ln v=-0.5t+c} with {m:c=ln 6}, so {m:v=e^(ln 6) e^(-0.5t)=6 e^(-0.5t)}. Adding the constant after taking exponentials gives the wrong shape: a speed that settles at 5 instead of dying away.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="13" data-mode="value">
+      <p class="qtext">A cyclist starts from rest with acceleration {m:a=5.2-0.4v}. Find the cyclist&rsquo;s limiting speed in metres per second.</p>
+      <ol class="ladder"><li>The speed stops changing when the acceleration is zero.</li><li>Solve: acceleration equals zero.</li></ol>
+      <ul class="wrong">
+        <li data-if="5.2">That is the acceleration at the start. The limiting speed is where the acceleration is zero.</li>
+      </ul>
+      <div class="solution"><p>{m:5.2-0.4v=0} when {m:v=13} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="3.61" data-mode="value">
+      <p class="qtext">A particle has acceleration {m:a=2x+5}, and its velocity is 1 metre per second at {m:O}. Find its speed when {m:x=1}, to 3 significant figures.</p>
+      <ol class="ladder"><li>The acceleration is in terms of {m:x}: use {m:v frac(dv, dx)}.</li><li>Find the constant, then double for {m:v^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.65">That loses the half: {m:int() v dv=frac(1, 2)v^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2)v^2=x^2+5x+frac(1, 2)}, so {m:v^2=2x^2+10x+1}, which is 13 at {m:x=1}, and {m:v=3.6056}, which is 3.61 metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="8.23" data-mode="value">
+      <p class="qtext">A particle has acceleration {m:a=-0.06v^2} and leaves {m:O} at 15 metres per second. Find its speed when it is 10 metres from {m:O}, to 3 significant figures.</p>
+      <ol class="ladder"><li>A distance is given: write {m:v frac(dv, dx)=-0.06v^2} and cancel one {m:v}.</li><li>Separate, integrate and use the starting speed.</li></ol>
+      <ul class="wrong">
+        <li data-if="11.1">That halves the constant, as if there were a half in front of the {m:v^2}. Cancel one {m:v} instead.</li>
+      </ul>
+      <div class="solution"><p>{m:ln(frac(v, 15))=-0.06x}, so {m:v=15 e^(-0.6)=8.232}, which is 8.23 metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="16" data-mode="value">
+      <p class="qtext">A particle starts from rest with acceleration {m:a=4t^3}. Find its velocity, in metres per second, when {m:t=2}.</p>
+      <ol class="ladder"><li>The acceleration is in terms of {m:t}: integrate with respect to {m:t}.</li><li>It starts from rest, so find the constant, then put in the time.</li></ol>
+      <ul class="wrong">
+        <li data-if="32">That is the acceleration at that time. Integrate it to get the velocity.</li>
+      </ul>
+      <div class="solution"><p>{m:v=t^4+c}, with {m:c=0}, so {m:v=16} metres per second when {m:t=2}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A boat with its engine off has acceleration {m:a=-0.03v^2}. You want the time for its speed to fall from 8 to 4 metres per second. Which form do you use, and why?</p>
+      <ul class="options">
+        <li data-correct>The rate of change of velocity with time, because the acceleration is in terms of {m:v} and a time is wanted</li>
+        <li data-why="v dv/dx would give the distance travelled while the speed falls, not the time.">The velocity times the rate of change of velocity with distance, because the acceleration holds {m:v}</li>
+        <li data-why="The acceleration holds v, which changes with time, so it cannot be integrated with respect to t as it stands.">Integrate the acceleration with respect to {m:t} as it stands</li>
+      </ul>
+      <ol class="ladder"><li>What is the acceleration given in terms of?</li><li>Is a time or a distance wanted?</li></ol>
+      <div class="solution"><p>Use {m:frac(dv, dt)=-0.03v^2} and separate the variables: {m:int() v^(-2) dv=int() -0.03 dt}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement.</p>
+    <h3>Question 1 (5 marks)</h3>
+    <p>A particle {m:A} moves along a straight line. At time {m:t} seconds it is {m:x} metres from a fixed point {m:O} on the line, and the positive direction is the direction it moves as it passes {m:O}. Its acceleration is {m:-(1+2x)} metres per second squared. It passes {m:O} with speed 5 metres per second.</p>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Show that {m:v^2=25-2x-2x^2}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>The acceleration is in terms of {m:x}: write it as {m:v frac(dv, dx)}.</li><li>Integrate both sides, and use the speed at {m:O} to find the constant.</li></ol>
+      <div class="solution">
+        <p>{m:v frac(dv, dx)=-(1+2x)}, so {m:frac(1, 2)v^2=-x-x^2+c}. At {m:x=0}, {m:v=5}: {m:c=12.5}. So {m:v^2=25-2x-2x^2}.</p>
+        <ul class="markscheme"><li><b>M1</b> for using {m:v frac(dv, dx)} for the acceleration and separating the variables</li><li><b>M1</b> for integrating to {m:frac(1, 2)v^2=-x-x^2+c}</li><li><b>A1</b> for using {m:v=5} at {m:x=0} to reach {m:v^2=25-2x-2x^2}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="3.07" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the greatest distance of {m:A} from {m:O} in the positive direction, to 3 significant figures. Type the value, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The particle is furthest from {m:O} when it stops for an instant.</li><li>Set {m:v^2=0} and solve the quadratic, taking the positive root.</li></ol>
+      <ul class="wrong">
+        <li data-if="-4.07">That is the negative root. The greatest distance in the positive direction is the positive root.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:2x^2+2x-25=0}, so {m:x=frac(-2+sqrt(204), 4)=3.0707}, which is 3.07 metres.</p>
+        <ul class="markscheme"><li><b>M1</b> for setting {m:v^2=0} and solving the quadratic</li><li><b>A1</b> for 3.07 metres</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (6 marks)</h3>
+    <p>A boat moves in a straight line with its engine off. The positive direction is its direction of motion. Its acceleration is modelled as {m:-0.08v} metres per second squared, and at time {m:t=0} it passes a buoy {m:O} at 10 metres per second.</p>
+    <div class="q" data-answers="11.5" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the time it takes for the boat&rsquo;s speed to fall to 4 metres per second, to 3 significant figures. Type the value in seconds, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>A time is wanted: write the acceleration as {m:frac(dv, dt)}.</li><li>Separate the variables and integrate between the two speeds.</li></ol>
+      <ul class="wrong">
+        <li data-if="-11.5">That has the logarithm upside down. The speed falls, and the time must come out positive.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:int(10, 4) frac(1, v) dv=int(0, t_1) -0.08 dt}, so {m:ln(frac(4, 10))=-0.08t_1} and {m:t_1=frac(ln 2.5, 0.08)=11.453}, which is 11.5 seconds.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(dv, dt)=-0.08v} and separating the variables</li><li><b>M1</b> for integrating to a logarithm and using the two speeds</li><li><b>A1</b> for 11.5 seconds</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="75" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the distance from the buoy when the speed has fallen to 4 metres per second. Type the value in metres, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>A distance is wanted: write the acceleration as {m:v frac(dv, dx)} and cancel the {m:v}.</li><li>Find {m:v} in terms of {m:x} and put in the final speed.</li></ol>
+      <ul class="wrong">
+        <li data-if="125">That is how far the boat would go before stopping. The question asks where its speed is 4 metres per second.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(dv, dx)=-0.08}, so {m:v=10-0.08x}. When {m:v=4}, {m:x=frac(6, 0.08)=75} metres.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:v frac(dv, dx)=-0.08v}, giving {m:v=10-0.08x}</li><li><b>A1</b> for 75 metres</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="125" data-mode="value" data-marks="1">
+      <p class="qtext"><b>(c)</b> [1 mark] According to the model, what distance from the buoy does the boat get closer and closer to? Type the value in metres, then open the mark scheme.</p>
+      <ol class="ladder"><li>Use your formula for {m:v} in terms of {m:x}.</li><li>Where would the speed be zero?</li></ol>
+      <ul class="wrong">
+        <li data-if="75">That is where the speed is 4 metres per second. Find where it would be zero.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:v=0} when {m:x=frac(10, 0.08)=125} metres. The boat gets ever closer to this point without reaching it.</p>
+        <ul class="markscheme"><li><b>B1</b> for 125 metres</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (6 marks)</h3>
+    <p>A model car moves along a straight track, in the positive direction. It starts from rest, and while its motor runs its acceleration is {m:3-0.2v} metres per second squared. When its speed reaches 10 metres per second the motor stops, and from then on its acceleration is {m:-0.025v^2} metres per second squared.</p>
+    <div class="q" data-answers="5.49" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the time for which the motor runs, to 3 significant figures. Type the value in seconds, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>A time is wanted, and the acceleration is in terms of {m:v}: use {m:frac(dv, dt)}.</li><li>Integrate {m:frac(1, 3-0.2v)} from rest to the speed where the motor stops.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.33">That treats the starting acceleration as constant. The acceleration falls as the speed rises.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:t_1=int(0, 10) frac(1, 3-0.2v) dv=[-5 ln abs(3-0.2v)]_0^10=-5 ln 1+5 ln 3=5 ln 3=5.493}, which is 5.49 seconds.</p>
+        <ul class="markscheme"><li><b>M1</b> for separating {m:frac(dv, dt)=3-0.2v}</li><li><b>M1</b> for integrating to {m:-5 ln abs(3-0.2v)} with limits 0 and 10</li><li><b>A1</b> for 5.49 seconds</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="27.7" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the distance the car travels after the motor stops while its speed falls to 5 metres per second, to 3 significant figures. Type the value in metres, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The second stage has a different law. A distance is wanted: use {m:v frac(dv, dx)} and cancel one {m:v}.</li><li>Measure the distance from where the motor stops, where the speed is 10 metres per second.</li></ol>
+      <ul class="wrong">
+        <li data-if="200">That treats the speed as falling in a straight line with distance. With {m:v^2}, cancelling one {m:v} leaves a logarithm.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(dv, dx)=-0.025v}, so {m:ln(frac(v, 10))=-0.025x}. When {m:v=5}, {m:x=frac(ln 2, 0.025)=27.7259}, which is 27.7 metres.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:v frac(dv, dx)=-0.025v^2} and separating the variables</li><li><b>M1</b> for {m:ln(frac(v, 10))=-0.025x}, using the speed of 10 at the start of this stage</li><li><b>A1</b> for 27.7 metres</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (5 marks)</h3>
+    <p>A particle moves along a straight line away from a fixed point {m:O}, in the positive direction. When it is {m:x} metres from {m:O} its acceleration is {m:frac(2, x+1)} metres per second squared. Its speed at {m:O} is 1 metre per second.</p>
+    <div class="q" data-answers="2.56" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find its speed when {m:x=3}, to 3 significant figures. Type the value in metres per second, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Write {m:v frac(dv, dx)=frac(2, x+1)} and integrate: the integral of {m:frac(1, x+1)} is {m:ln(x+1)}.</li><li>Use the speed at {m:O}, then double for {m:v^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.94">That loses the half: {m:int() v dv=frac(1, 2)v^2}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(1, 2)v^2=2 ln(x+1)+c}, and {m:v=1} at {m:x=0} gives {m:c=frac(1, 2)}. So {m:v^2=1+4 ln(x+1)}. At {m:x=3}, {m:v^2=1+4 ln 4=6.545}, and {m:v=2.558}, which is 2.56 metres per second.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:v frac(dv, dx)=frac(2, x+1)} and integrating to a logarithm</li><li><b>M1</b> for using {m:v=1} at {m:x=0} to reach {m:v^2=1+4 ln(x+1)}</li><li><b>A1</b> for 2.56 metres per second</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="6.39" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the distance from {m:O} where the speed is 3 metres per second, to 3 significant figures. Type the value in metres, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Put the speed into your formula for {m:v^2}.</li><li>Solve for {m:ln(x+1)}, then use the exponential to undo the logarithm.</li></ol>
+      <ul class="wrong">
+        <li data-if="53.6">That uses {m:v^2=1+2 ln(x+1)}, which loses the half when integrating {m:v dv}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:9=1+4 ln(x+1)}, so {m:ln(x+1)=2} and {m:x=e^2-1=6.389}, which is 6.39 metres.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:ln(x+1)=2}</li><li><b>A1</b> for 6.39 metres</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Modelling assumptions</h2>
+    <p>Every answer on this page rests on assumptions about the model. Here is what each one means, and what changes if it fails.</p>
+    <ul class="tick">
+      <li><b>The body is a particle on a straight line.</b> Its size and any spin are ignored, so one displacement {m:x} says where it is. A body that turns or moves in two directions needs more than one equation.</li>
+      <li><b>The rule for the acceleration holds the whole time.</b> A rule such as {m:a=-0.4v} is a model fitted to measurements. If the law changes part way, as when a motor stops, each stage needs its own equation, with the end of one stage as the start of the next.</li>
+      <li><b>The particle does not turn round.</b> A rule written for motion in the positive direction, such as a resistance {m:-k v^2}, may give the wrong sign if the particle reverses. Check that {m:v} keeps its sign over the motion you are modelling.</li>
+      <li><b>The speed never quite reaches its limit, or zero.</b> The exponential solutions approach their limits for ever. A real boat stops, because at low speed other forces, which the model leaves out, take over.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the chain rule fits.</b> Acceleration is the rate of change of velocity with time. But velocity also changes as the position changes, and the particle covers {m:v} metres each second. So (change of {m:v} per second) = (change of {m:v} per metre) &times; (metres per second). That is the chain rule, {m:frac(dv, dt)=frac(dv, dx)*frac(dx, dt)}, and since {m:frac(dx, dt)=v} it is {m:v frac(dv, dx)}. The opening example of lesson 2 is this sentence with numbers: 3 per metre times 4 metres each second is 12 per second.</li>
+      <li><b>Why the form to choose is the one with your letters.</b> Each form puts two variables into one equation: {m:frac(dv, dt)} links {m:v} with {m:t}, and {m:v frac(dv, dx)} links {m:v} with {m:x}. To integrate, each side must hold one variable only. So the form to choose is the one that contains what you are given and what you want. A third letter, such as {m:x} in {m:frac(dv, dt)=-4x}, has no partner to integrate against, and the method sticks.</li>
+      <li><b>Why separating the variables works.</b> {m:frac(dv, dt)=a(v)} says the speed changes by {m:a(v)} each second. Turn it round: each unit of speed takes {m:frac(1, a(v))} seconds. Adding up those times over the change in speed, which is integrating {m:frac(1, a(v))} with respect to {m:v}, gives the total time. In the same way {m:frac(v, a(v))} is the number of metres each unit of speed takes, and adding those up gives the distance.</li>
+      <li><b>Why the half appears.</b> {m:v frac(dv, dx)} is the derivative of {m:frac(1, 2)v^2} with respect to {m:x}, so integrating it gives {m:frac(1, 2)v^2}. Multiply by the mass and this is the work-energy principle: {m:frac(1, 2)m v^2} is the kinetic energy, and {m:int() m a dx} is the work done by the force.</li>
+      <li><b>Why the time and the distance agree.</b> Both come from one law, written two ways. Lesson 8 checked it with numbers: the displacement found from {m:v} in terms of {m:t}, at the time from lesson 5, is the distance from lesson 6.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Integrating an acceleration in terms of {m:x} or {m:v} with respect to {m:t}, treating {m:x} or {m:v} as a constant.</li>
+      <li>Writing {m:frac(dv, dx)} for the acceleration and forgetting to multiply by {m:v}.</li>
+      <li>Losing the half: {m:int() v dv=frac(1, 2)v^2}, not {m:v^2}.</li>
+      <li>Integrating before separating the variables, so {m:v} is left on the side being integrated with respect to {m:t} or {m:x}.</li>
+      <li>Leaving out the constant of integration, or adding it after taking exponentials instead of straight after integrating.</li>
+      <li>Dropping the modulus bars inside a logarithm when the bracket is negative, as for a particle that starts above its limiting speed.</li>
+      <li>Using a constant-acceleration formula, or an A-level method for an acceleration in terms of {m:t}, on an acceleration in terms of {m:v}.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Turning a force law into a differential equation and solving it is a core activity of many university dynamics modules, in physics, engineering and applied mathematics alike. You may meet the same separable equations far from mechanics: in chemical kinetics, where a reaction rate depends on how much is left; in pharmacology, where a drug is cleared from the body; and in electronics, where a capacitor discharges through a resistor.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="further-kinematics">
+      <li><label><input type="checkbox"> write acceleration as dv/dt, as the second derivative of displacement, and as v dv/dx</label></li>
+      <li><label><input type="checkbox"> explain where v dv/dx comes from, using the chain rule</label></li>
+      <li><label><input type="checkbox"> choose the form of the acceleration from what it depends on and what is wanted</label></li>
+      <li><label><input type="checkbox"> find v squared in terms of x from an acceleration in terms of x</label></li>
+      <li><label><input type="checkbox"> find a time, or v in terms of t, from an acceleration in terms of v</label></li>
+      <li><label><input type="checkbox"> find a distance, or v in terms of x, from an acceleration in terms of v</label></li>
+      <li><label><input type="checkbox"> use the starting conditions as a constant or as limits, keeping the modulus where it matters</label></li>
+      <li><label><input type="checkbox"> go on to x in terms of t when the velocity can be integrated</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the map</a></p>
+  </div>
+</section>
+</main>

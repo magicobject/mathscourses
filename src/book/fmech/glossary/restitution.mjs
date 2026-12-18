@@ -1,0 +1,58 @@
+// Glossary entries owned by the restitution topic (src/pages/courses/further-mechanics/restitution.html).
+// A term taught by two topics is defined once, in the earlier topic; later topics link to it with {term:id}.
+export const GLOSSARY_ENTRIES = [
+  {
+    id: 'direct-impact',
+    term: 'Direct impact',
+    strand: 'fm-momentum',
+    def: 'A collision in which the bodies move along one straight line before and after it, the line joining their centres, so every velocity is a number with a sign. A ball that hits a wall square on is a direct impact too.',
+    example: 'Two snooker balls roll along the same line and one hits the other full on. Both carry on along that line.',
+    watch: 'If the bodies meet off-centre, they move off in different directions. That is an oblique impact, a later topic.',
+    see: ['coefficient-of-restitution'],
+  },
+  {
+    id: 'speed-of-approach',
+    term: 'Speed of approach',
+    strand: 'fm-momentum',
+    def: 'How fast the gap between two bodies is closing immediately before they collide. If they move the same way it is the difference of their speeds; if they move towards each other it is the sum. For a body hitting a fixed wall it is the body&rsquo;s speed.',
+    example: 'A moves right at 7 metres per second and B, ahead of it, moves right at 3 metres per second. The gap closes at 4 metres per second.',
+    watch: 'Two bodies moving towards each other approach at the sum of their speeds, not the difference.',
+    see: ['speed-of-separation', 'coefficient-of-restitution'],
+  },
+  {
+    id: 'speed-of-separation',
+    term: 'Speed of separation',
+    strand: 'fm-momentum',
+    def: 'How fast the gap between two bodies is opening immediately after they collide: the difference of their speeds if they move the same way, the sum if they move apart in opposite directions. For a body bouncing off a fixed wall it is the body&rsquo;s rebound speed.',
+    example: 'After a collision A moves left at 3 metres per second and B moves right at 1 metre per second. The gap opens at 4 metres per second.',
+    watch: 'It is never negative: the bodies cannot pass through each other, so after the collision the gap opens or stays shut.',
+    see: ['speed-of-approach', 'coefficient-of-restitution'],
+  },
+  {
+    id: 'coefficient-of-restitution',
+    term: 'Coefficient of restitution',
+    strand: 'fm-momentum',
+    def: 'The number e that measures how bouncy a collision is: the speed of separation divided by the speed of approach. Newton&rsquo;s law of restitution says it is the same for a given pair of surfaces, whatever the speeds. It is between 0 and 1.',
+    example: 'A ball hits a wall at 12 metres per second and rebounds at 9 metres per second, so e = 9 &divide; 12 = 0.75.',
+    watch: 'Signed, it is v_B &minus; v_A = e(u_A &minus; u_B): after, B minus A; before, A minus B. Swapping the order on one side only gives the wrong sign.',
+    see: ['speed-of-approach', 'speed-of-separation', 'perfectly-elastic', 'inelastic'],
+  },
+  {
+    id: 'perfectly-elastic',
+    term: 'Perfectly elastic',
+    strand: 'fm-momentum',
+    def: 'A collision with e = 1: the bodies separate as fast as they approached, and no kinetic energy is lost.',
+    example: 'Two equal balls, one at rest, collide with e = 1. The moving ball stops and the other moves off at its speed.',
+    watch: 'Real collisions come close to this (steel balls, billiard balls) but always lose a little energy.',
+    see: ['coefficient-of-restitution', 'inelastic'],
+  },
+  {
+    id: 'inelastic',
+    term: 'Inelastic',
+    strand: 'fm-momentum',
+    def: 'A collision in which some kinetic energy is lost, so e is less than 1. When e = 0 it is perfectly inelastic: the bodies do not separate and move on with one velocity.',
+    example: 'A lump of clay hits a trolley and sticks to it: e = 0.',
+    watch: 'Momentum is still conserved in an inelastic collision. Only the kinetic energy is not.',
+    see: ['coefficient-of-restitution', 'perfectly-elastic', 'coalesce'],
+  },
+];

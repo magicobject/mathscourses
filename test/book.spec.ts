@@ -20,7 +20,7 @@ test.describe('the GCSE book is public (decision, 27 Nov 2026)', () => {
         expect(teacherLinks).toEqual(['courses/gcse/lessons/index.html', 'courses/gcse/teachers.html', 'courses/ks3/teachers.html', 'courses/ks2/teachers.html']);
         continue;
       }
-      if (['/parents.html', '/parents-hate-maths.html', '/parents-homework.html'].includes(sitePage.path)) {
+      if (['/parents.html', '/parents-hate-maths.html', '/parents-homework.html', '/parents-how-children-learn.html'].includes(sitePage.path)) {
         // the owner's decision (15 Dec 2026): the Parents page is a way in for families. Outside the menu and footer it links
         // only to the Courses page, the three parents' guides (KS2, KS3, GCSE) and the "ready" checks they name: no topic,
         // answer key or A-level page.
@@ -34,9 +34,9 @@ test.describe('the GCSE book is public (decision, 27 Nov 2026)', () => {
       }
       if (sitePage.path === '/index.html') {
         // the owner's decision (6 Dec 2026): the home page's first section lists every live course, so outside the menu and
-        // footer it links to exactly the Courses page and the eight course home pages, never deeper into a course.
+        // footer it links to exactly the Courses page and the nine course home pages, never deeper into a course.
         const homeLinks = await page.locator('a[href*="courses"]:not(header a):not(footer a)').evaluateAll((links) => links.map((a) => a.getAttribute('href')));
-        expect(homeLinks).toEqual(['courses/ks2/', 'courses/ks3/', 'courses/gcse/', 'courses/a-level/', 'courses/a-level-statistics/', 'courses/a-level-mechanics/', 'courses/further-pure/', 'courses/further-statistics/', 'courses/']);
+        expect(homeLinks).toEqual(['courses/ks2/', 'courses/ks3/', 'courses/gcse/', 'courses/a-level/', 'courses/a-level-statistics/', 'courses/a-level-mechanics/', 'courses/further-pure/', 'courses/further-statistics/', 'courses/further-mechanics/', 'courses/']);
         continue;
       }
       // the owner's decision (24 Nov 2026): Books (now Courses, 27 Nov 2026) is in the main menu (and so the footer); the GCSE book is one click further on.
@@ -153,14 +153,43 @@ test.describe('the book is well formed', () => {
     });
   }
 
-  test('the pyramid shows the live topics as links, the planned ones as "coming soon", base layer last', async ({ page }) => {
+  test('the map shows the live topics as links, the planned ones as "coming soon", foundations first', async ({ page }) => {
     await page.goto('/courses/gcse/');
     const live = page.locator('.pyr-node.live a');
     await expect(live).toHaveCount(BOOK_TOPICS.length);
     // Every topic on the pyramid is written: nothing is left marked "coming soon" (a future planned topic would show here).
     expect(await page.locator('.pyr-node.planned .soon').count()).toBe(0);
     const labels = await page.locator('.layer-label').allTextContents();
-    expect(labels[labels.length - 1]).toBe('Base layer');
+    expect(labels[0]).toBe('Step 1: start here');
+    expect(labels).toEqual(labels.map((_, index) => (index === 0 ? 'Step 1: start here' : `Step ${index + 1}`)));
+  });
+
+  test('the map says "Start here" on a fresh device, then "Ready for you" once a topic\'s foundations are finished', async ({ page }) => {
+    await page.goto('/courses/gcse/');
+    const placeValue = page.locator('.pyr-node', { has: page.locator('[data-topic-id="place-value"]') });
+    const fourOperations = page.locator('.pyr-node', { has: page.locator('[data-topic-id="four-operations"]') });
+    await expect(placeValue.locator('.next-mark')).toHaveText('Start here');
+    await expect(page.locator('.next-mark')).toHaveCount(1); // one place to begin, not every step 1 topic
+    await expect(fourOperations.locator('.next-mark')).toHaveCount(0);
+    // Finish most of Place value (4 in 5 of its questions), the share book.mjs counts as finished.
+    const total = Number(await page.locator('[data-progress-for="place-value"]').getAttribute('data-total'));
+    const finishedCount = Math.ceil(total * 0.8);
+    await page.evaluate(([count]) => {
+      const done: Record<string, number> = {};
+      for (let n = 1; n <= count; n += 1) done[`place-value-${n}`] = 1;
+      window.localStorage.setItem('mc-gcse-v1', JSON.stringify({ done, ticks: {}, days: [], rq: {}, diag: [], marks: {} }));
+    }, [finishedCount]);
+    await page.reload();
+    await expect(placeValue.locator('.next-mark')).toHaveCount(0);
+    await expect(fourOperations.locator('.next-mark')).toHaveText('Ready for you');
+    // One question short of the share: not ready yet.
+    await page.evaluate(([count]) => {
+      const done: Record<string, number> = {};
+      for (let n = 1; n < count; n += 1) done[`place-value-${n}`] = 1;
+      window.localStorage.setItem('mc-gcse-v1', JSON.stringify({ done, ticks: {}, days: [], rq: {}, diag: [], marks: {} }));
+    }, [finishedCount]);
+    await page.reload();
+    await expect(fourOperations.locator('.next-mark')).toHaveCount(0);
   });
 
   test('each topic page names what it stands on and what it unlocks, matching the pyramid', async ({ page }) => {
@@ -937,6 +966,9 @@ test.describe('the Courses page', () => {
     const furtherStatistics = page.locator('.card', { hasText: 'Further Statistics' });
     await expect(furtherStatistics.getByRole('link')).toHaveCount(1);
     await expect(furtherStatistics.getByRole('link', { name: /Open the Further Statistics topics/ })).toHaveAttribute('href', 'further-statistics/');
+    const furtherMechanics = page.locator('.card', { hasText: 'Further Mechanics' });
+    await expect(furtherMechanics.getByRole('link')).toHaveCount(1);
+    await expect(furtherMechanics.getByRole('link', { name: /Open the Further Mechanics topics/ })).toHaveAttribute('href', 'further-mechanics/');
     await page.getByRole('link', { name: /Open the GCSE Maths Course/ }).click();
     await expect(page).toHaveURL(/\/courses\/gcse\/$/);
     const response = await page.goto('/this-page-does-not-exist.html');

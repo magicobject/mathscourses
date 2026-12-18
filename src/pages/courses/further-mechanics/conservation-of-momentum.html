@@ -1,0 +1,929 @@
+<main class="book strand-fm-momentum" data-calc="scientific" data-book-page="topic" data-topic="conservation-of-momentum">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Momentum, impulse and collisions &middot; Part 1</span>
+      <h1>Collisions in a line: conservation of momentum</h1>
+      <p class="lead">Two shopping trolleys bump together. A gun fires a shell and slides backwards. Two skaters push each other apart. In each case the bodies push on each other with equal and opposite forces, and that one fact fixes how their motion can change. This page shows why the total momentum stays the same, and how to use that to find an unknown speed, mass or impulse when bodies join, bounce apart, fly apart or are jerked together by a string.</p>
+      <p class="where-use"><b>Where you will use this:</b> in Newton&rsquo;s law of restitution, which adds the second equation a collision needs, and in momentum in two dimensions, where the same equation is written for each direction.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Mechanics</a> <span aria-hidden="true">/</span> <span>Collisions in a line: conservation of momentum</span></nav>
+    {page-facts}
+    <p><b>Which way is positive?</b> Everything on this page happens along one straight line. Before the first equation, say which direction is positive. A velocity, a momentum and an impulse are then positive in that direction and negative the other way. When a velocity after a collision is not known, it is drawn in the positive direction on the figure, and a negative answer then means &ldquo;the other way&rdquo;.</p>
+    <p><b>The letters on this page.</b> Two particles are called A and B. Their masses are {m:m_A} and {m:m_B}, in kilograms. Their velocities before the collision are {m:u_A} and {m:u_B}, and after it {m:v_A} and {m:v_B}, in metres per second. {m:I} is an impulse, in newton seconds (N s). When the two particles move together after a collision, their one velocity is {m:v}.</p>
+    {/page-facts}
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="15" data-mode="value">
+      <p class="qtext">A fish crate of mass 6 kilograms slides at 2.5 metres per second in the positive direction. Find its momentum, in kilogram metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Momentum is mass times velocity.</li><li>The velocity is positive, because the crate moves in the positive direction.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.4">That is {m:frac(6, 2.5)}. Momentum is the mass multiplied by the velocity, not divided.</li>
+      </ul>
+      <div class="solution"><p>{m:m v=6*2.5=15} kilogram metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="-35" data-mode="value">
+      <p class="qtext">Cart A pushes cart B with a force of 35 newtons to the right. Right is positive. Find the force of B on A, in newtons, with its sign. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Newton&rsquo;s third law: when A pushes B, B pushes A back.</li><li>The two forces are equal in size. What can you say about their directions?</li></ol>
+      <ul class="wrong">
+        <li data-if="35">That has the same direction as the push of A on B. By Newton&rsquo;s third law the force of B on A acts the other way, so it is negative.</li>
+      </ul>
+      <div class="solution"><p>The forces are equal and opposite, so the force of B on A is {m:-35} N.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">A particle of mass 3 kilograms moves at 2 metres per second. A force acts on it in the direction of its motion, giving it an impulse of 18 newton seconds. Find its velocity afterwards, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Impulse equals the change in momentum: {m:I=m v-m u}.</li><li>Solve for {m:v}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That is the change in velocity, {m:frac(I, m)}. Add the velocity it already had.</li>
+        <li data-if="20">That adds the impulse to the velocity. Impulse is a change in momentum, so work with momentum first and divide by the mass.</li>
+      </ul>
+      <div class="solution"><p>{m:3 v-3*2=18}, so {m:3 v=24} and {m:v=8} metres per second.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">Solve {m:3x-5=x+9}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Collect the {m:x} terms on one side and the numbers on the other.</li><li>Then divide by the number in front of {m:x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That moves the numbers the wrong way. Add 5 to both sides and take {m:x} away from both sides.</li>
+      </ul>
+      <div class="solution"><p>{m:3x-x=9+5}, so {m:2x=14} and {m:x=7}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>1. Equal and opposite impulses</h2>
+    <p><b>An example first.</b> Two carts run on a smooth horizontal rail. Cart A has mass 6 kg and moves right at 5 metres per second. Cart B has mass 4 kg and is at rest. Right is positive. A catches B, and afterwards A moves at 2 metres per second and B at 4.5 metres per second, both to the right. The momentum of B went from 0 to {m:4*4.5=18}: a gain of 18. The momentum of A went from {m:6*5=30} to {m:6*2=12}: a change of {m:12-30=-18}. The two changes are equal in size and opposite in sign. The total momentum was {m:30+0=30} before and {m:12+18=30} after.</p>
+    <div class="key">
+      <p><b>Key idea:</b> when two particles collide, the {term:impulse|impulse} of A on B and the impulse of B on A are equal in size and opposite in direction.</p>
+      <ul class="tick">
+        <li>The forces they exert on each other are equal and opposite at every moment (Newton&rsquo;s third law), and they act for the same time. So the impulses, force times time, are equal and opposite.</li>
+        <li>The impulse on a particle equals its change in momentum. So the two changes in momentum are equal in size and opposite in sign, and they add to zero.</li>
+        <li>This holds whatever the masses are. The lighter particle changes its velocity more, but both receive impulses of the same size.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:conservation-of-momentum-impulses}<figcaption>Cart A catches cart B. During the impact the impulse on B is to the right and the impulse on A is to the left, and the two are the same size.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: two curling stones</h3>
+      <p>Curling stone A has mass 19 kg and moves at 3 m s<sup>&minus;1</sup> along smooth ice. It hits stone B, of mass 19 kg, which is at rest. Afterwards B moves at 2 m s<sup>&minus;1</sup> in the direction A was moving. Take that direction as positive. Find the impulse of A on B, the impulse of B on A, and the velocity of A after the collision.</p>
+      <ol class="steps"><li>For B: {m:I=m v-m u=19*2-19*0=38} N s. This is the impulse of A on B.</li><li>The impulses are equal and opposite, so the impulse of B on A is {m:-38} N s.</li><li>For A: {m:19 v-19*3=-38}, so {m:19 v=57-38=19}, and {m:v=1} metre per second.</li></ol>
+      <p>A is still moving forwards, but slower than before. B is ahead of it and faster, so the stones have separated.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two railway wagons</h3>
+      <p>Wagon A, of mass 8000 kg, moves at 3 m s<sup>&minus;1</sup> and hits wagon B, of mass 5000 kg, which is at rest. Afterwards A moves at 1.5 m s<sup>&minus;1</sup> in the same direction. Take the direction of motion as positive. Find the speed of B after the collision.</p>
+      <ol class="steps"><li>For A: {m:I=m v-m u=8000*1.5-8000*3=-12000} N s.</li><li>The impulse on B is the opposite, {m:12000} N s.</li><li>For B: {m:5000 v-5000*0=12000}, so {m:v=frac(12000, 5000)=2.4} metres per second.</li></ol>
+      <p>B moves faster than A, so it has moved ahead of it, as it must.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Kayak A, of mass 90 kg, moves at 4 m s<sup>&minus;1</sup> and bumps into kayak B, of mass 60 kg, which is at rest. Afterwards A moves at 2 m s<sup>&minus;1</sup> in the same direction. Take the direction of motion as positive. Find the impulse of A on B, and the speed of B after the collision.</p>
+      <ol class="steps"><li>For A: {m:I=m v-m u=90*2-90*4=}<span class="blank" data-answers="-180">___</span> N s. This is the impulse of B on A.</li><li>The impulse of A on B is the opposite: <span class="blank" data-answers="180">___</span> N s.</li><li>For B: {m:60 v-60*0=180}, so {m:v=frac(180, 60)=}<span class="blank" data-answers="3">___</span> metres per second.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:90*2-90*4=-180} N s, so the impulse of A on B is {m:180} N s, and {m:v=frac(180, 60)=3} metres per second. B is ahead of A and faster, so the kayaks have separated.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: equal and opposite impulses</h2>
+    <div class="q" data-answers="-28" data-mode="value">
+      <p class="qtext">In a collision, the impulse of particle A on particle B is 28 newton seconds to the right. Right is positive. Find the impulse of B on A, in newton seconds, with its sign. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The force of B on A is equal and opposite to the force of A on B (Newton&rsquo;s third law).</li><li>So the impulses are equal in size. What sign does the impulse of B on A have?</li></ol>
+      <ul class="wrong">
+        <li data-if="28">That has the same direction as the impulse of A on B. The impulse of B on A acts the other way, so it is negative.</li>
+      </ul>
+      <div class="solution"><p>The impulses are equal in size and opposite in direction, so the impulse of B on A is {m:-28} N s.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">Particle A, of mass 2.5 kilograms, moves at 6 metres per second and collides with particle B, which is at rest. Afterwards A moves at 2.8 metres per second in the same direction. Take that direction as positive. Find the change in momentum of B, in kilogram metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the change in momentum of A first: the final momentum minus the starting momentum.</li><li>B receives the opposite impulse, so its change in momentum is the opposite.</li></ol>
+      <ul class="wrong">
+        <li data-if="-8">That is the change in momentum of A. B receives the opposite impulse, so its change in momentum is equal in size and opposite in sign.</li>
+        <li data-if="3.2">That is the change in the velocity of A. A change in momentum needs a mass, and it belongs to B, not A.</li>
+      </ul>
+      <div class="solution"><p>For A: {m:2.5*2.8-2.5*6=-8}. B has the opposite change, so {m:8} kilogram metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="1.5" data-mode="value">
+      <p class="qtext">A cue ball of mass 0.17 kilograms moves at 3.5 metres per second and hits a stationary ball of the same mass. The cue ball gives the other ball an impulse of 0.34 newton seconds in the direction of travel. Take that direction as positive. Find the velocity of the cue ball after the collision, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The impulse of the second ball on the cue ball is equal and opposite to the impulse the cue ball gives.</li><li>For the cue ball, impulse equals final momentum minus starting momentum. Solve for the final velocity.</li></ol>
+      <ul class="wrong">
+        <li data-if="5.5">That adds the impulse. The cue ball receives an impulse against its motion, so the impulse on it is negative.</li>
+      </ul>
+      <div class="solution"><p>The impulse on the cue ball is {m:I=-0.34} N s. {m:0.17 v-0.17*3.5=-0.34}, so {m:0.17 v=0.595-0.34=0.255} and {m:v=frac(0.255, 0.17)=1.5} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">Block A, of mass 4 kilograms, slides at 7 metres per second over smooth ice and hits block B, which is at rest. Afterwards A moves at 3 metres per second and B at 3.2 metres per second, both in the direction A was moving. Find the mass of B, in kilograms. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the impulse on A from its change in momentum. B receives the opposite impulse.</li><li>The impulse on B is its mass times its change in velocity. Solve for the mass.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.25">That leaves out the mass of A. The change in momentum of A is {m:4*(3-7)}, not only {m:3-7}.</li>
+      </ul>
+      <div class="solution"><p>For A: {m:4*3-4*7=-16}, so B receives an impulse of {m:16} N s. {m:m_B*3.2-0=16}, so {m:m_B=frac(16, 3.2)=5} kilograms.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Two particles A and B collide. Which statement about their impulses is correct?</p>
+      <ul class="options">
+        <li data-correct>Equal in size and opposite in direction</li>
+        <li data-why="If both impulses pointed the same way, the total momentum would change in a collision. Newton&rsquo;s third law makes the forces, and so the impulses, opposite.">Equal in size and in the same direction</li>
+        <li data-why="The forces are equal and opposite whatever the masses, and they act for the same time, so the impulses are equal in size. The lighter particle changes its velocity more, but it does not get a larger impulse.">The heavier particle receives the larger impulse</li>
+      </ul>
+      <ol class="ladder"><li>Think about Newton&rsquo;s third law for the forces between the particles.</li><li>Impulse is force times time. For how long does each force act?</li></ol>
+      <div class="solution"><p>The two forces are equal and opposite and act for the same time, so the impulses are equal in size and opposite in direction.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>2. Total momentum before equals total momentum after</h2>
+    <p><b>An example first.</b> Dodgem car A has mass 200 kg and moves right at 5 metres per second. Car B has mass 300 kg and moves left at 2 metres per second. Right is positive, so the velocities are {m:5} and {m:-2}. The total momentum before is {m:200*5+300*(-2)=400} kilogram metres per second. After the cars collide, A moves left at 1 metre per second and B moves right at 2 metres per second. The total momentum after is {m:200*(-1)+300*2=400} kilogram metres per second. The total is the same. Each car&rsquo;s own momentum changed by 1200 in size ({m:200*(-1)-200*5=-1200} for A and {m:300*2-300*(-2)=1200} for B), and the two changes cancel.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the principle of {term:conservation-of-momentum|conservation of momentum}. When two particles collide, and no outside force acts along the line during the collision, the total momentum after equals the total momentum before:</p>
+      <p>{md:m_A u_A+m_B u_B=m_A v_A+m_B v_B}</p>
+      <ul class="tick">
+        <li>Write every velocity with its sign, after choosing a positive direction. A particle moving the other way has a negative velocity, and so a negative momentum.</li>
+        <li>The equation holds because of the last lesson: the two changes in momentum are equal and opposite, so they cancel in the total.</li>
+        <li>The only forces that matter are those along the line that act during the collision. A weight or a friction force is small beside the very large force of the collision, which lasts a very short time, so the model ignores it.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:conservation-of-momentum-dodgems}<figcaption>Two dodgems before and after a head-on collision. Right is positive. The total momentum is 400 kilogram metres per second both times.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: gliders on an air track</h3>
+      <figure class="figure-lg">{fig:conservation-of-momentum-gliders}<figcaption>Two gliders before and after a collision. B&rsquo;s velocity after is drawn in the positive direction, to the right.</figcaption></figure>
+      <p>Glider A, of mass 0.8 kg, moves at 2 m s<sup>&minus;1</sup> along an air track and hits glider B, of mass 0.5 kg, which is at rest. Afterwards A moves at 1 m s<sup>&minus;1</sup> in the same direction. Take that direction as positive. Find the velocity of B after the collision.</p>
+      <ol class="steps"><li>Before: {m:0.8*2+0.5*0=1.6} kilogram metres per second.</li><li>After: {m:0.8*1+0.5 v_B=0.8+0.5 v_B}.</li><li>The totals are equal: {m:1.6=0.8+0.5 v_B}, so {m:0.5 v_B=0.8} and {m:v_B=1.6} metres per second.</li></ol>
+      <p>B moves faster than A, so B has gone ahead of it. That is the only way the gliders can separate.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a lorry shunts a van</h3>
+      <p>A lorry of mass 3000 kg moves at 8 m s<sup>&minus;1</sup> and hits the back of a van of mass 1200 kg moving the same way at 5 m s<sup>&minus;1</sup>. Afterwards the lorry moves at 6.5 m s<sup>&minus;1</sup>. Take the direction of motion as positive. Find the velocity of the van after the collision.</p>
+      <ol class="steps"><li>Before: {m:3000*8+1200*5=30000} kilogram metres per second.</li><li>After: {m:3000*6.5+1200 v=19500+1200 v}.</li><li>{m:30000=19500+1200 v}, so {m:1200 v=10500} and {m:v=8.75} metres per second.</li></ol>
+      <p>The van is now faster than the lorry, as it must be for the two to separate.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Rowing boat A, of mass 120 kg, moves right at 3 m s<sup>&minus;1</sup>. Rowing boat B, of mass 100 kg, moves left at 2 m s<sup>&minus;1</sup>. They collide, and afterwards A moves right at 0.5 m s<sup>&minus;1</sup>. Right is positive. Find the velocity of B after the collision.</p>
+      <ol class="steps"><li>Before: {m:120*3+100*(-2)=}<span class="blank" data-answers="160">___</span> kilogram metres per second.</li><li>After: {m:120*0.5+100 v=60+100 v}.</li><li>{m:160=60+100 v}, so {m:100 v=}<span class="blank" data-answers="100">___</span> and {m:v=}<span class="blank" data-answers="1">___</span> metre per second.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:120*3+100*(-2)=160}, then {m:160=60+100 v} gives {m:100 v=100} and {m:v=1} metre per second. It is positive, so B now moves to the right, having turned round.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: total momentum before and after</h2>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">A bowling ball of mass 6 kilograms rolls at 8 metres per second and hits a skittle of mass 3 kilograms, which is at rest. The ball carries on in the same direction at 4.5 metres per second. Take that direction as positive. Find the speed of the skittle immediately after the collision, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write the total momentum before, with each velocity.</li><li>Write the total momentum after, including the ball, which is still moving. Equate the two.</li></ol>
+      <ul class="wrong">
+        <li data-if="16">That gives all of the ball&rsquo;s starting momentum to the skittle. The ball is still moving afterwards, so it keeps some of the momentum.</li>
+      </ul>
+      <div class="solution"><p>{m:6*8+3*0=6*4.5+3 v}, so {m:48=27+3 v}, {m:3 v=21} and {m:v=7} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="3.75" data-mode="value">
+      <p class="qtext">Shopping trolley A, of mass 15 kilograms, moves at 4 metres per second and hits trolley B, of mass 12 kilograms, which is moving the same way at 2.5 metres per second. Afterwards A moves at 3 metres per second. Take the direction of motion as positive. Find the speed of B after the collision, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Both trolleys are moving before the collision, so both have momentum before.</li><li>Write the total before and the total after, and equate them.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.25">That leaves out the momentum B already had. B was moving before the collision, so its starting momentum {m:12*2.5} is part of the total.</li>
+      </ul>
+      <div class="solution"><p>{m:15*4+12*2.5=15*3+12 v}, so {m:90=45+12 v}, {m:12 v=45} and {m:v=3.75} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Particle A, of mass 2.5 kilograms, moves at 8 metres per second and hits particle B, which is at rest. Afterwards A moves at 2 metres per second and B at 5 metres per second, both in the direction A was moving. Find the mass of B, in kilograms. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write the total momentum before and after, using {m:m_B} for the unknown mass.</li><li>Equate the totals and solve for {m:m_B}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.2">That leaves out the mass of A. The momentum A loses is {m:2.5*(8-2)}, not only {m:8-2}.</li>
+      </ul>
+      <div class="solution"><p>{m:2.5*8+m_B*0=2.5*2+5 m_B}, so {m:20=5+5 m_B}, {m:5 m_B=15} and {m:m_B=3} kilograms.</p></div>
+    </div>
+    <div class="q" data-answers="4.3" data-mode="value">
+      <p class="qtext">Particle A, of mass 3 kilograms, hits particle B, of mass 2 kilograms, which is at rest. Afterwards A moves at 1.5 metres per second and B at 4.2 metres per second, both in the direction A was moving. Find the speed of A before the collision, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Use {m:u} for the unknown speed of A. The total momentum before is {m:3 u}.</li><li>Write the total after, equate, and divide by 3.</li></ol>
+      <ul class="wrong">
+        <li data-if="12.9">That is the momentum of A before, {m:3 u}. Divide by the mass 3 to find the speed {m:u}.</li>
+      </ul>
+      <div class="solution"><p>{m:3 u+2*0=3*1.5+2*4.2}, so {m:3 u=12.9} and {m:u=4.3} metres per second.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Particle A, of mass 2 kg, moves right at 5 m s<sup>&minus;1</sup>. Particle B, of mass 3 kg, moves left at 4 m s<sup>&minus;1</sup>. After they collide, A moves left at 1 m s<sup>&minus;1</sup> and B has velocity {m:v}. Right is positive. Which equation for conservation of momentum is correct?</p>
+      <ul class="options">
+        <li data-correct>{m:2*5+3*(-4)=2*(-1)+3 v}</li>
+        <li data-why="B moves left, so its velocity before is &minus;4, not 4. The momentum of B before is negative.">{m:2*5+3*4=2*(-1)+3 v}</li>
+        <li data-why="A moves left after the collision, so its velocity after is &minus;1, not 1.">{m:2*5+3*(-4)=2*1+3 v}</li>
+      </ul>
+      <ol class="ladder"><li>Right is positive. Which velocities are negative?</li><li>Check the sign of each of the four velocities in each equation.</li></ol>
+      <div class="solution"><p>The velocities are {m:5} and {m:-4} before, and {m:-1} and {m:v} after. Only the first equation uses all four correctly.</p></div>
+    </div>
+    <div class="q" data-answers="2.5" data-mode="value">
+      <p class="qtext">Truck A, of mass 250 kilograms, moves at 6 metres per second and hits truck B, of mass 350 kilograms, which is moving the same way at 1 metre per second. Afterwards B moves at 3.5 metres per second. Take the direction of motion as positive. Find the velocity of A after the collision, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write the total momentum before, with both trucks moving.</li><li>Write the total after with {m:v_A} unknown, and solve for it.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.1">That leaves out the momentum B had before the collision. B was already moving at 1 metre per second.</li>
+      </ul>
+      <div class="solution"><p>{m:250*6+350*1=250 v_A+350*3.5}, so {m:1850=250 v_A+1225}, {m:250 v_A=625} and {m:v_A=2.5} metres per second.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>3. Particles that join together</h2>
+    <p><b>An example first.</b> A lump of clay of mass 5 kg moves right at 3 metres per second. It hits a stationary trolley of mass 3 kg and sticks to it. Right is positive. The total momentum before is {m:5*3+3*0=15}. Afterwards the clay and trolley move as one body of mass {m:5+3=8}, with one velocity {m:v}. Its momentum is {m:8 v}. Conservation of momentum gives {m:8 v=15}, so {m:v=frac(15, 8)=1.875} metres per second. Bodies that join in a collision {term:coalesce|coalesce}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> when particles coalesce, they move with the same velocity {m:v} afterwards, as one particle of mass {m:m_A+m_B}.</p>
+      <ul class="tick">
+        <li>The equation of conservation of momentum becomes {m:m_A u_A+m_B u_B=(m_A+m_B) v}, with only {m:v} unknown.</li>
+        <li>Momentum is conserved. Kinetic energy, the energy of motion, is not: some of it becomes heat, sound and the squashing of the bodies, and the particles do not bounce apart.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:conservation-of-momentum-clay}<figcaption>A lump of clay hits a trolley and sticks to it. After the collision the two move together with one velocity v.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a dart in a block</h3>
+      <p>A dart of mass 0.02 kg moves horizontally at 40 m s<sup>&minus;1</sup> and hits a stationary block of mass 0.38 kg on a smooth table. The dart sticks in the block. Find their speed afterwards.</p>
+      <ol class="steps"><li>Before: {m:0.02*40+0.38*0=0.8} kilogram metres per second.</li><li>After they move as one body of mass {m:0.02+0.38=0.4}, so the momentum is {m:0.4 v}.</li><li>{m:0.4 v=0.8}, so {m:v=2} metres per second.</li></ol>
+      <p>The energy of motion, half the mass times the speed squared, has fallen from {m:frac(1, 2)*0.02*40^2=16} joules to {m:frac(1, 2)*0.4*2^2=0.8} joules. Momentum is conserved, but nearly all the kinetic energy has gone.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two skaters hold on</h3>
+      <p>Skater A, of mass 60 kg, moves right at 4 m s<sup>&minus;1</sup>. Skater B, of mass 90 kg, moves left at 2 m s<sup>&minus;1</sup>. They collide and hold on to each other. Right is positive. Find their velocity afterwards.</p>
+      <ol class="steps"><li>Before: {m:60*4+90*(-2)=60} kilogram metres per second.</li><li>After: {m:(60+90) v=150 v}.</li><li>{m:150 v=60}, so {m:v=0.4} metres per second.</li></ol>
+      <p>The answer is positive, so the pair move to the right, in the direction of A, who had the larger momentum.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A bean bag of mass 2 kg moves right at 9 m s<sup>&minus;1</sup> and lands on a sled of mass 3 kg moving the same way at 1 m s<sup>&minus;1</sup>. The bag stays on the sled. Find their velocity afterwards.</p>
+      <ol class="steps"><li>Before: {m:2*9+3*1=}<span class="blank" data-answers="21">___</span> kilogram metres per second.</li><li>After the bag and sled move as one body of mass <span class="blank" data-answers="5">___</span> kilograms.</li><li>{m:5 v=21}, so {m:v=}<span class="blank" data-answers="4.2">___</span> metres per second.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:2*9+3*1=21} and {m:2+3=5}, so {m:v=frac(21, 5)=4.2} metres per second. This is between 1 and 9, as it must be.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: particles that join together</h2>
+    <div class="q" data-answers="7.2" data-mode="value">
+      <p class="qtext">A van of mass 1500 kilograms moves at 12 metres per second and runs into the back of a stationary car of mass 1000 kilograms. The two vehicles move on together. Find their speed immediately after the collision, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The total momentum before is the van&rsquo;s momentum, because the car is at rest.</li><li>After the collision there is one body. What is its mass?</li></ol>
+      <ul class="wrong">
+        <li data-if="12">That divides by the mass of the van only. After the collision the car is moving too, so divide by the mass of both vehicles.</li>
+      </ul>
+      <div class="solution"><p>{m:1500*12+1000*0=(1500+1000) v}, so {m:18000=2500 v} and {m:v=7.2} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="1.2" data-mode="value">
+      <p class="qtext">Boat A, of mass 300 kilograms, moves right at 4 metres per second. Boat B, of mass 200 kilograms, moves left at 3 metres per second. They collide and their fishing nets tangle, so they move together. Right is positive. Find their velocity immediately after the collision, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Boat B moves left, so its velocity is negative.</li><li>Equate the total momentum before to the momentum of one body of mass {m:300+200}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.6">That gives B&rsquo;s momentum the wrong sign. B moves left, so its momentum is negative and it takes away from the total.</li>
+      </ul>
+      <div class="solution"><p>{m:300*4+200*(-3)=(300+200) v}, so {m:600=500 v} and {m:v=1.2} metres per second, to the right.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">A lump of putty of mass 4 kilograms moves at 6 metres per second and hits a stationary trolley, and sticks to it. They move off together at 2 metres per second. Find the mass of the trolley, in kilograms. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write the total momentum before, and the momentum of the combined body after, using {m:m} for the trolley&rsquo;s mass.</li><li>The combined mass is {m:4+m}. Solve for {m:m}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">That is the mass of the combined body, {m:frac(24, 2)}. The trolley&rsquo;s mass is that total with the putty&rsquo;s mass taken away.</li>
+      </ul>
+      <div class="solution"><p>{m:4*6=(4+m)*2}, so {m:24=8+2 m}, {m:2 m=16} and {m:m=8} kilograms.</p></div>
+    </div>
+    <div class="q" data-answers="7.5" data-mode="value">
+      <p class="qtext">A shunting engine of mass 20000 kilograms moves at an unknown speed and couples to a stationary carriage of mass 30000 kilograms. The two move off together at 3 metres per second. Find the speed of the engine before the coupling, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>After coupling there is one body. What is its mass, and what is its momentum?</li><li>That momentum equals the engine&rsquo;s momentum before. Divide by the engine&rsquo;s mass.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That divides by the mass of the carriage. The momentum before belongs to the engine alone, {m:20000 u}, so divide by the engine&rsquo;s mass.</li>
+      </ul>
+      <div class="solution"><p>{m:20000 u=(20000+30000)*3=150000}, so {m:u=7.5} metres per second.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A lump of clay hits a stationary block and sticks to it. Which quantity is the same immediately before and immediately after the collision?</p>
+      <ul class="options">
+        <li data-correct>The total momentum of the clay and the block</li>
+        <li data-why="When bodies stick together, some of their kinetic energy becomes heat and sound and goes into squashing the bodies. The total kinetic energy goes down.">The total kinetic energy of the clay and the block</li>
+        <li data-why="The clay has to carry the block with it after the collision, so it slows down. Only the total momentum is the same.">The speed of the clay</li>
+      </ul>
+      <ol class="ladder"><li>Which of these is conserved in every collision with no outside force along the line?</li><li>Think about what happens to the energy of motion when bodies stick together.</li></ol>
+      <div class="solution"><p>Total momentum is conserved. Kinetic energy is lost, and the clay slows down.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>4. When the particles separate</h2>
+    <p><b>An example first.</b> A rubber ball of mass 1 kg moves right at 6 metres per second and hits a stationary crate of mass 3 kg on a smooth floor. The ball bounces back at 1.5 metres per second. Right is positive, so after the collision the ball&rsquo;s velocity is {m:-1.5}. The crate moves off with velocity {m:v}, drawn to the right. Total momentum: {m:1*6+3*0=1*(-1.5)+3 v}, so {m:6=-1.5+3 v}, {m:3 v=7.5} and {m:v=2.5} metres per second. The ball&rsquo;s own momentum went from 6 to {m:-1.5}: it was stopped and then sent back.</p>
+    <div class="key">
+      <p><b>Key idea:</b> when particles separate after a collision, each has its own velocity, and the signs say which way each goes.</p>
+      <ul class="tick">
+        <li>Draw every unknown velocity after the collision in the positive direction. If the answer comes out negative, the particle moves the other way. That is not a mistake: it is the answer.</li>
+        <li>A particle that rebounds has a negative velocity after, if it was moving in the positive direction before. A particle brought to rest has velocity {m:0}.</li>
+        <li>To find the impulse on one particle, use that particle alone: its mass times its final velocity, minus its mass times its starting velocity. The other particle gets the opposite impulse.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:conservation-of-momentum-crate}<figcaption>A ball hits a stationary crate. The velocity of the crate after the collision is drawn to the right, the positive direction.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: two sledges, with the impulse</h3>
+      <p>Sledge A, of mass 40 kg, moves right at 6 m s<sup>&minus;1</sup>. Sledge B, of mass 80 kg, moves left at 1 m s<sup>&minus;1</sup>. They collide, and afterwards A moves left at 1 m s<sup>&minus;1</sup>. Right is positive. Find the velocity of B after the collision, and the impulse of B on A.</p>
+      <ol class="steps"><li>Before: {m:40*6+80*(-1)=160} kilogram metres per second.</li><li>After: {m:40*(-1)+80 v=-40+80 v}.</li><li>{m:160=-40+80 v}, so {m:80 v=200} and {m:v=2.5} metres per second, to the right.</li><li>The impulse of B on A is A&rsquo;s change in momentum: {m:I=40*(-1)-40*6=-280} N s. It is negative, so it acts to the left.</li></ol>
+      <p>Both sledges have turned round. B was moving left and now moves right.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an answer that comes out negative</h3>
+      <p>Ice-hockey player A, of mass 60 kg, moves right at 3.5 m s<sup>&minus;1</sup>. Player B, of mass 100 kg, moves left at 3 m s<sup>&minus;1</sup>. They collide, and afterwards B moves right at 1.5 m s<sup>&minus;1</sup>. Right is positive. Find the velocity of A after the collision.</p>
+      <ol class="steps"><li>Before: {m:60*3.5+100*(-3)=-90} kilogram metres per second.</li><li>After: {m:60 v_A+100*1.5=60 v_A+150}.</li><li>{m:-90=60 v_A+150}, so {m:60 v_A=-240} and {m:v_A=-4} metres per second.</li></ol>
+      <p>The velocity is negative, so A moves to the left, at 4 metres per second. A has been sent back the way it came.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Canoe A, of mass 80 kg, moves right at 3 m s<sup>&minus;1</sup>. Canoe B, of mass 100 kg, moves left at 2 m s<sup>&minus;1</sup>. They collide, and afterwards A moves left at 1 m s<sup>&minus;1</sup>. Right is positive. Find the velocity of B after the collision, and the impulse of A on B.</p>
+      <ol class="steps"><li>Before: {m:80*3+100*(-2)=}<span class="blank" data-answers="40">___</span> kilogram metres per second.</li><li>After: {m:80*(-1)+100 v=-80+100 v}, so {m:40=-80+100 v} and {m:100 v=}<span class="blank" data-answers="120">___</span>.</li><li>So {m:v=}<span class="blank" data-answers="1.2">___</span> metres per second.</li><li>For B: {m:I=100*1.2-100*(-2)=}<span class="blank" data-answers="320">___</span> N s.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:80*3+100*(-2)=40}, {m:100 v=120} and {m:v=1.2} metres per second. The impulse of A on B is {m:100*1.2-100*(-2)=320} N s, to the right.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: when the particles separate</h2>
+    <div class="q" data-answers="-1.5" data-mode="value">
+      <p class="qtext">Toboggan A, of mass 4 kilograms, moves right at 6 metres per second. Toboggan B, of mass 6 kilograms, moves left at 1 metre per second. They collide and afterwards B moves right at 4 metres per second. Right is positive. Find the velocity of A after the collision, in metres per second, with its sign. Give the answer exactly. Type the number only.</p>
+      <figure class="qfig-lg">{fig:conservation-of-momentum-q-toboggans}</figure>
+      <ol class="ladder"><li>Write the total momentum before. B moves left, so its velocity is negative.</li><li>After, A&rsquo;s velocity {m:v_A} is the unknown. If it comes out negative, A moves to the left.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.5">That has the right size but the wrong sign. A&rsquo;s velocity is drawn to the right, so a positive answer would mean A moves right. Check the sign of the total before and of {m:4 v_A}.</li>
+      </ul>
+      <div class="solution"><p>{m:4*6+6*(-1)=4 v_A+6*4}, so {m:18=4 v_A+24}, {m:4 v_A=-6} and {m:v_A=-1.5} metres per second. A moves left at 1.5 metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="2.5" data-mode="value">
+      <p class="qtext">Block A, of mass 2 kilograms, moves right at 4 metres per second on smooth ice. Block B moves left at 3 metres per second. They collide. Afterwards A moves left at 1 metre per second and B moves right at 1 metre per second. Find the mass of B, in kilograms. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Take right as positive. Which of the four velocities are negative?</li><li>Write the total before and after with {m:m_B} unknown, and solve.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.5">That takes A&rsquo;s velocity after as positive. A moves left afterwards, so its velocity after is {m:-1}.</li>
+      </ul>
+      <div class="solution"><p>{m:2*4+m_B*(-3)=2*(-1)+m_B*1}, so {m:8-3 m_B=-2+m_B}, {m:10=4 m_B} and {m:m_B=2.5} kilograms.</p></div>
+    </div>
+    <div class="q" data-answers="-3" data-mode="value">
+      <p class="qtext">A ball of mass 0.3 kilograms moves right at 8 metres per second, hits another ball and rebounds at 2 metres per second. Right is positive. Find the impulse of the other ball on this ball, in newton seconds, with its sign. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The ball rebounds, so its velocity after is negative.</li><li>Impulse is the mass times the final velocity, minus the mass times the starting velocity.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1.8">That subtracts the speeds, {m:0.3*(2-8)}. The ball reverses, so its velocity after is {m:-2}, not {m:2}.</li>
+        <li data-if="3">That has the wrong sign. The impulse acts against the ball&rsquo;s motion, which is to the right, so it is negative.</li>
+      </ul>
+      <div class="solution"><p>{m:I=0.3*(-2)-0.3*8=-0.6-2.4=-3} N s.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Block A, of mass 3 kg, moves right at 4 m s<sup>&minus;1</sup> and hits block B, of mass 5 kg, which is at rest. A rebounds at 0.5 m s<sup>&minus;1</sup>. B moves off with velocity {m:v}, drawn to the right. Right is positive. Which equation for conservation of momentum is correct?</p>
+      <ul class="options">
+        <li data-correct>{m:3*4+5*0=3*(-0.5)+5 v}</li>
+        <li data-why="A rebounds, so its velocity after is &minus;0.5. This equation gives A a positive velocity after.">{m:3*4+5*0=3*0.5+5 v}</li>
+        <li data-why="B&rsquo;s velocity is drawn to the right, the positive direction, so its momentum after is +5v. This equation gives it a minus sign.">{m:3*4+5*0=3*(-0.5)-5 v}</li>
+      </ul>
+      <ol class="ladder"><li>Which way does A move after the collision, and what sign does that give its velocity?</li><li>B&rsquo;s velocity {m:v} is drawn in the positive direction. What sign does its momentum have?</li></ol>
+      <div class="solution"><p>A&rsquo;s velocity after is {m:-0.5}, and B&rsquo;s is {m:v} in the positive direction, so the first equation is the correct one.</p></div>
+    </div>
+    <div class="q" data-answers="3.5" data-mode="value">
+      <p class="qtext">Particle A, of mass 6 kilograms, moves right at 4 metres per second. Particle B, of mass 4 kilograms, moves left at 2.5 metres per second. After they collide, A is at rest. Right is positive. Find the velocity of B after the collision, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>A at rest after the collision has velocity {m:0}, so it has no momentum after.</li><li>Write the total before with B&rsquo;s velocity negative, and solve for B&rsquo;s velocity after.</li></ol>
+      <ul class="wrong">
+        <li data-if="8.5">That takes B&rsquo;s momentum before as positive. B moves left, so its momentum before is negative.</li>
+      </ul>
+      <div class="solution"><p>{m:6*4+4*(-2.5)=6*0+4 v}, so {m:14=4 v} and {m:v=3.5} metres per second, to the right.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>5. Explosions and recoil</h2>
+    <p><b>An example first.</b> Two trolleys, A of mass 2 kg and B of mass 3 kg, sit at rest with a compressed spring between them. When they are released, A shoots left at 1.5 metres per second. Right is positive. Before, the total momentum is {m:0}, because nothing moves. After, {m:2*(-1.5)+3 v=0}, so {m:3 v=3} and {m:v=1}: B moves right at 1 metre per second. The two momenta are {m:-3} and {m:3}: equal in size and opposite in direction, and they add to zero. The lighter trolley moves faster.</p>
+    <div class="key">
+      <p><b>Key idea:</b> when bodies that start at rest are pushed apart, as in an explosion, the total momentum before is zero, so the total after is zero too. The backwards movement of the gun or launcher is called {term:recoil|recoil}.</p>
+      <ul class="tick">
+        <li>The momenta of the two parts are equal in size and opposite in direction, so the lighter part has the greater speed.</li>
+        <li>Kinetic energy is not conserved here. It increases, because the energy comes from a spring or from the chemical energy in the explosive.</li>
+        <li>If the body is moving before it breaks up, the total momentum is not zero, but it is still the same after as before.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:conservation-of-momentum-spring}<figcaption>Two trolleys at rest with a compressed spring between them, and after the spring is released. B&rsquo;s velocity after is drawn to the right, the positive direction.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: the recoil of a gun</h3>
+      <p>A gun of mass 800 kg is at rest on smooth ground and fires a shell of mass 6 kg horizontally at 400 m s<sup>&minus;1</sup>. Take the direction of the shell as positive. Find the velocity of the gun immediately after firing.</p>
+      <ol class="steps"><li>Before, nothing moves, so the total momentum is {m:0}.</li><li>After: {m:6*400+800 v=2400+800 v}, and this equals {m:0}.</li><li>{m:800 v=-2400}, so {m:v=-3} metres per second.</li></ol>
+      <p>The negative sign means the gun moves the other way, backwards, at 3 metres per second. The gun is much heavier, so it moves much more slowly.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a shell that breaks into two</h3>
+      <p>A shell of mass 10 kg moves right at 20 m s<sup>&minus;1</sup> and breaks into two pieces. One piece, of mass 4 kg, moves right at 65 m s<sup>&minus;1</sup>. Find the velocity of the other piece, of mass 6 kg. Right is positive.</p>
+      <ol class="steps"><li>Before: {m:10*20=200} kilogram metres per second. It is not zero, because the shell was moving.</li><li>After: {m:4*65+6 v=260+6 v}.</li><li>{m:200=260+6 v}, so {m:6 v=-60} and {m:v=-10} metres per second.</li></ol>
+      <p>The second piece moves left at 10 metres per second. The first piece got more than all of the original momentum, and the second piece carries the shortfall in the other direction.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A rifle of mass 3.2 kg is held loosely and fires a bullet of mass 0.016 kg at 560 m s<sup>&minus;1</sup>. Treat the rifle as free to move. Take the direction of the bullet as positive. Find the velocity of the rifle immediately after firing.</p>
+      <ol class="steps"><li>The bullet&rsquo;s momentum is {m:0.016*560=}<span class="blank" data-answers="8.96">___</span> kilogram metres per second.</li><li>Total after is zero, so {m:3.2 v+8.96=0}, so {m:v=}<span class="blank" data-answers="-2.8">___</span> metres per second.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:0.016*560=8.96} and {m:v=frac(-8.96, 3.2)=-2.8} metres per second. The rifle recoils backwards at 2.8 metres per second.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: explosions and recoil</h2>
+    <div class="q" data-answers="0.4" data-mode="value">
+      <p class="qtext">A person on a skateboard, with a combined mass of 60 kilograms not counting the ball, is at rest on smooth ground. The person throws a ball of mass 3 kilograms forwards at 8 metres per second. Find the speed at which the person and skateboard move backwards, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The total momentum before is zero, so the momentum of the ball and the momentum of the person and skateboard add to zero.</li><li>Find the ball&rsquo;s momentum, and divide by the combined mass.</li></ol>
+      <ul class="wrong">
+        <li data-if="24">That is the momentum of the ball. Divide by the combined mass of the person and skateboard to find the speed.</li>
+      </ul>
+      <div class="solution"><p>Take forwards as positive. {m:3*8+60 v=0}, so {m:v=-0.4}. The speed is 0.4 metres per second, backwards.</p></div>
+    </div>
+    <div class="q" data-answers="0.125" data-mode="value">
+      <p class="qtext">An astronaut of mass 80 kilograms floats at rest in space and throws a tool of mass 2.5 kilograms at 4 metres per second. Find the speed of the astronaut afterwards, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Space has no air to push against: the only forces are between the astronaut and the tool, so the total momentum stays at zero.</li><li>Equate the size of the tool&rsquo;s momentum to the size of the astronaut&rsquo;s.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That is the speed of the tool. The astronaut is much heavier than the tool, so the astronaut moves much more slowly.</li>
+      </ul>
+      <div class="solution"><p>{m:2.5*4=10}, and the astronaut has an equal and opposite momentum, so the speed is {m:frac(10, 80)=0.125} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="46" data-mode="value">
+      <p class="qtext">A rocket of mass 8 kilograms moves forwards at 25 metres per second. It releases a spent stage of mass 3 kilograms, which moves backwards at 10 metres per second. Find the speed of the remaining 5 kilograms of the rocket, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Take forwards as positive. The spent stage has a negative velocity.</li><li>The total momentum is the same before and after. Solve for the speed of the remaining part.</li></ol>
+      <ul class="wrong">
+        <li data-if="34">That gives the spent stage a positive velocity, {m:frac(200-30, 5)}. It moves backwards, so its velocity is {m:-10}.</li>
+      </ul>
+      <div class="solution"><p>{m:8*25=3*(-10)+5 v}, so {m:200=-30+5 v}, {m:5 v=230} and {m:v=46} metres per second.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Two trolleys at rest are pushed apart by a spring and move off. Compared with the total kinetic energy before they were released, the total kinetic energy afterwards is</p>
+      <ul class="options">
+        <li data-correct>greater, because the energy stored in the spring has been released</li>
+        <li data-why="Kinetic energy is not conserved in a collision or an explosion. In an explosion it increases, because energy stored in a spring or in a fuel is released.">the same, because the energy of motion is conserved</li>
+        <li data-why="Kinetic energy cannot be negative, and here it starts at zero because nothing moves, so it cannot fall below zero.">less, because momentum is conserved</li>
+      </ul>
+      <ol class="ladder"><li>Before the release, nothing is moving. What is the kinetic energy?</li><li>Where does the energy of the moving trolleys come from?</li></ol>
+      <div class="solution"><p>Before, nothing moves, so the kinetic energy is zero. Afterwards both trolleys move, so it is positive. The energy came from the spring.</p></div>
+    </div>
+    <div class="q" data-answers="0.6" data-mode="value">
+      <p class="qtext">A person of mass 60 kilograms stands on a raft of mass 140 kilograms floating at rest on a calm lake, and jumps off horizontally at 1.4 metres per second relative to the water. Ignore the water&rsquo;s resistance. Find the speed of the raft immediately after the jump, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Take the direction of the jump as positive. The total momentum before is zero.</li><li>The person&rsquo;s momentum and the raft&rsquo;s momentum add to zero.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.4">That is the speed of the person. The raft is heavier, so it moves more slowly.</li>
+      </ul>
+      <div class="solution"><p>{m:60*1.4+140 v=0}, so {m:140 v=-84} and {m:v=-0.6}. The raft moves backwards at 0.6 metres per second.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>6. A string that jerks tight</h2>
+    <p><b>An example first.</b> Particles A and B lie on a smooth table, joined by a light inextensible string. A has mass 2 kg and B has mass 3 kg. The string is slack. A is projected directly away from B at 5 metres per second. After a moment the string becomes tight, and it jerks B into motion. Afterwards the string is taut and the two particles move together at the same speed {m:v}. Take the direction of A&rsquo;s motion as positive. The total momentum is {m:2*5+3*0=10} before and {m:(2+3) v=5 v} after, so {m:v=2} metres per second. The string gave B an impulse of {m:3*2-3*0=6} N s forwards, and A an impulse of {m:2*2-2*5=-6} N s backwards.</p>
+    <div class="key">
+      <p><b>Key idea:</b> when a slack string jerks tight, it gives each particle an {term:impulsive-tension|impulsive tension}: equal and opposite impulses, along the string.</p>
+      <ul class="tick">
+        <li>An inextensible string cannot get longer, so immediately after it jerks tight both particles move along it at the same speed. This works like particles that join: {m:m_A u_A+m_B u_B=(m_A+m_B) v}.</li>
+        <li>The impulse on each particle is its change in momentum. The two impulses are equal in size and opposite in direction.</li>
+        <li>During the very short jerk, the impulsive tension is far larger than a weight or a friction force, so the model ignores them for that instant.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:conservation-of-momentum-string}<figcaption>Particles A and B joined by a light inextensible string that is slack at first. Before: A moves away from B. After: the string is taut and both move at the same speed v.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a tow rope</h3>
+      <p>A truck of mass 1500 kg is joined to a car of mass 1000 kg by a slack tow rope. The car is at rest. The truck moves directly away from the car at 6 m s<sup>&minus;1</sup> until the rope jerks tight. Take the direction of the truck as positive. Find the speed of both vehicles immediately after the rope is tight, and the impulse of the rope on the car.</p>
+      <ol class="steps"><li>Before: {m:1500*6+1000*0=9000}. After: {m:(1500+1000) v=2500 v}.</li><li>{m:2500 v=9000}, so {m:v=3.6} metres per second.</li><li>For the car: {m:I=1000*3.6-1000*0=3600} N s, in the direction of the truck. The truck has an impulse of {m:-3600} N s.</li></ol>
+      <p>The truck slows from 6 to 3.6 and the car speeds up from 0 to 3.6, so they move together.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: both particles moving</h3>
+      <p>A tug of mass 3000 kg tows a barge of mass 5000 kg by a slack rope. The tug moves at 8 m s<sup>&minus;1</sup> and the barge moves in the same direction at 2 m s<sup>&minus;1</sup>, so the rope jerks tight. Take the direction of motion as positive. Find the speed of both immediately after the jerk, and the impulse on the barge.</p>
+      <ol class="steps"><li>Before: {m:3000*8+5000*2=34000}. After: {m:(3000+5000) v=8000 v}.</li><li>{m:8000 v=34000}, so {m:v=4.25} metres per second.</li><li>For the barge: {m:I=5000*4.25-5000*2=11250} N s.</li></ol>
+      <p>The tug has slowed down and the barge has speeded up, and they now move at the same speed.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Crate A, of mass 3 kg, is joined to crate B, of mass 1.5 kg, by a slack light inextensible rope on a smooth floor. A moves directly away from B at 6 m s<sup>&minus;1</sup> and B is at rest. Take the direction of A as positive. Find the speed of the crates immediately after the rope is tight, and the impulse on B.</p>
+      <ol class="steps"><li>Before: {m:3*6+1.5*0=}<span class="blank" data-answers="18">___</span>. After: {m:(3+1.5) v=4.5 v}.</li><li>{m:4.5 v=18}, so {m:v=}<span class="blank" data-answers="4">___</span> metres per second.</li><li>For B: {m:I=1.5*4-1.5*0=}<span class="blank" data-answers="6">___</span> N s.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:3*6=18}, {m:v=frac(18, 4.5)=4} metres per second, and the impulse on B is {m:1.5*4=6} N s.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a string that jerks tight</h2>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Particle A, of mass 1.5 kilograms, and particle B, of mass 2.5 kilograms, are joined by a slack light inextensible string on a smooth table. B is at rest and A is projected directly away from B at 8 metres per second. Find the speed of the particles immediately after the string becomes taut, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Immediately after the string is taut, both particles move at the same speed.</li><li>Equate the momentum before to the momentum of the two particles together after.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.8">That divides by the mass of B only. After the jerk both particles are moving, so divide by the total mass.</li>
+      </ul>
+      <div class="solution"><p>{m:1.5*8+2.5*0=(1.5+2.5) v}, so {m:12=4 v} and {m:v=3} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="4.5" data-mode="value">
+      <p class="qtext">Particle A, of mass 6 kilograms, and particle B, of mass 2 kilograms, are joined by a slack light inextensible string on a smooth table. B is at rest and A is projected directly away from B at 3 metres per second. Find the magnitude of the impulse of the string on B when it jerks tight, in newton seconds. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>First find the common speed immediately after the string is taut.</li><li>The impulse on B is its mass times its change in velocity.</li></ol>
+      <ul class="wrong">
+        <li data-if="13.5">That is the momentum of A after the jerk. The impulse on B is its own mass times its own change in velocity.</li>
+      </ul>
+      <div class="solution"><p>{m:6*3=(6+2) v}, so {m:v=2.25}. For B: {m:I=2*2.25-2*0=4.5} N s.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Particle A, of mass 3.5 kilograms, is joined to particle B by a slack light inextensible string on a smooth table. B is at rest and A is projected directly away from B at 6 metres per second. When the string becomes taut, both move at 2.8 metres per second. Find the mass of B, in kilograms. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Equate the momentum before to the momentum of both particles after, using {m:m_B} for the unknown.</li><li>Solve for the total mass first, then take away the mass of A.</li></ol>
+      <ul class="wrong">
+        <li data-if="7.5">That is the total mass of the two particles. Take away the mass of A to find the mass of B.</li>
+      </ul>
+      <div class="solution"><p>{m:3.5*6=(3.5+m_B)*2.8}, so {m:21=2.8*(3.5+m_B)} and {m:3.5+m_B=7.5}, so {m:m_B=4} kilograms.</p></div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">Particle A, of mass 8 kilograms, moves at 9 metres per second along a smooth table. Particle B, of mass 4 kilograms, moves in the same direction at 3 metres per second, behind A. They are joined by a slack light inextensible string, which jerks tight. Find the speed of the particles immediately after the string is taut, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Both particles are moving before the jerk, so both have momentum before.</li><li>After the jerk they have the same speed. Use the total mass.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That takes away B&rsquo;s momentum. Both particles move in the same direction, so the momenta add.</li>
+      </ul>
+      <div class="solution"><p>{m:8*9+4*3=(8+4) v}, so {m:84=12 v} and {m:v=7} metres per second.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Two particles on a smooth table are joined by a slack light inextensible string, and one is projected away from the other until the string jerks tight. Which quantity is the same immediately before and immediately after the jerk?</p>
+      <ul class="options">
+        <li data-correct>The total momentum of the two particles</li>
+        <li data-why="Energy of motion is lost in a jerk, in the same way as when two bodies join. Only the total momentum is the same.">The total kinetic energy of the two particles</li>
+        <li data-why="The particle that was projected slows down, and the one that was at rest speeds up, so the speed of the first particle changes.">The speed of the particle that was projected</li>
+      </ul>
+      <ol class="ladder"><li>Which quantity is conserved when no outside force acts along the line during the jerk?</li><li>What happens to the particle that was projected when the string pulls on it?</li></ol>
+      <div class="solution"><p>The impulsive tensions are equal and opposite, so the total momentum is unchanged. The speeds change, and some kinetic energy is lost.</p></div>
+    </div>
+  </div>
+</section>
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the speeds after back to a mass or a speed before</h2>
+    <p>So far you have started with the motion before and found a speed after. Now turn it round.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the masses and the velocities before, find a velocity after the collision.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the common speed after particles join, find an unknown mass or a speed before. From a recoil speed, find the speed of the shell. From the speeds after a collision, find an unknown mass.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> write the equation of conservation of momentum with the unknown in it, and solve it for that one thing.</p>
+      <ul class="tick">
+        <li>Joining: {m:m_A u_A+m_B u_B=(m_A+m_B) v}. Solve for a mass by dividing out, then take away the other mass.</li>
+        <li>Recoil: the momenta are equal and opposite, so the size of the shell&rsquo;s momentum equals the size of the gun&rsquo;s.</li>
+        <li>Keep the signs. A particle moving the other way has a negative velocity.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the mass of the block</h3>
+      <p>A lump of lead of mass 5 kg moves at 8 m s<sup>&minus;1</sup> and hits a stationary wooden block. The lead stays in the block, and the two move off together at 5 m s<sup>&minus;1</sup>. Find the mass of the block.</p>
+      <ol class="steps"><li>{m:5*8+m*0=(5+m)*5}, so {m:40=25+5 m}.</li><li>{m:5 m=15}, so {m:m=3} kilograms.</li></ol>
+      <p>Check: {m:(5+3)*5=40}, and {m:5*8=40}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the speed of the shell</h3>
+      <p>A gun of mass 1500 kg fires a shell of mass 9 kg horizontally. The gun recoils at 1.2 m s<sup>&minus;1</sup>. Find the speed of the shell.</p>
+      <ol class="steps"><li>Take the direction of the shell as positive. The gun&rsquo;s velocity is {m:-1.2}.</li><li>{m:9 v+1500*(-1.2)=0}, so {m:9 v=1800} and {m:v=200} metres per second.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the speed before</h3>
+      <p>A lorry of mass 2000 kg hits a stationary car of mass 1000 kg. They move on together at 3.6 m s<sup>&minus;1</sup>. Find the speed of the lorry before the collision.</p>
+      <ol class="steps"><li>{m:2000 u+1000*0=(2000+1000)*3.6}, so {m:2000 u=10800}.</li><li>{m:u=5.4} metres per second.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Cart A, of mass 4 kg, moves right at 5 m s<sup>&minus;1</sup> and hits cart B, which is at rest. Afterwards A moves at 0.5 m s<sup>&minus;1</sup> to the right and B at 3 m s<sup>&minus;1</sup> to the right. Find the mass of B.</p>
+      <ol class="steps"><li>{m:4*5+m*0=4*0.5+3 m}, so {m:20=2+3 m}.</li><li>{m:3 m=}<span class="blank" data-answers="18">___</span>, so {m:m=}<span class="blank" data-answers="6">___</span> kilograms.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:3 m=18}, so {m:m=6} kilograms. Check: {m:4*5=4*0.5+6*3=20}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">A ball of mass 0.5 kilograms moves horizontally at an unknown speed and hits a stationary block of mass 2.5 kilograms. The ball sticks to the block, and the two move off together at 1.5 metres per second. Find the speed of the ball before the collision, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>After the collision there is one body. What is its mass and its momentum?</li><li>That momentum equals the ball&rsquo;s momentum before. Divide by the ball&rsquo;s mass.</li></ol>
+      <ul class="wrong">
+        <li data-if="7.5">That uses the mass of the block alone for the combined body. After the collision the ball and block move together, so the combined mass is {m:0.5+2.5}.</li>
+      </ul>
+      <div class="solution"><p>{m:0.5 u+2.5*0=(0.5+2.5)*1.5}, so {m:0.5 u=4.5} and {m:u=9} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">Two trolleys are at rest with a compressed spring between them. When they are released, trolley A, of mass 1.5 kilograms, moves left at 2.4 metres per second and trolley B moves right at 1.8 metres per second. Find the mass of trolley B, in kilograms. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The total momentum is zero before and after, so the two momenta are equal in size.</li><li>Equate the size of A&rsquo;s momentum to B&rsquo;s mass times B&rsquo;s speed.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.125">That swaps the two speeds. The size of A&rsquo;s momentum is A&rsquo;s mass times A&rsquo;s speed, {m:1.5*2.4}, and B&rsquo;s mass is that divided by B&rsquo;s speed.</li>
+      </ul>
+      <div class="solution"><p>{m:1.5*(-2.4)+m_B*1.8=0}, so {m:1.8 m_B=3.6} and {m:m_B=2} kilograms.</p></div>
+    </div>
+    <div class="q" data-answers="24" data-mode="value">
+      <p class="qtext">A launcher of mass 40 kilograms stands on smooth ice and fires a projectile of mass 1.5 kilograms horizontally. The launcher recoils at 0.9 metres per second. Find the speed of the projectile, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The total momentum is zero before and after.</li><li>The momentum of the projectile is equal in size to the momentum of the launcher.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.35">That is the mass of the projectile times the recoil speed. The two momenta are equal in size, so the launcher&rsquo;s mass is needed: the projectile&rsquo;s speed is the launcher&rsquo;s momentum divided by the projectile&rsquo;s mass.</li>
+      </ul>
+      <div class="solution"><p>{m:1.5 v+40*(-0.9)=0}, so {m:1.5 v=36} and {m:v=24} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="3.5" data-mode="value">
+      <p class="qtext">Block A, of mass 4 kilograms, moves right at an unknown speed. Block B, of mass 3 kilograms, moves left at 2 metres per second. After they collide, A moves left at 1 metre per second and B moves right at 4 metres per second. Find the speed of A before the collision, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Right is positive. Write the total momentum before with B&rsquo;s velocity negative, and the total after.</li><li>Equate the totals and solve for {m:u}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.5">That takes B&rsquo;s momentum before as positive. B moves left, so its momentum before is negative.</li>
+      </ul>
+      <div class="solution"><p>{m:4 u+3*(-2)=4*(-1)+3*4}, so {m:4 u-6=8}, {m:4 u=14} and {m:u=3.5} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="45" data-mode="value">
+      <p class="qtext">Two skiers, at rest on a smooth frozen lake, push apart with their poles. Skier A, of mass 70 kilograms, moves at 0.9 metres per second, and skier B moves in the opposite direction at 1.4 metres per second. Find the mass of skier B, in kilograms. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Both skiers start at rest, so their momenta after are equal in size and opposite.</li><li>Equate the size of A&rsquo;s momentum to the mass of B times B&rsquo;s speed.</li></ol>
+      <ul class="wrong">
+        <li data-if="88.2">That multiplies the momentum of A by the speed of B. The momenta are equal in size, so divide the momentum of A by the speed of B.</li>
+      </ul>
+      <div class="solution"><p>{m:70*0.9=m_B*1.4}, so {m:63=1.4 m_B} and {m:m_B=45} kilograms.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ali says:</b> a particle of mass 4 kg moves right at 5 m s<sup>&minus;1</sup> and a particle of mass 2 kg moves left at 3 m s<sup>&minus;1</sup>. He works out the total momentum before as {m:4*5+2*3=26} kilogram metres per second. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The second particle moves left, so its velocity is &minus;3 and the total is {m:4*5+2*(-3)=14}</li>
+        <li data-why="The masses are in kilograms already, which is what the formula needs. The slip is the sign of the second velocity.">The masses should have been added first</li>
+        <li data-why="A momentum is mass times velocity. The speeds are not added or squared. The slip is the sign of the second velocity.">The speeds should have been squared</li>
+      </ul>
+      <ol class="ladder"><li>Which direction is positive here, and which particle moves the other way?</li><li>A particle moving in the negative direction has a negative velocity.</li></ol>
+      <div class="solution"><p>Right is positive, so the velocity of the second particle is {m:-3}. The total is {m:20-6=14} kilogram metres per second.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Beth says:</b> a lump of clay of mass 3 kg moves at 4 m s<sup>&minus;1</sup> and sticks to a stationary block of mass 1 kg. She says the kinetic energy is conserved, so {m:frac(1, 2)*3*4^2=frac(1, 2)*4 v^2}, and she finds {m:v=3.46}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Kinetic energy is not conserved when bodies stick together. The total momentum is: {m:3*4=4 v}, so {m:v=3}</li>
+        <li data-why="The combined body has mass 3 + 1 = 4, which is what she used. The slip is the equation: kinetic energy is not conserved when bodies stick together.">The mass of the combined body should have been 3, not 4</li>
+        <li data-why="Her arithmetic is right: the square root of 12 is 3.46. The slip is the equation she started from, because some kinetic energy is lost when bodies stick.">Her square root is wrong</li>
+      </ul>
+      <ol class="ladder"><li>Which quantity is the same before and after, when no outside force acts along the line?</li><li>Does the energy of motion stay the same when bodies stick together?</li></ol>
+      <div class="solution"><p>Momentum is conserved: {m:3*4+1*0=(3+1) v}, so {m:v=3} metres per second. Some kinetic energy has become heat and sound.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Chen says:</b> particle A, of mass 3 kg, moves at 5 m s<sup>&minus;1</sup> and hits particle B, of mass 2 kg, which is at rest. A moves on at 2 m s<sup>&minus;1</sup>. He says the momentum of A is conserved, so B must still be at rest. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Only the total momentum of A and B is conserved. A lost {m:3*5-3*2=9} kilogram metres per second and B gained it</li>
+        <li data-why="A and B exert forces on each other, so each one&rsquo;s momentum changes. The slip is that one particle on its own is not isolated.">B is at rest, so it cannot gain any momentum</li>
+        <li data-why="The collision does not make A lose speed for no reason: the momentum A loses goes to B. The slip is that one particle on its own is not isolated.">A has a larger mass, so it keeps its momentum</li>
+      </ul>
+      <ol class="ladder"><li>Does B push on A during the collision?</li><li>If B pushes on A, what happens to A&rsquo;s own momentum?</li></ol>
+      <div class="solution"><p>A&rsquo;s momentum fell from 15 to 6, a loss of 9. B gained 9, so B moves at {m:frac(9, 2)=4.5} metres per second.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="4.8" data-mode="value">
+      <p class="qtext">Particle A, of mass 2.4 kilograms, moves at 5 metres per second and hits particle B, of mass 1.6 kilograms, which is at rest. The two coalesce. Find the magnitude of the impulse of A on B, in newton seconds. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the common speed after they coalesce.</li><li>The impulse on B is its mass times its change in velocity.</li></ol>
+      <ul class="wrong">
+        <li data-if="7.2">That is the momentum of A after the collision. The impulse on B is the change in B&rsquo;s own momentum.</li>
+      </ul>
+      <div class="solution"><p>{m:2.4*5=(2.4+1.6) v}, so {m:v=3}. For B: {m:I=1.6*3-1.6*0=4.8} N s.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Disc A, of mass 1.5 kilograms, moves right at 8 metres per second. Disc B, of mass 3 kilograms, moves left at 1.5 metres per second. After they collide, A moves left at 3 metres per second. Right is positive. Find the velocity of B after the collision, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write the total momentum before, with B&rsquo;s velocity negative.</li><li>Write the total after, with A&rsquo;s velocity negative, and solve for B&rsquo;s velocity.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That takes A&rsquo;s velocity after as positive. A moves left afterwards, so its velocity after is negative.</li>
+      </ul>
+      <div class="solution"><p>{m:1.5*8+3*(-1.5)=1.5*(-3)+3 v}, so {m:7.5=-4.5+3 v}, {m:3 v=12} and {m:v=4} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="-12" data-mode="value">
+      <p class="qtext">A firework of mass 0.8 kilograms is at rest and explodes into two parts. A part of mass 0.3 kilograms moves to the right at 20 metres per second. Right is positive. Find the velocity of the other part, in metres per second, with its sign. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The total momentum before is zero.</li><li>Work out the mass of the other part first.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">That has the right size but the wrong direction. The momenta add to zero, so the other part moves to the left, and its velocity is negative.</li>
+      </ul>
+      <div class="solution"><p>The other part has mass {m:0.8-0.3=0.5}. {m:0.3*20+0.5 v=0}, so {m:0.5 v=-6} and {m:v=-12} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="-18" data-mode="value">
+      <p class="qtext">Particle A, of mass 4 kilograms, and particle B, of mass 6 kilograms, are joined by a slack light inextensible string on a smooth table. B is at rest and A is projected directly away from B at 7.5 metres per second. Take the direction of A as positive. Find the impulse of the string on A when it jerks tight, in newton seconds, with its sign. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the speed of both particles immediately after the string is taut.</li><li>The impulse on A is its change in momentum, with its sign.</li></ol>
+      <ul class="wrong">
+        <li data-if="18">That has the right size but the wrong sign. The string pulls A backwards, against its motion, so the impulse on A is negative.</li>
+        <li data-if="12">That is the momentum of A after the jerk. The impulse is the change in momentum, so take A&rsquo;s starting momentum away.</li>
+      </ul>
+      <div class="solution"><p>{m:4*7.5=(4+6) v}, so {m:v=3}. For A: {m:I=4*3-4*7.5=-18} N s.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Two cars collide on a rough road, and a student uses conservation of momentum for the collision. Why is this reasonable, even though friction acts on the cars?</p>
+      <ul class="options">
+        <li data-correct>The collision is very short, so the impulse of the friction forces is tiny beside the impulses the cars give each other</li>
+        <li data-why="Friction acts on the cars and is not zero. It is only ignored because its impulse is very small during the short collision.">Friction is zero whenever two cars collide</li>
+        <li data-why="Friction is a force, and it does have an impulse. The model ignores it only because it acts for so short a time that its impulse is very small.">Friction is a force, and forces never change momentum</li>
+      </ul>
+      <ol class="ladder"><li>Impulse is force times time. How long does the collision last?</li><li>Compare the impulse of friction with the impulses of the cars on each other.</li></ol>
+      <div class="solution"><p>The collision lasts a very short time, so the impulse of friction is tiny compared with the impulses between the cars. The model ignores it for that instant.</p></div>
+    </div>
+    <div class="q" data-answers="1.25" data-mode="value">
+      <p class="qtext">A bullet of mass 0.01 kilograms moves horizontally at 400 metres per second into a stationary block of mass 1.99 kilograms, which is on a rough table, and stays in it. The block and bullet then slide with a constant deceleration of 1.6 metres per second squared until they stop. Find the distance they slide, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the speed immediately after the bullet stops in the block, using conservation of momentum.</li><li>Then use {m:v^2=u^2+2as} with the final speed {m:0} and the deceleration negative.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is the speed immediately after the impact, not the distance. Use that speed in the constant acceleration formula.</li>
+      </ul>
+      <div class="solution"><p>{m:0.01*400=(0.01+1.99) v}, so {m:v=2}. Then {m:0=2^2+2*(-1.6)*s}, so {m:3.2 s=4} and {m:s=1.25} metres.</p></div>
+    </div>
+  </div>
+</section>
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement. Take g = 9.8 metres per second squared where it is needed, and give answers that use it to 3 significant figures.</p>
+    <h3>Question 1 (7 marks)</h3>
+    <p>A pile driver has a hammer of mass 400 kg. The hammer is released from rest at a height of 2.5 m above the top of a pile of mass 600 kg, falls vertically and hits the pile. The hammer and the pile then move downwards together. Take downwards as positive.</p>
+    <div class="q" data-answers="7.00" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the speed of the hammer immediately before it hits the pile, in metres per second, to 3 significant figures. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The hammer falls with a constant acceleration {m:g}.</li><li>Use {m:v^2=u^2+2as}, with {m:u=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="49">That is {m:v^2}. Take the square root to find the speed.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:v^2=0+2*9.8*2.5=49}, so {m:v=7.00} metres per second.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:v^2=u^2+2as} with {m:u=0}, {m:a=9.8} and {m:s=2.5}</li><li><b>A1</b> for 7.00</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2.80" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the speed of the hammer and pile immediately after the hit, in metres per second, to 3 significant figures. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The hammer and pile move together after the hit, so they have one speed and a combined mass.</li><li>Use conservation of momentum, with the pile at rest before.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.67">That divides by the mass of the pile only. After the hit the hammer is moving with the pile, so divide by the total mass.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:400*7+600*0=(400+600) v}, so {m:2800=1000 v} and {m:v=2.80} metres per second.</p>
+        <ul class="markscheme"><li><b>M1</b> for total momentum before, {m:400*7}, using the speed from part (a)</li><li><b>M1</b> for equating it to {m:(400+600) v}</li><li><b>A1</b> for 2.80</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="26.1" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] The hammer and pile are brought to rest after moving 0.15 m by a constant resistance. Find the magnitude of the deceleration of the hammer and pile, in metres per second squared, to 3 significant figures. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The hammer and pile move 0.15 m from the speed found in part (b) to rest.</li><li>Use {m:v^2=u^2+2as} with the final speed {m:0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="52.3">That leaves out the 2 in {m:2as}. The deceleration is {m:frac(u^2, 2s)}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:0=2.8^2+2*a*0.15}, so {m:a=-frac(7.84, 0.3)=-26.13}. The magnitude is 26.1 metres per second squared.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:v^2=u^2+2as} with {m:u=2.8}, {m:v=0} and {m:s=0.15}</li><li><b>A1</b> for 26.1</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (7 marks)</h3>
+    <p>Particle A, of mass 2 kg, moves at 9 m s<sup>&minus;1</sup> along a smooth horizontal surface and hits particle B, of mass 3 kg, which is at rest. Afterwards A moves in the same direction at 1.5 m s<sup>&minus;1</sup>. B then moves onto a rough part of the surface, where it has a constant deceleration of 0.9 m s<sup>&minus;2</sup> until it stops.</p>
+    <div class="q" data-answers="5" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the speed of B immediately after the collision, in metres per second. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Write the total momentum before and the total after, with {m:v_B} unknown.</li><li>Equate them and solve.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That leaves out A&rsquo;s momentum after the collision. A is still moving, so it keeps some of the momentum.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:2*9+3*0=2*1.5+3 v_B}, so {m:18=3+3 v_B}, {m:3 v_B=15} and {m:v_B=5} metres per second.</p>
+        <ul class="markscheme"><li><b>M1</b> for the total momentum before, {m:2*9}</li><li><b>M1</b> for the total after, {m:2*1.5+3 v_B}, equated to it</li><li><b>A1</b> for 5</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="15" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the magnitude of the impulse of A on B in the collision, in newton seconds. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The impulse on B is its change in momentum.</li><li>B was at rest before the collision.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That is the speed of B. The impulse is the mass times the change in velocity.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:I=3*5-3*0=15} N s.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:I=m v-m u} for B, with the mass 3</li><li><b>A1</b> for 15</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="13.9" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find the distance B travels on the rough part before it stops, in metres, to 3 significant figures. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>B starts the rough part at the speed found in part (a), and ends at rest.</li><li>Use {m:v^2=u^2+2as}, with a negative acceleration.</li></ol>
+      <ul class="wrong">
+        <li data-if="27.8">That leaves out the 2 in {m:2as}. The distance is {m:frac(u^2, 2a)} for a deceleration of size {m:a}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:0=5^2+2*(-0.9)*s}, so {m:1.8 s=25} and {m:s=13.89}. The distance is 13.9 m to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:v^2=u^2+2as} with {m:u=5}, {m:v=0} and {m:a=-0.9}</li><li><b>A1</b> for 13.9</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (7 marks)</h3>
+    <p>Particle A, of mass 0.6 kg, moves right at 5 m s<sup>&minus;1</sup> along a smooth horizontal table. Particle B, of mass 0.8 kg, moves left at 3 m s<sup>&minus;1</sup>. The particles collide. After the collision A moves left at 1 m s<sup>&minus;1</sup>. Right is positive.</p>
+    <div class="q" data-answers="1.5" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the velocity of B after the collision, in metres per second. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>B moves left before the collision, so its velocity before is negative. A moves left after it, so its velocity after is negative.</li><li>Equate the totals and solve for {m:v_B}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7.5">That takes B&rsquo;s momentum before as positive. B moves left, so its momentum before is negative.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:0.6*5+0.8*(-3)=0.6*(-1)+0.8 v_B}, so {m:0.6=-0.6+0.8 v_B}, {m:0.8 v_B=1.2} and {m:v_B=1.5} metres per second.</p>
+        <ul class="markscheme"><li><b>M1</b> for the total momentum before, with B&rsquo;s velocity negative</li><li><b>M1</b> for the total after, with A&rsquo;s velocity negative, equated to it</li><li><b>A1</b> for 1.5</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="3.6" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the magnitude of the impulse of A on B, in newton seconds. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The impulse on B is its change in momentum, with its sign.</li><li>B&rsquo;s velocity changed from a negative value to a positive one.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.2">That is B&rsquo;s momentum after the collision. The impulse is the change in momentum, so take away B&rsquo;s starting momentum, which was negative.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:I=0.8*1.5-0.8*(-3)=1.2+2.4=3.6} N s.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:I=m v-m u} for B, with {m:u=-3}</li><li><b>A1</b> for 3.6</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="180" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] The collision lasts 0.02 seconds. Find the magnitude of the average force of B on A, in newtons. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The impulse of B on A is equal in size to the impulse of A on B.</li><li>The average force is the impulse divided by the time.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.072">That multiplies the impulse by the time. The average force is the impulse divided by the time.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:F=frac(I, t)=frac(3.6, 0.02)=180} N.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:F=frac(I, t)} with the impulse from part (b)</li><li><b>A1</b> for 180</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (7 marks)</h3>
+    <p>A ball-throwing machine of mass 48 kg stands at rest on smooth horizontal ground. It fires a ball of mass 0.15 kg horizontally at 32 m s<sup>&minus;1</sup>. Take the direction of the ball as positive.</p>
+    <div class="q" data-answers="-0.1" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the velocity of the machine immediately after firing, in metres per second, with its sign. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <figure class="qfig-lg">{fig:conservation-of-momentum-q-gun}</figure>
+      <ol class="ladder"><li>The total momentum before firing is zero.</li><li>Write the total after, with the machine&rsquo;s velocity {m:v} unknown, and equate it to zero.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.1">That is the speed without its sign. The machine moves in the direction opposite to the ball, so its velocity is negative.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:0.15*32+48 v=0}, so {m:48 v=-4.8} and {m:v=-0.1} metres per second.</p>
+        <ul class="markscheme"><li><b>M1</b> for total momentum before as zero</li><li><b>M1</b> for {m:0.15*32+48 v} equated to it</li><li><b>A1</b> for -0.1</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="12" data-mode="value" data-marks="4">
+      <p class="qtext"><b>(b)</b> [4 marks] The machine is brought to rest by a constant horizontal force, over a distance of 0.02 m. Find the magnitude of the force, in newtons. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>First find the deceleration, using the speed from part (a) and the distance.</li><li>Then use Newton&rsquo;s second law with the mass of the machine.</li></ol>
+      <ul class="wrong">
+        <li data-if="24">That leaves out the 2 in {m:2as} when finding the deceleration, so it is twice the force it should be.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:0=0.1^2+2*a*0.02}, so {m:a=-frac(0.01, 0.04)=-0.25}. {m:F=m a=48*0.25=12} N.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:v^2=u^2+2as} with {m:u=0.1}, {m:v=0} and {m:s=0.02}</li><li><b>A1</b> for a deceleration of 0.25</li><li><b>M1</b> for {m:F=m a} with the mass 48</li><li><b>A1</b> for 12</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Modelling assumptions</h2>
+    <p>Every answer on this page comes from a model: a simplified description of the real situation. Here is what each assumption means, and what changes if it fails.</p>
+    <ul class="tick">
+      <li><b>Particles.</b> Each body is treated as a point with all its mass in one place, so its size, its spin and any squashing are ignored. A ball that spins after a collision carries off some of the motion that a particle could not.</li>
+      <li><b>One straight line.</b> The bodies move along one line, so every velocity is a number with a sign. If they meet off-centre, they move in two directions, and the equation must be written for each.</li>
+      <li><b>No outside force along the line during the collision.</b> The impulses between the bodies are very large and last a very short time. A weight, a friction force or air resistance has a tiny impulse in that time, so it is ignored. For a longer interaction, they are not tiny, and the total momentum is no longer the same.</li>
+      <li><b>Smooth surface.</b> Before and after the collision nothing slows the bodies down. On a rough surface the speeds would change on the way to and from the collision.</li>
+      <li><b>Light inextensible string.</b> The string has no mass and cannot stretch, so the tension is the same at both ends and the two particles have the same speed along it when it is taut. A string that stretches would let them move at different speeds.</li>
+      <li><b>Bodies that stay joined.</b> Clay, a dart, or a coupling joins the bodies for good. If they bounce a little, they do not move with one velocity.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the total momentum stays the same.</b> During a collision A pushes B and B pushes A, with equal and opposite forces (Newton&rsquo;s third law) for the same time. So the impulse on B is {m:I} and the impulse on A is {m:-I}. Each impulse equals the change in momentum of the particle it acts on, so B gains exactly what A loses, and the total does not change.</li>
+      <li><b>Why only the total is conserved.</b> The momentum of A on its own changes, because B pushes on it. Only the pair is cut off from the outside world, so only the pair&rsquo;s total stays the same.</li>
+      <li><b>Why an explosion starts and ends at zero.</b> If nothing moves, the total momentum is zero. The forces inside the explosion are equal and opposite, so the total stays zero, and the pieces must move in opposite directions with momenta of equal size.</li>
+      <li><b>Why a string makes both particles move at the same speed.</b> A string cannot get longer, so the distance between the particles cannot grow. A string that stays taut also cannot get shorter without the particles passing through each other, so the two speeds along it must be equal.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Adding speeds without signs, so a particle moving the other way adds its momentum when it should take it away.</li>
+      <li>Giving a velocity after the collision the wrong sign, for example forgetting that a rebounding particle has a negative velocity.</li>
+      <li>Dividing by the mass of one particle when the two have joined, so the combined mass was needed.</li>
+      <li>Treating kinetic energy as conserved. Momentum is conserved in every collision on this page, and kinetic energy is not.</li>
+      <li>Using the momentum of one particle alone as though it were conserved. Only the total of the two is.</li>
+      <li>Taking the impulse on the pair as non-zero. The impulses on A and B cancel in the total.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Conservation laws are central to most physics degrees. You may meet momentum conservation in mechanics modules first, and then in particle and nuclear physics, where collisions are how particles are studied. Engineering courses often use it for impacts and for rocket propulsion, and chemistry and chemical engineering may meet it again in the kinetic theory of gases.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="conservation-of-momentum">
+      <li><label><input type="checkbox"> explain why two particles in a collision receive equal and opposite impulses</label></li>
+      <li><label><input type="checkbox"> use conservation of momentum, with a positive direction and every velocity signed, to find an unknown velocity after a collision</label></li>
+      <li><label><input type="checkbox"> solve a collision in which the particles join and move with one velocity</label></li>
+      <li><label><input type="checkbox"> solve a collision in which the particles separate, and read a negative answer as a change of direction</label></li>
+      <li><label><input type="checkbox"> find the recoil of a gun, or the speeds of the pieces of an explosion</label></li>
+      <li><label><input type="checkbox"> find the speed and the impulsive tension when a string jerks tight</label></li>
+      <li><label><input type="checkbox"> work backwards to an unknown mass or an unknown speed before</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the map</a></p>
+  </div>
+</section>
+</main>

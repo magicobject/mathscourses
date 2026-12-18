@@ -24,6 +24,7 @@ export const EXTENSIONS = {
 <p>It also gives the distance between two points on a grid. Mark every point exactly r from the origin and you draw a circle, so that circle's equation is x&sup2; + y&sup2; = r&sup2;.</p>
 <p>There are infinitely many {term:pythagorean-triple|Pythagorean triples}, but no positive whole numbers fit a&sup3; + b&sup3; = c&sup3;, or any whole-number power above 2. That is Fermat's Last Theorem: it took more than 350 years to prove, until Andrew Wiles finished the proof in 1994.</p>`,
     next: {
+      'circle-theorems': 'a tangent meets a radius at a right angle, so Pythagoras finds a missing length.',
       trigonometry: 'the same right-angled triangles, with the angles brought in.',
       solids: 'the slant height of a cone comes from a right-angled triangle inside it.',
       'three-d-pythagoras-trig': 'the same theorem, used twice, finds the longest line inside a box.',
@@ -351,6 +352,8 @@ export const EXTENSIONS = {
 <p>The more powers of x there are, the more solutions there can be. A quadratic can have up to two, and there is a formula that solves any of them. Equations with x&sup3; also have a formula, found in Italy in the 1500s, but it is long and hard to use. In the 1800s it was proved that the general equation with an x<sup>5</sup> term has no formula that uses only adding, subtracting, multiplying, dividing and roots. Some particular ones, such as x<sup>5</sup> = 32, are easy.</p>
 <p>That does not mean they cannot be solved. When you cannot find an answer exactly you can home in on it: guess, improve the guess and repeat. Computers do this to solve equations that no formula can.</p>`,
     next: {
+      'circle-theorems': 'an angle given as an expression such as 2x + 10 is found by solving an equation.',
+      solids: 'a missing length in a volume or surface area formula is found by solving an equation.',
       proof: 'working back from a total to the consecutive numbers that make it means writing an equation and solving it.',
       'rearranging-formulae': 'changing the subject of a formula is solving an equation with letters instead of numbers.',
       'simultaneous-equations': 'with two unknowns you need two equations, and you remove one unknown to get an equation you can solve.',
@@ -384,6 +387,8 @@ export const EXTENSIONS = {
 <p>Take care with percentage points. If a savings rate goes from 2% to 3%, it has gone up by 1 percentage point, but it has risen by 50% of its old value, since 1 is half of 2. It is easy to mix these two up.</p>
 <p>Percentages do not undo each other the way you might expect. Raise 100 by 50% and you get 150. Take 50% off 150 and you get 75, not 100, because the 50% is now of a bigger number. This is the reason for the {term:multiplier|multiplier}: increasing by 50% multiplies by 1.5, and undoing it means dividing by 1.5.</p>`,
     next: {
+      'rates-of-change': 'a rate of change can be a percentage, such as a population growing by 3% a year.',
+      iteration: 'adding the same percentage again and again, as with interest each year, is one rule used over and over: the idea behind iteration.',
       'percentage-change': 'increases and decreases use a multiplier, such as 1.2 for a rise of 20%.',
       'probability-basics': 'a chance can be given as a fraction, a decimal or a percentage, for example a 25% chance is 1 in 4.',
     },
@@ -492,6 +497,7 @@ export const EXTENSIONS = {
 <p>Mathematicians do not leave it there. They introduced a number i with i&sup2; = &minus;1, and then every quadratic equation has a solution. Numbers like this are called complex numbers, and they are used in electronics and engineering.</p>
 <p>The solutions are linked to the numbers in the equation. If x&sup2; + bx + c = 0 has solutions p and q, then p + q = &minus;b and p &times; q = c. Equations with x&sup3; or x&sup4; have formulas too, but they are much longer. For equations with x&#8309; in them, it has been proved that no single formula using only +, &minus;, &times;, &divide; and roots can solve every one.</p>`,
     next: {
+      iteration: 'a quadratic can be rearranged into an iterative formula that homes in on a solution.',
       inequalities: 'a quadratic inequality is solved by first finding where the curve crosses the x-axis.',
       'algebraic-fractions': 'factorising quadratics is what lets you cancel and simplify.',
       'functions-graphs': 'the solutions of a quadratic equation are where its parabola crosses the x-axis.',
@@ -500,7 +506,6 @@ export const EXTENSIONS = {
     },
     also: [
       { id: 'simultaneous-equations', why: 'substituting a line into a curve gives a quadratic equation to solve.' },
-      { id: 'iteration', why: 'a quadratic can be rearranged into an iterative formula that homes in on a solution.' },
     ],
     alevel: [
       { id: 'quadratics', why: 'the discriminant, and sketching and solving quadratics in more detail.' },
@@ -522,6 +527,7 @@ export const EXTENSIONS = {
 <p>The tangent is the ratio of the other two: tan &theta; = sin &theta; &divide; cos &theta;. Plot sin &theta; against &theta; and you get a smooth wave that repeats every 360 degrees.</p>
 <p>Mathematicians often measure angles in radians instead of degrees. A full turn is 2&pi; radians, so 180 degrees is &pi; radians.</p>`,
     next: {
+      'circle-theorems': 'a right angle from a tangent or a diameter lets trigonometry find a missing side or angle.',
       bearings: 'a bearing is an angle, and right-angled triangles turn it into distances east and north.',
       'sine-cosine-rules': 'the same ideas, extended to triangles that have no right angle.',
       'three-d-pythagoras-trig': 'right-angled triangles hidden inside cuboids, wedges and pyramids, and masts on level ground.',
@@ -606,11 +612,11 @@ export const EXTENSIONS = {
 <p>What if the power is the unknown? To solve 2<sup>x</sup> = 10, you need the power that 2 must be raised to in order to give 10. It is a bit more than 3, because 2<sup>3</sup> = 8 and 2<sup>4</sup> = 16. The answer is about 3.32, and the tool that finds it is called a logarithm.</p>
 <p>Powers grow very fast. Each time the power goes up by 1, 2<sup>n</sup> doubles. This is called exponential growth, and it soon beats any amount of steady adding.</p>`,
     next: {
+      'functions-graphs': 'graphs of y = 2<sup>x</sup> are exponential graphs.',
       'percentage-change': 'a repeated percentage change is a multiplier to a power, such as 1.05<sup>n</sup>.',
     },
     also: [
       { id: 'surds', why: 'a square root can be written as a power: &radic;2 = 2<sup>1/2</sup>.' },
-      { id: 'functions-graphs', why: 'graphs of y = 2<sup>x</sup> are exponential graphs.' },
     ],
     alevel: [
       { id: 'indices-surds', why: 'the laws of indices with fractional and negative powers, and surds.' },

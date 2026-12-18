@@ -1,0 +1,1001 @@
+<main class="book strand-fm-energy" data-calc="scientific" data-book-page="topic" data-topic="variable-force-work">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Work, energy and power &middot; Part 2</span>
+      <h1>Work and impulse from a variable force</h1>
+      <p class="lead">A catapult band pushes hard at first and then less and less. A bat meets a ball with a force that rises from nothing to a peak and dies away again, all in a twentieth of a second. Force times distance and force times time only work when the force stays the same. This page shows what to do when it changes: add up the pieces, as an area under a graph or as an integral, and then use the answer to find a speed.</p>
+      <p class="where-use"><b>Where you will use this:</b> in resisted motion, where the force depends on the speed, and in Newton&rsquo;s law of gravitation, where the pull of a planet changes with the distance.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Mechanics</a> <span aria-hidden="true">/</span> <span>Work and impulse from a variable force</span></nav>
+    {page-facts}
+    <p><b>Which way is positive?</b> Every particle on this page moves along a straight line on a smooth horizontal surface, through a fixed point O. The displacement {m:x} is measured from O, positive in the direction the particle starts to move unless the question says otherwise. A force, a velocity and an impulse are positive in that same direction, and negative the other way.</p>
+    <p><b>The letters on this page.</b> {m:x} is the displacement from O in metres and {m:t} is the time in seconds. {m:F} is the force on the particle along its line of motion, in newtons: there is no friction on this page, so {m:F} has one meaning here. {m:m} is a mass in kilograms, {m:u} and {m:v} are the velocity at the start and at the end in metres per second, and {m:I} is an impulse in newton seconds (N s). {m:k} is a constant in a force, {m:X} is an unknown final position, and {m:t_1} and {m:t_2} are the times a force starts and stops acting. {m:F_1} and {m:F_2} are the forces at the two ends of a stretch, {m:s} is the length of that stretch in metres, and {m:c} is a fixed position, in metres, in the exam. Work and kinetic energy are in joules (J). The work done is always written in words, never as a letter.</p>
+    {/page-facts}
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="48" data-mode="value">
+      <p class="qtext">A constant force of 8 newtons pushes a block 6 metres along its line of action. Find the work done by the force, in joules. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The work done by a constant force is the force times the distance moved along its line.</li><li>Multiply the two numbers.</li></ol>
+      <ul class="wrong">
+        <li data-if="14">That adds the force and the distance. The work done is the force times the distance.</li>
+      </ul>
+      <div class="solution"><p>The work done is {m:8*6=48} J.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">A constant force of 15 newtons acts on a puck for 0.4 seconds. Find the impulse of the force, in newton seconds. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The impulse of a constant force is the force times the time it acts for.</li><li>Multiply the two numbers.</li></ol>
+      <ul class="wrong">
+        <li data-if="37.5">That divides the force by the time. The impulse is the force times the time.</li>
+      </ul>
+      <div class="solution"><p>{m:I=15*0.4=6} N s.</p></div>
+    </div>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">Work out {m:int(1, 3) (2x+1) dx}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Integrate each term: {m:2x} gives {m:x^2}, and {m:1} gives {m:x}.</li><li>Put in the upper limit, put in the lower limit, and subtract the second from the first.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">That is the value at the upper limit only. Subtract the value at the lower limit.</li>
+      </ul>
+      <div class="solution"><p>{m:int(1, 3) (2x+1) dx=[x^2+x]_1^3=(9+3)-(1+1)=10}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="21" data-mode="value">
+      <p class="qtext">A trapezium has parallel sides of length 4 centimetres and 10 centimetres, a distance 3 centimetres apart. Find its area, in square centimetres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The area of a trapezium is half the sum of the parallel sides, times the distance between them.</li><li>Add the parallel sides, halve the sum, then multiply by the distance between them.</li></ol>
+      <ul class="wrong">
+        <li data-if="42">That leaves out the half. The area is half the sum of the parallel sides times the distance between them.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2)*(4+10)*3=21} square centimetres.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>1. A force that changes</h2>
+    <p><b>An example first.</b> A constant force of 6 newtons pushes a block 5 metres along a smooth floor. The work done is {m:6*5=30} joules. Now draw the force against the distance moved: a horizontal line at 6 newtons, from 0 to 5 metres. The area under it is a rectangle 5 metres wide and 6 newtons high, and its area is {m:6*5=30}, the same number. The rule you know, force times distance, is the area of a rectangle.</p>
+    <p>Now let the force change: a {term:variable-force|variable force}. A rope pulls a cart with 20 newtons for the first 3 metres and then with 12 newtons for the next 2 metres. Each part is a constant force, so each part has its own rectangle: {m:20*3=60} joules, then {m:12*2=24} joules. The work done is {m:60+24=84} joules. Neither the last force times the whole distance ({m:12*5=60}) nor the average of the first and last forces times the whole distance ({m:16*5=80}) gives 84, because neither counts how far each force acts for.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the work done by a force is the area under the graph of the force against the distance moved.</p>
+      <ul class="tick">
+        <li>For a constant force the area is a rectangle, so the work done is the force times the distance: the rule from Work and kinetic energy.</li>
+        <li>For a force that changes in steps, find the rectangle for each step and add them.</li>
+        <li>Never use the last force, or the average of the first and last forces, for the whole distance. Each force counts only for the distance it acts over.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:variable-force-work-steps}<figcaption>The rope&rsquo;s pull: 20 N for 3 m, then 12 N for 2 m. The two rectangles give {m:60+24=84} J of work.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: three steps</h3>
+      <p>A winch pulls a cart along a smooth level track. It pulls with 15 N for the first 2 m, 25 N for the next 4 m and 10 N for the last 1 m. Find the work done by the winch.</p>
+      <ol class="steps"><li>The first step is a rectangle 2 m wide and 15 N high: {m:15*2=30} J.</li><li>The second is 4 m wide and 25 N high: {m:25*4=100} J. The third is 1 m wide and 10 N high: {m:10*1=10} J.</li><li>The work done is {m:30+100+10=140} J.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A sledge on smooth ice is pulled with a force of 40 N for 1.5 m, then with a force of 16 N for a further 2.5 m. Find the work done by the pull.</p>
+      <ol class="steps"><li>The first rectangle is {m:40*1.5=}<span class="blank" data-answers="60">___</span> J.</li><li>The second rectangle is {m:16*2.5=}<span class="blank" data-answers="40">___</span> J.</li><li>The work done is the sum of the two, <span class="blank" data-answers="100">___</span> J.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:60+40=100} J. Using the last force for the whole 4 m would give only 64 J.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: forces in steps</h2>
+    <div class="q" data-answers="126" data-mode="value">
+      <p class="qtext">A trolley is pushed with a force of 18 newtons for 4 metres and then with a force of 9 newtons for a further 6 metres. Find the total work done by the push, in joules. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Each force is constant over its own distance, so each part is a rectangle.</li><li>Find the work for each part and add the two.</li></ol>
+      <ul class="wrong">
+        <li data-if="90">That uses the last force for the whole 10 metres. The 18 newton force acts for the first 4 metres, so it has its own rectangle.</li>
+        <li data-if="135">That uses the average of the two forces for the whole distance. The forces act over different distances, so find a rectangle for each.</li>
+      </ul>
+      <div class="solution"><p>{m:18*4+9*6=72+54=126} J.</p></div>
+    </div>
+    <div class="q" data-answers="105" data-mode="value">
+      <p class="qtext">A constant force of 7.5 newtons moves a crate 14 metres along its line of action. Find the work done, in joules, as the area of a rectangle. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The graph of a constant force against distance is a horizontal line.</li><li>The area under it is a rectangle: its width is the distance and its height is the force.</li></ol>
+      <ul class="wrong">
+        <li data-if="21.5">That adds the force and the distance. The area of a rectangle is the width times the height.</li>
+      </ul>
+      <div class="solution"><p>The rectangle is 14 m wide and 7.5 N high: {m:7.5*14=105} J.</p></div>
+    </div>
+    <div class="q" data-answers="55" data-mode="value">
+      <p class="qtext">A machine pushes a block with 50 newtons for 0.8 metres, then with 30 newtons for 0.5 metres, then stops pushing. Find the work done by the machine, in joules. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Draw the force against distance: two rectangles side by side.</li><li>Add the areas of the two rectangles.</li></ol>
+      <ul class="wrong">
+        <li data-if="39">That uses the last force for the whole 1.3 metres. The 50 newton force acts over the first 0.8 metres.</li>
+      </ul>
+      <div class="solution"><p>{m:50*0.8+30*0.5=40+15=55} J.</p></div>
+    </div>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">A force of 24 newtons acts on a particle for the first 2 metres of its motion, and a smaller constant force acts for the next 3 metres. The total work done is 75 joules. Find the smaller force, in newtons. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the work done by the 24 newton force over its 2 metres.</li><li>The rest of the 75 joules is the second rectangle. Divide it by its width.</li></ol>
+      <ul class="wrong">
+        <li data-if="15">That divides all the work by the whole 5 metres. Take off the first rectangle first, then divide by the 3 metres of the second.</li>
+      </ul>
+      <div class="solution"><p>The first rectangle is {m:24*2=48} J, so the second is {m:75-48=27} J. Its width is 3 m, so the force is {m:27/3=9} newtons.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The force on a particle changes as it moves. Which of these always gives the work done by the force?</p>
+      <ul class="options">
+        <li data-correct>The area under the graph of the force against the distance moved</li>
+        <li data-why="The last force acts only at the end. Earlier, a different force acted, and its work is left out.">The force at the end times the distance moved</li>
+        <li data-why="The average of the first and last forces gives the work only for a straight-line graph. For steps or a curve it is wrong.">The average of the first and last forces times the distance moved</li>
+      </ul>
+      <ol class="ladder"><li>What is the work done over a short distance where the force is constant?</li><li>How do those small pieces show on a graph of force against distance?</li></ol>
+      <div class="solution"><p>Each short piece of the movement adds force times distance, which is a thin rectangle under the graph. Adding them gives the whole area under the graph.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>2. Work is the area under a force and distance graph</h2>
+    <p><b>An example first.</b> A stretched band pushes a stone with a force that rises steadily from 0 newtons to 12 newtons as the stone moves 4 metres. The graph of force against distance is a straight line, and the area under it is a triangle with base 4 metres and height 12 newtons: {m:frac(1, 2)*4*12=24} joules. The force at the end times the distance, {m:12*4=48} joules, is the whole rectangle around the triangle: twice the work done, because for most of the 4 metres the force was much less than 12 newtons.</p>
+    <div class="key">
+      <p><b>Key idea:</b> when the graph of force against distance is made of straight lines, the work done is the area of the triangles, rectangles and trapeziums under it.</p>
+      <ul class="tick">
+        <li>A force that rises steadily from {m:F_1} to {m:F_2} over a distance {m:s} does work {m:frac(1, 2)(F_1+F_2) s}, the area of a trapezium. A triangle is a trapezium with one side 0.</li>
+        <li>For a straight line, and only then, the average of the first and last forces is the right force to use.</li>
+        <li>A graph in several straight sections is cut into pieces at its corners. Find each area and add them.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:variable-force-work-triangle}<figcaption>The band&rsquo;s push rises steadily from 0 to 12 N over 4 m. The work done is the area of the triangle, {m:frac(1, 2)*4*12=24} J.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a trapezium</h3>
+      <p>The force on a particle is {m:F=5+2x} newtons. Find the work done as the particle moves from {m:x=1} to {m:x=4}.</p>
+      <ol class="steps"><li>The force is a straight line in {m:x}. At {m:x=1} it is {m:5+2*1=7} N, and at {m:x=4} it is {m:5+2*4=13} N.</li><li>The area is a trapezium of width {m:4-1=3} m: {m:frac(1, 2)*(7+13)*3=30} J.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: three straight sections</h3>
+      <p>The force on a particle rises steadily from 0 to 10 N in the first 2 m, stays at 10 N until the particle has moved 5 m, then falls steadily to 0 at 7 m. Find the work done by the force.</p>
+      <ol class="steps"><li>Cut the area at the corners, 2 m and 5 m. The first piece is a triangle: {m:frac(1, 2)*2*10=10} J.</li><li>The second is a rectangle: {m:10*3=30} J. The third is a triangle: {m:frac(1, 2)*2*10=10} J.</li><li>The work done is {m:10+30+10=50} J.</li></ol>
+    </div>
+    <figure class="figure-lg">{fig:variable-force-work-sections}<figcaption>The force in three straight sections, cut at its corners into a triangle, a rectangle and a triangle: {m:10+30+10=50} J.</figcaption></figure>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A force rises steadily from 4 N to 16 N while a particle moves 2.5 m. Find the work done by the force.</p>
+      <ol class="steps"><li>The area is a trapezium. The sum of its parallel sides is {m:4+16=}<span class="blank" data-answers="20">___</span> N.</li><li>The work done is {m:frac(1, 2)*20*2.5=}<span class="blank" data-answers="25">___</span> J.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(1, 2)*(4+16)*2.5=25} J. The force at the end times the distance, {m:16*2.5=40} J, is too big.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: areas under straight lines</h2>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">The force on a particle rises steadily from 0 to 30 newtons as the particle moves 0.6 metres. Find the work done by the force, in joules. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The graph of force against distance is a straight line from the origin, so the area under it is a triangle.</li><li>The area of a triangle is half the base times the height.</li></ol>
+      <ul class="wrong">
+        <li data-if="18">That is the force at the end times the distance, the whole rectangle. The force was less than 30 newtons for most of the way, so take the triangle: half of that.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2)*0.6*30=9} J.</p></div>
+    </div>
+    <div class="q" data-answers="50" data-mode="value">
+      <p class="qtext">The force on a particle rises steadily from 6 newtons to 14 newtons as the particle moves 5 metres. Find the work done by the force, in joules. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The area under a straight line that does not start at zero is a trapezium.</li><li>Halve the sum of the first and last forces, then multiply by the distance.</li></ol>
+      <ul class="wrong">
+        <li data-if="70">That is the force at the end times the distance. The force started lower, so use the trapezium.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2)*(6+14)*5=50} J.</p></div>
+    </div>
+    <div class="q" data-answers="32" data-mode="value">
+      <p class="qtext">The graph shows the force on a particle against the distance it has moved. Find the work done by the force over the 5 metres, in joules. Give the answer exactly. Type the number only.</p>
+      <figure class="qfig-lg">{fig:variable-force-work-q-sections}</figure>
+      <ol class="ladder"><li>Cut the area under the graph at its corners.</li><li>Find the area of each triangle and of the rectangle, then add them.</li></ol>
+      <ul class="wrong">
+        <li data-if="40">That treats the whole area as a rectangle 5 metres wide. The two ends are triangles, each half of a rectangle.</li>
+      </ul>
+      <div class="solution"><p>The triangle from 0 to 1 m is {m:frac(1, 2)*1*8=4} J, the rectangle from 1 to 4 m is {m:8*3=24} J and the triangle from 4 to 5 m is {m:frac(1, 2)*1*8=4} J. The work done is {m:4+24+4=32} J.</p></div>
+    </div>
+    <div class="q" data-answers="56" data-mode="value">
+      <p class="qtext">The force on a particle is {m:F=3x+2} newtons. Find the work done by the force as the particle moves from {m:x=2} to {m:x=6}, in joules, using the area of a trapezium. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the force at each end of the movement.</li><li>The width of the trapezium is the distance between the two positions.</li></ol>
+      <ul class="wrong">
+        <li data-if="80">That is the force at the end times the distance. The force changes along the way, so use the trapezium.</li>
+      </ul>
+      <div class="solution"><p>At {m:x=2}, {m:F=8} N, and at {m:x=6}, {m:F=20} N. The work done is {m:frac(1, 2)*(8+20)*4=56} J.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For which of these forces is &ldquo;the average of the first and last forces, times the distance&rdquo; the right work done?</p>
+      <ul class="options">
+        <li data-correct>A force whose graph against distance is a single straight line</li>
+        <li data-why="A force in steps has rectangles of different widths, so the first and last forces alone cannot give the area.">A force that changes in two steps</li>
+        <li data-why="Under a curve the area is not a trapezium, so the average of the end values gives the wrong area.">A force whose graph against distance is a curve</li>
+      </ul>
+      <ol class="ladder"><li>Which shape has its area equal to the average of its two parallel sides times its width?</li><li>Which graph makes that shape?</li></ol>
+      <div class="solution"><p>The area of a trapezium is the average of its parallel sides times its width, and a trapezium is the area under a single straight line. For steps or a curve the area is a different shape.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>3. Work as an integral with respect to distance</h2>
+    <p><b>An example first, done three ways.</b> The force on a particle is {m:F=3+2x} newtons, and the particle moves from {m:x=0} to {m:x=3}. Find the work done.</p>
+    <ul class="tick">
+      <li><b>Count squares.</b> On graph paper, let one square be 1 metre wide and 1 newton high, so each square is 1 joule. Cut the area into the three columns of the figure. The first column has 3 whole squares under the line at its left edge, and above them a triangle 1 metre wide and 2 newtons high, which is 1 square: 4 squares. The next two columns have {m:5+1=6} and {m:7+1=8} squares. That is {m:4+6+8=18} squares, so 18 joules.</li>
+      <li><b>Trapezium.</b> At {m:x=0} the force is 3 newtons and at {m:x=3} it is 9 newtons: {m:frac(1, 2)*(3+9)*3=18} joules.</li>
+      <li><b>Integral.</b> {m:int(0, 3) (3+2x) dx=[3x+x^2]_0^3=9+9-0=18} joules.</li>
+    </ul>
+    <p>All three agree. The integral is the area under the graph, and it works for any force that can be integrated, straight or curved.</p>
+    <figure class="figure-lg">{fig:variable-force-work-three-ways}<figcaption>{m:F=3+2x} from {m:x=0} to {m:x=3}, cut into three columns 1 m wide. Squares, the trapezium and the integral all give 18 J.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> the {term:work-done-by-a-variable-force|work done by a variable force} {m:F}, given in terms of {m:x}, as the particle moves from {m:x=a} to {m:x=b}, is</p>
+      <p>{md:"work done"=int(a, b) F dx}</p>
+      <ul class="tick">
+        <li>The lower limit is where the particle starts and the upper limit is where it ends. Keep them in that order.</li>
+        <li>For a curved graph there is no triangle or trapezium: the integral is the way to find the area.</li>
+        <li>Where {m:F} is negative, the force acts against the motion and the area below the axis counts as negative work. The integral does this for you.</li>
+        <li>Why the integral is the area: see &ldquo;Why the work is an integral&rdquo; in &ldquo;Why it works&rdquo;.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:variable-force-work-strips}<figcaption>The curved force {m:F=10-x^2} cut into thin strips. Each strip is nearly a rectangle, force times a short distance. Adding the strips is what the integral does.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a curved force</h3>
+      <p>The force on a particle is {m:F=10-x^2} newtons. Find the work done as the particle moves from {m:x=0} to {m:x=3}.</p>
+      <ol class="steps"><li>The graph is a curve, so integrate: {m:int(0, 3) (10-x^2) dx=[10x-frac(x^3, 3)]_0^3}.</li><li>{m:(30-9)-0=21}, so the work done is 21 J.</li></ol>
+      <p>The trapezium would give {m:frac(1, 2)*(10+1)*3=16.5} J, which is wrong: the curve bulges above the straight line between its ends.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a force that changes sign</h3>
+      <p>The force on a particle is {m:F=6-2x} newtons. Find the work done by the force as the particle moves from {m:x=0} to {m:x=5}.</p>
+      <ol class="steps"><li>{m:int(0, 5) (6-2x) dx=[6x-x^2]_0^5=30-25=5}, so the work done is 5 J.</li><li>Check with the figure: from 0 to 3 m the force is positive, a triangle of area {m:frac(1, 2)*3*6=9} J. From 3 to 5 m it is negative, a triangle of area {m:-frac(1, 2)*2*4=-4} J. The total is {m:9-4=5} J.</li></ol>
+      <p>The force helps the particle for the first 3 m and holds it back for the last 2 m. The integral counts the second part as negative on its own.</p>
+    </div>
+    <figure class="figure-lg">{fig:variable-force-work-sign-change}<figcaption>{m:F=6-2x} from 0 to 5 m: 9 J above the axis and 4 J below it, so 5 J of work in all.</figcaption></figure>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The force on a particle is {m:F=3x^2+2x} newtons. Find the work done as the particle moves from {m:x=1} to {m:x=2}.</p>
+      <ol class="steps"><li>Integrate: {m:int(1, 2) (3x^2+2x) dx=[x^3+x^2]_1^2}.</li><li>At the upper limit, {m:x^3+x^2=}<span class="blank" data-answers="12">___</span>. At the lower limit, {m:x^3+x^2=}<span class="blank" data-answers="2">___</span>.</li><li>The work done is the difference, <span class="blank" data-answers="10">___</span> J.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:(8+4)-(1+1)=10} J.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: work as an integral</h2>
+    <div class="q" data-answers="52" data-mode="value">
+      <p class="qtext">The force on a particle is {m:F=2x+9} newtons. Find the work done by the force as the particle moves from {m:x=0} to {m:x=4}, in joules. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Integrate the force with respect to {m:x}, from the start to the end.</li><li>Put in the upper limit and take away the value at the lower limit.</li></ol>
+      <ul class="wrong">
+        <li data-if="68">That is the force at the end times the distance. The force grows along the way, so integrate it.</li>
+      </ul>
+      <div class="solution"><p>{m:int(0, 4) (2x+9) dx=[x^2+9x]_0^4=16+36=52} J.</p></div>
+    </div>
+    <div class="q" data-answers="14" data-mode="value">
+      <p class="qtext">The force on a particle is {m:F=6x^2} newtons. Find the work done by the force as the particle moves from {m:x=1} to {m:x=2}, in joules. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Integrate {m:6x^2} with respect to {m:x}.</li><li>The particle starts at the lower limit and ends at the upper limit: subtract the value at the start from the value at the end.</li></ol>
+      <ul class="wrong">
+        <li data-if="16">That is the value at the upper limit only. Take away the value at the lower limit.</li>
+        <li data-if="-14">That has the limits the wrong way round. The particle starts at {m:x=1}, so that is the lower limit.</li>
+      </ul>
+      <div class="solution"><p>{m:int(1, 2) 6x^2 dx=[2x^3]_1^2=16-2=14} J.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">The force on a particle is {m:F=frac(10, x^2)} newtons, away from O. Find the work done by the force as the particle moves from {m:x=2} to {m:x=5}, in joules. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write the force as {m:10x^(-2)} and integrate it: the power goes up by one.</li><li>Put in the end position, then take away the value at the start position.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3">That has the limits the wrong way round. The particle starts at {m:x=2}, so that is the lower limit.</li>
+      </ul>
+      <div class="solution"><p>{m:int(2, 5) 10x^(-2) dx=[-frac(10, x)]_2^5=-2-(-5)=3} J.</p></div>
+    </div>
+    <div class="q" data-answers="54" data-mode="value">
+      <p class="qtext">The force on a particle is {m:F=27-3x^2} newtons. Find the work done by the force as the particle moves from {m:x=0} to {m:x=3}, in joules. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The graph is a curve, so use the integral, not a trapezium.</li><li>Integrate each term, then use the limits.</li></ol>
+      <ul class="wrong">
+        <li data-if="81">That is the force at the start times the distance. The force falls along the way, so integrate it.</li>
+        <li data-if="40.5">That is the trapezium. The graph is a curve, so the trapezium is not the area under it.</li>
+      </ul>
+      <div class="solution"><p>{m:int(0, 3) (27-3x^2) dx=[27x-x^3]_0^3=81-27=54} J.</p></div>
+    </div>
+    <div class="q" data-answers="4.5" data-mode="value">
+      <p class="qtext">The force on a particle is {m:F=6-3x} newtons. Find the work done by the force as the particle moves from {m:x=0} to {m:x=3}, in joules. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The force changes sign along the way. Integrate from the start to the end and the signs look after themselves.</li><li>An area below the distance axis is negative work.</li></ol>
+      <ul class="wrong">
+        <li data-if="7.5">That adds the two areas as if both were positive. After the force changes sign it acts against the motion, so that area counts as negative.</li>
+      </ul>
+      <div class="solution"><p>{m:int(0, 3) (6-3x) dx=[6x-frac(3x^2, 2)]_0^3=18-13.5=4.5} J.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The graph of a force against distance is a curve. Why is the integral used for the work done, and not a trapezium?</p>
+      <ul class="options">
+        <li data-correct>The integral adds up thin strips that follow the curve, so it finds the area exactly</li>
+        <li data-why="A trapezium is the area under the straight line joining the ends. A curve bulges above or below that line, so the area is different.">A trapezium gives the same answer, but takes longer</li>
+        <li data-why="The integral is not the speed. It is the work done, which then goes into the work-energy principle to find a speed.">The integral gives the speed of the particle directly</li>
+      </ul>
+      <ol class="ladder"><li>What shape is the area under a curve?</li><li>What does an integral add up?</li></ol>
+      <div class="solution"><p>Over a thin strip the force hardly changes, so each strip is force times a short distance. The integral adds all of them, following the curve, so it gives the exact area.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>4. Using it: the change in kinetic energy</h2>
+    <p><b>An example first.</b> A particle of mass 0.5 kilograms is at rest at O. A force {m:F=4x+2} newtons acts on it as it moves from {m:x=0} to {m:x=2}. The work done is {m:int(0, 2) (4x+2) dx=[2x^2+2x]_0^2=12} joules. That 12 is energy, in joules, and not the speed. The second step turns it into a speed with the {term:work-energy-principle|work-energy principle}: {m:frac(1, 2)*0.5*v^2=12}, so {m:v^2=48} and {m:v=6.928} metres per second, which is 6.93 to 3 significant figures.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a force that changes with distance gives a speed in two separate, named steps.</p>
+      <ol>
+        <li><b>The work done:</b> {m:int(a, b) F dx}, the area under the force and distance graph.</li>
+        <li><b>The work-energy principle:</b> work done {m:=frac(1, 2) m v^2-frac(1, 2) m u^2}, the change in kinetic energy.</li>
+      </ol>
+      <ul class="tick">
+        <li>The integral is in joules. It is never the speed itself.</li>
+        <li>If the force acts against the motion, the work done is negative and the particle slows down. Keep the sign.</li>
+        <li>While {m:F} is positive the particle speeds up, and once {m:F} is negative it slows down. So the particle stops speeding up where {m:F} is zero, and that is where its speed is greatest.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a quadratic force, then the speed</h3>
+      <p>A particle of mass 3 kg moves through O with velocity 2 m s<sup>&minus;1</sup>. Take the direction of motion as positive. A force {m:F=6x-x^2} newtons acts on it as it moves from {m:x=0} to {m:x=3}. Find its speed at {m:x=3}.</p>
+      <ol class="steps"><li>The work done: {m:int(0, 3) (6x-x^2) dx=[3x^2-frac(x^3, 3)]_0^3=27-9=18} J.</li><li>The work-energy principle: {m:18=frac(1, 2)*3*v^2-frac(1, 2)*3*2^2}, so {m:frac(3, 2) v^2=18+6=24}.</li><li>{m:v^2=16}, so {m:v=4} m s<sup>&minus;1</sup>.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: where the particle stops speeding up</h3>
+      <p>A particle of mass 2 kg is at rest at O. A force {m:F=12-4x} newtons acts on it. Find where it stops speeding up, and its greatest speed.</p>
+      <ol class="steps"><li>The particle speeds up while {m:F} is positive. {m:F} is zero when {m:12-4x=0}, so {m:x=3} m. After that {m:F} is negative and the particle slows down.</li><li>The work done up to {m:x=3}: {m:int(0, 3) (12-4x) dx=[12x-2x^2]_0^3=36-18=18} J.</li><li>{m:frac(1, 2)*2*v^2=18}, so {m:v^2=18} and {m:v=4.2426} m s<sup>&minus;1</sup>, which is 4.24 to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle of mass 4 kg moves through O at 3 m s<sup>&minus;1</sup>. Take its direction of motion as positive. A force {m:F=2x+1} newtons acts on it from {m:x=0} to {m:x=4}. Find its speed at {m:x=4}, to 3 significant figures.</p>
+      <ol class="steps"><li>The work done is {m:int(0, 4) (2x+1) dx=[x^2+x]_0^4=}<span class="blank" data-answers="20">___</span> J.</li><li>The kinetic energy at O is {m:frac(1, 2)*4*3^2=}<span class="blank" data-answers="18">___</span> J.</li><li>The kinetic energy at {m:x=4} is the sum of the two, <span class="blank" data-answers="38">___</span> J.</li><li>{m:2v^2=38}, so the speed is <span class="blank" data-answers="4.36">___</span> m s<sup>&minus;1</sup> to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:v^2=19}, so {m:v=4.3589}, which is 4.36 metres per second to 3 significant figures.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the change in kinetic energy</h2>
+    <div class="q" data-answers="2.83" data-mode="value">
+      <p class="qtext">A particle of mass 2 kilograms is at rest at O. A force {m:F=3x^2} newtons acts on it as it moves from {m:x=0} to {m:x=2}. Find its speed at {m:x=2}, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>First find the work done, as an integral with respect to {m:x}.</li><li>Then set the work done equal to the gain in kinetic energy, and solve for the speed.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">That is the work done, in joules. It is not the speed: put it into the work-energy principle.</li>
+        <li data-if="2">That leaves out the half in the kinetic energy, {m:frac(1, 2) m v^2}.</li>
+      </ul>
+      <div class="solution"><p>The work done is {m:int(0, 2) 3x^2 dx=[x^3]_0^2=8} J. {m:frac(1, 2)*2*v^2=8}, so {m:v^2=8} and {m:v=2.828} m s<sup>&minus;1</sup>, which is 2.83 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="3.61" data-mode="value">
+      <p class="qtext">A particle of mass 1 kilogram moves through O at 5 metres per second. Take its direction of motion as positive. A resisting force of size {m:1+2x} newtons acts against its motion as it moves from {m:x=0} to {m:x=2}. Find its speed at {m:x=2}, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The force acts against the motion, so in the positive direction it is {m:F=-(1+2x)}, and the work it does is negative.</li><li>The kinetic energy at the end is the kinetic energy at O plus that negative work done.</li></ol>
+      <ul class="wrong">
+        <li data-if="6.08">That adds the work done against the motion as if it were positive, so the particle speeds up. A force against the motion does negative work and slows it down.</li>
+      </ul>
+      <div class="solution"><p>The work done is {m:int(0, 2) -(1+2x) dx=-[x+x^2]_0^2=-6} J. The kinetic energy at O is {m:frac(1, 2)*1*5^2=12.5} J, so at {m:x=2} it is {m:12.5-6=6.5} J. {m:frac(1, 2) v^2=6.5}, so {m:v^2=13} and {m:v=3.6056} m s<sup>&minus;1</sup>, which is 3.61 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="3.87" data-mode="value">
+      <p class="qtext">A particle of mass 3 kilograms is at rest at O. A force {m:F=15-5x} newtons acts on it. Find the greatest speed of the particle, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The particle speeds up until the force is zero. Find that value of {m:x}.</li><li>Find the work done from O to there, then use the work-energy principle.</li></ol>
+      <ul class="wrong">
+        <li data-if="5.48">That uses the force at the start for the whole distance. The force falls to zero, so integrate it.</li>
+      </ul>
+      <div class="solution"><p>{m:F} is zero when {m:x=3}. The work done is {m:int(0, 3) (15-5x) dx=[15x-frac(5x^2, 2)]_0^3=45-22.5=22.5} J. {m:frac(1, 2)*3*v^2=22.5}, so {m:v^2=15} and {m:v=3.873} m s<sup>&minus;1</sup>, which is 3.87 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="2.37" data-mode="value">
+      <p class="qtext">A particle of mass 5 kilograms moves away from O. When {m:x=2} its speed is 2 metres per second. A force {m:F=frac(12, x^2)} newtons acts on it, away from O. Find its speed when {m:x=6}, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Integrate the force from {m:x=2} to {m:x=6} to find the work done.</li><li>Add the work done to the kinetic energy at {m:x=2}, then find the speed.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.26">That leaves out the kinetic energy the particle already had at {m:x=2}. Add it to the work done.</li>
+      </ul>
+      <div class="solution"><p>The work done is {m:int(2, 6) 12x^(-2) dx=[-frac(12, x)]_2^6=-2+6=4} J. The kinetic energy at {m:x=2} is {m:frac(1, 2)*5*2^2=10} J, so at {m:x=6} it is 14 J. {m:frac(5, 2) v^2=14}, so {m:v^2=5.6} and {m:v=2.3664} m s<sup>&minus;1</sup>, which is 2.37 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A force given in terms of {m:x} acts on a particle. What does {m:int(a, b) F dx} give you?</p>
+      <ul class="options">
+        <li data-correct>The work done by the force, which equals the change in the particle&rsquo;s kinetic energy</li>
+        <li data-why="The integral is in joules, not metres per second. The speed comes from the next step, the work-energy principle.">The speed of the particle at {m:x=b}</li>
+        <li data-why="Integrating with respect to distance gives work, not impulse. The change in momentum comes from integrating with respect to time.">The change in the particle&rsquo;s momentum</li>
+      </ul>
+      <ol class="ladder"><li>What is the area under a force and distance graph?</li><li>What does that quantity change?</li></ol>
+      <div class="solution"><p>The integral with respect to {m:x} is the work done, in joules. By the work-energy principle it equals the change in kinetic energy, which then gives the speed.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>5. Impulse is the area under a force and time graph</h2>
+    <p><b>An example first.</b> A constant force of 30 newtons acts on a trolley for 0.2 seconds. Its {term:impulse|impulse} is {m:30*0.2=6} newton seconds. On a graph of force against time this is a rectangle 0.2 seconds wide and 30 newtons high. Everything in lessons 1 and 2 now happens again with time in place of distance: a force in steps gives rectangles to add, and a force that rises and falls in straight lines gives triangles and trapeziums.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the impulse of a force is the area under the graph of the force against time, in newton seconds.</p>
+      <ul class="tick">
+        <li>A constant force gives a rectangle: force times time. A force in steps gives rectangles to add. Straight sections give triangles and trapeziums.</li>
+        <li>The {term:impulse-momentum-principle|impulse-momentum principle} then gives the velocity: {m:I=m v-m u}.</li>
+        <li>The impulse is not the velocity. Divide by the mass to find the change in velocity, and add it to the velocity at the start.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:variable-force-work-push}<figcaption>The push rises to 60 N, stays there, then dies away. The area, cut at the corners, is {m:15+60+15=90} N s.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a push that rises, holds and dies away</h3>
+      <p>A machine pushes a trolley of mass 15 kg, at rest on a smooth track. The push rises steadily from 0 to 60 N in the first 0.5 s, stays at 60 N for 1 s, then falls steadily to 0 in a further 0.5 s. Take the direction of the push as positive. Find the speed of the trolley when the push ends.</p>
+      <ol class="steps"><li>The impulse is the area: {m:frac(1, 2)*0.5*60+60*1+frac(1, 2)*0.5*60=15+60+15=90} N s.</li><li>The impulse-momentum principle: {m:90=15v-15*0}, so {m:v=6} m s<sup>&minus;1</sup>.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a blow on a moving ball</h3>
+      <p>A ball of mass 0.4 kg moves at 5 m s<sup>&minus;1</sup>. Take its direction of motion as positive. It is struck in that direction by a blow that rises steadily from 0 to 240 N in 0.025 s, then falls steadily to 0 in a further 0.025 s. Find its velocity after the blow.</p>
+      <ol class="steps"><li>The impulse is a triangle: {m:I=frac(1, 2)*0.05*240=6} N s.</li><li>{m:6=0.4v-0.4*5}, so {m:0.4v=8} and {m:v=20} m s<sup>&minus;1</sup>, in the positive direction.</li></ol>
+      <p>The 6 is an impulse in newton seconds. Taken as the speed, or added to 5 without dividing by the mass, it gives a wrong answer.</p>
+    </div>
+    <figure class="figure-lg">{fig:variable-force-work-hit}<figcaption>The blow on the ball: a triangle 0.05 s wide and 240 N high, so an impulse of 6 N s.</figcaption></figure>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A force rises steadily from 0 to 90 N in 0.2 s, then stops. It acts on a block of mass 3 kg, at rest on smooth ice, in the positive direction. Find the speed of the block afterwards.</p>
+      <ol class="steps"><li>The impulse is the area of a triangle, {m:frac(1, 2)*0.2*90=}<span class="blank" data-answers="9">___</span> N s.</li><li>{m:3v=9}, so the speed is <span class="blank" data-answers="3">___</span> m s<sup>&minus;1</sup>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:I=9} N s, and {m:v=9/3=3} m s<sup>&minus;1</sup>.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: impulse from a graph</h2>
+    <div class="q" data-answers="36" data-mode="value">
+      <p class="qtext">A force of 12 newtons acts on a particle for 2 seconds, then a force of 4 newtons acts in the same direction for a further 3 seconds. Find the total impulse, in newton seconds. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>On a force and time graph each step is a rectangle.</li><li>Find each rectangle and add them.</li></ol>
+      <ul class="wrong">
+        <li data-if="20">That uses the last force for the whole 5 seconds. The 12 newton force acts for the first 2 seconds.</li>
+        <li data-if="40">That uses the average of the two forces for the whole time. They act for different times, so find a rectangle for each.</li>
+      </ul>
+      <div class="solution"><p>{m:I=12*2+4*3=24+12=36} N s.</p></div>
+    </div>
+    <div class="q" data-answers="16" data-mode="value">
+      <p class="qtext">A ball of mass 0.15 kilograms is at rest. A blow rises steadily from 0 to 600 newtons in 0.004 seconds, then falls steadily to 0 at 0.008 seconds. Find the speed of the ball after the blow, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The impulse is the area of the triangle under the force and time graph.</li><li>Divide the impulse by the mass to find the speed.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.4">That is the impulse, in newton seconds. Divide it by the mass to find the speed.</li>
+        <li data-if="32">That leaves out the half in the area of a triangle.</li>
+      </ul>
+      <div class="solution"><p>{m:I=frac(1, 2)*0.008*600=2.4} N s. {m:0.15v=2.4}, so {m:v=16} m s<sup>&minus;1</sup>.</p></div>
+    </div>
+    <div class="q" data-answers="9.5" data-mode="value">
+      <p class="qtext">A particle of mass 8 kilograms moves at 2 metres per second. Take its direction of motion as positive. The graph shows a force that then acts on it in the positive direction. Find its speed when the force has stopped, in metres per second. Give the answer exactly. Type the number only.</p>
+      <figure class="qfig-lg">{fig:variable-force-work-q-push}</figure>
+      <ol class="ladder"><li>Find the impulse as the area under the graph, cut at its corners.</li><li>Use {m:I=m v-m u}: the particle already has momentum at the start.</li></ol>
+      <ul class="wrong">
+        <li data-if="7.5">That is the change in velocity only. The particle was already moving at 2 metres per second, so add that.</li>
+      </ul>
+      <div class="solution"><p>{m:I=frac(1, 2)*1*20+20*2+frac(1, 2)*1*20=10+40+10=60} N s. {m:60=8v-8*2}, so {m:8v=76} and {m:v=9.5} m s<sup>&minus;1</sup>.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">A particle of mass 3 kilograms moves at 8 metres per second. Take its direction of motion as positive. A force acts against its motion: its size rises steadily from 0 to 12 newtons in 1.5 seconds, then falls steadily to 0 in a further 1.5 seconds. Find the velocity of the particle afterwards, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The force acts against the motion, so its impulse is negative.</li><li>Find the area of the triangle, give it its sign, and use {m:I=m v-m u}.</li></ol>
+      <ul class="wrong">
+        <li data-if="14">That takes the impulse as positive. The force acts against the motion, so the impulse is negative and the particle slows down.</li>
+      </ul>
+      <div class="solution"><p>{m:I=-frac(1, 2)*3*12=-18} N s. {m:-18=3v-3*8}, so {m:3v=6} and {m:v=2} m s<sup>&minus;1</sup>.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">What does the area under a graph of force against time measure, and in what unit?</p>
+      <ul class="options">
+        <li data-correct>The impulse, in newton seconds</li>
+        <li data-why="Work is the area under a graph of force against distance, not time.">The work done, in joules</li>
+        <li data-why="A velocity needs the mass as well. The area is the change in momentum, which is the mass times the change in velocity.">The change in velocity, in metres per second</li>
+      </ul>
+      <ol class="ladder"><li>What is force times time for a constant force?</li><li>What are the units of the two axes multiplied together?</li></ol>
+      <div class="solution"><p>For a constant force the area is force times time, the impulse. The units multiply to newtons times seconds, newton seconds.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>6. Impulse as an integral with respect to time</h2>
+    <p><b>An example first.</b> A force {m:F=6t} newtons acts for 2 seconds, starting at {m:t=0}. The graph is a straight line from 0 to 12 newtons, so the area is a triangle: {m:frac(1, 2)*2*12=12} newton seconds. The integral gives the same: {m:int(0, 2) 6t dt=[3t^2]_0^2=12}. When the force is a curve in {m:t}, the integral is the way to find the area.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the {term:impulse-of-a-variable-force|impulse of a variable force} {m:F}, given in terms of {m:t}, from {m:t=t_1} to {m:t=t_2}, is</p>
+      <p>{md:I=int(t_1, t_2) F dt=m v-m u}</p>
+      <ul class="tick">
+        <li>Two separate steps again: the integral gives the impulse, then the impulse-momentum principle gives the velocity.</li>
+        <li>The limits are the times the force starts and stops acting, in that order.</li>
+        <li>For an exponential force, {m:int() e^(-k t) dt=-frac(1, k) e^(-k t)}: divide by the number in front of {m:t}, never multiply.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a push that rises and dies away</h3>
+      <p>A robot arm pushes a trolley of mass 40 kg, at rest on a smooth track. The push is {m:F=6t(5-t)} newtons for {m:0<=t<=5}. Like a kick, it starts at zero, rises to a peak and falls back to zero. Take the direction of the push as positive. Find the speed of the trolley when the push ends.</p>
+      <ol class="steps"><li>The impulse: {m:int(0, 5) (30t-6t^2) dt=[15t^2-2t^3]_0^5=375-250=125} N s.</li><li>{m:125=40v-40*0}, so {m:v=3.125} m s<sup>&minus;1</sup>.</li></ol>
+      <p>The greatest push is halfway through, at {m:t=2.5}, where {m:F=6*2.5*2.5=37.5} N.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a force that dies away exponentially</h3>
+      <p>A gust pushes a model boat of mass 5 kg, at rest on still water. Ignore the water&rsquo;s resistance. The push is {m:F=20e^(-0.5t)} newtons. Take the direction of the push as positive. Find the speed of the boat after 4 seconds, to 3 significant figures.</p>
+      <ol class="steps"><li>The impulse: {m:int(0, 4) 20e^(-0.5t) dt=[-40e^(-0.5t)]_0^4=-40e^(-2)+40=34.587} N s.</li><li>{m:34.587=5v}, so {m:v=6.917} m s<sup>&minus;1</sup>, which is 6.92 to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle of mass 3 kg moves at 1 m s<sup>&minus;1</sup>. Take its direction of motion as positive. A force {m:F=3t^2+2} newtons acts on it in that direction for {m:0<=t<=2}. Find its speed at {m:t=2}.</p>
+      <ol class="steps"><li>The impulse is {m:int(0, 2) (3t^2+2) dt=[t^3+2t]_0^2=}<span class="blank" data-answers="12">___</span> N s.</li><li>The momentum at the end is {m:3*1+12=}<span class="blank" data-answers="15">___</span> kg m s<sup>&minus;1</sup>.</li><li>The speed is {m:15/3=}<span class="blank" data-answers="5">___</span> m s<sup>&minus;1</sup>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:I=8+4=12} N s, and {m:3v=3+12}, so {m:v=5} m s<sup>&minus;1</sup>.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: impulse as an integral</h2>
+    <div class="q" data-answers="27" data-mode="value">
+      <p class="qtext">A force {m:F=4t+3} newtons acts on a particle for {m:0<=t<=3}. Find the impulse of the force, in newton seconds. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Integrate the force with respect to {m:t}.</li><li>Use the limits 0 and 3.</li></ol>
+      <ul class="wrong">
+        <li data-if="45">That is the force at the end times the time. The force grows along the way, so integrate it.</li>
+      </ul>
+      <div class="solution"><p>{m:I=int(0, 3) (4t+3) dt=[2t^2+3t]_0^3=18+9=27} N s.</p></div>
+    </div>
+    <div class="q" data-answers="2.5" data-mode="value">
+      <p class="qtext">A particle of mass 0.2 kilograms is at rest. A force {m:F=12t^2} newtons acts on it for {m:0<=t<=0.5}. Find its speed at {m:t=0.5}, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Integrate the force with respect to {m:t} to find the impulse.</li><li>Divide the impulse by the mass.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.5">That is the impulse, in newton seconds. Divide it by the mass to find the speed.</li>
+      </ul>
+      <div class="solution"><p>{m:I=int(0, 0.5) 12t^2 dt=[4t^3]_0^0.5=0.5} N s. {m:0.2v=0.5}, so {m:v=2.5} m s<sup>&minus;1</sup>.</p></div>
+    </div>
+    <div class="q" data-answers="3.80" data-mode="value">
+      <p class="qtext">A force {m:F=8e^(-2t)} newtons acts on a particle for {m:0<=t<=1.5}. Find the impulse of the force, in newton seconds. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Integrating {m:e^(-2t)} divides by the number in front of {m:t}, with its sign.</li><li>Put in the upper limit and take away the value at the lower limit.</li></ol>
+      <ul class="wrong">
+        <li data-if="15.2">That multiplies by the 2 instead of dividing by it. The integral of {m:e^(-2t)} is {m:-frac(1, 2) e^(-2t)}.</li>
+      </ul>
+      <div class="solution"><p>{m:I=int(0, 1.5) 8e^(-2t) dt=[-4e^(-2t)]_0^1.5=-4e^(-3)+4=3.8009} N s, which is 3.80 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">A particle of mass 0.5 kilograms moves at 4 metres per second. Take its direction of motion as positive. A force {m:F=9t^2} newtons acts on it in that direction for 1 second, from {m:t=0}. Find its speed at {m:t=1}, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the impulse by integrating with respect to {m:t}.</li><li>Use {m:I=m v-m u}, with the mass on both sides.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">That adds the impulse to the speed. The impulse changes the momentum, so divide it by the mass first.</li>
+      </ul>
+      <div class="solution"><p>{m:I=int(0, 1) 9t^2 dt=[3t^3]_0^1=3} N s. {m:3=0.5v-0.5*4}, so {m:0.5v=5} and {m:v=10} m s<sup>&minus;1</sup>.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A force given in terms of {m:t} acts on a particle. What does {m:int(t_1, t_2) F dt} give you?</p>
+      <ul class="options">
+        <li data-correct>The impulse of the force, which equals the change in the particle&rsquo;s momentum</li>
+        <li data-why="Integrating with respect to time gives impulse, not work. Work comes from integrating with respect to distance.">The work done, which equals the change in kinetic energy</li>
+        <li data-why="The integral is in newton seconds. The velocity needs one more step: divide the change in momentum by the mass.">The velocity of the particle at {m:t_2}</li>
+      </ul>
+      <ol class="ladder"><li>What is the area under a force and time graph?</li><li>What does that quantity change?</li></ol>
+      <div class="solution"><p>The integral with respect to {m:t} is the impulse, in newton seconds. By the impulse-momentum principle it equals the change in momentum.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>7. Distance or time? Choosing the integral</h2>
+    <p><b>An example first.</b> Two particles, each of mass 2 kilograms, start at rest. On the first, a force {m:F=3x^2+1} newtons acts from {m:x=0} to {m:x=2}. On the second, a force {m:F=3t^2+1} newtons acts from {m:t=0} to {m:t=2}. The two integrals have the same number, 10, but they mean different things.</p>
+    <ul class="tick">
+      <li>The first force is in terms of distance. {m:int(0, 2) (3x^2+1) dx=10} is the work done, 10 joules, so {m:frac(1, 2)*2*v^2=10}, {m:v^2=10} and {m:v=3.162} metres per second.</li>
+      <li>The second force is in terms of time. {m:int(0, 2) (3t^2+1) dt=10} is the impulse, 10 newton seconds, so {m:2v=10} and {m:v=5} metres per second.</li>
+    </ul>
+    <div class="key">
+      <p><b>Key idea:</b> distance pairs with energy, and time pairs with momentum.</p>
+      <ul class="tick">
+        <li><b>{m:F} in terms of {m:x}</b>, or a graph against distance: integrate with respect to {m:x} (or find the area). That is the work done, and it goes into the work-energy principle.</li>
+        <li><b>{m:F} in terms of {m:t}</b>, or a graph against time: integrate with respect to {m:t} (or find the area). That is the impulse, and it goes into the impulse-momentum principle.</li>
+        <li>The two integrals are not interchangeable: an integral of {m:F(x)} with respect to {m:t} has no meaning, because the force is not known at each time. Why the pairs go together is under &ldquo;Why distance goes with energy and time with momentum&rdquo; in &ldquo;Why it works&rdquo;.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: sort, then solve</h3>
+      <p>A particle of mass 0.8 kg is at rest at O. A force {m:F=4t} newtons acts on it for 1.5 s. Find its speed at the end, and the work done by the force.</p>
+      <ol class="steps"><li>Sort: the force is in terms of {m:t}, so integrate with respect to {m:t} and use momentum. {m:I=int(0, 1.5) 4t dt=[2t^2]_0^1.5=4.5} N s.</li><li>{m:0.8v=4.5}, so {m:v=5.625} m s<sup>&minus;1</sup>.</li><li>Now the speed is known, the work done comes from the change in kinetic energy: {m:frac(1, 2)*0.8*5.625^2=12.65625} J.</li></ol>
+      <p>The work done is found from the speed here, not from an integral of {m:F} with respect to {m:t}.</p>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: sorting, then solving</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Sort it.</b> A force {m:F=4+3t} newtons acts for 2 seconds on a particle at rest. You want its speed at the end. Which do you use?</p>
+      <ul class="options">
+        <li data-correct>Integrate with respect to {m:t} for the impulse, then the impulse-momentum principle</li>
+        <li data-why="The force is given in terms of time, not distance, so it cannot be integrated with respect to x. Time pairs with momentum.">Integrate with respect to {m:x} for the work done, then the work-energy principle</li>
+        <li data-why="The two integrals are not interchangeable: one is an impulse and the other a work done, and they give different speeds.">Either: both give the same speed</li>
+      </ul>
+      <ol class="ladder"><li>Is the force given in terms of distance or of time?</li><li>Which principle goes with that?</li></ol>
+      <div class="solution"><p>The force is in terms of {m:t}, so the integral with respect to {m:t} is the impulse, and the impulse-momentum principle gives the speed.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Sort it.</b> A force {m:F=5x^2} newtons acts on a particle as it moves from {m:x=0} to {m:x=3}. You want its speed at {m:x=3}. Which do you use?</p>
+      <ul class="options">
+        <li data-correct>Integrate with respect to {m:x} for the work done, then the work-energy principle</li>
+        <li data-why="The force is given in terms of distance, so the time it acts for is not known. Distance pairs with energy.">Integrate with respect to {m:t} for the impulse, then the impulse-momentum principle</li>
+        <li data-why="The force changes, so force times distance is not the work done. The integral is needed.">Multiply the force at {m:x=3} by the distance, then the work-energy principle</li>
+      </ul>
+      <ol class="ladder"><li>Is the force given in terms of distance or of time?</li><li>Which principle goes with that?</li></ol>
+      <div class="solution"><p>The force is in terms of {m:x}, so the integral with respect to {m:x} is the work done, and the work-energy principle gives the speed.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Sort it.</b> You are given a graph of the force on a particle against time, and you want its change in momentum. What do you find?</p>
+      <ul class="options">
+        <li data-correct>The area under the graph: it is the impulse, which is the change in momentum</li>
+        <li data-why="The area under a force and time graph is an impulse, not a work done, so it is not a kinetic energy.">The area under the graph, set equal to the change in kinetic energy</li>
+        <li data-why="The gradient of a force and time graph is how fast the force changes. It is not the momentum.">The gradient of the graph</li>
+      </ul>
+      <ol class="ladder"><li>What are the two axes?</li><li>What is force times time?</li></ol>
+      <div class="solution"><p>Force times time is impulse, so the area under a force and time graph is the impulse, which equals the change in momentum.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Sort it.</b> A force {m:F=8-x} newtons acts on a particle of known mass as it moves from {m:x=0} to {m:x=4}, starting from rest. You want its momentum at {m:x=4}. Which route works?</p>
+      <ul class="options">
+        <li data-correct>Integrate with respect to {m:x} for the work done, find the speed from the kinetic energy, then multiply the speed by the mass</li>
+        <li data-why="Integrating a force in terms of x with respect to x gives work, not impulse. The momentum needs the speed first.">Integrate with respect to {m:x}, and that is the momentum</li>
+        <li data-why="The force is not given in terms of t, so it cannot be integrated with respect to t.">Integrate with respect to {m:t} for the impulse</li>
+      </ul>
+      <ol class="ladder"><li>The force is in terms of distance: which principle does that give?</li><li>Once you have the speed, how is momentum found?</li></ol>
+      <div class="solution"><p>The force in terms of {m:x} gives the work done, so the kinetic energy and then the speed. The momentum is the mass times that speed.</p></div>
+    </div>
+    <div class="q" data-answers="11" data-mode="value">
+      <p class="qtext">A particle of mass 5 kilograms is at rest. A force {m:F=4t+1} newtons acts on it for 5 seconds, from {m:t=0}. Find its speed at {m:t=5}, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Sort: the force is in terms of {m:t}. Which principle?</li><li>Integrate with respect to {m:t}, then divide by the mass.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.69">That treats the integral as a work done. The force is in terms of time, so the integral is an impulse: use momentum.</li>
+      </ul>
+      <div class="solution"><p>{m:I=int(0, 5) (4t+1) dt=[2t^2+t]_0^5=55} N s. {m:5v=55}, so {m:v=11} m s<sup>&minus;1</sup>.</p></div>
+    </div>
+    <div class="q" data-answers="5.74" data-mode="value">
+      <p class="qtext">A particle of mass 2 kilograms is at rest at O. A force {m:F=4x+5} newtons acts on it as it moves from {m:x=0} to {m:x=3}. Find its speed at {m:x=3}, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Sort: the force is in terms of {m:x}. Which principle?</li><li>Integrate with respect to {m:x}, then set the work done equal to the kinetic energy.</li></ol>
+      <ul class="wrong">
+        <li data-if="16.5">That treats the integral as an impulse. The force is in terms of distance, so the integral is a work done: use kinetic energy.</li>
+      </ul>
+      <div class="solution"><p>The work done is {m:int(0, 3) (4x+5) dx=[2x^2+5x]_0^3=33} J. {m:frac(1, 2)*2*v^2=33}, so {m:v^2=33} and {m:v=5.7446} m s<sup>&minus;1</sup>, which is 5.74 to 3 significant figures.</p></div>
+    </div>
+  </div>
+</section>
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the speed back to the force or the time</h2>
+    <p>So far you have started with the force and found a speed. Now turn it round.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From a force in terms of {m:x} or {m:t}, find the work done or the impulse, then the speed.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the gain in kinetic energy, find a constant in the force. From the final momentum, find how long the force acted.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> work out what the speed tells you first (a kinetic energy or a momentum), then write the integral with the unknown in it and solve.</p>
+      <ul class="tick">
+        <li>An unknown constant {m:k} in the force comes out of the integral as a factor: the work done or impulse is {m:k} times a number.</li>
+        <li>An unknown end time {m:t_2} becomes the upper limit, so the integral is an expression in {m:t_2}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a constant in the force</h3>
+      <p>A particle of mass 3 kg is at rest at O. A force {m:F=k x} newtons acts on it, and it reaches 4 m s<sup>&minus;1</sup> at {m:x=2}. Find {m:k}.</p>
+      <ol class="steps"><li>The gain in kinetic energy is {m:frac(1, 2)*3*4^2=24} J.</li><li>The work done is {m:int(0, 2) k x dx=[frac(k x^2, 2)]_0^2=2k}.</li><li>{m:2k=24}, so {m:k=12} newtons per metre.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: how long the force acts</h3>
+      <p>A particle of mass 2 kg is at rest. A force {m:F=4t} newtons acts on it from {m:t=0} until it reaches 9 m s<sup>&minus;1</sup>. Find the time {m:t_2} at which the force stops acting.</p>
+      <ol class="steps"><li>The momentum gained is {m:2*9=18} kg m s<sup>&minus;1</sup>.</li><li>The impulse is {m:int(0, t_2) 4t dt=2t_2^2}, so {m:2t_2^2=18} and {m:t_2^2=9}.</li><li>{m:t_2=3} s (the negative root is not a time after the start).</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle of mass 0.5 kg is at rest at O. A force {m:F=k x^2} newtons acts on it from {m:x=0} to {m:x=3}, and it then moves at 12 m s<sup>&minus;1</sup>. Find {m:k}.</p>
+      <ol class="steps"><li>The gain in kinetic energy is {m:frac(1, 2)*0.5*12^2=}<span class="blank" data-answers="36">___</span> J.</li><li>The work done is {m:int(0, 3) k x^2 dx=[frac(k x^3, 3)]_0^3=9k}, so {m:k=}<span class="blank" data-answers="4">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:9k=36}, so {m:k=4}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">A particle of mass 2 kilograms is at rest at O. A force {m:F=k(x+1)} newtons acts on it, and it reaches 6 metres per second at {m:x=4}. Find {m:k}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the gain in kinetic energy from the speed.</li><li>Integrate {m:k(x+1)} from 0 to 4 and set it equal to that gain.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.8">That uses the force at the end times the distance, {m:k*5*4}. The force grows along the way, so integrate it.</li>
+      </ul>
+      <div class="solution"><p>The gain in kinetic energy is {m:frac(1, 2)*2*6^2=36} J. {m:int(0, 4) k(x+1) dx=k[frac(x^2, 2)+x]_0^4=12k}, so {m:12k=36} and {m:k=3}.</p></div>
+    </div>
+    <div class="q" data-answers="2.24" data-mode="value">
+      <p class="qtext">A particle of mass 4 kilograms is at rest. A force {m:F=8t} newtons acts on it from {m:t=0} until it reaches 5 metres per second. Find how long the force acts for, in seconds. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the momentum gained from the speed.</li><li>Integrate {m:8t} from 0 to {m:t_2}, set it equal to the momentum gained, and solve for {m:t_2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That is {m:t_2^2}. Take the square root to find {m:t_2}.</li>
+      </ul>
+      <div class="solution"><p>The momentum gained is {m:4*5=20} kg m s<sup>&minus;1</sup>. {m:int(0, t_2) 8t dt=4t_2^2}, so {m:4t_2^2=20}, {m:t_2^2=5} and {m:t_2=2.2361} s, which is 2.24 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">A particle of mass 1.5 kilograms is at rest. A force {m:F=k t} newtons acts on it for 3 seconds, from {m:t=0}, and it then moves at 15 metres per second. Find {m:k}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The force is in terms of {m:t}, so use momentum, not kinetic energy.</li><li>Integrate {m:k t} from 0 to 3 and set it equal to the momentum gained.</li></ol>
+      <ul class="wrong">
+        <li data-if="37.5">That sets the integral equal to the kinetic energy. The force is in terms of time, so its integral is an impulse: set it equal to the momentum.</li>
+      </ul>
+      <div class="solution"><p>The momentum gained is {m:1.5*15=22.5} kg m s<sup>&minus;1</sup>. {m:int(0, 3) k t dt=4.5k}, so {m:4.5k=22.5} and {m:k=5}.</p></div>
+    </div>
+    <div class="q" data-answers="3.17" data-mode="value">
+      <p class="qtext">A particle of mass 2 kilograms is at rest at O. A force {m:F=1.5x^2} newtons acts on it until it is moving at 4 metres per second. Find how far it has moved from O, in metres. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the gain in kinetic energy from the speed.</li><li>Integrate {m:1.5x^2} from 0 to {m:X}, set it equal to that gain, and solve for {m:X}.</li></ol>
+      <ul class="wrong">
+        <li data-if="32">That is {m:X^3}. Take the cube root to find {m:X}.</li>
+      </ul>
+      <div class="solution"><p>The gain in kinetic energy is {m:frac(1, 2)*2*4^2=16} J. {m:int(0, X) 1.5x^2 dx=frac(X^3, 2)}, so {m:X^3=32} and {m:X=3.1748} m, which is 3.17 to 3 significant figures.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ali says:</b> the force on a particle is {m:F=2x+3} newtons. From {m:x=0} to {m:x=4} the force at the end is 11 N, so the work done is {m:11*4=44} J. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The force changes, so it must be integrated: {m:[x^2+3x]_0^4=28} J</li>
+        <li data-why="The distance is right: the particle moves from 0 to 4. The slip is using one value of a changing force.">The distance should be 11 m</li>
+        <li data-why="Adding the force and the distance is not work. The slip is using the force at the end for the whole way.">The work done is {m:11+4=15} J</li>
+      </ul>
+      <ol class="ladder"><li>Is the force the same all the way from 0 to 4?</li><li>What finds the area under a changing force?</li></ol>
+      <div class="solution"><p>The force grows from 3 N to 11 N, so the force at the end overcounts. {m:int(0, 4) (2x+3) dx=[x^2+3x]_0^4=28} J.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Beth says:</b> a particle of mass 4 kg starts at rest at O, and a force {m:F=2x^2} newtons acts on it from {m:x=0} to {m:x=3}. She works out {m:int(0, 3) 2x^2 dx=18} and says the speed is 18 m s<sup>&minus;1</sup>. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>18 is the work done in joules. Then {m:frac(1, 2)*4*v^2=18}, so {m:v=3} m s<sup>&minus;1</sup></li>
+        <li data-why="The integral is correct. The slip is in what it means.">The integral should be {m:6}</li>
+        <li data-why="The force is in terms of x, so integrating with respect to x is right. The slip is the step after.">The force should be integrated with respect to {m:t}</li>
+      </ul>
+      <ol class="ladder"><li>What are the units of the integral of a force with respect to distance?</li><li>Which principle turns that into a speed?</li></ol>
+      <div class="solution"><p>The integral is the work done, 18 J. The work-energy principle gives {m:2v^2=18}, so {m:v^2=9} and {m:v=3} m s<sup>&minus;1</sup>.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Chen says:</b> a particle of mass 0.5 kg is at rest. A force {m:F=5t+2} newtons acts for 2 seconds, from {m:t=0}, and {m:int(0, 2) (5t+2) dt=14}. He writes {m:frac(1, 2)*0.5*v^2=14}, so {m:v=7.483} m s<sup>&minus;1</sup>. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>14 is an impulse, so it equals the momentum: {m:0.5v=14} and {m:v=28} m s<sup>&minus;1</sup></li>
+        <li data-why="The integral is worked out correctly. The slip is the principle it is used with.">The integral should be {m:[5t^2+2t]_0^2=24}</li>
+        <li data-why="The mass is in kilograms already. The slip is treating an impulse as a work done.">The mass should be in grams</li>
+      </ul>
+      <ol class="ladder"><li>The force is in terms of {m:t}: what is its integral?</li><li>Does that change the kinetic energy or the momentum?</li></ol>
+      <div class="solution"><p>Integrating with respect to time gives the impulse, 14 N s, which equals the change in momentum: {m:0.5v=14}, so {m:v=28} m s<sup>&minus;1</sup>.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dana says:</b> a force {m:F=4x} newtons acts on a particle as it moves from {m:x=1} to {m:x=3}. She writes {m:int(3, 1) 4x dx=[2x^2]_3^1=2-18=-16} and says the force slows the particle down. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The limits are the wrong way round. The start is the lower limit: {m:[2x^2]_1^3=16} J, so the force speeds the particle up</li>
+        <li data-why="The integral of 4x is 2x squared, as she wrote. The slip is the order of the limits.">The integral of {m:4x} is {m:4x^2}</li>
+        <li data-why="The force is positive for every x from 1 to 3, so it does positive work. The negative sign came from the limits.">The force does act against the motion</li>
+      </ul>
+      <ol class="ladder"><li>Where does the particle start, and where does it end?</li><li>Which of those is the lower limit?</li></ol>
+      <div class="solution"><p>The particle starts at {m:x=1}, so that is the lower limit: {m:int(1, 3) 4x dx=18-2=16} J, positive work.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="64" data-mode="value">
+      <p class="qtext">The force on a particle rises steadily from 0 to 16 newtons as it moves the first 2 metres, then stays at 16 newtons for the next 3 metres. Find the work done by the force over the 5 metres, in joules. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Cut the area at the corner: a triangle, then a rectangle.</li><li>Add the two areas.</li></ol>
+      <ul class="wrong">
+        <li data-if="80">That uses 16 newtons for the whole 5 metres. For the first 2 metres the force was smaller: that part is a triangle.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2)*2*16+16*3=16+48=64} J.</p></div>
+    </div>
+    <div class="q" data-answers="16" data-mode="value">
+      <p class="qtext">A particle of mass 0.5 kilograms is at rest. A force {m:F=2t^3} newtons acts on it for 2 seconds, from {m:t=0}. Find its speed at {m:t=2}, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the impulse by integrating with respect to {m:t}.</li><li>Divide the impulse by the mass.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">That is the impulse, in newton seconds. Divide it by the mass to find the speed.</li>
+      </ul>
+      <div class="solution"><p>{m:I=int(0, 2) 2t^3 dt=[frac(t^4, 2)]_0^2=8} N s. {m:0.5v=8}, so {m:v=16} m s<sup>&minus;1</sup>.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">A particle of mass 1.2 kilograms is at rest at the point where {m:x=1}. A force {m:F=4x^3} newtons acts on it as it moves to {m:x=2}. Find its speed at {m:x=2}, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Integrate the force with respect to {m:x}, from where the particle starts to where it ends.</li><li>Set the work done equal to the kinetic energy at the end.</li></ol>
+      <ul class="wrong">
+        <li data-if="15">That is the work done, in joules. Put it into the work-energy principle to find the speed.</li>
+      </ul>
+      <div class="solution"><p>The work done is {m:int(1, 2) 4x^3 dx=[x^4]_1^2=16-1=15} J. {m:frac(1, 2)*1.2*v^2=15}, so {m:v^2=25} and {m:v=5} m s<sup>&minus;1</sup>.</p></div>
+    </div>
+    <div class="q" data-answers="4.99" data-mode="value">
+      <p class="qtext">A particle of mass 2 kilograms is at rest. A force {m:F=30e^(-3t)} newtons acts on it for 2 seconds, from {m:t=0}. Find its speed at {m:t=2}, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Integrate the force with respect to {m:t}: integrating {m:e^(-3t)} divides by the number in front of {m:t}.</li><li>Divide the impulse by the mass.</li></ol>
+      <ul class="wrong">
+        <li data-if="9.98">That is the impulse, in newton seconds. Divide it by the mass to find the speed.</li>
+      </ul>
+      <div class="solution"><p>{m:I=int(0, 2) 30e^(-3t) dt=[-10e^(-3t)]_0^2=10-10e^(-6)=9.9752} N s. {m:2v=9.9752}, so {m:v=4.9876} m s<sup>&minus;1</sup>, which is 4.99 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A force on a particle is shown as a graph. Which area gives the change in the particle&rsquo;s momentum?</p>
+      <ul class="options">
+        <li data-correct>The area under a graph of the force against time</li>
+        <li data-why="The area under a force and distance graph is the work done, which is the change in kinetic energy, not momentum.">The area under a graph of the force against distance</li>
+        <li data-why="A graph of the force against its own size has no area that means anything here.">The area under a graph of the force against the speed</li>
+      </ul>
+      <ol class="ladder"><li>Which principle uses the change in momentum?</li><li>Is that principle about force times distance or force times time?</li></ol>
+      <div class="solution"><p>The change in momentum is the impulse, force times time, so it is the area under the force and time graph.</p></div>
+    </div>
+  </div>
+</section>
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement.</p>
+    <h3>Question 1 (7 marks)</h3>
+    <p>A particle of mass 0.5 kg moves in a straight line on a smooth horizontal surface. It passes through the point O with speed 2 m s<sup>&minus;1</sup>. The graph shows the force on the particle, in its direction of motion, against its distance from O.</p>
+    <figure class="figure-lg">{fig:variable-force-work-q-exam}</figure>
+    <div class="q" data-answers="61" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the work done by the force as the particle moves from O to the point 8 m from O, in joules. Give the answer exactly. Type the number, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Cut the area under the graph at its corners: a trapezium, a rectangle and a triangle.</li><li>Find each area and add them.</li></ol>
+      <ul class="wrong">
+        <li data-if="70">That treats the first section as a rectangle at its greatest force. The force there rises steadily, so its area is a trapezium.</li>
+      </ul>
+      <div class="solution">
+        <p>The trapezium from 0 to 3 m is {m:frac(1, 2)*(4+10)*3=21} J, the rectangle from 3 to 6 m is {m:10*3=30} J and the triangle from 6 to 8 m is {m:frac(1, 2)*2*10=10} J. The work done is {m:21+30+10=61} J.</p>
+        <ul class="markscheme"><li><b>M1</b> for the area under the graph cut into a trapezium, a rectangle and a triangle</li><li><b>M1</b> for adding the three areas, with at least two correct</li><li><b>A1</b> for 61</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="15.7" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the speed of the particle when it is 8 m from O, in metres per second. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The particle already has kinetic energy at O.</li><li>The kinetic energy at 8 m is the kinetic energy at O plus the work done.</li></ol>
+      <ul class="wrong">
+        <li data-if="15.6">That leaves out the kinetic energy the particle has at O. Add it to the work done.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(1, 2)*0.5*v^2=frac(1, 2)*0.5*2^2+61=62}, so {m:v^2=248} and {m:v=15.748} m s<sup>&minus;1</sup>, which is 15.7 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for the work-energy principle with the kinetic energy at O and the work done from part (a)</li><li><b>A1</b> for 15.7</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="9.38" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find the speed of the particle when it is 3 m from O, in metres per second. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Only the first section of the graph has acted by then.</li><li>Use the area of that section with the kinetic energy at O.</li></ol>
+      <ul class="wrong">
+        <li data-if="9.17">That leaves out the kinetic energy the particle has at O. Add it to the work done.</li>
+      </ul>
+      <div class="solution">
+        <p>The work done from O to 3 m is the trapezium, 21 J. {m:frac(1, 2)*0.5*v^2=1+21=22}, so {m:v^2=88} and {m:v=9.3808} m s<sup>&minus;1</sup>, which is 9.38 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for the work-energy principle with the area from 0 to 3 m only</li><li><b>A1</b> for 9.38</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (7 marks)</h3>
+    <p>A particle A of mass 0.2 kg moves on a smooth horizontal surface along a straight line through a fixed point O. When A is a distance {m:x} metres from O, a force of size {m:frac(3.2, x^2)} newtons pulls it towards O. A is released from rest at the point where {m:x=4}. Take the direction away from O as positive.</p>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Show that the work done by the force as A moves from {m:x=4} to {m:x=1} is 2.4 J. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>The force pulls towards O, so in the positive direction it is {m:F=-frac(3.2, x^2)}.</li><li>Integrate from where A starts to where it ends, keeping the limits in that order.</li></ol>
+      <div class="solution">
+        <p>{m:int(4, 1) -frac(3.2, x^2) dx=[frac(3.2, x)]_4^1=3.2-0.8=2.4} J. The work done is positive because A moves the way the force pulls.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:int(4, 1) -frac(3.2, x^2) dx}, or the same integral with the sign and limits both reversed</li><li><b>A1</b> for 2.4 J, from correct working</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="4.90" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the speed of A when {m:x=1}, in metres per second. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>A starts from rest, so all of the work done becomes kinetic energy.</li><li>Solve for the speed.</li></ol>
+      <ul class="wrong">
+        <li data-if="24">That is the square of the speed. Take the square root.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(1, 2)*0.2*v^2=2.4}, so {m:v^2=24} and {m:v=4.899} m s<sup>&minus;1</sup>, which is 4.90 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(1, 2)*0.2*v^2} equal to the work done</li><li><b>A1</b> for 4.90</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] A is now released from rest at the point where {m:x=c}, where {m:c>1}. Show that its speed at {m:x=1} is less than {m:sqrt(32)} metres per second, however large {m:c} is. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Find the work done from {m:x=c} to {m:x=1} in terms of {m:c}.</li><li>Find the square of the speed in terms of {m:c}, and ask what happens to it as {m:c} grows.</li></ol>
+      <div class="solution">
+        <p>The work done is {m:[frac(3.2, x)]_c^1=3.2-frac(3.2, c)} J. Then {m:frac(1, 2)*0.2*v^2=3.2(1-frac(1, c))}, so {m:v^2=32(1-frac(1, c))}. Since {m:frac(1, c)>0}, {m:v^2<32}, so {m:v<sqrt(32)} for every {m:c}.</p>
+        <ul class="markscheme"><li><b>B1</b> for the work done {m:3.2-frac(3.2, c)}</li><li><b>B1</b> for {m:v^2=32(1-frac(1, c))}</li><li><b>B1</b> for the reason: {m:frac(1, c)>0}, so {m:v^2<32}</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (7 marks)</h3>
+    <p>A ball of mass 0.125 kg is moving towards a padded bat at 10 m s<sup>&minus;1</sup>. The bat hits it straight back along the same line. While they are in contact, the force of the bat on the ball is {m:F=144000t(0.05-t)} newtons, for {m:0<=t<=0.05}, where {m:t} is the time in seconds from first contact. Take the direction in which the ball leaves the bat as positive.</p>
+    <div class="q" data-answers="90" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the greatest force of the bat on the ball, in newtons. Give the answer exactly. Type the number, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The force is a quadratic in {m:t} that is zero at the start and the end of the contact.</li><li>Its greatest value is halfway between, or where its derivative is zero.</li></ol>
+      <div class="solution">
+        <p>The greatest force is at {m:t=0.025}, halfway through: {m:144000*0.025*0.025=90} N.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:t=0.025}, by symmetry or from the derivative equal to zero</li><li><b>A1</b> for 90</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="14" data-mode="value" data-marks="4">
+      <p class="qtext"><b>(b)</b> [4 marks] Find the speed of the ball as it leaves the bat, in metres per second. Give the answer exactly. Type the number, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Integrate the force with respect to {m:t} over the contact, to find the impulse.</li><li>The ball moves in the negative direction before the hit: put its velocity in with a minus sign in {m:I=m v-m u}.</li></ol>
+      <ul class="wrong">
+        <li data-if="34">That takes the velocity before the hit as positive. The ball was moving towards the bat, so its velocity before is negative.</li>
+        <li data-if="24">That is the change in velocity. The ball was moving the other way at the start, so take that off.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:I=int(0, 0.05) (7200t-144000t^2) dt=[3600t^2-48000t^3]_0^0.05=9-6=3} N s. The velocity before is {m:-10} m s<sup>&minus;1</sup>, so {m:3=0.125v-0.125*(-10)}, which gives {m:0.125v=1.75} and {m:v=14} m s<sup>&minus;1</sup>.</p>
+        <ul class="markscheme"><li><b>M1</b> for the impulse as {m:int(0, 0.05) F dt}</li><li><b>A1</b> for an impulse of 3 N s</li><li><b>M1</b> for {m:I=m v-m u} with the velocity before taken as negative</li><li><b>A1</b> for 14</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="1">
+      <p class="qtext"><b>(c)</b> [1 mark] A student sets the value of the integral in part (b) equal to the change in kinetic energy. Explain why this is wrong. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>The force is given in terms of time. What is the integral of a force with respect to time?</li></ol>
+      <div class="solution">
+        <p>The integral of a force with respect to time is an impulse, which equals the change in momentum. The change in kinetic energy is the work done, which is the integral with respect to distance.</p>
+        <ul class="markscheme"><li><b>B1</b> for saying the integral with respect to time is the impulse, which equals the change in momentum, not kinetic energy</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (8 marks)</h3>
+    <p>A particle of mass 0.5 kg is at rest at a point O on a smooth horizontal surface. A force acts on it along a straight line through O. When the particle is {m:x} metres from O, the force is {m:F=12-3x^2} newtons in the direction of increasing {m:x}.</p>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Show that the particle stops speeding up when {m:x=2}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>The particle speeds up while the force is positive.</li><li>Find where the force is zero, and check its sign on each side.</li></ol>
+      <div class="solution">
+        <p>{m:12-3x^2=0} when {m:x^2=4}, so {m:x=2} (the particle moves into {m:x>0}). For {m:0<=x<2} the force is positive and the particle speeds up; for {m:x>2} it is negative and the particle slows down.</p>
+        <ul class="markscheme"><li><b>M1</b> for setting the force equal to zero</li><li><b>A1</b> for {m:x=2}, with the force positive before and negative after</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the greatest speed of the particle, in metres per second. Give the answer exactly. Type the number, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The greatest speed is where the particle stops speeding up.</li><li>Find the work done from O to there, then use the work-energy principle.</li></ol>
+      <ul class="wrong">
+        <li data-if="16">That is the work done, in joules. Put it into the work-energy principle to find the speed.</li>
+        <li data-if="9.80">That uses the force at O for the whole 2 metres. The force falls to zero, so integrate it.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:int(0, 2) (12-3x^2) dx=[12x-x^3]_0^2=24-8=16} J. {m:frac(1, 2)*0.5*v^2=16}, so {m:v^2=64} and {m:v=8} m s<sup>&minus;1</sup>.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:int(0, 2) (12-3x^2) dx}</li><li><b>A1</b> for a work done of 16 J</li><li><b>A1</b> for 8</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Show that the particle comes to rest when {m:x=2sqrt(3)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>The particle comes to rest when its kinetic energy is back to zero, so the total work done from O is zero.</li><li>Write the work done from O to {m:X} and set it equal to zero.</li></ol>
+      <div class="solution">
+        <p>The work done from O to {m:X} is {m:int(0, X) (12-3x^2) dx=12X-X^3}. The particle starts and stops at rest, so the work done is zero: {m:X(12-X^2)=0}. {m:X} is not 0, so {m:X^2=12} and {m:X=sqrt(12)=2sqrt(3)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the work done from O to {m:X}, {m:12X-X^3}</li><li><b>M1</b> for setting it equal to zero, because the kinetic energy is zero at both ends</li><li><b>A1</b> for {m:X=2sqrt(3)}, from correct working</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Modelling assumptions</h2>
+    <p>Every answer on this page comes from a model: a simplified description of the real situation. Here is what each assumption means, and what changes if it fails.</p>
+    <ul class="tick">
+      <li><b>Particle.</b> A ball, a trolley or a boat is treated as a point with all its mass at one place. A real ball squashes against a bat and spins, so some of the work done goes into those and not into its speed.</li>
+      <li><b>The force is known exactly.</b> A formula such as {m:6t(5-t)} or a graph in straight lines is a model of a real force, measured with some error. A real blow does not start and stop as sharply as a straight-line graph shows.</li>
+      <li><b>Smooth surfaces and no air resistance.</b> The force in the question is the only one that does work or gives an impulse along the line. A real surface or the air takes some energy and momentum away, so the real speed is less.</li>
+      <li><b>Motion along one straight line.</b> The force acts along the line of motion, so it has a sign but no direction to resolve.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the work is an integral.</b> Over a very short distance {m:delta x} the force hardly changes, so the work done there is close to {m:F delta x}: a thin strip of the force and distance graph. The work done over the whole movement is the sum of all the strips. As the strips get thinner the sum gets closer to the area under the graph, and that limit is what {m:int(a, b) F dx} means.</li>
+      <li><b>Why the impulse is an integral.</b> In the same way, over a very short time {m:delta t} the impulse is close to {m:F delta t}, a thin strip of the force and time graph. Adding the strips gives {m:int(t_1, t_2) F dt}.</li>
+      <li><b>Why distance goes with energy and time with momentum.</b> Newton&rsquo;s second law says {m:F=m frac(dv, dt)}. Integrating both sides with respect to {m:t} gives {m:int(t_1, t_2) F dt=m v-m u}: the impulse-momentum principle. The acceleration can also be written {m:v frac(dv, dx)}, so {m:F=m v frac(dv, dx)}. Integrating with respect to {m:x} gives {m:int(a, b) F dx=frac(1, 2) m v^2-frac(1, 2) m u^2}: the work-energy principle. So the integral with respect to time belongs with momentum, and the integral with respect to distance belongs with kinetic energy.</li>
+      <li><b>Why the average of the end forces works only for a straight line.</b> The area under a straight line is a trapezium, whose area is the average of its two ends times its width. A curve bulges above or below that straight line, and steps have pieces of different widths, so the area is different.</li>
+      <li><b>Why the speed is greatest where the force is zero.</b> While {m:F} is positive the particle speeds up, and once {m:F} is negative it slows down. So the speed stops rising at the point where {m:F} is zero.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Multiplying the force at the end, or the average of the first and last forces, by the distance when the force is not a straight line.</li>
+      <li>Treating the integral as the speed. The integral is a work done or an impulse; one more step gives the speed.</li>
+      <li>Integrating a force in terms of {m:x} with respect to {m:t}, or the other way round.</li>
+      <li>Using the impulse with kinetic energy, or the work done with momentum.</li>
+      <li>Leaving out a limit, or putting the limits the wrong way round. The start is the lower limit.</li>
+      <li>Forgetting the mass when going from an impulse to a speed, or forgetting the momentum or kinetic energy the particle has at the start.</li>
+      <li>Taking a force that opposes the motion as positive. Its work done or impulse is negative.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Integrating a force over a distance or a time is routine in many engineering dynamics courses: an engine&rsquo;s indicator diagram gives the work done in each cycle as an area, and impact tests record force against time to find the impulse. Physics courses often use the same integral for the work done by electric and gravitational fields, and thermodynamics modules find the work done by a gas as an area. Your own course may differ.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="variable-force-work">
+      <li><label><input type="checkbox"> say why force times distance is not the work done when the force changes, and add rectangles for a force in steps</label></li>
+      <li><label><input type="checkbox"> find the work done as the area under a force and distance graph made of straight lines</label></li>
+      <li><label><input type="checkbox"> find the work done as an integral with respect to {m:x}, with the limits in the right order, including a force that changes sign</label></li>
+      <li><label><input type="checkbox"> use the work done in the work-energy principle as a separate step, and find where a particle stops speeding up</label></li>
+      <li><label><input type="checkbox"> find an impulse as the area under a force and time graph, and as an integral with respect to {m:t}, then a velocity</label></li>
+      <li><label><input type="checkbox"> choose the integral from how the force is given: distance with energy, time with momentum</label></li>
+      <li><label><input type="checkbox"> work backwards: find a constant in the force, or how long or how far it acts</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the map</a></p>
+  </div>
+</section>
+</main>

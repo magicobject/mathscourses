@@ -72,24 +72,24 @@ const KEYS = [
     const turn = bisect((angle) => length(subtract([7 * Math.cos(angle), 7 * Math.sin(angle), 0], P)) - 8, 0, Math.PI);
     return degrees(turn);
   }, 1],
-  ['9 cm and 12 cm, with an angle of 35', () => 0.5 * 9 * 12 * Math.sin(radians(35)), 1],
-  ['AB = 8 cm, BC = 7 cm and CG = 6 cm. Find the angle between AG and the front face', () => { const c = cuboid(8, 7, 6); return angleLinePlane(c.A, c.G, FRONT); }, 1],
+  ['7 cm and 11 cm, with an angle of 40', () => 0.5 * 7 * 11 * Math.sin(radians(40)), 1],
+  ['AB = 14 cm, BC = 6 cm and CG = 5 cm. Find the angle between AG and the front face', () => { const c = cuboid(14, 6, 5); return angleLinePlane(c.A, c.G, FRONT); }, 1],
   ['AB = 9 cm, BC = 6 cm and CG = 12 cm. Find the angle between AG and the left face', () => { const c = cuboid(9, 6, 12); return angleLinePlane(c.A, c.G, LEFT); }, 1],
   ['AB = 20 cm, BC = 21 cm and CG = 16 cm. Find the angle between the line BH', () => { const c = cuboid(20, 21, 16); return angleLinePlane(c.B, c.H, BASE); }, 1],
   ['6 m long (AB), 4 m wide (BC) and 3 m high (CG)', () => { const c = cuboid(6, 4, 3); return angleLinePlane(c.A, c.G, FRONT); }, 1],
   ['BC = 15 cm and DE = 8 cm. Find the angle that the sloping face', () => { const s = wedge(9, 15, 8); return slopeAngle(s.A, s.B, s.F); }, 1],
-  ['AB = 9 cm, BC = 12 cm and CF = 8 cm. Find the length of the line AF', () => { const s = wedge(9, 12, 8); return length(subtract(s.F, s.A)); }, 0],
-  ['AB = 7 cm, BC = 24 cm and DE = 20 cm. Find the angle between the line BE', () => { const s = wedge(7, 24, 20); return angleLinePlane(s.B, s.E, BASE); }, 1],
+  ['AB = 18 cm, BC = 13 cm and CF = 6 cm. Find the length of the line AF', () => { const s = wedge(18, 13, 6); return length(subtract(s.F, s.A)); }, 0],
+  ['AB = 5 cm, BC = 11 cm and DE = 7 cm. Find the angle between the line BE', () => { const s = wedge(5, 11, 7); return angleLinePlane(s.B, s.E, BASE); }, 1],
   ['6 m long (AB) and 4.5 m wide (BC)', () => { const s = wedge(6, 4.5, 2.7); return angleLinePlane(s.A, s.F, BASE); }, 1],
   ['AB = 6 cm, BC = 7 cm and VA = 6 cm. Find the length of the edge VC', () => { const p = pyramidCorner(6, 7, 6); return length(subtract(p.V, p.C)); }, 0],
   ['AB = 9 cm and VA = 12 cm. Find the angle between the edge VB', () => { const p = pyramidCorner(9, 5, 12); return angleLinePlane(p.V, p.B, BASE); }, 1],
   ['square base of side 14 cm. V is directly above the centre of the base, at a height of 9 cm', () => { const p = pyramidCentre(14, 14, 9); return slopeAngle(p.V, p.A, p.B); }, 1],
-  ['side 16 cm. Its top point V is directly above the centre of the base, at a height of 15 cm', () => { const p = pyramidCentre(16, 16, 15); return triangleArea(p.V, p.A, p.B); }, 0],
+  ['side 22 cm. Its top point V is directly above the centre of the base, at a height of 60 cm', () => { const p = pyramidCentre(22, 22, 60); return triangleArea(p.V, p.A, p.B); }, 0],
   ['square base of side 6 m. The sloping faces make an angle of 55', () => bisect((h) => { const p = pyramidCentre(6, 6, h); return slopeAngle(p.V, p.A, p.B) - 55; }, 0.001, 100), 1],
-  ['The space diagonals AG and BH cross at the centre O', () => { const c = cuboid(6, 8, 24); const O = c.G.map((g) => g / 2); return angleBetweenLines(O, c.A, c.B); }, 1],
+  ['The space diagonals AG and BH cross at the centre O', () => { const c = cuboid(10, 6, 15); const O = c.G.map((g) => g / 2); return angleBetweenLines(O, c.A, c.B); }, 1],
   ['square base of side 8 cm. V is directly above the centre of the base, at a height of 9 cm. Find the angle AVB', () => { const p = pyramidCentre(8, 8, 9); return angleBetweenLines(p.V, p.A, p.B); }, 1],
-  ['ABCDEFGH is a cube of side 6 cm. Work out the area of triangle ACF', () => { const c = cuboid(6, 6, 6); return triangleArea(c.A, c.C, c.F); }, 1],
-  ['rectangular base, 6 cm by 8 cm. V is directly above the centre M of the base, at a height of 12 cm. Find the angle AVC', () => { const p = pyramidCentre(6, 8, 12); return angleBetweenLines(p.V, p.A, p.C); }, 1],
+  ['ABCDEFGH is a cube of side 10 cm. Work out the area of triangle ACF', () => { const c = cuboid(10, 10, 10); return triangleArea(c.A, c.C, c.F); }, 1],
+  ['rectangular base, 18 cm by 24 cm. V is directly above the centre M of the base, at a height of 22 cm. Find the angle AVC', () => { const p = pyramidCentre(18, 24, 22); return angleBetweenLines(p.V, p.A, p.C); }, 1],
   ['AB = 120 m. The angle of elevation of P from A is 26', () => mastHeightFromTwoElevations(120, 26, 35), 1],
   ['A and B are 100 m apart on level ground', () => {
     // A at the origin, B 100 m along x. T lies on the ray from A at 35 degrees, where the angle at B is 50 degrees.
@@ -103,23 +103,23 @@ const KEYS = [
     const midpoint = [12, 35, 0]; // A = (24, 0, 0), B = (0, 70, 0), T at the origin
     return angleLinePlane(midpoint, [0, 0, 12], BASE);
   }, 1],
-  ['AB = 8 cm and BC = 6 cm. The angle between AG and the base ABCD is 40', () => cuboidHeightForBaseAngle(8, 6, 40), 1],
-  ['AB = 3 cm and BC = 4 cm. The space diagonal AG is 13 cm', () => bisect((h) => length(subtract(cuboid(3, 4, h).G, cuboid(3, 4, h).A)) - 13, 0.001, 100), 0],
-  ['square base of side 16 cm. V is directly above the centre M of the base. Each sloping edge', () => bisect((h) => length(subtract(pyramidCentre(16, 16, h).V, pyramidCentre(16, 16, h).A)) - 17, 0.001, 100), 1],
-  ['angle of 25 deg with the ground, and the base is 4 m wide', () => wedgeSlopeHeight(4, 25), 1],
+  ['AB = 16 cm and BC = 30 cm. The angle between AG and the base ABCD is 20', () => cuboidHeightForBaseAngle(16, 30, 20), 1],
+  ['AB = 4 cm and BC = 13 cm. The space diagonal AG is 21 cm', () => bisect((h) => length(subtract(cuboid(4, 13, h).G, cuboid(4, 13, h).A)) - 21, 0.001, 100), 0],
+  ['square base of side 10 cm. V is directly above the centre M of the base. Each sloping edge', () => bisect((h) => length(subtract(pyramidCentre(10, 10, h).V, pyramidCentre(10, 10, h).A)) - 13, 0.001, 100), 1],
+  ['angle of 32 deg with the ground, and the base is 4 m wide', () => wedgeSlopeHeight(4, 32), 1],
   ['A box measures 7 cm by 9 cm by 11 cm', () => { const c = cuboid(7, 9, 11); return length(subtract(c.G, c.A)); }, 1],
-  ['rectangular base, 16 cm by 12 cm. V is directly above the centre of the base, at a height of 21 cm', () => { const p = pyramidCentre(16, 12, 21); return angleLinePlane(p.A, p.V, BASE); }, 1],
+  ['rectangular base, 36 cm by 15 cm. V is directly above the centre of the base, at a height of 21 cm', () => { const p = pyramidCentre(36, 15, 21); return angleLinePlane(p.A, p.V, BASE); }, 1],
   ['sloping face ABFE that makes an angle of 35', () => { const h = wedgeSlopeHeight(3.2, 35); const s = wedge(10, 3.2, h); return length(subtract(s.E, s.A)); }, 1],
   ['ABCDEFGH is a cube of side 4 cm. Find the angle between the space diagonal AG and the front face', () => { const c = cuboid(4, 4, 4); return angleLinePlane(c.A, c.G, FRONT); }, 1],
-  ['AB = 7 cm, BC = 24 cm and DE = 60 cm. Find the length of the line BE', () => { const s = wedge(7, 24, 60); return length(subtract(s.E, s.B)); }, 0],
-  ['AB = 16 cm, BC = 12 cm and AE = 9 cm', () => { const c = cuboid(16, 12, 9); return angleLinePlane(c.C, c.E, BASE); }, 1],
+  ['AB = 20 cm, BC = 48 cm and DE = 39 cm. Find the length of the line BE', () => { const s = wedge(20, 48, 39); return length(subtract(s.E, s.B)); }, 0],
+  ['AB = 45 cm, BC = 24 cm and AE = 22 cm', () => { const c = cuboid(45, 24, 22); return angleLinePlane(c.C, c.E, BASE); }, 1],
   ['AB = 48 cm and BC = 14 cm. V is directly above the centre of the base, at a height of 32 cm', () => { const p = pyramidCentre(48, 14, 32); return angleLinePlane(p.A, p.V, BASE); }, 1],
-  ['PT is a vertical mast, 25 m high', () => {
-    const groundA = 25 / Math.tan(radians(32)); const groundB = 25 / Math.tan(radians(25));
+  ['PT is a vertical mast, 26 m high', () => {
+    const groundA = 26 / Math.tan(radians(32)); const groundB = 26 / Math.tan(radians(25));
     const A = [groundA, 0, 0]; const B = [groundB * Math.cos(radians(110)), groundB * Math.sin(radians(110)), 0];
     return significant(length(subtract(A, B)), 3);
   }, 'sf3'],
-  ['An ant walks over the outside surfaces of the box', () => surfaceUnfoldingShortest(3, 4, 12), 1],
+  ['An ant walks over the outside surfaces of the box', () => surfaceUnfoldingShortest(2, 4, 9), 1],
 ];
 
 for (const [needle, expected, places] of KEYS) {
@@ -224,8 +224,8 @@ test('every "marked x", "marked N degrees" and question mark that a figure descr
 
 // Numbers in a stem that are not facts about the figure, with the reason. Keyed by figure id.
 const STEM_NUMBERS_NOT_DRAWN = new Map([
-  ['td40', ['10 cm', '72 cm', '14.1 cm']], // the numbers in Dev's working, which the question asks you to check
-  ['td41', ['67.4 m', '39.8 m', '107.2 m']], // the numbers in Ana's working, which the question asks you to check
+  ['td40', ['14.6 cm']], // the number in Dev's working, which the question asks you to check
+  ['td41', ['44 m', '31 m', '75 m']], // the numbers in Ana's working, which the question asks you to check
 ]);
 const quantitiesInStem = (stem) => [
   ...[...stem.matchAll(/(?<![\w;.])(\d+(?:\.\d+)?) ?(cm|m)(?![\w&])/g)].map((match) => `${match[1]} ${match[2]}`),
@@ -300,7 +300,7 @@ test('in every solution, the sides of each "a = b = c" chain of arithmetic agree
 
 test('the two-point mast solution (cosine rule for AB) and the common-factor solution have the right intermediate values', () => {
   const triangleTwoSides = (a, b, includedDegrees) => a * a + b * b - 2 * a * b * Math.cos(radians(includedDegrees));
-  const atA = 25 / Math.tan(radians(32)); const atB = 25 / Math.tan(radians(25));
+  const atA = 26 / Math.tan(radians(32)); const atB = 26 / Math.tan(radians(25));
   const solution = plain(findQuestion('angle of elevation of P from A is 32').markup.match(/<div class="solution">[\s\S]*?<\/div>/)[0]);
   assert.ok(solution.includes(`${triangleTwoSides(atA, atB, 110).toFixed(1)}`), `the solution quotes ${triangleTwoSides(atA, atB, 110).toFixed(1)}`);
   const cotSquared = (angle) => 1 / Math.tan(radians(angle)) ** 2;

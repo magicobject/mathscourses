@@ -21,7 +21,7 @@ test.describe('the Mechanics book is linked in, is indexable, and its answer key
   test('only the Courses page, the home page and the A-level Pure home page link to it, and the sitemap lists its home page and glossary', async ({ page }) => {
     const toBook = 'a[href*="a-level-mechanics"]';
     const linkingPaths = ['/index.html', '/courses/', '/courses/a-level/'];
-    const otherHubs = ['/courses/gcse/', '/courses/a-level-statistics/', '/courses/further-pure/', '/courses/further-statistics/', '/courses/ks2/', '/courses/ks3/', '/404.html'];
+    const otherHubs = ['/courses/gcse/', '/courses/a-level-statistics/', '/courses/further-pure/', '/courses/further-statistics/', '/courses/further-mechanics/', '/courses/ks2/', '/courses/ks3/', '/404.html'];
     for (const path of [...ALL_PAGES.map((p) => p.path), ...linkingPaths, ...otherHubs]) {
       await page.goto(path);
       const mustLink = linkingPaths.includes(path);

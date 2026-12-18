@@ -1,0 +1,1010 @@
+<main class="book strand-fm-circular" data-calc="scientific" data-book-page="topic" data-topic="circular-motion">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Circular motion &middot; Part 1</span>
+      <h1>Circular motion at constant speed</h1>
+      <p class="lead">A fairground ride swings its riders round. A car goes round a roundabout. A stone whirls on the end of a string. Each moves at a steady speed along a circle, yet its velocity keeps changing, so it is accelerating, and something must be pulling or pushing it towards the centre. This page shows how to describe the turning with an angular speed, how it links to the speed of the body, why the acceleration points to the centre and how big it is, how to find the force that causes it, and which real force that is: a string, friction or a wall.</p>
+      <p class="where-use"><b>Where you will use this:</b> in horizontal circles, where the same two equations find the speed of a conical pendulum or a car on a banked track, in motion in a vertical circle, in simple harmonic motion, where a point going round a circle gives the idea, and in gravitation.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Mechanics</a> <span aria-hidden="true">/</span> <span>Circular motion at constant speed</span></nav>
+    {page-facts}
+    <p><b>How the figures are drawn.</b> Every circle is seen from above, and the body goes round it anticlockwise. A dashed arrow is a velocity, along the tangent, at a right angle to the radius. A solid arrow is a real force, such as a tension or a friction force. A dotted arrow is an acceleration, and it always points to the centre {m:O}.</p>
+    <p><b>The letters on this page.</b> {m:r} is the radius of the circle, in metres. {m:v} is the speed, in metres per second. {m:omega} (the Greek letter omega) is the angular speed, in radians per second (rad s<sup>&minus;1</sup>). {m:a} is the acceleration and {m:m} the mass in kilograms. {m:T} is the tension in a string and {m:F} is a friction force, both in newtons, {m:R} is a normal reaction and {m:mu} is a coefficient of friction. The time for one revolution is written in words, as the period, never as {m:T}, because {m:T} is a tension.</p>
+    {/page-facts}
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <div class="key just-enough">
+      <p><b>Just enough of radians.</b> An angle in radians is the length of the arc divided by the radius. One full turn is {m:2 pi} radians, which is about 6.28, so half a turn is {m:pi} and a quarter turn is {m:frac(pi, 2)}. An arc of length 3 metres on a circle of radius 2 metres has an angle of {m:frac(3, 2)=1.5} radians, and in general the arc length is the radius times the angle: {m:s=r theta}. The formula works only when the angle is in radians, not degrees. The full lesson is <a href="../a-level/radians.html">Radians</a>.</p>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">A sector of a circle has radius 4 centimetres and an angle of 1.5 radians. Find the length of its arc, in centimetres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The arc length is the radius times the angle, when the angle is in radians.</li></ol>
+      <ul class="wrong">
+        <li data-if="5.5">That adds the radius and the angle. The arc length is the radius multiplied by the angle.</li>
+      </ul>
+      <div class="solution"><p>{m:s=r theta=4*1.5=6} centimetres.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">A force of 24 newtons acts on a mass of 3 kilograms. Find its acceleration, in metres per second squared. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Newton&rsquo;s second law: force equals mass times acceleration.</li><li>Solve for the acceleration.</li></ol>
+      <ul class="wrong">
+        <li data-if="72">That multiplies the force by the mass. The acceleration is the force divided by the mass.</li>
+      </ul>
+      <div class="solution"><p>{m:24=3 a}, so {m:a=frac(24, 3)=8} metres per second squared.</p></div>
+    </div>
+    <div class="q" data-answers="12.5" data-mode="value">
+      <p class="qtext">Change 45 kilometres per hour to metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>There are 1000 metres in a kilometre and 3600 seconds in an hour.</li><li>To change kilometres per hour to metres per second, divide by 3.6.</li></ol>
+      <ul class="wrong">
+        <li data-if="162">That multiplies by 3.6. A speed in metres per second is a smaller number than the same speed in kilometres per hour, so divide.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(45, 3.6)=12.5} metres per second.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="1.5" data-mode="value">
+      <p class="qtext">Solve {m:x^2=2.25} for the positive value of {m:x}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Take the square root of both sides.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.125">That divides by 2. To undo a square, take the square root.</li>
+      </ul>
+      <div class="solution"><p>{m:x=sqrt(2.25)=1.5}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>1. Angular speed</h2>
+    <p><b>An example first.</b> A fairground ride makes one revolution in 8 seconds. In one revolution it turns through a full circle, which is {m:2 pi} radians, so it turns through {m:frac(2 pi, 8)} radians every second. That is its {term:angular-speed|angular speed}: {m:omega=frac(2 pi, 8)=0.785} radians per second.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the angular speed {m:omega} of a body going round a circle is the angle it turns through each second:</p>
+      <p>{md:omega=frac(theta, t)}</p>
+      <ul class="tick">
+        <li>The angle {m:theta} is in radians, so {m:omega} is in {term:radian-per-second|radians per second} (rad s<sup>&minus;1</sup>).</li>
+        <li>One revolution is {m:2 pi} radians, about 6.28. A body that makes {m:n} revolutions every second has {m:omega=2 pi n}.</li>
+        <li>The time for one revolution is the {term:period-of-revolution|period}, in seconds. One revolution is an angle of {m:2 pi}, so {m:omega=frac(2 pi, "period")}.</li>
+        <li>Revolutions per minute is not radians per second. Divide by 60 first, to get revolutions per second, then multiply by {m:2 pi}.</li>
+      </ul>
+    </div>
+
+    <div class="worked">
+      <h3>Worked example: a turntable</h3>
+      <p>A record player turntable turns at 45 revolutions per minute. Find its angular speed, in radians per second, to 3 significant figures.</p>
+      <ol class="steps"><li>45 revolutions per minute is {m:frac(45, 60)=0.75} revolutions per second.</li><li>Each revolution is {m:2 pi} radians, so {m:omega=0.75*2 pi=4.712} radians per second.</li><li>To 3 significant figures, the angular speed is 4.71 radians per second.</li></ol>
+      <p>Dividing by 60 turns minutes into seconds, and multiplying by {m:2 pi} turns revolutions into radians.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a fan</h3>
+      <p>The blades of a ceiling fan complete one revolution in 0.4 seconds. Find their angular speed, in radians per second, to 3 significant figures.</p>
+      <ol class="steps"><li>The period is 0.4 seconds, so {m:omega=frac(2 pi, 0.4)=15.71} radians per second.</li><li>To 3 significant figures, the angular speed is 15.7 radians per second.</li></ol>
+      <p>A shorter period gives a larger angular speed.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The drum of a washing machine turns at 1200 revolutions per minute. Find its angular speed, in radians per second, to 3 significant figures.</p>
+      <ol class="steps"><li>1200 revolutions per minute is {m:frac(1200, 60)=}<span class="blank" data-answers="20">___</span> revolutions per second.</li><li>Each revolution is {m:2 pi} radians, so {m:omega=20*2 pi=}<span class="blank" data-answers="126">___</span> radians per second, to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(1200, 60)=20} revolutions per second, and {m:omega=20*2 pi=125.7} radians per second, which is 126 to 3 significant figures.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: angular speed</h2>
+    <div class="q" data-answers="8.38" data-mode="value">
+      <p class="qtext">The pedal crank of a bicycle turns at 80 revolutions per minute. Find its angular speed, in radians per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Change revolutions per minute to revolutions per second first.</li><li>Then multiply by the angle of one revolution, in radians.</li></ol>
+      <ul class="wrong">
+        <li data-if="80">That writes the revolutions per minute as radians per second. Divide by 60, then multiply by {m:2 pi}.</li>
+        <li data-if="503">That multiplies by {m:2 pi} but does not divide by 60. The 80 is revolutions per minute, so turn it into revolutions per second first.</li>
+        <li data-if="1.33">That is the number of revolutions per second. Multiply by {m:2 pi} to get radians per second.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(80, 60)=1.333} revolutions per second, and {m:omega=frac(80, 60)*2 pi=8.378} radians per second, which is 8.38 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="2.51" data-mode="value">
+      <p class="qtext">The sail of a windmill turns 0.4 revolutions every second. Find its angular speed, in radians per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Each revolution is an angle of {m:2 pi} radians.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.26">That multiplies by {m:pi}, which is half a revolution. One revolution is {m:2 pi} radians.</li>
+      </ul>
+      <div class="solution"><p>{m:omega=0.4*2 pi=2.513} radians per second, which is 2.51 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="0.0698" data-mode="value">
+      <p class="qtext">A Ferris wheel takes 90 seconds to make one revolution. Find its angular speed, in radians per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>One revolution is an angle of {m:2 pi} radians, turned in one period.</li></ol>
+      <ul class="wrong">
+        <li data-if="14.3">That divides the period by {m:2 pi}. The angular speed is the angle divided by the time: {m:2 pi} divided by the period.</li>
+        <li data-if="565">That multiplies the angle by the period. The angular speed is the angle divided by the time.</li>
+      </ul>
+      <div class="solution"><p>{m:omega=frac(2 pi, 90)=0.06981} radians per second, which is 0.0698 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="10.5" data-mode="value">
+      <p class="qtext">A lighthouse lamp turns at an angular speed of 0.6 radians per second. Find the time it takes to turn once through a full circle, in seconds. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>A full circle is an angle of {m:2 pi} radians.</li><li>The time is the angle divided by the angular speed.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0955">That is the angular speed divided by {m:2 pi}, which is the number of revolutions per second. The time for one revolution is {m:2 pi} divided by the angular speed.</li>
+      </ul>
+      <div class="solution"><p>{m:t=frac(2 pi, 0.6)=10.472} seconds, which is 10.5 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="3.82" data-mode="value">
+      <p class="qtext">A spinning bike flywheel turns at 8 radians per second for 3 seconds. How many revolutions does it make? Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the angle it turns through, in radians.</li><li>One revolution is {m:2 pi} radians.</li></ol>
+      <ul class="wrong">
+        <li data-if="24">That is the angle in radians. Divide by {m:2 pi} to find the number of revolutions.</li>
+        <li data-if="151">That multiplies the angle by {m:2 pi}. Divide by {m:2 pi}, because one revolution is {m:2 pi} radians.</li>
+      </ul>
+      <div class="solution"><p>The angle is {m:theta=omega t=8*3=24} radians, so the number of revolutions is {m:frac(24, 2 pi)=3.820}, which is 3.82 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these is the angular speed of the minute hand of a clock, in radians per second?</p>
+      <ul class="options">
+        <li data-correct>{m:frac(pi, 1800)}</li>
+        <li data-why="That is the second hand: it turns through one revolution, 2 pi radians, in 60 seconds. The minute hand takes 3600 seconds for one revolution.">{m:frac(pi, 30)}</li>
+        <li data-why="That is the number of revolutions per second. Multiply by 2 pi to get radians per second.">{m:frac(1, 3600)}</li>
+      </ul>
+      <ol class="ladder"><li>The minute hand makes one revolution in an hour. How many seconds is that?</li><li>Divide the angle of one revolution, in radians, by the time in seconds.</li></ol>
+      <div class="solution"><p>One revolution takes 3600 seconds, so {m:omega=frac(2 pi, 3600)=frac(pi, 1800)} radians per second.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>2. Speed and angular speed: v = r&omega;</h2>
+    <p><b>An example first.</b> A point 0.15 metres from the centre of a record turns at 3 radians per second. In one second the record turns through an angle of 3 radians, so the point travels along an arc of length radius times angle, {m:0.15*3=0.45} metres. Its speed is {m:0.45} metres per second.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the speed of a point going round a circle of radius {m:r} at angular speed {m:omega} is</p>
+      <p>{md:v=r omega}</p>
+      <ul class="tick">
+        <li>It comes from the arc length {m:s=r theta}. In a time {m:t} the angle turned is {m:omega t}, so the arc is {m:r omega t}, and dividing by {m:t} gives the speed.</li>
+        <li>The angular speed must be in radians per second. If it is given in revolutions per minute, change it first.</li>
+        <li>Every point of a turning body has the same angular speed {m:omega}, but the further it is from the centre, the greater its speed.</li>
+        <li>The velocity is along the tangent, at a right angle to the radius.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:circular-motion-record}<figcaption>A point on a turning record, seen from above. Its velocity is along the tangent, at a right angle to the radius.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: the rim of a car wheel</h3>
+      <p>A car wheel has radius 0.35 m and turns at 12 radians per second. Find the speed of a point on its rim, relative to the centre of the wheel.</p>
+      <ol class="steps"><li>{m:v=r omega=0.35*12=4.2} metres per second.</li></ol>
+      <p>The speed is in metres per second because the radius is in metres and the radian has no unit.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a playground roundabout</h3>
+      <p>A child on a playground roundabout is 3 m from the centre and moves at 2.1 m s<sup>&minus;1</sup>. Find the angular speed of the roundabout.</p>
+      <ol class="steps"><li>{m:v=r omega}, so {m:2.1=3 omega}.</li><li>{m:omega=frac(2.1, 3)=0.7} radians per second.</li></ol>
+      <p>Another child at 1.5 m from the centre would have the same angular speed, but half the speed.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A grinding wheel of radius 0.15 m turns at 3000 revolutions per minute. Find the speed of a point on its edge, in metres per second, to 3 significant figures.</p>
+      <ol class="steps"><li>3000 revolutions per minute is {m:frac(3000, 60)=}<span class="blank" data-answers="50">___</span> revolutions per second.</li><li>So {m:omega=50*2 pi=}<span class="blank" data-answers="314">___</span> radians per second, to 3 significant figures.</li><li>The speed is {m:v=r omega=0.15*314.16=}<span class="blank" data-answers="47.1">___</span> metres per second, to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:omega=50*2 pi=314.16} radians per second, and {m:v=0.15*314.16=47.12} metres per second, which is 47.1 to 3 significant figures.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: speed and angular speed</h2>
+    <div class="q" data-answers="2.4" data-mode="value">
+      <p class="qtext">A horse on a carousel is 4 metres from the axis, and the carousel turns at 0.6 radians per second. Find the speed of the horse, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The speed is the radius times the angular speed.</li></ol>
+      <ul class="wrong">
+        <li data-if="6.67;6.7">That divides the radius by the angular speed. The speed is the radius multiplied by the angular speed.</li>
+      </ul>
+      <div class="solution"><p>{m:v=r omega=4*0.6=2.4} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="1.2" data-mode="value">
+      <p class="qtext">A seat on a swing ride is 4.5 metres from the axis and moves at 5.4 metres per second. Find the angular speed of the ride, in radians per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write {m:v=r omega} with the numbers you know.</li><li>Solve for {m:omega}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.83;0.833">That divides the radius by the speed. The angular speed is the speed divided by the radius.</li>
+        <li data-if="24.3">That multiplies the speed by the radius. The angular speed is the speed divided by the radius.</li>
+      </ul>
+      <div class="solution"><p>{m:5.4=4.5 omega}, so {m:omega=frac(5.4, 4.5)=1.2} radians per second.</p></div>
+    </div>
+    <div class="q" data-answers="1.6" data-mode="value">
+      <p class="qtext">A hammer thrower&rsquo;s ball moves at 24 metres per second while turning at 15 radians per second. Find the radius of its circle, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write {m:v=r omega} with the numbers you know.</li><li>Solve for {m:r}.</li></ol>
+      <ul class="wrong">
+        <li data-if="360">That multiplies the speed by the angular speed. The radius is the speed divided by the angular speed.</li>
+        <li data-if="0.625">That divides the angular speed by the speed. The radius is the speed divided by the angular speed.</li>
+      </ul>
+      <div class="solution"><p>{m:24=r*15}, so {m:r=frac(24, 15)=1.6} metres.</p></div>
+    </div>
+    <div class="q" data-answers="1.88" data-mode="value">
+      <p class="qtext">A potter&rsquo;s wheel of radius 0.2 metres turns at 90 revolutions per minute. Find the speed of a point on its rim, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Change the revolutions per minute to radians per second first.</li><li>Then multiply by the radius.</li></ol>
+      <ul class="wrong">
+        <li data-if="18">That uses the 90 revolutions per minute as radians per second. Change to radians per second first.</li>
+      </ul>
+      <div class="solution"><p>{m:omega=frac(90, 60)*2 pi=9.4248} radians per second, and {m:v=0.2*9.4248=1.8850} metres per second, which is 1.88 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Points A and B on a turning disc are 0.3 metres and 0.9 metres from its axis. How many times greater is the speed of B than the speed of A? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Both points turn at the same angular speed.</li><li>Write each speed as the radius times the angular speed, and divide.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.6">That is the difference of the two radii. Divide the speeds, not subtract the radii.</li>
+      </ul>
+      <div class="solution"><p>{m:v_A=0.3 omega} and {m:v_B=0.9 omega}, so {m:frac(v_B, v_A)=frac(0.9, 0.3)=3}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Two ants sit on a turntable, one near the rim and one near the centre. Which statement is correct?</p>
+      <ul class="options">
+        <li data-correct>They have the same angular speed, and the ant near the rim has the greater speed</li>
+        <li data-why="The angular speed is the angle turned each second, and the whole turntable turns through the same angle each second. It is the speed that differs.">The ant near the rim has the greater angular speed, and the greater speed</li>
+        <li data-why="Speed is the radius times the angular speed, so the ant at the greater radius travels further each second and has the greater speed.">They have the same angular speed, and the same speed</li>
+      </ul>
+      <ol class="ladder"><li>What is the angle through which each ant turns in one second?</li><li>Use {m:v=r omega} for each ant.</li></ol>
+      <div class="solution"><p>Both turn through the same angle each second, so {m:omega} is the same, and {m:v=r omega} is greater for the larger radius.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>3. Constant speed, changing velocity</h2>
+    <p><b>An example first.</b> A runner goes round a circular running track at a steady 4 metres per second. Her speed never changes. Halfway round she is running in the opposite direction to the one she started in. Take her starting direction as positive. Her velocity has gone from {m:4} to {m:-4}, a change of {m:-4-4=-8} metres per second. A velocity is a speed and a direction, and the direction changes all the time, so her velocity changes all the time.</p>
+    <div class="key">
+      <p><b>Key idea:</b> acceleration is the rate of change of velocity. A particle going round a circle at constant speed is accelerating, because its direction keeps changing.</p>
+      <ul class="tick">
+        <li>In a short time the velocity turns through a small angle, and its size is unchanged. The change in velocity is the short arrow from the end of the first velocity to the end of the second.</li>
+        <li>That arrow points towards the centre of the circle (see the figure). So the acceleration is directed towards the centre of the circle.</li>
+        <li>There is no part of the acceleration along the motion, because the speed is constant: the acceleration is at a right angle to the velocity.</li>
+        <li>Such an acceleration is called {term:centripetal|centripetal}, which means directed towards the centre. It describes the direction of the acceleration, and is not a new force.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:circular-motion-change}<figcaption>The two velocities are the same length, because the speed is constant, but they point in different directions. The dotted arrow is the change in velocity. It points towards the centre, and the acceleration points the same way.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: an ice-rink puck</h3>
+      <p>A puck goes round a circular barrier on an ice rink at a steady 5 m s<sup>&minus;1</sup>. Find the size of the change in its velocity when it has gone half way round.</p>
+      <ol class="steps"><li>Take the starting direction as positive. The velocity before is {m:5} and after half a revolution it is {m:-5}.</li><li>The change is {m:-5-5=-10}, so its size is 10 metres per second.</li></ol>
+      <p>The change in velocity is twice the speed, though the speed itself did not change.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a cyclist on a corner</h3>
+      <p>A cyclist rides at a steady 6 m s<sup>&minus;1</sup> round a bend, and her direction turns through a quarter of a turn, 90 degrees. Find the size of the change in her velocity.</p>
+      <ol class="steps"><li>Draw the two velocities from one point. They are the same length, 6, at a right angle to each other.</li><li>The change in velocity is the third side of a right-angled triangle, so its size is {m:sqrt(6^2+6^2)=sqrt(72)=8.485} metres per second.</li><li>To 3 significant figures, the change is 8.49 metres per second.</li></ol>
+      <p>The change is longer than the speed. It points from the middle of the bend towards the centre of the circle.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A motorboat goes round a bend at a steady 7 m s<sup>&minus;1</sup>, turning through 90 degrees. Find the size of the change in its velocity, to 3 significant figures.</p>
+      <ol class="steps"><li>The two velocities are the same length and at a right angle. The square of the change is {m:7^2+7^2=}<span class="blank" data-answers="98">___</span>.</li><li>The change is {m:sqrt(98)=}<span class="blank" data-answers="9.9">___</span> metres per second, to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:7^2+7^2=98}, and {m:sqrt(98)=9.899}, which is 9.90 metres per second to 3 significant figures.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: constant speed, changing velocity</h2>
+    <div class="q" data-answers="24" data-mode="value">
+      <p class="qtext">A ball on a string is whirled round at a steady 12 metres per second. Find the size of the change in its velocity while it goes half way round the circle, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>After half a turn the ball moves in the opposite direction.</li><li>Take the first direction as positive, and subtract.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">The speed is the same, but the velocity is not: it has a direction, and the direction has reversed.</li>
+      </ul>
+      <div class="solution"><p>The velocity goes from {m:12} to {m:-12}, a change of {m:-12-12=-24}, so its size is 24 metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="21.2" data-mode="value">
+      <p class="qtext">A motorcycle takes a bend at a steady 15 metres per second, turning through 90 degrees. Find the size of the change in its velocity, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Draw the two velocities from one point. What triangle do they make with the change?</li><li>Use Pythagoras&rsquo; theorem.</li></ol>
+      <ul class="wrong">
+        <li data-if="30">That adds the two speeds. They are at a right angle to each other, so use Pythagoras&rsquo; theorem.</li>
+        <li data-if="15">That is the speed. The change in velocity is the third side of the right-angled triangle, which is longer than 15.</li>
+      </ul>
+      <div class="solution"><p>{m:sqrt(15^2+15^2)=sqrt(450)=21.21} metres per second, which is 21.2 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="0.6" data-mode="value">
+      <p class="qtext">A toy train goes round a circular track at a steady speed. After half a revolution the size of the change in its velocity is 1.2 metres per second. Find the speed of the train, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>After half a turn the velocity has reversed.</li><li>The size of the change is the sum of the two speeds, which are equal.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.4">That doubles the change. The change after half a turn is twice the speed, so divide by 2.</li>
+      </ul>
+      <div class="solution"><p>The change in velocity is twice the speed, so {m:2 v=1.2} and {m:v=0.6} metres per second.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A particle goes round a circle at constant speed. In which direction does its acceleration point?</p>
+      <ul class="options">
+        <li data-correct>Towards the centre of the circle</li>
+        <li data-why="The speed is constant, so there is no acceleration along the direction of motion. The acceleration is at a right angle to it.">In the direction of motion</li>
+        <li data-why="A constant speed does not mean no acceleration. The velocity changes direction, and the rate of change of velocity is the acceleration.">It is zero, because the speed is constant</li>
+      </ul>
+      <ol class="ladder"><li>Which way does the change in velocity point, in the figure?</li><li>What would an acceleration along the motion do to the speed?</li></ol>
+      <div class="solution"><p>The change in velocity points to the centre, so the acceleration does. It is at a right angle to the velocity.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">In which of these is the car accelerating?</p>
+      <ul class="options">
+        <li data-correct>A car going round a bend at a steady 20 m s<sup>&minus;1</sup></li>
+        <li data-why="A velocity that has a constant size and direction has no acceleration. The car moves in a straight line at a steady speed.">A car on a straight road at a steady 20 m s<sup>&minus;1</sup></li>
+        <li data-why="A car at rest has a velocity of zero that does not change, so it is not accelerating.">A car parked at the side of the road</li>
+      </ul>
+      <ol class="ladder"><li>Acceleration is the rate of change of velocity. Which car has a velocity that changes?</li><li>Remember that a velocity includes its direction.</li></ol>
+      <div class="solution"><p>Only the car on the bend has a velocity that changes, because its direction changes. The other two have a constant velocity.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>4. The acceleration points to the centre</h2>
+    <p><b>An example first.</b> A stone whirled on a string moves at 4 metres per second on a circle of radius 2 metres. The size of its acceleration is {m:frac(v^2, r)=frac(4^2, 2)=8} metres per second squared, towards the centre. Its angular speed is {m:omega=frac(v, r)=frac(4, 2)=2} radians per second, and {m:r omega^2=2*2^2=8} gives the same acceleration.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a particle going round a circle of radius {m:r} at constant speed {m:v}, with angular speed {m:omega}, has an acceleration of size</p>
+      <p>{md:a=frac(v^2, r)=r omega^2}</p>
+      <ul class="tick">
+        <li>Its direction is always towards the centre of the circle, at a right angle to the velocity.</li>
+        <li>The two forms are the same, because {m:v=r omega}. Use {m:frac(v^2, r)} when you know the speed and {m:r omega^2} when you know the angular speed.</li>
+        <li>A bigger speed makes the acceleration much bigger: doubling {m:v} multiplies it by 4. A smaller circle also makes it bigger.</li>
+        <li>This is an acceleration, not a force. The next lesson finds the force that gives it.</li>
+        <li>The reason is under &ldquo;Why the size is {m:frac(v^2, r)}&rdquo; in &ldquo;Why it works&rdquo;.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:circular-motion-acceleration}<figcaption>The acceleration is the dotted arrow. It points from the particle to the centre, not along the velocity.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a car on a roundabout</h3>
+      <p>A car goes round a roundabout of radius 15 m at a steady 27 km h<sup>&minus;1</sup>. Find its acceleration.</p>
+      <ol class="steps"><li>27 kilometres per hour is {m:frac(27, 3.6)=7.5} metres per second.</li><li>{m:a=frac(v^2, r)=frac(7.5^2, 15)=3.75} metres per second squared, towards the centre of the roundabout.</li></ol>
+      <p>The speed must be in metres per second, not kilometres per hour.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the edge of a CD</h3>
+      <p>A point on the edge of a CD, radius 0.06 m, turns at 50 radians per second. Find its acceleration.</p>
+      <ol class="steps"><li>The angular speed is given, so use {m:a=r omega^2}.</li><li>{m:a=0.06*50^2=150} metres per second squared, towards the centre.</li></ol>
+      <p>The point is only moving at 3 metres per second, but its acceleration is far greater than that of gravity.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A lorry takes a bend of radius 40 m at a steady 12 m s<sup>&minus;1</sup>. Find its acceleration.</p>
+      <ol class="steps"><li>The speed is given, so use {m:a=frac(v^2, r)}. The square of the speed is {m:12^2=}<span class="blank" data-answers="144">___</span>.</li><li>{m:a=frac(144, 40)=}<span class="blank" data-answers="3.6">___</span> metres per second squared, towards the centre of the bend.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:12^2=144} and {m:a=frac(144, 40)=3.6} metres per second squared, towards the centre of the bend.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the acceleration towards the centre</h2>
+    <div class="q" data-answers="1.25" data-mode="value">
+      <p class="qtext">A train takes a curve of radius 500 metres at a steady 25 metres per second. Find the size of its acceleration, in metres per second squared. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The speed and the radius are given, so use {m:frac(v^2, r)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.05">That is the speed divided by the radius, which is the angular speed. The acceleration is the speed squared divided by the radius.</li>
+      </ul>
+      <div class="solution"><p>{m:a=frac(v^2, r)=frac(25^2, 500)=1.25} metres per second squared.</p></div>
+    </div>
+    <div class="q" data-answers="20" data-mode="value">
+      <p class="qtext">An ice skater spins with her hand 0.8 metres from the axis, at an angular speed of 5 radians per second. Find the acceleration of her hand, in metres per second squared. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The angular speed is given, so use {m:r omega^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That is the speed, {m:r omega}. The acceleration is {m:r omega^2}, with the angular speed squared.</li>
+        <li data-if="16">That squares the speed {m:r omega}. The acceleration is {m:r omega^2}: only the angular speed is squared.</li>
+      </ul>
+      <div class="solution"><p>{m:a=r omega^2=0.8*5^2=20} metres per second squared.</p></div>
+    </div>
+    <div class="q" data-answers="90" data-mode="value">
+      <p class="qtext">The basket of a salad spinner has radius 0.1 metres and turns at 30 radians per second. Find the acceleration of a point on its edge, in metres per second squared. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Square the angular speed, then multiply by the radius.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is the speed, {m:r omega}. The acceleration is {m:r omega^2}, with the angular speed squared.</li>
+        <li data-if="9">That squares the speed {m:r omega}. The acceleration is {m:r omega^2}: only the angular speed is squared.</li>
+      </ul>
+      <div class="solution"><p>{m:a=r omega^2=0.1*30^2=90} metres per second squared.</p></div>
+    </div>
+    <div class="q" data-answers="22.5" data-mode="value">
+      <p class="qtext">A bobsleigh goes round a curve at a steady 30 metres per second, with an acceleration of 40 metres per second squared towards the centre. Find the radius of the curve, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write {m:a=frac(v^2, r)} with the numbers you know.</li><li>Solve for {m:r}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0444">That is {m:frac(a, v^2)}. The radius is the speed squared divided by the acceleration.</li>
+        <li data-if="36000">That multiplies the speed squared by the acceleration. The radius is the speed squared divided by the acceleration.</li>
+      </ul>
+      <div class="solution"><p>{m:40=frac(30^2, r)}, so {m:r=frac(900, 40)=22.5} metres.</p></div>
+    </div>
+    <div class="q" data-answers="15" data-mode="value">
+      <p class="qtext">A cyclist takes a track bend of radius 25 metres with an acceleration of 9 metres per second squared towards the centre. Find her speed, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write {m:a=frac(v^2, r)} with the numbers you know.</li><li>Solve for {m:v^2}, then take the square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="225">That is {m:v^2}. Take the square root to find the speed.</li>
+        <li data-if="0.36">That is the acceleration divided by the radius, which is {m:omega^2}. The speed squared is the acceleration times the radius.</li>
+      </ul>
+      <div class="solution"><p>{m:9=frac(v^2, 25)}, so {m:v^2=225} and {m:v=sqrt(225)=15} metres per second.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A car goes round a bend at a steady speed. The driver takes a second bend of half the radius at the same speed. What happens to the size of the acceleration?</p>
+      <ul class="options">
+        <li data-correct>It doubles</li>
+        <li data-why="The radius is in the denominator of v squared over r, so a smaller radius gives a larger acceleration, not a smaller one.">It halves</li>
+        <li data-why="The acceleration would be four times as large if the speed doubled. Halving the radius only doubles it.">It becomes four times as large</li>
+        <li data-why="The speed is the same, but the radius is not, and the radius is in the formula.">It stays the same</li>
+      </ul>
+      <ol class="ladder"><li>Write {m:a=frac(v^2, r)}. Which letter changes?</li><li>What happens to a fraction when its denominator is halved?</li></ol>
+      <div class="solution"><p>With the same {m:v}, halving {m:r} doubles {m:frac(v^2, r)}.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <div class="key just-enough">
+      <p><b>Just enough of limiting friction.</b> A friction force between two rough surfaces can be any size up to a greatest value {m:mu R}, where {m:R} is the normal reaction and {m:mu} is the coefficient of friction. When the body is on the point of sliding, the friction is at that greatest value, {m:F=mu R}, and it acts against the way the body would slide. With {m:mu=0.5} and {m:R=30} newtons, the friction is at most 15 newtons. The full lesson is <a href="../a-level-mechanics/friction.html">Friction</a>.</p>
+    </div>
+    <h2>5. The force that keeps it turning</h2>
+    <p><b>An example first.</b> A ball of mass 0.4 kg is joined by a light string of length 0.5 m to a fixed point on a smooth horizontal table, and moves in a circle at 3 metres per second. Its acceleration is {m:frac(v^2, r)=frac(3^2, 0.5)=18} metres per second squared, towards the centre. By Newton&rsquo;s second law the resultant force is mass times acceleration, {m:0.4*18=7.2} newtons, towards the centre. The weight and the normal reaction of the table cancel, so the only other force is the tension, and {m:T=7.2} N.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the resultant force on a particle going round a circle at constant speed is towards the centre, and its size is the mass times the acceleration:</p>
+      <p>{md:"resultant force"=m a=frac(m v^2, r)=m r omega^2}</p>
+      <ul class="tick">
+        <li>Find the real forces first: a tension, a friction force, a normal reaction, a weight. Draw only those. Then add up the parts of them along the radius, towards the centre, and equate the sum to {m:frac(m v^2, r)} or {m:m r omega^2}.</li>
+        <li>Never draw an extra outward force, and never draw {m:frac(m v^2, r)} as a force. It is the size of the resultant of the real forces, not another one.</li>
+        <li>The words &ldquo;centripetal force&rdquo; name that resultant. They do not mean a new kind of force.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:circular-motion-string}<figcaption>A ball on a string on a smooth table, seen from above. The tension is the only force in the plane of the table, and it points to the centre. The dotted arrow is the acceleration.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a block on a string</h3>
+      <p>A block of mass 0.25 kg is joined by a light inextensible string of length 0.8 m to a fixed point on a smooth horizontal table. It moves in a circle at 4 m s<sup>&minus;1</sup>. Find the tension in the string.</p>
+      <ol class="steps"><li>The only horizontal force is the tension, towards the centre, so {m:T=frac(m v^2, r)}.</li><li>{m:T=frac(0.25*4^2, 0.8)=5} N.</li></ol>
+      <p>The weight and the normal reaction cancel, because the block does not move up or down.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a disc with a given angular speed</h3>
+      <p>A disc of mass 0.6 kg moves in a circle of radius 0.9 m on a smooth horizontal table, held by a light inextensible string, with an angular speed of 5 rad s<sup>&minus;1</sup>. Find the tension in the string.</p>
+      <ol class="steps"><li>The angular speed is given, so use {m:T=m r omega^2}.</li><li>{m:T=0.6*0.9*5^2=13.5} N.</li></ol>
+      <p>Doubling the angular speed would multiply the tension by 4.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A model aeroplane of mass 1.5 kg flies in a horizontal circle of radius 12 m at a steady 18 m s<sup>&minus;1</sup>, on a light inextensible line that is horizontal. Find the tension in the line.</p>
+      <ol class="steps"><li>The tension is the only horizontal force, so {m:T=frac(m v^2, r)}. The square of the speed is {m:18^2=}<span class="blank" data-answers="324">___</span>.</li><li>{m:T=frac(1.5*324, 12)=}<span class="blank" data-answers="40.5">___</span> N.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:18^2=324} and {m:T=frac(1.5*324, 12)=40.5} N.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the force that keeps it turning</h2>
+    <div class="q" data-answers="125" data-mode="value">
+      <p class="qtext">A skater of mass 60 kilograms is tied to a post by a light inextensible rope and goes round it on smooth ice at 2.5 metres per second, on a circle of radius 3 metres. Find the tension in the rope, in newtons. Give the answer exactly. Type the number only.</p>
+      <figure class="qfig-lg">{fig:circular-motion-q-skater}</figure>
+      <ol class="ladder"><li>The tension is the only force in the plane of the ice.</li><li>It equals the mass times the acceleration towards the centre.</li></ol>
+      <ul class="wrong">
+        <li data-if="375">That leaves out the radius. The tension is {m:frac(m v^2, r)}: divide by the radius.</li>
+        <li data-if="50">That uses {m:v} instead of {m:v^2}. The acceleration is the speed squared divided by the radius.</li>
+      </ul>
+      <div class="solution"><p>{m:T=frac(m v^2, r)=frac(60*2.5^2, 3)=125} N.</p></div>
+    </div>
+    <div class="q" data-answers="6.4" data-mode="value">
+      <p class="qtext">A puck of mass 0.2 kilograms is joined by a light inextensible string to a pin on a smooth air-hockey table. It goes round the pin on a circle of radius 0.5 metres with an angular speed of 8 radians per second. Find the tension in the string, in newtons. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The angular speed is given, so the acceleration is {m:r omega^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.8">That multiplies by the angular speed once. The angular speed is squared in {m:m r omega^2}.</li>
+        <li data-if="25.6">That uses {m:frac(m omega^2, r)}, which puts the angular speed where the speed should be. With the angular speed the force is {m:m r omega^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:T=m r omega^2=0.2*0.5*8^2=6.4} N.</p></div>
+    </div>
+    <div class="q" data-answers="1600" data-mode="value">
+      <p class="qtext">A motorcycle and rider of total mass 250 kilograms take a bend of radius 40 metres at a steady 16 metres per second. Find the size of the resultant force on them, in newtons. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The resultant force equals the mass times the acceleration towards the centre.</li></ol>
+      <ul class="wrong">
+        <li data-if="100">That leaves out the square of the speed. The resultant force is {m:frac(m v^2, r)}.</li>
+        <li data-if="64000">That multiplies by the square of the speed but does not divide by the radius.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(m v^2, r)=frac(250*16^2, 40)=1600} N.</p></div>
+    </div>
+    <div class="q" data-answers="0.75" data-mode="value">
+      <p class="qtext">A toy of unknown mass is tied to a table leg by a light inextensible string 1.5 metres long, and runs round the leg on a smooth floor at 3 metres per second. The tension in the string is 4.5 newtons. Find the mass of the toy, in kilograms. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write {m:T=frac(m v^2, r)} with the numbers you know.</li><li>Solve for {m:m}.</li></ol>
+      <ul class="wrong">
+        <li data-if="27">That multiplies the tension by the speed squared and divides by the radius, which is the wrong way round. The mass is {m:frac(T r, v^2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:4.5=frac(m*3^2, 1.5)}, so {m:9 m=6.75} and {m:m=0.75} kilograms.</p></div>
+    </div>
+    <div class="q" data-answers="23.7" data-mode="value">
+      <p class="qtext">A bead of mass 0.2 kilograms is tied to a peg by a light inextensible string of length 0.75 metres. It goes round the peg on a smooth table at 120 revolutions per minute. Find the tension in the string, in newtons. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Change the revolutions per minute to radians per second first.</li><li>Then use {m:m r omega^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2160">That uses 120 as radians per second. It is revolutions per minute, so change it first.</li>
+        <li data-if="1.88">That does not square the angular speed. The tension is {m:m r omega^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:omega=frac(120, 60)*2 pi=12.566} radians per second, and {m:T=m r omega^2=0.2*0.75*12.566^2=23.69} N, which is 23.7 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A particle goes round a circle on a smooth horizontal table, joined to the centre by a light string. Which statement about the forces on it is correct?</p>
+      <ul class="options">
+        <li data-correct>The tension is the only force in the plane of the table, and it acts towards the centre</li>
+        <li data-why="If an outward force balanced the tension, the resultant would be zero and the particle would travel in a straight line. The tension alone is the resultant, and it gives the acceleration.">The tension is balanced by an equal force acting outwards</li>
+        <li data-why="The velocity is along the tangent, but there is no force along it, because the speed is not changing. A force along the tangent would change the speed.">There is a force along the tangent, in the direction of motion, to keep it moving</li>
+      </ul>
+      <ol class="ladder"><li>What would a force along the tangent do to the speed?</li><li>If the forces balanced, what would the particle do?</li></ol>
+      <div class="solution"><p>The tension is the one real force in the plane of the table. It is the resultant, so it points towards the centre and gives the acceleration.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>6. What provides the force?</h2>
+    <p><b>An example first.</b> A box of mass 8 kg rests on a baggage carousel 2 m from the centre, and the carousel turns at 0.9 radians per second. The box goes round the circle, so a force of {m:m r omega^2=8*2*0.9^2=12.96} newtons must act on it towards the centre. There is no string. The only force with a horizontal part that the surface can give is friction, so friction provides it: {m:F=12.96} N.</p>
+    <div class="key">
+      <p><b>Key idea:</b> to find the force that keeps a body going round, ask which real force points towards the centre.</p>
+      <ul class="tick">
+        <li>A string or rope: the tension. A surface the body rests on: friction. A wall the body presses against: the normal reaction of the wall. In each case that force, with any others along the radius, is the resultant {m:m r omega^2}.</li>
+        <li>For a body on a turning rough surface, the friction acts towards the centre. It is what stops the body sliding outwards, in the direction it would move without it.</li>
+        <li>Friction cannot be as large as you like. The most it can be is {m:mu R}, and on a horizontal surface {m:R=m g}, so {m:F} is at most {m:mu m g}. The body slips if the friction needed, {m:m r omega^2}, is more than that.</li>
+        <li>The mass appears on both sides, so it cancels: the body slips when {m:r omega^2} is more than {m:mu g}. A heavier body does not slip any sooner.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:circular-motion-friction}<figcaption>A box on a turning platform, seen from above. Friction is the force towards the centre, and it gives the acceleration.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: will the coin slip?</h3>
+      <p>A coin of mass 0.01 kg rests on a turntable, 0.12 m from the centre, and the turntable turns at 5 rad s<sup>&minus;1</sup>. The coefficient of friction between the coin and the turntable is 0.4. Will the coin slip?</p>
+      <ol class="steps"><li>The friction needed to keep the coin going round is {m:F=m r omega^2=0.01*0.12*5^2=0.03} N.</li><li>The most friction there can be is {m:mu m g=0.4*0.01*9.8=0.0392} N.</li><li>The friction needed is less than the most there can be, so the coin does not slip.</li></ol>
+      <p>At a bigger angular speed the friction needed would grow as the square of it, and the coin would slip once it passed 0.0392 N.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the greatest angular speed</h3>
+      <p>A button rests on the turntable of a microwave oven, 0.2 m from the centre. The coefficient of friction is 0.35. Find the greatest angular speed of the turntable for which the button does not slip, to 3 significant figures.</p>
+      <ol class="steps"><li>At the greatest angular speed the friction is at its limit: {m:mu m g=m r omega^2}.</li><li>The mass cancels: {m:omega^2=frac(mu g, r)=frac(0.35*9.8, 0.2)=17.15}.</li><li>{m:omega=sqrt(17.15)=4.141} radians per second, which is 4.14 to 3 significant figures.</li></ol>
+      <p>A faster turn than that makes the friction needed greater than the most there can be, and the button slips.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A brick rests on a rotating platform in a factory, 1.5 m from the centre. The coefficient of friction is 0.3. Find the greatest angular speed for which the brick does not slip.</p>
+      <ol class="steps"><li>At the limit, {m:mu m g=m r omega^2}, so {m:omega^2=frac(mu g, r)}. First {m:mu g=0.3*9.8=}<span class="blank" data-answers="2.94">___</span>.</li><li>{m:omega^2=frac(2.94, 1.5)=}<span class="blank" data-answers="1.96">___</span>.</li><li>{m:omega=sqrt(1.96)=}<span class="blank" data-answers="1.4">___</span> radians per second.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:0.3*9.8=2.94}, {m:omega^2=frac(2.94, 1.5)=1.96} and {m:omega=1.4} radians per second.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: what provides the force</h2>
+    <div class="q" data-answers="5.42" data-mode="value">
+      <p class="qtext">A mug of mass 0.3 kilograms rests on a lazy Susan, 0.2 metres from the centre. The coefficient of friction between the mug and the lazy Susan is 0.6. Find the greatest angular speed for which the mug does not slip, in radians per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>At the greatest angular speed the friction is at its limit, {m:mu m g}.</li><li>Equate it to {m:m r omega^2}, and the mass cancels.</li></ol>
+      <ul class="wrong">
+        <li data-if="29.4">That is {m:omega^2}. Take the square root to find the angular speed.</li>
+      </ul>
+      <div class="solution"><p>{m:mu m g=m r omega^2}, so {m:omega^2=frac(mu g, r)=frac(0.6*9.8, 0.2)=29.4} and {m:omega=5.422} radians per second, which is 5.42 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="2464" data-mode="value">
+      <p class="qtext">At a fairground ride, a person of mass 55 kilograms stands against the vertical wall of a cylinder of radius 2.8 metres, which turns at 4 radians per second. Find the normal reaction of the wall on the person, in newtons. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The wall is the only thing pushing the person horizontally.</li><li>That normal reaction is the resultant towards the centre.</li></ol>
+      <ul class="wrong">
+        <li data-if="616">That does not square the angular speed. The resultant force is {m:m r omega^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:R=m r omega^2=55*2.8*4^2=2464} N.</p></div>
+    </div>
+    <div class="q" data-answers="0.514" data-mode="value">
+      <p class="qtext">A cup rests on a rotating tray, 0.14 metres from the centre. It starts to slip when the tray turns faster than 6 radians per second. Find the coefficient of friction between the cup and the tray. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>At the angular speed where it starts to slip, the friction is at its limit, {m:mu m g}.</li><li>Equate it to {m:m r omega^2} and solve for {m:mu}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0857">That does not square the angular speed. The friction needed is {m:m r omega^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:mu m g=m r omega^2}, so {m:mu=frac(r omega^2, g)=frac(0.14*6^2, 9.8)=0.5143}, which is 0.514 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="3.06" data-mode="value">
+      <p class="qtext">A suitcase rests on the turning platform of a sorting machine. The coefficient of friction is 0.45, and the platform turns at 1.2 radians per second. Find the greatest distance from the axis at which the suitcase does not slip, in metres. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>At the greatest distance the friction is at its limit, {m:mu m g}.</li><li>Equate it to {m:m r omega^2} and solve for {m:r}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.327">That is {m:frac(omega^2, mu g)}, which is the radius upside down. The greatest radius is {m:frac(mu g, omega^2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:mu m g=m r omega^2}, so {m:r=frac(mu g, omega^2)=frac(0.45*9.8, 1.2^2)=3.0625} metres, which is 3.06 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A coin rests on a turntable that turns at a steady rate. Which force provides the resultant force towards the centre?</p>
+      <ul class="options">
+        <li data-correct>The friction force of the turntable on the coin</li>
+        <li data-why="The weight is vertical. It has no part towards the centre of the circle.">The weight of the coin</li>
+        <li data-why="The normal reaction is vertical too, and cancels the weight. It has no part towards the centre.">The normal reaction of the turntable on the coin</li>
+        <li data-why="There is no such force. If there were an outward force, the resultant could not point to the centre.">An outward force on the coin</li>
+      </ul>
+      <ol class="ladder"><li>Which forces act on the coin? Which of them are horizontal?</li><li>Which horizontal force can a rough surface give?</li></ol>
+      <div class="solution"><p>The weight and the normal reaction are vertical and cancel. The only horizontal force is the friction, and it points to the centre.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The mass of the coin on the turntable is doubled. How does the greatest angular speed at which it does not slip change?</p>
+      <ul class="options">
+        <li data-correct>It stays the same</li>
+        <li data-why="The friction available doubles with the mass, but so does the force needed. The mass cancels.">It becomes smaller</li>
+        <li data-why="The friction available doubles, but so does the force needed. The mass cancels, so a heavier coin does not slip later.">It becomes larger</li>
+      </ul>
+      <ol class="ladder"><li>Write the friction needed, {m:m r omega^2}, and the most friction there can be, {m:mu m g}.</li><li>Does the mass cancel when you equate them?</li></ol>
+      <div class="solution"><p>{m:m r omega^2=mu m g} has {m:m} on both sides, so {m:omega^2=frac(mu g, r)} does not depend on the mass.</p></div>
+    </div>
+  </div>
+</section>
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the greatest tension back to the greatest speed</h2>
+    <p>So far you have started with the circle and the speed and found the acceleration or the force. Now turn it round.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the radius, the speed or angular speed and the mass, find the acceleration, the tension or the friction needed.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the greatest tension a string can bear, find the greatest speed. From the force or the acceleration and the speed, find the radius. From the force, find the angular speed or the coefficient of friction.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> write the equation with the unknown in it, and solve it for that one thing.</p>
+      <ul class="tick">
+        <li>A string that breaks at a tension of {m:T_max} has a greatest speed, found from {m:T_max=frac(m v^2, r)}. A speed any greater needs more than {m:T_max}.</li>
+        <li>For the radius, {m:r=frac(v^2, a)}. For the angular speed, {m:omega^2=frac(T, m r)}.</li>
+        <li>For friction at its limit, {m:mu m g} equals the force needed, so {m:mu=frac(v^2, g r)} for a body going round at speed {m:v}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the greatest speed</h3>
+      <p>A light inextensible string can bear a tension of at most 45 N. A particle of mass 0.5 kg is joined to a fixed point on a smooth horizontal table by a string of length 0.9 m, and goes round in a circle. Find the greatest speed it can have without the string breaking.</p>
+      <ol class="steps"><li>At the greatest speed the tension is 45 N, so {m:45=frac(m v^2, r)=frac(0.5 v^2, 0.9)}.</li><li>{m:v^2=frac(45*0.9, 0.5)=81}, so {m:v=9} metres per second.</li></ol>
+      <p>A greater speed needs a tension greater than 45 N, so the string would break.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the radius</h3>
+      <p>A car going at a steady 18 m s<sup>&minus;1</sup> has an acceleration of 4.5 m s<sup>&minus;2</sup> towards the centre. Find the radius of the circle.</p>
+      <ol class="steps"><li>{m:a=frac(v^2, r)}, so {m:r=frac(v^2, a)}.</li><li>{m:r=frac(18^2, 4.5)=72} metres.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the angular speed from the tension</h3>
+      <p>A particle of mass 0.3 kg moves on a smooth horizontal table in a circle of radius 0.5 m, joined to the centre by a light inextensible string. The tension is 12 N. Find the angular speed, to 3 significant figures.</p>
+      <ol class="steps"><li>{m:T=m r omega^2}, so {m:12=0.3*0.5*omega^2}.</li><li>{m:omega^2=frac(12, 0.15)=80}, and {m:omega=sqrt(80)=8.944} radians per second, which is 8.94 to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A car of mass 800 kg goes round a bend at a steady 12 m s<sup>&minus;1</sup>. The resultant force on it towards the centre is 2400 N. Find the radius of the bend.</p>
+      <ol class="steps"><li>The acceleration is the force divided by the mass: {m:a=frac(2400, 800)=}<span class="blank" data-answers="3">___</span> metres per second squared.</li><li>{m:r=frac(v^2, a)=frac(144, 3)=}<span class="blank" data-answers="48">___</span> metres.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:a=frac(2400, 800)=3}, so {m:r=frac(12^2, 3)=48} metres.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">A model hovercraft of mass 0.5 kilograms is tied to a post by a light inextensible string 0.4 metres long, and goes round it on a smooth pond. The string breaks if the tension is more than 20 newtons. Find the greatest speed of the hovercraft, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>At the greatest speed the tension is 20, the largest the string can bear.</li><li>Write {m:T=frac(m v^2, r)}, solve for {m:v^2}, then take the square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="16">That is {m:v^2}. Take the square root to find the speed.</li>
+      </ul>
+      <div class="solution"><p>{m:20=frac(0.5 v^2, 0.4)}, so {m:v^2=frac(20*0.4, 0.5)=16} and {m:v=4} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">A cyclist and bicycle of total mass 75 kilograms go round a bend at a steady 8 metres per second. The resultant force on them towards the centre is 480 newtons. Find the radius of the bend, in metres. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the acceleration from the force and the mass.</li><li>Then use {m:r=frac(v^2, a)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.1">That is the acceleration divided by the speed squared. The radius is the speed squared divided by the acceleration.</li>
+      </ul>
+      <div class="solution"><p>{m:a=frac(480, 75)=6.4}, and {m:r=frac(v^2, a)=frac(8^2, 6.4)=10} metres.</p></div>
+    </div>
+    <div class="q" data-answers="7.75" data-mode="value">
+      <p class="qtext">A toy boat of mass 0.15 kilograms is joined by a light inextensible string of length 0.6 metres to a post in a pond, and goes round the post. The tension in the string is 5.4 newtons. Find the angular speed of the boat, in radians per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Write {m:T=m r omega^2} with the numbers you know.</li><li>Solve for {m:omega^2}, then take the square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="60">That is {m:omega^2}. Take the square root to find the angular speed.</li>
+      </ul>
+      <div class="solution"><p>{m:5.4=0.15*0.6*omega^2}, so {m:omega^2=frac(5.4, 0.09)=60} and {m:omega=7.746} radians per second, which is 7.75 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="0.383" data-mode="value">
+      <p class="qtext">A car goes round a level bend of radius 60 metres at the greatest speed, 15 metres per second, at which it does not skid. Find the coefficient of friction between the tyres and the road. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>At the greatest speed the friction is at its limit, {m:mu m g}.</li><li>Equate it to {m:frac(m v^2, r)}, and the mass cancels.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.61">That is {m:frac(g r, v^2)}, which is upside down. The coefficient of friction is {m:frac(v^2, g r)}.</li>
+      </ul>
+      <div class="solution"><p>{m:mu m g=frac(m v^2, r)}, so {m:mu=frac(v^2, g r)=frac(15^2, 9.8*60)=0.3827}, which is 0.383 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="0.5" data-mode="value">
+      <p class="qtext">A parcel is on a turning disc, 0.8 metres from the axis. The disc turns at 2 radians per second, and the friction force on the parcel is 1.6 newtons. Find the mass of the parcel, in kilograms. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The friction is the resultant force towards the centre.</li><li>Write {m:F=m r omega^2} with the numbers you know, and solve for {m:m}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That does not square the angular speed. The friction is {m:m r omega^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:1.6=m*0.8*2^2=3.2 m}, so {m:m=0.5} kilograms.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ali says:</b> a disc of diameter 0.8 m turns at 5 rad s<sup>&minus;1</sup>. He works out the speed of a point on its edge as {m:v=0.8*5=4} metres per second. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The radius is half the diameter, 0.4 m, so the speed is {m:0.4*5=2} metres per second</li>
+        <li data-why="The angular speed is already in radians per second, which is what the formula needs. The slip is the radius.">The angular speed should have been changed to revolutions per minute</li>
+        <li data-why="Speed is radius times angular speed. The angular speed is not squared when finding a speed. The slip is the radius.">The angular speed should have been squared</li>
+      </ul>
+      <ol class="ladder"><li>Which length does {m:v=r omega} need: the radius or the diameter?</li><li>What is the radius of a disc of diameter 0.8 m?</li></ol>
+      <div class="solution"><p>The radius is {m:frac(0.8, 2)=0.4}, so {m:v=0.4*5=2} metres per second.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Beth says:</b> a car goes round a bend at a steady 20 m s<sup>&minus;1</sup>, so its speed does not change and its acceleration is zero. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The velocity changes, because its direction changes, so there is an acceleration towards the centre of the bend</li>
+        <li data-why="A constant speed means no acceleration along the direction of motion. A velocity has a direction as well, and that changes.">Nothing: a constant speed always means zero acceleration</li>
+        <li data-why="The acceleration is not along the motion. It is at a right angle to it, towards the centre, because that is the direction the velocity is turning.">The acceleration is along the direction of motion, and is large</li>
+      </ul>
+      <ol class="ladder"><li>What does the acceleration measure: the change in speed, or the change in velocity?</li><li>Does the direction of the car&rsquo;s velocity change on a bend?</li></ol>
+      <div class="solution"><p>The speed is constant but the velocity is not. The acceleration is {m:frac(v^2, r)} towards the centre.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Chen says:</b> a stone is whirled on a string on a smooth table. He says there must be an outward force on the stone equal to the tension, so the forces balance. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>If the forces balanced, the stone would move in a straight line. The tension alone is the resultant force, towards the centre</li>
+        <li data-why="A force that balanced the tension would leave no resultant, so no acceleration, and the stone would not go round a circle. No such outward force acts on the stone.">Nothing: the forces on a body going round a circle balance</li>
+        <li data-why="The string pulls the stone towards the centre, and it does so whatever the weight. Both the weight and the reaction are vertical and balance each other.">The tension should have been drawn along the tangent</li>
+      </ul>
+      <ol class="ladder"><li>What does the stone do when the resultant force on it is zero?</li><li>Which one real force acts on it in the plane of the table?</li></ol>
+      <div class="solution"><p>A zero resultant would give a straight line. The stone goes round a circle, so the tension is an unbalanced force towards the centre.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="81.4" data-mode="value">
+      <p class="qtext">A reflector on the rim of a bicycle wheel of radius 0.33 metres goes round at 150 revolutions per minute. Find its acceleration relative to the centre of the wheel, in metres per second squared. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Change the revolutions per minute to radians per second.</li><li>Then use {m:r omega^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5.18">That does not square the angular speed. The acceleration is {m:r omega^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:omega=frac(150, 60)*2 pi=15.708} radians per second, and {m:a=r omega^2=0.33*15.708^2=81.42} metres per second squared, which is 81.4 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="463" data-mode="value">
+      <p class="qtext">The Earth turns once in 24 hours. A point on the equator is 6370 kilometres from the Earth&rsquo;s axis. Find its speed, in metres per second, as the Earth turns. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Change the period to seconds and the radius to metres.</li><li>The speed is the distance round the circle divided by the time, or {m:r omega}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1670">That is the speed in kilometres per hour. Change it to metres per second.</li>
+      </ul>
+      <div class="solution"><p>{m:omega=frac(2 pi, 24*3600)=7.272*10^(-5)} radians per second, and {m:v=r omega=6.37*10^6*7.272*10^(-5)=463.2} metres per second, which is 463 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="224" data-mode="value">
+      <p class="qtext">A laboratory centrifuge has a tube 0.1 metres from its axis. The acceleration of the tube is to be 5000 metres per second squared. Find the angular speed needed, in radians per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Write {m:a=r omega^2} with the numbers you know.</li><li>Solve for {m:omega^2}, then take the square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="50000">That is {m:omega^2}. Take the square root to find the angular speed.</li>
+      </ul>
+      <div class="solution"><p>{m:5000=0.1*omega^2}, so {m:omega^2=50000} and {m:omega=223.6} radians per second, which is 224 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="252" data-mode="value">
+      <p class="qtext">A man of mass 70 kilograms stands on a rotating stage 2.5 metres from the centre. The stage turns at 1.2 radians per second. Find the size of the friction force on his shoes, in newtons. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The friction is the resultant force towards the centre.</li><li>It equals the mass times the acceleration, {m:r omega^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="210">That does not square the angular speed. The friction is {m:m r omega^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:F=m r omega^2=70*2.5*1.2^2=252} N.</p></div>
+    </div>
+    <div class="q" data-answers="9.42" data-mode="value">
+      <p class="qtext">A horse is exercised on a long rope, going round a circle of radius 6 metres at a steady 4 metres per second. Find the time it takes to go once round, in seconds. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the distance once round the circle.</li><li>The time is the distance divided by the speed.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.5">That is the radius divided by the speed. The distance once round the circle is {m:2 pi r}.</li>
+      </ul>
+      <div class="solution"><p>{m:t=frac(2 pi r, v)=frac(2 pi*6, 4)=9.4248} seconds, which is 9.42 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A ball is whirled round in a horizontal circle on a string, and the string breaks. In which direction does the ball move afterwards, seen from above?</p>
+      <ul class="options">
+        <li data-correct>Along the tangent, in the direction it was moving at that instant</li>
+        <li data-why="There is no longer a force to turn the ball, so it does not carry on round the circle. With no resultant force it keeps the velocity it had.">Round the circle, at the same radius</li>
+        <li data-why="The ball does not fly straight outwards. With no force on it, it keeps the velocity it had, which was along the tangent.">Straight outwards, along the radius</li>
+      </ul>
+      <ol class="ladder"><li>Which way was the velocity at that instant?</li><li>What happens to a body when the resultant force on it becomes zero?</li></ol>
+      <div class="solution"><p>With the tension gone the resultant force is zero, so the ball keeps its velocity at that instant, which is along the tangent.</p></div>
+    </div>
+  </div>
+</section>
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement. Take g = 9.8 metres per second squared where it is needed, and give answers that use it to 3 significant figures.</p>
+    <h3>Question 1 (7 marks)</h3>
+    <p>A hard-disk platter has radius 0.05 m and turns at 7200 revolutions per minute.</p>
+    <div class="q" data-answers="754" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the angular speed of the platter, in radians per second, to 3 significant figures. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Change the revolutions per minute to revolutions per second.</li><li>Multiply by the angle of one revolution, in radians.</li></ol>
+      <ul class="wrong">
+        <li data-if="7200">That uses the revolutions per minute as radians per second. Change it first.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:omega=frac(7200, 60)*2 pi=753.98} radians per second, which is 754 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(7200, 60)=120} revolutions per second, multiplied by {m:2 pi}</li><li><b>A1</b> for 754</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="37.7" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the speed of a point on the edge of the platter, in metres per second, to 3 significant figures. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The speed is the radius times the angular speed.</li><li>Use the angular speed from part (a), unrounded.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.05">That is the radius. The speed is the radius multiplied by the angular speed.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:v=r omega=0.05*753.98=37.70} metres per second, which is 37.7 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:v=r omega} with {m:r=0.05}</li><li><b>A1</b> for 37.7</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="28400" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the acceleration of a speck of dust on the edge of the platter, in metres per second squared, to 3 significant figures. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The acceleration is directed towards the centre.</li><li>Use {m:frac(v^2, r)} or {m:r omega^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1420">That is the speed squared. Divide it by the radius to find the acceleration.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:a=r omega^2=0.05*753.98^2=28424} metres per second squared, which is 28400 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:a=frac(v^2, r)} or {m:r omega^2}</li><li><b>M1</b> for substituting {m:v=37.70} and {m:r=0.05}, or {m:omega=753.98} radians per second</li><li><b>A1</b> for 28400</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (7 marks)</h3>
+    <p>A light rod OAB turns in a horizontal plane about a vertical axis through O with a constant angular speed of 4 rad s<sup>&minus;1</sup>. Particle A is fixed to the rod at a distance of 0.8 m from O. Particle B, of mass 0.3 kg, is fixed to the rod at a distance of 1.6 m from O.</p>
+    <div class="q" data-answers="6.4" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the speed of B, in metres per second. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The speed is the radius times the angular speed.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.4">That divides the radius by the angular speed. The speed is the radius multiplied by the angular speed.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:v=r omega=1.6*4=6.4} metres per second.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:v=r omega} with {m:r=1.6}</li><li><b>A1</b> for 6.4</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="12.8" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the size of the acceleration of A, in metres per second squared. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The angular speed is the same for every point of the rod.</li><li>Use {m:r omega^2} with the radius of A.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.2">That multiplies the radius by the angular speed, which is the speed. The acceleration is {m:r omega^2}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:a=r omega^2=0.8*4^2=12.8} metres per second squared.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:a=r omega^2} with {m:r=0.8}</li><li><b>A1</b> for 12.8</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="7.68" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] The only horizontal force on B is the force of the rod on it. Find the size of this force, in newtons. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The force of the rod is the resultant force on B, towards O.</li><li>It equals the mass of B times its acceleration.</li></ol>
+      <ul class="wrong">
+        <li data-if="6.4">That is the speed of B. The force is the mass times the acceleration.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:"force"=m r omega^2=0.3*1.6*4^2=7.68} N.</p>
+        <ul class="markscheme"><li><b>M1</b> for the force equal to {m:m a}, with the mass 0.3</li><li><b>M1</b> for {m:a=r omega^2} with {m:r=1.6}</li><li><b>A1</b> for 7.68</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (7 marks)</h3>
+    <p>A satellite of mass 1200 kg goes round the Earth in a circular orbit of radius 6.8 &times; 10<sup>6</sup> m at a constant speed of 7.7 &times; 10<sup>3</sup> m s<sup>&minus;1</sup>.</p>
+    <div class="q" data-answers="5550" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the period of the satellite, in seconds, to 3 significant figures. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>In one period the satellite goes once round the circle.</li><li>The time is the distance divided by the speed.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.00113">That is the speed divided by the radius, which is the angular speed. The period is the distance once round the orbit divided by the speed.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:t=frac(2 pi r, v)=frac(2 pi*6.8*10^6, 7.7*10^3)=5549} seconds, which is 5550 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for the distance for one revolution, {m:2 pi r}</li><li><b>M1</b> for dividing by the speed</li><li><b>A1</b> for 5550</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="8.72" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the size of the acceleration of the satellite, in metres per second squared, to 3 significant figures. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The speed and the radius are given, so use {m:frac(v^2, r)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="59290000">That is the speed squared. Divide it by the radius to find the acceleration.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:a=frac(v^2, r)=frac((7.7*10^3)^2, 6.8*10^6)=8.719} metres per second squared, which is 8.72 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(v^2, r)} with {m:v=7.7*10^3} and {m:r=6.8*10^6}</li><li><b>A1</b> for 8.72</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="10500" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] The only force on the satellite is the force of the Earth&rsquo;s gravity on it. Find the size of this force, in newtons, to 3 significant figures. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>This force is the resultant force on the satellite.</li><li>It equals the mass times the acceleration from part (b).</li></ol>
+      <ul class="wrong">
+        <li data-if="1200">That is the mass. The force is the mass multiplied by the acceleration.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:"force"=m a=1200*8.719=10463} N, which is 10500 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for the force equal to {m:m a}, with the mass 1200</li><li><b>A1</b> for 10500</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (7 marks)</h3>
+    <p>A particle of mass 0.8 kg moves in a horizontal circle of radius 0.5 m on a smooth horizontal table. It is joined to the centre of the circle by a light inextensible string, which breaks if the tension is greater than 40 N.</p>
+    <div class="q" data-answers="5" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the greatest speed at which the particle can go round without the string breaking, in metres per second. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>At the greatest speed the tension has the largest value the string can bear.</li><li>Write {m:T=frac(m v^2, r)}, solve for {m:v^2}, and take the square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="25">That is {m:v^2}. Take the square root to find the speed.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:40=frac(0.8 v^2, 0.5)}, so {m:v^2=frac(40*0.5, 0.8)=25} and {m:v=5} metres per second.</p>
+        <ul class="markscheme"><li><b>M1</b> for the tension equal to {m:frac(m v^2, r)}</li><li><b>M1</b> for substituting a tension of 40 N, {m:m=0.8} and {m:r=0.5}</li><li><b>A1</b> for 5</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="10" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the angular speed of the particle when it moves at this speed, in radians per second. Type the answer exactly, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Use {m:v=r omega}, with the speed from part (a).</li></ol>
+      <ul class="wrong">
+        <li data-if="2.5">That multiplies the speed by the radius. The angular speed is the speed divided by the radius.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:omega=frac(v, r)=frac(5, 0.5)=10} radians per second.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:omega=frac(v, r)}</li><li><b>A1</b> for 10</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="15.7" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find the time the particle takes to make 25 revolutions at this speed, in seconds, to 3 significant figures. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the time for one revolution from the angular speed.</li><li>Then multiply by the number of revolutions.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.628">That is the time for one revolution. Multiply by the number of revolutions.</li>
+      </ul>
+      <div class="solution">
+        <p>One revolution takes {m:frac(2 pi, 10)=0.6283} seconds, so 25 revolutions take {m:25*0.6283=15.71} seconds, which is 15.7 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for the period {m:frac(2 pi, omega)}</li><li><b>A1</b> for 15.7</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Modelling assumptions</h2>
+    <p>Every answer on this page comes from a model: a simplified description of the real situation. Here is what each assumption means, and what changes if it fails.</p>
+    <ul class="tick">
+      <li><b>Particles.</b> Each body is treated as a point with all its mass in one place, so its size and its spin are ignored. A real coin, a real car or a real skater is spread out, and the parts at different distances from the centre move at different speeds.</li>
+      <li><b>Constant speed.</b> Every circle on this page is gone round at a steady speed, so the only acceleration is the one towards the centre. If the speed changes, there is also an acceleration along the tangent, which is met in vertical circles.</li>
+      <li><b>A horizontal circle on a smooth table.</b> The weight and the normal reaction cancel, and nothing slows the particle down. A rough table would add a friction force, and the speed would fall.</li>
+      <li><b>Light inextensible string.</b> The string has no mass and cannot stretch, so the radius stays the same and the tension is the same all along it. A string that stretches would let the radius change.</li>
+      <li><b>Limiting friction.</b> The friction on a body that is not slipping can be anything up to {m:mu R}. The model treats the coefficient of friction as a fixed number. A real surface, wet or dusty, changes it.</li>
+      <li><b>A rigid body.</b> A turntable or a platform does not bend, so every point on it has the same angular speed. A spring or a floppy disc would not.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why {m:v=r omega}.</b> A radian is defined so that the arc of a circle is the radius times the angle, {m:s=r theta}. The angle turned in a time {m:t} is {m:omega t}, so the point travels an arc of {m:r omega t}, and the speed is that distance divided by the time.</li>
+      <li><b>Why the acceleration points to the centre.</b> Draw the velocity at two moments a short time {m:t} apart. They have the same length {m:v}, and they differ in direction by a small angle {m:delta}. The arrow from the end of the first to the end of the second is nearly a piece of a circle of radius {m:v}, so its length is nearly {m:v delta}. It is nearly at a right angle to each velocity, and so it points to the centre.</li>
+      <li><b>Why the size is {m:frac(v^2, r)}.</b> The angle {m:delta} is the angular speed times the time, {m:delta=omega t}. The change in velocity is about {m:v omega t}, so the rate of change, the acceleration, is {m:v omega}. Since {m:omega=frac(v, r)}, this is {m:frac(v^2, r)}, and since {m:v=r omega}, it is also {m:r omega^2}.</li>
+      <li><b>Why there is no outward force.</b> A body with no resultant force keeps its velocity, so it moves in a straight line. To go round a circle, it needs a resultant force towards the centre. A passenger in a turning car feels pushed against the door because the passenger&rsquo;s body is trying to go straight on, and the door pushes it inwards.</li>
+      <li><b>Why the mass cancels for friction.</b> The friction needed is {m:m r omega^2} and the most friction there can be is {m:mu m g}. Both are proportional to the mass, so the mass cancels from the comparison.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Using revolutions per minute as radians per second. Divide by 60 and multiply by {m:2 pi}.</li>
+      <li>Using the diameter in place of the radius.</li>
+      <li>Drawing an outward force, or drawing {m:frac(m v^2, r)} as a force on the diagram, when the only forces are the real ones.</li>
+      <li>Drawing a force along the tangent, in the direction of motion, to keep the body going.</li>
+      <li>Putting {m:omega} into {m:frac(v^2, r)}, or {m:v} into {m:r omega^2}. Use the formula that matches the quantity you have.</li>
+      <li>Saying the acceleration is zero because the speed is constant. The velocity changes direction.</li>
+      <li>Forgetting to square the speed or the angular speed.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Circular motion appears across engineering and physics degrees. You may meet it in dynamics modules on rotating machinery and vehicle handling, in centrifuges in chemical and biomedical engineering, and in physics for orbits and for charged particles in magnetic fields. Many first-year mechanics modules go over it again using vectors and polar coordinates.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="circular-motion">
+      <li><label><input type="checkbox"> change revolutions per minute, or a period, into an angular speed in radians per second</label></li>
+      <li><label><input type="checkbox"> use v = rω to link the speed of a point to its angular speed and radius</label></li>
+      <li><label><input type="checkbox"> explain why a particle at constant speed on a circle is accelerating</label></li>
+      <li><label><input type="checkbox"> find the acceleration towards the centre from v²/r or rω²</label></li>
+      <li><label><input type="checkbox"> find the resultant force towards the centre, and name the real force that provides it</label></li>
+      <li><label><input type="checkbox"> decide whether a body on a turning surface slips, and find the greatest speed before it does</label></li>
+      <li><label><input type="checkbox"> work backwards to a greatest speed, a radius, an angular speed or a coefficient of friction</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the map</a></p>
+  </div>
+</section>
+</main>

@@ -389,10 +389,15 @@ export function forceDiagram({ forces, marks = [], body = 'particle', bodyLabel 
  * is shortened by the same fraction, so a reaction or a part of the weight stays in proportion to the weight.
  * `angleLabel` is the text at the angle mark: a letter such as θ, or "?" for an unknown (the slope is still drawn at
  * `angle`; the default label is the angle in degrees). `bodyLabel` writes a name or mass in the block, such as "A" or "5 kg".
+ * `heightLabel` (default none) draws a vertical dimension line beside the high end of the slope, from the ground to the top,
+ * with this text (a letter such as h, never a value a question asks for); `zeroLevelLabel` (default none) names the ground
+ * line as the zero level of potential energy, in words at its right-hand end.
  */
-export function inclinedPlane({ angle, forces, spreadParallel = false, angleLabel = null, bodyLabel = '', marks = [], id, title, desc }) {
+export function inclinedPlane({ angle, forces, spreadParallel = false, angleLabel = null, bodyLabel = '', marks = [], heightLabel = null, zeroLevelLabel = null, id, title, desc }) {
   requireNumbers('inclinedPlane', { angle });
   if (angleLabel !== null) requireLabel('inclinedPlane', 'the angle', angleLabel);
+  if (heightLabel !== null) requireLabel('inclinedPlane', 'the height', heightLabel);
+  if (zeroLevelLabel !== null) requireLabel('inclinedPlane', 'the zero level', zeroLevelLabel);
   if (!(angle >= 10 && angle <= 75)) throw new Error('inclinedPlane: the angle must be between 10 and 75 degrees');
   const [height, groundY] = [480, 440];
   const footX = angle >= 50 ? 150 : 60; // a steep slope sits further right, so a long reaction and its label stay inside the picture
@@ -413,6 +418,8 @@ export function inclinedPlane({ angle, forces, spreadParallel = false, angleLabe
     hatch,
     `<polyline class="angle-mark" data-corner="right" points="${fmt(cornerX - 26)},${groundY} ${fmt(cornerX - 26)},${groundY - 26} ${fmt(cornerX)},${groundY - 26}"/>`,
     angleMarkSvg(footX, groundY, { from: 0, to: angle, label: angleLabel ?? `${num(angle)}°`, radius: angle < 30 ? 150 : 100 }),
+    heightLabel === null ? '' : `<g class="dimension" data-label="${esc(heightLabel)}"><line class="guide" x1="${fmt(cornerX)}" y1="${fmt(topY)}" x2="${fmt(cornerX + 44)}" y2="${fmt(topY)}"/><line class="axis" x1="${fmt(cornerX + 30)}" y1="${fmt(topY)}" x2="${fmt(cornerX + 30)}" y2="${groundY}"/><line class="tick" x1="${fmt(cornerX + 22)}" y1="${fmt(topY)}" x2="${fmt(cornerX + 38)}" y2="${fmt(topY)}"/><line class="tick" x1="${fmt(cornerX + 22)}" y1="${groundY}" x2="${fmt(cornerX + 38)}" y2="${groundY}"/><text class="svg-t small" x="${fmt(cornerX + 44)}" y="${fmt((topY + groundY) / 2 + 7)}" text-anchor="start">${label(heightLabel)}</text></g>`,
+    zeroLevelLabel === null ? '' : `<g class="zero-level" data-label="${esc(zeroLevelLabel)}"><text class="svg-t small" x="${fmt(cornerX + 52)}" y="${groundY + 7}" text-anchor="start">${label(zeroLevelLabel)}</text></g>`,
     bodySvg(cx, cy, shape, bodyLabel),
     forceArrowsSvg('inclinedPlane', cx, cy, shape, forces, angle, groundY - 14, { spread: spreadParallel, surfaceAngle: angle, avoid: [angleLabelBox(footX, groundY, { from: 0, to: angle, label: angleLabel ?? `${num(angle)}°`, radius: angle < 30 ? 150 : 100 })] }), // an arrow stops short of the ground line
     ...marks.map((mark) => {
@@ -706,6 +713,9 @@ function lineNameSvg(p, name, samples, { labelAt = {}, cls = '' }) {
  * differ by more than colour, and each name sits at the end of its line (`labelAt` { dx, dy, anchor } moves it).
  * Both lines share the axes, so every point of both must lie inside them. `shade` applies to the first line.
  *
+ * `rightMargin` (100 by default) is the room left of the right edge for the horizontal axis's name and unit; give more
+ * when that label is long (a speed in m s^-1).
+ *
  * Reading aids, all off unless asked for:
  *  - `tickHalo: true` draws the tick numbers and mark labels after the line, each on a paper-coloured halo, so a plotted
  *    line never strikes through a number or a label.
@@ -716,7 +726,7 @@ function lineNameSvg(p, name, samples, { labelAt = {}, cls = '' }) {
  *  - a mark's `style`: 'point' (the default, a dot, which also carries data-t and data-y), 'cross' (a small cross, for
  *    a label marker that is not a plotted point) or 'none' (the label alone).
  */
-export function motionGraph({ kind, points, curve, domain, x, y, xName = 't', yName, xUnit = 's', yUnit, shade = null, marks = [], lineLabel = '', labelAt = {}, second = null, tickHalo = false, hideTickLabels = {}, id, title, desc }) {
+export function motionGraph({ kind, points, curve, domain, x, y, xName = 't', yName, xUnit = 's', yUnit, shade = null, marks = [], lineLabel = '', labelAt = {}, second = null, tickHalo = false, hideTickLabels = {}, rightMargin = 100, id, title, desc }) {
   if (!(kind in GRAPH_KINDS)) throw new Error(`motionGraph: kind must be one of ${Object.keys(GRAPH_KINDS).join(', ')}, not "${kind}"`);
   const quantity = yName ?? GRAPH_KINDS[kind].yName;
   const unit = yUnit ?? GRAPH_KINDS[kind].yUnit;
@@ -734,7 +744,7 @@ export function motionGraph({ kind, points, curve, domain, x, y, xName = 't', yN
     if (second.label === lineLabel) throw new Error(`motionGraph: both lines are labelled "${lineLabel}"`);
   }
   const secondSamples = second === null ? null : sampleLine('motionGraph (second line)', second, axes);
-  const p = plane({ xmin, xmax, ymin, ymax, width: WIDTH, height: 440, left: 88, right: 100, top: 56, bottom: 56, grid: false, axes: false, ticks: false });
+  const p = plane({ xmin, xmax, ymin, ymax, width: WIDTH, height: 440, left: 88, right: rightMargin, top: 56, bottom: 56, grid: false, axes: false, ticks: false });
   const [axisY, axisX] = [p.Y(0), p.X(0)];
   p.raw(`<line class="axis" x1="${fmt(p.X(xmin))}" y1="${fmt(axisY)}" x2="${fmt(p.X(xmax))}" y2="${fmt(axisY)}"/><polygon class="arrowhead" points="${fmt(p.X(xmax) + 12)},${fmt(axisY)} ${fmt(p.X(xmax) - 2)},${fmt(axisY - 8)} ${fmt(p.X(xmax) - 2)},${fmt(axisY + 8)}"/>`);
   p.raw(`<line class="axis" x1="${fmt(axisX)}" y1="${fmt(p.Y(ymin))}" x2="${fmt(axisX)}" y2="${fmt(p.Y(ymax))}"/><polygon class="arrowhead" points="${fmt(axisX)},${fmt(p.Y(ymax) - 12)} ${fmt(axisX - 8)},${fmt(p.Y(ymax) + 2)} ${fmt(axisX + 8)},${fmt(p.Y(ymax) + 2)}"/>`);
@@ -983,3 +993,8 @@ export function projectilePath({ speed, angle, height = 0, g = 9.8, labels = {},
   const top = Math.max(0, Math.floor(Math.min(pathTop, speedLabelTop, componentLabelsTop, arrowStartY - ARROWHEAD_HALF_WIDTH, ...wallTops) - PATH_TOP_MARGIN));
   return wrap('projectilePath', { id, title, desc }, WIDTH, groundY + (labels.range ? 100 : 40) + (components && height === 0 && labels.range ? 70 : 0), parts.join(''), extra, '', top);
 }
+
+// The drawing helpers the Further Mechanics figure library (src/book/fmech/figure-lib.mjs) builds on, so its arrows,
+// labels and wrapper are exactly these (the same three arrow styles, the same title and desc checks). Exporting them
+// changes no figure this file draws.
+export const DRAWING_HELPERS = Object.freeze({ fmt, num, esc, wrap, arrowSvg, labelBeyond, keySvg, requireMeta, requireNumbers, requireLabel });

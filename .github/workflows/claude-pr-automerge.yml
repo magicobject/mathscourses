@@ -165,6 +165,10 @@ jobs:
     timeout-minutes: 5
     env:
       GH_REPO: ${{ github.repository }}
+    # The decision, handed to the merge job below. The merge cannot happen in this job: the ruleset "main: gate must
+    # pass" requires this very check to be green, and it is still running here, so GitHub refuses the merge.
+    outputs:
+      action: ${{ steps.decide.outputs.action }}
     steps:
       - name: Fail the gate if any test job did not pass
         id: tests
@@ -280,17 +284,6 @@ jobs:
           echo "action=$action" >> "$GITHUB_OUTPUT"
           echo "reason=$reason" >> "$GITHUB_OUTPUT"
 
-      # A direct merge via gh, not `gh pr merge --auto` — the decision step
-      # above is the gate; there's no branch-protection required-status-check
-      # to defer to here, and we want deletion to happen in the same step.
-      - name: Merge and delete the branch if the decision says so
-        if: steps.decide.outputs.action == 'merge'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-        run: |
-          gh pr merge --squash --delete-branch "$PR_NUMBER"
-
       - name: Leave a note if held for review
         if: steps.decide.outputs.action != 'merge' && steps.tier.outputs.tier != 'gnarly'
         env:
@@ -323,3 +316,21 @@ jobs:
         run: |
           echo "tests: $TESTS_OUTCOME, audit: $AUDIT_OUTCOME"
           exit 1
+
+  # Runs only after the gate check has finished green, so the required check is satisfied when it merges. The
+  # decision is the gate job's; this job adds no judgement of its own. --match-head-commit makes sure that the commit
+  # merged is the one the gate tested, even if someone pushed in between.
+  merge:
+    needs: gate
+    if: ${{ needs.gate.result == 'success' && needs.gate.outputs.action == 'merge' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Merge and delete the branch
+        env:
+          GH_REPO: ${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          gh pr merge --squash --delete-branch --match-head-commit "$HEAD_SHA" "$PR_NUMBER"
