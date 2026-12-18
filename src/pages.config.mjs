@@ -73,6 +73,31 @@ export const PAGES = [
     active: null,
   },
   {
+    // The Big Ideas strand (docs/big-ideas-plan.md): reached from the Introduction page, not from the menu.
+    slug: 'big-ideas',
+    title: 'Big Ideas: Maths Worth Wondering About | Maths Courses',
+    description: 'Short, wonder-led maths pages with no marks and no timers: one good question each, a go for yourself, and the reason the answer has to be true.',
+    active: null,
+  },
+  {
+    slug: 'big-ideas-odd-numbers',
+    title: 'Add Up the Odd Numbers: Why Do You Get Squares? | Maths Courses',
+    description: 'Add 1, then 1 + 3, then 1 + 3 + 5. What pattern appears, and how does a picture of layers show that it never breaks?',
+    active: null,
+  },
+  {
+    slug: 'big-ideas-odd-plus-odd',
+    title: 'Odd Plus Odd: Odd or Even? | Maths Courses',
+    description: 'How can you know a fact about every pair of odd numbers without trying them all? A picture of dots in pairs gives a proof.',
+    active: null,
+  },
+  {
+    slug: 'big-ideas-infinite-primes',
+    title: 'Is There a Biggest Prime Number? | Maths Courses',
+    description: 'Euclid\'s argument that the prime numbers never run out, built up from a clever number and a list of primes.',
+    active: null,
+  },
+  {
     slug: 'privacy',
     title: 'Privacy: What We Keep | Maths Courses',
     description: 'What this site collects, who else handles it, and how long it is kept. The site is designed not to collect personal data.',

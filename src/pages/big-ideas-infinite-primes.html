@@ -1,0 +1,66 @@
+<section class="hero" style="padding:56px 0 48px;">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Big ideas: infinity and proof</span>
+      <h1>Is there a biggest prime number?</h1>
+      <p class="lead">Do the primes ever run out? The answer, and the reason for it, fit on one page, and it is one of the oldest and most beautiful arguments in mathematics. Ages 10 and up.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap" style="max-width:780px;">
+    <p><a href="big-ideas.html">&larr; All the big ideas</a></p>
+
+    <h2>1. Try it</h2>
+    <p>A <b>prime number</b> is a whole number bigger than 1 that has exactly two <b>factors</b> (numbers that divide it exactly): 1 and itself. So 7 is prime, because only 1 and 7 divide it. 8 is not prime, because 2 and 4 divide it too. The first primes are 2, 3, 5, 7, 11, 13, 17 and 19.</p>
+    <p>Which of these are prime? 21, 23, 27, 29, 33.</p>
+    <details class="card">
+      <summary>Check my answers</summary>
+      <p>23 and 29 are prime. 21 = 3 &times; 7, 27 = 3 &times; 9 and 33 = 3 &times; 11, so they are not.</p>
+    </details>
+
+    <h2>2. The question</h2>
+    <p>As the numbers get bigger, primes seem to get rarer, because a bigger number has more smaller primes that might divide it. So maybe they stop, and there is a biggest prime. Or maybe they go on for ever. Nobody can check every number, so how could anyone ever know?</p>
+    <p>About 2,300 years ago, a Greek mathematician called Euclid found a way. It starts with a clever number.</p>
+
+    <h2>3. Make a number that nothing on the list can divide</h2>
+    <p>Take some primes: 2, 3 and 5. Multiply them together and add 1.</p>
+    <p>2 &times; 3 &times; 5 = 30, and 30 + 1 = 31.</p>
+    <p>Now divide 31 by each prime on the list. 31 &divide; 2 leaves 1 over. 31 &divide; 3 leaves 1 over. 31 &divide; 5 leaves 1 over. Why does it <em>always</em> leave 1 over? Because 30 is a multiple of each of them, so adding 1 takes you one step past a multiple.</p>
+    <p>So none of 2, 3 or 5 divides 31. Nothing else smaller can divide it either: the next prime, 7, is already too big, because 7 &times; 7 is more than 31. So 31 is a new prime that was not on the list.</p>
+
+    <h2>4. Does it always give a new prime?</h2>
+    <p>Try the same trick with the list 2, 3, 5, 7, 11 and 13. Multiply them all together and add 1. Then work out 59 &times; 509. What do you notice?</p>
+    <details class="card">
+      <summary>Check what happens</summary>
+      <p>2 &times; 3 &times; 5 &times; 7 &times; 11 &times; 13 = 30030, and adding 1 gives 30031. Also 59 &times; 509 = 30031, so 30031 is <b>not</b> prime.</p>
+      <p>But look at the factors: 59 and 509 are both prime, and neither is on the list 2, 3, 5, 7, 11, 13. The trick did not hand us a new prime directly. It did hand us <em>new primes</em>, in the factors.</p>
+    </details>
+
+    <h2>5. Why it always works</h2>
+    <p>Here is the argument for <em>any</em> list of primes that stops somewhere.</p>
+    <ol>
+      <li>Make the number: multiply every prime on the list together and add 1. Call it <em>N</em>.</li>
+      <li>Every prime on the list divides the product exactly, so dividing <em>N</em> by any of them leaves 1 over. <b>No prime on the list divides <em>N</em>.</b></li>
+      <li>Every whole number bigger than 1 is either a prime or can be broken into smaller factors, and those into smaller ones again, until you reach primes. The factors get smaller each time and cannot go below 2, so this has to stop. So <em>N</em> is a prime, or <em>N</em> has a prime factor.</li>
+      <li>Either way there is a prime that divides <em>N</em> (or is <em>N</em>), and by step 2 it is <b>not</b> on the list.</li>
+    </ol>
+    <p>So whatever list of primes you start with, as long as it stops somewhere, there is a prime that is not on it. No list that stops can hold every prime. <b>The primes go on for ever.</b></p>
+
+    <h2>6. Predict, then check</h2>
+    <p>Use the list 2, 3, 5 and 7. Make <em>N</em>. Without dividing, say what is left over when <em>N</em> is divided by 7, and why. Then decide: does the argument tell you whether <em>N</em> itself is prime?</p>
+    <details class="card">
+      <summary>Check my answers</summary>
+      <p><em>N</em> = 2 &times; 3 &times; 5 &times; 7 + 1 = 211. Dividing 211 by 7 leaves 1 over, because 210 is a multiple of 7. The argument does <b>not</b> say that 211 is prime: it only promises that some prime divides 211 and is not on the list. (In fact 211 is prime, but 30031 shows the argument cannot rely on that.)</p>
+    </details>
+
+    <h2>7. Where next?</h2>
+    <ul>
+      <li><b>Think about it:</b> the argument never says <em>which</em> prime divides <em>N</em>, only that there is one. Why is that enough?</li>
+      <li><b>Try your own:</b> choose a list of primes that does not start at 2, such as 3, 5 and 7. Make <em>N</em> and decide whether the argument still works.</li>
+      <li><b>Wonder about it:</b> some primes come in pairs that sit two apart, like 11 and 13, or 17 and 19. These are called <b>twin primes</b>. Nobody knows whether they go on for ever, even though the primes themselves do. Mathematics still has questions that no one has answered.</li>
+    </ul>
+    <p>It is often written as a <b>proof by contradiction</b>: suppose a complete list existed, and show that this cannot be. The <a href="courses/a-level/proof-contradiction.html">A-level course</a> teaches it step by step, and uses it for this very result and to prove that the square root of 2 is irrational.</p>
+  </div>
+</section>
