@@ -1,18 +1,18 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
-import { ALL_PAGES } from './support/pages';
+import { ALL_PAGES, PAGES_FREE_TO_LINK_TO_COURSES } from './support/pages';
 import { ALEVEL_PAGES, ALEVEL_TOPICS } from './support/alevel-pages';
 
 const PUBLIC = join(__dirname, '..', 'public');
 
 test.describe('the A-level book is public (decision, 9 Dec 2026): linked from the Courses and home pages, indexed, answer keys stay noindex', () => {
-  test('only the Courses page links to it, once, to its home page; the sitemap lists its home page and glossary but no answer key', async ({ page }) => {
+  test('only the Courses page links to it, once, to its home page; the sitemap lists its home page and glossary but no answer key', { tag: '@site-links' }, async ({ page }) => {
     // a-level/ (with the slash), so a link to the Statistics book (a-level-statistics/) is not counted as one to this book
     const toBook = 'a:not([href^="http"])[href*="a-level/"], a:not([href^="http"])[href*="alevel"]';
     for (const sitePage of [...ALL_PAGES, { path: '/404.html' }]) {
       // the Courses page and (the owner's decision, 6 Dec 2026) the home page's course list each link to it once
-      if (['/courses/', '/courses', '/index.html'].includes(sitePage.path)) continue;
+      if (['/courses/', '/courses', '/index.html', ...PAGES_FREE_TO_LINK_TO_COURSES].includes(sitePage.path)) continue;
       await page.goto(sitePage.path);
       await expect(page.locator(toBook), `${sitePage.path} links to the A-level book`).toHaveCount(0);
     }

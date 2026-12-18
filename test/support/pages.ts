@@ -99,4 +99,9 @@ export const TEACHERS_RESEARCH_PAGE: SitePage = {
   heading: /Improving your maths teaching/i,
 };
 
+// The owner's decision (18 Dec 2026): the Introduction page may link straight to the courses. The link tests in the
+// course specs skip the pages named here. (Named here, not in those specs, so the page stays a simple page for
+// scripts/test-scope.mjs.)
+export const PAGES_FREE_TO_LINK_TO_COURSES: readonly string[] = ['/introduction.html'];
+
 export const ALL_PAGES: SitePage[] = [...PAGES, PRIVACY_PAGE, CONTACT_PAGE, SELF_PACED_PAGE, PARENTS_TALK_PAGE, PARENTS_HOMEWORK_PAGE, PARENTS_COACHING_PAGE, TEACHERS_RESEARCH_PAGE];

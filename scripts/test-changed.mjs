@@ -1,14 +1,17 @@
 #!/usr/bin/env node
-// `npm run test:changed`: the tests the changed files need. A Claude Code Stop hook
-// runs this after a reply and passes the changed files in MW_CHANGED_FILES, one per line. The full suite (`npm test`,
-// about 15 minutes) still runs before every push: see CLAUDE.md.
+// `npm run test:changed`: the tests the changed files need, on this computer. A Claude Code Stop hook runs this
+// after a reply and passes the changed files in MW_CHANGED_FILES, one per line; run by hand, it takes the files this
+// branch changes from main (committed or not).
+// It never runs the whole browser suite (owner decision, 18 Dec 2026): that is about 8,000 tests and two to three hours
+// on a laptop, and it is the CI gate's job, on twelve machines at once (.github/workflows/claude-pr-automerge.yml).
 //   - only docs or Markdown changed: nothing to run
-//   - only KS2 files changed: build, the KS2 unit tests and `playwright test ks2`
-//   - only KS3 files changed: build, the KS3 unit tests and `playwright test ks3`
-//   - only Further Pure files changed: build, unit tests and the Further Pure course spec
-//   - only A-level topic pages (or their specs) changed: build, unit tests, those topics' specs and the shared A-level specs
-//   - only GCSE course pages changed: build, unit tests and the GCSE course specs
-//   - anything else, or no list: the full suite
+//   - only one course's files changed (KS2, KS3, a book, A-level topic pages, GCSE pages, the starters): build, that
+//     course's unit tests and browser specs
+//   - only simple pages of the main site changed (/introduction.html, say): build, unit tests, the main site's specs
+//     and the tests tagged @site-links
+//   - anything else is shared: build, every unit test and the six sitewide specs of `npm run test:quick`. The gate
+//     runs the rest; run the specs for what you changed by hand as well (`npx playwright test test/<name>.spec.ts`).
+// The scopes are scripts/test-scope.mjs, the same ones the gate uses.
 // Only one run at a time per checkout family: a lock in the shared .git folder makes a second run wait (two runs at
 // once overload the laptop). Each worktree has its own port (scripts/test-server.mjs), and global-setup.ts checks
 // that the server on it serves this worktree, so the lock is about load, not about sharing a server. The lock records its owner's process id,
@@ -16,7 +19,7 @@
 // It also waits while a Playwright run started by hand is going in this same worktree (test/support/global-setup.ts
 // holds a lock for the length of a run), and it runs once per branch tip: when this exact commit and uncommitted state
 // has already passed (a marker under node_modules/.cache, scripts/test-run-state.mjs), it says so and stops, so the
-// Stop hook does not repeat a 10 minute run after every reply.
+// Stop hook does not repeat the same run after every reply.
 import { spawnSync, execSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
@@ -46,7 +49,26 @@ while (existsSync(playwrightRunLockDir) && !isLockAbandoned(playwrightRunLockDir
   Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 5000);
 }
 
-const files = (process.env.MW_CHANGED_FILES ?? '').split('\n').map((f) => f.trim().replace(/\\/g, '/')).filter(Boolean);
+/** What this branch changes from main: committed, uncommitted and new files. Empty when git cannot say (no origin/main). */
+function filesChangedFromMain() {
+  try {
+    const git = (args) => execSync(`git ${args}`, { cwd: worktreeRoot, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+    const mergeBase = git('merge-base origin/main HEAD').trim();
+    return [...git(`diff --name-only ${mergeBase}`).split('\n'), ...git('ls-files --others --exclude-standard').split('\n')];
+  } catch {
+    return [];
+  }
+}
+const filesFromHook = (process.env.MW_CHANGED_FILES ?? '').split('\n');
+const files = (filesFromHook.some((f) => f.trim()) ? filesFromHook : filesChangedFromMain()).map((f) => f.trim().replace(/\\/g, '/')).filter(Boolean);
+/** Runs the browser tests with these arguments. No shell: a filter may hold characters a shell would act on (| and \). */
+const playwright = (args) => {
+  console.log(`> playwright test ${args.join(' ')}`);
+  const r = spawnSync(process.execPath, ['node_modules/@playwright/test/cli.js', 'test', ...args], { cwd: worktreeRoot, stdio: 'inherit' });
+  if (r.status !== 0) process.exit(r.status ?? 1);
+};
+// The six sitewide specs of `npm run test:quick`: what a shared change runs here before the gate runs everything.
+const QUICK_SPECS = ['test/nav.spec.ts', 'test/footer.spec.ts', 'test/not-found.spec.ts', 'test/page-content.spec.ts', 'test/no-third-party.spec.ts', 'test/contact.spec.ts'];
 const sh = (cmd) => {
   console.log(`> ${cmd}`);
   if (cmd === 'node scripts/build.mjs') process.env.WM_ALREADY_BUILT = '1'; // the Playwright server then skips its own build
@@ -55,15 +77,18 @@ const sh = (cmd) => {
 };
 
 const scope = testScopeFor(files);
-const filters = Array.isArray(scope.playwrightFilters) ? scope.playwrightFilters : [];
-// No list of changed files means the full suite, so that is the scope the marker records.
+// No list of changed files at all (git could not say) is treated as a shared change.
 const course = files.length ? scope.course : 'all';
+const filters = course !== 'all' && Array.isArray(scope.playwrightFilters) ? scope.playwrightFilters : QUICK_SPECS;
 if (course === 'docs') {
   console.log('test:changed: only docs changed, no tests to run.');
   process.exit(0);
 }
 
 const markerPath = passedMarkerPathFor(worktreeRoot);
+// A shared change runs only the quick tier here, so its pass is recorded as 'shared', never as 'all': the marker's
+// 'all' means the whole suite passed, which covers every narrower scope, and that is not what ran.
+const markerScope = course === 'all' ? 'shared' : course;
 const filtersOfThisRun = filtersKey(filters);
 let fingerprint = null; // null: the state could not be fingerprinted, so it counts as not passed and nothing is recorded
 try {
@@ -71,18 +96,15 @@ try {
 } catch (error) {
   console.log(`test:changed: could not fingerprint the working tree (${error instanceof Error ? error.message : error}); running the tests.`);
 }
-if (fingerprint !== null && hasAlreadyPassed(markerPath, fingerprint, course, filtersOfThisRun)) {
-  console.log(`test:changed: this exact commit and working tree already passed (${course} scope); not running again.`);
+if (fingerprint !== null && hasAlreadyPassed(markerPath, fingerprint, markerScope, filtersOfThisRun)) {
+  console.log(`test:changed: this exact commit and working tree already passed (${markerScope} scope); not running again.`);
   process.exit(0);
 }
 
-if (course === 'all') {
-  console.log(files.length ? 'test:changed: running the full suite.' : 'test:changed: no list of changed files, running the full suite.');
-  sh('npm test');
-} else {
-  console.log(`test:changed: only ${course} files changed, running ${filters.join(' ')}.`);
-  sh('node scripts/build.mjs');
-  sh(`node --test ${scope.unitTests}`);
-  sh(`npx playwright test ${filters.join(' ')}`);
-}
-if (fingerprint !== null) recordPassed(markerPath, fingerprint, course, filtersOfThisRun);
+console.log(course === 'all'
+  ? 'test:changed: shared files changed. Running the unit tests and the six sitewide specs here; the CI gate runs the whole browser suite on the PR.'
+  : `test:changed: only ${course} files changed, running ${filters.join(' ')}.`);
+sh('node scripts/build.mjs');
+sh(`node --test ${course === 'all' ? 'test-unit/*.test.mjs' : scope.unitTests}`);
+playwright(filters);
+if (fingerprint !== null) recordPassed(markerPath, fingerprint, markerScope, filtersOfThisRun);

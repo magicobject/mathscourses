@@ -9,9 +9,12 @@ import { join, relative } from 'node:path';
 export default class TimingReporter implements Reporter {
   private started = Date.now();
   private perFile = new Map<string, { ms: number; tests: number; failed: number }>();
+  /** Every test that ran, counted once however many times it was retried. */
+  private idsOfTestsRun = new Set<string>();
 
   onTestEnd(test: TestCase, result: TestResult) {
     const file = relative(process.cwd(), test.location.file).replace(/\\/g, '/');
+    this.idsOfTestsRun.add(test.id);
     const row = this.perFile.get(file) ?? { ms: 0, tests: 0, failed: 0 };
     row.ms += result.duration;
     row.tests += 1;
@@ -27,6 +30,9 @@ export default class TimingReporter implements Reporter {
       status: result.status,
       wallMs: Date.now() - this.started,
       tests: files.reduce((n, f) => n + f.tests, 0),
+      // `tests` counts a retried test once per attempt; this counts it once. The CI gate checks it against its plan
+      // for the shard (scripts/shard-ran-all.mjs).
+      distinctTests: this.idsOfTestsRun.size,
       files,
     };
     const dir = join(process.cwd(), 'test-timings');

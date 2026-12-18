@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
-import { ALL_PAGES } from './support/pages';
+import { ALL_PAGES, PAGES_FREE_TO_LINK_TO_COURSES } from './support/pages';
 import { FURTHER_PAGES, FURTHER_TOPICS, FURTHER_TOPIC_DATA } from './support/further-pages';
 
 // The Further Pure book is public (docs/further-pure-engine-design.md; decision, 9 Dec 2026: indexed, like the GCSE and
@@ -18,10 +18,11 @@ async function violations(page: import('@playwright/test').Page) {
 // The owner's decision (6 Dec 2026): Further Pure is linked, once each, from the Courses page and the A-level home page,
 // as far as it is written. Decision (9 Dec 2026): it is indexed, and its home page is in the sitemap.
 test.describe('the Further Pure book is public: linked from the home, Courses and A-level pages only, indexed, answer keys stay noindex', () => {
-  test('only the home page, the Courses page and the A-level home page link to it, once each, to its home page; the sitemap lists its home page but no answer key', async ({ page }) => {
+  test('only the home page, the Courses page and the A-level home page link to it, once each, to its home page; the sitemap lists its home page but no answer key', { tag: '@site-links' }, async ({ page }) => {
     const toBook = 'a[href*="further-pure"]';
     const linkedFrom: Record<string, string> = { '/index.html': 'courses/further-pure/', '/courses/': 'further-pure/', '/courses/a-level/': '../further-pure/' };
     for (const sitePage of [...ALL_PAGES, { path: '/courses/' }, { path: '/courses/a-level/' }, { path: '/courses/further-statistics/' }, { path: '/courses/further-mechanics/' }, { path: '/404.html' }]) {
+      if (PAGES_FREE_TO_LINK_TO_COURSES.includes(sitePage.path)) continue;
       await page.goto(sitePage.path);
       const expected = linkedFrom[sitePage.path];
       await expect(page.locator(toBook), `${sitePage.path} links to the Further Pure book`).toHaveCount(expected ? 1 : 0);

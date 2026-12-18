@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
-import { ALL_PAGES } from './support/pages';
+import { ALL_PAGES, PAGES_FREE_TO_LINK_TO_COURSES } from './support/pages';
 import { STATS_BOOK_PATH, STATS_PAGES, STATS_TOPICS, STATS_TOPIC_DATA } from './support/stats-pages';
 
 // The A-level Statistics book (docs/alevel-statistics-engine-design.md, section 6). Its links came last (decision, 12 Dec
@@ -19,11 +19,12 @@ async function violations(page: import('@playwright/test').Page) {
 }
 
 test.describe('the Statistics book is public: linked from the home, Courses and A-level Pure pages only, indexed, answer keys stay noindex', () => {
-  test('only the home page, the Courses page and the A-level Pure home page link to it, once each, to its hub; the sitemap lists its hub and data page but no answer key', async ({ page }) => {
+  test('only the home page, the Courses page and the A-level Pure home page link to it, once each, to its hub; the sitemap lists its hub and data page but no answer key', { tag: '@site-links' }, async ({ page }) => {
     const toBook = 'a[href*="a-level-statistics"]';
     const linkedFrom: Record<string, string> = { '/index.html': 'courses/a-level-statistics/', '/courses/': 'a-level-statistics/', '/courses/a-level/': '../a-level-statistics/' };
     const otherHubs = ['/courses/', '/courses/gcse/', '/courses/a-level/', '/courses/further-pure/', '/courses/further-statistics/', '/courses/further-mechanics/', '/courses/ks2/', '/courses/ks3/', '/404.html'];
     for (const path of [...ALL_PAGES.map((p) => p.path), ...otherHubs]) {
+      if (PAGES_FREE_TO_LINK_TO_COURSES.includes(path)) continue;
       await page.goto(path);
       const expected = linkedFrom[path];
       await expect(page.locator(toBook), `${path} links to the Statistics book`).toHaveCount(expected ? 1 : 0);
