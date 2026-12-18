@@ -21,7 +21,7 @@ export const STAGES = [
   {
     id: 'foundations', group: 1, title: 'Foundations',
     outcome: 'Work fluently with powers, roots and quadratics, write the equation of a straight line, add vectors, and prove a statement is true or false.',
-    topics: ['indices-surds', 'quadratics', 'straight-lines', 'vectors-2d', 'proof-methods'],
+    topics: ['indices-surds', 'quadratics', 'straight-lines', 'vectors-2d', 'proof-methods', 'proof-logic'],
     terms: ['index', 'surd', 'quadratic', 'gradient', 'vector', 'counterexample'],
   },
   {
