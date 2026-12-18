@@ -9,7 +9,7 @@
 // The practice data set (src/book/stats/data-set.mjs) is parsed and checked here, copied byte for byte next to the
 // pages, and described on the data-set page through the {data-...} tokens below.
 
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { STRANDS, PARTS, TOPICS } from '../src/book/stats/topics.mjs';
@@ -18,6 +18,8 @@ import { STATS_PAGES, statsTopicTitle, statsTopicDescription } from '../src/book
 import { STATS_EXTERNAL_BOOKS } from '../src/book/stats/external-books.mjs';
 import { DATA_SET } from '../src/book/stats/data-set.mjs';
 import { parseDataSet, renderDataTable, describeFileSize } from './stats-data-set.mjs';
+import { STAGES, ROUTE_GROUPS } from '../src/book/stats/stages.mjs';
+import { renderRoute } from './book-route.mjs';
 import { buildTopicBook } from './build-topic-book.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -55,6 +57,13 @@ const dataTokens = {
   ].join('\n'),
 };
 
+/** "The route" section: a topic is live when its page exists (the same rule the topic book uses). */
+function renderStatsRoute() {
+  const topicsWithStatus = TOPICS.map((topic) => ({ ...topic, status: existsSync(join(root, 'src/pages/courses', BOOK, `${topic.id}.html`)) ? 'live' : 'planned' }));
+  const glossaryById = new Map(GLOSSARY.map((entry) => [entry.id, entry]));
+  return renderRoute(topicsWithStatus, glossaryById, STAGES, { groups: ROUTE_GROUPS, groupField: 'part' });
+}
+
 await buildTopicBook({
   root,
   book: BOOK,
@@ -70,7 +79,7 @@ await buildTopicBook({
   courseName: 'A-level Statistics Course',
   extraCss: ['css/book.css', 'css/book-alevel.css', 'css/book-stats.css'],
   externalBooks: STATS_EXTERNAL_BOOKS,
-  extraTokens: dataTokens,
+  extraTokens: { ...dataTokens, route: renderStatsRoute },
   partListLabel: (part) => `Year ${part} topics`, // Part 1 is Year 1 (AS) and Part 2 is Year 2, as the hub says
   requireRoadmap: true, // the build refuses a topic page with no roadmap (owner's rollout, 14 Dec 2026)
 });

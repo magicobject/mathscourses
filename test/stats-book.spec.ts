@@ -146,9 +146,9 @@ test.describe('the Statistics hub', () => {
     await expect(page.locator('ul.legend')).toContainText(/Data[\s\S]*Probability[\s\S]*Distributions[\s\S]*Hypothesis tests/i);
   });
 
-  test('the hero buttons jump to the Year 1 and Year 2 topics and the pyramid, and open the practice data set', async ({ page }) => {
+  test('the hero buttons jump to the route, the Year 1 and Year 2 topics and the pyramid, and open the practice data set', async ({ page }) => {
     await page.goto(STATS_BOOK_PATH);
-    for (const [name, id] of [['See the Year 1 topics', 'part-1'], ['See the Year 2 topics', 'part-2'], ['Open the map', 'pyramid']]) {
+    for (const [name, id] of [['See the route', 'route'], ['See the Year 1 topics', 'part-1'], ['See the Year 2 topics', 'part-2'], ['Open the map', 'pyramid']]) {
       await expect(page.locator('.hero-actions').getByRole('link', { name, exact: true })).toHaveAttribute('href', `#${id}`);
       await expect(page.locator(`section#${id}`)).toHaveCount(1);
     }
