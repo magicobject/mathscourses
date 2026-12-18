@@ -26,7 +26,7 @@ function renderWord(termId, glossaryById) {
 /**
  * Everything wrong with a book's stages, as plain sentences (an empty list means they are sound):
  * every topic is in exactly one stage, of its own group; a topic's prerequisites are in the same stage (listed first) or an
- * earlier one; stage ids are unique; groups never go backwards; every word is a glossary term, with no repeat in a stage.
+ * earlier one; stage ids are unique; groups never go backwards; every word is a glossary term, with no repeat in a stage; a stage shows no words at all or at least four (a book with no glossary yet leaves the line out).
  * @param {{ stages: readonly Stage[], topics: readonly {id: string, needs: readonly string[]}[], glossaryById: Map<string, unknown>, groupField: string }} book
  */
 export function checkStages({ stages, topics, glossaryById, groupField }) {
@@ -44,7 +44,7 @@ export function checkStages({ stages, topics, glossaryById, groupField }) {
   stages.forEach((stage, stageIndex) => {
     if (stageIndex > 0 && stage.group < stages[stageIndex - 1].group) problems.push(`${stage.id} is in an earlier group than the stage before it`);
     if (stage.outcome.length < 30) problems.push(`${stage.id} has no real outcome line`);
-    if (stage.terms.length < 4) problems.push(`${stage.id} shows too few words`);
+    if (stage.terms.length > 0 && stage.terms.length < 4) problems.push(`${stage.id} shows too few words (none, or at least 4)`); // a book with no glossary yet shows none
     if (new Set(stage.terms).size !== stage.terms.length) problems.push(`${stage.id} repeats a word`);
     for (const termId of stage.terms) if (!glossaryById.has(termId)) problems.push(`${stage.id}: "${termId}" is not a glossary term`);
     stage.topics.forEach((topicId, position) => {
@@ -95,14 +95,15 @@ export function renderRoute(topics, glossaryById, stages, { groups, groupField }
         .map((stage) => {
           stageNumber += 1;
           const terms = stage.terms.map((termId) => renderWord(termId, glossaryById)).join(', ');
+          const wordsLine = stage.terms.length ? `<p class="route-words"><strong>Words you will meet:</strong> ${terms}</p>` : '';
           return [
             `<li class="route-stage">`,
             `<h4><span class="route-number" aria-hidden="true">${stageNumber}</span> <span class="sr">Stage ${stageNumber}: </span>${stage.title}</h4>`,
             `<p class="route-outcome"><strong>By the end you can:</strong> ${stage.outcome}</p>`,
             renderStageTopics(stage, topicsById),
-            `<p class="route-words"><strong>Words you will meet:</strong> ${terms}</p>`,
+            wordsLine,
             `</li>`,
-          ].join('\n');
+          ].filter(Boolean).join('\n');
         });
       return `<h3 id="${heading.id}">${heading.title}</h3>\n<p>${heading.lead}</p>\n<ol class="route-stages" aria-labelledby="${heading.id}" start="${stageNumber - cards.length + 1}">\n${cards.join('\n')}\n</ol>`;
     })
