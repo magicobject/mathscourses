@@ -105,6 +105,14 @@ describe('claude-pr-automerge.yml', () => {
     assert.match(gate, /needs: \[scope, tests, unit-and-audit\]/);
     assert.match(gate, /if: \$\{\{ !cancelled\(\) \}\}/);
   });
+
+  test('the merge job runs after a green gate even when the browser tests were skipped (a docs-only PR), and only on the gate\'s say-so', () => {
+    const merge = jobText('merge');
+    assert.match(merge, /needs: gate\n/);
+    // Without a status function such as !cancelled(), GitHub skips this job whenever a job earlier in the chain was skipped.
+    assert.match(merge, /if: \$\{\{ !cancelled\(\) && needs\.gate\.result == 'success' && needs\.gate\.outputs\.action == 'merge' \}\}/);
+    assert.match(merge, /gh pr merge --squash --delete-branch --match-head-commit "\$HEAD_SHA" "\$PR_NUMBER"/);
+  });
 });
 
 describe('the full-suite label', () => {

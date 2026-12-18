@@ -443,9 +443,11 @@ jobs:
   # Runs only after the gate check has finished green, so the required check is satisfied when it merges. The
   # decision is the gate job's; this job adds no judgement of its own. --match-head-commit makes sure that the commit
   # merged is the one the gate tested, even if someone pushed in between.
+  # !cancelled() is needed: without a status function GitHub skips a job when any job before it in the chain was
+  # skipped, and a docs-only PR skips the browser tests on purpose. (18 Dec 2026: such PRs went green and never merged.)
   merge:
     needs: gate
-    if: ${{ needs.gate.result == 'success' && needs.gate.outputs.action == 'merge' }}
+    if: ${{ !cancelled() && needs.gate.result == 'success' && needs.gate.outputs.action == 'merge' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
