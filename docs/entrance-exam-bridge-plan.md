@@ -1,5 +1,7 @@
 # Bridge to university entrance exams: plan (draft 1, 27 Nov 2026)
 
+**Superseded 18 Dec 2026 by [step-tmua-plan.md](step-tmua-plan.md)** (MAT appears to be retired; STEP is in scope; staged build). Kept for history.
+
 A possible fourth book: from "good at A-level" to "ready for the hardest university admissions tests". This document asks **whether** to build it as much as how.
 
 **Status.** Proposal only. Facts about the tests (who runs them, formats, syllabuses) are from general knowledge and **change often**; every one must be checked against the test's own pages before anything is written or published.
