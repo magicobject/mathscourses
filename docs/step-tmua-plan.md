@@ -2,7 +2,7 @@
 
 Supersedes [entrance-exam-bridge-plan.md](entrance-exam-bridge-plan.md) (draft 1, 27 Nov 2026), which assumed MAT was still running and proposed only a small pilot. The owner's request (18 Dec 2026): work out a course that bridges the gap between A-level and these exams and takes an ordinary student to an extraordinary one.
 
-**Status.** Plan for the owner's decision. Nothing is built. Every fact about the tests in section 2 comes from search-result summaries and **must be re-read from each test's own pages (stage E0) before any page is written**.
+**Status.** Plan for the owner's decision. Nothing is built. Stage E0 is done (18 Dec 2026): the facts about the tests were read from the providers' own specifications and the universities' pages and are in [step-tmua-syllabus.md](step-tmua-syllabus.md), which **overrides section 2 below wherever they differ**. Remaining open items (Durham, Imperial's own page, how Cambridge combines the two tests) are listed there.
 
 ## 1. What changed since draft 1
 
@@ -24,7 +24,7 @@ Search sources used for this draft: Cambridge Assessment's STEP 2026 specificati
 
 ## 3. The gap, in three parts
 
-1. **Content gap (small).** STEP 2 is A-level Mathematics used hard. STEP 3 additionally needs Further Pure ideas (hyperbolic functions, differential equations, polar curves, series, complex numbers as geometry). The books cover these; the course maps each exam topic to a book topic and says which to finish first.
+1. **Content gap (small).** STEP 2 is A-level Mathematics used hard, **plus AS Further Pure** (E0 correction: complex numbers, matrices, further algebra and calculus are assumed, with extra mechanics and statistics). STEP 3 additionally needs Further Pure ideas (hyperbolic functions, differential equations, polar curves, series, complex numbers as geometry). The books cover essentially all of it: the syllabus document maps each exam topic to a book topic, and the route page says which to finish first. E0 also found that **our books never teach "necessary and sufficient" or "contrapositive"**, which both tests use, so a short logic chapter is the first deliverable.
 2. **Fluency gap (medium).** Both tests, TMUA especially, are done without a calculator, with long algebra, exact values, quick estimation and no signposts. Ordinary students are slow and error-prone here, and it is trainable.
 3. **Problem-solving and writing gap (large, and the real one).** A-level tells you the method. These tests do not. The student must choose a method, get stuck, try something else, and, for STEP, write a complete argument a marker can follow. This is a set of habits, and it is where an ordinary student changes most.
 
@@ -50,12 +50,12 @@ The principle: nobody is born able to do STEP 3. Strong candidates have solved s
 
 **Part B. The fluency gym (both tracks).** Short daily drills, no calculator: exact arithmetic, surds, powers and logs, algebraic manipulation under pressure, inequalities, sketching without a table of values, quick estimation, recognising standard forms.
 
-**Part C. The TMUA track.**
+**Part C. The TMUA track.** Starts with the logic chapter (E0 found it missing from our books).
 - Paper 1 style: applications (sequences and series, functions and graphs, calculus, trigonometry, geometry, counting and probability), multiple-choice strategy, elimination, "spot the shortcut".
 - Paper 2 style: the language of logic (statements, negation, quantifiers, "if" vs "only if", contrapositive), judging a proof and finding the flawed line, proof by induction and contradiction as an argument to evaluate. Shares its logic chapters with the proof strand in [university-bridge-plan.md](university-bridge-plan.md): write them once.
 - Original mock papers, each paper marked automatically (multiple choice).
 
-**Part D. The STEP toolkit.** Techniques that recur in STEP and are barely taught at A-level, each a short lesson plus problems, tagged STEP 2 or STEP 3 and linked to the book topics it uses (`al:`, `fp:`, `mech:`, `st:` needs): inequalities and AM-GM; telescoping and sums; functional equations and iteration; polynomials, roots and symmetric functions; integration tricks (symmetry, reduction formulae, substitution, parametrised integrals); curve sketching and families of curves; recurrence relations; induction in earnest; binomial and combinatorial identities; complex numbers as geometry; vectors and 3D; differential equations; hyperbolic functions; mechanics (particles, projectiles, collisions, friction, circular motion) and probability and statistics (STEP-style conditioning, generating functions, distributions). The final list comes from the STEP specification, read at E0, not from this paragraph.
+**Part D. The STEP toolkit.** Techniques that recur in STEP and are barely taught at A-level, each a short lesson plus problems, tagged STEP 2 or STEP 3 and linked to the book topics it uses (`al:`, `fp:`, `mech:`, `st:` needs): inequalities and AM-GM; telescoping and sums; functional equations and iteration; polynomials, roots and symmetric functions; integration tricks (symmetry, reduction formulae, substitution, parametrised integrals); curve sketching and families of curves; recurrence relations; induction in earnest; binomial and combinatorial identities; complex numbers as geometry; vectors and 3D; differential equations; hyperbolic functions; mechanics (particles, projectiles, collisions, friction, circular motion) and probability and statistics (STEP-style conditioning, distributions, the algebra of expectation (generating functions are explicitly not required)). The final list comes from the STEP specification, read at E0, not from this paragraph.
 
 **Part E. The STEP track.** Writing a complete answer (the main skill), a gallery of model answers with marker's comments, question choice, and original practice papers in STEP 2 and STEP 3 form. Self-marking by checklist (section 6).
 
