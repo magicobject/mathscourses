@@ -52,6 +52,27 @@ export const EXTENSIONS = {
     ],
   },
 
+  'proof-logic': {
+    deeper: `<p>Mathematicians write these words as signs. The upside-down A, &forall;, means &ldquo;for all&rdquo;, and the backwards E, &exist;, means &ldquo;there exists&rdquo;. The sign &not; means &ldquo;not&rdquo;. With them, a long sentence becomes a short line, and the rules for negating it become rules for moving signs: &not;&forall; becomes &exist;&not;, and &not;&exist; becomes &forall;&not;.</p>
+<p>The rule that an &ldquo;if A, then B&rdquo; statement is true whenever A is false can look strange. It is the only choice that keeps &ldquo;for every positive integer n, if n is a multiple of 4, then n is even&rdquo; true: the numbers that are not multiples of 4 must not count against it.</p>
+<p>Some statements need three or more of these words in a row, and their order matters each time. The statement that a sequence gets as close as you like to a limit is written with &ldquo;for every&rdquo;, then &ldquo;there exists&rdquo;, then &ldquo;for every&rdquo; again. Reading such a line slowly, one word at a time, is a skill of its own.</p>`,
+    university: [
+      { name: 'Logic and sets', why: 'the first-year course that writes statements with the signs for &ldquo;for all&rdquo; and &ldquo;there exists&rdquo;, and proves things about them.' },
+      { name: 'Analysis', why: 'the definition of a limit uses &ldquo;for every&rdquo; and &ldquo;there exists&rdquo; in a fixed order, and its negation is how you show a sequence does not have a limit.' },
+    ],
+    subjects: [
+      { subject: 'Computer science', note: 'Every &ldquo;if&rdquo; in a program, and every search condition joined with AND, OR and NOT, uses the same rules. Negating a condition with AND turns it into OR.' },
+      { subject: 'Law', note: 'A rule that says a person qualifies &ldquo;only if&rdquo; a condition holds states a necessary condition, not a sufficient one.' },
+    ],
+    puzzle: [
+      {
+        q: `<p>Four cards each have a whole number on one side and a colour on the other. You can see 3, 8, red and blue. Which cards must you turn over to test the rule &ldquo;if a card shows an even number, then its other side is red&rdquo;?</p>`,
+        hint: 'The rule is broken only by a card that has an even number and is not red.',
+        a: `Turn over the 8 and the blue card. The 8 could have a colour that is not red on its back. The blue card could have an even number on its back. The 3 cannot break the rule, because the rule says nothing about odd numbers. The red card cannot break it either: an odd number behind red does not matter, because the rule never says that red needs an even number. That would be the converse.`,
+      },
+    ],
+  },
+
   'indices-surds': {
     deeper: `<p>The index laws are not arbitrary. Once you insist that {m:a^m*a^n=a^(m+n)} always works, the definitions are forced: {m:a^0} must be 1, {m:a^(-n)} must be {m:frac(1, a^n)}, and {m:a^(1/2)} must be a square root of {m:a}. The rules came first, and the meanings of zero, negative and fractional indices followed.</p>
 <p>Surds can hide inside each other. For example {m:sqrt(3+2*sqrt(2))=1+sqrt(2)}, because {m:(1+sqrt(2))^2=3+2*sqrt(2)}. Not every nested root simplifies, but when it does you find it by squaring a guess of the form {m:a+b*sqrt(2)} and matching the two parts.</p>

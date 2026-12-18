@@ -1,0 +1,850 @@
+<main class="book strand-al-proof" data-calc="scientific" data-book-page="topic" data-topic="proof-logic">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Proof &middot; Year 1</span>
+      <h1>Logic: if, only if, necessary and sufficient</h1>
+      <p class="lead">Every proof is built from a few small words: and, or, not, if, only if, every and some. Each one has an exact meaning in maths, and a slip with any of them can turn a true statement into a false one. This page shows you what each word claims, how to write a statement the other way round, and how to say that one condition is necessary or sufficient for another. Everything is written in words: there are no new signs to learn.</p>
+      <p class="where-use"><b>Where you will use this:</b> in every proof you read or write, and in any question that says &ldquo;if and only if&rdquo;. University admissions tests such as the TMUA ask you to judge statements and arguments written with exactly these words.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Maths Course</a> <span aria-hidden="true">/</span> <span>Logic: if, only if, necessary and sufficient</span></nav>
+    {roadmap}
+    {prereqs}
+    {words}
+    <div class="key"><p>This page builds on <a href="proof-methods.html">Proof: direct, exhaustion, counterexample</a>. It uses statements, converses and counterexamples, and even and odd numbers written as {m:2k} and {m:2k+1}. A {term:statement} is a sentence that is true or false. In each question, read which numbers the letters stand for: &ldquo;n is a positive integer&rdquo; means n is one of 1, 2, 3, and so on. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember from earlier?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <p><a href="#s-1-and-or-not-joining-statements">Skip to the lesson</a></p>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">Claim: {m:4n+1} is prime for every positive integer n. Find the smallest positive integer n that disproves the claim.</p>
+      <ol class="ladder"><li>Work out {m:4n+1} for n equal to 1, then 2, and so on.</li><li>Stop at the first value that is not prime.</li></ol>
+      <ul class="wrong"><li data-if="9">9 is the value of {m:4n+1} that fails. The question asks for the value of n.</li><li data-if="1">{m:4*1+1=5}, which is prime. So {m:n=1} fits the claim.</li></ul>
+      <div class="solution"><p>{m:4*1+1=5} is prime. {m:4*2+1=9}, and {m:9=3*3}, so 9 is not prime. The smallest positive integer that disproves the claim is 2. This is a {term:counterexample}, as in <a href="proof-methods.html">Proof: direct, exhaustion, counterexample</a>.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which statement is the {term:converse} of &ldquo;if n is a multiple of 100, then n is a multiple of 25&rdquo;?</p>
+      <ul class="options">
+        <li data-correct>If n is a multiple of 25, then n is a multiple of 100</li>
+        <li data-why="This changes both parts to their opposites and keeps them in the same order. The converse swaps the two parts and changes nothing else.">If n is not a multiple of 100, then n is not a multiple of 25</li>
+        <li data-why="This joins the two parts with and. The converse is still an if-then statement, with the two parts swapped.">n is a multiple of 100 and n is a multiple of 25</li>
+      </ul>
+      <ol class="ladder"><li>The converse swaps the &ldquo;if&rdquo; part and the &ldquo;then&rdquo; part.</li></ol>
+      <div class="solution"><p>Swap the two parts: &ldquo;if n is a multiple of 25, then n is a multiple of 100&rdquo;. The statement is true, because {m:100=4*25}. The converse is false: 50 is a multiple of 25 and not a multiple of 100.</p></div>
+    </div>
+    <div class="q" data-answers="-6" data-mode="value">
+      <p class="qtext">The equation {m:x^2=36} is true when {m:x=6} and for one other value of x. Find the other value.</p>
+      <ol class="ladder"><li>A positive number has two square roots.</li><li>Which other number, multiplied by itself, gives 36?</li></ol>
+      <ul class="wrong"><li data-if="6">That is the value you were given. The question asks for the other one.</li><li data-if="18">You halved 36. The number must multiply by itself to give 36.</li></ul>
+      <div class="solution"><p>{m:(-6)^2=36}, so the other value is {m:-6}. This is why {m:x^2=36} does not imply {m:x=6}.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. And, or, not: joining statements</h2>
+    <p>Take the number 12. The statement &ldquo;12 is even&rdquo; is true. The statement &ldquo;12 is a multiple of 5&rdquo; is false. Join them with &ldquo;and&rdquo;: &ldquo;12 is even and 12 is a multiple of 5&rdquo; is false, because &ldquo;and&rdquo; needs both parts to be true.</p>
+    <p>Join them with &ldquo;or&rdquo; instead: &ldquo;12 is even or 12 is a multiple of 5&rdquo; is true, because one part is true. Now try &ldquo;12 is even or 12 is a multiple of 3&rdquo;. Both parts are true, and the &ldquo;or&rdquo; statement is still true. In maths, &ldquo;or&rdquo; always means one or the other <b>or both</b>. In everyday speech, &ldquo;tea or coffee?&rdquo; often means only one. In maths it never does.</p>
+    <p>The {term:negation} of a statement says the opposite. It is true exactly when the statement is false. The negation of &ldquo;12 is a multiple of 5&rdquo; is &ldquo;12 is not a multiple of 5&rdquo;, which is true.</p>
+    <p>The negation of &ldquo;12 is even and 12 is a multiple of 5&rdquo; is &ldquo;12 is not even or 12 is not a multiple of 5&rdquo;.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for two statements A and B,</p>
+      <ul class="tick">
+        <li>&ldquo;A and B&rdquo; is true only when both A and B are true.</li>
+        <li>&ldquo;A or B&rdquo; is true when at least one of them is true. That includes when both are true.</li>
+        <li>&ldquo;not A&rdquo; is true exactly when A is false.</li>
+        <li>To negate &ldquo;A and B&rdquo;, write &ldquo;not A or not B&rdquo;. To negate &ldquo;A or B&rdquo;, write &ldquo;not A and not B&rdquo;. Negate each part, and swap &ldquo;and&rdquo; with &ldquo;or&rdquo;.</li>
+      </ul>
+    </div>
+    <p>Why does &ldquo;and&rdquo; turn into &ldquo;or&rdquo;? &ldquo;A and B&rdquo; fails as soon as one part fails. So its opposite says &ldquo;at least one part fails&rdquo;, which is &ldquo;not A or not B&rdquo;.</p>
+    <div class="worked">
+      <h3>Worked example: and, or with one number</h3>
+      <p>Take {m:n=15}. Decide whether each statement is true.</p>
+      <ol class="steps">
+        <li>&ldquo;n is odd and n is a multiple of 5&rdquo;. The number 15 is odd, and {m:15=3*5}. Both parts are true, so the statement is true.</li>
+        <li>&ldquo;n is even or n is a multiple of 3&rdquo;. The number 15 is not even, but {m:15=3*5} is a multiple of 3. One part is true, so the statement is true.</li>
+        <li>&ldquo;n is even and n is greater than 10&rdquo;. The first part is false. An &ldquo;and&rdquo; statement with a false part is false, so you do not need to check the second part.</li>
+      </ol>
+      <!-- No figure: these are sentences about one number, and a picture would show nothing the steps do not. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: negating an &ldquo;and&rdquo; statement</h3>
+      <p>Write the negation of &ldquo;n is even and n is greater than 10&rdquo;, where n is a positive integer. Then check it with three values of n.</p>
+      <ol class="steps">
+        <li>Negate each part. &ldquo;n is even&rdquo; becomes &ldquo;n is not even&rdquo;, which for a positive integer is &ldquo;n is odd&rdquo;. &ldquo;n is greater than 10&rdquo; becomes &ldquo;n is not greater than 10&rdquo;, which is {m:n<=10}.</li>
+        <li>Swap &ldquo;and&rdquo; for &ldquo;or&rdquo;. The negation is &ldquo;n is odd or {m:n<=10}&rdquo;.</li>
+        <li>Check {m:n=14}. The statement is true: 14 is even and greater than 10. The negation is false: 14 is not odd, and 14 is not less than or equal to 10.</li>
+        <li>Check {m:n=7}. The statement is false, because 7 is odd. The negation is true.</li>
+        <li>Check {m:n=10}. The statement is false, because 10 is not greater than 10. The negation is true, because {m:10<=10}. This is why the opposite of &ldquo;greater than 10&rdquo; is &ldquo;less than or equal to 10&rdquo;, not &ldquo;less than 10&rdquo;.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: negating an &ldquo;or&rdquo; statement</h3>
+      <p>Write the negation of &ldquo;n is a multiple of 2 or n is a multiple of 7&rdquo;, where n is a positive integer.</p>
+      <ol class="steps">
+        <li>Negate each part: &ldquo;n is not a multiple of 2&rdquo; and &ldquo;n is not a multiple of 7&rdquo;.</li>
+        <li>Swap &ldquo;or&rdquo; for &ldquo;and&rdquo;. The negation is &ldquo;n is not a multiple of 2 and n is not a multiple of 7&rdquo;.</li>
+        <li>Check {m:n=9}. The statement is false: 9 is odd and is not a multiple of 7. The negation is true. An &ldquo;or&rdquo; statement is false only when both parts are false.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Count the positive integers from 1 to 10 that make each statement true.</p>
+      <ol class="steps">
+        <li>The even numbers are 2, 4, 6, 8 and 10. The multiples of 3 are 3, 6 and 9.</li>
+        <li>&ldquo;n is even or n is a multiple of 3&rdquo; is true for 2, 3, 4, 6, 8, <span class="blank" data-answers="9">___</span> and 10. That is <span class="blank" data-answers="7">___</span> numbers.</li>
+        <li>&ldquo;n is even and n is a multiple of 3&rdquo; is true for <span class="blank" data-answers="1">___</span> of the numbers from 1 to 10.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The &ldquo;or&rdquo; statement is true for 2, 3, 4, 6, 8, 9 and 10, which is 7 numbers. The number 6 makes both parts true and is counted once. The &ldquo;and&rdquo; statement is true only for 6, so for 1 number.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: and, or, not</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">Take {m:n=33}. Is the statement &ldquo;n is even or n is a multiple of 11&rdquo; true?</p>
+      <ul class="options">
+        <li data-correct>True, because one of the two parts is true</li>
+        <li data-why="An or statement needs only one true part. 33 is odd, but 33 is 3 times 11, so the second part is true.">False, because 33 is odd</li>
+        <li data-why="The statement is true, but not for this reason. 33 is odd, so the first part is false. Only the second part is true.">True, because both parts are true</li>
+      </ul>
+      <ol class="ladder"><li>Decide each part on its own.</li><li>Is 33 even? Is 33 a multiple of 11?</li><li>How many true parts does an &ldquo;or&rdquo; statement need?</li></ol>
+      <div class="solution"><p>33 is odd, so the first part is false. {m:33=3*11}, so the second part is true. One true part is enough for &ldquo;or&rdquo;, so the statement is true.</p></div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">How many of the positive integers from 1 to 20 make the statement &ldquo;n is a multiple of 4 or n is a multiple of 6&rdquo; true?</p>
+      <ol class="ladder"><li>List the multiples of 4 up to 20, then the multiples of 6 up to 20.</li><li>&ldquo;Or&rdquo; includes the numbers in both lists.</li><li>Count each number once, even if it is in both lists.</li></ol>
+      <ul class="wrong"><li data-if="8">You counted 12 twice. It is in both lists, but it is one number.</li><li data-if="1">That is the count for &ldquo;and&rdquo;: only 12 is in both lists. &ldquo;Or&rdquo; needs at least one part true.</li><li data-if="5">That counts only the multiples of 4. Add the multiples of 6 that are not already counted.</li></ul>
+      <div class="solution"><p>The multiples of 4 are 4, 8, 12, 16 and 20. The multiples of 6 are 6, 12 and 18. Together that is 4, 6, 8, 12, 16, 18 and 20, with 12 counted once. So 7 numbers make the statement true.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">n is a positive integer. Which statement is the negation of &ldquo;n is odd and n is greater than 5&rdquo;?</p>
+      <ul class="options">
+        <li data-correct>n is even or n is less than or equal to 5</li>
+        <li data-why="Test n = 8. The original statement is false, because 8 is even, so the negation must be true for 8. But 8 is not less than or equal to 5, so this and statement is false. Negating and gives or.">n is even and n is less than or equal to 5</li>
+        <li data-why="Test n = 5. The original is false, because 5 is not greater than 5, so the negation must be true for 5. But 5 is odd and is not less than 5. The opposite of greater than 5 is less than or equal to 5.">n is even or n is less than 5</li>
+      </ul>
+      <ol class="ladder"><li>Negate each part on its own.</li><li>The opposite of &ldquo;greater than 5&rdquo; includes 5 itself.</li><li>When you negate an &ldquo;and&rdquo; statement, what does &ldquo;and&rdquo; become?</li></ol>
+      <div class="solution"><p>&ldquo;n is odd&rdquo; becomes &ldquo;n is even&rdquo;, and &ldquo;n is greater than 5&rdquo; becomes {m:n<=5}. The &ldquo;and&rdquo; becomes &ldquo;or&rdquo;. So the negation is &ldquo;n is even or {m:n<=5}&rdquo;. Check {m:n=5}: the statement is false and the negation is true.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">The statement &ldquo;n is a multiple of 3 or n is a multiple of 5&rdquo; is false for some of the positive integers from 1 to 15. For how many is it false?</p>
+      <ol class="ladder"><li>An &ldquo;or&rdquo; statement is false only when both parts are false.</li><li>So you want the numbers that are not a multiple of 3 and not a multiple of 5.</li><li>Cross out 3, 5, 6, 9, 10, 12 and 15. Count what is left.</li></ol>
+      <ul class="wrong"><li data-if="7">That is how many make the statement true: 3, 5, 6, 9, 10, 12 and 15. The question asks how many make it false.</li></ul>
+      <div class="solution"><p>The statement is false when n is not a multiple of 3 and not a multiple of 5. Those numbers are 1, 2, 4, 7, 8, 11, 13 and 14. So it is false for 8 numbers. Check: 7 numbers make it true, and {m:7+8=15}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. If A, then B: what it claims</h2>
+    <p>Take the statement &ldquo;if n is a multiple of 10, then n is even&rdquo;, where n is a positive integer. Test four kinds of number.</p>
+    <ul class="tick">
+      <li>{m:n=30} is a multiple of 10 and is even. It fits the statement.</li>
+      <li>{m:n=4} is not a multiple of 10, and is even. The statement says nothing about it, so it cannot break the statement.</li>
+      <li>{m:n=7} is not a multiple of 10, and is odd. Again the statement says nothing about it.</li>
+      <li>The only number that could break the statement is a multiple of 10 that is odd. There is none: {m:10k=2(5k)}, which is even.</li>
+    </ul>
+    <p>So the statement is true. It makes a claim only about the numbers that are multiples of 10.</p>
+    <p>The same claim can be worded &ldquo;n is a multiple of 10 only if n is even&rdquo;, or &ldquo;n is even if n is a multiple of 10&rdquo;.</p>
+    <div class="key">
+      <p><b>Key idea:</b> &ldquo;if A, then B&rdquo; claims that whenever A is true, B is true.</p>
+      <ul class="tick">
+        <li>It is false only when A is true and B is false. A case like that is a {term:counterexample}.</li>
+        <li>When A is false, the statement makes no claim, and it counts as true.</li>
+        <li>These all make the same claim: &ldquo;if A, then B&rdquo;; &ldquo;A {term:implies|implies} B&rdquo;; &ldquo;A only if B&rdquo;; &ldquo;B if A&rdquo;.</li>
+        <li>The part straight after &ldquo;if&rdquo; is always the condition. So &ldquo;n is even if n is a multiple of 10&rdquo; means &ldquo;if n is a multiple of 10, then n is even&rdquo;.</li>
+      </ul>
+    </div>
+    <p>Why does &ldquo;A only if B&rdquo; mean &ldquo;if A, then B&rdquo;? It says A can happen only when B happens. So whenever A is true, B must be true too.</p>
+    <div class="worked">
+      <h3>Worked example: a statement that is false</h3>
+      <p>n is a positive integer. Is &ldquo;if n is a multiple of 5, then n is a multiple of 10&rdquo; true?</p>
+      <ol class="steps">
+        <li>A counterexample needs the &ldquo;if&rdquo; part true and the &ldquo;then&rdquo; part false.</li>
+        <li>Try {m:n=15}. It is a multiple of 5. It is odd, so it is not a multiple of 10.</li>
+        <li>So {m:n=15} is a counterexample, and the statement is false. The number 5 is another counterexample.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: &ldquo;only if&rdquo; and &ldquo;if&rdquo;</h3>
+      <p>x is a real number. Write each statement as &ldquo;if &hellip;, then &hellip;&rdquo;, and decide whether it is true: (a) {m:x>5} only if {m:x>1}; (b) {m:x>5} if {m:x>1}.</p>
+      <ol class="steps">
+        <li>(a) &ldquo;A only if B&rdquo; means &ldquo;if A, then B&rdquo;. So it says: if {m:x>5}, then {m:x>1}.</li>
+        <li>Every number greater than 5 is greater than 1, so (a) is true.</li>
+        <li>(b) &ldquo;A if B&rdquo; means &ldquo;if B, then A&rdquo;. So it says: if {m:x>1}, then {m:x>5}.</li>
+        <li>Try {m:x=3}. It is greater than 1 and not greater than 5. So (b) is false, with counterexample {m:x=3}.</li>
+      </ol>
+    </div>
+    <p>&ldquo;A {term:if-and-only-if|if and only if} B&rdquo; means both &ldquo;if A, then B&rdquo; and &ldquo;if B, then A&rdquo;. Then A and B are both true or both false. For example, &ldquo;12 is even if and only if {m:12+1} is odd&rdquo; is true: both parts are true. &ldquo;7 is even if and only if {m:7+1} is odd&rdquo; is also true: both parts are false.</p>
+    <div class="worked">
+      <h3>Worked example: if and only if</h3>
+      <p>n is a positive integer. Show that &ldquo;n is even if and only if {m:n+1} is odd&rdquo; is true.</p>
+      <ol class="steps">
+        <li>Prove both directions.</li>
+        <li>If n is even, write {m:n=2k}, where k is an integer. Then {m:n+1=2k+1}, which is odd.</li>
+        <li>If {m:n+1} is odd, write {m:n+1=2k+1}. Then {m:n=2k}, which is even.</li>
+        <li>Both directions hold, so the &ldquo;if and only if&rdquo; statement is true.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>n is a positive integer. Show that &ldquo;if n is a multiple of 14, then n is even&rdquo; is true.</p>
+      <ol class="steps">
+        <li>Write {m:n=14k}, where k is a positive integer.</li>
+        <li>Then {m:n=2*}<span class="blank" data-answers="7">___</span>{m:k}, which is 2 times an integer. So n is even.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:14k=2*7k}, and {m:7k} is an integer, so n is even. There is no multiple of 14 that is odd, so the statement has no counterexample. It is true.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: if A, then B</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">n is a positive integer. Which value of n shows that &ldquo;if n is a multiple of 3, then n is odd&rdquo; is false?</p>
+      <ul class="options">
+        <li data-why="9 is a multiple of 3 and 9 is odd. It fits the statement, so it cannot show the statement is false.">The value {m:n=9}</li>
+        <li data-correct>The value {m:n=6}</li>
+        <li data-why="4 is not a multiple of 3, so the if part is false. The statement makes no claim about 4, so 4 cannot break it.">The value {m:n=4}</li>
+      </ul>
+      <ol class="ladder"><li>A counterexample makes the &ldquo;if&rdquo; part true.</li><li>It also makes the &ldquo;then&rdquo; part false.</li></ol>
+      <div class="solution"><p>{m:6=3*2} is a multiple of 3, and 6 is even, not odd. So {m:n=6} is a counterexample, and the statement is false.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">x is a real number. Which statement says the same as &ldquo;{m:x^2>16} only if {m:x>4}&rdquo;?</p>
+      <ul class="options">
+        <li data-correct>If {m:x^2>16}, then {m:x>4}</li>
+        <li data-why="This is the statement x squared &gt; 16 if x &gt; 4. A only if B means if A, then B, so the part before only if is the condition.">If {m:x>4}, then {m:x^2>16}</li>
+        <li data-why="An only if statement is an if-then claim. It does not say that either part is true for every x.">Both {m:x^2>16} and {m:x>4} are true for every x</li>
+      </ul>
+      <ol class="ladder"><li>&ldquo;A only if B&rdquo; means &ldquo;if A, then B&rdquo;.</li><li>Here A is {m:x^2>16} and B is {m:x>4}.</li></ol>
+      <div class="solution"><p>&ldquo;A only if B&rdquo; is &ldquo;if A, then B&rdquo;. So the statement is &ldquo;if {m:x^2>16}, then {m:x>4}&rdquo;. It is false: {m:x=-5} gives {m:x^2=25}, which is greater than 16, and {m:-5} is not greater than 4.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">n is a positive integer. Is the statement &ldquo;n is a multiple of 4 if n is a multiple of 20&rdquo; true?</p>
+      <ul class="options">
+        <li data-correct>True. It means if n is a multiple of 20, then n is a multiple of 4, and 20 is 4 times 5</li>
+        <li data-why="8 is a multiple of 4 and not of 20, but that tests the other direction. A if B means if B, then A, so the condition is n is a multiple of 20.">False, because 8 is a multiple of 4 and not a multiple of 20</li>
+        <li data-why="The part after if is the condition. So the statement means if n is a multiple of 20, then n is a multiple of 4, not the other way round.">False, because it means if n is a multiple of 4, then n is a multiple of 20</li>
+      </ul>
+      <ol class="ladder"><li>&ldquo;A if B&rdquo; means &ldquo;if B, then A&rdquo;.</li><li>Which part comes straight after the word &ldquo;if&rdquo;?</li></ol>
+      <div class="solution"><p>The statement means: if n is a multiple of 20, then n is a multiple of 4. Write {m:n=20k=4(5k)}. That is a multiple of 4, so the statement is true.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">n is a positive integer. Statement: if n is even, then {m:n^2+1} is prime. Find the smallest positive integer n that shows the statement is false.</p>
+      <ol class="ladder"><li>A counterexample must make &ldquo;n is even&rdquo; true. Try only even values of n.</li><li>Work out {m:n^2+1} for {m:n=2}, 4, 6, and so on.</li><li>Stop at the first value that is not prime.</li></ol>
+      <ul class="wrong"><li data-if="3">{m:3^2+1=10} is not prime, but 3 is odd. The &ldquo;if&rdquo; part is false for 3, so the statement makes no claim about it.</li><li data-if="65">65 is the value of {m:n^2+1} that fails. The question asks for n.</li><li data-if="7">{m:7^2+1=50} is not prime, but 7 is odd, so it cannot break the statement.</li></ul>
+      <div class="solution"><p>{m:2^2+1=5}, {m:4^2+1=17} and {m:6^2+1=37} are prime. {m:8^2+1=65}, and {m:65=5*13}, so it is not prime. The smallest counterexample is {m:n=8}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">n is a positive integer. Which pair of statements can be joined by &ldquo;if and only if&rdquo; to make a true statement?</p>
+      <ul class="options">
+        <li data-correct>n is a multiple of 15; n is a multiple of 3 and n is a multiple of 5</li>
+        <li data-why="Test n = 6. It is a multiple of 2 and a multiple of 6, but it is not a multiple of 12. So one direction fails.">n is a multiple of 12; n is a multiple of 2 and n is a multiple of 6</li>
+        <li data-why="Test n = 2. It is even, but it is not a multiple of 4. So one direction fails.">n is a multiple of 4; n is even</li>
+      </ul>
+      <ol class="ladder"><li>For each pair, look for a number that makes one statement true and the other false.</li><li>Only a pair with no such number can be joined by &ldquo;if and only if&rdquo;.</li></ol>
+      <div class="solution"><p>A multiple of 15 is {m:15k=3(5k)=5(3k)}, a multiple of 3 and of 5. The other way, let n be a multiple of 3 and of 5. Write {m:n=3a} and {m:n=5b}. Then {m:n=6n-5n=6(5b)-5(3a)=15(2b-a)}, a multiple of 15. Both directions hold. The other pairs fail at 6 and at 2.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. The converse and the contrapositive</h2>
+    <p>Take the statement &ldquo;if n is a multiple of 8, then n is even&rdquo;, where n is a positive integer. It is true, because {m:8k=2(4k)}.</p>
+    <p>Its {term:converse} swaps the two parts: &ldquo;if n is even, then n is a multiple of 8&rdquo;. This is false: 6 is even and is not a multiple of 8.</p>
+    <p>Its {term:contrapositive} swaps the two parts and negates both: &ldquo;if n is not even, then n is not a multiple of 8&rdquo;, or &ldquo;if n is odd, then n is not a multiple of 8&rdquo;. This is true. It makes the same claim as the statement: no multiple of 8 is odd.</p>
+    <div class="key">
+      <p><b>Key idea:</b> from &ldquo;if A, then B&rdquo;,</p>
+      <ul class="tick">
+        <li>the converse is &ldquo;if B, then A&rdquo;. It can be false when the statement is true;</li>
+        <li>the contrapositive is &ldquo;if not B, then not A&rdquo;. It is always true when the statement is true, and false when the statement is false;</li>
+        <li>so to prove &ldquo;if A, then B&rdquo;, you may prove &ldquo;if not B, then not A&rdquo; instead;</li>
+        <li>a claim &ldquo;for every n, if A, then B&rdquo; is false when at least one n makes A true and B false. So its {term:negation} is &ldquo;there is an n with A true and B false&rdquo;. Section 5 looks at &ldquo;for every&rdquo; and &ldquo;there is&rdquo; in full.</li>
+      </ul>
+    </div>
+    <p>Why do a statement and its contrapositive agree? &ldquo;If A, then B&rdquo; is broken only by a case with A true and B false. &ldquo;If not B, then not A&rdquo; is broken only by a case with &ldquo;not B&rdquo; true and &ldquo;not A&rdquo; false. That is again a case with B false and A true. The two statements are broken by exactly the same cases, so they are true together or false together.</p>
+    <div class="worked">
+      <h3>Worked example: write the converse and the contrapositive</h3>
+      <p>n is a positive integer. Statement: if the last digit of n is 5, then n is a multiple of 5. Write its converse and its contrapositive, and decide whether each is true.</p>
+      <ol class="steps">
+        <li>The statement is true. A number with last digit 5 is {m:10a+5=5(2a+1)}, where a is an integer, so it is a multiple of 5.</li>
+        <li>Converse: if n is a multiple of 5, then the last digit of n is 5. This is false: 10 is a multiple of 5, and its last digit is 0.</li>
+        <li>Contrapositive: if n is not a multiple of 5, then the last digit of n is not 5. This is true, because the statement is true. Check with 13: it is not a multiple of 5, and its last digit is 3.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: proof using the contrapositive</h3>
+      <p>n is a positive integer. Prove that if {m:n^2} is even, then n is even.</p>
+      <ol class="steps">
+        <li>A direct proof would start from &ldquo;{m:n^2} is even&rdquo;, which says little about n itself. The contrapositive starts from n, which you can write as {m:2k+1}. So prove the contrapositive: if n is not even, then {m:n^2} is not even. That is: if n is odd, then {m:n^2} is odd.</li>
+        <li>Let n be odd, so {m:n=2k+1}, where k is an integer.</li>
+        <li>Then {m:n^2=(2k+1)^2=4k^2+4k+1}.</li>
+        <li>Take out 2 from the first two terms: {m:4k^2+4k+1=2(2k^2+2k)+1}. This is 2 times an integer, plus 1, so it is odd.</li>
+        <li>The contrapositive is true, so the statement is true: if {m:n^2} is even, then n is even.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the negation of an &ldquo;if-then&rdquo; claim</h3>
+      <p>Write the negation of &ldquo;for every positive integer n, if n is a multiple of 3, then n is a multiple of 9&rdquo;. Is the claim true?</p>
+      <ol class="steps">
+        <li>The claim fails if at least one n makes the &ldquo;if&rdquo; part true and the &ldquo;then&rdquo; part false.</li>
+        <li>So the negation is: there is a positive integer n that is a multiple of 3 and is not a multiple of 9.</li>
+        <li>The number 6 is a multiple of 3 and is not a multiple of 9. So the negation is true, and the claim is false.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>n is a positive integer. Prove that if {m:5n+1} is even, then n is odd, by proving the contrapositive.</p>
+      <ol class="steps">
+        <li>The contrapositive is: if n is even, then {m:5n+1} is odd. Let {m:n=2k}.</li>
+        <li>Then {m:5n+1=10k+1}, which is {m:2*}<span class="blank" data-answers="5k">___</span>{m:+1}. That is 2 times an integer, plus 1, so it is odd.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:10k+1=2(5k)+1}, and {m:5k} is an integer, so {m:5n+1} is odd. The contrapositive is true, so the statement is true. Check with {m:n=3}: {m:5*3+1=16}, which is even, and 3 is odd.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the converse and the contrapositive</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">n is a positive integer. Which statement is the contrapositive of &ldquo;if n is a multiple of 12, then n is a multiple of 3&rdquo;?</p>
+      <ul class="options">
+        <li data-correct>If n is not a multiple of 3, then n is not a multiple of 12</li>
+        <li data-why="This swaps the two parts but does not negate them. That is the converse, and it is false: 6 is a multiple of 3 and not of 12.">If n is a multiple of 3, then n is a multiple of 12</li>
+        <li data-why="This negates both parts but keeps their order. Test n = 6: it is not a multiple of 12, but it is a multiple of 3. So this statement is false, while the original is true.">If n is not a multiple of 12, then n is not a multiple of 3</li>
+      </ul>
+      <ol class="ladder"><li>The contrapositive of &ldquo;if A, then B&rdquo; is &ldquo;if not B, then not A&rdquo;.</li><li>Here B is &ldquo;n is a multiple of 3&rdquo;.</li></ol>
+      <div class="solution"><p>Swap the parts and negate both: &ldquo;if n is not a multiple of 3, then n is not a multiple of 12&rdquo;. It is true, like the original, because {m:12k=3(4k)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">x is a real number. The statement &ldquo;if {m:x>1}, then {m:x^2>1}&rdquo; is true. Which of these statements is also true?</p>
+      <ul class="options">
+        <li data-why="This is the converse. Test x = &minus;2: x squared is 4, which is greater than 1, but &minus;2 is not greater than 1.">If {m:x^2>1}, then {m:x>1}</li>
+        <li data-correct>If {m:x^2<=1}, then {m:x<=1}</li>
+        <li data-why="This negates both parts but keeps their order. Test x = &minus;2: it is less than 1, but x squared is 4, which is not less than or equal to 1.">If {m:x<=1}, then {m:x^2<=1}</li>
+      </ul>
+      <ol class="ladder"><li>Which option is the contrapositive?</li><li>The negation of {m:x>1} is {m:x<=1}.</li></ol>
+      <div class="solution"><p>The contrapositive is &ldquo;if {m:x^2} is not greater than 1, then x is not greater than 1&rdquo;, which is &ldquo;if {m:x^2<=1}, then {m:x<=1}&rdquo;. A true statement has a true contrapositive. The other two fail at {m:x=-2}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">n is a positive integer. Statement: if n leaves remainder 1 when divided by 4, then n is odd. The statement is true, but its converse is false. Find the smallest positive integer n that shows the converse is false.</p>
+      <ol class="ladder"><li>Write the converse: if n is odd, then n leaves remainder 1 when divided by 4.</li><li>You need an odd number that does not leave remainder 1 when divided by 4.</li><li>Try the odd numbers 1, 3, 5, and so on.</li></ol>
+      <ul class="wrong"><li data-if="1">1 divided by 4 is 0 remainder 1. So 1 fits the converse and cannot show it is false.</li><li data-if="5">5 divided by 4 is 1 remainder 1, so 5 fits the converse.</li><li data-if="2">2 is even, so the &ldquo;if&rdquo; part of the converse is false for 2. It cannot break the converse.</li></ul>
+      <div class="solution"><p>The converse is &ldquo;if n is odd, then n leaves remainder 1 when divided by 4&rdquo;. The number 1 fits it: 1 is 0 remainder 1. The number 3 is odd, and 3 divided by 4 is 0 remainder 3. So the smallest counterexample is 3.</p></div>
+    </div>
+    <div class="q" data-type="show">
+      <p class="qtext">n is a positive integer. Prove that if {m:n^3} is even, then n is even, by proving the contrapositive. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>The contrapositive is: if n is odd, then {m:n^3} is odd.</li><li>Write {m:n=2k+1} and expand {m:(2k+1)^3}.</li><li>{m:(2k+1)^3=8k^3+12k^2+6k+1}. Take out a factor of 2 from the first three terms.</li></ol>
+      <div class="solution"><p>The contrapositive is: if n is odd, then {m:n^3} is odd. Let {m:n=2k+1}, where k is an integer. Then {m:(2k+1)^3=8k^3+12k^2+6k+1=2(4k^3+6k^2+3k)+1}. This is 2 times an integer, plus 1, so it is odd. The contrapositive is true, so the statement is true. Check with {m:n=3}: {m:27} is odd.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which statement is the negation of &ldquo;for every positive integer n, if n is odd, then {m:n^2+1} is even&rdquo;?</p>
+      <ul class="options">
+        <li data-correct>There is a positive integer n that is odd, with {m:n^2+1} odd</li>
+        <li data-why="This is another claim about every n. The negation of a claim about every n needs only one n that breaks it.">For every positive integer n, if n is odd, then {m:n^2+1} is odd</li>
+        <li data-why="A case that breaks the claim keeps the if part true. So n must be odd, not even.">There is a positive integer n that is even, with {m:n^2+1} odd</li>
+      </ul>
+      <ol class="ladder"><li>The claim is broken by one n that makes the &ldquo;if&rdquo; part true and the &ldquo;then&rdquo; part false.</li><li>Write down what that n would look like.</li></ol>
+      <div class="solution"><p>The negation says there is at least one n that is odd and has {m:n^2+1} not even, that is odd. The claim itself is true: if {m:n=2k+1}, then {m:n^2+1=4k^2+4k+2=2(2k^2+2k+1)}, which is even. So the negation is false.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Necessary and sufficient conditions</h2>
+    <p>n is a positive integer. If n is a multiple of 6, then n is even, because {m:6k=2(3k)}. So being a multiple of 6 is <b>enough</b> to make n even. We say &ldquo;n is a multiple of 6&rdquo; is a {term:sufficient|sufficient condition} for &ldquo;n is even&rdquo;.</p>
+    <p>Turn it round. A multiple of 6 cannot be odd. So a number cannot be a multiple of 6 without being even. We say &ldquo;n is even&rdquo; is a {term:necessary|necessary condition} for &ldquo;n is a multiple of 6&rdquo;.</p>
+    <p>Being even is not sufficient for being a multiple of 6: the number 4 is even and is not a multiple of 6. In the picture, the multiples of 6 sit inside the even numbers.</p>
+    <figure class="figure-lg">{fig:proof-logic-nested-sets}<figcaption>Look at the shaded oval. Every multiple of 6 is inside the even numbers. Landing in the shaded oval is enough to be even, and a number cannot land in it without being even.</figcaption></figure>
+    <div class="key">
+      <p><b>Key idea:</b> for two conditions A and B,</p>
+      <ul class="tick">
+        <li>&ldquo;A is sufficient for B&rdquo; means &ldquo;if A, then B&rdquo;. A is enough to make B true.</li>
+        <li>&ldquo;B is necessary for A&rdquo; means the same thing: &ldquo;if A, then B&rdquo;, or &ldquo;A only if B&rdquo;. A cannot be true without B.</li>
+        <li>&ldquo;A is necessary and sufficient for B&rdquo; means &ldquo;A {term:if-and-only-if|if and only if} B&rdquo;. This is a {term:necessary-and-sufficient|necessary and sufficient condition}.</li>
+        <li>So A can be sufficient but not necessary for B, necessary but not sufficient, both, or neither. Test each direction on its own.</li>
+      </ul>
+    </div>
+    <p>Why are &ldquo;sufficient&rdquo; and &ldquo;necessary&rdquo; two ways to say the same if-then statement? In the picture, the numbers that make A true sit inside the numbers that make B true. Being inside the small set is enough to be inside the big one. And a number cannot be inside the small set without being inside the big one.</p>
+    <div class="worked">
+      <h3>Worked example: sufficient but not necessary</h3>
+      <p>x is a real number. Is {m:x>3} sufficient for {m:x>2}? Is it necessary?</p>
+      <ol class="steps">
+        <li>Sufficient: if {m:x>3}, then {m:x>2}, because any number above 3 is above 2. So {m:x>3} is sufficient for {m:x>2}.</li>
+        <li>Necessary: is it true that if {m:x>2}, then {m:x>3}? Try {m:x=2.5}. It is greater than 2 and not greater than 3. So {m:x>3} is not necessary for {m:x>2}.</li>
+        <li>Conclusion: {m:x>3} is sufficient but not necessary for {m:x>2}. Turned round, {m:x>2} is necessary but not sufficient for {m:x>3}.</li>
+      </ol>
+      <!-- No figure: the nested-sets figure above shows the same idea of one set inside another. -->
+    </div>
+    <div class="worked">
+      <h3>Worked example: necessary and sufficient</h3>
+      <p>n is a positive integer. Is &ldquo;the last digit of n is 0&rdquo; necessary and sufficient for &ldquo;n is a multiple of 10&rdquo;?</p>
+      <ol class="steps">
+        <li>Sufficient: if the last digit of n is 0, then {m:n=10a} for an integer a, so n is a multiple of 10.</li>
+        <li>Necessary: if n is a multiple of 10, then {m:n=10a}, and multiplying an integer by 10 puts a 0 on the end. So the last digit is 0.</li>
+        <li>Both directions hold, so the condition is necessary and sufficient.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: neither</h3>
+      <p>n is a positive integer. Is &ldquo;n is a multiple of 9&rdquo; necessary or sufficient for &ldquo;n is a multiple of 15&rdquo;?</p>
+      <ol class="steps">
+        <li>Sufficient would mean: if n is a multiple of 9, then n is a multiple of 15. The number 9 breaks this.</li>
+        <li>Necessary would mean: if n is a multiple of 15, then n is a multiple of 9. The number 15 breaks this.</li>
+        <li>So &ldquo;n is a multiple of 9&rdquo; is neither necessary nor sufficient for &ldquo;n is a multiple of 15&rdquo;.</li>
+      </ol>
+    </div>
+    <p><b>Common slip:</b> reading the direction backwards. {m:x>2} is not sufficient for {m:x>3}: knowing that {m:x>2} is not enough to know that {m:x>3}. Always write the condition as &ldquo;if &hellip;, then &hellip;&rdquo; before you decide.</p>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>x is a real number. Decide whether {m:x=2} is necessary, sufficient, both or neither for {m:x^2=4}.</p>
+      <ol class="steps">
+        <li>If {m:x=2}, then {m:x^2=4}. So {m:x=2} is sufficient for {m:x^2=4}.</li>
+        <li>But {m:x^2=4} is also true when {m:x=}<span class="blank" data-answers="-2">___</span>. So {m:x=2} is not necessary for {m:x^2=4}.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:(-2)^2=4}, so {m:x=-2} makes {m:x^2=4} true without {m:x=2}. So {m:x=2} is sufficient but not necessary for {m:x^2=4}.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: necessary and sufficient conditions</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">n is a positive integer. Complete the sentence: &ldquo;n is a multiple of 8&rdquo; is &hellip; for &ldquo;n is a multiple of 4&rdquo;.</p>
+      <ul class="options">
+        <li data-correct>sufficient but not necessary</li>
+        <li data-why="This reads the direction backwards. Every multiple of 8 is a multiple of 4, so being a multiple of 8 is enough. It is not needed: 4 is a multiple of 4 without being a multiple of 8.">necessary but not sufficient</li>
+        <li data-why="Test n = 4. It is a multiple of 4 and not a multiple of 8. So the condition is not necessary.">necessary and sufficient</li>
+      </ul>
+      <ol class="ladder"><li>Is it true that if n is a multiple of 8, then n is a multiple of 4?</li><li>Is it true that if n is a multiple of 4, then n is a multiple of 8?</li></ol>
+      <div class="solution"><p>{m:8k=4(2k)}, so a multiple of 8 is a multiple of 4: the condition is sufficient. The number 4 is a multiple of 4 and not of 8: the condition is not necessary.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">x is a real number. Complete the sentence: &ldquo;{m:x<1}&rdquo; is &hellip; for &ldquo;{m:x^2<1}&rdquo;.</p>
+      <ul class="options">
+        <li data-correct>necessary but not sufficient</li>
+        <li data-why="Test x = &minus;5. It is less than 1, but x squared is 25, which is not less than 1. So x &lt; 1 is not sufficient.">sufficient but not necessary</li>
+        <li data-why="Test x = &minus;5. It is less than 1, but x squared is 25. So the two conditions are not true for the same values of x.">necessary and sufficient</li>
+      </ul>
+      <ol class="ladder"><li>If {m:x^2<1}, is x always less than 1?</li><li>If {m:x<1}, is {m:x^2} always less than 1? Try a negative number.</li></ol>
+      <div class="solution"><p>If {m:x^2<1}, then x is between {m:-1} and 1, so {m:x<1}: the condition is necessary. But {m:x=-5} has {m:x<1} and {m:x^2=25}: the condition is not sufficient.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">n is a positive integer. Complete the sentence: &ldquo;n is odd&rdquo; is &hellip; for &ldquo;n is prime&rdquo;.</p>
+      <ul class="options">
+        <li data-correct>neither necessary nor sufficient</li>
+        <li data-why="2 is prime and is not odd. So being odd is not necessary for being prime.">necessary but not sufficient</li>
+        <li data-why="9 is odd and is not prime, because 9 is 3 times 3. So being odd is not sufficient for being prime.">sufficient but not necessary</li>
+      </ul>
+      <ol class="ladder"><li>Is every prime number odd?</li><li>Is every odd number prime?</li></ol>
+      <div class="solution"><p>2 is prime and even, so &ldquo;odd&rdquo; is not necessary. 9 is odd and {m:9=3*3}, so &ldquo;odd&rdquo; is not sufficient. It is neither.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">n is a positive integer. Complete the sentence: &ldquo;{m:n+3} is even&rdquo; is &hellip; for &ldquo;n is odd&rdquo;.</p>
+      <ul class="options">
+        <li data-correct>necessary and sufficient</li>
+        <li data-why="It is sufficient, and it is also necessary. If n is odd, n = 2k + 1, then n + 3 = 2k + 4 = 2(k + 2), which is even.">sufficient but not necessary</li>
+        <li data-why="Both directions hold. If n + 3 is even, then n is an even number take away 3, which is odd. If n is odd, then n + 3 is even.">neither necessary nor sufficient</li>
+      </ul>
+      <ol class="ladder"><li>If {m:n+3} is even, write {m:n+3=2k}. What is n?</li><li>If n is odd, write {m:n=2k+1}. What is {m:n+3}?</li></ol>
+      <div class="solution"><p>If {m:n+3=2k}, then {m:n=2k-3=2(k-2)+1}, which is odd. If {m:n=2k+1}, then {m:n+3=2k+4=2(k+2)}, which is even. Both directions hold, so the condition is necessary and sufficient.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">n is a positive integer. For one of these values of m, &ldquo;n is a multiple of 3&rdquo; is a necessary condition for &ldquo;n is a multiple of m&rdquo;. Which one?</p>
+      <ul class="options">
+        <li data-why="10 is a multiple of 10 and is not a multiple of 3. So a number can be a multiple of 10 without being a multiple of 3.">The value {m:m=10}</li>
+        <li data-correct>The value {m:m=21}</li>
+        <li data-why="25 is a multiple of 25 and is not a multiple of 3. So a number can be a multiple of 25 without being a multiple of 3.">The value {m:m=25}</li>
+      </ul>
+      <ol class="ladder"><li>Necessary means: if n is a multiple of m, then n is a multiple of 3.</li><li>Is m itself a multiple of 3?</li></ol>
+      <div class="solution"><p>{m:21=3*7}, so a multiple of 21 is {m:21k=3(7k)}, a multiple of 3. A number cannot be a multiple of 21 without being a multiple of 3. For 10 and 25, the number m itself is a multiple of m and not a multiple of 3.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. For all and there exists</h2>
+    <p>Look at two statements about positive integers n. &ldquo;For every positive integer n, {m:n^2>=n}&rdquo; is true. Since {m:n>=1}, multiplying both sides by n (which is positive) gives {m:n^2>=n}. &ldquo;There exists a positive integer n with {m:n^2=n+12}&rdquo; is also true, because {m:n=4} gives {m:16=16}. One example is enough to prove the second statement, but no number of examples could prove the first.</p>
+    <p>The words &ldquo;{term:for-all|for all}&rdquo; make a claim about every case. The words &ldquo;{term:there-exists|there exists}&rdquo; claim that at least one case works.</p>
+    <div class="key">
+      <p><b>Key idea:</b> two kinds of claim.</p>
+      <ul class="tick">
+        <li>{term:for-all|For all}: also written &ldquo;for every&rdquo;, &ldquo;each&rdquo;, &ldquo;any&rdquo;. One case that fails makes the claim false. To prove it, you need an argument that covers every case.</li>
+        <li>{term:there-exists|There exists}: also written &ldquo;there is&rdquo;, &ldquo;some&rdquo;, &ldquo;at least one&rdquo;. One case that works makes the claim true. To show it is false, you must show that every case fails.</li>
+        <li>The {term:negation} of &ldquo;for all n, A is true&rdquo; is &ldquo;there exists an n with A false&rdquo;. That n is a counterexample.</li>
+        <li>The negation of &ldquo;there exists an n with A true&rdquo; is &ldquo;for all n, A is false&rdquo;. The word &ldquo;none&rdquo; says the same: &ldquo;no n makes A true&rdquo;.</li>
+        <li>When a statement uses both kinds, the order of the words changes the meaning (the worked example on the order of the words, below, shows how).</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: one example, two jobs</h3>
+      <p>n is a positive integer. Decide whether each claim is true. (a) For every n, {m:3n+1} is even. (b) There exists an n with {m:3n+1=22}.</p>
+      <ol class="steps">
+        <li>(a) is a &ldquo;for all&rdquo; claim, so one failure is enough. Try {m:n=2}: {m:3*2+1=7}, which is odd. So (a) is false.</li>
+        <li>(b) is a &ldquo;there exists&rdquo; claim, so one example is enough. {m:3n+1=22} gives {m:3n=21}, so {m:n=7}. Check: {m:3*7+1=22}. So (b) is true.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: negating a &ldquo;for all&rdquo; claim</h3>
+      <p>Write the negation of &ldquo;every prime number is less than 100&rdquo;. Which of the two is true?</p>
+      <ol class="steps">
+        <li>&ldquo;Every&rdquo; becomes &ldquo;there exists&rdquo;, and &ldquo;less than 100&rdquo; becomes &ldquo;not less than 100&rdquo;, which is &ldquo;100 or more&rdquo;.</li>
+        <li>The negation is: there exists a prime number that is 100 or more.</li>
+        <li>101 is prime: it does not divide by 2, 3, 5 or 7, and {m:11*11=121} is more than 101. So the negation is true, and the statement is false.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the order of the words</h3>
+      <p>x and y are real numbers. Compare (a) &ldquo;for every x, there exists a y such that {m:y>x}&rdquo; and (b) &ldquo;there exists a y such that, for every x, {m:y>x}&rdquo;.</p>
+      <ol class="steps">
+        <li>(a) says: whatever x you are given, you can find a bigger number. That is true: {m:y=x+1} works.</li>
+        <li>(b) says: one single number y is bigger than every x. That is false. Whatever y you choose, take {m:x=y+1}. Then {m:y>x} is false.</li>
+        <li>In (a), y may depend on x. In (b), y is chosen first and must work for every x at once.</li>
+      </ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Claim: for every positive integer n, {m:2^n+1} is prime. Write its negation, and find the smallest n that makes the negation true.</p>
+      <ol class="steps">
+        <li>The negation is: there exists a positive integer n with {m:2^n+1} not prime.</li>
+        <li>{m:2^1+1=3} and {m:2^2+1=5} are prime. The smallest n that works is {m:n=}<span class="blank" data-answers="3">___</span>, which gives {m:2^n+1=}<span class="blank" data-answers="9">___</span>.</li>
+      </ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:2^3+1=9=3*3}, which is not prime. So {m:n=3} makes the negation true, and the claim is false.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: for all and there exists</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which statement is the negation of &ldquo;for every positive integer n, {m:n^3>n^2}&rdquo;?</p>
+      <ul class="options">
+        <li data-correct>There is a positive integer n with {m:n^3<=n^2}</li>
+        <li data-why="This is another claim about every n. The negation of a for all claim needs only one n that breaks it.">For every positive integer n, {m:n^3<=n^2}</li>
+        <li data-why="The opposite of greater than is less than or equal to. At n = 1 the two sides are equal, and that n breaks the original claim.">There is a positive integer n with {m:n^3<n^2}</li>
+      </ul>
+      <ol class="ladder"><li>&ldquo;For every&rdquo; becomes &ldquo;there is&rdquo;.</li><li>What is the opposite of &ldquo;greater than&rdquo;?</li></ol>
+      <div class="solution"><p>The negation is &ldquo;there is a positive integer n with {m:n^3<=n^2}&rdquo;. It is true: {m:n=1} gives {m:1<=1}. So the original claim is false.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Claim: for every positive integer n, {m:n^2+2} is not a multiple of 9. Find the smallest positive integer n that shows the claim is false.</p>
+      <ol class="ladder"><li>The negation is: there is a positive integer n with {m:n^2+2} a multiple of 9.</li><li>Work out {m:n^2+2} for n equal to 1, 2, 3, and so on.</li></ol>
+      <ul class="wrong"><li data-if="18">18 is the value of {m:n^2+2} that is a multiple of 9. The question asks for n.</li><li data-if="5">{m:5^2+2=27} is a multiple of 9, but a smaller n also works.</li></ul>
+      <div class="solution"><p>{m:1^2+2=3}, {m:2^2+2=6} and {m:3^2+2=11} are not multiples of 9. {m:4^2+2=18=9*2}. So {m:n=4} is the smallest counterexample, and the claim is false.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">n and m are positive integers. Which statement is true?</p>
+      <ul class="options">
+        <li data-correct>For every n, there is an m such that {m:n+m} is even</li>
+        <li data-why="Here m is chosen first and must work for every n. If m is odd, n = 2 gives an odd sum. If m is even, n = 1 gives an odd sum. So no single m works.">There is an m such that, for every n, {m:n+m} is even</li>
+        <li data-why="Test n = 2: n + 1 = 3, which is odd. One failure makes a for every claim false.">For every n, {m:n+1} is even</li>
+      </ul>
+      <ol class="ladder"><li>In &ldquo;for every n, there is an m&rdquo;, m may depend on n. Can you always find one?</li><li>In &ldquo;there is an m such that, for every n&rdquo;, one m must work for every n at once.</li></ol>
+      <div class="solution"><p>Given any n, take {m:m=n}. Then {m:n+m=2n}, which is even. So &ldquo;for every n, there is an m such that {m:n+m} is even&rdquo; is true. &ldquo;There is an m such that, for every n, {m:n+m} is even&rdquo; is false: no single m works for both an odd and an even n.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">How would you show that the statement &ldquo;some multiple of 7 is one more than a multiple of 5&rdquo; is true?</p>
+      <ul class="options">
+        <li data-correct>Give one multiple of 7 that is one more than a multiple of 5, such as 21</li>
+        <li data-why="Some means at least one. A single example that works is enough, so no argument about every multiple of 7 is needed.">Prove it for every multiple of 7</li>
+        <li data-why="One example that fails does not show anything about a some claim. You need one example that works.">Find a multiple of 7, such as 14, that is not one more than a multiple of 5</li>
+      </ul>
+      <ol class="ladder"><li>&ldquo;Some&rdquo; is a &ldquo;there exists&rdquo; claim.</li><li>Check 21: is it one more than a multiple of 5?</li></ol>
+      <div class="solution"><p>&ldquo;Some&rdquo; means &ldquo;there exists&rdquo;, so one example is enough. {m:21=3*7} and {m:21=20+1=5*4+1}. So 21 shows the statement is true.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which statement is the negation of &ldquo;no positive integer n has {m:n^2+n+1} even&rdquo;?</p>
+      <ul class="options">
+        <li data-correct>At least one positive integer n has {m:n^2+n+1} even</li>
+        <li data-why="The negation of none is at least one, not all. One such n is enough to make none false.">Every positive integer n has {m:n^2+n+1} even</li>
+        <li data-why="This is a different claim about the odd values. The negation of no n has A is some n has A.">No positive integer n has {m:n^2+n+1} odd</li>
+      </ul>
+      <ol class="ladder"><li>&ldquo;No n has A&rdquo; means &ldquo;for all n, A is false&rdquo;.</li><li>Negate a &ldquo;for all&rdquo; claim.</li></ol>
+      <div class="solution"><p>&ldquo;No n has A&rdquo; is &ldquo;for all n, A is false&rdquo;, so its negation is &ldquo;there exists an n with A true&rdquo;. Here the original statement is true: {m:n^2+n=n(n+1)} is even, so {m:n^2+n+1} is always odd. So the negation is false.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: turning a statement round</h2>
+    <p>An &ldquo;if-then&rdquo; statement can be turned round in three ways. Each one gives a new statement (so four statements in all), and only one of them always agrees with the original.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>The statement: if A, then B.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>The converse: if B, then A. It needs its own proof or its own counterexample.</p></div>
+    </div>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>The statement: if A, then B.</p></div>
+      <div class="flip-side"><h3>Backwards with &ldquo;not&rdquo;</h3><p>The contrapositive: if not B, then not A. It is true or false together with the statement.</p></div>
+    </div>
+    <p>The {term:negation} of the statement is different: at least one case has A true and B false. It is true exactly when the statement is false.</p>
+    <div class="worked">
+      <h3>Worked example: all four at once</h3>
+      <p>n is a positive integer. Statement: if n is a prime number greater than 2, then n is odd. Write the converse, the contrapositive and the negation, and decide which are true.</p>
+      <ol class="steps">
+        <li>The statement is true. An even number greater than 2 has the factor 2 as well as 1 and itself, so it is not prime.</li>
+        <li>Converse: if n is odd, then n is a prime number greater than 2. False: 9 is odd and {m:9=3*3}.</li>
+        <li>Contrapositive: if n is even, then n is not a prime number greater than 2 (so n is 2, or n is not prime). True, like the statement.</li>
+        <li>Negation: there is a prime number greater than 2 that is even. False, because the statement is true.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">n is a positive integer. Statement: if {m:n^2} is a multiple of 4, then n is even. The statement is true. What about its converse and its contrapositive?</p>
+      <ul class="options">
+        <li data-correct>The converse and the contrapositive are both true</li>
+        <li data-why="The contrapositive is true, but so is the converse. If n is even, n = 2k, then n squared is 4k squared, a multiple of 4.">Only the contrapositive is true</li>
+        <li data-why="A true statement always has a true contrapositive. The contrapositive here is if n is odd, then n squared is not a multiple of 4, and an odd number squared is odd.">Only the converse is true</li>
+      </ul>
+      <ol class="ladder"><li>The contrapositive of a true statement is true.</li><li>The converse is &ldquo;if n is even, then {m:n^2} is a multiple of 4&rdquo;. Write {m:n=2k}.</li></ol>
+      <div class="solution"><p>The contrapositive is true because the statement is true. The converse is also true: if {m:n=2k}, then {m:n^2=4k^2}, a multiple of 4. A converse can be true; it must be checked on its own.</p></div>
+    </div>
+    <div class="q" data-answers="18" data-mode="value">
+      <p class="qtext">n is a positive integer. Statement: if n is a multiple of 6 and n is a multiple of 9, then n is a multiple of 54. Find the smallest positive integer n that shows the statement is false.</p>
+      <ol class="ladder"><li>You need a number that is a multiple of 6 and a multiple of 9, but not a multiple of 54.</li><li>List the multiples of 9: 9, 18, 27, and so on. Which is the first that is also a multiple of 6?</li></ol>
+      <ul class="wrong"><li data-if="54">54 is a multiple of 54, so it fits the statement. A counterexample must not be a multiple of 54.</li><li data-if="36">36 is a counterexample, but a smaller one exists.</li></ul>
+      <div class="solution"><p>The multiples of 9 are 9, 18, 27, &hellip;. The first that is also a multiple of 6 is {m:18=6*3=9*2}. It is not a multiple of 54. So 18 is the smallest counterexample, and the statement is false.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A statement of the form &ldquo;if A, then B&rdquo; is true. Which of these must also be true?</p>
+      <ul class="options">
+        <li data-correct>Its contrapositive</li>
+        <li data-why="A true statement can have a false converse. For example, if n is a multiple of 8, then n is even, but 6 is even and not a multiple of 8.">Its converse</li>
+        <li data-why="The negation is true exactly when the statement is false. Here the statement is true, so its negation is false.">Its negation</li>
+      </ul>
+      <ol class="ladder"><li>Which version is broken by exactly the same cases as the statement?</li></ol>
+      <div class="solution"><p>The contrapositive is broken by the same cases as the statement: A true and B false. So it is true whenever the statement is true. The converse may be false, and the negation is false.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Each student has made a step that does not follow. Decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ella says:</b> &ldquo;a and b are real numbers with {m:a^2=b^2}. So {m:a=b}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>a could be the negative of b, for example {m:a=5} and {m:b=-5}</li>
+        <li data-why="Two different numbers can have the same square, such as 5 and &minus;5. Taking square roots gives a = b or a = &minus;b, not a = b alone.">Nothing: taking the square root of both sides gives {m:a=b}</li>
+        <li data-why="Many pairs have equal squares, such as 3 and 3, or 3 and &minus;3. The mistake is in the step that follows, not in the equation.">{m:a^2=b^2} is impossible unless a and b are both 0</li>
+      </ul>
+      <ol class="ladder"><li>Check the step &ldquo;So a = b&rdquo;. Does it follow from {m:a^2=b^2} in every case?</li><li>Find two different numbers with the same square.</li></ol>
+      <div class="solution"><p>{m:5^2=25} and {m:(-5)^2=25}, but 5 is not {m:-5}. From {m:a^2=b^2} you may only conclude {m:a=b} or {m:a=-b}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Omar says:</b> &ldquo;If n is a multiple of 20, then n is a multiple of 10. The number 30 is a multiple of 10, so 30 is a multiple of 20.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-why="The statement is true: 20k is 10 times 2k. The fault is in how Omar used it.">The statement &ldquo;if n is a multiple of 20, then n is a multiple of 10&rdquo; is false</li>
+        <li data-correct>He used the converse, &ldquo;if n is a multiple of 10, then n is a multiple of 20&rdquo;, which is false</li>
+        <li data-why="30 is 3 times 10, so it is a multiple of 10. The fault is in the step from 10 to 20.">30 is not a multiple of 10</li>
+      </ul>
+      <ol class="ladder"><li>Which of the two statements does the argument really use?</li><li>The statement tells you something when n is a multiple of 20. Is 30 a multiple of 20?</li></ol>
+      <div class="solution"><p>The statement says nothing about a number that is a multiple of 10 but not known to be a multiple of 20. Omar used the converse, which 30 breaks: 30 is a multiple of 10 and {m:30/20=1.5}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Kai says:</b> &ldquo;The negation of &lsquo;every square number is odd&rsquo; is &lsquo;every square number is even&rsquo;.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-why="1 is an odd square and 4 is an even square, so both of Kai&rsquo;s statements are false. A statement and its negation cannot both be false.">Nothing: that is the negation</li>
+        <li data-correct>The negation is &ldquo;at least one square number is not odd&rdquo;, for example 4</li>
+        <li data-why="1 is a square number and is odd, so no square number is odd is false. The negation of every is at least one is not.">The negation is &ldquo;no square number is odd&rdquo;</li>
+      </ul>
+      <ol class="ladder"><li>A statement and its negation are never both true and never both false.</li><li>Is 1 a square? Is 4 a square?</li></ol>
+      <div class="solution"><p>The negation of &ldquo;every square number is odd&rdquo; is &ldquo;at least one square number is not odd&rdquo;. It is true, because {m:4=2^2} is even. So the original statement is false.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Leo says:</b> &ldquo;{m:x^2=5x}. Divide both sides by x to get {m:x=5}. So the only solution is {m:x=5}.&rdquo; What went wrong?</p>
+      <ul class="options">
+        <li data-correct>He divided by x, which could be 0, and {m:x=0} is also a solution</li>
+        <li data-why="x squared divided by x is x, for x not 0. That step is right whenever it is allowed.">x squared divided by x is not x</li>
+        <li data-why="5 squared is 25 and 5 times 5 is 25, so x = 5 is a solution. The fault is the solution he lost.">{m:x=5} is not a solution</li>
+      </ul>
+      <ol class="ladder"><li>You can divide by a number only if it is not 0.</li><li>Try {m:x=0} in {m:x^2=5x}.</li></ol>
+      <div class="solution"><p>Dividing by x is allowed only when {m:x!=0}. Factorise instead: {m:x^2-5x=x(x-5)=0}, so {m:x=0} or {m:x=5}. Check: {m:0^2=5*0}. Also {m:x=5} is sufficient for {m:x^2=5x}, but not necessary.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">Take {m:n=20}. Is the statement &ldquo;n is a multiple of 4 or n is a multiple of 5&rdquo; true?</p>
+      <ul class="options">
+        <li data-correct>True: both parts are true, and &ldquo;or&rdquo; includes the case where both are true</li>
+        <li data-why="In maths, or means one or the other or both. Two true parts still make an or statement true.">False: &ldquo;or&rdquo; means exactly one part is true</li>
+        <li data-why="20 is 4 times 5, so it is a multiple of 4. Both parts are true.">False: 20 is not a multiple of 4</li>
+      </ul>
+      <ol class="ladder"><li>Decide each part.</li><li>Does &ldquo;or&rdquo; in maths allow both parts to be true?</li></ol>
+      <div class="solution"><p>{m:20=4*5}, so both parts are true. The inclusive or is true when at least one part is true, so the statement is true.</p></div>
+    </div>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">n is a positive integer. Statement: if n is odd, then {m:n^2+4} is prime. Find the smallest positive integer n that shows the statement is false.</p>
+      <ol class="ladder"><li>Try only odd values of n: 1, 3, 5, and so on.</li><li>Work out {m:n^2+4} each time and check whether it is prime.</li></ol>
+      <ul class="wrong"><li data-if="85">85 is the value of {m:n^2+4} that fails. The question asks for n.</li><li data-if="4">4 is even, so the &ldquo;if&rdquo; part is false. The statement makes no claim about 4.</li><li data-if="11">{m:11^2+4=125} is not prime, but a smaller odd n also fails.</li></ul>
+      <div class="solution"><p>{m:1+4=5}, {m:9+4=13}, {m:25+4=29} and {m:49+4=53} are prime. {m:81+4=85=5*17}, which is not prime. So the smallest counterexample is {m:n=9}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">x is a real number. Complete the sentence: &ldquo;{m:x>0}&rdquo; is &hellip; for &ldquo;{m:x^3>0}&rdquo;.</p>
+      <ul class="options">
+        <li data-correct>necessary and sufficient</li>
+        <li data-why="It is also necessary. If x is 0 or negative, then x cubed is 0 or negative, so x cubed &gt; 0 needs x &gt; 0.">sufficient but not necessary</li>
+        <li data-why="It is also sufficient. A positive number cubed is positive.">necessary but not sufficient</li>
+      </ul>
+      <ol class="ladder"><li>If {m:x>0}, is {m:x^3>0}?</li><li>If {m:x<=0}, what sign is {m:x^3}?</li></ol>
+      <div class="solution"><p>If {m:x>0}, then {m:x^3=x*x*x>0}: sufficient. If {m:x=0}, then {m:x^3=0}; if {m:x<0}, then {m:x^2>0} and {m:x^3=x^2*x<0}. So {m:x^3>0} only if {m:x>0}: necessary. Both hold.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">x is a real number. Is the statement &ldquo;{m:x<-2} only if {m:x<0}&rdquo; true?</p>
+      <ul class="options">
+        <li data-correct>True: it says if {m:x<-2}, then {m:x<0}, and every number below {m:-2} is below 0</li>
+        <li data-why="x = &minus;1 tests the other direction: if x &lt; 0, then x &lt; &minus;2. A only if B means if A, then B.">False, because {m:x=-1} is less than 0 and not less than {m:-2}</li>
+        <li data-why="When the if part is false, the statement makes no claim. x = 1 does not make x &lt; &minus;2 true, so it cannot break the statement.">False, because {m:x=1} makes both parts false</li>
+      </ul>
+      <ol class="ladder"><li>Rewrite &ldquo;A only if B&rdquo; as &ldquo;if A, then B&rdquo;.</li><li>Is every number less than {m:-2} also less than 0?</li></ol>
+      <div class="solution"><p>The statement is &ldquo;if {m:x<-2}, then {m:x<0}&rdquo;. A number below {m:-2} is below 0, so it is true.</p></div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">How many of the positive integers from 1 to 40 make the statement &ldquo;n is a multiple of 4 and n is not a multiple of 3&rdquo; true?</p>
+      <ol class="ladder"><li>List the multiples of 4 up to 40.</li><li>Cross out those that are also multiples of 3.</li></ol>
+      <ul class="wrong"><li data-if="10">That counts every multiple of 4. The &ldquo;and&rdquo; also needs n not to be a multiple of 3.</li><li data-if="3">That counts the multiples of 4 that are also multiples of 3. The statement asks for the ones that are not.</li></ul>
+      <div class="solution"><p>The multiples of 4 up to 40 are 4, 8, 12, 16, 20, 24, 28, 32, 36 and 40. Of these, 12, 24 and 36 are multiples of 3. That leaves 4, 8, 16, 20, 28, 32 and 40: 7 numbers.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The first four are multiple choice, in the style of admissions tests that ask you to judge statements and arguments: decide on paper before you choose. The last is a proof. Write it on paper, then open the mark scheme and tick each mark you earned. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct statement.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext">n is a positive integer. Consider the statement &ldquo;if {m:n^2+3} is a multiple of 4, then n is odd&rdquo;. Which is correct?</p>
+      <ul class="options">
+        <li data-correct>The statement is true, and so is its converse</li>
+        <li data-why="The converse is if n is odd, then n squared + 3 is a multiple of 4. It is true: n = 2k + 1 gives 4k squared + 4k + 4, which is 4 times an integer.">The statement is true, but its converse is false</li>
+        <li data-why="n = 1 gives 4, a multiple of 4, and 1 is odd. That fits the statement, so it is not a counterexample.">The statement is false, and {m:n=1} is a counterexample</li>
+      </ul>
+      <ol class="ladder"><li>Could n be even? Write {m:n=2k} and work out {m:n^2+3}.</li><li>That is the contrapositive of the statement: if n is even, is {m:n^2+3} a multiple of 4?</li><li>For the converse, write {m:n=2k+1} and expand {m:n^2+3}.</li></ol>
+      <div class="solution"><p>Contrapositive: if {m:n=2k}, then {m:n^2+3=4k^2+3}, which leaves remainder 3 when divided by 4. So it is not a multiple of 4, and the statement is true. Converse: if {m:n=2k+1}, then {m:n^2+3=4k^2+4k+4=4(k^2+k+1)}, a multiple of 4. So the converse is true too.</p></div>
+    </div>
+    <div class="q" data-type="mc" data-fixed-order>
+      <p class="qtext">Claim: {m:x^2>=x} for every real number x. A student writes three lines. (I) {m:x^2-x=x(x-1)}. (II) If {m:x>=1}, both factors are 0 or more, so {m:x^2-x>=0}. (III) If {m:x<1}, both factors are negative, so their product is positive. Which line is wrong?</p>
+      <ul class="options">
+        <li data-why="x times (x &minus; 1) expands to x squared &minus; x, so line I is right.">Line I</li>
+        <li data-why="If x is 1 or more, then x and x &minus; 1 are both 0 or more, so their product is 0 or more. Line II is right.">Line II</li>
+        <li data-correct>Line III</li>
+      </ul>
+      <ol class="ladder"><li>Test each line with a number. Try {m:x=2}, then {m:x=-1}.</li><li>Now try a number between 0 and 1, such as {m:x=0.5}. Which line is about that number?</li><li>Check the sign of each factor, x and {m:x-1}, at that value.</li></ol>
+      <div class="solution"><p>Line III is wrong. For {m:x=0.5}, x is positive and {m:x-1=-0.5} is negative, so the product {m:0.5*(-0.5)=-0.25} is negative. In fact the claim is false: {m:0.5^2=0.25}, which is less than 0.5.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">n is a positive integer. Complete the sentence: &ldquo;{m:n^2} is a multiple of 12&rdquo; is &hellip; for &ldquo;n is a multiple of 6&rdquo;.</p>
+      <ul class="options">
+        <li data-correct>necessary and sufficient</li>
+        <li data-why="It is sufficient, and it is also necessary. If n = 6k, then n squared = 36k squared = 12 times 3k squared, a multiple of 12.">sufficient but not necessary</li>
+        <li data-why="It is necessary, and it is also sufficient. If n squared is a multiple of 12, then n squared is even and a multiple of 3, so n is even and a multiple of 3, which makes n a multiple of 6.">necessary but not sufficient</li>
+      </ul>
+      <ol class="ladder"><li>If {m:n=6k}, what is {m:n^2}?</li><li>If {m:n^2} is a multiple of 12, it is even and a multiple of 3. What does that tell you about n?</li><li>A square of a number of the form {m:3k+1} or {m:3k+2} is one more than a multiple of 3.</li></ol>
+      <div class="solution"><p>Necessary: if {m:n=6k}, then {m:n^2=36k^2=12(3k^2)}. Sufficient: if {m:n^2} is a multiple of 12, then {m:n^2} is even, so n is even (Section 3 above). Also {m:n^2} is a multiple of 3. If n were {m:3k+1} or {m:3k+2}, then {m:n^2} would be one more than a multiple of 3, as the cases {m:3k+1} and {m:3k+2} show in <a href="proof-methods.html">the proof-methods topic</a>. So n is a multiple of 3. Write {m:n=3b}. Since n is even, b is even (an odd b would make {m:3b} odd), so {m:b=2c} and {m:n=6c}. So n is even and a multiple of 3, and n is a multiple of 6. Both directions hold.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">x and y are real numbers. Which of these statements is false?</p>
+      <ul class="options">
+        <li data-why="Given any x, take y = &minus;x. Then x + y = 0. So this statement is true.">For every x, there is a y such that {m:x+y=0}</li>
+        <li data-why="Take y = 0. Then x times y = 0 for every x. So this statement is true.">There is a y such that, for every x, {m:x*y=0}</li>
+        <li data-correct>There is a y such that, for every x, {m:x+y=0}</li>
+      </ul>
+      <ol class="ladder"><li>In each statement, decide whether y is chosen before x or after it.</li><li>For each &ldquo;there is a y&rdquo; statement, ask: can one single y work for two different values of x?</li></ol>
+      <div class="solution"><p>The statement &ldquo;there is a y such that, for every x, {m:x+y=0}&rdquo; needs one y that works for every x. Whatever y is, {m:x=1-y} gives {m:x+y=1}, not 0. So it is false. &ldquo;For every x, there is a y such that {m:x+y=0}&rdquo; is true with {m:y=-x}, and &ldquo;there is a y such that, for every x, {m:x*y=0}&rdquo; is true with {m:y=0}.</p></div>
+    </div>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext">[4 marks] Prove that for every integer n, if {m:n^2-6n+5} is even, then n is odd. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Starting from {m:n^2-6n+5} tells you little about n. Which other statement is true exactly when this one is?</li><li>Prove the contrapositive: if n is even, then {m:n^2-6n+5} is odd.</li><li>Write {m:n=2k} and substitute.</li><li>Write the result as 2 times an integer, plus 1.</li></ol>
+      <div class="solution">
+        <p>Prove the contrapositive: if n is even, then {m:n^2-6n+5} is odd. Let {m:n=2k}, where k is an integer. Then {m:n^2-6n+5=4k^2-12k+5=2(2k^2-6k+2)+1}. The number {m:2k^2-6k+2} is an integer, so the expression is odd. The contrapositive is true, so the statement is true. Check with {m:n=4}: {m:16-24+5=-3}, which is odd.</p>
+        <ul class="markscheme">
+          <li><b>B1</b> for stating the contrapositive: if n is even, then {m:n^2-6n+5} is odd</li>
+          <li><b>M1</b> for substituting {m:n=2k}</li>
+          <li><b>M1</b> for {m:4k^2-12k+5} written as {m:2(2k^2-6k+2)+1}</li>
+          <li><b>A1</b> for a conclusion that the contrapositive, and so the statement, is true</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>&ldquo;If A, then B&rdquo; has one way to fail.</b> It claims something only about the cases where A is true, so it is broken only by A true and B false. That is why a case with A false never counts against it.</li>
+      <li><b>The contrapositive fails in the same cases.</b> &ldquo;If not B, then not A&rdquo; is also broken only by B false and A true. So the two always agree, and proving one proves the other.</li>
+      <li><b>The converse fails in different cases.</b> &ldquo;If B, then A&rdquo; is broken by B true and A false, which the statement allows. So a true statement can have a false converse.</li>
+      <li><b>Negating swaps &ldquo;and&rdquo; with &ldquo;or&rdquo;, and &ldquo;every&rdquo; with &ldquo;some&rdquo;.</b> &ldquo;A and B&rdquo; fails when at least one part fails, and &ldquo;every case works&rdquo; fails when at least one case fails.</li>
+      <li><b>Sufficient and necessary are one if-then statement, read from each end.</b> &ldquo;If A, then B&rdquo; puts the A cases inside the B cases. Inside the small set is enough to be in the big one, and a number cannot be in the small set without being in the big one.</li>
+      <li><b>One example settles &ldquo;there exists&rdquo;, and one failure settles &ldquo;for all&rdquo;.</b> Neither job needs more than one case, but the opposite jobs need an argument about every case.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Reading &ldquo;or&rdquo; as &ldquo;one or the other but not both&rdquo;. In maths it always includes both.</li>
+      <li>Negating &ldquo;and&rdquo; without changing it to &ldquo;or&rdquo;, or negating &ldquo;greater than&rdquo; as &ldquo;less than&rdquo; instead of &ldquo;less than or equal to&rdquo;.</li>
+      <li>Thinking a case with the &ldquo;if&rdquo; part false breaks an &ldquo;if-then&rdquo; statement.</li>
+      <li>Reading &ldquo;A if B&rdquo; as &ldquo;if A, then B&rdquo;. The part after &ldquo;if&rdquo; is the condition.</li>
+      <li>Treating the converse as true because the statement is true.</li>
+      <li>Mixing up the converse (swap) with the contrapositive (swap and negate both).</li>
+      <li>Getting necessary and sufficient the wrong way round. Write &ldquo;if &hellip;, then &hellip;&rdquo; first.</li>
+      <li>Negating &ldquo;every&rdquo; as &ldquo;none&rdquo; or as &ldquo;every &hellip; is not&rdquo;. The negation is &ldquo;at least one is not&rdquo;.</li>
+      <li>Using one example to prove a &ldquo;for all&rdquo; statement.</li>
+      <li>Concluding {m:a=b} from {m:a^2=b^2}, or dividing by a letter that could be 0.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="proof-logic">
+      <li><label><input type="checkbox"> decide whether a statement joined with and, or, not is true, and negate an and or an or statement</label></li>
+      <li><label><input type="checkbox"> say when an if-then statement is false, and rewrite &ldquo;A only if B&rdquo; and &ldquo;A if B&rdquo; as if-then statements</label></li>
+      <li><label><input type="checkbox"> write the converse and the contrapositive of a statement, and prove a statement by proving its contrapositive</label></li>
+      <li><label><input type="checkbox"> decide whether one condition is necessary, sufficient, both or neither for another</label></li>
+      <li><label><input type="checkbox"> tell a for all claim from a there exists claim, negate each one, and say why the order of the words matters</label></li>
+      <li><label><input type="checkbox"> spot an invalid step, such as concluding a = b from a squared = b squared, or using a converse as if it were true</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {know-more}
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the map</a> <a class="btn btn-ghost-dark" href="glossary.html">Glossary</a></p>
+  </div>
+</section>
+</main>
