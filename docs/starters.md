@@ -79,6 +79,26 @@ must never give the answer away: label unknowns `?` or with a letter, and use on
 7. Broadly engaging: the themes reach well beyond maths (medicine, art, music, sport, nature, codes, money), and
    women and mathematicians from outside Europe are well represented.
 
+
+## Games (decisions, 16 Dec 2026)
+
+Games are a section under Teachers, not under Lesson starters: the Teachers page has a Games card, `/games/` lists the games, and the lesson starters pages do not mention them (the old `/starters/games/` addresses redirect, in `public/_redirects`). Each game is a page built by `scripts/build-games.mjs` with a script in `public/js/`, styles in `public/css/games.css`, and nothing stored or sent anywhere.
+
+- **Target Number** (`target-number.html`): six numbers and a target from 101 to 999, sixty seconds on a clock (doubled from thirty at the owner's request), and music. Choose 0 to 4 large numbers (25, 50, 75, 100); the rest are small (two each of 1 to 10). The player types or taps a working such as `(100 + 6) × 4 - 7`. The rules are checked by a small parser in `target-number-logic.mjs` that never uses `eval`: every number comes from the six and is used at most once, and each step must give a whole number above zero. Scoring: 10 on the target, 7 within 5, 5 within 10, otherwise 0. After the time is up, "Show a best answer" searches every way of combining the numbers. The music is a sixty-second tune made for this site and played by the browser's Web Audio (`target-number-music.mjs`): no sound file, nothing fetched. It begins when Start is pressed, because browsers only allow sound after a click. The game is its own: its name, music and look are this site's, and it does not use any television programme's name, theme or branding. Never add a recording of someone else's music.
+- **Maths word search** (`word-search.html`): twelve words hidden in a 14 by 14 grid, a new random puzzle each visit and each press of "Make a new puzzle". Topics: Number, ratio and money; Algebra and graphs; Shape and space; Probability and statistics; or Mixed. The words are the **one-word terms of the GCSE glossary** (`src/starters/word-bank.mjs`, which reads `src/book/glossary.mjs`, the single source), apart from a short list left out (exam command words such as "Explain", and words that are not maths in themselves). Pressing a word in the list shows its glossary meaning and a link to its glossary entry; finding a word on screen shows it too. A player selects a word by dragging across its letters (mouse, pen or finger) or with the keyboard (arrow keys, Enter on the first and last letter). The puzzle's code (for example `shape-easier-48213`) goes after the # in the address, so a teacher can make the same puzzle again; "Show the answers" marks every hidden word. Print shows only the sheet: name and date line, grid and the word list with tick boxes.
+
+Adding a glossary term adds it to the word search automatically. Keep the games' text plain: no external links, and no third-party script, font or sound.
+
+## Puzzles (decisions, 17 Dec 2026)
+
+Puzzles sit on the same Games page, under a "Puzzles" heading, each on a page of its own (owner decision, 17 Dec 2026): `magic-square.html`, `number-pyramid.html` and `cross-number.html`. Defaults chosen without the owner's say, to revisit if wanted: every puzzle has a **Check** button (marks wrong entries with a dashed border, never colour alone) and **Hint** (fills in one entry), plus "Show the answer"; and the levels are **Easy / Medium / Hard**, not key stages.
+
+- **One file per puzzle.** `src/games/puzzles/<id>.mjs` (the page's words), `public/js/<id>-logic.mjs` (making and checking the puzzle, no page code, unit-tested) and `public/js/<id>.mjs` (the page). `scripts/build-games.mjs` finds every file in `src/games/puzzles/` and builds its page, so a new puzzle adds no line to a shared list apart from its sitemap entry. `public/js/puzzle-common.mjs` is the shared part: seeded random helpers, the level menu, the buttons and the puzzle code in the address.
+- **Puzzle codes.** `level-number` (such as `medium-48213`) after the # in the address makes the same puzzle again, so a teacher can print a puzzle and keep its answer.
+- **One answer each.** The magic square and number pyramid give just enough numbers (checked with a rank test in `rankOf`) for exactly one solution. The cross-number's answers are fixed by its clues: each clue is stored as its parts and `clueValue` works it out again, so the unit tests check every clue equals its answer.
+- **Hard limits as for the games**: nothing stored or sent, no external link, no third-party script, font or sound.
+
+
 ## Accuracy
 No starter is published until someone other than its author has checked every fact and every answer against its
 sources (the repo's maths accuracy gate). The reviewer's corrections go into the same file.

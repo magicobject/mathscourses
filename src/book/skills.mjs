@@ -110,5 +110,8 @@ export const RETIRED_SKILL_IDS = Object.freeze([]);
 /** The topics the pilot placement walk can visit: the four pilot topics and every topic below them. */
 export const PILOT_WALK_TOPICS = Object.freeze(Object.keys(SKILLS));
 
+/** The one topic every fresh placement run starts with (spec section 3.4). */
+export const PLACEMENT_START_TOPIC = 'fractions';
+
 /** The topics that get a topic check in the pilot. */
 export const PILOT_TOPIC_CHECKS = Object.freeze(['fractions', 'solving-equations', 'rearranging-formulae', 'trigonometry']);

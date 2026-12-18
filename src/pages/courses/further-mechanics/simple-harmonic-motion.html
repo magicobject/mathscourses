@@ -1,0 +1,1168 @@
+<main class="book strand-fm-variable" data-calc="scientific" data-book-page="topic" data-topic="simple-harmonic-motion">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Variable forces and motion &middot; Part 2</span>
+      <h1>Simple harmonic motion</h1>
+      <p class="lead">A particle that is always pulled back towards a centre, harder the further out it is, swings back and forth for ever. This page starts from the motion itself: where the particle is fastest, where it stops, and which way it is pulled. Then it shows that the motion is the shadow of a point going round a circle, which is why sines and cosines describe it, and uses that to find speeds, accelerations and the time between two positions.</p>
+      <p class="where-use"><b>Where you will use this:</b> on the next page, where a particle on a spring or an elastic string moves in exactly this way, and in Further Pure, where the same motion comes out of a differential equation.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Mechanics</a> <span aria-hidden="true">/</span> <span>Simple harmonic motion</span></nav>
+    {page-facts}
+    <p><b>Which way is positive.</b> Every particle on this page moves along a straight line through a fixed point {m:O}, the centre of the motion. The displacement {m:x} is measured from {m:O}, and positive to the right of {m:O} (or upwards, for a tide). A velocity or an acceleration is positive when it points in the positive direction.</p>
+    <p><b>The letters on this page.</b> {m:t} is the time in seconds and {m:x} the displacement from {m:O} in metres. {m:v} is the velocity in metres per second. On this page the letter {m:a} is the <i>amplitude</i>, the greatest distance from {m:O}, in metres; OCR MEI writes it {m:A}. The acceleration is never called {m:a} here: it is written {m:frac(d^2x, dt^2)}, the second derivative of {m:x}, or in words. {m:omega} is the angular frequency, a positive constant in radians per second. The period, the time for one complete oscillation, is written in words. {m:theta} is an angle in radians, {m:t_1} and {m:t_2} are times to be found, and {m:y} is a distance from a fixed point {m:L} that is not the centre, where a question needs one.</p>
+    <p><b>Radians.</b> Every sine, cosine and inverse on this page is in radians. Set your calculator to radians before you start.</p>
+    {/page-facts}
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">Find {m:frac(d, dt)(3 sin 2t)} when {m:t=0}.</p>
+      <ol class="ladder"><li>The derivative of {m:sin kt} is {m:k cos kt}.</li><li>Then put in the time; {m:cos 0} is 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That leaves out the 2 from inside the sine. The chain rule multiplies by it.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(d, dt)(3 sin 2t)=6 cos 2t}, which is 6 when {m:t=0}.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">A point moves round a circle of radius 0.5 metres at a constant angular speed of 4 radians per second. Find the size of its acceleration in metres per second squared.</p>
+      <ol class="ladder"><li>The acceleration points to the centre and has size {m:r omega^2}.</li><li>Square the angular speed before multiplying by the radius.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is {m:r omega}, the speed. The acceleration is {m:r omega^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:r omega^2=0.5*16=8} metres per second squared, towards the centre.</p></div>
+    </div>
+    <div class="q" data-answers="14" data-mode="value">
+      <p class="qtext">A particle moves so that {m:v frac(dv, dx)=-2x}, and it passes {m:O} at 4 metres per second. Find {m:v^2} when {m:x=1}.</p>
+      <ol class="ladder"><li>Integrate both sides with respect to {m:x}: the left side gives {m:frac(1, 2)v^2}.</li><li>Use the speed at {m:O} for the constant, then double.</li></ol>
+      <ul class="wrong">
+        <li data-if="15">That loses the half: {m:int() v dv} is {m:frac(1, 2)v^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2)v^2=-x^2+c}, and {m:v=4} at {m:x=0} gives {m:c=8}. So {m:v^2=16-2x^2}, which is 14 when {m:x=1}.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="0.775" data-mode="value">
+      <p class="qtext">Solve {m:sin theta=0.7} for {m:theta} between 0 and {m:frac(pi, 2)}, in radians, to 3 significant figures.</p>
+      <ol class="ladder"><li>Set the calculator to radians.</li><li>Use the inverse sine key.</li></ol>
+      <ul class="wrong">
+        <li data-if="44.4">That is in degrees. Set the calculator to radians.</li>
+      </ul>
+      <div class="solution"><p>{m:theta=sin^(-1)(0.7)=0.77540}, which is 0.775 radians.</p></div>
+    </div>
+    <div class="q" data-answers="1.05" data-mode="value">
+      <p class="qtext">Find the period of the graph of {m:y=sin 6t}, to 3 significant figures.</p>
+      <ol class="ladder"><li>{m:sin t} repeats every {m:2 pi}.</li><li>With {m:6t} inside, the graph repeats when {m:6t} has grown by {m:2 pi}.</li></ol>
+      <ul class="wrong">
+        <li data-if="37.7">That multiplies {m:2 pi} by 6. The graph repeats six times as often, so divide.</li>
+      </ul>
+      <div class="solution"><p>The period is {m:frac(2 pi, 6)=frac(pi, 3)=1.0472}, which is 1.05.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Back and forth about a centre</h2>
+    <p><b>An example first.</b> A particle on a smooth table is tied between two springs, pulled 0.5 metres to the right and let go. It moves left, slowly at first, then faster. It is fastest as it passes the middle point {m:O}, where the two springs balance. Past {m:O} it slows down, stops 0.5 metres to the left of {m:O}, and comes back. With nothing to take its energy away, it goes on like this for ever, between two ends 0.5 metres either side of {m:O}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> describe the motion before you calculate anything.</p>
+      <ul class="tick">
+        <li>The particle moves back and forth about a fixed point {m:O}, the {term:centre-of-oscillation|centre of oscillation}. Its displacement {m:x} is measured from {m:O}.</li>
+        <li>The {term:amplitude|amplitude} {m:a} is the distance from {m:O} to either end. It is half the distance between the ends.</li>
+        <li>At the ends the particle stops for an instant, but its acceleration is at its greatest, pointing back towards {m:O}. That is what turns it round.</li>
+        <li>At {m:O} the speed is greatest and the acceleration is zero: it has stopped speeding up and is about to start slowing down.</li>
+        <li>The acceleration always points towards {m:O}. So the particle speeds up while it moves towards {m:O} and slows down while it moves away.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:simple-harmonic-motion-line}<figcaption>The same particle at four moments as it moves from right to left. The acceleration (dotted) points towards {m:O} every time; the velocity (dashed) points the way the particle moves.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: the centre and the amplitude from the ends</h3>
+      <p>A particle oscillates between two points that are 1.2 metres apart. Where is the centre, what is the amplitude, and where are the speed and the acceleration greatest?</p>
+      <ol class="steps"><li>The centre {m:O} is halfway between the ends, 0.6 metres from each.</li><li>The amplitude is the distance from {m:O} to an end: 0.6 metres, not 1.2 metres.</li><li>The speed is greatest at {m:O}. The acceleration is greatest at the two ends, where the particle is at rest, and points towards {m:O}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: speeding up or slowing down?</h3>
+      <p>A particle oscillates about {m:O}. It passes the point {m:x=0.3} moving in the positive direction. Is it speeding up or slowing down, and which way does its acceleration point?</p>
+      <ol class="steps"><li>The particle is right of {m:O} and moving right, so it is moving away from {m:O}.</li><li>The acceleration points towards {m:O}: to the left, the negative direction.</li><li>The velocity and the acceleration point opposite ways, so the particle is slowing down. It will stop at the right-hand end and come back.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle oscillates along a line between two points that are 2.6 metres and 4.2 metres from a wall. Find how far the centre is from the wall, and the amplitude.</p>
+      <ol class="steps"><li>The centre is halfway between the ends: <span class="blank" data-answers="3.4">___</span> metres from the wall.</li><li>The amplitude is the distance from the centre to an end: <span class="blank" data-answers="0.8">___</span> metres.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The centre is {m:frac(2.6+4.2, 2)=3.4} metres from the wall, and the amplitude is {m:4.2-3.4=0.8} metres.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: back and forth about a centre</h2>
+    <div class="q" data-answers="0.9" data-mode="value">
+      <p class="qtext">A particle oscillates between two points 1.8 metres apart. Find the amplitude in metres.</p>
+      <ol class="ladder"><li>Where is the centre?</li><li>The amplitude is the distance from the centre to one end.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.8">That is the whole distance between the ends. The amplitude is from the centre to one end.</li>
+      </ul>
+      <div class="solution"><p>The centre is halfway, so the amplitude is {m:frac(1.8, 2)=0.9} metres.</p></div>
+    </div>
+    <div class="q" data-answers="2.3" data-mode="value">
+      <p class="qtext">A particle oscillates between two points that are 1.5 metres and 3.1 metres from a fixed post. How far from the post, in metres, is the centre of oscillation?</p>
+      <ol class="ladder"><li>The centre is halfway between the two ends.</li><li>Add the two distances from the post and halve.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.8">That is the amplitude, the distance from the centre to an end. The question asks how far the centre is from the post.</li>
+      </ul>
+      <div class="solution"><p>The centre is {m:frac(1.5+3.1, 2)=2.3} metres from the post.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Where is the acceleration of an oscillating particle zero?</p>
+      <ul class="options">
+        <li data-correct>At the centre, where the speed is greatest</li>
+        <li data-why="At the ends the particle is at rest for an instant, but its velocity is changing from one direction to the other there, so its acceleration is greatest.">At each end, because the particle is at rest there</li>
+        <li data-why="The acceleration is towards the centre and is zero at the centre itself. The particle does speed up on the way in.">Nowhere: the particle is always slowing down</li>
+      </ul>
+      <ol class="ladder"><li>Which way does the acceleration point on each side of the centre?</li><li>Where does it change direction?</li></ol>
+      <div class="solution"><p>The acceleration points towards {m:O} from both sides, so it changes direction at {m:O}, where it is zero. That is where the speed has stopped rising, so the speed is greatest there.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">An oscillating particle is at one end of its motion. Which describes its acceleration there?</p>
+      <ul class="options">
+        <li data-correct>As large as it ever gets, pointing towards the centre</li>
+        <li data-why="Being at rest does not mean having no acceleration. The velocity is changing from one direction to the other, so the acceleration is not zero.">Zero, because the particle is at rest</li>
+        <li data-why="The particle turns back towards the centre, so its acceleration points towards the centre, not away from it.">As large as it ever gets, pointing away from the centre</li>
+      </ul>
+      <ol class="ladder"><li>What happens to the particle a moment after it reaches the end?</li><li>Which way must the acceleration point to turn it round?</li></ol>
+      <div class="solution"><p>The particle turns round at the end, back towards {m:O}. Its acceleration points to {m:O} and is greatest there, because the end is as far from {m:O} as it gets.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">An oscillating particle is left of the centre and moving to the right. Which is true?</p>
+      <ul class="options">
+        <li data-correct>It is speeding up, because it is moving towards the centre and its acceleration points that way</li>
+        <li data-why="Its displacement is negative, but what matters is the direction of the acceleration compared with the velocity: both point right, towards the centre.">It is slowing down, because its displacement is negative</li>
+        <li data-why="Its acceleration points towards the centre, which is to the right of the particle.">Its acceleration points to the left</li>
+      </ul>
+      <ol class="ladder"><li>Which way does the acceleration point when the particle is left of the centre?</li><li>Do the velocity and the acceleration point the same way?</li></ol>
+      <div class="solution"><p>Left of {m:O} the acceleration points right, towards {m:O}, the same way as the velocity, so the particle speeds up until it reaches {m:O}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. The defining equation</h2>
+    <p><b>An example first.</b> A particle moves with {m:frac(d^2x, dt^2)=-9x}. At {m:x=0.2} its acceleration is {m:-9*0.2=-1.8} metres per second squared: it points left, towards {m:O}. At {m:x=-0.2} the acceleration is {m:+1.8}: it points right, again towards {m:O}. At {m:x=0.4} it is {m:-3.6}, twice as large, because the particle is twice as far out. At {m:O} it is zero. That is the motion of lesson 1, written as an equation.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a particle moves with {term:simple-harmonic-motion|simple harmonic motion} about {m:O} when</p>
+      <ul class="tick">
+        <li>{m:frac(d^2x, dt^2)=-omega^2 x}, where {m:omega} is a positive constant, the {term:angular-frequency|angular frequency}, in radians per second.</li>
+        <li>The size of the acceleration is proportional to the distance from {m:O}, and the minus sign says it points towards {m:O}: when {m:x} is positive the acceleration is negative, and the other way round.</li>
+        <li>The minus sign does <i>not</i> mean the particle is slowing down. It speeds up whenever it moves towards {m:O}.</li>
+        <li>The number in front of {m:x} is {m:omega^2}, so {m:omega} is its square root. Lesson 3 shows why it is written as a square, and why it is called an angular frequency.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: reading the equation</h3>
+      <p>A particle moves with {m:frac(d^2x, dt^2)=-16x}. Find {m:omega}, and the acceleration when {m:x=0.25} and when {m:x=-0.1}.</p>
+      <ol class="steps"><li>{m:omega^2=16}, so {m:omega=4} radians per second.</li><li>At {m:x=0.25}: {m:frac(d^2x, dt^2)=-16*0.25=-4} metres per second squared, towards {m:O} (to the left).</li><li>At {m:x=-0.1}: {m:frac(d^2x, dt^2)=-16*(-0.1)=1.6} metres per second squared, towards {m:O} (to the right).</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: which of these are simple harmonic?</h3>
+      <p>Decide whether each acceleration law gives simple harmonic motion about {m:O}: (i) {m:frac(d^2x, dt^2)=-5x}; (ii) {m:frac(d^2x, dt^2)=5x}; (iii) {m:frac(d^2x, dt^2)=-5x^3}.</p>
+      <ol class="steps"><li>(i) Yes: it has the form {m:-omega^2 x} with {m:omega^2=5}, so {m:omega=sqrt(5)} radians per second.</li><li>(ii) No: when {m:x} is positive the acceleration is positive, pointing away from {m:O}. The particle is pushed further out, not pulled back.</li><li>(iii) No: the acceleration does point towards {m:O}, but it is proportional to {m:x^3}, not to {m:x}. Twice as far out gives eight times the acceleration, not twice.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle moves with {m:frac(d^2x, dt^2)=-25x}. Find {m:omega}, and the acceleration when {m:x=-0.12}.</p>
+      <ol class="steps"><li>{m:omega^2=25}, so {m:omega=}<span class="blank" data-answers="5">___</span> radians per second.</li><li>At {m:x=-0.12} the acceleration is <span class="blank" data-answers="3">___</span> metres per second squared, pointing towards {m:O}.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:omega=5} radians per second, and the acceleration is {m:-25*(-0.12)=3} metres per second squared, in the positive direction, towards {m:O}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the defining equation</h2>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">A particle moves with {m:frac(d^2x, dt^2)=-64x}. Find {m:omega} in radians per second.</p>
+      <ol class="ladder"><li>Compare with {m:frac(d^2x, dt^2)=-omega^2 x}.</li><li>The number in front of {m:x} is {m:omega^2}: take its square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="64">That is {m:omega^2}. Take the square root to get {m:omega}.</li>
+      </ul>
+      <div class="solution"><p>{m:omega^2=64}, so {m:omega=8} radians per second.</p></div>
+    </div>
+    <div class="q" data-answers="4.2" data-mode="value">
+      <p class="qtext">A particle moves with {m:frac(d^2x, dt^2)=-12x}. Find its acceleration, in metres per second squared, when {m:x=-0.35}.</p>
+      <ol class="ladder"><li>Put the displacement, with its sign, into the equation.</li><li>The particle is left of {m:O}, so its acceleration should point right, towards {m:O}: check the sign.</li></ol>
+      <ul class="wrong">
+        <li data-if="-4.2">That has the sign wrong. Left of {m:O} the acceleration points towards {m:O}, in the positive direction: minus times minus is plus.</li>
+      </ul>
+      <div class="solution"><p>{m:-12*(-0.35)=4.2} metres per second squared, in the positive direction, towards {m:O}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these acceleration laws gives simple harmonic motion about {m:O}?</p>
+      <ul class="options">
+        <li data-correct>{m:frac(d^2x, dt^2)=-7x}</li>
+        <li data-why="This is always negative, so left of O it points away from O, not towards it. It is also proportional to x squared, not to x: doubling the distance multiplies the acceleration by four.">{m:frac(d^2x, dt^2)=-7x^2}</li>
+        <li data-why="This points towards O on both sides, but it grows as the particle gets nearer to O, and is not defined at O. The pull must be proportional to x itself, not to its reciprocal.">{m:frac(d^2x, dt^2)=-frac(7, x)}</li>
+      </ul>
+      <ol class="ladder"><li>The acceleration must point towards {m:O} on both sides: try a positive and a negative {m:x}.</li><li>It must also be proportional to {m:x} itself, not to a power of {m:x} or to one over {m:x}.</li></ol>
+      <div class="solution"><p>Only {m:-7x} has the form {m:-omega^2 x}, with {m:omega=sqrt(7)} radians per second.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Kai says: &ldquo;In the defining equation, the minus sign means the particle is always slowing down.&rdquo; Which is right?</p>
+      <ul class="options">
+        <li data-correct>The minus sign means the acceleration points towards {m:O}; the particle speeds up whenever it moves towards {m:O}</li>
+        <li data-why="Then it would never come back to the centre faster than it left the end, but it does: it is fastest at O.">Kai is right: the particle loses speed all the time</li>
+        <li data-why="The sign is part of the law. Without it the acceleration would point away from O and there would be no oscillation.">The minus sign does not matter and can be left out</li>
+      </ul>
+      <ol class="ladder"><li>Take a particle right of {m:O} moving left. What sign is its velocity, and what sign is its acceleration?</li><li>Speeding up means the velocity and the acceleration point the same way.</li></ol>
+      <div class="solution"><p>Right of {m:O}, moving left, both the velocity and the acceleration are negative, so the particle speeds up. The minus sign gives the direction of the acceleration, towards {m:O}; whether the particle speeds up depends on which way it is moving.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">A particle moves with simple harmonic motion about {m:O}. When it is 0.8 metres from {m:O} its acceleration is 7.2 metres per second squared towards {m:O}. Find {m:omega} in radians per second.</p>
+      <ol class="ladder"><li>The size of the acceleration is {m:omega^2} times the distance from {m:O}.</li><li>Find {m:omega^2} first, then its square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">That is {m:omega^2}. Take the square root.</li>
+      </ul>
+      <div class="solution"><p>{m:omega^2*0.8=7.2}, so {m:omega^2=9} and {m:omega=3} radians per second.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. The shadow of circular motion</h2>
+    <p><b>An example first.</b> A point goes round a circle of radius 0.5 metres at a steady 2 radians per second, starting at the right-hand end of a horizontal diameter. Shine a light straight down on it, and watch its shadow on the diameter. After {m:t} seconds the radius to the point has turned through {m:2t} radians, so the shadow is at {m:x=0.5 cos 2t}. After 0.4 seconds, {m:x=0.5 cos 0.8=0.348353}: 0.348 metres from the centre. The shadow moves back and forth between the two ends of the diameter, fastest in the middle, stopping at the ends: the motion of lesson 1.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the shadow on a diameter of a point going round a circle at a steady angular speed moves with simple harmonic motion.</p>
+      <ul class="tick">
+        <li>A point goes round a circle of radius {m:a} at angular speed {m:omega}, starting at the end of the diameter. After {m:t} seconds the radius has turned through {m:omega t}, and the shadow is at {m:x=a cos omega t}.</li>
+        <li>From the circular motion page, the point&rsquo;s acceleration points to the centre with size {m:a omega^2}. The part of it along the diameter is {m:a omega^2 cos omega t=omega^2 x}, towards {m:O}.</li>
+        <li>So the shadow has {m:frac(d^2x, dt^2)=-omega^2 x}: simple harmonic motion with amplitude {m:a}, the radius, and angular frequency {m:omega}, the angular speed of the point.</li>
+        <li>This circle is the <i>reference circle</i>. Lesson 8 uses it to find times; &ldquo;The shadow of a circle&rdquo; in &ldquo;Why it works&rdquo; says why it explains the whole motion.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:simple-harmonic-motion-shadow}<figcaption>The point&rsquo;s acceleration {m:a omega^2} points to {m:O}. Its part along the diameter, {m:omega^2 x}, is the shadow&rsquo;s acceleration.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: the shadow&rsquo;s motion</h3>
+      <p>A point goes round a circle of radius 0.3 metres at 5 radians per second, starting at the right-hand end of a diameter. Find the amplitude and the defining equation of its shadow&rsquo;s motion, and where the shadow is after 0.2 seconds.</p>
+      <ol class="steps"><li>The amplitude is the radius, 0.3 metres, and {m:omega=5} radians per second.</li><li>The defining equation is {m:frac(d^2x, dt^2)=-25x}.</li><li>The shadow is at {m:x=0.3 cos 5t}. After 0.2 seconds, {m:x=0.3 cos 1=0.162091}, which is 0.162 metres from {m:O} (the angle 1 is in radians).</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the shadow&rsquo;s acceleration from the circle</h3>
+      <p>A point goes round a circle of radius 0.4 metres at 3 radians per second. Find the size of the shadow&rsquo;s acceleration when the radius to the point makes an angle of {m:frac(pi, 3)} with the diameter.</p>
+      <ol class="steps"><li>The point&rsquo;s acceleration is {m:a omega^2=0.4*9=3.6} metres per second squared, towards the centre.</li><li>Its part along the diameter is {m:3.6 cos(frac(pi, 3))=1.8} metres per second squared, towards {m:O}.</li><li>Check with the defining equation: the shadow is at {m:x=0.4 cos(frac(pi, 3))=0.2}, and {m:omega^2 x=9*0.2=1.8}. The two agree.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A point goes round a circle of radius 0.25 metres at 6 radians per second. Find the amplitude of its shadow&rsquo;s motion and the number in its defining equation.</p>
+      <ol class="steps"><li>The amplitude is the radius: <span class="blank" data-answers="0.25">___</span> metres.</li><li>{m:frac(d^2x, dt^2)=-k x}, with {m:k=omega^2=}<span class="blank" data-answers="36">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The amplitude is 0.25 metres, and {m:frac(d^2x, dt^2)=-36x}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the shadow of circular motion</h2>
+    <div class="q" data-answers="5.6" data-mode="value">
+      <p class="qtext">A point goes round a circle of radius 0.7 metres at 4 radians per second. Find the size of its shadow&rsquo;s acceleration, in metres per second squared, when the shadow is 0.35 metres from {m:O}.</p>
+      <ol class="ladder"><li>The shadow moves with {m:frac(d^2x, dt^2)=-omega^2 x}.</li><li>Use the shadow&rsquo;s distance from {m:O}, not the radius.</li></ol>
+      <ul class="wrong">
+        <li data-if="11.2">That is the acceleration of the point on the circle, {m:a omega^2}. The shadow has only the part along the diameter.</li>
+      </ul>
+      <div class="solution"><p>{m:omega^2 x=16*0.35=5.6} metres per second squared, towards {m:O}.</p></div>
+    </div>
+    <div class="q" data-answers="0.432" data-mode="value">
+      <p class="qtext">A point goes round a circle of radius 0.8 metres at 2 radians per second, starting at the right-hand end of a diameter. Find its shadow&rsquo;s displacement from {m:O}, in metres, after 0.5 seconds, to 3 significant figures.</p>
+      <ol class="ladder"><li>The shadow is at {m:x=a cos omega t}.</li><li>Work out the angle in radians, with the calculator in radians.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.800">That is the cosine of 1 degree. The angle {m:omega t} is in radians: set your calculator to radians.</li>
+      </ul>
+      <div class="solution"><p>{m:x=0.8 cos 1=0.43224}, which is 0.432 metres.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A point goes round a circle at a steady speed. What is the amplitude of its shadow&rsquo;s motion on a diameter?</p>
+      <ul class="options">
+        <li data-correct>The radius of the circle</li>
+        <li data-why="The shadow goes from one end of the diameter to the other, but the amplitude is measured from the centre to one end.">The diameter of the circle</li>
+        <li data-why="The arc is a distance along the circle. The shadow stays on the diameter, and gets no further than the radius from the centre.">The length of the arc the point covers in one second</li>
+      </ul>
+      <ol class="ladder"><li>How far from the centre does the shadow get?</li><li>The amplitude is measured from the centre.</li></ol>
+      <div class="solution"><p>The shadow gets as far as an end of the diameter, which is one radius from the centre, so the amplitude is the radius.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">What is the angular frequency {m:omega} of the shadow&rsquo;s motion?</p>
+      <ul class="options">
+        <li data-correct>The angular speed of the point on the circle</li>
+        <li data-why="The speed of the point is its radius times its angular speed, in metres per second. The angular frequency is in radians per second.">The speed of the point on the circle</li>
+        <li data-why="2 pi is the angle in one turn. The angular frequency is how many radians the point turns each second.">Always {m:2 pi}</li>
+      </ul>
+      <ol class="ladder"><li>In {m:x=a cos omega t}, what does {m:omega t} measure on the circle?</li><li>How fast does that angle grow?</li></ol>
+      <div class="solution"><p>{m:omega t} is the angle turned by the radius, so {m:omega} is the angular speed of the point, in radians per second.</p></div>
+    </div>
+    <div class="q" data-answers="6.25" data-mode="value">
+      <p class="qtext">A point goes round a circle at 2.5 radians per second. Its shadow moves with {m:frac(d^2x, dt^2)=-k x}. Find {m:k}.</p>
+      <ol class="ladder"><li>The shadow&rsquo;s defining equation has {m:omega^2} in front of {m:x}.</li><li>Square the angular speed.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.5">That is {m:omega}. The number in the equation is {m:omega^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:k=omega^2=2.5^2=6.25}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>4. Displacement in terms of time: sine or cosine?</h2>
+    <p><b>An example first.</b> Lesson 3 found {m:x=0.3 cos 5t} for a shadow. Do not take it on trust: check it against the defining equation by differentiating twice. {m:frac(dx, dt)=-1.5 sin 5t}, and {m:frac(d^2x, dt^2)=-7.5 cos 5t}. Now {m:7.5=25*0.3}, so {m:frac(d^2x, dt^2)=-25(0.3 cos 5t)=-25x}. The formula satisfies {m:frac(d^2x, dt^2)=-25x}, the equation with {m:omega=5} radians per second.</p>
+    <div class="key">
+      <p><b>Key idea:</b> both {m:x=a cos omega t} and {m:x=a sin omega t} satisfy {m:frac(d^2x, dt^2)=-omega^2 x}. Choose by where the particle is when {m:t=0}.</p>
+      <ul class="tick">
+        <li><b>Starting at an end</b>, at rest at {m:x=a}: {m:x=a cos omega t}, because {m:cos 0=1}.</li>
+        <li><b>Starting at the centre</b>, moving in the positive direction: {m:x=a sin omega t}, because {m:sin 0=0}.</li>
+        <li>Differentiating twice checks either one: each derivative brings out a factor {m:omega}, and the second brings back the same function with a minus sign.</li>
+        <li>{m:omega t} is an angle in radians. A calculator in degrees gives wrong answers with no warning.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:simple-harmonic-motion-sine-cosine}<figcaption>Amplitude 0.5 metres and period 4 seconds. The sine curve starts at the centre, the cosine curve at an end; one is the other moved along by a quarter of a period.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: starting at the centre</h3>
+      <p>A particle moves with simple harmonic motion of amplitude 0.4 metres and {m:omega=3} radians per second. At {m:t=0} it passes {m:O} moving in the positive direction. Find {m:x} in terms of {m:t}, and its displacement after 0.5 seconds.</p>
+      <ol class="steps"><li>It starts at the centre moving in the positive direction, so {m:x=0.4 sin 3t}.</li><li>Check: when {m:t=0}, {m:x=0}, and {m:frac(dx, dt)=1.2 cos 3t} is positive.</li><li>After 0.5 seconds, {m:x=0.4 sin 1.5=0.398998}, which is 0.399 metres.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: starting at an end</h3>
+      <p>A particle is released from rest 0.25 metres to the right of {m:O} and moves with simple harmonic motion with {m:omega=4} radians per second. Find {m:x} in terms of {m:t}, and its displacement after 0.3 seconds.</p>
+      <ol class="steps"><li>It starts from rest, so it starts at an end: the amplitude is 0.25 metres and {m:x=0.25 cos 4t}.</li><li>After 0.3 seconds, {m:x=0.25 cos 1.2=0.0905894}, which is 0.0906 metres: still right of {m:O}, on its way in.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle is released from rest at {m:x=0.6} and moves with simple harmonic motion about {m:O} with {m:omega=2.5} radians per second. Find its displacement after 0.2 seconds.</p>
+      <ol class="steps"><li>It starts from rest at an end, so {m:x=k cos 2.5t} with {m:k=}<span class="blank" data-answers="0.6">___</span>.</li><li>After 0.2 seconds, {m:x=}<span class="blank" data-answers="0.527">___</span> metres to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:x=0.6 cos 2.5t}, and {m:0.6 cos 0.5=0.52655}, which is 0.527 metres.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: sine or cosine?</h2>
+    <div class="q" data-answers="0.326" data-mode="value">
+      <p class="qtext">A particle moves with simple harmonic motion of amplitude 0.35 metres and {m:omega=2} radians per second. At {m:t=0} it passes {m:O} moving in the positive direction. Find its displacement, in metres, after 0.6 seconds, to 3 significant figures.</p>
+      <ol class="ladder"><li>Where is it at {m:t=0}: at the centre or at an end? That decides sine or cosine.</li><li>Work out the angle in radians.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.127">That uses cosine, for a start at an end. This particle starts at the centre, so use sine.</li>
+        <li data-if="0.00733">That uses degrees. Set your calculator to radians.</li>
+      </ul>
+      <div class="solution"><p>{m:x=0.35 sin 2t}, and {m:0.35 sin 1.2=0.32621}, which is 0.326 metres.</p></div>
+    </div>
+    <div class="q" data-answers="0.0106" data-mode="value">
+      <p class="qtext">A particle is released from rest 0.15 metres from {m:O} and moves with simple harmonic motion with {m:omega=6} radians per second. Find its displacement, in metres, after 0.25 seconds, to 3 significant figures.</p>
+      <ol class="ladder"><li>Released from rest means it starts at an end.</li><li>Which of sine and cosine equals 1 when {m:t=0}?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.150">That is either sine in place of cosine, or cosine with the calculator in degrees. A particle released from rest starts at an end, so use cosine, and set the calculator to radians.</li>
+      </ul>
+      <div class="solution"><p>{m:x=0.15 cos 6t}, and {m:0.15 cos 1.5=0.010611}, which is 0.0106 metres.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A particle is released from rest at {m:x=a} and moves with simple harmonic motion. Which gives its displacement?</p>
+      <ul class="options">
+        <li data-correct>The amplitude times the cosine of {m:omega t}</li>
+        <li data-why="a sin omega t is 0 when t = 0: that particle starts at the centre, not at the end.">{m:x=a sin omega t}</li>
+        <li data-why="The angle must grow at omega radians per second, so it is omega t, not t.">{m:x=a cos t}</li>
+      </ul>
+      <ol class="ladder"><li>Put {m:t=0} into each option. Which gives {m:x=a}?</li><li>Check that the angle grows at the right rate.</li></ol>
+      <div class="solution"><p>{m:a cos omega t} is {m:a} when {m:t=0} and satisfies the defining equation, so it is the one.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">You differentiate {m:x=a sin omega t} twice with respect to {m:t}. What do you get?</p>
+      <ul class="options">
+        <li data-correct>{m:-a omega^2 sin omega t}, which is {m:-omega^2 x}</li>
+        <li data-why="Each derivative brings out a factor omega by the chain rule, so the second derivative has omega squared.">{m:-a sin omega t}, which is {m:-x}</li>
+        <li data-why="The first derivative is a omega cos omega t, and the derivative of cosine is minus sine, so the result is negative.">{m:a omega^2 sin omega t}, which is {m:omega^2 x}</li>
+      </ul>
+      <ol class="ladder"><li>Differentiate once: the derivative of {m:sin omega t} is {m:omega cos omega t}.</li><li>Differentiate again, remembering that the derivative of cosine is minus sine.</li></ol>
+      <div class="solution"><p>{m:frac(dx, dt)=a omega cos omega t} and {m:frac(d^2x, dt^2)=-a omega^2 sin omega t=-omega^2 x}, the defining equation.</p></div>
+    </div>
+    <div class="q" data-answers="0.878" data-mode="value">
+      <p class="qtext">A particle has displacement {m:x=0.2 sin 5t}. Find its velocity, in metres per second, when {m:t=0.1}, to 3 significant figures.</p>
+      <ol class="ladder"><li>Differentiate {m:x} with respect to {m:t}.</li><li>Put in the time, with the calculator in radians.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.00">That uses degrees. In radians the cosine of the angle is noticeably less than 1.</li>
+      </ul>
+      <div class="solution"><p>{m:v=frac(dx, dt)=cos 5t}, so when {m:t=0.1}, {m:v=cos 0.5=0.87758}, which is 0.878 metres per second.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. Period and frequency</h2>
+    <p><b>An example first.</b> A point on the reference circle turning at 5 radians per second makes one full turn, {m:2 pi} radians, in {m:frac(2 pi, 5)=1.2566} seconds. In that time its shadow makes one complete oscillation: from an end, across to the other end and back. So a particle with {m:omega=5} radians per second has a period of 1.26 seconds, and it makes {m:frac(1, 1.2566)=0.796} oscillations each second.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the {term:period-of-oscillation|period} is the time for one complete oscillation, and</p>
+      <ul class="tick">
+        <li>the period is {m:frac(2 pi, omega)}, the time for the point on the reference circle to go once round;</li>
+        <li>the {term:frequency|frequency} is the number of oscillations each second: {m:frac(1, "period")=frac(omega, 2 pi)};</li>
+        <li>the time from one end to the other is <i>half</i> a period, and from {m:O} to an end is a quarter;</li>
+        <li>the period does not depend on the amplitude: a wider swing is faster, and takes the same time.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the period from the equation</h3>
+      <p>A particle moves with {m:frac(d^2x, dt^2)=-30x}. Find its period.</p>
+      <ol class="steps"><li>{m:omega^2=30}, so {m:omega=sqrt(30)=5.4772} radians per second.</li><li>The period is {m:frac(2 pi, sqrt(30))=1.14715}, which is 1.15 seconds.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the equation from the period</h3>
+      <p>A particle moves with simple harmonic motion with a period of 3 seconds. Find {m:omega} and the defining equation.</p>
+      <ol class="steps"><li>{m:frac(2 pi, omega)=3}, so {m:omega=frac(2 pi, 3)=2.0944} radians per second.</li><li>{m:omega^2=frac(4 pi^2, 9)=4.3865}, so {m:frac(d^2x, dt^2)=-4.39x} to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle makes 8 complete oscillations in 10 seconds. Find its period and {m:omega}.</p>
+      <ol class="steps"><li>The period is {m:frac(10, 8)=}<span class="blank" data-answers="1.25">___</span> seconds.</li><li>{m:omega=frac(2 pi, 1.25)=}<span class="blank" data-answers="5.03">___</span> radians per second, to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The period is 1.25 seconds, and {m:omega=5.0265} radians per second, which is 5.03.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: period and frequency</h2>
+    <div class="q" data-answers="0.898" data-mode="value">
+      <p class="qtext">A particle moves with {m:frac(d^2x, dt^2)=-49x}. Find its period in seconds, to 3 significant figures.</p>
+      <ol class="ladder"><li>Find {m:omega} first: the number in the equation is {m:omega^2}.</li><li>The period is {m:2 pi} divided by {m:omega}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.128">That divides by {m:omega^2}. Take the square root first.</li>
+      </ul>
+      <div class="solution"><p>{m:omega=7} radians per second, so the period is {m:frac(2 pi, 7)=0.89760}, which is 0.898 seconds.</p></div>
+    </div>
+    <div class="q" data-answers="3.2" data-mode="value">
+      <p class="qtext">A particle moving with simple harmonic motion takes 1.6 seconds to go from one end of its motion to the other. Find its period in seconds.</p>
+      <ol class="ladder"><li>How much of a complete oscillation is one end to the other?</li><li>A complete oscillation comes back to where it started.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.6">That is the time from one end to the other, half an oscillation. The particle still has to come back.</li>
+        <li data-if="6.4">That treats one end to the other as a quarter of an oscillation. A quarter is from the centre to an end.</li>
+      </ul>
+      <div class="solution"><p>One end to the other is half a period, so the period is {m:2*1.6=3.2} seconds.</p></div>
+    </div>
+    <div class="q" data-answers="12.6" data-mode="value">
+      <p class="qtext">A particle moves with simple harmonic motion with a period of 0.5 seconds. Find {m:omega} in radians per second, to 3 significant figures.</p>
+      <ol class="ladder"><li>Start from: the period is {m:2 pi} divided by {m:omega}.</li><li>Rearrange to make {m:omega} the subject.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.14">That multiplies by the period. {m:omega} is {m:2 pi} divided by the period.</li>
+      </ul>
+      <div class="solution"><p>{m:omega=frac(2 pi, 0.5)=4 pi=12.566} radians per second, which is 12.6.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A particle moving with simple harmonic motion is set going again with twice the amplitude and the same {m:omega}. What happens to its period?</p>
+      <ul class="options">
+        <li data-correct>It stays the same, because the period is {m:frac(2 pi, omega)}, which has no amplitude in it</li>
+        <li data-why="The particle has twice as far to go, but it goes faster: its greatest speed is a omega, which doubles too.">It doubles, because the particle has twice as far to go</li>
+        <li data-why="Nothing about omega has changed, and the period depends only on omega.">It halves, because the particle goes faster</li>
+      </ul>
+      <ol class="ladder"><li>Which letters appear in the formula for the period?</li><li>Think of the reference circle: a larger circle turning at the same angular speed takes the same time to go round.</li></ol>
+      <div class="solution"><p>The period is {m:frac(2 pi, omega)}, and {m:omega} has not changed, so neither has the period.</p></div>
+    </div>
+    <div class="q" data-answers="15.7" data-mode="value">
+      <p class="qtext">A particle makes 2.5 complete oscillations every second. Find {m:omega} in radians per second, to 3 significant figures.</p>
+      <ol class="ladder"><li>The frequency is {m:omega} divided by {m:2 pi}.</li><li>Multiply the frequency by {m:2 pi}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.5">That is the frequency, in oscillations per second. {m:omega} is in radians per second: one oscillation is {m:2 pi} radians on the reference circle.</li>
+      </ul>
+      <div class="solution"><p>{m:omega=2 pi*2.5=5 pi=15.708} radians per second, which is 15.7.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>6. Speed in terms of displacement</h2>
+    <p><b>An example first.</b> A particle moves with {m:frac(d^2x, dt^2)=-4x} and is released from rest at {m:x=0.5}. The acceleration is in terms of {m:x}, so, as on the further kinematics page, write it as {m:v frac(dv, dx)}: {m:v frac(dv, dx)=-4x}. Integrating, {m:frac(1, 2)v^2=-2x^2+c}. At {m:x=0.5}, {m:v=0}, so {m:c=0.5} and {m:v^2=1-4x^2=4(0.25-x^2)}. At {m:x=0.3}, {m:v^2=4*0.16=0.64}, so the speed is 0.8 metres per second.</p>
+    <div class="key">
+      <p><b>Key idea:</b> from {m:v frac(dv, dx)=-omega^2 x}, with {m:v=0} at the ends {m:x=a} and {m:x=-a},</p>
+      <ul class="tick">
+        <li>{m:v^2=omega^2(a^2-x^2)}.</li>
+        <li>The amplitude appears as the place where {m:v=0}: the ends of the motion.</li>
+        <li>The formula gives the speed. At each {m:x} the particle passes once each way, so the velocity is {m:+} or {m:-} the square root.</li>
+        <li>It is {m:a^2-x^2}, never {m:x^2-a^2}: between the ends {m:x^2} is less than {m:a^2}, and {m:v^2} cannot be negative.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:simple-harmonic-motion-speed-ellipse}<figcaption>{m:v^2=4(0.25-x^2)}: an oval, highest at the centre and meeting the {m:x} axis at the ends, where the particle stops.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: where the formula comes from</h3>
+      <p>Show that a particle moving with {m:frac(d^2x, dt^2)=-omega^2 x} and amplitude {m:a} has {m:v^2=omega^2(a^2-x^2)}.</p>
+      <ol class="steps"><li>The acceleration is in terms of {m:x}, so write it as {m:v frac(dv, dx)}: {m:v frac(dv, dx)=-omega^2 x}.</li><li>Separate and integrate: {m:int() v dv=int() -omega^2 x dx}, so {m:frac(1, 2)v^2=-frac(1, 2)omega^2 x^2+c}.</li><li>At an end, {m:x=a} and {m:v=0}: {m:0=-frac(1, 2)omega^2 a^2+c}, so {m:c=frac(1, 2)omega^2 a^2}.</li><li>Double: {m:v^2=omega^2 a^2-omega^2 x^2=omega^2(a^2-x^2)}.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: speed at a given displacement</h3>
+      <p>A particle moves with simple harmonic motion of amplitude 0.4 metres and {m:omega=3} radians per second. Find its speed when it is 0.25 metres from {m:O}.</p>
+      <ol class="steps"><li>{m:v^2=omega^2(a^2-x^2)=9(0.16-0.0625)=0.8775}.</li><li>{m:v=sqrt(0.8775)=0.93675}, so the speed is 0.937 metres per second.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle moves with simple harmonic motion of amplitude 0.3 metres and {m:omega=5} radians per second. Find its speed when {m:x=0.18}.</p>
+      <ol class="steps"><li>{m:a^2-x^2=0.09-0.0324=}<span class="blank" data-answers="0.0576">___</span>.</li><li>{m:v^2=25*0.0576}, so the speed is <span class="blank" data-answers="1.2">___</span> metres per second.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:a^2-x^2=0.0576}, {m:v^2=1.44}, and the speed is 1.2 metres per second.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: speed in terms of displacement</h2>
+    <div class="q" data-answers="0.5" data-mode="value">
+      <p class="qtext">A particle moves with simple harmonic motion of amplitude 0.65 metres and {m:omega=2} radians per second. Find its speed, in metres per second, when it is 0.6 metres from {m:O}.</p>
+      <ol class="ladder"><li>Use {m:v^2=omega^2(a^2-x^2)}.</li><li>Square the amplitude, the displacement and {m:omega} before you combine them.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.354">That uses {m:omega} where the formula has {m:omega^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:v^2=4(0.4225-0.36)=0.25}, so the speed is 0.5 metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="1.92" data-mode="value">
+      <p class="qtext">A particle moves with simple harmonic motion of amplitude 0.5 metres and {m:omega=4} radians per second. Find its speed, in metres per second, when {m:x=-0.14}.</p>
+      <ol class="ladder"><li>Use {m:v^2=omega^2(a^2-x^2)}; the square of a negative displacement is positive.</li><li>Take the square root at the end.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.44">That uses {m:omega} times the distance left to the end. The formula has the difference of the squares.</li>
+      </ul>
+      <div class="solution"><p>{m:v^2=16(0.25-0.0196)=3.6864}, so the speed is 1.92 metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="0.25" data-mode="value">
+      <p class="qtext">A particle moves with simple harmonic motion with {m:omega=3} radians per second. Its speed is 0.6 metres per second when it is 0.15 metres from {m:O}. Find the amplitude in metres.</p>
+      <ol class="ladder"><li>Put the values into {m:v^2=omega^2(a^2-x^2)} and make {m:a^2} the subject.</li><li>Then take the square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.35">That adds the distances, not their squares. Solve for {m:a^2} first.</li>
+        <li data-if="0.0625">That is {m:a^2}. Take the square root.</li>
+      </ul>
+      <div class="solution"><p>{m:0.36=9(a^2-0.0225)}, so {m:a^2=0.04+0.0225=0.0625} and the amplitude is 0.25 metres.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Dev writes the speed formula with the squares the other way round: {m:v} squared equals {m:omega} squared times ({m:x} squared minus {m:a} squared). How can you tell it is wrong without working through the integral?</p>
+      <ul class="options">
+        <li data-correct>Between the ends {m:x^2} is less than {m:a^2}, so it gives a negative {m:v^2}, which is impossible</li>
+        <li data-why="The squares are right; the order of the subtraction is not.">The {m:x} and {m:a} should not be squared</li>
+        <li data-why="omega squared is right: v dv/dx = -omega squared x gives omega squared in the result.">It should have {m:omega}, not {m:omega^2}</li>
+      </ul>
+      <ol class="ladder"><li>Try {m:x=0}, at the centre. What sign does Dev&rsquo;s formula give?</li><li>Can the square of a speed be negative?</li></ol>
+      <div class="solution"><p>At {m:O} Dev&rsquo;s formula gives {m:v^2=-omega^2 a^2}, negative. The right formula is {m:v^2=omega^2(a^2-x^2)}, which is zero at the ends and greatest at {m:O}.</p></div>
+    </div>
+    <div class="q" data-answers="0.529" data-mode="value">
+      <p class="qtext">A particle moves with simple harmonic motion of amplitude 0.8 metres and {m:omega=2.5} radians per second. How far from {m:O}, in metres, is it when its speed is 1.5 metres per second? Give your answer to 3 significant figures.</p>
+      <ol class="ladder"><li>Put the speed into {m:v^2=omega^2(a^2-x^2)} and make {m:x^2} the subject.</li><li>Take the square root at the end.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.28">That is {m:x^2}. Take the square root.</li>
+      </ul>
+      <div class="solution"><p>{m:2.25=6.25(0.64-x^2)}, so {m:x^2=0.64-0.36=0.28} and {m:x=0.52915}, which is 0.529 metres.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>7. Greatest speed and greatest acceleration</h2>
+    <p><b>An example first.</b> In lesson 6&rsquo;s opening example, {m:v^2=4(0.25-x^2)}. The bracket is largest when {m:x=0}, so the speed is greatest at {m:O}: {m:v^2=4*0.25=1}, a speed of 1 metre per second, which is {m:a omega=0.5*2}. The acceleration has size {m:4 abs(x)}, largest at the ends, where {m:abs(x)=0.5}: 2 metres per second squared, which is {m:a omega^2=0.5*4}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for simple harmonic motion with amplitude {m:a} and angular frequency {m:omega},</p>
+      <ul class="tick">
+        <li>the greatest speed is {m:a omega}, at the centre {m:O}, where the acceleration is zero;</li>
+        <li>the greatest acceleration is {m:a omega^2}, at the ends, where the speed is zero;</li>
+        <li>on the reference circle, {m:a omega} is the speed of the point and {m:a omega^2} its acceleration: the shadow has all of the point&rsquo;s speed when it crosses {m:O}, and all of its acceleration at the ends.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a tide</h3>
+      <p>The water level in a harbour is modelled as rising and falling with simple harmonic motion about its mean level, with amplitude 2.5 metres and a period of 12.4 hours. Find the greatest rate at which the water level rises, in metres per hour.</p>
+      <ol class="steps"><li>Here the positive direction is upwards and the time is in hours. {m:omega=frac(2 pi, 12.4)} radians per hour, which is 0.50671 radians per hour.</li><li>The greatest rate of rise is the greatest speed, {m:a omega=2.5*0.50671=1.26677}.</li><li>The water rises fastest, at 1.27 metres per hour, as it passes the mean level.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a vibrating plate</h3>
+      <p>A metal plate vibrates with simple harmonic motion of amplitude 0.05 metres and {m:omega=80} radians per second. Find its greatest speed and its greatest acceleration.</p>
+      <ol class="steps"><li>Greatest speed: {m:a omega=0.05*80=4} metres per second, at the centre.</li><li>Greatest acceleration: {m:a omega^2=0.05*6400=320} metres per second squared, at the ends. A small, fast vibration has a very large acceleration.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle moves with simple harmonic motion of amplitude 0.15 metres and {m:omega=6} radians per second. Find its greatest speed and its greatest acceleration.</p>
+      <ol class="steps"><li>The greatest speed is {m:a omega=}<span class="blank" data-answers="0.9">___</span> metres per second.</li><li>The greatest acceleration is {m:a omega^2=}<span class="blank" data-answers="5.4">___</span> metres per second squared.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:0.15*6=0.9} metres per second at {m:O}, and {m:0.15*36=5.4} metres per second squared at the ends.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: greatest speed and greatest acceleration</h2>
+    <div class="q" data-answers="1.8" data-mode="value">
+      <p class="qtext">A particle moves with simple harmonic motion of amplitude 0.45 metres and {m:omega=4} radians per second. Find its greatest speed in metres per second.</p>
+      <ol class="ladder"><li>The greatest speed is at the centre.</li><li>Use {m:v^2=omega^2(a^2-x^2)} at {m:x=0}, or the result it gives.</li></ol>
+      <ul class="wrong">
+        <li data-if="7.2">That is {m:a omega^2}, the greatest acceleration. The greatest speed is {m:a omega}.</li>
+      </ul>
+      <div class="solution"><p>{m:a omega=0.45*4=1.8} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="2.96" data-mode="value">
+      <p class="qtext">A particle moves with simple harmonic motion of amplitude 0.3 metres and a period of 2 seconds. Find its greatest acceleration in metres per second squared, to 3 significant figures.</p>
+      <ol class="ladder"><li>Find {m:omega} from the period first.</li><li>The greatest acceleration is at an end: {m:a omega^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.942">That is {m:a omega}, the greatest speed. The acceleration has {m:omega^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:omega=frac(2 pi, 2)=pi}, so the greatest acceleration is {m:0.3 pi^2=2.9609}, which is 2.96 metres per second squared.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Where is the acceleration of a particle moving with simple harmonic motion greatest?</p>
+      <ul class="options">
+        <li data-correct>At the ends, where the particle is at rest</li>
+        <li data-why="At O the speed is greatest, but the acceleration is zero: the pull towards O is proportional to the distance from O.">At the centre, where the speed is greatest</li>
+        <li data-why="The size of the acceleration is omega squared times the distance from O, which changes from place to place.">It is the same everywhere</li>
+      </ul>
+      <ol class="ladder"><li>The size of the acceleration is {m:omega^2} times the distance from {m:O}.</li><li>Where is the particle furthest from {m:O}?</li></ol>
+      <div class="solution"><p>The acceleration is largest where the particle is furthest from {m:O}: at the ends, where it is at rest.</p></div>
+    </div>
+    <div class="q" data-answers="1.57" data-mode="value">
+      <p class="qtext">A particle moves with simple harmonic motion of amplitude 0.5 metres, and its greatest speed is 2 metres per second. Find its period in seconds, to 3 significant figures.</p>
+      <ol class="ladder"><li>The greatest speed is {m:a omega}: find {m:omega}.</li><li>Then the period is {m:2 pi} divided by {m:omega}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6.28">That multiplies the amplitude by the greatest speed and puts the result under {m:2 pi}. The greatest speed is {m:a omega}, so divide it by the amplitude to find {m:omega}.</li>
+        <li data-if="25.1">That has {m:omega} upside down: the amplitude divided by the greatest speed. The greatest speed is {m:a omega}, so {m:omega} is the speed divided by the amplitude.</li>
+        <li data-if="3.14">That divides {m:2 pi} by the greatest speed. Find {m:omega} first: the period is {m:2 pi} divided by {m:omega}.</li>
+      </ul>
+      <div class="solution"><p>{m:0.5 omega=2}, so {m:omega=4} radians per second, and the period is {m:frac(2 pi, 4)=1.5708}, which is 1.57 seconds.</p></div>
+    </div>
+    <div class="q" data-answers="0.628" data-mode="value">
+      <p class="qtext">A buoy rises and falls on the waves with simple harmonic motion. Its lowest and highest points are 1.6 metres apart, and the period is 8 seconds. Find its greatest vertical speed in metres per second, to 3 significant figures.</p>
+      <ol class="ladder"><li>Find the amplitude from the distance between the lowest and highest points.</li><li>Find {m:omega} from the period, then use {m:a omega}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.26">That uses the whole distance between the lowest and highest points as the amplitude. The amplitude is half of it.</li>
+      </ul>
+      <div class="solution"><p>The amplitude is 0.8 metres and {m:omega=frac(2 pi, 8)=frac(pi, 4)}, so the greatest speed is {m:0.8*frac(pi, 4)=0.62832}, which is 0.628 metres per second.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>8. How long between two positions?</h2>
+    <p><b>An example first.</b> A particle moves with simple harmonic motion of amplitude 0.6 metres and {m:omega=2} radians per second, so its period is {m:pi} seconds. How long does it take to go from {m:O} to {m:x=0.3}, half the amplitude? It is tempting to say: {m:O} to the end takes a quarter of a period, and half the distance takes half that time, {m:frac(pi, 8)=0.3927} seconds. That is wrong. Use the function: starting at {m:O}, {m:x=0.6 sin 2t}, and {m:0.3=0.6 sin 2t} gives {m:sin 2t=0.5}, so {m:2t=frac(pi, 6)} and {m:t=frac(pi, 12)=0.2618} seconds. The particle is fast near {m:O}, so it covers the first half of the distance in less than half the time.</p>
+    <div class="key">
+      <p><b>Key idea:</b> to find the time between two positions, always go through the function, with the calculator in radians.</p>
+      <ul class="tick">
+        <li>Write {m:x} in terms of {m:t} with a start you know: {m:x=a sin omega t} from {m:O}, or {m:x=a cos omega t} from an end.</li>
+        <li>Put in each position and solve for its time with the inverse sine or cosine. Take the answer the particle reaches first.</li>
+        <li><b>Same side of {m:O}:</b> the time between them is the difference of their times from {m:O}. <b>Opposite sides:</b> it is the sum of their times from {m:O}, because the particle passes through {m:O} on the way.</li>
+        <li>Never share out the time in proportion to the distance. On the reference circle the point turns at a steady rate, but its shadow moves fastest near {m:O}, so equal distances do not take equal times.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two positions on the same side</h3>
+      <p>A particle moves with simple harmonic motion of amplitude 0.5 metres and {m:omega=3} radians per second. Find the time it takes to go straight from {m:x=0.1} to {m:x=0.4}.</p>
+      <figure class="figure-lg">{fig:simple-harmonic-motion-same-side}<figcaption>The shadow covers three fifths of the amplitude, but the point turns through much less than a quarter turn.</figcaption></figure>
+      <ol class="steps"><li>Measure time from a moment when it passes {m:O} moving in the positive direction: {m:x=0.5 sin 3t}.</li><li>At {m:x=0.1}: {m:sin 3t_1=0.2}, so {m:t_1=frac(1, 3)sin^(-1)(0.2)=0.067119} seconds.</li><li>At {m:x=0.4}: {m:sin 3t_2=0.8}, so {m:t_2=frac(1, 3)sin^(-1)(0.8)=0.30910} seconds.</li><li>Both are on the same side, so the time is {m:t_2-t_1=0.24198}, which is 0.242 seconds.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two positions on opposite sides</h3>
+      <p>The same particle goes straight from {m:x=-0.2} to {m:x=0.3}. Find the time it takes.</p>
+      <figure class="figure-lg">{fig:simple-harmonic-motion-opposite-sides}<figcaption>The point turns from below the left half of the diameter to below the right half, passing straight below {m:O}.</figcaption></figure>
+      <ol class="steps"><li>From {m:x=-0.2} to {m:O}: by symmetry it takes as long as from {m:O} to {m:x=0.2}, which is {m:frac(1, 3)sin^(-1)(0.4)=0.13717} seconds.</li><li>From {m:O} to {m:x=0.3}: {m:frac(1, 3)sin^(-1)(0.6)=0.21450} seconds.</li><li>The positions are on opposite sides of {m:O}, so add: {m:0.13717+0.21450=0.35167}, which is 0.352 seconds.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: one time, found from the centre and from an end</h3>
+      <p>A particle moves with simple harmonic motion of amplitude 0.8 metres and {m:omega=1.5} radians per second. Find the time from {m:O} to {m:x=0.5}, first with sine from the centre, then with cosine from the end.</p>
+      <ol class="steps"><li><b>Sine, from {m:O}.</b> {m:0.5=0.8 sin 1.5t}, so {m:t=frac(1, 1.5)sin^(-1)(0.625)=0.45009} seconds.</li><li><b>Cosine, from the end.</b> {m:0.5=0.8 cos 1.5t} gives the time from the end {m:x=0.8} to {m:x=0.5}: {m:frac(1, 1.5)cos^(-1)(0.625)=0.59711} seconds. The quarter period, end to {m:O}, is {m:frac(pi, 2*1.5)=1.04720} seconds.</li><li>From {m:O} to {m:x=0.5} is the quarter period minus the time from the end: {m:1.04720-0.59711=0.45009} seconds. Both ways give 0.450 seconds.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: distances measured from the wrong point</h3>
+      <p>A particle oscillates with simple harmonic motion between two points 1.4 metres and 2.6 metres from a wall, with {m:omega=2} radians per second. Find the time it takes to go from the end nearer the wall to the point 1.7 metres from the wall.</p>
+      <ol class="steps"><li><b>The slip.</b> Lena writes {m:1.7=1.4 cos 2t}, measuring from the wall. Then {m:cos 2t} would be more than 1, which is impossible: the formula needs {m:x} measured from the centre.</li><li><b>The correction.</b> The centre is 2.0 metres from the wall and the amplitude is 0.6 metres. Take the positive direction away from the wall. The end nearer the wall is {m:x=-0.6} and the point 1.7 metres from the wall is {m:x=-0.3}.</li><li>Starting at rest at {m:x=-0.6}: {m:x=-0.6 cos 2t}. Then {m:-0.3=-0.6 cos 2t}, so {m:cos 2t=0.5}, {m:2t=frac(pi, 3)} and {m:t=frac(pi, 6)=0.5236}, which is 0.524 seconds.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle moves with simple harmonic motion of amplitude 0.4 metres and {m:omega=5} radians per second. Find the time it takes to go from {m:O} to {m:x=0.3}.</p>
+      <ol class="steps"><li>From {m:O}, {m:x=0.4 sin 5t}, so {m:sin 5t=}<span class="blank" data-answers="0.75">___</span>.</li><li>{m:t=frac(1, 5)sin^(-1)(0.75)=}<span class="blank" data-answers="0.170">___</span> seconds, to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:sin 5t=0.75}, and {m:t=frac(0.84806, 5)=0.16961}, which is 0.170 seconds.</p></details>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it: opposite sides</h3>
+      <p>The same particle goes straight from {m:x=-0.1} to {m:x=0.2}. Find the time it takes.</p>
+      <ol class="steps"><li>From {m:x=-0.1} to {m:O} takes {m:frac(1, 5)sin^(-1)(0.25)=0.050536} seconds. From {m:O} to {m:x=0.2} takes <span class="blank" data-answers="0.105">___</span> seconds, to 3 significant figures.</li><li>The positions are on opposite sides, so the time is <span class="blank" data-answers="0.155">___</span> seconds, to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:frac(1, 5)sin^(-1)(0.5)=frac(pi, 30)=0.10472}, which is 0.105 seconds, and the total is {m:0.050536+0.10472=0.15526}, which is 0.155 seconds.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: how long between two positions?</h2>
+    <div class="q" data-answers="0.131" data-mode="value">
+      <p class="qtext">A particle moves with simple harmonic motion of amplitude 0.9 metres and {m:omega=4} radians per second. Find the time, in seconds, it takes to go from {m:O} to the point 0.45 metres from {m:O}, to 3 significant figures.</p>
+      <ol class="ladder"><li>From {m:O}, the displacement is {m:a sin omega t}.</li><li>Solve for {m:t} with the inverse sine, in radians.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.196">That shares out the quarter period in proportion to the distance. The particle is faster near {m:O}, so use the function.</li>
+      </ul>
+      <div class="solution"><p>{m:0.45=0.9 sin 4t}, so {m:sin 4t=0.5}, {m:4t=frac(pi, 6)} and {m:t=frac(pi, 24)=0.13090}, which is 0.131 seconds.</p></div>
+    </div>
+    <div class="q" data-answers="0.193" data-mode="value">
+      <p class="qtext">A particle is released from rest at {m:x=0.25} and moves with simple harmonic motion about {m:O} with {m:omega=6} radians per second. Find the time, in seconds, it takes to reach {m:x=0.1}, to 3 significant figures.</p>
+      <ol class="ladder"><li>It starts at an end, so use cosine.</li><li>Solve with the inverse cosine, with the calculator in radians.</li></ol>
+      <ul class="wrong">
+        <li data-if="11.1">That uses degrees. The angle {m:6t} is in radians.</li>
+      </ul>
+      <div class="solution"><p>{m:0.1=0.25 cos 6t}, so {m:cos 6t=0.4} and {m:t=frac(1, 6)cos^(-1)(0.4)=frac(1.15928, 6)=0.19321}, which is 0.193 seconds.</p></div>
+    </div>
+    <div class="q" data-answers="0.699" data-mode="value">
+      <p class="qtext">A particle moves with simple harmonic motion of amplitude 1.2 metres and a period of 6 seconds. Find the time, in seconds, it takes to go straight from {m:x=0.3} to {m:x=1}, to 3 significant figures.</p>
+      <ol class="ladder"><li>Find {m:omega} from the period, then the time from {m:O} to each position.</li><li>Both positions are on the same side of {m:O}: subtract.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.18">That adds the two times. The positions are on the same side of {m:O}, so the particle does not pass through {m:O}: subtract.</li>
+      </ul>
+      <div class="solution"><p>{m:omega=frac(pi, 3)}. From {m:O}: {m:frac(3, pi)sin^(-1)(0.25)=0.24129} and {m:frac(3, pi)sin^(-1)(frac(1, 1.2))=0.94071}. The time is {m:0.94071-0.24129=0.69942}, which is 0.699 seconds.</p></div>
+    </div>
+    <div class="q" data-answers="0.432" data-mode="value">
+      <p class="qtext">A particle moves with simple harmonic motion of amplitude 0.5 metres and {m:omega=2.5} radians per second. Find the time, in seconds, it takes to go straight from {m:x=-0.35} to {m:x=0.15}, to 3 significant figures.</p>
+      <ol class="ladder"><li>Find the time from {m:O} to each distance, using the distance from {m:O} without its sign.</li><li>The positions are on opposite sides of {m:O}: add.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.188">That subtracts the two times. The particle passes through {m:O}, so add them.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 2.5)sin^(-1)(0.7)=0.31016} and {m:frac(1, 2.5)sin^(-1)(0.3)=0.12188}. The time is {m:0.31016+0.12188=0.43204}, which is 0.432 seconds.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why does a particle take less than half the time from {m:O} to an end to cover the first half of that distance?</p>
+      <ul class="options">
+        <li data-correct>It is fastest near {m:O}, and slows down as it moves out, so the first half takes less time than the second</li>
+        <li data-why="The acceleration points towards O the whole way out, so the particle slows as it goes out: it is not speeding up.">It speeds up as it moves out, so the second half is quicker</li>
+        <li data-why="It does not move at a steady speed: its speed falls from a omega at O to zero at the end.">It moves at a steady speed, so the halves take equal times</li>
+      </ul>
+      <ol class="ladder"><li>Where is the particle fastest?</li><li>On the reference circle, how far does the point turn while the shadow covers each half?</li></ol>
+      <div class="solution"><p>The particle is fastest at {m:O} and slows to rest at the end. On the reference circle the point turns through {m:frac(pi, 6)} for the first half and {m:frac(pi, 3)} for the second, so the first half takes a third of the time.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>9. Finding the amplitude and &omega;</h2>
+    <p><b>An example first.</b> A particle moves with simple harmonic motion. Its speed is 0.8 metres per second at {m:x=0.3} and 0.6 metres per second at {m:x=0.4}. Each pair goes into {m:v^2=omega^2(a^2-x^2)}: {m:0.64=omega^2(a^2-0.09)} and {m:0.36=omega^2(a^2-0.16)}. Subtracting gets rid of {m:a^2}: {m:0.28=omega^2(0.16-0.09)=0.07 omega^2}, so {m:omega^2=4} and {m:omega=2} radians per second. Then {m:0.64=4(a^2-0.09)} gives {m:a^2=0.25}, so the amplitude is 0.5 metres.</p>
+    <div class="key">
+      <p><b>Key idea:</b> {m:v^2=omega^2(a^2-x^2)} has two unknowns, so two facts are needed.</p>
+      <ul class="tick">
+        <li>Two (displacement, speed) pairs: write the equation for each and subtract to remove {m:a^2}. That gives {m:omega^2}; put it back into either equation for {m:a^2}.</li>
+        <li>The greatest speed is {m:a omega} and one other (displacement, speed) pair: put {m:a omega} in for the {m:omega a} part, as in the second worked example.</li>
+        <li>Take the positive square roots: {m:a} and {m:omega} are both positive.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two speeds at two displacements</h3>
+      <p>A particle moving with simple harmonic motion has speed 1.5 metres per second when 0.2 metres from {m:O}, and 0.9 metres per second when 0.4 metres from {m:O}. Find the amplitude and the period.</p>
+      <ol class="steps"><li>{m:2.25=omega^2(a^2-0.04)} and {m:0.81=omega^2(a^2-0.16)}.</li><li>Subtract: {m:1.44=omega^2(0.16-0.04)=0.12 omega^2}, so {m:omega^2=12} and {m:omega=sqrt(12)=3.4641} radians per second.</li><li>{m:2.25=12(a^2-0.04)}, so {m:a^2=0.1875+0.04=0.2275} and the amplitude is {m:sqrt(0.2275)=0.47697}, which is 0.477 metres.</li><li>The period is {m:frac(2 pi, sqrt(12))=1.81380}, which is 1.81 seconds.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the greatest speed and one other speed</h3>
+      <p>A particle moving with simple harmonic motion has greatest speed 3 metres per second, and its speed is 1.8 metres per second when it is 0.4 metres from {m:O}. Find {m:omega} and the amplitude.</p>
+      <ol class="steps"><li>{m:v^2=omega^2 a^2-omega^2 x^2}, and {m:a omega=3}, so {m:1.8^2=9-0.16 omega^2}.</li><li>{m:0.16 omega^2=9-3.24=5.76}, so {m:omega^2=36} and {m:omega=6} radians per second.</li><li>The amplitude is {m:frac(3, 6)=0.5} metres.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle moving with simple harmonic motion has speed 2 metres per second when {m:x=0.3}, and 1.5 metres per second when {m:x=0.4}. Find {m:omega^2} and the amplitude.</p>
+      <ol class="steps"><li>Subtracting, {m:4-2.25=omega^2(0.16-0.09)}, so {m:omega^2=}<span class="blank" data-answers="25">___</span>.</li><li>Then {m:4=omega^2(a^2-0.09)}, and the amplitude is <span class="blank" data-answers="0.5">___</span> metres.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:1.75=0.07 omega^2}, so {m:omega^2=25}; then {m:a^2=0.16+0.09=0.25} and the amplitude is 0.5 metres.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: finding the amplitude and &omega;</h2>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">A particle moving with simple harmonic motion has speed 3.6 metres per second when 0.5 metres from {m:O}, and 1.5 metres per second when 1.2 metres from {m:O}. Find {m:omega} in radians per second.</p>
+      <ol class="ladder"><li>Write the speed formula of lesson 6 for each pair.</li><li>Subtract to remove the amplitude term, then take a square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">That is {m:omega^2}. Take the square root.</li>
+      </ul>
+      <div class="solution"><p>{m:12.96-2.25=omega^2(1.44-0.25)}, so {m:10.71=1.19 omega^2}, {m:omega^2=9} and {m:omega=3} radians per second.</p></div>
+    </div>
+    <div class="q" data-answers="1.7" data-mode="value">
+      <p class="qtext">A particle moving with simple harmonic motion has speed 3 metres per second when 0.8 metres from {m:O}, and 1.6 metres per second when 1.5 metres from {m:O}. Find the amplitude in metres.</p>
+      <ol class="ladder"><li>Subtract the two equations to find {m:omega^2} first.</li><li>Put {m:omega^2} back into one equation and solve for {m:a^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.89">That is {m:a^2}. Take the square root.</li>
+      </ul>
+      <div class="solution"><p>{m:9-2.56=omega^2(2.25-0.64)}, so {m:omega^2=4}. Then {m:9=4(a^2-0.64)}, so {m:a^2=2.89} and the amplitude is 1.7 metres.</p></div>
+    </div>
+    <div class="q" data-answers="4.19" data-mode="value">
+      <p class="qtext">A particle moving with simple harmonic motion has greatest speed 1.5 metres per second, and its speed is 1.2 metres per second when it is 0.6 metres from {m:O}. Find the period in seconds, to 3 significant figures.</p>
+      <ol class="ladder"><li>The greatest speed is {m:a omega}, so {m:omega^2 a^2} is its square.</li><li>Use the other pair in {m:v^2=omega^2 a^2-omega^2 x^2} to find {m:omega}, then the period.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.79">That uses {m:omega^2} where the period needs {m:omega}. Take the square root before dividing.</li>
+      </ul>
+      <div class="solution"><p>{m:1.44=2.25-0.36 omega^2}, so {m:omega^2=2.25} and {m:omega=1.5} radians per second. The period is {m:frac(2 pi, 1.5)=4.18879}, which is 4.19 seconds.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">You have written the speed formula of lesson 6 for two different (displacement, speed) pairs. Why subtract the two equations?</p>
+      <ul class="options">
+        <li data-correct>The {m:omega^2 a^2} terms are the same in both, so subtracting removes them and leaves {m:omega^2} on its own</li>
+        <li data-why="Subtracting removes a squared, not omega: omega squared is what is left.">Subtracting removes {m:omega}, leaving {m:a}</li>
+        <li data-why="Adding would leave both unknowns in. Subtracting is what removes one of them.">Adding would work as well</li>
+      </ul>
+      <ol class="ladder"><li>Expand each equation: {m:v^2=omega^2 a^2-omega^2 x^2}.</li><li>Which term is the same in both?</li></ol>
+      <div class="solution"><p>Both equations contain {m:omega^2 a^2}. Subtracting removes it, so the difference of the squared speeds is {m:omega^2} times the difference of the squared displacements.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from what you see back to the amplitude and &omega;</h2>
+    <p>So far you have started with {m:a} and {m:omega} and found speeds, accelerations and times. Now turn it round.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the amplitude and {m:omega}, find the greatest speed, the greatest acceleration and the time between two positions.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the greatest speed and the greatest acceleration, find {m:omega} and the amplitude. From the time between two positions, find the period.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> undo each formula in turn.</p>
+      <ul class="tick">
+        <li>{m:frac(a omega^2, a omega)=omega}: the greatest acceleration divided by the greatest speed is {m:omega}; then the amplitude is the greatest speed divided by {m:omega}.</li>
+        <li>From a time between two positions: write the sine or cosine equation with {m:omega} unknown, solve for the angle, then divide the angle by the time.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from the greatest speed and acceleration</h3>
+      <p>A particle moving with simple harmonic motion has greatest speed 1.2 metres per second and greatest acceleration 4.8 metres per second squared. Find {m:omega} and the amplitude.</p>
+      <ol class="steps"><li>{m:omega=frac(4.8, 1.2)=4} radians per second.</li><li>The amplitude is {m:frac(1.2, 4)=0.3} metres.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: from a time back to the period</h3>
+      <p>A particle moving with simple harmonic motion takes 0.5 seconds to go from {m:O} to half its amplitude. Find its period.</p>
+      <ol class="steps"><li>From {m:O}, {m:a sin(0.5 omega)=frac(1, 2)a}, so {m:sin(0.5 omega)=frac(1, 2)} and {m:0.5 omega=frac(pi, 6)}.</li><li>{m:omega=frac(pi, 3)} radians per second, so the period is {m:frac(2 pi, omega)=6} seconds.</li><li>The time from {m:O} to half the amplitude is one twelfth of a period, not one eighth.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A particle moving with simple harmonic motion has greatest speed 0.75 metres per second and greatest acceleration 3.75 metres per second squared. Find {m:omega} and the amplitude.</p>
+      <ol class="steps"><li>{m:omega=frac(3.75, 0.75)=}<span class="blank" data-answers="5">___</span> radians per second.</li><li>The amplitude is <span class="blank" data-answers="0.15">___</span> metres.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:omega=5} radians per second, and the amplitude is {m:frac(0.75, 5)=0.15} metres.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="0.2" data-mode="value">
+      <p class="qtext">A particle moving with simple harmonic motion has greatest speed 0.8 metres per second and greatest acceleration 3.2 metres per second squared. Find the amplitude in metres.</p>
+      <ol class="ladder"><li>Divide the greatest acceleration by the greatest speed to get {m:omega}.</li><li>Then divide the greatest speed by {m:omega}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That is {m:omega}. The amplitude is the greatest speed divided by {m:omega}.</li>
+      </ul>
+      <div class="solution"><p>{m:omega=frac(3.2, 0.8)=4} radians per second, so the amplitude is {m:frac(0.8, 4)=0.2} metres.</p></div>
+    </div>
+    <div class="q" data-answers="2.09" data-mode="value">
+      <p class="qtext">A particle moving with simple harmonic motion has greatest speed 2.1 metres per second and greatest acceleration 6.3 metres per second squared. Find its period in seconds, to 3 significant figures.</p>
+      <ol class="ladder"><li>Find {m:omega} from the two greatest values.</li><li>The period is {m:2 pi} divided by {m:omega}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.333">That is one over {m:omega}. The period is {m:2 pi} over {m:omega}.</li>
+      </ul>
+      <div class="solution"><p>{m:omega=frac(6.3, 2.1)=3} radians per second, and the period is {m:frac(2 pi, 3)=2.0944}, which is 2.09 seconds.</p></div>
+    </div>
+    <div class="q" data-answers="4.8" data-mode="value">
+      <p class="qtext">A particle moving with simple harmonic motion takes 0.8 seconds to go from an end to the point halfway between that end and {m:O}. Find its period in seconds.</p>
+      <ol class="ladder"><li>From the end, {m:x=a cos omega t}. Where is the point, in terms of {m:a}?</li><li>Solve for the angle {m:omega t}, then find {m:omega} and the period.</li></ol>
+      <ul class="wrong">
+        <li data-if="6.4">That shares out the quarter period in proportion to the distance. The particle is slow near the end, so use the function.</li>
+      </ul>
+      <div class="solution"><p>{m:a cos(0.8 omega)=frac(1, 2)a}, so {m:0.8 omega=frac(pi, 3)} and {m:omega=frac(5 pi, 12)} radians per second. The period is {m:frac(2 pi, omega)=frac(24, 5)=4.8} seconds: the time from an end to halfway is one sixth of a period.</p></div>
+    </div>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">A particle moving with simple harmonic motion of amplitude {m:a} takes 1.5 seconds to go straight from {m:x=-frac(1, 2)a} to {m:x=frac(1, 2)a}. Find its period in seconds.</p>
+      <ol class="ladder"><li>The two points are on opposite sides of {m:O}, the same distance from it.</li><li>Find the time from {m:O} to half the amplitude as a fraction of the period, then double it.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That shares out the time in proportion to the distance. The particle is fastest through {m:O}, so use the function.</li>
+      </ul>
+      <div class="solution"><p>From {m:O} to half the amplitude takes one twelfth of a period, so from {m:-frac(1, 2)a} to {m:frac(1, 2)a} takes one sixth. The period is {m:6*1.5=9} seconds.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ella says:</b> a particle has {m:x=0.6 cos 4t}, so when {m:t=0.35}, {m:x=0.6 cos 1.4=0.59982}. It has hardly moved from the end. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Her calculator is in degrees; in radians {m:0.6 cos 1.4} is about 0.102, close to {m:O}</li>
+        <li data-why="Starting from rest at an end, cosine is the right function. The slip is in the calculator.">She should have used sine</li>
+        <li data-why="The angle is omega t, which is 3 times 0.5. The slip is in how the calculator reads it.">The angle should be 0.35, not 1.4</li>
+      </ul>
+      <ol class="ladder"><li>Is 1.4 radians a small angle or a large one, compared with a right angle?</li><li>What mode was her calculator in?</li></ol>
+      <div class="solution"><p>1.4 radians is nearly a right angle, so the cosine is small: {m:0.6 cos 1.4=0.10198} metres. She worked out the cosine of 1.4 degrees.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Finn says:</b> a particle takes 1.2 seconds to go from one end of its motion to the other, so its period is 1.2 seconds. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>One end to the other is half an oscillation; the period, a complete oscillation, is 2.4 seconds</li>
+        <li data-why="The period is the time for the whole oscillation, there and back, not a quarter of it.">The period is a quarter of that, 0.3 seconds</li>
+        <li data-why="Simple harmonic motion is symmetric: the way back takes as long as the way out.">The way back takes a different time, so the period cannot be found</li>
+      </ul>
+      <ol class="ladder"><li>Has the particle got back to where it started after 1.2 seconds?</li><li>What must it still do to complete the oscillation?</li></ol>
+      <div class="solution"><p>After 1.2 seconds it is at the other end. It needs another 1.2 seconds to come back, so the period is 2.4 seconds.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Gina says:</b> a particle is released from rest 0.3 metres from {m:O} with {m:omega=2}, so {m:x=0.3 sin 2t}. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Her formula gives {m:x=0} at {m:t=0}, but the particle starts at an end; it should be {m:x=0.3 cos 2t}</li>
+        <li data-why="The amplitude is the distance from O to where it is released from rest: 0.3 metres is right.">The amplitude should be 0.6 metres</li>
+        <li data-why="omega = 2 radians per second goes in as 2t. The slip is the choice of sine.">The angle should be {m:4t}</li>
+      </ul>
+      <ol class="ladder"><li>Put {m:t=0} into her formula. Where does it say the particle starts?</li><li>Which function is 1 when {m:t=0}?</li></ol>
+      <div class="solution"><p>Released from rest means it starts at an end, {m:x=0.3}. Cosine starts at its greatest value, so {m:x=0.3 cos 2t}.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="0.9" data-mode="value">
+      <p class="qtext">A particle moves with {m:frac(d^2x, dt^2)=-2.25x} and amplitude 0.6 metres. Find its greatest speed in metres per second.</p>
+      <ol class="ladder"><li>Find {m:omega} from the equation.</li><li>The greatest speed is at the centre.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.35">That is {m:a omega^2}, the greatest acceleration.</li>
+      </ul>
+      <div class="solution"><p>{m:omega=1.5} radians per second, so the greatest speed is {m:0.6*1.5=0.9} metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="0.377" data-mode="value">
+      <p class="qtext">A particle moves with simple harmonic motion of amplitude 0.26 metres and a period of 4 seconds. Find its speed, in metres per second, when it is 0.1 metres from {m:O}, to 3 significant figures.</p>
+      <ol class="ladder"><li>Find {m:omega} from the period.</li><li>Use {m:v^2=omega^2(a^2-x^2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.96">That uses the period in place of {m:omega}. Find {m:omega} from the period first.</li>
+      </ul>
+      <div class="solution"><p>{m:omega=frac(pi, 2)}, and {m:a^2-x^2=0.0676-0.01=0.0576}, so {m:v=frac(pi, 2)*0.24=0.37699}, which is 0.377 metres per second.</p></div>
+    </div>
+    <div class="q" data-answers="0.785" data-mode="value">
+      <p class="qtext">A particle is released from rest 0.3 metres from {m:O} and moves with simple harmonic motion with {m:omega=2} radians per second. Find the time, in seconds, it takes to reach {m:O} for the first time, to 3 significant figures.</p>
+      <ol class="ladder"><li>How much of a complete oscillation is it from an end to the centre?</li><li>Find the period first.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.57">That is half a period, from one end to the other. From an end to {m:O} is a quarter.</li>
+      </ul>
+      <div class="solution"><p>The period is {m:pi} seconds, and from an end to {m:O} is a quarter of it: {m:frac(pi, 4)=0.78540}, which is 0.785 seconds.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">On this page, what does the letter {m:a} stand for in the speed formula of lesson 6?</p>
+      <ul class="options">
+        <li data-correct>The amplitude, the greatest distance from {m:O}</li>
+        <li data-why="On this page the acceleration is always written as the second derivative of x. The letter a is the amplitude.">The acceleration</li>
+        <li data-why="The distance between the ends is twice the amplitude.">The distance between the two ends</li>
+      </ul>
+      <ol class="ladder"><li>Where is {m:v^2} zero in this formula?</li><li>What is that distance called?</li></ol>
+      <div class="solution"><p>{m:v^2=0} when {m:x=a} or {m:x=-a}, the ends, so {m:a} is the amplitude.</p></div>
+    </div>
+    <div class="q" data-answers="0.419" data-mode="value">
+      <p class="qtext">A particle moves with simple harmonic motion of amplitude 0.4 metres and {m:omega=2.5} radians per second. Find the time, in seconds, it takes to go straight from {m:x=0.2} to {m:x=-0.2}, to 3 significant figures.</p>
+      <ol class="ladder"><li>The two points are on opposite sides of {m:O}, the same distance from it.</li><li>Find the time from {m:O} to one of them, then double it.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.209">That is the time from {m:O} to one of the points only. The particle goes from one point to the other, through {m:O}, so double it.</li>
+        <li data-if="0.628">That shares out the quarter period in proportion to the distance. The particle is fastest near {m:O}, so use the function.</li>
+      </ul>
+      <div class="solution"><p>From {m:O} to 0.2 metres: {m:frac(1, 2.5)sin^(-1)(0.5)=frac(pi, 15)=0.20944} seconds. Doubled, {m:0.41888}, which is 0.419 seconds.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement.</p>
+    <h3>Question 1 (6 marks)</h3>
+    <p>The depth of water at a harbour entrance is modelled as rising and falling with simple harmonic motion. The least depth is 3.2 metres and the greatest depth is 8.8 metres, and the time from one high tide to the next is 12 hours. Time {m:t} is measured in hours from a high tide, and upwards is positive.</p>
+    <div class="q" data-answers="1.47" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the greatest rate at which the depth changes, in metres per hour, to 3 significant figures. Type the value, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The centre is the mean depth and the amplitude is half the difference between the greatest and least depths.</li><li>Find {m:omega} from the period in hours; the greatest rate is the greatest speed.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.93">That uses the whole difference in depth as the amplitude. The amplitude is half of it.</li>
+      </ul>
+      <div class="solution">
+        <p>The amplitude is {m:frac(8.8-3.2, 2)=2.8} metres and {m:omega=frac(2 pi, 12)=frac(pi, 6)} radians per hour. The greatest rate is {m:2.8*frac(pi, 6)=1.46608}, which is 1.47 metres per hour.</p>
+        <ul class="markscheme"><li><b>M1</b> for using the greatest speed {m:a omega} with amplitude 2.8 and {m:omega=frac(pi, 6)}</li><li><b>A1</b> for 1.47 metres per hour</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="4.31" data-mode="value" data-marks="4">
+      <p class="qtext"><b>(b)</b> [4 marks] A boat can enter the harbour only when the depth is at least 7.2 metres. For how long, in hours, in each 12-hour period can it enter? Give your answer to 3 significant figures. Type the value, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Measure from the centre: how far above the mean depth is 7.2 metres?</li><li>From high tide, the height above the mean is {m:2.8 cos(frac(pi, 6)t)}. Find when it falls to that height, then use the symmetry about high tide.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.15">That is the time from high tide until the depth falls to 7.2 metres. The depth was also above 7.2 metres for the same time before high tide.</li>
+        <li data-if="2.34">That puts the cosine on the depth measured from the sea bed, with 8.8 as the amplitude. The cosine form needs the height above the mean level.</li>
+      </ul>
+      <div class="solution">
+        <p>The mean depth is 6 metres, so 7.2 metres is {m:x=1.2} above it. From high tide, {m:x=2.8 cos(frac(pi, 6)t)}, and {m:1.2=2.8 cos(frac(pi, 6)t)} gives {m:t=frac(6, pi)cos^(-1)(frac(3, 7))=2.1541} hours. The depth is at least 7.2 metres from 2.1541 hours before high tide to 2.1541 hours after, a total of {m:4.3082}, which is 4.31 hours.</p>
+        <ul class="markscheme"><li><b>M1</b> for measuring from the centre: {m:x=1.2}</li><li><b>M1</b> for {m:1.2=2.8 cos(frac(pi, 6)t)} (or the sine form from the mean level) and solving in radians</li><li><b>A1</b> for 2.15 hours from high tide</li><li><b>A1</b> for 4.31 hours</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (7 marks)</h3>
+    <p>A piston in an engine moves with simple harmonic motion along a straight line. The distance between the two ends of its motion is 0.12 metres, and it makes 24 complete oscillations each second.</p>
+    <div class="q" data-answers="9.05" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the greatest speed of the piston, in metres per second, to 3 significant figures. Type the value, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The amplitude is half the distance between the ends.</li><li>Find {m:omega} from the number of oscillations each second, then use {m:a omega}.</li></ol>
+      <ul class="wrong">
+        <li data-if="18.1">That uses the whole distance between the ends as the amplitude. The amplitude is half of it.</li>
+      </ul>
+      <div class="solution">
+        <p>The amplitude is 0.06 metres and {m:omega=2 pi*24=48 pi} radians per second. The greatest speed is {m:0.06*48 pi=9.0478}, which is 9.05 metres per second.</p>
+        <ul class="markscheme"><li><b>B1</b> for the amplitude, 0.06 metres</li><li><b>M1</b> for {m:omega=2 pi*24}</li><li><b>A1</b> for 9.05 metres per second</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="1360" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the greatest acceleration of the piston, in metres per second squared, to 3 significant figures. Type the value, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>The greatest acceleration is at an end.</li><li>Use {m:a omega^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="2730">That uses the whole distance between the ends as the amplitude.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:a omega^2=0.06(48 pi)^2=1364.4}, which is 1360 metres per second squared.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:a omega^2} with their {m:a} and {m:omega}</li><li><b>A1</b> for 1360 metres per second squared</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="7.84" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Find the speed of the piston when it is 0.03 metres from the centre of its motion, to 3 significant figures. Type the value in metres per second, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Use {m:v^2=omega^2(a^2-x^2)}.</li><li>Square the amplitude and the distance before subtracting.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.52">That uses {m:omega} times the distance left to the end. The formula has the difference of the squares.</li>
+        <li data-if="17.5">That uses the whole distance between the ends as the amplitude. The amplitude is half of it.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:v=48 pi sqrt(0.0036-0.0009)=48 pi*0.051962=7.8356}, which is 7.84 metres per second.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:v^2=omega^2(a^2-x^2)} with {m:x=0.03}</li><li><b>A1</b> for 7.84 metres per second</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (8 marks)</h3>
+    <p>A particle moves along a straight line. Its distance from a fixed point {m:L} on the line is {m:y} metres at time {m:t} seconds, measured in the positive direction, and its acceleration is {m:frac(d^2y, dt^2)=12-3y} metres per second squared. It is released from rest at {m:y=6}.</p>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Show that the particle moves with simple harmonic motion, and state its centre and the value of {m:omega}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Find where the acceleration is zero: that is the centre.</li><li>Let {m:x} be the displacement from the centre, so {m:y} is the centre&rsquo;s distance from {m:L} plus {m:x}, and rewrite the acceleration in terms of {m:x}.</li></ol>
+      <div class="solution">
+        <p>The acceleration is zero where {m:12-3y=0}, at {m:y=4}. Let {m:x=y-4}. Then {m:frac(d^2x, dt^2)=frac(d^2y, dt^2)=12-3(x+4)=-3x}, which is the defining equation with {m:omega^2=3}. The motion is simple harmonic about the point 4 metres from {m:L}, with {m:omega=sqrt(3)} radians per second.</p>
+        <ul class="markscheme"><li><b>B1</b> for the centre at {m:y=4}, where the acceleration is zero</li><li><b>M1</b> for {m:x=y-4} and {m:frac(d^2x, dt^2)=frac(d^2y, dt^2)}</li><li><b>A1</b> for {m:frac(d^2x, dt^2)=-3x}, so simple harmonic with {m:omega=sqrt(3)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="3.63" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the period of the motion, in seconds, to 3 significant figures. Type the value, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Use the period {m:frac(2 pi, omega)}.</li><li>{m:omega} is the square root of the number in the defining equation.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.09">That divides by {m:omega^2}, not {m:omega}. Take the square root first.</li>
+      </ul>
+      <div class="solution">
+        <p>The period is {m:frac(2 pi, sqrt(3))=3.6276}, which is 3.63 seconds.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(2 pi, omega)} with {m:omega=sqrt(3)}</li><li><b>A1</b> for 3.63 seconds</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="3.46" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] By writing the acceleration as {m:v frac(dv, dy)}, find the greatest speed of the particle, in metres per second, to 3 significant figures. Type the value, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Integrate {m:v frac(dv, dy)=12-3y} with respect to {m:y}, and use the release from rest to find the constant.</li><li>The greatest speed is at the centre found in part (a).</li></ol>
+      <ul class="wrong">
+        <li data-if="6.93">That uses 4 metres, the centre&rsquo;s distance from {m:L}, as the amplitude. The amplitude is measured from the centre.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(1, 2)v^2=12y-frac(3, 2)y^2+c}, and {m:v=0} at {m:y=6} gives {m:c=-18}. So {m:v^2=24y-3y^2-36}. At the centre, {m:y=4}: {m:v^2=96-48-36=12}, and {m:v=sqrt(12)=3.4641}, which is 3.46 metres per second. (Check: the amplitude is 2 metres, and {m:a omega=2 sqrt(3)}.)</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:v frac(dv, dy)=12-3y} integrated to {m:frac(1, 2)v^2=12y-frac(3, 2)y^2+c}</li><li><b>M1</b> for using {m:v=0} at {m:y=6} and putting in {m:y=4}</li><li><b>A1</b> for 3.46 metres per second</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (8 marks)</h3>
+    <p>A particle moves with simple harmonic motion about a point {m:O}. Its speed is 3 metres per second when it is 1 metre from {m:O}, and 2 metres per second when it is 2 metres from {m:O}.</p>
+    <div class="q" data-answers="2.53" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the amplitude of the motion, in metres, to 3 significant figures. Type the value, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Write {m:v^2=omega^2(a^2-x^2)} for each pair.</li><li>Subtract to find {m:omega^2}, then put it back to find {m:a^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6.4">That is {m:a^2}. Take the square root.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:9=omega^2(a^2-1)} and {m:4=omega^2(a^2-4)}. Subtracting, {m:5=3 omega^2}, so {m:omega^2=frac(5, 3)}. Then {m:a^2-1=frac(27, 5)}, so {m:a^2=6.4} and the amplitude is {m:sqrt(6.4)=2.5298}, which is 2.53 metres.</p>
+        <ul class="markscheme"><li><b>M1</b> for both equations {m:v^2=omega^2(a^2-x^2)}</li><li><b>M1</b> for subtracting to find {m:omega^2=frac(5, 3)}</li><li><b>A1</b> for 2.53 metres</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="4.87" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the period, in seconds, to 3 significant figures. Type the value, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Take the square root of {m:omega^2} from part (a).</li><li>The period is {m:2 pi} over {m:omega}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.77">That divides by {m:omega^2}. Take the square root first.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:omega=sqrt(frac(5, 3))=1.29099} radians per second, and the period is {m:frac(2 pi, 1.29099)=4.8669}, which is 4.87 seconds.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:frac(2 pi, omega)} with {m:omega=sqrt(frac(5, 3))}</li><li><b>A1</b> for 4.87 seconds</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.315" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the time the particle takes to go straight from {m:O} to a point 1 metre from {m:O}, to 3 significant figures. Type the value in seconds, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Starting at {m:O}, which of sine and cosine gives the displacement?</li><li>Solve for {m:t} with the inverse function, in radians.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.902">That uses cosine, which gives the time from an end. The particle starts at {m:O}, so use sine.</li>
+      </ul>
+      <div class="solution">
+        <p>From {m:O}, {m:x=sqrt(6.4) sin omega t}. Then {m:1=sqrt(6.4) sin omega t}, so {m:t=frac(1, omega)sin^(-1)(frac(1, sqrt(6.4)))=frac(0.40638, 1.29099)=0.31478}, which is 0.315 seconds. (Using the amplitude 2.53 gives 0.315 seconds too.)</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:x=a sin omega t} from {m:O}, with their {m:a} and {m:omega}</li><li><b>M1</b> for solving {m:sin omega t=frac(1, a)} in radians</li><li><b>A1</b> for 0.315 seconds</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Modelling assumptions</h2>
+    <p>Every answer on this page rests on assumptions about the model. Here is what each one means, and what changes if it fails.</p>
+    <ul class="tick">
+      <li><b>The body is a particle on a straight line.</b> Its size is ignored, so one displacement {m:x} says where it is.</li>
+      <li><b>Nothing takes energy away.</b> There is no friction or air resistance, so the amplitude stays the same and the oscillation goes on for ever. A real oscillation dies away; Further Pure&rsquo;s page on damping shows how a resistance changes the equation and the motion.</li>
+      <li><b>The acceleration is exactly proportional to the displacement.</b> A real spring, a tide or a pendulum follows this law only roughly, or only for small displacements. If the law is only nearly true, so are the period and the times found from it.</li>
+      <li><b>A tide is a model, not a law.</b> Real tides are pulled by the Moon and the Sun together, so the heights and times change from day to day. The model gives a first estimate.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why it oscillates.</b> The acceleration always points back to the centre, and it is stronger the further out the particle is. So the particle is pulled back, arrives at the centre with speed, overshoots, is pulled back again from the other side, and repeats. At the centre there is no pull, so the particle crosses it at its greatest speed; at the ends the pull is strongest, which is what turns it round.</li>
+      <li><b>The shadow of a circle.</b> A point going round a circle at a steady angular speed {m:omega}, seen edge on, does exactly this. Its acceleration points to the centre of the circle with size {m:a omega^2}, and the part of that along the diameter is {m:omega^2} times its position along the diameter, towards the centre. That is why sine and cosine, the functions of the circle, describe the motion, and why {m:omega} is an angular speed even though nothing is turning.</li>
+      <li><b>Why the period does not depend on the amplitude.</b> A bigger circle turning at the same angular speed still takes {m:frac(2 pi, omega)} to go round. A wider swing has further to go, but its greatest speed {m:a omega} is larger in the same proportion.</li>
+      <li><b>Why equal distances do not take equal times.</b> The point on the circle turns through equal angles in equal times. Near the ends of the diameter its shadow hardly moves for a whole stretch of angle, while near the centre the same angle moves the shadow a long way. So the time for a stretch of the motion comes from the angle, through the inverse sine or cosine, never from the distance.</li>
+      <li><b>Why {m:v^2=omega^2(a^2-x^2)}.</b> {m:v frac(dv, dx)} is the rate of change of {m:frac(1, 2)v^2} with distance (the further kinematics page). With the acceleration {m:-omega^2 x}, integrating gives {m:v^2} as a constant minus {m:omega^2 x^2}, and the constant is fixed by the speed being zero at the ends.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Leaving the calculator in degrees: every angle {m:omega t} here is in radians.</li>
+      <li>Measuring {m:x} from an end, or from some other fixed point, instead of from the centre.</li>
+      <li>Using sine when the particle starts from rest at an end, or cosine when it starts at the centre.</li>
+      <li>Sharing out a time in proportion to the distance, as if the speed were constant.</li>
+      <li>Taking the whole distance between the ends as the amplitude.</li>
+      <li>Writing {m:v^2=omega^2(x^2-a^2)}, which is negative between the ends.</li>
+      <li>Taking the time from one end to the other as the period: it is half a period.</li>
+      <li>Reading the letter {m:a} as the acceleration. On this page it is the amplitude.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Simple harmonic motion is one of the most reused models in science and engineering. Many university courses start vibrations of machines and buildings, alternating current circuits, sound and light waves, and molecular vibrations in chemistry from it, and physics students often meet the quantum harmonic oscillator built on the same equation. Physics and engineering degrees often spend a whole module on oscillations and waves.</p>
+    <p>See also: in Further Pure, <a href="../further-pure/shm-damping.html">simple harmonic motion and damping</a> finds this motion by solving the differential equation, and shows what a resistance does to it; <a href="../further-pure/second-order-homogeneous.html">second order differential equations</a> solves the equation in general.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="simple-harmonic-motion">
+      <li><label><input type="checkbox"> describe where an oscillating particle is fastest, where it stops, and which way its acceleration points</label></li>
+      <li><label><input type="checkbox"> recognise the defining equation and read omega from it</label></li>
+      <li><label><input type="checkbox"> explain simple harmonic motion as the shadow of a point going round a circle</label></li>
+      <li><label><input type="checkbox"> choose between a sin omega t and a cos omega t from how the motion starts, and check either by differentiating twice</label></li>
+      <li><label><input type="checkbox"> find the period and the frequency from omega, and omega from them</label></li>
+      <li><label><input type="checkbox"> find the speed at a given displacement from v squared = omega squared (a squared minus x squared)</label></li>
+      <li><label><input type="checkbox"> find the greatest speed and the greatest acceleration</label></li>
+      <li><label><input type="checkbox"> find the time between two positions, on the same side of the centre or on opposite sides</label></li>
+      <li><label><input type="checkbox"> find the amplitude and omega from two facts about the motion</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the map</a></p>
+  </div>
+</section>
+</main>

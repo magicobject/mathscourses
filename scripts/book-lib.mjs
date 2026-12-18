@@ -283,8 +283,8 @@ export function renderPrereqs(id, graph, wording = 'standard') {
   }
   if (hasNoPrerequisites) {
     return `<aside class="bys" aria-labelledby="bys-title">
-    <h2 id="bys-title">Before you start: the base of the pyramid</h2>
-    <p>Maths is built like a pyramid, each topic standing on the ones below. This topic is at the very bottom, so there is nothing underneath it to check first. Everything else in the course stands on it.</p>
+    <h2 id="bys-title">Before you start: step 1</h2>
+    <p>Maths is built up step by step, each topic standing on the ones before it. This topic is in step 1, a foundation, so there is nothing before it to check first. Everything else in the course stands on it.</p>
   </aside>`;
   }
   const items = [
@@ -306,7 +306,7 @@ export function renderPrereqs(id, graph, wording = 'standard') {
   }
   return `<aside class="bys" aria-labelledby="bys-title">
     <h2 id="bys-title">Before you start: what this stands on</h2>
-    <p>Maths is built like a pyramid, each topic standing on the ones below. This topic needs:</p>
+    <p>Maths is built up step by step, each topic standing on the ones before it. This topic needs:</p>
     <ul class="needs">
       ${items}
     </ul>
@@ -351,7 +351,8 @@ export function renderPyramid(graph) {
   }
   const top = Math.max(...layers.keys());
   const rows = [];
-  for (let layer = top; layer >= 0; layer -= 1) {
+  // The foundations come first: a page is read from the top, so the first box a student meets is where to start.
+  for (let layer = 0; layer <= top; layer += 1) {
     const nodes = (layers.get(layer) ?? []).map((t) => {
       const builtOn = [...t.needs.map((n) => graph.get(n).title), ...(t.externalNeeds ?? []).map((e) => `${e.bookLabel} ${e.title}`)];
       const needs = builtOn.length
@@ -364,16 +365,18 @@ export function renderPyramid(graph) {
       const progress = t.status === 'live'
         ? `<span class="node-progress" data-progress-for="${t.id}" data-total="{qcount:${t.id}}"></span>`
         : '';
-      return `<li class="pyr-node strand-${strandClass(t.strand)} ${t.status}">${body}${progress}</li>`;
+      // The topics this one builds on in the same book, for the "Ready for you" mark drawn by book.mjs.
+      const needsAttr = t.status === 'live' ? ` data-needs="${t.needs.join(' ')}"` : '';
+      return `<li class="pyr-node strand-${strandClass(t.strand)} ${t.status}"${needsAttr}>${body}${progress}</li>`;
     }).join('\n        ');
-    const label = layer === 0 ? 'Base layer' : `Layer ${layer}`;
+    const label = layer === 0 ? 'Step 1: start here' : `Step ${layer + 1}`;
     rows.push(`      <li class="pyr-layer"><h3 class="layer-label">${label}</h3>
         <ul class="pyr-row">
         ${nodes}
         </ul>
       </li>`);
   }
-  return `<ol class="pyramid" aria-label="Topic pyramid, highest layer first">
+  return `<ol class="pyramid" aria-label="Topic map, foundations first">
 ${rows.join('\n')}
     </ol>`;
 }

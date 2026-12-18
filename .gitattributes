@@ -1,3 +1,12 @@
+# Text files are LF in the repository and LF in every checkout, whatever core.autocrlf says. On Windows, autocrlf=true
+# used to write CRLF, and about forty unit tests that split generated pages on "\n" then failed locally (never in CI).
+* text=auto eol=lf
+
 # The Statistics practice data set is served byte for byte as a download: keep the committed bytes (LF) on every
 # machine, so the file and its stated size are the same everywhere (docs/alevel-statistics-engine-design.md, section 5).
 src/book/stats/data-set/*.csv -text
+
+# The Further Statistics unit tests read these sources as text and match on LF line breaks. Keep LF on every
+# machine (a Windows checkout with core.autocrlf would otherwise give CRLF, and 56 tests fail there only).
+src/pages/courses/further-statistics/** text eol=lf
+src/book/fstats/** text eol=lf

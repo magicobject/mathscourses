@@ -14,6 +14,7 @@ import { STRANDS, PARTS, TOPICS } from '../src/book/mech/topics.mjs';
 import { GLOSSARY } from '../src/book/mech/glossary.mjs';
 import { MECH_PAGES, mechTopicTitle, mechTopicDescription } from '../src/book/mech/pages.mjs';
 import { MECH_EXTERNAL_BOOKS } from '../src/book/mech/external-books.mjs';
+import { goingFurtherNote } from '../src/book/mech/going-further.mjs';
 import { buildTopicBook } from './build-topic-book.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -35,5 +36,6 @@ await buildTopicBook({
   externalBooks: MECH_EXTERNAL_BOOKS,
   pageFacts: { externalBookNames: { al: 'A-level Pure', gcse: 'GCSE' } }, // the opening blocks of a page come from its facts (scripts/page-facts.mjs)
   partListLabel: (part) => `Year ${part} topics`, // Part 1 is Year 1 (AS) and Part 2 is Year 2, as the hub says
+  topicEndNote: goingFurtherNote, // one "Going further" line to Further Mechanics on five pages (src/book/mech/going-further.mjs)
   requireRoadmap: true, // the build refuses a topic page with no roadmap (owner's rollout, 14 Dec 2026)
 });

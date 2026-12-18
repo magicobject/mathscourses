@@ -8,7 +8,7 @@ export const NAV = [
   { href: 'index.html', label: 'Home' },
   { href: 'introduction.html', label: 'Introduction' },
   { href: 'courses/', label: 'Courses' },
-  { href: 'parents.html', label: 'Parents' },
+  { href: 'parents.html', label: 'Parents<span class="nav-more"> &amp; Carers</span>' },
   { href: 'teachers.html', label: 'Teachers' },
 ];
 
@@ -46,10 +46,24 @@ export const PAGES = [
     active: null,
   },
   {
+    // Reached from the Parents page, not from the menu.
+    slug: 'parents-how-children-learn',
+    title: 'Coaching Your Child in Maths, Even If You Do Not Know the Maths | Maths Courses',
+    description: 'What research says about how children learn maths and how a parent or carer can coach: questions to ask, quizzing from memory, what to check, and sensible rules for using AI chatbots at home.',
+    active: null,
+  },
+  {
     slug: 'teachers',
     title: 'For Teachers: Free Maths Courses and Lesson Plans | Maths Courses',
     description: 'Free maths courses to teach from, KS2 to GCSE, with a page for teachers on each course and ready-to-teach GCSE lesson plans.',
     active: 'teachers.html',
+  },
+  {
+    // Reached from the Teachers page, not from the menu.
+    slug: 'teachers-improving-teaching',
+    title: 'Improving Your Maths Teaching: What the Research Says | Maths Courses',
+    description: 'What the best research on teaching and learning maths supports, what it does not, habits to practise, a lesson-plan checklist, AI in teaching, a glossary and the full list of sources.',
+    active: null,
   },
   {
     // Reached from a pill on the Introduction page, not from the menu.

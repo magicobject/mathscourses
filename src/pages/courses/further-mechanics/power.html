@@ -1,0 +1,958 @@
+<main class="book strand-fm-energy" data-calc="scientific" data-book-page="topic" data-topic="power">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Work, energy and power &middot; Part 1</span>
+      <h1>Power</h1>
+      <p class="lead">Two lifts raise the same load to the same floor. One takes ten seconds and the other takes a minute. The work done is the same, but one motor is working much harder than the other. A car on a motorway has a top speed, however long the road goes on. Power is the rate at which work is done, and it explains both. This page shows how to find the power from the work and the time, how it links the driving force to the speed, and how to find the greatest speed and the acceleration of a vehicle.</p>
+      <p class="where-use"><b>Where you will use this:</b> in resisted motion, where an engine working at a steady power becomes a differential equation, and in work and power with vectors, where force and velocity are vectors.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Mechanics</a> <span aria-hidden="true">/</span> <span>Power</span></nav>
+    {page-facts}
+    <p><b>Which way is positive?</b> The positive direction is the way the vehicle or load is moving: along the road, up the cable, or up the slope on a hill. A driving force that acts that way is positive, a resistance acts the other way, and a negative acceleration is a slowing down. Every figure draws the way the body moves as a dashed arrow.</p>
+    <p><b>The letters on this page.</b> {m:P} is power in watts (W), and 1000 watts is one kilowatt (kW). {m:F} is the driving force, the force an engine or a motor produces along the line of the motion, and {m:D} is the resistance to the motion, both in newtons. {m:T} is a tension and {m:R} is the normal reaction, in newtons. {m:m} is a mass in kilograms, {m:g} is 9.8 metres per second squared, {m:v} is a speed in metres per second, {m:a} is an acceleration in metres per second squared, {m:t} is a time in seconds and {m:theta} is the angle of a hill to the horizontal. The weight of a body is written {m:m g}. Friction is never given a letter of its own here: any friction or air resistance is part of the resistance {m:D}. The work done is written in words, never as {m:W}, and energy is in joules (J).</p>
+    {/page-facts}
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="600" data-mode="value">
+      <p class="qtext">A constant force of 50 newtons moves a body 12 metres along the line of the force. Find the work done by the force, in joules. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The work done by a force along the line of its motion is the force times the distance.</li><li>The force and the distance are both in the units you need.</li></ol>
+      <ul class="wrong">
+        <li data-if="62">That adds the force and the distance. Work done is the force multiplied by the distance moved.</li>
+      </ul>
+      <div class="solution"><p>The work done is {m:50*12=600} joules.</p></div>
+    </div>
+    <div class="q" data-answers="27" data-mode="value">
+      <p class="qtext">Find the kinetic energy of a body of mass 6 kilograms moving at 3 metres per second, in joules. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Kinetic energy is half the mass times the speed squared.</li><li>Square the speed first, then multiply.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">That does not square the speed. Kinetic energy is {m:frac(1, 2) m v^2}.</li>
+        <li data-if="54">That leaves out the half. Kinetic energy is {m:frac(1, 2) m v^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:"KE"=frac(1, 2)*6*3^2=27} joules.</p></div>
+    </div>
+    <div class="q" data-answers="343" data-mode="value">
+      <p class="qtext">A body of mass 35 kilograms is lifted at a steady speed by a vertical cable. Find the tension in the cable, in newtons. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>At a steady speed the acceleration is zero, so the forces balance.</li><li>The tension must equal the weight, which is the mass times {m:g}.</li></ol>
+      <ul class="wrong">
+        <li data-if="35">That is the mass. The tension balances the weight, {m:m g}, which is a force in newtons.</li>
+      </ul>
+      <div class="solution"><p>{m:T=m g=35*9.8=343} newtons, which is 343 to 3 significant figures.</p></div>
+    </div>
+    <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
+    <div class="q" data-answers="1.5" data-mode="value">
+      <p class="qtext">A resultant force of 1200 newtons acts on a car of mass 800 kilograms. Find its acceleration, in metres per second squared. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Use Newton&rsquo;s second law: the resultant force is the mass times the acceleration.</li><li>Divide the force by the mass.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.667;0.6667">That divides the mass by the force. The acceleration is the force divided by the mass.</li>
+      </ul>
+      <div class="solution"><p>{m:a=frac(1200, 800)=1.5} metres per second squared.</p></div>
+    </div>
+    <div class="q" data-answers="98.0" data-mode="value">
+      <p class="qtext"><b>For the lesson on hills.</b> A body of mass 20 kilograms is on a slope inclined at 30 degrees to the horizontal. Find the part of its weight that acts down the slope, in newtons. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The part of the weight along the slope is the weight times the sine of the angle of the slope.</li><li>The weight is the mass times {m:g}.</li></ol>
+      <ul class="wrong">
+        <li data-if="170">That uses the cosine of the angle. The part along the slope uses the sine; the cosine gives the part at a right angle to the slope.</li>
+      </ul>
+      <div class="solution"><p>{m:m g sin(theta)=20*9.8*sin(30deg)=98} newtons, which is 98.0 to 3 significant figures.</p></div>
+    </div>
+    </details>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>1. Power: how fast work is done</h2>
+    <p><b>An example first.</b> A winch does 1800 joules of work lifting a crate in 6 seconds. It does {m:frac(1800, 6)=300} joules of work every second. A second winch does the same 1800 joules in 3 seconds, so it does {m:frac(1800, 3)=600} joules every second. Both do the same work, but the second does it twice as fast. The number of joules of work done each second is the {term:power|power} of the machine, and it is measured in {term:watt|watts}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the power of a machine is the work it does divided by the time taken:</p>
+      <p>{md:P=frac("work done", t)}</p>
+      <ul class="tick">
+        <li>Power is measured in watts (W). One watt is one joule of work done each second. One kilowatt (kW) is 1000 watts.</li>
+        <li>The work done is the power times the time, so a machine of power {m:P} working for {m:t} seconds does {m:P t} joules of work.</li>
+        <li>Change kilowatts to watts, and minutes to seconds, before you use the formula.</li>
+        <li>If the work is done at a steady rate this is the power at every moment. If the rate changes, it is the average power over the time.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: lifting a load</h3>
+      <p>A hoist raises a load of mass 25 kg through 8 m at a steady speed in 10 s. Find the power of the hoist.</p>
+      <ol class="steps"><li>At a steady speed the lifting force equals the weight, {m:25*9.8=245} N, so the work done is {m:245*8=1960} J.</li><li>{m:P=frac(1960, 10)=196} W.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: kilojoules and minutes</h3>
+      <p>A machine does 54 kJ of work in 1 minute. Find its power in watts and in kilowatts.</p>
+      <ol class="steps"><li>Change to joules and seconds: 54 kJ is {m:54*1000=54000} J, and 1 minute is 60 s.</li><li>{m:P=frac(54000, 60)=900} W, which is {m:frac(900, 1000)=0.9} kW.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A motor of power 2.4 kW runs for 25 s. Find the work it does.</p>
+      <ol class="steps"><li>The power in watts is {m:2.4*1000=}<span class="blank" data-answers="2400">___</span> W.</li><li>The work done is the power times the time: {m:2400*25=}<span class="blank" data-answers="60000">___</span> J.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:2.4*1000=2400} W for 25 s does {m:2400*25=60000} J of work, which is 60 kJ.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: power as work over time</h2>
+    <div class="q" data-answers="300" data-mode="value">
+      <p class="qtext">A motor does 7500 joules of work in 25 seconds. Find its power, in watts. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Power is the work done divided by the time.</li><li>The work is in joules and the time is in seconds, so the answer is in watts.</li></ol>
+      <ul class="wrong">
+        <li data-if="187500">That multiplies the work by the time. Power is the work divided by the time.</li>
+      </ul>
+      <div class="solution"><p>{m:P=frac(7500, 25)=300} W.</p></div>
+    </div>
+    <div class="q" data-answers="30000" data-mode="value">
+      <p class="qtext">A pump has a power of 2.5 kilowatts. Find the work it does in 12 seconds, in joules. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Change the power to watts first.</li><li>The work done is the power times the time.</li></ol>
+      <ul class="wrong">
+        <li data-if="30">That uses 2.5 as if it were in watts. A kilowatt is 1000 watts: change to watts before multiplying.</li>
+      </ul>
+      <div class="solution"><p>The power is {m:2.5*1000=2500} W. The work done is {m:2500*12=30000} J.</p></div>
+    </div>
+    <div class="q" data-answers="353" data-mode="value">
+      <p class="qtext">A lifting machine raises a crate of mass 120 kilograms through 6 metres at a steady speed in 20 seconds. Find the power of the machine, in watts. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>At a steady speed the lifting force equals the weight. Find the work done by that force over the height.</li><li>Divide the work done by the time.</li></ol>
+      <ul class="wrong">
+        <li data-if="7060">That is the work done, to 3 significant figures. Divide it by the time to get the power.</li>
+        <li data-if="36">That leaves out {m:g}. The lifting force is the weight, {m:m g}.</li>
+      </ul>
+      <div class="solution"><p>The work done is {m:120*9.8*6=7056} J. {m:P=frac(7056, 20)=352.8} W, which is 353 W to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="14" data-mode="value">
+      <p class="qtext">An engine of power 4.5 kilowatts does 63 kilojoules of work. Find the time it takes, in seconds. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Change both quantities to watts and joules.</li><li>The time is the work done divided by the power.</li></ol>
+      <ul class="wrong">
+        <li data-if="283.5">That multiplies the work by the power. The time is the work done divided by the power.</li>
+      </ul>
+      <div class="solution"><p>{m:t=frac(63000, 4500)=14} s.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Machine A does 600 joules of work in 5 seconds. Machine B does 900 joules of work in 10 seconds. Which statement is correct?</p>
+      <ul class="options">
+        <li data-correct>Machine A has the greater power</li>
+        <li data-why="Machine B does more work, but it takes twice as long. Power compares the work done in each second: B does 90 joules each second and A does 120.">Machine B has the greater power, because it does more work</li>
+        <li data-why="The two machines do different amounts of work in different times, and their powers are 120 watts and 90 watts, so they are not equal.">The two machines have the same power</li>
+      </ul>
+      <ol class="ladder"><li>Find the work done each second by each machine.</li><li>The greater number is the greater power.</li></ol>
+      <div class="solution"><p>A does {m:frac(600, 5)=120} J each second and B does {m:frac(900, 10)=90} J each second, so A has the greater power.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>2. Power, driving force and speed: P = Fv</h2>
+    <p><b>An example first.</b> A car moves along a level road at a steady 15 metres per second while its engine gives a driving force of 800 newtons. In one second the car moves 15 metres, so the {term:driving-force|driving force} does {m:800*15=12000} joules of work in that second. The power is 12000 watts. The work done each second is the force times the speed.</p>
+    <div class="key">
+      <p><b>Key idea:</b> when a force {m:F} moves its point of application at a speed {m:v} along the line of the force, the power it produces is</p>
+      <p>{md:P=F v}</p>
+      <ul class="tick">
+        <li>{m:P} is in watts, {m:F} in newtons and {m:v} in metres per second. Change kilowatts to watts first.</li>
+        <li>It gives the power at an instant, when {m:v} is the speed at that instant.</li>
+        <li>To find the driving force from the power and the speed, use {m:F=frac(P, v)}. To find the speed, use {m:v=frac(P, F)}.</li>
+        <li>For a vehicle at a steady speed on a level road, the driving force equals the resistance. For a load lifted at a steady speed, the driving force is the tension in the cable and it equals the weight.</li>
+        <li>The reason is under &ldquo;Why it works&rdquo;.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:power-crane}<figcaption>A crane lifting a load at a steady speed. The tension T in the cable is the driving force, and it equals the weight mg.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: a crane lifting a load</h3>
+      <p>A crane lifts a load of mass 520 kg at a steady speed of 0.75 m s<sup>&minus;1</sup>. Find the power the crane is working at, to 3 significant figures.</p>
+      <ol class="steps"><li>At a steady speed the tension in the cable equals the weight: {m:T=520*9.8=5096} N. This is the driving force.</li><li>{m:P=T v=5096*0.75=3822} W, which is 3820 W to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a car at a constant speed</h3>
+      <p>A car travels at a constant 18 m s<sup>&minus;1</sup> on a level road against a resistance of 650 N. Find the power of its engine, in watts and in kilowatts.</p>
+      <ol class="steps"><li>The speed is constant, so the acceleration is zero and the driving force equals the resistance: {m:F=D=650} N.</li><li>{m:P=F v=650*18=11700} W, which is {m:frac(11700, 1000)=11.7} kW.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A tractor&rsquo;s engine works at 36 kW while the tractor moves at 4 m s<sup>&minus;1</sup>. Find the driving force.</p>
+      <ol class="steps"><li>The power in watts is {m:36*1000=}<span class="blank" data-answers="36000">___</span> W.</li><li>The driving force is the power divided by the speed: {m:F=frac(36000, 4)=}<span class="blank" data-answers="9000">___</span> N.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:36*1000=36000} W, then {m:F=frac(36000, 4)=9000} N.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: power, driving force and speed</h2>
+    <div class="q" data-answers="1200" data-mode="value">
+      <p class="qtext">A van&rsquo;s engine works at 30 kilowatts while the van moves at 25 metres per second. Find the driving force, in newtons. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Change the power to watts.</li><li>The driving force is the power divided by the speed.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.2">That divides the power in kilowatts by the speed. Change the power to watts first.</li>
+        <li data-if="750">That multiplies the power in kilowatts by the speed. The driving force is the power divided by the speed, and the power must be in watts.</li>
+      </ul>
+      <div class="solution"><p>The power is {m:30*1000=30000} W. {m:F=frac(30000, 25)=1200} N.</p></div>
+    </div>
+    <div class="q" data-answers="14.4" data-mode="value">
+      <p class="qtext">A motorbike moves at a constant 32 metres per second on a level road against a resistance of 450 newtons. Find the power of its engine, in kilowatts. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>At a constant speed the driving force equals the resistance.</li><li>Multiply the driving force by the speed to get watts, then change to kilowatts.</li></ol>
+      <ul class="wrong">
+        <li data-if="14400">That is the power in watts. The question asks for kilowatts: divide by 1000.</li>
+      </ul>
+      <div class="solution"><p>{m:P=F v=450*32=14400} W, which is {m:frac(14400, 1000)=14.4} kW.</p></div>
+    </div>
+    <div class="q" data-answers="20" data-mode="value">
+      <p class="qtext">A lorry&rsquo;s engine works at 96 kilowatts and gives a driving force of 4800 newtons. Find the speed of the lorry, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Change the power to watts.</li><li>The speed is the power divided by the driving force.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.05">That divides the force by the power. The speed is the power divided by the force.</li>
+        <li data-if="0.02">That divides the power in kilowatts by the force. Change the power to watts first.</li>
+      </ul>
+      <div class="solution"><p>{m:v=frac(P, F)=frac(96000, 4800)=20} m s<sup>&minus;1</sup>.</p></div>
+    </div>
+    <div class="q" data-answers="1180" data-mode="value">
+      <p class="qtext">A winch lifts a load of mass 240 kilograms at a steady speed of 0.5 metres per second. Find the power of the winch, in watts. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>At a steady speed the tension equals the weight of the load.</li><li>Multiply the tension by the speed.</li></ol>
+      <ul class="wrong">
+        <li data-if="120">That leaves out {m:g}. The tension is the weight, {m:m g}.</li>
+      </ul>
+      <div class="solution"><p>{m:T=240*9.8=2352} N. {m:P=T v=2352*0.5=1176} W, which is 1180 W to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A cyclist keeps the same driving force while she speeds up from 4 metres per second to 8 metres per second. What happens to the power she is producing?</p>
+      <ul class="options">
+        <li data-correct>It doubles</li>
+        <li data-why="Power is the driving force times the speed. The force is the same, but the speed is twice as large, so the power has changed.">It stays the same</li>
+        <li data-why="A faster speed with the same force means more work done each second, so the power goes up, not down.">It halves</li>
+      </ul>
+      <ol class="ladder"><li>Write the power as a product of two quantities.</li><li>One stays the same and the other doubles.</li></ol>
+      <div class="solution"><p>{m:P=F v} with the same {m:F} and twice the {m:v} gives twice the power.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>3. Greatest speed</h2>
+    <p><b>An example first.</b> A car&rsquo;s engine works at its greatest power, 45 kilowatts, on a level road where the resistance is a constant 1500 newtons. When the car is slow the driving force {m:F=frac(P, v)} is large, so it is bigger than the resistance and the car speeds up. As it speeds up, the driving force falls. When it has fallen to 1500 newtons the forces balance, the acceleration is zero, and the speed stops rising. That happens when {m:frac(45000, v)=1500}, so {m:v=frac(45000, 1500)=30} metres per second: the {term:greatest-speed|greatest speed}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> at the greatest speed on a level road the acceleration is zero, so the driving force equals the resistance.</p>
+      <p>{md:F=D}</p>
+      <p>{md:v=frac(P, D)}</p>
+      <ul class="tick">
+        <li>Use the greatest power of the engine, in watts.</li>
+        <li>If the resistance is a constant, find the speed by dividing the power by it.</li>
+        <li>If the resistance depends on the speed, such as {m:D=k v} for a constant {m:k}, put it in the equation {m:frac(P, v)=D} and solve for {m:v}.</li>
+        <li>Do not use a number for the acceleration at the greatest speed: it is zero, so the forces balance.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:power-force-speed}<figcaption>The same car as the example above, with a power of 45 kW and a constant resistance D of 1500 N. The driving force F is the power divided by the speed, so it falls as the speed rises. Where the curve meets the dashed line the forces balance, and that speed is the greatest speed. To the left of that point F is greater than D and the car speeds up.</figcaption></figure>
+    <figure class="figure-lg">{fig:power-car-level}<figcaption>A car on a level road. At its greatest speed the driving force F is equal to the resistance D, and the car does not accelerate.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: the greatest speed of a car</h3>
+      <p>A car has a greatest power of 50 kW. The resistance on a level road is a constant 2000 N. Find its greatest speed.</p>
+      <ol class="steps"><li>At the greatest speed the driving force equals the resistance: {m:F=D=2000} N.</li><li>{m:v=frac(P, F)=frac(50000, 2000)=25} m s<sup>&minus;1</sup>.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a resistance that grows with speed</h3>
+      <p>A boat&rsquo;s engine has a greatest power of 10 kW. The resistance to the boat&rsquo;s motion at speed {m:v} metres per second is {m:D=25 v} newtons. Find the greatest speed of the boat.</p>
+      <ol class="steps"><li>At the greatest speed the driving force equals the resistance: {m:frac(10000, v)=25 v}.</li><li>{m:v^2=frac(10000, 25)=400}, so {m:v=20} m s<sup>&minus;1</sup>.</li></ol>
+      <p>The resistance at that speed is {m:25*20=500} N, and the driving force is {m:frac(10000, 20)=500} N, so the forces balance.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A tram&rsquo;s motors have a greatest power of 84 kW. The resistance on a level track is a constant 3000 N. Find the greatest speed of the tram.</p>
+      <ol class="steps"><li>The power in watts is {m:84*1000=}<span class="blank" data-answers="84000">___</span> W.</li><li>At the greatest speed the driving force equals the resistance, so {m:F=}<span class="blank" data-answers="3000">___</span> N.</li><li>{m:v=frac(84000, 3000)=}<span class="blank" data-answers="28">___</span> m s<sup>&minus;1</sup>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:84*1000=84000} W and {m:F=3000} N, so {m:v=frac(84000, 3000)=28} m s<sup>&minus;1</sup>.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: greatest speed</h2>
+    <div class="q" data-answers="40" data-mode="value">
+      <p class="qtext">A coach has a greatest power of 110 kilowatts. The resistance on a level road is a constant 2750 newtons. Find the greatest speed of the coach, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>At the greatest speed the driving force equals the resistance.</li><li>Change the power to watts, then divide it by the driving force.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.04">That divides the power in kilowatts by the resistance. Change the power to watts first.</li>
+      </ul>
+      <div class="solution"><p>{m:v=frac(P, D)=frac(110000, 2750)=40} m s<sup>&minus;1</sup>.</p></div>
+    </div>
+    <div class="q" data-answers="15.8" data-mode="value">
+      <p class="qtext">The resistance to the motion of a barge at speed {m:v} metres per second is {m:D=30 v} newtons. Its engine has a greatest power of 7.5 kilowatts. Find the greatest speed of the barge, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>At the greatest speed the driving force {m:frac(P, v)} equals the resistance {m:30 v}.</li><li>Solve for the square of the speed first, then take the square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="250">That is the square of the speed. Take the square root.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(7500, v)=30 v}, so {m:v^2=frac(7500, 30)=250} and {m:v=15.81} m s<sup>&minus;1</sup>, which is 15.8 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="12.5" data-mode="value">
+      <p class="qtext">A cyclist can produce a power of 250 watts. The resistance to her motion on a level road is a constant 20 newtons. Find her greatest speed, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>At the greatest speed the driving force equals the resistance.</li><li>The speed is the power divided by the driving force.</li></ol>
+      <ul class="wrong">
+        <li data-if="5000">That multiplies the power by the resistance. The speed is the power divided by the driving force.</li>
+      </ul>
+      <div class="solution"><p>{m:v=frac(250, 20)=12.5} m s<sup>&minus;1</sup>.</p></div>
+    </div>
+    <div class="q" data-answers="43.2" data-mode="value">
+      <p class="qtext">A car is moving at its greatest speed of 32 metres per second on a level road. The resistance is 1350 newtons. Find the power of its engine, in kilowatts. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>At the greatest speed the driving force equals the resistance.</li><li>Multiply the driving force by the speed, then change to kilowatts.</li></ol>
+      <ul class="wrong">
+        <li data-if="43200">That is the power in watts. The question asks for kilowatts: divide by 1000.</li>
+      </ul>
+      <div class="solution"><p>{m:P=F v=1350*32=43200} W, which is {m:frac(43200, 1000)=43.2} kW.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A car is travelling at its greatest speed along a level road. The driving force is 1800 newtons and the resistance is 1800 newtons. What is the acceleration of the car?</p>
+      <ul class="options">
+        <li data-correct>Zero, because the driving force and the resistance are equal</li>
+        <li data-why="The driving force is balanced by the resistance, so the resultant force is zero. The driving force alone is not the resultant.">The driving force divided by the mass</li>
+        <li data-why="A resultant force of zero gives zero acceleration, not a negative one. The car keeps going at the same speed.">Negative, because the car is slowing down</li>
+      </ul>
+      <ol class="ladder"><li>Find the resultant force on the car.</li><li>Use Newton&rsquo;s second law with that resultant.</li></ol>
+      <div class="solution"><p>The resultant force is {m:1800-1800=0} N, so the acceleration is zero.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>4. Hills</h2>
+    <p class="muted"><b>Boards.</b> This lesson needs the part of the weight along a slope, which is resolving. AQA&rsquo;s AS course (MC7) has no resolving, so AQA AS students can leave out this lesson and every question marked &ldquo;on a hill&rdquo;. Edexcel, OCR A and OCR MEI have it at AS and A-level, and AQA has it at A-level. Check your own board&rsquo;s specification.</p>
+    <div class="key just-enough">
+      <p><b>Just enough of weight down a slope and friction.</b> A body of mass {m:m} on a slope at an angle {m:theta} to the horizontal has a weight {m:m g} straight down. The part of the weight that acts down the slope is {m:m g sin(theta)}. For a 50 kg body on a slope where {m:sin(theta)=0.1}, that part is {m:50*9.8*0.1=49} newtons. Here any friction is part of the resistance {m:D}, so only the part of the weight down the slope is needed. The full lesson is <a href="../a-level-mechanics/inclined-planes.html">Inclined planes</a>.</p>
+    </div>
+    <p><b>An example first.</b> A car of mass 1000 kg climbs a hill at a steady 15 metres per second. The angle of the hill is {m:theta}, where {m:sin(theta)=0.1}, so the road rises 1 metre for every 10 metres along it. The resistance is 400 newtons. The weight is {m:1000*9.8=9800} newtons, and the part of it that acts down the hill is {m:9800*0.1=980} newtons. The engine has to overcome both the resistance and this part of the weight, so the driving force is {m:400+980=1380} newtons, and the power is {m:1380*15=20700} watts.</p>
+    <div class="key">
+      <p><b>Key idea:</b> on a hill the part of the weight along the slope is {m:m g sin(theta)}, and it acts down the slope. Take up the slope as positive. Newton&rsquo;s second law along the slope is</p>
+      <p>{md:F-D-m g sin(theta)=m a}</p>
+      <ul class="tick">
+        <li>Going up the hill, the driving force has to beat the resistance and the part of the weight. At a steady speed {m:a=0}, so {m:F=D+m g sin(theta)}.</li>
+        <li>Going down the hill, the part of the weight helps the car. At a steady speed {m:F=D-m g sin(theta)}.</li>
+        <li>The power is still {m:P=F v}, with {m:F} the driving force found from the equation above.</li>
+        <li>A hill may be given as an angle, or as {m:sin(theta)=frac(1, 20)} (a &ldquo;1 in 20&rdquo; hill). The part of the weight along the slope is explained in <a href="../a-level-mechanics/inclined-planes.html">Inclined planes</a>.</li>
+      </ul>
+    </div>
+    <figure class="figure-lg">{fig:power-lorry-hill}<figcaption>A lorry climbing a hill. The driving force F acts up the slope. The resistance D and the part of the weight along the slope both act down it.</figcaption></figure>
+    <div class="worked">
+      <h3>Worked example: the power to climb a hill (on a hill)</h3>
+      <p>A lorry of mass 8000 kg climbs a hill at a steady 12 m s<sup>&minus;1</sup>. The hill is inclined at an angle {m:theta} to the horizontal, where {m:sin(theta)=0.04}. The resistance is 2100 N. Find the power of the lorry&rsquo;s engine, to 3 significant figures.</p>
+      <ol class="steps"><li>The part of the weight down the hill is {m:8000*9.8*0.04=3136} N.</li><li>At a steady speed the driving force is {m:F=2100+3136=5236} N.</li><li>{m:P=F v=5236*12=62832} W, which is 62800 W to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the greatest speed up the hill (on a hill)</h3>
+      <p>The same lorry has a greatest power of 75 kW. Find its greatest speed up the same hill, to 3 significant figures.</p>
+      <ol class="steps"><li>At the greatest speed the acceleration is zero, so the driving force is again {m:F=5236} N.</li><li>{m:v=frac(P, F)=frac(75000, 5236)=14.324} m s<sup>&minus;1</sup>, which is 14.3 to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: down a hill (on a hill)</h3>
+      <p>A car of mass 900 kg travels down a hill at a steady 20 m s<sup>&minus;1</sup>. The hill is inclined at an angle {m:theta}, where {m:sin(theta)=0.05}. The resistance is 700 N. Find the power of the engine.</p>
+      <ol class="steps"><li>The part of the weight down the hill is {m:900*9.8*0.05=441} N, and it helps the car.</li><li>At a steady speed {m:F=700-441=259} N.</li><li>{m:P=F v=259*20=5180} W.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it (on a hill)</h3>
+      <p>A van of mass 2500 kg has a greatest power of 60 kW. The resistance is 1100 N. Find its greatest speed up a hill where {m:sin(theta)=0.06}, to 3 significant figures.</p>
+      <ol class="steps"><li>The part of the weight down the hill is {m:2500*9.8*0.06=}<span class="blank" data-answers="1470">___</span> N.</li><li>At the greatest speed the driving force is {m:F=1100+1470=}<span class="blank" data-answers="2570">___</span> N.</li><li>{m:v=frac(60000, 2570)=}<span class="blank" data-answers="23.3">___</span> m s<sup>&minus;1</sup> to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The driving force is {m:F=2570} N, so {m:v=frac(60000, 2570)=23.346}, which is 23.3 metres per second to 3 significant figures.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: hills</h2>
+    <div class="q" data-answers="32.9" data-mode="value">
+      <p class="qtext"><b>On a hill.</b> A car of mass 1100 kilograms climbs a hill at a steady speed of 10 metres per second. The hill is inclined at 15 degrees to the horizontal and the resistance is 500 newtons. Find the power of the engine, in kilowatts. Give the answer to 3 significant figures. Type the number only.</p>
+      <figure class="figure qfig">{fig:power-q-car-hill}</figure>
+      <ol class="ladder"><li>Find the part of the weight down the hill, then add the resistance to get the driving force.</li><li>Multiply by the speed, and change to kilowatts.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That leaves out the part of the weight along the hill. The driving force must beat the resistance and the part of the weight.</li>
+        <li data-if="113">That uses the whole weight instead of the part along the hill. The part along the slope is {m:m g sin(theta)}.</li>
+      </ul>
+      <div class="solution"><p>The part of the weight is {m:1100*9.8*sin(15deg)=2790} N, so {m:F=500+2790=3290} N. {m:P=F v=3290*10=32900} W, which is 32.9 kW to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="229" data-mode="value">
+      <p class="qtext"><b>On a hill.</b> A cyclist and her bicycle have a total mass of 80 kilograms. She rides down a hill at a steady speed of 8 metres per second. The hill is inclined at an angle {m:theta} to the horizontal, where {m:sin(theta)=frac(1, 25)}, and the resistance is 60 newtons. Find the power she produces, in watts. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The part of the weight along the hill helps her, so it is taken off the resistance.</li><li>Multiply the driving force by the speed.</li></ol>
+      <ul class="wrong">
+        <li data-if="731">That adds the part of the weight to the resistance. Going down the hill the weight helps, so subtract it.</li>
+      </ul>
+      <div class="solution"><p>The part of the weight is {m:80*9.8*frac(1, 25)=31.36} N, so {m:F=60-31.36=28.64} N. {m:P=F v=28.64*8=229.12} W, which is 229 W to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="32.5" data-mode="value">
+      <p class="qtext"><b>On a hill.</b> A car of mass 1000 kilograms has a greatest power of 45 kilowatts. The resistance is 600 newtons. Find its greatest speed up a hill where {m:sin(theta)=0.08}, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>At the greatest speed the acceleration is zero, so the driving force equals the resistance plus the part of the weight along the hill.</li><li>The speed is the power in watts divided by the driving force.</li></ol>
+      <ul class="wrong">
+        <li data-if="75">That leaves out the part of the weight along the hill, so it is the greatest speed on a level road. The hill needs a greater driving force.</li>
+      </ul>
+      <div class="solution"><p>The part of the weight is {m:1000*9.8*0.08=784} N, so {m:F=600+784=1384} N. {m:v=frac(45000, 1384)=32.51} m s<sup>&minus;1</sup>, which is 32.5 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="1200" data-mode="value">
+      <p class="qtext"><b>On a hill.</b> A lorry of mass 5000 kilograms climbs a hill at a steady speed of 9 metres per second with its engine working at 24 kilowatts. The hill is inclined at an angle {m:theta}, where {m:sin(theta)=0.03}. Find the resistance to its motion, in newtons. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the driving force from the power and the speed.</li><li>At a steady speed the driving force is the resistance plus the part of the weight along the hill.</li></ol>
+      <ul class="wrong">
+        <li data-if="2670">That is the driving force. Take off the part of the weight along the hill to find the resistance.</li>
+      </ul>
+      <div class="solution"><p>{m:F=frac(24000, 9)=2667} N. The part of the weight is {m:5000*9.8*0.03=1470} N, so {m:D=2667-1470=1197} N, which is 1200 N to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>On a hill.</b> A car climbs a hill at a steady speed. Which statement about the driving force is correct?</p>
+      <ul class="options">
+        <li data-correct>It equals the resistance plus the part of the weight along the hill</li>
+        <li data-why="The driving force equals the resistance only on a level road. On a hill it must also balance the part of the weight along the slope.">It equals the resistance only</li>
+        <li data-why="The part of the weight along the hill acts against the car as it climbs, so the driving force must be larger than the resistance, not smaller.">It equals the resistance minus the part of the weight along the hill</li>
+      </ul>
+      <ol class="ladder"><li>The speed is steady, so the resultant force along the hill is zero.</li><li>Which forces act down the hill?</li></ol>
+      <div class="solution"><p>The driving force acts up the hill. The resistance and the part of the weight along the hill both act down it. They balance.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>5. Acceleration at a given power</h2>
+    <p><b>An example first.</b> A car of mass 1200 kg is moving at 15 metres per second on a level road, with its engine working at 30 kilowatts. The resistance is 800 newtons. The driving force is {m:F=frac(30000, 15)=2000} newtons. The resultant force is {m:2000-800=1200} newtons, so Newton&rsquo;s second law gives {m:a=frac(1200, 1200)=1} metre per second squared. A little later, when the car is faster, the driving force is smaller and so is the acceleration.</p>
+    <div class="key">
+      <p><b>Key idea:</b> at one instant the driving force comes from the power and the speed at that instant, and Newton&rsquo;s second law then gives the acceleration:</p>
+      <p>{md:F=frac(P, v)}</p>
+      <p>{md:F-D=m a}</p>
+      <ul class="tick">
+        <li>On a level road the resultant force is {m:F-D}. On a hill, up the slope, it is {m:F-D-m g sin(theta)}.</li>
+        <li>If the resultant is negative, the acceleration is negative: the vehicle is slowing down.</li>
+        <li>At a constant power the driving force falls as the speed rises, so the acceleration falls too. It reaches zero at the greatest speed.</li>
+        <li>This finds the acceleration at one instant only. The acceleration is not constant, so the formulae for constant acceleration do not apply.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a cyclist speeding up</h3>
+      <p>A cyclist produces a power of 280 W. She and her bicycle have a total mass of 84 kg. She is moving at 5 m s<sup>&minus;1</sup> on a level road against a resistance of 25 N. Find her acceleration, to 3 significant figures.</p>
+      <ol class="steps"><li>The driving force is {m:F=frac(280, 5)=56} N.</li><li>The resultant force is {m:56-25=31} N, so {m:a=frac(31, 84)=0.3690} m s<sup>&minus;2</sup>, which is 0.369 to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a van speeding up on a hill (on a hill)</h3>
+      <p>A van of mass 1800 kg climbs a hill at 10 m s<sup>&minus;1</sup> with its engine working at 36 kW. The hill is inclined at an angle {m:theta} to the horizontal, where {m:sin(theta)=0.05}, and the resistance is 700 N. Find the acceleration of the van, to 3 significant figures.</p>
+      <ol class="steps"><li>The driving force is {m:F=frac(36000, 10)=3600} N, and the part of the weight down the hill is {m:1800*9.8*0.05=882} N.</li><li>Up the hill, {m:3600-700-882=2018} N is the resultant force, so {m:a=frac(2018, 1800)=1.1211} m s<sup>&minus;2</sup>, which is 1.12 to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A car of mass 1300 kg is moving at 8 m s<sup>&minus;1</sup> on a level road with its engine working at 26 kW. The resistance is 450 N. Find the acceleration of the car, to 3 significant figures.</p>
+      <ol class="steps"><li>The driving force is {m:F=frac(26000, 8)=}<span class="blank" data-answers="3250">___</span> N.</li><li>The resultant force is {m:3250-450=}<span class="blank" data-answers="2800">___</span> N.</li><li>{m:a=frac(2800, 1300)=}<span class="blank" data-answers="2.15">___</span> m s<sup>&minus;2</sup> to 3 significant figures.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:F=3250} N and the resultant is {m:3250-450=2800} N, so {m:a=frac(2800, 1300)=2.154}, which is 2.15 metres per second squared to 3 significant figures.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: acceleration at a given power</h2>
+    <div class="q" data-answers="0.950" data-mode="value">
+      <p class="qtext">A truck of mass 3000 kilograms is moving at 12 metres per second on a level road with its engine working at 54 kilowatts. The resistance is 1650 newtons. Find the acceleration of the truck, in metres per second squared. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the driving force from the power and the speed, with the power in watts.</li><li>Use the resultant force, the driving force minus the resistance, in Newton&rsquo;s second law.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.50">That leaves out the resistance. The resultant force is the driving force minus the resistance.</li>
+      </ul>
+      <div class="solution"><p>{m:F=frac(54000, 12)=4500} N. {m:a=frac(4500-1650, 3000)=0.95} m s<sup>&minus;2</sup>, which is 0.950 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="-0.333" data-mode="value">
+      <p class="qtext">A car of mass 900 kilograms is moving at 30 metres per second on a level road with its engine working at 18 kilowatts. The resistance is 900 newtons. Find the acceleration of the car, in metres per second squared, with its sign. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the driving force, then the resultant force, keeping its sign.</li><li>A negative resultant means the car is slowing down.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.333">That has the wrong sign. The resistance is larger than the driving force, so the car is slowing down and the acceleration is negative.</li>
+      </ul>
+      <div class="solution"><p>{m:F=frac(18000, 30)=600} N. {m:a=frac(600-900, 900)=-0.3333} m s<sup>&minus;2</sup>, which is -0.333 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="0.288" data-mode="value">
+      <p class="qtext"><b>On a hill.</b> A coach of mass 5000 kilograms is climbing a hill at 16 metres per second with its engine working at 80 kilowatts. The hill is inclined at an angle {m:theta} to the horizontal, where {m:sin(theta)=0.04}, and the resistance is 1600 newtons. Find the acceleration of the coach, in metres per second squared. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the driving force, and the part of the weight along the hill.</li><li>The resultant force up the hill is the driving force minus the resistance and the part of the weight.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.680">That leaves out the part of the weight along the hill, which also acts against the coach.</li>
+      </ul>
+      <div class="solution"><p>{m:F=frac(80000, 16)=5000} N, and the part of the weight is {m:5000*9.8*0.04=1960} N. {m:a=frac(5000-1600-1960, 5000)=0.288} m s<sup>&minus;2</sup> to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="28.0" data-mode="value">
+      <p class="qtext">A car of mass 1000 kilograms is moving at 20 metres per second on a level road, speeding up at 0.9 metres per second squared. The resistance is 500 newtons. Find the power of its engine at that instant, in kilowatts. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Use Newton&rsquo;s second law to find the driving force from the acceleration and the resistance.</li><li>Multiply the driving force by the speed, then change to kilowatts.</li></ol>
+      <ul class="wrong">
+        <li data-if="10.0">That leaves out the acceleration, so the driving force is only the resistance. The car is speeding up, so the driving force is greater.</li>
+      </ul>
+      <div class="solution"><p>{m:F-500=1000*0.9}, so {m:F=1400} N. {m:P=F v=1400*20=28000} W, which is 28.0 kW to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A car&rsquo;s engine works at a constant power while the car speeds up from rest on a level road against a constant resistance. What happens to the acceleration as the speed increases?</p>
+      <ul class="options">
+        <li data-correct>It gets smaller, because the driving force falls as the speed rises</li>
+        <li data-why="The driving force is the power divided by the speed. When the speed rises the force gets smaller, not larger, so the car speeds up more and more slowly.">It gets larger, because the car is going faster</li>
+        <li data-why="The power is constant, but the driving force is not: it is the power divided by the speed, and it falls. The resistance is constant, so the resultant force changes.">It stays the same, because the power is constant</li>
+      </ul>
+      <ol class="ladder"><li>Write the driving force in terms of the power and the speed.</li><li>What happens to the resultant force as the driving force changes?</li></ol>
+      <div class="solution"><p>The driving force {m:F=frac(P, v)} falls as {m:v} rises, so {m:F-D} gets smaller, and so does the acceleration.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>6. Pumps and lifts: average power</h2>
+    <p><b>An example first.</b> A lift of mass 600 kilograms, with its passengers, rises 20 metres from rest to rest in 25 seconds. Its gravitational potential energy goes up by {m:600*9.8*20=117600} joules, and it has no kinetic energy at the start or the end. The motor does {m:117600} joules of work in 25 seconds, so its average power is {m:frac(117600, 25)=4704} watts. At some moments the motor works harder than this and at others less, but over the whole 25 seconds it averages 4704 watts.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the average power over a time is the total work done, or energy transferred, divided by the time:</p>
+      <p>{md:"average power"=frac("energy transferred", t)}</p>
+      <ul class="tick">
+        <li>The energy transferred is the gain in gravitational potential energy plus the gain in kinetic energy, plus the work done against any resistance.</li>
+        <li>For a pump that raises {m:m} kilograms of water each second through a height {m:h} metres and gives it a speed {m:v}, the power is {m:m g h+frac(1, 2) m v^2} watts.</li>
+        <li>{m:P=F v} gives the power at one instant. The average power over a time is the work divided by the time, and the two can differ when the force or the speed changes.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a pump</h3>
+      <p>A pump raises 85 kg of water every second through a height of 7.5 m and delivers it at a speed of 4 m s<sup>&minus;1</sup>. Find the power of the pump, to 3 significant figures.</p>
+      <ol class="steps"><li>Each second the gain in potential energy is {m:85*9.8*7.5=6247.5} J.</li><li>Each second the gain in kinetic energy is {m:frac(1, 2)*85*4^2=680} J.</li><li>The energy transferred each second is {m:6247.5+680=6927.5} J, so {m:P=6927.5} W, which is 6930 W to 3 significant figures.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: average power and power at the end</h3>
+      <p>A motorbike and rider of total mass 300 kg speed up from rest to 20 m s<sup>&minus;1</sup> in 8 s along a level road, with a constant acceleration. Ignore resistance. Find the average power, and the power at the end.</p>
+      <ol class="steps"><li>The kinetic energy gained is {m:frac(1, 2)*300*20^2=60000} J, so the average power is {m:frac(60000, 8)=7500} W.</li><li>The acceleration is {m:a=frac(20, 8)=2.5} m s<sup>&minus;2</sup>, so the driving force is {m:F=300*2.5=750} N, and at the end {m:P=F v=750*20=15000} W.</li></ol>
+      <p>The power at the end is twice the average, because the power rises steadily from zero as the speed rises.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A hoist raises 150 kg of sand through 12 m from rest to rest in 30 s. Find the average power of the hoist.</p>
+      <ol class="steps"><li>The gain in potential energy is {m:150*9.8*12=}<span class="blank" data-answers="17640">___</span> J.</li><li>The sand starts and ends at rest, so this is the energy transferred, and {m:"average power"=frac(17640, 30)=}<span class="blank" data-answers="588">___</span> W.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The gain in potential energy is {m:150*9.8*12=17640} J, and {m:frac(17640, 30)=588} W.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: average power</h2>
+    <div class="q" data-answers="5880" data-mode="value">
+      <p class="qtext">A crane lifts a block of mass 2000 kilograms through 15 metres from rest to rest in 50 seconds. Find the average power of the crane, in watts. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the gain in potential energy.</li><li>The block starts and ends at rest, so divide the gain by the time.</li></ol>
+      <ul class="wrong">
+        <li data-if="294000">That is the energy transferred. Divide it by the time to get the power.</li>
+      </ul>
+      <div class="solution"><p>The gain in potential energy is {m:2000*9.8*15=294000} J. {m:"average power"=frac(294000, 50)=5880} W, which is 5880 W to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="945" data-mode="value">
+      <p class="qtext">A sprinter of mass 70 kilograms speeds up from rest to 9 metres per second in 3 seconds along a level track. Ignore resistance. Find her average power, in watts. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the kinetic energy she gains.</li><li>Divide the energy gained by the time.</li></ol>
+      <ul class="wrong">
+        <li data-if="2835">That is the kinetic energy gained. Divide it by the time to get the power.</li>
+        <li data-if="105">That does not square the speed in the kinetic energy.</li>
+      </ul>
+      <div class="solution"><p>{m:"KE"=frac(1, 2)*70*9^2=2835} J. {m:"average power"=frac(2835, 3)=945} W.</p></div>
+    </div>
+    <div class="q" data-answers="3480" data-mode="value">
+      <p class="qtext">A pump raises 55 kilograms of water every second through a height of 6 metres and delivers it at a speed of 3 metres per second. Find the power of the pump, in watts. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the gain in potential energy each second.</li><li>Add the gain in kinetic energy each second.</li></ol>
+      <ul class="wrong">
+        <li data-if="3230">That leaves out the kinetic energy given to the water. Add it to the potential energy gained.</li>
+        <li data-if="247.5">That is the kinetic energy only. Add the potential energy gained.</li>
+      </ul>
+      <div class="solution"><p>{m:55*9.8*6=3234} J of potential energy and {m:frac(1, 2)*55*3^2=247.5} J of kinetic energy each second. {m:3234+247.5=3481.5} W, which is 3480 W to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="19.0" data-mode="value">
+      <p class="qtext">The engine of a car of mass 1000 kilograms works at a constant 25 kilowatts for 12 seconds while the car speeds up from rest on a level road. The work done against the resistance in that time is 120 kilojoules. Find the speed of the car after the 12 seconds, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the work done by the engine in the 12 seconds.</li><li>Subtract the work done against the resistance to get the kinetic energy gained, then find the speed.</li></ol>
+      <ul class="wrong">
+        <li data-if="24.5">That leaves out the work done against the resistance. Not all of the engine&rsquo;s work becomes kinetic energy.</li>
+      </ul>
+      <div class="solution"><p>The work done by the engine is {m:25000*12=300000} J. The kinetic energy gained is {m:300000-120000=180000} J, so {m:frac(1, 2)*1000*v^2=180000} and {m:v^2=360}. {m:v=18.97} m s<sup>&minus;1</sup>, which is 19.0 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A cyclist rides for an hour and her average power over the ride is 200 watts. Which statement must be true?</p>
+      <ul class="options">
+        <li data-correct>The total work she did, divided by the time, is 200 watts</li>
+        <li data-why="An average over a time does not mean the same power at every moment. She may have worked harder on some stretches and less on others.">She produced exactly 200 watts at every moment of the ride</li>
+        <li data-why="Watts are joules each second. The total work she did depends on how long the ride took, and it is not 200 joules.">The total work she did was 200 joules</li>
+      </ul>
+      <ol class="ladder"><li>What is an average power the average of?</li><li>Watts measure work done each second.</li></ol>
+      <div class="solution"><p>The average power is the total work divided by the total time. It says nothing about the power at one moment.</p></div>
+    </div>
+  </div>
+</section>
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the greatest speed back to the resistance and the power</h2>
+    <p>So far you have started with the resistance and the power and found the greatest speed. Now turn it round.</p>
+    <div class="flip-grid">
+      <div class="flip-side"><h3>Forwards</h3><p>From the power and the resistance, find the greatest speed. From the power and the speed, find the driving force.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the greatest speed and the power, find the resistance. From two greatest speeds, one up a hill and one down it, find both the power and the resistance.</p></div>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> at a greatest speed the driving force {m:frac(P, v)} balances the other forces.</p>
+      <ul class="tick">
+        <li>On a level road, {m:D=frac(P, v)}.</li>
+        <li>Up a hill, {m:frac(P, v_1)=D+m g sin(theta)}. Down the same hill with the same engine power, {m:frac(P, v_2)=D-m g sin(theta)}. Here {m:v_1} and {m:v_2} are the two greatest speeds.</li>
+        <li>These are two equations in the two unknowns {m:P} and {m:D}. Subtract them to remove {m:D}, and find {m:P}. Then put {m:P} back into one of them to find {m:D}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the resistance from the greatest speed</h3>
+      <p>A cyclist can produce 330 W. Her greatest speed on a level road is 11 m s<sup>&minus;1</sup>. Find the resistance, which is constant.</p>
+      <ol class="steps"><li>At the greatest speed the driving force equals the resistance, and {m:F=frac(330, 11)=30} N.</li><li>So the resistance is {m:D=30} N.</li></ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two greatest speeds (on a hill)</h3>
+      <p>A car of mass 1000 kg has the same engine power and the same constant resistance on a hill where {m:sin(theta)=0.05}. Its greatest speed up the hill is 24 m s<sup>&minus;1</sup> and down the hill is 40 m s<sup>&minus;1</sup>. Find the power and the resistance.</p>
+      <ol class="steps"><li>The part of the weight along the hill is {m:1000*9.8*0.05=490} N.</li><li>Up: {m:frac(P, 24)=D+490}. Down: {m:frac(P, 40)=D-490}.</li><li>Subtract: {m:P(frac(1, 24)-frac(1, 40))=980}. Since {m:frac(1, 24)-frac(1, 40)=frac(1, 60)}, {m:P=980*60=58800} W.</li><li>From the second equation, {m:D=frac(58800, 40)+490=1470+490=1960} N.</li></ol>
+      <p>Check with the first: {m:frac(58800, 24)=2450} N, and {m:1960+490=2450} N.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it (on a hill)</h3>
+      <p>A car of mass 1500 kg has the same engine power and the same constant resistance on a hill where {m:sin(theta)=0.05}. Its greatest speed up the hill is 14 m s<sup>&minus;1</sup> and down the hill is 35 m s<sup>&minus;1</sup>. Find the power and the resistance.</p>
+      <ol class="steps"><li>The part of the weight along the hill is {m:1500*9.8*0.05=}<span class="blank" data-answers="735">___</span> N.</li><li>Subtracting the two equations gives {m:P(frac(1, 14)-frac(1, 35))=1470}, and {m:frac(1, 14)-frac(1, 35)=frac(3, 70)}, so {m:P=1470*frac(70, 3)=}<span class="blank" data-answers="34300">___</span> W.</li><li>From the downhill equation, {m:D=frac(34300, 35)+735=}<span class="blank" data-answers="1715">___</span> N.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:P=34300} W and {m:D=980+735=1715} N. Check with the uphill equation: {m:frac(34300, 14)=2450} N, and {m:1715+735=2450} N.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="1600" data-mode="value">
+      <p class="qtext">A car has a greatest speed of 45 metres per second on a level road when its engine works at 72 kilowatts. Find the constant resistance, in newtons. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>At the greatest speed the driving force equals the resistance.</li><li>Find the driving force from the power in watts and the speed.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.6">That divides the power in kilowatts by the speed. Change the power to watts first.</li>
+        <li data-if="3240000">That multiplies the power by the speed. The driving force is the power divided by the speed.</li>
+      </ul>
+      <div class="solution"><p>{m:D=F=frac(72000, 45)=1600} N.</p></div>
+    </div>
+    <div class="q" data-answers="33.8" data-mode="value">
+      <p class="qtext"><b>On a hill.</b> A cyclist and her bicycle have a total mass of 70 kilograms. She produces a power of 300 watts and her greatest speed up a hill is 4 metres per second. The hill is inclined at an angle {m:theta} to the horizontal, where {m:sin(theta)=0.06}. Find the constant resistance, in newtons. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the driving force from the power and the speed.</li><li>The driving force is the resistance plus the part of the weight along the hill. Find the resistance from it.</li></ol>
+      <ul class="wrong">
+        <li data-if="75">That is the driving force. The resistance is the driving force minus the part of the weight along the hill.</li>
+        <li data-if="116">That adds the part of the weight along the hill to the driving force. It is taken away.</li>
+      </ul>
+      <div class="solution"><p>{m:F=frac(300, 4)=75} N, and the part of the weight is {m:70*9.8*0.06=41.16} N. {m:D=75-41.16=33.84} N, which is 33.8 N to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="19.6" data-mode="value">
+      <p class="qtext"><b>On a hill.</b> A lorry of mass 3000 kilograms has the same engine power and the same constant resistance on a hill where {m:sin(theta)=0.02}. Its greatest speed is 10 metres per second up the hill and 25 metres per second down it. Find the power of the engine, in kilowatts. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Write one equation for the greatest speed up the hill and one for the greatest speed down it.</li><li>Subtract them to remove the resistance, then find the power in watts and change it to kilowatts.</li></ol>
+      <ul class="wrong">
+        <li data-if="19600">That is the power in watts. The question asks for kilowatts: divide by 1000.</li>
+      </ul>
+      <div class="solution"><p>The part of the weight is {m:3000*9.8*0.02=588} N. {m:frac(P, 10)=D+588} and {m:frac(P, 25)=D-588}. Subtracting, {m:P(frac(1, 10)-frac(1, 25))=1176}, and {m:frac(1, 10)-frac(1, 25)=0.06}, so {m:P=19600} W, which is 19.6 kW to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="1100" data-mode="value">
+      <p class="qtext"><b>On a hill.</b> A van of mass 1200 kilograms has the same engine power and the same constant resistance on a hill where {m:sin(theta)=0.04}. Its greatest speed is 12 metres per second up the hill and 30 metres per second down it. Find the resistance, in newtons. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Write one equation for each greatest speed, and subtract them to find the power.</li><li>Put the power into the equation for going down the hill to find the resistance.</li></ol>
+      <ul class="wrong">
+        <li data-if="627">That is the driving force going down the hill. Add the part of the weight along the hill to get the resistance.</li>
+      </ul>
+      <div class="solution"><p>The part of the weight is {m:1200*9.8*0.04=470.4} N. Subtracting the equations, {m:P(frac(1, 12)-frac(1, 30))=940.8}, and {m:frac(1, 12)-frac(1, 30)=0.05}, so {m:P=18816} W. {m:D=frac(18816, 30)+470.4=1097.6} N, which is 1100 N to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="32.5" data-mode="value">
+      <p class="qtext">A van has a greatest speed of 26 metres per second on a level road, against a constant resistance of 1250 newtons. Find the power of its engine, in kilowatts. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>At the greatest speed the driving force equals the resistance.</li><li>The power is the driving force times the speed. Change it to kilowatts at the end.</li></ol>
+      <ul class="wrong">
+        <li data-if="32500">That is the power in watts. The question asks for kilowatts: divide by 1000.</li>
+        <li data-if="48.1;48.08">That divides the resistance by the speed. The power is the driving force times the speed.</li>
+      </ul>
+      <div class="solution"><p>{m:F=D=1250} N. {m:P=F v=1250*26=32500} W, which is 32.5 kW.</p></div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p>Finding an error in someone else&rsquo;s working helps you learn. For each one, decide what went wrong.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Ali says:</b> a car&rsquo;s engine works at 18 kW and the car moves at 20 m s<sup>&minus;1</sup>. He finds the driving force as {m:F=18*20=360} N. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The power must be in watts and divided by the speed: {m:F=frac(18000, 20)=900} N</li>
+        <li data-why="The speed is already in metres per second, which is the unit the formula needs. The slip is in how the power and the speed are used.">The speed must be changed to kilometres per hour</li>
+        <li data-why="The driving force is the power divided by the speed, not the power times the speed. And the power in kilowatts must be changed to watts.">Nothing is wrong: the force is the power times the speed</li>
+      </ul>
+      <ol class="ladder"><li>Write the formula that links power, force and speed.</li><li>Rearrange it for the force, and check the unit of the power.</li></ol>
+      <div class="solution"><p>{m:P=F v} gives {m:F=frac(P, v)}, with {m:P} in watts: {m:frac(18000, 20)=900} N.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Beth says (on a hill):</b> a car of mass 800 kg has a greatest power of 24 kW and a resistance of 500 N. She finds its greatest speed up a hill, where {m:sin(theta)=0.05}, as {m:v=frac(24000, 500)=48} m s<sup>&minus;1</sup>. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>The driving force must also overcome the part of the weight along the hill: {m:F=500+800*9.8*0.05=892} N, so {m:v=frac(24000, 892)=26.9} m s<sup>&minus;1</sup></li>
+        <li data-why="The power is already in watts, and a value of 24000 is right. The slip is the driving force she divided by.">The power should be 24 instead of 24000</li>
+        <li data-why="The part of the weight along the hill acts against the car as it climbs, so it is added to the resistance, not taken away.">The part of the weight along the hill should be taken off the resistance</li>
+      </ul>
+      <ol class="ladder"><li>At the greatest speed the acceleration is zero. Which forces act down the hill?</li><li>What driving force balances them?</li></ol>
+      <div class="solution"><p>The driving force is the resistance plus the part of the weight along the hill: {m:500+392=892} N. {m:v=frac(24000, 892)=26.91} m s<sup>&minus;1</sup>.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Chen says (on a hill):</b> a car of mass 1500 kg goes down a hill at a steady speed against a resistance of 900 N, where {m:sin(theta)=0.04}. He finds the driving force as {m:F=900+1500*9.8*0.04=1488} N. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>Going down the hill the part of the weight helps the car, so it is taken away: {m:F=900-588=312} N</li>
+        <li data-why="The resistance is given in newtons already. The slip is the sign in front of the part of the weight.">The resistance must be multiplied by {m:g}</li>
+        <li data-why="At a steady speed the resultant force is zero, so the car is not accelerating. The slip is the sign in front of the part of the weight.">The car must be accelerating, so there is no balance to use</li>
+      </ul>
+      <ol class="ladder"><li>Going down the hill, does the part of the weight help the car or act against it?</li><li>Which forces act up the hill, and which act down it?</li></ol>
+      <div class="solution"><p>The part of the weight is {m:1500*9.8*0.04=588} N and it acts down the hill, the way the car moves. The driving force and the resistance together balance it: {m:F+588=900}, so {m:F=312} N.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext"><b>Dana says:</b> a car of mass 800 kg speeds up from rest to 20 m s<sup>&minus;1</sup> in 10 s with a constant acceleration, and she ignores resistance. She finds the kinetic energy gained, {m:frac(1, 2)*800*20^2=160000} J, and says the power at the end is {m:frac(160000, 10)=16000} W. What went wrong?</p>
+      <ul class="options">
+        <li data-correct>16000 W is the average power. At the end the power is {m:F v=1600*20=32000} W, because the driving force is {m:800*2=1600} N</li>
+        <li data-why="The kinetic energy gained is correct. The slip is that a work divided by a time is an average, not the power at the end.">The kinetic energy gained should be {m:frac(1, 2)*800*20}</li>
+        <li data-why="The 10 seconds is the time the car takes, and it is needed. The slip is the answer she gave: it is the average, not the power at the end.">The time of 10 seconds should not be used</li>
+      </ul>
+      <ol class="ladder"><li>Is work divided by time the power at one instant, or the power over the whole time?</li><li>Find the driving force from the acceleration, then use the speed at the end.</li></ol>
+      <div class="solution"><p>The acceleration is {m:frac(20, 10)=2} m s<sup>&minus;2</sup>, so {m:F=800*2=1600} N and {m:P=F v=1600*20=32000} W at the end. The average, 16000 W, is half of that.</p></div>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="180" data-mode="value">
+      <p class="qtext">A machine does 21600 joules of work in 2 minutes. Find its power, in watts. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Change the time to seconds.</li><li>Divide the work done by the time.</li></ol>
+      <ul class="wrong">
+        <li data-if="10800">That divides by 2, the time in minutes. Change the time to seconds first.</li>
+      </ul>
+      <div class="solution"><p>The time is {m:2*60=120} s. {m:P=frac(21600, 120)=180} W.</p></div>
+    </div>
+    <div class="q" data-answers="17.2" data-mode="value">
+      <p class="qtext">A car travels at a constant 22 metres per second on a level road. The driving force is 780 newtons. Find the power of the engine, in kilowatts. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Multiply the driving force by the speed to get watts.</li><li>Change to kilowatts.</li></ol>
+      <ul class="wrong">
+        <li data-if="17160">That is the power in watts. The question asks for kilowatts: divide by 1000.</li>
+      </ul>
+      <div class="solution"><p>{m:P=F v=780*22=17160} W, which is {m:frac(17160, 1000)=17.16} kW, or 17.2 kW to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="50" data-mode="value">
+      <p class="qtext">A speedboat&rsquo;s engine has a greatest power of 160 kilowatts. The resistance to its motion is a constant 3200 newtons. Find the greatest speed of the boat, in metres per second. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>At the greatest speed the driving force equals the resistance.</li><li>Divide the power in watts by the driving force.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.05">That divides the power in kilowatts by the resistance. Change the power to watts first.</li>
+      </ul>
+      <div class="solution"><p>{m:v=frac(160000, 3200)=50} m s<sup>&minus;1</sup>.</p></div>
+    </div>
+    <div class="q" data-answers="54.2" data-mode="value">
+      <p class="qtext"><b>On a hill.</b> A lorry of mass 7500 kilograms moves up a hill at a constant 14 metres per second against a resistance of 2400 newtons. The hill is inclined at an angle {m:theta} to the horizontal, where {m:sin(theta)=0.02}. Find the power of the engine, in kilowatts. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the part of the weight along the hill and add the resistance to get the driving force.</li><li>Multiply by the speed, then change to kilowatts.</li></ol>
+      <ul class="wrong">
+        <li data-if="33.6">That leaves out the part of the weight along the hill. The driving force must beat that as well as the resistance.</li>
+      </ul>
+      <div class="solution"><p>The part of the weight is {m:7500*9.8*0.02=1470} N, so {m:F=2400+1470=3870} N. {m:P=F v=3870*14=54180} W, which is 54.2 kW to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-answers="0.632" data-mode="value">
+      <p class="qtext">A car of mass 950 kilograms is moving at 16 metres per second on a level road with its engine working at 20 kilowatts. The resistance is 650 newtons. Find its acceleration, in metres per second squared. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the driving force from the power in watts and the speed.</li><li>Divide the resultant force by the mass.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.32">That leaves out the resistance. The resultant force is the driving force minus the resistance.</li>
+      </ul>
+      <div class="solution"><p>{m:F=frac(20000, 16)=1250} N. {m:a=frac(1250-650, 950)=0.6316} m s<sup>&minus;2</sup>, which is 0.632 to 3 significant figures.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these is a unit of power?</p>
+      <ul class="options">
+        <li data-correct>Joules each second</li>
+        <li data-why="A joule second is a joule multiplied by a second, which is not a rate. A rate of work has the time in the denominator.">Joule seconds</li>
+        <li data-why="A newton is a force. A newton multiplied by a metre is a joule, which is a unit of work, not of power.">Newton metres</li>
+      </ul>
+      <ol class="ladder"><li>Power is work divided by time.</li><li>What is the unit of work?</li></ol>
+      <div class="solution"><p>The unit of work is the joule, and power is work divided by time, so the unit is joules each second, which is the watt.</p></div>
+    </div>
+  </div>
+</section>
+<section class="exam-section">
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer or open the mark scheme. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer, and B1 is a mark for a correct fact or statement. Take g = 9.8 metres per second squared where it is needed, and give answers that use it to 3 significant figures.</p>
+    <h3>Question 1 (8 marks)</h3>
+    <p>A car of mass 1300 kg has an engine that works at a constant 32 kW. The resistance to the motion of the car, in newtons, is {m:k v} when its speed is {m:v} metres per second, where {m:k} is a constant. The greatest speed of the car on a level road is 40 m s<sup>&minus;1</sup>.</p>
+    <div class="q" data-answers="20" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the value of {m:k}. Give the answer exactly. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the driving force at the greatest speed from the power and the speed.</li><li>At the greatest speed the driving force equals the resistance, which is {m:k v}.</li></ol>
+      <ul class="wrong">
+        <li data-if="800">That is the resistance in newtons at the greatest speed. The resistance is {m:k v}, so divide it by the speed to find {m:k}.</li>
+        <li data-if="32000">That multiplies the 800 newtons by the speed. The resistance is {m:k v}, so divide it by the speed.</li>
+      </ul>
+      <div class="solution">
+        <p>At the greatest speed the driving force is {m:F=frac(32000, 40)=800} N. This equals the resistance: {m:k*40=800}, so {m:k=20}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the driving force {m:frac(32000, 40)} at the greatest speed</li><li><b>M1</b> for the driving force equal to the resistance, {m:k*40=800}</li><li><b>A1</b> for 20</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.600" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the acceleration of the car when its speed is 25 m s<sup>&minus;1</sup> on a level road, in metres per second squared. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the driving force and the resistance at that speed.</li><li>Use Newton&rsquo;s second law with the resultant force.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.985">That leaves out the resistance. The resultant force is the driving force minus the resistance.</li>
+        <li data-if="0.369">That uses the resistance at the greatest speed, 800 newtons. The resistance at 25 metres per second is smaller.</li>
+      </ul>
+      <div class="solution">
+        <p>The driving force is {m:F=frac(32000, 25)=1280} N and the resistance is {m:D=20*25=500} N. {m:1280-500=1300 a}, so {m:a=frac(780, 1300)=0.6} m s<sup>&minus;2</sup>, which is 0.600 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for the driving force {m:frac(32000, 25)} and the resistance {m:20*25}</li><li><b>M1</b> for Newton&rsquo;s second law, {m:1280-500=1300 a}</li><li><b>A1</b> for 0.600</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Explain why the acceleration of the car is smaller when its speed is 30 m s<sup>&minus;1</sup> than when it is 25 m s<sup>&minus;1</sup>. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>What happens to the driving force {m:frac(P, v)} as the speed rises?</li><li>What happens to the resistance {m:k v}?</li></ol>
+      <div class="solution">
+        <p>The driving force is the power divided by the speed, so it is smaller at the higher speed. The resistance {m:k v} is larger at the higher speed. So the resultant force, and the acceleration, are smaller.</p>
+        <ul class="markscheme"><li><b>B1</b> for the driving force falling as the speed rises, because the power is constant</li><li><b>B1</b> for the resistance rising, so the resultant force and the acceleration are smaller</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (8 marks)</h3>
+    <p>A car of mass 900 kg tows a trailer of mass 300 kg along a straight level road. The trailer is joined to the car by a light horizontal tow bar. The engine of the car works at a constant 18 kW. The resistances to the motion of the car and the trailer are constant at 400 N and 200 N respectively.</p>
+    <div class="q" data-answers="0.750" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the acceleration of the car and trailer when their speed is 12 m s<sup>&minus;1</sup>, in metres per second squared. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the driving force at that speed from the power and the speed.</li><li>Apply Newton&rsquo;s second law to the car and trailer together, with both resistances.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.25">That leaves out the resistances. The resultant force is the driving force minus both resistances.</li>
+        <li data-if="0.917">That uses the resistance on the car only, and the total mass. The trailer has a resistance too.</li>
+      </ul>
+      <div class="solution">
+        <p>The driving force is {m:F=frac(18000, 12)=1500} N. For the car and trailer together, {m:1500-400-200=(900+300) a}, so {m:a=frac(900, 1200)=0.75} m s<sup>&minus;2</sup>, which is 0.750 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for the driving force {m:frac(18000, 12)}</li><li><b>M1</b> for Newton&rsquo;s second law, {m:1500-400-200=(900+300) a}</li><li><b>A1</b> for 0.750</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="425" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the tension in the tow bar at that instant, in newtons. Give the answer exactly. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Apply Newton&rsquo;s second law to the trailer alone: the tension pulls it forwards and its resistance acts against it.</li><li>Use the acceleration from part (a).</li></ol>
+      <ul class="wrong">
+        <li data-if="225">That leaves out the resistance on the trailer. The tension must also overcome it.</li>
+        <li data-if="25">That takes the resistance away from the mass times the acceleration. The tension has to beat the resistance, so it is added.</li>
+      </ul>
+      <div class="solution">
+        <p>For the trailer, {m:T-200=300*0.75}, so {m:T=225+200=425} N.</p>
+        <ul class="markscheme"><li><b>M1</b> for Newton&rsquo;s second law for the trailer, with the tension and its resistance</li><li><b>M1</b> for substituting the mass 300 and the acceleration 0.75</li><li><b>A1</b> for 425</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="30" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] The car and trailer later travel at a constant speed on the same level road with the engine working at 18 kW. Find that speed, in metres per second. Give the answer exactly. Type the answer, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>At a constant speed the acceleration is zero. What does the driving force equal?</li><li>Divide the power by the driving force.</li></ol>
+      <ul class="wrong">
+        <li data-if="45">That uses only the resistance on the car. The engine also has to overcome the resistance on the trailer.</li>
+      </ul>
+      <div class="solution">
+        <p>The driving force equals the two resistances together: {m:F=400+200=600} N. {m:v=frac(18000, 600)=30} m s<sup>&minus;1</sup>.</p>
+        <ul class="markscheme"><li><b>M1</b> for the driving force equal to both resistances, 600 N, and {m:v=frac(P, F)}</li><li><b>A1</b> for 30</li></ul>
+      </div>
+    </div>
+    <h3>Question 3 (8 marks): on a hill</h3>
+    <p>A lorry of mass 6000 kg has an engine that works at a constant 90 kW. The resistance to its motion is a constant 2400 N. The lorry goes up a hill inclined at an angle {m:theta} to the horizontal, where {m:sin(theta)=0.04}.</p>
+    <div class="q" data-answers="18.9" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the greatest speed of the lorry up the hill, in metres per second. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>At the greatest speed the acceleration is zero. Find the driving force from the balance of the forces along the hill.</li><li>Divide the power by the driving force.</li></ol>
+      <ul class="wrong">
+        <li data-if="37.5">That leaves out the part of the weight along the hill, so it is the greatest speed on a level road. On the hill the driving force is greater.</li>
+      </ul>
+      <div class="solution">
+        <p>The part of the weight is {m:6000*9.8*0.04=2352} N. The driving force is {m:F=2400+2352=4752} N. {m:v=frac(90000, 4752)=18.94} m s<sup>&minus;1</sup>, which is 18.9 to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for the part of the weight along the hill, {m:6000*9.8*0.04}</li><li><b>M1</b> for the driving force equal to the resistance plus that part, and {m:v=frac(P, F)}</li><li><b>A1</b> for 18.9</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0.708" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] Find the acceleration of the lorry when it is climbing the hill at 10 m s<sup>&minus;1</sup>, in metres per second squared. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the driving force at that speed, from the power and the speed.</li><li>The resultant force up the hill is the driving force minus the resistance and the part of the weight along the hill.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.10">That leaves out the part of the weight along the hill. It acts against the lorry as it climbs.</li>
+      </ul>
+      <div class="solution">
+        <p>The driving force is {m:F=frac(90000, 10)=9000} N. {m:9000-2400-2352=6000 a}, so {m:a=frac(4248, 6000)=0.708} m s<sup>&minus;2</sup>.</p>
+        <ul class="markscheme"><li><b>M1</b> for the driving force {m:frac(90000, 10)}</li><li><b>M1</b> for Newton&rsquo;s second law up the hill, with the resistance and the part of the weight</li><li><b>A1</b> for 0.708</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Show that the greatest speed of the lorry on a level road, with the same power and the same resistance, is greater than its greatest speed up the hill. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>On a level road, what does the driving force equal at the greatest speed?</li><li>Compare the speed with your answer to part (a).</li></ol>
+      <div class="solution">
+        <p>On a level road the driving force equals the resistance, so {m:v=frac(90000, 2400)=37.5} m s<sup>&minus;1</sup>. This is greater than 18.9 m s<sup>&minus;1</sup>, the greatest speed up the hill.</p>
+        <ul class="markscheme"><li><b>B1</b> for the level road speed {m:frac(90000, 2400)=37.5}</li><li><b>B1</b> for the comparison: {m:37.5>18.9}</li></ul>
+      </div>
+    </div>
+    <h3>Question 4 (8 marks)</h3>
+    <p>A pump raises 60 kg of water every second from a river to a tank 9 m above the river. The water leaves the pipe at the tank with a speed of 5 m s<sup>&minus;1</sup>.</p>
+    <div class="q" data-answers="6040" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(a)</b> [3 marks] Find the power of the pump, in watts. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the gain in potential energy of the water each second.</li><li>Add the gain in kinetic energy each second.</li></ol>
+      <ul class="wrong">
+        <li data-if="5290">That leaves out the kinetic energy given to the water. Add it to the potential energy gained.</li>
+        <li data-if="750">That is the kinetic energy only. Add the potential energy gained.</li>
+      </ul>
+      <div class="solution">
+        <p>Each second the potential energy gained is {m:60*9.8*9=5292} J and the kinetic energy gained is {m:frac(1, 2)*60*5^2=750} J. {m:P=5292+750=6042} W, which is 6040 W to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for the gain in potential energy each second, {m:60*9.8*9}</li><li><b>M1</b> for the gain in kinetic energy each second, {m:frac(1, 2)*60*5^2}, added</li><li><b>A1</b> for 6040</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="74.5" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(b)</b> [3 marks] The pump is replaced by one with a power of 7500 W. It raises the water through the same height and delivers it at the same speed. Find the mass of water it raises each second, in kilograms. Type the answer to 3 significant figures, then write the working on paper and open the mark scheme.</p>
+      <ol class="ladder"><li>Find the energy given to each kilogram of water: the potential energy and the kinetic energy.</li><li>The power is that energy multiplied by the mass raised each second.</li></ol>
+      <ul class="wrong">
+        <li data-if="85.0">That leaves out the kinetic energy given to each kilogram. Add it to the potential energy gained.</li>
+      </ul>
+      <div class="solution">
+        <p>Each kilogram gains {m:9.8*9=88.2} J of potential energy and {m:frac(1, 2)*5^2=12.5} J of kinetic energy, which is {m:88.2+12.5=100.7} J. {m:7500=100.7 m}, so {m:m=frac(7500, 100.7)=74.48} kg, which is 74.5 kg to 3 significant figures.</p>
+        <ul class="markscheme"><li><b>M1</b> for the energy given to each kilogram, {m:9.8*9+frac(1, 2)*5^2}</li><li><b>M1</b> for the power equal to that energy times the mass raised each second</li><li><b>A1</b> for 74.5</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] State two assumptions that the model makes about the pump and the water. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Where could energy go that the model does not count?</li><li>Is the water the same in every part of the flow?</li></ol>
+      <div class="solution">
+        <p>No energy is lost to resistance or heat in the pump or the pipe, so all the power goes into raising the water and giving it speed. All of the water leaves the pipe at the same speed, and the same mass is raised every second.</p>
+        <ul class="markscheme"><li><b>B1</b> for no energy lost to resistance, friction or heat in the pump and pipe</li><li><b>B1</b> for all the water leaving at the same speed, with a steady mass each second</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap narrow">
+    <h2>Modelling assumptions</h2>
+    <p>Every answer on this page comes from a model: a simplified description of the real situation. Here is what each assumption means, and what changes if it fails.</p>
+    <ul class="tick">
+      <li><b>Particle.</b> A car, a lorry or a cyclist is treated as a point with all its mass in one place. A real vehicle has wheels and an engine that turn, and they store some energy, so a real vehicle accelerates a little less than the model gives.</li>
+      <li><b>Constant power.</b> The engine works at one steady power for the whole movement. A real engine delivers different powers at different speeds, and the driver can change it.</li>
+      <li><b>Driving force along the motion.</b> The driving force is a single force along the road or slope. In a real vehicle it comes from the tyres pushing on the road.</li>
+      <li><b>The resistance.</b> Where a resistance is a number, it is the same at every speed. A real air resistance grows with the speed, so a model where it is {m:k v} is closer to the real thing, and the greatest speed it gives is lower.</li>
+      <li><b>Light tow bar.</b> A tow bar has no mass and does not stretch, so the car and the trailer move at the same speed and the tension is the same at both ends.</li>
+      <li><b>A pump loses no energy.</b> All of the power of the pump goes into raising the water and giving it speed. A real pump also loses energy to friction and heat, so it needs more power than the model says.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why {m:P=F v}.</b> A force {m:F} that acts along the motion does work {m:F} times the distance moved. In a time {m:t} at a steady speed {m:v} the distance is {m:v t}, so the work done is {m:F v t}. Power is work divided by time, so {m:P=frac(F v t, t)=F v}. At an instant, {m:v} is the speed at that instant.</li>
+      <li><b>Why the driving force falls as the speed rises.</b> If the power {m:P} is constant, then {m:F=frac(P, v)}: doubling the speed halves the force. An engine can only do so much work each second, and a faster vehicle moves further each second, so the force it can give is smaller.</li>
+      <li><b>Why there is a greatest speed.</b> As the speed rises at a constant power, the driving force falls. The resistance does not fall, or even rises. At some speed they are equal, the resultant force is zero, and by Newton&rsquo;s second law the acceleration is zero, so the speed stops rising.</li>
+      <li><b>Why a hill adds the part of the weight.</b> The weight {m:m g} acts straight down. Along a slope at an angle {m:theta} its part is {m:m g sin(theta)}, as <a href="../a-level-mechanics/inclined-planes.html">Inclined planes</a> shows. Going up, it acts against the motion, so the driving force must be bigger. Going down, it acts with the motion, so the driving force is smaller.</li>
+      <li><b>Why average power and the power at an instant differ.</b> In the motorbike example the driving force stays at 750 newtons but the speed rises from 0 to 20 metres per second, so {m:P=F v} rises steadily from 0 to 15000 watts. The average, 7500 watts, is half the final value. If the force or the speed changes, the two are not equal.</li>
+      <li><b>Why the constant acceleration formulae are not used.</b> At a constant power the driving force changes as the speed changes, so the acceleration changes. The formulae for constant acceleration need the acceleration to be the same throughout, so they do not apply.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Using a power in kilowatts as if it were in watts. Multiply by 1000 first.</li>
+      <li>Writing {m:P=frac(F, v)} or {m:F=P v}. The power is the force times the speed, so the force is the power divided by the speed.</li>
+      <li>Keeping an acceleration in the balance at the greatest speed. The acceleration is zero there, so the driving force equals the resistance (plus the part of the weight on a hill).</li>
+      <li>Leaving out the part of the weight along the hill, or adding it going down the hill. Up the hill it adds to the force needed, and down the hill it takes away.</li>
+      <li>Using the average power of a journey when the power at one instant is asked for, or the other way round.</li>
+      <li>Using the formulae for constant acceleration when the engine works at a constant power. The acceleration is not constant.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Where this is used at university</h2>
+    <p>Power and efficiency are everyday quantities in mechanical, automotive and electrical engineering, where a motor or a pump is chosen by the power it must deliver. Sports science often uses power output to measure the performance of a cyclist or a rower. In physics you may meet power as force times velocity again as the rate at which energy is transferred, and in electricity as voltage times current. Your own course may differ.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="power">
+      <li><label><input type="checkbox"> find a power from the work done and the time, and the work done from the power and the time</label></li>
+      <li><label><input type="checkbox"> use power equals driving force times speed, and change kilowatts to watts first</label></li>
+      <li><label><input type="checkbox"> find the greatest speed on a level road, including when the resistance depends on the speed</label></li>
+      <li><label><input type="checkbox"> find the driving force on a hill, up or down, from the resistance and the part of the weight along it [not needed for AQA AS]</label></li>
+      <li><label><input type="checkbox"> find the acceleration of a vehicle at a given power and speed, and say why it falls as the speed rises</label></li>
+      <li><label><input type="checkbox"> find the average power of a pump or a lift from the energy gained and the time</label></li>
+      <li><label><input type="checkbox"> work backwards from a greatest speed to the resistance, and from two greatest speeds to the power and the resistance</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the map</a></p>
+  </div>
+</section>
+</main>

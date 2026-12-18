@@ -7,5 +7,5 @@ export const MISSION = {
   kid: "Learn to solve number puzzles up to 1000",
   needs: ["y3-compare-order","y3-counting"],
   words: ["place-value", "hundreds", "tens", "ones", "compare", "order"],
-  flip: "Start with the answer and work back: if 100 more than a number is 445, the number is 345.",
+  flip: "Start with the answer and work back: if 100 more than a number is 862, the number is 762.",
 };

@@ -22,7 +22,7 @@ test.describe('the Statistics book is public: linked from the home, Courses and 
   test('only the home page, the Courses page and the A-level Pure home page link to it, once each, to its hub; the sitemap lists its hub and data page but no answer key', async ({ page }) => {
     const toBook = 'a[href*="a-level-statistics"]';
     const linkedFrom: Record<string, string> = { '/index.html': 'courses/a-level-statistics/', '/courses/': 'a-level-statistics/', '/courses/a-level/': '../a-level-statistics/' };
-    const otherHubs = ['/courses/', '/courses/gcse/', '/courses/a-level/', '/courses/further-pure/', '/courses/further-statistics/', '/courses/ks2/', '/courses/ks3/', '/404.html'];
+    const otherHubs = ['/courses/', '/courses/gcse/', '/courses/a-level/', '/courses/further-pure/', '/courses/further-statistics/', '/courses/further-mechanics/', '/courses/ks2/', '/courses/ks3/', '/404.html'];
     for (const path of [...ALL_PAGES.map((p) => p.path), ...otherHubs]) {
       await page.goto(path);
       const expected = linkedFrom[path];
@@ -147,7 +147,7 @@ test.describe('the Statistics hub', () => {
 
   test('the hero buttons jump to the Year 1 and Year 2 topics and the pyramid, and open the practice data set', async ({ page }) => {
     await page.goto(STATS_BOOK_PATH);
-    for (const [name, id] of [['See the Year 1 topics', 'part-1'], ['See the Year 2 topics', 'part-2'], ['Open the pyramid', 'pyramid']]) {
+    for (const [name, id] of [['See the Year 1 topics', 'part-1'], ['See the Year 2 topics', 'part-2'], ['Open the map', 'pyramid']]) {
       await expect(page.locator('.hero-actions').getByRole('link', { name, exact: true })).toHaveAttribute('href', `#${id}`);
       await expect(page.locator(`section#${id}`)).toHaveCount(1);
     }

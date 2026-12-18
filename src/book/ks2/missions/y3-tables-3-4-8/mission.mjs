@@ -7,5 +7,5 @@ export const MISSION = {
   kid: "Learn the 3, 4 and 8 times tables",
   needs: ["y3-counting"],
   words: ["times-table", "multiple", "multiply", "divide"],
-  flip: "Start with the answer and find the missing number: if 3 x ? = 24, think 24 divided by 3.",
+  flip: "Start with the answer and find the missing number: if ? x 8 = 16, think 16 divided by 8.",
 };

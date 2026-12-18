@@ -42,6 +42,19 @@ The lead paragraph was book.css's fixed `#d9e0ea`: 1.11:1 on the pale dark-mode 
 
 Hero controls (Start, Voice) and the progress track use `--white` for their ring, border and fill: white on the navy hero in light mode, dark ink `#1d1a2b` on the pale hero in dark mode, both far above 3:1 (about 15:1). An ink ring would vanish on the navy hero. The fold summaries and the hub switch are ink on paper (16.82 / 16.59) with an ink border. The badge animation runs only under `prefers-reduced-motion: no-preference`.
 
+### Added 16 Dec 2026: the Challenge section and the "Explain it to the duck" clue
+The Challenge section (marked by `scripts/build-ks2.mjs`) and the duck clue (`public/js/book.mjs`); colours in `public/css/ks2.css`, checked in `test/ks2-book.spec.ts`.
+
+| Pairing | Where | Light | Dark |
+|---|---|---|---|
+| year accent on year tint | "Challenge" heading (large text) | 4.61 (Y4) to 5.84 (Y6) | 7.19 (Y3) to 7.84 (Y4) |
+| paper on year accent | "Extra hard" badge | #ffffff: 5.38 (Y4) to 7.36 (Y6); cream reading tint #fdf1d6: 4.80 (Y4) | #15131f: 8.35 (Y6) to 10.02 (Y4) |
+| ink on paper | the Challenge note | 16.82; 15.00 on the cream reading tint | 16.59 |
+| year accent on year tint | the section's top and bottom borders (3:1 for UI) | 4.61 or more | 7.19 or more |
+| duck yellow #ffd23f, outline #3b2a00 | the duck picture (decorative, aria-hidden) | outline on the clue box #fff7d6: 12.87 | yellow on the clue box #33290d: 9.94 |
+
+The badge carries the words "Extra hard" and the note says what it means, so the section is never marked by colour alone.
+
 ## Mission page (top to bottom)
 1. Hook with Captain Count, one tap-to-try question.
 2. **Remember?** 3 warm-up questions from earlier missions.
