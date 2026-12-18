@@ -284,7 +284,7 @@ test('the page words are the glossary ids, in order, and every term is used', ()
 });
 
 test('no question or option uses a {term:...} (terms are for teaching text only)', () => {
-  for (const q of questions) assert.doesNotMatch(q.block.split(/\n {4}<\/div>\n/)[0], /\{term:/);
+  for (const q of questions) assert.doesNotMatch(q.block.split(/\r?\n {4}<\/div>\r?\n/)[0], /\{term:/);
 });
 
 test('the figures are drawn from the numbers the page states, with the relative speeds named', () => {

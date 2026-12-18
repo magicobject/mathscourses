@@ -3,7 +3,7 @@ export const UNIT = {
   year: 9,
   strand: "n",
   title: "Ready for GCSE?",
-  covers: "recap and bridge to the GCSE course: a check across the base layer with links to each topic it leads into",
+  covers: "recap and bridge to the GCSE course: a check across the GCSE course's first step with links to each topic it leads into",
   blurb: "Check you are ready for the GCSE course",
   needs: ["y9-investigations","y9-factorise","y9-simultaneous","y9-trig-angles","y9-combined-events","y9-statistics-compare"],
   leadsTo: [],

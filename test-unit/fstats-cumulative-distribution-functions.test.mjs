@@ -400,7 +400,7 @@ test('the glossary terms are the page words this topic owns, and every term is u
 });
 
 test('no question or option uses a {term:...} (terms are for teaching text only)', () => {
-  for (const q of questions) assert.doesNotMatch(q.block.split(/\n    <\/div>\n/)[0], /\{term:/);
+  for (const q of questions) assert.doesNotMatch(q.block.split(/\r?\n    <\/div>\r?\n/)[0], /\{term:/);
 });
 
 test('the figure draws the page\'s density, cumulative function and median, and is on the page', () => {

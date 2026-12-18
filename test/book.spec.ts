@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { test, expect } from './support/fixtures';
-import { ALL_PAGES } from './support/pages';
+import { ALL_PAGES, PAGES_FREE_TO_LINK_TO_COURSES } from './support/pages';
 import { BOOK_PAGES, BOOK_TOPICS } from './support/book-pages';
 import { ALEVEL_PAGES } from './support/alevel-pages';
 import { inChunks } from './support/chunks';
@@ -10,7 +10,7 @@ const PUBLIC = join(__dirname, '..', 'public');
 const BOOK_CRAWL_PARTS = 8;
 
 test.describe('the GCSE book is public (decision, 27 Nov 2026)', () => {
-  test('the main site reaches it through the Courses page (menu and footer); the sitemap lists it and its answer keys stay noindex', async ({ page }) => {
+  test('the main site reaches it through the Courses page (menu and footer); the sitemap lists it and its answer keys stay noindex', { tag: '@site-links' }, async ({ page }) => {
     for (const sitePage of ALL_PAGES) {
       await page.goto(sitePage.path);
       if (sitePage.path === '/teachers.html') {
@@ -39,6 +39,7 @@ test.describe('the GCSE book is public (decision, 27 Nov 2026)', () => {
         expect(homeLinks).toEqual(['courses/ks2/', 'courses/ks3/', 'courses/gcse/', 'courses/a-level/', 'courses/a-level-statistics/', 'courses/a-level-mechanics/', 'courses/further-pure/', 'courses/further-statistics/', 'courses/further-mechanics/', 'courses/']);
         continue;
       }
+      if (PAGES_FREE_TO_LINK_TO_COURSES.includes(sitePage.path)) continue;
       // the owner's decision (24 Nov 2026): Books (now Courses, 27 Nov 2026) is in the main menu (and so the footer); the GCSE book is one click further on.
       // Every link into the courses goes to the Courses page itself (the menu, the footer and any button): never straight into a course.
       const courseLinks = await page.locator('a[href*="courses"]:not([href^="http"])').evaluateAll((links) => links.map((a) => a.getAttribute('href') ?? ''));
@@ -153,14 +154,43 @@ test.describe('the book is well formed', () => {
     });
   }
 
-  test('the pyramid shows the live topics as links, the planned ones as "coming soon", base layer last', async ({ page }) => {
+  test('the map shows the live topics as links, the planned ones as "coming soon", foundations first', async ({ page }) => {
     await page.goto('/courses/gcse/');
     const live = page.locator('.pyr-node.live a');
     await expect(live).toHaveCount(BOOK_TOPICS.length);
     // Every topic on the pyramid is written: nothing is left marked "coming soon" (a future planned topic would show here).
     expect(await page.locator('.pyr-node.planned .soon').count()).toBe(0);
     const labels = await page.locator('.layer-label').allTextContents();
-    expect(labels[labels.length - 1]).toBe('Base layer');
+    expect(labels[0]).toBe('Step 1: start here');
+    expect(labels).toEqual(labels.map((_, index) => (index === 0 ? 'Step 1: start here' : `Step ${index + 1}`)));
+  });
+
+  test('the map says "Start here" on a fresh device, then "Ready for you" once a topic\'s foundations are finished', async ({ page }) => {
+    await page.goto('/courses/gcse/');
+    const placeValue = page.locator('.pyr-node', { has: page.locator('[data-topic-id="place-value"]') });
+    const fourOperations = page.locator('.pyr-node', { has: page.locator('[data-topic-id="four-operations"]') });
+    await expect(placeValue.locator('.next-mark')).toHaveText('Start here');
+    await expect(page.locator('.next-mark')).toHaveCount(1); // one place to begin, not every step 1 topic
+    await expect(fourOperations.locator('.next-mark')).toHaveCount(0);
+    // Finish most of Place value (4 in 5 of its questions), the share book.mjs counts as finished.
+    const total = Number(await page.locator('[data-progress-for="place-value"]').getAttribute('data-total'));
+    const finishedCount = Math.ceil(total * 0.8);
+    await page.evaluate(([count]) => {
+      const done: Record<string, number> = {};
+      for (let n = 1; n <= count; n += 1) done[`place-value-${n}`] = 1;
+      window.localStorage.setItem('mc-gcse-v1', JSON.stringify({ done, ticks: {}, days: [], rq: {}, diag: [], marks: {} }));
+    }, [finishedCount]);
+    await page.reload();
+    await expect(placeValue.locator('.next-mark')).toHaveCount(0);
+    await expect(fourOperations.locator('.next-mark')).toHaveText('Ready for you');
+    // One question short of the share: not ready yet.
+    await page.evaluate(([count]) => {
+      const done: Record<string, number> = {};
+      for (let n = 1; n < count; n += 1) done[`place-value-${n}`] = 1;
+      window.localStorage.setItem('mc-gcse-v1', JSON.stringify({ done, ticks: {}, days: [], rq: {}, diag: [], marks: {} }));
+    }, [finishedCount]);
+    await page.reload();
+    await expect(fourOperations.locator('.next-mark')).toHaveCount(0);
   });
 
   test('each topic page names what it stands on and what it unlocks, matching the pyramid', async ({ page }) => {

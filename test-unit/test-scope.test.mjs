@@ -2,7 +2,9 @@
 // that course's tests; anything shared runs everything; docs run nothing.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { testScopeFor } from '../scripts/test-scope.mjs';
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { SITE_LINKS_TAG, SITE_SPECS, sitePlaywrightFilter, testScopeFor } from '../scripts/test-scope.mjs';
 
 test('docs and Markdown only: no browser tests', () => {
   assert.deepEqual(testScopeFor(['docs/further-pure-plan.md', 'README.md']), { course: 'docs', unitTests: '', playwrightFilters: 'none' });
@@ -164,4 +166,68 @@ test('lesson starter files alone run the starters spec; with a shared file they 
   assert.deepEqual(scope.playwrightFilters, ['test/starters.spec.ts']);
   assert.equal(testScopeFor(['src/starters/calendar.mjs', 'scripts/page-shell.mjs']).playwrightFilters, 'all');
   assert.equal(testScopeFor(['src/starters/calendar.mjs', 'src/pages/teachers.html']).playwrightFilters, 'all');
+});
+
+// The "site" scope (owner decision, 18 Dec 2026): a simple page of the main site runs the main site's specs and the
+// tests tagged @site-links, not the course books.
+const noOtherSpecs = { otherSpecs: [] };
+
+test('a simple main-site page alone runs the site scope: one filter, with no space in it (the gate splits filters on spaces)', () => {
+  const scope = testScopeFor(['src/pages/introduction.html', 'docs/backlog.md'], noOtherSpecs);
+  assert.equal(scope.course, 'site');
+  assert.deepEqual(scope.playwrightFilters, [sitePlaywrightFilter]);
+  assert.doesNotMatch(sitePlaywrightFilter, / /);
+});
+
+test('the site filter picks the main site\'s specs and the @site-links tests, and no spec whose name merely ends the same way', () => {
+  const pattern = new RegExp(sitePlaywrightFilter.replace(/^--grep=/, ''));
+  for (const spec of SITE_SPECS) assert.match(`chromium ${spec}.spec.ts a title`, pattern);
+  assert.match('chromium test\\nav.spec.ts a title', pattern);
+  assert.match('chromium test/nav.spec.ts a title', pattern);
+  assert.match(`chromium further-book.spec.ts only the home page links to it ${SITE_LINKS_TAG}`, pattern);
+  assert.doesNotMatch('chromium further-book.spec.ts the hub lists every topic', pattern);
+  assert.doesNotMatch('chromium fmech-nav.spec.ts a title', pattern);
+  assert.doesNotMatch('chromium accessibility.spec.ts /courses/gcse/ has no axe violations', pattern);
+});
+
+test('the site scope may change its own specs and the page list beside the page', () => {
+  const files = ['src/pages/introduction.html', 'test/support/pages.ts', 'test/page-content.spec.ts', 'test/accessibility-site.spec.ts'];
+  assert.equal(testScopeFor(files, noOtherSpecs).course, 'site');
+  assert.equal(testScopeFor(['test/page-content.spec.ts'], noOtherSpecs).course, 'all', 'a spec changed with no page is not a page change');
+});
+
+test('the home, 404, privacy and contact pages are never simple: they run everything', () => {
+  for (const page of ['index', '404', 'privacy', 'contact']) {
+    assert.equal(testScopeFor([`src/pages/${page}.html`], noOtherSpecs).playwrightFilters, 'all', page);
+  }
+});
+
+test('a page that a spec outside the site specs names is not simple; a longer page name is not mistaken for it', () => {
+  const otherSpecs = [{ name: 'book.spec.ts', text: "await page.goto('/parents-homework.html');" }];
+  assert.equal(testScopeFor(['src/pages/parents-homework.html'], { otherSpecs }).playwrightFilters, 'all');
+  assert.equal(testScopeFor(['src/pages/parents.html'], { otherSpecs }).course, 'site', 'only parents-homework.html is named');
+  assert.equal(testScopeFor(['src/pages/homework.html'], { otherSpecs }).course, 'site');
+});
+
+test('a simple page with anything shared, a course page or a stylesheet beside it runs everything', () => {
+  for (const other of ['public/css/style.css', 'templates/page.html', 'src/pages/courses/gcse/fractions.html', 'public/images/photo.png', 'test/book.spec.ts']) {
+    assert.equal(testScopeFor(['src/pages/introduction.html', other], noOtherSpecs).playwrightFilters, 'all', other);
+  }
+});
+
+test('as the repo stands: the Introduction page is simple, the Parents and Teachers pages are not', () => {
+  assert.equal(testScopeFor(['src/pages/introduction.html']).course, 'site');
+  assert.equal(testScopeFor(['src/pages/parents.html']).playwrightFilters, 'all');
+  assert.equal(testScopeFor(['src/pages/teachers.html']).playwrightFilters, 'all');
+});
+
+test('every spec that reads the list of main pages is a site spec or has a test tagged @site-links, so the site scope cannot miss a check of those pages', () => {
+  const testFolder = join(import.meta.dirname, '..', 'test');
+  for (const name of readdirSync(testFolder).filter((file) => file.endsWith('.spec.ts'))) {
+    const text = readFileSync(join(testFolder, name), 'utf8');
+    if (!/from '\.\/support\/pages'/.test(text) || SITE_SPECS.includes(name.replace(/\.spec\.ts$/, ''))) continue;
+    const usesOfThePageList = (text.match(/\b(?:ALL_PAGES|PAGES)\b/g) ?? []).length - 1; // less the import
+    const taggedTests = (text.match(/tag: '@site-links'/g) ?? []).length;
+    assert.ok(taggedTests >= 1 && taggedTests >= usesOfThePageList, `${name} reads the main pages in ${usesOfThePageList} place(s) but tags ${taggedTests} test(s) ${SITE_LINKS_TAG}`);
+  }
 });

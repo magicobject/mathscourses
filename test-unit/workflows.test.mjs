@@ -49,3 +49,46 @@ test('Dependabot watches both npm packages and the pinned actions', () => {
   assert.match(text, /package-ecosystem: npm/);
   assert.match(text, /package-ecosystem: github-actions/);
 });
+
+describe('claude-pr-automerge.yml', () => {
+  const text = readFileSync(join(dir, 'claude-pr-automerge.yml'), 'utf8');
+  /** The text of one job: from its name to the next job's (or the end). */
+  const jobText = (name) => {
+    const start = text.indexOf(`\n  ${name}:\n`);
+    assert.ok(start >= 0, `no job named ${name}`);
+    const next = text.slice(start + 1).search(/\n  [a-z-]+:\n/);
+    return next < 0 ? text.slice(start) : text.slice(start, start + 1 + next);
+  };
+
+  test('scope stops a PR that conflicts with main before any test job starts, and hands on the commit of main it checked', () => {
+    const scope = jobText('scope');
+    assert.match(scope, /git merge-tree --write-tree "\$main_sha" "\$HEAD_SHA"/);
+    assert.match(scope, /main_sha: \$\{\{ steps\.main\.outputs\.sha \}\}/);
+  });
+
+  test('both test jobs wait for scope and test the PR with that commit of main merged in', () => {
+    for (const name of ['tests', 'unit-and-audit']) {
+      const job = jobText(name);
+      assert.match(job, /needs: scope/, name);
+      assert.match(job, /fetch-depth: 0/, name);
+      assert.match(job, /MAIN_SHA: \$\{\{ needs\.scope\.outputs\.main_sha \}\}/, name);
+      assert.match(job, /merge --no-commit --no-ff "\$MAIN_SHA"/, name);
+      assert.ok(job.indexOf('merge --no-commit') < job.indexOf('node scripts/build.mjs'), `${name}: the merge comes before the build`);
+    }
+  });
+
+  test('the browser tests are shared out by the plan, and every machine checks that all its tests ran', () => {
+    const tests = jobText('tests');
+    assert.match(tests, /shard: \$\{\{ fromJSON\(needs\.scope\.outputs\.shards\) \}\}/);
+    assert.match(tests, /node scripts\/shard-plan\.mjs /);
+    assert.match(tests, /npx playwright test --test-list=/);
+    assert.match(tests, /node scripts\/shard-ran-all\.mjs /);
+    assert.doesNotMatch(tests, /--shard=/, 'Playwright\'s own split by count is not used');
+  });
+
+  test('the gate still waits for scope, the browser tests and the unit tests, and is never skipped', () => {
+    const gate = jobText('gate');
+    assert.match(gate, /needs: \[scope, tests, unit-and-audit\]/);
+    assert.match(gate, /if: \$\{\{ !cancelled\(\) \}\}/);
+  });
+});

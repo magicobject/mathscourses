@@ -48,7 +48,7 @@ export const FIGURES = {
       { at: [0, 0], label: 'A', mass: '1 kg', side: 'above' },
       { at: [6, 0], label: 'B', mass: '2 kg', side: 'above' },
       { at: [6, 4], label: 'C', mass: '3 kg', side: 'below' },
-      { at: [0, 4], label: 'D', mass: '4 kg', side: 'below' },
+      { at: [0, 4], label: 'D', mass: '4 kg', side: 'below-right' },
     ],
     marks: [{ at: [3, 2.8], label: 'G' }],
   }),
@@ -62,7 +62,7 @@ export const FIGURES = {
       { at: [0, 0], label: 'A', mass: '1 kg', side: 'above' },
       { at: [5, 0], label: 'B', mass: '5 kg', side: 'above' },
       { at: [5, 3], label: 'C', mass: '2 kg', side: 'below' },
-      { at: [0, 3], label: 'D', mass: '2 kg', side: 'below' },
+      { at: [0, 3], label: 'D', mass: '2 kg', side: 'below-right' },
     ],
   }),
 
