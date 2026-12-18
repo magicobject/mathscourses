@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
-import { ALL_PAGES } from './support/pages';
+import { ALL_PAGES, PAGES_FREE_TO_LINK_TO_COURSES } from './support/pages';
 import { FURTHER_PAGES, FURTHER_TOPICS, FURTHER_TOPIC_DATA } from './support/further-pages';
 
 // The Further Pure book is public (docs/further-pure-engine-design.md; decision, 9 Dec 2026: indexed, like the GCSE and
@@ -22,6 +22,7 @@ test.describe('the Further Pure book is public: linked from the home, Courses an
     const toBook = 'a[href*="further-pure"]';
     const linkedFrom: Record<string, string> = { '/index.html': 'courses/further-pure/', '/courses/': 'further-pure/', '/courses/a-level/': '../further-pure/' };
     for (const sitePage of [...ALL_PAGES, { path: '/courses/' }, { path: '/courses/a-level/' }, { path: '/courses/further-statistics/' }, { path: '/courses/further-mechanics/' }, { path: '/404.html' }]) {
+      if (PAGES_FREE_TO_LINK_TO_COURSES.includes(sitePage.path)) continue;
       await page.goto(sitePage.path);
       const expected = linkedFrom[sitePage.path];
       await expect(page.locator(toBook), `${sitePage.path} links to the Further Pure book`).toHaveCount(expected ? 1 : 0);
