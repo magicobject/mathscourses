@@ -142,3 +142,46 @@
 .pz-cross td{width:auto;height:auto;aspect-ratio:1;}
 .pz-cross td input{font-size:clamp(1rem,5vw,1.3rem);min-width:0;min-height:0;padding-top:10px;}
 @media (max-width:480px){.pz-cross td{width:auto;height:auto;}}
+
+/* ---------- Celebration (public/js/celebrate.mjs) ----------
+   Banner: ink #1b2430 on #f3e3bd is 12.32:1. The confetti is decoration only (aria-hidden, pointer-events none) and is not
+   drawn at all when the visitor asks for reduced motion; the banner and the thick border carry the message instead. */
+.celebrate-banner{background:#f3e3bd;color:#1b2430;border:3px solid #1c3a5e;border-radius:var(--radius);padding:12px 16px;font-size:1.3rem;font-weight:800;text-align:center;margin:0 0 12px;}
+.celebrating{outline:4px solid #d4a537;outline-offset:3px;border-radius:var(--radius);}
+.confetti-layer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:50;}
+.confetti-piece{position:absolute;top:-16px;width:10px;height:16px;border-radius:2px;opacity:.95;animation:confetti-fall 2.5s ease-in forwards;}
+@keyframes confetti-fall{to{transform:translate(var(--drift),105vh) rotate(720deg);opacity:1;}}
+@media (prefers-reduced-motion:reduce){.confetti-layer{display:none;}}
+@media print{.celebrate-banner,.confetti-layer{display:none !important;}.celebrating{outline:0;}}
+
+/* Target Number: used tiles, the live "so far" line, and the finished state.
+   Preview text is ink-soft #4a5568 on white 7.53:1; a used tile keeps its number and gains a line through it and a lighter
+   fill, so "used" is never colour alone. */
+.cd-preview{min-height:1.5em;margin:.3em 0 .6em;font-weight:700;color:var(--ink-soft);}
+.cd-tile.cd-used{text-decoration:line-through;opacity:.55;}
+.cd-over .cd-board{border-color:#d4a537;}
+.cd-over .cd-final{font-size:1.25rem;font-weight:800;}
+button:disabled.cd-tile,.cd-over .cd-key:disabled{cursor:not-allowed;}
+
+/* Word search: the meaning beside each word (hover, keyboard focus or tap), and on the printed sheet beside the words.
+   Ink #1b2430 on white 15.65:1. The meaning stays open while the pointer is on it (it sits inside the list item) and Escape
+   puts it away, as WCAG 1.4.13 asks. */
+.ws-words li{position:relative;flex-wrap:wrap;}
+.ws-tip{display:none;position:absolute;left:0;top:100%;z-index:6;width:min(24rem,88vw);background:var(--white);color:var(--ink);border:2px solid var(--navy-mid);border-radius:var(--radius);padding:8px 12px;font-size:1rem;line-height:1.45;box-shadow:var(--shadow);}
+.ws-words li:hover .ws-tip,.ws-words li:focus-within .ws-tip{display:block;}
+.ws-words li.ws-tip-off .ws-tip{display:none;}
+.ws-tip a{color:var(--navy);font-weight:700;text-decoration:underline;}
+.ws-hover-hint{font-size:.85rem;font-weight:400;color:var(--ink-soft);}
+@media print{
+  .ws-words{columns:1;}
+  .ws-words li{display:block !important;padding:4px 0;}
+  .ws-words li .ws-box{display:inline-block;margin-right:6px;vertical-align:middle;}
+  .ws-words li .ws-word{font-weight:800;}
+  .ws-tip,.ws-words li:hover .ws-tip{display:block !important;position:static;width:auto;border:0;box-shadow:none;padding:0 0 0 26px;font-size:10pt;color:#000;background:none;}
+  .ws-tip a,.ws-hover-hint{display:none !important;}
+}
+@media (max-width:600px){.ws-tip{position:static;width:auto;flex-basis:100%;margin:2px 0 6px;box-shadow:none;}}
+
+/* The Name and Date line is for the printed sheet only. */
+.ws-name{display:none;}
+@media print{.ws-name{display:block;}}

@@ -63,24 +63,47 @@ export function makePuzzle(wordPool, topic, level, seed) {
     chosen.push(word);
   }
   chosen.sort((a, b) => b.length - a.length);
+  // Directions are dealt out in turn (a shuffled round of all of them each time round) so no direction dominates, and of the
+  // places a word fits in its direction the one that crosses the most letters already there is taken, so words cross.
+  /** @type {(readonly [number, number])[]} */
+  let dealt = [];
   for (const word of chosen) {
-    for (let attempt = 0; attempt < 400; attempt += 1) {
-      const [rowStep, columnStep] = directions[Math.floor(random() * directions.length)];
-      const row = Math.floor(random() * GRID_SIZE);
-      const column = Math.floor(random() * GRID_SIZE);
-      const lastRow = row + rowStep * (word.length - 1);
-      const lastColumn = column + columnStep * (word.length - 1);
-      if (lastRow < 0 || lastRow >= GRID_SIZE || lastColumn < 0 || lastColumn >= GRID_SIZE) continue;
-      let fits = true;
-      for (let i = 0; i < word.length && fits; i += 1) {
-        const here = cells[row + rowStep * i][column + columnStep * i];
-        fits = here === null || here === word[i];
+    if (dealt.length === 0) dealt = shuffled(directions, random);
+    const first = /** @type {readonly [number, number]} */ (dealt.pop());
+    // The dealt direction first; if the word will not fit that way, any other the level allows.
+    const order = [first, ...shuffled(directions.filter((direction) => direction !== first), random)];
+    /** @type {{ row: number, column: number, crossings: number }[]} */
+    let fitting = [];
+    let rowStep = 0;
+    let columnStep = 0;
+    for ([rowStep, columnStep] of order) {
+      fitting = [];
+      for (let row = 0; row < GRID_SIZE; row += 1) {
+        for (let column = 0; column < GRID_SIZE; column += 1) {
+          const lastRow = row + rowStep * (word.length - 1);
+          const lastColumn = column + columnStep * (word.length - 1);
+          if (lastRow < 0 || lastRow >= GRID_SIZE || lastColumn < 0 || lastColumn >= GRID_SIZE) continue;
+          let crossings = 0;
+          let fits = true;
+          for (let i = 0; i < word.length && fits; i += 1) {
+            const here = cells[row + rowStep * i][column + columnStep * i];
+            if (here === null) continue;
+            if (here === word[i]) crossings += 1;
+            else fits = false;
+          }
+          if (fits) fitting.push({ row, column, crossings });
+        }
       }
-      if (!fits) continue;
-      for (let i = 0; i < word.length; i += 1) cells[row + rowStep * i][column + columnStep * i] = word[i];
-      placements.push({ word, row, column, rowStep, columnStep });
-      break;
+      if (fitting.length > 0) break;
     }
+    if (fitting.length === 0) continue;
+    const most = Math.max(...fitting.map((place) => place.crossings));
+    // Cross when there is a place to, most of the time, but not always: a few words stand alone.
+    const wanted = most > 0 && random() < 0.75 ? fitting.filter((place) => place.crossings === most) : fitting.filter((place) => place.crossings === 0);
+    const pool = wanted.length > 0 ? wanted : fitting;
+    const { row, column } = pool[Math.floor(random() * pool.length)];
+    for (let i = 0; i < word.length; i += 1) cells[row + rowStep * i][column + columnStep * i] = word[i];
+    placements.push({ word, row, column, rowStep, columnStep });
   }
   const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
   // Fill the gaps, and fill them again if the random letters happen to spell a listed word a second time.

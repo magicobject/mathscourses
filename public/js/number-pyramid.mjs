@@ -68,7 +68,7 @@ setUpPuzzlePage({
       if (isWrong) wrong += 1;
       if (isBlank) blank += 1;
     }));
-    if (wrong === 0 && blank === 0) return 'Every brick is right. Well done!';
+    if (wrong === 0 && blank === 0) { ui.celebrate('Well done! Every brick is right.'); return 'Every brick is right. Well done!'; }
     if (wrong === 0) return `Everything so far is right. ${blank} ${blank === 1 ? 'brick is' : 'bricks are'} still empty.`;
     return `${wrong} ${wrong === 1 ? 'brick is' : 'bricks are'} not right yet (marked with a dashed border).${blank ? ` ${blank} still empty.` : ''}`;
   },

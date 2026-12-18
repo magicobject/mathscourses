@@ -2,6 +2,7 @@
 // letters (or with the keyboard), see what each word means, show the answers and print it. The words and their meanings
 // are in the page (built from the site's glossary). A puzzle's code goes in the address after the # so it can be made again;
 // nothing is stored or sent anywhere.
+import { celebrate, clearCelebration } from './celebrate.mjs';
 import { makePuzzle, answerCells, puzzleCode, parsePuzzleCode, lineBetween, wordSelected, MIXED, GRID_SIZE } from './word-search-logic.mjs';
 
 const SEED_LIMIT = 1_000_000;
@@ -25,6 +26,20 @@ function setUp() {
   const heading = need(game, '.ws-puzzle-title');
   const status = need(game, '.ws-status');
   const meaning = need(game, '.ws-meaning');
+  const sheetBox = /** @type {HTMLElement} */ (need(game, '.ws-sheet'));
+  let soundOn = true;
+  const soundButton = need(game, '.ws-sound');
+  soundButton.addEventListener('click', () => {
+    soundOn = !soundOn;
+    soundButton.setAttribute('aria-pressed', String(!soundOn));
+    soundButton.textContent = soundOn ? 'Sound on' : 'Sound off';
+  });
+  // Escape puts a shown meaning away (WCAG 1.4.13) until the pointer or focus moves to another word.
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') for (const item of list.querySelectorAll('li')) item.classList.add('ws-tip-off');
+  });
+  list.addEventListener('pointerover', (event) => { for (const item of list.querySelectorAll('.ws-tip-off')) if (!item.contains(/** @type {Node} */ (event.target))) item.classList.remove('ws-tip-off'); });
+  list.addEventListener('focusin', () => { for (const item of list.querySelectorAll('.ws-tip-off')) item.classList.remove('ws-tip-off'); });
   const topicLabels = new Map([...topicSelect.options].map((option) => [option.value, option.textContent ?? '']));
 
   /** Every word the page knows, with its meaning, read from the page. */
@@ -58,7 +73,10 @@ function setUp() {
   const say = (/** @type {string} */ text) => { status.textContent = text; };
   const tellProgress = () => {
     if (!puzzle) return;
-    say(found.size === puzzle.words.length ? `You found all ${puzzle.words.length} words. Well done!` : `Found ${found.size} of ${puzzle.words.length} words.`);
+    const finished = found.size === puzzle.words.length;
+    say(finished ? `You found all ${puzzle.words.length} words. Well done!` : `Found ${found.size} of ${puzzle.words.length} words.`);
+    if (finished && !answersBox.checked) celebrate({ host: sheetBox, message: `Well done! You found all ${puzzle.words.length} words.`, soundOn });
+    else if (!finished) clearCelebration(sheetBox);
   };
 
   const showMeaning = (/** @type {string} */ word) => {
@@ -70,7 +88,9 @@ function setUp() {
     text.innerHTML = entry.meaningHtml; // the page's own glossary text, written by the build
     const link = document.createElement('a');
     link.href = entry.href;
-    link.textContent = `See ${entry.term} in the glossary`;
+    link.target = '_blank';
+    link.rel = 'noopener';
+    link.textContent = `See ${entry.term} in the glossary (opens in a new window)`;
     const lead = document.createElement('p');
     lead.append(title, ': ', text);
     const more = document.createElement('p');
@@ -157,11 +177,30 @@ function setUp() {
       button.textContent = word;
       button.setAttribute('aria-label', `${word}: what does it mean?`);
       button.addEventListener('click', () => showMeaning(word));
+      const entry = byWord.get(word);
       const note = document.createElement('span');
       note.className = 'ws-found-note';
-      item.append(box, button, note);
+      // The meaning, in the glossary's own words: shown beside the word on hover or focus, and always on the printed sheet.
+      const tip = document.createElement('span');
+      tip.className = 'ws-tip';
+      tip.id = `ws-tip-${word}`;
+      tip.setAttribute('role', 'tooltip');
+      if (entry) {
+        tip.innerHTML = entry.meaningHtml;
+        button.setAttribute('aria-describedby', tip.id);
+        const glossary = document.createElement('a');
+        glossary.className = 'ws-glossary-link';
+        glossary.href = entry.href;
+        glossary.target = '_blank';
+        glossary.rel = 'noopener';
+        glossary.textContent = 'Glossary';
+        glossary.setAttribute('aria-label', `${entry.term} in the glossary (opens in a new window)`);
+        tip.append(' ', glossary);
+      }
+      item.append(box, button, note, tip);
       return item;
     }));
+    clearCelebration(sheetBox);
     meaning.replaceChildren();
     meaning.hidden = true;
     codeBox.textContent = `Puzzle code: ${puzzleCode(next)}. Put this after the # in the page address to make the same puzzle again.`;
