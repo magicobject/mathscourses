@@ -48,4 +48,4 @@ UKMT-style practice by level (Junior / Intermediate / Senior), original question
 Plans and syllabus docs to be written first, in the Further Pure style.
 
 ## P9 — [R9] Entrance-exam book
-[entrance-exam-bridge-plan.md](entrance-exam-bridge-plan.md) (facts to verify against each test's own pages).
+[step-tmua-plan.md](step-tmua-plan.md) (STEP and TMUA; supersedes entrance-exam-bridge-plan.md; stage E0 verifies the tests' facts at source first).
