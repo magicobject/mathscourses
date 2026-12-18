@@ -1,13 +1,16 @@
 import AxeBuilder from '@axe-core/playwright';
 import { test, expect } from './support/fixtures';
 
-// The puzzles under /games/ (docs/starters.md, "Puzzles"): magic square, number pyramid and cross-number. Each runs in the
+// The puzzles under /games/ (docs/starters.md, "Puzzles"): magic square, number pyramid, cross-number, missing digits, code cracker and sudoku. Each runs in the
 // browser, can be checked, hinted and revealed, and asks no other host for anything.
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 const PUZZLES = [
   { id: 'magic-square', heading: 'Magic square puzzle', entry: '.pz-square input' },
   { id: 'number-pyramid', heading: 'Number pyramid puzzle', entry: '.pz-pyramid input' },
   { id: 'cross-number', heading: 'Cross-number puzzle', entry: '.pz-cross input' },
+  { id: 'missing-digits', heading: 'Missing digits puzzle', entry: '.pz-sums input' },
+  { id: 'code-cracker', heading: 'Code cracker puzzle', entry: '.pz-cc-answer input' },
+  { id: 'sudoku', heading: 'Sudoku puzzle', entry: '.pz-sudoku input' },
 ] as const;
 
 async function axeViolations(page: import('@playwright/test').Page) {
@@ -49,7 +52,7 @@ for (const puzzle of PUZZLES) {
     const entries = page.locator(puzzle.entry);
     await page.locator('.pz-reveal').click();
     const right = await entries.first().inputValue();
-    await entries.first().fill(String(Number(right) + 1));
+    await entries.first().fill(String((Number(right) + 1) % 10));
     await page.locator('.pz-check').click();
     await expect(entries.first()).toHaveAttribute('aria-invalid', 'true');
     await expect(page.locator('.pz-wrong')).toHaveCount(1);
@@ -112,7 +115,7 @@ test('number pyramid: the total at the top changes with the level, and magic squ
 
 test('the puzzles are linked from the Games page and listed in the sitemap, and the answer is not in the page before it is asked for', async ({ page, request }) => {
   await page.goto('/games/');
-  for (const name of ['Magic square puzzle', 'Number pyramid puzzle', 'Cross-number puzzle']) await page.getByRole('link', { name }).click().then(() => page.goBack());
+  for (const name of PUZZLES.map((puzzle) => puzzle.heading)) await page.getByRole('link', { name }).click().then(() => page.goBack());
   const sitemap = await (await request.get('/sitemap.xml')).text();
   for (const puzzle of PUZZLES) expect(sitemap).toContain(`/games/${puzzle.id}.html`);
   await page.goto('/games/magic-square.html#medium-9');
@@ -124,3 +127,23 @@ test('the Games page and each puzzle are accessible', async ({ page }) => {
   await page.goto('/games/');
   expect(await axeViolations(page)).toEqual([]);
 });
+
+for (const id of ['missing-digits', 'code-cracker', 'sudoku'] as const) {
+  test(`${id}: a digit typed moves on by one box only (even after New puzzle), and finishing right celebrates`, async ({ page }) => {
+    await page.goto(`/games/${id}.html#easy-12`);
+    await page.locator('.pz-new').click();
+    await page.locator('.pz-new').click();
+    const boxes = page.locator('.pz-sheet input[data-at]');
+    await boxes.first().focus();
+    await page.keyboard.type('1');
+    await expect(boxes.nth(1)).toBeFocused();
+    await page.keyboard.type('x');
+    await expect(boxes.nth(1)).toHaveValue('');
+    // Fill every box with the right answer by asking for hints, then check: the banner appears.
+    const count = await boxes.count();
+    for (let i = 0; i < count; i += 1) await page.locator('.pz-hint').click();
+    await page.locator('.pz-check').click();
+    await expect(page.locator('.pz-status')).toContainText('Well done');
+    await expect(page.locator('[data-celebrate]')).toBeVisible();
+  });
+}

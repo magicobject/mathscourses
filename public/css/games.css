@@ -185,3 +185,35 @@ button:disabled.cd-tile,.cd-over .cd-key:disabled{cursor:not-allowed;}
 /* The Name and Date line is for the printed sheet only. */
 .ws-name{display:none;}
 @media print{.ws-name{display:block;}}
+
+/* Missing digits, code cracker and sudoku (one-digit boxes). Colours are the same pairings as the bricks and the cross-number: ink and navy on white or paper-dim. */
+.pz-sums{display:flex;flex-wrap:wrap;gap:28px 40px;margin:10px 0;}
+.pz-sum{display:grid;grid-template-columns:1.2em repeat(var(--pz-width),52px);gap:4px;font-size:1.6rem;color:var(--ink);}
+.pz-sum-row{display:contents;}
+.pz-op{display:flex;align-items:center;justify-content:center;font-weight:700;}
+.pz-digit{display:flex;align-items:center;justify-content:center;width:52px;height:56px;background:var(--paper-dim);border:2px solid var(--navy-mid);border-radius:6px;box-sizing:border-box;}
+.pz-digit input{width:100%;height:100%;border:0;background:transparent;box-sizing:border-box;min-width:0;}
+.pz-digit input.pz-wrong{border:3px dashed #8a1f11;}
+.pz-rule{grid-column:1 / -1;border-top:3px solid var(--navy);margin:2px 0;}
+.pz-cc-clues{list-style:none;padding:0;margin:0 0 10px;display:grid;gap:10px;}
+.pz-cc-clues li{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;color:var(--ink);font-size:1.05rem;}
+.pz-cc-guess{display:inline-flex;gap:4px;}
+.pz-cc-guess span{display:flex;align-items:center;justify-content:center;width:40px;height:44px;background:var(--paper-dim);border:2px solid var(--navy-mid);border-radius:6px;font-size:1.4rem;font-weight:800;color:var(--navy);box-sizing:border-box;}
+.pz-cc-answer{display:flex;gap:6px;flex-wrap:wrap;}
+.pz-cc-answer input{width:52px;height:56px;box-sizing:border-box;}
+.pz-cc-answer input.pz-wrong{border:3px dashed #8a1f11;}
+.pz-sudoku{border-collapse:collapse;width:100%;max-width:450px;table-layout:fixed;margin:10px auto;border:3px solid var(--navy);}
+.pz-sudoku td{aspect-ratio:1;border:1px solid var(--navy-mid);padding:0;text-align:center;background:var(--white);font-size:clamp(1.1rem,5vw,1.6rem);}
+.pz-sudoku td.pz-box-right{border-right:3px solid var(--navy);}
+.pz-sudoku td.pz-box-bottom{border-bottom:3px solid var(--navy);}
+.pz-sudoku td input{width:100%;height:100%;border:0;border-radius:0;background:transparent;box-sizing:border-box;min-width:0;min-height:0;font-size:inherit;padding:0;}
+.pz-sudoku td input.pz-wrong{border:3px dashed #8a1f11;}
+@media (max-width:480px){
+  .pz-sum{grid-template-columns:1em repeat(var(--pz-width),40px);font-size:1.3rem;}
+  .pz-digit{width:40px;height:48px;}
+  .pz-cc-guess span{width:34px;height:40px;}
+}
+@media print{
+  .pz-digit,.pz-cc-guess span,.pz-sudoku td{border-color:#000;color:#000;background:none;}
+  .pz-sudoku,.pz-sudoku td.pz-box-right,.pz-sudoku td.pz-box-bottom,.pz-rule{border-color:#000;}
+}
