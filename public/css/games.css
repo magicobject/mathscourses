@@ -39,10 +39,10 @@
 .ws-grid{border-collapse:collapse;margin:10px auto;width:100%;max-width:520px;table-layout:fixed;font-family:ui-monospace,Consolas,Menlo,monospace;}
 .ws-grid td{text-align:center;font-size:clamp(.65rem,3.6vw,1.25rem);line-height:1;font-weight:700;color:var(--ink);border:1px solid var(--line);padding:.45em 0;}
 .ws-grid td.ws-answer{background:var(--navy-mid);color:var(--white);}
-.ws-words{list-style:none;padding:0;margin:0;columns:3 160px;}
+.ws-words{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));column-gap:1.5rem;position:relative;z-index:2;}
 .ws-words li{break-inside:avoid;padding:3px 0;color:var(--ink);font-size:1.1rem;}
 .ws-words input{width:20px;height:20px;vertical-align:middle;margin-right:4px;}
-.ws-code{color:var(--ink-soft);font-size:.9rem;}
+.ws-code{color:var(--ink-soft);font-size:.9rem;position:relative;z-index:0;}
 
 /* Printing a word search: only the sheet, in black on white. */
 @media print{
@@ -51,7 +51,7 @@
   .ws-grid{max-width:none;}
   .ws-grid td{font-size:15pt;border:1px solid #000;color:#000;}
   .ws-grid td.ws-answer{background:#ccc;color:#000;}
-  .ws-words{columns:3;}
+  .ws-words{display:block;columns:3;}
   .ws-words li,.ws-name{color:#000;}
   .ws-code{color:#000;}
 }
@@ -90,7 +90,7 @@
 .pz-status{font-weight:700;color:var(--navy);min-height:1.6em;margin:.2em 0 .6em;}
 .pz-sheet{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px;box-shadow:var(--shadow);}
 .pz-howto,.pz-note{color:var(--ink);font-size:1.05rem;margin:.4em 0 1em;}
-.pz-code{color:var(--ink-soft);font-size:.9rem;margin-top:1em;}
+.pz-code{color:var(--ink-soft);font-size:.9rem;margin-top:1em;position:relative;z-index:0;}
 .pz-sheet input[type="text"]{font:inherit;font-size:1.3rem;font-weight:700;text-align:center;color:var(--ink);background:var(--white);border:2px solid var(--navy-mid);border-radius:6px;min-height:44px;min-width:44px;}
 .pz-sheet input.pz-wrong{border:3px dashed #8a1f11;background:#fdf1ee;}
 .pz-sheet input:focus{outline:3px solid var(--navy);outline-offset:1px;}
