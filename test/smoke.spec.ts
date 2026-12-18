@@ -17,6 +17,8 @@ function watchForTrouble(page: Page): string[] {
   page.on('pageerror', (error) => trouble.push(`script error: ${error.message}`));
   page.on('console', (message) => { if (message.type() === 'error') trouble.push(`console error: ${message.text()}`); });
   page.on('response', (response) => { if (isOurs(response.url()) && response.status() >= 400) trouble.push(`${response.status()} for ${new URL(response.url()).pathname}`); });
+  // a file that never arrives at all; a request the page itself gave up (a reload, say) is not trouble
+  page.on('requestfailed', (request) => { if (isOurs(request.url()) && !/ERR_ABORTED/.test(request.failure()?.errorText ?? '')) trouble.push(`failed to load ${new URL(request.url()).pathname}`); });
   page.on('request', (request) => { if (/^https?:/.test(request.url()) && !isOurs(request.url())) trouble.push(`a request to another site: ${new URL(request.url()).hostname}`); });
   return trouble;
 }
@@ -82,6 +84,31 @@ for (const smokeSet of SMOKE_SETS) {
     });
   }
 
+  if (smokeSet.topic) {
+    const topic = smokeSet.topic;
+    test(`${topic} marks a multiple-choice question: options are tried until one is right`, SMOKE, async ({ page }) => {
+      const trouble = watchForTrouble(page);
+      await page.goto(topic);
+      const question = page.locator('.q[data-type="mc"]').first();
+      const options = question.locator('.mc-option');
+      const optionCount = await options.count();
+      expect(optionCount, 'the question has options to choose from').toBeGreaterThan(1);
+      for (let index = 0; index < optionCount && (await question.locator('.mc-option.is-right').count()) === 0; index += 1) {
+        await options.nth(index).click();
+        await expect(options.nth(index)).toHaveClass(/is-right|is-wrong/);
+      }
+      await expect(question.locator('.mc-option.is-right')).toHaveCount(1);
+      await expect(question).toHaveClass(/q-correct/);
+      expect(trouble, topic).toEqual([]);
+    });
+
+    test(`${topic} fits a 320px wide screen without scrolling sideways`, SMOKE, async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 640 });
+      await page.goto(topic);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+    });
+  }
+
   if (smokeSet.searchFor) {
     const { home, searchFor } = smokeSet;
     test(`${home} search finds something for "${searchFor}"`, SMOKE, async ({ page }) => {
@@ -92,3 +119,22 @@ for (const smokeSet of SMOKE_SETS) {
     });
   }
 }
+
+// The starters and the games do their work after a click, which a page that merely loads does not show.
+test('/starters/ picks a random starter and shows it', SMOKE, async ({ page }) => {
+  const trouble = watchForTrouble(page);
+  await page.goto('/starters/');
+  await page.getByRole('button', { name: 'Random starter' }).click();
+  await expect(page).toHaveURL(/\/starters\/\d+(\.html)?$/);
+  await expect(page.locator('h1')).toBeVisible();
+  expect(trouble).toEqual([]);
+});
+
+test('/games/target-number.html starts a round: a target and a countdown appear', SMOKE, async ({ page }) => {
+  const trouble = watchForTrouble(page);
+  await page.goto('/games/target-number.html');
+  await page.getByRole('button', { name: 'Start' }).click();
+  await expect(page.locator('.cd-target')).toHaveText(/^\d+$/);
+  await expect(page.locator('.cd-seconds')).toHaveText(/^\d+$/);
+  expect(trouble).toEqual([]);
+});

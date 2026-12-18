@@ -75,17 +75,23 @@ The comparison is for the CI gate only. `npm run test:changed` on a laptop still
 
 ## The smoke set
 
-A smoke test answers one question: after a change somewhere else, does this application still work at all? It is broad and shallow, and it takes about half a minute for the whole site.
+A smoke test answers one question: after a change somewhere else, does this application still work at all? It is broad and shallow, and it takes a minute or two for the whole site.
 
-`test/smoke.spec.ts` checks one page of each **kind** for each application (the list is `test/support/smoke-pages.mjs`): the home page, a topic page, the glossary, a teacher answer key, and any page only that course has, such as the exam boards page or the statistical tables. Each kind is built by different code, so one of each catches more than several of the same.
+`test/smoke.spec.ts` checks one page of each **kind** for each application (the list is `test/support/smoke-pages.mjs`): the home page, a topic page, and whichever of the others that application has: a glossary, a teacher answer key, and pages only that course has, such as the exam boards page or the statistical tables. Each kind is built by different code, so one of each catches more than several of the same.
 
-For every page: it loads, has one main heading, raises no script or console error, no request fails, and nothing is fetched from another site.
+For every page: it loads, has one main heading, raises no script or console error, none of its own files is missing or fails to load, and nothing is fetched from another site.
 
 For each course as well:
 
 - the home page and the topic page pass the accessibility check;
-- on the topic page a question marks a wrong answer as wrong and the right answer as right, a clue opens, and the progress is still there after a reload;
+- on the topic page a typed-answer question marks a wrong answer as wrong and the right answer as right, a clue opens, and the progress is still there after a reload;
+- a multiple-choice question on the same page marks its options and is solved;
+- the topic page fits a 320px wide screen without scrolling sideways;
 - the search box on the home page finds something.
+
+The starters pick a random starter, and the Target Number game starts a round.
+
+**What the smoke set does not check** (an independent tester's list, 18 Dec 2026): KS2's stickers, counters and "put in order" questions; the Listen control; the calculator; printing; dark mode; reduced motion; the other games. Each application's own tests cover these.
 
 Every smoke test is tagged `@smoke`, so the set can be run on its own: `npx playwright test --grep @smoke`. It also runs as part of the whole suite. A new course must be given a smoke set (`test-unit/smoke-pages.test.mjs` fails until it has one).
 

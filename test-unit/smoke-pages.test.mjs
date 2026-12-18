@@ -39,7 +39,7 @@ test("the CI gate ties each course's smoke tests to that course by the page in t
 
 test('every smoke test is tagged @smoke, so the set can be run on its own', () => {
   const specText = readFileSync('test/smoke.spec.ts', 'utf8');
-  const tests = [...specText.matchAll(/\btest\(`[^`]*`, ([A-Za-z{][^,]*),/g)].map((found) => found[1]);
-  assert.ok(tests.length >= 4, 'the spec has its four kinds of test');
+  const tests = [...specText.matchAll(/\btest\((?:`[^`]*`|'[^']*'), ([A-Za-z{][^,]*),/g)].map((found) => found[1]);
+  assert.ok(tests.length >= 8, 'the spec has its kinds of test');
   for (const secondArgument of tests) assert.equal(secondArgument, 'SMOKE');
 });
