@@ -53,11 +53,13 @@ jobs:
     # Every branch of this repo is tested, whatever its name (PR 220, a fix/ branch, once merged with every check skipped).
     if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     outputs:
       course: ${{ steps.scope.outputs.course }}
-      playwright: ${{ steps.scope.outputs.playwright }}
-      shards: ${{ steps.scope.outputs.shards }}
+      # The comparison of the built site (below) narrows "all" when it can; otherwise the names of the files decide.
+      playwright: ${{ steps.compare.outputs.playwright || steps.scope.outputs.playwright }}
+      shards: ${{ steps.compare.outputs.shards || steps.scope.outputs.shards }}
+      selection: ${{ steps.compare.outputs.selection }}
       main_sha: ${{ steps.main.outputs.sha }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -94,6 +96,49 @@ jobs:
           fi
           echo "sha=$main_sha" >> "$GITHUB_OUTPUT"
 
+      # When the names of the changed files say "run everything", look at what the change does to the built site
+      # (owner decision, 18 Dec 2026). The site is a set of applications: each course, the starters, the games, the
+      # main pages (scripts/site-apps.mjs). The PR and main are both built, and every file of the two is compared.
+      # A page that is byte for byte the same as main's, and loads only files that are the same, cannot behave
+      # differently, so only the applications with a changed page (or a page that loads a changed file) are tested.
+      # A change the built site cannot show (the Worker, packages, the test tools, this workflow) still runs everything.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: steps.scope.outputs.playwright == 'all'
+        with:
+          cache: npm
+
+      - if: steps.scope.outputs.playwright == 'all'
+        run: npm ci
+
+      - name: Build this PR (with main merged in) and main, and compare the two sites
+        id: compare
+        if: steps.scope.outputs.playwright == 'all'
+        # If the comparison itself breaks, nothing is narrowed: its outputs stay empty and every test runs. They are
+        # written only by its last command, so a half-finished comparison can never choose the tests.
+        continue-on-error: true
+        env:
+          MAIN_SHA: ${{ steps.main.outputs.sha }}
+          # The same build id for both, so the ?v= on every stylesheet and script link is the same.
+          WM_BUILD_ID: compare
+        run: |
+          set -euo pipefail
+          git -c user.name=gate -c user.email=gate@invalid merge --no-commit --no-ff "$MAIN_SHA"
+          # --no-renames: a moved file counts under its old name too (one moved out of worker/ still runs everything).
+          git diff --name-only --no-renames "$MAIN_SHA" > "$RUNNER_TEMP/changed-from-main.txt"
+          node scripts/build.mjs
+          node scripts/built-site-snapshot.mjs public "$RUNNER_TEMP/site-of-pr.json"
+          PLAYWRIGHT_JSON_OUTPUT_NAME="$RUNNER_TEMP/every-test.json" npx playwright test --list --reporter=json > /dev/null
+          # main, in a folder of its own, built with the packages already installed. If main cannot be built this way
+          # (the PR changes the packages, say), nothing is narrowed: the outputs stay empty and everything runs.
+          git worktree add --detach "$RUNNER_TEMP/main" "$MAIN_SHA"
+          ln -s "$PWD/node_modules" "$RUNNER_TEMP/main/node_modules"
+          if ! (cd "$RUNNER_TEMP/main" && node scripts/build.mjs); then
+            echo "::warning::main could not be built for the comparison; running every test."
+            exit 0
+          fi
+          node scripts/built-site-snapshot.mjs "$RUNNER_TEMP/main/public" "$RUNNER_TEMP/site-of-main.json"
+          node scripts/affected-apps.mjs "$RUNNER_TEMP/site-of-main.json" "$RUNNER_TEMP/site-of-pr.json" "$RUNNER_TEMP/changed-from-main.txt" "$RUNNER_TEMP/every-test.json" | tee -a "$GITHUB_OUTPUT"
+
   # The browser tests, shared between up to twelve machines that run at the same time (the whole suite outgrew one
   # 20-minute job in Dec 2026, then four shards, then eight: each time one shard ran past 45 minutes with every test
   # passing).
@@ -101,7 +146,8 @@ jobs:
   # tests are far from equal, so one machine took 3 minutes and another 26, and a PR waits for the slowest. Now each
   # machine lists the tests in scope and takes its share by how long they take (scripts/shard-plan.mjs, from the
   # timings in test/support/shard-weights.json), then checks that every test it was given ran.
-  # How many machines is the scope's decision (scripts/test-scope.mjs): twelve, or one for the main site's simple pages.
+  # How many machines is the scope's decision: twelve, one for the main site's simple pages (scripts/test-scope.mjs),
+  # or as many as the affected applications' tests need (scripts/affected-apps.mjs).
   # Each machine tests the PR as it will be once merged: its own commit with the latest main merged in.
   tests:
     needs: scope
@@ -147,6 +193,8 @@ jobs:
         id: plan
         env:
           SCOPE: ${{ needs.scope.outputs.playwright }}
+          # The applications the comparison chose, if it made a choice: shard-plan keeps only their tests.
+          TEST_SELECTION: ${{ needs.scope.outputs.selection }}
           SHARD: ${{ matrix.shard }}
           SHARDS: ${{ strategy.job-total }}
         run: |

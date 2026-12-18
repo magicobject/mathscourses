@@ -8,7 +8,7 @@ A rule on `main` (the ruleset "main: gate must pass") means nothing reaches `mai
 
 | Step | What it does | About how long |
 |---|---|---|
-| `scope` | Lists the files the PR changes and decides which browser tests they need (see "Scopes"). It also checks that the PR can merge into `main`. If the PR conflicts with `main`, it stops here and no tests run. | under 1 minute |
+| `scope` | Lists the files the PR changes and decides which browser tests they need (see "Scopes"). It also checks that the PR can merge into `main`. If the PR conflicts with `main`, it stops here and no tests run. When the file names alone would mean "everything", it builds the PR and `main` and compares them (see "Applications"). | under 1 minute, or about 4 when it compares |
 | `unit-and-audit` | Builds the site, runs the unit tests, the type check and the security audit (`npm audit --omit=dev`). These always run, whatever the scope. | 2 minutes |
 | `tests (1)` to `tests (12)` | The browser tests, shared between up to twelve machines that run at the same time. Each machine installs the tools, builds the site, works out its share, runs it, and checks that every test in its share ran. | a few minutes to about 15 each |
 | `gate` | Waits for everything above, then decides: merge, or hold with a note saying why. This is the check that `main` requires. | under 1 minute |
@@ -34,6 +34,44 @@ Nothing is pushed by this merge; it exists only on the test machine.
 | Anything shared (stylesheets, the book scripts, templates, build scripts) or a mixture | Everything: about 8,000 tests | 12 |
 
 A "simple page" is a top-level page that no course test names. The home page, the 404 page, the privacy page and the contact page are never simple: many tests read the first two, and the last two are tied to the contact form, where any change runs everything.
+
+## Applications: narrowing "everything" by comparing the built site
+
+The last row of that table used to be where most PRs ended up. Since 18 Dec 2026 (the owner's decision) the gate takes one more look before it runs everything.
+
+The site is treated as a set of **applications**: each of the nine courses, the lesson starters, the games, and the main site's own pages. The one list is `scripts/site-apps.mjs`.
+
+When the file names say "everything", the `scope` step:
+
+1. builds the PR (with `main` merged in) and builds `main`, both with the same build id;
+2. takes a fingerprint of every built file in each (`scripts/built-site-snapshot.mjs`), and notes which stylesheets, scripts and images each page loads;
+3. compares the two (`scripts/affected-apps.mjs`).
+
+A page that is byte for byte the same as `main`'s, and loads only files that are the same as `main`'s, cannot behave differently. So only the applications with a changed page, or a page that loads a changed file, are **affected**, and only their tests run. The number of machines follows the time those tests take, from one to twelve.
+
+Which tests belong to an application:
+
+- a test file named for it (`further-…` is Further Pure's, `fstats-…` is Further Statistics');
+- a test file that names its folder (a Further Pure test that checks a link into `/courses/a-level/` also runs when A-level changes);
+- a test whose title names one of its pages (this is how the one accessibility check of every book is split);
+- for the main site, the tests tagged `@site-links`, and any test file that names a main-site page, the Courses page or the sitemap.
+
+Test files about no application in particular (the printables, the contact form) run whenever any application is affected.
+
+Two kinds of shared file get their own rule:
+
+- **A stylesheet or script that no page loads** affects no application. Its unit tests still run.
+- **The narration recordings** (`public/audio/book/`) are fetched by a script when a page asks, so the comparison cannot see which pages use them. A change to any of them runs every test file that names the recordings.
+
+Some changes cannot show in the built site, so they still run everything: the Worker, the packages, the test tools, this workflow, the security headers, and anything belonging to the contact form, the feedback box or the privacy page. So does any other changed shared file that no page is seen to load (an image, for example).
+
+If the comparison itself fails (main cannot be built, say), nothing is narrowed and every test runs.
+
+The `scope` step's log says what it found, for example: "3 built file(s) differ from main's", then the applications, the number of tests and the number of machines.
+
+**What this does not catch.** A test in one application that depends on another application's page without naming its folder anywhere in the test file. Naming the folder (or, for the main site, the page) is what ties them together. `test-unit/affected-apps.test.mjs` checks the cases found so far: a test file that reads a course page's source, and the test files an independent review found reading another application's pages. A source file that changes without changing anything built runs only its own application's tests, by the folder it is kept in; shared source kept outside any course's folder (the GCSE topic list, for one) then runs only the test files about no application.
+
+The comparison is for the CI gate only. `npm run test:changed` on a laptop still goes by file names.
 
 ## How the tests are shared between machines
 
