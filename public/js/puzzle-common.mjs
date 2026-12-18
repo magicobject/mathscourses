@@ -2,6 +2,7 @@
 // seed, and the page wiring (level, new puzzle, check, hint, show the answer, print, and the puzzle code in the address).
 // A puzzle's code is its level and a number, such as "medium-48213", so a teacher can make the same puzzle again.
 // Nothing is stored or sent anywhere.
+import { celebrate, clearCelebration } from './celebrate.mjs';
 export { seededRandom } from './word-search-logic.mjs';
 
 export const LEVEL_IDS = /** @type {const} */ (['easy', 'medium', 'hard']);
@@ -92,7 +93,7 @@ export function need(root, selector) {
  * @property {(puzzle: P, ui: PuzzleUi) => string} [hint] gives one hint and returns the message to show
  * @property {(puzzle: P, ui: PuzzleUi) => string} reveal shows the answer and returns the message to show
  */
-/** @typedef {{ game: Element, sheet: HTMLElement, say: (text: string) => void }} PuzzleUi */
+/** @typedef {{ game: Element, sheet: HTMLElement, say: (text: string) => void, celebrate: (message: string) => void }} PuzzleUi */
 
 /**
  * Wires a puzzle page: the level menu, New puzzle, Check, Hint, Show the answer and Print buttons, the status line and the
@@ -107,13 +108,27 @@ export function setUpPuzzlePage(handlers) {
   const status = need(game, '.pz-status');
   const codeBox = need(game, '.pz-code');
   /** @type {PuzzleUi} */
-  const ui = { game, sheet, say: (text) => { status.textContent = text; } };
+  let soundOn = true;
+  let answerShown = false; // a revealed answer is not worth a celebration
+  const ui = {
+    game, sheet,
+    say: (text) => { status.textContent = text; },
+    celebrate: (message) => { if (!answerShown) celebrate({ host: sheet.parentElement ?? sheet, message, soundOn }); },
+  };
+  const soundButton = game.querySelector('.pz-sound');
+  soundButton?.addEventListener('click', () => {
+    soundOn = !soundOn;
+    soundButton.setAttribute('aria-pressed', String(!soundOn));
+    soundButton.textContent = soundOn ? 'Sound on' : 'Sound off';
+  });
   /** @type {P | null} */ let puzzle = null;
   /** @type {{ level: Level, seed: number } | null} */ let current = null;
 
   const open = (/** @type {Level} */ level, /** @type {number} */ seed) => {
     current = { level, seed };
     puzzle = handlers.build(level, seed);
+    answerShown = false;
+    clearCelebration(sheet.parentElement ?? sheet);
     sheet.replaceChildren();
     handlers.show(puzzle, ui);
     levelSelect.value = level;
@@ -134,7 +149,7 @@ export function setUpPuzzlePage(handlers) {
   };
   wire('.pz-check', handlers.check);
   wire('.pz-hint', handlers.hint);
-  wire('.pz-reveal', handlers.reveal);
+  wire('.pz-reveal', handlers.reveal && ((p, u) => { answerShown = true; return handlers.reveal(p, u); }));
   need(game, '.pz-new').addEventListener('click', make);
   game.querySelector('.pz-print')?.addEventListener('click', () => window.print());
   levelSelect.addEventListener('change', make);
