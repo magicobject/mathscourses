@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { test, expect } from './support/fixtures';
 
-// The puzzles under /games/ (docs/starters.md, "Puzzles"): magic square, number pyramid, cross-number, missing digits, code cracker and sudoku. Each runs in the
+// The puzzles under /games/ (docs/starters.md, "Puzzles"): magic square, number pyramid, cross-number, missing digits, code cracker, sudoku, reading scales and the logic puzzle. Each runs in the
 // browser, can be checked, hinted and revealed, and asks no other host for anything.
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 const PUZZLES = [
@@ -11,6 +11,7 @@ const PUZZLES = [
   { id: 'missing-digits', heading: 'Missing digits puzzle', entry: '.pz-sums input' },
   { id: 'code-cracker', heading: 'Code cracker puzzle', entry: '.pz-cc-answer input' },
   { id: 'sudoku', heading: 'Sudoku puzzle', entry: '.pz-sudoku input' },
+  { id: 'reading-scales', heading: 'Reading scales puzzle', entry: '.pz-scales input' },
 ] as const;
 
 async function axeViolations(page: import('@playwright/test').Page) {
@@ -147,3 +148,72 @@ for (const id of ['missing-digits', 'code-cracker', 'sudoku'] as const) {
     await expect(page.locator('[data-celebrate]')).toBeVisible();
   });
 }
+
+test('logic puzzle: choose from lists, a wrong choice is marked, hints and the answer work, and the puzzle code in the address makes the same puzzle', async ({ page }) => {
+  await page.goto('/games/logic-puzzle.html#medium-31');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Logic puzzle');
+  await expect(page.locator('.pz-code')).toContainText('medium-31');
+  expect(await page.locator('.pz-logic-clues li').count()).toBeGreaterThan(3);
+  expect(await page.locator('.pz-logic select').count()).toBe(8);
+  const first = await page.locator('.pz-sheet').innerHTML();
+  await page.reload();
+  expect(await page.locator('.pz-sheet').innerHTML()).toBe(first);
+  await page.locator('.pz-hint').click();
+  await expect(page.locator('.pz-status')).toContainText('Here is one for you');
+  await page.locator('.pz-reveal').click();
+  await expect(page.locator('.pz-status')).toContainText('Here is the answer');
+  await page.locator('.pz-check').click();
+  await expect(page.locator('.pz-status')).toContainText('Well done');
+  await expect(page.locator('[data-celebrate]')).toHaveCount(0); // a shown answer is not celebrated
+  const select = page.locator('.pz-logic select').first();
+  const right = await select.inputValue();
+  await select.selectOption(String((Number(right) + 1) % 4));
+  await page.locator('.pz-check').click();
+  await expect(select).toHaveAttribute('aria-invalid', 'true');
+  await expect(page.locator('.pz-wrong')).toHaveCount(1);
+});
+
+test('logic puzzle: finishing it right with the hints celebrates', async ({ page }) => {
+  await page.goto('/games/logic-puzzle.html#easy-5');
+  const count = await page.locator('.pz-logic select').count();
+  for (let i = 0; i < count; i += 1) await page.locator('.pz-hint').click();
+  await page.locator('.pz-check').click();
+  await expect(page.locator('[data-celebrate]')).toBeVisible();
+});
+
+test('logic puzzle: makes no request to another site and is accessible at three levels and at 320px', async ({ page }) => {
+  const outside: string[] = [];
+  page.on('request', (request) => { if (!request.url().startsWith('http://127.0.0.1') && !request.url().startsWith('http://localhost') && !request.url().startsWith('data:')) outside.push(request.url()); });
+  for (const level of ['easy', 'medium', 'hard']) {
+    await page.goto(`/games/logic-puzzle.html#${level}-77`);
+    expect(await axeViolations(page), level).toEqual([]);
+  }
+  await page.locator('.pz-logic select').first().selectOption('1');
+  await page.locator('.pz-check').click();
+  expect(await axeViolations(page), 'after checking').toEqual([]);
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.goto('/games/logic-puzzle.html#hard-77');
+  expect(await axeViolations(page), '320px').toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+  expect(outside).toEqual([]);
+});
+
+test('reading scales: the number line is drawn with its ends labelled and the page does not say where the arrow points', async ({ page }) => {
+  await page.goto('/games/reading-scales.html#easy-9');
+  await expect(page.locator('.pz-scale-svg')).toHaveCount(5);
+  const label = await page.locator('.pz-scale-svg').first().getAttribute('aria-label');
+  expect(label).toMatch(/^A number line from .+ to .+ with \d+ equal divisions, and an arrow pointing at one of the marks\.$/);
+  await page.locator('.pz-scales input').first().fill('−0.5'); // a typed minus sign is accepted
+  await page.locator('.pz-check').click();
+  await expect(page.locator('.pz-status')).not.toHaveText('');
+});
+
+test('the logic puzzle and reading scales are in the sitemap and linked from the Games page', async ({ page, request }) => {
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  await page.goto('/games/');
+  for (const [id, name] of [['logic-puzzle', 'Logic puzzle'], ['reading-scales', 'Reading scales puzzle']]) {
+    expect(sitemap).toContain(`/games/${id}.html`);
+    await page.getByRole('link', { name }).click();
+    await page.goBack();
+  }
+});

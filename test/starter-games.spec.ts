@@ -42,7 +42,7 @@ test('the Teachers page links to the games, the Games page links to each game an
   await page.goto('/teachers.html');
   await page.getByRole('link', { name: /See the games and puzzles/ }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Maths games and puzzles');
-  await expect(page.locator('.st-card')).toHaveCount(8);
+  await expect(page.locator('.st-card')).toHaveCount(10);
   await expect(page.getByRole('link', { name: 'Teachers', exact: true }).last()).toHaveAttribute('href', '../teachers.html');
   await page.getByRole('link', { name: 'Target Number game' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Target Number game');
