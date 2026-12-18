@@ -33,6 +33,7 @@ test('the checker reports each kind of mistake', () => {
   assert.match(problemsWith([{ ...stages[0], topics: ['a', 'b', 'c'] }, { ...stages[1], topics: ['d'] }]), /c is in a stage of another part/);
   assert.match(problemsWith([{ ...stages[1], topics: ['c'] }, { ...stages[0], topics: ['a', 'b'] }, { id: 's3', group: 2, title: 'T', outcome, topics: ['d'], terms: words }]), /earlier group|needs .* later stage/);
   assert.match(problemsWith([{ ...stages[0], terms: ['one', 'two'] }, stages[1]]), /too few words/);
+  assert.deepEqual(checkStages({ ...book, stages: [{ ...stages[0], terms: [] }, { ...stages[1], terms: [] }] }), [], 'a book with no glossary yet may show no words');
   assert.match(problemsWith([{ ...stages[0], terms: ['one', 'one', 'two', 'three'] }, stages[1]]), /repeats a word/);
   assert.match(problemsWith([{ ...stages[0], terms: ['one', 'two', 'three', 'nope'] }, stages[1]]), /"nope" is not a glossary term/);
   assert.match(problemsWith([{ ...stages[0], outcome: 'Short.' }, stages[1]]), /no real outcome/);
@@ -62,4 +63,10 @@ test('words are lower-cased without a bracket, and a name keeps its capital', ()
 
 test('a route with a problem fails the build loudly', () => {
   assert.throws(() => renderRoute(topics, glossaryById, [stages[0]], { groups, groupField: 'part' }), /route stages: .*c is in no stage/);
+});
+
+test('a stage with no words has no "Words you will meet" line, and the others keep theirs', () => {
+  const html = renderRoute(topics, glossaryById, [{ ...stages[0], terms: [] }, stages[1]], { groups, groupField: 'part' });
+  assert.equal(html.split('Words you will meet').length - 1, 1);
+  assert.ok(html.includes('Second') && html.includes('First'), 'both stages still render');
 });
