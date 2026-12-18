@@ -4,6 +4,7 @@
 // axe check of a Further Pure page takes ten seconds, a footer check under one): on 17 Dec 2026 one twelfth ran for
 // 3 minutes and another for 26, and a PR waits for the slowest.
 //
+// With TEST_SELECTION set (the gate's choice of applications, from scripts/affected-apps.mjs) only those tests are shared out.
 // As a command: `node scripts/shard-plan.mjs <list-file> <shard> <shards> [<count-file>]` prints that shard's tests, in
 // the form `playwright test --test-list=<file>` reads, and writes how many tests that is to <count-file>, so the gate
 // can check afterwards that exactly that many ran (scripts/shard-ran-all.mjs). <list-file> is the report of `playwright test [filters] --list --reporter=json`.
@@ -15,6 +16,7 @@
 // middle weight, so a new spec needs no entry.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
+import { readSpecTextFromDisk, testsFor } from './site-apps.mjs';
 
 /**
  * The tests in Playwright's JSON listing, one entry per test-list line. A line names the project, the file the test is
@@ -26,7 +28,9 @@ import { pathToFileURL } from 'node:url';
  *     specs it comes from (`specFilesToLoad`), and testListFor adds a line for each.
  * The timings are kept by the file a test is written in too, so that file is also the key for its weight.
  * @param {{ suites: object[] }} listing the report of `playwright test --list --reporter=json`
- * @returns {{ line: string, writtenInFile: string, specFilesToLoad: string[], testCount: number }[]}
+ * Each entry also carries what scripts/affected-apps.mjs chooses tests by: `titlePath` (the describe blocks and the
+ * title, joined) and `tags`.
+ * @returns {{ line: string, writtenInFile: string, specFilesToLoad: string[], testCount: number, titlePath: string, tags: string[] }[]}
  */
 export function parseListedTests(listing) {
   const entryByLine = new Map();
@@ -34,7 +38,11 @@ export function parseListedTests(listing) {
     for (const spec of suite.specs ?? []) for (const test of spec.tests) {
       const writtenInFile = spec.file.replace(/\\/g, '/');
       const line = [`[${test.projectName}]`, writtenInFile, ...describeTitles, spec.title].join(' › ');
-      const entry = entryByLine.get(line) ?? { line, writtenInFile, specFilesToLoad: [], testCount: 0 };
+      const entry = entryByLine.get(line) ?? { line, writtenInFile, specFilesToLoad: [], testCount: 0, titlePath: [...describeTitles, spec.title].join(' › '), tags: [] };
+      for (const tag of spec.tags ?? []) {
+        const withAt = tag.startsWith('@') ? tag : `@${tag}`;
+        if (!entry.tags.includes(withAt)) entry.tags.push(withAt);
+      }
       entry.testCount += 1;
       if (specFile !== writtenInFile && !entry.specFilesToLoad.includes(specFile)) entry.specFilesToLoad.push(specFile);
       entryByLine.set(line, entry);
@@ -91,11 +99,17 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
     console.error('usage: node scripts/shard-plan.mjs <list-file> <shard> <shards> [<file to write the number of tests to>]');
     process.exit(2);
   }
-  const listedTests = parseListedTests(JSON.parse(readFileSync(listPath, 'utf8')));
-  if (listedTests.length === 0) {
+  const everyListedTest = parseListedTests(JSON.parse(readFileSync(listPath, 'utf8')));
+  if (everyListedTest.length === 0) {
     // No tests at all means the list could not be made (a spec that fails to load, say): stop, do not pass an empty shard.
     console.error(`shard-plan: no tests found in ${listPath}.`);
     process.exit(1);
+  }
+  // TEST_SELECTION is the gate's choice of applications (the `selection=` line of scripts/affected-apps.mjs), when it
+  // made one: every machine keeps the same tests from the same list, then shares them out.
+  let listedTests = everyListedTest;
+  if (process.env.TEST_SELECTION) {
+    listedTests = testsFor(everyListedTest, JSON.parse(process.env.TEST_SELECTION), readSpecTextFromDisk);
   }
   const weights = JSON.parse(readFileSync(new URL('../test/support/shard-weights.json', import.meta.url), 'utf8'));
   const shards = planShards(listedTests, weights.msPerTest, shardCount);

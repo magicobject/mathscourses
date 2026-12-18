@@ -86,6 +86,20 @@ describe('claude-pr-automerge.yml', () => {
     assert.doesNotMatch(tests, /--shard=/, 'Playwright\'s own split by count is not used');
   });
 
+  test('when the file names say "everything", scope compares the built PR with built main and hands the choice of applications to every test machine', () => {
+    const scope = jobText('scope');
+    assert.match(scope, /id: compare\n\s+if: steps\.scope\.outputs\.playwright == 'all'/);
+    assert.match(scope, /WM_BUILD_ID: compare/, 'both builds use one build id, or every page would differ');
+    assert.match(scope, /merge --no-commit --no-ff "\$MAIN_SHA"/, 'the PR is compared as it will be once merged');
+    assert.match(scope, /node scripts\/built-site-snapshot\.mjs public /);
+    assert.match(scope, /node scripts\/built-site-snapshot\.mjs "\$RUNNER_TEMP\/main\/public" /);
+    assert.match(scope, /node scripts\/affected-apps\.mjs [^\n]*\| tee -a "\$GITHUB_OUTPUT"/);
+    // no choice made (main could not be built, or the step did not run) falls back to what the file names said
+    assert.match(scope, /playwright: \$\{\{ steps\.compare\.outputs\.playwright \|\| steps\.scope\.outputs\.playwright \}\}/);
+    assert.match(scope, /shards: \$\{\{ steps\.compare\.outputs\.shards \|\| steps\.scope\.outputs\.shards \}\}/);
+    assert.match(jobText('tests'), /TEST_SELECTION: \$\{\{ needs\.scope\.outputs\.selection \}\}/);
+  });
+
   test('the gate still waits for scope, the browser tests and the unit tests, and is never skipped', () => {
     const gate = jobText('gate');
     assert.match(gate, /needs: \[scope, tests, unit-and-audit\]/);
