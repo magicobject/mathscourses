@@ -1,0 +1,131 @@
+# KS1 course: design (draft 1, 18 Dec 2026)
+
+Plan: [ks1-plan.md](ks1-plan.md). Syllabus: [ks1-syllabus.md](ks1-syllabus.md). Reading words: [ks1-word-list.md](ks1-word-list.md). Built on [ks2-design.md](ks2-design.md): anything not changed here is as KS2.
+
+Defaults used (plan section 14): the KS2 cast drawn younger; magenta for Year 1 and teal for Year 2; Calm switch visible and off by default; "Number Island" as the working name.
+
+## 1. Characters (the KS2 cast, younger and rounder)
+Same four, same roles, so a child who meets them here sees friends again in Year 3. All original inline SVG with a `title`; decorative copies `aria-hidden`. One SVG per character with **named poses** (groups shown or hidden by a class), so an animation never redraws a character.
+
+| Character | Role at KS1 | Poses (each a group in its SVG) |
+|---|---|---|
+| **Pip** (round robot) | Guide: "Pip shows you", clues, the star path | idle, wave, point, think (antenna blinks), cheer, step (walks along the star path) |
+| **Dot** (hedgehog) | Makes the common slips; always learns, never mocked | idle, shrug, "hmm" (one eyebrow), oops (gentle, spikes droop a little), happy |
+| **Duck** | "Tell the duck" | idle, listen (head tilt), nod |
+| **Captain Count** | Opens each mission with a tiny story; on stickers and the map | idle, wave, point to the map, telescope |
+
+Younger look: bigger head and eyes, shorter limbs, thick rounded outlines (3px at 1x, ink `#1d1b2e`), no sharp corners. Expressions never show fear, anger or sadness; the worst is "hmm". Pip and Captain Count are never gendered; Dot and Duck are "they" in the grown-up text.
+
+## 2. Colour, computed
+Same ink and paper as KS2: ink `#1d1b2e` on paper `#ffffff` is **16.82:1**; dark mode ink `#f4f2ff` on `#15131f` is **16.59:1**. Text is always dark ink on paper or on a pale tint, so "bright" comes from large areas of tint, the accents and the drawings, never from coloured text on colour. All ratios below were computed with the standard WCAG relative-luminance formula (script kept in the PR description); every one clears 4.5:1 for text and 3:1 for UI, and any new pairing is computed and added here before use.
+
+### Year colours (new; Y3 to Y6 stay as in KS2)
+| Year | accent (light) | tint (light) | accent on white | ink on tint | accent on tint | white on accent | accent (dark) | tint (dark) | dark accent on dark bg | dark ink on dark tint | dark accent on dark tint |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Y1 magenta | `#b3125f` | `#ffe0ee` | 6.63 | 13.74 | 5.41 | 6.63 | `#ff8fc4` | `#3d1228` | 8.72 | 14.44 | 7.58 |
+| Y2 teal | `#0b6e73` | `#d4f4f3` | 6.01 | 14.44 | 5.16 | 6.01 | `#5fd9d6` | `#0f3335` | 10.82 | 12.29 | 8.01 |
+
+Magenta and teal sit between KS2's orange, green, blue and purple without repeating one, and the two years are told apart by icon, label and the year words as well as colour.
+
+### Stage backdrops (backgrounds only: text on them is ink)
+| Backdrop | Value | ink on it | Y1 accent on it | Y2 accent on it |
+|---|---|---|---|---|
+| sky (default stage) | `#dff1ff` | 14.55 | 5.73 | 5.20 |
+| sun (sticker book) | `#fff3c4` | 15.11 | 5.96 | 5.40 |
+| mint (map land) | `#e3f8e8` | 15.11 | 5.95 | 5.40 |
+| sky, dark | `#12263d` | 13.86 (dark ink) | 7.28 (dark Y1 accent) | 9.04 (dark Y2 accent) |
+| sun, dark | `#3a3010` | 11.79 (dark ink) | 6.20 | 7.69 |
+
+### Feedback colours
+| Pairing | Light | Dark |
+|---|---|---|
+| "Right!" badge: white on `#15702f` | 6.19 | ink `#1d1a2b` on `#7be0a0`: 10.54 |
+| "Have another go" note: `#7a4a00` on `#fff3d6` (amber, **not red**) | 6.78 | to be computed with the dark tokens in phase 1 |
+
+Wrong answers never use red. Right and "have another go" are told apart by **icon (tick or arrow), words and voice**, never colour alone.
+
+### The star (rewards)
+Star gold `#ffc400` is **1.60:1 on white**, so it fails 3:1 on its own. It is therefore never the only mark: every star has a **thick ink outline** (ink on gold 10.53; ink on paper 16.82) and an unlit star is an outline with a dotted fill, a lit star is filled and has a small shine mark, so lit and unlit differ by shape and not colour. On dark backgrounds gold on `#15131f` is 11.48.
+
+## 3. Type and size
+| | KS2 | KS1 |
+|---|---|---|
+| Body text | 20px (18px at 320px) | **24px (20px at 320px)** |
+| `qtext` | body | 28px (22px at 320px), bold weight 700 |
+| Numerals in figures and tools | 28px | **40px or more**, tabular, with a clear 1 and 7 |
+| Line length | 60ch | 40ch |
+| Line spacing | 1.5 | 1.6 |
+| Tap targets | 44px | **56px**, 12px apart |
+| Font | system stack, optional clearer font | system rounded face where there is one (`ui-rounded`, then system UI), clearer-font option kept |
+
+No web fonts, ever (tested). Text never shrinks with the viewport (no `vw` text); the Reading options text-size control still works up to 200%.
+
+## 4. The stage
+One thing at a time. Heights are fluid; nothing needs scrolling at 320 x 568 for a single stage except a tall tool, which scrolls inside its own region (with the "Swipe sideways/down" hint, as KS2).
+
+```
++--------------------------------------------+
+| [Back to map]   Year 1 icon   [Voice][Calm]|   fixed header, 3 buttons, same place on every screen
+|  * * * o o o   (star path, Pip walks it)   |   progress: stars, not a bar or a percentage
++--------------------------------------------+
+|                                            |
+|     (picture or tool, the biggest thing)  |   the brightest, largest thing on screen
+|                                            |
+|  [speaker]  "How many birds are there?"    |   voice line; text is always shown
++--------------------------------------------+
+|   (3)      (5)      (7)                    |   answers: 56px+ targets, picture answers have a numeral too
+|  [Clue]               [Check]  [Next]      |   same corners every time
++--------------------------------------------+
+```
+- **Order of focus** follows the picture: header, tool, voice line, answers, Clue, Check, Next. Nothing moves under the child's finger once the stage is shown.
+- **Pip, Dot or Duck** sit beside the voice line, small, reacting; they never cover the answer area.
+- **No scrolling stage** at any size: the stage's parts re-flow (picture above, answers below at 320px; side by side from about 900px).
+- **The stage is an enhancement.** The same content is a normal scrolling page when scripts are off or Reading options says "plain page".
+
+## 5. Motion rules
+These are tested (a unit test scans the CSS and JS for the first three).
+1. Only `transform` and `opacity` animate (cheap on a school Chromebook). No `box-shadow`, `filter` or layout animation.
+2. Nothing flashes more than **three times in any second**, and no large area changes brightness quickly.
+3. Idle motion (blink, bob, antenna) lasts at most **six seconds**, then stops; it never loops forever.
+4. **Calm** (a button beside Voice, remembered on this device; also on whenever `prefers-reduced-motion: reduce`) stops every decorative animation and turns each teaching animation into stepped pictures with a **Next** button, so the meaning is the same without movement. Confetti and sparkles are not drawn at all in Calm.
+5. A teaching animation can always be **replayed** and **stepped**; it never starts a second one on top of the first, and it stops when the tab is hidden.
+6. Durations: a feedback sparkle at most 0.8s; a character pose change at most 0.4s; a teaching animation step at most 1.2s plus the time of the voice line it matches.
+7. Motion shows a meaning (a hop is a jump of one; an object leaving a group is taking away); decoration alone is limited to the map and the character idles.
+
+### What animates (the starter library, `ks1-motion.mjs`)
+| Name | Used for | Spoken with it |
+|---|---|---|
+| `count-in` | objects pop in one by one and are counted | each number word as it appears |
+| `hop` | a creature hops along the number line | "one more", "two more" |
+| `merge` | two groups slide together into one | "and", then the total |
+| `take-away` | objects float out of a group and fade | "take away", then what is left |
+| `share-out` | objects deal out to friends one at a time | "one for you, one for you..." |
+| `split` | a bar or shape splits into equal parts | "two equal parts" |
+| `swap` | the two parts of a sum swap places | "swap them round" |
+| `exchange` | ten ones snap into one ten | "ten ones make one ten" |
+| `sweep` | a clock hand sweeps | the time |
+| `sparkle` | a right answer | (the praise line) |
+| `bloom` | the map place changes when a mission finishes | (the finish message) |
+
+## 6. Sound
+Short synthesised chimes (WebAudio, no files), always quieter than the voice, with their own mute inside the Voice menu. Right answer: a rising two-note chime. Have another go: a soft single low note (never a buzzer). Star: a little "ting". Nothing plays on page load, nothing plays without a tap first, and nothing is louder than the voice.
+
+## 7. The map ("Number Island")
+Two islands, one per year, each with eight places, one per strand (placeholder icons; the final art is drawn in phase 1 in the style above, all inline SVG): beach (number & place value), workshop (addition & subtraction), market (multiplication & division), bakery (fractions), clock tower (measurement), shape garden (shape), treasure trail (position & direction), harbour (statistics). Each place is a **button with a label and icon**; its state is told by the picture changing **and** by a spoken and written word ("3 of 7 done"), never by colour alone. A finished mission changes its place (a flower, a lit lamp, a boat arrives). Unwritten missions show their title and "coming soon". The map is also a plain list in the same order for a screen reader, and a plain list view is available to everyone.
+
+## 8. The sticker book
+The sticker (the medal with one of the cast, chosen from the mission id) goes on a page of the book that matches its strand. A second page of **habit stamps** (Notice, Wonder, Spot a pattern, Prove it, Find them all, Tell the duck) fills as the child *does* those things, never for speed. Clearing it is the same two-step as KS2 (Yes, delete them / No, keep them; focus starts on No).
+
+## 9. Accessibility additions to the KS2 list
+- Targets 56px; a drag always has a tap-then-tap alternative and a button alternative.
+- One question per screen at every width.
+- A figure's `title` and `desc` never give the answer; a counting picture's `desc` gives the counts a blind child needs.
+- A picture answer has a visible numeral or word and the same accessible name; axe's label-in-name rule must pass.
+- Every spoken line is also written; every animation's meaning is visible without sound.
+- Focus ring: 4px, ink on light and the dark ink-light colour on dark, offset 2px, so it clears 3:1 against every backdrop above (ink 14.55 or better on all light backdrops; light ink 11.79 or better on the dark ones).
+- No time limits, no countdowns, nothing disappears on its own except sparkles.
+
+## 10. Not yet decided (for phase 1 and the prototype)
+- Final artwork for characters, map places and stickers (drawn once the prototype shape is approved).
+- The dark-mode value for the amber "have another go" note, and the dark map and book backdrops beyond sky and sun.
+- Whether the star path runs along the top (shown) or the bottom on phones.
