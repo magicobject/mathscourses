@@ -11,6 +11,7 @@
 // The {standard-results} token is the "Formulae you are given" box, from src/book/fmech/standard-results.mjs.
 // The course is linked and indexed (plan batch 10); its pages carry no robots line (the teacher answer keys do).
 
+import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { STRANDS, PARTS, BOARDS, TOPICS } from '../src/book/fmech/topics.mjs';
@@ -18,10 +19,19 @@ import { GLOSSARY } from '../src/book/fmech/glossary.mjs';
 import { FMECH_PAGES, fmechTopicTitle, fmechTopicDescription } from '../src/book/fmech/pages.mjs';
 import { FMECH_EXTERNAL_BOOKS, FMECH_EXTERNAL_BOOK_NAMES } from '../src/book/fmech/external-books.mjs';
 import { standardResultsBox } from '../src/book/fmech/standard-results.mjs';
+import { STAGES, ROUTE_GROUPS } from '../src/book/fmech/stages.mjs';
+import { renderRoute } from './book-route.mjs';
 import { FMECH_BOARD_TOKENS } from './fmech-boards.mjs';
 import { buildTopicBook } from './build-topic-book.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+
+/** A topic is live when its page exists (the same rule the topic book uses). */
+function renderFmechRoute() {
+  const topicsWithStatus = TOPICS.map((topic) => ({ ...topic, status: existsSync(join(root, 'src/pages/courses/further-mechanics', `${topic.id}.html`)) ? 'live' : 'planned' }));
+  const glossaryById = new Map(GLOSSARY.map((entry) => [entry.id, entry]));
+  return renderRoute(topicsWithStatus, glossaryById, STAGES, { groups: ROUTE_GROUPS, groupField: 'part' });
+}
 
 await buildTopicBook({
   root,
@@ -40,7 +50,7 @@ await buildTopicBook({
   courseName: 'Further Mechanics Course',
   extraCss: ['css/book.css', 'css/book-alevel.css', 'css/book-mech.css', 'css/book-fmech.css'],
   externalBooks: FMECH_EXTERNAL_BOOKS,
-  extraTokens: { 'standard-results': standardResultsBox, ...FMECH_BOARD_TOKENS },
+  extraTokens: { 'standard-results': standardResultsBox, route: renderFmechRoute, route: renderFmechRoute, ...FMECH_BOARD_TOKENS },
   pageFacts: { externalBookNames: FMECH_EXTERNAL_BOOK_NAMES },
   requireRoadmap: true,
 });
