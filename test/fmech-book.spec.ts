@@ -149,11 +149,11 @@ test.describe('the Further Mechanics hub', () => {
     await expect(page.locator('ul.legend li')).toHaveCount(7);
   });
 
-  test('the hero buttons jump to the four parts, the pyramid, the boards page and the glossary', async ({ page }) => {
+  test('the hero buttons jump to the route, the four parts, the pyramid, the boards page and the glossary', async ({ page }) => {
     await page.goto(FMECH_BOOK_PATH);
     const hrefs = await page.locator('.hero-actions a').evaluateAll((links) => links.map((a) => a.getAttribute('href')));
-    expect(hrefs).toEqual(['#part-1', 'boards.html', '#part-2', '#part-3', '#part-4', '#pyramid', 'glossary.html']);
-    for (const id of ['part-1', 'part-2', 'part-3', 'part-4', 'pyramid']) await expect(page.locator(`section#${id}`)).toHaveCount(1);
+    expect(hrefs).toEqual(['#route', '#part-1', 'boards.html', '#part-2', '#part-3', '#part-4', '#pyramid', 'glossary.html']);
+    for (const id of ['route', 'part-1', 'part-2', 'part-3', 'part-4', 'pyramid']) await expect(page.locator(`section#${id}`)).toHaveCount(1);
     // Parts 2 to 4 are named on their buttons, not a bare number
     const labels = await page.locator('.hero-actions a[href^="#part-"]').allTextContents();
     expect(labels.slice(1).map((text) => text.replace(/: .+/, ''))).toEqual(['Part 2', 'Part 3', 'Part 4']);
