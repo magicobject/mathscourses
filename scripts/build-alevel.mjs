@@ -26,7 +26,8 @@ import { buildSearchIndex, renderSearchBox } from './book-search-lib.mjs';
 import { loadShell, renderShell } from './page-shell.mjs';
 import { EXTENSIONS, ENFORCE_COVERAGE } from '../src/book/alevel/extensions.mjs';
 import { TOPICS as GCSE_TOPICS } from '../src/book/topics.mjs';
-import { renderRoute } from './alevel-route.mjs';
+import { renderRoute } from './book-route.mjs';
+import { STAGES, ROUTE_GROUPS } from '../src/book/alevel/stages.mjs';
 import { renderKnowMore, checkExtensionCoverage, expandKnowMore } from './know-more-lib.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -117,7 +118,7 @@ function renderBookContent(page, raw) {
     .replaceAll('{unlocks}', () => (topic ? renderUnlocks(topic.id, graph) : ''))
     .replaceAll('{pyramid}', () => renderPyramid(graph))
     .replaceAll('{words}', () => (topic ? renderWords(topic.id, graph, glossaryById) : ''))
-    .replaceAll('{route}', () => renderRoute(topics, glossaryById))
+    .replaceAll('{route}', () => renderRoute(topics, glossaryById, STAGES, { groups: ROUTE_GROUPS, groupField: 'year' }))
     .replaceAll('{year1-list}', () => renderYearList(1))
     .replaceAll('{year2-list}', () => renderYearList(2))
     .replace(/\{qcount:([a-z0-9-]+)\}/g, (_, id) => {
