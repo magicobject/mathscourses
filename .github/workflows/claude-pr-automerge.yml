@@ -73,11 +73,19 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          # The label `full-suite` on a PR asks for every test, whatever the change: for a deep change to shared code,
+          # where the smoke set is not enough to wait for the nightly run on.
+          FULL_SUITE: ${{ contains(github.event.pull_request.labels.*.name, 'full-suite') }}
         run: |
           set -euo pipefail
           git diff --name-only "$(git merge-base "$BASE_SHA" "$HEAD_SHA")" "$HEAD_SHA" > "$RUNNER_TEMP/changed.txt"
           cat "$RUNNER_TEMP/changed.txt"
-          node scripts/test-scope.mjs "$RUNNER_TEMP/changed.txt" | tee -a "$GITHUB_OUTPUT"
+          if [[ "$FULL_SUITE" == "true" ]]; then
+            echo "This PR carries the full-suite label: every test runs."
+            printf 'course=all\nplaywright=all\nshards=[1,2,3,4,5,6,7,8,9,10,11,12]\n' | tee -a "$GITHUB_OUTPUT"
+          else
+            node scripts/test-scope.mjs "$RUNNER_TEMP/changed.txt" | tee -a "$GITHUB_OUTPUT"
+          fi
 
       # Before any test machine starts: a PR that cannot merge is stopped here, in under a minute. (On 17 Dec 2026 a PR
       # passed every test in 28 minutes and only then failed to merge, with conflicts.) The commit of main found here is
@@ -101,7 +109,10 @@ jobs:
       # main pages (scripts/site-apps.mjs). The PR and main are both built, and every file of the two is compared.
       # A page that is byte for byte the same as main's, and loads only files that are the same, cannot behave
       # differently, so only the applications with a changed page (or a page that loads a changed file) are tested.
-      # A change the built site cannot show (the Worker, packages, the test tools, this workflow) still runs everything.
+      # An application the change reaches only through a script or stylesheet that many share gets the smoke set, not
+      # its whole suite; the whole suite runs on main every night (nightly-full.yml).
+      # A change the built site cannot show (the Worker, packages, the test tools, this workflow) still runs everything,
+      # and so does a PR with the full-suite label.
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: steps.scope.outputs.playwright == 'all'
         with:
@@ -112,7 +123,7 @@ jobs:
 
       - name: Build this PR (with main merged in) and main, and compare the two sites
         id: compare
-        if: steps.scope.outputs.playwright == 'all'
+        if: steps.scope.outputs.playwright == 'all' && !contains(github.event.pull_request.labels.*.name, 'full-suite')
         # If the comparison itself breaks, nothing is narrowed: its outputs stay empty and every test runs. They are
         # written only by its last command, so a half-finished comparison can never choose the tests.
         continue-on-error: true

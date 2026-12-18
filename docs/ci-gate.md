@@ -29,9 +29,10 @@ Nothing is pushed by this merge; it exists only on the test machine.
 | What the PR changes | Browser tests that run | Machines |
 |---|---|---|
 | Only docs and Markdown | None | 0 |
-| Only simple pages of the main site, such as `/introduction.html` | The main site's own tests (menu, footer, 404, page content, no third-party requests, accessibility) and each course's check of which pages link to it: about 70 tests | 1 |
-| Only one course (KS2, KS3, GCSE pages, A-level topics, one of the books, the lesson starters) | That course's tests | 12 |
-| Anything shared (stylesheets, the book scripts, templates, build scripts) or a mixture | Everything: about 8,000 tests | 12 |
+| Only simple pages of the main site, such as `/introduction.html` | The main site's own tests (menu, footer, 404, page content, no third-party requests, accessibility) and each course's check of which pages link to it: about 70 tests, and the smoke set | 1 |
+| Only one course (KS2, KS3, GCSE pages, A-level topics, one of the books, the lesson starters) | That course's tests, and the smoke set for the rest of the site | 12 |
+| Anything shared (stylesheets, the book scripts, templates, build scripts) or a mixture | Decided by comparing the built site (next section): from the smoke set alone up to everything, about 8,000 tests | 1 to 12 |
+| Anything at all, on a PR with the `full-suite` label | Everything | 12 |
 
 A "simple page" is a top-level page that no course test names. The home page, the 404 page, the privacy page and the contact page are never simple: many tests read the first two, and the last two are tied to the contact form, where any change runs everything.
 
@@ -47,7 +48,14 @@ When the file names say "everything", the `scope` step:
 2. takes a fingerprint of every built file in each (`scripts/built-site-snapshot.mjs`), and notes which stylesheets, scripts and images each page loads;
 3. compares the two (`scripts/affected-apps.mjs`).
 
-A page that is byte for byte the same as `main`'s, and loads only files that are the same as `main`'s, cannot behave differently. So only the applications with a changed page, or a page that loads a changed file, are **affected**, and only their tests run. The number of machines follows the time those tests take, from one to twelve.
+A page that is byte for byte the same as `main`'s, and loads only files that are the same as `main`'s, cannot behave differently. So only the applications with a changed page, or a page that loads a changed file, are **affected**. The number of machines follows the time the chosen tests take, from one to twelve.
+
+How deeply an affected application is tested (the owner's decision, 18 Dec 2026: the application that has changed is tested in full, and the others are smoke tested):
+
+- **In full**, when something of its own changed: one of its pages, its source, or a stylesheet or script that only one or two applications load (`ks2-stickers.mjs` is KS2's; `book-stats.css` belongs to the two statistics books).
+- **The smoke set only**, when its pages are the same as `main`'s and the change reaches it through a file that three or more applications share, such as the book script (`book.mjs`) or the main stylesheet. Its own long tests wait for the nightly run (below).
+
+The whole smoke set runs whenever a change reaches any application, so every application is at least smoke tested. A change to a template that rewrites every course's pages still tests every course in full, because their pages differ.
 
 Which tests belong to an application:
 
@@ -56,7 +64,7 @@ Which tests belong to an application:
 - a test whose title names one of its pages (this is how the one accessibility check of every book is split);
 - for the main site, the tests tagged `@site-links`, and any test file that names a main-site page, the Courses page or the sitemap.
 
-Test files about no application in particular (the printables, the contact form) run whenever any application is affected.
+Test files about no application in particular (the printables, the contact form) run whenever any application is affected or shared source changed.
 
 Two kinds of shared file get their own rule:
 
@@ -95,7 +103,21 @@ The starters pick a random starter, and the Target Number game starts a round.
 
 Every smoke test is tagged `@smoke`, so the set can be run on its own: `npx playwright test --grep @smoke`. It also runs as part of the whole suite. A new course must be given a smoke set (`test-unit/smoke-pages.test.mjs` fails until it has one).
 
-For now each course's smoke tests run with the rest of that course's tests. The next step (not yet done) is to run the smoke set alone for applications that a change reaches only through shared code, once a nightly run of the whole suite on `main` is in place to catch what a smoke test cannot.
+The smoke set runs with every scope that runs browser tests: a one-course change smoke tests the other applications, and an application that a change reaches only through widely shared code gets the smoke set in place of its whole suite (see "Applications" above).
+
+## The nightly full run
+
+Because a PR no longer runs every test, the whole suite runs on `main` every night (`.github/workflows/nightly-full.yml`, 02:41 UTC; owner decision, 18 Dec 2026): every browser test on twelve machines, the unit tests, the type check and the audit.
+
+- On a night when `main` has not changed since the last run that passed, it does nothing.
+- If anything fails, it opens an issue labelled `nightly-full-run` (or adds a comment to the open one). The issue links to the run and lists the changes merged since the last night that passed, which is where to look first. The run itself shows red.
+- When a later night passes, it closes the issue.
+- It never changes code, reverts or merges anything. Fixing what it finds is an ordinary PR.
+- It can be started by hand at any time: `gh workflow run nightly-full.yml`.
+
+**What this means in practice.** A fault in one application caused by a change to widely shared code, and too deep for the smoke set to see, can reach the live site and stay there until the next morning's issue. That is the price of faster merges, and the owner accepted it (18 Dec 2026).
+
+**Asking for everything.** For a deep change to shared code (the book script's marking, say), put the label `full-suite` on the PR: the gate then runs every test, as it used to. Adding the label restarts the gate.
 
 ## How the tests are shared between machines
 
@@ -143,4 +165,5 @@ Work happens in git worktrees, one folder per branch, so that several pieces of 
 - **`scope` failed with "This PR conflicts with main".** Merge `main` into the branch, settle the conflicts, and push.
 - **A `tests` machine failed.** Open it to see the failing test. A failing test is retried twice before it counts as failed.
 - **"the plan gave this shard N tests but M ran".** A test's name could not be matched. This is a fault in the plan, not in the change: see `scripts/shard-plan.mjs`.
+- **An issue "Nightly full run failed on main" appears.** Open the run it links to, find the failing tests, and look at the changes the issue lists. Fix with an ordinary PR; the issue closes itself on the next night that passes.
 - **A new push arrives while a run is going.** The old run is cancelled and a new one starts from the beginning, so push when the work is ready, not after every small edit.
