@@ -16,8 +16,18 @@ import { MECH_PAGES, mechTopicTitle, mechTopicDescription } from '../src/book/me
 import { MECH_EXTERNAL_BOOKS } from '../src/book/mech/external-books.mjs';
 import { goingFurtherNote } from '../src/book/mech/going-further.mjs';
 import { buildTopicBook } from './build-topic-book.mjs';
+import { renderRoute } from './book-route.mjs';
+import { STAGES, ROUTE_GROUPS } from '../src/book/mech/stages.mjs';
+import { existsSync } from 'node:fs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+
+// "The route" on the hub: a topic is live when its page exists, as in build-topic-book.mjs.
+const routeTopics = TOPICS.map((topic) => ({
+  ...topic,
+  status: existsSync(join(root, 'src/pages/courses/a-level-mechanics', `${topic.id}.html`)) ? 'live' : 'planned',
+}));
+const routeGlossaryById = new Map(GLOSSARY.map((entry) => [entry.id, entry]));
 
 await buildTopicBook({
   root,
@@ -36,6 +46,7 @@ await buildTopicBook({
   externalBooks: MECH_EXTERNAL_BOOKS,
   pageFacts: { externalBookNames: { al: 'A-level Pure', gcse: 'GCSE' } }, // the opening blocks of a page come from its facts (scripts/page-facts.mjs)
   partListLabel: (part) => `Year ${part} topics`, // Part 1 is Year 1 (AS) and Part 2 is Year 2, as the hub says
+  extraTokens: { route: () => renderRoute(routeTopics, routeGlossaryById, STAGES, { groups: ROUTE_GROUPS, groupField: 'part' }) },
   topicEndNote: goingFurtherNote, // one "Going further" line to Further Mechanics on five pages (src/book/mech/going-further.mjs)
   requireRoadmap: true, // the build refuses a topic page with no roadmap (owner's rollout, 14 Dec 2026)
 });
