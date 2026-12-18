@@ -123,11 +123,17 @@ test.describe('the Further Statistics hub', () => {
     await expect(page.locator('ul.legend li')).toHaveCount(6);
   });
 
-  test('the hero buttons jump to the three parts, the boards page, the pyramid, the glossary and the tables', async ({ page }) => {
+  test('the hero buttons jump to the route, the three parts, the boards page, the pyramid, the glossary and the tables', async ({ page }) => {
     await page.goto(FSTATS_BOOK_PATH);
     const hrefs = await page.locator('.hero-actions a').evaluateAll((links) => links.map((a) => a.getAttribute('href')));
-    expect(hrefs).toEqual(['#part-1', 'boards.html', '#part-2', '#part-3', '#pyramid', 'glossary.html', 'tables.html']);
-    for (const id of ['part-1', 'part-2', 'part-3', 'pyramid']) await expect(page.locator(`section#${id}`)).toHaveCount(1);
+    expect(hrefs).toEqual(['#route', '#part-1', 'boards.html', '#part-2', '#part-3', '#pyramid', 'glossary.html', 'tables.html']);
+    for (const id of ['route', 'part-1', 'part-2', 'part-3', 'pyramid']) await expect(page.locator(`section#${id}`)).toHaveCount(1);
+  });
+
+  test('the route lists nine stages and links every live topic once', async ({ page }) => {
+    await page.goto(FSTATS_BOOK_PATH);
+    await expect(page.locator('#route .route-stage')).toHaveCount(9);
+    for (const topic of FSTATS_TOPIC_DATA) await expect(page.locator(`#route a[href="${topic.id}.html"]`), topic.id).toHaveCount(FSTATS_TOPICS.some((live) => live.path.endsWith(`/${topic.id}.html`)) ? 1 : 0);
   });
 
   test('the tables page shows every table in a labelled region a keyboard can reach', async ({ page }) => {

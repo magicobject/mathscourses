@@ -20,8 +20,15 @@ import { FSTATS_WORDING } from './fstats-page-wording.mjs';
 import { FSTATS_TABLE_TOKENS } from './fstats-tables.mjs';
 import { FSTATS_BOARD_TOKENS } from './fstats-boards.mjs';
 import { buildTopicBook } from './build-topic-book.mjs';
+import { renderRoute } from './book-route.mjs';
+import { STAGES, ROUTE_GROUPS } from '../src/book/fstats/stages.mjs';
+import { existsSync } from 'node:fs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+
+// The route section's topics: live when the page exists, as buildTopicBook works it out.
+const routeTopics = TOPICS.map((topic) => ({ ...topic, status: existsSync(join(root, 'src/pages/courses/further-statistics', `${topic.id}.html`)) ? 'live' : 'planned' }));
+const routeGlossaryById = new Map(GLOSSARY.map((entry) => [entry.id, entry]));
 
 await buildTopicBook({
   root,
@@ -40,6 +47,6 @@ await buildTopicBook({
   courseName: 'Further Statistics Course',
   extraCss: ['css/book.css', 'css/book-alevel.css', 'css/book-stats.css', 'css/book-fstats.css'],
   externalBooks: FSTATS_EXTERNAL_BOOKS,
-  extraTokens: { ...FSTATS_TABLE_TOKENS, ...FSTATS_BOARD_TOKENS },
+  extraTokens: { ...FSTATS_TABLE_TOKENS, ...FSTATS_BOARD_TOKENS, route: () => renderRoute(routeTopics, routeGlossaryById, STAGES, { groups: ROUTE_GROUPS, groupField: 'part' }) },
   pageFacts: { externalBookNames: FSTATS_EXTERNAL_BOOK_NAMES, wording: FSTATS_WORDING },
 });
