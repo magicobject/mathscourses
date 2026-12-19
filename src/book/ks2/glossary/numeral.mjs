@@ -1,6 +1,6 @@
 export const TERM = {
   term: 'numeral',
   def: 'A number written with digits.',
-  example: '406 is the numeral for four hundred and six.',
+  example: '537 is the numeral for five hundred and thirty-seven.',
   strand: 'npv',
 };

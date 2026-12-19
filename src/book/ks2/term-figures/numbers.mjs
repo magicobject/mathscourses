@@ -158,8 +158,8 @@ export const NUMBER_FIGURES = {
     Array.from({ length: 11 }, (_, i) => line(30 + i * 26, 92, 30 + i * 26, 108, { width: i % 5 === 0 ? 3 : 2 })).join(''),
     text(30, 134, '340', { size: 16 }), text(160, 134, '345', { size: 16 }), text(290, 134, '350', { size: 16 }),
     line(160, 58, 160, 100, { stroke: GREY, dash: '5 5', width: 2.5 }), text(160, 52, 'halfway', { size: 15 }),
-    dot(30 + 7 * 26, 100, 9, ORANGE), text(30 + 7 * 26, 82, '347', { size: 17, fill: ORANGE }),
-    path('M212 92 Q250 60 286 90', { stroke: ORANGE, width: 3.5 }),
+    dot(30 + 7 * 26, 100, 9, ORANGE), text(30 + 7 * 26, 66, '347', { size: 17, fill: ORANGE }),
+    path('M224 90 Q256 66 288 90', { stroke: ORANGE, width: 3.5 }),
     text(160, 170, 'Past halfway? Round up.', { size: 17 }),
     text(160, 192, 'Before halfway? Round down.', { size: 15 }),
   ),
@@ -199,9 +199,9 @@ export const NUMBER_FIGURES = {
 
   numeral: fig(
     'A number written with digits in a box, joined to the same number written in words.',
-    rect(100, 28, 120, 60, { fill: T_BLUE }), text(160, 72, '406', { size: 40 }),
+    rect(100, 28, 120, 60, { fill: T_BLUE }), text(160, 72, '537', { size: 40 }),
     arrow(160, 94, 160, 122, { stroke: ORANGE, width: 3.5 }),
-    text(160, 148, 'four hundred and six', { size: 20 }),
+    text(160, 148, 'five hundred and thirty-seven', { size: 18 }),
     text(160, 184, 'A numeral is a number written with digits.', { size: 14 }),
   ),
 
@@ -299,10 +299,10 @@ export const NUMBER_FIGURES = {
   'common-factor': fig(
     'Two overlapping circles of factors of two numbers; the numbers in the overlap are in both lists.',
     circle(115, 104, 70, { stroke: BLUE, width: 4 }), circle(205, 104, 70, { stroke: ORANGE, width: 4 }),
-    text(84, 22, 'Factors of 8', { size: 15, fill: BLUE }), text(236, 22, 'Factors of 12', { size: 15, fill: ORANGE }),
-    text(80, 110, '8', { size: 22 }),
-    ['1', '2', '4'].map((n, i) => text(160, 78 + i * 28, n, { size: 22, fill: PURPLE })).join(''),
-    ['3', '6', '12'].map((n, i) => text(238, 78 + i * 28, n, { size: 22 })).join(''),
+    text(84, 22, 'Factors of 6', { size: 15, fill: BLUE }), text(236, 22, 'Factors of 9', { size: 15, fill: ORANGE }),
+    ['2', '6'].map((n, i) => text(80, 92 + i * 30, n, { size: 22 })).join(''),
+    ['1', '3'].map((n, i) => text(160, 92 + i * 30, n, { size: 22, fill: PURPLE })).join(''),
+    text(238, 107, '9', { size: 22 }),
     text(160, 194, 'In both circles: common factors', { size: 15, fill: PURPLE }),
   ),
 
@@ -343,7 +343,7 @@ export const NUMBER_FIGURES = {
     rect(24, 28, 130, 130, { width: 4 }),
     text(235, 78, '5 &#215; 5 = 25', { size: 20 }),
     text(235, 114, '5&#178; = 25', { size: 22, fill: ORANGE }),
-    text(160, 188, 'A square number makes a square of dots.', { size: 14 }),
+    text(160, 188, 'Square numbers make a square of squares.', { size: 14 }),
   ),
 
   'cube-number': fig(
@@ -521,10 +521,10 @@ export const NUMBER_FIGURES = {
 
   unknown: fig(
     'A bar for a total split into two parts, one part a box with a question mark and a letter standing for it.',
-    rect(30, 40, 260, 40, { fill: T_GREEN }), text(160, 68, '9', { size: 24 }),
-    rect(30, 88, 144.4, 40, { fill: T_ORANGE }), text(102, 118, 'n  ?', { size: 24 }),
-    rect(174.4, 88, 115.6, 40, { fill: T_BLUE }), text(232, 118, '4', { size: 24 }),
-    text(160, 164, 'n + 4 = 9', { size: 26 }),
+    rect(30, 40, 260, 40, { fill: T_GREEN }), text(160, 68, '11', { size: 24 }),
+    rect(30, 88, 118.2, 40, { fill: T_ORANGE }), text(89, 118, 'n  ?', { size: 24 }),
+    rect(148.2, 88, 141.8, 40, { fill: T_BLUE }), text(219, 118, '6', { size: 24 }),
+    text(160, 164, 'n + 6 = 11', { size: 26 }),
     text(160, 190, 'A letter stands for the unknown.', { size: 15 }),
   ),
 

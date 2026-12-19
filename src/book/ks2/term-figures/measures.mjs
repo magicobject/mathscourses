@@ -29,10 +29,10 @@ function rulerBody(x, y, width, height) {
 export const MEASURE_FIGURES = {
   length: fig(
     'A pencil lying along a ruler, with arrows showing it measured from one end to the other.',
-    arrow(30, 52, 285, 52, { stroke: ORANGE, width: 3.5 }), arrow(285, 52, 30, 52, { stroke: ORANGE, width: 3.5 }),
+    arrow(30, 52, 277.5, 52, { stroke: ORANGE, width: 3.5 }), arrow(277.5, 52, 30, 52, { stroke: ORANGE, width: 3.5 }),
     text(160, 40, 'length', { size: 20, fill: ORANGE }),
-    poly([[30, 62], [262, 62], [285, 77], [262, 92], [30, 92]], { fill: T_ORANGE }),
-    line(262, 62, 262, 92, { width: 3 }),
+    poly([[30, 62], [255, 62], [277.5, 77], [255, 92], [30, 92]], { fill: T_ORANGE }),
+    line(255, 62, 255, 92, { width: 3 }),
     rulerBody(26, 108, 264, 42),
     Array.from({ length: 16 }, (_, i) => line(30 + i * 16.5, 108, 30 + i * 16.5, 108 + (i % 5 === 0 ? 22 : 14), { width: 3 })).join(''),
     [0, 5, 10, 15].map((v) => text(30 + v * 16.5, 172, String(v), { size: 15 })).join(''),
@@ -108,10 +108,10 @@ export const MEASURE_FIGURES = {
 
   millilitre: fig(
     'A spoon with a small amount of liquid in it, beside a note about how many of these make a litre.',
-    path('M120 100 L270 150', { stroke: INK, width: 8 }),
-    path('M64 100 A46 30 0 1 1 156 100 A46 30 0 1 1 64 100 Z', { fill: T_BLUE, width: 4 }),
-    text(110, 106, 'liquid', { size: 14 }),
-    text(210, 88, 'about 5 ml', { size: 20, fill: ORANGE }),
+    path('M158 102 Q214 108 284 60', { stroke: INK, width: 8 }),
+    path('M52 100 A54 40 0 0 0 160 100 Z', { fill: T_BLUE, width: 4 }),
+    text(106, 126, 'liquid', { size: 14 }),
+    text(236, 140, 'about 5 ml', { size: 20, fill: ORANGE }),
     text(160, 176, '1000 ml make 1 litre', { size: 17 }),
   ),
 
@@ -147,8 +147,8 @@ export const MEASURE_FIGURES = {
 
   convert: fig(
     'A length in one unit on the left and the same length in a smaller unit on the right, joined by arrows that multiply and divide.',
-    rect(20, 56, 90, 54, { fill: T_BLUE }), text(65, 92, '2 km', { size: 24 }),
-    rect(210, 56, 90, 54, { fill: T_GREEN }), text(255, 92, '2000 m', { size: 22 }),
+    rect(20, 56, 90, 54, { fill: T_BLUE }), text(65, 92, '6 km', { size: 24 }),
+    rect(210, 56, 90, 54, { fill: T_GREEN }), text(255, 92, '6000 m', { size: 22 }),
     arrow(116, 72, 204, 72, { stroke: ORANGE, width: 4 }), text(160, 62, '&#215; 1000', { size: 17, fill: ORANGE }),
     arrow(204, 98, 116, 98, { stroke: BLUE, width: 4 }), text(160, 124, '&#247; 1000', { size: 17, fill: BLUE }),
     text(160, 170, 'The amount stays the same,', { size: 16 }), text(160, 192, 'only the unit changes.', { size: 16 }),

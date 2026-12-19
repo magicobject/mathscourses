@@ -102,7 +102,7 @@ export const SHAPE_FIGURES = {
     'A circle with one slice from the centre to the edge picked out in colour and named.',
     circle(105, 100, 72, { fill: WHITE }),
     slice(105, 100, 72, 0, 90, { fill: T_ORANGE, width: 4 }),
-    arrow(238, 52, 160, 68, { stroke: ORANGE, width: 3 }),
+    arrow(224, 56, 162, 68, { stroke: ORANGE, width: 3 }),
     text(262, 50, 'sector', { size: 20, fill: ORANGE }),
     text(255, 100, 'a slice of', { size: 15 }), text(255, 120, 'a circle', { size: 15 }),
   ),
@@ -159,7 +159,7 @@ export const SHAPE_FIGURES = {
     return fig(
       'A triangle with all three sides marked equal, each labelled with the same length.',
       poly([a, b, c], { fill: T_GREEN }), tick(a, b), tick(b, c), tick(c, a),
-      text(160, 176, '6 cm', { size: 16 }), text(200, 84, '6 cm', { size: 16, anchor: 'start' }), text(120, 84, '6 cm', { size: 16, anchor: 'end' }),
+      text(160, 176, '8 cm', { size: 16 }), text(200, 84, '8 cm', { size: 16, anchor: 'start' }), text(120, 84, '8 cm', { size: 16, anchor: 'end' }),
       text(160, 196, '3 equal sides', { size: 14 }),
     );
   })(),
@@ -284,8 +284,8 @@ export const SHAPE_FIGURES = {
   face: fig(
     'A cuboid with its front face coloured in and named.',
     cuboid({ front: T_ORANGE, top: WHITE, side: WHITE }),
-    arrow(250, 124, 196, 118, { stroke: ORANGE, width: 3.5 }),
-    text(278, 132, 'face', { size: 22, fill: ORANGE }),
+    arrow(62, 116, 98, 116, { stroke: ORANGE, width: 3.5 }),
+    text(34, 123, 'face', { size: 22, fill: ORANGE }),
     text(160, 186, 'A face is a flat side of a solid.', { size: 15 }),
   ),
 
@@ -325,7 +325,9 @@ export const SHAPE_FIGURES = {
 
   horizontal: fig(
     'A flat sea with the sky above it, and a straight level line where they meet running from side to side.',
-    rect(10, 20, 300, 90, { fill: T_BLUE, width: 0 }), rect(10, 110, 300, 70, { fill: T_GREEN, width: 0 }),
+    rect(10, 20, 300, 160, { fill: 'none', width: 3 }), circle(268, 56, 16, { fill: T_ORANGE, stroke: ORANGE, width: 3 }),
+    rect(10, 110, 300, 70, { fill: T_BLUE, width: 0 }),
+    path('M30 164 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0 M170 164 q10 -8 20 0 t20 0 t20 0 t20 0 t20 0', { stroke: BLUE, width: 3 }),
     line(10, 110, 310, 110, { stroke: ORANGE, width: 6 }),
     arrow(230, 140, 300, 140, { stroke: INK, width: 3 }), arrow(90, 140, 20, 140, { stroke: INK, width: 3 }),
     text(160, 146, 'horizontal', { size: 20 }),
@@ -375,10 +377,10 @@ export const SHAPE_FIGURES = {
       grid(25, 20, 9, 5, 30),
       poly([[px(1), py(4)], [px(3), py(4)], [px(1), py(2)]], { fill: T_ORANGE }),
       poly([[px(4), py(2)], [px(6), py(2)], [px(4), py(0)]], { fill: T_GREEN }),
-      line(px(1), py(2) - 6, px(4) - 8, py(2) - 6, { stroke: BLUE, width: 4 }),
-      arrow(px(4) - 8, py(2) - 6, px(4) - 8, py(0) + 8, { stroke: BLUE, width: 4 }),
-      text(px(2.5), py(2) + 18, '3 right', { size: 15, fill: BLUE }),
-      text(px(4) - 16, py(1) + 4, '2 up', { size: 15, fill: BLUE, anchor: 'end' }),
+      line(px(2), py(3), px(5), py(3), { stroke: BLUE, width: 4 }),
+      arrow(px(5), py(3), px(5), py(1), { stroke: BLUE, width: 4 }),
+      text(px(4.3), py(3) + 22, '3 right', { size: 15, fill: BLUE }),
+      text(px(5) + 10, py(2) + 24, '2 up', { size: 15, fill: BLUE, anchor: 'start' }),
       text(160, 192, 'Slid to a new place, not turned or flipped.', { size: 14 }),
     );
   })(),
@@ -394,10 +396,10 @@ export const SHAPE_FIGURES = {
 
   'scale-factor': fig(
     'A short bar and a longer bar, with an arrow between them showing the number everything is multiplied by.',
-    rect(24, 40, 40, 30, { fill: T_ORANGE }), text(76, 62, '4 cm', { size: 17, anchor: 'start' }),
-    arrow(44, 78, 44, 114, { stroke: INK, width: 3.5 }), text(58, 102, '&#215; 3', { size: 20, anchor: 'start', fill: ORANGE }),
+    rect(24, 40, 60, 30, { fill: T_ORANGE }), text(96, 62, '6 cm', { size: 17, anchor: 'start' }),
+    arrow(44, 78, 44, 114, { stroke: INK, width: 3.5 }), text(58, 102, '&#215; 2', { size: 20, anchor: 'start', fill: ORANGE }),
     rect(24, 122, 120, 30, { fill: T_GREEN }), text(156, 144, '12 cm', { size: 17, anchor: 'start' }),
-    text(262, 86, 'scale factor', { size: 16 }), text(262, 108, 'is 3', { size: 16, fill: ORANGE }),
+    text(262, 86, 'scale factor', { size: 16 }), text(262, 108, 'is 2', { size: 16, fill: ORANGE }),
   ),
 
   'similar-shapes': (() => {

@@ -96,8 +96,8 @@ export const ANGLE_FIGURES = {
 
   'reflex-angle': fig(
     'Two lines meeting at a corner with a curved mark going the long way round the outside, showing an angle bigger than a straight line.',
-    armsFrom(160, 112, 110, 92, { turnColour: BLUE }), line(160, 112, 270, 112, { width: 5 }),
-    path(arcPath(160, 112, 34, 110, 360), { stroke: ORANGE, width: 5 }),
+    armsFrom(160, 112, 70, 92, { turnColour: BLUE }), line(160, 112, 270, 112, { width: 5 }),
+    path(arcPath(160, 112, 34, 70, 360), { stroke: ORANGE, width: 5 }),
     text(236, 150, 'reflex', { size: 20, fill: ORANGE }),
     text(160, 180, 'More than a straight line,', { size: 15 }), text(160, 197, 'less than a whole turn.', { size: 15 }),
   ),
@@ -107,7 +107,7 @@ export const ANGLE_FIGURES = {
     circle(105, 100, 72, { fill: T_BLUE }),
     line(105, 100, 177, 100, { width: 4 }), line(105, 100, 105, 28, { width: 4 }),
     squareMark(105, 100, 1, 0, 0, -1, 20, ORANGE),
-    text(135, 78, '90&#176;', { size: 20, fill: ORANGE }),
+    text(138, 74, '90&#176;', { size: 18, fill: ORANGE }),
     circle(105, 100, 86, { stroke: GREEN, width: 3, dash: '4 6' }),
     text(255, 82, 'whole turn', { size: 16 }), text(255, 108, '360&#176;', { size: 24, fill: GREEN }),
     text(255, 146, '&#176; means', { size: 14 }), text(255, 164, 'degrees', { size: 14 }),
@@ -159,13 +159,13 @@ export const ANGLE_FIGURES = {
 
   clockwise: fig(
     'A clock face with a curved arrow going round the outside from the top, in the same direction the hands move.',
-    clockFace(105, 100, 66, 0, 0), turnArrow(105, 100, 82, 10, 110, true, ORANGE),
+    clockFace(105, 100, 66, 75, 195), turnArrow(105, 100, 82, 10, 110, true, ORANGE),
     text(255, 86, 'clockwise', { size: 22, fill: ORANGE }), text(255, 112, 'the way the', { size: 15 }), text(255, 132, 'hands turn', { size: 15 }),
   ),
 
   anticlockwise: fig(
     'A clock face with a curved arrow going round the outside from the top, in the opposite direction to the way the hands move.',
-    clockFace(105, 100, 66, 0, 0), turnArrow(105, 100, 82, 350, 250, false, ORANGE),
+    clockFace(105, 100, 66, 75, 195), turnArrow(105, 100, 82, 350, 250, false, ORANGE),
     text(245, 86, 'anticlockwise', { size: 20, fill: ORANGE }), text(245, 112, 'the opposite way', { size: 15 }), text(245, 132, 'to the hands', { size: 15 }),
   ),
 

@@ -66,14 +66,14 @@ export const TIME_FIGURES = {
     rect(10, 12, 300, 176, { fill: SKY, width: 0, rx: 12 }),
     circle(96, 90, 38, { fill: WHITE, stroke: WHITE, width: 1 }), circle(112, 78, 34, { fill: SKY, stroke: SKY, width: 1 }),
     star(170, 44, 11), star(50, 40, 8), star(60, 150, 9), star(176, 140, 8),
-    text(246, 98, '12:00', { size: 40, fill: WHITE }), text(246, 132, 'midnight', { size: 22, fill: WHITE }),
+    text(246, 98, '12:00', { size: 40, fill: WHITE }), text(246, 132, 'midnight', { size: 22, fill: WHITE }), text(246, 156, '(00:00)', { size: 18, fill: WHITE }),
     text(160, 176, 'the middle of the night', { size: 15, fill: WHITE }),
   ),
 
   duration: fig(
     'A time line with a start time and an end time, and a bracket over the stretch between them.',
     line(40, 112, 280, 112, { width: 4 }),
-    [[40, '2:00'], [120, '2:30'], [200, '3:00'], [280, '3:30']].map(([x, label]) => line(x, 102, x, 122, { width: 3.5 }) + text(x, 144, label, { size: 16 })).join(''),
+    [[40, '4:00'], [88, '4:15'], [136, '4:30'], [184, '4:45'], [232, '5:00'], [280, '5:15']].map(([x, label]) => line(x, 102, x, 122, { width: 3.5 }) + text(x, 144, label, { size: 16 })).join(''),
     path('M40 88 L40 70 L280 70 L280 88', { stroke: ORANGE, width: 5 }),
     text(160, 54, 'duration', { size: 22, fill: ORANGE }),
     text(160, 180, 'How long something takes,', { size: 15 }), text(160, 198, 'from start to end.', { size: 15 }),
@@ -87,7 +87,7 @@ export const TIME_FIGURES = {
       WEEKDAYS.map((name, i) => rect(20 + i * 40, 28, 40, 24, { fill: T_PURPLE, width: 2 }) + text(40 + i * 40, 46, name, { size: 14 })).join(''),
       weeks.map((week, row) => week.map((day, i) => rect(20 + i * 40, 52 + row * 26, 40, 26, { width: 1.5, stroke: GREY })
         + (day === null ? '' : text(40 + i * 40, 71 + row * 26, String(day), { size: 15 }))).join('')).join(''),
-      text(160, 20, 'Days in weeks in a month', { size: 15 }),
+      text(160, 20, 'One month', { size: 16 }),
     );
   })(),
 
