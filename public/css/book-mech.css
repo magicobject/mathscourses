@@ -73,6 +73,42 @@
   .graph-svg.mech-fig:not([data-figure="motionGraph"]) .svg-t{font-size:29px;}
   .graph-svg.mech-fig:not([data-figure="motionGraph"]) .svg-t.small{font-size:26px;}
 }
+/* ---------- large glossary pictures (src/book/mech/term-figures/): 320 units wide, so the line weights and the 14 to 16 unit text are set here and not by the 720-wide rules above.
+   They do not carry .mech-fig, so the phone rule that raises the text to 29 units does not touch them. Colours are the same pairs as the larger figures:
+   ink on the paper #f8f5ee 15.2:1 and on white 15.65:1; the strand colour on the paper 4.87:1 or better, on its tint 4.90:1 or better; the halo is the paper. */
+.graph-svg.term-big .svg-t{font-size:15px;paint-order:stroke;stroke:var(--paper,#f8f5ee);stroke-width:4px;stroke-linejoin:round;}
+.graph-svg.term-big .svg-t.small{font-size:14px;}
+.graph-svg.term-big .svg-t.big{font-size:16px;}
+.graph-svg.term-big .svg-t.alt{fill:var(--strand,var(--navy));}
+.graph-svg.term-big .force-arrow{stroke-width:3;}
+.graph-svg.term-big .motion-arrow{stroke-width:2.6;stroke-dasharray:7 4;}
+.graph-svg.term-big .acceleration-arrow{stroke-dasharray:1.5 5;}
+.graph-svg.term-big .ground{stroke-width:3;}
+.graph-svg.term-big .ground-hatch{stroke-width:1.6;}
+.graph-svg.term-big .angle-mark{stroke-width:1.8;}
+.graph-svg.term-big .string{stroke-width:2;}
+.graph-svg.term-big .line{stroke-width:2.4;}
+.graph-svg.term-big .guide{stroke-width:1.5;stroke-dasharray:5 4;}
+.graph-svg.term-big .dim-line{stroke:var(--ink);stroke-width:1.6;fill:none;}
+.graph-svg.term-big .body-block{stroke-width:2;}
+.graph-svg.term-big .body-particle{stroke-width:1.5;}
+.graph-svg.term-big .wedge{stroke-width:2.5;}
+.graph-svg.term-big .pulley{stroke-width:2.5;}
+.graph-svg.term-big .axis{stroke-width:1.8;}
+.graph-svg.term-big .tick{stroke-width:1.4;}
+.graph-svg.term-big .curve{stroke-width:3;}
+.graph-svg.term-big .curve-b{stroke-width:2.4;stroke-dasharray:7 4;}
+.graph-svg.term-big .pt{stroke-width:1.5;}
+.graph-svg.term-big .tangent{stroke-width:2.4;}
+.graph-svg.term-big .cone{fill:var(--tint,#e4eefb);stroke:var(--strand,var(--navy));stroke-width:1.6;stroke-dasharray:4 3;}
+.graph-svg.term-big .turn-arrow{stroke:var(--strand,var(--navy));stroke-width:2.4;fill:none;}
+.graph-svg.term-big .turn-head{fill:var(--strand,var(--navy));}
+.graph-svg.term-big .rod{stroke:var(--strand,var(--navy));stroke-width:9;stroke-linecap:butt;fill:none;}
+.graph-svg.term-big .rod-heavy{fill:var(--strand,var(--navy));stroke:var(--ink);stroke-width:1.5;}
+.graph-svg.term-big .plane{fill:var(--paper-dim,#efe9db);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round;}
+.graph-svg.term-big .guide-dot{stroke:var(--ink-soft);stroke-width:2.2;fill:none;stroke-dasharray:1.5 5;stroke-linecap:round;}
+.graph-svg.term-big .resultant .force-arrow{stroke-width:5.5;}
+.graph-svg.term-big .boundary{fill:none;stroke:var(--ink-soft);stroke-width:1.6;stroke-dasharray:6 4;}
 @media (forced-colors:active){
   .graph-svg .force-arrow,.graph-svg .angle-mark,.graph-svg .ground,.graph-svg .string,.graph-svg .support,.graph-svg .motion-arrow{stroke:CanvasText;}
   .graph-svg .shade-split,.graph-svg .mark-cross{stroke:CanvasText;}
@@ -89,3 +125,15 @@
 .route-outcome{margin:0 0 10px;}
 .route-topics{margin:0 0 10px;padding-left:1.2em;}
 .route-words{margin:0;color:var(--ink-soft);font-size:.95rem;}
+
+/* The glossary callout near the top of the course home page. Ink on white 15.65:1, ink-soft #4a5568 on white 7.5:1, link navy-mid #1c3a5e on white 11.5:1. */
+.glossary-callout{background:var(--white);border:2px solid var(--strand,var(--navy));border-radius:12px;padding:16px 20px;margin:8px 0;}
+.glossary-callout h2{margin:0 0 6px;font-size:1.3rem;}
+.glossary-callout p{margin:0;}
+
+/* On a phone a 320-wide glossary picture shrinks to about 0.72, so its 15 unit text would be under 11px: raise it, as .mech-fig does for the larger figures. */
+@media (max-width:400px){
+  .graph-svg.term-big .svg-t{font-size:19px;stroke-width:5px;}
+  .graph-svg.term-big .svg-t.small{font-size:16px;}
+  .graph-svg.term-big .svg-t.big{font-size:20px;}
+}
