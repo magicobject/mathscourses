@@ -10,6 +10,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 
 const isDoc = (f) => f.startsWith('docs/') || (f.endsWith('.md') && !f.startsWith('public/') && !f.startsWith('src/'));
+const isKs1 = (f) => /^(src\/book\/ks1\/|src\/pages\/courses\/ks1\/|scripts\/build-ks1\.mjs$|public\/css\/ks1\.css$|public\/js\/ks1[-.]|test\/ks1-|test-unit\/ks1)/.test(f);
 const isKs2 = (f) => /^(src\/book\/ks2\/|src\/pages\/courses\/ks2\/|scripts\/build-ks2\.mjs$|public\/css\/ks2\.css$|public\/js\/ks2[-.]|test\/ks2-|test-unit\/ks2)/.test(f);
 const isKs3 = (f) => /^(src\/book\/ks3\/|src\/pages\/courses\/ks3\/|scripts\/build-ks3\.mjs$|public\/css\/ks3\.css$|public\/js\/ks3\.mjs$|test\/ks3-|test\/support\/ks3-pages\.ts$|test-unit\/ks3|test-unit\/support\/ks3-)/.test(f);
 const isFurther = (f) => /^(src\/book\/further\/|src\/pages\/courses\/further-pure\/|scripts\/build-further\.mjs$|public\/css\/book-further\.css$|test\/further-|test\/support\/further-pages\.ts$|test-unit\/further)/.test(f);
@@ -69,12 +70,13 @@ export const sitePlaywrightFilter = `--grep=[\\\\/\\s](${SITE_SPECS.join('|')})[
 /**
  * @param {string[]} changedFiles paths relative to the repo root
  * @param {{ otherSpecs?: { name: string, text: string }[] }} [options] the specs outside SITE_SPECS (read from test/ when left out)
- * @returns {{ course: 'docs' | 'ks2' | 'ks3' | 'alevel' | 'further' | 'stats' | 'gcse' | 'starters' | 'mech' | 'fstats' | 'fmech' | 'site' | 'all', unitTests: string, playwrightFilters: string[] | 'all' | 'none' }}
+ * @returns {{ course: 'docs' | 'ks1' | 'ks2' | 'ks3' | 'alevel' | 'further' | 'stats' | 'gcse' | 'starters' | 'mech' | 'fstats' | 'fmech' | 'site' | 'all', unitTests: string, playwrightFilters: string[] | 'all' | 'none' }}
  */
 export function testScopeFor(changedFiles, { otherSpecs = readOtherSpecs() } = {}) {
   const files = changedFiles.map((f) => f.trim().replace(/\\/g, '/')).filter(Boolean);
   const code = files.filter((f) => !isDoc(f));
   if (files.length && code.length === 0) return { course: 'docs', unitTests: '', playwrightFilters: 'none' };
+  if (code.length && code.every(isKs1)) return { course: 'ks1', unitTests: 'test-unit/ks1.test.mjs', playwrightFilters: ['ks1', SMOKE_SPEC] };
   if (code.length && code.every(isKs2)) return { course: 'ks2', unitTests: 'test-unit/ks2.test.mjs', playwrightFilters: ['ks2', SMOKE_SPEC] };
   if (code.length && code.every(isKs3)) return { course: 'ks3', unitTests: 'test-unit/ks3*.test.mjs', playwrightFilters: ['ks3', SMOKE_SPEC] };
   if (code.length && code.every(isFurther)) {
