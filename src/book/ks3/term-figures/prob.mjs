@@ -54,7 +54,7 @@ export const PROB_FIGURES = {
     ...[[68, 66], [68, 146], [178, 36], [178, 86], [178, 126], [178, 176]].map(([x, y]) => text(x, y, '1/2', 'sm c-hl'))),
 
   'venn-diagram': figure('A rectangle holding two overlapping circles, one for football and one for netball, with the overlap for both and the space outside for neither',
-    rect(14, 20, 292, 164, 'fw'), circle(118, 102, 64, 'fb'), circle(202, 102, 64, 'fg'), text(94, 108, 'football', 'sm'), text(226, 108, 'netball', 'sm'), text(160, 108, 'both', 'sm c-hl'), text(26, 38, 'neither', 'sm c-hl', 'start')),
+    rect(14, 20, 292, 164, 'fw'), circle(118, 102, 64, 'fb'), circle(202, 102, 64, 'fg'), circle(118, 102, 64), text(94, 108, 'football', 'sm'), text(226, 108, 'netball', 'sm'), text(160, 108, 'both', 'sm c-hl'), text(26, 38, 'neither', 'sm c-hl', 'start')),
 
   set: figure('A closed loop drawn around some numbers, with the word set written beside it',
     ellipse(130, 96, 100, 64, 'fb'), ...[[84, 72, '1'], [130, 64, '2'], [176, 72, '3'], [100, 112, '4'], [146, 112, '6'], [124, 140, '12']].map(([x, y, n]) => text(x, y, n, 'xl')), text(268, 96, 'set', 'xl c-hl'), text(160, 188, 'a collection of things', 'sm')),
