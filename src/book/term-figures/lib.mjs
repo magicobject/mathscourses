@@ -75,9 +75,14 @@ export const curve = (fn, x0, x1, mapX, mapY, o = {}, steps = 80) => {
   return polyline(pts, { stroke: COL.pink, w: 3.5, ...o });
 };
 
+/** The smallest text size used in a picture: below this, a diagram shrunk to a phone screen is hard to read. */
+const MIN_TEXT_SIZE = 14;
+
 /** Text. (x, y) is the baseline start (or middle). A white outline keeps it readable where it crosses a line. */
-export const txt = (x, y, s, { anchor = 'middle', size = 15, color = COL.ink, bold = true, halo = true } = {}) =>
-  `<text class="svg-t" x="${r1(x)}" y="${r1(y)}" text-anchor="${anchor}" style="font-size:${size}px;font-weight:${bold ? 700 : 500};fill:${color};${halo ? 'paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round;' : ''}">${s}</text>`;
+export const txt = (x, y, s, { anchor = 'middle', size: wanted = 15, color = COL.ink, bold = true, halo = true } = {}) => {
+  const size = Math.max(wanted, MIN_TEXT_SIZE);
+  return `<text class="svg-t" x="${r1(x)}" y="${r1(y)}" text-anchor="${anchor}" style="font-size:${size}px;font-weight:${bold ? 700 : 500};fill:${color};${halo ? 'paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round;' : ''}">${s}</text>`;
+};
 
 /** A small label placed beside the middle of the segment pq, pushed `off` pixels to the left of p-to-q (negative: right). */
 export const sideLabel = (p, q, s, off = 12, o = {}) => {
@@ -165,7 +170,7 @@ export const axes = ({ x0, x1, y0, y1, left = 40, right = 300, top = 16, bottom 
     if (labelY) for (let y = Math.ceil(y0 / yStep) * yStep; y <= y1 + 1e-9; y += yStep) if (y !== 0) s += txt(ay - 7, Y(y) + 5, String(y).replace('-', '&minus;'), { size, anchor: 'end', halo: false, bold: false, color: COL.grey });
   }
   if (xName) s += txt(X(x1) + 12, ax + 5, xName, { size: 15, halo: false, anchor: 'start' });
-  if (yName) s += txt(ay, Y(y1) - 10, yName, { size: 15, halo: false });
+  if (yName) s += txt(ay + 9, Math.max(15, Y(y1) - 2), yName, { size: 15, halo: false, anchor: 'start' });
   return { svg: s, X, Y };
 };
 

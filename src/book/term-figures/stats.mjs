@@ -2,7 +2,7 @@
 import { COL, FILL, line, polyline, rect, circle, dot, sectorPath, txt, arrow, fig, axes, pt } from './lib.mjs';
 
 const note = (x, y, s, color = COL.ink, size = 15, anchor = 'middle') => txt(x, y, s, { color, size, anchor, halo: false });
-const cell = (x, y, w, h, s, { fill = '#fff', size = 17, color = COL.ink } = {}) => `${rect(x, y, w, h, { fill, w: 2 })}${note(x + w / 2, y + h / 2 + size * 0.34, s, color, size)}`;
+const cell = (x, y, w, h, s, { fill = '#fff', size = 17, color = COL.ink } = {}) => `${rect(x, y, w, h, { fill, w: 2 })}${s === '' ? '' : note(x + w / 2, y + h / 2 + size * 0.34, s, color, size)}`;
 const bothWays = (p, q, o) => `${arrow(p, q, o)}${arrow(q, p, o)}`;
 
 // Venn diagram: a box for everything, with two overlapping circles A and B.
@@ -58,8 +58,8 @@ export const FIGS = {
       `${branch(root, middle[0], 'p', true)}${branch(root, middle[1], '1 &minus; p', false)}${branch(middle[0], ends[0], 'q', true)}${branch(middle[0], ends[1], '1 &minus; q', false)}${branch(middle[1], ends[2], 'q', true)}${branch(middle[1], ends[3], '1 &minus; q', false)}${[root, ...middle, ...ends].map((p) => dot(p, COL.navy, 5.5)).join('')}${note(246, 100, 'multiply', COL.grey, 14, 'start')}${note(246, 118, 'along the', COL.grey, 14, 'start')}${note(246, 136, 'branches', COL.grey, 14, 'start')}`);
   })(),
 
-  'venn-diagram': fig('A rectangle for everything with two overlapping circles labelled A and B, giving four regions: only A, both, only B, and neither',
-    `${vennBox('#fff')}${vennCircles(FILL.blue, FILL.green)}${vennNames}${caption('four regions: A only, both, B only, neither')}`),
+  'venn-diagram': fig('A rectangle for everything with two overlapping circles labelled A and B, giving four regions: only A, both in the lens-shaped overlap, only B, and neither',
+    `${vennBox('#fff')}${circle(CA, RADIUS, { fill: FILL.blue, stroke: 'none', w: 0 })}${circle(CB, RADIUS, { fill: FILL.green, stroke: 'none', w: 0 })}<clipPath id="vennLensA"><circle cx="${CA[0]}" cy="${CA[1]}" r="${RADIUS}"/></clipPath><circle cx="${CB[0]}" cy="${CB[1]}" r="${RADIUS}" fill="#ad1f5c" fill-opacity="0.3" clip-path="url(#vennLensA)"/>${circle(CA, RADIUS, { fill: 'none', w: 3 })}${circle(CB, RADIUS, { fill: 'none', w: 3 })}${vennNames}${caption('four regions: A only, both, B only, neither')}`),
 
   'universal-set': fig('A rectangle labelled U containing two circles A and B; the whole rectangle is shaded to show it is the universal set, everything being considered',
     `${vennBox(FILL.orange)}${vennCircles('#fff', '#fff')}${vennNames}${caption('everything being considered')}`),
@@ -133,7 +133,7 @@ export const FIGS = {
     const [lowest, lowerQuartile, median, upperQuartile, highest] = [8, 24, 33, 42, 54];
     const y = 82;
     return fig('A box and whisker diagram on a number line: a box from the lower quartile to the upper quartile with a line inside it at the median, and thin whiskers out to the lowest and highest values',
-      `${arrow([16, 150], [308, 150], { w: 2.5 })}${line([X(lowest), y + 15], [X(lowerQuartile), y + 15], { w: 3.5 })}${line([X(upperQuartile), y + 15], [X(highest), y + 15], { w: 3.5 })}${rect(X(lowerQuartile), y, X(upperQuartile) - X(lowerQuartile), 30, { fill: FILL.blue, w: 3.5 })}${line([X(median), y], [X(median), y + 30], { stroke: COL.pink, w: 5 })}${line([X(lowest), y + 5], [X(lowest), y + 25], { w: 3.5 })}${line([X(highest), y + 5], [X(highest), y + 25], { w: 3.5 })}${note(X(lowest), 66, 'lowest', COL.ink, 14)}${note(X(lowerQuartile), 50, 'lower quartile', COL.ink, 14)}${note(X(median), 138, 'median', COL.pink, 15)}${note(X(upperQuartile), 50, 'upper quartile', COL.ink, 14)}${note(X(highest), 66, 'highest', COL.ink, 14)}`);
+      `${arrow([16, 150], [308, 150], { w: 2.5 })}${line([X(lowest), y + 15], [X(lowerQuartile), y + 15], { w: 3.5 })}${line([X(upperQuartile), y + 15], [X(highest), y + 15], { w: 3.5 })}${rect(X(lowerQuartile), y, X(upperQuartile) - X(lowerQuartile), 30, { fill: FILL.blue, w: 3.5 })}${line([X(median), y], [X(median), y + 30], { stroke: COL.pink, w: 5 })}${line([X(lowest), y + 5], [X(lowest), y + 25], { w: 3.5 })}${line([X(highest), y + 5], [X(highest), y + 25], { w: 3.5 })}${note(X(lowest), 66, 'lowest', COL.ink, 14)}${note(X(lowerQuartile), 36, 'lower quartile', COL.ink, 14)}${note(X(median), 138, 'median', COL.pink, 15)}${note(X(upperQuartile), 50, 'upper quartile', COL.ink, 14)}${note(X(highest), 66, 'highest', COL.ink, 14)}`);
   })(),
 
   'interquartile-range': (() => {

@@ -79,8 +79,8 @@ export const FIGS = {
       const A = [C[0], C[1] - a * u];
       return `${poly([A, B, C], { fill: FILL.blue })}${rightMark(C, A, B, 11)}${txt(C[0] - 10, C[1] - (a * u) / 2 + 6, String(a), { anchor: 'end', size: 18 })}${txt(C[0] + (b * u) / 2, C[1] + 22, String(b), { size: 18 })}${txt(mid(A, B)[0] + 10, mid(A, B)[1] - 6, String(c), { anchor: 'start', size: 18, color: COL.orange })}`;
     };
-    return fig('Two right-angled triangles whose three sides are all whole numbers: one with sides 3, 4 and 5, the other with sides 5, 12 and 13',
-      `${triangle(24, [24, 164], 3, 4, 5)}${triangle(9.6, [158, 164], 5, 12, 13)}`);
+    return fig('Two right-angled triangles whose three sides are all whole numbers: one with sides 3, 4 and 5, the other with sides 8, 15 and 17',
+      `${triangle(24, [24, 164], 3, 4, 5)}${triangle(7, [158, 164], 8, 15, 17)}`);
   })(),
 
   'angle-of-elevation': (() => {

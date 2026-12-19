@@ -75,9 +75,9 @@ export const FIGS = {
       `${nl.svg}${hops}${marks}${note(160, 44, 'hops of the same size', COL.teal, 17)}${note(160, 182, 'the numbers you land on are multiples', COL.grey, 14)}`);
   })(),
 
-  'hcf': fig('Two overlapping circles: the left holds the factors of 12 only, the right holds the factors of 18 only, and the overlap holds the factors of both, with the biggest shared factor ringed',
-    `${circle([118, 92], 70, { fill: FILL.blue, w: 3 })}${circle([202, 92], 70, { fill: FILL.green, w: 3 })}${note(88, 62, 'factors', COL.ink, 13)}${note(88, 78, 'of 12', COL.ink, 13)}${note(232, 62, 'factors', COL.ink, 13)}${note(232, 78, 'of 18', COL.ink, 13)}`
-    + `${note(80, 112, '4  12', COL.ink, 19)}${note(240, 112, '9  18', COL.ink, 19)}${note(160, 66, '1  2', COL.ink, 19)}${note(160, 92, '3', COL.ink, 19)}${circle([160, 124], 17, { fill: FILL.pink, stroke: COL.pink, w: 3 })}${note(160, 131, '6', COL.ink, 19)}${note(160, 176, 'the biggest shared factor is the', COL.grey, 14)}${note(160, 194, 'highest common factor', COL.pink, 15)}`),
+  'hcf': fig('Two overlapping circles: the left holds the factors of 16 only, the right holds the factors of 24 only, and the overlap holds the factors of both, with the biggest shared factor ringed',
+    `${circle([118, 92], 70, { fill: FILL.blue, w: 3 })}${circle([202, 92], 70, { fill: FILL.green, w: 3 })}${note(88, 62, 'factors', COL.ink, 13)}${note(88, 78, 'of 16', COL.ink, 13)}${note(232, 62, 'factors', COL.ink, 13)}${note(232, 78, 'of 24', COL.ink, 13)}`
+    + `${note(80, 112, '16', COL.ink, 19)}${note(234, 100, '3  6', COL.ink, 19)}${note(234, 124, '12', COL.ink, 19)}${note(234, 148, '24', COL.ink, 19)}${note(160, 66, '1  2', COL.ink, 19)}${note(160, 92, '4', COL.ink, 19)}${circle([160, 124], 17, { fill: FILL.pink, stroke: COL.pink, w: 3 })}${note(160, 131, '8', COL.ink, 19)}${note(160, 176, 'the biggest shared factor is the', COL.grey, 14)}${note(160, 194, 'highest common factor', COL.pink, 15)}`),
 
   'lcm': (() => {
     const X = (v) => 30 + v * 11.2;
@@ -105,8 +105,8 @@ export const FIGS = {
       `${cells}${rect(x0, y0, 6 * s, 6 * s, { fill: 'none', w: 4 })}${txt(x0 + 3 * s, y0 + 3 * s + 8, 'area 36', { size: 20 })}${measure([x0, y0 + 6 * s + 16], [x0 + 6 * s, y0 + 6 * s + 16], { stroke: COL.pink })}${note(x0 + 3 * s, y0 + 6 * s + 36, '?', COL.pink, 20)}${note(240, 90, '&radic;36', COL.ink, 24)}${note(240, 118, 'is the side', COL.grey, 15)}`);
   })(),
 
-  'cube-root': fig('A cube built from three layers of three by three small cubes, marked as 27 small cubes in all, with an edge marked with a question mark: the cube root is the length of the edge',
-    `${cubeOfCubes(3, 34, [34, 172], [18, -12])}${note(86, 192, '?', COL.pink, 20)}${note(250, 76, '27 cubes', COL.ink, 19)}${note(250, 108, '&#8731;27', COL.ink, 24)}${note(250, 134, 'is the edge', COL.grey, 15)}`),
+  'cube-root': fig('A cube built from four layers of four by four small cubes, marked as 64 small cubes in all, with an edge marked with a question mark: the cube root is the length of the edge',
+    `${cubeOfCubes(4, 26, [30, 172], [14, -10])}${note(82, 192, '?', COL.pink, 20)}${note(256, 76, '64 cubes', COL.ink, 19)}${note(256, 108, '&#8731;64', COL.ink, 24)}${note(256, 134, 'is the edge', COL.grey, 15)}`),
 
   'fraction': (() => {
     const c = [96, 100];
@@ -122,7 +122,7 @@ export const FIGS = {
     `${note(90, 66, '3', COL.ink, 54)}${line([54, 82], [126, 82], { w: 4 })}${note(90, 134, '8', COL.pink, 54)}${arrow([166, 128], [136, 128], { stroke: COL.pink, w: 3 })}${note(176, 118, 'denominator:', COL.pink, 17, 'start')}${note(176, 138, 'equal parts in', COL.pink, 16, 'start')}${note(176, 156, 'the whole', COL.pink, 16, 'start')}${bar(176, 40, 8, 3, 124, 36)}${note(238, 34, 'whole bar: 8 parts', COL.grey, 14)}`),
 
   'equivalent-fractions': fig('Three bars of the same length, split into 2, 4 and 8 equal parts, with the shaded part covering exactly the same amount of each bar',
-    `${bar(40, 28, 2, 1, 240, 34)}${bar(40, 82, 4, 2, 240, 34)}${bar(40, 136, 8, 4, 240, 34)}${note(160, 20, '1 out of 2', COL.ink, 16)}${note(160, 74, '2 out of 4', COL.ink, 16)}${note(160, 128, '4 out of 8', COL.ink, 16)}${note(160, 196, 'same amount, different names', COL.grey, 14)}`),
+    `${bar(40, 34, 2, 1, 240, 30)}${bar(40, 92, 4, 2, 240, 30)}${bar(40, 150, 8, 4, 240, 30)}${note(160, 26, '1 out of 2', COL.ink, 16)}${note(160, 84, '2 out of 4', COL.ink, 16)}${note(160, 142, '4 out of 8', COL.ink, 16)}${note(160, 196, 'same amount, different names', COL.grey, 14)}`),
 
   'improper-fraction': fig('Two bars each cut into four equal parts: the first bar is shaded completely and the second has three parts shaded, showing seven quarters, which is more than one whole',
     `${bar(40, 26, 4, 4, 240, 40)}${bar(40, 78, 4, 3, 240, 40)}${note(160, 146, '7 quarters', COL.pink, 26)}${note(160, 176, 'the top number is bigger than the bottom', COL.grey, 14)}`),

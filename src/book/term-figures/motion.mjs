@@ -60,6 +60,6 @@ export const FIGS = {
     const wave = (x) => Math.sin((x * Math.PI) / 180);
     const y = g.Y(-1.25);
     return fig('A smooth wave that goes up and down twice, repeating the same pattern; a double-headed arrow underneath marks the length of one complete cycle',
-      `${g.svg}${curve(wave, 0, 720, g.X, g.Y, PINK, 160)}${line([g.X(0), y - 5], [g.X(0), y + 5], { w: 3 })}${line([g.X(360), y - 5], [g.X(360), y + 5], { w: 3 })}${measure([g.X(0) + 2, y], [g.X(360) - 2, y], { stroke: COL.teal })}${note(g.X(180), y + 22, 'one full cycle: the period', COL.teal, 15)}`);
+      `${g.svg}${curve(wave, 0, 720, g.X, g.Y, PINK, 160)}${line([g.X(0), y - 5], [g.X(0), y + 5], { w: 3 })}${line([g.X(360), y - 5], [g.X(360), y + 5], { w: 3 })}${measure([g.X(0) + 2, y], [g.X(360) - 2, y], { stroke: COL.teal })}${note(g.X(180), y + 22, 'one cycle: the period', COL.teal, 15)}`);
   })(),
 };

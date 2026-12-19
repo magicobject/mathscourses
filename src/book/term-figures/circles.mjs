@@ -35,7 +35,7 @@ export const FIGS = {
   'arc': (() => {
     const [a0, a1] = [20, 110];
     return fig('A circle with one part of its edge drawn thick and pink between two marked points, labelled as an arc',
-      `${outline()}${path(arcData(C, R, a0, a1), { stroke: COL.pink, w: 7 })}${dot(ON(a0), COL.pink, 5.5)}${dot(ON(a1), COL.pink, 5.5)}${centre()}${txt(...ON(65, R + 22).map((n, i) => (i ? n + 5 : n + 10)), 'arc', { color: COL.pink, size: 19 })}`);
+      `${outline()}${path(arcData(C, R, a0, a1), { stroke: COL.pink, w: 7 })}${dot(ON(a0), COL.pink, 5.5)}${dot(ON(a1), COL.pink, 5.5)}${centre()}${txt(...ON(65, R + 22).map((n, i) => (i ? n + 10 : n + 10)), 'arc', { color: COL.pink, size: 19 })}`);
   })(),
 
   'sector': (() => {

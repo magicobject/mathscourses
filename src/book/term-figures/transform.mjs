@@ -6,6 +6,8 @@ const note = (x, y, s, color = COL.ink, size = 15, anchor = 'middle') => txt(x, 
 /** A graph with the same 16 pixels to a unit both ways, so shapes keep their true proportions. */
 const plane = (o = {}) => axes({ x0: -6, x1: 6, y0: -5, y1: 5, left: 64, right: 256, top: 20, bottom: 180, labels: false, ...o });
 const SHAPE = [[2, 1], [5, 1], [2, 3]];
+const MIRRORED_SHAPE = [[3, 1], [5, 1], [3, 4]];
+const TURNED_SHAPE = [[2, 3], [2, 2], [4, 2]];
 const mapPoints = (g, points) => points.map(([x, y]) => [g.X(x), g.Y(y)]);
 const triangle = (g, points, fill, stroke = COL.navy) => poly(mapPoints(g, points), { fill, stroke, w: 3 });
 
@@ -37,22 +39,22 @@ export const FIGS = {
 
   'reflection': (() => {
     const g = plane();
-    const flipped = SHAPE.map(([x, y]) => [2 - x, y]);
-    const from = mapPoints(g, SHAPE);
+    const flipped = MIRRORED_SHAPE.map(([x, y]) => [2 - x, y]);
+    const from = mapPoints(g, MIRRORED_SHAPE);
     const to = mapPoints(g, flipped);
     return fig('A grid with a dashed vertical mirror line and a triangle on its right; a matching triangle that is a mirror image sits on the left, each corner the same distance from the mirror line as its partner and joined to it by a thin dotted line',
-      `${g.svg}${line([g.X(1), g.Y(-5)], [g.X(1), g.Y(5)], { stroke: COL.pink, w: 3.5, dash: '9 6' })}${triangle(g, SHAPE, FILL.blue)}${triangle(g, flipped, FILL.green, COL.teal)}${from.map((p, i) => line(p, to[i], { stroke: COL.grey, w: 1.5, dash: '2 4' })).join('')}${note(g.X(1) + 6, g.Y(-4.2), 'mirror line', COL.pink, 14, 'start')}`);
+      `${g.svg}${line([g.X(1), g.Y(-5)], [g.X(1), g.Y(5)], { stroke: COL.pink, w: 3.5, dash: '9 6' })}${triangle(g, MIRRORED_SHAPE, FILL.blue)}${triangle(g, flipped, FILL.green, COL.teal)}${from.map((p, i) => line(p, to[i], { stroke: COL.grey, w: 1.5, dash: '2 4' })).join('')}${note(g.X(1) + 6, g.Y(-4.2), 'mirror line', COL.pink, 14, 'start')}`);
   })(),
 
   'rotation': (() => {
     const g = plane({ x0: -6, x1: 6 });
-    const turned = SHAPE.map(([x, y]) => [y, -x]);
+    const turned = TURNED_SHAPE.map(([x, y]) => [y, -x]);
     const centre = [g.X(0), g.Y(0)];
     const radius = 3.2 * 16;
     const [startX, startY] = [centre[0] + radius * Math.cos(Math.PI / 4), centre[1] - radius * Math.sin(Math.PI / 4)];
     const [endX, endY] = [centre[0] + radius * Math.cos(-Math.PI / 4), centre[1] - radius * Math.sin(-Math.PI / 4)];
     return fig('A triangle in the top right of a grid and the same triangle turned round a marked centre into the bottom right, with a curved arrow around the centre showing the direction of the turn',
-      `${g.svg}${triangle(g, SHAPE, FILL.blue)}${triangle(g, turned, FILL.green, COL.teal)}${path(`M${startX.toFixed(1)} ${startY.toFixed(1)} A${radius} ${radius} 0 0 1 ${endX.toFixed(1)} ${endY.toFixed(1)}`, { stroke: COL.pink, w: 3.5 })}${arrow([endX - 4, endY - 6], [endX, endY], { stroke: COL.pink, w: 3.5, head: 11 })}${dot(centre, COL.pink, 7)}${note(centre[0] - 8, centre[1] - 12, 'centre', COL.pink, 14, 'end')}`);
+      `${g.svg}${triangle(g, TURNED_SHAPE, FILL.blue)}${triangle(g, turned, FILL.green, COL.teal)}${path(`M${startX.toFixed(1)} ${startY.toFixed(1)} A${radius} ${radius} 0 0 1 ${endX.toFixed(1)} ${endY.toFixed(1)}`, { stroke: COL.pink, w: 3.5 })}${arrow([endX - 4, endY - 6], [endX, endY], { stroke: COL.pink, w: 3.5, head: 11 })}${dot(centre, COL.pink, 7)}${note(centre[0] - 8, centre[1] - 12, 'centre', COL.pink, 14, 'end')}`);
   })(),
 
   'quadrant': (() => {

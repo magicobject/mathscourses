@@ -22,7 +22,7 @@ export const FIGS = {
     `${box(20, 64, 72, 50, '3x', { size: 26 })}${note(108, 100, '+', COL.ink, 28)}${box(124, 64, 72, 50, '5y', { size: 26 })}${note(212, 100, MINUS, COL.ink, 28)}${box(228, 64, 72, 50, '2', { size: 26 })}${[56, 160, 264].map((x) => note(x, 142, 'term', COL.pink, 17)).join('')}${note(160, 184, 'terms are separated by + and &minus; signs', COL.grey, 14)}`),
 
   'coefficient': fig('The term 7x with the 7 in a pink box labelled as the coefficient, the number that multiplies, and the x in a teal box labelled as the unknown',
-    `${box(86, 56, 70, 64, '7', { fill: FILL.pink, size: 38, stroke: COL.pink })}${box(160, 56, 70, 64, 'x', { fill: FILL.green, size: 38, stroke: COL.teal })}${line([121, 124], [121, 146], { stroke: COL.pink, w: 2.5 })}${line([195, 124], [195, 146], { stroke: COL.teal, w: 2.5 })}${note(130, 166, 'coefficient', COL.pink, 17, 'end')}${note(130, 186, 'the number multiplying', COL.grey, 13, 'end')}${note(188, 166, 'unknown', COL.teal, 17, 'start')}${note(188, 186, 'a letter', COL.grey, 13, 'start')}`),
+    `${box(86, 56, 70, 64, '7', { fill: FILL.pink, size: 38, stroke: COL.pink })}${box(160, 56, 70, 64, 'x', { fill: FILL.green, size: 38, stroke: COL.teal })}${line([121, 124], [121, 146], { stroke: COL.pink, w: 2.5 })}${line([195, 124], [195, 146], { stroke: COL.teal, w: 2.5 })}${note(150, 166, 'coefficient', COL.pink, 17, 'end')}${note(150, 186, 'number it multiplies', COL.grey, 14, 'end')}${note(170, 166, 'unknown', COL.teal, 17, 'start')}${note(170, 186, 'a letter', COL.grey, 13, 'start')}`),
 
   'expression': fig('The algebra 3x plus 5 inside a box, with a note that it has no equals sign, so it is a statement that can be simplified but not solved',
     `${rect(50, 56, 220, 70, { fill: FILL.blue, w: 3 })}${note(160, 104, '3x + 5', COL.ink, 38)}${note(160, 156, 'no equals sign', COL.pink, 18)}${note(160, 180, 'so there is nothing to solve', COL.grey, 14)}`),
@@ -35,19 +35,19 @@ export const FIGS = {
   })(),
 
   'expand': (() => {
-    const [x0, y0, cw, rh] = [70, 40, [110, 66], [84, 44]];
-    const cells = [[0, 0, 'x&sup2;', FILL.blue], [1, 0, '3x', FILL.green], [0, 1, '2x', FILL.green], [1, 1, '6', FILL.orange]];
+    const [x0, y0, cw, rh] = [70, 36, [110, 62], [76, 56]];
+    const cells = [[0, 0, 'x&sup2;', FILL.blue], [1, 0, '3x', FILL.green], [0, 1, '4x', FILL.green], [1, 1, '12', FILL.orange]];
     const at = (c, r) => [x0 + (c ? cw[0] : 0), y0 + (r ? rh[0] : 0)];
-    return fig('A rectangle split into four parts, with x and 3 marked along the top and x and 2 down the side; the four parts are labelled x squared, 3x, 2x and 6, showing a product of two brackets multiplied out',
+    return fig('A rectangle split into four parts, with x and 3 marked along the top and x and 4 down the side; the four parts are labelled x squared, 3x, 4x and 12, showing a product of two brackets multiplied out',
       `${cells.map(([c, r, label, fill]) => `${rect(at(c, r)[0], at(c, r)[1], cw[c], rh[r], { fill, w: 3 })}${note(at(c, r)[0] + cw[c] / 2, at(c, r)[1] + rh[r] / 2 + 7, label, COL.ink, 22)}`).join('')}`
-      + `${note(x0 + cw[0] / 2, y0 - 10, 'x', COL.pink, 20)}${note(x0 + cw[0] + cw[1] / 2, y0 - 10, '3', COL.pink, 20)}${note(x0 - 14, y0 + rh[0] / 2 + 7, 'x', COL.pink, 20)}${note(x0 - 14, y0 + rh[0] + rh[1] / 2 + 7, '2', COL.pink, 20)}${note(160, 190, 'each part: one letter or number times another', COL.grey, 14)}`);
+      + `${note(x0 + cw[0] / 2, y0 - 10, 'x', COL.pink, 20)}${note(x0 + cw[0] + cw[1] / 2, y0 - 10, '3', COL.pink, 20)}${note(x0 - 14, y0 + rh[0] / 2 + 7, 'x', COL.pink, 20)}${note(x0 - 14, y0 + rh[0] + rh[1] / 2 + 7, '4', COL.pink, 20)}${note(160, 190, 'each part: one letter or number times another', COL.grey, 14)}`);
   })(),
 
   'factorise': (() => {
-    const [x0, y0, cw, rh] = [96, 52, [100, 60], [76, 40]];
-    return fig('One large rectangle whose sides are marked x plus 3 across the top and x plus 2 down the side, with the total area written in the middle as a sum, showing an expression written as a product of brackets',
-      `${rect(x0, y0, cw[0] + cw[1], rh[0] + rh[1], { fill: FILL.green, w: 4 })}${note(x0 + (cw[0] + cw[1]) / 2, y0 + (rh[0] + rh[1]) / 2 + 6, 'x&sup2; + 5x + 6', COL.ink, 22)}${line([x0 + cw[0], y0], [x0 + cw[0], y0 + rh[0] + rh[1]], { w: 1.5, dash: '4 5', stroke: '#8793a3' })}${line([x0, y0 + rh[0]], [x0 + cw[0] + cw[1], y0 + rh[0]], { w: 1.5, dash: '4 5', stroke: '#8793a3' })}`
-      + `${note(x0 + (cw[0] + cw[1]) / 2, y0 - 12, '(x + 3)', COL.pink, 20)}${note(x0 - 10, y0 + (rh[0] + rh[1]) / 2 + 6, '(x + 2)', COL.pink, 20, 'end')}${note(160, 190, 'area = length &times; width', COL.grey, 14)}`);
+    const [x0, y0, cw, rh] = [96, 38, [100, 60], [70, 52]];
+    return fig('One large rectangle whose sides are marked x plus 3 across the top and x plus 4 down the side, with the total area written in the middle as a sum, showing an expression written as a product of brackets',
+      `${rect(x0, y0, cw[0] + cw[1], rh[0] + rh[1], { fill: FILL.green, w: 4 })}${note(x0 + (cw[0] + cw[1]) / 2, y0 + (rh[0] + rh[1]) / 2 + 6, 'x&sup2; + 7x + 12', COL.ink, 22)}${line([x0 + cw[0], y0], [x0 + cw[0], y0 + rh[0] + rh[1]], { w: 1.5, dash: '4 5', stroke: '#8793a3' })}${line([x0, y0 + rh[0]], [x0 + cw[0] + cw[1], y0 + rh[0]], { w: 1.5, dash: '4 5', stroke: '#8793a3' })}`
+      + `${note(x0 + (cw[0] + cw[1]) / 2, y0 - 12, '(x + 3)', COL.pink, 20)}${note(x0 - 8, y0 + (rh[0] + rh[1]) / 2 + 6, '(x + 4)', COL.pink, 20, 'end')}${note(160, 190, 'area = length &times; width', COL.grey, 14)}`);
   })(),
 
   'difference-of-two-squares': (() => {
@@ -91,10 +91,10 @@ export const FIGS = {
 
   'position-to-term-rule': (() => {
     const pos = [1, 2, 3, 4];
-    const terms = [7, 11, 15, 19];
+    const terms = [4, 9, 14, 19];
     const xs = pos.map((_, i) => 70 + i * 62);
-    return fig('A table with the position numbers 1 to 4 in a top row and the matching terms in a bottom row, with an arrow from each position down to its term and the rule four times the position plus three written between them',
-      `${note(8, 44, 'position', COL.grey, 14, 'start')}${pos.map((p, i) => box(xs[i] - 20, 52, 40, 36, String(p), { size: 19 })).join('')}${pos.map((_, i) => arrow([xs[i], 90], [xs[i], 132], { stroke: COL.pink, w: 3 })).join('')}${note(8, 166, 'term', COL.grey, 14, 'start')}${terms.map((t, i) => box(xs[i] - 20, 136, 40, 36, String(t), { size: 19, fill: FILL.green })).join('')}${note(160, 194, 'term = 4 &times; position + 3', COL.pink, 16)}`);
+    return fig('A table with the position numbers 1 to 4 in a top row and the matching terms in a bottom row, with an arrow from each position down to its term and the rule written between them',
+      `${note(8, 44, 'position', COL.grey, 14, 'start')}${pos.map((p, i) => box(xs[i] - 20, 52, 40, 36, String(p), { size: 19 })).join('')}${pos.map((_, i) => arrow([xs[i], 90], [xs[i], 132], { stroke: COL.pink, w: 3 })).join('')}${note(8, 166, 'term', COL.grey, 14, 'start')}${terms.map((t, i) => box(xs[i] - 20, 136, 40, 36, String(t), { size: 19, fill: FILL.green })).join('')}${note(160, 194, 'term = 5 &times; position &minus; 1', COL.pink, 16)}`);
   })(),
 
   'quadratic-sequence': (() => {
@@ -108,7 +108,7 @@ export const FIGS = {
   'boundary-line': (() => {
     const panel = (x, dashed, caption, sub) => `${rect(x, 24, 136, 118, { fill: '#fff', w: 2, stroke: '#8793a3' })}${poly([[x, 120], [x + 136, 48], [x + 136, 142], [x, 142]], { fill: FILL.pink, stroke: 'none', w: 0 })}${line([x, 120], [x + 136, 48], { stroke: COL.pink, w: 4.5, dash: dashed ? '9 7' : undefined })}${note(x + 68, 166, caption, COL.ink, 16)}${note(x + 68, 186, sub, COL.grey, 13)}`;
     return fig('Two boxes each with a sloping line and the area below it shaded: in the first box the line is solid, and in the second the line is dashed',
-      `${panel(14, false, 'solid line', 'points on it count')}${panel(170, true, 'dashed line', 'points on it do not count')}`);
+      `${panel(14, false, 'solid line', 'points on it count')}${panel(170, true, 'dashed line', 'line not counted')}`);
   })(),
 
   'solution-region': (() => {
