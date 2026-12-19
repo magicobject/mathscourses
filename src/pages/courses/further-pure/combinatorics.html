@@ -4,7 +4,7 @@
     <div>
       <span class="eyebrow">Pure options &middot; Part 3</span>
       <h1>Counting</h1>
-      <p class="lead">How many ways can a race finish, a team be picked or a code be set? Listing them is slow and error-prone, so this page counts them without listing. You will use one idea over and over: <b>build the choice one step at a time and multiply</b>. From that come arrangements, selections, arrangements with conditions, overlapping groups and the sharing out of identical objects. Every method here has a check: count a small case by hand and the rule must agree.</p>
+      <p class="lead">How many ways can a race finish, a team be picked or a code be set? Listing them is slow and error-prone, so this page counts them without listing. You will use one idea over and over: <b>{term:multiplication-principle|build the choice one step at a time and multiply}</b>. From that come arrangements, selections, arrangements with conditions, overlapping groups and the sharing out of identical objects. Every method here has a check: count a small case by hand and the rule must agree.</p>
       <p class="where-use"><b>Where you will use this:</b> in the counting questions of the Further Maths pure options, and later in probability, where the first step of many questions is to count the outcomes that fit and the outcomes that are possible.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
@@ -83,9 +83,9 @@
 <section>
   <div class="wrap narrow">
     <h2>1. Arranging things in a line</h2>
-    <p>Counting starts with one rule. If a choice is made in steps, and each step can be done in a number of ways that does not depend on the earlier choices, <em>multiply</em> the numbers of ways. Arranging different items in a row is this rule used again and again: any of the items can go first, one fewer can go second, and so on. When some items are identical, swapping them does nothing, so the count has to be divided to remove the repeats.</p>
+    <p>Counting starts with one rule. If a choice is made in steps, and each step can be done in a number of ways that does not depend on the earlier choices, <em>multiply</em> the numbers of ways. Arranging different items in a row is this rule used again and again: any of the items can go first, one fewer can go second, and so on. When some items are {term:arrangement-with-repeats|identical}, swapping them does nothing, so the count has to be divided to remove the repeats.</p>
     <div class="key">
-      <p><b>Key idea:</b> {m:n} different items can be arranged in a row in {m:n!} ways, where {m:n!} is the product of every whole number from {m:n} down to 1. Arranging only {m:r} of them in a row can be done in {m:frac(n!, (n-r)!)} ways, the product of the first {m:r} factors of {m:n!}. If some of the items are identical, divide by the factorial of each group of identical items: the letters of a word with a letter repeated twice and another repeated three times are arranged in {m:frac(n!, 2! *3!)} ways.</p>
+      <p><b>Key idea:</b> {m:n} different items can be arranged in a row in {m:n!} ways, where {m:n!} is the product of every whole number from {m:n} down to 1. {term:permutation|Arranging only} {m:r} of them in a row can be done in {m:frac(n!, (n-r)!)} ways, the product of the first {m:r} factors of {m:n!}. If some of the items are identical, divide by the factorial of each group of identical items: the letters of a word with a letter repeated twice and another repeated three times are arranged in {m:frac(n!, 2! *3!)} ways.</p>
     </div>
     <div class="worked">
       <h3>Worked example: all the items in a row</h3>
@@ -216,7 +216,7 @@
     <h2>2. Choosing a group</h2>
     <p>When you pick a team, the order you pick in does not matter: the same four people are the same team. So choosing is arranging with the order thrown away. Each group of {m:r} items can be put in order in {m:r!} ways, and arranging counts every group that many times, so divide by {m:r!}. Selections are built from smaller selections by multiplying (this <em>and</em> that) and adding (this <em>or</em> that).</p>
     <div class="key">
-      <p><b>Key idea:</b> the number of ways to choose {m:r} items from {m:n} different items, when the order does not matter, is {m:nCr(n, r)=frac(n!, r!*(n-r)!)}. Choosing {m:r} to take is the same as choosing {m:n-r} to leave behind, so {m:nCr(n, r)=nCr(n, n-r)}. When a choice has several parts, multiply the counts for the parts. For &ldquo;at least one&rdquo;, count all the selections and subtract the selections that have none.</p>
+      <p><b>Key idea:</b> the number of ways to choose {m:r} items from {m:n} different items, when the order does not matter, is {m:nCr(n, r)=frac(n!, r!*(n-r)!)}. Choosing {m:r} to take is the same as choosing {m:n-r} to leave behind, so {m:nCr(n, r)=nCr(n, n-r)}. When a choice has several parts, multiply the counts for the parts. For &ldquo;at least one&rdquo;, count all the selections and {term:counting-the-complement|subtract the selections that have none}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a committee</h3>
@@ -353,7 +353,7 @@
 <section>
   <div class="wrap narrow">
     <h2>3. Arrangements with conditions</h2>
-    <p>Most counting questions add a rule: two people must sit together, two must be apart, one must be at the end, or the seats are round a table. There is a standard move for each. To keep items together, <em>glue</em> them into one block, arrange the blocks, then arrange inside the block. To keep items apart, count every arrangement and subtract the ones with them together, or place the other items first and put the awkward items in the gaps. For a circle, there is no first seat, so fix one person.</p>
+    <p>Most counting questions add a rule: two people must sit together, two must be apart, one must be at the end, or the seats are round a table. There is a standard move for each. To keep items together, <em>glue</em> them into one block, arrange the blocks, then arrange inside the block. To keep items apart, count every arrangement and subtract the ones with them together, or place the other items first and put the awkward items in the gaps. For a {term:circular-arrangement|circle}, there is no first seat, so fix one person.</p>
     <div class="key">
       <p><b>Key idea:</b> items that must be together are one block, and the block can be arranged inside itself. Items that must not be together: all arrangements minus the arrangements with them together. {m:n} different people round a table can sit in {m:(n-1)!} ways, because turning everyone round one seat does not change who sits next to whom. A mirror image of a seating counts as a different seating. When there is a rule about one place, fill that place first.</p>
     </div>
@@ -492,7 +492,7 @@
 <section>
   <div class="wrap narrow">
     <h2>4. Overlapping groups</h2>
-    <p>Some counts are of the form &ldquo;this or that&rdquo; where a thing can be both. Adding the two counts then counts the things that are both <em>twice</em>, so one copy has to be taken away. This is the inclusion-exclusion rule. With three groups there are overlaps of pairs and an overlap of all three, and the rule corrects each in turn.</p>
+    <p>Some counts are of the form &ldquo;this or that&rdquo; where a thing can be both. Adding the two counts then counts the things that are both <em>twice</em>, so one copy has to be taken away. This is the {term:inclusion-exclusion|inclusion-exclusion rule}. With three groups there are overlaps of pairs and an overlap of all three, and the rule corrects each in turn.</p>
     <div class="key">
       <p><b>Key idea:</b> for two sets, {m:abs(P union Q)=abs(P)+abs(Q)-abs(P intersect Q)}. For three sets, add the three separate counts, subtract the three counts of pairs, and add back the count of all three together. The number in none of the sets is the total minus the number in at least one. The number in exactly one of two sets is {m:abs(P)+abs(Q)-2*abs(P intersect Q)}.</p>
     </div>
@@ -624,7 +624,7 @@
 <section>
   <div class="wrap narrow">
     <h2>5. Sharing out identical objects</h2>
-    <p>When the objects are identical, only <em>how many</em> each person gets matters, not which object. Picture the objects as stars in a line, and draw bars to cut the line into one share for each person. A share can be empty, so two bars can sit next to each other. A sharing is the same as a choice of where to put the bars among the symbols, and that is a selection, so it is a count of the kind in lesson 2.</p>
+    <p>When the objects are identical, only <em>how many</em> each person gets matters, not which object. Picture the objects as {term:stars-and-bars|stars in a line, and draw bars} to cut the line into one share for each person. A share can be empty, so two bars can sit next to each other. A sharing is the same as a choice of where to put the bars among the symbols, and that is a selection, so it is a count of the kind in lesson 2.</p>
     <div class="key">
       <p><b>Key idea:</b> sharing {m:s} identical items between {m:k} people, when anyone may get none, can be done in {m:nCr(s+k-1, k-1)} ways, because a line of {m:s} stars and {m:k-1} bars has {m:s+k-1} symbols, and you choose which {m:k-1} places are bars. If everyone must get at least one, give one to each first and share the rest: {m:nCr(s-1, k-1)} ways. The same count gives the whole-number solutions of {m:x+y+z=s}. A lower limit is dealt with by giving that amount first. An upper limit is dealt with by subtracting the sharings that break it.</p>
     </div>

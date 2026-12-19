@@ -4,7 +4,7 @@
     <div>
       <span class="eyebrow">Matrices &middot; Part 3</span>
       <h1>Eigenvalues and eigenvectors</h1>
-      <p class="lead">A matrix moves every point of the plane, and most vectors are turned as well as stretched. But for many matrices there are a few special directions where a vector is <em>only</em> stretched, squashed or flipped, and so stays on the same line through the origin. A vector like that is an <b>eigenvector</b>, and the number it is multiplied by is its <b>eigenvalue</b>. They are the invariant lines through the origin that you met earlier, together with the factor by which each one is stretched. This page shows what an eigenvector is and how to test one, how to find the eigenvalues from a determinant, how to find the eigenvectors that go with them, how the same method works for 3 by 3 matrices, and what the eigenvalues tell you about the matrix.</p>
+      <p class="lead">A matrix moves every point of the plane, and most vectors are turned as well as stretched. But for many matrices there are a few special directions where a vector is <em>only</em> stretched, squashed or flipped, and so stays on the same line through the origin. A vector like that is an <b>{term:eigenvector|eigenvector}</b>, and the number it is multiplied by is its <b>{term:eigenvalue|eigenvalue}</b>. They are the {term:invariant-line|invariant lines} through the origin that you met earlier, together with the factor by which each one is stretched. This page shows what an eigenvector is and how to test one, how to find the eigenvalues from a determinant, how to find the eigenvectors that go with them, how the same method works for 3 by 3 matrices, and what the eigenvalues tell you about the matrix.</p>
       <p class="where-use"><b>Where you will use this:</b> in the next topic, diagonalisation, where the eigenvectors become the columns of a new matrix that makes powers of the original quick to find, and in exam questions that ask you to find eigenvalues and eigenvectors, or to use them to describe a transformation.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
@@ -19,7 +19,7 @@
     <div class="key"><p>This page builds on three topics: <a href="matrix-inverses.html">Inverse matrices</a> (a matrix with a determinant of zero has no inverse), <a href="invariant-points-lines.html">Invariant points and lines</a> (a line through the origin that a matrix sends onto itself) and <a href="three-planes.html">Three equations, three planes</a> (equations with zeros on the right, and when they have more than one solution). You also need to multiply a matrix by a column vector and to find a 2 by 2 and a 3 by 3 determinant. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-what-an-eigenvector-is">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
     <p><b>Which exam boards need this?</b> This is an extension topic. Some Further Maths specifications make it compulsory, and others offer it as an option or an extra, so check your own specification before you spend time on it. The method for finding eigenvalues and eigenvectors is the same in every case.</p>
-    <p><b>Names.</b> This page writes {m:A} for a square matrix, {m:v} for a column vector and {m:lambda} for an eigenvalue. {m:I} is the identity matrix, with 1s down the diagonal and 0s elsewhere. The <b>trace</b> of a matrix is the sum of the numbers on its main diagonal, and {m:det A} is its determinant. A determinant is written between vertical bars, like {m:dmat(1, 2; 3, 4)}.</p>
+    <p><b>Names.</b> This page writes {m:A} for a square matrix, {m:v} for a column vector and {m:lambda} for an eigenvalue. {m:I} is the identity matrix, with 1s down the diagonal and 0s elsewhere. The <b>{term:trace|trace}</b> of a matrix is the sum of the numbers on its main diagonal, and {m:det A} is its determinant. A determinant is written between vertical bars, like {m:dmat(1, 2; 3, 4)}.</p>
     <p><b>Calculator or by hand?</b> Every question here is by hand: the point of the topic is the method, and an exam question needs your working. Use a calculator afterwards, to check that {m:A v=lambda v} for the vector you found.</p></div>
   </div>
 </section>
@@ -230,10 +230,10 @@
 <section>
   <div class="wrap narrow">
     <h2>2. Eigenvalues of a 2 by 2 matrix</h2>
-    <p>You can test a vector, but you need a way to <em>find</em> the eigenvalues. Start from {m:A v=lambda v}. Bring everything to one side: {m:A v-lambda v=0}. Write {m:lambda v} as {m:lambda I v}, where {m:I} is the identity matrix, so that both terms have a matrix in front of {m:v}. Then {m:(A-lambda I)v=0}.</p>
+    <p>You can test a vector, but you need a way to <em>find</em> the eigenvalues. Start from {m:A v=lambda v}. Bring everything to one side: {m:A v-lambda v=0}. Write {m:lambda v} as {m:lambda I v}, where {m:I} is the {term:identity-matrix|identity matrix}, so that both terms have a matrix in front of {m:v}. Then {m:(A-lambda I)v=0}.</p>
     <p>Now {m:v} is not the zero vector, so the matrix {m:A-lambda I} sends a non-zero vector to zero. A matrix with an inverse could not do that, because the inverse would send the zero back to {m:v}, giving {m:v=0}. So {m:A-lambda I} has no inverse, and its determinant is zero.</p>
     <div class="key">
-      <p><b>Key idea:</b> the eigenvalues of {m:A} are the solutions of the <b>characteristic equation</b> {m:det(A-lambda I)=0}. To form {m:A-lambda I}, take {m:lambda} from each entry on the main diagonal and leave the other entries alone.</p>
+      <p><b>Key idea:</b> the eigenvalues of {m:A} are the solutions of the <b>{term:characteristic-equation|characteristic equation}</b> {m:det(A-lambda I)=0}. To form {m:A-lambda I}, take {m:lambda} from each entry on the main diagonal and leave the other entries alone.</p>
       <p>For a 2 by 2 matrix {m:A=mat(a, b; c, d)} this gives {m:lambda^2-(a+d) lambda+(a d-b c)=0}, which is {m:lambda^2-(trace) lambda+det A=0}. So the two eigenvalues <b>add up to the trace</b> and <b>multiply to the determinant</b>. That is a quick check on every answer.</p>
     </div>
     <div class="worked">
@@ -270,7 +270,7 @@
       <ol class="steps">
         <li>The trace is {m:5+3=8}. The determinant is {m:5*3-1*(-1)=16}.</li>
         <li>{m:lambda^2-8 lambda+16=(lambda-4)^2=0}.</li>
-        <li>So {m:lambda=4}, a repeated eigenvalue. The matrix has only one eigenvalue.</li>
+        <li>So {m:lambda=4}, a {term:repeated-eigenvalue|repeated eigenvalue}. The matrix has only one eigenvalue.</li>
       </ol>
     </div>
     <div class="worked">
@@ -280,7 +280,7 @@
         <li>The trace is {m:1+1=2}. The determinant is {m:1*1-(-2)*2=5}.</li>
         <li>{m:lambda^2-2 lambda+5=0} has discriminant {m:4-20=-16}, which is negative.</li>
         <li>{m:lambda=frac(2 plusminus sqrt(-16), 2)=1 plusminus 2i}.</li>
-        <li>The eigenvalues are complex numbers. A real vector cannot satisfy {m:F v=lambda v} with a non-real {m:lambda}, so no real vector stays on its line. This matrix turns every vector.</li>
+        <li>The eigenvalues are {term:complex-number|complex numbers}. A real vector cannot satisfy {m:F v=lambda v} with a non-real {m:lambda}, so no real vector stays on its line. This matrix turns every vector.</li>
       </ol>
     </div>
     <div class="worked">
@@ -545,7 +545,7 @@
         <li>the eigenvalues add up to the <b>trace</b> (the sum of the diagonal entries);</li>
         <li>the eigenvalues multiply to the <b>determinant</b> {m:det A}.</li>
       </ul>
-      <p>The eigenvalues of a triangular matrix (all zeros below the diagonal, or all zeros above it) are the entries on its diagonal. To find an eigenvector, solve {m:(A-lambda I)v=0}: use two of the equations, give one unknown a convenient value, and check in the third.</p>
+      <p>The eigenvalues of a {term:triangular-matrix|triangular matrix} (all zeros below the diagonal, or all zeros above it) are the entries on its diagonal. To find an eigenvector, solve {m:(A-lambda I)v=0}: use two of the equations, give one unknown a convenient value, and check in the third.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a triangular matrix</h3>

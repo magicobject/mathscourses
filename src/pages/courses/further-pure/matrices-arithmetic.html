@@ -4,8 +4,8 @@
     <div>
       <span class="eyebrow">Matrices &middot; Part 1</span>
       <h1>Matrices</h1>
-      <p class="lead">A matrix is a rectangular grid of numbers, held together as one object. It can store the numbers in a set of equations, the corners of a shape, or a rule that moves every point of the plane. This page shows you how to add and subtract matrices, multiply them by a number, and multiply two matrices together. It also shows why the order of a product matters.</p>
-      <p class="where-use"><b>Where you will use this:</b> in the next topic, Matrices as transformations, where a matrix turns, flips and stretches the plane. Then in determinants, inverse matrices and solving equations with matrices. It comes back in proof by induction (powers of a matrix), and in groups and in eigenvalues.</p>
+      <p class="lead">A {term:matrix|matrix} is a rectangular grid of numbers, held together as one object. It can store the numbers in a set of equations, the corners of a shape, or a rule that moves every point of the plane. This page shows you how to add and subtract matrices, multiply them by a number, and multiply two matrices together. It also shows why the order of a product matters.</p>
+      <p class="where-use"><b>Where you will use this:</b> in the next topic, Matrices as transformations, where a matrix turns, flips and stretches the plane. Then in determinants, inverse matrices and solving equations with matrices. It comes back in {term:proof-by-induction|proof by induction} (powers of a matrix), and in {term:group|groups} and in eigenvalues.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
   </div>
@@ -92,11 +92,11 @@
 <section>
   <div class="wrap narrow">
     <h2>1. What a matrix is</h2>
-    <p>A <b>matrix</b> is a rectangular array of numbers, written inside brackets. Each number is an <b>entry</b> (some books say <b>element</b>). The entries lie in <b>rows</b>, which run across, and <b>columns</b>, which run down. We name a matrix with a capital letter: {m:A=mat(2, -1, 0; 3, 5, 4)}.</p>
-    <p>The <b>order</b> of a matrix is its number of rows, then its number of columns. A matrix with {m:m} rows and {m:n} columns has order {m:m*n}, read &ldquo;m by n&rdquo;. The matrix A above has 2 rows and 3 columns, so its order is {m:2*3}. Rows come first. A {m:2*3} matrix has {m:2*3=6} entries.</p>
-    <p>A <b>square matrix</b> has the same number of rows as columns, such as a {m:2*2} or {m:3*3} matrix. A matrix with one column, such as {m:mat(3; -2)}, is a <b>column matrix</b>. It is the column vector from Vectors in two dimensions, written as a {m:2*1} matrix. A column matrix is often named with a small bold letter, like a vector, for example <b>v</b> = {m:mat(2; 5)}. A matrix with one row, such as {m:mat(4, 7)}, is a <b>row matrix</b>.</p>
+    <p>A <b>matrix</b> is a rectangular array of numbers, written inside brackets. Each number is an <b>{term:matrix-entry|entry}</b> (some books say <b>element</b>). The entries lie in <b>rows</b>, which run across, and <b>columns</b>, which run down. We name a matrix with a capital letter: {m:A=mat(2, -1, 0; 3, 5, 4)}.</p>
+    <p>The <b>{term:matrix-order|order}</b> of a matrix is its number of rows, then its number of columns. A matrix with {m:m} rows and {m:n} columns has order {m:m*n}, read &ldquo;m by n&rdquo;. The matrix A above has 2 rows and 3 columns, so its order is {m:2*3}. Rows come first. A {m:2*3} matrix has {m:2*3=6} entries.</p>
+    <p>A <b>{term:square-matrix|square matrix}</b> has the same number of rows as columns, such as a {m:2*2} or {m:3*3} matrix. A matrix with one column, such as {m:mat(3; -2)}, is a <b>{term:column-matrix|column matrix}</b>. It is the column vector from Vectors in two dimensions, written as a {m:2*1} matrix. A column matrix is often named with a small bold letter, like a vector, for example <b>v</b> = {m:mat(2; 5)}. A matrix with one row, such as {m:mat(4, 7)}, is a <b>{term:row-matrix|row matrix}</b>.</p>
     <p>To say where an entry is, give its row and then its column. In A above, the entry in row 2, column 3 is 4, and the entry in row 1, column 2 is {m:-1}.</p>
-    <p>Two matrices are <b>equal</b> only when they have the same order and every pair of entries in the same position is equal. So {m:mat(1, 2)} and {m:mat(1; 2)} are not equal: one is {m:1*2} and the other is {m:2*1}. Section 8 uses this to find unknown entries.</p>
+    <p>Two matrices are <b>{term:equal-matrices|equal}</b> only when they have the same order and every pair of entries in the same position is equal. So {m:mat(1, 2)} and {m:mat(1; 2)} are not equal: one is {m:1*2} and the other is {m:2*1}. Section 8 uses this to find unknown entries.</p>
     <!-- No figure for this lesson: the transformation figures come in the next topic, once a matrix has something to move. -->
     <div class="key">
       <p><b>Key idea:</b> a matrix is a grid of entries. Its order is its number of rows, then its number of columns. Two matrices are equal only if they have the same order and equal entries in every position.</p>
@@ -380,11 +380,11 @@
 <section>
   <div class="wrap narrow">
     <h2>4. Multiplying two matrices</h2>
-    <p>Multiplying two matrices is not done entry by entry. To see why, start with equations. Take the left sides of two equations, {m:2x+y} and {m:x-y}. Store the coefficients in a matrix and the letters in a column: {m:mat(2, 1; 1, -1)mat(x; y)}. We want this product to give the two left sides back, {m:mat(2x+y; x-y)}.</p>
+    <p>{term:matrix-multiplication|Multiplying two matrices} is not done entry by entry. To see why, start with equations. Take the left sides of two equations, {m:2x+y} and {m:x-y}. Store the coefficients in a matrix and the letters in a column: {m:mat(2, 1; 1, -1)mat(x; y)}. We want this product to give the two left sides back, {m:mat(2x+y; x-y)}.</p>
     <p>So each row of the matrix goes with the column: multiply the matching entries, then add. With {m:x=3} and {m:y=1}, the first row gives {m:2*3+1*1=7} and the second row gives {m:1*3+(-1)*1=2}. For a second matrix with two columns, do the same with each column in turn. (Why it works, near the end of the page, gives the full reason.)</p>
     <p>That is the rule. Each entry of the product comes from one <b>row</b> of the first matrix and one <b>column</b> of the second. Multiply the matching entries, then add them up.</p>
     <p>In letters, for {m:A=mat(a, b; c, d)} and {m:B=mat(e, f; g, h)}, {m:AB=mat(ae+bg, af+bh; ce+dg, cf+dh)}. For example, the entry in row 1, column 2 of {m:AB} uses row 1 of A, which is {m:a, b}, and column 2 of B, which is {m:f, h}. It is {m:a*f+b*h}.</p>
-    <p><b>When is AB defined?</b> A row of A must have the same number of entries as a column of B. So the number of <i>columns</i> of A must equal the number of <i>rows</i> of B. Then the matrices are called <b>conformable</b> for multiplication. Suppose A is {m:2*3} and B is {m:3*4}. Each row of A and each column of B has 3 entries, so they pair up, and AB is defined. There is one entry of AB for each row of A with each column of B. A has 2 rows and B has 4 columns, so AB is {m:2*4}. In general, {m:m*n} times {m:n*p} gives {m:m*p}: the middle numbers match, and the outer numbers give the order. If the middle numbers differ, AB is not defined.</p>
+    <p><b>When is AB defined?</b> A row of A must have the same number of entries as a column of B. So the number of <i>columns</i> of A must equal the number of <i>rows</i> of B. Then the matrices are called <b>{term:conformable|conformable}</b> for multiplication. Suppose A is {m:2*3} and B is {m:3*4}. Each row of A and each column of B has 3 entries, so they pair up, and AB is defined. There is one entry of AB for each row of A with each column of B. A has 2 rows and B has 4 columns, so AB is {m:2*4}. In general, {m:m*n} times {m:n*p} gives {m:m*p}: the middle numbers match, and the outer numbers give the order. If the middle numbers differ, AB is not defined.</p>
     <div class="key">
       <p><b>Key idea:</b> AB is defined when the number of columns of A equals the number of rows of B. A product of an {m:m*n} matrix and an {m:n*p} matrix has order {m:m*p}. The entry in row i, column j is row i of A times column j of B, added up.</p>
     </div>
@@ -490,14 +490,14 @@
 <section>
   <div class="wrap narrow">
     <h2>5. AB and BA are usually different</h2>
-    <p>For numbers, {m:3*5=5*3}. For matrices, {m:AB} and {m:BA} are usually <i>different</i>. We say that matrix multiplication is not <b>commutative</b>. There are three ways it can go wrong:</p>
+    <p>For numbers, {m:3*5=5*3}. For matrices, {m:AB} and {m:BA} are usually <i>different</i>. We say that matrix multiplication is not <b>{term:commutative|commutative}</b>. There are three ways it can go wrong:</p>
     <ul class="tick">
       <li>{m:AB} is defined but {m:BA} is not. For example, A is {m:2*3} and B is {m:3*3}.</li>
       <li>Both are defined but have different orders. For example, A is {m:2*3} and B is {m:3*2}: {m:AB} is {m:2*2} and {m:BA} is {m:3*3}.</li>
       <li>Both have the same order but different entries. This happens even for two {m:2*2} matrices.</li>
     </ul>
     <p>Sometimes {m:AB=BA}, for example when one of them is the identity matrix (section 6). But you must never assume it.</p>
-    <p>Some rules do hold. Multiplication is <b>associative</b>: {m:(AB)C=A(BC)}. You can group the matrices either way, as long as you keep them in the same order, so we write {m:ABC}. Multiplication also <b>distributes</b> over addition, but the order must be kept: {m:A(B+C)=AB+AC} and {m:(A+B)C=AC+BC}. A scalar can go anywhere: {m:(kA)B=k(AB)=A(kB)}.</p>
+    <p>Some rules do hold. Multiplication is <b>{term:associative|associative}</b>: {m:(AB)C=A(BC)}. You can group the matrices either way, as long as you keep them in the same order, so we write {m:ABC}. Multiplication also <b>distributes</b> over addition, but the order must be kept: {m:A(B+C)=AB+AC} and {m:(A+B)C=AC+BC}. A scalar can go anywhere: {m:(kA)B=k(AB)=A(kB)}.</p>
     <div class="key">
       <p><b>Key idea:</b> in general {m:AB != BA}. But {m:(AB)C=A(BC)}, and {m:A(B+C)=AB+AC} with every matrix kept in the same order.</p>
     </div>
@@ -591,8 +591,8 @@
 <section>
   <div class="wrap narrow">
     <h2>6. The zero and identity matrices</h2>
-    <p>The <b>zero matrix</b>, written {m:O}, has every entry 0. There is one for every order: {m:mat(0, 0; 0, 0)} is the {m:2*2} zero matrix, and {m:mat(0, 0, 0; 0, 0, 0)} is the {m:2*3} one. It does what 0 does for numbers: {m:A+O=A}, {m:A-A=O}, and {m:AO=O} and {m:OA=O} whenever the product is defined.</p>
-    <p>The <b>identity matrix</b>, written {m:I}, is a square matrix with 1 on the leading diagonal (from the top left to the bottom right) and 0 everywhere else: {m:mat(1, 0; 0, 1)} and {m:mat(1, 0, 0; 0, 1, 0; 0, 0, 1)}. It does what 1 does for numbers: {m:AI=A} and {m:IA=A}. For a square matrix, I has the same order as A. For a non-square matrix such as {m:2*3}, {m:AI} needs a {m:3*3} identity, and {m:IA} needs a {m:2*2} identity.</p>
+    <p>The <b>{term:zero-matrix|zero matrix}</b>, written {m:O}, has every entry 0. There is one for every order: {m:mat(0, 0; 0, 0)} is the {m:2*2} zero matrix, and {m:mat(0, 0, 0; 0, 0, 0)} is the {m:2*3} one. It does what 0 does for numbers: {m:A+O=A}, {m:A-A=O}, and {m:AO=O} and {m:OA=O} whenever the product is defined.</p>
+    <p>The <b>{term:identity-matrix|identity matrix}</b>, written {m:I}, is a square matrix with 1 on the {term:leading-diagonal|leading diagonal} (from the top left to the bottom right) and 0 everywhere else: {m:mat(1, 0; 0, 1)} and {m:mat(1, 0, 0; 0, 1, 0; 0, 0, 1)}. It does what 1 does for numbers: {m:AI=A} and {m:IA=A}. For a square matrix, I has the same order as A. For a non-square matrix such as {m:2*3}, {m:AI} needs a {m:3*3} identity, and {m:IA} needs a {m:2*2} identity.</p>
     <p>But matrices are not numbers. If two numbers multiply to give 0, one of them is 0. Two matrices can multiply to give {m:O} when neither is {m:O}. And you cannot &ldquo;cancel&rdquo; a matrix: {m:AB=AC} does not mean {m:B=C}.</p>
     <div class="key">
       <p><b>Key idea:</b> A + O = A, AO = O, and AI = IA = A. But {m:AB=O} does not mean {m:A=O} or {m:B=O}.</p>
@@ -684,9 +684,9 @@
     <p>A square matrix can be multiplied by itself: {m:A^2=AA}, {m:A^3=AAA}, and so on. The matrix must be square. If A is {m:2*3}, the middle numbers of {m:2*3} times {m:2*3} are 3 and 2, so {m:AA} is not defined. If A is {m:3*3}, then {m:A^2} is {m:3*3} too, and the same holds for any square matrix.</p>
     <p>The usual rules of powers hold for positive whole numbers, because multiplication is associative: {m:A^r*A^s=A^(r+s)} and {m:(A^r)^s=A^(rs)}. To work out {m:A^3}, find {m:A^2} first, then multiply by A: {m:A^3=A^2*A}. That is the same as {m:A*A^2}.</p>
     <p>Do not use the rule from numbers that {m:(ab)^2=a^2b^2}. For matrices {m:(AB)^2=ABAB}, and you cannot swap the middle B and A, so {m:(AB)^2} is usually not {m:A^2B^2}.</p>
-    <p>A <b>diagonal matrix</b> has zeros everywhere except on the leading diagonal. Its powers are quick to find: for {m:D=mat(a, 0; 0, b)}, {m:D^n=mat(a^n, 0; 0, b^n)}. The worked example below multiplies one out to show why.</p>
+    <p>A <b>{term:diagonal-matrix|diagonal matrix}</b> has zeros everywhere except on the leading diagonal. Its powers are quick to find: for {m:D=mat(a, 0; 0, b)}, {m:D^n=mat(a^n, 0; 0, b^n)}. The worked example below multiplies one out to show why.</p>
     <div class="key">
-      <p><b>Key idea:</b> {m:A^n} means A multiplied by itself n times, and only a square matrix has powers. Work out {m:A^2}, then {m:A^3=A^2*A}, and so on. {m:(AB)^2=ABAB}, not {m:A^2B^2}.</p>
+      <p><b>Key idea:</b> {m:A^n} means A multiplied by itself n times, and only a square matrix has {term:power-of-a-matrix|powers}. Work out {m:A^2}, then {m:A^3=A^2*A}, and so on. {m:(AB)^2=ABAB}, not {m:A^2B^2}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a square and a cube</h3>

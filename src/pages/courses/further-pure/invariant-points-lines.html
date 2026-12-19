@@ -91,9 +91,9 @@
 <section>
   <div class="wrap narrow">
     <h2>1. Invariant points</h2>
-    <p>A point is <b>invariant</b> under a matrix M if M leaves it where it is: the image of the point is the point itself. In symbols, the point {m:P} is invariant when {m:M P=P}. The word means &ldquo;does not vary&rdquo;. It does not mean that the whole plane stays still, only that this one point does.</p>
+    <p>A point is <b>{term:invariant-point|invariant}</b> under a matrix M if M leaves it where it is: the image of the point is the point itself. In symbols, the point {m:P} is invariant when {m:M P=P}. The word means &ldquo;does not vary&rdquo;. It does not mean that the whole plane stays still, only that this one point does.</p>
     <p>The origin is always invariant, because {m:M mat(0; 0)=mat(0; 0)} for every matrix. So the real question is always: <b>is there any other invariant point?</b></p>
-    <p>To find the invariant points, write the point as {m:(x, y)} and ask for {m:M mat(x; y)=mat(x; y)}. With {m:M=mat(a, b; c, d)} that is a pair of equations: {m:a x+b y=x} and {m:c x+d y=y}. Take {m:x} and {m:y} to the left and you get {m:(a-1)x+b y=0} and {m:c x+(d-1)y=0}. These are the equations that matter, so it is worth remembering that <b>you subtract 1 from each number on the main diagonal</b>. There are three things that can happen:</p>
+    <p>To find the invariant points, write the point as {m:(x, y)} and ask for {m:M mat(x; y)=mat(x; y)}. With {m:M=mat(a, b; c, d)} that is a pair of equations: {m:a x+b y=x} and {m:c x+d y=y}. Take {m:x} and {m:y} to the left and you get {m:(a-1)x+b y=0} and {m:c x+(d-1)y=0}. These are the equations that matter, so it is worth remembering that <b>you subtract 1 from each number on the {term:leading-diagonal|main diagonal}</b>. There are three things that can happen:</p>
     <ul class="tick">
       <li><b>Only the origin.</b> The two equations have no solution except {m:x=0, y=0}. Most matrices are like this, for example every enlargement except the one with scale factor 1.</li>
       <li><b>A line of invariant points.</b> The two equations say the same thing, and every point of one line through the origin is invariant. The next lesson is about this case.</li>
@@ -200,14 +200,14 @@
 <section>
   <div class="wrap narrow">
     <h2>2. Lines of invariant points</h2>
-    <p>Sometimes the two equations {m:(a-1)x+b y=0} and {m:c x+(d-1)y=0} say the same thing. One is a multiple of the other, so there is really only one equation, and it has a whole line of solutions. Every point of that line is invariant: a <b>line of invariant points</b>. Every point of the line stays exactly where it is.</p>
+    <p>Sometimes the two equations {m:(a-1)x+b y=0} and {m:c x+(d-1)y=0} say the same thing. One is a multiple of the other, so there is really only one equation, and it has a whole line of solutions. Every point of that line is invariant: a <b>{term:line-of-invariant-points|line of invariant points}</b>. Every point of the line stays exactly where it is.</p>
     <p>The line always goes through the origin, because the origin is invariant. So its equation is {m:y=mx}, or {m:x=0}. You find it from either equation, using whichever one is not {m:0=0}.</p>
     <p>When do the two equations say the same thing? Start with numbers. Take {m:M=mat(3, 2; 3, 4)}. Subtract 1 from each diagonal number: the equations are {m:2x+2y=0} and {m:3x+3y=0}. The first gives {m:y=-x}. The second gives {m:3y=-3x}, which is {m:y=-x} again. Both are lines through the origin with gradient {m:-1}, so they are the same line.</p>
     <p>Now the same in letters. If {m:b} is not 0, the first equation, {m:(a-1)x+b y=0}, rearranges to {m:y=frac(1-a, b)x}. If {m:d-1} is not 0, the second equation, {m:c x+(d-1)y=0}, rearranges to {m:y=frac(-c, d-1)x}. Both lines go through the origin, so they are the same line exactly when their gradients are equal:</p>
     <p>{m:frac(1-a, b)=frac(-c, d-1)}.</p>
     <p>Multiply both sides by {m:b(d-1)}: {m:(1-a)(d-1)=-b c}. Multiply both sides by {m:-1}: {m:(a-1)(d-1)=b c}, which is {m:(a-1)(d-1)-b c=0}. For the matrix above, {m:(3-1)(4-1)-2*3=6-6=0}.</p>
     <p>So the equations are repeats of each other exactly when the number {m:(a-1)(d-1)-b c} is zero. If {m:b} or {m:d-1} is 0, you cannot divide by it, so there is no gradient to compare. That equation may be a vertical line, such as {m:x=0}, or it may say nothing at all: when {m:b=0} and {m:a=1}, the first equation is {m:0x+0y=0}, which is true for every point. Write the two equations out and compare them. The same number test still gives the right answer.</p>
-    <p>The figure shows a new kind of transformation, called a <b>shear</b>. The points of one line stay where they are, and every other point slides parallel to that line. Here the x-axis stays put, and the point {m:(x, y)} slides along to {m:(x+2y, y)}: the higher the point, the further it slides.</p>
+    <p>The figure shows a new kind of transformation, called a <b>{term:shear|shear}</b>. The points of one line stay where they are, and every other point slides parallel to that line. Here the x-axis stays put, and the point {m:(x, y)} slides along to {m:(x+2y, y)}: the higher the point, the further it slides.</p>
     <figure class="figure-lg">{fig:invariant-points-lines-shear}<figcaption>The matrix {m:mat(1, 2; 0, 1)} sends the unit square (dashed) to the shaded parallelogram. The corners on the x-axis, {m:(0, 0)} and {m:(1, 0)}, do not move: the x-axis is a line of invariant points. The corners {m:(1, 1)} and {m:(0, 1)} go to {m:(3, 1)} and {m:(2, 1)}.</figcaption></figure>
     <p>Reflections are the standard examples. The mirror line is a line of invariant points, because a point on the mirror is its own image. The reflection in the x-axis has the x-axis, the reflection in {m:y=x} has the line {m:y=x}, and so on.</p>
     <div class="key">
@@ -315,7 +315,7 @@
 <section>
   <div class="wrap narrow">
     <h2>3. Testing whether a line is invariant</h2>
-    <p>A line is <b>invariant</b> (a <b>line sent to itself</b>) if the image of every point on the line is also on the line. The points do not have to stay where they are: they can slide along the line. This is a weaker condition than a line of invariant points, so every line of invariant points is an invariant line, but not the other way round.</p>
+    <p>A line is <b>{term:invariant-line|invariant}</b> (a <b>line sent to itself</b>) if the image of every point on the line is also on the line. The points do not have to stay where they are: they can slide along the line. This is a weaker condition than a line of invariant points, so every line of invariant points is an invariant line, but not the other way round.</p>
     <p>An example makes the difference clear. The stretch {m:M=mat(3, 0; 0, 1)} sends {m:(x, y)} to {m:(3x, y)}. The line {m:y=2} is made of points {m:(x, 2)}, which go to {m:(3x, 2)}. That is another point of the line {m:y=2}, so the line is invariant. But the point {m:(1, 2)} moves to {m:(3, 2)}, so the line is not a line of invariant points.</p>
     <figure class="figure-lg">{fig:invariant-points-lines-stretch}<figcaption>The stretch {m:mat(3, 0; 0, 1)} sends triangle T, with corners {m:(0, 1)}, {m:(1, 1)} and {m:(1, 2)}, to its shaded image T&prime;, with corners {m:(0, 1)}, {m:(3, 1)} and {m:(3, 2)}. The y-axis is a line of invariant points. The lines {m:y=1} and {m:y=2} are invariant, but their points slide along them.</figcaption></figure>
     <p>To test a line, take the point {m:(x, y)} on it, find its image, and ask whether the image is on the line too. To test the line {m:y=mx}, take the points {m:(x, mx)}.</p>
@@ -676,7 +676,7 @@
 <section>
   <div class="wrap narrow">
     <h2>6. Invariants of reflections, rotations and stretches</h2>
-    <p>You know the matrices of the reflections, rotations, enlargements and stretches from the last topic. Their invariant points and lines follow from the pictures, and every one of them can be checked with the equations from lessons 1 to 5. Here is the summary.</p>
+    <p>You know the matrices of the {term:reflection-matrix|reflections}, {term:rotation-matrix|rotations}, {term:enlargement-matrix|enlargements} and {term:stretch-matrix|stretches} from the last topic. Their invariant points and lines follow from the pictures, and every one of them can be checked with the equations from lessons 1 to 5. Here is the summary.</p>
     <ul class="tick">
       <li><b>Reflection in a line through the origin.</b> The mirror line is a line of invariant points. Every line perpendicular to the mirror is an invariant line, because each point of it goes to its mirror image on the other side of the mirror, along the same perpendicular. The mirror line is invariant too.</li>
       <li><b>Rotation about the origin through an angle other than 0 or 180 degrees.</b> Only the origin is invariant, and there are no invariant lines, because every line through the origin turns.</li>

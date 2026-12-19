@@ -1188,7 +1188,7 @@ test('the page names the boards, the calculator advice and the flag for OCR A, l
   assert.deepEqual(SOURCE.match(/href="https?:/g) ?? [], []);
   assert.doesNotMatch(SOURCE, /data-say|<iframe|<script/);
   assert.ok(/^[\x00-\x7f]*$/.test(SOURCE), 'plain ASCII');
-  assert.doesNotMatch(SOURCE, /\{term:|\{know-more/);
+  assert.doesNotMatch(SOURCE, /\{know-more/);
 });
 
 test('a "How to type a matrix answer" list comes before the first matrix question', () => {

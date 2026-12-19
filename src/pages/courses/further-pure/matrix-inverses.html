@@ -81,10 +81,10 @@
 <section>
   <div class="wrap narrow">
     <h2>1. The inverse when the determinant is 1</h2>
-    <p>The <b>inverse</b> of a matrix {m:M} is the matrix that undoes it. It is written {m:M^(-1)}, and said &ldquo;M inverse&rdquo;. If {m:M} sends a point to a new place, {m:M^(-1)} sends the new point back. Doing one and then the other changes nothing, so both products are the <b>identity matrix</b> {m:I=mat(1, 0; 0, 1)}:</p>
+    <p>The <b>{term:inverse-matrix|inverse}</b> of a matrix {m:M} is the matrix that undoes it. It is written {m:M^(-1)}, and said &ldquo;M inverse&rdquo;. If {m:M} sends a point to a new place, {m:M^(-1)} sends the new point back. Doing one and then the other changes nothing, so both products are the <b>{term:identity-matrix|identity matrix}</b> {m:I=mat(1, 0; 0, 1)}:</p>
     <p>{m:M M^(-1)=I} and {m:M^(-1) M=I}.</p>
     <p>The small {m:-1} is a label, not a power. {m:M^(-1)} does not mean &ldquo;1 divided by M&rdquo;, because you cannot divide by a matrix.</p>
-    <p>For a 2 by 2 matrix there is a formula. To find the inverse of {m:M=mat(a, b; c, d)}, <b>swap</b> the two numbers on the main diagonal ({m:a} and {m:d}), <b>change the sign</b> of the other two ({m:b} and {m:c}), and <b>divide</b> every entry by the determinant {m:a d-b c}. In this lesson the determinant is always 1, so the dividing changes nothing. Lesson 2 does the rest.</p>
+    <p>For a 2 by 2 matrix there is a formula. To find the inverse of {m:M=mat(a, b; c, d)}, <b>swap</b> the two numbers on the {term:leading-diagonal|main diagonal} ({m:a} and {m:d}), <b>change the sign</b> of the other two ({m:b} and {m:c}), and <b>divide</b> every entry by the {term:determinant|determinant} {m:a d-b c}. In this lesson the determinant is always 1, so the dividing changes nothing. Lesson 2 does the rest.</p>
     <div class="key">
       <p><b>Key idea:</b> {m:M^(-1)=frac(1, a d-b c)mat(d, -b; -c, a)}. Swap {m:a} and {m:d}. Change the signs of {m:b} and {m:c}. Divide by {m:det M}. It only works when {m:det M} is not 0.</p>
     </div>
@@ -344,7 +344,7 @@
 <section>
   <div class="wrap narrow">
     <h2>3. Matrices with no inverse</h2>
-    <p>The formula divides by the determinant. If {m:det M=0}, you would be dividing by zero, and that cannot be done. A matrix with a determinant of 0 has <b>no inverse</b>. It is called <b>singular</b>. A matrix with an inverse is called <b>non-singular</b>.</p>
+    <p>The formula divides by the determinant. If {m:det M=0}, you would be dividing by zero, and that cannot be done. A matrix with a determinant of 0 has <b>no inverse</b>. It is called <b>{term:singular-matrix|singular}</b>. A matrix with an inverse is called <b>{term:non-singular-matrix|non-singular}</b>.</p>
     <p>There is a picture behind this. A matrix with determinant 0 squashes the whole plane onto a line (or a point). Different points are sent to the same place. Then nothing can undo it, because the inverse would have to send that one place back to two different points at once.</p>
     <p>Questions often put an unknown {m:k} in the matrix and ask for the values of {m:k} for which there is no inverse. Write the determinant in terms of {m:k}, set it equal to 0 and solve. If you are asked when the inverse <b>does</b> exist, the answer is every value of {m:k} except the ones you found.</p>
     <div class="key">
@@ -469,10 +469,10 @@
 <section>
   <div class="wrap narrow">
     <h2>4. Inverses of products, and matrix equations</h2>
-    <p>Put on your socks, then your shoes. To undo it, take off your shoes first, then your socks. The same is true of matrices. {m:A B} means &ldquo;do {m:B}, then do {m:A}&rdquo;. To undo it you undo {m:A} first, then {m:B}. So the order <b>reverses</b>:</p>
+    <p>Put on your socks, then your shoes. To undo it, take off your shoes first, then your socks. The same is true of matrices. {m:A B} means &ldquo;do {m:B}, then do {m:A}&rdquo;. To undo it you undo {m:A} first, then {m:B}. So the order <b>{term:inverse-of-a-product|reverses}</b>:</p>
     <p>{m:(A B)^(-1)=B^(-1) A^(-1)}.</p>
     <p>Two more facts help. The inverse of the inverse is the matrix you started with: {m:(A^(-1))^(-1)=A}. And the determinant of the inverse is 1 divided by the determinant: {m:det(M^(-1))=frac(1, det M)}, because {m:det(M M^(-1))=det I=1}.</p>
-    <p>An <b>equation for a matrix</b> {m:X} is solved with the inverse, but the side matters. In {m:A X=B}, multiply both sides by {m:A^(-1)} <b>on the left</b>: {m:A^(-1) A X=A^(-1) B}, and {m:A^(-1) A=I}, so {m:X=A^(-1) B}. In {m:X A=B}, multiply both sides by {m:A^(-1)} <b>on the right</b>: {m:X=B A^(-1)}. Matrices do not commute, so these two answers are different.</p>
+    <p>An <b>{term:matrix-equation|equation for a matrix}</b> {m:X} is solved with the inverse, but the side matters. In {m:A X=B}, multiply both sides by {m:A^(-1)} <b>on the left</b>: {m:A^(-1) A X=A^(-1) B}, and {m:A^(-1) A=I}, so {m:X=A^(-1) B}. In {m:X A=B}, multiply both sides by {m:A^(-1)} <b>on the right</b>: {m:X=B A^(-1)}. Matrices do not commute, so these two answers are different.</p>
     <div class="key">
       <p><b>Key idea:</b> {m:(A B)^(-1)=B^(-1) A^(-1)}, in the reverse order. To solve {m:A X=B}, use {m:X=A^(-1) B}. To solve {m:X A=B}, use {m:X=B A^(-1)}. The inverse goes on the same side of both sides.</p>
     </div>
@@ -610,7 +610,7 @@
       <li>An <b>enlargement</b> with scale factor {m:k} and centre the origin is undone by an enlargement with scale factor {m:frac(1, k)}. A <b>stretch</b> by a factor {m:s} in one direction is undone by a stretch by a factor {m:frac(1, s)} in the same direction.</li>
       <li>A <b>shear</b> (lesson 1) keeps the points of one line through the origin where they are and slides every other point parallel to that line. It is undone by the shear that slides them back.</li>
     </ul>
-    <p>The area scale factor follows too. If {m:M} multiplies area by {m:abs(det M)}, then {m:M^(-1)} multiplies area by {m:frac(1, abs(det M))}.</p>
+    <p>The {term:area-scale-factor|area scale factor} follows too. If {m:M} multiplies area by {m:abs(det M)}, then {m:M^(-1)} multiplies area by {m:frac(1, abs(det M))}.</p>
     <p>For two transformations, &ldquo;{m:A} then {m:B}&rdquo; has the matrix {m:B A}. The inverse is {m:(B A)^(-1)=A^(-1) B^(-1)}: undo {m:B} first, then {m:A}.</p>
     <div class="key">
       <p><b>Key idea:</b> {m:M^(-1)} undoes {m:M}. Reflections are their own inverses, a rotation is undone by the opposite rotation, an enlargement or a stretch by the reciprocal scale factor. To find the point {m:M} sent to {m:Q}, work out {m:M^(-1)Q}. The area scale factor of the inverse is the reciprocal.</p>
@@ -732,9 +732,9 @@
     <p>A 3 by 3 matrix has an inverse when its determinant is not 0. The method is new, but every piece of it is a 2 by 2 determinant, which you can already do. It has five steps. Many exam questions let you use a calculator for this. By hand it is longer, but it follows a pattern.</p>
     <ol>
       <li>Find the <b>determinant</b> {m:det M}, by expanding along the top row as you did in the last topic. If it is 0, stop: there is no inverse.</li>
-      <li>Write the <b>matrix of minors</b>. The <b>minor</b> of an entry is the determinant of the 2 by 2 matrix left when you cross out the row and the column that the entry is in. Do this for each of the nine entries.</li>
-      <li>Write the <b>matrix of cofactors</b>. The <b>cofactor</b> of an entry is its minor with a sign put on it. Change the sign of every other minor, in a chequerboard pattern that starts with plus at the top left: plus, minus, plus on the top row, minus, plus, minus on the middle row, plus, minus, plus on the bottom row.</li>
-      <li><b>Transpose</b> it: row 1 becomes column 1, row 2 becomes column 2, and row 3 becomes column 3. For example, the transpose of {m:mat(1, 2, 3; 4, 5, 6; 7, 8, 9)} is {m:mat(1, 4, 7; 2, 5, 8; 3, 6, 9)}. The numbers on the main diagonal stay where they are, and the others swap across it. The transpose of the matrix of cofactors is called the <b>adjugate</b>.</li>
+      <li>Write the <b>matrix of minors</b>. The <b>{term:minor|minor}</b> of an entry is the determinant of the 2 by 2 matrix left when you cross out the row and the column that the entry is in. Do this for each of the nine entries.</li>
+      <li>Write the <b>matrix of cofactors</b>. The <b>{term:cofactor|cofactor}</b> of an entry is its minor with a sign put on it. Change the sign of every other minor, in a {term:sign-chequerboard|chequerboard pattern} that starts with plus at the top left: plus, minus, plus on the top row, minus, plus, minus on the middle row, plus, minus, plus on the bottom row.</li>
+      <li><b>{term:transpose|Transpose}</b> it: row 1 becomes column 1, row 2 becomes column 2, and row 3 becomes column 3. For example, the transpose of {m:mat(1, 2, 3; 4, 5, 6; 7, 8, 9)} is {m:mat(1, 4, 7; 2, 5, 8; 3, 6, 9)}. The numbers on the main diagonal stay where they are, and the others swap across it. The transpose of the matrix of cofactors is called the <b>{term:adjugate|adjugate}</b>.</li>
       <li><b>Divide</b> every entry by the determinant.</li>
     </ol>
     <p>Take care with the signs in step 3, and with the transpose in step 4. These are the two steps where marks are lost. The formula for a 2 by 2 matrix is the same pattern: the cofactors of {m:mat(a, b; c, d)} are {m:mat(d, -c; -b, a)}, and the transpose is {m:mat(d, -b; -c, a)}.</p>

@@ -4,7 +4,7 @@
     <div>
       <span class="eyebrow">Vectors &middot; Part 1</span>
       <h1>Lines in 3-D</h1>
-      <p class="lead">A straight line in three dimensions is fixed by one point on it and one direction along it. Written as a vector equation, {m:r=a+lambda d}, the point is the position vector {m:a}, the direction is the vector {m:d}, and the number {m:lambda} slides you along the line. This page covers the vector form and the Cartesian form of a line, how to tell whether two lines are parallel, are the same line, cross at a point, or are <b>skew</b> (they never meet and are not parallel, which can only happen in three dimensions), how to find the point where two lines cross, and the angle between two lines.</p>
+      <p class="lead">A straight line in three dimensions is fixed by one point on it and one direction along it. Written as a {term:vector-equation-of-a-line|vector equation}, {m:r=a+lambda d}, the point is the position vector {m:a}, the direction is the vector {m:d}, and the number {m:lambda} slides you along the line. This page covers the vector form and the {term:cartesian-form-of-a-line|Cartesian form} of a line, how to tell whether two lines are parallel, are the same line, cross at a point, or are <b>{term:skew-lines|skew}</b> (they never meet and are not parallel, which can only happen in three dimensions), how to find the point where two lines cross, and the {term:angle-between-two-lines|angle between two lines}.</p>
       <p class="where-use"><b>Where you will use this:</b> in the topic on planes, where a line meeting a plane and the angle between a line and a plane come from the same equations. Later topics find the shortest distance from a point to a line and between two skew lines, and mechanics uses the same equation for the path of a body that moves in a straight line.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
@@ -83,9 +83,9 @@
 <section>
   <div class="wrap narrow">
     <h2>1. The vector equation of a line</h2>
-    <p>To describe a straight line you need two things: one point that is on it, and the direction it runs in. If {m:A} is a point on the line, its position vector {m:a} is the first thing. If {m:d} is a vector that runs along the line, called a <b>direction vector</b>, that is the second. Every point {m:R} of the line is reached from the origin by going to {m:A} and then some number of steps of size {m:d}. Write {m:r} for the position vector of {m:R}:</p>
+    <p>To describe a straight line you need two things: one point that is on it, and the direction it runs in. If {m:A} is a point on the line, its position vector {m:a} is the first thing. If {m:d} is a vector that runs along the line, called a <b>{term:direction-vector|direction vector}</b>, that is the second. Every point {m:R} of the line is reached from the origin by going to {m:A} and then some number of steps of size {m:d}. Write {m:r} for the position vector of {m:R}:</p>
     <p>{m:r=a+lambda d}</p>
-    <p>The letter {m:lambda} is the <b>parameter</b>. It is a real number, and each value of it gives one point of the line. {m:lambda=0} gives {m:A} itself, {m:lambda=1} is one step of {m:d} on, {m:lambda=-1} is one step back, and {m:lambda=frac(1, 2)} is half way to the first step.</p>
+    <p>The letter {m:lambda} is the <b>{term:parameter-of-a-line|parameter}</b>. It is a real number, and each value of it gives one point of the line. {m:lambda=0} gives {m:A} itself, {m:lambda=1} is one step of {m:d} on, {m:lambda=-1} is one step back, and {m:lambda=frac(1, 2)} is half way to the first step.</p>
     <figure class="figure-lg">{fig:vector-lines-3d-line}<figcaption>The line {m:r=col(1, 1, 1)+lambda col(1, 2, 1)}. The dashed arrow {m:a} goes from the origin to {m:A}, and the point {m:R} is the one with {m:lambda=1}, a step of {m:col(1, 2, 1)} on from {m:A}. A drawing of space is not to scale along the x-axis.</figcaption></figure>
     <p>Three things to get right every time:</p>
     <ul class="tick">
@@ -659,7 +659,7 @@
 <section>
   <div class="wrap narrow">
     <h2>5. The angle between two lines</h2>
-    <p>The angle between two lines is the angle between their <b>direction vectors</b>, found with the scalar product exactly as on the last page. Use the vectors that are multiplied by {m:lambda} and {m:mu}. The position vectors have nothing to do with it, and the lines do not have to meet: two skew lines have an angle too, found the same way.</p>
+    <p>The angle between two lines is the angle between their <b>direction vectors</b>, found with the {term:scalar-product|scalar product} exactly as on the last page. Use the vectors that are multiplied by {m:lambda} and {m:mu}. The position vectors have nothing to do with it, and the lines do not have to meet: two skew lines have an angle too, found the same way.</p>
     <p>With direction vectors {m:d_1} and {m:d_2}, and {m:theta} the angle between those vectors,</p>
     <p>{m:cos theta=frac(d_1"."d_2, abs(d_1)abs(d_2))}</p>
     <p>Two crossing lines make four angles, two equal acute angles and two equal obtuse angles that add up to {m:180deg}. A question that asks for <b>the angle between two lines</b>, or the acute angle, wants the acute one. If {m:d_1"."d_2} is negative, the angle between the two direction vectors is obtuse. A direction vector can point either way along its line, and turning one round changes the sign of {m:d_1"."d_2} and nothing else. So subtract the obtuse angle from {m:180deg}, or use the scalar product without its minus sign.</p>

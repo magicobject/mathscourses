@@ -4,8 +4,8 @@
     <div>
       <span class="eyebrow">Algebra, series and graphs &middot; Part 1</span>
       <h1>Standard sums</h1>
-      <p class="lead">Adding up the first {m:n} terms of a series one by one is slow, and a formula for the total is faster. This page gives you the standard results for the sum of the whole numbers, of their squares and of their cubes, and shows how to build the sum of almost any polynomial series from them. It also shows how to write the answer as a factorised formula and how to find the number of terms from a given total.</p>
-      <p class="where-use"><b>Where you will use this:</b> in later topics: Proof by induction, where these results are the first things you prove, and Method of differences. It also comes back in probability and statistics at university, where sums of squares are everywhere.</p>
+      <p class="lead">Adding up the first {m:n} terms of a series one by one is slow, and a formula for the total is faster. This page gives you {term:standard-sums|the standard results} for the sum of the whole numbers, of {term:sum-of-squares-formula|their squares} and of {term:sum-of-cubes-formula|their cubes}, and shows how to build the sum of almost any {term:polynomial-series|polynomial series} from them. It also shows how to write the answer as a factorised formula and how to find the number of terms from a given total.</p>
+      <p class="where-use"><b>Where you will use this:</b> in later topics: {term:proof-by-induction|Proof by induction}, where these results are the first things you prove, and Method of differences. It also comes back in probability and statistics at university, where sums of squares are everywhere.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
   </div>
@@ -88,7 +88,7 @@
   <div class="wrap narrow">
     <h2>1. Sigma notation and summing whole numbers</h2>
     <p>The Greek capital letter sigma, &Sigma;, means &ldquo;add up&rdquo;. The number below it is the first value of the counter {m:r}, the number above is the last, and the expression after it says what to add. So {m:sum(r=1, 4)r^2=1+4+9+16=30}. The letter {m:r} is only a counter and does not appear in the answer.</p>
-    <p>This topic is about adding up the first {m:n} terms of a series <em>in one formula</em>, without adding the terms one by one. That needs three standard results, and two rules for combining them. This lesson has the first result and the rules.</p>
+    <p>This topic is about adding up the first {m:n} terms of a series <em>in one formula</em>, without adding the terms one by one. That needs three {term:standard-sums|standard results}, and two rules for combining them. This lesson has the first result and the rules.</p>
     <p><b>Two rules.</b> A sum of terms is the sum of the separate sums: {m:sum(r=1, n)(f(r)+g(r))=sum(r=1, n)f(r)+sum(r=1, n)g(r)}. A number multiplying every term comes outside: {m:sum(r=1, n)c f(r)=csum(r=1, n)f(r)}.</p>
     <p><b>A constant.</b> A term that does not contain {m:r} is the same in every one of the {m:n} terms, so {m:sum(r=1, n)c=nc}. In particular {m:sum(r=1, n)1=n}.</p>
     <p><b>The whole numbers.</b> {m:sum(r=1, n)r=1+2+3+"..."+n=frac(n(n+1), 2)}. This is the sum of an arithmetic series from Arithmetic sequences and series, and you need to know it.</p>
@@ -194,7 +194,7 @@
 <section>
   <div class="wrap narrow">
     <h2>2. The sum of the squares</h2>
-    <p>The sum of the squares of the first {m:n} whole numbers is</p>
+    <p>{term:sum-of-squares-formula|The sum of the squares} of the first {m:n} whole numbers is</p>
     <p>{m:sum(r=1, n)r^2=1^2+2^2+3^2+"..."+n^2=frac(n(n+1)(2n+1), 6)}.</p>
     <p>Try it with {m:n=4}: {m:1+4+9+16=30}, and {m:frac(4*5*9, 6)=frac(180, 6)=30}. The result is not obvious, and the page ends with a derivation in Why it works. In an exam you use the result. It is in most boards&rsquo; formula booklets. Check your own, and learn it if it is not there.</p>
     <p>The formula has three factors in the numerator: {m:n}, {m:n+1} and {m:2n+1}. Always check a formula you have written from memory with {m:n=1}. A single term must give {m:1^2=1}: {m:frac(1*2*3, 6)=1}.</p>
@@ -303,7 +303,7 @@
 <section>
   <div class="wrap narrow">
     <h2>3. The sum of the cubes</h2>
-    <p>The sum of the cubes of the first {m:n} whole numbers is</p>
+    <p>{term:sum-of-cubes-formula|The sum of the cubes} of the first {m:n} whole numbers is</p>
     <p>{m:sum(r=1, n)r^3=1^3+2^3+3^3+"..."+n^3=frac(n^2(n+1)^2, 4)=(frac(n(n+1), 2))^2}.</p>
     <p>The last form says that the sum of the cubes is the <em>square of the sum of the numbers</em>: {m:sum(r=1, n)r^3=(sum(r=1, n)r)^2}. Try it with {m:n=3}: {m:1+8+27=36} and {m:(1+2+3)^2=6^2=36}. It is the easiest of the three results to remember and to use, because you only need {m:frac(n(n+1), 2)}, then square it.</p>
     <p>It is in most boards&rsquo; formula booklets. Check your own, and learn it if it is not there. As before, test a remembered formula with {m:n=1}: {m:frac(1^2*2^2, 4)=1}.</p>
@@ -530,7 +530,7 @@
 <section>
   <div class="wrap narrow">
     <h2>5. Sums that do not start at 1</h2>
-    <p>The standard results all start at {m:r=1}. For a sum that starts at {m:r=k}, work out the sum up to {m:n} and take away the terms you do not want, which are the terms up to {m:k-1}:</p>
+    <p>The standard results all start at {m:r=1}. For {term:sum-from-k|a sum that starts at} {m:r=k}, work out the sum up to {m:n} and take away the terms you do not want, which are the terms up to {m:k-1}:</p>
     <p>{m:sum(r=k, n)f(r)=sum(r=1, n)f(r)-sum(r=1, k-1)f(r)}.</p>
     <p>Take away the sum up to {m:k-1}, not up to {m:k}: the term at {m:r=k} is one you want to keep. The number of terms in {m:sum(r=k, n)f(r)} is {m:n-k+1}, and this matters when the sum has a constant term.</p>
     <div class="key">
@@ -637,7 +637,7 @@
 <section>
   <div class="wrap narrow">
     <h2>6. The general term of a series</h2>
-    <p>Sometimes the series is written out, not in sigma notation. To sum it, find the formula for the {m:r}th term, then write the series as a sum. Look at how each term changes with its position {m:r}.</p>
+    <p>Sometimes the series is written out, not in sigma notation. To sum it, find {term:general-term-of-series|the formula} for the {m:r}th term, then write the series as a sum. Look at how each term changes with its position {m:r}.</p>
     <p>The series {m:1*2+2*3+3*4+"..."} has {m:r}th term {m:r(r+1)}. The series {m:2^2+4^2+6^2+"..."} has {m:r}th term {m:(2r)^2=4r^2}. The odd numbers {m:1+3+5+"..."} have {m:r}th term {m:2r-1}. Test your formula with {m:r=1} and {m:r=2} against the first terms.</p>
     <p>The last term tells you the top limit. If the last term is {m:(2n)^2}, the counter {m:r} runs to {m:n}. If a sum is up to {m:2n} terms, write {m:2n} wherever the formula has {m:n}. For example, with {m:n=3}, {m:sum(r=1, 2n)r} is {m:1+2+3+4+5+6=21}. The formula with 6 in place of {m:n} gives {m:frac(6*7, 2)=21}. In letters: {m:sum(r=1, 2n)r=frac(2n(2n+1), 2)}.</p>
     <div class="key">

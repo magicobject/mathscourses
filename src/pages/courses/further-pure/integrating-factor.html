@@ -4,7 +4,7 @@
     <div>
       <span class="eyebrow">Differential equations &middot; Part 2</span>
       <h1>First-order linear equations</h1>
-      <p class="lead">Some equations, such as {m:frac(dy, dx)+2y=4}, mix {m:y} and its derivative so that neither integrating {m:y} on its own nor separating the variables works well. There is a neat way in: multiply the whole equation by a carefully chosen function, the <b>integrating factor</b>, so that the left-hand side becomes the derivative of a single product. Then one integration finishes the job. This page shows how to put an equation into the right shape first, how to find the integrating factor, how to place the constant of integration correctly, how to use a starting value, and how the method models cooling, drug doses and mixing.</p>
+      <p class="lead">Some equations, such as {m:frac(dy, dx)+2y=4}, mix {m:y} and its derivative so that neither integrating {m:y} on its own nor separating the variables works well. There is a neat way in: multiply the whole equation by a carefully chosen function, the <b>{term:integrating-factor|integrating factor}</b>, so that the left-hand side becomes the derivative of a single product. Then one integration finishes the job. This page shows how to put an equation into the right shape first, how to find the integrating factor, how to place the constant of integration correctly, how to use a starting value, and how the method models cooling, drug doses and mixing.</p>
       <p class="where-use"><b>Where you will use this:</b> in the later topics on differential equations, where the same ideas return; in exam questions that give an equation and ask for a general or particular solution; and in any model where something changes at a rate that depends on how much of it there is, such as cooling, a drug in the blood or salt in a tank.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
@@ -94,7 +94,7 @@
 <section>
   <div class="wrap narrow">
     <h2>1. Standard form and integrating factor</h2>
-    <p>A <b>first-order linear</b> equation has {m:frac(dy, dx)} and {m:y} in it, each to the first power and never multiplied together. {m:frac(dy, dx)+3y=x} is one. {m:frac(dy, dx)+y^2=x} is not, because of the {m:y^2}. The method needs one fixed shape, the <b>standard form</b>:</p>
+    <p>A <b>{term:order-of-differential-equation|first-order} {term:linear-differential-equation|linear}</b> equation has {m:frac(dy, dx)} and {m:y} in it, each to the first power and never multiplied together. {m:frac(dy, dx)+3y=x} is one. {m:frac(dy, dx)+y^2=x} is not, because of the {m:y^2}. The method needs one fixed shape, the <b>{term:linear-standard-form|standard form}</b>:</p>
     <div class="key">
       <p><b>Key idea:</b> the standard form is {m:frac(dy, dx)+P y=Q}, where {m:P} and {m:Q} are functions of {m:x} or plain numbers. The coefficient of {m:frac(dy, dx)} must be exactly 1. If it is not, divide every term, including the right-hand side, by that coefficient. {m:P} is the coefficient of {m:y} once {m:y} is on the left, with its sign. The <b>integrating factor</b> is {m:I=e^(int() P dx)}. No constant of integration is needed. Simplify with {m:e^(ln f)=f}.</p>
     </div>
@@ -384,7 +384,7 @@
     <h2>3. Particular solutions from starting values</h2>
     <p>The solution with {m:+c} in it is the <b>general solution</b>: one constant, and so a whole family of curves. A starting value, such as {m:y=5} when {m:x=0}, picks out one curve, called the <b>particular solution</b>. Put the starting values into the general solution <b>after</b> you have divided by {m:I}, when {m:y} stands on its own, and solve for {m:c}. Then write the full solution with the number in place of {m:c}.</p>
     <div class="key">
-      <p><b>Key idea:</b> the general solution has one arbitrary constant. A starting value of {m:y} for one value of {m:x} fixes it: put them into the general solution and solve for {m:c}. For a solution {m:y=a+c e^(-kx)} with {m:k>0}, the term {m:c e^(-kx)} fades away as {m:x} grows, so every curve settles at the steady value {m:y=a}.</p>
+      <p><b>Key idea:</b> the general solution has one {term:arbitrary-constant|arbitrary constant}. A starting value of {m:y} for one value of {m:x} fixes it: put them into the general solution and solve for {m:c}. For a solution {m:y=a+c e^(-kx)} with {m:k>0}, the term {m:c e^(-kx)} fades away as {m:x} grows, so every curve settles at the {term:steady-value|steady value} {m:y=a}.</p>
     </div>
     <figure class="figure-lg">{fig:integrating-factor-solution-family}<figcaption>Solutions of {m:frac(dy, dx)+2y=4}: the curves {m:y=2+A e^(-2x)}, all closing in on the dotted line {m:y=2}. The solid curve is the one through {m:(0, 5)}, which has {m:A=3}.</figcaption></figure>
     <div class="worked">
@@ -510,7 +510,7 @@
     <h2>4. Equations not yet in standard form</h2>
     <p>Often the equation arrives with a number or a function in front of {m:frac(dy, dx)}, or with {m:y} on the wrong side. Rearrange first. If the coefficient of {m:frac(dy, dx)} is not 1, divide every term by it: the term in {m:y}, the term in {m:frac(dy, dx)} and the right-hand side {m:Q}. Dividing {m:P} but not {m:Q} is the commonest mistake in this topic, and it makes the whole answer wrong.</p>
     <div class="key">
-      <p><b>Key idea:</b> rearrange into {m:frac(dy, dx)+P y=Q} <b>before</b> you read off {m:P}. Divide every term, including the right-hand side. Then {m:I} and {m:I Q} come from the new {m:P} and the new {m:Q}. An equation with {m:y^2}, {m:y frac(dy, dx)} or {m:sin y} in it is not linear, and this method does not apply.</p>
+      <p><b>Key idea:</b> rearrange into {m:frac(dy, dx)+P y=Q} <b>before</b> you read off {m:P}. Divide every term, including the right-hand side. Then {m:I} and {m:I Q} come from the new {m:P} and the new {m:Q}. An equation with {m:y^2}, {m:y frac(dy, dx)} or {m:sin y} in it is not {term:linear-differential-equation|linear}, and this method does not apply.</p>
     </div>
     <div class="worked">
       <h3>Worked example: dividing by x</h3>
@@ -645,9 +645,9 @@
 <section>
   <div class="wrap narrow">
     <h2>5. Modelling with first-order equations</h2>
-    <p>Many things change at a rate set by how much there is. Newton&rsquo;s law of cooling says an object cools at a rate proportional to the difference between its temperature and the room&rsquo;s. A drug is infused at a steady rate and cleared by the body at a rate proportional to the amount present. Each model is an equation {m:frac(dy, dt)+k y=a}, where {m:k} is a positive constant: the loss is proportional to {m:y}, and {m:a} is the steady input.</p>
+    <p>Many things change at a rate set by how much there is. {term:newtons-law-of-cooling|Newton&rsquo;s law of cooling} says an object cools at a rate proportional to the difference between its temperature and the room&rsquo;s. A drug is infused at a steady rate and cleared by the body at a rate proportional to the amount present. Each model is an equation {m:frac(dy, dt)+k y=a}, where {m:k} is a positive constant: the loss is proportional to {m:y}, and {m:a} is the steady input.</p>
     <div class="key">
-      <p><b>Key idea:</b> {m:frac(dy, dt)+k y=a} has the general solution {m:y=frac(a, k)+c e^(-k t)}. The term {m:c e^(-k t)} fades away, so {m:y} settles at the <b>steady value</b> {m:frac(a, k)}, where input and loss balance and {m:frac(dy, dt)=0}. The starting value fixes {m:c}. With the letter {m:t} for time the integrating factor is {m:e^(k t)}.</p>
+      <p><b>Key idea:</b> {m:frac(dy, dt)+k y=a} has the general solution {m:y=frac(a, k)+c e^(-k t)}. The term {m:c e^(-k t)} fades away, so {m:y} settles at the <b>{term:steady-value|steady value}</b> {m:frac(a, k)}, where input and loss balance and {m:frac(dy, dt)=0}. The starting value fixes {m:c}. With the letter {m:t} for time the integrating factor is {m:e^(k t)}.</p>
     </div>
     <figure class="figure-lg">{fig:integrating-factor-infusion-graph}<figcaption>The concentration {m:C=15(1-e^(-0.2t))} for a steady infusion. It rises quickly at first, then levels off at the steady value 15, which it approaches but never reaches.</figcaption></figure>
     <div class="worked">

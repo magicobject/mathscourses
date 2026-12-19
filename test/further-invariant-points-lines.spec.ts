@@ -152,7 +152,7 @@ test.describe('the maths and figures are drawn and the page is navigable', () =>
 
   test('every figure has a title and a description', async ({ page }) => {
     await page.goto(PAGE_PATH);
-    const figures = await page.locator('figure svg').evaluateAll((nodes) => nodes.map((node) => ({
+    const figures = await page.locator('main figure svg').evaluateAll((nodes) => nodes.map((node) => ({
       title: node.querySelector('title')?.textContent ?? '',
       description: node.querySelector('desc')?.textContent ?? '',
     })));

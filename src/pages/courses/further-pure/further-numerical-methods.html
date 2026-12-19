@@ -19,7 +19,7 @@
     <div class="key"><p>This page builds on A-level <a href="../a-level/trapezium-rule.html">The trapezium rule</a> and A-level <a href="../a-level/differential-equations.html">First-order differential equations</a>. You need to use the trapezium rule with a table of ordinates, to say whether an estimate is too big or too small, and to solve {m:frac(dy, dx)=f(x)g(y)} by separating the variables. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-the-mid-ordinate-rule">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
     <p><b>Which exam boards need this?</b> This is an extension topic: some Further Maths specifications make it compulsory and others do not set it, so check your own. Where it is set, boards generally include estimating an integral by Simpson&rsquo;s rule, and solving a first-order differential equation numerically by a step-by-step method. Boards differ over which methods are named, which formulae you are given and whether finite-difference approximations to a second derivative are included, so check your specification for what you must learn and what you may quote.</p>
-    <p><b>Names.</b> Every method here cuts an interval into pieces of equal width. The width of one piece is {m:h}, whether it is a strip under a curve, a step along a solution, or the gap between values in a finite difference. A method with {m:n} pieces runs from {m:x_0} to {m:x_n=x_0+n h}. The value at {m:x_r=x_0+r h} is {m:y_r}. The <b>error</b> of an estimate is the estimate minus the exact value, so a positive error means the estimate is too big.</p>
+    <p><b>Names.</b> Every method here cuts an interval into pieces of equal width. The {term:step-length|width of one piece} is {m:h}, whether it is a strip under a curve, a step along a solution, or the gap between values in a finite difference. A method with {m:n} pieces runs from {m:x_0} to {m:x_n=x_0+n h}. The value at {m:x_r=x_0+r h} is {m:y_r}. The <b>error</b> of an estimate is the estimate minus the exact value, so a positive error means the estimate is too big.</p>
     <p><b>Calculator or by hand?</b> Every method is a repeated calculation, so a calculator does the arithmetic. Show each ordinate or step so a marker can follow it, keep every digit your calculator holds until the last line, and round only the final answer. Set the calculator to radians for any integral with a sine or cosine. Do not round a value from a table of data: use it as it is given.</p></div>
   </div>
 </section>
@@ -77,9 +77,9 @@
 <section>
   <div class="wrap narrow">
     <h2>1. The mid-ordinate rule</h2>
-    <p>The trapezium rule joins the upper ends of the ordinates with straight lines. The <b>mid-ordinate rule</b> does something simpler. It cuts the interval into {m:n} strips of equal width {m:h}. For each strip it takes the height of the curve at the <em>middle</em> of the strip, and treats the strip as a rectangle of that height. The first strip runs from {m:a} to {m:a+h}, so its middle is {m:a+frac(h, 2)}, and each middle after that is {m:h} further on.</p>
+    <p>The trapezium rule joins the upper ends of the ordinates with straight lines. The <b>{term:mid-ordinate-rule|mid-ordinate rule}</b> does something simpler. It cuts the interval into {m:n} strips of equal width {m:h}. For each strip it takes the height of the curve at the <em>middle</em> of the strip, and treats the strip as a rectangle of that height. The first strip runs from {m:a} to {m:a+h}, so its middle is {m:a+frac(h, 2)}, and each middle after that is {m:h} further on.</p>
     <div class="key">
-      <p><b>Key idea:</b> for {m:int(a, b) y dx}, take {m:n} strips of width {m:h=frac(b-a, n)}. The <b>mid-ordinates</b> are the values of {m:y} at the middle of each strip. The estimate {m:M} is {m:h} times the sum of the {m:n} mid-ordinates. Call the mid-ordinate of strip {m:i} {m:u_i}, so {m:M=h(u_1+u_2+"..."+u_n)}. It uses {m:n} ordinates, where the trapezium rule uses {m:n+1}.</p>
+      <p><b>Key idea:</b> for {m:int(a, b) y dx}, take {m:n} strips of width {m:h=frac(b-a, n)}. The <b>{term:mid-ordinate|mid-ordinates}</b> are the values of {m:y} at the middle of each strip. The estimate {m:M} is {m:h} times the sum of the {m:n} mid-ordinates. Call the mid-ordinate of strip {m:i} {m:u_i}, so {m:M=h(u_1+u_2+"..."+u_n)}. It uses {m:n} ordinates, where the trapezium rule uses {m:n+1}.</p>
     </div>
     <figure class="figure-lg">{fig:further-numerical-methods-midordinate}<figcaption>The integral of {m:frac(1, x)} from 1 to 3 with 4 strips. Each rectangle has the height of the curve at the middle of its strip.</figcaption></figure>
     <div class="worked">
@@ -207,7 +207,7 @@
 <section>
   <div class="wrap narrow">
     <h2>2. Simpson&rsquo;s rule</h2>
-    <p>The trapezium rule replaces the curve on each strip by a straight line. <b>Simpson&rsquo;s rule</b> does better: it takes the curve on <em>two</em> strips at a time and replaces it with a parabola through three ordinates. A parabola bends, so it follows a curve more closely than a straight line. Because the strips go in pairs, Simpson&rsquo;s rule needs an <em>even</em> number of strips, which means an odd number of ordinates.</p>
+    <p>The trapezium rule replaces the curve on each strip by a straight line. <b>{term:simpsons-rule|Simpson&rsquo;s rule}</b> does better: it takes the curve on <em>two</em> strips at a time and replaces it with a parabola through three ordinates. A parabola bends, so it follows a curve more closely than a straight line. Because the strips go in pairs, Simpson&rsquo;s rule needs an <em>even</em> number of strips, which means an odd number of ordinates.</p>
     <div class="key">
       <p><b>Key idea:</b> with {m:n} strips ({m:n} even) of width {m:h}, and ordinates {m:y_0, y_1, "...", y_n}, {m:S=frac(h, 3)[y_0+y_n+4P+2Q]}, where {m:P=y_1+y_3+y_5+"..."} and {m:Q=y_2+y_4+y_6+"..."}. The first and last ordinates are counted once. The ordinates in odd positions are multiplied by 4. The ordinates in even positions, apart from the first and last, are multiplied by 2.</p>
     </div>
@@ -346,7 +346,7 @@
 <section>
   <div class="wrap narrow">
     <h2>3. Euler&rsquo;s method</h2>
-    <p>A first-order differential equation {m:frac(dy, dx)=f(x, y)} tells you the gradient at every point. If you also know one point on the solution, {m:(x_0, y_0)}, you can follow the gradient. <b>Euler&rsquo;s method</b> moves a small step {m:h} along the tangent at the point you are at, lands on a new point, and repeats. Each step uses the gradient at the <em>start</em> of the step.</p>
+    <p>A first-order differential equation {m:frac(dy, dx)=f(x, y)} tells you the gradient at every point. If you also know one point on the solution, {m:(x_0, y_0)}, you can follow the gradient. <b>{term:eulers-method|Euler&rsquo;s method}</b> moves a small step {m:h} along the tangent at the point you are at, lands on a new point, and repeats. Each step uses the gradient at the <em>start</em> of the step.</p>
     <div class="key">
       <p><b>Key idea:</b> for {m:frac(dy, dx)=f(x, y)} with {m:y=y_0} at {m:x=x_0}, {m:x_(r+1)=x_r+h} and {m:y_(r+1)=y_r+h f(x_r, y_r)}. The number {m:h f(x_r, y_r)} is the gradient times the width of the step: it is how far the tangent rises. Always use the {m:x_r} and {m:y_r} from the <em>start</em> of the step.</p>
     </div>
@@ -484,7 +484,7 @@
 <section>
   <div class="wrap narrow">
     <h2>4. The improved Euler method</h2>
-    <p>Euler&rsquo;s method uses the gradient at the start of a step for the whole step. If the gradient is changing, that is a poor choice. The <b>improved Euler method</b> takes two gradients and averages them. The first is at the start of the step, as before. The second is at the end of the step, but the end is not known yet, so it is found by taking an ordinary Euler step first.</p>
+    <p>Euler&rsquo;s method uses the gradient at the start of a step for the whole step. If the gradient is changing, that is a poor choice. The <b>{term:improved-euler-method|improved Euler method}</b> takes two gradients and averages them. The first is at the start of the step, as before. The second is at the end of the step, but the end is not known yet, so it is found by taking an ordinary Euler step first.</p>
     <div class="key">
       <p><b>Key idea:</b> for {m:frac(dy, dx)=f(x, y)}, one step is {m:k_1=h f(x_r, y_r)}, then {m:k_2=h f(x_r+h, y_r+k_1)}, then {m:y_(r+1)=y_r+frac(1, 2)(k_1+k_2)}. Here {m:k_1} is the rise of the tangent at the start of the step. The number {m:k_2} is the rise predicted by the gradient at the point where that tangent ends. The step uses the average of the two rises.</p>
     </div>
@@ -613,7 +613,7 @@
     <h2>5. Finite differences</h2>
     <p>A derivative is the limit of a fraction as a gap shrinks to zero. Keep the gap {m:h} small but not zero, and the fraction is an <b>approximation</b> to the derivative, built from values of {m:y} alone. Write {m:y_r=y(x_r)}, where {m:x_r=x_0+r h}. There are three approximations to know. They let you replace a differential equation by an equation for the next value, which is what a numerical method needs.</p>
     <div class="key">
-      <p><b>Key idea:</b> the <b>forward difference</b> approximates {m:y'(x_r)} by {m:frac(y_(r+1)-y_r, h)}. The <b>central difference</b> approximates it by {m:frac(y_(r+1)-y_(r-1), 2h)}. For the second derivative, {m:y''(x_r)} is approximated by {m:frac(y_(r+1)-2y_r+y_(r-1), h^2)}. In each fraction the numerator is made from values of {m:y}, and the denominator is the size of the gap they span: {m:h}, {m:2h} or {m:h^2}. The central difference looks both ways, so it is usually much more accurate than the forward difference.</p>
+      <p><b>Key idea:</b> the <b>{term:forward-difference|forward difference}</b> approximates {m:y'(x_r)} by {m:frac(y_(r+1)-y_r, h)}. The <b>{term:central-difference|central difference}</b> approximates it by {m:frac(y_(r+1)-y_(r-1), 2h)}. For the {term:second-difference|second derivative}, {m:y''(x_r)} is approximated by {m:frac(y_(r+1)-2y_r+y_(r-1), h^2)}. In each fraction the numerator is made from values of {m:y}, and the denominator is the size of the gap they span: {m:h}, {m:2h} or {m:h^2}. The central difference looks both ways, so it is usually much more accurate than the forward difference.</p>
     </div>
     <div class="worked">
       <h3>Worked example: forward and central differences</h3>
