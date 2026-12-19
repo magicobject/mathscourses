@@ -86,7 +86,7 @@ export const STATICS_FIGURES = {
 
   'triangle-of-forces': (() => {
     const [ax, ay, bx, cy] = [34, 150, 106, 96]; // legs 72 and 54: forces 12 and 9, hypotenuse 90 for 15
-    const [px, py] = [236, 128];
+    const [px, py] = [214, 128];
     return picture({
       id: 'triangle-of-forces',
       height: 196,
