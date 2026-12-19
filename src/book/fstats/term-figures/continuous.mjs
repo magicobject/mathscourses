@@ -227,21 +227,24 @@ const rateParameter = (() => {
 
 const lackOfMemory = (() => {
   const s = 1.6;
+  const waitAhead = 1.4;
   const top = canvas({ id: 'tf-lack-of-memory-1', height: 176, x: [-0.2, 5.2], y: [0, 1.3], pad: { left: 40, top: 28, bottom: 44 } });
   top.fill((x) => exponentialPdf(x, 1), s, 5);
   top.path((x) => exponentialPdf(x, 1), { from: 0, to: 5 });
-  top.axisX({ ticks: [[0, '0'], [s, 's']], name: 'time from the start', nameGap: 36 });
+  top.axisX({ ticks: [[0, '0'], [s, 's'], [s + waitAhead, 's + t']], name: 'time from the start', nameGap: 36 });
   top.pixelText(180, 14, 'already waited s without an event', { cls: 'nv' });
   top.seg(s, 0, s, exponentialPdf(s, 1), 'guide');
-  const bottom = canvas({ id: 'tf-lack-of-memory-2', height: 176, x: [-0.2, 5.2 - s], y: [0, 1.3], pad: { left: 40, top: 28, bottom: 44 } });
+  top.seg(s + waitAhead, 0, s + waitAhead, exponentialPdf(s + waitAhead, 1), 'guide');
+  const bottom = canvas({ id: 'tf-lack-of-memory-2', height: 176, x: [-0.2, 5.2], y: [0, 1.3], pad: { left: 40, top: 28, bottom: 44 } });
   bottom.fill((x) => exponentialPdf(x, 1), 0, 3.4, { kind: 'b' });
   bottom.path((x) => exponentialPdf(x, 1), { from: 0, to: 3.4 });
-  bottom.axisX({ ticks: [[0, 's']], name: 'time still to wait, from s', nameGap: 36 });
+  bottom.axisX({ ticks: [[0, '0'], [waitAhead, 't']], name: 'time still to wait, from s', nameGap: 36 });
+  bottom.seg(waitAhead, 0, waitAhead, exponentialPdf(waitAhead, 1), 'guide');
   bottom.pixelText(180, 14, 'the wait ahead: the same curve again', { cls: 'hi' });
   return compose({
     height: 354,
     placed: [{ canvas: top }, { canvas: bottom, dy: 178 }],
-    ariaLabel: 'Two copies of the same falling exponential curve. The upper one is drawn from time zero with the part after a time s hatched. The lower one starts again at s and shows the time still to wait, and it has exactly the same shape as the first, so the time already waited makes no difference.',
+    ariaLabel: 'Two copies of the same falling exponential curve. The upper one is drawn from time zero with the part after a time s hatched. The lower one starts again at s and shows the time still to wait, on the same scale with a time t marked, and it has exactly the same shape as the first, so the time already waited makes no difference.',
   });
 })();
 
@@ -255,7 +258,8 @@ const linearCoding = (() => {
   c.seg(shift, 0, shift, normalPdf(shift, shift, scale), 'guide');
   c.legend([{ cls: 'curve-b', text: 'X' }, { cls: 'curve', text: 'aX + b' }], 16, 14);
   c.arrow(0, 0.1, shift, 0.1, { cls: 'line-red' });
-  c.text(shift / 2, 0.1, 'adds b', { cls: 'hi small halo', dy: -10 });
+  c.text(-4, 0.395, 'mean moves', { cls: 'hi small', anchor: 'start' });
+  c.text(-4, 0.345, 'to aE(X)+b', { cls: 'hi small', anchor: 'start' });
   c.text(8.9, 0.27, 'a stretches', { cls: 'hi small', anchor: 'end' });
   c.text(8.9, 0.205, 'the spread', { cls: 'hi small', anchor: 'end' });
   return c.done('Two bell-shaped curves. A dashed narrow one for the original variable and a solid wider one, shifted to the right, for the coded variable: a red arrow shows the whole curve moving along by the added constant, and the wider spread shows the effect of multiplying.');
@@ -264,12 +268,13 @@ const linearCoding = (() => {
 const linearCombination = (() => {
   const [meanX, sdX, meanY, sdY] = [2, 1, 4, 1.5];
   const [meanSum, sdSum] = [meanX + meanY, Math.sqrt(sdX ** 2 + sdY ** 2)];
-  const c = canvas({ id: 'tf-linear-combination', height: 232, x: [-2, 12], y: [0, 0.46], pad: { left: 14, bottom: 52, top: 62 } });
+  const c = canvas({ id: 'tf-linear-combination', height: 292, x: [-2, 12], y: [0, 0.46], pad: { left: 14, bottom: 76, top: 62 } });
   c.path((x) => normalPdf(x, meanX, sdX), { cls: 'curve-b' });
   c.path((x) => normalPdf(x, meanY, sdY), { cls: 'curve-c' });
   c.path((x) => normalPdf(x, meanSum, sdSum));
   c.axisX({ ticks: [[meanX, 'E(X)'], [meanY, 'E(Y)'], [meanSum, 'E(X+Y)']], name: 'value', nameGap: 42 });
-  c.legend([{ cls: 'curve-b', text: 'X' }, { cls: 'curve-c', text: 'Y' }, { cls: 'curve', text: 'X + Y: the means add, and so do the variances' }], 8, 14);
+  c.legend([{ cls: 'curve-b', text: 'X' }, { cls: 'curve-c', text: 'Y' }, { cls: 'curve', text: 'X + Y (independent)' }], 8, 14);
+  c.pixelText(160, 284, 'means add, variances add', { cls: 'small nv' });
   return c.done('Three bell-shaped curves: a dashed one for a variable X, a dotted one centred further right for an independent variable Y, and a solid one, centred furthest right and the lowest and widest, for their sum, whose mean is the sum of the means and whose spread is greater than either.');
 })();
 

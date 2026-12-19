@@ -54,7 +54,7 @@ const centralLimitTheorem = (() => {
   return compose({
     height: 190,
     placed: [{ canvas: left }, { canvas: right, dx: 162 }],
-    ariaLabel: 'Two graphs side by side. On the left, a skewed curve that starts high and tails off to the right, for the population. On the right, a symmetrical bell shape for the means of many large samples from that population, with a dashed normal curve lying almost exactly on top of it.',
+    ariaLabel: 'Two graphs side by side. On the left, a skewed curve that starts high and tails off to the right, for the population. On the right, a symmetrical bell shape for the means of many large samples from that population, with a dashed normal curve lying very close to it.',
   });
 })();
 
@@ -103,7 +103,7 @@ const confidenceInterval = (() => {
   const standardNormal = () => Math.sqrt(-2 * Math.log(random() || 1e-9)) * Math.cos(2 * Math.PI * random());
   const means = Array.from({ length: 15 }, standardNormal);
   const reach = 1.96;
-  const c = canvas({ id: 'tf-confidence-interval', height: 306, x: [-3.6, 3.6], y: [0, 15], pad: { left: 14, right: 14, top: 38, bottom: 66 } });
+  const c = canvas({ id: 'tf-confidence-interval', height: 306, x: [-4.5, 4.5], y: [0, 15], pad: { left: 14, right: 14, top: 38, bottom: 66 } });
   c.seg(0, 0, 0, 15.3, 'guide');
   c.text(0, 15.3, `true mean ${mu}`, { cls: 'nv', dy: -8 });
   means.forEach((sampleMean, i) => {

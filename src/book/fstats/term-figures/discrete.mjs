@@ -38,20 +38,20 @@ const meanOfBinomial = (() => {
 })();
 
 function binomialSpreadPanel({ id, p, n, caption }) {
-  const c = canvas({ id, width: 320, height: 124, x: [-0.7, 12.7], y: [0, 0.4], pad: { left: 16, right: 14, top: 24, bottom: 22 } });
+  const c = canvas({ id, width: 320, height: 134, x: [-0.7, 12.7], y: [0, 0.55], pad: { left: 16, right: 14, top: 34, bottom: 22 } });
   for (const x of range(0, n)) c.bar(x, binomialPmf(x, n, p), { halfWidth: 0.4 });
   c.axisX({ ticks: [] });
   const spread = Math.sqrt(n * p * (1 - p));
-  c.arrow(n * p - spread, 0.36, n * p + spread, 0.36, { both: true });
-  c.seg(n * p, 0, n * p, 0.36, 'guide');
+  c.arrow(n * p - spread, 0.5, n * p + spread, 0.5, { both: true });
+  c.seg(n * p, 0, n * p, 0.5, 'guide');
   c.pixelText(8, 12, caption, { cls: 'nv', anchor: 'start' });
   return c;
 }
 const varianceOfBinomial = compose({
-  height: 256,
+  height: 276,
   placed: [
     { canvas: binomialSpreadPanel({ id: 'tf-variance-of-a-binomial-1', p: 0.5, n: 12, caption: 'p = 0.5: widest spread' }) },
-    { canvas: binomialSpreadPanel({ id: 'tf-variance-of-a-binomial-2', p: 0.9, n: 12, caption: 'p = 0.9: narrow spread' }), dy: 126 },
+    { canvas: binomialSpreadPanel({ id: 'tf-variance-of-a-binomial-2', p: 0.9, n: 12, caption: 'p = 0.9: narrow spread' }), dy: 136 },
   ],
   ariaLabel: 'Two sets of bars for binomial distributions with the same number of trials. The top set, for a success probability of one half, is wide; the bottom set, for a high success probability, is narrow. An arrow above each shows one standard deviation either side of its mean.',
 });
@@ -82,7 +82,7 @@ const rate = (() => {
 
 const additiveProperty = (() => {
   const make = (id, mean) => {
-    const c = canvas({ id, width: 92, height: 168, x: [-0.8, 12.8], y: [0, 0.36], pad: { left: 6, right: 6, top: 14, bottom: 40 } });
+    const c = canvas({ id, width: 92, height: 200, x: [-0.8, 12.8], y: [0, 0.36], pad: { left: 6, right: 6, top: 14, bottom: 50 } });
     for (const x of range(0, 12)) c.bar(x, poissonPmf(x, mean), { halfWidth: 0.42 });
     c.axisX({ ticks: [[0, '0'], [6, '6'], [12, '12']] });
     return c;
@@ -91,14 +91,14 @@ const additiveProperty = (() => {
   const first = make('tf-additive-property-1', a);
   const second = make('tf-additive-property-2', b);
   const sum = make('tf-additive-property-3', a + b);
-  first.pixelText(46, 160, 'Po(a)', { cls: 'nv' });
-  second.pixelText(46, 160, 'Po(b)', { cls: 'nv' });
-  sum.pixelText(46, 160, 'Po(a + b)', { cls: 'nv' });
-  const operators = canvas({ id: 'tf-additive-property-ops', width: 320, height: 168, x: [0, 1], y: [0, 1], pad: { left: 0, right: 0, top: 0, bottom: 0 } });
-  operators.pixelText(103, 80, '+', { cls: 'big' });
-  operators.pixelText(217, 80, '=', { cls: 'big' });
+  first.pixelText(46, 194, 'Po(a)', { cls: 'nv' });
+  second.pixelText(46, 194, 'Po(b)', { cls: 'nv' });
+  sum.pixelText(46, 194, 'Po(a + b)', { cls: 'nv' });
+  const operators = canvas({ id: 'tf-additive-property-ops', width: 320, height: 200, x: [0, 1], y: [0, 1], pad: { left: 0, right: 0, top: 0, bottom: 0 } });
+  operators.pixelText(103, 88, '+', { cls: 'big' });
+  operators.pixelText(217, 88, '=', { cls: 'big' });
   return compose({
-    height: 168,
+    height: 200,
     placed: [{ canvas: first }, { canvas: second, dx: 114 }, { canvas: sum, dx: 228 }, { canvas: operators }],
     ariaLabel: 'Three small bar charts side by side joined by a plus sign and an equals sign: the number of events from one Poisson source, plus the number from a second independent source, equals the number in total, which is again a Poisson shape with the two means added.',
   });
@@ -230,7 +230,7 @@ const medianOfDistribution = (() => {
     c.dot(i + 1, total);
   });
   c.seg(medianValue, 0, medianValue, cumulative[medianValue - 1], 'guide');
-  c.text(medianValue, 0.64, 'median', { cls: 'hi', dx: 0, dy: -4 });
+  c.text(medianValue - 0.15, 0.7, 'median', { cls: 'hi', anchor: 'end' });
   return c.done('A step graph of the running total of probability against the value of the variable, rising in steps up to its top, with a dashed horizontal line at one half. The first step that reaches that line is marked as the median.');
 })();
 

@@ -92,7 +92,7 @@ const residual = (() => {
     c.seg(point[0], point[1], point[0], lineAt(point[0]), 'guide-red');
     c.dot(point[0], lineAt(point[0]), { open: true, size: 4.2 });
   }
-  c.text(above[0] + 0.3, (above[1] + lineAt(above[0])) / 2, '+', { cls: 'hi big', dy: 5, anchor: 'start' });
+  c.text(above[0] - 0.3, (above[1] + lineAt(above[0])) / 2, '+', { cls: 'hi big', dy: 5, anchor: 'end' });
   c.text(below[0] + 0.3, (below[1] + lineAt(below[0])) / 2, minus, { cls: 'hi big', dy: 5, anchor: 'start' });
   c.pixelText(170, 226, '+ point above the line: residual positive', { cls: 'hi small' });
   c.pixelText(170, 244, `${minus} point below the line: residual negative`, { cls: 'hi small' });
@@ -143,8 +143,8 @@ function predictionPicture({ id, outside, ariaLabel }) {
   c.path(predict, { from: low - 0.4, to: high + 0.4, cls: 'curve', samples: 2 });
   if (outside) c.path(predict, { from: high + 0.4, to: 13.6, cls: 'curve-b', samples: 2 });
   for (const [x, y] of shifted) c.dot(x, y, { size: 3.6 });
-  c.arrow(low, 0.8, high, 0.8, { both: true, cls: 'line' });
-  c.text((low + high) / 2, 0.8, 'range of the data', { cls: 'small nv', dy: -10 });
+  c.arrow(low, 10.3, high, 10.3, { both: true, cls: 'line' });
+  c.text((low + high) / 2, 10.3, 'range of the data', { cls: 'small nv', dy: -10 });
   const at = outside ? 12.3 : 7.5;
   c.dot(at, predict(at), { open: outside, size: 5 });
   c.seg(at, 0, at, predict(at), 'guide');

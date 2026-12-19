@@ -64,9 +64,9 @@ const pValue = (() => {
   c.path((x) => normalPdf(x));
   c.axisX({ ticks: [[0, 'H_0 value'], [observed, 'observed']], name: 'test statistic', nameGap: 40 });
   c.seg(observed, 0, observed, normalPdf(observed), 'guide');
-  c.arrow(2.9, 0.2, 2.05, 0.05, { cls: 'line-red' });
-  c.text(2.9, 0.2, 'p-value:', { cls: 'hi', anchor: 'end', dy: -12, dx: 10 });
-  c.text(2.9, 0.2, 'this area', { cls: 'hi', anchor: 'end', dy: 5, dx: 10 });
+  c.arrow(2.8, 0.19, 2.05, 0.05, { cls: 'line-red' });
+  c.text(3.3, 0.32, 'p-value:', { cls: 'hi', anchor: 'end' });
+  c.text(3.3, 0.245, 'this area', { cls: 'hi', anchor: 'end' });
   c.pixelText(160, 14, 'if H_0 is true, how likely is a result', { cls: 'nv' });
   c.pixelText(160, 32, 'at least this extreme?', { cls: 'nv' });
   return c.done('A bell-shaped curve for the test statistic when the null hypothesis is true, with a dashed line at the observed value and the area under the curve beyond it hatched. An arrow labels that hatched tail area as the p-value.');
@@ -93,7 +93,8 @@ const typeIError = twoCurves({
   decorate: {
     before: (c) => c.fill((x) => normalPdf(x, 0, 1), CRITICAL_Z, 4),
     after: (c) => {
-      c.text(2.35, 0.035, alpha, { cls: 'hi big halo' });
+      c.arrow(2.9, 0.105, 2.0, 0.015, { cls: 'line-red' });
+      c.text(2.9, 0.13, alpha, { cls: 'hi big halo' });
       c.pixelText(160, 14, 'Type I error: reject H_0', { cls: 'hi' });
       c.pixelText(160, 32, 'although H_0 is true', { cls: 'hi' });
     },
@@ -117,7 +118,7 @@ const powerOfATest = twoCurves({
   decorate: {
     before: (c) => c.fill((x) => normalPdf(x, ALTERNATIVE_MEAN, 1), CRITICAL_Z, 6.2),
     after: (c) => {
-      c.text(3.4, 0.15, 'power', { cls: 'hi big halo' });
+      c.text(3.0, 0.09, 'power', { cls: 'hi big halo' });
       c.pixelText(160, 14, 'power: reject H_0', { cls: 'hi' });
       c.pixelText(160, 32, 'when H_0 is false', { cls: 'hi' });
     },
@@ -174,8 +175,10 @@ const chiSquaredStatistic = (() => {
   c.path((x) => chiSquaredPdf(x, nu), { from: 0.001, to: 15 });
   c.axisX({ ticks: [[0, '0'], [critical, 'critical value']], name: 'X^2 (never negative)', nameGap: 42 });
   c.seg(critical, 0, critical, chiSquaredPdf(critical, nu), 'guide');
-  c.text(11.8, 0.075, 'big X^2:', { cls: 'hi', anchor: 'middle' });
-  c.text(11.8, 0.05, 'reject H_0', { cls: 'hi', anchor: 'middle' });
+  c.text(11.8, 0.165, 'big X^2:', { cls: 'hi', anchor: 'middle' });
+  c.text(11.8, 0.125, 'reject H_0', { cls: 'hi', anchor: 'middle' });
+  c.arrow(13.4, 0.065, 12.3, 0.008, { cls: 'line-red' });
+  c.text(13.4, 0.065, '5%', { cls: 'hi', dy: -6 });
   c.pixelText(170, 14, 'X^2 measures how far the data are', { cls: 'nv' });
   c.pixelText(170, 32, 'from what H_0 predicts', { cls: 'nv' });
   return c.done('A curve for the chi-squared statistic that starts at zero, rises to a peak close to the left and then tails off to the right; it is skewed and never goes below zero. Its right-hand tail beyond a marked critical value is hatched as the rejection region.');
@@ -201,8 +204,10 @@ const fDistribution = (() => {
   c.path((x) => fPdf(x, d1, d2), { from: 0.001, to: 6 });
   c.axisX({ ticks: [[0, '0'], [critical, 'critical value']], name: 'F (never negative)', nameGap: 42 });
   c.seg(critical, 0, critical, fPdf(critical, d1, d2), 'guide');
-  c.text(4.8, 0.27, 'F large:', { cls: 'hi' });
-  c.text(4.8, 0.17, 'reject H_0', { cls: 'hi' });
+  c.text(3.9, 0.34, 'F large:', { cls: 'hi' });
+  c.text(3.9, 0.20, 'reject H_0', { cls: 'hi' });
+  c.arrow(5.4, 0.1, 4.5, 0.012, { cls: 'line-red' });
+  c.text(5.4, 0.1, '5%', { cls: 'hi', dy: -6 });
   c.pixelText(170, 14, 'the ratio of two variance estimates:', { cls: 'nv' });
   c.pixelText(170, 32, 'close to 1 if the variances are equal', { cls: 'nv' });
   return c.done('A curve for the F distribution that starts at zero, rises to a peak near the left and tails off slowly to the right, never going below zero. Its right-hand tail beyond a marked critical value is hatched as the rejection region.');
@@ -241,19 +246,25 @@ const contingencyTable = (() => {
 })();
 
 const degreesOfFreedom = (() => {
-  const c = canvas({ id: 'tf-degrees-of-freedom', height: 236, x: [0, 320], y: [0, 236], pad: { left: 0, right: 0, top: 0, bottom: 0 } });
-  const { cell } = tableCells(c, { left: 40, top: 54, cellWidth: 60, cellHeight: 40 });
+  const dataRows = 3;
+  const dataColumns = 4;
+  const freeRows = dataRows - 1;
+  const freeColumns = dataColumns - 1;
+  const c = canvas({ id: 'tf-degrees-of-freedom', height: 244, x: [0, 320], y: [0, 244], pad: { left: 0, right: 0, top: 0, bottom: 0 } });
+  const { cell } = tableCells(c, { left: 40, top: 54, cellWidth: 48, cellHeight: 32 });
   c.pixelText(160, 18, 'the totals are fixed, so only', { cls: 'nv' });
   c.pixelText(160, 36, 'the shaded cells can be chosen freely', { cls: 'nv' });
-  for (let row = 0; row < 3; row += 1) {
-    for (let column = 0; column < 4; column += 1) {
-      const isTotal = row === 2 || column === 3;
-      cell(column, row, isTotal ? 'fixed' : 'free', { look: isTotal ? 'tf-box' : 'tf-box-hi', cls: isTotal ? 'small' : 'small nv' });
+  for (let row = 0; row <= dataRows; row += 1) {
+    for (let column = 0; column <= dataColumns; column += 1) {
+      const isTotal = row === dataRows || column === dataColumns;
+      const isFree = row < freeRows && column < freeColumns;
+      if (isFree) cell(column, row, 'free', { look: 'tf-box-hi', cls: 'small nv' });
+      else cell(column, row, isTotal ? 'total' : 'fixed', { look: 'tf-box', cls: 'small' });
     }
   }
-  c.pixelText(160, 196, `(rows ${minus} 1) ${times} (columns ${minus} 1) cells are free`, { cls: 'hi' });
-  c.pixelText(160, 216, 'the last row and column follow from the totals', { cls: 'small' });
-  return c.done('A grid of cells with a row and a column of totals. The cells that are not in the last row or last column are shaded and marked free; the cells of the last row and last column are marked fixed, because they follow from the totals once the free cells are chosen.');
+  c.pixelText(160, 206, `(rows ${minus} 1) ${times} (columns ${minus} 1) cells are free`, { cls: 'hi' });
+  c.pixelText(160, 228, 'the rest follow from the totals', { cls: 'small' });
+  return c.done('A table with three rows and four columns of cells plus a row and a column of totals. Only the block of cells in the top left, one row and one column short of the full table, is shaded and marked free; the last row, the last column and the totals are marked fixed, because they follow from the totals once the free cells are chosen.');
 })();
 
 const expectedFrequency = (() => {
@@ -376,8 +387,8 @@ const rank = (() => {
     c.text(value, 0.35, String(value), { cls: 'small', dy: 28 });
     c.text(value, 0.35, String(sorted.indexOf(value) + 1), { cls: 'hi big', dy: -14 });
   });
-  c.arrow(5, 0, 23, 0, { cls: 'line-red' });
-  c.text(14, 0, 'smaller to larger', { cls: 'small hi', dy: 22 });
+  c.arrow(5, -0.25, 23, -0.25, { cls: 'line-red' });
+  c.text(14, -0.25, 'smaller to larger', { cls: 'small hi', dy: 22 });
   c.pixelText(160, 14, 'rank = place in the order', { cls: 'nv' });
   c.pixelText(160, 32, 'smallest value gets rank 1', { cls: 'small' });
   return c.done('Five values marked as dots on a number line with each value written beneath its dot and its rank above, numbered from the smallest value upwards, with an arrow beneath pointing from smaller to larger.');

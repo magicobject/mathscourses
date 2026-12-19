@@ -101,6 +101,28 @@ test('the confidence interval picture has fifteen intervals and exactly one miss
   assert.equal((svg.match(/class="pt-open"/g) ?? []).length, 1);
 });
 
+test('every confidence interval, and its end caps, lies inside the picture', () => {
+  const svg = TERM_FIGURES['confidence-interval'];
+  const segments = [...svg.matchAll(/<line class="line(?:-red)?" x1="([-\d.]+)" y1="[-\d.]+" x2="([-\d.]+)"/g)];
+  assert.ok(segments.length >= 45, `${segments.length} interval segments`);
+  for (const [, startX, endX] of segments) {
+    assert.ok(Number(startX) >= 0 && Number(startX) <= 320, `x1 ${startX} is outside the picture`);
+    assert.ok(Number(endX) >= 0 && Number(endX) <= 320, `x2 ${endX} is outside the picture`);
+  }
+});
+
+test('degrees of freedom: only (rows - 1) x (columns - 1) of the data cells are free, the rest are fixed by the totals', () => {
+  const svg = TERM_FIGURES['degrees-of-freedom'];
+  const cells = [...svg.matchAll(/<rect class="(tf-box-hi|tf-box)" x="([\d.]+)" y="([\d.]+)"/g)].map(([, look, x, y]) => ({ look, x, y }));
+  const columnCount = new Set(cells.map((cell) => cell.x)).size;
+  const rowCount = new Set(cells.map((cell) => cell.y)).size;
+  const dataRows = rowCount - 1;
+  const dataColumns = columnCount - 1;
+  assert.equal(cells.length, rowCount * columnCount);
+  assert.equal(cells.filter((cell) => cell.look === 'tf-box-hi').length, (dataRows - 1) * (dataColumns - 1));
+  assert.deepEqual([dataRows, dataColumns], [3, 4]);
+});
+
 test('the glossary page is built from the book, so a term picture is shown on it and in the pop-up block', () => {
   const html = readFileSync(join(root, 'public/courses/further-statistics/glossary.html'), 'utf8');
   for (const id of ['poisson-distribution', 'type-i-error', 'residual']) {
@@ -131,7 +153,7 @@ test('the course home page has the glossary call-out under the hero, before the 
   const hero = html.indexOf('</section>');
   const callout = html.indexOf('id="glossary-callout-title"');
   assert.ok(callout > hero && callout < html.indexOf('id="route"'), 'the call-out sits between the hero and the route');
-  assert.match(html, /All the language you need to know for this course/);
+  assert.match(html, /Words you will meet in this course/);
   assert.match(html, /<a class="btn btn-gold" href="glossary\.html">Open the glossary<\/a>/);
   assert.match(html, /tap a dotted word/);
 });
