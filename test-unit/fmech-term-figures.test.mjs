@@ -34,3 +34,23 @@ test('the course home page links the glossary near the top', () => {
   assert.match(home, /all the language you need to know for this course/i);
   assert.match(home, /tap any dotted word/);
 });
+
+test('fmech term figures: the slack-string path stays inside the circle', async () => {
+  const { SLACK_GEOMETRY } = await import('../src/book/fmech/term-figures/circular.mjs');
+  const { centre, radius, path } = SLACK_GEOMETRY;
+  for (const [x, y] of path) {
+    const distanceFromCentre = Math.hypot(x - centre[0], y - centre[1]);
+    assert.ok(distanceFromCentre <= radius + 0.5, `path point (${x}, ${y}) is ${distanceFromCentre} from the centre, more than ${radius}`);
+  }
+});
+
+test('fmech term figures: Hooke\u2019s law draws 2x at double the extension and 2T at double the tension', async () => {
+  const { TERM_FIGURES } = await import('../src/book/fmech/term-figures.mjs');
+  const svg = TERM_FIGURES['hookes-law'];
+  const originX = 50;
+  const guideXs = [...svg.matchAll(/<line class="tf-guide" x1="([\d.]+)" y1="185" x2="\1" y2="([\d.]+)"/g)].map((m) => [Number(m[1]), Number(m[2])]);
+  assert.equal(guideXs.length, 2, 'two vertical guide lines');
+  const [[xOne, yOne], [xTwo, yTwo]] = guideXs;
+  assert.equal(xTwo - originX, 2 * (xOne - originX), 'extension doubles');
+  assert.ok(Math.abs((185 - yTwo) - 2 * (185 - yOne)) < 0.01, 'tension doubles');
+});

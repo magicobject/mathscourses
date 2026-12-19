@@ -306,7 +306,7 @@ export const FIGS = {
   }),
 
   'work-done-by-a-variable-force': termFigure({
-    term: 'work-done-by-a-variable-force', height: 225,
+    term: 'work-done-by-a-variable-force', height: 236,
     title: 'Work done by a variable force',
     desc: 'A graph of a force F against the distance x with a wobbling curve. The region under the curve between two distances, x one and x two, is hatched with diagonal lines and labelled as the work done.',
     draw: (canvas) => {
@@ -315,12 +315,12 @@ export const FIGS = {
       canvas.text(forceX(0.7), 204, 'x_1');
       canvas.text(forceX(3.3), 204, 'x_2');
       canvas.text(forceX(2), 150, 'work done', { cls: 'alt' });
-      canvas.text(160, 222, 'work = area = {integral}F dx', { cls: 'small' });
+      canvas.text(160, 230, 'work = area = {integral}F dx', { cls: 'small' });
     },
   }),
 
   'impulse-of-a-variable-force': termFigure({
-    term: 'impulse-of-a-variable-force', height: 225,
+    term: 'impulse-of-a-variable-force', height: 236,
     title: 'Impulse of a variable force',
     desc: 'A graph of a force F against time t with a wobbling curve. The region under the curve between two times, t one and t two, is hatched with diagonal lines and labelled as the impulse.',
     draw: (canvas) => {
@@ -329,12 +329,12 @@ export const FIGS = {
       canvas.text(forceX(0.7), 204, 't_1');
       canvas.text(forceX(3.3), 204, 't_2');
       canvas.text(forceX(2), 150, 'impulse', { cls: 'alt' });
-      canvas.text(160, 222, 'impulse = area = {integral}F dt', { cls: 'small' });
+      canvas.text(160, 230, 'impulse = area = {integral}F dt', { cls: 'small' });
     },
   }),
 
   'elastic-potential-energy': termFigure({
-    term: 'elastic-potential-energy', height: 225,
+    term: 'elastic-potential-energy', height: 238,
     title: 'Elastic potential energy',
     desc: 'A graph of the tension in a stretched string against its extension: a straight line through the origin. The triangle under the line from zero extension up to an extension x is hatched, and a label says its area is the energy stored.',
     draw: (canvas) => {
@@ -346,7 +346,7 @@ export const FIGS = {
       canvas.line(210, 185, 210, 85, 'tf-line');
       canvas.text(210, 204, 'x');
       canvas.text(202, 135, 'T', { anchor: 'end' });
-      canvas.text(160, 218, 'hatched area = energy stored', { cls: 'alt' });
+      canvas.text(160, 232, 'hatched area = energy stored', { cls: 'alt' });
     },
   }),
 

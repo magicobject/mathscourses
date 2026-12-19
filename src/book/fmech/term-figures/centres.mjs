@@ -35,7 +35,7 @@ export const FIGS = {
       drawRegionWithStrip(canvas);
       canvas.particle((STRIP_LEFT + STRIP_RIGHT) / 2, (STRIP_TOP + 175) / 2);
       canvas.text(196, 138, 'mass acts', { anchor: 'start', cls: 'small' });
-      canvas.text(196, 154, 'at the middle', { anchor: 'start', cls: 'small' });
+      canvas.text(196, 158, 'at the middle', { anchor: 'start', cls: 'small' });
       canvas.dimension(STRIP_LEFT - 12, 175, STRIP_LEFT - 12, STRIP_TOP, 'y', { labelOffset: -14 });
       canvas.line(STRIP_LEFT, 190, STRIP_LEFT, 175, 'tf-guide');
       canvas.line(STRIP_RIGHT, 190, STRIP_RIGHT, 175, 'tf-guide');
@@ -65,8 +65,8 @@ export const FIGS = {
     desc: 'A flat semicircle of radius r standing on its diameter. A ringed dot labelled G marks its centroid on the line of symmetry, a little above the diameter. A dimension line shows the height of the centroid above the diameter, and another shows the diameter, 2r.',
     draw: (canvas) => {
       canvas.path('M80,150 A80,80 0 0 1 240,150 Z', 'tf-plate');
-      canvas.centreOfMass(160, 150 - (4 * 80) / (3 * Math.PI), 'centroid', { dx: -12, dy: 6, anchor: 'end' });
-      canvas.dimension(262, 150, 262, 150 - (4 * 80) / (3 * Math.PI), '4r/3{pi}', { labelAt: [270, 138 - 4], tick: 5 });
+      canvas.centreOfMass(160, 150 - (4 * 80) / (3 * Math.PI), 'G', { dx: -12, dy: 6, anchor: 'end' });
+      canvas.dimension(262, 150, 262, 150 - (4 * 80) / (3 * Math.PI), 'y-bar', { labelAt: [270, 138 - 4], tick: 5 });
       canvas.line(240, 150, 268, 150, 'tf-guide');
       canvas.line(160, 116, 268, 116, 'tf-guide');
       canvas.dimension(80, 172, 240, 172, '2r', { labelAt: [160, 192] });
@@ -316,8 +316,9 @@ export const FIGS = {
       canvas.centreOfMass(150, 115, 'G', { dx: 10, dy: -8 });
       canvas.arrow(150, 115, 150, 190, { kind: 'force', at: [140, 196, 'end'], text: 'W' });
       canvas.mark(150, 48);
-      canvas.text(160, 52, 'P', { anchor: 'start' });
-      canvas.text(172, 36, 'moment about P is zero', { anchor: 'start', cls: 'small' });
+      canvas.text(160, 62, 'P', { anchor: 'start' });
+      canvas.text(168, 17, 'moment about P', { anchor: 'start', cls: 'small' });
+      canvas.text(168, 36, 'is zero', { anchor: 'start', cls: 'small' });
       canvas.mark(250, 212);
       canvas.text(250, 232, 'Q');
       canvas.dimension(150, 212, 250, 212, 'd', { labelAt: [200, 204] });

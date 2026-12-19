@@ -2,6 +2,27 @@
 // Each key is a glossary term id (src/book/fmech/glossary/*.mjs); each picture is drawn with kit.mjs.
 import { termFigure, polar } from './kit.mjs';
 
+/**
+ * The slack-string picture: a particle leaves a vertical circle (centre, radius) at the point `leave`, 50 degrees above the horizontal,
+ * moving along the tangent at the speed where the tension has just fallen to zero (v squared = g r sin(leave angle)), then follows a parabola.
+ * Exported so a unit test can check the path never goes outside the circle.
+ */
+export const SLACK_GEOMETRY = (() => {
+  const centre = [140, 140];
+  const radius = 70;
+  const leaveAngle = 50;
+  const leave = polar(centre[0], centre[1], radius, leaveAngle);
+  const gravity = 70;
+  const speed = Math.sqrt(gravity * radius * Math.sin((leaveAngle * Math.PI) / 180));
+  const towards = ((90 + leaveAngle) * Math.PI) / 180;
+  const path = [];
+  for (let step = 0; step <= 17; step += 1) {
+    const time = (1.7 * step) / 17;
+    path.push([leave[0] + speed * Math.cos(towards) * time, leave[1] - speed * Math.sin(towards) * time + (gravity / 2) * time * time]);
+  }
+  return { centre, radius, leave, path };
+})();
+
 /** A body on a slope that rises to the right at `slopeDegrees` from (40, groundY), with the forces of the banked-track pictures. */
 function drawBankedTrack(canvas, { noFrictionNote = false }) {
   const slopeDegrees = 20;
@@ -204,19 +225,7 @@ export const FIGS = {
   }),
 
   slack: (() => {
-    const centre = [140, 140];
-    const radius = 70;
-    const leaveAngle = 50;
-    const leave = polar(centre[0], centre[1], radius, leaveAngle);
-    const topAngle = 90 - leaveAngle;
-    const gravity = 70;
-    const speed = Math.sqrt(gravity * radius * Math.cos((topAngle * Math.PI) / 180));
-    const towards = 90 + topAngle;
-    const path = [];
-    for (let step = 0; step <= 17; step += 1) {
-      const time = (1.7 * step) / 17;
-      path.push([leave[0] + speed * Math.cos((towards * Math.PI) / 180) * time, leave[1] - speed * Math.sin((towards * Math.PI) / 180) * time + (gravity / 2) * time * time]);
-    }
+    const { centre, radius, leave, path } = SLACK_GEOMETRY;
     const end = path[path.length - 1];
     return termFigure({
       term: 'slack', height: 250,
@@ -231,7 +240,8 @@ export const FIGS = {
         canvas.polyline(path, 'tf-curve-dash');
         canvas.particle(leave[0], leave[1], 6);
         canvas.mark(end[0], end[1], 5);
-        canvas.text(leave[0] + 14, leave[1] - 6, 'tension is zero here', { anchor: 'start', cls: 'small' });
+        canvas.text(leave[0] + 14, leave[1] - 24, 'tension is', { anchor: 'start', cls: 'small' });
+        canvas.text(leave[0] + 14, leave[1] - 6, 'zero here', { anchor: 'start', cls: 'small' });
         canvas.text(14, 34, 'path of a', { anchor: 'start', cls: 'small' });
         canvas.text(14, 52, 'projectile', { anchor: 'start', cls: 'small' });
         canvas.text(160, 238, 'the string hangs loose', { cls: 'small' });
@@ -280,8 +290,9 @@ export const FIGS = {
       canvas.particle(150, 200, 6);
       canvas.particle(150, 50, 6);
       canvas.arrow(150, 200, 208, 200, { kind: 'velocity' });
-      canvas.text(216, 196, 'bottom: at least', { anchor: 'start', cls: 'small' });
-      canvas.text(216, 214, '{sqrt}(5gr)', { anchor: 'start', cls: 'alt' });
+      canvas.text(214, 180, 'bottom:', { anchor: 'start', cls: 'small' });
+      canvas.text(214, 198, 'at least', { anchor: 'start', cls: 'small' });
+      canvas.text(214, 216, '{sqrt}(5gr)', { anchor: 'start', cls: 'alt' });
       canvas.arrow(150, 50, 92, 50, { kind: 'velocity' });
       canvas.text(84, 46, 'top: at least', { anchor: 'end', cls: 'small' });
       canvas.text(84, 64, '{sqrt}(gr)', { anchor: 'end', cls: 'alt' });
@@ -323,11 +334,11 @@ export const FIGS = {
       const surface = polar(centre[0], centre[1], radius, 45);
       const far = polar(centre[0], centre[1], 215, 45);
       canvas.line(centre[0], centre[1], surface[0], surface[1], 'tf-thin');
-      canvas.text(centre[0] + 12, centre[1] - 10, 'R', { anchor: 'start' });
+      canvas.text(centre[0] + 24, centre[1] - 34, 'R', { anchor: 'end' });
       canvas.arrow(surface[0], surface[1], far[0], far[1], { kind: 'velocity' });
       canvas.particle(surface[0], surface[1], 6);
       canvas.text(far[0] - 12, far[1] + 20, 'never', { anchor: 'end', cls: 'small' });
-      canvas.text(far[0] - 12, far[1] + 36, 'comes back', { anchor: 'end', cls: 'small' });
+      canvas.text(far[0] - 12, far[1] + 39, 'comes back', { anchor: 'end', cls: 'small' });
       canvas.text(surface[0] + 14, surface[1] + 26, 'at least escape speed', { anchor: 'start', cls: 'small' });
     },
   }),

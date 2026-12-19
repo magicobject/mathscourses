@@ -205,8 +205,8 @@ export const FIGS = {
       canvas.particle(80, 170, 8);
       canvas.particle(240, 170, 8);
       canvas.line(88, 170, 232, 170, 'tf-line');
-      canvas.arrow(86, 150, 136, 150, { kind: 'force', at: [111, 138, 'middle'], text: 'J' });
-      canvas.arrow(234, 150, 184, 150, { kind: 'force', at: [209, 138, 'middle'], text: 'J' });
+      canvas.arrow(80, 170, 136, 170, { kind: 'force', at: [112, 156, 'middle'], text: 'J' });
+      canvas.arrow(240, 170, 184, 170, { kind: 'force', at: [208, 156, 'middle'], text: 'J' });
       canvas.text(160, 222, 'equal and opposite, along the string', { cls: 'small' });
     },
   }),
@@ -222,7 +222,7 @@ export const FIGS = {
     const lineEnd = polar(b[0], b[1], 56, directionDegrees);
     const tangentEnds = [polar(contact[0], contact[1], 62, directionDegrees + 90), polar(contact[0], contact[1], 62, directionDegrees - 90)];
     return termFigure({
-      term: 'line-of-centres', height: 230,
+      term: 'line-of-centres', height: 240,
       title: 'The line of centres of two spheres',
       desc: 'Two smooth spheres touching, drawn from the side. A highlighted straight line passes through both centres and the point where they touch: the line of centres. A dashed line at right angles to it through the point of contact is the common tangent.',
       draw: (canvas) => {
@@ -235,7 +235,8 @@ export const FIGS = {
         canvas.particle(contact[0], contact[1], 4);
         canvas.text(lineStart[0] - 6, lineStart[1] + 24, 'line of centres', { anchor: 'start', cls: 'alt' });
         canvas.text(tangentEnds[1][0] + 8, tangentEnds[1][1] + 16, 'common tangent', { anchor: 'start', cls: 'small' });
-        canvas.text(160, 222, 'a smooth push acts only along the line of centres', { cls: 'small' });
+        canvas.text(160, 214, 'a smooth push acts only', { cls: 'small' });
+        canvas.text(160, 232, 'along the line of centres', { cls: 'small' });
       },
     });
   })(),
@@ -341,7 +342,7 @@ export const FIGS = {
   'coefficient-of-restitution': termFigure({
     term: 'coefficient-of-restitution', height: 225,
     title: 'The coefficient of restitution',
-    desc: 'Two rows with a wall on the right. In the before row a ball moves towards the wall with a long dashed arrow u. In the after row the ball moves away from the wall with a shorter dashed arrow, e u, about six tenths as long. The ratio of the two speeds is e.',
+    desc: 'Two rows with a wall on the right. In the before row a ball moves towards the wall with a long dashed arrow u. In the after row the ball moves away from the wall with a shorter dashed arrow, e u. The ratio of the two speeds is e.',
     draw: (canvas) => {
       canvas.wall(290, 20, 190, 'right');
       rowLabel(canvas, 40, 'before');
@@ -384,7 +385,7 @@ export const FIGS = {
       canvas.mark(150, 124, 8);
       canvas.text(150, 114, 'lower', { cls: 'small' });
       canvas.circle(256, 188, 12, 'tf-body');
-      canvas.text(256, 154, 'e = 0:', { cls: 'small' });
+      canvas.text(256, 148, 'e = 0:', { cls: 'small' });
       canvas.text(256, 170, 'no bounce', { cls: 'small' });
       canvas.text(160, 232, 'e < 1: kinetic energy is lost', { cls: 'small' });
     },

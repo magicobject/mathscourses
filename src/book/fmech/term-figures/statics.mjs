@@ -65,21 +65,21 @@ export const FIGS = {
   'reaction-at-a-hinge': termFigure({
     term: 'reaction-at-a-hinge', height: 235,
     title: 'The reaction at a hinge',
-    desc: 'A beam is hinged to a wall on the left and slopes up to the right, held by a vertical string from its upper end to a ceiling. At the hinge three arrows start together: a horizontal arrow X pointing right, a vertical arrow Y pointing up, and a longer solid arrow R pointing up and to the right between them, the resultant. The weight W points down from the middle of the beam.',
+    desc: 'A beam is hinged to a wall on the left and slopes up to the right, held by a sloping string from its upper end to a ceiling. At the hinge three arrows start together: a short horizontal arrow X pointing right, a longer vertical arrow Y pointing up, and a solid arrow R pointing up and to the right between them, the resultant of X and Y. The weight W points down from the middle of the beam.',
     draw: (canvas) => {
       canvas.wall(30, 40, 210, 'left');
       canvas.ceiling(30, 300, 40);
       const hinge = [70, 175];
       const end = [200, 100];
       canvas.line(30, 175, 70, 175, 'tf-line');
-      canvas.line(end[0], end[1], end[0], 40, 'tf-thin');
+      canvas.line(end[0], end[1], 130, 40, 'tf-thin');
       canvas.line(hinge[0], hinge[1], end[0], end[1], 'tf-bar');
       canvas.circle(hinge[0], hinge[1], 6, 'tf-mark');
-      canvas.arrow(hinge[0], hinge[1], hinge[0] + 38, hinge[1], { kind: 'plain', at: [hinge[0] + 46, hinge[1] - 6, 'start'], text: 'X' });
-      canvas.arrow(hinge[0], hinge[1], hinge[0], hinge[1] - 38, { kind: 'plain', at: [hinge[0] - 12, hinge[1] - 44, 'end'], text: 'Y' });
-      canvas.arrow(hinge[0], hinge[1], hinge[0] + 38, hinge[1] - 38, { kind: 'force', at: [hinge[0] + 52, hinge[1] - 52, 'start'], text: 'R' });
+      canvas.arrow(hinge[0], hinge[1], hinge[0] + 24, hinge[1], { kind: 'plain', at: [hinge[0] + 30, hinge[1] + 16, 'start'], text: 'X' });
+      canvas.arrow(hinge[0], hinge[1], hinge[0], hinge[1] - 52, { kind: 'plain', at: [hinge[0] - 12, hinge[1] - 46, 'end'], text: 'Y' });
+      canvas.arrow(hinge[0], hinge[1], hinge[0] + 24, hinge[1] - 52, { kind: 'force', at: [hinge[0] + 34, hinge[1] - 56, 'start'], text: 'R' });
       canvas.arrow(135, 137.5, 135, 196, { kind: 'force', at: [147, 196, 'start'], text: 'W' });
-      canvas.text(212, 72, 'string', { anchor: 'start', cls: 'small' });
+      canvas.text(170, 62, 'string', { anchor: 'start', cls: 'small' });
       canvas.text(160, 228, 'R is found from its parts X and Y', { cls: 'small' });
     },
   }),
@@ -172,7 +172,7 @@ export const FIGS = {
   'on-the-point-of-sliding': termFigure({
     term: 'on-the-point-of-sliding', height: 230,
     title: 'On the point of sliding',
-    desc: 'A block on rough level ground is pushed to the right by a force P. The weight W acts straight down and the normal reaction R straight up. Friction F, labelled mu R, acts to the left along the ground, opposing the push, and has reached its greatest value.',
+    desc: 'A block on rough level ground is pushed to the right by a force P. The weight W acts straight down and the normal reaction R straight up. Friction F, labelled mu R, acts to the left at the contact with the ground, opposing the push, and has reached its greatest value.',
     draw: (canvas) => {
       canvas.ground(30, 300, 170);
       canvas.block(110, 100, 80, 70);
@@ -180,8 +180,8 @@ export const FIGS = {
       canvas.arrow(150, 135, 150, 62, { kind: 'force', at: [162, 70, 'start'], text: 'R' });
       canvas.arrow(150, 135, 150, 168, { kind: 'force', at: [162, 160, 'start'], text: 'W' });
       canvas.arrow(52, 135, 106, 135, { kind: 'force', at: [44, 140, 'end'], text: 'P' });
-      canvas.arrow(250, 160, 194, 160, { kind: 'force' });
-      canvas.text(222, 148, 'F = {mu}R', { cls: 'alt' });
+      canvas.arrow(150, 170, 96, 170, { kind: 'force' });
+      canvas.text(66, 160, 'F = {mu}R', { cls: 'alt' });
       canvas.text(160, 214, 'friction is at its greatest value', { cls: 'small' });
     },
   }),

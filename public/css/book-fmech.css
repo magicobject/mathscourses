@@ -121,13 +121,17 @@
    colour pairing is introduced. Contrast, computed (WCAG relative luminance):
      text --ink #1b2430 on white 15.65, on the paper #f8f5ee 14.38, on the paper-dim #efe9db 12.93, on every strand tint 12.61 or
        better; the strand colour (.alt text and outlines) on the paper, white and its own tint is 4.86 or better
-       (the table at the top of book-alevel.css); the pop-up's fallback strand is the navy #0f2440 (15.59 on white, 14.32 on the paper).
+       (the table at the top of book-alevel.css); in the hover pop-up there is no strand, so the rule below pins --strand to the navy #0f2440
+       (15.59 on white, 14.32 on the paper) and --tint to #e4eefb (navy on it 13.3); without it the pop-up inherited the gold
+       (2.63 on white, which fails).
      lines and outlines (ink, ink-soft #4a5568 on the paper 6.91, the strand colour) are all above the 3:1 that graphics need.
    Never colour alone: a force is a SOLID arrow, a velocity DASHED, an acceleration DOTTED with a double head; a hatched region is
    hatched with ink lines; every picture has its words in the aria-label. */
+.term-pop-fig svg.term-big{--strand:var(--navy);--tint:#e4eefb;}
 .graph-svg.term-big .tf-t{font:700 15px "WM Figure","Source Sans 3",system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper,#f8f5ee);stroke-width:4px;stroke-linejoin:round;}
 .graph-svg.term-big .tf-t.small{font-size:14px;font-weight:600;}
 .graph-svg.term-big .tf-t.alt{fill:var(--strand,var(--navy));}
+@media (max-width:399px){.graph-svg.term-big .tf-t{font-size:16.5px;}.graph-svg.term-big .tf-t.small{font-size:15.5px;}}
 .graph-svg.term-big :is(.tf-line,.tf-dim,.tf-angle,.tf-mark-line,.tf-plain,.tf-spring,.tf-ground,.tf-curve,.tf-curve-dash,.tf-guide,.tf-force,.tf-vector,.tf-velocity,.tf-acceleration,.tf-hatch,.tf-hatchline){fill:none;stroke-linecap:butt;stroke-linejoin:round;}
 .graph-svg.term-big .tf-line{stroke:var(--ink);stroke-width:2.2;}
 .graph-svg.term-big .tf-thin{stroke:var(--ink);stroke-width:1.4;fill:none;}

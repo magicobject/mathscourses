@@ -106,7 +106,7 @@ export const FIGS = {
       drawTensionAxes(canvas);
       canvas.line(50, 185, 270, 45, 'tf-curve');
       const lineY = (x) => 185 - (140 / 220) * (x - 50);
-      for (const [x, extensionName, tensionName] of [[110, 'x', 'T'], [190, '2x', '2T']]) {
+      for (const [x, extensionName, tensionName] of [[110, 'x', 'T'], [170, '2x', '2T']]) {
         canvas.line(x, 185, x, lineY(x), 'tf-guide');
         canvas.line(50, lineY(x), x, lineY(x), 'tf-guide');
         canvas.particle(x, lineY(x), 4);
@@ -130,8 +130,8 @@ export const FIGS = {
         canvas.curve((x) => 2 + 0.6 * (x - 2) - 0.2 * (x - 2) ** 2, 2, 3.05, graphX, graphY, { cls: 'tf-curve-dash' });
         canvas.circle(graphX(2), graphY(2), 6, 'tf-mark');
         canvas.text(graphX(2) - 12, graphY(2) - 12, 'elastic limit', { anchor: 'end' });
-        canvas.text(100, 130, 'Hooke\u2019s law holds', { anchor: 'start', cls: 'small' });
-        canvas.text(292, 118, 'law no longer', { anchor: 'end', cls: 'small' });
+        canvas.text(110, 176, 'Hooke\u2019s law holds', { anchor: 'start', cls: 'small' });
+        canvas.text(292, 112, 'law no longer', { anchor: 'end', cls: 'small' });
         canvas.text(292, 134, 'holds', { anchor: 'end', cls: 'small' });
       },
     });
@@ -146,7 +146,8 @@ export const FIGS = {
       canvas.line(40, 132, 290, 132, 'tf-curve-dash');
       canvas.spring(160, 24, 160, 110, { coils: 6, amplitude: 9, lead: 8 });
       canvas.block(135, 110, 50, 44, 'm');
-      canvas.text(46, 122, 'equilibrium position', { anchor: 'start', cls: 'small' });
+      canvas.text(40, 120, 'equilibrium', { anchor: 'start', cls: 'small' });
+      canvas.text(40, 150, 'position', { anchor: 'start', cls: 'small' });
       canvas.arrow(215, 132, 215, 74, { kind: 'force', at: [227, 82, 'start'], text: 'T' });
       canvas.arrow(215, 132, 215, 190, { kind: 'force', at: [227, 194, 'start'], text: 'mg' });
       canvas.text(160, 226, 'the forces balance here', { cls: 'small' });
