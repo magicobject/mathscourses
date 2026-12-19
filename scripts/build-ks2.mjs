@@ -8,10 +8,11 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { NAV } from '../src/pages.config.mjs';
 import { STRANDS, YEARS, ENFORCE_KNOW_MORE, loadMissions, loadGlossary } from '../src/book/ks2/load.mjs';
-import { buildGraph, expandInline, addQuestionIds, checkClosedAttributes, renderUnlocks, renderWords, addHeadingIds, renderRoadmap, extractKey } from './book-lib.mjs';
+import { buildGraph, expandInline, addQuestionIds, checkClosedAttributes, renderUnlocks, renderWords, addHeadingIds, renderRoadmap, renderGlossaryPage, extractKey } from './book-lib.mjs';
 import { renderLivePrereqs, addStartButton, writeBookPages, writeSearchIndex } from './book-build-lib.mjs';
 import { renderKnowMore, checkExtensionCoverage, expandKnowMore } from './know-more-lib.mjs';
 import { loadUnits as loadKs3Units } from '../src/book/ks3/load.mjs';
+import { loadTermFigures, addTermFigureBlock } from './term-figures-lib.mjs';
 import { loadShell } from './page-shell.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -22,7 +23,10 @@ const missions = await loadMissions();
 const graph = buildGraph(missions);
 const glossary = await loadGlossary();
 const glossaryById = new Map(glossary.map((g) => [g.id, g]));
+const termFigures = await loadTermFigures(root, 'src/book/ks2', glossaryById, 'ks2');
 const live = missions.filter((m) => m.status === 'live');
+// Which missions use each glossary word (filled while the mission pages are built; the glossary page is built last).
+const usage = new Map();
 
 // "I want to know more" panels (src/book/ks2/missions/<id>/more.mjs, docs/extension-plan.md). A KS3 unit an entry names is
 // linked when its page exists and only named when it does not.
@@ -143,7 +147,8 @@ function renderMission(m) {
   html = renderRoadmap(html, `ks2 ${m.id}`, {}, { title: 'Your mission plan' });
   html = markChallengeSection(html, m.id);
   html = addStartButton(html, m.id, { book: BOOK, cls: 'ks2-start', label: 'Start the mission' });
-  html = expandInline(html, { glossaryById, page: m.id });
+  html = expandInline(html, { glossaryById, usage, page: m.id });
+  html = addTermFigureBlock(html, termFigures);
   html = putTablesInScrollBoxes(html, m.id);
   const leftover = html.match(/\{(frac|term|prereqs|unlocks|words|know-more|m|md)[:}]/);
   if (leftover) throw new Error(`ks2 ${m.id}: unexpanded shorthand ${leftover[0]}`);
@@ -227,6 +232,28 @@ ${rows}
 </main>`;
 }
 
+// The glossary page: every word, so the dotted words in a mission link somewhere that exists, and so a child (or a
+// grown-up) can look a word up. Built after every mission page, which is when the "Taught in" lists are known.
+function renderGlossary() {
+  const strands = Object.fromEntries(Object.entries(STRANDS).map(([key, value]) => [key, { short: value.short }]));
+  const { jump, groups, count } = renderGlossaryPage(glossary, usage, graph, strands, termFigures);
+  return `<main class="book ks2 ks2-adult-page" data-book-page="glossary">
+<section class="ks2-hero">
+  <h1>Maths words</h1>
+  <p class="ks2-lead">${count} maths words in plain English, each with an example and the missions that use it. Look for a word, or jump to its letter.</p>
+</section>
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">KS2 Maths Missions</a> <span aria-hidden="true">/</span> <span>Maths words</span></nav>
+    <p class="g-jump" aria-label="Jump to letter">Jump to: ${jump}</p>
+    <div class="glossary">
+      ${expandInline(groups, { glossaryById, page: 'glossary' })}
+    </div>
+  </div>
+</section>
+</main>`;
+}
+
 const pageDefaults = {
   base: '../../',
   active: null,
@@ -271,6 +298,12 @@ const pages = [
     content: renderMission(m),
     unit: m,
   })),
+  {
+    slug: `courses/${BOOK}/glossary`,
+    title: 'Maths words | KS2 Maths Missions | Maths Courses',
+    description: 'The maths words of Key Stage 2 in plain English, with an example for each.',
+    content: renderGlossary(),
+  },
 ];
 
 const searchPages = writeBookPages({
