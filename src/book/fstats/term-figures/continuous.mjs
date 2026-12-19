@@ -107,7 +107,7 @@ const quartile = (() => {
 const percentile = (() => {
   const target = 0.7;
   const at = inverse(humpCdf, target, 0, 1);
-  const c = canvas({ id: 'tf-percentile', height: 226, x: [-0.12, 1.15], y: [0, 1.2], pad: { left: 44, bottom: 56, top: 34 } });
+  const c = canvas({ id: 'tf-percentile', height: 262, x: [-0.12, 1.15], y: [0, 1.2], pad: { left: 62, bottom: 56, top: 70 } });
   c.path(humpCdf, { from: 0, to: 1 });
   c.seg(1, 1, 1.15, 1, 'curve');
   c.axisX({ ticks: [[at, 'x']], name: 'value of X', nameGap: 40 });
