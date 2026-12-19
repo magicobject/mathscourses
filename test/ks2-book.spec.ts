@@ -13,7 +13,7 @@ const LIVE = ALL.filter((id) => existsSync(join(MISSIONS, id, 'page.html')));
 const YEARS = [3, 4, 5, 6];
 const ADULT_PAGES = ['parents', 'teachers'].map((name) => `/courses/ks2/${name}.html`);
 const KEY_PAGES = YEARS.map((year) => `/courses/ks2/key/y${year}.html`);
-const PAGES = ['/courses/ks2/', ...ADULT_PAGES, ...KEY_PAGES, ...LIVE.map((id) => `/courses/ks2/${id}.html`)];
+const PAGES = ['/courses/ks2/', '/courses/ks2/glossary.html', ...ADULT_PAGES, ...KEY_PAGES, ...LIVE.map((id) => `/courses/ks2/${id}.html`)];
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 
 const axe = async (page: import('@playwright/test').Page) =>
@@ -63,6 +63,17 @@ test('the parents and teachers pages are public: in the sitemap, indexable, link
     expect(words, 'banned words').toBeNull();
     expect(await page.locator('main').innerText(), 'stray entity or token text').not.toMatch(/(ldquo|rdquo|rsquo|&[a-z]+;|{[a-z-]+})/);
   }
+});
+
+test('the glossary page works without JavaScript: every word link in a mission lands on an entry', async ({ page }) => {
+  await page.goto('/courses/ks2/glossary.html');
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+  expect(await page.locator('.g-entry').count()).toBeGreaterThanOrEqual(100);
+  await page.goto(`/courses/ks2/${LIVE[0]}.html`);
+  const target = await page.locator('a.term').first().getAttribute('href');
+  await page.goto(`/courses/ks2/${target}`);
+  await expect(page.locator(`#${target!.split('#')[1]}`)).toBeVisible();
+  expect(await axe(page)).toEqual([]);
 });
 
 test('the parents page names the real storage keys, and the teachers page links every year key', async ({ page }) => {
