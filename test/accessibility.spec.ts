@@ -6,13 +6,14 @@ import { STATS_PAGES } from './support/stats-pages';
 import { MECH_PAGES } from './support/mech-pages';
 import { FSTATS_PAGES } from './support/fstats-pages';
 import { FMECH_PAGES } from './support/fmech-pages';
+import { BEYOND_PAGES } from './support/beyond-pages';
 import { axeTimeoutMs } from './support/axe-timeout';
 import { violations } from './support/axe-violations';
 
 // The course books: each page is checked as it loads, and the book pages also in their interactive open states.
 // The main site's pages are in test/accessibility-site.spec.ts.
 
-for (const bookPage of [...BOOK_PAGES, ...ALEVEL_PAGES, ...FURTHER_PAGES, ...STATS_PAGES, ...MECH_PAGES, ...FSTATS_PAGES, ...FMECH_PAGES]) {
+for (const bookPage of [...BOOK_PAGES, ...ALEVEL_PAGES, ...FURTHER_PAGES, ...STATS_PAGES, ...MECH_PAGES, ...FSTATS_PAGES, ...FMECH_PAGES, ...BEYOND_PAGES]) {
   test(`${bookPage.path} has no axe violations`, async ({ page }) => {
     test.setTimeout(axeTimeoutMs(bookPage.path)); // the glossaries and Further Pure topics need more: see axe-timeout.ts
     await page.goto(bookPage.path);
@@ -90,7 +91,7 @@ test.describe('the book in its interactive states', () => {
   });
 
   // One test per page (each gets its own time budget): a 320px phone width, as a high-zoom user would see it.
-  for (const bookPage of [...BOOK_PAGES, ...ALEVEL_PAGES, ...FURTHER_PAGES, ...STATS_PAGES, ...MECH_PAGES, ...FSTATS_PAGES, ...FMECH_PAGES]) {
+  for (const bookPage of [...BOOK_PAGES, ...ALEVEL_PAGES, ...FURTHER_PAGES, ...STATS_PAGES, ...MECH_PAGES, ...FSTATS_PAGES, ...FMECH_PAGES, ...BEYOND_PAGES]) {
     test(`${bookPage.path} has no axe violations at 320px wide`, async ({ page }) => {
       test.setTimeout(axeTimeoutMs(bookPage.path)); // the glossaries and Further Pure topics need more: see axe-timeout.ts
       await page.setViewportSize({ width: 320, height: 640 });

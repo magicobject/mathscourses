@@ -1,0 +1,29 @@
+/* The Beyond A-level book (public/courses/beyond/). Hand-maintained, like book.css. Loaded after book.css and
+   book-alevel.css (the maths and figure styles every advanced book shares, and the .chip-other-book style for a
+   prerequisite in another book).
+
+   COLOUR TOKENS: the four strands reuse four of the A-level colour pairs, which were computed against WCAG AA (text
+   colour on white, paper, paper-dim and its own tint; see the table at the top of book-alevel.css):
+     be-habits  = vectors          #0b6b8f   5.98 / 5.49 / 4.94 / 4.95
+     be-fluency = exponentials     #a14400   6.28 / 5.77 / 5.19 / 5.17
+     be-logic   = algebra          #6a3aa2   7.66 / 7.04 / 6.33 / 6.23
+     be-step    = integration      #3a3fa8   8.55 / 7.85 / 7.06 / 6.90
+   Nothing new is invented here, so there is nothing new to measure. Colour is never the only signal: every chip,
+   node and legend entry carries the strand's name. */
+
+:root{
+  --c-be-habits:var(--c-al-vectors);          --t-be-habits:var(--t-al-vectors);
+  --c-be-fluency:var(--c-al-exponentials);    --t-be-fluency:var(--t-al-exponentials);
+  --c-be-logic:var(--c-al-algebra);           --t-be-logic:var(--t-al-algebra);
+  --c-be-step:var(--c-al-integration);        --t-be-step:var(--t-al-integration);
+}
+
+.book.strand-be-habits,.pyr-node.strand-be-habits,.g-entry.strand-be-habits{--strand:var(--c-be-habits);--tint:var(--t-be-habits);}
+.book.strand-be-fluency,.pyr-node.strand-be-fluency,.g-entry.strand-be-fluency{--strand:var(--c-be-fluency);--tint:var(--t-be-fluency);}
+.book.strand-be-logic,.pyr-node.strand-be-logic,.g-entry.strand-be-logic{--strand:var(--c-be-logic);--tint:var(--t-be-logic);}
+.book.strand-be-step,.pyr-node.strand-be-step,.g-entry.strand-be-step{--strand:var(--c-be-step);--tint:var(--t-be-step);}
+
+.chip-be-habits{background:var(--t-be-habits);color:var(--c-be-habits);}
+.chip-be-fluency{background:var(--t-be-fluency);color:var(--c-be-fluency);}
+.chip-be-logic{background:var(--t-be-logic);color:var(--c-be-logic);}
+.chip-be-step{background:var(--t-be-step);color:var(--c-be-step);}

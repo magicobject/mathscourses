@@ -24,6 +24,7 @@ export const SITE_APPS = /** @type {const} */ ([
   { id: 'further', folder: 'courses/further-pure/', sourceFolders: ['src/pages/courses/further-pure/', 'src/book/further/'], specPrefixes: ['further'] },
   { id: 'fstats', folder: 'courses/further-statistics/', sourceFolders: ['src/pages/courses/further-statistics/', 'src/book/fstats/'], specPrefixes: ['fstats'] },
   { id: 'fmech', folder: 'courses/further-mechanics/', sourceFolders: ['src/pages/courses/further-mechanics/', 'src/book/fmech/'], specPrefixes: ['fmech'] },
+  { id: 'beyond', folder: 'courses/beyond/', sourceFolders: ['src/pages/courses/beyond/', 'src/book/beyond/'], specPrefixes: ['beyond'] },
   { id: 'starters', folder: 'starters/', sourceFolders: ['src/starters/'], specPrefixes: ['starters', 'starter'] },
   { id: 'games', folder: 'games/', sourceFolders: ['src/games/'], specPrefixes: ['puzzles'] },
   { id: 'site', folder: null, sourceFolders: [], specPrefixes: [] },
@@ -36,7 +37,7 @@ export const ALL_APP_IDS = SITE_APPS.map((app) => app.id);
 /** The support files that list an application's pages: a spec that imports one depends on that application. */
 const APP_OF_PAGE_LIST = /** @type {Record<string, AppId>} */ ({
   'book-pages': 'gcse', 'alevel-pages': 'alevel', 'further-pages': 'further', 'stats-pages': 'stats',
-  'mech-pages': 'mech', 'fstats-pages': 'fstats', 'fmech-pages': 'fmech', 'ks3-pages': 'ks3',
+  'mech-pages': 'mech', 'fstats-pages': 'fstats', 'fmech-pages': 'fmech', 'beyond-pages': 'beyond', 'ks3-pages': 'ks3',
 });
 /** The list of the main site's pages. A spec that imports it reads those pages in its tests tagged @site-links. */
 const MAIN_PAGE_LIST = 'pages';

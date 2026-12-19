@@ -30,6 +30,7 @@ export const SMOKE_SETS = [
   { app: 'further', home: '/courses/further-pure/', topic: '/courses/further-pure/maclaurin.html', searchFor: 'Maclaurin', otherPages: ['/courses/further-pure/key/maclaurin.html'] },
   { app: 'fstats', home: '/courses/further-statistics/', topic: '/courses/further-statistics/arrangements-selections.html', searchFor: 'arrangements', otherPages: ['/courses/further-statistics/boards.html', '/courses/further-statistics/glossary.html', '/courses/further-statistics/tables.html', '/courses/further-statistics/key/arrangements-selections.html'] },
   { app: 'fmech', home: '/courses/further-mechanics/', topic: '/courses/further-mechanics/centre-of-mass-integration.html', searchFor: 'centre of mass', otherPages: ['/courses/further-mechanics/boards.html', '/courses/further-mechanics/glossary.html', '/courses/further-mechanics/key/centre-of-mass-integration.html'] },
+  { app: 'beyond', home: '/courses/beyond/', topic: '/courses/beyond/habit-read-question.html', searchFor: 'question', otherPages: ['/courses/beyond/glossary.html', '/courses/beyond/key/habit-read-question.html'] },
   { app: 'starters', home: '/starters/', otherPages: ['/starters/1.html'] },
   { app: 'games', home: '/games/', otherPages: ['/games/target-number.html', '/games/magic-square.html'] },
   { app: 'site', home: '/', otherPages: ['/courses/', '/introduction.html', '/parents.html', '/teachers.html', '/404.html'] },
