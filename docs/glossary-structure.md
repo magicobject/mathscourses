@@ -12,7 +12,7 @@ In this order, top to bottom:
 4. **Tools.** The area filter (`data-glossary-filter`, one option per strand plus "All areas"), the search box (`data-glossary-search`) and the live count (`data-glossary-status`).
 5. **Jump-to-letter row** (`{glossary-jump}`).
 6. **The entries** (`{glossary-entries}`), alphabetical, grouped under a letter heading.
-7. **A Top button.** The floating "Top" button (`.to-top`, made by `public/js/book.mjs` on every book page) is present and works on the glossary page, because the page is long. A test checks it (`test-unit/further-glossary.test.mjs` for Further Pure; the same check belongs in any new glossary's tests). Never hide it on the glossary page.
+7. **A Top button.** The floating "Top" button (`.to-top`, made by `public/js/book.mjs` on every book page) is present and works on the glossary page, because the page is long. `public/js/book.mjs` adds it to any page whose `data-book-page` is `glossary` (without an "On this page" box). A browser test checks it (`test/further-glossary.spec.ts` for Further Pure; the same check belongs in any new glossary's tests). Never hide it on the glossary page.
 
 The course home page links to the glossary twice: a `glossary-callout` near the top (before the route section) and a "Glossary" button in the hero. Every topic page links to it through its dotted words and its "Words you need" strip.
 
@@ -85,10 +85,9 @@ For every glossary (`test-unit/<book>-glossary.test.mjs`):
 - every strand file holds only its own strand's entries;
 - every diagram belongs to a real term, is accessible, plain ASCII and has no outside link;
 - every topic page's `{term:...}` ids exist, and the topics' `words` exist;
-- the course home page links to the glossary near the top;
-- the glossary page has a Top button.
+- the course home page links to the glossary near the top.
 
-The browser suite also checks that every term link on a topic page points at a real entry, that the page passes axe in light and dark, and that it fits a phone.
+The browser suite also checks that the glossary page has a Top button that works, that every term link on a topic page points at a real entry, that the page passes axe in light and dark, and that it fits a phone.
 
 ## 7. Process
 

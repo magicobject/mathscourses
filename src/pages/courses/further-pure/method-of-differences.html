@@ -4,8 +4,8 @@
     <div>
       <span class="eyebrow">Algebra, series and graphs &middot; Part 2</span>
       <h1>Method of differences</h1>
-      <p class="lead">Try adding {m:frac(1, 1*2)+frac(1, 2*3)+frac(1, 3*4)+"..."+frac(1, 99*100)} one fraction at a time and it takes an age. Split every term into a difference, {m:frac(1, r)-frac(1, r+1)}, and nearly everything cancels: the second half of each term is wiped out by the first half of the next, and only the very first and the very last pieces are left. This page shows you how to spot that, how to use partial fractions to make it happen, how to find the sum of the first {m:n} terms as a formula, and how to find a sum to infinity.</p>
-      <p class="where-use"><b>Where you will use this:</b> in any exam question that says &ldquo;show that&rdquo; and then &ldquo;hence find the sum&rdquo;, in later topics such as Maclaurin series, where you ask what a sum approaches as more and more terms are added, and in proofs where the same cancelling shows that a formula for a total is right. At university it is the idea behind many sums in analysis and probability.</p>
+      <p class="lead">Try adding {m:frac(1, 1*2)+frac(1, 2*3)+frac(1, 3*4)+"..."+frac(1, 99*100)} one fraction at a time and it takes an age. Split every term into {term:difference-form|a difference}, {m:frac(1, r)-frac(1, r+1)}, and nearly everything cancels: the second half of each term is wiped out by the first half of the next, and {term:leftover-pieces|only the very first and the very last pieces are left}. This page shows you how to spot that, how to use partial fractions to make it happen, how to find the sum of the first {m:n} terms as a formula, and how to find a sum to infinity.</p>
+      <p class="where-use"><b>Where you will use this:</b> in any exam question that says &ldquo;show that&rdquo; and then &ldquo;hence find the sum&rdquo;, in later topics such as {term:maclaurin-series|Maclaurin series}, where you ask what a sum approaches as more and more terms are added, and in proofs where the same cancelling shows that a formula for a total is right. At university it is the idea behind many sums in analysis and probability.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
   </div>
@@ -96,8 +96,8 @@
     <h2>1. Cancelling in pairs</h2>
     <p>Write out the sum {m:sum(r=1, 5)(frac(1, r)-frac(1, r+1))} term by term:</p>
     <p>{m:(1-frac(1, 2))+(frac(1, 2)-frac(1, 3))+(frac(1, 3)-frac(1, 4))+(frac(1, 4)-frac(1, 5))+(frac(1, 5)-frac(1, 6))}</p>
-    <p>The {m:-frac(1, 2)} in the first bracket is cancelled by the {m:+frac(1, 2)} in the second, the {m:-frac(1, 3)} by the {m:+frac(1, 3)} after it, and so on. Everything cancels except the first piece, 1, and the last piece, {m:-frac(1, 6)}. The sum is {m:1-frac(1, 6)=frac(5, 6)}. The pieces fold away into each other like a telescope, so this is also called a <b>telescoping</b> series.</p>
-    <p>The pattern is that each term is a <b>difference</b>: a function of {m:r}, minus the same function of {m:r+1}. Call the function {m:f}. Then the term is {m:f(r)-f(r+1)}, and</p>
+    <p>The {m:-frac(1, 2)} in the first bracket is cancelled by the {m:+frac(1, 2)} in the second, the {m:-frac(1, 3)} by the {m:+frac(1, 3)} after it, and so on. Everything cancels except the first piece, 1, and the last piece, {m:-frac(1, 6)}. The sum is {m:1-frac(1, 6)=frac(5, 6)}. The pieces fold away into each other like a telescope, so this is also called a <b>{term:telescoping-series|telescoping}</b> series.</p>
+    <p>The pattern is that each term is a <b>{term:difference-form|difference}</b>: a function of {m:r}, minus the same function of {m:r+1}. Call the function {m:f}. Then the term is {m:f(r)-f(r+1)}, and</p>
     <p>{m:sum(r=1, n)(f(r)-f(r+1))=(f(1)-f(2))+(f(2)-f(3))+"..."+(f(n)-f(n+1))=f(1)-f(n+1)}</p>
     <div class="key">
       <p><b>Key idea:</b> if each term of a series is {m:f(r)-f(r+1)}, then {m:sum(r=1, n)(f(r)-f(r+1))=f(1)-f(n+1)}: the first piece, minus the piece after the last. If the terms are the other way round, {m:f(r+1)-f(r)}, the answer is the other way round too: {m:f(n+1)-f(1)}. If the sum starts at {m:r=a}, the first piece is {m:f(a)}. When you are not sure, write out the first two or three terms and the last two or three, and see what is left.</p>
@@ -247,9 +247,9 @@
 <section>
   <div class="wrap narrow">
     <h2>2. Differences that skip terms</h2>
-    <p>Not every difference is between neighbours. Look at {m:sum(r=1, n)(frac(1, r)-frac(1, r+2))}. The second half of a term is {m:frac(1, r+2)}, two steps on. Write out the terms, and look for the pieces that cancel:</p>
+    <p>Not every difference is between neighbours. Look at {m:sum(r=1, n)(frac(1, r)-frac(1, r+2))}. The second half of a term is {m:frac(1, r+2)}, {term:difference-gap|two steps on}. Write out the terms, and look for the pieces that cancel:</p>
     <p>{m:(1-frac(1, 3))+(frac(1, 2)-frac(1, 4))+(frac(1, 3)-frac(1, 5))+(frac(1, 4)-frac(1, 6))+"..."+(frac(1, n-1)-frac(1, n+1))+(frac(1, n)-frac(1, n+2))}</p>
-    <p>The {m:-frac(1, 3)} in the first term is cancelled by the {m:+frac(1, 3)} in the third term, the {m:-frac(1, 4)} in the second term by the {m:+frac(1, 4)} in the fourth term, and so on. The pieces that cannot be cancelled are the first two at the start, {m:1} and {m:frac(1, 2)}, and the last two at the end, {m:-frac(1, n+1)} and {m:-frac(1, n+2)}. So</p>
+    <p>The {m:-frac(1, 3)} in the first term is cancelled by the {m:+frac(1, 3)} in the third term, the {m:-frac(1, 4)} in the second term by the {m:+frac(1, 4)} in the fourth term, and so on. The {term:leftover-pieces|pieces that cannot be cancelled} are the first two at the start, {m:1} and {m:frac(1, 2)}, and the last two at the end, {m:-frac(1, n+1)} and {m:-frac(1, n+2)}. So</p>
     <p>{m:sum(r=1, n)(frac(1, r)-frac(1, r+2))=1+frac(1, 2)-frac(1, n+1)-frac(1, n+2)}</p>
     <div class="key">
       <p><b>Key idea:</b> if each term is {m:f(r)-f(r+k)}, then {m:k} pieces are left at each end: {m:f(1)+f(2)+"..."+f(k)} at the start and {m:-f(n+1)-f(n+2)-"..."-f(n+k)} at the end. That is {m:2k} pieces in all (for {m:n>=k}). To be sure, write out the first {m:k+1} and the last {m:k+1} terms, and cross out the pairs.</p>
@@ -537,7 +537,7 @@
   <div class="wrap narrow">
     <h2>4. Differences with logs, surds and factorials</h2>
     <p class="aim">Products of consecutive numbers, powers and given &ldquo;show that&rdquo; results telescope in the same way.</p>
-    <p>Nothing in the method needs the function {m:f} to be a fraction. Wherever a term can be written as {m:f(r+1)-f(r)}, or any other difference of the same function at two places, the series telescopes. Four kinds are common. A question usually gives you a hint: &ldquo;show that&rdquo; the term equals a difference, and then &ldquo;hence&rdquo; find the sum.</p>
+    <p>Nothing in {term:method-of-differences|the method} needs the function {m:f} to be a fraction. Wherever a term can be written as {m:f(r+1)-f(r)}, or any other difference of the same function at two places, the series telescopes. Four kinds are common. A question usually gives you a hint: &ldquo;show that&rdquo; the term equals a difference, and then &ldquo;hence&rdquo; find the sum.</p>
     <p>One piece of notation first. {m:r!} (say &ldquo;r factorial&rdquo;) means the whole numbers from 1 to {m:r} multiplied together: {m:3! =1*2*3=6} and {m:4! =1*2*3*4=24}. Going from {m:3!} to {m:4!} multiplies by 4: {m:4! =4*3!}. In the same way {m:(r+1)! =(r+1)*r!}. You met factorials in A-level <a href="../a-level/binomial-positive.html">Binomial expansion</a>.</p>
     <ul class="tick">
       <li><b>A product of consecutive numbers.</b> {m:r(r+1)(r+2)-(r-1)r(r+1)=3r(r+1)}, because both products have the factors {m:r(r+1)}, and what is left is {m:(r+2)-(r-1)=3}.</li>

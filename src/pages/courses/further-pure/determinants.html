@@ -4,8 +4,8 @@
     <div>
       <span class="eyebrow">Matrices &middot; Part 1</span>
       <h1>Determinants</h1>
-      <p class="lead">Every square matrix has a number attached to it, called its determinant. For a 2 by 2 matrix you find it with one subtraction. That one number tells you how much the matrix scales area, whether it flips the plane over, and whether it squashes the plane flat. This page shows you how to find it for 2 by 2 and 3 by 3 matrices, how to read it, and how it behaves when you multiply matrices.</p>
-      <p class="where-use"><b>Where you will use this:</b> in the next topic, inverse matrices, where a zero determinant is the test for a matrix that has no inverse and the determinant appears in the formula for the inverse. Then in solving equations with matrices, in three planes, in the vector product, and in eigenvalues, where the determinant is the number you set to zero.</p>
+      <p class="lead">Every {term:square-matrix|square matrix} has a number attached to it, called its determinant. For a 2 by 2 matrix you find it with one subtraction. That one number tells you how much the matrix scales area, whether it flips the plane over, and whether it squashes the plane flat. This page shows you how to find it for 2 by 2 and 3 by 3 matrices, how to read it, and how it behaves when you multiply matrices.</p>
+      <p class="where-use"><b>Where you will use this:</b> in the next topic, inverse matrices, where a zero determinant is the test for a matrix that has no inverse and the determinant appears in the formula for the inverse. Then in solving equations with matrices, in three planes, in the {term:vector-product|vector product}, and in eigenvalues, where the determinant is the number you set to zero.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
   </div>
@@ -91,8 +91,8 @@
 <section>
   <div class="wrap narrow">
     <h2>1. The 2 by 2 determinant</h2>
-    <p>The <b>determinant</b> of the 2 by 2 matrix {m:M=mat(a, b; c, d)} is the number {m:a d-b c}. You write it {m:det M}, or you write the matrix between straight bars: {m:dmat(a, b; c, d)}. Both mean the same number, and both mean &ldquo;a number&rdquo;, not &ldquo;a matrix&rdquo;.</p>
-    <p>To find it, multiply the two numbers on the <b>main diagonal</b> (top left times bottom right), then multiply the two numbers on the <b>other diagonal</b> (top right times bottom left), and <b>take the second from the first</b>.</p>
+    <p>The <b>{term:determinant|determinant}</b> of the 2 by 2 matrix {m:M=mat(a, b; c, d)} is the number {m:a d-b c}. You write it {m:det M}, or you write the matrix between straight bars: {m:dmat(a, b; c, d)}. Both mean the same number, and both mean &ldquo;a number&rdquo;, not &ldquo;a matrix&rdquo;.</p>
+    <p>To find it, multiply the two numbers on the <b>{term:leading-diagonal|main diagonal}</b> (top left times bottom right), then multiply the two numbers on the <b>other diagonal</b> (top right times bottom left), and <b>take the second from the first</b>.</p>
     <p>The order matters. {m:a d-b c} and {m:b c-a d} are opposites, and only the first is the determinant. Be careful, too, with negative entries. If an entry is negative, put it in brackets as you multiply, and remember that taking away a negative number adds.</p>
     <div class="key">
       <p><b>Key idea:</b> {m:det M=a d-b c}. The main diagonal comes first, and you subtract the product of the other diagonal. The answer is a single number, which can be positive, negative or zero.</p>
@@ -219,8 +219,8 @@
 <section>
   <div class="wrap narrow">
     <h2>2. The determinant as an area scale factor</h2>
-    <p>Think about what a matrix does to the unit square, the square with corners {m:(0, 0)}, {m:(1, 0)}, {m:(1, 1)} and {m:(0, 1)}. Its area is 1. The matrix {m:mat(a, b; c, d)} sends {m:(1, 0)} to {m:(a, c)} and {m:(0, 1)} to {m:(b, d)}, the two columns. The square becomes a parallelogram with corners {m:(0, 0)}, {m:(a, c)}, {m:(a+b, c+d)} and {m:(b, d)}.</p>
-    <p>The area of that parallelogram is the size of {m:a d-b c}. So the determinant tells you what the matrix does to the area of the unit square. And every shape is built from tiny squares that are all scaled the same way, so <b>the area of any shape is multiplied by the size of the determinant</b>. That size is called the <b>area scale factor</b>.</p>
+    <p>Think about what a matrix does to the {term:unit-square|unit square}, the square with corners {m:(0, 0)}, {m:(1, 0)}, {m:(1, 1)} and {m:(0, 1)}. Its area is 1. The matrix {m:mat(a, b; c, d)} sends {m:(1, 0)} to {m:(a, c)} and {m:(0, 1)} to {m:(b, d)}, the two columns. The square becomes a parallelogram with corners {m:(0, 0)}, {m:(a, c)}, {m:(a+b, c+d)} and {m:(b, d)}.</p>
+    <p>The area of that parallelogram is the size of {m:a d-b c}. So the determinant tells you what the matrix does to the area of the unit square. And every shape is built from tiny squares that are all scaled the same way, so <b>the area of any shape is multiplied by the size of the determinant</b>. That size is called the <b>{term:area-scale-factor|area scale factor}</b>.</p>
     <figure class="figure-lg">{fig:determinants-area}<figcaption>The matrix {m:mat(3, 1; 1, 2)} sends the unit square (dashed) to the shaded parallelogram. The images of {m:(1, 0)} and {m:(0, 1)} are the arrows to {m:(3, 1)} and {m:(1, 2)}. The parallelogram has area {m:3*2-1*1=5}, which is the determinant.</figcaption></figure>
     <p>The area scale factor is the <b>size</b> of the determinant, written {m:abs(det M)}. An area is never negative, so if the determinant is negative you ignore the sign when you work out the new area. Lesson 3 says what the sign tells you instead.</p>
     <div class="key">
@@ -333,7 +333,7 @@
   <div class="wrap narrow">
     <h2>3. The sign of the determinant</h2>
     <p>The size of the determinant is the area scale factor. The <b>sign</b> says something different: whether the matrix <b>turns the shape over</b>.</p>
-    <p>Mark the corners of a shape A, B, C in the order you meet them going round anticlockwise. Apply the matrix and read the image corners in the same order. If they still go round <b>anticlockwise</b>, the shape has not been flipped. If they now go round <b>clockwise</b>, the shape has been turned over, as it is in a mirror. We say a reflection <b>reverses the orientation</b> of the plane.</p>
+    <p>Mark the corners of a shape A, B, C in the order you meet them going round anticlockwise. Apply the matrix and read the image corners in the same order. If they still go round <b>anticlockwise</b>, the shape has not been flipped. If they now go round <b>clockwise</b>, the shape has been turned over, as it is in a mirror. We say a reflection <b>{term:orientation|reverses the orientation}</b> of the plane.</p>
     <ul class="tick">
       <li>{m:det M>0}: the orientation is kept, and the area is multiplied by {m:det M}.</li>
       <li>{m:det M<0}: the orientation is reversed, and the area is multiplied by {m:abs(det M)}.</li>
@@ -457,7 +457,7 @@
 <section>
   <div class="wrap narrow">
     <h2>4. Singular matrices</h2>
-    <p>What happens when the determinant is <b>zero</b>? The area scale factor is 0, so the unit square is sent to a shape with no area. It is squashed flat. A matrix with determinant 0 is called <b>singular</b>. A matrix with a determinant that is not 0 is <b>non-singular</b>.</p>
+    <p>What happens when the determinant is <b>zero</b>? The area scale factor is 0, so the unit square is sent to a shape with no area. It is squashed flat. A matrix with determinant 0 is called <b>{term:singular-matrix|singular}</b>. A matrix with a determinant that is not 0 is <b>{term:non-singular-matrix|non-singular}</b>.</p>
     <p>Look at the columns. They are the images of {m:(1, 0)} and {m:(0, 1)}. If the determinant is 0 the two columns point along the same line through the origin: one column is a multiple of the other. Every point {m:(x, y)} is sent to {m:x} lots of the first column plus {m:y} lots of the second, so <b>every point of the plane is sent onto one single line through the origin</b>. (If every entry is 0, onto the origin alone.)</p>
     <p>That has a consequence you will use in the next topic. Different points are sent to the same place, so you cannot tell where a point came from. A singular matrix <b>has no inverse</b>.</p>
     <div class="key">
@@ -586,7 +586,7 @@
 <section>
   <div class="wrap narrow">
     <h2>5. The determinant of a product</h2>
-    <p>Suppose you apply B to the plane, and then A. The matrix of the combined transformation is {m:A B}. The first transformation multiplies area by {m:abs(det B)}, and the second then multiplies it by {m:abs(det A)}. So the combined area scale factor is the product of the two, and the signs combine in the same way (two flips make no flip). This is the rule for the determinant of a product:</p>
+    <p>Suppose you apply B to the plane, and then A. The matrix of the {term:composite-transformation|combined transformation} is {m:A B}. The first transformation multiplies area by {m:abs(det B)}, and the second then multiplies it by {m:abs(det A)}. So the combined area scale factor is the product of the two, and the signs combine in the same way (two flips make no flip). This is the rule for the determinant of a product:</p>
     <div class="key">
       <p><b>Key idea:</b> {m:det(A B)=det A*det B}. It does not matter which way round: {m:det(B A)} is the same number, even though {m:A B} and {m:B A} are usually different matrices. For a power, {m:det(A^n)=(det A)^n}. If every entry of a 2 by 2 matrix is multiplied by {m:k}, the determinant is multiplied by {m:k^2}.</p>
     </div>
@@ -703,12 +703,12 @@
 <section>
   <div class="wrap narrow">
     <h2>6. The 3 by 3 determinant</h2>
-    <p>A 3 by 3 matrix {m:mat(a, b, c; d, e, f; g, h, i)} moves three-dimensional space, and its determinant is the <b>volume scale factor</b>: the unit cube is sent to a slanted box whose volume is the size of the determinant. A negative determinant means the space has been turned over, as in a mirror. A determinant of 0 means the space is squashed flat onto a plane, a line or a point.</p>
+    <p>A 3 by 3 matrix {m:mat(a, b, c; d, e, f; g, h, i)} moves three-dimensional space, and its determinant is the <b>{term:volume-scale-factor|volume scale factor}</b>: the unit cube is sent to a slanted box whose volume is the size of the determinant. A negative determinant means the space has been turned over, as in a mirror. A determinant of 0 means the space is squashed flat onto a plane, a line or a point.</p>
     <p>You work it out from three 2 by 2 determinants. Go along the <b>top row</b>. Take each number in turn and multiply it by the 2 by 2 determinant you get when you <b>cross out its row and its column</b>. Add the three results, with the signs <b>plus, minus, plus</b>:</p>
     <p>{m:dmat(a, b, c; d, e, f; g, h, i)=a*dmat(e, f; h, i)-b*dmat(d, f; g, i)+c*dmat(d, e; g, h)}.</p>
     <p>The minus sign in the middle is the one that is forgotten most. The three pieces are {m:a(e i-f h)}, {m:-b(d i-f g)} and {m:+c(d h-e g)}. A zero in the top row makes its piece vanish, so you save work.</p>
     <div class="key">
-      <p><b>Key idea:</b> expand along the top row with the signs plus, minus, plus. The size of the answer is the volume scale factor, and its sign says whether the space is turned over. A row or a column of zeros gives a determinant of 0, and so does a row that is a multiple of another row.</p>
+      <p><b>Key idea:</b> {term:determinant-expansion|expand along the top row} with the signs plus, minus, plus. The size of the answer is the volume scale factor, and its sign says whether the space is turned over. A row or a column of zeros gives a determinant of 0, and so does a row that is a multiple of another row.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a first 3 by 3 determinant</h3>

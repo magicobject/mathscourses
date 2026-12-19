@@ -10,4 +10,9 @@ import { join, dirname } from 'node:path';
 const folder = join(dirname(fileURLToPath(import.meta.url)), 'term-figures');
 const files = existsSync(folder) ? readdirSync(folder).filter((file) => file.endsWith('.mjs')).sort() : [];
 
-export const TERM_FIGURES = Object.assign({}, ...(await Promise.all(files.map(async (file) => (await import(pathToFileURL(join(folder, file)).href)).FIGS ?? {}))));
+const joined = Object.assign({}, ...(await Promise.all(files.map(async (file) => (await import(pathToFileURL(join(folder, file)).href)).FIGS ?? {}))));
+
+/** The build needs an aria-label on every term picture; the A-level helpers name a picture with aria-labelledby, so add the label from its <title>. */
+const withAriaLabel = (svg) => (/aria-label="/.test(svg) ? svg : svg.replace(/^<svg /, (open) => `${open}aria-label="${(svg.match(/<title[^>]*>([^<]*)<\/title>/)?.[1] ?? '').replaceAll('"', '&quot;')}" `));
+
+export const TERM_FIGURES = Object.fromEntries(Object.entries(joined).map(([id, svg]) => [id, withAriaLabel(svg)]));

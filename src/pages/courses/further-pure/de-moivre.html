@@ -5,7 +5,7 @@
       <span class="eyebrow">Complex numbers &middot; Part 2</span>
       <h1>De Moivre's theorem</h1>
       <p class="lead">Euler&rsquo;s formula says that {m:e^(i theta)} is the point on the unit circle at angle {m:theta}. Raise that number to the power {m:n} and the laws of indices give {m:(e^(i theta))^n=e^(i n theta)}. In sines and cosines, that is <b>de Moivre&rsquo;s theorem</b>: {m:(cos theta+i sin theta)^n=cos n theta+i sin n theta}. This page shows you how to use it to find powers of complex numbers, to write {m:cos n theta} and {m:sin n theta} using powers of {m:cos theta} and {m:sin theta}, to go back the other way, and to add up some series. It also proves the theorem, by induction.</p>
-      <p class="where-use"><b>Where you will use this:</b> in the next topic, the roots of unity, where the power {m:n} becomes a fraction and one number has several roots. It comes back in integrating powers of sine and cosine, in Maclaurin series, and in hyperbolic functions, which have matching identities.</p>
+      <p class="where-use"><b>Where you will use this:</b> in the next topic, the roots of unity, where the power {m:n} becomes a fraction and one number has several roots. It comes back in integrating powers of sine and cosine, in {term:maclaurin-series|Maclaurin series}, and in {term:hyperbolic-functions|hyperbolic functions}, which have matching identities.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
   </div>
@@ -98,9 +98,9 @@
 <section>
   <div class="wrap narrow">
     <h2>1. De Moivre's theorem</h2>
-    <p>Start with Euler&rsquo;s formula, {m:e^(i theta)=cos theta+i sin theta}, and a whole number {m:n}. The laws of indices say {m:(e^(i theta))^n=e^(i n theta)}, and Euler&rsquo;s formula turns each side back into sines and cosines:</p>
+    <p>Start with {term:eulers-formula|Euler&rsquo;s formula}, {m:e^(i theta)=cos theta+i sin theta}, and a whole number {m:n}. The laws of indices say {m:(e^(i theta))^n=e^(i n theta)}, and Euler&rsquo;s formula turns each side back into sines and cosines:</p>
     <p>{m:(cos theta+i sin theta)^n=cos n theta+i sin n theta}</p>
-    <p>This is <b>de Moivre&rsquo;s theorem</b>. It says that to raise a point on the unit circle to the power {m:n}, you do not cube or square the cosine and the sine. You multiply the <i>angle</i> by {m:n}. The point goes {m:n} times as far round the circle. The angle {m:theta} is in radians, and {m:n} is a whole number: positive, zero or negative.</p>
+    <p>This is <b>{term:de-moivres-theorem|de Moivre&rsquo;s theorem}</b>. It says that to raise a point on the unit circle to the power {m:n}, you do not cube or square the cosine and the sine. You multiply the <i>angle</i> by {m:n}. The point goes {m:n} times as far round the circle. The angle {m:theta} is in radians, and {m:n} is a whole number: positive, zero or negative.</p>
     <p>You can see the theorem in the exponential form too. A number with modulus {m:r} and argument {m:theta} is {m:z=r e^(i theta)}, and its power is</p>
     <p>{m:z^n=(r e^(i theta))^n=r^n e^(i n theta)}</p>
     <p>The modulus is raised to the power {m:n}, and the argument is multiplied by {m:n}. For example {m:abs(z^2)=abs(z)^2}: squaring a number squares its length and doubles its angle. The proof is in the section <a href="#s-prove-it">Prove it</a>.</p>
@@ -243,7 +243,7 @@
 <section>
   <div class="wrap narrow">
     <h2>2. Powers of complex numbers</h2>
-    <p>De Moivre&rsquo;s theorem is the quick way to raise a number to a high power. Multiplying {m:(1+i)} by itself eight times is slow and error-prone, but in exponential form it is one step. The method has three stages.</p>
+    <p>De Moivre&rsquo;s theorem is the quick way to {term:power-of-complex-number|raise a number to a high power}. Multiplying {m:(1+i)} by itself eight times is slow and error-prone, but in exponential form it is one step. The method has three stages.</p>
     <ol>
       <li>Write {m:z} as {m:r e^(i theta)}: find {m:r} and {m:theta} as in <a href="argand-modulus-argument.html">Argand diagram and modulus-argument form</a> and <a href="complex-exponential-form.html">Euler&rsquo;s formula</a>.</li>
       <li>Raise the modulus to the power {m:n}, and multiply the argument by {m:n}: {m:z^n=r^n e^(i n theta)}.</li>
@@ -402,7 +402,7 @@
 <section>
   <div class="wrap narrow">
     <h2>3. Multiple-angle formulae</h2>
-    <p>De Moivre&rsquo;s theorem says that {m:cos n theta+i sin n theta} is the same number as {m:(cos theta+i sin theta)^n}. Expand the right side with the binomial theorem, and you can read off its real part and its imaginary part. The real part is {m:cos n theta} and the imaginary part is {m:sin n theta}, so you have written both in terms of {m:cos theta} and {m:sin theta}.</p>
+    <p>De Moivre&rsquo;s theorem says that {m:cos n theta+i sin n theta} is the same number as {m:(cos theta+i sin theta)^n}. Expand the right side with the binomial theorem, and you can read off its real part and its imaginary part. The real part is {m:cos n theta} and the imaginary part is {m:sin n theta}, so {term:multiple-angle-formulae|you have written both} in terms of {m:cos theta} and {m:sin theta}.</p>
     <p>To keep the working short, write {m:c=cos theta} and {m:s=sin theta}. Then {m:(cos theta+i sin theta)^n=(c+i s)^n}, and the binomial theorem gives {m:(c+i s)^n=c^n+nCr(n, 1)c^(n-1)(i s)+nCr(n, 2)c^(n-2)(i s)^2+"..."}. The powers of {m:i} go round in a cycle, {m:i, -1, -i, 1}: {m:i^2=-1}, {m:i^3=-i} and {m:i^4=1}. So the terms with an even power of {m:i s} are real, and the terms with an odd power are imaginary.</p>
     <p>Because {m:c^2+s^2=1}, you can then swap {m:s^2} for {m:1-c^2} to leave an expression in {m:c} alone, or {m:c^2} for {m:1-s^2} to leave one in {m:s} alone. Take care: an expression that mixes the two is correct, but the question may ask for one only.</p>
     <div class="key">
@@ -567,7 +567,7 @@
 <section>
   <div class="wrap narrow">
     <h2>4. cos and sin powers as multiple angles</h2>
-    <p>The last section wrote {m:cos n theta} using powers of {m:cos theta}. Now go the other way: write a power such as {m:cos^4 theta} using {m:cos 4theta}, {m:cos 2theta} and numbers. You will use this later to integrate a power of cosine or sine, because a sum of {m:cos k theta} terms can be integrated one term at a time.</p>
+    <p>The last section wrote {m:cos n theta} using powers of {m:cos theta}. {term:power-reduction|Now go the other way}: write a power such as {m:cos^4 theta} using {m:cos 4theta}, {m:cos 2theta} and numbers. You will use this later to integrate a power of cosine or sine, because a sum of {m:cos k theta} terms can be integrated one term at a time.</p>
     <p>Take {m:z=e^(i theta)}, which has modulus 1. De Moivre&rsquo;s theorem gives {m:z^n=cos n theta+i sin n theta}, and the same theorem with {m:-n} gives {m:z^(-n)=cos n theta-i sin n theta}. Add them and subtract them, as in the topic on Euler&rsquo;s formula:</p>
     <p>{m:z^n+frac(1, z^n)=2cos n theta} and {m:z^n-frac(1, z^n)=2i sin n theta}</p>
     <p>The method for {m:cos^n theta} has four steps.</p>
@@ -720,7 +720,7 @@
 <section>
   <div class="wrap narrow">
     <h2>5. Sums of cosine and sine series</h2>
-    <p>Exam questions can ask you to add up a series of sines or cosines, such as {m:1+cos theta+cos 2theta+cos 3theta+"..."}. De Moivre&rsquo;s theorem turns this into a geometric series. The idea is to add up the <i>complex</i> series, and then take its real part or its imaginary part.</p>
+    <p>Exam questions can ask you to {term:complex-geometric-series|add up a series of sines or cosines}, such as {m:1+cos theta+cos 2theta+cos 3theta+"..."}. De Moivre&rsquo;s theorem turns this into a geometric series. The idea is to add up the <i>complex</i> series, and then take its real part or its imaginary part.</p>
     <p>Take {m:z=e^(i theta)}. Then {m:z^k=e^(i k theta)=cos k theta+i sin k theta}, so</p>
     <p>{m:sum(k=0, n-1)z^k=sum(k=0, n-1)cos k theta+i sum(k=0, n-1)sin k theta}</p>
     <p>The real part of a sum of complex numbers is the sum of the real parts, so the sum of the cosines is the real part of the geometric series, and the sum of the sines is its imaginary part. A geometric series with first term 1 and common ratio {m:z} (from A-level <a href="../a-level/series-geometric.html">Geometric sequences and series</a>) has</p>
@@ -836,7 +836,7 @@
 <section>
   <div class="wrap narrow">
     <h2>Prove it</h2>
-    <p>You have used de Moivre&rsquo;s theorem a lot. Here is why it is true. The proof for a positive whole number {m:n} is a proof by induction, and it uses the compound angle formulae you met at A-level. The proof for a negative or zero power then follows from the positive case. If you want to remind yourself how an induction proof is laid out, see <a href="induction.html">Proof by induction</a>.</p>
+    <p>You have used de Moivre&rsquo;s theorem a lot. Here is why it is true. The proof for a positive whole number {m:n} is a {term:proof-by-induction|proof by induction}, and it uses the compound angle formulae you met at A-level. The proof for a negative or zero power then follows from the positive case. If you want to remind yourself how an induction proof is laid out, see <a href="induction.html">Proof by induction</a>.</p>
     <div class="worked">
       <h3>Worked proof: de Moivre&rsquo;s theorem for positive integers</h3>
       <p>Prove by induction that {m:(cos theta+i sin theta)^n=cos n theta+i sin n theta} for every positive integer {m:n}.</p>

@@ -4,7 +4,7 @@
     <div>
       <span class="eyebrow">Matrices &middot; Part 3</span>
       <h1>Diagonalisation</h1>
-      <p class="lead">Multiplying a matrix by itself a hundred times is hopeless by hand. But a matrix with two eigenvector directions can be rewritten as {m:M=U D U^-1}, where the columns of {m:U} are the eigenvectors and {m:D} is a <b>diagonal matrix</b> with the eigenvalues on its diagonal. In that form a power is quick to find, because a power of {m:D} is each diagonal entry raised to the power, and the {m:U} and {m:U^-1} in the middle cancel. This page shows how to build {m:U} and {m:D}, how to use them to find any power of {m:M} in one go, how to prove a formula for a power by induction (which also works when {m:M} cannot be diagonalised), how it works for 3 by 3 matrices and when it fails, and what else {m:D} gives you: the inverse, a square root, the Cayley-Hamilton equation and the neat case of a symmetric matrix.</p>
+      <p class="lead">Multiplying a matrix by itself a hundred times is hopeless by hand. But a matrix with two eigenvector directions can be rewritten as {m:M=U D U^-1}, where the columns of {m:U} are the {term:eigenvector|eigenvectors} and {m:D} is a <b>{term:diagonal-matrix|diagonal matrix}</b> with the {term:eigenvalue|eigenvalues} on its diagonal. In that form a power is quick to find, because a power of {m:D} is each diagonal entry raised to the power, and the {m:U} and {m:U^-1} in the middle cancel. This page shows how to build {m:U} and {m:D}, how to use them to find any power of {m:M} in one go, how to prove a formula for a power by induction (which also works when {m:M} cannot be diagonalised), how it works for 3 by 3 matrices and when it fails, and what else {m:D} gives you: the inverse, a square root, the Cayley-Hamilton equation and the neat case of a symmetric matrix.</p>
       <p class="where-use"><b>Where you will use this:</b> in exam questions that ask you to diagonalise a matrix, to find a formula for {m:M^n} or a large power such as {m:M^10}, or to prove such a formula by induction, and in the long-run behaviour of a system that is updated again and again by the same matrix.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
@@ -90,7 +90,7 @@
     <div class="key">
       <p><b>Key idea:</b> suppose the 2 by 2 matrix {m:M} has two eigenvectors {m:v_1} and {m:v_2} that are not along the same line, with eigenvalues {m:lambda_1} and {m:lambda_2}. Let {m:U} have {m:v_1} as its first column and {m:v_2} as its second, and let {m:D=mat(lambda_1, 0; 0, lambda_2)}. Then {m:M U=U D}, and multiplying on the right by {m:U^-1} gives</p>
       <p>{m:M=U D U^-1}.</p>
-      <p>Writing {m:M} like this is called <b>diagonalising</b> {m:M}.</p>
+      <p>Writing {m:M} like this is called <b>{term:diagonalisation|diagonalising}</b> {m:M}.</p>
       <ul>
         <li>The columns of {m:U} and the entries of {m:D} must be in the <b>same order</b>: the first eigenvalue goes with the first eigenvector.</li>
         <li>{m:U} has an inverse exactly when the two eigenvectors are not along the same line, that is when {m:det U} is not zero.</li>
@@ -161,7 +161,7 @@
       <ol class="steps">
         <li>{m:mat(2, 0; 0, 7)} is already diagonal. Its eigenvectors are {m:col(1, 0)} and {m:col(0, 1)}, so {m:U=I} and {m:D} is the matrix itself.</li>
         <li>{m:mat(5, 0; 0, 5)} has the eigenvalue {m:5} twice, but every non-zero vector is an eigenvector, so the repeated eigenvalue is no problem: {m:U=I} again.</li>
-        <li>{m:mat(0, -1; 1, 0)} is a rotation through 90 degrees. Its characteristic equation is {m:lambda^2+1=0}, which has no real roots, so there is no real {m:U}. With complex numbers it can be diagonalised, but that is beyond this page.</li>
+        <li>{m:mat(0, -1; 1, 0)} is a rotation through 90 degrees. Its characteristic equation is {m:lambda^2+1=0}, which has no real roots, so there is no real {m:U}. With {term:complex-number|complex numbers} it can be diagonalised, but that is beyond this page.</li>
       </ol>
     </div>
     <div class="worked faded">
@@ -402,7 +402,7 @@
 <section>
   <div class="wrap narrow">
     <h2>3. Power formulae by induction</h2>
-    <p>Diagonalisation gives a formula for {m:M^n}, but an exam question may ask you to <em>prove</em> a formula that you are given, or the matrix may not be diagonalisable at all, as with the shear in the last lesson. Proof by induction works in both cases. You may need to guess the pattern first, by working out {m:M^2} and {m:M^3}.</p>
+    <p>Diagonalisation gives a formula for {m:M^n}, but an exam question may ask you to <em>prove</em> a formula that you are given, or the matrix may not be diagonalisable at all, as with the {term:shear|shear} in the last lesson. {term:proof-by-induction|Proof by induction} works in both cases. You may need to guess the pattern first, by working out {m:M^2} and {m:M^3}.</p>
     <div class="key">
       <p><b>Key idea:</b> to prove that a formula for {m:M^n} is true for every positive whole number {m:n}:</p>
       <ol>
@@ -671,7 +671,7 @@
 <section>
   <div class="wrap narrow">
     <h2>5. Inverses, square roots, Cayley-Hamilton and symmetric matrices</h2>
-    <p>Once you have {m:U} and {m:D}, any function of the matrix that acts on each eigenvalue separately is quick to find: the inverse, a square root, a polynomial. This lesson also shows the Cayley-Hamilton equation, which does the same job without {m:U}, and a special family of matrices whose diagonalisation is particularly neat.</p>
+    <p>Once you have {m:U} and {m:D}, any function of the matrix that acts on each eigenvalue separately is quick to find: the inverse, a square root, a polynomial. This lesson also shows the {term:cayley-hamilton-theorem|Cayley-Hamilton equation}, which does the same job without {m:U}, and a special family of matrices whose diagonalisation is particularly neat.</p>
     <div class="key">
       <p><b>Key idea (inverse and square root):</b> if {m:M=U D U^-1}, then</p>
       <ul>
@@ -700,7 +700,7 @@
       </ol>
     </div>
     <div class="key">
-      <p><b>Key idea (Cayley-Hamilton):</b> every square matrix satisfies its own characteristic equation. For a 2 by 2 matrix with a trace and determinant {m:det M}, the characteristic equation is {m:lambda^2-(trace) lambda+det M=0}, so</p>
+      <p><b>Key idea (Cayley-Hamilton):</b> every square matrix satisfies its own {term:characteristic-equation|characteristic equation}. For a 2 by 2 matrix with a trace and determinant {m:det M}, the characteristic equation is {m:lambda^2-(trace) lambda+det M=0}, so</p>
       <p>{m:M^2-(trace) M+(det M) I=0},</p>
       <p>where the {m:0} on the right is the zero matrix. This lets you write {m:M^2}, {m:M^3} and {m:M^-1} using only {m:M} and {m:I}.</p>
     </div>
@@ -722,7 +722,7 @@
       </ol>
     </div>
     <div class="key">
-      <p><b>Key idea (symmetric matrices):</b> a matrix {m:S} is <b>symmetric</b> when it equals its own transpose, {m:S=S^T}: it is a mirror image across its main diagonal. For a real symmetric matrix, eigenvectors for different eigenvalues are always <b>at right angles</b>. If you divide each eigenvector by its length, the columns of {m:U} are unit vectors at right angles, and {m:U} is an <b>orthogonal matrix</b>: {m:U^T U=I}, so {m:U^-1=U^T}. Then {m:S=U D U^T}, and no inverse needs finding.</p>
+      <p><b>Key idea (symmetric matrices):</b> a matrix {m:S} is <b>{term:symmetric-matrix|symmetric}</b> when it equals its own {term:transpose|transpose}, {m:S=S^T}: it is a mirror image across its main diagonal. For a real symmetric matrix, eigenvectors for different eigenvalues are always <b>at right angles</b>. If you divide each eigenvector by its length, the columns of {m:U} are unit vectors at right angles, and {m:U} is an <b>{term:orthogonal-matrix|orthogonal matrix}</b>: {m:U^T U=I}, so {m:U^-1=U^T}. Then {m:S=U D U^T}, and no inverse needs finding.</p>
     </div>
     <div class="worked">
       <h3>Worked example: orthogonal diagonalisation</h3>
@@ -1235,7 +1235,7 @@
       <li><b>Why the larger eigenvalue wins for large {m:n}.</b> {m:M^n} is a sum of one matrix for each eigenvalue, multiplied by that eigenvalue to the power {m:n}. The term with the biggest size ends up far larger than the rest, so {m:M^n} lines up with its eigenvector. When that size is 1 and the rest are below 1, the powers settle to a limit.</li>
       <li><b>Why induction proves the formula.</b> The base case checks {m:n=1}. The step shows that each case makes the next one true, since {m:M^(k+1)=M^k M}. That chain covers every positive whole number, and it needs no diagonalisation, so it also works for a shear.</li>
       <li><b>Why Cayley-Hamilton holds when M is diagonalisable.</b> Put {m:M=U D U^-1} into {m:M^2-(trace) M+(det M) I}. The result is {m:U} times {m:(D^2-(trace) D+(det M) I)} times {m:U^-1}, and each diagonal entry of the middle matrix is {m:lambda^2-(trace) lambda+det M}, which is zero because each eigenvalue solves the characteristic equation.</li>
-      <li><b>Why symmetric matrices have right-angled eigenvectors.</b> Taking the scalar product of {m:S v_1} with {m:v_2} two ways, one using {m:S v_1=lambda_1 v_1} and one moving {m:S} across to {m:v_2}, gives {m:(lambda_1-lambda_2) v_1^T v_2=0}. With different eigenvalues, the scalar product must be zero.</li>
+      <li><b>Why symmetric matrices have right-angled eigenvectors.</b> Taking the {term:scalar-product|scalar product} of {m:S v_1} with {m:v_2} two ways, one using {m:S v_1=lambda_1 v_1} and one moving {m:S} across to {m:v_2}, gives {m:(lambda_1-lambda_2) v_1^T v_2=0}. With different eigenvalues, the scalar product must be zero.</li>
     </ul>
     <h2>Common traps</h2>
     <ul class="tick traps">

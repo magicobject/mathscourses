@@ -4,7 +4,7 @@
     <div>
       <span class="eyebrow">Differential equations &middot; Part 6</span>
       <h1>Series solutions and substitutions</h1>
-      <p class="lead">Some equations cannot be solved by the methods so far, but you can still find out what the solution looks like. <b>Method one</b> builds the solution as a power series: the equation and the starting values give the derivatives of {m:y} one at a time at the starting point, and the Taylor series assembles them. It works even when no formula for {m:y} exists, and it gives a polynomial that is close to the true solution near the start. <b>Method two</b> changes the variable. A substitution that the question gives you, such as {m:x=e^t} or {m:z=x y}, can turn an equation with awkward coefficients into one with constant coefficients, which the earlier topics solve, or into one you can separate. This page shows both methods, and how to work back from the new variable to {m:y} and {m:x}.</p>
+      <p class="lead">Some equations cannot be solved by the methods so far, but you can still find out what the solution looks like. <b>Method one</b> builds the solution as a power series: the equation and the starting values give the derivatives of {m:y} one at a time at the starting point, and the {term:taylor-series-solution|Taylor series} assembles them. It works even when no formula for {m:y} exists, and it gives a polynomial that is close to the true solution near the start. <b>Method two</b> {term:change-of-variable|changes the variable}. A substitution that the question gives you, such as {m:x=e^t} or {m:z=x y}, can turn an equation with awkward coefficients into one with {term:constant-coefficients|constant coefficients}, which the earlier topics solve, or into one you can separate. This page shows both methods, and how to work back from the new variable to {m:y} and {m:x}.</p>
       <p class="where-use"><b>Where you will use this:</b> in exam questions that give a first-order or second-order equation and ask for the first few terms of its series, and in questions that say &ldquo;use the substitution &hellip; to show that the equation becomes &hellip;&rdquo; and then ask for the general solution.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
@@ -16,7 +16,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Series solutions and substitutions</span></nav>
     {roadmap}
     {prereqs}
-    <div class="key"><p>This page builds on the topics <a href="taylor-series-limits.html">Taylor series and limits</a> and <a href="second-order-particular.html">Particular integrals</a>. You need to write the Taylor series of a function about a point, using {m:frac(f^(n)(a), n!)} for the coefficient of {m:(x-a)^n}, and to solve a second-order equation with constant coefficients: the auxiliary equation, the complementary function, and a particular integral found by a trial. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p>This page builds on the topics <a href="taylor-series-limits.html">Taylor series and limits</a> and <a href="second-order-particular.html">Particular integrals</a>. You need to write the {term:taylor-series|Taylor series} of a function about a point, using {m:frac(f^(n)(a), n!)} for the coefficient of {m:(x-a)^n}, and to solve a second-order equation with constant coefficients: the auxiliary equation, the complementary function, and a particular integral found by a trial. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-a-taylor-series-for-a-first-order-equa">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
     <p><b>Which exam boards need this?</b> Further Maths specifications from some boards include Taylor series solutions of first-order and second-order equations, and the use of a given substitution to reduce an equation to a standard form. Boards differ over which equations and substitutions are set, so check your own specification for what is given and what you must learn.</p>
     <p><b>Names.</b> {m:y'} means {m:frac(dy, dx)} and {m:y''} means {m:frac(d^2y, dx^2)}. The letter {m:a} is the point the series is built about, so {m:y(a)} and {m:y'(a)} are the starting values. In lesson 3 the unknown numbers in a series are {m:c_0}, {m:c_1}, {m:c_2} and so on, and {m:n} is the position of a term. In lesson 4, {m:p} and {m:q} are the numbers in {m:x^2 y''+p x y'+q y}, and {m:t=ln x}. In lesson 5, {m:z} is the new variable that the question gives you, and {m:A} and {m:B} are arbitrary constants.</p>
@@ -84,7 +84,7 @@
 <section>
   <div class="wrap narrow">
     <h2>1. A Taylor series for a first-order equation</h2>
-    <p>You are given an equation of the form {m:y'=f(x, y)} and one starting value {m:y(a)}. The equation tells you the slope {m:y'(a)} at the start. To get the next derivative, <em>differentiate the equation itself</em>, remembering that {m:y} depends on {m:x}, so the derivative of {m:y^2} is {m:2y y'}. Put the starting values in, and you have {m:y''(a)}. Differentiate again for {m:y'''(a)}, and so on. The Taylor series then assembles them. You never need a formula for {m:y}.</p>
+    <p>You are given an equation of the form {m:y'=f(x, y)} and one starting value {m:y(a)}. The equation tells you the slope {m:y'(a)} at the start. To get the next derivative, <em>differentiate the equation itself</em>, remembering that {m:y} depends on {m:x}, so the derivative of {m:y^2} is {m:2y y'}. Put the starting values in, and you have {m:y''(a)}. Differentiate again for {m:y'''(a)}, and so on. The {term:taylor-series-solution|Taylor series} then assembles them. You never need a formula for {m:y}.</p>
     <div class="key">
       <p><b>Key idea:</b> the solution has the Taylor series {m:y=y(a)+y'(a)(x-a)+frac(y''(a), 2!)(x-a)^2+frac(y'''(a), 3!)(x-a)^3} and so on. Get {m:y(a)} from the question, {m:y'(a)} by putting {m:x=a} and {m:y=y(a)} into the equation, then differentiate the equation (product rule, chain rule) to get {m:y''}, {m:y'''} and so on, evaluating each one at {m:x=a} before you differentiate again. Divide each value by its factorial when you write the series: each coefficient is a fraction with the value of the derivative as its numerator and the factorial as its denominator.</p>
     </div>
@@ -382,7 +382,7 @@
 <section>
   <div class="wrap narrow">
     <h2>3. A series with unknown coefficients</h2>
-    <p>The Taylor method finds the derivatives one at a time. A second method writes the answer as a series with <em>unknown</em> coefficients, {m:y=c_0+c_1 x+c_2 x^2} and so on, and lets the equation decide them. It is the same idea as the trial in the topic on particular integrals: put the trial in, then compare coefficients of each power of {m:x}. The advantage is that you get a rule for every coefficient, and the general solution with its arbitrary constants in one go.</p>
+    <p>The Taylor method finds the derivatives one at a time. A second method writes the answer as a {term:power-series-solution|series with <em>unknown</em> coefficients}, {m:y=c_0+c_1 x+c_2 x^2} and so on, and lets the equation decide them. It is the same idea as the trial in the topic on particular integrals: put the trial in, then {term:comparing-coefficients|compare coefficients} of each power of {m:x}. The advantage is that you get a rule for every coefficient, and the general solution with its arbitrary constants in one go.</p>
     <div class="key">
       <p><b>Key idea:</b> write {m:y=sum(n=0, infinity) c_n x^n}, with the numbers {m:c_n} unknown. Differentiate term by term, put the series into the equation, and compare the coefficients of {m:x^n} on both sides. The coefficient of {m:x^n} in each piece is:</p>
       <ul>
@@ -390,7 +390,7 @@
         <li>in {m:y'}: {m:(n+1)c_(n+1)}, and in {m:x y'}: {m:n c_n};</li>
         <li>in {m:y''}: {m:(n+2)(n+1)c_(n+2)}.</li>
       </ul>
-      <p>Comparing the coefficients for each {m:n} gives a rule that links each {m:c_n} to earlier ones, called a <b>recurrence</b>. The numbers {m:c_0} and {m:c_1} are not decided by it: they are {m:y(0)} and {m:y'(0)}, the two arbitrary constants of a second-order equation.</p>
+      <p>Comparing the coefficients for each {m:n} gives a rule that links each {m:c_n} to earlier ones, called a <b>{term:coefficient-recurrence|recurrence}</b>. The numbers {m:c_0} and {m:c_1} are not decided by it: they are {m:y(0)} and {m:y'(0)}, the two {term:arbitrary-constant|arbitrary constants} of a second-order equation.</p>
     </div>
     <div class="worked">
       <h3>Worked example: the coefficient of x^n gives a recurrence</h3>
@@ -540,7 +540,7 @@
 <section>
   <div class="wrap narrow">
     <h2>4. The substitution {m:x=e^t}</h2>
-    <p>The equation {m:x^2 y''+3x y'+y=0} has coefficients that change with {m:x}, so the auxiliary equation does not apply. But look at the pattern: each term has a power of {m:x} that matches the order of its derivative, {m:x^2} with {m:y''}, {m:x} with {m:y'}, and no {m:x} with {m:y}. The substitution {m:x=e^t}, which means {m:t=ln x}, turns this pattern into constant coefficients. Exam questions give you the substitution; your job is to carry it out and then solve the new equation with the methods of the earlier topics.</p>
+    <p>The equation {m:x^2 y''+3x y'+y=0} has coefficients that change with {m:x}, so the {term:auxiliary-equation|auxiliary equation} does not apply. But look at the {term:cauchy-euler-equation|pattern}: each term has a power of {m:x} that matches the order of its derivative, {m:x^2} with {m:y''}, {m:x} with {m:y'}, and no {m:x} with {m:y}. The substitution {m:x=e^t}, which means {m:t=ln x}, turns this pattern into {term:constant-coefficients|constant coefficients}. Exam questions give you the substitution; your job is to carry it out and then solve the new equation with the methods of the earlier topics.</p>
     <div class="key">
       <p><b>Key idea:</b> with {m:x=e^t} the chain rule gives {m:frac(dy, dx)=frac(1, x) frac(dy, dt)}, so {m:x frac(dy, dx)=frac(dy, dt)}. A second differentiation (done in the prove-it section) gives {m:x^2 frac(d^2y, dx^2)=frac(d^2y, dt^2)-frac(dy, dt)}. So {m:x^2 y''+p x y'+q y=f(x)} becomes {m:frac(d^2y, dt^2)+(p-1) frac(dy, dt)+q y=f(e^t)}. Solve this with the auxiliary equation and a particular integral, then replace {m:t} by {m:ln x}. A term {m:e^(m t)} becomes {m:x^m}.</p>
     </div>
@@ -687,7 +687,7 @@
 <section>
   <div class="wrap narrow">
     <h2>5. Changing the dependent variable</h2>
-    <p>The other kind of substitution replaces {m:y} by a new variable {m:z} that is made from {m:y} and {m:x}, such as {m:z=x y} or {m:z=frac(y, x)}. The question tells you which one to use. You write the derivatives of {m:y} in terms of the derivatives of {m:z} (the product rule does the work), put them into the equation, and simplify. The new equation in {m:z} is one that you can solve: it may have constant coefficients, or it may separate. Then you replace {m:z} by its expression to get {m:y}.</p>
+    <p>The other kind of {term:change-of-variable|substitution} replaces {m:y} by a new variable {m:z} that is made from {m:y} and {m:x}, such as {m:z=x y} or {m:z=frac(y, x)}. The question tells you which one to use. You write the derivatives of {m:y} in terms of the derivatives of {m:z} (the product rule does the work), put them into the equation, and simplify. The new equation in {m:z} is one that you can solve: it may have constant coefficients, or it may separate. Then you replace {m:z} by its expression to get {m:y}.</p>
     <div class="key">
       <p><b>Key idea:</b> with {m:z=x y}, the product rule gives {m:z'=y+x y'} and {m:z''=2y'+x y''}. With {m:y=x z}, it gives {m:y'=z+x z'}. Substitute into the equation, cancel what you can, solve for {m:z}, and finish by writing {m:y} in terms of {m:x}. Always check that the derivatives you substitute are the derivatives of the right function.</p>
     </div>

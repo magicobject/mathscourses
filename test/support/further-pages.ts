@@ -12,6 +12,7 @@ import { pathToFileURL } from 'node:url';
 
 export const FURTHER_HUB_PAGES: BookPage[] = [
   { path: '/courses/further-pure/', titleContains: 'Further Pure Maths, topic by topic', heading: /^Further Pure Maths, topic by topic$/ },
+  { path: '/courses/further-pure/glossary.html', titleContains: 'Further Pure Maths Glossary', heading: /^The language of further pure maths$/ },
 ];
 
 const escapeForRegExp = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/-/g, '[-\\u2013]');

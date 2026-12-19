@@ -19,7 +19,8 @@ import { readMatrix, MAX_ENTRY_LENGTH } from '../public/js/book-answer-matrix.mj
 import { FIGURES, SHAPES } from '../src/book/further/figures/vector-distances.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
-const SOURCE = readFileSync(join(ROOT, 'src', 'pages', 'courses', 'further-pure', 'vector-distances.html'), 'utf8');
+// A glossary link {term:id|shown words} reads as its shown words.
+const SOURCE = readFileSync(join(ROOT, 'src', 'pages', 'courses', 'further-pure', 'vector-distances.html'), 'utf8').replace(/\{term:[a-z0-9-]+\|([^}]*)\}/g, '$1');
 
 const ENTITIES = { quot: '"', lt: '<', gt: '>', amp: '&', minus: '-', times: 'x', deg: 'deg', rsquo: "'", ldquo: '"', rdquo: '"', hellip: '...', middot: '.', prime: "'" };
 const decode = (text) => text.replace(/&([a-z]+);/gi, (whole, name) => ENTITIES[name] ?? whole);
@@ -949,7 +950,7 @@ test('the page names the calculator advice, the boards and the where-use words, 
   assert.deepEqual(SOURCE.match(/href="https?:/g) ?? [], []);
   assert.doesNotMatch(SOURCE, /data-say|<iframe|<script/);
   assert.ok(/^[\x00-\x7f]*$/.test(SOURCE), 'plain ASCII');
-  assert.doesNotMatch(SOURCE, /\{term:|\{know-more/);
+  assert.doesNotMatch(SOURCE, /\{know-more/);
 });
 
 test('the "Which exam boards need this?" claims are exactly what the syllabus table supports', () => {

@@ -1017,6 +1017,7 @@ function markContentColumn(main, readingOptions) {
 
 function initToc(main, after) {
   const kind = main.dataset.bookPage;
+  if (kind === 'glossary') { addTopButton(); return; } // a glossary is one long page: Top, but no "On this page" box
   if (kind !== 'topic' && kind !== 'grades') return;
   const heads = [...main.querySelectorAll('section h2')].filter((h) => !h.closest('.bys, .words-strip, .ckw .q'));
   if (heads.length < 4) return;
@@ -1044,18 +1045,23 @@ function initToc(main, after) {
   }
   if (kind === 'topic') addFastRoute(main, toc);
 
+  // The A-level course's one calculator: an icon button stacked above Top, opening a floating keypad.
+  const calcRoot = usesPageCalculator(main) ? createCalculator(layoutFor(main), { floating: true }) : null;
+  addTopButton();
+  if (calcRoot) addPageCalculator(calcRoot, toc);
+}
+
+// The floating Top button (a page long enough to need one: a topic, a grades page, a glossary).
+function addTopButton() {
   const top = el('button', { type: 'button', class: 'to-top', 'aria-label': 'Back to top' });
   top.append(el('span', { class: 'to-top-word', text: 'Top ' }), document.createTextNode('\u2191')); // a phone shows the arrow alone (CSS)
   top.hidden = true;
-  // The A-level course's one calculator: an icon button stacked above Top, opening a floating keypad.
-  const calcRoot = usesPageCalculator(main) ? createCalculator(layoutFor(main), { floating: true }) : null;
   top.addEventListener('click', () => {
     const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
     document.querySelector('main')?.focus({ preventScroll: true });
   });
   document.body.append(top);
-  if (calcRoot) addPageCalculator(calcRoot, toc);
   // On a phone, fade the button while it would sit on top of a clue, a message or a table, so no text is ever hidden by it.
   // (The calculator icon never fades: a student needs it most when stuck.)
   const dodge = () => {

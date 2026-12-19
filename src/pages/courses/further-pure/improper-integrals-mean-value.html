@@ -4,7 +4,7 @@
     <div>
       <span class="eyebrow">Calculus and numerical methods &middot; Part 2</span>
       <h1>Improper integrals and mean value</h1>
-      <p class="lead">How much area is under {m:y=frac(1, x^2)} all the way from {m:x=1} out to infinity? You might expect &ldquo;infinite&rdquo;, because the region never stops. But the curve falls so fast that the area is exactly 1. This page shows you how to give a meaning to an integral that runs to infinity, or that reaches a point where the function is undefined, how to decide whether it has a value at all, and how to find the <b>mean value</b> of a function over an interval: the one height that would give the same area.</p>
+      <p class="lead">How much area is under {m:y=frac(1, x^2)} all the way from {m:x=1} out to infinity? You might expect &ldquo;infinite&rdquo;, because the region never stops. But the curve falls so fast that the area is exactly 1. This page shows you how to give a meaning to an integral that runs to infinity, or that reaches a point where the function is undefined, how to decide whether it has a value at all, and how to find the <b>{term:mean-value-of-function|mean value}</b> of a function over an interval: the one height that would give the same area.</p>
       <p class="where-use"><b>Where you will use this:</b> in any exam question that asks you to &ldquo;show that the integral converges&rdquo; or to find an area that stretches to infinity, in probability, where a total of 1 is shared out over a whole range of values, and in physics and engineering, where a mean value is an average current, an average speed or an average power. At university these integrals are the start of analysis and of probability theory.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
@@ -92,14 +92,14 @@
 <section>
   <div class="wrap narrow">
     <h2>1. Integrating to infinity</h2>
-    <p>Every definite integral you have met so far had two numbers as limits, and a function that was well behaved in between. An <b>improper integral</b> breaks one of those two rules. In this lesson the upper limit is infinity. Infinity is not a number, so you cannot put it into an antiderivative. Instead you stop at a number {m:t}, and then let {m:t} grow without limit.</p>
+    <p>Every definite integral you have met so far had two numbers as limits, and a function that was well behaved in between. An <b>{term:improper-integral|improper integral}</b> breaks one of those two rules. In this lesson the upper limit is infinity. Infinity is not a number, so you cannot put it into an antiderivative. Instead you stop at a number {m:t}, and then let {m:t} grow without limit.</p>
     <p>{m:int(1, infinity) frac(1, x^2) dx=lim(t -> infinity) int(1, t) frac(1, x^2) dx}</p>
     <p>The right-hand side is an ordinary integral followed by an ordinary limit:</p>
     <p>{m:int(1, t) frac(1, x^2) dx=[-frac(1, x)]_1^t=1-frac(1, t)}</p>
     <p>As {m:t} grows, {m:frac(1, t)} tends to 0, so the area tends to 1. The area up to {m:t} is always a little less than 1, and gets closer and closer.</p>
     <figure class="figure-lg">{fig:improper-integrals-mean-value-to-infinity}<figcaption>The area under {m:y=frac(1, x^2)} from {m:x=1} to {m:x=t} is {m:1-frac(1, t)}. Move the right-hand edge further out and the area grows, but it never reaches 1.</figcaption></figure>
     <div class="key">
-      <p><b>Key idea:</b> {m:int(a, infinity) f(x) dx=lim(t -> infinity) int(a, t) f(x) dx}. If the limit is a number, the integral <b>converges</b> to that number. If the limit does not exist, because the answer grows without limit, the integral <b>diverges</b> and has no value. A lower limit of minus infinity works the same way: {m:int(-infinity, b) f(x) dx=lim(t -> -infinity) int(t, b) f(x) dx}. Always write the integral up to {m:t}, find it, then take the limit.</p>
+      <p><b>Key idea:</b> {m:int(a, infinity) f(x) dx=lim(t -> infinity) int(a, t) f(x) dx}. If the limit is a number, the integral <b>{term:convergent-integral|converges}</b> to that number. If the limit does not exist, because the answer {term:tends-to-infinity|grows without limit}, the integral <b>{term:divergent-integral|diverges}</b> and has no value. A lower limit of minus infinity works the same way: {m:int(-infinity, b) f(x) dx=lim(t -> -infinity) int(t, b) f(x) dx}. Always write the integral up to {m:t}, find it, then take the limit.</p>
     </div>
     <p>Not every integral that runs to infinity has a value. Try {m:frac(1, x)}:</p>
     <p>{m:int(1, t) frac(1, x) dx=[ln x]_1^t=ln t}</p>
@@ -241,9 +241,9 @@
 <section>
   <div class="wrap narrow">
     <h2>2. Limits of powers, exponentials and logarithms</h2>
-    <p>Every improper integral ends in a limit, so it helps to know the limits that come up again and again. They all have the same shape: two things pull in opposite directions, and one of them wins.</p>
+    <p>Every improper integral ends in a limit, so it helps to know {term:order-of-growth|the limits that come up again and again}. They all have the same shape: two things pull in opposite directions, and one of them wins.</p>
     <p>{m:lim(t -> infinity) t e^(-t)=0}, {m:lim(t -> infinity) frac(ln t, t)=0}, {m:lim(x -> "0+") x ln x=0}</p>
-    <p>In the third, {m:x -> "0+"} means that {m:x} comes down to 0 from above, through positive numbers.</p>
+    <p>In the third, {m:x -> "0+"} means that {m:x} {term:one-sided-limit|comes down to 0 from above}, through positive numbers.</p>
     <p>In the first, {m:t} grows but {m:e^(-t)} shrinks much faster. In the second, {m:ln t} grows but {m:t} grows faster. In the third, {m:x} shrinks to 0 while {m:ln x} heads off to {m:-infinity}, but {m:x} wins. The table shows the numbers for the first two; the worked example &ldquo;towards 0 from above&rdquo;, below, checks the third with {m:x=0.001}.</p>
     <div class="key">
       <p><b>Key idea:</b> for any positive number {m:k}: {m:lim(t -> infinity) t^k e^(-t)=0}, {m:lim(t -> infinity) frac(ln t, t^k)=0} and {m:lim(x -> "0+") x^k ln x=0}. In words, an exponential beats any power, and any power beats a logarithm. Also {m:e^(-t)} and {m:frac(1, t^k)} tend to 0 as {m:t} tends to infinity. Check your own specification for which of these limits you may quote. The notation {m:x -> "0+"} is needed because {m:ln x} is not defined for {m:x<=0}.</p>
@@ -678,7 +678,7 @@
     <p>The mean of a list of numbers is their total divided by how many there are. A function has a whole interval of values, so &ldquo;total&rdquo; becomes an integral and &ldquo;how many&rdquo; becomes the width of the interval.</p>
     <p>{m:"mean value"=frac(1, b-a) int(a, b) f(x) dx}</p>
     <div class="key">
-      <p><b>Key idea:</b> the <b>mean value</b> of {m:f(x)} over {m:a<=x<=b} is {m:frac(1, b-a) int(a, b) f(x) dx}. It is the height of the rectangle on the same base, {m:b-a}, that has the same area as the region under the curve. So {m:int(a, b) f(x) dx=(b-a)*"mean value"}. The mean value is the integral divided by the width, and not by {m:a} or {m:b}.</p>
+      <p><b>Key idea:</b> the <b>{term:mean-value-of-function|mean value}</b> of {m:f(x)} over {m:a<=x<=b} is {m:frac(1, b-a) int(a, b) f(x) dx}. It is the height of the rectangle on the same base, {m:b-a}, that has the same area as the region under the curve. So {m:int(a, b) f(x) dx=(b-a)*"mean value"}. The mean value is the integral divided by the width, and not by {m:a} or {m:b}.</p>
     </div>
     <figure class="figure-lg">{fig:improper-integrals-mean-value-mean-rectangle}<figcaption>The area under {m:y=x^2} from 0 to 3 is 9. A rectangle with the same base and the same area has height 3, so the mean value of {m:x^2} on this interval is 3.</figcaption></figure>
     <div class="worked">

@@ -21,9 +21,10 @@ test('there are fourteen stages: four in Part 1, six in Part 2, four in Part 3',
   assert.deepEqual(ROUTE_GROUPS.map((group) => group.value), [1, 2, 3]);
 });
 
-test('no stage shows glossary words while the Further Pure glossary is empty', () => {
-  assert.equal(GLOSSARY.length, 0);
-  for (const stage of STAGES) assert.deepEqual(stage.terms, [], stage.id);
+test('every glossary word a stage shows is a Further Pure glossary term', () => {
+  assert.ok(GLOSSARY.length > 0);
+  const termIds = new Set(GLOSSARY.map((entry) => entry.id));
+  for (const stage of STAGES) for (const id of stage.terms ?? []) assert.ok(termIds.has(id), `${stage.id}: ${id}`);
 });
 
 test('the route links every live topic exactly once and shows no words line', () => {

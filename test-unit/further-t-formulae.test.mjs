@@ -21,7 +21,8 @@ import { TOPICS } from '../src/book/further/topics.mjs';
 import { FIGURES, halfAngleTangent, sineAgainstT } from '../src/book/further/figures/t-formulae.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
-const SOURCE = readFileSync(join(ROOT, 'src', 'pages', 'courses', 'further-pure', 't-formulae.html'), 'utf8');
+// A glossary link {term:id|shown words} reads as its shown words.
+const SOURCE = readFileSync(join(ROOT, 'src', 'pages', 'courses', 'further-pure', 't-formulae.html'), 'utf8').replace(/\{term:[a-z0-9-]+\|([^}]*)\}/g, '$1');
 const EXTRAS = readFileSync(join(ROOT, 'src', 'book', 'further', 'topics', 't-formulae.mjs'), 'utf8');
 const FIGURE_FILE = readFileSync(join(ROOT, 'src', 'book', 'further', 'figures', 't-formulae.mjs'), 'utf8');
 

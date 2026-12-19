@@ -856,7 +856,7 @@ test('the page names the boards, the calculator advice and the later topics, lin
   assert.deepEqual(SOURCE.match(/href="https?:/g) ?? [], []);
   assert.doesNotMatch(SOURCE, /data-say|<iframe|<script/);
   assert.ok(/^[\x00-\x7f]*$/.test(SOURCE), 'plain ASCII');
-  assert.doesNotMatch(SOURCE, /\{term:|\{know-more/);
+  assert.doesNotMatch(SOURCE, /\{know-more/);
   assert.match(SOURCE, /AB\}? means|means &ldquo;B first, then A&rdquo;/);
 });
 

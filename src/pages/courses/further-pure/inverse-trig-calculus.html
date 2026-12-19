@@ -4,8 +4,8 @@
     <div>
       <span class="eyebrow">Calculus and numerical methods &middot; Part 2</span>
       <h1>Calculus of inverse trig functions</h1>
-      <p class="lead">The slope of {m:y=arctan(x)} is the plain fraction {m:frac(1, 1+x^2)}, with no trig in it at all. Run that backwards and it says something useful: when you meet a fraction such as {m:frac(1, 4+x^2)} to integrate, the answer is an arctan. This page shows you where the derivatives of {m:arcsin(x)}, {m:arccos(x)} and {m:arctan(x)} come from, how to use them with the chain rule, and how to spot the integrals that give an arcsin or an arctan, including the ones that need completing the square or a trig substitution first.</p>
-      <p class="where-use"><b>Where you will use this:</b> in any exam question that asks for an exact area such as {m:frac(pi, 8)}, in the next topic on partial fractions with a quadratic factor, where the answer has an arctan in it, in the calculus of hyperbolic functions, which has matching results, and in volumes of revolution and arc length, where these integrals can turn up, for example when the curve is a circle.</p>
+      <p class="lead">The {term:derivative-of-arctan|slope} of {m:y=arctan(x)} is the plain fraction {m:frac(1, 1+x^2)}, with no trig in it at all. Run that backwards and it says something useful: when you meet a fraction such as {m:frac(1, 4+x^2)} to integrate, the answer is an arctan. This page shows you where the derivatives of {m:arcsin(x)}, {m:arccos(x)} and {m:arctan(x)} come from, how to use them with the chain rule, and how to spot the integrals that give an arcsin or an arctan, including the ones that need completing the square or {term:trig-substitution|a trig substitution} first.</p>
+      <p class="where-use"><b>Where you will use this:</b> in any exam question that asks for an exact area such as {m:frac(pi, 8)}, in the next topic on partial fractions with a quadratic factor, where the answer has an arctan in it, in the calculus of {term:hyperbolic-functions|hyperbolic functions}, which has matching results, and in volumes of revolution and arc length, where these integrals can turn up, for example when the curve is a circle.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
   </div>
@@ -96,7 +96,7 @@
 <section>
   <div class="wrap narrow">
     <h2>1. Differentiating inverse trig functions</h2>
-    <p>{m:arcsin(x)} is the angle between {m:-frac(pi, 2)} and {m:frac(pi, 2)} whose sine is {m:x}. It exists for {m:x} from {m:-1} to 1. {m:arccos(x)} is the angle between 0 and {m:pi} whose cosine is {m:x}, for the same {m:x}. {m:arctan(x)} is the angle strictly between {m:-frac(pi, 2)} and {m:frac(pi, 2)} whose tan is {m:x}, for every {m:x}. Their derivatives come from the fact that each one undoes a trig function. Take {m:y=arctan(x)}. Then {m:x=tan(y)}, which you can differentiate with respect to {m:y}. The inverse rule from A-level, {m:frac(dy, dx)=frac(1, frac(dx, dy))}, then turns that round. It is the same idea that gives the derivative of {m:ln x} from {m:x=e^y}.</p>
+    <p>{m:arcsin(x)} is the angle between {m:-frac(pi, 2)} and {m:frac(pi, 2)} whose sine is {m:x}. It exists for {m:x} from {m:-1} to 1. {m:arccos(x)} is the angle between 0 and {m:pi} whose cosine is {m:x}, for the same {m:x}. {m:arctan(x)} is the angle strictly between {m:-frac(pi, 2)} and {m:frac(pi, 2)} whose tan is {m:x}, for every {m:x}. Their {term:derivative-of-arcsin|derivatives} come from the fact that each one undoes a trig function. Take {m:y=arctan(x)}. Then {m:x=tan(y)}, which you can differentiate with respect to {m:y}. The inverse rule from A-level, {m:frac(dy, dx)=frac(1, frac(dx, dy))}, then turns that round. It is the same idea that gives the derivative of {m:ln x} from {m:x=e^y}.</p>
     <div class="worked">
       <h3>Worked example: where the arctan result comes from</h3>
       <p>Find {m:frac(dy, dx)} when {m:y=arctan(x)}.</p>
@@ -115,7 +115,7 @@
         <li>So {m:frac(dy, dx)=frac(1, sqrt(1-x^2))}.</li>
       </ol>
     </div>
-    <p>For arccos, notice that {m:arccos(x)=frac(pi, 2)-arcsin(x)}. Here is why, for {m:x} between 0 and 1. Draw a right-angled triangle with hypotenuse 1 and one side {m:x}. One acute angle has sine {m:x}, so it is {m:arcsin(x)}. The other acute angle has cosine {m:x}, so it is {m:arccos(x)}. The two acute angles of a right-angled triangle add up to {m:frac(pi, 2)}. The triangle covers only {m:x} between 0 and 1; the Prove it section proves it for every {m:x} from {m:-1} to 1. The {m:frac(pi, 2)} is a constant, so it disappears when you differentiate, and only the sign changes.</p>
+    <p>For arccos, notice that {m:arccos(x)=frac(pi, 2)-arcsin(x)}. Here is why, for {m:x} between 0 and 1. Draw a right-angled triangle with hypotenuse 1 and one side {m:x}. One acute angle has sine {m:x}, so it is {m:arcsin(x)}. The other acute angle has cosine {m:x}, so it is {m:arccos(x)}. The two acute angles of a right-angled triangle add up to {m:frac(pi, 2)}. The triangle covers only {m:x} between 0 and 1; the Prove it section proves it for every {m:x} from {m:-1} to 1. The {m:frac(pi, 2)} is a constant, so it disappears when you differentiate, and {term:derivative-of-arccos|only the sign changes}.</p>
     <div class="key">
       <p><b>Key idea:</b> {m:frac(d, dx)arcsin(x)=frac(1, sqrt(1-x^2))}, {m:frac(d, dx)arccos(x)=-frac(1, sqrt(1-x^2))} and {m:frac(d, dx)arctan(x)=frac(1, 1+x^2)}. Put a function {m:u} inside, and the chain rule multiplies each one by {m:u'}. For example, {m:frac(d, dx)arctan(u)=frac(u', 1+u^2)}. The two square-root results hold for {m:x} strictly between {m:-1} and 1, and the picture shows why.</p>
     </div>
@@ -293,7 +293,7 @@
 <section>
   <div class="wrap narrow">
     <h2>2. Integrals that give arcsin and arctan</h2>
-    <p>Differentiating can be read backwards. You have already found that {m:frac(d, dx)arcsin(frac(x, 2))=frac(1, sqrt(4-x^2))}. The same steps work for any positive {m:a}. By the chain rule, {m:frac(d, dx)arcsin(frac(x, a))=frac(frac(1, a), sqrt(1-frac(x^2, a^2)))}. Under the root, {m:1-frac(x^2, a^2)=frac(a^2-x^2, a^2)}, and its square root is {m:frac(sqrt(a^2-x^2), a)}. Dividing {m:frac(1, a)} by that leaves {m:frac(1, sqrt(a^2-x^2))}. In the same way {m:frac(d, dx)(frac(1, a)arctan(frac(x, a)))=frac(1, a)*frac(frac(1, a), 1+frac(x^2, a^2))=frac(1, a^2+x^2)}. Written as integrals, these are the two standard results.</p>
+    <p>Differentiating can be read backwards. You have already found that {m:frac(d, dx)arcsin(frac(x, 2))=frac(1, sqrt(4-x^2))}. The same steps work for any positive {m:a}. By the chain rule, {m:frac(d, dx)arcsin(frac(x, a))=frac(frac(1, a), sqrt(1-frac(x^2, a^2)))}. Under the root, {m:1-frac(x^2, a^2)=frac(a^2-x^2, a^2)}, and its square root is {m:frac(sqrt(a^2-x^2), a)}. Dividing {m:frac(1, a)} by that leaves {m:frac(1, sqrt(a^2-x^2))}. In the same way {m:frac(d, dx)(frac(1, a)arctan(frac(x, a)))=frac(1, a)*frac(frac(1, a), 1+frac(x^2, a^2))=frac(1, a^2+x^2)}. Written as integrals, these are the two {term:arcsin-integral|standard results}.</p>
     <div class="key">
       <p><b>Key idea:</b> for {m:a>0}, {m:int()frac(1, sqrt(a^2-x^2))dx=arcsin(frac(x, a))+c}, for {m:abs(x)<a}, and {m:int()frac(1, a^2+x^2)dx=frac(1, a)arctan(frac(x, a))+c}. In each, {m:a} is the square root of the number that stands on its own: in {m:frac(1, sqrt(9-x^2))} it is 3, and in {m:frac(1, 4+x^2)} it is 2. Look for a lone {m:x^2} on its own with a plain number beside it, and a constant in the numerator.</p>
     </div>
@@ -351,7 +351,7 @@
       </ol>
       <p>Check: {m:frac(d, dx)(frac(1, 3)arcsin(frac(3x, 2)))=frac(1, 3)*frac(frac(3, 2), sqrt(1-frac(9x^2, 4)))=frac(1, 3)*frac(3, sqrt(4-9x^2))=frac(1, sqrt(4-9x^2))}.</p>
     </div>
-    <p>Do not use these results for look-alikes. {m:frac(1, 4-x^2)} has a minus but no square root: it is done by partial fractions and gives logarithms. {m:frac(1, sqrt(4+x^2))} has a plus under the root: it gives an inverse hyperbolic function, in a later topic.</p>
+    <p>Do not use these results for look-alikes. {m:frac(1, 4-x^2)} has a minus but no square root: it is done by partial fractions and gives logarithms. {m:frac(1, sqrt(4+x^2))} has a plus under the root: it gives an {term:inverse-hyperbolic-function|inverse hyperbolic function}, in a later topic.</p>
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>Find {m:int(0, 3)frac(1, 9+x^2)dx}, as a multiple of {m:pi}.</p>
@@ -466,7 +466,7 @@
 <section>
   <div class="wrap narrow">
     <h2>3. Integrals that need completing the square</h2>
-    <p>The standard results need a lone {m:x^2}, with nothing else beside it but a plain number. A quadratic such as {m:x^2+2x+5} has an {m:x} term as well. Completing the square removes it: {m:x^2+2x+5=(x+1)^2+4}. Halve the 2 to get the 1 in the bracket, then {m:5-1^2=4}. Then the bracket plays the part of {m:x}. This is a substitution {m:u=x+1} done in your head, and it works because {m:frac(d, dx)(x+1)=1}, so there is no extra factor to find.</p>
+    <p>The {term:arctan-integral|standard results} need a lone {m:x^2}, with nothing else beside it but a plain number. A quadratic such as {m:x^2+2x+5} has an {m:x} term as well. Completing the square removes it: {m:x^2+2x+5=(x+1)^2+4}. Halve the 2 to get the 1 in the bracket, then {m:5-1^2=4}. Then the bracket plays the part of {m:x}. This is a substitution {m:u=x+1} done in your head, and it works because {m:frac(d, dx)(x+1)=1}, so there is no extra factor to find.</p>
     <div class="key">
       <p><b>Key idea:</b> {m:int()frac(1, (x+h)^2+a^2)dx=frac(1, a)arctan(frac(x+h, a))+c}, and {m:int()frac(1, sqrt(a^2-(x+h)^2))dx=arcsin(frac(x+h, a))+c}. To get there, complete the square on the quadratic. For a quadratic with {m:-x^2} in it, take out the sign: {m:3-2x-x^2=3-(x^2+2x)=3-((x+1)^2-1)=4-(x+1)^2}.</p>
     </div>
@@ -618,7 +618,7 @@
       <li>The numerator is a mixture: split it into a multiple of the derivative of the denominator, plus a number, and do each part by its own rule.</li>
     </ul>
     <div class="key">
-      <p><b>Key idea:</b> to integrate a fraction such as {m:frac(2x+5, x^2+2x+5)}, write the numerator as a multiple of the derivative of the denominator, plus a number: {m:2x+5=1(2x+2)+3}. The multiple of the derivative gives that multiple of the log of the denominator, and the number left over gives an arctan after you complete the square. The same idea works with a square root: {m:int()frac(x, sqrt(a^2-x^2))dx=-sqrt(a^2-x^2)+c}. Check it by the chain rule: {m:frac(d, dx)sqrt(a^2-x^2)=frac(-2x, 2sqrt(a^2-x^2))=-frac(x, sqrt(a^2-x^2))}, so the minus sign in front gives back {m:frac(x, sqrt(a^2-x^2))}.</p>
+      <p><b>Key idea:</b> to integrate a fraction such as {m:frac(2x+5, x^2+2x+5)}, {term:splitting-the-numerator|write the numerator as a multiple of the derivative of the denominator, plus a number}: {m:2x+5=1(2x+2)+3}. The multiple of the derivative gives that multiple of the log of the denominator, and the number left over gives an arctan after you complete the square. The same idea works with a square root: {m:int()frac(x, sqrt(a^2-x^2))dx=-sqrt(a^2-x^2)+c}. Check it by the chain rule: {m:frac(d, dx)sqrt(a^2-x^2)=frac(-2x, 2sqrt(a^2-x^2))=-frac(x, sqrt(a^2-x^2))}, so the minus sign in front gives back {m:frac(x, sqrt(a^2-x^2))}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a logarithm and an arctan</h3>
@@ -757,7 +757,7 @@
 <section>
   <div class="wrap narrow">
     <h2>5. Choosing a trig substitution</h2>
-    <p>A root such as {m:sqrt(1-x^2)} in the numerator of a fraction, or a denominator such as {m:(1+x^2)^2}, is not one of the standard forms. A trig substitution turns them into something you can integrate. The choice follows the shape.</p>
+    <p>A root such as {m:sqrt(1-x^2)} in the numerator of a fraction, or a denominator such as {m:(1+x^2)^2}, is not one of the standard forms. A {term:trig-substitution|trig substitution} turns them into something you can integrate. The choice follows the shape.</p>
     <div class="key">
       <p><b>Key idea:</b> for {m:a^2-x^2}, put {m:x=a sin(theta)}. Then {m:a^2-x^2=a^2-a^2sin^2(theta)=a^2cos^2(theta)}. For angles between {m:-frac(pi, 2)} and {m:frac(pi, 2)} cos is not negative, so the root is {m:sqrt(a^2-x^2)=a cos(theta)}. Differentiate {m:x} with respect to {m:theta}: {m:frac(dx, d theta)=a cos(theta)}, so {m:dx=a cos(theta)d theta}. For {m:a^2+x^2}, put {m:x=a tan(theta)}. Then {m:a^2+x^2=a^2sec^2(theta)}, and {m:dx=a sec^2(theta)d theta}. Change the limits as well: find the value of {m:theta} for each value of {m:x}, between {m:-frac(pi, 2)} and {m:frac(pi, 2)}.</p>
     </div>

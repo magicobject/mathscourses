@@ -49,7 +49,7 @@ test('the real topics have no status field: a topic is live when its page exists
 test('every page file in the book folder belongs to a topic or to the hub', () => {
   const folder = join(root, 'src/pages/courses/further-pure');
   const pageIds = existsSync(folder) ? readdirSync(folder).filter((f) => f.endsWith('.html')).map((f) => f.replace(/\.html$/, '')) : [];
-  assert.doesNotThrow(() => checkEveryPageHasATopic(pageIds, TOPICS.map((t) => t.id), ['index'], FURTHER));
+  assert.doesNotThrow(() => checkEveryPageHasATopic(pageIds, TOPICS.map((t) => t.id), ['index', 'glossary'], FURTHER));
 });
 
 test('every Part 3 topic names its boards, and every board is used by some topic', () => {

@@ -4,8 +4,8 @@
     <div>
       <span class="eyebrow">Proof &middot; Part 1</span>
       <h1>Proof by induction</h1>
-      <p class="lead">A formula that works for {m:n=1}, {m:n=2} and {m:n=3} may still fail later. Proof by induction shows that a result is true for every whole number from a starting value onwards, without testing them one by one. You prove a first case, and then you prove that each case makes the next one true. This page uses it on the three standard contexts: sums of series, divisibility, and powers of a matrix. It also covers proving a formula for the {m:n}th term of a sequence.</p>
-      <p class="where-use"><b>Where you will use this:</b> in the next topic on induction, which adds inequalities and other results, and in De Moivre&rsquo;s theorem, diagonalisation, reduction formulae and recurrence relations, which all end with an induction proof. It is also the first proof method that university courses use for statements about whole numbers.</p>
+      <p class="lead">A formula that works for {m:n=1}, {m:n=2} and {m:n=3} may still fail later. {term:proof-by-induction|Proof by induction} shows that a result is true for every whole number from a starting value onwards, without testing them one by one. You prove {term:induction-basis|a first case}, and then you prove that {term:induction-step|each case makes the next one true}. This page uses it on the three standard contexts: sums of series, {term:divisibility-by-induction|divisibility}, and {term:matrix-power-formula|powers of a matrix}. It also covers proving a formula for the {m:n}th term of a sequence.</p>
+      <p class="where-use"><b>Where you will use this:</b> in the next topic on induction, which adds inequalities and other results, and in De Moivre&rsquo;s theorem, {term:diagonalisation|diagonalisation}, reduction formulae and recurrence relations, which all end with an induction proof. It is also the first proof method that university courses use for statements about whole numbers.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
   </div>
@@ -81,13 +81,13 @@
 <section>
   <div class="wrap narrow">
     <h2>1. The four parts of a proof</h2>
-    <p>A statement such as {m:sum(r=1, n)r=frac(n(n+1), 2)} says something about every positive whole number {m:n}. Call it {m:P(n)}. You cannot test it for every {m:n}, because there are infinitely many. Induction proves them all in a chain, like a row of dominoes. The first falls, and each one that falls knocks over the next.</p>
+    <p>A statement such as {m:sum(r=1, n)r=frac(n(n+1), 2)} says something about every positive whole number {m:n}. {term:induction-statement-pn|Call it} {m:P(n)}. You cannot test it for every {m:n}, because there are infinitely many. Induction proves them all in a chain, like a row of dominoes. The first falls, and each one that falls knocks over the next.</p>
     <p>Every induction proof has four parts, and you must write all four.</p>
     <ol class="steps">
-      <li><b>Basis.</b> Show that {m:P(1)} is true. Put {m:n=1} into both sides and check that they are equal.</li>
-      <li><b>Assumption.</b> Assume that {m:P(k)} is true for some positive whole number {m:k}. This is the only thing you are allowed to assume, and it is for one value of {m:k}.</li>
-      <li><b>Step.</b> Using the assumption, show that {m:P(k+1)} is true. The statement for {m:k+1} is the statement for {m:n} with {m:k+1} in place of every {m:n}.</li>
-      <li><b>Conclusion.</b> Write that {m:P(1)} is true, and that if {m:P(k)} is true then {m:P(k+1)} is true, so {m:P(n)} is true for all positive whole numbers {m:n}, by induction.</li>
+      <li><b>{term:induction-basis|Basis}.</b> Show that {m:P(1)} is true. Put {m:n=1} into both sides and check that they are equal.</li>
+      <li><b>{term:induction-assumption|Assumption}.</b> Assume that {m:P(k)} is true for some positive whole number {m:k}. This is the only thing you are allowed to assume, and it is for one value of {m:k}.</li>
+      <li><b>{term:induction-step|Step}.</b> Using the assumption, show that {m:P(k+1)} is true. The statement for {m:k+1} is the statement for {m:n} with {m:k+1} in place of every {m:n}.</li>
+      <li><b>{term:induction-conclusion|Conclusion}.</b> Write that {m:P(1)} is true, and that if {m:P(k)} is true then {m:P(k+1)} is true, so {m:P(n)} is true for all positive whole numbers {m:n}, by induction.</li>
     </ol>
     <p>The basis makes the first domino fall. The step says each domino knocks over the next. The conclusion says why all of them fall. Take away any one part and the proof does not work.</p>
     <p>If a statement is claimed only for {m:n} from a different starting value, such as {m:n=3} onwards, the basis is at that value and the conclusion says &ldquo;for all whole numbers {m:n} from 3 onwards&rdquo;.</p>
@@ -406,7 +406,7 @@
 <section>
   <div class="wrap narrow">
     <h2>4. Divisibility results</h2>
-    <p>A divisibility statement says that an expression in {m:n} is a multiple of a number for every positive whole number {m:n}: for example, {m:7^n-1} is a multiple of 6. In this lesson, call the expression {m:f(n)}.</p>
+    <p>A {term:divisibility-by-induction|divisibility statement} says that an expression in {m:n} is a multiple of a number for every positive whole number {m:n}: for example, {m:7^n-1} is a multiple of 6. In this lesson, call the expression {m:f(n)}.</p>
     <p>The basis puts {m:n=1} into {m:f(n)} and checks that the value is a multiple. The assumption is that {m:f(k)} is a multiple of the number. The step looks at {m:f(k+1)}, and writes it using {m:f(k)}. There are two ways.</p>
     <ul class="tick">
       <li><b>Subtract.</b> Work out {m:f(k+1)-f(k)} and show that it is a multiple. Then {m:f(k+1)} is {m:f(k)} plus a multiple, so it is a multiple.</li>
@@ -513,7 +513,7 @@
 <section>
   <div class="wrap narrow">
     <h2>5. Formulas for powers of a matrix</h2>
-    <p>A power of a square matrix is repeated multiplication: {m:M^3=M*M*M}. A question gives a formula for {m:M^n} with {m:n} in the entries, and asks you to prove it. Call the statement {m:P(n)}.</p>
+    <p>A power of a {term:square-matrix|square matrix} is repeated multiplication: {m:M^3=M*M*M}. {term:matrix-power-formula|A question gives a formula for} {m:M^n} with {m:n} in the entries, and asks you to prove it. Call the statement {m:P(n)}.</p>
     <p>The basis is {m:n=1}: the formula must give {m:M} itself. Do not use {m:n=2} for the basis. Working out {m:M^2} is a useful check, but the starting case is {m:n=1}. The assumption is that {m:M^k} equals the formula for {m:n=k}. The step is {m:M^(k+1)=M^k*M}, which is the assumed matrix times {m:M}. Multiply the two matrices, and compare each entry with the formula for {m:n=k+1}.</p>
     <p>You can also write {m:M^(k+1)=M*M^k}. Either order gives the same matrix, because both are {m:k+1} copies of {m:M} multiplied together. Choose one order and keep to it. Write the whole product out, and state that its entries match the formula with {m:n=k+1}.</p>
     <div class="key">

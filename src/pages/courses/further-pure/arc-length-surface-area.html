@@ -4,7 +4,7 @@
     <div>
       <span class="eyebrow">Calculus &middot; Part 3 &middot; Extension</span>
       <h1>Arc length and surface area of revolution</h1>
-      <p class="lead">How long is a curve? Cut it into tiny pieces so short that each is almost straight. A piece that goes {m:dx} across and {m:dy} up has length {m:ds=sqrt(dx^2+dy^2)} by Pythagoras, and adding up all the pieces is an integral. That one idea gives the <b>arc length</b> of a curve written as {m:y=f(x)}, as parametric equations, or in polar coordinates. Spin the curve about an axis and each tiny piece sweeps out a thin band, a ring of circumference {m:2 pi y} and width {m:ds}, so the <b>surface area of revolution</b> is {m:2 pi int() y ds}. The hard part is rarely the idea. It is that the expression under the square root has to be simplified, often because it is a perfect square, before it can be integrated. This page builds both formulas, shows when the square root disappears, and uses a hyperbolic substitution when it does not.</p>
+      <p class="lead">How long is a curve? Cut it into {term:arc-length-element|tiny pieces} so short that each is almost straight. A piece that goes {m:dx} across and {m:dy} up has length {m:ds=sqrt(dx^2+dy^2)} by Pythagoras, and adding up all the pieces is an integral. That one idea gives the <b>{term:arc-length-of-curve|arc length}</b> of a curve written as {m:y=f(x)}, as parametric equations, or in {term:polar-coordinates|polar coordinates}. Spin the curve about an axis and each tiny piece sweeps out a thin band, a ring of circumference {m:2 pi y} and width {m:ds}, so the <b>{term:surface-area-of-revolution|surface area of revolution}</b> is {m:2 pi int() y ds}. The hard part is rarely the idea. It is that the expression under the square root has to be simplified, often because it is {term:perfect-square-under-root|a perfect square}, before it can be integrated. This page builds both formulas, shows when the square root disappears, and uses a {term:hyperbolic-substitution|hyperbolic substitution} when it does not.</p>
       <p class="where-use"><b>Where you will use this:</b> in exam questions that give a curve and ask for its length or for the area of the surface it sweeps out, usually after a &ldquo;show that&rdquo; step that turns the square root into a perfect square.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
@@ -16,7 +16,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Arc length and surface area of revolution</span></nav>
     {roadmap}
     {prereqs}
-    <div class="key"><p>This page builds on the topics <a href="volumes-of-revolution.html">Volumes of revolution</a>, <a href="hyperbolic-calculus.html">Calculus of hyperbolic functions</a> and <a href="polar-area.html">Area in polar coordinates</a>. You need to spin a region about an axis and add up thin slices, to integrate with hyperbolic functions (including {m:int() cosh^2(x) dx}), and to work with {m:r} and {m:theta} in polar coordinates. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p>This page builds on the topics <a href="volumes-of-revolution.html">Volumes of revolution</a>, <a href="hyperbolic-calculus.html">Calculus of hyperbolic functions</a> and <a href="polar-area.html">Area in polar coordinates</a>. You need to spin a region about an axis and add up thin slices, to integrate with {term:hyperbolic-functions|hyperbolic functions} (including {m:int() cosh^2(x) dx}), and to work with {m:r} and {m:theta} in polar coordinates. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-arc-length-of-a-cartesian-curve">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
     <p><b>Which exam boards need this?</b> Arc length and the surface area of a solid of revolution appear in some Further Maths specifications as compulsory content and in others as an option or an extension, so check your own specification before you decide whether you need them. Boards also differ over which forms of the curve they set: Cartesian, parametric or polar. Where they are set, a question usually asks you to show that the expression under the root is a perfect square, and then to integrate it.</p>
     <p><b>Names.</b> A small piece of the curve has length {m:ds}. The whole arc length is written {m:s}, and the surface area is written {m:S}. The curve is spun through a full turn, {m:2 pi}, unless a question says otherwise. When a curve is spun about the {m:x}-axis, the distance of a point from the axis is {m:y}. When it is spun about the {m:y}-axis, the distance is {m:x}. Lengths of arcs are in the same unit as the axes, and areas in its square.</p>
@@ -276,7 +276,7 @@
     <div class="key">
       <p><b>Key idea:</b> for a curve with parametric equations {m:x=x(t)}, {m:y=y(t)}, the length from {m:t=t_1} to {m:t=t_2} is {m:s=int(t_1, t_2) sqrt((frac(dx, dt))^2+(frac(dy, dt))^2) dt}. The limits are values of {m:t}. If a question gives limits as values of {m:x} or {m:y}, find the matching values of {m:t} first, and watch for a range of {m:t} (such as {m:t>=0}) that decides which one you want. Once again the sum of the two squares usually simplifies to a perfect square. The Cartesian formula is the special case {m:x=t}, {m:y=f(t)}.</p>
     </div>
-    <figure class="figure-lg">{fig:arc-length-surface-area-cycloid}<figcaption>One arch of the cycloid {m:x=t-sin(t)}, {m:y=1-cos(t)}, for {m:0<=t<=2 pi}, the path of a point on the rim of a wheel of radius 1 as it rolls along the {m:x}-axis. The length of the arch is 8.</figcaption></figure>
+    <figure class="figure-lg">{fig:arc-length-surface-area-cycloid}<figcaption>One arch of the {term:cycloid|cycloid} {m:x=t-sin(t)}, {m:y=1-cos(t)}, for {m:0<=t<=2 pi}, the path of a point on the rim of a wheel of radius 1 as it rolls along the {m:x}-axis. The length of the arch is 8.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: a straight line, as a check</h3>
       <p>Find the length of the line {m:x=5t}, {m:y=12t} for {m:0<=t<=2}.</p>
@@ -589,7 +589,7 @@
 <section>
   <div class="wrap narrow">
     <h2>4. Surface area from a Cartesian curve</h2>
-    <p>Spin a curve through a full turn about an axis and it sweeps out a surface. Cut the curve into tiny pieces of length {m:ds}. A piece that is a distance {m:y} from the {m:x}-axis travels once round a circle of circumference {m:2 pi y}, so it sweeps out a thin band, nearly a rectangle, of area {m:2 pi y ds}. Add up the bands. The volume formula {m:pi int() y^2 dx} adds up thin <em>discs</em> of width {m:dx}. The surface formula adds up thin <em>bands</em> of width {m:ds}, which is why the arc length root turns up again.</p>
+    <p>Spin a curve through a full turn about {term:axis-of-revolution|an axis} and it sweeps out a surface. Cut the curve into tiny pieces of length {m:ds}. A piece that is a distance {m:y} from the {m:x}-axis travels once round a circle of circumference {m:2 pi y}, so it sweeps out a thin band, nearly a rectangle, of area {m:2 pi y ds}. Add up the bands. The volume formula {m:pi int() y^2 dx} adds up thin <em>{term:disc-slice|discs}</em> of width {m:dx}. The surface formula adds up thin <em>bands</em> of width {m:ds}, which is why the arc length root turns up again.</p>
     <div class="key">
       <p><b>Key idea:</b> spinning {m:y=f(x)} for {m:a<=x<=b} about the {m:x}-axis gives the surface area {m:S=2 pi int(a, b) y sqrt(1+(frac(dy, dx))^2) dx}. About the {m:y}-axis the distance from the axis is {m:x}, so {m:S=2 pi int(a, b) x sqrt(1+(frac(dy, dx))^2) dx}. Always ask which axis, then use the distance from <em>that</em> axis. If the curve is given as {m:x=g(y)}, use {m:ds=sqrt(1+(frac(dx, dy))^2) dy} and limits in {m:y}. The product {m:y ds} often simplifies nicely, even when {m:ds} alone does not.</p>
     </div>
@@ -1237,7 +1237,7 @@
       </div>
     </div>
     <h3>Question 3 (10 marks)</h3>
-    <p>A spiral has polar equation {m:r=e^(3 theta/4)} for {m:0<=theta<=frac(4, 3) ln 3}.</p>
+    <p>A spiral has {term:polar-equation|polar equation} {m:r=e^(3 theta/4)} for {m:0<=theta<=frac(4, 3) ln 3}.</p>
     <div class="q" data-answers="3/4" data-mode="value" data-marks="2">
       <p class="qtext"><b>(a)</b> [2 marks] Find {m:frac(dr, d theta)} when {m:theta=0}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
       <ol class="ladder"><li>The derivative of {m:e^(k theta)} is {m:k e^(k theta)}.</li><li>Here {m:k=frac(3, 4)}, and {m:e^0=1}.</li></ol>
@@ -1360,7 +1360,7 @@
       <li><label><input type="checkbox"> explain where {m:sqrt(1+(frac(dy, dx))^2)} comes from, and use it to find the length of a Cartesian curve</label></li>
       <li><label><input type="checkbox"> spot when {m:1+(frac(dy, dx))^2} is a perfect square, and when it needs a hyperbolic substitution</label></li>
       <li><label><input type="checkbox"> find the length of a parametric curve, with limits in the parameter</label></li>
-      <li><label><input type="checkbox"> find the length of a polar curve from {m:r^2+(frac(dr, d theta))^2}</label></li>
+      <li><label><input type="checkbox"> find the length of a {term:polar-curve|polar curve} from {m:r^2+(frac(dr, d theta))^2}</label></li>
       <li><label><input type="checkbox"> find the area of the surface made by spinning a curve about the {m:x}-axis or the {m:y}-axis, in Cartesian and parametric form</label></li>
       <li><label><input type="checkbox"> choose the right formula, and tell a surface area from a volume</label></li>
       <li><label><input type="checkbox"> work backwards from a length to an unknown limit, and prove a length or surface area result</label></li>

@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 const MINIMUM_QUESTIONS = 4;
 
 const pagesDir = join(dirname(fileURLToPath(import.meta.url)), '..', 'src', 'pages', 'courses', 'further-pure');
-const topicFiles = readdirSync(pagesDir).filter((file) => file.endsWith('.html') && file !== 'index.html');
+const topicFiles = readdirSync(pagesDir).filter((file) => file.endsWith('.html') && file !== 'index.html' && file !== 'glossary.html');
 
 // Pages whose exam section is still short of MINIMUM_QUESTIONS, with the questions to be
 // written. The list may only shrink: a page that has reached the minimum must be removed

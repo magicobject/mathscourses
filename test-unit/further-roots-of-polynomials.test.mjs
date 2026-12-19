@@ -13,7 +13,8 @@ import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
-const SOURCE = readFileSync(join(ROOT, 'src', 'pages', 'courses', 'further-pure', 'roots-of-polynomials.html'), 'utf8');
+// A glossary link {term:id|shown words} reads as its shown words.
+const SOURCE = readFileSync(join(ROOT, 'src', 'pages', 'courses', 'further-pure', 'roots-of-polynomials.html'), 'utf8').replace(/\{term:[a-z0-9-]+\|([^}]*)\}/g, '$1');
 
 const ENTITIES = { quot: '"', lt: '<', gt: '>', amp: '&', minus: '-' };
 const decode = (text) => text.replace(/&([a-z]+);/gi, (whole, name) => ENTITIES[name] ?? whole);
