@@ -3,7 +3,6 @@
 // dot patterns are drawn in pixel coordinates with the helpers of draw.mjs.
 import { frame, graph, opts, text, rect, seg, dot, arrow, numline, box, ring, TINT } from './draw.mjs';
 
-const MINUS = '\u2212';
 const TIMES = '\u00d7';
 const POUND = '\u00a3';
 
@@ -45,7 +44,7 @@ function generalTerm() {
     body += text(cx, 160, coefficient, { cls: r === 2 ? 'alt' : '' }) + text(cx, 196, power, { cls: 'small' });
   });
   body += text(260, 262, 'the term for r = 2', { cls: 'alt' })
-    + text(260, 304, 'C(5, 2) \u00d7 2^3 \u00d7 (3x)^2 = 10 \u00d7 8 \u00d7 9x^2 = 720x^2', { cls: 'small' });
+    + text(260, 304, '5C2 \u00d7 2^3 \u00d7 (3x)^2 = 10 \u00d7 8 \u00d7 9x^2 = 720x^2', { cls: 'small' });
   return frame('general-term', 'One term of a binomial expansion', 'The six terms of the expansion of 2 plus 3x, all to the power 5, in boxes labelled r equals 0 to 5. Each box shows a number and a power of x: 32, 240 x, 720 x squared, 1080 x cubed, 810 x to the 4 and 243 x to the 5. The box for r equals 2 is highlighted, with the working that gives its value, 720 x squared.', body, { height: 330 });
 }
 
@@ -92,7 +91,7 @@ function initialTerm() {
   };
   const body = row(110, [3, 7, 15, 31], 'u_1 = 3') + row(250, [1, 3, 7, 15], 'u_1 = 1')
     + text(260, 322, 'same rule each time: double and add 1', { cls: 'small' }) + text(260, 348, 'a different start gives a different sequence', { cls: 'small' });
-  return frame('initial-term', 'The initial term changes the sequence', 'Two rows of boxes joined by arrows, both made by the rule double the last term and add 1. The first row starts with the initial term 3 and goes 3, 7, 15, 31. The second row starts with the initial term 1 and goes 1, 3, 7, 15. The first box of each row is highlighted.', body, { height: 350 });
+  return frame('initial-term', 'The initial term changes the sequence', 'Two rows of boxes joined by arrows, both made by the rule double the last term and add 1. The first row starts with the initial term 3 and goes 3, 7, 15, 31. The second row starts with the initial term 1 and goes 1, 3, 7, 15. The first box of each row is highlighted.', body, { height: 360 });
 }
 
 function seriesFigure() {
@@ -104,7 +103,7 @@ function seriesFigure() {
     if (i < 3) body += text(110 + i * 100, 274, '+', { cls: 'big' });
   });
   body += text(445, 274, '= 20', { cls: 'big alt', anchor: 'start' });
-  return frame('series', 'A sequence and its series', 'Top row: the sequence 2, 4, 6, 8, four separate numbers in boxes. Bottom row: the same four numbers added together with plus signs, with the total equals 20. The sequence is the list and the series is the sum of the list.', body, { height: 350 });
+  return frame('series', 'A sequence and its series', 'Top row: the sequence 2, 4, 6, 8, four separate numbers in boxes. Bottom row: the same four numbers added together with plus signs, with the total equals 20. The sequence is the list and the series is the sum of the list.', body, { height: 360 });
 }
 
 function partialSum() {
@@ -122,7 +121,7 @@ function partialSum() {
     const total = terms.slice(0, n + 1).reduce((a, b) => a + b, 0);
     body += text(cx, 330, `S_${n + 1} = ${total}`, { cls: 'alt' });
   });
-  return frame('partial-sum', 'Partial sums', 'Four bars standing side by side, each one a stack of the terms of 2, 4, 6, 8 and so on. The first bar holds only 2 and is labelled S1 equals 2. The second holds 2 and 4 and is S2 equals 6. The third holds 2, 4 and 6 and is S3 equals 12. The fourth holds 2, 4, 6 and 8 and is S4 equals 20. Each bar is the total of the first few terms.', body, { height: 350 });
+  return frame('partial-sum', 'Partial sums', 'Four bars standing side by side, each one a stack of the terms of 2, 4, 6, 8 and so on. The first bar holds only 2 and is labelled S1 equals 2. The second holds 2 and 4 and is S2 equals 6. The third holds 2, 4 and 6 and is S3 equals 12. The fourth holds 2, 4, 6 and 8 and is S4 equals 20. Each bar is the total of the first few terms.', body, { height: 360 });
 }
 
 function arithmeticMean() {
@@ -133,7 +132,7 @@ function arithmeticMean() {
     + text(X(11), 168, '11', { cls: 'alt' })
     + text(260, 290, '(7 + 15) \u00f7 2 = 11', { cls: 'alt' })
     + text(260, 330, 'the middle term is the mean of the two beside it', { cls: 'small' });
-  return frame('arithmetic-mean', 'The arithmetic mean sits half way', 'A number line with filled circles at 7, 11 and 15. Two arcs, each labelled plus 4, show that 11 is 4 more than 7 and 15 is 4 more than 11. So 11 is exactly half way between 7 and 15: it is their arithmetic mean.', body, { height: 350 });
+  return frame('arithmetic-mean', 'The arithmetic mean sits half way', 'A number line with filled circles at 7, 11 and 15. Two arcs, each labelled plus 4, show that 11 is 4 more than 7 and 15 is 4 more than 11. So 11 is exactly half way between 7 and 15: it is their arithmetic mean.', body, { height: 360 });
 }
 
 function reverseAndAdd() {
@@ -175,7 +174,7 @@ function compoundInterest() {
     body += rect(cx - 34, 300 - h, 68, h, { fill: TINT, rx: 0 }) + text(cx, 300 - h - 10, `${POUND}${v.toFixed(2).replace(/\.00$/, '')}`, { cls: 'small' });
     body += text(cx, 330, `year ${n}`, { cls: 'small' });
   });
-  return frame('compound-interest', 'Compound interest', 'Five bars for the value of 500 pounds invested at 6 percent a year: 500 pounds at the start, then 530, 561.80, 595.51 and 631.24 pounds after one to four years. Each bar is 1.06 times as tall as the one before, and each is labelled with its value.', body, { height: 350 });
+  return frame('compound-interest', 'Compound interest', 'Five bars for the value of 500 pounds invested at 6 percent a year: 500 pounds at the start, then 530, 561.80, 595.51 and 631.24 pounds after one to four years. Each bar is 1.06 times as tall as the one before, and each is labelled with its value.', body, { height: 360 });
 }
 
 function approximation() {
@@ -183,10 +182,10 @@ function approximation() {
   p.curve((x) => Math.sqrt(1 + x), { from: -1 });
   p.curve((x) => 1 + x / 2, { cls: 'curve-b' });
   p.curve((x) => 1 + x / 2 - (x * x) / 8, { cls: 'curve-c' });
-  p.line(-0.9, 2.72, -0.5, 2.72, { cls: 'curve' }).text(-0.4, 2.72, 'exact: (1 + x)^(1/2)', { cls: 'small', anchor: 'start', dy: 7 });
-  p.line(-0.9, 2.36, -0.5, 2.36, { cls: 'curve-b' }).text(-0.4, 2.36, '1 + x/2', { cls: 'small', anchor: 'start', dy: 7 });
-  p.line(-0.9, 2.0, -0.5, 2.0, { cls: 'curve-c' }).text(-0.4, 2.0, '1 + x/2 - x^2/8', { cls: 'small', anchor: 'start', dy: 7 });
-  return p.svg(opts('approximation', 'Closer and closer approximations', 'Three curves on one grid. The solid curve is the exact y equals the square root of 1 plus x. The dashed line is the first approximation, 1 plus x over 2. The dotted curve is the second, 1 plus x over 2 minus x squared over 8. Near x equals 0 all three agree closely; the second approximation stays closer to the exact curve for longer than the first.'));
+  p.line(1.1, 1.0, 1.4, 1.0, { cls: 'curve' }).text(1.5, 1.0, 'exact: (1 + x)^(1/2)', { cls: 'small', anchor: 'start', dy: 7 });
+  p.line(1.1, 0.65, 1.4, 0.65, { cls: 'curve-b' }).text(1.5, 0.65, '1 + x/2', { cls: 'small', anchor: 'start', dy: 7 });
+  p.line(1.1, 0.3, 1.4, 0.3, { cls: 'curve-c' }).text(1.5, 0.3, '1 + x/2 - x^2/8', { cls: 'small', anchor: 'start', dy: 7 });
+  return p.svg(opts('approximation', 'Closer and closer approximations', 'Three curves on one grid. The solid curve is the exact y equals the square root of 1 plus x. The dashed line is the first approximation, 1 plus x over 2. The dotted curve is the second, 1 plus x over 2 minus x squared over 8. For small x all three agree closely; the second approximation stays closer to the exact curve for longer than the first.'));
 }
 
 function binomialExpansionRational() {
@@ -194,8 +193,8 @@ function binomialExpansionRational() {
   p.vline(-1).vline(1);
   p.curve((x) => 1 / (1 + x));
   p.curve((x) => 1 - x + x * x - x ** 3, { cls: 'curve-b' });
-  p.text(0, 5.1, 'valid for -1 < x < 1', { cls: 'alt' });
-  p.text(1.95, -2.3, '1 - x + x^2 - x^3', { cls: 'small', anchor: 'end' });
+  p.text(1.05, 5.4, 'valid for', { cls: 'alt small', anchor: 'start' }).text(1.05, 4.7, '-1 < x < 1', { cls: 'alt small', anchor: 'start' });
+  p.text(1.05, 3.4, 'dashed:', { cls: 'small', anchor: 'start' }).text(1.05, 2.7, '1 - x + x^2', { cls: 'small', anchor: 'start' }).text(1.05, 2.0, '- x^3', { cls: 'small', anchor: 'start' });
   p.text(1.95, 0.6, '1/(1 + x)', { cls: 'alt small', anchor: 'end', dy: -6 });
   return p.svg(opts('binomial-expansion-rational', 'The expansion only works inside the range of validity', 'The curve y equals 1 over 1 plus x (solid) and the first four terms of its expansion, 1 minus x plus x squared minus x cubed (dashed). Between the dashed vertical lines at x equals minus 1 and x equals 1 the two curves lie close together, especially near x equals 0. Outside those lines the expansion drifts far from the curve.'));
 }
@@ -204,7 +203,7 @@ export const FIGS = {
   binomial: binomialFigure(),
   'general-term': generalTerm(),
   factorial: factorial(),
-  ncr: pascal('ncr', 'Choosing r things from n: Pascal\u2019s triangle', 'Pascal\u2019s triangle from row 0 to row 5. Each number is the sum of the two above it. In row 5 the third number, 10, is circled: it is 5 choose 2, the number of ways to choose 2 things from 5.', { mark: [5, 2], caption: `C(5, 2) = 10 : row 5, place 2` }),
+  ncr: pascal('ncr', 'Choosing r things from n: Pascal\u2019s triangle', 'Pascal\u2019s triangle from row 0 to row 5. Each number is the sum of the two above it. In row 5 the third number, 10, is circled: it is 5 choose 2, the number of ways to choose 2 things from 5.', { mark: [5, 2], caption: `5C2 = 10 : row 5, place 2` }),
   'binomial-expansion': binomialExpansion(),
   'binomial-expansion-rational': binomialExpansionRational(),
   approximation: approximation(),
@@ -216,4 +215,3 @@ export const FIGS = {
   'natural-number-sum': naturalNumberSum(),
   'compound-interest': compoundInterest(),
 };
-void MINUS;

@@ -35,7 +35,7 @@ function tableOfValues() {
   const f = (x) => x ** 3 - 4 * x + 1;
   const p = graph({ xmin: -3.4, xmax: 3.2, ymin: -16, ymax: 18, xstep: 1, ystep: 4 });
   for (const [a, b] of [[-3, -2], [0, 1], [1, 2]]) {
-    p.raw(`<rect class="shade" style="fill-opacity:.35" x="${p.X(a).toFixed(1)}" y="${p.Y(18).toFixed(1)}" width="${(p.X(b) - p.X(a)).toFixed(1)}" height="${(p.Y(-16) - p.Y(18)).toFixed(1)}"/>`);
+    p.raw(`<rect class="shade" style="fill-opacity:${Math.abs(a) % 2 ? 0.75 : 0.25}" x="${p.X(a).toFixed(1)}" y="${p.Y(18).toFixed(1)}" width="${(p.X(b) - p.X(a)).toFixed(1)}" height="${(p.Y(-16) - p.Y(18)).toFixed(1)}"/>`);
   }
   p.curve(f);
   for (let x = -3; x <= 3; x += 1) p.point(x, f(x));
@@ -53,7 +53,7 @@ function rearrangeToZero() {
   p.point(root, Math.exp(root)).point(root, 0);
   p.text(-0.95, 7.2, 'y = e^x', { cls: 'alt', anchor: 'start' });
   p.text(0.1, -5.2, 'f(x) = e^x + x - 5 (dotted)', { cls: 'small', anchor: 'start' });
-  p.text(2.95, 2.05, 'y = 5 - x', { cls: 'small', anchor: 'end', dy: 34 });
+  p.text(2.95, 2.05, 'y = 5 - x', { cls: 'small', anchor: 'end', dy: -16 });
   return p.svg(opts('rearrange-to-zero', 'Two curves meeting is one curve crossing the axis', 'Three curves: y equals e to the x (solid), y equals 5 minus x (dashed), and f of x equals e to the x plus x minus 5 (dotted), which is the difference of the first two. The first two curves meet at a marked point. A dotted vertical line drops from it to the x-axis, where the third curve crosses the axis at the same x. Moving every term to one side turns where two graphs meet into a root.'));
 }
 
@@ -85,7 +85,7 @@ function iterativeFormula() {
 function startingValue() {
   const f = (x) => x ** 3 - x - 1;
   const root = 1.3247179572;
-  const p = graph({ xmin: 0.2, xmax: 2.4, ymin: -3, ymax: 6, xstep: 0.5, ystep: 1 });
+  const p = graph({ xmin: 0.2, xmax: 2.4, ymin: -3, ymax: 6, xstep: 0.5, ystep: 1, xtickFormat: (v) => (v === 1 ? '' : String(v)) });
   p.curve(f);
   p.point(1, f(1), { label: 'f(1) = \u22121', dx: -12, dy: 36, anchor: 'end' }).point(2, f(2), { label: 'f(2) = 5', dx: -14, dy: -4, anchor: 'end' });
   p.point(root, 0, { label: 'root', dx: 10, dy: -16, anchor: 'start' });
@@ -124,12 +124,12 @@ function gradientTest() {
   const p = equal({ xmin: -0.3, xmax: 4.3, cy: 1.9, xstep: 1, ystep: 1 });
   p.line(-0.3, -0.3, 4.3, 4.3, { cls: 'guide-dot' });
   p.curve(g, { from: 0.3 });
-  p.line(0.8, GOLDEN - (0.8 - GOLDEN), 2.8, GOLDEN - (2.8 - GOLDEN), { cls: 'curve-c' });
+  p.line(0.9, GOLDEN - (0.9 - GOLDEN), 1.9, GOLDEN - (1.9 - GOLDEN), { cls: 'curve-c' });
   p.line(0.8, GOLDEN + slope * (0.8 - GOLDEN), 2.6, GOLDEN + slope * (2.6 - GOLDEN), { cls: 'tangent' });
   p.point(GOLDEN, GOLDEN);
-  p.text(4.25, 4.1, 'y = x', { cls: 'small', anchor: 'end' });
-  p.text(4.25, 0.9, 'solid red: tangent, gradient \u22120.38', { cls: 'tangent-t small', anchor: 'end' });
-  p.text(4.25, 0.45, 'dotted red: gradient \u22121', { cls: 'tangent-t small', anchor: 'end' });
+  p.text(3.75, 3.2, 'y = x', { cls: 'small', anchor: 'start' });
+  p.text(4.25, 1.05, 'tangent: gradient \u22120.38', { cls: 'tangent-t small', anchor: 'end' });
+  p.text(4.25, 0.7, 'dotted: gradient \u22121', { cls: 'tangent-t small', anchor: 'end' });
   return p.svg(opts('gradient-test', 'The gradient test', 'The curve y equals 1 plus 1 over x, which falls as x increases, and the dotted straight line y equals x, which rises. They cross at a marked point where x is about 1.618. A tangent to the curve there has gradient about minus 0.38. For comparison a dotted line of gradient minus 1 is drawn through the same point. The tangent is flatter than that line, so its gradient lies between minus 1 and 1 and the iteration converges.'));
 }
 
@@ -139,9 +139,9 @@ function iterationRearrangement() {
   p.curve((x) => Math.sqrt(x + 1), { from: -0.3 });
   p.curve((x) => 1 + 1 / x, { from: 0.3, cls: 'curve-b' });
   p.point(GOLDEN, GOLDEN, { label: 'root 1.618', dx: 16, dy: 50, anchor: 'start' });
-  p.text(4.25, 4.0, 'y = x', { cls: 'small', anchor: 'end' });
+  p.text(3.75, 3.2, 'y = x', { cls: 'small', anchor: 'start' });
   p.text(4.25, 2.55, 'y = \u221a(x + 1)', { cls: 'alt small', anchor: 'end' });
-  p.text(2.25, 3.4, 'y = 1 + 1/x', { cls: 'small', anchor: 'start' });
+  p.text(0.8, 2.9, 'y = 1 + 1/x', { cls: 'small', anchor: 'start' });
   return p.svg(opts('iteration-rearrangement', 'Two rearrangements of the same equation', 'The dotted line y equals x and two curves: y equals the square root of x plus 1 (solid) and y equals 1 plus 1 over x (dashed). Both come from rearranging x squared minus x minus 1 equals 0, and both meet the line y equals x at the same marked point, x about 1.618, which is the root. Each rearrangement gives a different iterative formula for the same root.'));
 }
 

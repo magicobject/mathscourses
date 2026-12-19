@@ -38,7 +38,7 @@ function commonLogarithm() {
     body += arrow(x, 112, x, 188, { width: 3 });
     body += rect(x - 34, 196, 68, 52, { fill: TINT }) + text(x, 231, logs[i], { cls: 'alt' });
   });
-  body += text(260, 330, 'each step of 10 in the number is a step of 1 in the logarithm', { cls: 'small' });
+  body += text(260, 316, 'each step of 10 in the number', { cls: 'small' }) + text(260, 344, 'is a step of 1 in the logarithm', { cls: 'small' });
   return frame('common-logarithm', 'Common logarithms of powers of ten', 'Two rows of boxes joined by arrows. The top row holds 0.01, 0.1, 1, 10, 100 and 1000, each ten times the one before. The bottom row holds their base 10 logarithms: minus 2, minus 1, 0, 1, 2 and 3, each one more than the one before.', body, { height: 350 });
 }
 
@@ -86,7 +86,7 @@ function logExpInverse() {
   p.curve(Math.exp);
   p.curve(Math.log, { from: 0.01, cls: 'curve-b' });
   p.point(0, 1, { label: '(0, 1)', dx: -10, dy: -12, anchor: 'end' }).point(1, 0, { label: '(1, 0)', dx: 14, dy: 56, anchor: 'start' });
-  p.point(1, E, { label: '(1, e)', dx: -12, dy: -8, anchor: 'end' }).point(E, 1, { label: '(e, 1)', dx: 14, dy: 28, anchor: 'start' });
+  p.point(1, E, { label: '(1, e)', dx: 14, dy: -4, anchor: 'start' }).point(E, 1, { label: '(e, 1)', dx: 14, dy: 28, anchor: 'start' });
   p.text(-3.9, 0.75, 'y = e^x', { cls: 'alt', anchor: 'start' }).text(5.6, 2.2, 'y = ln x', { anchor: 'middle' });
   return p.svg(opts('log-exp-inverse', 'Logarithm and exponential undo each other', 'The curves y equals e to the x (solid) and y equals ln x (dashed), with the dotted line y equals x between them. Each curve is the mirror image of the other in that line: the points (0, 1) and (1, 0) swap, and so do (1, e) and (e, 1). Taking a logarithm undoes raising to a power.'));
 }
@@ -95,10 +95,10 @@ function linearising() {
   const p = graph({ xmin: -1.0, xmax: 2.4, ymin: -1, ymax: 5.5, xstep: 0.5, ystep: 1, xlabel: 'log x', ylabel: 'log y', right: 84 });
   const f = (x) => 2 * x + Math.log10(3);
   p.curve(f);
-  p.point(0, Math.log10(3), { label: 'log a', dx: -14, dy: -16, anchor: 'end' });
+  p.point(0, Math.log10(3)).text(-0.12, 0.62, 'log a', { cls: 'small', anchor: 'end' });
   p.line(0.8, f(0.8), 1.8, f(0.8), { cls: 'guide' }).line(1.8, f(0.8), 1.8, f(1.8), { cls: 'guide' });
   p.text(1.3, f(0.8), 'across 1', { cls: 'small', dy: 30 }).text(1.8, (f(0.8) + f(1.8)) / 2, 'up n', { cls: 'small', anchor: 'start', dx: 12 });
-  p.text(2.3, 1.2, 'y = a x^n', { cls: 'alt', anchor: 'end' });
+  p.text(0.15, 4.9, 'y = a x^n', { cls: 'alt', anchor: 'start' });
   return p.svg(opts('linearising', 'Logs turn a power law into a straight line', 'A graph with log x across and log y up. The relation y equals a times x to the power n, for example y equals 3 x squared, becomes a straight line. Its gradient is n, shown by a dashed step of 1 across and n up, and it crosses the vertical axis at log a, which is marked.'));
 }
 
@@ -124,7 +124,7 @@ function limitingValue() {
   const p = graph({ xmin: -1, xmax: 10, ymin: -10, ymax: 110, xstep: 2, ystep: 20, xlabel: 't', ylabel: 'P' });
   p.hline(20, { cls: 'curve-b' });
   p.curve((t) => 20 + 80 * Math.exp(-0.5 * t), { from: 0 });
-  p.text(9.8, 20, 'limiting value 20', { cls: 'alt', anchor: 'end', dy: -14 });
+  p.text(9.8, 7, 'limiting value 20', { cls: 'alt', anchor: 'end' });
   p.text(3.2, 92, 'P = 20 + 80e^(-0.5t)', { cls: 'alt', anchor: 'start' });
   return p.svg(opts('limiting-value', 'A limiting value', 'The curve P equals 20 plus 80 e to the minus 0.5t. It starts at 100 and falls, getting closer and closer to a dashed horizontal line at 20 without ever touching it. That level, 20, is the limiting value.'));
 }
@@ -136,8 +136,8 @@ function logArgument() {
   p.curve((x) => Math.log(3 * x + 2), { from: a + 0.0005, samples: 600 });
   p.line(a, 0, 4, 0, { cls: 'curve' });
   p.point(a, 0, { open: true, label: 'x = \u22122/3', dx: -10, dy: 60, anchor: 'end' });
-  p.text(0.8, -2.5, 'argument 3x + 2 must be > 0', { cls: 'alt small', anchor: 'start' });
-  p.text(1.6, 2.2, 'y = ln(3x + 2)', { cls: 'alt', anchor: 'start' });
+  p.text(0.8, -2.2, 'argument 3x + 2', { cls: 'alt small', anchor: 'start' }).text(0.8, -3.0, 'must be > 0', { cls: 'alt small', anchor: 'start' });
+  p.text(1.5, 0.8, 'y = ln(3x + 2)', { cls: 'alt', anchor: 'start' });
   return p.svg(opts('log-argument', 'The argument of a logarithm must be positive', 'The graph of y equals ln of 3x plus 2. A dashed vertical line at x equals minus 2 over 3 is where the argument 3x plus 2 equals 0. The curve exists only to the right of this line, where the argument is positive, and plunges downwards as it approaches the line. The part of the x-axis where the curve exists is drawn thick, starting at an open circle.'));
 }
 
@@ -148,10 +148,10 @@ function takingLogs() {
   p.hline(20, { cls: 'curve-b' });
   p.line(x, 0, x, 20, { cls: 'guide' });
   p.point(x, 20, { label: '', dx: 0 });
-  p.text(x, 0, 'x = ln 20 / ln 3 \u2248 2.73', { cls: 'alt small', anchor: 'middle', dy: 60 });
+  p.text(x, 0, 'x = ln 20 / ln 3', { cls: 'alt small', anchor: 'middle', dy: 60 });
   p.text(-0.9, 20, 'y = 20', { cls: 'small', anchor: 'start', dy: -12 });
   p.text(0.3, 34, 'y = 3^x', { cls: 'alt', anchor: 'start' });
-  return p.svg(opts('taking-logs', 'Solving 3 to the x equals 20', 'The curve y equals 3 to the power x and the dashed horizontal line y equals 20. They cross at a marked point, and a dotted line drops from it to the x-axis. Taking logarithms of both sides gives the x value at the crossing: x equals ln 20 over ln 3, about 2.73.'));
+  return p.svg(opts('taking-logs', 'Solving 3 to the x equals 20', 'The curve y equals 3 to the power x and the dashed horizontal line y equals 20. They cross at a marked point, and a dotted line drops from it to the x-axis. Taking logarithms of both sides gives the x value at the crossing: x equals ln 20 over ln 3.'));
 }
 
 export const FIGS = {

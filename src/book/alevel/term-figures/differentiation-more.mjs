@@ -63,8 +63,8 @@ function inflectionTest() {
   p.vline(-1).vline(1);
   p.curve(f);
   p.point(-1, f(-1)).point(1, f(1));
-  p.text(-2.0, 9.2, "f'' > 0", { cls: 'alt small' }).text(0, 9.2, "f'' < 0", { cls: 'alt small' }).text(2.0, 9.2, "f'' > 0", { cls: 'alt small' });
-  p.text(0, -9.2, 'the sign changes at x = \u22121 and x = 1', { cls: 'small' });
+  p.text(-2.0, 7.5, "f'' > 0", { cls: 'alt small' }).text(0.5, 7.5, "f'' < 0", { cls: 'alt small' }).text(2.0, 7.5, "f'' > 0", { cls: 'alt small' });
+  p.text(0, -7.2, 'the sign changes', { cls: 'small' }).text(0, -8.4, 'at x = \u22121 and x = 1', { cls: 'small' });
   return p.svg(opts('inflection-test', 'Testing for a point of inflection', 'The curve y equals x to the 4 minus 6 x squared with two dashed vertical lines at x equals minus 1 and x equals 1, where the second derivative is 0. The regions are labelled: to the left of minus 1 the second derivative is positive, between the lines it is negative, and to the right of 1 it is positive again. The sign changes at each line, so both marked points are points of inflection.'));
 }
 
@@ -74,7 +74,7 @@ function stationaryInflection() {
   p.line(-1.6, 0, 1.6, 0, { cls: 'tangent' });
   p.point(0, 0, { label: 'gradient 0', dx: 10, dy: 62, anchor: 'start' });
   p.text(-1.9, 4.6, 'y = x^3', { cls: 'alt', anchor: 'start' });
-  p.text(1.9, -5.4, 'keeps rising on both sides', { cls: 'small', anchor: 'end' });
+  p.text(1.95, -3.6, 'keeps rising', { cls: 'small', anchor: 'end' }).text(1.95, -4.8, 'on both sides', { cls: 'small', anchor: 'end' });
   return p.svg(opts('stationary-point-of-inflection', 'A stationary point of inflection', 'The curve y equals x cubed with a flat horizontal tangent drawn at the origin, which is marked and labelled gradient 0. The curve passes through the flat spot and carries on rising on both sides: it does not turn round, as it would at a maximum or minimum.'));
 }
 
@@ -121,17 +121,15 @@ function parametricFigure() {
   p.line(0, 1, 3, 4, { cls: 'tangent' });
   p.point(1, 2, { label: 't = 1', dx: 14, dy: 40, anchor: 'start' });
   p.text(4.2, -2.6, 'x = t^2, y = 2t', { cls: 'alt', anchor: 'start' });
-  p.text(-0.9, 4.5, 'dy/dx = 1/t = 1 here', { cls: 'alt small', anchor: 'start' });
+  p.text(1.2, 4.6, 'dy/dx = 1/t = 1 here', { cls: 'alt small', anchor: 'start' });
   return p.svg(opts('parametric-differentiation', 'A gradient on a parametric curve', 'The curve drawn from x equals t squared and y equals 2t, a parabola lying on its side. The point where t equals 1, which is (1, 2), is marked and a tangent is drawn there. Its gradient is dy by dx equals 1 over t, which is 1 at this point.'));
 }
 
 function connectedRates() {
   const cx = 150;
   const cy = 180;
-  let body = '';
-  for (const r of [40, 85, 130]) body += ring(cx, cy, r, { cls: r === 130 ? 'curve' : 'line', fill: r === 130 ? TINT : 'none' });
-  body = ring(cx, cy, 130, { cls: 'curve', fill: TINT }) + ring(cx, cy, 85, { cls: 'guide' }) + ring(cx, cy, 40, { cls: 'guide' })
-    + arrow(cx, cy, cx + 130 * Math.cos(0.7), cy - 130 * Math.sin(0.7), { colour: 'red', width: 4 }) + text(cx + 48, cy - 62, 'r', { cls: 'big' })
+  const body = ring(cx, cy, 130, { cls: 'curve', fill: TINT }) + ring(cx, cy, 85, { cls: 'guide' }) + ring(cx, cy, 40, { cls: 'guide' })
+    + arrow(cx, cy, cx + 130 * Math.cos(0.7), cy - 130 * Math.sin(0.7), { colour: 'red', width: 4 }) + text(cx + 14, cy - 62, 'r', { cls: 'big' })
     + `<circle class="pt" cx="${cx}" cy="${cy}" r="7"/>`
     + text(320, 90, 'the radius grows:', { cls: 'small', anchor: 'start' }) + text(320, 124, 'dr/dt = 2', { cls: 'alt', anchor: 'start' })
     + text(320, 180, 'the area A = \u03c0 r^2', { cls: 'small', anchor: 'start' }) + text(320, 214, 'grows too:', { cls: 'small', anchor: 'start' })
@@ -158,7 +156,7 @@ function derivativeOfExponential() {
   p.line(0.2, E + E * (0.2 - 1), 1.9, E + E * 0.9, { cls: 'tangent' });
   p.point(0, 1).point(1, E);
   p.text(-1.9, 7.4, 'y = e^x', { cls: 'alt', anchor: 'start' });
-  p.text(-1.9, 6.4, '(0, 1): height 1, gradient 1', { cls: 'small', anchor: 'start' }).text(-1.9, 5.6, '(1, e): height e, gradient e', { cls: 'small', anchor: 'start' });
+  p.text(-1.9, 6.4, '(0, 1): gradient 1', { cls: 'small', anchor: 'start' }).text(-1.9, 5.6, '(1, e): gradient e', { cls: 'small', anchor: 'start' });
   return p.svg(opts('derivative-of-exponential', 'e to the x has gradient equal to its height', 'The curve y equals e to the x with tangents drawn at two points. At (0, 1) the height is 1 and the tangent has gradient 1. At (1, e), a height of about 2.72, the tangent has gradient e, the same number. For this curve the gradient is always equal to the height, so its derivative is itself.'));
 }
 
@@ -170,8 +168,10 @@ function derivativeOfAToTheX() {
   const slope = Math.LN2;
   p.line(-1.2, 1 - 1.2 * slope, 1.6, 1 + 1.6 * slope, { cls: 'tangent' });
   p.point(0, 1).text(-0.12, 1.5, '(0, 1)', { cls: 'small', anchor: 'end' });
-  p.text(1.95, 5.3, '3^x', { cls: 'small', anchor: 'end', dx: -6 }).text(1.95, 3.6, 'e^x', { cls: 'small', anchor: 'end', dx: -6 }).text(1.95, 2.2, '2^x', { cls: 'alt small', anchor: 'end', dy: -6 });
-  p.text(-1.9, 5.2, 'at (0, 1) the gradient', { cls: 'small', anchor: 'start' }).text(-1.9, 4.4, 'of a^x is ln a:', { cls: 'small', anchor: 'start' }).text(-1.9, 3.6, 'ln 2 \u2248 0.69 here', { cls: 'alt small', anchor: 'start' });
+  p.line(1.2, 1.4, 1.5, 1.4, { cls: 'curve-c' }).text(1.6, 1.4, '3^x', { cls: 'small', anchor: 'start', dy: 7 });
+  p.line(1.2, 0.8, 1.5, 0.8, { cls: 'curve-b' }).text(1.6, 0.8, 'e^x', { cls: 'small', anchor: 'start', dy: 7 });
+  p.line(1.2, 0.2, 1.5, 0.2, { cls: 'curve' }).text(1.6, 0.2, '2^x', { cls: 'alt small', anchor: 'start', dy: 7 });
+  p.text(-1.9, 5.2, 'gradient at (0, 1)', { cls: 'small', anchor: 'start' }).text(-1.9, 4.4, 'of a^x is ln a;', { cls: 'small', anchor: 'start' }).text(-1.9, 3.6, 'ln 2 \u2248 0.69 here', { cls: 'alt small', anchor: 'start' });
   return p.svg(opts('derivative-of-a-to-the-x', 'The gradient of a to the x at x = 0 is ln a', 'The curves y equals 2 to the x (solid), y equals e to the x (dashed) and y equals 3 to the x (dotted), all passing through the point (0, 1). A tangent to the solid curve at that point is drawn, with gradient the natural logarithm of 2, about 0.69. The note says that at (0, 1) the gradient of a to the x is the natural logarithm of a.'));
 }
 
@@ -180,7 +180,8 @@ function derivativeOfLn() {
   p.curve(Math.log, { from: 0.01 });
   const a = 2;
   p.line(0.4, Math.log(a) + (0.4 - a) / a, 5.2, Math.log(a) + (5.2 - a) / a, { cls: 'tangent' });
-  p.point(a, Math.log(a), { label: 'gradient 1/2', dx: 14, dy: 40, anchor: 'start' });
+  p.point(a, Math.log(a));
+  p.text(0.4, 1.9, 'gradient 1/2', { cls: 'small', anchor: 'start' });
   p.text(5.9, -2.4, 'gradient of ln x is 1/x', { cls: 'alt', anchor: 'end' });
   p.text(4.4, 2.3, 'y = ln x', { cls: 'alt' });
   return p.svg(opts('derivative-of-ln', 'The gradient of ln x is 1 over x', 'The curve y equals ln x, which rises steeply near x equals 0 and then more and more gently. A tangent is drawn at the marked point where x equals 2. Its gradient is one half, which is 1 over x at that point. Further right the curve is flatter, matching a smaller 1 over x.'));
@@ -203,8 +204,8 @@ function derivativeOfSine() {
   p.line(a - 0.9, Math.sin(a) - 0.9 * Math.cos(a), a + 0.9, Math.sin(a) + 0.9 * Math.cos(a), { cls: 'tangent' });
   p.line(a, Math.sin(a), a, Math.cos(a), { cls: 'guide' });
   p.point(a, Math.sin(a)).point(a, Math.cos(a));
-  p.text(4.7, 1.2, 'sin x', { cls: 'alt', anchor: 'middle' }).text(0.55, -1.25, 'its gradient: cos x', { cls: 'small', anchor: 'start' });
-  return p.svg(opts('derivative-of-sine-cosine', 'The gradient of sin x is cos x', 'The solid curve is y equals sin x and the dashed curve is y equals cos x, for x from 0 to 2 pi. At x equals pi over 3 a tangent is drawn on the sine curve, and a dotted line links the point on the sine curve to the point on the cosine curve above the same x. The height of the cosine curve there, one half, equals the gradient of the tangent on the sine curve.'));
+  p.text(1.57, 1.3, 'sin(x)', { cls: 'alt' }).text(5.9, 1.3, 'cos(x) (dashed)', { cls: 'small' }).text(PI, -1.3, 'gradient of sin(x) = cos(x)', { cls: 'small' });
+  return p.svg(opts('derivative-of-sine-cosine', 'The gradient of sin(x) is cos(x)', 'The solid curve is y equals sin(x) and the dashed curve is y equals cos(x), for x from 0 to 2 pi. At x equals pi over 3 a tangent is drawn on the sine curve, and a dotted line links the point on the sine curve to the point on the cosine curve above the same x. The height of the cosine curve there, one half, equals the gradient of the tangent on the sine curve.'));
 }
 
 function derivativeOfTan() {
@@ -212,10 +213,11 @@ function derivativeOfTan() {
   const a = PI / 4;
   q.curve(Math.tan, { samples: 600 });
   q.line(a - 0.7, 1 - 2 * 0.7, a + 0.7, 1 + 2 * 0.7, { cls: 'tangent' });
-  q.point(a, 1, { label: 'gradient 2', dx: 16, dy: 44, anchor: 'start' });
-  q.text(-1.5, 3.3, 'y = tan x', { cls: 'alt', anchor: 'start' });
-  q.text(-1.5, -3.2, 'gradient = sec^2 x', { cls: 'small', anchor: 'start' });
-  return q.svg(opts('derivative-of-tan', 'The gradient of tan x is sec squared x', 'The curve y equals tan x for x from minus 1.6 to 1.6 radians, with a tangent at the marked point where x equals pi over 4 and y equals 1. The tangent has gradient 2, which is sec squared of pi over 4. The curve gets steeper and steeper towards the vertical gaps at either side.'));
+  q.point(a, 1);
+  q.text(0.25, 2.4, 'gradient 2', { cls: 'small', anchor: 'start' });
+  q.text(-1.5, 3.3, 'y = tan(x)', { cls: 'alt', anchor: 'start' });
+  q.text(1.55, -3.2, 'gradient = sec^2(x)', { cls: 'small', anchor: 'end' });
+  return q.svg(opts('derivative-of-tan', 'The gradient of tan(x) is sec squared x', 'The curve y equals tan(x) for x from minus 1.6 to 1.6 radians, with a tangent at the marked point where x equals pi over 4 and y equals 1. The tangent has gradient 2, which is sec squared of pi over 4. The curve gets steeper and steeper towards the vertical gaps at either side.'));
 }
 
 export const FIGS = {

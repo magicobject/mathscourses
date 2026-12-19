@@ -1,7 +1,7 @@
 // More pictures for vector glossary terms (hover pop-up and glossary page): { '<term-id>': '<svg ...>' }.
 // Keys must be ids of terms in ../glossary/vectors.mjs. Vectors are arrows (draw.mjs) on a plane with the same scale on both axes; the
 // cuboid uses a simple oblique projection with the hidden edges dashed.
-import { frame, equal, opts, text, seg, arrow, garrow, poly, TINT } from './draw.mjs';
+import { frame, equal, opts, text, seg, garrow, poly, TINT } from './draw.mjs';
 
 function parallelogramLaw() {
   const p = equal({ xmin: -1.5, xmax: 7.5, cy: 2, ticks: false, grid: false, axes: false });
@@ -13,7 +13,7 @@ function parallelogramLaw() {
   garrow(p, 0, 0, b[0], b[1], { colour: 'ink', width: 5 });
   garrow(p, 0, 0, sum[0], sum[1], { colour: 'red', width: 5 });
   p.text(a[0] / 2, a[1] / 2, 'a', { cls: 'big alt', dy: 34 }).text(b[0] / 2, b[1] / 2, 'b', { cls: 'big', dx: -22, dy: 6 });
-  p.text(sum[0] / 2, sum[1] / 2, 'a + b', { cls: 'big tangent-t', dx: 18, dy: -14, anchor: 'start' });
+  p.text(sum[0] / 2, sum[1] / 2, 'a + b', { cls: 'big tangent-t', dx: 18, dy: -30, anchor: 'start' });
   p.text(a[0] + b[0] / 2, a[1] + b[1] / 2, 'b', { cls: 'small', dx: 18, dy: 8 }).text(b[0] + a[0] / 2, b[1] + a[1] / 2, 'a', { cls: 'small', dy: -12 });
   return p.svg(opts('parallelogram-law', 'The parallelogram law', 'Two vectors a and b drawn from the same point, with the parallelogram they make completed by dashed sides, which are copies of a and b. The diagonal from the starting point to the opposite corner, drawn in red, is the sum a plus b.'));
 }

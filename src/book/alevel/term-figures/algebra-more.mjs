@@ -17,7 +17,7 @@ function quadraticFormula() {
   garrow(p, 1, 1.2, 1 + SQRT3 - 0.03, 1.2, { width: 4 });
   garrow(p, 1, 1.2, 1 - SQRT3 + 0.03, 1.2, { width: 4 });
   p.point(1 - SQRT3, 0, { label: 'root', dx: -8, dy: 58, anchor: 'end' }).point(1 + SQRT3, 0, { label: 'root', dx: 8, dy: 58, anchor: 'start' });
-  p.text(1.6, 2.3, '\u00b1\u221a(b^2 - 4ac) / 2a', { cls: 'alt' });
+  p.text(1.15, 2.3, '\u00b1\u221a(b^2 - 4ac) / 2a', { cls: 'alt', anchor: 'start' });
   p.text(1, 4.55, 'x = -b / 2a', { cls: 'alt', anchor: 'start', dx: 10 });
   return p.svg(opts('quadratic-formula', 'The quadratic formula on a graph', 'A parabola that opens upwards and crosses the x-axis at two points, both marked as roots. A dashed vertical line through the middle of the parabola is labelled x equals minus b over 2a. Two short arrows run from that line to the two roots, each labelled plus or minus the square root of b squared minus 4ac, over 2a: the roots are the same distance either side of the line.'));
 }
@@ -45,11 +45,11 @@ function criticalValues() {
 
 function boundary() {
   const p = graph({ xmin: -3, xmax: 4, ymin: -6, ymax: 8, xstep: 1, ystep: 2 });
-  p.raw(`<polygon class="shade" style="fill-opacity:.7" points="${[[-3, -7], [4, 7], [4, 8], [-3, 8]].map(([x, y]) => `${p.X(x).toFixed(1)},${p.Y(Math.max(y, -6)).toFixed(1)}`).join(' ')}"/>`);
+  p.raw(`<polygon class="shade" style="fill-opacity:.7" points="${[[-2.5, -6], [4, 7], [4, 8], [-3, 8], [-3, -6]].map(([x, y]) => `${p.X(x).toFixed(1)},${p.Y(y).toFixed(1)}`).join(' ')}"/>`);
   p.curve((x) => 2 * x - 1, { cls: 'curve-b' });
   p.text(-1.6, 5.6, 'y > 2x - 1', { cls: 'alt' });
-  p.text(2.1, -2.3, 'boundary', { cls: 'alt', anchor: 'start' });
-  p.line(2.4, -2.0, 1.5, 2.0, { cls: 'guide' });
+  p.text(2.1, -3.0, 'boundary', { cls: 'alt', anchor: 'start' });
+  p.line(2.4, -2.6, 1.5, 2.0, { cls: 'guide' });
   return p.svg(opts('boundary', 'A boundary line of a region', 'The line y equals 2x minus 1 is drawn dashed across the grid. The region above the line, which holds the points that satisfy y greater than 2x minus 1, is shaded. The dashed line is the boundary: it separates the shaded points from the others, and it is dashed because the inequality is strict.'));
 }
 
@@ -115,7 +115,7 @@ function horizontalLineTest() {
   p.hline(4, { cls: 'curve-b' });
   p.point(-2, 4, { label: '', dx: 0 }).point(2, 4, { label: '', dx: 0 });
   p.text(2.9, 4.0, 'y = 4', { cls: 'small', anchor: 'end', dy: -14 });
-  p.text(0, 7.4, 'hits the curve twice', { cls: 'alt' });
+  p.text(0.15, 8.4, 'hits the curve', { cls: 'alt', anchor: 'start' }).text(0.15, 7.5, 'twice', { cls: 'alt', anchor: 'start' });
   return p.svg(opts('horizontal-line-test', 'The horizontal line test', 'The parabola y equals x squared with the dashed horizontal line y equals 4 drawn across it. The line meets the curve at two marked points, x equals minus 2 and x equals 2. A function fails the test, and is not one-to-one, when a horizontal line can meet its graph more than once.'));
 }
 
@@ -298,11 +298,11 @@ export const FIGS = {
   'restricted-domain': restrictedDomain(),
   'largest-domain': largestDomain(),
   'horizontal-line-test': horizontalLineTest(),
-  'scale-factor': stretchGraph('scale-factor', 'A stretch with scale factor 2', 'Two sine curves on one grid. The dashed curve is y equals sin x. The solid curve is y equals 2 sin x: every height is multiplied by the scale factor 2, so it rises to 2 and falls to minus 2 where the dashed curve reaches 1 and minus 1.', (p) => {
+  'scale-factor': stretchGraph('scale-factor', 'A stretch with scale factor 2', 'Two sine curves on one grid. The dashed curve is y equals sin(x). The solid curve is y equals 2 sin(x): every height is multiplied by the scale factor 2, so it rises to 2 and falls to minus 2 where the dashed curve reaches 1 and minus 1.', (p) => {
     p.text(110, 2.25, 'scale factor 2', { cls: 'alt', anchor: 'middle' });
     p.point(90, 2, { label: '', dx: 0 }).point(90, 1, { label: '', dx: 0 });
   }),
-  'invariant-point': stretchGraph('invariant-point', 'Points that do not move', 'The dashed curve y equals sin x and the solid curve y equals 2 sin x, which is the first one stretched upwards by 2. Three points on the x-axis, at 0, 180 and 360 degrees, are marked: both curves pass through them, so they stay where they are. They are invariant points.', (p) => {
+  'invariant-point': stretchGraph('invariant-point', 'Points that do not move', 'The dashed curve y equals sin(x) and the solid curve y equals 2 sin(x), which is the first one stretched upwards by 2. Three points on the x-axis, at 0, 180 and 360 degrees, are marked: both curves pass through them, so they stay where they are. They are invariant points.', (p) => {
     for (const x of [0, 180, 360]) p.point(x, 0, { label: '', dx: 0 });
     p.text(270, 1.6, 'these points stay put', { cls: 'alt', anchor: 'middle' });
   }),

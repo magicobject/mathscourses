@@ -19,7 +19,8 @@ function circumcircle() {
   p.parametric((t) => 3 + 5 * Math.cos(t), (t) => 4 + 5 * Math.sin(t), 0, TWO_PI, { cls: 'curve-b' });
   p.raw(`<polygon class="line" style="fill:${TINT};fill-opacity:.6" points="${[[0, 0], [6, 0], [0, 8]].map(([x, y]) => `${p.X(x).toFixed(1)},${p.Y(y).toFixed(1)}`).join(' ')}"/>`);
   p.point(0, 0, { label: 'P', dx: -22, dy: 30, anchor: 'middle' }).point(6, 0, { label: 'Q', dx: 14, dy: 30, anchor: 'middle' }).point(0, 8, { label: 'R', dx: -22, dy: -4, anchor: 'middle' });
-  p.point(3, 4, { label: 'centre (3, 4)', dx: -14, dy: -14, anchor: 'end' });
+  p.point(3, 4, { label: 'centre (3, 4)', dx: 16, dy: 6, anchor: 'start' });
+  p.raw(`<polyline class="line" style="fill:none" points="${p.X(0) + 20},${p.Y(0)} ${p.X(0) + 20},${p.Y(0) - 20} ${p.X(0)},${p.Y(0) - 20}"/>`);
   return p.svg(opts('circumcircle', 'A circumcircle', 'A right-angled triangle PQR with P at the origin, Q at (6, 0) and R at (0, 8), shaded. A dashed circle passes through all three corners. Its centre, marked at (3, 4), is the midpoint of the side QR, which is a diameter.'));
 }
 
@@ -34,19 +35,19 @@ function circlesMeet() {
   p.point(meetX, meetY).point(meetX, -meetY);
   p.point(0, 0, {}).point(6, 0, {});
   p.text(0, 0, 'A', { dy: -14, dx: -18 }).text(6, 0, 'B', { dy: -14, dx: 18 });
-  p.text(meetX, -meetY, 'the circles cross at two points', { cls: 'small alt', dy: 38, anchor: 'middle', dx: -30 });
+  p.text(8.2, -3.2, 'the circles', { cls: 'small alt', anchor: 'start' }).text(8.2, -4.2, 'cross twice', { cls: 'small alt', anchor: 'start' });
   return p.svg(opts('circles-meet', 'Two circles that cross', 'A circle of radius 5 centred at A and a dashed circle of radius 3 centred at B, with A and B 6 apart on a line. The circles overlap and cross at two marked points, one above and one below the line AB. Dashed lines join A and B to the upper crossing point, forming a triangle with sides 5, 3 and 6.'));
 }
 
 function eliminateParameter() {
-  const p = equal({ xmin: -6.2, xmax: 6.2, cy: 0, ticks: false, grid: false, top: 36, bottom: 100 });
+  const p = equal({ xmin: -6.2, xmax: 6.2, cy: 0, ticks: false, grid: false, top: 48, bottom: 100 });
   const t0 = 0.9;
   p.parametric((t) => 3 * Math.cos(t), (t) => 3 * Math.sin(t), 0, TWO_PI);
   p.line(0, 0, 3 * Math.cos(t0), 3 * Math.sin(t0), { cls: 'guide' });
   p.point(3 * Math.cos(t0), 3 * Math.sin(t0), { label: 'one value of t', dx: 14, dy: -12, anchor: 'start' });
-  p.note(32, 290, 'x = 3 cos t,   y = 3 sin t', { cls: 'alt' });
-  p.note(32, 330, 'cos^2 t + sin^2 t = 1,  so  x^2 + y^2 = 9', { cls: '' });
-  return p.svg(opts('eliminate-parameter', 'Removing the parameter', 'A circle of radius 3 centred at the origin, drawn from the pair of equations x equals 3 cos t and y equals 3 sin t. One point is marked, for one value of t. Underneath, the working uses cos squared plus sin squared equals 1 to remove t and leave the single equation x squared plus y squared equals 9.'));
+  p.note(32, 290, 'x = 3 cos(t),   y = 3 sin(t)', { cls: 'alt' });
+  p.note(32, 330, 'cos^2(t) + sin^2(t) = 1,  so  x^2 + y^2 = 9', { cls: '' });
+  return p.svg(opts('eliminate-parameter', 'Removing the parameter', 'A circle of radius 3 centred at the origin, drawn from the pair of equations x equals 3 cos(t) and y equals 3 sin(t). One point is marked, for one value of t. Underneath, the working uses cos squared plus sin squared equals 1 to remove t and leave the single equation x squared plus y squared equals 9.'));
 }
 
 function parameterRange() {
@@ -73,7 +74,7 @@ function ellipseFigure() {
   p.parametric((t) => 4 * Math.cos(t), (t) => 3 * Math.sin(t), 0, TWO_PI);
   p.text(-6.3, 3.7, 'x^2/16 + y^2/9 = 1', { cls: 'alt', anchor: 'start' });
   p.point(4, 0, {}).point(0, 3, {});
-  return p.svg(opts('ellipse', 'An ellipse', 'An oval curve centred at the origin, 8 units wide and 6 units tall. It meets the x-axis at x equals 4 and minus 4 and the y-axis at y equals 3 and minus 3. Its equation, x squared over 16 plus y squared over 9 equals 1, is written inside it.'));
+  return p.svg(opts('ellipse', 'An ellipse', 'An oval curve centred at the origin, 8 units wide and 6 units tall. It meets the x-axis at x equals 4 and minus 4 and the y-axis at y equals 3 and minus 3. Its equation, x squared over 16 plus y squared over 9 equals 1, is written beside it, outside the curve.'));
 }
 
 function trajectory() {

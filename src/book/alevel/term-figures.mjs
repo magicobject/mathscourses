@@ -1,5 +1,5 @@
 // Pictures for A-level glossary terms (hover pop-up and glossary page). One inline SVG per term id, no requests.
-// One file per area in ./term-figures/; this file joins them. Keys must be glossary term ids (the build checks).
+// One file per area in ./term-figures/, each with a <area>-more.mjs beside it for the later additions (they share ./term-figures/draw.mjs); this file joins them. Keys must be glossary term ids (the build checks).
 import { FIGS as proof } from './term-figures/proof.mjs';
 import { FIGS as proofMore } from './term-figures/proof-more.mjs';
 import { FIGS as algebra } from './term-figures/algebra.mjs';

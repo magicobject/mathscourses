@@ -19,7 +19,6 @@ const corner = (x, y, ux, uy, vx, vy, s = 18) => poly([[x + ux * s, y + uy * s],
 function rightTriangle(id, title, desc, { A, adj, opp, labels, bottom }) {
   const B = [A[0] + adj, A[1]];
   const C = [B[0], A[1] - opp];
-  const hyp = Math.hypot(adj, opp);
   const angle = Math.atan2(opp, adj);
   let body = poly([A, B, C], { cls: 'line', fill: TINT }) + corner(B[0], B[1], -1, 0, 0, -1);
   body += `<path class="line" d="M${A[0] + 58} ${A[1]} A58 58 0 0 0 ${(A[0] + 58 * Math.cos(angle)).toFixed(1)} ${(A[1] - 58 * Math.sin(angle)).toFixed(1)}" style="fill:none"/>`;
@@ -28,7 +27,6 @@ function rightTriangle(id, title, desc, { A, adj, opp, labels, bottom }) {
   body += text(B[0] + 16, (B[1] + C[1]) / 2 + 8, labels.opp, { cls: 'alt', anchor: 'start' });
   body += text((A[0] + C[0]) / 2 - 18, (A[1] + C[1]) / 2 - 14, labels.hyp, { cls: 'alt', anchor: 'end' });
   body += text(260, bottom, labels.caption, { cls: 'big' });
-  void hyp;
   return frame(id, title, desc, body, { height: 384 });
 }
 
@@ -79,8 +77,8 @@ function identityGraph() {
   p.curve((x) => sinDeg(x) ** 2, { from: 0, to: 360, cls: 'curve-b' });
   p.curve((x) => Math.cos(x * RAD) ** 2, { from: 0, to: 360, cls: 'curve-c' });
   p.line(0, 1, 360, 1, { cls: 'curve' });
-  p.text(180, 1.28, 'sin^2 x + cos^2 x = 1', { cls: 'alt' });
-  p.text(90, 0.15, 'cos^2 x', { cls: 'small' }).text(180, 0.15, 'sin^2 x', { cls: 'small' });
+  p.text(180, 1.28, 'sin^2(x) + cos^2(x) = 1', { cls: 'alt' });
+  p.text(90, 0.15, 'cos^2(x)', { cls: 'small' }).text(180, 0.15, 'sin^2(x)', { cls: 'small' });
   return p.svg(opts('trigonometric-identity', 'An identity is true for every angle', 'Three curves for angles from 0 to 360 degrees. The dashed curve is sin squared x, which rises and falls between 0 and 1. The dotted curve is cos squared x, which does the opposite. Their total, the thick line, is always exactly 1 whatever the angle: a flat line at height 1. This is the identity sin squared plus cos squared equals 1.'));
 }
 
@@ -90,8 +88,8 @@ function equationGraph() {
   p.hline(0.5, { cls: 'curve-b' });
   for (const x of [15, 75, 195, 255]) p.point(x, 0.5, { label: `${x}${DEG}`, dx: 0, dy: -16, anchor: 'middle', cls: 'small' });
   p.text(300, 0.5, 'y = 0.5', { cls: 'small', anchor: 'start', dx: 14, dy: -8 });
-  p.text(180, -1.3, 'y = sin 2x', { cls: 'alt' });
-  return p.svg(opts('trigonometric-equation', 'Solving a trigonometric equation on a graph', 'The graph of y equals sin 2x for angles from 0 to 360 degrees, which has two complete waves. A dashed horizontal line at y equals 0.5 cuts the curve at four marked points, at 15, 75, 195 and 255 degrees. These four angles are the solutions of sin 2x equals 0.5 in this range.'));
+  p.text(180, -1.3, 'y = sin(2x)', { cls: 'alt' });
+  return p.svg(opts('trigonometric-equation', 'Solving a trigonometric equation on a graph', 'The graph of y equals sin(2x) for angles from 0 to 360 degrees, which has two complete waves. A dashed horizontal line at y equals 0.5 cuts the curve at four marked points, at 15, 75, 195 and 255 degrees. These four angles are the solutions of sin(2x) equals 0.5 in this range.'));
 }
 
 function quadraticTrig() {
@@ -100,9 +98,9 @@ function quadraticTrig() {
   p.hline(0.5, { cls: 'curve-b' }).hline(-1, { cls: 'curve-c' });
   for (const x of [30, 150]) p.point(x, 0.5, { label: `${x}${DEG}`, dx: 0, dy: -16, anchor: 'middle', cls: 'small' });
   p.point(270, -1, { label: `270${DEG}`, dx: 0, dy: -16, anchor: 'middle', cls: 'small' });
-  p.text(330, 0.5, 'sin x = 1/2', { cls: 'small', dy: -12 });
-  p.text(60, -1, 'sin x = -1', { cls: 'small', dy: -12 });
-  return p.svg(opts('trig-quadratic', 'The two roots of a trig quadratic', 'The graph of y equals sin x from 0 to 360 degrees. A dashed line at y equals 1 over 2 cuts it at 30 and 150 degrees, and a dotted line at y equals minus 1 just touches the bottom of the curve at 270 degrees. The three marked angles 30, 150 and 270 are the solutions of the quadratic in sin x.'));
+  p.text(330, 0.5, 'sin(x) = 1/2', { cls: 'small', dy: -12 });
+  p.text(60, -1, 'sin(x) = -1', { cls: 'small', dy: -12 });
+  return p.svg(opts('trig-quadratic', 'The two roots of a trig quadratic', 'The graph of y equals sin(x) from 0 to 360 degrees. A dashed line at y equals 1 over 2 cuts it at 30 and 150 degrees, and a dotted line at y equals minus 1 just touches the bottom of the curve at 270 degrees. The three marked angles 30, 150 and 270 are the solutions of the quadratic in sin(x).'));
 }
 
 function rejectedValue() {
@@ -110,26 +108,26 @@ function rejectedValue() {
   p.curve(sinDeg, { from: 0, to: 360 });
   p.hline(2, { cls: 'curve-c' }).hline(-1, { cls: 'curve-b' });
   p.point(270, -1, { label: `kept: 270${DEG}`, dx: 0, dy: 34, anchor: 'middle', cls: 'small' });
-  p.text(190, 2, 'sin x = 2: never happens, so rejected', { cls: 'small', dy: -12 });
-  p.text(60, -1, 'sin x = -1', { cls: 'small', dy: 26 });
-  return p.svg(opts('rejected-value', 'A rejected value', 'The graph of y equals sin x from 0 to 360 degrees, which never goes above 1 or below minus 1. A dotted line at y equals 2 lies above the curve and never meets it, so sin x equals 2 has no solution and is rejected. A dashed line at y equals minus 1 touches the curve once, at the marked point at 270 degrees, which is kept.'));
+  p.text(190, 2, 'sin(x) = 2: never happens, so rejected', { cls: 'small', dy: -12 });
+  p.text(60, -1, 'sin(x) = -1', { cls: 'small', dy: 26 });
+  return p.svg(opts('rejected-value', 'A rejected value', 'The graph of y equals sin(x) from 0 to 360 degrees, which never goes above 1 or below minus 1. A dotted line at y equals 2 lies above the curve and never meets it, so sin(x) equals 2 has no solution and is rejected. A dashed line at y equals minus 1 touches the curve once, at the marked point at 270 degrees, which is kept.'));
 }
 
 function tangentIdentity() {
-  return rightTriangle('tangent-identity', 'tan is sin over cos', 'A right-angled triangle with angle theta at the bottom left and its longest side, the hypotenuse, marked 1. The side next to the angle is cos theta and the side opposite it is sin theta. Dividing the opposite by the adjacent gives tan theta equals sin theta over cos theta.', {
-    A: [70, 290], adj: 330 * Math.cos(35 * RAD), opp: 330 * Math.sin(35 * RAD), labels: { adj: 'cos \u03b8', opp: 'sin \u03b8', hyp: '1', caption: 'tan \u03b8 = sin \u03b8 \u00f7 cos \u03b8' }, bottom: 366,
+  return rightTriangle('tangent-identity', 'tan is sin over cos', 'A right-angled triangle with angle theta at the bottom left and its longest side, the hypotenuse, marked 1. The side next to the angle is cos(theta) and the side opposite it is sin(theta). Dividing the opposite by the adjacent gives tan(theta) equals sin(theta) over cos(theta).', {
+    A: [70, 290], adj: 330 * Math.cos(35 * RAD), opp: 330 * Math.sin(35 * RAD), labels: { adj: 'cos(\u03b8)', opp: 'sin(\u03b8)', hyp: '1', caption: 'tan(\u03b8) = sin(\u03b8) \u00f7 cos(\u03b8)' }, bottom: 366,
   });
 }
 
 function tanSec() {
-  return rightTriangle('tan-sec-identity', '1 + tan squared = sec squared', 'A right-angled triangle with angle theta at the bottom left. The side next to the angle is 1, the side opposite is tan theta and the hypotenuse is sec theta. Pythagoras on this triangle gives 1 plus tan squared theta equals sec squared theta.', {
-    A: [70, 290], adj: 250, opp: 250 * Math.tan(38 * RAD), labels: { adj: '1', opp: 'tan \u03b8', hyp: 'sec \u03b8', caption: '1 + tan^2 \u03b8 = sec^2 \u03b8' }, bottom: 366,
+  return rightTriangle('tan-sec-identity', '1 + tan squared = sec squared', 'A right-angled triangle with angle theta at the bottom left. The side next to the angle is 1, the side opposite is tan(theta) and the hypotenuse is sec(theta). Pythagoras on this triangle gives 1 plus tan squared theta equals sec squared theta.', {
+    A: [70, 290], adj: 250, opp: 250 * Math.tan(38 * RAD), labels: { adj: '1', opp: 'tan(\u03b8)', hyp: 'sec(\u03b8)', caption: '1 + tan^2(\u03b8) = sec^2(\u03b8)' }, bottom: 366,
   });
 }
 
 function cotCosec() {
-  return rightTriangle('cot-cosec-identity', '1 + cot squared = cosec squared', 'A right-angled triangle with angle theta at the bottom left. The side opposite the angle is 1, the side next to it is cot theta and the hypotenuse is cosec theta. Pythagoras on this triangle gives 1 plus cot squared theta equals cosec squared theta.', {
-    A: [70, 290], adj: 250 / Math.tan(38 * RAD), opp: 250, labels: { adj: 'cot \u03b8', opp: '1', hyp: 'cosec \u03b8', caption: '1 + cot^2 \u03b8 = cosec^2 \u03b8' }, bottom: 366,
+  return rightTriangle('cot-cosec-identity', '1 + cot squared = cosec squared', 'A right-angled triangle with angle theta at the bottom left. The side opposite the angle is 1, the side next to it is cot(theta) and the hypotenuse is cosec(theta). Pythagoras on this triangle gives 1 plus cot squared theta equals cosec squared theta.', {
+    A: [70, 290], adj: 250 / Math.tan(38 * RAD), opp: 250, labels: { adj: 'cot(\u03b8)', opp: '1', hyp: 'cosec(\u03b8)', caption: '1 + cot^2(\u03b8) = cosec^2(\u03b8)' }, bottom: 366,
   });
 }
 
@@ -157,17 +155,17 @@ function inverseComposite() {
   p.curve((x) => x, { from: -90, to: 90, cls: 'curve-b' });
   p.curve((x) => Math.asin(sinDeg(x)) / RAD, { samples: 720 });
   p.point(150, 30, { label: `(150${DEG}, 30${DEG})`, dx: 14, dy: -14, anchor: 'start' });
-  p.text(355, 100, 'y = sin^-1(sin x)', { cls: 'alt', anchor: 'end' });
-  return p.svg(opts('trig-inverse-composite', 'The inverse sine of a sine', 'The graph of y equals the inverse sine of sin x, for angles from minus 180 to 360 degrees. It is a zigzag that never goes above 90 or below minus 90 degrees. Between minus 90 and 90 degrees it follows the straight line y equals x, drawn dashed. Beyond that it turns back. The point (150, 30) is marked: the inverse sine of sin 150 degrees is 30 degrees.'));
+  p.text(355, 100, 'y = sin^-1(sin(x))', { cls: 'alt', anchor: 'end' });
+  return p.svg(opts('trig-inverse-composite', 'The inverse sine of a sine', 'The graph of y equals the inverse sine of sin(x), for angles from minus 180 to 360 degrees. It is a zigzag that never goes above 90 or below minus 90 degrees. Between minus 90 and 90 degrees it follows the straight line y equals x, drawn dashed. Beyond that it turns back. The point (150, 30) is marked: the inverse sine of sin(150 degrees) is 30 degrees.'));
 }
 
 function doubleAngle() {
   const p = turn({ ymin: -1.5, ymax: 1.5 });
   p.curve(sinDeg, { from: 0, to: 360, cls: 'curve-b' });
   p.curve((x) => sinDeg(2 * x), { from: 0, to: 360 });
-  p.text(315, 1.3, 'sin 2x: two waves', { cls: 'alt small', anchor: 'middle' });
-  p.text(270, -1.33, 'sin x (dashed)', { cls: 'small' });
-  return p.svg(opts('double-angle-formulae', 'Doubling the angle doubles the speed', 'Two sine curves for angles from 0 to 360 degrees. The dashed curve is sin x, with one full wave. The solid curve is sin 2x, which goes through two full waves in the same range: doubling the angle makes the curve repeat twice as fast.'));
+  p.text(315, 1.3, 'sin(2x): two waves', { cls: 'alt small', anchor: 'middle' });
+  p.text(270, -1.33, 'sin(x) (dashed)', { cls: 'small' });
+  return p.svg(opts('double-angle-formulae', 'Doubling the angle doubles the speed', 'Two sine curves for angles from 0 to 360 degrees. The dashed curve is sin(x), with one full wave. The solid curve is sin(2x), which goes through two full waves in the same range: doubling the angle makes the curve repeat twice as fast.'));
 }
 
 function provingIdentity() {
@@ -175,7 +173,7 @@ function provingIdentity() {
   p.curve((x) => Math.tan(x * RAD), { samples: 720 });
   p.curve((x) => Math.sin(2 * x * RAD) / (1 + Math.cos(2 * x * RAD)), { cls: 'curve-c', samples: 720 });
   p.note(24, 32, 'the two sides of the identity draw the same curve', { cls: 'alt small' });
-  return p.svg(opts('proving-an-identity', 'Two sides of an identity give the same curve', 'Two curves drawn on top of each other: y equals tan x (solid) and y equals sin 2x over 1 plus cos 2x (dotted). They follow exactly the same path, with the same breaks where tan x has no value, because the two expressions are identical.'));
+  return p.svg(opts('proving-an-identity', 'Two sides of an identity give the same curve', 'Two curves drawn on top of each other: y equals tan(x) (solid) and y equals sin(2x) over 1 plus cos(2x) (dotted). They follow exactly the same path, with the same breaks where tan(x) has no value, because the two expressions are identical.'));
 }
 
 export const FIGS = {
