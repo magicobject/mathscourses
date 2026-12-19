@@ -97,7 +97,7 @@ export const ANGLE_FIGURES = {
   'angle-of-elevation': figure('A person on the ground looking up along a line of sight to the top of a tower, with the angle between level ground and the line of sight marked',
     line(15, 170, 305, 170), poly([[236, 170], [236, 55], [266, 55], [266, 170]], 'fb'),
     line(70, 145, 70, 170), circle(70, 135, 8, 'fw'), line(70, 148, 251, 148, 'dash thin'), line(70, 148, 251, 55, 's-teal'),
-    arc(70, 148, 66, 0, 27.2, 's-hl'), text(150, 142, 'level', 'sm', 'end'), text(122, 98, 'line of sight', 'sm c-teal', 'middle'),
+    arc(70, 148, 66, 0, 27.2, 's-hl'), text(120, 165, 'level', 'sm'), text(122, 98, 'line of sight', 'sm c-teal', 'middle'),
     text(160, 194, 'angle of elevation: measured up from level', 'sm c-hl')),
 
   bearing: figure('A point A with a line pointing north and a second line to point B, and a curved arrow measuring the turn clockwise from north to the second line',

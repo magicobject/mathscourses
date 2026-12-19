@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { TERM_FIGURES } from '../src/book/ks3/term-figures.mjs';
 import { loadGlossary } from '../src/book/ks3/load.mjs';
 
@@ -64,3 +64,51 @@ for (const [mode, palette, extraPapers] of [['light', light, ['#fdf1d6']], ['dar
     }
   });
 }
+
+test('no shape, line or label runs past the edge of the picture', () => {
+  const inside = (id, what, x, y) => assert.ok(x >= 0 && x <= 320 && y >= 0 && y <= 200, `${id}: ${what} reaches (${x}, ${y})`);
+  const numbers = (text) => (text.match(/-?\d+(?:\.\d+)?/g) || []).map(Number);
+  for (const [id, svg] of figures) {
+    for (const m of svg.matchAll(/<rect [^>]*x="([-\d.]+)" y="([-\d.]+)" width="([-\d.]+)" height="([-\d.]+)"/g)) {
+      const [x, y, w, h] = m.slice(1).map(Number);
+      inside(id, 'rect corner', x, y);
+      inside(id, 'rect corner', x + w, y + h);
+    }
+    for (const m of svg.matchAll(/<line [^>]*x1="([-\d.]+)" y1="([-\d.]+)" x2="([-\d.]+)" y2="([-\d.]+)"/g)) {
+      const [x1, y1, x2, y2] = m.slice(1).map(Number);
+      inside(id, 'line end', x1, y1);
+      inside(id, 'line end', x2, y2);
+    }
+    for (const m of svg.matchAll(/<circle [^>]*cx="([-\d.]+)" cy="([-\d.]+)" r="([-\d.]+)"/g)) {
+      const [cx, cy, r] = m.slice(1).map(Number);
+      inside(id, 'circle left/top', cx - r, cy - r);
+      inside(id, 'circle right/bottom', cx + r, cy + r);
+    }
+    for (const m of svg.matchAll(/<poly(?:gon|line) [^>]*points="([^"]*)"/g)) {
+      const values = numbers(m[1]);
+      for (let k = 0; k < values.length; k += 2) inside(id, 'polygon point', values[k], values[k + 1]);
+    }
+    for (const m of svg.matchAll(/<text class="tf-t [^"]*" x="([-\d.]+)" y="([-\d.]+)"/g)) assert.ok(+m[2] <= 197, `${id}: a label sits on the bottom edge`);
+  }
+});
+
+// Numbers a picture uses must not be the exact numbers of a question in a unit (the picture would give the answer away).
+const unitSource = readdirSync(new URL('../src/book/ks3/units/', import.meta.url), { recursive: true })
+  .filter((name) => name.endsWith('.mjs'))
+  .map((name) => readFileSync(new URL(`../src/book/ks3/units/${name}`, import.meta.url), 'utf8'));
+const unitLines = unitSource.flatMap((source) => source.split('\n'));
+const unitText = unitSource.join('\n').replace(/\s+/g, '');
+const hasNumber = (line, n) => new RegExp(`(^|[^\\d.])${n}([^\\d.]|$)`).test(line);
+const sameLine = (...ns) => unitLines.some((line) => ns.every((n) => hasNumber(line, n)));
+
+test('the highest common factor and common factor pictures use a pair no unit question uses', () => {
+  assert.ok(TERM_FIGURES.hcf.includes('factors of 18') && TERM_FIGURES['common-factor'].includes('factors of 27'));
+  assert.ok(!sameLine(18, 27), '18 and 27 appear together in a unit');
+});
+test('the prime factorisation picture starts from a number no unit factorises', () => {
+  assert.ok(TERM_FIGURES['prime-factorisation'].includes('>90<'));
+  assert.ok(!unitLines.some((line) => hasNumber(line, 90) && /prime|factor|tree/i.test(line)), '90 is used in a unit factor question');
+});
+test('the picture expressions and sequences are not copied from a unit', () => {
+  for (const text of ['4(x+3)', '4x+12', '8x+16', '8(x+2)', '6,10,14,18', '2,7,12,17', '1,4,16,64']) assert.ok(!unitText.includes(text), `${text} is in a unit`);
+});

@@ -14,9 +14,9 @@ export const RATIO_FIGURES = {
   ratio: figure('A row of three round beads followed by two square beads, to compare how many of one kind there are with the other kind',
     ...[0, 1, 2].map((k) => bead(60 + k * 30, 90)), ...[0, 1].map((k) => block(180 + k * 30, 90)), text(105, 140, '3 round', 'lg c-hl'), text(195, 140, '2 square', 'lg c-blue'), text(160, 40, 'a way to compare amounts', 'sm'), text(160, 184, 'round : square = 3 : 2', 'lg')),
 
-  'equivalent-ratio': figure('Two rows of beads: three round and two square on top, and six round and four square below, with arrows between marking that both sides were multiplied by the same number',
-    ...[0, 1, 2].map((k) => bead(24 + k * 24, 50)), ...[0, 1].map((k) => block(100 + k * 24, 50)), ...[0, 1, 2, 3, 4, 5].map((k) => bead(24 + k * 24, 130)), ...[0, 1, 2, 3].map((k) => block(164 + k * 24, 130)),
-    text(272, 58, '3 : 2', 'xl'), text(306, 138, '6 : 4', 'xl c-hl', 'end'), arrow(160, 76, 160, 108, 's-teal'), text(176, 98, '&times; 2 both parts', 'sm c-teal', 'start'), text(160, 190, 'same comparison, bigger numbers', 'sm')),
+  'equivalent-ratio': figure('Two rows of beads: one round and four square on top, and two round and eight square below, with arrows between marking that both sides were multiplied by the same number',
+    ...[0].map((k) => bead(24 + k * 20, 50)), ...[0, 1, 2, 3].map((k) => block(64 + k * 20, 50)), ...[0, 1].map((k) => bead(24 + k * 20, 130)), ...[0, 1, 2, 3, 4, 5, 6, 7].map((k) => block(84 + k * 20, 130)),
+    text(306, 58, '1 : 4', 'xl', 'end'), text(306, 138, '2 : 8', 'xl c-hl', 'end'), arrow(160, 76, 160, 108, 's-teal'), text(176, 98, '&times; 2 both parts', 'sm c-teal', 'start'), text(160, 190, 'same comparison, bigger numbers', 'sm')),
 
   proportion: figure('A bar cut into five equal parts with two coloured and three plain, and the whole bar marked as the whole',
     rect(30, 76, 50, 44, 'fy'), rect(80, 76, 50, 44, 'fy'), rect(130, 76, 50, 44, 'fw'), rect(180, 76, 50, 44, 'fw'), rect(230, 76, 50, 44, 'fw'), path('M30 64 H280', 's-teal'), text(155, 54, 'the whole', 'lg c-teal'),

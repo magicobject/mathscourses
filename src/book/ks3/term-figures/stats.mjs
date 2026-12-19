@@ -44,7 +44,7 @@ export const STATS_FIGURES = {
     ...table(40, 36, 120, 36, [['sport', 'frequency'], ['swimming', '7'], ['cycling', '4'], ['running', '9']], [null, 'fy']).flat(), text(160, 22, 'frequency = how many times', 'sm c-hl')),
 
   'grouped-frequency-table': figure('A table with groups of heights in one column, written with the lowest value included and the highest value not included, and the number in each group in the next column',
-    ...table(14, 24, 170, 40, [['height (cm)', 'frequency'], ['140 &le; h &lt; 150', '6'], ['150 &le; h &lt; 160', '11'], ['160 &le; h &lt; 170', '5']], [null, 'fy']).flat(), text(160, 196, 'each row is a class', 'sm')),
+    ...table(10, 20, 150, 38, [['height (cm)', 'frequency'], ['140 &le; h &lt; 150', '6'], ['150 &le; h &lt; 160', '11'], ['160 &le; h &lt; 170', '5']], [null, 'fy']).flat(), text(160, 194, 'each row is a class', 'sm')),
 
   'class-interval': figure('A number line from ten to thirty with two stretches, one from ten to twenty with a filled dot at ten and an empty circle at twenty, and the next from twenty to thirty with a filled dot at twenty, so no value is in both or neither',
     line(30, 110, 290, 110, 'thin'), ...[10, 20, 30].map((v) => group(line(40 + (v - 10) * 12, 102, 40 + (v - 10) * 12, 118, 'thin'), text(40 + (v - 10) * 12, 142, String(v), 'lg'))),

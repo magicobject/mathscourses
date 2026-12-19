@@ -66,11 +66,11 @@ export const SHAPE_FIGURES = {
 
   diagonal: figure('A rectangle with a line joining two opposite corners drawn thick, and a second line joining the other two corners drawn thin',
     rect(60, 40, 200, 110, 'fb'), line(60, 150, 260, 40, 'thin dash'), line(60, 40, 260, 150, 's-hl bold'), dot(60, 40, 5.5, 'f-hl'), dot(260, 150, 5.5, 'f-hl'),
-    textTurned(172, 80, 'diagonal', -28.8, 'lg c-hl'), text(160, 182, 'joins corners not next to each other', 'sm')),
+    textTurned(92, 90, 'diagonal', -28.8, 'lg c-hl'), text(160, 182, 'joins corners not next to each other', 'sm')),
 
   'perpendicular-height': figure('A triangle with a dashed line dropped from the top corner straight down to the bottom side, meeting it at a square corner, and the sloping side labelled as not the height',
     poly([[40, 165], [250, 165], [135, 40]], 'fb'), line(135, 40, 135, 165, 's-hl bold dash'), rightMark(135, 165, 1, -1, 14),
-    text(121, 110, 'height', 'lg c-hl', 'end'), text(145, 188, 'base', 'lg'), textTurned(204, 91, 'not the height', -47.4, 'sm', 'middle')),
+    text(148, 135, 'height', 'lg c-hl', 'start'), text(145, 188, 'base', 'lg'), textTurned(214, 79, 'not the height', -47.4, 'sm', 'middle')),
 
   'composite-shape': figure('An L-shaped figure split by a dashed line into two rectangles',
     rect(70, 36, 80, 134, 'fb'), rect(150, 110, 100, 60, 'fg'), line(150, 110, 150, 170, 'dash thin s-teal'),

@@ -20,13 +20,13 @@ export const ALGEBRA_FIGURES = {
     ...Array.from({ length: 9 }, (_, k) => rect(224 + (k % 3) * 16, 104 - Math.floor(k / 3) * 14, 16, 14, 'fy thin')),
     text(160, 40, 'x + 4 = 9', 'xl'), text(160, 192, 'both sides are equal', 'sm')),
 
-  expand: figure('A rectangle two units high split into two parts along its width, one part marked x and one marked 5, with the area of each part written inside',
-    rect(60, 60, 110, 70, 'fb'), rect(170, 60, 90, 70, 'fg'), text(115, 100, '2x', 'xl'), text(215, 100, '10', 'xl'), text(115, 48, 'x', 'lg'), text(215, 48, '5', 'lg'), text(44, 100, '2', 'lg', 'end'),
-    text(160, 168, '2(x + 5) = 2x + 10', 'lg'), text(160, 194, 'multiply every term inside the bracket', 'sm')),
+  expand: figure('A rectangle four units high split into two parts along its width, one part marked x and one marked 3, with the area of each part written inside',
+    rect(60, 60, 110, 70, 'fb'), rect(170, 60, 90, 70, 'fg'), text(115, 100, '4x', 'xl'), text(215, 100, '12', 'xl'), text(115, 48, 'x', 'lg'), text(215, 48, '3', 'lg'), text(44, 100, '4', 'lg', 'end'),
+    text(160, 168, '4(x + 3) = 4x + 12', 'lg'), text(160, 194, 'multiply every term inside the bracket', 'sm')),
 
-  factorise: figure('A rectangle split into two parts with areas six x and twelve, and a number six written beside the whole rectangle as the shared height',
-    rect(80, 56, 120, 74, 'fb'), rect(200, 56, 60, 74, 'fg'), text(140, 100, '6x', 'xl'), text(230, 100, '12', 'xl'), text(140, 44, 'x', 'lg'), text(230, 44, '2', 'lg'), text(62, 100, '6', 'lg c-hl', 'end'),
-    text(160, 168, '6x + 12 = 6(x + 2)', 'lg'), text(160, 194, 'take the common factor outside', 'sm')),
+  factorise: figure('A rectangle split into two parts with areas eight x and sixteen, and a number eight written beside the whole rectangle as the shared height',
+    rect(80, 56, 120, 74, 'fb'), rect(200, 56, 60, 74, 'fg'), text(140, 100, '8x', 'xl'), text(230, 100, '16', 'xl'), text(140, 44, 'x', 'lg'), text(230, 44, '2', 'lg'), text(62, 100, '8', 'lg c-hl', 'end'),
+    text(160, 168, '8x + 16 = 8(x + 2)', 'lg'), text(160, 194, 'take the common factor outside', 'sm')),
 
   'like-terms': figure('Two small groups of long tiles all marked x are joined together into one group, while a differently coloured tile marked y stays on its own',
     ...[0, 1, 2].map((k) => group(rect(20 + k * 38, 40, 34, 24, 'fb'), text(37 + k * 38, 58, 'x', 'lg'))), ...[0, 1].map((k) => group(rect(150 + k * 38, 40, 34, 24, 'fb'), text(167 + k * 38, 58, 'x', 'lg'))),
@@ -59,23 +59,23 @@ export const ALGEBRA_FIGURES = {
     rect(70, 80, 180, 32, 'fw s-hl'), text(160, 102, 'rule: 2n + 3', 'lg c-hl'), text(160, 192, 'position in, term out', 'sm')),
 
   sequence: figure('A row of numbers that go up by the same step each time, followed by an empty box with a question mark for the next term, with the position under each box',
-    ...termBoxes(20, 70, 44, 40, ['3', '7', '11', '15']), rect(236, 70, 44, 40, 's-hl dash fw'), text(258, 98, '?', 'lg c-hl'), ...['1st', '2nd', '3rd', '4th', '5th'].map((s, i) => text(42 + i * 54, 140, s, 'sm')),
+    ...termBoxes(20, 70, 44, 40, ['6', '10', '14', '18']), rect(236, 70, 44, 40, 's-hl dash fw'), text(258, 98, '?', 'lg c-hl'), ...['1st', '2nd', '3rd', '4th', '5th'].map((s, i) => text(42 + i * 54, 140, s, 'sm')),
     text(160, 40, 'numbers in order, following a rule', 'sm')),
 
   'arithmetic-sequence': figure('A row of numbers with a curved arrow over each gap, every arrow marked plus five, to show the gap is the same each time',
-    ...termBoxes(20, 100, 52, 40, ['4', '9', '14', '19']), ...stepArcs(20, 96, 52, 3, '+5'), text(160, 186, 'the same gap every time', 'sm')),
+    ...termBoxes(20, 100, 52, 40, ['2', '7', '12', '17']), ...stepArcs(20, 96, 52, 3, '+5'), text(160, 186, 'the same gap every time', 'sm')),
 
   'common-difference': figure('A row of numbers going down with a curved arrow over each gap, every arrow marked minus four',
-    ...termBoxes(20, 100, 52, 40, ['30', '26', '22', '18']), ...stepArcs(20, 96, 52, 3, '&minus;4'), text(160, 176, 'common difference: &minus;4', 'lg c-hl'), text(160, 198, 'negative when the terms go down', 'sm')),
+    ...termBoxes(20, 100, 52, 40, ['30', '26', '22', '18']), ...stepArcs(20, 96, 52, 3, '&minus;4'), text(160, 176, 'common difference: &minus;4', 'lg c-hl'), text(160, 195, 'negative when the terms go down', 'sm')),
 
   'term-to-term-rule': figure('A row of numbers with a curved arrow over each gap, each marked plus three, and the rule written beneath',
     ...termBoxes(20, 100, 52, 40, ['2', '5', '8', '11']), ...stepArcs(20, 96, 52, 3, '+3'), text(160, 176, 'rule: add 3 to get the next term', 'lg')),
 
-  'geometric-sequence': figure('A row of numbers with a curved arrow over each gap, every arrow marked times three',
-    ...termBoxes(14, 100, 56, 40, ['2', '6', '18', '54']), ...stepArcs(14, 96, 56, 3, '&times;3'), text(160, 176, 'multiply by the same number each time', 'sm')),
+  'geometric-sequence': figure('A row of numbers with a curved arrow over each gap, every arrow marked times four',
+    ...termBoxes(14, 100, 56, 40, ['1', '4', '16', '64']), ...stepArcs(14, 96, 56, 3, '&times;4'), text(160, 176, 'multiply by the same number each time', 'sm')),
 
   'common-ratio': figure('A row of numbers getting smaller with a curved arrow over each gap, every arrow marked times one half',
-    ...termBoxes(14, 100, 56, 40, ['64', '32', '16', '8']), ...stepArcs(14, 96, 56, 3, '&times; 1/2'), text(160, 176, 'common ratio: 1/2', 'lg c-hl'), text(160, 198, 'the number you multiply by each time', 'sm')),
+    ...termBoxes(14, 100, 56, 40, ['64', '32', '16', '8']), ...stepArcs(14, 96, 56, 3, '&times; 1/2'), text(160, 176, 'common ratio: 1/2', 'lg c-hl'), text(160, 195, 'the number you multiply by each time', 'sm')),
 
   'fibonacci-sequence': figure('A row of numbers one, one, two, three, five, eight, with the last two numbers before the eight picked out and curved arrows showing them being added to make it',
     ...termBoxes(14, 90, 38, 38, ['1', '1', '2', '3', '5', '8'], 'fb').slice(0, 3), ...termBoxes(158, 90, 38, 38, ['3', '5'], 'fy').map((x, i) => x).slice(0, 2), ...termBoxes(254, 90, 38, 38, ['8'], 'fg'),

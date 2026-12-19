@@ -77,11 +77,11 @@ export const NUMBER_FIGURES = {
     line(20, 120, 300, 120), ...[0, 6, 12, 18, 24, 30, 36].map((v) => group(line(24 + v * 7, 112, 24 + v * 7, 128, 'thin'), text(24 + v * 7, 150, String(v), 'sm'))),
     ...[0, 6, 12, 18, 24, 30].map((v) => path(`M${24 + v * 7} 118 Q${24 + v * 7 + 21} 70 ${24 + (v + 6) * 7} 118`, 's-hl thin')), text(160, 40, 'counting in 6s', 'lg c-hl'), text(160, 190, 'multiples of 6', 'sm')),
 
-  'common-factor': figure('Two overlapping circles, one for the factors of sixteen and one for the factors of twenty four, with the numbers in the overlap picked out as common to both',
-    factorVenn([16], [1, 2, 4, 8], [3, 6, 12, 24], 'factors of 16', 'factors of 24', 'c-hl'), text(160, 194, 'in both circles: common factors', 'sm c-hl')),
+  'common-factor': figure('Two overlapping circles, one for the factors of eighteen and one for the factors of twenty seven, with the numbers in the overlap picked out as common to both',
+    factorVenn([2, 6, 18], [1, 3, 9], [27], 'factors of 18', 'factors of 27', 'c-hl'), text(160, 194, 'in both circles: common factors', 'sm c-hl')),
 
-  hcf: figure('Two overlapping circles, one for the factors of sixteen and one for the factors of twenty four, with the biggest number in the overlap picked out',
-    factorVenn([16], [1, 2, 4, 8], [3, 6, 12, 24], 'factors of 16', 'factors of 24', ''), rect(142, 138, 36, 26, 's-hl'), text(160, 196, 'the biggest one in the overlap', 'sm c-hl')),
+  hcf: figure('Two overlapping circles, one for the factors of eighteen and one for the factors of twenty seven, with the biggest number in the overlap picked out',
+    factorVenn([2, 6, 18], [1, 3, 9], [27], 'factors of 18', 'factors of 27', ''), rect(142, 120, 36, 26, 's-hl'), text(160, 196, 'the biggest one in the overlap', 'sm c-hl')),
 
   lcm: figure('Two rows of dots on a number line, the multiples of six above and the multiples of nine below, with a dashed line joining the first place where both rows have a dot',
     ...[6, 12, 18, 24].map((v) => group(dot(24 + v * 9, 60, 7, 'f-teal'), text(24 + v * 9, 44, String(v), 'sm'))), ...[9, 18, 27].map((v) => group(dot(24 + v * 9, 140, 7, 'f-plum'), text(24 + v * 9, 170, String(v), 'sm'))),
@@ -98,8 +98,8 @@ export const NUMBER_FIGURES = {
 
   'prime-factorisation': figure('A factor tree: a number at the top splits into two numbers, which keep splitting until every number at the ends of the branches is a prime, drawn in coloured circles',
     ...[[160, 38, 100, 90], [160, 38, 220, 90], [100, 100, 70, 150], [100, 100, 130, 150], [220, 100, 190, 150], [220, 100, 250, 150]].map(([a, b, c, d]) => line(a, b + 8, c, d - 14, 'thin')),
-    text(160, 40, '60', 'xl'), text(100, 102, '6', 'xl'), text(220, 102, '10', 'xl'),
-    ...[[70, '2'], [130, '3'], [190, '2'], [250, '5']].map(([x, n]) => group(circle(x, 148, 18, 'fy s-hl'), text(x, 156, n, 'lg c-hl'))), text(160, 190, 'keep splitting until every end is a prime', 'sm')),
+    text(160, 40, '90', 'xl'), text(100, 102, '9', 'xl'), text(220, 102, '10', 'xl'),
+    ...[[70, '3'], [130, '3'], [190, '2'], [250, '5']].map(([x, n]) => group(circle(x, 148, 18, 'fy s-hl'), text(x, 156, n, 'lg c-hl'))), text(160, 190, 'keep splitting until every end is a prime', 'sm')),
 
   remainder: figure('Seventeen dots, with three groups of five dots in tidy boxes and two dots left over outside the boxes',
     ...[0, 1, 2].map((r) => group(rect(40, 24 + r * 50, 100, 38, 'fb thin'), dotsGrid(58, 43 + r * 50, 5, 1, 18, 'f-blue', 6))), rect(190, 24, 56, 38, 's-hl dash thin'), ...dotsGrid(206, 43, 2, 1, 22, 'f-hl', 6),
@@ -118,7 +118,7 @@ export const NUMBER_FIGURES = {
     text(160, 36, 'digits after the decimal point', 'sm')),
 
   'standard-form': figure('A large number written in boxes with a curved arrow showing the decimal point moving five places left, and the result written as a number between one and ten times a power of ten',
-    ...digitBoxes(50, 50, ['3', '6', '0', '0', '0', '0'], 34, ['fy', 'fy', 'fw', 'fw', 'fw', 'fw']), path('M258 116 Q154 190 88 116', 's-hl'), head(88, 116, 100, 'k-hl'), text(168, 168, 'move the point 5 places', 'sm c-hl'),
+    ...digitBoxes(50, 50, ['3', '6', '0', '0', '0', '0'], 34, ['fy', 'fy', 'fw', 'fw', 'fw', 'fw']), path('M258 116 Q154 190 88 116', 's-hl'), head(88, 116, 100, 'k-hl'), text(168, 104, 'move the point 5 places', 'sm c-hl'),
     text(92, 192, '3.6 &times; 10', 'xl', 'start'), text(190, 180, '5', 'lg c-hl', 'start')),
 
   'square-root': figure('A square with its area and the length of one side labelled with letters',
@@ -126,7 +126,7 @@ export const NUMBER_FIGURES = {
     text(250, 140, 'the square root', 'sm'), text(250, 160, 'is the side length', 'sm')),
 
   surd: figure('A square with sides of length one and a thick diagonal labelled with the square root of two, with a note that this length cannot be written exactly as a whole number or a fraction',
-    rect(50, 50, 100, 100, 'fy'), line(50, 150, 150, 50, 's-hl bold'), text(100, 172, '1', 'lg'), text(36, 106, '1', 'lg'), text(124, 92, '&radic;2', 'xl c-hl'),
+    rect(50, 50, 100, 100, 'fy'), line(50, 150, 150, 50, 's-hl bold'), text(100, 172, '1', 'lg'), text(36, 106, '1', 'lg'), text(124, 134, '&radic;2', 'xl c-hl'),
     text(172, 78, 'a surd is a root', 'sm', 'start'), text(172, 98, 'with a decimal that', 'sm', 'start'), text(172, 118, 'never ends, so we', 'sm', 'start'), text(172, 138, 'keep the root sign', 'sm', 'start')),
 
   'square-number': figure('Four squares of dots, one dot, two by two, three by three and four by four',

@@ -21,7 +21,7 @@ export const TRANSFORM_FIGURES = {
 
   'mirror-line': figure('A triangle above a dashed horizontal mirror line and its flipped copy below it, the same distance from the line',
     poly([[50, 30], [130, 30], [130, 80]], 'fb'), poly([[50, 170], [130, 170], [130, 120]], 'fy'), line(20, 100, 300, 100, 's-hl dash'),
-    arrow(130, 84, 130, 116, 's-teal', true), text(146, 72, 'same distance', 'sm c-teal', 'start'),
+    arrow(152, 80, 152, 97, 's-teal'), arrow(152, 120, 152, 103, 's-teal'), text(168, 72, 'same distance', 'sm c-teal', 'start'),
     text(250, 130, 'mirror line', 'lg c-hl'), text(210, 40, 'object', 'sm'), text(210, 170, 'image', 'sm')),
 
   image: figure('A triangle labelled A on the left, an arrow to the right, and a copy of the triangle labelled A dash on the right',
@@ -72,6 +72,6 @@ export const TRANSFORM_FIGURES = {
       const x = (v) => 40 + (v - 11.25) * 160;
       return [rect(x(11.5), 84, x(12.5) - x(11.5), 36, 'fg'), line(24, 102, 296, 102, 'thin'), ...[11.5, 12, 12.5].map((v) => line(x(v), 92, x(v), 112, 'thin')),
         ...[[11.5, '11.5'], [12, '12'], [12.5, '12.5']].map(([v, l]) => text(x(v), 140, l, 'sm')), line(x(12), 62, x(12), 120, 's-hl bold'), text(x(12), 52, 'target 12 cm', 'lg c-hl'),
-        arrow(x(12) + 6, 160, x(12.5) - 1, 160, 's-teal'), text(x(12.25), 182, 'tolerance 0.5 cm', 'sm c-teal'), text(48, 80, 'too short', 'sm'), text(272, 80, 'too long', 'sm'), text(x(11.75) - 8, 112, 'accepted', 'sm')];
+        arrow(x(12) + 6, 160, x(12.5) - 1, 160, 's-teal'), text(x(12.25), 182, 'tolerance 0.5 cm', 'sm c-teal'), text(48, 80, 'too short', 'sm'), text(272, 80, 'too long', 'sm'), text(x(12.25) + 8, 76, 'accepted', 'sm')];
     })()),
 };

@@ -23,8 +23,8 @@ const fitLine = (from, to, cls) => line(SX(from), SY(0.78 * from + 1.3), SX(to),
 
 export const GRAPH_FIGURES = {
   coordinates: figure('A grid with two axes and a point marked P, with dashed lines running from P down to the horizontal axis and across to the vertical axis',
-    axes({ ox: 50, oy: 165, unit: 34, maxX: 7, maxY: 4 }), line(50, 63, 186, 63, 's-hl dash thin'), line(186, 63, 186, 165, 's-hl dash thin'), dot(186, 63, 7, 'f-hl'),
-    text(196, 52, 'P', 'lg c-hl', 'start'), text(118, 56, 'across', 'sm c-hl'), text(250, 118, 'then up', 'sm c-hl'), text(160, 196, 'P = (across, up)', 'sm')),
+    axes({ ox: 50, oy: 150, unit: 30, maxX: 7, maxY: 4 }), line(50, 60, 170, 60, 's-hl dash thin'), line(170, 60, 170, 150, 's-hl dash thin'), dot(170, 60, 7, 'f-hl'),
+    text(182, 52, 'P', 'lg c-hl', 'start'), text(110, 52, 'across', 'sm c-hl'), text(232, 108, 'then up', 'sm c-hl'), text(160, 196, 'P = (across, up)', 'sm')),
 
   origin: figure('A grid with two axes crossing, and the crossing point marked with a large dot',
     axes({ ox: 160, oy: 100, unit: 26, minX: -5, maxX: 5, minY: -3, maxY: 3, labels: false }), dot(160, 100, 8, 'f-hl'), text(176, 124, 'origin (0, 0)', 'lg c-hl', 'start'), text(160, 196, 'where the axes cross', 'sm')),
@@ -55,15 +55,15 @@ export const GRAPH_FIGURES = {
     dot(160, 150, 7, 'f-hl'), text(172, 172, 'turning point', 'sm c-hl', 'start'), text(172, 36, 'symmetry', 'sm c-hl', 'start'), text(160, 196, 'a parabola', 'lg')),
 
   quadratic: figure('Two curves on one pair of axes, a U shape above the horizontal axis and an upside down U below it',
-    bareAxes(30, 100, 270, 80), arrow(160, 180, 160, 14), curve(smooth((x) => x * x, -2.3, 2.3, 40, (x) => 160 + 45 * x, (y) => 100 - 10 * y), 's-blue bold'),
-    curve(smooth((x) => -x * x, -2.3, 2.3, 40, (x) => 160 + 45 * x, (y) => 100 - 10 * y), 's-plum bold'), text(172, 64, 'a U shape', 'sm c-blue', 'start'), text(172, 146, 'upside-down U', 'sm c-plum', 'start'), text(160, 198, 'highest power of x is 2', 'sm')),
+    bareAxes(30, 100, 270, 80), arrow(160, 180, 160, 14), curve(smooth((x) => x * x + 1, -2.3, 2.3, 40, (x) => 160 + 40 * x, (y) => 100 - 10 * y), 's-blue bold'),
+    curve(smooth((x) => -x * x - 1, -2.3, 2.3, 40, (x) => 160 + 40 * x, (y) => 100 - 10 * y), 's-plum bold'), text(262, 44, 'U shape', 'sm c-blue', 'start'), text(262, 164, 'n shape', 'sm c-plum', 'start'), text(160, 195, 'highest power of x is 2', 'sm')),
 
   'turning-point': figure('A wavy curve that rises to a peak and then falls to a dip, with the peak and the dip each marked with a large dot',
     curve(smooth((x) => Math.sin(x), 0.1, 6.2, 80, (x) => 30 + 42 * x, (y) => 100 - 55 * y), 's-blue bold'), dot(30 + 42 * (Math.PI / 2), 45, 7, 'f-hl'), dot(30 + 42 * (3 * Math.PI / 2), 155, 7, 'f-hl'),
     text(30 + 42 * (Math.PI / 2), 28, 'maximum', 'lg c-hl'), text(30 + 42 * (3 * Math.PI / 2), 184, 'minimum', 'lg c-hl')),
 
   root: figure('A U shaped curve that dips below the horizontal axis and crosses it at two points, each marked with a large dot',
-    bareAxes(20, 100, 290, 90), arrow(160, 190, 160, 8), curve(smooth((x) => x * x - 4, -3.1, 3.1, 60, (x) => 160 + 40 * x, (y) => 100 - 16 * y), 's-blue bold'),
+    bareAxes(20, 100, 290, 90), arrow(160, 172, 160, 8), curve(smooth((x) => x * x - 4, -3.1, 3.1, 60, (x) => 160 + 40 * x, (y) => 100 - 16 * y), 's-blue bold'),
     dot(80, 100, 7, 'f-hl'), dot(240, 100, 7, 'f-hl'), text(58, 124, 'root', 'lg c-hl'), text(262, 124, 'root', 'lg c-hl'), text(160, 196, 'where the curve crosses the x-axis', 'sm')),
 
   exponential: figure('A curve that starts very flat, then climbs steeper and steeper to the right',
@@ -97,7 +97,7 @@ export const GRAPH_FIGURES = {
   'rate-of-change': figure('Two straight lines rising from the corner of two axes, a steep one and a gentle one, each with a step of the same width drawn under it',
     bareAxes(40, 165, 260, 145, 'time', 'amount'), line(40, 165, 190, 35, 's-blue bold'), line(40, 165, 290, 100, 's-plum bold'),
     line(110, 104.3, 150, 104.3, 's-teal bold'), line(150, 104.3, 150, 69.7, 's-hl bold'), line(110, 146.8, 150, 146.8, 's-teal bold'), line(150, 146.8, 150, 136.4, 's-plum bold'),
-    text(160, 96, 'big change', 'sm c-hl', 'start'), text(200, 152, 'small change', 'sm c-plum', 'start'), text(130, 124, 'same step', 'sm c-teal'),
+    text(160, 96, 'big change', 'sm c-hl', 'start'), text(215, 152, 'small change', 'sm c-plum'), text(136, 124, 'same step', 'sm c-teal'),
     text(160, 194, 'change in amount for each step of time', 'sm')),
 
   'piece-wise-graph': figure('A graph made of two straight pieces: a flat piece first, then a rising piece that starts where the flat one ends',

@@ -619,4 +619,10 @@ body:has(main.ks3) .to-top { bottom: 14px; }
 
 /* Glossary call-out on the course home page. Ink on the blue fill is computed in test-unit/ks3-term-figures.test.mjs (at least 4.5:1, light and dark). */
 .ks3-glossary-callout { max-width: 62ch; margin: .75rem 0; padding: .75rem 1rem; border: 2px solid var(--ks3-ink); border-radius: .6rem; background: var(--tf-fb, #dbe7fa); color: var(--ks3-ink); font-size: 1.05rem; }
-.ks3-glossary-callout a { color: var(--ks3-ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.ks3 .ks3-glossary-callout a { color: var(--ks3-ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Phone: give the glossary diagrams the whole card width so their text stays readable. */
+@media (max-width: 400px) {
+  .ks3 .g-entry { padding-left: 10px; padding-right: 10px; }
+  .ks3 .g-fig:has(.term-big) { max-width: none; padding: 0; }
+}
