@@ -17,26 +17,6 @@ const parabolaGraph = () => {
   return { g, svg: g.svg + curve(PARABOLA, -1.9, 3.9, g.X, g.Y, { stroke: COL.pink, w: 4 }) };
 };
 
-/** A row of boxes holding the terms of a sequence, with an arrow label between each pair. */
-const sequenceBoxes = (terms, step, { y = 88, color = COL.teal, fill = FILL.blue, boxW = 40, gap = 20 } = {}) => {
-  const total = terms.length * boxW + (terms.length - 1) * gap;
-  const x0 = (320 - total) / 2;
-  let s = '';
-  terms.forEach((t, i) => {
-    const x = x0 + i * (boxW + gap);
-    s += rect(x, y, boxW, 40, { fill, w: 2.5 }) + txt(x + boxW / 2, y + 27, String(t), { size: 18, halo: false });
-    if (i < terms.length - 1) s += path(`M${x + boxW / 2} ${y} Q${x + boxW + gap / 2} ${y - 36} ${x + boxW + gap + boxW / 2} ${y}`, { stroke: color, w: 3 }) + txt(x + boxW + gap / 2, y - 24, step, { size: 15, color });
-  });
-  return s;
-};
-
-const numberLine = ({ from, to, y = 100, marks = [], x0 = 28, x1 = 292 }) => {
-  const X = (v) => x0 + ((v - from) / (to - from)) * (x1 - x0);
-  let s = arrow([x0 - 8, y], [x1 + 14, y], { w: 3 });
-  for (let v = from; v <= to; v += 1) s += line([X(v), y - 6], [X(v), y + 6], { w: 2.5 }) + txt(X(v), y + 26, String(v).replace('-', MINUS), { size: 14, halo: false, bold: false });
-  return { X, svg: s };
-};
-
 export const FIGS = {
   'gradient': (() => {
     const g = axes({ x0: 0, x1: 6, y0: 0, y1: 4, left: 36, right: 296, top: 14, bottom: 176, labels: false, xName: 'x', yName: 'y' });

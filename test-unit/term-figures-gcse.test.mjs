@@ -6,8 +6,8 @@ import { GLOSSARY } from '../src/book/glossary.mjs';
 
 const large = Object.entries(TERM_FIGURES).filter(([, svg]) => svg.includes('term-big'));
 
-test('there are at least 140 large GCSE glossary pictures', () => {
-  assert.ok(large.length >= 140, `only ${large.length}`);
+test('there are at least 190 large GCSE glossary pictures', () => {
+  assert.ok(large.length >= 190, `only ${large.length}`);
 });
 
 test('every large picture is a labelled image on the 320 by 200 canvas, for a real term', () => {
