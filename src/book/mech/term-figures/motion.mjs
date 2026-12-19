@@ -49,7 +49,7 @@ export const MOTION_FIGURES = {
         g.axes(timeAxis, velocityAxis),
         curvePath((x) => g.Y(speed((x - 50) / 52.5)), g.X(0), g.X(3.9), 'curve', 3),
         tangentAt(1), tangentAt(3), marker(g.X(1), g.Y(1)), marker(g.X(3), g.Y(9)),
-        text(56, g.Y(1) - 34, 'gentle slope', { anchor: 'start' }), text(g.X(3) - 14, g.Y(9) - 12, 'steep slope', { anchor: 'end' }),
+        text(68, g.Y(1) - 34, 'gentle slope', { anchor: 'start' }), text(g.X(3) - 14, g.Y(9) - 12, 'steep slope', { anchor: 'end' }),
       ],
     });
   })(),
@@ -82,7 +82,7 @@ export const MOTION_FIGURES = {
         g.axes(timeAxis, velocityAxis),
         line(g.X(0), g.Y(speed(0)), g.X(6), g.Y(speed(6)), 'curve'), marker(g.X(4), g.Y(0)),
         text(g.X(4) + 12, g.Y(0) - 14, 'v = 0', { anchor: 'start' }),
-        text(g.X(1.1), g.Y(2.5), 'v > 0', {}), text(g.X(5.4), g.Y(-4.6), 'v < 0', {}),
+        text(g.X(1.1), g.Y(2.5), 'v > 0', {}), text(g.X(5.5), g.Y(-6.2), 'v < 0', {}),
         text(160, 184, 'at rest for an instant, still accelerating', { cls: 'small' }),
       ],
     });
@@ -96,7 +96,7 @@ export const MOTION_FIGURES = {
       description: 'A straight track with a marked origin O in the middle. One particle is to the right of O with a dashed arrow from O to it, positive. Another is to the left of O with a dashed arrow from O to it pointing left, negative.',
       body: [
         line(20, trackY, 300, trackY, 'axis'), line(originX, trackY - 8, originX, trackY + 8, 'tick'),
-        text(originX, trackY + 26, 'O'), text(304, trackY + 5, '+', { anchor: 'start', cls: 'big' }), text(16, trackY + 5, '\u2212', { anchor: 'end', cls: 'big' }),
+        text(originX - 12, trackY - 12, 'O', { anchor: 'end' }), text(304, trackY + 5, '+', { anchor: 'start', cls: 'big' }), text(16, trackY + 5, '\u2212', { anchor: 'end', cls: 'big' }),
         dot(farX, trackY), dot(nearX, trackY),
         line(originX, trackY, originX, 50, 'guide'), line(farX, trackY, farX, 50, 'guide'), arrow(originX, 50, farX, 50, 'velocity'), text((originX + farX) / 2, 36, 'displacement is positive'),
         line(nearX, trackY, nearX, 128, 'guide'), line(originX, trackY, originX, 128, 'guide'), arrow(originX, 128, nearX, 128, 'velocity'), text((originX + nearX) / 2, 150, 'displacement is negative'),
@@ -164,7 +164,7 @@ export const MOTION_FIGURES = {
         line(g.X(t0), g.Y(speed(t0)), g.X(t1), g.Y(speed(t0)), 'guide'), line(g.X(t1), g.Y(speed(t0)), g.X(t1), g.Y(speed(t1)), 'guide'),
         marker(g.X(t0), g.Y(speed(t0))), marker(g.X(t1), g.Y(speed(t1))),
         text((g.X(t0) + g.X(t1)) / 2, g.Y(speed(t0)) + 22, 'time taken'), text(g.X(t1) + 10, (g.Y(speed(t0)) + g.Y(speed(t1))) / 2 + 5, 'change in v', { anchor: 'start' }),
-        text(g.X(0.3), g.Y(13), 'a = gradient', { anchor: 'start' }),
+        text(g.X(0.4), g.Y(11), 'a = gradient', { anchor: 'start' }),
       ],
     });
   })(),
@@ -240,7 +240,7 @@ export const MOTION_FIGURES = {
     return picture({
       id: 'position-vector-motion',
       height: 208,
-      description: 'A fixed origin O at the bottom left, a particle at a point P up and to the right, and a dashed arrow r drawn from O to the particle. A dotted curve shows the path the particle has followed, passing through P.',
+      description: 'A fixed origin O at the bottom left, a particle at a point P up and to the right, and a dashed arrow r drawn from O to the particle. A dotted curve ending at P shows the path the particle followed to get there.',
       body: [
         '<path class="guide-dot" d="M286 156 Q262 56 206 68"/>',
         dot(originX, originY, 5.5), text(originX - 8, originY + 22, 'O', { anchor: 'end' }),
@@ -272,14 +272,14 @@ export const MOTION_FIGURES = {
     const going = (x, y, length, direction) => `${dot(x, y, 6)}${weight(x, y, direction === 'up' ? 'right' : 'left')}${arrow(x + (direction === 'up' ? -26 : 26), y, x + (direction === 'up' ? -26 : 26), y + (direction === 'up' ? -length : length), 'velocity')}`;
     return picture({
       id: 'free-fall',
-      height: 224,
+      height: 238,
       description: 'A ball thrown upwards, drawn on the way up on the left, at the top in the middle and on the way down on the right. At every position the only force is the weight W, a short solid arrow pointing straight down. Dashed velocity arrows point up on the way up and down on the way down.',
       body: [
         text(160, 16, 'only the weight acts', { cls: 'small' }),
         going(upX, 158, 54, 'up'), going(upX, 100, 28, 'up'),
         dot(peakX, 62, 6), weight(peakX, 62), text(peakX, 46, 'top', { cls: 'small' }),
         going(downX, 100, 28, 'down'), going(downX, 158, 54, 'down'),
-        text(upX, 206, 'going up', { cls: 'small' }), text(downX, 206, 'coming down', { cls: 'small' }),
+        text(upX, 226, 'going up', { cls: 'small' }), text(downX, 226, 'coming down', { cls: 'small' }),
       ],
     });
   })(),

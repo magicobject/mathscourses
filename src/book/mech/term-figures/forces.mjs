@@ -58,7 +58,7 @@ export const FORCE_FIGURES = {
   resistance: picture({
     id: 'resistance',
     height: 196,
-    description: 'A car-shaped block on a road, moving to the right, shown by a dashed arrow above it. The driving force P points forwards along the road. The resistance points backwards, against the motion.',
+    description: 'A block on a road, moving to the right, shown by a dashed arrow above it. The driving force P points forwards along the road. The resistance points backwards, against the motion.',
     body: [
       ground(14, 306, GROUND_Y), block(170, BLOCK_CENTRE_Y, 80, BLOCK_HEIGHT),
       arrow(140, BLOCK_TOP_Y - 24, 220, BLOCK_TOP_Y - 24, 'velocity'), text(240, BLOCK_TOP_Y - 18, 'v', { anchor: 'start' }),
@@ -85,7 +85,7 @@ export const FORCE_FIGURES = {
       description: 'A particle with two forces, P pointing right and Q pointing up and to the right. Dashed lines complete a parallelogram, and its diagonal from the particle is the single resultant force.',
       body: [
         line(px, py, rx, ry, 'guide'), line(qx, qy, rx, ry, 'guide'), dot(x, y, 6),
-        labelledForce(x, y, 0, 78, 'P'), labelledForce(x, y, 60, 70, 'Q'), arrow(x, y, rx, ry),
+        labelledForce(x, y, 0, 78, 'P'), labelledForce(x, y, 60, 70, 'Q'), `<g class="resultant">${arrow(x, y, rx, ry)}</g>`,
         text(rx + 12, ry + 4, 'resultant', { anchor: 'start' }),
       ],
     });
@@ -138,13 +138,13 @@ export const FORCE_FIGURES = {
 
   'contact-force': (() => {
     const [cx, cy] = [196, BLOCK_CENTRE_Y];
-    const friction = 46;
-    const reaction = 92;
+    const friction = 40;
+    const reaction = 80;
     const sliding = (Math.atan2(friction, reaction) * 180) / Math.PI;
     const contactLength = Math.hypot(friction, reaction);
     const limit = 36; // the edge of the cone, drawn at a larger angle than the contact force
-    const [leftX, leftY] = polar(cx, cy, 112, 90 + limit);
-    const [rightX, rightY] = polar(cx, cy, 112, 90 - limit);
+    const [leftX, leftY] = polar(cx, cy, 104, 90 + limit);
+    const [rightX, rightY] = polar(cx, cy, 104, 90 - limit);
     const [tipX, tipY] = polar(cx, cy, contactLength, 90 + sliding);
     return picture({
       id: 'contact-force',
@@ -191,14 +191,14 @@ export const FORCE_FIGURES = {
     return picture({
       id: 'line-of-greatest-slope',
       height: 214,
-      description: 'A sloping flat surface drawn from above and to one side, higher at the top. Dashed horizontal lines run across it. One solid arrow runs straight down the slope, crossing the horizontal lines at right angles: the line of greatest slope.',
+      description: 'A sloping flat surface drawn from above and to one side, higher at the top. Dashed horizontal lines run across it. One dashed arrow runs straight up the slope, crossing the horizontal lines at right angles: the line of greatest slope.',
       body: [
         `<polygon class="plane" points="${top.left.join(',')} ${top.right.join(',')} ${bottom.right.join(',')} ${bottom.left.join(',')}"/>`,
         horizontals,
         arrow(bottomPoint[0], bottomPoint[1], topPoint[0], topPoint[1], 'velocity'),
         text(top.left[0] - 6, top.left[1] - 8, 'top', { anchor: 'end', cls: 'small' }),
         text(bottom.left[0] + 6, bottom.left[1] + 22, 'line of greatest slope', { anchor: 'start' }), text(bottom.left[0] + 6, bottom.left[1] + 42, 'at right angles to the horizontal lines', { anchor: 'start', cls: 'small' }),
-        text(top.right[0] - 6, top.right[1] + 62, 'horizontal', { anchor: 'end', cls: 'small' }),
+        text(88, 117, 'horizontal', { anchor: 'start', cls: 'small' }),
       ],
     });
   })(),

@@ -107,6 +107,7 @@
 .graph-svg.term-big .rod-heavy{fill:var(--strand,var(--navy));stroke:var(--ink);stroke-width:1.5;}
 .graph-svg.term-big .plane{fill:var(--paper-dim,#efe9db);stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round;}
 .graph-svg.term-big .guide-dot{stroke:var(--ink-soft);stroke-width:2.2;fill:none;stroke-dasharray:1.5 5;stroke-linecap:round;}
+.graph-svg.term-big .resultant .force-arrow{stroke-width:5.5;}
 .graph-svg.term-big .boundary{fill:none;stroke:var(--ink-soft);stroke-width:1.6;stroke-dasharray:6 4;}
 @media (forced-colors:active){
   .graph-svg .force-arrow,.graph-svg .angle-mark,.graph-svg .ground,.graph-svg .string,.graph-svg .support,.graph-svg .motion-arrow{stroke:CanvasText;}
@@ -129,3 +130,10 @@
 .glossary-callout{background:var(--white);border:2px solid var(--strand,var(--navy));border-radius:12px;padding:16px 20px;margin:8px 0;}
 .glossary-callout h2{margin:0 0 6px;font-size:1.3rem;}
 .glossary-callout p{margin:0;}
+
+/* On a phone a 320-wide glossary picture shrinks to about 0.72, so its 15 unit text would be under 11px: raise it, as .mech-fig does for the larger figures. */
+@media (max-width:400px){
+  .graph-svg.term-big .svg-t{font-size:19px;stroke-width:5px;}
+  .graph-svg.term-big .svg-t.small{font-size:17px;}
+  .graph-svg.term-big .svg-t.big{font-size:20px;}
+}

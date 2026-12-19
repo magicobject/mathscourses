@@ -26,14 +26,14 @@ export const PROJECTILE_FIGURES = {
   projectile: (() => {
     const [angle, rangePx] = [60, 240];
     const rise = pathHeight(angle, rangePx);
-    const weightAt = (along) => `${dot(LAUNCH_X + along, GROUND_Y - rise(along), 6)}${labelledForce(LAUNCH_X + along, GROUND_Y - rise(along), 270, 28, 'W', 'force', 'right')}`;
+    const weightAt = (along, side = 'right') => `${dot(LAUNCH_X + along, GROUND_Y - rise(along), 6)}${labelledForce(LAUNCH_X + along, GROUND_Y - rise(along), 270, 28, 'W', 'force', side)}`;
     return picture({
       id: 'projectile',
       height: 192,
       description: 'A ball launched at an angle from the ground and flying along a curved path to the ground again. A dashed arrow shows the launch velocity. At three points on the path the only force drawn is the weight W, a short arrow straight down: nothing else acts, since air resistance is ignored.',
       body: [
         ground(14, 306, GROUND_Y), parabola(angle, rangePx), launchArrow(angle, 60), text(LAUNCH_X - 10, GROUND_Y - 84, 'u', { anchor: 'end' }),
-        weightAt(70), weightAt(120), weightAt(176),
+        weightAt(70), weightAt(120), weightAt(176, 'left'),
         text(160, 16, 'only gravity acts', { cls: 'small' }),
       ],
     });
@@ -126,7 +126,7 @@ export const PROJECTILE_FIGURES = {
       body: [
         ground(14, 306, GROUND_Y), pathFor(60, 'curve-b'), pathFor(30, 'curve-c'), pathFor(45, 'curve'),
         dot(LAUNCH_X, GROUND_Y, 5.5),
-        text(sixty[0] - 6, sixty[1] - 8, '60\u00b0', { anchor: 'end' }), text(forty5[0] + 4, forty5[1] - 8, '45\u00b0', { anchor: 'start' }), text(thirty[0], thirty[1] - 8, '30\u00b0'),
+        text(sixty[0] - 6, sixty[1] - 8, '60\u00b0', { anchor: 'end' }), text(landing(45) - 24, GROUND_Y - 40, '45\u00b0', { anchor: 'start' }), text(thirty[0], thirty[1] - 8, '30\u00b0'),
         line(landing(30), GROUND_Y + 2, landing(30), GROUND_Y + 14, 'tick'),
         dimension(LAUNCH_X, GROUND_Y + 30, landing(45), GROUND_Y + 30), line(landing(45), GROUND_Y + 4, landing(45), GROUND_Y + 36, 'guide'), line(LAUNCH_X, GROUND_Y + 4, LAUNCH_X, GROUND_Y + 36, 'guide'),
         text(160, GROUND_Y + 52, 'greatest range'),

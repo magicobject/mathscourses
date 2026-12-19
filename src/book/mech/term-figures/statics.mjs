@@ -29,7 +29,7 @@ export const STATICS_FIGURES = {
     const foot = [A[0] + direction[0] * along, A[1] + direction[1] * along];
     const toward = (Math.atan2(foot[1] - O[1], O[0] - foot[0]) * 180) / Math.PI; // direction from the foot back to O
     const [tipX, tipY] = polar(A[0], A[1], 62, angle);
-    const [farX, farY] = polar(A[0], A[1], 100, angle);
+    const [farX, farY] = polar(A[0], A[1], 78, angle);
     return picture({
       id: 'perpendicular-distance',
       height: 214,
@@ -37,7 +37,7 @@ export const STATICS_FIGURES = {
       body: [
         line(foot[0] - direction[0] * 30, foot[1] - direction[1] * 30, farX, farY, 'guide'),
         line(O[0], O[1], foot[0], foot[1], 'line'), rightAngleMark(foot[0], foot[1], angle, toward, 12),
-        arrow(A[0], A[1], tipX, tipY, 'force'), dot(A[0], A[1], 5), labelBeyond(tipX, tipY, angle, 'F'),
+        arrow(A[0], A[1], tipX, tipY, 'force'), dot(A[0], A[1], 5), text(tipX - 8, tipY - 14, 'F', { anchor: 'end' }),
         dot(O[0], O[1], 6.5), text(O[0] - 10, O[1] - 10, 'O', { anchor: 'end' }),
         text((O[0] + foot[0]) / 2 - 12, (O[1] + foot[1]) / 2 + 6, 'd', { anchor: 'end', cls: 'big' }),
         text(foot[0] + 70, foot[1] + 4, 'line of action', { anchor: 'start', cls: 'small' }),
