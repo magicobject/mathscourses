@@ -566,3 +566,72 @@ body:has(main.ks3) .to-top { bottom: 14px; }
 .ks3-progress { display: inline-block; padding: 0 .6rem; border: 2px solid var(--acc); border-radius: 999px; background: var(--ks3-paper); color: var(--ks3-ink); font-size: .85rem; font-weight: 700; line-height: 1.5; }
 .ks3-progress[data-state="done"] { background: var(--acc); color: var(--ks3-paper); }
 .ks3-progress[data-state="done"]::before { content: "\2713\00a0"; content: "\2713\00a0" / ""; }
+
+/* ---- Glossary diagrams (src/book/ks3/term-figures/) ----
+   Each diagram is an inline SVG with class term-big. Its colours are tokens (--tf-*) with light fallbacks, so a diagram also works in
+   the pop-up, which sits outside .ks3 on a white box. Dark tokens are set on .ks3 for the glossary page. Every pairing is computed
+   in test-unit/ks3-term-figures.test.mjs: ink and each accent on the paper and on the four fills is at least 4.5:1, light and dark. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ks3 { --tf-ink: #eef1f6; --tf-paper: #12151c; --tf-hl: #ff9a8d; --tf-teal: #6cd0d6; --tf-blue: #9fb6ff; --tf-plum: #e8a5da; --tf-fb: #1f3358; --tf-fg: #17402a; --tf-fy: #4a3b0c; --tf-fp: #4d1d33; --tf-grid: #3d4658; }
+}
+:root[data-theme="dark"] .ks3 { --tf-ink: #eef1f6; --tf-paper: #12151c; --tf-hl: #ff9a8d; --tf-teal: #6cd0d6; --tf-blue: #9fb6ff; --tf-plum: #e8a5da; --tf-fb: #1f3358; --tf-fg: #17402a; --tf-fy: #4a3b0c; --tf-fp: #4d1d33; --tf-grid: #3d4658; }
+.term-big {
+  --i: var(--tf-ink, #1b2330); --pp: var(--tf-paper, #ffffff); --hl: var(--tf-hl, #b42318); --teal: var(--tf-teal, #0b6770);
+  --blue: var(--tf-blue, #2f4fa2); --plum: var(--tf-plum, #8a3a7a); --fb: var(--tf-fb, #dbe7fa); --fg: var(--tf-fg, #d9f0e0);
+  --fy: var(--tf-fy, #fbefc4); --fp: var(--tf-fp, #f9dfeb); --gr: var(--tf-grid, #c9d1de);
+}
+.term-big .tf-t { font: 700 15px system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; fill: var(--i); stroke: none; }
+.term-big .tf-t.sm { font-size: 14px; }
+.term-big .tf-t.lg { font-size: 16px; }
+.term-big .tf-t.xl { font-size: 26px; }
+.term-big .tf-t.sup { font-size: 11px; }
+.term-big .tf-t.c-hl { fill: var(--hl); }
+.term-big .tf-t.c-teal { fill: var(--teal); }
+.term-big .tf-t.c-blue { fill: var(--blue); }
+.term-big .tf-t.c-plum { fill: var(--plum); }
+.term-big .tf-ln { fill: none; stroke: var(--i); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.term-big .tf-ln.thin { stroke-width: 2; }
+.term-big .tf-ln.bold { stroke-width: 6; }
+.term-big .tf-ln.dash { stroke-dasharray: 8 6; }
+.term-big .tf-ln.dot { stroke-dasharray: 2 6; }
+.term-big .tf-ln.grid { stroke: var(--gr); stroke-width: 1.5; }
+.term-big .tf-ln.s-hl { stroke: var(--hl); }
+.term-big .tf-ln.s-teal { stroke: var(--teal); }
+.term-big .tf-ln.s-blue { stroke: var(--blue); }
+.term-big .tf-ln.s-plum { stroke: var(--plum); }
+.term-big .fb { fill: var(--fb); }
+.term-big .fg { fill: var(--fg); }
+.term-big .fy { fill: var(--fy); }
+.term-big .fp { fill: var(--fp); }
+.term-big .fw { fill: var(--pp); }
+.term-big .fi { fill: var(--i); stroke: none; }
+.term-big .f-hl { fill: var(--hl); }
+.term-big .f-teal { fill: var(--teal); }
+.term-big .f-blue { fill: var(--blue); }
+.term-big .f-plum { fill: var(--plum); }
+.term-big .tf-ln.fb, .term-big .tf-ln.fg, .term-big .tf-ln.fy, .term-big .tf-ln.fp, .term-big .tf-ln.fw, .term-big .tf-ln.f-hl, .term-big .tf-ln.f-teal, .term-big .tf-ln.f-blue, .term-big .tf-ln.f-plum { stroke-width: 3; }
+.term-big .k-i { fill: var(--i); stroke: none; }
+.term-big .k-hl { fill: var(--hl); stroke: none; }
+.term-big .k-teal { fill: var(--teal); stroke: none; }
+.term-big .k-blue { fill: var(--blue); stroke: none; }
+.term-big .k-plum { fill: var(--plum); stroke: none; }
+.term-big .f-gr { fill: var(--gr); stroke: none; }
+
+/* Glossary call-out on the course home page. Ink on the blue fill is computed in test-unit/ks3-term-figures.test.mjs (at least 4.5:1, light and dark). */
+.ks3-glossary-callout { max-width: 62ch; margin: .75rem 0; padding: .75rem 1rem; border: 2px solid var(--ks3-ink); border-radius: .6rem; background: var(--tf-fb, #dbe7fa); color: var(--ks3-ink); font-size: 1.05rem; }
+.ks3 .ks3-glossary-callout a { color: var(--ks3-ink); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Phone: give the glossary diagrams the whole card width so their text stays readable. */
+@media (max-width: 400px) {
+  .ks3 .g-entry { padding-left: 10px; padding-right: 10px; }
+  .ks3 .g-fig:has(.term-big) { max-width: none; padding: 0; }
+}
+
+/* Phones: the owner's rule is that the first card stays on the first screen, so the call-out sits after the Year 7 section there
+   and in the hero only on wider screens (test/ks3-ux-round3a.spec.ts S7, test/ks3-book.spec.ts). */
+.ks3-glossary-narrow { display: block; margin: 1rem 0; }
+.ks3-glossary-wide { display: none; }
+@media (min-width: 700px) {
+  .ks3-glossary-wide { display: block; max-width: none; margin: .5rem 0; padding: .4rem .8rem; font-size: .95rem; }
+  .ks3-glossary-narrow { display: none; }
+}
