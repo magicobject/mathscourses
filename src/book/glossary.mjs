@@ -218,8 +218,8 @@ export const GLOSSARY = [
   {
     id: 'significant-figure', term: 'Significant figure (s.f.)', strand: 'n', level: 'F',
     def: 'The digits of a number that matter, counting from the first digit that is not zero. "To 2 s.f." keeps the first two of them.',
-    example: '4 372 to 2 s.f. is 4 400. 0.003 862 to 2 s.f. is 0.0039.',
-    watch: 'Zeros at the start do not count. Zeros that hold the place value at the end are still needed (4 400, not 44).',
+    example: '4372 to 2 s.f. is 4400. 0.003 862 to 2 s.f. is 0.0039.',
+    watch: 'Zeros at the start do not count. Zeros that hold the place value at the end are still needed (4400, not 44).',
     see: ['decimal-place'],
   },
 
