@@ -2,7 +2,7 @@
 
 Supersedes [entrance-exam-bridge-plan.md](entrance-exam-bridge-plan.md) (draft 1, 27 Nov 2026), which assumed MAT was still running and proposed only a small pilot. The owner's request (18 Dec 2026): work out a course that bridges the gap between A-level and these exams and takes an ordinary student to an extraordinary one.
 
-**Status.** Plan for the owner's decision. Nothing is built. Stage E0 is done (18 Dec 2026): the facts about the tests were read from the providers' own specifications and the universities' pages and are in [step-tmua-syllabus.md](step-tmua-syllabus.md), which **overrides section 2 below wherever they differ**. Remaining open items (Durham, Imperial's own page, how Cambridge combines the two tests) are listed there.
+**Status (19 Dec 2026).** Plan agreed: the owner accepted every recommended default in section 10 (decisions below). Stage E0 is done and stage E1 has started: the book skeleton (`/courses/beyond/`, book id `beyond`) is in the repo as a hidden preview (noindex, unlinked, not in the sitemap) with the topic graph and the first pilot topic. Nothing else is built. Stage E0 is done (18 Dec 2026): the facts about the tests were read from the providers' own specifications and the universities' pages and are in [step-tmua-syllabus.md](step-tmua-syllabus.md), which **overrides section 2 below wherever they differ**. Remaining open items (Durham, Imperial's own page, how Cambridge combines the two tests) are listed there.
 
 ## 1. What changed since draft 1
 
@@ -101,7 +101,7 @@ Authors and checkers follow the model-budget split already agreed: problem desig
 - **"Ordinary to extraordinary" is a promise we cannot keep for any one student.** On the site the course says what it does (trains the habits and the stamina) and never guarantees a result, a grade or an offer.
 - **Size.** About 500 problems. The staged plan lets the owner stop after E1 or E2 and still have a useful product.
 
-## 10. Open questions for the owner
+## 10. Questions for the owner (all answered 19 Dec 2026: every recommended default accepted)
 
 1. **Go-ahead.** Build to the staged plan, starting at E0 now? (Recommended: yes; E0 is cheap and settles the facts.)
 2. **One book or two.** Recommended: one book with a shared core and two tracks (TMUA, STEP), since the habits and logic overlap.
@@ -109,3 +109,5 @@ Authors and checkers follow the model-budget split already agreed: problem desig
 4. **Names.** May the course and page titles name the tests ("STEP", "TMUA") and universities, or use general titles such as "Beyond A-level"? Recommended: general title, tests named in the body.
 5. **Audience tone.** Candid about difficulty and effort, never "genius" talk. Does the owner want any wording that speaks to families (a short section on the Parents page)?
 6. **Tutoring links.** Draft 1 asked whether this should ever point to paid help. This repo never links to the owner's separate site, so the answer should be no.
+
+**Decisions (19 Dec 2026):** (1) go ahead to the staged plan; (2) one book, id `beyond`, with a shared core and two tracks; (3) past papers named in plain text only, never linked; (4) general titles ("Beyond A-level"), the tests named only in the body; (5) candid tone, no "genius" talk, no promise of a grade or offer, and no families section for now; (6) no links to paid help.
