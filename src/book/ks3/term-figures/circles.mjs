@@ -11,7 +11,7 @@ export const CIRCLE_FIGURES = {
     dot(...C, 6, 'fi'), text(154, 146, 'centre', 'sm'), text(160, 192, 'the edge is always the same distance away', 'sm')),
 
   circumference: figure('A circle with its whole edge drawn thick, going all the way round',
-    circle(...C, R, 'fb'), circle(...C, R, 'bold s-hl'), text(...C, 'circumference', 'lg c-hl'), text(160, 192, 'the distance all the way round', 'sm')),
+    circle(...C, R, 'fb'), circle(...C, R, 'bold s-hl'), text(...C, 'circumference', 'lg c-hl'), text(160, 192, 'the edge all the way round', 'sm')),
 
   radius: figure('A circle with a line from its centre to its edge',
     circle(...C, R, 'fb'), line(...C, ...pt(...C, R, 25), 's-hl bold'), dot(...C, 6, 'fi'), text(190, 112, 'radius', 'lg c-hl'),
