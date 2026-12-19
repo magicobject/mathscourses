@@ -28,8 +28,8 @@ const criticalRegion = poissonRegion({
   decorate: (c) => {
     c.arrow(FIRST_IN_REGION - 0.4, 0.075, LAST_BAR + 0.4, 0.075, { both: true, cls: 'line-red' });
     c.text((FIRST_IN_REGION + LAST_BAR) / 2, 0.075, 'critical region', { cls: 'hi', dy: -12 });
-    c.pixelText(160, 14, 'results that lead to rejecting H_0', { cls: 'nv' });
-    c.pixelText(160, 32, 'are very unlikely if H_0 is true', { cls: 'nv' });
+    c.pixelText(160, 16, 'results that lead to rejecting H_0', { cls: 'nv' });
+    c.pixelText(160, 37, 'are very unlikely if H_0 is true', { cls: 'nv' });
   },
 });
 
@@ -41,7 +41,7 @@ const criticalValue = poissonRegion({
     c.text(LAST_BAR + 0.6, 0.145, 'critical value:', { cls: 'hi', anchor: 'end', dy: -4 });
     c.text(LAST_BAR + 0.6, 0.145, 'first value inside', { cls: 'hi', anchor: 'end', dy: 14 });
     c.seg(FIRST_IN_REGION - 0.5, 0, FIRST_IN_REGION - 0.5, 0.05, 'guide');
-    c.pixelText(160, 14, 'the edge of the critical region', { cls: 'nv' });
+    c.pixelText(160, 16, 'the edge of the critical region', { cls: 'nv' });
   },
 });
 
@@ -51,24 +51,24 @@ const actualSignificanceLevel = poissonRegion({
   decorate: (c) => {
     c.seg(FIRST_IN_REGION - 0.45, 0.04, LAST_BAR + 0.45, 0.04, 'line-red');
     c.text((FIRST_IN_REGION + LAST_BAR) / 2, 0.04, 'add these bars', { cls: 'hi', dy: -10 });
-    c.pixelText(160, 14, 'actual significance level =', { cls: 'nv' });
-    c.pixelText(160, 32, 'total probability of the hatched bars', { cls: 'nv' });
+    c.pixelText(160, 16, 'actual significance level =', { cls: 'nv' });
+    c.pixelText(160, 37, 'total probability of the hatched bars', { cls: 'nv' });
   },
 });
 
 // ---------- a p-value, on a normal curve ----------
 const pValue = (() => {
   const observed = 1.7;
-  const c = canvas({ id: 'tf-p-value', height: 222, x: [-3.4, 3.4], y: [0, 0.46], pad: { left: 14, bottom: 52, top: 56 } });
+  const c = canvas({ id: 'tf-p-value', height: 232, x: [-3.4, 3.4], y: [0, 0.46], pad: { left: 14, bottom: 62, top: 56 } });
   c.fill((x) => normalPdf(x), observed, 3.4);
   c.path((x) => normalPdf(x));
-  c.axisX({ ticks: [[0, 'H_0 value'], [observed, 'observed']], name: 'test statistic', nameGap: 40 });
+  c.axisX({ ticks: [[0, 'H_0 value'], [observed, 'observed']], name: 'test statistic', nameGap: 50 });
   c.seg(observed, 0, observed, normalPdf(observed), 'guide');
   c.arrow(2.8, 0.19, 2.05, 0.05, { cls: 'line-red' });
   c.text(3.3, 0.32, 'p-value:', { cls: 'hi', anchor: 'end' });
   c.text(3.3, 0.245, 'this area', { cls: 'hi', anchor: 'end' });
-  c.pixelText(160, 14, 'if H_0 is true, how likely is a result', { cls: 'nv' });
-  c.pixelText(160, 32, 'at least this extreme?', { cls: 'nv' });
+  c.pixelText(160, 16, 'if H_0 is true, how likely is a result', { cls: 'nv' });
+  c.pixelText(160, 37, 'at least this extreme?', { cls: 'nv' });
   return c.done('A bell-shaped curve for the test statistic when the null hypothesis is true, with a dashed line at the observed value and the area under the curve beyond it hatched. An arrow labels that hatched tail area as the p-value.');
 })();
 
@@ -95,8 +95,8 @@ const typeIError = twoCurves({
     after: (c) => {
       c.arrow(2.9, 0.105, 2.0, 0.015, { cls: 'line-red' });
       c.text(2.9, 0.13, alpha, { cls: 'hi big halo' });
-      c.pixelText(160, 14, 'Type I error: reject H_0', { cls: 'hi' });
-      c.pixelText(160, 32, 'although H_0 is true', { cls: 'hi' });
+      c.pixelText(160, 16, 'Type I error: reject H_0', { cls: 'hi' });
+      c.pixelText(160, 37, 'although H_0 is true', { cls: 'hi' });
     },
   },
 });
@@ -107,8 +107,8 @@ const typeIIError = twoCurves({
     before: (c) => c.fill((x) => normalPdf(x, ALTERNATIVE_MEAN, 1), -2, CRITICAL_Z, { kind: 'b' }),
     after: (c) => {
       c.text(1.05, 0.03, beta, { cls: 'hi big halo' });
-      c.pixelText(160, 14, 'Type II error: do not reject H_0', { cls: 'hi' });
-      c.pixelText(160, 32, 'although H_0 is false', { cls: 'hi' });
+      c.pixelText(160, 16, 'Type II error: do not reject H_0', { cls: 'hi' });
+      c.pixelText(160, 37, 'although H_0 is false', { cls: 'hi' });
     },
   },
 });
@@ -119,8 +119,8 @@ const powerOfATest = twoCurves({
     before: (c) => c.fill((x) => normalPdf(x, ALTERNATIVE_MEAN, 1), CRITICAL_Z, 6.2),
     after: (c) => {
       c.text(3.0, 0.09, 'power', { cls: 'hi big halo' });
-      c.pixelText(160, 14, 'power: reject H_0', { cls: 'hi' });
-      c.pixelText(160, 32, 'when H_0 is false', { cls: 'hi' });
+      c.pixelText(160, 16, 'power: reject H_0', { cls: 'hi' });
+      c.pixelText(160, 37, 'when H_0 is false', { cls: 'hi' });
     },
   },
 });
@@ -128,8 +128,8 @@ const powerOfATest = twoCurves({
 // ---------- the power function ----------
 const POWER_SPREAD = 0.75;
 const powerAt = (shift) => 1 - normalCdf(CRITICAL_Z - shift / POWER_SPREAD);
-function powerCurve({ id, ariaLabel, decorate, top = 58 }) {
-  const c = canvas({ id, height: 238, x: [-1.2, 3.6], y: [0, 1.1], pad: { left: 40, bottom: 58, top } });
+function powerCurve({ id, ariaLabel, decorate, top = 68 }) {
+  const c = canvas({ id, height: 248, x: [-1.2, 3.6], y: [0, 1.1], pad: { left: 40, bottom: 58, top } });
   c.path(powerAt, { from: -1.2, to: 3.6 });
   c.axisX({ ticks: [[0, 'H_0 value']], name: 'true value of the parameter', nameGap: 44 });
   c.axisY({ name: 'P(reject H_0)', ticks: [[0, '0'], [1, '1']] });
@@ -146,9 +146,9 @@ const powerFunction = powerCurve({
     c.seg(-1.2, powerAt(at), at, powerAt(at), 'guide');
     c.dot(at, powerAt(at));
     c.text(at + 0.1, 0.42, 'power at that', { cls: 'hi', anchor: 'start' });
-    c.text(at + 0.1, 0.28, 'true value', { cls: 'hi', anchor: 'start' });
-    c.pixelText(170, 14, 'the power of the test for every', { cls: 'nv' });
-    c.pixelText(170, 32, 'possible true value', { cls: 'nv' });
+    c.text(at + 0.1, 0.42, 'true value', { cls: 'hi', anchor: 'start', dy: 20 });
+    c.pixelText(160, 16, 'the power of the test for every', { cls: 'nv' });
+    c.pixelText(160, 37, 'possible true value', { cls: 'nv' });
   },
 });
 const sizeOfATest = powerCurve({
@@ -158,11 +158,11 @@ const sizeOfATest = powerCurve({
     c.seg(0, 0, 0, powerAt(0), 'guide');
     c.seg(-1.2, powerAt(0), 0, powerAt(0), 'guide');
     c.dot(0, powerAt(0));
-    c.arrow(1.45, 0.2, 0.2, 0.07, { cls: 'line-red' });
-    c.text(1.55, 0.27, 'size = P(reject H_0)', { cls: 'hi', anchor: 'start' });
-    c.text(1.55, 0.14, 'when H_0 is true', { cls: 'hi', anchor: 'start' });
-    c.pixelText(170, 14, 'size: the curve at the', { cls: 'nv' });
-    c.pixelText(170, 32, 'value in the null hypothesis', { cls: 'nv' });
+    c.arrow(1.4, 0.17, 0.2, 0.07, { cls: 'line-red' });
+    c.text(1.55, 0.40, 'size = P(reject H_0)', { cls: 'hi', anchor: 'start' });
+    c.text(1.55, 0.40, 'when H_0 is true', { cls: 'hi', anchor: 'start', dy: 21 });
+    c.pixelText(160, 16, 'size: the curve at the', { cls: 'nv' });
+    c.pixelText(160, 37, 'value in the null hypothesis', { cls: 'nv' });
   },
 });
 
@@ -179,8 +179,8 @@ const chiSquaredStatistic = (() => {
   c.text(11.8, 0.125, 'reject H_0', { cls: 'hi', anchor: 'middle' });
   c.arrow(13.4, 0.065, 12.3, 0.008, { cls: 'line-red' });
   c.text(13.4, 0.065, '5%', { cls: 'hi', dy: -6 });
-  c.pixelText(170, 14, 'X^2 measures how far the data are', { cls: 'nv' });
-  c.pixelText(170, 32, 'from what H_0 predicts', { cls: 'nv' });
+  c.pixelText(160, 16, 'X^2 measures how far the data are', { cls: 'nv' });
+  c.pixelText(160, 37, 'from what H_0 predicts', { cls: 'nv' });
   return c.done('A curve for the chi-squared statistic that starts at zero, rises to a peak close to the left and then tails off to the right; it is skewed and never goes below zero. Its right-hand tail beyond a marked critical value is hatched as the rejection region.');
 })();
 
@@ -208,8 +208,8 @@ const fDistribution = (() => {
   c.text(3.9, 0.20, 'reject H_0', { cls: 'hi' });
   c.arrow(5.4, 0.1, 4.5, 0.012, { cls: 'line-red' });
   c.text(5.4, 0.1, '5%', { cls: 'hi', dy: -6 });
-  c.pixelText(170, 14, 'the ratio of two variance estimates:', { cls: 'nv' });
-  c.pixelText(170, 32, 'close to 1 if the variances are equal', { cls: 'nv' });
+  c.pixelText(160, 16, 'the ratio of two variance estimates:', { cls: 'nv' });
+  c.pixelText(160, 37, 'close to 1 if the variances are equal', { cls: 'nv' });
   return c.done('A curve for the F distribution that starts at zero, rises to a peak near the left and tails off slowly to the right, never going below zero. Its right-hand tail beyond a marked critical value is hatched as the rejection region.');
 })();
 
@@ -232,8 +232,8 @@ const contingencyTable = (() => {
   const grandTotal = rowTotals[0] + rowTotals[1];
   const c = canvas({ id: 'tf-contingency-table', height: 228, x: [0, 320], y: [0, 228], pad: { left: 0, right: 0, top: 0, bottom: 0 } });
   const { cell } = tableCells(c, { left: 20, top: 54, cellWidth: 56, cellHeight: 34 });
-  c.pixelText(160, 18, 'each person counted once,', { cls: 'nv' });
-  c.pixelText(160, 36, 'sorted two ways at once', { cls: 'nv' });
+  c.pixelText(160, 16, 'each person counted once,', { cls: 'nv' });
+  c.pixelText(160, 37, 'sorted two ways at once', { cls: 'nv' });
   ['walk', 'bus', 'car', 'total'].forEach((name, j) => cell(j + 1, 0, name, { look: 'tf-wash', cls: 'small nv' }));
   ['Year 7', 'Year 11', 'total'].forEach((name, i) => cell(0, i + 1, name, { look: 'tf-wash', cls: 'small nv' }));
   counts.forEach((row, i) => row.forEach((count, j) => cell(j + 1, i + 1, String(count), { look: 'tf-box-hi', cls: 'big' })));
@@ -252,8 +252,8 @@ const degreesOfFreedom = (() => {
   const freeColumns = dataColumns - 1;
   const c = canvas({ id: 'tf-degrees-of-freedom', height: 244, x: [0, 320], y: [0, 244], pad: { left: 0, right: 0, top: 0, bottom: 0 } });
   const { cell } = tableCells(c, { left: 40, top: 54, cellWidth: 48, cellHeight: 32 });
-  c.pixelText(160, 18, 'the totals are fixed, so only', { cls: 'nv' });
-  c.pixelText(160, 36, 'the shaded cells can be chosen freely', { cls: 'nv' });
+  c.pixelText(160, 16, 'the totals are fixed, so only', { cls: 'nv' });
+  c.pixelText(160, 37, 'the shaded cells can be chosen freely', { cls: 'nv' });
   for (let row = 0; row <= dataRows; row += 1) {
     for (let column = 0; column <= dataColumns; column += 1) {
       const isTotal = row === dataRows || column === dataColumns;
@@ -281,7 +281,7 @@ const expectedFrequency = (() => {
   cell(1, 3, '', {});
   cell(3, 3, '', {});
   cell(4, 3, 'N', { look: 'tf-box-hi', cls: 'big' });
-  c.pixelText(160, 18, 'the expected count in one cell', { cls: 'nv' });
+  c.pixelText(160, 16, 'the expected count in one cell', { cls: 'nv' });
   c.pixelText(160, 198, `E = R ${times} C ${divide} N`, { cls: 'hi big' });
   c.pixelText(160, 220, 'R: its row total     C: its column total', { cls: 'small' });
   c.pixelText(160, 238, 'N: the grand total of all the counts', { cls: 'small' });
@@ -301,7 +301,7 @@ const association = (() => {
       c.raw(`<rect class="tf-bar" x="${barLeft + barWidth * share}" y="${y}" width="${barWidth * (1 - share)}" height="30"/>`);
     });
   };
-  block('no association: same split', 14, [['Group A', 0.4], ['Group B', 0.4]]);
+  block('no association: same split', 18, [['Group A', 0.4], ['Group B', 0.4]]);
   block('association: split depends on group', 150, [['Group A', 0.2], ['Group B', 0.65]]);
   c.pixelText(188, 122, 'hatched = one answer, plain = the other', { cls: 'small' });
   return c.done('Two pairs of horizontal bars, each bar split into a hatched part and a plain part. In the upper pair both bars are split in the same proportions, which is no association; in the lower pair the two bars are split differently, which is an association.');
@@ -333,7 +333,7 @@ const signTest = (() => {
     c.text(value, 0.35, value > median ? '+' : minus, { cls: 'big nv', dy: -14 });
   });
   c.pixelText(160, 160, `+ above the median,  ${minus} below it`, { cls: 'nv' });
-  c.pixelText(160, 14, 'the test only counts the signs', { cls: 'nv' });
+  c.pixelText(160, 16, 'the test only counts the signs', { cls: 'nv' });
   return c.done('Eight dots on a number line, each with a plus or a minus sign above it according to whether it lies to the right or the left of a dashed vertical line marking the median in the null hypothesis. Only the signs are used by the test.');
 })();
 
@@ -348,8 +348,8 @@ const wilcoxonSignedRank = (() => {
     c.text(-3.4, row, String(i + 1), { cls: 'hi big', anchor: 'middle', dx: -20, dy: 5 });
   });
   c.pixelText(14, 44, 'rank', { cls: 'hi small', anchor: 'start' });
-  c.pixelText(180, 14, 'rank the gaps from the median', { cls: 'nv' });
-  c.pixelText(180, 31, 'by size, ignoring the signs', { cls: 'nv' });
+  c.pixelText(160, 16, 'rank the gaps from the median', { cls: 'nv' });
+  c.pixelText(160, 37, 'by size, ignoring the signs', { cls: 'nv' });
   c.axisX({ ticks: [[0, 'median in H_0']], name: '', nameGap: 40 });
   c.pixelDot(64, 242);
   c.pixelText(76, 247, 'above median', { cls: 'small', anchor: 'start' });
@@ -368,8 +368,8 @@ const rankSumTest = (() => {
     if (group === 0) c.dot(value, 0.35); else c.square(value, 0.35, { open: true });
     c.text(value, 0.35, String(i + 1), { cls: 'hi big', dy: -14 });
   });
-  c.pixelText(160, 14, 'both samples ranked together', { cls: 'nv' });
-  c.pixelText(160, 32, 'rank 1 = smallest value overall', { cls: 'small' });
+  c.pixelText(160, 16, 'both samples ranked together', { cls: 'nv' });
+  c.pixelText(160, 37, 'rank 1 = smallest value overall', { cls: 'small' });
   c.pixelDot(76, 166);
   c.pixelText(88, 171, 'first sample', { cls: 'small', anchor: 'start' });
   c.pixelSquare(186, 166, { open: true });
@@ -389,8 +389,8 @@ const rank = (() => {
   });
   c.arrow(5, -0.25, 23, -0.25, { cls: 'line-red' });
   c.text(14, -0.25, 'smaller to larger', { cls: 'small hi', dy: 22 });
-  c.pixelText(160, 14, 'rank = place in the order', { cls: 'nv' });
-  c.pixelText(160, 32, 'smallest value gets rank 1', { cls: 'small' });
+  c.pixelText(160, 16, 'rank = place in the order', { cls: 'nv' });
+  c.pixelText(160, 37, 'smallest value gets rank 1', { cls: 'small' });
   return c.done('Five values marked as dots on a number line with each value written beneath its dot and its rank above, numbered from the smallest value upwards, with an arrow beneath pointing from smaller to larger.');
 })();
 
@@ -403,8 +403,8 @@ const tiedRanks = (() => {
     c.text(value, 0.3, ranks.length === 3 ? '3 each' : ranks[0], { cls: 'hi big', dy: -(14 + (count - 1) * 0.14 * 130) });
     c.text(value, 0.3, String(value), { cls: 'small', dy: 28 });
   });
-  c.pixelText(160, 14, 'equal values share their places', { cls: 'nv' });
-  c.pixelText(160, 32, 'and each gets the mean rank', { cls: 'nv' });
+  c.pixelText(160, 16, 'equal values share their places', { cls: 'nv' });
+  c.pixelText(160, 37, 'and each gets the mean rank', { cls: 'nv' });
   c.pixelText(160, 196, 'places 2, 3 and 4 shared: mean is 3', { cls: 'small hi' });
   return c.done('Five values on a number line, where three of them are equal and are drawn as a stack of dots at one position. The single values have their own ranks written above them, and the stack has one shared rank written above it.');
 })();
@@ -441,8 +441,8 @@ const pairedSample = (() => {
     c.dot(value, row);
     c.square(after[i], row, { open: true });
   });
-  c.pixelText(170, 14, 'each value is linked to one other:', { cls: 'nv' });
-  c.pixelText(170, 32, 'the same subject, measured twice', { cls: 'nv' });
+  c.pixelText(160, 16, 'each value is linked to one other:', { cls: 'nv' });
+  c.pixelText(160, 37, 'the same subject, measured twice', { cls: 'nv' });
   return c.done('Five rows, each with a filled dot and an open square joined by a line, showing the first and second measurement on the same subject. The linking lines make the pairs clear; the differences along each line are what a paired test analyses.');
 })();
 
@@ -461,8 +461,8 @@ const twoSampleTest = (() => {
   strip(second, 2.2, true);
   c.text(3.7, 4.4, 'sample 1', { cls: 'small nv', anchor: 'start', dy: -18 });
   c.text(3.7, 2.2, 'sample 2', { cls: 'small nv', anchor: 'start', dy: -18 });
-  c.pixelText(170, 14, 'two separate samples, with no link', { cls: 'nv' });
-  c.pixelText(170, 32, 'between values (red mark = sample mean)', { cls: 'small' });
+  c.pixelText(160, 16, 'two separate samples, with no link', { cls: 'nv' });
+  c.pixelText(160, 37, 'between values (red mark = sample mean)', { cls: 'small' });
   return c.done('Two rows of values on the same scale, six filled dots for the first sample and eight open squares for the second, with no lines joining them. A short red mark across each row shows the mean of that sample, and the test asks whether the two means really differ.');
 })();
 
@@ -478,7 +478,7 @@ const classBoundary = (() => {
   c.text(11.7, 0.7, 'class 1', { cls: 'nv small' });
   c.text(17.2, 0.7, 'class 2', { cls: 'nv small' });
   c.pixelText(160, 188, 'half a unit past the last value in a class', { cls: 'small hi' });
-  c.pixelText(160, 14, 'values rounded to whole numbers', { cls: 'nv' });
+  c.pixelText(160, 16, 'values rounded to whole numbers', { cls: 'nv' });
   return c.done('A number line with dots at the whole numbers, divided into two classes by an upright red line placed halfway between two neighbouring whole numbers. The line is labelled as the class boundary, half a unit beyond the last value of the first class.');
 })();
 
@@ -494,7 +494,7 @@ const openClass = (() => {
   c.text(80, 0.65, 'no upper limit', { cls: 'small hi', anchor: 'end', dy: -12 });
   c.text(42.5, 0.65, 'closed classes', { cls: 'small nv', dy: -12 });
   edges.forEach((edge) => c.text(edge, 0.4, String(edge), { cls: 'small', dy: 22 }));
-  c.pixelText(160, 14, 'open classes have no limit at one end', { cls: 'nv' });
+  c.pixelText(160, 16, 'open classes have no limit at one end', { cls: 'nv' });
   c.pixelText(160, 176, 'they catch every value out in the tails', { cls: 'small' });
   return c.done('A number line cut by four upright marks into three closed classes in the middle, with a red arrow running off each end of the line to show an open class at each end that has no limit on its outer side.');
 })();

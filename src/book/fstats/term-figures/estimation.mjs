@@ -81,8 +81,8 @@ const bias = (() => {
   c.seg(gap, 0, gap, 0.42, 'guide');
   c.arrow(0, 0.2, gap, 0.2, { both: true, cls: 'line-red' });
   c.text(gap / 2, 0.2, 'bias', { cls: 'hi big halo', dy: -9 });
-  c.pixelText(160, 14, 'the estimator is centred', { cls: 'nv' });
-  c.pixelText(160, 32, `away from the true ${theta}`, { cls: 'nv' });
+  c.pixelText(160, 16, 'the estimator is centred', { cls: 'nv' });
+  c.pixelText(160, 37, `away from the true ${theta}`, { cls: 'nv' });
   return c.done('A bell-shaped curve for the values an estimator takes, drawn dashed, with a dashed line at the true value of the parameter and another at the mean of the curve. A red double arrow between the two lines is the bias.');
 })();
 
@@ -93,8 +93,8 @@ const unbiased = (() => {
   c.axisX({ ticks: [[0, `E(T) = ${theta}`]], name: 'value of the estimator', nameGap: 40 });
   c.seg(0, 0, 0, 0.45, 'guide');
   c.dot(0, normalPdf(0));
-  c.pixelText(160, 14, 'centred on the true value:', { cls: 'nv' });
-  c.pixelText(160, 32, 'no bias', { cls: 'hi' });
+  c.pixelText(160, 16, 'centred on the true value:', { cls: 'nv' });
+  c.pixelText(160, 37, 'no bias', { cls: 'hi' });
   return c.done('A bell-shaped curve for the values an estimator takes, with a dashed line at its centre. The centre is labelled as equal to the true value of the parameter, so the estimator is not pulled to one side.');
 })();
 
@@ -130,8 +130,8 @@ const confidenceLevel = (() => {
   c.text(0, 0.13, 'c %', { cls: 'hi big halo' });
   c.text(-2.75, 0.07, 'tail', { cls: 'small' });
   c.text(2.75, 0.07, 'tail', { cls: 'small' });
-  c.pixelText(160, 14, 'the confidence level is the', { cls: 'nv' });
-  c.pixelText(160, 32, 'central area between the limits', { cls: 'nv' });
+  c.pixelText(160, 16, 'the confidence level is the', { cls: 'nv' });
+  c.pixelText(160, 37, 'central area between the limits', { cls: 'nv' });
   return c.done('A bell-shaped curve for the sample mean with its central part, between two marked limits either side of the middle, hatched and labelled as the confidence level percentage. The two small unshaded tails beyond the limits are marked.');
 })();
 

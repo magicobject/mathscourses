@@ -40,8 +40,8 @@ const probabilityDensityFunction = (() => {
   c.axisY({ name: 'f(x)' });
   c.seg(a, 0, a, hump(a), 'guide');
   c.seg(b, 0, b, hump(b), 'guide');
-  c.pixelText(170, 14, 'shaded area = P(a < X < b)', { cls: 'hi' });
-  c.pixelText(170, 33, 'whole area under the curve = 1', { cls: 'nv' });
+  c.pixelText(160, 16, 'shaded area = P(a < X < b)', { cls: 'hi' });
+  c.pixelText(160, 37, 'whole area under the curve = 1', { cls: 'nv' });
   return c.done('A smooth hump-shaped curve above a number line, the probability density function. The region under it between two marked values a and b is hatched, and the labels say that this area is the probability and that the whole area is one.');
 })();
 
@@ -54,8 +54,8 @@ const modeOfDensity = (() => {
   c.seg(mode, 0, mode, lopsided(mode), 'guide');
   c.seg(mode - 0.2, lopsided(mode), mode + 0.2, lopsided(mode), 'line-red');
   c.dot(mode, lopsided(mode));
-  c.pixelText(160, 14, 'highest point of the curve', { cls: 'nv' });
-  c.pixelText(160, 32, 'gradient 0 there', { cls: 'hi' });
+  c.pixelText(160, 16, 'highest point of the curve', { cls: 'nv' });
+  c.pixelText(160, 37, 'gradient 0 there', { cls: 'hi' });
   return c.done('A lopsided hump-shaped density curve with its highest point marked by a dot, a short flat red line touching the curve at that point to show that the gradient is zero, and a dashed line dropping from the dot to the x axis where the mode is read.');
 })();
 
@@ -99,8 +99,8 @@ const quartile = (() => {
     const middle = (from + to) / 2;
     c.text(middle, hump(middle) * 0.4, '25%', { cls: 'hi small halo' });
   });
-  c.pixelText(170, 14, 'the three quartiles split the area', { cls: 'nv' });
-  c.pixelText(170, 32, 'into four equal quarters', { cls: 'nv' });
+  c.pixelText(160, 16, 'the three quartiles split the area', { cls: 'nv' });
+  c.pixelText(160, 37, 'into four equal quarters', { cls: 'nv' });
   return c.done('A hump-shaped density curve with three dashed vertical lines, the lower quartile, the median and the upper quartile, dividing the area under the curve into four parts, each labelled as a quarter of the probability; alternate parts are hatched.');
 })();
 
@@ -117,8 +117,8 @@ const percentile = (() => {
   c.arrow(0.05, target + 0.04, at - 0.04, target + 0.04, { cls: 'line-red' });
   c.dot(at, target);
   c.text(at + 0.07, 0.3, 'pth percentile', { cls: 'hi', anchor: 'start' });
-  c.pixelText(160, 14, 'read across from p/100,', { cls: 'nv' });
-  c.pixelText(160, 31, 'then down to the value', { cls: 'nv' });
+  c.pixelText(160, 16, 'read across from p/100,', { cls: 'nv' });
+  c.pixelText(160, 37, 'then down to the value', { cls: 'nv' });
   return c.done('The cumulative distribution curve rising from nothing up to certainty. A dashed line runs across from a chosen probability on the vertical axis to the curve and then down to the horizontal axis, where the percentile is read.');
 })();
 
@@ -133,7 +133,7 @@ const expectationContinuous = (() => {
   c.raw(`<polygon class="tf-fulcrum" points="${px.toFixed(1)},${py + 1} ${(px - 10).toFixed(1)},${py + 17} ${(px + 10).toFixed(1)},${py + 17}"/>`);
   c.seg(mean, 0, mean, 2.0, 'guide');
   c.text(mean - 0.04, 2.02, 'E(X): the mean,', { cls: 'hi', anchor: 'end' });
-  c.text(mean - 0.04, 1.76, 'where it balances', { cls: 'hi', anchor: 'end' });
+  c.text(mean - 0.04, 2.02, 'where it balances', { cls: 'hi', anchor: 'end', dy: 20 });
   return c.done('A lopsided density curve with its area hatched, resting on a small triangle placed at the mean on the horizontal axis, as if the shape would balance there, with a dashed line from the triangle up through the shape.');
 })();
 
@@ -160,7 +160,7 @@ const standardDeviation = (() => {
   c.arrow(0, 0.2, -1, 0.2, { cls: 'line-red' });
   c.text(0.5, 0.2, sigma, { cls: 'hi big', dy: -9 });
   c.text(-0.5, 0.2, sigma, { cls: 'hi big', dy: -9 });
-  c.pixelText(160, 14, 'one standard deviation either side', { cls: 'nv' });
+  c.pixelText(160, 16, 'one standard deviation either side', { cls: 'nv' });
   return c.done('A bell-shaped curve with a dashed line at the mean and two more at equal distances either side. Red arrows from the mean to each side line are labelled with the Greek letter sigma, the standard deviation, and dots mark the points on the curve above them.');
 })();
 
@@ -194,7 +194,7 @@ const continuousUniform = (() => {
   c.seg(b, 0, 7.4, 0, 'curve');
   c.axisX({ ticks: [[a, 'a'], [cLow, 'c'], [dHigh, 'd'], [b, 'b']], name: 'value of X', nameGap: 40 });
   c.axisY({ name: 'f(x)' });
-  c.pixelText(170, 14, 'flat: every value equally dense', { cls: 'nv' });
+  c.pixelText(160, 16, 'flat: every value equally dense', { cls: 'nv' });
   c.text(4, 0.29, 'height = 1/(b' + minus + 'a)', { cls: 'nv' });
   c.text(4, 0.36, 'shaded area = P(c < X < d)', { cls: 'hi' });
   return c.done('A flat-topped rectangular density: zero outside an interval from a to b and constant across it, with its height marked on the vertical axis as one over the width. Part of the rectangle between two values c and d is hatched as a probability.');
@@ -208,7 +208,7 @@ const exponentialDistribution = (() => {
   c.axisX({ ticks: [[0, '0'], [t, 't']], name: 'time until the next event', nameGap: 42 });
   c.axisY({ name: 'f(x)' });
   c.seg(t, 0, t, exponentialPdf(t, 1), 'guide');
-  c.pixelText(160, 14, `f(x) = ${lambda}e^(${minus}${lambda}x)`, { cls: 'nv big' });
+  c.pixelText(160, 20, `f(x) = ${lambda}e^(${minus}${lambda}x)`, { cls: 'nv big' });
   c.pixelText(236, 130, 'P(wait longer', { cls: 'hi small' });
   c.pixelText(236, 147, 'than t)', { cls: 'hi small' });
   return c.done('A curve that starts at its highest point and falls away smoothly towards the axis, the density of the time until an event. The area under it to the right of a marked time t is hatched as the chance of waiting longer than t.');
@@ -228,22 +228,22 @@ const rateParameter = (() => {
 const lackOfMemory = (() => {
   const s = 1.6;
   const waitAhead = 1.4;
-  const top = canvas({ id: 'tf-lack-of-memory-1', height: 176, x: [-0.2, 5.2], y: [0, 1.3], pad: { left: 40, top: 28, bottom: 44 } });
+  const top = canvas({ id: 'tf-lack-of-memory-1', height: 188, x: [-0.2, 5.2], y: [0, 1.3], pad: { left: 40, top: 28, bottom: 56 } });
   top.fill((x) => exponentialPdf(x, 1), s, 5);
   top.path((x) => exponentialPdf(x, 1), { from: 0, to: 5 });
-  top.axisX({ ticks: [[0, '0'], [s, 's'], [s + waitAhead, 's + t']], name: 'time from the start', nameGap: 36 });
-  top.pixelText(180, 14, 'already waited s without an event', { cls: 'nv' });
+  top.axisX({ ticks: [[0, '0'], [s, 's'], [s + waitAhead, 's + t']], name: 'time from the start', nameGap: 46 });
+  top.pixelText(160, 16, 'already waited s without an event', { cls: 'nv' });
   top.seg(s, 0, s, exponentialPdf(s, 1), 'guide');
   top.seg(s + waitAhead, 0, s + waitAhead, exponentialPdf(s + waitAhead, 1), 'guide');
-  const bottom = canvas({ id: 'tf-lack-of-memory-2', height: 176, x: [-0.2, 5.2], y: [0, 1.3], pad: { left: 40, top: 28, bottom: 44 } });
+  const bottom = canvas({ id: 'tf-lack-of-memory-2', height: 188, x: [-0.2, 5.2], y: [0, 1.3], pad: { left: 40, top: 28, bottom: 56 } });
   bottom.fill((x) => exponentialPdf(x, 1), 0, 3.4, { kind: 'b' });
   bottom.path((x) => exponentialPdf(x, 1), { from: 0, to: 3.4 });
-  bottom.axisX({ ticks: [[0, '0'], [waitAhead, 't']], name: 'time still to wait, from s', nameGap: 36 });
+  bottom.axisX({ ticks: [[0, '0'], [waitAhead, 't']], name: 'time still to wait, from s', nameGap: 46 });
   bottom.seg(waitAhead, 0, waitAhead, exponentialPdf(waitAhead, 1), 'guide');
-  bottom.pixelText(180, 14, 'the wait ahead: the same curve again', { cls: 'hi' });
+  bottom.pixelText(160, 16, 'the wait ahead: the same curve again', { cls: 'hi' });
   return compose({
-    height: 354,
-    placed: [{ canvas: top }, { canvas: bottom, dy: 178 }],
+    height: 378,
+    placed: [{ canvas: top }, { canvas: bottom, dy: 190 }],
     ariaLabel: 'Two copies of the same falling exponential curve. The upper one is drawn from time zero with the part after a time s hatched. The lower one starts again at s and shows the time still to wait, on the same scale with a time t marked, and it has exactly the same shape as the first, so the time already waited makes no difference.',
   });
 })();
@@ -258,8 +258,8 @@ const linearCoding = (() => {
   c.seg(shift, 0, shift, normalPdf(shift, shift, scale), 'guide');
   c.legend([{ cls: 'curve-b', text: 'X' }, { cls: 'curve', text: 'aX + b' }], 16, 14);
   c.arrow(0, 0.1, shift, 0.1, { cls: 'line-red' });
-  c.text(-4, 0.395, 'mean moves', { cls: 'hi small', anchor: 'start' });
-  c.text(-4, 0.345, 'to aE(X)+b', { cls: 'hi small', anchor: 'start' });
+  c.text(-4, 0.40, 'mean moves', { cls: 'hi small', anchor: 'start' });
+  c.text(-4, 0.325, 'to aE(X)+b', { cls: 'hi small', anchor: 'start' });
   c.text(8.9, 0.27, 'a stretches', { cls: 'hi small', anchor: 'end' });
   c.text(8.9, 0.205, 'the spread', { cls: 'hi small', anchor: 'end' });
   return c.done('Two bell-shaped curves. A dashed narrow one for the original variable and a solid wider one, shifted to the right, for the coded variable: a red arrow shows the whole curve moving along by the added constant, and the wider spread shows the effect of multiplying.');
@@ -281,7 +281,7 @@ const linearCombination = (() => {
 const transformation = (() => {
   const h = (x) => x * x;
   const [x0, y0] = [2.1, h(2.1)];
-  const c = canvas({ id: 'tf-transformation-of-a-random-variable', height: 250, x: [0, 3], y: [0, 9.5], pad: { left: 26, right: 14, top: 62, bottom: 52 } });
+  const c = canvas({ id: 'tf-transformation-of-a-random-variable', height: 258, x: [0, 3], y: [0, 9.5], pad: { left: 26, right: 14, top: 70, bottom: 52 } });
   c.axisX({ ticks: [[x0, 'x']], name: 'X', nameGap: 40 });
   c.axisY({ name: 'Y = h(X)', ticks: [[y0, 'y']] });
   c.path(h, { from: 0, to: 3 });
@@ -290,8 +290,8 @@ const transformation = (() => {
   c.rectRegion(c.X(0) + 1, c.Y(0) - 9, c.X(x0) - c.X(0), 9, 'a');
   c.rectRegion(c.X(0) + 1, c.Y(y0), 9, c.Y(0) - c.Y(y0), 'b');
   c.dot(x0, y0);
-  c.pixelText(170, 14, 'Y is at most y exactly when X is', { cls: 'nv' });
-  c.pixelText(170, 32, 'at most the matching x: same probability', { cls: 'nv' });
+  c.pixelText(160, 16, 'Y is at most y exactly when X is', { cls: 'nv' });
+  c.pixelText(160, 37, 'at most the matching x: same probability', { cls: 'nv' });
   return c.done('A rising curve for the function that turns X into Y. A dashed line goes up from a marked x on the horizontal axis to the curve and across to the vertical axis. The stretch of the horizontal axis up to x is hatched one way and the matching stretch of the vertical axis up to y is hatched the other way, showing the two events are the same.');
 })();
 

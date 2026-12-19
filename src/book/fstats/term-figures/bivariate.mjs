@@ -78,7 +78,7 @@ const leastSquaresRegressionLine = (() => {
   c.path(lineAt, { from: 0.3, to: 10, cls: 'curve', samples: 2 });
   for (const [x, y] of DATA) c.dot(x, y, { size: 4 });
   c.legend([{ cls: 'curve', text: 'least squares line' }, { cls: 'guide-red', text: 'residuals (vertical gaps)' }], 14, 14);
-  c.pixelText(170, 232, 'the line that makes the squared gaps smallest', { cls: 'small nv' });
+  c.pixelText(160, 232, 'the line that makes the squared gaps smallest', { cls: 'small nv' });
   return c.done('A scatter diagram of nine points rising from left to right with a straight line drawn through the middle of them. A short dashed red vertical segment joins each point to the line.');
 })();
 
@@ -94,15 +94,15 @@ const residual = (() => {
   }
   c.text(above[0] - 0.3, (above[1] + lineAt(above[0])) / 2, '+', { cls: 'hi big', dy: 5, anchor: 'end' });
   c.text(below[0] + 0.3, (below[1] + lineAt(below[0])) / 2, minus, { cls: 'hi big', dy: 5, anchor: 'start' });
-  c.pixelText(170, 226, '+ point above the line: residual positive', { cls: 'hi small' });
-  c.pixelText(170, 244, `${minus} point below the line: residual negative`, { cls: 'hi small' });
-  c.pixelText(170, 14, 'residual = observed y minus the', { cls: 'nv' });
-  c.pixelText(170, 32, 'value the line predicts (open dot)', { cls: 'nv' });
+  c.pixelText(160, 226, '+ point above the line: residual positive', { cls: 'hi small' });
+  c.pixelText(160, 244, `${minus} point below the line: residual negative`, { cls: 'hi small' });
+  c.pixelText(160, 16, 'residual = observed y minus the', { cls: 'nv' });
+  c.pixelText(160, 37, 'value the line predicts (open dot)', { cls: 'nv' });
   return c.done('A scatter diagram with a straight line through its points. Two of the points have a dashed red vertical segment down or up to an open dot on the line, the value the line predicts there. The point above the line has a positive residual and the point below it a negative one.');
 })();
 
 const residualSumOfSquares = (() => {
-  const c = scatterCanvas({ id: 'tf-residual-sum-of-squares', height: 250, bottom: 58 });
+  const c = scatterCanvas({ id: 'tf-residual-sum-of-squares', height: 272, top: 72, bottom: 58 });
   for (const point of DATA) {
     const side = Math.abs(c.Y(point[1]) - c.Y(lineAt(point[0])));
     const topEdge = Math.min(c.Y(point[1]), c.Y(lineAt(point[0])));
@@ -110,9 +110,9 @@ const residualSumOfSquares = (() => {
   }
   c.path(lineAt, { from: 0.3, to: 10, cls: 'curve', samples: 2 });
   for (const [x, y] of DATA) c.dot(x, y, { size: 3.6 });
-  c.pixelText(170, 14, 'a square on every residual:', { cls: 'nv' });
-  c.pixelText(170, 32, 'the least squares line makes', { cls: 'nv' });
-  c.pixelText(170, 48, 'their total area smallest', { cls: 'nv' });
+  c.pixelText(160, 16, 'a square on every residual:', { cls: 'nv' });
+  c.pixelText(160, 37, 'the least squares line makes', { cls: 'nv' });
+  c.pixelText(160, 58, 'their total area smallest', { cls: 'nv' });
   return c.done('A scatter diagram with a straight line through the points and a hatched square drawn on each vertical gap between a point and the line, whose side is the length of the gap. The total area of the squares is the residual sum of squares.');
 })();
 
@@ -123,7 +123,7 @@ function variablesPicture({ id, focus }) {
   for (const [x, y] of DATA) c.dot(x, y, { size: 3.4 });
   c.path(lineAt, { from: 0.3, to: 10, cls: 'curve-b', samples: 2 });
   c.pixelText(160, 16, focus === 'explanatory' ? 'explanatory variable (x)' : 'response variable (y)', { cls: 'hi big' });
-  c.pixelText(160, 34, focus === 'explanatory' ? 'set or chosen, or thought to affect y' : 'measured, to see how it responds to x', { cls: 'small nv' });
+  c.pixelText(160, 37, focus === 'explanatory' ? 'set or chosen, or thought to affect y' : 'measured, to see how it responds to x', { cls: 'small nv' });
   return c;
 }
 const explanatoryVariable = variablesPicture({ id: 'tf-explanatory-variable', focus: 'explanatory' })
@@ -148,8 +148,8 @@ function predictionPicture({ id, outside, ariaLabel }) {
   const at = outside ? 12.3 : 7.5;
   c.dot(at, predict(at), { open: outside, size: 5 });
   c.seg(at, 0, at, predict(at), 'guide');
-  c.pixelText(170, 14, outside ? 'outside the range of the data:' : 'inside the range of the data:', { cls: 'hi' });
-  c.pixelText(170, 32, outside ? 'extrapolation, not to be trusted' : 'interpolation, usually reliable', { cls: 'hi' });
+  c.pixelText(160, 16, outside ? 'outside the range of the data:' : 'inside the range of the data:', { cls: 'hi' });
+  c.pixelText(160, 37, outside ? 'extrapolation, not to be trusted' : 'interpolation, usually reliable', { cls: 'hi' });
   return c.done(ariaLabel);
 }
 const interpolation = predictionPicture({
@@ -164,7 +164,7 @@ const extrapolation = predictionPicture({
 const sumsOfSquaresAndProducts = (() => {
   const points = [[1.2, 1.6], [2.1, 3.3], [3, 2.4], [4.2, 4.1], [5.1, 5.6], [6.2, 4.8], [7.1, 7.4], [8, 6.9]];
   const { meanX: mx, meanY: my } = leastSquares(points);
-  const c = canvas({ id: 'tf-sums-of-squares-and-products', height: 276, x: [0, 9.2], y: [0, 9.2], pad: { left: 28, right: 14, top: 58, bottom: 40 } });
+  const c = canvas({ id: 'tf-sums-of-squares-and-products', height: 290, x: [0, 9.2], y: [0, 9.2], pad: { left: 28, right: 14, top: 58, bottom: 54 } });
   const marked = points[6];
   c.rectRegion(c.X(mx), c.Y(marked[1]), c.X(marked[0]) - c.X(mx), c.Y(my) - c.Y(marked[1]), 'a', { outline: false });
   c.seg(mx, 0, mx, 9.2, 'guide');
@@ -176,9 +176,9 @@ const sumsOfSquaresAndProducts = (() => {
   c.text(0.6, 0.5, '+', { cls: 'big nv' });
   c.text(0.6, 9.0, minus, { cls: 'big hi' });
   c.text(8.6, 0.5, minus, { cls: 'big hi' });
-  c.pixelText(170, 14, 'each point gives a product of its two gaps', { cls: 'nv' });
-  c.pixelText(170, 32, 'from the means: a plus, or a minus', { cls: 'nv' });
-  c.pixelText(170, 268, 'Sxy adds these products up', { cls: 'small' });
+  c.pixelText(160, 16, 'each point gives a product of its two gaps', { cls: 'nv' });
+  c.pixelText(160, 37, 'from the means: a plus, or a minus', { cls: 'nv' });
+  c.pixelText(160, 282, 'Sxy adds these products up', { cls: 'small' });
   return c.done('A scatter diagram of eight points rising to the right, divided into four quarters by a dashed vertical line at the mean of x and a dashed horizontal line at the mean of y. A plus sign marks the top-right and bottom-left quarters and a minus sign the other two; one point has a hatched rectangle between it and the crossing point, whose sides are its two gaps.');
 })();
 

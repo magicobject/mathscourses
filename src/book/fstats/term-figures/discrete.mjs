@@ -44,7 +44,7 @@ function binomialSpreadPanel({ id, p, n, caption }) {
   const spread = Math.sqrt(n * p * (1 - p));
   c.arrow(n * p - spread, 0.5, n * p + spread, 0.5, { both: true });
   c.seg(n * p, 0, n * p, 0.5, 'guide');
-  c.pixelText(8, 12, caption, { cls: 'nv', anchor: 'start' });
+  c.pixelText(16, 17, caption, { cls: 'nv', anchor: 'start' });
   return c;
 }
 const varianceOfBinomial = compose({
@@ -76,7 +76,7 @@ const rate = (() => {
     for (const at of inUnit) c.dot(at, 0.38);
     c.text(i + 0.5, 0.95, String(inUnit.length), { cls: 'big nv', dy: -6 });
   });
-  c.pixelText(160, 14, 'events in each unit of time', { cls: 'nv' });
+  c.pixelText(160, 16, 'events in each unit of time', { cls: 'nv' });
   return c.done('A time line divided into equal units of time with a dot for each event. The number of events in each unit is written above it; the numbers differ a little but centre on one average, the rate.');
 })();
 
@@ -111,7 +111,7 @@ const geometricDistribution = (() => {
   c.axisX({ ticks: tickList(range(1, 10)), name: 'trial on which the first success comes', nameGap: 44 });
   c.axisY({ name: 'probability' });
   c.text(10.5, 0.24, 'always falling', { cls: 'nv', anchor: 'end' });
-  c.text(10.5, 0.2, 'from the first trial', { cls: 'nv', anchor: 'end' });
+  c.text(10.5, 0.24, 'from the first trial', { cls: 'nv', anchor: 'end', dy: 20 });
   return c.done('Bars for a geometric distribution: the tallest bar is for the first trial and each bar after it is shorter than the one before, in a steady geometric decline.');
 })();
 
@@ -175,7 +175,7 @@ const arrangement = (() => {
     c.raw(`<rect class="tf-box" x="${gx - 14}" y="${gy - 18}" width="122" height="38" rx="6"/>`);
     order.forEach((kind, j) => c.raw(shape(kind, gx + 14 + j * 40, gy)));
   });
-  c.pixelText(160, 18, 'a different order is a different arrangement', { cls: 'nv' });
+  c.pixelText(160, 16, 'a different order is a different arrangement', { cls: 'nv' });
   return c.done('Three different shapes, a filled circle, a square and a triangle, lined up in every possible order, each order in its own box.');
 })();
 
@@ -189,7 +189,7 @@ const selection = (() => {
     c.pixelText(points[i][0], points[i][1] + 5, letter, { cls: 'big' });
   });
   c.pixelText(160, 16, 'each line joins one pair chosen', { cls: 'nv' });
-  c.pixelText(160, 34, 'A to B is the same pair as B to A', { cls: 'nv' });
+  c.pixelText(160, 37, 'A to B is the same pair as B to A', { cls: 'nv' });
   return c.done('Five lettered circles arranged in a ring with a dashed line joining every pair of them. Each line is one possible pair chosen from the five, and the order of the two letters does not matter.');
 })();
 
