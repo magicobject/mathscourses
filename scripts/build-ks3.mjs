@@ -13,6 +13,7 @@ import { expandInline, addQuestionIds, checkClosedAttributes, renderUnlocks, ren
 import { renderLivePrereqs, addStartButton, keepTogether, writeBookPages, writeSearchIndex } from './book-build-lib.mjs';
 import { renderKnowMore, checkExtensionCoverage, expandKnowMore } from './know-more-lib.mjs';
 import { TOPICS as GCSE_TOPICS } from '../src/book/topics.mjs';
+import { loadTermFigures, addTermFigureBlock } from './term-figures-lib.mjs';
 import { loadShell } from './page-shell.mjs';
 import { orderForHub, yearCountText, renderLegend, isCheckUp, compactRanges, countQuestions } from './ks3-hub-lib.mjs';
 
@@ -24,6 +25,7 @@ const units = await loadUnits();
 const graph = await buildUnitGraph(units);
 const glossary = await loadGlossary();
 const glossaryById = new Map(glossary.map((g) => [g.id, g]));
+const termFigures = await loadTermFigures(root, 'src/book/ks3', glossaryById, 'ks3');
 const live = units.filter((u) => u.status === 'live');
 
 // "I want to know more" panels (src/book/ks3/units/<id>/more.mjs, docs/extension-plan.md). A GCSE topic an entry names is
@@ -148,6 +150,7 @@ function renderUnit(u) {
   html = html.replace(/<\/main>\s*$/, () => `<section class="ks3-finish-wrap"><div class="wrap narrow"><aside class="ks3-finish" aria-labelledby="finish-title"><h2 id="finish-title">Finished?</h2><p data-ks3-finish-state data-questions="${questionTotals.total}" data-core="${compactRanges(questionTotals.coreNumbers)}" aria-live="polite"></p><ul class="ks3-finish-links"><li><a href="index.html">Back to the KS3 hub</a></li>${next ? `<li><a href="${next.id}.html">Next unit: ${esc(next.title)}</a></li>` : ''}</ul></aside></div></section>
 </main>`);
   html = expandInline(html, { glossaryById, usage, page: u.id });
+  html = addTermFigureBlock(html, termFigures);
   const leftover = html.match(/\{(frac|term|prereqs|unlocks|words|know-more|m|md|nb)[:}]/);
   if (leftover) throw new Error(`ks3 ${u.id}: unexpanded shorthand ${leftover[0]}`);
   return html;
@@ -272,7 +275,7 @@ const renderToolsPage = () => readFileSync(join(root, `src/pages/courses/${BOOK}
 // The glossary page: every term, so the dotted links in a unit work without JavaScript.
 function renderGlossary() {
   const strands = Object.fromEntries(Object.entries(STRANDS).map(([key, value]) => [key, { short: value.short }]));
-  const { jump, groups, count } = renderGlossaryPage(glossary, usage, graph, strands);
+  const { jump, groups, count } = renderGlossaryPage(glossary, usage, graph, strands, termFigures);
   return `<main class="book ks3 ks3-adult-page" data-book-page="glossary">
 <section class="hero book-hero ks3-unit-hero">
   <div class="wrap" style="grid-template-columns:1fr;">

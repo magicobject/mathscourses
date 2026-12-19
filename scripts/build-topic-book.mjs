@@ -23,6 +23,7 @@ import {
 } from './topic-book-lib.mjs';
 import { buildSearchIndex, renderSearchBox } from './book-search-lib.mjs';
 import { loadShell, renderShell } from './page-shell.mjs';
+import { loadTermFigures, addTermFigureBlock } from './term-figures-lib.mjs';
 
 /**
  * @typedef {object} TopicBookConfig
@@ -111,6 +112,7 @@ export async function buildTopicBook(config) {
   // A term with no glossary page would be lost: the build refuses one.
   checkGlossaryHasAPage(GLOSSARY, pageIds.includes('glossary'), bookNames);
   const glossaryById = new Map(GLOSSARY.map((g) => [g.id, g]));
+  const termFigures = await loadTermFigures(root, dataDir, glossaryById, label);
   if (glossaryById.size !== GLOSSARY.length) throw new Error(`${label} glossary: duplicate term id`);
   for (const g of GLOSSARY) {
     if (!STRANDS[g.strand]) throw new Error(`${label} glossary: "${g.id}" has unknown strand "${g.strand}"`);
@@ -171,6 +173,7 @@ export async function buildTopicBook(config) {
       html = html.replace(closing, (_, tail) => `\n    ${endNote}${tail}`);
     }
     html = expandInline(html, { glossaryById, usage: topic ? usage : undefined, page: topic?.id ?? page.slug });
+    html = addTermFigureBlock(html, termFigures);
     const leftover = html.match(leftoverPattern);
     if (leftover) throw new Error(`${page.slug}: unexpanded shorthand ${leftover[0]}`);
     return html;
@@ -219,7 +222,7 @@ export async function buildTopicBook(config) {
     if (!merged.keyTopic) {
       content = renderBookContent(merged, content);
       if (merged.book === 'glossary') {
-        const { jump, groups, count } = renderGlossaryPage(GLOSSARY, usage, graph, STRANDS, {}, glossaryPatterns);
+        const { jump, groups, count } = renderGlossaryPage(GLOSSARY, usage, graph, STRANDS, termFigures, glossaryPatterns);
         content = content
           .replace('{glossary-jump}', () => jump)
           .replace('{glossary-entries}', () => expandInline(groups, { glossaryById, page: 'glossary' }))
