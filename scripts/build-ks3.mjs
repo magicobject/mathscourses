@@ -95,7 +95,7 @@ function renderHub() {
     <h1>Maths for Years 7 to 9</h1>
     <p class="ks3-lead">A clear, interactive maths course for Key Stage 3, from the end of primary school to the start of GCSE.</p>
     <p class="ks3-note">Your progress stays on this device. Nothing is sent anywhere.</p>
-    <p class="ks3-glossary-callout"><a href="glossary.html">Glossary: all the language you need to know for this course.</a> Read it alongside the course, and tap any dotted word on a page for a quick reminder.</p>
+    <p class="ks3-glossary-callout ks3-glossary-wide"><a href="glossary.html">Glossary: all the language you need to know for this course.</a> Read it alongside the course, and tap any dotted word for a reminder.</p>
     <p class="ks3-start-here">Not sure where to start? Try <a href="y7-ready.html">Ready for Year 7?</a></p>
   </section>
   <nav class="ks3-years" aria-label="Jump to a year">
@@ -103,7 +103,7 @@ function renderHub() {
     <ul>${YEARS.map((y) => `<li class="ks3-y${y}"><a href="#year-${y}">Year ${y}</a></li>`).join('')}</ul>
   </nav>
   ${renderLegend(units)}
-  ${YEARS.map(renderYear).join('\n  ')}
+  ${YEARS.map((y) => (y === YEARS[0] ? renderYear(y) + '\n  ' + `<p class="ks3-glossary-callout ks3-glossary-narrow"><a href="glossary.html">Glossary: all the language you need to know for this course.</a> Read it alongside the course, and tap any dotted word for a reminder.</p>` : renderYear(y))).join('\n  ')}
   <p class="ks3-adults" id="grown-ups">Parent, carer or teacher? <a href="parents.html">Guide for parents and carers</a> &middot; <a href="teachers.html">Guide for teachers</a> &middot; <a href="scheme.html">Scheme of work</a></p>
   <section class="ks3-onward" aria-labelledby="onward-title">
     <h2 id="onward-title">After Year 9</h2>

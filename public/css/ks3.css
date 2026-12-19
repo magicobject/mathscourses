@@ -626,3 +626,12 @@ body:has(main.ks3) .to-top { bottom: 14px; }
   .ks3 .g-entry { padding-left: 10px; padding-right: 10px; }
   .ks3 .g-fig:has(.term-big) { max-width: none; padding: 0; }
 }
+
+/* Phones: the owner's rule is that the first card stays on the first screen, so the call-out sits after the Year 7 section there
+   and in the hero only on wider screens (test/ks3-ux-round3a.spec.ts S7, test/ks3-book.spec.ts). */
+.ks3-glossary-narrow { display: block; margin: 1rem 0; }
+.ks3-glossary-wide { display: none; }
+@media (min-width: 700px) {
+  .ks3-glossary-wide { display: block; max-width: none; margin: .5rem 0; padding: .4rem .8rem; font-size: .95rem; }
+  .ks3-glossary-narrow { display: none; }
+}
