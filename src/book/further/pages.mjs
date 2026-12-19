@@ -14,6 +14,13 @@ export const FURTHER_PAGES = [
     description: 'An online course for the pure content of A-level Further Mathematics: complex numbers, matrices, proof by induction, further calculus and more. All 62 topics are ready.',
     canonicalPath: 'courses/further-pure/',
   },
+  {
+    slug: 'courses/further-pure/glossary',
+    searchWords: 'dictionary words definitions terms vocabulary notation',
+    book: 'glossary',
+    title: `Further Pure Maths Glossary | ${TITLE_TAIL}`,
+    description: 'Every term in the Further Pure Maths course in plain English, with an example, a warning about common slips and a large diagram where a picture helps.',
+  },
 ];
 
 export const furtherTopicTitle = (topic) => `${topic.title} | ${TITLE_TAIL}`;
