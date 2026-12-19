@@ -1,6 +1,6 @@
 # Key Stage 1 Maths Course: plan (draft 1, 18 Dec 2026)
 
-Status: **draft for the owner**. Nothing is built. Section 14 lists the decisions only the owner can make; everything else has a recommended default so work can start the moment the plan is agreed. Related: [ks2-plan.md](ks2-plan.md), [ks2-design.md](ks2-design.md), [ks2-authoring.md](ks2-authoring.md), [course-lessons.md](course-lessons.md), [book-authoring.md](book-authoring.md).
+Status (19 Dec 2026): **agreed**. The owner accepted the recommended default for every decision in section 14, and ruled that testing with children (D4) is not feasible, so stand-in reviews replace it (see D4). The build has started with the skeleton (hub and mission folders, hidden and unlinked); no mission is written yet. Related: [ks2-plan.md](ks2-plan.md), [ks2-design.md](ks2-design.md), [ks2-authoring.md](ks2-authoring.md), [course-lessons.md](course-lessons.md), [book-authoring.md](book-authoring.md).
 
 ## 1. Aim
 
@@ -238,9 +238,9 @@ Phases. Each phase is a set of small PRs, each with its own branch and worktree,
 
 | Phase | What | Exit test |
 |---|---|---|
-| **0. Plan and design** | Agree this plan. `docs/ks1-syllabus.md` (66 missions, `needs`, checked by a second agent against the DfE programme: done). `docs/ks1-design.md` (characters, two year colours with every contrast computed, motion rules, the stage mock at 320px and desktop, light and dark). **Voice trial** (section 4.1). The KS1 word list. A clickable prototype of one stage (Prototype skill): hook, play, Pip shows you, try it, sticker. `ux-designer` review, and the owner watches a child, or a teacher does, with the prototype (D4). | Owner approves plan, voice and prototype |
+| **0. Plan and design** | Agree this plan. `docs/ks1-syllabus.md` (66 missions, `needs`, checked by a second agent against the DfE programme: done). `docs/ks1-design.md` (characters, two year colours with every contrast computed, motion rules, the stage mock at 320px and desktop, light and dark). **Voice trial** (section 4.1). The KS1 word list. A clickable prototype of one stage (Prototype skill): hook, play, Pip shows you, try it, sticker. `ux-designer` and `tester` child-perspective review of the prototype (D4: no testing with children). | Owner approves plan, voice and prototype |
 | **1. Engine** | `build-ks1.mjs`, load, page shell, `ks1.css`, the stage, `ks1-motion.mjs`, sounds, rewards and the island map, the shared-module generalisation PRs, the first eight tools (counters, number line, ten frame, part whole, balance, array, place value, number track), the new answer types (property, claim, build), lints, registration in every place listed in section 12, a hub with all missions as placeholders (not yet linked, `noindex` until the pilot passes, as for the others). | Build, unit tests and smoke pass; hub renders; axe clean |
-| **2. Pilot** | **Year 1 Number**, five missions end to end, recorded, maths-checked by a different agent, clarity-reviewed by a Fable reviewer, `tester` keyboard and screen-reader and reduced-motion pass, `ux-designer` child-perspective pass, and children (D4). Findings fixed and written into `docs/ks1-authoring.md`. | Go or no-go from the owner |
+| **2. Pilot** | **Year 1 Number**, five missions end to end, recorded, maths-checked by a different agent, clarity-reviewed by a Fable reviewer, `tester` keyboard and screen-reader and reduced-motion pass, `ux-designer` child-perspective pass (D4: no testing with children). Findings fixed and written into `docs/ks1-authoring.md`. | Go or no-go from the owner |
 | **3. Roll out** | Year 1, then Year 2, one strand per PR, remaining tools as their first mission needs them. Two rounds of review per area, then to the owner. | All missions live and checked |
 | **4. Links and families** | Parents and teachers pages, answer keys, the hand-over to `y3-ready`, the Courses page, Parents page, home page, sitemap, indexing switched on, `CLAUDE.md` updated. | The CI gate green; nightly full run green |
 
@@ -252,18 +252,18 @@ Phases. Each phase is a set of small PRs, each with its own branch and worktree,
 
 ## 14. Decisions for the owner
 
-Defaults let work start; please overrule any.
+**Decided 19 Dec 2026: the owner accepted the recommended default for every item below, except D4, which cannot be done (see it).** D2 stays as the working name until the owner chooses another.
 
-- **D1. Characters.** Reuse Pip, Dot, Duck and Captain Count, drawn younger and rounder (recommended: continuity into KS2, one cast to maintain), or a new cast for KS1.
-- **D2. The world and name.** "Number Island" is a working name for the hub (the course page title is "Key Stage 1 (Years 1 and 2)"). Name it as you like.
-- **D3. Voice.** Same Piper voice as KS2 and GCSE at a slower pace (recommended), or a different, warmer voice for KS1. The phase 0 trial gives you something to listen to before any bulk recording.
-- **D4. Children's testing.** The plan treats a session watching real 5 to 7 year olds on the phase 0 prototype and the phase 2 pilot as essential. Can you (or a teacher you trust) arrange two or three children, with a grown-up in the room and nothing recorded? If not, `ux-designer` and `tester` reviews stand in, with less confidence.
-- **D5. Feedback box.** Show the page-feedback box and quick rating only in the grown-up fold, never in the child's flow (recommended), or as on KS2. (Anything that sends data still needs `security-architect` and `security-engineer`; nothing in KS1 adds a new data flow.)
-- **D6. Calm mode default.** Calm switch visible but off, with `prefers-reduced-motion` honoured (recommended), or on by default.
-- **D7. Lesson plans.** Same "coming soon" as the other courses for now, with KS1 pages designed so plans can be generated later.
-- **D8. Colours.** Pink or magenta and teal for Years 1 and 2 (recommended, contrast computed before use), or others.
-- **D9. Scope of the first release.** Go live with placeholders from the start, as the other courses did (recommended), or hold the hub back until the Year 1 pilot is done.
-- **D10. Order.** Pilot Year 1 Number first (recommended: it carries the whole voice, stage and tools design), then the rest of Year 1, then Year 2.
+- **D1. Characters.** Decided: reuse Pip, Dot, Duck and Captain Count, drawn younger and rounder (continuity into KS2, one cast to maintain).
+- **D2. The world and name.** Working name: "Number Island" for the hub (the course page title is "Key Stage 1 (Years 1 and 2)"). Not yet chosen by the owner; change it in one place when they do.
+- **D3. Voice.** Decided: the same Piper voice as KS2 and GCSE at a slower pace. The phase 0 trial still gives something to listen to before any bulk recording, and the owner can change this after hearing it.
+- **D4. Children's testing.** Decided: **not feasible.** The owner cannot arrange a session with real 5 to 7 year olds, so there is no testing with children, on the prototype or on the pilot. `ux-designer` and `tester` reviews stand in, with less confidence (the risks table says how they are run). Consequences: the course never claims to have been tested with children, on the site, the Parents page or anywhere else; and the first release is cautious about anything that depends on how a young child actually behaves (target sizes, how long a stage holds attention, whether a picture is understood). If testing with a child ever becomes possible, do it on the Year 1 pilot and record what it found in `docs/ks1-authoring.md`.
+- **D5. Feedback box.** Decided: show the page-feedback box and quick rating only in the grown-up fold, never in the child's flow. (Anything that sends data still needs `security-architect` and `security-engineer`; nothing in KS1 adds a new data flow.)
+- **D6. Calm mode default.** Decided: the Calm switch visible but off, with `prefers-reduced-motion` honoured.
+- **D7. Lesson plans.** Decided: the same "coming soon" as the other courses for now, with KS1 pages designed so plans can be generated later.
+- **D8. Colours.** Decided: pink or magenta and teal for Years 1 and 2, with contrast computed before use.
+- **D9. Scope of the first release.** Decided: go live with placeholders from the start, as the other courses did. (The hub stays `noindex` and unlinked until the pilot passes, as the plan's phase 1 says.)
+- **D10. Order.** Decided: pilot Year 1 Number first (it carries the whole voice, stage and tools design), then the rest of Year 1, then Year 2.
 
 ## 15. Risks
 
@@ -276,7 +276,7 @@ Defaults let work start; please overrule any.
 | Over-reading for a pre-reader audience | Word list lint, sentence-length lint, voice on every word, picture-led answers; checked by `tester` with the voice off to find anything that needs reading |
 | Maths misconceptions at this age (equals sign, "bigger takes more space", counting from 1) | Designed in (section 5), checked by a different agent, and a `ks1-maths-checks.md` log as for KS2 |
 | Changing shared KS2 modules breaks KS2 | Generalise in separate small PRs with the whole suite; nightly full run |
-| Looks "too much" or "too little" for an age group that varies enormously | The D4 session with children; Calm mode; Reading options; one-at-a-time layout reduces overload |
+| Looks "too much" or "too little" for an age group that varies enormously | No testing with children is possible (D4), so the stand-in `ux-designer` and `tester` reviews carry this risk with less confidence: they review at 320px and desktop, with the voice off and on, with Calm mode and with larger text. Calm mode; Reading options; one-at-a-time layout reduces overload. The site never says the course has been tested with children |
 | Safeguarding | Nothing leaves the device; no names, accounts, avatars or messages; grown-up fold; the privacy page updated to mention KS1 when it goes public |
 
 ## 16. Next steps, once the plan is agreed
