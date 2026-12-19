@@ -22,7 +22,7 @@ test('every smoke page exists in the built site and belongs to the application i
 });
 
 test('every course has a page with a typed-answer question and a word to search for', () => {
-  for (const smokeSet of SMOKE_SETS.filter((candidate) => candidate.home.startsWith('/courses/'))) {
+  for (const smokeSet of SMOKE_SETS.filter((candidate) => candidate.home.startsWith('/courses/') && !candidate.topicPending)) {
     assert.ok(smokeSet.topic, `${smokeSet.app} has no topic page`);
     assert.ok(smokeSet.searchFor, `${smokeSet.app} has no word to search for`);
     assert.match(readFileSync(`public/${builtPathOf(smokeSet.topic)}`, 'utf8'), /class="q"[^>]*data-answers="[^"]+"[^>]*data-mode="value"/, `${smokeSet.topic} has no typed-answer question`);

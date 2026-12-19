@@ -1,0 +1,57 @@
+/* KS1 maths missions (Years 1 and 2). Loaded after book.css. Every colour pairing below is computed against WCAG AA in
+   docs/ks1-design.md section 2: add a pairing there before using it here. Larger type and 56px targets than KS2 (design section 3). */
+.ks1 {
+  --ks1-ink: #1d1b2e;
+  --ks1-paper: #ffffff;
+  --y1: #b3125f; --y1-tint: #ffe0ee;
+  --y2: #0b6e73; --y2-tint: #d4f4f3;
+  color: var(--ks1-ink);
+  background: var(--ks1-paper);
+  font-size: 1.5rem;
+  line-height: 1.6;
+}
+@media (max-width: 400px) { .ks1 { font-size: 1.25rem; } }
+html.read-tint .ks1 { --ks1-paper: #fdf1d6; --white: #fffaf0; --paper: #fdf1d6; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ks1 {
+    --navy: #e6e9ff; --navy-mid: #c9cff5; --navy-dark: #f4f2ff; --white: #1d1a2b; --paper: #15131f; --paper-dim: #24203a;
+    --ink: #f4f2ff; --ink-soft: #c9c5dc; --line: #4a4566;
+    --shadow: 0 10px 30px -12px rgba(0,0,0,.6);
+    --ks1-ink: #f4f2ff; --ks1-paper: #15131f;
+    --y1: #ff8fc4; --y1-tint: #3d1228;
+    --y2: #5fd9d6; --y2-tint: #0f3335;
+  }
+}
+:root[data-theme="dark"] .ks1 {
+  --navy: #e6e9ff; --navy-mid: #c9cff5; --navy-dark: #f4f2ff; --white: #1d1a2b; --paper: #15131f; --paper-dim: #24203a;
+  --ink: #f4f2ff; --ink-soft: #c9c5dc; --line: #4a4566;
+  --shadow: 0 10px 30px -12px rgba(0,0,0,.6);
+  --ks1-ink: #f4f2ff; --ks1-paper: #15131f;
+  --y1: #ff8fc4; --y1-tint: #3d1228;
+  --y2: #5fd9d6; --y2-tint: #0f3335;
+}
+.ks1 .ks1-y1 { --acc: var(--y1); --tint: var(--y1-tint); }
+.ks1 .ks1-y2 { --acc: var(--y2); --tint: var(--y2-tint); }
+
+.ks1 > section, .ks1 > nav { max-width: 72rem; margin: 0 auto; padding: 1.5rem 1rem; }
+.ks1-hero h1 { color: var(--ks1-ink); font-size: clamp(2rem, 6vw, 3rem); margin: 0 0 .5rem; }
+.ks1-lead { font-size: 1.5rem; max-width: 40ch; }
+.ks1-note { border: 3px dashed var(--ks1-ink); border-radius: 1rem; padding: .75rem 1rem; max-width: 40ch; }
+.ks1-years ul { display: flex; flex-wrap: wrap; gap: .75rem; list-style: none; padding: 0; margin: 0; }
+.ks1-years a { display: inline-block; min-height: 56px; padding: .75rem 1.5rem; border-radius: 999px; border: 3px solid currentColor; font-weight: 700; color: inherit; }
+.ks1-year h2 { color: var(--acc); font-size: 2.25rem; margin: 0; }
+.ks1-count { margin: .25rem 0 1rem; }
+.ks1-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1rem; list-style: none; padding: 0; margin: 0; }
+.ks1-card { position: relative; background: var(--tint); color: var(--ks1-ink); border-radius: 1.5rem; padding: 1rem 1.25rem; border: 4px solid var(--acc); }
+.ks1-card.planned { border-style: dashed; }
+.ks1-card h3 { font-size: 1.5rem; margin: 0 0 .25rem; }
+.ks1 .ks1-card h3 a { color: var(--ks1-ink); display: inline-block; padding: .25rem 0; }
+.ks1-card.live h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 1.5rem; }
+.ks1-card h3 a:focus-visible { outline: none; }
+.ks1-card h3 a:focus-visible::after { outline: 4px solid var(--ks1-ink); outline-offset: 3px; }
+.ks1-card p { margin: .25rem 0; }
+.ks1-kid { font-size: 1.25rem; font-weight: 600; }
+.ks1-covers { font-size: 1rem; }
+.ks1-covers-label { font-weight: 700; }
+.ks1-strand { font-weight: 700; }
+.ks1-soon { display: inline-block; margin-left: .5rem; padding: 0 .6rem; border-radius: 999px; border: 2px solid var(--ks1-ink); font-size: 1rem; }

@@ -1,0 +1,95 @@
+#!/usr/bin/env node
+// Builds the KS1 course (public/courses/ks1/) from src/book/ks1/. scripts/build.mjs runs this after the KS2 build.
+// Plan: docs/ks1-plan.md. Every mission is a folder (src/book/ks1/missions/<id>/); one with page.html is live and gets
+// its own page, the rest are shown on the hub as "coming soon". Nothing here is a hand-kept list.
+// Stage 1 (skeleton): only the hub is built. It is noindex and nothing links to it until the pilot has passed
+// (plan section 13, phase 1), so the site has no public KS1 page yet.
+
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { NAV } from '../src/pages.config.mjs';
+import { STRANDS, YEARS, loadMissions } from '../src/book/ks1/load.mjs';
+import { buildGraph } from './book-lib.mjs';
+import { writeBookPages, writeSearchIndex } from './book-build-lib.mjs';
+import { loadShell } from './page-shell.mjs';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const BOOK = 'ks1';
+const shell = loadShell(root);
+
+const missions = await loadMissions();
+const graph = buildGraph(missions);
+
+const esc = (text) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const strandChip = (mission) => `<span class="ks1-strand"><span aria-hidden="true">${STRANDS[mission.strand].icon}</span> ${STRANDS[mission.strand].short}</span>`;
+
+function renderYear(year) {
+  const inYear = missions.filter((mission) => mission.year === year);
+  const cards = inYear
+    .sort((a, b) => (a.status === 'live' ? 0 : 1) - (b.status === 'live' ? 0 : 1) || graph.get(a.id).layer - graph.get(b.id).layer || a.id.localeCompare(b.id))
+    .map((mission) => {
+      const heading = mission.status === 'live' ? `<h3><a href="${mission.id}.html">${esc(mission.title)}</a></h3>` : `<h3>${esc(mission.title)}</h3>`;
+      const state = mission.status === 'live' ? '' : '<span class="ks1-soon">Coming soon</span>';
+      return `<li class="ks1-card ${mission.status}" data-mission="${mission.id}">
+          ${heading}
+          <p>${strandChip(mission)} ${state}</p>
+          <p class="ks1-kid">${esc(mission.kid)}</p>
+          <p class="ks1-covers"><span class="ks1-covers-label">For grown-ups:</span> ${esc(mission.covers)}</p>
+        </li>`;
+    }).join('\n        ');
+  const ready = inYear.filter((mission) => mission.status === 'live').length;
+  return `<section class="ks1-year ks1-y${year}" aria-labelledby="year-${year}">
+      <h2 id="year-${year}">Year ${year}</h2>
+      <p class="ks1-count">${ready} of ${inYear.length} missions ready</p>
+      <ul class="ks1-cards">
+        ${cards}
+      </ul>
+    </section>`;
+}
+
+function renderHub() {
+  return `<main class="book ks1" data-book-page="hub">
+  <section class="ks1-hero">
+    <h1>Maths missions for Years 1 and 2</h1>
+    <p class="ks1-lead">Short, friendly maths missions for ages 5 to 7. Count, play and wonder with Pip, Dot, Duck and Captain Count.</p>
+    <p>Your progress stays on this device. Nothing is sent anywhere.</p>
+    <p class="ks1-note">We are writing the missions now. Every one is marked "Coming soon" for the moment.</p>
+  </section>
+  <nav class="ks1-years" aria-label="Jump to a year">
+    <ul>${YEARS.map((year) => `<li><a href="#year-${year}">Year ${year}</a></li>`).join('')}</ul>
+  </nav>
+  ${YEARS.map(renderYear).join('\n  ')}
+</main>`;
+}
+
+const pages = [
+  {
+    slug: `courses/${BOOK}/index`,
+    canonicalPath: `courses/${BOOK}/`,
+    robots: 'noindex, nofollow', // until the pilot has passed (plan section 13)
+    title: 'KS1 Maths Missions | Maths Courses',
+    description: 'Maths missions for Key Stage 1 (Years 1 and 2), coming soon.',
+    content: renderHub(),
+  },
+];
+
+const searchPages = writeBookPages({
+  root,
+  shell,
+  nav: NAV,
+  bookId: BOOK,
+  pages,
+  pageDefaults: {
+    base: '../../',
+    active: null,
+    extraCss: ['css/book.css', 'css/ks1.css'],
+    extraBootScripts: ['js/book-boot.js'],
+    extraModuleScripts: ['js/book.mjs'],
+  },
+  unitKind: 'Mission',
+  unitSub: (mission) => `Year ${mission.year}`,
+});
+writeSearchIndex({
+  root, bookId: BOOK, searchPages, glossary: [], strands: STRANDS,
+  liveCount: missions.filter((mission) => mission.status === 'live').length, totalCount: missions.length, unitWord: 'missions',
+});
