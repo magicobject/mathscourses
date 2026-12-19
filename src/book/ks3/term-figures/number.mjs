@@ -19,7 +19,7 @@ const dotsGrid = (x, y, cols, rows, gap, cls = 'f-blue', radius = 5) => {
 
 /** A tidy two-circle Venn diagram of factors: left-only, both, right-only lists. */
 const factorVenn = (leftOnly, both, rightOnly, leftName, rightName, bothClass) => group(
-  circle(120, 108, 68, 'fb'), circle(200, 108, 68, 'fg'),
+  circle(120, 108, 68, 'fb'), circle(200, 108, 68, 'fg'), circle(120, 108, 68),
   text(90, 22, leftName, 'sm'), text(230, 22, rightName, 'sm'),
   leftOnly.map((v, i) => text(82, 114 + (i - (leftOnly.length - 1) / 2) * 24, String(v), 'lg')),
   both.map((v, i) => text(160, 114 + (i - (both.length - 1) / 2) * 24, String(v), `lg ${bothClass}`)),
