@@ -148,6 +148,19 @@ test('Further Mechanics-only changes run the Further Mechanics specs and nothing
   }
 });
 
+test('Beyond A-level-only changes run the Beyond A-level specs and nothing else', () => {
+  for (const files of [
+    ['src/book/beyond/topics.mjs', 'src/book/beyond/pages.mjs'],
+    ['src/book/beyond/glossary/habit-read-question.mjs', 'src/book/beyond/topics/habit-read-question.mjs'],
+    ['src/pages/courses/beyond/index.html', 'src/pages/courses/beyond/habit-read-question.html'],
+    ['scripts/build-beyond.mjs'],
+    ['test/beyond-book.spec.ts', 'test/support/beyond-pages.ts', 'test-unit/beyond.test.mjs', 'test-unit/beyond-habit-read-question.test.mjs'],
+  ]) {
+    assert.deepEqual(testScopeFor(files), { course: 'beyond', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/beyond-', SMOKE_SPEC] }, files.join(', '));
+  }
+  assert.equal(testScopeFor(['src/book/beyond/topics.mjs', 'src/book/mech/topics.mjs']).course, 'all', 'mixed with another course runs everything');
+});
+
 test('Further Mechanics files are never filed under Further Pure or A-level Mechanics, and mixed with another course run everything', () => {
   assert.equal(testScopeFor(['test/fmech-power.spec.ts']).course, 'fmech');
   assert.equal(testScopeFor(['test-unit/fmech-power.test.mjs']).course, 'fmech');
