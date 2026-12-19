@@ -4,8 +4,8 @@
     <div>
       <span class="eyebrow">Matrices &middot; Part 1</span>
       <h1>Solving equations with matrices</h1>
-      <p class="lead">Two or three equations with two or three unknowns can be written as one matrix equation, and the inverse matrix solves it in one step. If {m:A}<b>x</b> = <b>c</b>, then <b>x</b> = {m:A^(-1)}<b>c</b>. This page shows you how to write the equations as a matrix equation, how to solve them with the inverse (for two equations and for three), and what it means when the matrix has no inverse: the equations then have no solution at all, or infinitely many.</p>
-      <p class="where-use"><b>Where you will use this:</b> in the next topics on lines and planes in three dimensions, and in three planes, where a matrix with no inverse tells you how three planes meet. It also feeds eigenvalues, where you ask when a matrix equation has a solution other than zero.</p>
+      <p class="lead">Two or three equations with two or three unknowns can be written as one {term:matrix-equation|matrix equation}, and the {term:inverse-matrix|inverse matrix} solves it in one step. If {m:A}<b>x</b> = <b>c</b>, then <b>x</b> = {m:A^(-1)}<b>c</b>. This page shows you how to write the equations as a matrix equation, how to solve them with the inverse (for two equations and for three), and what it means when the matrix has no inverse: the equations then have no solution at all, or infinitely many.</p>
+      <p class="where-use"><b>Where you will use this:</b> in the next topics on lines and {term:plane-in-3d|planes} in three dimensions, and in three planes, where a matrix with no inverse tells you how three planes meet. It also feeds eigenvalues, where you ask when a matrix equation has a solution other than zero.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
   </div>
@@ -83,7 +83,7 @@
     <h2>1. From equations to a matrix equation</h2>
     <p>Two equations can be packed into one matrix equation. Take {m:2x+3y=7} and {m:x-y=1}. Put the numbers in front of {m:x} and {m:y} into a matrix, the unknowns into a column, and the right-hand sides into another column:</p>
     <p>{m:mat(2, 3; 1, -1)mat(x; y)=mat(7; 1)}.</p>
-    <p>Multiply out the left-hand side and you get a column with {m:2x+3y} on top and {m:x-y} underneath. The equation says that column equals {m:mat(7; 1)}, which is exactly the two original equations. This is written {m:A}<b>x</b> = <b>c</b> for short. {m:A} is the <b>matrix of coefficients</b>. <b>x</b> is the whole column of unknowns, {m:mat(x; y)}, and <b>c</b> is the column of right-hand sides, here {m:mat(7; 1)}.</p>
+    <p>Multiply out the left-hand side and you get a column with {m:2x+3y} on top and {m:x-y} underneath. The equation says that column equals {m:mat(7; 1)}, which is exactly the two original equations. This is written {m:A}<b>x</b> = <b>c</b> for short. {m:A} is the <b>{term:coefficient-matrix|matrix of coefficients}</b>. <b>x</b> is the whole column of unknowns, {m:mat(x; y)}, and <b>c</b> is the column of right-hand sides, here {m:mat(7; 1)}.</p>
     <p>In print a column is named with a bold small letter, so the bold <b>x</b> is the whole column and the plain {m:x} is the single unknown at its top. By hand, underline a column letter instead.</p>
     <p>Three things to get right every time:</p>
     <ul class="tick">
@@ -231,7 +231,7 @@
     <p>{m:A^(-1) A}<b>x</b> = {m:A^(-1)}<b>c</b>. Since {m:A^(-1) A=I} and {m:I}<b>x</b> = <b>x</b>, this is <b>x</b> = {m:A^(-1)}<b>c</b>.</p>
     <p>The side matters. {m:A^(-1)} goes on the left of {m:A}<b>x</b> and so on the left of <b>c</b>. The product <b>c</b>{m:A^(-1)} is not even defined, because <b>c</b> is a column and {m:A^(-1)} is a 2 by 2 matrix. In this lesson the determinant is 1, so the inverse needs no division. Lesson 3 does the rest.</p>
     <div class="key">
-      <p><b>Key idea:</b> If {m:A}<b>x</b> = <b>c</b> and {m:A} has an inverse, then <b>x</b> = {m:A^(-1)}<b>c</b>. Find the determinant, make the inverse, multiply it by the column of right-hand sides, and read off {m:x} and {m:y}. Check in the original equations.</p>
+      <p><b>Key idea:</b> If {m:A}<b>x</b> = <b>c</b> and {m:A} has an inverse, then <b>x</b> = {m:A^(-1)}<b>c</b>. Find the {term:determinant|determinant}, make the inverse, multiply it by the column of right-hand sides, and read off {m:x} and {m:y}. Check in the original equations.</p>
     </div>
 
     <div class="worked">
@@ -621,14 +621,14 @@
 <section>
   <div class="wrap narrow">
     <h2>5. When the matrix has no inverse</h2>
-    <p>When {m:det A=0}, the matrix has no inverse and <b>x</b> = {m:A^(-1)}<b>c</b> cannot be used. Look at what two equations in two unknowns mean on a graph. Each equation is a straight line, and a solution is a point on both lines. Usually the lines cross at one point. But if the matrix is singular the two lines have the same gradient. Then there are two cases:</p>
+    <p>When {m:det A=0}, the matrix has no inverse and <b>x</b> = {m:A^(-1)}<b>c</b> cannot be used. Look at what two equations in two unknowns mean on a graph. Each equation is a straight line, and a solution is a point on both lines. Usually the lines cross at one point. But if the matrix is {term:singular-matrix|singular} the two lines have the same gradient. Then there are two cases:</p>
     <ul class="tick">
       <li><b>The lines are parallel and different.</b> They never meet, so there is <b>no solution</b>. The equations are <b>inconsistent</b>. For example {m:x+2y=3} and {m:x+2y=5}.</li>
       <li><b>The two equations describe the same line.</b> Every point of the line is a solution, so there are <b>infinitely many solutions</b>. For example {m:x+2y=3} and {m:2x+4y=6}.</li>
     </ul>
     <p>The determinant cannot tell you which case you are in. To decide, see whether the second equation is the same multiple of the first <b>including the right-hand side</b>. If it is, the lines are the same. If the left-hand sides match but the right-hand sides do not, the lines are parallel.</p>
     <div class="key">
-      <p><b>Key idea:</b> {m:det A=0} means there is no unique solution. Then there is either no solution (parallel lines) or infinitely many (the same line). Compare the second equation with a multiple of the first, right-hand side included.</p>
+      <p><b>Key idea:</b> {m:det A=0} means there is no {term:unique-solution|unique solution}. Then there is either no solution (parallel lines) or infinitely many (the same line). Compare the second equation with a multiple of the first, right-hand side included.</p>
     </div>
 
     <div class="worked">
@@ -765,7 +765,7 @@
   <div class="wrap narrow">
     <h2>6. Three equations in three unknowns</h2>
     <p>Three equations in three unknowns work exactly the same way. Write {m:A}<b>x</b> = <b>c</b>, with {m:A} a 3 by 3 matrix, <b>x</b> the column {m:mat(x; y; z)} and <b>c</b> the column of right-hand sides. If {m:det A} is not 0, then <b>x</b> = {m:A^(-1)}<b>c</b>.</p>
-    <p>Finding a 3 by 3 inverse by hand takes a while (minors, cofactors, transpose, divide), so many questions give you the inverse, or a matrix that is quick to invert, or let you use a calculator. Even so, you must be able to set the equations up, multiply a 3 by 3 matrix by a column, and work out a 3 by 3 determinant. A determinant of 0 means there is no inverse and no unique solution. Whether there are then no solutions or infinitely many needs more work, which is the job of the topic on three planes.</p>
+    <p>Finding a 3 by 3 inverse by hand takes a while ({term:minor|minors}, {term:cofactor|cofactors}, {term:transpose|transpose}, divide), so many questions give you the inverse, or a matrix that is quick to invert, or let you use a calculator. Even so, you must be able to set the equations up, multiply a 3 by 3 matrix by a column, and work out a 3 by 3 determinant. A determinant of 0 means there is no inverse and no unique solution. Whether there are then no solutions or infinitely many needs more work, which is the job of the topic on three planes.</p>
     <div class="key">
       <p><b>Key idea:</b> For three equations, <b>x</b> = {m:A^(-1)}<b>c</b>, with {m:A^(-1)} on the left and a 3 by 3 inverse. The equations have exactly one solution when {m:det A} is not 0. When {m:det A=0} there is no unique solution.</p>
     </div>

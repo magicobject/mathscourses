@@ -4,7 +4,7 @@
     <div>
       <span class="eyebrow">Calculus and numerical methods &middot; Part 2</span>
       <h1>Volumes of revolution</h1>
-      <p class="lead">Spin a flat region once round a line and it sweeps out a solid, such as a cone, a bowl or a vase. Cut the solid into thin slices, find the volume of each slice, and add them up with an integral. This page does it for a region spun about the x-axis, about the y-axis, between two curves (which leaves a hole in the middle) and for a curve given by parametric equations. It ends with cones, spheres and the unknown numbers that exam questions hide.</p>
+      <p class="lead">Spin a flat region once round a line and it sweeps out a solid, such as a cone, a bowl or a vase. Cut the solid into thin slices, find the volume of each slice, and {term:volume-of-revolution|add them up with an integral}. This page does it for a region spun about the x-axis, about the y-axis, between two curves (which leaves a hole in the middle) and for a curve given by parametric equations. It ends with cones, spheres and the unknown numbers that exam questions hide.</p>
       <p class="where-use"><b>Where you will use this:</b> in the next calculus topics, arc length and the surface area of a solid of revolution, which start from the same picture, and in any question about the capacity of a container such as a bowl, a vase or a bottle.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
@@ -80,8 +80,8 @@
 <section>
   <div class="wrap narrow">
     <h2>1. Spinning a region about the x-axis</h2>
-    <p>Take the region under a curve {m:y=f(x)}, above the x-axis, between {m:x=a} and {m:x=b}. Spin it once all the way round (a full turn, {m:360deg}) about the x-axis. It sweeps out a solid such as a cone, a bowl or a vase. This is a <b>solid of revolution</b>.</p>
-    <p>Cut the solid into thin slices at right angles to the x-axis, each of thickness {m:delta x}. {m:delta x} is one symbol, read &ldquo;delta x&rdquo;. It means a small step in {m:x}: here, the thickness of one slice. It is not {m:delta} times {m:x}. A slice at a point where the curve has height {m:y} is almost a short cylinder, a <b>disc</b>, with radius {m:y} and thickness {m:delta x}. Its volume is {m:pi y^2 delta x}: the area of the circular face, {m:pi y^2}, times the thickness. Let {m:V(x)} be the volume from {m:x=a} up to {m:x}. One more slice adds about {m:pi y^2 delta x}, so the volume grows at the rate {m:pi y^2}. That is the same argument as for area, where the area grew at the rate {m:y}. So the volume is the integral of {m:pi y^2}:</p>
+    <p>Take the region under a curve {m:y=f(x)}, above the x-axis, between {m:x=a} and {m:x=b}. Spin it once all the way round (a full turn, {m:360deg}) {term:axis-of-revolution|about the x-axis}. It sweeps out a solid such as a cone, a bowl or a vase. This is a <b>{term:solid-of-revolution|solid of revolution}</b>.</p>
+    <p>Cut the solid into thin slices at right angles to the x-axis, each of thickness {m:delta x}. {m:delta x} is one symbol, read &ldquo;delta x&rdquo;. It means {term:small-increment|a small step} in {m:x}: here, the thickness of one slice. It is not {m:delta} times {m:x}. A slice at a point where the curve has height {m:y} is almost a short cylinder, a <b>{term:disc-slice|disc}</b>, with radius {m:y} and thickness {m:delta x}. Its volume is {m:pi y^2 delta x}: the area of the circular face, {m:pi y^2}, times the thickness. Let {m:V(x)} be the volume from {m:x=a} up to {m:x}. One more slice adds about {m:pi y^2 delta x}, so the volume grows at the rate {m:pi y^2}. That is the same argument as for area, where the area grew at the rate {m:y}. So the volume is the integral of {m:pi y^2}:</p>
     <p class="formula">{m:V=pi int(a, b) y^2 dx}</p>
     <p>A check with numbers: for {m:y=3} between {m:x=0} and {m:x=2}, {m:pi int(0, 2) 9 dx=18pi}, which is the cylinder {m:pi*3^2*2=18pi}.</p>
     <ol class="steps">
@@ -312,7 +312,7 @@
 <section>
   <div class="wrap narrow">
     <h2>3. A region between two curves</h2>
-    <p>When the region lies between two curves (or a curve and a line) and does not touch the x-axis, spinning it leaves a hole down the middle. Each slice is a <b>washer</b>, a flat ring, with an outer radius {m:y_1} (the upper curve) and an inner radius {m:y_2} (the lower curve). The area of a ring is the area of the big circle minus the area of the hole, {m:pi y_1^2-pi y_2^2}, so</p>
+    <p>When the region lies between two curves (or a curve and a line) and does not touch the x-axis, spinning it leaves a hole down the middle. Each slice is a <b>{term:washer|washer}</b>, a flat ring, with an outer radius {m:y_1} (the upper curve) and an inner radius {m:y_2} (the lower curve). The area of a ring is the area of the big circle minus the area of the hole, {m:pi y_1^2-pi y_2^2}, so</p>
     <p class="formula">{m:V=pi int(a, b)(y_1^2-y_2^2) dx}</p>
     <p>The limits {m:a} and {m:b} are usually the {m:x}-values where the two curves meet. Find them by solving {m:y_1=y_2}.</p>
     <p><b>Square each curve first, then subtract.</b> Do not subtract first and then square. Here is a check with numbers. The region between the lines {m:y=2} and {m:y=1} for {m:0<=x<=1} spins into a tube of outer radius 2 and inner radius 1, with volume {m:pi*2^2-pi*1^2=3pi}. The wrong way, {m:(2-1)^2=1}, gives {m:pi}.</p>

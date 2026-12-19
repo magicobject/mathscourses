@@ -779,7 +779,7 @@ test('the page names the calculator advice and the next topic, links nowhere out
   assert.deepEqual(SOURCE.match(/href="https?:/g) ?? [], []);
   assert.doesNotMatch(SOURCE, /data-say|<iframe|<script/);
   assert.ok(/^[\x00-\x7f]*$/.test(SOURCE), 'plain ASCII');
-  assert.doesNotMatch(SOURCE, /\{term:|\{know-more|\{fig:/);
+  assert.doesNotMatch(SOURCE, /\{know-more|\{fig:/);
 });
 
 test('a "How to type a matrix answer" list comes before the first matrix question', () => {

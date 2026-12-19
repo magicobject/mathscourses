@@ -4,8 +4,8 @@
     <div>
       <span class="eyebrow">Pure options &middot; Part 3</span>
       <h1>Groups</h1>
-      <p class="lead">Adding whole numbers, multiplying matrices, turning a triangle and reading a clock all follow the same four rules. A set of things with one way of combining two of them, and obeying those four rules, is called a <b>group</b>. This page shows you how to check the four rules, how to write a group out as a <b>Cayley table</b>, how to find the <b>order</b> of a group and of each element in it, and what it means for a group to be <b>cyclic</b>. You then meet groups made from turning a triangle and from matrices, and you use the rules to solve equations and to prove facts that hold in every group.</p>
-      <p class="where-use"><b>Where you will use this:</b> in the next topic, Subgroups, Lagrange and isomorphism, where you find groups inside groups and decide when two groups are really the same. It also gives a new view of the roots of unity (which form a cyclic group), of matrices that undo each other, and of arithmetic modulo a number in the number theory option.</p>
+      <p class="lead">Adding whole numbers, multiplying matrices, turning a triangle and reading a clock all follow the same four rules. A set of things with one way of combining two of them, and obeying those four rules, is called a <b>{term:group|group}</b>. This page shows you how to check the four rules, how to write a group out as a <b>{term:cayley-table|Cayley table}</b>, how to find the <b>order</b> of a group and of each element in it, and what it means for a group to be <b>{term:cyclic-group|cyclic}</b>. You then meet groups made from turning a triangle and from matrices, and you use the rules to solve equations and to prove facts that hold in every group.</p>
+      <p class="where-use"><b>Where you will use this:</b> in the next topic, Subgroups, Lagrange and isomorphism, where you find groups inside groups and decide when two groups are really the same. It also gives a new view of the {term:roots-of-unity|roots of unity} (which form a cyclic group), of matrices that undo each other, and of arithmetic modulo a number in the number theory option.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
   </div>
@@ -19,7 +19,7 @@
     <div class="key"><p>This page builds on the topic <a href="matrices-arithmetic.html">Matrices</a>. You need to multiply two {m:2*2} matrices, entry by entry, as rows with columns, and to know that the order of a product matters. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-what-a-group-is">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
     <p><b>Which exam boards need this?</b> Several Further Maths specifications include groups, as an option or as an extra topic, and they ask for the four rules, Cayley tables, the order of an element and cyclic groups. Boards differ over how far they go, and over which examples (symmetries, matrices, arithmetic modulo a number) they set, so check your own specification. The next topic covers subgroups and Lagrange&rsquo;s theorem, so they are not used here.</p>
-    <p><b>Names.</b> {m:G} is a group, and {m:e} is its identity element. In the warm-up, {m:A} and {m:B} are matrices. The letters {m:a}, {m:b} and {m:c} are elements of a group, {m:g} is a generator (lesson 5), and {m:x} is an unknown element or number to find. The letter {m:n} is the number you work modulo, and {m:k} is a whole-number power or a count of steps. In lesson 6, {m:r} is a turn of a triangle and {m:s} is a reflection of it, and the capital letters {m:R}, {m:N}, {m:U}, {m:W}, {m:Z} and {m:P} are matrices, with {m:I} the identity matrix. In the proofs, {m:f} is a second identity. The combined element {m:ab} means the element {m:a} combined with the element {m:b}, whatever the operation is.</p>
+    <p><b>Names.</b> {m:G} is a group, and {m:e} is its identity element. In the warm-up, {m:A} and {m:B} are matrices. The letters {m:a}, {m:b} and {m:c} are elements of a group, {m:g} is a generator (lesson 5), and {m:x} is an unknown element or number to find. The letter {m:n} is the number you work modulo, and {m:k} is a whole-number power or a count of steps. In lesson 6, {m:r} is a turn of a triangle and {m:s} is a reflection of it, and the capital letters {m:R}, {m:N}, {m:U}, {m:W}, {m:Z} and {m:P} are matrices, with {m:I} the {term:identity-matrix|identity matrix}. In the proofs, {m:f} is a second identity. The combined element {m:ab} means the element {m:a} combined with the element {m:b}, whatever the operation is.</p>
     <p><b>Calculator or by hand?</b> Every answer here is a small whole number, and the working is short. Do it by hand. A calculator&rsquo;s remainder key can check a product modulo {m:n}, but it will not tell you whether a set is a group.</p></div>
   </div>
 </section>
@@ -101,14 +101,14 @@
 <section>
   <div class="wrap narrow">
     <h2>1. What a group is</h2>
-    <p>A <b>group</b> is a set of elements together with one way of combining any two of them into a third, called the <b>operation</b>. The operation might be addition, or multiplication, or something else. Whatever it is, we write the result of combining {m:a} and {m:b} as {m:ab}. The set and its operation are a group when four rules hold.</p>
+    <p>A <b>group</b> is a set of elements together with one way of combining any two of them into a third, called the <b>{term:binary-operation|operation}</b>. The operation might be addition, or multiplication, or something else. Whatever it is, we write the result of combining {m:a} and {m:b} as {m:ab}. The set and its operation are a group when four rules hold.</p>
     <ol>
-      <li><b>Closure.</b> For every {m:a} and {m:b} in {m:G}, the element {m:ab} is also in {m:G}.</li>
+      <li><b>{term:closure|Closure}.</b> For every {m:a} and {m:b} in {m:G}, the element {m:ab} is also in {m:G}.</li>
       <li><b>Associativity.</b> For every {m:a}, {m:b} and {m:c} in {m:G}, {m:(ab)c=a(bc)}.</li>
-      <li><b>Identity.</b> There is an element {m:e} in {m:G} such that {m:ae=ea=a} for every {m:a} in {m:G}.</li>
-      <li><b>Inverses.</b> For every {m:a} in {m:G} there is an element {m:a^(-1)} in {m:G} such that {m:a a^(-1)=a^(-1)a=e}.</li>
+      <li><b>{term:identity-element|Identity}.</b> There is an element {m:e} in {m:G} such that {m:ae=ea=a} for every {m:a} in {m:G}.</li>
+      <li><b>{term:inverse-element|Inverses}.</b> For every {m:a} in {m:G} there is an element {m:a^(-1)} in {m:G} such that {m:a a^(-1)=a^(-1)a=e}.</li>
     </ol>
-    <p>The number of elements is the <b>order</b> of the group, and it can be infinite. A group is <b>abelian</b> (also called <b>commutative</b>) when {m:ab=ba} for every pair of elements. The rules do not say that a group is abelian. Some groups are, and some are not.</p>
+    <p>The number of elements is the <b>{term:order-of-a-group|order}</b> of the group, and it can be infinite. A group is <b>{term:abelian-group|abelian}</b> (also called <b>{term:commutative|commutative}</b>) when {m:ab=ba} for every pair of elements. The rules do not say that a group is abelian. Some groups are, and some are not.</p>
     <p>For ordinary addition and multiplication of numbers, for matrices, and for arithmetic modulo {m:n} (it follows from ordinary arithmetic, because you do the sum and then take the remainder), associativity is already known to be true, so you only need to check the other three rules. When the operation is something new, associativity has to be given to you or shown.</p>
     <div class="key">
       <p><b>Key idea:</b> a group needs closure, associativity, an identity and an inverse for every element. To show a set is not a group, find one rule that fails, with an example. To show it is a group, check all four.</p>
@@ -218,7 +218,7 @@
 <section>
   <div class="wrap narrow">
     <h2>2. Arithmetic modulo n</h2>
-    <p>On a clock, 5 hours after 9 o&rsquo;clock is 2 o&rsquo;clock. Arithmetic <b>modulo {m:n}</b> works the same way. Do the sum, then take the remainder on dividing by {m:n}. We write {m:5+4=2~"(mod 7)"} to say that {m:5+4=9}, and 9 leaves remainder 2 on dividing by 7.</p>
+    <p>On a clock, 5 hours after 9 o&rsquo;clock is 2 o&rsquo;clock. Arithmetic <b>{term:modulo|modulo} {m:n}</b> works the same way. Do the sum, then take the remainder on dividing by {m:n}. We write {m:5+4=2~"(mod 7)"} to say that {m:5+4=9}, and 9 leaves remainder 2 on dividing by 7.</p>
     <p><b>Addition modulo {m:n}.</b> The set &lbrace;0, 1, 2, &hellip;, {m:n-1}&rbrace; is a group under addition modulo {m:n}. It has {m:n} elements. The identity is 0. The inverse of 0 is 0, and the inverse of any other element {m:a} is {m:n-a}, because {m:a+(n-a)=n}, and {m:n} leaves remainder 0.</p>
     <p><b>Multiplication modulo {m:n}.</b> Here 0 is never in the set, because 0 has no inverse. The identity is 1. The set &lbrace;1, 2, &hellip;, {m:n-1}&rbrace; is a group under multiplication modulo {m:n} only when {m:n} is a prime number. When {m:n} is not prime, use only the numbers that have no common factor with {m:n} apart from 1. To find an inverse, find the element that multiplies it to give a remainder of 1.</p>
     <div class="key">
@@ -460,7 +460,7 @@
 <section>
   <div class="wrap narrow">
     <h2>4. Order of an element</h2>
-    <p>In a group, {m:a^2} means {m:aa}, {m:a^3} means {m:aaa}, and so on. We also write {m:a^0=e} and {m:a^(-1)} for the inverse. The <b>order of an element</b> {m:a} is the smallest positive whole number {m:k} such that {m:a^k=e}. If there is no such {m:k}, the element has infinite order. The identity has order 1, and it is the only element of order 1.</p>
+    <p>In a group, {m:a^2} means {m:aa}, {m:a^3} means {m:aaa}, and so on. We also write {m:a^0=e} and {m:a^(-1)} for the inverse. The <b>{term:order-of-an-element|order of an element}</b> {m:a} is the smallest positive whole number {m:k} such that {m:a^k=e}. If there is no such {m:k}, the element has infinite order. The identity has order 1, and it is the only element of order 1.</p>
     <p>In a group written as addition, a &ldquo;power&rdquo; means adding the element to itself, so the order of {m:a} is the smallest number of copies of {m:a} that add to the identity.</p>
     <p>Orders help you find inverses. If {m:a} has order {m:k}, then {m:a a^(k-1)=a^k=e}, so {m:a^(-1)=a^(k-1)}. Also {m:a^k=e} means that you can reduce powers: {m:a^(k+1)=a}, and {m:a^(-j)=a^(k-j)}.</p>
     <div class="key">
@@ -592,7 +592,7 @@
 <section>
   <div class="wrap narrow">
     <h2>5. Cyclic groups</h2>
-    <p>Sometimes every element of a group is a power of one element {m:g}. Then the group is <b>cyclic</b>, and {m:g} is a <b>generator</b>. The group is {m:e, g, g^2, g^3}, and so on. A generator has order equal to the order of the group, because the powers {m:g, g^2, g^3}, and so on, give a new element each time until they reach {m:e}.</p>
+    <p>Sometimes every element of a group is a power of one element {m:g}. Then the group is <b>{term:cyclic-group|cyclic}</b>, and {m:g} is a <b>{term:generator|generator}</b>. The group is {m:e, g, g^2, g^3}, and so on. A generator has order equal to the order of the group, because the powers {m:g, g^2, g^3}, and so on, give a new element each time until they reach {m:e}.</p>
     <p>So a group of order {m:k} is cyclic exactly when some element has order {m:k}. A cyclic group is always abelian, because {m:g^i g^j=g^(i+j)=g^j g^i}.</p>
     <p>In the group of addition modulo {m:n}, the element 1 is a generator, and an element {m:a} is a generator when it has no common factor with {m:n} apart from 1. So a cyclic group of order {m:n} has one generator for each number from 1 to {m:n} that has no common factor with {m:n}. Not every group is cyclic. A group where no element has the same order as the whole group is not cyclic.</p>
     <div class="key">
@@ -708,7 +708,7 @@
 <section>
   <div class="wrap narrow">
     <h2>6. Symmetries and matrices</h2>
-    <p>Groups also come from turning and reflecting shapes. A <b>symmetry</b> of a shape is a turn or a reflection that leaves the shape looking the same. Combining two symmetries (do one, then the other) gives another symmetry, so closure holds. Doing nothing is the identity, and every turn or reflection can be undone, so inverses exist.</p>
+    <p>Groups also come from turning and reflecting shapes. A <b>{term:symmetry-of-a-shape|symmetry}</b> of a shape is a turn or a reflection that leaves the shape looking the same. Combining two symmetries (do one, then the other) gives another symmetry, so closure holds. Doing nothing is the identity, and every turn or reflection can be undone, so inverses exist.</p>
     <p>An equilateral triangle has six symmetries. Let {m:r} be the turn by 120 degrees, and let {m:s} be a reflection in a line through a corner. In a product, {m:xy} means do {m:y} first, then {m:x}. Then {m:r^3=e} and {m:s^2=e}, and turning and reflecting in the other order gives {m:rs=sr^2}. The six symmetries are {m:e}, {m:r}, {m:r^2}, {m:s}, {m:sr} and {m:sr^2}. Here is the table.</p>
     <div class="qtable-wide" tabindex="0" role="region" aria-label="Table of the symmetries of a triangle">
     <table class="key-table">
@@ -724,7 +724,7 @@
       </tbody>
     </table>
     </div>
-    <p>Matrices give groups too. You can multiply matrices, and matrix multiplication is associative. For a set of matrices to be a group under multiplication, check closure by multiplying, take the identity matrix {m:I}, and check each matrix has a partner whose product is {m:I}.</p>
+    <p>Matrices give groups too. You can multiply matrices, and {term:matrix-multiplication|matrix multiplication} is associative. For a set of matrices to be a group under multiplication, check closure by multiplying, take the identity matrix {m:I}, and check each matrix has a partner whose product is {m:I}.</p>
     <div class="key">
       <p><b>Key idea:</b> the symmetries of a shape form a group, with &ldquo;do one then the other&rdquo; as the operation. A group of symmetries or matrices is read like any other: find orders by taking powers, and the group is abelian only if every product can be swapped.</p>
     </div>
@@ -824,7 +824,7 @@
     <ul class="tick">
       <li><b>Solving {m:ax=b}.</b> Multiply on the left by {m:a^(-1)}: {m:x=a^(-1)b}. For {m:xa=b} multiply on the right: {m:x=b a^(-1)}.</li>
       <li><b>Cancelling.</b> If {m:ab=ac} then {m:b=c}, and if {m:ba=ca} then {m:b=c}.</li>
-      <li><b>The inverse of a product.</b> {m:(ab)^(-1)=b^(-1)a^(-1)}: the order reverses, like taking off your socks and shoes. For three elements, {m:(abc)^(-1)=c^(-1)b^(-1)a^(-1)}.</li>
+      <li><b>The {term:inverse-of-a-product|inverse of a product}.</b> {m:(ab)^(-1)=b^(-1)a^(-1)}: the order reverses, like taking off your socks and shoes. For three elements, {m:(abc)^(-1)=c^(-1)b^(-1)a^(-1)}.</li>
       <li><b>The identity and each inverse are unique.</b> A group has only one identity, and each element has only one inverse. The prove-it section shows why.</li>
     </ul>
     <div class="key">

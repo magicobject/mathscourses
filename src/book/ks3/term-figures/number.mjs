@@ -126,7 +126,7 @@ export const NUMBER_FIGURES = {
     text(250, 140, 'the square root', 'sm'), text(250, 160, 'is the side length', 'sm')),
 
   surd: figure('A square with sides of length one and a thick diagonal labelled with the square root of two, with a note that this length cannot be written exactly as a whole number or a fraction',
-    rect(50, 50, 100, 100, 'fy'), line(50, 150, 150, 50, 's-hl bold'), text(100, 172, '1', 'lg'), text(36, 106, '1', 'lg'), text(124, 134, '&radic;2', 'xl c-hl'),
+    rect(50, 50, 100, 100, 'fy'), line(50, 150, 150, 50, 's-hl bold'), text(100, 172, '1', 'lg'), text(36, 106, '1', 'lg'), text(118, 116, '&radic;2', 'xl c-hl'),
     text(172, 78, 'a surd is a root', 'sm', 'start'), text(172, 98, 'with a decimal that', 'sm', 'start'), text(172, 118, 'never ends, so we', 'sm', 'start'), text(172, 138, 'keep the root sign', 'sm', 'start')),
 
   'square-number': figure('Four squares of dots, one dot, two by two, three by three and four by four',

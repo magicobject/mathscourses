@@ -4,7 +4,7 @@
     <div>
       <span class="eyebrow">Differential equations &middot; Part 2</span>
       <h1>Coupled first-order systems</h1>
-      <p class="lead">Until now there has been one unknown function. Here there are two, and each one&rsquo;s rate of change depends on both: {m:frac(dx, dt)=a x+b y} and {m:frac(dy, dt)=c x+d y}. Think of the salt in two linked tanks, or the numbers of prey and predators in a wood. You cannot solve the first equation alone, because it contains {m:y}, which is changing too. The way through is to <b>eliminate</b> one variable: differentiate the first equation, replace the new {m:frac(dy, dt)} using the second, and replace {m:y} using the first. That leaves one second-order equation for {m:x}, which you can already solve. This page shows the elimination, how to get {m:y} back without any new constants, how to use starting values, what to do when there is a constant or an exponential term, and how to read the long-term behaviour from the roots.</p>
+      <p class="lead">Until now there has been one unknown function. Here there are two, and each one&rsquo;s rate of change depends on both: {m:frac(dx, dt)=a x+b y} and {m:frac(dy, dt)=c x+d y}. Think of the salt in two linked tanks, or the numbers of {term:predator-prey-model|prey and predators} in a wood. You cannot solve the first equation alone, because it contains {m:y}, which is changing too. The way through is to <b>{term:eliminating-a-variable|eliminate}</b> one variable: differentiate the first equation, replace the new {m:frac(dy, dt)} using the second, and replace {m:y} using the first. That leaves one second-order equation for {m:x}, which you can already solve. This page shows the elimination, how to get {m:y} back without any new constants, how to use starting values, what to do when there is a constant or an exponential term, and how to read the {term:long-term-behaviour|long-term behaviour} from the roots.</p>
       <p class="where-use"><b>Where you will use this:</b> in models with two interacting quantities (two tanks, two populations, two linked masses), and in exam questions that give a pair of linked equations and ask you to reduce them to one second-order equation, solve it, and say what happens in the long run.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
@@ -19,7 +19,7 @@
     <div class="key"><p>This page builds on the topic <a href="second-order-particular.html">Particular integrals</a>. You need to solve a second-order equation with constant coefficients from its auxiliary equation (two real roots, a repeated root or a complex pair), to find a particular integral when the right-hand side is a constant or an exponential, and to find {m:A} and {m:B} from starting values. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-two-equations-become-one">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
     <p><b>Which exam boards need this?</b> Further Maths specifications generally include a pair of coupled first-order linear equations with constant coefficients, reduced to a single second-order equation by eliminating one variable, solved, and interpreted in a context such as populations or tanks. Some boards limit the equations to linear forms, and boards differ over whether a constant or exponential term may appear and how much interpretation they ask for. Check your own specification for what is given and what you must learn.</p>
-    <p><b>Names.</b> This page uses {m:t} for time and writes the system as {m:frac(dx, dt)=a x+b y} and {m:frac(dy, dt)=c x+d y}, with {m:a}, {m:b}, {m:c} and {m:d} real numbers. In working, {m:x'} means {m:frac(dx, dt)} and {m:x''} means {m:frac(d^2x, dt^2)}. The roots of the auxiliary equation are called {m:m}. When the equations have a constant or other term added on the right, the system is <b>forced</b>, and an <b>equilibrium</b> is a pair of values at which both rates of change are zero.</p>
+    <p><b>Names.</b> This page uses {m:t} for time and writes the system as {m:frac(dx, dt)=a x+b y} and {m:frac(dy, dt)=c x+d y}, with {m:a}, {m:b}, {m:c} and {m:d} real numbers. In working, {m:x'} means {m:frac(dx, dt)} and {m:x''} means {m:frac(d^2x, dt^2)}. The roots of the auxiliary equation are called {m:m}. When the equations have a constant or other term added on the right, the system is <b>{term:forced-system|forced}</b>, and an <b>{term:system-equilibrium|equilibrium}</b> is a pair of values at which both rates of change are zero.</p>
     <p><b>Calculator or by hand?</b> The algebra is done by hand, and most answers are exact. Use a calculator only for decimal answers, and keep the exact form until the last line.</p></div>
   </div>
 </section>
@@ -89,10 +89,10 @@
 <section>
   <div class="wrap narrow">
     <h2>1. Two equations become one</h2>
-    <p>Two tanks of water are joined by pipes. Let {m:x} be the kilograms of salt in the first tank and {m:y} the kilograms in the second, at time {m:t}. Salt flows both ways, so the rate at which {m:x} changes depends on how much salt is in each tank. Suppose {m:frac(dx, dt)=x+2y} and {m:frac(dy, dt)=3x+2y}. The first equation contains {m:y}, so it cannot be solved by itself. The second contains {m:x}, so neither can it. The two are <b>coupled</b>.</p>
+    <p>Two tanks of water are joined by pipes. Let {m:x} be the kilograms of salt in the first tank and {m:y} the kilograms in the second, at time {m:t}. Salt flows both ways, so the rate at which {m:x} changes depends on how much salt is in each tank. Suppose {m:frac(dx, dt)=x+2y} and {m:frac(dy, dt)=3x+2y}. The first equation contains {m:y}, so it cannot be solved by itself. The second contains {m:x}, so neither can it. The two are <b>{term:coupled-equations|coupled}</b>.</p>
     <p>The way out is to turn two first-order equations into one second-order equation, using only differentiation and substitution.</p>
     <div class="key">
-      <p><b>Key idea:</b> for {m:frac(dx, dt)=a x+b y} and {m:frac(dy, dt)=c x+d y} with {m:b!=0}: (1) differentiate the first equation, giving {m:x''=a x'+b y'}. (2) Replace {m:y'} using the second equation. (3) Replace {m:y} using the first equation rearranged, {m:y=frac(x'-a x, b)}. The result is always {m:x''-(a+d)x'+(a d-b c)x=0}, a second-order equation with constant coefficients and zero on the right. Solve it by its auxiliary equation {m:m^2-(a+d)m+(a d-b c)=0}.</p>
+      <p><b>Key idea:</b> for {m:frac(dx, dt)=a x+b y} and {m:frac(dy, dt)=c x+d y} with {m:b!=0}: (1) differentiate the first equation, giving {m:x''=a x'+b y'}. (2) Replace {m:y'} using the second equation. (3) Replace {m:y} using the first equation rearranged, {m:y=frac(x'-a x, b)}. The result is always {m:x''-(a+d)x'+(a d-b c)x=0}, a second-order equation with {term:constant-coefficients|constant coefficients} and zero on the right. Solve it by its {term:auxiliary-equation|auxiliary equation} {m:m^2-(a+d)m+(a d-b c)=0}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: eliminating y</h3>
@@ -436,7 +436,7 @@
       <ol class="steps">
         <li>{m:a+d=4} and {m:a d-b c=3+2=5}, so the auxiliary equation is {m:m^2-4m+5=0}.</li>
         <li>The discriminant is {m:16-20=-4}, which is negative, so the roots are a complex pair: {m:m=2 plusminus i}.</li>
-        <li>So {m:x=e^(2t)(A cos t+B sin t)}: an oscillation that grows, because the real part is positive.</li>
+        <li>So {m:x=e^(2t)(A cos t+B sin t)}: an oscillation that grows, because the {term:real-part|real part} is positive.</li>
       </ol>
     </div>
     <div class="worked faded">
@@ -510,8 +510,8 @@
 <section>
   <div class="wrap narrow">
     <h2>4. Constant terms and equilibrium</h2>
-    <p>A constant on the right of an equation, such as a steady supply pumped into a tank, makes the system <b>forced</b>. The elimination is the same, but the second-order equation now has a non-zero right-hand side, so you need a particular integral as well as a complementary function, exactly as in the last topic.</p>
-    <p>When the forcing is constant there is a short cut for the particular integral. At an <b>equilibrium</b> both rates are zero, so the pair of values can be found by setting both right-hand sides to zero and solving. Those values are the constant particular integrals of {m:x} and {m:y}.</p>
+    <p>A constant on the right of an equation, such as a steady supply pumped into a tank, makes the system <b>{term:forced-system|forced}</b>. The elimination is the same, but the second-order equation now has a non-zero right-hand side, so you need a {term:particular-integral|particular integral} as well as a {term:complementary-function|complementary function}, exactly as in the last topic.</p>
+    <p>When the forcing is constant there is a short cut for the particular integral. At an <b>{term:system-equilibrium|equilibrium}</b> both rates are zero, so the pair of values can be found by setting both right-hand sides to zero and solving. Those values are the constant particular integrals of {m:x} and {m:y}.</p>
     <div class="key">
       <p><b>Key idea:</b> with a constant added to a system, (1) eliminate as before, getting {m:x''-(a+d)x'+(a d-b c)x=} a constant. (2) The complementary function comes from the same auxiliary equation as without the constant. (3) The particular integral is the equilibrium value of {m:x}, found by setting both rates to zero. (4) Get {m:y} from the first equation, and use the starting values on the whole solution.</p>
     </div>
@@ -643,7 +643,7 @@
 <section>
   <div class="wrap narrow">
     <h2>5. Long-term behaviour of a model</h2>
-    <p>The roots decide the long-term behaviour. A real root {m:m} contributes {m:e^(m t)}, which dies away if {m:m} is negative and grows if {m:m} is positive. A complex pair {m:p plusminus q i} contributes {m:e^(p t)} times an oscillation of period {m:frac(2 pi, q)}. So the real part {m:p} says whether the swings shrink or grow, and {m:q} says how fast they swing.</p>
+    <p>The roots decide the {term:long-term-behaviour|long-term behaviour}. A real root {m:m} contributes {m:e^(m t)}, which dies away if {m:m} is negative and grows if {m:m} is positive. A complex pair {m:p plusminus q i} contributes {m:e^(p t)} times an oscillation of period {m:frac(2 pi, q)}. So the real part {m:p} says whether the swings shrink or grow, and {m:q} says how fast they swing.</p>
     <p>When one root is bigger than the other, the bigger exponential wins in the end. For large {m:t} both {m:x} and {m:y} are dominated by it, so the ratio {m:frac(y, x)} settles to a fixed number.</p>
     <div class="key">
       <p><b>Key idea:</b> read the roots. Both real and negative: the solution dies away to the equilibrium (or to zero if there is none). A positive real root: the solution grows, unless the starting values remove that exponential, and {m:frac(y, x)} tends to {m:frac(m-a, b)} for the largest root {m:m}. Complex with negative real part: swings that shrink. Complex with positive real part: swings that grow. Real part zero: steady swings of the same size, with period {m:frac(2 pi, q)}. Then say what it means in the context.</p>
@@ -1200,7 +1200,7 @@
       <li><b>Why the answer is symmetric.</b> Eliminating {m:x} instead gives {m:y''-(a+d)y'+(a d-b c)y=0}, with the same auxiliary equation. So {m:x} and {m:y} are built from the same exponentials, in different proportions.</li>
       <li><b>Why the equilibrium is the particular integral.</b> A constant solution has zero derivatives, so it is exactly a pair of values where both rates are zero. A constant right-hand side is matched by a constant particular integral.</li>
       <li><b>Why the largest root decides the long run.</b> An exponential with a bigger exponent eventually dwarfs the others. Dividing through by it leaves the other terms tending to zero, so the ratio of {m:y} to {m:x} settles to a fixed number.</li>
-      <li><b>Why the real part and the imaginary part do different jobs.</b> The factor {m:e^(p t)} sets whether the swings grow or shrink, and the cosine and sine set the period. They multiply, so one cannot change the other.</li>
+      <li><b>Why the real part and the {term:imaginary-part|imaginary part} do different jobs.</b> The factor {m:e^(p t)} sets whether the swings grow or shrink, and the cosine and sine set the period. They multiply, so one cannot change the other.</li>
     </ul>
     <h2>Common traps</h2>
     <ul class="tick traps">

@@ -4,7 +4,7 @@
     <div>
       <span class="eyebrow">Pure options &middot; Part 3</span>
       <h1>Recurrence relations</h1>
-      <p class="lead">A <b>recurrence relation</b> builds a sequence one term at a time, such as {m:u_(n+1)=3u_n-4}. It is quick to use one step at a time, and slow when you want the 50th term. This page shows how to turn the rule into a formula for {m:u_n} that gives any term at once. For a rule of the form {m:u_(n+1)=a*u_n+b} the formula comes from a <b>fixed point</b>. For a rule with {m:n} in it, and for a second-order rule that uses the two terms before, it comes from a trial solution, in the same way as for a differential equation. The page also shows what the sequence does in the long run, and how to prove a closed form by induction.</p>
+      <p class="lead">A <b>recurrence relation</b> builds a sequence one term at a time, such as {m:u_(n+1)=3u_n-4}. It is quick to use one step at a time, and slow when you want the 50th term. This page shows how to turn the rule into a formula for {m:u_n} that gives any term at once. For a rule of the form {m:u_(n+1)=a*u_n+b} the formula comes from a <b>{term:recurrence-fixed-point|fixed point}</b>. For a rule with {m:n} in it, and for a {term:second-order-recurrence|second-order rule} that uses the two terms before, it comes from a trial solution, in the same way as for a differential equation. The page also shows what the sequence does in the long run, and how to prove a closed form by induction.</p>
       <p class="where-use"><b>Where you will use this:</b> in modelling questions about money, populations and repeated processes, in the Fibonacci numbers and their closed form, and in any exam question that says &ldquo;find a formula for {m:u_n}&rdquo; or &ldquo;prove by induction that&rdquo; for a sequence defined by a rule.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
@@ -18,7 +18,7 @@
     {prereqs}
     <div class="key"><p>This page builds on <a href="induction.html">Proof by induction</a> in this course, and on A-level <a href="../a-level/sequences.html">Sequences and recurrence relations</a>. You need to know the four parts of an induction proof, and to use a rule such as {m:u_(n+1)=2u_n+3} to find the next term from the one before. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-a-first-order-rule-and-its-closed-form">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
-    <p><b>Which exam boards need this?</b> Some Further Maths specifications list recurrence relations as an option or as additional pure content, usually first-order and second-order linear rules with constant coefficients, their closed forms, and proof by induction. Boards differ over how far they go, for example over whether a rule with a term in {m:n} on the right is set, so check your own specification for what is given and what you must learn.</p>
+    <p><b>Which exam boards need this?</b> Some Further Maths specifications list recurrence relations as an option or as additional pure content, usually first-order and second-order linear rules with constant coefficients, their closed forms, and {term:proof-by-induction|proof by induction}. Boards differ over how far they go, for example over whether a rule with a term in {m:n} on the right is set, so check your own specification for what is given and what you must learn.</p>
     <p><b>Names.</b> The terms of the sequence are {m:u_1}, {m:u_2}, {m:u_3} and so on, and {m:u_n} is the term in position {m:n}. A first-order rule is {m:u_(n+1)=a*u_n+b}. A second-order rule is {m:u_(n+2)=c*u_(n+1)+d*u_n}, with {m:g} added on the right when there is a constant term. The fixed point is {m:L}. In a trial solution the unknown numbers are {m:P} and {m:Q}. In a closed form the unknown numbers are {m:A} and {m:B}. The letter {m:m} is for a root of the auxiliary equation, with {m:m_1} and {m:m_2} when there are two. The letter {m:k} is used only in a proof by induction.</p>
     <p><b>Calculator or by hand?</b> The algebra is done by hand, and every answer is an exact whole number or fraction. Use a calculator to check a term, never in place of the working. A closed form that you have found should always be checked against the first terms.</p></div>
   </div>
@@ -89,8 +89,8 @@
 <section>
   <div class="wrap narrow">
     <h2>1. A first-order rule and its closed form</h2>
-    <p>A rule such as {m:u_(n+1)=3u_n-4}, with a starting value such as {m:u_1=5}, gives every term one step at a time: {m:5, 11, 29, 83, "..."}. To find {m:u_50} that way you would need fifty steps. A <b>closed form</b> is a formula for {m:u_n} that uses {m:n} directly, so any term takes one calculation.</p>
-    <p>The rule has the shape {m:u_(n+1)=a*u_n+b}, where {m:a} and {m:b} are numbers. The key is a number that the rule leaves alone. The <b>fixed point</b> {m:L} is the value that does not change when you apply the rule, so it satisfies {m:L=a*L+b}. If {m:a} is not 1, this gives {m:L=frac(b, 1-a)}.</p>
+    <p>A {term:first-order-recurrence|rule} such as {m:u_(n+1)=3u_n-4}, with a starting value such as {m:u_1=5}, gives every term one step at a time: {m:5, 11, 29, 83, "..."}. To find {m:u_50} that way you would need fifty steps. A <b>{term:closed-form-of-a-sequence|closed form}</b> is a formula for {m:u_n} that uses {m:n} directly, so any term takes one calculation.</p>
+    <p>The rule has the shape {m:u_(n+1)=a*u_n+b}, where {m:a} and {m:b} are numbers. The key is a number that the rule leaves alone. The <b>{term:recurrence-fixed-point|fixed point}</b> {m:L} is the value that does not change when you apply the rule, so it satisfies {m:L=a*L+b}. If {m:a} is not 1, this gives {m:L=frac(b, 1-a)}.</p>
     <p>Why does {m:L} give a closed form? Take the opening example, {m:u_(n+1)=3u_n-4} with {m:u_1=5}, and look at how far each term is from the fixed point. Here {m:L=3L-4} gives {m:L=2}, so measure each term's gap from 2. The table shows the terms and their gaps.</p>
     <table class="key-table">
       <caption>The terms of {m:u_(n+1)=3u_n-4} with {m:u_1=5}, and their gaps from 2</caption>
@@ -376,7 +376,7 @@
 <section>
   <div class="wrap narrow">
     <h2>3. A rule with {m:n} in it</h2>
-    <p>Now let the rule have a term that depends on {m:n}, such as {m:u_(n+1)=3u_n+2n+1}. There is no single fixed point, because the extra term changes with {m:n}. The method is the one for a differential equation. The general solution is a <b>complementary part</b> plus a <b>particular part</b>.</p>
+    <p>Now let the rule have a term that depends on {m:n}, such as {m:u_(n+1)=3u_n+2n+1}. There is no single fixed point, because the extra term changes with {m:n}. The method is the one for a differential equation. The general solution is a <b>{term:complementary-part|complementary part}</b> plus a <b>{term:particular-part|particular part}</b>.</p>
     <ul class="tick">
       <li>The complementary part solves the rule with the extra term removed, {m:u_(n+1)=a*u_n}. Its solutions are {m:A*a^n}, for any number {m:A}.</li>
       <li>The particular part is any one solution of the whole rule. Try a sequence with the same shape as the extra term. For a straight line in {m:n} try {m:u_n=P*n+Q}, and for a multiple of {m:4^n} try {m:u_n=P*4^n}. Put it into the rule and compare coefficients.</li>
@@ -507,13 +507,13 @@
 <section>
   <div class="wrap narrow">
     <h2>4. A second-order rule</h2>
-    <p>A <b>second-order</b> rule builds each term from the two before it: {m:u_(n+2)=c*u_(n+1)+d*u_n}. It needs two starting values, {m:u_1} and {m:u_2}. The best-known example is the Fibonacci sequence, {m:1, 1, 2, 3, 5, 8, "..."}, where {m:c=1} and {m:d=1}.</p>
-    <p>A geometric sequence {m:u_n=m^n} is the simplest thing to try. Put it into the rule: {m:m^(n+2)=c*m^(n+1)+d*m^n}. Divide by {m:m^n}, and the powers of {m:n} go: {m:m^2=c*m+d}. This is the <b>auxiliary equation</b>, {m:m^2-c*m-d=0}, the same idea as for a second-order differential equation. Each root {m:m} of it gives a solution {m:m^n}.</p>
+    <p>A <b>{term:second-order-recurrence|second-order}</b> rule builds each term from the two before it: {m:u_(n+2)=c*u_(n+1)+d*u_n}. It needs two starting values, {m:u_1} and {m:u_2}. The best-known example is the {term:fibonacci-sequence|Fibonacci sequence}, {m:1, 1, 2, 3, 5, 8, "..."}, where {m:c=1} and {m:d=1}.</p>
+    <p>A geometric sequence {m:u_n=m^n} is the simplest thing to try. Put it into the rule: {m:m^(n+2)=c*m^(n+1)+d*m^n}. Divide by {m:m^n}, and the powers of {m:n} go: {m:m^2=c*m+d}. This is the <b>{term:recurrence-auxiliary-equation|auxiliary equation}</b>, {m:m^2-c*m-d=0}, the same idea as for a second-order differential equation. Each root {m:m} of it gives a solution {m:m^n}.</p>
     <ul class="tick">
       <li><b>Two different real roots</b> {m:m_1} and {m:m_2}: the general solution is {m:u_n=A*m_1^n+B*m_2^n}.</li>
       <li><b>A repeated root</b> {m:m}: the general solution is {m:u_n=(A+B*n)*m^n}.</li>
     </ul>
-    <p>Then use {m:u_1} and {m:u_2} to get two equations for {m:A} and {m:B}. If the auxiliary equation has no real roots, the solution uses complex numbers. That case is not on this page.</p>
+    <p>Then use {m:u_1} and {m:u_2} to get two equations for {m:A} and {m:B}. If the auxiliary equation has no real roots, the solution uses {term:complex-number|complex numbers}. That case is not on this page.</p>
     <div class="key">
       <p><b>Key idea:</b> the auxiliary equation is {m:m^2=c*m+d}. Two roots give {m:A*m_1^n+B*m_2^n}, a repeated root gives {m:(A+B*n)*m^n}, and {m:u_1} and {m:u_2} give {m:A} and {m:B}.</p>
     </div>
@@ -779,7 +779,7 @@
 <section>
   <div class="wrap narrow">
     <h2>6. Proving a closed form by induction</h2>
-    <p>A formula that you have found, or guessed from the first terms, is a <b>conjecture</b> until it is proved. Induction proves it for every {m:n}. The proof has the four parts from <a href="induction.html">Proof by induction</a>, and the step always starts from the rule.</p>
+    <p>A formula that you have found, or guessed from the first terms, is a <b>{term:conjecture|conjecture}</b> until it is proved. Induction proves it for every {m:n}. The proof has the four parts from <a href="induction.html">Proof by induction</a>, and the step always starts from the rule.</p>
     <p><b>First-order rule.</b> The basis is {m:n=1}. The assumption is that the formula gives {m:u_k}. In the step, write {m:u_(k+1)=a*u_k+b}, put the assumed formula in for {m:u_k}, and simplify to the formula with {m:n=k+1}.</p>
     <p><b>Second-order rule.</b> The term {m:u_(k+2)} depends on two earlier terms, so two cases are needed at each stage. The basis checks <em>both</em> {m:n=1} and {m:n=2}. The assumption is that the formula is true for both {m:n=k} and {m:n=k+1}. The step writes {m:u_(k+2)=c*u_(k+1)+d*u_k}, puts in both assumed formulae, and simplifies to the formula with {m:n=k+2}.</p>
     <div class="key">

@@ -4,7 +4,7 @@
     <div>
       <span class="eyebrow">Differential equations &middot; Part 2</span>
       <h1>Second-order equations: the auxiliary equation</h1>
-      <p class="lead">A second-order equation has {m:frac(d^2y, dx^2)} in it, as well as {m:frac(dy, dx)} and {m:y}. When the three coefficients are plain numbers and the right-hand side is zero, there is a lovely shortcut. Try {m:y=e^(m x)}, and the whole differential equation collapses into an ordinary quadratic in {m:m}, called the <b>auxiliary equation</b>. The roots of that quadratic tell you the solution. This page shows the three cases (two different real roots, a repeated root and a pair of complex roots), why the complex case gives sines and cosines, how to find the two constants from starting values, and what the roots tell you about the shape of the graph.</p>
+      <p class="lead">A {term:order-of-differential-equation|second-order} equation has {m:frac(d^2y, dx^2)} in it, as well as {m:frac(dy, dx)} and {m:y}. When the three coefficients are plain numbers and the right-hand side is zero, there is a lovely shortcut. Try {m:y=e^(m x)}, and the whole differential equation collapses into an ordinary quadratic in {m:m}, called the <b>{term:auxiliary-equation|auxiliary equation}</b>. The roots of that quadratic tell you the solution. This page shows the three cases (two different real roots, a repeated root and a pair of complex roots), why the complex case gives sines and cosines, how to find the two constants from starting values, and what the roots tell you about the shape of the graph.</p>
       <p class="where-use"><b>Where you will use this:</b> in the next topic, where the right-hand side is not zero; in the later topic on oscillations and damping, where the roots decide whether a motion dies away, repeats or grows; and in exam questions that give an equation and ask for a general or particular solution.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
@@ -18,8 +18,8 @@
     {prereqs}
     <div class="key"><p>This page builds on the topics <a href="integrating-factor.html">First-order linear equations</a> and <a href="complex-exponential-form.html">Euler&rsquo;s formula</a>, and on A-level <a href="../a-level/quadratics.html">Quadratics</a>. You need to know what a general solution and an initial condition are, how to solve a quadratic (by factorising or with the formula, including when the roots are complex), and how to write {m:e^(i theta)} as {m:cos theta+i sin theta}. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-the-auxiliary-equation-with-two-real-r">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
-    <p><b>Which exam boards need this?</b> Further Maths specifications generally include second-order equations with constant coefficients, solved through the auxiliary equation, with real, repeated and complex roots, and with the constants found from starting values. Boards differ over how much of the reasoning for the complex case you must show, so check your own specification for what is given and what you must learn.</p>
-    <p><b>Names.</b> This page writes the equation as {m:a frac(d^2y, dx^2)+b frac(dy, dx)+c y=0}, with {m:a}, {m:b} and {m:c} real numbers and {m:a!=0}. The quadratic {m:a m^2+b m+c=0} is the <b>auxiliary equation</b>. Its roots are {m:m_1} and {m:m_2}. When they are complex they are written {m:p plusminus q i}, with {m:q>0}. The equation with zero on the right is also called <b>homogeneous</b>.</p>
+    <p><b>Which exam boards need this?</b> Further Maths specifications generally include second-order equations with {term:constant-coefficients|constant coefficients}, solved through the auxiliary equation, with real, repeated and complex roots, and with the constants found from starting values. Boards differ over how much of the reasoning for the complex case you must show, so check your own specification for what is given and what you must learn.</p>
+    <p><b>Names.</b> This page writes the equation as {m:a frac(d^2y, dx^2)+b frac(dy, dx)+c y=0}, with {m:a}, {m:b} and {m:c} real numbers and {m:a!=0}. The quadratic {m:a m^2+b m+c=0} is the <b>auxiliary equation</b>. Its roots are {m:m_1} and {m:m_2}. When they are complex they are written {m:p plusminus q i}, with {m:q>0}. The equation with zero on the right is also called <b>{term:homogeneous-linear-equation|homogeneous}</b>.</p>
     <p><b>Calculator or by hand?</b> The algebra is done by hand, and most answers are exact. Use a calculator only for decimal answers, and keep the exact form until the last line.</p></div>
   </div>
 </section>
@@ -98,9 +98,9 @@
     <h2>1. The auxiliary equation with two real roots</h2>
     <p>Look for a solution of {m:a frac(d^2y, dx^2)+b frac(dy, dx)+c y=0} that is an exponential, {m:y=e^(m x)}. Differentiating gives {m:frac(dy, dx)=m e^(m x)} and {m:frac(d^2y, dx^2)=m^2 e^(m x)}. Put them in:</p>
     <p>{md:a m^2 e^(m x)+b m e^(m x)+c e^(m x)=(a m^2+b m+c)e^(m x)=0}</p>
-    <p>An exponential is never zero, so the bracket must be zero. That is the <b>auxiliary equation</b>. Every root {m:m} of it gives a solution {m:e^(m x)}.</p>
+    <p>An exponential is never zero, so the bracket must be zero. That is the <b>{term:auxiliary-equation|auxiliary equation}</b>. Every root {m:m} of it gives a solution {m:e^(m x)}.</p>
     <div class="key">
-      <p><b>Key idea:</b> to solve {m:a frac(d^2y, dx^2)+b frac(dy, dx)+c y=0}, write the auxiliary equation {m:a m^2+b m+c=0} (the coefficients keep their signs) and solve it. If it has two different real roots {m:m_1} and {m:m_2}, the <b>general solution</b> is {m:y=A e^(m_1 x)+B e^(m_2 x)}. A second-order equation has two arbitrary constants, {m:A} and {m:B}, one for each root. A sum of two solutions, and a number times a solution, are also solutions.</p>
+      <p><b>Key idea:</b> to solve {m:a frac(d^2y, dx^2)+b frac(dy, dx)+c y=0}, write the auxiliary equation {m:a m^2+b m+c=0} (the coefficients keep their signs) and solve it. If it has two different real roots {m:m_1} and {m:m_2}, the <b>general solution</b> is {m:y=A e^(m_1 x)+B e^(m_2 x)}. A second-order equation has two {term:arbitrary-constant|arbitrary constants}, {m:A} and {m:B}, one for each root. {term:principle-of-superposition|A sum of two solutions}, and a number times a solution, are also solutions.</p>
     </div>
     <p>The quadratic is solved by factorising, or with the formula {m:m=frac(-b plusminus sqrt(b^2-4a c), 2a)}. In the formula the numerator is {m:-b plusminus sqrt(b^2-4a c)} and the denominator is {m:2a}. Two different real roots need {m:b^2-4a c>0}.</p>
     <div class="worked">
@@ -420,9 +420,9 @@
 <section>
   <div class="wrap narrow">
     <h2>3. Complex roots</h2>
-    <p>When {m:b^2-4a c<0} the quadratic formula has the square root of a negative number, and the roots are a conjugate pair {m:p plusminus q i}. Here {m:p=-frac(b, 2a)} and {m:q=frac(sqrt(4a c-b^2), 2a)}, with {m:a>0} so that {m:q>0}. The complex numbers {m:e^((p+q i)x)} and {m:e^((p-q i)x)} are solutions, but the equation has real coefficients and a real solution is wanted. Euler&rsquo;s formula, {m:e^(i theta)=cos theta+i sin theta}, turns them into real ones. Put {m:theta=q x}:</p>
+    <p>When {m:b^2-4a c<0} the quadratic formula has the square root of a negative number, and the roots are a conjugate pair {m:p plusminus q i}. Here {m:p=-frac(b, 2a)} and {m:q=frac(sqrt(4a c-b^2), 2a)}, with {m:a>0} so that {m:q>0}. The {term:complex-number|complex numbers} {m:e^((p+q i)x)} and {m:e^((p-q i)x)} are solutions, but the equation has {term:real-coefficients|real coefficients} and a real solution is wanted. Euler&rsquo;s formula, {m:e^(i theta)=cos theta+i sin theta}, turns them into real ones. Put {m:theta=q x}:</p>
     <p>{md:e^((p+q i)x)=e^(p x) e^(i q x)=e^(p x)(cos q x+i sin q x)}</p>
-    <p>The equation is linear with real coefficients, so the real part and the imaginary part of a solution are each a solution. That gives two real solutions, {m:e^(p x)cos q x} and {m:e^(p x)sin q x}, and the general solution is a combination of them.</p>
+    <p>The equation is {term:linear-differential-equation|linear} with real coefficients, so the {term:real-part|real part} and the {term:imaginary-part|imaginary part} of a solution are each a solution. That gives two real solutions, {m:e^(p x)cos q x} and {m:e^(p x)sin q x}, and the general solution is a combination of them.</p>
     <div class="key">
       <p><b>Key idea:</b> if the auxiliary equation has complex roots {m:p plusminus q i} (with {m:q>0}), the general solution is {m:y=e^(p x)(A cos q x+B sin q x)}. The real part {m:p} of the roots is the exponent. The imaginary part {m:q} is the frequency inside the cosine and the sine. If {m:p=0} (that is, {m:b=0}), there is no exponential: the solution is {m:y=A cos q x+B sin q x}. The constants {m:A} and {m:B} are real.</p>
     </div>
@@ -757,7 +757,7 @@
     <p class="aim">Read from the roots whether a solution oscillates, grows or dies away, and how often it crosses the x-axis.</p>
     <p>The roots tell you what the graph does before you find {m:A} and {m:B}. The first question is whether it wiggles. Complex roots give a cosine and a sine, so the graph oscillates. Real roots give exponentials, which never oscillate.</p>
     <div class="key">
-      <p><b>Key idea:</b> <b>Two different real roots.</b> The graph does not oscillate and crosses the {m:x}-axis at most once. For large {m:x} the term with the larger root dominates. <b>A repeated root {m:m}.</b> The graph crosses the axis at most once, where {m:A+B x=0}. If {m:m<0}, the solution tends to 0 as {m:x} grows, because {m:e^(m x)} shrinks faster than {m:x} grows. <b>Complex roots {m:p plusminus q i}.</b> The graph oscillates with period {m:frac(2 pi, q)}, crossing the axis every {m:frac(pi, q)}. Its height is held between the curves {m:plusminus C e^(p x)}: shrinking if {m:p<0}, constant if {m:p=0}, growing if {m:p>0}.</p>
+      <p><b>Key idea:</b> <b>Two different real roots.</b> The graph does not oscillate and crosses the {m:x}-axis at most once. For large {m:x} the term with the larger root {term:dominant-term|dominates}. <b>A repeated root {m:m}.</b> The graph crosses the axis at most once, where {m:A+B x=0}. If {m:m<0}, the solution tends to 0 as {m:x} grows, because {m:e^(m x)} shrinks faster than {m:x} grows. <b>Complex roots {m:p plusminus q i}.</b> The graph oscillates with period {m:frac(2 pi, q)}, crossing the axis every {m:frac(pi, q)}. Its height is held between the curves {m:plusminus C e^(p x)}: shrinking if {m:p<0}, constant if {m:p=0}, growing if {m:p>0}.</p>
     </div>
     <p>If {m:a}, {m:b} and {m:c} are all positive, every solution tends to 0 as {m:x} grows. For real roots, their sum {m:-frac(b, a)} is negative and their product {m:frac(c, a)} is positive, so both are negative. For complex roots, {m:p=-frac(b, 2a)} is negative.</p>
     <div class="worked">
@@ -788,7 +788,7 @@
         <li>The period is {m:frac(2 pi, 2)=pi}, and the graph crosses the axis every {m:frac(pi, 2)}.</li>
         <li>The height shrinks like {m:e^(-x)}. After one period it is multiplied by {m:e^(-pi)=0.043}.</li>
       </ol>
-      <figure class="figure-lg">{fig:second-order-homogeneous-complex-roots}<figcaption>The solution {m:y=e^(-x)cos 2x} of {m:frac(d^2y, dx^2)+2 frac(dy, dx)+5y=0}. The dotted curves {m:y=plusminus e^(-x)} are the envelope that holds it in.</figcaption></figure>
+      <figure class="figure-lg">{fig:second-order-homogeneous-complex-roots}<figcaption>The solution {m:y=e^(-x)cos 2x} of {m:frac(d^2y, dx^2)+2 frac(dy, dx)+5y=0}. The dotted curves {m:y=plusminus e^(-x)} are the {term:oscillation-envelope|envelope} that holds it in.</figcaption></figure>
     </div>
     <div class="worked">
       <h3>Worked example: a growing oscillation</h3>

@@ -4,7 +4,7 @@
     <div>
       <span class="eyebrow">Calculus &middot; Part 3 &middot; Extension</span>
       <h1>The t-formulae</h1>
-      <p class="lead">Some trigonometric equations and integrals fight back. {m:2 sin(theta)+cos(theta)=1} mixes a sine and a cosine, and {m:int(0, pi/2) frac(1, 2+cos(theta)) d theta} has no obvious substitution. The <b>t-formulae</b> turn both into algebra. Write {m:t=tan(theta/2)}. Then {m:sin(theta)}, {m:cos(theta)} and {m:tan(theta)} are all fractions in {m:t} with the same kind of denominator, and {m:d theta} becomes a fraction times {m:dt}. An equation becomes a quadratic in {m:t}, and an integral becomes the integral of a fraction in {m:t}. This page derives the three formulae, uses them to rewrite and prove identities, solves equations of the form {m:a cos(theta)+b sin(theta)=c} (including the solution that the method loses), and integrates fractions in {m:sin(theta)} and {m:cos(theta)}, with the new limits for {m:t}.</p>
+      <p class="lead">Some trigonometric equations and integrals fight back. {m:2 sin(theta)+cos(theta)=1} mixes a sine and a cosine, and {m:int(0, pi/2) frac(1, 2+cos(theta)) d theta} has no obvious substitution. The <b>{term:t-formulae|t-formulae}</b> turn both into algebra. Write {m:t=tan(theta/2)}. Then {m:sin(theta)}, {m:cos(theta)} and {m:tan(theta)} are all fractions in {m:t} with the same kind of denominator, and {m:d theta} becomes a fraction times {m:dt}. An equation becomes a quadratic in {m:t}, and an integral becomes the integral of a fraction in {m:t}. This page derives the three formulae, uses them to rewrite and prove identities, solves equations of the form {m:a cos(theta)+b sin(theta)=c} (including the solution that the method loses), and integrates fractions in {m:sin(theta)} and {m:cos(theta)}, with the new limits for {m:t}.</p>
       <p class="where-use"><b>Where you will use this:</b> in exam questions that say &ldquo;use the substitution {m:t=tan(theta/2)}&rdquo; and then ask you to show a result, solve an equation or find the exact value of a definite integral.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
@@ -410,7 +410,7 @@
 <section>
   <div class="wrap narrow">
     <h2>3. Equations {m:a cos(theta)+b sin(theta)=c}</h2>
-    <p>An equation such as {m:3 cos(theta)+4 sin(theta)=4} has both a cosine and a sine, so no single inverse function undoes it. The t-formulae make it a quadratic in {m:t}. Solve the quadratic, then turn each value of {m:t} back into an angle. There is one trap: the method cannot see {m:theta=180deg}, because {m:t} is undefined there, so you must test {m:180deg} in the original equation yourself.</p>
+    <p>An equation such as {m:3 cos(theta)+4 sin(theta)=4} has both a cosine and a sine, so no single inverse function undoes it. The t-formulae make it a quadratic in {m:t}. Solve the quadratic, then turn each value of {m:t} back into an angle. There is one trap: {term:lost-solution|the method cannot see} {m:theta=180deg}, because {m:t} is undefined there, so you must test {m:180deg} in the original equation yourself.</p>
     <div class="key">
       <p><b>Key idea:</b> to solve {m:a cos(theta)+b sin(theta)=c}: (1) replace {m:cos(theta)} and {m:sin(theta)} by the {m:t}-formulae and multiply every term by {m:1+t^2}. (2) Collect the terms into the quadratic {m:(a+c)t^2-2b t+(c-a)=0}. (3) Solve for {m:t}. (4) For each {m:t}, find {m:theta/2=tan^(-1)(t)}, adding {m:180deg} if {m:t} is negative so that {m:theta/2} lies between {m:0deg} and {m:180deg}, then double it. (5) Always test {m:theta=180deg} in the original equation.</p>
     </div>
@@ -589,7 +589,7 @@
 <section>
   <div class="wrap narrow">
     <h2>4. Integrating with {m:t=tan(theta/2)}</h2>
-    <p>The same substitution turns an integral in {m:theta} into an integral in {m:t}. Three things have to be changed: the integrand (by the {m:t}-formulae), the small piece {m:d theta} (by a derivative), and, for a definite integral, the limits. After that the integral is a fraction in {m:t}, which you can often do at sight.</p>
+    <p>The same {term:tan-half-angle-substitution|substitution} turns an integral in {m:theta} into an integral in {m:t}. Three things have to be changed: the integrand (by the {m:t}-formulae), the small piece {m:d theta} (by a derivative), and, for a definite integral, the limits. After that the integral is a fraction in {m:t}, which you can often do at sight.</p>
     <div class="key">
       <p><b>Key idea:</b> with {m:t=tan(theta/2)}, {m:frac(dt, d theta)=frac(1, 2)sec^2(theta/2)=frac(1, 2)(1+t^2)}, so {m:d theta=frac(2, 1+t^2) dt}. For a definite integral, change each limit with {m:t=tan(theta/2)}: {m:theta=0} gives {m:t=0}, {m:theta=frac(pi, 2)} gives {m:t=1}. The range of {m:theta} must not include {m:theta=pi}, where {m:t} is undefined.</p>
     </div>
@@ -746,7 +746,7 @@
 <section>
   <div class="wrap narrow">
     <h2>5. Integrals giving an inverse tangent or logarithm</h2>
-    <p>For {m:int() frac(1, a+b cos(theta)) d theta} the substitution gives {m:int() frac(2, (a+b)+(a-b)t^2) dt}. What you do next depends on the sign of {m:a-b}. If {m:a} is larger than {m:b} (both positive), the denominator is a sum of positive terms, and the integral is an inverse tangent. If {m:b} is larger, the {m:t^2} term is negative, the denominator factorises, and partial fractions give a logarithm. For a sine in the denominator, complete the square.</p>
+    <p>For {m:int() frac(1, a+b cos(theta)) d theta} the substitution gives {m:int() frac(2, (a+b)+(a-b)t^2) dt}. What you do next depends on the sign of {m:a-b}. If {m:a} is larger than {m:b} (both positive), {term:irreducible-quadratic|the denominator is a sum of positive terms}, and the integral is {term:arctan-integral|an inverse tangent}. If {m:b} is larger, the {m:t^2} term is negative, the denominator factorises, and partial fractions give a logarithm. For a sine in the denominator, complete the square.</p>
     <div class="key">
       <p><b>Key idea:</b> {m:a+b cos(theta)=frac((a+b)+(a-b)t^2, 1+t^2)}, so the integrand becomes {m:frac(2, (a+b)+(a-b)t^2)}. Use {m:int() frac(1, h^2+t^2) dt=frac(1, h)tan^(-1)(frac(t, h))+C} when both terms are positive, where {m:h} is a positive number. When {m:a-b} is negative, write {m:frac(1, h^2-t^2)=frac(1, 2h)(frac(1, h-t)+frac(1, h+t))}, and integrate to get {m:frac(1, 2h)ln(frac(h+t, h-t))}. For {m:a+b sin(theta)} the denominator is a quadratic in {m:t}: complete the square.</p>
     </div>

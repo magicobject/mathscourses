@@ -4,7 +4,7 @@
     <div>
       <span class="eyebrow">Proof &middot; Part 2</span>
       <h1>Induction beyond the three standard contexts</h1>
-      <p class="lead">Induction is not only for sums, divisibility and matrix powers. It also proves that an inequality such as {m:2^n>n^2} is true from some starting value onwards, that a result about factorials holds for every {m:n}, and that a formula for the {m:n}th derivative is right. This page uses the same four parts as before: basis, assumption, step and conclusion. The new skills are starting at a value other than 1, working with an inequality in the step, and guessing a formula from the first few cases before proving it.</p>
+      <p class="lead">Induction is not only for sums, divisibility and matrix powers. It also proves that {term:induction-inequality|an inequality} such as {m:2^n>n^2} is true from {term:starting-value-induction|some starting value} onwards, that {term:factorial-recurrence|a result about factorials} holds for every {m:n}, and that {term:nth-derivative-formula|a formula} for the {m:n}th derivative is right. This page uses the same four parts as before: basis, assumption, step and conclusion. The new skills are starting at a value other than 1, working with an inequality in the step, and {term:conjecture|guessing a formula} from the first few cases before proving it.</p>
       <p class="where-use"><b>Where you will use this:</b> in any exam question that says &ldquo;prove by induction&rdquo; and does not tell you which kind of result to expect, and when a later topic asks you to spot a pattern and prove it.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
@@ -199,7 +199,7 @@
 <section>
   <div class="wrap narrow">
     <h2>2. Sums and inequalities with factorials</h2>
-    <p>{m:n!} is the product of the whole numbers from {m:n} down to 1. The fact that does all the work in the step is {m:(k+1)! =(k+1)*k!}: one more factor. In the same way {m:(k+2)! =(k+2)(k+1)!}. So in a step you write the new factorial in terms of the old one, and then use the assumption.</p>
+    <p>{m:n!} is the product of the whole numbers from {m:n} down to 1. {term:factorial-recurrence|The fact that does all the work in the step} is {m:(k+1)! =(k+1)*k!}: one more factor. In the same way {m:(k+2)! =(k+2)(k+1)!}. So in a step you write the new factorial in terms of the old one, and then use the assumption.</p>
     <p>A product such as {m:(k+2)*(k+1)!} is a factorial again: {m:(k+2)(k+1)! =(k+2)!}. Look for this when you finish a step for a sum with factorials. For an inequality such as {m:n!>2^n} the factor {m:(k+1)} that appears is large, and the step uses the fact that it is bigger than the {m:2} that {m:2^(k+1)} needs.</p>
     <div class="key">
       <p><b>Key idea:</b> {m:(k+1)! =(k+1)*k!}. Write each new factorial using the previous one, take out the common factorial, and look for {m:(k+2)(k+1)! =(k+2)!} at the end.</p>
@@ -314,7 +314,7 @@
 <section>
   <div class="wrap narrow">
     <h2>3. Formulas for nth derivatives</h2>
-    <p>The {m:n}th derivative of {m:y} is written {m:frac(d^n y, dx^n)}: differentiate {m:n} times. Differentiate a few times and a pattern often appears, as it does for {m:y=x*e^x}: the derivatives are {m:(x+1)e^x}, {m:(x+2)e^x}, {m:(x+3)e^x} and so on. Induction proves that the pattern carries on.</p>
+    <p>The {m:n}th derivative of {m:y} is written {m:frac(d^n y, dx^n)}: differentiate {m:n} times. {term:nth-derivative-formula|Differentiate} a few times and a pattern often appears, as it does for {m:y=x*e^x}: the derivatives are {m:(x+1)e^x}, {m:(x+2)e^x}, {m:(x+3)e^x} and so on. Induction proves that the pattern carries on.</p>
     <p>The step has a shape of its own. The {m:(k+1)}th derivative is the derivative of the {m:k}th derivative, so:</p>
     <ol class="steps">
       <li>Write the {m:(k+1)}th derivative as the derivative of the {m:k}th, and replace the {m:k}th derivative by the assumed formula.</li>
@@ -557,7 +557,7 @@
     <p>Sometimes a question does not give the result. It says &ldquo;find a formula for {m:u_n}, and prove it&rdquo;, or &ldquo;find an expression for the sum, and prove it by induction&rdquo;. Work in three stages.</p>
     <ol class="steps">
       <li><b>Calculate</b> the first four or five cases. Keep the answers in a form that shows the pattern: do not cancel a fraction to a form that hides the factorial or the power.</li>
-      <li><b>Conjecture.</b> Write down the formula that fits every case. A conjecture is a guess. It is <em>not</em> a proof, however many cases it fits.</li>
+      <li><b>{term:conjecture|Conjecture}.</b> Write down the formula that fits every case. A conjecture is a guess. It is <em>not</em> a proof, however many cases it fits.</li>
       <li><b>Prove</b> the conjecture by induction, with the four parts.</li>
     </ol>
     <p>For a sequence defined by a rule such as {m:u_(n+1)=3u_n+2}, the step starts from the rule: write {m:u_(k+1)=3u_k+2}, replace {m:u_k} by the assumed formula, and simplify to the formula with {m:n=k+1}.</p>

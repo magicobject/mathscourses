@@ -4,7 +4,7 @@
     <div>
       <span class="eyebrow">Matrices &middot; Part 2</span>
       <h1>Three equations, three planes</h1>
-      <p class="lead">Each linear equation in {m:x}, {m:y} and {m:z}, such as {m:2x-y+3z=4}, is a plane, so three such equations are three planes, and a solution is a point on all three. Usually they meet at exactly one point, and the determinant is not 0. When the determinant is 0 there are seven other ways three planes can sit, and this page names them all: the <b>sheaf</b> (three planes through one line), the <b>prism</b> (the planes meet in pairs but never all together), planes that are parallel, and planes that are the same. You will tell them apart from the equations, with the determinant and with elimination, and find the line of a sheaf (not needed for OCR A).</p>
+      <p class="lead">Each linear equation in {m:x}, {m:y} and {m:z}, such as {m:2x-y+3z=4}, is a {term:plane-in-3d|plane}, so three such equations are three planes, and a solution is a point on all three. Usually they meet at exactly one point, and the determinant is not 0. When the determinant is 0 there are seven other ways three planes can sit, and this page names them all: the <b>{term:sheaf-of-planes|sheaf}</b> (three planes through one line), the <b>{term:prism-of-planes|prism}</b> (the planes meet in pairs but never all together), planes that are parallel, and planes that are the same. You will tell them apart from the equations, with the determinant and with elimination, and find the line of a sheaf (not needed for OCR A).</p>
       <p class="where-use"><b>Where you will use this:</b> in the topic on eigenvalues and eigenvectors, where you ask when a matrix equation has a solution other than zero, which is a determinant of 0 again. Any system of three linear equations, in physics, economics or a circuit, is three planes, and this topic tells you whether it has one answer, a line of answers or none.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
@@ -84,7 +84,7 @@
   <div class="wrap narrow">
     <h2>1. Three equations make three planes</h2>
     <p>You know that {m:2x+y-3z=4} is a plane: the numbers in front of {m:x}, {m:y} and {m:z} are a normal vector, {m:col(2, 1, -3)}. Three equations in {m:x}, {m:y} and {m:z} are three planes. A solution of all three equations is a point whose coordinates make every equation true, which means it is <b>on all three planes at once</b>. So solving three equations is the same job as asking where three planes meet.</p>
-    <p>Write the equations as one matrix equation, {m:A mat(x; y; z)} = <b>c</b>, as on the page on solving equations with matrices. Each <b>row</b> of {m:A} is the normal of one plane, and the column <b>c</b> holds the right-hand sides. When {m:det A} is not 0, {m:A} has an inverse and {m:mat(x; y; z)} = {m:A^(-1)}<b>c</b> gives exactly one solution. Geometrically, a non-zero determinant means the three normals do not all lie in one flat sheet (lesson 2 shows why with numbers), so the three planes are tilted against each other like the floor and two walls of a corner of a room, and they meet at a single point.</p>
+    <p>Write the equations as one {term:matrix-equation|matrix equation}, {m:A mat(x; y; z)} = <b>c</b>, as on the page on solving equations with matrices. Each <b>row</b> of {m:A} is the normal of one plane, and the column <b>c</b> holds the right-hand sides. When {m:det A} is not 0, {m:A} has an {term:inverse-matrix|inverse} and {m:mat(x; y; z)} = {m:A^(-1)}<b>c</b> gives {term:unique-solution|exactly one solution}. Geometrically, a non-zero determinant means the three normals do not all lie in one flat sheet (lesson 2 shows why with numbers), so the three planes are tilted against each other like the floor and two walls of a corner of a room, and they meet at a single point.</p>
     <figure class="figure-lg">{fig:three-planes-point}<figcaption>The planes {m:x+y+z=6}, {m:x-y+z=2} and {m:x+y-z=4}, each drawn as a patch round the point {m:P(3, 2, 1)}. They meet at {m:P} and nowhere else. The determinant of their matrix of coefficients is 4, not 0. A drawing of space is not to scale along the x-axis.</figcaption></figure>
     <p>Four things to get right every time:</p>
     <ul class="tick">
@@ -220,7 +220,7 @@
       <li><b>Exactly two normals parallel.</b> Either the two planes are different and parallel, and the third cuts them in two separate lines (no point on all three), or the two planes are the same plane, and the third cuts it in a line (every point of that line is a solution).</li>
       <li><b>All three normals parallel.</b> Either the three planes are all different (no point), or two are the same and the third is different (no point), or all three are the same plane (every point of it is a solution).</li>
     </ul>
-    <p>Together with the one-point case, that makes {m:1+2+2+3=8}. Whether two planes with parallel normals are <b>different</b> or <b>the same</b> depends on the right-hand sides. Write both equations with the same left-hand side. If the right-hand sides then match, the planes are the same. If they do not, the planes are parallel and different.</p>
+    <p>Together with the one-point case, that makes {m:1+2+2+3=8}. Whether two planes with parallel normals are <b>different</b> or <b>{term:coincident-planes|the same}</b> depends on the right-hand sides. Write both equations with the same left-hand side. If the right-hand sides then match, the planes are the same. If they do not, the planes are parallel and different.</p>
     <figure class="figure-lg">{fig:three-planes-two-parallel}<figcaption>The planes {m:x+y+z=3} and {m:2x+2y+2z=10} (which is {m:x+y+z=5}) are parallel and different, and {m:x-y=0} cuts both. There are two lines where pairs of planes meet, and no point on all three.</figcaption></figure>
     <figure class="figure-lg">{fig:three-planes-three-parallel}<figcaption>Three parallel planes, {m:x+2y-z=-1}, {m:x+2y-z=3} and {m:x+2y-z=5}. They never meet.</figcaption></figure>
     <figure class="figure-lg">{fig:three-planes-coincident}<figcaption>The plane {m:x+y+z=3} twice, once as {m:2x+2y+2z=6} (the smaller patch), and the plane {m:x-y=0}. The same plane, cut by a third, gives a line of solutions.</figcaption></figure>
@@ -334,8 +334,8 @@
     <h2>3. Sheaf or prism by elimination</h2>
     <p>Suppose {m:det A=0} and no two normals are parallel. The planes are a sheaf or a prism, and the determinant cannot say which. Elimination can. Use one equation to remove {m:x} from each of the other two. That leaves two equations in {m:y} and {m:z}. Take one of these from the other so that {m:y} goes as well. One of two things happens at the end:</p>
     <ul class="tick">
-      <li>The last equation becomes {m:0=0}. It is always true, so it adds nothing, and the equations are <b>consistent</b>. The planes share a line: a <b>sheaf</b>. There are infinitely many solutions.</li>
-      <li>The last equation says 0 equals a number that is not 0, such as {m:0=3}. It is never true, so the equations are <b>inconsistent</b>. There is no common point: a <b>prism</b>. The three planes meet in pairs, in three parallel lines.</li>
+      <li>The last equation becomes {m:0=0}. It is always true, so it adds nothing, and the equations are <b>{term:consistent|consistent}</b>. The planes share a line: a <b>sheaf</b>. There are infinitely many solutions.</li>
+      <li>The last equation says 0 equals a number that is not 0, such as {m:0=3}. It is never true, so the equations are <b>{term:inconsistent|inconsistent}</b>. There is no common point: a <b>prism</b>. The three planes meet in pairs, in three parallel lines.</li>
     </ul>
     <figure class="figure-lg">{fig:three-planes-sheaf}<figcaption>A sheaf: the planes {m:x+y+z=3}, {m:2x+y=3} and {m:x+2y+3z=6} all contain the line {m:l}, which is {m:r=col(1, 1, 1)+lambda col(1, -2, 1)}.</figcaption></figure>
     <figure class="figure-lg">{fig:three-planes-prism}<figcaption>A prism: the same first two planes, with {m:x+2y+3z=9} as the third. Each pair of planes meets in a line, the three lines are parallel, and no point is on all three planes.</figcaption></figure>
@@ -453,7 +453,7 @@
     <ol class="steps">
       <li>Choose one letter to be the parameter. Call it {m:lambda}, so for example {m:z=lambda}.</li>
       <li>Use two of the equations to find the other two letters in terms of {m:lambda}.</li>
-      <li>Write the point as a column {m:col(x, y, z)} and split it into a constant column and {m:lambda} times a column. That is {m:r=a+lambda d}, the vector equation of a line.</li>
+      <li>Write the point as a column {m:col(x, y, z)} and split it into a constant column and {m:lambda} times a column. That is {m:r=a+lambda d}, the {term:vector-equation-of-a-line|vector equation of a line}.</li>
       <li>Check that the third equation holds too, and that {m:d} is at right angles to every normal, {m:n"."d=0}.</li>
     </ol>
     <p>The direction {m:d} is at right angles to all three normals. That is the same direction that made the determinant 0, so it is the direction the planes share. Any non-zero multiple of {m:d} gives the same line, and a different point of the line can serve as {m:a}.</p>
@@ -571,7 +571,7 @@
       <li>Then use the right-hand sides, as in lesson 3, to decide between a sheaf (consistent) and a prism (inconsistent).</li>
       <li>If you are asked for the line, solve as in lesson 4.</li>
     </ol>
-    <p>The planes may also be given in the scalar product form {m:r"."n=h}. Read the normal and the number off each one, and the equations are ordinary ones.</p>
+    <p>The planes may also be given in the {term:scalar-product|scalar product} form {m:r"."n=h}. Read the normal and the number off each one, and the equations are ordinary ones.</p>
     <div class="key">
       <p><b>Key idea:</b> {m:det A=0} picks out the special values of the unknown. Then decide each special case by comparing normals and right-hand sides: consistent means a sheaf (or two equal planes), inconsistent means a prism (or parallel planes). Every other value gives a single point.</p>
     </div>
@@ -1033,7 +1033,7 @@
       <li>Putting a missing letter&rsquo;s coefficient as a blank rather than 0 when you set up {m:A}.</li>
       <li>Losing a minus sign when expanding a 3 by 3 determinant: the signs go {m:+}, {m:-}, {m:+}.</li>
       <li>Checking a point against two of the three equations. It must satisfy all three.</li>
-      <li>Giving a direction vector that is not perpendicular to every normal. Check {m:n"."d=0}.</li>
+      <li>Giving a {term:direction-vector|direction vector} that is not perpendicular to every normal. Check {m:n"."d=0}.</li>
       <li>Calling a pair of planes the same when only the left-hand sides match. The right-hand sides must match as well.</li>
     </ul>
   </div>

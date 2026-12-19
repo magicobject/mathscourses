@@ -97,7 +97,7 @@
 <section>
   <div class="wrap narrow">
     <h2>1. nth roots of a complex number</h2>
-    <p>An <b>nth root</b> of a number {m:w} is a number {m:z} with {m:z^n=w}. Every complex number except 0 has exactly {m:n} different nth roots. De Moivre&rsquo;s theorem finds them.</p>
+    <p>An <b>{term:complex-nth-root|nth root}</b> of a number {m:w} is a number {m:z} with {m:z^n=w}. Every complex number except 0 has exactly {m:n} different nth roots. {term:de-moivres-theorem|De Moivre&rsquo;s theorem} finds them.</p>
     <p>Start with numbers: {m:z^3=8}. A root has some modulus {m:r} and some argument. By de Moivre&rsquo;s theorem, cubing a number cubes its modulus and multiplies its argument by 3. So {m:r^3=8}, which gives {m:r=2}. The number 8 has argument 0, and two directions are the same when they differ by whole turns, so three times the argument of a root can be {m:0}, {m:2pi} or {m:4pi}. That makes the argument of the root {m:0}, {m:frac(2pi, 3)} or {m:frac(4pi, 3)}. The next one, {m:6pi}, gives {m:2pi}, the same direction as 0. So there are three roots, and no more.</p>
     <p>Now in general. Write {m:w=R e^(i beta)}, with {m:R=abs(w)} and {m:beta} the argument of {m:w}, and look for a root with modulus {m:r} and argument {m:theta}. Then</p>
     <p>{m:z^n=r^n e^(i n theta)=R e^(i beta)}</p>
@@ -222,7 +222,7 @@
 <section>
   <div class="wrap narrow">
     <h2>2. Roots of unity</h2>
-    <p>The special case {m:z^n=1} has its own name. Its solutions are the <b>nth roots of unity</b> (unity is another word for 1). Put {m:R=1} and {m:beta=0} into the formula from lesson 1, and every root has modulus 1, with arguments {m:frac(2pi k, n)}:</p>
+    <p>The special case {m:z^n=1} has its own name. Its solutions are the <b>{term:roots-of-unity|nth roots of unity}</b> (unity is another word for 1). Put {m:R=1} and {m:beta=0} into the formula from lesson 1, and every root has modulus 1, with arguments {m:frac(2pi k, n)}:</p>
     <p>{m:z_k=e^(i frac(2pi k, n))} for {m:k=0, 1, "...", n-1}</p>
     <p>Let {m:omega=e^(i frac(2pi, n))}, the root with the smallest positive argument. By de Moivre&rsquo;s theorem {m:omega^k=e^(i frac(2pi k, n))}, so the roots are</p>
     <p>{m:1, omega, omega^2, "...", omega^(n-1)}</p>
@@ -235,7 +235,7 @@
     </ul>
     <p>The third fact has a useful partner. Multiply out {m:(z-1)(z^2+z+1)}: {m:z^3+z^2+z-z^2-z-1=z^3-1}. The middle terms cancel in pairs. The same happens for any {m:n}:</p>
     <p>{m:z^n-1=(z-1)(z^(n-1)+z^(n-2)+"..."+z+1)}</p>
-    <p>A root of unity that is not 1 makes {m:z^n-1} zero and {m:z-1} not zero, so it makes the long bracket zero. For {m:n=3}, the two complex cube roots of unity are the roots of {m:z^2+z+1=0}.</p>
+    <p>A root of unity that is not 1 makes {m:z^n-1} zero and {m:z-1} not zero, so it makes the long bracket zero. For {m:n=3}, the two complex {term:cube-roots-of-unity|cube roots of unity} are the roots of {m:z^2+z+1=0}.</p>
     <div class="key">
       <p><b>Key idea:</b> the nth roots of unity are {m:1, omega, omega^2, "...", omega^(n-1)}, where {m:omega=e^(i frac(2pi, n))} and {m:omega^n=1}. Their sum is zero: {m:1+omega+"..."+omega^(n-1)=0}. To simplify {m:omega^m}, divide {m:m} by {m:n} and keep the remainder.</p>
     </div>
@@ -350,7 +350,7 @@
 <section>
   <div class="wrap narrow">
     <h2>3. Regular polygons on the Argand diagram</h2>
-    <p>The {m:n} roots of {m:z^n=w} all have the same modulus, {m:r=abs(w)^(frac(1, n))}, so they lie on one circle centred on the origin. Their arguments go up by the same amount, {m:frac(2pi, n)}, so the gaps round the circle are equal. Points on a circle at equal gaps are the corners of a <b>regular polygon</b>. So the roots of {m:z^n=w} are the corners of a regular {m:n}-sided polygon, centred on the origin, with {m:r} as its distance from the centre to each corner.</p>
+    <p>The {m:n} roots of {m:z^n=w} all have the same modulus, {m:r=abs(w)^(frac(1, n))}, so they lie on one circle centred on the origin. Their arguments go up by the same amount, {m:frac(2pi, n)}, so the gaps round the circle are equal. Points on a circle at equal gaps are the corners of a <b>{term:root-polygon|regular polygon}</b>. So the roots of {m:z^n=w} are the corners of a regular {m:n}-sided polygon, centred on the origin, with {m:r} as its distance from the centre to each corner.</p>
     <p>Going from one root to the next anticlockwise adds {m:frac(2pi, n)} to the argument and leaves the modulus alone. That is the same as multiplying by {m:omega=e^(i frac(2pi, n))}. So if you know <i>one</i> corner {m:z_0} of a regular {m:n}-gon centred on the origin, you know all of them: they are {m:z_0, z_0 omega, z_0 omega^2, "...", z_0 omega^(n-1)}. To go clockwise, multiply by {m:omega^(-1)=e^(-i frac(2pi, n))}.</p>
     <p>Two measurements of the polygon come straight from the numbers. Take the corners {m:z_0} and {m:z_0 omega}, with {m:abs(z_0)=r}. The side of the polygon is the distance between them, {m:abs(z_0 omega-z_0)=r*abs(omega-1)}. To find {m:abs(omega-1)}, take out {m:e^(i frac(pi, n))}: {m:omega-1} is {m:e^(i frac(pi, n))} times {m:e^(i frac(pi, n))-e^(-i frac(pi, n))}. Multiply out to check: {m:e^(i frac(2pi, n))-1}. The second factor is {m:2i sin frac(pi, n)}, because the cosines cancel and the sines add. The first factor has modulus 1. So {m:abs(omega-1)=2sin frac(pi, n)}. For a square, {m:abs(i-1)=sqrt(2)} and {m:2sin frac(pi, 4)=sqrt(2)}. The area is made of {m:n} thin triangles with their tips at the centre. Each has two sides of length {m:r} with an angle {m:frac(2pi, n)} between them, so each has area {m:frac(1, 2)r^2 sin frac(2pi, n)}.</p>
     <div class="key">
@@ -595,7 +595,7 @@
 <section>
   <div class="wrap narrow">
     <h2>5. Rotation, enlargement and geometry with roots</h2>
-    <p>In lesson 3 you moved from one corner to the next by multiplying by {m:omega}. That is one case of a general fact. Multiply any complex number {m:z=r e^(i theta)} by a number {m:s e^(i alpha)}. The product is {m:s r e^(i(theta+alpha))}: the modulus is multiplied by {m:s} and the argument goes up by {m:alpha}. On the Argand diagram, <b>multiplying by {m:w} is an enlargement by scale factor {m:abs(w)} followed by (or together with) a rotation through {m:arg w} anticlockwise, both about the origin</b>. Multiplying by {m:i} is a quarter turn. Multiplying by {m:omega} is a turn of {m:frac(2pi, n)}. Multiplying by {m:1+i=sqrt(2)e^(i frac(pi, 4))} enlarges by {m:sqrt(2)} and turns by {m:frac(pi, 4)}.</p>
+    <p>In lesson 3 you moved from one corner to the next by multiplying by {m:omega}. {term:rotation-by-complex-multiplication|That is one case of a general fact}. Multiply any complex number {m:z=r e^(i theta)} by a number {m:s e^(i alpha)}. The product is {m:s r e^(i(theta+alpha))}: the modulus is multiplied by {m:s} and the argument goes up by {m:alpha}. On the Argand diagram, <b>multiplying by {m:w} is an enlargement by scale factor {m:abs(w)} followed by (or together with) a rotation through {m:arg w} anticlockwise, both about the origin</b>. Multiplying by {m:i} is a quarter turn. Multiplying by {m:omega} is a turn of {m:frac(2pi, n)}. Multiplying by {m:1+i=sqrt(2)e^(i frac(pi, 4))} enlarges by {m:sqrt(2)} and turns by {m:frac(pi, 4)}.</p>
     <p>To rotate about a point {m:c} instead of the origin, move the point to the origin, rotate, then move it back. A point {m:z} goes to {m:z'}, where</p>
     <p>{m:z'-c=e^(i alpha)(z-c)}, so {m:z'=c+e^(i alpha)(z-c)}</p>
     <p>and with an enlargement of scale factor {m:s} as well, {m:z'=c+s e^(i alpha)(z-c)}. The point {m:c} itself stays where it is.</p>

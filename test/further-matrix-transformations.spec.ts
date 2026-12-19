@@ -95,7 +95,7 @@ test.describe('the matrices and figures are drawn and the grids fit the answers'
 
   test('every figure has a title and a description', async ({ page }) => {
     await page.goto(PAGE_PATH);
-    const figures = await page.locator('figure svg').evaluateAll((nodes) => nodes.map((node) => ({
+    const figures = await page.locator('main figure svg').evaluateAll((nodes) => nodes.map((node) => ({
       title: node.querySelector('title')?.textContent ?? '',
       description: node.querySelector('desc')?.textContent ?? '',
     })));

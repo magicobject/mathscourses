@@ -4,7 +4,7 @@
     <div>
       <span class="eyebrow">Calculus &middot; Part 3</span>
       <h1>Taylor series and limits</h1>
-      <p class="lead">A Maclaurin series copies a function near {m:x=0}. A <b>Taylor series</b> does the same near any point {m:x=a}, using the derivatives at {m:a} and powers of {m:(x-a)}. That lets you copy functions such as {m:ln x}, which have no Maclaurin series, and make good estimates close to a point where the values are quick to find. Series also settle a puzzle: what does {m:frac(sin x-x, x^3)} do as {m:x} tends to 0, when the numerator and the denominator both tend to 0? Replace each function by its series and the answer appears. This page covers the Taylor series, estimates and their errors, limits found by series, <b>l&rsquo;H&ocirc;pital&rsquo;s rule</b>, and the limits of {m:x^k ln x} and {m:x^k e^(-x)}.</p>
+      <p class="lead">A {term:maclaurin-series|Maclaurin series} copies a function near {m:x=0}. A <b>{term:taylor-series|Taylor series}</b> does the same near any point {m:x=a}, using the derivatives at {m:a} and powers of {m:(x-a)}. That lets you copy functions such as {m:ln x}, which have no Maclaurin series, and make good estimates close to a point where the values are quick to find. Series also settle a puzzle: what does {m:frac(sin x-x, x^3)} do as {m:x} tends to 0, when the numerator and the denominator both tend to 0? Replace each function by its series and the answer appears. This page covers the Taylor series, estimates and their errors, limits found by series, <b>l&rsquo;H&ocirc;pital&rsquo;s rule</b>, and the limits of {m:x^k ln x} and {m:x^k e^(-x)}.</p>
       <p class="where-use"><b>Where you will use this:</b> in series solutions of differential equations (a later topic), in exam questions that say &ldquo;find the limit as {m:x} tends to 0&rdquo;, and anywhere you need to know how fast one function grows compared with another.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
@@ -246,10 +246,10 @@
 <section>
   <div class="wrap narrow">
     <h2>2. Estimating with a Taylor series</h2>
-    <p>A Taylor series is a polynomial copy of a function near {m:a}, and a polynomial is quick to calculate. To estimate {m:f(x)}, choose a point {m:a} near {m:x} where {m:f} and its derivatives have values that are quick to find, build the series about {m:a}, and put in {m:x}. The closer {m:x} is to {m:a}, the better the estimate, and each extra term improves it. The number {m:h=x-a} is small, so {m:h^2}, {m:h^3} and the later powers shrink quickly.</p>
+    <p>A Taylor series is a {term:taylor-polynomial|polynomial copy} of a function near {m:a}, and a polynomial is quick to calculate. To estimate {m:f(x)}, choose a point {m:a} near {m:x} where {m:f} and its derivatives have values that are quick to find, build the series about {m:a}, and put in {m:x}. The closer {m:x} is to {m:a}, the better the estimate, and each extra term improves it. The number {m:h=x-a} is small, so {m:h^2}, {m:h^3} and the later powers shrink quickly.</p>
     <div class="key">
-      <p><b>Key idea:</b> to estimate {m:f(x)}, pick {m:a} near {m:x} with values that are quick to find, find {m:h=x-a}, and use {m:f(a)+f'(a)h+frac(f''(a), 2!)h^2+"..."}. The first term you leave out gives a rough idea of the size of the error. The error is smaller when {m:h} is smaller and when more terms are used.</p>
-      <p>A series gives estimates only inside its range of validity. The series of {m:ln x} about {m:x=1} works for {m:x} above 0 and up to 2 (including 2), the series of {m:sqrt(x)} about {m:x=4} works for {m:x} between 0 and 8, and the series of {m:frac(1, x)} about {m:x=1} works for {m:x} between 0 and 2 (when {m:h} is less than 1 in size). Outside the range the terms grow and the estimate fails.</p>
+      <p><b>Key idea:</b> to estimate {m:f(x)}, pick {m:a} near {m:x} with values that are quick to find, find {m:h=x-a}, and use {m:f(a)+f'(a)h+frac(f''(a), 2!)h^2+"..."}. {term:first-omitted-term|The first term you leave out} gives a rough idea of the size of the error. The error is smaller when {m:h} is smaller and when more terms are used.</p>
+      <p>A series gives estimates only inside its {term:range-of-validity|range of validity}. The series of {m:ln x} about {m:x=1} works for {m:x} above 0 and up to 2 (including 2), the series of {m:sqrt(x)} about {m:x=4} works for {m:x} between 0 and 8, and the series of {m:frac(1, x)} about {m:x=1} works for {m:x} between 0 and 2 (when {m:h} is less than 1 in size). Outside the range the terms grow and the estimate fails.</p>
     </div>
     <p>A known series can save the differentiating. For {m:ln x} about {m:x=2}, write {m:x=2+h}, so {m:ln x=ln(2+h)=ln 2+ln(1+frac(h, 2))}, and use the series of {m:ln(1+u)} with {m:u=frac(h, 2)}. The series is true while {m:abs(u)<1}, so {m:abs(h)<2}.</p>
     <div class="worked">
@@ -386,11 +386,11 @@
 <section>
   <div class="wrap narrow">
     <h2>3. Limits from series</h2>
-    <p>The limit of {m:frac(f(x), g(x))} as {m:x} tends to {m:a} is the value the fraction gets close to as {m:x} gets close to {m:a}. If {m:f(a)} and {m:g(a)} are both 0, putting {m:x=a} in gives {m:frac(0, 0)}, which has no value. This is an <b>indeterminate form</b>. The fraction may tend to 1, to 100, to 0, or not settle at all. The answer depends on <em>how fast</em> the numerator and the denominator shrink, and a series shows that, because it writes each as a power of {m:x} plus smaller things.</p>
+    <p>The limit of {m:frac(f(x), g(x))} as {m:x} tends to {m:a} is the value the fraction gets close to as {m:x} gets close to {m:a}. If {m:f(a)} and {m:g(a)} are both 0, putting {m:x=a} in gives {m:frac(0, 0)}, which has no value. This is an <b>{term:indeterminate-form|indeterminate form}</b>. The fraction may tend to 1, to 100, to 0, or not settle at all. The answer depends on <em>how fast</em> the numerator and the denominator shrink, and a series shows that, because it writes each as a power of {m:x} plus smaller things.</p>
     <div class="key">
       <p><b>Key idea:</b> to find {m:lim(x -> 0) frac(f(x), g(x))} when both tend to 0: (1) write the Maclaurin series of the numerator and of the denominator, far enough that the first non-zero term of each appears; (2) cancel the lowest power of {m:x}; (3) put {m:x=0} in what is left, because every remaining power of {m:x} tends to 0. For a limit as {m:x} tends to {m:a}, write {m:h=x-a} and use the Taylor series about {m:a}.</p>
     </div>
-    <p>How many terms are enough? Keep going until a term survives. If the numerator starts at {m:x^3} and the denominator is {m:x^3}, you need the numerator up to {m:x^3}. Stopping one term too early gives {m:frac(0, x^3)=0}, which is wrong. Standard results worth knowing: {m:lim(x -> 0) frac(sin x, x)=1}, {m:lim(x -> 0) frac(e^x-1, x)=1} and {m:lim(x -> 0) frac(ln(1+x), x)=1}.</p>
+    <p>How many terms are enough? Keep going until a term survives. If the numerator starts at {m:x^3} and the denominator is {m:x^3}, you need the numerator up to {m:x^3}. Stopping one term too early gives {m:frac(0, x^3)=0}, which is wrong. {term:standard-limits|Standard results} worth knowing: {m:lim(x -> 0) frac(sin x, x)=1}, {m:lim(x -> 0) frac(e^x-1, x)=1} and {m:lim(x -> 0) frac(ln(1+x), x)=1}.</p>
     <div class="worked">
       <h3>Worked example: the sine over x</h3>
       <p>Find {m:lim(x -> 0) frac(sin x, x)}.</p>
@@ -543,7 +543,7 @@
 <section>
   <div class="wrap narrow">
     <h2>4. L&rsquo;H&ocirc;pital&rsquo;s rule</h2>
-    <p>Series are one way past {m:frac(0, 0)}. Another is to differentiate. Near {m:x=a}, a function that is 0 at {m:a} looks like its tangent, {m:f(x)=f'(a)(x-a)+"..."}. So if {m:f(a)=0} and {m:g(a)=0}, the fraction {m:frac(f(x), g(x))} is close to {m:frac(f'(a)(x-a), g'(a)(x-a))=frac(f'(a), g'(a))}. This is the idea behind the rule (the prove-it questions make it exact).</p>
+    <p>Series are one way past {m:frac(0, 0)}. Another is to differentiate. Near {m:x=a}, a function that is 0 at {m:a} looks like its tangent, {m:f(x)=f'(a)(x-a)+"..."}. So if {m:f(a)=0} and {m:g(a)=0}, the fraction {m:frac(f(x), g(x))} is close to {m:frac(f'(a)(x-a), g'(a)(x-a))=frac(f'(a), g'(a))}. This is the idea behind {term:lhopital-rule|the rule} (the prove-it questions make it exact).</p>
     <div class="key">
       <p><b>Key idea (l&rsquo;H&ocirc;pital&rsquo;s rule):</b> if {m:f(x)} and {m:g(x)} both tend to 0 (or both tend to infinity) as {m:x} tends to {m:a}, then {m:lim(x -> a) frac(f(x), g(x))=lim(x -> a) frac(f'(x), g'(x))}, provided the right-hand limit exists. Differentiate the numerator and the denominator <em>separately</em>. Do not use the quotient rule. If the new fraction is still {m:frac(0, 0)} or {m:frac(infinity, infinity)}, use the rule again.</p>
     </div>
@@ -699,7 +699,7 @@
 <section>
   <div class="wrap narrow">
     <h2>5. Limits with powers, logarithms and exponentials</h2>
-    <p>Some limits are products, such as {m:x ln x} as {m:x} tends to 0 from above. One factor tends to 0 and the other to {m:-infinity}, and it is not obvious which wins. The answer is worth knowing, because it keeps coming back. A power of {m:x} beats a logarithm, and an exponential beats a power.</p>
+    <p>Some limits are products, such as {m:x ln x} as {m:x} {term:one-sided-limit|tends to 0 from above}. One factor tends to 0 and the other to {m:-infinity}, and it is not obvious which wins. The answer is worth knowing, because it keeps coming back. A power of {m:x} beats a logarithm, and {term:order-of-growth|an exponential beats a power}.</p>
     <div class="key">
       <p><b>Key idea:</b> for every {m:k>0}: {m:lim(x -> "0+") x^k ln x=0}, {m:lim(x -> infinity) x^k e^(-x)=0} and {m:lim(x -> infinity) frac(ln x, x^k)=0}. In words: {m:x^k} shrinks faster than {m:ln x} grows as {m:x} tends to 0 from above; {m:e^(-x)} shrinks faster than {m:x^k} grows; and {m:ln x} grows more slowly than any positive power of {m:x}.</p>
     </div>

@@ -4,7 +4,7 @@
     <div>
       <span class="eyebrow">Matrices &middot; Part 3</span>
       <h1>Factorising determinants</h1>
-      <p class="lead">A 3 by 3 determinant with letters in it can be a long expression, and expanding it often gives a tangle that is hard to factorise. There is a better way. You can change the rows and columns of a determinant in ways whose effect you know exactly. Some changes leave the determinant alone, one flips its sign, one multiplies it. Use them to take out common factors, to make zeros, and to spot factors such as {m:(a-b)} before you ever expand. This page shows the three kinds of change, how to take out a factor, how to make zeros and expand, how to spot a factor, and how to finish with a determinant that is <em>fully</em> factorised.</p>
+      <p class="lead">A 3 by 3 {term:determinant|determinant} with letters in it can be a long expression, and expanding it often gives a tangle that is hard to factorise. There is a better way. You can change the rows and columns of a determinant in ways whose effect you know exactly. Some changes leave the determinant alone, one flips its sign, one multiplies it. Use them to take out common factors, to make zeros, and to spot factors such as {m:(a-b)} before you ever expand. This page shows the three kinds of change, how to take out a factor, how to make zeros and expand, how to spot a factor, and how to finish with a determinant that is <em>fully</em> factorised.</p>
       <p class="where-use"><b>Where you will use this:</b> in the next topic, eigenvalues and eigenvectors, where you set a determinant with an unknown in it equal to zero and need its factors, and in exam questions that say &ldquo;show that the determinant is equal to&rdquo; a product of brackets.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
@@ -87,9 +87,9 @@
 <section>
   <div class="wrap narrow">
     <h2>1. Row and column operations</h2>
-    <p>You know how to find a 3 by 3 determinant by expanding along the top row. That works, but with letters in the entries it makes a long expression. A better plan is to change the determinant first, using a few steps whose effect you know. There are three kinds of step, and they work on columns in exactly the same way as on rows.</p>
+    <p>You know how to find a 3 by 3 determinant by {term:determinant-expansion|expanding along the top row}. That works, but with letters in the entries it makes a long expression. A better plan is to change the determinant first, using a few steps whose effect you know. There are three kinds of step, and they work on columns in exactly the same way as on rows.</p>
     <div class="key">
-      <p><b>Key idea:</b> three changes to the rows (or to the columns) of a determinant, and what each does to its value.</p>
+      <p><b>Key idea:</b> three {term:row-operation|changes to the rows} (or to the columns) of a determinant, and what each does to its value.</p>
       <ol>
         <li><b>Swap</b> two rows. The determinant changes sign.</li>
         <li><b>Multiply</b> every entry of one row by {m:k}. The determinant is multiplied by {m:k}.</li>
@@ -238,7 +238,7 @@
 <section>
   <div class="wrap narrow">
     <h2>2. Taking out common factors</h2>
-    <p>Suppose every entry in one row of a determinant has the same factor. Multiplying a row by {m:k} multiplies the determinant by {m:k}, so the reverse must also hold: if every entry of a row is {m:k} times something, you can take the {m:k} outside the determinant. The same is true of a column. This is the quickest way to bring a factor such as {m:x} or {m:a b c} to the front of an answer.</p>
+    <p>Suppose every entry in one row of a determinant has the {term:determinant-common-factor|same factor}. Multiplying a row by {m:k} multiplies the determinant by {m:k}, so the reverse must also hold: if every entry of a row is {m:k} times something, you can take the {m:k} outside the determinant. The same is true of a column. This is the quickest way to bring a factor such as {m:x} or {m:a b c} to the front of an answer.</p>
     <div class="key">
       <p><b>Key idea:</b> if every entry of one row (or one column) is a multiple of {m:k}, take {m:k} out of that row and write it in front of the determinant. You may do this once for each row and once for each column. Taking a factor from <em>each</em> of the three rows gives the product of the three factors. For example, taking 2 from every row of a 3 by 3 determinant leaves {m:2*2*2=8} in front.</p>
     </div>
@@ -382,7 +382,7 @@
   <div class="wrap narrow">
     <h2>3. Making zeros and expanding</h2>
     <p>Taking out a factor works only when a factor is there. To make the determinant quick to find in every case, use the third change, adding a multiple of one row to another, to create <em>zeros</em>. A row or column with two zeros leaves only one piece to work out. First you need to be able to expand along a row or column that is not the top row.</p>
-    <p>To expand along any row or column, take each entry in turn. Cross out its row and its column, find the 2 by 2 determinant of what is left, and multiply it by the entry and by a sign. The signs form a chequerboard. The entry in row {m:i} and column {m:j} gets plus when {m:i+j} is even and minus when {m:i+j} is odd. So row 1 has the signs plus, minus, plus (as you know), row 2 has minus, plus, minus, and row 3 has plus, minus, plus.</p>
+    <p>To expand along any row or column, take each entry in turn. Cross out its row and its column, find the 2 by 2 determinant of what is left, and multiply it by the entry and by a sign. The signs form a {term:sign-chequerboard|chequerboard}. The entry in row {m:i} and column {m:j} gets plus when {m:i+j} is even and minus when {m:i+j} is odd. So row 1 has the signs plus, minus, plus (as you know), row 2 has minus, plus, minus, and row 3 has plus, minus, plus.</p>
     <div class="key">
       <p><b>Key idea:</b> use {m:R_2 -> R_2-m R_1} and similar changes to make two zeros in one column (or row), then expand along that column. Only one piece is left, and the determinant is that entry, times its chequerboard sign, times a 2 by 2 determinant. The changes do not alter the value, because each only adds a multiple of another row.</p>
     </div>

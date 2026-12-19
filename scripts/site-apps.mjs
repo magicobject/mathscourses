@@ -14,6 +14,7 @@ import { existsSync, readFileSync } from 'node:fs';
  * A longer prefix wins, so `fstats-` is never mistaken for a spec of something else.
  */
 export const SITE_APPS = /** @type {const} */ ([
+  { id: 'ks1', folder: 'courses/ks1/', sourceFolders: ['src/pages/courses/ks1/', 'src/book/ks1/'], specPrefixes: ['ks1'] },
   { id: 'ks2', folder: 'courses/ks2/', sourceFolders: ['src/pages/courses/ks2/', 'src/book/ks2/'], specPrefixes: ['ks2'] },
   { id: 'ks3', folder: 'courses/ks3/', sourceFolders: ['src/pages/courses/ks3/', 'src/book/ks3/'], specPrefixes: ['ks3'] },
   { id: 'gcse', folder: 'courses/gcse/', sourceFolders: ['src/pages/courses/gcse/'], specPrefixes: ['gcse'] },
