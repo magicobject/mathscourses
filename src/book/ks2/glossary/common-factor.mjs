@@ -2,6 +2,6 @@
 export const TERM = {
   term: 'common factor',
   def: 'A number that is a factor of two or more different numbers.',
-  example: 'The factors of 8 are 1, 2, 4 and 8. The factors of 12 are 1, 2, 3, 4, 6 and 12. The common factors are 1, 2 and 4.',
+  example: 'The factors of 6 are 1, 2, 3 and 6. The factors of 9 are 1, 3 and 9. The common factors are 1 and 3.',
   strand: 'md',
 };
