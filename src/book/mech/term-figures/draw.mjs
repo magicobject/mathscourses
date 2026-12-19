@@ -22,7 +22,7 @@ const HATCH_STROKE = '#5f7299';
 export const polar = (x, y, distance, angle) => [x + distance * Math.cos(radians(angle)), y - distance * Math.sin(radians(angle))];
 
 /** The finished picture (`top` crops empty space above the drawing; the picture is `height - top` tall). `description` becomes the aria-label: it says what is drawn and never what a question would ask. */
-export function picture({ id, height, description, body, withHatch = false, top = 0 }) {
+export function picture({ id, height, description, body, withHatch = false, top = -10 }) {
   if (!/^[a-z0-9-]+$/.test(id)) throw new Error(`term figure id "${id}" must be lower-case letters, digits and hyphens`);
   if (!description || !description.trim()) throw new Error(`term figure "${id}" needs a description`);
   const defs = withHatch

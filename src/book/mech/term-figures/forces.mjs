@@ -13,7 +13,7 @@ const BLOCK_TOP_Y = GROUND_Y - BLOCK_HEIGHT;
 const SCALE = 1.25; // the lengths below are for a 56 wide block; the pictures are drawn a quarter larger so they read large
 
 /** A block on the ground at centre x `cx`, with the forces [{ angle, length, label, kind? }] from its centre. */
-function blockOnGround({ id, description, forces, cx = 160, name = '', notes = [], height = 232, top = 0 }) {
+function blockOnGround({ id, description, forces, cx = 160, name = '', notes = [], height = 232, top = -10 }) {
   const crossings = forces.filter(({ angle }) => angle > 180 && angle < 360).map(() => cx);
   const arrows = forces.map(({ angle, length, label, kind }) => labelledForce(cx, BLOCK_CENTRE_Y, angle, length * SCALE, label, kind));
   return picture({ id, height, description, top, body: [ground(14, 306, GROUND_Y, crossings), block(cx, BLOCK_CENTRE_Y, BLOCK_WIDTH, BLOCK_HEIGHT, { name, nameInCorner: true }), ...arrows, ...notes] });

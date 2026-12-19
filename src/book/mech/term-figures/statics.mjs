@@ -79,8 +79,8 @@ export const STATICS_FIGURES = {
       pivot(70, 112, 14), pivot(204, 102, 14),
       rod(30, 292, 96),
       labelledForce(204, 96, 90, 56, 'R'), labelledForce(160, 96, 270, 38, 'W', 'force', 'right'), labelledForce(272, 96, 270, 56, 'load', 'force', 'left'),
-      text(70, 148, 'A'), text(70, 168, 'R = 0'), text(204, 148, 'B'),
-      text(160, 206, 'lifting off at A: about to tilt about B', { cls: 'small' }),
+      text(70, 148, 'A'), text(70, 174, 'R = 0'), text(204, 148, 'B'),
+      text(160, 208, 'lifting off at A: about to tilt about B', { cls: 'small' }),
     ],
   }),
 

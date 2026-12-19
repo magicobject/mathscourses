@@ -188,7 +188,7 @@ export const MORE_FORCE_FIGURES = {
   }),
 
   'component-of-a-force': (() => {
-    const [originX, originY, length, angle] = [96, 160, 160, 35];
+    const [originX, originY, length, angle] = [116, 160, 150, 35];
     const [tipX, tipY] = polar(originX, originY, length, angle);
     return picture({
       id: 'component-of-a-force',
@@ -199,7 +199,7 @@ export const MORE_FORCE_FIGURES = {
         arrow(originX, originY, tipX, originY, 'velocity'), arrow(originX, originY, originX, tipY, 'velocity'),
         arrow(originX, originY, tipX, tipY, 'force'), dot(originX, originY, 5.5), rightAngleMark(tipX, originY, 180, 90, 11),
         labelBeyond(tipX, tipY, angle, 'F'),
-        text((originX + tipX) / 2, originY + 26, 'horizontal component'), text(originX - 10, (originY + tipY) / 2 - 2, 'vertical', { anchor: 'end' }), text(originX - 10, (originY + tipY) / 2 + 18, 'component', { anchor: 'end' }),
+        text((originX + tipX) / 2, originY + 26, 'horizontal component'), text(originX - 10, (originY + tipY) / 2 - 2, 'vertical', { anchor: 'end' }), text(originX - 10, (originY + tipY) / 2 + 24, 'component', { anchor: 'end' }),
       ],
     });
   })(),

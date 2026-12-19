@@ -76,14 +76,14 @@ export const MOTION_FIGURES = {
     const speed = (t) => 8 - 2 * t;
     return picture({
       id: 'instantaneously-at-rest',
-      height: 190,
+      height: 214,
       description: 'A velocity-time graph: a straight line sloping steadily downward from a positive velocity, crossing the time axis at a marked point labelled v equals 0 and carrying on below the axis, where the velocity is negative.',
       body: [
         g.axes(timeAxis, velocityAxis),
         line(g.X(0), g.Y(speed(0)), g.X(6), g.Y(speed(6)), 'curve'), marker(g.X(4), g.Y(0)),
         text(g.X(4) + 12, g.Y(0) - 14, 'v = 0', { anchor: 'start' }),
         text(g.X(1.1), g.Y(2.5), 'v > 0', {}), text(g.X(5.5), g.Y(-6.2), 'v < 0', {}),
-        text(160, 184, 'at rest for an instant, still accelerating', { cls: 'small' }),
+        text(160, 208, 'at rest for an instant, still accelerating', { cls: 'small' }),
       ],
     });
   })(),
@@ -129,7 +129,7 @@ export const MOTION_FIGURES = {
       height: 226,
       description: 'A direction is marked as positive, to the right. Above, a block moves to the right with a dashed velocity arrow pointing right, so the velocity is positive. Below, a block moves to the left with a dashed arrow pointing left, so the velocity is negative.',
       body: [
-        arrow(120, 22, 200, 22, 'force'), text(210, 28, 'positive direction', { anchor: 'start', cls: 'small' }),
+        arrow(40, 26, 120, 26, 'force'), text(132, 32, 'positive direction', { anchor: 'start', cls: 'small' }),
         ground(20, 300, trackY), block(160, trackY - 17, 52, 34), arrow(160, trackY - 54, 240, trackY - 54, 'velocity'), text(260, trackY - 48, 'v', { anchor: 'start' }), text(30, trackY - 48, 'v is positive', { anchor: 'start', cls: 'small' }),
         ground(20, 300, y2), block(160, y2 - 17, 52, 34), arrow(160, y2 - 54, 80, y2 - 54, 'velocity'), text(60, y2 - 48, 'v', { anchor: 'end' }), text(290, y2 - 48, 'v is negative', { anchor: 'end', cls: 'small' }),
       ].filter(Boolean),
@@ -163,7 +163,7 @@ export const MOTION_FIGURES = {
         line(g.X(0), g.Y(speed(0)), g.X(6.4), g.Y(speed(6.4)), 'curve'),
         line(g.X(t0), g.Y(speed(t0)), g.X(t1), g.Y(speed(t0)), 'guide'), line(g.X(t1), g.Y(speed(t0)), g.X(t1), g.Y(speed(t1)), 'guide'),
         marker(g.X(t0), g.Y(speed(t0))), marker(g.X(t1), g.Y(speed(t1))),
-        text((g.X(t0) + g.X(t1)) / 2, g.Y(speed(t0)) + 22, 'time taken'), text(g.X(t1) + 10, (g.Y(speed(t0)) + g.Y(speed(t1))) / 2 + 5, 'change in v', { anchor: 'start' }),
+        text((g.X(t0) + g.X(t1)) / 2, g.Y(speed(t0)) + 22, 'time taken'), text(g.X(t1) - 8, (g.Y(speed(t0)) + g.Y(speed(t1))) / 2 + 5, 'change in v', { anchor: 'end' }),
         text(g.X(0.4), g.Y(11), 'a = gradient', { anchor: 'start' }),
       ],
     });
@@ -179,9 +179,9 @@ export const MOTION_FIGURES = {
     ]);
     return picture({
       id: 'constant-acceleration',
-      height: 206,
+      height: 218,
       description: 'A velocity-time graph with a straight line sloping upward. Four equal steps of one unit of time are drawn under it as a dashed staircase, and each step rises by the same amount, labelled delta v: equal changes in equal times.',
-      body: [g.axes(timeAxis, velocityAxis), ...steps, line(g.X(0), g.Y(speed(0)), g.X(5), g.Y(speed(5)), 'curve'), text(160, 198, 'the same \u0394v every second', { cls: 'small' })],
+      body: [g.axes(timeAxis, velocityAxis), ...steps, line(g.X(0), g.Y(speed(0)), g.X(5), g.Y(speed(5)), 'curve'), text(160, 210, 'the same \u0394v every second', { cls: 'small' })],
     });
   })(),
 
@@ -252,16 +252,16 @@ export const MOTION_FIGURES = {
   })(),
 
   'acceleration-due-to-gravity': (() => {
-    const times = [0, 1, 2, 3];
-    const heights = times.map((t) => 30 + 16 * t * t);
+    const times = [0, 1, 2];
+    const heights = times.map((t) => 36 + 26 * t * t);
     return picture({
       id: 'acceleration-due-to-gravity',
-      height: 238,
-      description: 'A ball dropped from rest, shown at four equal time intervals going down the page, each position further from the last than the one before. Beside each position a dashed velocity arrow points down and gets longer each time. On the right a dotted arrow with a double head, labelled g, points down.',
+      height: 196,
+      description: 'A ball dropped from rest, shown at three equal time intervals going down the page, each position further from the last than the one before. Beside each position a dashed velocity arrow points down and gets longer each time. On the right a dotted arrow with a double head, labelled g, points down.',
       body: [
-        ...times.map((t, index) => `${dot(80, heights[index], 6)}${text(60, heights[index] + 5, `${t} s`, { anchor: 'end', cls: 'small' })}${t ? arrow(120, heights[index], 120, heights[index] + 16 * t + 4, 'velocity') : ''}`),
+        ...times.map((t, index) => `${dot(80, heights[index], 6)}${text(60, heights[index] + 5, `${t} s`, { anchor: 'end', cls: 'small' })}${t ? arrow(120, heights[index], 120, heights[index] + 18 * t + 4, 'velocity') : ''}`),
         text(120, 18, 'velocity grows', { cls: 'small' }),
-        arrow(246, 50, 246, 160, 'acceleration'), text(262, 110, 'g', { anchor: 'start', cls: 'big' }),
+        arrow(246, 50, 246, 150, 'acceleration'), text(262, 106, 'g', { anchor: 'start', cls: 'big' }),
       ],
     });
   })(),
