@@ -115,3 +115,58 @@
 .route-outcome{margin:0 0 10px;}
 .route-topics{margin:0 0 10px;padding-left:1.2em;}
 .route-words{margin:0;color:var(--ink-soft);font-size:.95rem;}
+
+/* Glossary diagrams (src/book/fmech/term-figures/, drawn with kit.mjs). They are 320 units wide and shown at up to 480px (the
+   glossary page) or 280px (the pop-up), so text is 14 and 15 units and lines are thin. Only existing tokens are used, so no new
+   colour pairing is introduced. Contrast, computed (WCAG relative luminance):
+     text --ink #1b2430 on white 15.65, on the paper #f8f5ee 14.38, on the paper-dim #efe9db 12.93, on every strand tint 12.61 or
+       better; the strand colour (.alt text and outlines) on the paper, white and its own tint is 4.86 or better
+       (the table at the top of book-alevel.css); the pop-up's fallback strand is the navy #0f2440 (15.59 on white, 14.32 on the paper).
+     lines and outlines (ink, ink-soft #4a5568 on the paper 6.91, the strand colour) are all above the 3:1 that graphics need.
+   Never colour alone: a force is a SOLID arrow, a velocity DASHED, an acceleration DOTTED with a double head; a hatched region is
+   hatched with ink lines; every picture has its words in the aria-label. */
+.graph-svg.term-big .tf-t{font:700 15px "WM Figure","Source Sans 3",system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--paper,#f8f5ee);stroke-width:4px;stroke-linejoin:round;}
+.graph-svg.term-big .tf-t.small{font-size:14px;font-weight:600;}
+.graph-svg.term-big .tf-t.alt{fill:var(--strand,var(--navy));}
+.graph-svg.term-big :is(.tf-line,.tf-dim,.tf-angle,.tf-mark-line,.tf-plain,.tf-spring,.tf-ground,.tf-curve,.tf-curve-dash,.tf-guide,.tf-force,.tf-vector,.tf-velocity,.tf-acceleration,.tf-hatch,.tf-hatchline){fill:none;stroke-linecap:butt;stroke-linejoin:round;}
+.graph-svg.term-big .tf-line{stroke:var(--ink);stroke-width:2.2;}
+.graph-svg.term-big .tf-thin{stroke:var(--ink);stroke-width:1.4;fill:none;}
+.graph-svg.term-big .tf-dim{stroke:var(--ink);stroke-width:1.4;}
+.graph-svg.term-big .tf-angle,.graph-svg.term-big .tf-mark-line{stroke:var(--ink);stroke-width:1.8;}
+.graph-svg.term-big .tf-plain{stroke:var(--ink);stroke-width:1.8;}
+.graph-svg.term-big .tf-head-plain{fill:var(--ink);}
+.graph-svg.term-big .tf-spring{stroke:var(--ink);stroke-width:2;}
+.graph-svg.term-big .tf-ground{stroke:var(--ink);stroke-width:2.6;}
+.graph-svg.term-big .tf-hatch{stroke:var(--ink-soft);stroke-width:1.4;}
+.graph-svg.term-big .tf-hatchline{stroke:var(--ink-soft);stroke-width:1.2;}
+.graph-svg.term-big .tf-guide{stroke:var(--ink-soft);stroke-width:1.4;stroke-dasharray:5 4;}
+.graph-svg.term-big .tf-curve{stroke:var(--strand,var(--navy));stroke-width:2.8;stroke-linecap:round;}
+.graph-svg.term-big .tf-curve-dash{stroke:var(--ink);stroke-width:2.4;stroke-dasharray:7 4;}
+.graph-svg.term-big .tf-vector{stroke:var(--strand,var(--navy));stroke-width:3;}
+.graph-svg.term-big .tf-head-vector{fill:var(--strand,var(--navy));}
+.graph-svg.term-big .tf-force{stroke:var(--ink);stroke-width:3;}
+.graph-svg.term-big .tf-head-force{fill:var(--ink);}
+.graph-svg.term-big .tf-velocity{stroke:var(--strand,var(--navy));stroke-width:2.6;stroke-dasharray:8 5;}
+.graph-svg.term-big .tf-head-velocity{fill:var(--strand,var(--navy));}
+.graph-svg.term-big .tf-acceleration{stroke:var(--strand,var(--navy));stroke-width:2.6;stroke-dasharray:1.5 5.5;stroke-linecap:round;}
+.graph-svg.term-big .tf-head-acceleration{fill:var(--strand,var(--navy));}
+.graph-svg.term-big .tf-particle{fill:var(--ink);stroke:var(--white);stroke-width:1.6;}
+.graph-svg.term-big .tf-mark{fill:var(--white);stroke:var(--ink);stroke-width:1.8;}
+.graph-svg.term-big .tf-centre{fill:var(--white);stroke:var(--ink);stroke-width:2.2;}
+.graph-svg.term-big .tf-body{fill:var(--tint,#e4eefb);stroke:var(--strand,var(--navy));stroke-width:2.2;stroke-linejoin:round;}
+.graph-svg.term-big .tf-plate{fill:var(--white);stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round;}
+.graph-svg.term-big .tf-wire{fill:none;stroke:var(--ink);stroke-width:4;stroke-linejoin:round;}
+.graph-svg.term-big .tf-bar{fill:none;stroke:var(--ink);stroke-width:6;stroke-linecap:round;}
+.graph-svg.term-big .tf-ring{fill:none;stroke:var(--ink);stroke-width:1.8;}
+.graph-svg.term-big .tf-solid{fill:var(--ink);stroke:var(--ink);stroke-width:1.6;}
+@media (forced-colors:active){
+  .graph-svg.term-big :is(.tf-line,.tf-thin,.tf-dim,.tf-angle,.tf-mark-line,.tf-plain,.tf-spring,.tf-ground,.tf-hatch,.tf-hatchline,.tf-guide,.tf-curve,.tf-curve-dash,.tf-force,.tf-vector,.tf-wire,.tf-bar,.tf-ring,.tf-velocity,.tf-acceleration){stroke:CanvasText;}
+  .graph-svg.term-big :is(.tf-head-plain,.tf-head-force,.tf-head-vector,.tf-head-velocity,.tf-head-acceleration,.tf-particle,.tf-solid){fill:CanvasText;stroke:CanvasText;}
+  .graph-svg.term-big :is(.tf-body,.tf-plate,.tf-mark,.tf-centre){fill:Canvas;stroke:CanvasText;}
+  .graph-svg.term-big .tf-t{fill:CanvasText;stroke:Canvas;}
+}
+
+/* The glossary callout near the top of the course home page: ink on white 15.65:1, links and the gold button as everywhere else in the book. */
+.glossary-callout{background:var(--white);border:2px solid var(--navy);border-radius:12px;padding:16px 22px;margin:8px 0;}
+.glossary-callout h2{margin-top:0;font-size:1.3rem;}
+.glossary-callout p:last-child{margin-bottom:0;}
