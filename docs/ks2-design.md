@@ -89,3 +89,19 @@ The map: on the hub, plain cards are paper; a finished card is filled with its y
 
 ### Added with backlog 7a: put-in-order rows
 Row text and Up/Down buttons: ink on paper (16.82 light, 16.59 dark). Row border: accent on paper (lowest Y4: 5.38 light; dark 8.35). Position badge: paper on accent (same pairing as the question number, 5.38 to 7.36 light, 8.35 to 10.02 dark). Disabled Up/Down are shown by a dashed border as well as aria-disabled, not by colour.
+
+### Added 19 Dec 2026: glossary diagrams and the "Maths words" box on the hub
+**Diagrams** (`src/book/ks2/term-figures.mjs`, drawn by `src/book/ks2/term-figures/lib.mjs`). Each picture is a 320 by 200 card with its own white background, so it reads the same in the glossary page (light or dark) and in the white pop-up. Colours are fixed and are the year colours above:
+
+| Pairing | Where | Ratio |
+|---|---|---|
+| ink #1d1b2e on white | all labels and lines | 16.82 |
+| blue #1a5fb4, orange #a3400a, green #1f7a3a, purple #7a2db3 on white | coloured words and numbers | 6.29, 6.37, 5.38, 7.36 |
+| ink on the four tints | labels inside shaded shapes | 13.71, 14.41, 13.54, 13.35 |
+| a colour on its own tint | coloured words inside a shaded shape | 5.19 (orange), 4.61 (green), 5.06 (blue), 5.84 (purple) |
+| white on ink #1d1b2e | the digital clock and the night sky | 16.82 |
+| grid grey #8c88a3 on white | grid lines and hidden-edge guides (never the only carrier of meaning) | 3.41 |
+
+Text is 14 to 40 units (pop-up: shown 280px wide, so 14 units is about 12px; the glossary page shows it 480px wide). A picture never relies on colour alone: every coloured part is also named in words. `test-unit/ks2-term-figures.test.mjs` checks the palette, the text size, that no id or non-ASCII character is used, and that no label carries a digit a question could ask for.
+
+**Hub box.** `.ks2-words` (the "Maths words" box under the hero): ink on the Year 5 tint, 13.54 in light mode and 14.10 in dark mode; the link is paper on ink, 16.82 and 16.59 (15.0 on the cream reading tint), with a 3px ink border. The link is at least 44px tall.

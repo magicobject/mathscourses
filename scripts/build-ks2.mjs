@@ -87,6 +87,14 @@ function renderHub() {
     <p class="ks2-lead">Short, fun maths missions for Key Stage 2. Play with blocks and number lines, help Dot fix mistakes, and fill your map with colour.</p>
     <p>Every mission takes about five minutes a chunk. Your progress stays on this device. Nothing is sent anywhere.</p>
 ${missions.some((m) => m.status !== 'live') ? '    <p class="ks2-note">We are writing the missions now. The ones marked "Coming soon" are on their way.</p>\n' : ''}  </section>
+  <section class="ks2-words" aria-labelledby="ks2-words-heading">
+    <div class="ks2-words-box">
+      <h2 id="ks2-words-heading">Maths words</h2>
+      <p class="ks2-words-lead">All the language you need to know for this course.</p>
+      <p>Maths has its own words, and they are easier than they look. Take a look at them before you start, and ask a grown-up to read them with you. On any mission, tap a word with a dotted line under it for a quick reminder.</p>
+      <p><a class="ks2-words-link" href="glossary.html">Read the maths words</a></p>
+    </div>
+  </section>
   <nav class="ks2-years ks2-adults" aria-label="For grown-ups">
     <ul><li><a href="parents.html">For parents and carers</a></li><li><a href="teachers.html">For teachers</a></li></ul>
   </nav>

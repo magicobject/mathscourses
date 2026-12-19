@@ -58,6 +58,16 @@ html.read-tint .ks2 { --ks2-paper: #fdf1d6; --white: #fffaf0; --paper: #fdf1d6; 
 .ks2-hero h1 { color: var(--ks2-ink); font-size: clamp(2rem, 6vw, 3rem); margin: 0 0 .5rem; }
 .ks2-lead { font-size: 1.4rem; max-width: 60ch; }
 .ks2-note { font-weight: 700; }
+/* The "Maths words" box near the top of the hub (docs/ks2-design.md, 19 Dec 2026). */
+.ks2 .ks2-words { margin-top: .5rem; }
+.ks2 .ks2-words-box > * { max-width: 60ch; }
+/* The box is inside the section, so the section's own edge lines up with Reading options like every other section. */
+.ks2 .ks2-words-box { background: var(--y5-tint); color: var(--ks2-ink); border: 3px solid var(--ks2-ink); border-radius: 1.25rem; padding: 1rem; }
+.ks2 .ks2-words-box h2 { margin: 0 0 .25rem; font-size: 1.75rem; color: var(--ks2-ink); }
+.ks2 .ks2-words-lead { font-size: 1.35rem; font-weight: 700; margin: 0 0 .5rem; }
+.ks2 .ks2-words-box p { margin: .5rem 0; color: var(--ks2-ink); }
+.ks2 a.ks2-words-link:not(.btn):not(.term) { display: inline-block; min-height: 44px; padding: .6rem 1.4rem; border-radius: 999px; background: var(--ks2-ink); color: var(--ks2-paper); font-weight: 800; text-decoration: none; }
+.ks2 a.ks2-words-link:not(.btn):not(.term):hover, .ks2 a.ks2-words-link:not(.btn):not(.term):focus-visible { text-decoration: underline; }
 .ks2-years ul { display: flex; flex-wrap: wrap; gap: .75rem; list-style: none; padding: 0; margin: 0; }
 .ks2-years a { display: inline-block; min-height: 44px; padding: .5rem 1.25rem; border-radius: 999px; border: 3px solid currentColor; font-weight: 700; color: inherit; }
 .ks2-year h2 { color: var(--acc); font-size: 2rem; margin: 0; }
@@ -449,3 +459,12 @@ body:has(main.ks2) .to-top { bottom: 14px; }
 /* The glossary page (Maths words): entries in KS2's own ink and paper, light and dark, as in KS3. */
 .ks2 .g-entry { background: var(--ks2-paper); color: var(--ks2-ink); border-color: var(--line); }
 .ks2 .g-entry h3, .ks2 .g-letter-h { color: var(--ks2-ink); }
+
+/* The glossary diagrams are drawn 320 units wide with text from 14 units, so on a phone they need nearly the whole screen:
+   less side padding on the page and on each entry (19 Dec 2026). */
+@media (max-width: 480px) {
+  .ks2[data-book-page="glossary"] > section { padding-inline: .25rem; }
+  .ks2[data-book-page="glossary"] .wrap { padding-inline: 8px; }
+  .ks2[data-book-page="glossary"] .g-entry { padding-inline: 10px; }
+  .ks2[data-book-page="glossary"] .g-fig { padding: 2px; }
+}
