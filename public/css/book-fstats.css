@@ -60,3 +60,53 @@ details .fstats-table{margin-top:12px;}
 @media (max-width:320px){
   .book[class*="strand-fs-"] .worked{padding-right:56px;}
 }
+
+/* Large glossary diagrams (src/book/fstats/term-figures/, drawn with draw.mjs): 320 units wide, text 14 to 16 units, so
+   they read at 480px on the glossary page and 280px in the pop-up. Lines are thinner than the 720-wide figures' because
+   the picture is scaled up less. Text is ink (#1b2430: 15.65:1 on white, 13.36 on #e4eefb), navy (#0f2440: 15.59 on white, 14.32 on the paper #f8f5ee,
+   13.31 on #e4eefb) or the red #a8321f (6.69 on white, 6.14 on the paper, 5.71 on #e4eefb). A curve is navy, a second curve
+   ink and dashed, a third red and dotted, so lines differ by style as well as colour. Hatch stripes: #5f7299 on #e4eefb
+   4.12:1 and on the paper 4.43:1; red stripes #a8321f on #fbe6e1 5.57:1. A bar has a navy outline (13.31:1 on #e4eefb).
+   test-unit/fstats-term-figures.test.mjs recomputes every pair listed here. */
+.graph-svg.term-big .svg-t{font-size:15px;}
+.graph-svg.term-big .svg-t.small{font-size:14px;}
+.graph-svg.term-big .svg-t.big{font-size:16px;}
+.graph-svg.term-big .svg-t.nv{fill:var(--navy);}
+.graph-svg.term-big .svg-t.hi{fill:var(--c-oops);}
+.graph-svg.term-big .axis{stroke-width:1.6;}
+.graph-svg.term-big .tick{stroke-width:1.3;}
+.graph-svg.term-big .curve{stroke:var(--navy);stroke-width:2.6;}
+.graph-svg.term-big .curve-b{stroke-width:2.4;stroke-dasharray:7 4;}
+.graph-svg.term-big .curve-c{stroke-width:2.6;stroke-dasharray:2 4;}
+.graph-svg.term-big .line{stroke-width:2;}
+.graph-svg.term-big .line-red{stroke:var(--c-oops);stroke-width:2.4;fill:none;stroke-linecap:round;}
+.graph-svg.term-big .guide{stroke-width:1.6;stroke-dasharray:5 4;}
+.graph-svg.term-big .pt{stroke-width:1.5;}
+.graph-svg.term-big .pt-open{stroke-width:2;}
+.graph-svg.term-big .tf-bar{fill:#e4eefb;stroke:var(--navy);stroke-width:1.5;}
+.graph-svg.term-big .tf-sq{fill:var(--navy);stroke:var(--white);stroke-width:1.5;}
+.graph-svg.term-big .tf-sq-open{fill:var(--white);stroke:var(--navy);stroke-width:2;}
+.graph-svg.term-big .tf-box{fill:var(--white);stroke:var(--ink);stroke-width:1.6;}
+.graph-svg.term-big .tf-box-hi{fill:#e4eefb;stroke:var(--navy);stroke-width:2.4;}
+.graph-svg.term-big .tf-box-red{fill:#fbe6e1;stroke:var(--c-oops);stroke-width:2.4;}
+.graph-svg.term-big .tf-wash{fill:#e4eefb;stroke:none;}
+@media (forced-colors:active){
+  .graph-svg.term-big .curve,.graph-svg.term-big .line-red,.graph-svg.term-big .tf-bar,.graph-svg.term-big .tf-box,.graph-svg.term-big .tf-box-hi,.graph-svg.term-big .tf-box-red{stroke:CanvasText;}
+  .graph-svg.term-big .tf-sq{fill:CanvasText;}
+}
+.graph-svg.term-big .tf-fulcrum{fill:var(--c-oops);stroke:var(--ink);stroke-width:1;}
+.graph-svg.term-big .tf-bar-outline{fill:none;stroke:var(--navy);stroke-width:1.5;}
+.graph-svg.term-big .tf-fill-a{fill:#e4eefb;stroke:none;}
+.graph-svg.term-big .tf-fill-b{fill:#fbe6e1;stroke:none;}
+.graph-svg.term-big .tf-hatch-a{fill:none;stroke:#5f7299;stroke-width:1.8;}
+.graph-svg.term-big .tf-hatch-b{fill:none;stroke:var(--c-oops);stroke-width:1.8;}
+.graph-svg.term-big .svg-t.halo{paint-order:stroke;stroke:var(--white);stroke-width:4px;stroke-linejoin:round;}
+.graph-svg.term-big .guide-red{stroke:var(--c-oops);stroke-width:2;stroke-dasharray:4 3;fill:none;}
+
+/* The glossary call-out under the hero of the course home page: a white card with a navy outline. Heading navy on white
+   15.59:1, text ink on white 15.65:1, and the button is the site's gold button (navy-dark #081627 on gold #c19a49, as in the hero). */
+.glossary-callout{padding:26px 0 0;}
+.glossary-callout .callout-box{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;background:var(--white);border:2px solid var(--navy);border-left-width:8px;border-radius:var(--radius);padding:20px 24px;box-shadow:var(--shadow);}
+.glossary-callout .callout-text{flex:1 1 320px;}
+.glossary-callout h2{margin:0 0 8px;font-size:1.35rem;color:var(--navy);}
+.glossary-callout p{margin:0;color:var(--ink);}
