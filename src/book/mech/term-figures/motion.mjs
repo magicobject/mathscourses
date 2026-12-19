@@ -83,7 +83,7 @@ export const MOTION_FIGURES = {
         line(g.X(0), g.Y(speed(0)), g.X(6), g.Y(speed(6)), 'curve'), marker(g.X(4), g.Y(0)),
         text(g.X(4) + 12, g.Y(0) - 14, 'v = 0', { anchor: 'start' }),
         text(g.X(1.1), g.Y(2.5), 'v > 0', {}), text(g.X(5.5), g.Y(-6.2), 'v < 0', {}),
-        text(160, 208, 'at rest for an instant, still accelerating', { cls: 'small' }),
+        text(160, 208, 'at rest for an instant', { cls: 'small' }),
       ],
     });
   })(),
@@ -117,7 +117,7 @@ export const MOTION_FIGURES = {
         arrow(startX, 56, turnX, 56, 'velocity'), text((startX + turnX) / 2, 44, 'out'),
         line(turnX, 56, turnX, 84, 'line'), arrow(turnX, 84, endX, 84, 'velocity'), text((turnX + endX) / 2, 106, 'back'),
         text(startX, trackY + 26, 'start'), text(turnX, trackY + 26, 'turns'), text(endX, trackY + 26, 'end'),
-        text(160, 14, 'distance = the whole length of the path', { cls: 'small' }),
+        text(160, 14, 'distance = length of the whole path', { cls: 'small' }),
       ],
     });
   })(),

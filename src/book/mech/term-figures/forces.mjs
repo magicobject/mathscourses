@@ -106,7 +106,7 @@ export const FORCE_FIGURES = {
       ground(14, 306, GROUND_Y, [160]), block(160, BLOCK_CENTRE_Y, BLOCK_WIDTH, BLOCK_HEIGHT),
       arrow(206, BLOCK_CENTRE_Y, 284, BLOCK_CENTRE_Y, 'velocity'), text(296, BLOCK_CENTRE_Y + 5, 'v', { anchor: 'start' }),
       labelledForce(160, BLOCK_CENTRE_Y, 90, 56, 'R'), labelledForce(160, BLOCK_CENTRE_Y, 270, 56, 'W'),
-      text(160, 16, 'no horizontal force: v does not change', { cls: 'small' }),
+      text(160, 16, 'no horizontal force: v is constant', { cls: 'small' }),
     ],
   }),
 
@@ -118,7 +118,7 @@ export const FORCE_FIGURES = {
       ground(14, 306, GROUND_Y), block(124, BLOCK_CENTRE_Y, 72, BLOCK_HEIGHT), block(196, BLOCK_CENTRE_Y, 72, BLOCK_HEIGHT),
       text(124, BLOCK_TOP_Y - 10, 'A'), text(196, BLOCK_TOP_Y - 10, 'B'),
       labelledForce(196, BLOCK_CENTRE_Y, 0, 76, 'F'), labelledForce(124, BLOCK_CENTRE_Y, 180, 76, 'F'),
-      text(160, 40, 'equal and opposite, on different bodies', { cls: 'small' }),
+      text(160, 40, 'equal and opposite, on two bodies', { cls: 'small' }),
     ],
   }),
 
@@ -190,14 +190,14 @@ export const FORCE_FIGURES = {
     const bottomPoint = [topPoint[0] + (bottom.left[0] - top.left[0]), 154];
     return picture({
       id: 'line-of-greatest-slope',
-      height: 214,
+      height: 236,
       description: 'A sloping flat surface drawn from above and to one side, higher at the top. Dashed horizontal lines run across it. One dashed arrow runs straight up the slope, crossing the horizontal lines at right angles: the line of greatest slope.',
       body: [
         `<polygon class="plane" points="${top.left.join(',')} ${top.right.join(',')} ${bottom.right.join(',')} ${bottom.left.join(',')}"/>`,
         horizontals,
         arrow(bottomPoint[0], bottomPoint[1], topPoint[0], topPoint[1], 'velocity'),
         text(top.left[0] - 6, top.left[1] - 8, 'top', { anchor: 'end', cls: 'small' }),
-        text(bottom.left[0] + 6, bottom.left[1] + 22, 'line of greatest slope', { anchor: 'start' }), text(bottom.left[0] + 6, bottom.left[1] + 42, 'at right angles to the horizontal lines', { anchor: 'start', cls: 'small' }),
+        text(bottom.left[0] + 6, bottom.left[1] + 22, 'line of greatest slope', { anchor: 'start' }), text(bottom.left[0] + 6, bottom.left[1] + 42, 'at right angles to', { anchor: 'start', cls: 'small' }), text(bottom.left[0] + 6, bottom.left[1] + 62, 'the horizontal lines', { anchor: 'start', cls: 'small' }),
         text(88, 117, 'horizontal', { anchor: 'start', cls: 'small' }),
       ],
     });

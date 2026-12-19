@@ -67,7 +67,7 @@ export const STATICS_FIGURES = {
       rod(44, 280, 100), `<rect class="rod-heavy" x="234" y="80" width="46" height="40"/>`,
       dot(200, 100, 6.5), labelledForce(200, 100, 270, 54, 'W', 'force', 'right'),
       text(188, 82, 'centre of mass', { anchor: 'end' }),
-      text(160, 196, 'it hangs level from the centre of mass', { cls: 'small' }),
+      text(160, 196, 'hangs level from its centre of mass', { cls: 'small' }),
     ],
   }),
 
@@ -80,7 +80,7 @@ export const STATICS_FIGURES = {
       rod(30, 292, 96),
       labelledForce(204, 96, 90, 56, 'R'), labelledForce(160, 96, 270, 38, 'W', 'force', 'right'), labelledForce(272, 96, 270, 56, 'load', 'force', 'left'),
       text(70, 148, 'A'), text(70, 174, 'R = 0'), text(204, 148, 'B'),
-      text(160, 208, 'lifting off at A: about to tilt about B', { cls: 'small' }),
+      text(160, 208, 'lifting off at A: tilting about B', { cls: 'small' }),
     ],
   }),
 

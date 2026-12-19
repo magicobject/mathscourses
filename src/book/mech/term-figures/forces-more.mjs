@@ -46,7 +46,7 @@ export const MORE_FORCE_FIGURES = {
     body: [
       '<rect class="boundary" x="50" y="82" width="220" height="86" rx="10"/>', ...twoBlocks(96, 224),
       tensionOn(96, 1, 'T'), tensionOn(224, -1, 'T'),
-      text(160, 48, 'forces inside the dashed line', { cls: 'small' }), text(160, 202, 'internal: they cancel out', { cls: 'small' }),
+      text(160, 48, 'forces inside the outline', { cls: 'small' }), text(160, 202, 'internal: they cancel out', { cls: 'small' }),
     ],
   }),
 
@@ -59,7 +59,7 @@ export const MORE_FORCE_FIGURES = {
       labelledForce(220, BLOCK_CENTRE_Y, 0, 62, 'P'), labelledForce(100, BLOCK_CENTRE_Y, 180, 62, 'F'),
       labelledForce(100, BLOCK_CENTRE_Y, 90, 72, 'R', 'force', 'right'), labelledForce(220, BLOCK_CENTRE_Y, 90, 72, 'R', 'force', 'right'),
       labelledForce(100, BLOCK_CENTRE_Y, 270, 50, 'W', 'force', 'right'), labelledForce(220, BLOCK_CENTRE_Y, 270, 50, 'W', 'force', 'right'),
-      text(160, 30, 'forces from outside the dashed line', { cls: 'small' }),
+      text(160, 30, 'forces from outside the outline', { cls: 'small' }),
     ],
   }),
 
@@ -104,7 +104,7 @@ export const MORE_FORCE_FIGURES = {
     body: [
       ...twoBlocks(76, 244),
       tensionOn(76, 1, 'T'), tensionOn(244, -1, 'T'),
-      text(160, 70, 'taut: straight, so T is greater than 0', { cls: 'small' }),
+      text(160, 70, 'taut: straight, so T > 0', { cls: 'small' }),
     ],
   }),
 
@@ -126,7 +126,7 @@ export const MORE_FORCE_FIGURES = {
     body: [
       ...twoBlocks(84, 204),
       arrow(84, 76, 154, 76, 'velocity'), text(168, 82, 'v', { anchor: 'start' }), arrow(204, 76, 274, 76, 'velocity'), text(288, 82, 'v', { anchor: 'start' }),
-      text(160, 188, 'the string cannot stretch: same speed', { cls: 'small' }),
+      text(160, 188, 'string cannot stretch: same speed', { cls: 'small' }),
     ],
   }),
 
@@ -149,7 +149,7 @@ export const MORE_FORCE_FIGURES = {
       ground(14, 306, GROUND_Y, [160]), block(160, BLOCK_CENTRE_Y, 72, BLOCK_HEIGHT),
       labelledForce(160, BLOCK_CENTRE_Y, 90, 70, 'R', 'force', 'right'), labelledForce(160, BLOCK_CENTRE_Y, 270, 56, 'W', 'force', 'right'),
       labelledForce(160, BLOCK_CENTRE_Y, 0, 90, 'P'), labelledForce(160, BLOCK_CENTRE_Y, 180, 90, 'F'),
-      text(160, 36, 'rough surface: friction F as well', { cls: 'small' }),
+      text(160, 36, 'rough: friction F as well', { cls: 'small' }),
     ],
   }),
 
@@ -172,7 +172,7 @@ export const MORE_FORCE_FIGURES = {
     description: 'A box of mass m held in the air with one arrow, the weight, pointing straight down from it, labelled W equals mg.',
     body: [
       block(160, 66, 72, 48, { name: 'm', nameInCorner: true }), labelledForce(160, 66, 270, 80, 'W = mg', 'force', 'right'),
-      text(160, 188, 'weight: the pull of gravity, always down', { cls: 'small' }),
+      text(160, 188, 'weight: gravity pulling down', { cls: 'small' }),
     ],
   }),
 
