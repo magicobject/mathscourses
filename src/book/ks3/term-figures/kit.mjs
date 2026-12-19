@@ -10,8 +10,8 @@ export const pt = (cx, cy, radius, degrees) => [cx + radius * Math.cos(rad(degre
 
 const pairs = (points) => points.map(([x, y]) => `${num(x)},${num(y)}`).join(' ');
 
-/** One whole picture. The label describes the picture and must not give away an answer a question could ask for. */
-export const figure = (label, ...body) => `<svg viewBox="0 0 320 200" class="geo-svg term-svg term-big" role="img" aria-label="${label}">${body.flat().join('')}</svg>`;
+/** One whole picture. The label describes the picture and must not give away an answer a question could ask for. It is also the svg's title and description (no ids: many pictures share a page), which the unit-page lint requires of every figure. */
+export const figure = (label, ...body) => `<svg viewBox="0 0 320 200" class="geo-svg term-svg term-big" role="img" aria-label="${label}"><title>${label}</title><desc>${label}</desc>${body.flat().join('')}</svg>`;
 
 export const line = (x1, y1, x2, y2, cls = '') => `<line class="tf-ln ${cls}" x1="${num(x1)}" y1="${num(y1)}" x2="${num(x2)}" y2="${num(y2)}"/>`;
 export const poly = (points, cls = '') => `<polygon class="tf-ln ${cls}" points="${pairs(points)}"/>`;

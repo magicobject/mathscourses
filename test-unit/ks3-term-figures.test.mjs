@@ -112,3 +112,7 @@ test('the prime factorisation picture starts from a number no unit factorises', 
 test('the picture expressions and sequences are not copied from a unit', () => {
   for (const text of ['4(x+3)', '4x+12', '8x+16', '8(x+2)', '6,10,14,18', '2,7,12,17', '1,4,16,64']) assert.ok(!unitText.includes(text), `${text} is in a unit`);
 });
+
+test('every diagram has a title and a description inside the svg (the unit-page lint needs both)', () => {
+  for (const [id, svg] of figures) assert.ok(/<title>[^<]{20,}<\/title><desc>[^<]{20,}<\/desc>/.test(svg), id);
+});
