@@ -52,7 +52,7 @@ export const FIGS = {
   }),
 
   impulse: termFigure({
-    term: 'impulse', height: 225,
+    term: 'impulse', height: 232,
     title: 'Impulse of a constant force',
     desc: 'A graph of a constant force F against time. The force is a horizontal line, so the region under it from time zero to time t is a rectangle, hatched with diagonal lines. Its height is F and its width is t, so its area, the impulse, is F times t.',
     draw: (canvas) => {
@@ -64,7 +64,7 @@ export const FIGS = {
       canvas.line(220, 85, 220, 185, 'tf-line');
       canvas.text(42, 90, 'F', { anchor: 'end' });
       canvas.text(220, 204, 't');
-      canvas.text(160, 222, 'impulse = F t = area', { cls: 'alt' });
+      canvas.text(160, 224, 'impulse = F t = area', { cls: 'alt' });
     },
   }),
 
