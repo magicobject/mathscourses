@@ -38,6 +38,7 @@ import { checkBuiltPrivacyPage } from './privacy-placeholders.mjs';
 import { fillContactRoute } from './privacy-contact.mjs';
 import { fillContactPage } from './contact-page.mjs';
 import { TEACHING_RESEARCH_PAGES, fillTeachingResearchPage } from './teaching-research-page.mjs';
+import { bindThousandsInBuiltSite } from './thousands-spacing.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (path) => readFileSync(join(root, path), 'utf8');
@@ -296,6 +297,7 @@ await import('./build-starters.mjs');
 await import('./build-games.mjs');
 
 // The list of pages that have the feedback form, for the Worker (bundled into it, never served).
+console.log(`thousands spaces made no-break in ${bindThousandsInBuiltSite(root)} pages`);
 writeFeedbackPageList(root);
 copyPersonalDetailsScreen(root);
 copyReplyAddressCheck(root);

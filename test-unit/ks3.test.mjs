@@ -1,6 +1,7 @@
 // The KS3 book's source data: every unit folder is valid, the prerequisite graph builds (KS2 missions allowed as
 // prerequisites), and the units match the syllabus. Plain Node tests, no browser: data checks belong here, not in
 // Playwright (docs/ks3-plan.md section 8). Counts are asserted against docs/ks3-syllabus.md, not hand-kept here.
+import { bindThousandsInText } from '../scripts/thousands-spacing.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -381,7 +382,7 @@ test('the hub lists every unit once, with its title and blurb', () => {
   const escape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   for (const u of units) {
     assert.ok(html.includes(escape(u.title)), `${u.id} title`);
-    assert.ok(html.includes(escape(u.blurb)), `${u.id} blurb`);
+    assert.ok(html.includes(bindThousandsInText(escape(u.blurb))), `${u.id} blurb`); // the build makes a thousands space a no-break space
   }
   assert.equal((html.match(/class="ks3-tag"/g) ?? []).length, 2, 'two whole units carry the GCSE preview tag');
 });

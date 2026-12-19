@@ -64,7 +64,13 @@ async function openDemo(page: Page, demo: string = DEMO) {
 
 async function violations(page: Page) {
   const results = await new AxeBuilder({ page }).withTags(TAGS).analyze();
-  return results.violations.map((v) => `${v.id}: ${v.help} (${v.nodes.length}) ${v.nodes[0]?.target.join(' ')}`);
+  // Say why, not just where: the colours axe measured and the element's own markup, so a failure that only happens on
+  // the CI machines (a different font changes how lines wrap) can be understood from its log.
+  return results.violations.map((v) => {
+    const firstNode = v.nodes[0];
+    const measured = JSON.stringify(firstNode?.any[0]?.data ?? {});
+    return `${v.id}: ${v.help} (${v.nodes.length}) ${firstNode?.target.join(' ')} ${measured} ${firstNode?.html.slice(0, 200)}`;
+  });
 }
 
 /** Fill the grid of question `question` row by row, then press Check. */

@@ -149,13 +149,13 @@ export function numberToWords(digits) {
   return words.join(', ');
 }
 
-// A number on its own, with thousands separators (4,872 or 10 000) and decimals: not part of a word or a label like x2 or T0.
-const NUMBER = /(?<![\w.,])(\d{1,3}(?:[, ]\d{3})+|\d+)(?:\.(\d+))?(?!\d)(?!(?:st|nd|rd|th)\b)/g;
+// A number on its own, with thousands separators (4,872, or 10 000 with an ordinary or narrow no-break space; a plain no-break space from {nb:...} still splits the groups) and decimals: not part of a word or a label like x2 or T0.
+const NUMBER = /(?<![\w.,])(\d{1,3}(?:[, \u202f]\d{3})+|\d+)(?:\.(\d+))?(?!\d)(?!(?:st|nd|rd|th)\b)/g;
 
 /** Every number in the text as words, so a voice never has to guess: "0.643" is "zero point six four three". */
 export function numbersToWords(text) {
   return String(text).replace(NUMBER, (match, whole, decimals, offset, all) => {
-    const digits = whole.replace(/[, ]/g, '');
+    const digits = whole.replace(/[, \u202f]/g, '');
     const spoken = numberToWords(digits);
     const words = decimals ? `${spoken} point ${[...decimals].map((d) => SMALL[Number(d)]).join(' ')}` : spoken;
     return /[A-Za-z]/.test(all[offset + match.length] ?? '') ? `${words} ` : words; // 5x is "five x"
