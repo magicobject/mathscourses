@@ -424,6 +424,13 @@ body nav.mainnav a{display:inline-flex;align-items:center;min-height:44px;}
 /* A large glossary diagram (class term-big, viewBox 320 wide, text 14 to 16): big on the glossary page, a little bigger in the pop-up. */
 .g-fig:has(.term-big){max-width:480px;}
 .term-pop-fig svg.term-big{max-width:280px;}
+/* On a phone the large glossary diagrams use the whole width, so their text stays readable. */
+@media (max-width:400px){.g-fig:has(.term-big){max-width:none;padding:0;}}
+/* The glossary call-out under the GCSE hero. */
+.glossary-callout{padding:20px 0 4px;}
+.glossary-callout .card{max-width:760px;margin:0 auto;padding:18px 22px;border-left:6px solid var(--c-term);}
+.glossary-callout h2{margin:0 0 4px;}
+.glossary-callout .lead{font-size:1.1rem;font-weight:600;margin:0 0 8px;}
 .geo-svg .hyp{stroke:#ad1f5c;stroke-width:5;}
 .dq{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;margin:12px 0;}
 .dq .q-input{width:100%;max-width:260px;}
