@@ -1,0 +1,499 @@
+<main class="book strand-be-step" data-calc="scientific" data-book-page="topic" data-topic="step-integration-tricks">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">The STEP toolkit &middot; Part 4</span>
+      <h1>Integration tricks: symmetry and reduction</h1>
+      <p class="lead">Some definite integrals have no antiderivative you can write down, yet their value is a clean number. The reason is symmetry. If the limits are equally either side of zero, an odd function cancels itself. If the limits run from 0 to a, replacing x by a minus x can show that two different-looking integrals are equal, and their sum is quick to find. And when an integral carries powers, integrating by parts can lower them one step at a time. Every typed answer here is a whole number.</p>
+      <p class="where-use"><b>Where you will use this:</b> in STEP-style integrals that seem impossible until you spot the symmetry, and in questions that build a reduction formula. Do these as short daily drills.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Beyond A-level Course</a> <span aria-hidden="true">/</span> <span>Integration tricks</span></nav>
+    {page-facts}
+    {/page-facts}
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">Evaluate {m:int(0, 3) (2*x+1) d x}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>An antiderivative is {m:x^2+x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">That is {m:x^2} only. The antiderivative of 1 is {m:x}, which adds another 3.</li>
+      </ul>
+      <div class="solution"><p>{m:(9+3)-0=12}.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">If {m:f(x)=x^3+x^2}, what is {m:f(2)+f(-2)}? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Work out {m:f(2)} and {m:f(-2)} separately.</li></ol>
+      <ul class="wrong">
+        <li data-if="24">That is {m:2*f(2)}, which treats {m:f(-2)} as equal to {m:f(2)}. The cube changes sign.</li>
+      </ul>
+      <div class="solution"><p>{m:f(2)=12} and {m:f(-2)=-8+4=-4}, so the sum is 8.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Limits either side of zero</h2>
+    <p><b>An example first.</b> Look at {m:int(-2, 2) (x^3+3*x^2+x) d x}. The limits are {term:symmetric-limits}: {m:-2} and {m:2}. The terms {m:x^3} and {m:x} change sign when {m:x} changes sign, so the area for negative {m:x} cancels the area for positive {m:x}, and they contribute 0. The term {m:3*x^2} does not change sign, so its two halves add: {m:2*int(0, 2) 3*x^2 d x=2*8=16}. The whole integral is 16, without an antiderivative of the odd part.</p>
+    <div class="key">
+      <p><b>Key idea:</b> over limits {m:-a} to {m:a}, split the integrand into odd parts and even parts.</p>
+      <ul class="tick">
+        <li>An odd function ({m:f(-x)=-f(x)}) gives 0.</li>
+        <li>An even function ({m:f(-x)=f(x)}) gives {m:2*int(0, a) f(x) d x}.</li>
+        <li>A sum is split term by term. Only the odd terms vanish.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: splitting a sum</h3>
+      <p>Evaluate {m:int(-1, 1) (x^5+5*x^4+x) d x}.</p>
+      <ol class="steps"><li>{m:x^5} and {m:x} are odd, so they give 0.</li><li>{m:5*x^4} is even: {m:2*int(0, 1) 5*x^4 d x=2*1}.</li></ol>
+      <p>The value is 2.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: classifying functions</h3>
+      <p>How many of {m:x^3}, {m:x^4}, {m:x^3+x}, {m:x^2+x} and 5 are odd functions?</p>
+      <ol class="steps"><li>{m:x^3} and {m:x^3+x} are odd. {m:x^4} and 5 are even. {m:x^2+x} is neither.</li></ol>
+      <p>2 of them are odd.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Evaluate {m:int(-1, 1) (3*x^2+x^3) d x}.</p>
+      <ol class="steps"><li>The odd term {m:x^3} contributes <span class="blank" data-answers="0">___</span>.</li><li>The even term gives {m:2*int(0, 1) 3*x^2 d x=2*1=}<span class="blank" data-answers="2">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The antiderivative {m:x^3+frac(x^4, 4)} gives {m:(1+frac(1, 4))-(-1+frac(1, 4))=2}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: symmetric limits</h2>
+    <div class="q" data-answers="18" data-mode="value">
+      <p class="qtext">Evaluate {m:int(-3, 3) (x^3+x^2) d x}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Only the even term {m:x^2} survives.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">That is {m:int(0, 3) x^2 d x}, the half from 0 to 3. The even term counts from both sides.</li>
+        <li data-if="0">That treats the whole integrand as odd. The term {m:x^2} is even.</li>
+      </ul>
+      <div class="solution"><p>{m:2*int(0, 3) x^2 d x=2*9=18}.</p></div>
+    </div>
+    <div class="q" data-answers="24" data-mode="value">
+      <p class="qtext">Evaluate {m:int(-2, 2) (x^5+4*x^3+6) d x}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The constant 6 is even.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">That is only the half from 0 to 2. The constant counts from both sides.</li>
+        <li data-if="0">That treats the constant as odd. A constant does not change sign.</li>
+      </ul>
+      <div class="solution"><p>{m:2*int(0, 2) 6 d x=2*12=24}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Evaluate {m:int(-1, 1) (10*x^4+x^9) d x}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>{m:x^9} is odd.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is only the half from 0 to 1.</li>
+        <li data-if="0">That treats both terms as odd. {m:10*x^4} is even.</li>
+      </ul>
+      <div class="solution"><p>{m:2*int(0, 1) 10*x^4 d x=2*2=4}.</p></div>
+    </div>
+    <div class="q" data-answers="14" data-mode="value">
+      <p class="qtext">{m:f} is an even function and {m:int(0, 3) f(x) d x=7}. Find {m:int(-3, 3) f(x) d x}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>An even function has equal areas either side of zero.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">That is only one side.</li>
+        <li data-if="0">That is the answer for an odd function. {m:f} is even.</li>
+      </ul>
+      <div class="solution"><p>{m:2*7=14}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these is an odd function?</p>
+      <ul class="options">
+        <li data-correct>{m:x^3+x}</li>
+        <li data-why="x squared is even, and x is odd, so the sum is neither: f(-x) is neither f(x) nor -f(x).">{m:x^2+x}</li>
+        <li data-why="x to the fourth is even, and 1 is even, so the sum is even, not odd.">{m:x^4+1}</li>
+      </ul>
+      <ol class="ladder"><li>Replace {m:x} by {m:-x} and see what happens.</li></ol>
+      <div class="solution"><p>{m:(-x)^3+(-x)=-(x^3+x)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. The reflection trick</h2>
+    <p><b>An example first.</b> Let {m:I=int(0, 6) frac(x^2, x^2+(6-x)^2) d x}. No simple antiderivative is available. Use the {term:reflection-substitution} {m:u=6-x}: the limits swap and then swap back, so they stay 0 to 6, and {m:x^2} becomes {m:(6-x)^2}, so {m:I=int(0, 6) frac((6-x)^2, (6-x)^2+x^2) d x}. Add the two forms of {m:I}: the denominators match, the numerators add up to the denominator, and {m:2*I=int(0, 6) 1 d x=6}. So {m:I=3}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> over {m:0} to {m:a}, the integral of {m:f(x)} equals the integral of {m:f(a-x)}.</p>
+      <ul class="tick">
+        <li>So {m:int(0, a) frac(f(x), f(x)+f(a-x)) d x} equals {m:int(0, a) frac(f(a-x), f(x)+f(a-x)) d x}.</li>
+        <li>The two add to {m:int(0, a) 1 d x=a}, so each is {m:frac(a, 2)}.</li>
+        <li>The same fact turns {m:int(0, a) (f(x)+f(a-x)) d x} into {m:2*int(0, a) f(x) d x}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: using the equality</h3>
+      <p>{m:int(0, 5) g(x) d x=7}. Find {m:int(0, 5) (g(x)+g(5-x)) d x}.</p>
+      <ol class="steps"><li>The reflection gives {m:int(0, 5) g(5-x) d x=7} too.</li><li>Add: {m:7+7}.</li></ol>
+      <p>The value is 14.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a different ratio</h3>
+      <p>Find {m:int(0, 4) frac(x+1, (x+1)+(5-x)) d x}.</p>
+      <ol class="steps"><li>With {m:f(x)=x+1}, {m:f(4-x)=5-x}, so the integrand is {m:frac(f(x), f(x)+f(4-x))}.</li><li>The integral is {m:frac(4, 2)}.</li></ol>
+      <p>The value is 2.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Let {m:I=int(0, 8) frac(x^3, x^3+(8-x)^3) d x}. Find {m:I}.</p>
+      <ol class="steps"><li>Adding {m:I} to its reflected form gives {m:2*I=int(0, 8) 1 d x=}<span class="blank" data-answers="8">___</span>.</li><li>So {m:I=}<span class="blank" data-answers="4">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>It is {m:frac(a, 2)} with {m:a=8}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the reflection trick</h2>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">Let {m:f(x)=x^2+1}. Find {m:int(0, 10) frac(f(x), f(x)+f(10-x)) d x}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The answer is half the length of the interval.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">That is the length of the interval. The integral is half of it.</li>
+        <li data-if="50">That is {m:10^2/2}. Only the length of the interval matters.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(10, 2)=5}.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">Find {m:int(0, 12) frac(e^x, e^x+e^(12-x)) d x}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write {m:f(x)=e^x} and compare the denominator with {m:f(x)+f(12-x)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">That is the length of the interval. The integral is half of it.</li>
+        <li data-if="3">That halves twice (12 to 6 to 3). Halve once.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(12, 2)=6}.</p></div>
+    </div>
+    <div class="q" data-answers="144" data-mode="value">
+      <p class="qtext">Find {m:int(0, 6) (x^2+(6-x)^2) d x}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The two parts have the same integral.</li></ol>
+      <ul class="wrong">
+        <li data-if="72">That is {m:int(0, 6) x^2 d x}, only one of the two equal parts.</li>
+        <li data-if="6">That is {m:int(0, 6) 1 d x}, the total of the two ratio integrals. This integrand is a sum of squares, not a ratio.</li>
+      </ul>
+      <div class="solution"><p>{m:2*int(0, 6) x^2 d x=2*72=144}.</p></div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">Find {m:int(0, 14) frac(x+3, 20) d x}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Notice that {m:(x+3)+((14-x)+3)=20}.</li></ol>
+      <ul class="wrong">
+        <li data-if="14">That is the length of the interval. The integral is half of it.</li>
+        <li data-if="20">That is the denominator, not the value.</li>
+      </ul>
+      <div class="solution"><p>The integrand is {m:frac(f(x), f(x)+f(14-x))} with {m:f(x)=x+3}, so the value is {m:frac(14, 2)=7}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why does {m:int(0, a) frac(f(x), f(x)+f(a-x)) d x} equal {m:frac(a, 2)}?</p>
+      <ul class="options">
+        <li data-correct>It equals the integral of the reflected ratio, and the two ratios add to 1</li>
+        <li data-why="The integrand is not constant. The result comes from adding the integral to its reflection, not from the integrand being one half.">The integrand is always {m:frac(1, 2)}</li>
+        <li data-why="The reflection does not change the value of an integral over 0 to a, but it does not make f(x) equal f(a minus x) either.">{m:f(x)} always equals {m:f(a-x)}</li>
+      </ul>
+      <ol class="ladder"><li>Add the integral to its reflection.</li></ol>
+      <div class="solution"><p>The sum of the two integrals is {m:int(0, a) 1 d x=a}, so each is {m:frac(a, 2)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. A reduction step for powers</h2>
+    <p><b>An example first.</b> Let {m:I(m, n)=int(0, 1) x^m*(1-x)^n d x}. Integrating by parts, with {m:(1-x)^n} to differentiate and {m:x^m} to integrate, gives one {term:integral-reduction-step}: {m:I(m, n)=frac(n, m+1)*I(m+1, n-1)}. The power of {m:(1-x)} drops by one. Repeat until it reaches 0, and {m:I(m+n, 0)=int(0, 1) x^(m+n) d x} can be written down at once. For example {m:I(2, 1)=frac(1, 3)*I(3, 0)=frac(1, 3)*frac(1, 4)=frac(1, 12)}. In this section the integral is always one over a whole number, and the answer to find is that number.</p>
+    <div class="key">
+      <p><b>Key idea:</b> {m:I(m, n)=frac(n, m+1)*I(m+1, n-1)}, and the last step is {m:I(m, 0)=frac(1, m+1)}.</p>
+      <ul class="tick">
+        <li>Write each step with its fraction, and multiply the fractions at the end.</li>
+        <li>The integral of a product is not the product of the integrals.</li>
+        <li>Check small cases directly: {m:I(1, 1)=frac(1, 2)-frac(1, 3)=frac(1, 6)}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: checking the step on a small case</h3>
+      <p>{m:I(1, 1)=int(0, 1) x*(1-x) d x=frac(1, N)}. Find {m:N}.</p>
+      <ol class="steps"><li>{m:int(0, 1) (x-x^2) d x=frac(1, 2)-frac(1, 3)=frac(1, 6)}.</li></ol>
+      <p>{m:N=6}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: using the step</h3>
+      <p>{m:I(2, 1)=frac(1, N)}. Find {m:N}.</p>
+      <ol class="steps"><li>{m:I(2, 1)=frac(1, 3)*I(3, 0)}.</li><li>{m:I(3, 0)=frac(1, 4)}, so {m:I(2, 1)=frac(1, 12)}.</li></ol>
+      <p>{m:N=12}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>{m:I(3, 1)=frac(1, N)}. Find {m:N}.</p>
+      <ol class="steps"><li>{m:I(3, 1)=frac(1, 4)*I(4, 0)}, and {m:I(4, 0)} is one over <span class="blank" data-answers="5">___</span>.</li><li>So {m:I(3, 1)=frac(1, 4*5)}, and {m:N=}<span class="blank" data-answers="20">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>Directly: {m:frac(1, 4)-frac(1, 5)=frac(1, 20)}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: reduction</h2>
+    <div class="q" data-answers="30" data-mode="value">
+      <p class="qtext">{m:I(2, 2)=int(0, 1) x^2*(1-x)^2 d x=frac(1, N)}. Find {m:N}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>{m:I(2, 2)=frac(2, 3)*I(3, 1)}, and {m:I(3, 1)=frac(1, 20)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">That is {m:3*3}, from {m:frac(1, 3)*frac(1, 3)}. The integral of a product is not the product of the integrals.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(2, 3)*frac(1, 20)=frac(1, 30)}.</p></div>
+    </div>
+    <div class="q" data-answers="60" data-mode="value">
+      <p class="qtext">{m:I(3, 2)=int(0, 1) x^3*(1-x)^2 d x=frac(1, N)}. Find {m:N}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>{m:I(3, 2)=frac(2, 4)*I(4, 1)=frac(2, 4)*frac(1, 5)*I(5, 0)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">That is {m:4*3}, from {m:frac(1, 4)*frac(1, 3)}. The integral of a product is not the product of the integrals.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(2, 4)*frac(1, 5)*frac(1, 6)=frac(1, 60)}.</p></div>
+    </div>
+    <div class="q" data-answers="105" data-mode="value">
+      <p class="qtext">{m:I(4, 2)=int(0, 1) x^4*(1-x)^2 d x=frac(1, N)}. Find {m:N}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Two steps: {m:frac(2, 5)} then {m:frac(1, 6)}, then {m:I(6, 0)=frac(1, 7)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="15">That is {m:5*3}, from {m:frac(1, 5)*frac(1, 3)}. The integral of a product is not the product of the integrals.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(2, 5)*frac(1, 6)*frac(1, 7)=frac(1, 105)}.</p></div>
+    </div>
+    <div class="q" data-answers="42" data-mode="value">
+      <p class="qtext">{m:I(5, 1)=int(0, 1) x^5*(1-x) d x=frac(1, N)}. Find {m:N}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Directly: {m:int(0, 1) (x^5-x^6) d x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">That is {m:6*2}, from {m:frac(1, 6)*frac(1, 2)}. The integral of a product is not the product of the integrals.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 6)-frac(1, 7)=frac(1, 42)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which is the reduction step for {m:I(m, n)=int(0, 1) x^m*(1-x)^n d x}?</p>
+      <ul class="options">
+        <li data-correct>{m:I(m, n)=frac(n, m+1)*I(m+1, n-1)}</li>
+        <li data-why="Each step lowers the power of one minus x by one, so the second index must become n minus 1. Test it on I(1, 1): it would give one half of I(2, 2), which is not one sixth.">{m:I(m, n)=frac(n, m+1)*I(m+1, n+1)}</li>
+        <li data-why="The factor is a fraction, n over m plus 1, not n times m plus 1.">{m:I(m, n)=n*(m+1)*I(m+1, n-1)}</li>
+      </ul>
+      <ol class="ladder"><li>Check it on {m:I(1, 1)}, using {m:I(2, 0)}.</li></ol>
+      <div class="solution"><p>{m:I(1, 1)=frac(1, 2)*I(2, 0)=frac(1, 2)*frac(1, 3)=frac(1, 6)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: check an integral by differentiating</h2>
+    <p>So far you went from the integrand to the value. Flip it: you are given an answer, and you check it by differentiating. If the derivative of the proposed {m:F(x)} is the integrand, the answer is right.</p>
+    <div class="worked">
+      <h3>Worked example: checking a candidate</h3>
+      <p>Is {m:int() x*(x^2+1)^2 d x=frac((x^2+1)^3, 6)} correct?</p>
+      <ol class="steps"><li>Differentiate: {m:frac(3*(x^2+1)^2*2*x, 6)=x*(x^2+1)^2}.</li></ol>
+      <p>This is the integrand, so the answer is correct (up to a constant).</p>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="16" data-mode="value">
+      <p class="qtext">Let {m:F(x)=frac((x^2+3)^3, 6)}. Find {m:F'(1)}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Use the chain rule: {m:F'(x)=frac(3*(x^2+3)^2*2*x, 6)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">That leaves out the factor {m:2*x} from differentiating {m:x^2+3}.</li>
+        <li data-if="96">That leaves out the division by 6.</li>
+      </ul>
+      <div class="solution"><p>{m:F'(x)=x*(x^2+3)^2}, so {m:F'(1)=1*16=16}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Someone claims {m:int() 2*x*(x^2+1)^2 d x=frac((x^2+1)^3, 3)}. How can you check it?</p>
+      <ul class="options">
+        <li data-correct>Differentiate the right-hand side and compare it with {m:2*x*(x^2+1)^2}</li>
+        <li data-why="Putting in one value of x cannot show two functions are equal for every x.">Put in {m:x=1} on both sides and compare</li>
+        <li data-why="Integrating again takes you further from a check; differentiating returns to the integrand.">Integrate the right-hand side again</li>
+      </ul>
+      <ol class="ladder"><li>Which operation undoes an integral?</li></ol>
+      <div class="solution"><p>The derivative of {m:frac((x^2+1)^3, 3)} is {m:2*x*(x^2+1)^2}, so the claim is correct.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p class="intro">Each question gives someone&rsquo;s working. Choose what is wrong with it.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext">Ana says: &ldquo;{m:int(-2, 2) (x^2+x) d x=0}, because the integrand is odd.&rdquo; What is wrong?</p>
+      <ul class="options">
+        <li data-correct>The integrand is not odd: {m:x^2} is even and gives {m:2*int(0, 2) x^2 d x}</li>
+        <li data-why="The limits are symmetric, and that is why splitting into odd and even parts helps. The fault is the claim that the integrand is odd.">The limits are not symmetric</li>
+        <li data-why="Both terms can be integrated. The error is calling the whole integrand odd.">{m:x^2+x} cannot be integrated</li>
+      </ul>
+      <ol class="ladder"><li>Test {m:x^2} by replacing {m:x} with {m:-x}.</li></ol>
+      <div class="solution"><p>The odd term {m:x} gives 0 and the even term {m:x^2} gives {m:2*frac(8, 3)=frac(16, 3)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Ben says: &ldquo;{m:int(0, 8) frac(f(x), f(x)+f(8-x)) d x=8}, because the two parts add to 1.&rdquo; What is wrong?</p>
+      <ul class="options">
+        <li data-correct>The two parts add to 1 only when you add the integral to its reflection, so the integral is half of 8, which is 4</li>
+        <li data-why="The integrand is not 1; it is a ratio. The integrand is not constant.">The answer should be 1</li>
+        <li data-why="The result does not depend on the function f, only on the interval.">The answer depends on {m:f}</li>
+      </ul>
+      <ol class="ladder"><li>Two integrals add to {m:int(0, 8) 1 d x}.</li></ol>
+      <div class="solution"><p>{m:2*I=8}, so {m:I=4}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Cara says: &ldquo;{m:int(0, 1) x^2*(1-x)^2 d x=(int(0, 1) x^2 d x)*(int(0, 1) (1-x)^2 d x)}.&rdquo; What is wrong?</p>
+      <ul class="options">
+        <li data-correct>The integral of a product is not the product of the integrals</li>
+        <li data-why="The integrand is a product, and that is fine. The error is splitting the integral of a product into two integrals.">An integrand cannot be a product</li>
+        <li data-why="The limits are the same 0 and 1 in all of them, so that is not the fault.">The limits should differ</li>
+      </ul>
+      <ol class="ladder"><li>Compare the true value, {m:frac(1, 30)}, with {m:frac(1, 3)*frac(1, 3)}.</li></ol>
+      <div class="solution"><p>The true value is {m:frac(1, 30)}, and the claimed one is {m:frac(1, 9)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="36" data-mode="value">
+      <p class="qtext">Evaluate {m:int(-3, 3) (x^5+2*x^2) d x}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The odd term {m:x^5} vanishes.</li></ol>
+      <ul class="wrong">
+        <li data-if="18">That is the half from 0 to 3. The even term counts from both sides.</li>
+        <li data-if="0">That treats the whole integrand as odd. {m:2*x^2} is even.</li>
+      </ul>
+      <div class="solution"><p>{m:2*int(0, 3) 2*x^2 d x=2*18=36}.</p></div>
+    </div>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">Let {m:f(x)=x^2+2}. Find {m:int(0, 18) frac(f(x), f(x)+f(18-x)) d x}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The answer is half the length of the interval.</li></ol>
+      <ul class="wrong">
+        <li data-if="18">That is the length of the interval. The integral is half of it.</li>
+        <li data-if="36">That is twice the length. The integral is half of the length.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(18, 2)=9}.</p></div>
+    </div>
+    <div class="q" data-answers="140" data-mode="value">
+      <p class="qtext">{m:I(3, 3)=int(0, 1) x^3*(1-x)^3 d x=frac(1, N)}. Find {m:N}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Three steps: {m:frac(3, 4)}, {m:frac(2, 5)}, {m:frac(1, 6)}, then {m:I(6, 0)=frac(1, 7)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="16">That is {m:4*4}, from {m:frac(1, 4)*frac(1, 4)}. The integral of a product is not the product of the integrals.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(3, 4)*frac(2, 5)*frac(1, 6)*frac(1, 7)=frac(6, 840)=frac(1, 140)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="intro">Write your own answer on paper first when a question says so. Then open the mark scheme and mark yourself honestly. No calculator.</p>
+    <h3>Question 1 (6 marks)</h3>
+    <div class="q" data-answers="72" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Evaluate {m:int(-3, 3) (x^3+4*x^2) d x}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>One term is odd and one is even.</li></ol>
+      <ul class="wrong">
+        <li data-if="36">That is the half from 0 to 3. The even term counts from both sides.</li>
+        <li data-if="0">That treats the whole integrand as odd. {m:4*x^2} is even.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:2*int(0, 3) 4*x^2 d x=2*36=72}.</p>
+        <ul class="markscheme"><li><b>M1</b> for discarding the odd term and doubling the even term</li><li><b>A1</b> for 72</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Let {m:f(x)=x^4+1}. Find {m:int(0, 12) frac(f(x), f(x)+f(12-x)) d x}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The answer is half the length of the interval.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">That is the length of the interval. The integral is half of it.</li>
+        <li data-if="3">That halves twice.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(12, 2)=6}.</p>
+        <ul class="markscheme"><li><b>M1</b> for adding the integral to its reflection</li><li><b>A1</b> for 6</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Use the substitution {m:u=a-x} to show that {m:int(0, a) f(x) d x=int(0, a) f(a-x) d x}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Write {m:d x} and the new limits.</li></ol>
+      <div class="solution">
+        <p>Start from {m:int(0, a) f(a-x) d x}. With {m:u=a-x} we have {m:f(a-x)=f(u)} and {m:d u=-d x}, and the limits {m:x=0} and {m:x=a} become {m:u=a} and {m:u=0}. So the integral is {m:-int(a, 0) f(u) d u}, and the minus sign reverses the limits: it equals {m:int(0, a) f(u) d u}. The letter {m:u} is only a label, so this is {m:int(0, a) f(x) d x}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:f(a-x)=f(u)}, {m:d u=-d x} and the new limits {m:a} and {m:0}</li><li><b>B1</b> for the minus sign reversing the limits, and concluding the equality</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (4 marks)</h3>
+    <div class="q" data-answers="280" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] {m:I(4, 3)=int(0, 1) x^4*(1-x)^3 d x=frac(1, N)}. Find {m:N}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Three steps: {m:frac(3, 5)}, {m:frac(2, 6)}, {m:frac(1, 7)}, then {m:I(7, 0)=frac(1, 8)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="20">That is {m:5*4}, from {m:frac(1, 5)*frac(1, 4)}. The integral of a product is not the product of the integrals.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(3, 5)*frac(2, 6)*frac(1, 7)*frac(1, 8)=frac(6, 1680)=frac(1, 280)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for repeated use of {m:I(m, n)=frac(n, m+1)*I(m+1, n-1)}</li><li><b>A1</b> for 280</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="27" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Let {m:F(x)=frac((x^2+2)^4, 8)}. Find {m:F'(1)}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Use the chain rule: {m:F'(x)=frac(4*(x^2+2)^3*2*x, 8)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="216">That leaves out the division by 8.</li>
+        <li data-if="108">That is {m:4*27}, which leaves out the factor {m:2*x} and the division by 8.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:F'(x)=x*(x^2+2)^3}, so {m:F'(1)=27}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the chain rule with {m:2*x}</li><li><b>A1</b> for 27</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why odd functions vanish.</b> The area at {m:-x} is the negative of the area at {m:x}, so each piece cancels its partner.</li>
+      <li><b>Why the reflection is allowed.</b> The substitution {m:u=a-x} reverses the direction, and the minus sign from {m:d x} reverses it back, so the limits are unchanged.</li>
+      <li><b>Why the ratios add to 1.</b> The two denominators are the same, and the numerators are {m:f(x)} and {m:f(a-x)}.</li>
+      <li><b>Why the reduction ends.</b> Each step lowers the power of {m:(1-x)} by one, until a plain power of {m:x} is left.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Calling a whole integrand odd when only some of its terms are.</li>
+      <li>Forgetting to halve at the end of the reflection trick.</li>
+      <li>Splitting the integral of a product into a product of integrals.</li>
+      <li>Forgetting the chain-rule factor when checking an answer by differentiating.</li>
+      <li>Using the odd and even rules when the limits are not symmetric.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="step-integration-tricks">
+      <li><label><input type="checkbox"> split an integrand into odd and even parts over symmetric limits</label></li>
+      <li><label><input type="checkbox"> use {m:u=a-x} to show two integrals are equal</label></li>
+      <li><label><input type="checkbox"> evaluate an integral of {m:frac(f(x), f(x)+f(a-x))} as half the interval</label></li>
+      <li><label><input type="checkbox"> use a reduction step repeatedly down to a simple integral</label></li>
+      <li><label><input type="checkbox"> check an integral by differentiating the answer</label></li>
+      <li><label><input type="checkbox"> say why the integral of a product is not the product of integrals</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the map</a></p>
+  </div>
+</section>
+</main>
