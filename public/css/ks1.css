@@ -162,3 +162,20 @@ html[data-theme="dark"] .ks1-stage { background: #12263d; }
 .ks1-pw-more { min-height: 56px; min-width: 56px; }
 .ks1-pw-words { font-size: 1.5rem; font-weight: 700; min-height: 2.4rem; margin: .5rem 0; }
 @media (forced-colors: active) { .ks1-pw-cell, .ks1-pw-arms { border-color: CanvasText; } }
+
+/* The balance tool (public/js/ks1-balance.mjs). Two sides; the side with more sits lower and has a thicker edge, and a line
+   of words says which has more, so nothing relies on colour or motion. The space for the lowered side is always kept, so
+   the buttons never jump. Each side's two buttons sit under its own box, 56px or bigger. */
+.ks1-bal-scale { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; align-items: start; max-width: 26rem; margin: .5rem 0 0; padding-bottom: 1.5rem; }
+.ks1-bal-side { position: relative; top: 0; border: 4px solid var(--ks1-ink); border-radius: 1rem; background: var(--ks1-paper); color: var(--ks1-ink); padding: .25rem .5rem; text-align: center; min-height: 56px; min-width: 0; }
+.ks1-bal-scale[data-balance="left-more"] .ks1-bal-left, .ks1-bal-scale[data-balance="right-more"] .ks1-bal-right { top: 1.5rem; box-shadow: 0 0 0 3px var(--ks1-ink); }
+.ks1-bal-title { display: block; font-size: 1.1rem; font-weight: 700; }
+.ks1-bal-dots { display: block; font-size: 1rem; line-height: 1.2; min-height: 2.4rem; letter-spacing: .1em; }
+.ks1-bal-number { display: block; font-size: 2rem; font-weight: 700; line-height: 1.2; }
+.ks1-bal-beam { height: 0; max-width: 26rem; margin: 0 0 .5rem; border-top: 6px solid var(--ks1-ink); border-radius: 3px; }
+.ks1-bal-verdict { font-size: 1.25rem; font-weight: 700; min-height: 3.2rem; margin: .25rem 0; }
+.ks1-bal-controls { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; max-width: 26rem; }
+.ks1-bal-column { display: flex; flex-direction: column; gap: .5rem; min-width: 0; }
+.ks1-bal-change { min-height: 56px; min-width: 56px; }
+.ks1-bal-words { font-size: 1.25rem; font-weight: 700; min-height: 2.4rem; margin: .5rem 0; }
+@media (forced-colors: active) { .ks1-bal-side, .ks1-bal-beam { border-color: CanvasText; } .ks1-bal-scale[data-balance="left-more"] .ks1-bal-left, .ks1-bal-scale[data-balance="right-more"] .ks1-bal-right { outline: 3px solid CanvasText; } }

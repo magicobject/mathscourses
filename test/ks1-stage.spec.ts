@@ -263,3 +263,60 @@ test('/courses/ks1/stage-preview.html: the part-whole tool is axe clean and fits
     await page.evaluate(() => localStorage.clear());
   }
 });
+
+test('/courses/ks1/stage-preview.html: the balance adds and takes one, shows which side has more and says it in words', async ({ page }) => {
+  await page.goto(PAGE);
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  const tool = page.locator('[data-manip="balance"]');
+  await expect(tool.locator('.manip-fallback')).toBeHidden();
+  await expect(tool).toHaveAttribute('data-left', '3');
+  await expect(tool).toHaveAttribute('data-right', '5');
+  await expect(tool).toHaveAttribute('data-balance', 'right-more');
+  await expect(tool.locator('.ks1-bal-verdict')).toHaveText('The right side has more.');
+  const status = tool.getByRole('status');
+  const addLeft = tool.getByRole('button', { name: 'Add one to the left side', exact: true });
+  const gapBefore = await tool.evaluate((el) => el.querySelector('.ks1-bal-controls')!.getBoundingClientRect().y - el.querySelector('.ks1-bal-scale')!.getBoundingClientRect().y);
+  await addLeft.click();
+  await expect(status).toHaveText('One more on the left side. The left side has 4. The right side has 5. The right side has more.');
+  await expect(addLeft).toBeFocused();
+  await addLeft.click();
+  await expect(status).toHaveText('One more on the left side. The left side has 5. The right side has 5. The sides are the same. 5 is the same as 5.');
+  await expect(tool).toHaveAttribute('data-balance', 'same');
+  const gapLevel = await tool.evaluate((el) => el.querySelector('.ks1-bal-controls')!.getBoundingClientRect().y - el.querySelector('.ks1-bal-scale')!.getBoundingClientRect().y);
+  expect(gapLevel, 'the buttons do not jump when the sides become level').toBe(gapBefore);
+  const takeRight = tool.getByRole('button', { name: 'Take one from the right side', exact: true });
+  await takeRight.focus();
+  await page.keyboard.press('Enter');
+  await expect(status).toHaveText('One fewer on the right side. The left side has 5. The right side has 4. The left side has more.');
+  const left = await tool.locator('.ks1-bal-left').boundingBox();
+  const right = await tool.locator('.ks1-bal-right').boundingBox();
+  expect(left!.y, 'the side with more sits lower').toBeGreaterThan(right!.y);
+  for (let i = 0; i < 5; i += 1) await takeRight.click();
+  await expect(status).toHaveText('The right side has 0. It has no more to take. The left side has more.');
+  for (const button of await tool.getByRole('button').all()) {
+    const box = await button.boundingBox();
+    expect(box!.width).toBeGreaterThanOrEqual(56);
+    expect(box!.height).toBeGreaterThanOrEqual(56);
+  }
+});
+
+test('/courses/ks1/stage-preview.html: with scripts off the balance is explained in words', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto(PAGE);
+  await expect(page.locator('[data-manip="balance"] .manip-fallback')).toBeVisible();
+  await context.close();
+});
+
+test('/courses/ks1/stage-preview.html: the balance is axe clean and fits at 320px, light and dark', async ({ page }) => {
+  for (const scheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto(PAGE);
+    await page.getByRole('button', { name: 'Next', exact: true }).click();
+    await page.locator('[data-manip="balance"]').getByRole('button', { name: 'Add one to the left side' }).click();
+    expect(await violations(page), scheme).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), `${scheme}: no sideways scroll`).toBeLessThanOrEqual(320);
+    await page.evaluate(() => localStorage.clear());
+  }
+});
