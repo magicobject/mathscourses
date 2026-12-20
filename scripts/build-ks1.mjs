@@ -83,6 +83,14 @@ const pages = [
     content: renderHub(),
   },
   {
+    slug: `courses/${BOOK}/answers-preview`,
+    canonicalPath: `courses/${BOOK}/answers-preview.html`,
+    robots: 'noindex, nofollow',
+    title: 'KS1 answer types preview | Maths Courses',
+    description: 'A preview of the ways a Key Stage 1 child answers.',
+    content: readFileSync(join(root, 'src/book/ks1/preview/answers-preview.html'), 'utf8').trimEnd(),
+  },
+  {
     slug: `courses/${BOOK}/stage-preview`,
     canonicalPath: `courses/${BOOK}/stage-preview.html`,
     robots: 'noindex, nofollow',
@@ -103,7 +111,7 @@ const searchPages = writeBookPages({
     active: null,
     extraCss: ['css/book.css', 'css/ks1.css'],
     extraBootScripts: ['js/book-boot.js'],
-    extraModuleScripts: ['js/book.mjs', 'js/ks1-motion.mjs', 'js/ks1-stage.mjs', 'js/ks1-ten-frame.mjs', 'js/ks1-counters.mjs', 'js/ks1-number-line.mjs', 'js/ks1-part-whole.mjs', 'js/ks1-balance.mjs', 'js/ks1-array.mjs', 'js/ks1-place-value.mjs', 'js/ks1-number-track.mjs', 'js/ks1-sounds.mjs', 'js/ks1-rewards.mjs'],
+    extraModuleScripts: ['js/book.mjs', 'js/ks1-motion.mjs', 'js/ks1-stage.mjs', 'js/ks1-ten-frame.mjs', 'js/ks1-counters.mjs', 'js/ks1-number-line.mjs', 'js/ks1-part-whole.mjs', 'js/ks1-balance.mjs', 'js/ks1-array.mjs', 'js/ks1-place-value.mjs', 'js/ks1-number-track.mjs', 'js/ks1-answers.mjs', 'js/ks1-sounds.mjs', 'js/ks1-rewards.mjs'],
   },
   unitKind: 'Mission',
   unitSub: (mission) => `Year ${mission.year}`,

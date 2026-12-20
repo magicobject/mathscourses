@@ -92,8 +92,8 @@ export function initStage(doc, storage) {
     main.classList.toggle('ks1-stage-on', !plain);
     steps.forEach((step, index) => { step.hidden = !plain && index !== current; });
     const finished = steps.map((step, index) => {
-      const questions = step.querySelectorAll('.q');
-      if (!finishedSteps.has(step) && isStepFinished(questions.length, step.querySelectorAll('.q.q-correct').length, index < current)) finishedSteps.add(step);
+      const questions = step.querySelectorAll('.q, .ks1-q');
+      if (!finishedSteps.has(step) && isStepFinished(questions.length, step.querySelectorAll('.q.q-correct, .ks1-q.q-correct').length, index < current)) finishedSteps.add(step);
       return finishedSteps.has(step); // once finished a star stays lit, even if a question is tried again
     });
     const states = starStates(current, finished);

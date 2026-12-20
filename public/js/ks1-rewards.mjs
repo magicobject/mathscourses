@@ -54,7 +54,7 @@ export function initRewards(doc, win) {
   const isCalm = () => doc.documentElement.classList.contains('ks1-calm');
 
   main.addEventListener('mc-solved', (event) => {
-    const question = event.target instanceof win.Element ? event.target.closest('.q') : null;
+    const question = event.target instanceof win.Element ? event.target.closest('.q, .ks1-q') : null;
     playEffect('right');
     if (question && shouldDrawSparkle(isCalm())) drawSparkle(doc, question, win);
   });
