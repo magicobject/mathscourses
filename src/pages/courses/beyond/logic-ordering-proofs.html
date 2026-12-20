@@ -1,0 +1,502 @@
+<main class="book strand-be-logic" data-calc="scientific" data-book-page="topic" data-topic="logic-ordering-proofs">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Logic &middot; Part 3</span>
+      <h1>Putting the lines of a proof in order</h1>
+      <p class="lead">Some questions give you the lines of a proof in a jumbled order and ask for the right sequence. The skill is to find, for each line, which other lines it needs. A line can only come after everything it uses. Each question here is about lines named A, B, C and so on, with a note of what each one uses, and the answer is a number: how many valid orders there are, how many lines must come first, or a value taken from an induction proof.</p>
+      <p class="where-use"><b>Where you will use this:</b> in logic multiple-choice questions that ask &ldquo;which of these is the correct order&rdquo; or &ldquo;which line goes in the gap&rdquo;, and in your own write-ups, where listing what each line needs stops you using a result before you have proved it. Do these as short daily drills.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Beyond A-level Course</a> <span aria-hidden="true">/</span> <span>Putting the lines of a proof in order</span></nav>
+    {page-facts}
+    {/page-facts}
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="16" data-mode="value">
+      <p class="qtext">What is the sum of the first four odd numbers, {m:1+3+5+7}? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Add them one at a time.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">That is only the last of the four numbers. The question asks for the sum of all four.</li>
+      </ul>
+      <div class="solution"><p>{m:1+3=4}, {m:4+5=9}, {m:9+7=16}.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">What is {m:2^(n+1)-2^n} when {m:n=3}? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Work out {m:2^4} and {m:2^3} first.</li></ol>
+      <ul class="wrong">
+        <li data-if="16">That is {m:2^(n+1)} on its own. The question subtracts {m:2^n}.</li>
+      </ul>
+      <div class="solution"><p>{m:2^4=16} and {m:2^3=8}, so the difference is 8.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. What does each line need?</h2>
+    <p><b>An example first.</b> To build a wall you cannot put the third row on before the second. In a proof the same rule holds: a line that uses another line has to come after it. Write each line&rsquo;s needs as &ldquo;B uses A&rdquo;, meaning A must come earlier in the order. A list of lines together with what each uses is called a set of dependencies. Lines that use nothing can go anywhere that the other rules allow. An order is valid when every line comes after every line it uses.</p>
+    <div class="key">
+      <p><b>Key idea:</b> to count valid orders, place first the line that uses nothing, then see how many lines are free to swap.</p>
+      <ul class="tick">
+        <li>If B uses A, then A comes before B in every valid order.</li>
+        <li>If two lines are unrelated, they can swap, so count both orders.</li>
+        <li>The lines that must come before a line include the lines it uses, the lines those use, and so on. The earliest position of a line is 1 plus the number of lines that must come before it.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: counting orders</h3>
+      <p>Four lines. B uses A. C uses A. D uses B and C. A uses nothing. How many valid orders are there?</p>
+      <ol class="steps"><li>A uses nothing and everything else needs it, so A is first. D uses B and C, so D is last.</li><li>B and C are in the middle, and neither uses the other, so they can go either way: A, B, C, D or A, C, B, D.</li></ol>
+      <p>There are 2 valid orders.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the earliest position</h3>
+      <p>Five lines. B uses A. C uses A. D uses B. E uses C and D. A uses nothing. What is the earliest position that D can take?</p>
+      <ol class="steps"><li>D uses B, and B uses A. So A and B must both come before D.</li><li>Nothing else is needed, so the best case is A, B, D: D is in position 3.</li></ol>
+      <p>The earliest position is 3.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Five lines. B uses A. C uses B. D uses A. E uses C and D. A uses nothing. How many valid orders are there?</p>
+      <ol class="steps"><li>E uses C and D, and C needs B and A, so all four of A, B, C and D come before E: E is last, after <span class="blank" data-answers="4">___</span> lines.</li><li>A is first. After A, the chain B then C stays in order, and D can sit in any of <span class="blank" data-answers="3">___</span> places among them.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The orders are A, D, B, C, E and A, B, D, C, E and A, B, C, D, E: 3 in all.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: what each line needs</h2>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">Five lines. A uses nothing. B, C and D each use A. E uses B, C and D. How many valid orders are there? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Which line is first and which is last? Then count the orders of the rest.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is the number of lines in the middle. Three lines can be put in more than 3 orders.</li>
+        <li data-if="24">That lets all of B, C, D and E move freely. E uses B, C and D, so it must come last.</li>
+      </ul>
+      <div class="solution"><p>A is first and E is last. B, C and D can go in any order: {m:3*2*1=6}.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">Six lines. A, B and C use nothing. D uses A and B. E uses C. F uses D and E. How many lines must come before F? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Follow each line F uses back to the lines it uses.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That counts only D and E, the lines F uses directly. Those lines use others, which must come earlier too.</li>
+        <li data-if="6">That counts F itself. The question asks how many lines come before F.</li>
+      </ul>
+      <div class="solution"><p>F uses D and E. D uses A and B. E uses C. So A, B, C, D and E all come before F: 5 lines.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">Four lines. A and B use nothing. C uses A and B. D uses C. How many valid orders are there? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Which lines are forced to come last?</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That treats A and B as fixed. They use nothing, so they can swap.</li>
+        <li data-if="12">That only keeps D after C and ignores that C needs both A and B.</li>
+      </ul>
+      <div class="solution"><p>C must come after A and B, and D after C. So the order is A, B or B, A, then C, then D: 2 orders.</p></div>
+    </div>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">Six lines. A uses nothing. B uses A. C uses A. D uses B and C. E uses D. F uses A. How many valid orders are there? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Order B, C, D and E first, then see where F can go.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That counts only the orders of B and C, and ignores where F can go.</li>
+        <li data-if="5">That counts only the places for F, and ignores that B and C can swap.</li>
+      </ul>
+      <div class="solution"><p>A is first. B, C, D, E can go in 2 orders (B, C, D, E or C, B, D, E). F uses only A, so it can go in any of 5 places among the four lines: {m:2*5=10}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A proof lists its lines in the order A, B, C, D, and line B uses line D. What is wrong?</p>
+      <ul class="options">
+        <li data-correct>B comes before D, a line that it needs</li>
+        <li data-why="Line A can come first. Nothing in the information says that A has a problem.">A should not come first</li>
+        <li data-why="Lines that use nothing can go anywhere that the other rules allow. The problem is a line that comes before one it needs.">Four lines are too many for a proof</li>
+      </ul>
+      <ol class="ladder"><li>Which line uses a line that has not appeared yet?</li></ol>
+      <div class="solution"><p>B uses D, but D appears after B. Every line must come after the lines it uses.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Induction has a fixed order</h2>
+    <p><b>An example first.</b> A proof by induction is like climbing a ladder. First you step on the bottom rung. Then you show that from any rung you can reach the next. Together those two things reach every rung. The usual order is the {term:base-case}, then the {term:inductive-hypothesis}, then the {term:inductive-step}, then the conclusion. Only two rules are forced: the step uses the hypothesis, so the hypothesis comes before the step, and the conclusion uses both the base case and the step, so it comes after both.</p>
+    <div class="key">
+      <p><b>Key idea:</b> in the inductive step, the hypothesis gives the value for {m:k}, and you add the next term to reach the value for {m:k+1}.</p>
+      <ul class="tick">
+        <li>Hypothesis for {m:k}: the sum up to the {m:k}th term equals the formula at {m:k}.</li>
+        <li>Step: add the next term, the term number {m:k+1}, and show the result is the formula at {m:k+1}.</li>
+        <li>Check with a number first: pick a value of {m:k} and compute both sides.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: odd numbers</h3>
+      <p>Claim: the first {m:n} odd numbers add up to {m:n^2}. Take {m:k=5}. What number does the inductive step add to go from the sum for 5 to the sum for 6?</p>
+      <ol class="steps"><li>The odd numbers are {m:2*r-1}. The sixth is {m:2*6-1=11}.</li><li>Check: the hypothesis gives {m:5^2=25}, and {m:25+11=36=6^2}.</li></ol>
+      <p>The step adds 11.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: powers of 2</h3>
+      <p>Claim: the sum of the first {m:n} powers of 2, starting at 1, is {m:2^n-1}. Take {m:k=4}. What does the hypothesis say the sum of the first four terms is, and what is added in the step?</p>
+      <ol class="steps"><li>The hypothesis gives {m:2^4-1=15}.</li><li>The next term is {m:2^4=16}, and {m:15+16=31=2^5-1}.</li></ol>
+      <p>The hypothesis gives 15 and the step adds 16.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Claim: the sum of the numbers from 1 to {m:n} equals {m:frac(n*(n+1), 2)}. Take {m:k=6}.</p>
+      <ol class="steps"><li>The hypothesis gives {m:frac(6*7, 2)} equals <span class="blank" data-answers="21">___</span> for the sum of the first six numbers.</li><li>The step adds the next term, which is <span class="blank" data-answers="7">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:21+7=28}, and {m:frac(7*8, 2)=28}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: induction in order</h2>
+    <div class="q" data-answers="14" data-mode="value">
+      <p class="qtext">Claim: the sum of the first {m:n} squares equals {m:frac(n*(n+1)*(2*n+1), 6)}. With {m:k=3}, what does the hypothesis say the sum of the first three squares is? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Add {m:1^2}, {m:2^2} and {m:3^2}, or use the formula.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">That is only the last square. The hypothesis is about the whole sum.</li>
+        <li data-if="36">That squares the sum of 1, 2 and 3. The sum of the squares is different.</li>
+      </ul>
+      <div class="solution"><p>{m:1+4+9=14}, and {m:frac(3*4*7, 6)=14}.</p></div>
+    </div>
+    <div class="q" data-answers="16" data-mode="value">
+      <p class="qtext">In the same claim, with {m:k=3}, what number does the inductive step add to go from the sum of three squares to the sum of four? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The next term is the square of {m:k+1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">That is {m:k^2}, which is already in the sum. The next term is {m:(k+1)^2}.</li>
+      </ul>
+      <div class="solution"><p>The next term is {m:4^2=16}.</p></div>
+    </div>
+    <div class="q" data-answers="624" data-mode="value">
+      <p class="qtext">Claim: {m:5^n-1} is divisible by 4. The step uses {m:5^(k+1)-1=5*(5^k-1)+4}. With {m:k=3}, find {m:5^(k+1)-1} using this line. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>{m:5^3-1} is 124. Put it into the right-hand side.</li></ol>
+      <ul class="wrong">
+        <li data-if="620">That forgets the {m:+4} at the end of the line.</li>
+        <li data-if="125">That is {m:5^3}. The line uses {m:5^3-1}, which is 124, then multiplies and adds.</li>
+      </ul>
+      <div class="solution"><p>{m:5*124+4=624}, and {m:5^4-1=624}.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">Claim: {m:2^n>n^2}. Check it for {m:n=2}, 3, 4 and so on. What is the smallest {m:n} of 2 or more for which {m:2^n>n^2} is true? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Work out {m:2^n} and {m:n^2} for each {m:n} in turn.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">At {m:n=3} the values are 8 and 9, so {m:2^3} is not greater than {m:3^2}.</li>
+        <li data-if="4">At {m:n=4} the values are 16 and 16, which are equal, not greater.</li>
+      </ul>
+      <div class="solution"><p>{m:n=2}: 4 and 4. {m:n=3}: 8 and 9. {m:n=4}: 16 and 16. {m:n=5}: 32 and 25, so {m:2^5>5^2}. The base case would be {m:n=5}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">What may you assume in the inductive step?</p>
+      <ul class="options">
+        <li data-correct>The statement is true for one particular {m:k}</li>
+        <li data-why="Assuming the statement for k plus 1 is assuming what you set out to show in the step.">The statement is true for {m:k+1}</li>
+        <li data-why="Assuming it for every n is assuming the whole claim, which would make the proof circular.">The statement is true for every {m:n}</li>
+      </ul>
+      <ol class="ladder"><li>What does the step set out to prove?</li></ol>
+      <div class="solution"><p>The step proves &ldquo;if true for {m:k} then true for {m:k+1}&rdquo;, so only {m:k} is assumed.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. The order of a contradiction</h2>
+    <p><b>An example first.</b> A proof by contradiction also has a fixed shape. It begins by assuming the opposite of what you want. Lines that follow from that assumption come next. Known facts, such as &ldquo;every integer above 1 has a prime factor&rdquo;, use nothing from the proof and can go early. The contradiction line comes after the two things that clash, and the conclusion comes last. Counting valid orders works as in section 1. The facts that need nothing are the lines with the most freedom.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the assumption comes first among the lines of the argument, the contradiction comes after the lines that clash, and the conclusion comes last.</p>
+      <ul class="tick">
+        <li>A known fact uses nothing from the proof, so it can slide to any place before the line that uses it.</li>
+        <li>The conclusion uses the contradiction, so it is last.</li>
+        <li>Check each line against the lines it uses, as in section 1.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: root 2</h3>
+      <p>Lines of the proof that {m:sqrt(2)} is irrational. A: assume {m:sqrt(2)=frac(p, q)} in lowest terms. B: then {m:p^2=2*q^2}. C: so {m:p} is even. D: so {m:q^2=2*m^2} where {m:p=2*m}. E: so {m:q} is even. F: both even, a contradiction. B uses A, C uses B, D uses B and C, E uses D, and F uses A, C and E. How many lines must come before F?</p>
+      <ol class="steps"><li>F uses A, C and E. E uses D, D uses B and C, C uses B, B uses A.</li></ol>
+      <p>A, B, C, D and E all come before F: 5 lines.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: infinitely many primes</h3>
+      <p>A: assume there is a finite list of primes. B: let {m:N} be their product plus 1. C: {m:N} leaves remainder 1 on division by each prime in the list. D: every integer above 1 has a prime factor (a known fact). E: so {m:N} has a prime factor outside the list. F: contradiction. B uses A. C uses B. D uses nothing. E uses C and D. F uses A and E. How many valid orders are there?</p>
+      <ol class="steps"><li>A, B, C, E, F are forced in that order, since each uses the one before.</li><li>D uses nothing and must come before E, so it can go in any of 4 places: before A, after A, after B or after C.</li></ol>
+      <p>There are 4 valid orders.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A: assume {m:n^2} is even and {m:n} is odd. B: write {m:n=2*k+1}. C: {m:n^2=4*k^2+4*k+1}. D: so {m:n^2} is odd, which contradicts A. B uses A. C uses B. D uses C and A.</p>
+      <ol class="steps"><li>D uses C and A, and C uses B, which uses A. So <span class="blank" data-answers="3">___</span> lines come before D.</li><li>Take {m:k=3}: {m:n=7}, and {m:n^2} equals <span class="blank" data-answers="49">___</span>, which is odd.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:4*9+4*3+1=49}. An odd square, as line D says.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: contradiction</h2>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">A: assume the opposite. B uses A. C is a known fact that uses nothing. D (the contradiction) uses B and C. E (the conclusion) uses D. How many valid orders are there? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>A, B, D, E are forced in that order. Where can C go?</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That treats C as fixed. C uses nothing, so it can go in several places.</li>
+        <li data-if="4">That counts a place after D. D uses C, so C must come before D.</li>
+      </ul>
+      <div class="solution"><p>A, B, D, E are forced in that order, and C must come before D: before A, after A or after B. That is 3 orders.</p></div>
+    </div>
+    <div class="q" data-answers="90" data-mode="value">
+      <p class="qtext">A proof that {m:n^2+n} is even writes {m:n=2*k+1}, and line C gives {m:n^2+n=4*k^2+6*k+2}. Take {m:k=4}. What is {m:n^2+n}? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find {m:n} first, then square it.</li></ol>
+      <ul class="wrong">
+        <li data-if="81">That is {m:n^2} only. The question asks for {m:n^2+n}.</li>
+      </ul>
+      <div class="solution"><p>{m:n=9}, so {m:n^2+n=81+9=90}. Check: {m:4*16+6*4+2=90}.</p></div>
+    </div>
+    <div class="q" data-answers="211" data-mode="value">
+      <p class="qtext">In a proof that there are infinitely many primes, suppose the list is 2, 3, 5 and 7. Line B forms {m:N} as the product of the list plus 1. What is {m:N}? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Multiply the four primes first.</li></ol>
+      <ul class="wrong">
+        <li data-if="210">That is the product alone. The line adds 1.</li>
+      </ul>
+      <div class="solution"><p>{m:2*3*5*7=210}, so {m:N=211}.</p></div>
+    </div>
+    <div class="q" data-answers="20" data-mode="value">
+      <p class="qtext">Six lines. A: assume the opposite. B uses A. C uses B. D and F are known facts that use nothing. E (the contradiction) uses C, D and F. How many valid orders are there? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>E is last. Among the other five lines, A, B and C stay in order.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">That chooses the two places for D and F but forgets they can go either way round: 5 times 4, not 10.</li>
+        <li data-if="120">That lets A, B and C go in any order. B uses A, and C uses B.</li>
+      </ul>
+      <div class="solution"><p>E is last. Of the five places before it, choose 2 for D and F, in either order, and the rest are A, B, C in that order: {m:5*4=20}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">In a proof by contradiction, where does the conclusion go?</p>
+      <ul class="options">
+        <li data-correct>Last, after the contradiction</li>
+        <li data-why="The conclusion uses the contradiction, so it cannot come before the assumption is shown to fail.">First, before the assumption</li>
+        <li data-why="The conclusion is drawn from the contradiction, so it comes after it, not before.">Before the contradiction line</li>
+      </ul>
+      <ol class="ladder"><li>What does the conclusion use?</li></ol>
+      <div class="solution"><p>The conclusion is drawn from the contradiction, so it is last.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the order back to what is needed</h2>
+    <p>So far you have counted orders. Flipping it means taking a line and finding exactly what must be checked to justify it: the line itself, every line it uses, every line those use, and so on. That count is one more than the number of lines that must come before it.</p>
+    <div class="worked">
+      <h3>Worked example: what must be checked</h3>
+      <p>Lines A to E. D uses B. B uses A. C uses A. E uses C. A uses nothing. How many lines must be checked to justify D, counting D itself?</p>
+      <ol class="steps"><li>D uses B, and B uses A.</li><li>C and E are not used by D, directly or through other lines.</li></ol>
+      <p>The lines are D, B and A: 3 lines.</p>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Lines A to F. F uses A, C and E. E uses C. C uses A. A, B and D use nothing. How many lines must be checked to justify F, counting F itself? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>List F, then every line it uses, then the lines those use.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That leaves out F itself. The question counts F.</li>
+        <li data-if="6">That counts all six lines. B and D are not used by F, directly or through other lines.</li>
+      </ul>
+      <div class="solution"><p>F, A, C and E. The lines B and D are not needed: 4 lines.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Lines A to E. D uses B and C. B uses A. C uses A. E uses D. Which line does not need to be checked to justify D?</p>
+      <ul class="options">
+        <li data-correct>E</li>
+        <li data-why="D uses C directly, so C needs checking.">C</li>
+        <li data-why="D uses B directly, so B needs checking.">B</li>
+      </ul>
+      <ol class="ladder"><li>Which line uses D, rather than being used by it?</li></ol>
+      <div class="solution"><p>E uses D, so E comes after D and is not needed to justify it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p class="intro">Each question gives someone&rsquo;s reasoning about the order of a proof. Choose what is wrong with it.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext">Ana says: &ldquo;B uses A, and C uses A. So B and C can be swapped, and so can A and B.&rdquo; What is wrong?</p>
+      <ul class="options">
+        <li data-correct>B uses A, so A cannot swap with B: A must come first</li>
+        <li data-why="B and C do not use each other, so they can swap. This part of Ana's claim is right.">B and C cannot be swapped</li>
+        <li data-why="Nothing in the information makes the number of lines a problem. The problem is the claim about A and B.">Four lines are needed for a swap</li>
+      </ul>
+      <ol class="ladder"><li>Which part of the claim breaks a rule?</li></ol>
+      <div class="solution"><p>A line that is used by another must come first. A and B cannot swap.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Ben says: &ldquo;In the induction proof I will do the step first, using the hypothesis, and then state the hypothesis.&rdquo; What is wrong?</p>
+      <ul class="options">
+        <li data-correct>The step uses the hypothesis, so the hypothesis must come before it</li>
+        <li data-why="The base case does not have to be last: it can go before or after the step. The real problem is the step coming before the hypothesis.">The base case must always be last</li>
+        <li data-why="The step is a normal part of induction. The issue is that it appears before the line it relies on.">There should be no step in induction</li>
+      </ul>
+      <ol class="ladder"><li>What does the step rely on?</li></ol>
+      <div class="solution"><p>The step uses the hypothesis, so a line that states the hypothesis must come first.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Cara says: &ldquo;A uses B, B uses C, and C uses A, so I will put them in the order C, B, A.&rdquo; What is wrong?</p>
+      <ul class="options">
+        <li data-correct>The lines use each other in a circle, so no order is valid</li>
+        <li data-why="The order C, B, A fails because C uses A, which comes after it. A circle cannot be put in order.">That order is valid; the circle is fine</li>
+        <li data-why="Reversing the order does not remove the circle. Each line still needs the next one.">Reversing the order fixes it</li>
+      </ul>
+      <ol class="ladder"><li>Which line would have to come first?</li></ol>
+      <div class="solution"><p>Each line needs another that needs it back, so none can be first. No order exists.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">Five lines. A uses nothing. B uses A. C uses A. D uses B and C. E uses A. How many valid orders are there? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Order A, B, C and D first, then see where E can go.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That counts only the orders of B and C. E can go in several places.</li>
+        <li data-if="4">That counts only the places for E, and ignores that B and C can swap.</li>
+      </ul>
+      <div class="solution"><p>A is first. B, C and D can go in 2 orders. E uses only A, so it goes in any of 4 places among those three lines: {m:2*4=8}.</p></div>
+    </div>
+    <div class="q" data-answers="20" data-mode="value">
+      <p class="qtext">Claim: the sum of the first {m:n} products {m:1*2}, {m:2*3}, {m:3*4} and so on, equals {m:frac(n*(n+1)*(n+2), 3)}. With {m:k=3}, what does the hypothesis say the sum of the first three terms is? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The three terms are {m:1*2}, {m:2*3} and {m:3*4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">That is only the last term, {m:3*4}. The hypothesis is about the whole sum.</li>
+        <li data-if="60">That multiplies out {m:3*4*5} and forgets to divide by 3.</li>
+      </ul>
+      <div class="solution"><p>{m:2+6+12=20}, and {m:frac(3*4*5, 3)=20}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Six lines. A and B use nothing. C uses A. D uses C. E uses B. F uses D. How many lines must come before F? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Follow F back, one line at a time.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That counts only D, the line F uses directly. D uses another line, and so on.</li>
+        <li data-if="5">That counts every other line. E and B are not used by F, directly or through other lines.</li>
+      </ul>
+      <div class="solution"><p>F uses D. D uses C. C uses A. So A, C and D: 3 lines. E and B are not needed.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="intro">Write your own answer on paper first when a question says so. Then open the mark scheme and mark yourself honestly. No calculator.</p>
+    <h3>Question 1 (6 marks)</h3>
+    <div class="q" data-answers="6" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Six lines. A uses nothing. B uses A. C uses A. D uses B. E uses C. F uses D and E. How many valid orders are there? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>A is first and F is last. Look at the four lines between them.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">That keeps only one of the two rules, B before D, and forgets C before E.</li>
+        <li data-if="24">That lets the four middle lines go in any order. Each of D and E needs a line before it.</li>
+      </ul>
+      <div class="solution">
+        <p>A is first, F is last. In the middle, B must come before D, and C before E. Of the {m:4*3*2*1=24} arrangements, a quarter keep both rules: 6.</p>
+        <ul class="markscheme"><li><b>M1</b> for A first and F last</li><li><b>A1</b> for 6</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="100" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Claim: the sum of the first {m:n} cubes equals {m:frac(n^2*(n+1)^2, 4)}. With {m:k=3}, the hypothesis gives 36. In the step, the next term {m:4^3} is added. What does the formula give at {m:k+1=4}? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Put {m:n=4} into the formula.</li></ol>
+      <ul class="wrong">
+        <li data-if="64">That is only the term added in the step. The formula gives the whole sum.</li>
+        <li data-if="36">That is the sum for {m:k=3}. The question asks for {m:k+1=4}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(16*25, 4)=100}. Check: {m:36+64=100}.</p>
+        <ul class="markscheme"><li><b>M1</b> for substituting {m:n=4}</li><li><b>A1</b> for 100</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Three lines: A uses B, B uses C and C uses A. Show that no valid order exists. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Which line would have to come first?</li></ol>
+      <div class="solution">
+        <p>A needs B first, B needs C first, and C needs A first. So A must come before itself, which is impossible. Whichever line goes first needs a line that would come after it.</p>
+        <ul class="markscheme"><li><b>B1</b> for following the chain of needs round the circle</li><li><b>B1</b> for the conclusion that a line would have to come before itself</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (4 marks)</h3>
+    <div class="q" data-answers="342" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Claim: {m:7^n-1} is divisible by 6. The step uses {m:7^(k+1)-1=7*(7^k-1)+6}. With {m:k=2}, find {m:7^(k+1)-1} using this line. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>{m:7^2-1} is 48. Put it into the right-hand side.</li></ol>
+      <ul class="wrong">
+        <li data-if="336">That forgets the {m:+6} at the end of the line.</li>
+        <li data-if="48">That is {m:7^k-1}, the hypothesis value. The line gives the value at {m:k+1}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:7*48+6=342}, and {m:7^3-1=342}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:7*48}</li><li><b>A1</b> for 342</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Claim: {m:3^n>n^3}. This is true for {m:n=1} and 2, but not for {m:n=3}. What is the smallest {m:n} above 3 for which it is true again, so that induction can start from there? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Work out {m:3^n} and {m:n^3} for {m:n=4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">At {m:n=3} the values are both 27, so it is not true.</li>
+        <li data-if="5">That is true, but it is not the smallest. {m:n=4} already works.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:n=4}: {m:3^4=81} and {m:4^3=64}, so {m:81>64}.</p>
+        <ul class="markscheme"><li><b>M1</b> for working out both sides at {m:n=4}</li><li><b>A1</b> for 4</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why a line needs the lines it uses first.</b> A line is justified by the lines it uses. If they have not appeared, the reader has nothing to justify it with.</li>
+      <li><b>Why unrelated lines can swap.</b> Neither relies on the other, so changing their order changes nothing about what justifies what.</li>
+      <li><b>Why induction has a fixed order.</b> The step is an &ldquo;if&rdquo; statement about {m:k}, so it needs the assumption for {m:k} stated first, and the conclusion needs the base case and the step both.</li>
+      <li><b>Why a circle has no order.</b> The first line of any order must use nothing that comes later, but in a circle every line uses another.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Counting only the lines a line uses directly, and missing the ones those use.</li>
+      <li>Treating two lines as swappable when one uses the other.</li>
+      <li>Forgetting that the conclusion comes after the contradiction, which comes after every line it needs.</li>
+      <li>Starting induction at 1 when the statement is not true there.</li>
+      <li>Assuming the statement for every {m:n} in the hypothesis, instead of for one {m:k}.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="logic-ordering-proofs">
+      <li><label><input type="checkbox"> write down what each line of a proof uses</label></li>
+      <li><label><input type="checkbox"> count the valid orders for a set of lines</label></li>
+      <li><label><input type="checkbox"> find how many lines must come before a given line</label></li>
+      <li><label><input type="checkbox"> put an induction proof in order and compute its hypothesis and step values</label></li>
+      <li><label><input type="checkbox"> place the assumption, facts, contradiction and conclusion in a proof by contradiction</label></li>
+      <li><label><input type="checkbox"> spot lines that use each other in a circle</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the map</a></p>
+  </div>
+</section>
+</main>
