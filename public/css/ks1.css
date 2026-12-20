@@ -104,3 +104,18 @@ html[data-theme="dark"] .ks1-stage { background: #12263d; }
 .ks1-tf-counter { fill: var(--y1); stroke: var(--ks1-ink); stroke-width: 3; }
 .ks1.ks1-y1 { --ks1-tint: var(--y1-tint); }
 .ks1.ks1-y2 { --ks1-tint: var(--y2-tint); }
+
+/* The ten-frame tool (public/js/ks1-ten-frame.mjs). Places are 56px or more; a full place shows a dot AND a filled ring,
+   so it never relies on colour alone. */
+.ks1-tf-grid { display: grid; grid-template-columns: repeat(5, minmax(56px, 1fr)); gap: .4rem; max-width: 22rem; margin: .5rem 0 1rem; }
+.ks1-tf-place { aspect-ratio: 1; min-height: 56px; min-width: 56px; border: 3px solid var(--ks1-ink); border-radius: .75rem; background: var(--ks1-paper); display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0; }
+.ks1-tf-place[data-full="true"] { border-width: 5px; }
+.ks1-tf-place[data-full="false"] .ks1-tf-dot { display: none; }
+.ks1-tf-dot { width: 65%; height: 65%; border-radius: 50%; background: var(--y1); border: 3px solid var(--ks1-ink); display: block; }
+.ks1 .ks1-tf-place:focus-visible { outline: 4px solid var(--ks1-ink); outline-offset: 2px; }
+.ks1-tf-count { font-size: 1.5rem; font-weight: 700; min-height: 2.4rem; margin: .5rem 0; }
+.ks1-tf-clear { margin-top: .25rem; }
+@media (max-width: 400px) {
+  .ks1-stage { padding: .5rem; border-radius: 1rem; }
+  .ks1-tf-grid { gap: 2px; grid-template-columns: repeat(5, minmax(56px, 1fr)); }
+}
