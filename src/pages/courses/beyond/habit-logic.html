@@ -1,0 +1,511 @@
+<main class="book strand-be-habits" data-calc="scientific" data-book-page="topic" data-topic="habit-logic">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Habits &middot; Part 1</span>
+      <h1>Say exactly what is being claimed</h1>
+      <p class="lead">Many wrong answers come from answering a question that was not asked. &ldquo;If it rains, the match is cancelled&rdquo; is not the same claim as &ldquo;if the match is cancelled, it rained&rdquo;. This page trains the habit of writing down exactly what a statement says before you try to prove it, test it or use it: the converse and the contrapositive, the negation of &ldquo;for all&rdquo; and &ldquo;or&rdquo;, and what &ldquo;if and only if&rdquo; asks you to show. Almost every claim here is about whole numbers, so you can test it.</p>
+      <p class="where-use"><b>Where you will use this:</b> at the start of every proof question, in the logic questions of the admissions tests, and any time a question says &ldquo;show that&rdquo;, &ldquo;disprove&rdquo; or &ldquo;if and only if&rdquo;.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Beyond A-level Course</a> <span aria-hidden="true">/</span> <span>Say exactly what is being claimed</span></nav>
+    {page-facts}
+    {/page-facts}
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">How many positive whole numbers divide exactly into 12 (including 1 and 12)? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>List the pairs that multiply to 12: {m:1*12}, {m:2*6}, and so on.</li><li>Count each number once.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You may have left out 1 and 12. The divisors are 1, 2, 3, 4, 6 and 12.</li>
+        <li data-if="3">That counts the pairs (1 and 12, 2 and 6, 3 and 4), not the divisors. Each pair gives two divisors.</li>
+        <li data-if="12">That is the number itself, not how many divisors it has.</li>
+      </ul>
+      <div class="solution"><p>The divisors of 12 are 1, 2, 3, 4, 6 and 12, so there are 6.</p></div>
+    </div>
+    <div class="q" data-answers="23" data-mode="value">
+      <p class="qtext">What is the smallest prime number greater than 20? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>A prime has exactly two divisors, 1 and itself.</li><li>Test 21, 22, 23 in turn.</li></ol>
+      <ul class="wrong">
+        <li data-if="21">{m:21=3*7}, so it is not prime.</li>
+        <li data-if="22">{m:22=2*11}, so it is not prime.</li>
+      </ul>
+      <div class="solution"><p>21 is {m:3*7} and 22 is {m:2*11}. 23 has no divisor other than 1 and 23, so it is prime.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Write the claim, its converse and its contrapositive</h2>
+    <p><b>An example first.</b> Take the claim &ldquo;if {m:n} is a multiple of 6, then {m:n} is even.&rdquo; It is true: a multiple of 6 is {m:6*k=2*(3*k)}. Swap the two parts and you get the {term:converse}: &ldquo;if {m:n} is even, then {m:n} is a multiple of 6.&rdquo; That is false: {m:n=4} is even and is not a multiple of 6. Now swap <em>and</em> negate both parts. You get the {term:contrapositive}: &ldquo;if {m:n} is odd, then {m:n} is not a multiple of 6.&rdquo; That is true, as it must be. The contrapositive always says the same thing as the original, and the converse does not.</p>
+    <div class="key">
+      <p><b>Key idea:</b> write the claim as &ldquo;if P then Q&rdquo; first. Then:</p>
+      <ul class="tick">
+        <li><b>Converse:</b> if Q then P. It can be true or false whatever the original is.</li>
+        <li><b>Contrapositive:</b> if not Q then not P. It is true exactly when the original is true.</li>
+        <li><b>Disproving</b> &ldquo;if P then Q&rdquo; needs one {term:counterexample}: a case where P is true and Q is false. A case where P is false never counts.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: counting counterexamples</h3>
+      <p>How many whole numbers {m:n} from 1 to 30 are counterexamples to &ldquo;if {m:n} is a multiple of 4, then {m:n} is a multiple of 8&rdquo;?</p>
+      <ol class="steps"><li>A counterexample has P true (a multiple of 4) and Q false (not a multiple of 8). The multiples of 4 up to 30 are 4, 8, 12, 16, 20, 24, 28: seven of them.</li><li>Of these, 8, 16 and 24 are multiples of 8. The other four are counterexamples: 4, 12, 20 and 28.</li></ol>
+      <p>There are 4 counterexamples. The numbers that are not multiples of 4 are not counterexamples, because P is false for them.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: finding the smallest counterexample</h3>
+      <p>Find the smallest {m:n>1} that disproves &ldquo;if {m:n} is prime, then {m:n^2+n+1} is prime&rdquo;.</p>
+      <ol class="steps"><li>Try the primes in order. {m:2^2+2+1=7}, prime. {m:3^2+3+1=13}, prime. {m:5^2+5+1=31}, prime.</li><li>{m:7^2+7+1=57=3*19}, which is not prime, and 7 is prime.</li></ol>
+      <p>The smallest counterexample is {m:n=7}. Three cases that work do not prove the claim, and one that fails disproves it.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>How many whole numbers {m:n} from 1 to 40 are counterexamples to the converse &ldquo;if {m:n} is a multiple of 5, then {m:n} is a multiple of 10&rdquo;?</p>
+      <ol class="steps"><li>A counterexample is a multiple of 5 that is not a multiple of 10. The multiples of 5 up to 40 are 5, 10, &hellip;, 40: <span class="blank" data-answers="8">___</span> of them.</li><li>Four of these are multiples of 10 (10, 20, 30, 40). So the number of counterexamples is <span class="blank" data-answers="4">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The counterexamples are 5, 15, 25 and 35: odd multiples of 5.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the claim, its converse and its contrapositive</h2>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">How many whole numbers {m:n} from 1 to 60 are counterexamples to the converse &ldquo;if {m:n} is a multiple of 3, then {m:n} is a multiple of 6&rdquo;? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>A counterexample is a multiple of 3 that is not a multiple of 6.</li><li>Count the multiples of 3, then take away the multiples of 6.</li></ol>
+      <ul class="wrong">
+        <li data-if="20">That is the number of multiples of 3. Some of them are multiples of 6 and are not counterexamples.</li>
+        <li data-if="50">That counts every number that is not a multiple of 6. A counterexample must also be a multiple of 3.</li>
+      </ul>
+      <div class="solution"><p>There are 20 multiples of 3 up to 60 and 10 multiples of 6. The counterexamples are the odd multiples of 3: {m:20-10=10}.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">How many whole numbers {m:n} from 1 to 100 are counterexamples to &ldquo;if {m:n} is prime, then {m:n} is odd&rdquo;? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>A counterexample is prime and not odd.</li><li>Which primes are even?</li></ol>
+      <ul class="wrong">
+        <li data-if="25">That is the number of primes up to 100. Almost all are odd, so they are not counterexamples.</li>
+        <li data-if="50">That is the number of even numbers up to 100. A counterexample must also be prime.</li>
+      </ul>
+      <div class="solution"><p>The only even prime is 2, so there is exactly 1 counterexample.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Find the smallest positive whole number {m:n} that disproves &ldquo;if {m:n} is odd, then {m:n^2-1} is a multiple of 16&rdquo;. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Try the odd numbers in order: 1, 3, 5, &hellip;</li><li>For {m:n=1}, {m:n^2-1=0}, which is a multiple of 16.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">2 is not odd, so P is false and it cannot be a counterexample.</li>
+        <li data-if="8">That is the value of {m:n^2-1} at the counterexample. The question asks for {m:n}.</li>
+      </ul>
+      <div class="solution"><p>{m:n=1} gives 0, a multiple of 16. {m:n=3} gives {m:9-1=8}, which is not. So the smallest counterexample is 3.</p></div>
+    </div>
+    <div class="q" data-answers="11" data-mode="value">
+      <p class="qtext">Find the smallest prime {m:p} that disproves &ldquo;if {m:p} is prime, then {m:2^p-1} is prime&rdquo;. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Try {m:p=2}, 3, 5, 7, 11 in turn.</li><li>{m:2^7-1=127} is prime. What is {m:2^11-1}?</li></ol>
+      <ul class="wrong">
+        <li data-if="2047">That is {m:2^11-1}, the value. The question asks for {m:p}.</li>
+        <li data-if="23">23 does give a composite {m:2^23-1}, but it is not the smallest prime that does. A smaller one already fails.</li>
+      </ul>
+      <div class="solution"><p>{m:2^2-1=3}, {m:2^3-1=7}, {m:2^5-1=31} and {m:2^7-1=127} are all prime. {m:2^11-1=2047=23*89} is not, so the smallest counterexample is {m:p=11}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The claim is &ldquo;if it rains, the match is cancelled&rdquo;. Which statement is its contrapositive?</p>
+      <ul class="options">
+        <li data-correct>If the match is not cancelled, it did not rain</li>
+        <li data-why="This is the converse: it swaps the two parts but does not negate them. It says something different.">If the match is cancelled, it rained</li>
+        <li data-why="This is the inverse: it negates both parts without swapping them. It does not say the same as the original.">If it does not rain, the match is not cancelled</li>
+      </ul>
+      <ol class="ladder"><li>Write the claim as &ldquo;if P then Q&rdquo;.</li><li>The contrapositive is &ldquo;if not Q then not P&rdquo;.</li></ol>
+      <div class="solution"><p>P is &ldquo;it rains&rdquo; and Q is &ldquo;the match is cancelled&rdquo;. &ldquo;If not Q then not P&rdquo; is &ldquo;if the match is not cancelled, it did not rain&rdquo;.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Negate it before you disprove it</h2>
+    <p><b>An example first.</b> Is it true that {m:n^2+n+11} is prime for every positive whole number {m:n}? Before testing, write down what would disprove it. The claim is &ldquo;for all {m:n}, {m:n^2+n+11} is prime&rdquo;. Its {term:negation} is &ldquo;for some {m:n}, {m:n^2+n+11} is not prime&rdquo;. So you do not need to show that it fails everywhere. You need one {m:n}. Try {m:n=1}: 13. {m:n=2}: 17. {m:n=3}: 23. {m:n=4}: 31. Keep going to {m:n=10}: {m:100+10+11=121=11^2}, not prime. The claim is false, and {m:n=10} shows it.</p>
+    <div class="key">
+      <p><b>Key idea:</b> negate by changing the quantifier and the condition.</p>
+      <ul class="tick">
+        <li>The negation of &ldquo;for all {m:n}, P&rdquo; is &ldquo;for some {m:n}, not P&rdquo;.</li>
+        <li>The negation of &ldquo;A or B&rdquo; is &ldquo;not A and not B&rdquo;.</li>
+        <li>The negation of &ldquo;A and B&rdquo; is &ldquo;not A or not B&rdquo;.</li>
+        <li>The negation of &ldquo;if P then Q&rdquo; is &ldquo;P and not Q&rdquo;: a counterexample, in one sentence.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: negating &ldquo;and&rdquo;</h3>
+      <p>How many whole numbers {m:n} from 1 to 20 make &ldquo;{m:n} is even and {m:n>10}&rdquo; false?</p>
+      <ol class="steps"><li>The statement is true for the even numbers above 10: 12, 14, 16, 18, 20. That is 5 numbers.</li><li>It is false for the other {m:20-5=15} numbers. Check with the negation: &ldquo;{m:n} is odd or {m:n<=10}&rdquo;. The odd numbers are 10 numbers, and the evens up to 10 are 5 more, so {m:10+5=15}.</li></ol>
+      <p>The answer is 15. The negation of &ldquo;and&rdquo; is &ldquo;or&rdquo; of the two negations, which gives the same count.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: &ldquo;if&hellip; then&rdquo; fails only one way</h3>
+      <p>For how many primes {m:p} up to 20 is &ldquo;if {m:p} is prime, then {m:p+2} is prime&rdquo; false?</p>
+      <ol class="steps"><li>The statement is false exactly when {m:p} is prime and {m:p+2} is not. The primes up to 20 are 2, 3, 5, 7, 11, 13, 17, 19.</li><li>Check {m:p+2}: 4 (no), 5 (yes), 7 (yes), 9 (no), 13 (yes), 15 (no), 19 (yes), 21 (no).</li></ol>
+      <p>It fails for {m:p=2}, 7, 13 and 19, which is 4 primes. It holds for 3, 5, 11 and 17.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>How many whole numbers {m:n} from 1 to 30 make &ldquo;{m:n} is a multiple of 3 or a multiple of 5&rdquo; false?</p>
+      <ol class="steps"><li>The negation is &ldquo;not a multiple of 3 <em>and</em> not a multiple of 5&rdquo;. There are 10 multiples of 3 and <span class="blank" data-answers="6">___</span> multiples of 5 up to 30.</li><li>Both 15 and 30 are in both lists, so the number of numbers that are a multiple of 3 or of 5 is {m:10+6-2=}<span class="blank" data-answers="14">___</span>. The number that make the statement false is {m:30-14=16}.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The multiples counted twice are 15 and 30, so they are taken away once. The numbers for which the statement is false are 16 of the 30.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: negate it before you disprove it</h2>
+    <div class="q" data-answers="16" data-mode="value">
+      <p class="qtext">Find the smallest positive whole number {m:n} for which {m:n^2+n+17} is not prime. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Work out {m:n^2+n+17} for {m:n=1}, 2, 3, &hellip; and test each.</li><li>{m:n=15} gives 257.</li></ol>
+      <ul class="wrong">
+        <li data-if="17">{m:n=17} gives {m:289+17+17=323=17*19}, which is not prime, but it is not the smallest.</li>
+        <li data-if="289">That is the value of {m:n^2+n+17} at the smallest counterexample. The question asks for {m:n}.</li>
+      </ul>
+      <div class="solution"><p>The values for {m:n=1} to 15 are 19, 23, 29, 37, 47, 59, 73, 89, 107, 127, 149, 173, 199, 227 and 257, all prime. For {m:n=16} it is {m:256+16+17=289=17^2}. So the smallest is 16.</p></div>
+    </div>
+    <div class="q" data-answers="30" data-mode="value">
+      <p class="qtext">How many whole numbers {m:n} from 1 to 40 make &ldquo;{m:n} is odd and {m:n>20}&rdquo; false? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Count how many make it true.</li><li>Subtract from 40.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">That is the number that make the statement <em>true</em>: the odd numbers from 21 to 39. The question asks for false.</li>
+        <li data-if="20">That counts only the numbers up to 20. The statement is also false for the even numbers above 20.</li>
+      </ul>
+      <div class="solution"><p>It is true for 21, 23, &hellip;, 39: 10 numbers. It is false for the other {m:40-10=30}. In words: false when {m:n} is even or {m:n<=20}.</p></div>
+    </div>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">For how many primes {m:p} up to 50 is &ldquo;if {m:p} is prime, then {m:p+2} is prime&rdquo; false? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>List the primes up to 50. There are 15.</li><li>Count those where {m:p+2} is also prime.</li></ol>
+      <ul class="wrong">
+        <li data-if="15">That is the number of primes up to 50. The statement fails only for those whose {m:p+2} is not prime.</li>
+        <li data-if="6">That is the number of primes for which {m:p+2} is also prime, where the statement is <em>true</em>.</li>
+      </ul>
+      <div class="solution"><p>{m:p+2} is also prime for {m:p=3}, 5, 11, 17, 29 and 41, which is 6 primes. So the statement fails for {m:15-6=9} primes.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">How many whole numbers {m:n} from 1 to 60 are counterexamples to &ldquo;if {m:n} is a multiple of 4 and of 6, then {m:n} is a multiple of 24&rdquo;? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>A number that is a multiple of 4 and of 6 is a multiple of 12.</li><li>Which of those are not multiples of 24?</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That is the number of multiples of 12 up to 60. Some are multiples of 24 and are not counterexamples.</li>
+        <li data-if="2">That is the number of multiples of 24 up to 60: those make the statement true.</li>
+      </ul>
+      <div class="solution"><p>Multiples of both 4 and 6 are the multiples of 12: 12, 24, 36, 48, 60. Of these, 24 and 48 are multiples of 24. The counterexamples are 12, 36 and 60: 3.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">What is the negation of &ldquo;every whole number {m:n} from 1 to 5 has {m:n^2<20}&rdquo;?</p>
+      <ul class="options">
+        <li data-correct>Some whole number {m:n} from 1 to 5 has {m:n^2>=20}</li>
+        <li data-why="This negates the condition but keeps 'every'. It is a different claim: it needs every n, not only one, to have n squared at least 20, and it fails at n = 1.">Every whole number {m:n} from 1 to 5 has {m:n^2>=20}</li>
+        <li data-why="This is the original with 'some' in place of 'every'. It is true for different reasons: it does not say the original is false.">Some whole number {m:n} from 1 to 5 has {m:n^2<20}</li>
+      </ul>
+      <ol class="ladder"><li>Change the quantifier.</li><li>Negate the condition.</li></ol>
+      <div class="solution"><p>The negation of &ldquo;every&rdquo; is &ldquo;some&rdquo;, and the negation of {m:n^2<20} is {m:n^2>=20}. (Here {m:n=5} works: {m:25>=20}.)</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Both directions, and when &ldquo;if&rdquo; is empty</h2>
+    <p><b>An example first.</b> &ldquo;{m:n} is even if and only if {m:n+1} is odd.&rdquo; This single sentence makes two claims. One: if {m:n} is even then {m:n+1} is odd. Two: if {m:n+1} is odd then {m:n} is even. A statement of the form &ldquo;{term:if-and-only-if|if and only if}&rdquo; is true when P and Q are always true together or false together, and a proof must cover both directions. Here both hold, so the statement is true.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for &ldquo;if and only if&rdquo;, check the claim and its converse separately.</p>
+      <ul class="tick">
+        <li>&ldquo;If and only if&rdquo; is true exactly when P and Q agree for every case: both true or both false.</li>
+        <li>&ldquo;If P then Q&rdquo; is true for every case where P is false, whatever Q is. Such cases are true for an empty reason, and they count.</li>
+        <li>To count the cases where &ldquo;if P then Q&rdquo; is true, count the cases where P is false, and add those where P and Q are both true.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: counting where an &ldquo;if&rdquo; is true</h3>
+      <p>For how many whole numbers {m:n} from 1 to 30 is &ldquo;if {m:n} is a multiple of 3, then {m:n} is even&rdquo; true?</p>
+      <ol class="steps"><li>It is true when {m:n} is not a multiple of 3 (P false): {m:30-10=20} numbers.</li><li>It is also true when {m:n} is a multiple of 3 and even, so a multiple of 6: 6, 12, 18, 24, 30, which is 5 numbers.</li></ol>
+      <p>The statement is true for {m:20+5=25} numbers. It is false for the 5 odd multiples of 3: 3, 9, 15, 21, 27.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: agreement</h3>
+      <p>For how many whole numbers {m:n} from 1 to 30 is &ldquo;{m:n} is a multiple of 2 if and only if {m:n} is a multiple of 3&rdquo; true?</p>
+      <ol class="steps"><li>Both true: multiples of 6, which is 5 numbers. Both false: not a multiple of 2 and not of 3. There are {m:30-(15+10-5)=10} such numbers.</li><li>The statement is true for {m:5+10=15} numbers.</li></ol>
+      <p>The answer is 15. The 15 numbers where P and Q disagree are the counterexamples to one direction or the other.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>For how many whole numbers {m:n} from 1 to 40 is &ldquo;if {m:n} is a multiple of 5, then {m:n} is odd&rdquo; true?</p>
+      <ol class="steps"><li>It is true when {m:n} is not a multiple of 5: {m:40-8=}<span class="blank" data-answers="32">___</span> numbers.</li><li>It is also true for the odd multiples of 5: 5, 15, 25, 35, which is <span class="blank" data-answers="4">___</span> numbers. In total <span class="blank" data-answers="36">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>It is false for the even multiples of 5: 10, 20, 30, 40. So it is true for {m:40-4=36} numbers.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: both directions, and when &ldquo;if&rdquo; is empty</h2>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">For how many of these four statements (about integers {m:n}, which may be negative, zero or positive) is the converse also true? (i) If {m:n} is a multiple of 10, then {m:n} is a multiple of 5. (ii) If {m:n} is even, then {m:n+1} is odd. (iii) If {m:n>3}, then {m:n^2>9}. (iv) If {m:n} is a multiple of 6, then {m:n} is a multiple of 2 and of 3. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write each converse and look for a counterexample.</li><li>Try {m:n=5} for (i), and a negative {m:n} for (iii).</li></ol>
+      <ul class="wrong">
+        <li data-if="1">You may have missed that (ii) and (iv) are both &ldquo;if and only if&rdquo; statements: a number that is a multiple of 2 and of 3 is a multiple of 6, and {m:n+1} odd means {m:n} even.</li>
+        <li data-if="4">At least one converse fails. For (i), {m:n=5} is a multiple of 5 and is not a multiple of 10. For (iii), {m:n=-4} has {m:n^2=16>9} but is not greater than 3.</li>
+      </ul>
+      <div class="solution"><p>The converse of (i) is false ({m:n=5}). The converse of (ii) is true. The converse of (iii) is false ({m:n=-4}). The converse of (iv) is true. So 2.</p></div>
+    </div>
+    <div class="q" data-answers="83" data-mode="value">
+      <p class="qtext">For how many whole numbers {m:n} from 1 to 100 is &ldquo;{m:n} is a multiple of 6 if and only if {m:n} is a multiple of 9&rdquo; true? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Count where both are true, and where both are false.</li><li>Both true means a multiple of 18.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That counts only the cases where both are true. The statement is also true where both are false.</li>
+        <li data-if="78">That counts only the cases where both are false. The cases where both are true count as well.</li>
+      </ul>
+      <div class="solution"><p>Both true: multiples of 18, which is 5. Multiples of 6: 16. Multiples of 9: 11. Multiples of either: {m:16+11-5=22}. Both false: {m:100-22=78}. The total is {m:5+78=83}.</p></div>
+    </div>
+    <div class="q" data-answers="44" data-mode="value">
+      <p class="qtext">For how many whole numbers {m:n} from 1 to 50 is &ldquo;if {m:n} is a multiple of 4, then {m:n} is a multiple of 8&rdquo; true? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Count the numbers that are not multiples of 4. The statement is true for those.</li><li>Then add the multiples of 8.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That counts only the multiples of 8. The statement is also true for numbers that are not multiples of 4.</li>
+        <li data-if="38">That counts only the numbers that are not multiples of 4. The statement is also true for the multiples of 8.</li>
+      </ul>
+      <div class="solution"><p>There are 12 multiples of 4 up to 50, so 38 numbers that are not. Six numbers (8, 16, &hellip;, 48) are multiples of 8. The statement is true for {m:38+6=44}.</p></div>
+    </div>
+    <div class="q" data-answers="27" data-mode="value">
+      <p class="qtext">How many whole numbers {m:n} from 1 to 40 make &ldquo;{m:n} is even or {m:n} is a multiple of 3&rdquo; true? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Count the evens and the multiples of 3.</li><li>Numbers in both lists were counted twice.</li></ol>
+      <ul class="wrong">
+        <li data-if="33">That is {m:20+13}, which counts the multiples of 6 twice.</li>
+        <li data-if="6">That is the number of multiples of 6, the numbers that are in both lists.</li>
+      </ul>
+      <div class="solution"><p>There are 20 even numbers, 13 multiples of 3 and 6 multiples of 6 (in both). So {m:20+13-6=27}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The statement &ldquo;if {m:n} is a multiple of 8, then {m:n} is a multiple of 4&rdquo; is true. What does that tell you about its converse, &ldquo;if {m:n} is a multiple of 4, then {m:n} is a multiple of 8&rdquo;?</p>
+      <ul class="options">
+        <li data-correct>Nothing: the converse must be tested separately</li>
+        <li data-why="A true statement does not make its converse true. Test it: 4 is a multiple of 4 but not of 8.">It must be true too</li>
+        <li data-why="A true statement does not make its converse false either. Some true statements do have a true converse, for example 'if n is a multiple of 6 then n is a multiple of 2 and 3'.">It must be false too</li>
+      </ul>
+      <ol class="ladder"><li>Look for a counterexample to the converse.</li><li>Try {m:n=4}.</li></ol>
+      <div class="solution"><p>Here the converse is false, because 4 is a multiple of 4 and not of 8. A different true statement can have a true converse. Each must be checked on its own.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the statement back to the condition</h2>
+    <p>You have tested a given statement. Flipping it means asking which conditions make a statement true for every case. If &ldquo;if {m:n} is a multiple of 12, then {m:n} is a multiple of {m:k}&rdquo; is true for every {m:n}, then {m:k} must divide 12, because {m:n=12} is a multiple of 12.</p>
+    <div class="worked">
+      <h3>Worked example: which {m:k} work?</h3>
+      <p>For how many whole numbers {m:k} from 1 to 10 is &ldquo;if {m:n} is a multiple of 12, then {m:n} is a multiple of {m:k}&rdquo; true for every {m:n}?</p>
+      <ol class="steps"><li>Taking {m:n=12}, {m:k} must divide 12. The divisors of 12 up to 10 are 1, 2, 3, 4, 6.</li><li>For each of these, every multiple of 12 is a multiple of {m:k}, because {m:12=k*(12/k)}.</li></ol>
+      <p>The answer is 5. The values 5, 7, 8, 9 and 10 do not divide 12, and the single case {m:n=12} is a counterexample for each.</p>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">For how many whole numbers {m:k} from 1 to 30 is &ldquo;if {m:n} is a multiple of 12, then {m:n} is a multiple of {m:k}&rdquo; true for every {m:n}? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Take {m:n=12}. What must {m:k} do?</li><li>List the divisors of 12.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">That is the largest {m:k} that works, not how many there are.</li>
+        <li data-if="5">That leaves out {m:k=12}, which works: every multiple of 12 is a multiple of 12.</li>
+      </ul>
+      <div class="solution"><p>{m:k} must divide 12: 1, 2, 3, 4, 6, 12. That is 6 values.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">You find one number {m:n} that satisfies P but not Q. What does this prove about &ldquo;if P then Q&rdquo;?</p>
+      <ul class="options">
+        <li data-correct>It is false: this is a counterexample</li>
+        <li data-why="One case where the statement holds never proves it for all cases. And here the single case you found goes against it.">It is true for all cases</li>
+        <li data-why="A number that satisfies P but not Q is exactly the case where the statement fails, so the statement is not true for all cases.">Nothing: one case proves nothing</li>
+      </ul>
+      <ol class="ladder"><li>What does &ldquo;if P then Q&rdquo; claim about numbers that satisfy P?</li><li>This number satisfies P.</li></ol>
+      <div class="solution"><p>The statement claims every number with P also has Q. This number has P and not Q, so the claim is false.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p class="intro">Each question gives someone&rsquo;s working. Choose what is wrong with it.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext">Ana tests &ldquo;if {m:n} is even, then {m:n^2} is even&rdquo; with {m:n=3}. She finds {m:n^2=9}, which is odd, and says the statement is false. What is wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:n=3} is not even, so P is false and it cannot be a counterexample</li>
+        <li data-why="3 squared is 9, which is odd. The working is right; the choice of n is the problem.">{m:3^2} is not 9</li>
+        <li data-why="A single counterexample does disprove a statement. The issue is that this case is not a counterexample.">One case can never disprove a statement</li>
+      </ul>
+      <ol class="ladder"><li>What must be true of a counterexample to &ldquo;if P then Q&rdquo;?</li><li>Is 3 even?</li></ol>
+      <div class="solution"><p>A counterexample needs P true and Q false. Here P is &ldquo;{m:n} is even&rdquo;, which is false for {m:n=3}. The statement is true for every {m:n}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Ben writes: &ldquo;The contrapositive of &lsquo;if {m:n} is a multiple of 6 then {m:n} is even&rsquo; is &lsquo;if {m:n} is even then {m:n} is a multiple of 6&rsquo;.&rdquo; What is wrong?</p>
+      <ul class="options">
+        <li data-correct>That is the converse. The contrapositive is &ldquo;if {m:n} is odd then {m:n} is not a multiple of 6&rdquo;</li>
+        <li data-why="The contrapositive of a true statement is true, so it is not false. The wrong statement is the converse, and that one is false.">The contrapositive is false</li>
+        <li data-why="The contrapositive is always possible to write. The statement only has to be written as 'if P then Q' first.">A contrapositive cannot be written for this statement</li>
+      </ul>
+      <ol class="ladder"><li>Swap and negate both parts.</li><li>Not even means odd.</li></ol>
+      <div class="solution"><p>P is &ldquo;{m:n} is a multiple of 6&rdquo; and Q is &ldquo;{m:n} is even&rdquo;. &ldquo;If not Q then not P&rdquo; is &ldquo;if {m:n} is odd then {m:n} is not a multiple of 6&rdquo;.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Cara says: &ldquo;The statement &lsquo;every {m:n} from 1 to 5 has {m:n^2<20}&rsquo; is false, so its negation is &lsquo;every {m:n} from 1 to 5 has {m:n^2>=20}&rsquo;.&rdquo; What is wrong?</p>
+      <ul class="options">
+        <li data-correct>The negation of &ldquo;every&rdquo; is &ldquo;some&rdquo;: &ldquo;some {m:n} from 1 to 5 has {m:n^2>=20}&rdquo;. Her statement is false: {m:n=1} has {m:1<20}</li>
+        <li data-why="The statement is false: n = 5 gives 25, which is not less than 20.">The original statement is true</li>
+        <li data-why="The condition is correctly negated. The error is that 'every' was not changed to 'some'.">She should not have negated {m:n^2<20}</li>
+      </ul>
+      <ol class="ladder"><li>What is the negation of &ldquo;for all&rdquo;?</li><li>Is her new statement true for {m:n=1}?</li></ol>
+      <div class="solution"><p>To make the original false you need one {m:n} with {m:n^2>=20}, such as {m:n=5}. You do not need all of them.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">How many whole numbers {m:n} from 1 to 100 are counterexamples to &ldquo;if {m:n} is a multiple of 3 and of 5, then {m:n} is a multiple of 30&rdquo;? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>A multiple of 3 and of 5 is a multiple of 15.</li><li>Which multiples of 15 are not multiples of 30?</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That is the number of multiples of 15 up to 100. Some are multiples of 30 and are not counterexamples.</li>
+        <li data-if="20">That is the number of multiples of 5 up to 100. A counterexample must also be a multiple of 3.</li>
+      </ul>
+      <div class="solution"><p>The multiples of 15 are 15, 30, 45, 60, 75, 90. Those that are not multiples of 30 are 15, 45 and 75: 3.</p></div>
+    </div>
+    <div class="q" data-answers="19" data-mode="value">
+      <p class="qtext">Find the smallest prime {m:p} that disproves &ldquo;if {m:p} is prime, then {m:6*p+1} is prime&rdquo;. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Try the primes in order.</li><li>{m:6*17+1=103}.</li></ol>
+      <ul class="wrong">
+        <li data-if="115">That is {m:6*19+1}, the value. The question asks for the prime {m:p}.</li>
+        <li data-if="5">5 is a factor of 115, not the prime {m:p}. For {m:p=5} the value is {m:31}, which is prime.</li>
+      </ul>
+      <div class="solution"><p>The values {m:6*p+1} for {m:p=2}, 3, 5, 7, 11, 13, 17 are 13, 19, 31, 43, 67, 79, 103, all prime. For {m:p=19} it is {m:115=5*23}. So {m:p=19}.</p></div>
+    </div>
+    <div class="q" data-answers="38" data-mode="value">
+      <p class="qtext">For how many whole numbers {m:n} from 1 to 40 is &ldquo;if {m:n} is odd, then {m:n} is not a multiple of 9&rdquo; true? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>When is it false? You need {m:n} odd and a multiple of 9.</li><li>Subtract from 40.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is the number of cases where it is <em>false</em> (9 and 27). The question asks how many are true.</li>
+        <li data-if="20">That counts only the even numbers. The statement is also true for the odd numbers that are not multiples of 9.</li>
+      </ul>
+      <div class="solution"><p>It is false exactly for the odd multiples of 9 up to 40: 9 and 27. So it is true for {m:40-2=38}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="intro">Write your own answer on paper first when a question says so. Then open the mark scheme and mark yourself honestly.</p>
+    <h3>Question 1 (6 marks)</h3>
+    <p>Consider the statement S: &ldquo;if {m:n^2} is a multiple of 8, then {m:n} is a multiple of 8&rdquo;, for positive whole numbers {m:n}.</p>
+    <div class="q" data-answers="4" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the smallest positive whole number {m:n} that is a counterexample to S. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Try {m:n=1}, 2, 3, 4.</li><li>You need {m:n^2} to be a multiple of 8, and {m:n} not to be.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">8 is a multiple of 8, so it satisfies the conclusion and is not a counterexample.</li>
+        <li data-if="16">That is {m:n^2} at the counterexample. The question asks for {m:n}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:1^2=1}, {m:2^2=4} and {m:3^2=9} are not multiples of 8. {m:4^2=16} is, and 4 is not a multiple of 8. So {m:n=4}.</p>
+        <ul class="markscheme"><li><b>M1</b> for testing small values of {m:n}</li><li><b>A1</b> for 4</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] How many whole numbers {m:n} from 1 to 60 are counterexamples to S? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>{m:n^2} is a multiple of 8 exactly when {m:n} is a multiple of 4.</li><li>Count the multiples of 4 that are not multiples of 8.</li></ol>
+      <ul class="wrong">
+        <li data-if="15">That is the number of multiples of 4 up to 60. Some are multiples of 8 and are not counterexamples.</li>
+        <li data-if="7">That is the number of multiples of 8 up to 60: those satisfy the conclusion.</li>
+      </ul>
+      <div class="solution">
+        <p>There are 15 multiples of 4 up to 60 and 7 multiples of 8. The counterexamples are the other {m:15-7=8}: 4, 12, 20, 28, 36, 44, 52, 60.</p>
+        <ul class="markscheme"><li><b>M1</b> for identifying the counterexamples as multiples of 4 that are not multiples of 8</li><li><b>A1</b> for 8</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Write down the converse of S, and show that the converse is true. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Swap the two parts of S.</li><li>If {m:n} is a multiple of 8, write {m:n=8*k} and square it.</li></ol>
+      <div class="solution">
+        <p>The converse is: &ldquo;if {m:n} is a multiple of 8, then {m:n^2} is a multiple of 8.&rdquo; If {m:n=8*k} then {m:n^2=64*k^2=8*(8*k^2)}, a multiple of 8. So the converse is true, even though S is false.</p>
+        <ul class="markscheme"><li><b>B1</b> for the converse stated correctly</li><li><b>B1</b> for {m:n^2=64*k^2=8*(8*k^2)}, or equivalent</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (4 marks)</h3>
+    <div class="q" data-answers="42" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] For how many whole numbers {m:n} from 1 to 50 is &ldquo;if {m:n} is a multiple of 3, then {m:n} is odd&rdquo; true? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>When is it false?</li><li>Count the even multiples of 3.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">That is the number of cases where it is <em>false</em>: the even multiples of 3. The question asks how many are true.</li>
+        <li data-if="34">That is the number of numbers that are not multiples of 3. The odd multiples of 3 also make the statement true.</li>
+      </ul>
+      <div class="solution">
+        <p>It is false exactly for the even multiples of 3: 6, 12, &hellip;, 48, which is 8 numbers. So it is true for {m:50-8=42}.</p>
+        <ul class="markscheme"><li><b>M1</b> for counting the cases where it is false, or {m:34+8}</li><li><b>A1</b> for 42</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="25" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] For how many whole numbers {m:n} from 1 to 50 is &ldquo;{m:n} is a multiple of 5 if and only if {m:n} is odd&rdquo; true? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Count where both are true, and where both are false.</li><li>Both false means not a multiple of 5 and even.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That counts only the cases where both are true: the odd multiples of 5.</li>
+        <li data-if="20">That counts only the cases where both are false: the even numbers that are not multiples of 5.</li>
+      </ul>
+      <div class="solution">
+        <p>Both true: odd multiples of 5, which is 5 numbers. Both false: even and not a multiple of 5. There are 25 even numbers up to 50 and 5 of them are multiples of 5, so {m:25-5=20} numbers. The total is {m:5+20=25}.</p>
+        <ul class="markscheme"><li><b>M1</b> for counting both cases (both true, both false)</li><li><b>A1</b> for 25</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why write the claim first.</b> A claim has a precise shape, and the shape tells you what would settle it. &ldquo;If P then Q&rdquo; is disproved by one case with P and not Q. Without writing it down, it is tempting to test a case where P is false and think you have learned something.</li>
+      <li><b>Why the contrapositive is equivalent.</b> If P always brings Q, then a case without Q cannot have had P. So &ldquo;if not Q then not P&rdquo; says the same thing, and it is sometimes much easier to prove.</li>
+      <li><b>Why the converse is separate.</b> &ldquo;P brings Q&rdquo; allows Q to happen without P. The converse asks for the opposite direction, so it needs its own proof or its own counterexample.</li>
+      <li><b>Why an empty &ldquo;if&rdquo; is true.</b> &ldquo;If P then Q&rdquo; only makes a promise about cases where P holds. A case where P fails breaks no promise, so the statement is not false there.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Testing a case where P is false and calling it a counterexample.</li>
+      <li>Mixing up the converse (swap) and the contrapositive (swap and negate).</li>
+      <li>Negating &ldquo;for all&rdquo; as &ldquo;for all, not&rdquo; instead of &ldquo;for some, not&rdquo;.</li>
+      <li>Negating &ldquo;and&rdquo; as &ldquo;and&rdquo;: the negation of &ldquo;A and B&rdquo; is &ldquo;not A or not B&rdquo;.</li>
+      <li>Treating several cases that work as a proof.</li>
+      <li>Proving only one direction of an &ldquo;if and only if&rdquo;.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="habit-logic">
+      <li><label><input type="checkbox"> write a claim as &ldquo;if P then Q&rdquo; and say what would disprove it</label></li>
+      <li><label><input type="checkbox"> write the converse and the contrapositive, and say which is equivalent to the original</label></li>
+      <li><label><input type="checkbox"> find a counterexample, and check that it satisfies P and not Q</label></li>
+      <li><label><input type="checkbox"> negate a statement with &ldquo;for all&rdquo;, &ldquo;and&rdquo; or &ldquo;or&rdquo;</label></li>
+      <li><label><input type="checkbox"> say what &ldquo;if and only if&rdquo; asks me to show, and check both directions</label></li>
+      <li><label><input type="checkbox"> count the cases where an &ldquo;if&rdquo; statement is true, including those where P is false</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the map</a></p>
+  </div>
+</section>
+</main>
