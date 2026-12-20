@@ -13,7 +13,7 @@ test('/courses/ks1/stage-preview.html: shows one step at a time and moves with N
   await expect(page.locator('section.ks1-step:not([hidden])')).toHaveCount(1);
   await expect(page.getByRole('button', { name: 'Back', exact: true })).toBeDisabled();
   await page.getByRole('button', { name: 'Next', exact: true }).click();
-  await expect(page.getByRole('heading', { level: 2, name: 'Look and wonder' })).toBeFocused();
+  await expect(page.getByRole('heading', { level: 2, name: 'Play with the frame' })).toBeFocused();
   await expect(page.getByRole('status').filter({ hasText: 'Step 2 of' })).toHaveCount(1);
   await expect(page.locator('.ks1-star[data-state="done"]')).toHaveCount(1);
   await expect(page.locator('.ks1-star[aria-current="step"]')).toHaveCount(1);
@@ -23,7 +23,7 @@ test('/courses/ks1/stage-preview.html: shows one step at a time and moves with N
 
 test('/courses/ks1/stage-preview.html: the question is answered inside the stage, and the step is kept after a reload', async ({ page }) => {
   await page.goto(PAGE);
-  for (let i = 0; i < 3; i += 1) await page.getByRole('button', { name: 'Next', exact: true }).click();
+  for (let i = 0; i < 4; i += 1) await page.getByRole('button', { name: 'Next', exact: true }).click();
   await expect(page.getByRole('heading', { level: 2, name: 'Try it' })).toBeVisible();
   await page.locator('.q-input').first().fill('3');
   await page.getByRole('button', { name: /check/i }).first().click();
@@ -54,7 +54,7 @@ test('/courses/ks1/stage-preview.html: controls are at least 56px, there is no s
     await page.emulateMedia({ colorScheme: scheme });
     await page.setViewportSize({ width: 320, height: 640 });
     await page.goto(PAGE);
-    for (let step = 0; step < 5; step += 1) {
+    for (let step = 0; step < 6; step += 1) {
       expect(await violations(page), `${scheme} step ${step}`).toEqual([]);
       for (const name of ['Next', 'Back']) {
         const box = await page.getByRole('button', { name, exact: true }).boundingBox();
@@ -77,4 +77,37 @@ test('/courses/ks1/stage-preview.html: is noindex, is not in the sitemap and mak
   expect(outside).toEqual([]);
   const sitemap = await (await request.get('/sitemap.xml')).text();
   expect(sitemap).not.toContain('stage-preview');
+});
+
+test('/courses/ks1/stage-preview.html: the ten frame can be played with by tap and keyboard, and every change is said in words', async ({ page }) => {
+  await page.goto(PAGE);
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  const tool = page.locator('[data-manip="ten-frame"]');
+  await expect(tool.locator('.ks1-tf-place')).toHaveCount(10);
+  await expect(tool.locator('.manip-fallback')).toBeHidden();
+  const status = tool.getByRole('status');
+  await tool.getByRole('button', { name: 'Place 1 of 10: empty' }).click();
+  await expect(status).toHaveText('1 counter. 9 empty places.');
+  const second = tool.getByRole('button', { name: 'Place 2 of 10: empty' });
+  await second.focus();
+  await page.keyboard.press('Enter');
+  await expect(status).toHaveText('2 counters. 8 empty places.');
+  await expect(tool.getByRole('button', { name: 'Place 2 of 10: has a counter' })).toHaveAttribute('aria-pressed', 'true');
+  await tool.getByRole('button', { name: 'Place 2 of 10: has a counter' }).click();
+  await expect(status).toHaveText('1 counter. 9 empty places.');
+  await tool.getByRole('button', { name: 'Clear the frame' }).click();
+  await expect(status).toHaveText('No counters. 10 empty places.');
+  for (const place of await tool.locator('.ks1-tf-place').all()) {
+    const box = await place.boundingBox();
+    expect(box!.width).toBeGreaterThanOrEqual(56);
+    expect(box!.height).toBeGreaterThanOrEqual(56);
+  }
+});
+
+test('/courses/ks1/stage-preview.html: with scripts off the ten frame is explained in words', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto(PAGE);
+  await expect(page.locator('[data-manip="ten-frame"] .manip-fallback')).toBeVisible();
+  await context.close();
 });
