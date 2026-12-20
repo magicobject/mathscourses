@@ -24,7 +24,7 @@
     <h2>Warm-up: what do you remember?</h2>
     <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
     <div class="q" data-answers="25" data-mode="value">
-      <p class="qtext">Work out {m:(3*t-1)^2} when {m:t=2}. Give the answer exactly. Type the number only.</p>
+      <p class="qtext">Work out {m:(3t-1)^2} when {m:t=2}. Give the answer exactly. Type the number only.</p>
       <ol class="ladder"><li>Replace {m:t} by 2 inside the bracket first.</li><li>Then square the result of the bracket.</li></ol>
       <ul class="wrong">
         <li data-if="11">You squared only the {m:t}, which gives {m:3*4-1=11}. Work out the bracket {m:3*2-1=5} first, then square all of it.</li>
@@ -33,13 +33,13 @@
       <div class="solution"><p>{m:3*2-1=5}, and {m:5^2=25}.</p></div>
     </div>
     <div class="q" data-answers="5" data-mode="value">
-      <p class="qtext">Solve {m:u^2-7*u+10=0}. What is the larger root? Give the answer exactly. Type the number only.</p>
+      <p class="qtext">Solve {m:u^2-7u+10=0}. What is the larger root? Give the answer exactly. Type the number only.</p>
       <ol class="ladder"><li>Find two numbers that multiply to 10 and add to 7.</li><li>Write the equation as a product of two brackets.</li></ol>
       <ul class="wrong">
-        <li data-if="2">That is the smaller root. The brackets are {m:(u-2)*(u-5)}, so the roots are 2 and 5, and the larger is 5.</li>
+        <li data-if="2">That is the smaller root. The brackets are {m:(u-2)(u-5)}, so the roots are 2 and 5, and the larger is 5.</li>
         <li data-if="7">That is the sum of the roots, not a root. Factorise first.</li>
       </ul>
-      <div class="solution"><p>{m:u^2-7*u+10=(u-2)*(u-5)}, so {m:u=2} or {m:u=5}. The larger root is 5.</p></div>
+      <div class="solution"><p>{m:u^2-7u+10=(u-2)(u-5)}, so {m:u=2} or {m:u=5}. The larger root is 5.</p></div>
     </div>
   </div>
 </section>
@@ -47,7 +47,7 @@
 <section>
   <div class="wrap narrow">
     <h2>1. A quadratic in disguise</h2>
-    <p><b>An example first.</b> Solve {m:x^4-13*x^2+36=0}. This looks like a quartic, but {m:x^4} is {m:(x^2)^2}. Write {m:y=x^2}. The equation becomes {m:y^2-13*y+36=0}, which is {m:(y-4)*(y-9)=0}, so {m:y=4} or {m:y=9}. That is a {term:substitution}, and the equation is a {term:quadratic-in-disguise|quadratic in disguise}. Now go back to {m:x}. From {m:x^2=4} we get {m:x=2} or {m:x=-2}, and from {m:x^2=9} we get {m:x=3} or {m:x=-3}. The equation has four solutions.</p>
+    <p><b>An example first.</b> Solve {m:x^4-13x^2+36=0}. This looks like a quartic, but {m:x^4} is {m:(x^2)^2}. Write {m:y=x^2}. The equation becomes {m:y^2-13y+36=0}, which is {m:(y-4)(y-9)=0}, so {m:y=4} or {m:y=9}. That is a {term:substitution}, and the equation is a {term:quadratic-in-disguise|quadratic in disguise}. Now go back to {m:x}. From {m:x^2=4} we get {m:x=2} or {m:x=-2}, and from {m:x^2=9} we get {m:x=3} or {m:x=-3}. The equation has four solutions.</p>
     <div class="key">
       <p><b>Key idea:</b> substitute, solve, then go back.</p>
       <ul class="tick">
@@ -59,19 +59,19 @@
     <div class="worked">
       <h3>Worked example: a value that must be rejected</h3>
       <p>Solve {m:x^4-x^2-12=0}.</p>
-      <ol class="steps"><li>Write {m:y=x^2}. Then {m:y^2-y-12=0}, which is {m:(y-4)*(y+3)=0}, so {m:y=4} or {m:y=-3}.</li><li>Go back. {m:x^2=4} gives {m:x=2} or {m:x=-2}. But {m:x^2=-3} has no real solution, because a real number squared is never negative.</li></ol>
+      <ol class="steps"><li>Write {m:y=x^2}. Then {m:y^2-y-12=0}, which is {m:(y-4)(y+3)=0}, so {m:y=4} or {m:y=-3}.</li><li>Go back. {m:x^2=4} gives {m:x=2} or {m:x=-2}. But {m:x^2=-3} has no real solution, because a real number squared is never negative.</li></ol>
       <p>The real solutions are {m:x=2} and {m:x=-2}. The value {m:y=-3} was a correct answer to the new equation, but it does not come from any real {m:x}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a different piece</h3>
-      <p>Solve {m:x-3*sqrt(x)+2=0}.</p>
-      <ol class="steps"><li>Write {m:s=sqrt(x)}, so {m:x=s^2}. Then {m:s^2-3*s+2=0}, which is {m:(s-1)*(s-2)=0}, so {m:s=1} or {m:s=2}.</li><li>Go back: {m:x=s^2}, so {m:x=1} or {m:x=4}.</li></ol>
+      <p>Solve {m:x-3sqrt(x)+2=0}.</p>
+      <ol class="steps"><li>Write {m:s=sqrt(x)}, so {m:x=s^2}. Then {m:s^2-3s+2=0}, which is {m:(s-1)(s-2)=0}, so {m:s=1} or {m:s=2}.</li><li>Go back: {m:x=s^2}, so {m:x=1} or {m:x=4}.</li></ol>
       <p>Check {m:x=4}: {m:4-3*2+2=0}. Check {m:x=1}: {m:1-3+2=0}. Both work. A square root is never negative, so a negative value of {m:s} would have been rejected here.</p>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>How many real solutions does {m:x^4-17*x^2+16=0} have?</p>
-      <ol class="steps"><li>Write {m:y=x^2}. Then {m:(y-1)*(y-16)=0}, so {m:y=}<span class="blank" data-answers="1">___</span> or {m:y=}<span class="blank" data-answers="16">___</span>.</li><li>Each of these is positive, so each gives two values of {m:x}. The number of real solutions is <span class="blank" data-answers="4">___</span>.</li></ol>
+      <p>How many real solutions does {m:x^4-17x^2+16=0} have?</p>
+      <ol class="steps"><li>Write {m:y=x^2}. Then {m:(y-1)(y-16)=0}, so {m:y=}<span class="blank" data-answers="1">___</span> or {m:y=}<span class="blank" data-answers="16">___</span>.</li><li>Each of these is positive, so each gives two values of {m:x}. The number of real solutions is <span class="blank" data-answers="4">___</span>.</li></ol>
       <details class="check-line"><summary>Check my answer</summary><p>The solutions are {m:x=1}, {m:x=-1}, {m:x=4} and {m:x=-4}. Putting {m:x=4}: {m:256-272+16=0}.</p></details>
     </div>
   </div>
@@ -80,40 +80,40 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: a quadratic in disguise</h2>
     <div class="q" data-answers="4" data-mode="value">
-      <p class="qtext">Find the largest real solution of {m:x^4-20*x^2+64=0}. Give the answer exactly. Type the number only.</p>
+      <p class="qtext">Find the largest real solution of {m:x^4-20x^2+64=0}. Give the answer exactly. Type the number only.</p>
       <ol class="ladder"><li>Write {m:y=x^2} and solve for {m:y}.</li><li>Then take the square root of the larger value of {m:y}.</li></ol>
       <ul class="wrong">
         <li data-if="16">That is the larger value of {m:y}. The question asks for {m:x}, and {m:x^2=16} gives {m:x=4}.</li>
-        <li data-if="8">You took the square root of the last number, 64. Solve {m:y^2-20*y+64=0} first.</li>
+        <li data-if="8">You took the square root of the last number, 64. Solve {m:y^2-20y+64=0} first.</li>
       </ul>
-      <div class="solution"><p>{m:y^2-20*y+64=(y-4)*(y-16)}, so {m:y=4} or {m:y=16}. Then <i>x</i> = &plusmn;2 or <i>x</i> = &plusmn;4, and the largest is 4.</p></div>
+      <div class="solution"><p>{m:y^2-20y+64=(y-4)(y-16)}, so {m:y=4} or {m:y=16}. Then <i>x</i> = &plusmn;2 or <i>x</i> = &plusmn;4, and the largest is 4.</p></div>
     </div>
     <div class="q" data-answers="2" data-mode="value">
-      <p class="qtext">How many real solutions does {m:x^4-3*x^2-4=0} have? Give the answer exactly. Type the number only.</p>
+      <p class="qtext">How many real solutions does {m:x^4-3x^2-4=0} have? Give the answer exactly. Type the number only.</p>
       <ol class="ladder"><li>Write {m:y=x^2} and solve for {m:y}.</li><li>Does each value of {m:y} give a real {m:x}?</li></ol>
       <ul class="wrong">
         <li data-if="4">You counted two values of {m:x} for each value of {m:y}. One of the values of {m:y} is negative, and gives none.</li>
         <li data-if="1">You counted one value of {m:x} for the good {m:y}. A positive {m:y} gives two values of {m:x}, a positive and a negative.</li>
       </ul>
-      <div class="solution"><p>{m:y^2-3*y-4=(y-4)*(y+1)}, so {m:y=4} or {m:y=-1}. {m:x^2=4} gives two solutions and {m:x^2=-1} gives none. The answer is 2.</p></div>
+      <div class="solution"><p>{m:y^2-3y-4=(y-4)(y+1)}, so {m:y=4} or {m:y=-1}. {m:x^2=4} gives two solutions and {m:x^2=-1} gives none. The answer is 2.</p></div>
     </div>
     <div class="q" data-answers="13" data-mode="value">
-      <p class="qtext">Find the sum of all the solutions of {m:x-5*sqrt(x)+6=0}. Give the answer exactly. Type the number only.</p>
+      <p class="qtext">Find the sum of all the solutions of {m:x-5sqrt(x)+6=0}. Give the answer exactly. Type the number only.</p>
       <ol class="ladder"><li>Write {m:s=sqrt(x)} and solve for {m:s}.</li><li>Go back to {m:x} for each value, then add.</li></ol>
       <ul class="wrong">
         <li data-if="5">That is the sum of the values of {m:s}, which are {m:2} and {m:3}. The question asks for the sum of the values of {m:x}.</li>
         <li data-if="25">That is {m:5^2}. Find {m:x} for each {m:s} separately, then add.</li>
       </ul>
-      <div class="solution"><p>{m:s^2-5*s+6=(s-2)*(s-3)}, so {m:s=2} or {m:s=3}. Then {m:x=4} or {m:x=9}, and the sum is {m:4+9=13}.</p></div>
+      <div class="solution"><p>{m:s^2-5s+6=(s-2)(s-3)}, so {m:s=2} or {m:s=3}. Then {m:x=4} or {m:x=9}, and the sum is {m:4+9=13}.</p></div>
     </div>
     <div class="q" data-answers="5" data-mode="value">
-      <p class="qtext">Find the sum of all the real solutions of {m:x^6-35*x^3+216=0}. Give the answer exactly. Type the number only.</p>
+      <p class="qtext">Find the sum of all the real solutions of {m:x^6-35x^3+216=0}. Give the answer exactly. Type the number only.</p>
       <ol class="ladder"><li>Write {m:y=x^3} and solve for {m:y}.</li><li>Take the cube root of each value of {m:y}, then add.</li></ol>
       <ul class="wrong">
         <li data-if="35">That is the sum of the values of {m:y}, which is {m:8+27}. Take the cube root of each first.</li>
         <li data-if="0">You paired a solution with its negative, as for {m:x^2}. A cube of a negative number is negative, so {m:x^3=8} has only one real solution, {m:x=2}.</li>
       </ul>
-      <div class="solution"><p>{m:y^2-35*y+216=(y-8)*(y-27)}, so {m:y=8} or {m:y=27}. Then {m:x=2} or {m:x=3}, and the sum is 5.</p></div>
+      <div class="solution"><p>{m:y^2-35y+216=(y-8)(y-27)}, so {m:y=8} or {m:y=27}. Then {m:x=2} or {m:x=3}, and the sum is 5.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">After the substitution {m:y=x^2}, an equation gives {m:y=-4} and {m:y=9}. How many real values of {m:x} does that give?</p>
@@ -136,15 +136,15 @@
       <p><b>Key idea:</b> when swapping {m:x} and {m:frac(1, x)} changes nothing, work with {m:t=x+frac(1, x)}.</p>
       <ul class="tick">
         <li>Squaring gives {m:x^2+frac(1, x^2)=t^2-2}.</li>
-        <li>Cubing gives {m:x^3+frac(1, x^3)=t^3-3*t}. You can expand {m:(x+frac(1, x))^3} to check this.</li>
+        <li>Cubing gives {m:x^3+frac(1, x^3)=t^3-3t}. You can expand {m:(x+frac(1, x))^3} to check this.</li>
         <li>With a minus sign, {m:(x-frac(1, x))^2=x^2-2+frac(1, x^2)}, so the 2 is taken away from the square and then added back.</li>
       </ul>
     </div>
     <div class="worked">
       <h3>Worked example: the cube</h3>
       <p>Given {m:x+frac(1, x)=3}, find {m:x^3+frac(1, x^3)}.</p>
-      <ol class="steps"><li>Expand the cube: {m:(x+frac(1, x))^3=x^3+3*x+frac(3, x)+frac(1, x^3)=x^3+frac(1, x^3)+3*(x+frac(1, x))}.</li><li>So {m:27=x^3+frac(1, x^3)+3*3}, and {m:x^3+frac(1, x^3)=27-9=18}.</li></ol>
-      <p>The answer is 18. The formula {m:t^3-3*t=27-9} agrees.</p>
+      <ol class="steps"><li>Expand the cube: {m:(x+frac(1, x))^3=x^3+3x+frac(3, x)+frac(1, x^3)=x^3+frac(1, x^3)+3(x+frac(1, x))}.</li><li>So {m:27=x^3+frac(1, x^3)+3*3}, and {m:x^3+frac(1, x^3)=27-9=18}.</li></ol>
+      <p>The answer is 18. The formula {m:t^3-3t=27-9} agrees.</p>
     </div>
     <div class="worked">
       <h3>Worked example: going back to {m:x}</h3>
@@ -156,7 +156,7 @@
       <h3>Now you finish it</h3>
       <p>Given {m:x-frac(1, x)=2}, find {m:x^2+frac(1, x^2)}.</p>
       <ol class="steps"><li>Square the equation: {m:x^2-2+frac(1, x^2)=}<span class="blank" data-answers="4">___</span>.</li><li>Add 2 to both sides: {m:x^2+frac(1, x^2)=}<span class="blank" data-answers="6">___</span>.</li></ol>
-      <details class="check-line"><summary>Check my answer</summary><p>Here {m:x=1+sqrt(2)}, and {m:frac(1, x)=sqrt(2)-1}. Their squares are {m:3+2*sqrt(2)} and {m:3-2*sqrt(2)}, which add to 6.</p></details>
+      <details class="check-line"><summary>Check my answer</summary><p>Here {m:x=1+sqrt(2)}, and {m:frac(1, x)=sqrt(2)-1}. Their squares are {m:3+2sqrt(2)} and {m:3-2sqrt(2)}, which add to 6.</p></details>
     </div>
   </div>
 </section>
@@ -168,16 +168,16 @@
       <ol class="ladder"><li>Square both sides of the given equation.</li><li>Take away the middle term.</li></ol>
       <ul class="wrong">
         <li data-if="16">That is {m:4^2}, which is {m:x^2+2+frac(1, x^2)}. The 2 has to be taken away.</li>
-        <li data-if="12">You took away 4 instead of 2. The middle term of {m:(x+frac(1, x))^2} is {m:2*x*frac(1, x)=2}.</li>
+        <li data-if="12">You took away 4 instead of 2. The middle term of {m:(x+frac(1, x))^2} is {m:2x*frac(1, x)=2}.</li>
       </ul>
       <div class="solution"><p>{m:(x+frac(1, x))^2=x^2+2+frac(1, x^2)=16}, so {m:x^2+frac(1, x^2)=14}.</p></div>
     </div>
     <div class="q" data-answers="198" data-mode="value">
       <p class="qtext">Given that {m:x+frac(1, x)=6}, find {m:x^3+frac(1, x^3)}. Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>Cube the given equation and expand.</li><li>The cube of the bracket also contains {m:3*(x+frac(1, x))}.</li></ol>
+      <ol class="ladder"><li>Cube the given equation and expand.</li><li>The cube of the bracket also contains {m:3(x+frac(1, x))}.</li></ol>
       <ul class="wrong">
         <li data-if="216">That is {m:6^3}, which is {m:x^3+frac(1, x^3)} plus the extra terms. Take {m:3*6} away.</li>
-        <li data-if="213">You took away 3 instead of {m:3*6}. The extra terms are {m:3*(x+frac(1, x))=3*6=18}.</li>
+        <li data-if="213">You took away 3 instead of {m:3*6}. The extra terms are {m:3(x+frac(1, x))=3*6=18}.</li>
       </ul>
       <div class="solution"><p>{m:216=x^3+frac(1, x^3)+3*6}, so {m:x^3+frac(1, x^3)=216-18=198}.</p></div>
     </div>
@@ -215,7 +215,7 @@
 <section>
   <div class="wrap narrow">
     <h2>3. Count it a second way</h2>
-    <p><b>An example first.</b> How many pairs of positive whole numbers (<i>a</i>, <i>b</i>) have {m:a*b<=10}? List them by the value of {m:a}. If {m:a=1}, then {m:b} can be 1 to 10: 10 pairs. If {m:a=2}, {m:b} can be 1 to 5: 5 pairs. Then 3, 2, 2, 1, 1, 1, 1, 1 for {m:a=3} to {m:a=10}. The total is {m:10+5+3+2+2+1+1+1+1+1=27}. Counting a collection by choosing what to hold fixed, and checking it against a second way of counting, is {term:double-counting|double counting}. Here the viewpoint is to fix one number and count the other.</p>
+    <p><b>An example first.</b> How many pairs of positive whole numbers (<i>a</i>, <i>b</i>) have {m:ab<=10}? List them by the value of {m:a}. If {m:a=1}, then {m:b} can be 1 to 10: 10 pairs. If {m:a=2}, {m:b} can be 1 to 5: 5 pairs. Then 3, 2, 2, 1, 1, 1, 1, 1 for {m:a=3} to {m:a=10}. The total is {m:10+5+3+2+2+1+1+1+1+1=27}. Counting a collection by choosing what to hold fixed, and checking it against a second way of counting, is {term:double-counting|double counting}. Here the viewpoint is to fix one number and count the other.</p>
     <div class="key">
       <p><b>Key idea:</b> ask what to hold fixed, and count what is left.</p>
       <ul class="tick">
@@ -232,13 +232,13 @@
     </div>
     <div class="worked">
       <h3>Worked example: add by rows</h3>
-      <p>The numbers in a 3 by 3 multiplication table are {m:i*j} for {m:i} and {m:j} from 1 to 3. What do all nine numbers add to?</p>
-      <ol class="steps"><li>The entries in row {m:i} are {m:i}, {m:2*i} and {m:3*i}, which add to {m:i*(1+2+3)=6*i}.</li><li>The three rows add to {m:6*1+6*2+6*3=6*6=36}.</li></ol>
-      <p>The total is 36, which is {m:6^2}. Counting by columns gives the same sum, by the same argument. The whole table is {m:(1+2+3)*(1+2+3)}.</p>
+      <p>The numbers in a 3 by 3 multiplication table are {m:ij} for {m:i} and {m:j} from 1 to 3. What do all nine numbers add to?</p>
+      <ol class="steps"><li>The entries in row {m:i} are {m:i}, {m:2i} and {m:3i}, which add to {m:i(1+2+3)=6i}.</li><li>The three rows add to {m:6*1+6*2+6*3=6*6=36}.</li></ol>
+      <p>The total is 36, which is {m:6^2}. Counting by columns gives the same sum, by the same argument. The whole table is {m:(1+2+3)(1+2+3)}.</p>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>How many pairs of positive whole numbers (<i>a</i>, <i>b</i>) have {m:a*b<=12}?</p>
+      <p>How many pairs of positive whole numbers (<i>a</i>, <i>b</i>) have {m:ab<=12}?</p>
       <ol class="steps"><li>For each {m:a}, the number of {m:b} is {m:12} divided by {m:a}, rounded down: 12, then <span class="blank" data-answers="6">___</span> for {m:a=2}, then <span class="blank" data-answers="4">___</span> for {m:a=3}.</li><li>Continuing: 3, 2, 2, then six values of 1. The total is <span class="blank" data-answers="35">___</span>.</li></ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:12+6+4+3+2+2=29}, and six more ones for {m:a=7} to {m:a=12} give {m:29+6=35}.</p></details>
     </div>
@@ -248,11 +248,11 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: count it a second way</h2>
     <div class="q" data-answers="66" data-mode="value">
-      <p class="qtext">How many pairs of positive whole numbers (<i>a</i>, <i>b</i>) have {m:a*b<=20}? Give the answer exactly. Type the number only.</p>
+      <p class="qtext">How many pairs of positive whole numbers (<i>a</i>, <i>b</i>) have {m:ab<=20}? Give the answer exactly. Type the number only.</p>
       <ol class="ladder"><li>For each {m:a} from 1 to 20, count the values of {m:b}.</li><li>The count is 20 divided by {m:a}, rounded down. Do not stop at {m:a=10}.</li></ol>
       <ul class="wrong">
         <li data-if="56">You stopped at {m:a=10}. The values {m:a=11} to {m:a=20} each allow {m:b=1}, so there are 10 more pairs.</li>
-        <li data-if="60">That counts the pairs with {m:a*b<20}. The product 20 is allowed, and it can be made 6 ways ({m:a} equal to 1, 2, 4, 5, 10 or 20).</li>
+        <li data-if="60">That counts the pairs with {m:ab<20}. The product 20 is allowed, and it can be made 6 ways ({m:a} equal to 1, 2, 4, 5, 10 or 20).</li>
       </ul>
       <div class="solution"><p>The counts for {m:a=1} to {m:a=20} are 20, 10, 6, 5, 4, 3, 2, 2, 2, 2, then ten 1s. The total is {m:20+10+6+5+4+3+2+2+2+2=56}, and then {m:56+10=66}.</p></div>
     </div>
@@ -275,7 +275,7 @@
       <div class="solution"><p>For {m:b=1} to {m:b=6} there are 1, 2, 3, 4, 5, 6 values of {m:a}, which add to 21.</p></div>
     </div>
     <div class="q" data-answers="2025" data-mode="value">
-      <p class="qtext">The numbers in a 9 by 9 multiplication table are {m:i*j} for {m:i} and {m:j} from 1 to 9. What do all 81 numbers add to? Give the answer exactly. Type the number only.</p>
+      <p class="qtext">The numbers in a 9 by 9 multiplication table are {m:ij} for {m:i} and {m:j} from 1 to 9. What do all 81 numbers add to? Give the answer exactly. Type the number only.</p>
       <ol class="ladder"><li>Find what one row adds to.</li><li>The rows are all multiples of the same sum.</li></ol>
       <ul class="wrong">
         <li data-if="405">That is {m:9*45}, the sum of row 9 only. Add all nine rows.</li>
@@ -284,7 +284,7 @@
       <div class="solution"><p>Row {m:i} adds to {m:i*45}. The rows add to {m:45*45=2025}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">You want to count pairs (<i>a</i>, <i>b</i>) of positive whole numbers with {m:a*b<=100}. Which way of counting is the shortest?</p>
+      <p class="qtext">You want to count pairs (<i>a</i>, <i>b</i>) of positive whole numbers with {m:ab<=100}. Which way of counting is the shortest?</p>
       <ul class="options">
         <li data-correct>For each {m:a}, count the {m:b} up to 100 divided by {m:a}, and add</li>
         <li data-why="Listing them one by one is the longest way: there are 482 pairs with a product up to 100.">List every pair</li>
@@ -299,11 +299,11 @@
 <section class="flip-section">
   <div class="wrap narrow">
     <h2>Flip it: from the solutions to the equation</h2>
-    <p>You have turned a hard equation into a simpler one. Flipping it means starting from the solutions and building the equation. If the solutions are <i>x</i> = &plusmn;2 and <i>x</i> = &plusmn;3, then the values of {m:y=x^2} are 4 and 9, and {m:(y-4)*(y-9)=y^2-13*y+36=0} gives {m:x^4-13*x^2+36=0}.</p>
+    <p>You have turned a hard equation into a simpler one. Flipping it means starting from the solutions and building the equation. If the solutions are <i>x</i> = &plusmn;2 and <i>x</i> = &plusmn;3, then the values of {m:y=x^2} are 4 and 9, and {m:(y-4)(y-9)=y^2-13y+36=0} gives {m:x^4-13x^2+36=0}.</p>
     <div class="worked">
       <h3>Worked example: building an equation</h3>
-      <p>Find {m:b} so that {m:x^4+b*x^2+16=0} has solutions <i>x</i> = &plusmn;1 and <i>x</i> = &plusmn;4.</p>
-      <ol class="steps"><li>The values of {m:y=x^2} are 1 and 16, so {m:(y-1)*(y-16)=y^2-17*y+16}.</li><li>Comparing with {m:y^2+b*y+16}, {m:b=-17}.</li></ol>
+      <p>Find {m:b} so that {m:x^4+bx^2+16=0} has solutions <i>x</i> = &plusmn;1 and <i>x</i> = &plusmn;4.</p>
+      <ol class="steps"><li>The values of {m:y=x^2} are 1 and 16, so {m:(y-1)(y-16)=y^2-17y+16}.</li><li>Comparing with {m:y^2+by+16}, {m:b=-17}.</li></ol>
       <p>{m:b=-17}. The constant term is the product of the values of {m:y}, and {m:b} is minus their sum.</p>
     </div>
   </div>
@@ -312,16 +312,16 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: flip it</h2>
     <div class="q" data-answers="-13" data-mode="value">
-      <p class="qtext">The equation {m:x^4+b*x^2+36=0} has the four solutions <i>x</i> = &plusmn;2 and <i>x</i> = &plusmn;3. Find {m:b}. Give the answer exactly. Type the number only.</p>
+      <p class="qtext">The equation {m:x^4+bx^2+36=0} has the four solutions <i>x</i> = &plusmn;2 and <i>x</i> = &plusmn;3. Find {m:b}. Give the answer exactly. Type the number only.</p>
       <ol class="ladder"><li>What are the values of {m:y=x^2}?</li><li>{m:b} is minus their sum.</li></ol>
       <ul class="wrong">
         <li data-if="13">You forgot the sign. The coefficient of {m:y} is minus the sum of the values of {m:y}, so {m:b=-(4+9)}.</li>
         <li data-if="-5">You added the solutions {m:2} and {m:3}. The values of {m:y} are their squares, 4 and 9.</li>
       </ul>
-      <div class="solution"><p>The values of {m:y} are 4 and 9, so {m:(y-4)*(y-9)=y^2-13*y+36}, and {m:b=-13}.</p></div>
+      <div class="solution"><p>The values of {m:y} are 4 and 9, so {m:(y-4)(y-9)=y^2-13y+36}, and {m:b=-13}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">The equation {m:x^4+b*x^2+c=0} has no real solutions at all. Which of these could be the values of {m:y=x^2}?</p>
+      <p class="qtext">The equation {m:x^4+bx^2+c=0} has no real solutions at all. Which of these could be the values of {m:y=x^2}?</p>
       <ul class="options">
         <li data-correct>{m:y=-1} and {m:y=-4}</li>
         <li data-why="y = 4 is positive, so it gives two real values of x, and the equation would have solutions.">{m:y=4} and {m:y=-1}</li>
@@ -338,7 +338,7 @@
     <h2>Spot the mistake</h2>
     <p class="intro">Each question gives someone&rsquo;s working. Choose what is wrong with it.</p>
     <div class="q" data-type="mc">
-      <p class="qtext">Ana solves {m:x^4-5*x^2+4=0}. She writes {m:y=x^2}, finds {m:y=1} and {m:y=4}, and says: &ldquo;The solutions are {m:x=1} and {m:x=4}.&rdquo; What is wrong?</p>
+      <p class="qtext">Ana solves {m:x^4-5x^2+4=0}. She writes {m:y=x^2}, finds {m:y=1} and {m:y=4}, and says: &ldquo;The solutions are {m:x=1} and {m:x=4}.&rdquo; What is wrong?</p>
       <ul class="options">
         <li data-correct>She did not go back to {m:x}. The solutions are <i>x</i> = &plusmn;1 and <i>x</i> = &plusmn;2</li>
         <li data-why="The values y = 1 and y = 4 are right: the brackets are (y - 1)(y - 4).">The values of {m:y} are wrong</li>
@@ -358,7 +358,7 @@
       <div class="solution"><p>{m:(x+frac(1, x))^2=x^2+2+frac(1, x^2)}, so {m:x^2+frac(1, x^2)=9-2=7}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Cara solves {m:x^4-3*x^2-4=0}. She finds {m:y=4} and {m:y=-1}, and says: &ldquo;So <i>x</i> = &plusmn;2 and <i>x</i> = &plusmn;1.&rdquo; What is wrong?</p>
+      <p class="qtext">Cara solves {m:x^4-3x^2-4=0}. She finds {m:y=4} and {m:y=-1}, and says: &ldquo;So <i>x</i> = &plusmn;2 and <i>x</i> = &plusmn;1.&rdquo; What is wrong?</p>
       <ul class="options">
         <li data-correct>{m:x^2=-1} has no real solution, so the only real solutions are <i>x</i> = &plusmn;2</li>
         <li data-why="The brackets (y - 4)(y + 1) are right, so the values y = 4 and y = -1 are correct.">The values of {m:y} are wrong</li>
@@ -374,29 +374,29 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: mixed review</h2>
     <div class="q" data-answers="20" data-mode="value">
-      <p class="qtext">Find the sum of the squares of all the real solutions of {m:x^4-10*x^2+9=0}. Give the answer exactly. Type the number only.</p>
+      <p class="qtext">Find the sum of the squares of all the real solutions of {m:x^4-10x^2+9=0}. Give the answer exactly. Type the number only.</p>
       <ol class="ladder"><li>Write {m:y=x^2} and solve for {m:y}.</li><li>Each value of {m:y} comes from two solutions, and the square of a solution is {m:y}.</li></ol>
       <ul class="wrong">
         <li data-if="10">That counts each value of {m:y} once. Each value of {m:y} comes from two solutions, plus and minus, so each is counted twice.</li>
         <li data-if="0">That is the sum of the solutions, which cancel in pairs. The question asks for the sum of their squares.</li>
       </ul>
-      <div class="solution"><p>{m:(y-1)*(y-9)=0} gives {m:y=1} or {m:y=9}. The solutions are &plusmn;1 and &plusmn;3, whose squares are 1, 1, 9, 9, adding to 20.</p></div>
+      <div class="solution"><p>{m:(y-1)(y-9)=0} gives {m:y=1} or {m:y=9}. The solutions are &plusmn;1 and &plusmn;3, whose squares are 1, 1, 9, 9, adding to 20.</p></div>
     </div>
     <div class="q" data-answers="47" data-mode="value">
       <p class="qtext">Given that {m:x+frac(1, x)=7}, find {m:x^2+frac(1, x^2)}. Give the answer exactly. Type the number only.</p>
       <ol class="ladder"><li>Square both sides.</li><li>Take away the middle term, 2.</li></ol>
       <ul class="wrong">
         <li data-if="49">That is {m:7^2}. The 2 has to be taken away.</li>
-        <li data-if="45">You took away 4. The middle term is {m:2*x*frac(1, x)=2}.</li>
+        <li data-if="45">You took away 4. The middle term is {m:2x*frac(1, x)=2}.</li>
       </ul>
       <div class="solution"><p>{m:49=x^2+2+frac(1, x^2)}, so {m:x^2+frac(1, x^2)=47}.</p></div>
     </div>
     <div class="q" data-answers="45" data-mode="value">
-      <p class="qtext">How many pairs of positive whole numbers (<i>a</i>, <i>b</i>) have {m:a*b<=15}? Give the answer exactly. Type the number only.</p>
+      <p class="qtext">How many pairs of positive whole numbers (<i>a</i>, <i>b</i>) have {m:ab<=15}? Give the answer exactly. Type the number only.</p>
       <ol class="ladder"><li>For each {m:a} from 1 to 15, count the values of {m:b}.</li><li>The count is 15 divided by {m:a}, rounded down.</li></ol>
       <ul class="wrong">
         <li data-if="37">You stopped at {m:a=7}. The values {m:a=8} to {m:a=15} each allow {m:b=1}, so there are 8 more pairs.</li>
-        <li data-if="41">That counts the pairs with {m:a*b<15}. The product 15 is allowed, and it can be made 4 ways.</li>
+        <li data-if="41">That counts the pairs with {m:ab<15}. The product 15 is allowed, and it can be made 4 ways.</li>
       </ul>
       <div class="solution"><p>The counts are 15, 7, 5, 3, 3, 2, 2 for {m:a=1} to {m:a=7}, which add to 37, and then eight 1s. The total is {m:37+8=45}.</p></div>
     </div>
@@ -408,7 +408,7 @@
     <h2>Exam style</h2>
     <p class="intro">Write your own answer on paper first when a question says so. Then open the mark scheme and mark yourself honestly.</p>
     <h3>Question 1 (6 marks)</h3>
-    <p>Consider the equation {m:x^4-26*x^2+25=0}.</p>
+    <p>Consider the equation {m:x^4-26x^2+25=0}.</p>
     <div class="q" data-answers="6" data-mode="value" data-marks="2">
       <p class="qtext"><b>(a)</b> [2 marks] Find the sum of all the positive solutions. Give the answer exactly. Type the number only.</p>
       <ol class="ladder"><li>Write {m:y=x^2} and solve for {m:y}.</li><li>Take the positive square root of each value of {m:y}.</li></ol>
@@ -417,11 +417,11 @@
         <li data-if="5">That is the largest solution only. The question asks for the sum of the positive solutions.</li>
       </ul>
       <div class="solution">
-        <p>{m:y^2-26*y+25=(y-1)*(y-25)}, so {m:y=1} or {m:y=25}. The positive solutions are 1 and 5, and the sum is 6.</p>
+        <p>{m:y^2-26y+25=(y-1)(y-25)}, so {m:y=1} or {m:y=25}. The positive solutions are 1 and 5, and the sum is 6.</p>
         <ul class="markscheme"><li><b>M1</b> for {m:y=x^2} and the values {m:y=1} and {m:y=25}</li><li><b>A1</b> for 6</li></ul>
       </div>
     </div>
-    <p>Now consider {m:x^4-2*x^2-8=0}.</p>
+    <p>Now consider {m:x^4-2x^2-8=0}.</p>
     <div class="q" data-answers="2" data-mode="value" data-marks="2">
       <p class="qtext"><b>(b)</b> [2 marks] How many real solutions does it have? Give the answer exactly. Type the number only.</p>
       <ol class="ladder"><li>Write {m:y=x^2} and solve for {m:y}.</li><li>Does each value of {m:y} give a real {m:x}?</li></ol>
@@ -430,15 +430,15 @@
         <li data-if="1">You counted one value of {m:x} for the good {m:y}. A positive {m:y} gives two values of {m:x}.</li>
       </ul>
       <div class="solution">
-        <p>{m:y^2-2*y-8=(y-4)*(y+2)}, so {m:y=4} or {m:y=-2}. Only {m:y=4} gives real solutions: {m:x=2} and {m:x=-2}. The answer is 2.</p>
+        <p>{m:y^2-2y-8=(y-4)(y+2)}, so {m:y=4} or {m:y=-2}. Only {m:y=4} gives real solutions: {m:x=2} and {m:x=-2}. The answer is 2.</p>
         <ul class="markscheme"><li><b>M1</b> for the values {m:y=4} and {m:y=-2}</li><li><b>A1</b> for 2</li></ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="2">
       <p class="qtext"><b>(c)</b> [2 marks] Explain why {m:y=-2} gives no real solutions, and why this does not mean that the factorisation was wrong. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>What is the smallest value that {m:x^2} can take for a real {m:x}?</li><li>Is {m:y=-2} a root of {m:y^2-2*y-8}?</li></ol>
+      <ol class="ladder"><li>What is the smallest value that {m:x^2} can take for a real {m:x}?</li><li>Is {m:y=-2} a root of {m:y^2-2y-8}?</li></ol>
       <div class="solution">
-        <p>{m:x^2=-2} has no real solution, because the square of a real number is never negative. The value {m:y=-2} is still a correct root of the equation {m:y^2-2*y-8=0}: it does not come from any real {m:x}.</p>
+        <p>{m:x^2=-2} has no real solution, because the square of a real number is never negative. The value {m:y=-2} is still a correct root of the equation {m:y^2-2y-8=0}: it does not come from any real {m:x}.</p>
         <ul class="markscheme"><li><b>B1</b> for saying a real number squared is not negative</li><li><b>B1</b> for saying {m:y=-2} is still a root of the quadratic in {m:y}, so the factorisation is right</li></ul>
       </div>
     </div>
@@ -449,7 +449,7 @@
       <ol class="ladder"><li>Square both sides of the given equation.</li><li>Take away the middle term, 2.</li></ol>
       <ul class="wrong">
         <li data-if="100">That is {m:10^2}. The 2 has to be taken away.</li>
-        <li data-if="96">You took away 4. The middle term is {m:2*x*frac(1, x)=2}.</li>
+        <li data-if="96">You took away 4. The middle term is {m:2x*frac(1, x)=2}.</li>
       </ul>
       <div class="solution">
         <p>{m:100=x^2+2+frac(1, x^2)}, so {m:x^2+frac(1, x^2)=98}.</p>
@@ -458,14 +458,14 @@
     </div>
     <div class="q" data-answers="970" data-mode="value" data-marks="2">
       <p class="qtext"><b>(b)</b> [2 marks] Find {m:x^3+frac(1, x^3)}. Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>Cube the given equation.</li><li>The cube of the bracket contains {m:3*(x+frac(1, x))}.</li></ol>
+      <ol class="ladder"><li>Cube the given equation.</li><li>The cube of the bracket contains {m:3(x+frac(1, x))}.</li></ol>
       <ul class="wrong">
         <li data-if="1000">That is {m:10^3}. The extra terms {m:3*10} have to be taken away.</li>
-        <li data-if="997">You took away 3 instead of {m:3*10}. The extra terms are {m:3*(x+frac(1, x))=30}.</li>
+        <li data-if="997">You took away 3 instead of {m:3*10}. The extra terms are {m:3(x+frac(1, x))=30}.</li>
       </ul>
       <div class="solution">
         <p>{m:1000=x^3+frac(1, x^3)+3*10}, so {m:x^3+frac(1, x^3)=1000-30=970}.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:(x+frac(1, x))^3=x^3+frac(1, x^3)+3*(x+frac(1, x))}</li><li><b>A1</b> for 970</li></ul>
+        <ul class="markscheme"><li><b>M1</b> for {m:(x+frac(1, x))^3=x^3+frac(1, x^3)+3(x+frac(1, x))}</li><li><b>A1</b> for 970</li></ul>
       </div>
     </div>
   </div>
@@ -484,7 +484,7 @@
     <ul class="tick traps">
       <li>Stopping at the values of the new letter and not going back to {m:x}.</li>
       <li>Giving two values of {m:x} for a value of {m:y=x^2} that is negative, or one value for a positive one.</li>
-      <li>Forgetting that {m:(x+frac(1, x))^2} has a middle term of 2, and that the cube has {m:3*t}.</li>
+      <li>Forgetting that {m:(x+frac(1, x))^2} has a middle term of 2, and that the cube has {m:3t}.</li>
       <li>Losing a sign: {m:(x-frac(1, x))^2} has a middle term of {m:-2}, so you add 2 to get back to {m:x^2+frac(1, x^2)}.</li>
       <li>Stopping a count too early, or counting a boundary case (such as a product equal to the limit) in or out by mistake.</li>
       <li>Counting some item twice, or not at all, in a second way of counting.</li>

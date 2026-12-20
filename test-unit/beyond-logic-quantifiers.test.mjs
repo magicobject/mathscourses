@@ -50,14 +50,14 @@ const CASES = [
   { raw: 'for every {m:n} from 1 to 3 there is an {m:m} from 1 to 5', key: trueFor(12, (k) => every([1, 2, 3], (n) => some(range(1, 5), (m) => n + m === k))), slips: [0, trueFor(12, (k) => every([1, 2, 3], (n) => some(range(1, 4), (m) => n + m === k)))] },
   { raw: 'there is an {m:m} from 1 to 12 such that', key: trueFor(12, (k) => some(range(1, 12), (m) => every([1, 2, 3], (n) => n * m === k))), slips: [trueFor(12, (k) => every([1, 2, 3], (n) => some(range(1, 12), (m) => n * m === k)))] },
   { raw: 'for every {m:n} from 2 to 3 there is', key: trueFor(12, (k) => every([2, 3], (n) => some(range(1, 6), (m) => n * m === k))), slips: [trueFor(12, (k) => k % 3 === 0), trueFor(12, (k) => k % 2 === 0)] },
-  { raw: 'from 2 to 3, {m:n*m<=k}', key: trueFor(20, (k) => some(range(1, 6), (m) => every([2, 3], (n) => n * m <= k))), slips: [20, trueFor(20, (k) => k > 3)] },
+  { raw: 'from 2 to 3, {m:nm<=k}', key: trueFor(20, (k) => some(range(1, 6), (m) => every([2, 3], (n) => n * m <= k))), slips: [20, trueFor(20, (k) => k > 3)] },
   { raw: 'every integer {m:n} from 1 to 9', key: falseFor(100, (k) => every(range(1, 9), (n) => n * n !== k)), slips: [trueFor(100, (k) => every(range(1, 9), (n) => n * n !== k)), 81] },
   { raw: 'each of 8, 12 and 20', key: trueFor(20, (k) => every([8, 12, 20], (n) => n % k === 0)), slips: [1, 4] },
   { raw: 'at least one of 5, 6 and 7', key: falseFor(10, (k) => some([5, 6, 7], (n) => n > k)), slips: [trueFor(10, (k) => some([5, 6, 7], (n) => n > k))] },
-  { raw: '{m:k=n*m}', key: trueFor(10, (k) => every([1, 2], (n) => some(range(1, 4), (m) => k === n * m))), slips: [4, 1] },
+  { raw: '{m:k=nm}', key: trueFor(10, (k) => every([1, 2], (n) => some(range(1, 4), (m) => k === n * m))), slips: [4, 1] },
   { raw: 'each of 12, 18 and 30', key: trueFor(20, (k) => every([12, 18, 30], (n) => n % k === 0)), slips: [6, 1] },
   { raw: 'integers 1 to 6 squared equals', key: falseFor(40, (k) => some(range(1, 6), (n) => n * n === k)), slips: [trueFor(40, (k) => some(range(1, 6), (n) => n * n === k)), 40] },
-  { raw: '{m:m*n=k}', key: trueFor(20, (k) => every([1, 2, 3], (n) => some(range(1, 6), (m) => m * n === k))), slips: [3, 0] },
+  { raw: '{m:mn=k}', key: trueFor(20, (k) => every([1, 2, 3], (n) => some(range(1, 6), (m) => m * n === k))), slips: [3, 0] },
   { raw: 'for every {m:n} that is 1 or 3', key: trueFor(15, (k) => some(range(1, 4), (m) => every([1, 3], (n) => n + m <= k))), slips: [15, 11] },
 ];
 const typed = questions.filter((q) => q.answers !== undefined);

@@ -80,11 +80,11 @@ const remainder = (m, r) => (n) => n % m === r;
 const CASES = [
   // warm-up
   { raw: 'coefficient of {m:x}', key: -8, slips: [8, -4], check: () => { assert.equal((x) => 0, (x) => 0, 0); const f = (x) => (x - 4) ** 2; assert.equal(f(1) - f(0) - (f(2) - f(1)), 2); } },
-  { raw: 'Solve {m:3*x+5=17}', key: range(-50, 50).find((x) => 3 * x + 5 === 17), slips: [17 - 5, 17 + 5] },
+  { raw: 'Solve {m:3x+5=17}', key: range(-50, 50).find((x) => 3 * x + 5 === 17), slips: [17 - 5, 17 + 5] },
   // lesson 1
-  { raw: 'show that {m:(2*n+1)^2-1=4*n*(n+1)}', key: firstWrongEquality(chains.oddSquare), slips: [4, 3] },
+  { raw: 'show that {m:(2n+1)^2-1=4n(n+1)}', key: firstWrongEquality(chains.oddSquare), slips: [4, 3] },
   { raw: 'show that {m:frac(1, n)-frac(1, n+1)', key: firstWrongEquality(chains.telescope), slips: [2, 4] },
-  { raw: 'show that {m:(x+1)^3-(x-1)^3=6*x^2+2}', key: firstWrongEquality(chains.cubes), slips: [3, 2] },
+  { raw: 'show that {m:(x+1)^3-(x-1)^3=6x^2+2}', key: firstWrongEquality(chains.cubes), slips: [3, 2] },
   { raw: 'simplify {m:frac(x^3-8, x-2)}', key: firstWrongEquality(chains.factorised), slips: [4, 3] },
   // lesson 2
   { raw: 'multiple of 2&rdquo;, &ldquo;{m:n} is a multiple of 3&rdquo; and &ldquo;{m:n} is a multiple of 5&rdquo;', key: uncovered(1, 30, [by(2), by(3), by(5)]), slips: [covered(1, 30, [by(2), by(3), by(5)]), 15] },
@@ -92,18 +92,18 @@ const CASES = [
   { raw: 'leaves remainder 0 when divided by 4', key: uncovered(1, 30, [remainder(4, 0), remainder(4, 1), remainder(4, 2)]), slips: [covered(1, 30, [remainder(4, 0), remainder(4, 1), remainder(4, 2)]), 3] },
   { raw: 'multiple of 4&rdquo;, &ldquo;{m:n} is a multiple of 6&rdquo; and &ldquo;{m:n} is a multiple of 10&rdquo;', key: uncovered(1, 60, [by(4), by(6), by(10)]), slips: [covered(1, 60, [by(4), by(6), by(10)]), range(1, 60).filter((n) => !multiple(n, 4)).length] },
   // lesson 3
-  { raw: 'Line 1: {m:3*(x+2)=x+12}', key: firstNotFollowing(implications.badThree), slips: [2, 4] },
-  { raw: 'Line 1: {m:(x-1)*(x-2)=2*(x-1)}', key: firstNotFollowing(implications.divideFive), slips: [1, 3] },
-  { raw: 'Line 1: {m:5-2*x>1}', key: firstNotFollowing(implications.flip), slips: [2, 1] },
-  { raw: 'Line 1: {m:x^2-5*x+6=0}', key: firstNotFollowing(implications.andOr), slips: [2, 1] },
+  { raw: 'Line 1: {m:3(x+2)=x+12}', key: firstNotFollowing(implications.badThree), slips: [2, 4] },
+  { raw: 'Line 1: {m:(x-1)(x-2)=2(x-1)}', key: firstNotFollowing(implications.divideFive), slips: [1, 3] },
+  { raw: 'Line 1: {m:5-2x>1}', key: firstNotFollowing(implications.flip), slips: [2, 1] },
+  { raw: 'Line 1: {m:x^2-5x+6=0}', key: firstNotFollowing(implications.andOr), slips: [2, 1] },
   // flip it
-  { raw: '{m:(x+a)^2-(x-a)^2=20*x}', key: range(1, 50).find((a) => SAMPLE_POINTS.every((x) => near((x + a) ** 2 - (x - a) ** 2, 20 * x))), slips: [20, 10] },
+  { raw: '{m:(x+a)^2-(x-a)^2=20x}', key: range(1, 50).find((a) => SAMPLE_POINTS.every((x) => near((x + a) ** 2 - (x - a) ** 2, 20 * x))), slips: [20, 10] },
   // mixed review
-  { raw: 'show that {m:(x+5)^2-(x+1)^2=8*x+24}', key: firstWrongEquality(chains.mixed), slips: [3, 2] },
+  { raw: 'show that {m:(x+5)^2-(x+1)^2=8x+24}', key: firstWrongEquality(chains.mixed), slips: [3, 2] },
   { raw: 'multiple of 5&rdquo; and &ldquo;{m:n} is a multiple of 7&rdquo;. How many whole numbers from 1 to 105 does it cover', key: covered(1, 105, [by(3), by(5), by(7)]), slips: [uncovered(1, 105, [by(3), by(5), by(7)]), range(1, 105).filter((n) => !multiple(n, 3)).length] },
   { raw: 'Line 1: {m:x^2>9}', key: firstNotFollowing(implications.square), slips: [3, 1] },
   // exam style
-  { raw: 'Expand {m:(3*x-1)^2} and compare', key: firstWrongEquality(chains.exam), slips: [4, 3] },
+  { raw: 'Expand {m:(3x-1)^2} and compare', key: firstWrongEquality(chains.exam), slips: [4, 3] },
   { raw: 'when {m:x=5}', key: 12 * 5, slips: [12 * 5 + 2, 12], check: () => assert.equal(16 ** 2 - 14 ** 2, 60) },
   { raw: 'whole numbers from 1 to 40 does it fail to cover', key: uncovered(1, 40, [by(2), by(5)]), slips: [covered(1, 40, [by(2), by(5)]), 20] },
   { raw: 'Line 1: {m:abs(x-1)=3}', key: firstNotFollowing(implications.absolute), slips: [3, 1] },

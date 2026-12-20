@@ -39,11 +39,11 @@ const reciprocalOfBeta = (m, n) => wholeNumber(1 / beta(m, n));
 const derivative = (f, x) => (f(x + 1e-5) - f(x - 1e-5)) / 2e-5;
 
 const CASES = [
-  { raw: 'Evaluate {m:int(0, 3) (2*x+1) d x}', key: wholeNumber(integrate((x) => 2 * x + 1, 0, 3)), slips: [9] },
+  { raw: 'Evaluate {m:int(0, 3) (2x+1) d x}', key: wholeNumber(integrate((x) => 2 * x + 1, 0, 3)), slips: [9] },
   { raw: 'what is {m:f(2)+f(-2)}', key: (() => { const f = (x) => x ** 3 + x ** 2; return f(2) + f(-2); })(), slips: [24] },
   { raw: '{m:int(-3, 3) (x^3+x^2) d x}', key: wholeNumber(integrate((x) => x ** 3 + x ** 2, -3, 3)), slips: [9, 0] },
-  { raw: '{m:int(-2, 2) (x^5+4*x^3+6) d x}', key: wholeNumber(integrate((x) => x ** 5 + 4 * x ** 3 + 6, -2, 2)), slips: [12, 0] },
-  { raw: '{m:int(-1, 1) (10*x^4+x^9) d x}', key: wholeNumber(integrate((x) => 10 * x ** 4 + x ** 9, -1, 1)), slips: [2, 0] },
+  { raw: '{m:int(-2, 2) (x^5+4x^3+6) d x}', key: wholeNumber(integrate((x) => x ** 5 + 4 * x ** 3 + 6, -2, 2)), slips: [12, 0] },
+  { raw: '{m:int(-1, 1) (10x^4+x^9) d x}', key: wholeNumber(integrate((x) => 10 * x ** 4 + x ** 9, -1, 1)), slips: [2, 0] },
   { raw: 'is an even function and', key: (() => { const f = (x) => (7 / 9) * x * x; assert.ok(near(integrate(f, 0, 3), 7)); return wholeNumber(integrate(f, -3, 3)); })(), slips: [7, 0] },
   { raw: 'Let {m:f(x)=x^2+1}. Find', key: wholeNumber(integrate(ratio((x) => x * x + 1, 10), 0, 10)), slips: [10, 50] },
   { raw: '{m:int(0, 12) frac(e^x', key: wholeNumber(integrate((x) => Math.exp(x) / (Math.exp(x) + Math.exp(12 - x)), 0, 12)), slips: [12, 3] },
@@ -54,10 +54,10 @@ const CASES = [
   { raw: '{m:I(4, 2)=int', key: reciprocalOfBeta(4, 2), slips: [15] },
   { raw: '{m:I(5, 1)=int', key: reciprocalOfBeta(5, 1), slips: [12] },
   { raw: 'Let {m:F(x)=frac((x^2+3)^3, 6)}', key: wholeNumber(derivative((x) => (x * x + 3) ** 3 / 6, 1)), slips: [8, 96] },
-  { raw: '{m:int(-3, 3) (x^5+2*x^2) d x}', key: wholeNumber(integrate((x) => x ** 5 + 2 * x * x, -3, 3)), slips: [18, 0] },
+  { raw: '{m:int(-3, 3) (x^5+2x^2) d x}', key: wholeNumber(integrate((x) => x ** 5 + 2 * x * x, -3, 3)), slips: [18, 0] },
   { raw: 'Let {m:f(x)=x^2+2}. Find', key: wholeNumber(integrate(ratio((x) => x * x + 2, 18), 0, 18)), slips: [18, 36] },
   { raw: '{m:I(3, 3)=int', key: reciprocalOfBeta(3, 3), slips: [16] },
-  { raw: '{m:int(-3, 3) (x^3+4*x^2) d x}', key: wholeNumber(integrate((x) => x ** 3 + 4 * x * x, -3, 3)), slips: [36, 0] },
+  { raw: '{m:int(-3, 3) (x^3+4x^2) d x}', key: wholeNumber(integrate((x) => x ** 3 + 4 * x * x, -3, 3)), slips: [36, 0] },
   { raw: 'Let {m:f(x)=x^4+1}. Find', key: wholeNumber(integrate(ratio((x) => x ** 4 + 1, 12), 0, 12)), slips: [12, 3] },
   { raw: '{m:I(4, 3)=int', key: reciprocalOfBeta(4, 3), slips: [20] },
   { raw: 'Let {m:F(x)=frac((x^2+2)^4, 8)}', key: wholeNumber(derivative((x) => (x * x + 2) ** 4 / 8, 1)), slips: [216, 108] },

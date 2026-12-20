@@ -49,9 +49,9 @@ const casesForModuli = (changeValues) => new Set(changeValues).size + 1;
 const countSolutions = (g) => { let n = 0; let previous = null; for (let i = 0; i <= 20000; i += 1) { const x = -10 + i / 1000; const v = g(x); if (Math.abs(v) < 1e-9) { n += 1; previous = 0; continue; } if (previous !== null && previous !== 0 && Math.sign(previous) !== Math.sign(v)) n += 1; previous = v; } return n; };
 
 const CASES = [
-  { raw: 'satisfy {m:x^2=5*x}', key: countSolutions((x) => x * x - 5 * x), slips: [1] },
+  { raw: 'satisfy {m:x^2=5x}', key: countSolutions((x) => x * x - 5 * x), slips: [1] },
   { raw: 'For how many of the three pairs', key: [[3, 1], [-1, -2], [5, -5]].filter(([a, b]) => !(a * a > b * b)).length, slips: [1, 3] },
-  { raw: 'roots of {m:x^2+5*x+6=0}', key: firstWrongLine([({ x }) => near(x * x + 5 * x + 6, 0), ({ x }) => near((x + 2) * (x + 3), 0), ({ x }) => x === 2 || x === 3], xs), slips: [4, 0] },
+  { raw: 'roots of {m:x^2+5x+6=0}', key: firstWrongLine([({ x }) => near(x * x + 5 * x + 6, 0), ({ x }) => near((x + 2) * (x + 3), 0), ({ x }) => x === 2 || x === 3], xs), slips: [4, 0] },
   { raw: 'implies {m:a^2>b^2}', key: firstWrongLine([({ a, b }) => a > b, ({ a, b }) => a * a > a * b, ({ a, b }) => a * b > b * b, ({ a, b }) => a * a > b * b], pairs), slips: [3, 4] },
   { raw: 'about {m:x+1=sqrt(x+3)}', key: (() => {
     const l1 = ({ x }) => x + 3 >= 0 && near(x + 1, Math.sqrt(x + 3));
@@ -68,11 +68,11 @@ const CASES = [
   { raw: 'remainder 0 or 1 when divided by 4', key: [range(0, 3).map((r) => (r * r) % 4), range(0, 1).map((r) => ((2 * r + 1) ** 2) % 4)].length && 2, slips: [4, 1] },
   { raw: 'Proof that {m:x^2>=x}', key: (() => { const covered = (x) => x >= 1 || x <= 0; const gap = xs.find(({ x }) => !covered(x) && x * x < x); return gap ? 3 : 0; })(), slips: [1, 2] },
   { raw: '{m:abs(x)+abs(x-2)+abs(x-5)}', key: casesForModuli([0, 2, 5]), slips: [3, 8] },
-  { raw: '{m:(x-4)*(x+2)=(x-4)*9}', key: xs.concat([{ x: 4 }]).filter(({ x }) => x - 4 === 0)[0].x, slips: [-4] },
+  { raw: '{m:(x-4)(x+2)=(x-4)*9}', key: xs.concat([{ x: 4 }]).filter(({ x }) => x - 4 === 0)[0].x, slips: [-4] },
   { raw: 'implies {m:frac(1, x)<frac(1, y)}', key: (() => { const samples = []; for (let x = -3; x <= 3; x += 1) for (let y = -3; y <= 3; y += 1) if (x !== 0 && y !== 0) samples.push({ x, y }); return firstWrongLine([({ x, y }) => x > y, ({ x, y }) => 1 / x < 1 / y], samples); })(), slips: [3, 0] },
   { raw: '{m:abs(x+3)+abs(x-4)}', key: casesForModuli([-3, 4]), slips: [2, 4] },
   { raw: 'Proof that {m:1=2}', key: (() => { const lines = [({ a, b }) => a === b, ({ a, b }) => a * a === a * b, ({ a, b }) => a * a - b * b === a * b - b * b, ({ a, b }) => (a + b) * (a - b) === b * (a - b), ({ a, b }) => a + b === b, ({ a, b }) => 2 * b === b, () => false]; const samples = range(-3, 3).map((b) => ({ a: b, b })); return firstWrongLine(lines, samples); })(), slips: [7, 0] },
-  { raw: 'Proof that {m:(a+b)^2>=4*a*b}', key: firstWrongLine([({ a, b }) => (a + b) ** 2 - 4 * a * b === a * a + 2 * a * b + b * b - 4 * a * b, ({ a, b }) => (a + b) ** 2 - 4 * a * b === a * a - 2 * a * b - b * b, ({ a, b }) => (a + b) ** 2 - 4 * a * b === (a - b) ** 2], pairs), slips: [3, 4] },
+  { raw: 'Proof that {m:(a+b)^2>=4ab}', key: firstWrongLine([({ a, b }) => (a + b) ** 2 - 4 * a * b === a * a + 2 * a * b + b * b - 4 * a * b, ({ a, b }) => (a + b) ** 2 - 4 * a * b === a * a - 2 * a * b - b * b, ({ a, b }) => (a + b) ** 2 - 4 * a * b === (a - b) ** 2], pairs), slips: [3, 4] },
   { raw: '{m:abs(x-1)+abs(x-4)+abs(x-7)+abs(x+2)}', key: casesForModuli([1, 4, 7, -2]), slips: [4, 16] },
   { raw: 'if {m:n^2} is odd then {m:n} is odd. Line 1', key: 5, slips: [4, 0] },
   { raw: '{m:n^5-n}', key: new Set(range(-30, 30).map((n) => ((n % 5) + 5) % 5)).size, slips: [3, 10] },

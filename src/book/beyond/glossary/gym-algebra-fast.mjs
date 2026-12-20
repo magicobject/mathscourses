@@ -12,8 +12,8 @@ export const GLOSSARY_ENTRIES = [
     id: 'common-factor',
     term: 'common factor',
     strand: 'be-fluency',
-    def: 'A factor that divides every term of an expression, or the top and the bottom of a fraction. Only a common factor can be cancelled.',
-    example: 'In (x squared minus 4) over (x + 2), the top factorises as (x + 2)(x minus 2), so x + 2 is a common factor and the fraction is x minus 2.',
+    def: 'A factor that divides every term of an expression, or the numerator and the denominator of a fraction. Only a common factor can be cancelled.',
+    example: 'In (x squared minus 4) over (x + 2), the numerator factorises as (x + 2)(x minus 2), so x + 2 is a common factor and the fraction is x minus 2.',
     watch: 'You cancel factors, which are multiplied, never terms, which are added. The 4 in (x + 4) over 4 cannot be cancelled.',
   },
   {

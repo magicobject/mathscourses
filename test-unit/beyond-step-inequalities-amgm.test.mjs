@@ -43,9 +43,9 @@ const leastSumOfThree = (P) => { let best = Infinity; for (let a = 0.25; a <= 20
 
 const CASES = [
   { raw: 'least value of {m:(x-3)^2+5}', key: roundWhole(scanLeast((x) => (x - 3) ** 2 + 5, range(-100, 100))), slips: [3] },
-  { raw: 'What is {m:sqrt(a*b)} when', key: Math.sqrt(2 * 8), slips: [(2 + 8) / 2] },
+  { raw: 'What is {m:sqrt(ab)} when', key: Math.sqrt(2 * 8), slips: [(2 + 8) / 2] },
   { raw: 'least value of {m:x+frac(16, x)} for {m:x>0}? Give', key: roundWhole(scanLeast((x) => x + 16 / x)), slips: [4, 17] },
-  { raw: 'least value of {m:4*x+frac(1, x)}', key: roundWhole(leastWith((x) => 4 * x + 1 / x, [0.5])), slips: [5, 2] },
+  { raw: 'least value of {m:4x+frac(1, x)}', key: roundWhole(leastWith((x) => 4 * x + 1 / x, [0.5])), slips: [5, 2] },
   { raw: 'add up to 20. What is the greatest possible product', key: roundWhole(scanGreatest((a) => a * (20 - a), positive.filter((a) => a < 20))), slips: [10, 400] },
   { raw: 'At what value of {m:x} does {m:x+frac(36, x)}', key: argLeast((x) => x + 36 / x), slips: [12, 36] },
   { raw: 'add up to 6. What is the least value of {m:a^2+b^2}', key: roundWhole(scanLeast((a) => a * a + (6 - a) ** 2, range(-4000, 10000).map((i) => i / 1000))), slips: [36, 9] },
@@ -54,16 +54,16 @@ const CASES = [
   { raw: 'least value of {m:(x+frac(1, x))^2}', key: roundWhole(scanLeast((x) => (x + 1 / x) ** 2)), slips: [2, 1] },
   { raw: 'have product 27. What is the least value of {m:a+b+c}', key: roundWhole(leastSumOfThree(27)), slips: [3, 81] },
   { raw: 'least value of {m:x^2+frac(54, x)}', key: roundWhole(scanLeast((x) => x * x + 54 / x)), slips: [3, 55] },
-  { raw: 'greatest value of {m:x*y^2}', key: roundWhole(scanGreatest((x) => x * (9 - x) ** 2, positive.filter((x) => x < 9))), slips: [27, 64] },
-  { raw: 'does {m:2*x+frac(1, x^2)} have its least value', key: argLeast((x) => 2 * x + 1 / (x * x)), slips: [3, 2] },
+  { raw: 'greatest value of {m:xy^2}', key: roundWhole(scanGreatest((x) => x * (9 - x) ** 2, positive.filter((x) => x < 9))), slips: [27, 64] },
+  { raw: 'does {m:2x+frac(1, x^2)} have its least value', key: argLeast((x) => 2 * x + 1 / (x * x)), slips: [3, 2] },
   { raw: 'is 10. What is {m:k}', key: (() => { const ks = range(1, 200).filter((k) => near(scanLeast((x) => x + k / x), 10)); assert.equal(ks.length, 1); return ks[0]; })(), slips: [5, 100] },
-  { raw: 'least value of {m:9*x+frac(4, x)}', key: roundWhole(leastWith((x) => 9 * x + 4 / x, [2 / 3])), slips: [13, 6] },
+  { raw: 'least value of {m:9x+frac(4, x)}', key: roundWhole(leastWith((x) => 9 * x + 4 / x, [2 / 3])), slips: [13, 6] },
   { raw: 'add up to 14. What is the greatest possible product', key: roundWhole(scanGreatest((a) => a * (14 - a), positive.filter((a) => a < 14))), slips: [7, 196] },
   { raw: 'have product 8. What is the least value of {m:a+b+c}', key: roundWhole(leastSumOfThree(8)), slips: [2, 8] },
   { raw: 'least value of {m:x+frac(49, x)}', key: roundWhole(scanLeast((x) => x + 49 / x)), slips: [7, 50] },
   { raw: 'least value of {m:x+frac(36, x)} for {m:x>=9}', key: roundWhole(scanLeast((x) => x + 36 / x, positive.filter((x) => x >= 9))), slips: [12, 6] },
-  { raw: 'add up to 16. What is the greatest value of {m:a*b}', key: roundWhole(scanGreatest((a) => a * (16 - a), positive.filter((a) => a < 16))), slips: [8, 256] },
-  { raw: 'what is the greatest value of {m:x^2*(12-x)}', key: roundWhole(scanGreatest((x) => x * x * (12 - x), positive.filter((x) => x < 12))), slips: [216, 8] },
+  { raw: 'add up to 16. What is the greatest value of {m:ab}', key: roundWhole(scanGreatest((a) => a * (16 - a), positive.filter((a) => a < 16))), slips: [8, 256] },
+  { raw: 'what is the greatest value of {m:x^2(12-x)}', key: roundWhole(scanGreatest((x) => x * x * (12 - x), positive.filter((x) => x < 12))), slips: [216, 8] },
 ];
 const typed = questions.filter((q) => q.answers !== undefined);
 function questionFor(spec) {

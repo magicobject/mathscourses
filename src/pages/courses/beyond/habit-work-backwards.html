@@ -24,13 +24,13 @@
     <h2>Warm-up: what do you remember?</h2>
     <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
     <div class="q" data-answers="7" data-mode="value">
-      <p class="qtext">Solve {m:3*x-5=16}. Give the answer exactly. Type the number only.</p>
+      <p class="qtext">Solve {m:3x-5=16}. Give the answer exactly. Type the number only.</p>
       <ol class="ladder"><li>Undo the subtraction first.</li><li>Then undo the multiplication.</li></ol>
       <ul class="wrong">
         <li data-if="21">You added 5 but did not divide by 3. The 3 multiplies {m:x}, so divide at the end.</li>
-        <li data-if="3.67;3.7">You subtracted 5 from 16. The equation takes 5 away from {m:3*x}, so add 5 to undo it.</li>
+        <li data-if="3.67;3.7">You subtracted 5 from 16. The equation takes 5 away from {m:3x}, so add 5 to undo it.</li>
       </ul>
-      <div class="solution"><p>Add 5: {m:3*x=21}. Divide by 3: {m:x=7}. Check: {m:3*7-5=16}.</p></div>
+      <div class="solution"><p>Add 5: {m:3x=21}. Divide by 3: {m:x=7}. Check: {m:3*7-5=16}.</p></div>
     </div>
     <div class="q" data-answers="8" data-mode="value">
       <p class="qtext">A positive number is squared and then 6 is subtracted. The result is 58. What is the number? Give the answer exactly. Type the number only.</p>
@@ -200,7 +200,7 @@
 <section>
   <div class="wrap narrow">
     <h2>3. Work backwards in algebra, then check forwards</h2>
-    <p><b>An example first.</b> Solve {m:sqrt(x+7)=x-5}. Work backwards from the equation: to get rid of the square root, square both sides. That gives {m:x+7=(x-5)^2=x^2-10*x+25}, so {m:x^2-11*x+18=0}, which factorises as {m:(x-2)*(x-9)=0}. So {m:x=2} or {m:x=9}. But squaring has a cost: both {m:3} and {m:-3} square to 9, so squaring cannot be undone to a single value. Test each value in the <em>original</em> equation. At {m:x=2}: the left side is {m:sqrt(9)=3} and the right side is {m:2-5=-3}. They are not equal. At {m:x=9}: the left side is {m:sqrt(16)=4} and the right side is {m:9-5=4}. Equal. So {m:x=9} is the only solution. The value {m:x=2} is an {term:extraneous-solution|extraneous solution}.</p>
+    <p><b>An example first.</b> Solve {m:sqrt(x+7)=x-5}. Work backwards from the equation: to get rid of the square root, square both sides. That gives {m:x+7=(x-5)^2=x^2-10x+25}, so {m:x^2-11x+18=0}, which factorises as {m:(x-2)(x-9)=0}. So {m:x=2} or {m:x=9}. But squaring has a cost: both {m:3} and {m:-3} square to 9, so squaring cannot be undone to a single value. Test each value in the <em>original</em> equation. At {m:x=2}: the left side is {m:sqrt(9)=3} and the right side is {m:2-5=-3}. They are not equal. At {m:x=9}: the left side is {m:sqrt(16)=4} and the right side is {m:9-5=4}. Equal. So {m:x=9} is the only solution. The value {m:x=2} is an {term:extraneous-solution|extraneous solution}.</p>
     <div class="key">
       <p><b>Key idea:</b> working backwards tells you what the answer <em>must</em> be, if there is an answer. It does not tell you that the answer works. Check forwards.</p>
       <ul class="tick">
@@ -211,14 +211,14 @@
     </div>
     <div class="worked">
       <h3>Worked example: one root survives</h3>
-      <p>Solve {m:sqrt(3*x+4)=x}.</p>
-      <ol class="steps"><li>Square both sides: {m:3*x+4=x^2}, so {m:x^2-3*x-4=0} and {m:(x-4)*(x+1)=0}. So {m:x=4} or {m:x=-1}.</li><li>Check {m:x=4}: {m:sqrt(3*4+4)=sqrt(16)=4}, and the right side is 4. It works.</li><li>Check {m:x=-1}: {m:sqrt(3*(-1)+4)=sqrt(1)=1}, but the right side is {m:-1}. It does not work.</li></ol>
+      <p>Solve {m:sqrt(3x+4)=x}.</p>
+      <ol class="steps"><li>Square both sides: {m:3x+4=x^2}, so {m:x^2-3x-4=0} and {m:(x-4)(x+1)=0}. So {m:x=4} or {m:x=-1}.</li><li>Check {m:x=4}: {m:sqrt(3*4+4)=sqrt(16)=4}, and the right side is 4. It works.</li><li>Check {m:x=-1}: {m:sqrt(3(-1)+4)=sqrt(1)=1}, but the right side is {m:-1}. It does not work.</li></ol>
       <p>The only solution is {m:x=4}. The right-hand side of the original equation is {m:x}, and the left side is never negative, so {m:x} cannot be negative: that alone rules out {m:x=-1}.</p>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>Solve {m:sqrt(x+12)=x}.</p>
-      <ol class="steps"><li>Squaring gives {m:x+12=x^2}, so {m:(x-4)*(x+3)=0}. So {m:x=4} or {m:x=-3}.</li><li>Check {m:x=4}: {m:sqrt(4+12)=}<span class="blank" data-answers="4">___</span>, which equals {m:x}. It works.</li><li>Check {m:x=-3}: {m:sqrt(-3+12)=3}, which is not {m:-3}. So the number of solutions is <span class="blank" data-answers="1">___</span>.</li></ol>
+      <ol class="steps"><li>Squaring gives {m:x+12=x^2}, so {m:(x-4)(x+3)=0}. So {m:x=4} or {m:x=-3}.</li><li>Check {m:x=4}: {m:sqrt(4+12)=}<span class="blank" data-answers="4">___</span>, which equals {m:x}. It works.</li><li>Check {m:x=-3}: {m:sqrt(-3+12)=3}, which is not {m:-3}. So the number of solutions is <span class="blank" data-answers="1">___</span>.</li></ol>
       <details class="check-line"><summary>Check my answer</summary><p>The only solution is {m:x=4}. The value {m:x=-3} came from squaring, and it does not satisfy the original equation.</p></details>
     </div>
   </div>
@@ -227,13 +227,13 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: work backwards in algebra, then check forwards</h2>
     <div class="q" data-answers="3" data-mode="value">
-      <p class="qtext">Find the real solution of {m:sqrt(2*x+3)=x}. Give the answer exactly. Type the number only.</p>
+      <p class="qtext">Find the real solution of {m:sqrt(2x+3)=x}. Give the answer exactly. Type the number only.</p>
       <ol class="ladder"><li>Square both sides and solve the quadratic.</li><li>Test each value in the original equation.</li></ol>
       <ul class="wrong">
         <li data-if="-1">That value comes from squaring and does not satisfy the original equation: the left side is {m:sqrt(1)=1} and the right side is {m:-1}.</li>
         <li data-if="2">That is the sum of the two roots of the quadratic. The question asks for the solution of the original equation.</li>
       </ul>
-      <div class="solution"><p>Squaring gives {m:2*x+3=x^2}, so {m:(x-3)*(x+1)=0}. At {m:x=3}: {m:sqrt(9)=3}, which works. At {m:x=-1}: {m:sqrt(1)=1} is not {m:-1}. The solution is 3.</p></div>
+      <div class="solution"><p>Squaring gives {m:2x+3=x^2}, so {m:(x-3)(x+1)=0}. At {m:x=3}: {m:sqrt(9)=3}, which works. At {m:x=-1}: {m:sqrt(1)=1} is not {m:-1}. The solution is 3.</p></div>
     </div>
     <div class="q" data-answers="1" data-mode="value">
       <p class="qtext">How many real solutions does {m:sqrt(x+6)=x} have? Give the answer exactly. Type the number only.</p>
@@ -242,7 +242,7 @@
         <li data-if="2">That is the number of solutions of the squared equation. One of them does not satisfy the original equation.</li>
         <li data-if="0">One of the values from the squared equation does satisfy the original. Check each in turn.</li>
       </ul>
-      <div class="solution"><p>Squaring gives {m:x+6=x^2}, so {m:(x-3)*(x+2)=0}. At {m:x=3}: {m:sqrt(9)=3}, which works. At {m:x=-2}: {m:sqrt(4)=2} is not {m:-2}. So there is 1 solution.</p></div>
+      <div class="solution"><p>Squaring gives {m:x+6=x^2}, so {m:(x-3)(x+2)=0}. At {m:x=3}: {m:sqrt(9)=3}, which works. At {m:x=-2}: {m:sqrt(4)=2} is not {m:-2}. So there is 1 solution.</p></div>
     </div>
     <div class="q" data-answers="6" data-mode="value">
       <p class="qtext">Find the real solution of {m:x-4=sqrt(x-2)}. Give the answer exactly. Type the number only.</p>
@@ -251,7 +251,7 @@
         <li data-if="3">At {m:x=3} the left side is {m:3-4=-1} and the right side is {m:sqrt(1)=1}. The square root is never negative, so this value does not work.</li>
         <li data-if="9">That is the sum of the two roots of the squared equation. The question asks for the solution of the original equation.</li>
       </ul>
-      <div class="solution"><p>Squaring gives {m:x^2-8*x+16=x-2}, so {m:x^2-9*x+18=0} and {m:(x-3)*(x-6)=0}. At {m:x=6}: {m:6-4=2} and {m:sqrt(4)=2}, so it works. At {m:x=3}: {m:-1} is not {m:1}. The solution is 6.</p></div>
+      <div class="solution"><p>Squaring gives {m:x^2-8x+16=x-2}, so {m:x^2-9x+18=0} and {m:(x-3)(x-6)=0}. At {m:x=6}: {m:6-4=2} and {m:sqrt(4)=2}, so it works. At {m:x=3}: {m:-1} is not {m:1}. The solution is 6.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">After squaring both sides of an equation and solving, why should each answer be checked in the original equation?</p>
@@ -318,14 +318,14 @@
       <div class="solution"><p>The last step was adding 3, so undo it first: {m:31-3=28}. Then divide by 4: 7. Check: {m:7*4+3=31}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Mia solves {m:sqrt(2*x+8)=x}. She squares both sides, gets {m:x^2-2*x-8=0}, and writes: &ldquo;{m:x=4} or {m:x=-2}.&rdquo; What is wrong?</p>
+      <p class="qtext">Mia solves {m:sqrt(2x+8)=x}. She squares both sides, gets {m:x^2-2x-8=0}, and writes: &ldquo;{m:x=4} or {m:x=-2}.&rdquo; What is wrong?</p>
       <ul class="options">
         <li data-correct>She did not check the values in the original equation. {m:x=-2} gives {m:sqrt(4)=2}, which is not {m:-2}</li>
         <li data-why="The squared equation is right: x squared minus 2x minus 8 factorises as (x minus 4)(x plus 2). The slip is that she did not check.">The quadratic does not factorise</li>
         <li data-why="Squaring both sides is allowed. The step creates a risk, which a check removes.">She should not have squared both sides</li>
       </ul>
       <ol class="ladder"><li>Put {m:x=-2} into the original equation.</li><li>Can a square root equal a negative number?</li></ol>
-      <div class="solution"><p>{m:sqrt(2*4+8)=sqrt(16)=4}, so {m:x=4} works. {m:sqrt(2*(-2)+8)=sqrt(4)=2}, which is not {m:-2}. The only solution is {m:x=4}.</p></div>
+      <div class="solution"><p>{m:sqrt(2*4+8)=sqrt(16)=4}, so {m:x=4} works. {m:sqrt(2(-2)+8)=sqrt(4)=2}, which is not {m:-2}. The only solution is {m:x=4}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Two players take turns to add 1 or 2 to a running total, starting from 0. The player who says 15 wins. Noah says: &ldquo;I should say 13 first, then I can reach 15.&rdquo; What is wrong?</p>
@@ -368,7 +368,7 @@
         <li data-if="-3">At {m:x=-3} the left side is {m:sqrt(9)=3} and the right side is {m:-3}. A square root is never negative, so this value does not work.</li>
         <li data-if="-1">That is the sum of the two roots of the squared equation. The question asks for the solution of the original equation.</li>
       </ul>
-      <div class="solution"><p>Squaring gives {m:6-x=x^2}, so {m:x^2+x-6=0} and {m:(x+3)*(x-2)=0}. At {m:x=2}: {m:sqrt(4)=2}, which works. At {m:x=-3}: {m:sqrt(9)=3} is not {m:-3}. The solution is 2.</p></div>
+      <div class="solution"><p>Squaring gives {m:6-x=x^2}, so {m:x^2+x-6=0} and {m:(x+3)(x-2)=0}. At {m:x=2}: {m:sqrt(4)=2}, which works. At {m:x=-3}: {m:sqrt(9)=3} is not {m:-3}. The solution is 2.</p></div>
     </div>
   </div>
 </section>
