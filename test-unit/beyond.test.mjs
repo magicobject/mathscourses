@@ -68,10 +68,10 @@ test('the TMUA track starts with the logic chapters (stage E0 gap 1): the langua
   assert.ok(part3.includes('logic-necessary-sufficient') && part3.includes('logic-quantifiers') && part3.includes('logic-judging-proofs'));
 });
 
-test('the hub pages are the home page and the glossary, noindex until the links stage, with general titles', () => {
+test('the hub pages are the home page and the glossary, indexable since the links stage, with general titles', () => {
   assert.deepEqual(BEYOND_PAGES.map((p) => p.slug), ['courses/beyond/index', 'courses/beyond/glossary']);
   for (const page of BEYOND_PAGES) {
-    assert.match(page.robots, /noindex/, `${page.slug} is noindex until the links stage`);
+    assert.equal(page.robots, undefined, `${page.slug} is indexable since the links stage`);
     assert.doesNotMatch(`${page.title} ${page.description}`, /\b(STEP|TMUA|MAT|Oxford|Cambridge|Imperial|Warwick|Durham|LSE)\b/, `${page.slug}: general titles name no test or university`);
   }
 });

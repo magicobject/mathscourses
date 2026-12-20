@@ -5,7 +5,7 @@
 //
 // The build itself is shared with the other topic books (scripts/build-topic-book.mjs); this file is the config.
 // Prerequisites written "al:<id>", "fp:<id>" or "me:<id>" point into A-level Pure, Further Pure or A-level Mechanics
-// (src/book/beyond/external-books.mjs). Until the links stage the topic pages carry noindex (topicRobots).
+// (src/book/beyond/external-books.mjs). The course is linked and indexed (links stage, 20 Dec 2026); only the answer keys carry noindex.
 
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -33,6 +33,5 @@ await buildTopicBook({
   extraCss: ['css/book.css', 'css/book-alevel.css', 'css/book-beyond.css'],
   externalBooks: BEYOND_EXTERNAL_BOOKS,
   pageFacts: { externalBookNames: BEYOND_EXTERNAL_BOOK_NAMES },
-  topicRobots: 'noindex, nofollow', // unlinked until the links stage (docs/step-tmua-plan.md, section 8, E5)
   requireRoadmap: true,
 });

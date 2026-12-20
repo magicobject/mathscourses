@@ -1,10 +1,10 @@
 // The non-topic pages of the Beyond A-level course (at /courses/beyond/). Topic pages come from the graph in
 // topics.mjs, not from this list. Design: docs/step-tmua-plan.md. Titles are general and name no test or university
 // (owner's decision, 19 Dec 2026); the body says which tests the course is for.
-// Until the links stage (plan section 8, E5) the pages are noindex, unlinked and out of the sitemap.
+// Live and indexed since the links stage (plan section 8, E5, owner's go-ahead 20 Dec 2026): linked from the Courses page and
+// the home page, and in the sitemap. The teacher answer keys stay noindex (scripts/build-topic-book.mjs).
 
 const TITLE_TAIL = 'Beyond A-level Course | Maths Courses';
-const UNLINKED = 'noindex, nofollow';
 
 export const BEYOND_PAGES = [
   {
@@ -12,7 +12,6 @@ export const BEYOND_PAGES = [
     searchSections: false,
     searchWords: 'home hub contents map beyond a-level habits fluency logic proof entrance admissions tests',
     book: 'hub',
-    robots: UNLINKED,
     title: `Beyond A-level, topic by topic | ${TITLE_TAIL}`,
     description: 'An online course that bridges the gap between A-level Mathematics and the hardest university admissions tests: habits of a mathematician, fluency without a calculator, logic and proof.',
     canonicalPath: 'courses/beyond/',
@@ -21,7 +20,6 @@ export const BEYOND_PAGES = [
     slug: 'courses/beyond/glossary',
     searchWords: 'dictionary words definitions terms vocabulary notation',
     book: 'glossary',
-    robots: UNLINKED,
     title: `Beyond A-level Glossary | ${TITLE_TAIL}`,
     description: 'Every term in the Beyond A-level course in plain English, with an example and a warning about common slips.',
   },
