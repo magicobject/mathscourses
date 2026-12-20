@@ -378,3 +378,62 @@ test('/courses/ks1/stage-preview.html: the array is axe clean and fits at 320px,
     await page.evaluate(() => localStorage.clear());
   }
 });
+
+test('/courses/ks1/stage-preview.html: place value adds and takes tens and ones, swaps them and says it in words', async ({ page }) => {
+  await page.goto(PAGE);
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  const tool = page.locator('[data-manip="place-value"]');
+  await expect(tool.locator('.manip-fallback')).toBeHidden();
+  await expect(tool).toHaveAttribute('data-tens', '2');
+  await expect(tool).toHaveAttribute('data-ones', '13');
+  await expect(tool).toHaveAttribute('data-total', '33');
+  await expect(tool.locator('.ks1-pv-ten')).toHaveCount(2);
+  await expect(tool.locator('.ks1-pv-one')).toHaveCount(13);
+  await expect(tool.getByRole('group')).toHaveAttribute('aria-label', 'The number. 2 tens and 13 ones. 33 in all.');
+  const status = tool.getByRole('status');
+  const swapUp = tool.getByRole('button', { name: 'Swap 10 ones for 1 ten', exact: true });
+  await swapUp.click();
+  await expect(status).toHaveText('10 ones are the same as 1 ten. 3 tens and 3 ones. 33 in all.');
+  await expect(swapUp).toBeFocused();
+  await expect(tool).toHaveAttribute('data-total', '33');
+  await swapUp.click();
+  await expect(status).toHaveText('There are not 10 ones. 3 tens and 3 ones. 33 in all.');
+  await tool.getByRole('button', { name: 'Swap 1 ten for 10 ones', exact: true }).click();
+  await expect(status).toHaveText('1 ten is the same as 10 ones. 2 tens and 13 ones. 33 in all.');
+  await tool.getByRole('button', { name: 'Add a ten', exact: true }).click();
+  await expect(status).toHaveText('One more ten. 3 tens and 13 ones. 43 in all.');
+  await tool.getByRole('button', { name: 'Take a one', exact: true }).focus();
+  await page.keyboard.press('Enter');
+  await expect(status).toHaveText('One fewer one. 3 tens and 12 ones. 42 in all.');
+  const buttons = await tool.getByRole('button').all();
+  expect(buttons.length, 'six buttons are the only tab stops').toBe(6);
+  for (const button of buttons) {
+    const box = await button.boundingBox();
+    expect(box!.width).toBeGreaterThanOrEqual(56);
+    expect(box!.height).toBeGreaterThanOrEqual(56);
+  }
+});
+
+test('/courses/ks1/stage-preview.html: with scripts off place value is explained in words', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto(PAGE);
+  await expect(page.locator('[data-manip="place-value"] .manip-fallback')).toBeVisible();
+  await context.close();
+});
+
+test('/courses/ks1/stage-preview.html: place value is axe clean and fits at 320px, light and dark, even at 100', async ({ page }) => {
+  for (const scheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto(PAGE);
+    await page.getByRole('button', { name: 'Next', exact: true }).click();
+    const tool = page.locator('[data-manip="place-value"]');
+    for (let i = 0; i < 13; i += 1) await tool.getByRole('button', { name: 'Take a one' }).click();
+    for (let i = 0; i < 8; i += 1) await tool.getByRole('button', { name: 'Add a ten' }).click();
+    await expect(tool).toHaveAttribute('data-total', '100');
+    expect(await violations(page), scheme).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), `${scheme}: no sideways scroll`).toBeLessThanOrEqual(320);
+    await page.evaluate(() => localStorage.clear());
+  }
+});

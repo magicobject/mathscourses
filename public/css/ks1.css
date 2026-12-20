@@ -192,3 +192,18 @@ html[data-theme="dark"] .ks1-stage { background: #12263d; }
 .ks1-arr-words { font-size: 1.25rem; font-weight: 700; min-height: 2.4rem; margin: .5rem 0; }
 @media (forced-colors: active) { .ks1-arr-grid { border-color: CanvasText; } .ks1-arr-dot { background: CanvasText; border-color: CanvasText; forced-color-adjust: none; } }
 .ks1-arr-button:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+/* The place value tool (public/js/ks1-place-value.mjs). Tens are bars of ten squares and ones are dots, so the two are told
+   apart by shape and by place (tens first, on the left), never by colour; the numeral and the words say it too. The six
+   buttons are the only tab stops; each is 56px or bigger. Nothing animates. */
+.ks1-pv-group { max-width: 26rem; margin: .5rem 0; }
+.ks1-pv-picture { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .75rem; min-height: 7.5rem; padding: .5rem; border: 4px solid var(--ks1-ink); border-radius: 1rem; background: var(--ks1-paper); box-sizing: border-box; }
+.ks1-pv-tens { display: flex; flex-wrap: wrap; gap: .3rem; max-width: 100%; }
+.ks1-pv-ten { display: block; width: 1.2rem; height: 6.5rem; box-sizing: border-box; border: 2px solid var(--ks1-ink); border-radius: 3px; background: repeating-linear-gradient(to bottom, transparent 0, transparent calc(10% - 2px), var(--ks1-ink) calc(10% - 2px), var(--ks1-ink) 10%); }
+.ks1-pv-ones { display: grid; grid-template-columns: repeat(5, 1.2rem); gap: .3rem; }
+.ks1-pv-one { display: block; width: 1.2rem; height: 1.2rem; box-sizing: border-box; border-radius: 50%; background: var(--ks1-ink); border: 2px solid var(--ks1-ink); }
+.ks1-pv-total { font-size: 1.5rem; font-weight: 700; min-height: 2.4rem; margin: .5rem 0 0; }
+.ks1-pv-controls { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; max-width: 26rem; }
+.ks1-pv-button { min-height: 56px; min-width: 56px; }
+.ks1-pv-words { font-size: 1.25rem; font-weight: 700; min-height: 2.4rem; margin: .5rem 0; }
+@media (forced-colors: active) { .ks1-pv-picture { border-color: CanvasText; } .ks1-pv-ten, .ks1-pv-one { border-color: CanvasText; forced-color-adjust: none; } .ks1-pv-ten { background: repeating-linear-gradient(to bottom, Canvas 0, Canvas calc(10% - 2px), CanvasText calc(10% - 2px), CanvasText 10%); } .ks1-pv-one { background: CanvasText; } }
