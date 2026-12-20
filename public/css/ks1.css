@@ -226,3 +226,15 @@ html[data-theme="dark"] .ks1-stage { background: #12263d; }
 .ks1-nt-button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: 4px; font-weight: 700; box-shadow: inset 0 0 0 3px var(--ks1-ink); }
 .ks1-nt-words { font-size: 1.25rem; font-weight: 700; min-height: 2.4rem; margin: .5rem 0; }
 @media (forced-colors: active) { .ks1-nt-grid, .ks1-nt-cell { border-color: CanvasText; } .ks1-nt-cell[data-landed="true"] { forced-color-adjust: none; background: CanvasText; color: Canvas; } .ks1-nt-cell[data-here="true"] { outline-color: Canvas; } }
+
+/* Rewards (public/js/ks1-rewards.mjs). A right answer gets a short sparkle in the corner of its question (it never covers the
+   answer area: it is small, ignores taps and is hidden from a screen reader). It plays once, for 0.8s (the sparkle animation near the top of this file: opacity and
+   transform only), and is not drawn at all in Calm or under reduced motion. A lit star on the path gets a small shine mark, so
+   lit and unlit stars differ by shape and not by colour. The sparkle has a thick ink outline, so it never relies on gold. */
+.ks1 .q { position: relative; }
+.ks1-sparkle { position: absolute; top: .25rem; right: .5rem; width: 3rem; height: 1.5rem; pointer-events: none; }
+.ks1-sparkle svg { width: 100%; height: 100%; display: block; fill: #ffc400; stroke: var(--ks1-ink); stroke-width: 1.5; stroke-linejoin: round; }
+.ks1-star .ks1-shine { display: none; stroke: var(--ks1-ink); stroke-width: 2; stroke-linecap: round; }
+.ks1-star[data-state="done"] .ks1-shine { display: inline; }
+html.ks1-calm .ks1-sparkle { display: none; }
+@media (prefers-reduced-motion: reduce) { .ks1-sparkle { display: none; } }

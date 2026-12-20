@@ -24,7 +24,7 @@ test('/courses/ks1/: Calm is off by default, switches on with a tap, and is kept
   await calmSwitch.click();
   await expect(calmSwitch).toHaveText('Calm: on');
   await expect(page.locator('html')).toHaveClass(/ks1-calm/);
-  await expect(page.getByRole('status')).toContainText('Calm is on');
+  await expect(page.getByRole('status').filter({ hasText: 'Calm is on' })).toHaveCount(1);
   await page.reload();
   await expect(page.getByRole('button', { name: /^Calm:/ })).toHaveText('Calm: on');
   await expect(page.locator('html')).toHaveClass(/ks1-calm/);
