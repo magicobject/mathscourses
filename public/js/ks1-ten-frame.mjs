@@ -30,9 +30,9 @@ export function frameWords(frame) {
   return `${counterPart}. ${emptyPart}.${counters === PLACES ? ' The frame is full.' : ''}`;
 }
 
-/** The label of one place, so a keyboard or screen reader child hears which place and whether it holds a counter. */
-export function placeLabel(index, full) {
-  return `Place ${index + 1} of ${PLACES}: ${full ? 'has a counter' : 'empty'}`;
+/** The label of one place. The state (pressed or not) is said once, by aria-pressed, so the label never changes. */
+export function placeLabel(index) {
+  return `Place ${index + 1} of ${PLACES}`;
 }
 
 /** Builds the tool inside every `[data-manip="ten-frame"]` in `doc`. */
@@ -48,6 +48,8 @@ export function initTenFrames(doc) {
       const button = doc.createElement('button');
       button.type = 'button';
       button.className = 'ks1-tf-place';
+      button.setAttribute('aria-label', placeLabel(index));
+      button.innerHTML = '<span class="ks1-tf-dot" aria-hidden="true"></span>';
       button.addEventListener('click', () => { frame = toggled(frame, index); render(true); });
       grid.append(button);
       return button;
@@ -63,9 +65,7 @@ export function initTenFrames(doc) {
     const render = (announce) => {
       buttons.forEach((button, index) => {
         button.setAttribute('aria-pressed', String(frame[index]));
-        button.setAttribute('aria-label', placeLabel(index, frame[index]));
         button.dataset.full = String(frame[index]);
-        button.innerHTML = frame[index] ? '<span class="ks1-tf-dot" aria-hidden="true"></span>' : '';
       });
       live.textContent = announce ? frameWords(frame) : '';
       tool.dataset.count = String(countOf(frame));

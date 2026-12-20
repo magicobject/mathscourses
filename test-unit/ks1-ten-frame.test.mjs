@@ -31,9 +31,9 @@ test('the words name both counts, with the right singular and plural', () => {
   assert.equal(frameWords(frameWith(10)), '10 counters. No empty places. The frame is full.');
 });
 
-test('a place label says which place and whether it holds a counter', () => {
-  assert.equal(placeLabel(0, false), 'Place 1 of 10: empty');
-  assert.equal(placeLabel(9, true), 'Place 10 of 10: has a counter');
+test('a place label says which place (the state is said by aria-pressed)', () => {
+  assert.equal(placeLabel(0), 'Place 1 of 10');
+  assert.equal(placeLabel(9), 'Place 10 of 10');
 });
 
 test('the words the child hears are short and plain', () => {

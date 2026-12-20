@@ -86,14 +86,14 @@ test('/courses/ks1/stage-preview.html: the ten frame can be played with by tap a
   await expect(tool.locator('.ks1-tf-place')).toHaveCount(10);
   await expect(tool.locator('.manip-fallback')).toBeHidden();
   const status = tool.getByRole('status');
-  await tool.getByRole('button', { name: 'Place 1 of 10: empty' }).click();
+  await tool.getByRole('button', { name: 'Place 1 of 10' }).click();
   await expect(status).toHaveText('1 counter. 9 empty places.');
-  const second = tool.getByRole('button', { name: 'Place 2 of 10: empty' });
+  const second = tool.getByRole('button', { name: 'Place 2 of 10' });
   await second.focus();
   await page.keyboard.press('Enter');
   await expect(status).toHaveText('2 counters. 8 empty places.');
-  await expect(tool.getByRole('button', { name: 'Place 2 of 10: has a counter' })).toHaveAttribute('aria-pressed', 'true');
-  await tool.getByRole('button', { name: 'Place 2 of 10: has a counter' }).click();
+  await expect(second).toHaveAttribute('aria-pressed', 'true');
+  await second.click();
   await expect(status).toHaveText('1 counter. 9 empty places.');
   await tool.getByRole('button', { name: 'Clear the frame' }).click();
   await expect(status).toHaveText('No counters. 10 empty places.');
