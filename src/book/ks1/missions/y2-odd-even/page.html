@@ -1,0 +1,109 @@
+<section class="ks1-step" data-step-label="Hook">
+  <h2>Pairs of apples</h2>
+  <p class="say">Pip has some apples.</p>
+  {objects:apple:8:hide}
+  <p class="say">Pip wants to make pairs.</p>
+  <p class="say">Will every apple have a pair?</p>
+</section>
+
+<section class="ks1-step" data-step-label="Play first">
+  <h2>Play with counters</h2>
+  <div class="manip" data-manip="counters" data-total="9">
+    <p class="manip-fallback">Here are 9 counters. Tap one to move it to the mat. Tap it again to move it back.</p>
+  </div>
+  <p class="say">Move 2 counters to the mat.</p>
+  <p class="say">Move 2 more. Make more pairs.</p>
+  <p class="say">Is one counter left over?</p>
+</section>
+
+<section class="ks1-step" data-step-label="Look">
+  <h2>Look and think</h2>
+  {objects:apple:8}
+  <p class="say">Make pairs of apples.</p>
+  <p class="say">There are 4 pairs.</p>
+  <p class="say">No apple is left over.</p>
+  <p class="say">8 is even.</p>
+  {objects:star:7}
+  <p class="say">Now make pairs of stars.</p>
+  <p class="say">There are 3 pairs.</p>
+  <p class="say">1 star is left over.</p>
+  <p class="say">7 is odd.</p>
+</section>
+
+<section class="ks1-step" data-step-label="Pip shows you">
+  <h2>Pip shows you</h2>
+  <p class="say">Even numbers make pairs.</p>
+  <p class="say">No ones are left over.</p>
+  <p class="say">Odd numbers have 1 left over.</p>
+  <p class="say">Look at the last digit.</p>
+  <p class="say">Last digit 0, 2, 4, 6 or 8?</p>
+  <p class="say">Then the number is even.</p>
+  <p class="say">Last digit 1, 3, 5, 7 or 9?</p>
+  <p class="say">Then the number is odd.</p>
+  <p class="say">The last digit of 36 is 6.</p>
+  <p class="say">So 36 is even.</p>
+  <div class="manip" data-manip="number-track" data-max="100" data-start="0" data-steps="1,2" data-step="2">
+    <p class="manip-fallback">A number track has the numbers 1 to 100 in rows of ten. Counting in 2s from 0 goes 2, 4, 6, 8, 10. With scripts on, you can jump on or back, and count in 1s or 2s.</p>
+  </div>
+  <p class="say">Count in 2s. Say each number.</p>
+  <p class="say">Are they odd or even?</p>
+</section>
+
+<section class="ks1-step" data-step-label="What do you think?">
+  <h2>Is it true?</h2>
+  <div class="ks1-q" data-ks1-answer="claim" data-verdict="yes">
+    <p class="qtext">Odd and odd is always even.</p>
+    <ul class="ks1-examples"><li data-fits="true">3 + 5 = 8</li><li data-fits="true">11 + 9 = 20</li><li data-fits="true">1 + 1 = 2</li></ul>
+    <ol class="ladder"><li>Try it with 3 and 5.</li><li>Try more odd numbers.</li><li>Tell the duck.</li></ol>
+    <div class="solution"><p>Each odd number has 1 left over. The 2 left over make a pair.</p></div>
+  </div>
+  <div class="ks1-q" data-ks1-answer="claim" data-verdict="depends">
+    <p class="qtext">A number with a 5 in it is odd.</p>
+    <ul class="ks1-examples"><li data-fits="true">The number 15</li><li data-fits="false">The number 52</li></ul>
+    <ul class="wrong"><li data-if="yes">Look at the last digit of 52.</li><li data-if="no">Look at the last digit of 15.</li></ul>
+    <ol class="ladder"><li>Look at the last digit.</li><li>Tell the duck.</li></ol>
+    <div class="solution"><p>15 is odd. 52 is even. Look at the last digit.</p></div>
+  </div>
+</section>
+
+<section class="ks1-step" data-step-label="Try it">
+  <h2>Try it</h2>
+  <div class="q" data-type="mc">
+    <p class="qtext">Which number is even?</p>
+    <ul class="options">
+      <li data-why="The last digit is 5. 35 is odd.">35</li>
+      <li data-correct>48</li>
+      <li data-why="The last digit is 1. 51 is odd.">51</li>
+    </ul>
+    <ol class="ladder"><li>Look at the last digit.</li><li>Is it 0, 2, 4, 6 or 8?</li></ol>
+    <div class="solution"><p>The last digit of 48 is 8. So 48 is even.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    <p class="qtext">Which number is odd?</p>
+    <ul class="options">
+      <li data-why="The last digit is 0. 60 is even.">60</li>
+      <li data-why="The last digit is 2. 82 is even.">82</li>
+      <li data-correct>97</li>
+    </ul>
+    <ol class="ladder"><li>Look at the last digit.</li><li>Is it 1, 3, 5, 7 or 9?</li></ol>
+    <div class="solution"><p>The last digit of 97 is 7. So 97 is odd.</p></div>
+  </div>
+  <div class="q" data-answers="15" data-mode="value">
+    <p class="qtext">What is the next odd number after 13?</p>
+    <ol class="ladder"><li>Count on from 13.</li><li>Look at the last digit.</li></ol>
+    <ul class="wrong"><li data-if="14">14 is even. Count on 1 more.</li><li data-if="16">16 is even. Look for odd ones.</li></ul>
+    <div class="solution"><p>14 is even. 15 is odd. So the next odd number is 15.</p></div>
+  </div>
+  <div class="q" data-answers="12" data-mode="value">
+    <p class="qtext">Add 7 and 5. What is the total?</p>
+    <ol class="ladder"><li>Start at 7.</li><li>Count on 5 more.</li></ol>
+    <ul class="wrong"><li data-if="11">Count on again. Start at 7. Count 5 more.</li><li data-if="13">Count on again. That is 1 too many.</li></ul>
+    <div class="solution"><p>7 + 5 = 12. Odd and odd makes even.</p></div>
+  </div>
+</section>
+
+<section class="ks1-step" data-step-label="Sticker">
+  <h2>You did it!</h2>
+  <p class="say">Well done!</p>
+  <p class="say">You know odd and even numbers.</p>
+</section>

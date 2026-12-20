@@ -1,0 +1,98 @@
+<section class="ks1-step" data-step-label="Hook">
+  <h2>Pip hops on numbers</h2>
+  <p class="say">Pip likes to hop.</p>
+  <p class="say">Pip hops 2 each time.</p>
+  <p class="say">Hop with Pip.</p>
+</section>
+
+<section class="ks1-step" data-step-label="Play first">
+  <h2>Hop on the numbers</h2>
+  <div class="manip" data-manip="number-track" data-max="100" data-start="0" data-steps="1,2,5,10" data-step="2">
+    <p class="manip-fallback">A number track has the numbers 1 to 100 in rows of ten. Counting in 2s from 0 goes 2, 4, 6, 8, 10. With scripts on, you can jump on or back, and count in 1s, 2s, 5s or 10s.</p>
+  </div>
+  <p class="say">Jump on. Count in 2s.</p>
+  <p class="say">Now count in 5s.</p>
+  <p class="say">Now count in 10s.</p>
+  <p class="say">Look at the numbers.</p>
+</section>
+
+<section class="ks1-step" data-step-label="Look">
+  <h2>Look and think</h2>
+  {objects:star:10}
+  <p class="say">Look at the stars.</p>
+  <p class="say">There are 2 rows of 5.</p>
+  <p class="say">What do you see?</p>
+</section>
+
+<section class="ks1-step" data-step-label="Pip shows you">
+  <h2>Pip shows you</h2>
+  <p class="say">Pip counts in 2s.</p>
+  <p class="say">2, 4, 6, 8, 10.</p>
+  <p class="say">Each hop is 2 more.</p>
+  <p class="say">Pip counts in 10s.</p>
+  <p class="say">10, 20, 30, 40.</p>
+</section>
+
+<section class="ks1-step" data-step-label="Try it">
+  <h2>Try it</h2>
+  <div class="q" data-answers="20" data-mode="value">
+    <p class="qtext">Count in 5s. 5, 10, 15, what next?</p>
+    <ol class="ladder"><li>Each hop is 5 more.</li><li>What is 5 more than 15?</li></ol>
+    <ul class="wrong"><li data-if="16">That is 1 more. Hop 5 each time.</li><li data-if="25">That is too big. Hop 5 from 15.</li></ul>
+    <div class="solution"><p>15 and 5 more is 20.</p></div>
+  </div>
+  <div class="q" data-answers="14" data-mode="value">
+    <p class="qtext">Count in 2s. 8, 10, 12, what next?</p>
+    <ol class="ladder"><li>Each hop is 2 more.</li><li>What is 2 more than 12?</li></ol>
+    <ul class="wrong"><li data-if="13">That is 1 more. Hop 2 each time.</li><li data-if="16">That is too big. Hop 2 from 12.</li></ul>
+    <div class="solution"><p>12 and 2 more is 14.</p></div>
+  </div>
+  <div class="q" data-answers="60" data-mode="value">
+    <p class="qtext">Count in 10s. 30, 40, 50, what next?</p>
+    <ol class="ladder"><li>Each hop is 10 more.</li><li>What is 10 more than 50?</li></ol>
+    <ul class="wrong"><li data-if="51">That is 1 more. Hop 10 each time.</li><li data-if="55">That is 5 more. Hop 10 each time.</li></ul>
+    <div class="solution"><p>50 and 10 more is 60.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    <p class="qtext">Which one counts in 2s?</p>
+    <ul class="options">
+      <li data-correct>12, 14, 16, 18</li>
+      <li data-why="These hop 1 each time. Hop 2.">12, 13, 14, 15</li>
+    </ul>
+    <ol class="ladder"><li>How big is each hop?</li><li>Each hop is 2.</li></ol>
+    <div class="solution"><p>12, 14, 16, 18 hop 2 each time.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    <p class="qtext">Which one counts in 5s?</p>
+    <ul class="options">
+      <li data-correct>20, 25, 30, 35</li>
+      <li data-why="These hop 2 each time. Hop 5.">20, 22, 24, 26</li>
+    </ul>
+    <ol class="ladder"><li>How big is each hop?</li><li>Each hop is 5.</li></ol>
+    <div class="solution"><p>20, 25, 30, 35 hop 5 each time.</p></div>
+  </div>
+</section>
+
+<section class="ks1-step" data-step-label="What do you think?">
+  <h2>What do you think?</h2>
+  <div class="ks1-q" data-ks1-answer="claim" data-verdict="yes">
+    <p class="qtext">Count in 10s. Each number is 10 more.</p>
+    <ul class="ks1-examples"><li data-fits="true">10 + 10 = 20</li><li data-fits="true">20 + 10 = 30</li><li data-fits="true">30 + 10 = 40</li></ul>
+    <ul class="wrong"><li data-if="no">Look at each hop. It is 10 more.</li><li data-if="depends">Look at each hop. It is 10 more.</li></ul>
+    <ol class="ladder"><li>Try it with 10.</li><li>Tell the duck.</li></ol>
+    <div class="solution"><p>Each hop is 10 more.</p></div>
+  </div>
+  <div class="ks1-q" data-ks1-answer="claim" data-verdict="depends">
+    <p class="qtext">Count in 2s. You say a number more than 5.</p>
+    <ul class="ks1-examples"><li data-fits="false">The number 4</li><li data-fits="true">The number 8</li></ul>
+    <ul class="wrong"><li data-if="yes">Look at 4.</li><li data-if="no">Look at 8.</li></ul>
+    <ol class="ladder"><li>Count in 2s.</li><li>Tell the duck.</li></ol>
+    <div class="solution"><p>8 is more than 5. 4 is not.</p></div>
+  </div>
+</section>
+
+<section class="ks1-step" data-step-label="Sticker">
+  <h2>You did it!</h2>
+  <p class="say">Well done!</p>
+  <p class="say">You can hop in 2s, 5s and 10s.</p>
+</section>

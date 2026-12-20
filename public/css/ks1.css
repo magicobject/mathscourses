@@ -85,7 +85,7 @@ html[data-theme="dark"] .ks1-stage { background: #12263d; }
 .ks1 .ks1-stage-back:focus-visible { outline: 4px solid var(--ks1-ink); outline-offset: 2px; }
 .ks1-stage-title { font-size: 2rem; margin: 1rem 0 .5rem; color: var(--ks1-ink); }
 .ks1-preview-tag { font-size: 1.25rem; font-weight: 600; }
-.ks1-stars { display: flex; gap: .5rem; list-style: none; padding: 0; margin: .5rem 0 1rem; }
+.ks1-stars { display: flex; flex-wrap: wrap; gap: .25rem .5rem; list-style: none; padding: 0; margin: .5rem 0 1rem; }
 .ks1-star svg { width: 2.5rem; height: 2.5rem; display: block; stroke: var(--ks1-ink); stroke-width: 2.5; stroke-linejoin: round; }
 .ks1-star[data-state="todo"] svg polygon { fill: none; stroke-dasharray: 3 3; }
 .ks1-star[data-state="now"] svg polygon { fill: var(--ks1-tint, var(--y1-tint)); }
@@ -264,3 +264,23 @@ html.ks1-calm .ks1-sparkle { display: none; }
 .ks1-q .q-feedback, .ks1-q .q-feedback.ok, .ks1-q .q-feedback.oops, .ks1-q .q-feedback.nearly { color: var(--ks1-ink); font-weight: 700; min-height: 2.4rem; }
 .ks1-q .q-feedback.oops::before { content: "\2192\00a0"; }
 .ks1-q .q-feedback.nearly::before { content: "\2192\00a0"; }
+
+/* Counting pictures (src/book/ks1/figures.mjs): thick ink outline, the shape tells the kind, never colour alone. */
+.ks1-objects { max-width: 22rem; width: 100%; height: auto; display: block; margin: .5rem 0; }
+.ks1-obj { stroke: var(--ks1-ink); stroke-width: 3; stroke-linejoin: round; }
+.ks1-obj-apple { fill: #f4a3a3; }
+.ks1-obj-star { fill: #f6d86b; }
+.ks1-obj-bird { fill: #9fd3f2; }
+.ks1-obj-counter { fill: var(--y1); }
+.ks1-obj-bird-head { fill: #9fd3f2; stroke: var(--ks1-ink); stroke-width: 3; }
+.ks1-obj-beak { fill: #f6d86b; stroke: var(--ks1-ink); stroke-width: 2; stroke-linejoin: round; }
+.ks1-obj-eye { fill: var(--ks1-ink); }
+.ks1-obj-stem { stroke: var(--ks1-ink); stroke-width: 3; stroke-linecap: round; }
+.ks1-obj-leaf { fill: #8fd48f; stroke: var(--ks1-ink); stroke-width: 2; }
+.ks1-wip-line { display: inline-block; margin: 0 0 .5rem; padding: 0 .75rem; border: 2px dashed var(--ks1-ink); border-radius: 999px; font-size: 1rem; }
+.ks1-wip strong { font-size: 1.25rem; }
+@media (max-width: 400px) {
+  .ks1 .q { padding: 12px 0; }
+  .ks1 .ks1-step { padding-left: 8px; padding-right: 8px; }
+  .ks1 .ks1-tf-grid { gap: 1px; }
+}

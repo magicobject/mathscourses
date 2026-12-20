@@ -1,0 +1,121 @@
+<section class="ks1-step" data-step-label="Hook">
+  <h2>Pip has some apples</h2>
+  {objects:apple:8}
+  <p class="say">Pip has 8 apples.</p>
+  <p class="say">Pip gives 3 apples away.</p>
+  <p class="say">How many apples are left?</p>
+</section>
+
+<section class="ks1-step" data-step-label="Play first">
+  <h2>Play with counters</h2>
+  <div class="manip" data-manip="ten-frame" data-start="10">
+    <p class="manip-fallback">A ten frame has ten places in two rows of five. All ten places have a counter. With scripts on, you can tap a place to take a counter off.</p>
+  </div>
+  <p class="say">Tap the frame. Take counters off.</p>
+  <p class="say">Count the counters that are left.</p>
+  <div class="manip" data-manip="number-line" data-min="0" data-max="20" data-start="12" data-jump="1">
+    <p class="manip-fallback">A number line goes from 0 to 20. The hopper starts at 12. With scripts on, you can tap a number, or hop on and back.</p>
+  </div>
+  <p class="say">Hop back. Look at the number.</p>
+  <p class="say">Is the number more or less?</p>
+</section>
+
+<section class="ks1-step" data-step-label="Look">
+  <h2>Look and think</h2>
+  {objects:bird:7}
+  <p class="say">Look at the birds.</p>
+  <p class="say">2 birds go home.</p>
+  <p class="say">Is it more or less now?</p>
+</section>
+
+<section class="ks1-step" data-step-label="Pip shows you">
+  <h2>Pip shows you</h2>
+  {objects:counter:9}
+  <p class="say">Pip has 9 counters.</p>
+  <p class="say">Pip takes away 4.</p>
+  <p class="say">Count the counters that are left.</p>
+  <p class="say">9 &minus; 4 = 5</p>
+  <p class="say">Say 9 minus 4 equals 5.</p>
+  <p class="say">You can hop back to take away.</p>
+</section>
+
+<section class="ks1-step" data-step-label="Try it">
+  <h2>Try it</h2>
+  <div class="q" data-answers="4" data-mode="value">
+    <p class="qtext">There are 6 stars. Take away 2. How many are left?</p>
+    {objects:star:6:hide}
+    <ol class="ladder"><li>Take away 2 stars.</li><li>Count the stars that are left.</li></ol>
+    <ul class="wrong"><li data-if="8">That is more. Take away makes less.</li><li data-if="5">Count again. Take away 2 stars.</li></ul>
+    <div class="solution"><p>6 &minus; 2 = 4. There are 4 stars left.</p></div>
+  </div>
+  <div class="q" data-answers="11" data-mode="value">
+    <p class="qtext">What is 14 &minus; 3?</p>
+    <ol class="ladder"><li>Use the hops. Start at 14.</li><li>Hop back 3.</li></ol>
+    <ul class="wrong"><li data-if="17">That is more. Take away makes less.</li><li data-if="10">Hop back 3. Not 4.</li></ul>
+    <div class="solution"><p>14, 13, 12, 11. So 14 &minus; 3 = 11.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    <p class="qtext">Which is 12 &minus; 5?</p>
+    <ul class="options">
+      <li data-correct>7</li>
+      <li data-why="That is more. Take away makes less.">17</li>
+      <li data-why="Count back 5 from 12 again.">6</li>
+    </ul>
+    <ol class="ladder"><li>Start at 12.</li><li>Count back 5.</li></ol>
+    <div class="solution"><p>12 &minus; 5 = 7.</p></div>
+  </div>
+  <div class="q" data-answers="5" data-mode="value">
+    <p class="qtext">There are 5 birds. Take away 0. How many are left?</p>
+    {objects:bird:5:hide}
+    <ol class="ladder"><li>Take away 0 birds.</li><li>Do any birds go?</li></ol>
+    <ul class="wrong"><li data-if="0">0 is how many you take away. Count what is left.</li><li data-if="4">Take away 0. No birds go.</li></ul>
+    <div class="solution"><p>5 &minus; 0 = 5. No birds go, so 5 are left.</p></div>
+  </div>
+  <div class="q" data-answers="0" data-mode="value">
+    <p class="qtext">What is 15 &minus; 15?</p>
+    <ol class="ladder"><li>Take away all 15.</li><li>What is left?</li></ol>
+    <ul class="wrong"><li data-if="15">Take away all 15. What is left?</li><li data-if="1">Count back 15. Where do you stop?</li></ul>
+    <div class="solution"><p>15 &minus; 15 = 0. No counters are left.</p></div>
+  </div>
+  <div class="q" data-answers="13" data-mode="value">
+    <p class="qtext">What is 20 &minus; 7?</p>
+    <ol class="ladder"><li>Use the hops. Start at 20.</li><li>Hop back 7.</li></ol>
+    <ul class="wrong"><li data-if="14">Hop back 7. Not 6.</li><li data-if="12">Hop back 7. Not 8.</li></ul>
+    <div class="solution"><p>20 &minus; 7 = 13.</p></div>
+  </div>
+</section>
+
+<section class="ks1-step" data-step-label="What do you think?">
+  <h2>What do you think?</h2>
+  <div class="ks1-q" data-ks1-answer="claim" data-verdict="depends">
+    <p class="qtext">Take away makes a number less.</p>
+    <ul class="ks1-examples"><li data-fits="true">9 &minus; 3 = 6</li><li data-fits="false">9 &minus; 0 = 9</li></ul>
+    <ol class="ladder"><li>Try it with 9 &minus; 3.</li><li>Try it with 0.</li></ol>
+    <ul class="wrong"><li data-if="yes">Look at 9 &minus; 0.</li><li data-if="no">Look at 9 &minus; 3.</li></ul>
+    <div class="solution"><p>9 &minus; 3 is less than 9. 9 &minus; 0 is the same.</p></div>
+  </div>
+  <div class="ks1-q" data-ks1-answer="claim" data-verdict="yes">
+    <p class="qtext">Take away 0 and the number is the same.</p>
+    <ul class="ks1-examples"><li data-fits="true">4 &minus; 0 = 4</li><li data-fits="true">11 &minus; 0 = 11</li><li data-fits="true">20 &minus; 0 = 20</li></ul>
+    <ol class="ladder"><li>Try it with 4.</li><li>Tell the duck.</li></ol>
+    <div class="solution"><p>4 &minus; 0 is 4. It is the same.</p></div>
+  </div>
+</section>
+
+<section class="ks1-step" data-step-label="Find every one">
+  <h2>Find every one</h2>
+  <div class="ks1-q" data-ks1-answer="property" data-reads="first,second" data-rule="sum:5" data-find="all">
+    <p class="qtext">Put 5 counters in 2 parts. Find every one.</p>
+    <div class="manip" data-manip="part-whole" data-whole="5" data-start="2">
+      <p class="manip-fallback">A whole of 5 is split into two parts. Part 1 is 2 and part 2 is 3. With scripts on, you can move one to the other part.</p>
+    </div>
+    <ol class="ladder"><li>Move one to a part.</li><li>Start with 0 and 5.</li><li>Tell the duck.</li></ol>
+    <div class="solution"><p>Take a part away. A part is left.</p></div>
+  </div>
+</section>
+
+<section class="ks1-step" data-step-label="Sticker">
+  <h2>You did it!</h2>
+  <p class="say">Well done!</p>
+  <p class="say">You can take away with Pip.</p>
+</section>
