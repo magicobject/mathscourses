@@ -1,0 +1,492 @@
+<main class="book strand-be-step" data-calc="scientific" data-book-page="topic" data-topic="step-curve-families">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">The STEP toolkit &middot; Part 4</span>
+      <h1>Curve sketching and families of curves</h1>
+      <p class="lead">A family of curves has a letter in its equation, and the question asks what happens as that letter changes: how many solutions are there, when does a line touch the curve, where is the lowest point? The sketch does most of the work. Draw the curve once, slide a line across it, and count. Where a sketch is too close to call, the discriminant decides. And the flip: given a sketch, write down the equation. Every typed answer here is a whole number.</p>
+      <p class="where-use"><b>Where you will use this:</b> in STEP-style questions that ask for the number of solutions, or the value of a parameter, from a sketch. Do these as short daily drills.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Beyond A-level Course</a> <span aria-hidden="true">/</span> <span>Curve sketching and families of curves</span></nav>
+    {page-facts}
+    {/page-facts}
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">How many different real roots does {m:x^2-6*x+9=0} have? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Factorise it.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">The equation factorises as {m:(x-3)^2=0}, so the two roots are the same number.</li>
+      </ul>
+      <div class="solution"><p>{m:(x-3)^2=0} gives only {m:x=3}. The parabola touches the axis there.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">If {m:y=2*(x-1)*(x-3)}, what is {m:y} when {m:x=0}? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Put {m:x=0} in each bracket.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">Zero is not a root of this curve. The roots are 1 and 3.</li>
+      </ul>
+      <div class="solution"><p>{m:2*(-1)*(-3)=6}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Slide a line across the curve</h2>
+    <p><b>An example first.</b> How many real solutions does {m:x^2-4*x=k} have? Sketch {m:y=x^2-4*x}, a parabola with its lowest point at height {m:-4}. Now draw the horizontal line {m:y=k} and slide it up from far below. Below {m:y=-4} it misses the curve: no solutions. At {m:y=-4} it touches once. Above, it crosses twice. So the equation has two different solutions exactly when {m:k>-4}. The letter {m:k} is a parameter, and the curves {m:y=x^2-4*x-k} form a {term:family-of-curves}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> to count solutions of {m:f(x)=k}, sketch {m:y=f(x)} and slide the line {m:y=k}.</p>
+      <ul class="tick">
+        <li>The turning points of the curve are where the count changes.</li>
+        <li>At a turning value the line touches, and the count drops (a repeated root).</li>
+        <li>Read off the values of {m:k} that give the count you want, then count the whole numbers.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a parabola</h3>
+      <p>For how many whole numbers {m:k} from {m:-5} to 5 does {m:x^2-4*x=k} have two different real roots?</p>
+      <ol class="steps"><li>The lowest point is at {m:y=-4}, so two roots need {m:k>-4}.</li><li>The whole numbers are {m:-3} up to 5.</li></ol>
+      <p>There are 9 values.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a cubic</h3>
+      <p>For how many whole numbers {m:k} does {m:x^3-3*x=k} have exactly three different real roots?</p>
+      <ol class="steps"><li>The turning points are at {m:x=-1} (height 2) and {m:x=1} (height {m:-2}).</li><li>Three roots need {m:k>-2} and {m:k<2}, so {m:k} is {m:-1}, 0 or 1.</li></ol>
+      <p>There are 3 values.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>For how many whole numbers {m:k} from {m:-10} to 2 does {m:x^2-6*x=k} have two different real roots?</p>
+      <ol class="steps"><li>The lowest point is at {m:y=-}<span class="blank" data-answers="9">___</span>.</li><li>Two roots need {m:k>-9}, so {m:k} runs from {m:-8} up to 2: <span class="blank" data-answers="11">___</span> values.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:x^2-6*x=(x-3)^2-9}, so the lowest point is at height {m:-9}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: counting solutions</h2>
+    <div class="q" data-answers="25" data-mode="value">
+      <p class="qtext">For how many whole numbers {m:k} from {m:-30} to 0 does {m:x^2-10*x=k} have two different real roots? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The lowest point is at {m:y=-25}.</li></ol>
+      <ul class="wrong">
+        <li data-if="26">That includes {m:k=-25}, where the line only touches the curve and there is only one root.</li>
+      </ul>
+      <div class="solution"><p>Two roots need {m:k>-25}, so {m:k} runs from {m:-24} up to 0: 25 values.</p></div>
+    </div>
+    <div class="q" data-answers="31" data-mode="value">
+      <p class="qtext">For how many whole numbers {m:k} from {m:-20} to 20 does {m:x^3-12*x=k} have exactly three different real roots? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The turning points are at {m:x=-2} and {m:x=2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="33">That includes {m:k=16} and {m:k=-16}, where the line touches a turning point and there are only two different roots.</li>
+      </ul>
+      <div class="solution"><p>The turning heights are 16 and {m:-16}. Three roots need {m:k>-16} and {m:k<16}: from {m:-15} to 15, 31 values.</p></div>
+    </div>
+    <div class="q" data-answers="15" data-mode="value">
+      <p class="qtext">For how many whole numbers {m:k} from {m:-20} to 5 does {m:x^4-8*x^2=k} have exactly four different real roots? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The curve is W-shaped, with its lowest points at {m:x=-2} and {m:x=2}, and a peak at {m:x=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="17">That includes {m:k=-16} and {m:k=0}, where the line touches a turning point, so there are fewer than four different roots.</li>
+      </ul>
+      <div class="solution"><p>The lowest height is {m:-16} and the peak is 0. Four roots need {m:k>-16} and {m:k<0}: from {m:-15} to {m:-1}, 15 values.</p></div>
+    </div>
+    <div class="q" data-answers="107" data-mode="value">
+      <p class="qtext">For how many whole numbers {m:k} from {m:-100} to 40 does {m:x^3-3*x^2-24*x=k} have exactly three different real roots? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The turning points are at {m:x=-2} and {m:x=4}. Find the height of the curve at each.</li></ol>
+      <ul class="wrong">
+        <li data-if="109">That counts the two turning heights themselves, where the line touches and there are only two different roots.</li>
+      </ul>
+      <div class="solution"><p>The turning heights are 28 and {m:-80}. Three roots need {m:k>-80} and {m:k<28}: from {m:-79} to 27, 107 values.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">How do you count the solutions of {m:f(x)=k} for different {m:k}?</p>
+      <ul class="options">
+        <li data-correct>Sketch {m:y=f(x)}, slide the line {m:y=k} across it, and count the crossings</li>
+        <li data-why="Setting k equal to 0 only counts the roots of f, which is one value of k, not all of them.">Put {m:k=0} and count the roots of {m:f(x)=0}</li>
+        <li data-why="Rearranging for x in terms of k is usually not possible for a cubic or higher, and the sketch is quicker.">Solve for {m:x} in terms of {m:k} every time</li>
+      </ul>
+      <ol class="ladder"><li>Think of the line as a ruler.</li></ol>
+      <div class="solution"><p>Each crossing is a solution.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. When a line touches a curve at one point</h2>
+    <p><b>An example first.</b> For which positive {m:k} does the line {m:y=k*x} touch the parabola {m:y=x^2+9}? Put the line into the curve: {m:k*x=x^2+9}, so {m:x^2-k*x+9=0}. The line touches when this has a repeated root, which is the {term:tangency-condition}: the discriminant is 0. Here {m:k^2-36=0}, so {m:k=6}. The sketch tells you there is such a line; the discriminant finds it.</p>
+    <div class="key">
+      <p><b>Key idea:</b> put the line into the curve to get a quadratic, then use its discriminant {m:b^2-4*a*c}.</p>
+      <ul class="tick">
+        <li>Discriminant positive: the line crosses at two points.</li>
+        <li>Discriminant zero: the line touches at one point.</li>
+        <li>Discriminant negative: the line misses the curve.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a line through the origin</h3>
+      <p>For which positive {m:k} does {m:y=k*x} touch {m:y=x^2+16}?</p>
+      <ol class="steps"><li>{m:x^2-k*x+16=0}, so the discriminant is {m:k^2-64}.</li><li>{m:k^2=64}, so {m:k=8}.</li></ol>
+      <p>The value is 8, and the touching point is at {m:x=4}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a line with a changing height</h3>
+      <p>For which {m:c} does {m:y=2*x+c} touch {m:y=x^2+4}?</p>
+      <ol class="steps"><li>{m:2*x+c=x^2+4}, so {m:x^2-2*x+(4-c)=0}.</li><li>The discriminant is {m:4-4*(4-c)=4*c-12}, which is 0 when {m:c=3}.</li></ol>
+      <p>The value is 3.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>For which positive {m:k} does {m:y=k*x} touch {m:y=x^2+25}?</p>
+      <ol class="steps"><li>{m:x^2-k*x+25=0}, so the discriminant is {m:k^2-}<span class="blank" data-answers="100">___</span>.</li><li>{m:k^2=100}, so {m:k=}<span class="blank" data-answers="10">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>Then {m:x^2-10*x+25=(x-5)^2}, a repeated root.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: tangents</h2>
+    <div class="q" data-answers="14" data-mode="value">
+      <p class="qtext">For which positive {m:k} does {m:y=k*x} touch {m:y=x^2+49}? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Put the line in and set the discriminant to 0.</li></ol>
+      <ul class="wrong">
+        <li data-if="196">That is {m:k^2}. The question asks for {m:k}.</li>
+        <li data-if="7">That is {m:sqrt(49)}. The discriminant is {m:k^2-4*49}.</li>
+      </ul>
+      <div class="solution"><p>{m:x^2-k*x+49=0} has discriminant {m:k^2-196}, so {m:k=14}.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">For which {m:c} does {m:y=6*x+c} touch {m:y=x^2+10}? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>{m:x^2-6*x+(10-c)=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">That is the constant of the parabola. It is not {m:c}.</li>
+        <li data-if="9">That is the square of half the slope, which ignores the 10 in the parabola.</li>
+      </ul>
+      <div class="solution"><p>The discriminant is {m:36-4*(10-c)=4*c-4}, which is 0 when {m:c=1}.</p></div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">For how many whole numbers {m:k} from 1 to 25 does {m:y=k*x} cross {m:y=x^2+81} at two different points? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Two points need a positive discriminant.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">That includes {m:k=18}, where the line only touches.</li>
+        <li data-if="25">That counts every value from 1 to 25. Small values of {m:k} miss the parabola.</li>
+      </ul>
+      <div class="solution"><p>The discriminant is {m:k^2-324}, positive when {m:k>18}, so {m:k=19} to 25: 7 values.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">For how many whole numbers {m:c} from {m:-5} to 5 does {m:y=2*x+c} cross {m:y=x^2} at two different points? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>{m:x^2-2*x-c=0} needs a positive discriminant.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">That includes {m:c=-1}, where the line only touches.</li>
+      </ul>
+      <div class="solution"><p>The discriminant is {m:4+4*c}, which is positive when {m:c>-1}: {m:c=0} to 5, 6 values.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">What does a discriminant of 0 mean for a line and a parabola?</p>
+      <ul class="options">
+        <li data-correct>The line touches the parabola at one point</li>
+        <li data-why="A line that misses the parabola gives a negative discriminant.">The line misses the parabola</li>
+        <li data-why="A line that crosses at two points gives a positive discriminant.">The line crosses the parabola at two points</li>
+      </ul>
+      <ol class="ladder"><li>A repeated root is one point.</li></ol>
+      <div class="solution"><p>The quadratic has one repeated root, so one point of contact.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Graphs with modulus signs</h2>
+    <p><b>An example first.</b> How many solutions does {m:abs(x-3)+abs(x+1)=k} have? The left side is the total distance from {m:x} to the points 3 and {m:-1}. A graph of this kind is a {term:distance-sum-graph}. Between {m:-1} and 3 the total is always 4 (the gap between the points). Outside, it grows by 1 for each step away. So the graph has a flat bottom at height 4, and slopes of 1 and {m:-1} on each side. The line {m:y=k} meets it twice when {m:k>4}, never when {m:k<4}, and along the whole flat bottom when {m:k=4}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> {m:abs(x-a)+abs(x-b)} is a flat-bottomed V, whose lowest value is the distance between {m:a} and {m:b}.</p>
+      <ul class="tick">
+        <li>A single {m:abs(x-a)} is a V with its point at {m:x=a}.</li>
+        <li>A line {m:y=k} above the lowest value meets the graph twice.</li>
+        <li>A line at the lowest value meets the flat bottom everywhere along it.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: counting values of k</h3>
+      <p>For how many whole numbers {m:k} from 0 to 10 does {m:abs(x-3)+abs(x+1)=k} have exactly two solutions?</p>
+      <ol class="steps"><li>The lowest value is 4, so two solutions need {m:k>4}.</li><li>{m:k=5} to 10.</li></ol>
+      <p>There are 6 values.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: one modulus</h3>
+      <p>For how many whole numbers {m:k} from {m:-3} to 3 does {m:abs(x-2)=k} have exactly two solutions?</p>
+      <ol class="steps"><li>The V has its point at height 0, so two solutions need {m:k>0}.</li></ol>
+      <p>{m:k=1}, 2 or 3: 3 values.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>For how many whole numbers {m:k} from 0 to 12 does {m:abs(x-1)+abs(x-7)=k} have exactly two solutions?</p>
+      <ol class="steps"><li>The lowest value is the distance from 1 to 7, which is <span class="blank" data-answers="6">___</span>.</li><li>Two solutions need {m:k>6}: {m:k=7} to 12, so <span class="blank" data-answers="6">___</span> values.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>At {m:k=6} every {m:x} from 1 to 7 is a solution, which is not exactly two.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: modulus graphs</h2>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">For how many whole numbers {m:k} from 0 to 15 does {m:abs(x-2)+abs(x+4)=k} have exactly two solutions? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The lowest value is the distance between 2 and {m:-4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">That includes {m:k=6}, the flat bottom, where every {m:x} from {m:-4} to 2 is a solution.</li>
+      </ul>
+      <div class="solution"><p>The lowest value is 6, so {m:k=7} to 15: 9 values.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">For which {m:k} does {m:abs(x)+abs(x-8)=k} have infinitely many solutions? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Infinitely many solutions happen along the flat bottom.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That is the middle of the flat bottom, an {m:x} value. The question asks for the height {m:k}.</li>
+      </ul>
+      <div class="solution"><p>The flat bottom is at height 8, the distance from 0 to 8.</p></div>
+    </div>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">What is the smallest value of {m:abs(x)+abs(x-4)+abs(x-10)}? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>With three points, the smallest total is at the middle one.</li></ol>
+      <ul class="wrong">
+        <li data-if="14">That is the value at {m:x=0}, not the smallest.</li>
+        <li data-if="16">That is the value at {m:x=10}, not the smallest.</li>
+      </ul>
+      <div class="solution"><p>At {m:x=4}: {m:4+0+6=10}.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">For how many whole numbers {m:k} from 0 to 14 does {m:abs(x-2)+abs(x+7)=k} have exactly two solutions? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The lowest value is the distance between 2 and {m:-7}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That includes {m:k=9}, the flat bottom.</li>
+      </ul>
+      <div class="solution"><p>The lowest value is 9, so {m:k=10} to 14: 5 values.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">What does the graph of {m:abs(x-a)+abs(x-b)} look like?</p>
+      <ul class="options">
+        <li data-correct>A flat bottom between {m:a} and {m:b}, rising with slope 1 either side</li>
+        <li data-why="A single V is the graph of one modulus. Adding a second one flattens the bottom.">A single V with its point at {m:x=a}</li>
+        <li data-why="The graph has a flat bottom and straight sloping sides, so it is not a parabola.">A parabola</li>
+      </ul>
+      <ol class="ladder"><li>Between {m:a} and {m:b} the two distances add to a constant.</li></ol>
+      <div class="solution"><p>The constant is the distance from {m:a} to {m:b}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the sketch to the equation</h2>
+    <p>So far the equation came first. Flip it: you are told the roots and one more point, and you write the equation. Use the roots to write the factors, put {m:a} in front, then use the extra point to find {m:a}.</p>
+    <div class="worked">
+      <h3>Worked example: roots and a point</h3>
+      <p>A parabola has roots at 1 and 5 and passes through the point where {m:x=0} and {m:y=10}. Find its equation, and its height at {m:x=6}.</p>
+      <ol class="steps"><li>{m:y=a*(x-1)*(x-5)}. At {m:x=0}: {m:5*a=10}, so {m:a=2}.</li><li>At {m:x=6}: {m:2*5*1=10}.</li></ol>
+      <p>{m:y=2*(x-1)*(x-5)}, and the height at {m:x=6} is 10.</p>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">A cubic has roots at 1, 2 and 3 and passes through the point where {m:x=0} and {m:y=-12}. Find its height at {m:x=4}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>{m:y=a*(x-1)*(x-2)*(x-3)}. Use {m:x=0} to find {m:a}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That takes {m:a=1}. At {m:x=0} the product of the brackets is {m:-6}, so {m:a=2}.</li>
+      </ul>
+      <div class="solution"><p>{m:-6*a=-12}, so {m:a=2}. At {m:x=4}: {m:2*3*2*1=12}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A cubic touches the {m:x}-axis at {m:x=2} and crosses it at {m:x=-1}. Which equation could it be?</p>
+      <ul class="options">
+        <li data-correct>{m:y=a*(x-2)^2*(x+1)}</li>
+        <li data-why="This touches at x equals minus 1 and crosses at 2, which is the other way round.">{m:y=a*(x-2)*(x+1)^2}</li>
+        <li data-why="Without a repeated factor the curve crosses at 2 instead of touching, and this is only a quadratic.">{m:y=a*(x-2)*(x+1)}</li>
+      </ul>
+      <ol class="ladder"><li>A touching root is a squared factor.</li></ol>
+      <div class="solution"><p>The squared factor is at the root where the curve touches the axis.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p class="intro">Each question gives someone&rsquo;s working. Choose what is wrong with it.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext">Ana says: &ldquo;{m:x^2+2*x=k} has two different roots for {m:k>=-1}.&rdquo; What is wrong?</p>
+      <ul class="options">
+        <li data-correct>At {m:k=-1} the line only touches the lowest point, so there is one root; it should be {m:k>-1}</li>
+        <li data-why="The lowest point of the parabola is at height minus 1, so the boundary is correct; only the equals sign is wrong.">The lowest point is not at height {m:-1}</li>
+        <li data-why="Two roots occur for every k above minus 1, including small and negative k, not only large ones.">There are two roots only for large {m:k}</li>
+      </ul>
+      <ol class="ladder"><li>What does the line {m:y=-1} do at the lowest point?</li></ol>
+      <div class="solution"><p>{m:x^2+2*x+1=0} gives {m:x=-1} only.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Ben says: &ldquo;{m:y=k*x} touches {m:y=x^2+81} when {m:k=81}.&rdquo; What is wrong?</p>
+      <ul class="options">
+        <li data-correct>The discriminant of {m:x^2-k*x+81} is {m:k^2-324}, so {m:k=18}</li>
+        <li data-why="The constant 81 appears in the discriminant as 4 times 81, which is 324, not 81.">The discriminant should use 9 directly</li>
+        <li data-why="The line and the curve do touch for some k, so the claim of no solution is wrong.">There is no such {m:k}</li>
+      </ul>
+      <ol class="ladder"><li>Put {m:k=81} in and look at the discriminant.</li></ol>
+      <div class="solution"><p>For {m:k=81}: {m:6561-324>0}, so the line crosses twice.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Cara says: &ldquo;{m:abs(x-1)+abs(x-5)=3} has two solutions.&rdquo; What is wrong?</p>
+      <ul class="options">
+        <li data-correct>The lowest value of the left side is 4, so a value of 3 has no solutions</li>
+        <li data-why="The left side is at least 4 everywhere, so it never equals 3 at any x, let alone at infinitely many.">It has infinitely many solutions</li>
+        <li data-why="The graph is not a single V, and 3 is below the flat bottom, so there is no crossing at all.">It has exactly one solution</li>
+      </ul>
+      <ol class="ladder"><li>What is the distance between 1 and 5?</li></ol>
+      <div class="solution"><p>The sum of the two distances is at least 4.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="16" data-mode="value">
+      <p class="qtext">For how many whole numbers {m:k} from {m:-20} to 0 does {m:x^2-8*x=k} have two different real roots? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The lowest point is at {m:y=-16}.</li></ol>
+      <ul class="wrong">
+        <li data-if="17">That includes {m:k=-16}, where the line only touches the lowest point.</li>
+        <li data-if="15">That leaves out {m:k=0}, which still gives two roots.</li>
+      </ul>
+      <div class="solution"><p>{m:k>-16}, so {m:k} runs from {m:-15} up to 0: 16 values.</p></div>
+    </div>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">For which positive {m:k} does {m:y=k*x} touch {m:y=x^2+36}? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The discriminant is {m:k^2-4*36}.</li></ol>
+      <ul class="wrong">
+        <li data-if="36">That is the constant term, not the value of {m:k}.</li>
+        <li data-if="6">That is {m:sqrt(36)}. The discriminant has {m:4*36}, not {m:36}.</li>
+      </ul>
+      <div class="solution"><p>{m:k^2=144}, so {m:k=12}.</p></div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">For how many whole numbers {m:k} from 0 to 14 does {m:abs(x-1)+abs(x+6)=k} have exactly two solutions? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The lowest value is the distance from {m:-6} to 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">That includes {m:k=7}, the flat bottom.</li>
+      </ul>
+      <div class="solution"><p>The lowest value is 7, so {m:k=8} to 14: 7 values.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="intro">Write your own answer on paper first when a question says so. Then open the mark scheme and mark yourself honestly. No calculator.</p>
+    <h3>Question 1 (6 marks)</h3>
+    <div class="q" data-answers="255" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] For how many whole numbers {m:k} from {m:-300} to 300 does {m:x^3-48*x=k} have exactly three different real roots? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The turning points are at {m:x=-4} and {m:x=4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="257">That counts both turning heights, where the line only touches the curve.</li>
+      </ul>
+      <div class="solution">
+        <p>The turning heights are 128 and {m:-128}. Three roots need {m:k>-128} and {m:k<128}: from {m:-127} to 127, 255 values.</p>
+        <ul class="markscheme"><li><b>M1</b> for the turning heights 128 and {m:-128}</li><li><b>A1</b> for 255</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="16" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] For which positive {m:k} does {m:y=k*x} touch {m:y=x^2+64}? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The discriminant is {m:k^2-4*64}.</li></ol>
+      <ul class="wrong">
+        <li data-if="64">That is the constant term, not the value of {m:k}.</li>
+        <li data-if="8">That is {m:sqrt(64)}. The discriminant has {m:4*64}, not {m:64}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:k^2=256}, so {m:k=16}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:x^2-k*x+64=0} with discriminant 0</li><li><b>A1</b> for 16</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Show that the line {m:y=k*x} touches the parabola {m:y=x^2+c} when {m:k^2=4*c}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Put the line into the curve and use the discriminant.</li></ol>
+      <div class="solution">
+        <p>Where they meet, {m:k*x=x^2+c}, so {m:x^2-k*x+c=0}. The line touches when this has a repeated root, so the discriminant {m:k^2-4*c=0}, which gives {m:k^2=4*c}.</p>
+        <ul class="markscheme"><li><b>B1</b> for forming {m:x^2-k*x+c=0}</li><li><b>B1</b> for the discriminant equal to 0, giving {m:k^2=4*c}</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (4 marks)</h3>
+    <div class="q" data-answers="13" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] For how many whole numbers {m:k} from 0 to 20 does {m:abs(x-2)+abs(x-9)=k} have exactly two solutions? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The lowest value is the distance between 2 and 9.</li></ol>
+      <ul class="wrong">
+        <li data-if="14">That includes {m:k=7}, the flat bottom.</li>
+      </ul>
+      <div class="solution">
+        <p>The lowest value is 7, so {m:k=8} to 20: 13 values.</p>
+        <ul class="markscheme"><li><b>M1</b> for the lowest value 7</li><li><b>A1</b> for 13</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="10" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] A parabola has roots at 2 and 6 and passes through the point where {m:x=0} and {m:y=24}. Find its height at {m:x=7}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>{m:y=a*(x-2)*(x-6)}. Use {m:x=0} to find {m:a}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That takes {m:a=1}. At {m:x=0} the brackets give 12, so {m:a=2}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:12*a=24}, so {m:a=2}. At {m:x=7}: {m:2*5*1=10}.</p>
+        <ul class="markscheme"><li><b>M1</b> for finding {m:a=2}</li><li><b>A1</b> for 10</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why sliding a line works.</b> A solution of {m:f(x)=k} is a point where the line {m:y=k} meets the curve, so the number of solutions is the number of crossings.</li>
+      <li><b>Why turning heights are the boundaries.</b> The count of crossings only changes when the line passes a turning point of the curve (or, for a modulus graph, a corner or the flat bottom).</li>
+      <li><b>Why the discriminant finds tangents.</b> A line that touches meets the curve in one repeated point, and a quadratic has a repeated root exactly when its discriminant is 0.</li>
+      <li><b>Why the modulus sum has a flat bottom.</b> Between the two points, moving right gets closer to one and further from the other by the same amount.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Counting the touching value as two solutions, or as none.</li>
+      <li>Forgetting that the discriminant has {m:4*a*c}, not {m:a*c}.</li>
+      <li>Counting the boundary values of {m:k} when the inequality is strict.</li>
+      <li>Reading the middle of the flat bottom as its height.</li>
+      <li>Leaving out {m:a} when writing an equation from its roots.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="step-curve-families">
+      <li><label><input type="checkbox"> count solutions of {m:f(x)=k} by sliding a line over a sketch</label></li>
+      <li><label><input type="checkbox"> find the turning heights and use them as boundaries</label></li>
+      <li><label><input type="checkbox"> find when a line touches a curve using the discriminant</label></li>
+      <li><label><input type="checkbox"> sketch a sum of two modulus graphs and find its lowest value</label></li>
+      <li><label><input type="checkbox"> write an equation from its roots and one extra point</label></li>
+      <li><label><input type="checkbox"> say why a touching line gives a repeated root</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the map</a></p>
+  </div>
+</section>
+</main>
