@@ -66,13 +66,13 @@
     <div class="worked">
       <h3>Worked example: the sum of the first n positive integers</h3>
       <p>Find a rule for 1 + 2 + 3 + &hellip; + {m:n}, and use it for {m:n=100}.</p>
-      <ol class="steps"><li>Small cases: the sums for {m:n=1,2,3,4,5} are 1, 3, 6, 10, 15.</li><li>These are the same numbers as the handshake totals, one place along: the sum for {m:n} equals the handshakes among {m:n+1} people, which is {m:frac(n*(n+1), 2)}.</li><li>Test the guess on a case not yet used: for {m:n=6}, the sum is {m:1+2+3+4+5+6=21} and {m:frac(6*7, 2)=21}.</li><li>For {m:n=100}: {m:frac(100*101, 2)=5050}.</li></ol>
+      <ol class="steps"><li>Small cases: the sums for {m:n=1,2,3,4,5} are 1, 3, 6, 10, 15.</li><li>These are the same numbers as the handshake totals, one place along: the sum for {m:n} equals the handshakes among {m:n+1} people, which is {m:frac(n(n+1), 2)}.</li><li>Test the guess on a case not yet used: for {m:n=6}, the sum is {m:1+2+3+4+5+6=21} and {m:frac(6*7, 2)=21}.</li><li>For {m:n=100}: {m:frac(100*101, 2)=5050}.</li></ol>
       <p>The answer is 5050. Step 3 matters: the rule was found from five cases, and the sixth case checks it.</p>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>Find the sum of the first 10 even numbers: 2 + 4 + 6 + &hellip; + 20.</p>
-      <ol class="steps"><li>Small cases: the sums of the first 1, 2, 3, 4 even numbers are 2, 6, 12 and 20. The sum of the first 5 even numbers is {m:20+10=}<span class="blank" data-answers="30">___</span>.</li><li>The totals are 1 &times; 2, 2 &times; 3, 3 &times; 4, 4 &times; 5, so the sum of the first {m:n} even numbers looks like {m:n*(n+1)}. For {m:n=10} this is {m:10*11=}<span class="blank" data-answers="110">___</span>.</li></ol>
+      <ol class="steps"><li>Small cases: the sums of the first 1, 2, 3, 4 even numbers are 2, 6, 12 and 20. The sum of the first 5 even numbers is {m:20+10=}<span class="blank" data-answers="30">___</span>.</li><li>The totals are 1 &times; 2, 2 &times; 3, 3 &times; 4, 4 &times; 5, so the sum of the first {m:n} even numbers looks like {m:n(n+1)}. For {m:n=10} this is {m:10*11=}<span class="blank" data-answers="110">___</span>.</li></ol>
       <details class="check-line"><summary>Check my answer</summary><p>The sum is 110. Check it another way: the even numbers are twice the numbers 1 to 10, and {m:2*55=110}, because 1 + 2 + &hellip; + 10 is 55.</p></details>
     </div>
   </div>
@@ -105,7 +105,7 @@
         <li data-if="225">That is the sum of the first 15 <em>odd</em> numbers. The sum of the first 15 even numbers is 15 more.</li>
         <li data-if="30">That is the 15th even number, not the sum of the first 15.</li>
       </ul>
-      <div class="solution"><p>The sum of the first {m:n} even numbers is {m:n*(n+1)}. For {m:n=15}: {m:15*16=240}. Check on 3 numbers: {m:2+4+6=12} and {m:3*4=12}.</p></div>
+      <div class="solution"><p>The sum of the first {m:n} even numbers is {m:n(n+1)}. For {m:n=15}: {m:15*16=240}. Check on 3 numbers: {m:2+4+6=12} and {m:3*4=12}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">You are asked how many squares of any size are on a 3 by 3 board. What is the best first move?</p>
@@ -127,22 +127,22 @@
     <div class="key">
       <p><b>Key idea:</b> take differences until they are equal.</p>
       <ul class="tick">
-        <li>First differences all equal to {m:d}: the rule is {m:d*n} plus a constant.</li>
-        <li>Second differences all equal to {m:c}: the rule starts with {m:frac(c, 2)*n^2}. Take that away from the terms and look at what is left.</li>
+        <li>First differences all equal to {m:d}: the rule is {m:dn} plus a constant.</li>
+        <li>Second differences all equal to {m:c}: the rule starts with {m:frac(c, 2)n^2}. Take that away from the terms and look at what is left.</li>
         <li>Always check the rule against every term you were given, not only the first.</li>
       </ul>
     </div>
     <div class="worked">
       <h3>Worked example: equal first differences</h3>
       <p>A sequence begins 7, 11, 15, 19. Find a rule for the {m:n}th term.</p>
-      <ol class="steps"><li>The first differences are 4, 4, 4, so the terms go up by 4 each time and the rule starts {m:4*n}.</li><li>Take {m:4*n} away: 4, 8, 12, 16 taken from 7, 11, 15, 19 leaves 3, 3, 3, 3.</li><li>The rule is {m:4*n+3}. Check: {m:4*4+3=19}.</li></ol>
-      <p>The {m:n}th term is {m:4*n+3}.</p>
+      <ol class="steps"><li>The first differences are 4, 4, 4, so the terms go up by 4 each time and the rule starts {m:4n}.</li><li>Take {m:4n} away: 4, 8, 12, 16 taken from 7, 11, 15, 19 leaves 3, 3, 3, 3.</li><li>The rule is {m:4n+3}. Check: {m:4*4+3=19}.</li></ol>
+      <p>The {m:n}th term is {m:4n+3}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: second differences of 4</h3>
       <p>A sequence begins 1, 6, 15, 28. Find a rule for the {m:n}th term.</p>
-      <ol class="steps"><li>First differences: 5, 9, 13. Second differences: 4, 4. They are equal to 4, so the rule starts with {m:frac(4, 2)*n^2}, which is {m:2*n^2}.</li><li>The terms {m:2*n^2} are 2, 8, 18, 32. Subtract them from the sequence: {m:1-2=-1}, {m:6-8=-2}, {m:15-18=-3}, {m:28-32=-4}. These are {m:-n}.</li><li>The rule is {m:2*n^2-n}. Check on the 4th term: {m:2*16-4=28}.</li></ol>
-      <p>The {m:n}th term is {m:2*n^2-n}. Notice that second differences of 4 gave {m:2*n^2}, not {m:4*n^2}: the coefficient is half of the second difference.</p>
+      <ol class="steps"><li>First differences: 5, 9, 13. Second differences: 4, 4. They are equal to 4, so the rule starts with {m:frac(4, 2)n^2}, which is {m:2n^2}.</li><li>The terms {m:2n^2} are 2, 8, 18, 32. Subtract them from the sequence: {m:1-2=-1}, {m:6-8=-2}, {m:15-18=-3}, {m:28-32=-4}. These are {m:-n}.</li><li>The rule is {m:2n^2-n}. Check on the 4th term: {m:2*16-4=28}.</li></ol>
+      <p>The {m:n}th term is {m:2n^2-n}. Notice that second differences of 4 gave {m:2n^2}, not {m:4n^2}: the coefficient is half of the second difference.</p>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
@@ -166,27 +166,27 @@
     </div>
     <div class="q" data-answers="135" data-mode="value">
       <p class="qtext">A sequence begins 2, 9, 20, 35, 54. What is its 8th term? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>The second differences tell you the coefficient of {m:n^2}. Remember it is half of them.</li><li>Take {m:2*n^2} away from each term and look at what is left: 0, 1, 2, 3, 4.</li></ol>
+      <ol class="ladder"><li>The second differences tell you the coefficient of {m:n^2}. Remember it is half of them.</li><li>Take {m:2n^2} away from each term and look at what is left: 0, 1, 2, 3, 4.</li></ol>
       <ul class="wrong">
-        <li data-if="128">That is {m:2*8^2}. The terms are not only {m:2*n^2}: what is left after taking it away is {m:n-1}, which must be added back.</li>
+        <li data-if="128">That is {m:2*8^2}. The terms are not only {m:2n^2}: what is left after taking it away is {m:n-1}, which must be added back.</li>
         <li data-if="256">You used the second difference, 4, as the coefficient of {m:n^2}. The coefficient is half of the second difference.</li>
       </ul>
-      <div class="solution"><p>The first differences are 7, 11, 15, 19 and the second differences are all 4, so the rule starts {m:2*n^2}. Subtracting leaves 0, 1, 2, 3, 4, which is {m:n-1}. The rule is {m:2*n^2+n-1}, and the 8th term is {m:2*64+8-1=135}. Check on the 5th term: {m:2*25+5-1=54}.</p></div>
+      <div class="solution"><p>The first differences are 7, 11, 15, 19 and the second differences are all 4, so the rule starts {m:2n^2}. Subtracting leaves 0, 1, 2, 3, 4, which is {m:n-1}. The rule is {m:2n^2+n-1}, and the 8th term is {m:2*64+8-1=135}. Check on the 5th term: {m:2*25+5-1=54}.</p></div>
     </div>
     <div class="q" data-answers="24" data-mode="value">
       <p class="qtext">A sequence begins 5, 9, 13, 17, &hellip;. Which term of the sequence is equal to 97? Give the answer exactly. Type the number only.</p>
       <ol class="ladder"><li>The first differences are all 4. Write the rule for the {m:n}th term.</li><li>Put the rule equal to 97 and solve for {m:n}. The question asks for the position, not the value.</li></ol>
       <ul class="wrong">
         <li data-if="23">That is the number of steps of 4 from the first term (5) to 97. The first term is itself a term, so the position is one more than the number of steps.</li>
-        <li data-if="24.25">That is {m:frac(97, 4)}, which is not a whole number, so it cannot be a position. Use the rule {m:4*n+1}.</li>
+        <li data-if="24.25">That is {m:frac(97, 4)}, which is not a whole number, so it cannot be a position. Use the rule {m:4n+1}.</li>
       </ul>
-      <div class="solution"><p>The rule is {m:4*n+1}. Setting {m:4*n+1=97} gives {m:4*n=96} and {m:n=24}. Check: {m:4*24+1=97}.</p></div>
+      <div class="solution"><p>The rule is {m:4n+1}. Setting {m:4n+1=97} gives {m:4n=96} and {m:n=24}. Check: {m:4*24+1=97}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">The first differences of a sequence are 5, 7, 9, 11, and the second differences are all 2. What does this tell you about the rule for the {m:n}th term?</p>
       <ul class="options">
         <li data-correct>It contains {m:n^2}, with coefficient 1</li>
-        <li data-why="Second differences of 2 give a coefficient of 1 for n squared, because the coefficient is half of the second difference. A rule of 2n has equal first differences.">It is {m:2*n}</li>
+        <li data-why="Second differences of 2 give a coefficient of 1 for n squared, because the coefficient is half of the second difference. A rule of 2n has equal first differences.">It is {m:2n}</li>
         <li data-why="An arithmetic sequence has equal first differences. These first differences are not equal.">The sequence is arithmetic</li>
       </ul>
       <ol class="ladder"><li>Are the first differences equal?</li><li>What does an equal second difference of {m:c} give?</li></ol>
@@ -268,8 +268,8 @@
       <div class="solution"><p>A rule found from cases is a conjecture. To rely on it, test it on a further case and look for a reason that works for every term.</p></div>
     </div>
     <div class="q" data-answers="4" data-mode="value">
-      <p class="qtext">Two rules for the {m:n}th term are {m:n^2} and {m:n^2+(n-1)*(n-2)*(n-3)}. They give the same value for {m:n=1}, {m:n=2} and {m:n=3}. For what value of {m:n} do they first give different values? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>When is the extra part {m:(n-1)*(n-2)*(n-3)} equal to 0?</li><li>Try the next whole number after 3.</li></ol>
+      <p class="qtext">Two rules for the {m:n}th term are {m:n^2} and {m:n^2+(n-1)(n-2)(n-3)}. They give the same value for {m:n=1}, {m:n=2} and {m:n=3}. For what value of {m:n} do they first give different values? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>When is the extra part {m:(n-1)(n-2)(n-3)} equal to 0?</li><li>Try the next whole number after 3.</li></ol>
       <ul class="wrong">
         <li data-if="3">At {m:n=3} one of the three brackets is 0, so the extra part is 0 and the two rules agree.</li>
         <li data-if="5">They differ at {m:n=5} too, but they already differed at an earlier {m:n}.</li>
@@ -304,7 +304,7 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: flip it</h2>
     <div class="q" data-answers="6" data-mode="value">
-      <p class="qtext">A sequence has {m:n}th term {m:3*n^2+2*n}. What is the constant second difference? Give the answer exactly. Type the number only.</p>
+      <p class="qtext">A sequence has {m:n}th term {m:3n^2+2n}. What is the constant second difference? Give the answer exactly. Type the number only.</p>
       <ol class="ladder"><li>Write the first four terms.</li><li>Then take the differences twice.</li></ol>
       <ul class="wrong">
         <li data-if="3">That is the coefficient of {m:n^2}. The second difference is twice the coefficient.</li>
@@ -313,7 +313,7 @@
       <div class="solution"><p>The terms are 5, 16, 33, 56. The first differences are 11, 17, 23 and the second differences are 6 and 6. This is twice the coefficient 3.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which sequence has {m:n}th term {m:2*n^2+1}?</p>
+      <p class="qtext">Which sequence has {m:n}th term {m:2n^2+1}?</p>
       <ul class="options">
         <li data-correct>3, 9, 19, 33, &hellip;</li>
         <li data-why="This is n squared plus 1: for n = 1 it gives 1 + 1 = 2, but 2n squared plus 1 gives 3 at n = 1.">2, 5, 10, 17, &hellip;</li>
@@ -357,7 +357,7 @@
         <li data-why="1 squared plus 2 is 3, which does match the first term. The rule fails later.">The rule gives the wrong first term</li>
       </ul>
       <ol class="ladder"><li>Test the rule on the second and third terms.</li><li>What is left when {m:n^2} is taken from each term?</li></ol>
-      <div class="solution"><p>After taking away {m:n^2} (1, 4, 9, 16), what is left is 2, 4, 6, 8, which is {m:2*n}. The rule is {m:n^2+2*n}. Zane found a rule that fits one term, and checking a second term would have shown the slip.</p></div>
+      <div class="solution"><p>After taking away {m:n^2} (1, 4, 9, 16), what is left is 2, 4, 6, 8, which is {m:2n}. The rule is {m:n^2+2n}. Zane found a rule that fits one term, and checking a second term would have shown the slip.</p></div>
     </div>
   </div>
 </section>
@@ -369,19 +369,19 @@
       <p class="qtext">A sequence begins 4, 10, 18, 28, 40. What is its 12th term? Give the answer exactly. Type the number only.</p>
       <ol class="ladder"><li>The first differences are 6, 8, 10, 12. The second differences are all 2.</li><li>Take {m:n^2} away from each term and see what is left.</li></ol>
       <ul class="wrong">
-        <li data-if="144">That is {m:12^2} on its own. What is left after taking away {m:n^2} is 3, 6, 9, 12, 15, which is {m:3*n}.</li>
+        <li data-if="144">That is {m:12^2} on its own. What is left after taking away {m:n^2} is 3, 6, 9, 12, 15, which is {m:3n}.</li>
         <li data-if="147">You added a constant 3. What is left is 3, 6, 9, 12, 15, which grows with {m:n}.</li>
       </ul>
-      <div class="solution"><p>The terms minus {m:n^2} are 3, 6, 9, 12, 15, which is {m:3*n}. The rule is {m:n^2+3*n}, so the 12th term is {m:144+36=180}. Check on the 5th term: {m:25+15=40}.</p></div>
+      <div class="solution"><p>The terms minus {m:n^2} are 3, 6, 9, 12, 15, which is {m:3n}. The rule is {m:n^2+3n}, so the 12th term is {m:144+36=180}. Check on the 5th term: {m:25+15=40}.</p></div>
     </div>
     <div class="q" data-answers="625" data-mode="value">
       <p class="qtext">Find the value of 1 + 3 + 5 + &hellip; + 49, the sum of the odd numbers from 1 to 49. Give the answer exactly. Type the number only.</p>
       <ol class="ladder"><li>How many odd numbers are there from 1 to 49? The 5th odd number is 9, the 10th is 19.</li><li>Use the pattern for the sum of the first {m:n} odd numbers.</li></ol>
       <ul class="wrong">
-        <li data-if="576">That is {m:24^2}. There are 25 odd numbers from 1 to 49, not 24: the {m:n}th odd number is {m:2*n-1}, so 49 is the 25th.</li>
+        <li data-if="576">That is {m:24^2}. There are 25 odd numbers from 1 to 49, not 24: the {m:n}th odd number is {m:2n-1}, so 49 is the 25th.</li>
         <li data-if="676">That is {m:26^2}. The 26th odd number is 51, which is beyond 49.</li>
       </ul>
-      <div class="solution"><p>The {m:n}th odd number is {m:2*n-1}, and {m:2*25-1=49}, so 49 is the 25th odd number. The sum of the first 25 odd numbers is {m:25^2=625}.</p></div>
+      <div class="solution"><p>The {m:n}th odd number is {m:2n-1}, and {m:2*25-1=49}, so 49 is the 25th odd number. The sum of the first 25 odd numbers is {m:25^2=625}.</p></div>
     </div>
     <div class="q" data-answers="78" data-mode="value">
       <p class="qtext">A committee of 2 people is chosen from 13 people. How many different committees are possible? Give the answer exactly. Type the number only.</p>
@@ -434,7 +434,7 @@
       </div>
     </div>
     <h3>Question 2 (4 marks)</h3>
-    <p>The expression {m:n^2+3*n+1} is worked out for positive integers {m:n}.</p>
+    <p>The expression {m:n^2+3n+1} is worked out for positive integers {m:n}.</p>
     <div class="q" data-answers="6" data-mode="value" data-marks="2">
       <p class="qtext"><b>(a)</b> [2 marks] The values for {m:n=1} to {m:5} are 5, 11, 19, 29 and 41, which are all prime. Find the smallest positive integer {m:n} for which the value is <em>not</em> prime. Give the answer exactly. Type the number only.</p>
       <ol class="ladder"><li>Work out the value for {m:n=6}.</li><li>Look for factors.</li></ol>
@@ -448,7 +448,7 @@
       </div>
     </div>
     <div class="q" data-answers="9" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(b)</b> [2 marks] For how many of the values {m:n=1}, 2, &hellip;, 10 is {m:n^2+3*n+1} prime? Give the answer exactly. Type the number only.</p>
+      <p class="qtext"><b>(b)</b> [2 marks] For how many of the values {m:n=1}, 2, &hellip;, 10 is {m:n^2+3n+1} prime? Give the answer exactly. Type the number only.</p>
       <ol class="ladder"><li>You know the values for {m:n=1} to {m:6}. Find the values for {m:n=7} to {m:10}.</li><li>Test each for factors.</li></ol>
       <ul class="wrong">
         <li data-if="10">That counts all ten values. The value for {m:n=6} is 55, which is not prime.</li>
@@ -467,7 +467,7 @@
     <h2>Why it works</h2>
     <ul class="tick">
       <li><b>Why small cases help.</b> A large case hides the structure under its size. In a small case you can see every part, and a table of several small cases shows how the answer changes as the case grows. That change is usually simpler than the answer itself.</li>
-      <li><b>Why differences find a rule.</b> If a rule is a polynomial of degree 2, its first differences go up in equal steps, so its second differences are constant. The coefficient of {m:n^2} is half of that constant, because the difference between {m:(n+1)^2} and {m:n^2} is {m:2*n+1}, and the difference of that is 2.</li>
+      <li><b>Why differences find a rule.</b> If a rule is a polynomial of degree 2, its first differences go up in equal steps, so its second differences are constant. The coefficient of {m:n^2} is half of that constant, because the difference between {m:(n+1)^2} and {m:n^2} is {m:2n+1}, and the difference of that is 2.</li>
       <li><b>Why a pattern is only a guess.</b> Many different rules agree on the first few terms and differ later, as Anna&rsquo;s and Ben&rsquo;s did. Cases can only show that no failure has been found yet.</li>
       <li><b>Why you test on a new case.</b> A rule is built to fit the cases used to find it, so those cases cannot test it. A case that was not used can.</li>
     </ul>

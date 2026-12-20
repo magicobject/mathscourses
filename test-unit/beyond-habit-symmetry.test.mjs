@@ -109,17 +109,17 @@ const threeX = (x) => (3 * x) / (1 + x);
 
 const CASES = [
   // warm-up
-  { raw: 'f(x)=2*x^2-3', key: f1(-4), slips: [2 * -16 - 3, (2 * -4) ** 2 - 3] },
+  { raw: 'f(x)=2x^2-3', key: f1(-4), slips: [2 * -16 - 3, (2 * -4) ** 2 - 3] },
   { raw: 'f(g(2))', key: ((x) => x + 3)(((x) => x * x)(2)), slips: [((x) => x * x)(((x) => x + 3)(2)), 2 + 3] },
   // lesson 1
-  { raw: 'f(x)=x^4-6*x^2+5', key: evenQuartic(-3), slips: [-evenQuartic(3), -81 - 54 + 5] },
+  { raw: 'f(x)=x^4-6x^2+5', key: evenQuartic(-3), slips: [-evenQuartic(3), -81 - 54 + 5] },
   { raw: 'What is {m:g(-5)}', key: oddCubic(-5), slips: [oddCubic(5), -125 + 20] },
   { raw: 'The function {m:k} is odd', key: -18 - 18, slips: [0, 36] },
   { raw: 'How many of these five functions are even', key: fiveFunctions.filter(isEven).length, slips: [fiveFunctions.filter(isEven).length - 1, fiveFunctions.filter((f) => isEven(f) || isOdd(f)).length] },
   // lesson 2
   { raw: 'Find the value of 1 + 2 + 3 +', key: total(range(1, 30)), slips: [30 * 31, 30 * 15] },
   { raw: 'Find the sum 5 + 8 + 11 +', key: total(progression(5, 3, 50)), slips: [progression(5, 3, 50).length * 55, (progression(5, 3, 47).length * 55) / 2] },
-  { raw: 'f(x)=frac(3*x, 1+x)', key: [2, 1 / 2, 3, 1 / 3, 5, 1 / 5].reduce((sum, x) => sum + threeX(x), 0), slips: [3, 18], tolerance: 1e-9 },
+  { raw: 'f(x)=frac(3x, 1+x)', key: [2, 1 / 2, 3, 1 / 3, 5, 1 / 5].reduce((sum, x) => sum + threeX(x), 0), slips: [3, 18], tolerance: 1e-9 },
   { raw: 'Find the value of 1 &minus; 2', key: total(range(1, 100).map((n) => (n % 2 === 1 ? n : -n))), slips: [50, total(range(1, 100))] },
   // lesson 3
   { raw: 'write {m:a+b-1}', key: playedFinals(range(1, 12), (a, b) => a + b - 1, 200)[0], slips: [total(range(1, 12)), total(range(1, 12)) - 12] },
@@ -127,7 +127,7 @@ const CASES = [
   // flip it
   { raw: 'symmetric about the line {m:x=4}', key: 3 + 6, slips: [3, 6] },
   // mixed review
-  { raw: 'g(x)=x^5+3*x^3', key: oddQuintic(-2), slips: [oddQuintic(2), -32 + 24] },
+  { raw: 'g(x)=x^5+3x^3', key: oddQuintic(-2), slips: [oddQuintic(2), -32 + 24] },
   { raw: 'Find the sum 7 + 10 + 13 +', key: total(progression(7, 3, 49)), slips: [progression(7, 3, 49).length * 56, ((progression(7, 3, 49).length - 1) * 56) / 2] },
   { raw: 'write {m:a+b-2}', key: playedFinals(range(1, 8), (a, b) => a + b - 2, 200)[0], slips: [total(range(1, 8)), total(range(1, 8)) - 2 * 8] },
   // exam style

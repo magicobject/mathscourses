@@ -67,7 +67,7 @@ const CASES = [
   { raw: 'For how many whole numbers {m:k} from 1 to 30', key: range(1, 30).filter((k) => range(1, 600).filter((n) => multiple(n, 12)).every((n) => multiple(n, k))).length, slips: [12, 5] },
   // mixed review
   { raw: 'multiple of 3 and of 5, then', key: counterexamples(1, 100, (n) => multiple(n, 3) && multiple(n, 5), (n) => multiple(n, 30)).length, slips: [range(1, 100).filter((n) => multiple(n, 15)).length, range(1, 100).filter((n) => multiple(n, 5)).length] },
-  { raw: 'then {m:6*p+1}', key: smallest((p) => isPrime(p) && !isPrime(6 * p + 1)), slips: [6 * 19 + 1, 5] },
+  { raw: 'then {m:6p+1}', key: smallest((p) => isPrime(p) && !isPrime(6 * p + 1)), slips: [6 * 19 + 1, 5] },
   { raw: 'is odd, then {m:n} is not a multiple of 9', key: trueCount(1, 40, (n) => n % 2 === 1, (n) => !multiple(n, 9)), slips: [counterexamples(1, 40, (n) => n % 2 === 1, (n) => !multiple(n, 9)).length, 20] },
   // exam style
   { raw: 'that is a counterexample to S', key: smallest((n) => multiple(n * n, 8) && !multiple(n, 8)), slips: [8, 16] },

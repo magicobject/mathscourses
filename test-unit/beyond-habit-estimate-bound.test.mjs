@@ -75,16 +75,16 @@ const CASES = [
   { raw: '{m:n!>10000}', key: smallestFactorialAbove(10000), slips: [7, 40320] },
   { raw: '{m:1000<n^3<100000}', key: countCubesBetween(1000, 100000), slips: [35, 46] },
   // lesson 3
-  { raw: 'least value of {m:x^2-6*x+11}', key: least((x) => x * x - 6 * x + 11).value, slips: [11, 3] },
-  { raw: 'greatest value of {m:12*x-x^2}', key: greatest((x) => 12 * x - x * x).value, slips: [12, 6] },
-  { raw: 'least value of {m:x^2+y^2-4*x+6*y+20}', key: leastTwo((x, y) => x * x + y * y - 4 * x + 6 * y + 20), slips: [33, 20] },
+  { raw: 'least value of {m:x^2-6x+11}', key: least((x) => x * x - 6 * x + 11).value, slips: [11, 3] },
+  { raw: 'greatest value of {m:12x-x^2}', key: greatest((x) => 12 * x - x * x).value, slips: [12, 6] },
+  { raw: 'least value of {m:x^2+y^2-4x+6y+20}', key: leastTwo((x, y) => x * x + y * y - 4 * x + 6 * y + 20), slips: [33, 20] },
   { raw: 'find the least value of {m:x+frac(16, x)}', key: least((x) => x + 16 / x, 1 / 64, 40).value, slips: [4, 17] },
   // flip it
-  { raw: 'least value of {m:x^2+b*x+13} is 4', key: range(1, 20).filter((b) => near(least((x) => x * x + b * x + 13).value, 4))[0], slips: [3, 9] },
+  { raw: 'least value of {m:x^2+bx+13} is 4', key: range(1, 20).filter((b) => near(least((x) => x * x + b * x + 13).value, 4))[0], slips: [3, 9] },
   // mixed review
   { raw: 'How many digits does {m:7^15}', key: digits(7, 15), slips: [12, 15] },
   { raw: '{m:n^2<20000}', key: largestBelow(2, 20000), slips: [142, 100] },
-  { raw: 'least value of {m:x^2+y^2+2*x-8*y+30}', key: leastTwo((x, y) => x * x + y * y + 2 * x - 8 * y + 30), slips: [30, 47] },
+  { raw: 'least value of {m:x^2+y^2+2x-8y+30}', key: leastTwo((x, y) => x * x + y * y + 2 * x - 8 * y + 30), slips: [30, 47] },
   // exam style
   { raw: 'Find the least value of {m:f(x)}', key: least((x) => x * x - 10 * x + 37).value, slips: [37, 5] },
   { raw: 'have {m:f(x)<=13}', key: countWhole((x) => x * x - 10 * x + 37 <= 13), slips: [2, 1] },

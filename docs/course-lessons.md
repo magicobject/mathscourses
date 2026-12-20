@@ -57,6 +57,7 @@ Every topic or mission page opens its lessons with a roadmap: the page's numbere
 
 ## 3. Notation decisions (binding across courses)
 
+- **Multiplication and fractions (owner correction, 20 Dec 2026).** Write multiplication by putting the factors side by side wherever that is clear: `(x + 4)(x - 3)`, `5x`, `ab`, `3(x + 1)`, never `(x + 4) × (x - 3)` or `5 × x`. Use the times sign only where side by side would misread: number times number (`6 × 32`), or a number after a letter or bracket (`A × 2^n`). In the maths shorthand that means no `*` between brackets, letters, or a number and a letter. In words, a fraction has a numerator and a denominator, never a "top" and "bottom" ("top" and "bottom" stay for graphs and diagrams: bottom left, top right).
 - **One meaning per letter on a page.** A letter that names one thing (a point, a vector, a constant, an unknown) is never reused for another on the same page, in any case.
 - **Quadratics (A-level and Further):** p and q are the two roots of a quadratic. Known exceptions still to tidy: (x + p)² + q in `gcse/proof.html` and `src/book/alevel/glossary/algebra.mjs`. Completed square a(x + h)² + k, vertex (−h, k).
 - **Circles:** general form x² + y² + 2gx + 2fy + c = 0, centre (−g, −f), r² = g² + f² − c.

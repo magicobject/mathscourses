@@ -42,8 +42,8 @@ const roots = (b, c) => range(-30, 30).filter((x) => x * x + b * x + c === 0);
 const earned = (marks) => marks.length;
 
 const CASES = [
-  { raw: 'Solve {m:2*x+3=11}. Give', key: range(-20, 20).filter((x) => 2 * x + 3 === 11)[0], slips: [8] },
-  { raw: 'What is the larger root of {m:x^2-5*x+6=0}', key: Math.max(...roots(-5, 6)), slips: [2] },
+  { raw: 'Solve {m:2x+3=11}. Give', key: range(-20, 20).filter((x) => 2 * x + 3 === 11)[0], slips: [8] },
+  { raw: 'What is the larger root of {m:x^2-5x+6=0}', key: Math.max(...roots(-5, 6)), slips: [2] },
   { raw: 'A student uses a correct method, gets the first value right, gets the second value wrong, and states the required fact', key: earned(['M1', 'A1', 'B1']), slips: [4] },
   { raw: 'A student uses a correct first method, makes an arithmetic slip', key: earned(['M1', 'M1']), slips: [4] },
   { raw: 'first method is wrong, but the first value happens to be right', key: earned(['M1', 'A1', 'B1']), slips: [5, 4] },
@@ -51,9 +51,9 @@ const CASES = [
   { raw: 'The roots of {m:x^2-x-12=0} are real', key: Math.max(...roots(-1, -12)) - Math.min(...roots(-1, -12)), slips: [Math.max(...roots(-1, -12)), sum(roots(-1, -12))] },
   { raw: 'Solve {m:2^x=32}, then find {m:x+3}', key: range(0, 10).filter((x) => 2 ** x === 32)[0] + 3, slips: [5, 32] },
   { raw: 'What is the square of the smaller root', key: Math.min(...[2, 7]) ** 2, slips: [2, 49] },
-  { raw: 'How many positive integers {m:n} satisfy {m:3*n-7<20}', key: range(1, 100).filter((n) => 3 * n - 7 < 20).length, slips: [9] },
+  { raw: 'How many positive integers {m:n} satisfy {m:3n-7<20}', key: range(1, 100).filter((n) => 3 * n - 7 < 20).length, slips: [9] },
   { raw: 'Solve {m:sqrt(x+6)=x}. What is the sum', key: realSum(1, 6, 0), slips: [sum(squaredSolutions(1, 6, 0))] },
-  { raw: 'Solve {m:sqrt(2*x+8)=x}. What is the value', key: realOnly(2, 8, 0), slips: [sum(squaredSolutions(2, 8, 0))] },
+  { raw: 'Solve {m:sqrt(2x+8)=x}. What is the value', key: realOnly(2, 8, 0), slips: [sum(squaredSolutions(2, 8, 0))] },
   { raw: 'How many solutions does {m:frac(x^2-9, x-3)=0}', key: range(-30, 30).filter((x) => x !== 3 && (x * x - 9) === 0).length, slips: [2] },
   { raw: 'Solve {m:sqrt(x+2)=x-4}. What is the value', key: realOnly(1, 2, -4), slips: [sum(squaredSolutions(1, 2, -4)), Math.min(...squaredSolutions(1, 2, -4))] },
   { raw: 'Your answer has a correct method, the first value right, the second value missing', key: earned(['M1', 'A1', 'C1']), slips: [5, 4] },
@@ -61,7 +61,7 @@ const CASES = [
   { raw: 'Solve {m:sqrt(x+12)=x}. What is the value', key: realOnly(1, 12, 0), slips: [sum(squaredSolutions(1, 12, 0))] },
   { raw: 'What is their product minus their sum', key: (() => { const r = roots(-8, 12); return r[0] * r[1] - sum(r); })(), slips: [12, 8] },
   { raw: 'gets both values right, and leaves out the B1 statement', key: earned(['M1', 'A1', 'A1']), slips: [4] },
-  { raw: 'Solve {m:sqrt(3*x+4)=x}. What is the value', key: realOnly(3, 4, 0), slips: [sum(squaredSolutions(3, 4, 0))] },
+  { raw: 'Solve {m:sqrt(3x+4)=x}. What is the value', key: realOnly(3, 4, 0), slips: [sum(squaredSolutions(3, 4, 0))] },
   { raw: 'What is the larger root minus the smaller root', key: Math.max(...roots(-10, 16)) - Math.min(...roots(-10, 16)), slips: [Math.max(...roots(-10, 16)), sum(roots(-10, 16))] },
   { raw: 'then uses a wrong second method', key: earned(['M1', 'A1']), slips: [4, 3] },
 ];

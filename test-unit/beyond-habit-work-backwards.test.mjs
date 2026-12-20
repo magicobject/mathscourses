@@ -91,7 +91,7 @@ function winningFromTotal(total, target, maxAdd) {
 // { raw: a fragment of the question's source, key, slips: the values a named slip produces, tolerance }
 const CASES = [
   // warm-up
-  { raw: 'Solve {m:3*x-5=16}', key: startsFor([times(3), add(-5)], 16)[0], slips: [16 + 5, (16 - 5) / 3], tolerance: 0.05 },
+  { raw: 'Solve {m:3x-5=16}', key: startsFor([times(3), add(-5)], 16)[0], slips: [16 + 5, (16 - 5) / 3], tolerance: 0.05 },
   { raw: 'squared and then 6 is subtracted', key: startsFor([square, add(-6)], 58).find((x) => x > 0), slips: [58 + 6, 58 - 6] },
   // lesson 1
   { raw: 'double it, subtract 9 and then divide by 5', key: startsFor([times(2), add(-9), divideBy(5)], 5)[0], slips: [5 * 5, 5 * 5 + 9] },
@@ -103,7 +103,7 @@ const CASES = [
   { raw: 'pile of 40 stones', key: winningFirstTakes(40, 5).join(), slips: [5, 1] },
   { raw: 'says 99 wins', key: winningFirstSays(99, 9).join(), slips: [1, 8] },
   // lesson 3
-  { raw: 'sqrt(2*x+3)=x', key: rootSolutions((x) => 2 * x + 3, (x) => x)[0], slips: [-1, 3 + -1] },
+  { raw: 'sqrt(2x+3)=x', key: rootSolutions((x) => 2 * x + 3, (x) => x)[0], slips: [-1, 3 + -1] },
   { raw: 'sqrt(x+6)=x', key: rootSolutions((x) => x + 6, (x) => x).length, slips: [range(-50, 50).filter((x) => x * x === x + 6).length, 0] },
   { raw: 'x-4=sqrt(x-2)', key: rootSolutions((x) => x - 2, (x) => x - 4)[0], slips: [3, 3 + 6] },
   // flip it

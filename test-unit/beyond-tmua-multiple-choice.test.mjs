@@ -55,7 +55,7 @@ const swapUnchanged = (f) => pairsSamples.every(([a, b]) => near(f(a, b), f(b, a
 
 const CASES = [
   { raw: 'What is {m:(x+1)^2} when', key: (3 + 1) ** 2, slips: [3 * 3 + 1] },
-  { raw: 'What is {m:x^2-6*x+13} when', key: 9 - 18 + 13, slips: [13] },
+  { raw: 'What is {m:x^2-6x+13} when', key: 9 - 18 + 13, slips: [13] },
   { raw: '{m:(x+2)^2-(x-2)^2} equals which option', key: correctOption((x) => (x + 2) ** 2 - (x - 2) ** 2, [() => 4, (x) => 8 * x, (x) => 2 * x * x + 8, (x) => 4 * x]), slips: [3, 1] },
   { raw: '{m:n^3-n} is divisible by which', key: [2, 4, 5, 7].findIndex((d) => range(-10, 10).every((n) => (n ** 3 - n) % d === 0)) + 1, slips: [2] },
   { raw: 'a perfect square for every {m:x}', key: (() => { const ks = [3, 6, 9, 12]; const ok = ks.map((k) => range(-8, 8).every((x) => Number.isInteger(Math.sqrt(x * x + k * x + 9)))); assert.equal(ok.filter(Boolean).length, 1); return ok.indexOf(true) + 1; })(), slips: [1, 3] },
@@ -66,11 +66,11 @@ const CASES = [
   { raw: 'Which expression is positive for every real', key: (() => { const fs = [(x) => x * x + 1, (x) => x * x - 1, (x) => -x * x - 1, (x) => 1 - x * x]; const ok = fs.map((f) => fine.every((x) => f(x) > 0)); assert.equal(ok.filter(Boolean).length, 1); return ok.indexOf(true) + 1; })(), slips: [4, 2] },
   { raw: '{m:(a-b)^2+(a+b)^2} equals which option', key: correctOption2((a, b) => (a - b) ** 2 + (a + b) ** 2, [(a, b) => 4 * a * b, (a, b) => 2 * a * b, (a, b) => a * a + b * b, (a, b) => 2 * a * a + 2 * b * b]), slips: [1, 3] },
   { raw: 'After testing only {m:x=1} and {m:x=2}', key: survivors((x) => [2, 4, 8][x - 1] ?? 0, [(x) => 2 * x, (x) => 2 ** x, (x) => x * x - x + 2, (x) => x * x + 1], [1, 2]), slips: [4, 2] },
-  { raw: 'unchanged when {m:a} and {m:b} are swapped? (1) {m:a^2*b}', key: [(a, b) => a * a * b, (a, b) => a * a + b * b, (a, b) => a - b, (a, b) => a * b + a + b].filter(swapUnchanged).length, slips: [1, 4] },
+  { raw: 'unchanged when {m:a} and {m:b} are swapped? (1) {m:a^2b}', key: [(a, b) => a * a * b, (a, b) => a * a + b * b, (a, b) => a - b, (a, b) => a * b + a + b].filter(swapUnchanged).length, slips: [1, 4] },
   { raw: 'For {m:x} not equal to 3', key: correctOption((x) => (x * x - 9) / (x - 3), [(x) => x - 3, () => 3, (x) => x * x - 3, (x) => x + 3], range(-6, 6).filter((x) => x !== 3)), slips: [2] },
   { raw: 'How many of the options does the single value', key: [() => 12, (x) => 12 * x, (x) => 2 * x * x + 18, (x) => 6 * x].filter((option) => !near(option(1), (1 + 3) ** 2 - (1 - 3) ** 2)).length, slips: [1, 3] },
   { raw: '{m:frac(a^2-b^2, a-b)} equals which option', key: correctOption2((a, b) => (a - b === 0 ? NaN : (a * a - b * b) / (a - b)), [(a, b) => a - b, (a, b) => a + b, (a, b) => a * b, () => 1].map((f) => (a, b) => f(a, b))) , slips: [4, 3] },
-  { raw: 'The least value of {m:x^2-8*x+20}', key: optionWithValue([20, 4, 16, 0], leastValue((x) => x * x - 8 * x + 20)), slips: [1, 3] },
+  { raw: 'The least value of {m:x^2-8x+20}', key: optionWithValue([20, 4, 16, 0], leastValue((x) => x * x - 8 * x + 20)), slips: [1, 3] },
   { raw: 'After testing {m:x=1} and {m:x=2}, how many of these survive', key: survivors((x) => [5, 9][x - 1], [(x) => 4 * x + 1, (x) => x * x + 4, (x) => 2 * x + 3, (x) => x * x + x + 3], [1, 2]), slips: [4, 1] },
   { raw: 'The value of {m:x^2+y^2} is which option', key: [7, 16, 10, 19].indexOf((() => { const x = 1; const y = 3; return x * x + y * y; })()) + 1, slips: [2, 4] },
   { raw: 'The least possible value of their sum', key: optionWithValue([6, 12, 13, 37], leastValue((x) => x + 36 / x, Array.from({ length: 5000 }, (_, i) => 0.01 + i / 100))), slips: [1, 3] },

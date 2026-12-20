@@ -85,29 +85,29 @@ const tableSum = (n) => total(range(1, n).flatMap((i) => range(1, n).map((j) => 
 
 const CASES = [
   // warm-up
-  { raw: '(3*t-1)^2', key: (3 * 2 - 1) ** 2, slips: [3 * 2 ** 2 - 1, 3 * 2 - 1] },
-  { raw: 'u^2-7*u+10=0', key: Math.max(...realRoots((u) => u * u - 7 * u + 10)), slips: [2, 7] },
+  { raw: '(3t-1)^2', key: (3 * 2 - 1) ** 2, slips: [3 * 2 ** 2 - 1, 3 * 2 - 1] },
+  { raw: 'u^2-7u+10=0', key: Math.max(...realRoots((u) => u * u - 7 * u + 10)), slips: [2, 7] },
   // lesson 1
-  { raw: 'x^4-20*x^2+64=0', key: Math.max(...realRoots(quartics.twenty)), slips: [16, 8] },
-  { raw: 'x^4-3*x^2-4=0', key: realRoots(quartics.threeFour).length, slips: [4, 1] },
-  { raw: 'x-5*sqrt(x)+6=0', key: total(range(0, 100).filter((x) => Math.abs(rootEquation(x)) < 1e-9)), slips: [5, 25] },
-  { raw: 'x^6-35*x^3+216=0', key: total(realRoots(sextic)), slips: [35, 0] },
+  { raw: 'x^4-20x^2+64=0', key: Math.max(...realRoots(quartics.twenty)), slips: [16, 8] },
+  { raw: 'x^4-3x^2-4=0', key: realRoots(quartics.threeFour).length, slips: [4, 1] },
+  { raw: 'x-5sqrt(x)+6=0', key: total(range(0, 100).filter((x) => Math.abs(rootEquation(x)) < 1e-9)), slips: [5, 25] },
+  { raw: 'x^6-35x^3+216=0', key: total(realRoots(sextic)), slips: [35, 0] },
   // lesson 2
   { raw: 'x+frac(1, x)=4}, find {m:x^2', key: Math.round(squareSum(xPlus(4))), slips: [16, 12] },
   { raw: 'x+frac(1, x)=6}, find {m:x^3', key: Math.round(cubeSum(xPlus(6))), slips: [216, 213] },
   { raw: 'x>0} and {m:x^2+frac(1, x^2)=7', key: Math.round(((x) => x + 1 / x)(Math.sqrt((7 + Math.sqrt(45)) / 2))), slips: [9, 5] },
   { raw: 'x-frac(1, x)=3}, find', key: Math.round(squareSum(xMinus(3))), slips: [9, 7] },
   // lesson 3
-  { raw: 'a*b<=20', key: productPairs(20), slips: [56, productPairs(20, true)] },
+  { raw: 'ab<=20', key: productPairs(20), slips: [56, productPairs(20, true)] },
   { raw: '5 by 5 grid', key: squaresInGrid(5), slips: [25, 30] },
   { raw: '1<=a<=b<=6', key: orderedPairs(6, false), slips: [36, orderedPairs(6, true)] },
   { raw: '9 by 9 multiplication', key: tableSum(9), slips: [405, 45] },
   // flip it
-  { raw: 'x^4+b*x^2+36=0', key: -(4 + 9), slips: [13, -5] },
+  { raw: 'x^4+bx^2+36=0', key: -(4 + 9), slips: [13, -5] },
   // mixed review
-  { raw: 'x^4-10*x^2+9=0', key: total(realRoots(quartics.tenNine).map((x) => x * x)), slips: [10, 0] },
+  { raw: 'x^4-10x^2+9=0', key: total(realRoots(quartics.tenNine).map((x) => x * x)), slips: [10, 0] },
   { raw: 'x+frac(1, x)=7}, find', key: Math.round(squareSum(xPlus(7))), slips: [49, 45] },
-  { raw: 'a*b<=15', key: productPairs(15), slips: [37, productPairs(15, true)] },
+  { raw: 'ab<=15', key: productPairs(15), slips: [37, productPairs(15, true)] },
   // exam style
   { raw: 'sum of all the positive solutions', key: total(realRoots(quartics.examA).filter((x) => x > 0)), slips: [26, 5] },
   { raw: 'How many real solutions does it have', key: realRoots(quartics.examB).length, slips: [4, 1] },

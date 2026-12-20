@@ -49,8 +49,8 @@ const CASES = [
   { raw: 'two shorter sides of length 3 and 4', key: hypotenuse(3, 4), slips: [3 + 4, 3 * 3 + 4 * 4] },
   { raw: 'cross the x-axis', key: solutionCount((x) => x * x - 9, () => 0), slips: [1, 0] },
   // lesson 1
-  { raw: '{m:x^2=2*x-5}', key: solutionCount(square, (x) => 2 * x - 5), slips: [1, 2] },
-  { raw: '{m:x^3=4*x}', key: solutionCount(cube, (x) => 4 * x), slips: [solutionCount(square, () => 4), 1] },
+  { raw: '{m:x^2=2x-5}', key: solutionCount(square, (x) => 2 * x - 5), slips: [1, 2] },
+  { raw: '{m:x^3=4x}', key: solutionCount(cube, (x) => 4 * x), slips: [solutionCount(square, () => 4), 1] },
   { raw: '{m:abs(x)=6-x^2}', key: solutionCount(Math.abs, (x) => 6 - x * x), slips: [range(1, 20).filter((x) => x === 6 - x * x).length, solutionCount((x) => x * x + x - 6, () => 0) + solutionCount((x) => x * x - x - 6, () => 0)] },
   { raw: 'exactly two different real solutions', key: integers(-5, 5, (k) => solutionCount(square, () => -k) === 2).length, slips: [integers(-5, 5, (k) => solutionCount(square, () => -k) >= 1).length, integers(-4, 5, (k) => solutionCount(square, () => -k) === 2).length] },
   // lesson 2
@@ -59,18 +59,18 @@ const CASES = [
   { raw: 'A 25 m ladder leans', key: Math.sqrt(25 ** 2 - (Math.sqrt(25 ** 2 - 7 ** 2) - 4) ** 2) - 7, slips: [Math.sqrt(25 ** 2 - (Math.sqrt(25 ** 2 - 7 ** 2) - 4) ** 2), 4] },
   { raw: '{m:(2, 1)} and {m:(7, 13)}', key: hypotenuse(7 - 2, 13 - 1), slips: [5 + 12, 13 - 1] },
   // lesson 3
-  { raw: '{m:x^2-4*x-5<0}', key: integers(-100, 100, (x) => x * x - 4 * x - 5 < 0).length, slips: [integers(-100, 100, (x) => x * x - 4 * x - 5 <= 0).length, integers(0, 5, (x) => x * x - 4 * x - 5 <= 0).length] },
+  { raw: '{m:x^2-4x-5<0}', key: integers(-100, 100, (x) => x * x - 4 * x - 5 < 0).length, slips: [integers(-100, 100, (x) => x * x - 4 * x - 5 <= 0).length, integers(0, 5, (x) => x * x - 4 * x - 5 <= 0).length] },
   { raw: '{m:-6<=x<=6} satisfy {m:x^2>=9}', key: integers(-6, 6, (x) => x * x >= 9).length, slips: [integers(-6, 6, (x) => x * x > 9).length, integers(-6, 6, (x) => x * x <= 9).length] },
-  { raw: '{m:(x+2)*(x-1)*(x-4)<0}', key: integers(-4, 7, (x) => (x + 2) * (x - 1) * (x - 4) < 0).length, slips: [integers(-4, 7, (x) => (x + 2) * (x - 1) * (x - 4) <= 0).length, integers(-4, 7, (x) => (x + 2) * (x - 1) * (x - 4) > 0).length] },
+  { raw: '{m:(x+2)(x-1)(x-4)<0}', key: integers(-4, 7, (x) => (x + 2) * (x - 1) * (x - 4) < 0).length, slips: [integers(-4, 7, (x) => (x + 2) * (x - 1) * (x - 4) <= 0).length, integers(-4, 7, (x) => (x + 2) * (x - 1) * (x - 4) > 0).length] },
   // flip it
   { raw: 'What is {m:c}?', key: (() => { const [r, s] = [-2, 7]; return r * s; })(), slips: [14, -(-2 + 7)] },
   // mixed review
-  { raw: '{m:x^2=6*x-9}', key: solutionCount(square, (x) => 6 * x - 9), slips: [0, 2] },
+  { raw: '{m:x^2=6x-9}', key: solutionCount(square, (x) => 6 * x - 9), slips: [0, 2] },
   { raw: '{m:(-4, -6)} and {m:(16, 15)}', key: hypotenuse(16 + 4, 15 + 6), slips: [20 + 21, 15 + 6] },
-  { raw: '{m:x^2-6*x+8<=0}', key: integers(-100, 100, (x) => x * x - 6 * x + 8 <= 0).length, slips: [integers(-100, 100, (x) => x * x - 6 * x + 8 < 0).length, 2] },
+  { raw: '{m:x^2-6x+8<=0}', key: integers(-100, 100, (x) => x * x - 6 * x + 8 <= 0).length, slips: [integers(-100, 100, (x) => x * x - 6 * x + 8 < 0).length, 2] },
   // exam style
   { raw: 'How many real solutions does the equation have', key: solutionCount(cube, (x) => 9 * x), slips: [solutionCount(square, () => 9), 1] },
-  { raw: '{m:-4<=x<=5} satisfy {m:x^3>=9*x}', key: integers(-4, 5, (x) => x ** 3 >= 9 * x).length, slips: [integers(-4, 5, (x) => x ** 3 > 9 * x).length, integers(-4, 5, (x) => x ** 3 <= 9 * x).length] },
+  { raw: '{m:-4<=x<=5} satisfy {m:x^3>=9x}', key: integers(-4, 5, (x) => x ** 3 >= 9 * x).length, slips: [integers(-4, 5, (x) => x ** 3 > 9 * x).length, integers(-4, 5, (x) => x ** 3 <= 9 * x).length] },
   { raw: 'How long is the straight path from A to B', key: hypotenuse(15, 20), slips: [15 + 20, 20 - 15] },
   { raw: 'How much shorter', key: 15 + 20 - hypotenuse(15, 20), slips: [15 + 20, hypotenuse(15, 20)] },
 ];
