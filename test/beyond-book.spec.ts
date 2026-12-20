@@ -6,8 +6,8 @@ import { ALL_PAGES } from './support/pages';
 import { BEYOND_BOOK_PATH, BEYOND_PAGES, BEYOND_TOPICS, BEYOND_TOPIC_DATA } from './support/beyond-pages';
 
 // The Beyond A-level book (docs/step-tmua-plan.md): the bridge from A-level to the TMUA and STEP. Until its links stage
-// (plan section 8, E5) it is a hidden preview: no other page links to it, it is not in the sitemap, every page is noindex,
-// and nothing is sent anywhere. The titles and headings are general and name no test or university (owner decision, 19 Dec 2026).
+// (plan section 8, E5, owner's go-ahead 20 Dec 2026) it is live: the Courses page and the home page link to it, its home page,
+// glossary and topic pages are in the sitemap and indexable, its answer keys stay noindex, and nothing is sent anywhere. The titles and headings are general and name no test or university (owner decision, 19 Dec 2026).
 const PUBLIC = join(__dirname, '..', 'public');
 const BOOK_FOLDER = join(PUBLIC, 'courses', 'beyond');
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
@@ -17,20 +17,27 @@ async function violations(page: import('@playwright/test').Page) {
   return results.violations.map((v) => `${v.id}: ${v.help} (${v.nodes.length}) ${v.nodes[0]?.target.join(' ')}`);
 }
 
-test.describe('the Beyond A-level book is a hidden preview until the links stage', () => {
-  test('no other page links to it, and the sitemap does not list it', { tag: '@site-links' }, async ({ page }) => {
-    const toBook = 'a[href*="courses/beyond"], a[href$="/beyond/"]';
-    for (const path of [...ALL_PAGES.map((p) => p.path), '/courses/', '/courses/a-level/', '/courses/further-pure/', '/index.html']) {
+test.describe('the Beyond A-level book is live and linked', () => {
+  test('only the Courses page and the home page link to it, and the sitemap lists every page but the keys', { tag: '@site-links' }, async ({ page }) => {
+    const toBook = 'a[href*="courses/beyond"], a[href$="/beyond/"], a[href="beyond/"]';
+    for (const path of ['/courses/', '/index.html']) {
+      await page.goto(path);
+      await expect(page.locator(toBook), `${path} links to the Beyond A-level book once`).toHaveCount(1);
+    }
+    const others = ALL_PAGES.map((p) => p.path).filter((path) => path !== '/index.html' && path !== '/courses/');
+    for (const path of [...others, '/courses/a-level/', '/courses/further-pure/']) {
       await page.goto(path);
       await expect(page.locator(toBook), `${path} links to the Beyond A-level book`).toHaveCount(0);
     }
-    expect(readFileSync(join(PUBLIC, 'sitemap.xml'), 'utf8'), 'the sitemap does not list the Beyond A-level book').not.toContain('/courses/beyond/');
+    const sitemap = readFileSync(join(PUBLIC, 'sitemap.xml'), 'utf8');
+    for (const bookPage of BEYOND_PAGES) expect(sitemap, `${bookPage.path} is in the sitemap`).toContain(`https://mathscourses.uk${bookPage.path}`);
+    expect(sitemap, 'the answer keys are not in the sitemap').not.toContain('/courses/beyond/key/');
   });
 
   for (const bookPage of BEYOND_PAGES) {
-    test(`${bookPage.path} is noindex, has its own title and heading, and no nav item is highlighted`, async ({ page }) => {
+    test(`${bookPage.path} is indexable, has its own title and heading, and no nav item is highlighted`, async ({ page }) => {
       await page.goto(bookPage.path);
-      await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+      await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
       await expect(page).toHaveTitle(new RegExp(bookPage.titleContains));
       await expect(page.locator('h1')).toHaveText(bookPage.heading);
       await expect(page.locator('nav.mainnav a[aria-current="page"]')).toHaveCount(0);
