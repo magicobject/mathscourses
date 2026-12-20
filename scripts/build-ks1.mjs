@@ -103,7 +103,7 @@ const searchPages = writeBookPages({
     active: null,
     extraCss: ['css/book.css', 'css/ks1.css'],
     extraBootScripts: ['js/book-boot.js'],
-    extraModuleScripts: ['js/book.mjs', 'js/ks1-motion.mjs', 'js/ks1-stage.mjs', 'js/ks1-ten-frame.mjs', 'js/ks1-counters.mjs'],
+    extraModuleScripts: ['js/book.mjs', 'js/ks1-motion.mjs', 'js/ks1-stage.mjs', 'js/ks1-ten-frame.mjs', 'js/ks1-counters.mjs', 'js/ks1-number-line.mjs'],
   },
   unitKind: 'Mission',
   unitSub: (mission) => `Year ${mission.year}`,

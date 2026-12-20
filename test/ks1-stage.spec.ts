@@ -161,3 +161,56 @@ test('/courses/ks1/stage-preview.html: the counters, half on the mat, are axe cl
     await page.evaluate(() => localStorage.clear());
   }
 });
+
+test('/courses/ks1/stage-preview.html: the number line moves its marker by tap, hop and keyboard, said in words', async ({ page }) => {
+  await page.goto(PAGE);
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  const tool = page.locator('[data-manip="number-line"]');
+  await expect(tool.locator('.ks1-nl-tick')).toHaveCount(21);
+  await expect(tool.locator('.manip-fallback')).toBeHidden();
+  const status = tool.getByRole('status');
+  const seven = tool.getByRole('button', { name: 'Number 7' });
+  await seven.click();
+  await expect(status).toHaveText('Now on 7.');
+  await expect(seven).toHaveAttribute('aria-current', 'true');
+  await expect(seven).toHaveAttribute('data-marker', 'true');
+  await expect(seven).toBeFocused();
+  await expect(tool.locator('[aria-current="true"].ks1-nl-tick')).toHaveCount(1);
+  await tool.getByRole('button', { name: 'Hop on', exact: true }).click();
+  await expect(status).toHaveText('Hop on 1. Now on 8.');
+  await expect(tool).toHaveAttribute('data-position', '8');
+  const back = tool.getByRole('button', { name: 'Hop back', exact: true });
+  await back.focus();
+  await page.keyboard.press('Space');
+  await expect(status).toHaveText('Hop back 1. Now on 7.');
+  await tool.getByRole('button', { name: 'Number 0' }).click();
+  await back.click();
+  await expect(status).toHaveText('That is the start of the line. Now on 0.');
+  for (const tick of await tool.locator('.ks1-nl-tick').all()) {
+    const box = await tick.boundingBox();
+    expect(box!.width).toBeGreaterThanOrEqual(56);
+    expect(box!.height).toBeGreaterThanOrEqual(56);
+  }
+});
+
+test('/courses/ks1/stage-preview.html: with scripts off the number line is explained in words', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto(PAGE);
+  await expect(page.locator('[data-manip="number-line"] .manip-fallback')).toBeVisible();
+  await context.close();
+});
+
+test('/courses/ks1/stage-preview.html: the number line, marker part way along, is axe clean and fits at 320px, light and dark', async ({ page }) => {
+  for (const scheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto(PAGE);
+    await page.getByRole('button', { name: 'Next', exact: true }).click();
+    const tool = page.locator('[data-manip="number-line"]');
+    await tool.getByRole('button', { name: 'Number 12' }).click();
+    expect(await violations(page), scheme).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), `${scheme}: no sideways scroll`).toBeLessThanOrEqual(320);
+    await page.evaluate(() => localStorage.clear());
+  }
+});
