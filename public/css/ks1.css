@@ -55,3 +55,22 @@ html.read-tint .ks1 { --ks1-paper: #fdf1d6; --white: #fffaf0; --paper: #fdf1d6; 
 .ks1-covers-label { font-weight: 700; }
 .ks1-strand { font-weight: 700; }
 .ks1-soon { display: inline-block; margin-left: .5rem; padding: 0 .6rem; border-radius: 999px; border: 2px solid var(--ks1-ink); font-size: 1rem; }
+
+/* Controls row and the Calm switch (design sections 4 and 5). 56px target, thick ring, words not colour. */
+.ks1-controls { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1rem 0 0; }
+.ks1-switch { min-height: 56px; min-width: 56px; padding: .75rem 1.5rem; border-radius: 999px; border: 3px solid var(--ks1-ink); background: var(--ks1-paper); color: var(--ks1-ink); font: inherit; font-size: 1.25rem; font-weight: 700; cursor: pointer; }
+.ks1-switch[aria-pressed="true"] { background: var(--tint, var(--y1-tint)); }
+.ks1-switch:disabled { cursor: default; }
+.ks1 .ks1-switch:focus-visible { outline: 4px solid var(--ks1-ink); outline-offset: 2px; }
+.ks1-visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Motion (design section 5): only transform and opacity animate; an idle bob runs 2s x 3 = 6s and then stops.
+   Calm (the switch, or the device asking for less movement) stops every one of them. */
+@keyframes ks1-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-.35rem); } }
+@keyframes ks1-sparkle { 0% { opacity: 0; transform: scale(.6); } 40% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.1); } }
+.ks1 .ks1-bob { animation: ks1-bob 2s ease-in-out 3; }
+.ks1 .ks1-sparkle { animation: ks1-sparkle .8s ease-out 1; }
+html.ks1-calm .ks1 *, html.ks1-calm .ks1 *::before, html.ks1-calm .ks1 *::after { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .ks1 *, .ks1 *::before, .ks1 *::after { animation: none !important; transition: none !important; }
+}
