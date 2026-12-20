@@ -1,0 +1,533 @@
+<main class="book strand-be-habits" data-calc="scientific" data-book-page="topic" data-topic="habit-write-up">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Habits &middot; Part 1</span>
+      <h1>Write it up so a stranger can follow</h1>
+      <p class="lead">An answer that is right in your head but not on the page earns few marks, and a proof with one unjustified step is not a proof. This page trains the habit of reading a written argument the way a marker does: line by line, asking of each line &ldquo;does this follow from the one before?&rdquo;. You will find the first line that goes wrong in a chain of algebra, check that a list of cases covers everything, and spot the step in an equation that loses an answer. Then you will write your own so that it passes the same test.</p>
+      <p class="where-use"><b>Where you will use this:</b> in every &ldquo;show that&rdquo; and &ldquo;prove&rdquo; question, in the written admissions papers, and when you check your own working for the one line that went wrong.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Beyond A-level Course</a> <span aria-hidden="true">/</span> <span>Write it up so a stranger can follow</span></nav>
+    {page-facts}
+    {/page-facts}
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="-8" data-mode="value">
+      <p class="qtext">In the expansion of {m:(x-4)^2}, what is the coefficient of {m:x}? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>{m:(x-4)^2=(x-4)*(x-4)}. Multiply it out.</li><li>The two middle terms are both {m:-4*x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">You have the right size and the wrong sign. The middle terms are {m:-4*x} and {m:-4*x}, which add to {m:-8*x}.</li>
+        <li data-if="-4">That is one of the two middle terms. There are two, and they add.</li>
+      </ul>
+      <div class="solution"><p>{m:(x-4)^2=x^2-4*x-4*x+16=x^2-8*x+16}. The coefficient of {m:x} is {m:-8}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Solve {m:3*x+5=17}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Take 5 away from both sides.</li><li>Then divide both sides by 3.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">You took 5 away but did not divide by 3. {m:3*x=12}, so {m:x=4}.</li>
+        <li data-if="22">You added 5 to 17 instead of taking it away (and did not divide by 3). To undo {m:+5}, subtract 5.</li>
+      </ul>
+      <div class="solution"><p>{m:3*x=17-5=12}, so {m:x=4}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Each line must follow from the one before</h2>
+    <p><b>An example first.</b> Here is a complete proof that {m:(x+3)^2-(x-3)^2=12*x}. Each line is equal to the one above it, and the reason is written beside it.</p>
+    <p>Line 1: {m:(x+3)^2-(x-3)^2}<br>
+    Line 2: = {m:x^2+6*x+9-(x^2-6*x+9)} (expanding both squares)<br>
+    Line 3: = {m:x^2+6*x+9-x^2+6*x-9} (removing the bracket changes every sign inside it)<br>
+    Line 4: = {m:12*x} (collecting like terms)</p>
+    <p>This is an {term:identity}: it is true for every {m:x}, and the proof starts from one side and turns it into the other. A stranger can check it one line at a time, because each line comes with its {term:justification}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> to check a chain, compare each line with the line directly above it, not with the answer.</p>
+      <ul class="tick">
+        <li>A line is wrong if it is not equal to the line above it. Find the <em>first</em> such line: later lines may be consistent with the wrong one and still be wrong overall.</li>
+        <li>Check a suspect line by putting in a number for {m:x} in both lines. If they give different values, the step is wrong.</li>
+        <li>Write what you did to get each line (expand, factorise, collect), so a reader can see that it is allowed.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: find the first wrong line</h3>
+      <p>Here is an attempt to show that {m:(x+2)*(x^2-2*x+4)=x^3+8}.</p>
+      <p>Line 1: {m:(x+2)*(x^2-2*x+4)}<br>
+      Line 2: = {m:x^3-2*x^2+4*x+2*x^2-4*x+8}<br>
+      Line 3: = {m:x^3+4*x+8}<br>
+      Line 4: = {m:x^3+8}</p>
+      <ol class="steps"><li>Compare line 2 with line 1. Multiplying {m:x} by each term of the bracket gives {m:x^3-2*x^2+4*x}, and multiplying 2 by each term gives {m:2*x^2-4*x+8}. Line 2 is right.</li><li>Compare line 3 with line 2. The terms {m:-2*x^2} and {m:2*x^2} cancel, and so do {m:4*x} and {m:-4*x}, leaving {m:x^3+8}. Line 3 has a stray {m:4*x}, so it is wrong.</li></ol>
+      <p>The first wrong line is line 3. Line 4 happens to be the answer we wanted, but it does not follow from line 3, so the proof does not work.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the error is at the end</h3>
+      <p>Line 1: {m:(n+1)^2-(n-1)^2}<br>
+      Line 2: = {m:n^2+2*n+1-(n^2-2*n+1)}<br>
+      Line 3: = {m:n^2+2*n+1-n^2+2*n-1}<br>
+      Line 4: = {m:4}</p>
+      <ol class="steps"><li>Line 2 expands both squares correctly. Line 3 removes the bracket and changes every sign inside it, which is correct.</li><li>Line 3 collects to {m:4*n}, not {m:4}. Test with {m:n=2}: line 3 gives 8 (the same as {m:3^2-1^2}), and line 4 gives 4.</li></ol>
+      <p>The first wrong line is line 4. Putting in a number is a quick way to see that two lines are not equal.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Complete this proof that {m:(x+2)^2-(x-2)^2=8*x}.</p>
+      <p>Line 1: {m:(x+2)^2-(x-2)^2}<br>
+      Line 2: = {m:x^2+4*x+4-(x^2-4*x+4)}<br>
+      Line 3: = {m:x^2+4*x+4-x^2+}<span class="blank" data-answers="4">___</span>{m:*x-}<span class="blank" data-answers="4">___</span><br>
+      Line 4: = <span class="blank" data-answers="8">___</span>{m:*x}</p>
+      <details class="check-line"><summary>Check my answer</summary><p>Removing the bracket changes {m:-4*x} to {m:+4*x} and {m:+4} to {m:-4}. Then {m:4*x+4*x=8*x} and {m:4-4=0}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: each line must follow from the one before</h2>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">Here is an attempt to show that {m:(2*n+1)^2-1=4*n*(n+1)}. Line 1: {m:(2*n+1)^2-1}. Line 2: = {m:4*n^2+2*n+1-1}. Line 3: = {m:4*n^2+2*n}. Line 4: = {m:2*n*(2*n+1)}. Which is the first line that does not follow from the line before it? Give the line number. Type the number only.</p>
+      <ol class="ladder"><li>Expand {m:(2*n+1)^2} carefully.</li><li>Compare each line with the one above it.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">Line 4 does follow from line 3: {m:2*n*(2*n+1)=4*n^2+2*n}. The first error is earlier.</li>
+        <li data-if="3">Line 3 does follow from line 2: {m:+1-1} cancels. The first error is earlier.</li>
+      </ul>
+      <div class="solution"><p>{m:(2*n+1)^2=4*n^2+4*n+1}, but line 2 has {m:2*n}, so line 2 does not follow from line 1. Lines 3 and 4 are consistent with line 2. The first wrong line is 2.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Here is an attempt to show that {m:frac(1, n)-frac(1, n+1)=frac(1, n*(n+1))}. Line 1: {m:frac(1, n)-frac(1, n+1)}. Line 2: = {m:frac(n+1, n*(n+1))-frac(n, n*(n+1))}. Line 3: = {m:frac(n+1+n, n*(n+1))}. Line 4: = {m:frac(2*n+1, n*(n+1))}. Which is the first line that does not follow from the line before it? Give the line number. Type the number only.</p>
+      <ol class="ladder"><li>With a common denominator, subtract the numerators.</li><li>Try {m:n=1} in lines 2 and 3.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">Line 2 does follow from line 1: both fractions have been rewritten over the common denominator {m:n*(n+1)}.</li>
+        <li data-if="4">Line 4 does follow from line 3: {m:n+1+n=2*n+1}. The first error is earlier.</li>
+      </ul>
+      <div class="solution"><p>Subtracting fractions subtracts the numerators: {m:(n+1)-n=1}. Line 3 adds them. At {m:n=1}, line 2 is {m:frac(2, 2)-frac(1, 2)=frac(1, 2)} and line 3 is {m:frac(3, 2)}. The first wrong line is 3.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Here is an attempt to show that {m:(x+1)^3-(x-1)^3=6*x^2+2}. Line 1: {m:(x+1)^3-(x-1)^3}. Line 2: = {m:x^3+3*x^2+3*x+1-(x^3-3*x^2+3*x-1)}. Line 3: = {m:x^3+3*x^2+3*x+1-x^3+3*x^2-3*x+1}. Line 4: = {m:2*(3*x^2+2)}. Which is the first line that does not follow from the line before it? Give the line number. Type the number only.</p>
+      <ol class="ladder"><li>Collect the terms of line 3 first.</li><li>Then expand line 4 and compare.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">Line 3 does follow from line 2: removing the bracket changes every sign inside it.</li>
+        <li data-if="2">Line 2 does follow from line 1: {m:(x+1)^3} and {m:(x-1)^3} are expanded correctly.</li>
+      </ul>
+      <div class="solution"><p>Line 3 collects to {m:6*x^2+2}. Line 4 expands to {m:6*x^2+4}, which is different. The first wrong line is 4.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">Here is an attempt to simplify {m:frac(x^3-8, x-2)} (for {m:x} not equal to 2). Line 1: {m:frac(x^3-8, x-2)}. Line 2: = {m:frac((x-2)*(x^2+2*x+4), x-2)}. Line 3: = {m:x^2+2*x+4}. Line 4: = {m:(x+1)^2+3}. Line 5: = {m:(x+1)^2+4}. Which is the first line that does not follow from the line before it? Give the line number. Type the number only.</p>
+      <ol class="ladder"><li>Expand {m:(x+1)^2} and compare with line 3.</li><li>Check line 2 by expanding the numerator.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">Line 4 does follow from line 3: {m:(x+1)^2+3=x^2+2*x+1+3=x^2+2*x+4}.</li>
+        <li data-if="3">Line 3 does follow from line 2: the common factor {m:x-2} cancels.</li>
+      </ul>
+      <div class="solution"><p>{m:(x+1)^2+3=x^2+2*x+4}, which matches line 3, but {m:(x+1)^2+4=x^2+2*x+5}. The first wrong line is 5.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">In a chain of equalities such as the ones above, what must be true of every line?</p>
+      <ul class="options">
+        <li data-correct>It is equal to the line before it, and a reason can be given</li>
+        <li data-why="Only the first and last lines have to be the two sides of the identity. The lines in between are steps and are not the answer.">It is equal to the final answer written at the end</li>
+        <li data-why="A line can be longer than the one before it, for example when expanding brackets. What matters is that it is equal and justified.">It is shorter than the line before it</li>
+      </ul>
+      <ol class="ladder"><li>What does the chain prove when all the lines are equal in turn?</li><li>Does it matter whether each line is shorter?</li></ol>
+      <div class="solution"><p>If every line equals the one before it, the first line equals the last. That is what the chain is for.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Do the cases cover everything?</h2>
+    <p><b>An example first.</b> To show that {m:n^2-n} is even for every whole number {m:n}, split into two cases. If {m:n} is even, write {m:n=2*k}: then {m:n^2-n=2*k*(2*k-1)}, which has a factor 2. If {m:n} is odd, write {m:n=2*k+1}: then {m:n^2-n=(2*k+1)*(2*k)}, which also has a factor 2. Every whole number is even or odd, so the two cases cover everything, and the result is proved. This is a {term:proof-by-cases}. The last sentence matters: saying that the cases cover everything is part of the proof.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a list of cases proves the result only if it leaves no number out.</p>
+      <ul class="tick">
+        <li>List the cases, then say why they cover every possibility (&ldquo;every whole number is even or odd&rdquo;).</li>
+        <li>Prove the statement in each case separately.</li>
+        <li>Check for a number the list misses. One missed number is a missing case.</li>
+        <li>Cases such as &ldquo;multiple of 2&rdquo; and &ldquo;multiple of 3&rdquo; can overlap, which is allowed, but they may still leave numbers out, such as 5.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: counting what the cases miss</h3>
+      <p>A proof has two cases: &ldquo;{m:n} is a multiple of 2&rdquo; and &ldquo;{m:n} is a multiple of 3&rdquo;. How many whole numbers from 1 to 30 does it fail to cover?</p>
+      <ol class="steps"><li>There are 15 multiples of 2, 10 multiples of 3, and 5 multiples of 6 (counted in both lists).</li><li>The numbers covered are {m:15+10-5=20}, so the numbers missed are {m:30-20=10}.</li></ol>
+      <p>The proof misses 10 numbers: 1, 5, 7, 11, 13, 17, 19, 23, 25 and 29. A proof with these two cases is incomplete, because for example {m:n=5} is in neither.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a list that looks complete</h3>
+      <p>A proof has two cases for a whole number {m:n}: &ldquo;{m:n>0}&rdquo; and &ldquo;{m:n<0}&rdquo;. Is it complete?</p>
+      <ol class="steps"><li>Every positive number is in the first case, and every negative number is in the second.</li><li>What about {m:n=0}? It is neither positive nor negative.</li></ol>
+      <p>The proof is not complete. {m:n=0} is missing, and it needs its own case or a different split (&ldquo;{m:n>=0}&rdquo; and &ldquo;{m:n<0}&rdquo;).</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A proof has two cases: &ldquo;{m:n} is a multiple of 3&rdquo; and &ldquo;{m:n} is a multiple of 4&rdquo;. How many whole numbers from 1 to 24 does it fail to cover?</p>
+      <ol class="steps"><li>Multiples of 3: <span class="blank" data-answers="8">___</span>. Multiples of 4: <span class="blank" data-answers="6">___</span>. Multiples of both (multiples of 12): <span class="blank" data-answers="2">___</span>.</li><li>Covered: {m:8+6-2=12}. Missed: {m:24-12=}<span class="blank" data-answers="12">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The numbers missed include 1, 2, 5, 7, 10, 11, 13, 14, 17, 19, 22 and 23. There are 12.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: do the cases cover everything?</h2>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">A proof has three cases: &ldquo;{m:n} is a multiple of 2&rdquo;, &ldquo;{m:n} is a multiple of 3&rdquo; and &ldquo;{m:n} is a multiple of 5&rdquo;. How many whole numbers from 1 to 30 does it fail to cover? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>List the numbers from 1 to 30 that are in none of the three lists.</li><li>Or count the covered ones, taking care with overlaps.</li></ol>
+      <ul class="wrong">
+        <li data-if="22">That is the number the proof <em>does</em> cover. The question asks for the number it misses.</li>
+        <li data-if="15">That is the number of odd numbers, or the number of multiples of 2. The proof also covers odd multiples of 3 and of 5.</li>
+      </ul>
+      <div class="solution"><p>The numbers in none of the lists are 1, 7, 11, 13, 17, 19, 23, 29: 8 numbers. The other 22 are covered.</p></div>
+    </div>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">A proof has three cases: &ldquo;{m:n} is a multiple of 2&rdquo;, &ldquo;{m:n} is a multiple of 3&rdquo; and &ldquo;{m:n} is a multiple of 7&rdquo;. How many whole numbers from 1 to 42 does it fail to cover? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The numbers missed share no factor with 42.</li><li>List them, or count the covered ones.</li></ol>
+      <ul class="wrong">
+        <li data-if="30">That is the number the proof <em>does</em> cover. The question asks for the number it misses.</li>
+        <li data-if="21">That is the number of odd numbers from 1 to 42. Some odd numbers are multiples of 3 or 7 and are covered.</li>
+      </ul>
+      <div class="solution"><p>The numbers from 1 to 42 in none of the lists are 1, 5, 11, 13, 17, 19, 23, 25, 29, 31, 37, 41: 12 numbers. The other 30 are covered.</p></div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">A proof has three cases for a whole number {m:n}: &ldquo;{m:n} leaves remainder 0 when divided by 4&rdquo;, &ldquo;remainder 1&rdquo; and &ldquo;remainder 2&rdquo;. How many whole numbers from 1 to 30 does it fail to cover? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Which remainder has no case?</li><li>Count the numbers from 1 to 30 with that remainder.</li></ol>
+      <ul class="wrong">
+        <li data-if="23">That is the number of numbers covered. The question asks for the number missed.</li>
+        <li data-if="3">That is the remainder with no case, not how many numbers have it.</li>
+      </ul>
+      <div class="solution"><p>Remainder 3 has no case. The numbers are 3, 7, 11, 15, 19, 23, 27: 7 numbers. The cases cover the other 23.</p></div>
+    </div>
+    <div class="q" data-answers="38" data-mode="value">
+      <p class="qtext">A proof has three cases: &ldquo;{m:n} is a multiple of 4&rdquo;, &ldquo;{m:n} is a multiple of 6&rdquo; and &ldquo;{m:n} is a multiple of 10&rdquo;. How many whole numbers from 1 to 60 does it fail to cover? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>List or count the numbers in at least one list.</li><li>Multiples of both 4 and 6 are multiples of 12, and so on.</li></ol>
+      <ul class="wrong">
+        <li data-if="22">That is the number the proof <em>does</em> cover. The question asks for the number it misses.</li>
+        <li data-if="45">That is the number of numbers that are not multiples of 4. Some of them are multiples of 6 or 10 and are covered.</li>
+      </ul>
+      <div class="solution"><p>The multiples of 4 are 15 numbers, of 6 are 10, of 10 are 6. Pairs: of 12 are 5, of 20 are 3, of 30 are 2. All three: of 60 is 1. Covered: {m:15+10+6-5-3-2+1=22}. Missed: {m:60-22=38}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which pair of cases covers every whole number?</p>
+      <ul class="options">
+        <li data-correct>{m:n} is even; {m:n} is odd</li>
+        <li data-why="Numbers such as 5 are neither even nor multiples of 3, so they are left out.">{m:n} is a multiple of 2; {m:n} is a multiple of 3</li>
+        <li data-why="n = 10 is neither less than 10 nor greater than 10, so it is left out.">{m:n<10}; {m:n>10}</li>
+      </ul>
+      <ol class="ladder"><li>Look for a number in neither case.</li><li>Test 5 and 10.</li></ol>
+      <div class="solution"><p>Every whole number is even or odd. The other pairs each leave a number out: 5 for the second pair, 10 for the third.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Does the line follow, or does it lose an answer?</h2>
+    <p><b>An example first.</b> When you solve an equation, each line must follow from the one before. Solve {m:2*(x-3)=x+4}. Line 1: {m:2*(x-3)=x+4}. Line 2: {m:2*x-6=x+4} (expanding the bracket). Line 3: {m:x-6=4} (taking {m:x} from both sides). Line 4: {m:x=10} (adding 6 to both sides). Every line follows from the one before, and every move can be undone, so the answer {m:x=10} is the only one. Where a move cannot be undone, or the line is not implied, an answer can be lost or invented.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for each pair of lines, ask &ldquo;does the second follow from the first?&rdquo; with a number that makes the first true.</p>
+      <ul class="tick">
+        <li>Dividing both sides by {m:x} loses the answer {m:x=0}. Move everything to one side and factorise instead.</li>
+        <li>Multiplying or dividing an inequality by a negative number reverses it.</li>
+        <li>&ldquo;{m:x=2} <em>or</em> {m:x=3}&rdquo; and &ldquo;{m:x=2} <em>and</em> {m:x=3}&rdquo; are different: the second can never be true.</li>
+        <li>A line follows if every number that makes the line above true also makes it true.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a division that loses an answer</h3>
+      <p>Line 1: {m:x^2=3*x}. Line 2: {m:x=3}. Does line 2 follow from line 1?</p>
+      <ol class="steps"><li>Test a number that makes line 1 true. {m:x=0}: {m:0=0}, so line 1 is true.</li><li>Line 2 says {m:x=3}, which is false for {m:x=0}.</li></ol>
+      <p>Line 2 does not follow. Dividing by {m:x} assumed that {m:x} is not 0. The correct working is {m:x^2-3*x=0}, so {m:x*(x-3)=0}, so {m:x=0} or {m:x=3}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an inequality that is done correctly</h3>
+      <p>Line 1: {m:7-3*x<-2}. Line 2: {m:-3*x<-9}. Line 3: {m:x>3}.</p>
+      <ol class="steps"><li>Line 2 follows from line 1: take 7 from both sides.</li><li>Line 3 follows from line 2: dividing both sides by {m:-3} reverses the inequality, so {m:<} becomes {m:>}.</li></ol>
+      <p>Test it: {m:x=4} gives {m:7-12=-5<-2}, which is true, and {m:x=2} gives {m:7-6=1}, which is not less than {m:-2}. Each line follows from the one before it.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Solve {m:4*x-3=2*x+9}, writing each line.</p>
+      <p>Line 1: {m:4*x-3=2*x+9}<br>
+      Line 2: {m:2*x-3=}<span class="blank" data-answers="9">___</span> (take {m:2*x} from both sides)<br>
+      Line 3: {m:2*x=}<span class="blank" data-answers="12">___</span> (add 3 to both sides)<br>
+      Line 4: {m:x=}<span class="blank" data-answers="6">___</span> (divide both sides by 2)</p>
+      <details class="check-line"><summary>Check my answer</summary><p>Check in line 1: {m:4*6-3=21} and {m:2*6+9=21}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: does the line follow?</h2>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Here is a solution. Line 1: {m:3*(x+2)=x+12}. Line 2: {m:3*x+6=x+12}. Line 3: {m:2*x=18}. Line 4: {m:x=9}. Which is the first line that does not follow from the line before it? Give the line number. Type the number only.</p>
+      <ol class="ladder"><li>Test {m:x=3}, which makes line 1 true.</li><li>Is line 3 true when {m:x=3}?</li></ol>
+      <ul class="wrong">
+        <li data-if="2">Line 2 does follow from line 1: expanding the bracket gives {m:3*x+6}.</li>
+        <li data-if="4">Line 4 does follow from line 3: dividing both sides by 2 gives {m:x=9}. The first error is earlier.</li>
+      </ul>
+      <div class="solution"><p>Line 2 is {m:3*x+6=x+12}. Taking {m:x} and 6 from both sides gives {m:2*x=6}, not 18. Line 3 does not follow, and the true answer is {m:x=3}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">Here is a solution. Line 1: {m:(x-1)*(x-2)=2*(x-1)}. Line 2: {m:x-2=2}. Which is the first line that does not follow from the line before it? Give the line number. Type the number only.</p>
+      <ol class="ladder"><li>Find a number that makes line 1 true because both sides are 0.</li><li>Is line 2 true for that number?</li></ol>
+      <ul class="wrong">
+        <li data-if="1">Line 1 is the equation given. It does not have to follow from anything.</li>
+        <li data-if="3">There is no line 3. The only line after line 1 is line 2.</li>
+      </ul>
+      <div class="solution"><p>{m:x=1} makes line 1 true ({m:0=0}) and line 2 false ({m:-1} is not 2). Dividing by {m:x-1} lost the answer {m:x=1}. The first line that does not follow is line 2.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Here is a solution. Line 1: {m:5-2*x>1}. Line 2: {m:-2*x>-4}. Line 3: {m:x>2}. Which is the first line that does not follow from the line before it? Give the line number. Type the number only.</p>
+      <ol class="ladder"><li>Test {m:x=0}, which makes line 1 true.</li><li>What happens to an inequality when you divide by a negative number?</li></ol>
+      <ul class="wrong">
+        <li data-if="2">Line 2 does follow from line 1: take 5 from both sides.</li>
+        <li data-if="1">Line 1 is the inequality given. It does not have to follow from anything.</li>
+      </ul>
+      <div class="solution"><p>Dividing {m:-2*x>-4} by {m:-2} reverses the inequality, giving {m:x<2}. Line 3 says {m:x>2}, which is false for {m:x=0}. The first line that does not follow is line 3.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Here is a solution. Line 1: {m:x^2-5*x+6=0}. Line 2: {m:(x-2)*(x-3)=0}. Line 3: {m:x=2} and {m:x=3} (read line 3 literally, as one statement). Which is the first line that does not follow from the line before it? Give the line number. Type the number only.</p>
+      <ol class="ladder"><li>Test {m:x=2}, which makes line 2 true.</li><li>Is &ldquo;{m:x=2} and {m:x=3}&rdquo; true for {m:x=2}?</li></ol>
+      <ul class="wrong">
+        <li data-if="2">Line 2 does follow from line 1: {m:(x-2)*(x-3)=x^2-5*x+6}.</li>
+        <li data-if="1">Line 1 is the equation given. It does not have to follow from anything.</li>
+      </ul>
+      <div class="solution"><p>A product of two brackets is 0 when one bracket is 0, not both. Line 3 should say {m:x=2} <em>or</em> {m:x=3}. As written, &ldquo;and&rdquo; can never be true. Line 3 does not follow.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">From {m:(x-2)*(x-3)=0}, which statement follows?</p>
+      <ul class="options">
+        <li data-correct>{m:x=2} or {m:x=3}</li>
+        <li data-why="This says x equals both numbers at once, which is impossible. The product is 0 when either bracket is 0.">{m:x=2} and {m:x=3}</li>
+        <li data-why="This is the sum of the two roots, not a solution. Test x = 5: the product is 3 times 2, which is 6, not 0.">{m:x=5}</li>
+      </ul>
+      <ol class="ladder"><li>When is a product zero?</li><li>Test each statement with {m:x=2}.</li></ol>
+      <div class="solution"><p>A product is zero when at least one factor is zero, so {m:x-2=0} or {m:x-3=0}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the conclusion back to the first line</h2>
+    <p>You have read a chain from the top. Flipping it means starting from the result you want and asking what unknown value makes the identity true. Here the unknown is a number inside the identity, and you work out what value makes it true.</p>
+    <div class="worked">
+      <h3>Worked example: finding the missing number</h3>
+      <p>The identity {m:(x+a)^2-(x-a)^2=12*x} is true for every {m:x}. Find {m:a}.</p>
+      <ol class="steps"><li>Expanding gives {m:(x+a)^2-(x-a)^2=4*a*x}.</li><li>For this to equal {m:12*x} for every {m:x}, compare the coefficients: {m:4*a=12}, so {m:a=3}.</li></ol>
+      <p>{m:a=3}. Check with {m:x=1}: {m:(1+3)^2-(1-3)^2=16-4=12}.</p>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">The identity {m:(x+a)^2-(x-a)^2=20*x} is true for every {m:x}. Find {m:a}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Expand and simplify the left side.</li><li>Compare the coefficients of {m:x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="20">That is the coefficient on the right. The left side has coefficient {m:4*a}, so {m:4*a=20}.</li>
+        <li data-if="10">You divided 20 by 2. The left side has coefficient {m:4*a}, so divide by 4.</li>
+      </ul>
+      <div class="solution"><p>The left side is {m:4*a*x}, so {m:4*a=20} and {m:a=5}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A proof starts from the result and works backwards, writing line after line with an arrow between them. When is this a valid proof?</p>
+      <ul class="options">
+        <li data-correct>When every line follows from the next one as well as the other way, so each step can be reversed</li>
+        <li data-why="Ending on a true line is not enough. From x = 3 you can reach the true line 0 = 0 by multiplying by 0, but that does not prove x = 3.">When the last line is true</li>
+        <li data-why="The number of lines does not matter. What matters is that each step is valid in the direction you need.">When it has at least five lines</li>
+      </ul>
+      <ol class="ladder"><li>Which direction must the logic go?</li><li>Can you reverse &ldquo;multiply both sides by 0&rdquo;?</li></ol>
+      <div class="solution"><p>Working backwards from the result is valid only if each step can be reversed, so that the true last line leads back to the result.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p class="intro">Each question gives someone&rsquo;s working. Choose what is wrong with it.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext">Ana wants to show that {m:n^2+n} is even for every whole number {m:n}. She checks {m:n=1}, 2, 3, 4, 5 and writes: &ldquo;It is even each time, so it is true for all {m:n}.&rdquo; What is wrong?</p>
+      <ul class="options">
+        <li data-correct>Checking some cases does not prove the result for all {m:n}. She needs an argument that covers every {m:n}</li>
+        <li data-why="n squared plus n is 2, 6, 12, 20, 30 for these values, all even, so the checks are right. The problem is what she concludes from them.">The values she worked out are not even</li>
+        <li data-why="Five examples is enough to suspect the result is true. The problem is that no number of examples proves it for every n.">She needed to check more than five values</li>
+      </ul>
+      <ol class="ladder"><li>Would checking {m:n=6} tell you anything about every other {m:n}?</li><li>What would cover every {m:n} at once?</li></ol>
+      <div class="solution"><p>A proof must cover all whole numbers. For example: {m:n^2+n=n*(n+1)}, and one of two consecutive numbers is even.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Ben writes: &ldquo;Start with {m:1=2}. Multiply both sides by 0: {m:0=0}. This is true, so {m:1=2}.&rdquo; What is wrong?</p>
+      <ul class="options">
+        <li data-correct>Multiplying by 0 cannot be reversed. A true last line does not prove the first line</li>
+        <li data-why="0 times 1 is 0 and 0 times 2 is 0, so the step is calculated correctly. The problem is the logic, not the arithmetic.">0 times 1 is not 0</li>
+        <li data-why="Multiplying both sides by the same number is allowed in general. The problem is that 0 loses all information.">You can never multiply both sides of an equation</li>
+      </ul>
+      <ol class="ladder"><li>Can you get from {m:0=0} back to {m:1=2}?</li><li>Which other starting equations lead to {m:0=0}?</li></ol>
+      <div class="solution"><p>Any equation becomes {m:0=0} when multiplied by 0, so reaching {m:0=0} says nothing about the start.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Cara shows that {m:n*(n+1)*(n+2)} is a multiple of 3 by two cases. If {m:n=3*k}, then {m:n} is a multiple of 3, so the product is too. If {m:n=3*k+1}, then {m:n+2=3*k+3=3*(k+1)}, so the product is too. She concludes it is true for all {m:n}. What is wrong?</p>
+      <ul class="options">
+        <li data-correct>The case {m:n=3*k+2} is missing, so the cases do not cover every whole number</li>
+        <li data-why="n = 3k + 1 gives n + 2 = 3k + 3, which is a multiple of 3, so that case is correct.">The case {m:n=3*k+1} is wrong</li>
+        <li data-why="A proof by cases is a valid method. It only has to cover every number.">A proof by cases is never valid</li>
+      </ul>
+      <ol class="ladder"><li>What remainders are possible when dividing by 3?</li><li>Which remainder has no case?</li></ol>
+      <div class="solution"><p>The remainders on dividing by 3 are 0, 1 and 2. For {m:n=3*k+2}, {m:n+1=3*k+3=3*(k+1)}, so the product is a multiple of 3, but this case has to be written.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Here is an attempt to show that {m:(x+5)^2-(x+1)^2=8*x+24}. Line 1: {m:(x+5)^2-(x+1)^2}. Line 2: = {m:x^2+10*x+25-(x^2+2*x+1)}. Line 3: = {m:x^2+10*x+25-x^2-2*x-1}. Line 4: = {m:8*x+26}. Which is the first line that does not follow from the line before it? Give the line number. Type the number only.</p>
+      <ol class="ladder"><li>Collect the terms of line 3.</li><li>Compare with line 4.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">Line 3 does follow from line 2: removing the bracket changes every sign inside it.</li>
+        <li data-if="2">Line 2 does follow from line 1: both squares are expanded correctly.</li>
+      </ul>
+      <div class="solution"><p>Line 3 collects to {m:8*x+24}, because {m:25-1=24}. Line 4 has 26. The first wrong line is 4.</p></div>
+    </div>
+    <div class="q" data-answers="57" data-mode="value">
+      <p class="qtext">A proof has three cases: &ldquo;{m:n} is a multiple of 3&rdquo;, &ldquo;{m:n} is a multiple of 5&rdquo; and &ldquo;{m:n} is a multiple of 7&rdquo;. How many whole numbers from 1 to 105 does it cover? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Count the numbers covered, taking care with overlaps.</li><li>Or count the numbers that share no factor with 105 and subtract from 105.</li></ol>
+      <ul class="wrong">
+        <li data-if="48">That is the number the proof <em>misses</em>. The question asks for the number it covers.</li>
+        <li data-if="70">That is the number of numbers that are not multiples of 3. Some of them are multiples of 5 or 7 and are covered.</li>
+      </ul>
+      <div class="solution"><p>Multiples of 3: 35, of 5: 21, of 7: 15. Pairs: of 15: 7, of 21: 5, of 35: 3. All three: of 105: 1. Covered: {m:35+21+15-7-5-3+1=57}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">Here is a solution. Line 1: {m:x^2>9}. Line 2: {m:x>3}. Line 3: {m:x>2}. Which is the first line that does not follow from the line before it? Give the line number. Type the number only.</p>
+      <ol class="ladder"><li>Test {m:x=-4}, which makes line 1 true.</li><li>Is line 2 true for {m:x=-4}?</li></ol>
+      <ul class="wrong">
+        <li data-if="3">Line 3 does follow from line 2: any number greater than 3 is greater than 2. The first error is earlier.</li>
+        <li data-if="1">Line 1 is the inequality given. It does not have to follow from anything.</li>
+      </ul>
+      <div class="solution"><p>{m:x^2>9} is true for {m:x=-4} (16 is more than 9), but {m:x>3} is false. The correct statement is {m:x>3} or {m:x<-3}. Line 2 does not follow.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="intro">Write your own answer on paper first when a question says so. Then open the mark scheme and mark yourself honestly.</p>
+    <h3>Question 1 (6 marks)</h3>
+    <p>A student writes this to show that {m:(3*x+1)^2-(3*x-1)^2=12*x}.</p>
+    <p>Line 1: {m:(3*x+1)^2-(3*x-1)^2}<br>
+    Line 2: = {m:9*x^2+6*x+1-(9*x^2-6*x-1)}<br>
+    Line 3: = {m:9*x^2+6*x+1-9*x^2+6*x+1}<br>
+    Line 4: = {m:12*x+2}</p>
+    <div class="q" data-answers="2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Which is the first line that does not follow from the line before it? Give the line number. Type the number only.</p>
+      <ol class="ladder"><li>Expand {m:(3*x-1)^2} and compare with the bracket in line 2.</li><li>Check lines 3 and 4 against line 2 as well.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">Line 4 does follow from line 3: {m:6*x+6*x=12*x} and {m:1+1=2}. The first error is earlier.</li>
+        <li data-if="3">Line 3 does follow from line 2: removing the bracket changes every sign inside it.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:(3*x-1)^2=9*x^2-6*x+1}, but line 2 has {m:-1} at the end. Line 2 does not follow from line 1. The first wrong line is 2.</p>
+        <ul class="markscheme"><li><b>M1</b> for expanding {m:(3*x-1)^2} correctly, or for testing a value of {m:x}</li><li><b>A1</b> for line 2</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="60" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] The identity {m:(3*x+1)^2-(3*x-1)^2=12*x} is true for every {m:x}. Use it to find the value of {m:(3*x+1)^2-(3*x-1)^2} when {m:x=5}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>What is the correct simplified form?</li><li>Check by working out {m:16^2-14^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="62">That uses the student&rsquo;s last line, {m:12*x+2}, which is wrong. The correct form is {m:12*x}.</li>
+        <li data-if="12">That is the coefficient, not the value. Multiply by {m:x=5}.</li>
+      </ul>
+      <div class="solution">
+        <p>The correct simplification is {m:12*x}, so at {m:x=5} the value is {m:12*5=60}. Check: {m:16^2-14^2=256-196=60}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:12*x} or {m:16^2-14^2}</li><li><b>A1</b> for 60</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Write out a correct version of the proof, from line 2 onwards, with a reason for each line. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Expand each square carefully.</li><li>Remove the bracket by changing every sign inside it.</li></ol>
+      <div class="solution">
+        <p>Line 2: = {m:9*x^2+6*x+1-(9*x^2-6*x+1)} (expanding both squares). Line 3: = {m:9*x^2+6*x+1-9*x^2+6*x-1} (removing the bracket changes every sign inside it). Line 4: = {m:12*x} (collecting like terms).</p>
+        <ul class="markscheme"><li><b>B1</b> for a correct line 2 and line 3, with the sign changes shown</li><li><b>B1</b> for {m:12*x} reached, with a reason for each line</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (4 marks)</h3>
+    <div class="q" data-answers="16" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] A proof has two cases: &ldquo;{m:n} is a multiple of 2&rdquo; and &ldquo;{m:n} is a multiple of 5&rdquo;. How many whole numbers from 1 to 40 does it fail to cover? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Count the multiples of 2, of 5, and of 10.</li><li>The number covered is the multiples of 2, plus the multiples of 5, minus the multiples of 10 (counted twice).</li></ol>
+      <ul class="wrong">
+        <li data-if="24">That is the number the proof <em>does</em> cover. The question asks for the number it misses.</li>
+        <li data-if="20">That is the number of odd numbers from 1 to 40. Some of them are multiples of 5 and are covered.</li>
+      </ul>
+      <div class="solution">
+        <p>There are 20 multiples of 2, 8 multiples of 5 and 4 multiples of 10. Covered: {m:20+8-4=24}. Missed: {m:40-24=16}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:20+8-4}, or a list of the numbers missed</li><li><b>A1</b> for 16</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Here is a solution. Line 1: {m:abs(x-1)=3}. Line 2: {m:x-1=3}. Line 3: {m:x=4}. Which is the first line that does not follow from the line before it? Give the line number. Type the number only.</p>
+      <ol class="ladder"><li>Find a number that makes line 1 true.</li><li>There are two such numbers.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">Line 3 does follow from line 2: add 1 to both sides. The first error is earlier.</li>
+        <li data-if="1">Line 1 is the equation given. It does not have to follow from anything.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:x=-2} makes line 1 true ({m:abs(-3)=3}), but line 2 is false for it ({m:-3} is not 3). Line 2 loses the case {m:x-1=-3}. The first line that does not follow is line 2.</p>
+        <ul class="markscheme"><li><b>M1</b> for a value of {m:x} that makes line 1 true and line 2 false, or for {m:x-1=-3}</li><li><b>A1</b> for 2</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why compare with the line before.</b> A proof is a chain, and a chain is only as strong as its weakest link. If every line equals the one before, then the first equals the last. One wrong link breaks that, and the lines after it cannot repair it.</li>
+      <li><b>Why the first wrong line matters.</b> Later lines are often consistent with the wrong one, so the working looks tidy all the way down. Only the first slip is the real error.</li>
+      <li><b>Why cases must cover everything.</b> A proof by cases proves the statement for the numbers in the cases. Numbers that belong to no case have not been proved, so the result is only proved for the covered ones.</li>
+      <li><b>Why some steps lose answers.</b> Dividing by {m:x} assumes {m:x} is not 0, and reading &ldquo;or&rdquo; as &ldquo;and&rdquo; makes the claim impossible. These are steps where the new line is stronger than the old one, so some answers of the old line are lost.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Comparing each line with the answer instead of with the line before it.</li>
+      <li>Trusting a tidy last line, and not looking for the first wrong one.</li>
+      <li>Forgetting that removing a bracket with a minus sign in front changes every sign inside.</li>
+      <li>Listing cases without saying why they cover everything, or leaving one out.</li>
+      <li>Dividing both sides by an expression that could be zero.</li>
+      <li>Treating a few checked examples as a proof.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="habit-write-up">
+      <li><label><input type="checkbox"> check a chain of algebra line by line, and find the first line that does not follow</label></li>
+      <li><label><input type="checkbox"> test a suspect line by putting a number in both lines</label></li>
+      <li><label><input type="checkbox"> write a reason beside each line of a proof</label></li>
+      <li><label><input type="checkbox"> split a proof into cases, and say why the cases cover every number</label></li>
+      <li><label><input type="checkbox"> find a number that a list of cases leaves out</label></li>
+      <li><label><input type="checkbox"> spot a step that loses an answer, or that reads &ldquo;or&rdquo; as &ldquo;and&rdquo;</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the map</a></p>
+  </div>
+</section>
+</main>
