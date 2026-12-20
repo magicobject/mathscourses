@@ -129,7 +129,7 @@ The sticker (the medal with one of the cast, chosen from the mission id) goes on
 - `public/js/ks1-motion.mjs` decides Calm (the switch, kept in `mc-ks1-calm-v1`, or the device's reduced-motion setting, which always wins). The hub carries the switch; the stage will read the same decision.
 - `public/css/ks1.css` holds the motion rules: only `transform` and `opacity`, idle bob 2s x 3 (six seconds, then stops), sparkle 0.8s, and Calm switching every animation off. `test-unit/ks1-motion.test.mjs` scans the stylesheet for these rules.
 - The Calm switch is ink on paper (16.82 light, 16.59 dark) and ink on the year tint when on (13.74 for Year 1, 14.44 for Year 2 light), so it clears the contrast rule in both states; on or off is told by its words, never by colour.
-- `scripts/ks1-lint-lib.mjs` is the readability lint (sentence length, banned words, the word list read from `ks1-word-list.md`). It is built and tested; it is pointed at mission pages when the first one is written.
+- `src/book/ks1/lint-lib.mjs` is the readability lint (sentence length, banned words, the word list read from `ks1-word-list.md`). It is built and tested; it is pointed at mission pages when the first one is written.
 
 ## 10. Not yet decided (for phase 1 and the prototype)
 - Final artwork for characters, map places and stickers (drawn once the prototype shape is approved).

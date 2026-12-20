@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { lintLine, allowedWordsFrom, wordsOf, sentencesOf, BANNED_WORDS } from '../scripts/ks1-lint-lib.mjs';
+import { lintLine, allowedWordsFrom, wordsOf, sentencesOf, BANNED_WORDS } from '../src/book/ks1/lint-lib.mjs';
 import { loadMissions } from '../src/book/ks1/load.mjs';
 
 const allowedWords = allowedWordsFrom(readFileSync(new URL('../docs/ks1-word-list.md', import.meta.url), 'utf8'));
