@@ -57,7 +57,7 @@ const CASES = [
   { raw: 'walks 14 km east, then 15 km north', key: hypotenuse(14 - 6, 15), slips: [14 + 15 + 6, 14 + 15] },
   { raw: 'A box is 2 cm wide', key: Math.sqrt(2 * 2 + 3 * 3 + 6 * 6), slips: [2 + 3 + 6, Math.sqrt(3 * 3 + 6 * 6)], tolerance: 0.01 },
   { raw: 'A 25 m ladder leans', key: Math.sqrt(25 ** 2 - (Math.sqrt(25 ** 2 - 7 ** 2) - 4) ** 2) - 7, slips: [Math.sqrt(25 ** 2 - (Math.sqrt(25 ** 2 - 7 ** 2) - 4) ** 2), 4] },
-  { raw: '{m:(1, 2)} and {m:(7, 10)}', key: hypotenuse(7 - 1, 10 - 2), slips: [6 + 8, 10 - 2] },
+  { raw: '{m:(2, 1)} and {m:(7, 13)}', key: hypotenuse(7 - 2, 13 - 1), slips: [5 + 12, 13 - 1] },
   // lesson 3
   { raw: '{m:x^2-4*x-5<0}', key: integers(-100, 100, (x) => x * x - 4 * x - 5 < 0).length, slips: [integers(-100, 100, (x) => x * x - 4 * x - 5 <= 0).length, integers(0, 5, (x) => x * x - 4 * x - 5 <= 0).length] },
   { raw: '{m:-6<=x<=6} satisfy {m:x^2>=9}', key: integers(-6, 6, (x) => x * x >= 9).length, slips: [integers(-6, 6, (x) => x * x > 9).length, integers(-6, 6, (x) => x * x <= 9).length] },
@@ -66,7 +66,7 @@ const CASES = [
   { raw: 'What is {m:c}?', key: (() => { const [r, s] = [-2, 7]; return r * s; })(), slips: [14, -(-2 + 7)] },
   // mixed review
   { raw: '{m:x^2=6*x-9}', key: solutionCount(square, (x) => 6 * x - 9), slips: [0, 2] },
-  { raw: '{m:(-1, -2)} and {m:(8, 10)}', key: hypotenuse(8 + 1, 10 + 2), slips: [9 + 12, 12] },
+  { raw: '{m:(-4, -6)} and {m:(16, 15)}', key: hypotenuse(16 + 4, 15 + 6), slips: [20 + 21, 15 + 6] },
   { raw: '{m:x^2-6*x+8<=0}', key: integers(-100, 100, (x) => x * x - 6 * x + 8 <= 0).length, slips: [integers(-100, 100, (x) => x * x - 6 * x + 8 < 0).length, 2] },
   // exam style
   { raw: 'How many real solutions does the equation have', key: solutionCount(cube, (x) => 9 * x), slips: [solutionCount(square, () => 9), 1] },
@@ -143,6 +143,7 @@ test('the numbers in the lesson text and worked examples are right', () => {
   // lesson 2: 6, 8, 10; ladder 12; box 13; boat 15
   assert.equal(hypotenuse(6, 8), 10); assert.equal(6 + 8, 14);
   assert.equal(169 - 25, 144); assert.equal(Math.sqrt(144), 12); assert.equal(13 - 5, 8);
+  assert.equal(289 - 64, 225); assert.equal(Math.sqrt(225), 15); assert.equal(17 - 8, 9); assert.equal(17 + 8, 25);
   assert.equal(hypotenuse(3, 4), 5); assert.equal(hypotenuse(5, 12), 13); assert.equal(3 + 4 + 12, 19);
   assert.equal(225, 9 * 9 + 12 * 12); assert.equal(9 + 12, 21);
   // check-set solutions
@@ -150,7 +151,7 @@ test('the numbers in the lesson text and worked examples are right', () => {
   assert.equal(4 + 9, 13); assert.equal(13 + 36, 49);
   assert.equal(25 ** 2 - 7 ** 2, 576); assert.equal(Math.sqrt(576), 24); assert.equal(24 - 4, 20);
   assert.equal(25 ** 2 - 20 ** 2, 225); assert.equal(Math.sqrt(225), 15); assert.equal(15 - 7, 8);
-  assert.equal(10 - 2, 8); assert.equal(7 - 1, 6);
+  assert.equal(hypotenuse(5, 12), 13); assert.equal(hypotenuse(20, 21), 29); assert.equal(20 ** 2 + 21 ** 2, 841);
   // lesson 3
   assert.deepEqual(integers(-100, 100, (x) => x * x < 2 * x + 3), [0, 1, 2]);
   assert.equal(integers(-100, 100, (x) => x * x <= 2 * x + 3).length, 5);
@@ -173,8 +174,7 @@ test('the numbers in the lesson text and worked examples are right', () => {
   assert.deepEqual(roots(1, -2, -3), [-1, 3]);
   // spot the mistake
   assert.ok((-4) ** 2 > 9);
-  assert.equal(0 ** 3, 0);
-  assert.deepEqual(range(-3, 3).filter((x) => x ** 3 === x), [-1, 0, 1]);
+  assert.deepEqual(range(-3, 3).filter((x) => x ** 3 === x ** 2), [0, 1]);
   // mixed review and exam style
   assert.equal(3 * 3, 6 * 3 - 9);
   assert.deepEqual([2, 4].map((x) => [x * x, 6 * x - 9]), [[4, 3], [16, 15]]);
