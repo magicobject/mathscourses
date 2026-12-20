@@ -1,0 +1,502 @@
+<main class="book strand-be-habits" data-calc="scientific" data-book-page="topic" data-topic="habit-small-cases">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Habits &middot; Part 1</span>
+      <h1>Try small cases and look for a pattern</h1>
+      <p class="lead">When a problem asks about every number, or about a very large one, you rarely see the answer straight away. This page trains the habit that gets you started: work out the smallest cases by hand, put the results in a table, and look for what repeats. The pattern gives you a guess. The last lesson is the most important one: a guess from small cases is not yet an answer, and you must test it before you trust it.</p>
+      <p class="where-use"><b>Where you will use this:</b> at the start of almost every unfamiliar problem in this course, and in counting, sequences and sums, where the pattern is often the whole way in.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Beyond A-level Course</a> <span aria-hidden="true">/</span> <span>Try small cases and look for a pattern</span></nav>
+    {page-facts}
+    {/page-facts}
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up on arithmetic sequences. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="32" data-mode="value">
+      <p class="qtext">An arithmetic sequence begins 5, 8, 11, &hellip;. What is its 10th term? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The sequence goes up by 3 each time.</li><li>To reach the 10th term from the 1st, how many steps of 3 do you take?</li></ol>
+      <ul class="wrong">
+        <li data-if="35">You took 10 steps of 3. The 10th term is 9 steps after the first term, because the first term is already there.</li>
+        <li data-if="30">That is 10 &times; 3. The sequence starts at 5, not at 0, so add the 9 steps to 5.</li>
+      </ul>
+      <div class="solution"><p>The 10th term is the first term plus 9 steps of 3: {m:5+9*3=32}.</p></div>
+    </div>
+    <div class="q" data-answers="48" data-mode="value">
+      <p class="qtext">Find the sum of the first 6 terms of the arithmetic sequence 3, 5, 7, 9, &hellip;. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>List the six terms.</li><li>Pair the first with the last, the second with the second last, and so on.</li></ol>
+      <ul class="wrong">
+        <li data-if="78">You multiplied the number of terms by the last term, 13. That would be the answer only if every term were 13.</li>
+        <li data-if="54">You used 6 steps instead of 5 between the first and last terms. There are 6 terms, so 5 steps.</li>
+      </ul>
+      <div class="solution"><p>The terms are 3, 5, 7, 9, 11, 13. Three pairs each add to {m:3+13=16}, so the sum is {m:3*16=48}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Start with the smallest cases</h2>
+    <p><b>An example first.</b> What is the sum of the first 20 odd numbers? Adding twenty numbers is slow, and you would not learn anything from it. Instead, ask the same question for 1, 2, 3, 4 and 5 odd numbers, and write the answers down: 1, then 1 + 3 = 4, then 1 + 3 + 5 = 9, then 16, then 25. These are the square numbers. The sum of the first 5 odd numbers is {m:5^2=25}, so a good guess is that the sum of the first {m:n} odd numbers is {m:n^2}, and the sum of the first 20 is {m:20^2=400}.</p>
+    <p>The habit has three moves: <b>work out</b> the small cases carefully, <b>tabulate</b> them in order, and <b>look</b> at what changes and what stays the same from one row to the next.</p>
+    <div class="key">
+      <p><b>Key idea:</b> when you cannot see how to solve a problem for a large case, solve it for the smallest cases first.</p>
+      <ul class="tick">
+        <li>Use cases 1, 2, 3, 4, 5 in order, so that each row can be compared with the one before.</li>
+        <li>Do each case by an honest method, not by the pattern you hope to find.</li>
+        <li>Ask what changes from one row to the next, and why.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: handshakes</h3>
+      <p>Each person in a room shakes hands once with every other person. How many handshakes are there when 10 people are in the room?</p>
+      <ol class="steps"><li>Small cases: 2 people give 1 handshake. 3 people give 3 (each of three pairs). 4 people give 6. 5 people give 10.</li><li>Look at what changes. The totals 1, 3, 6, 10 go up by 2, 3 and 4. When a new person arrives, they shake hands with everyone already there, so the new handshakes number one fewer than the people in the room at the end.</li><li>Carry on the pattern: 6 people give {m:10+5=15}, 7 give {m:15+6=21}, 8 give {m:21+7=28}, 9 give {m:28+8=36}, 10 give {m:36+9=45}.</li></ol>
+      <p>The answer is 45. There is also a direct reason: each of the 10 people shakes 9 hands, which is {m:10*9=90} hands, and each handshake uses two hands, so there are {m:frac(10*9, 2)=45} handshakes.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the sum of the first n positive integers</h3>
+      <p>Find a rule for 1 + 2 + 3 + &hellip; + {m:n}, and use it for {m:n=100}.</p>
+      <ol class="steps"><li>Small cases: the sums for {m:n=1,2,3,4,5} are 1, 3, 6, 10, 15.</li><li>These are the same numbers as the handshake totals, one place along: the sum for {m:n} equals the handshakes among {m:n+1} people, which is {m:frac(n*(n+1), 2)}.</li><li>Test the guess on a case not yet used: for {m:n=6}, the sum is {m:1+2+3+4+5+6=21} and {m:frac(6*7, 2)=21}.</li><li>For {m:n=100}: {m:frac(100*101, 2)=5050}.</li></ol>
+      <p>The answer is 5050. Step 3 matters: the rule was found from five cases, and the sixth case checks it.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the sum of the first 10 even numbers: 2 + 4 + 6 + &hellip; + 20.</p>
+      <ol class="steps"><li>Small cases: the sums of the first 1, 2, 3, 4 even numbers are 2, 6, 12 and 20. The sum of the first 5 even numbers is {m:20+10=}<span class="blank" data-answers="30">___</span>.</li><li>The totals are 1 &times; 2, 2 &times; 3, 3 &times; 4, 4 &times; 5, so the sum of the first {m:n} even numbers looks like {m:n*(n+1)}. For {m:n=10} this is {m:10*11=}<span class="blank" data-answers="110">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The sum is 110. Check it another way: the even numbers are twice the numbers 1 to 10, and {m:2*55=110}, because 1 + 2 + &hellip; + 10 is 55.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: start with the smallest cases</h2>
+    <div class="q" data-answers="66" data-mode="value">
+      <p class="qtext">Each pair of 12 towns is joined by exactly one road. How many roads are there? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Try 2, 3, 4 towns and count the roads.</li><li>Does this look like another problem you have seen on this page?</li></ol>
+      <ul class="wrong">
+        <li data-if="132">That counts each road twice, once from each end. Divide by 2.</li>
+        <li data-if="78">That is the number of roads for 13 towns. With 12 towns, the 12th town adds 11 roads to the total for 11 towns.</li>
+      </ul>
+      <div class="solution"><p>Each town has a road to the other 11, which is {m:12*11=132} road ends, and each road has two ends, so there are {m:frac(12*11, 2)=66} roads. This is the same count as handshakes among 12 people.</p></div>
+    </div>
+    <div class="q" data-answers="100" data-mode="value">
+      <p class="qtext">What is the sum of the first 10 odd numbers? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Work out the sums of the first 1, 2, 3 and 4 odd numbers.</li><li>What kind of number do you get each time?</li></ol>
+      <ul class="wrong">
+        <li data-if="110">That is the sum of the first 10 <em>even</em> numbers. Each odd number is 1 less than the matching even number, so the sum of the odd numbers is 10 less.</li>
+        <li data-if="19">That is the 10th odd number, not the sum of the first 10.</li>
+      </ul>
+      <div class="solution"><p>The sums of the first 1, 2, 3, 4 odd numbers are 1, 4, 9, 16: the squares. So the sum of the first 10 is {m:10^2=100}.</p></div>
+    </div>
+    <div class="q" data-answers="240" data-mode="value">
+      <p class="qtext">What is the sum of the first 15 even numbers, 2 + 4 + 6 + &hellip;? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Use the pattern for the first {m:n} even numbers from the example above.</li><li>Check the pattern on the first 3 even numbers before you use it.</li></ol>
+      <ul class="wrong">
+        <li data-if="225">That is the sum of the first 15 <em>odd</em> numbers. The sum of the first 15 even numbers is 15 more.</li>
+        <li data-if="30">That is the 15th even number, not the sum of the first 15.</li>
+      </ul>
+      <div class="solution"><p>The sum of the first {m:n} even numbers is {m:n*(n+1)}. For {m:n=15}: {m:15*16=240}. Check on 3 numbers: {m:2+4+6=12} and {m:3*4=12}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">You are asked how many squares of any size are on a 3 by 3 board. What is the best first move?</p>
+      <ul class="options">
+        <li data-correct>Count the squares on a 1 by 1 board and on a 2 by 2 board, then look at how the counts change</li>
+        <li data-why="There is nothing to guess from yet. A guess without small cases behind it is a hope.">Guess a rule and test it on the 3 by 3 board</li>
+        <li data-why="Large cases are slow, and the count is likely to go wrong. The point is to start with cases small enough to be certain of.">Draw the largest board you can and count every square</li>
+      </ul>
+      <ol class="ladder"><li>Which cases can you be sure of?</li><li>What would you compare them with?</li></ol>
+      <div class="solution"><p>Start with the cases you can count with certainty (1 by 1 and 2 by 2) and look at how the totals change. The 3 by 3 board is then the next row of the table.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Find the rule by taking differences</h2>
+    <p><b>An example first.</b> A sequence begins 2, 5, 10, 17, 26. What is the 10th term? Write the {term:first-difference|first differences}: 3, 5, 7, 9. They are not equal, so the sequence does not go up in equal steps. Now take the differences of those: 2, 2, 2. These are the {term:second-difference|second differences}, and they are all equal. That points to a rule with {m:n^2} in it. Compare the terms with {m:n^2}, which is 1, 4, 9, 16, 25: every term is exactly 1 more. So the rule is {m:n^2+1}, and the 10th term is {m:10^2+1=101}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> take differences until they are equal.</p>
+      <ul class="tick">
+        <li>First differences all equal to {m:d}: the rule is {m:d*n} plus a constant.</li>
+        <li>Second differences all equal to {m:c}: the rule starts with {m:frac(c, 2)*n^2}. Take that away from the terms and look at what is left.</li>
+        <li>Always check the rule against every term you were given, not only the first.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: equal first differences</h3>
+      <p>A sequence begins 7, 11, 15, 19. Find a rule for the {m:n}th term.</p>
+      <ol class="steps"><li>The first differences are 4, 4, 4, so the terms go up by 4 each time and the rule starts {m:4*n}.</li><li>Take {m:4*n} away: 4, 8, 12, 16 taken from 7, 11, 15, 19 leaves 3, 3, 3, 3.</li><li>The rule is {m:4*n+3}. Check: {m:4*4+3=19}.</li></ol>
+      <p>The {m:n}th term is {m:4*n+3}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: second differences of 4</h3>
+      <p>A sequence begins 1, 6, 15, 28. Find a rule for the {m:n}th term.</p>
+      <ol class="steps"><li>First differences: 5, 9, 13. Second differences: 4, 4. They are equal to 4, so the rule starts with {m:frac(4, 2)*n^2}, which is {m:2*n^2}.</li><li>The terms {m:2*n^2} are 2, 8, 18, 32. Subtract them from the sequence: {m:1-2=-1}, {m:6-8=-2}, {m:15-18=-3}, {m:28-32=-4}. These are {m:-n}.</li><li>The rule is {m:2*n^2-n}. Check on the 4th term: {m:2*16-4=28}.</li></ol>
+      <p>The {m:n}th term is {m:2*n^2-n}. Notice that second differences of 4 gave {m:2*n^2}, not {m:4*n^2}: the coefficient is half of the second difference.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A sequence begins 4, 7, 12, 19. Find the 10th term.</p>
+      <ol class="steps"><li>First differences: 3, 5, 7. The second differences are all <span class="blank" data-answers="2">___</span>, so the rule starts with {m:n^2}.</li><li>The terms {m:n^2} are 1, 4, 9, 16. Subtracting them from 4, 7, 12, 19 leaves the constant <span class="blank" data-answers="3">___</span>.</li><li>The rule is {m:n^2+3}, so the 10th term is {m:10^2+3=}<span class="blank" data-answers="103">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The rule {m:n^2+3} gives 4, 7, 12, 19 for {m:n=1,2,3,4}, which matches every given term. The 10th term is 103.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: find the rule by taking differences</h2>
+    <div class="q" data-answers="105" data-mode="value">
+      <p class="qtext">A sequence begins 6, 9, 14, 21, 30. What is its 10th term? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write the first differences, then the second differences.</li><li>Compare the terms with {m:n^2}: 1, 4, 9, 16, 25.</li></ol>
+      <ul class="wrong">
+        <li data-if="75">You carried on adding the last difference, 9. The differences are not equal: they keep going up by 2.</li>
+        <li data-if="100">That is {m:10^2}. The terms are each 5 more than the squares, so the 5 must be added back.</li>
+      </ul>
+      <div class="solution"><p>The first differences are 3, 5, 7, 9 and the second differences are all 2, so the rule starts {m:n^2}. Each term is 5 more than {m:n^2}, so the rule is {m:n^2+5} and the 10th term is {m:10^2+5=105}.</p></div>
+    </div>
+    <div class="q" data-answers="135" data-mode="value">
+      <p class="qtext">A sequence begins 2, 9, 20, 35, 54. What is its 8th term? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The second differences tell you the coefficient of {m:n^2}. Remember it is half of them.</li><li>Take {m:2*n^2} away from each term and look at what is left: 0, 1, 2, 3, 4.</li></ol>
+      <ul class="wrong">
+        <li data-if="128">That is {m:2*8^2}. The terms are not only {m:2*n^2}: what is left after taking it away is {m:n-1}, which must be added back.</li>
+        <li data-if="256">You used the second difference, 4, as the coefficient of {m:n^2}. The coefficient is half of the second difference.</li>
+      </ul>
+      <div class="solution"><p>The first differences are 7, 11, 15, 19 and the second differences are all 4, so the rule starts {m:2*n^2}. Subtracting leaves 0, 1, 2, 3, 4, which is {m:n-1}. The rule is {m:2*n^2+n-1}, and the 8th term is {m:2*64+8-1=135}. Check on the 5th term: {m:2*25+5-1=54}.</p></div>
+    </div>
+    <div class="q" data-answers="24" data-mode="value">
+      <p class="qtext">A sequence begins 5, 9, 13, 17, &hellip;. Which term of the sequence is equal to 97? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The first differences are all 4. Write the rule for the {m:n}th term.</li><li>Put the rule equal to 97 and solve for {m:n}. The question asks for the position, not the value.</li></ol>
+      <ul class="wrong">
+        <li data-if="23">That is the number of steps of 4 from the first term (5) to 97. The first term is itself a term, so the position is one more than the number of steps.</li>
+        <li data-if="24.25">That is {m:frac(97, 4)}, which is not a whole number, so it cannot be a position. Use the rule {m:4*n+1}.</li>
+      </ul>
+      <div class="solution"><p>The rule is {m:4*n+1}. Setting {m:4*n+1=97} gives {m:4*n=96} and {m:n=24}. Check: {m:4*24+1=97}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The first differences of a sequence are 5, 7, 9, 11, and the second differences are all 2. What does this tell you about the rule for the {m:n}th term?</p>
+      <ul class="options">
+        <li data-correct>It contains {m:n^2}, with coefficient 1</li>
+        <li data-why="Second differences of 2 give a coefficient of 1 for n squared, because the coefficient is half of the second difference. A rule of 2n has equal first differences.">It is {m:2*n}</li>
+        <li data-why="An arithmetic sequence has equal first differences. These first differences are not equal.">The sequence is arithmetic</li>
+      </ul>
+      <ol class="ladder"><li>Are the first differences equal?</li><li>What does an equal second difference of {m:c} give?</li></ol>
+      <div class="solution"><p>The first differences are not equal but the second differences are, so the rule has an {m:n^2} term. Its coefficient is half of 2, which is 1.</p></div>
+    </div>
+    <div class="q" data-answers="35" data-mode="value">
+      <p class="qtext">A sequence begins 1, 5, 12, 22, &hellip;, and the second differences are all 3. What is the next term? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write the first differences: 4, 7, 10.</li><li>The second differences are 3, so the next first difference is 3 more than 10.</li></ol>
+      <ul class="wrong">
+        <li data-if="32">You added the last first difference, 10, again. The first differences keep growing by 3.</li>
+        <li data-if="26">You added 4 to the last term. The first difference after 10 is 13, not 4.</li>
+      </ul>
+      <div class="solution"><p>The first differences are 4, 7, 10 and the next is {m:10+3=13}. The next term is {m:22+13=35}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. A pattern is a guess until it is tested</h2>
+    <p><b>An example first.</b> Try {m:n^2+n+41} for {m:n=1,2,3,4,5}. You get 43, 47, 53, 61, 71, and every one is a {term:prime|prime number}. Five cases, five primes, and a pattern: it looks as if the expression is always prime. But it is not. For {m:n=40} it gives {m:40^2+40+41=1681}, which is {m:41*41}. The pattern held for the first 39 cases and then failed.</p>
+    <p>A statement that fits the cases you have tried, but is not proved, is a {term:conjecture}. One case where it fails, called a {term:counterexample}, is enough to show the conjecture is false. Fitting more cases makes a conjecture more believable but never proves it.</p>
+    <div class="key">
+      <p><b>Key idea:</b> after finding a pattern, do two things before you rely on it.</p>
+      <ul class="tick">
+        <li>Test it on a case you did <em>not</em> use to find it, preferably one that is a little larger.</li>
+        <li>Look for a reason that explains the pattern. If you cannot find one, treat the answer as a good guess and say so.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the same terms, two rules</h3>
+      <p>A sequence begins 1, 2, 4. Two students find rules: Anna says {m:2^(n-1)} and Ben says {m:frac(n^2-n+2, 2)}. Do both fit? What is the 4th term for each?</p>
+      <ol class="steps"><li>Anna: {m:2^0=1}, {m:2^1=2}, {m:2^2=4}. It fits.</li><li>Ben: for {m:n=1}, {m:frac(1-1+2, 2)=1}. For {m:n=2}, {m:frac(4-2+2, 2)=2}. For {m:n=3}, {m:frac(9-3+2, 2)=4}. It fits.</li><li>The 4th term: Anna gives {m:2^3=8} and Ben gives {m:frac(16-4+2, 2)=7}.</li></ol>
+      <p>Three terms fit both rules, and they disagree on the next. The terms alone cannot say which rule is meant. A fourth term, or a reason, is needed.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: testing a rule on one more case</h3>
+      <p>The sums of the first 1, 2, 3 and 4 cubes are 1, 9, 36 and 100. These are 1&sup2;, 3&sup2;, 6&sup2; and 10&sup2;. Guess a rule, then test it on the sum of the first 5 cubes.</p>
+      <ol class="steps"><li>The numbers 1, 3, 6, 10 are the sums of the first 1, 2, 3 and 4 positive integers. So guess that the sum of the first {m:n} cubes is the square of 1 + 2 + &hellip; + {m:n}.</li><li>Predict for 5: {m:1+2+3+4+5=15}, so the guess gives {m:15^2=225}.</li><li>Test by adding: {m:1+8+27+64+125=225}.</li></ol>
+      <p>The guess passes a case that was not used to find it. That raises confidence but does not prove the rule. It is still a conjecture until there is a reason.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The values of {m:n^2-n+17} for {m:n=1,2,3,4,5} are 17, 19, 23, 29, 37, all prime. Is it prime for every positive integer {m:n}? Try {m:n=17}.</p>
+      <ol class="steps"><li>At {m:n=17}, {m:17^2-17+17=}<span class="blank" data-answers="289">___</span>.</li><li>Since {m:n^2-n+17} becomes {m:17^2} when {m:n=17}, the value is 17 &times; <span class="blank" data-answers="17">___</span>, which is not prime.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:n=17} is a counterexample: the value is 289, which is {m:17*17}. The claim that the expression is always prime is false.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a pattern is a guess until it is tested</h2>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">The values of {m:n^2+n+11} for {m:n=1} to {m:9} are all prime. What is the smallest positive integer {m:n} for which {m:n^2+n+11} is <em>not</em> prime? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Try {m:n=10}.</li><li>Look for a factor you can spot in the value.</li></ol>
+      <ul class="wrong">
+        <li data-if="11">{m:11^2+11+11=143}, which is {m:11*13}, so 11 does fail, but a smaller value fails first.</li>
+        <li data-if="121">That is the value of the expression at the smallest failing {m:n}, not the value of {m:n}.</li>
+      </ul>
+      <div class="solution"><p>For {m:n=10}: {m:10^2+10+11=121}, which is {m:11*11}, so it is not prime. The values for {m:n=1} to {m:9} are 13, 17, 23, 31, 41, 53, 67, 83, 101, all prime, so 10 is the smallest.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">The claim is that {m:3^n>n^3} for every positive integer {m:n}. What is the smallest positive integer {m:n} for which the claim is false? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Test {m:n=1}, {m:n=2}, {m:n=3} in turn.</li><li>&ldquo;Greater than&rdquo; does not include equal.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">{m:3^2=9} and {m:2^3=8}, and 9 is greater than 8, so the claim holds at {m:n=2}.</li>
+        <li data-if="4">{m:3^4=81} and {m:4^3=64}, and 81 is greater than 64, so the claim holds at {m:n=4}. The claim has already failed at a smaller {m:n}.</li>
+      </ul>
+      <div class="solution"><p>At {m:n=1}: 3 &gt; 1. At {m:n=2}: 9 &gt; 8. At {m:n=3}: {m:3^n=27} and {m:n^3=27} are equal, so {m:3^n>n^3} is false. The smallest counterexample is {m:n=3}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A rule fits the first 5 terms of a sequence. What does that show?</p>
+      <ul class="options">
+        <li data-correct>The rule is a conjecture: it fits those terms, and might or might not hold for later ones</li>
+        <li data-why="Fitting a few terms is evidence, not proof. The n squared plus n plus 41 example fitted 39 cases and then failed.">The rule is proved for every term</li>
+        <li data-why="Fitting five terms does not show the rule is wrong. It shows only that no case so far has failed.">The rule is false</li>
+      </ul>
+      <ol class="ladder"><li>Does the rule come with a reason, or only with cases?</li><li>What could still happen at a later term?</li></ol>
+      <div class="solution"><p>A rule found from cases is a conjecture. To rely on it, test it on a further case and look for a reason that works for every term.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Two rules for the {m:n}th term are {m:n^2} and {m:n^2+(n-1)*(n-2)*(n-3)}. They give the same value for {m:n=1}, {m:n=2} and {m:n=3}. For what value of {m:n} do they first give different values? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>When is the extra part {m:(n-1)*(n-2)*(n-3)} equal to 0?</li><li>Try the next whole number after 3.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">At {m:n=3} one of the three brackets is 0, so the extra part is 0 and the two rules agree.</li>
+        <li data-if="5">They differ at {m:n=5} too, but they already differed at an earlier {m:n}.</li>
+      </ul>
+      <div class="solution"><p>For {m:n=1}, 2 or 3 one bracket is 0, so the extra part is 0 and both rules give {m:n^2}. At {m:n=4} the extra part is {m:3*2*1=6}, so the rules give 16 and 22.</p></div>
+    </div>
+    <div class="q" data-answers="441" data-mode="value">
+      <p class="qtext">The sums of the first 1, 2, 3 and 4 positive integers are 1, 3, 6 and 10. Using the pattern that the sum of the first {m:n} cubes is the square of the sum of the first {m:n} positive integers, find the sum of the first 6 cubes, 1&sup3; + 2&sup3; + &hellip; + 6&sup3;. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the sum of the first 6 positive integers.</li><li>Square it.</li></ol>
+      <ul class="wrong">
+        <li data-if="216">That is {m:6^3}, only the last cube. The question asks for the sum of all 6 cubes.</li>
+        <li data-if="91">That is the sum of the first 6 <em>squares</em>, not the square of a sum.</li>
+      </ul>
+      <div class="solution"><p>The sum of the first 6 positive integers is 21, so the pattern gives {m:21^2=441}. Check by adding: {m:1+8+27+64+125+216=441}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from a rule back to the differences</h2>
+    <p>So far you have gone from terms to a rule. Flipping it means starting from the rule and asking what the terms and their differences must look like. It tells you what pattern to expect, and it is a quick way to check a rule you found.</p>
+    <div class="worked">
+      <h3>Worked example: from the rule to the differences</h3>
+      <p>A sequence has {m:n}th term {m:n^2-n}. Find the first few terms and their first and second differences.</p>
+      <ol class="steps"><li>The terms for {m:n=1,2,3,4,5} are 0, 2, 6, 12, 20.</li><li>The first differences are 2, 4, 6, 8.</li><li>The second differences are 2, 2, 2.</li></ol>
+      <p>The rule has {m:n^2} with coefficient 1, and the second differences are 2. That is the connection the lesson used: second difference equals twice the coefficient of {m:n^2}.</p>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">A sequence has {m:n}th term {m:3*n^2+2*n}. What is the constant second difference? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write the first four terms.</li><li>Then take the differences twice.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is the coefficient of {m:n^2}. The second difference is twice the coefficient.</li>
+        <li data-if="11">That is the first of the first differences ({m:16-5=11}), not a second difference.</li>
+      </ul>
+      <div class="solution"><p>The terms are 5, 16, 33, 56. The first differences are 11, 17, 23 and the second differences are 6 and 6. This is twice the coefficient 3.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which sequence has {m:n}th term {m:2*n^2+1}?</p>
+      <ul class="options">
+        <li data-correct>3, 9, 19, 33, &hellip;</li>
+        <li data-why="This is n squared plus 1: for n = 1 it gives 1 + 1 = 2, but 2n squared plus 1 gives 3 at n = 1.">2, 5, 10, 17, &hellip;</li>
+        <li data-why="This goes up in equal steps, so its rule is linear. A rule with n squared in it has differences that change.">3, 5, 7, 9, &hellip;</li>
+      </ul>
+      <ol class="ladder"><li>Put {m:n=1} and {m:n=2} into the rule.</li><li>Check a third term.</li></ol>
+      <div class="solution"><p>The terms are {m:2*1+1=3}, {m:2*4+1=9}, {m:2*9+1=19}, {m:2*16+1=33}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p class="intro">Each question gives someone&rsquo;s working. Choose what is wrong with it.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext">Tom looks at the sequence 3, 6, 11, 18. The first differences are 3, 5, 7. He says: &ldquo;They are not equal, so there is no rule.&rdquo; What is wrong?</p>
+      <ul class="options">
+        <li data-correct>He should take differences again: the second differences are 2, 2, which are equal, so the rule has an {m:n^2} in it</li>
+        <li data-why="3, 5, 7 are the correct first differences. The slip is in stopping there.">The first differences are wrong</li>
+        <li data-why="Differences are exactly the tool to use. One more step would have given the rule.">Differences cannot be used on this sequence</li>
+      </ul>
+      <ol class="ladder"><li>What do you do when first differences are not equal?</li><li>Take the differences of 3, 5, 7.</li></ol>
+      <div class="solution"><p>The second differences are 2 and 2, so the rule starts {m:n^2}. Each term is 2 more than {m:n^2}, so the rule is {m:n^2+2}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Priya finds that {m:2^(n-1)} gives the terms 1, 2, 4, 8, 16 of a sequence, which all match. She writes: &ldquo;So I have proved the rule.&rdquo; What is wrong?</p>
+      <ul class="options">
+        <li data-correct>Matching five terms is evidence, not a proof. The rule is a conjecture until there is a reason, or a test on a further term</li>
+        <li data-why="The 5th term is 2 to the power 4, which is 16. The rule does fit it.">The rule does not give 16 for the 5th term</li>
+        <li data-why="Rules found from terms are often right. The slip is in calling it proved, not in the pattern.">There is no pattern in the terms</li>
+      </ul>
+      <ol class="ladder"><li>What did she use to find the rule?</li><li>What would show it holds for every term?</li></ol>
+      <div class="solution"><p>Five matches support the rule, but another rule might fit the same five and differ at the sixth. A reason, or at least a test on a case she did not use, is needed.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Zane looks at the sequence 3, 8, 15, 24. He finds that the first term matches {m:n^2+2} and writes that this is the rule. What is wrong?</p>
+      <ul class="options">
+        <li data-correct>He checked only the first term. For {m:n=2}, {m:n^2+2} is 6, not 8</li>
+        <li data-why="The second differences of 2 do point to n squared. The slip is in the constant part of the rule.">The rule should not contain {m:n^2}</li>
+        <li data-why="1 squared plus 2 is 3, which does match the first term. The rule fails later.">The rule gives the wrong first term</li>
+      </ul>
+      <ol class="ladder"><li>Test the rule on the second and third terms.</li><li>What is left when {m:n^2} is taken from each term?</li></ol>
+      <div class="solution"><p>After taking away {m:n^2} (1, 4, 9, 16), what is left is 2, 4, 6, 8, which is {m:2*n}. The rule is {m:n^2+2*n}. Zane found a rule that fits one term, and checking a second term would have shown the slip.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="180" data-mode="value">
+      <p class="qtext">A sequence begins 4, 10, 18, 28, 40. What is its 12th term? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The first differences are 6, 8, 10, 12. The second differences are all 2.</li><li>Take {m:n^2} away from each term and see what is left.</li></ol>
+      <ul class="wrong">
+        <li data-if="144">That is {m:12^2} on its own. What is left after taking away {m:n^2} is 3, 6, 9, 12, 15, which is {m:3*n}.</li>
+        <li data-if="147">You added a constant 3. What is left is 3, 6, 9, 12, 15, which grows with {m:n}.</li>
+      </ul>
+      <div class="solution"><p>The terms minus {m:n^2} are 3, 6, 9, 12, 15, which is {m:3*n}. The rule is {m:n^2+3*n}, so the 12th term is {m:144+36=180}. Check on the 5th term: {m:25+15=40}.</p></div>
+    </div>
+    <div class="q" data-answers="625" data-mode="value">
+      <p class="qtext">Find the value of 1 + 3 + 5 + &hellip; + 49, the sum of the odd numbers from 1 to 49. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>How many odd numbers are there from 1 to 49? The 5th odd number is 9, the 10th is 19.</li><li>Use the pattern for the sum of the first {m:n} odd numbers.</li></ol>
+      <ul class="wrong">
+        <li data-if="576">That is {m:24^2}. There are 25 odd numbers from 1 to 49, not 24: the {m:n}th odd number is {m:2*n-1}, so 49 is the 25th.</li>
+        <li data-if="676">That is {m:26^2}. The 26th odd number is 51, which is beyond 49.</li>
+      </ul>
+      <div class="solution"><p>The {m:n}th odd number is {m:2*n-1}, and {m:2*25-1=49}, so 49 is the 25th odd number. The sum of the first 25 odd numbers is {m:25^2=625}.</p></div>
+    </div>
+    <div class="q" data-answers="78" data-mode="value">
+      <p class="qtext">A committee of 2 people is chosen from 13 people. How many different committees are possible? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Try 2, 3, 4 and 5 people to see how the number of committees grows.</li><li>Choosing a committee of 2 is the same as choosing which pair of people shake hands.</li></ol>
+      <ul class="wrong">
+        <li data-if="156">That counts each committee twice, once for each order of choosing the two people. A committee has no order.</li>
+        <li data-if="66">That is the number of committees from 12 people. There are 13 people here.</li>
+      </ul>
+      <div class="solution"><p>Each of the 13 people can be paired with 12 others, which is {m:13*12=156}, and each pair is counted twice, so there are {m:frac(13*12, 2)=78} committees.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="intro">Write your own answer on paper first when a question says so. Then open the mark scheme and mark yourself honestly.</p>
+    <h3>Question 1 (6 marks)</h3>
+    <p>A sequence begins 5, 8, 13, 20, 29, &hellip;.</p>
+    <div class="q" data-answers="104" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the 10th term. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write the first and second differences.</li><li>Compare the terms with {m:n^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="100">That is {m:10^2}. Each term is 4 more than {m:n^2}.</li>
+        <li data-if="74">You carried on adding the last difference, 9. The differences keep growing by 2.</li>
+      </ul>
+      <div class="solution">
+        <p>The first differences are 3, 5, 7, 9 and the second differences are all 2, so the rule starts {m:n^2}. Each term is 4 more than {m:n^2}, so the rule is {m:n^2+4} and the 10th term is {m:100+4=104}.</p>
+        <ul class="markscheme"><li><b>M1</b> for finding that the rule is {m:n^2+4} (or equivalent differences working)</li><li><b>A1</b> for 104</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="15" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Which term of the sequence is equal to 229? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Put the rule from part (a) equal to 229.</li><li>The answer must be a whole number: a position in the sequence.</li></ol>
+      <ul class="wrong">
+        <li data-if="225">That is the value of {m:n^2}, not the position. Take the square root of it.</li>
+        <li data-if="15.13">That is the square root of 229. The position must be a whole number, which suggests the rule was not used correctly.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:n^2+4=229} gives {m:n^2=225}, so {m:n=15}. Check: {m:15^2+4=229}.</p>
+        <ul class="markscheme"><li><b>M1</b> for solving {m:n^2+4=229}</li><li><b>A1</b> for 15</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Priya found the rule in part (a) from the five terms given. Explain why this does not prove that the rule gives every later term correctly, and say one thing she could do to be more sure. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Could another rule give the same five terms?</li><li>What could she test, or look for?</li></ol>
+      <div class="solution">
+        <p>The rule was found from those five terms, so they fit it by construction: a different rule could give the same five terms and different later ones. She could test the rule on a sixth term, or find a reason that works for every term.</p>
+        <ul class="markscheme"><li><b>B1</b> for saying the rule was found from, or only fits, the terms given, so it is a conjecture</li><li><b>B1</b> for testing on a further term, or finding a reason or proof</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (4 marks)</h3>
+    <p>The expression {m:n^2+3*n+1} is worked out for positive integers {m:n}.</p>
+    <div class="q" data-answers="6" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] The values for {m:n=1} to {m:5} are 5, 11, 19, 29 and 41, which are all prime. Find the smallest positive integer {m:n} for which the value is <em>not</em> prime. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Work out the value for {m:n=6}.</li><li>Look for factors.</li></ol>
+      <ul class="wrong">
+        <li data-if="55">That is the value of the expression at the smallest failing {m:n}. The question asks for {m:n}.</li>
+        <li data-if="5">The value at {m:n=5} is 41, which is prime, so 5 is not a failing case.</li>
+      </ul>
+      <div class="solution">
+        <p>For {m:n=6}: {m:36+18+1=55}, which is {m:5*11}, so it is not prime. The values at {m:n=1} to {m:5} are prime, so 6 is the smallest.</p>
+        <ul class="markscheme"><li><b>M1</b> for evaluating the expression at {m:n=6}</li><li><b>A1</b> for 6, with 55 shown to be 5 &times; 11</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="9" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] For how many of the values {m:n=1}, 2, &hellip;, 10 is {m:n^2+3*n+1} prime? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>You know the values for {m:n=1} to {m:6}. Find the values for {m:n=7} to {m:10}.</li><li>Test each for factors.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">That counts all ten values. The value for {m:n=6} is 55, which is not prime.</li>
+        <li data-if="5">That counts only the first five values. The values for {m:n=7} to {m:10} (71, 89, 109, 131) are prime as well.</li>
+      </ul>
+      <div class="solution">
+        <p>The values are 5, 11, 19, 29, 41, 55, 71, 89, 109, 131. Only 55 is not prime, so 9 of the 10 values are prime.</p>
+        <ul class="markscheme"><li><b>M1</b> for finding the values for {m:n=7} to {m:10}</li><li><b>A1</b> for 9</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why small cases help.</b> A large case hides the structure under its size. In a small case you can see every part, and a table of several small cases shows how the answer changes as the case grows. That change is usually simpler than the answer itself.</li>
+      <li><b>Why differences find a rule.</b> If a rule is a polynomial of degree 2, its first differences go up in equal steps, so its second differences are constant. The coefficient of {m:n^2} is half of that constant, because the difference between {m:(n+1)^2} and {m:n^2} is {m:2*n+1}, and the difference of that is 2.</li>
+      <li><b>Why a pattern is only a guess.</b> Many different rules agree on the first few terms and differ later, as Anna&rsquo;s and Ben&rsquo;s did. Cases can only show that no failure has been found yet.</li>
+      <li><b>Why you test on a new case.</b> A rule is built to fit the cases used to find it, so those cases cannot test it. A case that was not used can.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Starting with a large case and getting lost in the working.</li>
+      <li>Doing small cases by the pattern you hope to find, so that the pattern appears for no reason.</li>
+      <li>Stopping at the first differences when they are not equal, instead of taking differences again.</li>
+      <li>Using the second difference as the coefficient of {m:n^2}, instead of half of it.</li>
+      <li>Checking the rule only against the terms used to find it.</li>
+      <li>Calling a rule proved because it fits several cases.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="habit-small-cases">
+      <li><label><input type="checkbox"> work out the smallest cases honestly, tabulate them in order and look for what changes</label></li>
+      <li><label><input type="checkbox"> use first and second differences to find a rule for a linear or quadratic sequence</label></li>
+      <li><label><input type="checkbox"> say that the coefficient of n squared is half of the second difference</label></li>
+      <li><label><input type="checkbox"> test a rule on a case that was not used to find it</label></li>
+      <li><label><input type="checkbox"> say why a rule that fits many cases is a conjecture and not a proof</label></li>
+      <li><label><input type="checkbox"> find a counterexample to a false pattern</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the map</a></p>
+  </div>
+</section>
+</main>
