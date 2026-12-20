@@ -1,0 +1,492 @@
+<main class="book strand-be-habits" data-calc="scientific" data-book-page="topic" data-topic="habit-symmetry">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Habits &middot; Part 1</span>
+      <h1>Use symmetry and what stays the same</h1>
+      <p class="lead">Hard problems are often hard because they look as if they need a lot of work. Symmetry removes work: if two parts of a problem mirror each other, you only need to do one of them. And if a process repeats many times, the quantity that <em>does not change</em> often decides the answer without following the process at all. This page trains both habits: using even and odd functions, pairing terms in a sum, and finding a quantity that every move leaves alone.</p>
+      <p class="where-use"><b>Where you will use this:</b> in sums and integrals over a symmetric range, in functional equations, and in any problem about a game, a board or a process that repeats.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Beyond A-level Course</a> <span aria-hidden="true">/</span> <span>Use symmetry and what stays the same</span></nav>
+    {page-facts}
+    {/page-facts}
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="29" data-mode="value">
+      <p class="qtext">The function {m:f} is defined by {m:f(x)=2*x^2-3}. What is {m:f(-4)}? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Replace {m:x} by {m:-4} everywhere.</li><li>Square {m:-4} first, before multiplying by 2.</li></ol>
+      <ul class="wrong">
+        <li data-if="-35">You squared and got {m:-16}. A negative number squared is positive: {m:(-4)^2=16}.</li>
+        <li data-if="61">You doubled {m:-4} before squaring, which gives {m:(-8)^2=64}. The 2 multiplies the square, so square {m:-4} first.</li>
+      </ul>
+      <div class="solution"><p>{m:(-4)^2=16}, then {m:2*16=32}, then {m:32-3=29}.</p></div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">The functions {m:f} and {m:g} are given by {m:f(x)=x+3} and {m:g(x)=x^2}. What is {m:f(g(2))}? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Work out the inside function first: {m:g(2)}.</li><li>Then apply {m:f} to that result.</li></ol>
+      <ul class="wrong">
+        <li data-if="25">You worked out {m:g(f(2))} instead: {m:f(2)=5}, then {m:5^2=25}. The inside function is applied first, and here that is {m:g}.</li>
+        <li data-if="5">That is {m:f(2)}. The function {m:g} has to be applied first.</li>
+      </ul>
+      <div class="solution"><p>{m:g(2)=4}, so {m:f(g(2))=f(4)=7}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Even and odd functions</h2>
+    <p><b>An example first.</b> Let {m:f(x)=x^3-x}. Then {m:f(2)=8-2=6} and {m:f(-2)=-8+2=-6}. The value at {m:-2} is exactly the negative of the value at 2. The same happens at every {m:x}: {m:f(-x)=(-x)^3-(-x)=-x^3+x=-f(x)}. A function with {m:f(-x)=-f(x)} is an {term:odd-function|odd function}. Its graph looks the same after a half turn about the origin. A function with {m:f(-x)=f(x)}, such as {m:x^2}, is an {term:even-function|even function}: its graph is a mirror image about the y-axis.</p>
+    <div class="key">
+      <p><b>Key idea:</b> test {m:f(-x)}, and use the result.</p>
+      <ul class="tick">
+        <li>If {m:f(-x)=f(x)}, the function is even. You only need to work out {m:f} on one side of zero.</li>
+        <li>If {m:f(-x)=-f(x)}, the function is odd. A value on the left is the negative of a value on the right, so a sum of values over a symmetric range cancels.</li>
+        <li>Many functions are neither. To rule out both, find an {m:x} with {m:f(-x)} not equal to {m:f(x)} (so not even) and an {m:x} with {m:f(-x)} not equal to {m:-f(x)} (so not odd). One {m:x} can do both, as {m:x=2} does for {m:x^2+x}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an even function</h3>
+      <p>The function {m:f} is given by {m:f(x)=x^4-3*x^2+1}. Find {m:f(-2)}.</p>
+      <ol class="steps"><li>Every power of {m:x} is even, so {m:f(-x)=(-x)^4-3*(-x)^2+1=x^4-3*x^2+1=f(x)}. The function is even.</li><li>So {m:f(-2)=f(2)}, and {m:f(2)=16-12+1=5}.</li></ol>
+      <p>{m:f(-2)=5}. The even powers lose the minus sign, so the whole value is unchanged.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an odd function</h3>
+      <p>The function {m:g} is given by {m:g(x)=x^3+4*x}. Find {m:g(-3)}.</p>
+      <ol class="steps"><li>Every power of {m:x} is odd, so {m:g(-x)=(-x)^3+4*(-x)=-x^3-4*x=-g(x)}. The function is odd.</li><li>So {m:g(-3)=-g(3)}, and {m:g(3)=27+12=39}.</li></ol>
+      <p>{m:g(-3)=-39}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The function {m:h} is given by {m:h(x)=x^5-x^3+2*x}. Find {m:h(-2)+h(2)}.</p>
+      <ol class="steps"><li>All the powers are odd, so {m:h} is odd and {m:h(-2)=-h(2)}.</li><li>{m:h(2)=32-8+4=}<span class="blank" data-answers="28">___</span>, so {m:h(-2)=}<span class="blank" data-answers="-28">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The sum is {m:28+(-28)=0}. You can see this without working out {m:h(2)}: for an odd function, {m:h(-2)+h(2)=0} always.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: even and odd functions</h2>
+    <div class="q" data-answers="32" data-mode="value">
+      <p class="qtext">The function {m:f} is given by {m:f(x)=x^4-6*x^2+5}. What is {m:f(-3)}? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Is {m:f} even, odd or neither? Look at the powers.</li><li>If it is even, {m:f(-3)=f(3)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-32">You treated {m:f} as odd. Every power here is even, so {m:f(-3)} is equal to {m:f(3)}, not its negative.</li>
+        <li data-if="-130">You took {m:(-3)^4} as {m:-81}. An even power of a negative number is positive: {m:(-3)^4=81}.</li>
+      </ul>
+      <div class="solution"><p>{m:f} is even, so {m:f(-3)=f(3)=81-54+5=32}.</p></div>
+    </div>
+    <div class="q" data-answers="-145" data-mode="value">
+      <p class="qtext">The function {m:g} is given by {m:g(x)=x^3+4*x}. What is {m:g(-5)}? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>You have seen that {m:g} is odd.</li><li>Work out {m:g(5)}, then change the sign.</li></ol>
+      <ul class="wrong">
+        <li data-if="145">That is {m:g(5)}. For an odd function, {m:g(-5)} is the negative of that.</li>
+        <li data-if="-105">You changed the sign of the cube but not of the {m:4*x} term. Both terms change sign: {m:4*(-5)=-20}.</li>
+      </ul>
+      <div class="solution"><p>{m:g(5)=125+20=145}, and {m:g} is odd, so {m:g(-5)=-145}.</p></div>
+    </div>
+    <div class="q" data-answers="-36" data-mode="value">
+      <p class="qtext">The function {m:k} is odd, and {m:k(2)=18}. What is {m:k(-2)-k(2)}? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>What is {m:k(-2)} for an odd function?</li><li>Then subtract {m:k(2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">You took {m:k(-2)} as 18, so the difference came to 0. For an odd function {m:k(-2)=-18}.</li>
+        <li data-if="36">You subtracted in the wrong order, or lost the minus sign at the end: {m:k(-2)-k(2)=-18-18=-36}, which is negative. 36 is the size of the answer, not its value.</li>
+      </ul>
+      <div class="solution"><p>{m:k(-2)=-k(2)=-18}. So {m:k(-2)-k(2)=-18-18=-36}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">How many of these five functions are even: {m:x^4}, {m:x^3+x}, {m:abs(x)}, {m:x^2+1}, {m:x^2+x}? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>For each, compare {m:f(2)} with {m:f(-2)}.</li><li>One of them is odd and one is neither.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You missed one. The function {m:abs(x)} gives the same value at {m:2} and {m:-2}, so it is even.</li>
+        <li data-if="4">You counted one that is not even. Compare {m:f(2)} with {m:f(-2)} for each function in turn.</li>
+      </ul>
+      <div class="solution"><p>{m:x^4}, {m:abs(x)} and {m:x^2+1} give the same value at {m:2} and {m:-2}, so they are even. {m:x^3+x} is odd (8 + 2 = 10 and {m:-8-2=-10}), and {m:x^2+x} is neither (6 and 2).</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">You are asked for the value of a long expression for {m:f(-3)}, where {m:f} is an odd function and you know {m:f(3)}. What does symmetry give you?</p>
+      <ul class="options">
+        <li data-correct>{m:f(-3)} is the negative of {m:f(3)}, so no further working is needed</li>
+        <li data-why="That is true for an even function. For an odd function the sign changes.">{m:f(-3)} is equal to {m:f(3)}</li>
+        <li data-why="Odd functions do not always give zero at a single point. The values at x and minus x cancel only when they are added together.">{m:f(-3)} is zero</li>
+      </ul>
+      <ol class="ladder"><li>What is the definition of an odd function?</li><li>Test it on {m:x^3} with {m:x=3}.</li></ol>
+      <div class="solution"><p>An odd function has {m:f(-x)=-f(x)}, so {m:f(-3)=-f(3)}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Pair the terms that match</h2>
+    <p><b>An example first.</b> Add the numbers 1 to 100. Write the sum forwards and backwards and add the two lines: {m:1+100=101}, {m:2+99=101}, {m:3+98=101}, and so on, 100 pairs in all, each adding to 101. That is {m:100*101=10100}, and it counts every number twice, so the sum is {m:frac(10100, 2)=5050}. The symmetry is that the list reads the same from either end, and pairing the end terms turns many different additions into one.</p>
+    <div class="key">
+      <p><b>Key idea:</b> look for pairs of terms that add up to the same simple thing.</p>
+      <ul class="tick">
+        <li>In a list, pair the first with the last, the second with the second last, and so on.</li>
+        <li>In a sum of values of a function, look for {m:f(x)+f(1/x)}, {m:f(x)+f(-x)} or {m:f(x)+f(a-x)} being simple.</li>
+        <li>Count the pairs carefully. A list with an odd number of terms has one unpaired term in the middle.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: pairing a list</h3>
+      <p>Find the sum 3 + 6 + 9 + &hellip; + 30.</p>
+      <ol class="steps"><li>The terms are 3 times 1, 2, &hellip;, 10, so there are 10 terms.</li><li>Pair the first with the last: {m:3+30=33}, then {m:6+27=33}, and so on. There are {m:frac(10, 2)=5} pairs, each adding to 33.</li><li>The sum is {m:5*33=165}.</li></ol>
+      <p>The sum is 165.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: pairing values of a function</h3>
+      <p>The function {m:f} is given by {m:f(x)=frac(x, 1+x)}. Find {m:f(2)+f(frac(1, 2))+f(3)+f(frac(1, 3))+f(4)+f(frac(1, 4))}.</p>
+      <ol class="steps"><li>Look at a pair. {m:f(frac(1, x))=frac(frac(1, x), 1+frac(1, x))=frac(1, x+1)}, by multiplying top and bottom by {m:x}.</li><li>So {m:f(x)+f(frac(1, x))=frac(x, 1+x)+frac(1, 1+x)=frac(x+1, 1+x)=1}.</li><li>The sum has three such pairs (for 2, 3 and 4), each equal to 1.</li></ol>
+      <p>The sum is 3. Check one pair: {m:f(2)=frac(2, 3)} and {m:f(frac(1, 2))=frac(1, 3)}, and {m:frac(2, 3)+frac(1, 3)=1}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the sum 3 + 7 + 11 + &hellip; + 43.</p>
+      <ol class="steps"><li>The first and last terms add to {m:3+43=}<span class="blank" data-answers="46">___</span>.</li><li>The terms go up by 4, so the number of terms is {m:frac(43-3, 4)+1=}<span class="blank" data-answers="11">___</span>.</li><li>The sum is {m:frac(11*46, 2)=}<span class="blank" data-answers="253">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>There are 11 terms, so the middle term is the sixth, {m:3+5*4=23}, which is half of 46. Five pairs add to 46, and the middle term 23 is left over: {m:5*46+23=253}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: pair the terms that match</h2>
+    <div class="q" data-answers="465" data-mode="value">
+      <p class="qtext">Find the value of 1 + 2 + 3 + &hellip; + 30. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Pair the first with the last. What does each pair add to?</li><li>How many pairs are there?</li></ol>
+      <ul class="wrong">
+        <li data-if="930">That is {m:30*31}, which counts every number twice. Halve it.</li>
+        <li data-if="450">That is {m:30*15}. The pairs add to 31, not 30.</li>
+      </ul>
+      <div class="solution"><p>There are 15 pairs, each adding to {m:1+30=31}. The sum is {m:15*31=465}.</p></div>
+    </div>
+    <div class="q" data-answers="440" data-mode="value">
+      <p class="qtext">Find the sum 5 + 8 + 11 + &hellip; + 50, where each term is 3 more than the one before. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find how many terms there are.</li><li>Pair the first with the last.</li></ol>
+      <ul class="wrong">
+        <li data-if="880">That multiplies the number of terms by the sum of the first and last, which counts every term twice. Halve it.</li>
+        <li data-if="412.5">That uses 15 terms. Count again: {m:frac(50-5, 3)+1=16}.</li>
+      </ul>
+      <div class="solution"><p>The number of terms is {m:frac(50-5, 3)+1=16}. Eight pairs each add to {m:5+50=55}, so the sum is {m:8*55=440}.</p></div>
+    </div>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">The function {m:f} is given by {m:f(x)=frac(3*x, 1+x)}. Find {m:f(2)+f(frac(1, 2))+f(3)+f(frac(1, 3))+f(5)+f(frac(1, 5))}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find what {m:f(x)+f(frac(1, x))} equals.</li><li>How many pairs are there?</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is the value of one pair. There are three pairs.</li>
+        <li data-if="18">That counts each pair twice. The six values make three pairs.</li>
+      </ul>
+      <div class="solution"><p>{m:f(frac(1, x))=frac(3, x+1)}, so {m:f(x)+f(frac(1, x))=frac(3*x+3, x+1)=3}. There are three pairs, so the sum is {m:3*3=9}.</p></div>
+    </div>
+    <div class="q" data-answers="-50" data-mode="value">
+      <p class="qtext">Find the value of 1 &minus; 2 + 3 &minus; 4 + &hellip; + 99 &minus; 100. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Pair each odd number with the even number after it.</li><li>What does each pair come to, and how many pairs are there?</li></ol>
+      <ul class="wrong">
+        <li data-if="50">Each pair is an odd number minus the next even number, which is negative: {m:1-2=-1}.</li>
+        <li data-if="5050">That is 1 + 2 + &hellip; + 100. The signs alternate in this sum.</li>
+      </ul>
+      <div class="solution"><p>The pairs are {m:1-2=-1}, {m:3-4=-1}, &hellip;, {m:99-100=-1}. There are 50 pairs, so the sum is {m:50*(-1)=-50}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A list of 9 numbers is symmetric about its middle, and you pair each term with the matching one from the other end. How many terms are left unpaired?</p>
+      <ul class="options">
+        <li data-correct>One, the middle term</li>
+        <li data-why="Nine is odd, so the terms cannot all be paired.">None</li>
+        <li data-why="Four pairs use eight terms, which leaves one, not two.">Two</li>
+      </ul>
+      <ol class="ladder"><li>How many pairs can you make from 9 terms?</li><li>What is left?</li></ol>
+      <div class="solution"><p>Four pairs use eight terms, so the fifth term, the middle one, is left. It must be counted on its own.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Find what does not change</h2>
+    <p><b>An example first.</b> The numbers 1, 2, 3, 4, 5 are written on a board. A move is to rub out two numbers and write their sum in their place. After four moves, one number is left. What is it? You do not need to follow any particular sequence of moves. Each move replaces two numbers by their total, so the <em>total of all the numbers on the board</em> never changes. It starts as {m:1+2+3+4+5=15}, so the last number is 15, whichever moves were made. The total is an {term:invariant}: a quantity that every move leaves alone.</p>
+    <div class="key">
+      <p><b>Key idea:</b> when a process repeats, ask what does not change.</p>
+      <ul class="tick">
+        <li>Try a total, a count, or whether a total is odd or even (its parity).</li>
+        <li>Check that <em>every</em> allowed move leaves it unchanged, not only the ones you tried.</li>
+        <li>Then use it: the start fixes the invariant, and the invariant limits what the end can be.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the parity of the total</h3>
+      <p>The numbers 1 to 7 are on a board. A move is to rub out two numbers and write the difference between them (the larger minus the smaller). After six moves, one number is left. Could it be 0?</p>
+      <ol class="steps"><li>Take a move on {m:a} and {m:b}, with {m:a>=b}. The total changes from {m:a+b} to {m:a-b}, which is {m:2*b} less. A change of {m:2*b} is even, so the total keeps its parity.</li><li>The starting total is {m:1+2+3+4+5+6+7=28}, which is even. So the total stays even, and so does the last number, which is the total when only one number is left.</li></ol>
+      <p>The last number is always even. Parity does not rule out 0, but it does rule out any odd number, such as 3 or 5. A parity argument can rule an answer out. It does not show that any other answer can happen: that needs an example.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the total plus the count</h3>
+      <p>The numbers 1 to 6 are on a board. A move is to rub out two numbers {m:a} and {m:b} and write {m:a+b+1}. After five moves, one number is left. What is it?</p>
+      <ol class="steps"><li>Each move raises the total by 1 (the two numbers are replaced by their sum plus one) and lowers the count of numbers by 1. So the total <em>plus</em> the count does not change.</li><li>At the start the total is {m:1+2+3+4+5+6=21} and the count is 6, so the total plus the count is 27.</li><li>At the end the count is 1, so the last number is {m:27-1=26}.</li></ol>
+      <p>The last number is 26, whatever the moves. Check with one set of moves: {m:1+2+1=4}, then {m:4+3+1=8}, then {m:8+4+1=13}, then {m:13+5+1=19}, then {m:19+6+1=26}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The numbers 1 to 9 are on a board. A move is to rub out two numbers and write the difference between them. Show that the last number cannot be even.</p>
+      <ol class="steps"><li>Each move changes the total by an even number, so the parity of the total never changes. The starting total is 1 + 2 + &hellip; + 9 = <span class="blank" data-answers="45">___</span>.</li><li>That is odd, so the total is always odd, and the last number leaves remainder <span class="blank" data-answers="1">___</span> when divided by 2: it is odd.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The total stays odd, so the last number is odd and cannot be even. This is a reason the last number cannot be 0, 2 or any even value.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: find what does not change</h2>
+    <div class="q" data-answers="67" data-mode="value">
+      <p class="qtext">The numbers 1 to 12 are on a board. A move is to rub out two numbers {m:a} and {m:b} and write {m:a+b-1}. After eleven moves, one number is left. What is it? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>How does one move change the total? How does it change the count of numbers?</li><li>What combination of the total and the count stays the same?</li></ol>
+      <ul class="wrong">
+        <li data-if="78">That is the starting total. Each move takes 1 off the total, so the total is not unchanged.</li>
+        <li data-if="66">That is the total minus the count at the start, {m:78-12}. At the end the count is 1, so the total is that value plus 1.</li>
+      </ul>
+      <div class="solution"><p>Each move lowers the total by 1 and the count by 1, so total minus count never changes. At the start it is {m:78-12=66}. At the end the count is 1, so the last number is {m:66+1=67}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The numbers 1 to 10 are on a board. A move is to rub out two numbers and write the difference between them. After nine moves, one number is left. Which of these CANNOT be the last number?</p>
+      <ul class="options">
+        <li data-correct>8</li>
+        <li data-why="The total 55 is odd and stays odd, so an odd last number is possible as far as parity goes. Parity rules out only the even numbers.">7</li>
+        <li data-why="3 is odd, so parity does not rule it out.">3</li>
+      </ul>
+      <ol class="ladder"><li>Find the starting total and its parity.</li><li>Does a move change the parity of the total?</li></ol>
+      <div class="solution"><p>The starting total is 1 + 2 + &hellip; + 10 = 55, which is odd. A move changes the total by an even amount, so the total stays odd, and so does the last number. So 8, an even number, cannot be the last number.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Seven cards lie face up. A move is to turn over exactly three cards, which may be face up or face down. What is the smallest number of moves that leaves all seven cards face down? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Each card must be turned over an odd number of times. How many turns are there in total after {m:m} moves?</li><li>The total number of turns is odd (seven odd numbers add up to an odd number). Which values of {m:m} make {m:3*m} odd?</li></ol>
+      <ul class="wrong">
+        <li data-if="2">Two moves give 6 turns, which is even. But seven cards each turned an odd number of times need an odd total number of turns.</li>
+        <li data-if="5">5 moves would work, but a smaller number does as well. Look for a way with fewer moves.</li>
+      </ul>
+      <div class="solution"><p>Seven cards each turned an odd number of times need an odd total, and {m:3*m} is odd only when {m:m} is odd. One move turns only three cards, so {m:m=1} is not enough. With {m:m=3}: turn cards A, B, C, then A, D, E, then A, F, G. A is turned three times and every other card once. The smallest number is 3.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the mirror back to the function</h2>
+    <p>You have used symmetry to simplify work. Flipping it means starting from the symmetry and deducing what the function must do. If the graph of {m:f} is symmetric about the line {m:x=a}, then points at equal distances either side of {m:a} have equal values.</p>
+    <div class="worked">
+      <h3>Worked example: a line of symmetry</h3>
+      <p>The graph of {m:f} is symmetric about the line {m:x=3}, and {m:f(1)=9}. Find {m:f(5)}.</p>
+      <ol class="steps"><li>The point {m:x=1} is 2 to the left of 3, so the matching point is 2 to the right: {m:x=5}.</li><li>Points that match have equal values, so {m:f(5)=f(1)=9}.</li></ol>
+      <p>{m:f(5)=9}. The sum of two matching inputs is {m:1+5=6}, which is twice the line of symmetry.</p>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">The graph of {m:f} is symmetric about the line {m:x=4}. Given that {m:f(1)=6} and {m:f(2)=3}, find {m:f(6)+f(7)}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the input that matches 6, and the one that matches 7.</li><li>Matching inputs add to 8, twice the line of symmetry.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is {m:f(6)} on its own. The question asks for {m:f(6)+f(7)}.</li>
+        <li data-if="6">That is {m:f(7)} on its own. The question asks for {m:f(6)+f(7)}.</li>
+      </ul>
+      <div class="solution"><p>The input matching 6 is {m:8-6=2}, so {m:f(6)=f(2)=3}. The input matching 7 is {m:8-7=1}, so {m:f(7)=f(1)=6}. The sum is {m:3+6=9}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which function has a graph that is symmetric about the y-axis?</p>
+      <ul class="options">
+        <li data-correct>{m:f(x)=x^4-x^2}</li>
+        <li data-why="This is odd, so its graph has half-turn symmetry about the origin, not a mirror line along the y-axis.">{m:f(x)=x^3-x}</li>
+        <li data-why="At x = 2 it gives 2 and at x = minus 2 it gives 6, so the two sides are not mirror images.">{m:f(x)=x^2-x}</li>
+      </ul>
+      <ol class="ladder"><li>A graph symmetric about the y-axis has the same value at {m:x} and {m:-x}.</li><li>Test {m:x=2} and {m:x=-2}.</li></ol>
+      <div class="solution"><p>{m:2^4-2^2=12} and {m:(-2)^4-(-2)^2=12}. The function is even, so its graph is a mirror image about the y-axis.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p class="intro">Each question gives someone&rsquo;s working. Choose what is wrong with it.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext">Ana says that {m:f(x)=x^3+x^2} is odd, so {m:f(-2)=-f(2)}. What is wrong?</p>
+      <ul class="options">
+        <li data-correct>The function is neither odd nor even: {m:f(2)=12} but {m:f(-2)=-4}, which is not {m:-12}</li>
+        <li data-why="x cubed is odd but x squared is even. A sum of an odd and an even term is neither.">It is even, not odd</li>
+        <li data-why="f(2) is 8 plus 4, which is 12, so the function has values. The slip is in calling it odd.">It has no value at {m:x=2}</li>
+      </ul>
+      <ol class="ladder"><li>Work out {m:f(2)} and {m:f(-2)}.</li><li>Is {m:f(-2)} the negative of {m:f(2)}?</li></ol>
+      <div class="solution"><p>{m:f(2)=8+4=12} and {m:f(-2)=-8+4=-4}. For an odd function {m:f(-2)} would be {m:-12}. It is not, so the function is not odd.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Ben adds 1 + 2 + &hellip; + 9 by pairing {m:1+9}, {m:2+8}, {m:3+7} and {m:4+6}, and writes: &ldquo;4 pairs of 10, so the sum is 40.&rdquo; What is wrong?</p>
+      <ul class="options">
+        <li data-correct>He left out the middle term, 5, which has no partner. The sum is {m:40+5=45}</li>
+        <li data-why="Each pair does add to 10, so the pairing is right. The slip is in what is left over.">The pairs do not add to 10</li>
+        <li data-why="There are four pairs, and four times 10 is 40. The arithmetic is right: the slip is the missing term.">Four pairs of 10 is not 40</li>
+      </ul>
+      <ol class="ladder"><li>How many numbers did he use?</li><li>Which number is missing?</li></ol>
+      <div class="solution"><p>The pairs use 8 of the 9 numbers. The number 5 is left over, so the sum is {m:4*10+5=45}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The numbers 1 to 6 are on a board. A move is to rub out two numbers and write the difference between them. Cara says the last number could be 0, because &ldquo;the sum of the numbers is 21, and you can subtract it down&rdquo;. What is wrong?</p>
+      <ul class="options">
+        <li data-correct>The total is 21, which is odd, and every move keeps the total odd. So the last number is odd and cannot be 0</li>
+        <li data-why="A move changes the total by an even number, so the parity stays the same. It does not turn an odd total into an even one.">A move can change an odd total into an even one</li>
+        <li data-why="The starting total 21 is right: 1 + 2 + 3 + 4 + 5 + 6 is 21.">The total is not 21</li>
+      </ul>
+      <ol class="ladder"><li>How does one move change the total?</li><li>Is that change odd or even?</li></ol>
+      <div class="solution"><p>A move on {m:a} and {m:b} changes the total from {m:a+b} to {m:a-b}, a change of {m:2*b}, which is even. The total starts odd, so it stays odd and the last number is odd.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="-56" data-mode="value">
+      <p class="qtext">The function {m:g} is given by {m:g(x)=x^5+3*x^3}. What is {m:g(-2)}? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Is {m:g} even, odd or neither?</li><li>Work out {m:g(2)} and use the symmetry.</li></ol>
+      <ul class="wrong">
+        <li data-if="56">That is {m:g(2)}. The function is odd, so {m:g(-2)} is the negative.</li>
+        <li data-if="-8">You changed the sign of the first term only: {m:-32+24}. Both terms have odd powers, so both change sign.</li>
+      </ul>
+      <div class="solution"><p>{m:g(2)=32+24=56}, and {m:g} is odd, so {m:g(-2)=-56}.</p></div>
+    </div>
+    <div class="q" data-answers="420" data-mode="value">
+      <p class="qtext">Find the sum 7 + 10 + 13 + &hellip; + 49, where each term is 3 more than the one before. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find how many terms there are.</li><li>Pair the first with the last.</li></ol>
+      <ul class="wrong">
+        <li data-if="840">That counts every term twice. Halve it.</li>
+        <li data-if="392">That uses 14 terms. Count again: {m:frac(49-7, 3)+1=15}.</li>
+      </ul>
+      <div class="solution"><p>The number of terms is {m:frac(49-7, 3)+1=15}. Pairs add to {m:7+49=56}, so the sum is {m:frac(15*56, 2)=420}. Check: the middle term is the 8th, {m:7+7*3=28}, half of 56.</p></div>
+    </div>
+    <div class="q" data-answers="22" data-mode="value">
+      <p class="qtext">The numbers 1 to 8 are on a board. A move is to rub out two numbers {m:a} and {m:b} and write {m:a+b-2}. After seven moves, one number is left. What is it? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Each move lowers the total by 2 and the count by 1. What stays the same?</li><li>Total minus twice the count does not change.</li></ol>
+      <ul class="wrong">
+        <li data-if="36">That is the starting total. Each move takes 2 off the total, so the total is not unchanged.</li>
+        <li data-if="20">That is total minus twice the count at the start, {m:36-16}. At the end the count is 1, so the total is 2 more.</li>
+      </ul>
+      <div class="solution"><p>Total minus twice the count is {m:36-2*8=20} at the start. At the end the count is 1, so the last number is {m:20+2=22}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="intro">Write your own answer on paper first when a question says so. Then open the mark scheme and mark yourself honestly.</p>
+    <h3>Question 1 (6 marks)</h3>
+    <p>The function {m:f} is given by {m:f(x)=x^3-4*x}.</p>
+    <div class="q" data-answers="-105" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Given that {m:f} is an odd function and {m:f(5)=105}, find {m:f(-5)}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>What is {m:f(-x)} for an odd function?</li><li>Check by working out {m:f(-5)} directly.</li></ol>
+      <ul class="wrong">
+        <li data-if="105">That is {m:f(5)}. For an odd function, {m:f(-5)} is the negative of that.</li>
+        <li data-if="-125">That is {m:(-5)^3}, the first term only. The second term {m:-4*x} also contributes: {m:-4*(-5)=20}.</li>
+      </ul>
+      <div class="solution">
+        <p>For an odd function {m:f(-5)=-f(5)=-105}. Check: {m:(-5)^3-4*(-5)=-125+20=-105}.</p>
+        <ul class="markscheme"><li><b>M1</b> for using {m:f(-x)=-f(x)}, or for substituting {m:x=-5}</li><li><b>A1</b> for {m:-105}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="0" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find the value of {m:f(-4)+f(-3)+f(-2)+f(-1)+f(0)+f(1)+f(2)+f(3)+f(4)}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Pair {m:f(-4)} with {m:f(4)}, and so on. What does each pair add to?</li><li>What about {m:f(0)}?</li></ol>
+      <ul class="wrong">
+        <li data-if="60">That is {m:f(1)+f(2)+f(3)+f(4)}, the positive half only. The negative half has the opposite values.</li>
+        <li data-if="120">That doubles the positive half. The values at the negative inputs are the negatives of those, not copies.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:f} is odd, so {m:f(-4)+f(4)=0}, and the same for 3, 2 and 1. And {m:f(0)=0}. So the sum is 0.</p>
+        <ul class="markscheme"><li><b>M1</b> for pairing {m:f(-x)} with {m:f(x)}, or for evaluating the nine values</li><li><b>A1</b> for 0</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Explain why the pairing in part (b) works for any odd function, and why {m:f(0)=0}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Write what {m:f(-x)=-f(x)} says about each pair.</li><li>Put {m:x=0} into the same equation.</li></ol>
+      <div class="solution">
+        <p>For an odd function {m:f(-x)=-f(x)}, so each pair {m:f(-x)+f(x)} is {m:-f(x)+f(x)=0}. Putting {m:x=0} gives {m:f(0)=-f(0)}, so {m:2*f(0)=0} and {m:f(0)=0}. Every term is in a pair or is {m:f(0)}, so the sum is 0.</p>
+        <ul class="markscheme"><li><b>B1</b> for each pair {m:f(-x)+f(x)=0} because {m:f(-x)=-f(x)}</li><li><b>B1</b> for {m:f(0)=-f(0)}, so {m:f(0)=0}</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (4 marks)</h3>
+    <p>The numbers 1 to 10 are written on a board. A move is to rub out two numbers {m:a} and {m:b} and write {m:a+b-3}.</p>
+    <div class="q" data-answers="28" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] After nine moves, one number is left. What is it? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>How does a move change the total, and how does it change the count?</li><li>Find the combination that does not change.</li></ol>
+      <ul class="wrong">
+        <li data-if="55">That is the starting total. Each move takes 3 off it.</li>
+        <li data-if="25">That is total minus three times the count at the start, {m:55-30}. At the end the count is 1, so the total is 3 more.</li>
+      </ul>
+      <div class="solution">
+        <p>Each move lowers the total by 3 and the count by 1, so total minus three times the count does not change. At the start it is {m:55-3*10=25}. At the end the count is 1, so the last number is {m:25+3=28}.</p>
+        <ul class="markscheme"><li><b>M1</b> for an invariant: total minus three times the count (or equivalent)</li><li><b>A1</b> for 28</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="43" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] What is the total of the numbers on the board after four moves? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>How much does one move take off the total?</li><li>How many moves have been made?</li></ol>
+      <ul class="wrong">
+        <li data-if="55">That is the total before any move. Each of the four moves takes 3 off it.</li>
+        <li data-if="52">That takes 3 off only once. Each move takes 3 off, and there are four moves.</li>
+      </ul>
+      <div class="solution">
+        <p>Each move takes 3 off the total, so four moves take off {m:4*3=12}. The total is {m:55-12=43}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:55-4*3}</li><li><b>A1</b> for 43</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why symmetry saves work.</b> If two parts of a problem are mirror images, whatever you find out about one holds for the other, with the sign changed or kept. Doing both is repeating yourself.</li>
+      <li><b>Why pairing works.</b> A sum of many terms is hard because the terms differ. Pairing the terms that match turns the sum into a count of equal pairs, which is a multiplication.</li>
+      <li><b>Why an invariant is so strong.</b> It holds after one move, and so after two, and after any number of moves. A single check on one move controls the whole process, however long it is.</li>
+      <li><b>Why parity is a useful invariant.</b> Many moves change a total by an even number whatever the numbers are. Then the total can never switch between odd and even, and that rules out every answer of the wrong kind.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Treating a function as odd or even without testing it, or testing only one value and finding it passes.</li>
+      <li>Changing the sign of only some of the terms of an odd function.</li>
+      <li>Forgetting the unpaired middle term when a list has an odd number of terms.</li>
+      <li>Counting the number of terms or pairs wrongly (one too few or too many).</li>
+      <li>Claiming an invariant without checking every possible move.</li>
+      <li>Using parity to rule answers out, and then assuming that any odd answer must be possible.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="habit-symmetry">
+      <li><label><input type="checkbox"> test whether a function is even, odd or neither</label></li>
+      <li><label><input type="checkbox"> use evenness or oddness to find a value at {m:-x} from one at {m:x}</label></li>
+      <li><label><input type="checkbox"> add a list by pairing terms, and count the pairs and any middle term correctly</label></li>
+      <li><label><input type="checkbox"> pair {m:f(x)} with {m:f(1/x)} or {m:f(-x)} when that makes a simple total</label></li>
+      <li><label><input type="checkbox"> find a quantity that every move of a process leaves unchanged, and use it</label></li>
+      <li><label><input type="checkbox"> use parity to rule out an answer, and say what it does not prove</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the map</a></p>
+  </div>
+</section>
+</main>
