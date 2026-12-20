@@ -111,3 +111,53 @@ test('/courses/ks1/stage-preview.html: with scripts off the ten frame is explain
   await expect(page.locator('[data-manip="ten-frame"] .manip-fallback')).toBeVisible();
   await context.close();
 });
+
+test('/courses/ks1/stage-preview.html: counters move between the tray and the mat by tap and keyboard, said in words', async ({ page }) => {
+  await page.goto(PAGE);
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  const tool = page.locator('[data-manip="counters"]');
+  await expect(tool.locator('.ks1-ct-counter')).toHaveCount(6);
+  await expect(tool.locator('.manip-fallback')).toBeHidden();
+  const status = tool.getByRole('status');
+  const first = tool.getByRole('button', { name: 'Counter 1 of 6' });
+  await first.click();
+  await expect(status).toHaveText('1 on the mat. 5 in the tray.');
+  await expect(first).toHaveAttribute('data-on-mat', 'true');
+  await expect(first).toBeFocused();
+  await expect(tool.locator('.ks1-ct-mat .ks1-ct-counter')).toHaveCount(1);
+  const third = tool.getByRole('button', { name: 'Counter 3 of 6' });
+  await third.focus();
+  await page.keyboard.press('Space');
+  await expect(status).toHaveText('2 on the mat. 4 in the tray.');
+  await first.click();
+  await expect(status).toHaveText('1 on the mat. 5 in the tray.');
+  await tool.getByRole('button', { name: 'Put them all back' }).click();
+  await expect(status).toHaveText('0 on the mat. 6 in the tray.');
+  for (const counter of await tool.locator('.ks1-ct-counter').all()) {
+    const box = await counter.boundingBox();
+    expect(box!.width).toBeGreaterThanOrEqual(56);
+    expect(box!.height).toBeGreaterThanOrEqual(56);
+  }
+});
+
+test('/courses/ks1/stage-preview.html: with scripts off the counters are explained in words', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto(PAGE);
+  await expect(page.locator('[data-manip="counters"] .manip-fallback')).toBeVisible();
+  await context.close();
+});
+
+test('/courses/ks1/stage-preview.html: the counters, half on the mat, are axe clean and fit at 320px, light and dark', async ({ page }) => {
+  for (const scheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto(PAGE);
+    await page.getByRole('button', { name: 'Next', exact: true }).click();
+    const tool = page.locator('[data-manip="counters"]');
+    for (const number of [1, 2, 3]) await tool.getByRole('button', { name: `Counter ${number} of 6` }).click();
+    expect(await violations(page), scheme).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), `${scheme}: no sideways scroll`).toBeLessThanOrEqual(320);
+    await page.evaluate(() => localStorage.clear());
+  }
+});

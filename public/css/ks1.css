@@ -119,3 +119,18 @@ html[data-theme="dark"] .ks1-stage { background: #12263d; }
   .ks1-stage { padding: .5rem; border-radius: 1rem; }
   .ks1-tf-grid { gap: 2px; grid-template-columns: repeat(5, minmax(56px, 1fr)); }
 }
+
+/* The counters tool (public/js/ks1-counters.mjs). Counters are 56px or more. A counter on the mat has a thick ring, a solid dark
+   centre and sits in a solid (not dashed) box, so it never relies on colour alone. */
+.ks1-ct-place { border: 3px dashed var(--ks1-ink); border-radius: 1rem; padding: .5rem; margin: .5rem 0; max-width: 22rem; background: var(--ks1-paper); }
+.ks1-ct-mat { border-style: solid; }
+.ks1-ct-title { font-size: 1.25rem; font-weight: 700; margin: 0 0 .25rem; }
+.ks1-ct-row { display: flex; flex-wrap: wrap; gap: .4rem; min-height: 56px; }
+.ks1-ct-counter { width: 56px; height: 56px; min-width: 56px; min-height: 56px; padding: 0; border: 3px solid var(--ks1-ink); border-radius: 50%; background: var(--ks1-paper); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.ks1-ct-counter[data-on-mat="true"] { border-width: 6px; }
+.ks1-ct-dot { width: 55%; height: 55%; border-radius: 50%; background: var(--y1); border: 3px solid var(--ks1-ink); display: block; }
+.ks1-ct-counter[data-on-mat="true"] .ks1-ct-dot { background: var(--ks1-ink); }
+.ks1 .ks1-ct-counter:focus-visible { outline: 4px solid var(--ks1-ink); outline-offset: 2px; }
+.ks1-ct-count { font-size: 1.5rem; font-weight: 700; min-height: 2.4rem; margin: .5rem 0; }
+.ks1-ct-clear { margin-top: .25rem; }
+@media (forced-colors: active) { .ks1-ct-counter[data-on-mat="true"] { border-color: Highlight; } .ks1-ct-dot { background: CanvasText; } }
