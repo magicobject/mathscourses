@@ -1,0 +1,503 @@
+<main class="book strand-be-logic" data-calc="scientific" data-book-page="topic" data-topic="logic-necessary-sufficient">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Logic &middot; Part 3</span>
+      <h1>Necessary and sufficient</h1>
+      <p class="lead">Two statements can be linked in four ways: the first guarantees the second, the second guarantees the first, both, or neither. Admissions questions ask you to decide which, and the wording is quick to flip. This page trains a method that does not depend on remembering a phrase: test each direction with values, and when one direction fails, find the value that breaks it. To keep the answers to whole numbers, a code is used: 1, 2, 3 or 4, explained below.</p>
+      <p class="where-use"><b>Where you will use this:</b> in the logic multiple-choice questions that ask &ldquo;which of these is a necessary but not sufficient condition&rdquo;, and in solving equations, where squaring or dividing quietly changes what you have proved. Do these as short daily drills.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Beyond A-level Course</a> <span aria-hidden="true">/</span> <span>Necessary and sufficient</span></nav>
+    {page-facts}
+    {/page-facts}
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="0" data-mode="value">
+      <p class="qtext">How many integers from 1 to 12 are counterexamples to &ldquo;if {m:n} is a multiple of 6 then {m:n} is even&rdquo;? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>A counterexample makes the &ldquo;if&rdquo; part true and the &ldquo;then&rdquo; part false.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That counts the multiples of 6, 6 and 12. They make the &ldquo;if&rdquo; part true, but they are even, so the &ldquo;then&rdquo; part is true too.</li>
+      </ul>
+      <div class="solution"><p>Every multiple of 6 is even, so there is no integer with the &ldquo;if&rdquo; part true and the &ldquo;then&rdquo; part false.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">How many integers from 1 to 12 are counterexamples to &ldquo;if {m:n} is even then {m:n} is a multiple of 4&rdquo;? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Which even numbers are not multiples of 4?</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That counts all the even numbers. Those that are multiples of 4 (4, 8, 12) are not counterexamples.</li>
+      </ul>
+      <div class="solution"><p>The even numbers that are not multiples of 4 are 2, 6 and 10: 3 counterexamples.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Which way does it go?</h2>
+    <p><b>An example first.</b> Being in Paris is enough to be in France: if you are in Paris, you are in France. Being in France is not enough to be in Paris. We say that being in Paris is a {term:sufficient-condition} for being in France (it guarantees it), and that being in France is a {term:necessary-condition} for being in Paris (you cannot be in Paris without it). One direction of {term:implies} is a sufficient condition; the other direction is a necessary condition. A statement P can be sufficient for Q, necessary for Q, both, or neither.</p>
+    <div class="key">
+      <p><b>Key idea:</b> test both directions of the arrow. P is sufficient for Q if P implies Q. P is necessary for Q if Q implies P. To show a direction fails, find one value where the first statement is true and the second is false.</p>
+      <ul class="tick">
+        <li>Code <b>1</b>: P is sufficient for Q, but not necessary. (P implies Q, and Q does not imply P.)</li>
+        <li>Code <b>2</b>: P is necessary for Q, but not sufficient. (Q implies P, and P does not imply Q.)</li>
+        <li>Code <b>3</b>: both. (P and Q are true in exactly the same cases.)</li>
+        <li>Code <b>4</b>: neither. (Each has a value that breaks it.)</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: sufficient, not necessary</h3>
+      <p>For integers {m:n}: P is &ldquo;{m:n} is a multiple of 6&rdquo; and Q is &ldquo;{m:n} is even&rdquo;. Find the code.</p>
+      <ol class="steps"><li>Does P imply Q? Every multiple of 6 is even: yes.</li><li>Does Q imply P? {m:n=2} is even but not a multiple of 6: no.</li></ol>
+      <p>P is sufficient but not necessary: code 1.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: necessary, not sufficient</h3>
+      <p>For real {m:x}: P is &ldquo;{m:x^2=9}&rdquo; and Q is &ldquo;{m:x=3}&rdquo;. Find the code.</p>
+      <ol class="steps"><li>Does P imply Q? {m:x=-3} gives {m:x^2=9} but not {m:x=3}: no.</li><li>Does Q imply P? If {m:x=3} then {m:x^2=9}: yes.</li></ol>
+      <p>P is necessary but not sufficient: code 2.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>For integers {m:n} from 1 to 20: P is &ldquo;{m:n} is odd&rdquo; and Q is &ldquo;{m:n^2} is odd&rdquo;. Find the code.</p>
+      <ol class="steps"><li>P implies Q: an odd number squared is odd. Q implies P: an odd square needs an odd {m:n}. The number of counterexamples to either direction from 1 to 20 is <span class="blank" data-answers="0">___</span>.</li><li>Both directions hold, so the code is <span class="blank" data-answers="3">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>If {m:n} is even then {m:n^2} is even, so an odd square cannot come from an even {m:n}. That is the second direction.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: which way does it go?</h2>
+    <p>For each pair, give the code from the key idea: 1, 2, 3 or 4.</p>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">For integers from 1 to 30, P: {m:n} is a multiple of 10. Q: {m:n} is a multiple of 5. Give the code. Type the number only.</p>
+      <ol class="ladder"><li>Does P imply Q? Does Q imply P? Look for a counterexample.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That reverses the roles. Every multiple of 10 is a multiple of 5, so P implies Q. It is Q that does not imply P.</li>
+        <li data-if="3">The two directions do not both hold: 15 is a multiple of 5 but not of 10, so Q does not imply P.</li>
+      </ul>
+      <div class="solution"><p>P implies Q, since a multiple of 10 is a multiple of 5. Q does not imply P: 15. Code 1.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">For integers from 1 to 30, P: {m:n^2} is even. Q: {m:n} is a multiple of 4. Give the code. Type the number only.</p>
+      <ol class="ladder"><li>If {m:n} is a multiple of 4, is {m:n^2} even? If {m:n^2} is even, is {m:n} a multiple of 4?</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That says P implies Q. But {m:n=2} has {m:n^2=4}, which is even, and 2 is not a multiple of 4.</li>
+        <li data-if="4">That says neither direction holds. Q does imply P: a multiple of 4 is even, and so is its square.</li>
+      </ul>
+      <div class="solution"><p>Q implies P: a multiple of 4 has an even square. P does not imply Q: {m:n=2}. So P is necessary but not sufficient: code 2.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">For real {m:x}: P is {m:x^2-5*x+6=0}. Q is &ldquo;{m:x=2} or {m:x=3}&rdquo;. Give the code. Type the number only.</p>
+      <ol class="ladder"><li>Factorise the quadratic.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That only checks that P implies Q. Q implies P too: {m:x=2} and {m:x=3} both make the quadratic zero.</li>
+        <li data-if="2">That only checks that Q implies P. P implies Q too: the quadratic factorises as {m:(x-2)*(x-3)}, so it is zero only at 2 or 3.</li>
+      </ul>
+      <div class="solution"><p>{m:x^2-5*x+6=(x-2)*(x-3)}, which is zero exactly when {m:x=2} or {m:x=3}. The two statements are true in exactly the same cases: code 3.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">For integers from 1 to 30, P: {m:n} is a multiple of 4. Q: {m:n} is a multiple of 6. Give the code. Type the number only.</p>
+      <ol class="ladder"><li>Try {m:n=4} and {m:n=6}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That says P implies Q. But {m:n=4} is a multiple of 4 and not of 6.</li>
+        <li data-if="2">That says Q implies P. But {m:n=6} is a multiple of 6 and not of 4.</li>
+      </ul>
+      <div class="solution"><p>{m:n=4} breaks P implies Q. {m:n=6} breaks Q implies P. Neither direction holds: code 4.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For real {m:x}, which description is right for &ldquo;{m:x>0}&rdquo; and &ldquo;{m:x^2>0}&rdquo;?</p>
+      <ul class="options">
+        <li data-correct>{m:x>0} is sufficient for {m:x^2>0}, but not necessary</li>
+        <li data-why="x = -2 makes x squared greater than 0 without x being greater than 0, so x greater than 0 is not necessary for x squared greater than 0.">{m:x>0} is necessary and sufficient for {m:x^2>0}</li>
+        <li data-why="Whenever x is greater than 0, x squared is greater than 0, so the condition is sufficient. The roles are the other way round.">{m:x>0} is necessary for {m:x^2>0}, but not sufficient</li>
+      </ul>
+      <ol class="ladder"><li>Test {m:x=-2}.</li></ol>
+      <div class="solution"><p>{m:x>0} implies {m:x^2>0}. But {m:x=-2} has {m:x^2>0} and not {m:x>0}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Counting the conditions that work</h2>
+    <p><b>An example first.</b> A cinema ticket is necessary to get in, but it is not sufficient: the film might be sold out, or you might be late. The same ticket can be a sufficient condition for something else and a necessary one for another. A way to practise is to hold Q fixed and ask which values of a parameter {m:k} make &ldquo;P with {m:k}&rdquo; sufficient, necessary, or both. For a parameter that is a divisor, the answers are neat: a condition of &ldquo;a multiple of {m:k}&rdquo; is necessary for &ldquo;a multiple of 20&rdquo; exactly when {m:k} divides 20, and sufficient exactly when 20 divides {m:k}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> turn &ldquo;necessary&rdquo; into &ldquo;Q implies P&rdquo; and &ldquo;sufficient&rdquo; into &ldquo;P implies Q&rdquo;, then solve for the values of the parameter that make the arrow true.</p>
+      <ul class="tick">
+        <li>&ldquo;A multiple of {m:k}&rdquo; is necessary for &ldquo;a multiple of a fixed number&rdquo; when {m:k} divides that number.</li>
+        <li>&ldquo;A multiple of {m:k}&rdquo; is sufficient for &ldquo;a multiple of a fixed number&rdquo; when that number divides {m:k}.</li>
+        <li>For real {m:x}, &ldquo;{m:x>k}&rdquo; is sufficient for &ldquo;{m:x>10}&rdquo; when {m:k} is at least 10, and necessary when {m:k} is at most 10. The same holds with any other fixed number in place of 10.</li>
+        <li>&ldquo;Necessary and sufficient&rdquo; means &ldquo;if and only if&rdquo;.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: necessary</h3>
+      <p>For how many integers {m:k} from 1 to 40 is &ldquo;{m:n} is a multiple of {m:k}&rdquo; a necessary condition for &ldquo;{m:n} is a multiple of 30&rdquo;?</p>
+      <ol class="steps"><li>Necessary means: a multiple of 30 is always a multiple of {m:k}. That needs {m:k} to divide 30.</li><li>The divisors of 30 up to 40 are 1, 2, 3, 5, 6, 10, 15 and 30.</li></ol>
+      <p>There are 8 values.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: sufficient, with an inequality</h3>
+      <p>For how many integers {m:k} from 1 to 12 is &ldquo;{m:x>k}&rdquo; (for real {m:x}) a sufficient condition for &ldquo;{m:x>7}&rdquo;?</p>
+      <ol class="steps"><li>Sufficient means: {m:x>k} always gives {m:x>7}. If {m:k=6}, then {m:x=6.5} satisfies {m:x>6} but not {m:x>7}.</li><li>So {m:k} must be at least 7: {m:k=7} gives {m:x>7}, and a larger {m:k} gives a smaller set.</li></ol>
+      <p>The values are 7 to 12: 6 values.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>For how many integers {m:k} from 1 to 20 is &ldquo;{m:n} is a multiple of {m:k}&rdquo; a sufficient condition for &ldquo;{m:n} is a multiple of 4&rdquo;?</p>
+      <ol class="steps"><li>Sufficient means {m:k} must itself be a multiple of 4. The smallest such {m:k} is <span class="blank" data-answers="4">___</span>.</li><li>The multiples of 4 up to 20 are 4, 8, 12, 16 and 20: <span class="blank" data-answers="5">___</span> values.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>Test {m:k=6}: 6 is a multiple of 6 but not of 4, so it fails. That agrees with 6 not being a multiple of 4.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: counting the conditions</h2>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">For how many integers {m:k} from 1 to 20 is &ldquo;{m:n} is a multiple of {m:k}&rdquo; a necessary condition for &ldquo;{m:n} is a multiple of 12&rdquo;? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Necessary means every multiple of 12 is a multiple of {m:k}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That counts the values that are sufficient, which is only {m:k=12} in this range. The question asks for necessary.</li>
+        <li data-if="12">That is the number 12 itself, not how many values of {m:k} work.</li>
+      </ul>
+      <div class="solution"><p>{m:k} must divide 12: 1, 2, 3, 4, 6 and 12. That is 6 values.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">For how many integers {m:k} from 1 to 30 is &ldquo;{m:n} is a multiple of {m:k}&rdquo; a sufficient condition for &ldquo;{m:n} is a multiple of 6&rdquo;? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Sufficient means {m:k} must itself be a multiple of 6.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That counts the divisors of 6, which would make the condition necessary, not sufficient.</li>
+        <li data-if="1">That counts only {m:k=6}. Larger multiples of 6 work too.</li>
+      </ul>
+      <div class="solution"><p>{m:k} must be 6, 12, 18, 24 or 30: 5 values.</p></div>
+    </div>
+    <div class="q" data-answers="11" data-mode="value">
+      <p class="qtext">For how many integers {m:k} from 1 to 20 is &ldquo;{m:x>k}&rdquo; (for real {m:x}) a sufficient condition for &ldquo;{m:x>10}&rdquo;? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Sufficient means {m:x>k} always gives {m:x>10}.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">That leaves out {m:k=10}. The statement {m:x>10} is sufficient for itself.</li>
+      </ul>
+      <div class="solution"><p>{m:k} must be at least 10, so 10 to 20: 11 values.</p></div>
+    </div>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">For how many integers {m:k} from 1 to 20 is &ldquo;{m:x>k}&rdquo; (for real {m:x}) a necessary condition for &ldquo;{m:x>9}&rdquo;? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Necessary means {m:x>9} always gives {m:x>k}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">That leaves out {m:k=9}. The statement {m:x>9} is necessary for itself.</li>
+        <li data-if="12">That counts the {m:k} from 9 to 20, which make the condition sufficient, not necessary. The necessary values are the small ones.</li>
+      </ul>
+      <div class="solution"><p>{m:k} must be at most 9, so 1 to 9: 9 values.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">&ldquo;{m:P} is a necessary and sufficient condition for {m:Q}&rdquo; means which of these?</p>
+      <ul class="options">
+        <li data-correct>{m:P} if and only if {m:Q}</li>
+        <li data-why="This is only the sufficient half. Necessary and sufficient also needs Q to imply P.">If {m:P} then {m:Q}, and nothing more</li>
+        <li data-why="This says P and Q are never both true, which is a different relationship altogether.">{m:P} and {m:Q} cannot both be true</li>
+      </ul>
+      <ol class="ladder"><li>Which two arrows are needed?</li></ol>
+      <div class="solution"><p>Sufficient gives P implies Q, necessary gives Q implies P, together an if and only if.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Steps that are only necessary</h2>
+    <p><b>An example first.</b> When you solve an equation you write a chain of steps. If each step is an if and only if, the solutions of the last line are exactly the solutions of the first. But some steps only go one way. Squaring both sides turns {m:x=3} into {m:x^2=9}; the second line is a necessary consequence of the first, and it is also true for {m:x=-3}. So squaring gives a necessary condition, not a sufficient one. Every candidate has to be put back into the original. A candidate that fails is an {term:extraneous-solution}. Dividing by an expression that can be zero loses solutions in the other direction.</p>
+    <div class="key">
+      <p><b>Key idea:</b> squaring can add false solutions, so check each root in the original equation. Dividing by an unknown can lose a solution, so move everything to one side and factorise instead.</p>
+      <ul class="tick">
+        <li>For a square root, the value on the other side must also be at least 0, which the check catches.</li>
+        <li>Squaring {m:abs(a)=abs(b)} is safe: both sides are non-negative, so nothing is added.</li>
+        <li>To solve {m:x^2=c*x}, write {m:x^2-c*x=0} and factorise, so that {m:x=0} is not lost.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: squaring a square root</h3>
+      <p>How many real solutions has {m:sqrt(x+2)=x}?</p>
+      <ol class="steps"><li>Square both sides: {m:x+2=x^2}, so {m:x^2-x-2=0} and {m:(x-2)*(x+1)=0}. The candidates are 2 and {m:-1}.</li><li>Check {m:x=2}: {m:sqrt(4)=2}, true. Check {m:x=-1}: {m:sqrt(1)=1}, but the right-hand side is {m:-1}, false.</li></ol>
+      <p>One solution, {m:x=2}. The root {m:x=-1} is extraneous.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a modulus on each side</h3>
+      <p>How many real solutions has {m:abs(x-3)=abs(2*x)}?</p>
+      <ol class="steps"><li>Both sides are non-negative, so squaring is safe: {m:(x-3)^2=4*x^2}, so {m:3*x^2+6*x-9=0}, and {m:x^2+2*x-3=0}, giving {m:(x+3)*(x-1)=0}.</li><li>Check {m:x=1}: {m:abs(-2)=2} and {m:abs(2)=2}, true. Check {m:x=-3}: {m:abs(-6)=6} and {m:abs(-6)=6}, true.</li></ol>
+      <p>Two solutions, and both pass the check, as the safe step promised.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>How many real solutions has {m:sqrt(3*x+4)=x}?</p>
+      <ol class="steps"><li>Square both sides: {m:3*x+4=x^2}, so {m:(x-4)*(x+1)=0}. The larger candidate is <span class="blank" data-answers="4">___</span> and the smaller is <span class="blank" data-answers="-1">___</span>.</li><li>Checking each in the original: the number of candidates that pass is <span class="blank" data-answers="1">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>At {m:x=4}: {m:sqrt(16)=4}, true. At {m:x=-1}: {m:sqrt(1)=1} but the right-hand side is {m:-1}, false.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: steps that are only necessary</h2>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">How many real solutions has {m:sqrt(2*x+3)=x}? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Square, solve, then check each candidate in the original.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That keeps both candidates. The squared equation gives 3 and {m:-1}, but {m:x=-1} makes the right-hand side negative while the square root is positive.</li>
+      </ul>
+      <div class="solution"><p>{m:2*x+3=x^2} gives {m:(x-3)*(x+1)=0}. {m:x=3}: {m:sqrt(9)=3} true. {m:x=-1}: {m:sqrt(1)=1}, not {m:-1}. One solution.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">How many real solutions has {m:abs(x-2)=abs(2*x-1)}? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Both sides are non-negative, so squaring loses nothing.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That throws away a solution as if squaring always adds false ones. With a modulus on each side, both candidates are genuine.</li>
+      </ul>
+      <div class="solution"><p>{m:(x-2)^2=(2*x-1)^2} gives {m:3*x^2=3}, so {m:x=1} or {m:x=-1}. Check: at 1, {m:abs(-1)=1} and {m:abs(1)=1}. At {m:-1}: {m:abs(-3)=3} and {m:abs(-3)=3}. Two solutions.</p></div>
+    </div>
+    <div class="q" data-answers="0" data-mode="value">
+      <p class="qtext">How many real solutions has {m:sqrt(x-3)=x}? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Square, then look at the discriminant of the quadratic.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That assumes a quadratic always has two roots. Here {m:x-3=x^2} gives {m:x^2-x+3=0}, whose discriminant {m:1-12=-11} is negative.</li>
+        <li data-if="1">That treats a candidate as passing the check. But the squared equation has no real root, so there is nothing to check and no solution.</li>
+      </ul>
+      <div class="solution"><p>{m:x^2-x+3=0} has discriminant {m:-11}, so no real roots and no solution.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">How many real solutions has {m:x^2=2*x}? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Do not divide by {m:x}. Move everything to one side.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That divides both sides by {m:x}, which loses the solution {m:x=0}.</li>
+      </ul>
+      <div class="solution"><p>{m:x^2-2*x=0} gives {m:x*(x-2)=0}, so {m:x=0} or {m:x=2}. Two solutions.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which step can add a false solution to an equation?</p>
+      <ul class="options">
+        <li data-correct>Squaring both sides</li>
+        <li data-why="Adding the same number to both sides can be undone by subtracting it, so no solution is added or lost.">Adding 3 to both sides</li>
+        <li data-why="Multiplying by a non-zero number can be undone by dividing, so no solution is added or lost.">Multiplying both sides by 5</li>
+      </ul>
+      <ol class="ladder"><li>Which step cannot be undone to give back exactly the same equation?</li></ol>
+      <div class="solution"><p>Squaring turns both {m:x=3} and {m:x=-3} into {m:x^2=9}, so it cannot be reversed.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the relationship back to the parameter</h2>
+    <p>So far you have been given a pair and asked how they are linked. Flipping it means starting from the link and finding the parameter that makes it true, then testing a value to check.</p>
+    <div class="worked">
+      <h3>Worked example: necessary and sufficient</h3>
+      <p>For which {m:k} is &ldquo;{m:n} is a multiple of {m:k}&rdquo; both necessary and sufficient for &ldquo;{m:n} is a multiple of 8&rdquo;?</p>
+      <ol class="steps"><li>Necessary: {m:k} divides 8. Sufficient: 8 divides {m:k}.</li><li>Both: {m:k} divides 8 and 8 divides {m:k}, so {m:k=8}.</li></ol>
+      <p>Test {m:k=4}: every multiple of 8 is a multiple of 4 (necessary), but 4 is a multiple of 4 and not of 8, so it is not sufficient.</p>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="15" data-mode="value">
+      <p class="qtext">&ldquo;{m:n} is a multiple of {m:k}&rdquo; is both necessary and sufficient for &ldquo;{m:n} is a multiple of 15&rdquo;. Find {m:k}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>{m:k} divides 15, and 15 divides {m:k}.</li></ol>
+      <ul class="wrong">
+        <li data-if="30">That is sufficient (a multiple of 30 is a multiple of 15), but not necessary: 15 is a multiple of 15 but not of 30.</li>
+        <li data-if="5">That is necessary (every multiple of 15 is a multiple of 5), but not sufficient: 5 is a multiple of 5 but not of 15.</li>
+      </ul>
+      <div class="solution"><p>{m:k} divides 15 and 15 divides {m:k}, so {m:k=15}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For real {m:x}, for which statement is &ldquo;{m:x=2}&rdquo; sufficient but not necessary?</p>
+      <ul class="options">
+        <li data-correct>{m:x^2=4}</li>
+        <li data-why="The equation x squared minus 4x plus 4 equals 0 factorises as (x minus 2) squared, so it holds exactly when x = 2: necessary as well as sufficient.">{m:x^2-4*x+4=0}</li>
+        <li data-why="x = 2 does not give x greater than 2, so x = 2 is not sufficient here.">{m:x>2}</li>
+      </ul>
+      <ol class="ladder"><li>Check that {m:x=2} implies the statement, then look for another {m:x} that also satisfies it.</li></ol>
+      <div class="solution"><p>{m:x=2} gives {m:x^2=4}, but {m:x=-2} satisfies {m:x^2=4} too, so it is not necessary.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p class="intro">Each question gives someone&rsquo;s working. Choose what is wrong with it.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext">Ana says: &ldquo;Being a multiple of 4 is sufficient for being even, so being even is sufficient for being a multiple of 4.&rdquo; What is wrong?</p>
+      <ul class="options">
+        <li data-correct>A sufficient condition goes one way only: 2 is even and not a multiple of 4</li>
+        <li data-why="The first claim is true: every multiple of 4 is even. The mistake is the second claim.">The first claim is false</li>
+        <li data-why="Being even is necessary for being a multiple of 4, which is true, but that says nothing about sufficiency in the other direction.">Being even is not necessary for being a multiple of 4</li>
+      </ul>
+      <ol class="ladder"><li>Test {m:n=2}.</li></ol>
+      <div class="solution"><p>Sufficient means P implies Q only. The converse needs its own check.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Ben solves {m:sqrt(x+2)=x}, gets {m:x=2} or {m:x=-1}, and says there are two solutions. What is wrong?</p>
+      <ol class="ladder"><li>Put {m:x=-1} in the original.</li></ol>
+      <ul class="options">
+        <li data-correct>Squaring can add false solutions: {m:x=-1} gives {m:sqrt(1)=1} on the left and {m:-1} on the right</li>
+        <li data-why="The algebra x plus 2 equals x squared is correct, and it does factorise to the two roots. The error is in not checking them.">The quadratic does not factorise</li>
+        <li data-why="x = 2 does satisfy the original equation, since the square root of 4 is 2. The false one is x = -1.">{m:x=2} also fails</li>
+      </ul>
+      <div class="solution"><p>Only {m:x=2} satisfies the original equation, so there is one solution.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Cara says: &ldquo;{m:x^2=9} is necessary and sufficient for {m:x=3}.&rdquo; What is wrong?</p>
+      <ul class="options">
+        <li data-correct>It is necessary but not sufficient: {m:x=-3} also gives {m:x^2=9}</li>
+        <li data-why="x = 3 does give x squared = 9, so the statement is necessary. The failure is in the other direction.">It is not even necessary</li>
+        <li data-why="Having a second root does not stop the first from being a root; it only stops the condition from being sufficient.">{m:x=3} does not satisfy {m:x^2=9}</li>
+      </ul>
+      <ol class="ladder"><li>Does {m:x^2=9} force {m:x=3}?</li></ol>
+      <div class="solution"><p>{m:x=3} implies {m:x^2=9}, but {m:x^2=9} does not imply {m:x=3}: code 2.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">For integers from 3 to 30, P: {m:n} is odd. Q: {m:n} is prime. Give the code (1, 2, 3 or 4). Type the number only.</p>
+      <ol class="ladder"><li>Does being prime force being odd? Does being odd force being prime?</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That says P implies Q. But 9 is odd and not prime.</li>
+        <li data-if="3">That says both directions hold. But P does not imply Q: 9 is odd and not prime.</li>
+      </ul>
+      <div class="solution"><p>Every prime from 3 to 30 is odd, so Q implies P. But 9 is odd and not prime. P is necessary but not sufficient: code 2.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">For real {m:x}: P is {m:x^2<9}. Q is &ldquo;{m:-3<x<3}&rdquo;. Give the code. Type the number only.</p>
+      <ol class="ladder"><li>Try {m:x=2}, {m:x=-2}, {m:x=4} and {m:x=-4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That only checks one direction. Q also implies P: if {m:-3<x<3} then {m:x^2<9}.</li>
+        <li data-if="4">That says each direction fails, but both hold: {m:x^2<9} means {m:abs(x)<3}.</li>
+      </ul>
+      <div class="solution"><p>{m:x^2<9} is true exactly when {m:-3<x<3}: code 3.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">For how many integers {m:k} from 1 to 15 is &ldquo;{m:x>k}&rdquo; (for real {m:x}) a necessary condition for &ldquo;{m:x>8}&rdquo;? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Necessary means {m:x>8} always gives {m:x>k}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">That leaves out {m:k=8}. The statement {m:x>8} is necessary for itself.</li>
+        <li data-if="9">That includes {m:k=9}. {m:x=8.5} satisfies {m:x>8} but not {m:x>9}.</li>
+      </ul>
+      <div class="solution"><p>{m:k} must be at most 8, so 1 to 8: 8 values.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="intro">Write your own answer on paper first when a question says so. Then open the mark scheme and mark yourself honestly. No calculator.</p>
+    <h3>Question 1 (6 marks)</h3>
+    <div class="q" data-answers="2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] For real {m:x}: P is {m:x^2=x}. Q is {m:x=1}. Give the code (1, 2, 3 or 4). Type the number only.</p>
+      <ol class="ladder"><li>Try {m:x=0} and {m:x=1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That says P implies Q. But {m:x=0} has {m:x^2=x} and not {m:x=1}.</li>
+        <li data-if="3">Code 3 says both directions hold, so P would imply Q. But {m:x=0} satisfies P and not Q.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:x=1} gives {m:1=1}, so Q implies P. But {m:x=0} satisfies P and not Q, so P does not imply Q. P is necessary but not sufficient: code 2.</p>
+        <ul class="markscheme"><li><b>M1</b> for showing Q implies P, or the counterexample {m:x=0}</li><li><b>A1</b> for code 2</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] For how many integers {m:k} from 1 to 40 is &ldquo;{m:n} is a multiple of {m:k}&rdquo; a sufficient condition for &ldquo;{m:n} is a multiple of 9&rdquo;? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Sufficient means {m:k} must itself be a multiple of 9.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That counts the divisors of 9, which would make the condition necessary, not sufficient.</li>
+        <li data-if="1">That counts only {m:k=9}. Larger multiples of 9 work too.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:k} must be 9, 18, 27 or 36: 4 values.</p>
+        <ul class="markscheme"><li><b>M1</b> for &ldquo;{m:k} is a multiple of 9&rdquo;</li><li><b>A1</b> for 4</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Show that {m:x^2-7*x+12=0} is a necessary but not a sufficient condition for {m:x=4}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Check each direction in turn.</li></ol>
+      <div class="solution">
+        <p>If {m:x=4} then {m:16-28+12=0}, so the equation holds: it is necessary. But {m:x=3} also gives {m:9-21+12=0} and {m:x=3} is not 4, so the equation does not force {m:x=4}: it is not sufficient.</p>
+        <ul class="markscheme"><li><b>B1</b> for showing {m:x=4} satisfies the equation</li><li><b>B1</b> for the counterexample {m:x=3} with a conclusion</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (4 marks)</h3>
+    <div class="q" data-answers="3" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] How many real solutions has {m:x^3=x}? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Do not divide by {m:x}. Move everything to one side and factorise.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That divides both sides by {m:x}, which loses {m:x=0}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:x^3-x=0} gives {m:x*(x-1)*(x+1)=0}, so {m:x=0}, 1 or {m:-1}: 3 solutions.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:x*(x-1)*(x+1)=0}</li><li><b>A1</b> for 3</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="12" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] For how many integers {m:k} from 1 to 20 is &ldquo;{m:x>k}&rdquo; (for real {m:x}) a necessary condition for &ldquo;{m:x>12}&rdquo;? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Necessary means {m:x>12} always gives {m:x>k}.</li></ol>
+      <ul class="wrong">
+        <li data-if="11">That leaves out {m:k=12}. The statement {m:x>12} is necessary for itself.</li>
+        <li data-if="20">That says every {m:k} works. For {m:k=15}, {m:x=13} satisfies {m:x>12} but not {m:x>15}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:k} must be at most 12, so 1 to 12: 12 values.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:k<=12}</li><li><b>A1</b> for 12</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why necessary and sufficient are two arrows.</b> &ldquo;P implies Q&rdquo; and &ldquo;Q implies P&rdquo; are different claims, so each needs its own test.</li>
+      <li><b>Why one counterexample is enough.</b> An implication says &ldquo;in every case where P is true&rdquo;. One case with P true and Q false breaks it.</li>
+      <li><b>Why squaring is one-way.</b> From {m:x=3} you can reach {m:x^2=9}, but from {m:x^2=9} you cannot tell whether {m:x} was 3 or {m:-3}.</li>
+      <li><b>Why dividing by {m:x} loses a solution.</b> It is only allowed when {m:x} is not zero, so the case {m:x=0} must be treated on its own.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Swapping &ldquo;necessary&rdquo; and &ldquo;sufficient&rdquo; so that the arrow points the wrong way.</li>
+      <li>Checking only one direction of a pair that is claimed to be equivalent.</li>
+      <li>Keeping every root of a squared equation without checking the original.</li>
+      <li>Dividing by {m:x} and losing the solution {m:x=0}.</li>
+      <li>Taking &ldquo;sufficient&rdquo; to mean the only way: another case may also give the result.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="logic-necessary-sufficient">
+      <li><label><input type="checkbox"> test both directions of an implication with a value</label></li>
+      <li><label><input type="checkbox"> say whether a condition is necessary, sufficient, both or neither</label></li>
+      <li><label><input type="checkbox"> find the parameter values that make a condition necessary or sufficient</label></li>
+      <li><label><input type="checkbox"> spot the steps in a solution that are only one-way</label></li>
+      <li><label><input type="checkbox"> check every root of a squared equation in the original</label></li>
+      <li><label><input type="checkbox"> factorise instead of dividing by an unknown</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the map</a></p>
+  </div>
+</section>
+</main>
