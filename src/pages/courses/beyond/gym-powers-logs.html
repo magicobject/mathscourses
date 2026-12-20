@@ -1,0 +1,497 @@
+<main class="book strand-be-fluency" data-calc="scientific" data-book-page="topic" data-topic="gym-powers-logs">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Fluency gym &middot; Part 2</span>
+      <h1>Powers and logarithms at speed</h1>
+      <p class="lead">With no calculator, a power or a logarithm is only manageable if you can see the number underneath it: 64 is 2 to the 6, 27 is 3 cubed, 1/32 is 2 to the minus 5. This page trains one habit in three forms: write every number in a common base, read a logarithm as an index, and then let the laws turn a hard-looking line into a short one.</p>
+      <p class="where-use"><b>Where you will use this:</b> in exponential and logarithm equations, in sequences and growth questions, and in any multiple-choice question where the options are powers of the same number. Do these as short daily drills.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Beyond A-level Course</a> <span aria-hidden="true">/</span> <span>Powers and logarithms at speed</span></nav>
+    {page-facts}
+    {/page-facts}
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="32" data-mode="value">
+      <p class="qtext">Work out {m:2^5}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Multiply five 2s together.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">That is {m:2*5}. A power multiplies the base by itself that many times.</li>
+        <li data-if="25">That is {m:5^2}. The base is 2 and the index is 5.</li>
+      </ul>
+      <div class="solution"><p>{m:2^5=2*2*2*2*2=32}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Work out {m:sqrt(16)}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Which number multiplied by itself gives 16?</li></ol>
+      <ul class="wrong">
+        <li data-if="8">That is half of 16. A square root is a number that multiplies by itself to give 16.</li>
+      </ul>
+      <div class="solution"><p>{m:4*4=16}, so {m:sqrt(16)=4}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Write every number in the same base</h2>
+    <p><b>An example first.</b> To combine {m:4^3*8^2}, notice that 4 and 8 are both powers of 2. Write {m:4=2^2} and {m:8=2^3}. Then {m:4^3=(2^2)^3=2^6} and {m:8^2=(2^3)^2=2^6}, so the product is {m:2^6*2^6=2^12}. Once the numbers share a {term:base}, the {term:index} laws turn multiplying into adding. A fractional index works the same way: {m:8^(frac(2, 3))=(2^3)^(frac(2, 3))=2^2=4}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> find the smallest base that every number is a power of, rewrite each number, then use {m:a^m*a^n=a^(m+n)}, {m:a^m/a^n=a^(m-n)} and {m:(a^m)^n=a^(m*n)}.</p>
+      <ul class="tick">
+        <li>Know the small powers: 2 up to {m:2^10}, 3 up to {m:3^5}, 5 up to {m:5^4}.</li>
+        <li>A power of a power multiplies the indices; a product of powers adds them.</li>
+        <li>A negative index is a reciprocal, and a fractional index is a root.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: combine in base 2</h3>
+      <p>Work out {m:frac(2^5*16^2, 8^3)}.</p>
+      <ol class="steps"><li>Write {m:16=2^4} and {m:8=2^3}. Then {m:16^2=2^8} and {m:8^3=2^9}.</li><li>The expression is {m:frac(2^5*2^8, 2^9)=2^(5+8-9)=2^4=16}.</li></ol>
+      <p>The answer is 16.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a fractional index</h3>
+      <p>Work out {m:9^(frac(3, 2))}.</p>
+      <ol class="steps"><li>The index {m:frac(3, 2)} means take the square root, then cube.</li><li>{m:sqrt(9)=3}, and {m:3^3=27}.</li></ol>
+      <p>The answer is 27. Taking the root first keeps the numbers small.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Work out {m:8^(frac(5, 3))}.</p>
+      <ol class="steps"><li>The index {m:frac(5, 3)} means take the cube root, then raise to the power 5.</li><li>The cube root of 8 is <span class="blank" data-answers="2">___</span>, and {m:2^5=}<span class="blank" data-answers="32">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:8^(frac(5, 3))=(2^3)^(frac(5, 3))=2^5=32}. Check the size: 8 to the power 1 is 8 and 8 squared is 64, so the answer must be between them.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the same base</h2>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">Write {m:8^2*16} as a power of 2, {m:2^k}. Find {m:k}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write 4 and 8 as powers of 2.</li><li>Then use the laws of indices.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That is the index for {m:8^2} only. The factor 16 is {m:2^4}, so add its index too.</li>
+        <li data-if="4">That is the index for 16 only. The factor {m:8^2} is {m:2^6}, so add its index too.</li>
+      </ul>
+      <div class="solution"><p>{m:8^2=2^6} and {m:16=2^4}, so the product is {m:2^10}.</p></div>
+    </div>
+    <div class="q" data-answers="25" data-mode="value">
+      <p class="qtext">Work out {m:125^(frac(2, 3))}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The denominator 3 means a cube root.</li><li>Then apply the numerator.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That is only the cube root. The numerator 2 means square it as well.</li>
+        <li data-if="10">You multiplied the cube root by 2. The numerator is a power, so square the cube root.</li>
+      </ul>
+      <div class="solution"><p>{m:125^(frac(1, 3))=5}, and {m:5^2=25}.</p></div>
+    </div>
+    <div class="q" data-answers="-5" data-mode="value">
+      <p class="qtext">Solve {m:2^x=frac(1, 32)}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write {m:frac(1, 32)} as a power of 2.</li><li>A reciprocal gives a negative index.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That is the right size with the wrong sign. {m:2^5=32}, and {m:frac(1, 32)} is its reciprocal.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 32)=2^(-5)}, so {m:x=-5}.</p></div>
+    </div>
+    <div class="q" data-answers="1.5" data-mode="value">
+      <p class="qtext">Solve {m:9^x=27}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write both sides as powers of 3.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is the index of 27 as a power of 3. But 9 is {m:3^2}, so the left side is {m:3^(2*x)}, and you need {m:2*x=3}.</li>
+      </ul>
+      <div class="solution"><p>{m:9^x=3^(2*x)} and {m:27=3^3}. So {m:2*x=3} and {m:x=1.5}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">What is {m:27^(frac(2, 3))}?</p>
+      <ul class="options">
+        <li data-correct>9</li>
+        <li data-why="This multiplies 27 by two thirds. A fractional index means a root and a power, not a multiplication.">18</li>
+        <li data-why="This is the cube root of 27 only. The numerator 2 means square it as well.">3</li>
+      </ul>
+      <ol class="ladder"><li>Write 27 as a power of 3.</li></ol>
+      <div class="solution"><p>{m:27^(frac(2, 3))=(3^3)^(frac(2, 3))=3^2=9}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Read a logarithm as an index</h2>
+    <p><b>An example first.</b> The {term:logarithm} {m:log_2 64} asks: &ldquo;2 to what index gives 64?&rdquo; The answer is 6, because {m:2^6=64}. Reading it this way turns every logarithm into a power question. The laws then follow from the index laws: adding indices multiplies the numbers, so {m:log_2 8+log_2 4=3+2=5=log_2 32}, which is {m:log_2 (8*4)}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> {m:log_a x} is the index {m:y} for which {m:a^y=x}. The laws, for the same base:</p>
+      <ul class="tick">
+        <li>{m:log_a x+log_a y=log_a (x*y)}</li>
+        <li>{m:log_a x-log_a y=log_a (frac(x, y))}</li>
+        <li>{m:n*log_a x=log_a (x^n)}</li>
+        <li>The number inside a logarithm must be positive.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: combine into one logarithm</h3>
+      <p>Work out {m:log_2 48-log_2 3}.</p>
+      <ol class="steps"><li>Subtracting logarithms divides the numbers: {m:log_2 (frac(48, 3))=log_2 16}.</li><li>{m:2^4=16}, so the value is 4.</li></ol>
+      <p>The answer is 4.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a multiple of a logarithm</h3>
+      <p>Work out {m:2*log_3 6-log_3 4}.</p>
+      <ol class="steps"><li>{m:2*log_3 6=log_3 36}.</li><li>{m:log_3 36-log_3 4=log_3 9=2}, because {m:3^2=9}.</li></ol>
+      <p>The answer is 2.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Work out {m:log_5 50-log_5 2}.</p>
+      <ol class="steps"><li>Subtracting logarithms divides: {m:log_5 (frac(50, 2))=log_5 }<span class="blank" data-answers="25">___</span>.</li><li>5 to the index <span class="blank" data-answers="2">___</span> is 25, so the value is 2.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>Check: {m:5^2=25}, so the logarithm to base 5 of 25 is 2.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: logarithms</h2>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Work out {m:log_4 64}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>4 to what index gives 64?</li></ol>
+      <ul class="wrong">
+        <li data-if="16">That is {m:frac(64, 4)}. The logarithm is an index, not a quotient.</li>
+      </ul>
+      <div class="solution"><p>{m:4^3=64}, so the value is 3.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Work out {m:log_2 20+log_2 (frac(2, 5))}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Adding logarithms multiplies the numbers.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">That is the number inside the logarithm, {m:20*frac(2, 5)}. Now read it as an index of 2.</li>
+      </ul>
+      <div class="solution"><p>{m:log_2 (20*frac(2, 5))=log_2 8=3}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">Work out {m:2*log_3 12-log_3 16}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write {m:2*log_3 12} as one logarithm.</li><li>Then subtract.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">That is the number inside the logarithm, {m:frac(144, 16)}. Now read it as an index of 3.</li>
+      </ul>
+      <div class="solution"><p>{m:2*log_3 12=log_3 144}, and {m:log_3 144-log_3 16=log_3 9=2}.</p></div>
+    </div>
+    <div class="q" data-answers="-3" data-mode="value">
+      <p class="qtext">Work out {m:log_2 (frac(1, 8))}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>2 to what index gives {m:frac(1, 8)}?</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is the right size with the wrong sign. {m:2^3=8}, and {m:frac(1, 8)} is its reciprocal.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1, 8)=2^(-3)}, so the value is {m:-3}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which statement is true?</p>
+      <ul class="options">
+        <li data-correct>{m:log_2 12=log_2 3+log_2 4}</li>
+        <li data-why="12 is not 7. This adds the 3 and the 4 of the factors 3 times 4. Adding the logarithms multiplies the numbers: it gives log base 2 of 3 times 4, not of 3 plus 4.">{m:log_2 12=log_2 7}</li>
+        <li data-why="The law adds the logarithms. It does not multiply them: log base 2 of 3 times log base 2 of 4 is not log base 2 of 12.">{m:log_2 12=(log_2 3)*(log_2 4)}</li>
+      </ul>
+      <ol class="ladder"><li>Which law turns a product into a sum?</li></ol>
+      <div class="solution"><p>{m:12=3*4}, so {m:log_2 12=log_2 3+log_2 4}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Solve by turning the logarithm back into a power</h2>
+    <p><b>An example first.</b> To solve {m:log_2 (x+3)=4}, read it as an index: 2 to the 4 is {m:x+3}. So {m:x+3=16} and {m:x=13}. When there are several logarithms, combine them into one first, then turn it into a power. Combining can bring in an extra solution that puts a negative number inside a logarithm, so always put the answers back.</p>
+    <div class="key">
+      <p><b>Key idea:</b> {m:log_a N=y} means {m:N=a^y}. Combine logarithms first, then rewrite as a power, then check that every number inside a logarithm is positive.</p>
+      <ul class="tick">
+        <li>{m:log_x 64=3} means {m:x^3=64}, so the base can be the unknown.</li>
+        <li>An answer that makes a logarithm&rsquo;s inside negative or zero is rejected.</li>
+        <li>For an unknown index, write both sides as powers of the same base.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: an unknown base</h3>
+      <p>Solve {m:log_x 64=3}, given {m:x>0}.</p>
+      <ol class="steps"><li>Read it as a power: {m:x^3=64}.</li><li>The positive cube root of 64 is 4.</li></ol>
+      <p>{m:x=4}. Check: {m:4^3=64}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: combine, then check</h3>
+      <p>Solve {m:log_3 x+log_3 (x-2)=1}.</p>
+      <ol class="steps"><li>Combine: {m:log_3 (x*(x-2))=1}, so {m:x*(x-2)=3^1=3}.</li><li>{m:x^2-2*x-3=0}, so {m:(x-3)*(x+1)=0}, giving {m:x=3} or {m:x=-1}.</li><li>{m:x=-1} puts a negative number inside {m:log_3 x}, so it is rejected.</li></ol>
+      <p>The only solution is {m:x=3}. Check: {m:log_3 3+log_3 1=1+0=1}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Solve {m:log_2 (x-1)=5}.</p>
+      <ol class="steps"><li>As a power: {m:x-1=2^5=}<span class="blank" data-answers="32">___</span>.</li><li>So {m:x=}<span class="blank" data-answers="33">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>Check: {m:log_2 (33-1)=log_2 32=5}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: solving</h2>
+    <div class="q" data-answers="123" data-mode="value">
+      <p class="qtext">Solve {m:log_5 (x+2)=3}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write it as a power of 5.</li></ol>
+      <ul class="wrong">
+        <li data-if="125">That is {m:5^3}, which is {m:x+2}. Take away the 2.</li>
+        <li data-if="17">That is {m:5*3+2}. A logarithm equation is turned into a power, not a product.</li>
+      </ul>
+      <div class="solution"><p>{m:x+2=5^3=125}, so {m:x=123}.</p></div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">Solve {m:log_x 49=2}, given {m:x>0}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write it as a power with base {m:x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="98">That is {m:49*2}. The equation is {m:x^2=49}.</li>
+      </ul>
+      <div class="solution"><p>{m:x^2=49}, and {m:x>0}, so {m:x=7}.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">Solve {m:log_2 x+log_2 (x-6)=4}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Combine into one logarithm and turn it into a power.</li><li>Check which solutions keep both insides positive.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2">That solves the quadratic but puts a negative number inside {m:log_2 x}. Reject it.</li>
+        <li data-if="16">That is {m:2^4}, the value of {m:x*(x-6)}. Solve for {m:x}.</li>
+      </ul>
+      <div class="solution"><p>{m:x*(x-6)=2^4=16}, so {m:x^2-6*x-16=0} and {m:(x-8)*(x+2)=0}. {m:x=-2} is rejected, so {m:x=8}. Check: {m:log_2 8+log_2 2=3+1=4}.</p></div>
+    </div>
+    <div class="q" data-answers="2.5" data-mode="value">
+      <p class="qtext">Solve {m:3^(2*x-1)=81}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write 81 as a power of 3.</li><li>Compare the indices.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That is the index of 81. The index in the equation is {m:2*x-1}, so {m:2*x-1=4}.</li>
+      </ul>
+      <div class="solution"><p>{m:81=3^4}, so {m:2*x-1=4}, {m:2*x=5}, {m:x=2.5}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which gives all the solutions of {m:log_2 x+log_2 (x-2)=3}?</p>
+      <ul class="options">
+        <li data-correct>{m:x=4} only</li>
+        <li data-why="x = -2 makes log base 2 of x a logarithm of a negative number, which does not exist, so it must be rejected.">{m:x=4} and {m:x=-2}</li>
+        <li data-why="x = -2 is not a solution, and x = 4 is.">{m:x=-2} only</li>
+      </ul>
+      <ol class="ladder"><li>Put each candidate back into the original equation.</li></ol>
+      <div class="solution"><p>{m:x*(x-2)=2^3=8}, so {m:(x-4)*(x+2)=0}. {m:x=4} works. {m:x=-2} fails because {m:log_2 (-2)} does not exist.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the value back to the base</h2>
+    <p>So far you have found a logarithm or an index. Flipping it means starting from the value and finding the base that gives it.</p>
+    <div class="worked">
+      <h3>Worked example: find the base</h3>
+      <p>Find the base {m:b>0} for which {m:log_b 81=4}.</p>
+      <ol class="steps"><li>As a power: {m:b^4=81}.</li><li>{m:81=3^4}, so {m:b=3}.</li></ol>
+      <p>{m:b=3}. Check: {m:3^4=81}.</p>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="25" data-mode="value">
+      <p class="qtext">Find the base {m:b>0} for which {m:log_b 125=frac(3, 2)}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>As a power: {m:b^(frac(3, 2))=125}.</li><li>To undo the index {m:frac(3, 2)}, raise both sides to the power {m:frac(2, 3)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That is {m:125^(frac(1, 3))}. The index to apply is {m:frac(2, 3)}, so square the cube root as well.</li>
+      </ul>
+      <div class="solution"><p>{m:b=125^(frac(2, 3))=5^2=25}. Check: {m:25^(frac(3, 2))=5^3=125}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">What is {m:2^(log_2 7)}?</p>
+      <ul class="options">
+        <li data-correct>7</li>
+        <li data-why="This multiplies by 2. The logarithm of 7 to base 2 is the index you raise 2 to in order to get 7, so raising 2 to it gives back 7.">14</li>
+        <li data-why="This raises 2 to the power 7. The index is the logarithm of 7, not 7 itself.">128</li>
+      </ul>
+      <ol class="ladder"><li>What does {m:log_2 7} mean as an index?</li></ol>
+      <div class="solution"><p>{m:log_2 7} is the index that 2 must be raised to in order to give 7, so {m:2^(log_2 7)=7}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p class="intro">Each question gives someone&rsquo;s working. Choose what is wrong with it.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext">Ana writes: {m:4^(frac(3, 2))=4*frac(3, 2)=6}. What is wrong?</p>
+      <ul class="options">
+        <li data-correct>A fractional index means a root and a power: {m:sqrt(4)=2} and {m:2^3=8}, so the value is 8</li>
+        <li data-why="The square root of 4 is 2, and the working is wrong earlier, in treating the index as a multiplier.">The square root of 4 is not 2</li>
+        <li data-why="The index belongs on the 4 as a power. Multiplying 4 by the index is the slip.">The answer should be 4 divided by 3/2</li>
+      </ul>
+      <ol class="ladder"><li>What does the denominator 2 of the index mean?</li></ol>
+      <div class="solution"><p>{m:4^(frac(3, 2))=(sqrt(4))^3=2^3=8}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Ben writes: {m:log_2 8+log_2 8=log_2 (8+8)=log_2 16=4}. What is wrong?</p>
+      <ul class="options">
+        <li data-correct>Adding logarithms multiplies the numbers: {m:log_2 (8*8)=log_2 64=6}. Check: {m:3+3=6}</li>
+        <li data-why="log base 2 of 16 is 4, because 2 to the 4 is 16. The slip is the step before.">{m:log_2 16} is not 4</li>
+        <li data-why="Each logarithm is 3, and 3 plus 3 is 6. The sum of the logarithms is not 4.">{m:log_2 8} is not 3</li>
+      </ul>
+      <ol class="ladder"><li>Work out each {m:log_2 8} on its own first.</li></ol>
+      <div class="solution"><p>{m:log_2 8=3}, so the sum is 6. The law is {m:log_a x+log_a y=log_a (x*y)}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Cara writes: {m:2^3*2^4=4^7=16384}. What is wrong?</p>
+      <ul class="options">
+        <li data-correct>Multiplying powers of the same base adds the indices and keeps the base: {m:2^7=128}</li>
+        <li data-why="The indices should be added, and 3 plus 4 is 7. The error is in changing the base to 4.">The indices should be multiplied to give 12</li>
+        <li data-why="2 cubed is 8 and 2 to the 4 is 16, and 8 times 16 is 128, so the product is not 16384.">{m:2^3} is not 8</li>
+      </ul>
+      <ol class="ladder"><li>Add the indices of the same base.</li></ol>
+      <div class="solution"><p>{m:2^3*2^4=2^7=128}, and {m:8*16=128}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="64" data-mode="value">
+      <p class="qtext">Work out {m:16^(frac(3, 2))}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The denominator 2 means a square root.</li></ol>
+      <ul class="wrong">
+        <li data-if="24">That is {m:16*frac(3, 2)}. A fractional index is a root and a power.</li>
+        <li data-if="4">That is only the square root. The numerator 3 means cube it as well.</li>
+      </ul>
+      <div class="solution"><p>{m:sqrt(16)=4}, and {m:4^3=64}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Work out {m:log_3 18+log_3 (frac(3, 2))}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Adding logarithms multiplies the numbers.</li></ol>
+      <ul class="wrong">
+        <li data-if="27">That is the number inside the logarithm, {m:18*frac(3, 2)}. Now read it as an index of 3.</li>
+      </ul>
+      <div class="solution"><p>{m:log_3 27=3}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">Solve {m:log_x 16=4}, given {m:x>0}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write it as a power with base {m:x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="64">That is {m:16*4}. The equation is {m:x^4=16}.</li>
+        <li data-if="4">That is the index. The equation is {m:x^4=16}, and the unknown is the base.</li>
+      </ul>
+      <div class="solution"><p>{m:x^4=16=2^4}, so {m:x=2}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="intro">Write your own answer on paper first when a question says so. Then open the mark scheme and mark yourself honestly. No calculator.</p>
+    <h3>Question 1 (6 marks)</h3>
+    <div class="q" data-answers="3.5" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Solve {m:4^x=128}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write both sides as powers of 2.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">That is the index of 128 as a power of 2. The left side is {m:4^x=2^(2*x)}.</li>
+        <li data-if="32">That is {m:frac(128, 4)}. The unknown is an index.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:4^x=2^(2*x)} and {m:128=2^7}, so {m:2*x=7} and {m:x=3.5}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:2^(2*x)} and {m:2^7}</li><li><b>A1</b> for 3.5</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Work out {m:log_2 40-log_2 5}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Subtracting logarithms divides the numbers.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">That is the number inside the logarithm, {m:frac(40, 5)}. Now read it as an index of 2.</li>
+        <li data-if="35">That is {m:40-5}. Subtracting logarithms divides.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:log_2 (frac(40, 5))=log_2 8=3}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:log_2 8}</li><li><b>A1</b> for 3</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Show that {m:log_2 12-log_2 3=2}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Combine into one logarithm.</li><li>Then read it as an index.</li></ol>
+      <div class="solution">
+        <p>{m:log_2 12-log_2 3=log_2 (frac(12, 3))=log_2 4=2}, because {m:2^2=4}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:log_2 (frac(12, 3))} or {m:log_2 4}</li><li><b>B1</b> for the reason {m:2^2=4}, concluding 2</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (4 marks)</h3>
+    <div class="q" data-answers="4" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Solve {m:log_x 32=frac(5, 2)}, given {m:x>0}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write it as a power with base {m:x}.</li><li>Undo the index by raising both sides to its reciprocal.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is the fifth root of 32 only. The reciprocal index is {m:frac(2, 5)}, so square the fifth root as well.</li>
+        <li data-if="80">That is {m:32*frac(5, 2)}. The equation is a power, not a product.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:x^(frac(5, 2))=32}, so {m:x=32^(frac(2, 5))=2^2=4}. Check: {m:4^(frac(5, 2))=2^5=32}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:x^(frac(5, 2))=32}, or {m:32^(frac(2, 5))}</li><li><b>A1</b> for 4</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Solve {m:27^x=9^3}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write both sides as powers of 3.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That is {m:3*x}, the left index, not {m:x}. Divide by 3.</li>
+        <li data-if="9">That is the base of the right side. The unknown is an index.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:27^x=3^(3*x)} and {m:9^3=3^6}, so {m:3*x=6} and {m:x=2}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:3^(3*x)} and {m:3^6}</li><li><b>A1</b> for 2</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why a common base helps.</b> The index laws only combine powers of the same base. Once every number is written as a power of one base, products, quotients and roots become addition, subtraction and division of indices.</li>
+      <li><b>Why logarithms follow the index laws.</b> A logarithm is an index, so the laws for indices apply to it. Multiplying numbers adds their indices, which is the law for adding logarithms.</li>
+      <li><b>Why the inside must be positive.</b> A positive base raised to any index is positive, so there is no index that gives a negative number or zero.</li>
+      <li><b>Why you must check after combining.</b> Combining {m:log_3 x} and {m:log_3 (x-2)} into one logarithm lets the quadratic produce a solution that was not allowed in the separate logarithms.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Multiplying the base by a fractional index instead of taking a root and a power.</li>
+      <li>Adding the numbers inside two logarithms instead of multiplying them.</li>
+      <li>Giving the number inside the logarithm instead of reading it as an index.</li>
+      <li>Losing the sign of a negative index.</li>
+      <li>Keeping a solution that puts a negative number inside a logarithm.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="gym-powers-logs">
+      <li><label><input type="checkbox"> write numbers as powers of a common base and combine them with the index laws</label></li>
+      <li><label><input type="checkbox"> evaluate a fractional or negative index without a calculator</label></li>
+      <li><label><input type="checkbox"> read a logarithm as an index</label></li>
+      <li><label><input type="checkbox"> combine logarithms with the three laws</label></li>
+      <li><label><input type="checkbox"> turn a logarithm equation into a power, including with an unknown base</label></li>
+      <li><label><input type="checkbox"> reject a solution that puts a negative number inside a logarithm</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the map</a></p>
+  </div>
+</section>
+</main>
