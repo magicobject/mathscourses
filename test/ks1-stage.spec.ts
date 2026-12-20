@@ -320,3 +320,61 @@ test('/courses/ks1/stage-preview.html: the balance is axe clean and fits at 320p
     await page.evaluate(() => localStorage.clear());
   }
 });
+
+test('/courses/ks1/stage-preview.html: the array adds and takes rows and columns, turns round and says it in words', async ({ page }) => {
+  await page.goto(PAGE);
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  const tool = page.locator('[data-manip="array"]');
+  await expect(tool.locator('.manip-fallback')).toBeHidden();
+  await expect(tool).toHaveAttribute('data-rows', '3');
+  await expect(tool).toHaveAttribute('data-columns', '4');
+  await expect(tool).toHaveAttribute('data-total', '12');
+  await expect(tool.locator('.ks1-arr-dot')).toHaveCount(12);
+  await expect(tool.getByRole('group')).toHaveAttribute('aria-label', 'The array. 3 rows of 4. 12 in all.');
+  const status = tool.getByRole('status');
+  const addRow = tool.getByRole('button', { name: 'Add a row', exact: true });
+  await addRow.click();
+  await expect(status).toHaveText('One more row. 4 rows of 4. 16 in all.');
+  await expect(addRow).toBeFocused();
+  await expect(tool.locator('.ks1-arr-dot')).toHaveCount(16);
+  await tool.getByRole('button', { name: 'Take a column', exact: true }).click();
+  await expect(status).toHaveText('One fewer column. 4 rows of 3. 12 in all.');
+  await tool.getByRole('button', { name: 'Turn it', exact: true }).focus();
+  await page.keyboard.press('Enter');
+  await expect(status).toHaveText('Now 3 rows of 4. 12 in all.');
+  await expect(tool).toHaveAttribute('data-rows', '3');
+  const takeRow = tool.getByRole('button', { name: 'Take a row', exact: true });
+  for (let i = 0; i < 4; i += 1) await takeRow.click();
+  await expect(status).toHaveText('That is the last row. 1 row of 4. 4 in all.');
+  const buttons = await tool.getByRole('button').all();
+  expect(buttons.length, 'five buttons are the only tab stops').toBe(5);
+  for (const button of buttons) {
+    const box = await button.boundingBox();
+    expect(box!.width).toBeGreaterThanOrEqual(56);
+    expect(box!.height).toBeGreaterThanOrEqual(56);
+  }
+});
+
+test('/courses/ks1/stage-preview.html: with scripts off the array is explained in words', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto(PAGE);
+  await expect(page.locator('[data-manip="array"] .manip-fallback')).toBeVisible();
+  await context.close();
+});
+
+test('/courses/ks1/stage-preview.html: the array is axe clean and fits at 320px, light and dark, even at 10 by 10', async ({ page }) => {
+  for (const scheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto(PAGE);
+    await page.getByRole('button', { name: 'Next', exact: true }).click();
+    const tool = page.locator('[data-manip="array"]');
+    for (let i = 0; i < 7; i += 1) await tool.getByRole('button', { name: 'Add a row' }).click();
+    for (let i = 0; i < 6; i += 1) await tool.getByRole('button', { name: 'Add a column' }).click();
+    await expect(tool).toHaveAttribute('data-total', '100');
+    expect(await violations(page), scheme).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), `${scheme}: no sideways scroll`).toBeLessThanOrEqual(320);
+    await page.evaluate(() => localStorage.clear());
+  }
+});

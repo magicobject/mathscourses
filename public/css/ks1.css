@@ -179,3 +179,16 @@ html[data-theme="dark"] .ks1-stage { background: #12263d; }
 .ks1-bal-change { min-height: 56px; min-width: 56px; }
 .ks1-bal-words { font-size: 1.25rem; font-weight: 700; min-height: 2.4rem; margin: .5rem 0; }
 @media (forced-colors: active) { .ks1-bal-side, .ks1-bal-beam { border-color: CanvasText; } .ks1-bal-scale[data-balance="left-more"] .ks1-bal-left, .ks1-bal-scale[data-balance="right-more"] .ks1-bal-right { outline: 3px solid CanvasText; } }
+
+/* The array tool (public/js/ks1-array.mjs). Dots in equal rows and columns; the size is also said in words under them, so
+   nothing relies on colour. The five buttons are the only tab stops; each is 56px or bigger. The dots are shaped (filled
+   circles with a ring), so they show in forced colours too. Nothing animates. */
+.ks1-arr-group { max-width: 26rem; margin: .5rem 0; }
+.ks1-arr-grid { display: grid; grid-template-columns: repeat(var(--ks1-arr-columns, 3), minmax(0, 2rem)); gap: .3rem; justify-content: start; padding: .5rem; border: 4px solid var(--ks1-ink); border-radius: 1rem; background: var(--ks1-paper); width: fit-content; max-width: 100%; box-sizing: border-box; }
+.ks1-arr-dot { display: block; aspect-ratio: 1; border-radius: 50%; background: var(--ks1-ink); border: 2px solid var(--ks1-ink); }
+.ks1-arr-total { font-size: 1.5rem; font-weight: 700; min-height: 2.4rem; margin: .5rem 0 0; }
+.ks1-arr-controls { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; max-width: 26rem; }
+.ks1-arr-button { min-height: 56px; min-width: 56px; }
+.ks1-arr-words { font-size: 1.25rem; font-weight: 700; min-height: 2.4rem; margin: .5rem 0; }
+@media (forced-colors: active) { .ks1-arr-grid { border-color: CanvasText; } .ks1-arr-dot { background: CanvasText; border-color: CanvasText; forced-color-adjust: none; } }
+.ks1-arr-button:last-child:nth-child(odd) { grid-column: 1 / -1; }
