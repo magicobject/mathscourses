@@ -17,10 +17,13 @@ export function sentencesOf(text) {
   return String(text).split(/(?<=[.?!])\s+/).map((sentence) => sentence.trim()).filter(Boolean);
 }
 
+/** The cast's names are always allowed (docs/ks1-word-list.md rule 2). */
+export const CAST_NAMES = ['pip', 'dot', 'duck', 'captain', 'count'];
+
 const isNumeral = (word) => /^\d+$/.test(word);
 
 /** A listed word, or its plain plural ("bird", "birds"; "box", "boxes"). */
-const isListed = (word, allowedWords) => allowedWords.has(word) || (word.endsWith('s') && allowedWords.has(word.slice(0, -1))) || (word.endsWith('es') && allowedWords.has(word.slice(0, -2)));
+const isListed = (word, allowedWords) => CAST_NAMES.includes(word) || allowedWords.has(word) || (word.endsWith('s') && allowedWords.has(word.slice(0, -1))) || (word.endsWith('es') && allowedWords.has(word.slice(0, -2)));
 
 /**
  * Checks one line a child reads or hears.

@@ -131,6 +131,11 @@ The sticker (the medal with one of the cast, chosen from the mission id) goes on
 - The Calm switch is ink on paper (16.82 light, 16.59 dark) and ink on the year tint when on (13.74 for Year 1, 14.44 for Year 2 light), so it clears the contrast rule in both states; on or off is told by its words, never by colour.
 - `src/book/ks1/lint-lib.mjs` is the readability lint (sentence length, banned words, the word list read from `ks1-word-list.md`). It is built and tested; it is pointed at mission pages when the first one is written.
 
+## 9b. Built so far (engine stage 2: the stage and a preview)
+- `public/js/ks1-stage.mjs` shows a page's `section.ks1-step` blocks one at a time, with a star path (done = filled gold with ink outline, now = tinted, to do = dotted outline), Back and Next (56px), a status line for screen readers, focus moved to the step's heading, and the step kept per page in `mc-ks1-stage-v1`. "Show the whole page" (`mc-ks1-plain-v1`) and scripts off both show every step.
+- `src/book/ks1/preview/` holds the **stage preview** (`/courses/ks1/stage-preview.html`, `noindex`, unlinked, not in the sitemap): hook, look, Pip shows you, one question, sticker. It is the phase 0 prototype for the owner and `ux-designer` to look at. Its pictures are drawn from data (`figures.mjs`), its spoken lines pass the readability lint (`test-unit/ks1-stage.test.mjs`), and its question uses a different number from every picture shown before it.
+- Stage backdrop: sky `#dff1ff` (dark `#12263d`) with ink text, as in section 2.
+
 ## 10. Not yet decided (for phase 1 and the prototype)
 - Final artwork for characters, map places and stickers (drawn once the prototype shape is approved).
 - The dark-mode value for the amber "have another go" note, and the dark map and book backdrops beyond sky and sun.
