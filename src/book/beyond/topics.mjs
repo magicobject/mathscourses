@@ -68,5 +68,5 @@ export const TOPICS = [
   t('step-integration-tricks', 'Integration tricks: symmetry, reduction and parameters', 'step', 4, ['habit-symmetry', 'al:integration-substitution', 'fp:reduction-formulae'], 'Differentiating the answer to check the integral'),
   t('step-curve-families', 'Curve sketching and families of curves', 'step', 4, ['gym-sketching', 'habit-draw', 'fp:rational-graphs'], 'Finding the equation of a curve from its sketch'),
   t('step-recurrences', 'Recurrence relations and sequences', 'step', 4, ['habit-small-cases', 'fp:recurrence-relations'], 'Finding the recurrence that a formula satisfies'),
-  t('step-writing-answers', 'Writing a complete STEP answer', 'step', 4, ['habit-write-up', 'habit-exam-craft'], 'Marking your own answer against a list of method, accuracy and communication marks'),
+  t('step-writing-answers', 'Writing a complete exam answer', 'step', 4, ['habit-write-up', 'habit-exam-craft'], 'Marking your own answer against a list of method, accuracy and communication marks'),
 ];
