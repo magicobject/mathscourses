@@ -148,3 +148,17 @@ html[data-theme="dark"] .ks1-stage { background: #12263d; }
 .ks1-nl-hop { min-height: 56px; min-width: 56px; }
 .ks1-nl-words { font-size: 1.5rem; font-weight: 700; min-height: 2.4rem; margin: .5rem 0; }
 @media (forced-colors: active) { .ks1-nl-tick[data-marker="true"] .ks1-nl-marker { background: Highlight; border-color: Highlight; } .ks1-nl-track { border-bottom-color: CanvasText; } }
+
+/* The part-whole tool (public/js/ks1-part-whole.mjs). A whole on top, two parts below, joined by two lines. Each box says
+   its own name in words, so nothing relies on colour. The two buttons are 56px or bigger and wrap at 320px. */
+.ks1-pw-cherry { max-width: 22rem; margin: .5rem 0; }
+.ks1-pw-cell { border: 4px solid var(--ks1-ink); border-radius: 1rem; background: var(--ks1-paper); color: var(--ks1-ink); padding: .25rem .5rem; text-align: center; min-height: 56px; }
+.ks1-pw-whole { max-width: 9rem; margin: 0 auto; border-width: 6px; }
+.ks1-pw-title { display: block; font-size: 1.1rem; font-weight: 700; }
+.ks1-pw-number { display: block; font-size: 2rem; font-weight: 700; line-height: 1.2; }
+.ks1-pw-arms { height: 1.25rem; margin: 0 auto; width: 50%; border: 4px solid var(--ks1-ink); border-bottom: 0; border-radius: 1rem 1rem 0 0; }
+.ks1-pw-parts { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.ks1-pw-controls { display: flex; flex-wrap: wrap; gap: .5rem; }
+.ks1-pw-more { min-height: 56px; min-width: 56px; }
+.ks1-pw-words { font-size: 1.5rem; font-weight: 700; min-height: 2.4rem; margin: .5rem 0; }
+@media (forced-colors: active) { .ks1-pw-cell, .ks1-pw-arms { border-color: CanvasText; } }

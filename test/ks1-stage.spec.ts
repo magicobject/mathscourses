@@ -214,3 +214,52 @@ test('/courses/ks1/stage-preview.html: the number line, marker part way along, i
     await page.evaluate(() => localStorage.clear());
   }
 });
+
+test('/courses/ks1/stage-preview.html: the part-whole tool moves one across, keeps the whole and says it in words', async ({ page }) => {
+  await page.goto(PAGE);
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  const tool = page.locator('[data-manip="part-whole"]');
+  await expect(tool.locator('.manip-fallback')).toBeHidden();
+  await expect(tool).toHaveAttribute('data-first', '6');
+  await expect(tool).toHaveAttribute('data-second', '4');
+  const status = tool.getByRole('status');
+  const more1 = tool.getByRole('button', { name: 'Move one to part 1', exact: true });
+  await more1.click();
+  await expect(status).toHaveText('One goes to part 1. 7 and 3 make 10.');
+  await expect(more1).toBeFocused();
+  await expect(tool).toHaveAttribute('data-first', '7');
+  const more2 = tool.getByRole('button', { name: 'Move one to part 2', exact: true });
+  await more2.focus();
+  await page.keyboard.press('Enter');
+  await expect(status).toHaveText('One goes to part 2. 6 and 4 make 10.');
+  for (let i = 0; i < 7; i += 1) await more2.click();
+  await expect(tool).toHaveAttribute('data-first', '0');
+  await expect(status).toHaveText('Part 1 is empty. 0 and 10 make 10.');
+  await expect(tool.locator('.ks1-pw-whole .ks1-pw-number')).toHaveText('10');
+  for (const button of await tool.getByRole('button').all()) {
+    const box = await button.boundingBox();
+    expect(box!.width).toBeGreaterThanOrEqual(56);
+    expect(box!.height).toBeGreaterThanOrEqual(56);
+  }
+});
+
+test('/courses/ks1/stage-preview.html: with scripts off the part-whole tool is explained in words', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto(PAGE);
+  await expect(page.locator('[data-manip="part-whole"] .manip-fallback')).toBeVisible();
+  await context.close();
+});
+
+test('/courses/ks1/stage-preview.html: the part-whole tool is axe clean and fits at 320px, light and dark', async ({ page }) => {
+  for (const scheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto(PAGE);
+    await page.getByRole('button', { name: 'Next', exact: true }).click();
+    await page.locator('[data-manip="part-whole"]').getByRole('button', { name: 'Move one to part 1' }).click();
+    expect(await violations(page), scheme).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), `${scheme}: no sideways scroll`).toBeLessThanOrEqual(320);
+    await page.evaluate(() => localStorage.clear());
+  }
+});
