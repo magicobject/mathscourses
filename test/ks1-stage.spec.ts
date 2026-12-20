@@ -502,3 +502,76 @@ test('/courses/ks1/stage-preview.html: the number track is axe clean and fits at
     await page.evaluate(() => localStorage.clear());
   }
 });
+
+// Sounds and rewards (public/js/ks1-sounds.mjs, ks1-rewards.mjs): quiet chimes made in the browser, only after a tap, with a
+// Chimes switch; a sparkle that is not drawn in Calm; a lit star with a shine mark.
+async function countAudioContexts(page: import('@playwright/test').Page) {
+  await page.addInitScript(() => {
+    const w = window as any;
+    w.__audioContexts = 0;
+    const Original = w.AudioContext;
+    if (Original) w.AudioContext = class extends Original { constructor() { super(); w.__audioContexts += 1; } };
+  });
+}
+async function answerRight(page: import('@playwright/test').Page) {
+  for (let i = 0; i < 4; i += 1) await page.getByRole('button', { name: 'Next', exact: true }).click();
+  await page.locator('.q-input').first().fill('3');
+  await page.getByRole('button', { name: /check/i }).first().click();
+  await expect(page.locator('.q').first()).toHaveClass(/q-correct/);
+}
+
+test('/courses/ks1/stage-preview.html: there is a Chimes switch beside Calm, it is remembered, and nothing makes a noise on load', async ({ page }) => {
+  await countAudioContexts(page);
+  await page.goto(PAGE);
+  expect(await page.evaluate(() => (window as any).__audioContexts)).toBe(0);
+  const sound = page.getByRole('button', { name: /^Chimes: / });
+  await expect(sound).toHaveText('Chimes: on');
+  await expect(sound).toHaveAttribute('aria-pressed', 'true');
+  expect((await sound.boundingBox())!.height).toBeGreaterThanOrEqual(56);
+  await sound.click();
+  await expect(sound).toHaveText('Chimes: off');
+  await expect(page.getByRole('status').filter({ hasText: 'Chimes are off' })).toHaveCount(1);
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Chimes: off' })).toBeVisible();
+  await page.evaluate(() => localStorage.clear());
+});
+
+test('/courses/ks1/stage-preview.html: a right answer makes a chime and a sparkle, and the Chimes switch silences the chime', async ({ page }) => {
+  await countAudioContexts(page);
+  await page.goto(PAGE);
+  await answerRight(page);
+  expect(await page.evaluate(() => (window as any).__audioContexts)).toBeGreaterThanOrEqual(1);
+  await expect(page.locator('.ks1-sparkle')).toHaveCount(1);
+  await expect(page.locator('.ks1-sparkle')).toHaveAttribute('aria-hidden', 'true');
+  await expect(page.locator('.q-feedback.ok')).toContainText(/\w/); // the words say it too
+  await page.evaluate(() => localStorage.clear());
+  const quiet = await page.context().newPage();
+  await countAudioContexts(quiet);
+  await quiet.addInitScript(() => localStorage.setItem('mc-ks1-sound-v1', 'off'));
+  await quiet.goto(PAGE);
+  await expect(quiet.getByRole('button', { name: 'Chimes: off' })).toBeVisible();
+  await answerRight(quiet);
+  expect(await quiet.evaluate(() => (window as any).__audioContexts)).toBe(0);
+  await quiet.evaluate(() => localStorage.clear());
+});
+
+test('/courses/ks1/stage-preview.html: in Calm no sparkle is drawn, and the lit star has a shine mark that an unlit one lacks', async ({ page }) => {
+  await page.goto(PAGE);
+  await page.getByRole('button', { name: /^Calm: / }).click();
+  await answerRight(page);
+  await expect(page.locator('.ks1-sparkle')).toHaveCount(0);
+  const lit = page.locator('.ks1-star[data-state="done"] .ks1-shine').first();
+  await expect(lit).toBeVisible();
+  await expect(page.locator('.ks1-star[data-state="todo"] .ks1-shine').first()).toBeHidden();
+  await page.evaluate(() => localStorage.clear());
+});
+
+test('/courses/ks1/stage-preview.html: no sound file or other request is made, even after a right answer', async ({ page }) => {
+  const requests: string[] = [];
+  page.on('request', (r) => requests.push(r.url()));
+  await page.goto(PAGE);
+  await answerRight(page);
+  expect(requests.filter((url) => /\.(mp3|ogg|wav|m4a|webm)(\?|$)/.test(url))).toEqual([]);
+  expect(requests.filter((url) => /^https?:/.test(url) && !/localhost|127\.0\.0\.1/.test(url))).toEqual([]);
+  await page.evaluate(() => localStorage.clear());
+});
