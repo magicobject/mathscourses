@@ -2,10 +2,10 @@
 // nothing sent anywhere. Rules, all tested:
 //  - nothing plays on page load, and nothing plays until the child has tapped, pressed a key or clicked (a gesture first);
 //  - every effect is quiet (peak level EFFECT_PEAK, far below a spoken voice) and short (at most EFFECT_MAX_SECONDS);
-//  - there is a Chimes switch next to Calm, remembered on this device (key mc-ks1-sound-v1), and when it is off nothing plays;
+//  - there is a Play switch next to Calm (its label uses only words on the KS1 word list: docs/ks1-word-list.md), remembered on this device (key mc-ks1-sound-v1), and when it is off nothing plays;
 //  - right answer: a rising two-note chime; have another go: one soft low note (never a buzzer); a star: a little "ting";
 //  - a sound is never the only cue: the words, the icon and the star on the page say the same thing (design section 9).
-// Calm is about movement, so it does not change sound; the Chimes switch does.
+// Calm is about movement, so it does not change sound; the Play switch does.
 
 export const SOUND_KEY = 'mc-ks1-sound-v1';
 
@@ -42,11 +42,11 @@ export function saveSoundOff(storage, off) {
   try { storage.setItem(SOUND_KEY, off ? 'off' : 'on'); } catch { /* storage may be unavailable */ }
 }
 
-/** The words the switch shows and the screen reader hears. It says what it controls: the chimes, not the voice. */
+/** The words the switch shows and the screen reader hears. It says what it controls: the little sounds, not the voice. */
 export function soundSwitchWords(off) {
   return off
-    ? { label: 'Chimes: off', announcement: 'Chimes are off. The voice is not changed.' }
-    : { label: 'Chimes: on', announcement: 'Chimes are on. The voice is not changed.' };
+    ? { label: 'Play: off', announcement: 'Play is off. The voice is not changed.' }
+    : { label: 'Play: on', announcement: 'Play is on. The voice is not changed.' };
 }
 
 /**
@@ -92,7 +92,7 @@ export function createSoundPlayer({ storage, AudioContextClass }) {
     get hadGesture() { return hadGesture; },
     get isOff() { return off; },
     setOff(value, storageToWrite = storage) { off = value; saveSoundOff(storageToWrite, value); },
-    /** Plays one effect if the child has acted, chimes are on and the browser can. Returns whether it started. */
+    /** Plays one effect if the child has acted, the Play switch is on and the browser can. Returns whether it started. */
     play(name) {
       const notes = effectPlan(name);
       if (!hadGesture || !notes.length || off || !wake()) return false;
@@ -109,7 +109,7 @@ export function createSoundPlayer({ storage, AudioContextClass }) {
 export const EFFECT_EVENT = 'ks1-effect';
 
 /**
- * Puts a Chimes switch in the page beside Calm and starts listening for the child's first gesture.
+ * Puts a Play switch in the page beside Calm and starts listening for the child's first gesture.
  * @param {Document} doc
  * @param {{ storage: Storage, AudioContextClass: (new () => any) | undefined }} env
  */

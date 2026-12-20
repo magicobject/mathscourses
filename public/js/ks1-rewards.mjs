@@ -1,12 +1,13 @@
 // KS1 rewards on the stage (docs/ks1-plan.md section 4.4, docs/ks1-design.md sections 2, 5, 6). Three small things, and no more:
 //  - a right answer gets a short sparkle and a rising chime;
 //  - "have another go" gets one soft low note (and nothing drawn);
-//  - moving on from a step lights its star on the path, once per visit to the page, (a small shine mark, so lit and unlit differ by shape and not colour)
-//    with a little "ting".
+//  - finishing a step lights its star on the path (owner decision, 20 Dec 2026: the star rewards finishing, not moving on), once per
+//    visit to the page, (a small shine mark, so lit and unlit differ by shape and not colour) with a little "ting". The stage works out
+//    when a step is finished (ks1-stage.mjs, isStepFinished); this file only notices the star light up.
 // Never: streaks, timers, scores, leaderboards, random or "mystery" rewards, or anything that is spent. A reward is told by
 // words and shape as well (the page's own message and the star), never by sound or movement alone. Calm: the sparkle is not
-// drawn at all (design section 5, rule 4). The sound follows the Chimes switch (ks1-sounds.mjs). Nothing is kept or sent.
-// It asks for a sound by sending a page event; ks1-sounds.mjs listens, so the Chimes switch is honoured in one place.
+// drawn at all (design section 5, rule 4). The sound follows the Sound switch (ks1-sounds.mjs). Nothing is kept or sent.
+// It asks for a sound by sending a page event; ks1-sounds.mjs listens, so the sound switch is honoured in one place.
 
 export const EFFECT_EVENT = 'ks1-effect';
 
@@ -21,7 +22,7 @@ export function feedbackKind(className, text = '') {
   return null;
 }
 
-/** A star is earned when it goes from "now" to "done"; going back, or loading a finished page, earns nothing new. */
+/** A star is earned when it goes from "now" to "done" (its step finished); going back, or loading a finished page, earns nothing new. */
 export function starJustEarned(before, after) {
   return before === 'now' && after === 'done';
 }

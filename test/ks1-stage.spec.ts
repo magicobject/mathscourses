@@ -504,7 +504,7 @@ test('/courses/ks1/stage-preview.html: the number track is axe clean and fits at
 });
 
 // Sounds and rewards (public/js/ks1-sounds.mjs, ks1-rewards.mjs): quiet chimes made in the browser, only after a tap, with a
-// Chimes switch; a sparkle that is not drawn in Calm; a lit star with a shine mark.
+// Play switch; a sparkle that is not drawn in Calm; a lit star with a shine mark.
 async function countAudioContexts(page: import('@playwright/test').Page) {
   await page.addInitScript(() => {
     const w = window as any;
@@ -520,23 +520,23 @@ async function answerRight(page: import('@playwright/test').Page) {
   await expect(page.locator('.q').first()).toHaveClass(/q-correct/);
 }
 
-test('/courses/ks1/stage-preview.html: there is a Chimes switch beside Calm, it is remembered, and nothing makes a noise on load', async ({ page }) => {
+test('/courses/ks1/stage-preview.html: there is a Play switch beside Calm, it is remembered, and nothing makes a noise on load', async ({ page }) => {
   await countAudioContexts(page);
   await page.goto(PAGE);
   expect(await page.evaluate(() => (window as any).__audioContexts)).toBe(0);
-  const sound = page.getByRole('button', { name: /^Chimes: / });
-  await expect(sound).toHaveText('Chimes: on');
+  const sound = page.getByRole('button', { name: /^Play: / });
+  await expect(sound).toHaveText('Play: on');
   await expect(sound).toHaveAttribute('aria-pressed', 'true');
   expect((await sound.boundingBox())!.height).toBeGreaterThanOrEqual(56);
   await sound.click();
-  await expect(sound).toHaveText('Chimes: off');
-  await expect(page.getByRole('status').filter({ hasText: 'Chimes are off' })).toHaveCount(1);
+  await expect(sound).toHaveText('Play: off');
+  await expect(page.getByRole('status').filter({ hasText: 'Play is off' })).toHaveCount(1);
   await page.reload();
-  await expect(page.getByRole('button', { name: 'Chimes: off' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Play: off' })).toBeVisible();
   await page.evaluate(() => localStorage.clear());
 });
 
-test('/courses/ks1/stage-preview.html: a right answer makes a chime and a sparkle, and the Chimes switch silences the chime', async ({ page }) => {
+test('/courses/ks1/stage-preview.html: a right answer makes a chime and a sparkle, and the Play switch silences the chime', async ({ page }) => {
   await countAudioContexts(page);
   await page.goto(PAGE);
   await answerRight(page);
@@ -549,7 +549,7 @@ test('/courses/ks1/stage-preview.html: a right answer makes a chime and a sparkl
   await countAudioContexts(quiet);
   await quiet.addInitScript(() => localStorage.setItem('mc-ks1-sound-v1', 'off'));
   await quiet.goto(PAGE);
-  await expect(quiet.getByRole('button', { name: 'Chimes: off' })).toBeVisible();
+  await expect(quiet.getByRole('button', { name: 'Play: off' })).toBeVisible();
   await answerRight(quiet);
   expect(await quiet.evaluate(() => (window as any).__audioContexts)).toBe(0);
   await quiet.evaluate(() => localStorage.clear());
@@ -563,6 +563,26 @@ test('/courses/ks1/stage-preview.html: in Calm no sparkle is drawn, and the lit 
   const lit = page.locator('.ks1-star[data-state="done"] .ks1-shine').first();
   await expect(lit).toBeVisible();
   await expect(page.locator('.ks1-star[data-state="todo"] .ks1-shine').first()).toBeHidden();
+  await page.evaluate(() => localStorage.clear());
+});
+
+test('/courses/ks1/stage-preview.html: the star lights when the step is finished, not when the child moves on', async ({ page }) => {
+  await page.goto(PAGE);
+  for (let i = 0; i < 4; i += 1) await page.getByRole('button', { name: 'Next', exact: true }).click();
+  const stars = page.locator('.ks1-star');
+  const lastIndex = (await stars.count()) - 1;
+  const tryItStar = stars.nth(4);
+  await expect(page.getByRole('heading', { level: 2, name: 'Try it' })).toBeVisible();
+  await expect(tryItStar).toHaveAttribute('data-state', 'now');
+  await page.locator('.q-input').first().fill('9');
+  await page.getByRole('button', { name: /check/i }).first().click();
+  await expect(tryItStar).toHaveAttribute('data-state', 'now'); // a wrong answer does not finish the step
+  await page.locator('.q-input').first().fill('3');
+  await page.getByRole('button', { name: /check/i }).first().click();
+  await expect(tryItStar).toHaveAttribute('data-state', 'done'); // finished, and still on the same step
+  await expect(page.getByRole('heading', { level: 2, name: 'Try it' })).toBeVisible();
+  await expect(tryItStar.locator('.ks1-shine')).toBeVisible();
+  expect(lastIndex).toBeGreaterThanOrEqual(4);
   await page.evaluate(() => localStorage.clear());
 });
 

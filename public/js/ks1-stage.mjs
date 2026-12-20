@@ -12,9 +12,18 @@ export function clampStep(index, count) {
   return Math.min(Math.max(index, 0), count - 1);
 }
 
-/** For the star path: steps before the current one are done, the current one is "now", the rest are still to do. */
-export function starStates(index, count) {
-  return Array.from({ length: count }, (_, step) => (step < index ? 'done' : step === index ? 'now' : 'todo'));
+/**
+ * A step is finished (owner decision, 20 Dec 2026: the star rewards finishing, not moving on) when it has questions and every
+ * one is answered right, or, for a step with no question to answer, when the child has gone on past it.
+ * @param {number} questionCount @param {number} rightCount @param {boolean} isPassed
+ */
+export function isStepFinished(questionCount, rightCount, isPassed) {
+  return questionCount > 0 ? rightCount >= questionCount : isPassed;
+}
+
+/** For the star path: a finished step is "done" (lit), the current step is "now", every other step is still to do. */
+export function starStates(index, finished) {
+  return finished.map((isFinished, step) => (isFinished ? 'done' : step === index ? 'now' : 'todo'));
 }
 
 /** The words for the star path's screen-reader text and the live message. */
@@ -78,14 +87,20 @@ export function initStage(doc, storage) {
   let plain = false;
   try { plain = storage.getItem(PLAIN_KEY) === 'on'; } catch { /* ignore */ }
 
+  const finishedSteps = new Set();
   const render = (moveFocus) => {
     main.classList.toggle('ks1-stage-on', !plain);
     steps.forEach((step, index) => { step.hidden = !plain && index !== current; });
-    const states = starStates(current, steps.length);
+    const finished = steps.map((step, index) => {
+      const questions = step.querySelectorAll('.q');
+      if (!finishedSteps.has(step) && isStepFinished(questions.length, step.querySelectorAll('.q.q-correct').length, index < current)) finishedSteps.add(step);
+      return finishedSteps.has(step); // once finished a star stays lit, even if a question is tried again
+    });
+    const states = starStates(current, finished);
     stars.forEach((star, index) => {
       star.dataset.state = states[index];
-      star.querySelector('span').textContent = `${steps[index].dataset.stepLabel}: ${STATE_WORDS[states[index]]}`;
-      if (states[index] === 'now') star.setAttribute('aria-current', 'step'); else star.removeAttribute('aria-current');
+      star.querySelector('span').textContent = `${steps[index].dataset.stepLabel}: ${STATE_WORDS[states[index]]}${index === current && states[index] === 'done' ? ', you are here' : ''}`;
+      if (index === current) star.setAttribute('aria-current', 'step'); else star.removeAttribute('aria-current');
     });
     back.disabled = current === 0;
     next.disabled = current === steps.length - 1;
@@ -93,7 +108,8 @@ export function initStage(doc, storage) {
     path.hidden = plain;
     plainSwitch.textContent = plain ? 'Show one step at a time' : 'Show the whole page';
     plainSwitch.setAttribute('aria-pressed', String(plain));
-    status.textContent = plain ? '' : stepWords(current, steps.length, steps[current].dataset.stepLabel);
+    const statusWords = plain ? '' : stepWords(current, steps.length, steps[current].dataset.stepLabel);
+    if (status.textContent !== statusWords) status.textContent = statusWords; // not said again when only a star changed
     if (moveFocus && !plain) {
       const heading = steps[current].querySelector('h2');
       if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: false }); }
@@ -107,6 +123,8 @@ export function initStage(doc, storage) {
     try { storage.setItem(PLAIN_KEY, plain ? 'on' : 'off'); } catch { /* ignore */ }
     render(false);
   });
+  // Answering the last question of a step finishes it: its star lights now, not when the child moves on.
+  main.addEventListener('mc-solved', () => render(false));
   render(false);
   return { go, get current() { return current; } };
 }
