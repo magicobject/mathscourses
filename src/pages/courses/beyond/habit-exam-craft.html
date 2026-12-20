@@ -1,0 +1,508 @@
+<main class="book strand-be-habits" data-calc="scientific" data-book-page="topic" data-topic="habit-exam-craft">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Habits &middot; Part 1</span>
+      <h1>Exam craft and time</h1>
+      <p class="lead">Knowing the maths is not enough on a timed paper: marks are lost to a question that swallowed twenty minutes, a question you could have answered never reached, or an answer that was never checked. This page treats time as something you can plan with arithmetic. You will turn a paper into a time budget, choose which question to take first by its marks per minute, and read a time log afterwards to see where the minutes really went.</p>
+      <p class="where-use"><b>Where you will use this:</b> in every timed paper and mock, and especially in the multiple-choice and long-answer papers later in this course. The timings used here are made up so you can practise the arithmetic; always use the real length and marks of your own paper.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Beyond A-level Course</a> <span aria-hidden="true">/</span> <span>Exam craft and time</span></nav>
+    {page-facts}
+    {/page-facts}
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">A paper lasts 100 minutes and is worth 50 marks. How many minutes is that for each mark? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Divide the minutes by the marks.</li><li>Check: 50 marks at your answer should use all 100 minutes.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.5">You divided marks by minutes. That is marks for each minute. For minutes for each mark, divide minutes by marks.</li>
+        <li data-if="50">That is the number of marks. Divide 100 minutes by 50 marks.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(100, 50)=2}. Two minutes for each mark.</p></div>
+    </div>
+    <div class="q" data-answers="60" data-mode="value">
+      <p class="qtext">Five questions each take 12 minutes. How many minutes is that altogether? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Multiply the number of questions by the minutes for each.</li><li>Check by adding 12 five times.</li></ol>
+      <ul class="wrong">
+        <li data-if="17">You added 5 and 12. The questions each take 12 minutes, so multiply.</li>
+        <li data-if="48">You may have counted only four questions ({m:4*12=48}). There are five.</li>
+      </ul>
+      <div class="solution"><p>{m:5*12=60} minutes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Turn the paper into a time budget</h2>
+    <p><b>An example first.</b> A paper is 90 minutes long and worth 72 marks. You want 18 minutes at the end to check your work. That leaves {m:90-18=72} minutes for 72 marks, so one minute for each mark. A 6-mark question has a budget of 6 minutes, and a 10-mark question has a budget of 10. This plan is a {term:time-budget}: the reserve for checking comes out first, and only then is the rest shared out by marks.</p>
+    <div class="key">
+      <p><b>Key idea:</b> minutes for each mark = (total minutes &minus; minutes kept for checking) &divide; total marks. A question&rsquo;s budget is its marks times that rate.</p>
+      <ul class="tick">
+        <li>Take the checking reserve off the total minutes <em>before</em> you divide.</li>
+        <li>Budget a question by its marks, not by how hard it looks.</li>
+        <li>If you fall behind, work out the new rate from the minutes left and the marks left, rather than carrying on as if nothing had happened.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: budget a question</h3>
+      <p>A paper lasts 120 minutes and is worth 100 marks. You keep back 20 minutes for checking. How many minutes may a 15-mark question take?</p>
+      <ol class="steps"><li>Minutes available for questions: {m:120-20=100}.</li><li>Rate: {m:frac(100, 100)=1} minute for each mark.</li><li>A 15-mark question: {m:15*1=15} minutes.</li></ol>
+      <p>The budget is 15 minutes. If you reach 15 minutes and are still stuck, that is the signal to flag the question and move on.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: you are behind</h3>
+      <p>Your plan was one minute for each mark. After the first questions you have 30 minutes left (checking time already set aside) and 20 marks still to do. How many minutes may a 6-mark question have now?</p>
+      <ol class="steps"><li>New rate: {m:frac(30, 20)}, which is 1.5 minutes for each mark.</li><li>A 6-mark question: {m:6*1.5=9} minutes.</li></ol>
+      <p>The budget is 9 minutes, not the 6 you first planned. Planning again is better than hoping to catch up. If it feels wrong to give a question 9 minutes, the real choice is to skip something, and that choice is made on purpose.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>A paper lasts 75 minutes and is worth 50 marks. You keep back 15 minutes for checking. How many minutes may a 10-mark question take?</p>
+      <ol class="steps"><li>Minutes for questions: {m:75-15=}<span class="blank" data-answers="60">___</span>.</li><li>Minutes for each mark: {m:frac(60, 50)=}<span class="blank" data-answers="1.2">___</span>.</li><li>A 10-mark question: {m:10*1.2=}<span class="blank" data-answers="12">___</span> minutes.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>Fifty marks at 1.2 minutes each is 60 minutes, and 60 plus the 15-minute reserve is the 75 minutes of the paper.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the time budget</h2>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">A paper lasts 120 minutes and is worth 90 marks. You keep back 30 minutes for checking. How many minutes may a 12-mark question take? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Take the checking time off first.</li><li>Then divide by the total marks to get minutes for each mark.</li></ol>
+      <ul class="wrong">
+        <li data-if="16">You forgot the checking reserve and divided all 120 minutes by 90 marks. Take the 30 minutes off first.</li>
+      </ul>
+      <div class="solution"><p>{m:120-30=90} minutes for 90 marks is 1 minute for each mark, so a 12-mark question takes 12 minutes.</p></div>
+    </div>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">A paper lasts 100 minutes and is worth 60 marks. You keep back 10 minutes for checking. A question is worth 6 marks. How many minutes may it take, according to the budget with the reserve? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>How many minutes are left for questions?</li><li>Share them out over 50 marks, then take 10 marks&rsquo; worth.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">You forgot the checking reserve and divided all 100 minutes by 60 marks. Take the 10 minutes off first.</li>
+        <li data-if="6">That is one minute for each mark. The rate after the reserve is 90 minutes for 60 marks.</li>
+      </ul>
+      <div class="solution"><p>{m:100-10=90} minutes for 60 marks is 1.5 minutes for each mark, so 6 marks take 9 minutes.</p></div>
+    </div>
+    <div class="q" data-answers="45" data-mode="value">
+      <p class="qtext">You plan 1.5 minutes for each mark. How many minutes do questions worth 5, 5, 8 and 12 marks need altogether? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Add the marks first.</li><li>Then multiply by 1.5.</li></ol>
+      <ul class="wrong">
+        <li data-if="30">That is the total marks. Each mark takes 1.5 minutes.</li>
+        <li data-if="31.5">You added 1.5 to 30. Multiply 30 by 1.5.</li>
+      </ul>
+      <div class="solution"><p>{m:5+5+8+12=30} marks, and {m:30*1.5=45} minutes.</p></div>
+    </div>
+    <div class="q" data-answers="15" data-mode="value">
+      <p class="qtext">Your plan was one minute for each mark. After some questions you have 36 minutes left (checking time already set aside) and 24 marks still to do. How many minutes may a 10-mark question have now? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Work out the new minutes for each mark from what is left.</li><li>Multiply by 10.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">That is the original plan. You have fallen behind, so the rate is now 36 minutes for 24 marks.</li>
+        <li data-if="36">That is the minutes left, not the budget for this question. Share the 36 minutes over the 24 marks first.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(36, 24)=1.5} minutes for each mark, so a 10-mark question has {m:10*1.5=15} minutes.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">When should you take the checking reserve off the total minutes?</p>
+      <ul class="options">
+        <li data-correct>Before working out the minutes for each mark</li>
+        <li data-why="Taking it off afterwards means the question budgets already add up to the whole paper, so the reserve has to come out of your questions' time anyway.">After sharing the minutes out over the marks</li>
+        <li data-why="With no reserve you have no time to check, and the paper's last minutes are spent hurrying a final question.">Never, because checking wastes time</li>
+      </ul>
+      <ol class="ladder"><li>Which order makes the question budgets add up to the paper length?</li></ol>
+      <div class="solution"><p>The reserve is part of the paper&rsquo;s time but not part of the question budgets, so it comes off first.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Which question first?</h2>
+    <p><b>An example first.</b> A question worth 6 marks that you expect to take 3 minutes gives 2 marks for each minute. A question worth 5 marks that you expect to take 10 minutes gives half a mark for each minute. If time is short, the first is a much better use of it. This is {term:marks-per-minute}: marks divided by expected minutes. Doing the high-rate questions first is a {term:first-pass}: you collect the quick marks before the paper has run out, and you return to the slow ones afterwards.</p>
+    <div class="key">
+      <p><b>Key idea:</b> rate = marks &divide; expected minutes. Take the highest rates first, and flag a question and move on when its budget is used.</p>
+      <ul class="tick">
+        <li>The estimate of minutes is a guess made in a few seconds of reading the question.</li>
+        <li>A question with the most marks is not always the best use of time.</li>
+        <li>Write down what you have tried before you flag a question, so that coming back to it is quick.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: choose the order</h3>
+      <p>Four questions, with marks and expected minutes: Q1 (8 marks, 8 minutes), Q2 (6 marks, 3 minutes), Q3 (3 marks, 3 minutes), Q4 (4 marks, 8 minutes). Which first?</p>
+      <ol class="steps"><li>Rates: Q1 gives 1, Q2 gives 2, Q3 gives 1, Q4 gives 0.5 marks for each minute.</li><li>Q2 has the highest rate.</li></ol>
+      <p>Q2 comes first, then Q1 or Q3, and Q4 last. Q1 has the most marks but is not first.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: marks in a fixed time</h3>
+      <p>Using the same four questions, what is the most you can score in 11 minutes?</p>
+      <ol class="steps"><li>By rate: Q2 (3 minutes, 6 marks), then Q1 (8 minutes, 8 marks): 11 minutes in total, 14 marks.</li><li>Another choice: Q2, Q3 and then 5 minutes is not enough for Q1 or Q4 (8 minutes each), so only 9 marks.</li></ol>
+      <p>The most is 14 marks, from Q2 and Q1. Taking the best rates first worked here, but check the choices when time is tight.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Q1 is 4 marks in 2 minutes. Q2 is 9 marks in 6 minutes. Which has the higher rate?</p>
+      <ol class="steps"><li>Q1: {m:frac(4, 2)=}<span class="blank" data-answers="2">___</span> marks for each minute.</li><li>Q2: {m:frac(9, 6)=}<span class="blank" data-answers="1.5">___</span> marks for each minute.</li><li>The higher rate is Q<span class="blank" data-answers="1">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>2 is more than 1.5, so Q1 comes first even though Q2 has more marks.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: which question first?</h2>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Four questions, with marks and expected minutes: Q1 (8 marks, 10 minutes), Q2 (6 marks, 4 minutes), Q3 (3 marks, 1 minute), Q4 (5 marks, 5 minutes). Which question number has the highest marks for each minute? Type the number only.</p>
+      <ol class="ladder"><li>Divide marks by minutes for each question.</li><li>Compare the four rates.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">Q1 has the most marks, but only 0.8 marks for each minute.</li>
+        <li data-if="2">Q2 gives 1.5 marks for each minute. One question gives more.</li>
+      </ul>
+      <div class="solution"><p>Rates: 0.8, 1.5, 3 and 1. Q3 is highest.</p></div>
+    </div>
+    <div class="q" data-answers="14" data-mode="value">
+      <p class="qtext">Use the same four questions as above: Q1 (8 marks, 10 minutes), Q2 (6 marks, 4 minutes), Q3 (3 marks, 1 minute), Q4 (5 marks, 5 minutes). What is the most you can score from complete questions in 10 minutes? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>List the ways to fit questions into 10 minutes.</li><li>Take the best total.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">That is Q1 alone, which uses all 10 minutes. Three other questions together also take 10 minutes and are worth more.</li>
+        <li data-if="9">That is Q3 and Q2 only, which take 5 minutes. Q4 also fits in the remaining 5 minutes.</li>
+      </ul>
+      <div class="solution"><p>Q3, Q2 and Q4 take {m:1+4+5=10} minutes and score {m:3+6+5=14} marks. Q1 alone scores 8, so 14 is the most.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">You can spend 6 minutes on a 4-mark question and be sure of all 4 marks. Or you can spend the same 6 minutes on a 9-mark question you have a one-in-three chance of getting right. How many marks do you expect from the second choice? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>One chance in three of 9 marks.</li><li>Expected marks = marks times the chance.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">That is the full marks, which you get only one time in three.</li>
+        <li data-if="4">That is the marks from the first choice, which is a different question. Work out the second.</li>
+      </ul>
+      <div class="solution"><p>{m:9*frac(1, 3)=3}. The sure 4 marks is better than the expected 3.</p></div>
+    </div>
+    <div class="q" data-answers="18" data-mode="value">
+      <p class="qtext">You have 18 minutes left and flagged questions that need 5, 6, 8 and 4 minutes. Without going over, what is the greatest total number of minutes of questions you can complete, to use as many of the 18 minutes as possible? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Try leaving out one question at a time.</li><li>Which totals are 18 or under?</li></ol>
+      <ul class="wrong">
+        <li data-if="19">That is 5 + 6 + 8, which is over 18 minutes.</li>
+        <li data-if="15">That is 5 + 6 + 4. Another choice uses more of the 18 minutes without going over.</li>
+      </ul>
+      <div class="solution"><p>Leaving out the 5-minute question: {m:6+8+4=18}. That uses all 18 minutes exactly.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">You reach your budgeted time on a question and are stuck. What is the best move?</p>
+      <ul class="options">
+        <li data-correct>Write down what you have tried, flag it and move on</li>
+        <li data-why="The time already spent cannot be recovered, and the next minutes on a stuck question usually earn less than the same minutes on a fresh one.">Carry on, because you have already spent so much time on it</li>
+        <li data-why="Leaving without a note means that returning later starts from nothing, and any partial marks for method are lost.">Leave it blank and say nothing</li>
+      </ul>
+      <ol class="ladder"><li>What will the same minutes earn elsewhere?</li></ol>
+      <div class="solution"><p>Flagging with a note keeps any method marks and makes coming back quick.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Read your own time log</h2>
+    <p><b>An example first.</b> After a mock paper you write down, for each question, how many minutes you planned and how many it really took. Planned 6, 8, 10 minutes and actual 5, 12, 9 minutes shows that question 2 ran 4 minutes over and the others were slightly under. The log shows where the time went, which is not always where it felt as if it went. The minutes lost are the overruns; minutes saved on one question help only if you actually use them.</p>
+    <div class="key">
+      <p><b>Key idea:</b> for each question, overrun = actual &minus; planned. Add up only the questions that ran over, and look for the question with the largest overrun.</p>
+      <ul class="tick">
+        <li>Time saved on one question does not cancel time lost on another, unless you actually used it.</li>
+        <li>Ask of each big overrun: was I stuck, or was I being careful? The fix is different for each.</li>
+        <li>In the last minutes, check an answer by estimating: round the numbers and see whether the size of your answer is sensible.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: read the log</h3>
+      <p>Planned minutes for four questions: 5, 10, 8, 7. Actual minutes: 9, 10, 14, 4. How many minutes were lost to questions that ran over?</p>
+      <ol class="steps"><li>Overruns: {m:9-5=4}, {m:10-10=0}, {m:14-8=6}, and Q4 was under.</li><li>Lost to overruns: {m:4+6=10} minutes.</li></ol>
+      <p>10 minutes. The net total is 7 minutes over (37 minutes used against a plan of 30), which understates the loss, because the 3 minutes saved on Q4 do not undo the overruns on the others.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a quick check by estimating</h3>
+      <p>You work out 29 &times; 31 and get 8,990. Is that sensible?</p>
+      <ol class="steps"><li>Round both numbers to 30: {m:30*30=900}.</li><li>8,990 is about ten times 900, so the answer cannot be right.</li></ol>
+      <p>An estimate cannot confirm an answer exactly, but it takes ten seconds and catches a slip of a whole power of ten. The exact value is 899.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Planned minutes for three questions: 6, 9, 5. Actual minutes: 10, 9, 8. How many minutes were lost to questions that ran over?</p>
+      <ol class="steps"><li>Overruns: {m:10-6=}<span class="blank" data-answers="4">___</span>, {m:9-9=}<span class="blank" data-answers="0">___</span>, {m:8-5=}<span class="blank" data-answers="3">___</span>.</li><li>Lost to overruns: <span class="blank" data-answers="7">___</span> minutes.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>4 + 0 + 3 = 7 minutes. The net overrun is also 7, because no question finished early.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: the time log</h2>
+    <div class="q" data-answers="15" data-mode="value">
+      <p class="qtext">Planned minutes for four questions: 6, 8, 10, 6. Actual minutes: 5, 15, 9, 14. How many minutes were lost to questions that ran over? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find actual minus planned for each question.</li><li>Add only the positive ones.</li></ol>
+      <ul class="wrong">
+        <li data-if="13">That is the net overrun, 43 minus 30. The questions that finished early are not time you can use.</li>
+        <li data-if="7">That is one question&rsquo;s overrun only. Two questions ran over.</li>
+      </ul>
+      <div class="solution"><p>Overruns: {m:15-8=7} and {m:14-6=8}. Lost: {m:7+8=15} minutes.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Use the same log: planned 6, 8, 10, 6; actual 5, 15, 9, 14. Which question number had the largest overrun? Type the number only.</p>
+      <ol class="ladder"><li>The overrun is actual minus planned.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">Q2 took the most minutes (15) and ran over by 7, but another question ran over by more.</li>
+      </ul>
+      <div class="solution"><p>Overruns: &minus;1, 7, &minus;1 and 8. Q4 is largest.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">Three questions are worth 4, 6 and 10 marks and took 10, 12 and 18 minutes. On average, how many minutes did each mark take? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Add the marks and add the minutes.</li><li>Divide minutes by marks.</li></ol>
+      <ul class="wrong">
+        <li data-if="40">That is the total minutes. Divide by the total marks, 20.</li>
+        <li data-if="0.5">You divided marks by minutes. Minutes for each mark means minutes divided by marks.</li>
+      </ul>
+      <div class="solution"><p>{m:10+12+18=40} minutes for {m:4+6+10=20} marks, which is 2 minutes for each mark.</p></div>
+    </div>
+    <div class="q" data-answers="1200" data-mode="value">
+      <p class="qtext">Estimate {m:39*31} by rounding each number to the nearest ten and multiplying the rounded numbers. Give the estimate exactly. Type the number only.</p>
+      <ol class="ladder"><li>Round 39 and 31 to the nearest ten.</li><li>Multiply the rounded numbers.</li></ol>
+      <ul class="wrong">
+        <li data-if="1209">That is the exact product. The question asks for the product of the rounded numbers.</li>
+        <li data-if="1170">You rounded only 31, to 30. Round 39 up to 40 as well.</li>
+      </ul>
+      <div class="solution"><p>{m:40*30=1200}. The exact product is 1209, so the estimate was close.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A log shows total actual time is only 2 minutes more than the plan. Why might the paper still have gone badly?</p>
+      <ul class="options">
+        <li data-correct>Questions that finished early do not return their minutes, so overruns on others can still be large</li>
+        <li data-why="If the net is small the overruns are not necessarily small. Read each question's own line.">A small net difference means every question went to plan</li>
+        <li data-why="A log of planned and actual minutes does not show whether answers were correct, but it does show the timing.">A log cannot show anything useful</li>
+      </ul>
+      <ol class="ladder"><li>Could a +8 on one question and a &minus;6 on another give a net of +2?</li></ol>
+      <div class="solution"><p>Yes. The net can hide a large overrun, so read the questions one at a time.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the rate back to the reserve</h2>
+    <p>So far you chose the reserve and found the rate. Flipping it means starting from the rate you want and asking how much time that leaves for checking.</p>
+    <div class="worked">
+      <h3>Worked example: the reserve that a plan leaves</h3>
+      <p>A paper lasts 100 minutes and is worth 80 marks. You plan 1.0 minutes for each mark. How many minutes are left for checking?</p>
+      <ol class="steps"><li>Minutes for questions: {m:80*1=80}.</li><li>Minutes left: {m:100-80=20}.</li></ol>
+      <p>20 minutes. Check: {m:80+20=100}.</p>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="18" data-mode="value">
+      <p class="qtext">A paper lasts 90 minutes and is worth 60 marks. You plan 1.2 minutes for each mark. How many minutes are left for checking? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Minutes for questions: marks times the rate.</li><li>Take that away from 75.</li></ol>
+      <ul class="wrong">
+        <li data-if="72">That is the minutes for questions. The question asks for the minutes left.</li>
+        <li data-if="30">You took 60 away from 90. The questions take 60 times 1.2 minutes, not 60 minutes.</li>
+      </ul>
+      <div class="solution"><p>{m:60*1.2=72} minutes for questions, so {m:90-72=18} minutes are left.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A plan gives 1.5 minutes for each mark on a 60-minute paper worth 50 marks. What is wrong with it?</p>
+      <ul class="options">
+        <li data-correct>The questions would need 75 minutes, which is more than the paper lasts</li>
+        <li data-why="1.5 minutes for each mark is not itself too fast or too slow. What matters is whether marks times the rate is within the paper's length.">1.5 is not a whole number</li>
+        <li data-why="The plan could work with no checking if it fitted. The problem is that the questions alone do not fit.">It leaves too much time for checking</li>
+      </ul>
+      <ol class="ladder"><li>Multiply 50 marks by 1.5.</li></ol>
+      <div class="solution"><p>{m:50*1.5=75}, and 75 is more than 60.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p class="intro">Each question describes someone&rsquo;s approach to a paper. Choose what is wrong with it.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext">Dev gives every question the same time, 10 minutes, whatever it is worth. A 2-mark question and a 14-mark question each get 10 minutes. What is wrong?</p>
+      <ul class="options">
+        <li data-correct>Time should follow the marks: the 14-mark question needs far more than the 2-mark question</li>
+        <li data-why="Equal time sounds fair, but the 2-mark question will be finished early and the 14-mark one will be cut short.">Nothing is wrong, because equal time is fair</li>
+        <li data-why="Questions should have a budget. The problem is how the budget is shared.">Questions should not have a budget</li>
+      </ul>
+      <ol class="ladder"><li>What does a mark pay for?</li></ol>
+      <div class="solution"><p>Marks pay for minutes, so budget by marks.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Eve spends 25 minutes on a 4-mark question and says: &ldquo;I have spent so long on this that I must finish it.&rdquo; What is wrong?</p>
+      <ul class="options">
+        <li data-correct>The minutes already spent are gone; only the marks and minutes still to come should decide what to do next</li>
+        <li data-why="Perseverance is good, but it does not change the arithmetic of marks per minute for the minutes still to come.">Nothing is wrong, because she should never give up</li>
+        <li data-why="Whether the answer is eventually right is not the issue. The issue is what else the same minutes could have earned.">She should check that the answer is right</li>
+      </ul>
+      <ol class="ladder"><li>What could the next 10 minutes earn elsewhere?</li></ol>
+      <div class="solution"><p>Only future minutes can still be spent, so compare what they earn here and elsewhere.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Finn finishes with 15 minutes to spare and hands in at once, saying &ldquo;I am done&rdquo;. What is the best advice?</p>
+      <ul class="options">
+        <li data-correct>Use the spare time to check: put numbers back in, estimate each answer and re-read each question</li>
+        <li data-why="Finishing early earns nothing extra. The spare minutes are worth the most when used to find a slip.">Well done: finishing early earns extra credit</li>
+        <li data-why="Starting again would waste the working that is already there. Checking is a more efficient use.">Start the whole paper again</li>
+      </ul>
+      <ol class="ladder"><li>What does checking cost, and what could it save?</li></ol>
+      <div class="solution"><p>A slip found in a check recovers marks that were already earned in method but lost in arithmetic.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="14" data-mode="value">
+      <p class="qtext">A paper lasts 80 minutes and is worth 50 marks. You keep back 10 minutes for checking. How many minutes may a 10-mark question take? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Take the reserve off first.</li><li>Then find the minutes for each mark.</li></ol>
+      <ul class="wrong">
+        <li data-if="16">You forgot the checking reserve. Take the 10 minutes off first.</li>
+        <li data-if="10">That is one minute for each mark. The rate is 70 minutes for 50 marks.</li>
+      </ul>
+      <div class="solution"><p>{m:80-10=70} minutes for 50 marks is 1.4 minutes for each mark, so 10 marks take 14 minutes.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Four questions: Q1 (6 marks, 3 minutes), Q2 (9 marks, 6 minutes), Q3 (4 marks, 1 minute), Q4 (8 marks, 4 minutes). Which question number has the highest marks for each minute? Type the number only.</p>
+      <ol class="ladder"><li>Divide marks by minutes for each.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">Q2 has the most marks, but only 1.5 marks for each minute.</li>
+        <li data-if="1">Q1 gives 2 marks for each minute. One question gives more.</li>
+      </ul>
+      <div class="solution"><p>Rates: 2, 1.5, 4 and 2. Q3 is highest.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">Planned minutes for four questions: 6, 9, 5, 8. Actual minutes: 8, 7, 11, 8. How many minutes were lost to questions that ran over? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Actual minus planned for each question.</li><li>Add only the positive ones.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That is the net overrun, 34 minus 28. The question that finished early does not give its minutes back.</li>
+        <li data-if="2">That is one question&rsquo;s overrun only. Two questions ran over.</li>
+      </ul>
+      <div class="solution"><p>Overruns: 2 and 6. Lost: 8 minutes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="intro">Write your own answer on paper first when a question says so. Then open the mark scheme and mark yourself honestly.</p>
+    <h3>Question 1 (6 marks)</h3>
+    <p>A section lasts 60 minutes and is worth 40 marks. A student keeps 12 minutes back to check.</p>
+    <div class="q" data-answers="12" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] How many minutes may a 10-mark question take, according to the budget with the reserve? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Take the reserve off the 60 minutes first.</li><li>Then divide by the marks.</li></ol>
+      <ul class="wrong">
+        <li data-if="15">You forgot the checking reserve and divided all 60 minutes by 40 marks.</li>
+        <li data-if="10">That is one minute for each mark. The rate is 48 minutes for 40 marks.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:60-12=48} minutes for 40 marks is 1.2 minutes for each mark, and 10 marks take 12 minutes.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:60-12} or 48 minutes</li><li><b>A1</b> for 12</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="18" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] The student has used 30 minutes of the 60, all on questions, and keeps the 12-minute reserve. How many minutes remain for the questions still to do? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>How many minutes are available for questions in total?</li><li>Take away the minutes already used.</li></ol>
+      <ul class="wrong">
+        <li data-if="30">That is the minutes left on the clock, which still includes the 12-minute reserve.</li>
+        <li data-if="48">That is the total minutes for questions. The student has already used 30 of them.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:60-12=48} minutes for questions, of which 30 are used, so {m:48-30=18} remain.</p>
+        <ul class="markscheme"><li><b>M1</b> for 48 minutes for questions, or 30 minutes left on the clock minus 12</li><li><b>A1</b> for 18</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] The student is on a 12-minute question and has used 15 minutes without finishing it. Say what to do, and why, in a sentence or two. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Is the minutes already spent a reason to continue?</li><li>What should be left behind so that coming back is quick?</li></ol>
+      <div class="solution">
+        <p>The budget has already been exceeded, and the minutes spent cannot be recovered. Write down what has been tried, flag the question and move on, then come back if time remains after the first pass.</p>
+        <ul class="markscheme"><li><b>B1</b> for flagging or moving on because the budget is used up, not because the question feels hard</li><li><b>B1</b> for leaving a note of the working so far, or returning to it later</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (4 marks)</h3>
+    <div class="q" data-answers="7" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Planned minutes for three questions: 8, 6, 10. Actual minutes: 9, 12, 7. How many minutes were lost to questions that ran over? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find actual minus planned for each question.</li><li>Add only the positive ones.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That is the net overrun, 28 minus 24. The question that finished early does not give its minutes back.</li>
+        <li data-if="6">That is one overrun only. Two questions ran over.</li>
+      </ul>
+      <div class="solution">
+        <p>Overruns: {m:9-8=1} and {m:12-6=6}, and the third was under. Lost: {m:1+6=7}.</p>
+        <ul class="markscheme"><li><b>M1</b> for finding the overruns 1 and 6</li><li><b>A1</b> for 7</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="800" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] A student works out {m:19*41} and gets 1,179. Estimate it by rounding each number to the nearest ten and multiplying the rounded numbers. Give the estimate exactly. Type the number only.</p>
+      <ol class="ladder"><li>Round 19 and 41 to the nearest ten.</li><li>Multiply the rounded numbers.</li></ol>
+      <ul class="wrong">
+        <li data-if="779">That is the exact product. The question asks for the product of the rounded numbers.</li>
+        <li data-if="820">You rounded only 19, to 20. Round 41 down to 40 as well.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:20*40=800}. So 1,179 is not sensible: the size is wrong by about 400. The exact product is 779.</p>
+        <ul class="markscheme"><li><b>M1</b> for rounding to 20 and 40</li><li><b>A1</b> for 800</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why take the reserve off first.</b> The reserve is time you have decided not to spend on questions. If it is taken off at the end, the budgets add up to the whole paper and there is nothing left to check with.</li>
+      <li><b>Why plan again when behind.</b> The minutes you still have and the marks you still need are the only facts that matter now. A plan that ignores them gives budgets that cannot be met.</li>
+      <li><b>Why marks per minute.</b> Every mark is worth the same, so minutes usually earn the most where the rate is highest. Taking the best rates first is a good guide, but when whole questions must fit a fixed time, check the combinations.</li>
+      <li><b>Why the minutes already spent do not count.</b> They are gone whatever you do next, so they cannot be a reason for either choice. Only the marks and minutes still to come change the answer.</li>
+      <li><b>Why a net total hides overruns.</b> A question that finishes early only helps you if you use the minutes it left. Adding all the differences together lets early finishes cancel overruns that did real damage.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Dividing the whole paper time by the marks, and forgetting the checking reserve.</li>
+      <li>Dividing marks by minutes when minutes for each mark is wanted, or the other way round.</li>
+      <li>Going for the question with the most marks, not the best rate.</li>
+      <li>Carrying on with a stuck question because of the time already spent.</li>
+      <li>Reading only the net total of a time log.</li>
+      <li>Leaving no time to check, or spending the spare minutes on nothing.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="habit-exam-craft">
+      <li><label><input type="checkbox"> turn a paper into a time budget, with the checking reserve taken off first</label></li>
+      <li><label><input type="checkbox"> work out a new rate from the minutes and marks left when I am behind</label></li>
+      <li><label><input type="checkbox"> compare questions by marks per minute and choose an order</label></li>
+      <li><label><input type="checkbox"> flag a stuck question, with a note, and move on</label></li>
+      <li><label><input type="checkbox"> read a time log and find the minutes lost to overruns</label></li>
+      <li><label><input type="checkbox"> check an answer by estimating it from rounded numbers</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the map</a></p>
+  </div>
+</section>
+</main>
