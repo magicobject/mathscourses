@@ -1,0 +1,480 @@
+<main class="book strand-be-habits" data-calc="scientific" data-book-page="topic" data-topic="habit-work-backwards">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Habits &middot; Part 1</span>
+      <h1>Work backwards</h1>
+      <p class="lead">Some problems are easier to enter from the end. If you know what a process produced, you can undo it, one step at a time, and arrive at what it started with. If you want to reach a target, you can ask what would have to be true one move before it, and then what before that. This page trains that habit in three places: undoing a chain of operations, planning a game from the winning position, and solving an equation by a step that has to be checked afterwards.</p>
+      <p class="where-use"><b>Where you will use this:</b> in equations with square roots, in proofs where you start from what you want to show, and in any problem that asks &ldquo;what must the start have been?&rdquo;.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Beyond A-level Course</a> <span aria-hidden="true">/</span> <span>Work backwards</span></nav>
+    {page-facts}
+    {/page-facts}
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">Solve {m:3*x-5=16}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Undo the subtraction first.</li><li>Then undo the multiplication.</li></ol>
+      <ul class="wrong">
+        <li data-if="21">You added 5 but did not divide by 3. The 3 multiplies {m:x}, so divide at the end.</li>
+        <li data-if="3.67;3.7">You subtracted 5 from 16. The equation takes 5 away from {m:3*x}, so add 5 to undo it.</li>
+      </ul>
+      <div class="solution"><p>Add 5: {m:3*x=21}. Divide by 3: {m:x=7}. Check: {m:3*7-5=16}.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">A positive number is squared and then 6 is subtracted. The result is 58. What is the number? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Undo the subtraction. What was the square?</li><li>Then ask which positive number has that square.</li></ol>
+      <ul class="wrong">
+        <li data-if="64">That is the number after it was squared. The question asks for the number before.</li>
+        <li data-if="52">You subtracted 6 again. The 6 was taken away, so add it back.</li>
+      </ul>
+      <div class="solution"><p>Add 6 back: {m:58+6=64}. The positive number whose square is 64 is 8. Check: {m:8^2-6=58}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Undo the steps, in the opposite order</h2>
+    <p><b>An example first.</b> &ldquo;I think of a number, double it and add 7. The answer is 31.&rdquo; Going forwards, the steps were: double, then add 7. To find the starting number, undo the last step first. The last step was &ldquo;add 7&rdquo;, so subtract 7: {m:31-7=24}. Before that, the step was &ldquo;double&rdquo;, so halve: {m:frac(24, 2)=12}. The number was 12. Each step is replaced by its {term:inverse-operation|inverse operation}, and the steps are taken in the opposite order.</p>
+    <div class="key">
+      <p><b>Key idea:</b> to undo a chain of steps, start from the result and undo the last step first.</p>
+      <ul class="tick">
+        <li>Write the steps in order, then write the inverse of each, from the last to the first.</li>
+        <li>Check by working forwards from your answer. It must give the result in the question.</li>
+        <li>Squaring is the one step in this lesson with two possible inverses: a number and its negative have the same square. Read the question to see which one is allowed.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: three steps</h3>
+      <p>I think of a number, multiply it by 3 and subtract 4. The result is 20. What was the number?</p>
+      <ol class="steps"><li>Steps forward: multiply by 3, then subtract 4. Result 20.</li><li>Undo subtract 4: {m:20+4=24}. Undo multiply by 3: {m:frac(24, 3)=8}.</li><li>Check forwards: {m:8*3=24} and {m:24-4=20}.</li></ol>
+      <p>The number was 8.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a square in the chain</h3>
+      <p>I think of a positive number, add 3, square the result and double it. The answer is 50. What was the number?</p>
+      <ol class="steps"><li>Steps forward: add 3, square, double. Result 50.</li><li>Undo the doubling: {m:frac(50, 2)=25}. Undo the squaring: the number before squaring was 5 or {m:-5}.</li><li>Undo add 3: {m:5-3=2} or {m:-5-3=-8}. The question says the number is positive, so it is 2.</li><li>Check forwards: {m:2+3=5}, {m:5^2=25}, {m:2*25=50}.</li></ol>
+      <p>The number was 2. Without the word &ldquo;positive&rdquo; there would be a second answer, {m:-8}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>I think of a number, multiply it by 4, add 6 and divide by 2. The answer is 13. What was the number?</p>
+      <ol class="steps"><li>Undo the division by 2: {m:13*2=}<span class="blank" data-answers="26">___</span>.</li><li>Undo the add 6: {m:26-6=}<span class="blank" data-answers="20">___</span>.</li><li>Undo the multiplication by 4: {m:frac(20, 4)=}<span class="blank" data-answers="5">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>Working forwards from 5: {m:5*4=20}, {m:20+6=26}, {m:frac(26, 2)=13}. The number was 5.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: undo the steps</h2>
+    <div class="q" data-answers="17" data-mode="value">
+      <p class="qtext">I think of a number, double it, subtract 9 and then divide by 5. The answer is 5. What was my number? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write the inverse of each step, from the last to the first.</li><li>The last step was dividing by 5, so start by multiplying by 5.</li></ol>
+      <ul class="wrong">
+        <li data-if="25">That is the number after the subtraction, before dividing by 5. Two more steps still have to be undone.</li>
+        <li data-if="34">That is the number after doubling. One more step has to be undone, the doubling itself.</li>
+      </ul>
+      <div class="solution"><p>Multiply by 5: {m:5*5=25}. Add 9: {m:25+9=34}. Halve: {m:frac(34, 2)=17}. Check: {m:2*17=34}, {m:34-9=25}, {m:frac(25, 5)=5}.</p></div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">I think of a number, add 5, multiply by 3 and subtract 6. The answer is 30. What was my number? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The last step was subtract 6.</li><li>Write the inverse steps in the opposite order: add 6, divide by 3, subtract 5.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">That is the number after adding 5. The 5 still has to be taken away.</li>
+        <li data-if="36">That is the number after multiplying by 3. Two more steps still have to be undone.</li>
+      </ul>
+      <div class="solution"><p>Add 6: {m:30+6=36}. Divide by 3: {m:frac(36, 3)=12}. Subtract 5: {m:12-5=7}. Check: {m:7+5=12}, {m:12*3=36}, {m:36-6=30}.</p></div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">I think of a positive number, square it and add 11. The answer is 60. What was my number? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Undo the adding of 11 first.</li><li>Then ask which positive number has that square.</li></ol>
+      <ul class="wrong">
+        <li data-if="49">That is the number after squaring. The question asks for the number before it was squared.</li>
+        <li data-if="71">You added 11 again. The 11 was added, so take it away.</li>
+      </ul>
+      <div class="solution"><p>Subtract 11: {m:60-11=49}. The positive number whose square is 49 is 7. Check: {m:7^2+11=60}.</p></div>
+    </div>
+    <div class="q" data-answers="80" data-mode="value">
+      <p class="qtext">A price is reduced by 20%, and then a delivery charge of &pound;5 is added. The total is &pound;69. What was the original price, in pounds? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Undo the delivery charge first.</li><li>A reduction of 20% leaves 80% of the price. How do you undo that?</li></ol>
+      <ul class="wrong">
+        <li data-if="64">That is the reduced price, after the 20% was taken off and before the delivery charge was added. The original price is more than this.</li>
+        <li data-if="76.8;77">You added 20% to the reduced price. The reduced price is 80% of the original, so divide by 0.8 instead.</li>
+      </ul>
+      <div class="solution"><p>Take off the delivery: {m:69-5=64}. The reduced price is 80% of the original, so the original is {m:frac(64, 0.8)=80}. Check: {m:80*0.8=64} and {m:64+5=69}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A number is doubled, and then 3 is added. The result is 17. What is the first step in finding the number by working backwards?</p>
+      <ul class="options">
+        <li data-correct>Subtract 3 from 17</li>
+        <li data-why="Halving 17 undoes the doubling, but the doubling was done first, so it has to be undone last.">Halve 17</li>
+        <li data-why="Adding 3 repeats the last step instead of undoing it.">Add 3 to 17</li>
+      </ul>
+      <ol class="ladder"><li>Which step was done last?</li><li>What undoes it?</li></ol>
+      <div class="solution"><p>The last step was adding 3, so subtract 3 first: {m:17-3=14}. Then halve: 7. Check: {m:2*7+3=17}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Plan a game from the winning position</h2>
+    <p><b>An example first.</b> Two players take turns to add 1 or 2 to a running total, starting from 0. The player who says 20 wins. Who should start, and what should they say? Work backwards from the end. To win, you must say 20. If <em>you</em> say 17, the opponent has to say 18 or 19, and then you can reach 20 whichever they chose. So 17 is a good number to say. By the same reasoning, if you say 14, the opponent has to move to 15 or 16, and you can reach 17. The good numbers are 20, 17, 14, 11, 8, 5 and 2. The first player should say 2, and then keep to this list.</p>
+    <div class="key">
+      <p><b>Key idea:</b> in a game with a last move, find the position that wins, then the positions from which you can force it, and carry on back to the start.</p>
+      <ul class="tick">
+        <li>Name the last winning position first.</li>
+        <li>Ask: from where can I reach it, whatever the opponent does? That is the next position back.</li>
+        <li>Repeat until you reach the start. If the start is a position you want, the first player wins.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a pile of stones</h3>
+      <p>There is a pile of 23 stones. Players take turns to take 1, 2 or 3 stones, and the player who takes the last stone wins. You go first. How many stones do you take?</p>
+      <ol class="steps"><li>Work backwards. With 1, 2 or 3 stones left on your turn, you win by taking them all. With 4 left, any move leaves 1, 2 or 3 for your opponent, who wins. So 4 is a bad position to be in on your turn.</li><li>With 5, 6 or 7 left, you take 1, 2 or 3 and leave 4. So 8 is bad: any move leaves 5, 6 or 7 for the opponent. The bad positions on your turn are the multiples of 4: 4, 8, 12, 16, 20, &hellip;.</li><li>The pile is 23. The nearest multiple of 4 below it is 20, so take {m:23-20=3}.</li></ol>
+      <p>Take 3 stones, leave 20, and after each of your opponent&rsquo;s moves take enough to leave a multiple of 4.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Players take turns to add 1, 2, 3 or 4 to a running total, starting from 0. The player who says 52 wins. What should the first player say?</p>
+      <ol class="steps"><li>The player who says 52 wins. If you say 47, the opponent can reach at most 51, and at least 48, and you can then reach 52. So the good number before 52 is <span class="blank" data-answers="47">___</span>.</li><li>The good numbers go down in steps of 5: 52, 47, 42, and so on. The lowest one is the number the first player should say: <span class="blank" data-answers="2">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>Whatever the opponent adds (1 to 4), the first player can add enough to reach the next multiple of 5. So the first player says 2, then 7, 12, and so on to 52.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: plan a game from the winning position</h2>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Two players take turns to add 1, 2 or 3 to a running total, starting from 0. The player who says 31 wins. What should the first player say? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The good numbers are 31 and the numbers 4 below it, then 4 below that, and so on.</li><li>Which of those is the smallest, and can the first player say it?</li></ol>
+      <ul class="wrong">
+        <li data-if="1">If the first player says 1, the opponent can add 2 to say 3, which is on the good list, and that wins for them.</li>
+        <li data-if="2">If the first player says 2, the opponent can add 1 to say 3, which is on the good list.</li>
+      </ul>
+      <div class="solution"><p>The good numbers are 31, 27, 23, 19, 15, 11, 7 and 3. The first player says 3, then makes the total 7, 11, and so on up to 31.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">There is a pile of 40 stones. Players take turns to take 1, 2, 3, 4 or 5 stones, and the player who takes the last stone wins. You go first. How many stones do you take? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Which pile sizes are bad to face on your turn? Try small piles first: 1 to 5 are good, 6 is bad.</li><li>The bad pile sizes are the multiples of 6.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">Taking 5 leaves 35. That is not a multiple of 6, so your opponent can take 5 and leave 30.</li>
+        <li data-if="1">Taking 1 leaves 39, which is not a multiple of 6, so your opponent can then leave a multiple of 6.</li>
+      </ul>
+      <div class="solution"><p>The bad pile sizes are 6, 12, 18, 24, 30, 36, &hellip;. The nearest multiple of 6 below 40 is 36, so take {m:40-36=4}.</p></div>
+    </div>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">Two players take turns to add any whole number from 1 to 9 to a running total, starting from 0. The player who says 99 wins. What should the first player say? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The good numbers go down from 99 in equal steps. What is the step?</li><li>Which good number is the smallest?</li></ol>
+      <ul class="wrong">
+        <li data-if="1">If the first player says 1, the opponent can add 8 to say 9, which is on the good list.</li>
+        <li data-if="8">If the first player says 8, the opponent can add 1 to say 9, which is on the good list.</li>
+      </ul>
+      <div class="solution"><p>The good numbers are 99, 89, 79, &hellip;, 19, 9. The first player says 9, and after each reply adds enough to reach the next number on the list.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why is it useful to work backwards from the end of a take-away game?</p>
+      <ul class="options">
+        <li data-correct>The winning positions are defined by the end, so you can find them one at a time, starting there</li>
+        <li data-why="Playing forward gives too many possibilities to follow, and the opponent&rsquo;s replies are unknown. That is the reason to work from the end, not a reason against it.">Playing forward is always impossible</li>
+        <li data-why="The result is not luck. Working backwards finds exactly which positions the player can force a win from.">It guesses the opponent&rsquo;s moves</li>
+      </ul>
+      <ol class="ladder"><li>What is known for certain in the game?</li><li>What can you build from it?</li></ol>
+      <div class="solution"><p>The end of the game is fixed: the last move wins. From it you find the positions that can force that move, then the positions that can force those, and so on back to the start.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Work backwards in algebra, then check forwards</h2>
+    <p><b>An example first.</b> Solve {m:sqrt(x+7)=x-5}. Work backwards from the equation: to get rid of the square root, square both sides. That gives {m:x+7=(x-5)^2=x^2-10*x+25}, so {m:x^2-11*x+18=0}, which factorises as {m:(x-2)*(x-9)=0}. So {m:x=2} or {m:x=9}. But squaring has a cost: both {m:3} and {m:-3} square to 9, so squaring cannot be undone to a single value. Test each value in the <em>original</em> equation. At {m:x=2}: the left side is {m:sqrt(9)=3} and the right side is {m:2-5=-3}. They are not equal. At {m:x=9}: the left side is {m:sqrt(16)=4} and the right side is {m:9-5=4}. Equal. So {m:x=9} is the only solution. The value {m:x=2} is an {term:extraneous-solution|extraneous solution}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> working backwards tells you what the answer <em>must</em> be, if there is an answer. It does not tell you that the answer works. Check forwards.</p>
+      <ul class="tick">
+        <li>Steps you can reverse (adding, subtracting, multiplying by a non-zero number) keep every solution and add none.</li>
+        <li>Steps you cannot reverse (squaring) can add solutions that do not work. Always test in the original.</li>
+        <li>A square root symbol means the non-negative root. That is why a negative right-hand side cannot work.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: one root survives</h3>
+      <p>Solve {m:sqrt(3*x+4)=x}.</p>
+      <ol class="steps"><li>Square both sides: {m:3*x+4=x^2}, so {m:x^2-3*x-4=0} and {m:(x-4)*(x+1)=0}. So {m:x=4} or {m:x=-1}.</li><li>Check {m:x=4}: {m:sqrt(3*4+4)=sqrt(16)=4}, and the right side is 4. It works.</li><li>Check {m:x=-1}: {m:sqrt(3*(-1)+4)=sqrt(1)=1}, but the right side is {m:-1}. It does not work.</li></ol>
+      <p>The only solution is {m:x=4}. The right-hand side of the original equation is {m:x}, and the left side is never negative, so {m:x} cannot be negative: that alone rules out {m:x=-1}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Solve {m:sqrt(x+12)=x}.</p>
+      <ol class="steps"><li>Squaring gives {m:x+12=x^2}, so {m:(x-4)*(x+3)=0}. So {m:x=4} or {m:x=-3}.</li><li>Check {m:x=4}: {m:sqrt(4+12)=}<span class="blank" data-answers="4">___</span>, which equals {m:x}. It works.</li><li>Check {m:x=-3}: {m:sqrt(-3+12)=3}, which is not {m:-3}. So the number of solutions is <span class="blank" data-answers="1">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The only solution is {m:x=4}. The value {m:x=-3} came from squaring, and it does not satisfy the original equation.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: work backwards in algebra, then check forwards</h2>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Find the real solution of {m:sqrt(2*x+3)=x}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Square both sides and solve the quadratic.</li><li>Test each value in the original equation.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1">That value comes from squaring and does not satisfy the original equation: the left side is {m:sqrt(1)=1} and the right side is {m:-1}.</li>
+        <li data-if="2">That is the sum of the two roots of the quadratic. The question asks for the solution of the original equation.</li>
+      </ul>
+      <div class="solution"><p>Squaring gives {m:2*x+3=x^2}, so {m:(x-3)*(x+1)=0}. At {m:x=3}: {m:sqrt(9)=3}, which works. At {m:x=-1}: {m:sqrt(1)=1} is not {m:-1}. The solution is 3.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">How many real solutions does {m:sqrt(x+6)=x} have? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Square both sides and solve.</li><li>Check each value in the original equation.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is the number of solutions of the squared equation. One of them does not satisfy the original equation.</li>
+        <li data-if="0">One of the values from the squared equation does satisfy the original. Check each in turn.</li>
+      </ul>
+      <div class="solution"><p>Squaring gives {m:x+6=x^2}, so {m:(x-3)*(x+2)=0}. At {m:x=3}: {m:sqrt(9)=3}, which works. At {m:x=-2}: {m:sqrt(4)=2} is not {m:-2}. So there is 1 solution.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">Find the real solution of {m:x-4=sqrt(x-2)}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Square both sides. Remember that the left side is {m:(x-4)^2}, which has three terms.</li><li>Test each value in the original equation.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">At {m:x=3} the left side is {m:3-4=-1} and the right side is {m:sqrt(1)=1}. The square root is never negative, so this value does not work.</li>
+        <li data-if="9">That is the sum of the two roots of the squared equation. The question asks for the solution of the original equation.</li>
+      </ul>
+      <div class="solution"><p>Squaring gives {m:x^2-8*x+16=x-2}, so {m:x^2-9*x+18=0} and {m:(x-3)*(x-6)=0}. At {m:x=6}: {m:6-4=2} and {m:sqrt(4)=2}, so it works. At {m:x=3}: {m:-1} is not {m:1}. The solution is 6.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">After squaring both sides of an equation and solving, why should each answer be checked in the original equation?</p>
+      <ul class="options">
+        <li data-correct>Squaring cannot be undone to a single value, so it can add values that do not satisfy the original equation</li>
+        <li data-why="Arithmetic slips are a reason to check any answer, but they are not the reason squaring needs a check. Squaring adds values even when the arithmetic is right.">Because the arithmetic usually goes wrong</li>
+        <li data-why="This is the common mistake. Squaring both sides is not an equivalent step: both a number and its negative square to the same value.">It does not need checking, because squaring both sides keeps the equation the same</li>
+      </ul>
+      <ol class="ladder"><li>Which two numbers have the square 9?</li><li>Can you tell, from 9, which one you started with?</li></ol>
+      <div class="solution"><p>A number and its negative have the same square, so after squaring you cannot tell which one the original was. The values found may include some that fail in the original equation.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the start, forwards to the result</h2>
+    <p>Working backwards finds a start. Flipping it means taking a start and running the steps forwards. This is the way to check any answer you find by working backwards, and it shows what each step does.</p>
+    <div class="worked">
+      <h3>Worked example: run the chain forwards</h3>
+      <p>Start with 7. Multiply by 3, subtract 5, then divide by 2. What do you get?</p>
+      <ol class="steps"><li>{m:7*3=21}.</li><li>{m:21-5=16}.</li><li>{m:frac(16, 2)=8}.</li></ol>
+      <p>The result is 8. Working backwards from 8: {m:8*2=16}, {m:16+5=21}, {m:frac(21, 3)=7}. The same chain, run the other way, returns to 7.</p>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="32" data-mode="value">
+      <p class="qtext">Start with 9. Add 4, multiply by 3, then subtract 7. What do you get? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Do the steps in the order they are given.</li><li>Write the value after each step.</li></ol>
+      <ul class="wrong">
+        <li data-if="39">That is the value after multiplying by 3. There is one more step, subtracting 7.</li>
+        <li data-if="13">That is the value after adding 4. There are two more steps.</li>
+      </ul>
+      <div class="solution"><p>{m:9+4=13}, then {m:13*3=39}, then {m:39-7=32}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which pair of steps undoes &ldquo;add 4, then double&rdquo;?</p>
+      <ul class="options">
+        <li data-correct>Halve, then subtract 4</li>
+        <li data-why="This is the right pair of steps in the wrong order. Start with 1: add 4 and double gives 10, and subtracting 4 then halving gives 3, not 1.">Subtract 4, then halve</li>
+        <li data-why="Adding 4 does not undo adding 4. Start with 1: add 4 and double gives 10, and halving then adding 4 gives 9, not 1.">Halve, then add 4</li>
+      </ul>
+      <ol class="ladder"><li>Try a starting number, such as 1, forward, then try each pair backwards.</li><li>The steps must be reversed in order, as well as individually.</li></ol>
+      <div class="solution"><p>Start with 1: add 4 gives 5, double gives 10. Undo: halve gives 5, subtract 4 gives 1.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p class="intro">Each question gives someone&rsquo;s working. Choose what is wrong with it.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext">I think of a number, multiply by 4 and add 3. The answer is 31. Leo works backwards: &ldquo;{m:frac(31, 4)=7.75}, then {m:7.75-3=4.75}.&rdquo; What is wrong?</p>
+      <ul class="options">
+        <li data-correct>He undid the steps in the same order as they were done. He should subtract 3 first, then divide by 4</li>
+        <li data-why="Dividing by 4 is the right undo for multiplying by 4. The slip is in the order.">Dividing by 4 does not undo multiplying by 4</li>
+        <li data-why="The answer 31 is given in the question and is correct to use. The slip is in the order of the steps.">The answer should have been 4.75 rounded</li>
+      </ul>
+      <ol class="ladder"><li>Which step was done last?</li><li>Check Leo&rsquo;s answer forwards: multiply 4.75 by 4 and add 3.</li></ol>
+      <div class="solution"><p>The last step was adding 3, so undo it first: {m:31-3=28}. Then divide by 4: 7. Check: {m:7*4+3=31}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Mia solves {m:sqrt(2*x+8)=x}. She squares both sides, gets {m:x^2-2*x-8=0}, and writes: &ldquo;{m:x=4} or {m:x=-2}.&rdquo; What is wrong?</p>
+      <ul class="options">
+        <li data-correct>She did not check the values in the original equation. {m:x=-2} gives {m:sqrt(4)=2}, which is not {m:-2}</li>
+        <li data-why="The squared equation is right: x squared minus 2x minus 8 factorises as (x minus 4)(x plus 2). The slip is that she did not check.">The quadratic does not factorise</li>
+        <li data-why="Squaring both sides is allowed. The step creates a risk, which a check removes.">She should not have squared both sides</li>
+      </ul>
+      <ol class="ladder"><li>Put {m:x=-2} into the original equation.</li><li>Can a square root equal a negative number?</li></ol>
+      <div class="solution"><p>{m:sqrt(2*4+8)=sqrt(16)=4}, so {m:x=4} works. {m:sqrt(2*(-2)+8)=sqrt(4)=2}, which is not {m:-2}. The only solution is {m:x=4}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Two players take turns to add 1 or 2 to a running total, starting from 0. The player who says 15 wins. Noah says: &ldquo;I should say 13 first, then I can reach 15.&rdquo; What is wrong?</p>
+      <ul class="options">
+        <li data-correct>If he says 13, the opponent can add 2 to say 15. He needs to say 12 so that either reply lets him reach 15</li>
+        <li data-why="Saying 15 wins, so 15 is the right target. The slip is in where he plans to be before it.">The target should not be 15</li>
+        <li data-why="The opponent can add 2 to 13 and say 15. Reaching 13 is not enough.">He is right, because 13 is two below 15</li>
+      </ul>
+      <ol class="ladder"><li>What can the opponent add to 13?</li><li>Which number is out of reach of 15 in one move, whatever the opponent adds?</li></ol>
+      <div class="solution"><p>From 12, the opponent can reach 13 or 14. From 13 you add 2, and from 14 you add 1, so you say 15 either way. The good numbers are 15, 12, 9, 6 and 3.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">I think of a positive number, add 2, square the result and multiply by 3. The answer is 75. What was my number? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Undo the multiplication by 3, then the squaring.</li><li>Then undo the add 2. Which sign of root is allowed?</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That is the number after adding 2. One more step has to be undone.</li>
+        <li data-if="23">You undid the squaring by subtracting 2 from 25. The result 25 is the square of the number after adding 2, so take its square root first.</li>
+      </ul>
+      <div class="solution"><p>Divide by 3: {m:frac(75, 3)=25}. Square root: 5 (the negative root, {m:-5}, would give a negative number after undoing add 2, which is not positive). Subtract 2: 3. Check: {m:3+2=5}, {m:5^2=25}, {m:25*3=75}.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">Two players take turns to add 1, 2 or 3 to a running total, starting from 0. The player who says 21 wins. What should the first player say? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The good numbers go down from 21 in steps of 4.</li><li>Which of them is the smallest?</li></ol>
+      <ul class="wrong">
+        <li data-if="3">If the first player says 3, the opponent can say 5, which is on the good list.</li>
+        <li data-if="2">If the first player says 2, the opponent can say 5 by adding 3, which is on the good list.</li>
+      </ul>
+      <div class="solution"><p>The good numbers are 21, 17, 13, 9, 5 and 1. The first player says 1, and after each reply adds enough to reach the next number on the list.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">Find the real solution of {m:sqrt(6-x)=x}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Square both sides and solve the quadratic.</li><li>Check each value in the original equation.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3">At {m:x=-3} the left side is {m:sqrt(9)=3} and the right side is {m:-3}. A square root is never negative, so this value does not work.</li>
+        <li data-if="-1">That is the sum of the two roots of the squared equation. The question asks for the solution of the original equation.</li>
+      </ul>
+      <div class="solution"><p>Squaring gives {m:6-x=x^2}, so {m:x^2+x-6=0} and {m:(x+3)*(x-2)=0}. At {m:x=2}: {m:sqrt(4)=2}, which works. At {m:x=-3}: {m:sqrt(9)=3} is not {m:-3}. The solution is 2.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="intro">Write your own answer on paper first when a question says so. Then open the mark scheme and mark yourself honestly.</p>
+    <h3>Question 1 (6 marks)</h3>
+    <p>A number {m:n} is chosen. It is increased by 4, the result is squared, that is doubled, and then 6 is subtracted. The final result is 92.</p>
+    <div class="q" data-answers="3" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the value of {m:n}, given that {m:n} is positive. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write the steps in order, then undo them from the last.</li><li>Undo the subtraction, then the doubling, then the squaring.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">That is the number after adding 4. The 4 still has to be taken away.</li>
+        <li data-if="49">That is the number after squaring. Two more steps still have to be undone.</li>
+      </ul>
+      <div class="solution">
+        <p>Add 6: {m:92+6=98}. Halve: 49. Take the positive square root: 7. Subtract 4: 3. Check: {m:3+4=7}, {m:7^2=49}, {m:2*49-6=92}.</p>
+        <ul class="markscheme"><li><b>M1</b> for undoing the steps in the reverse order, reaching {m:(n+4)^2=49}</li><li><b>A1</b> for 3</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="-11" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] There is a second value of {m:n}, which is negative, that gives the same final result. Find it. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Which step has two possible inverses?</li><li>Take the negative square root of 49 this time.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is the positive value from part (a). The question asks for the negative one.</li>
+        <li data-if="11">Check the sign. The question says {m:n} is negative, so use the negative root, {m:-7}, and subtract 4 from it.</li>
+      </ul>
+      <div class="solution">
+        <p>The number after adding 4 was 7 or {m:-7}. The negative root gives {m:n+4=-7}, so {m:n=-11}. Check: {m:-11+4=-7}, {m:(-7)^2=49}, {m:2*49-6=92}.</p>
+        <ul class="markscheme"><li><b>M1</b> for taking {m:n+4=-7}</li><li><b>A1</b> for {m:-11}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Explain why undoing the squaring gives two possible values of {m:n}, while undoing each of the other steps gives only one. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Which step was different in this question?</li><li>How many numbers have a given square?</li></ol>
+      <div class="solution">
+        <p>The squaring step cannot be undone to give one number: a positive number and its negative have the same square, so undoing it gives two values. Multiplying by 3 has only one inverse, dividing by 3.</p>
+        <ul class="markscheme"><li><b>B1</b> for saying that squaring gives the same result for a number and its negative (so two values before squaring)</li><li><b>B1</b> for saying that the other steps (adding 4, doubling, subtracting 6) each have exactly one inverse</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (4 marks)</h3>
+    <p>Two players take turns to add 1, 2 or 3 to a running total, starting from 0. The player who says 38 wins.</p>
+    <div class="q" data-answers="2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] What should the first player say? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Work backwards from 38 in steps of 4.</li><li>Which number on the list can the first player say?</li></ol>
+      <ul class="wrong">
+        <li data-if="1">If the first player says 1, the opponent can say 2 and then be on the good list, which wins for them.</li>
+        <li data-if="3">If the first player says 3, the opponent can say 6, which is on the good list.</li>
+      </ul>
+      <div class="solution">
+        <p>The good numbers are 38, 34, 30, &hellip;, 6, 2. The smallest is 2, and the first player can say it, by adding 2 to 0.</p>
+        <ul class="markscheme"><li><b>M1</b> for stepping back from 38 in fours (34, 30, &hellip;)</li><li><b>A1</b> for 2</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="10" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] In a game that the first player wins by this plan, how many different totals does the first player say, including 38? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>List the totals the first player says: 2, then 4 more each time.</li><li>Stop when you reach 38, and count the list.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">You left out 38, the winning total. The question says to include it.</li>
+        <li data-if="19">That counts the totals said by both players. The question asks about the first player only.</li>
+      </ul>
+      <div class="solution">
+        <p>The first player says 2, 6, 10, 14, 18, 22, 26, 30, 34 and 38. That is 10 totals.</p>
+        <ul class="markscheme"><li><b>M1</b> for listing the totals 2, 6, &hellip;, 38, or for {m:frac(38-2, 4)+1}</li><li><b>A1</b> for 10</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why undo in the opposite order.</b> A chain of steps is like putting on socks and then shoes: to undo it, you take off the shoes first. Each step acts on the result of the one before it, so only the last step can be undone directly.</li>
+      <li><b>Why the end of a game is a good place to start.</b> The end is the only part of a game that is fixed, so the winning positions can be found there, one at a time, without guessing what the opponent will do.</li>
+      <li><b>Why squaring needs a check.</b> The equation {m:A^2=B^2} means {m:A=B} or {m:A=-B}. So squaring both sides of {m:A=B} also brings in the solutions of {m:A=-B}, which is a different equation.</li>
+      <li><b>Why checking forwards is cheap.</b> Putting a value into the original equation takes a few seconds and catches the one kind of error that working backwards cannot.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Undoing the steps in the same order as they were done.</li>
+      <li>Stopping one step early, so that the answer is the number halfway through the chain.</li>
+      <li>Forgetting that a square has two roots, or taking the root that the question rules out.</li>
+      <li>Planning a game from the first move instead of from the winning position.</li>
+      <li>Giving the values of the squared equation as solutions without testing them in the original.</li>
+      <li>Treating a negative number as a possible value of a square root.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="habit-work-backwards">
+      <li><label><input type="checkbox"> undo a chain of steps by taking the inverse of each, from the last to the first</label></li>
+      <li><label><input type="checkbox"> check an answer by running the steps forwards</label></li>
+      <li><label><input type="checkbox"> find the winning positions of a simple game by starting from the end</label></li>
+      <li><label><input type="checkbox"> say why squaring both sides can add values that do not work</label></li>
+      <li><label><input type="checkbox"> test every value in the original equation after squaring</label></li>
+      <li><label><input type="checkbox"> use the sign of each side to rule out a value before checking</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the map</a></p>
+  </div>
+</section>
+</main>
