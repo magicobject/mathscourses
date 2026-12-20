@@ -41,6 +41,12 @@ test('numerals up to 100 are fine and larger ones are not', () => {
   assert.match(lint('Count to 101.')[0], /beyond Year 1/);
 });
 
+test('a numeral with an s, as in counting in 5s, is one numeral word', () => {
+  assert.deepEqual(lint('Count in 5s.'), []);
+  assert.deepEqual(lint('Count in 10s.'), []);
+  assert.match(lint('Count in 101s.')[0], /beyond Year 1/);
+});
+
 test('sentences split the way the Listen button splits them', () => {
   assert.deepEqual(sentencesOf('Look. How many? Tap one!'), ['Look.', 'How many?', 'Tap one!']);
 });

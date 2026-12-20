@@ -437,3 +437,68 @@ test('/courses/ks1/stage-preview.html: place value is axe clean and fits at 320p
     await page.evaluate(() => localStorage.clear());
   }
 });
+
+test('/courses/ks1/stage-preview.html: the number track fills in the squares jumped on to and says it in words', async ({ page }) => {
+  await page.goto(PAGE);
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  const tool = page.locator('[data-manip="number-track"]');
+  await expect(tool.locator('.manip-fallback')).toBeHidden();
+  await expect(tool).toHaveAttribute('data-step', '2');
+  await expect(tool).toHaveAttribute('data-position', '0');
+  await expect(tool.locator('.ks1-nt-cell')).toHaveCount(100);
+  await expect(tool.locator('.ks1-nt-group')).toHaveAttribute('aria-label', 'The numbers. Count in 2s. On 0, the start. No jumps.');
+  const status = tool.getByRole('status');
+  const jumpOn = tool.getByRole('button', { name: 'Jump on', exact: true });
+  await jumpOn.click();
+  await jumpOn.click();
+  await expect(status).toHaveText('One jump on. Count in 2s. On 4. 2, 4.');
+  await expect(jumpOn).toBeFocused();
+  await expect(tool).toHaveAttribute('data-landed', '2,4');
+  await expect(tool.locator('.ks1-nt-cell[data-landed="true"]')).toHaveCount(2);
+  await expect(tool.locator('.ks1-nt-cell[data-here="true"]')).toHaveText('4');
+  await tool.getByRole('button', { name: 'Jump back', exact: true }).click();
+  await expect(status).toHaveText('One jump back. Count in 2s. On 2. 2.');
+  await tool.getByRole('button', { name: 'Count in 5s', exact: true }).click();
+  await expect(status).toHaveText('Count in 5s. On 0, the start. No jumps.');
+  await expect(tool.getByRole('button', { name: 'Count in 5s', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await tool.getByRole('button', { name: 'Jump back', exact: true }).click();
+  await expect(status).toHaveText('You are at the start. Count in 5s. On 0, the start. No jumps.');
+  await tool.getByRole('button', { name: 'Count in 10s', exact: true }).click();
+  for (let i = 0; i < 10; i += 1) await jumpOn.click();
+  await expect(tool).toHaveAttribute('data-landed', '10,20,30,40,50,60,70,80,90,100');
+  await jumpOn.click();
+  await expect(status).toContainText('There are no more squares.');
+  await tool.getByRole('button', { name: 'Back to the start', exact: true }).click();
+  await expect(tool).toHaveAttribute('data-position', '0');
+  const buttons = await tool.getByRole('button').all();
+  expect(buttons.length, 'three jump buttons and four step buttons are the only tab stops').toBe(7);
+  for (const button of buttons) {
+    const box = await button.boundingBox();
+    expect(box!.width).toBeGreaterThanOrEqual(56);
+    expect(box!.height).toBeGreaterThanOrEqual(56);
+  }
+});
+
+test('/courses/ks1/stage-preview.html: with scripts off the number track is explained in words', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto(PAGE);
+  await expect(page.locator('[data-manip="number-track"] .manip-fallback')).toBeVisible();
+  await context.close();
+});
+
+test('/courses/ks1/stage-preview.html: the number track is axe clean and fits at 320px, light and dark, with every square filled', async ({ page }) => {
+  for (const scheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto(PAGE);
+    await page.getByRole('button', { name: 'Next', exact: true }).click();
+    const tool = page.locator('[data-manip="number-track"]');
+    await tool.getByRole('button', { name: 'Count in 1s', exact: true }).click();
+    for (let i = 0; i < 100; i += 1) await tool.getByRole('button', { name: 'Jump on', exact: true }).click();
+    await expect(tool).toHaveAttribute('data-position', '100');
+    expect(await violations(page), scheme).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), `${scheme}: no sideways scroll`).toBeLessThanOrEqual(320);
+    await page.evaluate(() => localStorage.clear());
+  }
+});

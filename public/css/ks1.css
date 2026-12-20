@@ -207,3 +207,22 @@ html[data-theme="dark"] .ks1-stage { background: #12263d; }
 .ks1-pv-button { min-height: 56px; min-width: 56px; }
 .ks1-pv-words { font-size: 1.25rem; font-weight: 700; min-height: 2.4rem; margin: .5rem 0; }
 @media (forced-colors: active) { .ks1-pv-picture { border-color: CanvasText; } .ks1-pv-ten, .ks1-pv-one { border-color: CanvasText; forced-color-adjust: none; } .ks1-pv-ten { background: repeating-linear-gradient(to bottom, Canvas 0, Canvas calc(10% - 2px), CanvasText calc(10% - 2px), CanvasText 10%); } .ks1-pv-one { background: CanvasText; } }
+
+/* The number track tool (public/js/ks1-number-track.mjs). Numbered squares in rows of ten. A square jumped on to is filled in
+   (light on dark, so it differs by shape of contrast and not by hue), the square the child is on also has a thick ring, and a
+   line of numbers says the same, so nothing relies on colour. The squares are not buttons; the buttons are the only tab stops
+   and each is 56px or bigger. Nothing animates. */
+.ks1-nt-group { max-width: 26rem; margin: .5rem 0; }
+.ks1-nt-grid { display: grid; grid-template-columns: repeat(var(--ks1-nt-columns, 10), minmax(0, 1fr)); gap: 3px; padding: 4px; border: 4px solid var(--ks1-ink); border-radius: 1rem; background: var(--ks1-paper); box-sizing: border-box; }
+.ks1-nt-cell { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; min-width: 0; box-sizing: border-box; border: 1px solid var(--ks1-ink); border-radius: 3px; font-size: .8rem; line-height: 1; color: var(--ks1-ink); background: var(--ks1-paper); }
+.ks1-nt-cell[data-landed="true"] { background: var(--ks1-ink); color: var(--ks1-paper); font-weight: 700; }
+.ks1-nt-cell[data-here="true"] { outline: 2px solid var(--ks1-paper); outline-offset: -4px; text-decoration: underline; }
+.ks1-nt-cell[data-here="true"]:not([data-landed="true"]) { outline-color: var(--ks1-ink); font-weight: 700; }
+.ks1-nt-cell[data-wide="true"] { font-size: .6rem; letter-spacing: -.05em; }
+@media (max-width: 400px) { .ks1-nt-cell { font-size: .7rem; } .ks1-nt-cell[data-wide="true"] { font-size: .6rem; } }
+.ks1-nt-said { font-size: 1.25rem; font-weight: 700; margin: .5rem 0 0; min-height: 2.4rem; overflow-wrap: anywhere; }
+.ks1-nt-controls, .ks1-nt-steps { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; max-width: 26rem; margin-top: .75rem; }
+.ks1-nt-button { min-height: 56px; min-width: 56px; }
+.ks1-nt-button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: 4px; font-weight: 700; box-shadow: inset 0 0 0 3px var(--ks1-ink); }
+.ks1-nt-words { font-size: 1.25rem; font-weight: 700; min-height: 2.4rem; margin: .5rem 0; }
+@media (forced-colors: active) { .ks1-nt-grid, .ks1-nt-cell { border-color: CanvasText; } .ks1-nt-cell[data-landed="true"] { forced-color-adjust: none; background: CanvasText; color: Canvas; } .ks1-nt-cell[data-here="true"] { outline-color: Canvas; } }
