@@ -1,0 +1,510 @@
+<main class="book strand-be-habits" data-calc="scientific" data-book-page="topic" data-topic="habit-estimate-bound">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Habits &middot; Part 1</span>
+      <h1>Estimate and bound</h1>
+      <p class="lead">An exact answer is only worth having if it fits a rough one. So make the rough answer first. Then, when the question asks for the largest, the smallest, the integer part or the number of digits, do not compute: trap the answer between two bounds that you can check. This page trains three moves: estimating with powers of ten, trapping a number between two checkable values, and using the fact that a square is never negative to find the least or greatest value of an expression.</p>
+      <p class="where-use"><b>Where you will use this:</b> in multiple-choice questions where two options can be ruled out at a glance, in questions about the size of a power or a factorial, and in every question that asks for a greatest or least value.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Beyond A-level Course</a> <span aria-hidden="true">/</span> <span>Estimate and bound</span></nav>
+    {page-facts}
+    {/page-facts}
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="1024" data-mode="value">
+      <p class="qtext">Work out {m:2^10}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Double 1 ten times: 2, 4, 8, 16, &hellip;</li><li>Or square {m:2^5=32}.</li></ol>
+      <ul class="wrong">
+        <li data-if="20">That is {m:2*10}. The index 10 means ten twos multiplied together, not 2 times 10.</li>
+        <li data-if="100">That is {m:10^2}, the other way round. The base is 2 and the index is 10.</li>
+      </ul>
+      <div class="solution"><p>{m:2^5=32} and {m:32^2=1024}.</p></div>
+    </div>
+    <div class="q" data-answers="-7" data-mode="value">
+      <p class="qtext">Write {m:x^2+6*x+2} in the form {m:(x+3)^2+k}. What is {m:k}? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Expand {m:(x+3)^2}.</li><li>Compare the constant terms.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is the constant in the original. The bracket {m:(x+3)^2} already supplies a 9, so the constant has to be changed.</li>
+        <li data-if="7">You have the right size but the wrong sign. {m:(x+3)^2=x^2+6*x+9}, which is 7 more than {m:x^2+6*x+2}, so {m:k=-7}.</li>
+      </ul>
+      <div class="solution"><p>{m:(x+3)^2=x^2+6*x+9}, so {m:x^2+6*x+2=(x+3)^2-7}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Estimate before you calculate</h2>
+    <p><b>An example first.</b> How many digits does {m:2^30} have? Do not work it out. You know {m:2^10=1024}, which is a little more than 1000, so {m:2^30=(2^10)^3} is a little more than {m:1000^3=10^9}. A number a little more than {m:10^9} has 10 digits. The estimate gave the order of magnitude, and that is all the question needed. (The exact value is 1 073 741 824, which has 10 digits.)</p>
+    <div class="key">
+      <p><b>Key idea:</b> replace the numbers by nearby ones you can handle, and say how the answer moves.</p>
+      <ul class="tick">
+        <li>A number with {m:d} digits is at least {m:10^(d-1)} and less than {m:10^d}.</li>
+        <li>Round each factor to a nearby value that is simple to handle, and note whether you rounded up or down, so you know if the true answer is a little above or below.</li>
+        <li>Use the estimate as a check on any exact working. If they disagree by a factor of 10 or more, something has gone wrong.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the integer part of a square root</h3>
+      <p>Find the integer part of {m:sqrt(700)}.</p>
+      <ol class="steps"><li>Look for the squares either side of 700. {m:26^2=676} and {m:27^2=729}.</li><li>Since {m:676<=700<729}, taking square roots gives {m:26<=sqrt(700)<27}.</li></ol>
+      <p>The integer part is 26. The two bounds {m:26} and {m:27} came from two squares that you can check by hand, and no square root had to be found.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a power of ten estimate</h3>
+      <p>How many digits does {m:5^10} have?</p>
+      <ol class="steps"><li>{m:5^10=frac(10^10, 2^10)}, and {m:2^10=1024} is more than 1000, so {m:5^10} is less than {m:frac(10^10, 1000)=10^7}.</li><li>Also {m:2^10} is less than {m:10^4}, so {m:5^10} is more than {m:frac(10^10, 10^4)=10^6}.</li></ol>
+      <p>A number between {m:10^6} and {m:10^7} has 7 digits. Two bounds settled it, and no exact working was needed. (Check: {m:5^10=9765625}.)</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the integer part of {m:sqrt(3000)}.</p>
+      <ol class="steps"><li>The squares near 3000: {m:54^2=}<span class="blank" data-answers="2916">___</span> and {m:55^2=}<span class="blank" data-answers="3025">___</span>.</li><li>Since {m:2916<=3000<3025}, the integer part of {m:sqrt(3000)} is <span class="blank" data-answers="54">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:54<=sqrt(3000)<55}. A rough check: {m:sqrt(3000)} is a little less than {m:sqrt(3025)=55}, and 54 is the whole number below that.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: estimate before you calculate</h2>
+    <div class="q" data-answers="13" data-mode="value">
+      <p class="qtext">How many digits does {m:2^40} have? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>{m:2^10} is a little more than 1000. What is {m:2^40} a little more than?</li><li>Write {m:2^40=(2^10)^4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">That is the power of ten, {m:10^12}. A number a little more than {m:10^12} has 13 digits, because {m:10^12} itself has 13.</li>
+        <li data-if="14">You rounded up too far. {m:2^40} is a little more than {m:10^12}, but far less than {m:10^13}.</li>
+      </ul>
+      <div class="solution"><p>{m:2^40=(2^10)^4}, which is a little more than {m:1000^4=10^12}. And it is far less than {m:10^13}, so it has 13 digits.</p></div>
+    </div>
+    <div class="q" data-answers="14" data-mode="value">
+      <p class="qtext">How many digits does {m:5^20} have? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>{m:5^20=frac(10^20, 2^20)}. What is {m:2^20} close to?</li><li>Is the answer a little more or a little less than a power of ten?</li></ol>
+      <ul class="wrong">
+        <li data-if="13">You are one digit short. {m:5^20} is a little less than {m:10^14}, but it is still more than {m:10^13}, and a number between {m:10^13} and {m:10^14} has 14 digits.</li>
+        <li data-if="20">That is the index. The number of digits is about the exponent of 10 in the estimate, not the exponent of 5.</li>
+      </ul>
+      <div class="solution"><p>{m:2^20=1048576}, a little more than {m:10^6}, so {m:5^20=frac(10^20, 2^20)} is a little less than {m:10^14}. It is larger than {m:10^13}, so it has 14 digits.</p></div>
+    </div>
+    <div class="q" data-answers="44" data-mode="value">
+      <p class="qtext">Find the integer part of {m:sqrt(2000)}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>{m:44^2=1936}. What is {m:45^2}?</li><li>Which two squares trap 2000?</li></ol>
+      <ul class="wrong">
+        <li data-if="45">{m:45^2=2025}, which is more than 2000, so {m:sqrt(2000)} is less than 45. The integer part is the whole number below.</li>
+        <li data-if="1000">That is half of 2000. A square root is much smaller than half the number.</li>
+      </ul>
+      <div class="solution"><p>{m:44^2=1936<=2000<2025=45^2}, so {m:44<=sqrt(2000)<45}. The integer part is 44.</p></div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">Find the integer part of the cube root of 500. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find two cubes that trap 500.</li><li>{m:7^3=343} and {m:8^3=512}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">{m:8^3=512}, which is more than 500, so the cube root is less than 8. The integer part is 7.</li>
+        <li data-if="166">That divides 500 by 3. A cube root is not a third.</li>
+      </ul>
+      <div class="solution"><p>{m:343<=500<512}, so 7 &le; (cube root of 500) &lt; 8. The integer part is 7.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which is the best quick estimate of {m:0.49*203}?</p>
+      <ul class="options">
+        <li data-correct>About 100, from {m:0.5*200}</li>
+        <li data-why="This is a factor of ten too small. 0.49 is nearly one half, and a half of 200 is 100.">About 10</li>
+        <li data-why="This is a factor of ten too large. 0.49 is less than 1, so the product is less than 203.">About 1000</li>
+      </ul>
+      <ol class="ladder"><li>Round each number.</li><li>0.49 is about one half.</li></ol>
+      <div class="solution"><p>{m:0.5*200=100}, and the rounding was small, so about 100. (The exact value is 99.47.)</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Trap it between two bounds</h2>
+    <p><b>An example first.</b> What is the smallest whole number {m:N} for which {m:2^N} is more than 1000? You could try <i>N</i> = 1, 2, 3, and so on, but two values trap the answer. {m:2^9=512}, which is less than 1000, and {m:2^10=1024}, which is more. Powers of 2 grow, so no {m:N} below 10 works and {m:N=10} does. The answer is 10. A <em>bound</em> on each side of the target settles it.</p>
+    <div class="key">
+      <p><b>Key idea:</b> find the last case that fails and the first case that works.</p>
+      <ul class="tick">
+        <li>Use a quantity that grows steadily (powers, factorials, squares), so one failure and one success next to each other prove the rest.</li>
+        <li>Check both ends: the largest {m:n} with {m:n^2<5000} needs {m:n^2<5000} for {m:n} and {m:(n+1)^2>=5000}.</li>
+        <li>For a strict inequality ({m:<}) a value that gives equality does not count.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the largest {m:n}</h3>
+      <p>Find the largest whole number {m:n} with {m:n^2<200}.</p>
+      <ol class="steps"><li>{m:14^2=196}, which is less than 200, so {m:n=14} works.</li><li>{m:15^2=225}, which is not less than 200, and larger numbers give larger squares, so none works.</li></ol>
+      <p>The answer is 14.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a count between two bounds</h3>
+      <p>How many positive whole numbers {m:n} have {m:100<n^2<1000}?</p>
+      <ol class="steps"><li>{m:10^2=100} is not more than 100, so {m:n=10} is out. {m:11^2=121} is more, so {m:n=11} is the first.</li><li>{m:31^2=961} is less than 1000, and {m:32^2=1024} is not. So {m:n=31} is the last.</li></ol>
+      <p>The values of {m:n} are 11 to 31, which is {m:31-11+1=21} numbers. Each end is checked by a pair of squares, and the count includes both ends.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the largest whole number {m:n} with {m:n^3<2000}.</p>
+      <ol class="steps"><li>{m:12^3=}<span class="blank" data-answers="1728">___</span>, which is less than 2000.</li><li>{m:13^3=}<span class="blank" data-answers="2197">___</span>, which is not. So the largest {m:n} is <span class="blank" data-answers="12">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:12^3=1728<2000<2197=13^3}. The cubes keep growing, so no larger {m:n} works.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: trap it between two bounds</h2>
+    <div class="q" data-answers="70" data-mode="value">
+      <p class="qtext">Find the largest whole number {m:n} with {m:n^2<5000}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Try {m:70^2} and {m:71^2}.</li><li>The answer is the last {m:n} that works.</li></ol>
+      <ul class="wrong">
+        <li data-if="71">{m:71^2=5041}, which is more than 5000. That is the first {m:n} that fails, not the last that works.</li>
+        <li data-if="50">That is {m:frac(5000, 100)}. Check by squaring: {m:50^2=2500}, which works but is not the largest.</li>
+      </ul>
+      <div class="solution"><p>{m:70^2=4900<5000} and {m:71^2=5041>5000}, so the largest is 70.</p></div>
+    </div>
+    <div class="q" data-answers="20" data-mode="value">
+      <p class="qtext">Find the smallest whole number {m:N} with {m:2^N>1000000}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>{m:2^10=1024} is a little more than 1000. What is {m:2^20} a little more than?</li><li>Check {m:2^19} against 1 000 000.</li></ol>
+      <ul class="wrong">
+        <li data-if="19">{m:2^19=524288}, which is less than 1 000 000. That is the last case that fails, not the first that works.</li>
+        <li data-if="6">That is the number of zeros in 1 000 000. The question is about powers of 2, not of 10.</li>
+      </ul>
+      <div class="solution"><p>{m:2^19=524288<1000000} and {m:2^20=1048576>1000000}, so the smallest is 20.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">Find the smallest whole number {m:n} with {m:n!>10000}, where {m:n!} means <i>n</i> &times; (<i>n</i> &minus; 1) &times; &hellip; &times; 2 &times; 1. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>{m:5! =120}. Build up: {m:6!}, {m:7!}, {m:8!}.</li><li>The factorials grow steadily, so the first one over 10 000 is the answer.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">{m:7! =5040}, which is less than 10 000. That is the last case that fails.</li>
+        <li data-if="40320">That is {m:8!}, the value, not {m:n}. The question asks for {m:n}.</li>
+      </ul>
+      <div class="solution"><p>{m:6! =720}, {m:7! =5040}, {m:8! =40320}. The first over 10 000 is {m:n=8}.</p></div>
+    </div>
+    <div class="q" data-answers="36" data-mode="value">
+      <p class="qtext">How many whole numbers {m:n} have {m:1000<n^3<100000}? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Find the first {m:n} that works and the last. Note that {m:10^3=1000} is not more than 1000.</li><li>The count of numbers from {m:a} to {m:b} is {m:b-a+1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="35">You took {m:46-11}. Count both ends: the numbers from 11 to 46 are {m:46-11+1}.</li>
+        <li data-if="46">That is the last {m:n} that works. You need how many there are, not the largest.</li>
+      </ul>
+      <div class="solution"><p>{m:10^3=1000} is not more than 1000, so the first is {m:n=11}. {m:46^3=97336<100000} and {m:47^3=103823>100000}, so the last is 46. The count is {m:46-11+1=36}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which argument shows that {m:2^20>10^6}?</p>
+      <ul class="options">
+        <li data-correct>{m:2^10=1024>1000}, so {m:2^20=(2^10)^2>1000^2=10^6}</li>
+        <li data-why="This confuses the index with a product. 2^20 means twenty twos multiplied together, which is far more than 2 times 20.">{m:2^20=2*20=40}, which is more than 6</li>
+        <li data-why="2^10 is more than 1000, not less, so this bound goes the wrong way.">{m:2^10<1000}, so {m:2^20<10^6}</li>
+      </ul>
+      <ol class="ladder"><li>Which argument uses a true bound?</li><li>Check {m:2^10}.</li></ol>
+      <div class="solution"><p>{m:2^10=1024} is more than 1000. Squaring keeps the inequality because both sides are positive, so {m:2^20>10^6}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. A square is never negative</h2>
+    <p><b>An example first.</b> What is the least value of {m:x^2+4*x+7}? Complete the square: {m:x^2+4*x+7=(x+2)^2+3}. A square is never negative, so {m:(x+2)^2>=0}, and so the expression is at least 3. It equals 3 when {m:x=-2}. So the least value is 3, and it is reached. One bound, {m:(x+2)^2>=0}, gave the whole answer, and the check that it is reached ({m:x=-2}) shows the bound is the best possible.</p>
+    <div class="key">
+      <p><b>Key idea:</b> write the expression as {m:(thing)^2+constant}, then the constant is the least value (or, with a minus sign, the greatest).</p>
+      <ul class="tick">
+        <li>{m:x^2+b*x+c=(x+frac(b, 2))^2+c-frac(b^2, 4)}. The least value is {m:c-frac(b^2, 4)}, at {m:x=-frac(b, 2)}.</li>
+        <li>When the expression has a minus sign in front of the {m:x^2} term, the square is subtracted, so the constant is the <em>greatest</em> value.</li>
+        <li>With two variables, two squares: each is at least 0, and both are 0 together at the least value.</li>
+        <li>Always show that the bound is reached, by giving the {m:x} that does it.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a greatest value</h3>
+      <p>Find the greatest value of {m:8*x-x^2-10}.</p>
+      <ol class="steps"><li>{m:8*x-x^2-10=-(x^2-8*x)-10=-((x-4)^2-16)-10=-(x-4)^2+6}.</li><li>Since {m:(x-4)^2>=0}, the expression is at most 6, and it equals 6 when {m:x=4}.</li></ol>
+      <p>The greatest value is 6, reached at {m:x=4}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: two squares</h3>
+      <p>Find the least value of {m:x^2+y^2-6*x+2*y+12}.</p>
+      <ol class="steps"><li>Complete both squares: {m:x^2-6*x=(x-3)^2-9} and {m:y^2+2*y=(y+1)^2-1}.</li><li>So the expression is {m:(x-3)^2+(y+1)^2-9-1+12=(x-3)^2+(y+1)^2+2}.</li></ol>
+      <p>Each square is at least 0, so the expression is at least 2, and it equals 2 when {m:x=3} and {m:y=-1}. The least value is 2.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the least value of {m:x^2-8*x+21}, and the value of {m:x} where it happens.</p>
+      <ol class="steps"><li>{m:x^2-8*x+21} = (<i>x</i> &minus; <span class="blank" data-answers="4">___</span>)<sup>2</sup> + <span class="blank" data-answers="5">___</span>.</li><li>A square is at least 0, so the least value is the constant, reached at {m:x=4}.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:(x-4)^2+5=x^2-8*x+16+5=x^2-8*x+21}. At {m:x=4}: {m:16-32+21=5}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a square is never negative</h2>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">Find the least value of {m:x^2-6*x+11}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Complete the square.</li><li>Half of 6 is 3.</li></ol>
+      <ul class="wrong">
+        <li data-if="11">That is the value at {m:x=0}. It is not the least value. Complete the square to find the least.</li>
+        <li data-if="3">That is the value of {m:x} where the least value happens, not the least value itself.</li>
+      </ul>
+      <div class="solution"><p>{m:x^2-6*x+11=(x-3)^2+2}, so the least value is 2, at {m:x=3}.</p></div>
+    </div>
+    <div class="q" data-answers="36" data-mode="value">
+      <p class="qtext">Find the greatest value of {m:12*x-x^2}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write it as a number minus a square.</li><li>{m:12*x-x^2=36-(x-6)^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">That is the coefficient of {m:x}. It is not a value of the expression.</li>
+        <li data-if="6">That is the value of {m:x} that gives the greatest value, not the greatest value.</li>
+      </ul>
+      <div class="solution"><p>{m:12*x-x^2=36-(x-6)^2<=36}, with equality at {m:x=6}. The greatest value is 36.</p></div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">Find the least value of {m:x^2+y^2-4*x+6*y+20}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Complete the square in {m:x} and in {m:y} separately.</li><li>Collect the constants.</li></ol>
+      <ul class="wrong">
+        <li data-if="33">You added the squares you made instead of taking them away: {m:20+4+9}. The constants are {m:20-4-9}.</li>
+        <li data-if="20">That is the value at {m:x=0} and {m:y=0}. It is not the least value.</li>
+      </ul>
+      <div class="solution"><p>{m:x^2-4*x=(x-2)^2-4} and {m:y^2+6*y=(y+3)^2-9}. The expression is {m:(x-2)^2+(y+3)^2+7}, so the least value is 7, at {m:x=2} and {m:y=-3}.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">For {m:x>0}, find the least value of {m:x+frac(16, x)}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write {m:x+frac(16, x)-8=frac((x-4)^2, x)}.</li><li>Is {m:frac((x-4)^2, x)} ever negative for {m:x>0}?</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That is the value of {m:x} where the least value happens, not the least value.</li>
+        <li data-if="17">That is the value at {m:x=1}. It is not the least value.</li>
+      </ul>
+      <div class="solution"><p>{m:x+frac(16, x)-8=frac(x^2-8*x+16, x)=frac((x-4)^2, x)>=0} for {m:x>0}. So the expression is at least 8, with equality at {m:x=4}. The least value is 8.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">You are told that {m:x^2+4*x+7>=3} for every {m:x}. What shows this?</p>
+      <ul class="options">
+        <li data-correct>{m:x^2+4*x+7=(x+2)^2+3}, and a square is never negative</li>
+        <li data-why="x squared is at least 0, but the expression also has the terms 4x and 7, so this only gives that the first term is not negative.">{m:x^2>=0}, so the expression is at least 7</li>
+        <li data-why="Trying one value shows that 7 is possible. It does not show that nothing is lower.">At {m:x=0} it equals 7, which is more than 3</li>
+      </ul>
+      <ol class="ladder"><li>Which argument covers every {m:x}?</li><li>Complete the square.</li></ol>
+      <div class="solution"><p>{m:(x+2)^2+3=x^2+4*x+4+3}. The square is at least 0 for every {m:x}, so the whole expression is at least 3.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the least value back to the expression</h2>
+    <p>You have found the least value of an expression. Flipping it means being told the least value and finding what must be true of the expression. If {m:x^2+b*x+c} has least value {m:m}, then {m:c-frac(b^2, 4)=m}.</p>
+    <div class="worked">
+      <h3>Worked example: a missing coefficient</h3>
+      <p>The least value of {m:x^2+b*x+10} is 1, and {m:b>0}. Find {m:b}.</p>
+      <ol class="steps"><li>The least value is {m:10-frac(b^2, 4)}, so {m:10-frac(b^2, 4)=1} and {m:frac(b^2, 4)=9}.</li><li>So {m:b^2=36}, and since {m:b>0}, {m:b=6}.</li></ol>
+      <p>{m:b=6}. Check: {m:x^2+6*x+10=(x+3)^2+1}, whose least value is 1.</p>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">The least value of {m:x^2+b*x+13} is 4, and {m:b>0}. Find {m:b}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The least value is {m:13-frac(b^2, 4)}.</li><li>Solve {m:13-frac(b^2, 4)=4}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is {m:frac(b, 2)}, the number in the bracket. The question asks for {m:b}.</li>
+        <li data-if="9">That is {m:frac(b^2, 4)}, which equals {m:13-4}. Take it further: {m:b^2=36}.</li>
+      </ul>
+      <div class="solution"><p>{m:13-frac(b^2, 4)=4} gives {m:b^2=36}, and {m:b>0} so {m:b=6}. Check: {m:x^2+6*x+13=(x+3)^2+4}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The expression {m:(x-3)^2+k} has least value 10. What is {m:k}?</p>
+      <ul class="options">
+        <li data-correct>{m:k=10}</li>
+        <li data-why="The least value is the constant k, since the square can be 0. It is not k minus 3.">{m:k=7}</li>
+        <li data-why="The least value is k, not k plus 3. The 3 inside the bracket only moves where the least value happens.">{m:k=13}</li>
+      </ul>
+      <ol class="ladder"><li>What is the smallest value of {m:(x-3)^2}?</li><li>Add {m:k}.</li></ol>
+      <div class="solution"><p>The square is smallest, 0, at {m:x=3}, so the least value is {m:k}. So {m:k=10}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p class="intro">Each question gives someone&rsquo;s working. Choose what is wrong with it.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext">Ana says: &ldquo;{m:2^10} is about 1000, so {m:2^30} is about {m:3*1000=3000}.&rdquo; What is wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:2^30=(2^10)^3}, so it is about {m:1000^3=10^9}, not {m:3*1000}</li>
+        <li data-why="2^10 is about 1000, which is right: it is 1024.">{m:2^10} is not about 1000</li>
+        <li data-why="Rounding 1024 to 1000 is fine for an estimate. The mistake comes after.">She should not round</li>
+      </ul>
+      <ol class="ladder"><li>Is {m:2^30} the same as {m:3*2^10}?</li><li>What does the index 30 mean?</li></ol>
+      <div class="solution"><p>{m:2^30=2^10*2^10*2^10}, three factors of about 1000, which is about {m:10^9}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Ben says: &ldquo;{m:x^2-4*x+9=x^2-4*x+9}, and {m:x^2>=0}, so the least value is 9.&rdquo; What is wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:x^2} is least at {m:x=0}, but the other terms, {m:-4*x+9}, are not at their least there. Completing the square, {m:(x-2)^2+5}, shows that the least value is 5</li>
+        <li data-why="The value at x = 0 is 9, which is right, but the least value is lower.">The value at {m:x=0} is not 9</li>
+        <li data-why="x squared is non-negative, which is true. The problem is the other terms, which can be negative.">{m:x^2} can be negative</li>
+      </ul>
+      <ol class="ladder"><li>Try {m:x=2}.</li><li>Complete the square.</li></ol>
+      <div class="solution"><p>At {m:x=2} the expression is {m:4-8+9=5}, less than 9. In completed form, {m:(x-2)^2+5}, the least value is 5.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Cara says: &ldquo;{m:45^2=2025} is more than 2000, so the integer part of {m:sqrt(2000)} is 45.&rdquo; What is wrong?</p>
+      <ul class="options">
+        <li data-correct>2000 is less than {m:45^2}, so {m:sqrt(2000)} is less than 45. Since {m:44^2=1936<=2000}, the integer part is 44</li>
+        <li data-why="45 squared is 2025, which is right.">{m:45^2} is not 2025</li>
+        <li data-why="The integer part of a number between 44 and 45 is 44, not 45.5.">The integer part is 44.5</li>
+      </ul>
+      <ol class="ladder"><li>Compare {m:45^2} with 2000.</li><li>What is {m:44^2}?</li></ol>
+      <div class="solution"><p>{m:44^2=1936<=2000<2025=45^2}, so {m:44<=sqrt(2000)<45}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="13" data-mode="value">
+      <p class="qtext">How many digits does {m:7^15} have? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>{m:7^5=16807}. What is {m:7^15=(7^5)^3} about?</li><li>Trap it between two powers of ten.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">{m:7^15=4747561509943}, which is above {m:10^12}, so it has 13 digits, not 12.</li>
+        <li data-if="15">That is the index. The number of digits depends on how large the number is, not on the index.</li>
+      </ul>
+      <div class="solution"><p>{m:7^5=16807}, which is between {m:1.6*10^4} and {m:1.7*10^4}. So {m:7^15=16807^3} is more than {m:1.6^3*10^12=4.096*10^12} and less than {m:1.7^3*10^12=4.913*10^12}. That is between {m:10^12} and {m:10^13}, so it has 13 digits.</p></div>
+    </div>
+    <div class="q" data-answers="141" data-mode="value">
+      <p class="qtext">Find the largest whole number {m:n} with {m:n^2<20000}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>{m:141^2=19881}. What is {m:142^2}?</li><li>The answer is the last {m:n} that works.</li></ol>
+      <ul class="wrong">
+        <li data-if="142">{m:142^2=20164}, which is more than 20 000. That is the first {m:n} that fails.</li>
+        <li data-if="100">{m:100^2=10000} works, but it is not the largest.</li>
+      </ul>
+      <div class="solution"><p>{m:141^2=19881<20000} and {m:142^2=20164>20000}, so the largest is 141.</p></div>
+    </div>
+    <div class="q" data-answers="13" data-mode="value">
+      <p class="qtext">Find the least value of {m:x^2+y^2+2*x-8*y+30}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Complete the square in {m:x} and in {m:y} separately.</li><li>Collect the constants.</li></ol>
+      <ul class="wrong">
+        <li data-if="30">That is the value at {m:x=0} and {m:y=0}. It is not the least value.</li>
+        <li data-if="47">You added the squares you made: {m:30+1+16}. They have to be taken away.</li>
+      </ul>
+      <div class="solution"><p>{m:x^2+2*x=(x+1)^2-1} and {m:y^2-8*y=(y-4)^2-16}. The expression is {m:(x+1)^2+(y-4)^2+13}, so the least value is 13.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="intro">Write your own answer on paper first when a question says so. Then open the mark scheme and mark yourself honestly.</p>
+    <h3>Question 1 (6 marks)</h3>
+    <p>The function {m:f} is given by {m:f(x)=x^2-10*x+37}.</p>
+    <div class="q" data-answers="12" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the least value of {m:f(x)}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Complete the square.</li><li>Half of 10 is 5.</li></ol>
+      <ul class="wrong">
+        <li data-if="37">That is the value at {m:x=0}. It is not the least value.</li>
+        <li data-if="5">That is the value of {m:x} where the least value happens, not the least value.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:x^2-10*x+37=(x-5)^2+12}, so the least value is 12.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:(x-5)^2} with a constant, or equivalent</li><li><b>A1</b> for 12</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] How many whole numbers {m:x} have {m:f(x)<=13}? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Use {m:f(x)=(x-5)^2+12}.</li><li>Which whole numbers {m:x} have {m:(x-5)^2<=1}?</li></ol>
+      <ul class="wrong">
+        <li data-if="2">You counted {m:x=4} and {m:x=6} only. At {m:x=5}, {m:(x-5)^2=0}, which is also at most 1.</li>
+        <li data-if="1">You counted only {m:x=5}. The squares 1 and 0 are both at most 1.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:f(x)<=13} means {m:(x-5)^2<=1}. The whole numbers are 4, 5 and 6, so there are 3.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:(x-5)^2<=1}</li><li><b>A1</b> for 3</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Explain why {m:f(x)>=12} for every real {m:x}, and say when it is equal to 12. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Use the completed square.</li><li>When is a square equal to 0?</li></ol>
+      <div class="solution">
+        <p>{m:f(x)=(x-5)^2+12}, and a square is never negative, so {m:f(x)>=12}. It equals 12 only when {m:(x-5)^2=0}, that is {m:x=5}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:(x-5)^2>=0} used to get {m:f(x)>=12}</li><li><b>B1</b> for equality when {m:x=5}</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (4 marks)</h3>
+    <div class="q" data-answers="13" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find the smallest whole number {m:N} with {m:3^N>1000000}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Work out {m:3^12} and {m:3^13}.</li><li>{m:3^6=729}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">{m:3^12=531441}, which is less than 1 000 000. That is the last case that fails.</li>
+        <li data-if="6">That is the number of zeros in 1 000 000. The question is about powers of 3.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:3^12=531441<1000000} and {m:3^13=1594323>1000000}, so the smallest is 13.</p>
+        <ul class="markscheme"><li><b>M1</b> for both {m:3^12} and {m:3^13} compared with 1 000 000</li><li><b>A1</b> for 13</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="20" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] How many digits does {m:3^40} have? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>{m:3^4=81} is a little more than 80. What is {m:3^40}?</li><li>Compare with a power of ten.</li></ol>
+      <ul class="wrong">
+        <li data-if="19">{m:3^40} is more than {m:10^19}, so it has 20 digits, not 19.</li>
+        <li data-if="21">{m:3^40} is less than {m:10^20}, so it has 20 digits, not 21.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:3^40=(3^4)^10=81^10}, which is more than {m:10^19} (because {m:81^10>80^10=8^10*10^10} and {m:8^10=2^30>10^9}) and less than {m:100^10=10^20}. It has 20 digits. (The exact value is 12 157 665 459 056 928 801.)</p>
+        <ul class="markscheme"><li><b>M1</b> for an estimate or bounds in powers of ten</li><li><b>A1</b> for 20</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why estimate first.</b> Most slips change an answer by a lot: a factor of ten, a lost sign, a missed term. A rough answer is cheap and catches them.</li>
+      <li><b>Why two bounds are enough.</b> When a quantity grows steadily, the cases below the first success all fail and the cases above all succeed. One failure next to one success proves the rest, so you do not have to check every case.</li>
+      <li><b>Why a square gives a bound.</b> Squaring a real number never gives a negative result, so a squared bracket in an expression is at least 0. The rest of the expression is then a bound, and showing when the square is 0 shows that the bound is reached.</li>
+      <li><b>Why you show the bound is reached.</b> &ldquo;At least 3&rdquo; is true of an expression whose least value is 5. Giving the {m:x} where the value equals 3 shows that 3 is the least value, not only a lower bound.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Giving the first case that fails, or the last that works, when the question wants the other one.</li>
+      <li>Forgetting that a strict inequality does not include the end value.</li>
+      <li>Counting {m:b-a} numbers from {m:a} to {m:b}, instead of {m:b-a+1}.</li>
+      <li>Rounding in the wrong direction and then not noticing that the estimate is a little above or below a power of ten.</li>
+      <li>Giving the value of {m:x} where the least value happens, instead of the least value.</li>
+      <li>Saying an expression is &ldquo;at least&rdquo; something without showing that it reaches it.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="habit-estimate-bound">
+      <li><label><input type="checkbox"> estimate a quantity first, and use the estimate to check exact working</label></li>
+      <li><label><input type="checkbox"> find the number of digits of a power using powers of ten</label></li>
+      <li><label><input type="checkbox"> find an integer part, or the largest or smallest whole number meeting a condition, using two bounds</label></li>
+      <li><label><input type="checkbox"> count the whole numbers between two bounds, with both ends and strict inequalities handled correctly</label></li>
+      <li><label><input type="checkbox"> complete the square to find a least or greatest value, and the {m:x} where it happens</label></li>
+      <li><label><input type="checkbox"> show that a bound is reached, so that it is the least or greatest value</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the map</a></p>
+  </div>
+</section>
+</main>
