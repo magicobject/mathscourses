@@ -1,0 +1,494 @@
+<main class="book strand-be-fluency" data-calc="scientific" data-book-page="topic" data-topic="gym-sketching">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Fluency gym &middot; Part 2</span>
+      <h1>Sketching without a table of values</h1>
+      <p class="lead">A quick sketch answers questions that algebra makes slow: how many solutions, where is the curve above the axis, what moved. This page trains the sketch itself: read the roots, the y-intercept and the ends from the factors, track what a transformation does to a point, and count solutions by looking at where two curves meet. Every typed answer is a whole number, so you can check yourself exactly.</p>
+      <p class="where-use"><b>Where you will use this:</b> in the multiple-choice paper, where the right option is often the one whose graph matches, and in longer questions that begin &ldquo;sketch&rdquo; or &ldquo;how many solutions&rdquo;. Do these as short daily drills.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Beyond A-level Course</a> <span aria-hidden="true">/</span> <span>Sketching without a table of values</span></nav>
+    {page-facts}
+    {/page-facts}
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="-6" data-mode="value">
+      <p class="qtext">What is the y-intercept of {m:y=(x-2)*(x+3)}? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The y-intercept is where {m:x=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">You multiplied {m:2} by {m:3}. At {m:x=0} the brackets are {m:-2} and {m:3}, so the product is negative.</li>
+      </ul>
+      <div class="solution"><p>{m:(0-2)*(0+3)=-6}.</p></div>
+    </div>
+    <div class="q" data-answers="0" data-mode="value">
+      <p class="qtext">How many times does the curve {m:y=x^2+4} cross the x-axis? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>What is the smallest value of {m:x^2}?</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That treats {m:x^2+4=0} as if {m:x} could be 2 or {m:-2}. But {m:x^2} is never negative, so {m:x^2+4} is never 0.</li>
+      </ul>
+      <div class="solution"><p>{m:x^2>=0}, so {m:x^2+4>=4}. The curve stays above the axis and never meets it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Sketch from the factors</h2>
+    <p><b>An example first.</b> To sketch {m:y=(x+1)*(x-2)*(x-4)}, read three things from the factors. The roots are {m:-1}, 2 and 4, where the curve meets the x-axis. The y-intercept is the value at {m:x=0}: {m:1*(-2)*(-4)=8}. And the ends: the leading term is {m:x^3} with a positive sign, so the curve comes from bottom left and goes to top right. Between the roots the sign alternates: below the axis for {m:x<-1}, above for {m:-1<x<2}, below for {m:2<x<4}, above for {m:x>4}. That is enough for a sketch with no table of values.</p>
+    <div class="key">
+      <p><b>Key idea:</b> from the factored form read the roots, the y-intercept (put {m:x=0}) and the ends, then let the sign alternate between roots.</p>
+      <ul class="tick">
+        <li>A single (or odd-power) factor means the curve <b>crosses</b> the axis; a squared (or even-power) factor means it <b>touches</b> and turns back (a {term:repeated-root}).</li>
+        <li>An odd-degree curve with a positive leading coefficient goes from bottom left to top right; an even-degree one has both ends up.</li>
+        <li>A negative leading coefficient flips the ends.</li>
+        <li>Count a repeated root once when you count distinct x-intercepts.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a touch and a cross</h3>
+      <p>Describe {m:y=(x-1)^2*(x+3)}.</p>
+      <ol class="steps"><li>The factor {m:(x-1)^2} is squared, so the curve touches the axis at 1. The factor {m:(x+3)} is single, so it crosses at {m:-3}.</li><li>The y-intercept is {m:(0-1)^2*(0+3)=3}.</li><li>The ends: positive {m:x^3} term, so bottom left to top right.</li></ol>
+      <p>There are 2 distinct x-intercepts, even though the degree is 3.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a negative leading coefficient</h3>
+      <p>Describe {m:y=-(x+2)*(x-1)*(x-3)}.</p>
+      <ol class="steps"><li>The roots are {m:-2}, 1 and 3, all single, so the curve crosses at each.</li><li>The y-intercept is {m:-(2)*(-1)*(-3)=-6}.</li><li>The minus sign flips the ends: top left to bottom right.</li></ol>
+      <p>Check with a value: at {m:x=2} the product is {m:-(4)*(1)*(-1)=4}, above the axis, which fits a curve that is above the axis between 1 and 3.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>For {m:y=(x+2)*(x-3)*(x-5)}, find two values to pin down the sketch.</p>
+      <ol class="steps"><li>The y-intercept: {m:(2)*(-3)*(-5)} equals <span class="blank" data-answers="30">___</span>.</li><li>At {m:x=4}, between the roots 3 and 5: {m:6*1*(-1)} equals <span class="blank" data-answers="-6">___</span>, so the curve is below the axis there.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The curve is below the axis for {m:x<-2}, above for {m:-2<x<3}, below for {m:3<x<5}, above beyond 5. The value at 4 sits in the &ldquo;below&rdquo; region, as it should.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: sketching from factors</h2>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">What is the y-intercept of {m:y=(x+4)*(x-1)*(x-2)}? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Put {m:x=0} in each bracket.</li></ol>
+      <ul class="wrong">
+        <li data-if="-8">The brackets at {m:x=0} are 4, {m:-1} and {m:-2}: two negatives make a positive.</li>
+      </ul>
+      <div class="solution"><p>{m:4*(-1)*(-2)=8}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">How many distinct x-intercepts has {m:y=x^2*(x-3)^2*(x+1)}? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>List the values of {m:x} that make a factor zero.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That counts the factors with their powers: {m:2+2+1}. A repeated root is one intercept.</li>
+      </ul>
+      <div class="solution"><p>The roots are 0, 3 and {m:-1}: three distinct x-intercepts.</p></div>
+    </div>
+    <div class="q" data-answers="-12" data-mode="value">
+      <p class="qtext">What is the value of {m:y} when {m:x=1} on the curve {m:y=(x-3)*(x+2)*(x+1)}? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Put {m:x=1} in each bracket, keeping the signs.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">At {m:x=1} the first bracket is {m:-2}, which is negative, so the product is negative.</li>
+      </ul>
+      <div class="solution"><p>{m:(1-3)*(1+2)*(1+1)=(-2)*3*2=-12}.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">For how many of the integers from {m:-5} to 6 is {m:y=(x+3)*(x-1)*(x-4)} greater than 0? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The curve is above the axis between {m:-3} and 1, and beyond 4.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That counts only the integers between {m:-3} and 1. The curve is also above the axis beyond 4.</li>
+        <li data-if="8">That counts the roots {m:-3}, 1 and 4 as well. At a root the value is 0, not greater than 0.</li>
+      </ul>
+      <div class="solution"><p>Above the axis for {m:-3<x<1} (integers {m:-2}, {m:-1}, 0) and {m:x>4} (integers 5 and 6): that is 5.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which description fits {m:y=(x-2)^2*(x+1)}?</p>
+      <ul class="options">
+        <li data-correct>It touches the x-axis at 2 and crosses it at {m:-1}</li>
+        <li data-why="Both intercepts are single only if neither factor is squared. Here the factor x minus 2 is squared, so the curve turns back at 2.">It crosses the x-axis at both 2 and {m:-1}</li>
+        <li data-why="The squared factor is x minus 2, not x plus 1, so it is the root 2 that is a touch.">It touches the x-axis at {m:-1} and crosses it at 2</li>
+      </ul>
+      <ol class="ladder"><li>Which factor is squared?</li></ol>
+      <div class="solution"><p>The squared factor gives a touch at 2; the single factor gives a cross at {m:-1}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. What a transformation does</h2>
+    <p><b>An example first.</b> Start from the basic curve {m:y=x^2}, which has its lowest point at (0, 0). The curve {m:y=(x-3)^2+2} is the same shape moved: the bracket {m:x-3} slides it 3 to the right, and the {m:+2} lifts it 2 up, so the lowest point is now (3, 2). The inside change works against its sign. Every point follows the same rules, so you can track one point instead of redrawing the curve.</p>
+    <div class="key">
+      <p><b>Key idea:</b> track one point. The change inside the brackets moves the x-coordinate (against the sign); the change outside moves the y-coordinate.</p>
+      <ul class="tick">
+        <li>{m:y=f(x)+a} slides the graph {m:a} up; {m:y=f(x+a)} slides it {m:a} to the left (a {term:translation}).</li>
+        <li>{m:y=f(a*x)} squashes the graph towards the y-axis by a factor of {m:a}, so an x-value {m:p} becomes {m:frac(p, a)}.</li>
+        <li>{m:y=-f(x)} reflects in the x-axis; {m:y=f(-x)} reflects in the y-axis.</li>
+        <li>Completing the square shows the lowest point of a quadratic: {m:(x-h)^2+k} has its lowest point at the point with coordinates h and k.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: complete the square</h3>
+      <p>Find the lowest point of {m:y=x^2-4*x+7}.</p>
+      <ol class="steps"><li>{m:x^2-4*x+7=(x-2)^2+3}.</li><li>A square is at least 0, so the lowest value is 3, at {m:x=2}.</li></ol>
+      <p>The lowest point is (2, 3). Check with {m:x=2}: {m:4-8+7=3}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: track the roots</h3>
+      <p>The curve {m:y=f(x)} crosses the x-axis at {m:x=-2} and {m:x=6}. Where does {m:y=f(x+3)} cross?</p>
+      <ol class="steps"><li>{m:f(x+3)=0} when {m:x+3=-2} or {m:x+3=6}.</li><li>So {m:x=-5} or {m:x=3}.</li></ol>
+      <p>Both roots moved 3 to the left. For {m:y=f(2*x)} the roots would be {m:-1} and 3, half the distance from the y-axis.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Find the lowest point of {m:y=x^2+6*x+2}.</p>
+      <ol class="steps"><li>Halve the 6 to get the number in the bracket, then take away its square and add the 2: {m:x^2+6*x+2} is (x + <span class="blank" data-answers="3">___</span>) squared, minus <span class="blank" data-answers="7">___</span>.</li><li>The lowest value of {m:y} is <span class="blank" data-answers="-7">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>At {m:x=-3} the original gives {m:9-18+2=-7}, which matches.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: transformations</h2>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">What is the x-coordinate of the lowest point of {m:y=(x-5)^2+1}? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>When is the bracket zero?</li></ol>
+      <ul class="wrong">
+        <li data-if="-5">That takes the sign from the bracket. The bracket {m:x-5} is zero when {m:x=5}.</li>
+      </ul>
+      <div class="solution"><p>The bracket is zero at {m:x=5}, so the lowest point is (5, 1).</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">What is the lowest value of {m:y=x^2+8*x+19}? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Complete the square.</li></ol>
+      <ul class="wrong">
+        <li data-if="-4">That is the {m:x}-coordinate of the lowest point, not its height.</li>
+        <li data-if="19">That is the value at {m:x=0}, not the lowest value.</li>
+      </ul>
+      <div class="solution"><p>{m:x^2+8*x+19=(x+4)^2+3}, so the lowest value is 3.</p></div>
+    </div>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">The curve {m:y=f(x)} has a root at {m:x=4}. What is the root of {m:y=f(x-3)}? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>When is {m:x-3} equal to 4?</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That moves the root left. Replacing {m:x} by {m:x-3} slides the graph right.</li>
+      </ul>
+      <div class="solution"><p>{m:x-3=4} gives {m:x=7}.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">The curve {m:y=f(x)} has a root at {m:x=12}. What is the root of {m:y=f(3*x)}? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>When is {m:3*x} equal to 12?</li></ol>
+      <ul class="wrong">
+        <li data-if="36">That multiplies the root by 3. Here {m:3*x} must equal 12, so {m:x} is smaller.</li>
+      </ul>
+      <div class="solution"><p>{m:3*x=12} gives {m:x=4}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The curve {m:y=f(x)} has a lowest point at (2, 1). Where is the lowest point of {m:y=f(x+3)}?</p>
+      <ul class="options">
+        <li data-correct>(-1, 1)</li>
+        <li data-why="This moves the point right by 3. Replacing x by x plus 3 moves the graph left.">(5, 1)</li>
+        <li data-why="This moves the point up by 3. A change inside the brackets moves the point sideways, not up.">(2, 4)</li>
+      </ul>
+      <ol class="ladder"><li>When is {m:x+3} equal to 2?</li></ol>
+      <div class="solution"><p>The old lowest point has {m:x+3=2}, so {m:x=-1}. The height stays 1.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Count solutions by looking</h2>
+    <p><b>An example first.</b> The equation {m:x^3-3*x=1} asks where the curve {m:y=x^3-3*x} meets the horizontal line {m:y=1}. The curve has a {term:turning-point} at {m:x=-1} (height 2, a local maximum) and at {m:x=1} (height {m:-2}, a local minimum). The line {m:y=1} is below the peak and above the dip, so it cuts the curve three times: three real solutions. You did not solve anything; you compared heights.</p>
+    <div class="key">
+      <p><b>Key idea:</b> an equation {m:f(x)=g(x)} has as many solutions as the curves {m:y=f(x)} and {m:y=g(x)} have meeting points. Compare the line with the turning-point heights.</p>
+      <ul class="tick">
+        <li>For {m:y=x^3-3*x} the line {m:y=k} gives 3 solutions when {m:-2<k<2}, 2 solutions when {m:k=2} or {m:k=-2} (one is a touch), and 1 solution otherwise.</li>
+        <li>For a quadratic, compare the line with the lowest or highest point.</li>
+        <li>A line that touches a turning point counts one solution there, not two.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: above the peak</h3>
+      <p>How many real solutions has {m:x^3-3*x=5}?</p>
+      <ol class="steps"><li>The local maximum of {m:y=x^3-3*x} is at height 2.</li><li>The line {m:y=5} is above that peak, so it meets the curve only once, on the far right where the curve keeps rising.</li></ol>
+      <p>There is 1 real solution.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a modulus</h3>
+      <p>How many real solutions has {m:x^2=abs(x)}?</p>
+      <ol class="steps"><li>The parabola {m:y=x^2} and the V-shape {m:y=abs(x)} both pass through the origin.</li><li>For {m:x>0} the equation is {m:x^2=x}, giving {m:x=1}. By symmetry {m:x=-1} also works.</li></ol>
+      <p>The solutions are {m:-1}, 0 and 1: 3 in all.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>How many real solutions has {m:x^2+2*x+5=0}?</p>
+      <ol class="steps"><li>{m:x^2+2*x+5=(x+1)^2}, plus <span class="blank" data-answers="4">___</span>, so its lowest value is at least that.</li><li>The lowest point is above the axis, so the curve never meets it: <span class="blank" data-answers="0">___</span> solutions.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The discriminant {m:4-20=-16} is negative, which agrees.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: counting solutions</h2>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">How many real solutions has {m:x^3-3*x=-1}? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The turning points of {m:y=x^3-3*x} have heights 2 and {m:-2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">The line {m:y=-1} is between the dip at {m:-2} and the peak at 2, so it cuts the curve three times.</li>
+      </ul>
+      <div class="solution"><p>{m:-2<-1<2}, so there are 3 solutions.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">How many real solutions has {m:x^3-3*x=2}? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The line {m:y=2} touches the peak. Does it meet the curve anywhere else?</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That counts only the touch at the peak. The line also meets the curve once more on the right.</li>
+        <li data-if="3">That counts the touch twice. A touch is one solution, so the total is 2.</li>
+      </ul>
+      <div class="solution"><p>The line touches the peak at {m:x=-1} and cuts the curve again at {m:x=2}: 2 solutions.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">How many real solutions has {m:x^2=abs(x-2)}? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Split into {m:x>=2} and {m:x<2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That assumes each case gives two solutions. For {m:x>=2} the equation {m:x^2=x-2} has none (the discriminant is {m:1-8=-7}), so only the {m:x<2} case contributes.</li>
+      </ul>
+      <div class="solution"><p>For {m:x<2}: {m:x^2=2-x} gives {m:x=1} or {m:x=-2}. For {m:x>=2}: {m:x^2=x-2} has none. So 2 solutions.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">For how many integer values of {m:k} does {m:x^3-3*x=k} have exactly three real solutions? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Three solutions need the line strictly between the dip and the peak.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That includes {m:k=-2} and {m:k=2}, where the line touches a turning point and gives only 2 solutions.</li>
+      </ul>
+      <div class="solution"><p>{m:-2<k<2}, so {m:k=-1}, 0 and 1: 3 values.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why does {m:x^3-3*x=-7} have exactly one real solution?</p>
+      <ul class="options">
+        <li data-correct>The line {m:y=-7} is below the local minimum, which has height {m:-2}, so it meets the curve once</li>
+        <li data-why="A cubic can have up to three solutions. The reason for only one here is the height of the line compared with the turning points.">A cubic always has exactly one solution</li>
+        <li data-why="The line y = -7 is below the dip at height -2, not between the dip and the peak.">The line {m:y=-7} is between the dip and the peak</li>
+      </ul>
+      <ol class="ladder"><li>Compare {m:-7} with the height of the dip.</li></ol>
+      <div class="solution"><p>The dip has height {m:-2} and {m:-7} is lower, so the line only meets the left-hand falling part.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: reading the equation off a sketch</h2>
+    <p>So far the equation came first and you drew the curve. Flipping it means starting from the sketch: read the roots, write the factors, then use one more point to find the multiplier.</p>
+    <div class="worked">
+      <h3>Worked example: find the multiplier</h3>
+      <p>A parabola crosses the x-axis at 1 and 3 and passes through (0, 6). Find its equation.</p>
+      <ol class="steps"><li>The roots give {m:y=a*(x-1)*(x-3)}.</li><li>At {m:x=0}: {m:a*(-1)*(-3)=3*a=6}, so {m:a=2}.</li></ol>
+      <p>The equation is {m:y=2*(x-1)*(x-3)}. Check with the point: {m:2*(-1)*(-3)=6}.</p>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">A cubic crosses the x-axis at {m:-2}, 1 and 3, and passes through (0, 12). It has the form {m:y=a*(x+2)*(x-1)*(x-3)}. Find {m:a}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Put {m:x=0} and {m:y=12} in and solve for {m:a}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2">At {m:x=0} the three brackets are 2, {m:-1} and {m:-3}, whose product is positive 6, so {m:6*a=12}.</li>
+        <li data-if="72">That multiplies 12 by 6. The equation is {m:6*a=12}, so divide.</li>
+      </ul>
+      <div class="solution"><p>{m:a*2*(-1)*(-3)=6*a=12}, so {m:a=2}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A curve touches the x-axis at {m:-1}, crosses it at 3, and its right-hand end goes up. Which equation fits?</p>
+      <ul class="options">
+        <li data-correct>{m:y=(x+1)^2*(x-3)}</li>
+        <li data-why="Here the squared factor is x minus 3, so the curve touches at 3 and crosses at -1: the wrong way round.">{m:y=(x+1)*(x-3)^2}</li>
+        <li data-why="The minus sign makes the right-hand end go down, but the sketch goes up on the right.">{m:y=-(x+1)^2*(x-3)}</li>
+      </ul>
+      <ol class="ladder"><li>Which factor must be squared, and what sign on the {m:x^3} term?</li></ol>
+      <div class="solution"><p>The touch at {m:-1} needs {m:(x+1)^2}; the cross at 3 needs {m:(x-3)}; the positive leading term makes the right end go up.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p class="intro">Each question gives someone&rsquo;s working. Choose what is wrong with it.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext">Ana says: &ldquo;{m:y=x^2*(x-4)} crosses the x-axis at 0 and at 4.&rdquo; What is wrong?</p>
+      <ul class="options">
+        <li data-correct>The factor {m:x^2} is squared, so the curve touches the axis at 0 instead of crossing it</li>
+        <li data-why="The factor x minus 4 is single, so the curve does cross at 4. The mistake is at 0.">It does not cross at 4</li>
+        <li data-why="The curve does meet the x-axis at 0, since x squared is zero there. The point is that it touches rather than crosses.">It does not meet the x-axis at 0 at all</li>
+      </ul>
+      <ol class="ladder"><li>What sign does {m:x^2} have on both sides of 0?</li></ol>
+      <div class="solution"><p>{m:x^2} is positive on both sides of 0, so the sign of the product does not change there.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Ben says: &ldquo;{m:y=f(x+2)} is {m:y=f(x)} moved 2 to the right.&rdquo; What is wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:f(x+2)=0} when {m:x+2} is a root of {m:f}, so every root is 2 smaller: the graph moves left</li>
+        <li data-why="Moving it right is the claim that is wrong. Replacing x by x minus 2 would move it right.">Nothing: it moves right</li>
+        <li data-why="A change inside the brackets never moves a graph up. Up and down changes are written outside the function.">It moves up by 2</li>
+      </ul>
+      <ol class="ladder"><li>If {m:f} has a root at 5, where does {m:f(x+2)} have a root?</li></ol>
+      <div class="solution"><p>If {m:f(5)=0} then {m:f(x+2)=0} at {m:x=3}: 2 to the left.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Cara says: &ldquo;{m:x^3-3*x=-2} has three solutions, since {m:-2} is between {m:-2} and 2.&rdquo; What is wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:-2} is not strictly between the turning-point heights; the line touches the dip, so there are only 2 solutions</li>
+        <li data-why="There are not three solutions: the line touches the dip at height -2, which counts once.">Nothing is wrong: there are three solutions</li>
+        <li data-why="The line y = -2 meets the curve, so there are solutions. The count is 2, not 0.">The equation has no solutions</li>
+      </ul>
+      <ol class="ladder"><li>Is {m:-2} strictly between {m:-2} and 2?</li></ol>
+      <div class="solution"><p>The line {m:y=-2} touches the dip at {m:x=1} and cuts the curve once more at {m:x=-2}: 2 solutions.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">What is the y-intercept of {m:y=(x-5)*(x+2)*(x-1)}? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Put {m:x=0} in each bracket.</li></ol>
+      <ul class="wrong">
+        <li data-if="-10">The brackets at {m:x=0} are {m:-5}, 2 and {m:-1}: two negatives make a positive.</li>
+      </ul>
+      <div class="solution"><p>{m:(-5)*2*(-1)=10}.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">What is the lowest value of {m:y=x^2-6*x+14}? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Complete the square.</li></ol>
+      <ul class="wrong">
+        <li data-if="14">That is the value at {m:x=0}, not the lowest value.</li>
+        <li data-if="-3">That is the {m:x}-coordinate of the lowest point, not its height.</li>
+      </ul>
+      <div class="solution"><p>{m:x^2-6*x+14=(x-3)^2+5}, so the lowest value is 5.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">How many real solutions has {m:x^3-3*x=-5}? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Compare {m:-5} with the dip at {m:-2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">The line {m:y=-5} is below the dip at {m:-2}, not between the dip and the peak.</li>
+      </ul>
+      <div class="solution"><p>The line is below the dip, so it meets only the left-hand falling part: 1 solution.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="intro">Write your own answer on paper first when a question says so. Then open the mark scheme and mark yourself honestly. No calculator.</p>
+    <h3>Question 1 (6 marks)</h3>
+    <div class="q" data-answers="24" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] What is the y-intercept of {m:y=(x-1)*(x+4)*(x-6)}? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Put {m:x=0} in each bracket.</li></ol>
+      <ul class="wrong">
+        <li data-if="-24">The brackets at {m:x=0} are {m:-1}, 4 and {m:-6}: two negatives make a positive.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:(-1)*4*(-6)=24}.</p>
+        <ul class="markscheme"><li><b>M1</b> for substituting {m:x=0}</li><li><b>A1</b> for 24</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] For how many of the integers from {m:-5} to 7 is {m:y=(x-1)*(x+4)*(x-6)} less than 0? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The roots are {m:-4}, 1 and 6. Find the sign in each region.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That misses {m:x=-5}. The curve is also below the axis to the left of {m:-4}.</li>
+        <li data-if="8">That counts the roots {m:-4}, 1 and 6 as well. At a root the value is 0, not less than 0.</li>
+      </ul>
+      <div class="solution">
+        <p>Below the axis for {m:x<-4} (integer {m:-5}) and {m:1<x<6} (integers 2, 3, 4, 5): that is 5.</p>
+        <ul class="markscheme"><li><b>M1</b> for the regions {m:x<-4} and {m:1<x<6}</li><li><b>A1</b> for 5</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Show that {m:x^3-3*x=4} has exactly one real solution. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Compare 4 with the turning-point heights of {m:y=x^3-3*x}.</li></ol>
+      <div class="solution">
+        <p>The curve {m:y=x^3-3*x} has a local maximum of height 2 at {m:x=-1} and a local minimum of height {m:-2} at {m:x=1}. The line {m:y=4} is above the local maximum, so it meets the curve only once.</p>
+        <ul class="markscheme"><li><b>B1</b> for the turning-point heights 2 and {m:-2}</li><li><b>B1</b> for the reason: 4 is above the maximum, so there is one intersection</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (4 marks)</h3>
+    <div class="q" data-answers="7" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] The curve {m:y=f(x)} has roots at {m:x=3} and {m:x=9}. What is the larger root of {m:y=f(x+2)}? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>When is {m:x+2} equal to 3, and when to 9?</li></ol>
+      <ul class="wrong">
+        <li data-if="11">That moves the roots right. Replacing {m:x} by {m:x+2} slides the graph left.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:x+2=3} or {m:x+2=9}, so {m:x=1} or {m:x=7}. The larger is 7.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:x+2=9}</li><li><b>A1</b> for 7</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] What is the lowest value of {m:y=x^2-10*x+31}? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Complete the square.</li></ol>
+      <ul class="wrong">
+        <li data-if="31">That is the value at {m:x=0}, not the lowest value.</li>
+        <li data-if="-5">That is the number in the bracket, not the lowest value.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:x^2-10*x+31=(x-5)^2+6}, so the lowest value is 6.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:(x-5)^2}</li><li><b>A1</b> for 6</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why a squared factor touches.</b> A square is never negative, so the sign of the product cannot change at that root, and the curve turns back instead of crossing.</li>
+      <li><b>Why the sign alternates between single roots.</b> A single factor changes sign as {m:x} passes through its root, and the others do not, so the whole product changes sign.</li>
+      <li><b>Why the inside change works against its sign.</b> {m:f(x-a)} takes the value {m:f(p)} when {m:x-a=p}, so at {m:x=p+a}: the picture has moved {m:a} to the right.</li>
+      <li><b>Why counting by sketch is safe.</b> A solution of {m:f(x)=g(x)} is exactly an x-value where the two graphs have the same height, so the number of solutions is the number of meeting points.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Treating a squared factor as a crossing.</li>
+      <li>Counting a repeated root twice when counting distinct intercepts.</li>
+      <li>Moving the graph the wrong way for a change inside the brackets.</li>
+      <li>Forgetting that a line through a turning point gives one fewer solution than a line cutting it.</li>
+      <li>Reading the sign of the y-intercept from the signs of the roots instead of the brackets at {m:x=0}.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="gym-sketching">
+      <li><label><input type="checkbox"> read roots, y-intercept and ends from a factored polynomial</label></li>
+      <li><label><input type="checkbox"> tell a touch from a cross by the power of the factor</label></li>
+      <li><label><input type="checkbox"> track a point through a translation, a stretch and a reflection</label></li>
+      <li><label><input type="checkbox"> complete the square to find the lowest point of a quadratic</label></li>
+      <li><label><input type="checkbox"> count solutions by comparing a line with the turning-point heights</label></li>
+      <li><label><input type="checkbox"> write the equation of a curve from its roots and one more point</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the map</a></p>
+  </div>
+</section>
+</main>
