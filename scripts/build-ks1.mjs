@@ -54,6 +54,7 @@ function renderHub() {
     <p class="ks1-lead">Short, friendly maths missions for ages 5 to 7. Count, play and wonder with Pip, Dot, Duck and Captain Count.</p>
     <p>Your progress stays on this device. Nothing is sent anywhere.</p>
     <p class="ks1-note">We are writing the missions now. Every one is marked "Coming soon" for the moment.</p>
+    <div class="ks1-controls" data-ks1-controls></div>
   </section>
   <nav class="ks1-years" aria-label="Jump to a year">
     <ul>${YEARS.map((year) => `<li><a href="#year-${year}">Year ${year}</a></li>`).join('')}</ul>
@@ -84,7 +85,7 @@ const searchPages = writeBookPages({
     active: null,
     extraCss: ['css/book.css', 'css/ks1.css'],
     extraBootScripts: ['js/book-boot.js'],
-    extraModuleScripts: ['js/book.mjs'],
+    extraModuleScripts: ['js/book.mjs', 'js/ks1-motion.mjs'],
   },
   unitKind: 'Mission',
   unitSub: (mission) => `Year ${mission.year}`,
