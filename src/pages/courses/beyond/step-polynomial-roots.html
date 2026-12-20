@@ -1,0 +1,506 @@
+<main class="book strand-be-step" data-calc="scientific" data-book-page="topic" data-topic="step-polynomial-roots">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">The STEP toolkit &middot; Part 4</span>
+      <h1>Polynomials, roots and symmetric functions</h1>
+      <p class="lead">Many STEP questions give you a polynomial whose roots are ugly, then ask about an expression in those roots. You do not need the roots. The sum and product of the roots come straight from the coefficients, and a surprising number of expressions can be written using only those. That is the whole idea: change the viewpoint from &ldquo;find the roots&rdquo; to &ldquo;use what the coefficients already tell me&rdquo;. Every typed answer here is a whole number.</p>
+      <p class="where-use"><b>Where you will use this:</b> in STEP-style questions about the roots of a quadratic or cubic, where the roots are never found, and in questions that build a new equation from the old one. Do these as short daily drills.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Beyond A-level Course</a> <span aria-hidden="true">/</span> <span>Polynomials, roots and symmetric functions</span></nav>
+    {page-facts}
+    {/page-facts}
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">The roots of {m:x^2-7*x+10=0} are {m:alpha} and {m:beta}. What is {m:alpha+beta}? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>For {m:x^2+b*x+c=0}, the roots add to {m:-b}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-7">The sum of the roots is minus the coefficient of {m:x}, and that coefficient is already {m:-7}.</li>
+      </ul>
+      <div class="solution"><p>The roots add to 7. (They are 2 and 5.)</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">The roots of {m:2*x^2-10*x+8=0} are {m:alpha} and {m:beta}. What is {m:alpha*beta}? Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Divide the whole equation by 2 first.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">That is the constant term. The coefficient of {m:x^2} is 2, so the product is {m:frac(8, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:x^2-5*x+4=0}, so the product is 4. (The roots are 1 and 4.)</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Expressions in the roots, without the roots</h2>
+    <p><b>An example first.</b> The roots of {m:x^2-5*x+3=0} are {m:alpha} and {m:beta}, and they are not nice numbers. Yet {m:alpha^2+beta^2} comes out exactly. Write {m:s=alpha+beta=5} and {m:p=alpha*beta=3}. Then {m:alpha^2+beta^2=(alpha+beta)^2-2*alpha*beta=s^2-2*p=25-6=19}. An expression like this, which stays the same when {m:alpha} and {m:beta} swap places, is a {term:symmetric-function-of-roots}. It can always be written using only the {term:sum-of-roots}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> find {m:s} and {m:p} from the coefficients, then rewrite the expression using only {m:s} and {m:p}.</p>
+      <ul class="tick">
+        <li>{m:alpha^2+beta^2=s^2-2*p}.</li>
+        <li>{m:alpha^3+beta^3=s^3-3*p*s}.</li>
+        <li>{m:frac(1, alpha)+frac(1, beta)=frac(s, p)}, and {m:(alpha-beta)^2=s^2-4*p}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: squares of the roots</h3>
+      <p>The roots of {m:x^2-5*x+3=0} are {m:alpha} and {m:beta}. Find {m:alpha^2+beta^2}.</p>
+      <ol class="steps"><li>{m:s=5} and {m:p=3}.</li><li>{m:alpha^2+beta^2=s^2-2*p=25-6}.</li></ol>
+      <p>{m:alpha^2+beta^2=19}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: cubes of the roots</h3>
+      <p>The roots of {m:x^2-6*x+4=0} are {m:alpha} and {m:beta}. Find {m:alpha^3+beta^3}.</p>
+      <ol class="steps"><li>{m:s=6} and {m:p=4}.</li><li>{m:alpha^3+beta^3=s^3-3*p*s=216-72}.</li></ol>
+      <p>{m:alpha^3+beta^3=144}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The roots of {m:x^2-4*x+1=0} are {m:alpha} and {m:beta}. Find {m:(alpha-beta)^2}.</p>
+      <ol class="steps"><li>{m:s=4} and {m:p=1}.</li><li>{m:(alpha-beta)^2=s^2-4*p=16-4=}<span class="blank" data-answers="12">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>Also {m:alpha^2+beta^2=14}, and {m:14-2*1=12}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: expressions in the roots</h2>
+    <div class="q" data-answers="54" data-mode="value">
+      <p class="qtext">The roots of {m:x^2-8*x+5=0} are {m:alpha} and {m:beta}. Find {m:alpha^2+beta^2}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>{m:s=8} and {m:p=5}. Use {m:s^2-2*p}.</li></ol>
+      <ul class="wrong">
+        <li data-if="74">That is {m:s^2+2*p}, with the wrong sign on {m:2*p}.</li>
+        <li data-if="64">That is {m:s^2} only. The {m:-2*p} is missing.</li>
+      </ul>
+      <div class="solution"><p>{m:64-10=54}.</p></div>
+    </div>
+    <div class="q" data-answers="18" data-mode="value">
+      <p class="qtext">The roots of {m:x^2-3*x+1=0} are {m:alpha} and {m:beta}. Find {m:alpha^3+beta^3}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>{m:s=3} and {m:p=1}. Use {m:s^3-3*p*s}.</li></ol>
+      <ul class="wrong">
+        <li data-if="24">That is {m:s^3-3*p}. The {m:-3*p*s} needs the factor {m:s} too.</li>
+        <li data-if="27">That is {m:s^3} only. The {m:-3*p*s} is missing.</li>
+      </ul>
+      <div class="solution"><p>{m:27-3*1*3=18}.</p></div>
+    </div>
+    <div class="q" data-answers="19" data-mode="value">
+      <p class="qtext">The roots of {m:2*x^2-10*x+6=0} are {m:alpha} and {m:beta}. Find {m:alpha^2+beta^2}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Divide by 2 first: {m:x^2-5*x+3=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="22">That is {m:s^2-p}, which takes off one {m:p} instead of {m:2*p}.</li>
+        <li data-if="31">That is {m:s^2+2*p}, with the wrong sign on {m:2*p}.</li>
+      </ul>
+      <div class="solution"><p>{m:s=5} and {m:p=3}, so {m:25-6=19}.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">The roots of {m:x^2-12*x+4=0} are {m:alpha} and {m:beta}. Find {m:frac(1, alpha)+frac(1, beta)}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Combine over a common denominator: {m:frac(alpha+beta, alpha*beta)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="48">That is {m:s*p}. The fraction needs {m:s} divided by {m:p}.</li>
+        <li data-if="8">That is {m:s-p}. The fraction needs {m:s} divided by {m:p}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(12, 4)=3}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which expression equals {m:alpha^2+beta^2}?</p>
+      <ul class="options">
+        <li data-correct>{m:(alpha+beta)^2-2*alpha*beta}</li>
+        <li data-why="Expanding (alpha plus beta) squared gives alpha squared plus twice alpha beta plus beta squared, so the cross term has to be taken away, not added.">{m:(alpha+beta)^2+2*alpha*beta}</li>
+        <li data-why="Subtracting the product once leaves one cross term too many: (alpha plus beta) squared has twice the product.">{m:(alpha+beta)^2-alpha*beta}</li>
+      </ul>
+      <ol class="ladder"><li>Expand {m:(alpha+beta)^2}.</li></ol>
+      <div class="solution"><p>{m:(alpha+beta)^2=alpha^2+2*alpha*beta+beta^2}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Building a new equation from the old roots</h2>
+    <p><b>An example first.</b> The roots of {m:x^2-5*x+3=0} are {m:alpha} and {m:beta}. What equation has the roots {m:alpha+1} and {m:beta+1}? You do not solve anything. The new roots are {term:transformed-roots}: their sum is {m:(alpha+1)+(beta+1)=s+2=7} and their product is {m:(alpha+1)*(beta+1)=alpha*beta+alpha+beta+1=3+5+1=9}. So the new equation is {m:x^2-7*x+9=0}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the new roots have a sum and a product, and both come from {m:s} and {m:p}. Then write {m:x^2-(sum)*x+(product)=0}.</p>
+      <ul class="tick">
+        <li>Shift by {m:k}: the roots {m:alpha+k} and {m:beta+k} have sum {m:s+2*k} and product {m:p+k*s+k^2}.</li>
+        <li>Scale by {m:k}: the roots {m:k*alpha} and {m:k*beta} have sum {m:k*s} and product {m:k^2*p}.</li>
+        <li>Square: the roots {m:alpha^2} and {m:beta^2} have sum {m:s^2-2*p} and product {m:p^2}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: shifting the roots</h3>
+      <p>The roots of {m:x^2-5*x+3=0} are {m:alpha} and {m:beta}. Find the sum of the roots {m:alpha+2} and {m:beta+2}.</p>
+      <ol class="steps"><li>{m:s=5}, so the sum is {m:s+2*2=5+4}.</li></ol>
+      <p>The sum is 9.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: squaring the roots</h3>
+      <p>The roots of {m:x^2-6*x+4=0} are {m:alpha} and {m:beta}. The roots {m:alpha^2} and {m:beta^2} belong to {m:x^2-b*x+c=0}. Find {m:b} and {m:c}.</p>
+      <ol class="steps"><li>{m:b=alpha^2+beta^2=36-8=28}.</li><li>{m:c=alpha^2*beta^2=p^2=16}.</li></ol>
+      <p>The equation is {m:x^2-28*x+16=0}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The roots of {m:x^2-4*x+2=0} are {m:alpha} and {m:beta}. Find the sum and product of the roots {m:3*alpha} and {m:3*beta}.</p>
+      <ol class="steps"><li>Sum: {m:3*s=3*4=}<span class="blank" data-answers="12">___</span>.</li><li>Product: {m:9*p=9*2=}<span class="blank" data-answers="18">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The new equation is {m:x^2-12*x+18=0}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: new roots</h2>
+    <div class="q" data-answers="16" data-mode="value">
+      <p class="qtext">The roots of {m:x^2-6*x+4=0} are {m:alpha} and {m:beta}. Find the product of the roots {m:2*alpha} and {m:2*beta}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The product of the new roots is {m:2*alpha*2*beta}.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">That is {m:2*p}. Both roots are doubled, so the product is multiplied by {m:2*2}.</li>
+        <li data-if="12">That is the sum of the new roots, {m:2*s}, not the product.</li>
+      </ul>
+      <div class="solution"><p>{m:4*4=16}.</p></div>
+    </div>
+    <div class="q" data-answers="11" data-mode="value">
+      <p class="qtext">The roots of {m:x^2-5*x+2=0} are {m:alpha} and {m:beta}. Find the sum of the roots {m:alpha+3} and {m:beta+3}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Both roots move up by 3.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">That is {m:s+3}. Each of the two roots moves up by 3.</li>
+        <li data-if="5">That is the old sum {m:s}. The roots have moved, so the sum has too.</li>
+      </ul>
+      <div class="solution"><p>{m:5+3+3=11}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">The roots of {m:x^2-6*x+7=0} are {m:alpha} and {m:beta}. Find the product of the roots {m:alpha-1} and {m:beta-1}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Expand {m:(alpha-1)*(beta-1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That is {m:p-s}, with the {m:+1} missing from {m:alpha*beta-alpha-beta+1}.</li>
+        <li data-if="14">That is {m:p+s+1}, with the wrong sign on {m:s}.</li>
+      </ul>
+      <div class="solution"><p>{m:alpha*beta-alpha-beta+1=7-6+1=2}.</p></div>
+    </div>
+    <div class="q" data-answers="14" data-mode="value">
+      <p class="qtext">The roots of {m:x^2-6*x+5=0} are {m:alpha} and {m:beta}. Find the sum of the roots {m:2*alpha+1} and {m:2*beta+1}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Double the roots, then add 1 to each.</li></ol>
+      <ul class="wrong">
+        <li data-if="13">That is {m:2*s+1}. Each of the two roots gets the {m:+1}.</li>
+        <li data-if="7">That is {m:s+1}. The doubling is missing.</li>
+      </ul>
+      <div class="solution"><p>{m:2*6+2=14}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The roots of an equation are each multiplied by {m:k}. By what is their product multiplied?</p>
+      <ul class="options">
+        <li data-correct>{m:k^2}</li>
+        <li data-why="Each root is multiplied by k, and a product has two roots in it, so k appears twice.">{m:k}</li>
+        <li data-why="Multiplying the roots by k does not divide anything.">{m:frac(1, k)}</li>
+      </ul>
+      <ol class="ladder"><li>{m:(k*alpha)*(k*beta)}.</li></ol>
+      <div class="solution"><p>{m:(k*alpha)*(k*beta)=k^2*alpha*beta}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Cubics: three roots, three sums</h2>
+    <p><b>An example first.</b> For a cubic {m:x^3-a*x^2+b*x-c=0} with roots {m:alpha}, {m:beta} and {m:gamma}, there are three facts: the roots add to {m:a}, the products in pairs add to {m:b}, and the product of all three is {m:c}. Take {m:x^3-7*x^2+14*x-8=0}. The sum is 7, the pairs add to 14 and the product is 8. Then {m:alpha^2+beta^2+gamma^2=(alpha+beta+gamma)^2-2*(alpha*beta+beta*gamma+gamma*alpha)=49-28=21}. This is another {term:symmetric-function-of-roots}, and the roots (1, 2 and 4) are never needed.</p>
+    <div class="key">
+      <p><b>Key idea:</b> use the three facts: the sum, the sum of pairs and the product. Every symmetric expression is built from them.</p>
+      <ul class="tick">
+        <li>{m:alpha^2+beta^2+gamma^2=(sum)^2-2*(sum of pairs)}.</li>
+        <li>{m:frac(1, alpha)+frac(1, beta)+frac(1, gamma)=frac(sum of pairs, product)}.</li>
+        <li>{m:(alpha+1)*(beta+1)*(gamma+1)=product+(sum of pairs)+sum+1}.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: reading off the three facts</h3>
+      <p>The roots of {m:x^3-5*x^2+8*x-4=0} are {m:alpha}, {m:beta} and {m:gamma}. Find {m:frac(1, alpha)+frac(1, beta)+frac(1, gamma)}.</p>
+      <ol class="steps"><li>The sum of pairs is 8 and the product is 4.</li><li>{m:frac(1, alpha)+frac(1, beta)+frac(1, gamma)=frac(8, 4)}.</li></ol>
+      <p>The value is 2.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: shifting all three roots</h3>
+      <p>The roots of {m:x^3-6*x^2+11*x-6=0} are {m:alpha}, {m:beta} and {m:gamma}. Find {m:(alpha+1)*(beta+1)*(gamma+1)}.</p>
+      <ol class="steps"><li>Expand: the product is {m:6+11+6+1}, from the product, the sum of pairs, the sum and the 1.</li></ol>
+      <p>The value is 24. (The roots are 1, 2, 3, and {m:2*3*4=24}.)</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The roots of {m:x^3-6*x^2+9*x-4=0} are {m:alpha}, {m:beta} and {m:gamma}. Find {m:alpha^2+beta^2+gamma^2}.</p>
+      <ol class="steps"><li>The sum is 6, so its square is {m:6^2=}<span class="blank" data-answers="36">___</span>.</li><li>The sum of pairs is 9, so {m:36-2*9=}<span class="blank" data-answers="18">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The roots are 1, 1 and 4, and {m:1+1+16=18}.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: cubics</h2>
+    <div class="q" data-answers="35" data-mode="value">
+      <p class="qtext">The roots of {m:x^3-9*x^2+23*x-15=0} are {m:alpha}, {m:beta} and {m:gamma}. Find {m:alpha^2+beta^2+gamma^2}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The sum is 9 and the sum of pairs is 23.</li></ol>
+      <ul class="wrong">
+        <li data-if="127">That is {m:81+2*23}, with the wrong sign on the pairs.</li>
+        <li data-if="58">That is {m:81-23}. The sum of pairs must be doubled.</li>
+      </ul>
+      <div class="solution"><p>{m:81-46=35}.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">The roots of {m:2*x^3-14*x^2+24*x-16=0} are {m:alpha}, {m:beta} and {m:gamma}. Find {m:alpha*beta*gamma}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Divide by 2 first. For {m:x^3-a*x^2+b*x-c=0}, the product is {m:c}.</li></ol>
+      <ul class="wrong">
+        <li data-if="16">That is minus the constant term. The coefficient of {m:x^3} is 2, so the product is {m:frac(16, 2)}.</li>
+        <li data-if="24">That is the coefficient of {m:x}, which is not the product of the roots.</li>
+      </ul>
+      <div class="solution"><p>{m:x^3-7*x^2+12*x-8=0}, so the product is 8.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">The roots of {m:x^3-11*x^2+36*x-36=0} are {m:alpha}, {m:beta} and {m:gamma}. Find {m:frac(1, alpha)+frac(1, beta)+frac(1, gamma)}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Combine over a common denominator: the top is the sum of pairs and the bottom is the product.</li></ol>
+      <ul class="wrong">
+        <li data-if="36">That is the sum of pairs alone, with no division by the product.</li>
+        <li data-if="11">That is the sum of the roots, not the sum of their reciprocals.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(36, 36)=1}. (The roots are 2, 3 and 6.)</p></div>
+    </div>
+    <div class="q" data-answers="80" data-mode="value">
+      <p class="qtext">The roots of {m:x^3-7*x^2+16*x-12=0} are {m:alpha}, {m:beta} and {m:gamma}. Find {m:(alpha+2)*(beta+2)*(gamma+2)}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Expand fully. The terms are the product, then 2 times the sum of pairs, then 4 times the sum, then 8.</li></ol>
+      <ul class="wrong">
+        <li data-if="72">That leaves out the final {m:2*2*2=8}.</li>
+        <li data-if="43">That adds the product, the sum of pairs, the sum and 8 without the multipliers 2 and 4.</li>
+      </ul>
+      <div class="solution"><p>{m:12+2*16+4*7+8=80}. (The roots are 2, 2 and 3, and {m:4*4*5=80}.)</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The roots of {m:x^3-4*x^2+5*x-2=0} are {m:alpha}, {m:beta} and {m:gamma}. What is {m:alpha+beta+gamma}?</p>
+      <ul class="options">
+        <li data-correct>{m:4}</li>
+        <li data-why="The coefficient of x squared is minus 4, and the sum of the roots is minus that coefficient.">{m:-4}</li>
+        <li data-why="5 is the coefficient of x, which gives the sum of the products in pairs.">{m:5}</li>
+      </ul>
+      <ol class="ladder"><li>The roots add to minus the coefficient of {m:x^2}.</li></ol>
+      <div class="solution"><p>The roots add to 4.</p></div>
+    </div>
+  </div>
+</section>
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: from the roots to the polynomial</h2>
+    <p>So far the polynomial came first and the roots were hidden. Flip it: the roots, or their sum and product, come first, and you build the polynomial. The quadratic with roots of sum {m:s} and product {m:p} is {m:x^2-s*x+p=0}.</p>
+    <div class="worked">
+      <h3>Worked example: building the quadratic</h3>
+      <p>Two numbers have sum 5 and product 6. Write down a quadratic with those roots.</p>
+      <ol class="steps"><li>{m:x^2-(sum)*x+(product)=x^2-5*x+6}.</li></ol>
+      <p>The quadratic is {m:x^2-5*x+6=0}. (Its roots are 2 and 3, and {m:2+3=5}, {m:2*3=6}.)</p>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="29" data-mode="value">
+      <p class="qtext">The quadratic {m:x^2-b*x+c=0} has roots with sum 9 and product 20. Find {m:b+c}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write {m:x^2-(sum)*x+(product)=0} and read off {m:b} and {m:c}.</li></ol>
+      <ul class="wrong">
+        <li data-if="11">That is {m:-9+20}. The form already has {m:-b}, so {m:b} itself is 9.</li>
+        <li data-if="180">That is {m:b*c}. The question asks for {m:b+c}.</li>
+      </ul>
+      <div class="solution"><p>{m:b=9} and {m:c=20}, so {m:b+c=29}. (The roots are 4 and 5.)</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The roots of a cubic are 2, 3 and 4. Which cubic is it?</p>
+      <ul class="options">
+        <li data-correct>{m:x^3-9*x^2+26*x-24=0}</li>
+        <li data-why="The coefficient of x squared must be minus the sum of the roots, so minus 9, not plus 9. Check the signs alternate.">{m:x^3+9*x^2+26*x+24=0}</li>
+        <li data-why="The constant term is minus the product of the roots, so minus 24, not plus 24.">{m:x^3-9*x^2+26*x+24=0}</li>
+      </ul>
+      <ol class="ladder"><li>Sum 9, pairs {m:6+8+12=26}, product 24. The signs alternate.</li></ol>
+      <div class="solution"><p>{m:(x-2)*(x-3)*(x-4)=x^3-9*x^2+26*x-24}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p class="intro">Each question gives someone&rsquo;s working. Choose what is wrong with it.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext">Ana says: &ldquo;{m:alpha^2+beta^2=(alpha+beta)^2+2*alpha*beta}.&rdquo; What is wrong?</p>
+      <ul class="options">
+        <li data-correct>The cross term has the wrong sign: it should be {m:-2*alpha*beta}</li>
+        <li data-why="Squaring a sum is allowed. The error is the sign of the cross term.">The sum cannot be squared</li>
+        <li data-why="The identity is not an equation with a missing factor. The sign of the cross term is the only fault.">There should be a factor of {m:alpha*beta} on the left</li>
+      </ul>
+      <ol class="ladder"><li>Expand {m:(alpha+beta)^2}.</li></ol>
+      <div class="solution"><p>{m:(alpha+beta)^2=alpha^2+2*alpha*beta+beta^2}, so {m:alpha^2+beta^2=(alpha+beta)^2-2*alpha*beta}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Ben says: &ldquo;The roots are doubled, so the product of the roots is doubled too.&rdquo; What is wrong?</p>
+      <ol class="ladder"><li>Each root has a factor of 2 in it.</li></ol>
+      <ul class="options">
+        <li data-correct>The product has two roots in it, so it is multiplied by 4</li>
+        <li data-why="The sum of the roots is doubled, but the product is a different quantity.">Nothing: the product is doubled</li>
+        <li data-why="The factor does not depend on the equation. Doubling both roots always multiplies the product by 4.">The product is halved</li>
+      </ul>
+      <div class="solution"><p>{m:(2*alpha)*(2*beta)=4*alpha*beta}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Cara says: &ldquo;The roots of {m:x^2+5*x+6=0} add to 5.&rdquo; What is wrong?</p>
+      <ul class="options">
+        <li data-correct>The roots add to minus the coefficient of {m:x}, which is {m:-5}</li>
+        <li data-why="The product of the roots is 6, but the question was about their sum.">The roots add to 6</li>
+        <li data-why="The equation does have real roots, 2 and 3 with negative signs, so there is a sum.">The equation has no roots</li>
+      </ul>
+      <ol class="ladder"><li>Factorise: {m:(x+2)*(x+3)}.</li></ol>
+      <div class="solution"><p>The roots are {m:-2} and {m:-3}, which add to {m:-5}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="86" data-mode="value">
+      <p class="qtext">The roots of {m:x^2-10*x+7=0} are {m:alpha} and {m:beta}. Find {m:alpha^2+beta^2}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>{m:s=10} and {m:p=7}.</li></ol>
+      <ul class="wrong">
+        <li data-if="114">That is {m:s^2+2*p}, with the wrong sign on {m:2*p}.</li>
+        <li data-if="93">That is {m:s^2-p}, taking off one {m:p} instead of {m:2*p}.</li>
+      </ul>
+      <div class="solution"><p>{m:100-14=86}.</p></div>
+    </div>
+    <div class="q" data-answers="14" data-mode="value">
+      <p class="qtext">The roots of {m:x^2-4*x+2=0} are {m:alpha} and {m:beta}. Find the product of the roots {m:alpha+2} and {m:beta+2}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Expand {m:(alpha+2)*(beta+2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">That leaves out the final {m:+4}.</li>
+        <li data-if="8">That is {m:2*s}. The product also needs {m:p} and the {m:+4}.</li>
+      </ul>
+      <div class="solution"><p>{m:p+2*s+4=2+8+4=14}.</p></div>
+    </div>
+    <div class="q" data-answers="26" data-mode="value">
+      <p class="qtext">The roots of {m:x^3-8*x^2+19*x-12=0} are {m:alpha}, {m:beta} and {m:gamma}. Find {m:alpha^2+beta^2+gamma^2}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The sum is 8 and the sum of pairs is 19.</li></ol>
+      <ul class="wrong">
+        <li data-if="102">That is {m:64+2*19}, with the wrong sign on the pairs.</li>
+        <li data-if="45">That is {m:64-19}. The sum of pairs must be doubled.</li>
+      </ul>
+      <div class="solution"><p>{m:64-38=26}. (The roots are 1, 3 and 4.)</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="intro">Write your own answer on paper first when a question says so. Then open the mark scheme and mark yourself honestly. No calculator.</p>
+    <h3>Question 1 (6 marks)</h3>
+    <p>The roots of {m:x^2-6*x+3=0} are {m:alpha} and {m:beta}.</p>
+    <div class="q" data-answers="30" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find {m:alpha^2+beta^2}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>{m:s=6} and {m:p=3}.</li></ol>
+      <ul class="wrong">
+        <li data-if="42">That is {m:s^2+2*p}, with the wrong sign on {m:2*p}.</li>
+        <li data-if="33">That is {m:s^2-p}, taking off one {m:p} instead of {m:2*p}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:36-6=30}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:(alpha+beta)^2-2*alpha*beta}</li><li><b>A1</b> for 30</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="39" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] The roots {m:alpha^2} and {m:beta^2} belong to {m:x^2-b*x+c=0}. Find {m:b+c}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>{m:b} is the sum of the new roots, and {m:c} is their product.</li></ol>
+      <ul class="wrong">
+        <li data-if="21">That is {m:b-c}. The question asks for {m:b+c}.</li>
+        <li data-if="33">That is {m:b+p}. The product of the new roots is {m:p^2}, not {m:p}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:b=30} and {m:c=3^2=9}, so {m:b+c=39}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:b=30} and {m:c=(alpha*beta)^2=9}</li><li><b>A1</b> for 39</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] Show that {m:alpha^3+beta^3=162}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Use {m:alpha^3+beta^3=s^3-3*p*s}.</li></ol>
+      <div class="solution">
+        <p>{m:alpha^3+beta^3=(alpha+beta)^3-3*alpha*beta*(alpha+beta)=216-3*3*6=216-54=162}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:(alpha+beta)^3-3*alpha*beta*(alpha+beta)}</li><li><b>B1</b> for substituting {m:s=6} and {m:p=3} to reach 162</li></ul>
+      </div>
+    </div>
+    <h3>Question 2 (4 marks)</h3>
+    <p>The roots of {m:x^3-10*x^2+29*x-20=0} are {m:alpha}, {m:beta} and {m:gamma}.</p>
+    <div class="q" data-answers="42" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Find {m:alpha^2+beta^2+gamma^2}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The sum is 10 and the sum of pairs is 29.</li></ol>
+      <ul class="wrong">
+        <li data-if="158">That is {m:100+2*29}, with the wrong sign on the pairs.</li>
+        <li data-if="71">That is {m:100-29}. The sum of pairs must be doubled.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:100-58=42}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:(sum)^2-2*(sum of pairs)}</li><li><b>A1</b> for 42</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="60" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Find {m:(alpha+1)*(beta+1)*(gamma+1)}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>The product, then the sum of pairs, then the sum, then 1.</li></ol>
+      <ul class="wrong">
+        <li data-if="59">That leaves out the final 1.</li>
+        <li data-if="580">That is {m:20*29}, which multiplies the product by the sum of pairs.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:20+29+10+1=60}. (The roots are 1, 4 and 5, and {m:2*5*6=60}.)</p>
+        <ul class="markscheme"><li><b>M1</b> for expanding with the sums of the roots</li><li><b>A1</b> for 60</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why the sum and product come from the coefficients.</b> If the roots are {m:alpha} and {m:beta}, then {m:(x-alpha)*(x-beta)=x^2-(alpha+beta)*x+alpha*beta}. Matching the coefficients gives the sum and the product.</li>
+      <li><b>Why symmetric expressions work.</b> An expression that does not change when the roots swap can be rebuilt from the sum and product, because those are the building blocks that also do not change.</li>
+      <li><b>Why scaling squares the product.</b> A product of two roots has the factor {m:k} once for each root.</li>
+      <li><b>Why a cubic needs three facts.</b> Three roots give a sum, a sum of pairs and a product, and the cubic is {m:x^3-(sum)*x^2+(pairs)*x-(product)}.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Forgetting that the sum of the roots is minus the coefficient of {m:x}, and keeping the sign.</li>
+      <li>Not dividing by the leading coefficient first when it is not 1.</li>
+      <li>Writing {m:alpha^2+beta^2} with a plus sign on the cross term.</li>
+      <li>Scaling the product by {m:k} instead of {m:k^2}.</li>
+      <li>Forgetting the last term (the 1) when expanding {m:(alpha+1)*(beta+1)*(gamma+1)}.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="step-polynomial-roots">
+      <li><label><input type="checkbox"> read the sum and product of the roots from the coefficients</label></li>
+      <li><label><input type="checkbox"> write {m:alpha^2+beta^2} and {m:alpha^3+beta^3} using the sum and product</label></li>
+      <li><label><input type="checkbox"> build a new quadratic whose roots are shifted, scaled or squared</label></li>
+      <li><label><input type="checkbox"> use the sum, the sum of pairs and the product of the roots of a cubic</label></li>
+      <li><label><input type="checkbox"> build a polynomial from its roots, with the signs right</label></li>
+      <li><label><input type="checkbox"> say why the roots never needed to be found</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the map</a></p>
+  </div>
+</section>
+</main>
