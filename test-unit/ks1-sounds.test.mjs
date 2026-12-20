@@ -44,7 +44,7 @@ test('nothing plays before the child has acted, and the sound is woken inside th
   assert.equal(FakeContext.made, 1);
 });
 
-test('the Chimes switch mutes everything and is remembered under the KS1 key', () => {
+test('the Play switch mutes everything and is remembered under the KS1 key', () => {
   const storage = memoryStorage();
   FakeContext.made = 0;
   const player = createSoundPlayer({ storage, AudioContextClass: FakeContext });
@@ -83,7 +83,7 @@ test('a browser with no audio, or broken storage, is survived', () => {
 
 test('the switch says the same in words for the eye and the screen reader', () => {
   assert.match(soundSwitchWords(false).label, /on/);
-  assert.match(soundSwitchWords(true).label, /Chimes: off/);
+  assert.match(soundSwitchWords(true).label, /Play: off/);
   assert.match(soundSwitchWords(true).announcement, /voice is not changed/);
 });
 
@@ -111,9 +111,9 @@ test('initSounds adds a switch, plays nothing on load and listens for the first 
   click();
   assert.equal(storage.store.get(SOUND_KEY), 'off');
   assert.equal(button.attrs['aria-pressed'], 'false');
-  assert.match(live.textContent, /Chimes are off/);
+  assert.match(live.textContent, /Play is off/);
   click();
-  assert.match(live.textContent, /Chimes are on/);
+  assert.match(live.textContent, /Play is on/);
   assert.equal(FakeContext.made, 0);
   player.noteGesture();
   docEvent('ks1-effect', 'right');
