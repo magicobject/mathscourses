@@ -7,9 +7,10 @@ export const QTEXT_MAX_WORDS = 12;
 
 export const BANNED_WORDS = ['just', 'simply', 'easy', 'easily', 'obviously', 'clearly'];
 
-/** Words in a line as a reader sees them: letters (with inner apostrophes), numerals counted as words. */
+/** Words in a line as a reader sees them: letters (with inner apostrophes), numerals counted as words. A numeral with an s
+ *  ("2s", "5s", as in counting in 5s) is one numeral word. */
 export function wordsOf(text) {
-  return String(text).toLowerCase().match(/[a-z]+(?:'[a-z]+)*|\d+/g) ?? [];
+  return String(text).toLowerCase().match(/[a-z]+(?:'[a-z]+)*|\d+s?\b|\d+/g) ?? [];
 }
 
 /** Splits into sentences the way the Listen button does (book-speech.mjs `splitSentences`). */
@@ -20,7 +21,7 @@ export function sentencesOf(text) {
 /** The cast's names are always allowed (docs/ks1-word-list.md rule 2). */
 export const CAST_NAMES = ['pip', 'dot', 'duck', 'captain', 'count'];
 
-const isNumeral = (word) => /^\d+$/.test(word);
+const isNumeral = (word) => /^\d+s?$/.test(word);
 
 /** A listed word, or its plain plural ("bird", "birds"; "box", "boxes"). */
 const isListed = (word, allowedWords) => CAST_NAMES.includes(word) || allowedWords.has(word) || (word.endsWith('s') && allowedWords.has(word.slice(0, -1))) || (word.endsWith('es') && allowedWords.has(word.slice(0, -2)));
@@ -41,7 +42,7 @@ export function lintLine(text, { kind = 'spoken', year, allowedWords }) {
     for (const word of words) {
       if (BANNED_WORDS.includes(word)) problems.push(`"${word}" is not allowed ("${sentence}")`);
       else if (isNumeral(word)) {
-        if (Number(word) > numeralMax) problems.push(`the number ${word} is beyond Year ${year} ("${sentence}")`);
+        if (parseInt(word, 10) > numeralMax) problems.push(`the number ${word} is beyond Year ${year} ("${sentence}")`);
       } else if (!isListed(word, allowedWords)) problems.push(`"${word}" is not in the word list ("${sentence}")`);
     }
   }
