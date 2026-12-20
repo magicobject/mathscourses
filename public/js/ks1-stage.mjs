@@ -1,0 +1,114 @@
+// The KS1 stage (docs/ks1-design.md section 4): a mission page shown one step at a time, with a path of stars.
+// The page is an ordinary scrolling page first; this only hides the steps that are not current. With scripts off,
+// or with "Show the whole page" chosen, every step is on show. Where the child got to is kept in this browser's
+// localStorage only (key mc-ks1-stage-v1). Nothing is sent anywhere.
+
+export const STAGE_KEY = 'mc-ks1-stage-v1';
+export const PLAIN_KEY = 'mc-ks1-plain-v1';
+
+/** Keeps a step number inside 0 .. count - 1; anything that is not a whole number becomes the first step. */
+export function clampStep(index, count) {
+  if (!Number.isInteger(index) || count < 1) return 0;
+  return Math.min(Math.max(index, 0), count - 1);
+}
+
+/** For the star path: steps before the current one are done, the current one is "now", the rest are still to do. */
+export function starStates(index, count) {
+  return Array.from({ length: count }, (_, step) => (step < index ? 'done' : step === index ? 'now' : 'todo'));
+}
+
+/** The words for the star path's screen-reader text and the live message. */
+export function stepWords(index, count, label) {
+  return `Step ${index + 1} of ${count}: ${label}`;
+}
+
+export const STATE_WORDS = { done: 'done', now: 'you are here', todo: 'still to do' };
+
+/** @param {Storage} storage @param {string} pageId */
+export function readStep(storage, pageId) {
+  try { return Number(JSON.parse(storage.getItem(STAGE_KEY) ?? '{}')[pageId]); } catch { return 0; }
+}
+
+/** @param {Storage} storage @param {string} pageId @param {number} index */
+export function saveStep(storage, pageId, index) {
+  try {
+    const all = JSON.parse(storage.getItem(STAGE_KEY) ?? '{}');
+    storage.setItem(STAGE_KEY, JSON.stringify({ ...all, [pageId]: index }));
+  } catch { /* storage may be unavailable */ }
+}
+
+const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="12,2 15,9 22,9.5 16.5,14 18.5,21.5 12,17.5 5.5,21.5 7.5,14 2,9.5 9,9"/></svg>';
+
+/** Builds the stage around the steps of `main`. Returns a small handle so a test can drive it. */
+export function initStage(doc, storage) {
+  const main = doc.querySelector('main[data-ks1-stage]');
+  if (!main) return null;
+  const steps = [...main.querySelectorAll(':scope > section.ks1-step')];
+  if (steps.length < 2) return null;
+  const pageId = main.dataset.topic ?? 'page';
+
+  const bar = main.querySelector('.ks1-stage-bar');
+  const path = doc.createElement('ol');
+  path.className = 'ks1-stars';
+  path.setAttribute('aria-label', 'Your path of stars');
+  const stars = steps.map(() => {
+    const item = doc.createElement('li');
+    item.className = 'ks1-star';
+    item.innerHTML = `${STAR}<span class="ks1-visually-hidden"></span>`;
+    path.append(item);
+    return item;
+  });
+  const status = doc.createElement('p');
+  status.className = 'ks1-visually-hidden';
+  status.setAttribute('role', 'status');
+  const back = doc.createElement('button');
+  back.type = 'button'; back.className = 'ks1-nav ks1-nav-back'; back.textContent = 'Back';
+  const next = doc.createElement('button');
+  next.type = 'button'; next.className = 'ks1-nav ks1-nav-next'; next.textContent = 'Next';
+  const nav = doc.createElement('div');
+  nav.className = 'ks1-stage-nav';
+  nav.append(back, next);
+  const plainSwitch = doc.createElement('button');
+  plainSwitch.type = 'button'; plainSwitch.className = 'ks1-switch ks1-plain-switch';
+  bar.append(plainSwitch);
+  bar.after(path, status);
+  main.append(nav);
+
+  let current = clampStep(readStep(storage, pageId), steps.length);
+  let plain = false;
+  try { plain = storage.getItem(PLAIN_KEY) === 'on'; } catch { /* ignore */ }
+
+  const render = (moveFocus) => {
+    main.classList.toggle('ks1-stage-on', !plain);
+    steps.forEach((step, index) => { step.hidden = !plain && index !== current; });
+    const states = starStates(current, steps.length);
+    stars.forEach((star, index) => {
+      star.dataset.state = states[index];
+      star.querySelector('span').textContent = `${steps[index].dataset.stepLabel}: ${STATE_WORDS[states[index]]}`;
+      if (states[index] === 'now') star.setAttribute('aria-current', 'step'); else star.removeAttribute('aria-current');
+    });
+    back.disabled = current === 0;
+    next.disabled = current === steps.length - 1;
+    nav.hidden = plain;
+    path.hidden = plain;
+    plainSwitch.textContent = plain ? 'Show one step at a time' : 'Show the whole page';
+    plainSwitch.setAttribute('aria-pressed', String(plain));
+    status.textContent = plain ? '' : stepWords(current, steps.length, steps[current].dataset.stepLabel);
+    if (moveFocus && !plain) {
+      const heading = steps[current].querySelector('h2');
+      if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: false }); }
+    }
+  };
+  const go = (index) => { current = clampStep(index, steps.length); saveStep(storage, pageId, current); render(true); };
+  back.addEventListener('click', () => go(current - 1));
+  next.addEventListener('click', () => go(current + 1));
+  plainSwitch.addEventListener('click', () => {
+    plain = !plain;
+    try { storage.setItem(PLAIN_KEY, plain ? 'on' : 'off'); } catch { /* ignore */ }
+    render(false);
+  });
+  render(false);
+  return { go, get current() { return current; } };
+}
+
+if (typeof document !== 'undefined' && typeof window !== 'undefined') initStage(document, window.localStorage);

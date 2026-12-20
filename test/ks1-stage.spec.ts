@@ -1,0 +1,80 @@
+import { test, expect } from './support/fixtures';
+import { violations } from './support/axe-violations';
+
+// The KS1 stage preview (/courses/ks1/stage-preview.html): one step at a time, a star path, Back and Next, a way back
+// to the whole page, and where the child got to kept on this device. The page is noindex and unlinked.
+const PAGE = '/courses/ks1/stage-preview.html';
+
+test('/courses/ks1/stage-preview.html: shows one step at a time and moves with Next and Back', async ({ page }) => {
+  await page.goto(PAGE);
+  const steps = page.locator('section.ks1-step');
+  const count = await steps.count();
+  expect(count).toBeGreaterThanOrEqual(4);
+  await expect(page.locator('section.ks1-step:not([hidden])')).toHaveCount(1);
+  await expect(page.getByRole('button', { name: 'Back', exact: true })).toBeDisabled();
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  await expect(page.getByRole('heading', { level: 2, name: 'Look and wonder' })).toBeFocused();
+  await expect(page.getByRole('status').filter({ hasText: 'Step 2 of' })).toHaveCount(1);
+  await expect(page.locator('.ks1-star[data-state="done"]')).toHaveCount(1);
+  await expect(page.locator('.ks1-star[aria-current="step"]')).toHaveCount(1);
+  await page.getByRole('button', { name: 'Back', exact: true }).click();
+  await expect(page.getByRole('heading', { level: 2, name: 'Pip has a ten frame' })).toBeVisible();
+});
+
+test('/courses/ks1/stage-preview.html: the question is answered inside the stage, and the step is kept after a reload', async ({ page }) => {
+  await page.goto(PAGE);
+  for (let i = 0; i < 3; i += 1) await page.getByRole('button', { name: 'Next', exact: true }).click();
+  await expect(page.getByRole('heading', { level: 2, name: 'Try it' })).toBeVisible();
+  await page.locator('.q-input').first().fill('3');
+  await page.getByRole('button', { name: /check/i }).first().click();
+  await expect(page.locator('.q').first()).toHaveClass(/q-correct/);
+  await page.reload();
+  await expect(page.getByRole('heading', { level: 2, name: 'Try it' })).toBeVisible();
+});
+
+test('/courses/ks1/stage-preview.html: "Show the whole page" shows every step, and the choice is kept', async ({ page }) => {
+  await page.goto(PAGE);
+  await page.getByRole('button', { name: 'Show the whole page' }).click();
+  await expect(page.locator('section.ks1-step:not([hidden])')).toHaveCount(await page.locator('section.ks1-step').count());
+  await expect(page.getByRole('button', { name: 'Next', exact: true })).toBeHidden();
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Show one step at a time' })).toBeVisible();
+});
+
+test('/courses/ks1/stage-preview.html: with scripts off every step is on show', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto(PAGE);
+  await expect(page.locator('section.ks1-step:not([hidden])')).toHaveCount(await page.locator('section.ks1-step').count());
+  await context.close();
+});
+
+test('/courses/ks1/stage-preview.html: controls are at least 56px, there is no sideways scroll, and axe is clean at 320px, light and dark', async ({ page }) => {
+  for (const scheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto(PAGE);
+    for (let step = 0; step < 5; step += 1) {
+      expect(await violations(page), `${scheme} step ${step}`).toEqual([]);
+      for (const name of ['Next', 'Back']) {
+        const box = await page.getByRole('button', { name, exact: true }).boundingBox();
+        expect(box!.height, `${name} height`).toBeGreaterThanOrEqual(56);
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), `${scheme}: no sideways scroll`).toBeLessThanOrEqual(320);
+      const next = page.getByRole('button', { name: 'Next', exact: true });
+      if (await next.isDisabled()) break;
+      await next.click();
+    }
+    await page.evaluate(() => localStorage.clear());
+  }
+});
+
+test('/courses/ks1/stage-preview.html: is noindex, is not in the sitemap and makes no request to another site', async ({ page, request }) => {
+  const outside: string[] = [];
+  page.on('request', (r) => { if (/^https?:/.test(r.url()) && !/localhost|127\.0\.0\.1/.test(r.url())) outside.push(r.url()); });
+  await page.goto(PAGE);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+  expect(outside).toEqual([]);
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  expect(sitemap).not.toContain('stage-preview');
+});

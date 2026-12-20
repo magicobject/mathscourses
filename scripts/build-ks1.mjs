@@ -12,6 +12,8 @@ import { STRANDS, YEARS, loadMissions } from '../src/book/ks1/load.mjs';
 import { buildGraph } from './book-lib.mjs';
 import { writeBookPages, writeSearchIndex } from './book-build-lib.mjs';
 import { loadShell } from './page-shell.mjs';
+import { readFileSync } from 'node:fs';
+import { tenFrameSvg } from '../src/book/ks1/preview/figures.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const BOOK = 'ks1';
@@ -63,6 +65,14 @@ function renderHub() {
 </main>`;
 }
 
+// The stage preview (plan phase 0 prototype): one hand-written page in src/book/ks1/preview/ that shows how a mission will
+// look. noindex, unlinked, not a mission. {ten-frame:N} becomes a picture drawn from the number N.
+function renderStagePreview() {
+  let figureNumber = 0;
+  return readFileSync(join(root, 'src/book/ks1/preview/stage-preview.html'), 'utf8').trimEnd()
+    .replace(/\{ten-frame:(\d+)\}/g, (_, count) => { figureNumber += 1; return tenFrameSvg(Number(count), `tf${figureNumber}`); });
+}
+
 const pages = [
   {
     slug: `courses/${BOOK}/index`,
@@ -71,6 +81,14 @@ const pages = [
     title: 'KS1 Maths Missions | Maths Courses',
     description: 'Maths missions for Key Stage 1 (Years 1 and 2), coming soon.',
     content: renderHub(),
+  },
+  {
+    slug: `courses/${BOOK}/stage-preview`,
+    canonicalPath: `courses/${BOOK}/stage-preview.html`,
+    robots: 'noindex, nofollow',
+    title: 'KS1 stage preview | Maths Courses',
+    description: 'A preview of how a Key Stage 1 mission will look.',
+    content: renderStagePreview(),
   },
 ];
 
@@ -85,7 +103,7 @@ const searchPages = writeBookPages({
     active: null,
     extraCss: ['css/book.css', 'css/ks1.css'],
     extraBootScripts: ['js/book-boot.js'],
-    extraModuleScripts: ['js/book.mjs', 'js/ks1-motion.mjs'],
+    extraModuleScripts: ['js/book.mjs', 'js/ks1-motion.mjs', 'js/ks1-stage.mjs'],
   },
   unitKind: 'Mission',
   unitSub: (mission) => `Year ${mission.year}`,
