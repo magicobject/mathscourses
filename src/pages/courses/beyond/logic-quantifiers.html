@@ -4,8 +4,8 @@
     <div>
       <span class="eyebrow">Logic &middot; Part 3</span>
       <h1>For all, for some, there exists</h1>
-      <p class="lead">&ldquo;For every&rdquo; and &ldquo;there is&rdquo; look like small words, but they change what a statement claims, and negating them is where marks are lost. This page trains three skills: deciding whether a statement with one of these words is true, writing and using its negation, and keeping two of them in the right order. The statements are about a small list of numbers and a number {m:k}, so each question has a whole-number answer: how many values of {m:k} make it true.</p>
-      <p class="where-use"><b>Where you will use this:</b> in the logic multiple-choice questions, which often ask for the negation of a statement, and in proofs by contradiction, where you must write down exactly what you are assuming. Do these as short daily drills.</p>
+      <p class="lead">Almost every statement in a reasoning question is a &ldquo;for all&rdquo; claim in disguise. &ldquo;If {m:n} is odd then {m:n^2-1} is a multiple of 8&rdquo; really says: for every whole number {m:n}, if {m:n} is odd then {m:n^2-1} is a multiple of 8. This page makes that hidden &ldquo;for all&rdquo; visible, shows what one example and one counterexample can and cannot do, and negates statements with &ldquo;for all&rdquo;, &ldquo;there exists&rdquo; and both together, using real numbers, functions and sequences.</p>
+      <p class="where-use"><b>Where you will use this:</b> in the questions that ask for the negation of a statement or which statement is true, and in every proof by contradiction, where the first line is the negation of what you want to prove.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
   </div>
@@ -16,6 +16,18 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Beyond A-level Course</a> <span aria-hidden="true">/</span> <span>For all, for some, there exists</span></nav>
     {page-facts}
     {/page-facts}
+    <div class="key path-box">
+      <h2>Your path on this page</h2>
+      <ul class="tick">
+        <li>Section 1 shows the hidden &ldquo;for all&rdquo; and what the set of values does to a statement. Read it even if quantifiers are familiar: the set is where questions catch people.</li>
+        <li>Section 2 is negation with one quantifier. If you can already negate &ldquo;for every x, if P(x) then Q(x)&rdquo;, do the check questions only.</li>
+        <li>Section 3, two quantifiers in a row, is the hardest part and the most tested. Take your time.</li>
+        <li>Finish with &ldquo;From drill to exam&rdquo; and the exam-style questions.</li>
+      </ul>
+      <p><b>Time:</b> 108 minutes in all (3 for the warm-up, 20 for each of 3 sections, 20 for the Flip it, Spot the mistake and Mixed review, 10 for From drill to exam and 15 for the exam-style questions). It is built to be done in short sittings; the page remembers which questions you have answered.</p>
+      <p><b>If you already know it:</b> If you get the warm-up question right, read the key ideas of sections 1 and 2 and do their Check sets at a quick pace. Do not skip section 3: the order of two quantifiers is the most tested idea here.</p>
+      <p><b>Leave with this one habit:</b> Find every &ldquo;for all&rdquo; and &ldquo;there exists&rdquo;, including the hidden ones, and keep them in order.</p>
+    </div>
   </div>
 </section>
 
@@ -23,307 +35,291 @@
   <div class="wrap narrow">
     <h2>Warm-up: what do you remember?</h2>
     <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
-    <div class="q" data-answers="6" data-mode="value">
-      <p class="qtext">How many integers {m:n} from 1 to 10 have {m:n^2>20}? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>Find the smallest {m:n} with {m:n^2>20}.</li></ol>
-      <ul class="wrong">
-        <li data-if="5">That starts at {m:n=6}. But {m:n=5} gives {m:25>20}, so it counts too.</li>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which value of {m:x} shows that &ldquo;for every real {m:x}, {m:x^2>=x}&rdquo; is false?</p>
+      <ul class="options">
+        <li data-why="2 squared is 4, which is at least 2: it agrees with the statement.">{m:x=2}</li>
+        <li data-correct>{m:x=0.5}</li>
+        <li data-why="(&minus;1) squared is 1, which is at least &minus;1: it agrees with the statement.">{m:x=-1}</li>
+        <li data-why="1 squared is 1, which is at least 1: it agrees with the statement.">{m:x=1}</li>
       </ul>
-      <div class="solution"><p>{m:4^2=16} is too small and {m:5^2=25} works, so {m:n=5} to 10: 6 numbers.</p></div>
-    </div>
-    <div class="q" data-answers="6" data-mode="value">
-      <p class="qtext">How many integers from 1 to 10 are not prime? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>The primes up to 10 are 2, 3, 5 and 7. Is 1 prime?</li></ol>
-      <ul class="wrong">
-        <li data-if="4">That is the number of primes. The question asks for the numbers that are not prime, which include 1.</li>
-      </ul>
-      <div class="solution"><p>The non-primes are 1, 4, 6, 8, 9 and 10: 6 numbers.</p></div>
+      <ol class="ladder"><li>A counterexample to &ldquo;for every {m:x}&rdquo; is one {m:x} where the claim fails. Which numbers get smaller when squared?</li></ol>
+      <div class="solution"><p>{m:0.5^2=0.25}, which is less than 0.5. One value is enough to show a &ldquo;for every&rdquo; statement is false.</p></div>
     </div>
   </div>
 </section>
 
 <section>
   <div class="wrap narrow">
-    <h2>1. For every, and there is</h2>
-    <p><b>An example first.</b> &ldquo;Every member of the team scored&rdquo; is a claim about all of them: one member who did not score makes it false. &ldquo;Some member of the team scored&rdquo; is a claim about at least one: one member who scored makes it true. These two words are {term:quantifier}s. A {term:universal-statement} says &ldquo;for every&rdquo;; an {term:existential-statement} says &ldquo;there is&rdquo;. The test for each is a search: for &ldquo;every&rdquo; you search for a counterexample, for &ldquo;there is&rdquo; you search for an example.</p>
+    <h2>1. The hidden &ldquo;for all&rdquo;</h2>
+    <p><b>An example first.</b> &ldquo;If {m:n} is odd then {m:n^2-1} is a multiple of 8&rdquo; is a claim about every whole number at once: for every whole number {m:n}, if {m:n} is odd then {m:n^2-1} is a multiple of 8. To show it is true you need an argument that covers every odd {m:n}: with {m:n=2k+1}, {m:n^2-1=4k(k+1)}, and {m:k(k+1)} is even, so {m:n^2-1} is a multiple of 8. Checking {m:n=1}, 3, 5 and 7 would show nothing for {m:n=9}.</p>
     <div class="key">
-      <p><b>Key idea:</b> a statement over a short list is decided by going through the list.</p>
+      <p><b>Key idea:</b> two kinds of statement, and what settles each.</p>
       <ul class="tick">
-        <li>&ldquo;Every value in the list has the property&rdquo; is true only if no value fails.</li>
-        <li>&ldquo;At least one value in the list has the property&rdquo; is true as soon as one value works.</li>
-        <li>With a parameter {m:k}, decide the statement for each {m:k} and count the values for which it is true.</li>
+        <li>A {term:universal-statement|universal statement}: &ldquo;for every {m:x} in the set, if P({m:x}) then Q({m:x})&rdquo;. True: a proof that covers every {m:x}. False: one counterexample.</li>
+        <li>An {term:existential-statement|existential statement}: &ldquo;there exists an {m:x} in the set with P({m:x})&rdquo;. True: one example. False: a proof that no {m:x} works, which is a universal statement.</li>
+        <li>The set matters. &ldquo;For every real {m:x}&rdquo;, &ldquo;for every integer {m:x}&rdquo; and &ldquo;for every positive {m:x}&rdquo; are different claims.</li>
+        <li>The words vary: for all, for every, for each, whenever, any, all; there exists, there is, for some, at least one. Watch &ldquo;any&rdquo;: in &ldquo;any {m:x} satisfies &hellip;&rdquo; it means every, but in &ldquo;if any {m:x} satisfies &hellip;&rdquo; or &ldquo;is there any {m:x} &hellip;?&rdquo; it means some.</li>
       </ul>
     </div>
     <div class="worked">
-      <h3>Worked example: every</h3>
-      <p>For how many integers {m:k} from 1 to 12 is it true that each of 4, 8 and 12 is a multiple of {m:k}?</p>
-      <ol class="steps"><li>{m:k} must divide 4, 8 and 12, so it must divide 4.</li><li>The divisors of 4 are 1, 2 and 4. Each of these divides 8 and 12 as well.</li></ol>
-      <p>So {m:k=1}, 2 or 4: 3 values.</p>
+      <h3>Worked example: the set decides</h3>
+      <p>Is &ldquo;{m:x^2>=x} for every {m:x}&rdquo; true when {m:x} runs over the real numbers? Over the integers?</p>
+      <ol class="steps"><li>Real numbers: {m:x=0.5} gives {m:0.25<0.5}. False.</li><li>Integers: if {m:x<=0} then {m:x^2>=0>=x}. If {m:x>=1}, multiplying {m:x>=1} by the positive {m:x} gives {m:x^2>=x}. Every integer is in one of the two cases. True.</li></ol>
+      <p>The same sentence is false over one set and true over another.</p>
     </div>
     <div class="worked">
-      <h3>Worked example: there is</h3>
-      <p>For how many integers {m:k} from 1 to 12 is it true that at least one of 5, 7 and 9 is greater than {m:k}?</p>
-      <ol class="steps"><li>It is enough that the largest, 9, is greater than {m:k}.</li><li>So {m:k<9}, which means {m:k=1} to 8.</li></ol>
-      <p>8 values. For &ldquo;there is&rdquo; you only need to beat the most generous number.</p>
+      <h3>Worked example: showing that nothing works</h3>
+      <p>Is &ldquo;there is a real {m:x} with {m:x^2+x+1=0}&rdquo; true?</p>
+      <ol class="steps"><li>To show it is false you must show that every real {m:x} fails.</li><li>{m:x^2+x+1=(x+frac(1,2))^2+frac(3,4)>=frac(3,4)>0} for every real {m:x}.</li></ol>
+      <p>False. Trying a few values would never have settled it.</p>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>For how many integers {m:k} from 1 to 15 is it true that each of 6, 9 and 15 is a multiple of {m:k}?</p>
-      <ol class="steps"><li>{m:k} must divide all three. The largest number that divides 6, 9 and 15 is <span class="blank" data-answers="3">___</span>.</li><li>Its divisors are 1 and 3: <span class="blank" data-answers="2">___</span> values of {m:k}.</li></ol>
-      <details class="check-line"><summary>Check my answer</summary><p>Test {m:k=2}: 6 is a multiple of 2 but 9 is not, so it fails. That is one counterexample.</p></details>
+      <p>Is &ldquo;for every positive integer {m:n}, {m:n^2+n} is even&rdquo; true?</p>
+      <ol class="steps"><li>{m:n^2+n=n(n+1)}, the product of two consecutive integers.</li><li>One of two consecutive integers is always <span class="blank" data-answers="even">___</span>, so the product is even.</li><li>So the statement is <span class="blank" data-answers="true">___</span>, for every {m:n} at once.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The argument covers every {m:n}, which is what a universal statement needs.</p></details>
     </div>
   </div>
 </section>
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: for every, and there is</h2>
-    <div class="q" data-answers="10" data-mode="value">
-      <p class="qtext">For how many integers {m:k} from 1 to 21 is it true that each of 2, 4 and 6, multiplied by {m:k}, is a multiple of 4? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>Check each of the three numbers, and notice what {m:k} must be for 2 times {m:k}.</li></ol>
-      <ul class="wrong">
-        <li data-if="11">That counts the odd {m:k}. For {m:k=3}, 2 times 3 is 6, which is not a multiple of 4.</li>
-        <li data-if="21">That says every {m:k} works. For {m:k=1}, 2 times 1 is 2, not a multiple of 4.</li>
+    <h2>Check your knowledge: the hidden &ldquo;for all&rdquo;</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these statements is true?</p>
+      <ul class="options">
+        <li data-why="x = &minus;2 gives &minus;8, which is less than &minus;2.">For every real {m:x}, {m:x^3>=x}</li>
+        <li data-correct>There is a real {m:x} with {m:x^2<x}</li>
+        <li data-why="n = 0 gives 0 &gt; 0, which is false (and so does n = 1).">For every integer {m:n}, {m:n^2>n}</li>
+        <li data-why="A real square is never negative.">There is a real {m:x} with {m:x^2=-4}</li>
+        <li data-why="x = 0 gives abs(0) = 0, which is not greater than 0.">For every real {m:x}, {m:abs(x)>0}</li>
       </ul>
-      <div class="solution"><p>4 times {m:k} always works. 2 times {m:k} and 6 times {m:k} are multiples of 4 only when {m:k} is even. So {m:k=2}, 4, up to 20: 10 values.</p></div>
-    </div>
-    <div class="q" data-answers="24" data-mode="value">
-      <p class="qtext">For how many integers {m:k} from 1 to 40 is it true that at least one of 1, 4, 9, 16 and 25 is greater than {m:k}? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>It is enough that 25 is greater than {m:k}.</li></ol>
-      <ul class="wrong">
-        <li data-if="25">That includes {m:k=25}. None of the numbers is greater than 25, so {m:k=25} fails.</li>
-        <li data-if="40">That says every {m:k} works. For {m:k=30}, none of the five numbers is greater than 30.</li>
-      </ul>
-      <div class="solution"><p>True when {m:k<25}, so {m:k=1} to 24: 24 values.</p></div>
-    </div>
-    <div class="q" data-answers="2" data-mode="value">
-      <p class="qtext">For how many integers {m:k} from 1 to 12 is it true that each of 3, 6 and 9 is a multiple of {m:k}? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>{m:k} must divide all three, so it must divide 3.</li></ol>
-      <ul class="wrong">
-        <li data-if="1">That counts only {m:k=1}. The number {m:k=3} also divides 3, 6 and 9.</li>
-        <li data-if="3">That counts the divisors of 9, which are 1, 3 and 9. But 9 does not divide 3 or 6.</li>
-      </ul>
-      <div class="solution"><p>The divisors of 3 are 1 and 3, and both divide 6 and 9. So 2 values.</p></div>
-    </div>
-    <div class="q" data-answers="8" data-mode="value">
-      <p class="qtext">For how many integers {m:k} from 1 to 12 is it true that at least one of 4, 6, 9 and 10 is a multiple of {m:k}? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>List the divisors of each number and combine them.</li></ol>
-      <ul class="wrong">
-        <li data-if="12">That says every {m:k} works. For {m:k=7}, none of 4, 6, 9 and 10 is a multiple of 7.</li>
-        <li data-if="1">That is the &ldquo;every&rdquo; version. Here one number is enough.</li>
-      </ul>
-      <div class="solution"><p>Divisors of 4: 1, 2, 4. Of 6: 1, 2, 3, 6. Of 9: 1, 3, 9. Of 10: 1, 2, 5, 10. Combined: 1, 2, 3, 4, 5, 6, 9, 10: 8 values.</p></div>
+      <ol class="ladder"><li>Each &ldquo;for every&rdquo; option needs only one counterexample to be false. Try 0, a negative number and a fraction.</li><li>The &ldquo;there is&rdquo; option needs only one example. Try {m:x=0.5}.</li></ol>
+      <div class="solution"><p>{m:x=0.5} gives {m:0.25<0.5}, so &ldquo;there is a real {m:x} with {m:x^2<x}&rdquo; is true. Each other option has a counterexample or no example.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which single number shows that &ldquo;every one of 2, 4, 6 and 8 is a multiple of 4&rdquo; is false?</p>
+      <p class="qtext">Statement: &ldquo;for every positive integer {m:n}, {m:n^2+n+41} is prime&rdquo;. Which of these shows that it is false?</p>
       <ul class="options">
-        <li data-correct>2, because it is not a multiple of 4</li>
-        <li data-why="4 is a multiple of 4, so it supports the statement. A counterexample must fail the property.">4, because it is the first multiple of 4</li>
-        <li data-why="8 is a multiple of 4, so it supports the statement. A counterexample must fail the property.">8, because it is the largest</li>
+        <li data-correct>{m:n=40}, because {m:40^2+40+41=1681=41^2}</li>
+        <li data-why="An example that works supports the statement; it cannot show it is false.">{m:n=1}, because {m:1+1+41=43} is prime</li>
+        <li data-why="Checking 39 values does not cover every positive integer, and in any case it would support the statement, not disprove it.">Checking {m:n=1} to 39, which all give primes</li>
+        <li data-why="One counterexample is enough to show a &ldquo;for every&rdquo; statement is false.">Nothing short of checking every {m:n}</li>
       </ul>
-      <ol class="ladder"><li>A counterexample is a value that fails the property.</li></ol>
-      <div class="solution"><p>The numbers 2 and 6 fail. One failure is enough to make a &ldquo;for every&rdquo; statement false.</p></div>
+      <ol class="ladder"><li>What disproves a &ldquo;for every&rdquo; statement?</li><li>Look for an {m:n} that makes {m:n^2+n+41} factorise. Try {m:n=40}: {m:40^2+40=40*41}.</li></ol>
+      <div class="solution"><p>{m:40^2+40+41=40*41+41=41*41}, which is not prime. One counterexample is enough.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For which set is &ldquo;for every {m:x} in the set, {m:x^2<=x}&rdquo; true?</p>
+      <ul class="options">
+        <li data-correct>The real numbers {m:x} with {m:0<=x<=1}</li>
+        <li data-why="x = 2 is positive and 4 is greater than 2.">The positive real numbers</li>
+        <li data-why="x = 2 is an integer and 4 is greater than 2.">The integers</li>
+        <li data-why="x = &minus;1 is less than 1, but 1 is greater than &minus;1.">The real numbers {m:x} with {m:x<1}</li>
+        <li data-why="x = 2 is in the set and 4 is greater than 2.">The numbers 0, 1 and 2</li>
+      </ul>
+      <ol class="ladder"><li>{m:x^2<=x} means {m:x(x-1)<=0}. For which {m:x} is that true?</li></ol>
+      <div class="solution"><p>{m:x(x-1)<=0} exactly when {m:0<=x<=1}. Every other set contains a value outside that interval.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">To show that &ldquo;there is a real {m:x} with {m:f(x)=0}&rdquo; is false, what do you need?</p>
+      <ul class="options">
+        <li data-correct>A proof that {m:f(x) != 0} for every real {m:x}</li>
+        <li data-why="One value with f(x) not 0 says nothing about the other values.">One real {m:x} with {m:f(x) != 0}</li>
+        <li data-why="Many values still leave others unchecked.">Many values of {m:x} with {m:f(x) != 0}</li>
+        <li data-why="This shows the statement is true, not false.">One real {m:x} with {m:f(x)=0}</li>
+      </ul>
+      <ol class="ladder"><li>The negation of &ldquo;there is an {m:x} with P({m:x})&rdquo; is &ldquo;for every {m:x}, not P({m:x})&rdquo;. What proves that?</li></ol>
+      <div class="solution"><p>An existential statement is false exactly when every value fails, and that needs an argument covering every real {m:x}.</p></div>
     </div>
   </div>
 </section>
 
 <section>
   <div class="wrap narrow">
-    <h2>2. Negating a statement</h2>
-    <p><b>An example first.</b> The negation of &ldquo;every member scored&rdquo; is not &ldquo;no member scored&rdquo;. It is &ldquo;some member did not score&rdquo;. The negation of &ldquo;some member scored&rdquo; is &ldquo;every member did not score&rdquo;: no one scored. Negating swaps the quantifier and negates what is said about each value. That is the same idea as the negation of &ldquo;and&rdquo; and &ldquo;or&rdquo;, applied to a list that may be long.</p>
+    <h2>2. Negating one quantifier</h2>
+    <p><b>An example first.</b> &ldquo;Every real {m:x} with {m:x>1} has {m:x^3>x}&rdquo; would be false if there were a real {m:x} with {m:x>1} and {m:x^3<=x}. That sentence is its {term:negation}: &ldquo;for every&rdquo; became &ldquo;there is&rdquo;, the condition {m:x>1} stayed, and only the conclusion was negated.</p>
     <div class="key">
-      <p><b>Key idea:</b> to negate, swap &ldquo;every&rdquo; for &ldquo;some&rdquo;, and &ldquo;some&rdquo; for &ldquo;every&rdquo;, and negate the property.</p>
+      <p><b>Key idea:</b> swap the quantifier, then negate what follows it.</p>
       <ul class="tick">
-        <li>Not (every value has P) is: some value does not have P.</li>
-        <li>Not (some value has P) is: every value does not have P.</li>
-        <li>Not (for every n, if P then Q) is: for some n, P holds and Q fails.</li>
-        <li>A statement and its negation are never both true, and never both false.</li>
+        <li>Not (for every {m:x}, P({m:x})) is: there is an {m:x} with not P({m:x}).</li>
+        <li>Not (there is an {m:x} with P({m:x})) is: for every {m:x}, not P({m:x}).</li>
+        <li>Not (for every {m:x}, if P({m:x}) then Q({m:x})) is: there is an {m:x} with P({m:x}) and not Q({m:x}). The condition stays; the conclusion is negated.</li>
+        <li>The set does not change: the negation of a claim about real numbers is a claim about real numbers.</li>
+        <li>Negating an inequality: not {m:a<b} is {m:a>=b}; not {m:a>b} is {m:a<=b}.</li>
+        <li>Counting words: not (at least one {m:x} has P) is: no {m:x} has P. Not (at most one {m:x} has P) is: at least two do. Not (exactly one {m:x} has P) is: none do, or two or more do.</li>
+        <li>&ldquo;Every X is Y&rdquo; is true when there is no X at all: a counterexample would have to be an X, and there is none. Such a statement is called vacuously true.</li>
       </ul>
     </div>
     <div class="worked">
-      <h3>Worked example: negating &ldquo;every&rdquo;</h3>
-      <p>For how many integers {m:k} from 1 to 15 is it false that every one of 3, 5 and 7, plus {m:k}, is even?</p>
-      <ol class="steps"><li>The statement is true when each of 3, 5 and 7 plus {m:k} is even, which needs {m:k} odd.</li><li>The odd {m:k} from 1 to 15 are 1, 3, &hellip;, 15: 8 values, so it is true for 8 values.</li></ol>
-      <p>It is false for the other {m:15-8=7} values, the even ones.</p>
-    </div>
-    <div class="worked">
-      <h3>Worked example: negating &ldquo;there is&rdquo;</h3>
-      <p>For how many integers {m:k} from 1 to 15 is it false that at least one of 1, 2 and 3, squared, is greater than {m:k}?</p>
-      <ol class="steps"><li>The squares are 1, 4 and 9. At least one is greater than {m:k} exactly when 9 is, so when {m:k<9}.</li><li>The negation says every square is at most {m:k}, which means {m:k>=9}.</li></ol>
-      <p>{m:k=9} to 15: 7 values.</p>
+      <h3>Worked example: a condition inside</h3>
+      <p>Negate &ldquo;every positive integer {m:n} that is a multiple of 6 and of 4 is a multiple of 24&rdquo;, and decide which is true.</p>
+      <ol class="steps"><li>As a universal statement: for every positive integer {m:n}, if {m:n} is a multiple of 6 and of 4 then {m:n} is a multiple of 24.</li><li>Negation: there is a positive integer {m:n} that is a multiple of 6 and of 4 and is not a multiple of 24.</li><li>{m:n=12} is an example, so the negation is true and the statement is false.</li></ol>
+      <p>A multiple of 6 and of 4 is a multiple of 12, the lowest common multiple, not of {m:6*4}.</p>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>For how many integers {m:k} from 1 to 8 is it false that each of 4, 6 and 8 is a multiple of {m:k}?</p>
-      <ol class="steps"><li>The statement is true when {m:k} divides 4, 6 and 8, so it divides 2: the number of such {m:k} is <span class="blank" data-answers="2">___</span>.</li><li>So it is false for 8 minus 2 is <span class="blank" data-answers="6">___</span> values.</li></ol>
-      <details class="check-line"><summary>Check my answer</summary><p>For {m:k=4}: 6 is not a multiple of 4, so the statement fails, and the negation holds for 4.</p></details>
+      <p>Negate &ldquo;for every real {m:x}, {m:f(x)<10}&rdquo;.</p>
+      <ol class="steps"><li>&ldquo;For every real {m:x}&rdquo; becomes &ldquo;there <span class="blank" data-answers="is;exists">___</span> a real {m:x}&rdquo;.</li><li>{m:f(x)<10} becomes {m:f(x)>=} <span class="blank" data-answers="10">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>There is a real {m:x} with {m:f(x)>=10}. The opposite of &ldquo;less than&rdquo; is &ldquo;greater than or equal to&rdquo;, not &ldquo;greater than&rdquo;.</p></details>
     </div>
   </div>
 </section>
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: negating</h2>
-    <div class="q" data-answers="5" data-mode="value">
-      <p class="qtext">For how many integers {m:k} from 1 to 11 is it false that each of the numbers 2, 3 and 5 is less than {m:k}? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>The negation: at least one of 2, 3 and 5 is not less than {m:k}.</li></ol>
-      <ul class="wrong">
-        <li data-if="6">That is the number of {m:k} for which the statement is true ({m:k=6} to 11). The question asks for where it is false.</li>
+    <h2>Check your knowledge: negating one quantifier</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which is the negation of &ldquo;for every real {m:x}, {m:x^2+1>2x}&rdquo;?</p>
+      <ul class="options">
+        <li data-correct>There is a real {m:x} with {m:x^2+1<=2x}</li>
+        <li data-why="This keeps &ldquo;for every&rdquo;. It is false (x = 0), and so is the original (x = 1), so it is not the negation.">For every real {m:x}, {m:x^2+1<=2x}</li>
+        <li data-why="The opposite of &gt; is &le;, not &lt;. At x = 1 the original fails but x squared + 1 = 2x, not less.">There is a real {m:x} with {m:x^2+1<2x}</li>
+        <li data-why="This only swaps the quantifier and leaves the inequality alone. It is true together with the original whenever the original is true.">There is a real {m:x} with {m:x^2+1>2x}</li>
+        <li data-why="This keeps &ldquo;for every&rdquo; and uses the wrong opposite of &gt;.">For every real {m:x}, {m:x^2+1<2x}</li>
       </ul>
-      <div class="solution"><p>The statement is true when 5 is less than {m:k}, so for {m:k=6} to 11. It is false for {m:k=1} to 5: 5 values.</p></div>
-    </div>
-    <div class="q" data-answers="6" data-mode="value">
-      <p class="qtext">For how many integers {m:k} from 1 to 10 is it false that at least one of 2, 3 and 5 is a multiple of {m:k}? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>Find where the statement is true, then take the others.</li></ol>
-      <ul class="wrong">
-        <li data-if="4">That is the number of {m:k} for which the statement is true: 1, 2, 3 and 5. The question asks for where it is false.</li>
-      </ul>
-      <div class="solution"><p>True for {m:k=1}, 2, 3 and 5. False for 4, 6, 7, 8, 9 and 10: 6 values.</p></div>
-    </div>
-    <div class="q" data-answers="12" data-mode="value">
-      <p class="qtext">For how many integers {m:k} from 1 to 14 is it false that, for every {m:n} from 1 to 6, {m:n+k} is not a multiple of 7? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>The negation: for some {m:n} from 1 to 6, {m:n+k} is a multiple of 7.</li></ol>
-      <ul class="wrong">
-        <li data-if="2">That is the number of {m:k} for which the statement is true ({m:k=7} and 14). The question asks for where it is false.</li>
-      </ul>
-      <div class="solution"><p>The statement holds only when {m:k} is a multiple of 7, which is 7 and 14. For the other 12 values some {m:n} makes {m:n+k} a multiple of 7.</p></div>
-    </div>
-    <div class="q" data-answers="9" data-mode="value">
-      <p class="qtext">For how many integers {m:k} from 1 to 12 is it false that each of 3, 6 and 9 is less than {m:k}? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>The negation: at least one is not less than {m:k}.</li></ol>
-      <ul class="wrong">
-        <li data-if="3">That is the number of {m:k} for which the statement is true (10, 11 and 12). The question asks for where it is false.</li>
-        <li data-if="8">That leaves out {m:k=9}. At {m:k=9} the number 9 is not less than 9, so the statement is false there.</li>
-      </ul>
-      <div class="solution"><p>True only when 9 is less than {m:k}, so {m:k=10}, 11, 12. False for {m:k=1} to 9: 9 values.</p></div>
+      <ol class="ladder"><li>Swap &ldquo;for every&rdquo; for &ldquo;there is&rdquo;, then negate {m:x^2+1>2x}.</li></ol>
+      <div class="solution"><p>There is a real {m:x} with {m:x^2+1<=2x}. It is true: {m:x=1} gives {m:2<=2}, since {m:x^2+1-2x=(x-1)^2}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which statement is the negation of &ldquo;every prime is odd&rdquo;?</p>
+      <p class="qtext">Which is the negation of &ldquo;there is a positive integer {m:n} such that {m:n^2+1} is a multiple of 3&rdquo;?</p>
       <ul class="options">
-        <li data-correct>Some prime is even</li>
-        <li data-why="This says no prime is odd. That is much stronger than needed: it is false because 3 is an odd prime. A negation only needs one counterexample.">No prime is odd</li>
-        <li data-why="This says every prime is even, which is false, and it is not the negation: the negation of a statement with every is a statement with some.">Every prime is even</li>
+        <li data-correct>For every positive integer {m:n}, {m:n^2+1} is not a multiple of 3</li>
+        <li data-why="This keeps &ldquo;there is&rdquo;. Both it and the original could be true at once.">There is a positive integer {m:n} such that {m:n^2+1} is not a multiple of 3</li>
+        <li data-why="This swaps the quantifier but forgets to negate the rest.">For every positive integer {m:n}, {m:n^2+1} is a multiple of 3</li>
+        <li data-why="This changes the expression, not the claim about it.">There is a positive integer {m:n} such that {m:n^2-1} is a multiple of 3</li>
       </ul>
-      <ol class="ladder"><li>One failure of &ldquo;every prime is odd&rdquo; is enough.</li></ol>
-      <div class="solution"><p>The negation of &ldquo;every prime is odd&rdquo; is &ldquo;some prime is not odd&rdquo;, that is, even. It is true, because 2 is a prime.</p></div>
+      <ol class="ladder"><li>Not (there is an {m:n} with P) is: for every {m:n}, not P.</li></ol>
+      <div class="solution"><p>For every positive integer {m:n}, {m:n^2+1} is not a multiple of 3. (It is true: a square leaves remainder 0 or 1 on division by 3, so {m:n^2+1} leaves 1 or 2.)</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which is the negation of &ldquo;every prime {m:p} greater than 2 has {m:p^2} leaving remainder 1 on division by 8&rdquo;?</p>
+      <ul class="options">
+        <li data-correct>Some prime {m:p} greater than 2 has {m:p^2} not leaving remainder 1 on division by 8</li>
+        <li data-why="This drops the condition &ldquo;greater than 2&rdquo;. p = 2 makes it true while the original is also true, so it is not the negation.">Some prime {m:p} has {m:p^2} not leaving remainder 1 on division by 8</li>
+        <li data-why="This keeps &ldquo;every&rdquo;. It is far stronger than needed.">Every prime {m:p} greater than 2 has {m:p^2} not leaving remainder 1 on division by 8</li>
+        <li data-why="This negates the condition instead of the conclusion. It is about p = 2 and composite numbers.">Some number {m:p} that is not a prime greater than 2 has {m:p^2} leaving remainder 1</li>
+      </ul>
+      <ol class="ladder"><li>Write it as &ldquo;for every {m:p}, if {m:p} is a prime greater than 2 then &hellip;&rdquo;. Which part stays, and which part is negated?</li></ol>
+      <div class="solution"><p>The condition stays and the conclusion is negated: some prime greater than 2 has {m:p^2} not leaving remainder 1 on division by 8. (The original is true: every odd square leaves remainder 1.)</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which is the negation of &ldquo;exactly one real {m:x} has {m:g(x)=0}&rdquo;?</p>
+      <ul class="options">
+        <li data-correct>No real {m:x} has {m:g(x)=0}, or at least two do</li>
+        <li data-why="This leaves out the case of two or more solutions, which also makes &lsquo;exactly one&rsquo; false.">No real {m:x} has {m:g(x)=0}</li>
+        <li data-why="This leaves out the case of no solution at all, which also makes &lsquo;exactly one&rsquo; false.">At least two real values of {m:x} have {m:g(x)=0}</li>
+        <li data-why="This is about where g is not zero, a different claim. With g(x) = x squared &minus; 1, it is false and so is the original, so it is not the negation.">Exactly one real {m:x} has {m:g(x) != 0}</li>
+        <li data-why="That is one way for &lsquo;exactly one&rsquo; to fail, but not the only one: g could have no zero, or two.">Every real {m:x} has {m:g(x)=0}</li>
+      </ul>
+      <ol class="ladder"><li>&ldquo;Exactly one&rdquo; is &ldquo;at least one and at most one&rdquo;. How can that fail?</li><li>It fails with none, and it fails with two or more.</li></ol>
+      <div class="solution"><p>&ldquo;Exactly one&rdquo; fails in two ways: no solution, or two or more. The negation names both: no real {m:x} has {m:g(x)=0}, or at least two do.</p></div>
     </div>
   </div>
 </section>
 
 <section>
   <div class="wrap narrow">
-    <h2>3. The order of the words</h2>
-    <p><b>An example first.</b> &ldquo;Everyone has a mother&rdquo; is true: for each person there is a mother, who can be different for each. &ldquo;Someone is the mother of everyone&rdquo; is false: it needs one person who is everybody&rsquo;s mother. The same words in the other order say a different thing. In &ldquo;for every n there is an m&rdquo;, the choice of {m:m} may depend on {m:n}. In &ldquo;there is an m such that for every n&rdquo;, one {m:m} must serve all of them. The second is the stronger statement.</p>
+    <h2>3. Two quantifiers: the order matters</h2>
+    <p><b>An example first.</b> &ldquo;For every whole number {m:n} there is a whole number {m:m} with {m:m>n}&rdquo; is true: given {m:n}, take {m:m=n+1}. &ldquo;There is a whole number {m:m} such that for every whole number {m:n}, {m:m>n}&rdquo; is false: it claims one {m:m} beats every {m:n}, including {m:n=m}. Same words, different order, different claim.</p>
     <div class="key">
-      <p><b>Key idea:</b> read the quantifiers left to right, and fix the first value before you choose the second.</p>
+      <p><b>Key idea:</b> read the quantifiers left to right, as a game.</p>
       <ul class="tick">
-        <li>&ldquo;For every n there is an m&rdquo;: pick each {m:n} in turn and look for an {m:m} for it.</li>
-        <li>&ldquo;There is an m such that for every n&rdquo;: look for one {m:m} that works for all {m:n} at once.</li>
-        <li>If the second holds then so does the first, but not the other way round.</li>
+        <li>&ldquo;For every {m:x} there is a {m:y}&rdquo;: {m:y} is chosen after {m:x}, so it may depend on {m:x}.</li>
+        <li>&ldquo;There is a {m:y} such that for every {m:x}&rdquo;: one {m:y} must work for every {m:x} at once. This is the stronger claim: &ldquo;there is a {m:y} such that for every {m:x}, P&rdquo; implies &ldquo;for every {m:x} there is a {m:y} with P&rdquo; (use the same {m:y} each time), but not the reverse.</li>
+        <li>To negate, swap every quantifier and negate the end: not (for every {m:x} there is a {m:y} with P) is: there is an {m:x} such that for every {m:y}, not P.</li>
+        <li>Common uses: &ldquo;f is bounded above&rdquo; is &ldquo;there is an {m:M} such that for every {m:x}, {m:f(x)<=M}&rdquo;; &ldquo;f takes every real value&rdquo; is &ldquo;for every {m:y} there is an {m:x} with {m:f(x)=y}&rdquo;.</li>
       </ul>
     </div>
     <div class="worked">
-      <h3>Worked example: every, then there is</h3>
-      <p>For how many integers {m:k} from 1 to 10 is it true that for every {m:n} from 1 to 2 there is an {m:m} from 1 to 4 with {m:n+m=k}?</p>
-      <ol class="steps"><li>For {m:n=1} we need {m:m=k-1} in 1 to 4: {m:k} from 2 to 5.</li><li>For {m:n=2} we need {m:m=k-2} in 1 to 4: {m:k} from 3 to 6.</li></ol>
-      <p>Both: {m:k=3}, 4 or 5: 3 values.</p>
-    </div>
-    <div class="worked">
-      <h3>Worked example: there is, then every</h3>
-      <p>The same words in the other order: for how many {m:k} from 1 to 10 is there an {m:m} from 1 to 4 such that for every {m:n} from 1 to 2, {m:n+m=k}?</p>
-      <ol class="steps"><li>One {m:m} has to work for both {m:n=1} and {m:n=2}: {m:1+m=k} and {m:2+m=k}.</li><li>These cannot both hold, because 1 and 2 are different.</li></ol>
-      <p>0 values. Swapping the order took the count from 3 down to 0.</p>
+      <h3>Worked example: square roots</h3>
+      <p>Is &ldquo;for every real {m:x} there is a real {m:y} with {m:y^2=x}&rdquo; true? Write its negation.</p>
+      <ol class="steps"><li>For {m:x=-1}, no real {m:y} has {m:y^2=-1}. False.</li><li>Negation: there is a real {m:x} such that for every real {m:y}, {m:y^2 != x}. The example {m:x=-1} shows it is true.</li></ol>
+      <p>Over the non-negative reals the original would be true: given {m:x>=0}, take {m:y=sqrt(x)}.</p>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>For how many integers {m:k} from 1 to 10 is it true that for every {m:n} from 1 to 2 there is an {m:m} from 1 to 3 with {m:nm=k}?</p>
-      <ol class="steps"><li>For {m:n=1}, {m:m=k} must be in 1 to 3, so {m:k} is at most <span class="blank" data-answers="3">___</span>.</li><li>For {m:n=2}, {m:k} must be 2, 4 or 6; combined with {m:k} at most 3, {m:k=2}. So the count is <span class="blank" data-answers="1">___</span>.</li></ol>
-      <details class="check-line"><summary>Check my answer</summary><p>For {m:k=2}: {m:1*2=2} and {m:2*1=2}, so both {m:n} have an {m:m}.</p></details>
+      <p>Negate &ldquo;there is a real {m:M} such that for every real {m:x}, {m:f(x)<=M}&rdquo; (f is bounded above).</p>
+      <ol class="steps"><li>&ldquo;There is an {m:M}&rdquo; becomes &ldquo;for <span class="blank" data-answers="every;all;each">___</span> real {m:M}&rdquo;.</li><li>&ldquo;For every {m:x}&rdquo; becomes &ldquo;there <span class="blank" data-answers="is;exists">___</span> a real {m:x}&rdquo;.</li><li>{m:f(x)<=M} becomes {m:f(x)>M}.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>For every real {m:M} there is a real {m:x} with {m:f(x)>M}: whatever bound you name, f goes above it. That is &ldquo;f is not bounded above&rdquo;.</p></details>
     </div>
   </div>
 </section>
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: the order of the words</h2>
-    <div class="q" data-answers="3" data-mode="value">
-      <p class="qtext">For how many integers {m:k} from 1 to 12 is it true that for every {m:n} from 1 to 3 there is an {m:m} from 1 to 5 with {m:n+m=k}? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>For each {m:n}, {m:m=k-n} must be in 1 to 5.</li></ol>
-      <ul class="wrong">
-        <li data-if="0">That reads the statement as one {m:m} for all {m:n}. Here each {m:n} may use its own {m:m}.</li>
-        <li data-if="2">That uses {m:m} only up to 4. The range is 1 to 5, so {m:k=6} works too: {m:m} equal to 5, 4 and 3.</li>
+    <h2>Check your knowledge: two quantifiers</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">For real numbers, which of these statements is true?</p>
+      <ul class="options">
+        <li data-why="One y would need x + y = 0 for every x, so y = &minus;x for every x at once: impossible.">There is a {m:y} such that for every {m:x}, {m:x+y=0}</li>
+        <li data-correct>For every {m:x} there is a {m:y} with {m:x+y=0}</li>
+        <li data-why="x = 0 gives 0 times y = 0 for every y, never 1.">For every {m:x} there is a {m:y} with {m:xy=1}</li>
+        <li data-why="Whatever y you pick, x = sqrt(abs(y)) + 1 has x squared greater than y.">There is a {m:y} such that for every {m:x}, {m:y>x^2}</li>
       </ul>
-      <div class="solution"><p>{m:n=1} needs {m:k} from 2 to 6; {m:n=3} needs {m:k} from 4 to 8. Together {m:k=4}, 5, 6: 3 values.</p></div>
-    </div>
-    <div class="q" data-answers="0" data-mode="value">
-      <p class="qtext">For how many integers {m:k} from 1 to 12 is it true that there is an {m:m} from 1 to 12 such that for every {m:n} from 1 to 3, {m:nm=k}? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>One {m:m} has to work for {m:n=1}, 2 and 3 together.</li></ol>
-      <ul class="wrong">
-        <li data-if="2">That reads the statement as &ldquo;for every n there is an m&rdquo;, which holds for {m:k=6} and 12. Here one {m:m} has to serve all three {m:n}.</li>
-      </ul>
-      <div class="solution"><p>{m:1m=k} and {m:2m=k} would make {m:m=2m}, which means {m:m=0}, and 0 is not in the list. So no {m:k} works: 0.</p></div>
-    </div>
-    <div class="q" data-answers="2" data-mode="value">
-      <p class="qtext">For how many integers {m:k} from 1 to 12 is it true that for every {m:n} from 2 to 3 there is an {m:m} from 1 to 6 with {m:nm=k}? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>{m:k} must be a multiple of both 2 and 3, with {m:m} equal to {m:k} divided by {m:n}, at most 6.</li></ol>
-      <ul class="wrong">
-        <li data-if="4">That counts the multiples of 3 only. {m:k=3} fails for {m:n=2}, since {m:2m=3} has no whole-number {m:m}.</li>
-        <li data-if="6">That counts the multiples of 2 only. {m:k=2} fails for {m:n=3}, since {m:3m=2} has no whole-number {m:m}.</li>
-      </ul>
-      <div class="solution"><p>{m:k} must be a multiple of 6, so {m:k=6} or 12. Both have {m:m} at most 6: 6 gives {m:3} and 2, 12 gives 6 and 4. So 2 values.</p></div>
-    </div>
-    <div class="q" data-answers="18" data-mode="value">
-      <p class="qtext">For how many integers {m:k} from 1 to 20 is it true that there is an {m:m} from 1 to 6 such that for every {m:n} from 2 to 3, {m:nm<=k}? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>Choosing the smallest {m:m} makes it easiest.</li></ol>
-      <ul class="wrong">
-        <li data-if="20">That says every {m:k} works. For {m:k=1}, even {m:m=1} gives {m:3*1=3}, which is more than 1.</li>
-        <li data-if="17">That leaves out {m:k=3}. With {m:m=1}, the products are 2 and 3, and {m:3<=3}, so it works.</li>
-      </ul>
-      <div class="solution"><p>With {m:m=1} the products are 2 and 3, so it works when {m:k>=3}. The smaller {m:k} fail for every {m:m}. So {m:k=3} to 20: 18 values.</p></div>
+      <ol class="ladder"><li>In &ldquo;for every {m:x} there is a {m:y}&rdquo;, {m:y} may depend on {m:x}. In &ldquo;there is a {m:y} such that for every {m:x}&rdquo;, it may not.</li><li>For the second option, given {m:x}, which {m:y} works?</li></ol>
+      <div class="solution"><p>Given {m:x}, take {m:y=-x}. The other options either need one {m:y} for every {m:x}, or fail at {m:x=0}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which of these statements about real numbers is true?</p>
+      <p class="qtext">Which is the negation of &ldquo;for every real {m:e>0} there is a positive integer {m:N} with {m:frac(1,N)<e}&rdquo;?</p>
       <ul class="options">
-        <li data-correct>For every {m:x} there is a {m:y} with {m:y>x}</li>
-        <li data-why="This needs one number y bigger than every x, including itself. No such y exists.">There is a {m:y} such that for every {m:x}, {m:y>x}</li>
-        <li data-why="Taking x = y shows this fails: a number is not greater than itself.">For every {m:x} and {m:y}, {m:y>x}</li>
+        <li data-correct>There is a real {m:e>0} such that for every positive integer {m:N}, {m:frac(1,N)>=e}</li>
+        <li data-why="Only the first quantifier was swapped. Both must be swapped.">There is a real {m:e>0} and a positive integer {m:N} with {m:frac(1,N)>=e}</li>
+        <li data-why="This swaps the order of the quantifiers instead of negating them.">There is a positive integer {m:N} such that for every real {m:e>0}, {m:frac(1,N)<e}</li>
+        <li data-why="This keeps &ldquo;for every e&rdquo;. The first quantifier must become &ldquo;there is&rdquo;.">For every real {m:e>0} and every positive integer {m:N}, {m:frac(1,N)>=e}</li>
+        <li data-why="The opposite of &lt; is &ge;, not &gt;.">There is a real {m:e>0} such that for every positive integer {m:N}, {m:frac(1,N)>e}</li>
       </ul>
-      <ol class="ladder"><li>In the first, can the {m:y} depend on {m:x}?</li></ol>
-      <div class="solution"><p>Take {m:y=x+1}. The second statement fails, because the {m:y} would have to exceed itself.</p></div>
+      <ol class="ladder"><li>Swap each quantifier, keep the conditions {m:e>0} and &ldquo;positive integer&rdquo;, then negate {m:frac(1,N)<e}.</li></ol>
+      <div class="solution"><p>&ldquo;For every {m:e}&rdquo; becomes &ldquo;there is an {m:e}&rdquo;, &ldquo;there is an {m:N}&rdquo; becomes &ldquo;for every {m:N}&rdquo;, and {m:frac(1,N)<e} becomes {m:frac(1,N)>=e}. (The original is true, so this negation is false.)</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Statement S: &ldquo;there is a real {m:M} such that for every real {m:x}, {m:f(x)<=M}&rdquo;. For which function is S false?</p>
+      <ul class="options">
+        <li data-why="sin x is at most 1 for every x, so M = 1 works.">{m:f(x)=sin x}</li>
+        <li data-why="1 + x squared is at least 1, so f(x) is at most 1: M = 1 works.">{m:f(x)=frac(1, 1+x^2)}</li>
+        <li data-why="&minus;x squared is at most 0 for every x, so M = 0 works.">{m:f(x)=-x^2}</li>
+        <li data-correct>{m:f(x)=x^2}</li>
+        <li data-why="cos x &minus; 3 is at most &minus;2, so M = &minus;2 works.">{m:f(x)=cos x-3}</li>
+      </ul>
+      <ol class="ladder"><li>S says f is bounded above: one number {m:M} is at least every value of f. Which function grows past every number?</li></ol>
+      <div class="solution"><p>For {m:x^2}, whatever {m:M} you name, {m:x=abs(M)+1} gives {m:x^2>M}. So no {m:M} works and S is false.</p></div>
     </div>
   </div>
 </section>
 
 <section class="flip-section">
   <div class="wrap narrow">
-    <h2>Flip it: from the claim to its negation</h2>
-    <p>So far you have decided whether a statement is true. Flipping it means writing the negation first, then deciding where the negation is true, which is often the simpler search.</p>
+    <h2>Flip it: from words to quantifiers</h2>
+    <p>So far each statement came with its quantifiers written out. Flipping it means starting from a property described in words and writing the quantifiers yourself, in the right order.</p>
     <div class="worked">
-      <h3>Worked example: negate, then search</h3>
-      <p>For how many integers {m:k} from 1 to 30 is it false that every integer {m:n} from 1 to 5 has {m:n^2} different from {m:k}?</p>
-      <ol class="steps"><li>The negation: some integer {m:n} from 1 to 5 has {m:n^2=k}.</li><li>So {m:k} is a square of one of 1 to 5: 1, 4, 9, 16 and 25.</li></ol>
-      <p>5 values. Test {m:k=10}: no {m:n^2} equals 10, so the original holds there, and 10 is not counted.</p>
+      <h3>Worked example: eventually positive</h3>
+      <p>Write &ldquo;the terms of the sequence {m:u_n} are positive from some point on&rdquo; with quantifiers.</p>
+      <ol class="steps"><li>&ldquo;From some point on&rdquo; names one starting point: there is an {m:N}.</li><li>After it, every term is positive: for every {m:n>N}, {m:u_n>0}.</li><li>Together: there is an {m:N} such that for every {m:n>N}, {m:u_n>0}.</li></ol>
+      <p>The single starting point comes first. Putting &ldquo;for every {m:n}&rdquo; first would let the starting point change with {m:n}, which says almost nothing.</p>
     </div>
   </div>
 </section>
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: flip it</h2>
-    <div class="q" data-answers="9" data-mode="value">
-      <p class="qtext">For how many integers {m:k} from 1 to 100 is it false that every integer {m:n} from 1 to 9 has {m:n^2} different from {m:k}? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>Write the negation, then list the values it allows.</li></ol>
-      <ul class="wrong">
-        <li data-if="91">That is the number of {m:k} for which the statement is true. The question asks for where it is false.</li>
-        <li data-if="81">That is the largest square, not the number of values.</li>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which statement says &ldquo;f takes every real value&rdquo;?</p>
+      <ul class="options">
+        <li data-correct>For every real {m:y} there is a real {m:x} with {m:f(x)=y}</li>
+        <li data-why="This says one x is sent to every y at once, which no function can do.">There is a real {m:x} such that for every real {m:y}, {m:f(x)=y}</li>
+        <li data-why="This only says f takes some value, which every function does.">There are real {m:x} and {m:y} with {m:f(x)=y}</li>
+        <li data-why="This only says f is defined everywhere.">For every real {m:x} there is a real {m:y} with {m:f(x)=y}</li>
       </ul>
-      <div class="solution"><p>The negation says some {m:n} from 1 to 9 has {m:n^2=k}, so {m:k} is one of 1, 4, 9, &hellip;, 81: 9 values.</p></div>
+      <ol class="ladder"><li>&ldquo;Every value&rdquo;: which variable is the value? It is chosen first.</li></ol>
+      <div class="solution"><p>Any value {m:y} you name is reached by some {m:x}, which may depend on {m:y}: for every {m:y} there is an {m:x}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which statement is the negation of &ldquo;for every real {m:x} there is a real {m:y} with {m:y^2=x}&rdquo;?</p>
+      <p class="qtext">Which statement says &ldquo;there is no largest prime&rdquo;?</p>
       <ul class="options">
-        <li data-correct>There is a real {m:x} such that for every real {m:y}, {m:y^2} is not equal to {m:x}</li>
-        <li data-why="This keeps the quantifiers in the same order and only negates the end, which is not a negation.">For every real {m:x} there is a real {m:y} with {m:y^2} is not equal to {m:x}</li>
-        <li data-why="This swaps only the first quantifier and leaves the second as there is, so it is not the negation.">There is a real {m:x} such that there is a {m:y} with {m:y^2} is not equal to {m:x}</li>
+        <li data-correct>For every prime {m:p} there is a prime {m:q} with {m:q>p}</li>
+        <li data-why="This says one prime is larger than every prime, including itself.">There is a prime {m:q} such that for every prime {m:p}, {m:q>p}</li>
+        <li data-why="This only says two primes differ in size.">There are primes {m:p} and {m:q} with {m:q>p}</li>
+        <li data-why="This says every prime is larger than every prime, which fails when p = q.">For every prime {m:p} and every prime {m:q}, {m:q>p}</li>
       </ul>
-      <ol class="ladder"><li>Swap both quantifiers, and negate the end.</li></ol>
-      <div class="solution"><p>Every quantifier swaps. The negation is true: {m:x=-1} has no real {m:y} with {m:y^2=-1}.</p></div>
+      <ol class="ladder"><li>&ldquo;There is a largest prime&rdquo; is &ldquo;there is a prime {m:p} such that for every prime {m:q}, {m:q<=p}&rdquo;. Negate it.</li></ol>
+      <div class="solution"><p>The negation of &ldquo;there is a {m:p} such that every {m:q} has {m:q<=p}&rdquo; is &ldquo;for every {m:p} there is a {m:q} with {m:q>p}&rdquo;.</p></div>
     </div>
   </div>
 </section>
@@ -333,34 +329,37 @@
     <h2>Spot the mistake</h2>
     <p class="intro">Each question gives someone&rsquo;s working. Choose what is wrong with it.</p>
     <div class="q" data-type="mc">
-      <p class="qtext">Ana says: &ldquo;The negation of &lsquo;every number in the list is even&rsquo; is &lsquo;no number in the list is even&rsquo;.&rdquo; What is wrong?</p>
+      <p class="qtext">To prove &ldquo;for every integer {m:n}, {m:n^2-n} is even&rdquo;, Ana checks {m:n=1} to {m:n=10} and writes &ldquo;proved&rdquo;. What is wrong?</p>
       <ul class="options">
-        <li data-correct>The negation is &ldquo;some number in the list is not even&rdquo;. One odd number is enough</li>
-        <li data-why="The negation of every is some, not none. Saying nothing is even is a different claim, and a list like 2, 3 makes the original false while some number is still even.">Nothing is wrong</li>
-        <li data-why="The negation has to be a statement that is false when the original is true. That is the original statement itself, so it is true exactly when the original is true. A negation must be false then.">The negation is &ldquo;every number is even&rdquo;</li>
+        <li data-correct>Examples cannot prove a &ldquo;for every&rdquo; statement; she needs an argument such as {m:n^2-n=n(n-1)}, a product of consecutive integers</li>
+        <li data-why="The statement is true, so no counterexample exists; the problem is the method.">The statement is false</li>
+        <li data-why="Checking more values would still leave infinitely many unchecked.">She should have checked up to {m:n=100}</li>
+        <li data-why="Examples can support a claim but never prove it for every integer.">Nothing is wrong</li>
       </ul>
-      <ol class="ladder"><li>Take the list 2, 3. Is the original true? Is Ana&rsquo;s negation true?</li></ol>
-      <div class="solution"><p>For the list 2, 3 the original is false and Ana&rsquo;s negation is false too, but a negation must be true when the original is false.</p></div>
+      <ol class="ladder"><li>What does it take to prove a universal statement?</li></ol>
+      <div class="solution"><p>A universal statement needs an argument that covers every {m:n}. {m:n(n-1)} is a product of two consecutive integers, one of which is even.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Ben says, about whole numbers {m:n} and {m:m}: &ldquo;&lsquo;for every {m:n} there is an {m:m} with {m:m>n}&rsquo; and &lsquo;there is an {m:m} such that for every {m:n}, {m:m>n}&rsquo; mean the same.&rdquo; What is wrong?</p>
+      <p class="qtext">Ben writes: &ldquo;the negation of &lsquo;there is a real {m:x} with {m:x^2=2}&rsquo; is &lsquo;there is a real {m:x} with {m:x^2 != 2}&rsquo;.&rdquo; What is wrong?</p>
       <ul class="options">
-        <li data-correct>The order matters: the first is true for whole numbers (take {m:m=n+1}), the second is false</li>
-        <li data-why="The two statements do differ. In the first the m can depend on n; in the second it cannot.">Nothing is wrong</li>
-        <li data-why="Both statements are about the same numbers, so that is not the difference. The difference is the order of the quantifiers.">They are about different numbers</li>
+        <li data-correct>The quantifier must change: the negation is &ldquo;for every real {m:x}, {m:x^2 != 2}&rdquo;</li>
+        <li data-why="Both Ben&rsquo;s sentence and the original are true (x = 0 and x = sqrt 2), so his cannot be the negation.">Nothing is wrong</li>
+        <li data-why="Ben did negate the equation correctly; it is the quantifier he kept.">The negation of {m:x^2=2} is {m:x^2>2}</li>
+        <li data-why="The set stays the same: a negation of a claim about reals is about reals.">The negation should be about integers</li>
       </ul>
-      <ol class="ladder"><li>In the second, which {m:m} could exceed every {m:n}, including {m:n=m}?</li></ol>
-      <div class="solution"><p>The second would need {m:m>m}, which is impossible.</p></div>
+      <ol class="ladder"><li>Can Ben&rsquo;s sentence and the original both be true? A statement and its negation never can.</li></ol>
+      <div class="solution"><p>Not (there is an {m:x} with P) is: for every {m:x}, not P.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Cara says: &ldquo;Every number in 2, 4, 6, 8 is even, and I checked 4, so the statement is true.&rdquo; What is wrong?</p>
+      <p class="qtext">Cara says: &ldquo;&lsquo;for every real {m:x} there is a real {m:y} with {m:y>x}&rsquo; means one number {m:y} is bigger than every {m:x}.&rdquo; What is wrong?</p>
       <ul class="options">
-        <li data-correct>A &ldquo;for every&rdquo; statement needs every value checked; one value only proves a &ldquo;there is&rdquo; statement</li>
-        <li data-why="The statement is true, so there is no counterexample to find. The problem is the method.">The statement is false</li>
-        <li data-why="Checking one value is not enough for a for-every claim, however many other numbers follow the same pattern.">Checking one value is enough for a for-every claim</li>
+        <li data-correct>{m:y} is chosen after {m:x} and may depend on it, such as {m:y=x+1}; one {m:y} for every {m:x} would be the other order</li>
+        <li data-why="Cara&rsquo;s reading is the statement with the quantifiers the other way round, which is false.">Nothing is wrong</li>
+        <li data-why="The statement is true: y = x + 1 works for each x.">The statement is false</li>
+        <li data-why="Swapping the letters does not fix the order of the quantifiers.">It means one {m:x} is smaller than every {m:y}</li>
       </ul>
-      <ol class="ladder"><li>What does it take to prove &ldquo;for every&rdquo;, and what does it take to prove &ldquo;there is&rdquo;?</li></ol>
-      <div class="solution"><p>The claim is true, but the proof must cover 2, 4, 6 and 8.</p></div>
+      <ol class="ladder"><li>In which order are {m:x} and {m:y} chosen?</li></ol>
+      <div class="solution"><p>The statement is true with {m:y=x+1}. Cara has read it as &ldquo;there is a {m:y} such that for every {m:x}, {m:y>x}&rdquo;, which is false.</p></div>
     </div>
   </div>
 </section>
@@ -368,96 +367,39 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: mixed review</h2>
-    <div class="q" data-answers="3" data-mode="value">
-      <p class="qtext">For how many integers {m:k} from 1 to 20 is it true that each of 8, 12 and 20 is a multiple of {m:k}? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>{m:k} must divide 8, 12 and 20.</li></ol>
-      <ul class="wrong">
-        <li data-if="1">That counts only {m:k=1}. The numbers 2 and 4 divide all three as well.</li>
-        <li data-if="4">That is the largest such {m:k}, not how many there are.</li>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which value shows that &ldquo;for every positive integer {m:n}, {m:2^n>n^2}&rdquo; is false?</p>
+      <ul class="options">
+        <li data-why="2 &gt; 1, so n = 1 agrees with the statement.">{m:n=1}</li>
+        <li data-correct>{m:n=3}</li>
+        <li data-why="32 &gt; 25, so n = 5 agrees with the statement.">{m:n=5}</li>
+        <li data-why="1024 &gt; 100, so n = 10 agrees with the statement.">{m:n=10}</li>
+        <li data-why="It is false: one of the options is a counterexample.">None: the statement is true</li>
       </ul>
-      <div class="solution"><p>The largest common divisor is 4, so {m:k=1}, 2, 4: 3 values.</p></div>
+      <ol class="ladder"><li>Work out {m:2^n} and {m:n^2} for each option.</li></ol>
+      <div class="solution"><p>{m:2^3=8} and {m:3^2=9}, so {m:2^3<3^2}. One counterexample is enough.</p></div>
     </div>
-    <div class="q" data-answers="4" data-mode="value">
-      <p class="qtext">For how many integers {m:k} from 1 to 10 is it false that at least one of 5, 6 and 7 is greater than {m:k}? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>The negation: every one of 5, 6 and 7 is at most {m:k}.</li></ol>
-      <ul class="wrong">
-        <li data-if="6">That is the number of {m:k} for which the statement is true ({m:k=1} to 6). The question asks for where it is false.</li>
+    <div class="q" data-type="mc">
+      <p class="qtext">Is &ldquo;there is a real {m:x} with {m:x^3=x+1}&rdquo; true?</p>
+      <ul class="options">
+        <li data-correct>Yes: {m:g(x)=x^3-x-1} is continuous with {m:g(1)=-1} and {m:g(2)=5}, so it is 0 somewhere between</li>
+        <li data-why="The set is the real numbers, not the integers; a real root need not be a whole number.">No: no integer satisfies it</li>
+        <li data-why="1 cubed = 1, but 1 + 1 = 2.">Yes: {m:x=1} works</li>
+        <li data-why="Every cubic with real coefficients has at least one real root.">No: a cubic need not have a real root</li>
       </ul>
-      <div class="solution"><p>The negation holds when {m:k>=7}: {m:k=7}, 8, 9, 10: 4 values.</p></div>
+      <ol class="ladder"><li>An existential statement needs one example, which need not be written down exactly. Look for a sign change of {m:x^3-x-1}.</li></ol>
+      <div class="solution"><p>{m:g(1)=-1<0} and {m:g(2)=5>0}, and a continuous function that changes sign has a zero between. So such an {m:x} exists.</p></div>
     </div>
-    <div class="q" data-answers="2" data-mode="value">
-      <p class="qtext">For how many integers {m:k} from 1 to 10 is it true that for every {m:n} from 1 to 2 there is an {m:m} from 1 to 4 with {m:k=nm}? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>{m:k} must equal {m:1m} and {m:2m} for suitable {m:m}.</li></ol>
-      <ul class="wrong">
-        <li data-if="4">That counts every {m:k} from 1 to 4, using only the {m:n=1} condition. For {m:n=2}, {m:k} must be even.</li>
-        <li data-if="1">That counts only one value. {m:k=2} and {m:k=4} both work.</li>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which is the negation of &ldquo;every even number greater than 2 is the sum of two primes&rdquo;?</p>
+      <ul class="options">
+        <li data-correct>There is an even number greater than 2 that is not the sum of two primes</li>
+        <li data-why="This keeps &ldquo;every&rdquo;; it is far stronger than the negation.">Every even number greater than 2 is not the sum of two primes</li>
+        <li data-why="This is about odd numbers, which the statement does not mention.">There is an odd number that is the sum of two primes</li>
+        <li data-why="This negates the condition (greater than 2) rather than the conclusion.">There is an even number at most 2 that is the sum of two primes</li>
       </ul>
-      <div class="solution"><p>For {m:n=1}, {m:k=m} so {m:k} is at most 4. For {m:n=2}, {m:k} is even. So {m:k=2} or 4: 2 values.</p></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap narrow">
-    <h2>Exam style</h2>
-    <p class="intro">Write your own answer on paper first when a question says so. Then open the mark scheme and mark yourself honestly. No calculator.</p>
-    <h3>Question 1 (6 marks)</h3>
-    <div class="q" data-answers="4" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(a)</b> [2 marks] For how many integers {m:k} from 1 to 20 is it true that each of 12, 18 and 30 is a multiple of {m:k}? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>{m:k} must divide all three.</li></ol>
-      <ul class="wrong">
-        <li data-if="6">That is the largest such {m:k}, not how many there are.</li>
-        <li data-if="1">That counts only {m:k=1}. The numbers 2, 3 and 6 divide all three as well.</li>
-      </ul>
-      <div class="solution">
-        <p>The largest common divisor is 6, so {m:k=1}, 2, 3 or 6: 4 values.</p>
-        <ul class="markscheme"><li><b>M1</b> for identifying 6 as the largest common divisor</li><li><b>A1</b> for 4</li></ul>
-      </div>
-    </div>
-    <div class="q" data-answers="34" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(b)</b> [2 marks] For how many integers {m:k} from 1 to 40 is it false that at least one of the integers 1 to 6 squared equals {m:k}? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>The squares are 1, 4, 9, 16, 25 and 36.</li></ol>
-      <ul class="wrong">
-        <li data-if="6">That is the number of {m:k} for which the statement is true. The question asks for where it is false.</li>
-        <li data-if="40">That says it is false for every {m:k}. But {m:k=4} is the square of 2, so the statement is true there.</li>
-      </ul>
-      <div class="solution">
-        <p>The statement is true for the 6 squares, so it is false for the other {m:40-6=34} values.</p>
-        <ul class="markscheme"><li><b>M1</b> for listing the 6 values where it is true</li><li><b>A1</b> for 34</li></ul>
-      </div>
-    </div>
-    <div class="q" data-type="show" data-marks="2">
-      <p class="qtext"><b>(c)</b> [2 marks] Show that &ldquo;for every {m:n} from 1 to 3 there is an {m:m} from 1 to 3 with {m:m>n}&rdquo; is false. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Find one {m:n} that has no suitable {m:m}.</li></ol>
-      <div class="solution">
-        <p>Take {m:n=3}. The only choices of {m:m} are 1, 2 and 3, and none is greater than 3. So {m:n=3} is a counterexample, and the statement is false.</p>
-        <ul class="markscheme"><li><b>B1</b> for the counterexample {m:n=3}</li><li><b>B1</b> for showing no {m:m} from 1 to 3 exceeds 3, with the conclusion</li></ul>
-      </div>
-    </div>
-    <h3>Question 2 (4 marks)</h3>
-    <div class="q" data-answers="1" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(a)</b> [2 marks] For how many integers {m:k} from 1 to 20 is it true that for every {m:n} from 1 to 3 there is an {m:m} from 1 to 6 with {m:mn=k}? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>{m:k} must be a multiple of 1, 2 and 3, with {m:k} divided by {m:n} at most 6 for each {m:n}.</li></ol>
-      <ul class="wrong">
-        <li data-if="3">That counts the multiples of 6 up to 20 (6, 12, 18). But {m:n=1} needs {m:m=k} to be at most 6, so only {m:k=6} fits.</li>
-        <li data-if="0">That reads the statement as one {m:m} for every {m:n}. Here each {m:n} may use its own {m:m}.</li>
-      </ul>
-      <div class="solution">
-        <p>{m:k} is a multiple of 6. For {m:n=1}, {m:m=k<=6}, so {m:k=6}. Then {m:n=2} uses {m:m=3} and {m:n=3} uses {m:m=2}. So 1 value.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:k} a multiple of 6 with {m:m=k} at most 6 for {m:n=1}</li><li><b>A1</b> for 1</li></ul>
-      </div>
-    </div>
-    <div class="q" data-answers="12" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(b)</b> [2 marks] For how many integers {m:k} from 1 to 15 is it true that there is an {m:m} from 1 to 4 such that for every {m:n} that is 1 or 3, {m:n+m<=k}? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>Choosing the smallest {m:m} makes it easiest.</li></ol>
-      <ul class="wrong">
-        <li data-if="15">That says every {m:k} works. For {m:k=1}, even {m:m=1} gives {m:3+1=4}, which is more than 1.</li>
-        <li data-if="11">That leaves out {m:k=4}. With {m:m=1} the sums are 2 and 4, and {m:4<=4}, so it works.</li>
-      </ul>
-      <div class="solution">
-        <p>With {m:m=1} the sums are 2 and 4, so it works when {m:k>=4}. For {m:k<4} no {m:m} helps. So {m:k=4} to 15: 12 values.</p>
-        <ul class="markscheme"><li><b>M1</b> for taking {m:m=1} and the sums 2 and 4</li><li><b>A1</b> for 12</li></ul>
-      </div>
+      <ol class="ladder"><li>&ldquo;For every even {m:n>2}, {m:n} is a sum of two primes&rdquo;. Keep the condition; negate the conclusion.</li></ol>
+      <div class="solution"><p>The negation keeps the condition and negates the conclusion. (Nobody knows which is true: this is an open problem.)</p></div>
     </div>
   </div>
 </section>
@@ -466,19 +408,117 @@
   <div class="wrap narrow">
     <h2>Why it works</h2>
     <ul class="tick">
-      <li><b>Why one counterexample is enough.</b> &ldquo;For every&rdquo; promises all values, so a single failing value breaks the promise.</li>
-      <li><b>Why one example is enough for &ldquo;there is&rdquo;.</b> It promises only that at least one value works, so finding one keeps the promise.</li>
-      <li><b>Why negating swaps the words.</b> &ldquo;Every value works&rdquo; fails exactly when some value does not work, and &ldquo;some value works&rdquo; fails exactly when every value fails.</li>
-      <li><b>Why order matters.</b> In &ldquo;for every n there is an m&rdquo; the {m:m} is chosen after {m:n} is known, so it can depend on {m:n}. In the other order it has to be chosen first.</li>
+      <li><b>Why one counterexample is enough.</b> &ldquo;For every&rdquo; promises no exceptions; one exception breaks the promise.</li>
+      <li><b>Why the negation swaps the quantifier.</b> &ldquo;Not every {m:x} has P&rdquo; means some {m:x} lacks P, and &ldquo;no {m:x} has P&rdquo; means every {m:x} lacks P.</li>
+      <li><b>Why order matters.</b> In &ldquo;for every {m:x} there is a {m:y}&rdquo; you see {m:x} before choosing {m:y}; in the other order you must commit to {m:y} first.</li>
     </ul>
     <h2>Common traps</h2>
     <ul class="tick traps">
-      <li>Negating &ldquo;every&rdquo; as &ldquo;none&rdquo; instead of &ldquo;not every&rdquo;.</li>
-      <li>Negating only the end of the statement and leaving the quantifier alone.</li>
-      <li>Treating &ldquo;for every n there is an m&rdquo; and &ldquo;there is an m for every n&rdquo; as the same statement.</li>
-      <li>Trying to prove a for-every statement with one example.</li>
-      <li>Reading &ldquo;there is&rdquo; as &ldquo;there is exactly one&rdquo;.</li>
+      <li>Treating a few examples as a proof of a universal statement.</li>
+      <li>Negating the conclusion but keeping &ldquo;for every&rdquo;.</li>
+      <li>Negating the condition of an if-then instead of keeping it.</li>
+      <li>Writing &gt; as the opposite of &lt;.</li>
+      <li>Swapping the order of two quantifiers while negating.</li>
+      <li>Forgetting which set the variable runs over.</li>
     </ul>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>From drill to exam</h2>
+    <h3>Why the examples on this page are small</h3>
+    <p>One quantifier and one line of algebra keep your attention on the logic. The logic does not change when the mathematics gets harder, so it is learned first where you can check every case yourself. A question in the real test is not harder logic; it is the same logic with more in the way.</p>
+    <h3>What the real question looks like</h3>
+    <p>In the test, two or three quantifiers sit around a real function or a sequence, and you are asked which of several statements are true.</p>
+    <div class="worked">
+      <h3>Worked example: an exam-hard question</h3>
+      <p>This one is shown with its full solution, not asked. Read the question, cover the steps and try it for a few minutes, then compare.</p>
+      <p>Let {m:f(x)=x^2-2x}. Which of the following are true? I: there is a real {m:k} such that for every real {m:x}, {m:f(x)>=k}. II: for every real {m:k} there is a real {m:x} with {m:f(x)>=k}. III: there is a real {m:x} such that for every real {m:k}, {m:f(x)>=k}.</p>
+      <ol class="steps"><li>Understand f: {m:f(x)=(x-1)^2-1}, a parabola with least value {m:-1} and no greatest value.</li><li>I says f is bounded below. True, with {m:k=-1}.</li><li>II: given any {m:k}, is some value of f at least {m:k}? Yes: f has no greatest value, so take {m:x} far enough from 1 (for instance {m:x=abs(k)+3}). True.</li><li>III: one value {m:f(x)} would be at least every real {m:k}, including {m:k=f(x)+1}. False.</li></ol>
+      <p>The answer is &ldquo;I and II only&rdquo;. II and III use the same words in a different order, and only one of them is true.</p>
+    </div>
+    <h3>Scaling up from the drill</h3>
+    <p>To scale up:</p>
+    <ul class="tick">
+      <li>Read each statement as a game: who chooses first, and may the second choice depend on the first?</li>
+      <li>Understand the function first (complete the square, sketch it), then test each statement against the picture.</li>
+      <li>For a &ldquo;there is &hellip; for every&rdquo; statement, look for the one value that works; for &ldquo;for every &hellip; there is&rdquo;, find the recipe that gives the second value from the first.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="intro">These questions are worded the way the reasoning paper words its questions. They are made-up questions, not past-paper ones. No calculator; allow about 3 minutes each.</p>
+    <div class="q" data-type="mc" data-fixed-order>
+      <p class="qtext">Which one of the following is the negation of the statement &ldquo;for every positive integer {m:n}, there is a prime {m:p} with {m:n<p<2n}&rdquo;?</p>
+      <ul class="options">
+        <li data-why="This keeps &ldquo;for every n&rdquo;; it is much stronger than the negation."><b>A</b> For every positive integer {m:n}, there is no prime {m:p} with {m:n<p<2n}</li>
+        <li data-why="This makes the second quantifier &ldquo;there is&rdquo;. The negation needs every prime to fail."><b>B</b> There is a positive integer {m:n} and a prime {m:p} with {m:p<=n} or {m:p>=2n}</li>
+        <li data-correct><b>C</b> There is a positive integer {m:n} such that every prime {m:p} satisfies {m:p<=n} or {m:p>=2n}</li>
+        <li data-why="This keeps &ldquo;for every n&rdquo;. Only the first quantifier changes to &ldquo;there is&rdquo; in the negation."><b>D</b> For every positive integer {m:n}, every prime {m:p} satisfies {m:p<=n} or {m:p>=2n}</li>
+        <li data-why="Not (n &lt; p and p &lt; 2n) is p &le; n or p &ge; 2n. With &ldquo;and&rdquo; no prime could satisfy it."><b>E</b> There is a positive integer {m:n} such that every prime {m:p} satisfies {m:p<=n} and {m:p>=2n}</li>
+        <li data-why="Both quantifiers must be swapped; here neither has been."><b>F</b> For every positive integer {m:n}, there is a prime {m:p} with {m:p<=n} or {m:p>=2n}</li>
+      </ul>
+      <ol class="ladder"><li>Swap both quantifiers: &ldquo;for every {m:n}&rdquo; becomes &ldquo;there is an {m:n}&rdquo;, and &ldquo;there is a prime&rdquo; becomes &ldquo;every prime&rdquo;.</li><li>{m:n<p<2n} means {m:n<p} and {m:p<2n}. Its negation is an &ldquo;or&rdquo;.</li></ol>
+      <div class="solution"><p>Swap both quantifiers and negate {m:n<p<2n}, which gives {m:p<=n} or {m:p>=2n}. (The original is false at {m:n=1}, since no prime lies strictly between 1 and 2, so the negation is true.) Answer C.</p></div>
+    </div>
+    <div class="q" data-type="mc" data-fixed-order>
+      <p class="qtext">A function f, defined for all real numbers, has this property: for every real {m:x} there is a real {m:y} with {m:f(y)>f(x)}. Which of the following must be true? I: f has no greatest value. II: for every real {m:M} there is a real {m:x} with {m:f(x)>M}. III: f is increasing.</p>
+      <ul class="options">
+        <li data-why="I must be true: a greatest value f(a) would need some f(y) &gt; f(a)."><b>A</b> none of them</li>
+        <li data-correct><b>B</b> I only</li>
+        <li data-why="II need not hold: f(x) = &minus;1/(1 + x squared) has the property but every value is below 0."><b>C</b> II only</li>
+        <li data-why="III need not hold: f(x) = x squared has the property (take y = abs(x) + 1) but is not increasing."><b>D</b> III only</li>
+        <li data-why="II need not hold: f(x) = &minus;1/(1 + x squared) is bounded above by 0 and still has the property."><b>E</b> I and II only</li>
+        <li data-why="III need not hold: f(x) = x squared has the property and is not increasing."><b>F</b> I and III only</li>
+        <li data-why="Neither II nor III must hold, and I must."><b>G</b> II and III only</li>
+        <li data-why="Only I is forced; try f(x) = x squared and f(x) = &minus;1/(1 + x squared)."><b>H</b> I, II and III</li>
+      </ul>
+      <ol class="ladder"><li>The property says: whatever value f takes, it takes a bigger one. Is that the same as having no greatest value?</li><li>For II, look for a function that keeps getting bigger but never passes 0. For III, look for a function that is not increasing but still has bigger values somewhere.</li></ol>
+      <div class="solution"><p>The property is exactly &ldquo;no value of f is the greatest&rdquo;, so I is true. {m:f(x)=-frac(1, 1+x^2)} has the property (take {m:y=abs(x)+1}) but never exceeds 0, so II fails. {m:f(x)=x^2} has the property but is not increasing, so III fails. Answer B.</p></div>
+    </div>
+    <div class="q" data-type="mc" data-fixed-order>
+      <p class="qtext">Which one of the following statements is true?</p>
+      <ul class="options">
+        <li data-why="x = 0: 0 times y is 0 for every y, never 1."><b>A</b> For every real {m:x} there is a real {m:y} with {m:xy=1}</li>
+        <li data-correct><b>B</b> There is a real {m:y} such that for every real {m:x}, {m:y<=x^2}</li>
+        <li data-why="x = 2: no integer squared is 2."><b>C</b> For every real {m:x} there is an integer {m:n} with {m:n^2=x}</li>
+        <li data-why="Whatever n you choose, m = n is an integer with m not less than n."><b>D</b> There is an integer {m:n} such that for every integer {m:m}, {m:m<n}</li>
+        <li data-why="x = 4: y would need y squared &lt; 4 &lt; y, so y &gt; 4 and y &lt; 2 at once."><b>E</b> For every positive real {m:x} there is a positive real {m:y} with {m:y^2<x<y}</li>
+      </ul>
+      <ol class="ladder"><li>For each &ldquo;for every &hellip; there is&rdquo; option, look for one first value for which no second value works.</li><li>For B, is there one number below every square?</li></ol>
+      <div class="solution"><p>{m:y=0} works in B, since every square is at least 0. Each other option fails for one value: {m:x=0}, {m:x=2}, {m:m=n}, {m:x=4}. Answer B.</p></div>
+    </div>
+    <div class="q" data-type="mc" data-fixed-order>
+      <p class="qtext">The sequence {m:u_n} is defined by {m:u_n=frac((-1)^n, n)} for positive integers {m:n}. Which of the following are true? I: for every real {m:e>0} there is a positive integer {m:N} such that for every {m:n>N}, {m:abs(u_n)<e}. II: there is a positive integer {m:N} such that for every {m:n>N}, {m:u_n>0}. III: for every positive integer {m:N} there is an {m:n>N} with {m:u_n<0}.</p>
+      <ul class="options">
+        <li data-why="I is true: abs(u_n) = 1/n, which is below e once n &gt; 1/e."><b>A</b> none of them</li>
+        <li data-why="III is true as well: every odd n gives a negative term, and there are odd n beyond every N."><b>B</b> I only</li>
+        <li data-why="II is false: whatever N, the odd n beyond it give negative terms."><b>C</b> II only</li>
+        <li data-why="I is true as well: abs(u_n) = 1/n tends to 0."><b>D</b> III only</li>
+        <li data-why="II is false: the terms keep changing sign."><b>E</b> I and II only</li>
+        <li data-correct><b>F</b> I and III only</li>
+        <li data-why="II is false, and I is true."><b>G</b> II and III only</li>
+        <li data-why="II is false: the odd terms are negative however far along you go."><b>H</b> I, II and III</li>
+      </ul>
+      <ol class="ladder"><li>Write out the first few terms: {m:-1}, {m:frac(1,2)}, {m:-frac(1,3)}, {m:frac(1,4)}, &hellip;</li><li>The negation of II is &ldquo;for every {m:N} there is an {m:n>N} with {m:u_n<=0}&rdquo;. No term is 0, so here that is the same as III. Which is true?</li><li>For I, given {m:e}, which {m:N} makes {m:frac(1,n)<e} for every {m:n>N}?</li></ol>
+      <div class="solution"><p>{m:abs(u_n)=frac(1,n)}, so for any {m:e>0} take {m:N} with {m:N>=frac(1,e)}: I is true. The odd terms are negative, and there is an odd {m:n} beyond every {m:N}: III is true. The negation of II is &ldquo;for every {m:N} there is an {m:n>N} with {m:u_n<=0}&rdquo;; no term of this sequence is 0, so that is the same as III, and II is false. Answer F.</p></div>
+    </div>
+    <div class="q" data-type="mc" data-fixed-order>
+      <p class="qtext">Consider the statement S: &ldquo;for every positive integer {m:n}, {m:n^2+3n+1} is odd&rdquo;. Which one of the following is correct?</p>
+      <ul class="options">
+        <li data-correct><b>A</b> S is true, because {m:n^2+3n=n(n+3)} and one of {m:n} and {m:n+3} is even</li>
+        <li data-why="Three examples cannot prove a statement about every positive integer, even though S is true."><b>B</b> S is true, because {m:n=1}, 2 and 3 give 5, 11 and 19, which are odd</li>
+        <li data-why="0 is not a positive integer, and 1 is odd anyway."><b>C</b> S is false, because {m:n=0} gives 1</li>
+        <li data-why="This covers only odd n, so it is not a proof for every positive integer."><b>D</b> S is true, because {m:n^2+3n+1} is odd whenever {m:n} is odd</li>
+        <li data-why="That sentence is not the negation of S (the negation is &ldquo;some n gives an even number&rdquo;), and it is false: n = 1 gives 5."><b>E</b> S is false, because its negation, &ldquo;for every positive integer {m:n}, {m:n^2+3n+1} is even&rdquo;, is true</li>
+      </ul>
+      <ol class="ladder"><li>Is S true? Try a few values, then look for a reason that covers every {m:n}.</li><li>{m:n} and {m:n+3} differ by an odd number. Can they both be odd?</li></ol>
+      <div class="solution"><p>{m:n} and {m:n+3} have opposite parity, so {m:n(n+3)} is even and {m:n^2+3n+1} is odd for every {m:n}. Only A gives a proof that covers every case. Answer A.</p></div>
+    </div>
   </div>
 </section>
 
@@ -486,15 +526,15 @@
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>
     <ul class="checklist" data-checklist="logic-quantifiers">
-      <li><label><input type="checkbox"> decide a for-every or there-is statement over a short list</label></li>
-      <li><label><input type="checkbox"> use a counterexample to disprove a for-every statement</label></li>
-      <li><label><input type="checkbox"> negate a statement by swapping the quantifier and negating the property</label></li>
-      <li><label><input type="checkbox"> count the values of a parameter that make a statement true or false</label></li>
-      <li><label><input type="checkbox"> read two quantifiers in order and say which choice depends on which</label></li>
+      <li><label><input type="checkbox"> see the hidden &ldquo;for all&rdquo; in an if-then statement</label></li>
+      <li><label><input type="checkbox"> say what proves and what disproves a &ldquo;for every&rdquo; or a &ldquo;there is&rdquo; statement</label></li>
+      <li><label><input type="checkbox"> negate a statement with one quantifier, keeping the condition</label></li>
       <li><label><input type="checkbox"> negate a statement with two quantifiers</label></li>
+      <li><label><input type="checkbox"> tell &ldquo;for every x there is a y&rdquo; from &ldquo;there is a y for every x&rdquo;</label></li>
     </ul>
     <p class="muted">Come back in a week and tick again, without looking.</p>
     {unlocks}
+    <p><b>Next:</b> <a href="logic-judging-proofs.html">Judging a proof</a>. <b>Back:</b> <a href="logic-necessary-sufficient.html">Necessary and sufficient</a>.</p>
     <p><a class="btn btn-navy" href="index.html#pyramid">Back to the map</a></p>
   </div>
 </section>

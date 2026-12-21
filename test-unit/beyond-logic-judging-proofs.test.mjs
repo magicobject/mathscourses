@@ -1,192 +1,161 @@
 // Checks for the Beyond A-level "Judging a proof" page (src/pages/courses/beyond/logic-judging-proofs.html)
 // that a general test cannot make:
-//  - every typed answer key, every wrong-answer value and every faded blank is worked out again HERE: algebraic proofs are
-//    run line by line over sample values to find the first line that fails; case counts are recomputed;
-//  - every wrong-answer value is a named slip this file computes, and is not also the key;
-//  - every typed question on the page is covered by a case below (a new question fails until it is added);
-//  - the numbers printed in worked examples and solutions are recomputed;
-//  - a mark scheme has as many marks as its question, and ends on the key;
-//  - every multiple-choice question has exactly one right option and a reason for each wrong one.
+//  - every multiple-choice question is listed below with its right option, and the claim behind it is checked HERE:
+//    each named counterexample makes the earlier lines of the argument true and the faulty line false, each claim
+//    said to be true holds over a range or a grid, and each claim said to be false has the counterexample named;
+//  - the numbers in the worked examples and faded examples are recomputed;
+//  - the page has the parts every logic page needs.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import {
+  readBeyondPage, checkCases, checkEveryQuestion, checkExamStyle, checkLogicPageParts,
+  range, isPrime, isEven, REAL_GRID,
+} from './support/beyond-logic-checks.mjs';
 
-const SOURCE = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'beyond', 'logic-judging-proofs.html'), 'utf8');
-const plain = (html) => html.replace(/<[^>]+>/g, ' ').replace(/\{md?:[^{}]*\}/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').trim();
-const questions = SOURCE.split(/(?=<div class="q[" ])/).slice(1).map((block) => {
-  const opening = block.slice(0, block.indexOf('>') + 1);
-  const raw = /<p class="qtext">([\s\S]*?)<\/p>/.exec(block)?.[1] ?? '';
-  return {
-    block,
-    raw,
-    text: plain(raw),
-    answers: /data-answers="([^"]*)"/.exec(opening)?.[1],
-    type: /data-type="([^"]*)"/.exec(opening)?.[1],
-    marks: Number(/data-marks="(\d+)"/.exec(opening)?.[1] ?? 0),
-    wrong: [...block.matchAll(/<li data-if="([^"]*)"/g)].flatMap((m) => m[1].split(';')),
-  };
-});
-
-const near = (a, b) => Math.abs(a - b) < 1e-9;
-const range = (low, high) => Array.from({ length: high - low + 1 }, (_, i) => low + i);
-// Each proof is a list of lines; each line is a function of a sample (an object of variable values) that says whether the
-// line is true there. A line is a valid step if it is true at every sample where ALL the lines before it are true.
-// firstWrongLine returns the 1-based number of the first invalid line, or 0 if every line is valid.
-const firstWrongLine = (lines, samples) => {
-  for (let i = 1; i < lines.length; i += 1) {
-    const valid = samples.every((s) => !lines.slice(0, i).every((line) => line(s)) || lines[i](s));
-    if (!valid) return i + 1;
-  }
-  return 0;
-};
-const xs = Array.from({ length: 241 }, (_, i) => ({ x: -6 + i / 20 })).concat([-3, -2, 1, 2, 3].map((x) => ({ x })));
-const pairs = [];
-for (let a = -4; a <= 4; a += 1) for (let b = -4; b <= 4; b += 1) pairs.push({ a, b });
-const ks = range(-5, 5).map((k) => ({ k }));
-// number of regions a line is cut into by m different change values
-const casesForModuli = (changeValues) => new Set(changeValues).size + 1;
-const countSolutions = (g) => { let n = 0; let previous = null; for (let i = 0; i <= 20000; i += 1) { const x = -10 + i / 1000; const v = g(x); if (Math.abs(v) < 1e-9) { n += 1; previous = 0; continue; } if (previous !== null && previous !== 0 && Math.sign(previous) !== Math.sign(v)) n += 1; previous = v; } return n; };
+const SOURCE = readBeyondPage('logic-judging-proofs');
+const INTEGERS = range(-1000, 1000);
+const close = (a, b) => Math.abs(a - b) < 1e-9;
 
 const CASES = [
-  { raw: 'satisfy {m:x^2=5x}', key: countSolutions((x) => x * x - 5 * x), slips: [1] },
-  { raw: 'For how many of the three pairs', key: [[3, 1], [-1, -2], [5, -5]].filter(([a, b]) => !(a * a > b * b)).length, slips: [1, 3] },
-  { raw: 'roots of {m:x^2+5x+6=0}', key: firstWrongLine([({ x }) => near(x * x + 5 * x + 6, 0), ({ x }) => near((x + 2) * (x + 3), 0), ({ x }) => x === 2 || x === 3], xs), slips: [4, 0] },
-  { raw: 'implies {m:a^2>b^2}', key: firstWrongLine([({ a, b }) => a > b, ({ a, b }) => a * a > a * b, ({ a, b }) => a * b > b * b, ({ a, b }) => a * a > b * b], pairs), slips: [3, 4] },
-  { raw: 'about {m:x+1=sqrt(x+3)}', key: (() => {
-    const l1 = ({ x }) => x + 3 >= 0 && near(x + 1, Math.sqrt(x + 3));
-    const forward = firstWrongLine([l1, ({ x }) => near((x + 1) ** 2, x + 3), ({ x }) => near(x * x + x - 2, 0), ({ x }) => near((x + 2) * (x - 1), 0), ({ x }) => x === -2 || x === 1], xs);
-    assert.equal(forward, 0, 'lines 2 to 5 follow forwards');
-    return [-2, 1].every((x) => l1({ x })) ? 0 : 6;
-  })(), slips: [2, 0] },
-  { raw: 'square of an odd number is odd', key: firstWrongLine([({ k }) => true, ({ k }) => (2 * k + 1) ** 2 === 4 * k * k + 2 * k + 1, ({ k }) => (2 * k + 1) ** 2 === 2 * (2 * k * k + k) + 1], ks.map(({ k }) => ({ k }))), slips: [3, 0] },
-  { raw: 'is divisible by 4 for every even', key: 3, slips: [2, 0] },
-  { raw: 'if {m:n^2} is even then {m:n} is even. Line 1', key: 4, slips: [1, 3] },
-  { raw: 'Proof that {m:sqrt(2)} is irrational', key: 1, slips: [3, 2] },
-  { raw: 'Proof that {m:abs(x+1)>=x}', key: firstWrongLine([({ x }) => Math.abs(x + 1) >= x + 1, ({ x }) => x + 1 >= x, ({ x }) => Math.abs(x + 1) >= x], xs), slips: [2, 3] },
-  { raw: '{m:n^3-n} is divisible by 3', key: new Set(range(-30, 30).map((n) => ((n % 3) + 3) % 3)).size, slips: [2, 6] },
-  { raw: 'remainder 0 or 1 when divided by 4', key: [range(0, 3).map((r) => (r * r) % 4), range(0, 1).map((r) => ((2 * r + 1) ** 2) % 4)].length && 2, slips: [4, 1] },
-  { raw: 'Proof that {m:x^2>=x}', key: (() => { const covered = (x) => x >= 1 || x <= 0; const gap = xs.find(({ x }) => !covered(x) && x * x < x); return gap ? 3 : 0; })(), slips: [1, 2] },
-  { raw: '{m:abs(x)+abs(x-2)+abs(x-5)}', key: casesForModuli([0, 2, 5]), slips: [3, 8] },
-  { raw: '{m:(x-4)(x+2)=(x-4)*9}', key: xs.concat([{ x: 4 }]).filter(({ x }) => x - 4 === 0)[0].x, slips: [-4] },
-  { raw: 'implies {m:frac(1, x)<frac(1, y)}', key: (() => { const samples = []; for (let x = -3; x <= 3; x += 1) for (let y = -3; y <= 3; y += 1) if (x !== 0 && y !== 0) samples.push({ x, y }); return firstWrongLine([({ x, y }) => x > y, ({ x, y }) => 1 / x < 1 / y], samples); })(), slips: [3, 0] },
-  { raw: '{m:abs(x+3)+abs(x-4)}', key: casesForModuli([-3, 4]), slips: [2, 4] },
-  { raw: 'Proof that {m:1=2}', key: (() => { const lines = [({ a, b }) => a === b, ({ a, b }) => a * a === a * b, ({ a, b }) => a * a - b * b === a * b - b * b, ({ a, b }) => (a + b) * (a - b) === b * (a - b), ({ a, b }) => a + b === b, ({ a, b }) => 2 * b === b, () => false]; const samples = range(-3, 3).map((b) => ({ a: b, b })); return firstWrongLine(lines, samples); })(), slips: [7, 0] },
-  { raw: 'Proof that {m:(a+b)^2>=4ab}', key: firstWrongLine([({ a, b }) => (a + b) ** 2 - 4 * a * b === a * a + 2 * a * b + b * b - 4 * a * b, ({ a, b }) => (a + b) ** 2 - 4 * a * b === a * a - 2 * a * b - b * b, ({ a, b }) => (a + b) ** 2 - 4 * a * b === (a - b) ** 2], pairs), slips: [3, 4] },
-  { raw: '{m:abs(x-1)+abs(x-4)+abs(x-7)+abs(x+2)}', key: casesForModuli([1, 4, 7, -2]), slips: [4, 16] },
-  { raw: 'if {m:n^2} is odd then {m:n} is odd. Line 1', key: 5, slips: [4, 0] },
-  { raw: '{m:n^5-n}', key: new Set(range(-30, 30).map((n) => ((n % 5) + 5) % 5)).size, slips: [3, 10] },
+  { raw: 'A student solving {m:x^2=9}', correct: 'x=-3 also satisfies',
+    check: () => assert.equal((-3) ** 2, 9) },
+  // Section 1
+  { raw: 'Claim: {m:sqrt(2)+sqrt(3)<sqrt(10)}', correct: 'It starts from the claim',
+    check: () => {
+      assert.ok(Math.SQRT2 + Math.sqrt(3) < Math.sqrt(10)); // the claim is true
+      assert.ok(close((Math.SQRT2 + Math.sqrt(3)) ** 2, 5 + 2 * Math.sqrt(6)));
+      assert.ok(24 < 25);
+    } },
+  { raw: 'for every real {m:x != 0}, {m:x+frac(1,x)>=2}', correct: 'x=-1; line 1 multiplies by a negative x',
+    check: () => {
+      assert.equal(-1 + 1 / -1 >= 2, false); // the claim fails at x = -1
+      assert.ok((-1) ** 2 + 1 >= 2 * -1); // ... while line 1, unreversed, holds there
+      assert.ok([1, 2].every((x) => x + 1 / x >= 2));
+    } },
+  { raw: '{m:n^3-n} is a multiple of 6. Proof', correct: 'No line is wrong',
+    check: () => {
+      assert.ok(INTEGERS.every((n) => (n ** 3 - n) % 6 === 0));
+      assert.ok(INTEGERS.every((n) => (n - 1) * n * (n + 1) === n ** 3 - n));
+      assert.ok(INTEGERS.every((n) => [n - 1, n, n + 1].some(isEven) && [n - 1, n, n + 1].some((m) => m % 3 === 0)));
+      assert.ok(INTEGERS.every((n) => !(n % 2 === 0 && n % 3 === 0) || n % 6 === 0));
+    } },
+  { raw: 'if {m:(x-1)^2=(2x+1)^2} then {m:x=-2}', correct: 'Line 2',
+    check: () => {
+      assert.equal((0 - 1) ** 2, (2 * 0 + 1) ** 2); // x = 0 satisfies line 1
+      assert.notEqual(0 - 1, 2 * 0 + 1); // but not line 2
+      assert.deepEqual(range(-20, 20).filter((x) => (x - 1) ** 2 === (2 * x + 1) ** 2), [-2, 0]);
+    } },
+  // Section 2
+  { raw: 'if {m:ab} is even then {m:a} is even or {m:b} is even', correct: 'It proves the converse direction',
+    check: () => {
+      const values = range(-30, 30);
+      assert.ok(values.every((a) => values.every((b) => !isEven(a * b) || isEven(a) || isEven(b)))); // the claim is true
+    } },
+  { raw: 'by contradiction, a student begins', correct: 'The negation of',
+    check: () => { assert.ok(!isEven(9) && !isEven(3)); /* n = 3: n^2 odd and n odd, a consistent assumption */ } },
+  { raw: '{m:abs(x+y)<=abs(x)+abs(y)}', correct: 'Assuming both are non-negative loses generality',
+    check: () => {
+      assert.ok(REAL_GRID.every((x) => [-3, -0.5, 0, 2, 7].every((y) => Math.abs(x + y) <= Math.abs(x) + Math.abs(y) + 1e-12)));
+      assert.equal(Math.abs(3 + -5), 2); assert.equal(Math.abs(3) + Math.abs(-5), 8);
+    } },
+  // Flip it
+  { raw: 'valid proof that {m:sqrt(5)+sqrt(7)<sqrt(24)}', correct: '35<36',
+    check: () => {
+      assert.ok(Math.sqrt(5) + Math.sqrt(7) < Math.sqrt(24));
+      assert.ok(close((Math.sqrt(5) + Math.sqrt(7)) ** 2, 12 + 2 * Math.sqrt(35)));
+      assert.ok(Math.sqrt(5) + Math.sqrt(7) !== Math.sqrt(12));
+      assert.equal(Number((Math.sqrt(5) + Math.sqrt(7)).toFixed(2)), 4.88); assert.equal(Number(Math.sqrt(24).toFixed(2)), 4.90);
+    } },
+  { raw: 'is meant to find every solution', correct: 'x(x-4)=0',
+    check: () => assert.deepEqual(range(-20, 20).filter((x) => x * x === 4 * x), [0, 4]) },
+  // Spot the mistake
+  { raw: 'Dee reads', correct: 'An invalid argument says nothing',
+    check: () => assert.ok(Math.SQRT2 + Math.sqrt(3) < Math.sqrt(10)) },
+  { raw: 'Eve says', correct: 'Induction needs a step' },
+  { raw: 'Finn says', correct: 'Line 2 has already shown' },
+  // Mixed review
+  { raw: 'which of these steps is valid?', correct: 'From x^3>8 to x>2',
+    check: () => {
+      const steps = [[(x) => x * x > 4, (x) => x > 2], [(x) => 1 / x < 1, (x) => x > 1], [(x) => x ** 3 > 8, (x) => x > 2], [(x) => x * x >= x, (x) => x >= 1], [(x) => Math.abs(Math.sin(x)) < 1e-12, (x) => x === 0]];
+      const sample = [...REAL_GRID.filter((x) => x !== 0), Math.PI];
+      assert.deepEqual(steps.map(([before, after]) => sample.every((x) => !before(x) || after(x))), [false, false, true, false, false]);
+    } },
+  { raw: 'A computer checks a statement', correct: 'It is evidence, not a proof' },
+  { raw: 'To solve {m:abs(x-3)=2x}', correct: 'Only x=1',
+    check: () => {
+      assert.deepEqual([1, -3].filter((x) => 3 * x * x + 6 * x - 9 === 0), [1, -3]);
+      assert.deepEqual([1, -3].filter((x) => Math.abs(x - 3) === 2 * x), [1]);
+    } },
+  // Exam style
+  { raw: 'with {m:x<y}, then {m:x^2<y^2}', correct: 'C line 4',
+    check: () => {
+      const [x, y] = [-3, 1];
+      assert.ok(x < y && y - x > 0 && y * y - x * x === (y - x) * (y + x)); // lines 1 to 3 hold
+      assert.equal((y - x) * (y + x) > 0, false); // line 4 fails
+    } },
+  { raw: 'if {m:n} is prime then {m:2^n-1} is prime', correct: 'C The argument checks only special cases, and the claim is false',
+    check: () => {
+      assert.ok([2, 3, 5, 7].every((n) => isPrime(2 ** n - 1)));
+      assert.equal(2 ** 11 - 1, 2047); assert.equal(23 * 89, 2047); assert.ok(isPrime(11));
+    } },
+  { raw: '{m:n^2} is a multiple of 8, then {m:n} is a multiple of 4. Argument', correct: 'B The argument proves the converse of the claim; the claim itself is true',
+    check: () => assert.ok(INTEGERS.every((n) => ((n * n) % 8 !== 0) || n % 4 === 0)) },
+  { raw: 'by contradiction, that for every real {m:x>0}', correct: 'C Suppose there is a real x>0 with x+frac(4,x)<4',
+    check: () => {
+      const positive = REAL_GRID.filter((x) => x > 0);
+      assert.ok(positive.every((x) => x + 4 / x >= 4 - 1e-12)); // the claim is true
+      assert.equal(2 + 4 / 2, 4); // x = 2 gives exactly 4
+      assert.ok(positive.every((x) => close(x * (x + 4 / x - 4), (x - 2) ** 2)));
+    } },
+  { raw: 'leaves remainder 0 or 1 on division by 4', correct: 'E I and II only',
+    check: () => {
+      assert.ok(INTEGERS.every((n) => [0, 1].includes(((n * n) % 4 + 4) % 4)));
+      assert.ok(INTEGERS.every((n) => isEven(n) || !isEven(n)));
+      assert.ok(INTEGERS.some((n) => !isEven(n) && ((n - 1) % 4 + 4) % 4 !== 0)); // 4k + 1 misses 4k + 3
+    } },
 ];
-const typed = questions.filter((q) => q.answers !== undefined);
-function questionFor(spec) {
-  const found = typed.filter((q) => q.raw.includes(spec.raw));
-  assert.equal(found.length, 1, `exactly one typed question matches "${spec.raw.slice(0, 50)}", found ${found.length}`);
-  return found[0];
-}
 
-test('every typed question is covered by exactly one case, and every case finds a question', () => {
-  const matched = CASES.map(questionFor);
-  assert.equal(new Set(matched).size, CASES.length);
-  assert.deepEqual(typed.filter((q) => !matched.includes(q)).map((q) => q.text.slice(0, 70)), [], 'every typed question has a case');
+test('every multiple-choice question has a case, and its right option is the one worked out here', () => {
+  checkCases(SOURCE, CASES);
 });
 
-test('each typed key is the value worked out here', () => {
-  for (const spec of CASES) {
-    const q = questionFor(spec);
-    assert.ok(near(Number(q.answers), spec.key), `${q.text.slice(0, 70)}: key ${q.answers} should be ${spec.key}`);
-  }
+test('every question has one right option, a reason on each wrong one, a ladder and a solution', () => {
+  checkEveryQuestion(SOURCE);
 });
 
-test('each wrong-answer value is a slip computed here, and is never the key', () => {
-  for (const spec of CASES) {
-    const q = questionFor(spec);
-    for (const value of q.wrong) {
-      assert.ok(!near(Number(value), spec.key), `${q.text.slice(0, 60)}: wrong value ${value} is the key`);
-      assert.ok(spec.slips.some((slip) => near(slip, Number(value))), `${q.text.slice(0, 60)}: wrong value ${value} is not a named slip (${spec.slips.join(', ')})`);
-    }
-    for (const slip of spec.slips) {
-      assert.ok(!near(slip, spec.key), `${q.text.slice(0, 60)}: slip ${slip} is the key`);
-    }
-  }
+test('the exam-style questions are lettered multiple choice with at least five options', () => {
+  checkExamStyle(SOURCE);
 });
 
-test('a mark scheme has as many marks as its question, and its last line names the key', () => {
-  for (const q of questions.filter((candidate) => candidate.marks > 0)) {
-    const lines = [...q.block.matchAll(/<li><b>([MAB])1<\/b>([\s\S]*?)<\/li>/g)];
-    assert.equal(lines.length, q.marks, `${q.text.slice(0, 60)}: ${lines.length} mark lines for ${q.marks} marks`);
-    if (q.answers !== undefined) assert.ok(lines.at(-1)[2].includes(q.answers), `${q.text.slice(0, 60)}: last mark line names the key`);
-  }
-  const examQuestions = questions.filter((candidate) => candidate.marks > 0);
-  const total = (part) => part.reduce((t, q) => t + q.marks, 0);
-  assert.equal(total(examQuestions), 10);
-  assert.equal(total(examQuestions.slice(0, 3)), 6);
-  assert.equal(total(examQuestions.slice(3)), 4);
+test('the page has the parts a logic page needs, no banned word and no arrow', () => {
+  checkLogicPageParts(SOURCE, { id: 'logic-judging-proofs', nextId: 'logic-ordering-proofs', nextTitle: 'Putting the lines of a proof in order', numberedSections: 2 });
+  assert.doesNotMatch(SOURCE, /answer 0 if/i, 'no number codes for "no error"');
+  assert.match(SOURCE, /href="habit-write-up.html"/, 'writing steps with reasons is cross-referred to the habit page');
 });
-
-test('every multiple-choice question has exactly one right option and a reason for each wrong one', () => {
-  const choices = questions.filter((q) => q.type === 'mc');
-  assert.equal(choices.length, 7);
-  for (const q of choices) {
-    const options = [...q.block.matchAll(/<li data-correct>|<li data-why="([^"]+)"/g)];
-    assert.equal(options.filter((m) => m[0] === '<li data-correct>').length, 1, `${q.text.slice(0, 60)}: one right option`);
-    assert.equal(options.filter((m) => m[1]).length, 2, `${q.text.slice(0, 60)}: two wrong options with a reason`);
-  }
-});
-
-test('the page has the parts a topic needs and no banned word', () => {
-  assert.match(SOURCE, /\{page-facts\}\s*\{\/page-facts\}/);
-  assert.match(SOURCE, /class="flip-section"/);
-  assert.match(SOURCE, /<h2>Spot the mistake<\/h2>/);
-  assert.match(SOURCE, /<h2>Exam style<\/h2>/);
-  assert.match(SOURCE, /data-checklist="logic-judging-proofs"/);
-  assert.match(SOURCE, /\{unlocks\}/);
-  assert.deepEqual([...SOURCE.matchAll(/<h2>(\d+)\. ([^<]+)<\/h2>/g)].map((m) => Number(m[1])), [1, 2, 3]);
-  assert.equal(/\b(just|simply|easy|easily|obviously|clearly)\b/i.test(plain(SOURCE)), false, 'a banned word');
-  assert.equal(/https?:\/\//.test(SOURCE), false, 'no external link');
-});
-
 
 test('the worked examples, faded examples and explanations say what is true', () => {
-  // lesson 1
-  assert.equal(firstWrongLine([({ x }) => near(x * x, 4 * x), ({ x }) => near(x, 4)], xs.concat([{ x: 0 }, { x: 4 }])), 2);
-  assert.equal(firstWrongLine([({ x }) => x > 2, ({ x }) => x * x > 2 * x], xs), 0);
-  assert.equal(firstWrongLine([({ x }) => near((x - 3) * (x - 1), (x - 3) * (x + 4)), ({ x }) => near(x - 1, x + 4)], xs.concat([{ x: 3 }])), 2);
-  assert.ok(near((3 - 3) * (3 - 1), (3 - 3) * (3 + 4)) && !near(3 - 1, 3 + 4));
-  assert.equal(firstWrongLine([({ x }) => near(x * (x - 3), 0), ({ x }) => near(x - 3, 0)], xs.concat([{ x: 0 }, { x: 3 }])), 2);
-  assert.ok(near(0 * (0 - 3), 0) && !near(0 - 3, 0));
-  assert.ok(2 * 2 * 2 === 8 && (4 ** 2) === 4 * 4);
-  // lesson 2
-  assert.ok(range(1, 40).every((n) => (3 + 5) % 2 === 0 && n === n)); assert.equal(3 + 5, 8);
-  assert.ok(range(-10, 10).every((a) => range(-10, 10).every((b) => (2 * a + 2 * b) % 2 === 0 && 2 * a + 2 * b === 2 * (a + b))));
-  assert.ok(range(-10, 10).every((a) => range(-10, 10).every((b) => (2 * a + 1) * (2 * b + 1) === 2 * (2 * a * b + a + b) + 1)));
-  assert.equal(3 * 5, 15);
-  assert.ok(range(1, 20).filter((n) => n % 2 === 0).every((n) => (n * n) % 4 === 0));
-  assert.ok(range(1, 20).every((n) => (n * n) % 2 !== 0 || n % 2 === 0));
-  assert.ok(range(-9, 9).every((x) => Math.abs(x + 1) >= x));
-  // lesson 3
-  assert.ok(range(-20, 20).every((n) => (n * n + n) % 2 === 0));
-  assert.ok(range(-20, 20).every((k) => 4 * k * k + 2 * k === 2 * (2 * k * k + k) && 4 * k * k + 6 * k + 2 === 2 * (2 * k * k + 3 * k + 1) && (2 * k + 1) ** 2 + (2 * k + 1) === 4 * k * k + 6 * k + 2));
-  assert.equal(casesForModuli([3, -1]), 3);
-  assert.equal(casesForModuli([1, -2]), 3);
-  assert.ok(range(-20, 20).every((n) => (n ** 3 - n) % 3 === 0));
-  assert.ok(0.5 * 0.5 < 0.5 && 0.25 < 0.5);
-  assert.deepEqual([...new Set(range(-8, 8).map((n) => ((n * n) % 4 + 4) % 4))].sort(), [0, 1]);
-  // flip it
-  assert.ok(near((5 - 5) * (5 + 1), (5 - 5) * 7) && !near(5 + 1, 7));
-  assert.ok(1 > 0 && !(1 * -1 > 0 * -1) && 3 * 2 > 1 * 2 && -2 * 1 > -3 * 1);
-  // spot the mistake
-  assert.ok(!(0 === 1) && casesForModuli([0]) === 2);
-  // exam style
-  assert.equal(1 - 1, 0); assert.ok(1 * 1 === 1);
-  assert.ok(range(-10, 10).every((n) => (n ** 5 - n) % 5 === 0));
-  assert.ok(range(-20, 20).every((k) => (2 * k + 1) ** 2 === 4 * k * k + 4 * k + 1 && 4 * k * k + 4 * k + 1 === 2 * (2 * k * k + 2 * k) + 1));
+  // a^2 + b^2 >= 2ab, from (a - b)^2 >= 0.
+  for (const a of range(-10, 10)) for (const b of range(-10, 10)) assert.ok(a * a + b * b >= 2 * a * b);
+  // a^2 - b^2 = 2a - 2b with a = b = 5: true, while a + b = 2 is false.
+  assert.equal(5 * 5 - 5 * 5, 2 * 5 - 2 * 5); assert.notEqual(5 + 5, 2);
+  // The "2 = 1" proof: with a = b, lines 1 to 4 hold, line 5 (a + b = b) fails.
+  const [a, b] = [3, 3];
+  assert.ok(a * a === a * b && a * a - b * b === a * b - b * b && (a + b) * (a - b) === b * (a - b));
+  assert.notEqual(a + b, b);
+  // Section 2: multiples of 3 have square a multiple of 3; 3k + 1 and 3k + 2 give remainder 1.
+  assert.ok(INTEGERS.every((n) => (n * n) % 3 !== 0 || n % 3 === 0));
+  assert.ok(range(0, 500).every((k) => (3 * k + 1) ** 2 % 3 === 1 && (3 * k + 2) ** 2 % 3 === 1));
+  // Faded: 2^n > n for every positive integer n, and 2k >= k + 1 for k >= 1.
+  assert.ok(range(1, 60).every((n) => 2 ** n > n)); assert.ok(range(1, 100).every((k) => 2 * k >= k + 1));
+  // From drill to exam: f(x) = x^3 - 3x + 1 has three real roots.
+  const f = (x) => x ** 3 - 3 * x + 1;
+  assert.deepEqual([f(-2), f(-1), f(0), f(1), f(2)], [-1, 3, 1, -1, 3]);
+  const fine = range(-3000, 3000).map((i) => i / 1000);
+  const signChanges = fine.slice(1).filter((x, i) => Math.sign(f(x)) !== Math.sign(f(fine[i]))).length;
+  assert.equal(signChanges, 3);
 });
 
 test('the faded blanks are the values worked out here', () => {
-  const faded = SOURCE.split('<div class="worked faded">').slice(1).map((block) => [...block.slice(0, block.indexOf('</details>')).matchAll(/class="blank" data-answers="([^"]*)"/g)].map((m) => Number(m[1])));
-  assert.deepEqual(faded, [
-    [2, 3],
-    [3, 2],
-    [2, casesForModuli([1, -2])],
-  ]);
+  const blanks = [...SOURCE.matchAll(/<span class="blank" data-answers="([^"]*)">/g)].map((m) => m[1]);
+  assert.deepEqual(blanks, ['5', '0', '3', 'induction']);
 });
