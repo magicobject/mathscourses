@@ -16,6 +16,19 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Beyond A-level Course</a> <span aria-hidden="true">/</span> <span>Change the variable or the viewpoint</span></nav>
     {page-facts}
     {/page-facts}
+    <div class="key path-box">
+      <h2>Your path on this page</h2>
+      <ul class="tick">
+        <li><b>Warm-up (2 questions, about 3 minutes).</b> It checks squaring a bracket, and solving a quadratic by the usual method. If you miss one, the wrong-answer message says where to look.</li>
+        <li><b>Lessons 1 to 3 (about 20 minutes each).</b> Each has a short explanation, worked examples (the last one for you to finish) and a Check set. Do them in order: lesson 2 and lesson 3 build on the one before.</li>
+        <li><b>Flip it, Spot the mistake and Mixed review (about 20 minutes).</b> These turn the idea round and test whether it has stuck.</li>
+        <li><b>Exam style (about 15 minutes).</b> Two short questions in the style of a mark scheme: write your answer on paper first.</li>
+        <li><b>From drill to exam (about 10 minutes).</b> Why the examples are small, and a full worked question at the level of the real test.</li>
+      </ul>
+      <p><b>Time:</b> about 85 minutes. It is built to be done in short sittings; the page remembers which questions you have answered.</p>
+      <p><b>If you already know it:</b> If both are right, skim the worked examples of lesson 1 (a quadratic in disguise) and do its Check set. Lesson 2 (an expression that is the same for x and 1/x) is the new idea, so give it your full attention.</p>
+      <p><b>Leave with this one habit:</b> After a substitution has done its work, go back to the original variable before you give the answer.</p>
+    </div>
   </div>
 </section>
 
@@ -492,6 +505,31 @@
   </div>
 </section>
 
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>From drill to exam</h2>
+    <h3>Why the examples on this page are small</h3>
+    <p>The substitutions on this page are chosen so that the new equation is a small quadratic that factorises. That is deliberate: the aim is to see that the substitution is available, not to fight with awkward numbers afterwards.</p>
+    <h3>What the real question looks like</h3>
+    <p>A real question gives you a quartic with nothing to tell you which substitution to use, and the answer is about the original variable, so the last step (going back, and counting what survives) carries marks. The algebra after the substitution is longer, and a discriminant has to be checked on each branch.</p>
+    <div class="worked">
+      <h3>Worked example: a palindromic quartic</h3>
+      <p>This one is shown with its full solution, not asked. Read the question, cover the steps and try it for a few minutes, then compare.</p>
+      <p>Find the sum of all the distinct real solutions of {m:x^4-6x^3+10x^2-6x+1=0}.</p>
+      <ol class="steps">
+        <li>The coefficients read the same forwards and backwards, which suggests swapping {m:x} and {m:frac(1, x)}. Since {m:x=0} is not a solution, divide by {m:x^2}: {m:x^2-6x+10-frac(6, x)+frac(1, x^2)=0}.</li>
+        <li>Group the terms: {m:(x^2+frac(1, x^2))-6(x+frac(1, x))+10=0}. Let {m:t=x+frac(1, x)}, so {m:x^2+frac(1, x^2)=t^2-2}. The equation becomes {m:t^2-6t+8=0}, so {m:(t-2)(t-4)=0} and {m:t=2} or {m:t=4}.</li>
+        <li>Now go back to {m:x}. {m:x+frac(1, x)=2} gives {m:x^2-2x+1=0}, so {m:x=1} (one solution). {m:x+frac(1, x)=4} gives {m:x^2-4x+1=0}, with discriminant {m:16-4=12}, which is positive, so {m:x=2+sqrt(3)} or {m:2-sqrt(3)}.</li>
+        <li>The distinct real solutions are 1, {m:2+sqrt(3)} and {m:2-sqrt(3)}. Their sum is {m:1+4=5}.</li>
+        <li>A check on the coefficients: the sum of all four roots, counting the double root 1 twice, is 6 (minus the coefficient of {m:x^3}), and {m:1+1+4=6}.</li>
+      </ol>
+      <p>The answer is 5.</p>
+    </div>
+    <h3>Scaling up from the drill</h3>
+    <p>To scale up, ask two questions of any equation that looks too big: is there a repeated piece, or a symmetry between {m:x} and {m:frac(1, x)}? Then do the whole round trip (substitute, solve, go back) and count what survives, as steps 2 and 3 do. A question that asks for &ldquo;distinct&rdquo; solutions is testing step 3.</p>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>
@@ -505,6 +543,7 @@
     </ul>
     <p class="muted">Come back in a week and tick again, without looking.</p>
     {unlocks}
+    <p><b>Next:</b> <a href="habit-estimate-bound.html">Estimate and bound</a>. <b>Back:</b> <a href="habit-symmetry.html">Use symmetry and what stays the same</a>.</p>
     <p><a class="btn btn-navy" href="index.html#pyramid">Back to the map</a></p>
   </div>
 </section>
