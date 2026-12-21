@@ -97,6 +97,8 @@ export const BIG_IDEAS_PAGES = [
     navLabel: 'Area model',
     titleContains: 'Multiplying with a Rectangle',
     headingPattern: 'Multiplying with a rectangle',
+  },
+  {
     id: 'bar-model',
     idea: 'representation',
     ages: '7 to 11',
