@@ -200,7 +200,7 @@
       <p>Find {m:int() x(x^2+1)^3 dx}, with {m:u=x^2+1}.</p>
       <ol class="steps">
         <li>Differentiate: {m:frac(du, dx)=2x}, so {m:du=2x dx}. Then {m:x dx=frac(1, 2) du}.</li>
-        <li>Replace: {m:int() u^3*frac(1, 2) du=frac(1, 2)*frac(u^4, 4)+c=frac(u^4, 8)+c}.</li>
+        <li>Replace: {m:int() u^3frac(1, 2) du=frac(1, 2)*frac(u^4, 4)+c=frac(u^4, 8)+c}.</li>
         <li>Change back: {m:frac((x^2+1)^4, 8)+c}. This is the same answer as in lesson 1.</li>
       </ol>
       <!-- No figure: this is a one-line integration; the same integrand is drawn in lesson 1. -->
@@ -260,7 +260,7 @@
       <p class="qtext">Find {m:int() sin(x) cos^4(x) dx}. Include + c. Type it like cos^3(x)/3+c.</p>
       <ol class="ladder"><li>Let {m:u=cos(x)}. Then {m:frac(du, dx)=-sin(x)}.</li><li>So {m:sin(x) dx=-du}. Mind the minus sign.</li></ol>
       <ul class="wrong"><li data-if="cos^5(x)/5+c;(1/5)cos^5(x)+c;(cos(x))^5/5+c">You lost the minus sign. The derivative of {m:cos(x)} is {m:-sin(x)}, so {m:sin(x) dx=-du}.</li><li data-if="-cos^4(x)/4+c;-(1/4)cos^4(x)+c">You used the wrong power. The integrand has {m:cos^4(x)}, which is {m:u^4}, and the integral of {m:u^4} is {m:frac(u^5, 5)}.</li><li data-if="-cos^5(x)/5;-(1/5)cos^5(x);-(cos(x))^5/5">You left out + c. An integral without limits always ends in + c, because every constant differentiates to 0.</li></ul>
-      <div class="solution"><p>{m:u=cos(x)} gives {m:sin(x) dx=-du}. So {m:int() u^4*(-1) du=-frac(u^5, 5)+c=-frac(cos^5(x), 5)+c}.</p></div>
+      <div class="solution"><p>{m:u=cos(x)} gives {m:sin(x) dx=-du}. So {m:int() u^4(-1) du=-frac(u^5, 5)+c=-frac(cos^5(x), 5)+c}.</p></div>
     </div>
     <div class="q" data-answers="(10/9)(x^3+4)^(3/2)+c;10(x^3+4)^(3/2)/9+c;(10/9)(x^3+4)^1.5+c" data-mode="exact">
       <p class="qtext">Find {m:int() 5x^2 sqrt(x^3+4) dx}. Include + c. Type it like (4/3)(2x+1)^(3/2)+c.</p>
@@ -320,7 +320,7 @@
       <p>Find {m:int() frac(x, sqrt(2x+1)) dx}, with {m:u=2x+1}.</p>
       <ol class="steps">
         <li>Then {m:du=2 dx}, so {m:dx=frac(du, 2)}. Also {m:x=frac(u-1, 2)}.</li>
-        <li>Replace: {m:int() frac(u-1, 2)*frac(1, u^(1/2))*frac(1, 2) du}. The two halves multiply to {m:frac(1, 4)}.</li>
+        <li>Replace: {m:int() frac(u-1, 2)frac(1, u^(1/2))frac(1, 2) du}. The two halves multiply to {m:frac(1, 4)}.</li>
         <li>Divide each term of {m:u-1} by {m:u^(1/2)}: {m:frac(u, u^(1/2))=u^(1/2)} and {m:frac(1, u^(1/2))=u^(-1/2)}. So the integral is {m:frac(1, 4) int() (u^(1/2)-u^(-1/2)) du}.</li>
         <li>Integrate: {m:frac(1, 4)(frac(2, 3) u^(3/2)-2u^(1/2))+c}. Change back: {m:frac(1, 6)(2x+1)^(3/2)-frac(1, 2)(2x+1)^(1/2)+c}.</li>
       </ol>
@@ -393,7 +393,7 @@
       <ol class="steps">
         <li>Let {m:u=x^2+1}. Then {m:du=2x dx}, so {m:x dx=frac(1, 2) du}.</li>
         <li>New limits: when {m:x=0}, {m:u=1}. When {m:x=2}, {m:u=5}.</li>
-        <li>Replace: {m:int(1, 5) frac(1, u)*frac(1, 2) du=frac(1, 2)(ln 5-ln 1)=frac(1, 2) ln 5}, because {m:ln 1=0}. This is about 0.805.</li>
+        <li>Replace: {m:int(1, 5) frac(1, u)frac(1, 2) du=frac(1, 2)(ln 5-ln 1)=frac(1, 2) ln 5}, because {m:ln 1=0}. This is about 0.805.</li>
       </ol>
       <!-- The figure above shows this area. -->
     </div>

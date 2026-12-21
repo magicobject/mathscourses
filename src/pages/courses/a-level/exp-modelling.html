@@ -81,7 +81,7 @@
 <section>
   <div class="wrap narrow">
     <h2>1. Growth and decay models</h2>
-    <p>An {term:exponential-model|exponential model} is a formula such as {m:y=A*b^t}. Here t is time, and A and b are fixed numbers. The unknown t is in the power. Many real quantities fit it: a bank balance, the number of bacteria in a dish, the value of a car.</p>
+    <p>An {term:exponential-model|exponential model} is a formula such as {m:y=Ab^t}. Here t is time, and A and b are fixed numbers. The unknown t is in the power. Many real quantities fit it: a bank balance, the number of bacteria in a dish, the value of a car.</p>
     <p>Here is a table for {m:N=100*1.5^t}, where N is the number of bacteria and t is the time in hours. Each hour multiplies N by 1.5. The model gives 337.5, which is not a whole number. A model describes a trend, so its values need not be whole numbers.</p>
     <table class="data">
       <thead><tr><th scope="col">t</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead>
@@ -89,7 +89,7 @@
     </table>
     <figure class="figure-lg">{fig:exp-modelling-growth-decay}<figcaption>Look at the point {m:(0, 100)}. Both curves start there. The solid curve is {m:N=100*1.5^t}, and it rises more and more steeply. The dashed curve is {m:N=100*0.6^t}, and it falls towards the t-axis.</figcaption></figure>
     <div class="key">
-      <p><b>Key idea:</b> in the model {m:y=A*b^t}, A and b are positive and b is not 1. The number A is the {term:initial-value|initial value}, the value of y when {m:t=0}. The number b is the {term:growth-factor|growth factor}: each time t goes up by 1, y is multiplied by b. If {m:b>1}, y grows, and this is {term:exponential-growth|exponential growth}. If {m:0<b<1}, y falls, and this is {term:exponential-decay|exponential decay}. A rise of r% in each step has {m:b=1+frac(r, 100)}. A fall of r% has {m:b=1-frac(r, 100)}.</p>
+      <p><b>Key idea:</b> in the model {m:y=Ab^t}, A and b are positive and b is not 1. The number A is the {term:initial-value|initial value}, the value of y when {m:t=0}. The number b is the {term:growth-factor|growth factor}: each time t goes up by 1, y is multiplied by b. If {m:b>1}, y grows, and this is {term:exponential-growth|exponential growth}. If {m:0<b<1}, y falls, and this is {term:exponential-decay|exponential decay}. A rise of r% in each step has {m:b=1+frac(r, 100)}. A fall of r% has {m:b=1-frac(r, 100)}.</p>
     </div>
     <h3>What happens for large t?</h3>
     <p>Put big values of t into the two models. The table gives each value to 3 significant figures.</p>
@@ -101,7 +101,7 @@
       </tbody>
     </table>
     <div class="key">
-      <p><b>Key idea:</b> take {m:y=A*b^t} with {m:A>0}. If {m:b>1}, then y becomes larger than any number you choose, once t is large enough. If {m:0<b<1}, then y gets closer and closer to 0 as t gets large, but y is never equal to 0. The t-axis is an {term:asymptote}.</p>
+      <p><b>Key idea:</b> take {m:y=Ab^t} with {m:A>0}. If {m:b>1}, then y becomes larger than any number you choose, once t is large enough. If {m:0<b<1}, then y gets closer and closer to 0 as t gets large, but y is never equal to 0. The t-axis is an {term:asymptote}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a car loses value</h3>
@@ -137,7 +137,7 @@
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>A colony of bacteria starts with 400 cells and grows by 20% each hour. Write {m:N=400*b^t}. Find N after 3 hours.</p>
+      <p>A colony of bacteria starts with 400 cells and grows by 20% each hour. Write {m:N=400b^t}. Find N after 3 hours.</p>
       <ol class="steps">
         <li>A rise of 20% gives {m:b=1+frac(20, 100)=}<span class="blank" data-answers="1.2">___</span>.</li>
         <li>Put {m:t=3}: {m:N=400*1.2^3=}<span class="blank" data-answers="691.2">___</span>.</li>
@@ -216,7 +216,7 @@
     <p>The same family of curves can be written with the number e. The usual form is {m:y=A e^(k t)}. The number k is called the {term:rate-constant|rate constant}. Its sign decides the shape.</p>
     <figure class="figure-lg">{fig:exp-modelling-e}<figcaption>Look at the point {m:(0, 50)}. Both curves start there. In the solid curve {m:k=0.3}, which is positive, and the curve rises. In the dashed curve {m:k=-0.3}, which is negative, and the curve falls.</figcaption></figure>
     <div class="key">
-      <p><b>Key idea:</b> in the model {m:y=A e^(k t)}, take {m:A>0}. The number A is the initial value, because {m:e^0=1}. If {m:k>0}, y grows and becomes larger than any number you choose. If {m:k<0}, y decays towards 0 and never reaches it. The model is the same as {m:y=A*b^t} when {m:b=e^k}, which means {m:k=ln b}. Each unit of t multiplies y by {m:e^k}. It does not multiply y by k.</p>
+      <p><b>Key idea:</b> in the model {m:y=A e^(k t)}, take {m:A>0}. The number A is the initial value, because {m:e^0=1}. If {m:k>0}, y grows and becomes larger than any number you choose. If {m:k<0}, y decays towards 0 and never reaches it. The model is the same as {m:y=Ab^t} when {m:b=e^k}, which means {m:k=ln b}. Each unit of t multiplies y by {m:e^k}. It does not multiply y by k.</p>
     </div>
     <div class="worked">
       <h3>Worked example: change the form</h3>
@@ -495,12 +495,12 @@
 <section>
   <div class="wrap narrow">
     <h2>4. Straight lines from y = A b<sup>x</sup></h2>
-    <p>The exponential model is {m:y=A*b^x}, where A and b are positive. Take logarithms of both sides. Use the product law and then the power law:</p>
+    <p>The exponential model is {m:y=Ab^x}, where A and b are positive. Take logarithms of both sides. Use the product law and then the power law:</p>
     {md:log y=log(A*b^x)=log A+x log b}
     <p>Write this as {m:log y=(log b) x+log A}. Compare with {m:Y=m X+c}. Now {m:Y=log y}, but {m:X=x} itself. Only the y-values are changed to logarithms. This graph is a {term:semi-log-graph|semi-log graph}.</p>
     <div class="key">
-      <p><b>Key idea:</b> if {m:y=A*b^x} with {m:A>0} and {m:b>0}, then {m:log y=(log b) x+log A}. So the graph of {m:log y} against x is a straight line. Its gradient is {m:log b} and its vertical intercept is {m:log A}. For {m:y=A e^(k x)} with {m:A>0}, use ln: {m:ln y=k x+ln A}, so the gradient is k and the intercept is {m:ln A}. Undo the logarithm to get back to b or A.</p>
-      <p>Some exam papers write this model as {m:y=k*b^x}. There k is the number in front, the job A does on this page. It is not the rate constant.</p>
+      <p><b>Key idea:</b> if {m:y=Ab^x} with {m:A>0} and {m:b>0}, then {m:log y=(log b) x+log A}. So the graph of {m:log y} against x is a straight line. Its gradient is {m:log b} and its vertical intercept is {m:log A}. For {m:y=A e^(k x)} with {m:A>0}, use ln: {m:ln y=k x+ln A}, so the gradient is k and the intercept is {m:ln A}. Undo the logarithm to get back to b or A.</p>
+      <p>Some exam papers write this model as {m:y=kb^x}. There k is the number in front, the job A does on this page. It is not the rate constant.</p>
     </div>
     <div class="worked">
       <h3>Worked example: an exponential becomes a line</h3>
@@ -526,7 +526,7 @@
     <!-- No picture for the next two worked examples: the first only solves two equations, and the second compares tables of numbers. -->
     <div class="worked">
       <h3>Worked example: find b and A from two points</h3>
-      <p>The model {m:y=A*b^x} passes through {m:(1, 6)} and {m:(3, 54)}. Find b and A.</p>
+      <p>The model {m:y=Ab^x} passes through {m:(1, 6)} and {m:(3, 54)}. Find b and A.</p>
       <ol class="steps">
         <li>Use logarithms to base 10: {m:log 6=0.778} and {m:log 54=1.732}.</li>
         <li>The gradient is {m:log b=frac(1.732-0.778, 3-1)=0.477}. So {m:b=10^(0.477)=3}.</li>
@@ -537,11 +537,11 @@
     <h3>Which graph is straight?</h3>
     <p>You may not know which model fits some data. Plot both graphs, or work out the numbers for both. Real data lie close to a line, not exactly on it.</p>
     <div class="key">
-      <p><b>Key idea:</b> if {m:log y} against {m:log x} is a straight line, then {m:y=a x^n} fits. If {m:log y} against x is a straight line, then {m:y=A*b^x} fits. A straight line has the same gradient between every pair of points.</p>
+      <p><b>Key idea:</b> if {m:log y} against {m:log x} is a straight line, then {m:y=a x^n} fits. If {m:log y} against x is a straight line, then {m:y=Ab^x} fits. A straight line has the same gradient between every pair of points.</p>
     </div>
     <div class="worked">
       <h3>Worked example: choose the model</h3>
-      <p>The table gives data. Decide whether {m:y=a x^n} or {m:y=A*b^x} fits better.</p>
+      <p>The table gives data. Decide whether {m:y=a x^n} or {m:y=Ab^x} fits better.</p>
       <table class="data">
         <thead><tr><th scope="col">x</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead>
         <tbody>
@@ -555,7 +555,7 @@
         <li>Plot {m:log y} against {m:log x}. The gradient from {m:x=1} to {m:x=2} is {m:frac(0.4771, 0.3010)=1.585}. From {m:x=2} to {m:x=3} it is {m:frac(0.4771, 0.1761)=2.709}.</li>
         <li>The second gradient is different, so that graph is not a straight line.</li>
       </ol>
-      <p>The model {m:y=A*b^x} fits. Here {m:log b=0.4771}, so {m:b=3}.</p>
+      <p>The model {m:y=Ab^x} fits. Here {m:log b=0.4771}, so {m:b=3}.</p>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
@@ -602,7 +602,7 @@
       <div class="solution"><p>{m:ln A=1.3}, so {m:A=e^(1.3)=3.6693}. To 3 significant figures, {m:A=3.67}.</p></div>
     </div>
     <div class="q" data-answers="2.51" data-mode="value">
-      <p class="qtext">The graph of {m:log y} against x, with logarithms to base 10, is a straight line through {m:(0, 1.2)} and {m:(4, 2.8)}. The model is {m:y=A*b^x}. Find b to 3 significant figures. Type only the number.</p>
+      <p class="qtext">The graph of {m:log y} against x, with logarithms to base 10, is a straight line through {m:(0, 1.2)} and {m:(4, 2.8)}. The model is {m:y=Ab^x}. Find b to 3 significant figures. Type only the number.</p>
       <figure class="qfig-lg">{fig:exp-modelling-q-semilog}</figure>
       <ol class="ladder"><li>The gradient of the line is {m:log b}.</li><li>Find the gradient. Then raise 10 to that power.</li></ol>
       <ul class="wrong">
@@ -612,7 +612,7 @@
       <div class="solution"><p>The gradient is {m:log b=frac(2.8-1.2, 4-0)=0.4}. So {m:b=10^(0.4)=2.5119}, which is 2.51 to 3 significant figures.</p></div>
     </div>
     <div class="q" data-answers="2" data-mode="value">
-      <p class="qtext">A model {m:y=A*b^x} passes through {m:(2, 20)} and {m:(4, 80)}. Find b. Type only the number.</p>
+      <p class="qtext">A model {m:y=Ab^x} passes through {m:(2, 20)} and {m:(4, 80)}. Find b. Type only the number.</p>
       <ol class="ladder"><li>Write one equation for each point.</li><li>Divide the equation for the larger x by the other. The A cancels.</li></ol>
       <ul class="wrong">
         <li data-if="4">That is {m:b^2}, which is what the division gives. Take the square root to find b.</li>
@@ -621,7 +621,7 @@
       <div class="solution"><p>{m:A b^2=20} and {m:A b^4=80}. Divide: {m:b^2=4}. So {m:b=2}, because b is positive.</p></div>
     </div>
     <div class="q" data-answers="5" data-mode="value">
-      <p class="qtext">A model {m:y=A*b^x} passes through {m:(2, 20)} and {m:(4, 80)}. Find A. Type only the number.</p>
+      <p class="qtext">A model {m:y=Ab^x} passes through {m:(2, 20)} and {m:(4, 80)}. Find A. Type only the number.</p>
       <ol class="ladder"><li>First find b by dividing the two equations.</li><li>Put b into the equation for the point {m:(2, 20)}.</li></ol>
       <ul class="wrong">
         <li data-if="10">You divided 20 by 2. The equation is {m:A b^2=20}, so divide by {m:b^2}.</li>
@@ -642,7 +642,7 @@
       <tbody><tr><th scope="row">gradient of the chord</th><td>2.2140</td><td>2.0201</td><td>2.0020</td></tr></tbody>
     </table>
     <p>The values get close to 2. At {m:x=0}, the height is {m:e^0=1}. The table suggests that the gradient at {m:x=0} is 2 times the height.</p>
-    <p>The same happens at every point. The chord from x to {m:x+h} has gradient {m:frac(e^(2(x+h))-e^(2x), h)}. Since {m:e^(2(x+h))=e^(2x)*e^(2h)}, this is {m:e^(2x)*frac(e^(2h)-1, h)}. The second factor is the one in the table, and it gets close to 2. So the gradient at x is {m:2 e^(2x)}: 2 times the height there. With any k in place of 2, the factor {m:frac(e^(k h)-1, h)} gets close to k (Why it works, below, explains this). Multiplying the curve by A multiplies every height and every rise by A, so the gradient of {m:A e^(k x)} is {m:A k e^(k x)}.</p>
+    <p>The same happens at every point. The chord from x to {m:x+h} has gradient {m:frac(e^(2(x+h))-e^(2x), h)}. Since {m:e^(2(x+h))=e^(2x)e^(2h)}, this is {m:e^(2x)frac(e^(2h)-1, h)}. The second factor is the one in the table, and it gets close to 2. So the gradient at x is {m:2 e^(2x)}: 2 times the height there. With any k in place of 2, the factor {m:frac(e^(k h)-1, h)} gets close to k (Why it works, below, explains this). Multiplying the curve by A multiplies every height and every rise by A, so the gradient of {m:A e^(k x)} is {m:A k e^(k x)}.</p>
     <div class="key">
       <p><b>Key idea:</b> for any constant k, the gradient of {m:y=e^(k x)} is {m:k e^(k x)}. That is {m:frac(dy, dx)=k e^(k x)}, read as &ldquo;dy by dx equals k e to the kx&rdquo;. For {m:y=A e^(k x)} the gradient is {m:A k e^(k x)=k y}. So the gradient at any point is k times the height of the curve there. The proof comes in the topic Differentiating standard functions.</p>
     </div>
@@ -747,7 +747,7 @@
     <h2>6. Assumptions and refining a model</h2>
     <p>A model is a simple description of something real. It rests on assumptions. If an assumption is false, the model can give nonsense, even when the arithmetic is right.</p>
     <div class="key">
-      <p><b>Key idea:</b> the model {m:y=A*b^t} assumes that y is multiplied by the same factor in every equal step, and that nothing limits it. To judge a model, compare what it predicts with real data, and ask whether its assumptions are reasonable. To refine a model, change the assumption that failed, and then test the new model against the data again.</p>
+      <p><b>Key idea:</b> the model {m:y=Ab^t} assumes that y is multiplied by the same factor in every equal step, and that nothing limits it. To judge a model, compare what it predicts with real data, and ask whether its assumptions are reasonable. To refine a model, change the assumption that failed, and then test the new model against the data again.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a model for fish</h3>
@@ -1061,7 +1061,7 @@
       </div>
     </div>
     <div class="q" data-answers="4" data-mode="value" data-marks="4">
-      <p class="qtext">[4 marks] The model {m:y=A*b^x} passes through {m:(2, 36)} and {m:(5, 972)}. Find A. Type only the number.</p>
+      <p class="qtext">[4 marks] The model {m:y=Ab^x} passes through {m:(2, 36)} and {m:(5, 972)}. Find A. Type only the number.</p>
       <ol class="ladder"><li>Write one equation for each point. Divide to remove A.</li><li>Solve for b first. Then put b into one equation.</li></ol>
       <ul class="wrong">
         <li data-if="12">You divided 36 by b instead of {m:b^2}. The point has {m:x=2}, so the power is 2.</li>
@@ -1118,11 +1118,11 @@
   <div class="wrap narrow">
     <h2>Why it works</h2>
     <ul class="tick">
-      <li><b>Why A is the initial value.</b> Put {m:t=0} into {m:A*b^t}. Since {m:b^0=1}, you get A. In {m:A e^(k t)}, {m:e^0=1} gives A in the same way.</li>
-      <li><b>Why b is a factor.</b> {m:A*b^(t+1)=A*b^t*b}. Each step of 1 in t multiplies the value by b. That is why a fall of r% has {m:b=1-frac(r, 100)}.</li>
-      <li><b>Why {m:b=e^k}.</b> Any positive b can be written as {m:b=e^(ln b)}. So {m:A*b^t=A*(e^(ln b))^t=A e^((ln b) t)}, and {m:k=ln b}.</li>
+      <li><b>Why A is the initial value.</b> Put {m:t=0} into {m:Ab^t}. Since {m:b^0=1}, you get A. In {m:A e^(k t)}, {m:e^0=1} gives A in the same way.</li>
+      <li><b>Why b is a factor.</b> {m:Ab^(t+1)=Ab^tb}. Each step of 1 in t multiplies the value by b. That is why a fall of r% has {m:b=1-frac(r, 100)}.</li>
+      <li><b>Why {m:b=e^k}.</b> Any positive b can be written as {m:b=e^(ln b)}. So {m:Ab^t=A(e^(ln b))^t=A e^((ln b) t)}, and {m:k=ln b}.</li>
       <li><b>Why the large-t table shows what it does.</b> If {m:b>1}, write {m:b=1+d} with {m:d>0}. Expanding the bracket gives {m:(1+d)^t>=1+t d} for whole t, and {m:1+t d} passes any number you choose. If {m:0<b<1}, each step multiplies by a number less than 1, so the value shrinks. It is multiplied by a positive number each time, so it stays positive.</li>
-      <li><b>Why logarithms give a straight line.</b> The product law turns a product into a sum, and the power law brings a power down in front. For {m:y=a x^n}, that gives {m:log y=log a+n log x}. For {m:y=A*b^x}, it gives {m:log y=log A+x log b}. Each is of the form {m:Y=m X+c}.</li>
+      <li><b>Why logarithms give a straight line.</b> The product law turns a product into a sum, and the power law brings a power down in front. For {m:y=a x^n}, that gives {m:log y=log a+n log x}. For {m:y=Ab^x}, it gives {m:log y=log A+x log b}. Each is of the form {m:Y=m X+c}.</li>
       <li><b>Why the gradient of {m:e^(k x)} is {m:k e^(k x)}.</b> For {m:k>0}, the curve {m:y=e^(k x)} is the curve {m:y=e^x} stretched along the x-axis by a factor of {m:frac(1, k)}. That makes every slope k times as steep. The curve {m:y=e^x} has gradient equal to its height, so the gradient of {m:e^(k x)} is k times its height. For {m:k<0} the same result holds, and {m:k=0} gives a constant. Both are proved in Differentiating standard functions. The table of chords showed this for {m:k=2} at {m:x=0}.</li>
       <li><b>Why a model can fail.</b> A model is a rule chosen to fit some data. It says nothing outside the range of the data unless its assumptions stay true. Checking a prediction against a measurement tests the assumptions as well as the arithmetic.</li>
     </ul>
@@ -1133,7 +1133,7 @@
       <li>Forgetting that a decaying quantity does not reach 0. It gets closer and closer, but it is never 0.</li>
       <li>Giving A as the initial value of {m:c+A e^(-k t)}. The initial value is {m:c+A}.</li>
       <li>Taking ln of a sum without isolating the exponential first. In {m:20+60 e^(-0.1t)=30}, subtract 20 and divide by 60 before you take ln.</li>
-      <li>Plotting the wrong graph. A power model {m:y=a x^n} gives a line of {m:log y} against {m:log x}. An exponential model {m:y=A*b^x} gives a line of {m:log y} against x.</li>
+      <li>Plotting the wrong graph. A power model {m:y=a x^n} gives a line of {m:log y} against {m:log x}. An exponential model {m:y=Ab^x} gives a line of {m:log y} against x.</li>
       <li>Reading the intercept as a, or the gradient as b. The intercept is {m:log a} (or {m:log A}) and the gradient is {m:log b}. Undo the logarithm.</li>
       <li>Mixing the bases: using ln for the gradient and then raising 10 to the power. Raise the same base that the logarithm used.</li>
       <li>Rounding in the middle. Keep the full calculator value for k until the last line.</li>
@@ -1163,11 +1163,11 @@
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>
     <ul class="checklist" data-checklist="exp-modelling">
-      <li><label><input type="checkbox"> explain what A, b and k mean in {m:A*b^t} and {m:A e^(k t)}</label></li>
+      <li><label><input type="checkbox"> explain what A, b and k mean in {m:Ab^t} and {m:A e^(k t)}</label></li>
       <li><label><input type="checkbox"> turn a percentage rise or fall into a growth factor, and write {m:b} as {m:e^k}</label></li>
       <li><label><input type="checkbox"> describe what a model does for large t, with a number to back it up</label></li>
       <li><label><input type="checkbox"> find the constants of a model from two readings, and find when a value is reached</label></li>
-      <li><label><input type="checkbox"> reduce {m:y=a x^n} and {m:y=A*b^x} to a straight line, and read n, a, b and A from its gradient and intercept</label></li>
+      <li><label><input type="checkbox"> reduce {m:y=a x^n} and {m:y=Ab^x} to a straight line, and read n, a, b and A from its gradient and intercept</label></li>
       <li><label><input type="checkbox"> state that the gradient of {m:e^(k x)} is {m:k e^(k x)}, and use it</label></li>
       <li><label><input type="checkbox"> name the assumptions of an exponential model, and refine a model that fails</label></li>
     </ul>

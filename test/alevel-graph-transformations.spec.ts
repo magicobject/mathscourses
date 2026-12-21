@@ -683,7 +683,7 @@ test('the page states the conditions on a and b, and the reflection facts are wo
   expect(text).toContain('a negative a also reflects the graph in the x-axis');
   expect(text).toContain('a negative a also reflects the graph in the y-axis');
   expect(text).toContain('For a positive a, y=a*sin(x) has amplitude a.');
-  expect(text).toContain('For a positive k, y=sin(k*x) has period');
+  expect(text).toContain('For a positive k, y=sin(kx) has period');
   expect(text).toContain('if b=0 the y-axis is the asymptote');
   expect(text).toContain('If c=0 there is no x-intercept.');
   expect(text).toContain('Roots stay under a stretch in the y-direction or a reflection in the x-axis.');

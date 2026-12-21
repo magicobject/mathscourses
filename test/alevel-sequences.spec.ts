@@ -191,7 +191,7 @@ const CHECKS: Check[] = [
   val('u_n=n^2-10n+30. Find the smallest term', s(Math.min(...Array.from({ length: 4001 }, (_, i) => { const n = -20 + i * 0.01; return n * n - 10 * n + 30; }).map((v) => Math.round(v * 1e6) / 1e6))), [{ value: s(25 + 30), says: /added 25 instead of subtracting it/ }]),
   val('A sequence has u_1=2 and u_(n+1)=f(u_n)', s(termOf(2, (u) => u * u - 3, 3)), [{ value: s(termOf(2, (u) => u * u - 3, 2)), says: /That is u_2/ }]),
   val('u_n=3n^2-100. Find the smallest value of n', s(firstN((n) => 3 * n * n - 100 > 0)), [{ value: s(5), says: /5\.77/ }]),
-  val('u_n=(-1)^n*n. Find the sum of the first 10 terms', s(positions((n) => (-1) ** n * n, 10).reduce((a, b) => a + b, 0)), [{ value: s(positions((n) => n, 10).reduce((a, b) => a + b, 0)), says: /ignored the signs/ }]),
+  val('u_n=(-1)^nn. Find the sum of the first 10 terms', s(positions((n) => (-1) ** n * n, 10).reduce((a, b) => a + b, 0)), [{ value: s(positions((n) => n, 10).reduce((a, b) => a + b, 0)), says: /ignored the signs/ }]),
   // ----- exam style -----
   val('and u_(n+1)=ku_n+5', s(kExam * 11 + 5), [{ value: s(11 + 5), says: /added only 5 to u_2/ }, { value: s(kExam * 11), says: /did not add 5/ }]),
   val('Find the sum of the first 100 terms', s(positions((n) => recip2[(n - 1) % 3][0] / recip2[(n - 1) % 3][1], 100).reduce((a, b) => a + b, 0)), [{ value: s(33 * 1.5), says: /left out the extra term/ }, { value: s(100 * 1.5), says: /multiplied the sum of one block by 100/ }]),

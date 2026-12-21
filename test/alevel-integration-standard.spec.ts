@@ -396,7 +396,7 @@ test('multiple-choice keys: each correct option is the one the maths gives, and 
   expect(Math.abs(Math.sin(PI))).toBeLessThan(1e-12);
   for (const x of [0.4, 2]) expect(D(Math.cos, x)).toBeCloseTo(-Math.sin(x), 7);
   expect(I((x) => Math.max(Math.sin(x), 0), 0, 2 * PI)).toBeCloseTo(2, 8);
-  expect(correctText('Why does int(0, 2*pi) sin(x) dx equal 0')).toBe('The part above the x-axis and the part below it are equal, so they cancel');
+  expect(correctText('Why does int(0, 2pi) sin(x) dx equal 0')).toBe('The part above the x-axis and the part below it are equal, so they cancel');
   // lesson 4: tan is usable on an interval with no zero of cos
   const hasZeroOfCos = (a: number, b: number) => { let s = Math.sign(Math.cos(a)); for (let i = 1; i <= 2000; i += 1) { const t = Math.sign(Math.cos(a + ((b - a) * i) / 2000)); if (t !== s) return true; s = t; } return false; };
   expect(hasZeroOfCos(PI / 4, (3 * PI) / 4)).toBe(true);
@@ -715,7 +715,7 @@ test('the page states its scope and the conditions of every rule', () => {
   expect((SOURCE.match(/degree/gi) ?? []).length).toBeLessThanOrEqual(5);
   // no derivative or rule beyond the prerequisites: the chain rule is a prerequisite (differentiation-rules) and is used to check answers;
   // the product and quotient rules are not used, and nothing says the chain rule is still to come
-  expect(SOURCE).toContain("The chain rule gives the same result in one step: the derivative of {m:ln(f(x))} is {m:frac(1, f(x))*f'(x)=frac(f'(x), f(x))}.");
+  expect(SOURCE).toContain("The chain rule gives the same result in one step: the derivative of {m:ln(f(x))} is {m:frac(1, f(x))f'(x)=frac(f'(x), f(x))}.");
   expect(SOURCE).not.toMatch(/product rule|quotient rule/i);
   expect(SOURCE).not.toMatch(/chain rule, on a later page/);
 });
@@ -1362,7 +1362,7 @@ test('the wording the reviews asked for is on the page', () => {
   expect((SOURCE.match(/single logarithm/g) ?? []).length).toBeGreaterThanOrEqual(4);
   expect((SOURCE.match(/That is the decimal value/g) ?? []).length).toBeGreaterThanOrEqual(12);
   expect(SOURCE).toContain('<li class="rounded" data-if="0.33;0.333;0.3333">Give the exact fraction.');
-  expect(SOURCE).toContain('<b>B1</b> for {m:sin(frac(2*pi, 3))=frac(sqrt(3), 2)}');
+  expect(SOURCE).toContain('<b>B1</b> for {m:sin(frac(2pi, 3))=frac(sqrt(3), 2)}');
   expect(SOURCE).toContain('<b>B1</b> for {m:c=0}');
 });
 

@@ -17,8 +17,8 @@
     {roadmap}
     {prereqs}
     {words}
-    <div class="key"><p>This page builds on <a href="sequences.html">Sequences and recurrence relations</a> and <a href="indices-surds.html">Indices and surds</a>. A geometric sequence has a term-to-term rule of the form {m:u_(n+1)=r*u_n}, and the idea of a sequence that settles on a limit comes from Sequences. The formulas on this page are built from powers, so the laws of indices, negative indices and surds from Indices and surds are used throughout. Lesson 4 uses logarithms from <a href="exponentials-logs.html">Exponentials and logarithms</a>. Lessons 1 and 2, the Flip it section and the exam questions solve quadratic equations, as in <a href="quadratics.html">Quadratics</a>. The warm-up shows you where to look if you have forgotten any of it. Angles are not used on this page.</p></div>
-    <div class="key"><p><b>Formula sheet.</b> A formula marked <b>[Learn]</b> is not given in the exam, so you must remember it. A formula marked <b>[Given]</b> is on the formula sheet, so you must know how to use it. The nth term {m:u_n=a*r^(n-1)} is <b>[Learn]</b>. The sum of the first n terms {m:S_n} and the sum to infinity {m:S_(infinity)} are <b>[Given]</b> on the formula sheets for AQA, Edexcel, OCR A and MEI. Check your own sheet to be sure. You must know the condition {m:abs(r) < 1} for the sum to infinity, because the formula only works when it is true. <b>[Edx]</b> The Edexcel specification says that you must know the proof of the sum formula. It is in lesson 2. The AQA, OCR A and MEI specifications do not list it, but it is the best way to remember the formula.</p></div>
+    <div class="key"><p>This page builds on <a href="sequences.html">Sequences and recurrence relations</a> and <a href="indices-surds.html">Indices and surds</a>. A geometric sequence has a term-to-term rule of the form {m:u_(n+1)=ru_n}, and the idea of a sequence that settles on a limit comes from Sequences. The formulas on this page are built from powers, so the laws of indices, negative indices and surds from Indices and surds are used throughout. Lesson 4 uses logarithms from <a href="exponentials-logs.html">Exponentials and logarithms</a>. Lessons 1 and 2, the Flip it section and the exam questions solve quadratic equations, as in <a href="quadratics.html">Quadratics</a>. The warm-up shows you where to look if you have forgotten any of it. Angles are not used on this page.</p></div>
+    <div class="key"><p><b>Formula sheet.</b> A formula marked <b>[Learn]</b> is not given in the exam, so you must remember it. A formula marked <b>[Given]</b> is on the formula sheet, so you must know how to use it. The nth term {m:u_n=ar^(n-1)} is <b>[Learn]</b>. The sum of the first n terms {m:S_n} and the sum to infinity {m:S_(infinity)} are <b>[Given]</b> on the formula sheets for AQA, Edexcel, OCR A and MEI. Check your own sheet to be sure. You must know the condition {m:abs(r) < 1} for the sum to infinity, because the formula only works when it is true. <b>[Edx]</b> The Edexcel specification says that you must know the proof of the sum formula. It is in lesson 2. The AQA, OCR A and MEI specifications do not list it, but it is the best way to remember the formula.</p></div>
     <div class="key"><p><b>How to type your answers.</b> A fraction is typed like 2/3. A power is typed with ^, as in 2^5, and a rule in n is typed like 5*2^(n-1). Two answers are typed like 1 or 4. An inequality is typed like -1<x<3. A surd is typed like 3sqrt(2). Money is typed in pounds, like 12.50.</p></div>
   </div>
 </section>
@@ -78,20 +78,20 @@
 <section>
   <div class="wrap narrow">
     <h2>1. Geometric sequences and the nth term</h2>
-    <p>A {term:geometric-sequence} is a sequence in which you multiply by the same number each time. That number is the {term:common-ratio}, written r. The first term is written a. For example 3, 6, 12, 24 &hellip; has {m:a=3} and {m:r=2}. As a recurrence relation from <a href="sequences.html">Sequences and recurrence relations</a>, the rule is {m:u_(n+1)=r*u_n}.</p>
+    <p>A {term:geometric-sequence} is a sequence in which you multiply by the same number each time. That number is the {term:common-ratio}, written r. The first term is written a. For example 3, 6, 12, 24 &hellip; has {m:a=3} and {m:r=2}. As a recurrence relation from <a href="sequences.html">Sequences and recurrence relations</a>, the rule is {m:u_(n+1)=ru_n}.</p>
     <p>To find r, divide any term by the term before it: {m:r=frac(u_(n+1), u_n)}. The answer must be the same for every pair of neighbouring terms. In this course a and r are never 0.</p>
     <figure class="figure-lg">{fig:series-geometric-growth}<figcaption>Look at the dots at {m:n=1} and {m:n=2}. The first is at height 3 and the second is at height 6, which is 2 times 3. Each dot is twice the height of the one before it, so the heights rise faster and faster.</figcaption></figure>
     <p>A negative common ratio makes the signs alternate. In the next picture, {m:r=-0.5}. Every time you multiply by {m:-0.5} the term changes sign and gets half the size.</p>
     <figure class="figure-lg">{fig:series-geometric-alternate}<figcaption>Look at the dots at {m:n=1} and {m:n=2}. The first is above the n-axis at height 16. The second is below the axis at height {m:-8}, which is {m:-0.5} times 16. The dots jump above and below the axis, and each is closer to it than the one before.</figcaption></figure>
     <div class="key">
-      <p><b>Key idea:</b> a geometric sequence multiplies by the same number r each time. The nth term is {m:u_n=a*r^(n-1)}. <b>[Learn]</b></p>
+      <p><b>Key idea:</b> a geometric sequence multiplies by the same number r each time. The nth term is {m:u_n=ar^(n-1)}. <b>[Learn]</b></p>
       <ul class="tick">
         <li>To find r, divide a term by the one before it. Subtracting finds a common difference, which belongs to an arithmetic sequence.</li>
-        <li>The power is {m:n-1}, not n, because the first term {m:u_1=a} has not been multiplied yet. Check by putting {m:n=1} into the formula: {m:a*r^0=a}.</li>
-        <li>Only r is raised to the power. {m:a*r^(n-1)} is not {m:(a*r)^(n-1)}.</li>
+        <li>The power is {m:n-1}, not n, because the first term {m:u_1=a} has not been multiplied yet. Check by putting {m:n=1} into the formula: {m:ar^0=a}.</li>
+        <li>Only r is raised to the power. {m:ar^(n-1)} is not {m:(ar)^(n-1)}.</li>
         <li>If r is positive, every term has the same sign as a. If r is negative, the signs alternate. If {m:a > 0} and {m:r > 1}, the terms increase. If {m:a > 0} and {m:0 < r < 1}, the terms decrease and get closer to 0.</li>
         <li>If you know two terms, divide them. For {m:q > p}, {m:frac(u_q, u_p)=r^(q-p)}. Then take a root. If the power is odd, {m:r^k=c} has one real solution. If the power is even and c is positive, it has two solutions, one positive and one negative.</li>
-        <li>Three numbers x, y and z are consecutive terms of a geometric sequence when {m:frac(y, x)=frac(z, y)}. If x and y are not 0, this gives {m:y^2=x*z}.</li>
+        <li>Three numbers x, y and z are consecutive terms of a geometric sequence when {m:frac(y, x)=frac(z, y)}. If x and y are not 0, this gives {m:y^2=xz}.</li>
       </ul>
     </div>
     <div class="worked">
@@ -128,8 +128,8 @@
       <h3>Worked example: finding a and r from two terms</h3>
       <p>A geometric sequence has {m:u_3=12} and {m:u_6=96}. Find r, a and {m:u_n}.</p>
       <ol class="steps">
-        <li>Write both terms with the formula: {m:u_6=a*r^5} and {m:u_3=a*r^2}. Divide: {m:frac(u_6, u_3)=frac(a*r^5, a*r^2)=r^3}. The a cancels and the indices subtract. So {m:r^3=frac(96, 12)=8}. The only real cube root of 8 is 2, so {m:r=2}.</li>
-        <li>Put {m:r=2} into {m:u_3=a*r^2}: {m:12=4a}, so {m:a=3}.</li>
+        <li>Write both terms with the formula: {m:u_6=ar^5} and {m:u_3=ar^2}. Divide: {m:frac(u_6, u_3)=frac(ar^5, ar^2)=r^3}. The a cancels and the indices subtract. So {m:r^3=frac(96, 12)=8}. The only real cube root of 8 is 2, so {m:r=2}.</li>
+        <li>Put {m:r=2} into {m:u_3=ar^2}: {m:12=4a}, so {m:a=3}.</li>
         <li>{m:u_n=3*2^(n-1)}. Check: {m:u_6=3*2^5=96}.</li>
       </ol>
       <!-- No figure: this example is about dividing two terms. -->
@@ -140,7 +140,7 @@
       <ol class="steps">
         <li>{m:frac(u_4, u_2)=r^2=frac(54, 6)=9}, so {m:r=3} or {m:r=-3}.</li>
         <li>If {m:r=3}, then {m:a*3=6}, so {m:a=2}. The terms are 2, 6, 18, 54, &hellip;</li>
-        <li>If {m:r=-3}, then {m:a*(-3)=6}, so {m:a=-2}. The terms are {m:-2}, 6, {m:-18}, 54, &hellip;</li>
+        <li>If {m:r=-3}, then {m:a(-3)=6}, so {m:a=-2}. The terms are {m:-2}, 6, {m:-18}, 54, &hellip;</li>
         <li>Both sequences have {m:u_2=6} and {m:u_4=54}. If the question says that every term is positive, only {m:r=3} is allowed.</li>
       </ol>
       <!-- No figure: this example is about two solutions of an equation. -->
@@ -184,10 +184,10 @@
     <h2>Check your knowledge: geometric sequences</h2>
     <div class="q" data-answers="405" data-mode="value">
       <p class="qtext">A geometric sequence has first term 5 and common ratio 3. Find {m:u_5}.</p>
-      <ol class="ladder"><li>Use {m:u_n=a*r^(n-1)} with {m:n=5}.</li><li>The power of r is one less than the position.</li></ol>
+      <ol class="ladder"><li>Use {m:u_n=ar^(n-1)} with {m:n=5}.</li><li>The power of r is one less than the position.</li></ol>
       <ul class="wrong">
         <li data-if="1215">You used the power 5. The 5th term has {m:n-1=4} multiplications by r.</li>
-        <li data-if="50625">You multiplied 5 by 3 first and then raised 15 to a power. Only r is raised to the power: {m:a*r^(n-1)} is not {m:(a*r)^(n-1)}.</li>
+        <li data-if="50625">You multiplied 5 by 3 first and then raised 15 to a power. Only r is raised to the power: {m:ar^(n-1)} is not {m:(ar)^(n-1)}.</li>
       </ul>
       <div class="solution"><p>{m:u_5=5*3^4=5*81=405}.</p></div>
     </div>
@@ -222,9 +222,9 @@
     </div>
     <div class="q" data-answers="2" data-mode="value">
       <p class="qtext">A geometric sequence has {m:u_1=5} and {m:u_4=40}. Find r.</p>
-      <ol class="ladder"><li>Write {m:u_4} using {m:u_n=a*r^(n-1)}, then divide by a.</li><li>The equation has the form {m:r^k=c}. Take a root.</li></ol>
+      <ol class="ladder"><li>Write {m:u_4} using {m:u_n=ar^(n-1)}, then divide by a.</li><li>The equation has the form {m:r^k=c}. Take a root.</li></ol>
       <ul class="wrong"><li data-if="8">That is the value of {m:r^3}. The question asks for r, so take the cube root.</li></ul>
-      <div class="solution"><p>{m:u_4=5*r^3=40}, so {m:r^3=8} and {m:r=2}. Check: 5, 10, 20, 40.</p></div>
+      <div class="solution"><p>{m:u_4=5r^3=40}, so {m:r^3=8} and {m:r=2}. Check: 5, 10, 20, 40.</p></div>
     </div>
     <div class="q" data-answers="3" data-mode="value">
       <p class="qtext">A geometric sequence has {m:u_3=18} and {m:u_5=162}. Every term is positive. Find r.</p>
@@ -240,9 +240,9 @@
       <ol class="ladder"><li>Write {m:u_4} using the nth term formula.</li><li>Work out the sign of the power of {m:-2} before you divide.</li></ol>
       <ul class="wrong">
         <li data-if="-3">You took {m:(-2)^3} as {m:+8}. An odd power of a negative number is negative, so {m:(-2)^3=-8}.</li>
-        <li data-if="192">You multiplied by {m:-8}. The equation is {m:a*(-8)=-24}, so you divide by {m:-8}.</li>
+        <li data-if="192">You multiplied by {m:-8}. The equation is {m:a(-8)=-24}, so you divide by {m:-8}.</li>
       </ul>
-      <div class="solution"><p>{m:u_4=a*(-2)^3=-8a=-24}, so {m:a=3}. The terms are 3, {m:-6}, 12, {m:-24}.</p></div>
+      <div class="solution"><p>{m:u_4=a(-2)^3=-8a=-24}, so {m:a=3}. The terms are 3, {m:-6}, 12, {m:-24}.</p></div>
     </div>
     <div class="q" data-answers="9" data-mode="value">
       <p class="qtext">The geometric sequence 3, 6, 12, &hellip; has a term {m:u_n=768}. Find n.</p>
@@ -255,7 +255,7 @@
     </div>
     <div class="q" data-answers="5*3^(n-1);5(3^(n-1));5*3^n/3;(5/3)*3^n;5/3*3^n" data-mode="exact">
       <p class="qtext">Find {m:u_n} for the geometric sequence 5, 15, 45, &hellip; Type only the expression, like 4*2^(n-1).</p>
-      <ol class="ladder"><li>Find a and r from the first two terms.</li><li>Put them in {m:u_n=a*r^(n-1)}. Test your rule with {m:n=1} and {m:n=2}.</li></ol>
+      <ol class="ladder"><li>Find a and r from the first two terms.</li><li>Put them in {m:u_n=ar^(n-1)}. Test your rule with {m:n=1} and {m:n=2}.</li></ol>
       <ul class="wrong">
         <li data-if="5*3^n;5(3^n)">Test it with {m:n=1}: this rule gives 15, not 5. The power should be {m:n-1}.</li>
         <li data-if="5*3^n-1">Put brackets round the power: 5*3^(n-1). Without them, the 1 is taken away after the power.</li>
@@ -269,29 +269,29 @@
 <section>
   <div class="wrap narrow">
     <h2>2. The sum of the first n terms</h2>
-    <p>Adding the terms of a sequence gives a {term:series}. The sum of the first n terms is written {m:S_n}, as in {term:partial-sum|the sum of the first n terms}. For a geometric sequence, {m:S_n=a+a*r+a*r^2+"..."+a*r^(n-1)}. Adding 8 terms by hand is slow, and adding 100 is not sensible. A formula does it in one step.</p>
+    <p>Adding the terms of a sequence gives a {term:series}. The sum of the first n terms is written {m:S_n}, as in {term:partial-sum|the sum of the first n terms}. For a geometric sequence, {m:S_n=a+ar+ar^2+"..."+ar^(n-1)}. Adding 8 terms by hand is slow, and adding 100 is not sensible. A formula does it in one step.</p>
     <figure class="figure-lg">{fig:series-geometric-sums}<figcaption>Look at the dots at {m:n=1}, {m:n=2} and {m:n=3}. Each dot is the total of the terms so far: 3, then {m:3+6=9}, then {m:9+12=21}. Each new term is bigger than the last, so the totals climb faster and faster and do not settle on a height.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> the sum of the first n terms of a geometric series is {m:S_n=frac(a(1-r^n), 1-r)}, for {m:r != 1}. <b>[Given]</b></p>
       <ul class="tick">
         <li>The same value is {m:S_n=frac(a(r^n-1), r-1)}. Multiplying the numerator and the denominator of the first form by {m:-1} gives the second, and that does not change the value of a fraction. Use the form with a positive denominator: {m:frac(a(1-r^n), 1-r)} when {m:r < 1}, and {m:frac(a(r^n-1), r-1)} when {m:r > 1}.</li>
-        <li>If {m:r=1}, every term is a and the formula cannot be used, because {m:1-r=0}. Then {m:S_n=n*a}.</li>
+        <li>If {m:r=1}, every term is a and the formula cannot be used, because {m:1-r=0}. Then {m:S_n=na}.</li>
         <li>The sum of the terms from the pth to the qth, for {m:2 <= p <= q}, is {m:S_q-S_(p-1)}. Take away {m:S_(p-1)}, not {m:S_p}, so that the pth term stays in.</li>
         <li>If a question gives a sum, put the known values into the formula and solve for the unknown. For an unknown n you need logarithms, which lesson 4 covers.</li>
-        <li>For a small n, such as 3, you can add the terms {m:a+a*r+a*r^2} instead, and solve the equation for r.</li>
+        <li>For a small n, such as 3, you can add the terms {m:a+ar+ar^2} instead, and solve the equation for r.</li>
       </ul>
     </div>
     <span id="proof-geometric-sum"></span>
     <div class="key">
       <p><b>Proofs you should be able to write.</b> The sum of the first n terms of a geometric series. <b>[Edx]</b></p>
       <ol class="steps">
-        <li><b>Write the sum.</b> {m:S_n=a+a*r+a*r^2+"..."+a*r^(n-1)}. Call this line (1).</li>
-        <li><b>Multiply every term by r.</b> {m:r*S_n=a*r+a*r^2+a*r^3+"..."+a*r^n}. Every term moves one place along. Call this line (2).</li>
-        <li><b>Subtract line (2) from line (1).</b> The terms {m:a*r}, {m:a*r^2}, &hellip;, {m:a*r^(n-1)} are in both lines, so they cancel. {m:S_n-r*S_n=a-a*r^n}.</li>
+        <li><b>Write the sum.</b> {m:S_n=a+ar+ar^2+"..."+ar^(n-1)}. Call this line (1).</li>
+        <li><b>Multiply every term by r.</b> {m:rS_n=ar+ar^2+ar^3+"..."+ar^n}. Every term moves one place along. Call this line (2).</li>
+        <li><b>Subtract line (2) from line (1).</b> The terms {m:ar}, {m:ar^2}, &hellip;, {m:ar^(n-1)} are in both lines, so they cancel. {m:S_n-rS_n=a-ar^n}.</li>
         <li><b>Factorise both sides.</b> {m:S_n(1-r)=a(1-r^n)}.</li>
         <li><b>Divide by {m:1-r}.</b> This is allowed when {m:r != 1}. {m:S_n=frac(a(1-r^n), 1-r)}.</li>
       </ol>
-      <p>If {m:r=1}, step 5 divides by 0. That is why {m:r=1} has its own rule, {m:S_n=n*a}.</p>
+      <p>If {m:r=1}, step 5 divides by 0. That is why {m:r=1} has its own rule, {m:S_n=na}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: using the formula</h3>
@@ -409,7 +409,7 @@
         <li data-why="The formula works for fractions. For r = 0.5 the denominator is 1 - 0.5 = 0.5, which is not 0.">r = 0.5, because it is not a whole number</li>
       </ul>
       <ol class="ladder"><li>Look at the denominator of the fraction.</li><li>A fraction cannot have a denominator of 0.</li></ol>
-      <div class="solution"><p>When {m:r=1}, the denominator {m:1-r} is 0, so the formula cannot be used. In that case every term is a, and {m:S_n=n*a}.</p></div>
+      <div class="solution"><p>When {m:r=1}, the denominator {m:1-r} is 0, so the formula cannot be used. In that case every term is a, and {m:S_n=na}.</p></div>
     </div>
     <div class="q" data-answers="2" data-mode="value">
       <p class="qtext">A geometric series has first term 3 and {m:S_3=21}. Find the positive value of r.</p>
@@ -452,10 +452,10 @@
       </ul>
     </div>
     <div class="key">
-      <p><b>Why the formula works.</b> Start from the sum to n terms: {m:S_n=frac(a(1-r^n), 1-r)=frac(a, 1-r)-frac(a*r^n, 1-r)}.</p>
+      <p><b>Why the formula works.</b> Start from the sum to n terms: {m:S_n=frac(a(1-r^n), 1-r)=frac(a, 1-r)-frac(ar^n, 1-r)}.</p>
       <ol class="steps">
         <li>If {m:abs(r) < 1}, then {m:r^n} gets closer to 0 as n grows. For {m:r=0.5}, {m:0.5^10} is about 0.001, and {m:0.5^20} is about 0.000001.</li>
-        <li>So the second part, {m:frac(a*r^n, 1-r)}, gets as close to 0 as you like.</li>
+        <li>So the second part, {m:frac(ar^n, 1-r)}, gets as close to 0 as you like.</li>
         <li>That leaves {m:S_n} getting closer to {m:frac(a, 1-r)}.</li>
       </ol>
       <p>If {m:abs(r) >= 1}, {m:r^n} does not get close to 0, so this argument fails. This is an informal argument. At university, &ldquo;gets as close as you like&rdquo; is made exact in analysis.</p>
@@ -534,7 +534,7 @@
       <h3>Worked example: the terms from the third onwards</h3>
       <p>Find the sum of all the terms from the 3rd onwards of {m:80+40+20+"..."}</p>
       <ol class="steps">
-        <li>{m:r=frac(1, 2)}, so {m:abs(r) < 1}. The 3rd term is {m:a*r^2=80*frac(1, 4)=20}.</li>
+        <li>{m:r=frac(1, 2)}, so {m:abs(r) < 1}. The 3rd term is {m:ar^2=80*frac(1, 4)=20}.</li>
         <li>The terms from the 3rd onwards form a new series with first term 20 and the same r. Its sum to infinity is {m:frac(20, 1/2)=40}.</li>
         <li>Check another way: {m:S_(infinity)=frac(80, 1/2)=160}, and {m:S_2=80+40=120}, so {m:160-120=40}.</li>
       </ol>
@@ -648,13 +648,13 @@
 <section>
   <div class="wrap narrow">
     <h2>4. The smallest n, by logarithms</h2>
-    <p>So far the number of terms n has been given. Often a question asks the other way round: how many terms are needed, or which term is the first to pass a target? In {m:a*r^(n-1)} the unknown n is in an index, so you take logarithms. Use the rules from <a href="exponentials-logs.html">Exponentials and logarithms</a>, especially {m:ln(r^k)=k*ln r}.</p>
+    <p>So far the number of terms n has been given. Often a question asks the other way round: how many terms are needed, or which term is the first to pass a target? In {m:ar^(n-1)} the unknown n is in an index, so you take logarithms. Use the rules from <a href="exponentials-logs.html">Exponentials and logarithms</a>, especially {m:ln(r^k)=k*ln r}.</p>
     <figure class="figure-lg">{fig:series-geometric-target}<figcaption>Look at the dashed line {m:y=150}. The dots at {m:n=1} to {m:n=6} are below it. The dot at {m:n=7}, with height 192, is the first above it. The question &ldquo;find the smallest n for which {m:u_n > 150}&rdquo; asks for this position.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> to find n, isolate the power, take logarithms of both sides, and divide by {m:ln r}. Then choose a whole number.</p>
       <ul class="tick">
         <li>This method needs {m:r > 0}, because ln of a negative number does not exist.</li>
-        <li>For {m:a*r^(n-1) > k}, with {m:a > 0}, divide by a first. Then take ln of both sides, which keeps the direction of the inequality when both sides are positive. Then use {m:ln(r^(n-1))=(n-1)ln r}.</li>
+        <li>For {m:ar^(n-1) > k}, with {m:a > 0}, divide by a first. Then take ln of both sides, which keeps the direction of the inequality when both sides are positive. Then use {m:ln(r^(n-1))=(n-1)ln r}.</li>
         <li>Dividing by {m:ln r} depends on the size of r. If {m:r > 1}, then {m:ln r > 0} and the inequality keeps its direction. If {m:0 < r < 1}, then {m:ln r < 0} and the inequality <b>flips</b>.</li>
         <li>n is a whole number. If the answer is {m:n > 5.64}, the smallest whole number is 6, so round up. If the answer is {m:n < 5.64}, the largest whole number is 5, so round down. If the bound is itself a whole number, a strict inequality does not include it.</li>
         <li>Check with the original numbers: work out the terms or sums at n and at one less, as the picture above does.</li>
@@ -806,10 +806,10 @@
     <p>A quantity that grows or falls by the same percentage each time follows a geometric sequence. A rise of p% multiplies by {m:1+frac(p, 100)}. A fall of p% multiplies by {m:1-frac(p, 100)}. The multiplier is the common ratio. This is the idea behind {term:compound-interest} and {term:exponential-decay|depreciation}.</p>
     <figure class="figure-lg">{fig:series-geometric-machine}<figcaption>Look at the dashed line {m:y=5000}. The first dot, at height 7500, is above it. The second, at height 5625, is above it. The third, at height 4218.75, is the first below it. Each dot is three quarters of the one before.</figcaption></figure>
     <div class="key">
-      <p><b>Key idea:</b> a repeated percentage change is a geometric sequence. After n changes, a starting value V becomes {m:V*r^n}, where r is the multiplier.</p>
+      <p><b>Key idea:</b> a repeated percentage change is a geometric sequence. After n changes, a starting value V becomes {m:Vr^n}, where r is the multiplier.</p>
       <ul class="tick">
         <li>Increase by p%: {m:r=1+frac(p, 100)}. Decrease by p%: {m:r=1-frac(p, 100)}, for p between 0 and 100. For example, a 5% rise has {m:r=1.05} and a 20% fall has {m:r=0.8}.</li>
-        <li>Say what a and n mean. If V is the value at the start, the value after n changes is {m:V*r^n}, which is the term {m:u_(n+1)} when V is {m:u_1}.</li>
+        <li>Say what a and n mean. If V is the value at the start, the value after n changes is {m:Vr^n}, which is the term {m:u_(n+1)} when V is {m:u_1}.</li>
         <li>Read the question to see which count it means. &ldquo;After n years&rdquo; counts the changes from the starting value, so the power is n. &ldquo;In year n&rdquo;, with the starting value given as the amount in year 1, is the nth term, so the power is {m:n-1}.</li>
         <li>For a savings plan, each payment earns interest for a different length of time. Write the value of each payment at the end, and look for the pattern. It is a geometric series.</li>
         <li>A sum to infinity models a total that goes on and on, such as repeated bounces. The condition {m:abs(r) < 1} must hold.</li>
@@ -941,14 +941,14 @@
     <h2>Flip it: from the rule to the sum, and back again</h2>
     <p>So far you have started with a and r and found terms and sums. Now go the other way. Start with some terms or sums, and find a and r.</p>
     <div class="flip-grid">
-      <div class="flip-side"><h3>Forwards</h3><p>From a and r to the terms and sums: use {m:u_n=a*r^(n-1)}, {m:S_n} and, when {m:abs(r) < 1}, {m:S_(infinity)}.</p></div>
+      <div class="flip-side"><h3>Forwards</h3><p>From a and r to the terms and sums: use {m:u_n=ar^(n-1)}, {m:S_n} and, when {m:abs(r) < 1}, {m:S_(infinity)}.</p></div>
       <div class="flip-side"><h3>Backwards</h3><p>From terms or sums to a and r: write each fact as an equation in a and r, and divide one by another to remove a. Check every answer against all the facts, and against {m:abs(r) < 1} where a sum to infinity is used.</p></div>
     </div>
     <div class="worked">
       <h3>Worked example: from two sums to the ratio</h3>
       <p>A geometric series has {m:S_3=7} and {m:S_6=63}. Find r and a.</p>
       <ol class="steps">
-        <li>{m:S_6=S_3+r^3*S_3}, because the 4th to 6th terms are the first three terms each multiplied by {m:r^3}. So {m:S_6=S_3(1+r^3)}.</li>
+        <li>{m:S_6=S_3+r^3S_3}, because the 4th to 6th terms are the first three terms each multiplied by {m:r^3}. So {m:S_6=S_3(1+r^3)}.</li>
         <li>{m:63=7(1+r^3)}, so {m:1+r^3=9} and {m:r^3=8}. So {m:r=2}.</li>
         <li>{m:S_3=a(1+2+4)=7a=7}, so {m:a=1}. Check: {m:1+2+4+8+16+32=63}.</li>
       </ol>
@@ -958,7 +958,7 @@
       <h3>Worked example: from the second term and the sum to infinity</h3>
       <p>A geometric series has {m:u_2=6} and {m:S_(infinity)=27}. Find the possible values of a and r.</p>
       <ol class="steps">
-        <li>{m:a*r=6}, so {m:a=frac(6, r)}. And {m:frac(a, 1-r)=27}.</li>
+        <li>{m:ar=6}, so {m:a=frac(6, r)}. And {m:frac(a, 1-r)=27}.</li>
         <li>Put in a: {m:frac(6, r(1-r))=27}, so {m:6=27r(1-r)} and {m:27r^2-27r+6=0}. Divide by 3: {m:9r^2-9r+2=0}.</li>
         <li>Factorise: {m:(3r-1)(3r-2)=0}, so {m:r=frac(1, 3)} or {m:r=frac(2, 3)}.</li>
         <li>Both have {m:abs(r) < 1}, so both are allowed. {m:r=frac(1, 3)} gives {m:a=18}. {m:r=frac(2, 3)} gives {m:a=9}. Check: {m:frac(18, 2/3)=27} and {m:frac(9, 1/3)=27}.</li>
@@ -1003,7 +1003,7 @@
     <div class="q" data-answers="1/2" data-mode="value">
       <p class="qtext">A geometric series has {m:u_2=2} and {m:S_(infinity)=8}. Find r.</p>
       <ol class="ladder"><li>Write a in terms of r using {m:u_2}. Put it into {m:frac(a, 1-r)=8}.</li><li>Rearrange to a quadratic in r. Check the solution against {m:abs(r) < 1}.</li></ol>
-      <ul class="wrong"><li data-if="3/4;0.75">You used 2 as the first term. 2 is the second term, so {m:a*r=2}, and a is not 2.</li></ul>
+      <ul class="wrong"><li data-if="3/4;0.75">You used 2 as the first term. 2 is the second term, so {m:ar=2}, and a is not 2.</li></ul>
       <div class="solution"><p>{m:a=frac(2, r)}, so {m:frac(2, r(1-r))=8} and {m:2=8r(1-r)}. Then {m:8r^2-8r+2=0}, which is {m:4r^2-4r+1=0}, so {m:(2r-1)^2=0} and {m:r=frac(1, 2)}. {m:abs(frac(1, 2)) < 1}, so it is allowed. Then {m:a=4}, and {m:frac(4, 1/2)=8}.</p></div>
     </div>
     <div class="q" data-answers="100*0.8^(n-1);125*0.8^n;125(0.8^n);100(0.8)^(n-1);100(0.8^(n-1));100*(4/5)^(n-1);100(4/5)^(n-1)" data-mode="exact">
@@ -1067,13 +1067,13 @@
     <h2>Check your knowledge: mixed review</h2>
     <div class="q" data-answers="16" data-mode="exact">
       <p class="qtext">A geometric sequence has first term 2 and common ratio {m:sqrt(2)}. Find {m:u_7}. Give an exact answer.</p>
-      <ol class="ladder"><li>Use {m:u_n=a*r^(n-1)}. The power of {m:sqrt(2)} is even.</li><li>{m:(sqrt(2))^2=2}. Use this to write {m:(sqrt(2))^k} as a power of 2.</li></ol>
+      <ol class="ladder"><li>Use {m:u_n=ar^(n-1)}. The power of {m:sqrt(2)} is even.</li><li>{m:(sqrt(2))^2=2}. Use this to write {m:(sqrt(2))^k} as a power of 2.</li></ol>
       <ul class="wrong"><li data-if="16sqrt(2);16sqrt2;16*sqrt(2)">You used the power 7. The 7th term has {m:n-1=6} multiplications by r.</li></ul>
       <div class="solution"><p>{m:u_7=2*(sqrt(2))^6=2*8=16}, because {m:(sqrt(2))^6=((sqrt(2))^2)^3=2^3=8}.</p></div>
     </div>
     <div class="q" data-answers="25/32" data-mode="value">
       <p class="qtext">Find {m:u_8} of the geometric sequence 100, 50, 25, &hellip; Give your answer as a fraction.</p>
-      <ol class="ladder"><li>Find r. Then use {m:u_n=a*r^(n-1)} with {m:n=8}.</li><li>Write the answer as a fraction.</li></ol>
+      <ol class="ladder"><li>Find r. Then use {m:u_n=ar^(n-1)} with {m:n=8}.</li><li>Write the answer as a fraction.</li></ol>
       <ul class="wrong">
         <li data-if="25/16;1.5625">That is {m:u_7}. The question asks for {m:u_8}, which is half of it.</li>
         <li class="rounded" data-if="0.78;0.781">Give the exact fraction. A rounded decimal is not exact, so it is not accepted here.</li>
@@ -1103,7 +1103,7 @@
     </div>
     <div class="q" data-answers="186" data-mode="value">
       <p class="qtext">A geometric sequence has first term 6 and third term 24. Every term is positive. Find the sum of the first 5 terms.</p>
-      <ol class="ladder"><li>Find r from {m:u_3=a*r^2}. Use &ldquo;every term is positive&rdquo; to choose r.</li><li>Then use the formula for {m:S_5}.</li></ol>
+      <ol class="ladder"><li>Find r from {m:u_3=ar^2}. Use &ldquo;every term is positive&rdquo; to choose r.</li><li>Then use the formula for {m:S_5}.</li></ol>
       <ul class="wrong"><li data-if="66">You used {m:r=-2}. That gives 6, {m:-12}, 24, so the terms are not all positive. Use {m:r=2}.</li></ul>
       <div class="solution"><p>{m:6r^2=24}, so {m:r^2=4} and {m:r=2}, because every term is positive. {m:S_5=frac(6(2^5-1), 2-1)=6*31=186}.</p></div>
     </div>
@@ -1224,23 +1224,23 @@
   <div class="wrap narrow">
     <h2>Why it works</h2>
     <ul class="tick">
-      <li><b>The power is {m:n-1} because the first term has had no multiplications.</b> To get from {m:u_1} to {m:u_n} you multiply by r exactly {m:n-1} times. That is why {m:u_n=a*r^(n-1)}.</li>
-      <li><b>The subtraction in the proof cancels almost everything.</b> {m:S_n} and {m:r*S_n} contain the same terms, except that {m:S_n} has an extra {m:a} at the start and {m:r*S_n} has an extra {m:a*r^n} at the end. Subtracting leaves only those two, which is why the formula has {m:a} and {m:a*r^n} in it.</li>
-      <li><b>The formula divides by {m:1-r}, so {m:r=1} needs its own rule.</b> When {m:r=1} every term is a, so the sum of n terms is {m:n*a}.</li>
-      <li><b>The sum to infinity needs {m:abs(r) < 1} so that {m:r^n} shrinks.</b> {m:S_n=frac(a, 1-r)-frac(a*r^n, 1-r)}. The second part goes to 0 only when {m:r^n} does. If {m:abs(r) >= 1}, it does not, and there is no limit.</li>
+      <li><b>The power is {m:n-1} because the first term has had no multiplications.</b> To get from {m:u_1} to {m:u_n} you multiply by r exactly {m:n-1} times. That is why {m:u_n=ar^(n-1)}.</li>
+      <li><b>The subtraction in the proof cancels almost everything.</b> {m:S_n} and {m:rS_n} contain the same terms, except that {m:S_n} has an extra {m:a} at the start and {m:rS_n} has an extra {m:ar^n} at the end. Subtracting leaves only those two, which is why the formula has {m:a} and {m:ar^n} in it.</li>
+      <li><b>The formula divides by {m:1-r}, so {m:r=1} needs its own rule.</b> When {m:r=1} every term is a, so the sum of n terms is {m:na}.</li>
+      <li><b>The sum to infinity needs {m:abs(r) < 1} so that {m:r^n} shrinks.</b> {m:S_n=frac(a, 1-r)-frac(ar^n, 1-r)}. The second part goes to 0 only when {m:r^n} does. If {m:abs(r) >= 1}, it does not, and there is no limit.</li>
       <li><b>The sum to infinity is a limit.</b> No sum {m:S_n} ever equals it, but the sums get as close as you like. That is what convergent means in Sequences.</li>
       <li><b>A logarithm undoes a power, and the sign of {m:ln r} decides the direction.</b> {m:ln} is increasing, so taking {m:ln} of both sides of an inequality between positive numbers keeps the direction. Dividing by {m:ln r} flips it when {m:ln r} is negative, which happens when {m:0 < r < 1}.</li>
       <li><b>A repeated percentage change is a multiplication.</b> A rise of p% is a multiplication by {m:1+frac(p, 100)}. Doing it again is another multiplication, so the values form a geometric sequence.</li>
     </ul>
     <h2>Common traps</h2>
     <ul class="tick traps">
-      <li>Using the power n instead of {m:n-1} in {m:u_n=a*r^(n-1)}. Test your rule with {m:n=1}.</li>
+      <li>Using the power n instead of {m:n-1} in {m:u_n=ar^(n-1)}. Test your rule with {m:n=1}.</li>
       <li>Subtracting to find the ratio. The ratio comes from dividing: later term over earlier term.</li>
-      <li>Raising the product to the power: {m:a*r^(n-1)} is not {m:(a*r)^(n-1)}.</li>
+      <li>Raising the product to the power: {m:ar^(n-1)} is not {m:(ar)^(n-1)}.</li>
       <li>Forgetting that a negative ratio makes the signs alternate, and that {m:(-2)^3} is negative.</li>
       <li>Losing a solution when {m:r^2=c}. There are two values, {m:r=sqrt(c)} and {m:r=-sqrt(c)}, unless the question rules one out.</li>
       <li>Using the wrong form of the formula, such as the numerator {m:1-r^n} with the denominator {m:r-1}.</li>
-      <li>Using {m:frac(a(1-r^n), 1-r)} when {m:r=1}. The denominator is 0, so use {m:n*a}.</li>
+      <li>Using {m:frac(a(1-r^n), 1-r)} when {m:r=1}. The denominator is 0, so use {m:na}.</li>
       <li>Taking away {m:S_p} instead of {m:S_(p-1)} when summing the pth to the qth terms.</li>
       <li>Using {m:S_(infinity)=frac(a, 1-r)} without checking {m:abs(r) < 1}.</li>
       <li>Forgetting to flip the inequality when you divide by {m:ln r} and r is between 0 and 1.</li>
@@ -1253,7 +1253,7 @@
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>
     <ul class="checklist" data-checklist="series-geometric">
-      <li><label><input type="checkbox"> find the common ratio, and use {m:u_n=a*r^(n-1)} to find a term</label></li>
+      <li><label><input type="checkbox"> find the common ratio, and use {m:u_n=ar^(n-1)} to find a term</label></li>
       <li><label><input type="checkbox"> find a and r from two terms, and say when there are two possible values of r</label></li>
       <li><label><input type="checkbox"> use the condition for three numbers to be consecutive terms of a geometric sequence</label></li>
       <li><label><input type="checkbox"> use {m:S_n} to find a sum, a first term, or a ratio</label></li>

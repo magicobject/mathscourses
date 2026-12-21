@@ -115,7 +115,7 @@ export const EXTENSIONS = {
   },
 
   quadratics: {
-    deeper: `<p>If a quadratic {m:ax^2+bx+c=0} has roots {m:alpha} and {m:beta}, then {m:alpha+beta=-frac(b, a)} and {m:alpha*beta=frac(c, a)}. These come from comparing {m:ax^2+bx+c} with {m:a(x-alpha)(x-beta)}. They let you answer questions about the roots without finding them, and they stay true when the roots are not real (the discriminant is negative), as you will see with complex numbers.</p>
+    deeper: `<p>If a quadratic {m:ax^2+bx+c=0} has roots {m:alpha} and {m:beta}, then {m:alpha+beta=-frac(b, a)} and {m:alpha beta=frac(c, a)}. These come from comparing {m:ax^2+bx+c} with {m:a(x-alpha)(x-beta)}. They let you answer questions about the roots without finding them, and they stay true when the roots are not real (the discriminant is negative), as you will see with complex numbers.</p>
 <p>Completing the square is where the quadratic formula comes from: do it on {m:ax^2+bx+c=0} with letters instead of numbers and the formula drops out. Historians think that clay tablets from Babylon nearly four thousand years old contain methods equivalent to solving quadratics, though not written with letters.</p>
 <p>There are formulas for cubic and quartic equations, but they are long. For fifth-degree equations there is no formula using only {m:+}, {m:-}, {m:*}, division and roots that solves every one. This is the Abel&ndash;Ruffini theorem, from the early nineteenth century. Particular quintics can still be solved; it is the general formula that cannot exist.</p>`,
     gcse: [
@@ -144,7 +144,7 @@ export const EXTENSIONS = {
     ],
     puzzle: {
       q: `<p>The roots of {m:x^2-5x+3=0} are {m:alpha} and {m:beta}. Without finding {m:alpha} or {m:beta}, find {m:alpha^2+beta^2}, and write down a quadratic equation whose roots are {m:alpha^2} and {m:beta^2}.</p>`,
-      a: `The sum is {m:alpha+beta=5} and the product is {m:alpha*beta=3}. Then {m:alpha^2+beta^2=(alpha+beta)^2-2*alpha*beta=25-6=19}. The new roots have sum 19 and product {m:alpha^2*beta^2=(alpha*beta)^2=9}. A quadratic with sum of roots 19 and product 9 is {m:x^2-19x+9=0}.`,
+      a: `The sum is {m:alpha+beta=5} and the product is {m:alpha beta=3}. Then {m:alpha^2+beta^2=(alpha+beta)^2-2alpha beta=25-6=19}. The new roots have sum 19 and product {m:alpha^2*beta^2=(alpha beta)^2=9}. A quadratic with sum of roots 19 and product 9 is {m:x^2-19x+9=0}.`,
     },
   },
 
@@ -377,9 +377,9 @@ export const EXTENSIONS = {
       { subject: 'Physics', note: 'An object moving at constant speed in a circle of radius {m:r} stays on {m:x^2+y^2=r^2}, and its velocity is along the tangent.' },
     ],
     puzzle: {
-      q: `<p>Points {m:A(0, 0)} and {m:B(3, 0)} are given. Show that the points {m:P(x, y)} with {m:PA=2*PB} lie on a circle, and find its centre and radius.</p>`,
+      q: `<p>Points {m:A(0, 0)} and {m:B(3, 0)} are given. Show that the points {m:P(x, y)} with {m:PA=2PB} lie on a circle, and find its centre and radius.</p>`,
       hint: 'Square both sides first, to get rid of the square roots.',
-      a: `{m:PA^2=x^2+y^2} and {m:PB^2=(x-3)^2+y^2}. Then {m:PA=2*PB} means {m:x^2+y^2=4((x-3)^2+y^2)=4x^2-24x+36+4y^2}. Rearranging, {m:3x^2+3y^2-24x+36=0}, so {m:x^2+y^2-8x+12=0}. Completing the square, {m:(x-4)^2+y^2=4}. The centre is {m:(4, 0)} and the radius is 2. Check at {m:(6, 0)}: {m:PA=6} and {m:PB=3}, and at {m:(2, 0)}: {m:PA=2} and {m:PB=1}.`,
+      a: `{m:PA^2=x^2+y^2} and {m:PB^2=(x-3)^2+y^2}. Then {m:PA=2PB} means {m:x^2+y^2=4((x-3)^2+y^2)=4x^2-24x+36+4y^2}. Rearranging, {m:3x^2+3y^2-24x+36=0}, so {m:x^2+y^2-8x+12=0}. Completing the square, {m:(x-4)^2+y^2=4}. The centre is {m:(4, 0)} and the radius is 2. Check at {m:(6, 0)}: {m:PA=6} and {m:PB=3}, and at {m:(2, 0)}: {m:PA=2} and {m:PB=1}.`,
     },
   },
 
@@ -641,7 +641,7 @@ export const EXTENSIONS = {
   },
 
   'definite-integrals': {
-    deeper: `<p>A definite integral counts area above the axis as positive and area below it as negative. So {m:int(0, 2*pi) sin x dx = 0}: the two halves of one wave cancel. To find the total area between a curve and the axis, split the integral where the curve crosses the axis.</p>
+    deeper: `<p>A definite integral counts area above the axis as positive and area below it as negative. So {m:int(0, 2pi) sin x dx = 0}: the two halves of one wave cancel. To find the total area between a curve and the axis, split the integral where the curve crosses the axis.</p>
 <p>The idea of finding an area by adding up many thin strips is very old. Archimedes, in the 200s BC, found the area of a parabolic segment by exhausting it with triangles, nearly two thousand years before calculus was developed. His result: a segment of a parabola, cut off by a chord, has area four thirds of the triangle with the chord as its base and its apex at the point where the tangent is parallel to the chord. This is stated for parabolas only, not for other curves.</p>
 <p>The link between area and reverse differentiation, the fundamental theorem of calculus, is what makes this method work: the rate at which the area grows as the right-hand limit moves is the height of the curve.</p>`,
     next: {
@@ -825,9 +825,9 @@ export const EXTENSIONS = {
       { subject: 'Computer graphics', note: 'curves in fonts, logos and animation paths are stored as parametric equations with a few control points.' },
     ],
     puzzle: {
-      q: `A point on the rim of a wheel of radius 1 has position {m:x = t - sin t}, {m:y = 1 - cos t} for {m:t >= 0}. Find the values of {m:t} between 0 and {m:4*pi} (including the ends) at which the point touches the {m:x}-axis, and find the {m:x}-coordinate each time. What does the answer tell you about the wheel?`,
+      q: `A point on the rim of a wheel of radius 1 has position {m:x = t - sin t}, {m:y = 1 - cos t} for {m:t >= 0}. Find the values of {m:t} between 0 and {m:4pi} (including the ends) at which the point touches the {m:x}-axis, and find the {m:x}-coordinate each time. What does the answer tell you about the wheel?`,
       hint: `The point is on the {m:x}-axis when {m:y = 0}. Solve {m:cos t = 1}.`,
-      a: `{m:y = 0} means {m:cos t = 1}, so {m:t = 0}, {m:2*pi} or {m:4*pi}. At those values {m:sin t = 0}, so {m:x = t}, which gives {m:x = 0}, {m:2*pi} and {m:4*pi}.</p><p>The touching points are {m:2*pi} apart. That is the circumference of a wheel of radius 1: each time the wheel turns once, it moves forward by one circumference, and the rim point touches the ground again. The highest point is at {m:t = pi}, where {m:y = 2}, the diameter of the wheel.`,
+      a: `{m:y = 0} means {m:cos t = 1}, so {m:t = 0}, {m:2pi} or {m:4pi}. At those values {m:sin t = 0}, so {m:x = t}, which gives {m:x = 0}, {m:2pi} and {m:4pi}.</p><p>The touching points are {m:2pi} apart. That is the circumference of a wheel of radius 1: each time the wheel turns once, it moves forward by one circumference, and the rim point touches the ground again. The highest point is at {m:t = pi}, where {m:y = 2}, the diameter of the wheel.`,
     },
   },
 

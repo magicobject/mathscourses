@@ -259,7 +259,7 @@ const NCHECKS: NCheck[] = [
   { find: 'y=5 ln x. Its', answer: D((t) => 5 * ln(t), 2) * 3, slips: [{ typed: '2.5', calc: 2.5, says: /did not multiply by/ }, { typed: '0.833', calc: 5 / 6, says: /divided by/ }] },
   { find: 'A=pi r^2. The area increases', answer: sf(6 / D((t) => PI * t * t, 3)), slips: [{ typed: '1', calc: 1, says: /used 2r/ }, { typed: '113', calc: 36 * PI, says: /multiplied by/ }] },
   { find: 'y=frac(sin(2x), x) at x=1', answer: sf(D((t) => Math.sin(2 * t) / t, 1)), slips: [{ typed: '1.74', calc: -D((t) => Math.sin(2 * t) / t, 1), says: /swapped the two products/ }, { typed: '1.96', calc: 2 * Math.cos(2 * RAD) - Math.sin(2 * RAD), says: /degree mode/ }, { typed: '-1.33', calc: Math.cos(2) - Math.sin(2), says: /left out the derivative of the inside/ }] },
-  { find: 'y=sqrt(x) e^x at x=1', answer: sf(D((t) => Math.sqrt(t) * ex(t), 1)), slips: [{ typed: '2.72', calc: E, says: /only the term sqrt\(x\)\*e\^x/ }, { typed: '1.36', calc: E / 2, says: /only the term from differentiating/ }] },
+  { find: 'y=sqrt(x) e^x at x=1', answer: sf(D((t) => Math.sqrt(t) * ex(t), 1)), slips: [{ typed: '2.72', calc: E, says: /only the term sqrt\(x\)e\^x/ }, { typed: '1.36', calc: E / 2, says: /only the term from differentiating/ }] },
   { find: 'y=ln(sin(x)) at x=1', answer: sf(D((t) => ln(Math.sin(t)), 1)), slips: [{ typed: '57.3', calc: cot(RAD), says: /degree mode/ }, { typed: '0.54', calc: Math.cos(1), says: /left out the division by sin\(x\)/ }] },
   { find: 'y=frac(x, sqrt(x+1)) at x=3', tol: 6e-4, answer: D((t) => t / Math.sqrt(t + 1), 3), slips: [{ typed: '1/8', calc: 0.125, says: /used frac\(1, sqrt\(x\+1\)\)/ }, { typed: '-1/4', calc: -0.25, says: /used 1 for the derivative/ }] },
   { find: 'y=frac(e^x, x^3), for x>0', answer: sols((x) => D((t) => ex(t) / t ** 3, x), 0.3, 8), slips: [{ typed: '1', calc: 1, says: /used x\^2 for the derivative of x\^3/ }, { typed: '0', calc: 0, says: /does not exist at x=0/ }] },
@@ -813,7 +813,7 @@ test('the page follows the book rules: calculator, links, markers, language, cou
   expect(SOURCE).toContain('Type it like 4(ln(x))^2/x^2.');
   expect(SOURCE).toContain('{m:20=25 pi*frac(dh, dt)}');
   expect(SOURCE).toContain('or an equivalent form');
-  expect(SOURCE).toContain('{m:y-frac(1, 2)=m*(x-0)} with your gradient m');
+  expect(SOURCE).toContain('{m:y-frac(1, 2)=m(x-0)} with your gradient m');
   expect(SOURCE).toContain('and adding {m:pi} to the calculator&rsquo;s value');
   expect(SOURCE).toContain('The derivative of {m:(6x+5)^3} is {m:18(6x+5)^2}');
   expect(SOURCE).not.toMatch(/data-answers="[^"]*2x\(x\+1\)\)\//);

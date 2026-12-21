@@ -219,7 +219,7 @@ export const TERMS = [
     def: 'The tangent of an angle equals its sine divided by its cosine, for every angle where cosine is not zero.',
     example: [
       '{md:tan(theta)=frac(sin(theta), cos(theta))}',
-      'Show that {m:frac(sin(theta), tan(theta))=cos(theta)}. Replace tan: {m:sin(theta)*frac(cos(theta), sin(theta))=cos(theta)}.',
+      'Show that {m:frac(sin(theta), tan(theta))=cos(theta)}. Replace tan: {m:sin(theta)frac(cos(theta), sin(theta))=cos(theta)}.',
     ],
     watch: 'It is not defined when {m:cos(theta)=0}, which is at 90&deg;, 270&deg; and so on. Use it to turn an equation with both sin and cos into one with only tan. To turn it into one with only sin or only cos, use the {term:pythagorean-identity}.',
     see: ['tangent-function', 'pythagorean-identity', 'trigonometric-identity'],
@@ -251,9 +251,9 @@ export const TERMS = [
     id: 'radian', term: 'Radian', strand: 'al-trigonometry', level: 'Y2',
     def: 'A unit for measuring angles. One unit is the angle at the centre of a circle that cuts off an arc as long as the radius.',
     example: [
-      'The whole circle is {m:2*pi} radians, so {m:180deg=pi} radians and {m:1} radian is about 57.3&deg;.',
+      'The whole circle is {m:2pi} radians, so {m:180deg=pi} radians and {m:1} radian is about 57.3&deg;.',
       'To change degrees to radians, multiply by {m:frac(pi, 180)}. So {m:60deg=frac(pi, 3)} radians. To change radians to degrees, multiply by {m:frac(180, pi)}.',
-      'In radians the periods are {m:2*pi} for {m:sin(x)} and {m:cos(x)}, and {m:pi} for {m:tan(x)}.',
+      'In radians the periods are {m:2pi} for {m:sin(x)} and {m:cos(x)}, and {m:pi} for {m:tan(x)}.',
     ],
     watch: 'Radians are the default in calculus. Three results only work in radians: the derivative of sin(x), {term:arc-length} and the {term:small-angle-approximation}. Check your calculator mode. When an angle has no unit, such as {m:sin(2)}, it is in radians.',
     flip: 'A degree is {m:frac(1, 360)} of a full turn. A radian is defined using the circle itself, which is why the formulae are simpler.',
@@ -273,9 +273,9 @@ export const TERMS = [
     example: [
       '{md:s=r theta}',
       'Here {m:s} is the arc length, {m:r} is the radius and {m:theta} is the angle at the centre, in radians.',
-      'A circle has radius 6 cm. An arc has angle {m:frac(pi, 3)} at the centre. {m:s=6*frac(pi, 3)=2*pi} cm, which is 6.28 cm to 3 significant figures.',
+      'A circle has radius 6 cm. An arc has angle {m:frac(pi, 3)} at the centre. {m:s=6*frac(pi, 3)=2pi} cm, which is 6.28 cm to 3 significant figures.',
     ],
-    watch: 'The angle {m:theta} must be in radians. With degrees the formula is {m:s=frac(theta, 360)*2*pi*r}.',
+    watch: 'The angle {m:theta} must be in radians. With degrees the formula is {m:s=frac(theta, 360)*2pi*r}.',
     flip: 'If you know the arc length and the radius, then {m:theta=frac(s, r)}. That is the meaning of a radian: an arc as long as the radius.',
     see: ['radian', 'arc', 'area-of-sector'],
   },
@@ -292,10 +292,10 @@ export const TERMS = [
     example: [
       '{md:A=frac(1,2) r^2 theta}',
       'Here {m:A} is the area, {m:r} is the radius and {m:theta} is the angle at the centre, in radians.',
-      'Radius 6 cm and angle {m:frac(pi, 3)}: {m:A=frac(1,2)*36*frac(pi, 3)=6*pi} cm&sup2;, which is 18.8 cm&sup2; to 3 significant figures.',
+      'Radius 6 cm and angle {m:frac(pi, 3)}: {m:A=frac(1,2)*36*frac(pi, 3)=6pi} cm&sup2;, which is 18.8 cm&sup2; to 3 significant figures.',
     ],
     watch: 'The angle {m:theta} must be in radians. Do not forget the half.',
-    flip: 'When {m:theta=2*pi}, the sector is the whole circle, and the formula gives {m:pi r^2}.',
+    flip: 'When {m:theta=2pi}, the sector is the whole circle, and the formula gives {m:pi r^2}.',
     see: ['sector', 'arc-length', 'radian', 'circle-segment'],
     aka: ['sector area'],
   },
@@ -348,7 +348,7 @@ export const TERMS = [
     id: 'in-terms-of-pi', term: 'In terms of pi', strand: 'al-trigonometry', level: 'Y2',
     def: 'Written with the symbol pi left in the answer, instead of a rounded decimal. It is an exact answer.',
     example: [
-      'An arc of a circle of radius 6 cm with angle {m:frac(2*pi, 3)} has length {m:4*pi} cm. The decimal 12.6 is its rounded value.',
+      'An arc of a circle of radius 6 cm with angle {m:frac(2pi, 3)} has length {m:4pi} cm. The decimal 12.6 is its rounded value.',
       'In an answer box, type pi for the symbol: for example 4pi or 5pi/6.',
     ],
     watch: 'Do not replace pi by 3.14 part-way through. Keep pi, or the full value on your calculator, until the last step, and round once at the end.',
@@ -417,7 +417,7 @@ export const TERMS = [
     def: 'The function that gives the angle between 0&deg; and 180&deg; (0 and &pi; radians) whose cosine is a given number.',
     example: [
       'Domain: {m:-1<=x<=1}. Range: {m:0<=y<=pi}.',
-      '{m:arccos(frac(1,2))=frac(pi, 3)} and {m:arccos(-frac(1,2))=frac(2*pi, 3)}.',
+      '{m:arccos(frac(1,2))=frac(pi, 3)} and {m:arccos(-frac(1,2))=frac(2pi, 3)}.',
     ],
     watch: 'The range is 0 to {m:pi}, not &minus;{m:frac(pi, 2)} to {m:frac(pi, 2)} as for arcsin. A negative number gives an angle bigger than {m:frac(pi, 2)}.',
     flip: 'Its graph is the part of {m:y=cos(x)} between {m:x=0} and {m:x=pi}, reflected in the line {m:y=x}.',

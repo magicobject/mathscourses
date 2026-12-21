@@ -168,7 +168,7 @@ const ECHECKS: ECheck[] = [
   { find: 'derivative frac(5, x)', f: (x) => 5 * ln(x), slips: [{ typed: 'ln(5x)', g: (x) => 1 / x, says: /5 is not carried over/ }] },
   { find: 'Find frac(dy, dx). Type it like 3e^(4x)', f: (x) => D((t) => Math.exp(2 * t) - 7 * Math.exp(t) + 12, x), slips: [{ typed: 'e^(2x)-7e^x', g: (x) => Math.exp(2 * x) - 7 * Math.exp(x), says: /left out the factor k = 2/ }, { typed: '2e^(2x)-7', g: (x) => 2 * Math.exp(2 * x) - 7, says: /does not change/ }] },
   { find: 'Find the equation of the tangent to the curve y=e^(2x)-7e^x+12', f: tanLine((t) => Math.exp(2 * t) - 7 * Math.exp(t) + 12, 0), slips: [{ typed: '5x+6', g: (x) => 5 * x + 6, says: /lost the minus sign/ }, { typed: '-5x+12', g: (x) => -5 * x + 12, says: /not 12/ }] },
-  { find: 'y=3 sin(x)+4 cos(x), for 0<=x<=2*pi. Find', f: (x) => D((t) => 3 * Math.sin(t) + 4 * Math.cos(t), x), slips: [{ typed: '3cos(x)+4sin(x)', g: (x) => 3 * Math.cos(x) + 4 * Math.sin(x), says: /lost a minus sign/ }, { typed: '3sin(x)-4cos(x)', g: (x) => 3 * Math.sin(x) - 4 * Math.cos(x), says: /swapped sine and cosine/ }] },
+  { find: 'y=3 sin(x)+4 cos(x), for 0<=x<=2pi. Find', f: (x) => D((t) => 3 * Math.sin(t) + 4 * Math.cos(t), x), slips: [{ typed: '3cos(x)+4sin(x)', g: (x) => 3 * Math.cos(x) + 4 * Math.sin(x), says: /lost a minus sign/ }, { typed: '3sin(x)-4cos(x)', g: (x) => 3 * Math.sin(x) - 4 * Math.cos(x), says: /swapped sine and cosine/ }] },
   { find: 'Find the equation of the tangent to the curve y=tan(frac(x, 4))', f: tanLine((t) => Math.tan(t / 4), PI), xs: [0.3, 1, 2, 2.5], slips: [{ typed: 'x/2+1', g: (x) => x / 2 + 1, says: /left out the frac\(pi, 2\)/ }, { typed: 'x/2-pi/2', g: (x) => x / 2 - PI / 2, says: /left out the \+1/ }], decimals: ['x/2-0.571', 'x/2-0.5708', 'x/2-0.57'] },
 ];
 // the three "going backwards" keys are checked by differentiating the key itself (see below), not by comparing it with f
@@ -186,7 +186,7 @@ const NCHECKS: NCheck[] = [
   // more practice on earlier sections: T = 20 + 60e^(-0.1t), so dT/dt = -6e^(-0.1t)
   { find: 'T=20+60e^(-0.1t)', answer: sf(D((t) => 20 + 60 * Math.exp(-0.1 * t), 10)), slips: [{ typed: '2.21', calc: 60 * 0.1 * Math.exp(-1), says: /lost the minus sign/ }, { typed: '42.1', calc: 20 + 60 * Math.exp(-1), says: /temperature T/ }, { typed: '-22.1', calc: -60 * Math.exp(-1), says: /left out the factor k/ }] },
   { find: 'Solve e^x=5', answer: sols((x) => Math.exp(x) - 5, -5, 5), slips: [{ typed: 'e^5', calc: Math.exp(5), says: /raised e to the power 5/ }] },
-  { find: 'close to. Type only the number.'.slice(0, 0) + 'sin(8*theta), 2*theta', answer: 4, slips: [{ typed: '1', calc: 1, says: /value of frac\(sin\(theta\), theta\)/ }, { typed: '0.25', calc: 0.25, says: /upside down/ }] },
+  { find: 'close to. Type only the number.'.slice(0, 0) + 'sin(8theta), 2theta', answer: 4, slips: [{ typed: '1', calc: 1, says: /value of frac\(sin\(theta\), theta\)/ }, { typed: '0.25', calc: 0.25, says: /upside down/ }] },
   { find: 'Write ln 6+ln 2 as a single logarithm', answer: ln(12), slips: [{ typed: 'ln8', calc: ln(8), says: /adds the numbers/ }] },
   { find: 'passes through the point where x=ln 3', answer: D((t) => 7 * Math.exp(2 * t), ln(3)), slips: [{ typed: '14', calc: 14, says: /multiplier 7\*2/ }, { typed: '63', calc: 63, says: /left out the factor k = 2/ }, { typed: '42', calc: 42, says: /used e\^\(2 ln 3\)=3/ }] },
   { find: 'y=Ae^(4x) has gradient 20', answer: 20 / D((t) => Math.exp(4 * t), 0), slips: [{ typed: '80', calc: 80, says: /multiplied 20 by 4/ }, { typed: '20', calc: 20, says: /not A/ }] },
@@ -592,7 +592,7 @@ test('the answer checker accepts the usual typings and refuses the slips', async
   ok('Find the equation of the tangent to the curve y=tan(frac(x, 4))', ['y=0.5x+1-pi/2', 'x/2+1-pi/2', '(1/2)x-pi/2+1', '1/2x+1-pi/2', 'x/2+1-&pi;/2'.replace('&pi;', '\u03c0')], ['x/2+1', 'x/2-pi/2', 'x/2-0.571']);
   ok('Find the equation of the tangent to the curve y=e^(2x)-7e^x+12', ['y=-5x+6', '-5x+6', '6-5x', 'y = -5x + 6'], ['y=5x+6', '-5x']);
   ok('in the form R sin(x+alpha)', ['5 or 0.927', '5, 0.927', '0.927 and 5', '5 0.927', 'R=5 and alpha=0.9273'], ['5 or 0.644']);
-  ok('y=3 sin(x)+4 cos(x), for 0<=x<=2*pi. Find', ['3cosx-4sin(x)', '-4sinx+3cos(x)', '3cos(x)-4sinx'], ['3cosx+4sinx']);
+  ok('y=3 sin(x)+4 cos(x), for 0<=x<=2pi. Find', ['3cosx-4sin(x)', '-4sinx+3cos(x)', '3cos(x)-4sinx'], ['3cosx+4sinx']);
   ok('Let f(x)=sin(x)+cos(x)', ['pi/4 or 5pi/4', '\u03c0/4, 5\u03c0/4', 'pi/4 and 5pi/4', '5pi/4,pi/4'], ['pi/4', '3pi/4 or 7pi/4']);
   ok('Differentiate y=tan(5x)', ['5sec^2(5x)', '5/cos^2(5x)', '5sec\u00b2(5x)'], ['sec^2(5x)', '5sec(5x)']);
   ok('y=x^2-8 ln x, for x>0, has a point', ['2', 'x=2'], ['-2 or 2', '4']);

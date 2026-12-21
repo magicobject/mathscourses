@@ -343,7 +343,7 @@ test('exam style', () => {
   const thirdTrue = grid.some((y) => grid.every((x) => x + y === 0));
   checkMultipleChoice('Which of these statements is false?', [
     ['For every x, there is a y such that', !firstTrue],
-    ['There is a y such that, for every x, {m:x*y=0}', !secondTrue],
+    ['There is a y such that, for every x, {m:xy=0}', !secondTrue],
     ['There is a y such that, for every x, {m:x+y=0}', !thirdTrue],
   ]);
   // the proof question: for every integer tried, n^2 - 6n + 5 even forces n odd, and the identity in the mark scheme holds
