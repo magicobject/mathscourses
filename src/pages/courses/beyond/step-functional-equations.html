@@ -6,6 +6,15 @@
       <h1>Functional equations and iteration</h1>
       <p class="lead">Usually a question gives you a function and asks for a number. A functional equation turns that round: it gives you a rule that an unknown function must obey for every input, and asks you to find the function, or only some of its values. The rule is a source of facts. Put in special values and read off what you can, swap the input for something else to get a second equation, and finally check that your answer really obeys the rule. Every typed answer here is a whole number.</p>
       <p class="where-use"><b>Where you will use this:</b> in STEP-style questions that say &ldquo;a function f satisfies &hellip; for all x and y&rdquo;, and in questions that apply a function again and again. Do these as short daily drills.</p>
+      <div class="key your-path">
+        <p><b>Your path on this page.</b></p>
+        <ul class="tick">
+          <li><b>First</b> (5 minutes): the warm-up, then section 1. Choosing good special values is the move every later section uses.</li>
+          <li><b>Then</b> (about 40 minutes): sections 2 and 3 with their checks. Section 3 matters most for written papers: a formula that fits a few values is only a candidate until you substitute it into both sides.</li>
+          <li><b>Skip</b> the mixed review if every check so far went right first time.</li>
+          <li><b>Last</b> (about 45 minutes, on paper): <a href="#s-from-drill-to-exam">From drill to exam</a>, which shows how to find <em>every</em> function of a given form and then sets a long question that does the same for any function at all.</li>
+        </ul>
+      </div>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
   </div>
@@ -465,6 +474,72 @@
   </div>
 </section>
 
+<section>
+  <div class="wrap narrow">
+    <h2>From drill to exam</h2>
+    <p><b>Why the examples above are small.</b> Each drill asks for one value, such as {m:f(6)}, so that you practise choosing special values and swapping inputs quickly and can check yourself at once. A real STEP question on a functional equation is worth 20 marks and takes about half an hour, and it almost never asks for one value. It asks you to <em>find all</em> the functions that satisfy a rule, or to prove a property that every such function has. Finding one function that works is half the job; the other half is showing that nothing else does.</p>
+    <p><b>What the long question looks like.</b> Part (i) uses special values, such as {m:x=y=0}, to get basic facts. A middle part builds a pattern for whole numbers, usually by induction. A later part either restricts the functions to a form (a polynomial, say) and asks for all of them, or extends the pattern from whole numbers to fractions. Each part is the tool for the next.</p>
+    <div class="worked">
+      <h3>Worked example: every function of a given form</h3>
+      <p>Find all linear functions {m:f(x)=ax+b} with {m:f(f(x))=4x-3} for every {m:x}.</p>
+      <ol class="steps"><li>{m:f(f(x))=a(ax+b)+b=a^2x+(ab+b)}. This equals {m:4x-3} for every {m:x}, so the coefficients match: {m:a^2=4} and {m:b(a+1)=-3}.</li><li>If {m:a=2}, then {m:3b=-3}, so {m:b=-1}. If {m:a=-2}, then {m:-b=-3}, so {m:b=3}. There is no other choice of {m:a}.</li><li>Check both: {m:2(2x-1)-1=4x-3} and {m:-2(-2x+3)+3=4x-3}.</li></ol>
+      <p>There are exactly two: {m:f(x)=2x-1} and {m:f(x)=-2x+3}. An answer that gives only the first has missed a solution, because nothing in the question said {m:a>0}.</p>
+    </div>
+    <div class="key">
+      <p><b>How to scale up from the drills:</b></p>
+      <ul class="tick">
+        <li>&ldquo;Find all&rdquo; has two halves: every solution you give must work, and you must show there are no others.</li>
+        <li>Compare coefficients only after writing both sides as polynomials in the same letters.</li>
+        <li>When a pattern holds for whole numbers, ask whether the equation lets you reach fractions too.</li>
+      </ul>
+    </div>
+    <h3>A long question to try (20 marks)</h3>
+    <p class="intro">Allow about 40 minutes, and write your answer on paper. Each part has its own hints and its own mark scheme: open a part&rsquo;s mark scheme only when you have written that part. It uses this page and Further Pure <a href="../further-pure/induction.html">Proof by induction</a>. In every part the function {m:f} is defined for all real numbers and satisfies {m:f(x+y)+f(x-y)=2f(x)+2f(y)} for all real {m:x} and {m:y}.</p>
+    <div class="q" data-type="show" data-marks="3">
+      <p class="qtext"><b>(i)</b> [3 marks] Show that {m:f(0)=0} and that {m:f(-x)=f(x)} for every {m:x}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Put {m:x=0} and {m:y=0}.</li><li>Then put {m:x=0} only, and use {m:f(0)=0}.</li></ol>
+      <div class="solution">
+        <p>Put {m:x=y=0}: {m:2f(0)=4f(0)}, so {m:f(0)=0}.</p>
+        <p>Put {m:x=0}: {m:f(y)+f(-y)=2f(0)+2f(y)=2f(y)}, so {m:f(-y)=f(y)} for every {m:y}. So {m:f} is an even function.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:f(0)=0} from {m:x=y=0}</li><li><b>M1</b> for putting {m:x=0}</li><li><b>A1</b> for {m:f(-y)=f(y)}, using {m:f(0)=0}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="5">
+      <p class="qtext"><b>(ii)</b> [5 marks] Prove by induction that {m:f(nx)=n^2f(x)} for every real {m:x} and every whole number {m:n>=1}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Check {m:n=1} and {m:n=2}. For {m:n=2}, put {m:y=x}.</li><li>For the step, replace {m:x} by {m:nx} and {m:y} by {m:x}.</li><li>The step uses the result for both {m:n} and {m:n-1}: say so in the hypothesis.</li></ol>
+      <div class="solution">
+        <p>For {m:n=1} the statement says {m:f(x)=f(x)}, which is true. For {m:n=2}, put {m:y=x}: {m:f(2x)+f(0)=4f(x)}, and {m:f(0)=0} by part (i), so {m:f(2x)=4f(x)}.</p>
+        <p>Suppose that, for some {m:n>=2}, {m:f(nx)=n^2f(x)} and {m:f((n-1)x)=(n-1)^2f(x)} for every {m:x}. Replace {m:x} by {m:nx} and {m:y} by {m:x} in the equation: {m:f((n+1)x)+f((n-1)x)=2f(nx)+2f(x)}.</p>
+        <p>So {m:f((n+1)x)=2n^2f(x)+2f(x)-(n-1)^2f(x)=(2n^2+2-n^2+2n-1)f(x)=(n+1)^2f(x)}.</p>
+        <p>So if the result holds for {m:n-1} and {m:n}, it holds for {m:n+1}. It holds for 1 and 2, so by induction it holds for every whole number {m:n>=1}.</p>
+        <ul class="markscheme"><li><b>B1</b> for both starting cases, {m:n=1} and {m:n=2}</li><li><b>M1</b> for substituting {m:nx} and {m:x} into the equation</li><li><b>M1</b> for using the hypothesis for both {m:n} and {m:n-1}</li><li><b>A1</b> for reaching {m:(n+1)^2f(x)}, with the algebra shown</li><li><b>A1</b> for a correct concluding sentence naming both starting cases</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="6">
+      <p class="qtext"><b>(iii)</b> [6 marks] Find all polynomials {m:f(x)=ax^3+bx^2+cx+d} that satisfy the equation, and show that there are no others of this form. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Work out {m:(x+y)^3+(x-y)^3} and {m:(x+y)^2+(x-y)^2} first.</li><li>Subtract the right-hand side from the left. The result must be 0 for every {m:x} and {m:y}, so each coefficient must be 0.</li><li>Do not stop at the conditions: check that what is left really satisfies the equation.</li></ol>
+      <div class="solution">
+        <p>{m:(x+y)^3+(x-y)^3=2x^3+6xy^2} and {m:(x+y)^2+(x-y)^2=2x^2+2y^2}. So the left-hand side is {m:a(2x^3+6xy^2)+b(2x^2+2y^2)+2cx+2d}.</p>
+        <p>The right-hand side is {m:2(ax^3+bx^2+cx+d)+2(ay^3+by^2+cy+d)=2ax^3+2bx^2+2cx+2ay^3+2by^2+2cy+4d}.</p>
+        <p>Left minus right: {m:6axy^2-2ay^3-2cy-2d}. This is 0 for every {m:x} and {m:y}, so every coefficient is 0: from {m:xy^2}, {m:a=0}; from {m:y}, {m:c=0}; from the constant, {m:d=0}. Nothing restricts {m:b}.</p>
+        <p>Check: if {m:f(x)=bx^2} then {m:f(x+y)+f(x-y)=b(2x^2+2y^2)=2f(x)+2f(y)}. So the polynomials of this form that work are exactly {m:f(x)=bx^2}, for any real {m:b}, and there are no others.</p>
+        <ul class="markscheme"><li><b>M1</b> for expanding {m:f(x+y)+f(x-y)}</li><li><b>A1</b> for {m:a(2x^3+6xy^2)+b(2x^2+2y^2)+2cx+2d}</li><li><b>M1</b> for comparing coefficients in both letters</li><li><b>A1</b> for {m:a=0}, {m:c=0} and {m:d=0}</li><li><b>B1</b> for checking that {m:bx^2} satisfies the equation</li><li><b>A1</b> for the conclusion: exactly {m:f(x)=bx^2}, any real {m:b}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="6">
+      <p class="qtext"><b>(iv)</b> [6 marks] Now {m:f} is any function satisfying the equation, not necessarily a polynomial. Show that {m:f(r)=r^2f(1)} for every rational number {m:r}. Given that {m:f(1)=3}, find {m:f(-frac(5, 2))}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Let {m:r=frac(j, k)} with {m:j} and {m:k} positive whole numbers. Use part (ii) twice: once with {m:x=1}, once with {m:x=frac(j, k)}.</li><li>Both give {m:f(j)}, so set them equal.</li><li>Part (i) deals with {m:r=0} and with negative {m:r}.</li></ol>
+      <div class="solution">
+        <p>Let {m:r=frac(j, k)} with {m:j} and {m:k} positive whole numbers. By part (ii) with {m:x=1}, {m:f(j)=j^2f(1)}. By part (ii) with {m:n=k} and {m:x=frac(j, k)}, and since {m:k} lots of {m:frac(j, k)} make {m:j}, {m:f(j)=k^2f(frac(j, k))}.</p>
+        <p>So {m:k^2f(frac(j, k))=j^2f(1)}, and {m:f(frac(j, k))=frac(j^2, k^2)f(1)=r^2f(1)}.</p>
+        <p>For {m:r=0}, {m:f(0)=0=0^2f(1)} by part (i). For a negative rational {m:r}, {m:f(r)=f(-r)=(-r)^2f(1)=r^2f(1)}, since {m:f} is even by part (i) and {m:-r} is a positive rational. So {m:f(r)=r^2f(1)} for every rational {m:r}.</p>
+        <p>With {m:f(1)=3}: {m:f(-frac(5, 2))=frac(25, 4)*3=frac(75, 4)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:f(j)=j^2f(1)} from part (ii)</li><li><b>M1</b> for {m:f(j)=k^2f(frac(j, k))} from part (ii)</li><li><b>A1</b> for {m:f(frac(j, k))=frac(j^2, k^2)f(1)}</li><li><b>B1</b> for dealing with {m:r=0}</li><li><b>B1</b> for negative {m:r}, using evenness from part (i)</li><li><b>A1</b> for {m:f(-frac(5, 2))=frac(75, 4)}</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section-alt">
   <div class="wrap narrow">
     <h2>Why it works</h2>
@@ -495,9 +570,11 @@
       <li><label><input type="checkbox"> apply a function repeatedly and keep count of the steps</label></li>
       <li><label><input type="checkbox"> find the constants of a linear {m:f} from {m:f(f(x))}</label></li>
       <li><label><input type="checkbox"> say why one matching check is not a proof</label></li>
+      <li><label><input type="checkbox"> find every function of a given form that satisfies an equation, and show there are no others</label></li>
     </ul>
     <p class="muted">Come back in a week and tick again, without looking.</p>
     {unlocks}
+    <p class="next-topic"><b>Next:</b> <a href="step-polynomial-roots.html">Polynomials, roots and symmetric functions</a></p>
     <p><a class="btn btn-navy" href="index.html#pyramid">Back to the map</a></p>
   </div>
 </section>

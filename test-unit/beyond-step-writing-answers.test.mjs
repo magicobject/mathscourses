@@ -11,6 +11,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { checkDrillToExamShape } from './support/beyond-toolkit-page.mjs';
+import * as exact from './support/beyond-toolkit-page.mjs';
 
 const SOURCE = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'beyond', 'step-writing-answers.html'), 'utf8');
 const plain = (html) => html.replace(/<[^>]+>/g, ' ').replace(/\{md?:[^{}]*\}/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').trim();
@@ -100,11 +102,11 @@ test('each wrong-answer value is a slip computed here, and is never the key', ()
 
 test('a mark scheme has as many marks as its question, and its last line names the key', () => {
   for (const q of questions.filter((candidate) => candidate.marks > 0)) {
-    const lines = [...q.block.matchAll(/<li><b>([MAB])1<\/b>([\s\S]*?)<\/li>/g)];
+    const lines = [...q.block.matchAll(/<li><b>([MABC])1<\/b>([\s\S]*?)<\/li>/g)];
     assert.equal(lines.length, q.marks, `${q.text.slice(0, 60)}: ${lines.length} mark lines for ${q.marks} marks`);
     if (q.answers !== undefined) assert.ok(lines.at(-1)[2].includes(q.answers), `${q.text.slice(0, 60)}: last mark line names the key`);
   }
-  const examQuestions = questions.filter((candidate) => candidate.marks > 0);
+  const examQuestions = questions.filter((candidate) => candidate.marks > 0 && SOURCE.indexOf(candidate.block) < SOURCE.indexOf('<h2>From drill to exam</h2>'));
   const total = (part) => part.reduce((t, q) => t + q.marks, 0);
   assert.equal(total(examQuestions), 10);
   assert.equal(total(examQuestions.slice(0, 3)), 6);
@@ -170,4 +172,89 @@ test('the faded blanks are the values worked out here', () => {
     [range(-20, 20).filter((x) => 3 * x - 2 === 13)[0], 2 * 5 + 1],
     [Math.sqrt(9), sqrtSolutions(2, 3, 0).length],
   ]);
+});
+
+// ---------- From drill to exam: the two full answers, the strong and weak versions, recomputed ----------
+const drillSection = SOURCE.slice(SOURCE.indexOf('<h2>From drill to exam</h2>'), SOURCE.indexOf('<h2>Why it works</h2>'));
+const fullAnswers = drillSection.split(/(?=<div class="q[" ])/).slice(1);
+
+test('the page has its path box, From drill to exam with two full answers, a layout guide, a checklist and a Next line', () => {
+  checkDrillToExamShape(SOURCE, 'step-writing-answers', { capstone: false });
+  assert.match(drillSection, /<h3>How to lay out an answer on paper<\/h3>/);
+  assert.match(drillSection, /<h3>Mark your own answer: the checklist<\/h3>/);
+  assert.equal(fullAnswers.length, 2, 'two full answers');
+  for (const [i, block] of fullAnswers.entries()) {
+    assert.match(block, /^<div class="q" data-type="show" data-marks="20">/);
+    assert.match(block, /<b>The strong answer, with the marker&rsquo;s comments\.<\/b>/);
+    assert.match(block, /<b>A weak answer to the same question, marked\.<\/b>/);
+    const comments = [...block.matchAll(/<p class="muted"><b>Marker:<\/b>/g)].length;
+    assert.ok(comments >= 6, `full answer ${i + 1} has a marker's comment on each step (${comments})`);
+    assert.match(block, /stop/, `full answer ${i + 1} says where a marker stops`);
+    // the parts' marks in the question add to 20, and the scheme has 20 lines
+    const partMarks = [...(/<p class="qtext">([\s\S]*?)<\/p>/.exec(block)?.[1] ?? '').matchAll(/<b>\([ivx]+\)<\/b> \[(\d+) marks\]/g)].map((m) => Number(m[1]));
+    assert.equal(partMarks.reduce((t, m) => t + m, 0), 20);
+    assert.equal([...block.matchAll(/<li><b>[MABC]1<\/b>/g)].length, 20);
+  }
+});
+
+test('the weak answers are scored consistently: the part scores add to the stated total', () => {
+  for (const [block, total] of [[fullAnswers[0], 5], [fullAnswers[1], 2]]) {
+    const weak = block.slice(block.indexOf('A weak answer to the same question'));
+    const scores = [...weak.matchAll(/Score (\d+) out of (\d+)/g)].map((m) => [Number(m[1]), Number(m[2])]);
+    assert.equal(scores.reduce((t, [got]) => t + got, 0), total);
+    assert.equal(scores.reduce((t, [, out]) => t + out, 0), 20);
+    assert.match(weak, new RegExp(`Total ${total} out of 20`));
+  }
+});
+
+test('full answer 1: the substitution x = t + 1/t, both quartics and their solutions are recomputed', () => {
+  const { fr, add, mul, div, eq } = exact;
+  // (i) (t + 1/t)^2 = t^2 + 1/t^2 + 2, and t + 1/t never lies strictly between -2 and 2
+  for (let n = -9; n <= 9; n += 1) for (const d of [1, 2, 3, 7]) {
+    if (n === 0) continue;
+    const t = fr(n, d); const x = add(t, div(fr(1), t));
+    assert.ok(eq(mul(x, x), add(add(mul(t, t), div(fr(1), mul(t, t))), fr(2))));
+    assert.ok(Math.abs(Number(x.n) / Number(x.d)) >= 2);
+  }
+  const quartic = (coefficients) => (t) => coefficients.reduce((total, c) => add(mul(total, t), fr(c)), fr(0));
+  const p = quartic([2, -9, 14, -9, 2]);
+  const q = quartic([1, -4, 5, -4, 1]);
+  // (ii) the quadratic in x and the roots; the factorised form agrees
+  for (const x of [fr(5, 2), fr(2)]) assert.ok(eq(add(add(mul(fr(2), mul(x, x)), mul(fr(-9), x)), fr(10)), fr(0)));
+  for (const t of [fr(1, 2), fr(1), fr(2)]) assert.ok(eq(p(t), fr(0)), `t = ${t.n}/${t.d}`);
+  for (let t = -6; t <= 6; t += 1) assert.ok(eq(p(fr(t)), fr((t - 1) ** 2 * (2 * t - 1) * (t - 2))));
+  // the repeated root: p'(1) = 0
+  assert.equal(8 - 27 + 28 - 9, 0);
+  // the weak answer's trial values
+  assert.equal(2 - 9 + 14 - 9 + 2, 0); assert.equal(32 - 72 + 56 - 18 + 2, 0);
+  // (iii) x^2 - 4x + 3 = 0, x = 1 gives no real t, x = 3 gives (3 +- sqrt 5)/2
+  for (let t = -6; t <= 6; t += 1) assert.ok(eq(q(fr(t)), fr((t * t - t + 1) * (t * t - 3 * t + 1))));
+  assert.equal(1 - 4 * 1, -3);
+  for (const t of [(3 + Math.sqrt(5)) / 2, (3 - Math.sqrt(5)) / 2]) assert.ok(Math.abs(t ** 4 - 4 * t ** 3 + 5 * t * t - 4 * t + 1) < 1e-12);
+  // exactly two real roots: the polynomial changes sign twice on a fine grid and nowhere else
+  let changes = 0; let last = null;
+  for (let i = -4000; i <= 8000; i += 1) { const t = i / 1000; const v = t ** 4 - 4 * t ** 3 + 5 * t * t - 4 * t + 1; if (last !== null && Math.sign(v) !== Math.sign(last)) changes += 1; last = v; }
+  assert.equal(changes, 2);
+  // the weak answer's t = 1: the value is -1, not 0
+  assert.ok(eq(q(fr(1)), fr(-1)));
+});
+
+test('full answer 2: squares on division by 8 and by 4, the numbers 4^j(8k + 7), and 101, 102, 103 are recomputed', () => {
+  const mod = (a, m) => ((a % m) + m) % m;
+  for (let n = -101; n <= 101; n += 2) assert.equal(mod(n * n, 8), 1, `odd ${n}`);
+  for (let m = -50; m <= 50; m += 1) assert.equal(4 * m * (m + 1) + 1, (2 * m + 1) ** 2);
+  const squareRemainders = [...new Set(range(0, 7).map((n) => (n * n) % 8))].sort((a, b) => a - b);
+  assert.deepEqual(squareRemainders, [0, 1, 4]);
+  const totals = [...new Set(squareRemainders.flatMap((a) => squareRemainders.flatMap((b) => squareRemainders.map((c) => a + b + c))))].sort((a, b) => a - b);
+  assert.deepEqual(totals, [0, 1, 2, 3, 4, 5, 6, 8, 9, 12]);
+  assert.deepEqual(totals.map((t) => t % 8), [0, 1, 2, 3, 4, 5, 6, 0, 1, 4]);
+  assert.deepEqual([...new Set(range(0, 3).map((n) => (n * n) % 4))].sort(), [0, 1]);
+  // brute force: which numbers up to 600 are sums of three squares?
+  const limit = 600;
+  const isSum = new Array(limit + 1).fill(false);
+  for (let a = 0; a * a <= limit; a += 1) for (let b = a; a * a + b * b <= limit; b += 1) for (let c = b; a * a + b * b + c * c <= limit; c += 1) isSum[a * a + b * b + c * c] = true;
+  const isForm = (n) => { while (n > 0 && n % 4 === 0) n /= 4; return n % 8 === 7; };
+  for (let n = 1; n <= limit; n += 1) assert.equal(isSum[n], !isForm(n), `n = ${n}`);
+  assert.equal(range(101, limit).find((n) => !isSum[n]), 103);
+  assert.equal(10 ** 2 + 1 + 0, 101); assert.equal(10 ** 2 + 1 + 1, 102); assert.equal(8 * 12 + 7, 103);
 });

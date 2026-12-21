@@ -11,6 +11,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { checkDrillToExamShape, isCapstonePart } from './support/beyond-toolkit-page.mjs';
+import * as exact from './support/beyond-toolkit-page.mjs';
 
 const SOURCE = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'beyond', 'step-recurrences.html'), 'utf8');
 const plain = (html) => html.replace(/<[^>]+>/g, ' ').replace(/\{md?:[^{}]*\}/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').trim();
@@ -103,7 +105,7 @@ test('a mark scheme has as many marks as its question, and its last line names t
     assert.equal(lines.length, q.marks, `${q.text.slice(0, 60)}: ${lines.length} mark lines for ${q.marks} marks`);
     if (q.answers !== undefined) assert.ok(lines.at(-1)[2].includes(q.answers), `${q.text.slice(0, 60)}: last mark line names the key`);
   }
-  const examQuestions = questions.filter((candidate) => candidate.marks > 0);
+  const examQuestions = questions.filter((candidate) => candidate.marks > 0 && !isCapstonePart(candidate.raw));
   const total = (part) => part.reduce((t, q) => t + q.marks, 0);
   assert.equal(total(examQuestions), 10);
   assert.equal(total(examQuestions.slice(0, 3)), 6);
@@ -186,4 +188,48 @@ test('the faded blanks are the values worked out here', () => {
     [3, Number(l2[4])],
     [3, Number(l3[3])],
   ]);
+});
+
+// ---------- From drill to exam: the induction proof and the long question on (u + 2)/(u + 1), recomputed ----------
+test('the page has its path box, From drill to exam with a 20-mark long question, and a Next line', () => {
+  checkDrillToExamShape(SOURCE, 'step-recurrences');
+});
+
+test('the worked proof: u_n = 2^n - 1 for u_1 = 1, u_(n+1) = 2u_n + 1', () => {
+  let u = 1n;
+  for (let n = 1; n <= 60; n += 1) { assert.equal(u, 2n ** BigInt(n) - 1n); u = 2n * u + 1n; }
+});
+
+test('the long question: terms, the induction, the bound and the closed form are recomputed exactly', () => {
+  const { fr, add, div, eq, surdField, toNumber } = exact;
+  // (i) the terms, and the numerator and denominator rules
+  const terms = [fr(1)];
+  for (let n = 1; n < 12; n += 1) { const u = terms[n - 1]; terms.push(div(add(u, fr(2)), add(u, fr(1)))); }
+  assert.ok(eq(terms[1], fr(3, 2)) && eq(terms[2], fr(7, 5)) && eq(terms[3], fr(17, 12)) && eq(terms[4], fr(41, 29)));
+  const v = [0n, 1n]; const w = [0n, 1n];
+  for (let n = 1; n < 30; n += 1) { v[n + 1] = v[n] + 2n * w[n]; w[n + 1] = v[n] + w[n]; }
+  for (let n = 1; n <= 12; n += 1) assert.ok(eq(terms[n - 1], fr(v[n], w[n])), `u_${n} = v/w`);
+  assert.equal(v[5], 41n); assert.equal(w[5], 29n); assert.equal(17 + 24, 41); assert.equal(17 + 12, 29);
+  // (ii) v^2 - 2w^2 = (-1)^n
+  for (let n = 1; n <= 30; n += 1) assert.equal(v[n] ** 2n - 2n * w[n] ** 2n, n % 2 ? -1n : 1n);
+  // (iii) v_n >= w_n >= 1, |u^2 - 2| = 1/w^2, |u - sqrt 2| < 1/(2w^2), and 2 x 29^2 = 1682
+  for (let n = 1; n <= 30; n += 1) assert.ok(v[n] >= w[n] && w[n] >= 1n);
+  for (let n = 1; n <= 15; n += 1) {
+    const u = Number(v[n]) / Number(w[n]);
+    assert.ok(Math.abs(u - Math.SQRT2) < 1 / (2 * Number(w[n]) ** 2));
+  }
+  assert.equal(2 * 29 ** 2, 1682);
+  assert.ok(Math.abs(41 / 29 - Math.SQRT2) < 1 / 1682);
+  // (iv) v_(n+2) = 2v_(n+1) + v_n, and v_n = ((1 + sqrt 2)^n + (1 - sqrt 2)^n)/2 exactly, the nearest whole number to (1 + sqrt 2)^n / 2
+  for (let n = 1; n <= 28; n += 1) assert.equal(v[n + 2], 2n * v[n + 1] + v[n]);
+  const R2 = surdField(2);
+  const up = R2.of(1, 1); const down = R2.of(1, -1);
+  assert.ok(R2.eq(R2.mul(up, up), R2.of(3, 2)) && R2.eq(R2.mul(down, down), R2.of(3, -2)));
+  for (let n = 1; n <= 20; n += 1) {
+    const closed = R2.add(R2.pow(up, n), R2.pow(down, n));
+    assert.ok(R2.eq(closed, R2.of(fr(2n * v[n]), fr(0))), `closed form at n = ${n}`);
+    assert.equal(Math.round(toNumber(fr(1)) * (1 + Math.SQRT2) ** n / 2), Number(v[n]), `nearest whole number at n = ${n}`);
+  }
+  // the constants: A + B = 1 from subtracting twice the first equation from the second, then A - B = 0
+  assert.equal(3 - 2, 1);
 });

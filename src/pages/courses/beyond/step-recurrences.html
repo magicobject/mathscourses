@@ -6,6 +6,15 @@
       <h1>Recurrence relations and sequences</h1>
       <p class="lead">A recurrence gives each term from the ones before it. To understand it, start by writing out the first few terms: small cases show the pattern. Then look for a value the rule leaves unchanged (a fixed point), which turns a first-order rule into a plain geometric one. For a second-order rule, try a power of r and solve a quadratic. And the flip: given a formula, find the recurrence it satisfies. Every typed answer here is a whole number.</p>
       <p class="where-use"><b>Where you will use this:</b> in STEP-style questions on sequences that are defined by a rule, where a formula for the nth term is the goal. Do these as short daily drills.</p>
+      <div class="key your-path">
+        <p><b>Your path on this page.</b></p>
+        <ul class="tick">
+          <li><b>First</b> (5 minutes): the warm-up, then section 1, including the worked proof by induction. A guessed formula earns little on a written paper until it is proved.</li>
+          <li><b>Then</b> (about 40 minutes): sections 2 and 3 with their checks. They replace guessing with methods that derive the formula.</li>
+          <li><b>Skip</b> the mixed review if every check so far went right first time.</li>
+          <li><b>Last</b> (about 45 minutes, on paper): the long question in <a href="#s-from-drill-to-exam">From drill to exam</a>, which uses all three sections on one sequence.</li>
+        </ul>
+      </div>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
   </div>
@@ -65,6 +74,12 @@
       <p>{m:u_1=1} and {m:u_(n+1)=u_n+2n+1}. Find {m:u_5}.</p>
       <ol class="steps"><li>{m:u_2=1+3=4}, {m:u_3=4+5=9}, {m:u_4=9+7=16}, {m:u_5=16+9=25}.</li></ol>
       <p>{m:u_5=25}. These are the squares: {m:u_n=n^2}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: proving the guess</h3>
+      <p>{m:u_1=1} and {m:u_(n+1)=2u_n+1}. The terms suggested {m:u_n=2^n-1}. Prove it for every whole number {m:n>=1}.</p>
+      <ol class="steps"><li>Starting case: {m:2^1-1=1=u_1}, so the formula is right for {m:n=1}.</li><li>Suppose {m:u_k=2^k-1} for some {m:k>=1}. Then {m:u_(k+1)=2u_k+1=2(2^k-1)+1=2^(k+1)-2+1=2^(k+1)-1}, which is the formula with {m:k+1} in place of {m:k}.</li><li>So if the formula is right for one value of {m:n}, it is right for the next. It is right for {m:n=1}, so by induction it is right for every {m:n>=1}.</li></ol>
+      <p>Proved. This is <em>proof by induction</em>, from the Further Pure course: <a href="../further-pure/induction.html">Proof by induction</a>. Section 2 shows a way to <em>derive</em> the same formula, so that nothing has to be guessed.</p>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
@@ -470,6 +485,64 @@
   </div>
 </section>
 
+<section>
+  <div class="wrap narrow">
+    <h2>From drill to exam</h2>
+    <p><b>Why the examples above are small.</b> The drills ask for one term or one number, so that you can practise writing out terms, finding fixed points and solving the auxiliary equation fast and without a calculator, and check yourself at once. A real STEP question on a sequence is worth 20 marks and takes about half an hour. It rarely asks for a term. It gives a rule you have not seen, asks you to rewrite it in a better form, to prove a pattern by induction, to bound something, and finally to find a closed form. Each part uses the one before.</p>
+    <p><b>What the long question looks like.</b> The sequence is often a fraction, so part (i) splits it into a numerator sequence and a denominator sequence. Part (ii) proves a fact about them by induction. Part (iii) uses that fact to say how close the terms get to a limit. Part (iv) turns the pair of first-order rules into one second-order rule and solves it with an auxiliary equation, as in section 3.</p>
+    <div class="key">
+      <p><b>How to scale up from the drills:</b></p>
+      <ul class="tick">
+        <li>Write out a few terms first, as fractions, even when the question does not ask for them: they show the pattern and test every later claim.</li>
+        <li>Every induction needs its starting case, the step written in full, and a concluding sentence.</li>
+        <li>To get a second-order rule from two first-order ones, use one rule to remove the other letter.</li>
+      </ul>
+    </div>
+    <h3>A long question to try (20 marks)</h3>
+    <p class="intro">Allow about 40 minutes, and write your answer on paper. Each part has its own hints and its own mark scheme: open a part&rsquo;s mark scheme only when you have written that part. It uses this page and Further Pure <a href="../further-pure/recurrence-relations.html">Recurrence relations</a> and <a href="../further-pure/induction.html">Proof by induction</a>. In every part, {m:u_1=1} and {m:u_(n+1)=frac(u_n+2, u_n+1)} for {m:n>=1}.</p>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext"><b>(i)</b> [4 marks] Find {m:u_2}, {m:u_3} and {m:u_4} as fractions. Show that if {m:u_n=frac(v_n, w_n)} then {m:u_(n+1)=frac(v_n+2w_n, v_n+w_n)}, so that we may take {m:v_1=w_1=1}, {m:v_(n+1)=v_n+2w_n} and {m:w_(n+1)=v_n+w_n}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>{m:u_2=frac(1+2, 1+1)}.</li><li>Put {m:u_n=frac(v_n, w_n)} into the rule and multiply the numerator and denominator by {m:w_n}.</li></ol>
+      <div class="solution">
+        <p>{m:u_2=frac(1+2, 1+1)=frac(3, 2)}. {m:u_3=frac(frac(3, 2)+2, frac(3, 2)+1)=frac(frac(7, 2), frac(5, 2))=frac(7, 5)}. {m:u_4=frac(frac(7, 5)+2, frac(7, 5)+1)=frac(frac(17, 5), frac(12, 5))=frac(17, 12)}.</p>
+        <p>If {m:u_n=frac(v_n, w_n)}, then {m:u_(n+1)=frac(frac(v_n, w_n)+2, frac(v_n, w_n)+1)=frac(v_n+2w_n, v_n+w_n)}, multiplying the numerator and denominator by {m:w_n}. So with {m:v_1=w_1=1}, the rules {m:v_(n+1)=v_n+2w_n} and {m:w_(n+1)=v_n+w_n} give {m:u_n=frac(v_n, w_n)} for every {m:n}: 3 over 2, 7 over 5, 17 over 12, as found.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:u_2=frac(3, 2)}</li><li><b>B1</b> for {m:u_3=frac(7, 5)} and {m:u_4=frac(17, 12)}</li><li><b>M1</b> for substituting {m:frac(v_n, w_n)} and clearing the fractions</li><li><b>A1</b> for the two rules, checked against the terms found</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="5">
+      <p class="qtext"><b>(ii)</b> [5 marks] Prove by induction that {m:v_n^2-2w_n^2=(-1)^n} for every {m:n>=1}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Check {m:n=1}.</li><li>Expand {m:(v+2w)^2-2(v+w)^2}, writing {m:v} and {m:w} for {m:v_k} and {m:w_k}.</li><li>You should get minus the expression you started with.</li></ol>
+      <div class="solution">
+        <p>For {m:n=1}: {m:1^2-2*1^2=-1=(-1)^1}. True.</p>
+        <p>Suppose {m:v_k^2-2w_k^2=(-1)^k} for some {m:k>=1}. Then {m:v_(k+1)^2-2w_(k+1)^2=(v_k+2w_k)^2-2(v_k+w_k)^2=v_k^2+4v_kw_k+4w_k^2-2v_k^2-4v_kw_k-2w_k^2=-(v_k^2-2w_k^2)=-(-1)^k=(-1)^(k+1)}.</p>
+        <p>So if the result holds for {m:k}, it holds for {m:k+1}. It holds for {m:n=1}, so by induction it holds for every {m:n>=1}.</p>
+        <ul class="markscheme"><li><b>B1</b> for the case {m:n=1}</li><li><b>M1</b> for substituting the rules for {m:v_(k+1)} and {m:w_(k+1)}</li><li><b>A1</b> for the expansion, correct in every term</li><li><b>A1</b> for {m:-(v_k^2-2w_k^2)=(-1)^(k+1)}</li><li><b>A1</b> for a correct concluding sentence</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="5">
+      <p class="qtext"><b>(iii)</b> [5 marks] Show that {m:v_n>=w_n>=1} for every {m:n}, that {m:abs(u_n^2-2)=frac(1, w_n^2)}, and that {m:abs(u_n-sqrt(2))<frac(1, 2w_n^2)}. Hence show that {m:u_5} differs from {m:sqrt(2)} by less than {m:frac(1, 1682)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>{m:v_(n+1)-w_(n+1)=w_n}. Use it to show {m:v_n>=w_n}.</li><li>Divide the result of part (ii) by {m:w_n^2}.</li><li>{m:u_n^2-2=(u_n-sqrt(2))(u_n+sqrt(2))}, and {m:u_n+sqrt(2)>2}.</li></ol>
+      <div class="solution">
+        <p>All the {m:v_n} and {m:w_n} are positive whole numbers, since they start at 1 and are built by adding. {m:w_(n+1)=v_n+w_n>=1}, and {m:v_(n+1)-w_(n+1)=w_n>0}; with {m:v_1=w_1} this gives {m:v_n>=w_n>=1} for every {m:n}. So {m:u_n>=1}.</p>
+        <p>Dividing part (ii) by {m:w_n^2}: {m:u_n^2-2=frac((-1)^n, w_n^2)}, so {m:abs(u_n^2-2)=frac(1, w_n^2)}.</p>
+        <p>{m:u_n^2-2=(u_n-sqrt(2))(u_n+sqrt(2))}, and {m:u_n+sqrt(2)>=1+sqrt(2)>2}. So {m:abs(u_n-sqrt(2))=frac(1, w_n^2(u_n+sqrt(2)))<frac(1, 2w_n^2)}.</p>
+        <p>Next terms: {m:v_5=17+24=41} and {m:w_5=17+12=29}, so {m:u_5=frac(41, 29)} and {m:abs(u_5-sqrt(2))<frac(1, 2*29^2)=frac(1, 1682)}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:v_n>=w_n>=1}, with a reason</li><li><b>M1</b> for dividing part (ii) by {m:w_n^2}</li><li><b>A1</b> for {m:abs(u_n^2-2)=frac(1, w_n^2)}</li><li><b>A1</b> for {m:abs(u_n-sqrt(2))<frac(1, 2w_n^2)}, using {m:u_n+sqrt(2)>2}</li><li><b>A1</b> for {m:u_5=frac(41, 29)} and the bound {m:frac(1, 1682)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="6">
+      <p class="qtext"><b>(iv)</b> [6 marks] Show that {m:v_(n+2)=2v_(n+1)+v_n} for {m:n>=1}. Hence find {m:v_n} in closed form, and show that {m:v_n} is the whole number nearest to {m:frac((1+sqrt(2))^n, 2)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Start from {m:v_(n+2)=v_(n+1)+2w_(n+1)}, and remove the {m:w}s using the first rule written as {m:2w_n=v_(n+1)-v_n}.</li><li>The auxiliary equation is {m:r^2=2r+1}. Use {m:v_1=1} and {m:v_2=3} to find the constants.</li><li>How big is {m:(1-sqrt(2))^n}?</li></ol>
+      <div class="solution">
+        <p>{m:v_(n+2)=v_(n+1)+2w_(n+1)=v_(n+1)+2v_n+2w_n}. From the first rule, {m:2w_n=v_(n+1)-v_n}, so {m:v_(n+2)=v_(n+1)+2v_n+v_(n+1)-v_n=2v_(n+1)+v_n}.</p>
+        <p>The auxiliary equation {m:r^2=2r+1} has roots {m:r=1+-sqrt(2)}, so {m:v_n=A(1+sqrt(2))^n+B(1-sqrt(2))^n}. With {m:v_1=1} and {m:v_2=3}, and {m:(1+-sqrt(2))^2=3+-2sqrt(2)}: {m:(A+B)+sqrt(2)(A-B)=1} and {m:3(A+B)+2sqrt(2)(A-B)=3}. Subtracting twice the first from the second gives {m:A+B=1}, and then {m:sqrt(2)(A-B)=0}. So {m:A=B=frac(1, 2)} and {m:v_n=frac((1+sqrt(2))^n+(1-sqrt(2))^n, 2)}.</p>
+        <p>Since {m:0<sqrt(2)-1<1}, {m:abs(frac((1-sqrt(2))^n, 2))<frac(1, 2)}. So the whole number {m:v_n} differs from {m:frac((1+sqrt(2))^n, 2)} by less than {m:frac(1, 2)}: it is the nearest whole number to it.</p>
+        <ul class="markscheme"><li><b>M1</b> for removing {m:w_(n+1)} and {m:w_n} using the rules</li><li><b>A1</b> for {m:v_(n+2)=2v_(n+1)+v_n}</li><li><b>M1</b> for the auxiliary equation and its roots {m:1+-sqrt(2)}</li><li><b>M1</b> for using {m:v_1} and {m:v_2} to find the constants</li><li><b>A1</b> for {m:v_n=frac((1+sqrt(2))^n+(1-sqrt(2))^n, 2)}</li><li><b>A1</b> for the nearest-whole-number argument, using {m:abs(1-sqrt(2))<1}</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section-alt">
   <div class="wrap narrow">
     <h2>Why it works</h2>
@@ -500,9 +573,11 @@
       <li><label><input type="checkbox"> form the auxiliary equation of a second-order rule and solve it</label></li>
       <li><label><input type="checkbox"> find the recurrence that a formula satisfies</label></li>
       <li><label><input type="checkbox"> say why a pattern from small cases still needs checking</label></li>
+      <li><label><input type="checkbox"> prove a guessed closed form by induction, with the starting case and a concluding sentence</label></li>
     </ul>
     <p class="muted">Come back in a week and tick again, without looking.</p>
     {unlocks}
+    <p class="next-topic"><b>Next:</b> <a href="step-writing-answers.html">Writing a complete exam answer</a></p>
     <p><a class="btn btn-navy" href="index.html#pyramid">Back to the map</a></p>
   </div>
 </section>
