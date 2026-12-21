@@ -84,7 +84,7 @@
         <li>{m:int() frac(A, p x+q) dx=frac(A, p) ln(abs(p x+q))+c}, for {m:p != 0}, on any interval where {m:p x+q != 0}.</li>
         <li>Divide the number in the numerator, A, by p, the number in front of x. The result {m:frac(A, p)} stays in front of the logarithm. If p is negative, the result is negative.</li>
         <li>The modulus is needed where {m:p x+q} can be negative. Where {m:p x+q} is positive you may write {m:ln(p x+q)}.</li>
-        <li>Check it by differentiating. The derivative of {m:frac(A, p) ln(p x+q)} is {m:frac(A, p)*frac(p, p x+q)=frac(A, p x+q)}, for {m:p x+q>0}.</li>
+        <li>Check it by differentiating. The derivative of {m:frac(A, p) ln(p x+q)} is {m:frac(A, p)frac(p, p x+q)=frac(A, p x+q)}, for {m:p x+q>0}.</li>
         <li>A definite integral must not run across the value of x that makes {m:p x+q=0}. The curve has an asymptote there, and no area can be found.</li>
       </ul>
     </div>
@@ -193,7 +193,7 @@
         <li>Why divide by p: by the {term:chain-rule|chain rule}, differentiating {m:(p x+q)^(-1)} brings in a factor p, the derivative of the inner function {m:p x+q}. For example, the derivative of {m:(2x+1)^(-1)} is {m:-(2x+1)^(-2)*2=-2(2x+1)^(-2)}. Integrating must undo that factor, as it did for the logarithm in lesson 1.</li>
         <li>There is no logarithm and no modulus. Only the power {m:-1} gives a logarithm. The power {m:-2} gives the power {m:-1}.</li>
         <li>If p is negative, the two minus signs make a plus. For {m:frac(A, (1-x)^2)}, {m:p=-1}, and the integral is {m:+frac(A, 1-x)}.</li>
-        <li>Check it by differentiating with the chain rule. The derivative of {m:-frac(A, p)(p x+q)^(-1)} is {m:frac(A, p)(p x+q)^(-2)*p=frac(A, (p x+q)^2)}.</li>
+        <li>Check it by differentiating with the chain rule. The derivative of {m:-frac(A, p)(p x+q)^(-1)} is {m:frac(A, p)(p x+q)^(-2)p=frac(A, (p x+q)^2)}.</li>
       </ul>
     </div>
     <div class="worked">
@@ -674,7 +674,7 @@
       <h3>Worked example: [Extra] the numerator is as big as the denominator</h3>
       <p>Find {m:int() frac(x^2+3x+4, (x+1)(x+2)) dx}, for {m:x>-1}.</p>
       <ol class="steps">
-        <li>Multiply out the denominator: {m:(x+1)(x+2)=x^2+3x+2}. The numerator has the same degree. Divide: {m:x^2+3x+4=1*(x^2+3x+2)+2}.</li>
+        <li>Multiply out the denominator: {m:(x+1)(x+2)=x^2+3x+2}. The numerator has the same degree. Divide: {m:x^2+3x+4=1(x^2+3x+2)+2}.</li>
         <li>So the fraction is {m:1+frac(2, (x+1)(x+2))}. Split the remainder: {m:2=A(x+2)+B(x+1)}. Put {m:x=-1}: {m:A=2}. Put {m:x=-2}: {m:2=-B}, so {m:B=-2}.</li>
         <li>The integral is {m:x+2 ln(x+1)-2 ln(x+2)+c}.</li>
       </ol>
@@ -723,7 +723,7 @@
       <p class="qtext"><b>[Extra]</b> Find {m:int() frac(x^2+5x+4, x(x+2)) dx}, for {m:x>0}. Include + c. Type it like x+3ln(x)+5ln(x+4)+c.</p>
       <ol class="ladder"><li>The numerator has the same degree as the denominator. Multiply out the denominator, {m:x(x+2)=x^2+2x}, and divide.</li><li>After the division the remainder has a lower degree. Split it with partial fractions.</li></ol>
       <ul class="wrong"><li data-if="2ln|x|+ln|x+2|+c;2ln(x)+ln(x+2)+c;2lnx+ln(x+2)+c;c+2ln|x|+ln|x+2|;c+2ln(x)+ln(x+2);c+2lnx+ln(x+2);ln|x+2|+2ln|x|+c;ln(x+2)+2ln(x)+c;ln(x+2)+2lnx+c;c+ln|x+2|+2ln|x|;c+ln(x+2)+2ln(x);c+ln(x+2)+2lnx">You left out the whole part. The division gives {m:1+frac(3x+4, x(x+2))}, and the 1 integrates to x.</li><li data-if="x+ln|x|+2ln|x+2|+c;x+ln(x)+2ln(x+2)+c;x+lnx+2ln(x+2)+c;x+2ln|x+2|+ln|x|+c;x+2ln(x+2)+ln(x)+c;x+2ln(x+2)+lnx+c;ln|x|+x+2ln|x+2|+c;ln(x)+x+2ln(x+2)+c;lnx+x+2ln(x+2)+c;ln|x|+2ln|x+2|+x+c;ln(x)+2ln(x+2)+x+c;lnx+2ln(x+2)+x+c;2ln|x+2|+x+ln|x|+c;2ln(x+2)+x+ln(x)+c;2ln(x+2)+x+lnx+c;2ln|x+2|+ln|x|+x+c;2ln(x+2)+ln(x)+x+c;2ln(x+2)+lnx+x+c">You swapped the letters. Put {m:x=0} into {m:3x+4=A(x+2)+Bx} to find A, and {m:x=-2} to find B.</li></ul>
-      <div class="solution"><p>{m:x^2+5x+4=1*(x^2+2x)+(3x+4)}, so the fraction is {m:1+frac(3x+4, x(x+2))}. Write {m:3x+4=A(x+2)+Bx}. Put {m:x=0}: {m:4=2A}, so {m:A=2}. Put {m:x=-2}: {m:-2=-2B}, so {m:B=1}. The integral is {m:x+2 ln x+ln(x+2)+c}.</p></div>
+      <div class="solution"><p>{m:x^2+5x+4=1(x^2+2x)+(3x+4)}, so the fraction is {m:1+frac(3x+4, x(x+2))}. Write {m:3x+4=A(x+2)+Bx}. Put {m:x=0}: {m:4=2A}, so {m:A=2}. Put {m:x=-2}: {m:-2=-2B}, so {m:B=1}. The integral is {m:x+2 ln x+ln(x+2)+c}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Which of these integrals needs partial fractions?</p>

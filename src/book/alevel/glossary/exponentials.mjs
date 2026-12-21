@@ -30,7 +30,7 @@ export const TERMS = [
     def: 'A quantity is multiplied by the same number, bigger than 1, in every equal time step. The bigger it gets, the faster it rises.',
     example: [
       'A population starts at 100 and doubles every hour: {m:N=100*2^t}, with {m:t} in hours. After 3 hours, {m:N=100*8=800}.',
-      '{m:y=A*b^x} with {m:b>1}, or {m:y=A e^(k x)} with {m:k>0}, are both exponential growth.',
+      '{m:y=Ab^x} with {m:b>1}, or {m:y=A e^(k x)} with {m:k>0}, are both exponential growth.',
     ],
     watch: 'Exponential growth is not the same as growing by a fixed amount each time (that is linear, a straight line). A growth of 5% a year multiplies by {m:1.05}, not {m:0.05}.',
     flip: 'If the factor is between 0 and 1, the quantity falls: {term:exponential-decay}.',
@@ -42,7 +42,7 @@ export const TERMS = [
     def: 'A quantity is multiplied by the same number, between 0 and 1, in every equal time step. It falls quickly at first and then more slowly.',
     example: [
       'A car is worth 15000 pounds and loses 20% of its value each year: {m:V=15000*0.8^t}. After 2 years, {m:V=15000*0.64=9600} pounds.',
-      '{m:y=A*b^x} with {m:0<b<1}, or {m:y=A e^(-k x)} with {m:k>0}, are both exponential decay.',
+      '{m:y=Ab^x} with {m:0<b<1}, or {m:y=A e^(-k x)} with {m:k>0}, are both exponential decay.',
     ],
     watch: 'The quantity never reaches 0 in this model: the graph gets closer and closer to the x-axis. A fall of 20% multiplies by {m:0.8}, not by {m:0.2}.',
     flip: 'If the factor is bigger than 1, the quantity grows: {term:exponential-growth}.',
@@ -56,7 +56,7 @@ export const TERMS = [
       'A rise of 5% each year has growth factor {m:1+frac(5,100)=1.05}.',
       'A fall of 20% each year has factor {m:1-frac(20,100)=0.8}.',
     ],
-    watch: 'The factor is not the percentage. A 5% rise is 1.05, not 0.05. In {m:y=A*b^x} the growth factor is {m:b}.',
+    watch: 'The factor is not the percentage. A 5% rise is 1.05, not 0.05. In {m:y=Ab^x} the growth factor is {m:b}.',
     see: ['exponential-growth', 'exponential-decay', 'exponential-model'],
     aka: ['multiplier', 'decay factor', 'common ratio'],
   },

@@ -35,7 +35,7 @@ export const TERMS = [
       '{m:5! = 5*4*3*2*1 = 120}.',
       'Cancel before you multiply: {m:frac(7!, 5!) = 7*6 = 42}.',
     ],
-    watch: '{m:(2n)!} is not {m:2 * n!}. Factorials grow very fast: {m:10! = 3628800}.',
+    watch: '{m:(2n)!} is not {m:2n!}. Factorials grow very fast: {m:10! = 3628800}.',
     flip: 'n! counts the ways to put n different things in a line.',
     see: ['ncr', 'pascals-triangle'],
   },

@@ -37,7 +37,7 @@
       <p class="qtext">Find the x-coordinate of the stationary point of {m:y=x e^(-x)}. Type only the number.</p>
       <ol class="ladder"><li>Use the product rule, then set the derivative equal to 0. See <a href="differentiation-rules.html">The chain, product, quotient and inverse rules</a>.</li><li>The factor {m:e^(-x)} is never 0.</li></ol>
       <ul class="wrong"><li data-if="-1">You lost a minus sign when you differentiated {m:e^(-x)}.</li><li data-if="0">You solved {m:y=0}. A stationary point is where the derivative is 0, not where y is 0.</li></ul>
-      <div class="solution"><p>{m:frac(dy, dx)=1*e^(-x)+x*(-e^(-x))=(1-x)e^(-x)}. This is 0 when {m:1-x=0}, because {m:e^(-x)} is never 0. So {m:x=1}.</p></div>
+      <div class="solution"><p>{m:frac(dy, dx)=1e^(-x)+x(-e^(-x))=(1-x)e^(-x)}. This is 0 when {m:1-x=0}, because {m:e^(-x)} is never 0. So {m:x=1}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">At a point on a curve, {m:frac(dy, dx)=0}. What can you say about the point?</p>
@@ -519,7 +519,7 @@
       <ol class="steps">
         <li>Axes: {m:y=0} only when {m:x=0}, because {m:e^(-x)} is never 0. The curve passes through the origin.</li>
         <li>Large x: for large positive x, y is positive and close to 0. For large negative x, {m:e^(-x)} is very large and x is negative, so y falls steeply.</li>
-        <li>{m:frac(dy, dx)=1*e^(-x)+x*(-e^(-x))=(1-x)e^(-x)}, which is 0 when {m:x=1}. Then {m:y=frac(1, e)}.</li>
+        <li>{m:frac(dy, dx)=1e^(-x)+x(-e^(-x))=(1-x)e^(-x)}, which is 0 when {m:x=1}. Then {m:y=frac(1, e)}.</li>
         <li>{m:frac(d^2y, dx^2)=-e^(-x)+(1-x)(-e^(-x))=(x-2)e^(-x)}. At {m:x=1} it is {m:-frac(1, e)}, which is negative. So {m:(1, frac(1, e))} is a maximum.</li>
         <li>{m:frac(d^2y, dx^2)=0} when {m:x=2}. The sign is negative for {m:x<2} and positive for {m:x>2}, so there is a point of inflection at {m:(2, frac(2, e^2))}.</li>
       </ol>
@@ -531,9 +531,9 @@
       <p>Sketch {m:y=frac(ln x, x^2)} for {m:x>0}. Find the exact x-coordinates of its stationary point and its point of inflection.</p>
       <ol class="steps">
         <li>Axes: the curve cannot meet the y-axis, because {m:ln x} needs {m:x>0}. It meets the x-axis when {m:ln x=0}, so at {m:(1, 0)}. As x gets close to 0 from above, {m:ln x} falls without limit and {m:x^2} is small, so y falls without limit: the y-axis is a vertical asymptote. For {m:x>1}, {m:ln x} is positive and less than x. So {m:frac(ln x, x^2)} is positive and less than {m:frac(x, x^2)=frac(1, x)}, which gets close to 0 for large x. So y gets close to 0 from above.</li>
-        <li>Quotient rule with {m:u=ln x} and {m:v=x^2}: {m:frac(dy, dx)=frac(x^2*frac(1, x)-ln x*2x, x^4)=frac(x-2x ln x, x^4)=frac(1-2 ln x, x^3)}.</li>
+        <li>Quotient rule with {m:u=ln x} and {m:v=x^2}: {m:frac(dy, dx)=frac(x^2frac(1, x)-ln x*2x, x^4)=frac(x-2x ln x, x^4)=frac(1-2 ln x, x^3)}.</li>
         <li>This is 0 when {m:ln x=frac(1, 2)}, so {m:x=e^(frac(1, 2))=sqrt(e)}. Then {m:y=frac(frac(1, 2), e)=frac(1, 2e)}.</li>
-        <li>Quotient rule again with {m:u=1-2 ln x} and {m:v=x^3}. The numerator is {m:x^3*(-frac(2, x))-(1-2 ln x)*3x^2=x^2(6 ln x-5)}. So {m:frac(d^2y, dx^2)=frac(x^2(6 ln x-5), x^6)=frac(6 ln x-5, x^4)}. At {m:x=sqrt(e)} this is {m:frac(3-5, e^2)=-frac(2, e^2)}, which is negative. So the point is a maximum.</li>
+        <li>Quotient rule again with {m:u=1-2 ln x} and {m:v=x^3}. The numerator is {m:x^3(-frac(2, x))-(1-2 ln x)*3x^2=x^2(6 ln x-5)}. So {m:frac(d^2y, dx^2)=frac(x^2(6 ln x-5), x^6)=frac(6 ln x-5, x^4)}. At {m:x=sqrt(e)} this is {m:frac(3-5, e^2)=-frac(2, e^2)}, which is negative. So the point is a maximum.</li>
         <li>{m:frac(d^2y, dx^2)=0} when {m:ln x=frac(5, 6)}, so {m:x=e^(frac(5, 6))}, which is about 2.30. The numerator {m:6 ln x-5} increases with x, so it changes from negative to positive. There is a point of inflection there, at about {m:(2.30, 0.16)}.</li>
       </ol>
       <!-- The figure above is this sketch. -->
@@ -907,7 +907,7 @@
       <ol class="ladder"><li>Use the quotient rule, and simplify the numerator by taking out a common factor.</li><li>Set the derivative equal to 0. Solve for {m:ln x} first.</li></ol>
       <ul class="wrong"><li data-if="e">You solved {m:ln x=frac(1, 2)} as {m:x=e}. Raise e to the power {m:frac(1, 2)} instead.</li><li data-if="1/2;0.5">That is the value of {m:ln x}, not of x. Find x by raising e to that power.</li></ul>
       <div class="solution">
-        <p>Let {m:u=ln x} and {m:v=x^2}. Then {m:frac(dy, dx)=frac(x^2*frac(1, x)-ln x*2x, x^4)=frac(1-2 ln x, x^3)}. This is 0 when {m:1-2 ln x=0}, so {m:ln x=frac(1, 2)} and {m:x=e^(frac(1, 2))=sqrt(e)}.</p>
+        <p>Let {m:u=ln x} and {m:v=x^2}. Then {m:frac(dy, dx)=frac(x^2frac(1, x)-ln x*2x, x^4)=frac(1-2 ln x, x^3)}. This is 0 when {m:1-2 ln x=0}, so {m:ln x=frac(1, 2)} and {m:x=e^(frac(1, 2))=sqrt(e)}.</p>
         <ul class="markscheme"><li><b>M1</b> for the quotient rule with a correct numerator</li><li><b>A1</b> for {m:frac(1-2 ln x, x^3)}</li><li><b>A1</b> for {m:x=sqrt(e)}</li></ul>
       </div>
     </div>

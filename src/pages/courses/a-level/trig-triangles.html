@@ -381,7 +381,7 @@
     <h2>4. The area of a triangle</h2>
     <p>The area of a triangle is half the base times the perpendicular height. Often you are not given the height. Trigonometry finds it from a side and an angle.</p>
     <figure class="figure-lg">{fig:trig-triangles-area}<figcaption>Look at the {m:38deg} angle. It is between the 11 cm and 8 cm sides. The area, shaded, needs these two sides and that angle. The dashed line is a height of the triangle.</figcaption></figure>
-    <p>Take the 11 cm side, <em>a</em>, as the base. The dashed line is the height <em>h</em>. It is opposite the {m:38deg} angle C in a right-angled triangle whose hypotenuse is the 8 cm side, <em>b</em>. So {m:h=b sin(C)}. The area is half the base times the height: {m:frac(1, 2)*a*h=frac(1, 2)*a*b sin(C)}.</p>
+    <p>Take the 11 cm side, <em>a</em>, as the base. The dashed line is the height <em>h</em>. It is opposite the {m:38deg} angle C in a right-angled triangle whose hypotenuse is the 8 cm side, <em>b</em>. So {m:h=b sin(C)}. The area is half the base times the height: {m:frac(1, 2)ah=frac(1, 2)ab sin(C)}.</p>
     <div class="key">
       <p><b>Key idea:</b> the area of triangle ABC is</p>
       <p>{md:"Area"=frac(1, 2)ab sin(C)}</p>
@@ -479,7 +479,7 @@
     </div>
     <div class="q" data-answers="7.78" data-mode="value">
       <p class="qtext">Triangle ABC has area 30 cm&sup2;, {m:a=12} cm and {m:C=40deg}. Find side <em>b</em> to 3 significant figures. Type only the number.</p>
-      <ol class="ladder"><li>{m:frac(1, 2)*12*b*sin(40deg)=30}, so {m:6b sin(40deg)=30}.</li><li>Divide 30 by {m:6 sin(40deg)}.</li></ol>
+      <ol class="ladder"><li>{m:frac(1, 2)*12b*sin(40deg)=30}, so {m:6b sin(40deg)=30}.</li><li>Divide 30 by {m:6 sin(40deg)}.</li></ol>
       <ul class="wrong"><li data-if="3.89">You divided by {m:12 sin(40deg)}. The half is part of the formula, so the coefficient of <em>b</em> is {m:6 sin(40deg)}.</li></ul>
       <div class="solution"><p>{m:b=frac(2*30, 12 sin(40deg))=7.78} cm.</p></div>
     </div>
@@ -953,11 +953,11 @@
   <div class="wrap narrow">
     <h2>Why it works</h2>
     <ul class="tick">
-      <li><b>The area formula.</b> Take side <em>a</em> as the base. Drop a perpendicular from A. The height is {m:b sin(C)}, because it is the side opposite {m:C} in a right-angled triangle with hypotenuse <em>b</em>. The area is {m:frac(1, 2)*a*b sin(C)}. If C is obtuse, the height is {m:b sin(180deg-C)}, which equals {m:b sin(C)}.</li>
+      <li><b>The area formula.</b> Take side <em>a</em> as the base. Drop a perpendicular from A. The height is {m:b sin(C)}, because it is the side opposite {m:C} in a right-angled triangle with hypotenuse <em>b</em>. The area is {m:frac(1, 2)ab sin(C)}. If C is obtuse, the height is {m:b sin(180deg-C)}, which equals {m:b sin(C)}.</li>
       <li><b>The sine rule.</b> The area is {m:frac(1, 2)bc sin(A)}, {m:frac(1, 2)ac sin(B)} and {m:frac(1, 2)ab sin(C)}. They are all the same number. Set the first two equal and divide by {m:frac(1, 2)c}: {m:b sin(A)=a sin(B)}, so {m:frac(a, sin(A))=frac(b, sin(B))}.</li>
       <li><b>The cosine rule.</b> Drop the perpendicular of height <em>h</em> from B to side <em>b</em>, and call its foot N. This picture has A acute. The rule also holds when A is obtuse.
         <figure class="figure-lg">{fig:trig-triangles-cos-proof}<figcaption>Look at the dashed line <em>h</em>. It splits <em>b</em> into AN and NC.</figcaption></figure>
-        In triangle ABN, {m:AN=c cos(A)} and {m:h^2=c^2-AN^2}. So {m:NC=b-AN}. In triangle BNC, {m:a^2=h^2+NC^2}. Put in the first two results: {m:a^2=c^2-AN^2+(b-AN)^2}. Expand the bracket: {m:a^2=c^2-AN^2+b^2-2b*AN+AN^2}. The {m:AN^2} terms cancel: {m:a^2=b^2+c^2-2b*AN}. Put {m:AN=c cos(A)} back: {m:a^2=b^2+c^2-2bc cos(A)}.</li>
+        In triangle ABN, {m:AN=c cos(A)} and {m:h^2=c^2-AN^2}. So {m:NC=b-AN}. In triangle BNC, {m:a^2=h^2+NC^2}. Put in the first two results: {m:a^2=c^2-AN^2+(b-AN)^2}. Expand the bracket: {m:a^2=c^2-AN^2+b^2-2bAN+AN^2}. The {m:AN^2} terms cancel: {m:a^2=b^2+c^2-2bAN}. Put {m:AN=c cos(A)} back: {m:a^2=b^2+c^2-2bc cos(A)}.</li>
       <li><b>The ambiguous case.</b> A circle of radius <em>a</em> round C can cut the line from A in two points, one point, or none. That is two triangles, one triangle, or none. It is the sine rule that cannot tell the two points apart, because the sine graph is a mirror image about {m:90deg}, so {m:sin(B)=sin(180deg-B)}.</li>
       <li><b>Bearings.</b> North lines at different points are parallel. The bearing from A to B and the bearing from B to A are the two ends of one line, so they differ by {m:180deg}.</li>
     </ul>
