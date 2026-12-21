@@ -7,5 +7,5 @@ export const MISSION = {
   kid: "Learn about parallel and perpendicular lines",
   needs: ["y3-angles-turns"],
   words: ["horizontal","vertical","perpendicular","parallel"],
-  flip: "Start with the name and draw the lines: two perpendicular lines meet at a square corner.",
+  flip: "Start with the name and draw the lines: two parallel lines stay the same distance apart.",
 };
