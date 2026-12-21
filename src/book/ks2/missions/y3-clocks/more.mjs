@@ -7,7 +7,7 @@ export const MORE = {
   },
   everyday: [
     { where: `Alarm clocks`, note: `An alarm set for 7:30 a.m. rings in the morning, and 7:30 p.m. is in the evening.` },
-    { where: `Timetables`, note: `A bus timetable tells you which minute to be at the bus stand.` },
+    { where: `Timetables`, note: `A bus timetable tells you which minute to be at the bus stop.` },
   ],
   puzzle: {
     q: `<p>A digital clock shows 1:01. Read the digits without the colon: 1, 0, 1. They read the same forwards and backwards. How many times between 1:00 and 1:59 show digits that read the same both ways? Then find the only time between 12:00 and 12:59 that does.</p>`,

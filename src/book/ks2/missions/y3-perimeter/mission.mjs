@@ -6,6 +6,6 @@ export const MISSION = {
   covers: "measure the perimeter of simple 2D shapes",
   kid: "Learn to measure the distance around a shape",
   needs: ["y3-measure"],
-  words: ["perimeter","length"],
+  words: ["perimeter","length","regular-polygon"],
   flip: "Start with the perimeter and find a side: a square with perimeter 28 cm has sides of 7 cm.",
 };

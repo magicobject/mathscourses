@@ -2,7 +2,7 @@
 <section class="hero book-hero ks2-mission-hero">
   <div class="wrap" style="grid-template-columns:1fr;">
     <div>
-      <span class="eyebrow">Year 3 &middot; Measure</span>
+      <span class="eyebrow">Year 3 &middot; Measurement</span>
       <h1>Pounds and pence</h1>
       <p class="lead">Captain Count has opened a shop on his ship. A sail costs &pound;3.45 and a flag costs 85p. How much do they cost together, and what change does the pirate get? Let's work it out.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
@@ -26,7 +26,7 @@
     <div class="q" data-answers="184" data-mode="value">
       <p class="qtext">What is 352 &minus; 168?</p>
       <ol class="ladder"><li>Ones: 2 &minus; 8 cannot be done. Exchange a ten.</li><li>Ones: 12 &minus; 8. Tens: 4 &minus; 6 cannot be done, so exchange a hundred.</li></ol>
-      <ul class="wrong"><li data-if="216">In each column you took the smaller digit from the bigger one. Exchange instead.</li><li data-if="520">That adds. This is taking away.</li></ul>
+      <ul class="wrong"><li data-if="216">In each column you took the smaller digit from the bigger one. Exchange instead.</li><li data-if="520">That adds. This is subtracting.</li></ul>
       <div class="solution"><p>352 &minus; 168: ones 12 &minus; 8 = 4. Tens 14 &minus; 6 = 8. Hundreds 2 &minus; 1 = 1. The answer is 184.</p></div>
     </div>
     <div class="q" data-answers="423" data-mode="value">
@@ -38,7 +38,7 @@
     <div class="q" data-answers="65" data-mode="value">
       <p class="qtext">What is 100 &minus; 35?</p>
       <ol class="ladder"><li>Count on from 35 to 40, then to 100.</li><li>35 to 40 is 5. 40 to 100 is 60.</li></ol>
-      <ul class="wrong"><li data-if="135">That adds. This is taking away.</li><li data-if="75">That takes away only 25. We need to take away 35.</li></ul>
+      <ul class="wrong"><li data-if="135">That adds. This is subtracting.</li><li data-if="75">That takes away only 25. We need to subtract 35.</li></ul>
       <div class="solution"><p>35 + 5 = 40, and 40 + 60 = 100. 5 + 60 = 65. So 100 &minus; 35 = 65.</p></div>
     </div>
   </div>
@@ -46,8 +46,9 @@
 <section>
   <div class="wrap narrow">
     <h2>1. Changing between pounds and pence</h2>
-    <div class="key"><p><b>Pip says:</b> money is counted in {term:pound}s and {term:pence}. The small letter p stands for pence. 100p is the same as &pound;1. So &pound;3 is 300p, and &pound;3.45 is 3 pounds and 45 pence, which is 345p.</p></div>
-    <div class="manip" data-manip="bar-model" data-bars="100p:100|45p:45,55p:55" data-say="A bar model: a whole bar labelled 100p, which is the same as 1 pound. Underneath it are two parts side by side, 45p and 55p."><p>A bar model: &pound;1 is 100p. Here it is split into 45p and 55p.</p></div>
+    <div class="key"><p><b>Pip says:</b> money is counted in {term:pound}s and {term:pence}. The small letter p stands for pence. 100p is the same as &pound;1. So &pound;3 is 300p, and &pound;6.15 is 6 pounds and 15 pence, which is 615p.</p></div>
+    <p>There are always two digits after the dot, so 205p is &pound;2.05, with a 0 holding the place of the tens of pence.</p>
+    <div class="manip" data-manip="bar-model" data-bars="100p:100|42p:42,58p:58" data-say="A bar model: a whole bar labelled 100p, which is the same as 1 pound. Underneath it are two parts side by side, 42p and 58p."><p>A bar model: &pound;1 is 100p. Here it is split into 42p and 58p.</p></div>
     <div class="worked">
       <h3>Worked example</h3>
       <p>How many pence are in &pound;3.45?</p>
@@ -115,7 +116,13 @@
 <section>
   <div class="wrap narrow">
     <h2>2. Adding amounts of money</h2>
-    <div class="key"><p><b>Pip says:</b> the easiest way is to change every amount to pence, add as usual with columns, then change back if you need to. 85p + 45p = 130p, which is &pound;1.30.</p></div>
+    <div class="key"><p><b>Pip says:</b> a good way is to change every amount to pence, add with columns, then change back if you need to. 25p + 90p = 115p, which is &pound;1.15.</p></div>
+    <p>Here is 85 + 45 in columns. The ones make 10, so 1 ten is carried. The tens then make 13, so 1 hundred is carried. The small digits above the columns are the carried ten and the carried hundred.</p>
+    <table class="ks2-pv-table">
+      <caption>85 + 45 in columns. The small 1 above the tens is the carried ten. The small 1 above the hundreds is the carried hundred.</caption>
+      <thead><tr><td></td><th scope="col">Hundreds</th><th scope="col">Tens</th><th scope="col">Ones</th></tr></thead>
+      <tbody><tr><th scope="row">Carried</th><td><small>1</small></td><td><small>1</small></td><td></td></tr><tr><td></td><td></td><td>8</td><td>5</td></tr><tr><td>+</td><td></td><td>4</td><td>5</td></tr><tr><th scope="row">Answer</th><td>1</td><td>3</td><td>0</td></tr></tbody>
+    </table>
     <div class="worked">
       <h3>Worked example</h3>
       <p>A pencil costs 85p and a rubber costs 45p. How many pence is that in total?</p>
@@ -131,7 +138,7 @@
       <p>A bun costs &pound;1.20 and a juice costs 85p. How many pence is that in total?</p>
       <ol class="steps">
         <li>Change &pound;1.20 to 120p.</li>
-        <li>120 + 85. Ones: 0 + 5 = 5. Tens: 2 + 8 = 10. Hundreds: 1 + 1.</li>
+        <li>120 + 85. Ones: 0 + 5 = 5. Tens: 2 + 8 = 10. Write 0 and carry 1 hundred. Hundreds: 1 + the carried 1 = 2.</li>
         <li>The total is &hellip; pence.</li>
       </ol>
       <details class="check-line"><summary>Check your answer</summary><p>The total is 205p, which is &pound;2.05.</p></details>
@@ -150,13 +157,13 @@
     <div class="q" data-answers="375" data-mode="value">
       <p class="qtext">A toy costs &pound;2.30 and a card costs &pound;1.45. How many pence do they cost together?</p>
       <ol class="ladder"><li>Change both to pence first: 230p and 145p.</li><li>Ones: 0 + 5. Tens: 3 + 4. Hundreds: 2 + 1.</li></ol>
-      <ul class="wrong"><li data-if="85">That takes away. Together means adding.</li><li data-if="365">Check the tens: 3 tens and 4 tens.</li></ul>
+      <ul class="wrong"><li data-if="85">That subtracts. Together means adding.</li></ul>
       <div class="solution"><p>&pound;2.30 is 230p and &pound;1.45 is 145p. 230 + 145 = 375. They cost 375p together.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">A comic costs &pound;1.20 and a sticker costs 35p. What is the total?</p>
       <ul class="options">
-        <li data-why="Check you added all of &pound;1.20 and not just part of it.">&pound;1.35</li>
+        <li data-why="Check you added all of &pound;1.20 and not only part of it.">&pound;1.35</li>
         <li data-why="Change both amounts to pence. Is the total as big as that?">&pound;4.70</li>
         <li data-correct>&pound;1.55</li>
       </ul>
@@ -171,16 +178,16 @@
     </div>
     <div class="q" data-answers="110" data-mode="value">
       <p class="qtext">Three sweets cost 28p, 45p and 37p. How many pence do they cost in total?</p>
-      <ol class="ladder"><li>Add the ones first: 8 + 5 + 7.</li><li>That makes 20 ones, which is 2 tens. Carry them.</li></ol>
-      <ul class="wrong"><li data-if="90">Include the 2 tens carried from the ones column.</li><li data-if="120">Check the ones: 8 + 5 + 7. How many tens is that?</li></ul>
-      <div class="solution"><p>Ones: 8 + 5 + 7 = 20, write 0, carry 2. Tens: 2 + 4 + 3 + 2 = 11. The total is 110p.</p></div>
+      <ol class="ladder"><li>Add two prices first: 28 + 45. Ones: 8 + 5 = 13.</li><li>28 + 45 = 73. Now add 37 to 73.</li></ol>
+      <ul class="wrong"><li data-if="90">Check the carried tens. 8 + 5 + 7 makes 20 ones, which is 2 tens.</li><li data-if="120">Check the ones: 8 + 5 + 7. How many tens is that?</li></ul>
+      <div class="solution"><p>28 + 45 = 73. 73 + 37: ones 3 + 7 = 10, write 0, carry 1. Tens 7 + 3 + 1 = 11. The total is 110p.</p></div>
     </div>
   </div>
 </section>
 <section>
   <div class="wrap narrow">
     <h2>3. Working out change</h2>
-    <div class="key"><p><b>Pip says:</b> {term:change} is the money you get back. Take the price away from the money you hand over. You can count on from the price up to the money you paid. A 65p sweet and &pound;1 handed over: 65p + 5p = 70p, and 70p + 30p = &pound;1. The change is 5p + 30p = 35p.</p></div>
+    <div class="key"><p><b>Pip says:</b> {term:change} is the money you get back. {term:subtract|Subtract} (take away) the price from the money you hand over. You can count on from the price up to the money you paid. A 72p pen and &pound;1 handed over: 72p + 8p = 80p, and 80p + 20p = &pound;1. The change is 8p + 20p = 28p.</p></div>
     <div class="worked">
       <h3>Worked example</h3>
       <p>A toy costs 65p. You pay with &pound;1. How much change do you get, in pence?</p>
@@ -208,27 +215,27 @@
     <h2>Check your knowledge: giving change</h2>
     <div class="q" data-answers="12" data-mode="value">
       <p class="qtext">A rubber costs 38p. You pay with a 50p coin. How many pence change do you get?</p>
-      <ol class="ladder"><li>Change is what you paid take away the price: 50 &minus; 38.</li><li>Count on from 38 to 40, then to 50.</li></ol>
-      <ul class="wrong"><li data-if="88">That adds. Change is found by taking away.</li><li data-if="28">In the ones you took the smaller digit from the bigger one. Exchange instead.</li></ul>
+      <ol class="ladder"><li>Change is the price subtracted from what you paid: 50 &minus; 38.</li><li>Count on from 38 to 40, then to 50.</li></ol>
+      <ul class="wrong"><li data-if="88">That adds. Change is found by subtracting.</li><li data-if="28">In the ones you took the smaller digit from the bigger one. Exchange instead.</li></ul>
       <div class="solution"><p>38 + 2 = 40, and 40 + 10 = 50. 2 + 10 = 12. The change is 12p.</p></div>
     </div>
     <div class="q" data-answers="45" data-mode="value">
       <p class="qtext">A bun costs 55p. You pay with &pound;1. How many pence change do you get?</p>
-      <ol class="ladder"><li>&pound;1 is 100p. Take away the price: 100 &minus; 55.</li><li>Count on from 55 to 60, then to 100.</li></ol>
-      <ul class="wrong"><li data-if="155">That adds. Change is found by taking away.</li><li data-if="55">In each column you took the smaller digit from the bigger one. Exchange instead.</li></ul>
+      <ol class="ladder"><li>&pound;1 is 100p. Subtract the price: 100 &minus; 55.</li><li>Count on from 55 to 60, then to 100.</li></ol>
+      <ul class="wrong"><li data-if="155">That adds. Change is found by subtracting.</li><li data-if="55">55p is the price of the bun. 55 + 55 = 110, which is more than &pound;1. Count on from 55 to 100.</li></ul>
       <div class="solution"><p>55 + 5 = 60, and 60 + 40 = 100. 5 + 40 = 45. The change is 45p.</p></div>
     </div>
     <div class="q" data-answers="140" data-mode="value">
       <p class="qtext">A book costs &pound;3.60. You pay with a &pound;5 note. How many pence change do you get?</p>
-      <ol class="ladder"><li>Change both to pence: 500p and 360p. Take away.</li><li>500 &minus; 360. Exchange a hundred for 10 tens.</li></ol>
-      <ul class="wrong"><li data-if="860">That adds. Change is found by taking away.</li><li data-if="260">In the tens you took the smaller digit from the bigger one. Exchange instead.</li></ul>
+      <ol class="ladder"><li>Change both to pence: 500p and 360p. Subtract.</li><li>500 &minus; 360. Exchange a hundred for 10 tens.</li></ol>
+      <ul class="wrong"><li data-if="860">That adds. Change is found by subtracting.</li><li data-if="260">In the tens you took the smaller digit from the bigger one. Exchange instead.</li></ul>
       <div class="solution"><p>&pound;5 is 500p and &pound;3.60 is 360p. 500 &minus; 360 = 140. The change is 140p, which is &pound;1.40.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">What is the change from &pound;2 when you spend &pound;1.35?</p>
       <ul class="options">
         <li data-correct>65p</li>
-        <li data-why="Is change found by adding or by taking away?">&pound;3.35</li>
+        <li data-why="Is change found by adding or by subtracting?">&pound;3.35</li>
         <li data-why="Add &pound;1.35 and 75p. Do you get &pound;2?">75p</li>
       </ul>
       <ol class="ladder"><li>Change both to pence: 200p and 135p.</li><li>Count on from 135 to 200.</li></ol>
@@ -236,8 +243,8 @@
     </div>
     <div class="q" data-answers="575" data-mode="value">
       <p class="qtext">A kite costs &pound;4.25. You pay with a &pound;10 note. How many pence change do you get?</p>
-      <ol class="ladder"><li>&pound;10 is 1000p and &pound;4.25 is 425p. Take away.</li><li>Count on from 425 to 500, then to 1000.</li></ol>
-      <ul class="wrong"><li data-if="1425">That adds. Change is found by taking away.</li><li data-if="675">425 + 675 is 1100p, which is more than &pound;10.</li></ul>
+      <ol class="ladder"><li>&pound;10 is 1000p and &pound;4.25 is 425p. Subtract.</li><li>Count on from 425 to 500, then to 1000.</li></ol>
+      <ul class="wrong"><li data-if="1425">That adds. Change is found by subtracting.</li><li data-if="675">425 + 675 is 1100p, which is more than &pound;10.</li></ul>
       <div class="solution"><p>425 + 75 = 500, and 500 + 500 = 1000. 75 + 500 = 575. The change is 575p, which is &pound;5.75.</p></div>
     </div>
   </div>
@@ -245,14 +252,15 @@
 <section>
   <div class="wrap narrow">
     <h2>4. Two-step money problems</h2>
-    <div class="key"><p><b>Pip says:</b> do one step at a time. Add up what is spent, then take it away from the money you started with. Use pence all the way through, then change back at the end.</p></div>
+    <div class="key"><p><b>Pip says:</b> do one step at a time. Add up what is spent, then subtract it from the money you started with. Use pence all the way through, then change back at the end. To subtract from a whole number of pounds, count on from the amount spent, as you did for change.</p></div>
+    <p>An {term:estimate} is a quick answer that is close enough. Swap each price for a friendly amount that is close to it: 49p is close to 50p.</p>
     <div class="worked">
       <h3>Worked example</h3>
       <p>Pip buys a pencil for 60p and a rubber for 45p. Pip pays with &pound;2. How many pence change does Pip get?</p>
       <ol class="steps">
         <li>Step 1: add the prices. 60 + 45 = 105p.</li>
-        <li>Step 2: change &pound;2 to 200p. Take away: 200 &minus; 105.</li>
-        <li>200 &minus; 105 = 95.</li>
+        <li>Step 2: change &pound;2 to 200p. Subtract: 200 &minus; 105.</li>
+        <li>Count on from 105 to 200: 105 + 5 = 110, and 110 + 90 = 200. 5 + 90 = 95.</li>
         <li>The change is 95p.</li>
       </ol>
     </div>
@@ -261,7 +269,7 @@
       <p>Mia buys a sandwich for &pound;1.80 and a drink for 65p. She pays with &pound;3. How many pence change does she get?</p>
       <ol class="steps">
         <li>Step 1: 180 + 65 = 245p.</li>
-        <li>Step 2: 300 &minus; 245 = &hellip;</li>
+        <li>Step 2: count on from 245 to 250, then from 250 to 300: 5 + 50 = &hellip;</li>
       </ol>
       <details class="check-line"><summary>Check your answer</summary><p>300 &minus; 245 = 55. The change is 55p.</p></details>
     </div>
@@ -278,18 +286,18 @@
     </div>
     <div class="q" data-answers="145" data-mode="value">
       <p class="qtext">Josh has &pound;3. He spends 85p and then 70p. How many pence has he left?</p>
-      <ol class="ladder"><li>&pound;3 is 300p. Take away each amount in turn.</li><li>300 &minus; 85 = 215. Then 215 &minus; 70.</li></ol>
-      <ul class="wrong"><li data-if="215">That is after the first step only. Take away the 70p too.</li><li data-if="455">Spending means take away, not add.</li></ul>
+      <ol class="ladder"><li>&pound;3 is 300p. Subtract each amount in turn.</li><li>Count back from 300: 300 &minus; 80 = 220, then 5 more back makes 215. Then 215 &minus; 70.</li></ol>
+      <ul class="wrong"><li data-if="215">That is after the first step only. Subtract the 70p too.</li><li data-if="455">Spending means subtract, not add.</li></ul>
       <div class="solution"><p>300 &minus; 85 = 215. 215 &minus; 70 = 145. Josh has 145p left, which is &pound;1.45.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Which is the best estimate for 98p + 52p?</p>
       <ul class="options">
-        <li data-why="Round each amount first. Is the total still about &pound;1?">About &pound;1</li>
+        <li data-why="Swap each amount for a friendly one first. Is the total still about &pound;1?">About &pound;1</li>
         <li data-correct>About &pound;1.50</li>
-        <li data-why="Round each amount first. Is the total as big as &pound;2?">About &pound;2</li>
+        <li data-why="Swap each amount for a friendly one first. Is the total as big as &pound;2?">About &pound;2</li>
       </ul>
-      <ol class="ladder"><li>Round 98p to the nearest pound and 52p to the nearest 50p.</li><li>Round 98p up. Then add the 50p.</li></ol>
+      <ol class="ladder"><li>98p is very close to &pound;1. 52p is very close to 50p.</li><li>Add the two friendly amounts: 100p + 50p.</li></ol>
       <div class="solution"><p>98p is about 100p and 52p is about 50p. 100 + 50 = 150p, which is about &pound;1.50.</p></div>
     </div>
     <div class="q" data-answers="325" data-mode="value">
@@ -315,14 +323,14 @@
       <div class="flip-side"><h3>Backwards</h3><p>Price 65p, change 35p: you paid 65p + 35p = 100p, which is &pound;1.</p></div>
     </div>
     <div class="q" data-answers="100" data-mode="value">
-      <p class="qtext">A snack costs 45p. You get 55p change. How many pence did you pay with?</p>
-      <ol class="ladder"><li>Run it backwards. The price plus the change makes what you paid.</li><li>45 + 55 = ?</li></ol>
-      <ul class="wrong"><li data-if="10">That takes away. To find what was paid, add the price and the change.</li><li data-if="55">That is the change. Add the price to it.</li></ul>
-      <div class="solution"><p>Price + change = money paid. 45 + 55 = 100. You paid 100p, which is &pound;1.</p></div>
+      <p class="qtext">A snack costs 64p. You get 36p change. How many pence did you pay with?</p>
+      <ol class="ladder"><li>Run it backwards. The price plus the change makes what you paid.</li><li>64 + 36 = ?</li></ol>
+      <ul class="wrong"><li data-if="28">That subtracts. To find what was paid, add the price and the change.</li><li data-if="36">That is the change. Add the price to it.</li></ul>
+      <div class="solution"><p>Price + change = money paid. 64 + 36 = 100. You paid 100p, which is &pound;1.</p></div>
     </div>
     <div class="q" data-answers="260" data-mode="value">
       <p class="qtext">You pay with &pound;5 and get 240p change. How many pence did the item cost?</p>
-      <ol class="ladder"><li>Run it backwards. What you paid take away the change is the price.</li><li>&pound;5 is 500p. 500 &minus; 240 = ?</li></ol>
+      <ol class="ladder"><li>Run it backwards. The price is what you paid with the change subtracted.</li><li>&pound;5 is 500p. 500 &minus; 240 = ?</li></ol>
       <ul class="wrong"><li data-if="740">That adds. The price is found by taking the change away from what was paid.</li><li data-if="340">In the tens you took the smaller digit from the bigger one. Exchange instead.</li></ul>
       <div class="solution"><p>500 &minus; 240 = 260. The item cost 260p, which is &pound;2.60. Check: 260 + 240 = 500.</p></div>
     </div>
@@ -364,7 +372,7 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Always, sometimes or never?</h2>
-    <div class="q" data-type="mc">
+    <div class="q" data-type="mc" data-fixed-order>
       <p class="qtext">&ldquo;When you pay with a &pound;5 note, the change is always more than &pound;1.&rdquo; Is that always, sometimes or never true?</p>
       <ul class="options">
         <li data-why="Try a &pound;4.50 item. Is the change more than &pound;1?">Always</li>
@@ -382,16 +390,16 @@
   <div class="wrap narrow">
     <h2>Challenge</h2>
     <div class="q" data-answers="200" data-mode="value">
-      <p class="qtext">Jo spends 65p, then 48p, then 87p. How many pence does Jo spend in all?</p>
-      <ol class="ladder"><li>Add two amounts first, then add the third.</li><li>65 + 48 = 113. Then 113 + 87.</li></ol>
-      <ul class="wrong"><li data-if="113">That is only the first two. Add the 87p too.</li><li data-if="190">Include the 1 ten carried from the ones column.</li></ul>
-      <div class="solution"><p>65 + 48 = 113. 113 + 87 = 200. Jo spends 200p, which is &pound;2.</p></div>
+      <p class="qtext">Jo spends 54p, then 69p, then 77p. How many pence does Jo spend in all?</p>
+      <ol class="ladder"><li>Add two amounts first, then add the third.</li><li>54 + 69 = 123. Then 123 + 77.</li></ol>
+      <ul class="wrong"><li data-if="123">That is only the first two. Add the 77p too.</li><li data-if="190">Include the 1 ten carried from the ones column.</li></ul>
+      <div class="solution"><p>54 + 69 = 123. 123 + 77 = 200. Jo spends 200p, which is &pound;2.</p></div>
     </div>
-    <div class="q" data-answers="75" data-mode="value">
-      <p class="qtext">Mia has &pound;5. She buys two items that cost 245p and 180p. How many pence change does she get?</p>
-      <ol class="ladder"><li>Step 1: add the two prices. 245 + 180.</li><li>245 + 180 = 425. Step 2: 500 &minus; 425.</li></ol>
-      <ul class="wrong"><li data-if="425">That is how much Mia spent. The change is what is left from 500p.</li><li data-if="925">That adds. Change is found by taking away.</li></ul>
-      <div class="solution"><p>245 + 180 = 425p. &pound;5 is 500p. 500 &minus; 425 = 75. Mia gets 75p change.</p></div>
+    <div class="q" data-answers="15" data-mode="value">
+      <p class="qtext">Mia has &pound;5. She buys two items that cost 295p and 190p. How many pence change does she get?</p>
+      <ol class="ladder"><li>Step 1: add the two prices. 295 + 190.</li><li>295 + 190 = 485. Step 2: 500 &minus; 485.</li></ol>
+      <ul class="wrong"><li data-if="485">That is how much Mia spent. The change is what is left from 500p.</li><li data-if="985">That adds. Change is found by subtracting.</li></ul>
+      <div class="solution"><p>295 + 190 = 485p. &pound;5 is 500p. 500 &minus; 485 = 15. Mia gets 15p change.</p></div>
     </div>
     <div class="q" data-answers="215" data-mode="value">
       <p class="qtext">A toy costs 95p more than a ball. The ball costs &pound;1.20. How many pence does the toy cost?</p>
@@ -407,7 +415,7 @@
     <ul class="ican">
       <li>change between pounds and pence</li>
       <li>add amounts of money</li>
-      <li>take away amounts of money</li>
+      <li>subtract amounts of money</li>
       <li>work out the change from a note or coin</li>
       <li>solve a money problem with two steps</li>
     </ul>
