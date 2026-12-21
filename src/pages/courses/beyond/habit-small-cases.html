@@ -16,6 +16,19 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Beyond A-level Course</a> <span aria-hidden="true">/</span> <span>Try small cases and look for a pattern</span></nav>
     {page-facts}
     {/page-facts}
+    <div class="key path-box">
+      <h2>Your path on this page</h2>
+      <ul class="tick">
+        <li><b>Warm-up (2 questions, about 3 minutes).</b> It checks the 10th term of an arithmetic sequence and a sum of six terms, which you need as a starting point. If you miss one, the wrong-answer message says where to look.</li>
+        <li><b>Lessons 1 to 3 (about 20 minutes each).</b> Each has a short explanation, worked examples (the last one for you to finish) and a Check set. Do them in order: lesson 2 and lesson 3 build on the one before.</li>
+        <li><b>Flip it, Spot the mistake and Mixed review (about 20 minutes).</b> These turn the idea round and test whether it has stuck.</li>
+        <li><b>Exam style (about 15 minutes).</b> Two short questions in the style of a mark scheme: write your answer on paper first.</li>
+        <li><b>From drill to exam (about 10 minutes).</b> Why the examples are small, and a full worked question at the level of the real test.</li>
+      </ul>
+      <p><b>Time:</b> 108 minutes in all (3 for the warm-up, 20 for each of 3 lessons, 20 for the Flip it, Spot the mistake and Mixed review, 15 for Exam style and 10 for From drill to exam). It is built to be done in short sittings; the page remembers which questions you have answered.</p>
+      <p><b>If you already know it:</b> If both are right, you can go quickly through lesson 2 (differences) if second differences are already familiar. Do not skip lesson 3: a pattern is only a guess until it is tested, and that is the idea examiners reward.</p>
+      <p><b>Leave with this one habit:</b> Never trust a pattern until you have tested it on one more case and can say why it must continue.</p>
+    </div>
   </div>
 </section>
 
@@ -483,6 +496,30 @@
   </div>
 </section>
 
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>From drill to exam</h2>
+    <h3>Why the examples on this page are small</h3>
+    <p>The sequences here have five or six terms and the rules are quick to guess. That is on purpose: when the numbers are small, you can spend your attention on the habit (tabulate, look at differences, test the guess) rather than on arithmetic.</p>
+    <h3>What the real question looks like</h3>
+    <p>A real question asks about a large case, or about every case, and the pattern is not a polynomial: it may be a counting problem whose small cases you must first build yourself, and the rule that fits is one you then have to justify, not only spot. The wording hides the sequence: you are not given the terms.</p>
+    <div class="worked">
+      <h3>Worked example: build the small cases yourself</h3>
+      <p>This one is shown with its full solution, not asked. Read the question, cover the steps and try it for a few minutes, then compare.</p>
+      <p>How many subsets of the whole numbers from 1 to 10 (the empty subset counts) contain no two consecutive numbers?</p>
+      <ol class="steps">
+        <li>Write {m:a(n)} for the answer when the numbers are 1 to {m:n}. For {m:n=1} the subsets are the empty one and the one containing 1, so {m:a(1)=2}. For {m:n=2}: empty, 1 alone, 2 alone, but not 1 with 2, so {m:a(2)=3}. For {m:n=3}: empty, 1 alone, 2 alone, 3 alone, and 1 with 3, so {m:a(3)=5}.</li>
+        <li>The differences are not constant, but 2, 3, 5 suggest each term is the sum of the two before. Guess {m:a(4)=8}, and test it by listing: empty, 1, 2, 3, 4 alone, then 1 with 3, 1 with 4 and 2 with 4. That is 8, so the guess survives.</li>
+        <li>Now say why. Look at whether {m:n} is in the subset. If it is not, the rest is any allowed subset of 1 to {m:n-1}: {m:a(n-1)} ways. If it is, then {m:n-1} cannot be, and the rest is any allowed subset of 1 to {m:n-2}: {m:a(n-2)} ways. So {m:a(n)=a(n-1)+a(n-2)}.</li>
+        <li>Continue the list for {m:n=1} to 10: 2, 3, 5, 8, 13, 21, 34, 55, 89, 144.</li>
+      </ol>
+      <p>The answer is 144.</p>
+    </div>
+    <h3>Scaling up from the drill</h3>
+    <p>To scale up, build the table yourself (the drill gave you the terms), look for a recurrence as well as a formula, and finish with the reason for the rule, as step 3 does. In an exam the guess earns the idea and the reason earns the rest of the marks.</p>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>
@@ -496,6 +533,7 @@
     </ul>
     <p class="muted">Come back in a week and tick again, without looking.</p>
     {unlocks}
+    <p><b>Next:</b> <a href="habit-draw.html">Draw it</a>. <b>Back:</b> <a href="habit-read-question.html">Read the question properly</a>.</p>
     <p><a class="btn btn-navy" href="index.html#pyramid">Back to the map</a></p>
   </div>
 </section>
