@@ -305,3 +305,14 @@ html.ks1-calm .ks1-sparkle { display: none; }
 
 /* The step Listen button (ks1-voice.mjs): on a line of its own under the step heading, large enough to tap. */
 .ks1-step > .ks1-listen { display: block; margin: 0.5rem 0 1rem; padding: 0.4rem 1.2rem; font-size: 1.1rem; }
+
+/* "On this page" (design section 11, decision 4): first on a mission page, before the work. Each entry names the part and
+   says what it teaches. A 56px target, a thick border on the part you are on (not colour alone). */
+.ks1-contents { margin: .5rem 0 1rem; }
+.ks1-contents-title { margin: 0 0 .5rem; font-size: 1.25rem; font-weight: 700; color: var(--ks1-ink); }
+.ks1-contents ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.ks1-contents a { display: block; box-sizing: border-box; min-height: 56px; padding: .5rem 1rem; border: 3px solid var(--ks1-ink); border-radius: 1rem; background: var(--ks1-paper); color: var(--ks1-ink); text-decoration: none; }
+.ks1-contents a[aria-current="step"] { border-width: 6px; padding: calc(.5rem - 3px) calc(1rem - 3px); background: var(--ks1-tint, var(--y1-tint)); }
+.ks1-contents a:focus-visible { outline: 4px solid var(--ks1-ink); outline-offset: 2px; }
+.ks1-contents-name { display: block; font-size: 1.25rem; font-weight: 700; }
+.ks1-contents-teaches { display: block; font-size: 1.1rem; }

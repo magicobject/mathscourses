@@ -1049,7 +1049,8 @@ function initToc(main, after) {
   // A page with a roadmap ({roadmap}: the lesson sections, linked, near the top) needs no "On this page" box as well;
   // the fast-route bar and the calculator then sit straight after Reading options.
   let toc = after;
-  if (!main.querySelector('.roadmap')) {
+  // A KS1 mission page has its own "On this page", built first, before the work (scripts/build-ks1.mjs).
+  if (!main.querySelector('.roadmap') && !main.querySelector('.ks1-contents')) {
     toc = el('details', { class: 'toc' });
     toc.append(el('summary', { text: 'On this page' }), list);
     after.after(toc);

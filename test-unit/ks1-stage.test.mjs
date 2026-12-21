@@ -76,7 +76,7 @@ test('the question does not reuse the number of a picture shown before it (the n
 });
 
 test('the preview page is steps with labels, and every heading is in order', () => {
-  const steps = [...page.matchAll(/<section class="ks1-step" data-step-label="([^"]+)">/g)];
+  const steps = [...page.matchAll(/<section class="ks1-step" data-step-label="([^"]+)"[^>]*>/g)];
   assert.ok(steps.length >= 4);
   assert.equal((page.match(/<h1/g) ?? []).length, 1);
   assert.equal((page.match(/<h2/g) ?? []).length, steps.length);
