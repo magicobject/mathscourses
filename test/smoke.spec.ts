@@ -49,8 +49,9 @@ for (const smokeSet of SMOKE_SETS) {
   }
 
   // The accessibility check, on the two pages a visitor meets first. The main site's known contrast failures are
-  // listed (and checked on every main page) in accessibility-site.spec.ts, so the main site is left to that spec.
-  if (smokeSet.app !== 'site') {
+  // listed (and checked on every main page) in accessibility-site.spec.ts, so the main site is left to that spec. Big Ideas
+  // wears the main site's footer and has its own accessibility check (big-ideas.spec.ts), so it is left out too.
+  if (smokeSet.app !== 'site' && smokeSet.app !== 'bigideas') {
     for (const path of [smokeSet.home, ...(smokeSet.topic ? [smokeSet.topic] : [])]) {
       test(`${path} has no axe violations (smoke)`, SMOKE, async ({ page }) => {
         test.setTimeout(axeTimeoutMs(path));

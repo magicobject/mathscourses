@@ -38,7 +38,14 @@ Added rules for this strand:
 
 ## Where the pages live
 
-Ordinary main-site pages, like the Parents pages: `src/pages/big-ideas.html` (the hub) and `src/pages/big-ideas-<idea>.html`. They are not a course, so they need no new application, builder or test set. They are tested by the main site's specs (`test/support/pages.ts`), the accessibility check, the no-third-party check and the sitemap. Linked from the Introduction page (free to link to courses) and, once the owner agrees, the Courses page. Not in the menu.
+In their own folder, `/big-ideas/` (owner decision, 21 Dec 2026): `src/pages/big-ideas/index.html` is the hub and `src/pages/big-ideas/<idea>.html` each page, built to `public/big-ideas/`. The pages before the move were at `/big-ideas.html` and `/big-ideas-<idea>.html`; `public/_redirects` sends those to the new addresses.
+
+Big Ideas is **its own application** for the CI gate (`scripts/site-apps.mjs`, id `bigideas`), so a PR that changes only Big Ideas runs `test/big-ideas.spec.ts` and the smoke set, not the main site's specs and not the whole suite. To keep it that way:
+
+- The pages are listed once, in `src/pages/big-ideas/pages.mjs`. The build's page settings (`src/pages.config.mjs`), the strand's sitemap, the test page list (`test/support/big-ideas-pages.ts`) and the redirects test all read it, so adding a page edits only files that belong to the strand.
+- The strand has its own generated sitemap, `public/big-ideas/sitemap.xml` (`scripts/build-big-ideas-sitemap.mjs`), named in `robots.txt`; the hand-kept `public/sitemap.xml` does not list these pages.
+- Tests and support files are prefixed `big-ideas`. Do not edit shared files (`pages.config.mjs`, `test/support/pages.ts`, the sitemap, the stylesheets) for a new page: that would make the gate test more.
+- Linked from the Introduction page (free to link to courses). Menu entry: planned (stage 1 of the development plan).
 
 ## Pilot (this PR)
 

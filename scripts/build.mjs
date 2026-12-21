@@ -297,6 +297,7 @@ await import('./build-ks2.mjs');
 await import('./build-ks3.mjs');
 await import('./build-starters.mjs');
 await import('./build-games.mjs');
+await import('./build-big-ideas-sitemap.mjs');
 
 // The list of pages that have the feedback form, for the Worker (bundled into it, never served).
 console.log(`thousands spaces made no-break in ${bindThousandsInBuiltSite(root)} pages`);

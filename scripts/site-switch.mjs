@@ -10,7 +10,7 @@ const PLACEHOLDER_LINE = /^[ \t]*\{\{ROBOTS_HEADER\}\}[ \t]*\r?\n/m;
 
 export function renderRobotsTxt({ isLive }) {
   if (!isLive) return 'User-agent: *\nDisallow: /\n';
-  return `User-agent: *\nAllow: /\n\nSitemap: ${SITE_ORIGIN}/sitemap.xml\n`;
+  return `User-agent: *\nAllow: /\n\nSitemap: ${SITE_ORIGIN}/sitemap.xml\nSitemap: ${SITE_ORIGIN}/big-ideas/sitemap.xml\n`;
 }
 
 export function renderHeadersFile(template, { isLive }) {

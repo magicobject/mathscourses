@@ -31,5 +31,6 @@ export const SMOKE_SETS = [
   { app: 'beyond', home: '/courses/beyond/', topic: '/courses/beyond/habit-read-question.html', searchFor: 'question', otherPages: ['/courses/beyond/glossary.html', '/courses/beyond/key/habit-read-question.html'] },
   { app: 'starters', home: '/starters/', otherPages: ['/starters/1.html'] },
   { app: 'games', home: '/games/', otherPages: ['/games/target-number.html', '/games/magic-square.html'] },
+  { app: 'bigideas', home: '/big-ideas/', otherPages: ['/big-ideas/odd-numbers.html', '/big-ideas/odd-plus-odd.html', '/big-ideas/infinite-primes.html'] },
   { app: 'site', home: '/', otherPages: ['/courses/', '/introduction.html', '/parents.html', '/teachers.html', '/404.html'] },
 ];

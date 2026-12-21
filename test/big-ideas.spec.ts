@@ -1,0 +1,75 @@
+import AxeBuilder from '@axe-core/playwright';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { test, expect } from './support/fixtures';
+import { BIG_IDEAS_DATA, BIG_IDEAS_FOLDER, BIG_IDEAS_HUB_PATH, BIG_IDEAS_OLD_ADDRESSES } from './support/big-ideas-pages';
+
+// The Big Ideas strand (/big-ideas/, docs/big-ideas-plan.md): short, wonder-led pages with no marks and no timers.
+// It is its own application for the CI gate (scripts/site-apps.mjs), so a change to it runs these tests and the smoke set.
+const PUBLIC = join(__dirname, '..', 'public');
+const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
+
+for (const bigIdeasPage of BIG_IDEAS_DATA) {
+  test.describe(bigIdeasPage.path, () => {
+    test(`${bigIdeasPage.path} has its own title, one heading and is in the folder of the strand`, async ({ page }) => {
+      await page.goto(bigIdeasPage.path);
+      await expect(page).toHaveTitle(new RegExp(bigIdeasPage.titleContains));
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(new RegExp(bigIdeasPage.headingPattern, 'i'));
+      expect(new URL(page.url()).pathname.startsWith(`/${BIG_IDEAS_FOLDER}/`)).toBe(true);
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://mathscourses.uk${bigIdeasPage.path}`);
+    });
+
+    test(`${bigIdeasPage.path} has no axe violations in light and dark, and fits 320px`, async ({ page }) => {
+      for (const scheme of ['light', 'dark'] as const) {
+        await page.emulateMedia({ colorScheme: scheme });
+        await page.setViewportSize({ width: 320, height: 800 });
+        await page.goto(bigIdeasPage.path);
+        // Every rule applies to the strand's own content. The one known failure is the footer's grey-on-navy paragraphs
+        // in style.css (the same exemption as test/accessibility-site.spec.ts), so colour contrast is checked outside them.
+        const results = await new AxeBuilder({ page }).withTags(TAGS).exclude('.fcol').analyze();
+        expect(results.violations.map((violation) => `${violation.id}: ${violation.help}`), scheme).toEqual([]);
+        const otherRules = await new AxeBuilder({ page }).withTags(TAGS).disableRules(['color-contrast']).analyze();
+        expect(otherRules.violations.map((violation) => `${violation.id}: ${violation.help}`), `${scheme}: footer, other rules`).toEqual([]);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth), `${scheme}: no sideways scroll`).toBeLessThanOrEqual(320);
+      }
+    });
+
+    test(`${bigIdeasPage.path} keeps every answer folded away until it is opened, and links only to pages that exist`, async ({ page, request }) => {
+      await page.goto(bigIdeasPage.path);
+      const openFolds = await page.locator('main details[open], .wrap details[open]').count();
+      expect(openFolds, 'no answer starts open').toBe(0);
+      const hrefs = await page.locator('main a[href], section a[href]').evaluateAll((links) => links.map((link) => (link as HTMLAnchorElement).href));
+      for (const href of new Set(hrefs)) {
+        const url = new URL(href);
+        if (url.origin !== new URL(page.url()).origin) throw new Error(`${bigIdeasPage.path} links outside the site: ${href}`);
+        expect((await request.get(`${url.pathname}`)).status(), `${url.pathname} from ${bigIdeasPage.path}`).toBe(200);
+      }
+    });
+  });
+}
+
+test.describe('the strand as a whole', () => {
+  test(`the hub (${BIG_IDEAS_HUB_PATH}) links to every page of the strand once, and each page links back`, async ({ page }) => {
+    await page.goto(BIG_IDEAS_HUB_PATH);
+    for (const bigIdeasPage of BIG_IDEAS_DATA.filter((candidate) => candidate.path !== BIG_IDEAS_HUB_PATH)) {
+      await expect(page.locator(`main a[href$="${bigIdeasPage.id}.html"], section a[href$="${bigIdeasPage.id}.html"]`), bigIdeasPage.path).toHaveCount(1);
+      await page.goto(bigIdeasPage.path);
+      await expect(page.getByRole('link', { name: /All the big ideas/ })).toHaveAttribute('href', './');
+      await page.goto(BIG_IDEAS_HUB_PATH);
+    }
+  });
+
+  test('the strand has its own sitemap listing every page, and the main sitemap lists none of them', () => {
+    const ownSitemap = readFileSync(join(PUBLIC, BIG_IDEAS_FOLDER, 'sitemap.xml'), 'utf8');
+    for (const bigIdeasPage of BIG_IDEAS_DATA) expect(ownSitemap, bigIdeasPage.path).toContain(`<loc>https://mathscourses.uk${bigIdeasPage.path}</loc>`);
+    expect(readFileSync(join(PUBLIC, 'sitemap.xml'), 'utf8')).not.toContain(`/${BIG_IDEAS_FOLDER}`);
+    expect(readFileSync(join(PUBLIC, 'robots.txt'), 'utf8')).toContain(`/${BIG_IDEAS_FOLDER}/sitemap.xml`);
+  });
+
+  test('every address the pages had before the strand got its own folder redirects to its new address', () => {
+    const redirects = readFileSync(join(PUBLIC, '_redirects'), 'utf8').split(/\r?\n/).map((line) => line.trim().split(/\s+/));
+    for (const { from, to } of BIG_IDEAS_OLD_ADDRESSES) {
+      expect(redirects, `${from} -> ${to}`).toContainEqual([from, to, '301']);
+    }
+  });
+});
