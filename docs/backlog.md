@@ -7,7 +7,7 @@ Everything still to do, in the order I would do it. "PR" numbers are `magicobjec
 This section replaces the older priority order below where they differ. The sections further down keep their detail and are marked **Done (21 Dec)** where the check found the work merged.
 
 ### Checked and done since 17 Dec
-- **A-level Mechanics book (16 topics): live.** All 16 topic pages, the glossary and the route exist, and the Courses page, the home page and the A-level home page link to it. (The "skeleton" wording in `CLAUDE.md` was stale and is fixed in this PR.) One gap remains: only its hub and glossary are in `public/sitemap.xml`, not its 16 topic pages (item 3 below).
+- **A-level Mechanics book (16 topics): live.** All 16 topic pages, the glossary and the route exist, and the Courses page, the home page and the A-level home page link to it. (The "skeleton" wording in `CLAUDE.md` was stale and is fixed in this PR.) Its 16 topic pages are now in `public/sitemap.xml` too, and `test/mech-book.spec.ts` checks the exact list (21 Dec 2026).
 - **Further Mechanics (31 topics), Beyond A-level book, Big Ideas strand pilot, route through the course for every book, glossary diagrams for every book:** merged (#297, #351 to #403, #333, #334 to #338, #342 to #356).
 - **KS1:** engine stages 1 to 12 and 37 of 66 missions are merged; the course is live as a work in progress, the Courses card says "Coming January 2027", and it stays `noindex` until the owner has reviewed it.
 - **Games:** word search (hover meanings, glossary links, print, all directions), Target Number (30, 60 or 90 second rounds) and the finish celebration for every game are built (#294, #299, #320, #326, #327, #340).
@@ -17,7 +17,7 @@ This section replaces the older priority order below where they differ. The sect
 ### Priority order now
 1. **Clarity review (still the top priority):** KS2 batch 3 onwards, then KS3 (not started); the rest of Further Pure (batch 6 onwards, then re-check polar-area); the A-level batch 3 maths check and any A-level batches not yet merged. Fold in each batch's banned-word allowances and the page header. Apply the 17 Dec owner decisions inside the batches: KS2 carry-above-next-column and exchanging across a zero, KS2 number-line labels, GCSE histogram and conditional probability wording, unsourced-claim wording.
 2. **Maths-accuracy checks owed** (independent checker, not the author): the A-level mixed questions (`modulus`, `algebraic-fractions`), the GCSE Higher gap topics, the faded-example changes, A-level fixes #135 to #156.
-3. **Sitemap and links, A-level Mechanics:** add its 16 topic pages to `public/sitemap.xml` (hand-kept, like the other books) and extend its spec to check them.
+3. ~~Sitemap, A-level Mechanics topic pages~~ **Done (21 Dec 2026).**
 4. **Narration:** re-record changed sentences (GCSE batches 3 to 11, KS2 batches 1 and 2) and prune about 1,100 unused recordings, per page.
 5. **Tests and tooling:** the flaky personal-details timing test; the 90 s local web-server limit; remove about 40 merged worktrees; the two local-only failures at 320px.
 6. **Course map step 2 ("Secure", due-for-review badges)**; the decided rule is in "Owner decisions, 17 Dec".
@@ -25,8 +25,9 @@ This section replaces the older priority order below where they differ. The sect
 8. **KS1:** the remaining 29 missions, then the owner's review and the links stage.
 9. **Beyond A-level and Further Pure follow-ups:** board claims against specifications and formula booklets (owner to open the booklets by hand).
 10. **New work, each needs the owner's priority call first:** "Explain it", International GCSE and AQA Level 2 Further Maths, general feedback form (security gates), "Where you will see this", more for parents (six items), reward and enjoyment design, logic course, syllabuses outside England, Discrete Maths book (low).
-- **Owner only:** turn off Cloudflare preview builds; loosen `secret-guard`; open the AQA and Edexcel formula booklets.
-- **Not verified in this check:** the Cloudflare setting, and whether the flaky timing test or the 40 worktrees still exist beyond what `git worktree list` shows.
+- **Cloudflare preview builds:** switched off by the owner (21 Dec 2026): the "Builds for Preview branches" toggle under the Previews Base tab of the Worker's Builds settings. Check that the next `claude/` PR shows no "Workers Builds" check.
+- **Owner only:** loosen `secret-guard`; open the AQA and Edexcel formula booklets.
+- **Not verified in this check:** whether the flaky timing test or the 40 worktrees still exist beyond what `git worktree list` shows.
 
 ## Priority order (owner, 7 Dec 2026; revised 9 Dec 2026; top item added 11 Dec 2026)
 
