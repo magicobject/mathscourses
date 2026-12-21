@@ -259,6 +259,11 @@ test('the reasons on the wrong options quote values that are right', () => {
   assert.equal(Number(2n ** 99n % 7n), 1); assert.equal(Number(2n ** 101n % 7n), 4);
   assert.deepEqual([...new Set(range(1, 30).map((k) => Number(2n ** BigInt(k) % 7n)))].sort(), [1, 2, 4]);
   assert.deepEqual([-1, 5].map((x) => x * x < 4 * x), [false, false]);
+  // Timed 3: adding sin x = -1 (at 3pi/2) would give 5, option D; nothing gives 6
+  assert.equal([0, Math.PI / 2, Math.PI, 2 * Math.PI, (3 * Math.PI) / 2].length, 5);
+  assert.ok(!near(Math.sin((3 * Math.PI) / 2) ** 2, Math.sin((3 * Math.PI) / 2)));
+  // flip it: 2^n + 2^n is not 2n (option D adds the exponents and drops the base)
+  assert.ok(!near(2 ** 3 + 2 ** 3, 3 + 3));
   assert.deepEqual([0, 4].map((x) => x * x < 4 * x), [false, false]);
 });
 
