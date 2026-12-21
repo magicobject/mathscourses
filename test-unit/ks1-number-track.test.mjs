@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { safeMax, safeSteps, safeStep, safeStart, landedNumbers, change, withStep, landedWords, positionWords, trackWords, buttonLabel, groupLabel, ACTIONS, STEPS, DEFAULT_MAX } from '../public/js/ks1-number-track.mjs';
+import { safeMax, safeSteps, safeStep, safeStart, landedNumbers, change, pickStart, withStep, landedWords, positionWords, trackWords, buttonLabel, groupLabel, ACTIONS, STEPS, DEFAULT_MAX } from '../public/js/ks1-number-track.mjs';
 import { lintLine, allowedWordsFrom } from '../src/book/ks1/lint-lib.mjs';
 
 const allowedWords = allowedWordsFrom(readFileSync(new URL('../docs/ks1-word-list.md', import.meta.url), 'utf8'));
@@ -68,15 +68,32 @@ test('the words say the step, the place and the numbers jumped on to', () => {
   assert.equal(landedWords({ start: 0, step: 5, position: 15 }), '5, 10, 15');
   assert.equal(landedWords({ start: 0, step: 5, position: 0 }), 'No jumps');
   assert.equal(positionWords({ start: 0, step: 5, position: 0 }), 'Count in 5s. On 0, the start. No jumps.');
-  assert.equal(trackWords({ start: 0, step: 5, position: 15 }, 'on'), 'One jump on. Count in 5s. On 15. 5, 10, 15.');
-  assert.equal(trackWords({ start: 0, step: 5, position: 10 }, 'back'), 'One jump back. Count in 5s. On 10. 5, 10.');
+  assert.equal(trackWords({ start: 0, step: 5, position: 15 }, 'on'), 'One step forwards. Count in 5s. On 15. 5, 10, 15.');
+  assert.equal(trackWords({ start: 0, step: 5, position: 10 }, 'back'), 'One step backwards. Count in 5s. On 10. 5, 10.');
   assert.equal(trackWords({ start: 0, step: 5, position: 0 }, 'start'), 'Back at the start. Count in 5s. On 0, the start. No jumps.');
   assert.equal(trackWords({ start: 0, step: 10, position: 100 }, 'on', false), 'There are no more squares. Count in 10s. On 100. 10, 20, 30, 40, 50, 60, 70, 80, 90, 100.');
-  assert.equal(trackWords({ start: 0, step: 2, position: 0 }, 'back', false), 'You are at the start. Count in 2s. On 0, the start. No jumps.');
+  assert.equal(trackWords({ start: 0, step: 2, position: 0 }, 'back', false), 'There are no more squares. Count in 2s. On 0, the start. No jumps.');
   assert.equal(trackWords({ start: 0, step: 2, position: 0 }, 'step-2'), 'Count in 2s. On 0, the start. No jumps.');
-  assert.equal(buttonLabel('on'), 'Jump on');
+  assert.equal(buttonLabel('on'), 'Count forwards');
   assert.equal(buttonLabel('step-5'), 'Count in 5s');
   assert.equal(groupLabel({ start: 0, step: 2, position: 4 }), 'The numbers. Count in 2s. On 4. 2, 4.');
+});
+
+test('a tapped square is where counting starts, forwards or backwards, and anything else changes nothing', () => {
+  const state = { start: 0, step: 5, position: 15 };
+  const picked = pickStart(state, 50);
+  assert.deepEqual(picked, { start: 50, step: 5, position: 50 });
+  assert.deepEqual(state, { start: 0, step: 5, position: 15 });
+  assert.equal(pickStart(picked, 50), picked);
+  for (const bad of [0, 101, 2.5, -3, NaN, '7', undefined]) assert.equal(pickStart(state, bad), state, String(bad));
+  assert.equal(pickStart(state, 60, 50), state);
+  const backwards = change(change(picked, 'back'), 'back');
+  assert.equal(backwards.position, 40);
+  assert.deepEqual(landedNumbers(50, 5, 40), [45, 40]);
+  assert.equal(landedWords(backwards), '45, 40');
+  assert.equal(change({ start: 3, step: 2, position: 3 }, 'back').position, 1);
+  assert.equal(change({ start: 3, step: 2, position: 1 }, 'back').position, 1);
+  assert.equal(trackWords(picked, 'pick'), 'Start from 50. Count in 5s. On 50, the start. No jumps.');
 });
 
 test('a start above 0 is called the start, and is not a jump', () => {
@@ -90,7 +107,8 @@ test('everything the tool says is short and on the word list', () => {
   const lines = [...ACTIONS.map(buttonLabel), ...STEPS.map((step) => buttonLabel(`step-${step}`))];
   for (const state of [{ start: 0, step: 5, position: 0 }, { start: 0, step: 5, position: 15 }, { start: 23, step: 10, position: 43 }, { start: 0, step: 3, position: 6 }]) {
     lines.push(groupLabel(state));
-    for (const action of [...ACTIONS, 'step-5']) for (const moved of [true, false]) lines.push(trackWords(state, action, moved));
+    lines.push('Start from 57', 'The squares. Tap one to start from it.', trackWords({ start: 43, step: 10, position: 43 }, 'pick'));
+    for (const action of [...ACTIONS, 'pick', 'step-5']) for (const moved of [true, false]) lines.push(trackWords(state, action, moved));
   }
   for (const line of lines) assert.deepEqual(lintLine(line, { year: 2, allowedWords }), [], line);
 });
