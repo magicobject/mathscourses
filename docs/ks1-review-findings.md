@@ -1,0 +1,63 @@
+# KS1 usability and wording review: findings (started 21 Dec 2026)
+
+The owner's brief: huge usability improvements and much clearer explanations that the voice will read, so it is blindingly obvious to a child what to do. Principle: [ks1-design.md](ks1-design.md) section 11 (help the child focus on the work). Every line below is written to be easy to correct: say which line you want changed and how.
+
+## What every mission got (the standard fixes)
+1. **The instruction comes before the tool**, not after it. On a phone the tool filled the screen and its instruction sat below the fold ("Hop on. Hop back." under the number line).
+2. **Instructions name the real button, in the words printed on it** (Hop on, Hop back, Count forwards, Count in 10s, Add a ten, Add one, Take one, Clear the frame, Check, Give me a clue). The page text says what the button does ("Pip hops 1 more").
+3. **The first step ends "Press Next to go on."** and each Play step ends "Play as long as you like. Then press Next." A child was never told how to move on.
+4. **"Try it" starts with four short lines** (Answer each question. Type the number, or tap the answer. Then press Check. Need help? Press Give me a clue.). Before, nothing said what to do with the box or the buttons.
+5. **"What do you think?" starts with two lines** that say how the three-choices-then-an-example question works ("Pick one answer. Then pick one that shows it. Then press Check."). Statements are now questions ("Is every number less than 20?").
+6. **"Look and think" no longer ends "What do you see?"**: nothing on the page can answer that. It now gives one thing to look at and one thing to do (count the rows, point to each one).
+7. **"Pip shows you" says what to look at, then what to say, then the rule** (see it, do it, say it). The "On this page" line for each step says what that step teaches for that mission.
+8. **The last clue "Tell the duck" now says why**: "Tell the duck why you think so."
+9. **Find-the-number steps start Pip on a number near the target** and say "Press Hop on" (the old pages said "Tap the number 16" when only 0 to 5 showed on the line; the ladder said "Start at 10" but Pip started on 0).
+
+Words added to the list (owner to confirm): **hear** (the Listen button), **clear** (the button "Clear the frame"). Nothing else.
+
+## Tool findings (not fixable in page text)
+- **Typed-answer questions show a row of symbol keys (`-`, `/`, `.`, `%`)** under the number box. A child sees four keys that are never needed. The shared engine (`book.mjs`) makes them; KS1 could hide them.
+- **Number line shows about 6 numbers at a time** (0 to 5 on a 360px phone) with nothing to say there is more to the right. Tapping 16 means sliding the line sideways. The pages now use Hop on, but a child who taps a number will not find the far ones.
+- **Number track squares are about 28px**, far below the 56px target rule (100 squares in 10 columns on a 360px screen). Fine with a mouse, hard with a finger.
+- **Number track has its own words under the grid** ("Count in 5s. On 48, the start. No jumps."). They are written for a screen reader, not a 5 year old.
+- **The Count in 1s / 2s / 5s buttons sit below the grid, Count forwards sits above it**, so one instruction spans the whole screen.
+- **The balance tool has two columns of identical "Add one" and "Take one" buttons.** Only the column says which side. Pages say "under Left side" / "under Right side".
+- **The "duck" in clues is not on the screen**, so "Tell the duck" means nothing to a child who has not met it. Idea: show the duck on the clue.
+- **Clips already stale on `main`:** about 2,300 recordings in `public/audio/book/` match no sentence on the site (found 21 Dec 2026 while pruning). Not touched here; worth a separate clean-up.
+
+## Per mission
+
+### y1-welcome (Hello from Pip)
+- Confusing: nothing taught how the page works (Listen, Next, Check, clues); "Count the apples with Pip" had nothing to press; "Which has more?" did not say to tap.
+- Done: Hook introduces Listen and Next; counters step says what tapping does; "Tap the group that has more / fewer"; the standard fixes.
+- Left: the counters tool has no count on screen, so "Count the counters on the mat" is out loud only.
+
+### y1-count-20 (Counting to 20)
+- Confusing: two tools in one step with the instructions after both; "Find the number" showed 0 to 5 while asking for 16.
+- Done: instruction before each tool; Pip starts on 10 and the child hops on 6; Pip shows you says which row to count when; the claim "A number is less than 20" is now "Is every number less than 20?".
+- Left: "teen numbers are 13 to 19" while 11 and 12 are not "teens" in name: unchanged, as the plan says.
+
+### y1-count-100 (Counting to 100)
+- Confusing: "Press Count forwards" without saying what it does; the number line for "Find 52" started on 40 but the clue said "Start at 50".
+- Done: tap a square to start, then what each of the three buttons does; Pip starts on 50 and hops on 2.
+- Left: tiny track squares (tool finding above).
+
+### y1-count-steps (Count in 2s, 5s, 10s)
+- Confusing: "Count in 2s" is a button but read like an instruction to the child; the buttons are in two places.
+- Done: instructions in the order the buttons appear (Count forwards, then Count in 5s, then Count in 10s), each with what Pip does; "Back to the start" explained.
+- Left: first claim shows "10 + 10 = 20" examples, which say plus and equals before those symbols are taught in Year 1: left as it was.
+
+### y1-tens-ones (Tens and ones)
+- Confusing: "Make 10 ones." did not say how; Look step asked "What do you see?"; the Hook ended on "Pip can have more."
+- Done: Play steps through Add a one 10 times, then Swap 10 ones for 1 ten; Look says count the frame as 10, then count on; claim is now "Does every number have more tens than ones?".
+- Left: the tens drawing in the tool is small on a phone.
+
+### y1-one-more-less (One more, one less)
+- Confusing: two tools; "Put on 1 more" did not say how; the last claim ("1 less than the number is 5") read as a statement with nothing to decide.
+- Done: tap one empty square to add, tap a full square to take off; Hop on gets 1 more, Hop back gets 1 less; the claim is now "Is 1 less than a number always more than 5?" (9 gives 8, yes; 6 gives 5, no: the answer is still "Some of the time").
+- Left: none.
+
+### y1-compare (More, fewer, equal)
+- Confusing: "Add one. Take one." with two columns of the same buttons; the Look step showed two groups of 7 and asked "What do you see?".
+- Done: "Press Add one under Left side", say to compare the two groups; the claim "A group has more than 6" is now a question.
+- Left: balance tool buttons (tool finding above).
