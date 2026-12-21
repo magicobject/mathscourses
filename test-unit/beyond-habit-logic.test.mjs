@@ -202,3 +202,11 @@ test('the page has the parts a topic needs and no banned word', () => {
   assert.match(SOURCE, /href="logic-language.html"/, 'points on to the logic pages');
   checkNoArrows(SOURCE);
 });
+
+test('the trimmed page no longer teaches negating and/or, and keeps the reviewed wordings', () => {
+  assert.doesNotMatch(SOURCE, /Why an empty &ldquo;if&rdquo; is true/);
+  assert.match(SOURCE, /Why a case where P is false never disproves/);
+  assert.doesNotMatch(SOURCE, /Negating &ldquo;and&rdquo; as &ldquo;and&rdquo;/);
+  assert.doesNotMatch(SOURCE, /negate a statement with &ldquo;for all&rdquo;, &ldquo;and&rdquo; or &ldquo;or&rdquo;/);
+  assert.doesNotMatch(SOURCE, /\{m:[^{}]*\d\*\d+[a-z]/, 'no times sign before a letter');
+});

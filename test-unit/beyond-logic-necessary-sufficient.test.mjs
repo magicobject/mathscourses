@@ -57,10 +57,10 @@ const CASES = [
       const sufficient = conditions.map((c) => FINE_GRID.every((x) => !c(x) || x * x < 1));
       assert.deepEqual(sufficient, [true, false, false, false, false]);
     } },
-  { raw: 'necessary but not sufficient for &ldquo;{m:n} is a multiple of 12', correct: 'n is a multiple of 4',
+  { raw: 'necessary but not sufficient for &ldquo;{m:n} is a multiple of 18', correct: 'n is a multiple of 6',
     check: () => {
-      const conditions = [isMultipleOf(4), isMultipleOf(24), (n) => n % 3 === 0 && n % 4 === 0, isMultipleOf(8), (n) => !isEven(n)];
-      assert.deepEqual(conditions.map((c) => classify(WHOLE, c, isMultipleOf(12))), [NECESSARY, SUFFICIENT, BOTH, NEITHER, NEITHER]);
+      const conditions = [isMultipleOf(6), isMultipleOf(36), (n) => n % 2 === 0 && n % 9 === 0, isMultipleOf(12), (n) => !isEven(n)];
+      assert.deepEqual(conditions.map((c) => classify(WHOLE, c, isMultipleOf(18))), [NECESSARY, SUFFICIENT, BOTH, NEITHER, NEITHER]);
     } },
   { raw: 'two different real roots?', correct: 'b^2>4',
     check: () => {
@@ -82,7 +82,7 @@ const CASES = [
   { raw: 'Every rhombus is a parallelogram', correct: 'Being a parallelogram is necessary but not sufficient for being a rhombus' },
   { raw: 'A implies B and B implies A', correct: 'A is necessary and sufficient for B' },
   { raw: 'Dev says', correct: 'Dev has shown sufficient, not necessary',
-    check: () => assert.equal(classify(REAL_GRID, (x) => x > 2, (x) => x * x > 4), SUFFICIENT) },
+    check: () => { assert.equal(classify(REAL_GRID, (x) => x > 5, (x) => x * x > 25), SUFFICIENT); assert.ok((-6) ** 2 > 25 && !(-6 > 5)); } },
   { raw: 'Fay says', correct: 'n=2 has n^2 a multiple of 4 but n is not',
     check: () => assert.equal(classify(WHOLE, (n) => (n * n) % 4 === 0, isMultipleOf(4)), NECESSARY) },
   { raw: 'Gus squares', correct: 'Squaring goes one way only' },
@@ -195,4 +195,11 @@ test('the worked examples, faded examples and explanations say what is true', ()
 test('the faded blanks are the values worked out here', () => {
   const blanks = [...SOURCE.matchAll(/<span class="blank" data-answers="([^"]*)">/g)].map((m) => m[1]);
   assert.deepEqual(blanks, ['yes', 'no', '-2', 'yes', '2', 'sufficient', '0', '3']);
+});
+
+test('the reviewed wordings stay fixed', () => {
+  assert.doesNotMatch(SOURCE, /often offer both sentences/);
+  assert.match(SOURCE, /check which side each option is written from/);
+  assert.match(SOURCE, /\(\(4k\) squared = 16k squared\)/);
+  assert.ok(range(1, 200).every((k) => (4 * k) ** 2 === 16 * k * k));
 });

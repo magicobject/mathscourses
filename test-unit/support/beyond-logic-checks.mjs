@@ -125,6 +125,8 @@ export function checkLogicPageParts(source, { id, nextId, nextTitle, numberedSec
   assert.deepEqual([...source.matchAll(/<h2>(\d+)\. ([^<]+)<\/h2>/g)].map((m) => Number(m[1])), Array.from({ length: numberedSections }, (_, i) => i + 1));
   assert.equal(/\b(just|simply|easy|easily|obviously|clearly)\b/i.test(plain(source)), false, 'a banned word');
   assert.equal(/https?:\/\//.test(source), false, 'no external link');
+  const warmUp = sectionUnder(source, 'Warm-up: what do you remember?');
+  if ((warmUp.match(/<div class="q[" ]/g) ?? []).length === 1) assert.doesNotMatch(source, /(both|every) warm-up answer/i, 'the path box speaks of one warm-up question');
   checkNoArrows(source);
 }
 

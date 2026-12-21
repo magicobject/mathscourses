@@ -72,7 +72,7 @@ const CASES = [
       assert.ok(sameInEveryRow(sentence, (s, l) => implies(!l, s)));
       for (const other of [(s, l) => implies(l, !s), (s, l) => implies(s, !l), (s, l) => implies(!s, !l), (s, l) => s && !l]) assert.ok(!sameInEveryRow(sentence, other));
     } },
-  { raw: 'you may enter only if you are a member', correct: 'Nothing about whether Sam may enter',
+  { raw: 'you may borrow a laptop only if you have signed the form', correct: 'Nothing about whether Priya may borrow a laptop',
     check: () => {
       // P only if Q is if P then Q. With Q true, P can be either.
       assert.deepEqual(ROWS2.filter(([p, q]) => implies(p, q) && q).map(([p]) => p), [true, false]);
@@ -86,6 +86,8 @@ const CASES = [
     } },
   { raw: 'no prime is a multiple of 4', correct: 'If n is prime, then n is not a multiple of 4',
     check: () => { assert.ok(holdsForAll(WHOLE, isPrime, (n) => !isMultipleOf(4)(n))); assert.ok(counterexamples(WHOLE, (n) => !isPrime(n), isMultipleOf(4)).includes(6)); } },
+  { raw: 'Is the statement true for {m:n=6}', correct: 'True: both parts hold',
+    check: () => { assert.ok(isEven(6) && isMultipleOf(3)(6)); assert.equal(isEven(6) || isMultipleOf(3)(6), true); assert.equal(isEven(6) !== isMultipleOf(3)(6), false); } },
   // Section 4
   { raw: 'negation of &ldquo;if {m:n} is a multiple of 3, then {m:n} is odd', correct: 'Some multiple of 3 is even',
     check: () => {
@@ -118,10 +120,15 @@ const CASES = [
   { raw: 'Ana reads', correct: 'keeps the order',
     check: () => { assert.ok(REAL_GRID.every((x) => implies(x > 5, x > 3))); assert.ok(!implies(4 > 3, 4 > 5)); } },
   { raw: 'Ben says', correct: 'some real x has x>1 and x^2<=x',
-    check: () => { assert.ok(REAL_GRID.every((x) => implies(x > 1, x * x > x))); assert.equal(REAL_GRID.some((x) => x > 1 && x * x <= x), false); } },
-  { raw: 'Cara says', correct: 'only says what happens if it does not rain',
     check: () => {
-      // goes ahead unless rain: if not rain then goes ahead. With rain true, "goes ahead" can be either.
+      assert.ok(REAL_GRID.every((x) => implies(x > 1, x * x > x))); assert.equal(REAL_GRID.some((x) => x > 1 && x * x <= x), false);
+      // Ben's rule gives two false statements for 'for every x, if x > 1 then x > 2': x = 1.5 and x = 3 break them.
+      assert.equal(REAL_GRID.every((x) => implies(x > 1, x > 2)), false); assert.equal(implies(1.5 > 1, 1.5 > 2), false);
+      assert.equal(REAL_GRID.every((x) => implies(x > 1, x <= 2)), false); assert.equal(implies(3 > 1, 3 <= 2), false);
+    } },
+  { raw: 'Cara says', correct: 'only says what happens when it is not a bank holiday',
+    check: () => {
+      // open unless a bank holiday: if not a holiday then open. On a holiday, "open" can be either.
       assert.deepEqual(ROWS2.filter(([ahead, rain]) => unless(ahead, rain) && rain).map(([ahead]) => ahead), [true, false]);
     } },
   // Mixed review
@@ -253,4 +260,24 @@ test('no question repeats a worked example', () => {
   for (const worked of ['n is prime, then n is odd', 'n is a multiple of 10, then n is even', 'prime unless']) {
     assert.equal(asked.some((text) => text.includes(worked)), false, `no question asks the worked example "${worked}"`);
   }
+});
+
+test('the translation table has the added wordings, and the page claims only what the specification says', () => {
+  // Each added wording maps to the right meaning in the table.
+  const rows = [...SOURCE.matchAll(/<tr><td>([^<]*)<\/td><td>([^<]*)<\/td><\/tr>/g)].map((m) => ({ wording: m[1], meaning: m[2] }));
+  const meaningOf = (wording) => rows.find((row) => row.wording.split(/(?<=\.) /).includes(wording))?.meaning;
+  for (const wording of ['P only when Q.', 'Only Qs are Ps.', 'P requires Q.', 'Q follows from P.', 'P guarantees Q.']) assert.equal(meaningOf(wording), 'if P then Q', wording);
+  assert.equal(meaningOf('P is equivalent to Q.'), 'if P then Q, and if Q then P');
+  assert.equal(meaningOf('No X is Y.'), 'if something is X then it is not Y: each X fails to be Y');
+  // "Only Qs are Ps" read on a finite world: it holds exactly when every P is a Q.
+  for (let mask = 0; mask < 256; mask += 1) {
+    const objects = range(0, 3).map((i) => ({ isP: Boolean(mask & (1 << i)), isQ: Boolean(mask & (1 << (i + 4))) }));
+    const onlyQsArePs = !objects.some((o) => o.isP && !o.isQ);
+    assert.equal(onlyQsArePs, objects.every((o) => implies(o.isP, o.isQ)));
+  }
+  // The everyday-meaning warning, and no claim about the papers beyond the reasoning paper's specification.
+  assert.match(SOURCE, /<b>Everyday meaning is not exam meaning\.<\/b>/);
+  assert.doesNotMatch(SOURCE, /never use truth tables|never show an arrow|do not use truth tables/);
+  assert.equal((SOURCE.match(/the reasoning paper&rsquo;s specification says it uses no logic symbols and no truth tables/gi) ?? []).length, 3);
+  assert.doesNotMatch(SOURCE, /every X is not Y|inverse of the right answer|If every warm-up answer/);
 });

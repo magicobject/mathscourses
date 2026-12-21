@@ -52,6 +52,8 @@ const CASES = [
     check: () => {
       checkOrders('{m:n^2+n+1} is odd for every integer {m:n}. P:', NEEDS.nSquaredPlusN);
       assert.ok(range(-200, 200).every((n) => !isEven(n * n + n + 1) && isEven(n * (n + 1))));
+      // R, Q, P is wrong because Q uses P, which comes after it.
+      assert.ok(NEEDS.nSquaredPlusN.Q.includes('P') && !isValidOrder(['R', 'Q', 'P'], NEEDS.nSquaredPlusN));
     } },
   { raw: '{m:x^2-6x+10>0} for every real', correct: 'C',
     check: () => {
@@ -117,6 +119,8 @@ const CASES = [
       assert.ok(range(-50, 50).every((k) => (3 * k + 1) ** 2 - 1 === 9 * k * k + 6 * k && 9 * k * k + 6 * k === 3 * (3 * k * k + 2 * k)));
       assert.ok(range(-50, 50).some((k) => 9 * k * k + 6 * k !== 3 * (3 * k * k + 2 * k + 1)));
       assert.ok(range(-50, 50).every((k) => (3 * k + 2) ** 2 - 1 === 3 * (3 * k * k + 4 * k + 1)));
+      // Option E is false: (3k + 1)^2 is not always odd (k = 1 gives 16).
+      assert.equal((3 * 1 + 1) ** 2, 16); assert.ok(isEven(16));
     } },
   { raw: '{m:n^2>=2n} for every integer {m:n>=2}', correct: 'F I and III only',
     check: () => {

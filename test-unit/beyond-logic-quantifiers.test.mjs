@@ -32,7 +32,18 @@ const WORLDS = range(1, 400).map(() => {
 /** The option is the negation of the statement in every world. */
 const isNegationEverywhere = (statement, option) => WORLDS.every((world) => statement(world) !== option(world));
 
+/** Every subset of a four-element set, as the set of x with P(x). */
+const SUBSETS = range(0, 15).map((mask) => range(0, 3).filter((i) => mask & (1 << i)));
+
 const CASES = [
+  { raw: 'negation of &ldquo;exactly one real {m:x} has {m:g(x)=0}', correct: 'No real x has g(x)=0, or at least two do',
+    check: () => {
+      const exactlyOne = (zeros) => zeros.length === 1;
+      const options = [(z) => z.length === 0 || z.length >= 2, (z) => z.length === 0, (z) => z.length >= 2, (z) => 4 - z.length === 1, (z) => z.length === 4];
+      assert.deepEqual(options.map((option) => SUBSETS.every((zeros) => option(zeros) !== exactlyOne(zeros))), [true, false, false, false, false]);
+      // g(x) = x^2 - 1: two zeros, and not exactly one non-zero value, so both statements are false.
+      assert.equal(REAL_GRID.filter((x) => x * x - 1 === 0).length, 2);
+    } },
   { raw: 'shows that &ldquo;for every real {m:x}, {m:x^2>=x}&rdquo; is false', correct: 'x=0.5',
     check: () => assert.deepEqual([2, 0.5, -1, 1].filter((x) => !(x * x >= x)), [0.5]) },
   // Section 1
@@ -182,7 +193,7 @@ const CASES = [
       const grid = range(-40, 40).map((i) => i / 4);
       const fine = range(1, 4000).map((i) => i / 400);
       const truths = [
-        forAll(grid, (x) => exists(grid, (y) => y * y === x)),
+        forAll(grid, (x) => exists(grid, (y) => x * y === 1)),
         exists(grid, (y) => forAll(grid, (x) => y <= x * x)),
         forAll([2], (x) => exists(range(-5, 5), (n) => n * n === x)),
         exists(range(-30, 30), (n) => forAll(range(-30, 30), (m) => m < n)),
@@ -198,6 +209,10 @@ const CASES = [
       const second = exists(range(1, 1000), (N) => forAll(terms.filter((n) => n > N), (n) => u(n) > 0));
       const third = forAll(range(1, 1000), (N) => exists(terms.filter((n) => n > N), (n) => u(n) < 0));
       assert.deepEqual([first, second, third], [true, false, true]);
+      // The exact negation of II has u_n <= 0; it matches III only because no term is 0.
+      assert.ok(forAll(terms, (n) => u(n) !== 0));
+      const notSecond = forAll(range(1, 1000), (N) => exists(terms.filter((n) => n > N), (n) => u(n) <= 0));
+      assert.equal(notSecond, third);
     } },
   { raw: '{m:n^2+3n+1} is odd&rdquo;. Which one', correct: 'A S is true',
     check: () => {
@@ -247,4 +262,22 @@ test('the worked examples, faded examples and explanations say what is true', ()
 test('the faded blanks are the values worked out here', () => {
   const blanks = [...SOURCE.matchAll(/<span class="blank" data-answers="([^"]*)">/g)].map((m) => m[1]);
   assert.deepEqual(blanks, ['even', 'true', 'is;exists', '10', 'every;all;each', 'is;exists']);
+});
+
+test('the added key-idea claims hold: the order of quantifiers, counting words, vacuous truth and "any"', () => {
+  // "There is a y such that for every x" implies "for every x there is a y", in every world; the reverse fails in some.
+  const thereIsYForEveryX = (w) => exists(w.seconds, (y) => forAll(w.firsts, (x) => w.relation(x, y)));
+  const forEveryXThereIsY = (w) => forAll(w.firsts, (x) => exists(w.seconds, (y) => w.relation(x, y)));
+  assert.ok(WORLDS.every((w) => !thereIsYForEveryX(w) || forEveryXThereIsY(w)));
+  assert.ok(WORLDS.some((w) => forEveryXThereIsY(w) && !thereIsYForEveryX(w)));
+  // Counting words and their negations, over every subset of a four-element set.
+  const subsets = range(0, 15).map((mask) => range(0, 3).filter((i) => mask & (1 << i)).length);
+  assert.ok(subsets.every((count) => !(count >= 1) === (count === 0)));
+  assert.ok(subsets.every((count) => !(count <= 1) === (count >= 2)));
+  assert.ok(subsets.every((count) => !(count === 1) === (count === 0 || count >= 2)));
+  // "Every X is Y" with no X is true: a for-all over an empty list holds.
+  assert.equal(forAll([], () => false), true);
+  assert.match(SOURCE, /vacuously true/);
+  assert.match(SOURCE, /but not the reverse/);
+  assert.match(SOURCE, /is there any \{m:x\} &hellip;\?&rdquo; it means some/);
 });

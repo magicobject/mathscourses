@@ -25,7 +25,7 @@
         <li>Finish with &ldquo;From drill to exam&rdquo; and the exam-style questions.</li>
       </ul>
       <p><b>Time:</b> 108 minutes in all (3 for the warm-up, 20 for each of 3 sections, 20 for the Flip it, Spot the mistake and Mixed review, 10 for From drill to exam and 15 for the exam-style questions). It is built to be done in short sittings; the page remembers which questions you have answered.</p>
-      <p><b>If you already know it:</b> If both warm-up answers are right, read the key ideas of sections 1 and 2 and do their Check sets at a quick pace. Do not skip section 3: the order of two quantifiers is the most tested idea here.</p>
+      <p><b>If you already know it:</b> If you get the warm-up question right, read the key ideas of sections 1 and 2 and do their Check sets at a quick pace. Do not skip section 3: the order of two quantifiers is the most tested idea here.</p>
       <p><b>Leave with this one habit:</b> Find every &ldquo;for all&rdquo; and &ldquo;there exists&rdquo;, including the hidden ones, and keep them in order.</p>
     </div>
   </div>
@@ -59,7 +59,7 @@
         <li>A {term:universal-statement|universal statement}: &ldquo;for every {m:x} in the set, if P({m:x}) then Q({m:x})&rdquo;. True: a proof that covers every {m:x}. False: one counterexample.</li>
         <li>An {term:existential-statement|existential statement}: &ldquo;there exists an {m:x} in the set with P({m:x})&rdquo;. True: one example. False: a proof that no {m:x} works, which is a universal statement.</li>
         <li>The set matters. &ldquo;For every real {m:x}&rdquo;, &ldquo;for every integer {m:x}&rdquo; and &ldquo;for every positive {m:x}&rdquo; are different claims.</li>
-        <li>The words vary: for all, for every, for each, whenever, any, all; there exists, there is, for some, at least one.</li>
+        <li>The words vary: for all, for every, for each, whenever, any, all; there exists, there is, for some, at least one. Watch &ldquo;any&rdquo;: in &ldquo;any {m:x} satisfies &hellip;&rdquo; it means every, but in &ldquo;if any {m:x} satisfies &hellip;&rdquo; or &ldquo;is there any {m:x} &hellip;?&rdquo; it means some.</li>
       </ul>
     </div>
     <div class="worked">
@@ -146,6 +146,8 @@
         <li>Not (for every {m:x}, if P({m:x}) then Q({m:x})) is: there is an {m:x} with P({m:x}) and not Q({m:x}). The condition stays; the conclusion is negated.</li>
         <li>The set does not change: the negation of a claim about real numbers is a claim about real numbers.</li>
         <li>Negating an inequality: not {m:a<b} is {m:a>=b}; not {m:a>b} is {m:a<=b}.</li>
+        <li>Counting words: not (at least one {m:x} has P) is: no {m:x} has P. Not (at most one {m:x} has P) is: at least two do. Not (exactly one {m:x} has P) is: none do, or two or more do.</li>
+        <li>&ldquo;Every X is Y&rdquo; is true when there is no X at all: a counterexample would have to be an X, and there is none. Such a statement is called vacuously true.</li>
       </ul>
     </div>
     <div class="worked">
@@ -171,7 +173,7 @@
         <li data-correct>There is a real {m:x} with {m:x^2+1<=2x}</li>
         <li data-why="This keeps &ldquo;for every&rdquo;. It is false (x = 0), and so is the original (x = 1), so it is not the negation.">For every real {m:x}, {m:x^2+1<=2x}</li>
         <li data-why="The opposite of &gt; is &le;, not &lt;. At x = 1 the original fails but x squared + 1 = 2x, not less.">There is a real {m:x} with {m:x^2+1<2x}</li>
-        <li data-why="This only negates the quantifier. It is true together with the original whenever the original is true.">There is a real {m:x} with {m:x^2+1>2x}</li>
+        <li data-why="This only swaps the quantifier and leaves the inequality alone. It is true together with the original whenever the original is true.">There is a real {m:x} with {m:x^2+1>2x}</li>
         <li data-why="This keeps &ldquo;for every&rdquo; and uses the wrong opposite of &gt;.">For every real {m:x}, {m:x^2+1<2x}</li>
       </ul>
       <ol class="ladder"><li>Swap &ldquo;for every&rdquo; for &ldquo;there is&rdquo;, then negate {m:x^2+1>2x}.</li></ol>
@@ -199,6 +201,18 @@
       <ol class="ladder"><li>Write it as &ldquo;for every {m:p}, if {m:p} is a prime greater than 2 then &hellip;&rdquo;. Which part stays, and which part is negated?</li></ol>
       <div class="solution"><p>The condition stays and the conclusion is negated: some prime greater than 2 has {m:p^2} not leaving remainder 1 on division by 8. (The original is true: every odd square leaves remainder 1.)</p></div>
     </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which is the negation of &ldquo;exactly one real {m:x} has {m:g(x)=0}&rdquo;?</p>
+      <ul class="options">
+        <li data-correct>No real {m:x} has {m:g(x)=0}, or at least two do</li>
+        <li data-why="This leaves out the case of two or more solutions, which also makes &lsquo;exactly one&rsquo; false.">No real {m:x} has {m:g(x)=0}</li>
+        <li data-why="This leaves out the case of no solution at all, which also makes &lsquo;exactly one&rsquo; false.">At least two real values of {m:x} have {m:g(x)=0}</li>
+        <li data-why="This is about where g is not zero, a different claim. With g(x) = x squared &minus; 1, it is false and so is the original, so it is not the negation.">Exactly one real {m:x} has {m:g(x) != 0}</li>
+        <li data-why="That is one way for &lsquo;exactly one&rsquo; to fail, but not the only one: g could have no zero, or two.">Every real {m:x} has {m:g(x)=0}</li>
+      </ul>
+      <ol class="ladder"><li>&ldquo;Exactly one&rdquo; is &ldquo;at least one and at most one&rdquo;. How can that fail?</li><li>It fails with none, and it fails with two or more.</li></ol>
+      <div class="solution"><p>&ldquo;Exactly one&rdquo; fails in two ways: no solution, or two or more. The negation names both: no real {m:x} has {m:g(x)=0}, or at least two do.</p></div>
+    </div>
   </div>
 </section>
 
@@ -210,7 +224,7 @@
       <p><b>Key idea:</b> read the quantifiers left to right, as a game.</p>
       <ul class="tick">
         <li>&ldquo;For every {m:x} there is a {m:y}&rdquo;: {m:y} is chosen after {m:x}, so it may depend on {m:x}.</li>
-        <li>&ldquo;There is a {m:y} such that for every {m:x}&rdquo;: one {m:y} must work for every {m:x} at once. This is the stronger claim.</li>
+        <li>&ldquo;There is a {m:y} such that for every {m:x}&rdquo;: one {m:y} must work for every {m:x} at once. This is the stronger claim: &ldquo;there is a {m:y} such that for every {m:x}, P&rdquo; implies &ldquo;for every {m:x} there is a {m:y} with P&rdquo; (use the same {m:y} each time), but not the reverse.</li>
         <li>To negate, swap every quantifier and negate the end: not (for every {m:x} there is a {m:y} with P) is: there is an {m:x} such that for every {m:y}, not P.</li>
         <li>Common uses: &ldquo;f is bounded above&rdquo; is &ldquo;there is an {m:M} such that for every {m:x}, {m:f(x)<=M}&rdquo;; &ldquo;f takes every real value&rdquo; is &ldquo;for every {m:y} there is an {m:x} with {m:f(x)=y}&rdquo;.</li>
       </ul>
@@ -469,14 +483,14 @@
     <div class="q" data-type="mc" data-fixed-order>
       <p class="qtext">Which one of the following statements is true?</p>
       <ul class="options">
-        <li data-why="x = &minus;1: no real y has y squared = &minus;1."><b>A</b> For every real {m:x} there is a real {m:y} with {m:y^2=x}</li>
+        <li data-why="x = 0: 0 times y is 0 for every y, never 1."><b>A</b> For every real {m:x} there is a real {m:y} with {m:xy=1}</li>
         <li data-correct><b>B</b> There is a real {m:y} such that for every real {m:x}, {m:y<=x^2}</li>
         <li data-why="x = 2: no integer squared is 2."><b>C</b> For every real {m:x} there is an integer {m:n} with {m:n^2=x}</li>
         <li data-why="Whatever n you choose, m = n is an integer with m not less than n."><b>D</b> There is an integer {m:n} such that for every integer {m:m}, {m:m<n}</li>
         <li data-why="x = 4: y would need y squared &lt; 4 &lt; y, so y &gt; 4 and y &lt; 2 at once."><b>E</b> For every positive real {m:x} there is a positive real {m:y} with {m:y^2<x<y}</li>
       </ul>
       <ol class="ladder"><li>For each &ldquo;for every &hellip; there is&rdquo; option, look for one first value for which no second value works.</li><li>For B, is there one number below every square?</li></ol>
-      <div class="solution"><p>{m:y=0} works in B, since every square is at least 0. Each other option fails for one value: {m:x=-1}, {m:x=2}, {m:m=n}, {m:x=4}. Answer B.</p></div>
+      <div class="solution"><p>{m:y=0} works in B, since every square is at least 0. Each other option fails for one value: {m:x=0}, {m:x=2}, {m:m=n}, {m:x=4}. Answer B.</p></div>
     </div>
     <div class="q" data-type="mc" data-fixed-order>
       <p class="qtext">The sequence {m:u_n} is defined by {m:u_n=frac((-1)^n, n)} for positive integers {m:n}. Which of the following are true? I: for every real {m:e>0} there is a positive integer {m:N} such that for every {m:n>N}, {m:abs(u_n)<e}. II: there is a positive integer {m:N} such that for every {m:n>N}, {m:u_n>0}. III: for every positive integer {m:N} there is an {m:n>N} with {m:u_n<0}.</p>
@@ -490,8 +504,8 @@
         <li data-why="II is false, and I is true."><b>G</b> II and III only</li>
         <li data-why="II is false: the odd terms are negative however far along you go."><b>H</b> I, II and III</li>
       </ul>
-      <ol class="ladder"><li>Write out the first few terms: {m:-1}, {m:frac(1,2)}, {m:-frac(1,3)}, {m:frac(1,4)}, &hellip;</li><li>II and III are negations of each other. Which is true?</li><li>For I, given {m:e}, which {m:N} makes {m:frac(1,n)<e} for every {m:n>N}?</li></ol>
-      <div class="solution"><p>{m:abs(u_n)=frac(1,n)}, so for any {m:e>0} take {m:N} with {m:N>=frac(1,e)}: I is true. The odd terms are negative, and there is an odd {m:n} beyond every {m:N}: III is true, and II, its negation, is false. Answer F.</p></div>
+      <ol class="ladder"><li>Write out the first few terms: {m:-1}, {m:frac(1,2)}, {m:-frac(1,3)}, {m:frac(1,4)}, &hellip;</li><li>The negation of II is &ldquo;for every {m:N} there is an {m:n>N} with {m:u_n<=0}&rdquo;. No term is 0, so here that is the same as III. Which is true?</li><li>For I, given {m:e}, which {m:N} makes {m:frac(1,n)<e} for every {m:n>N}?</li></ol>
+      <div class="solution"><p>{m:abs(u_n)=frac(1,n)}, so for any {m:e>0} take {m:N} with {m:N>=frac(1,e)}: I is true. The odd terms are negative, and there is an odd {m:n} beyond every {m:N}: III is true. The negation of II is &ldquo;for every {m:N} there is an {m:n>N} with {m:u_n<=0}&rdquo;; no term of this sequence is 0, so that is the same as III, and II is false. Answer F.</p></div>
     </div>
     <div class="q" data-type="mc" data-fixed-order>
       <p class="qtext">Consider the statement S: &ldquo;for every positive integer {m:n}, {m:n^2+3n+1} is odd&rdquo;. Which one of the following is correct?</p>

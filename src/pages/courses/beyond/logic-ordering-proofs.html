@@ -25,7 +25,7 @@
         <li>Finish with &ldquo;From drill to exam&rdquo; and the exam-style questions, where the lines are longer and the wrong orders look plausible.</li>
       </ul>
       <p><b>Time:</b> 108 minutes in all (3 for the warm-up, 20 for each of 3 sections, 20 for the Flip it, Spot the mistake and Mixed review, 10 for From drill to exam and 15 for the exam-style questions). It is built to be done in short sittings; the page remembers which questions you have answered.</p>
-      <p><b>If you already know it:</b> If both warm-up answers are right, read the key idea of section 1 and do its Check set at a quick pace, then go to the check questions of sections 2 and 3.</p>
+      <p><b>If you already know it:</b> If you get the warm-up question right, read the key idea of section 1 and do its Check set at a quick pace, then go to the check questions of sections 2 and 3.</p>
       <p><b>Leave with this one habit:</b> Write down what each line uses; a line can only come after the lines it uses.</p>
     </div>
   </div>
@@ -78,7 +78,7 @@
       <p class="qtext">Lines of a proof that {m:n^2+n+1} is odd for every integer {m:n}. P: {m:n^2+n=n(n+1)}. Q: So {m:n^2+n+1} is odd. R: One of {m:n} and {m:n+1} is even, so {m:n(n+1)} is even. Which order gives a correct proof?</p>
       <ul class="options">
         <li data-correct>P, R, Q</li>
-        <li data-why="Q is the conclusion and needs R first.">R, Q, P</li>
+        <li data-why="Q uses P as well (it needs n squared + n written as n(n + 1)), and P comes after it here. The conclusion goes last.">R, Q, P</li>
         <li data-why="Q is the conclusion; it cannot come first.">Q, P, R</li>
         <li data-why="Q needs n(n + 1) to be even, which is R, so R must come before Q.">P, Q, R</li>
       </ul>
@@ -161,7 +161,7 @@
       <div class="solution"><p>For {m:k=1}, the first horse and the last horse are two separate groups with nothing in common, so nothing links their colours. The step must work for every {m:k} from the base case on; this one fails at the first.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">An induction proof that {m:n!>2^n} has the step: if {m:k!>2^k} and {m:k>=4} then {m:(k+1)! =(k+1)k! >2*2^k=2^(k+1)}. Which base case does the proof need?</p>
+      <p class="qtext">An induction proof that {m:n!>2^n} for every integer {m:n>=4} has the step: if {m:k!>2^k} and {m:k>=4} then {m:(k+1)! =(k+1)k! >2*2^k=2^(k+1)}. Which base case does the proof need?</p>
       <ul class="options">
         <li data-why="1! = 1, which is not greater than 2, so the result is false at n = 1.">{m:n=1}</li>
         <li data-correct>{m:n=4}, since {m:24>16}</li>
@@ -392,7 +392,7 @@
         <li data-why="9k squared + 6k is 3(3k squared + 2k); the extra 1 is an algebra slip."><b>B</b> If {m:n=3k+1}, {m:n^2-1=9k^2+6k=3(3k^2+2k+1)}</li>
         <li data-why="n = 3k is a multiple of 3, which the claim excludes; the case n = 3k + 1 is still missing."><b>C</b> If {m:n=3k}, {m:n^2-1=9k^2-1}</li>
         <li data-why="This assumes the conclusion, which is what the proof must show."><b>D</b> Suppose {m:n^2-1} is a multiple of 3</li>
-        <li data-why="Whether n squared is odd does not help; line 4 needs the case n = 3k + 1 to give a multiple of 3."><b>E</b> If {m:n=3k+1}, {m:n^2=9k^2+6k+1}, which is odd</li>
+        <li data-why="This is not always odd (k = 1 gives 16), and whether n squared is odd would not help: line 4 needs n squared &minus; 1 to be a multiple of 3."><b>E</b> If {m:n=3k+1}, {m:n^2=9k^2+6k+1}, which is odd</li>
       </ul>
       <ol class="ladder"><li>Line 4 says &ldquo;in both cases&rdquo;. Which case has line 3 done, and which is missing?</li><li>Expand {m:(3k+1)^2-1} carefully.</li></ol>
       <div class="solution"><p>The missing case is {m:n=3k+1}: {m:(3k+1)^2-1=9k^2+6k=3(3k^2+2k)}. Answer A.</p></div>
