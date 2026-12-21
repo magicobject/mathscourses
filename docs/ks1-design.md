@@ -147,3 +147,13 @@ The sticker (the medal with one of the cast, chosen from the mission id) goes on
 - Final artwork for characters, map places and stickers (drawn once the prototype shape is approved).
 - The dark-mode value for the amber "have another go" note, and the dark map and book backdrops beyond sky and sun.
 - Whether the star path runs along the top (shown) or the bottom on phones.
+
+## 11. Keep it simple: the owner's decisions of 21 Dec 2026
+**The principle: help the student focus on the work, not on anything round the edge.** Every page is judged by it. These decisions are for every KS1 mission page; the owner asked that they apply to all course pages, so when another course's pages are next touched, the same principle is the test (open question: whether to change the other courses now).
+1. **Fewer things on the page.** Take away anything that is not the lesson or the work.
+2. **The page tools (Calm, Play, Reading options) sit in one row**, the Reading options button on the same line as the Calm and Play buttons. What Calm and Play mean must be clear: help appears on hover and on focus, and (because a child on a tablet has no hover) also on a tap, in words from the word list.
+3. **Voice: the same Scottish voice as KS2 and KS3** (Alba), at the **slow, deliberate speed** (already chosen, 20 Dec 2026). Every mission page already written gets its recordings, and each new page gets them as it is written, not later.
+4. **"On this page" comes first**, before any of the work. Each entry says what that part of the page teaches, not just a name.
+5. **A picture that belongs to a question goes at the top of that question**, above its words.
+6. **"Skip the basics" is removed.**
+7. **Print Worksheet and Print with answers become icons**, placed at the side with the same Top button the other courses have.
