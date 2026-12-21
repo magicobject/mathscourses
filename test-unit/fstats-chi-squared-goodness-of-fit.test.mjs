@@ -192,7 +192,7 @@ test('the numbers printed in the lessons, worked examples, solutions and check-l
     `The contributions are ${contributions(SEEDS_FIT).map((c) => dp(c, 3)).join(', ').replace(/, (?=[^,]*$)/, ' and ')}. They add up to {m:X^2=${dp(statisticOf(SEEDS_FIT), 4)}}, which is ${sf(statisticOf(SEEDS_FIT))}`,
     `{m:X^2=0.4+0.3+${six(1 / 30)}+0=${six(statisticOf(GIRLS))}}`,
     // lesson 5 goals
-    `${GOALS_EXPECTED.slice(0, 4).map((e) => dp(e, 2)).join(', ')}. For 4 or more: {m:120*(1-P(G<=3))=${dp(GOALS_EXPECTED[4], 2)}}`,
+    `${GOALS_EXPECTED.slice(0, 4).map((e) => dp(e, 2)).join(', ')}. For 4 or more: {m:120(1-P(G<=3))=${dp(GOALS_EXPECTED[4], 2)}}`,
     `The contributions are ${contributions(GOALS).map((c) => dp(c, 3)).join(', ').replace(/, (?=[^,]*$)/, ' and ')}. They add up to {m:X^2=${dp(statisticOf(GOALS), 4)}}, which is ${sf(statisticOf(GOALS))}`,
     `{m:P(C<=3)=${six(poissonAtMost(2, 3))}}`,
     // lesson 6 attempts

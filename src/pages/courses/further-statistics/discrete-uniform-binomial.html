@@ -189,7 +189,7 @@
     <div class="worked">
       <h3>Worked example: where the formulas come from</h3>
       <p>Show that a discrete uniform distribution on 1 to {m:k} has mean {m:frac(k+1, 2)} and variance {m:frac(k^2-1, 12)}.</p>
-      <ol class="steps"><li>Each value has probability {m:frac(1, k)}, so {m:E(X)=frac(1, k) sum(x=1, k) x=frac(1, k)*frac(k(k+1), 2)=frac(k+1, 2)}.</li><li>In the same way, {m:E(X^2)=frac(1, k) sum(x=1, k) x^2=frac(1, k)*frac(k(k+1)(2k+1), 6)=frac((k+1)(2k+1), 6)}.</li><li>{m:Var(X)=E(X^2)-(E(X))^2=frac((k+1)(2k+1), 6)-frac((k+1)^2, 4)}.</li><li>Over the common denominator 12: {m:Var(X)=frac(2(k+1)(2k+1)-3(k+1)^2, 12)}.</li><li>Take out the common factor {m:k+1}: {m:Var(X)=frac((k+1)(2(2k+1)-3(k+1)), 12)=frac((k+1)(4k+2-3k-3), 12)}.</li><li>The second bracket is {m:k-1}, so {m:Var(X)=frac((k+1)(k-1), 12)=frac(k^2-1, 12)}.</li></ol>
+      <ol class="steps"><li>Each value has probability {m:frac(1, k)}, so {m:E(X)=frac(1, k) sum(x=1, k) x=frac(1, k)frac(k(k+1), 2)=frac(k+1, 2)}.</li><li>In the same way, {m:E(X^2)=frac(1, k) sum(x=1, k) x^2=frac(1, k)frac(k(k+1)(2k+1), 6)=frac((k+1)(2k+1), 6)}.</li><li>{m:Var(X)=E(X^2)-(E(X))^2=frac((k+1)(2k+1), 6)-frac((k+1)^2, 4)}.</li><li>Over the common denominator 12: {m:Var(X)=frac(2(k+1)(2k+1)-3(k+1)^2, 12)}.</li><li>Take out the common factor {m:k+1}: {m:Var(X)=frac((k+1)(2(2k+1)-3(k+1)), 12)=frac((k+1)(4k+2-3k-3), 12)}.</li><li>The second bracket is {m:k-1}, so {m:Var(X)=frac((k+1)(k-1), 12)=frac(k^2-1, 12)}.</li></ol>
       <p>AQA and OCR MEI may ask for this derivation. For the other boards, check your own board&rsquo;s specification.</p>
     </div>
     <div class="worked">
@@ -379,7 +379,7 @@
       <p class="qtext">{m:X sim B(45, 0.2)}. Find {m:Var(X)}. Give the exact value. Type the number only.</p>
       <ol class="ladder"><li>{m:Var(X)=np(1-p)}.</li><li>Work out {m:1-p} first, then multiply the three numbers.</li></ol>
       <ul class="wrong">
-        <li data-if="8.8">That is {m:np-p}. The formula multiplies: {m:n*p*(1-p)}.</li>
+        <li data-if="8.8">That is {m:np-p}. The formula multiplies: {m:np(1-p)}.</li>
         <li data-if="9">That is the mean, {m:np}. Multiply by {m:1-p} as well.</li>
       </ul>
       <div class="solution"><p>{m:Var(X)=45*0.2*0.8=7.2}.</p></div>
@@ -499,7 +499,7 @@
         <li data-why="That is the variance divided by p. The variance is the mean times 1 &minus; p.">4</li>
         <li data-why="That is the variance times p. Divide the variance by 1 &minus; p instead.">1.44</li>
       </ul>
-      <ol class="ladder"><li>{m:Var(X)=E(X)*(1-p)}.</li><li>Work out {m:1-p}, then rearrange for the mean.</li></ol>
+      <ol class="ladder"><li>{m:Var(X)=E(X)(1-p)}.</li><li>Work out {m:1-p}, then rearrange for the mean.</li></ol>
       <div class="solution"><p>{m:E(X)=frac(Var(X), 1-p)=frac(2.4, 0.4)=6}. (Then {m:n=frac(6, 0.6)=10}.)</p></div>
     </div>
   </div>
@@ -613,7 +613,7 @@
       <p class="qtext">{m:X sim B(n, 0.15)} and {m:Var(X)=5.1}. Find {m:n}. Type the number only.</p>
       <ol class="ladder"><li>{m:Var(X)=np(1-p)}, so {m:n=frac(Var(X), p(1-p))}.</li><li>{m:p(1-p)=0.15*0.85}.</li></ol>
       <ul class="wrong">
-        <li data-if="34">That divides by {m:p} only. The variance is {m:n*p*(1-p)}, so divide by {m:0.15*0.85}.</li>
+        <li data-if="34">That divides by {m:p} only. The variance is {m:np(1-p)}, so divide by {m:0.15*0.85}.</li>
       </ul>
       <div class="solution"><p>{m:p(1-p)=0.15*0.85=0.1275}, so {m:n=frac(5.1, 0.1275)=40}.</p></div>
     </div>
@@ -869,10 +869,10 @@
     <h2>Why it works</h2>
     <ul class="tick">
       <li><b>The uniform mean and variance.</b> Lesson 2&rsquo;s worked example derives both from the standard sums: {m:E(X)} is the sum of 1 to {m:k}, divided by {m:k}, and {m:E(X^2)} is the sum of the squares, divided by {m:k}.</li>
-      <li><b>A counting fact for the binomial.</b> Choose a team of {m:x} people from {m:n}, and then a captain from the team: {m:x*nCr(n, x)} ways. Or choose the captain first from all {m:n}, then the other {m:x-1} team members from the {m:n-1} left: {m:n*nCr(n-1, x-1)} ways. Both count the same thing, so {m:x*nCr(n, x)=n*nCr(n-1, x-1)}. With {m:n=5} and {m:x=3}: {m:3*10=30} and {m:5*6=30}.</li>
+      <li><b>A counting fact for the binomial.</b> Choose a team of {m:x} people from {m:n}, and then a captain from the team: {m:xnCr(n, x)} ways. Or choose the captain first from all {m:n}, then the other {m:x-1} team members from the {m:n-1} left: {m:nnCr(n-1, x-1)} ways. Both count the same thing, so {m:xnCr(n, x)=nnCr(n-1, x-1)}. With {m:n=5} and {m:x=3}: {m:3*10=30} and {m:5*6=30}.</li>
       <li><b>Why the mean is {m:np}.</b> {m:E(X)=sum(x=0, n) x nCr(n, x) p^x (1-p)^(n-x)}. The term for {m:x=0} is 0. Use the counting fact on the rest and take {m:np} outside:{md:E(X)=np sum(x=1, n) nCr(n-1, x-1) p^(x-1) (1-p)^(n-x)}Write {m:y=x-1}: the sum becomes the probabilities of {m:B(n-1, p)} for {m:y=0} to {m:n-1}, which add up to 1. So {m:E(X)=np}.</li>
       <li><b>Why the variance is {m:np(1-p)}.</b> Choosing a team, a captain and a vice-captain in the same two ways gives {m:x(x-1) nCr(n, x)=n(n-1) nCr(n-2, x-2)}, and the same steps give {m:E(X(X-1))=n(n-1)p^2}. Then {m:E(X^2)=E(X(X-1))+E(X)=n(n-1)p^2+np}, and {m:Var(X)=n(n-1)p^2+np-(np)^2=np-np^2=np(1-p)}. Check with {m:B(3, 0.4)}: {m:E(X(X-1))=2*0.288+6*0.064=0.96}, and {m:3*2*0.4^2=0.96}.</li>
-      <li><b>Why the binomial variance is less than the mean.</b> {m:Var(X)=np*(1-p)}, and {m:1-p} is less than 1 whenever {m:p} is above 0.</li>
+      <li><b>Why the binomial variance is less than the mean.</b> {m:Var(X)=np(1-p)}, and {m:1-p} is less than 1 whenever {m:p} is above 0.</li>
       <li><b>Why moving the values does not change the variance.</b> Adding a constant moves every value and the mean together, so every distance from the mean is unchanged (Expectation and variance, coding).</li>
     </ul>
     <h2>Common traps</h2>
