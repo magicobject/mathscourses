@@ -160,7 +160,7 @@ test('illustration 1: the small-case sums, differences, the cubic rule, the tele
   assert.equal(rule(20), 3080);
   assert.equal(sum(20), 3080);
   assert.equal(20 * 21 * 22 / 3, 3080);
-  assert.equal(15 * 16, 240, 'the page example');
+  assert.equal(12 * 13, 156, 'the small-cases example');
 });
 
 test('illustration 2: one over x plus one over y is at least 4, and the least value of the sum of squares is 25 over 2 at x = y = 1 over 2', () => {

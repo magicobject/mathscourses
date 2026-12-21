@@ -4,8 +4,9 @@
 //
 // The hours are ESTIMATES, and the page says so. How they were reached: a topic page is 2500 to 5400 words (about 150
 // words a minute to read, 20 to 35 minutes) and has 27 to 32 questions with a help ladder (three to four minutes a
-// question when you write your working down, 80 to 120 minutes). That gives a little under two hours for a habit or
-// logic page and a little under that for a fluency or STEP page. Rounded to the half hour, never down to look shorter.
+// question when you write your working down, 80 to 120 minutes). That gives about two hours for a habit, logic or STEP
+// page and about an hour and a half for a fluency page (shorter reading, quicker questions). Rounded to the half hour,
+// never down to look shorter.
 
 import { TOPICS, PARTS } from './topics.mjs';
 
