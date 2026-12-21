@@ -50,7 +50,7 @@ KS1 assumed: counting to 100 and in 2s, 3s, 5s, 10s; number bonds to 20; 2/5/10 
 | y4-npv-problems | npv | Number puzzles with big numbers | solve number and practical problems with increasingly large positive numbers | y4-rounding, y4-negative |
 | y4-rounding | npv | Rounding | round to the nearest 10, 100 or 1000 | y4-place-value |
 | y4-roman | npv | Roman numerals to 100 | read Roman numerals to 100 (I to C); how the system changed (zero, place value; non-statutory guidance) | y4-place-value |
-| y4-column-add-sub | as | Column methods with 4 digits | add and subtract up to 4 digits; estimate and inverse; two-step problems | y3-add-sub-problems, y4-place-value |
+| y4-column-add-sub | as | Column methods with 4 digits | add and subtract up to 4 digits; estimate and inverse; two-step problems | y3-add-sub-problems, y4-place-value, y4-rounding |
 | y4-tables-to-12 | md | All the times tables to 12 × 12 | recall multiplication and division facts to 12 × 12 | y3-tables-3-4-8, y4-counting |
 | y4-mental-mult | md | Multiplying in your head | multiply by 0 and 1; divide by 1; multiply three numbers; factor pairs and commutativity | y4-tables-to-12 |
 | y4-short-mult | md | Short multiplication | multiply 2- and 3-digit by 1-digit, formal written layout | y4-mental-mult |
