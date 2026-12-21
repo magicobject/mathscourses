@@ -150,12 +150,17 @@ test('the page has its parts, its questions have ladders, and the exam adds up',
 
 test('the worked examples, faded examples and explanations say what is true', () => {
   // the sample twelve-week plan: every row is 6 hours a week
-  assert.equal(4 * 1.5, 6);
+  // each row: the questions or papers, then marking and redos, comes to 6 hours
+  assert.equal(3 * 1.5 + 1.5, 6);
   assert.equal(6 * 0.5 + 3, 6);
-  assert.equal(2 * 1.5 + 3, 6);
-  assert.equal(1 * 3 + 3, 6);
+  assert.equal(2 * 1.5 + 2 + 1, 6);
+  assert.equal(1 * 3 + 2 + 1, 6);
   assert.equal(12 * 6, 72);
-  assert.equal(planQuestions([[3, 4, 1], [3, 6, 1], [3, 2, 3], [3, 1, 6]]), 66);
+  assert.equal(planQuestions([[3, 3, 1], [3, 6, 1], [3, 2, 3], [3, 1, 6]]), 63);
+  assert.match(SOURCE, /Total: \{m:9\+18\+18\+18=63\}/);
+  // a half paper keeps the full paper's mix of 8 pure, 2 mechanics and 2 probability or statistics
+  assert.deepEqual([8, 2, 2].map((n) => n / 2), [4, 1, 1]);
+  assert.doesNotMatch(SOURCE, /first-year|second-year|first year of Further|no longer listed|lost marks come from/);
   // reading a journal
   const marks = [9, 14, 6, 12, 8, 17, 5, 13];
   assert.equal(sum(marks), 84);

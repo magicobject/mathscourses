@@ -233,6 +233,17 @@ test('the worked examples, faded examples and the nine shapes say what is true',
     assert.ok(modulus >= 1 - 1e-9 && modulus <= 3 + 1e-9);
   }
   assert.deepEqual(range(-10, 10).filter((m) => 2 + 2 * m === m * (3 + m)), [-2, 1]);
+  // the vertical line x = 0 is not invariant under either matrix: (0, 1) goes to the second column
+  const image = ([[p, q], [r, s]], [x, y]) => [p * x + q * y, r * x + s * y];
+  assert.deepEqual(image([[3, 1], [2, 2]], [0, 1]), [1, 2]);
+  assert.deepEqual(image([[2, 1], [3, 4]], [0, 1]), [1, 4]);
+  for (const [matrix, gradients] of [[[[3, 1], [2, 2]], [1, -2]], [[[2, 1], [3, 4]], [3, -1]]]) {
+    for (const m of gradients) { const [x, y] = image(matrix, [1, m]); assert.equal(y, m * x); }
+  }
+  assert.match(SOURCE, /\(0, 1\)\} goes to \{m:\(1, 2\)\}/);
+  assert.match(SOURCE, /\(0, 1\)\} goes to \{m:\(1, 4\)\}/);
+  assert.match(SOURCE, /Leo is asked to show that \{m:frac\(a, b\)\+frac\(b, a\)>=2\} for positive/);
+  assert.doesNotMatch(SOURCE, /data-why="[^"]*K_5|commonest|reading time|usually the hard/);
   for (const deg of [15, 75]) assert.ok(near(Math.sin((2 * deg * Math.PI) / 180), 1 / 2));
   assert.ok(same(div(R(1, 6), sub(R(1), R(25, 36))), R(6, 11)));
   // flip it: 1/(r(r+2)) sums to 3/4

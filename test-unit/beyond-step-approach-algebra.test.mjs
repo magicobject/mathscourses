@@ -171,7 +171,7 @@ test('every typed key and wrong-answer value is worked out again here', () => {
     { raw: 'What is the sum of the solutions', key: sum(factorRoots), slips: [factorRoots.filter((x) => x !== -2 && x !== 5)[0]] },
     { raw: 'to find {m:7^3-3^3}', key: 2 * 2 * (3 * 5 ** 2 + 2 ** 2), slips: [(7 - 3) ** 3] },
     { raw: 'A student writes {m:(x-3)^3=x^3-9x^2+27x-9}', key: (2 - 3) ** 3 - (8 - 36 + 54 - 9), slips: [(8 - 36 + 54 - 9) - (2 - 3) ** 3] },
-    { raw: 'A student claims {m:sum(r=1, n) r*2^r=(n-1)2^n+2}', key: firstFailure, slips: [1] },
+    { raw: 'A student claims {m:sum(r=1, n) r 2^r=(n-1)2^n+2}', key: firstFailure, slips: [1] },
     { raw: 'A student claims {m:x(x^2+2)=2x^3-3x^2+4x}', key: firstDifferent, slips: [firstDifferent - 1] },
     { raw: '(1) {m:(2x-1)^2-(x-3)(x+3)}', key: firstSlipLine(checkHunt, 2), slips: [4] },
     { raw: 'the correct final answer is {m:3x^2-4x+d}', key: checkHunt[0](0), slips: [checkHunt[3](0)] },
@@ -239,4 +239,16 @@ test('the faded blanks are the values worked out here', () => {
   ]);
   assert.equal(((2 * (2 + 1)) / 2) ** 2, 9);
   assert.equal(((3 * (3 + 1)) / 2) ** 2, 36);
+});
+
+test('a two-answer key accepts either order, and the spot check on the exam values holds', async () => {
+  const { matches, splitList } = await import('../public/js/book-answer.mjs');
+  const key = splitList(questionFor({ raw: 'differs from the right one by {m:3(x-1)(x+2)}' }).answers);
+  for (const typed of ['-2 or 1', '1 or -2']) assert.equal(matches(typed, key, 'value'), true, typed);
+  assert.equal(matches('-1 or 2', key, 'value'), false);
+  // (x^n + 1/x^n)(x + 1/x) = x^(n+1) + 1/x^(n+1) + x^(n-1) + 1/x^(n-1), so each value is 3 times the one before minus the one before that
+  const values = [2, 3];
+  while (values.length < 6) values.push(3 * values.at(-1) - values.at(-2));
+  assert.deepEqual(values, [2, 3, 7, 18, 47, 123]);
+  assert.doesNotMatch(SOURCE, /r\*2\^r|marker will not choose/);
 });

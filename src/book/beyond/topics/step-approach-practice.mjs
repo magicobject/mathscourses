@@ -10,6 +10,6 @@ export const TOPIC_EXTRAS = {
     examBoards: 'From the STEP specification and the exam board&rsquo;s own pages: only STEP 2 and STEP 3 are set, STEP 3 assumes everything in STEP 2, and the board publishes past papers, examiner reports and some mark schemes. They are named here in plain text: find them on the board&rsquo;s own site. The plan, its hours and its stages are this course&rsquo;s suggestion, and nothing here predicts what any paper will contain.',
     calculator: { byHand: true },
     usesGravity: false,
-    accuracyNotes: 'Every typed answer on this page is a whole number or a short decimal.',
+    accuracyNotes: 'Every typed answer on this page is a whole number, a short decimal or a fraction.',
   },
 };

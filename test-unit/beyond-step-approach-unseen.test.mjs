@@ -203,6 +203,17 @@ test('the worked examples, faded examples and explanations say what is true', ()
   assert.equal(3 + 9 / 3, 6);
   // solutions of the check questions
   assert.deepEqual([2, 3, 4].map((n) => n ** 5 - n), [30, 240, 1020]);
+  // the proof that 30 divides every n^5 - n
+  for (const n of range(-30, 30)) {
+    assert.ok(n ** 5 - n === (n - 1) * n * (n + 1) * (n * n + 1));
+    assert.equal(n * n + 1, (n - 2) * (n + 2) + 5);
+    assert.ok(n ** 5 - n === (n - 2) * (n - 1) * n * (n + 1) * (n + 2) + 5 * (n - 1) * n * (n + 1));
+  }
+  // the dead end: n^2 + 2n + 12 = m^2 gives n = -1 + sqrt(m^2 - 11)
+  assert.equal(-1 + Math.sqrt(6 * 6 - 11), 4);
+  assert.deepEqual([47, 60].map((v) => [Math.ceil(Math.sqrt(v)) ** 2 - v]), [[2], [4]]);
+  // the exam marks per part
+  assert.deepEqual(questions.filter((q) => q.marks > 0).map((q) => q.marks), [2, 2, 3, 3]);
   assert.equal(64 + 32 + 25, 11 ** 2);
   assert.equal(81 + 18 + 45, 12 ** 2);
 });

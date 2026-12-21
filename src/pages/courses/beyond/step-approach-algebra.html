@@ -2,7 +2,7 @@
 <section class="hero book-hero">
   <div class="wrap" style="grid-template-columns:1fr;">
     <div>
-      <span class="eyebrow">The STEP track &middot; Part 4: approaching the paper</span>
+      <span class="eyebrow">The STEP toolkit &middot; Part 4: approaching the paper</span>
       <h1>Long algebra without a calculator</h1>
       <p class="lead">The STEP specification warns that solutions will often need long sequences of algebra, and there is no calculator to check you. One slip early on spoils every line after it, and you will not see it by rereading. This page gives you three defences: organise the page so the algebra stays short, check a claimed result by putting in a number, and, when a check fails, find the line where the slip happened and recover. And the flip: choosing a test number that a slip cannot hide from.</p>
       <p class="where-use"><b>Where you will use this:</b> in every question with more than a few lines of algebra, and in your own checking before you leave a question.</p>
@@ -25,7 +25,7 @@
         <li><b>Exam style (about 25 minutes).</b> One 10-mark chain in four parts, where each answer feeds the next: write your answer on paper first.</li>
       </ul>
       <p><b>Time:</b> 108 minutes in all (3 for the warm-up, 20 for each of 3 lessons, 20 for the Flip it, Spot the mistake and Mixed review, and 25 for Exam style). It is built to be done in short sittings; the page remembers which questions you have answered.</p>
-      <p><b>Why the examples are a few lines long:</b> A slip is easier to see in four lines than in forty, so the lessons use short working where you can check every line. In an exam answer the same three habits work on twenty lines, and that is where they save the most marks: the exam-style question at the end is a long chain where each part feeds the next.</p>
+      <p><b>Why the examples are a few lines long:</b> A slip shows up sooner in four lines than in forty, so the lessons use short working where you can check every line. In an exam answer the same three habits work on twenty lines, and that is where they save the most marks: the exam-style question at the end is a long chain where each part feeds the next.</p>
     </div>
   </div>
 </section>
@@ -56,7 +56,7 @@
 <section>
   <div class="wrap narrow">
     <h2>1. Organise the page: one step a line, name what repeats</h2>
-    <p><b>An example first.</b> Simplify {m:(a+b+c)^2-(a-b+c)^2}. Expanding both brackets gives twelve terms to collect, and a slip is likely. But {m:a+c} appears in both brackets. Name it: let {m:u=a+c}. Then the expression is {m:(u+b)^2-(u-b)^2}, which is {m:4ub} (expand, or use the difference of two squares). Put {m:u} back: {m:4b(a+c)}. Naming the repeated block turned twelve terms into four.</p>
+    <p><b>An example first.</b> Simplify {m:(a+b+c)^2-(a-b+c)^2}. Expanding both brackets gives twelve terms to collect, and a slip is likely. But {m:a+c} appears in both brackets. Name it: let {m:u=a+c}. Then the expression is {m:(u+b)^2-(u-b)^2}, which is {m:4ub} (expand, or use the difference of two squares). Put {m:u} back: {m:4b(a+c)}. Naming the repeated block turned twelve terms into a two-line calculation.</p>
     <div class="key">
       <p><b>Key idea:</b> make the algebra shorter before you make it right.</p>
       <ul class="tick">
@@ -177,7 +177,7 @@
       <div class="solution"><p>Left {m:-1}, right 17, so {m:-1-17=-18}. The constant should be {m:-27}.</p></div>
     </div>
     <div class="q" data-answers="2" data-mode="value">
-      <p class="qtext">A student claims {m:sum(r=1, n) r*2^r=(n-1)2^n+2}. What is the smallest {m:n} for which checking by hand shows the claim is false? Type the number only.</p>
+      <p class="qtext">A student claims {m:sum(r=1, n) r 2^r=(n-1)2^n+2}. What is the smallest {m:n} for which checking by hand shows the claim is false? Type the number only.</p>
       <ol class="ladder"><li>Check {m:n=1}: one term.</li><li>Then {m:n=2}: two terms.</li></ol>
       <ul class="wrong">
         <li data-if="1">At {m:n=1} both sides are 2, so the claim passes. Try the next value.</li>
@@ -283,10 +283,10 @@
       <ul class="options">
         <li data-correct>Correct line 3, cross through the later lines neatly, and redo as many as you can below</li>
         <li data-why="Leaving a known wrong answer uncorrected throws away marks you could still earn.">Leave it: there is no time</li>
-        <li data-why="Two answers side by side leave the marker to choose, and a marker will not choose for you.">Write the corrected lines beside the old ones and leave both</li>
+        <li data-why="Two answers side by side are unclear working, and you cannot count on the better one being marked.">Write the corrected lines beside the old ones and leave both</li>
       </ul>
       <ol class="ladder"><li>What can a marker give credit for?</li></ol>
-      <div class="solution"><p>One clear, corrected version earns the marks; two competing versions do not.</p></div>
+      <div class="solution"><p>One clear, corrected version can earn the marks. Two answers side by side are unclear working, and you cannot count on the better one being marked.</p></div>
     </div>
   </div>
 </section>
@@ -426,7 +426,7 @@
         <li data-if="126">That is the product {m:7*18}. Take off {m:x+frac(1, x)=3}.</li>
       </ul>
       <div class="solution">
-        <p>{m:(x^2+frac(1, x^2))(x^3+frac(1, x^3))=x^5+frac(1, x^5)+x+frac(1, x)}, so {m:x^5+frac(1, x^5)=7*18-3=123}. Spot check: the values 3, 7, 18, 47, 123 each come from the two before it (each is 3 times the one before, minus the one before that), which agrees.</p>
+        <p>{m:(x^2+frac(1, x^2))(x^3+frac(1, x^3))=x^5+frac(1, x^5)+x+frac(1, x)}, so {m:x^5+frac(1, x^5)=7*18-3=123}. Spot check: {m:(x^n+frac(1, x^n))(x+frac(1, x))=x^(n+1)+frac(1, x^(n+1))+x^(n-1)+frac(1, x^(n-1))}, so from 18 on each value is 3 times the one before minus the one before that: {m:3*7-3=18}, {m:3*18-7=47}, {m:3*47-18=123}. That agrees.</p>
         <ul class="markscheme"><li><b>M1</b> for multiplying {m:x^2+frac(1, x^2)} by {m:x^3+frac(1, x^3)}</li><li><b>M1</b> for taking off {m:x+frac(1, x)}</li><li><b>A1</b> for 123</li></ul>
       </div>
     </div>

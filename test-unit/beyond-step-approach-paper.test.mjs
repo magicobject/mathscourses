@@ -154,15 +154,21 @@ test('the worked examples, faded examples and explanations say what is true', ()
   assert.equal(sum([16, 14, 12, 9, 7, 4]), 62);
   assert.equal(sum([16, 14, 12, 10, 9, 7]), 68);
   // the made-up front page: the letters in question order
-  const frontPage = 'AAABBBACBCAC'.split('');
+  const frontPage = 'AAABBBABBCAC'.split('');
   const numbersOf = (letter) => frontPage.map((l, i) => (l === letter ? i + 1 : 0)).filter(Boolean);
   assert.deepEqual(numbersOf('A'), [1, 2, 3, 7, 11]);
-  assert.deepEqual(numbersOf('B'), [4, 5, 6, 9]);
-  assert.deepEqual(numbersOf('C'), [8, 10, 12]);
+  assert.deepEqual(numbersOf('B'), [4, 5, 6, 8, 9]);
+  assert.deepEqual(numbersOf('C'), [10, 12]);
   assert.equal(15 + 4 * 25, 115);
   assert.equal(10 + 162 + 8, 180);
   assert.equal(5 + 8, 13);
   assert.ok(near(2 / 10, 0.2) && near(10 / 25, 0.4));
+  // the stay-or-move examples say the student has fewer than six answers, so a new question's marks all count
+  assert.match(SOURCE, /You are on your fourth question, so every mark a new question earns will count/);
+  assert.match(SOURCE, /You are on your third question, so a new question&rsquo;s marks all count/);
+  assert.match(SOURCE, /Once you have six, count only the marks above your sixth best/);
+  // no claim the syllabus does not make
+  assert.doesNotMatch(SOURCE, /order on the paper means nothing|no penalty|Every answer is marked|realistic aim/);
   assert.equal(sum([16, 14, 13, 11]), 54);
   assert.equal((72 - 54) / 2, 9);
   // the 13.2 and 12 slips

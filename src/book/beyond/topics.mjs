@@ -73,7 +73,7 @@ export const TOPICS = [
   // paper works, attacking an unseen question, reading a question's structure, long algebra, and a preparation plan.
   t('step-approach-paper', 'Planning a three-hour paper', 'step', 4, ['habit-exam-craft', 'step-writing-answers'], 'Working back from a target total to what each answer must earn'),
   t('step-approach-unseen', 'Attacking a question you have never seen', 'step', 4, ['step-approach-paper', 'habit-small-cases', 'habit-work-backwards', 'step-sums-telescoping'], 'Writing the part (i) that a setter would give as the way into a hard question'),
-  t('step-approach-structure', 'Reading the structure of a long question', 'step', 4, ['step-approach-unseen', 'step-inequalities-amgm', 'step-integration-tricks', 'step-curve-families', 'fp:complex-loci', 'fp:invariant-points-lines', 'fp:integrating-factor', 'me:projectiles'], 'Taking a finished solution apart into the parts a question would set'),
+  t('step-approach-structure', 'Reading the structure of a long question', 'step', 4, ['step-approach-unseen', 'step-inequalities-amgm', 'step-sums-telescoping', 'step-integration-tricks', 'fp:reduction-formulae', 'step-curve-families', 'fp:complex-loci', 'fp:invariant-points-lines', 'fp:integrating-factor', 'me:projectiles'], 'Taking a finished solution apart into the parts a question would set'),
   t('step-approach-algebra', 'Long algebra without a calculator', 'step', 4, ['gym-algebra-fast', 'step-approach-unseen'], 'Choosing a test value that a slip cannot hide from'),
   t('step-approach-practice', 'A preparation plan, week by week', 'step', 4, ['step-approach-structure', 'step-approach-algebra'], 'Reading your own journal to decide what to practise next'),
 ];

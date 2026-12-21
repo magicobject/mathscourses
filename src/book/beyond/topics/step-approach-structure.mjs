@@ -6,7 +6,9 @@ export const TOPIC_EXTRAS = {
     buildsOn: {
       'step-approach-unseen': 'the procedure for starting a question, which this page sharpens by reading its parts',
       'step-inequalities-amgm': 'the inequality shape: a two-number inequality used again and again',
+      'step-sums-telescoping': 'the sum shape: a sum that telescopes, then its limit',
       'step-integration-tricks': 'the reduction-formula shape',
+      'fp:reduction-formulae': 'the reduction formulae of the integral shape',
       'step-curve-families': 'the family-of-curves shape',
       'fp:complex-loci': 'the complex-number geometry shape',
       'fp:invariant-points-lines': 'the matrix shape: invariant lines through the origin',
