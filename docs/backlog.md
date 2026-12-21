@@ -2,6 +2,32 @@
 
 Everything still to do, in the order I would do it. "PR" numbers are `magicobject/mathscourses`. Items marked **The owner** need a decision or a merge from the owner. Where something has a plan document, the plan is the detail and this is only the list.
 
+## Current list, checked against `main` on 21 Dec 2026 (start here)
+
+This section replaces the older priority order below where they differ. The sections further down keep their detail and are marked **Done (21 Dec)** where the check found the work merged.
+
+### Checked and done since 17 Dec
+- **A-level Mechanics book (16 topics): live.** All 16 topic pages, the glossary and the route exist, and the Courses page, the home page and the A-level home page link to it. (The "skeleton" wording in `CLAUDE.md` was stale and is fixed in this PR.) One gap remains: only its hub and glossary are in `public/sitemap.xml`, not its 16 topic pages (item 3 below).
+- **Further Mechanics (31 topics), Beyond A-level book, Big Ideas strand pilot, route through the course for every book, glossary diagrams for every book:** merged (#297, #351 to #403, #333, #334 to #338, #342 to #356).
+- **KS1:** engine stages 1 to 12 and 37 of 66 missions are merged; the course is live as a work in progress, the Courses card says "Coming January 2027", and it stays `noindex` until the owner has reviewed it.
+- **Games:** word search (hover meanings, glossary links, print, all directions), Target Number (30, 60 or 90 second rounds) and the finish celebration for every game are built (#294, #299, #320, #326, #327, #340).
+- **Clarity review progress:** A-level batches 1 to 9 merged; Further Pure batches 1 to 6 merged (#206 to #216, #240); GCSE batches 1 to 11 merged; KS2 batches 1a, 1b, 2a, 2b merged (#300, #301, #312, #313).
+- **Decisions of 17 Dec:** the seven new prerequisites (#311), the course map "foundations first" step 1 (#302), the "Parents & Carers" menu label and its phone spacing (#292, #410).
+
+### Priority order now
+1. **Clarity review (still the top priority):** KS2 batch 3 onwards, then KS3 (not started); the rest of Further Pure (batch 6 onwards, then re-check polar-area); the A-level batch 3 maths check and any A-level batches not yet merged. Fold in each batch's banned-word allowances and the page header. Apply the 17 Dec owner decisions inside the batches: KS2 carry-above-next-column and exchanging across a zero, KS2 number-line labels, GCSE histogram and conditional probability wording, unsourced-claim wording.
+2. **Maths-accuracy checks owed** (independent checker, not the author): the A-level mixed questions (`modulus`, `algebraic-fractions`), the GCSE Higher gap topics, the faded-example changes, A-level fixes #135 to #156.
+3. **Sitemap and links, A-level Mechanics:** add its 16 topic pages to `public/sitemap.xml` (hand-kept, like the other books) and extend its spec to check them.
+4. **Narration:** re-record changed sentences (GCSE batches 3 to 11, KS2 batches 1 and 2) and prune about 1,100 unused recordings, per page.
+5. **Tests and tooling:** the flaky personal-details timing test; the 90 s local web-server limit; remove about 40 merged worktrees; the two local-only failures at 320px.
+6. **Course map step 2 ("Secure", due-for-review badges)**; the decided rule is in "Owner decisions, 17 Dec".
+7. **Small content fixes:** sine and cosine figure proportions, circle equation Q56, A-level figure COULD items, KS3 `y7-angles-parallel` labels, GCSE `td24`, KS2 parents page Listen claim, the course-map card width.
+8. **KS1:** the remaining 29 missions, then the owner's review and the links stage.
+9. **Beyond A-level and Further Pure follow-ups:** board claims against specifications and formula booklets (owner to open the booklets by hand).
+10. **New work, each needs the owner's priority call first:** "Explain it", International GCSE and AQA Level 2 Further Maths, general feedback form (security gates), "Where you will see this", more for parents (six items), reward and enjoyment design, logic course, syllabuses outside England, Discrete Maths book (low).
+- **Owner only:** turn off Cloudflare preview builds; loosen `secret-guard`; open the AQA and Edexcel formula booklets.
+- **Not verified in this check:** the Cloudflare setting, and whether the flaky timing test or the 40 worktrees still exist beyond what `git worktree list` shows.
+
 ## Priority order (owner, 7 Dec 2026; revised 9 Dec 2026; top item added 11 Dec 2026)
 
 **Top priority (owner, 11 Dec 2026): a clarity review of every course, in the order A-level, Further Pure, GCSE, KS2, then KS3 (KS3 added by the owner, 11 Dec 2026).** The maths checks test that answers are correct, not that an explanation makes sense to a student meeting it for the first time; the owner found such a leap in Further Pure `recurrence-relations` (fixed in #192). A reviewer reads each topic as a student and flags every step that is asserted rather than shown, every new idea with no example before the letters, and every formula that appears without its reason. Fixes are written by Opus and independently maths-checked; Haiku only for purely mechanical follow-ups. KS3 is included (owner, 11 Dec 2026), after KS2.
@@ -222,11 +248,11 @@ Low priority: pick up only after the clarity review and the open priority items.
 
 Not started. Added to the backlog only; nothing here is planned yet.
 
-### Diagrams in the glossaries
+### Diagrams in the glossaries (loader and large diagrams merged for every book, #342 to #356; per-term candidate lists not checked)
 
 Review every course glossary for terms where a diagram would help the meaning, as the GCSE glossary's **parallelogram** and **percentile** entries suggest. Each new figure follows the course's figure standard and passes the maths-accuracy gate. Start by listing the candidate terms per course, then add figures in batches.
 
-### Word search game: definitions, glossary links and print
+### Word search game: definitions, glossary links and print (Done, checked 21 Dec 2026)
 
 The game's purpose is to learn the language of mathematics, not to be a word search, so it should be built around the terms.
 
@@ -236,11 +262,11 @@ The game's purpose is to learn the language of mathematics, not to be a word sea
 - **Richer definitions:** the definitions are longer where a short one would mislead. For example, the definition of speed should say that mathematicians treat speed and velocity as different things, because velocity is speed in a particular direction.
 - **Watch-outs:** the definitions come from the glossary, one source of truth, so the printed and on-screen text cannot drift apart. The maths-accuracy gate applies to any new wording. Check that the hover text works by keyboard and on touch screens, not only with a mouse.
 
-### Positive feedback when a game is completed (all games)
+### Positive feedback when a game is completed (all games) (Done, checked 21 Dec 2026)
 
 Every online game gives a clear, positive reaction when it is completed. For example, a tada sound and a short celebration for finishing the word search, or for getting the target number exactly right. Keep it to effort and success, never points or penalties, and make it optional for sound and motion (reduced motion and sound-off must still show the result in words).
 
-### Target number game: timers and a better tune
+### Target number game: timers and a better tune (timers and ending done 21 Dec 2026; tune and typing investigation not checked)
 
 - **Tune:** replace the current tune with a better one, in the style of the Countdown tune.
 - **End of timer:** the game comes to a proper end when the timer runs out.
