@@ -16,3 +16,13 @@
 .bi-steps li{margin:4px 0;}
 .bi-result{font-weight:700;}
 .bi-box input:focus-visible{outline:3px solid #0f2440;outline-offset:2px;}
+
+/* Printing a Big Ideas page (Stage 5): plain black on white, no site chrome, nothing that needs a screen.
+   Answer folds stay as they are on screen (closed), so a printed page works as a worksheet. */
+@media print {
+  .site-header, footer, .bi-box, .bi-print-hide { display: none !important; }
+  body, main, section, .card { background: #fff !important; color: #000 !important; box-shadow: none !important; }
+  a { color: #000; text-decoration: underline; }
+  figure, svg, .card, details { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+}

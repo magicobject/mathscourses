@@ -448,21 +448,21 @@ test('/courses/ks1/stage-preview.html: the number track fills in the squares jum
   await expect(tool.locator('.ks1-nt-cell')).toHaveCount(100);
   await expect(tool.locator('.ks1-nt-group')).toHaveAttribute('aria-label', 'The numbers. Count in 2s. On 0, the start. No jumps.');
   const status = tool.getByRole('status');
-  const jumpOn = tool.getByRole('button', { name: 'Jump on', exact: true });
+  const jumpOn = tool.getByRole('button', { name: 'Count forwards', exact: true });
   await jumpOn.click();
   await jumpOn.click();
-  await expect(status).toHaveText('One jump on. Count in 2s. On 4. 2, 4.');
+  await expect(status).toHaveText('One step forwards. Count in 2s. On 4. 2, 4.');
   await expect(jumpOn).toBeFocused();
   await expect(tool).toHaveAttribute('data-landed', '2,4');
   await expect(tool.locator('.ks1-nt-cell[data-landed="true"]')).toHaveCount(2);
   await expect(tool.locator('.ks1-nt-cell[data-here="true"]')).toHaveText('4');
-  await tool.getByRole('button', { name: 'Jump back', exact: true }).click();
-  await expect(status).toHaveText('One jump back. Count in 2s. On 2. 2.');
+  await tool.getByRole('button', { name: 'Count backwards', exact: true }).click();
+  await expect(status).toHaveText('One step backwards. Count in 2s. On 2. 2.');
   await tool.getByRole('button', { name: 'Count in 5s', exact: true }).click();
   await expect(status).toHaveText('Count in 5s. On 0, the start. No jumps.');
   await expect(tool.getByRole('button', { name: 'Count in 5s', exact: true })).toHaveAttribute('aria-pressed', 'true');
-  await tool.getByRole('button', { name: 'Jump back', exact: true }).click();
-  await expect(status).toHaveText('You are at the start. Count in 5s. On 0, the start. No jumps.');
+  await tool.getByRole('button', { name: 'Count backwards', exact: true }).click();
+  await expect(status).toContainText('There are no more squares.');
   await tool.getByRole('button', { name: 'Count in 10s', exact: true }).click();
   for (let i = 0; i < 10; i += 1) await jumpOn.click();
   await expect(tool).toHaveAttribute('data-landed', '10,20,30,40,50,60,70,80,90,100');
@@ -470,13 +470,47 @@ test('/courses/ks1/stage-preview.html: the number track fills in the squares jum
   await expect(status).toContainText('There are no more squares.');
   await tool.getByRole('button', { name: 'Back to the start', exact: true }).click();
   await expect(tool).toHaveAttribute('data-position', '0');
-  const buttons = await tool.getByRole('button').all();
-  expect(buttons.length, 'three jump buttons and four step buttons are the only tab stops').toBe(7);
+  // The 100 squares are buttons too (tap one to start from it) but are one tab stop, so they are left out here; 100 squares cannot be 56px each.
+  const buttons = await tool.locator('button:not(.ks1-nt-cell)').all();
+  expect(buttons.length, 'three jump buttons and four step buttons').toBe(7);
+  expect(await tool.locator('.ks1-nt-cell[tabindex="0"]').count(), 'the squares are one tab stop').toBe(1);
   for (const button of buttons) {
     const box = await button.boundingBox();
     expect(box!.width).toBeGreaterThanOrEqual(56);
     expect(box!.height).toBeGreaterThanOrEqual(56);
   }
+});
+
+test('/courses/ks1/stage-preview.html: tap a square to start counting from it, forwards or backwards; the buttons sit above the grid', async ({ page }) => {
+  await page.goto(PAGE);
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  const tool = page.locator('[data-manip="number-track"]');
+  const status = tool.getByRole('status');
+  const forwards = tool.getByRole('button', { name: 'Count forwards', exact: true });
+  const grid = tool.locator('.ks1-nt-grid');
+  expect((await forwards.boundingBox())!.y, 'the buttons are above the grid').toBeLessThan((await grid.boundingBox())!.y);
+  await tool.getByRole('button', { name: 'Start from 50', exact: true }).click();
+  await expect(status).toHaveText('Start from 50. Count in 2s. On 50, the start. No jumps.');
+  await expect(tool).toHaveAttribute('data-start', '50');
+  await expect(tool.locator('.ks1-nt-cell[data-here="true"]')).toHaveText('50');
+  await forwards.click();
+  await forwards.click();
+  await expect(tool).toHaveAttribute('data-landed', '52,54');
+  await tool.getByRole('button', { name: 'Back to the start', exact: true }).click();
+  await tool.getByRole('button', { name: 'Count backwards', exact: true }).click();
+  await tool.getByRole('button', { name: 'Count backwards', exact: true }).click();
+  await expect(status).toHaveText('One step backwards. Count in 2s. On 46. 48, 46.');
+  await expect(tool).toHaveAttribute('data-landed', '48,46');
+  await expect(tool.locator('.ks1-nt-cell[data-landed="true"]')).toHaveCount(2);
+  // The squares are one tab stop with the arrow keys moving between them.
+  const square = tool.getByRole('button', { name: 'Start from 46', exact: true });
+  await square.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(tool.getByRole('button', { name: 'Start from 47', exact: true })).toBeFocused();
+  await page.keyboard.press('ArrowDown');
+  await expect(tool.getByRole('button', { name: 'Start from 57', exact: true })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(status).toHaveText('Start from 57. Count in 2s. On 57, the start. No jumps.');
 });
 
 test('/courses/ks1/stage-preview.html: with scripts off the number track is explained in words', async ({ browser }) => {
@@ -495,7 +529,7 @@ test('/courses/ks1/stage-preview.html: the number track is axe clean and fits at
     await page.getByRole('button', { name: 'Next', exact: true }).click();
     const tool = page.locator('[data-manip="number-track"]');
     await tool.getByRole('button', { name: 'Count in 1s', exact: true }).click();
-    for (let i = 0; i < 100; i += 1) await tool.getByRole('button', { name: 'Jump on', exact: true }).click();
+    for (let i = 0; i < 100; i += 1) await tool.getByRole('button', { name: 'Count forwards', exact: true }).click();
     await expect(tool).toHaveAttribute('data-position', '100');
     expect(await violations(page), scheme).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth), `${scheme}: no sideways scroll`).toBeLessThanOrEqual(320);
