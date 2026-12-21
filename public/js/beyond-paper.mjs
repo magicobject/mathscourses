@@ -2,11 +2,16 @@
 // Only these pages load this module. book.mjs leaves their questions alone, and this module gives them exam behaviour:
 //  - a multiple-choice question is a set of radio buttons: choose an option, change your mind, no feedback;
 //  - a written question (data-type="show") is answered on paper;
-//  - an optional timer: start, pause, carry on, hide the clock. It never stops the student working, and it announces
-//    only what they did (started, paused, carried on) and the end of the time, never the ticking seconds;
-//  - "Check my paper" marks every multiple-choice answer at once, shows each right answer, the slip behind a wrong one and
-//    every worked solution, and turns each mark scheme into tick boxes;
-//  - "Try the paper again" clears it.
+//  - an optional timer: start, pause, carry on, hide the clock. Once started, the clock and its Pause button sit in a slim
+//    bar that stays at the top of the screen while the questions scroll (in its own row, so it never sits on an option
+//    until the page scrolls under it). It never stops the student working, and it announces only what they did (started,
+//    paused, carried on) and the end of the time, never the ticking seconds;
+//  - "Check my paper" warns once about unanswered questions (each a link to its question), then marks every
+//    multiple-choice answer at once: a word beside each question number (Right, Wrong, Not answered), the right answer,
+//    the slip behind a wrong one in its own sentence, every worked solution, and each mark scheme as tick boxes. The
+//    summary under the button has the score and a list of links to every question with its result, and takes the focus
+//    (it is not a live region as well, so it is read once);
+//  - "Try the paper again" asks first, then clears it.
 // Privacy: the attempt (the options chosen, the time left, the marks ticked) is kept in this browser's localStorage only,
 // under one key, so a reload does not lose it. Nothing is sent anywhere. Every storage call is wrapped, because storage can
 // be blocked. Without JavaScript the page shows every question, option and worked solution, like every book page.
@@ -106,20 +111,26 @@ function startPaper(main) {
     const qid = q.dataset.qid ?? `${paperId}-${index + 1}`;
     q.classList.add('q-live', 'paper-q');
     q.setAttribute('role', 'group');
+    q.id = q.id || `question-${index + 1}`; // the target of the links in the blanks warning and the results list
     const text = q.querySelector(':scope > .qtext');
     if (text) {
       text.id = text.id || `paper-qt-${index + 1}`;
       q.setAttribute('aria-labelledby', text.id);
       text.prepend(el('span', { class: 'qnum', 'aria-hidden': 'true', text: String(index + 1) }));
     }
+    // After checking, a word beside the number ("Right", "Not answered"), so colour is never the only signal. Hidden from
+    // screen readers, which hear the same in the result line under the options.
+    const status = el('span', { class: 'paper-q-status', 'aria-hidden': 'true', hidden: '' });
+    text?.querySelector(':scope > .qnum')?.after(status);
     const solution = q.querySelector(':scope > .solution');
-    const result = el('p', { class: 'q-feedback paper-result', hidden: '' });
-    const item = { q, qid, number: index + 1, solution, result, type: q.dataset.type };
+    const result = el('div', { class: 'q-feedback paper-result', hidden: '' });
+    const item = { q, qid, number: index + 1, solution, result, status, type: q.dataset.type };
     if (item.type === 'mc') {
       const sources = [...q.querySelectorAll(':scope > ul.options > li')];
       item.correct = LETTERS[sources.findIndex((li) => li.hasAttribute('data-correct'))];
       item.why = Object.fromEntries(sources.map((li, i) => [LETTERS[i], li.dataset.why ?? '']));
       const set = el('fieldset', { class: 'paper-choices' }, el('legend', { class: 'sr-only', text: `Your answer to question ${index + 1}` }));
+      if (text) set.setAttribute('aria-describedby', text.id);
       item.radios = sources.map((li, i) => {
         const radio = el('input', { type: 'radio', name: `paper-${qid}`, value: LETTERS[i] });
         const words = el('span', { class: 'paper-choice-text' });
@@ -154,7 +165,12 @@ function startPaper(main) {
   // The clock is not a live region: a screen reader reads it when asked, and is never interrupted by it.
   const clock = el('p', { class: 'paper-clock', role: 'timer', 'aria-live': 'off', hidden: '' });
   const timerStatus = el('p', { class: 'paper-timer-status', role: 'status', 'aria-live': 'polite' });
-  timerBox?.append(el('div', { class: 'paper-timer-controls' }, startBtn, pauseBtn, hideBtn), clock, timerStatus);
+  // Once the timer has been started, the clock and the Pause (or Carry on) button move into a slim bar that sticks to the
+  // top of the screen over the questions. It is its own row in the page, after the timer box.
+  const startHome = el('div', { class: 'paper-timer-controls' }, startBtn, hideBtn);
+  const bar = el('div', { class: 'paper-timer-bar', hidden: '' }, clock, pauseBtn);
+  timerBox?.append(startHome, timerStatus);
+  timerBox?.after(bar);
   let deadline = null; // the time the clock reaches zero, while it runs
   let ticker = null;
   let lastSaved = 0;
@@ -193,11 +209,17 @@ function startPaper(main) {
   function showTimerAt(state) {
     const left = attempt.left ?? totalSeconds;
     const unused = attempt.left === null && deadline === null;
-    clock.hidden = state === 'new' || hideBtn.dataset.hidden === '1' || (state === 'checked' && unused);
+    const started = state !== 'new' && !(state === 'checked' && unused);
+    // Started: Carry on sits in the bar beside the clock; not yet started, Start sits in the timer box.
+    if (started && startBtn.parentNode !== bar) bar.append(startBtn);
+    if (!started && startBtn.parentNode !== startHome) startHome.prepend(startBtn);
+    bar.hidden = !started;
+    main.classList.toggle('paper-timing', started);
+    clock.hidden = !started || hideBtn.dataset.hidden === '1';
     startBtn.hidden = state === 'running' || state === 'checked' || left <= 0;
     startBtn.textContent = left < totalSeconds && left > 0 ? 'Carry on with the timer' : `Start the ${minutes}-minute timer`;
     pauseBtn.hidden = state !== 'running';
-    hideBtn.hidden = state === 'new' || (state === 'checked' && unused);
+    hideBtn.hidden = !started;
     paint();
   }
   startBtn.addEventListener('click', () => {
@@ -232,7 +254,8 @@ function startPaper(main) {
   const checkBox = main.querySelector('[data-paper-check]');
   const checkBtn = el('button', { type: 'button', class: 'btn-check', text: 'Check my paper' });
   const againBtn = el('button', { type: 'button', class: 'btn-stuck', text: 'Try the paper again', hidden: '' });
-  const summary = el('div', { class: 'paper-summary', role: 'status', 'aria-live': 'polite', tabindex: '-1' });
+  // Not a live region: it takes the focus when it changes, so it is read once, and its links can be followed from there.
+  const summary = el('div', { class: 'paper-summary', tabindex: '-1' });
   checkBox?.append(el('div', { class: 'paper-timer-controls' }, checkBtn, againBtn), summary);
 
   function markTotals() {
@@ -248,9 +271,21 @@ function startPaper(main) {
     if (choice.length) lines.push(`You scored ${right} out of ${choice.length} on the multiple-choice questions.`);
     const { written, earned, total } = markTotals();
     if (written.length) lines.push(`Written answers: tick each mark you earned in the mark schemes below. Marks so far: ${earned} of ${total}.`);
-    if (timeUsed !== null) lines.push(`You used ${durationText(timeUsed)} of the ${plural(minutes, 'minute')}.`);
-    lines.push('Read the worked solution to every question, including the ones you got right: each names the habit it uses and links back to the course.');
-    summary.replaceChildren(...lines.map((line) => el('p', { text: line })));
+    if (choice.length && written.length) lines.push('The multiple-choice score and the written marks are counted separately, because the real tests mark them differently.');
+    const jump = el('ul', { class: 'paper-jump', 'aria-label': 'Each question and how it went' },
+      ...items.map((item) => el('li', {}, el('a', { href: `#${item.q.id}`, text: `${item.number} ${resultWord(item).toLowerCase()}` }))));
+    const after = [];
+    if (timeUsed !== null) after.push(`You used ${durationText(timeUsed)} of the ${plural(minutes, 'minute')}.`);
+    after.push('Read the worked solution to every question, including the ones you got right: each names the habit it uses and links back to the course.');
+    after.push('Remember that these were made-up sample questions: use the real past papers for real practice.');
+    summary.replaceChildren(...lines.map((line) => el('p', { text: line })), jump, ...after.map((line) => el('p', { text: line })));
+  }
+  /** One word for how a question went: Right, Wrong, Not answered, or Mark it (a written answer). */
+  function resultWord(item) {
+    if (!item.radios) return 'Mark it';
+    const picked = attempt.picks[item.qid];
+    if (!picked) return 'Not answered';
+    return picked === item.correct ? 'Right' : 'Wrong';
   }
   function addTickBoxes(item) {
     if (!item.scheme?.length || item.solution.querySelector('.mark-box')) return;
@@ -288,18 +323,22 @@ function startPaper(main) {
         });
         if (picked === item.correct) {
           item.result.className = 'q-feedback paper-result ok';
-          item.result.textContent = `Right: ${item.correct}.`;
+          item.result.replaceChildren(el('p', { text: `Right: ${item.correct}.` }));
         } else {
           item.result.className = 'q-feedback paper-result oops';
-          item.result.textContent = picked
-            ? `Your answer was ${picked}; the answer is ${item.correct}. ${item.why[picked]}`
-            : `Not answered. The answer is ${item.correct}.`;
+          item.result.replaceChildren(...(picked
+            ? [el('p', { text: `Your answer was ${picked}. The answer is ${item.correct}.` }), el('p', { class: 'paper-slip', text: `How ${picked} happens: ${item.why[picked]}` })]
+            : [el('p', { text: `Not answered. The answer is ${item.correct}.` })]));
         }
       } else {
         item.result.className = 'q-feedback paper-result';
-        item.result.textContent = 'Compare your written answer with the mark scheme, and tick each mark you earned.';
+        item.result.replaceChildren(el('p', { text: 'Compare your written answer with the mark scheme, and tick each mark you earned.' }));
         addTickBoxes(item);
       }
+      const word = resultWord(item);
+      item.status.textContent = word;
+      item.status.className = `paper-q-status ${{ Right: 'is-right', Wrong: 'is-wrong', 'Not answered': 'is-blank', 'Mark it': 'is-mark' }[word]}`;
+      item.status.hidden = false;
     }
     checkBtn.hidden = true;
     againBtn.hidden = false;
@@ -308,8 +347,18 @@ function startPaper(main) {
     const blanks = items.filter((i) => i.radios && !attempt.picks[i.qid]).map((i) => i.number);
     if (blanks.length && !confirmBlanks) {
       confirmBlanks = true;
-      const which = blanks.length === 1 ? `question ${blanks[0]}` : `questions ${blanks.slice(0, -1).join(', ')} and ${blanks.at(-1)}`;
-      summary.replaceChildren(el('p', { text: `You have not answered ${which}. A blank scores nothing and a guess may score, so have a go. Press "Check my paper" again to check it as it is.` }));
+      // Each question number is a link to that question.
+      const link = (n) => el('a', { href: `#${items[n - 1].q.id}`, text: String(n) });
+      const which = [blanks.length === 1 ? 'question ' : 'questions '];
+      blanks.forEach((n, i) => {
+        if (i > 0) which.push(i === blanks.length - 1 ? ' and ' : ', ');
+        which.push(link(n));
+      });
+      summary.replaceChildren(
+        el('p', {}, 'You have not answered ', ...which, '. A blank scores nothing and a guess may score, so have a go.'),
+        el('p', { text: 'Press "Check my paper" again to check it as it is.' }),
+      );
+      summary.focus();
       return;
     }
     const timerWasUsed = attempt.left !== null || deadline !== null;
@@ -324,6 +373,8 @@ function startPaper(main) {
     summary.focus();
   });
   againBtn.addEventListener('click', () => {
+    // The same plain confirm the book's "Clear my progress" button uses.
+    if (!window.confirm('Clear your answers, marks and time on this paper, and start again?')) return;
     if (deadline !== null) stopTicking();
     attempt = { picks: {}, left: null, checked: false, marks: {}, timeUsed: null };
     confirmBlanks = false;
@@ -331,7 +382,9 @@ function startPaper(main) {
     for (const item of items) {
       item.solution?.classList.remove('open');
       item.result.hidden = true;
-      item.result.textContent = '';
+      item.result.replaceChildren();
+      item.status.hidden = true;
+      item.status.textContent = '';
       item.radios?.forEach((radio) => {
         radio.disabled = false;
         radio.checked = false;
@@ -344,6 +397,8 @@ function startPaper(main) {
     checkBtn.hidden = false;
     againBtn.hidden = true;
     timerStatus.textContent = '';
+    hideBtn.dataset.hidden = '';
+    hideBtn.textContent = 'Hide the clock';
     showTimerAt('new');
     (items[0]?.radios?.[0] ?? startBtn).focus();
   });

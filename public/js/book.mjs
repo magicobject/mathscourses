@@ -243,6 +243,10 @@ export function enhanceQuestion(q, index) {
     rungs.push('Still stuck? Show a friend, or take a photo of the question to show your teacher. Everyone gets stuck, and a person can often unstick you in a minute.');
   }
   let rungsShown = 0;
+  // A practice paper's clue button counts the clues ("Another clue (2 of 3)"); the closing "Still stuck?" rung is not a clue.
+  const isPaperPage = Boolean(q.closest('main[data-book-page="paper"]'));
+  const clueCount = rungs.filter((rung) => !(typeof rung === 'string' && rung.startsWith('Still stuck?'))).length;
+  const firstClueText = isPaperPage && clueCount ? `Give me a clue (1 of ${clueCount})` : 'Give me a clue';
   let wrongCount = 0;
   let usedClue = false;
   let hasSeenSolution = false;
@@ -251,7 +255,7 @@ export function enhanceQuestion(q, index) {
 
   const help = el('div', { class: 'q-help' });
   const hintList = el('ol', { class: 'rungs', 'aria-live': 'polite' });
-  const helpBtn = el('button', { type: 'button', class: 'btn-stuck', text: 'Give me a clue' });
+  const helpBtn = el('button', { type: 'button', class: 'btn-stuck', text: firstClueText });
   help.append(helpBtn, hintList);
 
   function showSolution() {
@@ -281,6 +285,8 @@ export function enhanceQuestion(q, index) {
       helpBtn.textContent = solution && !solved ? 'Show me the answer' : 'No more hints';
       helpBtn.dataset.final = '1';
       if (!solution || solved) helpBtn.disabled = true;
+    } else if (isPaperPage) {
+      helpBtn.textContent = rungsShown < clueCount ? `Another clue (${rungsShown + 1} of ${clueCount})` : 'Still stuck?';
     } else {
       helpBtn.textContent = 'Another clue';
     }
@@ -312,7 +318,7 @@ export function enhanceQuestion(q, index) {
     rungsShown = 0;
     delete helpBtn.dataset.final;
     helpBtn.disabled = false;
-    helpBtn.textContent = 'Give me a clue';
+    helpBtn.textContent = firstClueText;
     q.querySelector('.btn-check[disabled]')?.removeAttribute('disabled');
     resetAnswer();
   });

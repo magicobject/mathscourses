@@ -28,8 +28,9 @@
 //              engine"); the full papers replace them. A placeholder is labelled "short sample" on the hub.
 
 export const PAPER_KINDS = {
-  guided: { name: 'Guided', ladder: 'required', feedback: 'at once' },
-  open: { name: 'Exam conditions', ladder: 'forbidden', feedback: 'when you check the paper' },
+  // name: the chip and the eyebrow; plain: the same in words, at the start of the facts line and the hub's line.
+  guided: { name: 'Guided', plain: 'With clues', ladder: 'required', feedback: 'at once' },
+  open: { name: 'Exam conditions', plain: 'In exam conditions', ladder: 'forbidden', feedback: 'when you check the paper' },
 };
 
 // The body text that names the test a style imitates (never in a title or heading), and the real papers to use (named

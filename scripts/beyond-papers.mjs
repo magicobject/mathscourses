@@ -214,7 +214,7 @@ export function renderPaperPage(paper, body, { kinds, styles, titleOf }) {
     : `<ul class="tick">
         <li>Work as you would in the exam: on paper, with no calculator, no clues and no notes.</li>
         <li>Nothing is marked until you press &ldquo;Check my paper&rdquo; at the end. Then you see your score, the right answers and a full worked solution for every question.</li>
-        <li>The timer is optional. It runs on this device only, you can pause it, and nothing is sent anywhere.</li>
+        <li>The timer is optional. It runs on this device only, you can pause it, and nothing is sent anywhere. Once started, the clock stays at the top of the screen.</li>${paper.style === 'long' ? '\n        <li>You mark your written answers yourself, against the mark scheme that appears when you check: tick each mark you earned.</li>' : ''}
       </ul>`;
   const timer = paper.kind === 'open'
     ? `\n    <div class="paper-timer" data-paper-timer>\n      <h3>Timer (optional)</h3>\n      <p>This paper is meant to take ${plural(paper.minutes, 'minute')}. Start the timer when you are ready, or work without one.</p>\n    </div>`
@@ -230,7 +230,7 @@ export function renderPaperPage(paper, body, { kinds, styles, titleOf }) {
       <span class="eyebrow">Practice paper &middot; ${kind.name}</span>
       <h1>${paper.title}</h1>
       <p class="lead">${paper.summary}</p>
-      <p class="paper-facts">${plural(paper.questions, 'question')} &middot; ${styles[paper.style].name} &middot; about ${plural(paper.minutes, 'minute')}</p>${progress}
+      <p class="paper-facts">${kind.plain} &middot; ${plural(paper.questions, 'question')} &middot; ${styles[paper.style].name} &middot; about ${plural(paper.minutes, 'minute')}</p>${progress}
     </div>
   </div>
 </section>
@@ -265,7 +265,7 @@ export function renderPapersList(papers, { kinds, styles, titleOf }) {
     const needs = paper.needs.map((id) => `<a href="${id}.html">${titleOf(id)}</a>`).join(', ');
     const sample = paper.placeholder ? ' <span class="soon">short sample</span>' : '';
     return `<li><a href="papers/${paper.id}.html">${paper.title}</a> <span class="chip paper-chip">${kinds[paper.kind].name}</span>${sample}<br>
-          <span class="paper-line">${plural(paper.questions, 'question')}, ${styles[paper.style].name}, about ${plural(paper.minutes, 'minute')}. Finish first: ${needs}.</span></li>`;
+          <span class="paper-line">${kinds[paper.kind].plain}: ${plural(paper.questions, 'question')}, ${styles[paper.style].name}, about ${plural(paper.minutes, 'minute')}. Finish first: ${needs}.</span></li>`;
   }).join('\n        ');
   return `<ul class="year-list paper-list" aria-label="Practice papers">\n        ${items}\n      </ul>`;
 }

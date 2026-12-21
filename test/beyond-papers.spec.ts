@@ -29,6 +29,16 @@ test(`${BEYOND_BOOK_PATH}: the hub lists every practice paper in its "Practice p
   const section = page.locator('#practice-papers');
   await expect(section.getByRole('heading', { level: 2, name: 'Practice papers' })).toBeVisible();
   for (const paper of BEYOND_PAPER_DATA) await expect(section.getByRole('link', { name: paper.title, exact: true })).toHaveAttribute('href', `papers/${paper.id}.html`);
+  // The kind is said in words on each paper's line, not only by the chip.
+  await expect(section.locator('.paper-line', { hasText: 'In exam conditions:' })).toHaveCount(BEYOND_PAPER_DATA.filter((p) => p.kind === 'open').length);
+  await expect(section.locator('.paper-line', { hasText: 'With clues:' })).toHaveCount(BEYOND_PAPER_DATA.filter((p) => p.kind === 'guided').length);
+});
+
+test(`${OPEN}: the facts line in the header says the kind of paper, in the header's light text colour (11.73:1 on navy)`, async ({ page }) => {
+  await page.goto(OPEN);
+  const facts = page.locator('.hero .paper-facts');
+  await expect(facts).toHaveText(new RegExp(`^In exam conditions · ${open.questions} questions · multiple choice · about ${open.minutes} minutes$`));
+  expect(await facts.evaluate((node) => getComputedStyle(node).color)).toBe('rgb(217, 224, 234)');
 });
 
 test(`${GUIDED}: lettered options in the written order, a reason for a wrong one, clues that link back, the solution when right`, async ({ page }) => {
@@ -45,7 +55,7 @@ test(`${GUIDED}: lettered options in the written order, a reason for a wrong one
   await expect(q.locator('.q-feedback')).toContainText(/\S/);
   await expect(q.locator('.solution')).toBeHidden();
 
-  await q.getByRole('button', { name: 'Give me a clue' }).click();
+  await q.getByRole('button', { name: /^Give me a clue \(1 of \d\)$/ }).click();
   const back = q.locator('.rungs a.see-course').first();
   await expect(back).toBeVisible();
   const href = await back.getAttribute('href');
@@ -60,6 +70,31 @@ test(`${GUIDED}: lettered options in the written order, a reason for a wrong one
   // The clue's link reaches its page and section (a right answer puts the clues away, so the address is followed).
   await page.goto(new URL(href!, page.url()).href);
   await expect(page.locator(`#${href!.split('#')[1]}`)).toBeVisible();
+});
+
+test(`${GUIDED}: the clue button counts the clues, then offers help from a person, then the answer, then stops`, async ({ page }) => {
+  await page.goto(GUIDED);
+  const q = page.locator('.q').nth(1);
+  // The written clues, then "think it through" (book.mjs adds it to every ladder of two or more), then "Still stuck?".
+  // book.mjs takes the ladder out of the page, so its clues are counted in the page as served.
+  const served = (await (await page.request.get(page.url())).text()).split('<div class="q"')[2];
+  const written = (/<ol class="ladder">([\s\S]*?)<\/ol>/.exec(served)?.[1].match(/<li\b/g) ?? []).length;
+  expect(written).toBeGreaterThan(0);
+  const clues = written > 1 ? written + 1 : written;
+  const button = q.locator('.q-help > button');
+  await expect(button).toHaveText(`Give me a clue (1 of ${clues})`);
+  for (let shown = 1; shown < clues; shown += 1) {
+    await button.click();
+    await expect(button).toHaveText(`Another clue (${shown + 1} of ${clues})`);
+  }
+  await button.click();
+  await expect(button).toHaveText('Still stuck?');
+  await button.click();
+  await expect(q.locator('.rungs li.ask-rung')).toBeVisible();
+  await expect(button).toHaveText('Show me the answer');
+  await button.click();
+  await expect(q.locator('.solution')).toBeVisible();
+  await expect(button).toBeDisabled();
 });
 
 test.describe('an exam-conditions paper', () => {
@@ -89,15 +124,37 @@ test.describe('an exam-conditions paper', () => {
     await qs.nth(1).getByRole('radio').nth(letters[1] === 'A' ? 1 : 0).check();
     await expect(page.locator('.paper-result:visible')).toHaveCount(0);
     const check = page.getByRole('button', { name: 'Check my paper' });
+    // Each fieldset of options is described by its question's words.
+    const described = await qs.nth(0).locator('fieldset').getAttribute('aria-describedby');
+    await expect(qs.nth(0).locator(`.qtext#${described}`)).toHaveCount(1);
     await check.click();
     const summary = page.locator('.paper-summary');
     await expect(summary).toContainText('You have not answered question');
+    await expect(summary).toBeFocused();
+    // The summary takes the focus, so it is not also a live region (it would be read twice).
+    await expect(summary).not.toHaveAttribute('aria-live');
+    await expect(summary).not.toHaveAttribute('role');
+    // Each unanswered question number links to its question.
+    const blankLink = summary.getByRole('link', { name: '3', exact: true });
+    await expect(blankLink).toHaveAttribute('href', '#question-3');
+    await expect(page.locator('#question-3')).toHaveClass(/paper-q/);
     await expect(page.locator('.q .solution').first()).toBeHidden();
     await check.click();
     await expect(summary).toContainText(`You scored 1 out of ${open.questions}`);
     await expect(summary).toBeFocused();
+    await expect(summary).toContainText('made-up sample questions');
+    // Under the score, a link to every question with how it went.
+    const jump = summary.getByRole('list', { name: 'Each question and how it went' });
+    await expect(jump.getByRole('link')).toHaveText(['1 right', '2 wrong', '3 not answered']);
+    await expect(jump.getByRole('link', { name: '2 wrong' })).toHaveAttribute('href', '#question-2');
+    // A word beside each question number, so colour is not the only signal.
+    await expect(qs.nth(0).locator('.paper-q-status')).toHaveText('Right');
+    await expect(qs.nth(1).locator('.paper-q-status')).toHaveText('Wrong');
+    await expect(qs.nth(2).locator('.paper-q-status')).toHaveText('Not answered');
     await expect(qs.nth(0).locator('.paper-result')).toHaveText(`Right: ${letters[0]}.`);
-    await expect(qs.nth(1).locator('.paper-result')).toContainText(`the answer is ${letters[1]}`);
+    await expect(qs.nth(1).locator('.paper-result p').first()).toContainText(`The answer is ${letters[1]}.`);
+    // The slip behind the wrong answer has its own paragraph.
+    await expect(qs.nth(1).locator('.paper-result p.paper-slip')).toContainText(/^How [A-H] happens: \S/);
     await expect(qs.nth(2).locator('.paper-result')).toContainText('Not answered');
     for (let i = 0; i < open.questions; i += 1) await expect(qs.nth(i).locator('.solution')).toBeVisible();
     await expect(qs.nth(0).getByRole('radio').first()).toBeDisabled();
@@ -116,8 +173,14 @@ test.describe('an exam-conditions paper', () => {
     const stored = await page.evaluate(() => Object.keys(window.localStorage).filter((key) => key.includes('paper')));
     expect(stored).toEqual(['mc-beyond-papers-v1']);
 
+    // "Try the paper again" asks first: saying no keeps everything.
+    page.once('dialog', (dialog) => dialog.dismiss());
+    await page.getByRole('button', { name: 'Try the paper again' }).click();
+    await expect(qs.nth(0).locator('.solution')).toBeVisible();
+    page.once('dialog', (dialog) => dialog.accept());
     await page.getByRole('button', { name: 'Try the paper again' }).click();
     await expect(qs.nth(0).locator('.solution')).toBeHidden();
+    await expect(qs.nth(0).locator('.paper-q-status')).toBeHidden();
     await expect(qs.nth(0).getByRole('radio').first()).toBeEnabled();
     expect(await qs.nth(0).getByRole('radio').evaluateAll((radios) => radios.some((r) => (r as HTMLInputElement).checked))).toBe(false);
     await expect(check).toBeVisible();
@@ -145,6 +208,8 @@ test.describe('an exam-conditions paper', () => {
     await expect(page.locator('.paper-timer-status')).toContainText('Paused');
     await page.clock.runFor(30_000);
     await expect(clock).toHaveText(`Time left: ${open.minutes - 2}:59`);
+    // Paused, the bar keeps the clock and offers Carry on beside it.
+    await expect(page.locator('.paper-timer-bar').getByRole('button', { name: 'Carry on with the timer' })).toBeVisible();
 
     await page.getByRole('button', { name: 'Hide the clock' }).click();
     await expect(clock).toBeHidden();
@@ -163,6 +228,27 @@ test.describe('an exam-conditions paper', () => {
     await expect(page.getByRole('button', { name: 'Check my paper' })).toBeEnabled();
   });
 
+  test(`${OPEN}: once started, the clock and Pause stay at the top of a phone screen in a slim bar, in its own row`, async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 667 });
+    await page.goto(OPEN);
+    const bar = page.locator('.paper-timer-bar');
+    await expect(bar).toBeHidden();
+    await page.getByRole('button', { name: `Start the ${open.minutes}-minute timer` }).click();
+    await expect(bar).toBeVisible();
+    await expect(bar.getByRole('timer')).toHaveAttribute('aria-live', 'off');
+    await expect(bar.getByRole('button', { name: 'Pause' })).toBeVisible();
+    // Before scrolling, the bar is a row of its own: it sits above the first question, not on it.
+    const barBox = (await bar.boundingBox())!;
+    expect(barBox.height, 'slim').toBeLessThanOrEqual(60);
+    expect(barBox.y + barBox.height).toBeLessThanOrEqual((await page.locator('.q').first().boundingBox())!.y);
+    // Scrolled to the last question, it is still at the top of the screen.
+    await page.locator('.q').last().scrollIntoViewIfNeeded();
+    await page.locator('.q').last().evaluate((node) => node.scrollIntoView({ block: 'center' }));
+    await expect.poll(async () => (await bar.boundingBox())!.y).toBeLessThanOrEqual(2);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), 'no sideways scroll').toBeLessThanOrEqual(375);
+    expect(await violations(page), 'with the timer bar showing').toEqual([]);
+  });
+
   test(`${OPEN}: a written (long-question) paper in exam conditions shows its mark scheme as tick boxes only once checked`, async ({ page }) => {
     // The proof papers are both multiple choice, so the long-question path is tried on the same page with its questions
     // swapped for a written one (the markup of docs/beyond-papers-authoring.md), served in place of the real page.
@@ -178,6 +264,7 @@ test.describe('an exam-conditions paper', () => {
     await page.goto(OPEN);
     const q = page.locator('.q');
     await expect(q).toHaveCount(1);
+    await expect(q.locator('.paper-q-status')).toBeHidden();
     await expect(q.locator('.paper-on-paper')).toBeVisible();
     await expect(q.locator('.solution')).toBeHidden();
     await page.getByRole('button', { name: 'Check my paper' }).click();
@@ -187,7 +274,27 @@ test.describe('an exam-conditions paper', () => {
     await boxes.first().check();
     await expect(q.locator('.mark-total')).toHaveText('Marks: 1 of 2.');
     await expect(page.locator('.paper-summary')).toContainText('Marks so far: 1 of 2.');
+    await expect(q.locator('.paper-q-status')).toHaveText('Mark it');
     expect(await violations(page)).toEqual([]);
+  });
+
+  test(`${OPEN}: on a paper with both kinds of question, the summary says the score and the marks are counted separately`, async ({ page }) => {
+    const written = `<div class="q" data-qid="paper-sample-4" data-type="show" data-marks="1">
+  <p class="qtext">Show that 91 is not prime.</p>
+  <div class="solution"><p><b>Habit:</b> test small cases.</p><ul class="markscheme"><li>B1 91 = 7 &times; 13</li></ul></div>
+</div>`;
+    await page.route(`**${OPEN}`, async (route) => {
+      const response = await route.fetch();
+      await route.fulfill({ response, body: (await response.text()).replace('<div class="paper-check"', `${written}\n<div class="paper-check"`) });
+    });
+    await page.goto(OPEN);
+    await expect(page.locator('.q')).toHaveCount(open.questions + 1);
+    const check = page.getByRole('button', { name: 'Check my paper' });
+    await check.click();
+    await check.click();
+    const summary = page.locator('.paper-summary');
+    await expect(summary).toContainText('counted separately');
+    await expect(summary.getByRole('link').last()).toHaveText(`${open.questions + 1} mark it`);
   });
 
   test(`${OPEN}?review=1: the reviewer sees every option and solution, with no exam controls`, async ({ page }) => {
