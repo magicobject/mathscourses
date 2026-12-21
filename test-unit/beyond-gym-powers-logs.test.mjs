@@ -46,7 +46,7 @@ const CASES = [
   { raw: 'Solve {m:9^x=27}', key: solve((x) => near(9 ** x, 27))[0], slips: [3] },
   { raw: 'Work out {m:log_4 64}', key: exact(logBase(4, 64)), slips: [64 / 4] },
   { raw: 'Work out {m:log_2 20+', key: exact(logBase(2, 20 * (2 / 5))), slips: [20 * (2 / 5)] },
-  { raw: 'Work out {m:2log_3 12', key: exact(2 * logBase(3, 12) - logBase(3, 16)), slips: [144 / 16] },
+  { raw: 'Work out {m:2*log_3 12', key: exact(2 * logBase(3, 12) - logBase(3, 16)), slips: [144 / 16] },
   { raw: 'Work out {m:log_2 (frac(1, 8))}', key: exact(logBase(2, 1 / 8)), slips: [3] },
   { raw: 'Solve {m:log_5 (x+2)=3}', key: solve((x) => near(logBase(5, x + 2), 3), (x) => x + 2 > 0)[0], slips: [5 ** 3, 5 * 3 + 2] },
   { raw: 'Solve {m:log_x 49=2}', key: BASES.find((b) => near(logBase(b, 49), 2)), slips: [49 * 2] },
