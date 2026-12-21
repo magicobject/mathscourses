@@ -24,7 +24,8 @@ const isFstats = (f) => /^(src\/book\/fstats\/|src\/pages\/courses\/further-stat
 // and Mechanics patterns would claim). docs/further-mechanics-plan.md, section 4.
 const isFmech = (f) => /^(src\/book\/fmech\/|src\/pages\/courses\/further-mechanics\/|scripts\/build-fmech\.mjs$|scripts\/fmech-[a-z-]+\.mjs$|public\/css\/book-fmech\.css$|test\/fmech-|test\/support\/fmech-|test-unit\/fmech|test-unit\/support\/fmech-)/.test(f);
 // Beyond A-level (the STEP and TMUA bridge course): every file and test is prefixed beyond. docs/step-tmua-plan.md, section 6.
-const isBeyond = (f) => /^(src\/book\/beyond\/|src\/pages\/courses\/beyond\/|scripts\/build-beyond\.mjs$|scripts\/beyond-[a-z-]+\.mjs$|public\/css\/book-beyond\.css$|test\/beyond-|test\/support\/beyond-|test-unit\/beyond|test-unit\/support\/beyond-)/.test(f);
+// public/js/beyond-*.mjs (the exam-conditions papers' script) is loaded by the Beyond practice papers only.
+const isBeyond = (f) => /^(src\/book\/beyond\/|src\/pages\/courses\/beyond\/|scripts\/build-beyond\.mjs$|scripts\/beyond-[a-z-]+\.mjs$|public\/css\/book-beyond\.css$|public\/js\/beyond-[a-z-]+\.mjs$|test\/beyond-|test\/support\/beyond-|test-unit\/beyond|test-unit\/support\/beyond-)/.test(f);
 // Big Ideas (src/pages/big-ideas/, tests prefixed big-ideas): its own application, tested with the smoke set only.
 const isBigIdeas = (f) => /^(src\/pages\/big-ideas\/|scripts\/build-big-ideas[a-z-]*\.mjs$|test\/big-ideas|test\/support\/big-ideas-|test-unit\/big-ideas|public\/js\/big-ideas-|public\/css\/big-ideas\.css$)/.test(f);
 // The Mechanics figure library and stylesheet are also used by Further Mechanics, so a change to either is shared.

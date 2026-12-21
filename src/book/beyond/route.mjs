@@ -9,6 +9,7 @@
 // never down to look shorter.
 
 import { TOPICS, PARTS } from './topics.mjs';
+import { PAPERS, PAPER_KINDS, PAPER_STYLES } from './papers.mjs';
 
 /** Hours for one topic, by id. Every topic must be here (test-unit/beyond-route.test.mjs). */
 export const TOPIC_HOURS = Object.freeze({
@@ -55,11 +56,17 @@ export function furtherPureNeedsOfStepTrack() {
 }
 
 /**
- * The practice papers (single source). The papers task adds entries here and nothing else: the route page renders them
- * in the "Practice papers" section, and renders nothing at all while the list is empty.
- * Shape: { title: string, href: string (a page inside this course, e.g. 'paper-hinted-1.html'), note: string, hinted: boolean }
+ * The practice papers on the route page, read from the papers registry (src/book/beyond/papers.mjs, the single source;
+ * docs/beyond-papers-authoring.md): the route page renders them in its "Practice papers" section, and renders nothing at
+ * all while the registry is empty.
+ * Shape: { title: string, href: string (a page inside this course, e.g. 'papers/<id>.html'), note: string, hinted: boolean }
  */
-export const PRACTICE_PAPERS = Object.freeze([]);
+export const PRACTICE_PAPERS = Object.freeze(PAPERS.map((paper) => Object.freeze({
+  title: paper.title,
+  href: `papers/${paper.id}.html`,
+  note: `${PAPER_KINDS[paper.kind].plain}: ${paper.questions} question${paper.questions === 1 ? '' : 's'}, ${PAPER_STYLES[paper.style].name}, about ${paper.minutes} minutes${paper.placeholder ? ' (a short sample)' : ''}.`,
+  hinted: paper.kind === 'guided',
+})));
 
 export const hoursOfTopic = (id) => {
   const hours = TOPIC_HOURS[id];

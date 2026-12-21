@@ -19,13 +19,16 @@ import { containsToken, isMultipleChoice, plainText, questionsOf, squash } from 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const COURSES_FOLDER = join(ROOT, 'src', 'pages', 'courses');
 
-/** Every page source of every course: one html file per topic, plus KS2 and KS3's page.html per mission or unit. */
+/** Every page source of every course: one html file per topic and per practice paper, plus KS2 and KS3's page.html per mission or unit. */
 function everyCoursePage() {
   const pages = new Map();
   for (const course of readdirSync(COURSES_FOLDER).filter((name) => statSync(join(COURSES_FOLDER, name)).isDirectory())) {
     for (const file of readdirSync(join(COURSES_FOLDER, course)).filter((name) => name.endsWith('.html') && name !== 'audio-review.html')) {
       pages.set(`${course}/${file}`, join(COURSES_FOLDER, course, file));
     }
+    // A course's practice papers (the Beyond A-level book's papers/ folder) are course pages too.
+    const papers = join(COURSES_FOLDER, course, 'papers');
+    if (existsSync(papers)) for (const file of readdirSync(papers).filter((name) => name.endsWith('.html'))) pages.set(`${course}/papers/${file}`, join(papers, file));
   }
   for (const { file, path } of coursePageFiles()) if (!pages.has(file) && !file.includes('.html')) pages.set(file, path);
   return [...pages].map(([file, path]) => ({ file, course: file.split('/')[0], html: readFileSync(path, 'utf8') }));

@@ -154,6 +154,7 @@ test('Beyond A-level-only changes run the Beyond A-level specs and nothing else'
     ['src/book/beyond/glossary/habit-read-question.mjs', 'src/book/beyond/topics/habit-read-question.mjs'],
     ['src/pages/courses/beyond/index.html', 'src/pages/courses/beyond/habit-read-question.html'],
     ['scripts/build-beyond.mjs'],
+    ['scripts/beyond-papers.mjs', 'public/js/beyond-paper.mjs', 'src/pages/courses/beyond/papers/habits-open-sample.html', 'src/book/beyond/papers.mjs'],
     ['test/beyond-book.spec.ts', 'test/support/beyond-pages.ts', 'test-unit/beyond.test.mjs', 'test-unit/beyond-habit-read-question.test.mjs'],
   ]) {
     assert.deepEqual(testScopeFor(files), { course: 'beyond', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/beyond-', SMOKE_SPEC] }, files.join(', '));
