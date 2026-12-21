@@ -163,6 +163,19 @@ export const BIG_IDEAS_PAGES = [
     titleContains: 'Square Root of 2',
     headingPattern: 'A number that is not a fraction',
   },
+  {
+    id: 'doubling',
+    idea: 'modelling-chance',
+    ages: '9 to 13',
+    band: 'middle',
+    question: 'A lily that doubles every day fills a pond on day 30. When was it half full?',
+    pictureSvg: '<svg viewBox="0 0 60 60" width="60" height="60" aria-hidden="true" focusable="false"><g fill="#d6f5df" stroke="#1d1b2e" stroke-width="1.5"><rect x="6" y="46" width="8" height="6"/><rect x="17" y="40" width="8" height="12"/><rect x="28" y="30" width="8" height="22"/><rect x="39" y="12" width="8" height="40"/></g></svg>',
+    title: 'Doubling: Why Growth Surprises Us | Maths Courses',
+    description: 'A lily doubles every day and covers a pond on day 30. Find when it was half covered, and see why doubling starts slowly and then explodes.',
+    navLabel: 'Doubling',
+    titleContains: 'Doubling',
+    headingPattern: 'Doubling: why growth surprises us',
+  },
 ];
 
 /** The address of a page of the strand, from the site's root. */
