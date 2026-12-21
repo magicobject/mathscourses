@@ -158,7 +158,7 @@
     <h2>2. Where v dv/dx comes from: the chain rule</h2>
     <p><b>An example first.</b> A particle is moving at 4 metres per second, and at this point its speed goes up by 3 metres per second for every metre it travels. How fast is its speed going up each second? In one second it covers about 4 metres, and each metre adds 3 metres per second to its speed, so each second adds about {m:3*4=12} metres per second. Its acceleration is 12 metres per second squared, not 3. The 3 is the rate of change of velocity <i>per metre</i>, {m:frac(dv, dx)}; the acceleration is the rate <i>per second</i>.</p>
     <div class="key">
-      <p><b>Key idea:</b> by the chain rule, {m:frac(dv, dt)=frac(dv, dx)*frac(dx, dt)}, and {m:frac(dx, dt)=v}, so</p>
+      <p><b>Key idea:</b> by the chain rule, {m:frac(dv, dt)=frac(dv, dx)frac(dx, dt)}, and {m:frac(dx, dt)=v}, so</p>
       <ul class="tick">
         <li>{m:a=v frac(dv, dx)}: (change of velocity per metre) times (metres per second).</li>
         <li>{m:frac(dv, dx)} on its own is <i>not</i> the acceleration. It must be multiplied by {m:v}.</li>
@@ -970,7 +970,7 @@
   <div class="wrap narrow">
     <h2>Why it works</h2>
     <ul class="tick">
-      <li><b>Why the chain rule fits.</b> Acceleration is the rate of change of velocity with time. But velocity also changes as the position changes, and the particle covers {m:v} metres each second. So (change of {m:v} per second) = (change of {m:v} per metre) &times; (metres per second). That is the chain rule, {m:frac(dv, dt)=frac(dv, dx)*frac(dx, dt)}, and since {m:frac(dx, dt)=v} it is {m:v frac(dv, dx)}. The opening example of lesson 2 is this sentence with numbers: 3 per metre times 4 metres each second is 12 per second.</li>
+      <li><b>Why the chain rule fits.</b> Acceleration is the rate of change of velocity with time. But velocity also changes as the position changes, and the particle covers {m:v} metres each second. So (change of {m:v} per second) = (change of {m:v} per metre) &times; (metres per second). That is the chain rule, {m:frac(dv, dt)=frac(dv, dx)frac(dx, dt)}, and since {m:frac(dx, dt)=v} it is {m:v frac(dv, dx)}. The opening example of lesson 2 is this sentence with numbers: 3 per metre times 4 metres each second is 12 per second.</li>
       <li><b>Why the form to choose is the one with your letters.</b> Each form puts two variables into one equation: {m:frac(dv, dt)} links {m:v} with {m:t}, and {m:v frac(dv, dx)} links {m:v} with {m:x}. To integrate, each side must hold one variable only. So the form to choose is the one that contains what you are given and what you want. A third letter, such as {m:x} in {m:frac(dv, dt)=-4x}, has no partner to integrate against, and the method sticks.</li>
       <li><b>Why separating the variables works.</b> {m:frac(dv, dt)=a(v)} says the speed changes by {m:a(v)} each second. Turn it round: each unit of speed takes {m:frac(1, a(v))} seconds. Adding up those times over the change in speed, which is integrating {m:frac(1, a(v))} with respect to {m:v}, gives the total time. In the same way {m:frac(v, a(v))} is the number of metres each unit of speed takes, and adding those up gives the distance.</li>
       <li><b>Why the half appears.</b> {m:v frac(dv, dx)} is the derivative of {m:frac(1, 2)v^2} with respect to {m:x}, so integrating it gives {m:frac(1, 2)v^2}. Multiply by the mass and this is the work-energy principle: {m:frac(1, 2)m v^2} is the kinetic energy, and {m:int() m a dx} is the work done by the force.</li>

@@ -232,7 +232,7 @@
     <div class="worked">
       <h3>Worked example: under a square root</h3>
       <p>A uniform lamina fills the region under {m:y=sqrt(x)} from {m:x=0} to {m:x=4}, in metres. Find {m:bar(x)}.</p>
-      <ol class="steps"><li>The area: {m:int(0, 4) x^(1/2) dx=[frac(2, 3) x^(3/2)]_0^4=frac(2, 3)*8=frac(16, 3)} square metres.</li><li>The moment: {m:int(0, 4) x*x^(1/2) dx=int(0, 4) x^(3/2) dx=[frac(2, 5) x^(5/2)]_0^4=frac(2, 5)*32=frac(64, 5)}.</li><li>{m:bar(x)=frac(64, 5) / frac(16, 3)=frac(64*3, 5*16)=2.4}.</li></ol>
+      <ol class="steps"><li>The area: {m:int(0, 4) x^(1/2) dx=[frac(2, 3) x^(3/2)]_0^4=frac(2, 3)*8=frac(16, 3)} square metres.</li><li>The moment: {m:int(0, 4) xx^(1/2) dx=int(0, 4) x^(3/2) dx=[frac(2, 5) x^(5/2)]_0^4=frac(2, 5)*32=frac(64, 5)}.</li><li>{m:bar(x)=frac(64, 5) / frac(16, 3)=frac(64*3, 5*16)=2.4}.</li></ol>
       <p>{m:bar(x)=2.4} metres. It lies between 2, the middle, and 4, the end, on the taller side.</p>
     </div>
     <div class="worked faded">
@@ -441,7 +441,7 @@
       <p><b>Key idea:</b> between an upper curve {m:y_1} and a lower curve {m:y_2}, a strip has height {m:y_1-y_2} and centre {m:(x, frac(1, 2)(y_1+y_2))}.</p>
       <ul class="tick">
         <li>The area is {m:int (y_1-y_2) dx} and the moment about the y-axis is {m:int x(y_1-y_2) dx}.</li>
-        <li>The moment about the x-axis is the height times the mean of the two heights: {m:(y_1-y_2)*frac(1, 2)(y_1+y_2)=frac(1, 2)(y_1^2-y_2^2)}. So {md:bar(y)=frac(int frac(1, 2)(y_1^2-y_2^2) dx, int (y_1-y_2) dx)}</li>
+        <li>The moment about the x-axis is the height times the mean of the two heights: {m:(y_1-y_2)frac(1, 2)(y_1+y_2)=frac(1, 2)(y_1^2-y_2^2)}. So {md:bar(y)=frac(int frac(1, 2)(y_1^2-y_2^2) dx, int (y_1-y_2) dx)}</li>
         <li>That is a half times the difference of the squares, not a half times the square of the difference.</li>
         <li>The limits are where the two curves meet, unless the question gives others.</li>
       </ul>
@@ -498,7 +498,7 @@
         <li data-why="That leaves out the half: the centre of the strip is at the mean of the two heights, which has a half in it.">{m:y_1^2-y_2^2}</li>
       </ul>
       <ol class="ladder"><li>Multiply the height of the strip by the distance of its centre from the x-axis.</li><li>Use the difference of two squares on the product.</li></ol>
-      <div class="solution"><p>The height times the distance of the centre is {m:(y_1-y_2)*frac(1, 2)(y_1+y_2)=frac(1, 2)(y_1^2-y_2^2)}.</p></div>
+      <div class="solution"><p>The height times the distance of the centre is {m:(y_1-y_2)frac(1, 2)(y_1+y_2)=frac(1, 2)(y_1^2-y_2^2)}.</p></div>
     </div>
   </div>
 </section>
@@ -518,7 +518,7 @@
     <div class="worked">
       <h3>Worked example: the triangle rule in general</h3>
       <p>Show that the centre of mass of the uniform triangular lamina under {m:y=frac(h, b) x} from {m:x=0} to {m:x=b} is one third of the height above the base.</p>
-      <ol class="steps"><li>The area is {m:int(0, b) frac(h, b) x dx=frac(h, b)*frac(b^2, 2)=frac(1, 2) b h}, the area of a triangle, as it should be.</li><li>{m:int(0, b) frac(1, 2)*frac(h^2, b^2) x^2 dx=frac(h^2, 2 b^2)*frac(b^3, 3)=frac(b h^2, 6)}.</li><li>{m:bar(y)=frac(b h^2, 6) / frac(b h, 2)=frac(h, 3)}.</li></ol>
+      <ol class="steps"><li>The area is {m:int(0, b) frac(h, b) x dx=frac(h, b)frac(b^2, 2)=frac(1, 2) b h}, the area of a triangle, as it should be.</li><li>{m:int(0, b) frac(1, 2)*frac(h^2, b^2) x^2 dx=frac(h^2, 2 b^2)frac(b^3, 3)=frac(b h^2, 6)}.</li><li>{m:bar(y)=frac(b h^2, 6) / frac(b h, 2)=frac(h, 3)}.</li></ol>
       <p>{m:bar(y)=frac(1, 3) h} for every triangle of this kind. In the same way {m:bar(x)=frac(2, 3) b}, one third of the way in from the vertical side.</p>
     </div>
     <div class="worked">
@@ -772,7 +772,7 @@
       </ul>
       <div class="solution">
         <p>{m:int(0, 4) x^(5/2) dx=[frac(2, 7) x^(7/2)]_0^4=frac(256, 7)}. {m:bar(x)=frac(256, 7) / 12.8=frac(20, 7)=2.8571}, which is 2.86 metres.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:int x*x^(3/2) dx} with the limits 0 and 4</li><li><b>A1</b> for {m:frac(256, 7)}</li><li><b>A1</b> for 2.86</li></ul>
+        <ul class="markscheme"><li><b>M1</b> for {m:int xx^(3/2) dx} with the limits 0 and 4</li><li><b>A1</b> for {m:frac(256, 7)}</li><li><b>A1</b> for 2.86</li></ul>
       </div>
     </div>
     <div class="q" data-answers="2.5" data-mode="value" data-marks="3">
