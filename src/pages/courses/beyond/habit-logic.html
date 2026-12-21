@@ -4,7 +4,7 @@
     <div>
       <span class="eyebrow">Habits &middot; Part 1</span>
       <h1>Say exactly what is being claimed</h1>
-      <p class="lead">Many wrong answers come from answering a question that was not asked. &ldquo;If it rains, the match is cancelled&rdquo; is not the same claim as &ldquo;if the match is cancelled, it rained&rdquo;. This page trains the habit of writing down exactly what a statement says before you try to prove it, test it or use it: the converse and the contrapositive, the negation of &ldquo;for all&rdquo; and &ldquo;or&rdquo;, and what &ldquo;if and only if&rdquo; asks you to show. Almost every claim here is about whole numbers, so you can test it.</p>
+      <p class="lead">Many wrong answers come from answering a question that was not asked. &ldquo;If it rains, the match is cancelled&rdquo; is not the same claim as &ldquo;if the match is cancelled, it rained&rdquo;. This page trains the habit of writing down exactly what a statement says before you try to prove it, test it or use it: the converse and the contrapositive, the negation of &ldquo;for all&rdquo; and &ldquo;or&rdquo;, and what &ldquo;if and only if&rdquo; asks you to show. Almost every claim here is about whole numbers, so you can test it. The Logic part of the course, starting with <a href="logic-language.html">The language of logic</a>, then teaches the many ways the papers word these statements.</p>
       <p class="where-use"><b>Where you will use this:</b> at the start of every proof question, in the logic questions of the admissions tests, and any time a question says &ldquo;show that&rdquo;, &ldquo;disprove&rdquo; or &ldquo;if and only if&rdquo;.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
@@ -140,13 +140,8 @@
         <li>The negation of &ldquo;A or B&rdquo; is &ldquo;not A and not B&rdquo;.</li>
         <li>The negation of &ldquo;A and B&rdquo; is &ldquo;not A or not B&rdquo;.</li>
         <li>The negation of &ldquo;if P then Q&rdquo; is &ldquo;P and not Q&rdquo;: a counterexample, in one sentence.</li>
+        <li>Negating &ldquo;and&rdquo;, &ldquo;or&rdquo; and the exam wordings is practised in <a href="logic-language.html">The language of logic</a>, section 4.</li>
       </ul>
-    </div>
-    <div class="worked">
-      <h3>Worked example: negating &ldquo;and&rdquo;</h3>
-      <p>How many whole numbers {m:n} from 1 to 20 make &ldquo;{m:n} is even and {m:n>10}&rdquo; false?</p>
-      <ol class="steps"><li>The statement is true for the even numbers above 10: 12, 14, 16, 18, 20. That is 5 numbers.</li><li>It is false for the other {m:20-5=15} numbers. Check with the negation: &ldquo;{m:n} is odd or {m:n<=10}&rdquo;. The odd numbers are 10 numbers, and the evens up to 10 are 5 more, so {m:10+5=15}.</li></ol>
-      <p>The answer is 15. The negation of &ldquo;and&rdquo; is &ldquo;or&rdquo; of the two negations, which gives the same count.</p>
     </div>
     <div class="worked">
       <h3>Worked example: &ldquo;if&hellip; then&rdquo; fails only one way</h3>
@@ -156,9 +151,9 @@
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>How many whole numbers {m:n} from 1 to 30 make &ldquo;{m:n} is a multiple of 3 or a multiple of 5&rdquo; false?</p>
-      <ol class="steps"><li>The negation is &ldquo;not a multiple of 3 <em>and</em> not a multiple of 5&rdquo;. There are 10 multiples of 3 and <span class="blank" data-answers="6">___</span> multiples of 5 up to 30.</li><li>Both 15 and 30 are in both lists, so the number of numbers that are a multiple of 3 or of 5 is {m:10+6-2=}<span class="blank" data-answers="14">___</span>. The number that make the statement false is {m:30-14=16}.</li></ol>
-      <details class="check-line"><summary>Check my answer</summary><p>The multiples counted twice are 15 and 30, so they are taken away once. The numbers for which the statement is false are 16 of the 30.</p></details>
+      <p>Disprove &ldquo;for every positive whole number {m:n}, {m:2^n+1} is prime&rdquo;.</p>
+      <ol class="steps"><li>The negation is &ldquo;for some {m:n}, {m:2^n+1} is not prime&rdquo;, so one value is enough.</li><li>{m:n=1} gives 3 and {m:n=2} gives 5, both prime. {m:n=3} gives <span class="blank" data-answers="9">___</span>, which is not prime.</li><li>So the smallest counterexample is {m:n=} <span class="blank" data-answers="3">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:2^3+1=9=3^2}. One value disproves a &ldquo;for every&rdquo; claim.</p></details>
     </div>
   </div>
 </section>
@@ -173,15 +168,6 @@
         <li data-if="289">That is the value of {m:n^2+n+17} at the smallest counterexample. The question asks for {m:n}.</li>
       </ul>
       <div class="solution"><p>The values for {m:n=1} to 15 are 19, 23, 29, 37, 47, 59, 73, 89, 107, 127, 149, 173, 199, 227 and 257, all prime. For {m:n=16} it is {m:256+16+17=289=17^2}. So the smallest is 16.</p></div>
-    </div>
-    <div class="q" data-answers="30" data-mode="value">
-      <p class="qtext">How many whole numbers {m:n} from 1 to 40 make &ldquo;{m:n} is odd and {m:n>20}&rdquo; false? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>Count how many make it true.</li><li>Subtract from 40.</li></ol>
-      <ul class="wrong">
-        <li data-if="10">That is the number that make the statement <em>true</em>: the odd numbers from 21 to 39. The question asks for false.</li>
-        <li data-if="20">That counts only the numbers up to 20. The statement is also false for the even numbers above 20.</li>
-      </ul>
-      <div class="solution"><p>It is true for 21, 23, &hellip;, 39: 10 numbers. It is false for the other {m:40-10=30}. In words: false when {m:n} is even or {m:n<=20}.</p></div>
     </div>
     <div class="q" data-answers="9" data-mode="value">
       <p class="qtext">For how many primes {m:p} up to 50 is &ldquo;if {m:p} is prime, then {m:p+2} is prime&rdquo; false? Give the answer exactly. Type the number only.</p>
@@ -216,39 +202,39 @@
 
 <section>
   <div class="wrap narrow">
-    <h2>3. Both directions, and when &ldquo;if&rdquo; is empty</h2>
+    <h2>3. &ldquo;If and only if&rdquo;: both directions</h2>
     <p><b>An example first.</b> &ldquo;{m:n} is even if and only if {m:n+1} is odd.&rdquo; This single sentence makes two claims. One: if {m:n} is even then {m:n+1} is odd. Two: if {m:n+1} is odd then {m:n} is even. A statement of the form &ldquo;{term:if-and-only-if|if and only if}&rdquo; is true when P and Q are always true together or false together, and a proof must cover both directions. Here both hold, so the statement is true.</p>
     <div class="key">
       <p><b>Key idea:</b> for &ldquo;if and only if&rdquo;, check the claim and its converse separately.</p>
       <ul class="tick">
-        <li>&ldquo;If and only if&rdquo; is true exactly when P and Q agree for every case: both true or both false.</li>
-        <li>&ldquo;If P then Q&rdquo; is true for every case where P is false, whatever Q is. Such cases are true for an empty reason, and they count.</li>
-        <li>To count the cases where &ldquo;if P then Q&rdquo; is true, count the cases where P is false, and add those where P and Q are both true.</li>
+        <li>&ldquo;P if and only if Q&rdquo; means: if P then Q, and if Q then P.</li>
+        <li>A proof needs both directions. One counterexample to either direction makes the whole statement false.</li>
+        <li>&ldquo;If P then Q&rdquo; makes no claim about a case where P is false, so such a case never disproves it.</li>
       </ul>
     </div>
     <div class="worked">
-      <h3>Worked example: counting where an &ldquo;if&rdquo; is true</h3>
-      <p>For how many whole numbers {m:n} from 1 to 30 is &ldquo;if {m:n} is a multiple of 3, then {m:n} is even&rdquo; true?</p>
-      <ol class="steps"><li>It is true when {m:n} is not a multiple of 3 (P false): {m:30-10=20} numbers.</li><li>It is also true when {m:n} is a multiple of 3 and even, so a multiple of 6: 6, 12, 18, 24, 30, which is 5 numbers.</li></ol>
-      <p>The statement is true for {m:20+5=25} numbers. It is false for the 5 odd multiples of 3: 3, 9, 15, 21, 27.</p>
+      <h3>Worked example: both directions hold</h3>
+      <p>Is &ldquo;{m:n} is a multiple of 10 if and only if {m:n} is a multiple of 2 and of 5&rdquo; true, for whole numbers {m:n}?</p>
+      <ol class="steps"><li>If {m:n=10k}, then {m:n=2(5k)} and {m:n=5(2k)}. So a multiple of 10 is a multiple of 2 and of 5.</li><li>If {m:n} is a multiple of 2 and of 5, then 5 divides {m:n=2m}, and 5 does not divide 2, so 5 divides {m:m}: {m:n=2*5j=10j}.</li></ol>
+      <p>Both directions hold, so the statement is true.</p>
     </div>
     <div class="worked">
-      <h3>Worked example: agreement</h3>
-      <p>For how many whole numbers {m:n} from 1 to 30 is &ldquo;{m:n} is a multiple of 2 if and only if {m:n} is a multiple of 3&rdquo; true?</p>
-      <ol class="steps"><li>Both true: multiples of 6, which is 5 numbers. Both false: not a multiple of 2 and not of 3. There are {m:30-(15+10-5)=10} such numbers.</li><li>The statement is true for {m:5+10=15} numbers.</li></ol>
-      <p>The answer is 15. The 15 numbers where P and Q disagree are the counterexamples to one direction or the other.</p>
+      <h3>Worked example: one direction fails</h3>
+      <p>Is &ldquo;{m:n^2} is a multiple of 4 if and only if {m:n} is a multiple of 4&rdquo; true, for whole numbers {m:n}?</p>
+      <ol class="steps"><li>If {m:n=4k}, then {m:n^2=16k^2}, a multiple of 4. That direction holds.</li><li>The other direction: {m:n=2} has {m:n^2=4}, a multiple of 4, but 2 is not a multiple of 4.</li></ol>
+      <p>False: {m:n=2} is a counterexample to one direction, which is enough.</p>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>For how many whole numbers {m:n} from 1 to 40 is &ldquo;if {m:n} is a multiple of 5, then {m:n} is odd&rdquo; true?</p>
-      <ol class="steps"><li>It is true when {m:n} is not a multiple of 5: {m:40-8=}<span class="blank" data-answers="32">___</span> numbers.</li><li>It is also true for the odd multiples of 5: 5, 15, 25, 35, which is <span class="blank" data-answers="4">___</span> numbers. In total <span class="blank" data-answers="36">___</span>.</li></ol>
-      <details class="check-line"><summary>Check my answer</summary><p>It is false for the even multiples of 5: 10, 20, 30, 40. So it is true for {m:40-4=36} numbers.</p></details>
+      <p>Is &ldquo;{m:n} is a multiple of 4 if and only if {m:n} is even&rdquo; true, for positive whole numbers {m:n}?</p>
+      <ol class="steps"><li>If {m:n} is a multiple of 4 then {m:n} is even. That direction holds.</li><li>The smallest positive even number that is not a multiple of 4 is <span class="blank" data-answers="2">___</span>, so the other direction fails.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>2 is even and not a multiple of 4. The statement is false, though one direction of it is true.</p></details>
     </div>
   </div>
 </section>
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: both directions, and when &ldquo;if&rdquo; is empty</h2>
+    <h2>Check your knowledge: both directions</h2>
     <div class="q" data-answers="2" data-mode="value">
       <p class="qtext">For how many of these four statements (about integers {m:n}, which may be negative, zero or positive) is the converse also true? (i) If {m:n} is a multiple of 10, then {m:n} is a multiple of 5. (ii) If {m:n} is even, then {m:n+1} is odd. (iii) If {m:n>3}, then {m:n^2>9}. (iv) If {m:n} is a multiple of 6, then {m:n} is a multiple of 2 and of 3. Give the answer exactly. Type the number only.</p>
       <ol class="ladder"><li>Write each converse and look for a counterexample.</li><li>Try {m:n=5} for (i), and a negative {m:n} for (iii).</li></ol>
@@ -258,32 +244,16 @@
       </ul>
       <div class="solution"><p>The converse of (i) is false ({m:n=5}). The converse of (ii) is true. The converse of (iii) is false ({m:n=-4}). The converse of (iv) is true. So 2.</p></div>
     </div>
-    <div class="q" data-answers="83" data-mode="value">
-      <p class="qtext">For how many whole numbers {m:n} from 1 to 100 is &ldquo;{m:n} is a multiple of 6 if and only if {m:n} is a multiple of 9&rdquo; true? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>Count where both are true, and where both are false.</li><li>Both true means a multiple of 18.</li></ol>
-      <ul class="wrong">
-        <li data-if="5">That counts only the cases where both are true. The statement is also true where both are false.</li>
-        <li data-if="78">That counts only the cases where both are false. The cases where both are true count as well.</li>
+    <div class="q" data-type="mc">
+      <p class="qtext">To prove &ldquo;P if and only if Q&rdquo;, what must you show?</p>
+      <ul class="options">
+        <li data-correct>If P then Q, and if Q then P</li>
+        <li data-why="That is one direction only; the converse needs its own proof.">If P then Q</li>
+        <li data-why="The contrapositive says the same as &lsquo;if P then Q&rsquo;, so this is still one direction only.">If P then Q, and if not Q then not P</li>
+        <li data-why="Examples where both hold do not show they always agree.">One case where P and Q are both true</li>
       </ul>
-      <div class="solution"><p>Both true: multiples of 18, which is 5. Multiples of 6: 16. Multiples of 9: 11. Multiples of either: {m:16+11-5=22}. Both false: {m:100-22=78}. The total is {m:5+78=83}.</p></div>
-    </div>
-    <div class="q" data-answers="44" data-mode="value">
-      <p class="qtext">For how many whole numbers {m:n} from 1 to 50 is &ldquo;if {m:n} is a multiple of 4, then {m:n} is a multiple of 8&rdquo; true? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>Count the numbers that are not multiples of 4. The statement is true for those.</li><li>Then add the multiples of 8.</li></ol>
-      <ul class="wrong">
-        <li data-if="6">That counts only the multiples of 8. The statement is also true for numbers that are not multiples of 4.</li>
-        <li data-if="38">That counts only the numbers that are not multiples of 4. The statement is also true for the multiples of 8.</li>
-      </ul>
-      <div class="solution"><p>There are 12 multiples of 4 up to 50, so 38 numbers that are not. Six numbers (8, 16, &hellip;, 48) are multiples of 8. The statement is true for {m:38+6=44}.</p></div>
-    </div>
-    <div class="q" data-answers="27" data-mode="value">
-      <p class="qtext">How many whole numbers {m:n} from 1 to 40 make &ldquo;{m:n} is even or {m:n} is a multiple of 3&rdquo; true? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>Count the evens and the multiples of 3.</li><li>Numbers in both lists were counted twice.</li></ol>
-      <ul class="wrong">
-        <li data-if="33">That is {m:20+13}, which counts the multiples of 6 twice.</li>
-        <li data-if="6">That is the number of multiples of 6, the numbers that are in both lists.</li>
-      </ul>
-      <div class="solution"><p>There are 20 even numbers, 13 multiples of 3 and 6 multiples of 6 (in both). So {m:20+13-6=27}.</p></div>
+      <ol class="ladder"><li>&ldquo;If and only if&rdquo; makes two claims. Which are they?</li></ol>
+      <div class="solution"><p>Both directions: if P then Q, and if Q then P. (Proving &ldquo;if not P then not Q&rdquo; would do for the second, since it is the contrapositive of &ldquo;if Q then P&rdquo;.)</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">The statement &ldquo;if {m:n} is a multiple of 8, then {m:n} is a multiple of 4&rdquo; is true. What does that tell you about its converse, &ldquo;if {m:n} is a multiple of 4, then {m:n} is a multiple of 8&rdquo;?</p>
@@ -393,15 +363,6 @@
       </ul>
       <div class="solution"><p>The values {m:6p+1} for {m:p=2}, 3, 5, 7, 11, 13, 17 are 13, 19, 31, 43, 67, 79, 103, all prime. For {m:p=19} it is {m:115=5*23}. So {m:p=19}.</p></div>
     </div>
-    <div class="q" data-answers="38" data-mode="value">
-      <p class="qtext">For how many whole numbers {m:n} from 1 to 40 is &ldquo;if {m:n} is odd, then {m:n} is not a multiple of 9&rdquo; true? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>When is it false? You need {m:n} odd and a multiple of 9.</li><li>Subtract from 40.</li></ol>
-      <ul class="wrong">
-        <li data-if="2">That is the number of cases where it is <em>false</em> (9 and 27). The question asks how many are true.</li>
-        <li data-if="20">That counts only the even numbers. The statement is also true for the odd numbers that are not multiples of 9.</li>
-      </ul>
-      <div class="solution"><p>It is false exactly for the odd multiples of 9 up to 40: 9 and 27. So it is true for {m:40-2=38}.</p></div>
-    </div>
   </div>
 </section>
 
@@ -444,28 +405,21 @@
       </div>
     </div>
     <h3>Question 2 (4 marks)</h3>
-    <div class="q" data-answers="42" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(a)</b> [2 marks] For how many whole numbers {m:n} from 1 to 50 is &ldquo;if {m:n} is a multiple of 3, then {m:n} is odd&rdquo; true? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>When is it false?</li><li>Count the even multiples of 3.</li></ol>
-      <ul class="wrong">
-        <li data-if="8">That is the number of cases where it is <em>false</em>: the even multiples of 3. The question asks how many are true.</li>
-        <li data-if="34">That is the number of numbers that are not multiples of 3. The odd multiples of 3 also make the statement true.</li>
-      </ul>
+    <p>Consider the statement T: &ldquo;{m:n^2} is odd if and only if {m:n} is odd&rdquo;, for whole numbers {m:n}.</p>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(a)</b> [2 marks] Prove that if {m:n} is odd then {m:n^2} is odd. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Write an odd number as {m:2k+1}.</li><li>Square it and write the result as 2 times something, plus 1.</li></ol>
       <div class="solution">
-        <p>It is false exactly for the even multiples of 3: 6, 12, &hellip;, 48, which is 8 numbers. So it is true for {m:50-8=42}.</p>
-        <ul class="markscheme"><li><b>M1</b> for counting the cases where it is false, or {m:34+8}</li><li><b>A1</b> for 42</li></ul>
+        <p>If {m:n=2k+1} then {m:n^2=4k^2+4k+1=2(2k^2+2k)+1}, which is odd.</p>
+        <ul class="markscheme"><li><b>M1</b> for writing {m:n=2k+1} and squaring</li><li><b>A1</b> for {m:2(2k^2+2k)+1}, or equivalent, with the conclusion</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="25" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(b)</b> [2 marks] For how many whole numbers {m:n} from 1 to 50 is &ldquo;{m:n} is a multiple of 5 if and only if {m:n} is odd&rdquo; true? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>Count where both are true, and where both are false.</li><li>Both false means not a multiple of 5 and even.</li></ol>
-      <ul class="wrong">
-        <li data-if="5">That counts only the cases where both are true: the odd multiples of 5.</li>
-        <li data-if="20">That counts only the cases where both are false: the even numbers that are not multiples of 5.</li>
-      </ul>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(b)</b> [2 marks] Prove the other direction, that if {m:n^2} is odd then {m:n} is odd, by proving its contrapositive. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>The contrapositive of &ldquo;if {m:n^2} is odd then {m:n} is odd&rdquo; is &ldquo;if {m:n} is even then {m:n^2} is even&rdquo;.</li><li>Write an even number as {m:2k}.</li></ol>
       <div class="solution">
-        <p>Both true: odd multiples of 5, which is 5 numbers. Both false: even and not a multiple of 5. There are 25 even numbers up to 50 and 5 of them are multiples of 5, so {m:25-5=20} numbers. The total is {m:5+20=25}.</p>
-        <ul class="markscheme"><li><b>M1</b> for counting both cases (both true, both false)</li><li><b>A1</b> for 25</li></ul>
+        <p>The contrapositive is &ldquo;if {m:n} is even then {m:n^2} is even&rdquo;. If {m:n=2k} then {m:n^2=4k^2=2(2k^2)}, which is even. The contrapositive says the same as the direction asked for, so that direction holds, and with (a), T is true.</p>
+        <ul class="markscheme"><li><b>B1</b> for the contrapositive stated correctly</li><li><b>B1</b> for {m:n^2=2(2k^2)}, or equivalent, with the conclusion</li></ul>
       </div>
     </div>
   </div>
@@ -501,10 +455,10 @@
       <li><label><input type="checkbox"> find a counterexample, and check that it satisfies P and not Q</label></li>
       <li><label><input type="checkbox"> negate a statement with &ldquo;for all&rdquo;, &ldquo;and&rdquo; or &ldquo;or&rdquo;</label></li>
       <li><label><input type="checkbox"> say what &ldquo;if and only if&rdquo; asks me to show, and check both directions</label></li>
-      <li><label><input type="checkbox"> count the cases where an &ldquo;if&rdquo; statement is true, including those where P is false</label></li>
     </ul>
     <p class="muted">Come back in a week and tick again, without looking.</p>
     {unlocks}
+    <p class="next-topic"><b>Next:</b> <a href="habit-write-up.html">Write it up so a stranger can follow</a></p>
     <p><a class="btn btn-navy" href="index.html#pyramid">Back to the map</a></p>
   </div>
 </section>

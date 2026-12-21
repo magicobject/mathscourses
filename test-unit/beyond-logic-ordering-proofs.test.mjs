@@ -1,173 +1,179 @@
 // Checks for the Beyond A-level "Putting the lines of a proof in order" page (src/pages/courses/beyond/logic-ordering-proofs.html)
 // that a general test cannot make:
-//  - every typed answer key, every wrong-answer value and every faded blank is worked out again HERE: valid orders are counted
-//    by trying every permutation of the lines; lines-before counts follow the dependencies; induction values are summed directly;
-//  - every wrong-answer value is a named slip this file computes, and is not also the key;
-//  - every typed question on the page is covered by a case below (a new question fails until it is added);
-//  - the numbers printed in worked examples and solutions are recomputed;
-//  - a mark scheme has as many marks as its question, and ends on the key;
-//  - every multiple-choice question has exactly one right option and a reason for each wrong one.
+//  - every ordering question is listed below with the lines each line uses, and every option is checked HERE against
+//    those needs: exactly the options the page marks right put every line after the lines it uses;
+//  - the algebra in each proof (the induction steps, the missing lines, the base cases) is recomputed;
+//  - the page has the parts every logic page needs.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import {
+  readBeyondPage, parseQuestions, checkCases, checkEveryQuestion, checkExamStyle, checkLogicPageParts,
+  range, isEven,
+} from './support/beyond-logic-checks.mjs';
 
-const SOURCE = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'beyond', 'logic-ordering-proofs.html'), 'utf8');
-const plain = (html) => html.replace(/<[^>]+>/g, ' ').replace(/\{md?:[^{}]*\}/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').trim();
-const questions = SOURCE.split(/(?=<div class="q[" ])/).slice(1).map((block) => {
-  const opening = block.slice(0, block.indexOf('>') + 1);
-  const raw = /<p class="qtext">([\s\S]*?)<\/p>/.exec(block)?.[1] ?? '';
-  return {
-    block,
-    raw,
-    text: plain(raw),
-    answers: /data-answers="([^"]*)"/.exec(opening)?.[1],
-    type: /data-type="([^"]*)"/.exec(opening)?.[1],
-    marks: Number(/data-marks="(\d+)"/.exec(opening)?.[1] ?? 0),
-    wrong: [...block.matchAll(/<li data-if="([^"]*)"/g)].flatMap((m) => m[1].split(';')),
-  };
-});
+const SOURCE = readBeyondPage('logic-ordering-proofs');
+const QUESTIONS = parseQuestions(SOURCE).filter((q) => q.type === 'mc');
 
-const near = (a, b) => Math.abs(a - b) < 1e-9;
-const range = (low, high) => Array.from({ length: high - low + 1 }, (_, i) => low + i);
-const permutations = (items) => (items.length <= 1 ? [items] : items.flatMap((item, i) => permutations([...items.slice(0, i), ...items.slice(i + 1)]).map((rest) => [item, ...rest])));
-// deps: an object mapping a line to the lines it uses, e.g. { B: ['A'] }
-const validOrders = (lines, deps) => permutations(lines).filter((order) => lines.every((line) => (deps[line] || []).every((used) => order.indexOf(used) < order.indexOf(line)))).length;
-const ancestors = (line, deps, seen = new Set()) => { for (const used of deps[line] || []) { if (!seen.has(used)) { seen.add(used); ancestors(used, deps, seen); } } return seen; };
-const linesBefore = (line, deps) => ancestors(line, deps).size;
-const sumTo = (n, term) => range(1, n).reduce((total, r) => total + term(r), 0);
+/** True when every line in the order comes after every line it uses, and every line appears once. */
+function isValidOrder(order, needs) {
+  if (order.length !== Object.keys(needs).length || new Set(order).size !== order.length) return false;
+  return order.every((line, index) => needs[line].every((used) => order.indexOf(used) !== -1 && order.indexOf(used) < index));
+}
+/** The orders printed as options of the question, as arrays of labels. */
+function orderOptions(raw) {
+  const question = QUESTIONS.find((q) => q.raw.includes(raw));
+  assert.ok(question, `a question matching "${raw}"`);
+  return question.options.map((option) => ({ isCorrect: option.isCorrect, order: option.text.replace(/^[A-H] /, '').split(', ') }));
+}
+/** Every option the page marks right is a valid order, and every other option is not. */
+function checkOrders(raw, needs) {
+  for (const { isCorrect, order } of orderOptions(raw)) assert.equal(isValidOrder(order, needs), isCorrect, `${raw}: ${order.join(', ')}`);
+}
+const factorial = (n) => (n <= 1 ? 1 : n * factorial(n - 1));
+
+// What each line uses, for every jumbled proof on the page.
+const NEEDS = {
+  oddSquare: { Q: [], P: ['Q'], R: ['Q'], S: ['P', 'R'] }, // section 1 example
+  nSquaredPlusN: { P: [], R: [], Q: ['P', 'R'] },
+  fourPower: { Q: [], R: [], P: ['R'], S: ['P', 'Q'] },
+  primes: { Q: [], P: ['Q'], R: ['P'], S: ['R'] },
+  pythagoras: { R: [], P: ['R'], S: ['P'], Q: [], T: ['S', 'Q'] },
+  productSum: { P: [], Q: [], R: ['Q'], S: ['R'], T: ['S', 'P'] },
+  differenceOfSquares: { P: [], Q: ['P'], R: ['Q'], S: ['P'], T: ['R', 'S'] },
+  noRoots: { A: [], B: [], C: ['A', 'B'], D: ['C'] },
+  oddSquares: { A: [], B: ['A'], C: ['A'], D: ['B', 'C'] },
+  consecutive: { A: [], B: ['A'], C: ['B'] },
+};
 
 const CASES = [
-  { raw: 'sum of the first four odd numbers', key: sumTo(4, (r) => 2 * r - 1), slips: [7] },
-  { raw: 'when {m:n=3}? Give', key: 2 ** 4 - 2 ** 3, slips: [2 ** 4] },
-  { raw: 'B, C and D each use A. E uses B, C and D', key: validOrders(['A', 'B', 'C', 'D', 'E'], { B: ['A'], C: ['A'], D: ['A'], E: ['B', 'C', 'D'] }), slips: [3, 24] },
-  { raw: 'A, B and C use nothing. D uses A and B', key: linesBefore('F', { D: ['A', 'B'], E: ['C'], F: ['D', 'E'] }), slips: [2, 6] },
-  { raw: 'A and B use nothing. C uses A and B. D uses C', key: validOrders(['A', 'B', 'C', 'D'], { C: ['A', 'B'], D: ['C'] }), slips: [1, 12] },
-  { raw: 'E uses D. F uses A. How many valid orders', key: validOrders(['A', 'B', 'C', 'D', 'E', 'F'], { B: ['A'], C: ['A'], D: ['B', 'C'], E: ['D'], F: ['A'] }), slips: [2, 5] },
-  { raw: 'sum of the first three squares is', key: sumTo(3, (r) => r * r), slips: [9, 36] },
-  { raw: 'sum of three squares to the sum of four', key: 4 * 4, slips: [9] },
-  { raw: 'find {m:5^(k+1)-1} using this line', key: 5 * (5 ** 3 - 1) + 4, slips: [620, 125] },
-  { raw: 'smallest {m:n} of 2 or more for which', key: range(2, 40).find((n) => 2 ** n > n * n), slips: [3, 4] },
-  { raw: 'C is a known fact that uses nothing. D (the contradiction)', key: validOrders(['A', 'B', 'C', 'D', 'E'], { B: ['A'], D: ['B', 'C'], E: ['D'] }), slips: [1, 4] },
-  { raw: 'Take {m:k=4}. What is {m:n^2+n}?', key: (2 * 4 + 1) ** 2 + (2 * 4 + 1), slips: [81] },
-  { raw: 'suppose the list is 2, 3, 5 and 7', key: 2 * 3 * 5 * 7 + 1, slips: [210] },
-  { raw: 'D and F are known facts', key: validOrders(['A', 'B', 'C', 'D', 'E', 'F'], { B: ['A'], C: ['B'], E: ['C', 'D', 'F'] }), slips: [10, 120] },
-  { raw: 'How many lines must be checked to justify F', key: linesBefore('F', { F: ['A', 'C', 'E'], E: ['C'], C: ['A'] }) + 1, slips: [3, 6] },
-  { raw: 'A uses nothing. B uses A. C uses A. D uses B and C. E uses A.', key: validOrders(['A', 'B', 'C', 'D', 'E'], { B: ['A'], C: ['A'], D: ['B', 'C'], E: ['A'] }), slips: [2, 4] },
-  { raw: 'sum of the first three terms is', key: sumTo(3, (r) => r * (r + 1)), slips: [12, 60] },
-  { raw: 'C uses A. D uses C. E uses B. F uses D. How many lines', key: linesBefore('F', { C: ['A'], D: ['C'], E: ['B'], F: ['D'] }), slips: [1, 5] },
-  { raw: 'A uses nothing. B uses A. C uses A. D uses B. E uses C. F uses D and E', key: validOrders(['A', 'B', 'C', 'D', 'E', 'F'], { B: ['A'], C: ['A'], D: ['B'], E: ['C'], F: ['D', 'E'] }), slips: [12, 24] },
-  { raw: 'What does the formula give at', key: (4 ** 2 * 5 ** 2) / 4, slips: [64, 36] },
-  { raw: 'find {m:7^(k+1)-1} using this line', key: 7 * (7 ** 2 - 1) + 6, slips: [336, 48] },
-  { raw: 'smallest {m:n} above 3', key: range(4, 40).find((n) => 3 ** n > n ** 3), slips: [3, 5] },
+  { raw: 'A proof that the sum of two odd numbers is even has four lines', correct: 'Let the numbers be 2a+1 and 2b+1' },
+  // Section 1
+  { raw: '{m:n^2+n+1} is odd for every integer {m:n}. P:', correct: 'P, R, Q',
+    check: () => {
+      checkOrders('{m:n^2+n+1} is odd for every integer {m:n}. P:', NEEDS.nSquaredPlusN);
+      assert.ok(range(-200, 200).every((n) => !isEven(n * n + n + 1) && isEven(n * (n + 1))));
+    } },
+  { raw: '{m:x^2-6x+10>0} for every real', correct: 'C',
+    check: () => {
+      assert.ok(range(-100, 100).every((i) => { const x = i / 10; return Math.abs(x * x - 6 * x + 10 - ((x - 3) ** 2 + 1)) < 1e-9; }));
+      assert.equal(3 * 3 - 18 + 10, 1);
+    } },
+  { raw: 'We prove the contrapositive', correct: 'n^2=4k^2+4k+1=2(2k^2+2k)+1',
+    check: () => {
+      assert.ok(range(-100, 100).every((k) => (2 * k + 1) ** 2 === 2 * (2 * k * k + 2 * k) + 1));
+      assert.ok(range(1, 100).some((k) => (2 * k + 1) ** 2 !== 4 * k * k + 1));
+    } },
+  // Section 2
+  { raw: '{m:4^n-1} is a multiple of 3', correct: 'Q, R, P, S',
+    check: () => {
+      checkOrders('{m:4^n-1} is a multiple of 3', NEEDS.fourPower);
+      assert.ok(range(0, 15).every((k) => 4 ** (k + 1) - 1 === 4 * (4 ** k - 1) + 3));
+      assert.ok(range(1, 15).every((n) => (4 ** n - 1) % 3 === 0));
+    } },
+  { raw: 'all horses in any group are the same colour', correct: 'k=1' },
+  { raw: '{m:n!>2^n}', correct: 'n=4, since 24>16',
+    check: () => {
+      assert.deepEqual(range(1, 4).map((n) => factorial(n) > 2 ** n), [false, false, false, true]);
+      assert.ok(range(4, 20).every((n) => factorial(n) > 2 ** n));
+      assert.ok(range(4, 20).every((k) => k + 1 > 2)); // the step uses k + 1 > 2
+    } },
+  // Section 3
+  { raw: 'there are infinitely many primes', correct: 'Q, P, R, S',
+    check: () => checkOrders('there are infinitely many primes', NEEDS.primes) },
+  { raw: 'which line does &ldquo;so {m:p} is even&rdquo; use directly', correct: 'p^2=2q^2' },
+  // Flip it
+  { raw: 'if {m:a} and {m:b} are odd then {m:a^2+b^2} is even', correct: 'B and C',
+    check: () => {
+      const swaps = [['B', 'C'], ['A', 'B'], ['C', 'D'], ['A', 'D']];
+      const base = ['A', 'B', 'C', 'D'];
+      const isSwapValid = ([first, second]) => isValidOrder(base.map((l) => (l === first ? second : l === second ? first : l)), NEEDS.oddSquares);
+      assert.deepEqual(swaps.map(isSwapValid), [true, false, false, false]);
+      assert.ok(range(-20, 20).every((j) => range(-20, 20).every((k) => (2 * j + 1) ** 2 + (2 * k + 1) ** 2 === 2 * (2 * j * j + 2 * j + 2 * k * k + 2 * k + 1))));
+    } },
+  { raw: 'which line could be moved to the very start', correct: 'The base case' },
+  // Spot the mistake
+  { raw: 'Gil&rsquo;s induction step', correct: 'The step goes the wrong way' },
+  { raw: 'Hana writes the proof', correct: 'The conclusion uses the fact',
+    check: () => { assert.equal(isValidOrder(['Q', 'P', 'S', 'R'], NEEDS.oddSquare), false); } },
+  { raw: 'Ivan says', correct: 'Without a base case' },
+  // Mixed review
+  { raw: 'no integer {m:n} with {m:n^2=4n+2}', correct: 'Suppose there is an integer n with n^2=4n+2',
+    check: () => assert.deepEqual(range(-1000, 1000).filter((n) => n * n === 4 * n + 2), []) },
+  { raw: 'a product of three consecutive integers is a multiple of 3', correct: 'The order A, B, C is correct, and no other order is',
+    check: () => {
+      const all = [['A', 'B', 'C'], ['A', 'C', 'B'], ['B', 'A', 'C'], ['B', 'C', 'A'], ['C', 'A', 'B'], ['C', 'B', 'A']];
+      assert.deepEqual(all.filter((order) => isValidOrder(order, NEEDS.consecutive)), [['A', 'B', 'C']]);
+      assert.ok(range(-100, 100).every((n) => (n * (n + 1) * (n + 2)) % 3 === 0));
+    } },
+  // Exam style
+  { raw: '{m:1*2+2*3+"..."+n(n+1)', correct: 'A P, Q, R, S, T',
+    check: () => {
+      checkOrders('{m:1*2+2*3+"..."+n(n+1)', NEEDS.productSum);
+      assert.ok(range(1, 40).every((n) => range(1, n).reduce((sum, i) => sum + i * (i + 1), 0) === (n * (n + 1) * (n + 2)) / 3));
+      assert.ok(range(1, 40).every((k) => (k * (k + 1) * (k + 2)) / 3 + (k + 1) * (k + 2) === ((k + 1) * (k + 2) * (k + 3)) / 3));
+    } },
+  { raw: 'is not a multiple of 3 then {m:n^2-1} is a multiple of 3', correct: 'A If n=3k+1',
+    check: () => {
+      assert.ok(range(-50, 50).every((k) => (3 * k + 1) ** 2 - 1 === 9 * k * k + 6 * k && 9 * k * k + 6 * k === 3 * (3 * k * k + 2 * k)));
+      assert.ok(range(-50, 50).some((k) => 9 * k * k + 6 * k !== 3 * (3 * k * k + 2 * k + 1)));
+      assert.ok(range(-50, 50).every((k) => (3 * k + 2) ** 2 - 1 === 3 * (3 * k * k + 4 * k + 1)));
+    } },
+  { raw: '{m:n^2>=2n} for every integer {m:n>=2}', correct: 'F I and III only',
+    check: () => {
+      assert.ok(range(2, 200).every((n) => n * n >= 2 * n)); assert.equal(1 >= 2, false);
+      assert.ok(range(1, 200).every((k) => 2 * k + 1 >= 2));
+    } },
+  { raw: 'no positive integers {m:m} and {m:n} with {m:m^2-n^2=1}', correct: 'D P, R, Q, S, T',
+    check: () => {
+      const options = orderOptions('no positive integers {m:m} and {m:n} with {m:m^2-n^2=1}').slice(0, 4);
+      assert.deepEqual(options.map(({ order }) => isValidOrder(order, NEEDS.differenceOfSquares)), [true, true, true, false]);
+      assert.ok(range(1, 100).every((m) => range(1, 100).every((n) => m * m - n * n !== 1)));
+    } },
+  { raw: '{m:u_1=1}, {m:u_2=3}', correct: 'E I and II only',
+    check: () => {
+      const u = [undefined, 1, 3];
+      for (let n = 2; n < 40; n += 1) u[n + 1] = u[n] + 2 * u[n - 1];
+      assert.ok(range(1, 40).every((n) => u[n] < 2 ** n));
+      assert.ok(range(1, 40).every((n) => u[n] === (2 ** (n + 1) + (-1) ** n) / 3));
+      assert.ok(range(2, 40).every((k) => 2 ** k + 2 * 2 ** (k - 1) === 2 ** (k + 1)));
+    } },
 ];
-const typed = questions.filter((q) => q.answers !== undefined);
-function questionFor(spec) {
-  const found = typed.filter((q) => q.raw.includes(spec.raw));
-  assert.equal(found.length, 1, `exactly one typed question matches "${spec.raw.slice(0, 50)}", found ${found.length}`);
-  return found[0];
-}
 
-test('every typed question is covered by exactly one case, and every case finds a question', () => {
-  const matched = CASES.map(questionFor);
-  assert.equal(new Set(matched).size, CASES.length);
-  assert.deepEqual(typed.filter((q) => !matched.includes(q)).map((q) => q.text.slice(0, 70)), [], 'every typed question has a case');
+test('every multiple-choice question has a case, and its right option is the one worked out here', () => {
+  checkCases(SOURCE, CASES);
 });
 
-test('each typed key is the value worked out here', () => {
-  for (const spec of CASES) {
-    const q = questionFor(spec);
-    assert.ok(near(Number(q.answers), spec.key), `${q.text.slice(0, 70)}: key ${q.answers} should be ${spec.key}`);
-  }
+test('every question has one right option, a reason on each wrong one, a ladder and a solution', () => {
+  checkEveryQuestion(SOURCE);
 });
 
-test('each wrong-answer value is a slip computed here, and is never the key', () => {
-  for (const spec of CASES) {
-    const q = questionFor(spec);
-    for (const value of q.wrong) {
-      assert.ok(!near(Number(value), spec.key), `${q.text.slice(0, 60)}: wrong value ${value} is the key`);
-      assert.ok(spec.slips.some((slip) => near(slip, Number(value))), `${q.text.slice(0, 60)}: wrong value ${value} is not a named slip (${spec.slips.join(', ')})`);
-    }
-    for (const slip of spec.slips) {
-      assert.ok(!near(slip, spec.key), `${q.text.slice(0, 60)}: slip ${slip} is the key`);
-    }
-  }
+test('the exam-style questions are lettered multiple choice with at least five options', () => {
+  checkExamStyle(SOURCE);
 });
 
-test('a mark scheme has as many marks as its question, and its last line names the key', () => {
-  for (const q of questions.filter((candidate) => candidate.marks > 0)) {
-    const lines = [...q.block.matchAll(/<li><b>([MAB])1<\/b>([\s\S]*?)<\/li>/g)];
-    assert.equal(lines.length, q.marks, `${q.text.slice(0, 60)}: ${lines.length} mark lines for ${q.marks} marks`);
-    if (q.answers !== undefined) assert.ok(lines.at(-1)[2].includes(q.answers), `${q.text.slice(0, 60)}: last mark line names the key`);
-  }
-  const examQuestions = questions.filter((candidate) => candidate.marks > 0);
-  const total = (part) => part.reduce((t, q) => t + q.marks, 0);
-  assert.equal(total(examQuestions), 10);
-  assert.equal(total(examQuestions.slice(0, 3)), 6);
-  assert.equal(total(examQuestions.slice(3)), 4);
+test('the page has the parts a logic page needs, no banned word and no arrow', () => {
+  checkLogicPageParts(SOURCE, { id: 'logic-ordering-proofs', nextId: 'tmua-multiple-choice', nextTitle: 'Multiple choice: elimination and shortcuts', numberedSections: 3 });
+  assert.doesNotMatch(SOURCE, /how many valid orders/i, 'no counting of orders');
 });
 
-test('every multiple-choice question has exactly one right option and a reason for each wrong one', () => {
-  const choices = questions.filter((q) => q.type === 'mc');
-  assert.equal(choices.length, 7);
-  for (const q of choices) {
-    const options = [...q.block.matchAll(/<li data-correct>|<li data-why="([^"]+)"/g)];
-    assert.equal(options.filter((m) => m[0] === '<li data-correct>').length, 1, `${q.text.slice(0, 60)}: one right option`);
-    assert.equal(options.filter((m) => m[1]).length, 2, `${q.text.slice(0, 60)}: two wrong options with a reason`);
-  }
-});
-
-test('the page has the parts a topic needs and no banned word', () => {
-  assert.match(SOURCE, /\{page-facts\}\s*\{\/page-facts\}/);
-  assert.match(SOURCE, /class="flip-section"/);
-  assert.match(SOURCE, /<h2>Spot the mistake<\/h2>/);
-  assert.match(SOURCE, /<h2>Exam style<\/h2>/);
-  assert.match(SOURCE, /data-checklist="logic-ordering-proofs"/);
-  assert.match(SOURCE, /\{unlocks\}/);
-  assert.deepEqual([...SOURCE.matchAll(/<h2>(\d+)\. ([^<]+)<\/h2>/g)].map((m) => Number(m[1])), [1, 2, 3]);
-  assert.equal(/\b(just|simply|easy|easily|obviously|clearly)\b/i.test(plain(SOURCE)), false, 'a banned word');
-  assert.equal(/https?:\/\//.test(SOURCE), false, 'no external link');
-});
-
-
-test('the worked examples and the explanations say what is true', () => {
-  // lesson 1
-  assert.equal(validOrders(['A', 'B', 'C', 'D'], { B: ['A'], C: ['A'], D: ['B', 'C'] }), 2);
-  assert.equal(linesBefore('D', { B: ['A'], C: ['A'], D: ['B'], E: ['C', 'D'] }) + 1, 3);
-  assert.equal(validOrders(['A', 'B', 'C', 'D', 'E'], { B: ['A'], C: ['B'], D: ['A'], E: ['C', 'D'] }), 3);
-  assert.equal(linesBefore('E', { B: ['A'], C: ['B'], D: ['A'], E: ['C', 'D'] }), 4);
-  assert.equal(validOrders(['A', 'B', 'C', 'D', 'E', 'F'], { B: ['A'], C: ['A'], D: ['B', 'C'], E: ['D'], F: ['A'] }), 2 * 5);
-  // an order in which a line precedes one it uses is invalid
-  assert.equal(validOrders(['A', 'B', 'C'], { A: ['B'], B: ['C'], C: ['A'] }), 0);
-  // lesson 2
-  assert.equal(2 * 6 - 1, 11); assert.equal(sumTo(5, (r) => 2 * r - 1), 25); assert.equal(25 + 11, 6 * 6);
-  assert.equal(sumTo(4, (r) => 2 ** (r - 1)), 2 ** 4 - 1); assert.equal(2 ** 4, 16); assert.equal(15 + 16, 2 ** 5 - 1);
-  assert.equal(sumTo(6, (r) => r), (6 * 7) / 2); assert.equal(21 + 7, (7 * 8) / 2);
-  assert.equal(sumTo(3, (r) => r * r), (3 * 4 * 7) / 6);
-  assert.ok(range(1, 30).every((n) => sumTo(n, (r) => r * r) === (n * (n + 1) * (2 * n + 1)) / 6));
-  assert.ok(range(1, 30).every((n) => sumTo(n, (r) => r * (r + 1)) === (n * (n + 1) * (n + 2)) / 3));
-  assert.ok(range(1, 30).every((n) => sumTo(n, (r) => r ** 3) === (n * n * (n + 1) ** 2) / 4));
-  assert.ok(range(1, 15).every((n) => (5 ** n - 1) % 4 === 0 && (7 ** n - 1) % 6 === 0));
-  assert.equal(5 ** 4 - 1, 624); assert.equal(7 ** 3 - 1, 342); assert.equal(sumTo(3, (r) => r ** 3) + 4 ** 3, 100);
-  assert.deepEqual(range(1, 12).filter((n) => 2 ** n > n * n), [1, 5, 6, 7, 8, 9, 10, 11, 12]);
-  assert.deepEqual(range(1, 12).filter((n) => 3 ** n > n ** 3), [1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
-  assert.equal(2 ** 5 > 25, true);
-  // lesson 3
-  assert.equal(linesBefore('F', { B: ['A'], C: ['B'], D: ['B', 'C'], E: ['D'], F: ['A', 'C', 'E'] }), 5);
-  assert.equal(validOrders(['A', 'B', 'C', 'D', 'E', 'F'], { B: ['A'], C: ['B'], E: ['C', 'D'], F: ['A', 'E'] }), 4);
-  assert.equal(linesBefore('D', { B: ['A'], C: ['B'], D: ['C', 'A'] }), 3);
-  assert.equal(4 * 9 + 4 * 3 + 1, 49); assert.equal(7 * 7, 49);
-  assert.equal(4 * 16 + 6 * 4 + 2, 90); assert.equal(9 * 9 + 9, 90);
-  // flip it and the multiple-choice question
-  assert.equal(linesBefore('D', { D: ['B'], B: ['A'], C: ['A'], E: ['C'] }) + 1, 3);
-  assert.equal(linesBefore('D', { D: ['B', 'C'], B: ['A'], C: ['A'], E: ['D'] }) + 1, 4);
+test('the worked examples, faded examples and explanations say what is true', () => {
+  // Section 1: both Q, P, R, S and Q, R, P, S are valid; the faded example A, C, B.
+  assert.ok(isValidOrder(['Q', 'P', 'R', 'S'], NEEDS.oddSquare) && isValidOrder(['Q', 'R', 'P', 'S'], NEEDS.oddSquare));
+  assert.ok(range(-200, 200).every((k) => (2 * k + 1) ** 2 - 1 === 4 * k * (k + 1) && isEven(k * (k + 1))));
+  assert.ok(range(-100, 100).every((n) => n + n + 1 + n + 2 === 3 * (n + 1)));
+  // Section 2: 1 + 3 + ... + (2n - 1) = n^2; 2^n >= n + 1.
+  assert.ok(range(1, 50).every((n) => range(1, n).reduce((sum, i) => sum + 2 * i - 1, 0) === n * n));
+  assert.ok(range(1, 50).every((n) => 2 ** n >= n + 1)); assert.ok(range(0, 50).every((k) => 2 * k + 2 >= k + 2));
+  // Flip it: only A and B can be swapped.
+  assert.ok(isValidOrder(['B', 'A', 'C', 'D'], NEEDS.noRoots) && !isValidOrder(['A', 'C', 'B', 'D'], NEEDS.noRoots));
+  // From drill to exam: exactly the first option is valid; odd squares leave remainder 1 on division by 4.
+  const offered = [['R', 'P', 'S', 'Q', 'T'], ['R', 'S', 'P', 'Q', 'T'], ['P', 'R', 'S', 'Q', 'T'], ['R', 'P', 'Q', 'T', 'S'], ['Q', 'R', 'S', 'P', 'T']];
+  assert.deepEqual(offered.map((order) => isValidOrder(order, NEEDS.pythagoras)), [true, false, false, false, false]);
+  assert.ok(range(-100, 100).every((a) => isEven(a) || (a * a) % 4 === 1));
+  assert.ok(range(-100, 100).every((c) => [0, 1].includes((c * c) % 4)));
 });
 
 test('the faded blanks are the values worked out here', () => {
-  const faded = SOURCE.split('<div class="worked faded">').slice(1).map((block) => [...block.slice(0, block.indexOf('</details>')).matchAll(/class="blank" data-answers="([^"]*)"/g)].map((m) => Number(m[1])));
-  assert.deepEqual(faded, [
-    [linesBefore('E', { B: ['A'], C: ['B'], D: ['A'], E: ['C', 'D'] }), validOrders(['A', 'B', 'C', 'D', 'E'], { B: ['A'], C: ['B'], D: ['A'], E: ['C', 'D'] })],
-    [sumTo(6, (r) => r), 7],
-    [linesBefore('D', { B: ['A'], C: ['B'], D: ['C', 'A'] }), 7 * 7],
-  ]);
+  const blanks = [...SOURCE.matchAll(/<span class="blank" data-answers="([^"]*)">/g)].map((m) => m[1]);
+  assert.deepEqual(blanks, ['A', 'C', 'B', '2', '2']);
 });
