@@ -7,5 +7,5 @@ export const MISSION = {
   kid: "Learn to read and make bar charts and pictograms",
   needs: ["y3-tables-3-4-8"],
   words: ["data", "tally-chart", "pictogram", "bar-chart", "axis"],
-  flip: "Start with the number and decide how to draw it: if each symbol is worth 4, then 24 needs 6 symbols.",
+  flip: "Start with the number and decide how to draw it: if each symbol is worth 2, then 10 needs 5 symbols.",
 };

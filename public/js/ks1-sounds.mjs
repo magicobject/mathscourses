@@ -42,6 +42,9 @@ export function saveSoundOff(storage, off) {
   try { storage.setItem(SOUND_KEY, off ? 'off' : 'on'); } catch { /* storage may be unavailable */ }
 }
 
+/** What Play means, in plain words (shown on hover, focus and tap; docs/ks1-design.md section 11). */
+export const PLAY_HELP = 'Play makes a small sound when you get it right. Tap it to stop the sound.';
+
 /** The words the switch shows and the screen reader hears. It says what it controls: the little sounds, not the voice. */
 export function soundSwitchWords(off) {
   return off
@@ -136,6 +139,7 @@ export function initSounds(doc, env) {
       if (announce) live.textContent = words.announcement;
     };
     button.addEventListener('click', () => { player.setOff(!player.isOff); show(true); });
+    button.setAttribute('data-help', PLAY_HELP); // ks1-help.mjs shows it (hover, focus, tap)
     host.append(button, live);
     show(false);
   }

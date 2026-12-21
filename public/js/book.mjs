@@ -990,9 +990,14 @@ function initReadingTools() {
   sizeLabelNode = sizeLabel;
   details.append(row);
   const firstSection = main.querySelector('section');
-  if (firstSection) firstSection.after(details); else main.prepend(details);
-  markContentColumn(main, details);
-  initToc(main, details);
+  // A KS1 mission page keeps its page tools in one row: Reading options joins Calm and Play in the stage bar
+  // (docs/ks1-design.md section 11). The contents box and the rest still follow the first step, as before.
+  const ks1Tools = main.matches('.ks1[data-ks1-stage]') ? main.querySelector('[data-ks1-controls]') : null;
+  if (ks1Tools && firstSection) ks1Tools.append(details);
+  else if (firstSection) firstSection.after(details); else main.prepend(details);
+  const afterTools = ks1Tools && firstSection ? firstSection : details;
+  markContentColumn(main, afterTools);
+  initToc(main, afterTools);
   foldWordsOnPhone(main);
   markWideTables(main);
 

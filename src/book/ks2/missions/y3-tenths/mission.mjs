@@ -5,7 +5,7 @@ export const MISSION = {
   title: "Tenths",
   covers: "count up and down in tenths; tenths from dividing an object or quantity by 10",
   kid: "Learn about tenths",
-  needs: ["y3-fractions-shapes"],
+  needs: ["y3-fractions-shapes", "y3-tables-3-4-8"],
   words: ["tenth","fraction","numerator","denominator","unit-fraction"],
   flip: "Work backwards: if 1/10 of a number is 4, the number is 10 lots of 4, which is 40.",
 };
