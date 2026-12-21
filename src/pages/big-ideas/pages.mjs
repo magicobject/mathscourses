@@ -176,6 +176,19 @@ export const BIG_IDEAS_PAGES = [
     titleContains: 'Doubling',
     headingPattern: 'Doubling: why growth surprises us',
   },
+  {
+    id: 'three-doors',
+    idea: 'modelling-chance',
+    ages: '10 and up',
+    band: 'older',
+    question: 'Three doors, one car. After a goat is shown, should you stay or switch?',
+    pictureSvg: '<svg viewBox="0 0 60 60" width="60" height="60" aria-hidden="true" focusable="false"><g stroke="#1d1b2e" stroke-width="1.5"><rect x="4" y="10" width="14" height="40" rx="2" fill="#d8e8ff"/><rect x="23" y="10" width="14" height="40" rx="2" fill="#ffe3cc"/><rect x="42" y="10" width="14" height="40" rx="2" fill="#d6f5df"/></g><g fill="#1d1b2e"><circle cx="14" cy="30" r="1.8"/><circle cx="33" cy="30" r="1.8"/><circle cx="52" cy="30" r="1.8"/></g></svg>',
+    title: 'Three Doors: Should You Switch? | Maths Courses',
+    description: 'A famous puzzle where the obvious answer is wrong. List every possible case to see why switching wins twice as often as staying.',
+    navLabel: 'Three doors',
+    titleContains: 'Three Doors',
+    headingPattern: 'Three doors: should you switch',
+  },
 ];
 
 /** The address of a page of the strand, from the site's root. */
