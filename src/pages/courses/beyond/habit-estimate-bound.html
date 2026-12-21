@@ -16,6 +16,19 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Beyond A-level Course</a> <span aria-hidden="true">/</span> <span>Estimate and bound</span></nav>
     {page-facts}
     {/page-facts}
+    <div class="key path-box">
+      <h2>Your path on this page</h2>
+      <ul class="tick">
+        <li><b>Warm-up (2 questions, about 3 minutes).</b> It checks a power of 2, and a completed square. If you miss one, the wrong-answer message says where to look.</li>
+        <li><b>Lessons 1 to 3 (about 20 minutes each).</b> Each has a short explanation, worked examples (the last one for you to finish) and a Check set. Do them in order: lesson 2 and lesson 3 build on the one before.</li>
+        <li><b>Flip it, Spot the mistake and Mixed review (about 20 minutes).</b> These turn the idea round and test whether it has stuck.</li>
+        <li><b>Exam style (about 15 minutes).</b> Two short questions in the style of a mark scheme: write your answer on paper first.</li>
+        <li><b>From drill to exam (about 10 minutes).</b> Why the examples are small, and a full worked question at the level of the real test.</li>
+      </ul>
+      <p><b>Time:</b> about 80 minutes. It is built to be done in short sittings; the page remembers which questions you have answered.</p>
+      <p><b>If you already know it:</b> If both are right, go straight to the Check set of lesson 1 and keep an eye on the clock. Lesson 3 (a square is never negative) is used for every least or greatest value, and on the STEP inequalities page, so give it your full attention.</p>
+      <p><b>Leave with this one habit:</b> Make a rough answer first, and check that the exact answer fits inside it.</p>
+    </div>
   </div>
 </section>
 
@@ -491,6 +504,31 @@
   </div>
 </section>
 
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>From drill to exam</h2>
+    <h3>Why the examples on this page are small</h3>
+    <p>The bounds on this page use numbers such as 10, 100 and small squares, so that you can see in a second that one side is bigger. This is deliberate: the habit is to decide what is big and what is small before computing, and it is easiest to learn where the comparison is obvious.</p>
+    <h3>What the real question looks like</h3>
+    <p>A real question needs a bound you must invent: you are given a sum of many terms and asked for its integer part, and no single comparison works. You bound each term by something that adds up neatly (telescopes), and then you test the two ends against the whole numbers around the answer.</p>
+    <div class="worked">
+      <h3>Worked example: the integer part of a long sum</h3>
+      <p>This one is shown with its full solution, not asked. Read the question, cover the steps and try it for a few minutes, then compare.</p>
+      <p>Let {m:S} be the sum {m:1+frac(1, sqrt(2))+frac(1, sqrt(3))+frac(1, sqrt(4))} continued in the same way up to the term {m:frac(1, sqrt(100))}. Find the integer part of {m:S}.</p>
+      <ol class="steps">
+        <li>A rough picture first: the terms start at 1 and fall slowly to {m:frac(1, 10)}, so {m:S} is more than 10 and a good deal less than 100. That is too wide to answer the question, so look for two bounds that are close.</li>
+        <li>For every {m:k>=1}: {m:2(sqrt(k+1)-sqrt(k))<frac(1, sqrt(k))<2(sqrt(k)-sqrt(k-1))}. The left side is {m:frac(2, sqrt(k+1)+sqrt(k))}, and {m:sqrt(k+1)+sqrt(k)>2*sqrt(k)}, so it is smaller than {m:frac(1, sqrt(k))}. The right side is {m:frac(2, sqrt(k)+sqrt(k-1))}, and {m:sqrt(k)+sqrt(k-1)<2*sqrt(k)}, so it is larger.</li>
+        <li>Add the left inequalities for {m:k=1} to 100: they telescope to {m:2(sqrt(101)-1)}. Since {m:10.04^2=100.8016}, which is less than 101, {m:sqrt(101)>10.04}, so {m:S>2*9.04=18.08}.</li>
+        <li>For the upper bound, keep the first term, 1, and use the right inequalities for {m:k=2} to 100: they telescope to {m:2(sqrt(100)-1)=18}. So {m:S<1+18=19}.</li>
+        <li>Now {m:18.08<S<19}, so the integer part is 18.</li>
+      </ol>
+      <p>The answer is 18.</p>
+    </div>
+    <h3>Scaling up from the drill</h3>
+    <p>To scale up, keep the two-step shape of the drill (a rough answer, then bounds that trap it) but let the bounds be built from the problem: choose comparisons that telescope or that you can evaluate exactly, and check each bound against the nearest whole numbers. If the interval you get contains two whole numbers, the bound is too loose, so tighten it.</p>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>
@@ -504,6 +542,7 @@
     </ul>
     <p class="muted">Come back in a week and tick again, without looking.</p>
     {unlocks}
+    <p><b>Next:</b> <a href="habit-logic.html">Say exactly what is being claimed</a>. <b>Back:</b> <a href="habit-change-viewpoint.html">Change the variable or the viewpoint</a>.</p>
     <p><a class="btn btn-navy" href="index.html#pyramid">Back to the map</a></p>
   </div>
 </section>

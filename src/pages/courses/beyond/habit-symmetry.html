@@ -16,6 +16,19 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Beyond A-level Course</a> <span aria-hidden="true">/</span> <span>Use symmetry and what stays the same</span></nav>
     {page-facts}
     {/page-facts}
+    <div class="key path-box">
+      <h2>Your path on this page</h2>
+      <ul class="tick">
+        <li><b>Warm-up (2 questions, about 3 minutes).</b> It checks evaluating a function, and a composition of two functions. If you miss one, the wrong-answer message says where to look.</li>
+        <li><b>Lessons 1 to 3 (about 20 minutes each).</b> Each has a short explanation, worked examples (the last one for you to finish) and a Check set. Do them in order: lesson 2 and lesson 3 build on the one before.</li>
+        <li><b>Flip it, Spot the mistake and Mixed review (about 20 minutes).</b> These turn the idea round and test whether it has stuck.</li>
+        <li><b>Exam style (about 15 minutes).</b> Two short questions in the style of a mark scheme: write your answer on paper first.</li>
+        <li><b>From drill to exam (about 10 minutes).</b> Why the examples are small, and a full worked question at the level of the real test.</li>
+      </ul>
+      <p><b>Time:</b> about 85 minutes. It is built to be done in short sittings; the page remembers which questions you have answered.</p>
+      <p><b>If you already know it:</b> Lesson 1 (even and odd functions) is quick if you already know the terms from A-level. Spend the time you save on lesson 3, what does not change: it is the idea behind games, invariants and the functional equations on the STEP track.</p>
+      <p><b>Leave with this one habit:</b> Before expanding or integrating, ask what is the same on the two sides of the mirror.</p>
+    </div>
   </div>
 </section>
 
@@ -131,7 +144,7 @@
 <section>
   <div class="wrap narrow">
     <h2>2. Pair the terms that match</h2>
-    <p><b>An example first.</b> Add the numbers 1 to 100. Write the sum forwards and backwards and add the two lines: {m:1+100=101}, {m:2+99=101}, {m:3+98=101}, and so on, 100 pairs in all, each adding to 101. That is {m:100*101=10100}, and it counts every number twice, so the sum is {m:frac(10100, 2)=5050}. The symmetry is that the list reads the same from either end, and pairing the end terms turns many different additions into one.</p>
+    <p><b>An example first.</b> Add the numbers 1 to 60. Write the sum forwards and backwards and add the two lines: {m:1+60=61}, {m:2+59=61}, {m:3+58=61}, and so on, 60 pairs in all, each adding to 61. That is {m:60*61=3660}, and it counts every number twice, so the sum is {m:frac(3660, 2)=1830}. The symmetry is that the list reads the same from either end, and pairing the end terms turns many different additions into one.</p>
     <div class="key">
       <p><b>Key idea:</b> look for pairs of terms that add up to the same simple thing.</p>
       <ul class="tick">
@@ -473,6 +486,31 @@
   </div>
 </section>
 
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>From drill to exam</h2>
+    <h3>Why the examples on this page are small</h3>
+    <p>The sums and functions here have a few terms, so that you can see the pairs by eye. That is on purpose: spotting the symmetry is the skill, and it is easier to learn on a list of ten numbers than on a list of ninety-nine.</p>
+    <h3>What the real question looks like</h3>
+    <p>A real question hides the symmetry inside a formula you must manipulate before the pairing is visible, and the list is too long to write out, so there is no way to succeed without seeing the pairs. The same idea (pair the terms that add to a constant) is used, but the pairing rule is for you to find.</p>
+    <div class="worked">
+      <h3>Worked example: pairing values of a function</h3>
+      <p>This one is shown with its full solution, not asked. Read the question, cover the steps and try it for a few minutes, then compare.</p>
+      <p>The function {m:f} is given by {m:f(x)=frac(4^x, 4^x+2)}. Find the exact value of the sum of {m:f(frac(k, 100))} for {m:k=1, 2, 3} and so on up to 99.</p>
+      <ol class="steps">
+        <li>Look for a pair that adds to something simple. The arguments {m:frac(k, 100)} and {m:frac(100-k, 100)} add to 1, so try {m:f(x)+f(1-x)}.</li>
+        <li>Write {m:f(1-x)=frac(4^(1-x), 4^(1-x)+2)}. Multiply the numerator and denominator by {m:4^x}: {m:f(1-x)=frac(4, 4+2*4^x)=frac(2, 2+4^x)}.</li>
+        <li>So {m:f(x)+f(1-x)=frac(4^x, 4^x+2)+frac(2, 4^x+2)=1}.</li>
+        <li>The terms for {m:k=1} to 49 pair with those for {m:k=99} down to 51: that is 49 pairs, each adding to 1. The term for {m:k=50} is left on its own: {m:f(frac(1, 2))=frac(2, 2+2)=frac(1, 2)}.</li>
+        <li>The total is {m:49+frac(1, 2)=frac(99, 2)}.</li>
+      </ol>
+      <p>The answer is 99/2.</p>
+    </div>
+    <h3>Scaling up from the drill</h3>
+    <p>To scale up, test the pairing on the general term first ({m:f(x)+f(1-x)}), and only then count: how many pairs, and is there a term left in the middle? The drill gave you the pairing rule (first with last); the exam asks you to find it from the formula.</p>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>
@@ -486,6 +524,7 @@
     </ul>
     <p class="muted">Come back in a week and tick again, without looking.</p>
     {unlocks}
+    <p><b>Next:</b> <a href="habit-change-viewpoint.html">Change the variable or the viewpoint</a>. <b>Back:</b> <a href="habit-work-backwards.html">Work backwards</a>.</p>
     <p><a class="btn btn-navy" href="index.html#pyramid">Back to the map</a></p>
   </div>
 </section>
