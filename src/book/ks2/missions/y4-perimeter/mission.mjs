@@ -6,6 +6,6 @@ export const MISSION = {
   covers: "measure and calculate perimeter in cm and m",
   kid: "Learn to find the distance around a shape",
   needs: ["y3-perimeter","y4-mental-mult"],
-  words: ["perimeter","rectilinear","length"],
+  words: ["perimeter","rectilinear","length","area"],
   flip: "Start with the perimeter and find a side: a perimeter of 26 cm means the length and width add up to 13 cm.",
 };
