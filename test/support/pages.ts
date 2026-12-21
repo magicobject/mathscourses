@@ -1,4 +1,4 @@
-import { BIG_IDEAS_PAGES } from './big-ideas-pages';
+import { BIG_IDEAS_HUB_PAGE, BIG_IDEAS_PAGES } from './big-ideas-pages';
 // Single source of truth for what each page in the main nav should look
 // like. Used by both the nav-behaviour specs and the per-page content specs.
 export interface SitePage {
@@ -31,6 +31,7 @@ export const PAGES: SitePage[] = [
     titleContains: 'Courses \| Maths Courses',
     heading: /Choose a maths course/i,
   },
+  BIG_IDEAS_HUB_PAGE,
   {
     path: '/parents.html',
     navLabel: 'Parents & Carers',
@@ -108,4 +109,4 @@ export const TEACHERS_RESEARCH_PAGE: SitePage = {
 // The Big Ideas pages link into the courses at the topic that builds the idea up (the same freedom the Introduction has).
 export const PAGES_FREE_TO_LINK_TO_COURSES: readonly string[] = ['/introduction.html', ...BIG_IDEAS_PAGES.map((bigIdeasPage) => bigIdeasPage.path)];
 
-export const ALL_PAGES: SitePage[] = [...PAGES, PRIVACY_PAGE, CONTACT_PAGE, SELF_PACED_PAGE, PARENTS_TALK_PAGE, PARENTS_HOMEWORK_PAGE, PARENTS_COACHING_PAGE, TEACHERS_RESEARCH_PAGE, ...BIG_IDEAS_PAGES];
+export const ALL_PAGES: SitePage[] = [...PAGES, PRIVACY_PAGE, CONTACT_PAGE, SELF_PACED_PAGE, PARENTS_TALK_PAGE, PARENTS_HOMEWORK_PAGE, PARENTS_COACHING_PAGE, TEACHERS_RESEARCH_PAGE, ...BIG_IDEAS_PAGES.filter((bigIdeasPage) => bigIdeasPage !== BIG_IDEAS_HUB_PAGE)];

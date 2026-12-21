@@ -7,12 +7,33 @@
 /** The strand's folder in the built site. */
 export const BIG_IDEAS_FOLDER = 'big-ideas';
 
+
+/**
+ * The six big ideas (docs/big-ideas-plan.md): the spine of the strand. An idea with no page yet shows as "coming soon"
+ * on the hub (src/pages/big-ideas/index.html, filled in by scripts/build-big-ideas-hub.mjs).
+ */
+export const BIG_IDEAS = [
+  { id: 'pattern', name: 'Pattern and structure', blurb: 'Why things work, not just that they do.' },
+  { id: 'representation', name: 'Representation', blurb: 'One idea as objects, pictures, words and symbols, and moving between them.' },
+  { id: 'generalisation', name: 'Generalisation', blurb: 'Seeing the rule behind the examples.' },
+  { id: 'proof', name: 'Proof', blurb: '&ldquo;Will it always work?&rdquo; Being sure, and knowing why.' },
+  { id: 'infinity', name: 'Infinity', blurb: 'Never-ending things that can still be understood.' },
+  { id: 'modelling-chance', name: 'Modelling and chance', blurb: 'Using maths on the world, and reasoning when the answer is uncertain.' },
+];
+
+/** How the hub groups pages for a parent choosing by age: a guide, never a limit. */
+export const AGE_BANDS = [
+  { id: 'younger', name: 'Younger children', ages: 'about 5 to 8', note: 'A grown-up reads along and talks about it.' },
+  { id: 'middle', name: 'Middle years', ages: 'about 8 to 11', note: 'Most can read it alone and say what they think aloud.' },
+  { id: 'older', name: 'Older and keen', ages: 'about 10 and up', note: 'Longer arguments, for anyone who likes a challenge.' },
+];
+
 /** The hub, at /big-ideas/ (public/big-ideas/index.html). */
 export const BIG_IDEAS_HUB = {
   id: 'index',
   title: 'Big Ideas: Maths Worth Wondering About | Maths Courses',
   description: 'Short, wonder-led maths pages with no marks and no timers: one good question each, a go for yourself, and the reason the answer has to be true.',
-  navLabel: 'Big ideas',
+  navLabel: 'Big Ideas',
   titleContains: 'Big Ideas',
   headingPattern: 'Big ideas: maths worth wondering about',
 };
@@ -24,6 +45,11 @@ export const BIG_IDEAS_HUB = {
 export const BIG_IDEAS_PAGES = [
   {
     id: 'odd-numbers',
+    idea: 'pattern',
+    ages: '6 to 11',
+    band: 'middle',
+    question: '1, 1 + 3, 1 + 3 + 5&hellip; What is the pattern, and why does it never break?',
+    pictureSvg: '<svg viewBox="0 0 60 60" width="60" height="60" aria-hidden="true" focusable="false"><rect x="4" y="4" width="12" height="12" fill="#ffe3cc" stroke="#1d1b2e" stroke-width="1.5"/><rect x="16" y="4" width="12" height="12" fill="#d6f5df" stroke="#1d1b2e" stroke-width="1.5"/><rect x="28" y="4" width="12" height="12" fill="#d8e8ff" stroke="#1d1b2e" stroke-width="1.5"/><rect x="4" y="16" width="12" height="12" fill="#d6f5df" stroke="#1d1b2e" stroke-width="1.5"/><rect x="16" y="16" width="12" height="12" fill="#d6f5df" stroke="#1d1b2e" stroke-width="1.5"/><rect x="28" y="16" width="12" height="12" fill="#d8e8ff" stroke="#1d1b2e" stroke-width="1.5"/><rect x="4" y="28" width="12" height="12" fill="#d8e8ff" stroke="#1d1b2e" stroke-width="1.5"/><rect x="16" y="28" width="12" height="12" fill="#d8e8ff" stroke="#1d1b2e" stroke-width="1.5"/><rect x="28" y="28" width="12" height="12" fill="#d8e8ff" stroke="#1d1b2e" stroke-width="1.5"/></svg>',
     flatName: 'big-ideas-odd-numbers',
     title: 'Add Up the Odd Numbers: Why Do You Get Squares? | Maths Courses',
     description: 'Add 1, then 1 + 3, then 1 + 3 + 5. What pattern appears, and how does a picture of layers show that it never breaks?',
@@ -33,6 +59,11 @@ export const BIG_IDEAS_PAGES = [
   },
   {
     id: 'odd-plus-odd',
+    idea: 'proof',
+    ages: '5 to 9',
+    band: 'younger',
+    question: 'Odd or even? And how can you be sure without trying every number?',
+    pictureSvg: '<svg viewBox="0 0 60 60" width="60" height="60" aria-hidden="true" focusable="false"><g fill="#ffe9a8" stroke="#1d1b2e" stroke-width="1.5"><circle cx="12" cy="14" r="5"/><circle cx="26" cy="14" r="5"/><circle cx="40" cy="14" r="5"/><circle cx="12" cy="30" r="5"/><circle cx="26" cy="30" r="5"/></g><g fill="#d8e8ff" stroke="#1d1b2e" stroke-width="1.5"><circle cx="12" cy="46" r="5"/><circle cx="26" cy="46" r="5"/><circle cx="40" cy="46" r="5"/></g></svg>',
     flatName: 'big-ideas-odd-plus-odd',
     title: 'Odd Plus Odd: Odd or Even? | Maths Courses',
     description: 'How can you know a fact about every pair of odd numbers without trying them all? A picture of dots in pairs gives a proof.',
@@ -42,6 +73,11 @@ export const BIG_IDEAS_PAGES = [
   },
   {
     id: 'infinite-primes',
+    idea: 'infinity',
+    ages: '10 and up',
+    band: 'older',
+    question: 'An argument from over two thousand years ago that still takes the breath away.',
+    pictureSvg: '<svg viewBox="0 0 60 60" width="60" height="60" aria-hidden="true" focusable="false"><g font-family="sans-serif" font-size="13" font-weight="700" fill="#1d1b2e" text-anchor="middle"><rect x="4" y="6" width="24" height="22" rx="4" fill="#efdfff" stroke="#1d1b2e" stroke-width="1.5"/><text x="16" y="22">2</text><rect x="32" y="6" width="24" height="22" rx="4" fill="#efdfff" stroke="#1d1b2e" stroke-width="1.5"/><text x="44" y="22">3</text><rect x="4" y="32" width="24" height="22" rx="4" fill="#efdfff" stroke="#1d1b2e" stroke-width="1.5"/><text x="16" y="48">5</text><rect x="32" y="32" width="24" height="22" rx="4" fill="#ffe9a8" stroke="#1d1b2e" stroke-width="1.5"/><text x="44" y="48">&hellip;</text></g></svg>',
     flatName: 'big-ideas-infinite-primes',
     title: 'Is There a Biggest Prime Number? | Maths Courses',
     description: 'Euclid\'s argument that the prime numbers never run out, built up from a clever number and a list of primes.',

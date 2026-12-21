@@ -37,6 +37,9 @@ export const BIG_IDEAS_PAGES: SitePage[] = BIG_IDEAS_DATA.map((page) => ({
   titleContains: page.titleContains,
   heading: new RegExp(page.headingPattern, 'i'),
 }));
+/** The hub: in the main menu (between Courses and Parents), so the site-wide page list holds it as a menu page. */
+export const BIG_IDEAS_HUB_PAGE: SitePage = BIG_IDEAS_PAGES[0];
+
 /** The addresses the pages had before the strand got its own folder: each redirects to the page's new address. */
 export const BIG_IDEAS_OLD_ADDRESSES: { from: string; to: string }[] = [
   { from: '/big-ideas.html', to: BIG_IDEAS_HUB_PATH },

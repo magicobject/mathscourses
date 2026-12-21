@@ -9,16 +9,17 @@ export const NAV = [
   { href: 'index.html', label: 'Home' },
   { href: 'introduction.html', label: 'Introduction' },
   { href: 'courses/', label: 'Courses' },
+  { href: 'big-ideas/', label: 'Big Ideas' },
   { href: 'parents.html', label: 'Parents<span class="nav-more">&nbsp;&amp; Carers</span>' },
   { href: 'teachers.html', label: 'Teachers' },
 ];
 
-/** The Big Ideas pages live in their own folder, so their links and styles are one level down. Reached from the Introduction page, not from the menu. */
+/** The Big Ideas pages live in their own folder, so their links and styles are one level down. In the menu since 21 Dec 2026 (owner decision), between Courses and Parents. */
 const BIG_IDEAS_PAGE_SETTINGS = [BIG_IDEAS_HUB, ...BIG_IDEAS_PAGES].map((page) => ({
   slug: `${BIG_IDEAS_FOLDER}/${page.id}`,
   title: page.title,
   description: page.description,
-  active: null,
+  active: 'big-ideas/',
   base: '../',
   canonicalPath: page.id === BIG_IDEAS_HUB.id ? `${BIG_IDEAS_FOLDER}/` : `${BIG_IDEAS_FOLDER}/${page.id}.html`,
 }));
