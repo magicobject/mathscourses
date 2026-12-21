@@ -15,6 +15,7 @@ export const BEYOND_BOOK_PATH = '/courses/beyond/';
 
 export const BEYOND_HUB_PAGES: BookPage[] = [
   { path: BEYOND_BOOK_PATH, titleContains: 'Beyond A-level, topic by topic', heading: /^Beyond A-level, topic by topic$/ },
+  { path: `${BEYOND_BOOK_PATH}how-to-use.html`, titleContains: 'How to use this course', heading: /^How to use this course$/ },
   { path: `${BEYOND_BOOK_PATH}glossary.html`, titleContains: 'Beyond A-level Glossary', heading: /^The language of Beyond A-level$/ },
 ];
 
