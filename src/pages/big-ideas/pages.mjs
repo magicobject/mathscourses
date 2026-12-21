@@ -65,6 +65,7 @@ export const BIG_IDEAS_PAGES = [
   },
   {
     id: 'odd-plus-odd',
+    extraCss: ['css/big-ideas.css'],
     idea: 'proof',
     next: [
       { id: 'odd-numbers', why: 'A pattern with odd numbers whose layers show why it keeps working.' },
@@ -103,6 +104,7 @@ export const BIG_IDEAS_PAGES = [
   },
   {
     id: 'area-model',
+    extraCss: ['css/big-ideas.css'],
     idea: 'representation',
     next: [
       { id: 'bar-model', why: 'Another picture for numbers, this time for comparing amounts.' },
@@ -120,6 +122,7 @@ export const BIG_IDEAS_PAGES = [
   },
   {
     id: 'bar-model',
+    extraCss: ['css/big-ideas.css'],
     idea: 'representation',
     next: [
       { id: 'area-model', why: 'A picture for multiplying, with rectangles.' },
@@ -137,6 +140,7 @@ export const BIG_IDEAS_PAGES = [
   },
   {
     id: 'think-of-a-number',
+    extraCss: ['css/big-ideas.css'],
     idea: 'generalisation',
     next: [
       { id: 'odd-plus-odd', why: 'Showing that something is true for every number of a kind.' },
@@ -154,6 +158,7 @@ export const BIG_IDEAS_PAGES = [
   },
   {
     id: 'handshakes',
+    extraCss: ['css/big-ideas.css'],
     idea: 'pattern',
     next: [
       { id: 'odd-numbers', why: 'Another pattern you can see in a picture, and then explain.' },
@@ -171,6 +176,7 @@ export const BIG_IDEAS_PAGES = [
   },
   {
     id: 'two-dice',
+    extraCss: ['css/big-ideas.css'],
     idea: 'modelling-chance',
     next: [
       { id: 'three-doors', why: 'A chance puzzle where the obvious answer is wrong.' },
@@ -188,6 +194,7 @@ export const BIG_IDEAS_PAGES = [
   },
   {
     id: 'root-two',
+    extraCss: ['css/big-ideas.css'],
     idea: 'infinity',
     next: [
       { id: 'infinite-primes', why: 'Another proof that supposes the opposite and finds it cannot be.' },
@@ -205,6 +212,7 @@ export const BIG_IDEAS_PAGES = [
   },
   {
     id: 'doubling',
+    extraCss: ['css/big-ideas.css'],
     idea: 'modelling-chance',
     next: [
       { id: 'handshakes', why: 'Another pattern that grows, but not by doubling.' },
@@ -222,6 +230,7 @@ export const BIG_IDEAS_PAGES = [
   },
   {
     id: 'three-doors',
+    extraCss: ['css/big-ideas.css'],
     idea: 'modelling-chance',
     next: [
       { id: 'two-dice', why: 'Counting every way something can happen.' },

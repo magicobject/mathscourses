@@ -1,8 +1,8 @@
 // The KS1 number track tool (docs/ks1-plan.md section 7, "number-track / hundred-square"): numbered squares from 1 up to 100
-// in rows of ten, so the patterns of counting show. The child jumps on or back in steps of 1, 2, 3, 5 or 10 and the squares
-// jumped on to are filled in, so counting in 2s, 5s and 10s leaves a pattern to look at. It is for counting on and back and
+// in rows of ten, so the patterns of counting show. The child taps a square to start counting from it (or starts at 0), then
+// counts forwards or backwards in steps of 1, 2, 3, 5 or 10, and the squares counted to are filled in, so counting in 2s, 5s and 10s leaves a pattern to look at. It is for counting on and back and
 // for seeing patterns; the number line is for hopping between numbers. One group says everything the squares show, and the
-// buttons are the only tab stops. Every change is said in words in a live region. A "play first" tool: no marks, no right
+// buttons above the grid and the grid (one tab stop; arrow keys move between the squares) are the only tab stops. Every change is said in words in a live region. A "play first" tool: no marks, no right
 // answer, nothing kept or sent anywhere. Calm: nothing animates (design section 5). A landed-on square is filled in and the
 // words and a line of numbers say the same, so nothing relies on colour or motion.
 // Reusable: a mission sets the biggest number with data-max (10 to 100, default 100), where counting starts with data-start
@@ -39,19 +39,26 @@ export function safeStart(start, max) {
   return Number.isInteger(start) && start >= 0 && start <= max ? start : 0;
 }
 
-/** The numbers jumped on to: every step after the start up to where the child is. The start itself is not a jump. */
+/** The numbers counted to: every step after the start, forwards up to where the child is, or backwards down to it. The start itself is not counted. */
 export function landedNumbers(start, step, position) {
   const numbers = [];
-  for (let at = start + step; at <= position; at += step) numbers.push(at);
+  if (position >= start) for (let at = start + step; at <= position; at += step) numbers.push(at);
+  else for (let at = start - step; at >= position; at -= step) numbers.push(at);
   return numbers;
 }
 
 /** The position after one action. At an edge nothing changes and the same state comes back. */
 export function change(state, action, max = DEFAULT_MAX) {
   if (action === 'on') return state.position + state.step <= max ? { ...state, position: state.position + state.step } : state;
-  if (action === 'back') return state.position - state.step >= state.start ? { ...state, position: state.position - state.step } : state;
+  if (action === 'back') return state.position - state.step >= 0 ? { ...state, position: state.position - state.step } : state;
   if (action === 'start') return state.position === state.start ? state : { ...state, position: state.start };
   return state;
+}
+
+/** A tapped square: counting starts from that number, and the child is on it. Anything that is not a square of the track changes nothing. */
+export function pickStart(state, number, max = DEFAULT_MAX) {
+  if (!Number.isInteger(number) || number < 1 || number > max) return state;
+  return state.start === number && state.position === number ? state : { ...state, start: number, position: number };
 }
 
 /** The same count with another step: back at the start. */
@@ -75,19 +82,20 @@ export function positionWords(state) {
 export function trackWords(state, action, moved = true) {
   const words = positionWords(state);
   if (action.startsWith('step')) return words;
+  if (action === 'pick') return `Start from ${state.position}. ${words}`;
   if (!moved) {
-    if (action === 'on') return `There are no more squares. ${words}`;
+    if (action === 'on' || action === 'back') return `There are no more squares. ${words}`;
     return `You are at the start. ${words}`;
   }
-  if (action === 'on') return `One jump on. ${words}`;
-  if (action === 'back') return `One jump back. ${words}`;
+  if (action === 'on') return `One step forwards. ${words}`;
+  if (action === 'back') return `One step backwards. ${words}`;
   return `Back at the start. ${words}`;
 }
 
 /** The label of a button; also what a voice control says. */
 export function buttonLabel(action) {
-  if (action === 'on') return 'Jump on';
-  if (action === 'back') return 'Jump back';
+  if (action === 'on') return 'Count forwards';
+  if (action === 'back') return 'Count backwards';
   if (action === 'start') return 'Back to the start';
   return `Count in ${action.split('-')[1]}s`;
 }
@@ -106,20 +114,43 @@ export function initNumberTrack(doc) {
     const start = safeStart(Number(tool.dataset.start ?? 0), max);
     let state = { start, step: safeStep(Number(tool.dataset.step ?? 1), steps), position: start };
     let announceTimer = 0;
-    // The group's label says everything the squares show, so the squares are hidden from a screen reader (they would be read 100 times).
+    // The group's label says everything the squares show. The squares are buttons (tap one to start counting from it) but are
+    // one tab stop: arrow keys move between them, so a keyboard does not have to pass 100 of them.
     const group = doc.createElement('div');
     group.className = 'ks1-nt-group';
     group.setAttribute('role', 'group');
     const grid = doc.createElement('div');
     grid.className = 'ks1-nt-grid';
-    grid.setAttribute('aria-hidden', 'true');
+    grid.setAttribute('role', 'group');
+    grid.setAttribute('aria-label', 'The squares. Tap one to start from it.');
     const cells = Array.from({ length: max }, (_, index) => {
-      const cell = doc.createElement('span');
+      const cell = doc.createElement('button');
+      cell.type = 'button';
       cell.className = 'ks1-nt-cell';
       cell.textContent = String(index + 1);
+      cell.setAttribute('aria-label', `Start from ${index + 1}`);
+      cell.tabIndex = -1;
       if (index + 1 > 99) cell.setAttribute('data-wide', 'true');
+      cell.addEventListener('click', () => {
+        const next = pickStart(state, index + 1, max);
+        const moved = next !== state;
+        state = next;
+        render(true, 'pick', moved);
+      });
+      cell.addEventListener('keydown', (event) => {
+        const movesBy = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -COLUMNS, ArrowDown: COLUMNS }[event.key];
+        const target = event.key === 'Home' ? 0 : event.key === 'End' ? max - 1 : movesBy === undefined ? -1 : index + movesBy;
+        if (target < 0 || target >= max) return;
+        event.preventDefault();
+        focusCell(target);
+      });
       return cell;
     });
+    const focusCell = (index) => {
+      for (const cell of cells) cell.tabIndex = -1;
+      cells[index].tabIndex = 0;
+      cells[index].focus();
+    };
     grid.append(...cells);
     const said = doc.createElement('p');
     said.className = 'ks1-nt-said';
@@ -142,6 +173,11 @@ export function initNumberTrack(doc) {
         if (number === state.position) cell.setAttribute('data-here', 'true'); else cell.removeAttribute('data-here');
       });
       said.textContent = positionWords(state);
+      // The one tab stop of the grid is the square the child is on (square 1 before any square is picked).
+      const here = state.position >= 1 ? state.position - 1 : 0;
+      for (const [index, cell] of cells.entries()) if (cell !== doc.activeElement) cell.tabIndex = index === here ? 0 : -1;
+      if (doc.activeElement && cells.includes(doc.activeElement)) { for (const cell of cells) cell.tabIndex = -1; doc.activeElement.tabIndex = 0; }
+      tool.dataset.start = String(state.start);
       for (const [step, button] of stepButtons) button.setAttribute('aria-pressed', String(step === state.step));
       tool.dataset.step = String(state.step);
       tool.dataset.position = String(state.position);
@@ -184,7 +220,7 @@ export function initNumberTrack(doc) {
       }
     }
     tool.querySelector('.manip-fallback')?.setAttribute('hidden', '');
-    tool.append(group, controls);
+    tool.append(controls, group);
     if (steps.length > 1) tool.append(stepControls);
     tool.append(live);
     render(false);

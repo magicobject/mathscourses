@@ -231,7 +231,8 @@ html[data-theme="dark"] .ks1-stage { background: #12263d; }
    and each is 56px or bigger. Nothing animates. */
 .ks1-nt-group { max-width: 26rem; margin: .5rem 0; }
 .ks1-nt-grid { display: grid; grid-template-columns: repeat(var(--ks1-nt-columns, 10), minmax(0, 1fr)); gap: 3px; padding: 4px; border: 4px solid var(--ks1-ink); border-radius: 1rem; background: var(--ks1-paper); box-sizing: border-box; }
-.ks1-nt-cell { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; min-width: 0; box-sizing: border-box; border: 1px solid var(--ks1-ink); border-radius: 3px; font-size: .8rem; line-height: 1; color: var(--ks1-ink); background: var(--ks1-paper); }
+.ks1-nt-cell { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; min-width: 0; box-sizing: border-box; border: 1px solid var(--ks1-ink); border-radius: 3px; font: inherit; font-size: .8rem; line-height: 1; padding: 0; cursor: pointer; color: var(--ks1-ink); background: var(--ks1-paper); }
+.ks1-nt-cell:focus-visible { outline: 4px solid var(--ks1-ink); outline-offset: 1px; position: relative; z-index: 1; }
 .ks1-nt-cell[data-landed="true"] { background: var(--ks1-ink); color: var(--ks1-paper); font-weight: 700; }
 .ks1-nt-cell[data-here="true"] { outline: 2px solid var(--ks1-paper); outline-offset: -4px; text-decoration: underline; }
 .ks1-nt-cell[data-here="true"]:not([data-landed="true"]) { outline-color: var(--ks1-ink); font-weight: 700; }
