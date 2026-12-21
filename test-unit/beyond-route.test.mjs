@@ -7,6 +7,7 @@ import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { TOPICS, PARTS } from '../src/book/beyond/topics.mjs';
+import { PAPERS } from '../src/book/beyond/papers.mjs';
 import {
   TOPIC_HOURS, ROUTES, HOURS_PER_WEEK, PRACTICE_PAPERS, hoursOfPart, hoursOfRoute, weeksOfRoute, formatHours,
   furtherPureNeedsOfStepTrack, renderPracticePapers, routeTokens,
@@ -131,11 +132,16 @@ test('the route page and the home page keep the course rules: general headings, 
   }
 });
 
-test('the practice-paper list is a single source that renders nothing while it is empty, and a list when it is not', () => {
-  assert.equal(PRACTICE_PAPERS.length, 0, 'the papers task adds the first entries');
-  assert.equal(renderPracticePapers(), '');
+test('the practice-paper list is read from the papers registry, renders nothing when empty, and a list when it is not', () => {
+  assert.deepEqual(PRACTICE_PAPERS.map((p) => p.href), PAPERS.map((p) => `papers/${p.id}.html`), 'one entry per paper in src/book/beyond/papers.mjs, in its order');
+  for (const [i, entry] of PRACTICE_PAPERS.entries()) {
+    assert.equal(entry.title, PAPERS[i].title);
+    assert.equal(entry.hinted, PAPERS[i].kind === 'guided');
+  }
+  assert.equal(renderPracticePapers([]), '');
   assert.ok(routeSource.includes('{route-papers}'), 'the route page has the place for the papers');
-  assert.equal(tokens['route-papers'](), '');
+  assert.equal(tokens['route-papers'](), renderPracticePapers());
+  for (const p of PAPERS) assert.ok(tokens['route-papers']().includes(`<a href="papers/${p.id}.html">`), `the route page links ${p.id}`);
   const html = renderPracticePapers([{ title: 'Sample paper 1', href: 'paper-1.html', note: 'With hints.', hinted: true }]);
   assert.match(html, /<h2 id="practice-papers">Practice papers<\/h2>/);
   assert.match(html, /<a href="paper-1\.html">Sample paper 1<\/a>/);
