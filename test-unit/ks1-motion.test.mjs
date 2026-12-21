@@ -36,7 +36,7 @@ function fakePage() {
     append(...nodes) { this.children.push(...nodes); } });
   const classes = new Set();
   const host = element('div');
-  const doc = { createElement: element, querySelector: () => host,
+  const doc = { createElement: element, querySelector: () => host, addEventListener() {},
     documentElement: { classList: { toggle: (name, on) => (on ? classes.add(name) : classes.delete(name)) } } };
   return { doc, classes, host, click: () => listeners.click() };
 }
