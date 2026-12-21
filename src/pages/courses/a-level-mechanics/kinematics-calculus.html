@@ -79,12 +79,12 @@
     <p><b>An example first.</b> A particle moves along a straight line through {m:O}. Its displacement from {m:O} after {m:t} seconds is {m:s=2t^2+3t} metres. After 1, 2 and 3 seconds it is 5, 14 and 27 metres from {m:O}.</p>
     <figure class="figure-lg">{fig:kinematics-calculus-intro-displacement}<figcaption>The particle&rsquo;s displacement against time. The curve gets steeper, so the velocity is increasing.</figcaption></figure>
     <p>In Motion in a straight line you found an <em>average</em> velocity from the gradient of a chord. Between 1 and 2 seconds the particle moves {m:14-5=9} metres, so its average velocity is 9 metres per second. Between 2 and 3 seconds it moves {m:27-14=13} metres, so the average is 13 metres per second. The velocity at exactly 2 seconds should lie between these two. The gradient of a curve at one point is its derivative, so the velocity at that instant is the derivative of {m:s}. Why it works, near the end of the page, gives the reason.</p>
-    <p>Differentiate {m:2t^2+3t}: {m:frac(d, dt)(2t^2)=4t} and {m:frac(d, dt)(3t)=3}, so {m:v=frac(ds, dt)=4t+3}. When {m:t=2}, {m:v=4*2+3=11} metres per second, which is between 9 and 13, as it should be. The velocity is {m:4t+3}, so it also changes with time. Its rate of change is the acceleration: {m:a=frac(dv, dt)=4} metres per second squared. This particle has a constant acceleration of 4 metres per second squared. Check it against the constant-acceleration formula {m:s=ut+frac(1, 2)a t^2}: the velocity when {m:t=0} is {m:v=4*0+3=3} metres per second, so {m:u=3} metres per second, and with {m:u=3} metres per second and {m:a=4} metres per second squared it gives {m:3t+frac(1, 2)*4*t^2=3t+2t^2}, the same as {m:s}.</p>
+    <p>Differentiate {m:2t^2+3t}: {m:frac(d, dt)(2t^2)=4t} and {m:frac(d, dt)(3t)=3}, so {m:v=frac(ds, dt)=4t+3}. When {m:t=2}, {m:v=4*2+3=11} metres per second, which is between 9 and 13, as it should be. The velocity is {m:4t+3}, so it also changes with time. Its rate of change is the acceleration: {m:a=frac(dv, dt)=4} metres per second squared. This particle has a constant acceleration of 4 metres per second squared. Check it against the constant-acceleration formula {m:s=ut+frac(1, 2)a t^2}: the velocity when {m:t=0} is {m:v=4*0+3=3} metres per second, so {m:u=3} metres per second, and with {m:u=3} metres per second and {m:a=4} metres per second squared it gives {m:3t+frac(1, 2)*4t^2=3t+2t^2}, the same as {m:s}.</p>
     <div class="key">
       <p><b>Key idea:</b></p>
       <ul class="tick">
         <li>Velocity is the rate of change of displacement: {m:v=frac(ds, dt)}. It is the derivative of {m:s} with respect to {m:t}.</li>
-        <li>Acceleration is the rate of change of velocity: {m:a=frac(dv, dt)}. It is the derivative of the derivative, the second derivative of {m:s}: {m:a=frac(d^2s, dt^2)}.</li>
+        <li>Acceleration is the rate of change of velocity: {m:a=frac(dv, dt)}. It is the derivative of the derivative, the second derivative of {m:s}: {m:a=frac(d^2*s, dt^2)}.</li>
         <li>Differentiate a power of {m:t} term by term: multiply by the power, then take 1 off the power. A number on its own becomes 0.</li>
         <li>To find a value at a given time, differentiate first, then put the time into the result. Putting the time in first leaves a number, and a number has derivative 0.</li>
         <li>When {m:v=0}, the particle is <em>{term:instantaneously-at-rest|instantaneously at rest}</em>: not moving at that instant. (Earlier pages called this momentarily at rest.) It is then usually about to change direction.</li>
@@ -544,7 +544,7 @@
       <div class="solution"><p>His {m:v=3t^2} is 0 when {m:t=0}, but the question says 4. With the constant, {m:v=3t^2+c}, and {m:4=0+c} gives {m:c=4}. So {m:v=3t^2+4}, which is 16 when {m:t=2}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Cara says:</b> &ldquo;A particle starts from rest, and its acceleration is {m:a=2t} metres per second squared. I use {m:v=u+at}: {m:v=0+2t*t=2t^2}. So when {m:t=3}, the velocity is 18 metres per second.&rdquo; What went wrong?</p>
+      <p class="qtext"><b>Cara says:</b> &ldquo;A particle starts from rest, and its acceleration is {m:a=2t} metres per second squared. I use {m:v=u+at}: {m:v=0+2tt=2t^2}. So when {m:t=3}, the velocity is 18 metres per second.&rdquo; What went wrong?</p>
       <ul class="options">
         <li data-correct>{m:v=u+at} works only when the acceleration is constant, and {m:2t} changes with time</li>
         <li data-why="The particle starts from rest, so u = 0. That part is right.">The starting velocity should not be 0</li>
