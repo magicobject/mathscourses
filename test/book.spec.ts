@@ -943,12 +943,11 @@ test.describe('the Courses page', () => {
     await expect(page.locator('.chip', { hasText: 'New' })).toHaveCount(0);
     const ks1 = page.locator('.card', { hasText: 'KS1 Maths Missions' });
     await expect(ks1.locator('.card-watermark')).toHaveText('Coming January 2027');
-    const link = ks1.getByRole('link', { name: /Open the KS1 missions/ });
-    await link.click();
+    await expect(ks1).toContainText('Coming January 2027');
+    await expect(ks1.getByRole('link')).toHaveCount(0); // no button and no hint: the card opens on a double click
+    await ks1.click();
     await expect(page).toHaveURL(/\/courses\/$/);
-    await expect(ks1.locator('.double-click-hint')).toContainText('twice');
-    await page.waitForTimeout(1000); // the first click is forgotten after a moment
-    await link.dblclick();
+    await ks1.dblclick();
     await expect(page).toHaveURL(/\/courses\/ks1\/$/);
     // "Parents & Carers" kept its space where the menu links are flex items (phone width), where a space at the start of an inline child is dropped.
     await page.setViewportSize({ width: 360, height: 800 });
@@ -991,8 +990,8 @@ test.describe('the Courses page', () => {
     await expect(furtherMechanics.getByRole('link', { name: /Open the Further Mechanics topics/ })).toHaveAttribute('href', 'further-mechanics/');
     const ks1 = page.locator('.card', { hasText: 'KS1 Maths Missions' });
     await expect(ks1).toContainText('Work in progress');
-    await expect(ks1.getByRole('link')).toHaveCount(1);
-    await expect(ks1.getByRole('link', { name: /Open the KS1 missions/ })).toHaveAttribute('href', 'ks1/');
+    await expect(ks1.getByRole('link')).toHaveCount(0); // opens on a double click until the course opens
+    await expect(ks1).toHaveAttribute('data-double-click-href', 'ks1/');
     const beyond = page.locator('.card', { hasText: 'Beyond A-level' });
     await expect(beyond.getByRole('link')).toHaveCount(1);
     await expect(beyond.getByRole('link', { name: /Open the Beyond A-level topics/ })).toHaveAttribute('href', 'beyond/');

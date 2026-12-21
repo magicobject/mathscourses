@@ -12,22 +12,12 @@ document.addEventListener('DOMContentLoaded', function () {
     links[i].setAttribute('href', 'mailto:' + address);
   }
 
-  // A link marked data-double-click only opens on two quick clicks (or two quick presses of Enter), with a hint after the first one.
-  // Used for the KS1 card on /courses until the course opens; without JavaScript the link is an ordinary link.
-  var guardedLinks = document.querySelectorAll('a[data-double-click]');
-  for (var g = 0; g < guardedLinks.length; g++) {
-    (function (guardedLink) {
-      var lastClickAt = 0;
-      var card = guardedLink.closest('.card');
-      var hint = card ? card.querySelector('.double-click-hint') : null;
-      guardedLink.addEventListener('auxclick', function (event) { event.preventDefault(); });
-      guardedLink.addEventListener('click', function (event) {
-        event.preventDefault();
-        var now = Date.now();
-        if (now - lastClickAt <= 900) { lastClickAt = 0; window.location.href = guardedLink.getAttribute('href'); return; }
-        lastClickAt = now;
-        if (hint) { hint.textContent = 'Click or press Enter twice, quickly, to open it.'; }
-      });
-    })(guardedLinks[g]);
+  // A card marked data-double-click-href opens that page when it is double clicked, with no link or hint shown.
+  // Used for the KS1 card on /courses until the course opens (a private way in for review).
+  var doubleClickCards = document.querySelectorAll('[data-double-click-href]');
+  for (var g = 0; g < doubleClickCards.length; g++) {
+    (function (card) {
+      card.addEventListener('dblclick', function () { window.location.href = card.getAttribute('data-double-click-href'); });
+    })(doubleClickCards[g]);
   }
 });
