@@ -463,7 +463,7 @@ test('the page states the conditions on each general rule, and each rule is true
   expect(text).toContain('Any fraction can be cancelled until the numerator and denominator have no common factor.');
   expect(range(1, 60).every((a) => range(1, 60).every((b) => { const g = gcd(a, b); return gcd(a / g, b / g) === 1 && Math.abs(a / g / (b / g) - a / b) < 1e-12; }))).toBe(true);
   // rational and irrational: with exact fractions
-  expect(text).toContain('For a rational number r and an irrational number x: r+x is irrational. If r is not 0, r*x is irrational.');
+  expect(text).toContain('For a rational number r and an irrational number x: r+x is irrational. If r is not 0, rx is irrational.');
   const fr = (n: number, d: number) => ({ n, d });
   const add = (x: { n: number; d: number }, y: { n: number; d: number }) => fr(x.n * y.d + y.n * x.d, x.d * y.d);
   const sub = (x: { n: number; d: number }, y: { n: number; d: number }) => fr(x.n * y.d - y.n * x.d, x.d * y.d);

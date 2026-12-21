@@ -697,7 +697,7 @@ test('the general rules on the page are pinned with the maths behind them', () =
     // y^2 = x z for consecutive terms (x, y not 0)
     for (let i = 0; i + 2 < t.length; i += 1) expect(close(t[i + 1] ** 2, t[i] * t[i + 2], 1e-9)).toBe(true);
   }
-  expect(text).toContain('The nth term is u_n=a*r^(n-1).');
+  expect(text).toContain('The nth term is u_n=ar^(n-1).');
   expect(text).toContain('If r is positive, every term has the same sign as a. If r is negative, the signs alternate.');
   expect(text).toContain('If a > 0 and r > 1, the terms increase. If a > 0 and 0 < r < 1, the terms decrease and get closer to 0.');
   expect(text).toContain('Only r is raised to the power.');
@@ -708,7 +708,7 @@ test('the general rules on the page are pinned with the maths behind them', () =
   expect(solve((r) => r ** 4 - 16)).toEqual([-2, 2]);
   expect(solve((r) => r ** 2 + 9)).toEqual([]);
   expect(text).toContain('If the power is odd, r^k=c has one real solution. If the power is even and c is positive, it has two solutions, one positive and one negative.');
-  expect(text).toContain('Three numbers x, y and z are consecutive terms of a geometric sequence when frac(y, x)=frac(z, y). If x and y are not 0, this gives y^2=x*z.');
+  expect(text).toContain('Three numbers x, y and z are consecutive terms of a geometric sequence when frac(y, x)=frac(z, y). If x and y are not 0, this gives y^2=xz.');
   // the sum formula, in both forms, equals adding the terms one at a time, for r not 1; and r = 1 gives n a
   for (const [a, r] of [...cases, [4, 1.1], [1, 2], [9, -1], [2, 0.9]] as [number, number][]) {
     for (let n = 1; n <= 12; n += 1) {
@@ -723,7 +723,7 @@ test('the general rules on the page are pinned with the maths behind them', () =
   }
   expect(sumTo(5, 1, 10)).toBe(50);
   expect(text).toContain('The same value is S_n=frac(a(r^n-1), r-1).');
-  expect(text).toContain('If r=1, every term is a and the formula cannot be used, because 1-r=0. Then S_n=n*a.');
+  expect(text).toContain('If r=1, every term is a and the formula cannot be used, because 1-r=0. Then S_n=na.');
   // a block of terms: S_q - S_(p-1) keeps the pth term; S_q - S_p drops it
   for (const [p, q] of [[2, 5], [5, 8], [5, 10], [3, 3]]) {
     expect(close(sumBlock(3, 2, p, q), sumTo(3, 2, q) - sumTo(3, 2, p - 1), 1e-9)).toBe(true);
@@ -785,7 +785,7 @@ test('the general rules on the page are pinned with the maths behind them', () =
   expect(1 + 5 / 100).toBe(1.05);
   expect(1 - 20 / 100).toBe(0.8);
   expect(text).toContain('Increase by p%: r=1+frac(p, 100). Decrease by p%: r=1-frac(p, 100), for p between 0 and 100.');
-  expect(text).toContain('After n changes, a starting value V becomes V*r^n, where r is the multiplier.');
+  expect(text).toContain('After n changes, a starting value V becomes Vr^n, where r is the multiplier.');
   expect(text).toContain('The condition abs(r) < 1 must hold.');
   // the formula-sheet note, the Edexcel proof tag, scope note and "where this goes next" paragraph
   expect(text).toContain('[Learn] is not given in the exam');
@@ -1134,7 +1134,7 @@ test('the page has five numbered lessons in order, each with a Key idea, worked 
   expect(lesson2).toContain('<b>Proofs you should be able to write.</b>');
   expect(plain(lesson2)).toContain('[Edx]');
   const proof = plain(/<b>Proofs you should be able to write\.<\/b>[\s\S]*?<\/div>/.exec(lesson2)![0]);
-  for (const step of ['S_n=a+a*r+a*r^2+...+a*r^(n-1)', 'r*S_n=a*r+a*r^2+a*r^3+...+a*r^n', 'S_n-r*S_n=a-a*r^n', 'S_n(1-r)=a(1-r^n)', 'S_n=frac(a(1-r^n), 1-r)']) expect(proof, step).toContain(step);
+  for (const step of ['S_n=a+ar+ar^2+...+ar^(n-1)', 'rS_n=ar+ar^2+ar^3+...+ar^n', 'S_n-rS_n=a-ar^n', 'S_n(1-r)=a(1-r^n)', 'S_n=frac(a(1-r^n), 1-r)']) expect(proof, step).toContain(step);
   // the sum to infinity sentence states the condition every time it is used in a formula
   const uses = [...plain(SOURCE).matchAll(/S_\(infinity\)=frac\(a, 1-r\)/g)];
   expect(uses.length).toBeGreaterThanOrEqual(2);

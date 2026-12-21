@@ -125,20 +125,20 @@ const CHECKS: Check[] = [
   { find: 'exact value of sin(60deg)', answer: S(60), slips: [{ typed: '1/2', calc: S(30), says: /That is sin\(30deg\)/ }] },
   { find: 'Solve sin(x)=0.5 for 0deg', answer: sols((x) => S(x) - 0.5, 0, 360).map((v) => Math.round(v)), slips: [{ typed: '30', calc: 30, says: /one solution/ }] },
   { find: 'Find its circumference in terms of pi', answer: 2 * PI * 5, slips: [{ typed: '25pi', calc: PI * 25, says: /That is the area/ }] },
-  { find: 'Find its area in terms of pi', answer: PI * 3 ** 2, slips: [{ typed: '6pi', calc: 2 * PI * 3, says: /used 2\*pi\*r, the circumference/ }, { typed: '3pi', calc: PI * 3, says: /did not square the radius/ }] },
+  { find: 'Find its area in terms of pi', answer: PI * 3 ** 2, slips: [{ typed: '6pi', calc: 2 * PI * 3, says: /used 2pi\*r, the circumference/ }, { typed: '3pi', calc: PI * 3, says: /did not square the radius/ }] },
   { find: 'What fraction of a full turn', answer: 60 / 360, slips: [{ typed: '6', calc: 360 / 60, says: /upside down/ }] },
   // ----- 1. measuring an angle with the circle -----
   { find: 'Write 120\u00b0 in radians', answer: 120 * (PI / 180), slips: [{ typed: '3pi/2', calc: (180 / 120) * PI, says: /used frac\(180, 120\)/ }, { typed: '120pi', calc: 120 * PI, says: /did not divide by 180/ }] },
-  { find: 'Write frac(5*pi, 6) radians in degrees', answer: ((5 * PI) / 6) * (180 / PI), slips: [{ typed: '2.62', calc: (5 * PI) / 6, says: /still in radians/ }] },
+  { find: 'Write frac(5pi, 6) radians in degrees', answer: ((5 * PI) / 6) * (180 / PI), slips: [{ typed: '2.62', calc: (5 * PI) / 6, says: /still in radians/ }] },
   { find: 'Write 3 radians in degrees', answer: dp(3 * (180 / PI), 1), slips: [{ typed: '0.0524', calc: 3 * (PI / 180), says: /multiplied by frac\(pi, 180\)/ }] },
   // ----- 2. exact values in radians -----
   { find: 'exact value of tan(frac(pi, 3))', answer: Math.tan(PI / 3), slips: [{ typed: '1/sqrt(3)', calc: Math.tan(PI / 6), says: /tan\(frac\(pi, 6\)\)/ }] },
-  { find: 'exact value of cos(frac(2*pi, 3))', answer: Math.cos((2 * PI) / 3), slips: [{ typed: '1/2', calc: 0.5, says: /size but not the sign/ }] },
-  { find: 'exact value of sin(frac(5*pi, 3))', answer: Math.sin((5 * PI) / 3), slips: [{ typed: 'sqrt(3)/2', calc: sqrt3 / 2, says: /size but not the sign/ }, { typed: '-1/2', calc: -Math.sin(PI / 6), says: /sin\(frac\(pi, 6\)\) with a minus sign/ }] },
+  { find: 'exact value of cos(frac(2pi, 3))', answer: Math.cos((2 * PI) / 3), slips: [{ typed: '1/2', calc: 0.5, says: /size but not the sign/ }] },
+  { find: 'exact value of sin(frac(5pi, 3))', answer: Math.sin((5 * PI) / 3), slips: [{ typed: 'sqrt(3)/2', calc: sqrt3 / 2, says: /size but not the sign/ }, { typed: '-1/2', calc: -Math.sin(PI / 6), says: /sin\(frac\(pi, 6\)\) with a minus sign/ }] },
   { find: 'Find cos(2), where the angle', answer: sf(Math.cos(2)), slips: [{ typed: '0.999', calc: Math.cos(2 * RAD), says: /You used degrees/ }] },
   // ----- 3. arc length -----
   { find: 'Find the length of the arc of this sector', answer: 8 * 0.9, slips: [{ typed: '3.6', calc: (8 * 0.9) / 2, says: /You halved the answer/ }, { typed: '8.9', calc: 8 + 0.9, says: /added the radius and the angle/ }] },
-  { find: 'radius 6 cm and angle frac(2*pi, 3)', answer: 6 * ((2 * PI) / 3), slips: [{ typed: '2pi/3', calc: (2 * PI) / 3, says: /That is the angle/ }] },
+  { find: 'radius 6 cm and angle frac(2pi, 3)', answer: 6 * ((2 * PI) / 3), slips: [{ typed: '2pi/3', calc: (2 * PI) / 3, says: /That is the angle/ }] },
   { find: 'An arc of length 15 cm', answer: 15 / 6, slips: [{ typed: '0.4', calc: 6 / 15, says: /divided the radius by the arc length/ }, { typed: '143.2', calc: (15 / 6) * (180 / PI), says: /angle in degrees/ }] },
   { find: 'radius 10 cm and angle 1.2 radians. Find its perimeter', answer: 2 * 10 + 10 * 1.2, slips: [{ typed: '12', calc: 10 * 1.2, says: /arc only/ }, { typed: '22', calc: 10 + 10 * 1.2, says: /added one radius/ }] },
   { find: 'radius 5 cm and angle 80\u00b0', answer: sf(5 * (80 * RAD)), slips: [{ typed: '400', calc: 5 * 80, says: /used 80 as the angle/ }, { typed: '1.4', calc: 80 * RAD, says: /angle in radians/ }] },
@@ -153,7 +153,7 @@ const CHECKS: Check[] = [
   { find: 'length of the chord AB', answer: sf(2 * 8 * Math.sin(PI / 4)), slips: [{ typed: '16', calc: 2 * 8 * Math.sin(PI / 2), says: /sin\(theta\) instead of sin\(frac\(theta, 2\)\)/ }] },
   { find: 'perimeter of the segment cut off', answer: sf(8 * (PI / 2) + 2 * 8 * Math.sin(PI / 4)), slips: [{ typed: '12.6', calc: 8 * (PI / 2), says: /arc only/ }, { typed: '28.6', calc: 8 * (PI / 2) + 16, says: /added the two radii/ }] },
   { find: 'radius 5 cm and angle 1 radian', answer: sf(0.5 * 25 * (1 - Math.sin(1))), slips: [{ typed: '12.3', calc: 0.5 * 25 * (1 - Math.sin(1 * RAD)), says: /degree mode/ }] },
-  { find: 'radius 4 cm and angle frac(5*pi, 6)', answer: sf(2 * 4 * Math.sin((5 * PI) / 12)), slips: [{ typed: '4', calc: 2 * 4 * Math.sin((5 * PI) / 6), says: /sin\(theta\) instead of sin\(frac\(theta, 2\)\)/ }, { typed: '0.183', calc: 2 * 4 * Math.sin(((5 * PI) / 12) * RAD), says: /degree mode/ }] },
+  { find: 'radius 4 cm and angle frac(5pi, 6)', answer: sf(2 * 4 * Math.sin((5 * PI) / 12)), slips: [{ typed: '4', calc: 2 * 4 * Math.sin((5 * PI) / 6), says: /sin\(theta\) instead of sin\(frac\(theta, 2\)\)/ }, { typed: '0.183', calc: 2 * 4 * Math.sin(((5 * PI) / 12) * RAD), says: /degree mode/ }] },
   // ----- 6. graphs and equations in radians -----
   { find: 'period of y=sin(x)', answer: 2 * PI, slips: [{ typed: 'pi', calc: PI, says: /period of tan\(x\)/ }, { typed: '360', calc: 360, says: /period in degrees/ }] },
   { find: 'next asymptote', answer: sols((x) => Math.cos(x), 2, 5)[0], slips: [{ typed: 'pi', calc: PI, says: /At pi the tangent is 0/ }, { typed: '2pi', calc: 2 * PI, says: /period of sine/ }] },
@@ -161,19 +161,19 @@ const CHECKS: Check[] = [
   { find: 'Solve sin(x)=0.8', answer: sols((x) => Math.sin(x) - 0.8, 0, 2 * PI).map((v) => sf(v)), slips: [{ typed: '0.927', calc: acute, says: /one solution/ }, { typed: '0.927 or 5.36', calc: [acute, 2 * PI - acute], says: /pair for cosine/ }, { typed: '53.1 or 126.9', calc: [acute / RAD, 180 - acute / RAD], says: /degree mode/ }] },
   { find: 'Solve tan(x)=-1', answer: sols((x) => Math.sin(x) + Math.cos(x), 0.1, 2 * PI - 0.1), slips: [{ typed: '-pi/4 or 3pi/4', calc: [-PI / 4, (3 * PI) / 4], says: /not in the interval/ }] },
   { find: 'Solve sin(2x)=frac(sqrt(3), 2)', answer: sols((x) => Math.sin(2 * x) - sqrt3 / 2, 0, PI), slips: [{ typed: 'pi/3 or 2pi/3', calc: [PI / 3, (2 * PI) / 3], says: /values of 2x/ }] },
-  { find: 'Solve sin(x)=-frac(1, 2) for -pi', answer: sols((x) => Math.sin(x) + 0.5, -PI, PI), slips: [{ typed: '7pi/6 or 11pi/6', calc: [(7 * PI) / 6, (11 * PI) / 6], says: /between 0 and 2\*pi/ }, { typed: '-pi/6', calc: -PI / 6, says: /only one solution/ }, { typed: 'pi/6 or 5pi/6', calc: [PI / 6, (5 * PI) / 6], says: /solve sin\(x\)=frac\(1, 2\)/ }] },
+  { find: 'Solve sin(x)=-frac(1, 2) for -pi', answer: sols((x) => Math.sin(x) + 0.5, -PI, PI), slips: [{ typed: '7pi/6 or 11pi/6', calc: [(7 * PI) / 6, (11 * PI) / 6], says: /between 0 and 2pi/ }, { typed: '-pi/6', calc: -PI / 6, says: /only one solution/ }, { typed: 'pi/6 or 5pi/6', calc: [PI / 6, (5 * PI) / 6], says: /solve sin\(x\)=frac\(1, 2\)/ }] },
   // ----- 7. small angles -----
   { find: 'estimate cos(0.05)', answer: dp(1 - 0.05 ** 2 / 2, 5), slips: [{ typed: '0.9975', calc: 1 - 0.05 ** 2, says: /did not halve/ }, { typed: '0.975', calc: 1 - 0.05 / 2, says: /halved theta/ }] },
   { find: 'estimate sin(6deg)', answer: sf(6 * RAD), slips: [{ typed: '6', calc: 6, says: /used 6 as the angle/ }] },
-  { find: 'frac(sin(5*theta), theta)', answer: 5, slips: [{ typed: '1', calc: 1, says: /frac\(sin\(theta\), theta\)/ }] },
-  { find: 'frac(tan(2*theta), sin(3*theta))', answer: 2 / 3, slips: [{ typed: '3/2', calc: 3 / 2, says: /upside down/ }] },
+  { find: 'frac(sin(5theta), theta)', answer: 5, slips: [{ typed: '1', calc: 1, says: /frac\(sin\(theta\), theta\)/ }] },
+  { find: 'frac(tan(2theta), sin(3theta))', answer: 2 / 3, slips: [{ typed: '3/2', calc: 3 / 2, says: /upside down/ }] },
   // ----- flip it -----
   { find: 'exactly as long as the radius', answer: dp(1 * (180 / PI), 1), slips: [{ typed: '1', calc: 1, says: /angle in radians/ }] },
-  { find: 'An arc of length 7*pi cm', answer: ((7 * PI) / 10) * (180 / PI), slips: [{ typed: '2.2', calc: (7 * PI) / 10, says: /angle in radians/ }] },
+  { find: 'An arc of length 7pi cm', answer: ((7 * PI) / 10) * (180 / PI), slips: [{ typed: '2.2', calc: (7 * PI) / 10, says: /angle in radians/ }] },
   { find: 'Write 1.5 radians in degrees', answer: dp(1.5 * (180 / PI), 1), slips: [{ typed: '0.0262', calc: 1.5 * (PI / 180), says: /multiplied by frac\(pi, 180\)/ }] },
   { find: 'Write 112.5\u00b0 in radians', answer: 112.5 * (PI / 180), slips: [{ typed: '112.5pi', calc: 112.5 * PI, says: /did not divide by 180/ }] },
   // ----- mixed review -----
-  { find: 'Write frac(3*pi, 10) radians in degrees', answer: ((3 * PI) / 10) * (180 / PI), slips: [{ typed: '0.942', calc: (3 * PI) / 10, says: /still in radians/ }] },
+  { find: 'Write frac(3pi, 10) radians in degrees', answer: ((3 * PI) / 10) * (180 / PI), slips: [{ typed: '0.942', calc: (3 * PI) / 10, says: /still in radians/ }] },
   { find: 'Solve tan(x)=sqrt(3)', answer: sols((x) => Math.sin(x) - sqrt3 * Math.cos(x), 0.01, 2 * PI - 0.01), slips: [{ typed: 'pi/3', calc: PI / 3, says: /one solution/ }, { typed: 'pi/3 or 2pi/3', calc: [PI / 3, PI - PI / 3], says: /pair for sine/ }] },
   { find: 'perimeter 18 cm', answer: (18 - 2 * 5) / 5, slips: [{ typed: '3.6', calc: 18 / 5, says: /whole perimeter/ }, { typed: '2.6', calc: (18 - 5) / 5, says: /took away one radius/ }] },
   { find: 'an arc of length 6 cm', answer: 0.5 * 4 * 6, slips: [{ typed: '24', calc: 4 * 6, says: /left out the half/ }] },
@@ -183,7 +183,7 @@ const CHECKS: Check[] = [
   { find: 'area of the shaded region R', answer: sf(regionR), slips: [{ typed: '37.7', calc: 0.5 * 144 * (PI / 6), says: /area of the sector OAB only/ }, { typed: '41.6', calc: triangleOAT, says: /area of the whole triangle OAT/ }] },
   { find: 'perimeter is 20 cm and its area is 16', answer: radii.map((r) => Math.round(r * 1e6) / 1e6), slips: [{ typed: '8', calc: 8, says: /one of the two roots/ }] },
   { find: 'One of the two values of r', answer: (20 - 2 * 8) / 8, slips: [{ typed: '8', calc: (20 - 2 * 2) / 2, says: /angle for r=2/ }] },
-  { find: 'frac(1-cos(2*theta), theta*tan(theta))', answer: Math.round(((1 - Math.cos(2e-3)) / (1e-3 * Math.tan(1e-3))) * 1e3) / 1e3, slips: [{ typed: '0.5', calc: 0.5, says: /used theta instead of 2\*theta/ }, { typed: '4', calc: 4, says: /left out the half/ }] },
+  { find: 'frac(1-cos(2theta), theta tan(theta))', answer: Math.round(((1 - Math.cos(2e-3)) / (1e-3 * Math.tan(1e-3))) * 1e3) / 1e3, slips: [{ typed: '0.5', calc: 0.5, says: /used theta instead of 2theta/ }, { typed: '4', calc: 4, says: /left out the half/ }] },
   { find: 'Solve 2 sin^2(x)-3 sin(x)+1=0', answer: quad.map((v) => sf(v)), slips: [{ typed: '0.524 or 2.62', calc: [PI / 6, (5 * PI) / 6], says: /sin\(x\)=frac\(1, 2\) only/ }, { typed: '30 or 90 or 150', calc: [30, 90, 150], says: /degree mode/ }] },
   { find: 'Find the angle AOB', answer: sf(angleAOB), slips: [{ typed: '53.1', calc: angleAOB / RAD, says: /angle in degrees/ }, { typed: '0.644', calc: Math.atan2(3, 4), says: /used frac\(3, 4\)/ }] },
   { find: 'area of the sector OAB', answer: sf(0.5 * 25 * angleAOB), slips: [{ typed: '23.2', calc: 25 * angleAOB, says: /left out the half/ }] },
@@ -670,8 +670,8 @@ test('every calculator value, exact value and rounded value the page quotes is r
     ['tan^(-1)(frac(4, 3))=0.927', Math.atan(4 / 3), 0.927, 3], ['180-30=150', 150, 150, 0],
     ['2*frac(180, pi)=frac(360, pi)', 2 * (180 / PI), 360 / PI, 9], ['frac(360, pi)=114.6', 360 / PI, 114.6, 1], ['1.75*frac(180, pi)=100.3deg', 1.75 * (180 / PI), 100.3, 1],
     ['0.5*frac(180, pi)=28.6deg', 0.5 * (180 / PI), 28.6, 1], ['1.5*frac(180, pi)=85.9', 1.5 * (180 / PI), 85.9, 1],
-    ['frac(8*pi, 3)=8.378', (8 * PI) / 3, 8.378, 3], ['4*sqrt(3)=6.928', 4 * sqrt3, 6.928, 3],
-    ['9*pi=28.3', 9 * PI, 28.3, 1], ['6*sqrt(3)=10.4', 6 * sqrt3, 10.4, 1], ['3*pi=9.425', 3 * PI, 9.425, 3], ['24*sqrt(3)=41.57', 24 * sqrt3, 41.57, 2], ['12*pi=37.70', 12 * PI, 37.7, 2],
+    ['frac(8pi, 3)=8.378', (8 * PI) / 3, 8.378, 3], ['4*sqrt(3)=6.928', 4 * sqrt3, 6.928, 3],
+    ['9pi=28.3', 9 * PI, 28.3, 1], ['6*sqrt(3)=10.4', 6 * sqrt3, 10.4, 1], ['3pi=9.425', 3 * PI, 9.425, 3], ['24*sqrt(3)=41.57', 24 * sqrt3, 41.57, 2], ['12pi=37.70', 12 * PI, 37.7, 2],
   ];
   const missing: string[] = [];
   const maths = [...SOURCE.matchAll(/\{m:([^}]*)\}/g)].map((m) => m[1]);
@@ -1166,19 +1166,19 @@ test('the formulae are marked Learn or Given, and the page says what the markers
 
 test('the page states the conditions on each general rule exactly', () => {
   const text = plain(SOURCE);
-  expect(text).toContain('s=r theta, where s is the arc length, r is the radius and theta is the angle at the centre in radians. The radius r is positive, and theta is between 0 and 2*pi.');
-  expect(text).toContain('A=frac(1, 2) r^2 theta, where A is the area, r is the radius and theta is the angle at the centre in radians. The radius r is positive, and theta is between 0 and 2*pi.');
+  expect(text).toContain('s=r theta, where s is the arc length, r is the radius and theta is the angle at the centre in radians. The radius r is positive, and theta is between 0 and 2pi.');
+  expect(text).toContain('A=frac(1, 2) r^2 theta, where A is the area, r is the radius and theta is the angle at the centre in radians. The radius r is positive, and theta is between 0 and 2pi.');
   expect(text).toContain('Here theta is in radians and between 0 and pi, so that the segment is the smaller part of the circle.');
-  expect(text).toContain('for theta between 0 and 2*pi.');
+  expect(text).toContain('for theta between 0 and 2pi.');
   expect(text).toContain('For sine and cosine, k must be between -1 and 1 (including both). If it is not, there are no solutions.');
   expect(text).toContain('where n is any whole number: positive, negative or zero.');
   expect(text).toContain('For a small angle theta, in radians:');
   expect(text).toContain('The smaller theta is, the better the approximation. They only work in radians.');
   expect(text).toContain('If the angle is in degrees, change it to radians first.');
   expect(text).toContain('At A-level, an angle written without a degree sign, such as theta=2, is in radians.');
-  expect(text).toContain('If theta is above 2*pi or below 0, add or subtract 2*pi until it is between 0 and 2*pi.');
-  expect(text).toContain('In quadrant 2 it is pi-theta. In quadrant 3 it is theta-pi. In quadrant 4 it is 2*pi-theta.');
-  expect(text).toContain('Sine uses alpha and pi-alpha. Cosine uses alpha and 2*pi-alpha in an interval from 0 to 2*pi. Tangent uses alpha and alpha+pi.');
+  expect(text).toContain('If theta is above 2pi or below 0, add or subtract 2pi until it is between 0 and 2pi.');
+  expect(text).toContain('In quadrant 2 it is pi-theta. In quadrant 3 it is theta-pi. In quadrant 4 it is 2pi-theta.');
+  expect(text).toContain('Sine uses alpha and pi-alpha. Cosine uses alpha and 2pi-alpha in an interval from 0 to 2pi. Tangent uses alpha and alpha+pi.');
   expect(text).toContain('A segment has no radii on its boundary: its boundary is the arc and the chord.');
   expect(text).toContain('Both need theta in radians.');
   expect(text).toContain('When sin(x)=1 or sin(x)=-1, and when cos(x)=1 or cos(x)=-1, the two solutions in each turn are the same angle. There is one solution in each turn, not two.');
@@ -1194,14 +1194,14 @@ test('the corrected rule sentences are pinned, and each is true', () => {
   const text = plain(SOURCE);
   // the second solution of cosine in 0..2pi is 2pi - alpha, which is the same as -alpha plus a full turn
   for (const a of [0.3, 1, 1.4]) expect(Math.cos(2 * PI - a)).toBeCloseTo(Math.cos(-a), 12);
-  expect(text).toContain('For cos(x)=k it is -alpha, which is 2*pi-alpha in an interval from 0 to 2*pi.');
+  expect(text).toContain('For cos(x)=k it is -alpha, which is 2pi-alpha in an interval from 0 to 2pi.');
   // an angle written with no degree sign is read as radians: sin 30 is -0.988, not 0.5
   expect(text).toContain('In radian mode, sin(30) means the sine of 30 radians, which is -0.988.');
   // the calculator on this page: it starts in degrees, has a DEG/RAD button, and the page also shows the degrees route for radians
   expect(text).toContain('The calculator on this page starts in degrees. Press RAD in the DEG | RAD switch at the top of its keypad, and it works in radians.');
   expect(text).toContain('type sin(x * 180 / \u03c0) for sin(x).');
   // the half-turn and full-turn traps
-  expect(text).toContain('A half turn is pi, and a full turn is 2*pi.');
+  expect(text).toContain('A half turn is pi, and a full turn is 2pi.');
   expect(text).toContain('Rounding pi to 3.14 early in a question.');
   // the chord comes from half the angle
   expect(text).toContain('The half-chord is opposite that angle, so it is r sin(frac(theta, 2)).');
@@ -1303,7 +1303,7 @@ test('the ways a student types an answer are accepted, and a wrong one is not', 
   yes(dec, ['0.927 or 2.21', '2.21 or 0.927', '0.927, 2.21', '0.927,2.21', 'x=0.927 or x=2.21', '2.21 and 0.927', '0.927 2.21']);
   no(dec, ['0.927', '2.21', '0.93 or 2.21', '0.927 or 5.36']);
   // a surd
-  const surd = get('exact value of sin(frac(5*pi, 3))');
+  const surd = get('exact value of sin(frac(5pi, 3))');
   yes(surd, ['-sqrt(3)/2', '-sqrt3/2', '-\u221a3/2', '-(sqrt(3))/2', '-(sqrt3)/2', '-0.5sqrt(3)', '\u2212sqrt(3)/2']);
   no(surd, ['sqrt(3)/2', '-1/2', '-0.866', '-sqrt(3)']);
   const root = get('exact length of AT');
@@ -1313,11 +1313,11 @@ test('the ways a student types an answer are accepted, and a wrong one is not', 
   const arc = get('Find the length of the arc of this sector');
   yes(arc, ['7.2', '7.2 cm', '7.20']);
   no(arc, ['72', '0.72', '']);
-  const deg = get('Write frac(5*pi, 6) radians in degrees');
+  const deg = get('Write frac(5pi, 6) radians in degrees');
   yes(deg, ['150', '150\u00b0', '150 degrees', '150deg']);
   no(deg, ['2.62', '5pi/6']);
   // fractions and decimals that mean the same
-  const frac = get('frac(tan(2*theta), sin(3*theta))');
+  const frac = get('frac(tan(2theta), sin(3theta))');
   yes(frac, ['2/3', '4/6']);
   no(frac, ['3/2', '0.67']);
 });
