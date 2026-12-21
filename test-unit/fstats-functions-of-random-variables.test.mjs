@@ -321,7 +321,7 @@ test('the numbers printed in the lessons, worked examples and solutions are the 
     `{m:P(Y<=2)=P(X>=3)=1-F(3)=1-frac(5, 12)=frac(7, 12)}`,
     `{m:G(y)=frac(4-y^(-2), 3)}`, `{m:g(y)=frac(2, 3y^3)}`, `=frac(1, 3)(-1+4)=1}`,
     `{m:g(y)=frac(1, 12)}`, `{m:g(y)=G'(y)=frac(2y, 16)=frac(y, 8)}`,
-    `{m:frac(1, 2)*y*frac(y, 2)=frac(y^2, 4)}`, `{m:h(x)=2sqrt(x)}`, `{m:h(x)=x^(frac(1, 3))}`, `{m:h(x)=5x+1}`,
+    `{m:frac(1, 2)y*frac(y, 2)=frac(y^2, 4)}`, `{m:h(x)=2sqrt(x)}`, `{m:h(x)=x^(frac(1, 3))}`, `{m:h(x)=5x+1}`,
     // solutions
     `{m:F(9)=frac(9, 12)=0.75}`, `{m:-3*9=-27}`, `{m:F(9)=frac(81, 225)=0.36}`, `{m:P(Y<=11)=F(2)=frac(4+2, 20)=${exact(twenty(2))}}`,
     `{m:G(y)=P(X<=2y)=F(2y)=frac(8y^3, 216)=frac(y^3, 27)}`, `{m:P(Y<=1.4)=F(1.96)=frac(1.96, 4)=${exact(quarter(1.96))}}`,

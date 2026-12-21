@@ -76,7 +76,7 @@ const CASES = [
   { q: '250 metres of cable', dp: 4, keys: [pmf(4, 250 * 0.01)], wrongs: [binomialPmf(4, 250, 0.01)] },
   { q: 'very large field of plants', dp: 4, keys: [1 - cdf(5, 1000 * 0.004)], wrongs: [1 - cdf(6, 1000 * 0.004)] },
   { q: 'P(X=0)=0.04', dp: 3, keys: [-Math.log(0.04)], wrongs: [`-${fixed(-Math.log(0.04), 3)}`, -Math.log10(0.04)] },
-  { q: 'P(X=2)=2*P(X=3)', dp: null, keys: [3 / 2], wrongs: [0.25], check: () => {
+  { q: 'P(X=2)=2P(X=3)', dp: null, keys: [3 / 2], wrongs: [0.25], check: () => {
     // lambda^2/2 = 2 lambda^3/6 at lambda = 1.5, and the slip (dropping 3!) solves lambda^2/2 = 2 lambda^3 at 0.25
     assert.ok(Math.abs(pmf(2, 1.5) - 2 * pmf(3, 1.5)) < 1e-12);
     assert.ok(Math.abs(0.25 ** 2 / 2 - 2 * 0.25 ** 3) < 1e-12);

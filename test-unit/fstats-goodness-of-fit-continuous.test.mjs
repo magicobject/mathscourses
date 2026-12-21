@@ -227,7 +227,7 @@ test('the numbers printed in the worked examples are the recomputed ones', () =>
   // combined classes
   assert.deepEqual(roundedTo2(printed('FAULTS').expected), [31.48, 19.09, 18.6, 10.83]);
   assert.deepEqual(roundedTo2(printed('MARKS').expected), [13.36, 48.35, 76.58, 48.35, 13.36]);
-  expectContains('{m:E=31.48}, 19.09, 18.60, 6.84 and {m:80*e^(-3)=3.98}');
+  expectContains('{m:E=31.48}, 19.09, 18.60, 6.84 and {m:80e^(-3)=3.98}');
   expectContains('&ldquo;more than 4&rdquo; has {m:E=10.83} and {m:O=8+4=12}');
   assert.deepEqual(roundedTo2(expectedOf(80, FAULTS_UNCOMBINED.probabilities)), [31.48, 19.09, 18.6, 6.84, 3.98]);
   assert.deepEqual(roundedTo2(MARKS_UNCOMBINED.expected), [1.24, 12.12, 48.35, 76.58, 48.35, 12.12, 1.24]);

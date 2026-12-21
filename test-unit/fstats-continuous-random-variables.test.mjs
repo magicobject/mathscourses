@@ -248,7 +248,7 @@ test('the numbers printed in the lessons, worked examples, solutions and check-l
     `{m:P(1<X<3)=0.375+0.375=${exact(simpson(triangleDensity, 1, 3))}}`, `{m:frac(1, 2)*1*0.25=${exact(simpson(triangleDensity, 0, 1))}}`,
     `{m:2k+6k=8k=1}`, `{m:frac(3, 20)=0.15}, and {m:0.15+0.2=0.35}`,
     `{m:f(x)=frac(6x^2-x^3, 108)}`, `{m:f(4)=frac(16*2, 108)}`, `{m:f(0)=frac(6, 9)}`, `{m:f(1)=frac(16, 27)}`,
-    `{m:a^2=36} and {m:a=${Math.sqrt(0.36 * 100)}}`, `{m:frac(1, 2)*6*h=3h=1}`, `{m:7^3=343}`,
+    `{m:a^2=36} and {m:a=${Math.sqrt(0.36 * 100)}}`, `{m:frac(1, 2)*6h=3h=1}`, `{m:7^3=343}`,
     // solutions
     `{m:[x^2]_1^3=9-1=8}`, `{m:k+2k+3k+4k=10k=1}`, `{m:0.15*2=0.3} and {m:0.4*1=0.4}`,
     `At 0.5, {m:0.5-frac(0.125, 3)=frac(11, 24)}`, `{m:P(0<X<0.5)=0.75*frac(11, 24)=frac(11, 32)=0.34375}`,

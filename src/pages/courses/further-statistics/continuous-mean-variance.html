@@ -158,7 +158,7 @@
 <section>
   <div class="wrap narrow">
     <h2>2. Variance</h2>
-    <p><b>An example first.</b> For {m:f(x)=frac(x, 2)} from 0 to 2, the mean is {m:frac(4, 3)}. The variance is found as for a discrete variable: first {m:E(X^2)}, with {m:x^2} in place of {m:x}, then take away the square of the mean. {m:E(X^2)=int(0, 2) x^2*frac(x, 2) dx=[frac(x^4, 8)]_0^2=2}, so {m:Var(X)=2-(frac(4, 3))^2=frac(2, 9)}.</p>
+    <p><b>An example first.</b> For {m:f(x)=frac(x, 2)} from 0 to 2, the mean is {m:frac(4, 3)}. The variance is found as for a discrete variable: first {m:E(X^2)}, with {m:x^2} in place of {m:x}, then take away the square of the mean. {m:E(X^2)=int(0, 2) x^2frac(x, 2) dx=[frac(x^4, 8)]_0^2=2}, so {m:Var(X)=2-(frac(4, 3))^2=frac(2, 9)}.</p>
     <div class="key">
       <p><b>Key idea:</b> the {term:variance-of-a-random-variable|variance} is found in two steps:</p>
       <p>{md:Var(X)=E(X^2)-(E(X))^2}</p>
@@ -237,7 +237,7 @@
 <section>
   <div class="wrap narrow">
     <h2>3. Functions of X</h2>
-    <p><b>An example first.</b> In lesson 2 you needed {m:E(X^2)}, and you found it by putting {m:x^2} in front of the density. The same move gives the mean of any function of {m:X}. For {m:f(x)=frac(x, 2)} from 0 to 2, the mean of {m:X^3} is {m:int(0, 2) x^3*frac(x, 2) dx=[frac(x^5, 10)]_0^2=frac(32, 10)=3.2}.</p>
+    <p><b>An example first.</b> In lesson 2 you needed {m:E(X^2)}, and you found it by putting {m:x^2} in front of the density. The same move gives the mean of any function of {m:X}. For {m:f(x)=frac(x, 2)} from 0 to 2, the mean of {m:X^3} is {m:int(0, 2) x^3frac(x, 2) dx=[frac(x^5, 10)]_0^2=frac(32, 10)=3.2}.</p>
     <div class="key">
       <p><b>Key idea:</b> the mean of a function {m:g(X)} integrates {m:g(x)} times the density:</p>
       <p>{md:E(g(X))=int(p, q) g(x) f(x) dx}</p>
@@ -250,19 +250,19 @@
     <div class="worked">
       <h3>Worked example: the mean of 1/X</h3>
       <p>{m:X} has density {m:f(x)=frac(x, 4)} for {m:x} from 1 to 3. Find {m:E(frac(1, X))}, and compare it with {m:frac(1, E(X))}.</p>
-      <ol class="steps"><li>{m:E(frac(1, X))=int(1, 3) frac(1, x)*frac(x, 4) dx=int(1, 3) frac(1, 4) dx=[frac(x, 4)]_1^3=0.5}.</li><li>{m:E(X)=int(1, 3) frac(x^2, 4) dx=frac(13, 6)}, so {m:frac(1, E(X))=frac(6, 13)=0.4615}.</li></ol>
+      <ol class="steps"><li>{m:E(frac(1, X))=int(1, 3) frac(1, x)frac(x, 4) dx=int(1, 3) frac(1, 4) dx=[frac(x, 4)]_1^3=0.5}.</li><li>{m:E(X)=int(1, 3) frac(x^2, 4) dx=frac(13, 6)}, so {m:frac(1, E(X))=frac(6, 13)=0.4615}.</li></ol>
       <p>The two are different, so the mean of {m:frac(1, X)} cannot be found by putting the mean of {m:X} into {m:frac(1, x)}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a cost that depends on X</h3>
       <p>{m:X} has density {m:f(x)=frac(x+1, 4)} for {m:x} from 0 to 2. A cost is {m:X^2+2X}. Find its mean.</p>
-      <ol class="steps"><li>{m:E(X^2+2X)=int(0, 2) (x^2+2x)*frac(x+1, 4) dx=frac(1, 4)int(0, 2) (x^3+3x^2+2x) dx}.</li><li>{m:=frac(1, 4)[frac(x^4, 4)+x^3+x^2]_0^2=frac(1, 4)(4+8+4)=4}.</li></ol>
+      <ol class="steps"><li>{m:E(X^2+2X)=int(0, 2) (x^2+2x)frac(x+1, 4) dx=frac(1, 4)int(0, 2) (x^3+3x^2+2x) dx}.</li><li>{m:=frac(1, 4)[frac(x^4, 4)+x^3+x^2]_0^2=frac(1, 4)(4+8+4)=4}.</li></ol>
       <p>This agrees with {m:E(X^2)+2E(X)=frac(5, 3)+frac(7, 3)=4}, using the mean and the mean of the square from lesson 2.</p>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>{m:X} has density {m:f(x)=frac(3x^2, 64)} for {m:x} from 0 to 4. Find {m:E(frac(1, X))}.</p>
-      <ol class="steps"><li>{m:frac(1, x)*frac(3x^2, 64)=frac(3x, 64)}, whose antiderivative is {m:3x^2} divided by <span class="blank" data-answers="128">___</span>.</li><li>At {m:x=4} it is {m:frac(48, 128)}, so {m:E(frac(1, X))=} <span class="blank" data-answers="0.375">___</span>.</li></ol>
+      <ol class="steps"><li>{m:frac(1, x)frac(3x^2, 64)=frac(3x, 64)}, whose antiderivative is {m:3x^2} divided by <span class="blank" data-answers="128">___</span>.</li><li>At {m:x=4} it is {m:frac(48, 128)}, so {m:E(frac(1, X))=} <span class="blank" data-answers="0.375">___</span>.</li></ol>
       <details class="check-line"><summary>Check my answer</summary><p>An antiderivative of {m:frac(3x, 64)} is {m:frac(3x^2, 128)}, which is {m:frac(48, 128)=0.375} at 4 and 0 at 0.</p></details>
     </div>
   </div>
@@ -604,7 +604,7 @@
       <div class="solution"><p>{m:E(X)=int(0, 4) x*frac(x, 8) dx=frac(64, 24)=frac(8, 3)}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Bea says:</b> {m:f(x)=frac(x, 8)} for {m:x} from 0 to 4, so {m:Var(X)=int(0, 4) x^2*frac(x, 8) dx=8}. What went wrong?</p>
+      <p class="qtext"><b>Bea says:</b> {m:f(x)=frac(x, 8)} for {m:x} from 0 to 4, so {m:Var(X)=int(0, 4) x^2frac(x, 8) dx=8}. What went wrong?</p>
       <ul class="options">
         <li data-correct>She has found {m:E(X^2)}: the variance takes away the square of the mean</li>
         <li data-why="The integral of x squared times f(x) is the right first step. It is E(X squared), not yet the variance.">The integral should have {m:x^3} in it</li>

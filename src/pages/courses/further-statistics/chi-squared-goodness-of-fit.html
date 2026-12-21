@@ -89,7 +89,7 @@
       <p><b>Key idea:</b> a {term:goodness-of-fit|goodness of fit} test.</p>
       <ul class="tick">
         <li>{m:H_0}: the model fits the data (say which model). {m:H_1}: the model does not fit.</li>
-        <li>Each expected frequency is the model&rsquo;s probability for that class times the total: {m:E=N*P("class")}. The expected frequencies add up to {m:N}.</li>
+        <li>Each expected frequency is the model&rsquo;s probability for that class times the total: {m:E=NP("class")}. The expected frequencies add up to {m:N}.</li>
         <li>{m:X^2} is worked out exactly as before, from every class: the sum of {m:frac((O-E)^2, E)}. Only big values are evidence against the model, so the test uses the upper tail.</li>
         <li>If the model is given in full, the only {term:constraint|constraint} is that the totals agree, so {m:nu="number of classes"-1}.</li>
       </ul>
@@ -113,7 +113,7 @@
     <h2>Check your knowledge: expected frequencies from a model</h2>
     <div class="q" data-answers="91" data-mode="value">
       <p class="qtext">A model gives a class probability 0.35, and there are 260 observations. Find the expected frequency of that class. Type the number only.</p>
-      <ol class="ladder"><li>Multiply the probability by the number of observations.</li><li>{m:E=N*P("class")}.</li></ol>
+      <ol class="ladder"><li>Multiply the probability by the number of observations.</li><li>{m:E=NP("class")}.</li></ol>
       <ul class="wrong">
         <li data-if="0.35">That is the probability. Multiply it by the 260 observations to get a frequency.</li>
       </ul>
@@ -167,7 +167,7 @@
       <p><b>Key idea:</b> a model given in full.</p>
       <ul class="tick">
         <li>Uniform: every expected frequency is {m:frac(N, "number of classes")}.</li>
-        <li>Given ratios, such as 9 : 3 : 3 : 1: add the parts ({m:9+3+3+1=16}), and each class expects its share, {m:frac(9, 16)*N} and so on.</li>
+        <li>Given ratios, such as 9 : 3 : 3 : 1: add the parts ({m:9+3+3+1=16}), and each class expects its share, {m:frac(9, 16)N} and so on.</li>
         <li>Nothing is worked out from the data, so {m:nu="number of classes"-1}.</li>
       </ul>
     </div>
@@ -319,15 +319,15 @@
     <div class="key">
       <p><b>Key idea:</b> fitting {m:B(n, p)}.</p>
       <ul class="tick">
-        <li>If {m:p} is not given, estimate it: the mean of the data is {m:n*p}, so {m:p=frac("mean", n)}.</li>
-        <li>Each {m:E=N*P(S=s)}, from the binomial probability function.</li>
+        <li>If {m:p} is not given, estimate it: the mean of the data is {m:np}, so {m:p=frac("mean", n)}.</li>
+        <li>Each {m:E=NP(S=s)}, from the binomial probability function.</li>
         <li>{m:nu="classes"-1}, or {m:"classes"-2} if {m:p} was estimated.</li>
       </ul>
     </div>
     <div class="worked">
       <h3>Worked example: do the seeds fit a binomial model?</h3>
       <p>Test, at the 5% level, whether {m:S} can be modelled by a binomial distribution.</p>
-      <ol class="steps"><li>{m:H_0}: {m:S} has a binomial distribution {m:B(4, p)}. {m:H_1}: it does not.</li><li>The total number of seeds that grew is {m:0*14+1*30+2*55+3*46+4*15=338}, so the mean is {m:frac(338, 160)=2.1125}, and {m:p=frac(2.1125, 4)=0.528125}.</li><li>{m:E=160*P(S=s)}: 7.93, 35.51, 59.62, 44.49, 12.45. All are at least 5.</li><li>The contributions are 4.640, 0.856, 0.358, 0.052 and 0.524. They add up to {m:X^2=6.4297}, which is 6.43.</li><li>5 classes, {m:p} estimated: {m:nu=5-1-1=3}, and the 5% critical value is 7.815. 6.43 is less, so do not reject {m:H_0}.</li></ol>
+      <ol class="steps"><li>{m:H_0}: {m:S} has a binomial distribution {m:B(4, p)}. {m:H_1}: it does not.</li><li>The total number of seeds that grew is {m:0*14+1*30+2*55+3*46+4*15=338}, so the mean is {m:frac(338, 160)=2.1125}, and {m:p=frac(2.1125, 4)=0.528125}.</li><li>{m:E=160P(S=s)}: 7.93, 35.51, 59.62, 44.49, 12.45. All are at least 5.</li><li>The contributions are 4.640, 0.856, 0.358, 0.052 and 0.524. They add up to {m:X^2=6.4297}, which is 6.43.</li><li>5 classes, {m:p} estimated: {m:nu=5-1-1=3}, and the 5% critical value is 7.815. 6.43 is less, so do not reject {m:H_0}.</li></ol>
       <p>There is not enough evidence at the 5% level to suggest that a binomial model does not fit the number of seeds that grow.</p>
     </div>
     <div class="worked faded">
@@ -343,9 +343,9 @@
     <h2>Check your knowledge: fitting a binomial</h2>
     <div class="q" data-answers="0.3" data-mode="value">
       <p class="qtext">A binomial model {m:B(6, p)} is fitted to some data whose mean is 1.8. Estimate {m:p}, exactly. Type the number only.</p>
-      <ol class="ladder"><li>The mean of {m:B(n, p)} is {m:n*p}.</li><li>What is {m:n} here?</li></ol>
+      <ol class="ladder"><li>The mean of {m:B(n, p)} is {m:np}.</li><li>What is {m:n} here?</li></ol>
       <ul class="wrong">
-        <li data-if="1.8">That is the mean, {m:n*p}. Divide it by {m:n=6} to estimate {m:p}.</li>
+        <li data-if="1.8">That is the mean, {m:np}. Divide it by {m:n=6} to estimate {m:p}.</li>
       </ul>
       <div class="solution"><p>{m:6p=1.8}, so {m:p=0.3}.</p></div>
     </div>
@@ -403,13 +403,13 @@
     <div class="worked">
       <h3>Worked example: do goals fit a Poisson model?</h3>
       <p>Test, at the 5% level, whether {m:G} can be modelled by a Poisson distribution, using the mean 1.4 as the estimate of {m:lambda}.</p>
-      <ol class="steps"><li>{m:H_0}: {m:G} has a Poisson distribution. {m:H_1}: it does not.</li><li>{m:E=120*P(G=g)} for 0 to 3: 29.59, 41.43, 29.00, 13.53. For 4 or more: {m:120*(1-P(G<=3))=6.45}.</li><li>The contributions are 0.067, 0.284, 0.034, 0.016 and 0.047. They add up to {m:X^2=0.4488}, which is 0.449.</li><li>5 classes, {m:lambda} estimated: {m:nu=3}, and the 5% critical value is 7.815. 0.449 is less, so do not reject {m:H_0}.</li></ol>
+      <ol class="steps"><li>{m:H_0}: {m:G} has a Poisson distribution. {m:H_1}: it does not.</li><li>{m:E=120P(G=g)} for 0 to 3: 29.59, 41.43, 29.00, 13.53. For 4 or more: {m:120(1-P(G<=3))=6.45}.</li><li>The contributions are 0.067, 0.284, 0.034, 0.016 and 0.047. They add up to {m:X^2=0.4488}, which is 0.449.</li><li>5 classes, {m:lambda} estimated: {m:nu=3}, and the 5% critical value is 7.815. 0.449 is less, so do not reject {m:H_0}.</li></ol>
       <p>There is not enough evidence at the 5% level to suggest that a Poisson model does not fit the number of home goals.</p>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>Calls to a help line are counted in 100 one-minute periods, in the classes 0, 1, 2, 3 and 4 or more. The model is {m:"Po"(2)}, with {m:lambda=2} given.</p>
-      <ol class="steps"><li>For 4 or more, {m:E=100*(1-P(C<=3))=} <span class="blank" data-answers="14.29">___</span> to 2 decimal places, where {m:C} is the number of calls.</li><li>Nothing was estimated, so {m:nu=} <span class="blank" data-answers="4">___</span>.</li></ol>
+      <ol class="steps"><li>For 4 or more, {m:E=100(1-P(C<=3))=} <span class="blank" data-answers="14.29">___</span> to 2 decimal places, where {m:C} is the number of calls.</li><li>Nothing was estimated, so {m:nu=} <span class="blank" data-answers="4">___</span>.</li></ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:P(C<=3)=0.857123}, so {m:E=100*0.142877=14.29}. {m:nu=5-1=4}.</p></details>
     </div>
   </div>
@@ -421,7 +421,7 @@
       <p class="qtext">A model {m:"Po"(1.5)} is fitted to 200 observations in the classes 0, 1, 2 and 3 or more. Find the expected frequency of the class 3 or more, to 2 decimal places. Type the number only.</p>
       <ol class="ladder"><li>The last class is everything from 3 up.</li><li>Use {m:1-P(Y<=2)}, where {m:Y sim "Po"(1.5)}.</li></ol>
       <ul class="wrong">
-        <li data-if="25.10">That is {m:200*P(Y=3)}, for exactly 3. The class is 3 or more.</li>
+        <li data-if="25.10">That is {m:200P(Y=3)}, for exactly 3. The class is 3 or more.</li>
       </ul>
       <div class="solution"><p>{m:P(Y<=2)=0.808847}, so {m:E=200*0.191153=38.23}.</p></div>
     </div>
@@ -507,7 +507,7 @@
       <p class="qtext">A model {m:"Geo"(0.4)} is fitted to 250 observations, with last class &ldquo;4 or more&rdquo;. Find the expected frequency of that class, exactly. Type the number only.</p>
       <ol class="ladder"><li>4 or more trials means the first 3 are all failures.</li><li>What is the probability of one failure, and how many failures come first?</li></ol>
       <ul class="wrong">
-        <li data-if="21.6">That is {m:250*P(Y=4)}, where {m:Y sim "Geo"(0.4)}: exactly 4 trials. The class is 4 or more.</li>
+        <li data-if="21.6">That is {m:250P(Y=4)}, where {m:Y sim "Geo"(0.4)}: exactly 4 trials. The class is 4 or more.</li>
       </ul>
       <div class="solution"><p>{m:0.6^3=0.216}, so {m:E=250*0.216=54}.</p></div>
     </div>
@@ -558,7 +558,7 @@
     <div class="worked">
       <h3>Worked example: combining the tail</h3>
       <p>Test, at the 5% level, whether a Poisson model fits the errors.</p>
-      <ol class="steps"><li>{m:E=100*P(R=r)}, where {m:R} is the number of errors on a page: 40.66, 36.59, 16.47, 4.94, 1.11 and 0.23 for 5 or more. The last three are below 5.</li><li>Combine 3, 4 and 5 or more into &ldquo;3 or more&rdquo;: observed 8, expected 6.29. Every expected frequency is now at least 5.</li><li>{m:H_0}: the errors have a Poisson distribution. {m:H_1}: they do not.</li><li>The contributions are 0.464, 0.854, 0.013 and 0.468, so {m:X^2=1.7990}, which is 1.80.</li><li>4 classes, {m:lambda} estimated: {m:nu=4-1-1=2}, and the 5% critical value is 5.991. 1.80 is less, so do not reject {m:H_0}.</li></ol>
+      <ol class="steps"><li>{m:E=100P(R=r)}, where {m:R} is the number of errors on a page: 40.66, 36.59, 16.47, 4.94, 1.11 and 0.23 for 5 or more. The last three are below 5.</li><li>Combine 3, 4 and 5 or more into &ldquo;3 or more&rdquo;: observed 8, expected 6.29. Every expected frequency is now at least 5.</li><li>{m:H_0}: the errors have a Poisson distribution. {m:H_1}: they do not.</li><li>The contributions are 0.464, 0.854, 0.013 and 0.468, so {m:X^2=1.7990}, which is 1.80.</li><li>4 classes, {m:lambda} estimated: {m:nu=4-1-1=2}, and the 5% critical value is 5.991. 1.80 is less, so do not reject {m:H_0}.</li></ol>
       <p>There is not enough evidence at the 5% level to suggest that a Poisson model does not fit the number of errors on a page.</p>
     </div>
     <div class="worked faded">
@@ -584,7 +584,7 @@
       <p class="qtext">A model {m:"Po"(1.2)} is fitted to 90 observations, with last class &ldquo;4 or more&rdquo;. Find the expected frequency of that class, to 2 decimal places. Type the number only.</p>
       <ol class="ladder"><li>Use {m:1-P(Y<=3)}, where {m:Y sim "Po"(1.2)}.</li><li>Multiply by 90, and then ask: is it at least 5?</li></ol>
       <ul class="wrong">
-        <li data-if="2.34">That is {m:90*P(Y=4)}, for exactly 4. The class is 4 or more.</li>
+        <li data-if="2.34">That is {m:90P(Y=4)}, for exactly 4. The class is 4 or more.</li>
       </ul>
       <div class="solution"><p>{m:P(Y<=3)=0.966231}, so {m:E=90*0.033769=3.04}. That is below 5, so the class is combined with 3.</p></div>
     </div>
@@ -801,14 +801,14 @@
       </ul>
       <div class="solution">
         <p>{m:P(M=2)=frac(e^(-1.8)*1.8^2, 2)=0.267784}, so {m:E=26.78}.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:100*P(M=2)} with {m:lambda=1.8}</li><li><b>A1</b> for 26.78</li></ul>
+        <ul class="markscheme"><li><b>M1</b> for {m:100P(M=2)} with {m:lambda=1.8}</li><li><b>A1</b> for 26.78</li></ul>
       </div>
     </div>
     <div class="q" data-answers="10.87" data-mode="value" data-marks="2">
       <p class="qtext"><b>(b)</b> [2 marks] Find the expected frequency of the class 4 or more. Type the answer to 2 decimal places, then write the working on paper and open the mark scheme.</p>
       <ol class="ladder"><li>The class includes every value from 4 up.</li><li>Take {m:P(M<=3)} from 1.</li></ol>
       <ul class="wrong">
-        <li data-if="7.23">That is {m:100*P(M=4)}, for exactly 4. The class is 4 or more.</li>
+        <li data-if="7.23">That is {m:100P(M=4)}, for exactly 4. The class is 4 or more.</li>
       </ul>
       <div class="solution">
         <p>{m:P(M<=3)=0.891292}, so {m:E=100*0.108708=10.87}.</p>
@@ -829,7 +829,7 @@
       <p class="qtext"><b>(a)</b> [2 marks] Find the expected frequency of the class 4 or more, exactly. Type the answer, then write the working on paper and open the mark scheme.</p>
       <ol class="ladder"><li>4 or more throws means the first 3 miss.</li><li>Multiply that probability by 160.</li></ol>
       <ul class="wrong">
-        <li data-if="16.875">That is {m:160*P(T=4)}, for exactly 4 throws.</li>
+        <li data-if="16.875">That is {m:160P(T=4)}, for exactly 4 throws.</li>
       </ul>
       <div class="solution">
         <p>{m:0.75^3=0.421875}, so {m:E=160*0.421875=67.5}.</p>
@@ -886,7 +886,7 @@
   <div class="wrap narrow">
     <h2>Why it works</h2>
     <ul class="tick">
-      <li><b>Why {m:E=N*P("class")}.</b> If the model is right, each observation falls in a class with the model&rsquo;s probability, so out of {m:N} you expect {m:N} times that probability.</li>
+      <li><b>Why {m:E=NP("class")}.</b> If the model is right, each observation falls in a class with the model&rsquo;s probability, so out of {m:N} you expect {m:N} times that probability.</li>
       <li><b>Why the same {m:X^2}.</b> It measures the gap between observed and expected frequencies, whatever the expected ones came from.</li>
       <li><b>Why an estimate costs a degree of freedom.</b> A parameter fitted to the data pulls the expected frequencies towards the observed ones, so {m:X^2} tends to be smaller. Taking a degree of freedom off moves the critical value down to match.</li>
       <li><b>Why the last class is &ldquo;or more&rdquo;.</b> The classes must cover every value the model allows, so that the probabilities add up to 1.</li>

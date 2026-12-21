@@ -76,7 +76,7 @@
       <ul class="tick">
         <li>A {term:class-boundary|class boundary} is shared by the two classes it separates. That is harmless: the variable lands exactly on it with probability 0. Classes must have no gaps and no overlaps, and between them cover every value the model allows.</li>
         <li>The probability of the class from {m:a} to {m:b} is {m:F(b)-F(a)}. For a continuous uniform distribution that is the width of the class over the length of the whole range.</li>
-        <li>Each expected frequency is {m:E=N*P("class")}, and the expected frequencies add up to {m:N}.</li>
+        <li>Each expected frequency is {m:E=NP("class")}, and the expected frequencies add up to {m:N}.</li>
         <li>{m:X^2} and the decision work exactly as in the test for a discrete model. If the model is given in full, nothing is estimated, so {m:nu="number of classes"-1}.</li>
       </ul>
     </div>
@@ -162,7 +162,7 @@
       <ul class="tick">
         <li>The probability of the class from {m:a} to {m:b} is the area {m:int(a, b) f(x) dx}, which is {m:F(b)-F(a)}. Find {m:F} first if the question does not give it: an antiderivative of {m:f} that is 0 at the start of the range.</li>
         <li>A density is a height, not a probability, so {m:f(b)-f(a)} is never the probability of a class.</li>
-        <li>Then {m:E=N*P("class")}, and the expected frequencies add up to {m:N}. If every class is used, check this before going on.</li>
+        <li>Then {m:E=NP("class")}, and the expected frequencies add up to {m:N}. If every class is used, check this before going on.</li>
         <li>A model given in full has {m:nu="number of classes"-1}.</li>
       </ul>
     </div>
@@ -420,7 +420,7 @@
     <div class="worked">
       <h3>Worked example: gaps between faults</h3>
       <p>The times {m:T} hours between 80 faults have a mean of 2.0, so an exponential model is fitted with {m:lambda=frac(1, 2)=0.5}, estimated from the data. The classes 0 to 1, 1 to 2, 2 to 4, 4 to 6 and more than 6 have 35, 16, 17, 8 and 4 faults. Test, at the 5% level, whether the model fits.</p>
-      <ol class="steps"><li>{m:H_0}: the times are exponential. {m:H_1}: they are not.</li><li>{m:E=31.48}, 19.09, 18.60, 6.84 and {m:80*e^(-3)=3.98}. The last class expects less than 5, so combine it with the one before: &ldquo;more than 4&rdquo; has {m:E=10.83} and {m:O=8+4=12}.</li><li>The contributions are 0.39, 0.50, 0.14 and 0.13, so {m:X^2=1.16}.</li><li>4 classes after combining and one estimated parameter, so {m:nu=4-1-1=2}. The 5% critical value is 5.991. 1.16 is less, so do not reject {m:H_0}.</li></ol>
+      <ol class="steps"><li>{m:H_0}: the times are exponential. {m:H_1}: they are not.</li><li>{m:E=31.48}, 19.09, 18.60, 6.84 and {m:80e^(-3)=3.98}. The last class expects less than 5, so combine it with the one before: &ldquo;more than 4&rdquo; has {m:E=10.83} and {m:O=8+4=12}.</li><li>The contributions are 0.39, 0.50, 0.14 and 0.13, so {m:X^2=1.16}.</li><li>4 classes after combining and one estimated parameter, so {m:nu=4-1-1=2}. The 5% critical value is 5.991. 1.16 is less, so do not reject {m:H_0}.</li></ol>
       <p>There is not enough evidence at the 5% level to suggest that the times are not exponential.</p>
     </div>
     <div class="worked">
@@ -440,8 +440,8 @@
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>An exponential model with {m:lambda=0.2}, given by a manufacturer, is fitted to 60 times. The classes 0 to 5, 5 to 10, 10 to 15 and more than 15 have 28, 17, 11 and 4 values. The last class expects {m:60*e^(-3)=2.99}, so it is combined with the one before to give &ldquo;more than 10&rdquo;.</p>
-      <ol class="steps"><li>{m:E=60*e^(-2)=} <span class="blank" data-answers="8.12">___</span>, to 2 decimal places.</li><li>There are 3 classes and nothing is estimated, so {m:nu=} <span class="blank" data-answers="2">___</span>.</li></ol>
+      <p>An exponential model with {m:lambda=0.2}, given by a manufacturer, is fitted to 60 times. The classes 0 to 5, 5 to 10, 10 to 15 and more than 15 have 28, 17, 11 and 4 values. The last class expects {m:60e^(-3)=2.99}, so it is combined with the one before to give &ldquo;more than 10&rdquo;.</p>
+      <ol class="steps"><li>{m:E=60e^(-2)=} <span class="blank" data-answers="8.12">___</span>, to 2 decimal places.</li><li>There are 3 classes and nothing is estimated, so {m:nu=} <span class="blank" data-answers="2">___</span>.</li></ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:60*0.135335=8.1201}, which is 8.12. {m:3-1=2}. The class &ldquo;more than 10&rdquo; has {m:O=11+4=15}, and the 5% critical value for 2 degrees of freedom is 5.991.</p></details>
     </div>
   </div>
@@ -507,7 +507,7 @@
       <div class="flip-side"><h3>Backwards</h3><p>From an expected frequency to the probability, then to the boundary.</p></div>
     </div>
     <div class="key">
-      <p><b>Key idea:</b> divide the expected frequency by {m:N} to get the probability of the class, then solve for the boundary {m:c}. For a uniform model, the probability is a width over the whole length. For an exponential model, solve {m:e^(-lambda c)} or {m:1-e^(-lambda c)} for {m:c} with a logarithm. For a normal model, use the inverse normal function of your calculator to get {m:z}, then {m:c=mu+z*sigma}.</p>
+      <p><b>Key idea:</b> divide the expected frequency by {m:N} to get the probability of the class, then solve for the boundary {m:c}. For a uniform model, the probability is a width over the whole length. For an exponential model, solve {m:e^(-lambda c)} or {m:1-e^(-lambda c)} for {m:c} with a logarithm. For a normal model, use the inverse normal function of your calculator to get {m:z}, then {m:c=mu+z sigma}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a uniform model</h3>
@@ -549,7 +549,7 @@
     </div>
     <div class="q" data-answers="79.8" data-mode="value">
       <p class="qtext">{m:Y sim N(65, 9^2)} is tested on 300 observations, and the class &ldquo;more than {m:c}&rdquo; expects 15. Find {m:c}, to 1 decimal place. Type the number only.</p>
-      <ol class="ladder"><li>Divide the expected frequency by the number of observations: that is the probability above {m:c}.</li><li>Use the inverse normal function to get {m:z}, then {m:c=mu+z*sigma}.</li></ol>
+      <ol class="ladder"><li>Divide the expected frequency by the number of observations: that is the probability above {m:c}.</li><li>Use the inverse normal function to get {m:z}, then {m:c=mu+z sigma}.</li></ol>
       <ul class="wrong">
         <li data-if="50.2;50.196">That is the boundary with 15 expected below it. The class is above {m:c}, so {m:z} is positive.</li>
       </ul>

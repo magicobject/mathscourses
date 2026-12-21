@@ -21,7 +21,7 @@
     <div class="key">
       <p><b>Enough of choosing and of exclusive and independent events for this page.</b> You may not have met these yet. Choosing is taught in full on the A-level page <a href="../a-level/binomial-positive.html">Binomial expansion (positive whole-number powers)</a>, and the probability rules on the A-level Statistics page <a href="../a-level-statistics/probability-laws.html">Exclusive and independent events</a>.</p>
       <p>{m:nCr(n, r)} is the number of ways of choosing {m:r} objects from {m:n}, in any order. For example {m:nCr(5, 2)=10}. Lesson 4 builds it from the start.</p>
-      <p>Two events {m:A} and {m:B} that cannot both happen are exclusive, and then {m:P(A union B)=P(A)+P(B)}. Events that do not affect each other are independent, and then {m:P(A intersect B)=P(A)*P(B)}. For example, independent events with {m:P(A)=0.3} and {m:P(B)=0.5} have {m:P(A intersect B)=0.3*0.5=0.15}.</p>
+      <p>Two events {m:A} and {m:B} that cannot both happen are exclusive, and then {m:P(A union B)=P(A)+P(B)}. Events that do not affect each other are independent, and then {m:P(A intersect B)=P(A)P(B)}. For example, independent events with {m:P(A)=0.3} and {m:P(B)=0.5} have {m:P(A intersect B)=0.3*0.5=0.15}.</p>
     </div>
   </div>
 </section>
@@ -406,7 +406,7 @@
     <div class="worked">
       <h3>Worked example: at least one woman</h3>
       <p>A committee of 3 is chosen from 6 men and 4 women. It has at least one woman. How many committees are there?</p>
-      <ol class="steps"><li>All committees, with no restriction: {m:nCr(10, 3)=120}.</li><li>Committees with no woman, so all 3 are men: {m:nCr(6, 3)=20}.</li><li>At least one woman: {m:120-20=100}.</li><li>Check by cases: 1 woman is {m:4*nCr(6, 2)=60}, 2 women is {m:nCr(4, 2)*6=36}, and 3 women is {m:nCr(4, 3)=4}. These add to {m:60+36+4=100}.</li></ol>
+      <ol class="steps"><li>All committees, with no restriction: {m:nCr(10, 3)=120}.</li><li>Committees with no woman, so all 3 are men: {m:nCr(6, 3)=20}.</li><li>At least one woman: {m:120-20=100}.</li><li>Check by cases: 1 woman is {m:4nCr(6, 2)=60}, 2 women is {m:nCr(4, 2)*6=36}, and 3 women is {m:nCr(4, 3)=4}. These add to {m:60+36+4=100}.</li></ol>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
@@ -426,7 +426,7 @@
         <li data-if="43">That adds the two numbers of ways. Both choices are made together, so multiply.</li>
         <li data-if="1001">That is {m:nCr(14, 4)}, all the panels with no restriction on the number of doctors.</li>
       </ul>
-      <div class="solution"><p>{m:nCr(8, 2)*nCr(6, 2)=28*15=420}.</p></div>
+      <div class="solution"><p>{m:nCr(8, 2)nCr(6, 2)=28*15=420}.</p></div>
     </div>
     <div class="q" data-answers="596" data-mode="value">
       <p class="qtext">From a class of 9 girls and 8 boys, 3 pupils are chosen. At least one is a boy. How many choices are there? Type the number only.</p>
@@ -439,8 +439,8 @@
     <div class="q" data-type="mc">
       <p class="qtext">A team of 3 is chosen from 5 adults and 4 children, with either 1 or 2 children in it. Which expression is the number of teams?</p>
       <ul class="options">
-        <li data-correct>{m:nCr(4, 1)*nCr(5, 2)+nCr(4, 2)*nCr(5, 1)}</li>
-        <li data-why="The two cases cannot both happen, so their numbers of ways add. Multiplying is for choices that are all made at once.">{m:nCr(4, 1)*nCr(5, 2)*nCr(4, 2)*nCr(5, 1)}</li>
+        <li data-correct>{m:nCr(4, 1)nCr(5, 2)+nCr(4, 2)nCr(5, 1)}</li>
+        <li data-why="The two cases cannot both happen, so their numbers of ways add. Multiplying is for choices that are all made at once.">{m:nCr(4, 1)nCr(5, 2)nCr(4, 2)nCr(5, 1)}</li>
         <li data-why="That counts every team of 3, including teams with no children and teams with 3 children.">{m:nCr(9, 3)}</li>
       </ul>
       <ol class="ladder"><li>How many different cases are there?</li><li>Within a case, are choices made from both groups?</li></ol>
@@ -460,7 +460,7 @@
       <ul class="wrong">
         <li data-if="15">That is {m:nCr(6, 2)} only. It leaves out the choice of which twin is in the group.</li>
       </ul>
-      <div class="solution"><p>{m:nCr(2, 1)*nCr(6, 2)=2*15=30}.</p></div>
+      <div class="solution"><p>{m:nCr(2, 1)nCr(6, 2)=2*15=30}.</p></div>
     </div>
   </div>
 </section>
@@ -482,7 +482,7 @@
     <div class="worked">
       <h3>Worked example: a committee</h3>
       <p>A committee of 4 is chosen at random from 5 men and 3 women. Find the probability that it has exactly 2 women.</p>
-      <ol class="steps"><li>Numerator: choose 2 women and 2 men, {m:nCr(3, 2)*nCr(5, 2)=3*10=30}.</li><li>Denominator: all the committees, {m:nCr(8, 4)=70}.</li><li>{m:P("exactly 2 women")=frac(30, 70)=frac(3, 7)=0.4286}, to 4 decimal places.</li></ol>
+      <ol class="steps"><li>Numerator: choose 2 women and 2 men, {m:nCr(3, 2)nCr(5, 2)=3*10=30}.</li><li>Denominator: all the committees, {m:nCr(8, 4)=70}.</li><li>{m:P("exactly 2 women")=frac(30, 70)=frac(3, 7)=0.4286}, to 4 decimal places.</li></ol>
     </div>
     <div class="worked">
       <h3>Worked example: two letters together</h3>
@@ -523,7 +523,7 @@
       <ul class="wrong">
         <li data-if="0.0955">That leaves out the choice of the blue ball. Both choices are made, so multiply by the number of ways to choose it.</li>
       </ul>
-      <div class="solution"><p>{m:P("2 red")=frac(nCr(7, 2)*nCr(5, 1), nCr(12, 3))=frac(21*5, 220)=0.4773}, to 4 decimal places.</p></div>
+      <div class="solution"><p>{m:P("2 red")=frac(nCr(7, 2)nCr(5, 1), nCr(12, 3))=frac(21*5, 220)=0.4773}, to 4 decimal places.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Two cards are chosen at random from 52. A student finds the probability that both are hearts as {m:frac(nCr(13, 2), 52*51)}. What went wrong?</p>
@@ -666,7 +666,7 @@
       <div class="solution"><p>The block and the other 7 people make 8 objects, {m:8!} orders, and the two can swap, so {m:2*8! =80640} orders have them together. {m:362880-80640=282240}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Gus says:</b> a committee of 3 is chosen from 7 boys and 3 girls with at least one girl, in {m:nCr(3, 1)*nCr(9, 2)=108} ways. What went wrong?</p>
+      <p class="qtext"><b>Gus says:</b> a committee of 3 is chosen from 7 boys and 3 girls with at least one girl, in {m:nCr(3, 1)nCr(9, 2)=108} ways. What went wrong?</p>
       <ul class="options">
         <li data-correct>A committee with 2 or 3 girls is counted more than once. Use the total minus none: {m:nCr(10, 3)-nCr(7, 3)=85}</li>
         <li data-why="At least one girl does allow more than one girl. The slip is the double counting.">There must be exactly one girl</li>
@@ -785,7 +785,7 @@
         <li data-if="99">That adds the two numbers of ways. Both choices are made together, so multiply.</li>
       </ul>
       <div class="solution">
-        <p>{m:nCr(9, 3)*nCr(6, 2)=84*15=1260}.</p>
+        <p>{m:nCr(9, 3)nCr(6, 2)=84*15=1260}.</p>
         <ul class="markscheme"><li><b>M1</b> for {m:nCr(9, 3)} and {m:nCr(6, 2)}</li><li><b>M1</b> for multiplying them</li><li><b>A1</b> for 1260</li></ul>
       </div>
     </div>
@@ -796,7 +796,7 @@
         <li data-if="0.2517">That counts the panels with exactly 4 from Year 12 only. At least 4 includes the panels with 5 as well.</li>
       </ul>
       <div class="solution">
-        <p>4 from Year 12 and 1 from Year 13: {m:nCr(9, 4)*nCr(6, 1)=126*6=756}. All 5 from Year 12: {m:nCr(9, 5)=126}. The probability is {m:frac(756+126, 3003)=frac(882, 3003)=0.2937}, to 4 decimal places.</p>
+        <p>4 from Year 12 and 1 from Year 13: {m:nCr(9, 4)nCr(6, 1)=126*6=756}. All 5 from Year 12: {m:nCr(9, 5)=126}. The probability is {m:frac(756+126, 3003)=frac(882, 3003)=0.2937}, to 4 decimal places.</p>
         <ul class="markscheme"><li><b>M1</b> for adding the cases {m:756+126}</li><li><b>A1</b> for 0.2937</li></ul>
       </div>
     </div>
@@ -855,8 +855,8 @@
         <li data-if="0.0184">That divides by the number of ordered choices, 17160. Both counts must be selections, so divide by the answer to part (a).</li>
       </ul>
       <div class="solution">
-        <p>{m:frac(nCr(6, 2)*nCr(7, 2), nCr(13, 4))=frac(15*21, 715)=frac(315, 715)=0.4406}, to 4 decimal places.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:nCr(6, 2)*nCr(7, 2)}</li><li><b>M1</b> for dividing by 715</li><li><b>A1</b> for 0.4406</li></ul>
+        <p>{m:frac(nCr(6, 2)nCr(7, 2), nCr(13, 4))=frac(15*21, 715)=frac(315, 715)=0.4406}, to 4 decimal places.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:nCr(6, 2)nCr(7, 2)}</li><li><b>M1</b> for dividing by 715</li><li><b>A1</b> for 0.4406</li></ul>
       </div>
     </div>
     <div class="q" data-answers="0.2168" data-mode="value" data-marks="2">
