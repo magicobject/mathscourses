@@ -81,11 +81,11 @@ KS1 assumed: counting to 100 and in 2s, 3s, 5s, 10s; number bonds to 20; 2/5/10 
 | y5-negative | npv | Negative numbers in context | count forwards and backwards through zero; temperature and intervals | y4-negative |
 | y5-rounding | npv | Rounding to the nearest 100,000 | round any number to 1,000,000 to the nearest 10, 100, 1000, 10,000, 100,000 | y5-place-value, y4-rounding |
 | y5-roman | npv | Roman numerals to 1000 | read Roman numerals to M; years | y4-roman |
-| y5-add-sub | as | Adding and subtracting big numbers | more than 4 digits, formal methods and mental; rounding to check; multi-step problems | y4-column-add-sub, y5-place-value |
+| y5-add-sub | as | Adding and subtracting big numbers | more than 4 digits, formal methods and mental; rounding to check; multi-step problems | y4-column-add-sub, y5-place-value, y5-rounding |
 | y5-factors-primes | md | Multiples, factors and primes | multiples, factors, common factors; prime numbers, prime factors, composite numbers; whether a number up to 100 is prime; recall primes up to 19 | y4-mental-mult |
-| y5-squares-cubes | md | Square and cube numbers | recognise and use square and cube numbers and notation ² ³ | y5-factors-primes |
-| y5-mult-div-10 | md | × and ÷ by 10, 100 and 1000 | whole numbers and decimals; multiply and divide mentally drawing on known facts | y5-place-value, y4-hundredths |
-| y5-long-mult | md | Long multiplication | up to 4 digits × 1 or 2 digits, formal written method | y4-short-mult |
+| y5-squares-cubes | md | Square and cube numbers | recognise and use square and cube numbers and notation ² ³ | y5-factors-primes, y5-perimeter-area |
+| y5-mult-div-10 | md | × and ÷ by 10, 100 and 1000 | whole numbers and decimals; multiply and divide mentally drawing on known facts | y5-place-value, y4-hundredths, y5-decimals |
+| y5-long-mult | md | Long multiplication | up to 4 digits × 1 or 2 digits, formal written method | y4-short-mult, y5-place-value |
 | y5-short-div | md | Short division | up to 4 digits ÷ 1 digit, remainders interpreted in context | y4-md-problems |
 | y5-md-problems | md | Multi-step problems | mixed operations and the meaning of the equals sign; scaling by simple fractions; rate problems | y5-long-mult, y5-short-div |
 | y5-fractions-compare | fr | Compare and order fractions | denominators that are multiples of the same number; equivalent fractions incl. tenths and hundredths | y4-equivalent |

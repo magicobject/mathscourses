@@ -6,6 +6,6 @@ export const MISSION = {
   covers: "count forwards and backwards through zero; temperature and intervals",
   kid: "Learn to use negative numbers, like cold temperatures",
   needs: ["y4-negative"],
-  words: ["negative-number","temperature","interval","greater-than","less-than","order"],
+  words: ["negative-number","temperature","interval","greater-than","less-than"],
   flip: "Run it backwards: if a temperature falls 4 degrees and ends at -3, it started at 1.",
 };
