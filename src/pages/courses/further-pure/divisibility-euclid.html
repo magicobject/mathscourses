@@ -693,9 +693,9 @@
       <h3>Worked example: Euclid&rsquo;s algorithm on expressions</h3>
       <p>Find the HCF of {m:2n+1} and {m:3n+2}, for {m:n>=2}.</p>
       <ol class="steps">
-        <li>{m:3n+2=1*(2n+1)+(n+1)}.</li>
-        <li>{m:2n+1=1*(n+1)+n}.</li>
-        <li>{m:n+1=1*n+1}. The remainder is 1.</li>
+        <li>{m:3n+2=1(2n+1)+(n+1)}.</li>
+        <li>{m:2n+1=1(n+1)+n}.</li>
+        <li>{m:n+1=1n+1}. The remainder is 1.</li>
         <li>The last non-zero remainder is 1, so HCF({m:2n+1}, {m:3n+2}) is 1 for every {m:n>=2}. (For {m:n=1} the numbers are 3 and 5, which are coprime as well.)</li>
       </ol>
     </div>
@@ -703,7 +703,7 @@
       <h3>Worked example: an HCF that depends on {m:n}</h3>
       <p>Find the possible values of the HCF of {m:2n+3} and {m:4n+9}, and say when each occurs.</p>
       <ol class="steps">
-        <li>{m:4n+9=2*(2n+3)+3}. So the HCF of {m:2n+3} and {m:4n+9} equals the HCF of {m:2n+3} and 3.</li>
+        <li>{m:4n+9=2(2n+3)+3}. So the HCF of {m:2n+3} and {m:4n+9} equals the HCF of {m:2n+3} and 3.</li>
         <li>That is 3 if 3 divides {m:2n+3}, and 1 otherwise.</li>
         <li>3 divides {m:2n+3} exactly when 3 divides {m:2n}, which happens when 3 divides {m:n}, since 2 and 3 are coprime.</li>
         <li>Check: {m:n=3} gives 9 and 21, with HCF 3. And {m:n=4} gives 11 and 25, with HCF 1.</li>
@@ -740,11 +740,11 @@
       <h3>Now you finish it</h3>
       <p>Find the HCF of {m:3n+4} and {m:4n+5}, for {m:n>=2}.</p>
       <ol class="steps">
-        <li>{m:4n+5=1*(3n+4)+(n+1)}.</li>
+        <li>{m:4n+5=1(3n+4)+(n+1)}.</li>
         <li>{m:3n+4=}<span class="blank" data-answers="3">___</span>{m:*(n+1)+1}.</li>
         <li>The last non-zero remainder is <span class="blank" data-answers="1">___</span>, so the HCF is that number.</li>
       </ol>
-      <details class="check-line"><summary>Check my answer</summary><p>{m:3*(n+1)=3n+3}, so {m:3n+4=3*(n+1)+1}. The remainder is 1, so the HCF of {m:3n+4} and {m:4n+5} is 1 for every {m:n>=2}.</p></details>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:3(n+1)=3n+3}, so {m:3n+4=3(n+1)+1}. The remainder is 1, so the HCF of {m:3n+4} and {m:4n+5} is 1 for every {m:n>=2}.</p></details>
     </div>
   </div>
 </section>
@@ -790,7 +790,7 @@
     </div>
     <div class="q" data-answers="2" data-mode="value">
       <p class="qtext">Find the smallest positive whole number {m:n} for which the HCF of {m:2n+5} and {m:4n+13} is 3. Type only the number.</p>
-      <ol class="ladder"><li>{m:4n+13=2*(2n+5)+3}, so the HCF equals the HCF of {m:2n+5} and 3.</li><li>It is 3 when 3 divides {m:2n+5}. Try {m:n=1}, then {m:n=2}.</li></ol>
+      <ol class="ladder"><li>{m:4n+13=2(2n+5)+3}, so the HCF equals the HCF of {m:2n+5} and 3.</li><li>It is 3 when 3 divides {m:2n+5}. Try {m:n=1}, then {m:n=2}.</li></ol>
       <ul class="wrong">
         <li data-if="3">You took 3 divides {m:n}, the rule from the worked example. Here the number is {m:2n+5}, and {m:n=3} gives 11 and 25, whose HCF is 1, so 3 is not an answer.</li>
         <li data-if="5">You found a value of {m:n} that works, but not the smallest: {m:n=5} gives 15 and 33, with HCF 3, and so does {m:n=2}, which gives 9 and 21.</li>
@@ -948,7 +948,7 @@
     </div>
     <div class="q" data-answers="217" data-mode="value">
       <p class="qtext">Euclid&rsquo;s algorithm on two numbers has quotients 3, 2 and 4, in that order, and the HCF is 7. Find the larger number. Type only the number.</p>
-      <ol class="ladder"><li>Work from the last line, {m:r_1=4*7+0}.</li><li>Then {m:b=2*r_1+7}, and {m:a=3*b+r_1}.</li></ol>
+      <ol class="ladder"><li>Work from the last line, {m:r_1=4*7+0}.</li><li>Then {m:b=2r_1+7}, and {m:a=3b+r_1}.</li></ol>
       <ul class="wrong">
         <li data-if="63">You gave the smaller number. The larger is {m:a=3*63+28=217}, and 63 is the number it was divided by.</li>
         <li data-if="189">You left out the remainder in the first line. {m:a=3*63+28=189+28=217}, not {m:3*63=189}.</li>

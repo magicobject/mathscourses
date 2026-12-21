@@ -140,7 +140,7 @@
       <ol class="ladder"><li>{m:(x+2)^2=(x+2)(x+2)}.</li><li>The two middle terms are both {m:2x}.</li></ol>
       <ul class="wrong">
         <li data-if="0">That squares each term on its own, to get {m:x^2+4}. A squared bracket has a middle term: {m:(x+2)^2=x^2+4x+4}.</li>
-        <li data-if="2">That is the 2 from the bracket. The middle term is {m:2*x*2=4x}.</li>
+        <li data-if="2">That is the 2 from the bracket. The middle term is {m:2x*2=4x}.</li>
       </ul>
       <div class="solution"><p>{m:(x+2)^2=x^2+2x+2x+4=x^2+4x+4}.</p></div>
     </div>
@@ -169,7 +169,7 @@
         <li data-why="The 2 has to be squared as well as the root. 2 root x squared is 4x, not 2x.">{m:pi int(1, 4) 2x dx}</li>
         <li data-why="This does not square y. The slice is a disc of radius y, so the integrand is y squared.">{m:pi int(1, 4) 2 sqrt(x) dx}</li>
       </ul>
-      <ol class="ladder"><li>The integrand is {m:y^2}.</li><li>{m:(2sqrt(x))^2=2^2*(sqrt(x))^2}.</li></ol>
+      <ol class="ladder"><li>The integrand is {m:y^2}.</li><li>{m:(2sqrt(x))^2=2^2(sqrt(x))^2}.</li></ol>
       <div class="solution"><p>{m:y^2=(2sqrt(x))^2=4x}, so {m:V=pi int(1, 4) 4x dx}.</p></div>
     </div>
     <div class="q" data-answers="30" data-mode="value">
@@ -538,7 +538,7 @@
     <div class="worked">
       <h3>Worked example: the volume of a cone</h3>
       <p>Show that the cone made by spinning {m:y=frac(r, h)x} for {m:0<=x<=h} has volume {m:frac(1, 3)pi r^2 h}.</p>
-      <ol class="steps"><li>{m:y^2=frac(r^2, h^2)x^2}.</li><li>{m:V=pi int(0, h) frac(r^2, h^2)x^2 dx=pi*frac(r^2, h^2)[frac(x^3, 3)]_0^h}.</li><li>{m:pi*frac(r^2, h^2)*frac(h^3, 3)=frac(1, 3)pi r^2 h}.</li></ol>
+      <ol class="steps"><li>{m:y^2=frac(r^2, h^2)x^2}.</li><li>{m:V=pi int(0, h) frac(r^2, h^2)x^2 dx=pi*frac(r^2, h^2)[frac(x^3, 3)]_0^h}.</li><li>{m:pi*frac(r^2, h^2)frac(h^3, 3)=frac(1, 3)pi r^2 h}.</li></ol>
     </div>
     <div class="worked">
       <h3>Worked example: the volume of a sphere</h3>
@@ -597,7 +597,7 @@
         <li data-if="36">That is the whole sphere. A hemisphere is half of it.</li>
         <li data-if="9">That halves the volume twice. A hemisphere is half the sphere, so {m:frac(1, 2)*36=18}.</li>
       </ul>
-      <div class="solution"><p>{m:frac(1, 2)*frac(4, 3)*pi*27=18pi}, so {m:k=18}. Spinning {m:y=sqrt(9-x^2)} for {m:0<=x<=3} gives the same.</p></div>
+      <div class="solution"><p>{m:frac(1, 2)*frac(4, 3)pi*27=18pi}, so {m:k=18}. Spinning {m:y=sqrt(9-x^2)} for {m:0<=x<=3} gives the same.</p></div>
     </div>
     <div class="q" data-answers="64" data-mode="value">
       <p class="qtext">A bowl is made by spinning the curve {m:x^2=2y} about the y-axis, from {m:y=0} to {m:y=8}. {m:V=pi int(0, 8) 2y dy=k*pi}. Type {m:k}.</p>
@@ -609,7 +609,7 @@
       <div class="solution"><p>{m:pi[y^2]_0^8=64pi}, so {m:k=64}.</p></div>
     </div>
     <div class="q" data-answers="3" data-mode="value">
-      <p class="qtext">The region under {m:y=n*x} (with {m:n>0}) between {m:x=0} and {m:x=2} is spun about the x-axis. The volume is {m:24pi}, and {m:V=frac(8pi n^2, 3)}. Find {m:n}. Type only the number.</p>
+      <p class="qtext">The region under {m:y=nx} (with {m:n>0}) between {m:x=0} and {m:x=2} is spun about the x-axis. The volume is {m:24pi}, and {m:V=frac(8pi n^2, 3)}. Find {m:n}. Type only the number.</p>
       <ol class="ladder"><li>{m:frac(8pi n^2, 3)=24pi}.</li><li>Multiply by 3 and divide by {m:8pi}, then take the square root.</li></ol>
       <ul class="wrong">
         <li data-if="9">That is {m:n^2}. The equation gives {m:n^2=9}, and {m:n} is the square root of that.</li>
@@ -768,7 +768,7 @@
         <li data-why="The curves meet where 4x equals x cubed, at x equals 0 and x equals 2 for x not negative, so the limits are right. The mistake is in the integrand.">The limits should be 0 and 4</li>
         <li data-why="A region between two curves is spun with the two squared separately, then subtracted. Dev did not do that, so the claim is wrong.">Nothing: this is the correct formula</li>
       </ul>
-      <ol class="ladder"><li>Test with the lines {m:y=2} and {m:y=1}: is the volume {m:pi*(2-1)^2}?</li><li>The ring is the big circle minus the hole.</li></ol>
+      <ol class="ladder"><li>Test with the lines {m:y=2} and {m:y=1}: is the volume {m:pi(2-1)^2}?</li><li>The ring is the big circle minus the hole.</li></ol>
       <div class="solution"><p>The ring has area {m:pi y_1^2-pi y_2^2}. With {m:y_1=4x} and {m:y_2=x^3} the integrand is {m:16x^2-x^6}, and {m:V=pi[frac(16x^3, 3)-frac(x^7, 7)]_0^2=pi(frac(128, 3)-frac(128, 7))=frac(512pi, 21)}.</p></div>
     </div>
     <div class="q" data-type="mc">
@@ -1017,7 +1017,7 @@
       <li><b>Why a washer is a difference of squares.</b> A ring is a big disc with a smaller disc cut out, so its area is {m:pi y_1^2-pi y_2^2}. With {m:y_1=2} and {m:y_2=1} this is {m:3pi}. The square of the difference, {m:pi(2-1)^2}, is {m:pi}, which is too small.</li>
       <li><b>Why the parametric form has {m:frac(dx, dt)}.</b> {m:dx=frac(dx, dt) dt}, so changing the variable from {m:x} to {m:t} brings the factor {m:frac(dx, dt)} with it, and the limits change to values of {m:t}.</li>
       <li><b>Why the answer is left in terms of {m:pi}.</b> Every slice has a factor {m:pi}, so it comes outside the integral. {m:8pi} is exact. A decimal such as 25.13 has been rounded.</li>
-      <li><b>Why a cone is a third of a cylinder.</b> A cylinder with the same base and height has volume {m:pi r^2 h}. The cone&rsquo;s squared radius grows from 0 up to {m:r^2}, and {m:int(0, h) x^2 dx=frac(h^3, 3)} is one third of {m:h*h^2}, so the cone holds a third of the cylinder.</li>
+      <li><b>Why a cone is a third of a cylinder.</b> A cylinder with the same base and height has volume {m:pi r^2 h}. The cone&rsquo;s squared radius grows from 0 up to {m:r^2}, and {m:int(0, h) x^2 dx=frac(h^3, 3)} is one third of {m:hh^2}, so the cone holds a third of the cylinder.</li>
     </ul>
     <h2>Common traps</h2>
     <ul class="tick traps">

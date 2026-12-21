@@ -45,7 +45,7 @@
     </div>
     <div class="q" data-answers="13" data-mode="value">
       <p class="qtext">At {m:x=2}, {m:y=3} and {m:y'=5}. Find the value of {m:frac(d, dx)(x y)} at that point. Type only the number.</p>
-      <ol class="ladder"><li>Use the product rule on {m:x y}: {m:x} and {m:y} are both changing.</li><li>{m:frac(d, dx)(x y)=1*y+x*y'}.</li></ol>
+      <ol class="ladder"><li>Use the product rule on {m:x y}: {m:x} and {m:y} are both changing.</li><li>{m:frac(d, dx)(x y)=1y+xy'}.</li></ol>
       <ul class="wrong">
         <li data-if="10">You left out the {m:y} term. The product rule gives {m:y+x y'=3+2*5=13}, not {m:x y'=10}.</li>
         <li data-if="30">You multiplied the three numbers {m:2*3*5=30}. The product rule adds two products: {m:y+x y'=3+10=13}.</li>
@@ -167,7 +167,7 @@
     </div>
     <div class="q" data-answers="108" data-mode="value">
       <p class="qtext">For {m:y'=3x+y^2} with {m:y=2} when {m:x=0} you have {m:y''=3+2y y'}, with {m:y'(0)=4} and {m:y''(0)=19}. Find {m:y'''(0)}. Type only the number.</p>
-      <ol class="ladder"><li>Differentiate {m:3+2y y'} with the product rule: the derivative of {m:2y y'} is {m:2y'*y'+2y*y''}.</li><li>{m:y'''(0)=2*4^2+2*2*19}.</li></ol>
+      <ol class="ladder"><li>Differentiate {m:3+2y y'} with the product rule: the derivative of {m:2y y'} is {m:2y'*y'+2yy''}.</li><li>{m:y'''(0)=2*4^2+2*2*19}.</li></ol>
       <ul class="wrong">
         <li data-if="76">You left out the {m:2y'^2} term. The product rule on {m:2y y'} gives two terms, {m:2y'^2+2y y''=32+76=108}, not {m:76}.</li>
         <li data-if="228">You wrote the first term as {m:2y' y''=2*4*19=152}, but the derivative of {m:y} is {m:y'}, so it is {m:2y'*y'=32}. Then {m:y'''(0)=32+76=108}, not {m:152+76=228}.</li>
@@ -217,7 +217,7 @@
         <li data-why="The derivatives have gone on the wrong factors. Differentiate x squared to get 2x and keep y, then keep x squared and differentiate y to get y prime.">{m:2x y'+x^2 y}</li>
       </ul>
       <ol class="ladder"><li>Use the product rule on {m:x^2 y}.</li><li>The derivative of {m:x^2} is {m:2x}.</li></ol>
-      <div class="solution"><p>{m:frac(d, dx)(x^2 y)=2x*y+x^2*y'}.</p></div>
+      <div class="solution"><p>{m:frac(d, dx)(x^2 y)=2xy+x^2y'}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Why does a first-order equation need only one starting value before you can build its series?</p>
@@ -374,7 +374,7 @@
         <li data-why="In the second term the y should be differentiated once, to y prime. The second derivative would be two differentiations of y, but only one has been done.">{m:y+x y''}</li>
       </ul>
       <ol class="ladder"><li>Use the product rule on {m:x y}.</li><li>The derivative of {m:x} is 1 and the derivative of {m:y} is {m:y'}.</li></ol>
-      <div class="solution"><p>{m:y'''=frac(d, dx)(x y)=1*y+x*y'}.</p></div>
+      <div class="solution"><p>{m:y'''=frac(d, dx)(x y)=1y+xy'}.</p></div>
     </div>
   </div>
 </section>
@@ -439,7 +439,7 @@
       <p>Find the odd part of the series solution of {m:y''-x y'+3y=0}.</p>
       <ol class="steps">
         <li>The coefficients of {m:x^n} give {m:(n+2)(n+1)c_(n+2)-n c_n+3c_n=0}, so {m:(n+2)(n+1)c_(n+2)=(n-3)c_n}.</li>
-        <li>{m:n=1}: {m:6c_3=-2c_1}, so {m:c_3=-frac(c_1, 3)}. {m:n=3}: {m:20c_5=0*c_3=0}, so {m:c_5=0}, and every later odd term is zero too.</li>
+        <li>{m:n=1}: {m:6c_3=-2c_1}, so {m:c_3=-frac(c_1, 3)}. {m:n=3}: {m:20c_5=0c_3=0}, so {m:c_5=0}, and every later odd term is zero too.</li>
         <li>The odd part is exactly {m:c_1(x-frac(x^3, 3))}. Check it: {m:y=x-frac(x^3, 3)} gives {m:y''=-2x}, {m:-x y'=-x+x^3} and {m:3y=3x-x^3}. The sum is {m:-2x-x+x^3+3x-x^3=0}.</li>
       </ol>
     </div>
@@ -548,7 +548,7 @@
       <h3>Worked example: a first-order equation</h3>
       <p>Use {m:x=e^t} to solve {m:x frac(dy, dx)+2y=0}.</p>
       <ol class="steps">
-        <li>The chain rule gives {m:frac(dy, dx)=frac(dy, dt)*frac(dt, dx)=frac(1, x) frac(dy, dt)}, so {m:x frac(dy, dx)=frac(dy, dt)}.</li>
+        <li>The chain rule gives {m:frac(dy, dx)=frac(dy, dt)frac(dt, dx)=frac(1, x) frac(dy, dt)}, so {m:x frac(dy, dx)=frac(dy, dt)}.</li>
         <li>The equation becomes {m:frac(dy, dt)+2y=0}, so {m:y=A e^(-2t)}.</li>
         <li>Replace {m:e^(-2t)=(e^t)^(-2)=x^(-2)}. So {m:y=frac(A, x^2)}. Check: {m:x y'=-frac(2A, x^2)}, and {m:-frac(2A, x^2)+frac(2A, x^2)=0}.</li>
       </ol>
@@ -872,7 +872,7 @@
       <h3>Worked example: a number in a first-order equation</h3>
       <p>A solution of {m:y'=x+P y} has {m:y=2} and {m:y'=3} when {m:x=0}. Find {m:P}.</p>
       <ol class="steps">
-        <li>Put {m:x=0} into the equation: {m:y'(0)=0+P*y(0)}.</li>
+        <li>Put {m:x=0} into the equation: {m:y'(0)=0+Py(0)}.</li>
         <li>{m:3=P*2}, so {m:P=frac(3, 2)}.</li>
       </ol>
     </div>
@@ -910,7 +910,7 @@
     <h2>Check your knowledge: flip it</h2>
     <div class="q" data-answers="2" data-mode="value">
       <p class="qtext">A solution of {m:y'=x^2+P y} has {m:y=3} and {m:y'=6} when {m:x=0}. Find {m:P}. Type only the number.</p>
-      <ol class="ladder"><li>Put {m:x=0} into the equation: {m:y'(0)=0+P*y(0)}.</li><li>The equation becomes {m:6=3P}.</li></ol>
+      <ol class="ladder"><li>Put {m:x=0} into the equation: {m:y'(0)=0+Py(0)}.</li><li>The equation becomes {m:6=3P}.</li></ol>
       <ul class="wrong">
         <li data-if="6">You took {m:P} to be {m:y'(0)}. The slope is {m:0+3P=6}, so {m:P=2}, not 6.</li>
         <li data-if="1/2">You divided the wrong way round. {m:3P=6} gives {m:P=frac(6, 3)=2}, not {m:frac(3, 6)=frac(1, 2)}.</li>
@@ -986,7 +986,7 @@
         <li data-why="One differentiation gives the second derivative, which is all that is needed. The fault is in how the product x times y was differentiated, not in how many times it was done.">She should have differentiated the equation twice before she put in {m:x=0}</li>
       </ul>
       <ol class="ladder"><li>Differentiate {m:x y} with respect to {m:x}.</li><li>Both {m:x} and {m:y} change.</li></ol>
-      <div class="solution"><p>{m:y''=1*y+x*y'}. At {m:x=0}: {m:y''(0)=3+0=3}.</p></div>
+      <div class="solution"><p>{m:y''=1y+xy'}. At {m:x=0}: {m:y''(0)=3+0=3}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Ben says:</b> {m:y(0)=1}, {m:y'(0)=2} and {m:y''(0)=6}, so the series is {m:y=1+2x+6x^2} and so on. What went wrong?</p>

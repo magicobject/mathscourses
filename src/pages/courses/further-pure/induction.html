@@ -383,7 +383,7 @@
       <div class="solution"><p>{m:frac(5^k-1, 4)+frac(4*5^k, 4)=frac(5*5^k-1, 4)=frac(5^(k+1)-1, 4)}.</p></div>
     </div>
     <div class="q" data-answers="3" data-mode="value">
-      <p class="qtext">{m:(2k-1)+(k+1)=c*k}. Find {m:c}. Type only the number.</p>
+      <p class="qtext">{m:(2k-1)+(k+1)=ck}. Find {m:c}. Type only the number.</p>
       <ol class="ladder"><li>Remove the brackets: {m:2k-1+k+1}.</li><li>The {m:-1} and {m:+1} cancel. What do the two {m:k} terms make?</li></ol>
       <ul class="wrong">
         <li data-if="2">That is the 2 from {m:2k} only. There is another {m:k} in the second bracket: {m:2k+k=3k}.</li>
@@ -399,7 +399,7 @@
         <li data-why="Powers are added only when two powers are multiplied. Here only one extra factor of 3 is multiplied.">It is {m:k*3^(2k+2)}</li>
       </ul>
       <ol class="ladder"><li>{m:3^(k+1)*3=3^(k+2)}.</li><li>What is left is the {m:k}.</li></ol>
-      <div class="solution"><p>{m:3^(k+1)*3*k=3^(k+2)*k=k*3^(k+2)}.</p></div>
+      <div class="solution"><p>{m:3^(k+1)*3k=3^(k+2)k=k*3^(k+2)}.</p></div>
     </div>
   </div>
 </section>
@@ -410,7 +410,7 @@
     <p>The basis puts {m:n=1} into {m:f(n)} and checks that the value is a multiple. The assumption is that {m:f(k)} is a multiple of the number. The step looks at {m:f(k+1)}, and writes it using {m:f(k)}. There are two ways.</p>
     <ul class="tick">
       <li><b>Subtract.</b> Work out {m:f(k+1)-f(k)} and show that it is a multiple. Then {m:f(k+1)} is {m:f(k)} plus a multiple, so it is a multiple.</li>
-      <li><b>Rewrite.</b> Write {m:f(k+1)} as {m:a*f(k)} plus a multiple, for a whole number {m:a}. Then {m:f(k+1)} is a multiple, because {m:a*f(k)} is a multiple by the assumption.</li>
+      <li><b>Rewrite.</b> Write {m:f(k+1)} as {m:af(k)} plus a multiple, for a whole number {m:a}. Then {m:f(k+1)} is a multiple, because {m:af(k)} is a multiple by the assumption.</li>
     </ul>
     <p>The conclusion should say &ldquo;{m:f(n)} is divisible by&rdquo; the number, for all positive whole numbers {m:n}. Another way to write the assumption is to say that {m:f(k)} is the number times a whole number {m:m}. For the first example below it is {m:7^k-1=6m}.</p>
     <div class="key">
@@ -514,26 +514,26 @@
   <div class="wrap narrow">
     <h2>5. Formulas for powers of a matrix</h2>
     <p>A power of a {term:square-matrix|square matrix} is repeated multiplication: {m:M^3=M*M*M}. {term:matrix-power-formula|A question gives a formula for} {m:M^n} with {m:n} in the entries, and asks you to prove it. Call the statement {m:P(n)}.</p>
-    <p>The basis is {m:n=1}: the formula must give {m:M} itself. Do not use {m:n=2} for the basis. Working out {m:M^2} is a useful check, but the starting case is {m:n=1}. The assumption is that {m:M^k} equals the formula for {m:n=k}. The step is {m:M^(k+1)=M^k*M}, which is the assumed matrix times {m:M}. Multiply the two matrices, and compare each entry with the formula for {m:n=k+1}.</p>
-    <p>You can also write {m:M^(k+1)=M*M^k}. Either order gives the same matrix, because both are {m:k+1} copies of {m:M} multiplied together. Choose one order and keep to it. Write the whole product out, and state that its entries match the formula with {m:n=k+1}.</p>
+    <p>The basis is {m:n=1}: the formula must give {m:M} itself. Do not use {m:n=2} for the basis. Working out {m:M^2} is a useful check, but the starting case is {m:n=1}. The assumption is that {m:M^k} equals the formula for {m:n=k}. The step is {m:M^(k+1)=M^kM}, which is the assumed matrix times {m:M}. Multiply the two matrices, and compare each entry with the formula for {m:n=k+1}.</p>
+    <p>You can also write {m:M^(k+1)=MM^k}. Either order gives the same matrix, because both are {m:k+1} copies of {m:M} multiplied together. Choose one order and keep to it. Write the whole product out, and state that its entries match the formula with {m:n=k+1}.</p>
     <div class="key">
-      <p><b>Key idea:</b> basis {m:M^1=M}. Step: {m:M^(k+1)=M^k*M}, using the assumed matrix, multiplied out and compared with the formula for {m:n=k+1}.</p>
+      <p><b>Key idea:</b> basis {m:M^1=M}. Step: {m:M^(k+1)=M^kM}, using the assumed matrix, multiplied out and compared with the formula for {m:n=k+1}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a matrix with a changing entry</h3>
       <p>{m:M=mat(1, 1; 0, 1)}. Prove by induction that {m:M^n=mat(1, n; 0, 1)} for all positive whole numbers {m:n}.</p>
-      <ol class="steps"><li><b>Basis.</b> {m:n=1}: the formula gives {m:mat(1, 1; 0, 1)}, which is {m:M}. True.</li><li><b>Assumption.</b> Assume that {m:M^k=mat(1, k; 0, 1)} for some positive whole number {m:k}.</li><li><b>Step.</b> {m:M^(k+1)=M^k*M}. Put in the assumed matrix: {m:mat(1, k; 0, 1)*mat(1, 1; 0, 1)}. Multiply row by column: top row {m:1*1+k*0=1} and {m:1*1+k*1=k+1}, bottom row {m:0*1+1*0=0} and {m:0*1+1*1=1}. So {m:M^(k+1)=mat(1, k+1; 0, 1)}. This is the formula with {m:n=k+1}.</li><li><b>Conclusion.</b> True for {m:n=1}, and each case gives the next, so {m:M^n=mat(1, n; 0, 1)} for all positive whole numbers {m:n}, by induction.</li></ol>
+      <ol class="steps"><li><b>Basis.</b> {m:n=1}: the formula gives {m:mat(1, 1; 0, 1)}, which is {m:M}. True.</li><li><b>Assumption.</b> Assume that {m:M^k=mat(1, k; 0, 1)} for some positive whole number {m:k}.</li><li><b>Step.</b> {m:M^(k+1)=M^kM}. Put in the assumed matrix: {m:mat(1, k; 0, 1)mat(1, 1; 0, 1)}. Multiply row by column: top row {m:1*1+k*0=1} and {m:1*1+k*1=k+1}, bottom row {m:0*1+1*0=0} and {m:0*1+1*1=1}. So {m:M^(k+1)=mat(1, k+1; 0, 1)}. This is the formula with {m:n=k+1}.</li><li><b>Conclusion.</b> True for {m:n=1}, and each case gives the next, so {m:M^n=mat(1, n; 0, 1)} for all positive whole numbers {m:n}, by induction.</li></ol>
     </div>
     <div class="worked">
       <h3>Worked example: a matrix with more entries changing</h3>
       <p>{m:M=mat(3, -4; 1, -1)}. Prove by induction that {m:M^n=mat(1+2n, -4n; n, 1-2n)}.</p>
-      <ol class="steps"><li><b>Basis.</b> {m:n=1}: the formula gives {m:mat(3, -4; 1, -1)}, which is {m:M}. True.</li><li><b>Assumption.</b> Assume that {m:M^k=mat(1+2k, -4k; k, 1-2k)}.</li><li><b>Step.</b> {m:M^(k+1)=M^k*M}. The assumed matrix is {m:M^k=mat(1+2k, -4k; k, 1-2k)}, and {m:M=mat(3, -4; 1, -1)}. Multiply them, row by column. Top left: {m:3(1+2k)-4k=3+2k}. Top right: {m:-4(1+2k)+4k=-4-4k}. Bottom left: {m:3k+1-2k=k+1}. Bottom right: {m:-4k-(1-2k)=-1-2k}. So {m:M^(k+1)=mat(3+2k, -4-4k; k+1, -1-2k)}. The formula with {m:n=k+1} has top left {m:1+2(k+1)=3+2k}, top right {m:-4(k+1)=-4-4k}, bottom left {m:k+1} and bottom right {m:1-2(k+1)=-1-2k}. They match.</li><li><b>Conclusion.</b> True for {m:n=1}, and each case gives the next, so the formula holds for all positive whole numbers {m:n}, by induction.</li></ol>
+      <ol class="steps"><li><b>Basis.</b> {m:n=1}: the formula gives {m:mat(3, -4; 1, -1)}, which is {m:M}. True.</li><li><b>Assumption.</b> Assume that {m:M^k=mat(1+2k, -4k; k, 1-2k)}.</li><li><b>Step.</b> {m:M^(k+1)=M^kM}. The assumed matrix is {m:M^k=mat(1+2k, -4k; k, 1-2k)}, and {m:M=mat(3, -4; 1, -1)}. Multiply them, row by column. Top left: {m:3(1+2k)-4k=3+2k}. Top right: {m:-4(1+2k)+4k=-4-4k}. Bottom left: {m:3k+1-2k=k+1}. Bottom right: {m:-4k-(1-2k)=-1-2k}. So {m:M^(k+1)=mat(3+2k, -4-4k; k+1, -1-2k)}. The formula with {m:n=k+1} has top left {m:1+2(k+1)=3+2k}, top right {m:-4(k+1)=-4-4k}, bottom left {m:k+1} and bottom right {m:1-2(k+1)=-1-2k}. They match.</li><li><b>Conclusion.</b> True for {m:n=1}, and each case gives the next, so the formula holds for all positive whole numbers {m:n}, by induction.</li></ol>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>{m:M=mat(1, 0; 2, 1)} and the result is {m:M^n=mat(1, 0; 2n, 1)}. Check the step with numbers, taking {m:k=4}.</p>
-      <ol class="steps"><li>The assumption gives {m:M^4=mat(1, 0; 8, 1)}. The bottom left entry is {m:2*4=}<span class="blank" data-answers="8">___</span>.</li><li>{m:M^5=M^4*M}. Its bottom left entry is {m:8*1+1*2=}<span class="blank" data-answers="10">___</span>.</li><li>The formula for {m:n=5} gives a bottom left entry of {m:2*5=}<span class="blank" data-answers="10">___</span>. They agree.</li></ol>
-      <details class="check-line"><summary>Check my answer</summary><p>{m:2*4=8}, {m:8*1+1*2=10}, {m:2*5=10}. In general the bottom left entry of {m:M^k*M} is {m:2k*1+1*2=2k+2=2(k+1)}.</p></details>
+      <ol class="steps"><li>The assumption gives {m:M^4=mat(1, 0; 8, 1)}. The bottom left entry is {m:2*4=}<span class="blank" data-answers="8">___</span>.</li><li>{m:M^5=M^4M}. Its bottom left entry is {m:8*1+1*2=}<span class="blank" data-answers="10">___</span>.</li><li>The formula for {m:n=5} gives a bottom left entry of {m:2*5=}<span class="blank" data-answers="10">___</span>. They agree.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:2*4=8}, {m:8*1+1*2=10}, {m:2*5=10}. In general the bottom left entry of {m:M^kM} is {m:2k*1+1*2=2k+2=2(k+1)}.</p></details>
     </div>
     <div class="key" id="how-to-type-matrix">
       <p><b>How to type a matrix answer.</b></p>
@@ -561,7 +561,7 @@
       <div class="solution"><p>{m:M^3=mat(1+3, 3; -3, 1-3)=mat(4, 3; -3, -2)}.</p></div>
     </div>
     <div class="q" data-answers="21" data-mode="value">
-      <p class="qtext">Work out the top right entry of {m:mat(1, 3k; 0, 1)*mat(1, 3; 0, 1)} when {m:k=6}. Type only the number.</p>
+      <p class="qtext">Work out the top right entry of {m:mat(1, 3k; 0, 1)mat(1, 3; 0, 1)} when {m:k=6}. Type only the number.</p>
       <ol class="ladder"><li>The top right entry is row 1 times column 2.</li><li>Row 1 is {m:1, 3k} and column 2 is {m:3, 1}.</li></ol>
       <ul class="wrong">
         <li data-if="18">That is {m:3k}. The entry is {m:1*3+3k*1}, so add the first product too.</li>
@@ -569,7 +569,7 @@
       <div class="solution"><p>{m:1*3+18*1=21}.</p></div>
     </div>
     <div class="q" data-answers="40" data-mode="value">
-      <p class="qtext">Work out the bottom left entry of {m:mat(1, 0; 5k, 1)*mat(1, 0; 5, 1)} when {m:k=7}. Type only the number.</p>
+      <p class="qtext">Work out the bottom left entry of {m:mat(1, 0; 5k, 1)mat(1, 0; 5, 1)} when {m:k=7}. Type only the number.</p>
       <ol class="ladder"><li>The bottom left entry is row 2 times column 1.</li><li>Row 2 is {m:5k, 1} and column 1 is {m:1, 5}.</li></ol>
       <ul class="wrong">
         <li data-if="35">That is {m:5k}. The entry is {m:5k*1+1*5}, so add the second product.</li>
@@ -579,19 +579,19 @@
     <div class="q" data-type="mc">
       <p class="qtext">In the step of a proof about {m:M^n}, which is the correct way to write {m:M^(k+1)}?</p>
       <ul class="options">
-        <li data-correct>It is {m:M^k*M}</li>
+        <li data-correct>It is {m:M^kM}</li>
         <li data-why="A power of a matrix is repeated multiplication. Adding matrices adds entries, which is a different thing.">It is {m:M^k+M}</li>
         <li data-why="That is M to the power 2k. Only one more factor of M is needed to go from k to k + 1.">It is {m:M^k*M^k}</li>
       </ul>
       <ol class="ladder"><li>{m:M^3} is {m:M*M*M}. How many factors are there in {m:M^(k+1)}?</li><li>It has one more than {m:M^k}.</li></ol>
-      <div class="solution"><p>{m:M^(k+1)=M^k*M}, and {m:M*M^k} is the same matrix.</p></div>
+      <div class="solution"><p>{m:M^(k+1)=M^kM}, and {m:MM^k} is the same matrix.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">{m:M=mat(1, 2; 0, 1)} and the formula is {m:M^n=mat(1, 2n; 0, 1)}. What does the basis step show?</p>
       <ul class="options">
         <li data-correct>That the formula with {m:n=1} gives {m:M} itself</li>
         <li data-why="That is a good check, but it is not the starting case. The basis is n = 1, and the step takes care of n = 2.">That {m:M^2=mat(1, 4; 0, 1)}</li>
-        <li data-why="That is the step, not the basis.">That {m:M^k*M} equals the formula with {m:n=k+1}</li>
+        <li data-why="That is the step, not the basis.">That {m:M^kM} equals the formula with {m:n=k+1}</li>
       </ul>
       <ol class="ladder"><li>The basis is the smallest value of {m:n}.</li><li>What is {m:M^1}?</li></ol>
       <div class="solution"><p>With {m:n=1} the formula gives {m:mat(1, 2; 0, 1)}, which is {m:M}.</p></div>
@@ -774,7 +774,7 @@
       <div class="solution"><p>A check of cases is not a proof. The step shows the statement carries on for every {m:n}.</p></div>
     </div>
     <div class="q" data-answers="43" data-mode="value">
-      <p class="qtext">{m:n^2+n+41} is prime for every whole number {m:n} from 1 to 39. It is not prime when {m:n=41}, because {m:41^2+41+41=41*c}. Find {m:c}. Type only the number.</p>
+      <p class="qtext">{m:n^2+n+41} is prime for every whole number {m:n} from 1 to 39. It is not prime when {m:n=41}, because {m:41^2+41+41=41c}. Find {m:c}. Type only the number.</p>
       <ol class="ladder"><li>Take out the common factor 41 from all three terms.</li><li>{m:41^2+41+41=41(41+1+1)}.</li></ol>
       <ul class="wrong">
         <li data-if="41">That is the 41 that was taken out. The bracket is {m:41+1+1}.</li>
@@ -844,7 +844,7 @@
     <h2>Check your knowledge: flip it</h2>
     <div class="q" data-answers="7" data-mode="value">
       <p class="qtext">{m:sum(r=1, n)r(r+2)=frac(n(n+1)(2n+a), 6)} for every positive whole number {m:n}. Find {m:a}. Type only the number.</p>
-      <ol class="ladder"><li>Put {m:n=1}. The left side is {m:1*3=3}.</li><li>The right side is {m:frac(1*2*(2+a), 6)}.</li></ol>
+      <ol class="ladder"><li>Put {m:n=1}. The left side is {m:1*3=3}.</li><li>The right side is {m:frac(1*2(2+a), 6)}.</li></ol>
       <ul class="wrong">
         <li data-if="9">That is {m:2+a}. The equation gives {m:2+a=9}, so take away the 2.</li>
       </ul>
@@ -951,7 +951,7 @@
     <div class="q" data-type="mc">
       <p class="qtext"><b>Eve says:</b> &ldquo;{m:M^(k+1)=M^k+M}, so I add the assumed matrix and {m:M}.&rdquo; What went wrong?</p>
       <ul class="options">
-        <li data-correct>A power of a matrix is repeated multiplication, so {m:M^(k+1)=M^k*M}</li>
+        <li data-correct>A power of a matrix is repeated multiplication, so {m:M^(k+1)=M^kM}</li>
         <li data-why="Powers are products. For M with rows (1, 1) and (0, 1), M squared plus M has 2 on its diagonal, but M cubed has 1 on its diagonal, so they are different matrices.">Nothing: that is how powers work</li>
         <li data-why="That is M to the power 2k. Only one more factor of M is needed.">She should have used {m:M^k*M^k}</li>
       </ul>
@@ -1013,12 +1013,12 @@
     <div class="q" data-type="mc">
       <p class="qtext">{m:M=mat(2, 0; 0, 5)} and the assumption is {m:M^k=mat(2^k, 0; 0, 5^k)}. Which is the correct first line of the step for {m:M^(k+1)}?</p>
       <ul class="options">
-        <li data-correct>It is {m:M^k*M=mat(2^k, 0; 0, 5^k)*mat(2, 0; 0, 5)}</li>
+        <li data-correct>It is {m:M^kM=mat(2^k, 0; 0, 5^k)mat(2, 0; 0, 5)}</li>
         <li data-why="A power of a matrix is repeated multiplication. Adding matrices adds entries, which gives a different matrix.">It is {m:M^k+M=mat(2^k, 0; 0, 5^k)+mat(2, 0; 0, 5)}</li>
         <li data-why="That is the result the step has to reach. Starting from it assumes what you are trying to prove.">It is {m:M^(k+1)=mat(2^(k+1), 0; 0, 5^(k+1))}</li>
       </ul>
       <ol class="ladder"><li>{m:M^(k+1)} is one more factor of {m:M} than {m:M^k}.</li><li>The step uses the assumed matrix.</li></ol>
-      <div class="solution"><p>{m:M^(k+1)=M^k*M=mat(2^k*2, 0; 0, 5^k*5)=mat(2^(k+1), 0; 0, 5^(k+1))}.</p></div>
+      <div class="solution"><p>{m:M^(k+1)=M^kM=mat(2^k*2, 0; 0, 5^k*5)=mat(2^(k+1), 0; 0, 5^(k+1))}.</p></div>
     </div>
     <div class="q" data-answers="65" data-mode="value">
       <p class="qtext">{m:u_(n+1)=4u_n-3} and {m:u_1=2}. The formula is {m:u_n=4^(n-1)+1}. Work out {m:u_4}. Type only the number.</p>
@@ -1142,7 +1142,7 @@
     <div class="q" data-type="show" data-marks="5">
       <p class="qtext">[5 marks] <b>(c)</b> Prove by induction that {m:M^n=mat(1+3n, -9n; n, 1-3n)} for all positive whole numbers {m:n}. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>Put {m:n=1} into the formula. Does it give {m:M}?</li><li>In the step, multiply {m:M^k} by {m:M}.</li><li>Compare each entry with the formula for {m:n=k+1}.</li></ol>
-      <div class="solution"><p>When {m:n=1} the formula gives {m:mat(4, -9; 1, -2)}, which is {m:M}, so the result is true for {m:n=1}. Assume that {m:M^k=mat(1+3k, -9k; k, 1-3k)} for some positive whole number {m:k}. Then {m:M^(k+1)=M^k*M}: multiply {m:mat(1+3k, -9k; k, 1-3k)} by {m:mat(4, -9; 1, -2)} on the right. Top row: {m:4(1+3k)-9k=3k+4} and {m:-9(1+3k)+18k=-9(k+1)}. Bottom row: {m:4k+1-3k=k+1} and {m:-9k-2(1-3k)=-(3k+2)}. So {m:M^(k+1)=mat(3k+4, -9(k+1); k+1, -(3k+2))}. The formula with {m:n=k+1} gives {m:mat(1+3(k+1), -9(k+1); k+1, 1-3(k+1))}, which is {m:mat(3k+4, -9(k+1); k+1, -(3k+2))}. They match. So the result is true for {m:n=1}, and if it is true for {m:n=k} then it is true for {m:n=k+1}. By induction it is true for all positive whole numbers {m:n}.</p><ul class="markscheme"><li><b>B1</b> for showing that the formula with {m:n=1} gives {m:M}</li><li><b>M1</b> for {m:M^(k+1)=M^k*M}, or {m:M*M^k}, with the assumed matrix</li><li><b>A1</b> for at least two correct entries of the product</li><li><b>A1</b> for the whole product {m:mat(3k+4, -9(k+1); k+1, -(3k+2))}, and a comparison with the formula for {m:n=k+1}</li><li><b>A1</b> for a correct conclusion that covers the basis, the step and all positive whole numbers</li></ul></div>
+      <div class="solution"><p>When {m:n=1} the formula gives {m:mat(4, -9; 1, -2)}, which is {m:M}, so the result is true for {m:n=1}. Assume that {m:M^k=mat(1+3k, -9k; k, 1-3k)} for some positive whole number {m:k}. Then {m:M^(k+1)=M^kM}: multiply {m:mat(1+3k, -9k; k, 1-3k)} by {m:mat(4, -9; 1, -2)} on the right. Top row: {m:4(1+3k)-9k=3k+4} and {m:-9(1+3k)+18k=-9(k+1)}. Bottom row: {m:4k+1-3k=k+1} and {m:-9k-2(1-3k)=-(3k+2)}. So {m:M^(k+1)=mat(3k+4, -9(k+1); k+1, -(3k+2))}. The formula with {m:n=k+1} gives {m:mat(1+3(k+1), -9(k+1); k+1, 1-3(k+1))}, which is {m:mat(3k+4, -9(k+1); k+1, -(3k+2))}. They match. So the result is true for {m:n=1}, and if it is true for {m:n=k} then it is true for {m:n=k+1}. By induction it is true for all positive whole numbers {m:n}.</p><ul class="markscheme"><li><b>B1</b> for showing that the formula with {m:n=1} gives {m:M}</li><li><b>M1</b> for {m:M^(k+1)=M^kM}, or {m:MM^k}, with the assumed matrix</li><li><b>A1</b> for at least two correct entries of the product</li><li><b>A1</b> for the whole product {m:mat(3k+4, -9(k+1); k+1, -(3k+2))}, and a comparison with the formula for {m:n=k+1}</li><li><b>A1</b> for a correct conclusion that covers the basis, the step and all positive whole numbers</li></ul></div>
     </div>
     <div class="q" data-answers="61" data-mode="value" data-marks="2">
       <p class="qtext"><b>(a)</b> [2 marks] {m:u_(n+1)=2u_n+3} and {m:u_1=1}. Work out {m:u_5}. Type only the number.</p>

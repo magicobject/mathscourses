@@ -4,7 +4,7 @@
     <div>
       <span class="eyebrow">Pure options &middot; Part 3</span>
       <h1>Recurrence relations</h1>
-      <p class="lead">A <b>recurrence relation</b> builds a sequence one term at a time, such as {m:u_(n+1)=3u_n-4}. It is quick to use one step at a time, and slow when you want the 50th term. This page shows how to turn the rule into a formula for {m:u_n} that gives any term at once. For a rule of the form {m:u_(n+1)=a*u_n+b} the formula comes from a <b>{term:recurrence-fixed-point|fixed point}</b>. For a rule with {m:n} in it, and for a {term:second-order-recurrence|second-order rule} that uses the two terms before, it comes from a trial solution, in the same way as for a differential equation. The page also shows what the sequence does in the long run, and how to prove a closed form by induction.</p>
+      <p class="lead">A <b>recurrence relation</b> builds a sequence one term at a time, such as {m:u_(n+1)=3u_n-4}. It is quick to use one step at a time, and slow when you want the 50th term. This page shows how to turn the rule into a formula for {m:u_n} that gives any term at once. For a rule of the form {m:u_(n+1)=au_n+b} the formula comes from a <b>{term:recurrence-fixed-point|fixed point}</b>. For a rule with {m:n} in it, and for a {term:second-order-recurrence|second-order rule} that uses the two terms before, it comes from a trial solution, in the same way as for a differential equation. The page also shows what the sequence does in the long run, and how to prove a closed form by induction.</p>
       <p class="where-use"><b>Where you will use this:</b> in modelling questions about money, populations and repeated processes, in the Fibonacci numbers and their closed form, and in any exam question that says &ldquo;find a formula for {m:u_n}&rdquo; or &ldquo;prove by induction that&rdquo; for a sequence defined by a rule.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
@@ -19,7 +19,7 @@
     <div class="key"><p>This page builds on <a href="induction.html">Proof by induction</a> in this course, and on A-level <a href="../a-level/sequences.html">Sequences and recurrence relations</a>. You need to know the four parts of an induction proof, and to use a rule such as {m:u_(n+1)=2u_n+3} to find the next term from the one before. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-a-first-order-rule-and-its-closed-form">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
     <p><b>Which exam boards need this?</b> Some Further Maths specifications list recurrence relations as an option or as additional pure content, usually first-order and second-order linear rules with constant coefficients, their closed forms, and {term:proof-by-induction|proof by induction}. Boards differ over how far they go, for example over whether a rule with a term in {m:n} on the right is set, so check your own specification for what is given and what you must learn.</p>
-    <p><b>Names.</b> The terms of the sequence are {m:u_1}, {m:u_2}, {m:u_3} and so on, and {m:u_n} is the term in position {m:n}. A first-order rule is {m:u_(n+1)=a*u_n+b}. A second-order rule is {m:u_(n+2)=c*u_(n+1)+d*u_n}, with {m:g} added on the right when there is a constant term. The fixed point is {m:L}. In a trial solution the unknown numbers are {m:P} and {m:Q}. In a closed form the unknown numbers are {m:A} and {m:B}. The letter {m:m} is for a root of the auxiliary equation, with {m:m_1} and {m:m_2} when there are two. The letter {m:k} is used only in a proof by induction.</p>
+    <p><b>Names.</b> The terms of the sequence are {m:u_1}, {m:u_2}, {m:u_3} and so on, and {m:u_n} is the term in position {m:n}. A first-order rule is {m:u_(n+1)=au_n+b}. A second-order rule is {m:u_(n+2)=cu_(n+1)+du_n}, with {m:g} added on the right when there is a constant term. The fixed point is {m:L}. In a trial solution the unknown numbers are {m:P} and {m:Q}. In a closed form the unknown numbers are {m:A} and {m:B}. The letter {m:m} is for a root of the auxiliary equation, with {m:m_1} and {m:m_2} when there are two. The letter {m:k} is used only in a proof by induction.</p>
     <p><b>Calculator or by hand?</b> The algebra is done by hand, and every answer is an exact whole number or fraction. Use a calculator to check a term, never in place of the working. A closed form that you have found should always be checked against the first terms.</p></div>
   </div>
 </section>
@@ -90,7 +90,7 @@
   <div class="wrap narrow">
     <h2>1. A first-order rule and its closed form</h2>
     <p>A {term:first-order-recurrence|rule} such as {m:u_(n+1)=3u_n-4}, with a starting value such as {m:u_1=5}, gives every term one step at a time: {m:5, 11, 29, 83, "..."}. To find {m:u_50} that way you would need fifty steps. A <b>{term:closed-form-of-a-sequence|closed form}</b> is a formula for {m:u_n} that uses {m:n} directly, so any term takes one calculation.</p>
-    <p>The rule has the shape {m:u_(n+1)=a*u_n+b}, where {m:a} and {m:b} are numbers. The key is a number that the rule leaves alone. The <b>{term:recurrence-fixed-point|fixed point}</b> {m:L} is the value that does not change when you apply the rule, so it satisfies {m:L=a*L+b}. If {m:a} is not 1, this gives {m:L=frac(b, 1-a)}.</p>
+    <p>The rule has the shape {m:u_(n+1)=au_n+b}, where {m:a} and {m:b} are numbers. The key is a number that the rule leaves alone. The <b>{term:recurrence-fixed-point|fixed point}</b> {m:L} is the value that does not change when you apply the rule, so it satisfies {m:L=aL+b}. If {m:a} is not 1, this gives {m:L=frac(b, 1-a)}.</p>
     <p>Why does {m:L} give a closed form? Take the opening example, {m:u_(n+1)=3u_n-4} with {m:u_1=5}, and look at how far each term is from the fixed point. Here {m:L=3L-4} gives {m:L=2}, so measure each term's gap from 2. The table shows the terms and their gaps.</p>
     <table class="key-table">
       <caption>The terms of {m:u_(n+1)=3u_n-4} with {m:u_1=5}, and their gaps from 2</caption>
@@ -107,9 +107,9 @@
     <p>Here is why. The number {m:L=2} satisfies {m:2=3*2-4}. Subtract this from the rule {m:u_(n+1)=3u_n-4}. The {m:-4} cancels, and what is left is {m:u_(n+1)-2=3u_n-3*2}, which is {m:u_(n+1)-2=3(u_n-2)}. That is what {m:L} is for: it is the one number that makes the {m:+b} disappear, so the rule for the gaps is a plain multiplication.</p>
     <p>Name the gaps {m:g_n=u_n-2}. Then {m:g_(n+1)=3g_n}. This is a geometric sequence with first term {m:g_1=5-2=3} and ratio 3. So {m:g_n=3*3^(n-1)}. The power is {m:n-1} because the first term {m:g_1} has had no multiplications yet: {m:g_2} has had one, {m:g_3} has had two, and so on.</p>
     <p>Finally add {m:L} back, because {m:u_n=2+g_n}. This gives {m:u_n=2+3*3^(n-1)=2+3^n}. Check: {m:n=4} gives {m:2+81=83}.</p>
-    <p>Now the same steps with the letters {m:a} and {m:b}. The fixed point {m:L} satisfies {m:L=a*L+b}. Subtract this from the rule {m:u_(n+1)=a*u_n+b}. The {m:b} cancels: {m:u_(n+1)-L=a(u_n-L)}. Name the gaps {m:g_n=u_n-L}. Then {m:g_(n+1)=a*g_n}. This is geometric with first term {m:g_1=u_1-L} and ratio {m:a}, so {m:g_n=(u_1-L)*a^(n-1)}. Adding {m:L} back gives {m:u_n=L+g_n=L+(u_1-L)*a^(n-1)}.</p>
+    <p>Now the same steps with the letters {m:a} and {m:b}. The fixed point {m:L} satisfies {m:L=aL+b}. Subtract this from the rule {m:u_(n+1)=au_n+b}. The {m:b} cancels: {m:u_(n+1)-L=a(u_n-L)}. Name the gaps {m:g_n=u_n-L}. Then {m:g_(n+1)=ag_n}. This is geometric with first term {m:g_1=u_1-L} and ratio {m:a}, so {m:g_n=(u_1-L)a^(n-1)}. Adding {m:L} back gives {m:u_n=L+g_n=L+(u_1-L)a^(n-1)}.</p>
     <div class="key">
-      <p><b>Key idea:</b> find {m:L} from {m:L=a*L+b}. Then {m:u_n=L+(u_1-L)*a^(n-1)}. If {m:a=1} there is no fixed point and the sequence is arithmetic.</p>
+      <p><b>Key idea:</b> find {m:L} from {m:L=aL+b}. Then {m:u_n=L+(u_1-L)a^(n-1)}. If {m:a=1} there is no fixed point and the sequence is arithmetic.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a rule with a whole-number multiplier</h3>
@@ -238,7 +238,7 @@
 <section>
   <div class="wrap narrow">
     <h2>2. What happens in the long run</h2>
-    <p>The closed form {m:u_n=L+(u_1-L)*a^(n-1)} shows what the sequence does for large {m:n}, because only the power {m:a^(n-1)} changes. Look at what happens to it.</p>
+    <p>The closed form {m:u_n=L+(u_1-L)a^(n-1)} shows what the sequence does for large {m:n}, because only the power {m:a^(n-1)} changes. Look at what happens to it.</p>
     <ul class="tick">
       <li>If {m:-1<a<1}, the power {m:a^(n-1)} shrinks towards 0, so the terms <b>converge</b> to {m:L}. If {m:a} is negative they swing either side of {m:L} as they do so.</li>
       <li>If {m:a>1}, the power grows, so the terms move away from {m:L} without limit (unless {m:u_1=L}, when every term is {m:L}).</li>
@@ -246,7 +246,7 @@
       <li>If {m:a=-1}, the terms alternate between two values, and never settle (unless {m:u_1=L}, when every term is {m:L}).</li>
       <li>If {m:a=1}, the sequence is arithmetic, and it grows or falls without limit unless {m:b=0}.</li>
     </ul>
-    <p>When a sequence does converge, the limit satisfies the fixed point equation. If {m:u_n} and {m:u_(n+1)} both approach a number {m:L}, then {m:L=a*L+b}. So you can find the limit without a closed form, as long as you know the terms settle down.</p>
+    <p>When a sequence does converge, the limit satisfies the fixed point equation. If {m:u_n} and {m:u_(n+1)} both approach a number {m:L}, then {m:L=aL+b}. So you can find the limit without a closed form, as long as you know the terms settle down.</p>
     <div class="key">
       <p><b>Key idea:</b> the terms converge exactly when {m:-1<a<1} (or when {m:u_1=L}, or when {m:a=1} and {m:b=0}, so that every term equals {m:u_1}). When {m:-1<a<1} the limit is {m:L=frac(b, 1-a)}, whatever the starting value is.</p>
     </div>
@@ -315,7 +315,7 @@
       <div class="solution"><p>The power tends to 0, so {m:u_n} tends to {m:7+0=7}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">For which values of {m:a} does {m:u_(n+1)=a*u_n+b} converge, whatever {m:u_1} and {m:b} are?</p>
+      <p class="qtext">For which values of {m:a} does {m:u_(n+1)=au_n+b} converge, whatever {m:u_1} and {m:b} are?</p>
       <ul class="options">
         <li data-correct>{m:-1<a<1}</li>
         <li data-why="That only allows a positive multiplier. A negative multiplier between -1 and 0 also converges, with the terms swinging either side of the limit.">{m:0<a<1}</li>
@@ -343,13 +343,13 @@
       <div class="solution"><p>{m:u_2=8-3=5}, {m:u_3=8-5=3}, so the terms alternate {m:3, 5, 3, 5, "..."}. For even {m:n} the term is 5, so {m:u_100=5}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">For a rule {m:u_(n+1)=a*u_n+b} with {m:a} not equal to 1, which statement is true when {m:u_1=L}?</p>
+      <p class="qtext">For a rule {m:u_(n+1)=au_n+b} with {m:a} not equal to 1, which statement is true when {m:u_1=L}?</p>
       <ul class="options">
         <li data-correct>Every term is equal to {m:L}</li>
         <li data-why="The gap u_1 - L is 0, and 0 times any power is still 0, so the terms never move away from L. They do not need to approach it, because they are already there.">The terms approach {m:L} but never reach it</li>
         <li data-why="The gap u_1 - L is 0, so there is nothing for the multiplier to grow. The sequence does not double, or change in any way.">The terms double at each step</li>
       </ul>
-      <ol class="ladder"><li>Put {m:u_1=L} into {m:u_n=L+(u_1-L)*a^(n-1)}.</li><li>What is {m:u_1-L}?</li></ol>
+      <ol class="ladder"><li>Put {m:u_1=L} into {m:u_n=L+(u_1-L)a^(n-1)}.</li><li>What is {m:u_1-L}?</li></ol>
       <div class="solution"><p>{m:u_1-L=0}, so {m:u_n=L+0=L} for every {m:n}. A fixed point is a value that the rule leaves alone.</p></div>
     </div>
     <div class="q" data-answers="150" data-mode="value">
@@ -378,28 +378,28 @@
     <h2>3. A rule with {m:n} in it</h2>
     <p>Now let the rule have a term that depends on {m:n}, such as {m:u_(n+1)=3u_n+2n+1}. There is no single fixed point, because the extra term changes with {m:n}. The method is the one for a differential equation. The general solution is a <b>{term:complementary-part|complementary part}</b> plus a <b>{term:particular-part|particular part}</b>.</p>
     <ul class="tick">
-      <li>The complementary part solves the rule with the extra term removed, {m:u_(n+1)=a*u_n}. Its solutions are {m:A*a^n}, for any number {m:A}.</li>
-      <li>The particular part is any one solution of the whole rule. Try a sequence with the same shape as the extra term. For a straight line in {m:n} try {m:u_n=P*n+Q}, and for a multiple of {m:4^n} try {m:u_n=P*4^n}. Put it into the rule and compare coefficients.</li>
+      <li>The complementary part solves the rule with the extra term removed, {m:u_(n+1)=au_n}. Its solutions are {m:Aa^n}, for any number {m:A}.</li>
+      <li>The particular part is any one solution of the whole rule. Try a sequence with the same shape as the extra term. For a straight line in {m:n} try {m:u_n=Pn+Q}, and for a multiple of {m:4^n} try {m:u_n=P*4^n}. Put it into the rule and compare coefficients.</li>
     </ul>
     <p>Then add the two parts, and find {m:A} from the starting value {m:u_1}. This is the same idea as in <a href="second-order-particular.html">Particular integrals</a>, with {m:n} in place of {m:x}.</p>
-    <p>If the trial fails because the complementary part already contains that shape (when {m:a=1} and the extra term is a straight line in {m:n}), multiply the trial by {m:n}, as for a differential equation. The same repair applies when the extra term is a multiple of {m:a^n} itself: try {m:P*n*a^n}.</p>
+    <p>If the trial fails because the complementary part already contains that shape (when {m:a=1} and the extra term is a straight line in {m:n}), multiply the trial by {m:n}, as for a differential equation. The same repair applies when the extra term is a multiple of {m:a^n} itself: try {m:Pna^n}.</p>
     <div class="key">
-      <p><b>Key idea:</b> solution = {m:A*a^n} + a particular solution. Find the particular solution by a trial of the same shape as the extra term, then use {m:u_1} to find {m:A}.</p>
+      <p><b>Key idea:</b> solution = {m:Aa^n} + a particular solution. Find the particular solution by a trial of the same shape as the extra term, then use {m:u_1} to find {m:A}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a straight line in {m:n}</h3>
       <p>{m:u_1=4} and {m:u_(n+1)=3u_n+2n+1}. Find a formula for {m:u_n}.</p>
-      <ol class="steps"><li><b>Trial.</b> Put {m:u_n=P*n+Q} into the rule: {m:P(n+1)+Q=3(P*n+Q)+2n+1}.</li><li><b>Compare.</b> The coefficient of {m:n} gives {m:P=3P+2}, so {m:P=-1}. The constants give {m:P+Q=3Q+1}, so {m:-1+Q=3Q+1} and {m:Q=-1}.</li><li><b>General solution.</b> {m:u_n=A*3^n-n-1}.</li><li><b>Starting value.</b> {m:u_1=4} gives {m:3A-2=4}, so {m:A=2}. The formula is {m:u_n=2*3^n-n-1}.</li><li><b>Check.</b> {m:n=2} gives {m:18-3=15}, and the rule gives {m:3*4+2+1=15}. {m:n=3} gives {m:54-4=50}, and the rule gives {m:3*15+4+1=50}.</li></ol>
+      <ol class="steps"><li><b>Trial.</b> Put {m:u_n=Pn+Q} into the rule: {m:P(n+1)+Q=3(Pn+Q)+2n+1}.</li><li><b>Compare.</b> The coefficient of {m:n} gives {m:P=3P+2}, so {m:P=-1}. The constants give {m:P+Q=3Q+1}, so {m:-1+Q=3Q+1} and {m:Q=-1}.</li><li><b>General solution.</b> {m:u_n=A*3^n-n-1}.</li><li><b>Starting value.</b> {m:u_1=4} gives {m:3A-2=4}, so {m:A=2}. The formula is {m:u_n=2*3^n-n-1}.</li><li><b>Check.</b> {m:n=2} gives {m:18-3=15}, and the rule gives {m:3*4+2+1=15}. {m:n=3} gives {m:54-4=50}, and the rule gives {m:3*15+4+1=50}.</li></ol>
     </div>
     <div class="worked">
       <h3>Worked example: a fraction as the multiplier</h3>
       <p>{m:u_1=2} and {m:u_(n+1)=frac(1, 2)u_n+3n}. Find a formula for {m:u_n}.</p>
-      <ol class="steps"><li><b>Trial.</b> Put {m:u_n=P*n+Q} into the rule: {m:P(n+1)+Q=frac(1, 2)(P*n+Q)+3n}.</li><li><b>Compare.</b> The coefficient of {m:n} gives {m:P=frac(1, 2)P+3}, so {m:P=6}. The constants give {m:P+Q=frac(1, 2)Q}, so {m:Q=-2P=-12}.</li><li><b>General solution.</b> {m:u_n=A*(frac(1, 2))^n+6n-12}.</li><li><b>Starting value.</b> {m:u_1=2} gives {m:frac(1, 2)A-6=2}, so {m:A=16}.</li><li><b>Check.</b> {m:n=2} gives {m:4+12-12=4}, and the rule gives {m:frac(1, 2)*2+3=4}. {m:n=3} gives {m:2+18-12=8}, and the rule gives {m:frac(1, 2)*4+6=8}.</li></ol>
+      <ol class="steps"><li><b>Trial.</b> Put {m:u_n=Pn+Q} into the rule: {m:P(n+1)+Q=frac(1, 2)(Pn+Q)+3n}.</li><li><b>Compare.</b> The coefficient of {m:n} gives {m:P=frac(1, 2)P+3}, so {m:P=6}. The constants give {m:P+Q=frac(1, 2)Q}, so {m:Q=-2P=-12}.</li><li><b>General solution.</b> {m:u_n=A(frac(1, 2))^n+6n-12}.</li><li><b>Starting value.</b> {m:u_1=2} gives {m:frac(1, 2)A-6=2}, so {m:A=16}.</li><li><b>Check.</b> {m:n=2} gives {m:4+12-12=4}, and the rule gives {m:frac(1, 2)*2+3=4}. {m:n=3} gives {m:2+18-12=8}, and the rule gives {m:frac(1, 2)*4+6=8}.</li></ol>
     </div>
     <div class="worked">
       <h3>Worked example: when the trial fails</h3>
       <p>{m:u_1=3} and {m:u_(n+1)=u_n+2n}. Find a formula for {m:u_n}.</p>
-      <ol class="steps"><li><b>First trial fails.</b> {m:P(n+1)+Q=P*n+Q+2n} gives {m:P=2n}, which cannot be true for every {m:n}. The multiplier is 1, so the complementary part is the constant {m:A}, and it already contains {m:Q}.</li><li><b>Second trial.</b> Multiply by {m:n}: {m:u_n=P*n^2+Q*n}. Then {m:P(n+1)^2+Q(n+1)=P*n^2+Q*n+2n} gives {m:2P*n+P+Q=2n}.</li><li><b>Compare.</b> {m:2P=2} gives {m:P=1}, and {m:P+Q=0} gives {m:Q=-1}.</li><li><b>Starting value.</b> The general solution is {m:u_n=A+n^2-n}, and {m:u_1=3} gives {m:A=3}. The formula is {m:u_n=n^2-n+3}.</li><li><b>Check.</b> {m:n=2} gives {m:5}, and the rule gives {m:3+2=5}. {m:n=3} gives {m:9}, and the rule gives {m:5+4=9}.</li></ol>
+      <ol class="steps"><li><b>First trial fails.</b> {m:P(n+1)+Q=Pn+Q+2n} gives {m:P=2n}, which cannot be true for every {m:n}. The multiplier is 1, so the complementary part is the constant {m:A}, and it already contains {m:Q}.</li><li><b>Second trial.</b> Multiply by {m:n}: {m:u_n=Pn^2+Qn}. Then {m:P(n+1)^2+Q(n+1)=Pn^2+Qn+2n} gives {m:2Pn+P+Q=2n}.</li><li><b>Compare.</b> {m:2P=2} gives {m:P=1}, and {m:P+Q=0} gives {m:Q=-1}.</li><li><b>Starting value.</b> The general solution is {m:u_n=A+n^2-n}, and {m:u_1=3} gives {m:A=3}. The formula is {m:u_n=n^2-n+3}.</li><li><b>Check.</b> {m:n=2} gives {m:5}, and the rule gives {m:3+2=5}. {m:n=3} gives {m:9}, and the rule gives {m:5+4=9}.</li></ol>
     </div>
     <div class="worked">
       <h3>Worked example: a power of 4 in the rule</h3>
@@ -418,7 +418,7 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: a rule with {m:n} in it</h2>
     <div class="q" data-answers="-5" data-mode="value">
-      <p class="qtext">Put {m:u_n=P*n+Q} into {m:u_(n+1)=2u_n+5n+3}. Comparing the coefficients of {m:n} gives an equation for {m:P}. Type {m:P}.</p>
+      <p class="qtext">Put {m:u_n=Pn+Q} into {m:u_(n+1)=2u_n+5n+3}. Comparing the coefficients of {m:n} gives an equation for {m:P}. Type {m:P}.</p>
       <ol class="ladder"><li>The left side is {m:P(n+1)+Q}, and the coefficient of {m:n} is {m:P}.</li><li>On the right the coefficient of {m:n} is {m:2P+5}.</li></ol>
       <ul class="wrong">
         <li data-if="5">That has the sign wrong. {m:P=2P+5} gives {m:-P=5}, so {m:P=-5}.</li>
@@ -427,7 +427,7 @@
       <div class="solution"><p>{m:P=2P+5} gives {m:P=-5}.</p></div>
     </div>
     <div class="q" data-answers="-8" data-mode="value">
-      <p class="qtext">For {m:u_(n+1)=2u_n+5n+3} the trial {m:u_n=P*n+Q} has {m:P=-5}. The constants give {m:P+Q=2Q+3}. Type {m:Q}.</p>
+      <p class="qtext">For {m:u_(n+1)=2u_n+5n+3} the trial {m:u_n=Pn+Q} has {m:P=-5}. The constants give {m:P+Q=2Q+3}. Type {m:Q}.</p>
       <ol class="ladder"><li>Put {m:P=-5} into {m:P+Q=2Q+3}.</li><li>{m:-5+Q=2Q+3}.</li></ol>
       <ul class="wrong">
         <li data-if="-2">That adds 3 to {m:P}: {m:-5+3=-2}. The equation {m:-5+Q=2Q+3} gives {m:-5-3=Q}.</li>
@@ -440,7 +440,7 @@
       <ul class="options">
         <li data-correct>{m:u_n=P*5^n}</li>
         <li data-why="That has 5 as a fixed factor instead of 5 to the power n. The extra term in the rule is a multiple of 5 to the power n, so the trial must have that shape.">{m:u_n=P*5}</li>
-        <li data-why="That has an extra straight-line part P times n, which the extra term does not call for. Try the same shape as the extra term, with one unknown number.">{m:u_n=P*n+Q*5^n}</li>
+        <li data-why="That has an extra straight-line part P times n, which the extra term does not call for. Try the same shape as the extra term, with one unknown number.">{m:u_n=Pn+Q*5^n}</li>
       </ul>
       <ol class="ladder"><li>The extra term is a multiple of {m:5^n}.</li><li>Try a sequence of the same shape, with an unknown number in front.</li></ol>
       <div class="solution"><p>{m:P*5^(n+1)=3P*5^n+6*5^n} gives {m:5P=3P+6}, so {m:P=3}.</p></div>
@@ -455,8 +455,8 @@
       <div class="solution"><p>{m:2A+2=8} gives {m:A=3}.</p></div>
     </div>
     <div class="q" data-answers="2" data-mode="value">
-      <p class="qtext">For {m:u_(n+1)=u_n+4n}, try {m:u_n=P*n^2+Q*n}. Comparing the coefficients of {m:n} gives {m:2P=4}. Type {m:P}.</p>
-      <ol class="ladder"><li>{m:P(n+1)^2+Q(n+1)-P*n^2-Q*n=2P*n+P+Q}.</li><li>This must equal {m:4n}.</li></ol>
+      <p class="qtext">For {m:u_(n+1)=u_n+4n}, try {m:u_n=Pn^2+Qn}. Comparing the coefficients of {m:n} gives {m:2P=4}. Type {m:P}.</p>
+      <ol class="ladder"><li>{m:P(n+1)^2+Q(n+1)-Pn^2-Qn=2Pn+P+Q}.</li><li>This must equal {m:4n}.</li></ol>
       <ul class="wrong">
         <li data-if="4">That is the coefficient of {m:n} on the right. The left has {m:2P}, so {m:2P=4}.</li>
         <li data-if="-2">That is {m:Q}. The constants give {m:P+Q=0}, so {m:Q=-2}, but the question asks for {m:P}.</li>
@@ -464,13 +464,13 @@
       <div class="solution"><p>{m:2P=4} gives {m:P=2}, and {m:P+Q=0} gives {m:Q=-2}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Why does the trial {m:u_n=P*n+Q} fail for {m:u_(n+1)=u_n+4n}?</p>
+      <p class="qtext">Why does the trial {m:u_n=Pn+Q} fail for {m:u_(n+1)=u_n+4n}?</p>
       <ul class="options">
         <li data-correct>The terms in {m:Q} cancel, which leaves {m:P=4n} and cannot hold for every {m:n}</li>
         <li data-why="A straight line can be a solution of a rule. It fails here for a different reason: the constant Q cancels between the two sides, and P is left equal to 4n.">A straight line can never be a solution of any rule that has an extra term in {m:n} on the right</li>
         <li data-why="The trial can have any numbers in it. The failure is that Q cancels from both sides and leaves P equal to 4n, so the problem is the shape of the trial.">The numbers {m:P} and {m:Q} must both be whole numbers</li>
       </ul>
-      <ol class="ladder"><li>Put the trial into both sides of the rule.</li><li>{m:P(n+1)+Q-P*n-Q=P}.</li></ol>
+      <ol class="ladder"><li>Put the trial into both sides of the rule.</li><li>{m:P(n+1)+Q-Pn-Q=P}.</li></ol>
       <div class="solution"><p>The left side minus the right side's {m:u_n} is {m:P}, but the rule needs it to equal {m:4n}. A trial with {m:n^2} gives a term in {m:n}.</p></div>
     </div>
     <div class="q" data-answers="81" data-mode="value">
@@ -494,12 +494,12 @@
     <div class="q" data-type="mc">
       <p class="qtext">Which is the form of the general solution of {m:u_(n+1)=4u_n+3n+1}?</p>
       <ul class="options">
-        <li data-correct>{m:u_n=A*4^n+P*n+Q}</li>
+        <li data-correct>{m:u_n=A*4^n+Pn+Q}</li>
         <li data-why="That is only the complementary part. It solves the rule without the 3n + 1, so the general solution needs a particular part as well.">{m:u_n=A*4^n}</li>
-        <li data-why="That multiplies the two parts together. The general solution adds the complementary part and the particular part.">{m:u_n=A*4^n*(P*n+Q)}</li>
+        <li data-why="That multiplies the two parts together. The general solution adds the complementary part and the particular part.">{m:u_n=A*4^n(Pn+Q)}</li>
       </ul>
       <ol class="ladder"><li>The general solution has two parts.</li><li>Are they added or multiplied?</li></ol>
-      <div class="solution"><p>The complementary part is {m:A*4^n} and the particular part is {m:P*n+Q}, and the general solution is their sum.</p></div>
+      <div class="solution"><p>The complementary part is {m:A*4^n} and the particular part is {m:Pn+Q}, and the general solution is their sum.</p></div>
     </div>
   </div>
 </section>
@@ -507,15 +507,15 @@
 <section>
   <div class="wrap narrow">
     <h2>4. A second-order rule</h2>
-    <p>A <b>{term:second-order-recurrence|second-order}</b> rule builds each term from the two before it: {m:u_(n+2)=c*u_(n+1)+d*u_n}. It needs two starting values, {m:u_1} and {m:u_2}. The best-known example is the {term:fibonacci-sequence|Fibonacci sequence}, {m:1, 1, 2, 3, 5, 8, "..."}, where {m:c=1} and {m:d=1}.</p>
-    <p>A geometric sequence {m:u_n=m^n} is the simplest thing to try. Put it into the rule: {m:m^(n+2)=c*m^(n+1)+d*m^n}. Divide by {m:m^n}, and the powers of {m:n} go: {m:m^2=c*m+d}. This is the <b>{term:recurrence-auxiliary-equation|auxiliary equation}</b>, {m:m^2-c*m-d=0}, the same idea as for a second-order differential equation. Each root {m:m} of it gives a solution {m:m^n}.</p>
+    <p>A <b>{term:second-order-recurrence|second-order}</b> rule builds each term from the two before it: {m:u_(n+2)=cu_(n+1)+du_n}. It needs two starting values, {m:u_1} and {m:u_2}. The best-known example is the {term:fibonacci-sequence|Fibonacci sequence}, {m:1, 1, 2, 3, 5, 8, "..."}, where {m:c=1} and {m:d=1}.</p>
+    <p>A geometric sequence {m:u_n=m^n} is the simplest thing to try. Put it into the rule: {m:m^(n+2)=cm^(n+1)+dm^n}. Divide by {m:m^n}, and the powers of {m:n} go: {m:m^2=cm+d}. This is the <b>{term:recurrence-auxiliary-equation|auxiliary equation}</b>, {m:m^2-cm-d=0}, the same idea as for a second-order differential equation. Each root {m:m} of it gives a solution {m:m^n}.</p>
     <ul class="tick">
-      <li><b>Two different real roots</b> {m:m_1} and {m:m_2}: the general solution is {m:u_n=A*m_1^n+B*m_2^n}.</li>
-      <li><b>A repeated root</b> {m:m}: the general solution is {m:u_n=(A+B*n)*m^n}.</li>
+      <li><b>Two different real roots</b> {m:m_1} and {m:m_2}: the general solution is {m:u_n=Am_1^n+Bm_2^n}.</li>
+      <li><b>A repeated root</b> {m:m}: the general solution is {m:u_n=(A+Bn)m^n}.</li>
     </ul>
     <p>Then use {m:u_1} and {m:u_2} to get two equations for {m:A} and {m:B}. If the auxiliary equation has no real roots, the solution uses {term:complex-number|complex numbers}. That case is not on this page.</p>
     <div class="key">
-      <p><b>Key idea:</b> the auxiliary equation is {m:m^2=c*m+d}. Two roots give {m:A*m_1^n+B*m_2^n}, a repeated root gives {m:(A+B*n)*m^n}, and {m:u_1} and {m:u_2} give {m:A} and {m:B}.</p>
+      <p><b>Key idea:</b> the auxiliary equation is {m:m^2=cm+d}. Two roots give {m:Am_1^n+Bm_2^n}, a repeated root gives {m:(A+Bn)m^n}, and {m:u_1} and {m:u_2} give {m:A} and {m:B}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: two different roots</h3>
@@ -525,17 +525,17 @@
     <div class="worked">
       <h3>Worked example: a repeated root</h3>
       <p>{m:u_1=6}, {m:u_2=27} and {m:u_(n+2)=6u_(n+1)-9u_n}. Find a formula for {m:u_n}.</p>
-      <ol class="steps"><li><b>Auxiliary equation.</b> {m:m^2-6m+9=(m-3)^2=0}, so {m:m=3} is a repeated root.</li><li><b>General solution.</b> {m:u_n=(A+B*n)*3^n}.</li><li><b>Equations.</b> {m:u_1=6} gives {m:3(A+B)=6}, so {m:A+B=2}. {m:u_2=27} gives {m:9(A+2B)=27}, so {m:A+2B=3}.</li><li><b>Solve.</b> Subtract: {m:B=1}, and then {m:A=1}.</li><li><b>Formula.</b> {m:u_n=(n+1)*3^n}.</li><li><b>Check.</b> The rule gives {m:u_3=6*27-9*6=108}, and the formula gives {m:4*27=108}.</li></ol>
+      <ol class="steps"><li><b>Auxiliary equation.</b> {m:m^2-6m+9=(m-3)^2=0}, so {m:m=3} is a repeated root.</li><li><b>General solution.</b> {m:u_n=(A+Bn)*3^n}.</li><li><b>Equations.</b> {m:u_1=6} gives {m:3(A+B)=6}, so {m:A+B=2}. {m:u_2=27} gives {m:9(A+2B)=27}, so {m:A+2B=3}.</li><li><b>Solve.</b> Subtract: {m:B=1}, and then {m:A=1}.</li><li><b>Formula.</b> {m:u_n=(n+1)*3^n}.</li><li><b>Check.</b> The rule gives {m:u_3=6*27-9*6=108}, and the formula gives {m:4*27=108}.</li></ol>
     </div>
     <div class="worked">
       <h3>Worked example: a negative root</h3>
       <p>{m:u_1=1}, {m:u_2=13} and {m:u_(n+2)=u_(n+1)+6u_n}. Find a formula for {m:u_n}.</p>
-      <ol class="steps"><li><b>Auxiliary equation.</b> {m:m^2=m+6}, so {m:m^2-m-6=(m-3)(m+2)=0}, and {m:m=3} or {m:m=-2}.</li><li><b>General solution.</b> {m:u_n=A*3^n+B*(-2)^n}.</li><li><b>Equations.</b> {m:3A-2B=1} and {m:9A+4B=13}.</li><li><b>Solve.</b> Add twice the first to the second: {m:15A=15}, so {m:A=1}. Then {m:3-2B=1} gives {m:B=1}.</li><li><b>Formula.</b> {m:u_n=3^n+(-2)^n}.</li><li><b>Check.</b> The rule gives {m:u_3=13+6*1=19}, and {m:u_4=19+6*13=97}. The formula gives {m:27-8=19} and {m:81+16=97}.</li></ol>
+      <ol class="steps"><li><b>Auxiliary equation.</b> {m:m^2=m+6}, so {m:m^2-m-6=(m-3)(m+2)=0}, and {m:m=3} or {m:m=-2}.</li><li><b>General solution.</b> {m:u_n=A*3^n+B(-2)^n}.</li><li><b>Equations.</b> {m:3A-2B=1} and {m:9A+4B=13}.</li><li><b>Solve.</b> Add twice the first to the second: {m:15A=15}, so {m:A=1}. Then {m:3-2B=1} gives {m:B=1}.</li><li><b>Formula.</b> {m:u_n=3^n+(-2)^n}.</li><li><b>Check.</b> The rule gives {m:u_3=13+6*1=19}, and {m:u_4=19+6*13=97}. The formula gives {m:27-8=19} and {m:81+16=97}.</li></ol>
     </div>
     <div class="worked">
       <h3>Worked example: the Fibonacci numbers</h3>
       <p>{m:F_1=1}, {m:F_2=1} and {m:F_(n+2)=F_(n+1)+F_n}. Find a formula for {m:F_n}.</p>
-      <ol class="steps"><li><b>Auxiliary equation.</b> {m:m^2-m-1=0} gives {m:m=frac(1+sqrt(5), 2)} or {m:m=frac(1-sqrt(5), 2)}. Call them {m:m_1} and {m:m_2}. Then {m:m_1+m_2=1} and {m:m_1*m_2=-1}.</li><li><b>Extend backwards.</b> The rule for {m:n=0} gives {m:F_2=F_1+F_0}, so {m:F_0=0}. The general solution {m:F_n=A*m_1^n+B*m_2^n} then works from {m:n=0}.</li><li><b>Equations.</b> {m:F_0=0} gives {m:A+B=0}, so {m:B=-A}. {m:F_1=1} gives {m:A(m_1-m_2)=1}, and {m:m_1-m_2=sqrt(5)}, so {m:A=frac(1, sqrt(5))}.</li><li><b>Formula.</b> {m:F_n=frac(m_1^n-m_2^n, sqrt(5))}.</li><li><b>Check.</b> {m:F_2=frac((m_1-m_2)(m_1+m_2), sqrt(5))=frac(sqrt(5)*1, sqrt(5))=1}. For {m:F_3} use {m:m_1^2+m_1*m_2+m_2^2=(m_1+m_2)^2-m_1*m_2=1+1=2}, so {m:F_3=frac(sqrt(5)*2, sqrt(5))=2}.</li></ol>
+      <ol class="steps"><li><b>Auxiliary equation.</b> {m:m^2-m-1=0} gives {m:m=frac(1+sqrt(5), 2)} or {m:m=frac(1-sqrt(5), 2)}. Call them {m:m_1} and {m:m_2}. Then {m:m_1+m_2=1} and {m:m_1m_2=-1}.</li><li><b>Extend backwards.</b> The rule for {m:n=0} gives {m:F_2=F_1+F_0}, so {m:F_0=0}. The general solution {m:F_n=Am_1^n+Bm_2^n} then works from {m:n=0}.</li><li><b>Equations.</b> {m:F_0=0} gives {m:A+B=0}, so {m:B=-A}. {m:F_1=1} gives {m:A(m_1-m_2)=1}, and {m:m_1-m_2=sqrt(5)}, so {m:A=frac(1, sqrt(5))}.</li><li><b>Formula.</b> {m:F_n=frac(m_1^n-m_2^n, sqrt(5))}.</li><li><b>Check.</b> {m:F_2=frac((m_1-m_2)(m_1+m_2), sqrt(5))=frac(sqrt(5)*1, sqrt(5))=1}. For {m:F_3} use {m:m_1^2+m_1m_2+m_2^2=(m_1+m_2)^2-m_1m_2=1+1=2}, so {m:F_3=frac(sqrt(5)*2, sqrt(5))=2}.</li></ol>
       <p>The formula has square roots in it, and every term is a whole number.</p>
     </div>
     <div class="worked faded">
@@ -589,15 +589,15 @@
     <div class="q" data-type="mc">
       <p class="qtext">The auxiliary equation of {m:u_(n+2)=8u_(n+1)-16u_n} has the repeated root 4. Which is the general solution?</p>
       <ul class="options">
-        <li data-correct>{m:u_n=(A+B*n)*4^n}</li>
+        <li data-correct>{m:u_n=(A+Bn)*4^n}</li>
         <li data-why="That has only one unknown number. A second-order rule needs two, so that u_1 and u_2 can both be matched.">{m:u_n=A*4^n}</li>
-        <li data-why="That multiplies by n squared, which is not what a repeated root gives. The extra solution for a repeated root has one factor of n.">{m:u_n=A*4^n+B*n^2*4^n}</li>
+        <li data-why="That multiplies by n squared, which is not what a repeated root gives. The extra solution for a repeated root has one factor of n.">{m:u_n=A*4^n+Bn^2*4^n}</li>
       </ul>
       <ol class="ladder"><li>A repeated root gives a factor of {m:n} on the second solution.</li><li>The general solution has two arbitrary numbers.</li></ol>
-      <div class="solution"><p>The two solutions are {m:4^n} and {m:n*4^n}, so the general solution is {m:A*4^n+B*n*4^n=(A+B*n)*4^n}.</p></div>
+      <div class="solution"><p>The two solutions are {m:4^n} and {m:n*4^n}, so the general solution is {m:A*4^n+Bn*4^n=(A+Bn)*4^n}.</p></div>
     </div>
     <div class="q" data-answers="1" data-mode="value">
-      <p class="qtext">{m:u_n=(A+B*n)*5^n}, {m:u_1=15} and {m:u_2=100}. Find {m:B}. Type only the number.</p>
+      <p class="qtext">{m:u_n=(A+Bn)*5^n}, {m:u_1=15} and {m:u_2=100}. Find {m:B}. Type only the number.</p>
       <ol class="ladder"><li>{m:u_1=5(A+B)=15} and {m:u_2=25(A+2B)=100}.</li><li>So {m:A+B=3} and {m:A+2B=4}.</li></ol>
       <ul class="wrong">
         <li data-if="3">That is {m:A+B=3}, the first equation's right side. Subtracting {m:A+B=3} from {m:A+2B=4} gives {m:B=1}.</li>
@@ -617,12 +617,12 @@
     <div class="q" data-type="mc">
       <p class="qtext">Why does a second-order rule lead to the auxiliary equation?</p>
       <ul class="options">
-        <li data-correct>Trying {m:u_n=m^n} and dividing by {m:m^n} gives {m:m^2=c*m+d}</li>
+        <li data-correct>Trying {m:u_n=m^n} and dividing by {m:m^n} gives {m:m^2=cm+d}</li>
         <li data-why="The starting values only fix A and B. They are not roots, and they do not appear in the equation for m.">The starting values {m:u_1} and {m:u_2} are the roots</li>
         <li data-why="Most solutions are not geometric. A sum of two geometric sequences with different ratios is not geometric, but it still obeys the rule.">Every sequence that obeys a second-order rule is a geometric sequence</li>
       </ul>
       <ol class="ladder"><li>Put {m:u_n=m^n} into the rule.</li><li>Divide every term by {m:m^n}.</li></ol>
-      <div class="solution"><p>{m:m^(n+2)=c*m^(n+1)+d*m^n}, and dividing by {m:m^n} gives {m:m^2=c*m+d}.</p></div>
+      <div class="solution"><p>{m:m^(n+2)=cm^(n+1)+dm^n}, and dividing by {m:m^n} gives {m:m^2=cm+d}.</p></div>
     </div>
     <div class="q" data-answers="-2" data-mode="value">
       <p class="qtext">The rule is {m:u_(n+2)=5u_(n+1)+14u_n}. Type the smaller root of its auxiliary equation.</p>
@@ -648,26 +648,26 @@
 <section>
   <div class="wrap narrow">
     <h2>5. A second-order rule with an extra term</h2>
-    <p>Now add a constant on the right: {m:u_(n+2)=c*u_(n+1)+d*u_n+g}. The method has the same two parts as lesson 3. The <b>complementary part</b> is the solution of the rule without {m:g}, from lesson 4. The <b>particular part</b> is one solution of the whole rule. For a constant {m:g}, try the constant sequence {m:u_n=P}.</p>
-    <p>Put {m:u_n=P} into the rule: {m:P=c*P+d*P+g}. So {m:P=frac(g, 1-c-d)}, as long as {m:c+d} is not 1. If {m:c+d=1} then 1 is a root of the auxiliary equation, and a constant is already part of the complementary part, so the trial fails. Try {m:u_n=P*n} instead (when 1 is a single root; if 1 is a repeated root, try {m:P*n^2}), the same repair as in lesson 3.</p>
+    <p>Now add a constant on the right: {m:u_(n+2)=cu_(n+1)+du_n+g}. The method has the same two parts as lesson 3. The <b>complementary part</b> is the solution of the rule without {m:g}, from lesson 4. The <b>particular part</b> is one solution of the whole rule. For a constant {m:g}, try the constant sequence {m:u_n=P}.</p>
+    <p>Put {m:u_n=P} into the rule: {m:P=cP+dP+g}. So {m:P=frac(g, 1-c-d)}, as long as {m:c+d} is not 1. If {m:c+d=1} then 1 is a root of the auxiliary equation, and a constant is already part of the complementary part, so the trial fails. Try {m:u_n=Pn} instead (when 1 is a single root; if 1 is a repeated root, try {m:Pn^2}), the same repair as in lesson 3.</p>
     <p>The general solution is the complementary part plus {m:P}. Only then use {m:u_1} and {m:u_2} to find {m:A} and {m:B}. Using them on the complementary part alone gives the wrong numbers.</p>
     <div class="key">
-      <p><b>Key idea:</b> general solution = complementary part + {m:P}, with {m:P=frac(g, 1-c-d)}. If {m:c+d=1}, try {m:P*n} in place of {m:P} (when 1 is a single root; if 1 is a repeated root, try {m:P*n^2}). Use the starting values on the whole solution.</p>
+      <p><b>Key idea:</b> general solution = complementary part + {m:P}, with {m:P=frac(g, 1-c-d)}. If {m:c+d=1}, try {m:Pn} in place of {m:P} (when 1 is a single root; if 1 is a repeated root, try {m:Pn^2}). Use the starting values on the whole solution.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a constant on the right</h3>
       <p>{m:u_1=-2}, {m:u_2=22} and {m:u_(n+2)=2u_(n+1)+8u_n+18}. Find a formula for {m:u_n}.</p>
-      <ol class="steps"><li><b>Complementary part.</b> {m:m^2-2m-8=(m-4)(m+2)=0}, so the complementary part is {m:A*4^n+B*(-2)^n}.</li><li><b>Particular part.</b> {m:P=2P+8P+18} gives {m:-9P=18}, so {m:P=-2}.</li><li><b>General solution.</b> {m:u_n=A*4^n+B*(-2)^n-2}.</li><li><b>Equations.</b> {m:u_1=-2} gives {m:4A-2B-2=-2}, so {m:4A=2B}. {m:u_2=22} gives {m:16A+4B-2=22}, so {m:16A+4B=24}.</li><li><b>Solve.</b> {m:B=2A}, so {m:16A+8A=24} and {m:A=1}, {m:B=2}.</li><li><b>Formula.</b> {m:u_n=4^n+2*(-2)^n-2}.</li><li><b>Check.</b> The rule gives {m:u_3=2*22+8*(-2)+18=46}, and the formula gives {m:64-16-2=46}.</li></ol>
+      <ol class="steps"><li><b>Complementary part.</b> {m:m^2-2m-8=(m-4)(m+2)=0}, so the complementary part is {m:A*4^n+B(-2)^n}.</li><li><b>Particular part.</b> {m:P=2P+8P+18} gives {m:-9P=18}, so {m:P=-2}.</li><li><b>General solution.</b> {m:u_n=A*4^n+B(-2)^n-2}.</li><li><b>Equations.</b> {m:u_1=-2} gives {m:4A-2B-2=-2}, so {m:4A=2B}. {m:u_2=22} gives {m:16A+4B-2=22}, so {m:16A+4B=24}.</li><li><b>Solve.</b> {m:B=2A}, so {m:16A+8A=24} and {m:A=1}, {m:B=2}.</li><li><b>Formula.</b> {m:u_n=4^n+2*(-2)^n-2}.</li><li><b>Check.</b> The rule gives {m:u_3=2*22+8*(-2)+18=46}, and the formula gives {m:64-16-2=46}.</li></ol>
     </div>
     <div class="worked">
       <h3>Worked example: when 1 is a root</h3>
       <p>{m:u_1=0}, {m:u_2=1} and {m:u_(n+2)=4u_(n+1)-3u_n+10}. Find a formula for {m:u_n}.</p>
-      <ol class="steps"><li><b>Complementary part.</b> {m:m^2-4m+3=(m-1)(m-3)=0}, so it is {m:A+B*3^n}.</li><li><b>Trial.</b> A constant {m:P} fails, because {m:P=4P-3P+10} says {m:0=10}. This is the case {m:c+d=4-3=1}. Try {m:u_n=P*n}: {m:P(n+2)=4P(n+1)-3P*n+10}, so {m:2P=4P+10} and {m:P=-5}.</li><li><b>General solution.</b> {m:u_n=A+B*3^n-5n}.</li><li><b>Equations.</b> {m:u_1=0} gives {m:A+3B-5=0}. {m:u_2=1} gives {m:A+9B-10=1}.</li><li><b>Solve.</b> {m:A+3B=5} and {m:A+9B=11}, so {m:6B=6}, {m:B=1} and {m:A=2}.</li><li><b>Formula.</b> {m:u_n=2+3^n-5n}.</li><li><b>Check.</b> The rule gives {m:u_3=4*1-3*0+10=14}, and the formula gives {m:2+27-15=14}.</li></ol>
+      <ol class="steps"><li><b>Complementary part.</b> {m:m^2-4m+3=(m-1)(m-3)=0}, so it is {m:A+B*3^n}.</li><li><b>Trial.</b> A constant {m:P} fails, because {m:P=4P-3P+10} says {m:0=10}. This is the case {m:c+d=4-3=1}. Try {m:u_n=Pn}: {m:P(n+2)=4P(n+1)-3Pn+10}, so {m:2P=4P+10} and {m:P=-5}.</li><li><b>General solution.</b> {m:u_n=A+B*3^n-5n}.</li><li><b>Equations.</b> {m:u_1=0} gives {m:A+3B-5=0}. {m:u_2=1} gives {m:A+9B-10=1}.</li><li><b>Solve.</b> {m:A+3B=5} and {m:A+9B=11}, so {m:6B=6}, {m:B=1} and {m:A=2}.</li><li><b>Formula.</b> {m:u_n=2+3^n-5n}.</li><li><b>Check.</b> The rule gives {m:u_3=4*1-3*0+10=14}, and the formula gives {m:2+27-15=14}.</li></ol>
     </div>
     <div class="worked">
       <h3>Worked example: a repeated root and an extra term</h3>
       <p>{m:u_1=13}, {m:u_2=21} and {m:u_(n+2)=4u_(n+1)-4u_n+9}. Find a formula for {m:u_n}.</p>
-      <ol class="steps"><li><b>Complementary part.</b> {m:m^2-4m+4=(m-2)^2=0}, so it is {m:(A+B*n)*2^n}.</li><li><b>Particular part.</b> {m:P=4P-4P+9} gives {m:P=9}.</li><li><b>Equations.</b> {m:u_1=13} gives {m:2(A+B)+9=13}, so {m:A+B=2}. {m:u_2=21} gives {m:4(A+2B)+9=21}, so {m:A+2B=3}.</li><li><b>Solve.</b> {m:B=1} and {m:A=1}.</li><li><b>Formula.</b> {m:u_n=(n+1)*2^n+9}.</li><li><b>Check.</b> The rule gives {m:u_3=4*21-4*13+9=41}, and the formula gives {m:4*8+9=41}.</li></ol>
+      <ol class="steps"><li><b>Complementary part.</b> {m:m^2-4m+4=(m-2)^2=0}, so it is {m:(A+Bn)*2^n}.</li><li><b>Particular part.</b> {m:P=4P-4P+9} gives {m:P=9}.</li><li><b>Equations.</b> {m:u_1=13} gives {m:2(A+B)+9=13}, so {m:A+B=2}. {m:u_2=21} gives {m:4(A+2B)+9=21}, so {m:A+2B=3}.</li><li><b>Solve.</b> {m:B=1} and {m:A=1}.</li><li><b>Formula.</b> {m:u_n=(n+1)*2^n+9}.</li><li><b>Check.</b> The rule gives {m:u_3=4*21-4*13+9=41}, and the formula gives {m:4*8+9=41}.</li></ol>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
@@ -690,17 +690,17 @@
       <div class="solution"><p>{m:P=5P+12} gives {m:-4P=12}, so {m:P=-3}. Check: {m:2*(-3)+3*(-3)+12=-3}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">When does the constant trial {m:u_n=P} fail for {m:u_(n+2)=c*u_(n+1)+d*u_n+g}?</p>
+      <p class="qtext">When does the constant trial {m:u_n=P} fail for {m:u_(n+2)=cu_(n+1)+du_n+g}?</p>
       <ul class="options">
         <li data-correct>When {m:c+d=1}, so that 1 is a root</li>
         <li data-why="With d = 0 the rule is really first order, but the constant trial still works unless c = 1. The trial fails when c + d = 1.">When {m:d=0}</li>
         <li data-why="A constant is a solution of the rule without g only when 1 is a root, and the trial fails exactly then. It has nothing to do with whether the roots are different.">Whenever the auxiliary equation has two different roots, because a constant is then never a solution</li>
       </ul>
-      <ol class="ladder"><li>The trial gives {m:P=c*P+d*P+g}.</li><li>When can you not solve this for {m:P}?</li></ol>
-      <div class="solution"><p>{m:(1-c-d)P=g}. If {m:c+d=1} the left side is 0, so there is no {m:P} (unless {m:g=0}). Then try {m:P*n}.</p></div>
+      <ol class="ladder"><li>The trial gives {m:P=cP+dP+g}.</li><li>When can you not solve this for {m:P}?</li></ol>
+      <div class="solution"><p>{m:(1-c-d)P=g}. If {m:c+d=1} the left side is 0, so there is no {m:P} (unless {m:g=0}). Then try {m:Pn}.</p></div>
     </div>
     <div class="q" data-answers="2" data-mode="value">
-      <p class="qtext">{m:u_n=A*3^n+B*(-1)^n+5}, {m:u_1=6} and {m:u_2=16}. Find {m:B}. Type only the number.</p>
+      <p class="qtext">{m:u_n=A*3^n+B(-1)^n+5}, {m:u_1=6} and {m:u_2=16}. Find {m:B}. Type only the number.</p>
       <ol class="ladder"><li>{m:u_1=6} gives {m:3A-B+5=6}, so {m:3A-B=1}.</li><li>{m:u_2=16} gives {m:9A+B=11}.</li></ol>
       <ul class="wrong">
         <li data-if="1">That is {m:A}. Adding the two equations gives {m:12A=12}, so {m:A=1}, and then {m:3-B=1} gives {m:B=2}.</li>
@@ -709,8 +709,8 @@
       <div class="solution"><p>Adding {m:3A-B=1} and {m:9A+B=11} gives {m:12A=12}, so {m:A=1}. Then {m:B=3-1=2}.</p></div>
     </div>
     <div class="q" data-answers="-3" data-mode="value">
-      <p class="qtext">For {m:u_(n+2)=5u_(n+1)-4u_n+9}, the constant trial fails. Try {m:u_n=P*n}. Type {m:P}.</p>
-      <ol class="ladder"><li>{m:P(n+2)=5P(n+1)-4P*n+9}.</li><li>The terms in {m:n} cancel, leaving {m:2P=5P+9}.</li></ol>
+      <p class="qtext">For {m:u_(n+2)=5u_(n+1)-4u_n+9}, the constant trial fails. Try {m:u_n=Pn}. Type {m:P}.</p>
+      <ol class="ladder"><li>{m:P(n+2)=5P(n+1)-4Pn+9}.</li><li>The terms in {m:n} cancel, leaving {m:2P=5P+9}.</li></ol>
       <ul class="wrong">
         <li data-if="3">That has the sign wrong. {m:2P=5P+9} gives {m:-3P=9}, so {m:P=-3}.</li>
         <li data-if="9">That is the constant on its own. The equation {m:2P=5P+9} gives {m:-3P=9}.</li>
@@ -729,12 +729,12 @@
     <div class="q" data-type="mc">
       <p class="qtext">Which is the general solution of {m:u_(n+2)=u_(n+1)+6u_n-12}? The roots of its auxiliary equation are 3 and {m:-2}.</p>
       <ul class="options">
-        <li data-correct>{m:u_n=A*3^n+B*(-2)^n+2}</li>
-        <li data-why="That leaves out the particular part. It solves the rule without the minus 12, so it cannot be the general solution of this rule.">{m:u_n=A*3^n+B*(-2)^n}</li>
-        <li data-why="The constant is wrong. P = g / (1 - c - d) = -12 / (1 - 7) = 2, so the constant is plus 2, not minus 12.">{m:u_n=A*3^n+B*(-2)^n-12}</li>
+        <li data-correct>{m:u_n=A*3^n+B(-2)^n+2}</li>
+        <li data-why="That leaves out the particular part. It solves the rule without the minus 12, so it cannot be the general solution of this rule.">{m:u_n=A*3^n+B(-2)^n}</li>
+        <li data-why="The constant is wrong. P = g / (1 - c - d) = -12 / (1 - 7) = 2, so the constant is plus 2, not minus 12.">{m:u_n=A*3^n+B(-2)^n-12}</li>
       </ul>
       <ol class="ladder"><li>Find {m:P} from {m:P=P+6P-12}.</li><li>Add it to the complementary part.</li></ol>
-      <div class="solution"><p>{m:P=7P-12} gives {m:-6P=-12}, so {m:P=2}. The general solution is {m:A*3^n+B*(-2)^n+2}.</p></div>
+      <div class="solution"><p>{m:P=7P-12} gives {m:-6P=-12}, so {m:P=2}. The general solution is {m:A*3^n+B(-2)^n+2}.</p></div>
     </div>
     <div class="q" data-answers="102" data-mode="value">
       <p class="qtext">{m:u_n=2*4^n-3^n+1}. Work out {m:u_3}. Type only the number.</p>
@@ -746,8 +746,8 @@
       <div class="solution"><p>{m:2*64-27+1=128-27+1=102}.</p></div>
     </div>
     <div class="q" data-answers="-6" data-mode="value">
-      <p class="qtext">For {m:u_(n+2)=3u_(n+1)-2u_n+6}, the constant trial fails. Try {m:u_n=P*n}. Type {m:P}.</p>
-      <ol class="ladder"><li>{m:P(n+2)=3P(n+1)-2P*n+6}.</li><li>The terms in {m:n} cancel, leaving {m:2P=3P+6}.</li></ol>
+      <p class="qtext">For {m:u_(n+2)=3u_(n+1)-2u_n+6}, the constant trial fails. Try {m:u_n=Pn}. Type {m:P}.</p>
+      <ol class="ladder"><li>{m:P(n+2)=3P(n+1)-2Pn+6}.</li><li>The terms in {m:n} cancel, leaving {m:2P=3P+6}.</li></ol>
       <ul class="wrong">
         <li data-if="6">That has the sign wrong. {m:2P=3P+6} gives {m:-P=6}, so {m:P=-6}.</li>
         <li data-if="3">That is the multiplier {m:c=3}. The equation {m:2P=3P+6} gives {m:P=-6}.</li>
@@ -757,12 +757,12 @@
     <div class="q" data-type="mc">
       <p class="qtext">The auxiliary equation of {m:u_(n+2)=6u_(n+1)-9u_n+4} has the repeated root 3. Which is the general solution?</p>
       <ul class="options">
-        <li data-correct>{m:u_n=(A+B*n)*3^n+1}</li>
+        <li data-correct>{m:u_n=(A+Bn)*3^n+1}</li>
         <li data-why="That has only one unknown number in the complementary part. A repeated root still needs two, A and B, to match two starting values.">{m:u_n=A*3^n+1}</li>
-        <li data-why="That has n squared. A repeated root gives a factor of n once, not twice. Also check P = 4 / (1 + 3) = 1 for the constant.">{m:u_n=(A+B*n^2)*3^n+1}</li>
+        <li data-why="That has n squared. A repeated root gives a factor of n once, not twice. Also check P = 4 / (1 + 3) = 1 for the constant.">{m:u_n=(A+Bn^2)*3^n+1}</li>
       </ul>
       <ol class="ladder"><li>The complementary part has a repeated root.</li><li>Find {m:P} from {m:P=6P-9P+4}.</li></ol>
-      <div class="solution"><p>{m:4P=4} gives {m:P=1}. The complementary part is {m:(A+B*n)*3^n}, so the general solution is {m:(A+B*n)*3^n+1}.</p></div>
+      <div class="solution"><p>{m:4P=4} gives {m:P=1}. The complementary part is {m:(A+Bn)*3^n}, so the general solution is {m:(A+Bn)*3^n+1}.</p></div>
     </div>
     <div class="q" data-answers="15" data-mode="value">
       <p class="qtext">{m:u_1=1}, {m:u_2=4} and {m:u_(n+2)=3u_(n+1)-2u_n+5}. Work out {m:u_3}. Type only the number.</p>
@@ -780,8 +780,8 @@
   <div class="wrap narrow">
     <h2>6. Proving a closed form by induction</h2>
     <p>A formula that you have found, or guessed from the first terms, is a <b>{term:conjecture|conjecture}</b> until it is proved. Induction proves it for every {m:n}. The proof has the four parts from <a href="induction.html">Proof by induction</a>, and the step always starts from the rule.</p>
-    <p><b>First-order rule.</b> The basis is {m:n=1}. The assumption is that the formula gives {m:u_k}. In the step, write {m:u_(k+1)=a*u_k+b}, put the assumed formula in for {m:u_k}, and simplify to the formula with {m:n=k+1}.</p>
-    <p><b>Second-order rule.</b> The term {m:u_(k+2)} depends on two earlier terms, so two cases are needed at each stage. The basis checks <em>both</em> {m:n=1} and {m:n=2}. The assumption is that the formula is true for both {m:n=k} and {m:n=k+1}. The step writes {m:u_(k+2)=c*u_(k+1)+d*u_k}, puts in both assumed formulae, and simplifies to the formula with {m:n=k+2}.</p>
+    <p><b>First-order rule.</b> The basis is {m:n=1}. The assumption is that the formula gives {m:u_k}. In the step, write {m:u_(k+1)=au_k+b}, put the assumed formula in for {m:u_k}, and simplify to the formula with {m:n=k+1}.</p>
+    <p><b>Second-order rule.</b> The term {m:u_(k+2)} depends on two earlier terms, so two cases are needed at each stage. The basis checks <em>both</em> {m:n=1} and {m:n=2}. The assumption is that the formula is true for both {m:n=k} and {m:n=k+1}. The step writes {m:u_(k+2)=cu_(k+1)+du_k}, puts in both assumed formulae, and simplifies to the formula with {m:n=k+2}.</p>
     <div class="key">
       <p><b>Key idea:</b> the step starts from the rule and uses the assumption. A second-order rule needs two cases in the basis and two in the assumption, because the step uses two earlier terms.</p>
     </div>
@@ -844,7 +844,7 @@
         <li data-why="That assumes the thing you are trying to prove, the case n = k + 2. The step must reach it from the two earlier cases, not start from it.">The formula is true for every case up to and including {m:n=k+2}</li>
       </ul>
       <ol class="ladder"><li>The step finds {m:u_(k+2)}.</li><li>Which terms does the rule use?</li></ol>
-      <div class="solution"><p>{m:u_(k+2)=c*u_(k+1)+d*u_k}, so the formula is assumed for {m:u_(k+1)} and {m:u_k}.</p></div>
+      <div class="solution"><p>{m:u_(k+2)=cu_(k+1)+du_k}, so the formula is assumed for {m:u_(k+1)} and {m:u_k}.</p></div>
     </div>
     <div class="q" data-answers="544" data-mode="value">
       <p class="qtext">The rule is {m:u_(k+2)=8u_(k+1)-15u_k}. The assumed formula is {m:u_k=5^k-3^k}. Work out {m:8(5^3-3^3)-15(5^2-3^2)}, which is the step for {m:k=2}. Type only the number.</p>
@@ -900,8 +900,8 @@
         <li data-why="The number of terms in the closed form is not the issue. What matters is how many earlier terms the rule uses to build the next one.">A second-order closed form has two terms in it</li>
         <li data-why="Both kinds of rule have starting values, and both are proved by the same four parts. The difference is how many earlier terms the step needs, and a second-order rule needs two.">A first-order rule has no starting value, so the proof needs no basis at all</li>
       </ul>
-      <ol class="ladder"><li>Look at the rule {m:u_(k+2)=c*u_(k+1)+d*u_k}.</li><li>How many earlier terms are on the right?</li></ol>
-      <div class="solution"><p>The rule {m:u_(k+1)=a*u_k+b} uses one earlier term, so one assumed case is enough. The second-order rule uses two, so two are needed.</p></div>
+      <ol class="ladder"><li>Look at the rule {m:u_(k+2)=cu_(k+1)+du_k}.</li><li>How many earlier terms are on the right?</li></ol>
+      <div class="solution"><p>The rule {m:u_(k+1)=au_k+b} uses one earlier term, so one assumed case is enough. The second-order rule uses two, so two are needed.</p></div>
     </div>
   </div>
 </section>
@@ -911,34 +911,34 @@
     <h2>Check your knowledge: prove it</h2>
     <p class="muted">Write each proof on paper, then open the mark scheme and mark your own work. M1 is a mark for a correct method, A1 for a correct result, and B1 for a correct fact or value. These are the proofs behind the methods in lessons 1 to 4.</p>
     <div class="q" data-type="show" data-marks="3">
-      <p class="qtext">[3 marks] The number {m:L} satisfies {m:L=a*L+b}. Show that {m:u_(n+1)-L=a(u_n-L)} for the rule {m:u_(n+1)=a*u_n+b}, and explain why this gives {m:u_n=L+(u_1-L)*a^(n-1)}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Subtract {m:L=a*L+b} from the rule.</li><li>Call {m:u_n-L} the gap. What does the first result say about how the gap changes?</li></ol>
+      <p class="qtext">[3 marks] The number {m:L} satisfies {m:L=aL+b}. Show that {m:u_(n+1)-L=a(u_n-L)} for the rule {m:u_(n+1)=au_n+b}, and explain why this gives {m:u_n=L+(u_1-L)a^(n-1)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Subtract {m:L=aL+b} from the rule.</li><li>Call {m:u_n-L} the gap. What does the first result say about how the gap changes?</li></ol>
       <div class="solution">
-        <p>{m:u_(n+1)-L=(a*u_n+b)-(a*L+b)=a*u_n-a*L=a(u_n-L)}. So the gap {m:u_n-L} is multiplied by {m:a} at every step. It is a geometric sequence with first term {m:u_1-L} and common ratio {m:a}, so {m:u_n-L=(u_1-L)*a^(n-1)}, and adding {m:L} gives the formula.</p>
-        <ul class="markscheme"><li><b>M1</b> for subtracting {m:L=a*L+b} from the rule</li><li><b>A1</b> for {m:u_(n+1)-L=a(u_n-L)}, with the {m:b} cancelled</li><li><b>B1</b> for saying that the gap is geometric with ratio {m:a}, and so {m:u_n=L+(u_1-L)*a^(n-1)}</li></ul>
+        <p>{m:u_(n+1)-L=(au_n+b)-(aL+b)=au_n-aL=a(u_n-L)}. So the gap {m:u_n-L} is multiplied by {m:a} at every step. It is a geometric sequence with first term {m:u_1-L} and common ratio {m:a}, so {m:u_n-L=(u_1-L)a^(n-1)}, and adding {m:L} gives the formula.</p>
+        <ul class="markscheme"><li><b>M1</b> for subtracting {m:L=aL+b} from the rule</li><li><b>A1</b> for {m:u_(n+1)-L=a(u_n-L)}, with the {m:b} cancelled</li><li><b>B1</b> for saying that the gap is geometric with ratio {m:a}, and so {m:u_n=L+(u_1-L)a^(n-1)}</li></ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="3">
-      <p class="qtext">[3 marks] The number {m:m} satisfies {m:m^2=c*m+d}. Show that {m:u_n=m^n} satisfies {m:u_(n+2)=c*u_(n+1)+d*u_n} for every {m:n}. Write your answer on paper, then open the mark scheme.</p>
+      <p class="qtext">[3 marks] The number {m:m} satisfies {m:m^2=cm+d}. Show that {m:u_n=m^n} satisfies {m:u_(n+2)=cu_(n+1)+du_n} for every {m:n}. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>Write each of the three terms as a power of {m:m}.</li><li>Take out the common factor {m:m^n}.</li></ol>
       <div class="solution">
-        <p>The left side is {m:m^(n+2)=m^n*m^2}. The right side is {m:c*m^(n+1)+d*m^n=m^n(c*m+d)}. Since {m:m^2=c*m+d}, the two sides are equal.</p>
-        <ul class="markscheme"><li><b>M1</b> for writing the left side as {m:m^(n+2)} and the right side as {m:c*m^(n+1)+d*m^n}</li><li><b>M1</b> for taking out the factor {m:m^n} from both sides</li><li><b>A1</b> for using {m:m^2=c*m+d} to show that the sides are equal</li></ul>
+        <p>The left side is {m:m^(n+2)=m^n*m^2}. The right side is {m:cm^(n+1)+dm^n=m^n(cm+d)}. Since {m:m^2=cm+d}, the two sides are equal.</p>
+        <ul class="markscheme"><li><b>M1</b> for writing the left side as {m:m^(n+2)} and the right side as {m:cm^(n+1)+dm^n}</li><li><b>M1</b> for taking out the factor {m:m^n} from both sides</li><li><b>A1</b> for using {m:m^2=cm+d} to show that the sides are equal</li></ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="3">
-      <p class="qtext">[3 marks] The sequences {m:m_1^n} and {m:m_2^n} both satisfy {m:u_(n+2)=c*u_(n+1)+d*u_n}. Show that {m:A*m_1^n+B*m_2^n} does too. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Write {m:u_(n+2)} as {m:A*m_1^(n+2)+B*m_2^(n+2)}.</li><li>Use the rule for each power on its own.</li></ol>
+      <p class="qtext">[3 marks] The sequences {m:m_1^n} and {m:m_2^n} both satisfy {m:u_(n+2)=cu_(n+1)+du_n}. Show that {m:Am_1^n+Bm_2^n} does too. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Write {m:u_(n+2)} as {m:Am_1^(n+2)+Bm_2^(n+2)}.</li><li>Use the rule for each power on its own.</li></ol>
       <div class="solution">
-        <p>For the sequence {m:u_n=A*m_1^n+B*m_2^n}, {m:u_(n+2)=A*m_1^(n+2)+B*m_2^(n+2)}. Each power obeys the rule, so {m:m_1^(n+2)=c*m_1^(n+1)+d*m_1^n} and the same for {m:m_2}. So {m:u_(n+2)=A(c*m_1^(n+1)+d*m_1^n)+B(c*m_2^(n+1)+d*m_2^n)}. Grouping gives {m:c(A*m_1^(n+1)+B*m_2^(n+1))+d(A*m_1^n+B*m_2^n)=c*u_(n+1)+d*u_n}.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:u_(n+2)=A*m_1^(n+2)+B*m_2^(n+2)}</li><li><b>M1</b> for using the rule for each of the two powers</li><li><b>A1</b> for grouping to get {m:c*u_(n+1)+d*u_n}</li></ul>
+        <p>For the sequence {m:u_n=Am_1^n+Bm_2^n}, {m:u_(n+2)=Am_1^(n+2)+Bm_2^(n+2)}. Each power obeys the rule, so {m:m_1^(n+2)=cm_1^(n+1)+dm_1^n} and the same for {m:m_2}. So {m:u_(n+2)=A(cm_1^(n+1)+dm_1^n)+B(cm_2^(n+1)+dm_2^n)}. Grouping gives {m:c(Am_1^(n+1)+Bm_2^(n+1))+d(Am_1^n+Bm_2^n)=cu_(n+1)+du_n}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:u_(n+2)=Am_1^(n+2)+Bm_2^(n+2)}</li><li><b>M1</b> for using the rule for each of the two powers</li><li><b>A1</b> for grouping to get {m:cu_(n+1)+du_n}</li></ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="4">
-      <p class="qtext">[4 marks] The auxiliary equation {m:m^2-c*m-d=0} has the repeated root {m:m}. Show that {m:c=2m} and {m:d=-m^2}, and that {m:u_n=n*m^n} satisfies {m:u_(n+2)=c*u_(n+1)+d*u_n}. Write your answer on paper, then open the mark scheme.</p>
+      <p class="qtext">[4 marks] The auxiliary equation {m:m^2-cm-d=0} has the repeated root {m:m}. Show that {m:c=2m} and {m:d=-m^2}, and that {m:u_n=nm^n} satisfies {m:u_(n+2)=cu_(n+1)+du_n}. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>A repeated root means the equation is {m:(x-m)^2=0}. Expand it and compare.</li><li>Put {m:c=2m} and {m:d=-m^2} into the right side and take out {m:m^(n+2)}.</li></ol>
       <div class="solution">
-        <p>The equation is {m:x^2-c*x-d=(x-m)^2=x^2-2m*x+m^2}, so {m:c=2m} and {m:d=-m^2}. The left side is {m:(n+2)m^(n+2)}. The right side is {m:2m(n+1)m^(n+1)-m^2*n*m^n=2(n+1)m^(n+2)-n*m^(n+2)=(n+2)m^(n+2)}. The two sides are equal.</p>
+        <p>The equation is {m:x^2-cx-d=(x-m)^2=x^2-2mx+m^2}, so {m:c=2m} and {m:d=-m^2}. The left side is {m:(n+2)m^(n+2)}. The right side is {m:2m(n+1)m^(n+1)-m^2nm^n=2(n+1)m^(n+2)-nm^(n+2)=(n+2)m^(n+2)}. The two sides are equal.</p>
         <ul class="markscheme"><li><b>B1</b> for {m:c=2m} and {m:d=-m^2}, from expanding {m:(x-m)^2}</li><li><b>M1</b> for the left side {m:(n+2)m^(n+2)} and the right side with {m:c} and {m:d} put in</li><li><b>M1</b> for writing both parts of the right side as multiples of {m:m^(n+2)}</li><li><b>A1</b> for {m:2(n+1)-n=n+2}, so the sides are equal</li></ul>
       </div>
     </div>
@@ -950,30 +950,30 @@
     <h2>Flip it: from the closed form back to the rule</h2>
     <p>So far you were given a rule and found a formula. You can go the other way. You know the formula, or something about how the sequence behaves, and you find the rule, or an unknown number in it.</p>
     <div class="flip-grid">
-      <div class="flip-side"><h3>Forwards</h3><p>From the rule to the formula. Find the fixed point or the auxiliary equation, write the general solution, and use the starting values.</p><p>{m:u_(n+2)=c*u_(n+1)+d*u_n} gives {m:A*m_1^n+B*m_2^n}.</p></div>
-      <div class="flip-side"><h3>Backwards</h3><p>From the formula to the rule. The roots tell you the auxiliary equation, and the equation tells you the rule. A fixed point or a limit gives an unknown number in the rule.</p><p>Roots {m:m_1} and {m:m_2} give {m:c=m_1+m_2} and {m:d=-m_1*m_2}.</p></div>
+      <div class="flip-side"><h3>Forwards</h3><p>From the rule to the formula. Find the fixed point or the auxiliary equation, write the general solution, and use the starting values.</p><p>{m:u_(n+2)=cu_(n+1)+du_n} gives {m:Am_1^n+Bm_2^n}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the formula to the rule. The roots tell you the auxiliary equation, and the equation tells you the rule. A fixed point or a limit gives an unknown number in the rule.</p><p>Roots {m:m_1} and {m:m_2} give {m:c=m_1+m_2} and {m:d=-m_1m_2}.</p></div>
     </div>
     <div class="worked">
       <h3>Worked example: a first-order rule from a formula</h3>
-      <p>{m:u_n=3*5^n+2}. Find numbers {m:a} and {m:b} so that {m:u_(n+1)=a*u_n+b}.</p>
+      <p>{m:u_n=3*5^n+2}. Find numbers {m:a} and {m:b} so that {m:u_(n+1)=au_n+b}.</p>
       <ol class="steps"><li>The powers of 5 grow by a factor of 5 each time, so {m:a=5}.</li><li>{m:u_(n+1)=3*5^(n+1)+2=5*3*5^n+2}. Now {m:3*5^n=u_n-2}, so {m:u_(n+1)=5(u_n-2)+2=5u_n-8}.</li></ol>
       <p>So {m:a=5} and {m:b=-8}. Check with {m:n=1}: {m:u_1=17} and {m:u_2=77}, and {m:5*17-8=77}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a second-order rule from the roots</h3>
-      <p>{m:u_n=A*4^n+B*(-1)^n}. Find numbers {m:c} and {m:d} so that {m:u_(n+2)=c*u_(n+1)+d*u_n}.</p>
+      <p>{m:u_n=A*4^n+B(-1)^n}. Find numbers {m:c} and {m:d} so that {m:u_(n+2)=cu_(n+1)+du_n}.</p>
       <ol class="steps"><li>The roots of the auxiliary equation are 4 and {m:-1}, so the equation is {m:(m-4)(m+1)=m^2-3m-4=0}.</li><li>So {m:m^2=3m+4}, which means {m:c=3} and {m:d=4}.</li></ol>
       <p>Check with {m:4^n}: {m:4^(n+2)=16*4^n} and {m:3*4^(n+1)+4*4^n=12*4^n+4*4^n=16*4^n}. Check with {m:(-1)^n}: {m:1=-3+4}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: an unknown multiplier</h3>
-      <p>{m:u_(n+1)=a*u_n+12} has the fixed point 8. Find {m:a}.</p>
-      <ol class="steps"><li>The fixed point satisfies {m:L=a*L+12}, so {m:8=8a+12}.</li><li>{m:8a=-4}, so {m:a=-frac(1, 2)}.</li></ol>
+      <p>{m:u_(n+1)=au_n+12} has the fixed point 8. Find {m:a}.</p>
+      <ol class="steps"><li>The fixed point satisfies {m:L=aL+12}, so {m:8=8a+12}.</li><li>{m:8a=-4}, so {m:a=-frac(1, 2)}.</li></ol>
       <p>Check: {m:-frac(1, 2)*8+12=8}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a rule with a repeated root</h3>
-      <p>{m:u_n=(A+B*n)*7^n}. Find numbers {m:c} and {m:d} so that {m:u_(n+2)=c*u_(n+1)+d*u_n}.</p>
+      <p>{m:u_n=(A+Bn)*7^n}. Find numbers {m:c} and {m:d} so that {m:u_(n+2)=cu_(n+1)+du_n}.</p>
       <ol class="steps"><li>The repeated root is 7, so the equation is {m:(m-7)^2=m^2-14m+49=0}.</li><li>So {m:m^2=14m-49}, which means {m:c=14} and {m:d=-49}.</li></ol>
       <p>Check with {m:n*7^n}: {m:(n+2)*7^(n+2)=49(n+2)*7^n}, and {m:14(n+1)*7^(n+1)-49n*7^n=98(n+1)*7^n-49n*7^n=49(n+2)*7^n}.</p>
     </div>
@@ -993,8 +993,8 @@
       <div class="solution"><p>{m:u_(n+1)=7(u_n-5)+5=7u_n-30}, so {m:b=-30}. Check: {m:u_1=19} and {m:u_2=103=7*19-30}.</p></div>
     </div>
     <div class="q" data-answers="6" data-mode="value">
-      <p class="qtext">{m:u_n=A*2^n+B*(-3)^n} satisfies {m:u_(n+2)=c*u_(n+1)+d*u_n}. Find {m:d}. Type only the number.</p>
-      <ol class="ladder"><li>The roots are 2 and {m:-3}, so the equation is {m:(m-2)(m+3)=0}.</li><li>Expand it and write it as {m:m^2=c*m+d}.</li></ol>
+      <p class="qtext">{m:u_n=A*2^n+B(-3)^n} satisfies {m:u_(n+2)=cu_(n+1)+du_n}. Find {m:d}. Type only the number.</p>
+      <ol class="ladder"><li>The roots are 2 and {m:-3}, so the equation is {m:(m-2)(m+3)=0}.</li><li>Expand it and write it as {m:m^2=cm+d}.</li></ol>
       <ul class="wrong">
         <li data-if="-6">That is the constant in {m:m^2+m-6=0}. The equation {m:m^2=-m+6} has {m:d=6}.</li>
         <li data-if="-1">That is {m:c=-1}. The question asks for {m:d}, which is 6.</li>
@@ -1002,7 +1002,7 @@
       <div class="solution"><p>{m:(m-2)(m+3)=m^2+m-6=0}, so {m:m^2=-m+6}. Then {m:c=-1} and {m:d=6}.</p></div>
     </div>
     <div class="q" data-answers="-1" data-mode="value">
-      <p class="qtext">{m:u_(n+1)=a*u_n+14} has the fixed point 7. Find {m:a}. Type only the number.</p>
+      <p class="qtext">{m:u_(n+1)=au_n+14} has the fixed point 7. Find {m:a}. Type only the number.</p>
       <ol class="ladder"><li>The fixed point satisfies {m:7=7a+14}.</li><li>{m:7a=7-14}.</li></ol>
       <ul class="wrong">
         <li data-if="1">That has the sign wrong. {m:7a=7-14=-7} is negative, so {m:a=-1}.</li>
@@ -1030,13 +1030,13 @@
       <div class="solution"><p>{m:m^2=10m-25}, so {m:u_(n+2)=10u_(n+1)-25u_n}. Check: {m:u_1=25}, {m:u_2=175} and {m:u_3=1125}, and {m:10*175-25*25=1750-625=1125}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">{m:u_n=A*5^n+B*(-4)^n}. Which rule does it satisfy?</p>
+      <p class="qtext">{m:u_n=A*5^n+B(-4)^n}. Which rule does it satisfy?</p>
       <ul class="options">
         <li data-correct>{m:u_(n+2)=u_(n+1)+20u_n}</li>
         <li data-why="That leaves out the u_n term. The roots 5 and minus 4 have product minus 20, so the rule needs plus 20 u_n.">{m:u_(n+2)=u_(n+1)-20}</li>
         <li data-why="The sign of the first coefficient is wrong. The roots 5 and minus 4 add up to 1, and the coefficient of u(n+1) is the sum of the roots.">{m:u_(n+2)=-u_(n+1)+20u_n}</li>
       </ul>
-      <ol class="ladder"><li>The equation is {m:(m-5)(m+4)=0}.</li><li>Expand it, and write it as {m:m^2=c*m+d}.</li></ol>
+      <ol class="ladder"><li>The equation is {m:(m-5)(m+4)=0}.</li><li>Expand it, and write it as {m:m^2=cm+d}.</li></ol>
       <div class="solution"><p>{m:(m-5)(m+4)=m^2-m-20}, so {m:m^2=m+20}, and the rule is {m:u_(n+2)=u_(n+1)+20u_n}.</p></div>
     </div>
     <div class="q" data-answers="-7" data-mode="value">
@@ -1073,12 +1073,12 @@
         <li data-why="Nothing needs to change in the formula when a is a fraction. The fault is the power, which is the same for every a.">The formula only works when {m:a} is a whole number</li>
       </ul>
       <ol class="ladder"><li>Put {m:n=1} into his formula.</li><li>What should {m:u_1} be?</li></ol>
-      <div class="solution"><p>At {m:n=1} the formula should give {m:u_1=L+(u_1-L)*a^0}. With the power {m:n} it gives {m:L+(u_1-L)a}, which is wrong unless {m:a=1}.</p></div>
+      <div class="solution"><p>At {m:n=1} the formula should give {m:u_1=L+(u_1-L)a^0}. With the power {m:n} it gives {m:L+(u_1-L)a}, which is wrong unless {m:a=1}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Cara says:</b> &ldquo;The auxiliary equation is {m:(m-3)^2=0}, so the solution is {m:u_n=A*3^n+B*3^n}.&rdquo; What went wrong?</p>
       <ul class="options">
-        <li data-correct>The two terms are the same function, so {m:A} and {m:B} cannot both be found. A repeated root gives {m:(A+B*n)*3^n}</li>
+        <li data-correct>The two terms are the same function, so {m:A} and {m:B} cannot both be found. A repeated root gives {m:(A+Bn)*3^n}</li>
         <li data-why="The equation (m - 3) squared equals 0 does have the repeated root 3, so that part is right. The error is in the form of the solution.">The root is wrong: the root of {m:(m-3)^2=0} is {m:m=-3}, so the solution should be built from {m:(-3)^n} and not {m:3^n}</li>
         <li data-why="Both roots are the same number, but that does not make the solution a sum of two equal powers. The second solution needs a factor of n.">She should have used {m:3^n} twice, with the same constant</li>
       </ul>
@@ -1106,14 +1106,14 @@
       <div class="solution"><p>The rule for {m:u_(k+1)} uses {m:u_k} and {m:u_(k-1)}. The step needs two true cases to produce the next one, so the basis has to check both {m:n=1} and {m:n=2}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Fay says:</b> &ldquo;For {m:u_(n+1)=u_n+n} the trial {m:P*n+Q} gives {m:P=n}, which is impossible, so there is no formula.&rdquo; What went wrong?</p>
+      <p class="qtext"><b>Fay says:</b> &ldquo;For {m:u_(n+1)=u_n+n} the trial {m:Pn+Q} gives {m:P=n}, which is impossible, so there is no formula.&rdquo; What went wrong?</p>
       <ul class="options">
-        <li data-correct>The trial was too small. Try {m:P*n^2+Q*n}, which gives a formula with {m:n^2} in it</li>
+        <li data-correct>The trial was too small. Try {m:Pn^2+Qn}, which gives a formula with {m:n^2} in it</li>
         <li data-why="A rule always produces a sequence, because each term is built from the one before. The sequence has a formula here, but the trial must have the right shape to find it.">She is right: a rule with an extra term in {m:n} sometimes has no formula at all, and this is one of those rules, so nothing can be done</li>
         <li data-why="The extra term in the rule is n, which is a straight line in n, so the first trial was the right kind. Making it a power of 2 would not help.">The trial should have been {m:P*2^n}</li>
       </ul>
       <ol class="ladder"><li>The multiplier is 1, so the complementary part is a constant.</li><li>What do you do when the trial is already in the complementary part?</li></ol>
-      <div class="solution"><p>With {m:P*n^2+Q*n}, {m:P(n+1)^2+Q(n+1)-P*n^2-Q*n=2P*n+P+Q=n} gives {m:P=frac(1, 2)} and {m:Q=-frac(1, 2)}, so {m:u_n=u_1+frac(n(n-1), 2)}.</p></div>
+      <div class="solution"><p>With {m:Pn^2+Qn}, {m:P(n+1)^2+Q(n+1)-Pn^2-Qn=2Pn+P+Q=n} gives {m:P=frac(1, 2)} and {m:Q=-frac(1, 2)}, so {m:u_n=u_1+frac(n(n-1), 2)}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Gus says:</b> &ldquo;For {m:u_(n+1)=-2u_n+9}, the fixed point is {m:L=3}, so the terms approach 3.&rdquo; What went wrong?</p>
@@ -1128,12 +1128,12 @@
     <div class="q" data-type="mc">
       <p class="qtext"><b>Hana says:</b> &ldquo;For {m:u_(n+2)=6u_(n+1)-5u_n+10} I tried {m:u_n=P}. It gave {m:0=10}, so the rule has no solution.&rdquo; What went wrong?</p>
       <ul class="options">
-        <li data-correct>The constant trial fails because 1 is a root of the auxiliary equation. Try {m:P*n} instead, which gives {m:P=-2.5}</li>
+        <li data-correct>The constant trial fails because 1 is a root of the auxiliary equation. Try {m:Pn} instead, which gives {m:P=-2.5}</li>
         <li data-why="Every rule has solutions: choose the first two terms and the rule gives all the rest. A failed trial means the trial has the wrong shape, not that no solution exists.">She is right, and the rule has no solution, because {m:0=10} is false and no trial can change that for any value of {m:P}</li>
         <li data-why="The extra term 10 is a constant, so a constant trial is the first thing to try. The fix is to multiply the trial by n, not to change the constant.">The constant 10 should be taken away before trying a trial, and then a constant trial would work for what is left</li>
       </ul>
       <ol class="ladder"><li>Find the roots of {m:m^2-6m+5=0}.</li><li>Is 1 one of them?</li></ol>
-      <div class="solution"><p>{m:m^2-6m+5=(m-1)(m-5)}, so 1 is a root. With {m:P*n}: {m:2P=6P+10} gives {m:P=-frac(5, 2)}, and the general solution is {m:A+B*5^n-frac(5, 2)n}.</p></div>
+      <div class="solution"><p>{m:m^2-6m+5=(m-1)(m-5)}, so 1 is a root. With {m:Pn}: {m:2P=6P+10} gives {m:P=-frac(5, 2)}, and the general solution is {m:A+B*5^n-frac(5, 2)n}.</p></div>
     </div>
   </div>
 </section>
@@ -1234,7 +1234,7 @@
       <div class="solution"><p>{m:F_7=13}, {m:F_8=21}, {m:F_9=34}, {m:F_10=55}, {m:F_11=89} and {m:F_12=144}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">The starting value {m:u_1} of {m:u_(n+1)=a*u_n+b} is changed, and {m:a} and {m:b} stay the same, with {m:-1<a<1}. What happens to the limit?</p>
+      <p class="qtext">The starting value {m:u_1} of {m:u_(n+1)=au_n+b} is changed, and {m:a} and {m:b} stay the same, with {m:-1<a<1}. What happens to the limit?</p>
       <ul class="options">
         <li data-correct>It stays the same, because it depends only on {m:a} and {m:b}</li>
         <li data-why="The limit satisfies L = aL + b, and u_1 does not appear in that equation. Only the route to the limit changes.">It changes in the same way as {m:u_1}</li>
@@ -1281,7 +1281,7 @@
     <div class="q" data-type="show" data-marks="4">
       <p class="qtext">[4 marks] <b>(b)</b> Find a formula for {m:u_n}, for the rule {m:u_(n+1)=frac(4, 5)u_n+150} with {m:u_1=1200}. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>Find the fixed point from {m:L=frac(4, 5)L+150}.</li><li>The gap {m:u_1-L} is multiplied by {m:frac(4, 5)} at each step.</li></ol>
-      <div class="solution"><p>The fixed point satisfies {m:L=frac(4, 5)L+150}, so {m:frac(1, 5)L=150} and {m:L=750}. The gap is {m:u_1-L=1200-750=450}, and it is multiplied by {m:frac(4, 5)} at each step. So {m:u_n=750+450*(frac(4, 5))^(n-1)}.</p><ul class="markscheme"><li><b>B1</b> for the fixed point {m:L=750}</li><li><b>M1</b> for the form {m:u_n=L+(u_1-L)*(frac(4, 5))^(n-1)}</li><li><b>B1</b> for the gap {m:u_1-L=450}</li><li><b>A1</b> for {m:u_n=750+450*(frac(4, 5))^(n-1)}</li></ul></div>
+      <div class="solution"><p>The fixed point satisfies {m:L=frac(4, 5)L+150}, so {m:frac(1, 5)L=150} and {m:L=750}. The gap is {m:u_1-L=1200-750=450}, and it is multiplied by {m:frac(4, 5)} at each step. So {m:u_n=750+450*(frac(4, 5))^(n-1)}.</p><ul class="markscheme"><li><b>B1</b> for the fixed point {m:L=750}</li><li><b>M1</b> for the form {m:u_n=L+(u_1-L)(frac(4, 5))^(n-1)}</li><li><b>B1</b> for the gap {m:u_1-L=450}</li><li><b>A1</b> for {m:u_n=750+450*(frac(4, 5))^(n-1)}</li></ul></div>
     </div>
     <div class="q" data-answers="750" data-mode="value" data-marks="1">
       <p class="qtext"><b>(c)</b> [1 mark] In the long run the number of insects settles down. Type the number it settles at.</p>
@@ -1309,7 +1309,7 @@
     </div>
     <div class="q" data-type="show" data-marks="5">
       <p class="qtext">[5 marks] <b>(b)</b> Find a formula for {m:u_n}, for the rule {m:u_(n+2)=11u_(n+1)-28u_n} with {m:u_1=18} and {m:u_2=114}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>The auxiliary equation is {m:m^2=11m-28}.</li><li>Write {m:u_n=A*m_1^n+B*m_2^n}, and use {m:u_1} and {m:u_2}.</li></ol>
+      <ol class="ladder"><li>The auxiliary equation is {m:m^2=11m-28}.</li><li>Write {m:u_n=Am_1^n+Bm_2^n}, and use {m:u_1} and {m:u_2}.</li></ol>
       <div class="solution"><p>The auxiliary equation is {m:m^2-11m+28=(m-4)(m-7)=0}, so {m:m=4} or {m:m=7}, and {m:u_n=A*4^n+B*7^n}. Then {m:u_1=18} gives {m:4A+7B=18}, and {m:u_2=114} gives {m:16A+49B=114}. Take 4 times the first from the second: {m:21B=114-72=42}, so {m:B=2}, and then {m:4A+14=18} gives {m:A=1}. So {m:u_n=4^n+2*7^n}.</p><ul class="markscheme"><li><b>M1</b> for the auxiliary equation {m:m^2-11m+28=0}</li><li><b>A1</b> for the roots 4 and 7</li><li><b>M1</b> for the two equations {m:4A+7B=18} and {m:16A+49B=114}</li><li><b>M1</b> for eliminating one of {m:A} and {m:B}</li><li><b>A1</b> for {m:u_n=4^n+2*7^n}</li></ul></div>
     </div>
     <div class="q" data-type="show" data-marks="3">
@@ -1319,9 +1319,9 @@
     </div>
     <p class="muted"><b>Question 3.</b> A sequence has {m:u_1=1} and {m:u_(n+1)=5u_n+12n+1}. (10 marks in all)</p>
     <div class="q" data-type="show" data-marks="4">
-      <p class="qtext">[4 marks] <b>(a)</b> Find numbers {m:P} and {m:Q} so that {m:u_n=P*n+Q} satisfies {m:u_(n+1)=5u_n+12n+1}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Put the trial into both sides: {m:P(n+1)+Q=5(P*n+Q)+12n+1}.</li><li>Compare the coefficients of {m:n}, then the constants.</li></ol>
-      <div class="solution"><p>{m:P(n+1)+Q=5(P*n+Q)+12n+1}. The coefficients of {m:n} give {m:P=5P+12}, so {m:P=-3}. The constants give {m:P+Q=5Q+1}, so {m:-3+Q=5Q+1} and {m:Q=-1}. So {m:u_n=-3n-1} satisfies the rule.</p><ul class="markscheme"><li><b>M1</b> for substituting {m:u_n=P*n+Q} into both sides of the rule</li><li><b>M1</b> for comparing the coefficients of {m:n} and the constants</li><li><b>A1</b> for {m:P=-3}</li><li><b>A1</b> for {m:Q=-1}</li></ul></div>
+      <p class="qtext">[4 marks] <b>(a)</b> Find numbers {m:P} and {m:Q} so that {m:u_n=Pn+Q} satisfies {m:u_(n+1)=5u_n+12n+1}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Put the trial into both sides: {m:P(n+1)+Q=5(Pn+Q)+12n+1}.</li><li>Compare the coefficients of {m:n}, then the constants.</li></ol>
+      <div class="solution"><p>{m:P(n+1)+Q=5(Pn+Q)+12n+1}. The coefficients of {m:n} give {m:P=5P+12}, so {m:P=-3}. The constants give {m:P+Q=5Q+1}, so {m:-3+Q=5Q+1} and {m:Q=-1}. So {m:u_n=-3n-1} satisfies the rule.</p><ul class="markscheme"><li><b>M1</b> for substituting {m:u_n=Pn+Q} into both sides of the rule</li><li><b>M1</b> for comparing the coefficients of {m:n} and the constants</li><li><b>A1</b> for {m:P=-3}</li><li><b>A1</b> for {m:Q=-1}</li></ul></div>
     </div>
     <div class="q" data-type="show" data-marks="3">
       <p class="qtext">[3 marks] <b>(b)</b> The rule {m:u_(n+1)=5u_n+12n+1} has a particular solution {m:-3n-1}. Find a formula for {m:u_n} when {m:u_1=1}. Write your answer on paper, then open the mark scheme.</p>
@@ -1364,10 +1364,10 @@
     <div class="q" data-type="show" data-marks="3">
       <p class="qtext">[3 marks] <b>(c)</b> Find the auxiliary equation and write down the general solution of {m:u_(n+2)=12u_(n+1)-36u_n+25}. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>Leave out the constant 25 to find the auxiliary equation.</li><li>A repeated root has a factor of {m:n} in the second term. The particular part is {m:P=1}.</li></ol>
-      <div class="solution"><p>The auxiliary equation is {m:m^2=12m-36}, which is {m:m^2-12m+36=(m-6)^2=0}. The root 6 is repeated, so the complementary part is {m:(A+B*n)*6^n}. With the particular part {m:1}, the general solution is {m:u_n=(A+B*n)*6^n+1}.</p><ul class="markscheme"><li><b>M1</b> for the auxiliary equation {m:m^2-12m+36=0}</li><li><b>A1</b> for the repeated root 6</li><li><b>A1</b> for {m:u_n=(A+B*n)*6^n+1}</li></ul></div>
+      <div class="solution"><p>The auxiliary equation is {m:m^2=12m-36}, which is {m:m^2-12m+36=(m-6)^2=0}. The root 6 is repeated, so the complementary part is {m:(A+Bn)*6^n}. With the particular part {m:1}, the general solution is {m:u_n=(A+Bn)*6^n+1}.</p><ul class="markscheme"><li><b>M1</b> for the auxiliary equation {m:m^2-12m+36=0}</li><li><b>A1</b> for the repeated root 6</li><li><b>A1</b> for {m:u_n=(A+Bn)*6^n+1}</li></ul></div>
     </div>
     <div class="q" data-type="show" data-marks="3">
-      <p class="qtext">[3 marks] <b>(d)</b> The general solution is {m:u_n=(A+B*n)*6^n+1}. Use {m:u_1=13} and {m:u_2=109} to find {m:A} and {m:B}. Write your answer on paper, then open the mark scheme.</p>
+      <p class="qtext">[3 marks] <b>(d)</b> The general solution is {m:u_n=(A+Bn)*6^n+1}. Use {m:u_1=13} and {m:u_2=109} to find {m:A} and {m:B}. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>Put {m:n=1}, then {m:n=2}.</li><li>Take the 1 from both sides before you divide.</li></ol>
       <div class="solution"><p>{m:u_1=13} gives {m:6(A+B)+1=13}, so {m:A+B=2}. {m:u_2=109} gives {m:36(A+2B)+1=109}, so {m:A+2B=3}. Subtracting gives {m:B=1}, and then {m:A=1}. So {m:u_n=(n+1)*6^n+1}.</p><ul class="markscheme"><li><b>M1</b> for using {m:u_1} and {m:u_2} to form two equations</li><li><b>A1</b> for {m:A+B=2} and {m:A+2B=3}</li><li><b>A1</b> for {m:A=1} and {m:B=1}</li></ul></div>
     </div>
@@ -1407,12 +1407,12 @@
   <div class="wrap narrow">
     <h2>Why it works</h2>
     <ul class="tick">
-      <li><b>Why the fixed point gives the formula.</b> Subtracting {m:L=a*L+b} from the rule removes {m:b}, and leaves {m:u_(n+1)-L=a(u_n-L)}. The distance from {m:L} is multiplied by {m:a} at every step, and a sequence that is multiplied by the same number each time is geometric.</li>
+      <li><b>Why the fixed point gives the formula.</b> Subtracting {m:L=aL+b} from the rule removes {m:b}, and leaves {m:u_(n+1)-L=a(u_n-L)}. The distance from {m:L} is multiplied by {m:a} at every step, and a sequence that is multiplied by the same number each time is geometric.</li>
       <li><b>Why the terms settle only when {m:-1<a<1}.</b> The distance from {m:L} is {m:(u_1-L)a^(n-1)}. A power {m:a^(n-1)} shrinks to 0 only when {m:a} is between {m:-1} and 1. Otherwise it stays the same size or grows.</li>
       <li><b>Why a trial solution works when the rule has {m:n} in it.</b> If two sequences both satisfy the whole rule, their difference satisfies the rule without the extra term. So any one particular solution, plus every solution of the simpler rule, gives all the solutions.</li>
-      <li><b>Why the auxiliary equation appears.</b> The rule is built from shifting the sequence by one and two places. A geometric sequence {m:m^n} is shifted by multiplying by {m:m}, so the rule turns into the equation {m:m^2=c*m+d}.</li>
-      <li><b>Why two roots give two constants.</b> The rule is satisfied by {m:A*m_1^n+B*m_2^n} for every {m:A} and {m:B}, and a second-order rule needs two starting values. Two numbers {m:A} and {m:B} are exactly enough to match them.</li>
-      <li><b>Why a repeated root has a factor of {m:n}.</b> With one root only one geometric sequence is available, and it cannot match two independent starting values. The sequence {m:n*m^n} also satisfies the rule, as the proof section shows, and it gives the second constant.</li>
+      <li><b>Why the auxiliary equation appears.</b> The rule is built from shifting the sequence by one and two places. A geometric sequence {m:m^n} is shifted by multiplying by {m:m}, so the rule turns into the equation {m:m^2=cm+d}.</li>
+      <li><b>Why two roots give two constants.</b> The rule is satisfied by {m:Am_1^n+Bm_2^n} for every {m:A} and {m:B}, and a second-order rule needs two starting values. Two numbers {m:A} and {m:B} are exactly enough to match them.</li>
+      <li><b>Why a repeated root has a factor of {m:n}.</b> With one root only one geometric sequence is available, and it cannot match two independent starting values. The sequence {m:nm^n} also satisfies the rule, as the proof section shows, and it gives the second constant.</li>
       <li><b>Why the Fibonacci formula has square roots but gives whole numbers.</b> The two roots {m:frac(1 plusminus sqrt(5), 2)} are paired, and {m:m_1^n-m_2^n} always cancels to a whole-number multiple of {m:sqrt(5)}. Only the square roots in the formula are irrational, not the terms.</li>
     </ul>
     <h2>Common traps</h2>
@@ -1421,7 +1421,7 @@
       <li>Writing {m:L+(u_1-L)a^n} with the power {m:n} in place of {m:n-1}.</li>
       <li>Trying to find a fixed point when {m:a=1}: the equation {m:L=L+b} has no solution unless {m:b=0}.</li>
       <li>Moving a term across the equals sign without changing its sign when finding {m:L} or the auxiliary equation.</li>
-      <li>Writing {m:A*m^n+B*m^n} for a repeated root, instead of {m:(A+B*n)*m^n}.</li>
+      <li>Writing {m:Am^n+Bm^n} for a repeated root, instead of {m:(A+Bn)m^n}.</li>
       <li>Saying that the terms converge to {m:L} when the multiplier is outside {m:-1} to 1.</li>
       <li>Using a constant trial when {m:c+d=1}, and getting a false equation such as {m:0=9}.</li>
       <li>Checking only {m:n=1} in a second-order induction proof, or assuming only the case {m:n=k}.</li>

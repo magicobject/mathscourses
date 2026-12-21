@@ -366,7 +366,7 @@
       <ul class="wrong">
         <li data-if="5">That is the number in front of the {m:n} inside the bracket. The unknown is the number added, {m:b}. Put {m:n=1}: {m:frac(1, 4)=frac(5+b, 72)}.</li>
       </ul>
-      <div class="solution"><p>With {m:n=1}: {m:frac(1, 4)=frac(1*(5+b), 6*3*4)=frac(5+b, 72)}, so {m:5+b=18} and {m:b=13}.</p></div>
+      <div class="solution"><p>With {m:n=1}: {m:frac(1, 4)=frac(1(5+b), 6*3*4)=frac(5+b, 72)}, so {m:5+b=18} and {m:b=13}.</p></div>
     </div>
     <div class="q" data-answers="95/168" data-mode="value">
       <p class="qtext">Work out {m:sum(r=1, 5)(frac(1, r+1)-frac(1, r+3))}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
@@ -509,10 +509,10 @@
       <p class="qtext">{m:frac(1, r(r+1)(r+4))=frac(A, r)+frac(B, r+1)+frac(C, r+4)}. Find {m:C}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
       <ol class="ladder"><li>Multiply by {m:r(r+1)(r+4)}: {m:1=A(r+1)(r+4)+B r(r+4)+C r(r+1)}.</li><li>Put {m:r=-4}: the {m:A} and {m:B} terms vanish.</li></ol>
       <ul class="wrong">
-        <li data-if="-1/12">The sign is wrong. With {m:r=-4}, {m:C r(r+1)=C*(-4)*(-3)=12C}, so {m:1=12C}.</li>
+        <li data-if="-1/12">The sign is wrong. With {m:r=-4}, {m:C r(r+1)=C(-4)*(-3)=12C}, so {m:1=12C}.</li>
         <li data-if="1/4">That is {m:A}, found by putting {m:r=0}. For {m:C} put {m:r=-4}.</li>
       </ul>
-      <div class="solution"><p>Put {m:r=-4}: {m:1=C*(-4)*(-3)=12C}, so {m:C=frac(1, 12)}. Also {m:A=frac(1, 4)} and {m:B=-frac(1, 3)}.</p></div>
+      <div class="solution"><p>Put {m:r=-4}: {m:1=C(-4)*(-3)=12C}, so {m:C=frac(1, 12)}. Also {m:A=frac(1, 4)} and {m:B=-frac(1, 3)}.</p></div>
     </div>
     <div class="q" data-answers="49/25" data-mode="value">
       <p class="qtext">Work out {m:sum(r=1, 49)frac(2, r(r+1))}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
@@ -538,12 +538,12 @@
     <h2>4. Differences with logs, surds and factorials</h2>
     <p class="aim">Products of consecutive numbers, powers and given &ldquo;show that&rdquo; results telescope in the same way.</p>
     <p>Nothing in {term:method-of-differences|the method} needs the function {m:f} to be a fraction. Wherever a term can be written as {m:f(r+1)-f(r)}, or any other difference of the same function at two places, the series telescopes. Four kinds are common. A question usually gives you a hint: &ldquo;show that&rdquo; the term equals a difference, and then &ldquo;hence&rdquo; find the sum.</p>
-    <p>One piece of notation first. {m:r!} (say &ldquo;r factorial&rdquo;) means the whole numbers from 1 to {m:r} multiplied together: {m:3! =1*2*3=6} and {m:4! =1*2*3*4=24}. Going from {m:3!} to {m:4!} multiplies by 4: {m:4! =4*3!}. In the same way {m:(r+1)! =(r+1)*r!}. You met factorials in A-level <a href="../a-level/binomial-positive.html">Binomial expansion</a>.</p>
+    <p>One piece of notation first. {m:r!} (say &ldquo;r factorial&rdquo;) means the whole numbers from 1 to {m:r} multiplied together: {m:3! =1*2*3=6} and {m:4! =1*2*3*4=24}. Going from {m:3!} to {m:4!} multiplies by 4: {m:4! =4*3!}. In the same way {m:(r+1)! =(r+1)r!}. You met factorials in A-level <a href="../a-level/binomial-positive.html">Binomial expansion</a>.</p>
     <ul class="tick">
       <li><b>A product of consecutive numbers.</b> {m:r(r+1)(r+2)-(r-1)r(r+1)=3r(r+1)}, because both products have the factors {m:r(r+1)}, and what is left is {m:(r+2)-(r-1)=3}.</li>
       <li><b>Logarithms.</b> {m:ln(frac(r+1, r))=ln(r+1)-ln r}, because the log of a quotient is a difference.</li>
       <li><b>Surds.</b> {m:frac(1, sqrt(r)+sqrt(r+1))=sqrt(r+1)-sqrt(r)}, by multiplying the numerator and denominator by {m:sqrt(r+1)-sqrt(r)}.</li>
-      <li><b>Factorials.</b> {m:(r+1)!-r! =r*r!}, because {m:(r+1)! =(r+1)*r!}.</li>
+      <li><b>Factorials.</b> {m:(r+1)!-r! =r*r!}, because {m:(r+1)! =(r+1)r!}.</li>
     </ul>
     <div class="key">
       <p><b>Key idea:</b> look for a function {m:f} so that each term is {m:f(r+k)-f(r)} or {m:f(r)-f(r+k)}. Use whatever the question gives you: a &ldquo;show that&rdquo; result is the difference to use. If there is no hint, try factorising, partial fractions, rationalising a surd, or the rules of logs, until the term is a difference. The surviving pieces are {m:k} at each end, as before. For logs and surds, always ask whether the pieces left at the end grow without limit: that matters in lesson 5.</p>
@@ -581,7 +581,7 @@
       <h3>Worked example: factorials</h3>
       <p>Show that {m:(r+1)!-r! =r*r!}. Hence find {m:sum(r=1, n)r*r!}.</p>
       <ol class="steps">
-        <li>{m:(r+1)! =(r+1)*r!}, so {m:(r+1)!-r! =(r+1)*r!-r! =r*r!}.</li>
+        <li>{m:(r+1)! =(r+1)r!}, so {m:(r+1)!-r! =(r+1)r!-r! =r*r!}.</li>
         <li>The term {m:r*r!} is {m:f(r+1)-f(r)} with {m:f(r)=r!}.</li>
         <li>The sum is {m:f(n+1)-f(1)=(n+1)!-1! =(n+1)!-1}.</li>
       </ol>
@@ -656,7 +656,7 @@
         <li data-why="This has the sign the wrong way round. The fraction is positive, but the root of r take away the root of r plus two is negative.">It is {m:frac(sqrt(r)-sqrt(r+2), 2)}</li>
       </ul>
       <ol class="ladder"><li>Multiply numerator and denominator by {m:sqrt(r+2)-sqrt(r)}.</li><li>The denominator becomes {m:(r+2)-r}.</li></ol>
-      <div class="solution"><p>{m:frac(1, sqrt(r+2)+sqrt(r))*frac(sqrt(r+2)-sqrt(r), sqrt(r+2)-sqrt(r))=frac(sqrt(r+2)-sqrt(r), (r+2)-r)=frac(sqrt(r+2)-sqrt(r), 2)}.</p></div>
+      <div class="solution"><p>{m:frac(1, sqrt(r+2)+sqrt(r))frac(sqrt(r+2)-sqrt(r), sqrt(r+2)-sqrt(r))=frac(sqrt(r+2)-sqrt(r), (r+2)-r)=frac(sqrt(r+2)-sqrt(r), 2)}.</p></div>
     </div>
     <div class="q" data-answers="18" data-mode="value">
       <p class="qtext">Work out {m:sum(r=1, 99)frac(2, sqrt(r+1)+sqrt(r))}. Type only the number.</p>
@@ -769,7 +769,7 @@
       <p class="qtext">Find {m:sum(r=1, infinity)frac(1, r(r+1)(r+2))}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
       <ol class="ladder"><li>From lesson 3, {m:S_n=frac(1, 4)-frac(1, 2(n+1)(n+2))}.</li><li>What does {m:frac(1, 2(n+1)(n+2))} tend to?</li></ol>
       <ul class="wrong">
-        <li data-if="1/2">You forgot the factor of {m:frac(1, 2)} in front of the sum. The first piece is {m:frac(1, 2)*g(1)=frac(1, 2)*frac(1, 2)}.</li>
+        <li data-if="1/2">You forgot the factor of {m:frac(1, 2)} in front of the sum. The first piece is {m:frac(1, 2)g(1)=frac(1, 2)*frac(1, 2)}.</li>
       </ul>
       <div class="solution"><p>{m:frac(1, 2(n+1)(n+2))} tends to 0, so {m:S_(infinity)=frac(1, 4)}.</p></div>
     </div>
@@ -855,7 +855,7 @@
       <p>Show that {m:frac(1, r(r+k))=frac(1, k)(frac(1, r)-frac(1, r+k))}, for {m:k} not zero.</p>
       <ol class="steps">
         <li>Put the bracket over a common denominator: {m:frac(1, r)-frac(1, r+k)=frac((r+k)-r, r(r+k))=frac(k, r(r+k))}.</li>
-        <li>Multiply by {m:frac(1, k)}: {m:frac(1, k)*frac(k, r(r+k))=frac(1, r(r+k))}.</li>
+        <li>Multiply by {m:frac(1, k)}: {m:frac(1, k)frac(k, r(r+k))=frac(1, r(r+k))}.</li>
       </ol>
     </div>
   </div>
@@ -1309,9 +1309,9 @@
       <p class="qtext"><b>(a)</b> [3 marks] Show that {m:frac(1, r!)-frac(1, (r+1)!)=frac(r, (r+1)!)}. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>Write {m:(r+1)!} in terms of {m:r!}, so that both fractions can go over {m:(r+1)!}.</li><li>{m:frac(1, r!)=frac(r+1, (r+1)!)}.</li></ol>
       <div class="solution">
-        <p>{m:(r+1)! =(r+1)*r!}, so {m:frac(1, r!)=frac(r+1, (r+1)!)}. Then {m:frac(1, r!)-frac(1, (r+1)!)=frac((r+1)-1, (r+1)!)=frac(r, (r+1)!)}.</p>
+        <p>{m:(r+1)! =(r+1)r!}, so {m:frac(1, r!)=frac(r+1, (r+1)!)}. Then {m:frac(1, r!)-frac(1, (r+1)!)=frac((r+1)-1, (r+1)!)=frac(r, (r+1)!)}.</p>
         <ul class="markscheme">
-          <li><b>B1</b> for {m:(r+1)! =(r+1)*r!}</li>
+          <li><b>B1</b> for {m:(r+1)! =(r+1)r!}</li>
           <li><b>M1</b> for a common denominator, {m:(r+1)!}</li>
           <li><b>A1</b> for the numerator {m:(r+1)-1=r}</li>
         </ul>

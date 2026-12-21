@@ -40,8 +40,8 @@
       <p class="qtext">{m:y=(x+3) e^(2x)}. Find {m:frac(dy, dx)} when {m:x=0}. Type only the number.</p>
       <ol class="ladder"><li>Use the product rule: differentiate one factor and leave the other, then swap.</li><li>The derivative of {m:e^(2x)} is {m:2e^(2x)}, and {m:e^0=1}.</li></ol>
       <ul class="wrong">
-        <li data-if="1">You differentiated only the bracket: {m:1*e^0=1}. The product rule also has the other part, {m:(x+3)*2e^(2x)=6} at {m:x=0}, so the total is {m:1+6=7}.</li>
-        <li data-if="6">You differentiated only the exponential: {m:(0+3)*2e^0=6}. The product rule also has {m:1*e^0=1}, so the total is {m:6+1=7}.</li>
+        <li data-if="1">You differentiated only the bracket: {m:1e^0=1}. The product rule also has the other part, {m:(x+3)*2e^(2x)=6} at {m:x=0}, so the total is {m:1+6=7}.</li>
+        <li data-if="6">You differentiated only the exponential: {m:(0+3)*2e^0=6}. The product rule also has {m:1e^0=1}, so the total is {m:6+1=7}.</li>
       </ul>
       <div class="solution"><p>{m:frac(dy, dx)=e^(2x)+2(x+3)e^(2x)}. At {m:x=0}: {m:1+2*3=7}.</p></div>
     </div>
@@ -333,10 +333,10 @@
       <p class="qtext">{m:frac(dy, dx)+frac(2, x) y=x} for {m:x>0}. After multiplying by the integrating factor {m:x^2}, the right-hand side is {m:x^k}. Find {m:k}. Type only the number.</p>
       <ol class="ladder"><li>Multiply the right-hand side {m:x} by {m:x^2}.</li><li>Add the powers.</li></ol>
       <ul class="wrong">
-        <li data-if="1">You left the right-hand side as it was. Every term is multiplied by {m:I=x^2}, so {m:x*x^2=x^3}.</li>
-        <li data-if="4">That is the power after integrating. Before integrating the right side is {m:x*x^2=x^3}, and {m:int() x^3 dx=frac(x^4, 4)}.</li>
+        <li data-if="1">You left the right-hand side as it was. Every term is multiplied by {m:I=x^2}, so {m:xx^2=x^3}.</li>
+        <li data-if="4">That is the power after integrating. Before integrating the right side is {m:xx^2=x^3}, and {m:int() x^3 dx=frac(x^4, 4)}.</li>
       </ul>
-      <div class="solution"><p>{m:x^2*x=x^3}, so {m:k=3}.</p></div>
+      <div class="solution"><p>{m:x^2x=x^3}, so {m:k=3}.</p></div>
     </div>
     <div class="q" data-answers="32" data-mode="value">
       <p class="qtext">{m:frac(d, dx)(e^(-2x) y)=4e^x}, and the constant of integration is 0. Find {m:y} when {m:x=ln 2}. Type only the number.</p>
@@ -517,7 +517,7 @@
       <p>Find the general solution of {m:x frac(dy, dx)+3y=x^2} for {m:x>0}.</p>
       <ol class="steps">
         <li>Divide every term by {m:x}: {m:frac(dy, dx)+frac(3, x) y=x}. So {m:Q=x}, not {m:x^2}.</li>
-        <li>{m:I=e^(3 ln x)=x^3}, so {m:frac(d, dx)(x^3 y)=x^3*x=x^4}.</li>
+        <li>{m:I=e^(3 ln x)=x^3}, so {m:frac(d, dx)(x^3 y)=x^3x=x^4}.</li>
         <li>Integrate: {m:x^3 y=frac(x^5, 5)+c}.</li>
         <li>Divide by {m:x^3}: {m:y=frac(x^2, 5)+frac(c, x^3)}.</li>
       </ol>
@@ -538,7 +538,7 @@
       <ol class="steps">
         <li>Subtract {m:y} from both sides: {m:x frac(dy, dx)-y=x^2}. Divide by {m:x}: {m:frac(dy, dx)-frac(1, x) y=x}.</li>
         <li>{m:P=-frac(1, x)}, so {m:I=e^(-ln x)=frac(1, x)}.</li>
-        <li>Multiply through: {m:frac(d, dx)(frac(y, x))=frac(1, x)*x=1}.</li>
+        <li>Multiply through: {m:frac(d, dx)(frac(y, x))=frac(1, x)x=1}.</li>
         <li>Integrate: {m:frac(y, x)=x+c}. Multiply by {m:x}: {m:y=x^2+c x}.</li>
       </ol>
     </div>
@@ -594,7 +594,7 @@
     </div>
     <div class="q" data-answers="x^3/2+cx;(1/2)x^3+cx;0.5x^3+cx" data-mode="exact">
       <p class="qtext">Find the general solution of {m:x frac(dy, dx)-y=x^3} for {m:x>0}. Type it like <span class="typed">2x^2+c/x</span>.</p>
-      <ol class="ladder"><li>Divide by {m:x} first: {m:frac(dy, dx)-frac(1, x) y=x^2}. The integrating factor is {m:frac(1, x)}.</li><li>{m:frac(d, dx)(frac(y, x))=frac(1, x)*x^2=x}.</li></ol>
+      <ol class="ladder"><li>Divide by {m:x} first: {m:frac(dy, dx)-frac(1, x) y=x^2}. The integrating factor is {m:frac(1, x)}.</li><li>{m:frac(d, dx)(frac(y, x))=frac(1, x)x^2=x}.</li></ol>
       <ul class="wrong">
         <li data-if="x^3/2+c">The {m:c} was added after multiplying back. {m:frac(y, x)=frac(x^2, 2)+c}, and multiplying by {m:x} multiplies the {m:c} by {m:x} as well, so {m:y=frac(x^3, 2)+c x}.</li>
         <li data-if="x^4/3+cx">The right-hand side was not divided by {m:x}. With {m:Q=x^2} the integrating factor times {m:Q} is {m:x}, giving {m:frac(x^3, 2)}. Using {m:Q=x^3} gives {m:frac(x^4, 3)}, which is the answer to a different equation.</li>
@@ -637,7 +637,7 @@
         <li data-why="The multiplication of x cubed by x squared is right, but it is done on the wrong right-hand side. The equation has to be divided by x first, which changes Q.">Nothing is wrong, because {m:x^3*x^2=x^5}</li>
       </ul>
       <ol class="ladder"><li>Is the equation in standard form?</li><li>What is the coefficient of {m:frac(dy, dx)}?</li></ol>
-      <div class="solution"><p>Divide by {m:x}: {m:frac(dy, dx)+frac(3, x) y=x}. Then {m:I=x^3} and {m:frac(d, dx)(x^3 y)=x^3*x=x^4}.</p></div>
+      <div class="solution"><p>Divide by {m:x}: {m:frac(dy, dx)+frac(3, x) y=x}. Then {m:I=x^3} and {m:frac(d, dx)(x^3 y)=x^3x=x^4}.</p></div>
     </div>
   </div>
 </section>

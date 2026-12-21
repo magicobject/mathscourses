@@ -117,7 +117,7 @@
       <h3>Worked example: the formula for tangent</h3>
       <p>Show that {m:tan(theta)=frac(2t, 1-t^2)}.</p>
       <ol class="steps">
-        <li>{m:tan(theta)=frac(sin(theta), cos(theta))=frac(2t, 1+t^2)*frac(1+t^2, 1-t^2)}.</li>
+        <li>{m:tan(theta)=frac(sin(theta), cos(theta))=frac(2t, 1+t^2)frac(1+t^2, 1-t^2)}.</li>
         <li>The factors {m:1+t^2} cancel, leaving {m:frac(2t, 1-t^2)}. This is the formula {m:tan(2 phi)=frac(2 tan(phi), 1-tan^2(phi))} with {m:phi=theta/2}.</li>
       </ol>
     </div>
@@ -282,7 +282,7 @@
       <p>Show that {m:frac(1-cos(theta), sin(theta))=t}.</p>
       <ol class="steps">
         <li>The numerator is {m:frac(2t^2, 1+t^2)} and the denominator is {m:frac(2t, 1+t^2)}.</li>
-        <li>Divide: {m:frac(2t^2, 1+t^2)*frac(1+t^2, 2t)=t}.</li>
+        <li>Divide: {m:frac(2t^2, 1+t^2)frac(1+t^2, 2t)=t}.</li>
         <li>Check with {m:theta=90deg}: {m:frac(1-0, 1)=1} and {m:t=tan(45deg)=1}.</li>
       </ol>
     </div>
@@ -291,7 +291,7 @@
       <p>Show that {m:frac(sin(theta), 1+cos(theta))=t}.</p>
       <ol class="steps">
         <li>The numerator is {m:frac(2t, 1+t^2)} and the denominator is {m:frac(2, 1+t^2)}.</li>
-        <li>Divide: {m:frac(2t, 1+t^2)*frac(1+t^2, 2)=t}.</li>
+        <li>Divide: {m:frac(2t, 1+t^2)frac(1+t^2, 2)=t}.</li>
       </ol>
     </div>
     <div class="worked">
@@ -392,7 +392,7 @@
         <li data-why="That turns the quotient upside down. The numerator, 1 minus cos theta, is the one with the t squared in it, so the answer is t squared and not one over t squared.">{m:frac(1, t^2)}</li>
       </ul>
       <ol class="ladder"><li>{m:1-cos(theta)=frac(2t^2, 1+t^2)} and {m:1+cos(theta)=frac(2, 1+t^2)}.</li><li>Divide the first by the second.</li></ol>
-      <div class="solution"><p>{m:frac(2t^2, 1+t^2)*frac(1+t^2, 2)=t^2}.</p></div>
+      <div class="solution"><p>{m:frac(2t^2, 1+t^2)frac(1+t^2, 2)=t^2}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Why do you multiply the numerator and the denominator of a combined fraction in {m:t} by {m:1+t^2}?</p>
@@ -607,7 +607,7 @@
       <p>Find {m:int() frac(1, 1+cos(theta)) d theta}.</p>
       <ol class="steps">
         <li>{m:1+cos(theta)=frac(2, 1+t^2)}, so {m:frac(1, 1+cos(theta))=frac(1+t^2, 2)}.</li>
-        <li>The integral becomes {m:int() frac(1+t^2, 2)*frac(2, 1+t^2) dt=int() 1 dt}.</li>
+        <li>The integral becomes {m:int() frac(1+t^2, 2)frac(2, 1+t^2) dt=int() 1 dt}.</li>
         <li>So the result is {m:t+C=tan(theta/2)+C}.</li>
       </ol>
     </div>
@@ -616,7 +616,7 @@
       <p>Find {m:int() frac(1, sin(theta)) d theta}.</p>
       <ol class="steps">
         <li>{m:frac(1, sin(theta))=frac(1+t^2, 2t)}, and {m:d theta=frac(2, 1+t^2) dt}.</li>
-        <li>The integral becomes {m:int() frac(1+t^2, 2t)*frac(2, 1+t^2) dt=int() frac(1, t) dt}.</li>
+        <li>The integral becomes {m:int() frac(1+t^2, 2t)frac(2, 1+t^2) dt=int() frac(1, t) dt}.</li>
         <li>So the result is {m:ln(abs(t))+C=ln(abs(tan(theta/2)))+C}.</li>
       </ol>
     </div>
@@ -634,7 +634,7 @@
       <p>Find {m:int(0, pi/2) frac(1, 1+sin(theta)) d theta}.</p>
       <ol class="steps">
         <li>The limits: {m:theta=0} gives {m:t=0}, and {m:theta=frac(pi, 2)} gives {m:t=tan(frac(pi, 4))=1}.</li>
-        <li>{m:1+sin(theta)=frac((1+t)^2, 1+t^2)}, so the integrand is {m:frac(1+t^2, (1+t)^2)*frac(2, 1+t^2)=frac(2, (1+t)^2)}.</li>
+        <li>{m:1+sin(theta)=frac((1+t)^2, 1+t^2)}, so the integrand is {m:frac(1+t^2, (1+t)^2)frac(2, 1+t^2)=frac(2, (1+t)^2)}.</li>
         <li>So the integral is {m:int(0, 1) frac(2, (1+t)^2) dt=[-frac(2, 1+t)]_0^1=-1-(-2)=1}.</li>
       </ol>
     </div>
@@ -643,7 +643,7 @@
       <p>Find the exact value of {m:int(0, pi/2) frac(1, 2+cos(theta)) d theta}.</p>
       <ol class="steps">
         <li>{m:2+cos(theta)=frac(2+2t^2+1-t^2, 1+t^2)=frac(3+t^2, 1+t^2)}.</li>
-        <li>The integrand is {m:frac(1+t^2, 3+t^2)*frac(2, 1+t^2)=frac(2, 3+t^2)}, and the limits are {m:t=0} to {m:t=1}.</li>
+        <li>The integrand is {m:frac(1+t^2, 3+t^2)frac(2, 1+t^2)=frac(2, 3+t^2)}, and the limits are {m:t=0} to {m:t=1}.</li>
         <li>{m:int(0, 1) frac(2, 3+t^2) dt=frac(2, sqrt(3))[tan^(-1)(frac(t, sqrt(3)))]_0^1=frac(2, sqrt(3))*frac(pi, 6)}.</li>
         <li>So the value is {m:frac(pi, 3 sqrt(3))}, which is about {m:0.605}.</li>
       </ol>
@@ -661,7 +661,7 @@
       <p>Find {m:int(0, pi/2) frac(1, 1+sin(theta)+cos(theta)) d theta}.</p>
       <ol class="steps">
         <li>{m:1+sin(theta)+cos(theta)=frac(1+t^2+2t+1-t^2, 1+t^2)=frac(2+w t, 1+t^2)}, where {m:w=}<span class="blank" data-answers="2">___</span>.</li>
-        <li>The integrand is {m:frac(1+t^2, 2+2t)*frac(2, 1+t^2)=frac(1, 1+t)}. So the integral is {m:int(0, 1) frac(1, 1+t) dt=[ln(1+t)]_0^1}, which is ln of <span class="blank" data-answers="2">___</span>.</li>
+        <li>The integrand is {m:frac(1+t^2, 2+2t)frac(2, 1+t^2)=frac(1, 1+t)}. So the integral is {m:int(0, 1) frac(1, 1+t) dt=[ln(1+t)]_0^1}, which is ln of <span class="blank" data-answers="2">___</span>.</li>
       </ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:ln(2)-ln(1)=ln(2)}, which is about {m:0.693}.</p></details>
     </div>
@@ -716,9 +716,9 @@
       <p class="qtext">The substitution turns {m:int() frac(1, 1-cos(theta)) d theta} into {m:int() frac(1, t^w) dt}. Find the number {m:w}. Type only the number.</p>
       <ol class="ladder"><li>{m:1-cos(theta)=frac(2t^2, 1+t^2)}.</li><li>Multiply its reciprocal by {m:frac(2, 1+t^2)}.</li></ol>
       <ul class="wrong">
-        <li data-if="1">You used {m:1-cos(theta)=frac(2t, 1+t^2)}, which has a single {m:t}. The numerator is {m:(1+t^2)-(1-t^2)=2t^2}, so the integrand is {m:frac(1+t^2, 2t^2)*frac(2, 1+t^2)=frac(1, t^2)}.</li>
+        <li data-if="1">You used {m:1-cos(theta)=frac(2t, 1+t^2)}, which has a single {m:t}. The numerator is {m:(1+t^2)-(1-t^2)=2t^2}, so the integrand is {m:frac(1+t^2, 2t^2)frac(2, 1+t^2)=frac(1, t^2)}.</li>
       </ul>
-      <div class="solution"><p>{m:frac(1+t^2, 2t^2)*frac(2, 1+t^2)=frac(1, t^2)}, so {m:w=2}.</p></div>
+      <div class="solution"><p>{m:frac(1+t^2, 2t^2)frac(2, 1+t^2)=frac(1, t^2)}, so {m:w=2}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">The substitution is used on {m:int() frac(1, 5+cos(theta)) d theta}. What integral in {m:t} does it give?</p>
@@ -728,7 +728,7 @@
         <li data-why="That has the wrong sign on the t squared term. The cosine is 1 minus t squared over 1 plus t squared, so 5 plus cos theta gives a plus sign on t squared in the denominator, not a minus.">{m:int() frac(1, 3-2t^2) dt}</li>
       </ul>
       <ol class="ladder"><li>{m:5+cos(theta)=frac(5+5t^2+1-t^2, 1+t^2)}.</li><li>The numerator is {m:6+4t^2}. Multiply the reciprocal by {m:frac(2, 1+t^2)}.</li></ol>
-      <div class="solution"><p>{m:frac(1+t^2, 6+4t^2)*frac(2, 1+t^2)=frac(2, 6+4t^2)=frac(1, 3+2t^2)}.</p></div>
+      <div class="solution"><p>{m:frac(1+t^2, 6+4t^2)frac(2, 1+t^2)=frac(2, 6+4t^2)=frac(1, 3+2t^2)}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Why can the substitution {m:t=tan(theta/2)} not be used directly on an integral from {m:theta=0} to {m:theta=2 pi}?</p>
@@ -950,7 +950,7 @@
       <h3>Worked example: from an integral back to the integrand</h3>
       <p>Show that the derivative of {m:ln(tan(theta/2))} is {m:frac(1, sin(theta))}.</p>
       <ol class="steps">
-        <li>The chain rule gives {m:frac(1, tan(theta/2))*frac(1, 2)sec^2(theta/2)=frac(1, 2 sin(theta/2)cos(theta/2))}.</li>
+        <li>The chain rule gives {m:frac(1, tan(theta/2))frac(1, 2)sec^2(theta/2)=frac(1, 2 sin(theta/2)cos(theta/2))}.</li>
         <li>{m:2 sin(theta/2)cos(theta/2)=sin(theta)}, so the derivative is {m:frac(1, sin(theta))}.</li>
       </ol>
     </div>
@@ -1268,12 +1268,12 @@
     </div>
     <div class="q" data-answers="2" data-mode="value" data-marks="2">
       <p class="qtext"><b>(b)</b> [2 marks] Show that {m:I=int(0, 1) frac(1, 1+w t) dt}, and find the number {m:w}. Type only the number.</p>
-      <ol class="ladder"><li>The integrand is {m:frac(1+t^2, 2+4t)*frac(2, 1+t^2)}.</li><li>Take a factor 2 out of {m:2+4t}.</li></ol>
+      <ol class="ladder"><li>The integrand is {m:frac(1+t^2, 2+4t)frac(2, 1+t^2)}.</li><li>Take a factor 2 out of {m:2+4t}.</li></ol>
       <ul class="wrong">
         <li data-if="4">You took the 4 from {m:2+4t}. The form needs a 1 first, so take out the factor 2: {m:2+4t=2(1+2t)}, and the integrand is {m:frac(2, 2(1+2t))=frac(1, 1+2t)}, so {m:w=2}.</li>
       </ul>
       <div class="solution">
-        <p>{m:frac(1+t^2, 2+4t)*frac(2, 1+t^2)=frac(2, 2+4t)=frac(1, 1+2t)}, so {m:w=2}. The limits are {m:t=0} to {m:t=1}.</p>
+        <p>{m:frac(1+t^2, 2+4t)frac(2, 1+t^2)=frac(2, 2+4t)=frac(1, 1+2t)}, so {m:w=2}. The limits are {m:t=0} to {m:t=1}.</p>
         <ul class="markscheme"><li><b>M1</b> for the integrand {m:frac(2, 2+4t)}, with {m:1+t^2} cancelled</li><li><b>A1</b> for {m:frac(1, 1+2t)}, so {m:w=2}</li></ul>
       </div>
     </div>

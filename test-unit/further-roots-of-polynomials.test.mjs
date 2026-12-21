@@ -169,8 +169,8 @@ test('every typed answer is worked out again from the roots of the printed polyn
 test('every typed answer is worked out again from the roots of the printed polynomial, and each wrong answer is a real slip (lessons 4 to 7)', () => {
   // lesson 4
   expectNumber('Find the sum of the roots of {m:4x^3-6x^2+10x-7=0}', total(P(4, -6, 10, -7), (r) => r), [-6 / 4, 6]);
-  expectNumber('Find &Sigma;{m:alpha*beta} for {m:4x^3-6x^2+10x-7=0}', symmetric(P(4, -6, 10, -7), 2), [10, -10 / 4]);
-  expectNumber('Find {m:alpha*beta*gamma} for {m:4x^3-6x^2+10x-7=0}', allProduct(P(4, -6, 10, -7)), [-7 / 4, 7]);
+  expectNumber('Find &Sigma;{m:alpha beta} for {m:4x^3-6x^2+10x-7=0}', symmetric(P(4, -6, 10, -7), 2), [10, -10 / 4]);
+  expectNumber('Find {m:alpha beta gamma} for {m:4x^3-6x^2+10x-7=0}', allProduct(P(4, -6, 10, -7)), [-7 / 4, 7]);
   // roots 2, 3 and gamma: the sum is 10 and the product is 30 on the same cubic
   const cubic4 = P(1, -10, 31, -30);
   assert.ok(sameSet(rootsOf(cubic4), [c(2), c(3), c(5)]), 'x^3-10x^2+31x-30 has the roots 2, 3 and 5');
@@ -246,7 +246,7 @@ test('every typed answer is worked out again from the roots of the printed polyn
   expectNumber('Write down {m:alpha+beta}', total(P(1, -7, 2), (r) => r), [-7]);
   expectNumber('<b>(b)</b> [2 marks] For the same equation, find {m:alpha^2+beta^2}.', total(P(1, -7, 2), (r) => power(r, 2)), [49 - 2, 49 + 4]);
   expectNumber('For the same equation, find {m:frac(alpha, beta)+frac(beta, alpha)}', (() => { const [first, second] = rootsOf(P(1, -7, 2)); return add(div(first, second), div(second, first)).re; })(), [45, 2 / 45]);
-  expectNumber('Write down {m:alpha*beta*gamma}', allProduct(P(1, -5, 2, 8)), [8]);
+  expectNumber('Write down {m:alpha beta gamma}', allProduct(P(1, -5, 2, 8)), [8]);
   expectNumber('<b>(b)</b> [2 marks] For the same equation, find {m:alpha^2+beta^2+gamma^2}', total(P(1, -5, 2, 8), (r) => power(r, 2)), [25 + 4, 25 - 2]);
   expectNumber('with roots {m:alpha+1}, {m:beta+1} and {m:gamma+1} is {m:y^3+by^2+cy+d=0}. Find {m:c}', polyFromRoots(rootsOf(P(1, -5, 2, 8)).map((r) => add(r, c(1))))[2], [-5, 2]);
   // x^3 + p x^2 + q x + 10 with the root 1 + 2i: the roots are 1 + 2i, 1 - 2i and the real root; p = 0 and q = 1

@@ -139,7 +139,7 @@ test('every typed number answer is worked out again from the question, and each 
   assert.deepEqual(twoAndFive, { A: 3, B: 2 });
   expectNumber('{m:u_n=A*2^n+B*5^n}', twoAndFive.B, [twoAndFive.A, 62 - 2 * 16]);
   const repeatedFive = solveTwo(5, 5, 15, 25, 50, 100);
-  expectNumber('{m:u_n=(A+B*n)*5^n}, {m:u_1=15}', repeatedFive.B, [repeatedFive.A + repeatedFive.B, repeatedFive.A + 2 * repeatedFive.B]);
+  expectNumber('{m:u_n=(A+Bn)*5^n}, {m:u_1=15}', repeatedFive.B, [repeatedFive.A + repeatedFive.B, repeatedFive.A + 2 * repeatedFive.B]);
   expectNumber('Work out {m:F_8}', fibonacci(8)[7], [fibonacci(7)[6], fibonacci(9)[8]]);
   expectNumber('{m:u_(n+2)=5u_(n+1)+14u_n}. Type the smaller root', roots(5, 14)[1], [-roots(5, 14)[0], -roots(5, 14)[1]]);
   const rootThree = Math.sqrt(3);
@@ -148,7 +148,7 @@ test('every typed number answer is worked out again from the question, and each 
   expectNumber('{m:u_(n+2)=2u_(n+1)+3u_n+12}, try {m:u_n=P}', particular(2, 3, 12), [-particular(2, 3, 12), 12 / (2 + 3)]);
   const threeAndMinusOne = solveTwo(3, -1, 6 - 5, 9, 1, 16 - 5);
   assert.deepEqual(threeAndMinusOne, { A: 1, B: 2 });
-  expectNumber('{m:u_n=A*3^n+B*(-1)^n+5}', threeAndMinusOne.B, [threeAndMinusOne.A, 11]);
+  expectNumber('{m:u_n=A*3^n+B(-1)^n+5}', threeAndMinusOne.B, [threeAndMinusOne.A, 11]);
   expectNumber('{m:u_(n+2)=5u_(n+1)-4u_n+9}, the constant trial fails', linearParticular(5, 9), [-linearParticular(5, 9), 9]);
   expectNumber('The constant sequence {m:u_n=6}', 6 - (6 + 2 * 6), [12, 6 + 2 * 6]);
   expectNumber('{m:u_n=2*4^n-3^n+1}. Work out {m:u_3}', 2 * 4 ** 3 - 3 ** 3 + 1, [2 * 4 ** 3 - 3 ** 3 - 1, 2 * 4 ** 3 + 3 ** 3 + 1]);
@@ -453,7 +453,7 @@ test('every option of a multiple-choice question is tested as a formula, an equa
   const lineSolvesSome = solutionsOf((P, Q, n) => P * n + Q, 1, () => 3).length > 0;
   assert.ok(lineSolvesSome && !lineWorks);
   const fractionalWorks = range(1, 6).every((n) => near(0.5 * (n + 1) - 0.5 * n, 0.5));
-  expectOptions('Why does the trial {m:u_n=P*n+Q} fail', [!lineWorks, !lineSolvesSome, !fractionalWorks]);
+  expectOptions('Why does the trial {m:u_n=Pn+Q} fail', [!lineWorks, !lineSolvesSome, !fractionalWorks]);
   // the general solution of 4 u + 3 n + 1 is A 4^n - n - 2/3, and the page's three forms: can each be made to solve it?
   const solvesFourRule = (term) => range(1, 12).every((n) => near(term(n + 1), 4 * term(n) + 3 * n + 1));
   const formOne = [1, -3, 2].every((A) => solvesFourRule((n) => A * 4 ** n - n - 2 / 3));
@@ -494,7 +494,7 @@ test('every option of a multiple-choice question is tested as a formula, an equa
   expectOptions('Why is one assumed case enough for a first-order rule', [true, false, false]);
   // flip it
   expectOptions('{m:u_n=(3+2n)*5^n}. Which rule', [[10, -25, 0], [10, 0, 0], [10, -25, 5]].map(([c, d, g]) => obeys((n) => (3 + 2 * n) * 5 ** n, c, d, g)));
-  expectOptions('{m:u_n=A*5^n+B*(-4)^n}. Which rule', [[1, 20, 0], [1, 0, -20], [-1, 20, 0]].map(([c, d, g]) => solvesSecond((A, B, n) => A * 5 ** n + B * (-4) ** n, c, d, g)));
+  expectOptions('{m:u_n=A*5^n+B(-4)^n}. Which rule', [[1, 20, 0], [1, 0, -20], [-1, 20, 0]].map(([c, d, g]) => solvesSecond((A, B, n) => A * 5 ** n + B * (-4) ** n, c, d, g)));
   // mixed review
   expectOptions('Which kind of rule needs two starting values', [true, false, false]);
   const fibValues = fibonacci(25);

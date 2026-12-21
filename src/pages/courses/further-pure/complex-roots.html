@@ -49,7 +49,7 @@
     </div>
     <div class="q" data-answers="0" data-mode="complex">
       <p class="qtext">Work out {m:1+i+i^2+i^3}. Type it like <span class="typed">3-2i</span>.</p>
-      <ol class="ladder"><li>{m:i^2=-1}.</li><li>{m:i^3=i^2*i}.</li></ol>
+      <ol class="ladder"><li>{m:i^2=-1}.</li><li>{m:i^3=i^2i}.</li></ol>
       <ul class="wrong">
         <li data-if="2+2i">You used {m:i^2=1} and {m:i^3=i}. In fact {m:i^2=-1} and {m:i^3=-i}, so the terms cancel in pairs.</li>
       </ul>
@@ -484,11 +484,11 @@
     <p>Many equations turn into a statement about an nth root. Three methods cover most of them.</p>
     <ol>
       <li><b>Substitute.</b> An equation in {m:z^3} only, such as {m:z^6+7z^3-8=0}, is a quadratic in {m:u=z^3}. Solve the quadratic for {m:u}, then find the cube roots for each value of {m:u}. That gives six roots.</li>
-      <li><b>Factorise.</b> The roots of unity give factors. A conjugate pair of roots {m:e^(i theta)} and {m:e^(-i theta)} multiply out to a real quadratic: {m:(z-e^(i theta))(z-e^(-i theta))=z^2-2cos theta*z+1}, because the sum of the roots is {m:2cos theta} and the product is {m:e^(i theta)e^(-i theta)=1}. So {m:z^n-1} splits into factors with real coefficients.</li>
+      <li><b>Factorise.</b> The roots of unity give factors. A conjugate pair of roots {m:e^(i theta)} and {m:e^(-i theta)} multiply out to a real quadratic: {m:(z-e^(i theta))(z-e^(-i theta))=z^2-2cos theta z+1}, because the sum of the roots is {m:2cos theta} and the product is {m:e^(i theta)e^(-i theta)=1}. So {m:z^n-1} splits into factors with real coefficients.</li>
       <li><b>Divide by {m:z^2} and use {m:t=z+frac(1, z)}.</b> For a root on the unit circle, {m:z+frac(1, z)=e^(i theta)+e^(-i theta)=2cos theta}. An equation with symmetric coefficients, such as {m:z^4+z^3+z^2+z+1=0}, becomes a quadratic in {m:t}, and that gives exact values of cosines.</li>
     </ol>
     <div class="key">
-      <p><b>Key idea:</b> reduce the equation to {m:z^n=w} when you can, and use the roots of unity to factorise. A pair of conjugate roots {m:e^(plusminus i theta)} gives the real quadratic factor {m:z^2-2cos theta*z+1}. For a root on the unit circle, {m:z+frac(1, z)=2cos theta}.</p>
+      <p><b>Key idea:</b> reduce the equation to {m:z^n=w} when you can, and use the roots of unity to factorise. A pair of conjugate roots {m:e^(plusminus i theta)} gives the real quadratic factor {m:z^2-2cos theta z+1}. For a root on the unit circle, {m:z+frac(1, z)=2cos theta}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a quadratic in {m:z^3}</h3>
@@ -506,7 +506,7 @@
       <ol class="steps">
         <li>The roots are {m:1}, {m:-1}, and four others in two conjugate pairs: {m:e^(plusminus i frac(pi, 3))} and {m:e^(plusminus i frac(2pi, 3))}.</li>
         <li>The real roots give the factors {m:(z-1)(z+1)}.</li>
-        <li>The pair {m:e^(plusminus i frac(pi, 3))} gives {m:z^2-2cos frac(pi, 3)*z+1=z^2-z+1}. The pair {m:e^(plusminus i frac(2pi, 3))} gives {m:z^2-2cos frac(2pi, 3)*z+1=z^2+z+1}.</li>
+        <li>The pair {m:e^(plusminus i frac(pi, 3))} gives {m:z^2-2cos frac(pi, 3)z+1=z^2-z+1}. The pair {m:e^(plusminus i frac(2pi, 3))} gives {m:z^2-2cos frac(2pi, 3)z+1=z^2+z+1}.</li>
         <li>So {m:z^6-1=(z-1)(z+1)(z^2-z+1)(z^2+z+1)}.</li>
       </ol>
     </div>
@@ -582,12 +582,12 @@
     </div>
     <div class="q" data-answers="-1" data-mode="complex">
       <p class="qtext">Find the product of the four roots of {m:z^4=1}. Type only the number.</p>
-      <ol class="ladder"><li>The roots are {m:1, i, -1, -i}.</li><li>Multiply them in pairs: {m:i*(-i)} and {m:1*(-1)}.</li></ol>
+      <ol class="ladder"><li>The roots are {m:1, i, -1, -i}.</li><li>Multiply them in pairs: {m:i(-i)} and {m:1*(-1)}.</li></ol>
       <ul class="wrong">
-        <li data-if="1">{m:i*(-i)=-i^2=1}, but that is only one pair. The other pair is {m:1*(-1)=-1}, so the whole product is {m:1*(-1)=-1}.</li>
+        <li data-if="1">{m:i(-i)=-i^2=1}, but that is only one pair. The other pair is {m:1*(-1)=-1}, so the whole product is {m:1*(-1)=-1}.</li>
         <li data-if="0">That is the sum of the roots, not the product. The sum is {m:1+i-1-i=0}, but the question asks for the product.</li>
       </ul>
-      <div class="solution"><p>{m:1*i*(-1)*(-i)=(1*(-1))*(i*(-i))=(-1)(1)=-1}.</p></div>
+      <div class="solution"><p>{m:1i(-1)(-i)=(1*(-1))(i(-i))=(-1)(1)=-1}.</p></div>
     </div>
   </div>
 </section>
@@ -727,7 +727,7 @@
       <h3>Worked proof: there are exactly {m:n} roots</h3>
       <p>Show that {m:z^n=R e^(i beta)}, with {m:R>0}, has exactly {m:n} different solutions.</p>
       <ol class="steps">
-        <li><b>They are roots.</b> Let {m:z_k=R^(frac(1, n))e^(i frac(beta+2pi k, n))}. By de Moivre&rsquo;s theorem, {m:z_k^n=R e^(i(beta+2pi k))} {m:=R e^(i beta)*e^(2pi i k)=R e^(i beta)}, because {m:e^(2pi i k)=1} for a whole number {m:k}.</li>
+        <li><b>They are roots.</b> Let {m:z_k=R^(frac(1, n))e^(i frac(beta+2pi k, n))}. By de Moivre&rsquo;s theorem, {m:z_k^n=R e^(i(beta+2pi k))} {m:=R e^(i beta)e^(2pi i k)=R e^(i beta)}, because {m:e^(2pi i k)=1} for a whole number {m:k}.</li>
         <li><b>The numbers for {m:k=0, 1, "...", n-1} are different.</b> They have the same modulus. Two of them, {m:z_j} and {m:z_k}, have arguments that differ by {m:frac(2pi(j-k), n)}. For {m:j} and {m:k} different and between 0 and {m:n-1}, {m:j-k} is a whole number between {m:-(n-1)} and {m:n-1} that is not zero, so this difference is not a whole number of turns. Numbers with the same modulus and arguments that differ by less than a whole turn, and are not equal, are different.</li>
         <li><b>There are no others.</b> {m:z^n-R e^(i beta)} is a polynomial of degree {m:n}. The factor theorem works for complex roots as it does for real ones: each root {m:z_k} gives a factor {m:(z-z_k)}, so a polynomial of degree {m:n} has at most {m:n} roots. We have found {m:n} different ones, so those are all of them.</li>
       </ol>
@@ -757,7 +757,7 @@
     <div class="q" data-type="show" data-marks="4">
       <p class="qtext">[4 marks] Show that the product of the {m:n} roots of {m:z^n=1} is {m:(-1)^(n-1)}. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>The roots are {m:1, omega, omega^2, "...", omega^(n-1)}. Multiply them: the powers of {m:omega} add.</li><li>{m:0+1+2+"..."+(n-1)=frac(n(n-1), 2)}, and {m:omega^n=1}.</li></ol>
-      <div class="solution"><p>With {m:omega=e^(i frac(2pi, n))}, the product is {m:1*omega*omega^2"..."omega^(n-1)=omega^(0+1+2+"..."+(n-1))=omega^(frac(n(n-1), 2))}. This is {m:e^(i frac(2pi, n)*frac(n(n-1), 2))=e^(i pi(n-1))}, which is {m:cos((n-1)pi)+i sin((n-1)pi)=(-1)^(n-1)}.</p><ul class="markscheme"><li><b>B1</b> for the roots {m:1, omega, "...", omega^(n-1)} with {m:omega=e^(i frac(2pi, n))}</li><li><b>M1</b> for adding the powers: {m:0+1+"..."+(n-1)=frac(n(n-1), 2)}</li><li><b>M1</b> for substituting into the exponent: {m:frac(2pi, n)*frac(n(n-1), 2)=(n-1)pi}</li><li><b>A1</b> for {m:e^(i(n-1)pi)=(-1)^(n-1)}</li></ul></div>
+      <div class="solution"><p>With {m:omega=e^(i frac(2pi, n))}, the product is {m:1omega omega^2"..."omega^(n-1)=omega^(0+1+2+"..."+(n-1))=omega^(frac(n(n-1), 2))}. This is {m:e^(i frac(2pi, n)frac(n(n-1), 2))=e^(i pi(n-1))}, which is {m:cos((n-1)pi)+i sin((n-1)pi)=(-1)^(n-1)}.</p><ul class="markscheme"><li><b>B1</b> for the roots {m:1, omega, "...", omega^(n-1)} with {m:omega=e^(i frac(2pi, n))}</li><li><b>M1</b> for adding the powers: {m:0+1+"..."+(n-1)=frac(n(n-1), 2)}</li><li><b>M1</b> for substituting into the exponent: {m:frac(2pi, n)frac(n(n-1), 2)=(n-1)pi}</li><li><b>A1</b> for {m:e^(i(n-1)pi)=(-1)^(n-1)}</li></ul></div>
     </div>
     <div class="q" data-type="show" data-marks="4">
       <p class="qtext">[4 marks] Show that {m:abs(1-e^(i theta))=2sin frac(theta, 2)}, for {m:0<theta<2pi}. Write your answer on paper, then open the mark scheme.</p>
@@ -1159,7 +1159,7 @@
       <li><b>Why the roots form a regular polygon.</b> They have the same modulus, so they are on one circle. Their arguments go up by the same amount, {m:frac(2pi, n)}, so the points are equally spaced round that circle. Equal gaps on a circle make a regular polygon.</li>
       <li><b>Why the roots of unity add up to zero.</b> The points are spread evenly round the origin, so the origin is their balance point. In algebra, it is the geometric series {m:frac(1-omega^n, 1-omega)} with {m:omega^n=1}. A third reason: {m:z^n-1} has no {m:z^(n-1)} term, and, from the topic Roots and coefficients if you have done it, for a polynomial that starts {m:z^n} the sum of the roots is minus that coefficient.</li>
       <li><b>Why multiplying by a complex number is a rotation and an enlargement.</b> Multiply moduli, add arguments. Adding an argument turns the arrow, and multiplying the modulus stretches it.</li>
-      <li><b>Why the roots of unity that are not real come in conjugate pairs.</b> If {m:z^n=1} then the conjugate of {m:z} also satisfies it, because conjugating both sides of an equation with real coefficients gives an equation of the same kind. That is why a real quadratic factor {m:z^2-2cos theta*z+1} appears for each pair.</li>
+      <li><b>Why the roots of unity that are not real come in conjugate pairs.</b> If {m:z^n=1} then the conjugate of {m:z} also satisfies it, because conjugating both sides of an equation with real coefficients gives an equation of the same kind. That is why a real quadratic factor {m:z^2-2cos theta z+1} appears for each pair.</li>
       <li><b>Why {m:t=z+frac(1, z)} gives exact cosines.</b> For a root {m:z=e^(i theta)} of a polynomial with symmetric coefficients, {m:frac(1, z)} is also a root, and the sum {m:z+frac(1, z)} is {m:2cos theta}, a real number. The quadratic in {m:t} then has real roots, which can be found exactly.</li>
     </ul>
     <h2>Common traps</h2>

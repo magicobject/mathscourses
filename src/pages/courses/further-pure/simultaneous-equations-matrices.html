@@ -789,7 +789,7 @@
     <div class="worked">
       <h3>Worked example: finding k</h3>
       <p>For which value of {m:k} do the equations with matrix {m:A=mat(1, 2, k; 0, 1, 1; 1, 0, 1)} fail to have a unique solution?</p>
-      <ol class="steps"><li>Expand the determinant along the top row: {m:1*(1*1-1*0)=1}, then {m:2*(0*1-1*1)=-2}, then {m:k*(0*0-1*1)=-k}.</li><li>The determinant is {m:1-(-2)+(-k)=3-k}.</li></ol>
+      <ol class="steps"><li>Expand the determinant along the top row: {m:1*(1*1-1*0)=1}, then {m:2*(0*1-1*1)=-2}, then {m:k(0*0-1*1)=-k}.</li><li>The determinant is {m:1-(-2)+(-k)=3-k}.</li></ol>
       <p>The determinant is 0 when {m:3-k=0}, so {m:k=3}. For every other {m:k} there is exactly one solution.</p>
     </div>
 
@@ -860,11 +860,11 @@
 
     <div class="q" data-answers="-1" data-mode="value">
       <p class="qtext">The matrix {m:mat(1, k, 2; 0, 1, 1; 1, 0, 3)} has no inverse. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>Expand the determinant along the top row.</li><li>The determinant is {m:1*(1*3-1*0)-k*(0*3-1*1)+2*(0*0-1*1)=k+1}.</li></ol>
+      <ol class="ladder"><li>Expand the determinant along the top row.</li><li>The determinant is {m:1*(1*3-1*0)-k(0*3-1*1)+2*(0*0-1*1)=k+1}.</li></ol>
       <ul class="wrong">
-        <li data-if="1">You added the middle term. The signs along the top row go plus, minus, plus, so the middle term is {m:-k*(0*3-1*1)=k}, and the determinant is {m:3+k-2=k+1}.</li>
+        <li data-if="1">You added the middle term. The signs along the top row go plus, minus, plus, so the middle term is {m:-k(0*3-1*1)=k}, and the determinant is {m:3+k-2=k+1}.</li>
       </ul>
-      <div class="solution"><p>{m:1*(1*3-1*0)=3}, the middle term is {m:-k*(0*3-1*1)=k} and the last term is {m:2*(0*0-1*1)=-2}. So the determinant is {m:3+k-2=k+1}. {m:k+1=0} gives {m:k=-1}.</p></div>
+      <div class="solution"><p>{m:1*(1*3-1*0)=3}, the middle term is {m:-k(0*3-1*1)=k} and the last term is {m:2*(0*0-1*1)=-2}. So the determinant is {m:3+k-2=k+1}. {m:k+1=0} gives {m:k=-1}.</p></div>
     </div>
 
     <div class="q" data-answers="3 | 1 | 1" data-mode="matrix" data-rows="3" data-cols="1">
@@ -924,7 +924,7 @@
     <div class="worked">
       <h3>Worked example: an unknown in the equations</h3>
       <p>The solution of {m:a x+2y=7} and {m:x+b y=6} is {m:x=3}, {m:y=-1}. Find {m:a} and {m:b}.</p>
-      <ol class="steps"><li>Put the solution into the first equation: {m:3a+2*(-1)=7}, so {m:3a=9}.</li><li>Put it into the second: {m:3+b*(-1)=6}, so {m:-b=3}.</li></ol>
+      <ol class="steps"><li>Put the solution into the first equation: {m:3a+2*(-1)=7}, so {m:3a=9}.</li><li>Put it into the second: {m:3+b(-1)=6}, so {m:-b=3}.</li></ol>
       <p>{m:a=3} and {m:b=-3}. Check: {m:3*3+2*(-1)=7} and {m:3+(-3)*(-1)=6}.</p>
     </div>
 
@@ -982,7 +982,7 @@
       <ul class="wrong">
         <li data-if="1 | 4">You used {m:y=1} in place of {m:y=-1}. Then {m:2a+3=5} gives {m:a=1}, and {m:4+b=8} gives {m:b=4}.</li>
       </ul>
-      <div class="solution"><p>{m:2a+3*(-1)=5} gives {m:2a=8}, so {m:a=4}. {m:2*2+b*(-1)=8} gives {m:-b=4}, so {m:b=-4}.</p></div>
+      <div class="solution"><p>{m:2a+3*(-1)=5} gives {m:2a=8}, so {m:a=4}. {m:2*2+b(-1)=8} gives {m:-b=4}, so {m:b=-4}.</p></div>
     </div>
 
     <div class="q" data-answers="1 | 2 | 3" data-mode="matrix" data-rows="3" data-cols="1">
@@ -1305,11 +1305,11 @@
 
     <div class="q" data-answers="1/2" data-mode="value">
       <p class="qtext">The matrix of coefficients of three equations is {m:mat(1, 0, 2; 0, 1, 1; k, 0, 1)}. The equations do not have a unique solution. Find {m:k}. Type a fraction or a decimal.</p>
-      <ol class="ladder"><li>Expand the determinant along the top row.</li><li>{m:1*(1*1-1*0)-0*(0*1-1*k)+2*(0*0-1*k)=1-2k}.</li></ol>
+      <ol class="ladder"><li>Expand the determinant along the top row.</li><li>{m:1*(1*1-1*0)-0(0*1-1k)+2(0*0-1k)=1-2k}.</li></ol>
       <ul class="wrong">
         <li data-if="-1/2">You wrote {m:1+2k=0}. The determinant is {m:1-2k}, so {m:1-2k=0} gives {m:2k=1}.</li>
       </ul>
-      <div class="solution"><p>{m:1*(1*1-1*0)=1}, the middle term is {m:0}, and {m:2*(0*0-1*k)=-2k}. So the determinant is {m:1-2k}. {m:1-2k=0} gives {m:k=frac(1, 2)}.</p></div>
+      <div class="solution"><p>{m:1*(1*1-1*0)=1}, the middle term is {m:0}, and {m:2(0*0-1k)=-2k}. So the determinant is {m:1-2k}. {m:1-2k=0} gives {m:k=frac(1, 2)}.</p></div>
     </div>
   </div>
 </section>

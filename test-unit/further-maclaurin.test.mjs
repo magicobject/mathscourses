@@ -126,8 +126,8 @@ test('the standard series the page states are what the engine builds, and the ge
   assert.ok(SOURCE.includes('{m:e^x=1+x+frac(x^2, 2!)+frac(x^3, 3!)+"..."+frac(x^r, r!)+"..."}'));
   assert.ok(SOURCE.includes('{m:sin x=x-frac(x^3, 3!)+frac(x^5, 5!)-"..."+frac((-1)^r*x^(2r+1), (2r+1)!)+"..."}'));
   assert.ok(SOURCE.includes('{m:cos x=1-frac(x^2, 2!)+frac(x^4, 4!)-"..."+frac((-1)^r*x^(2r), (2r)!)+"..."}'));
-  assert.ok(SOURCE.includes('{m:ln(1+x)=x-frac(x^2, 2)+frac(x^3, 3)-"..."+frac((-1)^(r+1)*x^r, r)+"..."}'));
-  assert.ok(SOURCE.includes('{m:(1+x)^n=1+n*x+frac(n(n-1), 2!)x^2+frac(n(n-1)(n-2), 3!)x^3+"..."}'));
+  assert.ok(SOURCE.includes('{m:ln(1+x)=x-frac(x^2, 2)+frac(x^3, 3)-"..."+frac((-1)^(r+1)x^r, r)+"..."}'));
+  assert.ok(SOURCE.includes('{m:(1+x)^n=1+nx+frac(n(n-1), 2!)x^2+frac(n(n-1)(n-2), 3!)x^3+"..."}'));
 });
 
 test('the validity ranges the page states are what the partial sums do', () => {
@@ -230,7 +230,7 @@ test('every typed answer is worked out again from the question, and each wrong a
   // e^(3x^2): f' = 6x f, f'' = 6f + 6x f'
   const expSquare = expOf(scale(3, multiply(X, X)));
   assert.ok(near(derivativeAtZero(expSquare, 1), 6 * 0 * 1));
-  expectNumber('{m:f(x)=e^(3x^2)}, so {m:f\'=6x*f}', derivativeAtZero(expSquare, 2), [0, 1]);
+  expectNumber('{m:f(x)=e^(3x^2)}, so {m:f\'=6xf}', derivativeAtZero(expSquare, 2), [0, 1]);
   assert.ok(near(derivativeAtZero(expSquare, 2), 6 * 1 + 6 * 0 * 0));
   expectNumber('For {m:f(x)=e^(3x^2)}, {m:f\'\'(0)=6}', coefficient(expSquare, 2), [derivativeAtZero(expSquare, 2), derivativeAtZero(expSquare, 2) * 2]);
   // the relationships used for tan x: f' = 1 + f^2, f'' = 2 f f', f''' = 2 f'^2 + 2 f f''
@@ -247,7 +247,7 @@ test('every typed answer is worked out again from the question, and each wrong a
   // e^(2 sin x): f' = 2 cos x f, f'' = -2 sin x f + 2 cos x f'
   const expTwoSin = expOf(scale(2, sinS));
   assert.ok(near(derivativeAtZero(expTwoSin, 1), 2));
-  expectNumber('For {m:f(x)=e^(2 sin x)}, {m:f\'=2 cos x*f}', derivativeAtZero(expTwoSin, 2), [derivativeAtZero(expTwoSin, 1)]);
+  expectNumber('For {m:f(x)=e^(2 sin x)}, {m:f\'=2 cos xf}', derivativeAtZero(expTwoSin, 2), [derivativeAtZero(expTwoSin, 1)]);
   assert.ok(near(derivativeAtZero(expTwoSin, 2), -2 * 0 * 1 + 2 * 1 * 2));
   const twoSinCube = coefficient(power(scale(2, sinS), 3), 3) / 6;
   expectNumber('with {m:u=2 sin x=2x-frac(x^3, 3)}', coefficient(expTwoSin, 3), [twoSinCube, coefficient(scale(2, sinS), 3)]);
@@ -260,7 +260,7 @@ test('every typed answer is worked out again from the question, and each wrong a
   assert.deepEqual(findA(18, (a) => coefficient(expOf(scale(a, X)), 2)), [6]);
   expectNumber('where {m:a>0}, is 18', 6, [6 ** 2, 18 / 2]);
   assert.deepEqual(findA(-25 / 2, (a) => coefficient(ln1p(scale(a, X)), 2)), [5]);
-  expectNumber('series of {m:ln(1+a*x)}, where {m:a>0}, is {m:-frac(25, 2)}', 5, [5 ** 2, 25 / 2]);
+  expectNumber('series of {m:ln(1+ax)}, where {m:a>0}, is {m:-frac(25, 2)}', 5, [5 ** 2, 25 / 2]);
   const exponentialSum = range(0, 40).reduce((total, r) => total + 2 ** r / factorial(r), 0);
   expectNumber('equals {m:e^k}. Find {m:k}', Math.round(Math.log(exponentialSum)), [1]);
   assert.ok(near(Math.log(exponentialSum), 2, 1e-9));
