@@ -18,6 +18,7 @@ export const TOPIC_HOURS = Object.freeze({
   'logic-language': 2, 'logic-necessary-sufficient': 2, 'logic-quantifiers': 2, 'logic-judging-proofs': 2, 'logic-ordering-proofs': 2, 'tmua-multiple-choice': 2,
   'step-inequalities-amgm': 2, 'step-sums-telescoping': 2, 'step-functional-equations': 2, 'step-polynomial-roots': 2,
   'step-integration-tricks': 2, 'step-curve-families': 2, 'step-recurrences': 2, 'step-writing-answers': 2,
+  'step-approach-paper': 2, 'step-approach-unseen': 2, 'step-approach-structure': 2, 'step-approach-algebra': 2, 'step-approach-practice': 2,
 });
 
 /** The hours a student is assumed to spend each week (the page says so, and says to change it). */
@@ -35,7 +36,7 @@ export const PART_LINES = Object.freeze({
   1: 'Ten habits that good problem solvers share. Both tests use them.',
   2: 'Short drills for the work you do without a calculator.',
   3: 'The language of logic, judging proofs and multiple choice, for the TMUA.',
-  4: 'The techniques that come up again and again in STEP, and how to write a full answer.',
+  4: 'The techniques that come up again and again in STEP, how to write a full answer, and how to approach the paper.',
 });
 
 /**

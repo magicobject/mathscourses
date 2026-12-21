@@ -34,14 +34,14 @@ test('every topic has an estimate in whole or half hours, and no estimate is for
 });
 
 test('the part, route and week totals are the ones the pages state', () => {
-  assert.deepEqual([1, 2, 3, 4].map(hoursOfPart), [20, 7.5, 12, 16]);
+  assert.deepEqual([1, 2, 3, 4].map(hoursOfPart), [20, 7.5, 12, 26]);
   assert.equal(hoursOfRoute('tmua'), 39.5);
-  assert.equal(hoursOfRoute('step'), 43.5);
-  assert.equal(hoursOfRoute('both'), 55.5);
+  assert.equal(hoursOfRoute('step'), 53.5);
+  assert.equal(hoursOfRoute('both'), 65.5);
   assert.equal(hoursOfRoute('both'), hoursOfPart(1) + hoursOfPart(2) + hoursOfPart(3) + hoursOfPart(4));
   assert.equal(hoursOfRoute('tmua') + hoursOfRoute('step') - hoursOfRoute('both'), hoursOfPart(1) + hoursOfPart(2), 'the two single routes overlap in Parts 1 and 2 only');
   assert.equal(HOURS_PER_WEEK, 5);
-  assert.deepEqual(['tmua', 'step', 'both'].map(weeksOfRoute), [8, 9, 12]);
+  assert.deepEqual(['tmua', 'step', 'both'].map(weeksOfRoute), [8, 11, 14]);
   assert.equal(formatHours(7.5), '7&frac12;');
   assert.equal(formatHours(20), '20');
   assert.throws(() => formatHours(1.3));
@@ -56,15 +56,15 @@ test('each route uses the parts it names, and Parts 1 and 2 are in every route',
 test('the route page states the same totals the data gives, in the table, in the routes and in the part lists', () => {
   const text = plainText(withRouteTokens(routeSource));
   assert.match(text, /The TMUA only Parts 1, 2 and 3 about 39\u00bd hours about 8 weeks/);
-  assert.match(text, /STEP only Parts 1, 2 and 4 about 43\u00bd hours, after AS Further Pure about 9 weeks/);
-  assert.match(text, /Both tests Parts 1, 2, 3 and 4 about 55\u00bd hours about 12 weeks/);
+  assert.match(text, /STEP only Parts 1, 2 and 4 about 53\u00bd hours, after AS Further Pure about 11 weeks/);
+  assert.match(text, /Both tests Parts 1, 2, 3 and 4 about 65\u00bd hours about 14 weeks/);
   assert.match(text, /Part 1: the habits \(about 20 hours\)/);
   assert.match(text, /Part 2: the fluency gym \(about 7\u00bd hours\)/);
   assert.match(text, /Part 3: the TMUA track \(about 12 hours\)/);
-  assert.match(text, /Part 4: the STEP track \(about 16 hours\)/);
+  assert.match(text, /Part 4: the STEP track \(about 26 hours\)/);
   const homeText = plainText(withRouteTokens(homeSource));
-  assert.match(homeText, /The TMUA route is about 39\u00bd hours, the STEP route about 43\u00bd hours, and both about 55\u00bd hours/);
-  for (const [part, hours] of [[1, '20'], [2, '7\u00bd'], [3, '12'], [4, '16']]) {
+  assert.match(homeText, /The TMUA route is about 39\u00bd hours, the STEP route about 53\u00bd hours, and both about 65\u00bd hours/);
+  for (const [part, hours] of [[1, '20'], [2, '7\u00bd'], [3, '12'], [4, '26']]) {
     assert.match(homeText, new RegExp(`Part ${part}: [a-z A-Z]+ \\(about ${hours} hours\\)`), `the home page path states Part ${part}'s time`);
   }
   assert.ok(!/\bhours\b[^.]*\bguarantee/i.test(text));
