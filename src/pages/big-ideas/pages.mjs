@@ -150,6 +150,19 @@ export const BIG_IDEAS_PAGES = [
     titleContains: 'Two Dice',
     headingPattern: 'Two dice: which total wins',
   },
+  {
+    id: 'root-two',
+    idea: 'infinity',
+    ages: '12 and up',
+    band: 'older',
+    question: 'A number that no fraction can ever equal, however close it gets. How can we be sure?',
+    pictureSvg: '<svg viewBox="0 0 60 60" width="60" height="60" aria-hidden="true" focusable="false"><path d="M8 52 V8 H52 Z" fill="#efdfff" stroke="#1d1b2e" stroke-width="1.5"/><path d="M8 52 L52 8" stroke="#1d1b2e" stroke-width="3"/></svg>',
+    title: 'The Square Root of 2: A Number That Is Not a Fraction | Maths Courses',
+    description: 'Fractions can get as close as you like to the square root of 2 but never reach it. A proof by contradiction, built from odd and even numbers, shows why.',
+    navLabel: 'Not a fraction',
+    titleContains: 'Square Root of 2',
+    headingPattern: 'A number that is not a fraction',
+  },
 ];
 
 /** The address of a page of the strand, from the site's root. */
