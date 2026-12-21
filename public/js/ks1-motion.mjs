@@ -6,6 +6,9 @@
 export const CALM_KEY = 'mc-ks1-calm-v1';
 export const CALM_CLASS = 'ks1-calm';
 
+/** What Calm means, in plain words (shown on hover, focus and tap; docs/ks1-design.md section 11). */
+export const CALM_HELP = 'Calm keeps the pictures still. Nothing moves.';
+
 /** Longest an idle blink or bob may run before it stops, in milliseconds (design section 5, rule 3). */
 export const IDLE_MOTION_MAX_MS = 6000;
 
@@ -70,6 +73,7 @@ export function initCalm(doc, env) {
       saveCalmChoice(env.storage, readCalmChoice(env.storage) !== 'on');
       apply(true);
     });
+    button.setAttribute('data-help', CALM_HELP); // ks1-help.mjs shows it (hover, focus, tap)
     host.append(button, live);
   }
   if (reduced.addEventListener) reduced.addEventListener('change', () => apply(false));

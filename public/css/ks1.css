@@ -57,11 +57,28 @@ html.read-tint .ks1 { --ks1-paper: #fdf1d6; --white: #fffaf0; --paper: #fdf1d6; 
 .ks1-soon { display: inline-block; margin-left: .5rem; padding: 0 .6rem; border-radius: 999px; border: 2px solid var(--ks1-ink); font-size: 1rem; }
 
 /* Controls row and the Calm switch (design sections 4 and 5). 56px target, thick ring, words not colour. */
-.ks1-controls { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1rem 0 0; }
+.ks1-controls { position: relative; display: flex; flex-wrap: wrap; gap: .75rem; margin: 1rem 0 0; }
 .ks1-switch { min-height: 56px; min-width: 56px; padding: .75rem 1.5rem; border-radius: 999px; border: 3px solid var(--ks1-ink); background: var(--ks1-paper); color: var(--ks1-ink); font: inherit; font-size: 1.25rem; font-weight: 700; cursor: pointer; }
 .ks1-switch[aria-pressed="true"] { background: var(--ks1-tint, var(--y1-tint)); }
 .ks1-switch:disabled { cursor: default; }
 .ks1 .ks1-switch:focus-visible { outline: 4px solid var(--ks1-ink); outline-offset: 2px; }
+
+/* Page tools in one row (design section 11, decision 2): Calm, Play and Reading options side by side in the stage bar.
+   The row takes the whole width under "All missions"; Reading options is the same size and shape as the two switches.
+   Help (hover, focus, tap) and the reading panel open as a box under the row, so the row never jumps. */
+.ks1-stage-bar .ks1-controls { position: relative; flex: 1 1 100%; order: 3; gap: .5rem; }
+.ks1-stage-bar .ks1-plain-switch { order: 2; }
+.ks1-controls > .read-tools { order: 3; max-width: none; margin: 0; padding: 0; }
+.ks1 .ks1-controls .read-tools summary { box-sizing: border-box; min-height: 56px; min-width: 56px; padding: .75rem 1.5rem; border: 3px solid var(--ks1-ink); border-radius: 999px; background: var(--ks1-paper); color: var(--ks1-ink); font-size: 1.25rem; font-weight: 700; }
+.ks1 .ks1-controls .read-tools summary::before { content: none; }
+.ks1 .ks1-controls .read-tools[open] summary { background: var(--ks1-tint, var(--y1-tint)); color: var(--ks1-ink); }
+.ks1 .ks1-controls .read-tools summary:focus-visible { outline: 4px solid var(--ks1-ink); outline-offset: 2px; }
+.ks1-controls .read-row { position: absolute; left: 0; right: 0; top: 100%; z-index: 5; margin-top: .5rem; padding: .75rem; border: 3px solid var(--ks1-ink); border-radius: 1rem; background: var(--ks1-paper); color: var(--ks1-ink); }
+.ks1-help { position: absolute; left: 0; right: 0; top: 100%; z-index: 6; margin: .5rem 0 0; padding: .75rem 1rem; border: 3px solid var(--ks1-ink); border-radius: 1rem; background: var(--ks1-paper); color: var(--ks1-ink); font-size: 1.25rem; font-weight: 600; }
+.ks1-help[hidden] { display: none; }
+@media (max-width: 400px) {
+  .ks1 .ks1-switch, .ks1 .ks1-controls .read-tools summary { padding: .5rem 1rem; font-size: 1.1rem; }
+}
 .ks1-visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 /* Motion (design section 5): only transform and opacity animate; an idle bob runs 2s x 3 = 6s and then stops.
@@ -284,3 +301,4 @@ html.ks1-calm .ks1-sparkle { display: none; }
   .ks1 .ks1-step { padding-left: 8px; padding-right: 8px; }
   .ks1 .ks1-tf-grid { gap: 1px; }
 }
+.ks1-controls .read-btn { min-height: 56px; min-width: 56px; }
