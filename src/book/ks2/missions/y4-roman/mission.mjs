@@ -7,5 +7,5 @@ export const MISSION = {
   kid: "Learn to read Roman numerals up to 100",
   needs: ["y4-place-value"],
   words: ["roman-numerals", "numeral", "digit", "place-value"],
-  flip: "Start with the number and build the numeral: 42 is 40 + 2, so XL and II make XLII.",
+  flip: "Start with the number and build the numeral: 43 is 40 + 3, so XL and III make XLIII.",
 };
