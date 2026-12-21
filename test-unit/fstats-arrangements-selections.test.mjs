@@ -221,15 +221,15 @@ test('the numbers printed in the lessons, worked examples, solutions and check-l
     // lesson 5
     `{m:3*2=6}`, `{m:nCr(3, 2)+nCr(2, 2)=3+1=4}`, `{m:nCr(7, 3)=${choose(7, 3)}}`, `{m:nCr(5, 2)=${choose(5, 2)}}`, `{m:35*10=${choose(7, 3) * choose(5, 2)}}`,
     `{m:nCr(10, 3)=${choose(10, 3)}}`, `{m:nCr(6, 3)=${choose(6, 3)}}`, `{m:${choose(10, 3)}-${choose(6, 3)}=${choose(10, 3) - choose(6, 3)}}`,
-    `{m:4nCr(6, 2)=${4n * choose(6, 2)}}`, `{m:nCr(4, 2)*6=${choose(4, 2) * 6n}}`, `{m:nCr(4, 3)=${choose(4, 3)}}`, `{m:60+36+4=${choose(10, 3) - choose(6, 3)}}`,
-    `{m:nCr(8, 2)nCr(6, 2)=28*15=${choose(8, 2) * choose(6, 2)}}`, `{m:nCr(17, 3)-nCr(9, 3)=${choose(17, 3)}-${choose(9, 3)}=${atLeastOne(3, 9, 8)}}`,
-    `{m:nCr(6, 2)*5=15*5=${choose(6, 2) * 5n}}`, `{m:nCr(2, 1)nCr(6, 2)=2*15=${choose(2, 1) * choose(6, 2)}}`, `{m:55*66=${choose(11, 2) * choose(12, 2)}}`, `{m:nCr(11, 2)=${choose(11, 2)}}`, `{m:nCr(12, 2)=${choose(12, 2)}}`,
+    `{m:4*nCr(6, 2)=${4n * choose(6, 2)}}`, `{m:nCr(4, 2)*6=${choose(4, 2) * 6n}}`, `{m:nCr(4, 3)=${choose(4, 3)}}`, `{m:60+36+4=${choose(10, 3) - choose(6, 3)}}`,
+    `{m:nCr(8, 2)*nCr(6, 2)=28*15=${choose(8, 2) * choose(6, 2)}}`, `{m:nCr(17, 3)-nCr(9, 3)=${choose(17, 3)}-${choose(9, 3)}=${atLeastOne(3, 9, 8)}}`,
+    `{m:nCr(6, 2)*5=15*5=${choose(6, 2) * 5n}}`, `{m:nCr(2, 1)*nCr(6, 2)=2*15=${choose(2, 1) * choose(6, 2)}}`, `{m:55*66=${choose(11, 2) * choose(12, 2)}}`, `{m:nCr(11, 2)=${choose(11, 2)}}`, `{m:nCr(12, 2)=${choose(12, 2)}}`,
     // lesson 6
-    `{m:nCr(5, 2)=10}`, `{m:frac(1, 10)=${exactText(1 / 10)}}`, `{m:nCr(3, 2)nCr(5, 2)=3*10=${choose(3, 2) * choose(5, 2)}}`, `{m:nCr(8, 4)=${choose(8, 4)}}`,
+    `{m:nCr(5, 2)=10}`, `{m:frac(1, 10)=${exactText(1 / 10)}}`, `{m:nCr(3, 2)*nCr(5, 2)=3*10=${choose(3, 2) * choose(5, 2)}}`, `{m:nCr(8, 4)=${choose(8, 4)}}`,
     `{m:P("exactly 2 women")=frac(30, 70)=frac(3, 7)=${four(3 / 7)}}`, `{m:frac(5!, 2! 2!)=${alike(5, 2, 2)}}`, `{m:frac(4!, 2!)=${alike(4, 2)}}`, `{m:P("Os together")=frac(12, 30)=frac(2, 5)=${exactText(12 / 30)}}`,
     `{m:nCr(10, 2)=${choose(10, 2)}}`, `{m:nCr(18, 2)=${choose(18, 2)}}`, `{m:frac(45, 153)=frac(5, 17)=${four(ratio(choose(10, 2), choose(18, 2)))}}`,
     `{m:P("all odd")=frac(nCr(6, 3), nCr(11, 3))=frac(${choose(6, 3)}, ${choose(11, 3)})=${four(ratio(choose(6, 3), choose(11, 3)))}}`, `{m:P("together")=frac(7! *2, 8!)=frac(2, 8)=${exactText(ratio(together(8), factorial(8)))}}`,
-    `{m:P("2 red")=frac(nCr(7, 2)nCr(5, 1), nCr(12, 3))=frac(21*5, ${choose(12, 3)})=${four(ratio(choose(7, 2) * choose(5, 1), choose(12, 3)))}}`,
+    `{m:P("2 red")=frac(nCr(7, 2)*nCr(5, 1), nCr(12, 3))=frac(21*5, ${choose(12, 3)})=${four(ratio(choose(7, 2) * choose(5, 1), choose(12, 3)))}}`,
     `{m:P("all odd")=frac(5*4*3*2, 9*8*7*6)=frac(${fill(5, 4)}, ${fill(9, 4)})=${four(ratio(fill(5, 4), fill(9, 4)))}}`,
     // flip it
     `{m:n(n-1)=90}`, `{m:nCr(10, 2)=frac(10*9, 2)=${choose(10, 2)}}`, `{m:n(n-1)=210}`, `{m:(n-15)(n+14)=0}`, `{m:n(n-1)=2*91=182}`, `{m:nCr(14, 2)=frac(14*13, 2)=${choose(14, 2)}}`,
@@ -237,16 +237,16 @@ test('the numbers printed in the lessons, worked examples, solutions and check-l
     // spot the mistake
     `{m:frac(7!, 3! 2!)=${alike(7, 3, 2)}}`, `{m:frac(5040, 12)=${alike(7, 3, 2)}}`, `{m:frac(11880, 24)=${choose(12, 4)}}`, `{m:nCr(12, 4)=${choose(12, 4)}}`, `{m:12*11*10*9=${fill(12, 4)}}`,
     `{m:9! -2*8! =${apart(9)}}`, `{m:9! -8! =${factorial(9) - factorial(8)}}`, `{m:2*8! =${together(9)}}`, `{m:362880-80640=${apart(9)}}`,
-    `{m:nCr(3, 1)nCr(9, 2)=${choose(3, 1) * choose(9, 2)}}`, `{m:nCr(10, 3)-nCr(7, 3)=${atLeastOne(3, 7, 3)}}`, `{m:120-35=${choose(10, 3) - choose(7, 3)}}`,
+    `{m:nCr(3, 1)*nCr(9, 2)=${choose(3, 1) * choose(9, 2)}}`, `{m:nCr(10, 3)-nCr(7, 3)=${atLeastOne(3, 7, 3)}}`, `{m:120-35=${choose(10, 3) - choose(7, 3)}}`,
     // mixed review
     `{m:frac(8!, 2!)=frac(${factorial(8)}, 2)=${alike(8, 2)}}`, `{m:nCr(7, 3)=${choose(7, 3)}}`, `{m:P("all yellow")=frac(nCr(4, 3), nCr(9, 3))=frac(4, 84)=${four(ratio(choose(4, 3), choose(9, 3)))}}`,
     `{m:6*5*4=${fill(6, 3)}}`, `{m:3*120=${3n * fill(6, 3)}}`,
     // exam style
     `{m:frac(8!, 2! 2!)=frac(${factorial(8)}, 4)=${alike(8, 2, 2)}}`, `{m:frac(7!, 2!)=frac(${factorial(7)}, 2)=${alike(7, 2)}}`, `{m:P("Es together")=frac(2520, 10080)=${exactText(ratio(alike(7, 2), alike(8, 2, 2)))}}`,
-    `{m:nCr(15, 5)=frac(15*14*13*12*11, 5!)=${choose(15, 5)}}`, `{m:nCr(9, 3)nCr(6, 2)=84*15=${choose(9, 3) * choose(6, 2)}}`,
-    `{m:nCr(9, 4)nCr(6, 1)=126*6=${choose(9, 4) * choose(6, 1)}}`, `{m:nCr(9, 5)=${choose(9, 5)}}`, `{m:frac(756+126, 3003)=frac(882, 3003)=${four(ratio(choose(9, 4) * choose(6, 1) + choose(9, 5), choose(15, 5)))}}`, `{m:8! =${factorial(8)}}`, `{m:9! =${factorial(9)}} orders`, `{m:2*362880=${together(10)}}`,
+    `{m:nCr(15, 5)=frac(15*14*13*12*11, 5!)=${choose(15, 5)}}`, `{m:nCr(9, 3)*nCr(6, 2)=84*15=${choose(9, 3) * choose(6, 2)}}`,
+    `{m:nCr(9, 4)*nCr(6, 1)=126*6=${choose(9, 4) * choose(6, 1)}}`, `{m:nCr(9, 5)=${choose(9, 5)}}`, `{m:frac(756+126, 3003)=frac(882, 3003)=${four(ratio(choose(9, 4) * choose(6, 1) + choose(9, 5), choose(15, 5)))}}`, `{m:8! =${factorial(8)}}`, `{m:9! =${factorial(9)}} orders`, `{m:2*362880=${together(10)}}`,
     `{m:P("next to each other")=frac(${together(10)}, ${factorial(10)})=${exactText(ratio(together(10), factorial(10)))}}`, `{m:nCr(13, 4)=${choose(13, 4)}}`,
-    `{m:frac(nCr(6, 2)nCr(7, 2), nCr(13, 4))=frac(15*21, 715)=frac(315, 715)=${four(ratio(choose(6, 2) * choose(7, 2), choose(13, 4)))}}`,
+    `{m:frac(nCr(6, 2)*nCr(7, 2), nCr(13, 4))=frac(15*21, 715)=frac(315, 715)=${four(ratio(choose(6, 2) * choose(7, 2), choose(13, 4)))}}`,
     `{m:nCr(6, 3)*7=${choose(6, 3) * 7n}}`, `{m:nCr(6, 4)=${choose(6, 4)}}`, `{m:frac(140+15, 715)=frac(155, 715)=${four(ratio(choose(6, 3) * 7n + choose(6, 4), choose(13, 4)))}}`,
   ];
   assert.deepEqual(printed.filter((text) => !page.includes(text)), [], 'every recomputed number is printed on the page');
