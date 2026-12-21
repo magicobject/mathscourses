@@ -5,7 +5,8 @@ import { PAGES } from './support/pages';
 async function activeNavLabel(page: Page): Promise<string> {
   const active = page.locator('nav.mainnav a[aria-current="page"]');
   await expect(active).toHaveCount(1);
-  return (await active.textContent())?.trim() ?? '';
+  // "Parents & Carers" uses a non-breaking space so a phone-width flex menu does not drop it (nav-more in src/pages.config.mjs).
+  return (await active.textContent())?.replace(/\u00a0/g, ' ').trim() ?? '';
 }
 
 test('landing on the site shows the homepage with Home highlighted in the nav', async ({ page }) => {
