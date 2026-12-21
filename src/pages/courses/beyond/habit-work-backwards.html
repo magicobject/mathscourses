@@ -16,6 +16,19 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Beyond A-level Course</a> <span aria-hidden="true">/</span> <span>Work backwards</span></nav>
     {page-facts}
     {/page-facts}
+    <div class="key path-box">
+      <h2>Your path on this page</h2>
+      <ul class="tick">
+        <li><b>Warm-up (2 questions, about 3 minutes).</b> It checks a one-step equation, and a number that is squared and then reduced by 6. If you miss one, the wrong-answer message says where to look.</li>
+        <li><b>Lessons 1 to 3 (about 20 minutes each).</b> Each has a short explanation, worked examples (the last one for you to finish) and a Check set. Lesson 1 is chains of operations, lesson 2 is games, and lesson 3 is algebra with a check; lesson 3 uses the idea from lesson 1, and lesson 2 stands alone.</li>
+        <li><b>Flip it, Spot the mistake and Mixed review (about 20 minutes).</b> These turn the idea round and test whether it has stuck.</li>
+        <li><b>Exam style (about 15 minutes).</b> Two short questions in the style of a mark scheme: write your answer on paper first.</li>
+        <li><b>From drill to exam (about 10 minutes).</b> Why the examples are small, and a full worked question at the level of the real test.</li>
+      </ul>
+      <p><b>Time:</b> 108 minutes in all (3 for the warm-up, 20 for each of 3 lessons, 20 for the Flip it, Spot the mistake and Mixed review, 15 for Exam style and 10 for From drill to exam). It is built to be done in short sittings; the page remembers which questions you have answered.</p>
+      <p><b>If you already know it:</b> If both are right, read the key idea of lesson 1 and do its Check set at a quick pace. Do not skip lesson 3: squaring creates extra solutions, so working backwards must always be followed by a check forwards.</p>
+      <p><b>Leave with this one habit:</b> When you have worked backwards to an answer, check it forwards through the original question.</p>
+    </div>
   </div>
 </section>
 
@@ -461,6 +474,30 @@
   </div>
 </section>
 
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>From drill to exam</h2>
+    <h3>Why the examples on this page are small</h3>
+    <p>The chains on this page have two or three steps and the games have small piles. That is deliberate: the habit is a way of thinking (start from the end and ask what came before) and it shows up best when you can hold the whole chain in your head.</p>
+    <h3>What the real question looks like</h3>
+    <p>A real question disguises the chain: the operations are functions you have to compose, there are several branches at each step (a square has two possible inputs), and some branches turn out to be impossible. The chain is longer, and you decide how to organise the backwards work yourself.</p>
+    <div class="worked">
+      <h3>Worked example: undo a function twice</h3>
+      <p>This one is shown with its full solution, not asked. Read the question, cover the steps and try it for a few minutes, then compare.</p>
+      <p>The function {m:g} is given by {m:g(x)=x^2-2x}. Find the sum of the squares of all the real solutions of {m:g(g(x))=8}.</p>
+      <ol class="steps">
+        <li>Work backwards from the end. Let {m:y=g(x)}, so the equation is {m:g(y)=8}. Then {m:y^2-2y-8=0}, which is {m:(y-4)(y+2)=0}, so {m:y=4} or {m:y=-2}.</li>
+        <li>Undo the inner step. {m:g(x)=4} gives {m:x^2-2x-4=0}, with discriminant {m:4+16=20}, which is positive, so {m:x=1+sqrt(5)} or {m:1-sqrt(5)}. {m:g(x)=-2} gives {m:x^2-2x+2=0}, with discriminant {m:4-8=-4}, which is negative, so there is no real solution. One branch has died.</li>
+        <li>The real solutions are {m:1+sqrt(5)} and {m:1-sqrt(5)}. Their squares are {m:6+2 sqrt(5)} and {m:6-2 sqrt(5)}, which add to 12.</li>
+        <li>Check forwards: {m:g(1+sqrt(5))=(6+2 sqrt(5))-2-2 sqrt(5)=4}, and {m:g(4)=16-8=8}.</li>
+      </ol>
+      <p>The answer is 12.</p>
+    </div>
+    <h3>Scaling up from the drill</h3>
+    <p>To scale up, write the chain of operations as a list, undo it one link at a time, and at every link record all the possibilities and which ones survive (as step 2 does). The drill gives you the single-path version; the exam gives you the branching version, and the check forwards is what keeps the branches honest.</p>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>
@@ -474,6 +511,7 @@
     </ul>
     <p class="muted">Come back in a week and tick again, without looking.</p>
     {unlocks}
+    <p><b>Next:</b> <a href="habit-symmetry.html">Use symmetry and what stays the same</a>. <b>Back:</b> <a href="habit-draw.html">Draw it</a>.</p>
     <p><a class="btn btn-navy" href="index.html#pyramid">Back to the map</a></p>
   </div>
 </section>

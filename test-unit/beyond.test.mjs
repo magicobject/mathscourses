@@ -68,8 +68,8 @@ test('the TMUA track starts with the logic chapters (stage E0 gap 1): the langua
   assert.ok(part3.includes('logic-necessary-sufficient') && part3.includes('logic-quantifiers') && part3.includes('logic-judging-proofs'));
 });
 
-test('the hub pages are the home page and the glossary, indexable since the links stage, with general titles', () => {
-  assert.deepEqual(BEYOND_PAGES.map((p) => p.slug), ['courses/beyond/index', 'courses/beyond/glossary']);
+test('the hub pages are the home page, the route page and the glossary, indexable since the links stage, with general titles', () => {
+  assert.deepEqual(BEYOND_PAGES.map((p) => p.slug), ['courses/beyond/index', 'courses/beyond/how-to-use', 'courses/beyond/glossary']);
   for (const page of BEYOND_PAGES) {
     assert.equal(page.robots, undefined, `${page.slug} is indexable since the links stage`);
     assert.doesNotMatch(`${page.title} ${page.description}`, /\b(STEP|TMUA|MAT|Oxford|Cambridge|Imperial|Warwick|Durham|LSE)\b/, `${page.slug}: general titles name no test or university`);
@@ -78,7 +78,7 @@ test('the hub pages are the home page and the glossary, indexable since the link
 
 test('every page file, glossary file and extras file is named after a topic, and every glossary entry has a known strand', () => {
   const pageIds = idsIn(join(root, 'src/pages/courses/beyond')).concat(readdirSync(join(root, 'src/pages/courses/beyond')).filter((f) => f.endsWith('.html')).map((f) => f.replace(/\.html$/, '')));
-  checkEveryPageHasATopic([...new Set(pageIds)].filter((id) => id), TOPICS.map((t) => t.id), ['index', 'glossary'], BEYOND);
+  checkEveryPageHasATopic([...new Set(pageIds)].filter((id) => id), TOPICS.map((t) => t.id), ['index', 'how-to-use', 'glossary'], BEYOND);
   checkEveryExtrasFileHasATopic(idsIn(join(root, 'src/book/beyond/topics')), TOPICS.map((t) => t.id), BEYOND);
   for (const { topicId } of GLOSSARY_BY_TOPIC) assert.ok(TOPICS.some((t) => t.id === topicId), `glossary/${topicId}.mjs is not a topic`);
   for (const entry of GLOSSARY) assert.ok(entry.strand in STRANDS, `${entry.id} has unknown strand ${entry.strand}`);

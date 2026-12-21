@@ -22,6 +22,9 @@ const BIG_IDEAS_PAGE_SETTINGS = [BIG_IDEAS_HUB, ...BIG_IDEAS_PAGES].map((page) =
   active: 'big-ideas/',
   base: '../',
   canonicalPath: page.id === BIG_IDEAS_HUB.id ? `${BIG_IDEAS_FOLDER}/` : `${BIG_IDEAS_FOLDER}/${page.id}.html`,
+  // A page with an interactive piece lists its own stylesheet and module in the strand's page list (pages.mjs).
+  ...(page.extraCss ? { extraCss: page.extraCss } : {}),
+  ...(page.extraModuleScripts ? { extraModuleScripts: page.extraModuleScripts } : {}),
 }));
 
 export const PAGES = [

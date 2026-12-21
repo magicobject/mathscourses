@@ -66,7 +66,7 @@ test.describe('the Beyond A-level book: structure and privacy', () => {
   });
 
   test('every topic in the data is either a built page or planned, and the built pages are exactly the files', () => {
-    const built = existsSync(BOOK_FOLDER) ? readdirSync(BOOK_FOLDER).filter((f) => f.endsWith('.html') && f !== 'index.html' && f !== 'glossary.html').map((f) => f.replace(/\.html$/, '')) : [];
+    const built = existsSync(BOOK_FOLDER) ? readdirSync(BOOK_FOLDER).filter((f) => f.endsWith('.html') && f !== 'index.html' && f !== 'how-to-use.html' && f !== 'glossary.html').map((f) => f.replace(/\.html$/, '')) : [];
     const ids = new Set(BEYOND_TOPIC_DATA.map((t) => t.id));
     for (const id of built) expect(ids.has(id), `${id}.html has no topic`).toBe(true);
     expect(built.sort()).toEqual(BEYOND_TOPICS.map((t) => t.path.replace(BEYOND_BOOK_PATH, '').replace(/\.html$/, '')).sort());
@@ -76,6 +76,18 @@ test.describe('the Beyond A-level book: structure and privacy', () => {
     await page.goto(BEYOND_BOOK_PATH);
     await expect(page.locator('#part-1')).toBeVisible();
     await expect(page.locator('#pyramid')).toBeVisible();
+    expect(await violations(page)).toEqual([]);
+  });
+  test('the route page has the start-here path, the routes and the explanations, with no axe violations at desktop and phone widths', async ({ page }) => {
+    await page.goto(`${BEYOND_BOOK_PATH}how-to-use.html`);
+    for (const id of ['routes', 'route-tmua', 'route-step', 'route-both', 'why-small', 'before-after', 'how-pages-work', 'part-1', 'part-4']) await expect(page.locator(`#${id}`), id).toHaveCount(1);
+    await expect(page.locator('main.book')).not.toContainText('{');
+    expect(await violations(page)).toEqual([]);
+    await page.setViewportSize({ width: 320, height: 800 });
+    expect(await violations(page)).toEqual([]);
+    await page.goto(BEYOND_BOOK_PATH);
+    await expect(page.locator('#start-here a[href="how-to-use.html"]').first()).toBeVisible();
+    await expect(page.locator('#start-here .route-path li')).toHaveCount(4);
     expect(await violations(page)).toEqual([]);
   });
 });
