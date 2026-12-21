@@ -1,0 +1,61 @@
+<section class="hero" style="padding:56px 0 48px;">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Big ideas: modelling and chance</span>
+      <h1>Three doors: should you switch?</h1>
+      <p class="lead">A famous puzzle where the obvious answer is wrong, and a list of every possible case shows what is really going on. Ages 10 and up.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap" style="max-width:780px;">
+    <p><a href="./">&larr; All the big ideas</a></p>
+
+    <h2>1. The game</h2>
+    <p>You are on a game show with <b>three doors</b>. Behind one door is a car, and behind each of the other two is a goat. The car is equally likely to be behind any door. You pick a door, say door 1.</p>
+    <p>The host knows where the car is. The host <b>always</b> opens one of the two doors you did not pick, always one with a goat behind it, and then offers you a choice: <b>stay</b> with your door or <b>switch</b> to the other closed door.</p>
+    <p>Before you read on, make a guess. Is it better to stay, better to switch, or does it make no difference? Write your guess down and give a reason.</p>
+
+    <h2>2. Try it</h2>
+    <p>You can play this with three cards: one ace for the car and two other cards for the goats. A friend plays the host: they know where the ace is, put the cards face down, you pick one, and they turn over a non-ace that you did not pick. Play it about twenty times, always staying. Then play another twenty times, always switching. Keep a tally of how often you win.</p>
+    <details class="card">
+      <summary>What you should see</summary>
+      <p>Always switching wins about twice as often as always staying. Not every time, but over many games, switching wins roughly two games in three and staying roughly one game in three. Many people find this surprising. Let us see why it happens.</p>
+    </details>
+
+    <h2>3. Every possible case</h2>
+    <p>You always pick door 1. The car is equally likely to be behind door 1, door 2 or door 3, so there are three equally likely cases. (When the car is behind door 1, either goat door will do for the host, and the result is the same.) For each case, work out which door the host opens, and whether you would win by staying or by switching.</p>
+    <table class="card" style="border-collapse:collapse;">
+      <caption style="text-align:left;font-weight:700;padding-bottom:6px;">The three cases (you picked door 1)</caption>
+      <thead><tr><th scope="col" style="text-align:left;padding:4px 14px 4px 0;">The car is behind</th><th scope="col" style="text-align:left;padding:4px 14px 4px 0;">The host opens</th><th scope="col" style="text-align:left;padding:4px 14px 4px 0;">If you stay</th><th scope="col" style="text-align:left;padding:4px 0;">If you switch</th></tr></thead>
+      <tbody>
+        <tr><td style="padding:4px 14px 4px 0;">Door 1</td><td style="padding:4px 14px 4px 0;">?</td><td style="padding:4px 14px 4px 0;">?</td><td style="padding:4px 0;">?</td></tr>
+        <tr><td style="padding:4px 14px 4px 0;">Door 2</td><td style="padding:4px 14px 4px 0;">?</td><td style="padding:4px 14px 4px 0;">?</td><td style="padding:4px 0;">?</td></tr>
+        <tr><td style="padding:4px 14px 4px 0;">Door 3</td><td style="padding:4px 14px 4px 0;">?</td><td style="padding:4px 14px 4px 0;">?</td><td style="padding:4px 0;">?</td></tr>
+      </tbody>
+    </table>
+    <details class="card">
+      <summary>Check my table</summary>
+      <p><b>Car behind door 1:</b> the host can open door 2 or door 3 (either has a goat). Staying wins and switching loses.</p>
+      <p><b>Car behind door 2:</b> the host must open door 3, because door 2 has the car and door 1 is yours. Staying loses and switching wins.</p>
+      <p><b>Car behind door 3:</b> the host must open door 2. Staying loses and switching wins.</p>
+      <p>Staying wins in 1 case out of 3. Switching wins in 2 cases out of 3. The <b>probability</b> of winning is 1 out of 3 if you stay and 2 out of 3 if you switch.</p>
+    </details>
+    <p>Here is the key idea. Your first pick has a 1 out of 3 chance of being right, and opening a goat door does not change that, because the host's choice never depends on whether your door is the right one. The other two doors together had a 2 out of 3 chance from the start. The host has now shown that one of them is a goat, so that whole 2 out of 3 belongs to the one door left.</p>
+
+    <h2>4. Predict, then check</h2>
+    <p>Now suppose there are <b>100 doors</b>, with one car. You pick door 1. The host, who knows where the car is, opens <b>98</b> of the other doors, all with goats, and leaves one other door closed. <em>Before</em> you work anything out, predict: should you stay or switch, and what is the chance that switching wins?</p>
+    <details class="card">
+      <summary>Check my prediction</summary>
+      <p>Your first pick is right with a chance of only 1 out of 100. So the car is behind one of the other 99 doors with a chance of 99 out of 100, and the host has now shown you that 98 of them are empty. All of that 99 out of 100 chance sits on the one door left. Switching wins 99 times in 100.</p>
+    </details>
+
+    <h2>5. Where next?</h2>
+    <ul>
+      <li><b>Try your own:</b> change the rules. Suppose the host does <em>not</em> know where the car is and opens a door at random, and it just happens to show a goat. Would it still be better to switch? Think about which cases from the table are still possible. (The answer is different, which is why the host&rsquo;s knowledge matters.)</li>
+      <li><b>Think about it:</b> why does the puzzle feel so wrong at first? What does your gut say, and what does the list of all the cases say?</li>
+    </ul>
+    <p>Listing every case and counting is the basic method of <a href="../courses/ks3/y7-probability-intro.html">probability</a>. The <a href="two-dice.html">two dice</a> page uses a table of all the rolls in the same way, and the <a href="../courses/gcse/conditional-probability.html">GCSE conditional probability topic</a> studies puzzles like this one.</p>
+  </div>
+</section>
