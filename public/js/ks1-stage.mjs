@@ -87,6 +87,7 @@ export function initStage(doc, storage) {
   let plain = false;
   try { plain = storage.getItem(PLAIN_KEY) === 'on'; } catch { /* ignore */ }
 
+  const contentsLinks = [...main.querySelectorAll('.ks1-contents a')];
   const finishedSteps = new Set();
   const render = (moveFocus) => {
     main.classList.toggle('ks1-stage-on', !plain);
@@ -102,6 +103,7 @@ export function initStage(doc, storage) {
       star.querySelector('span').textContent = `${steps[index].dataset.stepLabel}: ${STATE_WORDS[states[index]]}${index === current && states[index] === 'done' ? ', you are here' : ''}`;
       if (index === current) star.setAttribute('aria-current', 'step'); else star.removeAttribute('aria-current');
     });
+    contentsLinks.forEach((link, index) => { if (index === current && !plain) link.setAttribute('aria-current', 'step'); else link.removeAttribute('aria-current'); });
     back.disabled = current === 0;
     next.disabled = current === steps.length - 1;
     nav.hidden = plain;
@@ -116,6 +118,12 @@ export function initStage(doc, storage) {
     }
   };
   const go = (index) => { current = clampStep(index, steps.length); saveStep(storage, pageId, current); render(true); };
+  // "On this page": a tap on a part goes to that step (the other steps are hidden, so the link's own jump would find nothing).
+  contentsLinks.forEach((link, index) => link.addEventListener('click', (event) => {
+    if (plain) return; // the whole page is on show: the link scrolls as usual
+    event.preventDefault();
+    go(index);
+  }));
   back.addEventListener('click', () => go(current - 1));
   next.addEventListener('click', () => go(current + 1));
   plainSwitch.addEventListener('click', () => {

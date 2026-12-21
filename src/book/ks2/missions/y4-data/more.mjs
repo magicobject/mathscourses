@@ -9,7 +9,7 @@ export const MORE = {
   ],
   everyday: [
     { where: `News`, note: `Newspapers and websites use bar charts to show how numbers compare, such as the number of visitors to different places.` },
-    { where: `Health`, note: `A time graph can show how a baby&rsquo;s weight changes from month to month.` },
+    { where: `Weather`, note: `A time graph can show how the temperature outside changes through a day.` },
   ],
   puzzle: {
     q: `<p>A shop shows its sales in a bar chart. The scale up the side does not start at 0. It starts at 80, and the bars are drawn up from the 80 line. One bar reaches 90 and another bar reaches 100. How tall does each bar look, measured up from the 80 line? How many times as tall does the 100 bar look compared with the 90 bar? Is that a fair picture of the sales?</p>`,
