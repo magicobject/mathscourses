@@ -219,3 +219,26 @@ test('gym-sketching: 2^x = x^2 has exactly three real solutions', () => {
   // the corrected key-idea line
   assert.match(page('gym-sketching'), /with \{m:a>1\} squashes the graph/);
 });
+
+test('the Time line of every path box is the sum of the minutes listed for its parts', () => {
+  for (const id of IDS) {
+    const s = page(id);
+    const m = /<b>Time:<\/b> (\d+) minutes in all \(3 for the warm-up, (\d+) for each of 3 lessons, (\d+) for the Flip it, Spot the mistake and Mixed review, 15 for Exam style and 10 for From drill to exam\)/.exec(s);
+    assert.ok(m, `${id}: Time line has the expected shape`);
+    const [total, lesson, flip] = [Number(m[1]), Number(m[2]), Number(m[3])];
+    assert.equal(total, 3 + 3 * lesson + flip + 15 + 10, `${id}: total is the sum of the parts`);
+    assert.ok(s.includes(`<b>Lessons 1 to 3 (about ${lesson} minutes each).</b>`), `${id}: the lessons bullet says ${lesson}`);
+    assert.ok(s.includes(`(about ${flip} minutes).</b> These turn the idea round`), `${id}: the review bullet says ${flip}`);
+  }
+});
+
+test('the 2^x = x^2 argument for positive x: h(x) = x ln 2 - 2 ln x falls then rises, with zeros at 2 and 4', () => {
+  const h = (x) => x * Math.LN2 - 2 * Math.log(x);
+  assert.ok(near(h(2), 0) && near(h(4), 0));
+  const turn = 2 / Math.LN2;
+  assert.ok(turn > 2 && turn < 4);
+  for (let x = 0.01; x < turn - 0.01; x += 0.01) assert.ok(h(x) > h(x + 0.01), 'falling before the turning point');
+  for (let x = turn + 0.01; x < 60; x += 0.01) assert.ok(h(x) < h(x + 0.01), 'rising after it');
+  for (let x = -60; x < -0.01; x += 0.01) assert.ok(2 ** (x + 0.01) - (x + 0.01) ** 2 > 2 ** x - x * x, 'increasing for negative x');
+  assert.equal(2 ** 1, 2); assert.equal(1 ** 2, 1); assert.equal(2 ** 5, 32); assert.equal(5 * 5, 25);
+});
