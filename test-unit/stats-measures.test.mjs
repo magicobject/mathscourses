@@ -505,7 +505,7 @@ test('every histogram description names exactly the tallest bars', () => {
 
 test('the interpolation recap uses the book\'s letters and links the page that teaches it', () => {
   assert.ok(SOURCE.includes('<a href="single-variable.html">Diagrams for one variable</a>: find the class'));
-  assert.ok(SOURCE.includes('{m:L+frac("position"-b, f)*w}'));
+  assert.ok(SOURCE.includes('{m:L+frac("position"-b, f)w}'));
   assert.ok(!/This is called <b>linear interpolation<\/b>/.test(SOURCE), 'interpolation is recapped, not taught again');
 });
 

@@ -16,7 +16,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">A-level Statistics</a> <span aria-hidden="true">/</span> <span>Modelling with probability</span></nav>
     {roadmap}
     {prereqs}
-    <div class="key"><p>This page builds on two pages in this course. From <a href="probability-laws.html">Exclusive and independent events</a> it uses independent and mutually exclusive events, the multiplication rule {m:P(A intersect B)=P(A)*P(B)} for independent events, and &ldquo;at least one&rdquo;. From <a href="conditional.html">Conditional probability</a> it uses {m:P(B given A)} (&ldquo;the probability of {m:B} given {m:A}&rdquo;), the general multiplication rule {m:P(A intersect B)=P(A)*P(B given A)}, which holds for any two events, and the conditional test for independence. It also uses relative frequency and expected numbers from GCSE <a href="../gcse/probability-basics.html">Probability basics</a>. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p>This page builds on two pages in this course. From <a href="probability-laws.html">Exclusive and independent events</a> it uses independent and mutually exclusive events, the multiplication rule {m:P(A intersect B)=P(A)P(B)} for independent events, and &ldquo;at least one&rdquo;. From <a href="conditional.html">Conditional probability</a> it uses {m:P(B given A)} (&ldquo;the probability of {m:B} given {m:A}&rdquo;), the general multiplication rule {m:P(A intersect B)=P(A)P(B given A)}, which holds for any two events, and the conditional test for independence. It also uses relative frequency and expected numbers from GCSE <a href="../gcse/probability-basics.html">Probability basics</a>. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-building-a-probability-model">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
     <p><b>Which exam boards need this?</b> Every board: AQA, Edexcel, OCR A and OCR MEI. It is Year 2 content. Check your own board&rsquo;s specification.</p>
     <p><b>Calculator.</b> No special functions are needed on this page. The calculator on this page is enough for the products and divisions. Keep the full value of each step, and round only the final answer.</p>
@@ -54,7 +54,7 @@
         <li data-why="Both events can happen, but that rules out mutual exclusion, not independence. Work out P(A given B).">Yes: the overlap is not 0</li>
       </ul>
       <ol class="ladder"><li>Work out {m:P(A given B)=frac(P(A intersect B), P(B))}.</li><li>Independent events have {m:P(A given B)=P(A)}.</li></ol>
-      <div class="solution"><p>{m:P(A given B)=frac(0.21, 0.6)=0.35}, but {m:P(A)=0.3}. So knowing {m:B} changes the probability of {m:A}: not independent. Check: {m:P(A)*P(B)=0.18}, not 0.21.</p></div>
+      <div class="solution"><p>{m:P(A given B)=frac(0.21, 0.6)=0.35}, but {m:P(A)=0.3}. So knowing {m:B} changes the probability of {m:A}: not independent. Check: {m:P(A)P(B)=0.18}, not 0.21.</p></div>
     </div>
     <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
     <div class="q" data-answers="54" data-mode="value">
@@ -67,7 +67,7 @@
     </div>
     <div class="q" data-answers="0.27" data-mode="value">
       <p class="qtext">{m:P(A)=0.6} and {m:P(B given A)=0.45}. Find {m:P(A intersect B)}. Give your answer as an exact decimal. Type the number only.</p>
-      <ol class="ladder"><li>The general multiplication rule: {m:P(A intersect B)=P(A)*P(B given A)}.</li><li>Work out {m:0.6*0.45}.</li></ol>
+      <ol class="ladder"><li>The general multiplication rule: {m:P(A intersect B)=P(A)P(B given A)}.</li><li>Work out {m:0.6*0.45}.</li></ol>
       <ul class="wrong">
         <li data-if="1.05">You added. &ldquo;And&rdquo; uses the general multiplication rule.</li>
       </ul>
@@ -190,10 +190,10 @@
     <div class="key">
       <p><b>Key idea:</b> look for the assumptions hidden in a calculation.</p>
       <ul class="tick">
-        <li>Multiplying, {m:P(A intersect B)=P(A)*P(B)}, assumes that {m:A} and {m:B} are <em>independent</em>.</li>
+        <li>Multiplying, {m:P(A intersect B)=P(A)P(B)}, assumes that {m:A} and {m:B} are <em>independent</em>.</li>
         <li>Using the same probability for every trial assumes that the probability is <em>constant</em>: it does not change from trial to trial.</li>
-        <li>The general multiplication rule holds for any two events: {m:P(A intersect B)=P(A)*P(B given A)}. The multiplication rule {m:P(A intersect B)=P(A)*P(B)} is the special case for independent events, where {m:P(B given A)=P(B)}.</li>
-        <li>If {m:A} makes {m:B} more likely, {m:P(B given A)>P(B)}, so the true {m:P(A intersect B)} is more than {m:P(A)*P(B)}: the independent model gives too small an answer for &ldquo;both&rdquo;. If {m:A} makes {m:B} less likely, the independent model gives too large an answer. The next two worked examples show one of each.</li>
+        <li>The general multiplication rule holds for any two events: {m:P(A intersect B)=P(A)P(B given A)}. The multiplication rule {m:P(A intersect B)=P(A)P(B)} is the special case for independent events, where {m:P(B given A)=P(B)}.</li>
+        <li>If {m:A} makes {m:B} more likely, {m:P(B given A)>P(B)}, so the true {m:P(A intersect B)} is more than {m:P(A)P(B)}: the independent model gives too small an answer for &ldquo;both&rdquo;. If {m:A} makes {m:B} less likely, the independent model gives too large an answer. The next two worked examples show one of each.</li>
       </ul>
     </div>
     <div class="worked">
@@ -255,7 +255,7 @@
     </div>
     <div class="q" data-answers="0.14" data-mode="value">
       <p class="qtext">On a flight, P(the flight is delayed) {m:=0.35} and P(the luggage arrives late) {m:=0.2}. An airline&rsquo;s records show that P(luggage late {m:given} flight delayed) {m:=0.4}. Find the probability that the flight is delayed and the luggage arrives late. Give your answer as an exact decimal. Type the number only.</p>
-      <ol class="ladder"><li>The events are linked, so use the general multiplication rule, not {m:P(A)*P(B)}.</li><li>P(delayed and late) {m:=}P(delayed) {m:*} P(late {m:given} delayed).</li></ol>
+      <ol class="ladder"><li>The events are linked, so use the general multiplication rule, not {m:P(A)P(B)}.</li><li>P(delayed and late) {m:=}P(delayed) {m:*} P(late {m:given} delayed).</li></ol>
       <ul class="wrong">
         <li data-if="0.07">That is {m:0.35*0.2}, which assumes the events are independent. The records give the conditional probability: use it.</li>
         <li data-if="0.75">You added. &ldquo;And&rdquo; uses the general multiplication rule.</li>
@@ -383,7 +383,7 @@
     <div class="key">
       <p><b>Key idea:</b> to test a model against data:</p>
       <ul class="tick">
-        <li>work out the <em>expected frequency</em> (the expected number you met at GCSE) of each outcome: {m:n*p} for {m:n} trials and a probability {m:p} from the model;</li>
+        <li>work out the <em>expected frequency</em> (the expected number you met at GCSE) of each outcome: {m:np} for {m:n} trials and a probability {m:p} from the model;</li>
         <li>compare the observed frequencies with the expected ones. Small differences are expected, because results vary by chance;</li>
         <li>a large difference, or a pattern in the differences, suggests that an assumption has failed. Say which one, and improve the model, for example with relative frequencies from the data.</li>
       </ul>
@@ -457,7 +457,7 @@
     </div>
     <div class="q" data-answers="39" data-mode="value">
       <p class="qtext">A model gives the probability that a parcel delivery is late as 0.12. How many of 325 deliveries would the model expect to be late? Give your answer as a whole number.</p>
-      <ol class="ladder"><li>Expected frequency = {m:n*p}.</li><li>Work out {m:325*0.12}.</li></ol>
+      <ol class="ladder"><li>Expected frequency = {m:np}.</li><li>Work out {m:325*0.12}.</li></ol>
       <ul class="wrong">
         <li data-if="2708.3;2708.33;2708">You divided 325 by 0.12. Multiply the number of deliveries by the probability.</li>
       </ul>
@@ -471,7 +471,7 @@
     <h2>Flip it: from data back to the model</h2>
     <p>So far a model has given predictions, and you have compared them with data. Now turn it round: start from the data, and find the probability the model should use, or the conditional probability that the data point to.</p>
     <div class="flip-grid">
-      <div class="flip-side"><h3>Forwards</h3><p>From the model to the data: a probability {m:p} gives an expected frequency {m:n*p}, and independence gives {m:P(A intersect B)=P(A)*P(B)}.</p></div>
+      <div class="flip-side"><h3>Forwards</h3><p>From the model to the data: a probability {m:p} gives an expected frequency {m:np}, and independence gives {m:P(A intersect B)=P(A)P(B)}.</p></div>
       <div class="flip-side"><h3>Backwards</h3><p>From the data to the model: a frequency gives a probability, {m:p=frac("frequency", n)}, and an observed {m:P(A intersect B)} gives {m:P(B given A)=frac(P(A intersect B), P(A))}, to compare with {m:P(B)}.</p></div>
     </div>
     <div class="worked">
@@ -493,7 +493,7 @@
     <h2>Check your knowledge: flip it</h2>
     <div class="q" data-answers="0.55" data-mode="value">
       <p class="qtext">A model expects 143 of a shop&rsquo;s 260 customers on a day to pay by card. What probability of paying by card does the model use? Give your answer as an exact decimal. Type the number only.</p>
-      <ol class="ladder"><li>Expected frequency = {m:n*p}, so {m:p=frac("expected frequency", n)}.</li><li>Work out {m:143/260}.</li></ol>
+      <ol class="ladder"><li>Expected frequency = {m:np}, so {m:p=frac("expected frequency", n)}.</li><li>Work out {m:143/260}.</li></ol>
       <ul class="wrong">
         <li data-if="1.82;1.818">You divided the other way round. The expected frequency goes in the numerator.</li>
       </ul>
@@ -572,8 +572,8 @@
         <li data-why="Linked events are exactly when the independent model is wrong, so it has an effect.">Linked events make no difference to P(both have no water)</li>
         <li data-why="It depends on the direction of the link. Here one flat losing water makes the other more likely to lose it, so the independent answer is too small.">She is right: when two events are linked, the independent model always gives too large an answer</li>
       </ul>
-      <ol class="ladder"><li>Is P(second flat has no water {m:given} first has none) more or less than P(second has none)?</li><li>Then compare {m:P(A)*P(B given A)} with {m:P(A)*P(B)}.</li></ol>
-      <div class="solution"><p>P(second flat has no water {m:given} first has none) is more than P(second has none). So {m:P(A)*P(B given A)} is more than {m:P(A)*P(B)}: the real P(both have no water) is larger than the independent model says.</p></div>
+      <ol class="ladder"><li>Is P(second flat has no water {m:given} first has none) more or less than P(second has none)?</li><li>Then compare {m:P(A)P(B given A)} with {m:P(A)P(B)}.</li></ol>
+      <div class="solution"><p>P(second flat has no water {m:given} first has none) is more than P(second has none). So {m:P(A)P(B given A)} is more than {m:P(A)P(B)}: the real P(both have no water) is larger than the independent model says.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Pia says:</b> {m:P(A)=0.4} and {m:P(B)=0.45}, so {m:P(A intersect B)=0.18} for any two events {m:A} and {m:B}. What went wrong?</p>
@@ -583,7 +583,7 @@
         <li data-why="P(A and B) can be anything from 0 up to 0.4 here, depending on how the events are linked. 0.18 is right only for independent events.">Her answer is right for any two events whose probabilities add up to less than 1</li>
       </ul>
       <ol class="ladder"><li>Which rule holds for &ldquo;and&rdquo; for any two events?</li><li>When does {m:P(B given A)} equal {m:P(B)}?</li></ol>
-      <div class="solution"><p>The general multiplication rule {m:P(A intersect B)=P(A)*P(B given A)} holds for any two events. It becomes {m:0.4*0.45} only if {m:P(B given A)=P(B)}, that is, if the events are independent.</p></div>
+      <div class="solution"><p>The general multiplication rule {m:P(A intersect B)=P(A)P(B given A)} holds for any two events. It becomes {m:0.4*0.45} only if {m:P(B given A)=P(B)}, that is, if the events are independent.</p></div>
     </div>
   </div>
 </section>
@@ -811,9 +811,9 @@
   <div class="wrap narrow">
     <h2>Why it works</h2>
     <ul class="tick">
-      <li><b>Why multiplying assumes independence.</b> The general multiplication rule {m:P(A intersect B)=P(A)*P(B given A)} holds for any two events. It turns into the multiplication rule {m:P(A intersect B)=P(A)*P(B)} only when {m:P(B given A)=P(B)}, which is what independent means.</li>
-      <li><b>Why linked events make &ldquo;both&rdquo; more likely.</b> If {m:A} makes {m:B} more likely, {m:P(B given A)>P(B)}. Multiply both sides by {m:P(A)}, which is more than 0: {m:P(A intersect B)>P(A)*P(B)}. So the independent model gives too small an answer. If {m:A} makes {m:B} less likely, both inequalities turn round, and the independent model gives too large an answer.</li>
-      <li><b>Why an expected frequency is {m:n*p}.</b> Over many trials, the event happens in about a proportion {m:p} of them. In {m:n} trials, that is about {m:n*p} times.</li>
+      <li><b>Why multiplying assumes independence.</b> The general multiplication rule {m:P(A intersect B)=P(A)P(B given A)} holds for any two events. It turns into the multiplication rule {m:P(A intersect B)=P(A)P(B)} only when {m:P(B given A)=P(B)}, which is what independent means.</li>
+      <li><b>Why linked events make &ldquo;both&rdquo; more likely.</b> If {m:A} makes {m:B} more likely, {m:P(B given A)>P(B)}. Multiply both sides by {m:P(A)}, which is more than 0: {m:P(A intersect B)>P(A)P(B)}. So the independent model gives too small an answer. If {m:A} makes {m:B} less likely, both inequalities turn round, and the independent model gives too large an answer.</li>
+      <li><b>Why an expected frequency is {m:np}.</b> Over many trials, the event happens in about a proportion {m:p} of them. In {m:n} trials, that is about {m:np} times.</li>
       <li><b>Why more trials usually give a better estimate.</b> In a few trials, one or two unusual results move the relative frequency a long way. In many trials under the same conditions, unusual results make up a smaller share, so the relative frequency settles down.</li>
       <li><b>Why weights work.</b> If a sports centre is open 7 days and each weekend day has 3 times as many visits as each weekday, then out of every {m:5*1+2*3=11} visits, about 6 are at the weekend. Dividing each weight by the total weight makes the probabilities add up to 1.</li>
       <li><b>Why &ldquo;at least one&rdquo; is 1 minus &ldquo;none&rdquo;.</b> Either none of the events happens, or at least one does, and not both. So the two probabilities add up to 1.</li>
