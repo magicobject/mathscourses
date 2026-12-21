@@ -42,8 +42,29 @@ export function renderByAge(pages = BIG_IDEAS_PAGES, bands = AGE_BANDS) {
     .join('\n    ');
 }
 
-/** The hub's source with its tokens filled. A token left over fails the build. */
-export function fillBigIdeasHub(content) {
+/**
+ * The "Keep exploring" block at the foot of a page: the page's own `next` entries in pages.mjs, each a link, the age
+ * guide and one plain sentence on why that page follows. A `next` id that is not a page fails the build.
+ */
+export function renderKeepExploring(pageId, pages = BIG_IDEAS_PAGES) {
+  const page = pages.find((candidate) => candidate.id === pageId);
+  if (!page) throw new Error(`Big Ideas: no page ${pageId}`);
+  const items = (page.next ?? []).map((entry) => {
+    const target = pages.find((candidate) => candidate.id === entry.id);
+    if (!target) throw new Error(`Big Ideas: ${pageId} says next is ${entry.id}, which is not a page`);
+    return `<li><a href="${target.id}.html"><b>${target.title.replace(/ \| Maths Courses$/, '')}</b></a> (ages ${target.ages}). ${entry.why}</li>`;
+  });
+  if (!items.length) throw new Error(`Big Ideas: ${pageId} has no next pages`);
+  return `<h3>Keep exploring</h3>\n    <ul>\n      ${items.join('\n      ')}\n    </ul>`;
+}
+
+/** The source of a strand page with its tokens filled: the hub's map and age list, or a page's "Keep exploring" block. */
+export function fillBigIdeasHub(content, slug = 'big-ideas/index') {
+  if (slug !== 'big-ideas/index') {
+    const filled = content.replace('{big-ideas-next}', () => renderKeepExploring(slug.replace(/^big-ideas\//, '')));
+    if (filled.includes('{big-ideas-next}')) throw new Error(`Big Ideas ${slug}: {big-ideas-next} was not filled`);
+    return filled;
+  }
   const filled = content.replace('{big-ideas-map}', () => renderIdeaMap()).replace('{big-ideas-by-age}', () => renderByAge());
   for (const token of TOKENS) if (filled.includes(token)) throw new Error(`Big Ideas hub: ${token} was not filled`);
   return filled;

@@ -1,212 +1,205 @@
 // Checks for the Beyond A-level "Necessary and sufficient" page (src/pages/courses/beyond/logic-necessary-sufficient.html)
 // that a general test cannot make:
-//  - every typed answer key, every wrong-answer value and every faded blank is worked out again HERE, by testing each
-//    direction of every implication over a range of integers or a grid of reals;
-//  - every wrong-answer value is a named slip this file computes, and is not also the key;
-//  - every typed question on the page is covered by a case below (a new question fails until it is added);
-//  - the numbers printed in worked examples and solutions are recomputed;
-//  - a mark scheme has as many marks as its question, and ends on the key;
-//  - every multiple-choice question has exactly one right option and a reason for each wrong one.
+//  - every multiple-choice question is listed below with its right option, and each condition is classified HERE as
+//    sufficient, necessary, both or neither by running it over whole numbers in a range or a grid of real numbers;
+//  - for a question asking for "the" necessary (or sufficient, or both) option, every option is classified, so a
+//    second right option fails the test;
+//  - the numbers in the worked examples and faded examples are recomputed;
+//  - the page has the parts every logic page needs.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import {
+  readBeyondPage, checkCases, checkEveryQuestion, checkExamStyle, checkLogicPageParts,
+  range, isEven, isMultipleOf, REAL_GRID,
+} from './support/beyond-logic-checks.mjs';
 
-const SOURCE = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'beyond', 'logic-necessary-sufficient.html'), 'utf8');
-const plain = (html) => html.replace(/<[^>]+>/g, ' ').replace(/\{md?:[^{}]*\}/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').trim();
-const questions = SOURCE.split(/(?=<div class="q[" ])/).slice(1).map((block) => {
-  const opening = block.slice(0, block.indexOf('>') + 1);
-  const raw = /<p class="qtext">([\s\S]*?)<\/p>/.exec(block)?.[1] ?? '';
-  return {
-    block,
-    raw,
-    text: plain(raw),
-    answers: /data-answers="([^"]*)"/.exec(opening)?.[1],
-    type: /data-type="([^"]*)"/.exec(opening)?.[1],
-    marks: Number(/data-marks="(\d+)"/.exec(opening)?.[1] ?? 0),
-    wrong: [...block.matchAll(/<li data-if="([^"]*)"/g)].flatMap((m) => m[1].split(';')),
-  };
-});
+const SOURCE = readBeyondPage('logic-necessary-sufficient');
+const WHOLE = range(1, 2000);
+const FINE_GRID = range(-4000, 4000).map((i) => i / 400); // -10 to 10 in steps of 0.0025
+const BOTH = 'necessary and sufficient';
+const SUFFICIENT = 'sufficient but not necessary';
+const NECESSARY = 'necessary but not sufficient';
+const NEITHER = 'neither necessary nor sufficient';
 
-const near = (a, b) => Math.abs(a - b) < 1e-9;
-const range = (low, high) => Array.from({ length: high - low + 1 }, (_, i) => low + i);
-const imp = (p, q) => !p || q;
-const even = (n) => n % 2 === 0;
-const mult = (k) => (n) => n % k === 0;
-const isPrime = (n) => n > 1 && range(2, n - 1).every((d) => n % d !== 0);
-const REALS = Array.from({ length: 1601 }, (_, i) => -20 + i / 40);
-// code: 1 = P sufficient only, 2 = P necessary only, 3 = both, 4 = neither
-const code = (domain, p, q) => {
-  const sufficient = domain.every((v) => imp(p(v), q(v)));
-  const necessary = domain.every((v) => imp(q(v), p(v)));
-  return sufficient && necessary ? 3 : sufficient ? 1 : necessary ? 2 : 4;
-};
-const countOf = (domain, holds) => domain.filter(holds).length;
-// k from 1 to kMax such that "multiple of k" is necessary / sufficient for "multiple of m", tested over n up to 400
-const NS = range(1, 400);
-const multNecessary = (m, kMax) => countOf(range(1, kMax), (k) => NS.every((n) => imp(mult(m)(n), mult(k)(n))));
-const multSufficient = (m, kMax) => countOf(range(1, kMax), (k) => NS.every((n) => imp(mult(k)(n), mult(m)(n))));
-// x > k sufficient / necessary for x > m, tested over a grid of reals
-const gtSufficient = (m, kMax) => countOf(range(1, kMax), (k) => REALS.concat(range(21, 60)).every((x) => imp(x > k, x > m)));
-const gtNecessary = (m, kMax) => countOf(range(1, kMax), (k) => REALS.concat(range(21, 60)).every((x) => imp(x > m, x > k)));
-// real solutions of g(x) = 0 by sign changes and exact zeros on a fine grid
-const FINE = Array.from({ length: 20001 }, (_, i) => -10 + i / 1000);
-const solutionsOf = (equals) => {
-  let n = 0; let previous = null;
-  for (const x of FINE) {
-    const v = equals(x);
-    if (Number.isNaN(v)) { previous = null; continue; }
-    if (Math.abs(v) < 1e-9) { n += 1; previous = 0; continue; }
-    if (previous !== null && previous !== 0 && Math.sign(previous) !== Math.sign(v)) n += 1;
-    previous = v;
-  }
-  return n;
-};
+/** How condition C relates to statement S over the cases in the domain. */
+function classify(domain, condition, statement) {
+  const isSufficient = domain.every((value) => !condition(value) || statement(value));
+  const isNecessary = domain.every((value) => !statement(value) || condition(value));
+  if (isSufficient && isNecessary) return BOTH;
+  if (isSufficient) return SUFFICIENT;
+  if (isNecessary) return NECESSARY;
+  return NEITHER;
+}
+/** Classifies a list of options, returning the indexes of those with the wanted relation. */
+const optionsThatAre = (domain, statement, conditions, wanted) => conditions.map((c) => classify(domain, c, statement)).flatMap((kind, index) => (kind === wanted ? [index] : []));
+
+const isIncreasing = (f) => FINE_GRID.slice(1).every((x, i) => f(FINE_GRID[i]) < f(x));
+const PAIRS = range(1, 40).flatMap((m) => range(1, 40).map((n) => [m, n]));
 
 const CASES = [
-  { raw: 'a multiple of 6 then {m:n} is even', key: countOf(range(1, 12), (n) => mult(6)(n) && !even(n)), slips: [countOf(range(1, 12), mult(6))] },
-  { raw: 'even then {m:n} is a multiple of 4', key: countOf(range(1, 12), (n) => even(n) && !mult(4)(n)), slips: [countOf(range(1, 12), even)] },
-  { raw: 'P: {m:n} is a multiple of 10', key: code(range(1, 30), mult(10), mult(5)), slips: [2, 3] },
-  { raw: 'P: {m:n^2} is even', key: code(range(1, 30), (n) => even(n * n), mult(4)), slips: [1, 4] },
-  { raw: '{m:x^2-5x+6=0}. Q', key: code(REALS, (x) => near(x * x - 5 * x + 6, 0), (x) => x === 2 || x === 3), slips: [1, 2] },
-  { raw: 'P: {m:n} is a multiple of 4', key: code(range(1, 30), mult(4), mult(6)), slips: [1, 2] },
-  { raw: 'a necessary condition for &ldquo;{m:n} is a multiple of 12', key: multNecessary(12, 20), slips: [multSufficient(12, 20), 12] },
-  { raw: 'a sufficient condition for &ldquo;{m:n} is a multiple of 6', key: multSufficient(6, 30), slips: [multNecessary(6, 30), 1] },
-  { raw: '{m:x>10}', key: gtSufficient(10, 20), slips: [10] },
-  { raw: '{m:x>9}', key: gtNecessary(9, 20), slips: [8, gtSufficient(9, 20)] },
-  { raw: 'sqrt(2x+3)=x', key: solutionsOf((x) => (2 * x + 3 >= 0 ? Math.sqrt(2 * x + 3) - x : NaN)), slips: [2] },
-  { raw: 'abs(x-2)=abs(2x-1)', key: solutionsOf((x) => Math.abs(x - 2) - Math.abs(2 * x - 1)), slips: [1] },
-  { raw: 'sqrt(x-3)=x', key: solutionsOf((x) => (x - 3 >= 0 ? Math.sqrt(x - 3) - x : NaN)), slips: [2, 1] },
-  { raw: 'x^2=2x', key: solutionsOf((x) => x * x - 2 * x), slips: [1] },
-  { raw: 'sufficient for &ldquo;{m:n} is a multiple of 15', key: range(1, 60).filter((k) => NS.every((n) => imp(mult(15)(n), mult(k)(n))) && NS.every((n) => imp(mult(k)(n), mult(15)(n))))[0], slips: [30, 5] },
-  { raw: 'P: {m:n} is odd. Q: {m:n} is prime', key: code(range(3, 30), (n) => !even(n), isPrime), slips: [1, 3] },
-  { raw: '{m:x^2<9}', key: code(REALS, (x) => x * x < 9, (x) => x > -3 && x < 3), slips: [1, 4] },
-  { raw: '{m:x>8}', key: gtNecessary(8, 15), slips: [7, 9] },
-  { raw: '{m:x^2=x}. Q', key: code(REALS, (x) => near(x * x, x), (x) => x === 1), slips: [1, 3] },
-  { raw: 'a sufficient condition for &ldquo;{m:n} is a multiple of 9', key: multSufficient(9, 40), slips: [3, 1] },
-  { raw: '{m:x^3=x}', key: solutionsOf((x) => x ** 3 - x), slips: [2] },
-  { raw: '{m:x>12}', key: gtNecessary(12, 20), slips: [11, 20] },
+  { raw: 'Which sentence says the same as &ldquo;Q is necessary for P', correct: 'If P then Q' },
+  { raw: 'is a multiple of 3&rdquo; is &hellip; for', correct: NECESSARY,
+    check: () => assert.equal(classify(WHOLE, isMultipleOf(3), isMultipleOf(6)), NECESSARY) },
+  { raw: '&ldquo;{m:x>0}&rdquo; is &hellip; for &ldquo;{m:x^3>0}', correct: BOTH,
+    check: () => assert.equal(classify(REAL_GRID, (x) => x > 0, (x) => x ** 3 > 0), BOTH) },
+  { raw: '&ldquo;{m:x>1}&rdquo; is &hellip; for &ldquo;{m:x^2>2}', correct: NEITHER,
+    check: () => { assert.equal(classify(REAL_GRID, (x) => x > 1, (x) => x * x > 2), NEITHER); assert.ok(1.1 ** 2 < 2); } },
+  { raw: '&ldquo;{m:f\'(a)=0}&rdquo; is &hellip; for', correct: NECESSARY,
+    check: () => {
+      // f(x) = x^3: f'(0) = 0, but f is increasing through 0, so 0 is not a local maximum or minimum.
+      const cube = (x) => x ** 3;
+      assert.equal(3 * 0 ** 2, 0);
+      assert.ok(cube(-0.001) < cube(0) && cube(0) < cube(0.001));
+    } },
+  { raw: 'sufficient condition for {m:x^2<1}', correct: '0<x<1',
+    check: () => {
+      const conditions = [(x) => x > 0 && x < 1, (x) => x < 1, (x) => x > -1, (x) => Math.abs(x) <= 1, (x) => x * x < 2];
+      const sufficient = conditions.map((c) => FINE_GRID.every((x) => !c(x) || x * x < 1));
+      assert.deepEqual(sufficient, [true, false, false, false, false]);
+    } },
+  { raw: 'necessary but not sufficient for &ldquo;{m:n} is a multiple of 18', correct: 'n is a multiple of 6',
+    check: () => {
+      const conditions = [isMultipleOf(6), isMultipleOf(36), (n) => n % 2 === 0 && n % 9 === 0, isMultipleOf(12), (n) => !isEven(n)];
+      assert.deepEqual(conditions.map((c) => classify(WHOLE, c, isMultipleOf(18))), [NECESSARY, SUFFICIENT, BOTH, NEITHER, NEITHER]);
+    } },
+  { raw: 'two different real roots?', correct: 'b^2>4',
+    check: () => {
+      const twoRoots = (b) => b * b - 4 > 0;
+      const conditions = [(b) => b * b > 4, (b) => b > 2, (b) => b !== 0, (b) => b * b >= 4, (b) => Math.abs(b) > 1];
+      assert.deepEqual(optionsThatAre(FINE_GRID, twoRoots, conditions, BOTH), [0]);
+      assert.equal(classify(FINE_GRID, conditions[3], twoRoots), NECESSARY); // b = 2 gives a repeated root
+    } },
+  { raw: 'Kim solves', correct: 'x=7 is a solution, but the solution x=0 has been lost',
+    check: () => { assert.deepEqual(range(-20, 20).filter((x) => x * (x - 5) === 2 * x), [0, 7]); } },
+  { raw: 'which step goes both ways', correct: 'From x+3=7 to x=4',
+    check: () => {
+      const steps = [[(x) => x + 3 === 7, (x) => x === 4], [(x) => x === 2, (x) => x * x === 4], [(x) => x * x === x, (x) => x === 1], [(x) => Math.abs(x) === 3, (x) => x === 3], [(x) => 2 * x === x, () => false]];
+      const both = steps.map(([before, after]) => range(-20, 20).every((x) => before(x) === after(x)));
+      assert.deepEqual(both, [true, false, false, false, false]);
+    } },
+  { raw: 'which step can add a value that is not a solution', correct: 'Multiplying both sides by x-3',
+    check: () => { assert.equal((3 - 1) * (3 - 3), 2 * (3 - 3)); } },
+  { raw: 'Every rhombus is a parallelogram', correct: 'Being a parallelogram is necessary but not sufficient for being a rhombus' },
+  { raw: 'A implies B and B implies A', correct: 'A is necessary and sufficient for B' },
+  { raw: 'Dev says', correct: 'Dev has shown sufficient, not necessary',
+    check: () => { assert.equal(classify(REAL_GRID, (x) => x > 5, (x) => x * x > 25), SUFFICIENT); assert.ok((-6) ** 2 > 25 && !(-6 > 5)); } },
+  { raw: 'Fay says', correct: 'n=2 has n^2 a multiple of 4 but n is not',
+    check: () => assert.equal(classify(WHOLE, (n) => (n * n) % 4 === 0, isMultipleOf(4)), NECESSARY) },
+  { raw: 'Gus squares', correct: 'Squaring goes one way only' },
+  { raw: 'are both odd&rdquo; is &hellip; for', correct: BOTH,
+    check: () => { assert.ok(PAIRS.every(([a, b]) => (!isEven(a) && !isEven(b)) === !isEven(a * b))); } },
+  { raw: '&ldquo;{m:x^2=x}&rdquo; is &hellip; for &ldquo;{m:x=1}', correct: NECESSARY,
+    check: () => assert.equal(classify(range(-50, 50), (x) => x * x === x, (x) => x === 1), NECESSARY) },
+  { raw: 'For a triangle with sides', correct: BOTH,
+    check: () => {
+      // Cosine rule: with c the longest side, a^2 + b^2 = c^2 exactly when the angle opposite c is 90 degrees.
+      const triples = range(1, 20).flatMap((a) => range(a, 20).flatMap((b) => range(b, Math.min(a + b - 1, 30)).map((c) => [a, b, c])));
+      for (const [a, b, c] of triples) {
+        const cosC = (a * a + b * b - c * c) / (2 * a * b);
+        assert.equal(a * a + b * b === c * c, Math.abs(cosC) < 1e-12);
+      }
+    } },
+  // Exam style
+  { raw: 'to satisfy {m:x^2-5x+6<0}', correct: 'C x>2',
+    check: () => {
+      const statement = (x) => x * x - 5 * x + 6 < 0;
+      const conditions = [(x) => x > 2 && x < 3, (x) => x > 2.5 && x < 3, (x) => x > 2, (x) => x > 2.5, (x) => x < 2 || x > 3];
+      assert.deepEqual(conditions.map((c) => classify(FINE_GRID, c, statement)), [BOTH, SUFFICIENT, NECESSARY, NEITHER, NEITHER]);
+    } },
+  { raw: 'sufficient condition for {m:mn} to be a multiple of 6', correct: 'C m is even and n is a multiple of 3',
+    check: () => {
+      const conditions = [([m]) => isEven(m), ([m, n]) => (m + n) % 6 === 0, ([m, n]) => isEven(m) && n % 3 === 0, ([m, n]) => m % 3 === 0 && n % 3 === 0, ([m, n]) => m % 6 === 0 || isEven(n)];
+      const sufficient = conditions.map((c) => PAIRS.every((pair) => !c(pair) || (pair[0] * pair[1]) % 6 === 0));
+      assert.deepEqual(sufficient, [false, false, true, false, false]);
+    } },
+  { raw: 'let P be the statement {m:x^3>x}', correct: 'F I and III only',
+    check: () => {
+      const p = (x) => x ** 3 > x; const q = (x) => x > 1;
+      const isNecessaryForQ = FINE_GRID.every((x) => !q(x) || p(x));
+      const isSufficientForQ = FINE_GRID.every((x) => !p(x) || q(x));
+      const third = FINE_GRID.every((x) => p(x) === (x > 1 || (x > -1 && x < 0)));
+      assert.deepEqual([isNecessaryForQ, isSufficientForQ, third], [true, false, true]);
+    } },
+  { raw: 'Let {m:f(x)=x^3+kx}', correct: 'B k>=0',
+    check: () => {
+      const ks = range(-40, 40).map((i) => i / 10);
+      const increasing = (k) => isIncreasing((x) => x ** 3 + k * x);
+      assert.ok(ks.every((k) => increasing(k) === (k >= 0)));
+      const conditions = [(k) => k > 0, (k) => k >= 0, (k) => k >= -1, (k) => k === 0, (k) => k > -3];
+      assert.deepEqual(optionsThatAre(ks, (k) => k >= 0, conditions, BOTH), [1]);
+      assert.ok(0.375 > 0 && (-0.5) ** 3 - -0.5 === 0.375);
+    } },
+  { raw: 'let P be &ldquo;{m:n} is a multiple of 4&rdquo;, Q be', correct: 'B P is necessary and sufficient for Q',
+    check: () => {
+      const p = isMultipleOf(4); const q = (n) => (n * n) % 8 === 0; const r = isEven;
+      const truths = [
+        classify(WHOLE, p, q) === SUFFICIENT,
+        classify(WHOLE, p, q) === BOTH,
+        WHOLE.every((n) => !r(n) || q(n)),
+        classify(WHOLE, r, p) === BOTH,
+        classify(WHOLE, q, r) === NECESSARY,
+        classify(WHOLE, p, r) === NEITHER,
+      ];
+      assert.deepEqual(truths, [false, true, false, false, false, false]);
+    } },
 ];
-const typed = questions.filter((q) => q.answers !== undefined);
-function questionFor(spec) {
-  const found = typed.filter((q) => q.raw.includes(spec.raw));
-  assert.equal(found.length, 1, `exactly one typed question matches "${spec.raw.slice(0, 50)}", found ${found.length}`);
-  return found[0];
-}
 
-test('every typed question is covered by exactly one case, and every case finds a question', () => {
-  const matched = CASES.map(questionFor);
-  assert.equal(new Set(matched).size, CASES.length);
-  assert.deepEqual(typed.filter((q) => !matched.includes(q)).map((q) => q.text.slice(0, 70)), [], 'every typed question has a case');
+test('every multiple-choice question has a case, and its right option is the one worked out here', () => {
+  checkCases(SOURCE, CASES);
 });
 
-test('each typed key is the value worked out here', () => {
-  for (const spec of CASES) {
-    const q = questionFor(spec);
-    assert.ok(near(Number(q.answers), spec.key), `${q.text.slice(0, 70)}: key ${q.answers} should be ${spec.key}`);
-  }
+test('every question has one right option, a reason on each wrong one, a ladder and a solution', () => {
+  checkEveryQuestion(SOURCE);
 });
 
-test('each wrong-answer value is a slip computed here, and is never the key', () => {
-  for (const spec of CASES) {
-    const q = questionFor(spec);
-    for (const value of q.wrong) {
-      assert.ok(!near(Number(value), spec.key), `${q.text.slice(0, 60)}: wrong value ${value} is the key`);
-      assert.ok(spec.slips.some((slip) => near(slip, Number(value))), `${q.text.slice(0, 60)}: wrong value ${value} is not a named slip (${spec.slips.join(', ')})`);
-    }
-    for (const slip of spec.slips) {
-      assert.ok(!near(slip, spec.key), `${q.text.slice(0, 60)}: slip ${slip} is the key`);
-    }
-  }
+test('the exam-style questions are lettered multiple choice with at least five options', () => {
+  checkExamStyle(SOURCE);
 });
 
-test('a mark scheme has as many marks as its question, and its last line names the key', () => {
-  for (const q of questions.filter((candidate) => candidate.marks > 0)) {
-    const lines = [...q.block.matchAll(/<li><b>([MAB])1<\/b>([\s\S]*?)<\/li>/g)];
-    assert.equal(lines.length, q.marks, `${q.text.slice(0, 60)}: ${lines.length} mark lines for ${q.marks} marks`);
-    if (q.answers !== undefined) assert.ok(lines.at(-1)[2].includes(q.answers), `${q.text.slice(0, 60)}: last mark line names the key`);
-  }
-  const examQuestions = questions.filter((candidate) => candidate.marks > 0);
-  const total = (part) => part.reduce((t, q) => t + q.marks, 0);
-  assert.equal(total(examQuestions), 10);
-  assert.equal(total(examQuestions.slice(0, 3)), 6);
-  assert.equal(total(examQuestions.slice(3)), 4);
+test('the page has the parts a logic page needs, no banned word and no arrow', () => {
+  checkLogicPageParts(SOURCE, { id: 'logic-necessary-sufficient', nextId: 'logic-quantifiers', nextTitle: 'For all, for some, there exists', numberedSections: 3 });
+  assert.doesNotMatch(SOURCE, /code 1|codes? 1 to 4|a code is used/i, 'no number codes for the four answers');
+  assert.match(SOURCE, /href="habit-work-backwards.html"/, 'squaring both sides is cross-referred, not retold');
+  assert.doesNotMatch(SOURCE, /sqrt\(x\+2\)/, 'the square-root example is told once, in Work backwards');
 });
-
-test('every multiple-choice question has exactly one right option and a reason for each wrong one', () => {
-  const choices = questions.filter((q) => q.type === 'mc');
-  assert.equal(choices.length, 7);
-  for (const q of choices) {
-    const options = [...q.block.matchAll(/<li data-correct>|<li data-why="([^"]+)"/g)];
-    assert.equal(options.filter((m) => m[0] === '<li data-correct>').length, 1, `${q.text.slice(0, 60)}: one right option`);
-    assert.equal(options.filter((m) => m[1]).length, 2, `${q.text.slice(0, 60)}: two wrong options with a reason`);
-  }
-});
-
-test('the page has the parts a topic needs and no banned word', () => {
-  assert.match(SOURCE, /\{page-facts\}\s*\{\/page-facts\}/);
-  assert.match(SOURCE, /class="flip-section"/);
-  assert.match(SOURCE, /<h2>Spot the mistake<\/h2>/);
-  assert.match(SOURCE, /<h2>Exam style<\/h2>/);
-  assert.match(SOURCE, /data-checklist="logic-necessary-sufficient"/);
-  assert.match(SOURCE, /\{unlocks\}/);
-  assert.deepEqual([...SOURCE.matchAll(/<h2>(\d+)\. ([^<]+)<\/h2>/g)].map((m) => Number(m[1])), [1, 2, 3]);
-  assert.equal(/\b(just|simply|easy|easily|obviously|clearly)\b/i.test(plain(SOURCE)), false, 'a banned word');
-  assert.equal(/https?:\/\//.test(SOURCE), false, 'no external link');
-});
-
 
 test('the worked examples, faded examples and explanations say what is true', () => {
-  // lesson 1
-  assert.equal(code(range(1, 30), mult(6), even), 1);
-  assert.equal(code(REALS, (x) => x * x === 9, (x) => x === 3), 2);
-  assert.equal(code(range(1, 20), (n) => !even(n), (n) => !even(n * n)), 3);
-  assert.equal(countOf(range(1, 20), (n) => (!even(n) && even(n * n)) || (even(n) && !even(n * n))), 0);
-  assert.ok(range(1, 20).filter((n) => even(n) && !mult(4)(n)).includes(2) && mult(4)(8) && even(8));
-  assert.equal(code(REALS, (x) => x > 0, (x) => x * x > 0), 1);
-  assert.equal(code(range(-20, 20).filter((n) => n !== 0), (n) => n > 0, (n) => n * n > 0), 1);
-  assert.equal(code(range(1, 30), mult(10), mult(5)), 1); assert.ok(mult(5)(15) && !mult(10)(15));
-  // lesson 2
-  assert.equal(multNecessary(30, 40), 8);
-  assert.deepEqual(range(1, 40).filter((k) => 30 % k === 0), [1, 2, 3, 5, 6, 10, 15, 30]);
-  assert.equal(gtSufficient(7, 12), 6);
-  assert.ok(6.5 > 6 && !(6.5 > 7));
-  assert.equal(multSufficient(4, 20), 5); assert.deepEqual(range(1, 20).filter((k) => k % 4 === 0), [4, 8, 12, 16, 20]);
-  assert.ok(mult(6)(6) && !mult(4)(6));
-  assert.equal(multNecessary(20, 60), range(1, 60).filter((k) => 20 % k === 0).length);
-  assert.ok(range(1, 40).every((k) => (multSufficient(k, 40) >= 0)));
-  // lesson 3
-  assert.equal(solutionsOf((x) => (x + 2 >= 0 ? Math.sqrt(x + 2) - x : NaN)), 1);
-  assert.ok(near(Math.sqrt(4), 2) && Math.sqrt(1) !== -1);
-  assert.equal(solutionsOf((x) => Math.abs(x - 3) - Math.abs(2 * x)), 2);
-  assert.ok(near(Math.abs(1 - 3), Math.abs(2)) && near(Math.abs(-3 - 3), Math.abs(-6)));
-  assert.equal(solutionsOf((x) => (3 * x + 4 >= 0 ? Math.sqrt(3 * x + 4) - x : NaN)), 1);
-  assert.equal(Math.sqrt(16), 4); assert.equal(Math.sqrt(1) === -1, false);
-  assert.ok(1 - 12 < 0);
-  assert.equal(solutionsOf((x) => x * x - 2 * x), 2);
-  assert.ok(near(Math.abs(-1 - 2), Math.abs(2 * -1 - 1)) && near(Math.abs(1 - 2), Math.abs(2 - 1)));
-  // flip it
-  assert.deepEqual(range(1, 60).filter((k) => multNecessary(8, 60) >= 0 && NS.every((n) => imp(mult(8)(n), mult(k)(n))) && NS.every((n) => imp(mult(k)(n), mult(8)(n)))), [8]);
-  assert.ok(mult(4)(4) && !mult(8)(4));
-  assert.ok(near(2 ** 2, 4) && near((-2) ** 2, 4));
-  assert.ok(REALS.filter((x) => near(x * x - 4 * x + 4, 0)).every((x) => x === 2));
-  assert.ok(!(2 > 2));
-  // spot the mistake
-  assert.ok(even(2) && !mult(4)(2));
-  assert.ok(Math.sqrt(4) === 2 && Math.sqrt(1) === 1);
-  assert.equal(code(REALS, (x) => x * x === 9, (x) => x === 3), 2);
-  // exam style
-  assert.ok(near(0 * 0, 0) && 0 !== 1 && 1 * 1 === 1);
-  assert.deepEqual(range(1, 40).filter((k) => k % 9 === 0), [9, 18, 27, 36]);
-  assert.ok(9 - 15 + 6 === 0 && 4 - 10 + 6 === 0);
-  assert.deepEqual(range(-5, 5).filter((x) => x ** 3 === x), [-1, 0, 1]);
+  assert.equal(classify(WHOLE, isMultipleOf(12), isMultipleOf(4)), SUFFICIENT);
+  assert.equal(classify(REAL_GRID, (x) => x > 3, (x) => x * x > 9), SUFFICIENT);
+  assert.equal(classify(WHOLE, (n) => !isEven(n), (n) => !isEven(n * n)), BOTH);
+  assert.equal(classify(REAL_GRID, (x) => x === 2, (x) => x * x === 4), SUFFICIENT);
+  // Section 2 worked example: (a) to (e) for x^2 > 4.
+  const statement = (x) => x * x > 4;
+  const conditions = [(x) => x > 3, (x) => Math.abs(x) > 2, (x) => x > 1, (x) => x !== 0, (x) => x > 2];
+  assert.deepEqual(conditions.map((c) => classify(FINE_GRID, c, statement)), [SUFFICIENT, BOTH, NEITHER, NECESSARY, SUFFICIENT]);
+  // Faded: even is necessary but not sufficient for a multiple of 10; 2 is the smallest even non-multiple.
+  assert.equal(classify(WHOLE, isEven, isMultipleOf(10)), NECESSARY);
+  // Section 3: (x - 1)/(x - 3) = 2/(x - 3) has no solution; multiplying gives x = 3.
+  assert.deepEqual(range(-50, 50).filter((x) => x !== 3 && (x - 1) / (x - 3) === 2 / (x - 3)), []);
+  // Faded: x^3 = 4x has solutions -2, 0, 2.
+  assert.deepEqual(range(-20, 20).filter((x) => x ** 3 === 4 * x), [-2, 0, 2]);
+  // Flip it: x^2 = 3x has 0 and 3, both satisfy x^3 = 9x, and -3 satisfies x^3 = 9x only.
+  assert.ok([0, 3].every((x) => x ** 3 === 9 * x) && (-3) ** 3 === 9 * -3 && (-3) ** 2 !== 3 * -3);
+  // From drill to exam: x^2 + px + q = 0 has two different positive roots exactly when p^2 > 4q, p < 0, q > 0.
+  const grid = range(-12, 12).map((i) => i / 2);
+  for (const p of grid) for (const q of grid) {
+    const discriminant = p * p - 4 * q;
+    const roots = discriminant > 0 ? [(-p - Math.sqrt(discriminant)) / 2, (-p + Math.sqrt(discriminant)) / 2] : [];
+    const twoPositive = roots.length === 2 && roots.every((root) => root > 0);
+    assert.equal(twoPositive, discriminant > 0 && p < 0 && q > 0, `p = ${p}, q = ${q}`);
+  }
+  // The counterexample quadratics: x^2 - x + 1 (no real roots), x^2 + 3x + 1 (two negative), x^2 - x - 2 = (x - 2)(x + 1).
+  assert.ok(1 - 4 < 0); assert.ok(9 - 4 > 0 && -3 < 0 && 1 > 0); assert.equal(2 * 2 - 2 - 2, 0); assert.equal(1 + 1 - 2, 0);
 });
 
 test('the faded blanks are the values worked out here', () => {
-  const faded = SOURCE.split('<div class="worked faded">').slice(1).map((block) => [...block.slice(0, block.indexOf('</details>')).matchAll(/class="blank" data-answers="([^"]*)"/g)].map((m) => Number(m[1])));
-  assert.deepEqual(faded, [
-    [0, code(range(1, 20), (n) => !even(n), (n) => !even(n * n))],
-    [4, multSufficient(4, 20)],
-    [4, -1, solutionsOf((x) => (3 * x + 4 >= 0 ? Math.sqrt(3 * x + 4) - x : NaN))],
-  ]);
+  const blanks = [...SOURCE.matchAll(/<span class="blank" data-answers="([^"]*)">/g)].map((m) => m[1]);
+  assert.deepEqual(blanks, ['yes', 'no', '-2', 'yes', '2', 'sufficient', '0', '3']);
+});
+
+test('the reviewed wordings stay fixed', () => {
+  assert.doesNotMatch(SOURCE, /often offer both sentences/);
+  assert.match(SOURCE, /check which side each option is written from/);
+  assert.match(SOURCE, /\(\(4k\) squared = 16k squared\)/);
+  assert.ok(range(1, 200).every((k) => (4 * k) ** 2 === 16 * k * k));
 });

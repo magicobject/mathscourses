@@ -48,6 +48,10 @@ export const BIG_IDEAS_PAGES = [
     extraCss: ['css/big-ideas.css'],
     extraModuleScripts: ['js/big-ideas-interactive.mjs'],
     idea: 'pattern',
+    next: [
+      { id: 'odd-plus-odd', why: 'Another fact about odd numbers, and a way to be sure it never fails.' },
+      { id: 'handshakes', why: 'A different counting pattern that a picture can explain.' },
+    ],
     ages: '6 to 11',
     band: 'middle',
     question: '1, 1 + 3, 1 + 3 + 5&hellip; What is the pattern, and why does it never break?',
@@ -62,6 +66,10 @@ export const BIG_IDEAS_PAGES = [
   {
     id: 'odd-plus-odd',
     idea: 'proof',
+    next: [
+      { id: 'odd-numbers', why: 'A pattern with odd numbers whose layers show why it keeps working.' },
+      { id: 'think-of-a-number', why: 'A number trick that always works, and why.' },
+    ],
     ages: '5 to 9',
     band: 'younger',
     question: 'Odd or even? And how can you be sure without trying every number?',
@@ -78,6 +86,10 @@ export const BIG_IDEAS_PAGES = [
     extraCss: ['css/big-ideas.css'],
     extraModuleScripts: ['js/big-ideas-interactive.mjs'],
     idea: 'infinity',
+    next: [
+      { id: 'root-two', why: 'Another argument that starts by supposing the opposite, and finds it cannot be.' },
+      { id: 'doubling', why: 'Growth that keeps doubling, and what a model says about it.' },
+    ],
     ages: '10 and up',
     band: 'older',
     question: 'An argument from over two thousand years ago that still takes the breath away.',
@@ -92,6 +104,10 @@ export const BIG_IDEAS_PAGES = [
   {
     id: 'area-model',
     idea: 'representation',
+    next: [
+      { id: 'bar-model', why: 'Another picture for numbers, this time for comparing amounts.' },
+      { id: 'think-of-a-number', why: 'What happens when one of the numbers is hidden.' },
+    ],
     ages: '8 to 12',
     band: 'middle',
     question: 'How can a rectangle turn a hard multiplication into easy ones, and why is that allowed?',
@@ -105,6 +121,10 @@ export const BIG_IDEAS_PAGES = [
   {
     id: 'bar-model',
     idea: 'representation',
+    next: [
+      { id: 'area-model', why: 'A picture for multiplying, with rectangles.' },
+      { id: 'think-of-a-number', why: 'A hidden number, written as a letter.' },
+    ],
     ages: '7 to 11',
     band: 'middle',
     question: 'A sharing story turned into a picture of bars: can the picture do the thinking?',
@@ -118,6 +138,10 @@ export const BIG_IDEAS_PAGES = [
   {
     id: 'think-of-a-number',
     idea: 'generalisation',
+    next: [
+      { id: 'odd-plus-odd', why: 'Showing that something is true for every number of a kind.' },
+      { id: 'area-model', why: 'A picture of multiplying that helps with brackets.' },
+    ],
     ages: '9 to 13',
     band: 'middle',
     question: 'A number trick that always ends the same way: how does it know, and will it always?',
@@ -131,6 +155,10 @@ export const BIG_IDEAS_PAGES = [
   {
     id: 'handshakes',
     idea: 'pattern',
+    next: [
+      { id: 'odd-numbers', why: 'Another pattern you can see in a picture, and then explain.' },
+      { id: 'think-of-a-number', why: 'Finding a rule that works for any number.' },
+    ],
     ages: '9 to 13',
     band: 'middle',
     question: 'Everyone shakes hands with everyone else, once. How many handshakes, and why that pattern?',
@@ -144,6 +172,10 @@ export const BIG_IDEAS_PAGES = [
   {
     id: 'two-dice',
     idea: 'modelling-chance',
+    next: [
+      { id: 'three-doors', why: 'A chance puzzle where the obvious answer is wrong.' },
+      { id: 'doubling', why: 'Using a simple model to predict, and asking when to trust it.' },
+    ],
     ages: '8 to 12',
     band: 'middle',
     question: 'Roll two dice and add them: why does 7 turn up so much more than 2 or 12?',
@@ -157,6 +189,10 @@ export const BIG_IDEAS_PAGES = [
   {
     id: 'root-two',
     idea: 'infinity',
+    next: [
+      { id: 'infinite-primes', why: 'Another proof that supposes the opposite and finds it cannot be.' },
+      { id: 'odd-plus-odd', why: 'The first proof in the strand, about odd and even.' },
+    ],
     ages: '12 and up',
     band: 'older',
     question: 'A number that no fraction can ever equal, however close it gets. How can we be sure?',
@@ -170,6 +206,10 @@ export const BIG_IDEAS_PAGES = [
   {
     id: 'doubling',
     idea: 'modelling-chance',
+    next: [
+      { id: 'handshakes', why: 'Another pattern that grows, but not by doubling.' },
+      { id: 'two-dice', why: 'Chance and counting, with a pair of dice.' },
+    ],
     ages: '9 to 13',
     band: 'middle',
     question: 'A lily that doubles every day fills a pond on day 30. When was it half full?',
@@ -183,6 +223,10 @@ export const BIG_IDEAS_PAGES = [
   {
     id: 'three-doors',
     idea: 'modelling-chance',
+    next: [
+      { id: 'two-dice', why: 'Counting every way something can happen.' },
+      { id: 'doubling', why: 'Using a simple model to predict, and asking when to trust it.' },
+    ],
     ages: '10 and up',
     band: 'older',
     question: 'Three doors, one car. After a goat is shown, should you stay or switch?',

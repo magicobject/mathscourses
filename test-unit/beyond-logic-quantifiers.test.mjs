@@ -1,181 +1,283 @@
 // Checks for the Beyond A-level "For all, for some, there exists" page (src/pages/courses/beyond/logic-quantifiers.html)
 // that a general test cannot make:
-//  - every typed answer key, every wrong-answer value and every faded blank is worked out again HERE, by running each
-//    quantified statement over its list for every k;
-//  - every wrong-answer value is a named slip this file computes, and is not also the key;
-//  - every typed question on the page is covered by a case below (a new question fails until it is added);
-//  - the numbers printed in worked examples and solutions are recomputed;
-//  - a mark scheme has as many marks as its question, and ends on the key;
-//  - every multiple-choice question has exactly one right option and a reason for each wrong one.
+//  - every multiple-choice question is listed below with its right option, and each statement is evaluated HERE over
+//    whole numbers in a range, a grid of real numbers, or the sample functions and sequences the page names;
+//  - each "which is the negation" question is checked by building the statement and every option as quantified
+//    sentences over many random finite relations: the right option must disagree with the statement every time, and
+//    each wrong option must agree with it at least once;
+//  - the numbers in the worked examples and faded examples are recomputed;
+//  - the page has the parts every logic page needs.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import {
+  readBeyondPage, checkCases, checkEveryQuestion, checkExamStyle, checkLogicPageParts,
+  range, isPrime, isEven, isMultipleOf, REAL_GRID,
+} from './support/beyond-logic-checks.mjs';
 
-const SOURCE = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'beyond', 'logic-quantifiers.html'), 'utf8');
-const plain = (html) => html.replace(/<[^>]+>/g, ' ').replace(/\{md?:[^{}]*\}/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').trim();
-const questions = SOURCE.split(/(?=<div class="q[" ])/).slice(1).map((block) => {
-  const opening = block.slice(0, block.indexOf('>') + 1);
-  const raw = /<p class="qtext">([\s\S]*?)<\/p>/.exec(block)?.[1] ?? '';
-  return {
-    block,
-    raw,
-    text: plain(raw),
-    answers: /data-answers="([^"]*)"/.exec(opening)?.[1],
-    type: /data-type="([^"]*)"/.exec(opening)?.[1],
-    marks: Number(/data-marks="(\d+)"/.exec(opening)?.[1] ?? 0),
-    wrong: [...block.matchAll(/<li data-if="([^"]*)"/g)].flatMap((m) => m[1].split(';')),
-  };
+const SOURCE = readBeyondPage('logic-quantifiers');
+const WHOLE = range(1, 2000);
+const forAll = (list, holds) => list.every(holds);
+const exists = (list, holds) => list.some(holds);
+
+// Random finite relations, from a fixed seed so the test is repeatable.
+let seed = 12345;
+const random = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+/** Many small worlds: a list of first values, a list of second values, and a random relation between them. */
+const WORLDS = range(1, 400).map(() => {
+  const firsts = range(0, 1 + Math.floor(random() * 3));
+  const seconds = range(0, 1 + Math.floor(random() * 3));
+  const table = new Map(firsts.flatMap((x) => seconds.map((y) => [`${x},${y}`, random() < 0.5])));
+  return { firsts, seconds, relation: (x, y) => table.get(`${x},${y}`) };
 });
+/** The option is the negation of the statement in every world. */
+const isNegationEverywhere = (statement, option) => WORLDS.every((world) => statement(world) !== option(world));
 
-const near = (a, b) => Math.abs(a - b) < 1e-9;
-const range = (low, high) => Array.from({ length: high - low + 1 }, (_, i) => low + i);
-// how many k from 1 to kMax make the statement true / false
-const trueFor = (kMax, statement) => range(1, kMax).filter(statement).length;
-const falseFor = (kMax, statement) => range(1, kMax).filter((k) => !statement(k)).length;
-const every = (list, test) => list.every(test);
-const some = (list, test) => list.some(test);
+/** Every subset of a four-element set, as the set of x with P(x). */
+const SUBSETS = range(0, 15).map((mask) => range(0, 3).filter((i) => mask & (1 << i)));
 
 const CASES = [
-  { raw: 'have {m:n^2>20}', key: range(1, 10).filter((n) => n * n > 20).length, slips: [5] },
-  { raw: 'are not prime', key: range(1, 10).filter((n) => !(n > 1 && range(2, n - 1).every((d) => n % d))).length, slips: [4] },
-  { raw: 'multiplied by {m:k}', key: trueFor(21, (k) => every([2, 4, 6], (n) => (n * k) % 4 === 0)), slips: [11, 21] },
-  { raw: 'at least one of 1, 4, 9, 16 and 25', key: trueFor(40, (k) => some([1, 4, 9, 16, 25], (n) => n > k)), slips: [25, 40] },
-  { raw: 'each of 3, 6 and 9 is a multiple of {m:k}', key: trueFor(12, (k) => every([3, 6, 9], (n) => n % k === 0)), slips: [1, 3] },
-  { raw: 'at least one of 4, 6, 9 and 10', key: trueFor(12, (k) => some([4, 6, 9, 10], (n) => n % k === 0)), slips: [12, 1] },
-  { raw: 'each of the numbers 2, 3 and 5 is less than', key: falseFor(11, (k) => every([2, 3, 5], (n) => n < k)), slips: [trueFor(11, (k) => every([2, 3, 5], (n) => n < k))] },
-  { raw: 'at least one of 2, 3 and 5 is a multiple of', key: falseFor(10, (k) => some([2, 3, 5], (n) => n % k === 0)), slips: [trueFor(10, (k) => some([2, 3, 5], (n) => n % k === 0))] },
-  { raw: '{m:n+k} is not a multiple of 7', key: falseFor(14, (k) => every(range(1, 6), (n) => (n + k) % 7 !== 0)), slips: [trueFor(14, (k) => every(range(1, 6), (n) => (n + k) % 7 !== 0))] },
-  { raw: 'each of 3, 6 and 9 is less than', key: falseFor(12, (k) => every([3, 6, 9], (n) => n < k)), slips: [trueFor(12, (k) => every([3, 6, 9], (n) => n < k)), falseFor(12, (k) => every([3, 6, 9], (n) => n < k)) - 1] },
-  { raw: 'for every {m:n} from 1 to 3 there is an {m:m} from 1 to 5', key: trueFor(12, (k) => every([1, 2, 3], (n) => some(range(1, 5), (m) => n + m === k))), slips: [0, trueFor(12, (k) => every([1, 2, 3], (n) => some(range(1, 4), (m) => n + m === k)))] },
-  { raw: 'there is an {m:m} from 1 to 12 such that', key: trueFor(12, (k) => some(range(1, 12), (m) => every([1, 2, 3], (n) => n * m === k))), slips: [trueFor(12, (k) => every([1, 2, 3], (n) => some(range(1, 12), (m) => n * m === k)))] },
-  { raw: 'for every {m:n} from 2 to 3 there is', key: trueFor(12, (k) => every([2, 3], (n) => some(range(1, 6), (m) => n * m === k))), slips: [trueFor(12, (k) => k % 3 === 0), trueFor(12, (k) => k % 2 === 0)] },
-  { raw: 'from 2 to 3, {m:nm<=k}', key: trueFor(20, (k) => some(range(1, 6), (m) => every([2, 3], (n) => n * m <= k))), slips: [20, trueFor(20, (k) => k > 3)] },
-  { raw: 'every integer {m:n} from 1 to 9', key: falseFor(100, (k) => every(range(1, 9), (n) => n * n !== k)), slips: [trueFor(100, (k) => every(range(1, 9), (n) => n * n !== k)), 81] },
-  { raw: 'each of 8, 12 and 20', key: trueFor(20, (k) => every([8, 12, 20], (n) => n % k === 0)), slips: [1, 4] },
-  { raw: 'at least one of 5, 6 and 7', key: falseFor(10, (k) => some([5, 6, 7], (n) => n > k)), slips: [trueFor(10, (k) => some([5, 6, 7], (n) => n > k))] },
-  { raw: '{m:k=nm}', key: trueFor(10, (k) => every([1, 2], (n) => some(range(1, 4), (m) => k === n * m))), slips: [4, 1] },
-  { raw: 'each of 12, 18 and 30', key: trueFor(20, (k) => every([12, 18, 30], (n) => n % k === 0)), slips: [6, 1] },
-  { raw: 'integers 1 to 6 squared equals', key: falseFor(40, (k) => some(range(1, 6), (n) => n * n === k)), slips: [trueFor(40, (k) => some(range(1, 6), (n) => n * n === k)), 40] },
-  { raw: '{m:mn=k}', key: trueFor(20, (k) => every([1, 2, 3], (n) => some(range(1, 6), (m) => m * n === k))), slips: [3, 0] },
-  { raw: 'for every {m:n} that is 1 or 3', key: trueFor(15, (k) => some(range(1, 4), (m) => every([1, 3], (n) => n + m <= k))), slips: [15, 11] },
+  { raw: 'negation of &ldquo;exactly one real {m:x} has {m:g(x)=0}', correct: 'No real x has g(x)=0, or at least two do',
+    check: () => {
+      const exactlyOne = (zeros) => zeros.length === 1;
+      const options = [(z) => z.length === 0 || z.length >= 2, (z) => z.length === 0, (z) => z.length >= 2, (z) => 4 - z.length === 1, (z) => z.length === 4];
+      assert.deepEqual(options.map((option) => SUBSETS.every((zeros) => option(zeros) !== exactlyOne(zeros))), [true, false, false, false, false]);
+      // g(x) = x^2 - 1: two zeros, and not exactly one non-zero value, so both statements are false.
+      assert.equal(REAL_GRID.filter((x) => x * x - 1 === 0).length, 2);
+    } },
+  { raw: 'shows that &ldquo;for every real {m:x}, {m:x^2>=x}&rdquo; is false', correct: 'x=0.5',
+    check: () => assert.deepEqual([2, 0.5, -1, 1].filter((x) => !(x * x >= x)), [0.5]) },
+  // Section 1
+  { raw: 'Which of these statements is true?', correct: 'There is a real x with x^2<x',
+    check: () => {
+      const truths = [
+        forAll(REAL_GRID, (x) => x ** 3 >= x),
+        exists(REAL_GRID, (x) => x * x < x),
+        forAll(range(-50, 50), (n) => n * n > n),
+        exists(REAL_GRID, (x) => x * x === -4),
+        forAll(REAL_GRID, (x) => Math.abs(x) > 0),
+      ];
+      assert.deepEqual(truths, [false, true, false, false, false]);
+    } },
+  { raw: '{m:n^2+n+41} is prime&rdquo;. Which of these shows', correct: 'n=40',
+    check: () => {
+      assert.equal(40 * 40 + 40 + 41, 1681); assert.equal(41 * 41, 1681); assert.ok(!isPrime(1681));
+      assert.ok(range(1, 39).every((n) => isPrime(n * n + n + 41)));
+    } },
+  { raw: 'For which set is', correct: '0<=x<=1',
+    check: () => {
+      const holds = (x) => x * x <= x;
+      const sets = [REAL_GRID.filter((x) => x >= 0 && x <= 1), REAL_GRID.filter((x) => x > 0), range(-20, 20), REAL_GRID.filter((x) => x < 1), [0, 1, 2]];
+      assert.deepEqual(sets.map((set) => forAll(set, holds)), [true, false, false, false, false]);
+    } },
+  { raw: 'To show that &ldquo;there is a real {m:x} with {m:f(x)=0}&rdquo; is false', correct: 'for every real x',
+    check: () => {
+      const statement = (w) => w.firsts.some((x) => w.relation(x, 0));
+      assert.ok(isNegationEverywhere(statement, (w) => w.firsts.every((x) => !w.relation(x, 0))));
+    } },
+  // Section 2
+  { raw: 'negation of &ldquo;for every real {m:x}, {m:x^2+1>2x}', correct: 'There is a real x with x^2+1<=2x',
+    check: () => {
+      const original = forAll(REAL_GRID, (x) => x * x + 1 > 2 * x);
+      const options = [
+        exists(REAL_GRID, (x) => x * x + 1 <= 2 * x),
+        forAll(REAL_GRID, (x) => x * x + 1 <= 2 * x),
+        exists(REAL_GRID, (x) => x * x + 1 < 2 * x),
+        exists(REAL_GRID, (x) => x * x + 1 > 2 * x),
+        forAll(REAL_GRID, (x) => x * x + 1 < 2 * x),
+      ];
+      assert.equal(original, false);
+      assert.deepEqual(options, [true, false, false, true, false]); // only the first is true when the original is false
+      // and pointwise: the opposite of a > b is a <= b, so at x = 1 the strict option fails
+      assert.equal(1 + 1 < 2, false);
+    } },
+  { raw: 'negation of &ldquo;there is a positive integer {m:n} such that {m:n^2+1} is a multiple of 3', correct: 'For every positive integer n, n^2+1 is not a multiple of 3',
+    check: () => {
+      assert.ok(forAll(WHOLE, (n) => (n * n + 1) % 3 !== 0));
+      const statement = (w) => w.firsts.some((x) => w.relation(x, 0));
+      const options = [(w) => w.firsts.every((x) => !w.relation(x, 0)), (w) => w.firsts.some((x) => !w.relation(x, 0)), (w) => w.firsts.every((x) => w.relation(x, 0))];
+      assert.deepEqual(options.map((option) => isNegationEverywhere(statement, option)), [true, false, false]);
+    } },
+  { raw: 'negation of &ldquo;every prime {m:p} greater than 2', correct: 'Some prime p greater than 2 has p^2 not leaving remainder 1',
+    check: () => {
+      assert.ok(forAll(WHOLE.filter((p) => isPrime(p) && p > 2), (p) => (p * p) % 8 === 1));
+      assert.equal((2 * 2) % 8, 4); // p = 2 makes the "drops the condition" option true
+      // Abstract check with condition C(x) and conclusion Q(x): not (for all x, if C then Q) = some x with C and not Q.
+      const statement = (w) => w.firsts.every((x) => !w.relation(x, 0) || w.relation(x, 1 % w.seconds.length));
+      const right = (w) => w.firsts.some((x) => w.relation(x, 0) && !w.relation(x, 1 % w.seconds.length));
+      assert.ok(isNegationEverywhere(statement, right));
+    } },
+  // Section 3
+  { raw: 'For real numbers, which of these statements is true?', correct: 'For every x there is a y with x+y=0',
+    check: () => {
+      const grid = range(-20, 20).map((i) => i / 4);
+      const truths = [
+        exists(grid, (y) => forAll(grid, (x) => x + y === 0)),
+        forAll(grid, (x) => exists(grid, (y) => x + y === 0)),
+        forAll(grid, (x) => exists(grid, (y) => x * y === 1)),
+        exists(grid, (y) => forAll(grid, (x) => y > x * x)),
+      ];
+      assert.deepEqual(truths, [false, true, false, false]);
+    } },
+  { raw: 'negation of &ldquo;for every real {m:e>0} there is a positive integer {m:N}', correct: 'There is a real e>0 such that for every positive integer N, frac(1,N)>=e',
+    check: () => {
+      const statement = (w) => w.firsts.every((x) => w.seconds.some((y) => w.relation(x, y)));
+      const options = [
+        (w) => w.firsts.some((x) => w.seconds.every((y) => !w.relation(x, y))),
+        (w) => w.firsts.some((x) => w.seconds.some((y) => !w.relation(x, y))),
+        (w) => w.seconds.some((y) => w.firsts.every((x) => w.relation(x, y))),
+        (w) => w.firsts.every((x) => w.seconds.every((y) => !w.relation(x, y))),
+      ];
+      assert.deepEqual(options.map((option) => isNegationEverywhere(statement, option)), [true, false, false, false]);
+      // The fifth option uses > for the opposite of <: at 1/N = e it differs.
+      assert.equal(1 / 2 > 0.5, false);
+    } },
+  { raw: 'For which function is S false?', correct: 'f(x)=x^2',
+    check: () => {
+      const wide = range(-2000, 2000).map((i) => i / 20);
+      const boundedAbove = (f, bound) => forAll(wide, (x) => f(x) <= bound);
+      assert.ok(boundedAbove(Math.sin, 1)); assert.ok(boundedAbove((x) => 1 / (1 + x * x), 1));
+      assert.ok(boundedAbove((x) => -x * x, 0)); assert.ok(boundedAbove((x) => Math.cos(x) - 3, -2));
+      assert.ok([1, 10, 1000].every((bound) => (Math.abs(bound) + 1) ** 2 > bound)); // x^2 passes every bound
+    } },
+  // Flip it
+  { raw: 'f takes every real value', correct: 'For every real y there is a real x with f(x)=y' },
+  { raw: 'there is no largest prime', correct: 'For every prime p there is a prime q with q>p',
+    check: () => {
+      const statement = (w) => w.firsts.some((x) => w.seconds.every((y) => w.relation(x, y))); // there is p with every q <= p
+      assert.ok(isNegationEverywhere(statement, (w) => w.firsts.every((x) => w.seconds.some((y) => !w.relation(x, y)))));
+    } },
+  // Spot the mistake
+  { raw: 'Ana checks', correct: 'Examples cannot prove',
+    check: () => assert.ok(forAll(range(-500, 500), (n) => isEven(n * n - n))) },
+  { raw: 'Ben writes', correct: 'The quantifier must change',
+    check: () => { assert.ok(exists(REAL_GRID, (x) => x * x !== 2)); assert.ok(Math.abs(Math.SQRT2 ** 2 - 2) < 1e-12); } },
+  { raw: 'Cara says', correct: 'y is chosen after x',
+    check: () => { assert.ok(forAll(REAL_GRID, (x) => x + 1 > x)); assert.equal(exists(REAL_GRID, (y) => forAll(REAL_GRID, (x) => y > x)), false); } },
+  // Mixed review
+  { raw: '{m:2^n>n^2}', correct: 'n=3',
+    check: () => {
+      assert.deepEqual([1, 3, 5, 10].filter((n) => !(2 ** n > n * n)), [3]);
+    } },
+  { raw: '{m:x^3=x+1}', correct: 'Yes: g(x)=x^3-x-1',
+    check: () => { const g = (x) => x ** 3 - x - 1; assert.equal(g(1), -1); assert.equal(g(2), 5); assert.ok(range(-10, 10).every((n) => n ** 3 !== n + 1)); } },
+  { raw: 'every even number greater than 2 is the sum of two primes', correct: 'There is an even number greater than 2 that is not' },
+  // Exam style
+  { raw: 'there is a prime {m:p} with {m:n<p<2n}&rdquo;?', correct: 'C There is a positive integer n such that every prime p satisfies p<=n or p>=2n',
+    check: () => {
+      const statement = (w) => w.firsts.every((x) => w.seconds.some((y) => w.relation(x, y)));
+      const options = {
+        A: (w) => w.firsts.every((x) => !w.seconds.some((y) => w.relation(x, y))),
+        B: (w) => w.firsts.some((x) => w.seconds.some((y) => !w.relation(x, y))),
+        C: (w) => w.firsts.some((x) => w.seconds.every((y) => !w.relation(x, y))),
+        D: (w) => w.firsts.every((x) => w.seconds.every((y) => !w.relation(x, y))),
+        F: (w) => w.firsts.every((x) => w.seconds.some((y) => !w.relation(x, y))),
+      };
+      assert.deepEqual(Object.entries(options).filter(([, option]) => isNegationEverywhere(statement, option)).map(([letter]) => letter), ['C']);
+      // E uses "and": p <= n and p >= 2n is not the negation of n < p < 2n (p = n is a case).
+      assert.ok(range(1, 30).some((n) => range(1, 80).some((p) => (p <= n && p >= 2 * n) !== !(n < p && p < 2 * n))));
+      // The original is false at n = 1.
+      assert.equal(range(2, 1).some(isPrime), false);
+      assert.equal(WHOLE.filter(isPrime).some((p) => 1 < p && p < 2), false);
+    } },
+  { raw: 'A function f, defined for all real numbers, has this property', correct: 'B I only',
+    check: () => {
+      const hasProperty = (f) => forAll(REAL_GRID, (x) => f(Math.abs(x) + 1) > f(x));
+      const bounded = (x) => -1 / (1 + x * x);
+      const square = (x) => x * x;
+      assert.ok(hasProperty(bounded) && hasProperty(square));
+      assert.ok(forAll(REAL_GRID, (x) => bounded(x) < 0)); // II fails for this f
+      assert.ok(square(-1) > square(0)); // not increasing, so III fails
+    } },
+  { raw: 'Which one of the following statements is true?', correct: 'B There is a real y such that for every real x, y<=x^2',
+    check: () => {
+      const grid = range(-40, 40).map((i) => i / 4);
+      const fine = range(1, 4000).map((i) => i / 400);
+      const truths = [
+        forAll(grid, (x) => exists(grid, (y) => x * y === 1)),
+        exists(grid, (y) => forAll(grid, (x) => y <= x * x)),
+        forAll([2], (x) => exists(range(-5, 5), (n) => n * n === x)),
+        exists(range(-30, 30), (n) => forAll(range(-30, 30), (m) => m < n)),
+        forAll(fine, (x) => exists(fine, (y) => y * y < x && x < y)),
+      ];
+      assert.deepEqual(truths, [false, true, false, false, false]);
+    } },
+  { raw: '{m:u_n=frac((-1)^n, n)}', correct: 'F I and III only',
+    check: () => {
+      const u = (n) => (-1) ** n / n;
+      const terms = range(1, 5000);
+      const first = [1, 0.5, 0.1, 0.01].every((e) => exists(range(1, 1000), (N) => forAll(terms.filter((n) => n > N), (n) => Math.abs(u(n)) < e)));
+      const second = exists(range(1, 1000), (N) => forAll(terms.filter((n) => n > N), (n) => u(n) > 0));
+      const third = forAll(range(1, 1000), (N) => exists(terms.filter((n) => n > N), (n) => u(n) < 0));
+      assert.deepEqual([first, second, third], [true, false, true]);
+      // The exact negation of II has u_n <= 0; it matches III only because no term is 0.
+      assert.ok(forAll(terms, (n) => u(n) !== 0));
+      const notSecond = forAll(range(1, 1000), (N) => exists(terms.filter((n) => n > N), (n) => u(n) <= 0));
+      assert.equal(notSecond, third);
+    } },
+  { raw: '{m:n^2+3n+1} is odd&rdquo;. Which one', correct: 'A S is true',
+    check: () => {
+      assert.ok(forAll(WHOLE, (n) => !isEven(n * n + 3 * n + 1)));
+      assert.ok(forAll(WHOLE, (n) => isEven(n * (n + 3))));
+      assert.deepEqual([1, 2, 3].map((n) => n * n + 3 * n + 1), [5, 11, 19]);
+    } },
 ];
-const typed = questions.filter((q) => q.answers !== undefined);
-function questionFor(spec) {
-  const found = typed.filter((q) => q.raw.includes(spec.raw));
-  assert.equal(found.length, 1, `exactly one typed question matches "${spec.raw.slice(0, 50)}", found ${found.length}`);
-  return found[0];
-}
 
-test('every typed question is covered by exactly one case, and every case finds a question', () => {
-  const matched = CASES.map(questionFor);
-  assert.equal(new Set(matched).size, CASES.length);
-  assert.deepEqual(typed.filter((q) => !matched.includes(q)).map((q) => q.text.slice(0, 70)), [], 'every typed question has a case');
+test('every multiple-choice question has a case, and its right option is the one worked out here', () => {
+  checkCases(SOURCE, CASES);
 });
 
-test('each typed key is the value worked out here', () => {
-  for (const spec of CASES) {
-    const q = questionFor(spec);
-    assert.ok(near(Number(q.answers), spec.key), `${q.text.slice(0, 70)}: key ${q.answers} should be ${spec.key}`);
-  }
+test('every question has one right option, a reason on each wrong one, a ladder and a solution', () => {
+  checkEveryQuestion(SOURCE);
 });
 
-test('each wrong-answer value is a slip computed here, and is never the key', () => {
-  for (const spec of CASES) {
-    const q = questionFor(spec);
-    for (const value of q.wrong) {
-      assert.ok(!near(Number(value), spec.key), `${q.text.slice(0, 60)}: wrong value ${value} is the key`);
-      assert.ok(spec.slips.some((slip) => near(slip, Number(value))), `${q.text.slice(0, 60)}: wrong value ${value} is not a named slip (${spec.slips.join(', ')})`);
-    }
-    for (const slip of spec.slips) {
-      assert.ok(!near(slip, spec.key), `${q.text.slice(0, 60)}: slip ${slip} is the key`);
-    }
-  }
+test('the exam-style questions are lettered multiple choice with at least five options', () => {
+  checkExamStyle(SOURCE);
 });
 
-test('a mark scheme has as many marks as its question, and its last line names the key', () => {
-  for (const q of questions.filter((candidate) => candidate.marks > 0)) {
-    const lines = [...q.block.matchAll(/<li><b>([MAB])1<\/b>([\s\S]*?)<\/li>/g)];
-    assert.equal(lines.length, q.marks, `${q.text.slice(0, 60)}: ${lines.length} mark lines for ${q.marks} marks`);
-    if (q.answers !== undefined) assert.ok(lines.at(-1)[2].includes(q.answers), `${q.text.slice(0, 60)}: last mark line names the key`);
-  }
-  const examQuestions = questions.filter((candidate) => candidate.marks > 0);
-  const total = (part) => part.reduce((t, q) => t + q.marks, 0);
-  assert.equal(total(examQuestions), 10);
-  assert.equal(total(examQuestions.slice(0, 3)), 6);
-  assert.equal(total(examQuestions.slice(3)), 4);
+test('the page has the parts a logic page needs, no banned word and no arrow', () => {
+  checkLogicPageParts(SOURCE, { id: 'logic-quantifiers', nextId: 'logic-judging-proofs', nextTitle: 'Judging a proof', numberedSections: 3 });
+  assert.doesNotMatch(SOURCE, /how many values of \{m:k\}/i, 'no finite-list counting drills');
 });
-
-test('every multiple-choice question has exactly one right option and a reason for each wrong one', () => {
-  const choices = questions.filter((q) => q.type === 'mc');
-  assert.equal(choices.length, 7);
-  for (const q of choices) {
-    const options = [...q.block.matchAll(/<li data-correct>|<li data-why="([^"]+)"/g)];
-    assert.equal(options.filter((m) => m[0] === '<li data-correct>').length, 1, `${q.text.slice(0, 60)}: one right option`);
-    assert.equal(options.filter((m) => m[1]).length, 2, `${q.text.slice(0, 60)}: two wrong options with a reason`);
-  }
-});
-
-test('the page has the parts a topic needs and no banned word', () => {
-  assert.match(SOURCE, /\{page-facts\}\s*\{\/page-facts\}/);
-  assert.match(SOURCE, /class="flip-section"/);
-  assert.match(SOURCE, /<h2>Spot the mistake<\/h2>/);
-  assert.match(SOURCE, /<h2>Exam style<\/h2>/);
-  assert.match(SOURCE, /data-checklist="logic-quantifiers"/);
-  assert.match(SOURCE, /\{unlocks\}/);
-  assert.deepEqual([...SOURCE.matchAll(/<h2>(\d+)\. ([^<]+)<\/h2>/g)].map((m) => Number(m[1])), [1, 2, 3]);
-  assert.equal(/\b(just|simply|easy|easily|obviously|clearly)\b/i.test(plain(SOURCE)), false, 'a banned word');
-  assert.equal(/https?:\/\//.test(SOURCE), false, 'no external link');
-});
-
 
 test('the worked examples, faded examples and explanations say what is true', () => {
-  // lesson 1
-  assert.equal(trueFor(12, (k) => every([4, 8, 12], (n) => n % k === 0)), 3);
-  assert.equal(trueFor(12, (k) => some([5, 7, 9], (n) => n > k)), 8);
-  assert.equal(trueFor(15, (k) => every([6, 9, 15], (n) => n % k === 0)), 2);
-  assert.deepEqual(range(1, 15).filter((k) => every([6, 9, 15], (n) => n % k === 0)), [1, 3]);
-  assert.equal(2 * 3 % 4 === 0, false);
-  assert.deepEqual(range(1, 12).filter((k) => some([4, 6, 9, 10], (n) => n % k === 0)), [1, 2, 3, 4, 5, 6, 9, 10]);
-  assert.equal(range(1, 15).filter((k) => k % 2 === 1).length, 8);
-  // lesson 2
-  assert.equal(falseFor(15, (k) => every([3, 5, 7], (n) => (n + k) % 2 === 0)), 7);
-  assert.equal(falseFor(15, (k) => some([1, 2, 3], (n) => n * n > k)), 7);
-  assert.deepEqual(range(1, 15).filter((k) => !some([1, 2, 3], (n) => n * n > k))[0], 9);
-  assert.equal(falseFor(8, (k) => every([4, 6, 8], (n) => n % k === 0)), 6);
-  assert.equal(trueFor(8, (k) => every([4, 6, 8], (n) => n % k === 0)), 2);
-  assert.ok(![4, 6, 8].every((n) => n % 4 === 0));
-  assert.equal(trueFor(14, (k) => every(range(1, 6), (n) => (n + k) % 7 !== 0)), 2);
-  // lesson 3
-  assert.equal(trueFor(10, (k) => every([1, 2], (n) => some(range(1, 4), (m) => n + m === k))), 3);
-  assert.equal(trueFor(10, (k) => some(range(1, 4), (m) => every([1, 2], (n) => n + m === k))), 0);
-  assert.equal(trueFor(10, (k) => every([1, 2], (n) => some(range(1, 3), (m) => n * m === k))), 1);
-  assert.equal(trueFor(12, (k) => every([1, 2, 3], (n) => some(range(1, 5), (m) => n + m === k)) ), 3);
-  assert.ok(range(1, 8).every((n) => some(range(1, 9), (m) => m > n)) && !some(range(1, 9), (m) => every(range(1, 9), (n) => m > n)));
-  assert.deepEqual([6, 12].map((k) => [k / 2, k / 3]), [[3, 2], [6, 4]]);
-  // flip it
-  assert.equal(falseFor(30, (k) => every(range(1, 5), (n) => n * n !== k)), 5);
-  assert.equal(falseFor(100, (k) => every(range(1, 9), (n) => n * n !== k)), 9);
-  assert.ok(every(range(1, 5), (n) => n * n !== 10));
-  assert.ok(!range(-3, 3).some((y) => y * y === -1) && Math.max(...range(1, 9).map((n) => n * n)) === 81);
-  // spot the mistake
-  assert.ok(!every([2, 3], (n) => n % 2 === 0) && some([2, 3], (n) => n % 2 === 0));
-  assert.ok(every(range(1, 8), (n) => some(range(1, 9), (m) => m > n)));
-  assert.ok(every([2, 4, 6, 8], (n) => n % 2 === 0));
-  assert.ok(every([2, 3, 5, 7], (p) => p === 2 || p % 2 === 1) && some([2, 3, 5, 7], (p) => p % 2 === 0));
-  // exam style
-  assert.equal(trueFor(20, (k) => every([12, 18, 30], (n) => n % k === 0)), 4);
-  assert.deepEqual(range(1, 20).filter((k) => every([12, 18, 30], (n) => n % k === 0)), [1, 2, 3, 6]);
-  assert.ok(!some(range(1, 3), (m) => m > 3));
-  assert.ok(3 * 2 === 6 && 2 * 3 === 6 && 1 * 6 === 6);
-  assert.ok(2 + 1 === 3 && 4 + 1 === 5 && 3 + 1 === 4);
+  // Section 1: odd n gives n^2 - 1 = 4k(k + 1), a multiple of 8.
+  assert.ok(forAll(WHOLE.filter((n) => !isEven(n)), (n) => (n * n - 1) % 8 === 0));
+  // x^2 >= x: false over the reals (0.5), true over the integers.
+  assert.ok(0.25 < 0.5); assert.ok(forAll(range(-500, 500), (x) => x * x >= x));
+  // x^2 + x + 1 >= 3/4 for every real x.
+  assert.ok(forAll(REAL_GRID, (x) => x * x + x + 1 >= 0.75 - 1e-12));
+  // Faded: n^2 + n is even.
+  assert.ok(forAll(WHOLE, (n) => isEven(n * n + n)));
+  // Section 2: a multiple of 6 and of 4 is a multiple of 12, and 12 is not a multiple of 24.
+  assert.ok(forAll(WHOLE, (n) => !(isMultipleOf(6)(n) && isMultipleOf(4)(n)) || isMultipleOf(12)(n)));
+  assert.ok(!isMultipleOf(24)(12));
+  // Section 3: for every n there is m > n (m = n + 1); no single m beats every n.
+  assert.ok(forAll(WHOLE, (n) => n + 1 > n)); assert.equal(exists(WHOLE, (m) => forAll(WHOLE, (n) => m > n)), false);
+  // From drill to exam: f(x) = x^2 - 2x = (x - 1)^2 - 1 has least value -1 and passes every k at x = abs(k) + 3.
+  const f = (x) => x * x - 2 * x;
+  assert.ok(forAll(REAL_GRID, (x) => Math.abs(f(x) - ((x - 1) ** 2 - 1)) < 1e-9 && f(x) >= -1));
+  assert.ok(forAll(range(-100, 100), (k) => f(Math.abs(k) + 3) >= k));
 });
 
 test('the faded blanks are the values worked out here', () => {
-  const faded = SOURCE.split('<div class="worked faded">').slice(1).map((block) => [...block.slice(0, block.indexOf('</details>')).matchAll(/class="blank" data-answers="([^"]*)"/g)].map((m) => Number(m[1])));
-  assert.deepEqual(faded, [
-    [3, 2],
-    [trueFor(8, (k) => every([4, 6, 8], (n) => n % k === 0)), falseFor(8, (k) => every([4, 6, 8], (n) => n % k === 0))],
-    [3, trueFor(10, (k) => every([1, 2], (n) => some(range(1, 3), (m) => n * m === k)))],
-  ]);
+  const blanks = [...SOURCE.matchAll(/<span class="blank" data-answers="([^"]*)">/g)].map((m) => m[1]);
+  assert.deepEqual(blanks, ['even', 'true', 'is;exists', '10', 'every;all;each', 'is;exists']);
+});
+
+test('the added key-idea claims hold: the order of quantifiers, counting words, vacuous truth and "any"', () => {
+  // "There is a y such that for every x" implies "for every x there is a y", in every world; the reverse fails in some.
+  const thereIsYForEveryX = (w) => exists(w.seconds, (y) => forAll(w.firsts, (x) => w.relation(x, y)));
+  const forEveryXThereIsY = (w) => forAll(w.firsts, (x) => exists(w.seconds, (y) => w.relation(x, y)));
+  assert.ok(WORLDS.every((w) => !thereIsYForEveryX(w) || forEveryXThereIsY(w)));
+  assert.ok(WORLDS.some((w) => forEveryXThereIsY(w) && !thereIsYForEveryX(w)));
+  // Counting words and their negations, over every subset of a four-element set.
+  const subsets = range(0, 15).map((mask) => range(0, 3).filter((i) => mask & (1 << i)).length);
+  assert.ok(subsets.every((count) => !(count >= 1) === (count === 0)));
+  assert.ok(subsets.every((count) => !(count <= 1) === (count >= 2)));
+  assert.ok(subsets.every((count) => !(count === 1) === (count === 0 || count >= 2)));
+  // "Every X is Y" with no X is true: a for-all over an empty list holds.
+  assert.equal(forAll([], () => false), true);
+  assert.match(SOURCE, /vacuously true/);
+  assert.match(SOURCE, /but not the reverse/);
+  assert.match(SOURCE, /is there any \{m:x\} &hellip;\?&rdquo; it means some/);
 });

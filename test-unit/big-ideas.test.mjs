@@ -101,3 +101,19 @@ test('filling the hub leaves no token behind, and a hub with an unknown token fa
   assert.doesNotMatch(filled, /\{big-ideas-/);
   assert.throws(() => fillBigIdeasHub('{big-ideas-map}{big-ideas-map}'), /was not filled/);
 });
+
+test('every page names two next pages for "Keep exploring" (Stage 4), each a real page other than itself, with a reason', async () => {
+  {
+    const { renderKeepExploring } = await import('../scripts/build-big-ideas-hub.mjs');
+    const ids = new Set(BIG_IDEAS_PAGES.map((page) => page.id));
+    for (const page of BIG_IDEAS_PAGES) {
+      assert.equal(page.next.length, 2, `${page.id} names two next pages`);
+      for (const entry of page.next) {
+        assert.ok(ids.has(entry.id), `${page.id}: ${entry.id} is a page`);
+        assert.notEqual(entry.id, page.id, `${page.id} does not point at itself`);
+        assert.ok(entry.why.length > 10, `${page.id} to ${entry.id} has a reason`);
+      }
+      assert.match(renderKeepExploring(page.id), /<h3>Keep exploring<\/h3>/);
+    }
+  }
+});

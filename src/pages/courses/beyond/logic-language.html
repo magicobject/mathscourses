@@ -4,8 +4,8 @@
     <div>
       <span class="eyebrow">Logic &middot; Part 3</span>
       <h1>The language of logic</h1>
-      <p class="lead">Logic questions are won or lost on reading. &ldquo;Only if&rdquo;, &ldquo;unless&rdquo;, &ldquo;neither&hellip; nor&rdquo; and &ldquo;exactly one&rdquo; each have a precise meaning, and everyday speech uses some of them loosely. This page trains you to turn a sentence into a precise statement and back. The test is always the same: run the statement over a list of cases and count how often it is true, so every answer is a single whole number.</p>
-      <p class="where-use"><b>Where you will use this:</b> in the logic-and-proof multiple-choice questions, where one word changes the answer, and in written proofs where you must say exactly what is being assumed. Do these as short daily drills.</p>
+      <p class="lead">If you already think &ldquo;P implies Q, then modus ponens or modus tollens&rdquo;, you know the logic this page needs. What the reasoning questions test is reading: the reasoning paper&rsquo;s specification says it uses no logic symbols and no truth tables. The questions write the same statement as &ldquo;Q if P&rdquo;, &ldquo;P only if Q&rdquo;, &ldquo;Q is necessary for P&rdquo;, &ldquo;not P unless Q&rdquo; or &ldquo;every P is a Q&rdquo;, and then ask which conclusion follows. This page starts from one picture of &ldquo;if P then Q&rdquo;, names the two valid and the two invalid deductions, and then trains you to turn every exam wording back into that one form.</p>
+      <p class="where-use"><b>Where you will use this:</b> in every question of the reasoning paper that quotes a statement, and in written proofs where you must say exactly what is assumed and what is shown.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
   </div>
@@ -16,6 +16,20 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Beyond A-level Course</a> <span aria-hidden="true">/</span> <span>The language of logic</span></nav>
     {page-facts}
     {/page-facts}
+    <div class="key path-box">
+      <h2>Your path on this page</h2>
+      <ul class="tick">
+        <li>Start with section 1, the one picture everything else uses. It is short.</li>
+        <li>If you already use modus ponens and modus tollens, read the key idea of section 2 and do its check questions; skip its worked examples.</li>
+        <li>Section 3, the exam wordings, is the heart of the page. Do every question there, even if the rest feels familiar.</li>
+        <li>Section 4 is negation: what the statement says when it is false.</li>
+        <li>The box &ldquo;Check it by cases&rdquo; in section 4 is optional. The reasoning paper&rsquo;s specification says it uses no logic symbols and no truth tables.</li>
+        <li>Finish with &ldquo;From drill to exam&rdquo; and the exam-style questions. They are the reason the rest is here.</li>
+      </ul>
+      <p><b>Time:</b> 128 minutes in all (3 for the warm-up, 20 for each of 4 sections, 20 for the Flip it, Spot the mistake and Mixed review, 10 for From drill to exam and 15 for the exam-style questions). It is built to be done in short sittings; the page remembers which questions you have answered.</p>
+      <p><b>If you already know it:</b> If you get the warm-up question right and you already use modus ponens and modus tollens, read the key ideas of sections 1 and 2 and do their Check sets at a quick pace. Do not skip section 3: the exam wordings are what the questions test.</p>
+      <p><b>Leave with this one habit:</b> Before you use any sentence, rewrite it as &ldquo;if &hellip; then &hellip;&rdquo;.</p>
+    </div>
   </div>
 </section>
 
@@ -23,310 +37,479 @@
   <div class="wrap narrow">
     <h2>Warm-up: what do you remember?</h2>
     <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
-    <div class="q" data-answers="3" data-mode="value">
-      <p class="qtext">How many integers from 1 to 12 make the &ldquo;if&rdquo; part of this sentence true: &ldquo;if {m:n} is a multiple of 4 then {m:n} is even&rdquo;? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>The &ldquo;if&rdquo; part is only the part before &ldquo;then&rdquo;.</li></ol>
-      <ul class="wrong">
-        <li data-if="6">That counts the even numbers, which is the &ldquo;then&rdquo; part. The question asks about the &ldquo;if&rdquo; part.</li>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which value of {m:n} is a counterexample to &ldquo;if {m:n} is odd then {m:n} is prime&rdquo;?</p>
+      <ul class="options">
+        <li data-why="2 is even, so the &ldquo;if&rdquo; part is false. A case where the &ldquo;if&rdquo; part is false can never break the statement.">{m:n=2}</li>
+        <li data-why="7 is odd and prime: both parts are true, so it agrees with the statement.">{m:n=7}</li>
+        <li data-correct>{m:n=9}</li>
+        <li data-why="4 is even, so the &ldquo;if&rdquo; part is false, and the statement makes no claim about 4.">{m:n=4}</li>
       </ul>
-      <div class="solution"><p>The multiples of 4 from 1 to 12 are 4, 8 and 12: 3 numbers.</p></div>
-    </div>
-    <div class="q" data-answers="8" data-mode="value">
-      <p class="qtext">How many integers from 1 to 12 are not multiples of 3? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>Count the multiples of 3 first.</li></ol>
-      <ul class="wrong">
-        <li data-if="4">That counts the multiples of 3: 3, 6, 9 and 12. The question asks for the ones that are not.</li>
-      </ul>
-      <div class="solution"><p>There are 4 multiples of 3, so {m:12-4=8} are not.</p></div>
+      <ol class="ladder"><li>A counterexample must make the &ldquo;if&rdquo; part true. Which options are odd?</li><li>Of the odd ones, which is not prime?</li></ol>
+      <div class="solution"><p>A counterexample needs the &ldquo;if&rdquo; part true and the &ldquo;then&rdquo; part false. 9 is odd and {m:9=3*3} is not prime.</p></div>
     </div>
   </div>
 </section>
 
 <section>
   <div class="wrap narrow">
-    <h2>1. If, only if, unless, provided that</h2>
-    <p><b>An example first.</b> &ldquo;I will go out only if it is dry.&rdquo; If I am out, it must be dry: being out forces dry weather. But a dry day does not force me out. So the sentence says &ldquo;if I go out then it is dry&rdquo;. Compare &ldquo;I will go out if it is dry&rdquo;, which says &ldquo;if it is dry then I go out&rdquo;. The two sentences swap the roles, like a statement and its converse. A sentence with an unknown in it, such as &ldquo;n is even&rdquo;, is a {term:statement} once you give {m:n} a value, so you test it one value at a time.</p>
+    <h2>1. If P then Q: a claim about every case</h2>
+    <p><b>An example first.</b> Take the statement S: &ldquo;if {m:n} is a multiple of 6, then {m:n} is even&rdquo;. It is a claim about every whole number {m:n}. Each number is one case, and each case is one of four kinds. Call &ldquo;{m:n} is a multiple of 6&rdquo; P and &ldquo;{m:n} is even&rdquo; Q.</p>
+    <table class="key-table">
+      <thead><tr><th scope="col">Kind of case</th><th scope="col">Example</th><th scope="col">Does it break S?</th></tr></thead>
+      <tbody>
+        <tr><td>P true, Q true</td><td>12</td><td>No: the promise is kept</td></tr>
+        <tr><td>P true, Q false</td><td>none exists</td><td>Yes: the only kind that breaks S</td></tr>
+        <tr><td>P false, Q true</td><td>4</td><td>No: S promises nothing about 4</td></tr>
+        <tr><td>P false, Q false</td><td>7</td><td>No: S promises nothing about 7</td></tr>
+      </tbody>
+    </table>
+    <p>So S is true exactly when no case has P true and Q false. A case with P true and Q false is a {term:counterexample}. A number that is not a multiple of 6 can never be a counterexample, whether it is even or odd. In the language of the papers, P is the {term:conditional|antecedent} (the &ldquo;if&rdquo; part) and Q is the consequent (the &ldquo;then&rdquo; part).</p>
     <div class="key">
-      <p><b>Key idea:</b> every one of these is a {term:conditional}. Decide which part is P, the one that forces, and which is Q, the one that is forced, and write &ldquo;if P then Q&rdquo;.</p>
+      <p><b>Key idea:</b> &ldquo;if P then Q&rdquo; is broken only by a case where P is true and Q is false.</p>
       <ul class="tick">
-        <li>&ldquo;P only if Q&rdquo; means if P then Q.</li>
-        <li>&ldquo;P if Q&rdquo; means if Q then P, and &ldquo;P provided that Q&rdquo; means the same.</li>
-        <li>&ldquo;P unless Q&rdquo; means if not Q then P.</li>
-        <li>A conditional is false only for a value where P is true and Q is false. Everywhere else it is true, including where P is false.</li>
+        <li>To show it is false, one counterexample is enough.</li>
+        <li>A case where P is false never breaks it, whatever Q is.</li>
+        <li>To show it is true, you must cover every case where P is true: that is a proof, not a list of examples.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a claim about whole numbers</h3>
+      <p>Is &ldquo;if {m:n} is prime, then {m:n} is odd&rdquo; true?</p>
+      <ol class="steps"><li>The cases that could break it are the primes (P true). Look for a prime that is not odd.</li><li>2 is prime and even: P true, Q false. That is a counterexample.</li></ol>
+      <p>The statement is false. Notice that 9 (odd, not prime) says nothing either way: P is false for 9.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a claim about real numbers</h3>
+      <p>For real {m:x}, compare &ldquo;if {m:x^2>4} then {m:x>2}&rdquo; with &ldquo;if {m:x>2} then {m:x^2>4}&rdquo;.</p>
+      <ol class="steps"><li>First statement: {m:x=-3} gives {m:x^2=9>4} (P true) but {m:x>2} is false. A counterexample, so the first statement is false.</li><li>Second statement: if {m:x>2} then {m:x} is positive, so multiplying {m:x>2} by {m:x} keeps the direction: {m:x^2>2x}. And {m:2x>4}. So {m:x^2>4}. Every case with P true has Q true: the second statement is true.</li></ol>
+      <p>The two statements swap P and Q, so each is the {term:converse} of the other. One is true and the other false.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Is {m:n=3} a counterexample to &ldquo;if {m:n} is odd, then {m:n^2+1} is a multiple of 4&rdquo;?</p>
+      <ol class="steps"><li>3 is odd, so P is <span class="blank" data-answers="true">___</span> (write true or false).</li><li>{m:3^2+1} is <span class="blank" data-answers="10">___</span>, which is not a multiple of 4, so Q is <span class="blank" data-answers="false">___</span>.</li><li>So {m:n=3} is a counterexample, and the statement is false.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>P true and Q false is the one kind of case that breaks an if-then. In fact every odd {m:n} breaks it: {m:(2k+1)^2+1=4(k^2+k)+2}, which is 2 more than a multiple of 4.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: a claim about every case</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which value of {m:n} is a counterexample to &ldquo;if {m:n} is a multiple of 4, then {m:n} is a multiple of 8&rdquo;?</p>
+      <ul class="options">
+        <li data-why="8 is a multiple of 4 and of 8: both parts are true, so it agrees with the statement.">8</li>
+        <li data-correct>12</li>
+        <li data-why="6 is not a multiple of 4, so the &ldquo;if&rdquo; part is false and 6 cannot break the statement.">6</li>
+        <li data-why="16 is a multiple of 4 and of 8, so it agrees with the statement.">16</li>
+        <li data-why="7 is not a multiple of 4, so the statement makes no claim about it.">7</li>
+      </ul>
+      <ol class="ladder"><li>Only a case with the &ldquo;if&rdquo; part true can break the statement. Which options are multiples of 4?</li><li>Among those, you need one where the &ldquo;then&rdquo; part fails.</li></ol>
+      <div class="solution"><p>12 is a multiple of 4 (P true) and is not a multiple of 8 (Q false). That is the one kind of case that breaks an if-then.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For real {m:x}, take the statement &ldquo;if {m:x>3} then {m:x^2>9}&rdquo;. What does the case {m:x=-4} show?</p>
+      <ul class="options">
+        <li data-why="A counterexample needs the &ldquo;if&rdquo; part true. For x = &minus;4, x &gt; 3 is false.">It is a counterexample, so the statement is false</li>
+        <li data-why="x = &minus;4 is not greater than 3, so the &ldquo;if&rdquo; part is false, not true.">Both parts are true for {m:x=-4}, so it supports the statement</li>
+        <li data-correct>The &ldquo;if&rdquo; part is false, so this case cannot break the statement</li>
+        <li data-why="For x = &minus;4, x squared is 16, which is greater than 9: the &ldquo;then&rdquo; part is true, not false.">The &ldquo;if&rdquo; part is true and the &ldquo;then&rdquo; part is false</li>
+      </ul>
+      <ol class="ladder"><li>Decide each part separately for {m:x=-4}: is {m:-4>3}? Is {m:16>9}?</li><li>Which of the four kinds of case is it, and which kind can break an if-then?</li></ol>
+      <div class="solution"><p>{m:-4>3} is false and {m:16>9} is true. A case with P false makes no test of &ldquo;if P then Q&rdquo;.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For positive whole numbers {m:n}, which of these statements is false?</p>
+      <ul class="options">
+        <li data-why="A multiple of 6 is 6k = 3(2k), a multiple of 3. This one is true.">If {m:n} is a multiple of 6, then {m:n} is a multiple of 3</li>
+        <li data-why="If n were even, n squared would be even. So an odd square needs an odd n. This one is true.">If {m:n^2} is odd, then {m:n} is odd</li>
+        <li data-why="3 and 4 share no factor, so a number with both as factors has 12 as a factor. This one is true.">If {m:n} is a multiple of 3 and of 4, then {m:n} is a multiple of 12</li>
+        <li data-correct>If {m:n^2} is a multiple of 4, then {m:n} is a multiple of 4</li>
+      </ul>
+      <ol class="ladder"><li>For each statement, look for a case with the &ldquo;if&rdquo; part true and the &ldquo;then&rdquo; part false.</li><li>For the last one, try {m:n=2}.</li></ol>
+      <div class="solution"><p>{m:n=2} gives {m:n^2=4}, a multiple of 4, but 2 is not a multiple of 4. One counterexample makes the statement false.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">To show that a statement &ldquo;if P then Q&rdquo; about every whole number is false, what do you need?</p>
+      <ul class="options">
+        <li data-correct>One case with P true and Q false</li>
+        <li data-why="A case with P false never breaks an if-then, whatever Q is.">One case with P false and Q true</li>
+        <li data-why="A case with P false says nothing about the statement.">One case with P and Q both false</li>
+        <li data-why="A case with both parts true agrees with the statement, so it cannot disprove it.">One case with P and Q both true</li>
+        <li data-why="Far more than needed, and not even the point: the statement only fails where P is true and Q is false.">A proof that Q is false for every case</li>
+      </ul>
+      <ol class="ladder"><li>Which kind of case breaks the promise that &ldquo;if P then Q&rdquo; makes?</li></ol>
+      <div class="solution"><p>The statement promises Q in every case where P holds. One case with P and not Q breaks the promise.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Four deductions: two valid, two not</h2>
+    <p><b>An example first.</b> Suppose you know that this statement is true: &ldquo;if a whole number is a multiple of 9, then its digit sum is a multiple of 3&rdquo;. Then you are told one fact about a particular number. There are four kinds of fact.</p>
+    <ul class="tick">
+      <li>7209 is a multiple of 9 ({m:9*801=7209}). The &ldquo;if&rdquo; part is true, so its digit sum is a multiple of 3. (It is 18.) Valid.</li>
+      <li>5312 has digit sum 11, which is not a multiple of 3. The &ldquo;then&rdquo; part is false, so 5312 is not a multiple of 9. Valid: if it were a multiple of 9, its digit sum would be a multiple of 3.</li>
+      <li>21 has digit sum 3, a multiple of 3. Can you conclude that 21 is a multiple of 9? No: it is not.</li>
+      <li>30 is not a multiple of 9. Can you conclude that its digit sum is not a multiple of 3? No: its digit sum is 3.</li>
+    </ul>
+    <div class="key">
+      <p><b>Key idea:</b> if you know &ldquo;if P then Q&rdquo; is true, these are the four possible deductions.</p>
+      <ul class="tick">
+        <li><b>P is true, so Q is true.</b> {term:modus-ponens|Modus ponens}. Valid.</li>
+        <li><b>Q is false, so P is false.</b> {term:modus-tollens|Modus tollens}. Valid. It is the {term:contrapositive}, &ldquo;if not Q then not P&rdquo;, used forwards, and the contrapositive says the same as the original.</li>
+        <li><b>Q is true, so P is true.</b> {term:affirming-the-consequent|Affirming the consequent}. Not valid: it uses the converse, &ldquo;if Q then P&rdquo;, which is a different claim.</li>
+        <li><b>P is false, so Q is false.</b> {term:denying-the-antecedent|Denying the antecedent}. Not valid: it uses the {term:inverse-statement|inverse}, &ldquo;if not P then not Q&rdquo;, which is also a different claim.</li>
+        <li>The converse and the inverse say the same as each other (each is the contrapositive of the other), so they are true together or false together.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: what follows, and what does not</h3>
+      <p>For every real {m:x}, &ldquo;if {m:x>2} then {m:x^2>4}&rdquo; is true (section 1). What can you conclude about a real number {m:a} in each case? (a) {m:a=2.5}. (b) {m:a^2=3}. (c) {m:a^2=9}. (d) {m:a<=2}.</p>
+      <ol class="steps"><li>(a) P is true, so {m:a^2>4}: modus ponens. (Indeed {m:2.5^2=6.25}.)</li><li>(b) {m:a^2=3} is not greater than 4, so Q is false. By modus tollens P is false: {m:a<=2}.</li><li>(c) Q is true. Nothing follows about P: {m:a} could be 3 (with {m:a>2}) or {m:-3} (without). Concluding {m:a>2} would be affirming the consequent.</li><li>(d) P is false. Nothing follows about Q: {m:a=1} has {m:a^2<=4} but {m:a=-3} has {m:a^2>4}. Concluding {m:a^2<=4} would be denying the antecedent.</li></ol>
+      <p>Two of the four facts let you conclude something; the other two let you conclude nothing about the other part.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The statement &ldquo;if {m:n} is a multiple of 10, then {m:n} is even&rdquo; is true. Answer yes or no.</p>
+      <ol class="steps"><li>{m:n=70}. Does it follow that {m:n} is even? <span class="blank" data-answers="yes">___</span> (modus ponens).</li><li>{m:n=35}, which is odd. Does it follow that {m:n} is not a multiple of 10? <span class="blank" data-answers="yes">___</span> (modus tollens).</li><li>{m:n=14}, which is even. Does it follow that {m:n} is a multiple of 10? <span class="blank" data-answers="no">___</span> (that would be affirming the consequent).</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>14 is even and is not a multiple of 10, so the third deduction would reach a false conclusion from true facts. That is exactly what an invalid deduction can do.</p></details>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: four deductions</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">&ldquo;If it rains, the match is cancelled&rdquo; is true. The match was not cancelled. Which conclusion follows?</p>
+      <ul class="options">
+        <li data-correct>It did not rain</li>
+        <li data-why="If it had rained, the match would have been cancelled. It was not, so it cannot have rained.">It rained</li>
+        <li data-why="Something does follow here: the &ldquo;then&rdquo; part is false, and that rules out the &ldquo;if&rdquo; part (modus tollens).">Nothing can be concluded about the rain</li>
+        <li data-why="This contradicts the statement, which is given to be true: rain would have cancelled the match.">It rained, and the match went ahead anyway</li>
+      </ul>
+      <ol class="ladder"><li>Which part do you know about: the &ldquo;if&rdquo; part or the &ldquo;then&rdquo; part? Is it true or false?</li><li>Q is false. Which of the four deductions starts from &ldquo;Q is false&rdquo;?</li></ol>
+      <div class="solution"><p>The &ldquo;then&rdquo; part is false, so by modus tollens the &ldquo;if&rdquo; part is false: it did not rain.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A function f has this property: for every real {m:a}, if {m:f(a)=0} then {m:a>1}. Which of these must be true?</p>
+      <ul class="options">
+        <li data-why="Knowing 2 &gt; 1 is the &ldquo;then&rdquo; part true; concluding f(2) = 0 would be affirming the consequent. The function f(x) = x &minus; 3 has the property and f(2) = &minus;1.">{m:f(2)=0}</li>
+        <li data-correct>{m:f(0) != 0}</li>
+        <li data-why="The property says nothing about a = 3 beyond what is already true (3 &gt; 1). The function f(x) = x &minus; 3 has the property and f(3) = 0.">{m:f(3) != 0}</li>
+        <li data-why="The property never says f has a zero. The constant function f(x) = 1 has the property and no zeros at all.">f has at least one zero</li>
+      </ul>
+      <ol class="ladder"><li>Take {m:a=0}. Is the &ldquo;then&rdquo; part, {m:0>1}, true or false?</li><li>The &ldquo;then&rdquo; part is false, so which deduction can you make about {m:f(0)}?</li></ol>
+      <div class="solution"><p>For {m:a=0}, {m:0>1} is false, so by modus tollens {m:f(0)=0} is false: {m:f(0) != 0}. The other options can fail for a function with the property, such as {m:f(x)=x-3} or {m:f(x)=1}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">&ldquo;If a quadrilateral is a square, then its diagonals are equal in length&rdquo; is true. Jo says: &ldquo;Quadrilateral K has equal diagonals, so K is a square.&rdquo; Which deduction has Jo made?</p>
+      <ul class="options">
+        <li data-correct>Affirming the consequent, which is not valid</li>
+        <li data-why="Denying the antecedent starts from the &ldquo;if&rdquo; part being false. Jo starts from the &ldquo;then&rdquo; part being true.">Denying the antecedent, which is not valid</li>
+        <li data-why="Modus tollens starts from the &ldquo;then&rdquo; part being false. Jo starts from it being true.">Modus tollens, which is valid</li>
+        <li data-why="Modus ponens starts from the &ldquo;if&rdquo; part being true. Jo does not know K is a square; that is what Jo concludes.">Modus ponens, which is valid</li>
+      </ul>
+      <ol class="ladder"><li>Which part is Jo told: &ldquo;square&rdquo; or &ldquo;equal diagonals&rdquo;?</li><li>Jo goes from Q to P. Is there a shape with equal diagonals that is not a square?</li></ol>
+      <div class="solution"><p>Jo goes from Q true to P true. A rectangle that is not a square has equal diagonals, so the deduction can fail.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">&ldquo;If a number is a multiple of 4, then it is even&rdquo; is true. Sam says: &ldquo;6 is not a multiple of 4, so 6 is odd.&rdquo; What is Sam&rsquo;s mistake?</p>
+      <ul class="options">
+        <li data-why="Sam starts from the &ldquo;if&rdquo; part being false, not from the &ldquo;then&rdquo; part being true.">Affirming the consequent</li>
+        <li data-correct>Denying the antecedent: from P false, Sam concludes Q false</li>
+        <li data-why="The statement is true: every multiple of 4 is 2 times an even number. The error is in Sam&rsquo;s deduction.">The statement is false</li>
+        <li data-why="Modus tollens would start from &ldquo;6 is odd&rdquo;, which Sam does not know; it is Sam&rsquo;s conclusion.">There is no mistake: this is modus tollens</li>
+      </ul>
+      <ol class="ladder"><li>What is P and what is Q? Which one is Sam told about?</li><li>From &ldquo;P is false&rdquo;, does anything follow about Q?</li></ol>
+      <div class="solution"><p>From P false, nothing follows about Q. Sam&rsquo;s deduction uses the inverse, &ldquo;if not a multiple of 4 then odd&rdquo;, which is false for 6.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which statement says the same as &ldquo;if it is a weekday, the shop is open&rdquo;?</p>
+      <ul class="options">
+        <li data-correct>If the shop is not open, it is not a weekday</li>
+        <li data-why="This is the converse: it swaps the parts. The shop could be open at the weekend too.">If the shop is open, it is a weekday</li>
+        <li data-why="This is the inverse: it negates both parts without swapping. The original says nothing about weekends.">If it is not a weekday, the shop is not open</li>
+        <li data-why="This claims both parts are always true. The original makes a promise only about weekdays.">It is a weekday and the shop is open</li>
+      </ul>
+      <ol class="ladder"><li>Which of the converse, the inverse and the contrapositive says the same as the original?</li><li>The contrapositive swaps the two parts and negates both.</li></ol>
+      <div class="solution"><p>The contrapositive, &ldquo;if not Q then not P&rdquo;, is true in exactly the same cases as &ldquo;if P then Q&rdquo;.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. One statement, many exam wordings</h2>
+    <p><b>An example first.</b> Each of these sentences says exactly the same thing about a whole number {m:n}: &ldquo;if {m:n} is a multiple of 12, then {m:n} is a multiple of 4&rdquo;; &ldquo;{m:n} is a multiple of 4 if {m:n} is a multiple of 12&rdquo;; &ldquo;{m:n} is a multiple of 12 only if {m:n} is a multiple of 4&rdquo;; &ldquo;being a multiple of 12 is sufficient for being a multiple of 4&rdquo;; &ldquo;being a multiple of 4 is necessary for being a multiple of 12&rdquo;; &ldquo;every multiple of 12 is a multiple of 4&rdquo;; &ldquo;{m:n} cannot be a multiple of 12 without being a multiple of 4&rdquo;. The papers rarely write &ldquo;if P then Q&rdquo; plainly. They use these.</p>
+    <p><b>Reading &ldquo;only if&rdquo;.</b> A club rule says &ldquo;you may enter only if you have a ticket&rdquo;. Anyone who enters has a ticket: if you enter, then you have a ticket. It does not promise that a ticket gets you in. So &ldquo;P only if Q&rdquo; is &ldquo;if P then Q&rdquo;, with the parts in the same order as the sentence.</p>
+    <p><b>Reading &ldquo;unless&rdquo;.</b> &ldquo;The match goes ahead unless it rains&rdquo; means &ldquo;if it does not rain, the match goes ahead&rdquo;. It says nothing about what happens if it rains. So &ldquo;A unless B&rdquo; is &ldquo;if not B then A&rdquo;, which is the same as &ldquo;A or B&rdquo;. In particular &ldquo;not P unless Q&rdquo; is &ldquo;if not Q then not P&rdquo;, the contrapositive of &ldquo;if P then Q&rdquo;.</p>
+    <table class="key-table">
+      <caption>Ways the papers write &ldquo;if P then Q&rdquo;</caption>
+      <thead><tr><th scope="col">Wording</th><th scope="col">Means</th></tr></thead>
+      <tbody>
+        <tr><td>If P then Q. P implies Q.</td><td>if P then Q</td></tr>
+        <tr><td>Q if P. Q whenever P. Q provided that P.</td><td>if P then Q</td></tr>
+        <tr><td>P only if Q. P only when Q. Only Qs are Ps.</td><td>if P then Q</td></tr>
+        <tr><td>P is sufficient for Q.</td><td>if P then Q</td></tr>
+        <tr><td>Q is necessary for P. P requires Q.</td><td>if P then Q</td></tr>
+        <tr><td>Q follows from P. P guarantees Q.</td><td>if P then Q</td></tr>
+        <tr><td>Every P is a Q. All P are Q.</td><td>for each object: if it is P then it is Q</td></tr>
+        <tr><td>P cannot hold without Q. There is no P that is not Q.</td><td>if P then Q</td></tr>
+        <tr><td>Not P unless Q.</td><td>if P then Q</td></tr>
+        <tr><td>If not Q then not P.</td><td>if P then Q (the contrapositive)</td></tr>
+      </tbody>
+    </table>
+    <table class="key-table">
+      <caption>Other wordings, and what they mean</caption>
+      <thead><tr><th scope="col">Wording</th><th scope="col">Means</th></tr></thead>
+      <tbody>
+        <tr><td>P if and only if Q. P exactly when Q. P is necessary and sufficient for Q. P is equivalent to Q.</td><td>if P then Q, and if Q then P</td></tr>
+        <tr><td>A unless B.</td><td>if not B then A; the same as A or B</td></tr>
+        <tr><td>A or B. At least one of A and B.</td><td>one or both are true</td></tr>
+        <tr><td>Neither A nor B.</td><td>not A and not B</td></tr>
+        <tr><td>Not both A and B. At most one of A and B.</td><td>not A or not B</td></tr>
+        <tr><td>Exactly one of A and B.</td><td>one is true and the other is false</td></tr>
+        <tr><td>Not every X is Y.</td><td>at least one X is not Y</td></tr>
+        <tr><td>No X is Y.</td><td>if something is X then it is not Y (each X fails to be Y)</td></tr>
+        <tr><td>&ldquo;If P then Q&rdquo; is false.</td><td>some case has P true and Q false</td></tr>
+      </tbody>
+    </table>
+    <p><b>Everyday meaning is not exam meaning.</b> In everyday speech &ldquo;if&rdquo; and &ldquo;unless&rdquo; are often meant both ways, and &ldquo;or&rdquo; is often meant as &ldquo;one or the other but not both&rdquo;. The papers use the mathematical meaning: &ldquo;if&rdquo; and &ldquo;unless&rdquo; give one direction only, and &ldquo;or&rdquo; includes the case where both hold.</p>
+    <p>The same tables are in the glossary, under {term:exam-wording-if-then|exam wordings for if-then} and {term:exam-wording-connectives|exam wordings for and, or, not}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> before you do any mathematics, rewrite the sentence as &ldquo;if &hellip; then &hellip;&rdquo; (or with and, or, not).</p>
+      <ul class="tick">
+        <li>Find P by asking: which part, when it is true, forces the other part to be true?</li>
+        <li>&ldquo;Only if&rdquo; and &ldquo;is necessary for&rdquo; are where the order flips most often. Check them twice.</li>
+        <li>Then decide which of the four deductions of section 2 the question is asking about.</li>
       </ul>
     </div>
     <div class="worked">
       <h3>Worked example: only if</h3>
-      <p>For how many integers {m:n} from 1 to 30 is &ldquo;{m:n} is a multiple of 10 only if {m:n} is a multiple of 4&rdquo; true?</p>
-      <ol class="steps"><li>&ldquo;Only if&rdquo; gives: if {m:n} is a multiple of 10 then {m:n} is a multiple of 4.</li><li>It is false where {m:n} is a multiple of 10 but not of 4: that is 10 and 30. (20 is a multiple of both.)</li></ol>
-      <p>False for 2 values, so it is true for {m:30-2=28} values.</p>
+      <p>For whole numbers {m:n}: is &ldquo;{m:n^2} is even only if {m:n} is even&rdquo; true?</p>
+      <ol class="steps"><li>&ldquo;P only if Q&rdquo; is &ldquo;if P then Q&rdquo;: if {m:n^2} is even, then {m:n} is even.</li><li>Use the contrapositive: if {m:n} is odd, {m:n=2k+1}, then {m:n^2=4k^2+4k+1=2(2k^2+2k)+1}, which is odd. So the contrapositive is true, and so is the statement.</li></ol>
+      <p>True. The contrapositive was the shorter direction to prove.</p>
     </div>
     <div class="worked">
       <h3>Worked example: unless</h3>
-      <p>For how many integers {m:n} from 1 to 12 is &ldquo;{m:n} is odd unless {m:n} is a multiple of 3&rdquo; true?</p>
-      <ol class="steps"><li>&ldquo;Unless&rdquo; gives: if {m:n} is not a multiple of 3 then {m:n} is odd.</li><li>It is false where {m:n} is not a multiple of 3 and not odd: 2, 4, 8 and 10.</li></ol>
-      <p>False for 4 values, so true for {m:12-4=8} values.</p>
+      <p>For whole numbers {m:n} from 2 upwards: is &ldquo;{m:n} is prime unless {m:n} is a multiple of 3&rdquo; true?</p>
+      <ol class="steps"><li>&ldquo;A unless B&rdquo; is &ldquo;if not B then A&rdquo;: if {m:n} is not a multiple of 3, then {m:n} is prime.</li><li>A counterexample needs {m:n} not a multiple of 3 and not prime: {m:n=4}.</li></ol>
+      <p>False. Notice that the multiples of 3, prime or not, can never be counterexamples: for them the &ldquo;if&rdquo; part is false.</p>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>For how many integers {m:n} from 1 to 18 is &ldquo;{m:n} is a multiple of 4 if {m:n} is a multiple of 6&rdquo; true?</p>
-      <ol class="steps"><li>&ldquo;P if Q&rdquo; means if Q then P: if {m:n} is a multiple of 6 then {m:n} is a multiple of 4.</li><li>It is false for a multiple of 6 that is not a multiple of 4. The smallest is <span class="blank" data-answers="6">___</span>, and there are <span class="blank" data-answers="2">___</span> such values (6 and 18).</li><li>So it is true for <span class="blank" data-answers="16">___</span> values.</li></ol>
-      <details class="check-line"><summary>Check my answer</summary><p>12 is a multiple of 6 and of 4, so the sentence holds there. For {m:n=5} the &ldquo;if&rdquo; part is false, so the sentence is true there too.</p></details>
+      <p>&ldquo;Being a multiple of 3 is necessary for being a multiple of 15.&rdquo;</p>
+      <ol class="steps"><li>The part that forces the other is &ldquo;{m:n} is a multiple of <span class="blank" data-answers="15">___</span>&rdquo;.</li><li>So the sentence says: if {m:n} is a multiple of 15, then {m:n} is a multiple of <span class="blank" data-answers="3">___</span>.</li><li>Is it true? <span class="blank" data-answers="true">___</span> (write true or false).</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>&ldquo;Q is necessary for P&rdquo; means you cannot have P without Q: if P then Q. Every multiple of 15 is {m:15k=3(5k)}, a multiple of 3.</p></details>
     </div>
   </div>
 </section>
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: if, only if, unless</h2>
-    <div class="q" data-answers="15" data-mode="value">
-      <p class="qtext">For how many integers from 1 to 20 is this sentence true: &ldquo;{m:n} is a multiple of 4 if {m:n} is even&rdquo;? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>&ldquo;P if Q&rdquo; means if Q then P. Which part is Q?</li></ol>
-      <ul class="wrong">
-        <li data-if="20">That reads the sentence the other way round: if {m:n} is a multiple of 4 then {m:n} is even, which is true for all 20. Here the &ldquo;if&rdquo; part is &ldquo;{m:n} is even&rdquo;.</li>
-        <li data-if="10">That counts the even numbers, where the &ldquo;if&rdquo; part is true. Every odd number makes the &ldquo;if&rdquo; part false, so the sentence is true for those too.</li>
+    <h2>Check your knowledge: exam wordings</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these does <em>not</em> say the same as &ldquo;if a shape is a square, then it is a rectangle&rdquo;?</p>
+      <ul class="options">
+        <li data-why="&ldquo;Q if P&rdquo; is &ldquo;if P then Q&rdquo;: this says the same.">A shape is a rectangle if it is a square</li>
+        <li data-why="&ldquo;P only if Q&rdquo; is &ldquo;if P then Q&rdquo;: this says the same.">A shape is a square only if it is a rectangle</li>
+        <li data-why="&ldquo;P is sufficient for Q&rdquo; is &ldquo;if P then Q&rdquo;: this says the same.">Being a square is sufficient for being a rectangle</li>
+        <li data-why="&ldquo;Q is necessary for P&rdquo; is &ldquo;if P then Q&rdquo;: this says the same.">Being a rectangle is necessary for being a square</li>
+        <li data-correct>A shape is a square if it is a rectangle</li>
       </ul>
-      <div class="solution"><p>The sentence says: if {m:n} is even then {m:n} is a multiple of 4. It is false for the even numbers that are not multiples of 4: 2, 6, 10, 14 and 18. So it is true for {m:20-5=15} values.</p></div>
-    </div>
-    <div class="q" data-answers="17" data-mode="value">
-      <p class="qtext">For how many integers from 1 to 20 is this sentence true: &ldquo;{m:n} is a multiple of 3 only if {m:n} is odd&rdquo;? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>&ldquo;Only if&rdquo; gives: if {m:n} is a multiple of 3 then {m:n} is odd.</li></ol>
-      <ul class="wrong">
-        <li data-if="3">That is the number of values where the sentence is false: 6, 12 and 18. The question asks for how many make it true.</li>
-        <li data-if="6">That is the number of multiples of 3. The sentence is also true for every number that is not a multiple of 3.</li>
-      </ul>
-      <div class="solution"><p>It is false for multiples of 3 that are even: 6, 12 and 18. So it is true for {m:20-3=17} values.</p></div>
-    </div>
-    <div class="q" data-answers="20" data-mode="value">
-      <p class="qtext">For how many integers from 1 to 24 is this sentence true: &ldquo;{m:n} is prime unless {m:n} is even&rdquo;? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>&ldquo;Unless&rdquo; gives: if {m:n} is not even then {m:n} is prime.</li><li>1 is not prime.</li></ol>
-      <ul class="wrong">
-        <li data-if="8">That counts the odd primes. The sentence is also true for every even number, where the &ldquo;if&rdquo; part is false.</li>
-        <li data-if="4">That counts the odd numbers that are not prime: 1, 9, 15 and 21. Those are where the sentence is false, not true.</li>
-      </ul>
-      <div class="solution"><p>It is false for odd numbers that are not prime: 1, 9, 15 and 21. So it is true for {m:24-4=20} values.</p></div>
-    </div>
-    <div class="q" data-answers="36" data-mode="value">
-      <p class="qtext">For how many integers from 1 to 36 is this sentence true: &ldquo;{m:n} is even provided that {m:n} is a multiple of 12&rdquo;? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>&ldquo;P provided that Q&rdquo; means if Q then P.</li></ol>
-      <ul class="wrong">
-        <li data-if="21">That reads it as: if {m:n} is even then {m:n} is a multiple of 12. The condition after &ldquo;provided that&rdquo; is the &ldquo;if&rdquo; part.</li>
-      </ul>
-      <div class="solution"><p>The sentence says: if {m:n} is a multiple of 12 then {m:n} is even. Every multiple of 12 is even, so it is never false: true for all 36 values.</p></div>
+      <ol class="ladder"><li>Rewrite each option as &ldquo;if &hellip; then &hellip;&rdquo;, using the table.</li><li>Which one has &ldquo;rectangle&rdquo; as the &ldquo;if&rdquo; part?</li></ol>
+      <div class="solution"><p>&ldquo;A shape is a square if it is a rectangle&rdquo; is &ldquo;if it is a rectangle then it is a square&rdquo;: the converse. The other four are the original in different words.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which sentence means the same as &ldquo;{m:x>5} only if {m:x>3}&rdquo;?</p>
+      <p class="qtext">Which statement means the same as &ldquo;the alarm sounds unless the door is locked&rdquo;?</p>
       <ul class="options">
-        <li data-correct>If {m:x>5} then {m:x>3}</li>
-        <li data-why="This is the converse. x = 4 is greater than 3 but not greater than 5, so this one is false while the original is true.">If {m:x>3} then {m:x>5}</li>
-        <li data-why="This says both directions hold. The original only says that x greater than 5 forces x greater than 3.">{m:x>5} if and only if {m:x>3}</li>
+        <li data-correct>If the door is not locked, the alarm sounds</li>
+        <li data-why="This reads &ldquo;unless&rdquo; as a promise about a locked door. The sentence says nothing about what happens when the door is locked.">If the door is locked, the alarm does not sound</li>
+        <li data-why="This says that a sounding alarm means an unlocked door. The sentence allows the alarm to sound when the door is locked.">If the alarm sounds, the door is not locked</li>
+        <li data-why="The sentence gives the opposite: if the alarm does not sound, the door is locked (the contrapositive). This option is the same as &lsquo;if the door is locked, the alarm sounds&rsquo;, which the sentence does not say.">If the alarm does not sound, the door is not locked</li>
+        <li data-why="This says both things happen at once, every time. The sentence is a conditional promise.">The alarm sounds and the door is not locked</li>
       </ul>
-      <ol class="ladder"><li>Which part is the one that forces the other?</li></ol>
-      <div class="solution"><p>&ldquo;P only if Q&rdquo; means if P then Q, with P as {m:x>5} and Q as {m:x>3}.</p></div>
+      <ol class="ladder"><li>&ldquo;A unless B&rdquo; means &ldquo;if not B then A&rdquo;. What are A and B here?</li><li>A is &ldquo;the alarm sounds&rdquo;; B is &ldquo;the door is locked&rdquo;.</li></ol>
+      <div class="solution"><p>&ldquo;If not B then A&rdquo;: if the door is not locked, the alarm sounds. When the door is locked, the sentence makes no promise either way.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A school rule: &ldquo;you may borrow a laptop only if you have signed the form&rdquo;. Priya has signed the form. What follows?</p>
+      <ul class="options">
+        <li data-correct>Nothing about whether Priya may borrow a laptop</li>
+        <li data-why="That reads &ldquo;only if&rdquo; as &ldquo;if&rdquo;. The rule says everyone who borrows a laptop has signed, not that everyone who has signed may borrow one.">Priya may borrow a laptop</li>
+        <li data-why="The rule does not stop people who have signed; it stops people who have not.">Priya may not borrow a laptop</li>
+        <li data-why="&ldquo;Only if&rdquo; is one direction only. Nothing in the rule says signing is enough.">Priya may borrow a laptop, because the rule is an if and only if</li>
+      </ul>
+      <ol class="ladder"><li>Write the rule as &ldquo;if &hellip; then &hellip;&rdquo;. Which part comes first?</li><li>You know the &ldquo;then&rdquo; part is true. Which of the four deductions is that?</li></ol>
+      <div class="solution"><p>The rule is &ldquo;if you may borrow a laptop, then you have signed the form&rdquo;. Knowing Priya has signed is knowing Q is true, and nothing follows about P.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which if-then statement is &ldquo;being odd is necessary for being a prime greater than 2&rdquo;?</p>
+      <ul class="options">
+        <li data-correct>If {m:n} is a prime greater than 2, then {m:n} is odd</li>
+        <li data-why="This makes &ldquo;odd&rdquo; the &ldquo;if&rdquo; part. But a necessary condition is the one that is forced, the &ldquo;then&rdquo; part. (This one is false: 9.)">If {m:n} is odd, then {m:n} is a prime greater than 2</li>
+        <li data-why="&ldquo;Necessary&rdquo; is one direction only. &ldquo;Necessary and sufficient&rdquo; would be needed for both.">{m:n} is odd if and only if {m:n} is a prime greater than 2</li>
+        <li data-why="This is the inverse: it negates both parts without swapping. It is a different claim (and false: 9 is not prime, but it is not even).">If {m:n} is not a prime greater than 2, then {m:n} is even</li>
+      </ul>
+      <ol class="ladder"><li>&ldquo;Q is necessary for P&rdquo;: you cannot have P without Q. Which part is P here?</li><li>P is &ldquo;a prime greater than 2&rdquo;, the thing that cannot happen without being odd.</li></ol>
+      <div class="solution"><p>You cannot be a prime greater than 2 without being odd: if {m:n} is a prime greater than 2, then {m:n} is odd.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which if-then statement is &ldquo;no prime is a multiple of 4&rdquo;?</p>
+      <ul class="options">
+        <li data-correct>If {m:n} is prime, then {m:n} is not a multiple of 4</li>
+        <li data-why="This is about numbers that are not prime, which &ldquo;no prime is &hellip;&rdquo; does not mention (and it is false: 6).">If {m:n} is not prime, then {m:n} is a multiple of 4</li>
+        <li data-why="This says multiples of 4 are prime, the opposite of the sentence.">If {m:n} is a multiple of 4, then {m:n} is prime</li>
+        <li data-why="&ldquo;Some prime is not a multiple of 4&rdquo; is much weaker: it is about one prime, not every prime.">Some prime is not a multiple of 4</li>
+      </ul>
+      <ol class="ladder"><li>&ldquo;No X is Y&rdquo; means: if something is X then it is not Y. What is X here?</li><li>Each prime fails to be a multiple of 4. Now write that as an if-then.</li></ol>
+      <div class="solution"><p>&ldquo;No prime is a multiple of 4&rdquo; means each prime fails to be a multiple of 4: if {m:n} is prime then {m:n} is not a multiple of 4.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">For a whole number {m:n}, a question states &ldquo;{m:n} is even or {m:n} is a multiple of 3&rdquo;. Is the statement true for {m:n=6}?</p>
+      <ul class="options">
+        <li data-correct>True: both parts hold, and &ldquo;or&rdquo; in the papers includes the case where both hold</li>
+        <li data-why="That is the everyday &ldquo;one or the other but not both&rdquo;. In the papers &ldquo;or&rdquo; is inclusive: one or both.">False: both parts hold, and &ldquo;or&rdquo; means exactly one</li>
+        <li data-why="In mathematics &ldquo;or&rdquo; has one meaning, inclusive, so the statement is not ambiguous.">Neither: the statement is ambiguous for {m:n=6}</li>
+        <li data-why="Mathematics writes &ldquo;or&rdquo; and means &ldquo;and/or&rdquo;. No extra words are needed for the both case.">True only if the question writes &ldquo;and/or&rdquo;</li>
+      </ul>
+      <ol class="ladder"><li>Is 6 even? Is 6 a multiple of 3?</li><li>Which cases does the exam&rsquo;s &ldquo;A or B&rdquo; allow? Look at the table.</li></ol>
+      <div class="solution"><p>6 is even and 6 is a multiple of 3. &ldquo;A or B&rdquo; means one or both are true, so the statement is true for {m:n=6}. A question that wants &ldquo;not both&rdquo; says &ldquo;exactly one&rdquo;.</p></div>
     </div>
   </div>
 </section>
 
 <section>
   <div class="wrap narrow">
-    <h2>2. And, or, not, neither, exactly one</h2>
-    <p><b>An example first.</b> A menu says &ldquo;tea or coffee&rdquo;, and you expect to pick one. In mathematics {term:inclusive-or} is used: &ldquo;A or B&rdquo; is true when A is true, when B is true, and when both are. Among the integers from 1 to 10, the numbers that are even or a multiple of 3 are 2, 3, 4, 6, 8, 9 and 10: that is 7. The number 6 is in both lists and counts once. To count &ldquo;A or B&rdquo;, add the two counts and take away the overlap, which would otherwise be counted twice.</p>
+    <h2>4. Negation: what the statement says when it is false</h2>
+    <p><b>An example first.</b> Take &ldquo;if {m:x^2=1} then {m:x=1}&rdquo;, for every real {m:x}. It is false, because {m:x=-1} has {m:x^2=1} and {m:x != 1}. So its {term:negation}, the statement that is true exactly when it is false, is &ldquo;there is a real {m:x} with {m:x^2=1} and {m:x != 1}&rdquo;. It is <em>not</em> &ldquo;if {m:x^2=1} then {m:x != 1}&rdquo;: that is false too ({m:x=1}). The negation of an if-then is an <b>and</b>: P and not Q.</p>
     <div class="key">
-      <p><b>Key idea:</b> reduce each phrase to a rule on the two parts, then count with the overlap in mind.</p>
+      <p><b>Key idea:</b> the negation says exactly how the statement fails.</p>
       <ul class="tick">
-        <li>&ldquo;A or B&rdquo;: at least one is true. Count is the number for A plus the number for B, minus the number for both.</li>
-        <li>&ldquo;Neither A nor B&rdquo;: both are false, which is the same as &ldquo;not A and not B&rdquo;. Count is the total minus the &ldquo;A or B&rdquo; count.</li>
-        <li>&ldquo;Not both A and B&rdquo;: they are not both true. Count is the total minus the number for both.</li>
-        <li>&ldquo;Exactly one of A and B&rdquo;: one is true and the other is not. Count is the number for A plus the number for B, minus twice the number for both.</li>
+        <li>Not (if P then Q) is: P and not Q. For a claim about every case: some case has P true and Q false.</li>
+        <li>Not (A and B) is: not A or not B.</li>
+        <li>Not (A or B) is: not A and not B. That is &ldquo;neither A nor B&rdquo;.</li>
+        <li>Not (every X is Y) is: some X is not Y. Not (no X is Y) is: some X is Y.</li>
+        <li>&ldquo;If P then not Q&rdquo; and &ldquo;if not P then not Q&rdquo; are not negations of &ldquo;if P then Q&rdquo;.</li>
       </ul>
     </div>
     <div class="worked">
-      <h3>Worked example: neither</h3>
-      <p>How many integers from 1 to 20 are neither multiples of 2 nor multiples of 5?</p>
-      <ol class="steps"><li>Multiples of 2: 10. Multiples of 5: 4. Multiples of both, that is of 10: 2.</li><li>Multiples of 2 or 5: {m:10+4-2=12}.</li></ol>
-      <p>Neither: {m:20-12=8}. These are 1, 3, 7, 9, 11, 13, 17 and 19.</p>
+      <h3>Worked example: negating &ldquo;and&rdquo;</h3>
+      <p>For whole numbers {m:n}, write the negation of &ldquo;{m:n} is even and {m:n>10}&rdquo;.</p>
+      <ol class="steps"><li>&ldquo;A and B&rdquo; fails when at least one part fails.</li><li>So the negation is &ldquo;{m:n} is odd or {m:n<=10}&rdquo;.</li></ol>
+      <p>Check with {m:n=4}: the original is false (4 is not above 10) and the negation is true (4 is at most 10). Exactly one of the two is true, as it must be.</p>
     </div>
-    <div class="worked">
-      <h3>Worked example: exactly one</h3>
-      <p>For how many integers from 1 to 24 is exactly one of &ldquo;{m:n} is a multiple of 4&rdquo; and &ldquo;{m:n} is a multiple of 6&rdquo; true?</p>
-      <ol class="steps"><li>Multiples of 4: 6. Multiples of 6: 4. Both, so multiples of 12: 2.</li><li>Exactly one: {m:6+4-2*2=6}.</li></ol>
-      <p>The two multiples of 12 are in both lists, so they are not &ldquo;exactly one&rdquo;. They are taken out of each list, which is why the overlap is subtracted twice.</p>
-    </div>
+    <details class="aside-cases">
+      <summary>Optional: check it by cases</summary>
+      <p>The reasoning paper&rsquo;s specification says it uses no logic symbols and no truth tables, so this is for you, not for the paper. When two wordings look alike, listing the four kinds of case is a sure check. Each row is one kind of case.</p>
+      <table class="key-table">
+        <thead><tr><th scope="col">P</th><th scope="col">Q</th><th scope="col">if P then Q</th><th scope="col">if not Q then not P</th><th scope="col">if Q then P</th></tr></thead>
+        <tbody>
+          <tr><td>true</td><td>true</td><td>true</td><td>true</td><td>true</td></tr>
+          <tr><td>true</td><td>false</td><td>false</td><td>false</td><td>true</td></tr>
+          <tr><td>false</td><td>true</td><td>true</td><td>true</td><td>false</td></tr>
+          <tr><td>false</td><td>false</td><td>true</td><td>true</td><td>true</td></tr>
+        </tbody>
+      </table>
+      <p>The first two statement columns agree in every row, so the contrapositive says the same as the original. The converse disagrees in two rows, so it does not.</p>
+    </details>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>For how many integers from 1 to 24 is &ldquo;not both a multiple of 3 and a multiple of 4&rdquo; true?</p>
-      <ol class="steps"><li>Both means a multiple of 12: there are <span class="blank" data-answers="2">___</span> of them (12 and 24).</li><li>Not both: 24 minus 2 is <span class="blank" data-answers="22">___</span>.</li></ol>
-      <details class="check-line"><summary>Check my answer</summary><p>The number 6 is a multiple of 3 but not of 4, so it is &ldquo;not both&rdquo;, and is counted in the 22.</p></details>
+      <p>Write the negation of &ldquo;f is an increasing function or {m:f(0)=0}&rdquo;.</p>
+      <ol class="steps"><li>&ldquo;A or B&rdquo; fails only when both parts fail.</li><li>The negation: f is <span class="blank" data-answers="not">___</span> an increasing function <span class="blank" data-answers="and">___</span> {m:f(0) != 0}.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>Not (A or B) is not A and not B. With &ldquo;or&rdquo; in the middle, it could be true at the same time as the original (f increasing and {m:f(0) != 0}), so it would not be the negation.</p></details>
     </div>
   </div>
 </section>
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: and, or, not</h2>
-    <div class="q" data-answers="18" data-mode="value">
-      <p class="qtext">How many integers from 1 to 30 are even or a multiple of 5? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>Add the two counts and take away the overlap.</li></ol>
-      <ul class="wrong">
-        <li data-if="21">That adds the two counts, 15 and 6, without taking away the numbers that are in both lists: 10, 20 and 30.</li>
+    <h2>Check your knowledge: negation</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">For whole numbers {m:n}, which is the negation of &ldquo;if {m:n} is a multiple of 3, then {m:n} is odd&rdquo;?</p>
+      <ul class="options">
+        <li data-correct>Some multiple of 3 is even</li>
+        <li data-why="This is another if-then. Both it and the original are false (try 3 and 6), so it cannot be the negation.">If {m:n} is a multiple of 3, then {m:n} is even</li>
+        <li data-why="This is the inverse. It is about numbers that are not multiples of 3, which the original says nothing about.">If {m:n} is not a multiple of 3, then {m:n} is even</li>
+        <li data-why="This is far too strong: the original fails as soon as one multiple of 3 is even.">Every multiple of 3 is even</li>
+        <li data-why="This is the converse, a different if-then, not a negation.">If {m:n} is odd, then {m:n} is a multiple of 3</li>
       </ul>
-      <div class="solution"><p>Even: 15. Multiples of 5: 6. Both, so multiples of 10: 3. Or: {m:15+6-3=18}.</p></div>
-    </div>
-    <div class="q" data-answers="10" data-mode="value">
-      <p class="qtext">How many integers from 1 to 30 are neither even nor a multiple of 3? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>Count the even-or-multiple-of-3 numbers first.</li></ol>
-      <ul class="wrong">
-        <li data-if="20">That is the number of integers that are even or a multiple of 3. The question asks for the ones that are neither.</li>
-        <li data-if="15">That is the number that are not even only. Some of the odd numbers are multiples of 3, which are excluded too.</li>
-      </ul>
-      <div class="solution"><p>Even: 15. Multiples of 3: 10. Both, so multiples of 6: 5. Even or 3: {m:15+10-5=20}. Neither: {m:30-20=10}.</p></div>
-    </div>
-    <div class="q" data-answers="12" data-mode="value">
-      <p class="qtext">For how many integers from 1 to 30 is exactly one of these true: &ldquo;{m:n} is a multiple of 3&rdquo;, &ldquo;{m:n} is a multiple of 5&rdquo;? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>The multiples of 15 satisfy both, so exclude them.</li></ol>
-      <ul class="wrong">
-        <li data-if="14">That is &ldquo;at least one&rdquo;: it counts 15 and 30, which satisfy both. &ldquo;Exactly one&rdquo; leaves them out.</li>
-        <li data-if="16">That adds the two counts, 10 and 6, with no overlap taken away at all.</li>
-      </ul>
-      <div class="solution"><p>Multiples of 3: 10. Multiples of 5: 6. Both: 2. Exactly one: {m:10+6-2*2=12}.</p></div>
-    </div>
-    <div class="q" data-answers="25" data-mode="value">
-      <p class="qtext">For how many integers from 1 to 30 is &ldquo;not both even and a multiple of 3&rdquo; true? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>Both even and a multiple of 3 means a multiple of 6.</li></ol>
-      <ul class="wrong">
-        <li data-if="5">That is the number of multiples of 6, where both are true. The question asks for the numbers where they are not both true.</li>
-        <li data-if="20">That is the number that are even or a multiple of 3 (at least one). &ldquo;Not both&rdquo; only removes the 5 multiples of 6.</li>
-      </ul>
-      <div class="solution"><p>Multiples of 6: 5. Not both: {m:30-5=25}.</p></div>
+      <ol class="ladder"><li>The negation describes how the statement fails. What does a counterexample look like?</li><li>A counterexample is a case with P true and Q false. Say that there is one.</li></ol>
+      <div class="solution"><p>The statement fails exactly when some multiple of 3 is not odd. (It does fail: 6.)</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which sentence is the negation of &ldquo;{m:n} is even or {m:n} is a multiple of 5&rdquo;?</p>
+      <p class="qtext">For real {m:x} and {m:y}, which is the negation of &ldquo;{m:x>0} and {m:y>0}&rdquo;?</p>
       <ul class="options">
-        <li data-correct>{m:n} is odd and {m:n} is not a multiple of 5</li>
-        <li data-why="n = 4 makes the original true (it is even), but this sentence is also true for 4 (4 is not a multiple of 5), so it cannot be the negation. The negation needs both parts false: odd and not a multiple of 5.">{m:n} is odd or {m:n} is not a multiple of 5</li>
-        <li data-why="This only negates the first part. n = 5 makes both this sentence and the original true, so it cannot be the negation.">{m:n} is odd</li>
+        <li data-correct>{m:x<=0} or {m:y<=0}</li>
+        <li data-why="With &ldquo;and&rdquo;, x = &minus;1 and y = 1 makes both the original and this one false. A negation must be true when the original is false.">{m:x<=0} and {m:y<=0}</li>
+        <li data-why="x = 0, y = 5 makes the original false, but neither x &lt; 0 nor y &lt; 0 holds. The opposite of &gt; is &le;, not &lt;.">{m:x<0} or {m:y<0}</li>
+        <li data-why="x = 1, y = 1 makes the original true and this true as well, so it is not the negation.">{m:x>0} or {m:y>0}</li>
       </ul>
-      <ol class="ladder"><li>The original fails only when both parts fail.</li></ol>
-      <div class="solution"><p>&ldquo;A or B&rdquo; is false exactly when A is false and B is false.</p></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap narrow">
-    <h2>3. Truth tables: count the cases</h2>
-    <p><b>An example first.</b> With two statements P and Q there are four cases: both true, P true and Q false, P false and Q true, both false. A sentence is a rule that says which cases it is true in. For &ldquo;P and Q&rdquo; the only true case is the first, with both true, so it is true in 1 of the 4 cases. Counting the true cases is a precise way to compare two sentences: if they are true in exactly the same cases, they mean the same.</p>
-    <div class="key">
-      <p><b>Key idea:</b> write the four cases and mark where the sentence is true. Two sentences that are true in the same cases mean the same.</p>
-      <ul class="tick">
-        <li>&ldquo;P and Q&rdquo; is true only when both are true. &ldquo;P or Q&rdquo; is false only when both are false.</li>
-        <li>&ldquo;Exactly one of P and Q&rdquo; is true when they differ. &ldquo;P if and only if Q&rdquo; is true when they agree.</li>
-        <li>With three statements there are {m:2^3=8} cases.</li>
-      </ul>
-    </div>
-    <div class="worked">
-      <h3>Worked example: not both and De Morgan</h3>
-      <p>Are &ldquo;not (P and Q)&rdquo; and &ldquo;(not P) or (not Q)&rdquo; the same?</p>
-      <ol class="steps"><li>&ldquo;P and Q&rdquo; is true only when both are true. So &ldquo;not (P and Q)&rdquo; is true in every case except that one.</li><li>&ldquo;(not P) or (not Q)&rdquo; is false only when both parts are false, which means P and Q are both true. So it is true in every case except that one.</li></ol>
-      <p>Both are true in exactly the same cases, so they mean the same.</p>
-    </div>
-    <div class="worked">
-      <h3>Worked example: three statements</h3>
-      <p>In how many of the 8 cases is &ldquo;P and (Q or R)&rdquo; true?</p>
-      <ol class="steps"><li>P must be true: that leaves 4 cases for Q and R.</li><li>Q or R is false only when both are false: 1 of those 4. So 3 cases work.</li></ol>
-      <p>The sentence is true in 3 of the 8 cases.</p>
-    </div>
-    <div class="worked faded">
-      <h3>Now you finish it</h3>
-      <p>In how many of the 4 cases is &ldquo;if P then Q&rdquo; false?</p>
-      <ol class="steps"><li>It is false only when P is true and Q is false: <span class="blank" data-answers="1">___</span> case.</li><li>So it is true in 4 minus 1, which is <span class="blank" data-answers="3">___</span> cases.</li></ol>
-      <details class="check-line"><summary>Check my answer</summary><p>The case where P is false is true whatever Q is, which adds 2 cases to the single case where both are true.</p></details>
-    </div>
-  </div>
-</section>
-<section class="ckw">
-  <div class="wrap narrow">
-    <h2>Check your knowledge: truth tables</h2>
-    <div class="q" data-answers="2" data-mode="value">
-      <p class="qtext">In how many of the 4 cases is &ldquo;exactly one of P and Q&rdquo; true? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>List the cases where one is true and the other false.</li></ol>
-      <ul class="wrong">
-        <li data-if="3">That is &ldquo;at least one&rdquo;. It includes the case where both are true, which &ldquo;exactly one&rdquo; leaves out.</li>
-        <li data-if="1">That is only one of the two ways. P can be the true one, or Q can.</li>
-      </ul>
-      <div class="solution"><p>P true with Q false, and P false with Q true: 2 cases.</p></div>
-    </div>
-    <div class="q" data-answers="1" data-mode="value">
-      <p class="qtext">In how many of the 4 cases is &ldquo;neither P nor Q&rdquo; true? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>Neither means both are false.</li></ol>
-      <ul class="wrong">
-        <li data-if="3">That is &ldquo;not both&rdquo;, which is true unless both are true. &ldquo;Neither&rdquo; needs both to be false.</li>
-        <li data-if="2">That is &ldquo;exactly one&rdquo;. &ldquo;Neither&rdquo; has no true part at all.</li>
-      </ul>
-      <div class="solution"><p>Only the case with P false and Q false: 1 case.</p></div>
-    </div>
-    <div class="q" data-answers="3" data-mode="value">
-      <p class="qtext">In how many of the 4 cases is &ldquo;not both P and Q&rdquo; true? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>When is &ldquo;both P and Q&rdquo; true?</li></ol>
-      <ul class="wrong">
-        <li data-if="1">That is &ldquo;neither&rdquo;. &ldquo;Not both&rdquo; only needs at least one of them to be false.</li>
-        <li data-if="2">That is &ldquo;exactly one&rdquo;. &ldquo;Not both&rdquo; is also true when both are false.</li>
-      </ul>
-      <div class="solution"><p>&ldquo;Both&rdquo; is true in 1 case, so &ldquo;not both&rdquo; is true in the other 3.</p></div>
-    </div>
-    <div class="q" data-answers="3" data-mode="value">
-      <p class="qtext">In how many of the 4 cases is &ldquo;P unless Q&rdquo; true? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>&ldquo;P unless Q&rdquo; means if not Q then P.</li></ol>
-      <ul class="wrong">
-        <li data-if="2">That reads &ldquo;unless&rdquo; as &ldquo;exactly one&rdquo;. If Q is true and P is also true, the sentence is still true, because the &ldquo;if&rdquo; part (not Q) is false.</li>
-        <li data-if="1">That counts only the case where P and Q are both true. The sentence is also true in the other cases where P is true or Q is true.</li>
-      </ul>
-      <div class="solution"><p>It fails only when Q is false and P is false. So it is true in 3 cases; it matches &ldquo;P or Q&rdquo;.</p></div>
+      <ol class="ladder"><li>&ldquo;A and B&rdquo; fails when at least one part fails. What is the opposite of {m:x>0}?</li></ol>
+      <div class="solution"><p>Not (A and B) is not A or not B. The opposite of {m:x>0} is {m:x<=0}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which sentence is true in exactly one of the four cases?</p>
+      <p class="qtext">Which is the negation of &ldquo;neither A nor B&rdquo;?</p>
       <ul class="options">
-        <li data-correct>Neither P nor Q</li>
-        <li data-why="This is true unless both are true, so it is true in 3 of the 4 cases.">Not both P and Q</li>
-        <li data-why="This is true when one is true and the other false, so in 2 of the 4 cases.">Exactly one of P and Q</li>
+        <li data-correct>A or B (at least one of them)</li>
+        <li data-why="&ldquo;Neither&rdquo; fails as soon as one of them is true. Both is more than needed.">A and B</li>
+        <li data-why="This is &ldquo;not both&rdquo;. It is true when both are false, which is exactly when &ldquo;neither&rdquo; is true, so it is not the negation.">Not A or not B</li>
+        <li data-why="This leaves out the case where both are true, where &ldquo;neither&rdquo; is false.">Exactly one of A and B</li>
       </ul>
-      <ol class="ladder"><li>Count the cases for each option.</li></ol>
-      <div class="solution"><p>&ldquo;Neither&rdquo; needs both false, which is a single case.</p></div>
+      <ol class="ladder"><li>&ldquo;Neither A nor B&rdquo; means not A and not B. When does that fail?</li></ol>
+      <div class="solution"><p>Not (not A and not B) is A or B: at least one is true.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which is the negation of &ldquo;every student in the class passed&rdquo;?</p>
+      <ul class="options">
+        <li data-correct>At least one student in the class did not pass</li>
+        <li data-why="&ldquo;No student passed&rdquo; is much stronger. One student failing is enough to make the original false.">No student in the class passed</li>
+        <li data-why="This can be true at the same time as the original, so it is not the negation.">At least one student in the class passed</li>
+        <li data-why="Again far too strong: the original fails as soon as one student fails.">Every student in the class failed</li>
+      </ul>
+      <ol class="ladder"><li>What is the least that would make &ldquo;every student passed&rdquo; false?</li></ol>
+      <div class="solution"><p>Not (every X is Y) is: some X is not Y.</p></div>
     </div>
   </div>
 </section>
 
 <section class="flip-section">
   <div class="wrap narrow">
-    <h2>Flip it: from the sentence back to the condition</h2>
-    <p>So far you have been given a sentence and counted where it is true. Flipping it means starting from the count and finding the condition that produced it, then testing a value to check.</p>
+    <h2>Flip it: from an if-then to the exam wording</h2>
+    <p>So far you have turned exam wordings into &ldquo;if P then Q&rdquo;. Flipping it means starting from &ldquo;if P then Q&rdquo; and writing it in the wording a question uses, so that you recognise it when you meet it.</p>
     <div class="worked">
-      <h3>Worked example: which {m:k} work?</h3>
-      <p>For which {m:k} from 1 to 12 is &ldquo;{m:n} is a multiple of {m:k} only if {m:n} is a multiple of 3&rdquo; true for every {m:n} from 1 to 12?</p>
-      <ol class="steps"><li>The sentence says: if {m:n} is a multiple of {m:k} then {m:n} is a multiple of 3. Take {m:n=k}: {m:k} itself is a multiple of {m:k}, so {m:k} must be a multiple of 3.</li><li>Check that every multiple of such a {m:k} is a multiple of 3: if {m:k} is 3, 6, 9 or 12 then every multiple of {m:k} is a multiple of 3.</li></ol>
-      <p>So {m:k=3}, 6, 9 or 12: 4 values. Test {m:k=4}: {m:n=4} is a multiple of 4 but not of 3, so the sentence fails.</p>
+      <h3>Worked example: three wordings</h3>
+      <p>Write &ldquo;if a number is a multiple of 8, then it is a multiple of 2&rdquo; with &ldquo;only if&rdquo;, with &ldquo;necessary&rdquo; and with &ldquo;unless&rdquo;.</p>
+      <ol class="steps"><li>&ldquo;P only if Q&rdquo;: a number is a multiple of 8 only if it is a multiple of 2.</li><li>&ldquo;Q is necessary for P&rdquo;: being a multiple of 2 is necessary for being a multiple of 8.</li><li>&ldquo;Not P unless Q&rdquo;: a number is not a multiple of 8 unless it is a multiple of 2.</li></ol>
+      <p>Check the last one: &ldquo;not P unless Q&rdquo; is &ldquo;if not Q then not P&rdquo;, the contrapositive, which says the same as the original.</p>
     </div>
   </div>
 </section>
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: flip it</h2>
-    <div class="q" data-answers="10" data-mode="value">
-      <p class="qtext">For how many values of {m:k} from 1 to 20 is &ldquo;{m:n} is a multiple of {m:k} only if {m:n} is even&rdquo; true for every {m:n} from 1 to 20? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>Try {m:n=k}: {m:k} is a multiple of {m:k}, so {m:k} must be even.</li></ol>
-      <ul class="wrong">
-        <li data-if="20">That says every {m:k} works. Test {m:k=3}: {m:n=3} is a multiple of 3 but is odd, so the sentence fails.</li>
-        <li data-if="5">That counts only the multiples of 4. Any even {m:k} works, because every multiple of an even number is even.</li>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which sentence says &ldquo;if the light is green, then the door is open&rdquo; using &ldquo;only if&rdquo;?</p>
+      <ul class="options">
+        <li data-correct>The light is green only if the door is open</li>
+        <li data-why="This is &ldquo;if the door is open then the light is green&rdquo;: the converse.">The door is open only if the light is green</li>
+        <li data-why="&ldquo;P if Q&rdquo; is &ldquo;if Q then P&rdquo;: this is the converse, and it does not use &ldquo;only if&rdquo;.">The light is green if the door is open</li>
+        <li data-why="&ldquo;Only when&rdquo; works like &ldquo;only if&rdquo;, so this is &ldquo;if the door is open then the light is green&rdquo;: the converse.">The door is open only when the light is green</li>
       </ul>
-      <div class="solution"><p>{m:k} must be even, and then every multiple of it is even. The even {m:k} from 1 to 20 are 2, 4, &hellip;, 20: 10 values.</p></div>
+      <ol class="ladder"><li>&ldquo;P only if Q&rdquo; keeps P first. What is P here?</li></ol>
+      <div class="solution"><p>P is &ldquo;the light is green&rdquo;: P only if Q.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which sentence means the same as &ldquo;if {m:n} is odd then {m:n} is not a multiple of 4&rdquo;?</p>
+      <p class="qtext">Which sentence says &ldquo;if a number is a multiple of 25, then it is a multiple of 5&rdquo; using &ldquo;necessary&rdquo;?</p>
       <ul class="options">
-        <li data-correct>{m:n} is a multiple of 4 only if {m:n} is even</li>
-        <li data-why="This says if n is even then n is a multiple of 4, which is false for n = 2, so it is not the same.">{m:n} is a multiple of 4 if {m:n} is even</li>
-        <li data-why="This says if n is not a multiple of 4 then n is odd, which is false for n = 2.">{m:n} is odd unless {m:n} is a multiple of 4</li>
+        <li data-correct>Being a multiple of 5 is necessary for being a multiple of 25</li>
+        <li data-why="This says you cannot be a multiple of 5 without being a multiple of 25: the converse, and false (10).">Being a multiple of 25 is necessary for being a multiple of 5</li>
+        <li data-why="&ldquo;Sufficient&rdquo; would make &ldquo;multiple of 5&rdquo; the &ldquo;if&rdquo; part: the converse.">Being a multiple of 5 is sufficient for being a multiple of 25</li>
+        <li data-why="This claims both directions, but only one is given.">Being a multiple of 5 is necessary and sufficient for being a multiple of 25</li>
       </ul>
-      <ol class="ladder"><li>Write each option as an if-then, then compare.</li></ol>
-      <div class="solution"><p>The original is the contrapositive of &ldquo;if {m:n} is a multiple of 4 then {m:n} is even&rdquo;, which is &ldquo;{m:n} is a multiple of 4 only if {m:n} is even&rdquo;.</p></div>
+      <ol class="ladder"><li>&ldquo;Q is necessary for P&rdquo;. Which part is Q, the part that is forced?</li></ol>
+      <div class="solution"><p>Q is &ldquo;a multiple of 5&rdquo;: you cannot be a multiple of 25 without it.</p></div>
     </div>
   </div>
 </section>
@@ -336,34 +519,37 @@
     <h2>Spot the mistake</h2>
     <p class="intro">Each question gives someone&rsquo;s working. Choose what is wrong with it.</p>
     <div class="q" data-type="mc">
-      <p class="qtext">Ana says: &ldquo;&lsquo;{m:x>3} only if {m:x>5}&rsquo; means that if {m:x>5} then {m:x>3}.&rdquo; What is wrong?</p>
+      <p class="qtext">Ana reads &ldquo;{m:x>5} only if {m:x>3}&rdquo; as &ldquo;if {m:x>3} then {m:x>5}&rdquo;. What is wrong?</p>
       <ul class="options">
-        <li data-correct>&ldquo;Only if&rdquo; points the other way: the sentence means if {m:x>3} then {m:x>5}, and {m:x=4} shows it is false</li>
-        <li data-why="The sentence is not true as written, so this is not a fix. x = 4 is greater than 3 but not greater than 5.">Nothing is wrong: the sentence is true</li>
-        <li data-why="This turns it into an if and only if, which is a stronger claim than either direction on its own.">It means {m:x>3} if and only if {m:x>5}</li>
+        <li data-correct>&ldquo;Only if&rdquo; keeps the order: it means if {m:x>5} then {m:x>3}</li>
+        <li data-why="Ana&rsquo;s version is false (x = 4), while the sentence is true, so they cannot mean the same.">Nothing is wrong</li>
+        <li data-why="&ldquo;Only if&rdquo; is one direction, not both.">It means {m:x>5} if and only if {m:x>3}</li>
+        <li data-why="Every &ldquo;only if&rdquo; sentence can be written as an if-then; that is the point of the table.">&ldquo;Only if&rdquo; cannot be written as an if-then</li>
       </ul>
-      <ol class="ladder"><li>Which part comes before &ldquo;only if&rdquo;?</li></ol>
-      <div class="solution"><p>The part before &ldquo;only if&rdquo; is P, the one that forces: if {m:x>3} then {m:x>5}.</p></div>
+      <ol class="ladder"><li>Which part comes before &ldquo;only if&rdquo;? In &ldquo;P only if Q&rdquo;, which part is the &ldquo;if&rdquo; part?</li></ol>
+      <div class="solution"><p>&ldquo;P only if Q&rdquo; is &ldquo;if P then Q&rdquo;. Ana has written the converse.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Ben says: &ldquo;{m:n} is even or {m:n} is a multiple of 3 is false for {m:n=6}, because 6 is both.&rdquo; What is wrong?</p>
+      <p class="qtext">Ben says: &ldquo;The negation of &lsquo;for every real {m:x}, if {m:x>1} then {m:x^2>x}&rsquo; is &lsquo;for every real {m:x}, if {m:x>1} then {m:x^2<=x}&rsquo;.&rdquo; What is wrong?</p>
       <ul class="options">
-        <li data-correct>In mathematics &ldquo;or&rdquo; includes the case where both are true, so the sentence is true for 6</li>
-        <li data-why="The sentence is not false for 6. Being in both lists does not make it fail.">Nothing is wrong: &ldquo;or&rdquo; excludes both</li>
-        <li data-why="6 is both, and the sentence only needs one part true, so it is true. The count of values has nothing to do with it.">The sentence is true only for 6</li>
+        <li data-correct>The negation of an if-then is an &ldquo;and&rdquo;: some real {m:x} has {m:x>1} and {m:x^2<=x}</li>
+        <li data-why="A statement and its negation must always have opposite truth values. Ben&rsquo;s rule fails that test: &lsquo;for every real x, if x &gt; 1 then x &gt; 2&rsquo; and Ben&rsquo;s version &lsquo;for every real x, if x &gt; 1 then x &le; 2&rsquo; are both false (x = 1.5 breaks the first, x = 3 the second).">Nothing is wrong</li>
+        <li data-why="This is about x &le; 1, which the original says nothing about.">The negation is &ldquo;if {m:x<=1} then {m:x^2<=x}&rdquo;</li>
+        <li data-why="This is the converse, which is a different claim, not a negation.">The negation is &ldquo;if {m:x^2>x} then {m:x>1}&rdquo;</li>
       </ul>
-      <ol class="ladder"><li>How many parts must be true for &ldquo;A or B&rdquo; to be true?</li></ol>
-      <div class="solution"><p>Inclusive or: at least one part true, and 6 has both, so the sentence is true.</p></div>
+      <ol class="ladder"><li>How does an if-then fail? Write that as a sentence.</li></ol>
+      <div class="solution"><p>The statement fails exactly when some {m:x} has {m:x>1} and {m:x^2<=x}. (It never fails: for {m:x>1}, {m:x^2-x=x(x-1)>0}.)</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Cara says: &ldquo;The negation of &lsquo;{m:n} is even or {m:n} is a multiple of 3&rsquo; is &lsquo;{m:n} is odd or {m:n} is not a multiple of 3&rsquo;.&rdquo; What is wrong?</p>
+      <p class="qtext">Cara says: &ldquo;The library is open unless it is a bank holiday. Today is a bank holiday, so the library is shut.&rdquo; What is wrong?</p>
       <ul class="options">
-        <li data-correct>The negation must use and: {m:n} is odd and {m:n} is not a multiple of 3</li>
-        <li data-why="Negating each part is right; the connecting word is the mistake. Or becomes and when you negate.">The parts should not be negated</li>
-        <li data-why="The two parts can both be negated at once, for example n = 5. The mistake is the connecting word, not whether they can overlap.">The two negated parts can never be true together</li>
+        <li data-correct>&ldquo;Unless&rdquo; only says what happens when it is not a bank holiday; on a bank holiday the sentence says nothing</li>
+        <li data-why="Cara has gone beyond the sentence. It does not say a bank holiday closes the library.">Nothing is wrong</li>
+        <li data-why="The sentence does not say the library is open on a bank holiday either. Nothing follows.">It should be: it is a bank holiday, so the library is open</li>
+        <li data-why="&ldquo;Unless&rdquo; is one direction only: if not B then A.">&ldquo;Unless&rdquo; means &ldquo;if and only if not&rdquo;</li>
       </ul>
-      <ol class="ladder"><li>Test {m:n=4}: is the original true? Is Cara&rsquo;s version?</li></ol>
-      <div class="solution"><p>{m:n=4} makes the original true, so its negation must be false. Cara&rsquo;s version is true for 4 (4 is not a multiple of 3), so it cannot be the negation.</p></div>
+      <ol class="ladder"><li>Write the sentence as &ldquo;if not B then A&rdquo;. Which part did Cara learn about?</li></ol>
+      <div class="solution"><p>The sentence is &ldquo;if it is not a bank holiday, the library is open&rdquo;. Cara knows the &ldquo;if&rdquo; part is false, and nothing follows: that is denying the antecedent.</p></div>
     </div>
   </div>
 </section>
@@ -371,97 +557,39 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: mixed review</h2>
-    <div class="q" data-answers="34" data-mode="value">
-      <p class="qtext">For how many integers from 1 to 36 is this sentence true: &ldquo;{m:n} is a multiple of 9 only if {m:n} is a multiple of 6&rdquo;? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>It is false for multiples of 9 that are not multiples of 6.</li></ol>
-      <ul class="wrong">
-        <li data-if="2">That is the number of values where the sentence is false: 9 and 27. The question asks for how many make it true.</li>
-        <li data-if="4">That is the number of multiples of 9. The sentence is also true for every number that is not a multiple of 9.</li>
+    <div class="q" data-type="mc">
+      <p class="qtext">&ldquo;If a polygon is a regular hexagon, then each of its angles is 120&deg;&rdquo; is true. Polygon K has an angle of 90&deg;. What follows?</p>
+      <ul class="options">
+        <li data-correct>K is not a regular hexagon</li>
+        <li data-why="A regular hexagon has every angle 120&deg;, so a 90&deg; angle rules it out.">K is a regular hexagon</li>
+        <li data-why="Something does follow: the &ldquo;then&rdquo; part is false for K.">Nothing follows</li>
+        <li data-why="Many polygons have a 90&deg; angle. Nothing in the statement points to a square.">K is a square</li>
       </ul>
-      <div class="solution"><p>The multiples of 9 are 9, 18, 27 and 36. Of these, 9 and 27 are not multiples of 6. So it is true for {m:36-2=34} values.</p></div>
+      <ol class="ladder"><li>Is the &ldquo;then&rdquo; part true or false for K?</li><li>Which deduction starts from &ldquo;Q is false&rdquo;?</li></ol>
+      <div class="solution"><p>Not every angle of K is 120&deg;, so Q is false, and by modus tollens K is not a regular hexagon.</p></div>
     </div>
-    <div class="q" data-answers="8" data-mode="value">
-      <p class="qtext">How many integers from 1 to 24 are neither a multiple of 2 nor a multiple of 3? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>Multiples of 2 or 3, then take from 24.</li></ol>
-      <ul class="wrong">
-        <li data-if="16">That is the number that are a multiple of 2 or of 3. The question asks for the ones that are neither.</li>
-        <li data-if="12">That is the number that are not even only. Some odd numbers are multiples of 3, which are excluded too.</li>
+    <div class="q" data-type="mc">
+      <p class="qtext">For positive whole numbers, which number is a counterexample to &ldquo;every multiple of 3 is odd unless it is a multiple of 6&rdquo;?</p>
+      <ul class="options">
+        <li data-why="9 is odd, so it agrees with the statement.">9</li>
+        <li data-why="12 is a multiple of 6, so for 12 the &ldquo;if&rdquo; part (not a multiple of 6) is false.">12</li>
+        <li data-why="15 is odd, so it agrees with the statement.">15</li>
+        <li data-why="18 is a multiple of 6, so the statement makes no claim about it.">18</li>
+        <li data-correct>There is no counterexample</li>
       </ul>
-      <div class="solution"><p>Multiples of 2: 12. Of 3: 8. Of 6: 4. Either: {m:12+8-4=16}. Neither: {m:24-16=8}.</p></div>
+      <ol class="ladder"><li>Rewrite: for each multiple of 3, if it is not a multiple of 6, then it is odd.</li><li>A counterexample would be a multiple of 3, not a multiple of 6, and even. Can a number be even and a multiple of 3 without being a multiple of 6?</li></ol>
+      <div class="solution"><p>An even multiple of 3 is a multiple of 6, so no number has all three properties. The statement is true and has no counterexample.</p></div>
     </div>
-    <div class="q" data-answers="2" data-mode="value">
-      <p class="qtext">In how many of the 4 cases is &ldquo;P if and only if Q&rdquo; true? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>It is true when P and Q have the same truth value.</li></ol>
-      <ul class="wrong">
-        <li data-if="1">That counts only the case where both are true. It is also true when both are false.</li>
-        <li data-if="3">That is &ldquo;if P then Q&rdquo;. The case with P false and Q true makes that true, but not &ldquo;if and only if&rdquo;.</li>
+    <div class="q" data-type="mc">
+      <p class="qtext">For real {m:x}: is &ldquo;{m:x^2<4} only if {m:x<2}&rdquo; true?</p>
+      <ul class="options">
+        <li data-correct>True: if {m:x^2<4} then {m:-2<x<2}, so {m:x<2}</li>
+        <li data-why="x = &minus;3 tests &ldquo;if x &lt; 2 then x squared &lt; 4&rdquo;, the converse. &ldquo;Only if&rdquo; keeps x squared &lt; 4 as the &ldquo;if&rdquo; part.">False: {m:x=-3} has {m:x<2} but {m:x^2=9}</li>
+        <li data-why="An example where both parts hold supports the statement but does not prove it for every x.">True, because {m:x=1} works</li>
+        <li data-why="For x = &minus;1, both parts are true; it is not a counterexample.">False: {m:x=-1} is a counterexample</li>
       </ul>
-      <div class="solution"><p>Both true, or both false: 2 cases.</p></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap narrow">
-    <h2>Exam style</h2>
-    <p class="intro">Write your own answer on paper first when a question says so. Then open the mark scheme and mark yourself honestly. No calculator.</p>
-    <h3>Question 1 (6 marks)</h3>
-    <div class="q" data-answers="36" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(a)</b> [2 marks] For how many integers from 1 to 40 is this sentence true: &ldquo;{m:n} is a multiple of 8 only if {m:n} is a multiple of 6&rdquo;? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>It is false for multiples of 8 that are not multiples of 6.</li></ol>
-      <ul class="wrong">
-        <li data-if="4">That is the number of values where the sentence is false. The question asks for how many make it true.</li>
-        <li data-if="5">That is the number of multiples of 8. The sentence is also true for every number that is not a multiple of 8.</li>
-      </ul>
-      <div class="solution">
-        <p>The multiples of 8 are 8, 16, 24, 32 and 40. Only 24 is a multiple of 6, so the sentence is false for 4 values. It is true for {m:40-4=36}.</p>
-        <ul class="markscheme"><li><b>M1</b> for &ldquo;if a multiple of 8 then a multiple of 6&rdquo;, or for 4 false values</li><li><b>A1</b> for 36</li></ul>
-      </div>
-    </div>
-    <div class="q" data-answers="10" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(b)</b> [2 marks] Exactly one of &ldquo;{m:n} is a multiple of 4&rdquo; and &ldquo;{m:n} is a multiple of 6&rdquo; is true. For how many integers from 1 to 40 does this happen? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>Take the multiples of 12 out of both lists.</li></ol>
-      <ul class="wrong">
-        <li data-if="13">That is &ldquo;at least one&rdquo;: it counts the multiples of 12, which satisfy both.</li>
-        <li data-if="16">That adds the two counts, 10 and 6, with no overlap taken away at all.</li>
-      </ul>
-      <div class="solution">
-        <p>Multiples of 4: 10. Of 6: 6. Of 12: 3. Exactly one: {m:10+6-2*3=10}.</p>
-        <ul class="markscheme"><li><b>M1</b> for counts 10, 6 and 3</li><li><b>A1</b> for 10</li></ul>
-      </div>
-    </div>
-    <div class="q" data-type="show" data-marks="2">
-      <p class="qtext"><b>(c)</b> [2 marks] Show that &ldquo;not (P or Q)&rdquo; and &ldquo;(not P) and (not Q)&rdquo; mean the same. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Count the cases in which each is true.</li></ol>
-      <div class="solution">
-        <p>&ldquo;P or Q&rdquo; is false only when both are false, so &ldquo;not (P or Q)&rdquo; is true only in the case where P and Q are both false. &ldquo;(not P) and (not Q)&rdquo; is true only when not P is true and not Q is true, which is the same case. They are true in exactly the same single case.</p>
-        <ul class="markscheme"><li><b>B1</b> for identifying the one case (both false) for the first sentence</li><li><b>B1</b> for the same case for the second, and the conclusion</li></ul>
-      </div>
-    </div>
-    <h3>Question 2 (4 marks)</h3>
-    <div class="q" data-answers="5" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(a)</b> [2 marks] P, Q and R are three statements, giving 8 cases. In how many of the 8 cases is &ldquo;if P then (Q and R)&rdquo; true? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>It is true whenever P is false. When P is true, what else is needed?</li></ol>
-      <ul class="wrong">
-        <li data-if="4">That counts only the cases where P is false. It is also true when P, Q and R are all true.</li>
-        <li data-if="1">That counts only the case where all three are true. It is also true whenever P is false.</li>
-      </ul>
-      <div class="solution">
-        <p>P false: 4 cases, all true. P true: Q and R must both be true, 1 case. Total {m:4+1=5}.</p>
-        <ul class="markscheme"><li><b>M1</b> for 4 cases with P false</li><li><b>A1</b> for 5</li></ul>
-      </div>
-    </div>
-    <div class="q" data-answers="18" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(b)</b> [2 marks] For how many integers from 1 to 30 is &ldquo;{m:n} is a multiple of 5 unless {m:n} is odd&rdquo; true? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>&ldquo;Unless&rdquo; gives: if {m:n} is not odd then {m:n} is a multiple of 5.</li></ol>
-      <ul class="wrong">
-        <li data-if="3">That counts the even multiples of 5, where the &ldquo;if&rdquo; part is true and the sentence holds. It is also true for every odd number.</li>
-        <li data-if="12">That is the number of values where the sentence is false. The question asks for how many make it true.</li>
-      </ul>
-      <div class="solution">
-        <p>The sentence says: if {m:n} is even then {m:n} is a multiple of 5. It is false for even numbers that are not multiples of 5: 15 even numbers, of which 10, 20 and 30 are multiples of 5, so 12 are false. It is true for {m:30-12=18}.</p>
-        <ul class="markscheme"><li><b>M1</b> for &ldquo;if even then a multiple of 5&rdquo;</li><li><b>A1</b> for 18</li></ul>
-      </div>
+      <ol class="ladder"><li>Write the sentence as &ldquo;if &hellip; then &hellip;&rdquo;. Which inequality is the &ldquo;if&rdquo; part?</li><li>Which real numbers have {m:x^2<4}?</li></ol>
+      <div class="solution"><p>&ldquo;P only if Q&rdquo; is &ldquo;if {m:x^2<4} then {m:x<2}&rdquo;. Every {m:x} with {m:x^2<4} lies between {m:-2} and 2, so it is less than 2.</p></div>
     </div>
   </div>
 </section>
@@ -470,19 +598,125 @@
   <div class="wrap narrow">
     <h2>Why it works</h2>
     <ul class="tick">
-      <li><b>Why &ldquo;only if&rdquo; points forward.</b> &ldquo;P only if Q&rdquo; says P cannot happen without Q, so P forces Q. That is if P then Q.</li>
-      <li><b>Why a conditional is true when P is false.</b> It makes a promise only about the cases where P holds. Where P is false there is nothing to break, so the promise is kept.</li>
-      <li><b>Why the overlap is subtracted.</b> A number that is both is in both lists, so adding the lists counts it twice.</li>
-      <li><b>Why &ldquo;not (A or B)&rdquo; is &ldquo;not A and not B&rdquo;.</b> &ldquo;A or B&rdquo; fails only when both fail, which is the one case where both are false.</li>
+      <li><b>Why a case with P false cannot break &ldquo;if P then Q&rdquo;.</b> The statement promises Q only in the cases where P holds. Where P fails, nothing was promised, so nothing is broken.</li>
+      <li><b>Why modus tollens is valid.</b> If P were true, Q would be true. Q is not true, so P cannot be.</li>
+      <li><b>Why affirming the consequent is not valid.</b> &ldquo;If P then Q&rdquo; allows a case with Q true and P false (the third row of the table in section 1). Knowing Q is true does not rule that case out.</li>
+      <li><b>Why &ldquo;only if&rdquo; keeps the order.</b> &ldquo;P only if Q&rdquo; says P never happens without Q, so whenever P happens, Q has happened: if P then Q.</li>
+      <li><b>Why the negation of an if-then is an &ldquo;and&rdquo;.</b> An if-then fails only in a case with P true and Q false, so &ldquo;it fails&rdquo; means &ldquo;there is such a case&rdquo;.</li>
     </ul>
     <h2>Common traps</h2>
     <ul class="tick traps">
       <li>Reading &ldquo;only if&rdquo; as &ldquo;if&rdquo;, which swaps the two parts.</li>
+      <li>Affirming the consequent: from Q true, concluding P true.</li>
+      <li>Denying the antecedent: from P false, concluding Q false.</li>
+      <li>Negating an if-then as another if-then, instead of &ldquo;P and not Q&rdquo;.</li>
+      <li>Reading &ldquo;A unless B&rdquo; as a promise about what happens when B is true.</li>
       <li>Reading &ldquo;or&rdquo; as &ldquo;one but not both&rdquo;.</li>
-      <li>Negating &ldquo;A or B&rdquo; as &ldquo;not A or not B&rdquo; instead of &ldquo;not A and not B&rdquo;.</li>
-      <li>Counting the values where a conditional is false when the question asks where it is true.</li>
-      <li>Forgetting that a conditional is true whenever its &ldquo;if&rdquo; part is false.</li>
+      <li>Negating &ldquo;and&rdquo; as &ldquo;and&rdquo;: the negation of &ldquo;A and B&rdquo; is &ldquo;not A or not B&rdquo;.</li>
     </ul>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>From drill to exam</h2>
+    <h3>Why the examples on this page are small</h3>
+    <p>They use parity, multiples and one-line inequalities so that the only hard thing is the logic. The logic does not change when the mathematics gets harder, so it is learned first where you can check every case yourself. A question in the real test is not harder logic; it is the same logic with more in the way.</p>
+    <h3>What the real question looks like</h3>
+    <p>In the test the logic is exactly the same, but it is wrapped round harder mathematics (a polynomial, a sequence, a curve), several wordings appear in one question, and the answer options combine statements I, II and III.</p>
+    <div class="worked">
+      <h3>Worked example: an exam-hard question</h3>
+      <p>This one is shown with its full solution, not asked. Read the question, cover the steps and try it for a few minutes, then compare.</p>
+      <p>Let {m:p(x)=x^3+ax+b}, where {m:a} and {m:b} are real. Statement S: &ldquo;if {m:a>0}, then the equation {m:p(x)=0} has exactly one real root.&rdquo; Which of these are true? (I) S. (II) The converse of S. (III) &ldquo;{m:p(x)=0} has exactly one real root only if {m:a>0}.&rdquo; The options are: none; I only; II only; III only; I and II only; I and III only; II and III only; I, II and III.</p>
+      <ol class="steps"><li>Rewrite III: &ldquo;P only if Q&rdquo; is &ldquo;if P then Q&rdquo;, so III is &ldquo;if there is exactly one real root, then {m:a>0}&rdquo;. That is the converse of S, so II and III are the same statement. Any option with one of them and not the other is out: II only, III only, I and II only, I and III only.</li><li>I: if {m:a>0} then {m:p'(x)=3x^2+a>0} for every {m:x}, so {m:p} is increasing and crosses the {m:x}-axis exactly once (a cubic takes every real value). S is true.</li><li>II: look for a counterexample, a cubic with exactly one real root and {m:a<=0}. Take {m:a=0}, {m:b=1}: {m:x^3+1=0} has the one real root {m:x=-1}. So II (and III) are false.</li></ol>
+      <p>The answer is &ldquo;I only&rdquo;. The logic did half the work before any calculus.</p>
+    </div>
+    <h3>Scaling up from the drill</h3>
+    <p>To scale up:</p>
+    <ul class="tick">
+      <li>Rewrite every quoted sentence as &ldquo;if &hellip; then &hellip;&rdquo; before reading the mathematics.</li>
+      <li>Look for two options that are the same statement in different words: they must be true together, which rules out some answer options with no algebra at all.</li>
+      <li>Only then do the mathematics: prove a direction, or find a counterexample to it.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="intro">These questions are worded the way the reasoning paper words its questions. They are made-up questions, not past-paper ones. No calculator; allow about 3 minutes each. Rewrite each sentence as an if-then first.</p>
+    <div class="q" data-type="mc" data-fixed-order>
+      <p class="qtext">Which of the following statements are equivalent to &ldquo;if a positive integer {m:n} is a multiple of 4, then {m:n^2+2n} is a multiple of 8&rdquo;? I: {m:n^2+2n} is a multiple of 8 if {m:n} is a multiple of 4. II: {m:n} is a multiple of 4 only if {m:n^2+2n} is a multiple of 8. III: {m:n^2+2n} is not a multiple of 8 unless {m:n} is a multiple of 4.</p>
+      <ul class="options">
+        <li data-why="I and II are both the original in other words: &ldquo;Q if P&rdquo; and &ldquo;P only if Q&rdquo;."><b>A</b> none of them</li>
+        <li data-why="II is also equivalent: &ldquo;P only if Q&rdquo; is &ldquo;if P then Q&rdquo;."><b>B</b> I only</li>
+        <li data-why="I is also equivalent: &ldquo;Q if P&rdquo; is &ldquo;if P then Q&rdquo;."><b>C</b> II only</li>
+        <li data-why="III is &ldquo;not Q unless P&rdquo;, which is &ldquo;if not P then not Q&rdquo;: the inverse. It is false for n = 2, while the original is true."><b>D</b> III only</li>
+        <li data-correct><b>E</b> I and II only</li>
+        <li data-why="III is the inverse, &ldquo;if not P then not Q&rdquo;, and n = 2 makes it false. II is the original in other words."><b>F</b> I and III only</li>
+        <li data-why="III is the inverse, and n = 2 makes it false. I is the original in other words."><b>G</b> II and III only</li>
+        <li data-why="III is the inverse. For n = 2, n is not a multiple of 4 but 4 + 4 = 8 is a multiple of 8, so III is false while the original is true."><b>H</b> I, II and III</li>
+      </ul>
+      <ol class="ladder"><li>Write each of I, II and III as &ldquo;if &hellip; then &hellip;&rdquo;, using the table in section 3.</li><li>&ldquo;A unless B&rdquo; is &ldquo;if not B then A&rdquo;. In III, A is &ldquo;{m:n^2+2n} is not a multiple of 8&rdquo;. What is B, and what is the if-then?</li><li>Compare III with the original. Is it the contrapositive, the converse or the inverse?</li></ol>
+      <div class="solution"><p>I is &ldquo;Q if P&rdquo; and II is &ldquo;P only if Q&rdquo;: both are &ldquo;if P then Q&rdquo;. III is &ldquo;if {m:n} is not a multiple of 4, then {m:n^2+2n} is not a multiple of 8&rdquo;: the inverse. The original is true ({m:n=4k} gives {m:n(n+2)=8k(2k+1)}), but the inverse is false: {m:n=2} gives {m:4+4=8}. Answer E.</p></div>
+    </div>
+    <div class="q" data-type="mc" data-fixed-order>
+      <p class="qtext">Functions f and g are such that, for every real {m:x}, if {m:f(x)>1} then {m:g(x)<0}. Which of the following must be true for every real {m:x}? I: if {m:g(x)>=0} then {m:f(x)<=1}. II: if {m:g(x)<0} then {m:f(x)>1}. III: if {m:f(x)<=1} then {m:g(x)>=0}.</p>
+      <ul class="options">
+        <li data-why="I is the contrapositive of the given statement, so it must be true."><b>A</b> none of them</li>
+        <li data-correct><b>B</b> I only</li>
+        <li data-why="II is the converse. With f(x) = 0 and g(x) = &minus;1 for every x the given statement holds (f is never above 1), but II fails."><b>C</b> II only</li>
+        <li data-why="III is the inverse. The same functions, f(x) = 0 and g(x) = &minus;1, make it fail."><b>D</b> III only</li>
+        <li data-why="II is the converse, which need not hold: try f(x) = 0 and g(x) = &minus;1."><b>E</b> I and II only</li>
+        <li data-why="III is the inverse, which need not hold: try f(x) = 0 and g(x) = &minus;1."><b>F</b> I and III only</li>
+        <li data-why="Neither the converse nor the inverse follows. I, the contrapositive, does."><b>G</b> II and III only</li>
+        <li data-why="Only the contrapositive is forced. The converse and the inverse can fail."><b>H</b> I, II and III</li>
+      </ul>
+      <ol class="ladder"><li>Name each of I, II and III: contrapositive, converse or inverse of the given statement?</li><li>Only one of the three is equivalent to the given statement. To rule out the others, find a pair of functions that obeys the given statement but breaks them.</li></ol>
+      <div class="solution"><p>I is the contrapositive (modus tollens), so it must hold. II (converse) and III (inverse) can fail: take {m:f(x)=0} and {m:g(x)=-1} for every {m:x}. The given statement holds because {m:f(x)>1} never happens, but {m:g(x)<0} without {m:f(x)>1}. Answer B.</p></div>
+    </div>
+    <div class="q" data-type="mc" data-fixed-order>
+      <p class="qtext">Which of the following is the negation of the statement &ldquo;every positive integer {m:n} for which {m:n^2+1} is prime is even&rdquo;?</p>
+      <ul class="options">
+        <li data-why="This replaces &ldquo;even&rdquo; by &ldquo;odd&rdquo; but keeps &ldquo;every&rdquo;. It is false (n = 2 gives 5, prime, with n even), and so is the original, so it cannot be the negation."><b>A</b> Every positive integer {m:n} for which {m:n^2+1} is prime is odd</li>
+        <li data-correct><b>B</b> There is a positive integer {m:n} for which {m:n^2+1} is prime and {m:n} is odd</li>
+        <li data-why="This is about n for which n squared + 1 is not prime, which the original says nothing about. (It happens to be true, for n = 8, but that is not why a statement is a negation.)"><b>C</b> There is a positive integer {m:n} for which {m:n^2+1} is not prime and {m:n} is even</li>
+        <li data-why="This is again about n with n squared + 1 not prime, and it keeps &ldquo;every&rdquo;. It is not how the original fails."><b>D</b> Every positive integer {m:n} for which {m:n^2+1} is not prime is odd</li>
+        <li data-why="&ldquo;No such n is even&rdquo; is far stronger than needed: the original fails as soon as one such n is odd."><b>E</b> No positive integer {m:n} for which {m:n^2+1} is prime is even</li>
+      </ul>
+      <ol class="ladder"><li>Write the statement as &ldquo;for every positive integer {m:n}, if {m:n^2+1} is prime then {m:n} is even&rdquo;.</li><li>It fails when some {m:n} has the &ldquo;if&rdquo; part true and the &ldquo;then&rdquo; part false. Say that.</li></ol>
+      <div class="solution"><p>Not (for every {m:n}, if P then Q) is: there is an {m:n} with P and not Q. Here: some {m:n} has {m:n^2+1} prime and {m:n} odd. (It is true: {m:n=1} gives 2, which is prime.) Answer B.</p></div>
+    </div>
+    <div class="q" data-type="mc" data-fixed-order>
+      <p class="qtext">For a sequence {m:u_1}, {m:u_2}, {m:u_3}, &hellip;, consider the statement &ldquo;{m:u_n>0} unless {m:n} is a multiple of 3&rdquo;. For which of the following sequences is the statement true? I: {m:u_n=n}. II: {m:u_n=(-1)^n}. III: {m:u_n} is the remainder when {m:n} is divided by 3.</p>
+      <ul class="options">
+        <li data-why="Sequence I is positive for every n, so it is never a counterexample."><b>A</b> none of them</li>
+        <li data-why="Sequence III works too: for n not a multiple of 3 the remainder is 1 or 2, which is positive."><b>B</b> I only</li>
+        <li data-why="Sequence II fails at n = 1: 1 is not a multiple of 3 and u_1 = &minus;1."><b>C</b> II only</li>
+        <li data-why="This reads &lsquo;unless&rsquo; as a promise that the terms are not positive when n is a multiple of 3. The statement says nothing there, so sequence I works too."><b>D</b> III only</li>
+        <li data-why="Sequence II fails at n = 1, which is not a multiple of 3, with u_1 = &minus;1."><b>E</b> I and II only</li>
+        <li data-correct><b>F</b> I and III only</li>
+        <li data-why="Sequence II fails at n = 1, and sequence I works."><b>G</b> II and III only</li>
+        <li data-why="Sequence II fails at n = 1: the term is &minus;1 and 1 is not a multiple of 3."><b>H</b> I, II and III</li>
+      </ul>
+      <ol class="ladder"><li>&ldquo;A unless B&rdquo; is &ldquo;if not B then A&rdquo;: if {m:n} is not a multiple of 3, then {m:u_n>0}.</li><li>The statement makes no claim when {m:n} is a multiple of 3. For each sequence, look only at {m:n} = 1, 2, 4, 5, &hellip;</li></ol>
+      <div class="solution"><p>I: every term is positive, so true. II: {m:u_1=-1} with 1 not a multiple of 3, so false. III: for {m:n} not a multiple of 3 the remainder is 1 or 2, positive; for multiples of 3 it is 0, which the statement allows. Answer F.</p></div>
+    </div>
+    <div class="q" data-type="mc" data-fixed-order>
+      <p class="qtext">It is known that whenever {m:n} is a prime greater than 3, {m:n^2-1} is a multiple of 24. Which of the following can be deduced from this fact alone? I: if {m:n^2-1} is a multiple of 24, then {m:n} is a prime greater than 3. II: if {m:n} is an integer greater than 3 and {m:n^2-1} is not a multiple of 24, then {m:n} is not prime. III: if {m:n} is not a prime greater than 3, then {m:n^2-1} is not a multiple of 24.</p>
+      <ul class="options">
+        <li data-why="II is the contrapositive of the fact (with n &gt; 3 given), so it can be deduced."><b>A</b> none of them</li>
+        <li data-why="I is the converse, and it is false: n = 25 gives 624 = 24 &times; 26, but 25 is not prime."><b>B</b> I only</li>
+        <li data-correct><b>C</b> II only</li>
+        <li data-why="III is the inverse, and it is false: n = 25 is not prime, yet 25 squared &minus; 1 = 624 is a multiple of 24."><b>D</b> III only</li>
+        <li data-why="I is the converse and cannot be deduced; n = 25 breaks it."><b>E</b> I and II only</li>
+        <li data-why="Neither the converse nor the inverse can be deduced; n = 25 breaks both."><b>F</b> I and III only</li>
+        <li data-why="III is the inverse and cannot be deduced; n = 25 breaks it."><b>G</b> II and III only</li>
+        <li data-why="Only the contrapositive follows from an if-then."><b>H</b> I, II and III</li>
+      </ul>
+      <ol class="ladder"><li>Write the fact as &ldquo;if P then Q&rdquo;. P is &ldquo;{m:n} is a prime greater than 3&rdquo;.</li><li>Name I, II and III: converse, contrapositive or inverse? Only one of them follows from &ldquo;if P then Q&rdquo; alone.</li><li>For the others, a single {m:n} that is not a prime but has {m:n^2-1} a multiple of 24 breaks them. Try odd numbers that are not multiples of 3.</li></ol>
+      <div class="solution"><p>I is the converse and III is the inverse: neither follows, and {m:n=25} breaks both ({m:25^2-1=624=24*26}). II is the contrapositive: if {m:n^2-1} is not a multiple of 24, then {m:n} is not a prime greater than 3, and since {m:n>3}, {m:n} is not prime. Answer C.</p></div>
+    </div>
   </div>
 </section>
 
@@ -490,15 +724,16 @@
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>
     <ul class="checklist" data-checklist="logic-language">
-      <li><label><input type="checkbox"> turn &ldquo;only if&rdquo;, &ldquo;if&rdquo;, &ldquo;provided that&rdquo; and &ldquo;unless&rdquo; into if-then statements</label></li>
-      <li><label><input type="checkbox"> use &ldquo;or&rdquo; as inclusive and count with the overlap</label></li>
-      <li><label><input type="checkbox"> read &ldquo;neither&hellip; nor&rdquo;, &ldquo;not both&rdquo; and &ldquo;exactly one&rdquo; exactly</label></li>
-      <li><label><input type="checkbox"> negate &ldquo;A or B&rdquo; and &ldquo;A and B&rdquo; correctly</label></li>
-      <li><label><input type="checkbox"> count the cases in which a sentence about P and Q is true</label></li>
-      <li><label><input type="checkbox"> decide whether two sentences mean the same by comparing their cases</label></li>
+      <li><label><input type="checkbox"> say which kind of case breaks &ldquo;if P then Q&rdquo;, and find a counterexample</label></li>
+      <li><label><input type="checkbox"> name the four deductions and say which two are valid</label></li>
+      <li><label><input type="checkbox"> rewrite &ldquo;only if&rdquo;, &ldquo;unless&rdquo;, &ldquo;necessary&rdquo;, &ldquo;sufficient&rdquo; and &ldquo;every&rdquo; as an if-then</label></li>
+      <li><label><input type="checkbox"> tell the converse, the inverse and the contrapositive apart</label></li>
+      <li><label><input type="checkbox"> negate an if-then, an &ldquo;and&rdquo;, an &ldquo;or&rdquo; and an &ldquo;every&rdquo;</label></li>
+      <li><label><input type="checkbox"> spot two options that are the same statement in different words</label></li>
     </ul>
     <p class="muted">Come back in a week and tick again, without looking.</p>
     {unlocks}
+    <p><b>Next:</b> <a href="logic-necessary-sufficient.html">Necessary and sufficient</a>. <b>Back:</b> <a href="gym-sketching.html">Sketching without a table of values</a>.</p>
     <p><a class="btn btn-navy" href="index.html#pyramid">Back to the map</a></p>
   </div>
 </section>
