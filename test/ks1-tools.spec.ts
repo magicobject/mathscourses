@@ -58,3 +58,12 @@ test('/courses/ks1/y1-add-20.html: the tools row does not make the page wider th
   await page.locator('.ks1-controls summary', { hasText: 'Reading options' }).click();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });
+
+test('/courses/ks1/y1-add-20.html: there is no "Skip the basics" and no "Know the basics?" bar', async ({ page }) => {
+  await page.goto(PAGE);
+  await page.getByRole('button', { name: 'Show the whole page' }).click();
+  await expect(page.getByText('Skip the basics')).toHaveCount(0);
+  await expect(page.getByText('Know the basics?')).toHaveCount(0);
+  await expect(page.locator('.fast-link')).toHaveCount(0);
+  await expect(page.locator('.fast-toggle:not(.fast-print)')).toHaveCount(0);
+});

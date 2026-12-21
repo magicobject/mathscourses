@@ -1168,10 +1168,12 @@ function addFastRoute(main, after) {
   find(/^Going further/i)?.closest('section')?.classList.add('going-further');
   find(/^Warm-up/i)?.closest('section')?.classList.add('warmup-sec');
   const bar = el('div', { class: 'fast-route', role: 'group', 'aria-label': 'Fast route for confident students' });
-  bar.append(el('span', { class: 'fast-label', text: 'Know the basics?' }));
+  // KS1 pages have no "Skip the basics" (docs/ks1-design.md section 11): no label, no jump links, no switch; only printing stays here.
+  const isKs1 = main.classList.contains('ks1');
+  if (!isKs1) bar.append(el('span', { class: 'fast-label', text: 'Know the basics?' }));
   // A page with a roadmap links these from its "Also on this page" line, so the bar does not repeat them.
   const hasRoadmap = Boolean(main.querySelector('.roadmap'));
-  for (const [re, label] of hasRoadmap ? [] : [[/^Exam style/i, 'Jump to exam style'], [/^Going further/i, 'Jump to going further'], [/^I can/i, 'Jump to the checklist']]) {
+  for (const [re, label] of hasRoadmap || isKs1 ? [] : [[/^Exam style/i, 'Jump to exam style'], [/^Going further/i, 'Jump to going further'], [/^I can/i, 'Jump to the checklist']]) {
     const h = find(re);
     if (h && h.id) bar.append(el('a', { href: `#${h.id}`, class: 'fast-link', text: label }));
   }
@@ -1197,8 +1199,10 @@ function addFastRoute(main, after) {
       exam.focus({ preventScroll: true });
     }
   });
-  try { if (window.localStorage.getItem(FAST_KEY) === '1') setFast(true); } catch { /* ignore */ }
-  bar.append(toggle, announce);
+  if (!isKs1) {
+    try { if (window.localStorage.getItem(FAST_KEY) === '1') setFast(true); } catch { /* ignore */ }
+    bar.append(toggle, announce);
+  }
   // Printing: questions only (a worksheet) or with the worked answers.
   const nameLine = el('p', { class: 'print-name', text: `Name: ____________________   Date: ____________   ${document.querySelector('h1')?.textContent ?? ''}` });
   main.prepend(nameLine);
