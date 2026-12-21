@@ -649,7 +649,7 @@ test('the notation is defined before use, the board claim has its source, and th
   assert.doesNotMatch(SOURCE, /~"\|"~|\{m:"\|"\}/);
   // P(A)P(B given A) is "the general multiplication rule"; "the multiplication rule" alone is only the independent case
   for (const found of SOURCE.matchAll(/(general )?multiplication rule([^.]*)/g)) {
-    if (!found[1]) assert.match(found[2], /^ \{m:P\(A intersect B\)=P\(A\)\*P\(B\)\}/, found[0]);
+    if (!found[1]) assert.match(found[2], /^ \{m:P\(A intersect B\)=P\(A\)P\(B\)\}/, found[0]);
   }
   // no example replayed from Exclusive and independent events
   assert.doesNotMatch(SOURCE, /archer|neighbouring farms|people in a car|cards numbered 1 to 20|market stall|pass could be|three tests|learner/i);

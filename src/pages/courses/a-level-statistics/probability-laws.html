@@ -383,17 +383,17 @@
   <div class="wrap narrow">
     <h2>4. Independent events</h2>
     <p>Two events are <em>independent</em> when one happening does not change the probability of the other.</p>
-    <p><b>An example first.</b> Go back to the 20 cards, and {m:A}, &ldquo;a multiple of 4&rdquo;. {m:P(A)=frac(5, 20)=frac(1, 4)}. Now let {m:D} be &ldquo;at most 8&rdquo;: the cards 1 to 8. Among those 8 cards, the multiples of 4 are 4 and 8, which is 2 out of 8, or {m:frac(1, 4)}. Knowing {m:D} happened leaves the chance of {m:A} at {m:frac(1, 4)}, so {m:A} and {m:D} are independent. And {m:P(A intersect D)=frac(2, 20)=frac(1, 10)}, which is the same as {m:P(A)*P(D)=frac(1, 4)*frac(8, 20)=frac(1, 10)}.</p>
-    <p>Compare {m:B}, &ldquo;more than 14&rdquo;. Among those 6 cards, the multiples of 4 are 16 and 20: 2 out of 6, or {m:frac(1, 3)}. Knowing {m:B} happened changes the chance of {m:A} from {m:frac(1, 4)} to {m:frac(1, 3)}, so {m:A} and {m:B} are not independent. Here {m:P(A intersect B)=frac(2, 20)=0.1}, but {m:P(A)*P(B)=0.25*0.3=0.075}.</p>
+    <p><b>An example first.</b> Go back to the 20 cards, and {m:A}, &ldquo;a multiple of 4&rdquo;. {m:P(A)=frac(5, 20)=frac(1, 4)}. Now let {m:D} be &ldquo;at most 8&rdquo;: the cards 1 to 8. Among those 8 cards, the multiples of 4 are 4 and 8, which is 2 out of 8, or {m:frac(1, 4)}. Knowing {m:D} happened leaves the chance of {m:A} at {m:frac(1, 4)}, so {m:A} and {m:D} are independent. And {m:P(A intersect D)=frac(2, 20)=frac(1, 10)}, which is the same as {m:P(A)P(D)=frac(1, 4)*frac(8, 20)=frac(1, 10)}.</p>
+    <p>Compare {m:B}, &ldquo;more than 14&rdquo;. Among those 6 cards, the multiples of 4 are 16 and 20: 2 out of 6, or {m:frac(1, 3)}. Knowing {m:B} happened changes the chance of {m:A} from {m:frac(1, 4)} to {m:frac(1, 3)}, so {m:A} and {m:B} are not independent. Here {m:P(A intersect B)=frac(2, 20)=0.1}, but {m:P(A)P(B)=0.25*0.3=0.075}.</p>
     <div class="key">
       <p><b>Key idea:</b> {m:A} and {m:B} are independent when one happening does not change the probability of the other. Then</p>
-      <p>{m:P(A intersect B)=P(A)*P(B)}.</p>
+      <p>{m:P(A intersect B)=P(A)P(B)}.</p>
       <p>This is the <em>multiplication rule</em>. It holds only for independent events. Why it works, at the end of the page, shows why.</p>
       <ul class="tick">
-        <li><b>The test:</b> work out {m:P(A)*P(B)} and compare it with {m:P(A intersect B)}. If they are equal, the events are independent. If not, they are not.</li>
-        <li>If {m:A} and {m:B} are independent, so are {m:A} and {m:B'}, {m:A'} and {m:B}, and {m:A'} and {m:B'}. For example {m:P(A intersect B')=P(A)*P(B')}. Why it works, at the end of the page, shows why.</li>
+        <li><b>The test:</b> work out {m:P(A)P(B)} and compare it with {m:P(A intersect B)}. If they are equal, the events are independent. If not, they are not.</li>
+        <li>If {m:A} and {m:B} are independent, so are {m:A} and {m:B'}, {m:A'} and {m:B}, and {m:A'} and {m:B'}. For example {m:P(A intersect B')=P(A)P(B')}. Why it works, at the end of the page, shows why.</li>
         <li>For three or more independent events, multiply all their probabilities. For example, three independent events with probabilities 0.5, 0.4 and 0.3 all happen with probability {m:0.5*0.4*0.3=0.06}.</li>
-        <li>Mutually exclusive is not the same as independent. If {m:P(A)} and {m:P(B)} are both more than 0, mutually exclusive events are never independent: {m:P(A intersect B)=0}, but {m:P(A)*P(B)} is not 0.</li>
+        <li>Mutually exclusive is not the same as independent. If {m:P(A)} and {m:P(B)} are both more than 0, mutually exclusive events are never independent: {m:P(A intersect B)=0}, but {m:P(A)P(B)} is not 0.</li>
       </ul>
     </div>
     <div class="worked">
@@ -405,7 +405,7 @@
     <div class="worked">
       <h3>Worked example: testing for independence</h3>
       <p>(a) {m:P(C)=0.45}, {m:P(H)=0.4} and {m:P(C intersect H)=0.18}. (b) {m:P(E)=0.3}, {m:P(G)=0.5} and {m:P(E union G)=0.7}. In each case, are the two events independent?</p>
-      <ol class="steps"><li>(a) {m:P(C)*P(H)=0.45*0.4=0.18}, which equals {m:P(C intersect H)}. So {m:C} and {m:H} are independent.</li><li>(b) First find the overlap: {m:P(E intersect G)=0.3+0.5-0.7=0.1}.</li><li>{m:P(E)*P(G)=0.3*0.5=0.15}, which is not 0.1. So {m:E} and {m:G} are not independent.</li></ol>
+      <ol class="steps"><li>(a) {m:P(C)P(H)=0.45*0.4=0.18}, which equals {m:P(C intersect H)}. So {m:C} and {m:H} are independent.</li><li>(b) First find the overlap: {m:P(E intersect G)=0.3+0.5-0.7=0.1}.</li><li>{m:P(E)P(G)=0.3*0.5=0.15}, which is not 0.1. So {m:E} and {m:G} are not independent.</li></ol>
     </div>
     <p><b>Independence in a model.</b> When a model treats two events as independent, that is an assumption. Ask whether one thing could affect both events at once. Two neighbouring farms are likely to have a poor harvest in the same year, because one wet summer spoils both. Treating &ldquo;the first farm has a poor harvest&rdquo; and &ldquo;the second farm has a poor harvest&rdquo; as independent would give the wrong probability that both do.</p>
     <div class="worked faded">
@@ -423,7 +423,7 @@
       <p class="qtext">{m:A} and {m:B} are independent, with {m:P(A)=0.35} and {m:P(B)=0.6}. Find {m:P(A intersect B)}. Give your answer as an exact decimal. Type the number only.</p>
       <ol class="ladder"><li>For independent events, &ldquo;and&rdquo; means multiply.</li><li>{m:0.35*0.6}.</li></ol>
       <ul class="wrong">
-        <li data-if="0.95">You added. For independent events, {m:P(A intersect B)=P(A)*P(B)}.</li>
+        <li data-if="0.95">You added. For independent events, {m:P(A intersect B)=P(A)P(B)}.</li>
       </ul>
       <div class="solution"><p>{m:P(A intersect B)=0.35*0.6=0.21}.</p></div>
     </div>
@@ -443,12 +443,12 @@
         <li data-why="The test is a product, not a sum. P(A) + P(B) = 1 says nothing about independence.">Yes: P(A) + P(B) is 1</li>
         <li data-why="An overlap that is not 0 shows they are not mutually exclusive. Independence needs the overlap to equal P(A) times P(B).">Yes: P(A and B) is not 0</li>
       </ul>
-      <ol class="ladder"><li>Work out {m:P(A)*P(B)}.</li><li>Compare it with {m:P(A intersect B)=0.24}.</li></ol>
-      <div class="solution"><p>{m:P(A)*P(B)=0.3*0.7=0.21}, but {m:P(A intersect B)=0.24}. They are not equal, so {m:A} and {m:B} are not independent.</p></div>
+      <ol class="ladder"><li>Work out {m:P(A)P(B)}.</li><li>Compare it with {m:P(A intersect B)=0.24}.</li></ol>
+      <div class="solution"><p>{m:P(A)P(B)=0.3*0.7=0.21}, but {m:P(A intersect B)=0.24}. They are not equal, so {m:A} and {m:B} are not independent.</p></div>
     </div>
     <div class="q" data-answers="0.45" data-mode="value">
       <p class="qtext">{m:A} and {m:B} are independent, with {m:P(A)=0.8} and {m:P(A intersect B)=0.36}. Find {m:P(B)}. Give your answer as an exact decimal. Type the number only.</p>
-      <ol class="ladder"><li>Independent: {m:0.36=0.8*P(B)}.</li><li>Divide 0.36 by 0.8.</li></ol>
+      <ol class="ladder"><li>Independent: {m:0.36=0.8P(B)}.</li><li>Divide 0.36 by 0.8.</li></ol>
       <ul class="wrong">
         <li data-if="0.288">You multiplied 0.36 by 0.8. Divide instead: {m:P(B)=frac(0.36, 0.8)}.</li>
         <li data-if="0.44">That is {m:0.8-0.36}. For independent events the overlap is a product, so divide.</li>
@@ -460,7 +460,7 @@
       <ol class="ladder"><li>{m:A'} and {m:B'} are independent too.</li><li>{m:P(A')=0.75} and {m:P(B')=0.4}.</li></ol>
       <ul class="wrong">
         <li data-if="0.15">That is {m:P(A intersect B)}, both events happening. You want neither.</li>
-        <li data-if="0.85">That is {m:1-0.25*0.6}, the probability that not both happen. Neither is {m:P(A')*P(B')}.</li>
+        <li data-if="0.85">That is {m:1-0.25*0.6}, the probability that not both happen. Neither is {m:P(A')P(B')}.</li>
       </ul>
       <div class="solution"><p>{m:P(A' intersect B')=0.75*0.4=0.3}. Check with the addition rule: {m:P(A union B)=0.25+0.6-0.15=0.7}, and {m:1-0.7=0.3}.</p></div>
     </div>
@@ -472,7 +472,7 @@
         <li data-why="You can tell. Mutually exclusive means P(A and B) = 0. Compare that with P(A) times P(B).">There is not enough information to tell</li>
       </ul>
       <ol class="ladder"><li>What is {m:P(A intersect B)} for mutually exclusive events?</li><li>Work out {m:0.3*0.4} and compare.</li></ol>
-      <div class="solution"><p>{m:P(A intersect B)=0}, but {m:P(A)*P(B)=0.3*0.4=0.12}. Not equal, so not independent. If {m:A} happens, {m:B} cannot: one event changes the other&rsquo;s probability to 0.</p></div>
+      <div class="solution"><p>{m:P(A intersect B)=0}, but {m:P(A)P(B)=0.3*0.4=0.12}. Not equal, so not independent. If {m:A} happens, {m:B} cannot: one event changes the other&rsquo;s probability to 0.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">A fair dice is rolled once. {m:E} is &ldquo;the score is even&rdquo; and {m:G} is &ldquo;the score is at most 2&rdquo;. Are {m:E} and {m:G} independent?</p>
@@ -482,7 +482,7 @@
         <li data-why="One roll can still give independent events. Compare P(E and G) with P(E) times P(G).">No: events on the same roll are never independent</li>
       </ul>
       <ol class="ladder"><li>{m:P(E)=frac(3, 6)} and {m:P(G)=frac(2, 6)}. Which score is in both?</li><li>Only 2 is even and at most 2.</li></ol>
-      <div class="solution"><p>{m:P(E intersect G)=frac(1, 6)} (the score 2), and {m:P(E)*P(G)=frac(1, 2)*frac(1, 3)=frac(1, 6)}. They are equal, so {m:E} and {m:G} are independent.</p></div>
+      <div class="solution"><p>{m:P(E intersect G)=frac(1, 6)} (the score 2), and {m:P(E)P(G)=frac(1, 2)*frac(1, 3)=frac(1, 6)}. They are equal, so {m:E} and {m:G} are independent.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">A model says that a train is late with probability 0.1, that its connecting bus is late with probability 0.2, and that the two are independent. Which is the best reason to doubt the model?</p>
@@ -500,7 +500,7 @@
 <section>
   <div class="wrap narrow">
     <h2>5. Two-way tables and testing independence</h2>
-    <p>A <em>two-way table</em> counts every member of a group by two features. For a member chosen at random, each probability is a count divided by the total. Then the test from lesson 4 works on the table: compare {m:P(A intersect B)} with {m:P(A)*P(B)}.</p>
+    <p>A <em>two-way table</em> counts every member of a group by two features. For a member chosen at random, each probability is a count divided by the total. Then the test from lesson 4 works on the table: compare {m:P(A intersect B)} with {m:P(A)P(B)}.</p>
     <p><b>An example first.</b> In a year group of 120 students, 45 study history ({m:H}) and 40 walk to school ({m:W}). 15 do both. One student is chosen at random.</p>
     <div class="data-region" role="region" aria-label="History and walking to school, 120 students" tabindex="0">
     <table class="data-table">
@@ -513,12 +513,12 @@
       </tbody>
     </table>
     </div>
-    <p>{m:P(H)=frac(45, 120)=frac(3, 8)} and {m:P(W)=frac(40, 120)=frac(1, 3)}, so {m:P(H)*P(W)=frac(3, 24)=frac(1, 8)}. And {m:P(H intersect W)=frac(15, 120)=frac(1, 8)}. They are equal, so for a student chosen at random from this year group, {m:H} and {m:W} are independent.</p>
+    <p>{m:P(H)=frac(45, 120)=frac(3, 8)} and {m:P(W)=frac(40, 120)=frac(1, 3)}, so {m:P(H)P(W)=frac(3, 24)=frac(1, 8)}. And {m:P(H intersect W)=frac(15, 120)=frac(1, 8)}. They are equal, so for a student chosen at random from this year group, {m:H} and {m:W} are independent.</p>
     <div class="key">
       <p><b>Key idea:</b> to test for independence with a two-way table,</p>
       <ul class="tick">
         <li>find {m:P(A)} and {m:P(B)} from the row and column totals, and {m:P(A intersect B)} from the cell where they meet;</li>
-        <li>compare {m:P(A intersect B)} with {m:P(A)*P(B)}, and say what the answer means in the context.</li>
+        <li>compare {m:P(A intersect B)} with {m:P(A)P(B)}, and say what the answer means in the context.</li>
       </ul>
       <p>A Venn diagram of counts works the same way: divide each count by the total.</p>
     </div>
@@ -536,14 +536,14 @@
         </tbody>
       </table>
       </div>
-      <ol class="steps"><li>{m:P(F)=frac(164, 360)} and {m:P(S)=frac(230, 360)}, so {m:P(F)*P(S)=frac(164, 360)*frac(230, 360)=frac(37720, 129600)}, which is 0.291 to 3 significant figures.</li><li>{m:P(F intersect S)=frac(53, 360)}, which is 0.147 to 3 significant figures.</li><li>0.147 is far from 0.291, so {m:F} and {m:S} are not independent.</li></ol>
+      <ol class="steps"><li>{m:P(F)=frac(164, 360)} and {m:P(S)=frac(230, 360)}, so {m:P(F)P(S)=frac(164, 360)*frac(230, 360)=frac(37720, 129600)}, which is 0.291 to 3 significant figures.</li><li>{m:P(F intersect S)=frac(53, 360)}, which is 0.147 to 3 significant figures.</li><li>0.147 is far from 0.291, so {m:F} and {m:S} are not independent.</li></ol>
       <p>In context: months with frost are mostly winter months, which have little sunshine. So a frosty month is less likely to be a sunny one.</p>
     </div>
     <p><b>A group or a sample?</b> Here the question is about a month chosen at random from these 360 months, so the probabilities are exact and the test gives a clear answer. If the 360 months were treated as a sample, to judge the weather at Oxford in general, a small difference between the two numbers could come from chance alone. Deciding how big a difference matters is not part of this page.</p>
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>At a concert, 300 people are counted. 180 buy a programme ({m:G}), 90 arrive by train ({m:V}), and 54 do both. One person is chosen at random. Are {m:G} and {m:V} independent?</p>
-      <ol class="steps"><li>{m:P(G)=frac(180, 300)=}<span class="blank" data-answers="0.6">___</span> and {m:P(V)=frac(90, 300)=}<span class="blank" data-answers="0.3">___</span>.</li><li>Multiply them: {m:P(G)*P(V)=}<span class="blank" data-answers="0.18">___</span>.</li><li>Compare with {m:P(G intersect V)=frac(54, 300)}. The events <span class="blank" data-answers="are">___</span> independent (type are or are not).</li></ol>
+      <ol class="steps"><li>{m:P(G)=frac(180, 300)=}<span class="blank" data-answers="0.6">___</span> and {m:P(V)=frac(90, 300)=}<span class="blank" data-answers="0.3">___</span>.</li><li>Multiply them: {m:P(G)P(V)=}<span class="blank" data-answers="0.18">___</span>.</li><li>Compare with {m:P(G intersect V)=frac(54, 300)}. The events <span class="blank" data-answers="are">___</span> independent (type are or are not).</li></ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:P(G)=0.6}, {m:P(V)=0.3}, and {m:0.6*0.3=0.18}. {m:frac(54, 300)=0.18} too. They are equal, so the events are independent.</p></details>
     </div>
   </div>
@@ -568,7 +568,7 @@
       <ol class="ladder"><li>{m:L intersect T} is the cell where the left-handed row meets the tennis column.</li><li>Divide that count by the total number of members.</li></ol>
       <ul class="wrong">
         <li data-if="6/160">That is the right value, but the fraction can be simplified: divide the numerator and denominator by 2.</li>
-        <li data-if="1/32;5/160">That is {m:P(L)*P(T)}, what the overlap would be if the events were independent. Read the overlap from the table.</li>
+        <li data-if="1/32;5/160">That is {m:P(L)P(T)}, what the overlap would be if the events were independent. Read the overlap from the table.</li>
       </ul>
       <div class="solution"><p>6 members are left-handed and play tennis, so {m:P(L intersect T)=frac(6, 160)=frac(3, 80)}.</p></div>
     </div>
@@ -580,11 +580,11 @@
         <li data-why="Independent events can have different probabilities. The test compares P(L and T) with the product.">No: P(L) and P(T) are different</li>
       </ul>
       <ol class="ladder"><li>{m:P(L)=frac(20, 160)} and {m:P(T)=frac(40, 160)}.</li><li>Multiply them, and compare with {m:P(L intersect T)}.</li></ol>
-      <div class="solution"><p>{m:P(L)*P(T)=frac(1, 8)*frac(1, 4)=frac(1, 32)}, and {m:P(L intersect T)=frac(3, 80)}. As decimals these are 0.03125 and 0.0375: not equal, so {m:L} and {m:T} are not independent.</p></div>
+      <div class="solution"><p>{m:P(L)P(T)=frac(1, 8)*frac(1, 4)=frac(1, 32)}, and {m:P(L intersect T)=frac(3, 80)}. As decimals these are 0.03125 and 0.0375: not equal, so {m:L} and {m:T} are not independent.</p></div>
     </div>
     <div class="q" data-answers="30" data-mode="value">
       <p class="qtext">In a group of 250 people, 100 have property {m:A} and 75 have property {m:B}. For a person chosen at random, {m:A} and {m:B} are independent. How many people have both properties? Give your answer as a whole number.</p>
-      <ol class="ladder"><li>{m:P(A)=frac(100, 250)} and {m:P(B)=frac(75, 250)}.</li><li>Independent: {m:P(A intersect B)=P(A)*P(B)}. Multiply that by 250 to get a count.</li></ol>
+      <ol class="ladder"><li>{m:P(A)=frac(100, 250)} and {m:P(B)=frac(75, 250)}.</li><li>Independent: {m:P(A intersect B)=P(A)P(B)}. Multiply that by 250 to get a count.</li></ol>
       <ul class="wrong">
         <li data-if="175">That is {m:100+75}. Find the probability of both, {m:0.4*0.3}, then multiply by 250.</li>
         <li data-if="0.12">That is the probability of both. The question asks how many people: multiply by 250.</li>
@@ -620,7 +620,7 @@
         <li data-why="Only 6 months had both, but that is the point: independence would give far more. Compare the product with P(R and U).">Yes: very few months had both</li>
       </ul>
       <ol class="ladder"><li>{m:P(R)=frac(177, 360)} and {m:P(U)=frac(54, 360)}. Multiply them.</li><li>Compare with {m:P(R intersect U)=frac(1, 60)}.</li></ol>
-      <div class="solution"><p>{m:P(R)*P(U)=frac(177, 360)*frac(54, 360)=0.07375}, but {m:P(R intersect U)=0.0167} to 3 significant figures. Far apart, so not independent. In context: very wet months at Lerwick are seldom very sunny ones.</p></div>
+      <div class="solution"><p>{m:P(R)P(U)=frac(177, 360)*frac(54, 360)=0.07375}, but {m:P(R intersect U)=0.0167} to 3 significant figures. Far apart, so not independent. In context: very wet months at Lerwick are seldom very sunny ones.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">The Venn diagram shows how many of 50 people are in events {m:A} and {m:B}. For a person chosen at random, are {m:A} and {m:B} independent?</p>
@@ -631,7 +631,7 @@
         <li data-why="Equal counts in the two only regions do not decide it. Compare P(A and B) with P(A) times P(B).">No: A only and B only hold the same number</li>
       </ul>
       <ol class="ladder"><li>{m:P(A)=frac(12+8, 50)} and {m:P(B)=frac(8+12, 50)}.</li><li>Multiply them, and compare with {m:P(A intersect B)=frac(8, 50)}.</li></ol>
-      <div class="solution"><p>{m:P(A)=0.4} and {m:P(B)=0.4}, so {m:P(A)*P(B)=0.16}. {m:P(A intersect B)=frac(8, 50)=0.16}. They are equal, so {m:A} and {m:B} are independent.</p></div>
+      <div class="solution"><p>{m:P(A)=0.4} and {m:P(B)=0.4}, so {m:P(A)P(B)=0.16}. {m:P(A intersect B)=frac(8, 50)=0.16}. They are equal, so {m:A} and {m:B} are independent.</p></div>
     </div>
   </div>
 </section>
@@ -851,7 +851,7 @@
       <h3>Worked example: a region from a Venn diagram</h3>
       <p>The Venn diagram shows the probabilities for {m:A} and {m:B}, with the overlap marked {m:x}. Find {m:x}, then decide whether {m:A} and {m:B} are independent.</p>
       <figure class="figure-lg">{fig:probability-laws-flip-venn}</figure>
-      <ol class="steps"><li>The four regions add up to 1: {m:0.2+x+0.3+0.1=1}, so {m:x=0.4}.</li><li>{m:P(A)=0.2+0.4=0.6} and {m:P(B)=0.4+0.3=0.7}.</li><li>{m:P(A)*P(B)=0.6*0.7=0.42}, which is not 0.4. So {m:A} and {m:B} are not independent.</li></ol>
+      <ol class="steps"><li>The four regions add up to 1: {m:0.2+x+0.3+0.1=1}, so {m:x=0.4}.</li><li>{m:P(A)=0.2+0.4=0.6} and {m:P(B)=0.4+0.3=0.7}.</li><li>{m:P(A)P(B)=0.6*0.7=0.42}, which is not 0.4. So {m:A} and {m:B} are not independent.</li></ol>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
@@ -942,7 +942,7 @@
         <li data-why="Adding gives P(J or K) for mutually exclusive events. It never gives P(J and K).">Kit should have added: P(J and K) is 0.95</li>
         <li data-why="That is true only for independent events. Here P(J and K) could be anything from 0 up to 0.35.">Nothing: P(J and K) is always P(J) times P(K)</li>
       </ul>
-      <ol class="ladder"><li>When does {m:P(J intersect K)=P(J)*P(K)} hold?</li><li>Does the question say {m:J} and {m:K} are independent?</li></ol>
+      <ol class="ladder"><li>When does {m:P(J intersect K)=P(J)P(K)} hold?</li><li>Does the question say {m:J} and {m:K} are independent?</li></ol>
       <div class="solution"><p>The multiplication rule holds only for independent events. Without that, {m:P(J intersect K)} needs more information, such as {m:P(J union K)} or a two-way table.</p></div>
     </div>
     <div class="q" data-type="mc">
@@ -953,7 +953,7 @@
         <li data-why="P(A) + P(B) = 1 is not the test for mutually exclusive events either. The test for independence is the product.">P(A) + P(B) = 1 is the test for mutually exclusive events</li>
       </ul>
       <ol class="ladder"><li>What is the test for independence?</li><li>Work out {m:0.2*0.55}.</li></ol>
-      <div class="solution"><p>{m:P(A)*P(B)=0.2*0.55=0.11=P(A intersect B)}, so {m:A} and {m:B} are independent. Whether {m:P(A)+P(B)} is 1 has nothing to do with it.</p></div>
+      <div class="solution"><p>{m:P(A)P(B)=0.2*0.55=0.11=P(A intersect B)}, so {m:A} and {m:B} are independent. Whether {m:P(A)+P(B)} is 1 has nothing to do with it.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Mo says:</b> {m:P(A' intersect B)=1-P(A intersect B)}. What went wrong?</p>
@@ -1088,9 +1088,9 @@
     </div>
     <div class="q" data-type="show" data-marks="2">
       <p class="qtext"><b>(b)</b> [2 marks] Show that {m:A} and {m:B} are independent. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>What is the test for independence?</li><li>Work out {m:P(A)*P(B)} and compare it with your answer to (a).</li></ol>
+      <ol class="ladder"><li>What is the test for independence?</li><li>Work out {m:P(A)P(B)} and compare it with your answer to (a).</li></ol>
       <div class="solution">
-        <p>{m:P(A)*P(B)=0.4*0.35=0.14}, which equals {m:P(A intersect B)}. So {m:A} and {m:B} are independent.</p>
+        <p>{m:P(A)P(B)=0.4*0.35=0.14}, which equals {m:P(A intersect B)}. So {m:A} and {m:B} are independent.</p>
         <ul class="markscheme"><li><b>M1</b> for {m:0.4*0.35=0.14}</li><li><b>A1</b> for saying it equals {m:P(A intersect B)}, so the events are independent</li></ul>
       </div>
     </div>
@@ -1121,10 +1121,10 @@
     </div>
     <div class="q" data-type="show" data-marks="3">
       <p class="qtext"><b>(b)</b> [3 marks] Determine whether {m:M} and {m:N} are independent. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Find {m:P(M)}, {m:P(N)} and {m:P(M intersect N)} as decimals.</li><li>Compare {m:P(M)*P(N)} with {m:P(M intersect N)}.</li></ol>
+      <ol class="ladder"><li>Find {m:P(M)}, {m:P(N)} and {m:P(M intersect N)} as decimals.</li><li>Compare {m:P(M)P(N)} with {m:P(M intersect N)}.</li></ol>
       <div class="solution">
-        <p>{m:P(M)=0.45} and {m:P(N)=0.5}, so {m:P(M)*P(N)=0.225}. {m:P(M intersect N)=frac(56, 200)=0.28}. These are not equal, so {m:M} and {m:N} are not independent.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:P(M)*P(N)} worked out from 0.45 and 0.5</li><li><b>A1</b> for 0.225 and 0.28</li><li><b>A1</b> for &ldquo;not equal, so not independent&rdquo;</li></ul>
+        <p>{m:P(M)=0.45} and {m:P(N)=0.5}, so {m:P(M)P(N)=0.225}. {m:P(M intersect N)=frac(56, 200)=0.28}. These are not equal, so {m:M} and {m:N} are not independent.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:P(M)P(N)} worked out from 0.45 and 0.5</li><li><b>A1</b> for 0.225 and 0.28</li><li><b>A1</b> for &ldquo;not equal, so not independent&rdquo;</li></ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="1">
@@ -1202,17 +1202,17 @@
     <ul class="tick">
       <li><b>Why the addition rule takes the overlap away.</b> The outcomes in {m:A union B} are &ldquo;{m:A} only&rdquo;, &ldquo;both&rdquo; and &ldquo;{m:B} only&rdquo;. {m:P(A)} counts the first two and {m:P(B)} counts the last two, so &ldquo;both&rdquo; is counted twice. Taking {m:P(A intersect B)} away once leaves each region counted once.</li>
       <li><b>Why {m:P(A')=1-P(A)}.</b> Every outcome is in {m:A} or in {m:A'}, and never in both. So the two are mutually exclusive, and together they have probability 1.</li>
-      <li><b>Why independent probabilities multiply.</b> Think of 1000 repeats. {m:A} happens in about {m:1000*P(A)} of them. {m:B} is not affected by {m:A}, so {m:B} happens in the same share, {m:P(B)}, of those repeats. That is about {m:1000*P(A)*P(B)} repeats with both, so {m:P(A intersect B)=P(A)*P(B)}. For example, with {m:P(A)=0.3} and {m:P(B)=0.5}, about 300 repeats have {m:A}, and half of those, 150, have {m:B} too: {m:frac(150, 1000)=0.3*0.5}.</li>
-      <li><b>Why {m:A} and {m:B'} are independent when {m:A} and {m:B} are.</b> {m:A} is split into {m:A intersect B} and {m:A intersect B'}, so {m:P(A intersect B')=P(A)-P(A)*P(B)}. Take out the common factor: {m:P(A)*(1-P(B))=P(A)*P(B')}. That is the test for {m:A} and {m:B'}.</li>
-      <li><b>Why exclusive events with probabilities above 0 are not independent.</b> If {m:A} happens, {m:B} cannot, so knowing {m:A} changes the chance of {m:B} to 0. In symbols, {m:P(A intersect B)=0} while {m:P(A)*P(B)} is above 0.</li>
+      <li><b>Why independent probabilities multiply.</b> Think of 1000 repeats. {m:A} happens in about {m:1000P(A)} of them. {m:B} is not affected by {m:A}, so {m:B} happens in the same share, {m:P(B)}, of those repeats. That is about {m:1000P(A)P(B)} repeats with both, so {m:P(A intersect B)=P(A)P(B)}. For example, with {m:P(A)=0.3} and {m:P(B)=0.5}, about 300 repeats have {m:A}, and half of those, 150, have {m:B} too: {m:frac(150, 1000)=0.3*0.5}.</li>
+      <li><b>Why {m:A} and {m:B'} are independent when {m:A} and {m:B} are.</b> {m:A} is split into {m:A intersect B} and {m:A intersect B'}, so {m:P(A intersect B')=P(A)-P(A)P(B)}. Take out the common factor: {m:P(A)(1-P(B))=P(A)P(B')}. That is the test for {m:A} and {m:B'}.</li>
+      <li><b>Why exclusive events with probabilities above 0 are not independent.</b> If {m:A} happens, {m:B} cannot, so knowing {m:A} changes the chance of {m:B} to 0. In symbols, {m:P(A intersect B)=0} while {m:P(A)P(B)} is above 0.</li>
       <li><b>Why you add the paths of a tree.</b> Each path is a different outcome of both stages, so no two paths can both happen. They are mutually exclusive, and the addition rule has no overlap to take away.</li>
     </ul>
     <h2>Common traps</h2>
     <ul class="tick traps">
       <li>Adding {m:P(A)+P(B)} for &ldquo;A or B&rdquo; when the events can both happen. Take away {m:P(A intersect B)}.</li>
-      <li>Multiplying {m:P(A)*P(B)} for &ldquo;A and B&rdquo; when the events are not known to be independent.</li>
+      <li>Multiplying {m:P(A)P(B)} for &ldquo;A and B&rdquo; when the events are not known to be independent.</li>
       <li>Thinking mutually exclusive means independent. Exclusive events are linked: one rules the other out.</li>
-      <li>Testing independence with a sum. The test is the product: {m:P(A intersect B)=P(A)*P(B)}.</li>
+      <li>Testing independence with a sum. The test is the product: {m:P(A intersect B)=P(A)P(B)}.</li>
       <li>Reading &ldquo;{m:A} only&rdquo; as {m:P(A)}. {m:P(A)} includes the overlap.</li>
       <li>Treating &ldquo;or&rdquo; as &ldquo;one but not both&rdquo;. {m:A union B} includes both.</li>
       <li>Counting only one order on a tree, such as &ldquo;hit then miss&rdquo; but not &ldquo;miss then hit&rdquo;.</li>

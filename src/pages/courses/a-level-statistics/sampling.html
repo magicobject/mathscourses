@@ -383,11 +383,11 @@
     <h2>4. Stratified sampling</h2>
     <p>A population of 200 has 120 people in group A and 80 in group B. A sample of 10 should have the same split: group A is {m:frac(120, 200)} of the population, so it gets {m:frac(120, 200)*10=6} places, and group B gets 4.</p>
     <p>Groups like these, which do not overlap and together make up the whole population, are <b>strata</b> (one of them is a <b>stratum</b>). In a <b>stratified sample</b>, each stratum gets its share of the sample in proportion to its size. Then a simple random sample of that size is taken inside each stratum.</p>
-    <p>The number taken from a stratum is {m:frac("size of stratum", N)*n}.</p>
+    <p>The number taken from a stratum is {m:frac("size of stratum", N)n}.</p>
     <p><b>Rounding.</b> Round each number to the nearest whole number, then check that they add up to {m:n}. If the total is one too many, round down instead the value that was rounded up but was nearest to halfway. If it is one too few, round up the value that was rounded down but was nearest to halfway. That value was the closest call, so changing it moves a share least from its exact value. Say what you changed.</p>
     <p><b>Good:</b> every stratum is represented in its fair share. When the strata differ from each other (ages, types, sites), this makes the estimate more reliable than a simple random sample of the same size. Chance still chooses inside each stratum. <b>Not so good:</b> you need the size of each stratum and a sampling frame for each one, and the strata must be clear-cut, with no member in two of them. A school can stratify its pupils by year group, because each pupil is in exactly one year; stratifying by favourite sport fails if a pupil has two.</p>
     <div class="key">
-      <p><b>Key idea:</b> a stratified sample takes {m:frac("size of stratum", N)*n} members from each stratum, by simple random sampling inside it. Check that the rounded numbers add up to {m:n}.</p>
+      <p><b>Key idea:</b> a stratified sample takes {m:frac("size of stratum", N)n} members from each stratum, by simple random sampling inside it. Check that the rounded numbers add up to {m:n}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: whole numbers</h3>
@@ -420,7 +420,7 @@
     <h2>Check your knowledge: stratified sampling</h2>
     <div class="q" data-answers="18" data-mode="value">
       <p class="qtext">A factory has 1,500 workers: 900 on the day shift and 600 on the night shift. How many night-shift workers should be in a stratified sample of 45? Give your answer as a whole number. Type the number only.</p>
-      <ol class="ladder"><li>Use {m:frac("size of stratum", N)*n}.</li><li>Work out {m:frac(600, 1500)*45}.</li></ol>
+      <ol class="ladder"><li>Use {m:frac("size of stratum", N)n}.</li><li>Work out {m:frac(600, 1500)*45}.</li></ol>
       <ul class="wrong">
         <li data-if="27">That is the number from the day shift. The night shift has 600 of the 1,500 workers.</li>
         <li data-if="22;23;22.5">That splits the sample equally. The shares must be in proportion to the size of each shift.</li>
@@ -1094,7 +1094,7 @@
     <p class="muted">Use these like a real paper. The marks tell you how much to write. Write your working on paper, then type the answer, or open the mark scheme for a written answer. The mark scheme appears in the worked solution. In a mark scheme, M1 is a mark for a correct method. A1 is a mark for a correct answer. B1 is a mark for a correct fact, reason or value.</p>
     <div class="q" data-answers="21" data-mode="value" data-marks="2">
       <p class="qtext"><b>(a)</b> [2 marks] A garden centre has 2,400 plants for sale: 1,080 shrubs, 840 perennials and 480 trees. A stratified sample of 60 plants is checked for pests. How many perennials should be in the sample? Give your answer as a whole number. Type the number only.</p>
-      <ol class="ladder"><li>Use {m:frac("size of stratum", N)*n}.</li><li>Work out {m:frac(840, 2400)*60}.</li></ol>
+      <ol class="ladder"><li>Use {m:frac("size of stratum", N)n}.</li><li>Work out {m:frac(840, 2400)*60}.</li></ol>
       <ul class="wrong">
         <li data-if="20">That splits the 60 equally between the three kinds. The shares must be in proportion.</li>
         <li data-if="27">That is the number of shrubs.</li>
@@ -1154,9 +1154,9 @@
     <h2>Why it works</h2>
     <ul class="tick">
       <li><b>Why chance makes a sample fair.</b> When chance chooses, nothing about a member (where it is, what it thinks, how hard it is to reach) changes its chance of being chosen. So no group is favoured in advance, and the sample has no bias from the way it was chosen. It can still be unusual by chance.</li>
-      <li><b>Why each member of a simple random sample has a chance of {m:n} out of {m:N}.</b> Take 20 of 600 loaves. Every group of 20 is equally likely, so no loaf is favoured: each loaf has the same chance, call it {m:p}. Picture repeating the sampling many times. Each sample holds exactly 20 loaves, and loaf by loaf, each loaf turns up in a share {m:p} of the samples, so {m:600*p=20} and {m:p=frac(20, 600)=frac(1, 30)}. In general {m:N*p=n}, so each member has a chance of {m:frac(n, N)}.</li>
+      <li><b>Why each member of a simple random sample has a chance of {m:n} out of {m:N}.</b> Take 20 of 600 loaves. Every group of 20 is equally likely, so no loaf is favoured: each loaf has the same chance, call it {m:p}. Picture repeating the sampling many times. Each sample holds exactly 20 loaves, and loaf by loaf, each loaf turns up in a share {m:p} of the samples, so {m:600p=20} and {m:p=frac(20, 600)=frac(1, 30)}. In general {m:Np=n}, so each member has a chance of {m:frac(n, N)}.</li>
       <li><b>Why each member of a systematic sample also has a chance of {m:frac(n, N)}.</b> There are {m:k} possible starts, so {m:k} possible samples, each with a chance of {m:frac(1, k)}. When {m:N/n} is a whole number, every member is in exactly one of them, so its chance is {m:frac(1, k)=frac(n, N)}. When it is not, {m:k} is rounded down and the last few members are in none of them. Either way, groups such as two neighbours are never chosen, so it is not a simple random sample.</li>
-      <li><b>Why a stratified sample uses {m:frac("size of stratum", N)*n}.</b> Giving each stratum the same share of the sample as it has of the population makes the sample a scaled-down copy of the population&rsquo;s make-up. The vet&rsquo;s dogs are {m:frac(432, 960)=0.45} of the animals, and 0.45 of the sample of 40 is 18.</li>
+      <li><b>Why a stratified sample uses {m:frac("size of stratum", N)n}.</b> Giving each stratum the same share of the sample as it has of the population makes the sample a scaled-down copy of the population&rsquo;s make-up. The vet&rsquo;s dogs are {m:frac(432, 960)=0.45} of the animals, and 0.45 of the sample of 40 is 18.</li>
       <li><b>Why the population size comes back from a stratum.</b> The share of the sample equals the share of the population, {m:frac("from stratum", n)=frac("stratum size", N)}, so {m:N} can be found from the other three numbers. That is the Flip it section.</li>
       <li><b>Why bigger samples vary less.</b> One unusual value 10 above the rest moves the mean of 5 values by {m:10/5=2}, but the mean of 50 values by only {m:10/50=0.2}. So the means of larger random samples stay closer to the population mean.</li>
       <li><b>Why a large biased sample is still biased.</b> If a method leaves a group out, a bigger sample made the same way leaves out the same group. Size reduces chance variation, not bias.</li>

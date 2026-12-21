@@ -474,7 +474,7 @@ test('the two data-set tables are counted again from the CSV, and the Oxford wor
   assert.equal(Number(product.toNumber().toPrecision(3)), 0.291);
   assert.equal(Number(q(both, total).toNumber().toPrecision(3)), 0.147);
   assert.ok(q(164, 360).times(q(230, 360)).equals(q(37720, 129600)));
-  assert.ok(SOURCE.includes('{m:P(F)*P(S)=frac(164, 360)*frac(230, 360)=frac(37720, 129600)}, which is 0.291 to 3 significant figures') && SOURCE.includes('{m:P(F intersect S)=frac(53, 360)}, which is 0.147 to 3 significant figures'));
+  assert.ok(SOURCE.includes('{m:P(F)P(S)=frac(164, 360)*frac(230, 360)=frac(37720, 129600)}, which is 0.291 to 3 significant figures') && SOURCE.includes('{m:P(F intersect S)=frac(53, 360)}, which is 0.147 to 3 significant figures'));
   // each variable is named and explained before it is used
   for (const [name, meaning] of [['airfrost_days', 'number of days of air frost in the month'], ['sun_hours', 'total hours of sunshine in the month'], ['rain_mm', 'total rainfall in the month, in millimetres']]) {
     assert.ok(SOURCE.includes(`${name} is the ${meaning}`), name);

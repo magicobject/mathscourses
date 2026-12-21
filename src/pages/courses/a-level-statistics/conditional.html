@@ -40,7 +40,7 @@
       <p class="qtext">{m:A} and {m:B} are independent, with {m:P(A)=0.7} and {m:P(B)=0.35}. Find {m:P(A intersect B)}. Give your answer as an exact decimal. Type the number only.</p>
       <ol class="ladder"><li>For independent events, &ldquo;and&rdquo; means multiply.</li><li>Work out {m:0.7*0.35}.</li></ol>
       <ul class="wrong">
-        <li data-if="1.05">You added. For independent events, {m:P(A intersect B)=P(A)*P(B)}.</li>
+        <li data-if="1.05">You added. For independent events, {m:P(A intersect B)=P(A)P(B)}.</li>
       </ul>
       <div class="solution"><p>{m:P(A intersect B)=0.7*0.35=0.245}.</p></div>
     </div>
@@ -316,8 +316,8 @@
     <p>That product is the formula of lesson 2 turned round, with {m:A} and {m:B} swapped. Multiply both sides of {m:P(B given A)=frac(P(A intersect B), P(A))} by {m:P(A)}.</p>
     <div class="key">
       <p><b>Key idea:</b> the <em>general multiplication rule</em> holds for any two events:</p>
-      <p>{m:P(A intersect B)=P(A)*P(B given A)}.</p>
-      <p>Exclusive and independent events gave the multiplication rule {m:P(A intersect B)=P(A)*P(B)}, for independent events only. That is this rule when {m:P(B given A)=P(B)}, which is what independent means. This general version works for any two events.</p>
+      <p>{m:P(A intersect B)=P(A)P(B given A)}.</p>
+      <p>Exclusive and independent events gave the multiplication rule {m:P(A intersect B)=P(A)P(B)}, for independent events only. That is this rule when {m:P(B given A)=P(B)}, which is what independent means. This general version works for any two events.</p>
       <ul class="tick">
         <li>On a tree diagram, each second-stage branch is a conditional probability: the probability given the branch before it.</li>
         <li>Multiply along a path. Different paths cannot both happen, so add across paths.</li>
@@ -370,7 +370,7 @@
     </div>
     <div class="q" data-answers="0.14" data-mode="value">
       <p class="qtext">{m:P(A)=0.4} and {m:P(B given A)=0.35}. Find {m:P(A intersect B)}. Give your answer as an exact decimal. Type the number only.</p>
-      <ol class="ladder"><li>The general multiplication rule: {m:P(A intersect B)=P(A)*P(B given A)}.</li><li>Work out {m:0.4*0.35}.</li></ol>
+      <ol class="ladder"><li>The general multiplication rule: {m:P(A intersect B)=P(A)P(B given A)}.</li><li>Work out {m:0.4*0.35}.</li></ol>
       <ul class="wrong">
         <li data-if="0.75">You added. &ldquo;And&rdquo; uses the general multiplication rule.</li>
       </ul>
@@ -427,8 +427,8 @@
     <div class="key">
       <p><b>Key idea:</b> {m:A} and {m:B} are independent when {m:P(A given B)=P(A)}.</p>
       <ul class="tick">
-        <li>Then the general multiplication rule gives {m:P(A intersect B)=P(B)*P(A given B)=P(B)*P(A)}: the test you already know.</li>
-        <li>When {m:P(A)} and {m:P(B)} are both above 0, the three tests {m:P(A given B)=P(A)}, {m:P(B given A)=P(B)} and {m:P(A intersect B)=P(A)*P(B)} all agree. Use whichever needs the least working.</li>
+        <li>Then the general multiplication rule gives {m:P(A intersect B)=P(B)P(A given B)=P(B)P(A)}: the test you already know.</li>
+        <li>When {m:P(A)} and {m:P(B)} are both above 0, the three tests {m:P(A given B)=P(A)}, {m:P(B given A)=P(B)} and {m:P(A intersect B)=P(A)P(B)} all agree. Use whichever needs the least working.</li>
         <li>If {m:P(B given A)=P(B given A')}, knowing whether {m:A} happened makes no difference to {m:B}, so the events are independent. Why it works, at the end of the page, shows why.</li>
       </ul>
     </div>
@@ -436,7 +436,7 @@
       <h3>Worked example: a test with conditional probability</h3>
       <p>{m:P(A)=0.54}, {m:P(B)=0.5} and {m:P(A intersect B)=0.27}. Are {m:A} and {m:B} independent?</p>
       <ol class="steps"><li>{m:P(A given B)=frac(0.27, 0.5)=0.54}.</li><li>That equals {m:P(A)}, so knowing {m:B} does not change the probability of {m:A}.</li></ol>
-      <p>So {m:A} and {m:B} are independent. Check: {m:P(A)*P(B)=0.54*0.5=0.27}, which is {m:P(A intersect B)}.</p>
+      <p>So {m:A} and {m:B} are independent. Check: {m:P(A)P(B)=0.54*0.5=0.27}, which is {m:P(A intersect B)}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: frost and rain at Tiree</h3>
@@ -616,7 +616,7 @@
     <p>So far you have used the overlap and the given event to find a conditional probability. Now turn it round: you know a conditional probability, and you find a missing probability or a missing branch.</p>
     <div class="flip-grid">
       <div class="flip-side"><h3>Forwards</h3><p>From {m:P(A intersect B)} and {m:P(B)} to {m:P(A given B)}: divide.</p></div>
-      <div class="flip-side"><h3>Backwards</h3><p>From {m:P(A given B)} to a missing probability: write the general multiplication rule {m:P(A intersect B)=P(B)*P(A given B)} with the numbers in, and solve it.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From {m:P(A given B)} to a missing probability: write the general multiplication rule {m:P(A intersect B)=P(B)P(A given B)} with the numbers in, and solve it.</p></div>
     </div>
     <div class="worked">
       <h3>Worked example: the branch after A'</h3>
@@ -642,7 +642,7 @@
     <h2>Check your knowledge: flip it</h2>
     <div class="q" data-answers="0.95" data-mode="value">
       <p class="qtext">{m:P(A given B)=0.8} and {m:P(A intersect B)=0.76}. Find {m:P(B)}. Give your answer as an exact decimal. Type the number only.</p>
-      <ol class="ladder"><li>{m:P(A intersect B)=P(B)*P(A given B)}.</li><li>{m:0.76=P(B)*0.8}. Divide.</li></ol>
+      <ol class="ladder"><li>{m:P(A intersect B)=P(B)P(A given B)}.</li><li>{m:0.76=P(B)*0.8}. Divide.</li></ol>
       <ul class="wrong">
         <li data-if="0.608">You multiplied 0.76 by 0.8. Divide instead: {m:P(B)=frac(0.76, 0.8)}.</li>
       </ul>
@@ -907,7 +907,7 @@
     <p>Events {m:A} and {m:B} have {m:P(A)=0.5}, {m:P(B)=0.4} and {m:P(A given B)=0.55}.</p>
     <div class="q" data-answers="0.22" data-mode="value" data-marks="1">
       <p class="qtext"><b>(a)</b> [1 mark] Find {m:P(A intersect B)}. Give your answer as an exact decimal. Type the number only.</p>
-      <ol class="ladder"><li>The general multiplication rule: {m:P(A intersect B)=P(B)*P(A given B)}.</li><li>{m:0.4*0.55}.</li></ol>
+      <ol class="ladder"><li>The general multiplication rule: {m:P(A intersect B)=P(B)P(A given B)}.</li><li>{m:0.4*0.55}.</li></ol>
       <ul class="wrong">
         <li data-if="0.275">That is {m:0.5*0.55}, which uses {m:P(A)}. The given event in {m:P(A given B)} is {m:B}, so multiply by {m:P(B)}.</li>
       </ul>
@@ -979,11 +979,11 @@
   <div class="wrap narrow">
     <h2>Why it works</h2>
     <ul class="tick">
-      <li><b>Why the formula divides by {m:P(B)}.</b> Think of 1000 repeats. {m:B} happens in about {m:1000*P(B)} of them, and both happen in about {m:1000*P(A intersect B)}. Among the repeats where {m:B} happened, the share where {m:A} happened is {m:frac(1000*P(A intersect B), 1000*P(B))=frac(P(A intersect B), P(B))}.</li>
+      <li><b>Why the formula divides by {m:P(B)}.</b> Think of 1000 repeats. {m:B} happens in about {m:1000P(B)} of them, and both happen in about {m:1000P(A intersect B)}. Among the repeats where {m:B} happened, the share where {m:A} happened is {m:frac(1000P(A intersect B), 1000P(B))=frac(P(A intersect B), P(B))}.</li>
       <li><b>Why {m:P(A' given B)=1-P(A given B)}.</b> {m:B} splits into {m:A intersect B} and {m:A' intersect B}, so {m:P(A intersect B)+P(A' intersect B)=P(B)}. Divide by {m:P(B)}: {m:P(A given B)+P(A' given B)=1}.</li>
       <li><b>Why the general multiplication rule holds.</b> It is the formula {m:P(B given A)=frac(P(A intersect B), P(A))} with both sides multiplied by {m:P(A)}. That is why a path on a tree is the first branch times the conditional second branch.</li>
-      <li><b>Why {m:P(A given B)=P(A)} is the same test as {m:P(A intersect B)=P(A)*P(B)}.</b> Multiply {m:P(A given B)=P(A)} by {m:P(B)}: the left side becomes {m:P(A intersect B)}. Divide the other way to go back.</li>
-      <li><b>Why equal branches mean independence.</b> If {m:P(B given A)=P(B given A')=k}, the two paths to {m:B} give {m:P(B)=P(A)*k+P(A')*k=k(P(A)+P(A'))=k}. So {m:P(B)=P(B given A)}.</li>
+      <li><b>Why {m:P(A given B)=P(A)} is the same test as {m:P(A intersect B)=P(A)P(B)}.</b> Multiply {m:P(A given B)=P(A)} by {m:P(B)}: the left side becomes {m:P(A intersect B)}. Divide the other way to go back.</li>
+      <li><b>Why equal branches mean independence.</b> If {m:P(B given A)=P(B given A')=k}, the two paths to {m:B} give {m:P(B)=P(A)k+P(A')k=k(P(A)+P(A'))=k}. So {m:P(B)=P(B given A)}.</li>
       <li><b>Why {m:P(A given B)} and {m:P(B given A)} differ.</b> Both have the numerator {m:P(A intersect B)}. One divides by {m:P(B)}, the other by {m:P(A)}. When {m:P(A intersect B)} is not 0, they are equal only when {m:P(A)=P(B)}. When it is 0, both are 0.</li>
     </ul>
     <h2>Common traps</h2>
@@ -1007,7 +1007,7 @@
       <li><label><input type="checkbox"> read {m:P(A given B)} as &ldquo;the probability of {m:A} given {m:B}&rdquo; and find it from a two-way table</label></li>
       <li><label><input type="checkbox"> use {m:P(A given B)=frac(P(A intersect B), P(B))}, including from a Venn diagram</label></li>
       <li><label><input type="checkbox"> use {m:P(A' given B)=1-P(A given B)}</label></li>
-      <li><label><input type="checkbox"> use the general multiplication rule {m:P(A intersect B)=P(A)*P(B given A)} and trees for picks without replacement</label></li>
+      <li><label><input type="checkbox"> use the general multiplication rule {m:P(A intersect B)=P(A)P(B given A)} and trees for picks without replacement</label></li>
       <li><label><input type="checkbox"> test for independence with {m:P(A given B)=P(A)}</label></li>
       <li><label><input type="checkbox"> explain why {m:P(A given B)} and {m:P(B given A)} are different</label></li>
       <li><label><input type="checkbox"> work a tree backwards to find the probability of the first stage given the second (if my board needs it)</label></li>
