@@ -7,5 +7,5 @@ export const MISSION = {
   kid: "Learn what per cent means",
   needs: ["y5-decimals","y5-fractions-compare"],
   words: ["percent", "fraction", "decimal", "hundredth", "tenth", "equivalent-fraction"],
-  flip: "Start with a percentage and write it back as a fraction, then make the fraction smaller.",
+  flip: "Start with a percentage and write it back as a fraction, then simplify the fraction.",
 };

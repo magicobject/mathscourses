@@ -1169,6 +1169,12 @@ function keepAnswerBoxAboveSheet(answerBox, sheet) {
   if (overlapPx > 0) window.scrollBy({ top: overlapPx, behavior: 'instant' });
 }
 
+// The two KS1 print icons: a printer, and a printer with a tick on the paper. Plain shapes in currentColor.
+const KS1_PRINT_ICONS = {
+  worksheet: '<svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" focusable="false"><path d="M9 12V4h14v8"/><rect x="3" y="12" width="26" height="12" rx="3"/><rect x="9" y="19" width="14" height="9" fill="var(--white, #fff)"/></svg>',
+  answers: '<svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" focusable="false"><path d="M9 12V4h14v8"/><rect x="3" y="12" width="26" height="12" rx="3"/><rect x="9" y="19" width="14" height="10" fill="var(--white, #fff)"/><path d="M12 24l3 3 5-6"/></svg>',
+};
+
 // A short bar for students who already know the basics: jump to the hard parts, or fold away the recaps and check sets.
 function addFastRoute(main, after) {
   const find = (re) => [...main.querySelectorAll('section h2')].find((h) => re.test(h.textContent));
@@ -1219,8 +1225,19 @@ function addFastRoute(main, after) {
     ? el('div', { class: 'print-route', role: 'group', 'aria-label': 'Print this page' })
     : bar;
   if (roadmapSection) printBar.append(el('span', { class: 'fast-label', text: 'Print this page' }));
+  // KS1 pages show the two print buttons as icons in a small group at the side, with the floating Top button (CSS: ks1.css).
+  const ks1PrintGroup = isKs1 ? el('div', { class: 'ks1-print-tools', role: 'group', 'aria-label': 'Print this page' }) : null;
   for (const [label, withAnswers] of [['Print worksheet (questions only)', false], ['Print with answers', true]]) {
     const btn = el('button', { type: 'button', class: 'fast-toggle fast-print', text: label });
+    if (ks1PrintGroup) {
+      btn.className = 'ks1-print-btn';
+      btn.title = label;
+      btn.textContent = '';
+      btn.append(el('span', { class: 'sr-only', text: label }));
+      const icon = el('span', { class: 'ks1-print-icon', 'aria-hidden': 'true' });
+      icon.innerHTML = KS1_PRINT_ICONS[withAnswers ? 'answers' : 'worksheet']; // fixed markup written here, never page text
+      btn.append(icon);
+    }
     btn.addEventListener('click', () => {
       main.classList.toggle('print-answers', withAnswers);
       main.classList.toggle('print-sheet', !withAnswers);
@@ -1228,8 +1245,9 @@ function addFastRoute(main, after) {
       window.addEventListener('afterprint', done);
       window.print();
     });
-    printBar.append(btn);
+    (ks1PrintGroup ?? printBar).append(btn);
   }
+  if (ks1PrintGroup) { document.body.append(ks1PrintGroup); return; }
   if (roadmapSection) main.append(printBar);
   (roadmapSection ?? after).after(bar);
   if (hasRoadmap) foldReferenceNotesOnPhone(main);
