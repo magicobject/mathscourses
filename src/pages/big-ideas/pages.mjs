@@ -98,6 +98,19 @@ export const BIG_IDEAS_PAGES = [
     titleContains: 'Bar Model',
     headingPattern: 'Draw the problem: the bar model',
   },
+  {
+    id: 'handshakes',
+    idea: 'pattern',
+    ages: '9 to 13',
+    band: 'middle',
+    question: 'Everyone shakes hands with everyone else, once. How many handshakes, and why that pattern?',
+    pictureSvg: '<svg viewBox="0 0 60 60" width="60" height="60" aria-hidden="true" focusable="false"><g stroke="#1d1b2e" stroke-width="1.5"><path d="M30 10 L10 50 H50 Z" fill="#efdfff"/></g><g fill="#ffe9a8" stroke="#1d1b2e" stroke-width="1.5"><circle cx="30" cy="10" r="6"/><circle cx="10" cy="50" r="6"/><circle cx="50" cy="50" r="6"/></g></svg>',
+    title: 'Handshakes at a Party: Triangular Numbers | Maths Courses',
+    description: 'Count the handshakes when everyone meets everyone, spot the pattern 1, 3, 6, 10, and use a picture of two staircases to see why.',
+    navLabel: 'Handshakes',
+    titleContains: 'Handshakes at a Party',
+    headingPattern: 'Handshakes at a party',
+  },
 ];
 
 /** The address of a page of the strand, from the site's root. */
