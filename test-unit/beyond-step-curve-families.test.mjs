@@ -12,6 +12,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { checkDrillToExamShape, isCapstonePart } from './support/beyond-toolkit-page.mjs';
+import * as exact from './support/beyond-toolkit-page.mjs';
 
 const SOURCE = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'beyond', 'step-curve-families.html'), 'utf8');
 const plain = (html) => html.replace(/<[^>]+>/g, ' ').replace(/\{md?:[^{}]*\}/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').trim();
@@ -105,7 +107,7 @@ test('a mark scheme has as many marks as its question, and its last line names t
     assert.equal(lines.length, q.marks, `${q.text.slice(0, 60)}: ${lines.length} mark lines for ${q.marks} marks`);
     if (q.answers !== undefined) assert.ok(lines.at(-1)[2].includes(q.answers), `${q.text.slice(0, 60)}: last mark line names the key`);
   }
-  const examQuestions = questions.filter((candidate) => candidate.marks > 0);
+  const examQuestions = questions.filter((candidate) => candidate.marks > 0 && !isCapstonePart(candidate.raw));
   const total = (part) => part.reduce((t, q) => t + q.marks, 0);
   assert.equal(total(examQuestions), 10);
   assert.equal(total(examQuestions.slice(0, 3)), 6);
@@ -184,4 +186,55 @@ test('the faded blanks are the values worked out here', () => {
     [4 * 25, linesTouching((x) => x * x + 25, range(1, 40), (k) => (x) => k * x)[0]],
     [Math.round(lowestValue(modulusSum(1, 7), -30, 30, 0.5)), countValuesOfK(modulusSum(1, 7), 0, 12, 2)],
   ]);
+});
+
+// ---------- From drill to exam: the asymptote example and the long question on (x^2 + lambda)/(x - 1), recomputed ----------
+test('the page has its path box, From drill to exam with a 20-mark long question, and a Next line', () => {
+  checkDrillToExamShape(SOURCE, 'step-curve-families');
+});
+
+test('the worked example: (2x + 1)/(x - 1) takes every value except 2, each once', () => {
+  const { fr, add, sub, mul, div, eq } = exact;
+  for (let k = -20; k <= 20; k += 1) {
+    if (k === 2) continue;
+    const x = div(fr(k + 1), fr(k - 2));
+    assert.ok(!eq(x, fr(1)), 'never x = 1');
+    assert.ok(eq(div(add(mul(fr(2), x), fr(1)), sub(x, fr(1))), fr(k)), `k = ${k}`);
+  }
+  for (let x = -9; x <= 9; x += 1) if (x !== 1) assert.ok(!eq(fr(2 * x + 1, x - 1), fr(2)), 'the value 2 is never taken');
+  for (let x = -9; x <= 9; x += 1) if (x !== 1) assert.ok(eq(fr(2 * x + 1, x - 1), add(fr(2), fr(3, x - 1))));
+});
+
+test('the long question: asymptotes, turning points, the gap in the values and lambda = 8 are recomputed', () => {
+  const curve = (lambda) => (x) => (x * x + lambda) / (x - 1);
+  // (i) lambda = 3: y = x + 1 + 4/(x - 1), turning points (3, 6) minimum and (-1, -2) maximum, y-intercept -3
+  for (let x = -9; x <= 9; x += 1) if (x !== 1) assert.ok(Math.abs(curve(3)(x) - (x + 1 + 4 / (x - 1))) < 1e-12);
+  assert.equal(curve(3)(3), 6); assert.equal(curve(3)(-1), -2); assert.equal(curve(3)(0), -3);
+  const slope = (x) => 1 - 4 / (x - 1) ** 2;
+  assert.ok(slope(3) === 0 && slope(-1) === 0);
+  assert.ok(8 / (3 - 1) ** 3 > 0 && 8 / (-1 - 1) ** 3 < 0);
+  // (ii) no solutions exactly for -2 < k < 6: discriminant k^2 - 4(k + 3) = (k - 6)(k + 2)
+  for (let k = -10; k <= 12; k += 1) {
+    assert.ok(k * k - 4 * (k + 3) === (k - 6) * (k + 2));
+    const hasSolution = k * k - 4 * (k + 3) >= 0;
+    assert.equal(hasSolution, !(k > -2 && k < 6), `k = ${k}`);
+  }
+  // (iii) and (iv): for lambda > -1 the values not taken are exactly those strictly between 2 - 2m and 2 + 2m, m = sqrt(lambda + 1)
+  for (const lambda of [-0.75, 0, 3, 8, 15]) {
+    const m = Math.sqrt(lambda + 1);
+    const f = curve(lambda);
+    let leftHighest = -Infinity; let rightLowest = Infinity;
+    for (let i = 1; i <= 200000; i += 1) {
+      const u = i / 2000; // u from 0.0005 to 100
+      leftHighest = Math.max(leftHighest, f(1 - u)); rightLowest = Math.min(rightLowest, f(1 + u));
+    }
+    assert.ok(Math.abs(rightLowest - (2 + 2 * m)) < 1e-6 && Math.abs(leftHighest - (2 - 2 * m)) < 1e-6, `lambda = ${lambda}`);
+    for (let x = -9; x <= 9; x += 0.5) if (x !== 1) assert.ok(Math.abs(f(x) - (x + 1 + (lambda + 1) / (x - 1))) < 1e-9);
+  }
+  for (const lambda of [-1, -2, -5]) {
+    const f = curve(lambda);
+    for (let x = -5; x < 0.95; x += 0.05) assert.ok(f(x + 0.05) > f(x) - 1e-9 || Math.abs(x + 0.05 - 1) < 1e-9, 'rising on the left piece');
+  }
+  assert.equal(4 * Math.sqrt(8 + 1), 12, 'the gap has length 12 at lambda = 8');
+  assert.equal(2 - 2 * Math.sqrt(4), -2); assert.equal(2 + 2 * Math.sqrt(4), 6);
 });

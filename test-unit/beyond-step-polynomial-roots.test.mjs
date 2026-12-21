@@ -11,6 +11,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { checkDrillToExamShape, isCapstonePart } from './support/beyond-toolkit-page.mjs';
+import * as exact from './support/beyond-toolkit-page.mjs';
 
 const SOURCE = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'beyond', 'step-polynomial-roots.html'), 'utf8');
 const plain = (html) => html.replace(/<[^>]+>/g, ' ').replace(/\{md?:[^{}]*\}/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').trim();
@@ -102,7 +104,7 @@ test('a mark scheme has as many marks as its question, and its last line names t
     assert.equal(lines.length, q.marks, `${q.text.slice(0, 60)}: ${lines.length} mark lines for ${q.marks} marks`);
     if (q.answers !== undefined) assert.ok(lines.at(-1)[2].includes(q.answers), `${q.text.slice(0, 60)}: last mark line names the key`);
   }
-  const examQuestions = questions.filter((candidate) => candidate.marks > 0);
+  const examQuestions = questions.filter((candidate) => candidate.marks > 0 && !isCapstonePart(candidate.raw));
   const total = (part) => part.reduce((t, q) => t + q.marks, 0);
   assert.equal(total(examQuestions), 10);
   assert.equal(total(examQuestions.slice(0, 3)), 6);
@@ -178,4 +180,39 @@ test('the faded blanks are the values worked out here', () => {
     [round(sum(s)), round(prod(s))],
     [6 * 6, 6 * 6 - 2 * 9],
   ]);
+});
+
+// ---------- From drill to exam: the long question on x^3 - 3x + 1, recomputed ----------
+test('the page has its path box, From drill to exam with a 20-mark long question, and a Next line', () => {
+  checkDrillToExamShape(SOURCE, 'step-polynomial-roots');
+});
+
+test('the long question on the roots of x^3 - 3x + 1 = 0: every value is recomputed', () => {
+  // exact: the three facts, and every value built from them
+  const sum = 0; const pairs = -3; const product = -1;
+  assert.equal(sum ** 2 - 2 * pairs, 6);
+  assert.equal(3 * sum - 3, -3);
+  const T = [3, 0, 6];
+  for (let n = 0; n <= 10; n += 1) T[n + 3] = 3 * T[n + 1] - T[n];
+  assert.deepEqual(T.slice(0, 6), [3, 0, 6, -3, 18, -15]);
+  assert.equal(pairs ** 2 - 2 * product * sum, 9);
+  assert.equal(product ** 2, 1);
+  for (let y = -6; y <= 6; y += 1) assert.equal((y - 2) ** 3 - 3 * (y - 2) + 1, y ** 3 - 6 * y * y + 9 * y - 1, 'g(y - 2) = h(y)');
+  assert.equal(8 - 24 + 18 - 1, 1);
+  assert.equal((-1) ** 3 * 1, product);
+  assert.equal(6 - 6, sum);
+  // numerically: the roots are 2cos(2 pi/9), 2cos(4 pi/9) and 2cos(8 pi/9)
+  const roots = [1, 2, 4].map((k) => 2 * Math.cos((2 * k * Math.PI) / 9));
+  const g = (x) => x ** 3 - 3 * x + 1;
+  for (const root of roots) assert.ok(Math.abs(g(root)) < 1e-12);
+  const near = (a, b) => Math.abs(a - b) < 1e-9;
+  for (let n = 0; n <= 8; n += 1) assert.ok(near(roots.reduce((t, r) => t + r ** n, 0), T[n]), `T_${n}`);
+  const squares = roots.map((r) => r * r);
+  for (const s of squares) assert.ok(Math.abs(s ** 3 - 6 * s * s + 9 * s - 1) < 1e-9, 'each square is a root of h');
+  for (const r of roots) {
+    const shifted = r * r - 2;
+    assert.ok(Math.abs(g(shifted)) < 1e-9, 'alpha^2 - 2 is a root of g');
+    assert.ok(roots.some((other) => near(other, shifted)), 'and it is one of the three roots');
+  }
+  assert.ok(near(roots.map((r) => r * r - 2).reduce((t, x) => t * x, 1), -1));
 });

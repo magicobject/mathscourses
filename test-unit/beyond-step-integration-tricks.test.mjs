@@ -11,6 +11,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { checkDrillToExamShape, isCapstonePart } from './support/beyond-toolkit-page.mjs';
+import * as exact from './support/beyond-toolkit-page.mjs';
 
 const SOURCE = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'beyond', 'step-integration-tricks.html'), 'utf8');
 const plain = (html) => html.replace(/<[^>]+>/g, ' ').replace(/\{md?:[^{}]*\}/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').trim();
@@ -101,7 +103,7 @@ test('a mark scheme has as many marks as its question, and its last line names t
     assert.equal(lines.length, q.marks, `${q.text.slice(0, 60)}: ${lines.length} mark lines for ${q.marks} marks`);
     if (q.answers !== undefined) assert.ok(lines.at(-1)[2].includes(q.answers), `${q.text.slice(0, 60)}: last mark line names the key`);
   }
-  const examQuestions = questions.filter((candidate) => candidate.marks > 0);
+  const examQuestions = questions.filter((candidate) => candidate.marks > 0 && !isCapstonePart(candidate.raw));
   const total = (part) => part.reduce((t, q) => t + q.marks, 0);
   assert.equal(total(examQuestions), 10);
   assert.equal(total(examQuestions.slice(0, 3)), 6);
@@ -166,4 +168,53 @@ test('the faded blanks are the values worked out here', () => {
     [wholeNumber(integrate(() => 1, 0, 8)), wholeNumber(integrate(ratio((x) => x ** 3, 8), 0, 8))],
     [wholeNumber(1 / integrate((x) => x ** 4, 0, 1)), reciprocalOfBeta(3, 1)],
   ]);
+});
+
+// ---------- From drill to exam: the derivation of the step and the long question on J_n, recomputed ----------
+test('the page has its path box, From drill to exam with a 20-mark long question, and a Next line', () => {
+  checkDrillToExamShape(SOURCE, 'step-integration-tricks');
+});
+
+test('the derived step I(m, n) = n/(m+1) I(m+1, n-1) agrees with the exact values m! n!/(m+n+1)!', () => {
+  const { fr, mul, eq } = exact;
+  const factorial = (k) => (k <= 1 ? 1n : BigInt(k) * factorial(k - 1));
+  const I = (m, n) => fr(factorial(m) * factorial(n), factorial(m + n + 1));
+  for (let m = 0; m <= 8; m += 1) for (let n = 1; n <= 8; n += 1) assert.ok(eq(I(m, n), mul(fr(n, m + 1), I(m + 1, n - 1))));
+  // and the exact values agree with the integral itself
+  const simpson = (f, a, b, steps = 2000) => { const h = (b - a) / steps; let s = f(a) + f(b); for (let i = 1; i < steps; i += 1) s += (i % 2 ? 4 : 2) * f(a + i * h); return (s * h) / 3; };
+  for (const [m, n] of [[2, 2], [3, 1], [1, 4]]) assert.ok(Math.abs(simpson((x) => x ** m * (1 - x) ** n, 0, 1) - Number(I(m, n).n) / Number(I(m, n).d)) < 1e-12);
+});
+
+test('the long question on J_n: the relation, the exact values, the bounds and the ln 2 bounds are recomputed', () => {
+  const { fr, add, sub, eq, lt, toNumber } = exact;
+  const simpson = (f, a, b, steps = 4000) => { const h = (b - a) / steps; let s = f(a) + f(b); for (let i = 1; i < steps; i += 1) s += (i % 2 ? 4 : 2) * f(a + i * h); return (s * h) / 3; };
+  const J = (n) => simpson((x) => x ** n / (1 + x), 0, 1);
+  // exact form: J_n = rational part + (coefficient) ln 2, from J_0 = ln 2 and J_n = 1/n - J_(n-1)
+  const exactJ = [{ r: fr(0), c: fr(1) }];
+  for (let n = 1; n <= 12; n += 1) exactJ[n] = { r: sub(fr(1, n), exactJ[n - 1].r), c: sub(fr(0), exactJ[n - 1].c) };
+  const value = ({ r, c }) => toNumber(r) + toNumber(c) * Math.LN2;
+  for (let n = 0; n <= 12; n += 1) assert.ok(Math.abs(J(n) - value(exactJ[n])) < 1e-10, `J_${n}`);
+  for (let n = 1; n <= 12; n += 1) assert.ok(Math.abs(J(n) + J(n - 1) - 1 / n) < 1e-10);
+  assert.ok(eq(exactJ[1].r, fr(1)) && eq(exactJ[1].c, fr(-1)));
+  assert.ok(eq(exactJ[2].r, fr(-1, 2)) && eq(exactJ[2].c, fr(1)));
+  assert.ok(eq(exactJ[3].r, fr(5, 6)) && eq(exactJ[3].c, fr(-1)));
+  assert.ok(eq(exactJ[4].r, fr(-7, 12)) && eq(exactJ[4].c, fr(1)));
+  // (iii) decreasing, and 1/(2(n+1)) < J_n < 1/(2n)
+  for (let n = 0; n <= 11; n += 1) assert.ok(J(n + 1) < J(n));
+  for (let n = 1; n <= 12; n += 1) assert.ok(1 / (2 * (n + 1)) < J(n) && J(n) < 1 / (2 * n), `bounds at n = ${n}`);
+  // (iv) (-1)^n J_n = ln 2 - S_n, where S_n = 1 - 1/2 + 1/3 - ...
+  let partial = fr(0);
+  for (let n = 1; n <= 12; n += 1) {
+    partial = add(partial, fr((-1) ** (n - 1), n));
+    const sign = (-1) ** n;
+    // (-1)^n J_n = (-1)^n r_n + (-1)^n c_n ln 2 must be -S_n + ln 2
+    assert.ok(eq(exactJ[n].c, fr(sign)), `ln 2 coefficient at n = ${n}`);
+    assert.ok(eq(sign === 1 ? exactJ[n].r : sub(fr(0), exactJ[n].r), sub(fr(0), partial)), `rational part at n = ${n}`);
+    assert.ok(Math.abs(sign * J(n) - (Math.LN2 - toNumber(partial))) < 1e-10);
+  }
+  const S4 = add(add(fr(1), fr(-1, 2)), add(fr(1, 3), fr(-1, 4)));
+  assert.ok(eq(S4, fr(7, 12)));
+  assert.ok(eq(add(fr(7, 12), fr(1, 10)), fr(41, 60)) && eq(add(fr(7, 12), fr(1, 8)), fr(17, 24)));
+  assert.ok(toNumber(fr(41, 60)) < Math.LN2 && Math.LN2 < toNumber(fr(17, 24)));
+  assert.ok(lt(fr(41, 60), fr(17, 24)));
 });

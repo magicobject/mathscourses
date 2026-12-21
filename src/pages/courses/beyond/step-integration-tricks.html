@@ -6,6 +6,15 @@
       <h1>Integration tricks: symmetry, reduction and parameters</h1>
       <p class="lead">Some definite integrals have no antiderivative you can write down, yet their value is a clean number. The reason is symmetry. If the limits are equally either side of zero, an odd function cancels itself. If the limits run from 0 to a, where a is a parameter you keep general, replacing x by a minus x can show that two different-looking integrals are equal, and their sum is quick to find. And when an integral carries powers, integrating by parts can lower them one step at a time. Every typed answer here is a whole number.</p>
       <p class="where-use"><b>Where you will use this:</b> in STEP-style integrals that seem impossible until you spot the symmetry, and in questions that build a reduction formula. Do these as short daily drills.</p>
+      <div class="key your-path">
+        <p><b>Your path on this page.</b></p>
+        <ul class="tick">
+          <li><b>First</b> (5 minutes): the warm-up, then section 1. Odd and even parts take a minute to learn and save many minutes later.</li>
+          <li><b>Then</b> (about 40 minutes): sections 2 and 3 with their checks. In section 3, read the derivation of the reduction step before using it: in a written paper you are usually asked to derive the formula, not only to use it.</li>
+          <li><b>Skip</b> the mixed review if every check so far went right first time.</li>
+          <li><b>Last</b> (about 45 minutes, on paper): the long question in <a href="#s-from-drill-to-exam">From drill to exam</a>, where a reduction formula, a pair of inequalities and an induction combine to pin down a famous number.</li>
+        </ul>
+      </div>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
   </div>
@@ -213,7 +222,7 @@
 <section>
   <div class="wrap narrow">
     <h2>3. A reduction step for powers</h2>
-    <p><b>An example first.</b> Let {m:I(m, n)=int(0, 1) x^m(1-x)^n d x}. Integrating by parts, with {m:(1-x)^n} to differentiate and {m:x^m} to integrate, gives one {term:integral-reduction-step}: {m:I(m, n)=frac(n, m+1)I(m+1, n-1)}. The power of {m:(1-x)} drops by one. Repeat until it reaches 0, and {m:I(m+n, 0)=int(0, 1) x^(m+n) d x} can be written down at once. For example {m:I(2, 1)=frac(1, 3)I(3, 0)=frac(1, 3)*frac(1, 4)=frac(1, 12)}. In this section the integral is always one over a whole number, and the answer to find is that number.</p>
+    <p><b>An example first.</b> Let {m:I(m, n)=int(0, 1) x^m(1-x)^n d x}. Integrating by parts, with {m:(1-x)^n} to differentiate and {m:x^m} to integrate, gives one {term:integral-reduction-step}: {m:I(m, n)=frac(n, m+1)I(m+1, n-1)}. The first worked example below derives it line by line. The power of {m:(1-x)} drops by one. Repeat until it reaches 0, and {m:I(m+n, 0)=int(0, 1) x^(m+n) d x} can be written down at once. For example {m:I(2, 1)=frac(1, 3)I(3, 0)=frac(1, 3)*frac(1, 4)=frac(1, 12)}. In this section the integral is always one over a whole number, and the answer to find is that number.</p>
     <div class="key">
       <p><b>Key idea:</b> {m:I(m, n)=frac(n, m+1)I(m+1, n-1)}, and the last step is {m:I(m, 0)=frac(1, m+1)}.</p>
       <ul class="tick">
@@ -221,6 +230,12 @@
         <li>The integral of a product is not the product of the integrals.</li>
         <li>Check small cases directly: {m:I(1, 1)=frac(1, 2)-frac(1, 3)=frac(1, 6)}.</li>
       </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: where the step comes from</h3>
+      <p>Show that {m:I(m, n)=frac(n, m+1)I(m+1, n-1)} for whole numbers {m:m>=0} and {m:n>=1}.</p>
+      <ol class="steps"><li>Integrate by parts, differentiating {m:(1-x)^n} and integrating {m:x^m}. The derivative of {m:(1-x)^n} is {m:-n(1-x)^(n-1)} (the chain rule gives the minus sign), and an integral of {m:x^m} is {m:frac(x^(m+1), m+1)}.</li><li>So {m:I(m, n)=[frac(x^(m+1)(1-x)^n, m+1)]_0^1-int(0, 1) frac(x^(m+1), m+1)(-n(1-x)^(n-1)) d x}.</li><li>The bracket is 0 at both limits: at {m:x=1} because {m:(1-x)^n=0} (this needs {m:n>=1}), and at {m:x=0} because {m:x^(m+1)=0}.</li><li>The two minus signs cancel, and {m:frac(n, m+1)} comes outside: {m:I(m, n)=frac(n, m+1)int(0, 1) x^(m+1)(1-x)^(n-1) d x=frac(n, m+1)I(m+1, n-1)}.</li></ol>
+      <p>That is the step. A written answer says why the boundary term is zero and states the condition {m:n>=1}: those are the lines a marker looks for.</p>
     </div>
     <div class="worked">
       <h3>Worked example: checking the step on a small case</h3>
@@ -460,6 +475,61 @@
   </div>
 </section>
 
+<section>
+  <div class="wrap narrow">
+    <h2>From drill to exam</h2>
+    <p><b>Why the examples above are small.</b> The drills ask for one number, often one over a whole number, so that you can practise each trick (odd and even parts, the reflection, the reduction step) quickly and without a calculator, and check yourself at once. A real STEP question on integration is worth 20 marks and takes about half an hour. It asks you to <em>derive</em> a reduction formula, then to use it, then to squeeze the integral between two bounds, and finally to say what that tells you about a series or a constant. The integral is the tool, not the answer.</p>
+    <p><b>What the long question looks like.</b> Part (i) derives a relation between neighbouring integrals in a family. Part (ii) uses it to find a few exact values. Part (iii) compares neighbouring integrals to trap one between two simple fractions. Part (iv) turns the relation into a sum by induction and uses the bounds from part (iii) to say how close the sum is to a famous number.</p>
+    <div class="key">
+      <p><b>How to scale up from the drills:</b></p>
+      <ul class="tick">
+        <li>For a reduction formula, write the boundary term and say why it is zero; never skip it.</li>
+        <li>To compare two integrals over the same limits, compare the two integrands on that interval, and say where one is smaller.</li>
+        <li>An exact value with a logarithm or {m:pi} in it is often the start of a series: ask what happens as the power grows.</li>
+      </ul>
+    </div>
+    <h3>A long question to try (20 marks)</h3>
+    <p class="intro">Allow about 40 minutes, and write your answer on paper. Each part has its own hints and its own mark scheme: open a part&rsquo;s mark scheme only when you have written that part. It uses this page and Further Pure <a href="../further-pure/reduction-formulae.html">Reduction formulae</a> and <a href="../further-pure/induction.html">Proof by induction</a>. In every part, {m:J_n=int(0, 1) frac(x^n, 1+x) d x} for whole numbers {m:n>=0}.</p>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext"><b>(i)</b> [4 marks] Show that {m:J_0=ln 2}, and that {m:J_n+J_(n-1)=frac(1, n)} for every whole number {m:n>=1}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>{m:J_0} is the integral of {m:frac(1, 1+x)}.</li><li>Add the two integrands over the same denominator. What is {m:x^n+x^(n-1)}?</li></ol>
+      <div class="solution">
+        <p>{m:J_0=int(0, 1) frac(1, 1+x) d x=[ln(1+x)]_0^1=ln 2-ln 1=ln 2}.</p>
+        <p>For {m:n>=1}, {m:J_n+J_(n-1)=int(0, 1) frac(x^n+x^(n-1), 1+x) d x=int(0, 1) frac(x^(n-1)(x+1), 1+x) d x=int(0, 1) x^(n-1) d x=[frac(x^n, n)]_0^1=frac(1, n)}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:J_0=ln 2}</li><li><b>M1</b> for adding the two integrals over the same denominator</li><li><b>M1</b> for factorising {m:x^n+x^(n-1)=x^(n-1)(x+1)} and cancelling</li><li><b>A1</b> for {m:frac(1, n)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext"><b>(ii)</b> [4 marks] Find {m:J_3} and {m:J_4} exactly. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>{m:J_1=1-J_0}.</li><li>Keep going: {m:J_2=frac(1, 2)-J_1}, and so on. Keep {m:ln 2} as it is.</li></ol>
+      <div class="solution">
+        <p>{m:J_1=1-ln 2}, {m:J_2=frac(1, 2)-(1-ln 2)=ln 2-frac(1, 2)}, {m:J_3=frac(1, 3)-(ln 2-frac(1, 2))=frac(5, 6)-ln 2} and {m:J_4=frac(1, 4)-(frac(5, 6)-ln 2)=ln 2-frac(7, 12)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for using part (i) step by step from {m:J_0}</li><li><b>A1</b> for {m:J_2=ln 2-frac(1, 2)}</li><li><b>A1</b> for {m:J_3=frac(5, 6)-ln 2}</li><li><b>A1</b> for {m:J_4=ln 2-frac(7, 12)}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="5">
+      <p class="qtext"><b>(iii)</b> [5 marks] Show that {m:J_(n+1)<J_n} for every {m:n>=0}. Hence show that {m:frac(1, 2(n+1))<J_n<frac(1, 2n)} for every {m:n>=1}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>For {m:0<x<1}, compare {m:x^(n+1)} with {m:x^n}.</li><li>{m:2J_n} is more than {m:J_n+J_(n+1)} and less than {m:J_n+J_(n-1)}.</li><li>Both of those sums are given by part (i).</li></ol>
+      <div class="solution">
+        <p>For {m:0<x<1}, {m:x^(n+1)<x^n}, and {m:1+x>0}, so {m:frac(x^(n+1), 1+x)<frac(x^n, 1+x)} there. Integrating over 0 to 1 keeps the strict inequality (the integrands differ by a positive amount on the whole open interval), so {m:J_(n+1)<J_n}.</p>
+        <p>So, for {m:n>=1}, {m:J_(n+1)<J_n<J_(n-1)}. Then {m:2J_n>J_n+J_(n+1)=frac(1, n+1)} and {m:2J_n<J_n+J_(n-1)=frac(1, n)}, by part (i). Dividing by 2, {m:frac(1, 2(n+1))<J_n<frac(1, 2n)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for comparing the integrands on {m:0<x<1}</li><li><b>A1</b> for {m:J_(n+1)<J_n}, with the reason</li><li><b>M1</b> for bounding {m:2J_n} by the two neighbouring sums</li><li><b>A1</b> for {m:2J_n>frac(1, n+1)} from part (i)</li><li><b>A1</b> for {m:2J_n<frac(1, n)} and the stated result</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="7">
+      <p class="qtext"><b>(iv)</b> [7 marks] Let {m:S_n=1-frac(1, 2)+frac(1, 3)-"..."+frac((-1)^(n-1), n)}. Prove by induction that {m:(-1)^nJ_n=ln 2-S_n} for every {m:n>=1}. Deduce that {m:S_n} gets as close to {m:ln 2} as you like as {m:n} grows, and use the case {m:n=4} with part (iii) to show that {m:frac(41, 60)<ln 2<frac(17, 24)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Check {m:n=1} with part (ii)&rsquo;s value of {m:J_1}.</li><li>For the step, use {m:J_(k+1)=frac(1, k+1)-J_k} and multiply by {m:(-1)^(k+1)}.</li><li>Part (iii) says {m:J_n} is less than {m:frac(1, 2n)}, so the gap between {m:S_n} and {m:ln 2} shrinks to 0.</li></ol>
+      <div class="solution">
+        <p>For {m:n=1}: {m:(-1)J_1=ln 2-1=ln 2-S_1}, since {m:S_1=1}. True.</p>
+        <p>Suppose {m:(-1)^kJ_k=ln 2-S_k} for some {m:k>=1}. By part (i), {m:J_(k+1)=frac(1, k+1)-J_k}, so {m:(-1)^(k+1)J_(k+1)=frac((-1)^(k+1), k+1)+(-1)^kJ_k=frac((-1)^(k+1), k+1)+ln 2-S_k}. Since {m:S_(k+1)=S_k+frac((-1)^k, k+1)}, this is {m:ln 2-S_(k+1)}. So the result for {m:k} gives it for {m:k+1}, and it is true for {m:n=1}: by induction it is true for every {m:n>=1}.</p>
+        <p>So the distance between {m:S_n} and {m:ln 2} is {m:J_n}, which is positive and less than {m:frac(1, 2n)} by part (iii). As {m:n} grows, {m:frac(1, 2n)} shrinks towards 0, so {m:S_n} gets as close to {m:ln 2} as you like.</p>
+        <p>For {m:n=4}: {m:S_4=1-frac(1, 2)+frac(1, 3)-frac(1, 4)=frac(7, 12)}, and {m:J_4=ln 2-frac(7, 12)} (as in part (ii)). Part (iii) gives {m:frac(1, 10)<J_4<frac(1, 8)}, so {m:frac(7, 12)+frac(1, 10)<ln 2<frac(7, 12)+frac(1, 8)}, that is {m:frac(41, 60)<ln 2<frac(17, 24)}.</p>
+        <ul class="markscheme"><li><b>B1</b> for the case {m:n=1}</li><li><b>M1</b> for using {m:J_(k+1)=frac(1, k+1)-J_k} in the step</li><li><b>A1</b> for reaching {m:ln 2-S_(k+1)}, with {m:S_(k+1)=S_k+frac((-1)^k, k+1)} stated</li><li><b>A1</b> for a correct concluding sentence for the induction</li><li><b>M1</b> for using the bound {m:J_n<frac(1, 2n)} to say the gap shrinks to 0</li><li><b>M1</b> for {m:S_4=frac(7, 12)} and the bounds {m:frac(1, 10)} and {m:frac(1, 8)} on {m:J_4}</li><li><b>A1</b> for {m:frac(41, 60)<ln 2<frac(17, 24)}</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section-alt">
   <div class="wrap narrow">
     <h2>Why it works</h2>
@@ -490,9 +560,11 @@
       <li><label><input type="checkbox"> use a reduction step repeatedly down to a simple integral</label></li>
       <li><label><input type="checkbox"> check an integral by differentiating the answer</label></li>
       <li><label><input type="checkbox"> say why the integral of a product is not the product of integrals</label></li>
+      <li><label><input type="checkbox"> derive a reduction formula by parts, saying why the boundary term is zero</label></li>
     </ul>
     <p class="muted">Come back in a week and tick again, without looking.</p>
     {unlocks}
+    <p class="next-topic"><b>Next:</b> <a href="step-curve-families.html">Curve sketching and families of curves</a></p>
     <p><a class="btn btn-navy" href="index.html#pyramid">Back to the map</a></p>
   </div>
 </section>

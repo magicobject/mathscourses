@@ -11,6 +11,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { checkDrillToExamShape, isCapstonePart } from './support/beyond-toolkit-page.mjs';
+import * as exact from './support/beyond-toolkit-page.mjs';
 
 const SOURCE = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'beyond', 'step-inequalities-amgm.html'), 'utf8');
 const plain = (html) => html.replace(/<[^>]+>/g, ' ').replace(/\{md?:[^{}]*\}/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').trim();
@@ -104,7 +106,7 @@ test('a mark scheme has as many marks as its question, and its last line names t
     assert.equal(lines.length, q.marks, `${q.text.slice(0, 60)}: ${lines.length} mark lines for ${q.marks} marks`);
     if (q.answers !== undefined) assert.ok(lines.at(-1)[2].includes(q.answers), `${q.text.slice(0, 60)}: last mark line names the key`);
   }
-  const examQuestions = questions.filter((candidate) => candidate.marks > 0);
+  const examQuestions = questions.filter((candidate) => candidate.marks > 0 && !isCapstonePart(candidate.raw));
   const total = (part) => part.reduce((t, q) => t + q.marks, 0);
   assert.equal(total(examQuestions), 10);
   assert.equal(total(examQuestions.slice(0, 3)), 6);
@@ -179,4 +181,59 @@ test('the faded blanks are the values worked out here', () => {
     [roundWhole(scanLeast((a) => a * a + (10 - a) ** 2, range(-4000, 14000).map((i) => i / 1000))), 5],
     [roundWhole(scanLeast((x) => x * x + 16 / x)), argLeast((x) => x * x + 16 / x)],
   ]);
+});
+
+// ---------- From drill to exam: the cuboid question, recomputed exactly ----------
+test('the page has its path box, From drill to exam with a 20-mark long question, and a Next line', () => {
+  checkDrillToExamShape(SOURCE, 'step-inequalities-amgm');
+});
+
+test('the long question on the cuboid: every identity, root and value is recomputed exactly', () => {
+  const { fr, add, sub, mul, eq, surdField } = exact;
+  // (i) twice the difference of the two sides is a sum of three squares
+  for (let a = -4; a <= 4; a += 1) for (let b = -4; b <= 4; b += 1) for (let c = -4; c <= 4; c += 1) {
+    assert.equal(2 * (a * a + b * b + c * c) - 2 * (a * b + b * c + c * a), (a - b) ** 2 + (b - c) ** 2 + (c - a) ** 2);
+  }
+  // (ii) x + y + z = 6, so 36 = (sum of squares) + 2q >= 3q, q <= 12; the cube of edge 2 has surface area 24
+  assert.equal(24 / 4, 6); assert.equal(36 / 3, 12); assert.equal(6 * 2 * 2, 24); assert.equal(3 * 2, 6);
+  // (iii) with q = 11: yz = 11 - x(6 - x) = x^2 - 6x + 11, and (6 - x)^2 - 4(x^2 - 6x + 11) = -(3x^2 - 12x + 8)
+  for (let x = -5; x <= 8; x += 1) {
+    assert.equal(11 - x * (6 - x), x * x - 6 * x + 11);
+    assert.equal((6 - x) ** 2 - 4 * (x * x - 6 * x + 11), -(3 * x * x - 12 * x + 8));
+  }
+  assert.equal(144 - 96, 48); assert.equal(16 * 3, 48);
+  const R3 = surdField(3);
+  const lowEdge = R3.of(fr(2), fr(-2, 3)); // 2 - 2 sqrt(3)/3
+  const highEdge = R3.of(fr(2), fr(2, 3));
+  const quad = (x) => R3.add(R3.sub(R3.mul(R3.of(3), R3.mul(x, x)), R3.mul(R3.of(12), x)), R3.of(8));
+  assert.ok(R3.eq(quad(lowEdge), R3.of(0)) && R3.eq(quad(highEdge), R3.of(0)), 'the roots of 3x^2 - 12x + 8');
+  assert.ok(R3.value(lowEdge) > 0, 'the smallest edge is positive');
+  // (iv) V = x(x^2 - 6x + 11) = (x - 1)(x - 2)(x - 3) + 6, and with t = x - 2, V = t^3 - t + 6
+  for (let x = -5; x <= 8; x += 1) {
+    assert.equal(x * (x * x - 6 * x + 11), (x - 1) * (x - 2) * (x - 3) + 6);
+    const t = x - 2; assert.equal((x - 1) * (x - 2) * (x - 3) + 6, t ** 3 - t + 6);
+  }
+  const cubicPart = (t) => R3.sub(R3.pow(t, 3), t);
+  const twoRootThreeOverNine = R3.of(fr(0), fr(2, 9));
+  assert.ok(R3.eq(cubicPart(R3.of(fr(0), fr(-1, 3))), twoRootThreeOverNine), 'local maximum at t = -sqrt(3)/3');
+  assert.ok(R3.eq(cubicPart(R3.of(fr(0), fr(2, 3))), twoRootThreeOverNine), 'the same value at the top of the range');
+  assert.ok(R3.eq(R3.pow(R3.of(fr(0), fr(2, 3)), 3), R3.of(fr(0), fr(8, 9))), 't^3 = 8 sqrt(3)/9');
+  assert.ok(R3.eq(cubicPart(R3.of(fr(0), fr(-2, 3))), R3.of(fr(0), fr(-2, 9))), 'the bottom of the range');
+  assert.ok(R3.eq(cubicPart(R3.of(fr(0), fr(1, 3))), R3.of(fr(0), fr(-2, 9))), 'the local minimum');
+  // the cuboid with edges 2 - sqrt(3)/3 (twice) and 2 + 2 sqrt(3)/3: edge total 24, surface area 22, volume 6 + 2 sqrt(3)/9
+  const short = R3.of(fr(2), fr(-1, 3));
+  const long = highEdge;
+  assert.ok(R3.eq(R3.add(R3.add(short, short), long), R3.of(6)));
+  assert.ok(R3.eq(R3.add(R3.mul(short, short), R3.mul(R3.of(2), R3.mul(short, long))), R3.of(11)));
+  const volume = R3.mul(R3.mul(short, short), long);
+  assert.ok(R3.eq(volume, R3.add(R3.of(6), twoRootThreeOverNine)));
+  assert.equal(Math.round(R3.value(volume) * 100) / 100, 6.38);
+  // and it really is the greatest: scan every allowed edge x and the matching y, z
+  let best = -Infinity;
+  for (let i = 0; i <= 200000; i += 1) {
+    const x = R3.value(lowEdge) + (R3.value(highEdge) - R3.value(lowEdge)) * (i / 200000);
+    best = Math.max(best, x * (x * x - 6 * x + 11));
+  }
+  assert.ok(Math.abs(best - R3.value(volume)) < 1e-9 && best <= R3.value(volume) + 1e-12);
+  assert.ok(eq(add(fr(1), fr(1)), fr(2)) && eq(mul(fr(2), fr(3)), fr(6)) && eq(sub(fr(1), fr(1)), fr(0)));
 });
