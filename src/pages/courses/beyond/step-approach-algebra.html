@@ -1,0 +1,474 @@
+<main class="book strand-be-step" data-calc="scientific" data-book-page="topic" data-topic="step-approach-algebra">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">The STEP track &middot; Part 4: approaching the paper</span>
+      <h1>Long algebra without a calculator</h1>
+      <p class="lead">The STEP specification warns that solutions will often need long sequences of algebra, and there is no calculator to check you. One slip early on spoils every line after it, and you will not see it by rereading. This page gives you three defences: organise the page so the algebra stays short, check a claimed result by putting in a number, and, when a check fails, find the line where the slip happened and recover. And the flip: choosing a test number that a slip cannot hide from.</p>
+      <p class="where-use"><b>Where you will use this:</b> in every question with more than a few lines of algebra, and in your own checking before you leave a question.</p>
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Beyond A-level Course</a> <span aria-hidden="true">/</span> <span>Long algebra without a calculator</span></nav>
+    {page-facts}
+    {/page-facts}
+    <div class="key path-box">
+      <h2>Your path on this page</h2>
+      <ul class="tick">
+        <li><b>Warm-up (2 questions, about 3 minutes).</b> It checks what this page starts from. If you miss one, the wrong-answer message says where to look.</li>
+        <li><b>Lessons 1 to 3 (about 20 minutes each).</b> Lesson 1 keeps the algebra short; lesson 2 checks a result with a number; lesson 3 finds a slip and recovers. Do them in order: each defence catches what the one before missed. This page follows <a href="step-approach-structure.html">Reading the structure of a long question</a>. Each lesson ends with a From drill to exam box that says how the idea scales up to a real question.</li>
+        <li><b>Flip it, Spot the mistake and Mixed review (about 20 minutes).</b> These turn the idea round and test whether it has stuck.</li>
+        <li><b>Exam style (about 25 minutes).</b> One 10-mark chain in four parts, where each answer feeds the next: write your answer on paper first.</li>
+      </ul>
+      <p><b>Time:</b> 108 minutes in all (3 for the warm-up, 20 for each of 3 lessons, 20 for the Flip it, Spot the mistake and Mixed review, and 25 for Exam style). It is built to be done in short sittings; the page remembers which questions you have answered.</p>
+      <p><b>Why the examples are a few lines long:</b> A slip is easier to see in four lines than in forty, so the lessons use short working where you can check every line. In an exam answer the same three habits work on twenty lines, and that is where they save the most marks: the exam-style question at the end is a long chain where each part feeds the next.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Warm-up: what do you remember?</h2>
+    <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">When {m:(x+3)^2} is expanded, what is the coefficient of {m:x}? Type the number only.</p>
+      <ol class="ladder"><li>{m:(x+3)^2=(x+3)(x+3)}. Multiply out.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">The middle term appears twice: {m:3x+3x}.</li>
+      </ul>
+      <div class="solution"><p>{m:x^2+6x+9}, so 6.</p></div>
+    </div>
+    <div class="q" data-answers="27" data-mode="value">
+      <p class="qtext">Work out {m:(x-2)^3} when {m:x=5}. Type the number only.</p>
+      <ol class="ladder"><li>Work out the bracket first.</li></ol>
+      <ul class="wrong">
+        <li data-if="117">That works out {m:x^3-2^3}. Work out the bracket first: {m:5-2=3}.</li>
+      </ul>
+      <div class="solution"><p>{m:3^3=27}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>1. Organise the page: one step a line, name what repeats</h2>
+    <p><b>An example first.</b> Simplify {m:(a+b+c)^2-(a-b+c)^2}. Expanding both brackets gives twelve terms to collect, and a slip is likely. But {m:a+c} appears in both brackets. Name it: let {m:u=a+c}. Then the expression is {m:(u+b)^2-(u-b)^2}, which is {m:4ub} (expand, or use the difference of two squares). Put {m:u} back: {m:4b(a+c)}. Naming the repeated block turned twelve terms into four.</p>
+    <div class="key">
+      <p><b>Key idea:</b> make the algebra shorter before you make it right.</p>
+      <ul class="tick">
+        <li>One equals sign a line, with the equals signs lined up.</li>
+        <li>Name a block that repeats ({m:u=a+c}), and put it back only at the end.</li>
+        <li>Keep a factorised form as long as you can. Expanding destroys information.</li>
+        <li>When you change what you are doing, say so in a few words: &ldquo;Expanding the second bracket:&rdquo;.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: name the block</h3>
+      <p>Simplify {m:(a+b+c)^2-(a-b+c)^2}.</p>
+      <ol class="steps"><li>Let {m:u=a+c}, because it appears in both brackets.</li><li>{m:(u+b)^2-(u-b)^2=(u^2+2ub+b^2)-(u^2-2ub+b^2)=4ub}.</li><li>Put {m:u} back.</li></ol>
+      <p>{m:4b(a+c)}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: keep it factorised</h3>
+      <p>Solve {m:(x-1)(x-2)(x-3)=(x-1)(x-2)(2x-7)}.</p>
+      <ol class="steps"><li>Do not expand: bring everything to one side and take out the common factor {m:(x-1)(x-2)}.</li><li>{m:(x-1)(x-2)((x-3)-(2x-7))=0}, and {m:(x-3)-(2x-7)=4-x}.</li><li>So {m:(x-1)(x-2)(4-x)=0}.</li></ol>
+      <p>{m:x=1}, 2 or 4. Expanding both sides would have given two cubics and a long collection; dividing by {m:(x-1)(x-2)} would have lost two solutions.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Simplify {m:(2x+y+3)^2-(2x-y+3)^2}, then check it at {m:x=1}, {m:y=2}.</p>
+      <ol class="steps"><li>Let {m:u=2x+3}. The expression is {m:(u+y)^2-(u-y)^2=4uy=4y(2x+3)}. At {m:x=1}, {m:u=}<span class="blank" data-answers="5">___</span>.</li><li>At {m:x=1}, {m:y=2}: {m:4*2*5=}<span class="blank" data-answers="40">___</span>, and the original is {m:7^2-3^2}, the same.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:49-9=40}, so the simplified form agrees.</p></details>
+    </div>
+    <div class="key">
+      <p><b>From drill to exam.</b> These are four-line exercises. In a long question the same move turns a page of algebra into half a page: name the expression that keeps appearing (often something like {m:x+frac(1, x)} or {m:1+t^2}) and work with the name. Fewer lines means fewer places for a slip, and a marker can follow it, which matters because marks can be lost when working is unclear.</p>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: organising</h2>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">{m:(x+2y+1)^2-(x-2y+1)^2} simplifies to {m:ky(x+1)}. Find {m:k}. Type the number only.</p>
+      <ol class="ladder"><li>Name the block that appears in both brackets.</li><li>With {m:u=x+1}, the expression is {m:(u+2y)^2-(u-2y)^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">That treats the middle term as {m:y}. It is {m:2y}, so the result is {m:4u(2y)}.</li>
+      </ul>
+      <div class="solution"><p>{m:(u+2y)^2-(u-2y)^2=8uy=8y(x+1)}, so {m:k=8}.</p></div>
+    </div>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">Solve {m:(x+2)(x-5)(x-1)=(x+2)(x-5)(11-x)}. What is the sum of the solutions? Type the number only.</p>
+      <ol class="ladder"><li>Bring everything to one side and take out the common factor.</li><li>{m:(x-1)-(11-x)=2x-12}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That is the solution you get after dividing by {m:(x+2)(x-5)}, which loses two solutions.</li>
+      </ul>
+      <div class="solution"><p>{m:(x+2)(x-5)(2x-12)=0}, so {m:x=-2}, 5 or 6. The sum is 9.</p></div>
+    </div>
+    <div class="q" data-answers="316" data-mode="value">
+      <p class="qtext">The identity {m:(p+q)^3-(p-q)^3=2q(3p^2+q^2)} is true for all {m:p} and {m:q}. Use it, with suitable {m:p} and {m:q}, to find {m:7^3-3^3}. Type the number only.</p>
+      <ol class="ladder"><li>Choose {m:p+q=7} and {m:p-q=3}.</li><li>So {m:p=5}, {m:q=2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="64">That is {m:(7-3)^3}. The difference of two cubes is not the cube of the difference.</li>
+      </ul>
+      <div class="solution"><p>{m:2*2(3*25+4)=4*79=316}. Check: {m:343-27=316}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A long answer has three expressions that each contain {m:1+w^2}. What is the best way to organise it?</p>
+      <ul class="options">
+        <li data-correct>Name it, say {m:v=1+w^2}, work with {m:v}, and put it back at the end</li>
+        <li data-why="Expanding everything multiplies the number of terms, and with it the chances of a slip.">Expand every expression fully first</li>
+        <li data-why="Several steps on one line are hard to check, for you and for the marker.">Do several steps on each line to save space</li>
+      </ul>
+      <ol class="ladder"><li>Which choice gives fewer terms to manage?</li></ol>
+      <div class="solution"><p>A name for a repeated block keeps the working short and readable.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>2. Check a result by putting in a number</h2>
+    <p><b>An example first.</b> A student claims {m:(x+2)^3-x^3=6x^2+12x+6}. Put {m:x=1} into both sides: the left side is {m:27-1=26}, the right side is {m:6+12+6=24}. They differ, so the claim is false. (The constant should be 8.) This is a {term:spot-check}: one number, ten seconds, and a slip that rereading would miss is caught. If the two sides had agreed, that would not prove the claim, but it would make a slip much less likely.</p>
+    <div class="key">
+      <p><b>Key idea:</b> a number in both sides can disprove a claim, and makes it more believable when it agrees.</p>
+      <ul class="tick">
+        <li>Use 2 or 3 as well as 0 or 1: 0 and 1 make many terms vanish or look alike, and hide slips.</li>
+        <li>For a sum or a formula in {m:n}, check {m:n=1} and {m:n=2} against the terms added up by hand.</li>
+        <li>Symmetry check: if the question is unchanged when {m:a} and {m:b} swap, the answer must be too.</li>
+        <li>Odd or even check: if the left side changes sign when {m:x} becomes {m:-x}, the right side must too.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a slip in the constant</h3>
+      <p>Is {m:(x+2)^3-x^3=6x^2+12x+6} true?</p>
+      <ol class="steps"><li>{m:x=1}: left {m:27-1=26}; right {m:24}.</li><li>They differ, so the claim is false, because an identity must hold for every {m:x}.</li></ol>
+      <p>False. Expanding again carefully gives {m:6x^2+12x+8}, and at {m:x=1} that is 26.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: why 0 and 1 are not enough</h3>
+      <p>Is {m:x^3-x=x(x-1)^2} true?</p>
+      <ol class="steps"><li>{m:x=0}: both sides 0. {m:x=1}: both sides 0. It looks true.</li><li>{m:x=2}: left {m:8-2=6}; right {m:2*1=2}. False, because they differ.</li></ol>
+      <p>False: {m:x^3-x=x(x-1)(x+1)}. Both forms vanish at 0 and 1, so only another value exposes the slip.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>Check the formula {m:sum(r=1, n) r^3=(frac(n(n+1), 2))^2} for small {m:n}.</p>
+      <ol class="steps"><li>{m:n=2}: {m:1+8=}<span class="blank" data-answers="9">___</span>, and {m:3^2=9}.</li><li>{m:n=3}: {m:1+8+27=}<span class="blank" data-answers="36">___</span>, and {m:6^2=36}.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>Both agree. That does not prove the formula, but a slip in it would almost certainly have shown.</p></details>
+    </div>
+    <div class="key">
+      <p><b>From drill to exam.</b> Here the claims are one line. In an exam you check your own result at the end of a part, before you build on it: a &ldquo;show that&rdquo; can be checked against its printed answer, and a &ldquo;find&rdquo; against a special case. Ten seconds with {m:x=2} is the cheapest insurance on the paper.</p>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: checking with a number</h2>
+    <div class="q" data-answers="-18" data-mode="value">
+      <p class="qtext">A student writes {m:(x-3)^3=x^3-9x^2+27x-9}. Put {m:x=2} into both sides. What is the left side minus the right side? Type the number only.</p>
+      <ol class="ladder"><li>Left: {m:(2-3)^3}.</li><li>Right: {m:8-36+54-9}.</li></ol>
+      <ul class="wrong">
+        <li data-if="18">That is the right side minus the left side.</li>
+      </ul>
+      <div class="solution"><p>Left {m:-1}, right 17, so {m:-1-17=-18}. The constant should be {m:-27}.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">A student claims {m:sum(r=1, n) r*2^r=(n-1)2^n+2}. What is the smallest {m:n} for which checking by hand shows the claim is false? Type the number only.</p>
+      <ol class="ladder"><li>Check {m:n=1}: one term.</li><li>Then {m:n=2}: two terms.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">At {m:n=1} both sides are 2, so the claim passes. Try the next value.</li>
+      </ul>
+      <div class="solution"><p>{m:n=1}: 2 and 2. {m:n=2}: {m:2+8=10}, but the claim gives {m:1*4+2=6}. So 2. (The true formula is {m:(n-1)2^(n+1)+2}.)</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">A student claims {m:x(x^2+2)=2x^3-3x^2+4x}. What is the least whole number {m:x>=0} at which the two sides differ? Type the number only.</p>
+      <ol class="ladder"><li>Try {m:x=0}, 1, 2, 3 in turn.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">At {m:x=2} both sides are 12. Try the next value.</li>
+      </ul>
+      <div class="solution"><p>{m:x=0}, 1, 2 give equal sides (0, 3, 12). At {m:x=3} the left is 33 and the right is 39.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">An answer should be unchanged when {m:a} and {m:b} are swapped. Which of these must be wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:a^2+2ab-b^2}</li>
+        <li data-why="Swapping a and b gives b squared + ba + a squared, the same.">{m:a^2+ab+b^2}</li>
+        <li data-why="Swapping a and b gives (b + a) cubed, the same.">{m:(a+b)^3}</li>
+      </ul>
+      <ol class="ladder"><li>Swap {m:a} and {m:b} in each and compare.</li></ol>
+      <div class="solution"><p>Swapping gives {m:b^2+2ab-a^2}, which is different.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A student claims {m:(x+1)^4-(x-1)^4=8x^3+8x^2}. Which quick check shows it is wrong without expanding?</p>
+      <ul class="options">
+        <li data-correct>Replacing {m:x} by {m:-x} changes the sign of the left side, so the right side can have only odd powers of {m:x}</li>
+        <li data-why="At x = 0 both sides are 0, so this check passes and shows nothing.">Put {m:x=0} into both sides</li>
+        <li data-why="Both sides have highest power 3, so the degree check passes.">Compare the highest powers</li>
+      </ul>
+      <ol class="ladder"><li>What happens to the left side when {m:x} becomes {m:-x}?</li></ol>
+      <div class="solution"><p>The left side is odd, so {m:8x^2} cannot be there. The right answer is {m:8x^3+8x}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Find the slip, then recover</h2>
+    <p><b>An example first.</b> A check has failed. Do not reread the working hoping to spot the slip: put the same number into every line. Each line should have the same value as the line before. The first line whose value changes holds the slip. This is a {term:slip-hunt}. Here is working with {m:x=2} put into each line:</p>
+    <ol>
+      <li>{m:(x+3)^2-2(x-1)^2}: {m:25-2=23}</li>
+      <li>{m:=x^2+6x+9-2(x^2-2x+1)}: {m:25-2=23}</li>
+      <li>{m:=x^2+6x+9-2x^2-4x-2}: {m:25-8-8-2=7}</li>
+      <li>{m:=-x^2+2x+7}: {m:-4+4+7=7}</li>
+    </ol>
+    <p>The value changes at line 3, so the slip is there: {m:-2(-2x)} is {m:+4x}, not {m:-4x}. Corrected: {m:-x^2+10x+7}, which is 23 at {m:x=2}.</p>
+    <div class="key">
+      <p><b>Key idea:</b> the same number in every line finds the slip.</p>
+      <ul class="tick">
+        <li>Most slips are signs: put a subtracted expression in brackets, and expand the bracket on its own line.</li>
+        <li>Fix the slip in place, then redo only the lines after it.</li>
+        <li>In an exam, if time is short, cross through neatly from the slip onwards and write the corrected lines below. Never leave two answers for the marker to choose between.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a sign lost in a fraction</h3>
+      <p>The working: (1) {m:frac(1, x-1)-frac(1, x+1)} (2) {m:=frac((x+1)-(x-1), (x-1)(x+1))} (3) {m:=frac(x+1-x-1, x^2-1)} (4) {m:=0}. Find the slip with {m:x=3}.</p>
+      <ol class="steps"><li>Line 1: {m:frac(1, 2)-frac(1, 4)=frac(1, 4)}. Line 2: {m:frac(4-2, 8)=frac(1, 4)}.</li><li>Line 3: {m:frac(3+1-3-1, 8)=0}. The value changed, so the slip is in line 3, because {m:-(x-1)=-x+1}.</li></ol>
+      <p>Corrected: {m:frac(x+1-x+1, x^2-1)=frac(2, x^2-1)}, which is {m:frac(1, 4)} at {m:x=3}.</p>
+    </div>
+    <div class="worked faded">
+      <h3>Now you finish it</h3>
+      <p>The working: (1) {m:(x-2)^2-(x-4)(x+1)} (2) {m:=x^2-4x+4-(x^2-3x-4)} (3) {m:=x^2-4x+4-x^2+3x+4} (4) {m:=-7x+8}. Use {m:x=3}: lines 1 and 2 are both 5.</p>
+      <ol class="steps"><li>Line 3 at {m:x=3}: {m:9-12+4-9+9+4=}<span class="blank" data-answers="5">___</span>.</li><li>Line 4 at {m:x=3}: {m:-21+8=-13}. So the slip is in line <span class="blank" data-answers="4">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:-4x+3x=-x}, not {m:-7x}. The answer is {m:-x+8}, which is 5 at {m:x=3}.</p></details>
+    </div>
+    <div class="key">
+      <p><b>From drill to exam.</b> Here the working is four lines and the slip is the only one. In an exam answer of twenty lines you check by halves: test the middle line first; if it is right, the slip is later, if not, it is earlier. Five tests find the slip in twenty lines. Practise it now on short working so it is automatic when the working is long.</p>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: finding the slip</h2>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">The working: (1) {m:(2x-1)^2-(x-3)(x+3)} (2) {m:=4x^2-4x+1-(x^2-9)} (3) {m:=4x^2-4x+1-x^2-9} (4) {m:=3x^2-4x-8}. In which line is the slip? Type the line number only.</p>
+      <ol class="ladder"><li>Put {m:x=2} into each line.</li><li>Lines 1 and 2 are both 14. What is line 3?</li></ol>
+      <ul class="wrong">
+        <li data-if="4">Line 4 follows correctly from line 3. The slip is earlier.</li>
+      </ul>
+      <div class="solution"><p>At {m:x=2}: 14, 14, {m:-4}, {m:-4}. The slip is in line 3: {m:-(x^2-9)=-x^2+9}.</p></div>
+    </div>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">In the same working, the correct final answer is {m:3x^2-4x+d}. Find {m:d}. Type the number only.</p>
+      <ol class="ladder"><li>Correct line 3, then collect the numbers.</li></ol>
+      <ul class="wrong">
+        <li data-if="-8">That keeps the slip. {m:1+9=10}.</li>
+      </ul>
+      <div class="solution"><p>{m:4x^2-4x+1-x^2+9=3x^2-4x+10}. At {m:x=2} it is 14, matching line 1.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">The working: (1) {m:(x+1)^3-(x-1)^3} (2) {m:=(x^3+3x^2+3x+1)-(x^3-3x^2+3x+1)} (3) {m:=6x^2}. In which line is the slip? Type the line number only.</p>
+      <ol class="ladder"><li>Put {m:x=2} into each line.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">Line 3 follows correctly from line 2. The slip is earlier.</li>
+      </ul>
+      <div class="solution"><p>At {m:x=2}: line 1 is {m:27-1=26}; line 2 is {m:27-(8-12+6+1)=24}. The slip is in line 2: {m:(x-1)^3} ends in {m:-1}, not {m:+1}. The answer is {m:6x^2+2}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Five minutes are left. You find a slip in line 3 of a fifteen-line answer. What should you do?</p>
+      <ul class="options">
+        <li data-correct>Correct line 3, cross through the later lines neatly, and redo as many as you can below</li>
+        <li data-why="Leaving a known wrong answer uncorrected throws away marks you could still earn.">Leave it: there is no time</li>
+        <li data-why="Two answers side by side leave the marker to choose, and a marker will not choose for you.">Write the corrected lines beside the old ones and leave both</li>
+      </ul>
+      <ol class="ladder"><li>What can a marker give credit for?</li></ol>
+      <div class="solution"><p>One clear, corrected version earns the marks; two competing versions do not.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="flip-section">
+  <div class="wrap narrow">
+    <h2>Flip it: choose a test number a slip cannot hide from</h2>
+    <p>So far you used a test number to find a slip. Flip it: think about how a slip could hide. If a wrong answer differs from the right one by an expression that is 0 at your test number, the test passes and the slip survives. So choose a test number where that difference cannot be 0.</p>
+    <div class="worked">
+      <h3>Worked example: where a slip hides</h3>
+      <p>A wrong answer differs from the right one by {m:4x(x-1)}. Which test numbers miss it?</p>
+      <ol class="steps"><li>The difference is 0 exactly when {m:x=0} or {m:x=1}, because a product is 0 only when a factor is.</li><li>So tests at 0 and 1 pass; any other number shows the slip.</li></ol>
+      <p>This is why 0 and 1 on their own are weak tests: many slips vanish there.</p>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: flip it</h2>
+    <div class="q" data-answers="-2 or 1" data-mode="value">
+      <p class="qtext">A wrong answer differs from the right one by {m:3(x-1)(x+2)}. Which two test numbers would not show the slip? Type both, with &ldquo;or&rdquo; between them.</p>
+      <ol class="ladder"><li>When is the difference 0?</li></ol>
+      <ul class="wrong">
+        <li data-if="-1 or 2">Check the signs: {m:x+2=0} when {m:x=-2}.</li>
+      </ul>
+      <div class="solution"><p>The difference is 0 when {m:x=1} or {m:x=-2}.</p></div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">A wrong answer differs from the right one by {m:5x(x-2)(x-3)}. What is the least positive whole number that shows the slip? Type the number only.</p>
+      <ol class="ladder"><li>Which positive whole numbers make the difference 0?</li><li>Is 1 one of them?</li></ol>
+      <ul class="wrong">
+        <li data-if="4">4 works, but a smaller positive number works too.</li>
+      </ul>
+      <div class="solution"><p>The difference is 0 at 0, 2 and 3, but at {m:x=1} it is {m:5*1*(-1)*(-2)=10}. So 1 shows the slip.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Spot the mistake</h2>
+    <p class="intro">Each question gives someone&rsquo;s working or reasoning. Choose what is wrong with it.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext">Mia checks a claimed identity at {m:x=0}, finds both sides equal, and writes &ldquo;so the identity is true&rdquo;. What is wrong?</p>
+      <ul class="options">
+        <li data-correct>One value that agrees does not prove an identity, and 0 hides many slips</li>
+        <li data-why="Checking with a number is a good habit; the mistake is the conclusion drawn from one value.">Identities can never be checked with numbers</li>
+        <li data-why="The check was done correctly; it is the claim that it proves the identity that is wrong.">She substituted wrongly</li>
+      </ul>
+      <ol class="ladder"><li>What can a single agreeing value show?</li></ol>
+      <div class="solution"><p>An agreeing value makes a slip less likely; only a proof makes the identity certain.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Nat writes {m:10-(x-5)=10-x-5=5-x}. What is wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:-(x-5)=-x+5}, so the answer is {m:15-x}</li>
+        <li data-why="The brackets must be expanded; the problem is the sign of the 5.">The brackets should be left in</li>
+        <li data-why="Check with x = 0: the left side is 15, but 5 - x is 5.">Nothing: it is right</li>
+      </ul>
+      <ol class="ladder"><li>Put {m:x=0} into the first and last expressions.</li></ol>
+      <div class="solution"><p>At {m:x=0}: {m:10-(-5)=15}, but {m:5-0=5}. The minus sign applies to both terms in the bracket.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Oli is asked to simplify an expression that does not change when {m:a} and {m:b} swap. His answer is {m:a^2-b^2}. What does a quick check tell him?</p>
+      <ul class="options">
+        <li data-correct>It must be wrong: swapping {m:a} and {m:b} changes {m:a^2-b^2} to its negative</li>
+        <li data-why="The symmetry check is a reliable test: a symmetric expression cannot equal one that changes when a and b swap.">Nothing: the symmetry check does not apply to answers</li>
+        <li data-why="The check does not prove the answer right; here it proves it wrong.">It must be right, because it has both {m:a} and {m:b} in it</li>
+      </ul>
+      <ol class="ladder"><li>Swap {m:a} and {m:b} in his answer.</li></ol>
+      <div class="solution"><p>{m:b^2-a^2} is not {m:a^2-b^2} (unless both are 0), so his answer cannot be right.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Check your knowledge: mixed review</h2>
+    <div class="q" data-answers="23" data-mode="value">
+      <p class="qtext">Given {m:x+frac(1, x)=5}, find {m:x^2+frac(1, x^2)}. Type the number only.</p>
+      <ol class="ladder"><li>Square {m:x+frac(1, x)}. What is the middle term?</li></ol>
+      <ul class="wrong">
+        <li data-if="25">That forgets the middle term: {m:(x+frac(1, x))^2=x^2+2+frac(1, x^2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:25=x^2+2+frac(1, x^2)}, so 23.</p></div>
+    </div>
+    <div class="q" data-answers="35" data-mode="value">
+      <p class="qtext">A formula claims {m:sum(r=1, n) (2r-1)^2=frac(n(2n-1)(2n+1), 3)}. Work out the formula&rsquo;s value at {m:n=3}, and check it by adding the terms. Type the value only.</p>
+      <ol class="ladder"><li>Put {m:n=3} into the formula.</li><li>Then add {m:1+9+25}.</li></ol>
+      <ul class="wrong">
+        <li data-if="105">That forgets to divide by 3.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(3*5*7, 3)=35}, and {m:1+9+25=35}.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="intro">An original question in the style of a long paper. Each part feeds the next, so check each result before you use it. Write your answers on paper, then mark yourself honestly. No calculator.</p>
+    <h3>Question 1 (10 marks)</h3>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(i)</b> [2 marks] Show that {m:(a+b)^3=a^3+b^3+3ab(a+b)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Expand {m:(a+b)^3} and group the middle terms.</li></ol>
+      <div class="solution">
+        <p>{m:(a+b)^3=a^3+3a^2b+3ab^2+b^3=a^3+b^3+3ab(a+b)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for a correct expansion</li><li><b>A1</b> for taking out {m:3ab} to reach the result</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="18" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(ii)</b> [3 marks] Let {m:t=x+frac(1, x)}. Use part (i) to find {m:x^3+frac(1, x^3)} when {m:t=3}. Type the number only.</p>
+      <ol class="ladder"><li>Put {m:a=x} and {m:b=frac(1, x)} into part (i). What is {m:ab}?</li><li>{m:t^3=x^3+frac(1, x^3)+3t}.</li></ol>
+      <ul class="wrong">
+        <li data-if="27">That is {m:t^3}. Take off {m:3ab(a+b)=3t}.</li>
+      </ul>
+      <div class="solution">
+        <p>With {m:ab=1}, {m:t^3=x^3+frac(1, x^3)+3t}, so {m:x^3+frac(1, x^3)=t^3-3t=27-9=18}.</p>
+        <ul class="markscheme"><li><b>M1</b> for using part (i) with {m:a=x}, {m:b=frac(1, x)}</li><li><b>M1</b> for {m:x^3+frac(1, x^3)=t^3-3t}</li><li><b>A1</b> for 18</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="47" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(iii)</b> [2 marks] With {m:t=3}, find {m:x^4+frac(1, x^4)}. Type the number only.</p>
+      <ol class="ladder"><li>First find {m:x^2+frac(1, x^2)} by squaring {m:t}.</li><li>Then square that.</li></ol>
+      <ul class="wrong">
+        <li data-if="49">That is {m:(x^2+frac(1, x^2))^2}. Take off the middle term, 2.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:x^2+frac(1, x^2)=9-2=7}, then {m:x^4+frac(1, x^4)=49-2=47}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:x^2+frac(1, x^2)=7} and squaring it</li><li><b>A1</b> for 47</li></ul>
+      </div>
+    </div>
+    <div class="q" data-answers="123" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(iv)</b> [3 marks] With {m:t=3}, find {m:x^5+frac(1, x^5)}. Type the number only.</p>
+      <ol class="ladder"><li>Multiply {m:x^2+frac(1, x^2)} by {m:x^3+frac(1, x^3)}. Which four terms do you get?</li><li>Two of them make {m:x^5+frac(1, x^5)}; the other two make {m:x+frac(1, x)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="126">That is the product {m:7*18}. Take off {m:x+frac(1, x)=3}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:(x^2+frac(1, x^2))(x^3+frac(1, x^3))=x^5+frac(1, x^5)+x+frac(1, x)}, so {m:x^5+frac(1, x^5)=7*18-3=123}. Spot check: the values 3, 7, 18, 47, 123 each come from the two before it (each is 3 times the one before, minus the one before that), which agrees.</p>
+        <ul class="markscheme"><li><b>M1</b> for multiplying {m:x^2+frac(1, x^2)} by {m:x^3+frac(1, x^3)}</li><li><b>M1</b> for taking off {m:x+frac(1, x)}</li><li><b>A1</b> for 123</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Why it works</h2>
+    <ul class="tick">
+      <li><b>Why naming a block helps.</b> The name stands for many terms, so every line has fewer things to get wrong.</li>
+      <li><b>Why a number can disprove an identity.</b> An identity holds for every value, so one value where the sides differ is enough.</li>
+      <li><b>Why the slip hunt works.</b> Each correct line has the same value as the line before for any number put in; a slip changes the value from that line on.</li>
+      <li><b>Why 0 and 1 are weak tests.</b> Many slips change an answer by a multiple of {m:x} or {m:x-1}, and those are 0 there.</li>
+    </ul>
+    <h2>Common traps</h2>
+    <ul class="tick traps">
+      <li>Expanding everything before looking for a common factor.</li>
+      <li>Dividing by a factor that could be 0, and losing solutions.</li>
+      <li>Subtracting a bracket and changing only its first sign.</li>
+      <li>Checking only at 0 or 1.</li>
+      <li>Rereading working instead of testing it with a number.</li>
+      <li>Leaving two versions of an answer for the marker to choose from.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>I can&hellip;</h2>
+    <ul class="checklist" data-checklist="step-approach-algebra">
+      <li><label><input type="checkbox"> name a repeated block to shorten the algebra</label></li>
+      <li><label><input type="checkbox"> keep a factorised form instead of expanding</label></li>
+      <li><label><input type="checkbox"> check a claimed result by putting in a number</label></li>
+      <li><label><input type="checkbox"> use symmetry and odd or even checks</label></li>
+      <li><label><input type="checkbox"> find the line with a slip by testing every line</label></li>
+      <li><label><input type="checkbox"> choose a test number a slip cannot hide from</label></li>
+    </ul>
+    <p class="muted">Come back in a week and tick again, without looking.</p>
+    {unlocks}
+    <p><b>Next:</b> <a href="step-approach-practice.html">A preparation plan, week by week</a>, the last page on approaching the paper. <b>Back:</b> <a href="step-approach-structure.html">Reading the structure of a long question</a>.</p>
+    <p><a class="btn btn-navy" href="index.html#pyramid">Back to the map</a></p>
+  </div>
+</section>
+</main>
