@@ -6,6 +6,15 @@
       <h1>Inequalities and the AM-GM inequality</h1>
       <p class="lead">Many hard questions ask for the least or greatest value of an expression, or ask you to prove that one thing is at least another. The tool for a lot of them is one short fact: the average of two positive numbers is at least the square root of their product, with equality only when the numbers are the same. This page uses it to find least and greatest values, and shows the check that stops you naming a value that can never happen.</p>
       <p class="where-use"><b>Where you will use this:</b> in STEP-style questions that say &ldquo;show that&rdquo; an expression is at least some number and ask when equality holds, and in any optimisation where the calculus is awkward. Do these as short daily drills.</p>
+      <div class="key your-path">
+        <p><b>Your path on this page.</b></p>
+        <ul class="tick">
+          <li><b>First</b> (5 minutes): the warm-up. If either question goes wrong, look at the page this one builds on before going further.</li>
+          <li><b>Then</b> (about 45 minutes): sections 1 to 3 in order, each with its check. Section 2 is the one people skip and should not: the equality check is where most marks are lost.</li>
+          <li><b>Skip</b> the mixed review if every check so far went right first time; go to Exam style.</li>
+          <li><b>Last</b> (about 40 minutes, on paper): the long question in <a href="#s-from-drill-to-exam">From drill to exam</a>. The drills are deliberately small; that question shows what the same ideas look like at exam length.</li>
+        </ul>
+      </div>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
   </div>
@@ -465,6 +474,67 @@
   </div>
 </section>
 
+<section>
+  <div class="wrap narrow">
+    <h2>From drill to exam</h2>
+    <p><b>Why the examples above are small.</b> Each drill isolates one move (write a sum as two terms, check the equality case, split a term) so that you can do it in a minute, without a calculator, and know at once whether you have it. A real STEP question is different. It is worth 20 marks, you have about half an hour for it (the best six answers count, in three hours), and it chains several moves together. Nobody tells you which move to use: an earlier part does, if you read it as a hint.</p>
+    <p><b>What the long question looks like.</b> Part (i) is a general fact you can prove in a few lines, often an inequality. Part (ii) says &ldquo;use part (i)&rdquo; and applies it to a situation. The later parts change one condition, so the clean answer from (ii) no longer applies and you have to decide which values are allowed. Most of the marks for the later parts are for the reasoning, not the final number.</p>
+    <div class="key">
+      <p><b>How to scale up from the drills:</b></p>
+      <ul class="tick">
+        <li>Before each part, ask what the previous part gave you and where it could be used.</li>
+        <li>Write the reason beside each inequality: &ldquo;by part (i)&rdquo;, &ldquo;since a square is never negative&rdquo;.</li>
+        <li>Whenever you find a greatest or least value, say where it is reached and check that the point is allowed.</li>
+      </ul>
+    </div>
+    <h3>A long question to try (20 marks)</h3>
+    <p class="intro">Allow about 40 minutes, and write your answer on paper. Each part has its own hints and its own mark scheme: open a part&rsquo;s mark scheme only when you have written that part. It uses this page and A-level <a href="../a-level/differentiation-applications.html">Tangents, normals and stationary points</a>.</p>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext"><b>(i)</b> [4 marks] Show that {m:a^2+b^2+c^2>=ab+bc+ca} for all real numbers {m:a}, {m:b} and {m:c}, and that equality holds only when {m:a=b=c}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Double both sides and move everything to one side.</li><li>Can {m:2a^2+2b^2+2c^2-2ab-2bc-2ca} be written as a sum of three squares?</li><li>Each square uses two of the three letters, as in section 2.</li></ol>
+      <div class="solution">
+        <p>{m:2(a^2+b^2+c^2)-2(ab+bc+ca)=(a^2-2ab+b^2)+(b^2-2bc+c^2)+(c^2-2ca+a^2)=(a-b)^2+(b-c)^2+(c-a)^2}.</p>
+        <p>Each square is at least 0, so the sum is at least 0. Dividing by 2, {m:a^2+b^2+c^2>=ab+bc+ca}.</p>
+        <p>A sum of squares is 0 only when every square is 0, that is when {m:a=b}, {m:b=c} and {m:c=a}. So equality holds only when {m:a=b=c}, and it does hold then, since both sides equal {m:3a^2}.</p>
+        <ul class="markscheme"><li><b>M1</b> for considering the difference of the two sides (or twice it)</li><li><b>A1</b> for writing it as {m:(a-b)^2+(b-c)^2+(c-a)^2}</li><li><b>A1</b> for the conclusion, with the reason that squares are never negative</li><li><b>B1</b> for the equality case: all three squares 0, so {m:a=b=c}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext"><b>(ii)</b> [4 marks] A cuboid has edges of lengths {m:x}, {m:y} and {m:z}, and the total length of its twelve edges is 24. Use part (i) to show that its surface area is at most 24, and say which cuboid has surface area exactly 24. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Twelve edges: four of each length. What is {m:x+y+z}?</li><li>The surface area is {m:2(xy+yz+zx)}. Expand {m:(x+y+z)^2}.</li><li>Use part (i) on {m:x^2+y^2+z^2}.</li></ol>
+      <div class="solution">
+        <p>The twelve edges are four of each length, so {m:4(x+y+z)=24} and {m:x+y+z=6}. Let {m:q=xy+yz+zx}, so the surface area is {m:2q}.</p>
+        <p>{m:36=(x+y+z)^2=x^2+y^2+z^2+2q>=q+2q=3q}, using part (i) for {m:x^2+y^2+z^2>=q}. So {m:q<=12} and the surface area {m:2q<=24}.</p>
+        <p>By part (i), equality needs {m:x=y=z}, and then {m:x=y=z=2}. The cube of edge 2 has surface area {m:6*4=24}, so the bound is reached, by that cube only.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:x+y+z=6}</li><li><b>M1</b> for expanding {m:(x+y+z)^2} and using part (i)</li><li><b>A1</b> for the surface area at most 24</li><li><b>A1</b> for the cube of edge 2, with the reason from the equality case</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="6">
+      <p class="qtext"><b>(iii)</b> [6 marks] The edges still total 24, but now the surface area is 22. Show that every edge has a length between {m:2-frac(2sqrt(3), 3)} and {m:2+frac(2sqrt(3), 3)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Pick one edge, {m:x}. Write {m:y+z} and {m:yz} in terms of {m:x}.</li><li>The other two edges are real numbers, so {m:(y-z)^2>=0}, which is {m:(y+z)^2>=4yz}. This is the two-letter version of part (i).</li><li>You should reach {m:3x^2-12x+8<=0}.</li></ol>
+      <div class="solution">
+        <p>Now {m:x+y+z=6} and {m:xy+yz+zx=11}. So {m:y+z=6-x}, and {m:yz=11-x(y+z)=11-x(6-x)=x^2-6x+11}.</p>
+        <p>Since {m:y} and {m:z} are real, {m:(y-z)^2>=0}, so {m:(y+z)^2>=4yz}. That is {m:(6-x)^2>=4(x^2-6x+11)}, so {m:36-12x+x^2>=4x^2-24x+44}, which gives {m:3x^2-12x+8<=0}.</p>
+        <p>The roots of {m:3x^2-12x+8=0} are {m:x=frac(12+-sqrt(144-96), 6)=frac(12+-4sqrt(3), 6)=2+-frac(2sqrt(3), 3)}. The quadratic has a positive {m:x^2} coefficient, so it is at most 0 only between its roots: {m:2-frac(2sqrt(3), 3)<=x<=2+frac(2sqrt(3), 3)}.</p>
+        <p>The two conditions do not change when the edges are swapped, so the same argument applies to {m:y} and to {m:z}. Every edge lies in this range.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:y+z} and {m:yz} in terms of {m:x}</li><li><b>A1</b> for {m:yz=x^2-6x+11}</li><li><b>M1</b> for using {m:(y+z)^2>=4yz} because {m:y} and {m:z} are real</li><li><b>A1</b> for {m:3x^2-12x+8<=0}</li><li><b>A1</b> for the roots {m:2+-frac(2sqrt(3), 3)}</li><li><b>A1</b> for the range, and saying it holds for every edge by symmetry</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="6">
+      <p class="qtext"><b>(iv)</b> [6 marks] With the same conditions as part (iii), show that the volume is {m:V=(x-1)(x-2)(x-3)+6}, where {m:x} is the length of any one edge. Hence find the greatest possible volume, and the lengths of the edges of the cuboid that has it. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>{m:V=xyz}, and part (iii) gave {m:yz}.</li><li>Put {m:t=x-2}. Then {m:V=t^3-t+6}, and part (iii) says how far {m:t} can go.</li><li>A greatest value on a closed range is at a stationary point or at an end of the range: check both.</li></ol>
+      <div class="solution">
+        <p>{m:V=xyz=x(x^2-6x+11)=x^3-6x^2+11x}. Since {m:(x-1)(x-2)(x-3)=x^3-6x^2+11x-6}, this is {m:V=(x-1)(x-2)(x-3)+6}.</p>
+        <p>Let {m:t=x-2}. Then {m:V=(t+1)t(t-1)+6=t^3-t+6}, and by part (iii), {m:-frac(2sqrt(3), 3)<=t<=frac(2sqrt(3), 3)}.</p>
+        <p>{m:frac(dV, dt)=3t^2-1}, which is 0 at {m:t=+-frac(sqrt(3), 3)}. The second derivative {m:6t} is negative at {m:t=-frac(sqrt(3), 3)}, a local maximum, where {m:t^3-t=-frac(sqrt(3), 9)+frac(3sqrt(3), 9)=frac(2sqrt(3), 9)}.</p>
+        <p>At the end {m:t=frac(2sqrt(3), 3)}: {m:t^3=frac(8sqrt(3), 9)}, so {m:t^3-t=frac(8sqrt(3), 9)-frac(6sqrt(3), 9)=frac(2sqrt(3), 9)}, the same value. At the other end {m:t^3-t=-frac(2sqrt(3), 9)}, and the local minimum is lower still. So the greatest volume is {m:6+frac(2sqrt(3), 9)}.</p>
+        <p>At {m:t=frac(2sqrt(3), 3)} the inequality in part (iii) is an equality, so {m:y=z=frac(6-x, 2)=2-frac(sqrt(3), 3)}. The edges are {m:2-frac(sqrt(3), 3)}, {m:2-frac(sqrt(3), 3)} and {m:2+frac(2sqrt(3), 3)}. (The stationary point {m:x=2-frac(sqrt(3), 3)} is one of the two equal edges of this same cuboid.) The greatest volume is {m:6+frac(2sqrt(3), 9)}, about 6.38.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:V=xyz} using part (iii)</li><li><b>A1</b> for showing {m:V=(x-1)(x-2)(x-3)+6}</li><li><b>M1</b> for differentiating and finding {m:t=+-frac(sqrt(3), 3)}</li><li><b>A1</b> for the local maximum value {m:frac(2sqrt(3), 9)} of {m:t^3-t}</li><li><b>M1</b> for checking the ends of the range from part (iii)</li><li><b>A1</b> for the greatest volume {m:6+frac(2sqrt(3), 9)} and the edges</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section-alt">
   <div class="wrap narrow">
     <h2>Why it works</h2>
@@ -495,9 +565,11 @@
       <li><label><input type="checkbox"> split a term so that the product of three terms has no {m:x} in it</label></li>
       <li><label><input type="checkbox"> say why a bound is the least value only if it is reached</label></li>
       <li><label><input type="checkbox"> work back from a least value to a missing number</label></li>
+      <li><label><input type="checkbox"> use an earlier part of a long question as the hint for a later part</label></li>
     </ul>
     <p class="muted">Come back in a week and tick again, without looking.</p>
     {unlocks}
+    <p class="next-topic"><b>Next:</b> <a href="step-sums-telescoping.html">Sums and telescoping</a></p>
     <p><a class="btn btn-navy" href="index.html#pyramid">Back to the map</a></p>
   </div>
 </section>
