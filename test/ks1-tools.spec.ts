@@ -99,3 +99,25 @@ test('/courses/ks1/y2-times-5.html: "On this page" is axe clean and fits 320px, 
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   }
 });
+
+test('/courses/ks1/y1-add-20.html: the print buttons are two icons at the side, each named, 56px, axe clean, light and dark, fitting 320px', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto(PAGE);
+  const tools = page.locator('.ks1-print-tools');
+  await expect(tools.getByRole('button')).toHaveCount(2);
+  await expect(tools.getByRole('button', { name: 'Print worksheet (questions only)' })).toHaveAttribute('title', 'Print worksheet (questions only)');
+  await expect(tools.getByRole('button', { name: 'Print with answers' })).toHaveAttribute('title', 'Print with answers');
+  await expect(page.locator('.fast-route')).toHaveCount(0);
+  for (const button of await tools.getByRole('button').all()) {
+    const box = await button.boundingBox();
+    expect(box!.width).toBeGreaterThanOrEqual(56);
+    expect(box!.height).toBeGreaterThanOrEqual(56);
+    expect(box!.x + box!.width).toBeLessThanOrEqual(320);
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  for (const scheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: scheme });
+    const found = await violations(page);
+    expect(found).toEqual([]);
+  }
+});

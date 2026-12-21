@@ -317,3 +317,15 @@ html.ks1-calm .ks1-sparkle { display: none; }
 .ks1-contents a:focus-visible { outline: 4px solid var(--ks1-ink); outline-offset: 2px; }
 .ks1-contents-name { display: block; font-size: 1.25rem; font-weight: 700; }
 .ks1-contents-teaches { display: block; font-size: 1.1rem; }
+
+/* Print icons (KS1 only, owner decision 21 Dec 2026): a printer, and a printer with a tick, at the side with the Top button.
+   On a wide screen they stack above Top at the right edge; on a phone they sit in a row at the bottom edge, Top above them. */
+.ks1-print-tools{position:fixed;right:14px;bottom:70px;z-index:70;display:flex;flex-direction:column;gap:10px;}
+.ks1-print-btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:56px;height:56px;min-width:56px;min-height:56px;padding:0;border:3px solid var(--navy);border-radius:999px;background:var(--white);color:var(--navy);box-shadow:var(--shadow);cursor:pointer;font:inherit;}
+.ks1-print-btn:focus-visible{outline:4px solid var(--navy);outline-offset:3px;}
+.ks1-print-icon{display:inline-flex;}
+@media (max-width:640px){
+  .ks1-print-tools{right:6px;bottom:14px;flex-direction:row;}
+}
+@media (forced-colors:active){.ks1-print-btn{border-color:ButtonText;}}
+@media print{.ks1-print-tools{display:none !important;}}
