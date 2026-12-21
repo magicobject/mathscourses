@@ -128,18 +128,18 @@ KS1 assumed: counting to 100 and in 2s, 3s, 5s, 10s; number bonds to 20; 2/5/10 
 | y6-sequences | al | Linear sequences | generate and describe linear number sequences | y6-formulae |
 | y6-equations | al | Two unknowns | find pairs of numbers satisfying an equation with two unknowns; enumerate possibilities | y6-formulae |
 | y6-convert-units | ms | Converting measures | convert between standard units to 3 dp; miles ↔ km | y5-convert-units, y6-decimals |
-| y6-area-shapes | ms | Area of triangles and parallelograms | formulae for area of triangles and parallelograms; same area, different perimeters | y5-perimeter-area, y6-formulae |
+| y6-area-shapes | ms | Area of triangles and parallelograms | formulae for area of triangles and parallelograms; same area, different perimeters | y5-perimeter-area, y6-formulae, y6-decimals |
 | y6-volume | ms | Volume of cuboids | calculate, estimate and compare volume of cubes and cuboids (cm³, m³, mm³, km³) | y5-volume, y6-formulae |
-| y6-measure-problems | ms | Measure problems | calculation, conversion of units of measure, decimals to 3 dp | y6-convert-units |
-| y6-draw-shapes | gs | Draw and build shapes | draw 2D shapes with given dimensions and angles; recognise, describe and build 3D shapes incl. nets | y5-shapes, y5-angles-measure |
+| y6-measure-problems | ms | Measure problems | calculation, conversion of units of measure, decimals to 3 dp | y6-convert-units, y5-perimeter-area |
+| y6-draw-shapes | gs | Draw and build shapes | draw 2D shapes with given dimensions and angles; recognise, describe and build 3D shapes incl. nets | y5-shapes, y5-angles-measure, y6-angles |
 | y6-angles | gs | Missing angles | compare and classify shapes by properties and sizes; angles in triangles, quadrilaterals and regular polygons; vertically opposite angles | y5-angle-facts, y5-shapes |
-| y6-circles | gs | Circles | parts of a circle: centre, radius, diameter, circumference; diameter = 2 × radius | y5-shapes |
-| y6-coordinates | gp | Four quadrants | full coordinate grid; draw and translate simple shapes; reflect in the axes | y5-reflection-translation, y6-negative |
+| y6-circles | gs | Circles | parts of a circle: centre, radius, diameter, circumference; diameter = 2 × radius | y5-shapes, y5-decimals |
+| y6-coordinates | gp | Four quadrants | full coordinate grid; draw and translate simple shapes; reflect in the axes | y5-reflection-translation, y6-negative, y4-area |
 | y6-pie-charts | st | Pie charts and line graphs | interpret and construct pie charts and line graphs and use them to solve problems | y5-line-graphs, y6-percentages, y5-angle-facts |
 | y6-mean | st | The mean | calculate and interpret the mean as an average | y6-mental |
-| y6-sats-arithmetic | — | SATs-style arithmetic practice | mixed arithmetic paper, original questions | y6-fractions-mult-div, y6-decimals, y6-long-div, y6-percentages |
-| y6-sats-reasoning | — | SATs-style reasoning practice | mixed reasoning, original questions | y6-sats-arithmetic, y6-equations, y6-pie-charts, y6-angles |
-| y6-ready-secondary | — | Ready for secondary | bridge to the GCSE book's base layer | y6-sats-reasoning |
+| y6-sats-arithmetic | — | SATs-style arithmetic practice | mixed arithmetic paper, original questions | y6-fractions-mult-div, y6-decimals, y6-long-div, y6-percentages, y6-order-operations, y6-fractions-add-sub |
+| y6-sats-reasoning | — | SATs-style reasoning practice | mixed reasoning, original questions | y6-sats-arithmetic, y6-equations, y6-pie-charts, y6-angles, y6-ratio |
+| y6-ready-secondary | — | Ready for secondary | bridge to the KS3 course | y6-sats-reasoning, y6-scale, y6-negative, y5-squares-cubes |
 
 Totals: Y3 29 · Y4 28 · Y5 27 · Y6 31 = **115 missions**. Checked against the KS2 statutory requirements by a second agent (30 Nov 2026, from its knowledge of the DfE text, not a fresh fetch); its findings are applied.
 
