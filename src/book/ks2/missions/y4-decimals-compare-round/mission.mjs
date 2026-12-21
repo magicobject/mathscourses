@@ -7,5 +7,5 @@ export const MISSION = {
   kid: "Learn to compare and round decimals",
   needs: ["y4-decimals","y4-rounding"],
   words: ["decimal","decimal-place","compare","order","round","greater-than","less-than"],
-  flip: "Work backwards: if a decimal rounds to 6, it could be anything from 5.5 up to 6.4.",
+  flip: "Work backwards: find the decimals that round to a given whole number.",
 };
