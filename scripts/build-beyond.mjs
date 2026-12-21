@@ -13,6 +13,7 @@ import { STRANDS, PARTS, TOPICS } from '../src/book/beyond/topics.mjs';
 import { GLOSSARY } from '../src/book/beyond/glossary.mjs';
 import { BEYOND_PAGES, beyondTopicTitle, beyondTopicDescription } from '../src/book/beyond/pages.mjs';
 import { BEYOND_EXTERNAL_BOOKS, BEYOND_EXTERNAL_BOOK_NAMES } from '../src/book/beyond/external-books.mjs';
+import { routeTokens } from '../src/book/beyond/route.mjs';
 import { buildTopicBook } from './build-topic-book.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -34,4 +35,5 @@ await buildTopicBook({
   externalBooks: BEYOND_EXTERNAL_BOOKS,
   pageFacts: { externalBookNames: BEYOND_EXTERNAL_BOOK_NAMES },
   requireRoadmap: true,
+  extraTokens: routeTokens(),
 });
