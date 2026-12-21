@@ -105,7 +105,7 @@ const COMPLEX_ANSWERS = [
   // exam style
   ['Find {m:z^2}, giving your answer', power(c(1, Math.sqrt(3)), 2)],
   ['Write {m:frac(1, z)} in the form', div(c(1), c(1, Math.sqrt(3)))],
-  ['Find {m:z_1*z_2}', mul(c(3, 2), c(1, -1))],
+  ['Find {m:z_1z_2}', mul(c(3, 2), c(1, -1))],
   ['Find {m:frac(z_1, z_2)}', div(c(3, 2), c(1, -1))],
   ['Work out {m:z^2-4z+13}', sub(add(power(c(2, 3), 2), c(13)), scale(4, c(2, 3)))],
   ['Work out {m:w^2-4w+13}', sub(add(power(c(2, -3), 2), c(13)), scale(4, c(2, -3)))],
@@ -153,8 +153,8 @@ test('the answers that are found from an equation satisfy the equation', () => {
       if (differenceOfPair !== null) assert.ok(sameNumber(sub(root, conj(root)), differenceOfPair), `${fragment}: z - z*`);
     }
   };
-  pair('{m:z+z^("*")=8} and {m:z*z^("*")=25}', 8, 25, null);
-  pair('{m:z-z^("*")=6i} and {m:z*z^("*")=10}', null, 10, c(0, 6));
+  pair('{m:z+z^("*")=8} and {m:zz^("*")=25}', 8, 25, null);
+  pair('{m:z-z^("*")=6i} and {m:zz^("*")=10}', null, 10, c(0, 6));
 });
 
 test('the typed answer of every real-number question equals the number the question asks for', () => {
@@ -162,12 +162,12 @@ test('the typed answer of every real-number question equals the number the quest
   const every = (fragment, expected) => { for (const key of number(fragment)) assert.ok(near(key, expected), `${fragment}: key ${key}, expected ${expected}`); };
   every('Write down {m:"Im"~z}', c(6, -9).im);
   every('Write down {m:"Re"~z}', c(-8, 2).re);
-  every('Work out {m:z*z^("*")}', mul(c(2, 5), conj(c(2, 5))).re);
+  every('Work out {m:zz^("*")}', mul(c(2, 5), conj(c(2, 5))).re);
   every('Find x. Type only', 5 - 2);
   every('Find y. Type only', 3 + 1);
   every('Find the real part of {m:(1+2i)^2}', power(c(1, 2), 2).re);
   every('Find the imaginary part of {m:frac(3+2i, 1-i)}', div(c(3, 2), c(1, -1)).im);
-  every('Find {m:z*z^("*")}', mul(c(1, Math.sqrt(3)), conj(c(1, Math.sqrt(3)))).re);
+  every('Find {m:zz^("*")}', mul(c(1, Math.sqrt(3)), conj(c(1, Math.sqrt(3)))).re);
   every('Find {m:"Im"~(z_1^2)}', power(c(3, 2), 2).im);
   every('has discriminant', (-4) ** 2 - 4 * 1 * 13);
   every('Work out the discriminant', (-2) ** 2 - 4 * 1 * 5);

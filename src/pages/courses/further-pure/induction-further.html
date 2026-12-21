@@ -16,7 +16,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Induction beyond the three standard contexts</span></nav>
     {roadmap}
     {prereqs}
-    <div class="key"><p>This page builds on <a href="induction.html">Proof by induction</a> in this course, and on A-level <a href="../a-level/differentiation-rules.html">The chain, product, quotient and inverse rules</a>. You need to know the four parts of an induction proof, and how to differentiate a product. You also need factorials: {m:n!} is the product of the whole numbers from {m:n} down to 1, so {m:4! =4*3*2*1=24}. Since {m:n! =n*(n-1)!}, putting {m:n=1} gives {m:1! =1*0!}, so {m:0! =1}. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p>This page builds on <a href="induction.html">Proof by induction</a> in this course, and on A-level <a href="../a-level/differentiation-rules.html">The chain, product, quotient and inverse rules</a>. You need to know the four parts of an induction proof, and how to differentiate a product. You also need factorials: {m:n!} is the product of the whole numbers from {m:n} down to 1, so {m:4! =4*3*2*1=24}. Since {m:n! =n(n-1)!}, putting {m:n=1} gives {m:1! =1*0!}, so {m:0! =1}. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-inequalities-with-powers">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
     <p><b>Which exam boards need this?</b> Check your own board&rsquo;s specification for the exact list of contexts, and for which year each is taught in. The previous topic covered the usual three: sums of series, divisibility and powers of a matrix. Some courses also ask for induction with inequalities, derivatives and factorial results, which is what this page teaches. Even where yours does not, this page is good practice with the same method, and the inequalities are good preparation for any proof question.</p>
     <p><b>Calculator or by hand?</b> A calculator can check an inequality or a formula for a few values of {m:n}. A check is not a proof, and an induction proof has to be written out. So every question here is meant to be done by hand. The exam questions say &ldquo;prove by induction&rdquo;, and you must write the four parts.</p></div>
@@ -46,12 +46,12 @@
       <div class="solution"><p>{m:frac(7!, 5!)=7*6=42}.</p></div>
     </div>
     <div class="q" data-answers="1" data-mode="value">
-      <p class="qtext">{m:y=x*e^x}. Work out the value of {m:frac(dy, dx)} when {m:x=0}. Type only the number.</p>
-      <ol class="ladder"><li>Use the product rule: {m:frac(dy, dx)=1*e^x+x*e^x}.</li><li>Put {m:x=0}, and remember {m:e^0=1}.</li></ol>
+      <p class="qtext">{m:y=xe^x}. Work out the value of {m:frac(dy, dx)} when {m:x=0}. Type only the number.</p>
+      <ol class="ladder"><li>Use the product rule: {m:frac(dy, dx)=1e^x+xe^x}.</li><li>Put {m:x=0}, and remember {m:e^0=1}.</li></ol>
       <ul class="wrong">
-        <li data-if="0">That treats the function as 0 when {m:x=0}. The gradient is not the same as the value. The product rule gives {m:e^x+x*e^x}, which is 1 at {m:x=0}.</li>
+        <li data-if="0">That treats the function as 0 when {m:x=0}. The gradient is not the same as the value. The product rule gives {m:e^x+xe^x}, which is 1 at {m:x=0}.</li>
       </ul>
-      <div class="solution"><p>{m:frac(dy, dx)=e^x+x*e^x=(x+1)e^x}. At {m:x=0} this is {m:1*e^0=1}.</p></div>
+      <div class="solution"><p>{m:frac(dy, dx)=e^x+xe^x=(x+1)e^x}. At {m:x=0} this is {m:1e^0=1}.</p></div>
     </div>
     <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
     <div class="q" data-answers="28" data-mode="value">
@@ -86,7 +86,7 @@
       <li><b>Conclusion.</b> Say &ldquo;for all whole numbers {m:n} from the starting value onwards, by induction&rdquo;.</li>
     </ol>
     <p><b>Never skip the basis.</b> The step only says that a true case leads to the next one. If the first case is false, the step proves nothing, so always put the starting value into both sides and write both numbers down. Lesson 6 shows a &ldquo;proof&rdquo; whose step works perfectly and whose claim is false. Then end every proof with the whole argument: true for the starting value, and if true for {m:n=k} then true for {m:n=k+1}, so true for every whole number from the start, by induction.</p>
-    <p>These rules keep the chain honest. You may <b>add</b> the same number to both sides of an inequality. You may <b>multiply</b> both sides by a positive number. If {m:a>b>0} and {m:c>d>0} you may multiply the two inequalities to get {m:a*c>b*d}. You may <b>not</b> subtract one inequality from another: {m:5>1} and {m:4>0} are both true, but subtracting gives {m:1>1}, which is false. You may not multiply by a negative number without turning the sign round. Why it works, at the end of the page, has the rest.</p>
+    <p>These rules keep the chain honest. You may <b>add</b> the same number to both sides of an inequality. You may <b>multiply</b> both sides by a positive number. If {m:a>b>0} and {m:c>d>0} you may multiply the two inequalities to get {m:ac>bd}. You may <b>not</b> subtract one inequality from another: {m:5>1} and {m:4>0} are both true, but subtracting gives {m:1>1}, which is false. You may not multiply by a negative number without turning the sign round. Why it works, at the end of the page, has the rest.</p>
     <div class="key">
       <p><b>Key idea:</b> the basis is the first value at which the claim is true. In the step, write the {m:(k+1)} side as a chain of {m:>} or {m:>=} signs that uses the assumption once, and finish at the target.</p>
     </div>
@@ -199,10 +199,10 @@
 <section>
   <div class="wrap narrow">
     <h2>2. Sums and inequalities with factorials</h2>
-    <p>{m:n!} is the product of the whole numbers from {m:n} down to 1. {term:factorial-recurrence|The fact that does all the work in the step} is {m:(k+1)! =(k+1)*k!}: one more factor. In the same way {m:(k+2)! =(k+2)(k+1)!}. So in a step you write the new factorial in terms of the old one, and then use the assumption.</p>
-    <p>A product such as {m:(k+2)*(k+1)!} is a factorial again: {m:(k+2)(k+1)! =(k+2)!}. Look for this when you finish a step for a sum with factorials. For an inequality such as {m:n!>2^n} the factor {m:(k+1)} that appears is large, and the step uses the fact that it is bigger than the {m:2} that {m:2^(k+1)} needs.</p>
+    <p>{m:n!} is the product of the whole numbers from {m:n} down to 1. {term:factorial-recurrence|The fact that does all the work in the step} is {m:(k+1)! =(k+1)k!}: one more factor. In the same way {m:(k+2)! =(k+2)(k+1)!}. So in a step you write the new factorial in terms of the old one, and then use the assumption.</p>
+    <p>A product such as {m:(k+2)(k+1)!} is a factorial again: {m:(k+2)(k+1)! =(k+2)!}. Look for this when you finish a step for a sum with factorials. For an inequality such as {m:n!>2^n} the factor {m:(k+1)} that appears is large, and the step uses the fact that it is bigger than the {m:2} that {m:2^(k+1)} needs.</p>
     <div class="key">
-      <p><b>Key idea:</b> {m:(k+1)! =(k+1)*k!}. Write each new factorial using the previous one, take out the common factorial, and look for {m:(k+2)(k+1)! =(k+2)!} at the end.</p>
+      <p><b>Key idea:</b> {m:(k+1)! =(k+1)k!}. Write each new factorial using the previous one, take out the common factorial, and look for {m:(k+2)(k+1)! =(k+2)!} at the end.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a sum with factorials</h3>
@@ -212,7 +212,7 @@
     <div class="worked">
       <h3>Worked example: factorial against a power</h3>
       <p>Prove by induction that {m:n!>2^n} for all whole numbers {m:n>=4}.</p>
-      <ol class="steps"><li><b>Basis.</b> When {m:n=4} the left side is {m:4! =24} and the right side is {m:2^4=16}. So {m:24>16} is true.</li><li><b>Assumption.</b> Assume that {m:k!>2^k} for some whole number {m:k>=4}.</li><li><b>Step.</b> {m:(k+1)! =(k+1)*k!}, and the assumption gives {m:(k+1)*k!>(k+1)*2^k}. Since {m:k>=4}, {m:k+1>=5>2}, so {m:(k+1)*2^k>2*2^k=2^(k+1)}. So {m:(k+1)!>(k+1)2^k} and {m:(k+1)2^k>2^(k+1)}, which proves the target.</li><li><b>Conclusion.</b> The result is true for {m:n=4}, and if it is true for {m:n=k} (with {m:k>=4}) then it is true for {m:n=k+1}. So it is true for all whole numbers {m:n>=4}, by induction.</li></ol>
+      <ol class="steps"><li><b>Basis.</b> When {m:n=4} the left side is {m:4! =24} and the right side is {m:2^4=16}. So {m:24>16} is true.</li><li><b>Assumption.</b> Assume that {m:k!>2^k} for some whole number {m:k>=4}.</li><li><b>Step.</b> {m:(k+1)! =(k+1)k!}, and the assumption gives {m:(k+1)k!>(k+1)*2^k}. Since {m:k>=4}, {m:k+1>=5>2}, so {m:(k+1)*2^k>2*2^k=2^(k+1)}. So {m:(k+1)!>(k+1)2^k} and {m:(k+1)2^k>2^(k+1)}, which proves the target.</li><li><b>Conclusion.</b> The result is true for {m:n=4}, and if it is true for {m:n=k} (with {m:k>=4}) then it is true for {m:n=k+1}. So it is true for all whole numbers {m:n>=4}, by induction.</li></ol>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
@@ -235,14 +235,14 @@
       <div class="solution"><p>{m:8! =8*5040=40320}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which is equal to {m:(k+2)*(k+1)!}?</p>
+      <p class="qtext">Which is equal to {m:(k+2)(k+1)!}?</p>
       <ul class="options">
         <li data-correct>{m:(k+2)!}</li>
         <li data-why="(k+2)! is the product (k+2)(k+1)!, not the sum. Adding would give a different number.">{m:(k+2)!+(k+1)!}</li>
         <li data-why="(k+3)! has one more factor, k + 3, than (k+2)!.">{m:(k+3)!}</li>
       </ul>
       <ol class="ladder"><li>{m:(k+2)! =(k+2)(k+1)k(k-1)"..."}.</li><li>Group everything after the {m:(k+2)}.</li></ol>
-      <div class="solution"><p>{m:(k+2)! =(k+2)*(k+1)!}, one more factor each time.</p></div>
+      <div class="solution"><p>{m:(k+2)! =(k+2)(k+1)!}, one more factor each time.</p></div>
     </div>
     <div class="q" data-answers="23" data-mode="value">
       <p class="qtext">{m:sum(r=1, n)r*r! =(n+1)!-1}. Work out the sum of the first 3 terms, {m:1*1!+2*2!+3*3!}. Type only the number.</p>
@@ -267,7 +267,7 @@
       <ul class="options">
         <li data-correct>{m:1+(k+1)=k+2}</li>
         <li data-why="The first term (k+1)! has a 1 left after taking out (k+1)!, not nothing, so the bracket starts with 1.">{m:k+1}</li>
-        <li data-why="Taking out (k+1)! from (k+1)(k+1)! leaves k + 1, and from (k+1)! leaves 1. The two parts are added, not multiplied.">{m:1*(k+1)}</li>
+        <li data-why="Taking out (k+1)! from (k+1)(k+1)! leaves k + 1, and from (k+1)! leaves 1. The two parts are added, not multiplied.">{m:1(k+1)}</li>
       </ul>
       <ol class="ladder"><li>{m:(k+1)! =(k+1)!*1}.</li><li>{m:(k+1)(k+1)! =(k+1)!*(k+1)}.</li></ol>
       <div class="solution"><p>{m:(k+1)!+(k+1)(k+1)! =(k+1)!(1+(k+1))=(k+1)!(k+2)=(k+2)!}.</p></div>
@@ -314,7 +314,7 @@
 <section>
   <div class="wrap narrow">
     <h2>3. Formulas for nth derivatives</h2>
-    <p>The {m:n}th derivative of {m:y} is written {m:frac(d^n y, dx^n)}: differentiate {m:n} times. {term:nth-derivative-formula|Differentiate} a few times and a pattern often appears, as it does for {m:y=x*e^x}: the derivatives are {m:(x+1)e^x}, {m:(x+2)e^x}, {m:(x+3)e^x} and so on. Induction proves that the pattern carries on.</p>
+    <p>The {m:n}th derivative of {m:y} is written {m:frac(d^n y, dx^n)}: differentiate {m:n} times. {term:nth-derivative-formula|Differentiate} a few times and a pattern often appears, as it does for {m:y=xe^x}: the derivatives are {m:(x+1)e^x}, {m:(x+2)e^x}, {m:(x+3)e^x} and so on. Induction proves that the pattern carries on.</p>
     <p>The step has a shape of its own. The {m:(k+1)}th derivative is the derivative of the {m:k}th derivative, so:</p>
     <ol class="steps">
       <li>Write the {m:(k+1)}th derivative as the derivative of the {m:k}th, and replace the {m:k}th derivative by the assumed formula.</li>
@@ -326,26 +326,26 @@
     </div>
     <div class="worked">
       <h3>Worked example: the derivative of a power</h3>
-      <p>This one is different. {m:n} is the power, not the number of times you differentiate. The step writes {m:x^(k+1)} as {m:x*x^k} and uses the product rule.</p>
-      <p>Prove by induction that {m:frac(d, dx)(x^n)=n*x^(n-1)} for all positive whole numbers {m:n}.</p>
-      <ol class="steps"><li><b>Basis.</b> When {m:n=1} the derivative of {m:x} is 1, and {m:1*x^0=1}. They are equal.</li><li><b>Assumption.</b> Assume that {m:frac(d, dx)(x^k)=k*x^(k-1)} for some positive whole number {m:k}.</li><li><b>Step.</b> Write {m:x^(k+1)=x*x^k} and use the product rule: {m:frac(d, dx)(x*x^k)=1*x^k+x*k*x^(k-1)=x^k+k*x^k=(k+1)x^k}. The target is {m:(k+1)x^((k+1)-1)=(k+1)x^k}, which is the same.</li><li><b>Conclusion.</b> The result is true for {m:n=1}, and if it is true for {m:n=k} then it is true for {m:n=k+1}. So it is true for all positive whole numbers {m:n}, by induction.</li></ol>
+      <p>This one is different. {m:n} is the power, not the number of times you differentiate. The step writes {m:x^(k+1)} as {m:xx^k} and uses the product rule.</p>
+      <p>Prove by induction that {m:frac(d, dx)(x^n)=nx^(n-1)} for all positive whole numbers {m:n}.</p>
+      <ol class="steps"><li><b>Basis.</b> When {m:n=1} the derivative of {m:x} is 1, and {m:1x^0=1}. They are equal.</li><li><b>Assumption.</b> Assume that {m:frac(d, dx)(x^k)=kx^(k-1)} for some positive whole number {m:k}.</li><li><b>Step.</b> Write {m:x^(k+1)=xx^k} and use the product rule: {m:frac(d, dx)(xx^k)=1x^k+xkx^(k-1)=x^k+kx^k=(k+1)x^k}. The target is {m:(k+1)x^((k+1)-1)=(k+1)x^k}, which is the same.</li><li><b>Conclusion.</b> The result is true for {m:n=1}, and if it is true for {m:n=k} then it is true for {m:n=k+1}. So it is true for all positive whole numbers {m:n}, by induction.</li></ol>
     </div>
     <div class="worked">
       <h3>Worked example: the nth derivative of x e^x</h3>
-      <p>Prove by induction that {m:frac(d^n y, dx^n)=(x+n)e^x} for {m:y=x*e^x}, for all positive whole numbers {m:n}.</p>
-      <ol class="steps"><li><b>Basis.</b> When {m:n=1}, the product rule gives {m:frac(dy, dx)=e^x+x*e^x=(x+1)e^x}. This is {m:(x+n)e^x} with {m:n=1}.</li><li><b>Assumption.</b> Assume that {m:frac(d^k y, dx^k)=(x+k)e^x} for some positive whole number {m:k}.</li><li><b>Step.</b> {m:frac(d^(k+1) y, dx^(k+1))=frac(d, dx)((x+k)e^x)=1*e^x+(x+k)e^x=(x+k+1)e^x}. The target is {m:(x+(k+1))e^x=(x+k+1)e^x}, which is the same.</li><li><b>Conclusion.</b> The result is true for {m:n=1}, and if it is true for {m:n=k} then it is true for {m:n=k+1}. So it is true for all positive whole numbers {m:n}, by induction.</li></ol>
+      <p>Prove by induction that {m:frac(d^n y, dx^n)=(x+n)e^x} for {m:y=xe^x}, for all positive whole numbers {m:n}.</p>
+      <ol class="steps"><li><b>Basis.</b> When {m:n=1}, the product rule gives {m:frac(dy, dx)=e^x+xe^x=(x+1)e^x}. This is {m:(x+n)e^x} with {m:n=1}.</li><li><b>Assumption.</b> Assume that {m:frac(d^k y, dx^k)=(x+k)e^x} for some positive whole number {m:k}.</li><li><b>Step.</b> {m:frac(d^(k+1) y, dx^(k+1))=frac(d, dx)((x+k)e^x)=1e^x+(x+k)e^x=(x+k+1)e^x}. The target is {m:(x+(k+1))e^x=(x+k+1)e^x}, which is the same.</li><li><b>Conclusion.</b> The result is true for {m:n=1}, and if it is true for {m:n=k} then it is true for {m:n=k+1}. So it is true for all positive whole numbers {m:n}, by induction.</li></ol>
     </div>
     <div class="worked">
       <h3>Worked example: the nth derivative of ln x</h3>
       <p>The first four derivatives of {m:ln x} are {m:x^(-1)}, {m:-x^(-2)}, {m:2x^(-3)} and {m:-6x^(-4)}. The signs alternate, the numbers are {m:0!}, {m:1!}, {m:2!} and {m:3!}, and the power is {m:-n}.</p>
       <p>Prove by induction that {m:frac(d^n y, dx^n)=(-1)^(n-1)(n-1)!*x^(-n)} for {m:y=ln x} and {m:x>0}, for all positive whole numbers {m:n}.</p>
-      <ol class="steps"><li><b>Basis.</b> When {m:n=1} the derivative of {m:ln x} is {m:1/x=x^(-1)}. {m:(-1)^0=1} and {m:0! =1}, so the formula gives {m:x^(-1)}. They are equal.</li><li><b>Assumption.</b> Assume that {m:frac(d^k y, dx^k)=(-1)^(k-1)(k-1)!*x^(-k)} for some positive whole number {m:k}.</li><li><b>Step.</b> Differentiate the power: {m:frac(d, dx)(x^(-k))=-k*x^(-k-1)}. The number in front is {m:(-1)^(k-1)(k-1)!}, and multiplying it by {m:-k} gives {m:(-1)^k*k!}, because {m:(-1)^(k-1)*(-1)=(-1)^k} and {m:(k-1)!*k=k!}. So the {m:(k+1)}th derivative is {m:(-1)^k*k!*x^(-(k+1))}. The target is the formula with {m:n=k+1}, which is the same expression.</li><li><b>Conclusion.</b> The result is true for {m:n=1}, and if it is true for {m:n=k} then it is true for {m:n=k+1}. So it is true for all positive whole numbers {m:n}, by induction.</li></ol>
+      <ol class="steps"><li><b>Basis.</b> When {m:n=1} the derivative of {m:ln x} is {m:1/x=x^(-1)}. {m:(-1)^0=1} and {m:0! =1}, so the formula gives {m:x^(-1)}. They are equal.</li><li><b>Assumption.</b> Assume that {m:frac(d^k y, dx^k)=(-1)^(k-1)(k-1)!*x^(-k)} for some positive whole number {m:k}.</li><li><b>Step.</b> Differentiate the power: {m:frac(d, dx)(x^(-k))=-kx^(-k-1)}. The number in front is {m:(-1)^(k-1)(k-1)!}, and multiplying it by {m:-k} gives {m:(-1)^kk!}, because {m:(-1)^(k-1)(-1)=(-1)^k} and {m:(k-1)!*k=k!}. So the {m:(k+1)}th derivative is {m:(-1)^kk!*x^(-(k+1))}. The target is the formula with {m:n=k+1}, which is the same expression.</li><li><b>Conclusion.</b> The result is true for {m:n=1}, and if it is true for {m:n=k} then it is true for {m:n=k+1}. So it is true for all positive whole numbers {m:n}, by induction.</li></ol>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>The result is {m:frac(d^n y, dx^n)=2^n*e^(2x)} for {m:y=e^(2x)}. Check the step with numbers, taking {m:k=4}.</p>
       <ol class="steps"><li>The assumption says the 4th derivative is {m:2^4=}<span class="blank" data-answers="16">___</span> times {m:e^(2x)}.</li><li>Differentiating {m:e^(2x)} gives {m:2e^(2x)}, so the 5th derivative is {m:16*2=}<span class="blank" data-answers="32">___</span> times {m:e^(2x)}.</li><li>The formula for {m:n=5} says {m:2^5=}<span class="blank" data-answers="32">___</span> times {m:e^(2x)}. They agree.</li></ol>
-      <details class="check-line"><summary>Check my answer</summary><p>{m:2^4=16}, {m:16*2=32} and {m:2^5=32}. In general {m:frac(d, dx)(2^k*e^(2x))=2^k*2*e^(2x)=2^(k+1)e^(2x)}.</p></details>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:2^4=16}, {m:16*2=32} and {m:2^5=32}. In general {m:frac(d, dx)(2^k*e^(2x))=2^k*2e^(2x)=2^(k+1)e^(2x)}.</p></details>
     </div>
   </div>
 </section>
@@ -353,7 +353,7 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: formulas for nth derivatives</h2>
     <div class="q" data-answers="4" data-mode="value">
-      <p class="qtext">For {m:y=x*e^x} the {m:n}th derivative is {m:(x+n)e^x}. Work out the 4th derivative when {m:x=0}. Type only the number.</p>
+      <p class="qtext">For {m:y=xe^x} the {m:n}th derivative is {m:(x+n)e^x}. Work out the 4th derivative when {m:x=0}. Type only the number.</p>
       <ol class="ladder"><li>Put {m:n=4} and {m:x=0} into {m:(x+n)e^x}.</li><li>{m:e^0=1}.</li></ol>
       <ul class="wrong">
         <li data-if="0">That puts {m:x=0} but leaves out the {m:n=4}. The factor is {m:(0+4)=4}.</li>
@@ -362,7 +362,7 @@
       <div class="solution"><p>{m:(0+4)e^0=4*1=4}.</p></div>
     </div>
     <div class="q" data-answers="80" data-mode="value">
-      <p class="qtext">The derivative of {m:x^k} is {m:k*x^(k-1)}. Work out its value when {m:k=5} and {m:x=2}. Type only the number.</p>
+      <p class="qtext">The derivative of {m:x^k} is {m:kx^(k-1)}. Work out its value when {m:k=5} and {m:x=2}. Type only the number.</p>
       <ol class="ladder"><li>The power of {m:x} is {m:k-1=4}.</li><li>{m:2^4=16}.</li></ol>
       <ul class="wrong">
         <li data-if="160">That uses {m:x^k=2^5=32}. The power goes down by one: {m:x^(k-1)=2^4=16}.</li>
@@ -371,7 +371,7 @@
       <div class="solution"><p>{m:5*2^4=5*16=80}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">In the step for the {m:n}th derivative of {m:x*e^x}, which is the correct first line?</p>
+      <p class="qtext">In the step for the {m:n}th derivative of {m:xe^x}, which is the correct first line?</p>
       <ul class="options">
         <li data-correct>{m:frac(d^(k+1) y, dx^(k+1))=frac(d, dx)((x+k)e^x)}</li>
         <li data-why="(x + k + 1)e^x is the answer you want, the target. The step must reach it, not start from it.">{m:frac(d^(k+1) y, dx^(k+1))=(x+k+1)e^x}</li>
@@ -382,7 +382,7 @@
     </div>
     <div class="q" data-answers="5" data-mode="value">
       <p class="qtext">{m:frac(d, dx)((x+4)e^x)=(x+c)e^x}. Find {m:c}. Type only the number.</p>
-      <ol class="ladder"><li>Product rule: {m:1*e^x+(x+4)e^x}.</li><li>Collect the terms in front of {m:e^x}.</li></ol>
+      <ol class="ladder"><li>Product rule: {m:1e^x+(x+4)e^x}.</li><li>Collect the terms in front of {m:e^x}.</li></ol>
       <ul class="wrong">
         <li data-if="1">That is the derivative of {m:x+4} only. The product rule also keeps {m:(x+4)} times the derivative of {m:e^x}, which is {m:(x+4)e^x}.</li>
         <li data-if="4">That has not used the product rule. The derivative of {m:x+4} is 1, and it adds to the 4.</li>
@@ -418,7 +418,7 @@
       <div class="solution"><p>{m:2^6=64}.</p></div>
     </div>
     <div class="q" data-answers="6" data-mode="value">
-      <p class="qtext">Work out {m:(-1)^(k-1)*(-k)} when {m:k=6}. Type only the number.</p>
+      <p class="qtext">Work out {m:(-1)^(k-1)(-k)} when {m:k=6}. Type only the number.</p>
       <ol class="ladder"><li>{m:(-1)^5=-1}.</li><li>Multiply {m:-1} by {m:-6}.</li></ol>
       <ul class="wrong">
         <li data-if="-6">That has lost a sign. {m:(-1)^5=-1} and {m:-6} are both negative, so the product is positive.</li>
@@ -426,29 +426,29 @@
       <div class="solution"><p>{m:(-1)^5*(-6)=(-1)*(-6)=6}, which is {m:(-1)^6*6}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which is the correct basis for {m:frac(d^n y, dx^n)=(x+n)e^x} with {m:y=x*e^x}?</p>
+      <p class="qtext">Which is the correct basis for {m:frac(d^n y, dx^n)=(x+n)e^x} with {m:y=xe^x}?</p>
       <ul class="options">
-        <li data-correct>{m:n=1}: the product rule gives {m:e^x+x*e^x=(x+1)e^x}, which is the formula with {m:n=1}</li>
+        <li data-correct>{m:n=1}: the product rule gives {m:e^x+xe^x=(x+1)e^x}, which is the formula with {m:n=1}</li>
         <li data-why="The derivative of x e^x needs the product rule. e^x alone leaves out the term x e^x.">{m:n=1}: the derivative is {m:e^x}, which is {m:(x+1)e^x}</li>
         <li data-why="The basis checks the first case, n = 1, by differentiating once. Assuming the formula for k is the second part of the proof, not the basis.">Assume that {m:frac(d^k y, dx^k)=(x+k)e^x}</li>
       </ul>
-      <ol class="ladder"><li>The basis differentiates once.</li><li>Use the product rule for {m:x*e^x}.</li></ol>
-      <div class="solution"><p>{m:frac(d, dx)(x*e^x)=1*e^x+x*e^x=(x+1)e^x}, which matches {m:(x+n)e^x} when {m:n=1}.</p></div>
+      <ol class="ladder"><li>The basis differentiates once.</li><li>Use the product rule for {m:xe^x}.</li></ol>
+      <div class="solution"><p>{m:frac(d, dx)(xe^x)=1e^x+xe^x=(x+1)e^x}, which matches {m:(x+n)e^x} when {m:n=1}.</p></div>
     </div>
   </div>
 </section>
 <section>
   <div class="wrap narrow">
     <h2>4. Inequalities with sums and {m:(1+x)^n}</h2>
-    <p>Two more kinds of inequality come up. In the first, a power of a bracket is compared with a straight line, as in {m:(1+x)^n>=1+n*x}. In the second, a sum is shown to be never more than a simple expression, as in {m:sum(r=1, n)frac(1, r^2)<=2-frac(1, n)}.</p>
+    <p>Two more kinds of inequality come up. In the first, a power of a bracket is compared with a straight line, as in {m:(1+x)^n>=1+nx}. In the second, a sum is shown to be never more than a simple expression, as in {m:sum(r=1, n)frac(1, r^2)<=2-frac(1, n)}.</p>
     <p>For the bracket, the step multiplies the assumption by {m:(1+x)}. That is only safe if {m:1+x} is positive, so the condition {m:x>-1} is used there, and nowhere else. For the sum, the step adds the next term to the bound, and then shows that the result is at most the new bound. That means proving a small inequality in {m:k} alone, and the way to do it is to work out the difference between the two sides.</p>
     <div class="key">
       <p><b>Key idea:</b> multiplying an inequality by a positive bracket keeps the sign, and a bound for a sum is carried on by adding the next term and then proving one small inequality about {m:k}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: Bernoulli&rsquo;s inequality</h3>
-      <p>Prove by induction that {m:(1+x)^n>=1+n*x} for all positive whole numbers {m:n}, when {m:x>-1}.</p>
-      <ol class="steps"><li><b>Basis.</b> When {m:n=1} the left side is {m:1+x} and the right side is {m:1+x}. They are equal, so the inequality holds (with equality).</li><li><b>Assumption.</b> Assume that {m:(1+x)^k>=1+k*x} for some positive whole number {m:k}.</li><li><b>Step.</b> {m:(1+x)^(k+1)=(1+x)(1+x)^k}. Since {m:x>-1}, {m:1+x} is positive, so multiplying the assumption by {m:(1+x)} keeps the sign: {m:(1+x)(1+x)^k>=(1+x)(1+k*x)=1+(k+1)x+k*x^2}. Now {m:k*x^2>=0}, so {m:1+(k+1)x+k*x^2>=1+(k+1)x}. The chain {m:(1+x)^(k+1)>=1+(k+1)x+k*x^2>=1+(k+1)x} proves the target.</li><li><b>Conclusion.</b> The result is true for {m:n=1}, and if it is true for {m:n=k} then it is true for {m:n=k+1}. So it is true for all positive whole numbers {m:n}, by induction.</li></ol>
+      <p>Prove by induction that {m:(1+x)^n>=1+nx} for all positive whole numbers {m:n}, when {m:x>-1}.</p>
+      <ol class="steps"><li><b>Basis.</b> When {m:n=1} the left side is {m:1+x} and the right side is {m:1+x}. They are equal, so the inequality holds (with equality).</li><li><b>Assumption.</b> Assume that {m:(1+x)^k>=1+kx} for some positive whole number {m:k}.</li><li><b>Step.</b> {m:(1+x)^(k+1)=(1+x)(1+x)^k}. Since {m:x>-1}, {m:1+x} is positive, so multiplying the assumption by {m:(1+x)} keeps the sign: {m:(1+x)(1+x)^k>=(1+x)(1+kx)=1+(k+1)x+kx^2}. Now {m:kx^2>=0}, so {m:1+(k+1)x+kx^2>=1+(k+1)x}. The chain {m:(1+x)^(k+1)>=1+(k+1)x+kx^2>=1+(k+1)x} proves the target.</li><li><b>Conclusion.</b> The result is true for {m:n=1}, and if it is true for {m:n=k} then it is true for {m:n=k+1}. So it is true for all positive whole numbers {m:n}, by induction.</li></ol>
     </div>
     <div class="worked">
       <h3>Worked example: a bound for a sum</h3>
@@ -459,7 +459,7 @@
       <h3>Now you finish it</h3>
       <p>The result is {m:3^n>=1+2n}, which is Bernoulli&rsquo;s inequality with {m:x=2}. Check the step with numbers, taking {m:k=3}.</p>
       <ol class="steps"><li>The assumption says {m:3^3=}<span class="blank" data-answers="27">___</span> is at least {m:1+2*3=}<span class="blank" data-answers="7">___</span>.</li><li>Multiply both sides by 3: {m:3^4=}<span class="blank" data-answers="81">___</span> is at least {m:3*7=}<span class="blank" data-answers="21">___</span>.</li><li>The target is that {m:3^4} is at least {m:1+2*4=}<span class="blank" data-answers="9">___</span>, and {m:21>=9}.</li></ol>
-      <details class="check-line"><summary>Check my answer</summary><p>{m:3^3=27}, {m:1+2*3=7}, {m:3^4=81}, {m:3*7=21} and {m:1+2*4=9}. In general {m:3*(1+2k)=3+6k>=1+2(k+1)=2k+3}, because {m:4k>=0}.</p></details>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:3^3=27}, {m:1+2*3=7}, {m:3^4=81}, {m:3*7=21} and {m:1+2*4=9}. In general {m:3(1+2k)=3+6k>=1+2(k+1)=2k+3}, because {m:4k>=0}.</p></details>
     </div>
   </div>
 </section>
@@ -467,28 +467,28 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: inequalities with sums and {m:(1+x)^n}</h2>
     <div class="q" data-answers="54" data-mode="value">
-      <p class="qtext">Work out {m:(1+x)^n-(1+n*x)} when {m:x=3} and {m:n=3}. Type only the number.</p>
+      <p class="qtext">Work out {m:(1+x)^n-(1+nx)} when {m:x=3} and {m:n=3}. Type only the number.</p>
       <ol class="ladder"><li>{m:(1+3)^3=64}.</li><li>{m:1+3*3=10}.</li></ol>
       <ul class="wrong">
-        <li data-if="64">That is {m:(1+x)^n=64} only. The question takes {m:1+n*x=10} away.</li>
-        <li data-if="10">That is {m:1+n*x} only. The question takes it away from {m:(1+x)^n=64}.</li>
+        <li data-if="64">That is {m:(1+x)^n=64} only. The question takes {m:1+nx=10} away.</li>
+        <li data-if="10">That is {m:1+nx} only. The question takes it away from {m:(1+x)^n=64}.</li>
       </ul>
       <div class="solution"><p>{m:64-10=54}.</p></div>
     </div>
     <div class="q" data-answers="5" data-mode="value">
-      <p class="qtext">{m:(1+x)(1+k*x)=1+(k+1)x+c*x^2}. Work out {m:c} when {m:k=5}. Type only the number.</p>
-      <ol class="ladder"><li>The {m:x^2} term comes from {m:x*k*x}.</li><li>It is {m:k*x^2}.</li></ol>
+      <p class="qtext">{m:(1+x)(1+kx)=1+(k+1)x+cx^2}. Work out {m:c} when {m:k=5}. Type only the number.</p>
+      <ol class="ladder"><li>The {m:x^2} term comes from {m:xkx}.</li><li>It is {m:kx^2}.</li></ol>
       <ul class="wrong">
-        <li data-if="6">That is {m:k+1}, the coefficient of {m:x}. The {m:x^2} term is {m:x*(k*x)=k*x^2}.</li>
-        <li data-if="1">That is the {m:x} from the first bracket only. It multiplies {m:k*x} from the second bracket.</li>
+        <li data-if="6">That is {m:k+1}, the coefficient of {m:x}. The {m:x^2} term is {m:x(kx)=kx^2}.</li>
+        <li data-if="1">That is the {m:x} from the first bracket only. It multiplies {m:kx} from the second bracket.</li>
       </ul>
       <div class="solution"><p>{m:(1+x)(1+5x)=1+5x+x+5x^2=1+6x+5x^2}, so {m:c=5}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">In the proof of {m:(1+x)^n>=1+n*x}, where is the condition {m:x>-1} used?</p>
+      <p class="qtext">In the proof of {m:(1+x)^n>=1+nx}, where is the condition {m:x>-1} used?</p>
       <ul class="options">
         <li data-correct>To multiply the assumption by {m:(1+x)} without turning the sign round, because {m:1+x>0}</li>
-        <li data-why="k x squared is not negative for any x, because x squared is not negative. The condition is used earlier, when multiplying.">To show that {m:k*x^2>=0}</li>
+        <li data-why="k x squared is not negative for any x, because x squared is not negative. The condition is used earlier, when multiplying.">To show that {m:kx^2>=0}</li>
         <li data-why="At n = 1 the two sides are equal for every x, so the basis needs no condition.">In the basis, to make the two sides equal</li>
       </ul>
       <ol class="ladder"><li>What happens to an inequality when you multiply by a negative number?</li><li>Which step multiplies by {m:(1+x)}?</li></ol>
@@ -679,7 +679,7 @@
     <div class="worked">
       <h3>Worked example: a full proof that starts at 7</h3>
       <p>Prove by induction that {m:n!>3^n} for all whole numbers {m:n>=7}.</p>
-      <ol class="steps"><li><b>Basis.</b> When {m:n=7} the left side is {m:7! =5040} and the right side is {m:3^7=2187}. So {m:5040>2187} is true.</li><li><b>Assumption.</b> Assume that {m:k!>3^k} for some whole number {m:k>=7}.</li><li><b>Step.</b> {m:(k+1)! =(k+1)*k!}, and the assumption gives {m:(k+1)*k!>(k+1)*3^k}. Since {m:k>=7}, {m:k+1>=8>3}, so {m:(k+1)*3^k>3*3^k=3^(k+1)}. So {m:(k+1)!>(k+1)3^k} and {m:(k+1)3^k>3^(k+1)}, which proves the target.</li><li><b>Conclusion.</b> The result is true for {m:n=7}, and if it is true for {m:n=k} (with {m:k>=7}) then it is true for {m:n=k+1}. So it is true for all whole numbers {m:n>=7}, by induction.</li></ol>
+      <ol class="steps"><li><b>Basis.</b> When {m:n=7} the left side is {m:7! =5040} and the right side is {m:3^7=2187}. So {m:5040>2187} is true.</li><li><b>Assumption.</b> Assume that {m:k!>3^k} for some whole number {m:k>=7}.</li><li><b>Step.</b> {m:(k+1)! =(k+1)k!}, and the assumption gives {m:(k+1)k!>(k+1)*3^k}. Since {m:k>=7}, {m:k+1>=8>3}, so {m:(k+1)*3^k>3*3^k=3^(k+1)}. So {m:(k+1)!>(k+1)3^k} and {m:(k+1)3^k>3^(k+1)}, which proves the target.</li><li><b>Conclusion.</b> The result is true for {m:n=7}, and if it is true for {m:n=k} (with {m:k>=7}) then it is true for {m:n=k+1}. So it is true for all whole numbers {m:n>=7}, by induction.</li></ol>
     </div>
     <div class="worked">
       <h3>Worked example: a proof that breaks</h3>
@@ -764,14 +764,14 @@
       <div class="solution"><p>{m:k=1}: {m:2>=9} false. {m:k=2}: {m:8>=16} false. {m:k=3}: {m:18>=25} false. {m:k=4}: {m:32>=36} false. {m:k=5}: {m:50>=49} true.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">A student writes: &ldquo;{m:k!>3^k} and {m:k+1>3}, so multiplying, {m:(k+1)*k!>3*3^k}.&rdquo; Is this allowed?</p>
+      <p class="qtext">A student writes: &ldquo;{m:k!>3^k} and {m:k+1>3}, so multiplying, {m:(k+1)k!>3*3^k}.&rdquo; Is this allowed?</p>
       <ul class="options">
         <li data-correct>Yes: you may multiply two inequalities between positive numbers, here {m:k+1>3} and {m:k!>3^k}</li>
         <li data-why="Multiplying two inequalities of positive numbers is allowed. What is not allowed is subtracting them, or multiplying by a negative number.">No: inequalities can never be multiplied</li>
         <li data-why="3^k and k! are positive, so the multiplication is fine. The sign of an inequality only turns round when you multiply by a negative number.">No: the sign must be turned round</li>
       </ul>
       <ol class="ladder"><li>Are all four numbers positive?</li><li>Multiplying {m:a>b>0} and {m:c>d>0} gives {m:ac>bd}.</li></ol>
-      <div class="solution"><p>{m:k+1>3>0} and {m:k!>3^k>0}, so {m:(k+1)*k!>3*3^k}. This is allowed.</p></div>
+      <div class="solution"><p>{m:k+1>3>0} and {m:k!>3^k>0}, so {m:(k+1)k!>3*3^k}. This is allowed.</p></div>
     </div>
     <div class="q" data-answers="7" data-mode="value">
       <p class="qtext">For how many whole numbers {m:n} from 1 to 10 is {m:2^n>n^2} true? Type only the number.</p>
@@ -825,8 +825,8 @@
     </div>
     <div class="worked">
       <h3>Worked example: the unknown in a derivative</h3>
-      <p>{m:y=e^(a*x)}, where {m:a>0}, has third derivative {m:27e^(a*x)}. Find {m:a}.</p>
-      <ol class="steps"><li>The {m:n}th derivative of {m:e^(a*x)} is {m:a^n*e^(a*x)}, as lesson 3 shows for {m:a=2}.</li><li>For {m:n=3} this is {m:a^3*e^(a*x)}, so {m:a^3=27}.</li></ol>
+      <p>{m:y=e^(ax)}, where {m:a>0}, has third derivative {m:27e^(ax)}. Find {m:a}.</p>
+      <ol class="steps"><li>The {m:n}th derivative of {m:e^(ax)} is {m:a^n*e^(ax)}, as lesson 3 shows for {m:a=2}.</li><li>For {m:n=3} this is {m:a^3*e^(ax)}, so {m:a^3=27}.</li></ol>
       <p>So {m:a=3}.</p>
     </div>
   </div>
@@ -845,8 +845,8 @@
       <div class="solution"><p>{m:2^9=512<729=9^3}, so {m:n=9} fails. {m:2^10=1024>1000=10^3}, so {m:N=10}.</p></div>
     </div>
     <div class="q" data-answers="2" data-mode="value">
-      <p class="qtext">{m:y=e^(a*x)} with {m:a>0} has 5th derivative {m:32e^(a*x)}. Find {m:a}. Type only the number.</p>
-      <ol class="ladder"><li>The 5th derivative is {m:a^5*e^(a*x)}.</li><li>So {m:a^5=32}.</li></ol>
+      <p class="qtext">{m:y=e^(ax)} with {m:a>0} has 5th derivative {m:32e^(ax)}. Find {m:a}. Type only the number.</p>
+      <ol class="ladder"><li>The 5th derivative is {m:a^5*e^(ax)}.</li><li>So {m:a^5=32}.</li></ol>
       <ul class="wrong">
         <li data-if="6.4">That is {m:frac(32, 5)}. The power is {m:a^5}, so find the number whose fifth power is 32.</li>
       </ul>
@@ -919,7 +919,7 @@
       <ul class="options">
         <li data-correct>{m:(k+1)*2^k} is not equal to {m:2^(k+1)}. It is greater than {m:2*2^k=2^(k+1)}, because {m:k+1>2}</li>
         <li data-why="Try k = 4: 5 times 16 is 80, but 2^5 is 32. They are not equal.">Nothing: it is correct</li>
-        <li data-why="(k+1)! = (k+1) k! is correct, and k! greater than 2^k is the assumption. The error is the equals sign at the end.">{m:(k+1)!} is not {m:(k+1)*k!}</li>
+        <li data-why="(k+1)! = (k+1) k! is correct, and k! greater than 2^k is the assumption. The error is the equals sign at the end.">{m:(k+1)!} is not {m:(k+1)k!}</li>
       </ul>
       <ol class="ladder"><li>Test with {m:k=4}.</li><li>Compare {m:(k+1)} with 2.</li></ol>
       <div class="solution"><p>With {m:k=4}: {m:5*16=80} and {m:2^5=32}. The chain needs {m:>} in place of {m:=}.</p></div>
@@ -929,7 +929,7 @@
       <ul class="options">
         <li data-correct>The term is {m:r*r!}, so with {m:r=k+1} the next term is {m:(k+1)(k+1)!}</li>
         <li data-why="The term is r times r factorial, not r factorial. Put r = k + 1 in the whole of it.">Nothing: the terms are the factorials</li>
-        <li data-why="The next term has r = k + 1 in both places. With k, it would be the term already in the sum.">The next term is {m:k*(k+1)!}</li>
+        <li data-why="The next term has r = k + 1 in both places. With k, it would be the term already in the sum.">The next term is {m:k(k+1)!}</li>
       </ul>
       <ol class="ladder"><li>What is the {m:r}th term?</li><li>Put {m:r=k+1}.</li></ol>
       <div class="solution"><p>The {m:r}th term is {m:r*r!}. With {m:r=k+1}, it is {m:(k+1)(k+1)!}.</p></div>
@@ -937,12 +937,12 @@
     <div class="q" data-type="mc">
       <p class="qtext"><b>Eli says:</b> &ldquo;{m:frac(d, dx)((x+k)e^x)=e^x}, since the derivative of {m:x+k} is 1.&rdquo; What went wrong?</p>
       <ul class="options">
-        <li data-correct>He forgot the product rule. The derivative is {m:1*e^x+(x+k)e^x=(x+k+1)e^x}</li>
+        <li data-correct>He forgot the product rule. The derivative is {m:1e^x+(x+k)e^x=(x+k+1)e^x}</li>
         <li data-why="The derivative of x + k is 1, which is correct. The problem is that e^x is also differentiated, and the product rule keeps both parts.">The derivative of {m:x+k} is not 1</li>
         <li data-why="The derivative of e^x is e^x, not 0, and it multiplies (x + k) in the product rule.">The derivative of {m:e^x} is 0</li>
       </ul>
       <ol class="ladder"><li>The expression is a product of two functions.</li><li>Which rule differentiates a product?</li></ol>
-      <div class="solution"><p>Product rule: {m:frac(d, dx)(u*v)=u*frac(dv, dx)+v*frac(du, dx)}, with {m:u=x+k} and {m:v=e^x}.</p></div>
+      <div class="solution"><p>Product rule: {m:frac(d, dx)(uv)=u*frac(dv, dx)+v*frac(du, dx)}, with {m:u=x+k} and {m:v=e^x}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Fay says:</b> &ldquo;{m:u_n=2*3^(n-1)-1} is correct for {m:n=1, 2, 3, 4}, so it is proved.&rdquo; What went wrong?</p>
@@ -955,7 +955,7 @@
       <div class="solution"><p>The cases are the basis and some examples. Only the step shows that each case makes the next one true.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Gus says:</b> &ldquo;{m:(1+x)^k>=1+k*x}, so multiplying both sides by {m:(1+x)}, the sign stays, for any {m:x}.&rdquo; What went wrong?</p>
+      <p class="qtext"><b>Gus says:</b> &ldquo;{m:(1+x)^k>=1+kx}, so multiplying both sides by {m:(1+x)}, the sign stays, for any {m:x}.&rdquo; What went wrong?</p>
       <ul class="options">
         <li data-correct>Multiplying keeps the sign only if {m:1+x} is positive, that is {m:x>-1}. If {m:1+x} is negative, the sign turns round</li>
         <li data-why="Multiplying by a positive number keeps the sign. The problem is that 1 + x can be negative if x is less than -1.">Nothing: multiplying never changes the sign</li>
@@ -1028,7 +1028,7 @@
       <ul class="options">
         <li data-correct>{m:n!>2^n}, which is false for {m:n=1, 2, 3}</li>
         <li data-why="This sum is true from n = 1: 1 times 1! is 1, and 2! - 1 is 1. The basis is n = 1.">{m:sum(r=1, n)r*r! =(n+1)!-1}</li>
-        <li data-why="The derivative of x^n is n x^(n-1) for every positive whole number n, starting at 1.">{m:frac(d, dx)(x^n)=n*x^(n-1)}</li>
+        <li data-why="The derivative of x^n is n x^(n-1) for every positive whole number n, starting at 1.">{m:frac(d, dx)(x^n)=nx^(n-1)}</li>
       </ul>
       <ol class="ladder"><li>Test {m:n=1} in each.</li><li>Which is false there?</li></ol>
       <div class="solution"><p>At {m:n=1}: {m:1! =1} and {m:2^1=2}, and {m:1>2} is false, so the factorial inequality cannot start at 1. The other two are true from {m:n=1}.</p></div>
@@ -1054,10 +1054,10 @@
     </div>
     <div class="q" data-answers="10" data-mode="value">
       <p class="qtext">Work out {m:frac((k+1)!, k!)} when {m:k=9}. Type only the number.</p>
-      <ol class="ladder"><li>{m:(k+1)! =(k+1)*k!}.</li><li>Cancel {m:k!}.</li></ol>
+      <ol class="ladder"><li>{m:(k+1)! =(k+1)k!}.</li><li>Cancel {m:k!}.</li></ol>
       <ul class="wrong">
         <li data-if="9">That is {m:k}. The quotient is {m:k+1=10}.</li>
-        <li data-if="1">That cancels everything. {m:(k+1)! =(k+1)*k!}, so one factor, {m:k+1}, is left.</li>
+        <li data-if="1">That cancels everything. {m:(k+1)! =(k+1)k!}, so one factor, {m:k+1}, is left.</li>
       </ul>
       <div class="solution"><p>{m:frac(10!, 9!)=10}.</p></div>
     </div>
@@ -1116,7 +1116,7 @@
       <div class="solution"><p>When {m:n=1} the left side is {m:(1+1)*1! =2} and the right side is {m:1*2! =2}, so the result is true for {m:n=1}. Assume that {m:sum(r=1, k)(r^2+1)r! =k(k+1)!} for some positive whole number {m:k}. Then {m:sum(r=1, k+1)(r^2+1)r! =k(k+1)!+((k+1)^2+1)(k+1)! =(k+1)!(k+(k+1)^2+1)=(k+1)!(k^2+3k+2)=(k+1)!(k+1)(k+2)=(k+1)(k+2)!}. This is {m:n(n+1)!} with {m:n=k+1}. So the result is true for {m:n=1}, and if it is true for {m:n=k} then it is true for {m:n=k+1}. By induction it is true for all positive whole numbers {m:n}.</p><ul class="markscheme"><li><b>B1</b> for showing it is true for {m:n=1}, with both sides worked out</li><li><b>M1</b> for adding the {m:(k+1)}th term, {m:((k+1)^2+1)(k+1)!}, to the assumed formula</li><li><b>M1</b> for taking out the factor {m:(k+1)!}</li><li><b>A1</b> for {m:(k+1)!(k+1)(k+2)=(k+1)(k+2)!}</li><li><b>A1</b> for a correct conclusion that covers the basis, the step and all positive whole numbers</li></ul></div>
     </div>
     <div class="q" data-answers="12" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(a)</b> [2 marks] {m:y=x*e^(2x)} has {m:n}th derivative {m:2^(n-1)(2x+n)e^(2x)}. Work out {m:2^(n-1)(2x+n)} when {m:x=0} and {m:n=3}. Type only the number.</p>
+      <p class="qtext"><b>(a)</b> [2 marks] {m:y=xe^(2x)} has {m:n}th derivative {m:2^(n-1)(2x+n)e^(2x)}. Work out {m:2^(n-1)(2x+n)} when {m:x=0} and {m:n=3}. Type only the number.</p>
       <ol class="ladder"><li>{m:2^(n-1)=2^2=4}.</li><li>{m:2x+n=3}.</li></ol>
       <ul class="wrong">
         <li data-if="3">That is {m:2x+n=3} only. The factor {m:2^(n-1)=4} multiplies it.</li>
@@ -1125,9 +1125,9 @@
       <div class="solution"><p>{m:2^2*(0+3)=4*3=12}.</p><ul class="markscheme"><li><b>M1</b> for {m:2^2=4} and {m:2x+n=3}</li><li><b>A1</b> for 12</li></ul></div>
     </div>
     <div class="q" data-type="show" data-marks="5">
-      <p class="qtext">[5 marks] <b>(b)</b> Prove by induction that the {m:n}th derivative of {m:y=x*e^(2x)} is {m:2^(n-1)(2x+n)e^(2x)}, for all positive whole numbers {m:n}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>For {m:n=1}, use the product rule on {m:x*e^(2x)}.</li><li>In the step, differentiate {m:2^(k-1)(2x+k)e^(2x)} with the product rule.</li><li>Take out the common factor {m:2^(k-1)*2}.</li></ol>
-      <div class="solution"><p>When {m:n=1} the product rule gives {m:frac(dy, dx)=e^(2x)+2x*e^(2x)=(2x+1)e^(2x)}, which is {m:2^0(2x+1)e^(2x)}, so the result is true for {m:n=1}. Assume that the {m:k}th derivative is {m:2^(k-1)(2x+k)e^(2x)} for some positive whole number {m:k}. Differentiate it with the product rule: {m:2^(k-1)(2e^(2x)+2(2x+k)e^(2x))=2^(k-1)*2(1+2x+k)e^(2x)=2^k(2x+k+1)e^(2x)}. This is the formula with {m:n=k+1}, because {m:2^((k+1)-1)(2x+(k+1))e^(2x)=2^k(2x+k+1)e^(2x)}. So the result is true for {m:n=1}, and if it is true for {m:n=k} then it is true for {m:n=k+1}. By induction it is true for all positive whole numbers {m:n}.</p><ul class="markscheme"><li><b>B1</b> for showing it is true for {m:n=1}</li><li><b>M1</b> for differentiating the assumed {m:k}th derivative with the product rule</li><li><b>A1</b> for {m:2^(k-1)(2e^(2x)+2(2x+k)e^(2x))}</li><li><b>A1</b> for {m:2^k(2x+k+1)e^(2x)}, matched with the formula for {m:n=k+1}</li><li><b>A1</b> for a correct conclusion that covers the basis, the step and all positive whole numbers</li></ul></div>
+      <p class="qtext">[5 marks] <b>(b)</b> Prove by induction that the {m:n}th derivative of {m:y=xe^(2x)} is {m:2^(n-1)(2x+n)e^(2x)}, for all positive whole numbers {m:n}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>For {m:n=1}, use the product rule on {m:xe^(2x)}.</li><li>In the step, differentiate {m:2^(k-1)(2x+k)e^(2x)} with the product rule.</li><li>Take out the common factor {m:2^(k-1)*2}.</li></ol>
+      <div class="solution"><p>When {m:n=1} the product rule gives {m:frac(dy, dx)=e^(2x)+2xe^(2x)=(2x+1)e^(2x)}, which is {m:2^0(2x+1)e^(2x)}, so the result is true for {m:n=1}. Assume that the {m:k}th derivative is {m:2^(k-1)(2x+k)e^(2x)} for some positive whole number {m:k}. Differentiate it with the product rule: {m:2^(k-1)(2e^(2x)+2(2x+k)e^(2x))=2^(k-1)*2(1+2x+k)e^(2x)=2^k(2x+k+1)e^(2x)}. This is the formula with {m:n=k+1}, because {m:2^((k+1)-1)(2x+(k+1))e^(2x)=2^k(2x+k+1)e^(2x)}. So the result is true for {m:n=1}, and if it is true for {m:n=k} then it is true for {m:n=k+1}. By induction it is true for all positive whole numbers {m:n}.</p><ul class="markscheme"><li><b>B1</b> for showing it is true for {m:n=1}</li><li><b>M1</b> for differentiating the assumed {m:k}th derivative with the product rule</li><li><b>A1</b> for {m:2^(k-1)(2e^(2x)+2(2x+k)e^(2x))}</li><li><b>A1</b> for {m:2^k(2x+k+1)e^(2x)}, matched with the formula for {m:n=k+1}</li><li><b>A1</b> for a correct conclusion that covers the basis, the step and all positive whole numbers</li></ul></div>
     </div>
     <div class="q" data-answers="17" data-mode="value" data-marks="1">
       <p class="qtext"><b>(a)</b> [1 mark] Work out {m:3^n-n^3} when {m:n=4}. Type only the number.</p>
@@ -1175,8 +1175,8 @@
     <ul class="tick">
       <li><b>Why an induction can start at any whole number.</b> The chain of cases only needs a first case that is true and a step that works from there. Starting at 5 gives a chain {m:P(5), P(6), P(7), "..."}, and every member is reached. The cases before 5 are not part of the claim.</li>
       <li><b>Why the step for an inequality is written as a chain.</b> Each sign in {m:2^(k+1)=2*2^k>2k^2>(k+1)^2} is a statement you can check on its own, and {m:>} passes along the chain: if {m:a>b} and {m:b>c} then {m:a>c}. That is why the proof is read from left to right.</li>
-      <li><b>Why you may multiply inequalities, but not subtract them.</b> If {m:a>b>0} and {m:c>d>0} then {m:a*c>b*c>b*d}, using positive numbers each time. For subtraction there is no such argument, and {m:5>1} with {m:4>0} gives {m:1>1}, which is false.</li>
-      <li><b>Why {m:(k+1)!} is written as {m:(k+1)*k!}.</b> {m:(k+1)!} is the product of all whole numbers down to 1, and {m:k!} is all of them except the first factor {m:k+1}. Writing it this way brings the assumption into view.</li>
+      <li><b>Why you may multiply inequalities, but not subtract them.</b> If {m:a>b>0} and {m:c>d>0} then {m:ac>bc>bd}, using positive numbers each time. For subtraction there is no such argument, and {m:5>1} with {m:4>0} gives {m:1>1}, which is false.</li>
+      <li><b>Why {m:(k+1)!} is written as {m:(k+1)k!}.</b> {m:(k+1)!} is the product of all whole numbers down to 1, and {m:k!} is all of them except the first factor {m:k+1}. Writing it this way brings the assumption into view.</li>
       <li><b>Why the derivative step differentiates the assumption.</b> The {m:(k+1)}th derivative of a function is the derivative of its {m:k}th. So differentiating the assumed formula once is the whole step.</li>
       <li><b>Why Bernoulli&rsquo;s inequality needs {m:x>-1}.</b> The step multiplies by {m:1+x}. If {m:1+x} were negative the sign would turn round and the chain would break.</li>
       <li><b>Why a conjecture needs a proof.</b> {m:n^2+n+41} is prime for {m:n=1} to {m:39} and not for {m:n=40}. A pattern in the first few cases can break later. Only a proof covers every {m:n}.</li>
@@ -1202,7 +1202,7 @@
     <ul class="checklist" data-checklist="induction-further">
       <li><label><input type="checkbox"> choose the starting value of an inductive proof, and write it in the basis and the conclusion</label></li>
       <li><label><input type="checkbox"> prove an inequality with powers or factorials, using a chain of signs in the step</label></li>
-      <li><label><input type="checkbox"> prove a result about a sum with factorials, writing {m:(k+1)!} as {m:(k+1)*k!}</label></li>
+      <li><label><input type="checkbox"> prove a result about a sum with factorials, writing {m:(k+1)!} as {m:(k+1)k!}</label></li>
       <li><label><input type="checkbox"> prove a formula for an {m:n}th derivative by differentiating the assumption</label></li>
       <li><label><input type="checkbox"> prove Bernoulli&rsquo;s inequality, and say where {m:x>-1} is needed</label></li>
       <li><label><input type="checkbox"> work out the first few cases, conjecture a formula, and then prove it</label></li>

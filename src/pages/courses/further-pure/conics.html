@@ -63,9 +63,9 @@
     <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
     <div class="q" data-answers="-2" data-mode="value">
       <p class="qtext">Expand {m:(x-2)(y+3)}. What is the coefficient of {m:y}? Type only the number.</p>
-      <ol class="ladder"><li>Multiply each term in the first bracket by each term in the second.</li><li>The terms with {m:y} come from {m:x*y} and {m:-2*y}.</li></ol>
+      <ol class="ladder"><li>Multiply each term in the first bracket by each term in the second.</li><li>The terms with {m:y} come from {m:xy} and {m:-2y}.</li></ol>
       <ul class="wrong">
-        <li data-if="2">The sign is lost. The term is {m:-2*y=-2y}, so the coefficient of {m:y} is {m:-2}, not 2. The whole expansion is {m:x y+3x-2y-6}.</li>
+        <li data-if="2">The sign is lost. The term is {m:-2y}, so the coefficient of {m:y} is {m:-2}, not 2. The whole expansion is {m:x y+3x-2y-6}.</li>
       </ul>
       <div class="solution"><p>{m:(x-2)(y+3)=x y+3x-2y-6}, so the coefficient of {m:y} is {m:-2}.</p></div>
     </div>
@@ -310,7 +310,7 @@
       <p>Show that the point {m:(a t^2, 2a t)} is on the parabola {m:y^2=4a x} for every value of {m:t}.</p>
       <ol class="steps">
         <li>The left side is {m:y^2=(2a t)^2=4a^2 t^2}.</li>
-        <li>The right side is {m:4a x=4a*a t^2=4a^2 t^2}.</li>
+        <li>The right side is {m:4a x=4aa t^2=4a^2 t^2}.</li>
         <li>The two sides are equal for every {m:t}, so every point of this form is on the parabola.</li>
       </ol>
     </div>
@@ -729,7 +729,7 @@
       <p>Find the image of {m:x y=4} under the stretch {m:mat(2, 0; 0, 3)}.</p>
       <ol class="steps">
         <li>{m:x'=2x} and {m:y'=3y}, so {m:x=frac(x', 2)} and {m:y=frac(y', 3)}.</li>
-        <li>Substitute: {m:frac(x', 2)*frac(y', 3)=4}, so {m:x' y'=24}.</li>
+        <li>Substitute: {m:frac(x', 2)frac(y', 3)=4}, so {m:x' y'=24}.</li>
         <li>The image is {m:x y=24}: still a rectangular hyperbola, with the same asymptotes, the axes.</li>
       </ol>
     </div>
@@ -913,7 +913,7 @@
       <p>Find the values of {m:k} for which {m:y=x+k} is a tangent to {m:x^2+4y^2=4}.</p>
       <ol class="steps">
         <li>Substitute: {m:x^2+4(x+k)^2=4}, so {m:5x^2+8k x+4k^2-4=0}.</li>
-        <li>The discriminant is {m:(8k)^2-4*5*(4k^2-4)=64k^2-80k^2+80=80-16k^2}.</li>
+        <li>The discriminant is {m:(8k)^2-4*5(4k^2-4)=64k^2-80k^2+80=80-16k^2}.</li>
         <li>For a tangent, {m:80-16k^2=0}, so {m:k^2=5} and {m:k=plusminus sqrt(5)}.</li>
       </ol>
     </div>
@@ -1044,7 +1044,7 @@
       <p class="qtext">[3 marks] The points {m:P(c t_1, frac(c, t_1))} and {m:Q(c t_2, frac(c, t_2))} are on the rectangular hyperbola {m:x y=c^2}, with {m:t_1} different from {m:t_2}. Show that the gradient of the chord {m:P Q} is {m:-frac(1, t_1 t_2)}. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>Combine {m:frac(c, t_2)-frac(c, t_1)} into one fraction.</li><li>The change in {m:x} is {m:c(t_2-t_1)}.</li></ol>
       <div class="solution">
-        <p>The change in {m:y} is {m:frac(c, t_2)-frac(c, t_1)=frac(c(t_1-t_2), t_1 t_2)}. The change in {m:x} is {m:c(t_2-t_1)}. The gradient is {m:frac(c(t_1-t_2), t_1 t_2*c(t_2-t_1))=-frac(1, t_1 t_2)}, because {m:t_1-t_2=-(t_2-t_1)}.</p>
+        <p>The change in {m:y} is {m:frac(c, t_2)-frac(c, t_1)=frac(c(t_1-t_2), t_1 t_2)}. The change in {m:x} is {m:c(t_2-t_1)}. The gradient is {m:frac(c(t_1-t_2), t_1 t_2c(t_2-t_1))=-frac(1, t_1 t_2)}, because {m:t_1-t_2=-(t_2-t_1)}.</p>
         <ul class="markscheme"><li><b>M1</b> for the change in {m:y} over a common denominator, {m:frac(c(t_1-t_2), t_1 t_2)}</li><li><b>M1</b> for dividing by the change in {m:x}, {m:c(t_2-t_1)}</li><li><b>A1</b> for {m:t_1-t_2=-(t_2-t_1)} and the result {m:-frac(1, t_1 t_2)}</li></ul>
       </div>
     </div>

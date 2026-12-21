@@ -90,7 +90,7 @@ test('every typed number answer is worked out again from the question, and each 
   expectNumber('Work out {m:frac(7!, 5!)}', factorial(7) / factorial(5), [7 - 5, 7]);
   const gradientOfXTimesExponential = (x) => { const h = 1e-6; const f = (t) => t * Math.exp(t); return (f(x + h) - f(x - h)) / (2 * h); };
   assert.ok(near(Math.round(gradientOfXTimesExponential(0) * 1e6) / 1e6, 1));
-  expectNumber('{m:y=x*e^x}. Work out the value of', Math.round(gradientOfXTimesExponential(0)), [0 * Math.exp(0)]);
+  expectNumber('{m:y=xe^x}. Work out the value of', Math.round(gradientOfXTimesExponential(0)), [0 * Math.exp(0)]);
   expectNumber('Work out {m:2^6-6^2}.', 2 ** 6 - 6 ** 2, [2 * 6 - 6 ** 2]);
   expectNumber('Work out {m:(k+1)^2-(2k+1)} when {m:k=6}', (6 + 1) ** 2 - (2 * 6 + 1), [(6 + 1) ** 2]);
   // lesson 1
@@ -123,12 +123,12 @@ test('every typed number answer is worked out again from the question, and each 
   const fourthLn = lnDerivative(4);
   expectNumber('Work out the 4th derivative when {m:x=1}', fourthLn.c * 1 ** fourthLn.p, [-fourthLn.c, -factorial(4)]);
   expectNumber('in the 6th derivative', nthDerivative([1], 2, 6)[0], [2 * 6, 2 ** 5]);
-  expectNumber('Work out {m:(-1)^(k-1)*(-k)} when {m:k=6}', (-1) ** 5 * -6, [(-1) ** 5 * 6]);
+  expectNumber('Work out {m:(-1)^(k-1)(-k)} when {m:k=6}', (-1) ** 5 * -6, [(-1) ** 5 * 6]);
   // lesson 4
-  expectNumber('Work out {m:(1+x)^n-(1+n*x)} when', (1 + 3) ** 3 - (1 + 3 * 3), [(1 + 3) ** 3, 1 + 3 * 3]);
+  expectNumber('Work out {m:(1+x)^n-(1+nx)} when', (1 + 3) ** 3 - (1 + 3 * 3), [(1 + 3) ** 3, 1 + 3 * 3]);
   const productOfBrackets = (k) => { const first = [1, 1]; const second = [1, k]; const out = [0, 0, 0]; first.forEach((a, i) => second.forEach((b, j) => { out[i + j] += a * b; })); return out; };
   assert.deepEqual(productOfBrackets(5), [1, 6, 5]);
-  expectNumber('=1+(k+1)x+c*x^2}', productOfBrackets(5)[2], [productOfBrackets(5)[1], 1]);
+  expectNumber('=1+(k+1)x+cx^2}', productOfBrackets(5)[2], [productOfBrackets(5)[1], 1]);
   expectNumber('Work out the bound when {m:n=4}', 2 - 1 / 4, [1 / 4, 2 - 1 / 2]);
   expectNumber('Work out {m:frac(1, k)-frac(1, k+1)} when {m:k=3}', 1 / 3 - 1 / 4, [1 / (3 - 4)]);
   expectNumber('Work out {m:(1+x)^4} when', (1 + -0.5) ** 4, [(1 + -0.5) ** 3, 1 + -0.5]);
@@ -161,7 +161,7 @@ test('every typed number answer is worked out again from the question, and each 
   worksFrom(twoPowerBeatsCube, [9, 1]);
   expectNumber('{m:2^n>n^3} is true for {m:n=1}', smallestStart(twoPowerBeatsCube), [9, 1]);
   assert.equal(range(1, 8).filter((a) => a ** 5 === 32).length, 1);
-  expectNumber('5th derivative {m:32e^(a*x)}', range(1, 8).find((a) => a ** 5 === 32), [32 / 5]);
+  expectNumber('5th derivative {m:32e^(ax)}', range(1, 8).find((a) => a ** 5 === 32), [32 / 5]);
   const smallestUnknownInFactorialBound = range(0, 6).filter((a) => near(1 - 1 / factorial(1 + a), 1 / 2));
   assert.deepEqual(smallestUnknownInFactorialBound, [1]);
   const constantInPowerSum = 2 - sumTo(1, (r) => r * 2 ** r) + 2;
@@ -233,7 +233,7 @@ function formulaOptions(fragment, truth, formulas, big = false) {
 
 test('the formula options of the multiple-choice questions are true or false for every k, as the question says', () => {
   // (k+2)(k+1)! is (k+2)!, not the sum and not (k+3)!
-  formulaOptions('Which is equal to {m:(k+2)*(k+1)!}?', (k) => (k + 2n) * bigFactorial(Number(k) + 1), [(k) => bigFactorial(Number(k) + 2), (k) => bigFactorial(Number(k) + 2) + bigFactorial(Number(k) + 1), (k) => bigFactorial(Number(k) + 3)], true);
+  formulaOptions('Which is equal to {m:(k+2)(k+1)!}?', (k) => (k + 2n) * bigFactorial(Number(k) + 1), [(k) => bigFactorial(Number(k) + 2), (k) => bigFactorial(Number(k) + 2) + bigFactorial(Number(k) + 1), (k) => bigFactorial(Number(k) + 3)], true);
   // what is left of (k+1)! + (k+1)(k+1)! after taking out (k+1)!
   formulaOptions('has the common factor {m:(k+1)!}', (k) => k + 2, [(k) => 1 + (k + 1), (k) => k + 1, (k) => 1 * (k + 1)]);
   // the first line of the step for 2^(k+1)

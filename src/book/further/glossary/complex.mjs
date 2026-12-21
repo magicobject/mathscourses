@@ -70,7 +70,7 @@ export const GLOSSARY_ENTRIES = [
     def: 'The complex number with the same real part and the opposite imaginary part: the conjugate of a + bi is a \u2212 bi, written z* and said "z star". On the Argand diagram it is the mirror image of z in the real axis.',
     example: [
       'The conjugate of {m:2+7i} is {m:2-7i}.',
-      '{m:(2+7i)(2-7i)=4+49=53}, a real number: in general {m:z*z^("*")=a^2+b^2}.',
+      '{m:(2+7i)(2-7i)=4+49=53}, a real number: in general {m:zz^("*")=a^2+b^2}.',
     ],
     watch: 'Only the sign of the imaginary part changes. The conjugate of \u22122 + 5i is \u22122 \u2212 5i, not 2 \u2212 5i.',
     see: ['argand-diagram', 'conjugate-pair', 'complex-modulus'],
@@ -159,7 +159,7 @@ export const GLOSSARY_ENTRIES = [
     def: 'A quadratic factor with real coefficients that comes from a conjugate pair of non-real roots. The pair u + vi and u \u2212 vi gives the factor z\u00b2 \u2212 2uz + (u\u00b2 + v\u00b2).',
     example: [
       'The roots {m:5+3i} and {m:5-3i} give {m:z^2-10z+34}, because {m:2u=10} and {m:u^2+v^2=25+9=34}.',
-      'A pair of roots on the unit circle, {m:e^(i theta)} and {m:e^(-i theta)}, gives {m:z^2-2cos theta*z+1}.',
+      'A pair of roots on the unit circle, {m:e^(i theta)} and {m:e^(-i theta)}, gives {m:z^2-2cos theta z+1}.',
     ],
     see: ['conjugate-pair', 'real-coefficients'],
   },
@@ -184,7 +184,7 @@ export const GLOSSARY_ENTRIES = [
     def: 'The distance of the number from the origin on the Argand diagram, written |z|. For z = a + bi it is the square root of a\u00b2 + b\u00b2, and it is never negative.',
     example: [
       '{m:abs(8+15i)=sqrt(64+225)=17}.',
-      '{m:z*z^("*")=abs(z)^2}, and {m:abs(z^("*"))=abs(z)}, because a number and its conjugate are the same distance from the origin.',
+      '{m:zz^("*")=abs(z)^2}, and {m:abs(z^("*"))=abs(z)}, because a number and its conjugate are the same distance from the origin.',
     ],
     watch: 'Square b, not bi. The modulus of 8 + 15i is \u221a(8\u00b2 + 15\u00b2) = 17. Squaring 15i would give \u2212225 and a negative number under the root.',
     see: ['argand-diagram', 'complex-argument', 'distance-between-complex-numbers'],
@@ -471,7 +471,7 @@ export const GLOSSARY_ENTRIES = [
     term: 'Cube roots of unity',
     strand: 'fp-complex',
     def: 'The three solutions of z\u00b3 = 1: the number 1, and the conjugate pair \u03c9 = \u22121/2 + (\u221a3/2)i and \u03c9\u00b2 = \u22121/2 \u2212 (\u221a3/2)i. They satisfy \u03c9\u00b3 = 1, \u03c9\u00b2 = \u03c9* and 1 + \u03c9 + \u03c9\u00b2 = 0.',
-    example: 'Since {m:omega^3=1}, {m:omega^13=omega^12*omega=omega}. And {m:1+omega+omega^2=0}, so {m:omega^2+omega=-1}.',
+    example: 'Since {m:omega^3=1}, {m:omega^13=omega^12omega=omega}. And {m:1+omega+omega^2=0}, so {m:omega^2+omega=-1}.',
     see: ['roots-of-unity', 'conjugate-pair'],
   },
   {

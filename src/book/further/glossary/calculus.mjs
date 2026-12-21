@@ -305,7 +305,7 @@ export const GLOSSARY_ENTRIES = [
     term: 'Small increment (\u03b4x)',
     strand: 'fp-calculus',
     def: 'A small change in a variable, written with the Greek letter delta: \u03b4x is a small step in x. It is one symbol, not delta times x. When the steps shrink, a sum of slices with \u03b4x becomes an integral with dx.',
-    example: 'If {m:x} goes from 2 to 2.01, then {m:delta x=0.01}. For {m:y=x^2}, {m:delta y=4.0401-4=0.0401}, close to {m:2x*delta x=0.04}.',
+    example: 'If {m:x} goes from 2 to 2.01, then {m:delta x=0.01}. For {m:y=x^2}, {m:delta y=4.0401-4=0.0401}, close to {m:2x delta x=0.04}.',
     watch: 'Read \u03b4x as "delta x", one thing. It is not \u03b4 multiplied by x.',
     see: ['disc-slice', 'arc-length-element'],
     aka: ['delta x'],
@@ -545,7 +545,7 @@ export const GLOSSARY_ENTRIES = [
     strand: 'fp-calculus',
     def: 'A way to estimate an integral that fits a parabola through each set of three neighbouring ordinates. With an even number of strips of width h, the estimate is h/3 times (the first and last ordinates, plus 4 times the odd-numbered ones, plus 2 times the even-numbered ones in between).',
     example: [
-      '{m:S=frac(h, 3)(F+L+4*O+2*E)}',
+      '{m:S=frac(h, 3)(F+L+4O+2E)}',
       'Here F and L are the first and last ordinates, O is the sum of the odd-numbered ones ({m:y_1+y_3+"..."}) and E is the sum of the even-numbered ones in between ({m:y_2+y_4+"..."}).',
       'For {m:int(0, 4) x^3 dx} with 2 strips of width 2: {m:frac(2, 3)(0+64+4*8)=64}, which is exact.',
     ],

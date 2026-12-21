@@ -112,7 +112,7 @@
       <p>Find {m:I_1}, {m:I_2} and {m:I_3} exactly.</p>
       <ol class="steps">
         <li>The base case is {m:I_0=int(0, 1) e^x dx=[e^x]_0^1=e-1}.</li>
-        <li>{m:I_1=e-1*I_0=e-(e-1)=1}.</li>
+        <li>{m:I_1=e-1I_0=e-(e-1)=1}.</li>
         <li>{m:I_2=e-2 I_1=e-2}.</li>
         <li>{m:I_3=e-3 I_2=e-3(e-2)=6-2e}, which is about {m:0.563}.</li>
       </ol>
@@ -149,7 +149,7 @@
       <p>For {m:G_n=int(0, 1) x^n e^(-x) dx}, parts with {m:u=x^n} and {m:v=-e^(-x)} give {m:G_n=n G_(n-1)-e^(-1)}. Find {m:G_1}.</p>
       <ol class="steps">
         <li>The base case is {m:G_0=[-e^(-x)]_0^1=1-e^(-1)}.</li>
-        <li>{m:G_1=1*G_0-e^(-1)=1-k e^(-1)}, where {m:k=}<span class="blank" data-answers="2">___</span>.</li>
+        <li>{m:G_1=1G_0-e^(-1)=1-k e^(-1)}, where {m:k=}<span class="blank" data-answers="2">___</span>.</li>
         <li>The value of {m:G_1} to 2 decimal places is <span class="blank" data-answers="0.26">___</span>.</li>
       </ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:G_1=(1-e^(-1))-e^(-1)=1-2e^(-1)}, so {m:k=2}. The value is {m:1-0.7358=0.26}.</p></details>
@@ -206,7 +206,7 @@
     </div>
     <div class="q" data-answers="8.389" data-mode="value">
       <p class="qtext">Let {m:F_n=int(0, 2) x^n e^x dx}. Parts gives {m:F_n=2^n e^2-n F_(n-1)}, and {m:F_0=e^2-1}. Find {m:F_1} to 3 decimal places.</p>
-      <ol class="ladder"><li>{m:F_1=2^1 e^2-1*F_0}.</li><li>{m:2e^2-(e^2-1)=e^2+1}.</li></ol>
+      <ol class="ladder"><li>{m:F_1=2^1 e^2-1F_0}.</li><li>{m:2e^2-(e^2-1)=e^2+1}.</li></ol>
       <ul class="wrong">
         <li data-if="1">You used the boundary term {m:e^2} instead of {m:2^1 e^2}. The upper limit is 2, so {m:[x e^x]_0^2=2e^2}, and {m:F_1=2e^2-(e^2-1)=8.389}, not {m:e^2-(e^2-1)=1}.</li>
         <li data-if="7.389">You took {m:F_0=e^2}, forgetting to take off the 1 from the lower limit: {m:2e^2-e^2=7.389}. {m:F_0=[e^x]_0^2=e^2-1}, so {m:F_1=8.389}.</li>
@@ -365,7 +365,7 @@
       <ol class="ladder"><li>The cos integral over 0 to {m:pi/2} has the same values as the sin integral.</li><li>{m:S_8=frac(7, 8)*frac(5, 6)*frac(3, 4)*frac(1, 2)*frac(pi, 2)}.</li></ol>
       <ul class="wrong">
         <li data-if="35/128">You started from {m:S_0=1} instead of {m:S_0=frac(pi, 2)}. The product {m:frac(7, 8)*frac(5, 6)*frac(3, 4)*frac(1, 2)=frac(35, 128)} has no {m:pi}. An even index ends at {m:S_0=frac(pi, 2)}, which gives {m:frac(35, 128)*frac(pi, 2)=frac(35 pi, 256)}.</li>
-        <li data-if="2/5">You started from the odd base case {m:S_1=1}. {m:frac(7, 8)*S_7=frac(7, 8)*frac(16, 35)=frac(2, 5)}, but {m:S_8} comes from {m:S_6}, not {m:S_7}.</li>
+        <li data-if="2/5">You started from the odd base case {m:S_1=1}. {m:frac(7, 8)S_7=frac(7, 8)*frac(16, 35)=frac(2, 5)}, but {m:S_8} comes from {m:S_6}, not {m:S_7}.</li>
       </ul>
       <div class="solution"><p>{m:int(0, pi/2) cos^8 x dx=S_8=frac(7, 8)*frac(5 pi, 32)=frac(35 pi, 256)}.</p></div>
     </div>
@@ -432,7 +432,7 @@
       <p>Let {m:Q_n=int(1, e) x^2(ln x)^n dx}. Show that {m:Q_n=frac(e^3, 3)-frac(n, 3)Q_(n-1)}, and find {m:Q_0}.</p>
       <ol class="steps">
         <li>Take {m:u=(ln x)^n} and {m:frac(dv, dx)=x^2}. Then {m:frac(du, dx)=frac(n(ln x)^(n-1), x)} and {m:v=frac(x^3, 3)}.</li>
-        <li>{m:Q_n=[frac(x^3, 3)(ln x)^n]_1^e-int(1, e) frac(x^3, 3)*frac(n(ln x)^(n-1), x) dx}.</li>
+        <li>{m:Q_n=[frac(x^3, 3)(ln x)^n]_1^e-int(1, e) frac(x^3, 3)frac(n(ln x)^(n-1), x) dx}.</li>
         <li>The bracket is {m:frac(e^3, 3)}. In the integral {m:frac(x^3, x)=x^2}, leaving {m:frac(n, 3)Q_(n-1)}. So {m:Q_n=frac(e^3, 3)-frac(n, 3)Q_(n-1)}.</li>
         <li>{m:Q_0=int(1, e) x^2 dx=[frac(x^3, 3)]_1^e=frac(e^3-1, 3)}.</li>
       </ol>
@@ -673,15 +673,15 @@
       <p class="qtext">[4 marks] The integrals {m:I_n=int(0, 1) x^n e^x dx} satisfy {m:I_n=e-n I_(n-1)} for {m:n>=1}, and {m:I_0=e-1}. Prove by induction that, for every integer {m:n>=0}, {m:I_n=a e+b} for some integers {m:a} and {m:b}. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>Check {m:n=0}: write {m:e-1} in the form {m:a e+b}.</li><li>Assume {m:I_j=a e+b} and put it into the formula for {m:I_(j+1)}.</li></ol>
       <div class="solution">
-        <p>Base case: {m:I_0=e-1=1*e+(-1)}, and 1 and {m:-1} are integers. Assume {m:I_j=a e+b} with {m:a} and {m:b} integers. Then {m:I_(j+1)=e-(j+1)(a e+b)=(1-(j+1)a)e-(j+1)b}. Both {m:1-(j+1)a} and {m:-(j+1)b} are integers, so the statement is true for {m:j+1}. It is true for {m:n=0}, and true for {m:j+1} whenever it is true for {m:j}, so it is true for every integer {m:n>=0}.</p>
-        <ul class="markscheme"><li><b>B1</b> for the base case {m:I_0=1*e+(-1)}</li><li><b>M1</b> for assuming {m:I_j=a e+b} and substituting into {m:I_(j+1)=e-(j+1)I_j}</li><li><b>A1</b> for {m:(1-(j+1)a)e-(j+1)b}, with both coefficients integers</li><li><b>A1</b> for the conclusion: true for {m:n=0}, and true for {m:j} implies true for {m:j+1}, so true for all {m:n>=0}</li></ul>
+        <p>Base case: {m:I_0=e-1=1e+(-1)}, and 1 and {m:-1} are integers. Assume {m:I_j=a e+b} with {m:a} and {m:b} integers. Then {m:I_(j+1)=e-(j+1)(a e+b)=(1-(j+1)a)e-(j+1)b}. Both {m:1-(j+1)a} and {m:-(j+1)b} are integers, so the statement is true for {m:j+1}. It is true for {m:n=0}, and true for {m:j+1} whenever it is true for {m:j}, so it is true for every integer {m:n>=0}.</p>
+        <ul class="markscheme"><li><b>B1</b> for the base case {m:I_0=1e+(-1)}</li><li><b>M1</b> for assuming {m:I_j=a e+b} and substituting into {m:I_(j+1)=e-(j+1)I_j}</li><li><b>A1</b> for {m:(1-(j+1)a)e-(j+1)b}, with both coefficients integers</li><li><b>A1</b> for the conclusion: true for {m:n=0}, and true for {m:j} implies true for {m:j+1}, so true for all {m:n>=0}</li></ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="4">
       <p class="qtext">[4 marks] {m:S_n=int(0, pi/2) sin^n x dx} satisfies {m:S_n=frac(n-1, n)S_(n-2)} for {m:n>=2}, with {m:S_0=frac(pi, 2)} and {m:S_1=1}. Prove by induction that {m:S_n S_(n+1)=frac(pi, 2(n+1))} for every integer {m:n>=0}. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>Check {m:n=0}: {m:S_0 S_1=frac(pi, 2)*1}.</li><li>For the step, write {m:S_(j+2)} as a multiple of {m:S_j}, then use the assumption for {m:S_j S_(j+1)}.</li></ol>
       <div class="solution">
-        <p>Base case: {m:S_0 S_1=frac(pi, 2)*1=frac(pi, 2*1)}, which is the statement for {m:n=0}. Assume {m:S_j S_(j+1)=frac(pi, 2(j+1))}. By the formula with {m:n=j+2}, {m:S_(j+2)=frac(j+1, j+2)S_j}. So {m:S_(j+1)S_(j+2)=S_(j+1)*frac(j+1, j+2)S_j=frac(j+1, j+2)*frac(pi, 2(j+1))=frac(pi, 2(j+2))}. This is the statement for {m:j+1}. The statement is true for {m:n=0} and passes from {m:j} to {m:j+1}, so it is true for every {m:n>=0}.</p>
+        <p>Base case: {m:S_0 S_1=frac(pi, 2)*1=frac(pi, 2*1)}, which is the statement for {m:n=0}. Assume {m:S_j S_(j+1)=frac(pi, 2(j+1))}. By the formula with {m:n=j+2}, {m:S_(j+2)=frac(j+1, j+2)S_j}. So {m:S_(j+1)S_(j+2)=S_(j+1)frac(j+1, j+2)S_j=frac(j+1, j+2)frac(pi, 2(j+1))=frac(pi, 2(j+2))}. This is the statement for {m:j+1}. The statement is true for {m:n=0} and passes from {m:j} to {m:j+1}, so it is true for every {m:n>=0}.</p>
         <ul class="markscheme"><li><b>B1</b> for the base case {m:S_0 S_1=frac(pi, 2)}</li><li><b>M1</b> for {m:S_(j+2)=frac(j+1, j+2)S_j}</li><li><b>M1</b> for using the assumption {m:S_j S_(j+1)=frac(pi, 2(j+1))} to replace the product</li><li><b>A1</b> for {m:frac(pi, 2(j+2))} and the conclusion</li></ul>
       </div>
     </div>
@@ -892,7 +892,7 @@
       <ol class="ladder"><li>{m:sin^2 x cos^2 x=sin^2 x-sin^4 x}.</li><li>So the integral is {m:S_2-S_4}.</li></ol>
       <ul class="wrong">
         <li data-if="7pi/16;(7/16)pi">You added {m:S_2+S_4} instead of subtracting: {m:frac(pi, 4)+frac(3 pi, 16)=frac(7 pi, 16)}. The integrand {m:sin^2 x-sin^4 x} has a minus sign, so the integral is {m:frac(pi, 4)-frac(3 pi, 16)=frac(pi, 16)}.</li>
-        <li data-if="pi^2/16">You multiplied the two integrals {m:int(0, pi/2) sin^2 x dx} and {m:int(0, pi/2) cos^2 x dx}: {m:frac(pi, 4)*frac(pi, 4)=frac(pi^2, 16)}. The integral of a product is not the product of the integrals.</li>
+        <li data-if="pi^2/16">You multiplied the two integrals {m:int(0, pi/2) sin^2 x dx} and {m:int(0, pi/2) cos^2 x dx}: {m:frac(pi, 4)frac(pi, 4)=frac(pi^2, 16)}. The integral of a product is not the product of the integrals.</li>
       </ul>
       <div class="solution"><p>{m:int(0, pi/2)(sin^2 x-sin^4 x) dx=S_2-S_4=frac(pi, 4)-frac(3 pi, 16)=frac(pi, 16)}.</p></div>
     </div>
@@ -911,9 +911,9 @@
       <ol class="ladder"><li>Put {m:n=4}.</li><li>{m:2(n+1)=10}.</li></ol>
       <ul class="wrong">
         <li data-if="pi/8;(1/8)pi">You used {m:2n=8} in the denominator instead of {m:2(n+1)=10}. With {m:n=4} the product is {m:frac(pi, 2*5)=frac(pi, 10)}.</li>
-        <li data-if="pi/12;(1/12)pi">You used {m:2(n+2)=12}. The denominator is {m:2(n+1)}, so with {m:n=4} it is 10. Check: {m:S_4 S_5=frac(3 pi, 16)*frac(8, 15)=frac(pi, 10)}.</li>
+        <li data-if="pi/12;(1/12)pi">You used {m:2(n+2)=12}. The denominator is {m:2(n+1)}, so with {m:n=4} it is 10. Check: {m:S_4 S_5=frac(3 pi, 16)frac(8, 15)=frac(pi, 10)}.</li>
       </ul>
-      <div class="solution"><p>{m:S_4 S_5=frac(pi, 2*5)=frac(pi, 10)}. Check: {m:frac(3 pi, 16)*frac(8, 15)=frac(24 pi, 240)=frac(pi, 10)}.</p></div>
+      <div class="solution"><p>{m:S_4 S_5=frac(pi, 2*5)=frac(pi, 10)}. Check: {m:frac(3 pi, 16)frac(8, 15)=frac(24 pi, 240)=frac(pi, 10)}.</p></div>
     </div>
     <div class="q" data-answers="8" data-mode="value">
       <p class="qtext">{m:I_n=int(0, 1) x^n e^x dx} gets smaller as {m:n} grows. Find the smallest {m:n} for which {m:I_n<0.3}. Type only the number.</p>
@@ -968,7 +968,7 @@
         <li data-if="0.007">You used the multiplier {m:frac(1, 2)} in the second step too, but for {m:n=2} it is {m:frac(n, 2)=1}: {m:frac(1, 2)V_1-frac(1, 2)e^(-2)=0.007}. With the right multiplier, {m:V_2=V_1-frac(1, 2)e^(-2)=0.081}.</li>
       </ul>
       <div class="solution">
-        <p>{m:V_1=frac(1-3e^(-2), 4)}. {m:V_2=1*V_1-frac(1, 2)e^(-2)=frac(1-3e^(-2), 4)-frac(2e^(-2), 4)=frac(1-5e^(-2), 4)=frac(1-0.6767, 4)=0.081}.</p>
+        <p>{m:V_1=frac(1-3e^(-2), 4)}. {m:V_2=1V_1-frac(1, 2)e^(-2)=frac(1-3e^(-2), 4)-frac(2e^(-2), 4)=frac(1-5e^(-2), 4)=frac(1-0.6767, 4)=0.081}.</p>
         <ul class="markscheme"><li><b>M1</b> for {m:V_1=frac(1, 2)V_0-frac(1, 2)e^(-2)}</li><li><b>M1</b> for {m:V_2=V_1-frac(1, 2)e^(-2)}</li><li><b>A1</b> for {m:0.081}</li></ul>
       </div>
     </div>
@@ -1021,10 +1021,10 @@
       <p class="qtext"><b>(d)</b> [2 marks] It is given that {m:C_n C_(n+1)=frac(pi, 2(n+1))}. Use this with {m:n=9} and {m:C_10=frac(63 pi, 512)} to find {m:C_9}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
       <ol class="ladder"><li>With {m:n=9}: {m:C_9 C_10=frac(pi, 20)}.</li><li>Divide {m:frac(pi, 20)} by {m:frac(63 pi, 512)}. The {m:pi} cancels.</li></ol>
       <ul class="wrong">
-        <li data-if="256/567">You used {m:2n=18} in the denominator instead of {m:2(n+1)=20}. That gives {m:frac(pi, 18)*frac(512, 63 pi)=frac(256, 567)}. With {m:n=9}, {m:2(n+1)=20}, and the answer is {m:frac(128, 315)}.</li>
+        <li data-if="256/567">You used {m:2n=18} in the denominator instead of {m:2(n+1)=20}. That gives {m:frac(pi, 18)frac(512, 63 pi)=frac(256, 567)}. With {m:n=9}, {m:2(n+1)=20}, and the answer is {m:frac(128, 315)}.</li>
       </ul>
       <div class="solution">
-        <p>{m:C_9=frac(pi, 20)*frac(512, 63 pi)=frac(512, 1260)=frac(128, 315)}.</p>
+        <p>{m:C_9=frac(pi, 20)frac(512, 63 pi)=frac(512, 1260)=frac(128, 315)}.</p>
         <ul class="markscheme"><li><b>M1</b> for {m:C_9 C_10=frac(pi, 20)}</li><li><b>A1</b> for {m:frac(128, 315)}</li></ul>
       </div>
     </div>
@@ -1107,8 +1107,8 @@
       <p class="qtext"><b>(d)</b> [3 marks] Prove by induction that {m:B_n<frac(n!, 3^(n+1))} for every integer {m:n>=0}. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>Check {m:n=0}, where {m:frac(0!, 3^1)=frac(1, 3)}.</li><li>Use {m:B_(j+1)=frac(j+1, 3)B_j-frac(1, 3)e^(-3)}, and note that {m:e^(-3)>0}.</li></ol>
       <div class="solution">
-        <p>Base case: {m:B_0=frac(1, 3)-frac(1, 3)e^(-3)<frac(1, 3)=frac(0!, 3^1)}. Assume {m:B_j<frac(j!, 3^(j+1))}. Then {m:B_(j+1)=frac(j+1, 3)B_j-frac(1, 3)e^(-3)<frac(j+1, 3)B_j<frac(j+1, 3)*frac(j!, 3^(j+1))=frac((j+1)!, 3^(j+2))}. So the statement is true for {m:j+1}. It is true for {m:n=0} and passes from {m:j} to {m:j+1}, so it is true for all {m:n>=0}.</p>
-        <ul class="markscheme"><li><b>B1</b> for the base case {m:B_0<frac(1, 3)=frac(0!, 3^1)}</li><li><b>M1</b> for {m:B_(j+1)<frac(j+1, 3)B_j<frac(j+1, 3)*frac(j!, 3^(j+1))}, using the assumption</li><li><b>A1</b> for {m:frac((j+1)!, 3^(j+2))} and the conclusion</li></ul>
+        <p>Base case: {m:B_0=frac(1, 3)-frac(1, 3)e^(-3)<frac(1, 3)=frac(0!, 3^1)}. Assume {m:B_j<frac(j!, 3^(j+1))}. Then {m:B_(j+1)=frac(j+1, 3)B_j-frac(1, 3)e^(-3)<frac(j+1, 3)B_j<frac(j+1, 3)frac(j!, 3^(j+1))=frac((j+1)!, 3^(j+2))}. So the statement is true for {m:j+1}. It is true for {m:n=0} and passes from {m:j} to {m:j+1}, so it is true for all {m:n>=0}.</p>
+        <ul class="markscheme"><li><b>B1</b> for the base case {m:B_0<frac(1, 3)=frac(0!, 3^1)}</li><li><b>M1</b> for {m:B_(j+1)<frac(j+1, 3)B_j<frac(j+1, 3)frac(j!, 3^(j+1))}, using the assumption</li><li><b>A1</b> for {m:frac((j+1)!, 3^(j+2))} and the conclusion</li></ul>
       </div>
     </div>
   </div>

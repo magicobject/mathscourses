@@ -123,7 +123,7 @@ test('every typed number answer is worked out again from the question, and each 
   expectNumber('Work out {m:frac(1, 1*2)+frac(1, 2*3)+frac(1, 3*4)}', sumTo(3, (r) => 1 / (r * (r + 1))), [1 / 12, 1 / 2 + 1 / 3 + 1 / 4]);
   expectNumber('{m:frac(3, 4)+frac(1, 20)}', 3 / 4 + 1 / 20, [(3 + 1) / (4 + 20)]);
   expectNumber('{m:sum(r=1, n)3^(r-1)=frac(3^n-1, 2)}. Work out', sumTo(5, (r) => 3 ** (r - 1)), [243 / 2, 243 / 2 - 1]);
-  expectConstant('{m:(2k-1)+(k+1)=c*k}', (c, k) => (2 * k - 1) + (k + 1) - c * k, 3, [2, 1]);
+  expectConstant('{m:(2k-1)+(k+1)=ck}', (c, k) => (2 * k - 1) + (k + 1) - c * k, 3, [2, 1]);
   // lesson 4
   expectNumber('Work out {m:frac(f(2), 6)}', (7 ** 2 - 1) / 6, [7 ** 2 - 1]);
   expectConstant('{m:9^(k+1)-9^k=c*9^k}', (c, k) => 9 ** (k + 1) - 9 ** k - c * 9 ** k, 8, [9, 1]);
@@ -137,8 +137,8 @@ test('every typed number answer is worked out again from the question, and each 
   const MH = [[3, -1], [4, -1]];
   const MJ2 = [[2, 3], [1, -1]];
   expectMatrix('Use the formula to write {m:M^3}', matrixPower(MG, 3), [matrixPower(MG, 2), MG.map((row) => row.map((x) => x ** 3))]);
-  expectNumber('top right entry of {m:mat(1, 3k; 0, 1)*mat(1, 3; 0, 1)} when {m:k=6}', mul([[1, 18], [0, 1]], [[1, 3], [0, 1]])[0][1], [18]);
-  expectNumber('bottom left entry of {m:mat(1, 0; 5k, 1)*mat(1, 0; 5, 1)} when {m:k=7}', mul([[1, 0], [35, 1]], [[1, 0], [5, 1]])[1][0], [35]);
+  expectNumber('top right entry of {m:mat(1, 3k; 0, 1)mat(1, 3; 0, 1)} when {m:k=6}', mul([[1, 18], [0, 1]], [[1, 3], [0, 1]])[0][1], [18]);
+  expectNumber('bottom left entry of {m:mat(1, 0; 5k, 1)mat(1, 0; 5, 1)} when {m:k=7}', mul([[1, 0], [35, 1]], [[1, 0], [5, 1]])[1][0], [35]);
   expectNumber('bottom right entry of {m:M^4}', matrixPower([[2, 0], [0, 3]], 4)[1][1], [3 * 4, 2 ** 4]);
   expectNumber('bottom right entry of {m:M^12}', matrixPower(MH, 12)[1][1], [-matrixPower(MH, 12)[1][1], matrixPower(MH, 12)[0][0]]);
   expectNumber('top left entry of {m:M^2=M*M}', mul(MJ2, MJ2)[0][0], [2 ** 2, mul(MJ2, MJ2)[0][1]]);
@@ -161,7 +161,7 @@ test('every typed number answer is worked out again from the question, and each 
   assert.deepEqual(range(1, 39).filter((n) => !isPrime(n * n + n + 41)), []);
   assert.equal(firstComposite, 40, 'the first failure is n = 40');
   assert.ok(!isPrime(41 * 41 + 41 + 41), 'n = 41 is composite too');
-  expectConstant('{m:41^2+41+41=41*c}', (c) => 41 * 41 + 41 + 41 - 41 * c, 43, [41, 42]);
+  expectConstant('{m:41^2+41+41=41c}', (c) => 41 * 41 + 41 + 41 - 41 * c, 43, [41, 42]);
   expectNumber('{m:P(n)}: {m:sum(r=1, n)r=frac(n(n+1), 2)+1}. Work out the right side', (1 * 2) / 2 + 1, [sumTo(1, (r) => r)]);
   expectConstant('{m:7^k-1=6m}', (c, m) => 7 * 6 * m + 6 - 6 * (7 * m + c), 1, [6]);
   // flip it

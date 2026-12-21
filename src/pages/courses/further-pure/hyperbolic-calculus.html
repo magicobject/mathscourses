@@ -42,7 +42,7 @@
       <p class="qtext">{m:y=e^(3x)}. Find the value of {m:frac(dy, dx)} when {m:x=0}. Type only the number.</p>
       <ol class="ladder"><li>Use the chain rule. The inside is {m:3x}, and its derivative is 3.</li><li>{m:frac(dy, dx)=3e^(3x)}. Put in {m:x=0}.</li></ol>
       <ul class="wrong">
-        <li data-if="1">You did not multiply by the derivative of the inside. {m:frac(dy, dx)=3e^(3x)}, which is {m:3*e^0=3} when {m:x=0}, not {m:e^0=1}.</li>
+        <li data-if="1">You did not multiply by the derivative of the inside. {m:frac(dy, dx)=3e^(3x)}, which is {m:3e^0=3} when {m:x=0}, not {m:e^0=1}.</li>
       </ul>
       <div class="solution"><p>{m:frac(dy, dx)=3e^(3x)}. When {m:x=0}, {m:3e^0=3*1=3}.</p></div>
     </div>
@@ -108,7 +108,7 @@
     <div class="worked">
       <h3>Worked example: where the result for tanh comes from</h3>
       <p>Differentiate {m:tanh(x)}, using {m:tanh(x)=frac(sinh(x), cosh(x))}.</p>
-      <ol class="steps"><li>Quotient rule with {m:u=sinh(x)} and {m:v=cosh(x)}: {m:u'=cosh(x)} and {m:v'=sinh(x)}.</li><li>The derivative of {m:tanh(x)} is {m:frac(cosh(x)*cosh(x)-sinh(x)*sinh(x), cosh^2(x))}, which is {m:frac(cosh^2(x)-sinh^2(x), cosh^2(x))}.</li><li>The numerator is 1, because {m:cosh^2(x)-sinh^2(x)=1}. So {m:frac(d, dx)tanh(x)=frac(1, cosh^2(x))=sech^2(x)}.</li></ol>
+      <ol class="steps"><li>Quotient rule with {m:u=sinh(x)} and {m:v=cosh(x)}: {m:u'=cosh(x)} and {m:v'=sinh(x)}.</li><li>The derivative of {m:tanh(x)} is {m:frac(cosh(x)cosh(x)-sinh(x)sinh(x), cosh^2(x))}, which is {m:frac(cosh^2(x)-sinh^2(x), cosh^2(x))}.</li><li>The numerator is 1, because {m:cosh^2(x)-sinh^2(x)=1}. So {m:frac(d, dx)tanh(x)=frac(1, cosh^2(x))=sech^2(x)}.</li></ol>
     </div>
     <div class="key">
       <p><b>Key idea:</b> {m:frac(d, dx)sinh(x)=cosh(x)}, {m:frac(d, dx)cosh(x)=sinh(x)} and {m:frac(d, dx)tanh(x)=sech^2(x)=frac(1, cosh^2(x))}. With a number {m:k} multiplying {m:x}, the chain rule gives {m:frac(d, dx)sinh(kx)=k cosh(kx)}, {m:frac(d, dx)cosh(kx)=k sinh(kx)} and {m:frac(d, dx)tanh(kx)=k sech^2(kx)}. Put a function {m:u} inside and each result is multiplied by {m:u'}. The signs never change, unlike {m:cos}.</p>
@@ -297,7 +297,7 @@
     <div class="worked">
       <h3>Worked example: a check from the logarithm form</h3>
       <p>The last topic showed {m:sinh^(-1)(x)=ln(x+sqrt(x^2+1))}. Differentiate that, and see whether the answer agrees.</p>
-      <ol class="steps"><li>Let {m:s=sqrt(x^2+1)}. Then {m:frac(d, dx)s=frac(x, s)}, so {m:frac(d, dx)(x+s)=1+frac(x, s)=frac(s+x, s)}.</li><li>{m:frac(d, dx)ln(x+s)=frac(1, x+s)*frac(s+x, s)=frac(1, s)}.</li><li>That is {m:frac(1, sqrt(x^2+1))}, the same answer as before.</li></ol>
+      <ol class="steps"><li>Let {m:s=sqrt(x^2+1)}. Then {m:frac(d, dx)s=frac(x, s)}, so {m:frac(d, dx)(x+s)=1+frac(x, s)=frac(s+x, s)}.</li><li>{m:frac(d, dx)ln(x+s)=frac(1, x+s)frac(s+x, s)=frac(1, s)}.</li><li>That is {m:frac(1, sqrt(x^2+1))}, the same answer as before.</li></ol>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
@@ -1085,7 +1085,7 @@
       <ul class="wrong">
         <li data-if="2cosh(x)">You used the power rule but forgot the chain rule factor. The inside {m:cosh(x)} has derivative {m:sinh(x)}, so the answer is {m:2cosh(x)sinh(x)}, not {m:2cosh(x)}.</li>
       </ul>
-      <div class="solution"><p>{m:frac(d, dx)cosh^2(x)=2cosh(x)*sinh(x)=sinh(2x)}.</p></div>
+      <div class="solution"><p>{m:frac(d, dx)cosh^2(x)=2cosh(x)sinh(x)=sinh(2x)}.</p></div>
     </div>
     <div class="q" data-answers="2x/sqrt(x^4-1)" data-mode="exact">
       <p class="qtext">Differentiate {m:cosh^(-1)(x^2)} with respect to {m:x}. Type your answer on one line, like <span class="typed">6/(2+x^3)</span>.</p>

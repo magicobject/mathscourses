@@ -770,7 +770,7 @@
     </div>
     <div class="q" data-type="show" data-marks="4">
       <p class="qtext">[4 marks] Show that {m:nCr(n, r)+nCr(n, r+1)=nCr(n+1, r+1)} for whole numbers {m:0<=r<n}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Write each term with factorials. The common denominator is {m:(r+1)! *(n-r)!}.</li><li>{m:(r+1)! =(r+1)*r!} and {m:(n-r)! =(n-r)*(n-r-1)!}.</li></ol>
+      <ol class="ladder"><li>Write each term with factorials. The common denominator is {m:(r+1)! *(n-r)!}.</li><li>{m:(r+1)! =(r+1)r!} and {m:(n-r)! =(n-r)(n-r-1)!}.</li></ol>
       <div class="solution">
         <p>{m:nCr(n, r)=frac(n!*(r+1), (r+1)! *(n-r)!)} and {m:nCr(n, r+1)=frac(n!*(n-r), (r+1)! *(n-r)!)}. Adding the numerators gives {m:n! *(r+1+n-r)=n! *(n+1)=(n+1)!}. So the sum is {m:frac((n+1)!, (r+1)! *(n-r)!)}, and since {m:(n+1)-(r+1)=n-r} this is {m:nCr(n+1, r+1)}.</p>
         <ul class="markscheme"><li><b>M1</b> for a common denominator {m:(r+1)! *(n-r)!}</li><li><b>A1</b> for the two numerators {m:n!*(r+1)} and {m:n!*(n-r)}</li><li><b>M1</b> for adding to get {m:n! *(n+1)=(n+1)!}</li><li><b>A1</b> for {m:frac((n+1)!, (r+1)! *(n-r)!)=nCr(n+1, r+1)}</li></ul>
@@ -801,13 +801,13 @@
     <p>So far you have been given the numbers of items and asked for the count. You can also be given the count and asked how many items there were. Write the rule as an equation in {m:n} and solve it. The numbers are whole, so try values as well as using algebra, and check your answer in the original counting question.</p>
     <div class="flip-grid">
       <div class="flip-side"><h3>Forwards</h3><p>From the items to the count: a committee of 2 from 10 people can be chosen in {m:nCr(10, 2)=frac(10*9, 2)=45} ways.</p></div>
-      <div class="flip-side"><h3>Backwards</h3><p>From the count to the items: a committee of 2 can be chosen in 45 ways, so {m:frac(n*(n-1), 2)=45} and {m:n*(n-1)=90}, which gives {m:n=10}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the count to the items: a committee of 2 can be chosen in 45 ways, so {m:frac(n(n-1), 2)=45} and {m:n(n-1)=90}, which gives {m:n=10}.</p></div>
     </div>
     <div class="worked">
       <h3>Worked example: the number of people for a pair</h3>
       <p>The number of ways of choosing 2 people from {m:n} people is 36. Find {m:n}.</p>
       <ol class="steps">
-        <li>{m:nCr(n, 2)=frac(n*(n-1), 2)=36}, so {m:n*(n-1)=72}.</li>
+        <li>{m:nCr(n, 2)=frac(n(n-1), 2)=36}, so {m:n(n-1)=72}.</li>
         <li>Two numbers one apart that multiply to 72 are 9 and 8, so {m:n=9}.</li>
         <li>Check: {m:nCr(9, 2)=frac(9*8, 2)=36}.</li>
       </ol>
@@ -816,7 +816,7 @@
       <h3>Worked example: the number of runners for the medals</h3>
       <p>The number of ways of giving gold, silver and bronze to {m:n} runners is 990. Find {m:n}.</p>
       <ol class="steps">
-        <li>The count is {m:n*(n-1)*(n-2)=990}.</li>
+        <li>The count is {m:n(n-1)(n-2)=990}.</li>
         <li>Three consecutive whole numbers that multiply to 990 are 11, 10 and 9, so {m:n=11}.</li>
         <li>Check: {m:11*10*9=990}.</li>
       </ol>
@@ -845,19 +845,19 @@
     <h2>Check your knowledge: flip it</h2>
     <div class="q" data-answers="12" data-mode="value">
       <p class="qtext">A committee of 2 can be chosen from {m:n} people in 66 ways. Find {m:n}. Type only the number.</p>
-      <ol class="ladder"><li>{m:nCr(n, 2)=frac(n*(n-1), 2)=66}.</li><li>So {m:n*(n-1)=132}. Which two numbers one apart multiply to 132?</li></ol>
+      <ol class="ladder"><li>{m:nCr(n, 2)=frac(n(n-1), 2)=66}.</li><li>So {m:n(n-1)=132}. Which two numbers one apart multiply to 132?</li></ol>
       <ul class="wrong">
-        <li data-if="11">You gave the smaller of the two numbers. {m:n*(n-1)=12*11=132}, so {m:n} is the larger one, 12, not 11.</li>
+        <li data-if="11">You gave the smaller of the two numbers. {m:n(n-1)=12*11=132}, so {m:n} is the larger one, 12, not 11.</li>
       </ul>
-      <div class="solution"><p>{m:n*(n-1)=132=12*11}, so {m:n=12}.</p></div>
+      <div class="solution"><p>{m:n(n-1)=132=12*11}, so {m:n=12}.</p></div>
     </div>
     <div class="q" data-answers="13" data-mode="value">
       <p class="qtext">A president and a secretary are chosen from {m:n} members of a club, and there are 156 ways to do it. Find {m:n}. Type only the number.</p>
-      <ol class="ladder"><li>The two jobs are different, so the order of the two people matters.</li><li>{m:n*(n-1)=156}.</li></ol>
+      <ol class="ladder"><li>The two jobs are different, so the order of the two people matters.</li><li>{m:n(n-1)=156}.</li></ol>
       <ul class="wrong">
         <li data-if="12">You gave the smaller of the two numbers. {m:13*12=156}, so {m:n=13}.</li>
       </ul>
-      <div class="solution"><p>{m:n*(n-1)=156=13*12}, so {m:n=13}.</p></div>
+      <div class="solution"><p>{m:n(n-1)=156=13*12}, so {m:n=13}.</p></div>
     </div>
     <div class="q" data-answers="7" data-mode="value">
       <p class="qtext">{m:n} people can sit round a circular table in 720 ways. A seating is the same as another if everyone moves round the table by the same number of seats; a mirror image is a different seating. Find {m:n}. Type only the number.</p>
@@ -869,11 +869,11 @@
     </div>
     <div class="q" data-answers="10" data-mode="value">
       <p class="qtext">A team of 3 can be chosen from {m:n} people in 120 ways. Find {m:n}. Type only the number.</p>
-      <ol class="ladder"><li>{m:nCr(n, 3)=frac(n*(n-1)*(n-2), 6)=120}.</li><li>So {m:n*(n-1)*(n-2)=720}. Try 9, 10 and 11.</li></ol>
+      <ol class="ladder"><li>{m:nCr(n, 3)=frac(n(n-1)(n-2), 6)=120}.</li><li>So {m:n(n-1)(n-2)=720}. Try 9, 10 and 11.</li></ol>
       <ul class="wrong">
-        <li data-if="5">You solved {m:n! =120}, which gives {m:n=5}. The count is {m:nCr(n, 3)}, not {m:n!}, so {m:n*(n-1)*(n-2)=720=10*9*8}.</li>
+        <li data-if="5">You solved {m:n! =120}, which gives {m:n=5}. The count is {m:nCr(n, 3)}, not {m:n!}, so {m:n(n-1)(n-2)=720=10*9*8}.</li>
       </ul>
-      <div class="solution"><p>{m:n*(n-1)*(n-2)=720=10*9*8}, so {m:n=10}.</p></div>
+      <div class="solution"><p>{m:n(n-1)(n-2)=720=10*9*8}, so {m:n=10}.</p></div>
     </div>
     <div class="q" data-answers="7" data-mode="value">
       <p class="qtext">The number of ways of sharing {m:s} identical sweets between 3 children, with a child allowed none, is 36. Find {m:s}. Type only the number.</p>
