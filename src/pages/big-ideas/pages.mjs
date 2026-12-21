@@ -97,6 +97,17 @@ export const BIG_IDEAS_PAGES = [
     navLabel: 'Area model',
     titleContains: 'Multiplying with a Rectangle',
     headingPattern: 'Multiplying with a rectangle',
+    id: 'bar-model',
+    idea: 'representation',
+    ages: '7 to 11',
+    band: 'middle',
+    question: 'A sharing story turned into a picture of bars: can the picture do the thinking?',
+    pictureSvg: '<svg viewBox="0 0 60 60" width="60" height="60" aria-hidden="true" focusable="false"><g stroke="#1d1b2e" stroke-width="1.5"><rect x="6" y="12" width="16" height="14" fill="#d8e8ff"/><rect x="6" y="32" width="16" height="14" fill="#d6f5df"/><rect x="22" y="32" width="16" height="14" fill="#d6f5df"/><rect x="38" y="32" width="16" height="14" fill="#d6f5df"/></g></svg>',
+    title: 'The Bar Model: Draw the Problem | Maths Courses',
+    description: 'Turn a sharing story into a picture of bars, and let the picture show you what to do. Two kinds of story, one habit.',
+    navLabel: 'Bar model',
+    titleContains: 'Bar Model',
+    headingPattern: 'Draw the problem: the bar model',
   },
 ];
 
