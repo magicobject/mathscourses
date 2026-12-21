@@ -99,7 +99,7 @@ export const GLOSSARY_ENTRIES = [
       'Exactly one of A and B: one is true and the other is false.',
       'Not every X is Y: at least one X is not Y. No X is Y: if something is X then it is not Y (each X fails to be Y).',
       '"If P then Q" is false: some case has P true and Q false.',
-      'A or B always includes the case where both hold. In everyday speech "if" and "unless" are often meant both ways and "or" as "not both"; the papers always mean one direction and the inclusive or.',
+      'A or B always includes the case where both hold. In everyday speech "if" and "unless" are often meant both ways and "or" as "not both"; the papers use the mathematical meaning: one direction only, and the inclusive or.',
     ],
     see: ['exam-wording-if-then', 'negation'],
   },

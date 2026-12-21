@@ -181,3 +181,12 @@ test('the faded blanks are the values worked out here', () => {
   const blanks = [...SOURCE.matchAll(/<span class="blank" data-answers="([^"]*)">/g)].map((m) => m[1]);
   assert.deepEqual(blanks, ['A', 'C', 'B', '2', '2']);
 });
+
+test('the n! question states its range, and its ladder and solution match it', () => {
+  const question = QUESTIONS.find((q) => q.raw.includes('{m:n!>2^n} for every integer {m:n>=4}'));
+  assert.ok(question, 'the stem states n >= 4');
+  assert.match(question.block, /The claim starts at \{m:n=4\}/);
+  assert.doesNotMatch(question.block, /Try \{m:n=1\}, 2, 3, 4/);
+  assert.match(question.block, /It could not start earlier: \{m:3! =6<8\}/);
+  assert.ok(factorial(4) > 2 ** 4 && factorial(3) < 2 ** 3);
+});

@@ -268,7 +268,7 @@ test('the translation table has the added wordings, and the page claims only wha
   const meaningOf = (wording) => rows.find((row) => row.wording.split(/(?<=\.) /).includes(wording))?.meaning;
   for (const wording of ['P only when Q.', 'Only Qs are Ps.', 'P requires Q.', 'Q follows from P.', 'P guarantees Q.']) assert.equal(meaningOf(wording), 'if P then Q', wording);
   assert.equal(meaningOf('P is equivalent to Q.'), 'if P then Q, and if Q then P');
-  assert.equal(meaningOf('No X is Y.'), 'if something is X then it is not Y: each X fails to be Y');
+  assert.equal(meaningOf('No X is Y.'), 'if something is X then it is not Y (each X fails to be Y)');
   // "Only Qs are Ps" read on a finite world: it holds exactly when every P is a Q.
   for (let mask = 0; mask < 256; mask += 1) {
     const objects = range(0, 3).map((i) => ({ isP: Boolean(mask & (1 << i)), isQ: Boolean(mask & (1 << (i + 4))) }));
