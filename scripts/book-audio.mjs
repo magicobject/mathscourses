@@ -32,7 +32,11 @@ const pageFilter = (process.argv.find((a) => a.startsWith('--pages=')) ?? '').sl
 
 // The books whose Listen sentences are recorded. Their clips share public/audio/book/ (named by a hash of the
 // text, so a sentence in both books has one clip); each unit remembers which books use it, for the review pages.
-const BOOKS = ['gcse', 'ks2', 'ks3'];
+const ALL_BOOKS = ['gcse', 'ks2', 'ks3', 'ks1'];
+// --books=ks1 limits todo / status / make to one course (KS1 is recorded at a slower pace: docs/ks1-plan.md D3).
+const bookFilter = (process.argv.find((a) => a.startsWith('--books=')) ?? '').slice(8).split(',').filter(Boolean);
+for (const b of bookFilter) if (!ALL_BOOKS.includes(b)) throw new Error(`unknown book ${b}`);
+const BOOKS = bookFilter.length ? bookFilter : ALL_BOOKS;
 function bookPages() {
   const pages = BOOKS.flatMap((book) => readdirSync(join(PUBLIC, 'courses', book))
     .filter((f) => f.endsWith('.html') && (!pageFilter.length || pageFilter.includes(f.replace(/\.html$/, ''))))
@@ -169,7 +173,7 @@ if (command === 'status') {
   console.log(`imported ${n} recording(s); manifest updated.`);
 } else if (command === 'prune') {
   // Delete recordings whose sentence no longer exists (it was edited or removed). Needs every page, so no --pages.
-  if (pageFilter.length) throw new Error('prune looks at the whole course: run it without --pages');
+  if (pageFilter.length || bookFilter.length) throw new Error('prune looks at every course: run it without --pages or --books');
   const units = await collectUnits();
   const manifest = buildManifest(clipFiles());
   const orphans = orphanClips(units, manifest);
@@ -190,7 +194,7 @@ if (command === 'status') {
   import dir  copy recordings named by script number (001.mp3, 002.mp3 ...) into the course
   prune       delete recordings whose sentence was edited or removed (whole course only)
   manifest    rebuild public/audio/book/manifest.json from the files there
-  Add --pages=place-value,shapes-angles to status, todo or make to work on just those pages.
+  Add --pages=place-value,shapes-angles to status, todo or make to work on just those pages, and --books=ks1 for one course.
   Many sentences at once with Piper: python scripts/piper-batch.py --voice <voice.onnx> (reads audio-work/script.json).
 
 Recordings live in public/audio/book/ and are matched to sentences by the text they say, so editing a
