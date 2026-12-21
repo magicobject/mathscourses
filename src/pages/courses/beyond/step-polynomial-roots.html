@@ -6,6 +6,15 @@
       <h1>Polynomials, roots and symmetric functions</h1>
       <p class="lead">Many STEP questions give you a polynomial whose roots are ugly, then ask about an expression in those roots. You do not need the roots. The sum and product of the roots come straight from the coefficients, and a surprising number of expressions can be written using only those. That is the whole idea: change the viewpoint from &ldquo;find the roots&rdquo; to &ldquo;use what the coefficients already tell me&rdquo;. Every typed answer here is a whole number.</p>
       <p class="where-use"><b>Where you will use this:</b> in STEP-style questions about the roots of a quadratic or cubic, where the roots are never found, and in questions that build a new equation from the old one. Do these as short daily drills.</p>
+      <div class="key your-path">
+        <p><b>Your path on this page.</b></p>
+        <ul class="tick">
+          <li><b>First</b> (5 minutes): the warm-up, then section 1. Learn the two rewrites there by heart; every later section uses them.</li>
+          <li><b>Then</b> (about 40 minutes): sections 2 and 3 with their checks. Write the sum and the product of the new roots on separate lines every time.</li>
+          <li><b>Skip</b> the mixed review if every check so far went right first time.</li>
+          <li><b>Last</b> (about 45 minutes, on paper): the linked long question in <a href="#s-from-drill-to-exam">From drill to exam</a>, where each part hands you the tool for the next.</li>
+        </ul>
+      </div>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
   </div>
@@ -467,6 +476,66 @@
   </div>
 </section>
 
+<section>
+  <div class="wrap narrow">
+    <h2>From drill to exam</h2>
+    <p><b>Why the examples above are small.</b> Each drill asks for one number from one rewrite, so that you can practise reading the sums and products off the coefficients without a calculator and check yourself at once. A real STEP question on roots is worth 20 marks and takes about half an hour. It links the parts: the sums you find in part (i) feed a pattern in part (ii), the pattern builds a new equation in part (iii), and the new equation proves something surprising in part (iv). The questions above are the bricks; the long question is the wall.</p>
+    <p><b>What the long question looks like.</b> The cubic usually has roots you cannot find. You are asked for power sums first, then for a rule that gives every power sum from the earlier ones, then for the equation whose roots are a function of the old roots. Near the end there is often a &ldquo;show that&rdquo; whose quickest proof is the equation you built a part earlier.</p>
+    <div class="key">
+      <p><b>How to scale up from the drills:</b></p>
+      <ul class="tick">
+        <li>Write the three facts (the sum, the sum of the products in pairs, the product) at the top of your answer, and use them by name.</li>
+        <li>A root satisfies its own equation: use that to bring a high power of a root down to lower powers.</li>
+        <li>When a part says &ldquo;hence&rdquo;, look for the object the last part built and ask how to use it here.</li>
+      </ul>
+    </div>
+    <h3>A long question to try (20 marks)</h3>
+    <p class="intro">Allow about 40 minutes, and write your answer on paper. Each part has its own hints and its own mark scheme: open a part&rsquo;s mark scheme only when you have written that part. It uses this page and Further Pure <a href="../further-pure/roots-of-polynomials.html">Roots and coefficients</a>. In every part, {m:alpha}, {m:beta} and {m:gamma} are the roots of {m:g(x)=0}, where {m:g(x)=x^3-3x+1}.</p>
+    <div class="q" data-type="show" data-marks="4">
+      <p class="qtext"><b>(i)</b> [4 marks] Find {m:alpha^2+beta^2+gamma^2} and {m:alpha^3+beta^3+gamma^3}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Read off the three facts. The {m:x^2} coefficient is 0.</li><li>For the squares, use the rewrite from section 3.</li><li>For the cubes, each root satisfies {m:alpha^3=3alpha-1}.</li></ol>
+      <div class="solution">
+        <p>From {m:x^3+0x^2-3x+1}: {m:alpha+beta+gamma=0}, {m:alpha beta+beta gamma+gamma alpha=-3} and {m:alpha beta gamma=-1}.</p>
+        <p>{m:alpha^2+beta^2+gamma^2=(alpha+beta+gamma)^2-2(alpha beta+beta gamma+gamma alpha)=0-2(-3)=6}.</p>
+        <p>Each root satisfies the equation, so {m:alpha^3=3alpha-1}, and the same for {m:beta} and {m:gamma}. Adding, {m:alpha^3+beta^3+gamma^3=3(alpha+beta+gamma)-3=0-3=-3}.</p>
+        <ul class="markscheme"><li><b>B1</b> for the three facts 0, {m:-3} and {m:-1}</li><li><b>M1</b> for {m:(alpha+beta+gamma)^2-2(alpha beta+beta gamma+gamma alpha)}</li><li><b>A1</b> for 6</li><li><b>A1</b> for {m:-3}, from {m:alpha^3=3alpha-1} or another correct method</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="5">
+      <p class="qtext"><b>(ii)</b> [5 marks] Let {m:T_n=alpha^n+beta^n+gamma^n}. Show that {m:T_(n+3)=3T_(n+1)-T_n} for every whole number {m:n>=0}, and hence find {m:T_4} and {m:T_5}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Multiply {m:alpha^3=3alpha-1} by {m:alpha^n}.</li><li>Do the same for {m:beta} and {m:gamma}, and add.</li><li>{m:T_0=3}, because each root to the power 0 is 1. Part (i) gave {m:T_1}, {m:T_2} and {m:T_3}.</li></ol>
+      <div class="solution">
+        <p>Multiplying {m:alpha^3=3alpha-1} by {m:alpha^n} gives {m:alpha^(n+3)=3alpha^(n+1)-alpha^n}, and the same holds for {m:beta} and {m:gamma}. Adding the three, {m:T_(n+3)=3T_(n+1)-T_n}.</p>
+        <p>{m:T_0=3}, {m:T_1=0}, {m:T_2=6} and {m:T_3=-3} (part (i)). As a check, the rule gives {m:T_3=3T_1-T_0=-3}, which agrees.</p>
+        <p>{m:T_4=3T_2-T_1=18-0=18} and {m:T_5=3T_3-T_2=-9-6=-15}.</p>
+        <ul class="markscheme"><li><b>M1</b> for multiplying the equation by {m:alpha^n}</li><li><b>A1</b> for adding the three to get the rule</li><li><b>B1</b> for {m:T_0=3}</li><li><b>A1</b> for {m:T_4=18}</li><li><b>A1</b> for {m:T_5=-15}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="5">
+      <p class="qtext"><b>(iii)</b> [5 marks] Find the cubic equation {m:h(y)=0}, with {m:y^3} coefficient 1, whose roots are {m:alpha^2}, {m:beta^2} and {m:gamma^2}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>The sum of the new roots is in part (i).</li><li>For the products in pairs: {m:(alpha beta+beta gamma+gamma alpha)^2=alpha^2beta^2+beta^2gamma^2+gamma^2alpha^2+2alpha beta gamma(alpha+beta+gamma)}.</li><li>The product of the new roots is {m:(alpha beta gamma)^2}.</li></ol>
+      <div class="solution">
+        <p>Sum: {m:alpha^2+beta^2+gamma^2=6}, from part (i).</p>
+        <p>Products in pairs: {m:alpha^2beta^2+beta^2gamma^2+gamma^2alpha^2=(alpha beta+beta gamma+gamma alpha)^2-2alpha beta gamma(alpha+beta+gamma)=9-2(-1)(0)=9}.</p>
+        <p>Product: {m:alpha^2beta^2gamma^2=(alpha beta gamma)^2=1}.</p>
+        <p>So {m:h(y)=y^3-6y^2+9y-1}, and the equation is {m:y^3-6y^2+9y-1=0}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the sum 6 from part (i)</li><li><b>M1</b> for writing the sum of the products in pairs using the three facts</li><li><b>A1</b> for 9</li><li><b>B1</b> for the product 1</li><li><b>A1</b> for {m:y^3-6y^2+9y-1=0}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="6">
+      <p class="qtext"><b>(iv)</b> [6 marks] Show that {m:g(y-2)=h(y)} for every {m:y}, and hence that {m:alpha^2-2} is also a root of {m:g(x)=0}. Use {m:h} to find {m:(alpha^2-2)(beta^2-2)(gamma^2-2)}, and say why the value is the one you would expect if {m:alpha^2-2}, {m:beta^2-2} and {m:gamma^2-2} are {m:alpha}, {m:beta} and {m:gamma} in some order. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Expand {m:(y-2)^3-3(y-2)+1} and compare with part (iii).</li><li>Put {m:y=alpha^2}. What is {m:h(alpha^2)}?</li><li>{m:h(y)=(y-alpha^2)(y-beta^2)(y-gamma^2)}, so {m:h(2)} is close to the product you want.</li></ol>
+      <div class="solution">
+        <p>{m:g(y-2)=(y-2)^3-3(y-2)+1=(y^3-6y^2+12y-8)-3y+6+1=y^3-6y^2+9y-1=h(y)}.</p>
+        <p>{m:alpha^2} is a root of {m:h}, so {m:g(alpha^2-2)=h(alpha^2)=0}: {m:alpha^2-2} is a root of {m:g(x)=0}.</p>
+        <p>Since {m:h(y)=(y-alpha^2)(y-beta^2)(y-gamma^2)}, {m:h(2)=(2-alpha^2)(2-beta^2)(2-gamma^2)}. And {m:h(2)=8-24+18-1=1}. Changing the sign of all three brackets multiplies by {m:(-1)^3}, so {m:(alpha^2-2)(beta^2-2)(gamma^2-2)=-1}.</p>
+        <p>If the three numbers {m:alpha^2-2}, {m:beta^2-2} and {m:gamma^2-2} are the three roots in some order, their product must be {m:alpha beta gamma=-1}, and it is. Their sum is {m:6-6=0=alpha+beta+gamma} too, as it must be.</p>
+        <ul class="markscheme"><li><b>M1</b> for expanding {m:g(y-2)}</li><li><b>A1</b> for showing it equals {m:h(y)}</li><li><b>A1</b> for {m:g(alpha^2-2)=h(alpha^2)=0}</li><li><b>M1</b> for using {m:h(2)=(2-alpha^2)(2-beta^2)(2-gamma^2)}</li><li><b>A1</b> for the product {m:-1}, with the sign change explained</li><li><b>B1</b> for comparing with {m:alpha beta gamma=-1}</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section-alt">
   <div class="wrap narrow">
     <h2>Why it works</h2>
@@ -497,9 +566,11 @@
       <li><label><input type="checkbox"> use the sum, the sum of pairs and the product of the roots of a cubic</label></li>
       <li><label><input type="checkbox"> build a polynomial from its roots, with the signs right</label></li>
       <li><label><input type="checkbox"> say why the roots never needed to be found</label></li>
+      <li><label><input type="checkbox"> use the equation a root satisfies to reduce higher powers of the root</label></li>
     </ul>
     <p class="muted">Come back in a week and tick again, without looking.</p>
     {unlocks}
+    <p class="next-topic"><b>Next:</b> <a href="step-integration-tricks.html">Integration tricks: symmetry, reduction and parameters</a></p>
     <p><a class="btn btn-navy" href="index.html#pyramid">Back to the map</a></p>
   </div>
 </section>

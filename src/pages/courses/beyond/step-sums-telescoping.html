@@ -6,6 +6,15 @@
       <h1>Sums and telescoping</h1>
       <p class="lead">A sum with a hundred terms looks like a hundred pieces of work, and sometimes it is only two. If each term is a difference, the middle of the sum cancels, like the sections of a telescope folding away, and only the first and last pieces are left. This page is about spotting that, writing the terms in the right form, and counting what survives. Many answers are a sum multiplied by its denominator, so that you type a whole number.</p>
       <p class="where-use"><b>Where you will use this:</b> in STEP-style questions that ask you to sum a series in closed form, to show a sum is less than some number for every {m:n}, or to find a term from a formula for the sum. Do these as short daily drills.</p>
+      <div class="key your-path">
+        <p><b>Your path on this page.</b></p>
+        <ul class="tick">
+          <li><b>First</b> (5 minutes): the warm-up, then section 1. Most of the page rests on the idea there: write the term as a difference.</li>
+          <li><b>Then</b> (about 40 minutes): sections 2 and 3 with their checks. In section 3, write the first three and last three terms out in full every time, until you can count survivors without doing so.</li>
+          <li><b>Skip</b> the Flip it section on a first pass if time is short, and come back to it: it is short but it is examined.</li>
+          <li><b>Last</b> (about 45 minutes, on paper): <a href="#s-from-drill-to-exam">From drill to exam</a>. It shows how to prove a sum is less than a number when the sum has no closed form, then gives a long question to try.</li>
+        </ul>
+      </div>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
   </div>
@@ -464,6 +473,60 @@
   </div>
 </section>
 
+<section>
+  <div class="wrap narrow">
+    <h2>From drill to exam</h2>
+    <p><b>Why the examples above are small.</b> The drills ask for one number so that you can practise the cancelling itself, fast and without a calculator, and see at once whether it went right. A real STEP question on sums is worth 20 marks and takes about half an hour. It rarely asks for a number. It asks you to <em>show</em> a closed form, then to use it on a sum that does not telescope at all, often to prove that the sum stays below some value for every {m:n}.</p>
+    <p><b>What the long question looks like.</b> Part (i) is an identity you can check by combining fractions. Part (ii) says &ldquo;hence&rdquo;: sum it by cancelling. Then the question turns to a sum such as {m:sum(r=1, n) frac(1, r^2)}, which has no neat closed form, and asks for a bound. The move that links them is the one in the worked example below: replace each term by a slightly bigger one that does telescope.</p>
+    <div class="worked">
+      <h3>Worked example: a sum that stays below 2</h3>
+      <p>Show that {m:sum(r=1, n) frac(1, r^2)<2} for every whole number {m:n>=1}.</p>
+      <ol class="steps"><li>{m:frac(1, r^2)} does not split into a difference, so compare it with something that does. For {m:r>=2}, {m:r^2>r(r-1)>0}, so {m:frac(1, r^2)<frac(1, r(r-1))=frac(1, r-1)-frac(1, r)}.</li><li>Add these for {m:r} from 2 to {m:n}. The right-hand side telescopes: {m:(1-frac(1, 2))+(frac(1, 2)-frac(1, 3))}, and so on, up to {m:(frac(1, n-1)-frac(1, n))}, which is {m:1-frac(1, n)}.</li><li>Now add the first term, {m:frac(1, 1^2)=1}, which was left out: {m:sum(r=1, n) frac(1, r^2)<1+1-frac(1, n)=2-frac(1, n)<2} for {m:n>=2}. For {m:n=1} the sum is 1, which is less than 2 as well.</li></ol>
+      <p>So the sum is less than 2 for every {m:n}. The comparison starts at {m:r=2} because at {m:r=1} the bigger term {m:frac(1, r(r-1))} does not exist.</p>
+    </div>
+    <div class="key">
+      <p><b>How to scale up from the drills:</b></p>
+      <ul class="tick">
+        <li>When a sum will not telescope, look for a term that is a little bigger (or smaller) and will.</li>
+        <li>Say which terms the comparison covers, and add the ones it leaves out separately.</li>
+        <li>Check the small values of {m:n} on their own: a comparison that starts at {m:r=2} says nothing about {m:n=1}.</li>
+      </ul>
+    </div>
+    <h3>A long question to try (20 marks)</h3>
+    <p class="intro">Allow about 40 minutes, and write your answer on paper. Each part has its own hints and its own mark scheme: open a part&rsquo;s mark scheme only when you have written that part. It uses this page and Further Pure <a href="../further-pure/method-of-differences.html">Method of differences</a>.</p>
+    <div class="q" data-type="show" data-marks="6">
+      <p class="qtext"><b>(i)</b> [6 marks] Show that {m:frac(1, r(r+1))-frac(1, (r+1)(r+2))=frac(2, r(r+1)(r+2))}. Hence show that {m:sum(r=1, n) frac(1, r(r+1)(r+2))=frac(1, 4)-frac(1, 2(n+1)(n+2))}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Combine the left-hand side over {m:r(r+1)(r+2)}.</li><li>So the term is half of {m:f(r)-f(r+1)}, with {m:f(r)=frac(1, r(r+1))}.</li><li>Only {m:f(1)} and {m:f(n+1)} survive. Do not forget the half.</li></ol>
+      <div class="solution">
+        <p>Over the common denominator, {m:frac(1, r(r+1))-frac(1, (r+1)(r+2))=frac((r+2)-r, r(r+1)(r+2))=frac(2, r(r+1)(r+2))}.</p>
+        <p>Let {m:f(r)=frac(1, r(r+1))}. Then {m:frac(1, r(r+1)(r+2))=frac(1, 2)(f(r)-f(r+1))}. Adding for {m:r} from 1 to {m:n}, every middle piece cancels, leaving {m:frac(1, 2)(f(1)-f(n+1))}.</p>
+        <p>{m:f(1)=frac(1, 2)} and {m:f(n+1)=frac(1, (n+1)(n+2))}, so the sum is {m:frac(1, 2)(frac(1, 2)-frac(1, (n+1)(n+2)))=frac(1, 4)-frac(1, 2(n+1)(n+2))}, as required.</p>
+        <ul class="markscheme"><li><b>M1</b> for combining over {m:r(r+1)(r+2)}</li><li><b>A1</b> for the identity, with the numerator {m:(r+2)-r=2} shown</li><li><b>M1</b> for writing the term as half of {m:f(r)-f(r+1)} and summing</li><li><b>A1</b> for the survivors {m:f(1)} and {m:f(n+1)} only</li><li><b>M1</b> for {m:f(1)=frac(1, 2)} and the factor {m:frac(1, 2)} kept</li><li><b>A1</b> for the given result, with no step skipped</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="7">
+      <p class="qtext"><b>(ii)</b> [7 marks] Show that {m:frac(1, r^3)<frac(1, (r-1)r(r+1))} for every whole number {m:r>=2}. Hence, using part (i), show that {m:sum(r=1, n) frac(1, r^3)<frac(5, 4)} for every whole number {m:n>=1}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Multiply out {m:(r-1)r(r+1)}. How does it compare with {m:r^3}?</li><li>In the sum of {m:frac(1, (r-1)r(r+1))} from {m:r=2}, put {m:k=r-1}. It becomes the sum in part (i), with a different last value.</li><li>The term {m:r=1} is not covered by the comparison: add it on its own.</li></ol>
+      <div class="solution">
+        <p>{m:(r-1)r(r+1)=r(r^2-1)=r^3-r}. For {m:r>=2} this is positive and less than {m:r^3}, so its reciprocal is bigger: {m:frac(1, r^3)<frac(1, (r-1)r(r+1))}.</p>
+        <p>Adding for {m:r} from 2 to {m:n} and putting {m:k=r-1}, which runs from 1 to {m:n-1}: {m:sum(r=2, n) frac(1, (r-1)r(r+1))=sum(k=1, n-1) frac(1, k(k+1)(k+2))=frac(1, 4)-frac(1, 2n(n+1))}, by part (i) with {m:n-1} in place of {m:n}.</p>
+        <p>So for {m:n>=2}, {m:sum(r=1, n) frac(1, r^3)<1+frac(1, 4)-frac(1, 2n(n+1))<frac(5, 4)}. For {m:n=1} the sum is 1, which is also less than {m:frac(5, 4)}. So the sum is less than {m:frac(5, 4)} for every {m:n}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:(r-1)r(r+1)=r^3-r}</li><li><b>A1</b> for the inequality, with the reason that both are positive and {m:r^3-r<r^3}</li><li><b>M1</b> for the change {m:k=r-1} to match part (i)</li><li><b>A1</b> for {m:frac(1, 4)-frac(1, 2n(n+1))}</li><li><b>M1</b> for adding the first term, 1, separately</li><li><b>A1</b> for the bound {m:frac(5, 4)}</li><li><b>B1</b> for dealing with {m:n=1}</li></ul>
+      </div>
+    </div>
+    <div class="q" data-type="show" data-marks="7">
+      <p class="qtext"><b>(iii)</b> [7 marks] Keep the first two terms exact and use the comparison only from {m:r=3}. Show that {m:sum(r=1, n) frac(1, r^3)<frac(29, 24)} for every whole number {m:n>=1}. By finding {m:frac(1, r^3-r)-frac(1, r^3)}, explain why starting the comparison one term later improves the bound by exactly {m:frac(1, 24)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>From {m:r=3}, the shifted sum starts at {m:k=2}: it is part (i)&rsquo;s sum minus its first term.</li><li>The first term of part (i)&rsquo;s sum is {m:frac(1, 1*2*3)}.</li><li>The difference {m:frac(1, r^3-r)-frac(1, r^3)} is the amount each comparison overestimates by. What is it at {m:r=2}?</li></ol>
+      <div class="solution">
+        <p>For {m:n>=3}, with {m:k=r-1} running from 2 to {m:n-1}: {m:sum(r=3, n) frac(1, (r-1)r(r+1))=sum(k=2, n-1) frac(1, k(k+1)(k+2))=(frac(1, 4)-frac(1, 2n(n+1)))-frac(1, 6)=frac(1, 12)-frac(1, 2n(n+1))}, taking away the {m:k=1} term {m:frac(1, 1*2*3)=frac(1, 6)}.</p>
+        <p>So {m:sum(r=1, n) frac(1, r^3)<1+frac(1, 8)+frac(1, 12)=frac(24+3+2, 24)=frac(29, 24)} for {m:n>=3}. For {m:n=1} and {m:n=2} the sums are 1 and {m:frac(9, 8)=frac(27, 24)}, both less than {m:frac(29, 24)}.</p>
+        <p>Each comparison overestimates its term by {m:frac(1, r^3-r)-frac(1, r^3)=frac(r^3-(r^3-r), r^3(r^3-r))=frac(1, r^3(r^2-1))}. At {m:r=2} that is {m:frac(1, 8*3)=frac(1, 24)}, the largest of the overestimates, and it is the only one that part (iii) avoids. So the new bound is smaller by exactly {m:frac(1, 24)}: {m:frac(5, 4)-frac(1, 24)=frac(30-1, 24)=frac(29, 24)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the shifted sum starting at {m:k=2}</li><li><b>A1</b> for {m:frac(1, 12)-frac(1, 2n(n+1))}</li><li><b>M1</b> for adding {m:1+frac(1, 8)}</li><li><b>A1</b> for the bound {m:frac(29, 24)}</li><li><b>B1</b> for checking {m:n=1} and {m:n=2}</li><li><b>M1</b> for {m:frac(1, r^3-r)-frac(1, r^3)=frac(1, r^3(r^2-1))}</li><li><b>A1</b> for {m:frac(1, 24)} at {m:r=2}, matching {m:frac(5, 4)-frac(29, 24)}</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section-alt">
   <div class="wrap narrow">
     <h2>Why it works</h2>
@@ -494,9 +557,11 @@
       <li><label><input type="checkbox"> count the survivors for a gap of 2 or 3</label></li>
       <li><label><input type="checkbox"> find the sum to infinity of a telescoping series</label></li>
       <li><label><input type="checkbox"> find the {m:n}th term from the sum {m:S(n)}</label></li>
+      <li><label><input type="checkbox"> bound a sum that does not telescope by comparing it with one that does</label></li>
     </ul>
     <p class="muted">Come back in a week and tick again, without looking.</p>
     {unlocks}
+    <p class="next-topic"><b>Next:</b> <a href="step-functional-equations.html">Functional equations and iteration</a></p>
     <p><a class="btn btn-navy" href="index.html#pyramid">Back to the map</a></p>
   </div>
 </section>

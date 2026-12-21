@@ -12,6 +12,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { checkDrillToExamShape, isCapstonePart } from './support/beyond-toolkit-page.mjs';
+import * as exact from './support/beyond-toolkit-page.mjs';
 
 const SOURCE = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'beyond', 'step-functional-equations.html'), 'utf8');
 const plain = (html) => html.replace(/<[^>]+>/g, ' ').replace(/\{md?:[^{}]*\}/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').trim();
@@ -104,7 +106,7 @@ test('a mark scheme has as many marks as its question, and its last line names t
     assert.equal(lines.length, q.marks, `${q.text.slice(0, 60)}: ${lines.length} mark lines for ${q.marks} marks`);
     if (q.answers !== undefined) assert.ok(lines.at(-1)[2].includes(q.answers), `${q.text.slice(0, 60)}: last mark line names the key`);
   }
-  const examQuestions = questions.filter((candidate) => candidate.marks > 0);
+  const examQuestions = questions.filter((candidate) => candidate.marks > 0 && !isCapstonePart(candidate.raw));
   const total = (part) => part.reduce((t, q) => t + q.marks, 0);
   assert.equal(total(examQuestions), 10);
   assert.equal(total(examQuestions.slice(0, 3)), 6);
@@ -183,4 +185,51 @@ test('the faded blanks are the values worked out here', () => {
     [12 + 2 * 1 , f(1)],
     [2, 3 / 3],
   ]);
+});
+
+// ---------- From drill to exam: every linear f with f(f(x)) = 4x - 3, and the long question, recomputed ----------
+test('the page has its path box, From drill to exam with a 20-mark long question, and a Next line', () => {
+  checkDrillToExamShape(SOURCE, 'step-functional-equations');
+});
+
+test('the worked example: exactly two linear functions satisfy f(f(x)) = 4x - 3', () => {
+  // a^2 = 4 and b(a + 1) = -3: a is 2 or -2, and each gives one b
+  const solutions = [2, -2].map((a) => ({ a, b: -3 / (a + 1) }));
+  assert.deepEqual(solutions, [{ a: 2, b: -1 }, { a: -2, b: 3 }]);
+  for (const { a, b } of solutions) {
+    for (let x = -6; x <= 6; x += 1) assert.equal(a * (a * x + b) + b, 4 * x - 3);
+  }
+  // no other a: a^2 = 4 has only these roots, and a = -1 would make b(a + 1) = 0, not -3
+  for (let a = -20; a <= 20; a += 1) if (a * a === 4) assert.ok(a === 2 || a === -2);
+});
+
+test('the long question on f(x + y) + f(x - y) = 2f(x) + 2f(y): every step is recomputed', () => {
+  const satisfies = (f) => {
+    for (let x = -5; x <= 5; x += 0.5) for (let y = -5; y <= 5; y += 0.5) {
+      if (Math.abs(f(x + y) + f(x - y) - 2 * f(x) - 2 * f(y)) > 1e-9) return false;
+    }
+    return true;
+  };
+  // (i) and (ii): bx^2 works, f(0) = 0, f is even, and the induction step's algebra
+  for (const b of [-3, 0.5, 5]) {
+    const f = (x) => b * x * x;
+    assert.ok(satisfies(f));
+    assert.equal(f(0) + 0, 0);
+    for (let n = 1; n <= 12; n += 1) for (const x of [-2, 0.5, 3]) assert.ok(Math.abs(f(n * x) - n * n * f(x)) < 1e-9);
+  }
+  for (let n = 2; n <= 50; n += 1) assert.equal(2 * n * n + 2 - (n - 1) ** 2, (n + 1) ** 2);
+  // (iii) for a cubic ax^3 + bx^2 + cx + d, left minus right is 6axy^2 - 2ay^3 - 2cy - 2d
+  for (const [a, b, c, d] of [[1, 2, 3, 4], [-2, 0, 5, -1], [0, 3, 0, 0], [3, -1, -2, 7]]) {
+    const f = (x) => a * x ** 3 + b * x * x + c * x + d;
+    for (let x = -3; x <= 3; x += 1) for (let y = -3; y <= 3; y += 1) {
+      assert.ok(f(x + y) + f(x - y) - 2 * f(x) - 2 * f(y) === 6 * a * x * y * y - 2 * a * y ** 3 - 2 * c * y - 2 * d);
+      assert.equal((x + y) ** 3 + (x - y) ** 3, 2 * x ** 3 + 6 * x * y * y);
+      assert.equal((x + y) ** 2 + (x - y) ** 2, 2 * x * x + 2 * y * y);
+    }
+    assert.equal(satisfies(f), a === 0 && c === 0 && d === 0, `[${a}, ${b}, ${c}, ${d}]`);
+  }
+  // (iv) f(j/k) = (j/k)^2 f(1), and f(-5/2) = 75/4 when f(1) = 3
+  const { fr, mul, eq } = exact;
+  assert.ok(eq(mul(fr(25, 4), fr(3)), fr(75, 4)));
+  assert.ok(eq(mul(mul(fr(-5, 2), fr(-5, 2)), fr(3)), fr(75, 4)));
 });
