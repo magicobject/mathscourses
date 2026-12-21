@@ -47,7 +47,13 @@
 <section>
   <div class="wrap narrow">
     <h2>1. Short division with 3-digit numbers</h2>
-    <div class="key"><p><b>Pip says:</b> {term:short-division} is a quick way to divide by a 1-digit number. Work from the left, one digit at a time. If a digit does not divide exactly, the {term:remainder} is carried to the next digit and joins it, as tens.</p></div>
+    <div class="key"><p><b>Pip says:</b> {term:short-division} is a quick way to divide by a 1-digit number. Work from the left, one digit at a time. Sometimes a digit does not divide exactly. 9 &divide; 2 is 4, with 1 left over, because 2 &times; 4 = 8. The 1 left over is the {term:remainder}. In short division the remainder is carried to the next digit and joins it, as tens. You can check a division by multiplying: the answer times the number you divided by gives the number you started with.</p></div>
+    <p>Here is 756 &divide; 3, set out in columns. The carried digit is written small, beside the next digit.</p>
+    <table class="ks2-pv-table">
+      <caption>756 &divide; 3, in short division. The small 1 is the remainder carried from the hundreds. It joins the 5 to make 15.</caption>
+      <thead><tr><td></td><th scope="col">Hundreds</th><th scope="col">Tens</th><th scope="col">Ones</th></tr></thead>
+      <tbody><tr><th scope="row">Answer</th><td>2</td><td>5</td><td>2</td></tr><tr><th scope="row">756 &divide; 3</th><td>7</td><td><small>1</small>5</td><td>6</td></tr></tbody>
+    </table>
     <div class="worked">
       <h3>Worked example</h3>
       <p>Work out 756 &divide; 3.</p>
@@ -68,6 +74,7 @@
       </ol>
       <details class="check-line"><summary>Check your answer</summary><p>The 2 carried and the 8 make 28. 28 &divide; 4 = 7. So 948 &divide; 4 = 237.</p></details>
     </div>
+    <p>Sometimes a digit is too small to divide. Take 618 &divide; 6. 6 &divide; 6 = 1. Next digit: 1. 1 &divide; 6 = 0 remainder 1, so write 0 and carry the 1. The 1 carried and the 8 make 18. 18 &divide; 6 = 3. So 618 &divide; 6 = 103.</p>
   </div>
 </section>
 
@@ -89,11 +96,11 @@
     <div class="q" data-answers="183" data-mode="value">
       <p class="qtext">What is 915 &divide; 5?</p>
       <ol class="ladder"><li>Start with 9 &divide; 5, and carry the remainder.</li><li>The carried remainder and the next digit join as tens.</li></ol>
-      <ul class="wrong"><li data-if="173">173 &times; 5 = 865, which is less than 915. Check your carrying.</li></ul>
+      <ul class="wrong"><li data-if="173">173 &times; 5 = 865, which is less than 915. Check your carrying.</li><li data-if="101">You did not carry the remainders. 9 &divide; 5 = 1 remainder 4, and the 4 joins the next digit.</li></ul>
       <div class="solution"><p>Start with 9. 9 &divide; 5 = 1 remainder 4. Carry the 4. The 4 carried and the 1 make 41. 41 &divide; 5 = 8 remainder 1. Carry the 1. The 1 carried and the 5 make 15. 15 &divide; 5 = 3. So 915 &divide; 5 = 183.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which multiplication checks that 288 &divide; 9 = 32?</p>
+      <p class="qtext">Which calculation checks that 288 &divide; 9 = 32?</p>
       <ul class="options">
         <li data-correct>32 &times; 9</li>
         <li data-why="Division is undone by multiplying, not adding.">32 + 9</li>
@@ -167,6 +174,11 @@
   <div class="wrap narrow">
     <h2>3. Short division with remainders</h2>
     <div class="key"><p><b>Pip says:</b> sometimes a number does not divide exactly. The amount left over is the remainder. The remainder is always smaller than the number you divide by. We write 17 &divide; 5 = 3 remainder 2.</p></div>
+    <table class="ks2-pv-table">
+      <caption>275 &divide; 4, in short division. 3 is left at the end, so the answer is 68 remainder 3.</caption>
+      <thead><tr><td></td><th scope="col">Hundreds</th><th scope="col">Tens</th><th scope="col">Ones</th><th scope="col">Remainder</th></tr></thead>
+      <tbody><tr><th scope="row">Answer</th><td>0</td><td>6</td><td>8</td><td>3</td></tr><tr><th scope="row">275 &divide; 4</th><td>2</td><td><small>2</small>7</td><td><small>3</small>5</td><td></td></tr></tbody>
+    </table>
     <div class="worked">
       <h3>Worked example</h3>
       <p>Work out 275 &divide; 4.</p>
@@ -217,7 +229,7 @@
     </div>
     <div class="q" data-answers="33" data-mode="value">
       <p class="qtext">What is the whole number part of 233 &divide; 7?</p>
-      <ol class="ladder"><li>Short division: 23 &divide; 7 = 3 remainder 2.</li><li>Carry the 2 to make 23. Then 23 &divide; 7.</li></ol>
+      <ol class="ladder"><li>Start with 2 &divide; 7. It is too small, so carry the 2 to make 23.</li><li>23 &divide; 7 = 3 remainder 2. Carry the 2 to the last digit.</li></ol>
       <ul class="wrong"><li data-if="34">7 &times; 34 = 238, which is bigger than 233.</li></ul>
       <div class="solution"><p>Start with 2. 2 &divide; 7 = 0 remainder 2. Carry the 2. The 2 carried and the 3 make 23. 23 &divide; 7 = 3 remainder 2. Carry the 2. The 2 carried and the 3 make 23. 23 &divide; 7 = 3 remainder 2. So 233 &divide; 7 = 33 remainder 2. The whole number part is 33.</p></div>
     </div>
@@ -296,7 +308,7 @@
 <section>
   <div class="wrap narrow">
     <h2>5. Solving division problems</h2>
-    <div class="key"><p><b>Pip says:</b> first work out what the question is asking. Then divide. Then check by multiplying your answer by the number you divided by.</p></div>
+    <div class="key"><p><b>Pip says:</b> first work out what the question is asking. Then {term:divide}. Then check with the {term:inverse}: multiply your answer by the number you divided by.</p></div>
     <div class="worked">
       <h3>Worked example</h3>
       <p>A farmer packs 1800 eggs into boxes of 6. How many boxes does she fill?</p>
@@ -315,7 +327,7 @@
         <li>43 &divide; 8 = 5 remainder 3. Carry the 3.</li>
         <li>Now finish the last two digits.</li>
       </ol>
-      <details class="check-line"><summary>Check your answer</summary><p>Each winner gets 540 pounds. Check: 540 &times; 8 = 4320.</p></details>
+      <details class="check-line"><summary>Check your answer</summary><p>The 3 carried and the 2 make 32. 32 &divide; 8 = 4. Last digit: 0 &divide; 8 = 0. So 4320 &divide; 8 = 540. Each winner gets 540 pounds. Check: 540 &times; 8 = 4320.</p></details>
     </div>
   </div>
 </section>
@@ -342,7 +354,7 @@
         <li data-correct>800</li>
         <li data-why="8000 &times; 6 = 48000, which is much more than 4812.">8000</li>
       </ul>
-      <ol class="ladder"><li>Round 4812 to 4800.</li><li>How many 6s are in 48? Then add the zeros.</li></ol>
+      <ol class="ladder"><li>{term:estimate}: round 4812 to 4800.</li><li>How many 6s are in 48? Then add the zeros.</li></ol>
       <div class="solution"><p>4812 is about 4800. 48 &divide; 6 = 8, so 4800 &divide; 6 = 800.</p></div>
     </div>
   </div>
@@ -359,7 +371,7 @@
     <div class="q" data-answers="860" data-mode="value">
       <p class="qtext" data-say="What is the missing number? The missing number divided by 4 equals 215.">What is the missing number? ? &divide; 4 = 215</p>
       <ol class="ladder"><li>Undo the dividing by multiplying.</li><li>Multiply 215 by 4.</li></ol>
-      <ul class="wrong"><li data-if="53">53 is roughly 215 &divide; 4.</li><li data-if="219">219 is 215 + 4. Undo dividing by multiplying.</li></ul>
+      <ul class="wrong"><li data-if="53">You divided 215 by 4. Undo dividing by multiplying.</li><li data-if="219">219 is 215 + 4. Undo dividing by multiplying.</li></ul>
       <div class="solution"><p>215 &times; 4 = 860. Check: 860 &divide; 4 = 215.</p></div>
     </div>
     <div class="q" data-answers="142" data-mode="value">
@@ -407,15 +419,15 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Always, sometimes or never?</h2>
-    <div class="q" data-type="mc">
-      <p class="qtext">&ldquo;When you divide by 5, the remainder can be 5.&rdquo; Is that always, sometimes or never true?</p>
+    <div class="q" data-type="mc" data-fixed-order>
+      <p class="qtext">&ldquo;When you divide a 3-digit number by 9, the answer has 3 digits.&rdquo; Is that always, sometimes or never true?</p>
       <ul class="options">
-        <li data-why="Try 12 &divide; 5. What is the remainder?">Always</li>
-        <li data-why="If 5 were left over, could you make one more group of 5?">Sometimes</li>
-        <li data-correct>Never</li>
+        <li data-why="Try 108 &divide; 9. How many digits does the answer have?">Always</li>
+        <li data-correct>Sometimes</li>
+        <li data-why="Try 900 &divide; 9. How many digits does the answer have?">Never</li>
       </ul>
-      <ol class="ladder"><li>What happens if 5 are left over?</li><li>Could you make one more group of 5?</li></ol>
-      <div class="solution"><p>If 5 are left over, you can make one more group of 5. So the remainder is always less than 5. It is never 5.</p></div>
+      <ol class="ladder"><li>Try 900 &divide; 9.</li><li>Now try 108 &divide; 9. The first digit is too small to divide.</li></ol>
+      <div class="solution"><p>900 &divide; 9 = 100, which has 3 digits. 108 &divide; 9 = 12, which has 2 digits. So it is sometimes true.</p></div>
     </div>
     <div class="ks2-duck"><p><b>Explain it to the Duck:</b> say out loud why the remainder is always smaller than the number you divide by.</p></div>
   </div>
@@ -426,7 +438,7 @@
     <h2>Challenge</h2>
     <div class="q" data-answers="53" data-mode="value">
       <p class="qtext">I am a number between 50 and 60. When you divide me by 7, the remainder is 4. What number am I?</p>
-      <ol class="ladder"><li>List the multiples of 7 near 50: 49, 56, &hellip;</li><li>Add 4 to a multiple of 7.</li></ol>
+      <ol class="ladder"><li>List the {term:multiple|multiples} of 7 near 50: 49, 56, &hellip;</li><li>Add 4 to a multiple of 7.</li></ol>
       <ul class="wrong"><li data-if="49">49 &divide; 7 = 7 with no remainder.</li><li data-if="60">60 &divide; 7 = 8 remainder 4, but 60 is not between 50 and 60.</li></ul>
       <div class="solution"><p>7 &times; 7 = 49. 49 + 4 = 53. 53 &divide; 7 = 7 remainder 4. I am 53.</p></div>
     </div>
