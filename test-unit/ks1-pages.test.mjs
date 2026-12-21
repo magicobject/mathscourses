@@ -30,7 +30,7 @@ test('there is at least one live mission', () => assert.ok(live.length >= 1));
 for (const mission of live) {
   const html = readFileSync(mission.pageFile, 'utf8');
   test(`${mission.id}: steps, questions, clues and a sticker`, () => {
-    const steps = [...html.matchAll(/<section class="ks1-step" data-step-label="([^"]+)">/g)].map((found) => found[1]);
+    const steps = [...html.matchAll(/<section class="ks1-step" data-step-label="([^"]+)"[^>]*>/g)].map((found) => found[1]);
     assert.ok(steps.length >= 5 && steps.length <= 9, `${steps.length} steps`);
     assert.equal(steps.at(-1), 'Sticker', 'the last step is the sticker');
     assert.equal((html.match(/<section/g) ?? []).length, steps.length, 'every section is a step');
@@ -51,6 +51,16 @@ for (const mission of live) {
   test(`${mission.id}: every line is short and uses only words of the word list`, () => {
     const problems = linesOf(html).flatMap(([kind, text]) => lintLine(text, { kind, year: mission.year, allowedWords }));
     assert.deepEqual(problems, []);
+  });
+  test(`${mission.id}: every step says in "On this page" what it teaches, in words a child can read`, () => {
+    const sections = [...html.matchAll(/<section class="ks1-step"([^>]*)>\s*<h2[^>]*>([^<]*)<\/h2>/g)];
+    assert.ok(sections.length >= 5);
+    for (const [, attributes, heading] of sections) {
+      const teaches = attributes.match(/data-contents="([^"]*)"/)?.[1];
+      assert.ok(teaches, `the step "${heading}" has a data-contents line`);
+      assert.notEqual(teaches.toLowerCase(), heading.toLowerCase());
+      assert.deepEqual(lintLine(teaches, { kind: 'spoken', year: mission.year, allowedWords }), [], `"${teaches}"`);
+    }
   });
   test(`${mission.id}: a multiple-choice question has exactly one right option and a reason for each wrong one`, () => {
     for (const block of html.match(/<ul class="options">[\s\S]*?<\/ul>/g) ?? []) {

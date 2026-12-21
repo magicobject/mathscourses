@@ -67,3 +67,35 @@ test('/courses/ks1/y1-add-20.html: there is no "Skip the basics" and no "Know th
   await expect(page.locator('.fast-link')).toHaveCount(0);
   await expect(page.locator('.fast-toggle:not(.fast-print)')).toHaveCount(0);
 });
+
+test('/courses/ks1/y1-add-20.html: "On this page" comes first, says what each part teaches, and a tap goes to that step', async ({ page }) => {
+  await page.goto(PAGE);
+  const contents = page.locator('nav.ks1-contents');
+  await expect(contents.getByText('On this page', { exact: true })).toBeVisible();
+  const links = contents.locator('a');
+  expect(await links.count()).toBeGreaterThanOrEqual(5);
+  // before any of the work: it sits above the first step
+  const contentsBox = (await contents.boundingBox())!;
+  const firstStepBox = (await page.locator('section.ks1-step').first().boundingBox())!;
+  expect(contentsBox.y + contentsBox.height).toBeLessThanOrEqual(firstStepBox.y + 1);
+  expect((await links.first().boundingBox())!.height).toBeGreaterThanOrEqual(56);
+  await expect(links.first()).toHaveAttribute('aria-current', 'step');
+  await links.nth(2).click();
+  await expect(page.locator('section.ks1-step:not([hidden]) h2')).toHaveText('Look and think');
+  await expect(links.nth(2)).toHaveAttribute('aria-current', 'step');
+  await expect(links.first()).not.toHaveAttribute('aria-current', 'step');
+  await page.getByRole('button', { name: 'Show the whole page' }).click();
+  await expect(links.first()).not.toHaveAttribute('aria-current', 'step');
+  await links.nth(3).click();
+  await expect(page.locator('section.ks1-step:not([hidden])')).toHaveCount(await page.locator('section.ks1-step').count());
+});
+
+test('/courses/ks1/y2-times-5.html: "On this page" is axe clean and fits 320px, light and dark', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 700 });
+  for (const scheme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.goto('/courses/ks1/y2-times-5.html');
+    expect(await violations(page)).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  }
+});

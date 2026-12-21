@@ -153,7 +153,7 @@ The sticker (the medal with one of the cast, chosen from the mission id) goes on
 1. **Fewer things on the page.** Take away anything that is not the lesson or the work.
 2. **The page tools (Calm, Play, Reading options) sit in one row**, the Reading options button on the same line as the Calm and Play buttons. What Calm and Play mean must be clear: help appears on hover and on focus, and (because a child on a tablet has no hover) also on a tap, in words from the word list.
 3. **Voice: the same Scottish voice as KS2 and KS3** (Alba), at the **slow, deliberate speed** (already chosen, 20 Dec 2026). Every mission page already written gets its recordings, and each new page gets them as it is written, not later.
-4. **"On this page" comes first**, before any of the work. Each entry says what that part of the page teaches, not just a name.
+4. **"On this page" comes first**, before any of the work. Each entry says what that part of the page teaches, not just a name. (Built 22 Dec 2026: the line for each part is the `data-contents` attribute on that step's `<section>` in the mission's `page.html`, one place per mission, written by Claude for the owner to correct; `scripts/build-ks1.mjs` lists them above the first step, and `test-unit/ks1-pages.test.mjs` holds them to the word list and 8 words a sentence. They are text only, not narrated.)
 5. **A picture that belongs to a question goes at the top of that question**, above its words.
 6. **"Skip the basics" is removed.**
 7. **Print Worksheet and Print with answers become icons**, placed at the side with the same Top button the other courses have.

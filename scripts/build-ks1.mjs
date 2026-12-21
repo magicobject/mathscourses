@@ -74,9 +74,26 @@ function renderStagePreview() {
     .replace(/\{ten-frame:(\d+)\}/g, (_, count) => { figureNumber += 1; return tenFrameSvg(Number(count), `tf${figureNumber}`); });
 }
 
+// "On this page" (docs/ks1-design.md section 11, decision 4): the contents come first, before any of the work. Each step
+// says in its own data-contents attribute (page.html, written once, next to the step) what that part teaches; the build
+// gives each step an id and lists them here. Without scripts the links still work (every step is on the page).
+function renderContents(mission, steps) {
+  const entries = [...steps.matchAll(/<section class="ks1-step" id="(step-\d+)"[^>]*data-contents="([^"]*)"[^>]*>\s*<h2[^>]*>([^<]*)<\/h2>/g)];
+  const stepCount = (steps.match(/<section class="ks1-step"/g) ?? []).length;
+  if (entries.length !== stepCount) throw new Error(`ks1: ${mission.id} every step needs a data-contents line (what that part teaches)`);
+  return `<nav class="ks1-contents" aria-labelledby="ks1-contents-title">
+  <p class="ks1-contents-title" id="ks1-contents-title">On this page</p>
+  <ol>
+${entries.map(([, id, teaches, heading]) => `    <li><a href="#${id}"><span class="ks1-contents-name">${heading}</span> <span class="ks1-contents-teaches">${teaches}</span></a></li>`).join('\n')}
+  </ol>
+</nav>`;
+}
+
 // A live mission: its page.html holds the steps (<section class="ks1-step">); the build adds the stage around them.
 function renderMission(mission) {
-  const steps = expandFigures(readFileSync(mission.pageFile, 'utf8').trimEnd(), mission.id);
+  let stepNumber = 0;
+  const steps = expandFigures(readFileSync(mission.pageFile, 'utf8').trimEnd(), mission.id)
+    .replace(/<section class="ks1-step"/g, () => { stepNumber += 1; return `<section class="ks1-step" id="step-${stepNumber}"`; });
   return `<main class="book ks1 ks1-y${mission.year} ks1-stage" data-book-page="topic" data-topic="${mission.id}" data-ks1-stage>
 <header class="ks1-stage-bar">
   <a class="ks1-stage-back" href="index.html">All missions</a>
@@ -85,6 +102,7 @@ function renderMission(mission) {
 <h1 class="ks1-stage-title">${esc(mission.title)}</h1>
 <p class="ks1-wip-line">Work in progress</p>
 <p class="progress-line" data-topic-progress aria-live="polite" hidden></p>
+${renderContents(mission, steps)}
 ${steps}
 </main>`;
 }
