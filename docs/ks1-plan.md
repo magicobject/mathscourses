@@ -1,6 +1,6 @@
 # Key Stage 1 Maths Course: plan (draft 1, 18 Dec 2026)
 
-Status (19 Dec 2026): **agreed**. The owner accepted the recommended default for every decision in section 14, and ruled that testing with children (D4) is not feasible, so stand-in reviews replace it (see D4). The build has started with the skeleton (hub and mission folders, hidden and unlinked); no mission is written yet. Related: [ks2-plan.md](ks2-plan.md), [ks2-design.md](ks2-design.md), [ks2-authoring.md](ks2-authoring.md), [course-lessons.md](course-lessons.md), [book-authoring.md](book-authoring.md).
+Status (20 Dec 2026): **live as a work in progress** (owner: "go live for me to review it"; the hub, the missions written so far and a "Work in progress" card on the Courses page; still `noindex`). Status (19 Dec 2026): **agreed**. The owner accepted the recommended default for every decision in section 14, and ruled that testing with children (D4) is not feasible, so stand-in reviews replace it (see D4). The build has started with the skeleton (hub and mission folders, hidden and unlinked); no mission is written yet. Related: [ks2-plan.md](ks2-plan.md), [ks2-design.md](ks2-design.md), [ks2-authoring.md](ks2-authoring.md), [course-lessons.md](course-lessons.md), [book-authoring.md](book-authoring.md).
 
 ## 1. Aim
 

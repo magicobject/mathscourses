@@ -970,6 +970,10 @@ test.describe('the Courses page', () => {
     const furtherMechanics = page.locator('.card', { hasText: 'Further Mechanics' });
     await expect(furtherMechanics.getByRole('link')).toHaveCount(1);
     await expect(furtherMechanics.getByRole('link', { name: /Open the Further Mechanics topics/ })).toHaveAttribute('href', 'further-mechanics/');
+    const ks1 = page.locator('.card', { hasText: 'KS1 Maths Missions' });
+    await expect(ks1).toContainText('Work in progress');
+    await expect(ks1.getByRole('link')).toHaveCount(1);
+    await expect(ks1.getByRole('link', { name: /Open the KS1 missions/ })).toHaveAttribute('href', 'ks1/');
     const beyond = page.locator('.card', { hasText: 'Beyond A-level' });
     await expect(beyond.getByRole('link')).toHaveCount(1);
     await expect(beyond.getByRole('link', { name: /Open the Beyond A-level topics/ })).toHaveAttribute('href', 'beyond/');

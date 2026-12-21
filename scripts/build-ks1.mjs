@@ -2,8 +2,8 @@
 // Builds the KS1 course (public/courses/ks1/) from src/book/ks1/. scripts/build.mjs runs this after the KS2 build.
 // Plan: docs/ks1-plan.md. Every mission is a folder (src/book/ks1/missions/<id>/); one with page.html is live and gets
 // its own page, the rest are shown on the hub as "coming soon". Nothing here is a hand-kept list.
-// Stage 1 (skeleton): only the hub is built. It is noindex and nothing links to it until the pilot has passed
-// (plan section 13, phase 1), so the site has no public KS1 page yet.
+// Work in progress (owner decision, 20 Dec 2026): the hub and the missions written so far are built and linked from the
+// Courses page, marked as a work in progress, and stay noindex until the owner has reviewed the course.
 
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -14,6 +14,7 @@ import { writeBookPages, writeSearchIndex } from './book-build-lib.mjs';
 import { loadShell } from './page-shell.mjs';
 import { readFileSync } from 'node:fs';
 import { tenFrameSvg } from '../src/book/ks1/preview/figures.mjs';
+import { expandFigures } from '../src/book/ks1/figures.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const BOOK = 'ks1';
@@ -55,7 +56,7 @@ function renderHub() {
     <h1>Maths missions for Years 1 and 2</h1>
     <p class="ks1-lead">Short, friendly maths missions for ages 5 to 7. Count, play and wonder with Pip, Dot, Duck and Captain Count.</p>
     <p>Your progress stays on this device. Nothing is sent anywhere.</p>
-    <p class="ks1-note">We are writing the missions now. Every one is marked "Coming soon" for the moment.</p>
+    <p class="ks1-note ks1-wip"><strong>Work in progress.</strong> We are still writing this course. The missions marked &ldquo;Coming soon&rdquo; are not ready yet, and the ones that are ready may change.</p>
     <div class="ks1-controls" data-ks1-controls></div>
   </section>
   <nav class="ks1-years" aria-label="Jump to a year">
@@ -72,6 +73,31 @@ function renderStagePreview() {
   return readFileSync(join(root, 'src/book/ks1/preview/stage-preview.html'), 'utf8').trimEnd()
     .replace(/\{ten-frame:(\d+)\}/g, (_, count) => { figureNumber += 1; return tenFrameSvg(Number(count), `tf${figureNumber}`); });
 }
+
+// A live mission: its page.html holds the steps (<section class="ks1-step">); the build adds the stage around them.
+function renderMission(mission) {
+  const steps = expandFigures(readFileSync(mission.pageFile, 'utf8').trimEnd(), mission.id);
+  return `<main class="book ks1 ks1-y${mission.year} ks1-stage" data-book-page="topic" data-topic="${mission.id}" data-ks1-stage>
+<header class="ks1-stage-bar">
+  <a class="ks1-stage-back" href="index.html">All missions</a>
+  <div class="ks1-controls" data-ks1-controls></div>
+</header>
+<h1 class="ks1-stage-title">${esc(mission.title)}</h1>
+<p class="ks1-wip-line">Work in progress</p>
+<p class="progress-line" data-topic-progress aria-live="polite" hidden></p>
+${steps}
+</main>`;
+}
+
+const missionPages = missions.filter((mission) => mission.status === 'live').map((mission) => ({
+  slug: `courses/${BOOK}/${mission.id}`,
+  canonicalPath: `courses/${BOOK}/${mission.id}.html`,
+  robots: 'noindex, nofollow',
+  unit: mission,
+  title: `${mission.title} | KS1 Maths Missions | Maths Courses`,
+  description: `${mission.kid}. Year ${mission.year}, ${mission.strandName}.`,
+  content: renderMission(mission),
+}));
 
 const pages = [
   {
@@ -98,6 +124,7 @@ const pages = [
     description: 'A preview of how a Key Stage 1 mission will look.',
     content: renderStagePreview(),
   },
+  ...missionPages,
 ];
 
 const searchPages = writeBookPages({
@@ -111,7 +138,7 @@ const searchPages = writeBookPages({
     active: null,
     extraCss: ['css/book.css', 'css/ks1.css'],
     extraBootScripts: ['js/book-boot.js'],
-    extraModuleScripts: ['js/book.mjs', 'js/ks1-motion.mjs', 'js/ks1-stage.mjs', 'js/ks1-ten-frame.mjs', 'js/ks1-counters.mjs', 'js/ks1-number-line.mjs', 'js/ks1-part-whole.mjs', 'js/ks1-balance.mjs', 'js/ks1-array.mjs', 'js/ks1-place-value.mjs', 'js/ks1-number-track.mjs', 'js/ks1-answers.mjs', 'js/ks1-sounds.mjs', 'js/ks1-rewards.mjs'],
+    extraModuleScripts: ['js/book.mjs', 'js/book-search-ui.mjs', 'js/ks1-motion.mjs', 'js/ks1-stage.mjs', 'js/ks1-ten-frame.mjs', 'js/ks1-counters.mjs', 'js/ks1-number-line.mjs', 'js/ks1-part-whole.mjs', 'js/ks1-balance.mjs', 'js/ks1-array.mjs', 'js/ks1-place-value.mjs', 'js/ks1-number-track.mjs', 'js/ks1-answers.mjs', 'js/ks1-sounds.mjs', 'js/ks1-rewards.mjs'],
   },
   unitKind: 'Mission',
   unitSub: (mission) => `Year ${mission.year}`,

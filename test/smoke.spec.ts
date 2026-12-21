@@ -26,6 +26,12 @@ function watchForTrouble(page: Page): string[] {
 /** The 404 page is meant to answer 404; every other page answers 200. */
 const expectedStatusOf = (path: string) => (path === '/404.html' ? [200, 404] : [200]);
 
+/** A KS1 mission shows one step at a time; its "Show the whole page" button puts every question in reach. */
+async function showWholePage(page: import('@playwright/test').Page) {
+  const button = page.getByRole('button', { name: 'Show the whole page' });
+  if (await button.count()) await button.click();
+}
+
 for (const smokeSet of SMOKE_SETS) {
   for (const path of [smokeSet.home, ...(smokeSet.topic ? [smokeSet.topic] : []), ...smokeSet.otherPages]) {
     test(`${path} loads with one heading, no errors and nothing fetched from another site`, SMOKE, async ({ page }) => {
@@ -59,6 +65,7 @@ for (const smokeSet of SMOKE_SETS) {
     test(`${topic} marks a wrong answer and a right one, opens a clue, and keeps the progress after a reload`, SMOKE, async ({ page }) => {
       const trouble = watchForTrouble(page);
       await page.goto(topic);
+      await showWholePage(page);
       const question = page.locator('.q[data-mode="value"]').first();
       const questionId = await question.getAttribute('data-qid');
       // the page carries its own accepted answers; the first is the one the answer key prints
@@ -89,6 +96,7 @@ for (const smokeSet of SMOKE_SETS) {
     test(`${topic} marks a multiple-choice question: options are tried until one is right`, SMOKE, async ({ page }) => {
       const trouble = watchForTrouble(page);
       await page.goto(topic);
+      await showWholePage(page);
       const question = page.locator('.q[data-type="mc"]').first();
       const options = question.locator('.mc-option');
       const optionCount = await options.count();

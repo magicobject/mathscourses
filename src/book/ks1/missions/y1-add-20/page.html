@@ -1,0 +1,105 @@
+<section class="ks1-step" data-step-label="Hook">
+  <h2>Pip picks apples</h2>
+  {objects:apple:12}
+  <p class="say">Pip has 12 apples.</p>
+  <p class="say">Pip picks 5 more.</p>
+  <p class="say">How many are there in all?</p>
+</section>
+
+<section class="ks1-step" data-step-label="Play first">
+  <h2>Play with numbers</h2>
+  <div class="manip" data-manip="number-line" data-min="0" data-max="20" data-start="9" data-jump="1">
+    <p class="manip-fallback">A number line goes from 0 to 20. With scripts on, you can tap a number, or hop on and back.</p>
+  </div>
+  <p class="say">Tap a number. Hop on.</p>
+  <p class="say">Hop back too.</p>
+  <div class="manip" data-manip="counters" data-total="10">
+    <p class="manip-fallback">Here are 10 counters. Tap one to move it to the mat. Tap it again to move it back.</p>
+  </div>
+  <p class="say">Put some counters on the mat.</p>
+  <p class="say">Add 1 more. Add 2 more.</p>
+</section>
+
+<section class="ks1-step" data-step-label="Look">
+  <h2>Look and think</h2>
+  {ten-frame:10}
+  <p class="say">This frame is full.</p>
+  <p class="say">Add 3 more counters.</p>
+  <p class="say">Is it 10 and 3?</p>
+  <p class="say">It is 13.</p>
+</section>
+
+<section class="ks1-step" data-step-label="Pip shows you">
+  <h2>Pip shows you</h2>
+  <div class="manip" data-manip="number-line" data-min="0" data-max="20" data-start="12" data-jump="1">
+    <p class="manip-fallback">A number line goes from 0 to 20. With scripts on, you can tap a number, or hop on and back.</p>
+  </div>
+  <p class="say">Start at 12.</p>
+  <p class="say">Hop on 5. Say 13, 14, 15, 16, 17.</p>
+  <p class="say">12 + 5 = 17</p>
+  <p class="say">There are 17 in all.</p>
+</section>
+
+<section class="ks1-step" data-step-label="Try it">
+  <h2>Try it</h2>
+  <div class="q" data-answers="18" data-mode="value">
+    <p class="qtext">15 + 3 = how many?</p>
+    <ol class="ladder"><li>Start at 15.</li><li>Hop on 3.</li><li>Say each number as you hop.</li></ol>
+    <ul class="wrong"><li data-if="17">Count again. Hop on 3, not 2.</li><li data-if="19">Count again. Hop on 3, not 4.</li><li data-if="3">That is how many you add. Start at 15.</li></ul>
+    <div class="solution"><p>15 + 3 = 18.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    <p class="qtext">Which is 16 + 2?</p>
+    <ul class="options">
+      <li data-correct>18</li>
+      <li data-why="17 is 1 more than 16. You add 2.">17</li>
+      <li data-why="19 is 3 more than 16. You add 2.">19</li>
+    </ul>
+    <ol class="ladder"><li>Start at 16.</li><li>Hop on 2.</li></ol>
+    <div class="solution"><p>16 + 2 = 18.</p></div>
+  </div>
+  <div class="q" data-answers="15" data-mode="value">
+    <p class="qtext">9 + 6 = how many?</p>
+    {objects:apple:9}
+    <ol class="ladder"><li>Start at 9.</li><li>Hop on to 10 first.</li><li>Then hop on 5 more.</li></ol>
+    <ul class="wrong"><li data-if="14">Count again. Hop on 6, not 5.</li><li data-if="16">Count again. Hop on 6, not 7.</li><li data-if="6">That is how many you add. Start at 9.</li></ul>
+    <div class="solution"><p>9 + 6 = 15.</p></div>
+  </div>
+  <div class="q" data-answers="14" data-mode="value">
+    <p class="qtext">14 + 0 = how many?</p>
+    <ol class="ladder"><li>Start at 14.</li><li>Add 0. Do you hop?</li></ol>
+    <ul class="wrong"><li data-if="0">You start with 14. Add 0 to 14.</li><li data-if="15">Add 0, not 1. Do not hop.</li></ul>
+    <div class="solution"><p>14 + 0 = 14. Add 0 and the number is the same.</p></div>
+  </div>
+  <div class="q" data-answers="19" data-mode="value">
+    <p class="qtext">10 + 9 = how many?</p>
+    {ten-frame:10}
+    <ol class="ladder"><li>The frame is full. It is 10.</li><li>Add 9 more.</li></ol>
+    <ul class="wrong"><li data-if="9">Start with 10, then add 9.</li><li data-if="18">Count again. Add 9 to 10.</li><li data-if="20">Count again. Add 9, not 10.</li></ul>
+    <div class="solution"><p>10 + 9 = 19.</p></div>
+  </div>
+</section>
+
+<section class="ks1-step" data-step-label="What do you think?">
+  <h2>What do you think?</h2>
+  <div class="ks1-q" data-ks1-answer="property" data-reads="first,second" data-rule="sum:18" data-find="any">
+    <p class="qtext">Make 18 with 2 numbers. Find one.</p>
+    <div class="manip" data-manip="part-whole" data-whole="18" data-start="9">
+      <p class="manip-fallback">A whole of 18 is split into two parts. Part 1 is 9 and part 2 is 9. With scripts on, you can move one to the other part.</p>
+    </div>
+    <ol class="ladder"><li>Move one to a part.</li><li>Start with 0 and 18.</li><li>Tell the duck.</li></ol>
+    <div class="solution"><p>Each pair makes 18.</p></div>
+  </div>
+  <div class="ks1-q" data-ks1-answer="claim" data-verdict="yes">
+    <p class="qtext">Is it true? 13 + 5 and 5 + 13 are the same.</p>
+    <ul class="ks1-examples"><li data-fits="true">13 + 5 = 18</li><li data-fits="true">5 + 13 = 18</li><li data-fits="true">2 + 15 = 17</li><li data-fits="true">15 + 2 = 17</li></ul>
+    <ol class="ladder"><li>Try it with 13 and 5.</li><li>Tell the duck.</li></ol>
+    <div class="solution"><p>Yes. You can add in any order.</p></div>
+  </div>
+</section>
+
+<section class="ks1-step" data-step-label="Sticker">
+  <h2>You did it!</h2>
+  <p class="say">Well done!</p>
+  <p class="say">You can add to 20.</p>
+</section>
