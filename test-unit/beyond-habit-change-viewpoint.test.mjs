@@ -90,7 +90,7 @@ const CASES = [
   // lesson 1
   { raw: 'x^4-20x^2+64=0', key: Math.max(...realRoots(quartics.twenty)), slips: [16, 8] },
   { raw: 'x^4-3x^2-4=0', key: realRoots(quartics.threeFour).length, slips: [4, 1] },
-  { raw: 'x-5sqrt(x)+6=0', key: total(range(0, 100).filter((x) => Math.abs(rootEquation(x)) < 1e-9)), slips: [5, 25] },
+  { raw: 'x-5*sqrt(x)+6=0', key: total(range(0, 100).filter((x) => Math.abs(rootEquation(x)) < 1e-9)), slips: [5, 25] },
   { raw: 'x^6-35x^3+216=0', key: total(realRoots(sextic)), slips: [35, 0] },
   // lesson 2
   { raw: 'x+frac(1, x)=4}, find {m:x^2', key: Math.round(squareSum(xPlus(4))), slips: [16, 12] },

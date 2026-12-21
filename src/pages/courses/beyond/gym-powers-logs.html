@@ -48,7 +48,7 @@
     <h2>1. Write every number in the same base</h2>
     <p><b>An example first.</b> To combine {m:4^3*8^2}, notice that 4 and 8 are both powers of 2. Write {m:4=2^2} and {m:8=2^3}. Then {m:4^3=(2^2)^3=2^6} and {m:8^2=(2^3)^2=2^6}, so the product is {m:2^6*2^6=2^12}. Once the numbers share a {term:base}, the {term:index} laws turn multiplying into adding. A fractional index works the same way: {m:8^(frac(2, 3))=(2^3)^(frac(2, 3))=2^2=4}.</p>
     <div class="key">
-      <p><b>Key idea:</b> find the smallest base that every number is a power of, rewrite each number, then use {m:a^ma^n=a^(m+n)}, {m:a^m/a^n=a^(m-n)} and {m:(a^m)^n=a^(mn)}.</p>
+      <p><b>Key idea:</b> find the smallest base that every number is a power of, rewrite each number, then use {m:a^m*a^n=a^(m+n)}, {m:a^m/a^n=a^(m-n)} and {m:(a^m)^n=a^(mn)}.</p>
       <ul class="tick">
         <li>Know the small powers: 2 up to {m:2^10}, 3 up to {m:3^5}, 5 up to {m:5^4}.</li>
         <li>A power of a power multiplies the indices; a product of powers adds them.</li>
@@ -146,8 +146,8 @@
     </div>
     <div class="worked">
       <h3>Worked example: a multiple of a logarithm</h3>
-      <p>Work out {m:2log_3 6-log_3 4}.</p>
-      <ol class="steps"><li>{m:2log_3 6=log_3 36}.</li><li>{m:log_3 36-log_3 4=log_3 9=2}, because {m:3^2=9}.</li></ol>
+      <p>Work out {m:2*log_3 6-log_3 4}.</p>
+      <ol class="steps"><li>{m:2*log_3 6=log_3 36}.</li><li>{m:log_3 36-log_3 4=log_3 9=2}, because {m:3^2=9}.</li></ol>
       <p>The answer is 2.</p>
     </div>
     <div class="worked faded">
@@ -173,17 +173,17 @@
       <p class="qtext">Work out {m:log_2 20+log_2 (frac(2, 5))}. Give the answer exactly. Type the number only.</p>
       <ol class="ladder"><li>Adding logarithms multiplies the numbers.</li></ol>
       <ul class="wrong">
-        <li data-if="8">That is the number inside the logarithm, {m:20frac(2, 5)}. Now read it as an index of 2.</li>
+        <li data-if="8">That is the number inside the logarithm, {m:20*frac(2, 5)}. Now read it as an index of 2.</li>
       </ul>
-      <div class="solution"><p>{m:log_2 (20frac(2, 5))=log_2 8=3}.</p></div>
+      <div class="solution"><p>{m:log_2 (20*frac(2, 5))=log_2 8=3}.</p></div>
     </div>
     <div class="q" data-answers="2" data-mode="value">
-      <p class="qtext">Work out {m:2log_3 12-log_3 16}. Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>Write {m:2log_3 12} as one logarithm.</li><li>Then subtract.</li></ol>
+      <p class="qtext">Work out {m:2*log_3 12-log_3 16}. Give the answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>Write {m:2*log_3 12} as one logarithm.</li><li>Then subtract.</li></ol>
       <ul class="wrong">
         <li data-if="9">That is the number inside the logarithm, {m:frac(144, 16)}. Now read it as an index of 3.</li>
       </ul>
-      <div class="solution"><p>{m:2log_3 12=log_3 144}, and {m:log_3 144-log_3 16=log_3 9=2}.</p></div>
+      <div class="solution"><p>{m:2*log_3 12=log_3 144}, and {m:log_3 144-log_3 16=log_3 9=2}.</p></div>
     </div>
     <div class="q" data-answers="-3" data-mode="value">
       <p class="qtext">Work out {m:log_2 (frac(1, 8))}. Give the answer exactly. Type the number only.</p>
@@ -198,7 +198,7 @@
       <ul class="options">
         <li data-correct>{m:log_2 12=log_2 3+log_2 4}</li>
         <li data-why="12 is not 7. This adds the 3 and the 4 of the factors 3 times 4. Adding the logarithms multiplies the numbers: it gives log base 2 of 3 times 4, not of 3 plus 4.">{m:log_2 12=log_2 7}</li>
-        <li data-why="The law adds the logarithms. It does not multiply them: log base 2 of 3 times log base 2 of 4 is not log base 2 of 12.">{m:log_2 12=(log_2 3)(log_2 4)}</li>
+        <li data-why="The law adds the logarithms. It does not multiply them: log base 2 of 3 times log base 2 of 4 is not log base 2 of 12.">{m:log_2 12=(log_2 3)*(log_2 4)}</li>
       </ul>
       <ol class="ladder"><li>Which law turns a product into a sum?</li></ol>
       <div class="solution"><p>{m:12=3*4}, so {m:log_2 12=log_2 3+log_2 4}.</p></div>
@@ -329,7 +329,7 @@
     <h2>Spot the mistake</h2>
     <p class="intro">Each question gives someone&rsquo;s working. Choose what is wrong with it.</p>
     <div class="q" data-type="mc">
-      <p class="qtext">Ana writes: {m:4^(frac(3, 2))=4frac(3, 2)=6}. What is wrong?</p>
+      <p class="qtext">Ana writes: {m:4^(frac(3, 2))=4*frac(3, 2)=6}. What is wrong?</p>
       <ul class="options">
         <li data-correct>A fractional index means a root and a power: {m:sqrt(4)=2} and {m:2^3=8}, so the value is 8</li>
         <li data-why="The square root of 4 is 2, and the working is wrong earlier, in treating the index as a multiplier.">The square root of 4 is not 2</li>
@@ -368,7 +368,7 @@
       <p class="qtext">Work out {m:16^(frac(3, 2))}. Give the answer exactly. Type the number only.</p>
       <ol class="ladder"><li>The denominator 2 means a square root.</li></ol>
       <ul class="wrong">
-        <li data-if="24">That is {m:16frac(3, 2)}. A fractional index is a root and a power.</li>
+        <li data-if="24">That is {m:16*frac(3, 2)}. A fractional index is a root and a power.</li>
         <li data-if="4">That is only the square root. The numerator 3 means cube it as well.</li>
       </ul>
       <div class="solution"><p>{m:sqrt(16)=4}, and {m:4^3=64}.</p></div>
@@ -377,7 +377,7 @@
       <p class="qtext">Work out {m:log_3 18+log_3 (frac(3, 2))}. Give the answer exactly. Type the number only.</p>
       <ol class="ladder"><li>Adding logarithms multiplies the numbers.</li></ol>
       <ul class="wrong">
-        <li data-if="27">That is the number inside the logarithm, {m:18frac(3, 2)}. Now read it as an index of 3.</li>
+        <li data-if="27">That is the number inside the logarithm, {m:18*frac(3, 2)}. Now read it as an index of 3.</li>
       </ul>
       <div class="solution"><p>{m:log_3 27=3}.</p></div>
     </div>
@@ -436,7 +436,7 @@
       <ol class="ladder"><li>Write it as a power with base {m:x}.</li><li>Undo the index by raising both sides to its reciprocal.</li></ol>
       <ul class="wrong">
         <li data-if="2">That is the fifth root of 32 only. The reciprocal index is {m:frac(2, 5)}, so square the fifth root as well.</li>
-        <li data-if="80">That is {m:32frac(5, 2)}. The equation is a power, not a product.</li>
+        <li data-if="80">That is {m:32*frac(5, 2)}. The equation is a power, not a product.</li>
       </ul>
       <div class="solution">
         <p>{m:x^(frac(5, 2))=32}, so {m:x=32^(frac(2, 5))=2^2=4}. Check: {m:4^(frac(5, 2))=2^5=32}.</p>
