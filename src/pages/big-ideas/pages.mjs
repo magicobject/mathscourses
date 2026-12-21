@@ -137,6 +137,19 @@ export const BIG_IDEAS_PAGES = [
     titleContains: 'Handshakes at a Party',
     headingPattern: 'Handshakes at a party',
   },
+  {
+    id: 'two-dice',
+    idea: 'modelling-chance',
+    ages: '8 to 12',
+    band: 'middle',
+    question: 'Roll two dice and add them: why does 7 turn up so much more than 2 or 12?',
+    pictureSvg: '<svg viewBox="0 0 60 60" width="60" height="60" aria-hidden="true" focusable="false"><g stroke="#1d1b2e" stroke-width="1.5"><rect x="5" y="14" width="24" height="24" rx="5" fill="#d8e8ff"/><rect x="31" y="22" width="24" height="24" rx="5" fill="#ffe3cc"/></g><g fill="#1d1b2e"><circle cx="13" cy="22" r="2.5"/><circle cx="21" cy="30" r="2.5"/><circle cx="39" cy="30" r="2.5"/><circle cx="47" cy="38" r="2.5"/><circle cx="39" cy="38" r="2.5"/><circle cx="47" cy="30" r="2.5"/></g></svg>',
+    title: 'Two Dice: Which Total Wins? | Maths Courses',
+    description: 'Add the numbers on two dice. A table of every possible roll shows which totals are most likely and gives a first idea of probability.',
+    navLabel: 'Two dice',
+    titleContains: 'Two Dice',
+    headingPattern: 'Two dice: which total wins',
+  },
 ];
 
 /** The address of a page of the strand, from the site's root. */
