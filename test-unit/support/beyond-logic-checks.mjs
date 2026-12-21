@@ -6,6 +6,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { TOPICS } from '../../src/book/beyond/topics.mjs';
 
 export const readBeyondPage = (id) => readFileSync(join(import.meta.dirname, '..', '..', 'src', 'pages', 'courses', 'beyond', `${id}.html`), 'utf8');
 
@@ -102,26 +103,32 @@ export function checkExamStyle(source) {
 /** The parts every rewritten logic page has: path box, drill-to-exam box, next link, and no arrow symbols. */
 export function checkLogicPageParts(source, { id, nextId, nextTitle, numberedSections }) {
   assert.match(source, /\{page-facts\}\s*\{\/page-facts\}/);
-  assert.match(source, /<div class="key path-box">\s*<p><b>Your path on this page<\/b>/, 'a "Your path on this page" box at the top');
-  assert.ok(source.indexOf('Your path on this page') < source.indexOf('<h2>'), 'the path box comes before the first section');
+  assert.match(source, /<div class="key path-box">\s*<h2>Your path on this page<\/h2>/, 'a "Your path on this page" box at the top');
+  assert.ok(source.indexOf('<h2>Your path on this page</h2>') === source.indexOf('<h2>'), 'the path box comes before the first section');
+  for (const line of ['Time:', 'If you already know it:', 'Leave with this one habit:']) assert.ok(source.includes(`<p><b>${line}</b> `), `the path box has a "${line}" line`);
   assert.match(source, /class="flip-section"/);
   assert.match(source, /<h2>Spot the mistake<\/h2>/);
   assert.match(source, /<h2>From drill to exam<\/h2>/);
   const drill = sectionUnder(source, 'From drill to exam');
-  assert.match(drill, /<div class="worked">/, 'From drill to exam shows a worked exam-hard question');
+  assert.match(drill, /<div class="worked">\s*<h3>Worked example: /, 'From drill to exam shows a worked exam-hard question');
+  for (const heading of ['Why the examples on this page are small', 'What the real question looks like', 'Scaling up from the drill']) assert.ok(drill.includes(`<h3>${heading}</h3>`), `From drill to exam has "${heading}"`);
   assert.doesNotMatch(drill, /<div class="q[" ]/, 'the exam-hard question is shown, not asked');
   assert.match(source, /<h2>Exam style<\/h2>/);
   assert.ok(source.indexOf('<h2>From drill to exam</h2>') < source.indexOf('<h2>Exam style</h2>'));
   assert.match(source, new RegExp(`data-checklist="${id}"`));
   assert.match(source, /\{unlocks\}/);
-  if (nextId) assert.ok(source.includes(`<p class="next-topic"><b>Next:</b> <a href="${nextId}.html">${nextTitle}</a></p>`), `a Next link to ${nextId}`);
+  const index = TOPICS.findIndex((topic) => topic.id === id);
+  const [back, next] = [TOPICS[index - 1], TOPICS[index + 1]];
+  assert.equal(next.id, nextId, 'the next topic in course order');
+  assert.equal(next.title, nextTitle, 'the next topic title');
+  assert.ok(source.includes(`<p><b>Next:</b> <a href="${next.id}.html">${next.title}</a>. <b>Back:</b> <a href="${back.id}.html">${back.title}</a>.</p>`), `Next and Back links to ${next.id} and ${back.id}`);
   assert.deepEqual([...source.matchAll(/<h2>(\d+)\. ([^<]+)<\/h2>/g)].map((m) => Number(m[1])), Array.from({ length: numberedSections }, (_, i) => i + 1));
   assert.equal(/\b(just|simply|easy|easily|obviously|clearly)\b/i.test(plain(source)), false, 'a banned word');
   assert.equal(/https?:\/\//.test(source), false, 'no external link');
   checkNoArrows(source);
 }
 
-/** Owner decision: no arrow symbols on the logic pages; implication is written in words. */
+/** Task brief for the logic rewrite (21 Dec 2026): no arrow symbols on the logic pages; implication is written in words. */
 export function checkNoArrows(source) {
   assert.equal(/[\u2190-\u21FF\u27F0-\u27FF]/.test(source), false, 'no arrow character');
   assert.equal(/&(rArr|hArr|lArr|rarr|larr|harr|implies|iff|Rightarrow|Leftarrow|Leftrightarrow|longrightarrow);/i.test(source), false, 'no arrow entity');

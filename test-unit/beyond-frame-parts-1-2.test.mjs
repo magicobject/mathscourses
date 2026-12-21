@@ -10,7 +10,7 @@ import { TOPICS } from '../src/book/beyond/topics.mjs';
 const DIR = join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'beyond');
 const IDS = [
   'habit-read-question', 'habit-small-cases', 'habit-draw', 'habit-work-backwards', 'habit-symmetry', 'habit-change-viewpoint',
-  'habit-estimate-bound', 'habit-exam-craft', 'gym-exact-arithmetic', 'gym-powers-logs', 'gym-algebra-fast', 'gym-inequalities', 'gym-sketching',
+  'habit-estimate-bound', 'habit-logic', 'habit-write-up', 'habit-exam-craft', 'gym-exact-arithmetic', 'gym-powers-logs', 'gym-algebra-fast', 'gym-inequalities', 'gym-sketching',
 ];
 const page = (id) => readFileSync(join(DIR, `${id}.html`), 'utf8');
 const plain = (html) => html.replace(/<[^>]+>/g, ' ').replace(/\{md?:[^{}]*\}/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').trim();
@@ -241,4 +241,24 @@ test('the 2^x = x^2 argument for positive x: h(x) = x ln 2 - 2 ln x falls then r
   for (let x = turn + 0.01; x < 60; x += 0.01) assert.ok(h(x) < h(x + 0.01), 'rising after it');
   for (let x = -60; x < -0.01; x += 0.01) assert.ok(2 ** (x + 0.01) - (x + 0.01) ** 2 > 2 ** x - x * x, 'increasing for negative x');
   assert.equal(2 ** 1, 2); assert.equal(1 ** 2, 1); assert.equal(2 ** 5, 32); assert.equal(5 * 5, 25);
+});
+
+test('habit-logic: n^3 - n is a multiple of 6, and 12 is not a value of n^3 - n', () => {
+  const cube = (n) => n ** 3 - n;
+  assert.ok(range(-500, 500).every((n) => cube(n) % 6 === 0));
+  assert.ok(range(-500, 500).every((n) => cube(n) === (n - 1) * n * (n + 1)));
+  assert.deepEqual(range(0, 3).map(cube), [0, 0, 6, 24]);
+  assert.ok(range(3, 500).every((n) => cube(n + 1) > cube(n)));
+  assert.ok(range(-500, -1).every((n) => cube(n) <= 0));
+  assert.equal(range(-500, 500).some((n) => cube(n) === 12), false);
+  assert.equal(range(-500, 500).filter((n) => cube(n) > 0 && cube(n) < 24).map(cube).join(), '6');
+  assert.match(fromDrill('habit-logic'), /with 12 as a counterexample/);
+});
+
+test('habit-write-up: the sum of three consecutive cubes is a multiple of 9', () => {
+  assert.ok(range(-300, 300).every((n) => ((n - 1) ** 3 + n ** 3 + (n + 1) ** 3) % 9 === 0));
+  assert.ok(range(-300, 300).every((n) => (n - 1) ** 3 + n ** 3 + (n + 1) ** 3 === 3 * n * (n * n + 2)));
+  assert.ok(range(-100, 100).every((k) => (3 * k + 1) ** 2 + 2 === 3 * (3 * k * k + 2 * k + 1) && (3 * k + 2) ** 2 + 2 === 3 * (3 * k * k + 4 * k + 2)));
+  assert.equal(1 + 8 + 27, 36);
+  assert.match(fromDrill('habit-write-up'), /\{m:1\+8\+27=36=9\*4\}/);
 });
