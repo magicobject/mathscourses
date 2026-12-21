@@ -18,11 +18,10 @@ const pageOf = (id) => readFileSync(new URL(`${id}/page.html`, MISSIONS), 'utf8'
 // question's number on the page, as in its id) and is a fault still to fix. Fix the page, then delete the entry.
 // Never add to this list to get a new page through: change the page instead.
 // The ceilings below hold the lists to their size: lower a ceiling whenever an entry is deleted.
-const BACKLOG_NEXT_QUESTION_CEILING = 6;
+const BACKLOG_NEXT_QUESTION_CEILING = 1;
 const BACKLOG_FADED_STEP_CEILING = 0;
 const BACKLOG_NEXT_QUESTION = new Set([
-  'y6-equations q19', 'y6-mean q20', 'y6-negative q9', 'y6-ratio q13', 'y6-ratio q32',
-  'y6-scale q26',
+  'y6-negative q9',
 ]);
 const BACKLOG_FADED_STEP = new Set([]);
 

@@ -520,9 +520,9 @@ test('the last clue on a KS2 question is "Explain it to the duck", after every w
   for (let i = 0; i < 3; i += 1) await help.click();
   const rungs = q.locator('.rungs li');
   await expect(rungs).toHaveCount(3);
-  await expect(rungs.nth(0)).toContainText('subtract 2y from both sides');
-  await expect(rungs.nth(1)).toContainText('largest x so that 3x is less than 26');
-  await expect(rungs.nth(2)).toContainText('Put the two clues together');
+  await expect(rungs.nth(0)).toContainText('so 3x is less than 26');
+  await expect(rungs.nth(1)).toContainText('Is what is left an even number?');
+  await expect(rungs.nth(2)).toContainText('Be systematic and count them');
   await expect(help).toHaveText('Another clue');
   await help.click();
   const duck = rungs.nth(3);
