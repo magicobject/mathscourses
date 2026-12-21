@@ -60,6 +60,6 @@ Big Ideas is **its own application** for the CI gate (`scripts/site-apps.mjs`, i
 
 - Where the strand is linked from (Courses page, Parents page) and whether it earns a menu entry.
 - Whether pages are tagged by course topic, so each course topic can carry a "Big idea" line (as the Further Mechanics "Going further" lines are generated from one list).
-- Next pages, one per idea: triangular numbers and handshakes (pattern); the bar model (representation); "think of a number" tricks (generalisation); rectangle area and the distributive law (representation); the square root of 2 (infinity and proof); the birthday and Monty Hall problems (chance); rolling a snowball: why population grows (modelling).
+- **Stage 2 progress (21 Dec 2026):** live: bar model and area model (representation), handshakes and triangular numbers (pattern), think of a number (generalisation), two dice (modelling and chance), beside the three pilot pages. Still to write: the square root of 2 (infinity and proof), birthday and Monty Hall (chance), rolling a snowball: why population grows (modelling), and a second page for each idea that has only one. Each new page is one HTML file plus one entry in pages.mjs, checked by a second reviewer for every answer before it merges.
 - Interactive versions (a "build the L" slider, a prime sieve) as small hand-written modules, once the static pages have been used by real children.
 - Testing with children and teachers. The research is about averages; these pages need to be tried.

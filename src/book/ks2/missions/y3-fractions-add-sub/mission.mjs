@@ -7,5 +7,5 @@ export const MISSION = {
   kid: "Learn to add and take away fractions",
   needs: ["y3-fractions-equivalent"],
   words: ["fraction","numerator","denominator","whole"],
-  flip: "Run it backwards: if 3/8 + 2/8 = 5/8, then 5/8 take away 2/8 is 3/8.",
+  flip: "Run it backwards: if 4/11 + 5/11 = 9/11, then 9/11 take away 5/11 is 4/11.",
 };

@@ -7,5 +7,5 @@ export const MISSION = {
   kid: "Learn to tell which fraction is bigger",
   needs: ["y3-fractions-equivalent"],
   words: ["compare","order","greater-than","less-than","unit-fraction","numerator","denominator"],
-  flip: "Find a fraction that is smaller than 1/4: use a bigger denominator, such as 1/8.",
+  flip: "Find a fraction that is smaller than 1/2: use a bigger denominator, such as 1/7.",
 };

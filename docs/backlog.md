@@ -15,7 +15,7 @@ This section replaces the older priority order below where they differ. The sect
 - **Decisions of 17 Dec:** the seven new prerequisites (#311), the course map "foundations first" step 1 (#302), the "Parents & Carers" menu label and its phone spacing (#292, #410).
 
 ### Priority order now
-1. **Clarity review (still the top priority):** KS2 batch 3 onwards, then KS3 (not started); the rest of Further Pure (batch 6 onwards, then re-check polar-area); the A-level batch 3 maths check and any A-level batches not yet merged. Fold in each batch's banned-word allowances and the page header. Apply the 17 Dec owner decisions inside the batches: KS2 carry-above-next-column and exchanging across a zero, KS2 number-line labels, GCSE histogram and conditional probability wording, unsourced-claim wording.
+1. **Clarity review (still the top priority):** KS2 batch 3 is merged (21 Dec 2026, #422 and #424: all 17 remaining Year 3 missions). Next: KS2 Year 4 onwards (Year 4 has 28 missions, Year 5 27, Year 6 31), then KS3 (not started); the rest of Further Pure (batch 6 onwards, then re-check polar-area); the A-level batch 3 maths check and any A-level batches not yet merged. Fold in each batch's banned-word allowances and the page header. Apply the 17 Dec owner decisions inside the batches: KS2 carry-above-next-column and exchanging across a zero, KS2 number-line labels, GCSE histogram and conditional probability wording, unsourced-claim wording.
 2. **Maths-accuracy checks owed** (independent checker, not the author): the A-level mixed questions (`modulus`, `algebraic-fractions`), the GCSE Higher gap topics, the faded-example changes, A-level fixes #135 to #156.
 3. ~~Sitemap, A-level Mechanics topic pages~~ **Done (21 Dec 2026).**
 4. **Narration:** re-record changed sentences (GCSE batches 3 to 11, KS2 batches 1 and 2) and prune about 1,100 unused recordings, per page.
@@ -297,7 +297,10 @@ Added 17 Dec 2026 so the backlog holds everything in one place. The detail is in
 
 ### Clarity review (top priority, in progress)
 
-- **KS2:** batch 1 is done (#300, #301). Batch 2 is in review: number and place value problems, mental add and take away, add and take away problems, estimate and check, times tables 3, 4 and 8, and 2-digit by 1-digit multiplying. KS3 follows KS2.
+- **KS2:** Year 3 is done: batches 1 and 2 (#300, #301, #312, #313) and batch 3 (#422, #424, 21 Dec 2026; reviewed by Fable, fixed by Opus, independently maths-checked). Years 4 to 6 (86 missions) and then KS3 follow. Batch 3 follow-ups:
+  - **Questions for the owner:** (1) stack fractions (3 over 8) across every fraction page, or keep one stacked example (batch 3b took the minimal option); (2) several Year 3 pages add 2-digit numbers (charts, time units, money): add an addition mission to their prerequisites?
+  - **Recordings:** `y3-time-units` warm-ups and `y3-lines` Q11 still say "long hand" and "short hand" while `y3-clocks` now teaches "minute hand" and "hour hand"; changing that needs new clips.
+  - **Left as they are (nits):** `y3-clocks` Q14 echoes the paragraph above it; `more.mjs` in `y3-angles-turns` ("easy") and `y3-time-units` ("a little more than") are not scanned by the banned-word test.
 - **"Answer printed in the next question":** `test-unit/ks2-answer-nearby` pins 30 known cases across KS2 in a list that can only shrink. Each batch removes its own missions' entries. The check does not yet read multiple-choice questions.
 - **Re-record narration** for the sentences changed in GCSE clarity batches 3 to 11 and KS2 batch 1. About 1,100 old recordings across the books are no longer used. Prune them per page, not per course, because the prune command works on a whole course.
 - **KS2 batch 1, low items left over:**
