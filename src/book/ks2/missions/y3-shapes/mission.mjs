@@ -6,6 +6,6 @@ export const MISSION = {
   covers: "draw 2D shapes; make 3D shapes with modelling materials; recognise in different orientations",
   kid: "Learn about flat shapes and solid shapes",
   needs: ["y3-ready"],
-  words: ["polygon","vertex","edge","prism"],
+  words: ["polygon","quadrilateral","vertex","face","edge","cube","cuboid","prism","pyramid"],
   flip: "Start with the parts and name the shape: a flat shape with 6 sides is a hexagon.",
 };
