@@ -21,7 +21,7 @@ import time
 
 import numpy as np
 import soundfile as sf
-from piper import PiperVoice
+from piper import PiperVoice, SynthesisConfig
 
 
 def is_good(path):
@@ -39,6 +39,7 @@ def main():
     ap.add_argument('--out', default='public/audio/book')
     ap.add_argument('--quality', type=float, default=0.85, help='Ogg compression 0 to 1: 0.85 is about 40 kbps')
     ap.add_argument('--gap', type=float, default=0.45, help='extra seconds of silence after each full stop (the spoken text never has a decimal point: 0.5 is "zero point five")')
+    ap.add_argument('--length-scale', type=float, default=None, help='Piper speaking pace: above 1 is slower (KS1 uses 1.35 with --gap 0.6, docs/ks1-plan.md D3); default is the voice\'s own')
     ap.add_argument('--redo', action='store_true', help='make clips again even when a good file exists (after changing --gap or the voice)')
     ap.add_argument('--redo-before', type=float, default=0, help='record again any clip last written before this Unix time (after a change to how sentences are spoken); clips made since are kept, so a stopped run can be restarted with the same value')
     ap.add_argument('--limit', type=int, default=0, help='stop after this many new clips (0 = all)')
@@ -48,6 +49,7 @@ def main():
         rows = json.load(f)
     os.makedirs(args.out, exist_ok=True)
     voice = PiperVoice.load(args.voice)
+    syn_config = SynthesisConfig(length_scale=args.length_scale) if args.length_scale else None
     started = time.time()
     made = skipped = 0
     seconds = 0.0
@@ -62,7 +64,7 @@ def main():
         pieces = []
         sentences = [s for s in re.split(r'(?<=[.?!])\s+', row['text'].strip()) if s]
         for i, sentence in enumerate(sentences):
-            pieces.extend(chunk.audio_int16_array for chunk in voice.synthesize(sentence))
+            pieces.extend(chunk.audio_int16_array for chunk in voice.synthesize(sentence, syn_config))
             if i < len(sentences) - 1:
                 pieces.append(silence)
         if not pieces:
