@@ -202,3 +202,10 @@ footer a.social svg{flex:none;}
 @media (max-width:340px){
   .mainnav .nav-more{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;}
 }
+
+/* A card that is not open yet (the KS1 card on /courses, until January 2027): a diagonal "Coming ..." watermark behind the text, and a
+   link that needs two quick clicks (main.js, data-double-click). The watermark is real text, so a screen reader hears it too. */
+.card-soon{position:relative;overflow:hidden;}
+.card-soon > *{position:relative;z-index:1;}
+.card-soon > .card-watermark{position:absolute;z-index:0;left:50%;top:50%;width:100%;transform:translate(-50%,-50%) rotate(-16deg);text-align:center;font-size:1.55rem;font-weight:800;letter-spacing:.02em;text-transform:uppercase;line-height:1.1;color:var(--navy);opacity:.16;pointer-events:none;user-select:none;}
+.double-click-hint{margin:8px 0 0;min-height:1.4em;font-size:.9rem;font-weight:600;color:var(--navy);}

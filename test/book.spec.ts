@@ -938,6 +938,25 @@ test.describe('stretch papers', () => {
 });
 
 test.describe('the Courses page', () => {
+  test('/courses: the KS1 card is watermarked and opens on two quick clicks; no card says New; the menu keeps its space', async ({ page }) => {
+    await page.goto('/courses/');
+    await expect(page.locator('.chip', { hasText: 'New' })).toHaveCount(0);
+    const ks1 = page.locator('.card', { hasText: 'KS1 Maths Missions' });
+    await expect(ks1.locator('.card-watermark')).toHaveText('Coming January 2027');
+    const link = ks1.getByRole('link', { name: /Open the KS1 missions/ });
+    await link.click();
+    await expect(page).toHaveURL(/\/courses\/$/);
+    await expect(ks1.locator('.double-click-hint')).toContainText('twice');
+    await page.waitForTimeout(1000); // the first click is forgotten after a moment
+    await link.dblclick();
+    await expect(page).toHaveURL(/\/courses\/ks1\/$/);
+    // "Parents & Carers" kept its space where the menu links are flex items (phone width), where a space at the start of an inline child is dropped.
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.goto('/courses/');
+    const parentsLink = page.locator('nav.mainnav a[href$="parents.html"]');
+    expect(await parentsLink.evaluate((element) => element.textContent)).toBe('Parents\u00a0& Carers');
+  });
+
   test('/courses leads to the GCSE book, and the 404 page leads to /courses', async ({ page }) => {
     await page.goto('/courses');
     await expect(page).toHaveURL(/\/courses\/$/);

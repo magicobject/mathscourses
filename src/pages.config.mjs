@@ -8,7 +8,7 @@ export const NAV = [
   { href: 'index.html', label: 'Home' },
   { href: 'introduction.html', label: 'Introduction' },
   { href: 'courses/', label: 'Courses' },
-  { href: 'parents.html', label: 'Parents<span class="nav-more"> &amp; Carers</span>' },
+  { href: 'parents.html', label: 'Parents<span class="nav-more">&nbsp;&amp; Carers</span>' },
   { href: 'teachers.html', label: 'Teachers' },
 ];
 
