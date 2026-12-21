@@ -284,3 +284,10 @@ Phases. Each phase is a set of small PRs, each with its own branch and worktree,
 1. Open the phase 0 PRs: `ks1-syllabus.md` (with an independent check), `ks1-design.md` (palette contrast computed), the KS1 word list and the voice trial, each as its own small docs PR.
 2. Build the one-stage prototype for you and `ux-designer` to look at.
 3. Hold phase 1 until you have signed off the prototype and the voice.
+
+## Giving a mission its voice
+Every KS1 mission is narrated in the KS2 and KS3 voice (Piper, Alba) at the slow pace of D3. Each step has a **Listen** button under its heading (`public/js/ks1-voice.mjs`) that reads the step's `.say` lines in turn; a question's own Listen button reads that question. Both use the shared clips in `public/audio/book/`, found by a hash of the spoken text (`public/js/book-audio.mjs`), and fall back to an on-device voice, then to silence, exactly like the other courses. A new or edited mission needs its clips made before its PR, because `test/ks1-voice.spec.ts` fails on any line without one:
+1. `npm run build`, then `npm run book:audio -- todo --books=ks1` (writes `audio-work/script.json`, the lines still without a clip).
+2. `python scripts/piper-batch.py --voice <path to en_GB-alba-medium.onnx> --length-scale 1.35 --gap 0.6` (needs `pip install piper-tts soundfile`; about 16 lines a second).
+3. `npm run book:audio -- manifest`, then commit the new `.ogg` files and `manifest.json`.
+A clip is named by its text, so editing a line makes its old clip stop playing: run `npm run book:audio -- prune` (all courses, no `--books`) to delete the stale ones. The 1.35 and 0.6 were matched to the owner's chosen "slow" trial recording (20 Dec 2026), whose settings were not kept; changing the pace means re-recording every KS1 clip with `--redo`. Four KS1 questions have exactly the same words as KS2 ones and share their (normal pace) clips.
