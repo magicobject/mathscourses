@@ -4,8 +4,8 @@
     <div>
       <span class="eyebrow">Logic &middot; Part 3</span>
       <h1>Judging a proof</h1>
-      <p class="lead">Some admissions questions show a short proof and ask where it goes wrong, or whether it goes wrong at all. The skill is to read each line against the one before it, and to ask of the whole proof whether it covers every case and proves only what it claims. Each question here is about a numbered proof, and the answer is a number: the first line that does not follow, or 0 if every line follows and the proof is sound. Counting cases, a second kind of question, comes in section 3.</p>
-      <p class="where-use"><b>Where you will use this:</b> in the logic multiple-choice questions that ask &ldquo;which line contains the error&rdquo;, and in your own proofs, where the same checks catch your slips before a marker does. Do these as short daily drills.</p>
+      <p class="lead">The reasoning paper often prints an argument of six to ten lines and asks which line contains the error, or which kind of error it makes, or whether it is correct after all. The flaws come from a short list, and almost every one is a deduction you met in <a href="logic-language.html">The language of logic</a>: proving the converse, losing a case when you square or divide, checking examples instead of proving, assuming what you want. This page names each flaw, shows it inside a real argument, and trains you to read every line against the lines before it.</p>
+      <p class="where-use"><b>Where you will use this:</b> in the questions that ask &ldquo;which line is wrong&rdquo; or &ldquo;which of these is correct about the argument&rdquo;, and in your own written proofs, where the same checks find your slips before a marker does.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
   </div>
@@ -16,6 +16,18 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Beyond A-level Course</a> <span aria-hidden="true">/</span> <span>Judging a proof</span></nav>
     {page-facts}
     {/page-facts}
+    <div class="key path-box">
+      <h2>Your path on this page</h2>
+      <ul class="tick">
+        <li>Section 1 is the list of flaws. Read the key idea carefully: every later question is one of these.</li>
+        <li>Section 2 is about arguments whose lines are all correct but which still prove the wrong thing. Many people are caught here.</li>
+        <li>Writing your own steps with reasons is in <a href="habit-write-up.html">Write it up so a stranger can follow</a>; this page is about judging someone else&rsquo;s whole argument.</li>
+        <li>Finish with &ldquo;From drill to exam&rdquo; and the exam-style questions. Each takes about 3 minutes; read every line.</li>
+      </ul>
+      <p><b>Time:</b> 88 minutes in all (3 for the warm-up, 20 for each of 2 sections, 20 for the Flip it, Spot the mistake and Mixed review, 10 for From drill to exam and 15 for the exam-style questions). It is built to be done in short sittings; the page remembers which questions you have answered.</p>
+      <p><b>If you already know it:</b> If you get the warm-up question right, read the key idea of section 1 and do its Check set at a quick pace. Do not skip section 2: correct lines that prove the wrong thing catch many people.</p>
+      <p><b>Leave with this one habit:</b> For every line, ask what it uses and whether it really follows; then check the last line proves what was claimed.</p>
+    </div>
   </div>
 </section>
 
@@ -23,313 +35,200 @@
   <div class="wrap narrow">
     <h2>Warm-up: what do you remember?</h2>
     <p class="intro">Quick warm-up. No marks. A wrong answer shows where to look.</p>
-    <div class="q" data-answers="2" data-mode="value">
-      <p class="qtext">How many real values of {m:x} satisfy {m:x^2=5x}? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>Move everything to one side and factorise.</li></ol>
-      <ul class="wrong">
-        <li data-if="1">That divides both sides by {m:x}, which loses the solution {m:x=0}.</li>
+    <div class="q" data-type="mc">
+      <p class="qtext">A student solving {m:x^2=9} writes &ldquo;so {m:x=3}&rdquo;. What is wrong?</p>
+      <ul class="options">
+        <li data-correct>{m:x=-3} also satisfies {m:x^2=9}, so a solution is lost</li>
+        <li data-why="3 squared is 9, so 3 is a solution; the trouble is a missing one.">{m:x=3} is not a solution</li>
+        <li data-why="Something is wrong: another value satisfies the equation.">Nothing is wrong</li>
+        <li data-why="Squaring was not used: the student took a square root, which loses the negative root.">The student squared both sides</li>
       </ul>
-      <div class="solution"><p>{m:x^2-5x=0} gives {m:x(x-5)=0}, so {m:x=0} or {m:x=5}: 2 values.</p></div>
-    </div>
-    <div class="q" data-answers="2" data-mode="value">
-      <p class="qtext">For how many of the three pairs a = 3 with b = 1, a = -1 with b = -2, and a = 5 with b = -5 (all with {m:a>b}) is {m:a^2>b^2} false? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>Work out {m:a^2} and {m:b^2} for each pair.</li></ol>
-      <ul class="wrong">
-        <li data-if="1">That counts only one pair. For a = -1 and b = -2 the squares are 1 and 4, and for a = 5 and b = -5 they are both 25.</li>
-        <li data-if="3">That counts every pair as false. For a = 3 and b = 1 the squares are 9 and 1, so the inequality holds.</li>
-      </ul>
-      <div class="solution"><p>{m:9>1} is true. {m:1>4} is false. {m:25>25} is false. So 2 pairs.</p></div>
+      <ol class="ladder"><li>Which other number squares to 9?</li></ol>
+      <div class="solution"><p>From {m:x^2=9} it follows only that {m:x=3} or {m:x=-3}.</p></div>
     </div>
   </div>
 </section>
 
 <section>
   <div class="wrap narrow">
-    <h2>1. Does each line follow?</h2>
-    <p><b>An example first.</b> A recipe says &ldquo;add the flour, then the eggs, then bake&rdquo;. If a step cannot be done with what the previous step gave you, the recipe has failed at that step, however good the later ones look. A proof is the same: each line must follow from the lines before it. A line that follows is a {term:valid-step}. To test a step, ask whether it could be false while the lines it relies on are true. If you find one value that makes those lines true and this line false, the step is not valid.</p>
+    <h2>1. The flaws, by name</h2>
+    <p><b>An example first.</b> Here is an argument for &ldquo;{m:a^2+b^2>=2ab} for all real {m:a} and {m:b}&rdquo;. (1) Suppose {m:a^2+b^2>=2ab}. (2) Then {m:a^2-2ab+b^2>=0}. (3) So {m:(a-b)^2>=0}. (4) This is true for all real {m:a} and {m:b}. (5) Hence the claim is proved. Every line follows from the one before it, and the claim is true. But the argument is not a proof: it starts from the claim and reaches something true, which shows only &ldquo;if the claim, then something true&rdquo;. That is affirming the consequent. Written the other way round, starting from line (3), it becomes a proof, because each step here can be reversed.</p>
     <div class="key">
-      <p><b>Key idea:</b> find the first line that does not follow from the lines before it. Number the lines from 1, and answer 0 if none is wrong.</p>
+      <p><b>Key idea:</b> the flaws in printed arguments come from a short list. Read each line and ask: could the lines before it be true and this line false?</p>
       <ul class="tick">
-        <li>Dividing both sides by an expression is valid only if it cannot be zero.</li>
-        <li>Multiplying an inequality by a number is valid only if you know the sign of that number.</li>
-        <li>Squaring or cancelling a root is one-way: check the answers in the original.</li>
-        <li>An algebra slip is a wrong step, so expand each bracket for yourself.</li>
+        <li><b>Assuming the result.</b> The argument starts from what it should prove ({term:circular-argument|circular}), or reaches a true statement from the claim (proving &ldquo;if claim then true&rdquo;, which proves nothing).</li>
+        <li><b>Proving the converse.</b> The argument shows &ldquo;if Q then P&rdquo; when the claim is &ldquo;if P then Q&rdquo;.</li>
+        <li><b>From {m:a^2=b^2} to {m:a=b}.</b> It loses {m:a=-b}.</li>
+        <li><b>Dividing by something that can be 0</b>, or <b>multiplying an inequality by something that can be negative</b>.</li>
+        <li><b>A special case.</b> Some examples, or a &ldquo;without loss of generality&rdquo; that loses generality, presented as the general case.</li>
+        <li><b>A wrong negation</b> at the start of a proof by contradiction or by the contrapositive.</li>
+        <li><b>A missing case</b>, or a conclusion that does not follow from the lines before it (a {term:gap-in-proof|gap}).</li>
       </ul>
     </div>
     <div class="worked">
-      <h3>Worked example: a lost solution</h3>
-      <p>A proof of &ldquo;if {m:x^2=4x} then {m:x=4}&rdquo;: line 1 is {m:x^2=4x}; line 2 is &ldquo;divide by {m:x}: {m:x=4}&rdquo;. Which line is wrong?</p>
-      <ol class="steps"><li>Line 2 divides by {m:x}. If {m:x=0}, line 1 is true ({m:0=0}) and line 2 is false ({m:0} is not 4).</li></ol>
-      <p>The first wrong line is line 2. The step lost the solution {m:x=0}.</p>
-    </div>
-    <div class="worked">
-      <h3>Worked example: a step that is safe</h3>
-      <p>A proof of &ldquo;if {m:x>2} then {m:x^2>2x}&rdquo;: line 1 is {m:x>2}; line 2 is &ldquo;multiply both sides by {m:x}, which is positive because {m:x>2}: {m:x^2>2x}&rdquo;. Which line is wrong?</p>
-      <ol class="steps"><li>Multiplying an inequality by a positive number keeps its direction.</li><li>Line 1 gives {m:x>2}, so {m:x} is positive, so the step is allowed.</li></ol>
-      <p>Neither line is wrong: the answer is 0. The line gives its own reason, and the reason is true.</p>
+      <h3>Worked example: dividing by something that can be 0</h3>
+      <p>Claim: if {m:a} and {m:b} are real and {m:a^2-b^2=2a-2b}, then {m:a+b=2}. (1) {m:a^2-b^2=2a-2b}. (2) {m:(a-b)(a+b)=2(a-b)}. (3) Dividing by {m:a-b}, {m:a+b=2}.</p>
+      <ol class="steps"><li>Line 2 factorises line 1 correctly.</li><li>Line 3 divides by {m:a-b}, which is 0 when {m:a=b}. Test {m:a=b=5}: line 1 is {m:0=0}, true; line 3 says {m:10=2}, false.</li></ol>
+      <p>The error is in line 3, and the claim is false ({m:a=b=5}). The correct conclusion is {m:a=b} or {m:a+b=2}.</p>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>Line 1: {m:(x-3)(x-1)=(x-3)(x+4)}. Line 2: {m:x-1=x+4}. Line 3: {m:-1=4}, so there is no solution. Find the first wrong line.</p>
-      <ol class="steps"><li>Line 2 divides both sides by {m:x-3}. The first wrong line is line <span class="blank" data-answers="2">___</span>.</li><li>It fails when {m:x-3=0}, that is when {m:x} equals <span class="blank" data-answers="3">___</span>, where line 1 is {m:0=0}.</li></ol>
-      <details class="check-line"><summary>Check my answer</summary><p>At {m:x=3} line 1 says {m:0*2=0*7}, which is true, so {m:x=3} is a solution and line 3 is wrong too.</p></details>
+      <p>A famous &ldquo;proof&rdquo; that {m:2=1}: (1) Let {m:a=b}. (2) Then {m:a^2=ab}. (3) So {m:a^2-b^2=ab-b^2}. (4) So {m:(a+b)(a-b)=b(a-b)}. (5) So {m:a+b=b}. (6) So {m:2b=b}. (7) So {m:2=1}.</p>
+      <ol class="steps"><li>The first line that does not follow is line <span class="blank" data-answers="5">___</span>.</li><li>It divides by {m:a-b}, which equals <span class="blank" data-answers="0">___</span> because of line 1.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>Lines 2 to 4 are correct algebra. Line 5 cancels {m:a-b}, which line 1 makes 0. (Line 7 also divides by {m:b}, which could be 0, but the first error is line 5.)</p></details>
     </div>
   </div>
 </section>
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: does each line follow?</h2>
-    <p>For each proof, give the number of the first line that does not follow, or 0 if every line follows.</p>
-    <div class="q" data-answers="3" data-mode="value">
-      <p class="qtext">Proof about the roots of {m:x^2+5x+6=0}. Line 1: {m:x^2+5x+6=0}. Line 2: {m:(x+2)(x+3)=0}. Line 3: {m:x=2} or {m:x=3}. Line 4: the roots add up to 5. Give the first wrong line, or 0. Type the number only.</p>
-      <ol class="ladder"><li>Solve line 2 yourself, then compare with line 3.</li></ol>
-      <ul class="wrong">
-        <li data-if="4">Line 4 follows from line 3 as written. The first wrong line is earlier: line 3 solved the brackets with the wrong signs.</li>
-        <li data-if="0">That says the proof is fine. But {m:x=2} makes {m:(x+2)(x+3)=20}, not 0.</li>
+    <h2>Check your knowledge: the flaws, by name</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">Claim: {m:sqrt(2)+sqrt(3)<sqrt(10)}. Argument: (1) Suppose {m:sqrt(2)+sqrt(3)<sqrt(10)}. (2) Squaring, {m:5+2 sqrt(6)<10}. (3) So {m:2 sqrt(6)<5}. (4) Squaring, {m:24<25}. (5) This is true, so the claim holds. What is wrong?</p>
+      <ul class="options">
+        <li data-correct>It starts from the claim and reaches a true statement, which proves nothing unless every step can be reversed</li>
+        <li data-why="Squaring is allowed; it is the direction of the argument that is wrong.">Squaring is never allowed in a proof</li>
+        <li data-why="(sqrt 2 + sqrt 3) squared = 2 + 2 sqrt 6 + 3 = 5 + 2 sqrt 6, so line 2 is right.">Line 2 expands the bracket wrongly</li>
+        <li data-why="The claim is true (24 &lt; 25 and every quantity is positive); the problem is the argument.">The claim is false</li>
+        <li data-why="It reaches a true statement from the claim, which is affirming the consequent.">Nothing is wrong</li>
       </ul>
-      <div class="solution"><p>Line 2 is correct. From it, {m:x=-2} or {m:x=-3}, so line 3 is the first wrong line.</p></div>
-    </div>
-    <div class="q" data-answers="2" data-mode="value">
-      <p class="qtext">Proof that {m:a>b} implies {m:a^2>b^2}. Line 1: {m:a>b}. Line 2: multiply both sides by {m:a}: {m:a^2>ab}. Line 3: multiply both sides by {m:b}: {m:ab>b^2}. Line 4: so {m:a^2>b^2}. Give the first wrong line, or 0. Type the number only.</p>
-      <ol class="ladder"><li>Try {m:a=-1} and {m:b=-2}.</li></ol>
-      <ul class="wrong">
-        <li data-if="3">Line 3 is also unsafe, but line 2 is already wrong: {m:a} could be negative, which would reverse the inequality.</li>
-        <li data-if="4">Line 4 combines lines 2 and 3, but lines 2 and 3 do not follow from the earlier lines, so the first wrong line is earlier.</li>
-      </ul>
-      <div class="solution"><p>With {m:a=-1}, {m:b=-2}: line 1 is true, but line 2 says {m:1>2}, which is false. Line 2 is the first wrong line.</p></div>
-    </div>
-    <div class="q" data-answers="6" data-mode="value">
-      <p class="qtext">Proof about {m:x+1=sqrt(x+3)}. Line 1: {m:x+1=sqrt(x+3)}. Line 2: {m:(x+1)^2=x+3}. Line 3: {m:x^2+x-2=0}. Line 4: {m:(x+2)(x-1)=0}. Line 5: {m:x=-2} or {m:x=1}. Line 6: so both {m:x=-2} and {m:x=1} are solutions of line 1. Give the first wrong line, or 0. Type the number only.</p>
-      <ol class="ladder"><li>Check lines 2 to 5 each follow forwards, then test the claim in line 6.</li></ol>
-      <ul class="wrong">
-        <li data-if="2">Squaring both sides is a valid forward step: if line 1 is true, then so is line 2. The trouble is only in going back.</li>
-        <li data-if="0">That says the proof is fine. But {m:x=-2} gives {m:-1=sqrt(1)}, which is false.</li>
-      </ul>
-      <div class="solution"><p>Lines 2 to 5 follow forwards. Line 6 reverses them, which squaring does not allow: {m:x=-2} gives {m:-2+1=-1} and {m:sqrt(1)=1}, so it is not a solution. Line 6 is the first wrong line.</p></div>
-    </div>
-    <div class="q" data-answers="2" data-mode="value">
-      <p class="qtext">Proof that the square of an odd number is odd. Line 1: let the number be {m:n=2k+1}. Line 2: {m:n^2=4k^2+2k+1}. Line 3: {m:n^2=2(2k^2+k)+1}. Line 4: so {m:n^2} is odd. Give the first wrong line, or 0. Type the number only.</p>
-      <ol class="ladder"><li>Expand {m:(2k+1)^2} yourself.</li></ol>
-      <ul class="wrong">
-        <li data-if="3">Line 3 follows from line 2 as written. The error is earlier, in line 2.</li>
-        <li data-if="0">That says the proof is fine. But {m:(2k+1)^2} has a middle term of {m:4k}, not {m:2k}.</li>
-      </ul>
-      <div class="solution"><p>{m:(2k+1)^2=4k^2+4k+1}. Line 2 has {m:2k} instead of {m:4k}, so line 2 is the first wrong line.</p></div>
+      <ol class="ladder"><li>What does the argument assume in line 1?</li><li>Going from the claim to something true shows &ldquo;if claim then true&rdquo;. Which deduction is it to conclude the claim from that?</li></ol>
+      <div class="solution"><p>The argument assumes the claim. A valid proof runs the other way: {m:24<25}, so {m:2 sqrt(6)<5} (positive square roots), so {m:5+2 sqrt(6)<10}, so {m:(sqrt(2)+sqrt(3))^2<10}, and both sides are positive, so {m:sqrt(2)+sqrt(3)<sqrt(10)}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">In the step from {m:x(x-3)=0} to {m:x-3=0}, what is lost?</p>
+      <p class="qtext">Claim: for every real {m:x != 0}, {m:x+frac(1,x)>=2}. Argument: (1) Multiply both sides by {m:x}: {m:x^2+1>=2x}. (2) So {m:x^2-2x+1>=0}. (3) So {m:(x-1)^2>=0}, which is true. (4) So the claim holds for every {m:x != 0}. Which value of {m:x} shows the claim is false, and where does the argument fail for it?</p>
       <ul class="options">
-        <li data-correct>The solution {m:x=0}</li>
-        <li data-why="x = 3 is still a solution of x minus 3 equals 0, so it is not lost. The lost solution comes from the factor that was divided away.">The solution {m:x=3}</li>
-        <li data-why="Nothing is added by dividing; solutions are lost. The step does not create a new one.">A false solution is added</li>
+        <li data-correct>{m:x=-1}; line 1 multiplies by a negative {m:x} without reversing the inequality</li>
+        <li data-why="x = 1 gives 1 + 1 = 2, which is at least 2: the claim holds there.">{m:x=1}; line 3 fails</li>
+        <li data-why="x = 2 gives 2.5, which is at least 2: the claim holds there.">{m:x=2}; line 2 fails</li>
+        <li data-why="x = &minus;1 gives &minus;1 + (&minus;1) = &minus;2, which is less than 2, so the claim is false.">The claim is true; the argument is correct</li>
+        <li data-why="The claim says x is not 0, so x = 0 is not a case of it.">{m:x=0}; line 1 divides by zero</li>
       </ul>
-      <ol class="ladder"><li>Which factor was divided away?</li></ol>
-      <div class="solution"><p>Dividing by {m:x} removes the factor {m:x}, and with it the solution {m:x=0}.</p></div>
+      <ol class="ladder"><li>Try a negative value of {m:x} in the claim.</li><li>Multiplying an inequality by a negative number reverses it. Which line multiplies by {m:x}?</li></ol>
+      <div class="solution"><p>{m:x=-1} gives {m:-2>=2}, false. Line 1 multiplies by {m:x} keeping the direction, which is valid only for {m:x>0}. (The argument also starts from the claim, a second flaw.)</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Claim: for every integer {m:n}, {m:n^3-n} is a multiple of 6. Proof: (1) {m:n^3-n=(n-1)n(n+1)}. (2) Of three consecutive integers, at least one is even. (3) So {m:n^3-n} is even. (4) Of three consecutive integers, one is a multiple of 3. (5) So {m:n^3-n} is a multiple of 3. (6) A number that is even and a multiple of 3 is a multiple of 6. (7) So {m:n^3-n} is a multiple of 6. Which line, if any, is wrong?</p>
+      <ul class="options">
+        <li data-why="(n &minus; 1)n(n + 1) = n(n squared &minus; 1) = n cubed &minus; n, so line 1 is right.">Line 1</li>
+        <li data-why="Three consecutive integers leave remainders 0, 1 and 2 on division by 3 in some order, so one is a multiple of 3.">Line 4</li>
+        <li data-why="2 and 3 have no common factor, so a number divisible by both is divisible by 6.">Line 6</li>
+        <li data-correct>No line is wrong: the proof is correct</li>
+        <li data-why="Every line is a correct step, and together they cover every integer.">Line 7</li>
+      </ul>
+      <ol class="ladder"><li>Test each line: could the lines before it be true and it false?</li><li>For line 6, is it true that being divisible by 2 and by 3 gives divisibility by 6?</li></ol>
+      <div class="solution"><p>Every line follows: the factorisation is right, among three consecutive integers there is an even one and a multiple of 3, and 2 and 3 share no factor. Some printed arguments are correct, and &ldquo;no error&rdquo; is then the answer.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Claim: for real {m:x}, if {m:(x-1)^2=(2x+1)^2} then {m:x=-2}. Argument: (1) {m:(x-1)^2=(2x+1)^2}. (2) So {m:x-1=2x+1}. (3) So {m:x=-2}. Which line is wrong, and why?</p>
+      <ul class="options">
+        <li data-correct>Line 2: from {m:a^2=b^2} it follows only that {m:a=b} or {m:a=-b}, and {m:x=0} also satisfies line 1</li>
+        <li data-why="x &minus; 1 = 2x + 1 does give x = &minus;2, so line 3 follows from line 2.">Line 3: the algebra is wrong</li>
+        <li data-why="Line 1 is the hypothesis of the claim; it is given, not deduced.">Line 1: it should not be assumed</li>
+        <li data-why="x = 0 gives (&minus;1) squared = 1 = 1 squared, so the claim is false and some line must be wrong.">No line is wrong</li>
+      </ul>
+      <ol class="ladder"><li>Line 2 takes square roots of both sides. What does {m:a^2=b^2} really give?</li><li>Solve {m:x-1=-(2x+1)}. Does that value satisfy line 1?</li></ol>
+      <div class="solution"><p>{m:x-1=-(2x+1)} gives {m:x=0}, and {m:(0-1)^2=1=(0+1)^2}. So line 2 loses a case and the claim is false.</p></div>
     </div>
   </div>
 </section>
 
 <section>
   <div class="wrap narrow">
-    <h2>2. Gaps that look fine line by line</h2>
-    <p><b>An example first.</b> Every line of a proof can follow from the one before and the proof can still fail. It can check one example and claim all of them, prove the converse of what was asked, or assume the very thing it needs. These are {term:gap-in-proof}s: the lines written are fine, but the argument does not reach its conclusion. A single example is a {term:counterexample} when it disproves a for-every claim, and it is only an illustration when it is meant to prove one. To prove a for-every statement the proof has to use a general letter, not a particular number.</p>
+    <h2>2. Correct lines, wrong conclusion</h2>
+    <p><b>An example first.</b> Claim: if {m:n^2} is a multiple of 3 then {m:n} is a multiple of 3. Argument: (1) Suppose {m:n} is a multiple of 3, {m:n=3k}. (2) Then {m:n^2=9k^2=3(3k^2)}. (3) So {m:n^2} is a multiple of 3. (4) This proves the claim. Every line is correct, but the argument proves &ldquo;if {m:n} is a multiple of 3 then {m:n^2} is&rdquo;: the {term:converse} of the claim. A proof of the claim itself uses the contrapositive: if {m:n=3k+1} or {m:n=3k+2}, then {m:n^2} leaves remainder 1.</p>
     <div class="key">
-      <p><b>Key idea:</b> after checking each line, check the whole: does the last line say exactly what the earlier lines prove?</p>
+      <p><b>Key idea:</b> after checking each line, check the whole argument against the claim.</p>
       <ul class="tick">
-        <li>A special case is not a proof of a for-every statement. Use letters: {m:2a} for any even number, {m:2k+1} for any odd number.</li>
-        <li>Proving &ldquo;if A then B&rdquo; does not prove &ldquo;if B then A&rdquo;. The converse needs its own proof.</li>
-        <li>A {term:circular-argument} assumes what it is meant to show. In a proof by contradiction, assume the opposite of the conclusion.</li>
+        <li>Which way does it go? Find what the argument assumes and what it reaches, and compare with the &ldquo;if&rdquo; and &ldquo;then&rdquo; of the claim.</li>
+        <li>Does it cover every case? A few values, or one case of several, do not prove a &ldquo;for every&rdquo; claim.</li>
+        <li>Does a proof by contradiction start from the exact negation? The negation of &ldquo;if P then Q&rdquo; is &ldquo;P and not Q&rdquo;.</li>
+        <li>An invalid argument does not make the claim false. Decide the two questions separately: is the argument valid? is the claim true?</li>
       </ul>
-    </div>
-    <div class="worked">
-      <h3>Worked example: an example is not a proof</h3>
-      <p>A proof that the sum of two odd numbers is even: line 1 is {m:3+5=8}; line 2 is &ldquo;8 is even&rdquo;; line 3 is &ldquo;so the sum of any two odd numbers is even&rdquo;. Which line is wrong?</p>
-      <ol class="steps"><li>Lines 1 and 2 are true statements.</li><li>Line 3 claims it for every pair, but only one pair was checked.</li></ol>
-      <p>The first wrong line is line 3. It generalises from a single case.</p>
-    </div>
-    <div class="worked">
-      <h3>Worked example: a general proof</h3>
-      <p>A proof that the sum of two even numbers is even: line 1 is &ldquo;let the numbers be {m:2a} and {m:2b}&rdquo;; line 2 is &ldquo;the sum is {m:2a+2b=2(a+b)}&rdquo;; line 3 is &ldquo;so the sum is even&rdquo;. Which line is wrong?</p>
-      <ol class="steps"><li>Any even number is {m:2a} for some integer {m:a}, so line 1 covers every pair.</li><li>Lines 2 and 3 follow.</li></ol>
-      <p>No line is wrong: the answer is 0.</p>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>Line 1: {m:3*5=15}. Line 2: 15 is odd. Line 3: so the product of any two odd numbers is odd. Find the first wrong line, and say how many letters a general proof needs.</p>
-      <ol class="steps"><li>Line 3 generalises from one pair. The first wrong line is line <span class="blank" data-answers="3">___</span>.</li><li>A general proof would write the two odd numbers as {m:2a+1} and {m:2b+1}: that needs <span class="blank" data-answers="2">___</span> letters.</li></ol>
-      <details class="check-line"><summary>Check my answer</summary><p>{m:(2a+1)(2b+1)=2(2ab+a+b)+1}, which is odd. That works for every pair.</p></details>
+      <p>Argument for &ldquo;for every positive integer {m:n}, {m:2^n>n}&rdquo;: {m:2^1=2>1}, {m:2^2=4>2}, {m:2^3=8>3}, so the claim is true.</p>
+      <ol class="steps"><li>The argument checks <span class="blank" data-answers="3">___</span> cases out of infinitely many.</li><li>A method that covers every positive integer at once is proof by <span class="blank" data-answers="induction">___</span>.</li></ol>
+      <details class="check-line"><summary>Check my answer</summary><p>The claim is true, but three cases do not prove it. Induction does: if {m:2^k>k} then {m:2^(k+1)=2*2^k>2k>=k+1}.</p></details>
     </div>
   </div>
 </section>
 <section class="ckw">
   <div class="wrap narrow">
-    <h2>Check your knowledge: gaps</h2>
-    <p>For each proof, give the number of the first wrong line, or 0 if the proof is sound.</p>
-    <div class="q" data-answers="3" data-mode="value">
-      <p class="qtext">Proof that if {m:n} is even then {m:n^2} is divisible by 4. Line 1: take {m:n=2}, so {m:n^2=4}. Line 2: 4 is divisible by 4. Line 3: so {m:n^2} is divisible by 4 for every even {m:n}. Give the first wrong line, or 0. Type the number only.</p>
-      <ol class="ladder"><li>Does line 3 say more than lines 1 and 2 prove?</li></ol>
-      <ul class="wrong">
-        <li data-if="2">Line 2 is a true statement. The fault is in line 3, which claims every even {m:n} from one case.</li>
-        <li data-if="0">That says the proof is sound. But it checks only {m:n=2}.</li>
+    <h2>Check your knowledge: correct lines, wrong conclusion</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">Claim: for integers {m:a} and {m:b}, if {m:ab} is even then {m:a} is even or {m:b} is even. Argument: (1) Suppose {m:a} is even, {m:a=2k}. (2) Then {m:ab=2kb}. (3) So {m:ab} is even. What is wrong?</p>
+      <ul class="options">
+        <li data-correct>It proves the converse direction (if {m:a} is even then {m:ab} is even), not the claim</li>
+        <li data-why="No division appears in the argument.">It divides by zero</li>
+        <li data-why="ab = 2kb is correct algebra.">Line 2 is wrong</li>
+        <li data-why="The claim is true: odd times odd is odd, which is its contrapositive.">The claim is false</li>
+        <li data-why="The argument assumes part of the conclusion and reaches the hypothesis: it goes the wrong way.">Nothing is wrong</li>
       </ul>
-      <div class="solution"><p>Lines 1 and 2 are true but cover only {m:n=2}. Line 3 is the first wrong line.</p></div>
-    </div>
-    <div class="q" data-answers="4" data-mode="value">
-      <p class="qtext">Proof that if {m:n^2} is even then {m:n} is even. Line 1: take the case where {m:n} is even, {m:n=2k}. Line 2: {m:n^2=4k^2}. Line 3: {m:4k^2=2(2k^2)} is even. Line 4: so if {m:n^2} is even then {m:n} is even. Give the first wrong line, or 0. Type the number only.</p>
-      <ol class="ladder"><li>What did lines 1 to 3 start from, and what did they end with?</li></ol>
-      <ul class="wrong">
-        <li data-if="1">Line 1 assumes {m:n} is even, which is not wrong in itself. The mistake is that the proof then claims the converse.</li>
-        <li data-if="3">Line 3 follows from line 2. The mistake is in line 4, which turns the proof around.</li>
-      </ul>
-      <div class="solution"><p>Lines 1 to 3 prove that if {m:n} is even then {m:n^2} is even. Line 4 claims the converse, which needs a different proof. Line 4 is the first wrong line.</p></div>
-    </div>
-    <div class="q" data-answers="1" data-mode="value">
-      <p class="qtext">Proof that {m:sqrt(2)} is irrational. Line 1: suppose {m:sqrt(2)} is irrational. Line 2: then it cannot be written as a fraction {m:frac(p, q)}. Line 3: so {m:sqrt(2)} is irrational. Give the first wrong line, or 0. Type the number only.</p>
-      <ol class="ladder"><li>What does the proof assume, and what does it set out to prove?</li></ol>
-      <ul class="wrong">
-        <li data-if="3">Line 3 repeats line 1. The fault is that line 1 already assumes the conclusion.</li>
-        <li data-if="2">Line 2 follows from line 1 as written. The fault is in line 1, which assumes what is to be proved.</li>
-      </ul>
-      <div class="solution"><p>Line 1 assumes the conclusion, so the argument is circular. A proof by contradiction would assume {m:sqrt(2)} is rational. Line 1 is the first wrong line.</p></div>
-    </div>
-    <div class="q" data-answers="0" data-mode="value">
-      <p class="qtext">Proof that {m:abs(x+1)>=x} for every real {m:x}. Line 1: {m:abs(x+1)>=x+1}, since {m:abs(t)>=t} for every {m:t}. Line 2: {m:x+1>=x}. Line 3: so {m:abs(x+1)>=x}. Give the first wrong line, or 0 if the proof is sound. Type the number only.</p>
-      <ol class="ladder"><li>Check each line, and then check the whole.</li></ol>
-      <ul class="wrong">
-        <li data-if="2">Line 2 is true for every real {m:x}, since {m:x+1} is bigger than {m:x}.</li>
-        <li data-if="3">Line 3 follows from lines 1 and 2: if {m:p>=q} and {m:q>=r} then {m:p>=r}.</li>
-      </ul>
-      <div class="solution"><p>The first line is true for every {m:x}, the second is true, and they combine. The proof is sound: 0.</p></div>
+      <ol class="ladder"><li>What does the argument assume, and what does it reach? Compare with the claim.</li></ol>
+      <div class="solution"><p>The claim starts from &ldquo;{m:ab} is even&rdquo;. The argument ends there. A proof uses the contrapositive: if {m:a} and {m:b} are both odd, {m:ab} is odd.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Why does checking that {m:n=2} and {m:n=4} both work not prove a statement about every even {m:n}?</p>
+      <p class="qtext">To prove &ldquo;for every integer {m:n}, if {m:n^2} is even then {m:n} is even&rdquo; by contradiction, a student begins: &ldquo;Suppose {m:n^2} is odd and {m:n} is odd.&rdquo; What is wrong?</p>
       <ul class="options">
-        <li data-correct>Other even values were not checked, and a counterexample could be among them</li>
-        <li data-why="Two examples can be enough to disprove, but a proof must cover every value. The issue is that many values remain unchecked.">Two examples are too few; three would be a proof</li>
-        <li data-why="Even numbers can be checked like any others. The point is that checking some is not the same as checking all.">Even numbers cannot be checked by example</li>
+        <li data-correct>The negation of &ldquo;if P then Q&rdquo; is &ldquo;P and not Q&rdquo;: the student should suppose {m:n^2} is even and {m:n} is odd</li>
+        <li data-why="A proof by contradiction is a valid way to prove this claim.">Proof by contradiction cannot be used here</li>
+        <li data-why="The student&rsquo;s assumption is consistent (n = 3), so no contradiction can come from it.">Nothing is wrong</li>
+        <li data-why="This assumes the conclusion, the opposite of what a contradiction proof does.">The student should suppose {m:n^2} is even and {m:n} is even</li>
       </ul>
-      <ol class="ladder"><li>How many even numbers are there?</li></ol>
-      <div class="solution"><p>There are infinitely many even numbers, so a proof needs a general argument, such as {m:n=2k}.</p></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap narrow">
-    <h2>3. Cases that cover everything</h2>
-    <p><b>An example first.</b> Every integer is even or odd: two cases that together cover everything, and that cannot overlap. Every integer leaves remainder 0, 1 or 2 when divided by 3: three cases. A proof by cases is only as good as its list: if the cases miss a possibility, the proof has a gap, even though each case is argued correctly. The same counting applies to a modulus. Each modulus changes its formula at one value, so {m:abs(x-a)} splits the line at {m:a}; with several moduli, count the values where a formula changes.</p>
-    <div class="key">
-      <p><b>Key idea:</b> a {term:proof-by-cases} must cover every possibility, with no gap.</p>
-      <ul class="tick">
-        <li>Splitting by remainder on division by {m:m} needs at most {m:m} cases (fewer if a coarser split works).</li>
-        <li>With {m:p} different values where a modulus changes, the line splits into {m:p+1} regions, so {m:p+1} cases.</li>
-        <li>A case boundary that is left out (such as {m:x=0}) is a missing case.</li>
-      </ul>
-    </div>
-    <div class="worked">
-      <h3>Worked example: two cases cover it</h3>
-      <p>A proof that {m:n^2+n} is even for every integer {m:n}. Case 1, {m:n=2k}: {m:n^2+n=4k^2+2k=2(2k^2+k)}, even. Case 2, {m:n=2k+1}: {m:n^2+n=4k^2+4k+1+2k+1=4k^2+6k+2=2(2k^2+3k+1)}, even. Is the proof sound?</p>
-      <ol class="steps"><li>Both cases are worked out correctly.</li><li>Every integer is even or odd, so the two cases cover everything.</li></ol>
-      <p>The proof is sound. It uses 2 cases.</p>
-    </div>
-    <div class="worked">
-      <h3>Worked example: cases for a modulus</h3>
-      <p>How many cases are needed to remove the modulus signs in {m:abs(x-3)+abs(x+1)}?</p>
-      <ol class="steps"><li>The formula for {m:abs(x-3)} changes at {m:x=3}, and for {m:abs(x+1)} at {m:x=-1}.</li><li>Two different values split the line into 3 regions: {m:x<-1}, {m:-1<=x<3} and {m:x>=3}.</li></ol>
-      <p>3 cases.</p>
-    </div>
-    <div class="worked faded">
-      <h3>Now you finish it</h3>
-      <p>How many cases are needed to remove the modulus signs in {m:abs(x-1)+abs(x+2)}?</p>
-      <ol class="steps"><li>The formulas change at {m:x=1} and {m:x=-2}: <span class="blank" data-answers="2">___</span> values.</li><li>That splits the line into <span class="blank" data-answers="3">___</span> regions.</li></ol>
-      <details class="check-line"><summary>Check my answer</summary><p>The regions are {m:x<-2}, {m:-2<=x<1} and {m:x>=1}. Each has one fixed formula.</p></details>
-    </div>
-  </div>
-</section>
-<section class="ckw">
-  <div class="wrap narrow">
-    <h2>Check your knowledge: cases</h2>
-    <div class="q" data-answers="3" data-mode="value">
-      <p class="qtext">A proof that {m:n^3-n} is divisible by 3 splits on the remainder when {m:n} is divided by 3. How many cases does it need? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>List the possible remainders.</li></ol>
-      <ul class="wrong">
-        <li data-if="2">That uses only two cases. The remainders are 0, 1 and 2, and one of them would be missing.</li>
-        <li data-if="6">That counts the remainders on division by 6. Division by 3 has only 3 possible remainders.</li>
-      </ul>
-      <div class="solution"><p>The remainders are 0, 1 and 2: 3 cases.</p></div>
-    </div>
-    <div class="q" data-answers="2" data-mode="value">
-      <p class="qtext">To show that {m:n^2} leaves remainder 0 or 1 when divided by 4, what is the smallest number of cases that works? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>Try even and odd.</li></ol>
-      <ul class="wrong">
-        <li data-if="4">Splitting by the remainder on division by 4 also works, but it is more cases than needed. Even and odd are enough.</li>
-        <li data-if="1">One case cannot cover both even and odd {m:n}, which give different forms.</li>
-      </ul>
-      <div class="solution"><p>If {m:n=2k} then {m:n^2=4k^2}, remainder 0. If {m:n=2k+1} then {m:n^2=4k^2+4k+1}, remainder 1. Two cases cover everything.</p></div>
-    </div>
-    <div class="q" data-answers="3" data-mode="value">
-      <p class="qtext">Proof that {m:x^2>=x} for every real {m:x}. Line 1: case {m:x>=1}: {m:x*x>=x*1}, so {m:x^2>=x}. Line 2: case {m:x<=0}: {m:x^2>=0>=x}. Line 3: so {m:x^2>=x} for every real {m:x}. Give the first wrong line, or 0. Type the number only.</p>
-      <ol class="ladder"><li>Which values of {m:x} do the two cases cover? Try {m:x=0.5}.</li></ol>
-      <ul class="wrong">
-        <li data-if="1">Line 1 is correct for {m:x>=1}. The fault is that the two cases leave out {m:0<x<1}.</li>
-        <li data-if="2">Line 2 is correct for {m:x<=0}. The fault is that the two cases leave out {m:0<x<1}.</li>
-      </ul>
-      <div class="solution"><p>Lines 1 and 2 are right for their cases, but the cases miss {m:0<x<1}, where {m:x^2<x} (for example {m:0.25<0.5}). So the claim is false, and line 3 is the first wrong line.</p></div>
-    </div>
-    <div class="q" data-answers="4" data-mode="value">
-      <p class="qtext">How many cases are needed to remove the modulus signs in {m:abs(x)+abs(x-2)+abs(x-5)}? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>Count the values where a formula changes.</li></ol>
-      <ul class="wrong">
-        <li data-if="3">That is the number of values where a formula changes. Those values split the line into one more region than that.</li>
-        <li data-if="8">That assumes each modulus gives two independent cases. Because they share one line, the cases are the regions.</li>
-      </ul>
-      <div class="solution"><p>The formulas change at 0, 2 and 5. Three values give 4 regions: {m:x<0}, {m:0<=x<2}, {m:2<=x<5}, {m:x>=5}.</p></div>
+      <ol class="ladder"><li>A proof by contradiction assumes the claim is false. When is &ldquo;if P then Q&rdquo; false?</li></ol>
+      <div class="solution"><p>Assume P and not Q: {m:n^2} even and {m:n} odd. Then {m:n=2k+1} gives {m:n^2} odd, a contradiction.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">A proof considers the cases {m:x<0} and {m:x>0}. What is missing?</p>
+      <p class="qtext">Claim: for all real {m:x} and {m:y}, {m:abs(x+y)<=abs(x)+abs(y)}. Argument: &ldquo;Without loss of generality, {m:x>=0} and {m:y>=0}. Then {m:abs(x+y)=x+y=abs(x)+abs(y)}.&rdquo; What is wrong?</p>
       <ul class="options">
-        <li data-correct>The case {m:x=0}</li>
-        <li data-why="x = 1 is greater than 0, so it is already in the second case.">The case {m:x=1}</li>
-        <li data-why="Nothing needs adding for negative numbers: x less than 0 already covers them all.">The case {m:x=-1}</li>
+        <li data-correct>Assuming both are non-negative loses generality: the case where {m:x} and {m:y} have opposite signs is left out</li>
+        <li data-why="The claim is true (it is the triangle inequality); the argument is incomplete.">The claim is false</li>
+        <li data-why="For x, y &ge; 0 the line is right: abs(x + y) = x + y.">The algebra is wrong for {m:x}, {m:y} non-negative</li>
+        <li data-why="&ldquo;Without loss of generality&rdquo; is only allowed when the other cases really are the same; here they are not.">Nothing is wrong</li>
       </ul>
-      <ol class="ladder"><li>Which real number is neither below 0 nor above 0?</li></ol>
-      <div class="solution"><p>{m:x=0} is in neither case, so the cases leave a gap.</p></div>
+      <ol class="ladder"><li>Does the case {m:x=3}, {m:y=-5} behave like the case {m:x}, {m:y} non-negative?</li></ol>
+      <div class="solution"><p>For opposite signs {m:abs(x+y)} is strictly less than {m:abs(x)+abs(y)} (for {m:x=3}, {m:y=-5}: 2 and 8), a different case that the argument never treats. Both negative can be reduced to both positive; opposite signs cannot.</p></div>
     </div>
   </div>
 </section>
 
 <section class="flip-section">
   <div class="wrap narrow">
-    <h2>Flip it: from the error back to the value</h2>
-    <p>So far you have found the wrong line. Flipping it means saying which value breaks the line, which is the reason an examiner wants alongside the line number.</p>
+    <h2>Flip it: from a flawed argument to a proof</h2>
+    <p>So far you have found the flaw. Flipping it means repairing the argument: keeping the correct lines and putting them in an order, or adding the case, that makes a proof.</p>
     <div class="worked">
-      <h3>Worked example: name the value</h3>
-      <p>A proof divides both sides of {m:(x-5)(x+1)=(x-5)*7} by {m:x-5}. For which value of {m:x} is the step not allowed?</p>
-      <ol class="steps"><li>The divisor {m:x-5} is zero when {m:x=5}.</li><li>At {m:x=5} both sides are 0, so the equation holds, but the divided line {m:x+1=7} gives {m:6=7}.</li></ol>
-      <p>The step fails for {m:x=5}.</p>
+      <h3>Worked example: turning the argument round</h3>
+      <p>Repair the argument for {m:a^2+b^2>=2ab} from section 1.</p>
+      <ol class="steps"><li>Start from something known: {m:(a-b)^2>=0} for all real {m:a}, {m:b}.</li><li>Expand: {m:a^2-2ab+b^2>=0}.</li><li>Add {m:2ab} to both sides: {m:a^2+b^2>=2ab}.</li></ol>
+      <p>The same lines, read from the bottom up. This works only because every step could be reversed; check that before you turn an argument round.</p>
     </div>
   </div>
 </section>
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: flip it</h2>
-    <div class="q" data-answers="4" data-mode="value">
-      <p class="qtext">A proof divides both sides of {m:(x-4)(x+2)=(x-4)*9} by {m:x-4}. For which value of {m:x} is this step not allowed? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>When is the divisor zero?</li></ol>
-      <ul class="wrong">
-        <li data-if="-4">That has the sign the wrong way round. The divisor is {m:x-4}, which is zero when {m:x=4}.</li>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which is a valid proof that {m:sqrt(5)+sqrt(7)<sqrt(24)}?</p>
+      <ul class="options">
+        <li data-correct>{m:35<36}, so {m:sqrt(35)<6} and {m:12+2 sqrt(35)<24}; that is {m:(sqrt(5)+sqrt(7))^2<24}, and both sides of the claim are positive</li>
+        <li data-why="This starts from the claim and reaches a true statement: it proves nothing on its own.">Suppose {m:sqrt(5)+sqrt(7)<sqrt(24)}; squaring gives {m:12+2 sqrt(35)<24}, so {m:35<36}, which is true</li>
+        <li data-why="Decimal checks are not a proof, and the margin here is small.">{m:sqrt(5)+sqrt(7)} is about 4.88 and {m:sqrt(24)} is about 4.90</li>
+        <li data-why="sqrt 5 + sqrt 7 is not sqrt 12: square roots do not add like that.">{m:sqrt(5)+sqrt(7)=sqrt(12)<sqrt(24)}</li>
       </ul>
-      <div class="solution"><p>{m:x-4=0} when {m:x=4}.</p></div>
+      <ol class="ladder"><li>A valid proof starts from something known and ends at the claim.</li><li>Which option starts from a true fact about whole numbers?</li></ol>
+      <div class="solution"><p>The first option runs forwards from {m:35<36} and uses that both sides are positive when it takes square roots.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which reason shows that the step from &ldquo;{m:a>b}&rdquo; to &ldquo;{m:ac>bc}&rdquo; is not valid?</p>
+      <p class="qtext">The argument &ldquo;if {m:x^2=4x} then dividing by {m:x} gives {m:x=4}&rdquo; is meant to find every solution. Which repair is correct?</p>
       <ul class="options">
-        <li data-correct>{m:a=1}, {m:b=0}, {m:c=-1}: {m:a>b} is true but {m:-1>0} is false</li>
-        <li data-why="a = 3, b = 1, c = 2 gives 6 greater than 2, which is true, so it does not show the step fails.">{m:a=3}, {m:b=1}, {m:c=2}: {m:6>2} is true</li>
-        <li data-why="a = -2, b = -3, c = 1 gives -2 greater than -3, which is true, so both lines are true and it does not show the step fails.">{m:a=-2}, {m:b=-3}, {m:c=1}: {m:-2>-3} is true</li>
+        <li data-correct>Write {m:x^2-4x=x(x-4)=0}, so {m:x=0} or {m:x=4}</li>
+        <li data-why="Dividing by x is still the error; adding a check does not bring back the lost solution.">Divide by {m:x} and check that {m:x=4} works</li>
+        <li data-why="Squaring is not involved, and the lost solution is x = 0.">Square both sides first</li>
+        <li data-why="x = 0 satisfies x squared = 4x, so the solution 4 alone is incomplete.">The argument is already correct</li>
       </ul>
-      <ol class="ladder"><li>You need line 1 true and line 2 false.</li></ol>
-      <div class="solution"><p>With {m:a=1}, {m:b=0}, {m:c=-1}: {m:a>b}, but {m:ac=-1} is not greater than {m:bc=0}.</p></div>
+      <ol class="ladder"><li>Which value of {m:x} makes dividing by {m:x} impossible? Does it solve the equation?</li></ol>
+      <div class="solution"><p>Factorising keeps every solution: {m:x(x-4)=0} exactly when {m:x=0} or {m:x=4}.</p></div>
     </div>
   </div>
 </section>
@@ -337,36 +236,39 @@
 <section>
   <div class="wrap narrow">
     <h2>Spot the mistake</h2>
-    <p class="intro">Each question gives someone&rsquo;s judgement of a proof. Choose what is wrong with it.</p>
+    <p class="intro">Each question gives someone&rsquo;s judgement of an argument. Choose what is wrong with the judgement.</p>
     <div class="q" data-type="mc">
-      <p class="qtext">Ana says: &ldquo;The final answer of this proof is true, so the proof must be correct.&rdquo; What is wrong?</p>
+      <p class="qtext">Dee reads the argument for {m:sqrt(2)+sqrt(3)<sqrt(10)} that starts from the claim, and says: &ldquo;the argument is invalid, so {m:sqrt(2)+sqrt(3)<sqrt(10)} is false.&rdquo; What is wrong?</p>
       <ul class="options">
-        <li data-correct>A proof is judged by whether each step follows, not by whether the final statement is true</li>
-        <li data-why="A true conclusion can be reached by faulty steps, and then the proof is still not valid.">Nothing is wrong: true conclusions mean correct proofs</li>
-        <li data-why="Whether the final statement is true is a separate question. The proof can still be wrong if a step fails.">A true conclusion makes the proof worse</li>
+        <li data-correct>An invalid argument says nothing about whether the claim is true; this claim is in fact true</li>
+        <li data-why="The argument really is invalid: it assumes the claim.">The argument is valid</li>
+        <li data-why="Dee is right that the argument is flawed, but wrong to conclude the claim is false.">Nothing is wrong</li>
+        <li data-why="The claim is true; a correct proof runs from 24 &lt; 25 upwards.">The claim is false for another reason</li>
       </ul>
-      <ol class="ladder"><li>Think of a proof that divides by zero and ends in a true equation.</li></ol>
-      <div class="solution"><p>An invalid step can happen to give a true statement; the proof is still not valid.</p></div>
+      <ol class="ladder"><li>If an argument is invalid, what do you know about its conclusion?</li></ol>
+      <div class="solution"><p>An invalid argument leaves the claim undecided. Here the claim is true, as the forwards proof shows.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Ben says: &ldquo;I checked the claim for {m:n=1}, 2, 3, 4 and 5, so it is proved for every {m:n}.&rdquo; What is wrong?</p>
+      <p class="qtext">An argument checks {m:n=1}, 2, 3, 4 and 5, then says &ldquo;and so on&rdquo;. Eve says: &ldquo;that is a proof by induction.&rdquo; What is wrong?</p>
       <ul class="options">
-        <li data-correct>Five checks do not cover every {m:n}; a later {m:n} may fail</li>
-        <li data-why="Five checks is not too few by itself; any finite number of checks fails to cover every n.">Five checks is too few; ten would prove it</li>
-        <li data-why="Checking by example is allowed, but it does not prove a for-every claim.">Checking by example is not allowed at all</li>
+        <li data-correct>Induction needs a step showing that if the claim holds for {m:k}, it holds for {m:k+1}; checking cases is not that step</li>
+        <li data-why="Checking five cases is still checking special cases, however many.">Nothing is wrong: five cases are enough</li>
+        <li data-why="Induction does not need n = 0; it needs a first case and the step from k to k + 1.">Induction must start at {m:n=0}</li>
+        <li data-why="The number of cases is not the issue; no number of checked cases is a proof.">It needs at least ten cases</li>
       </ul>
-      <ol class="ladder"><li>How many values of {m:n} are there?</li></ol>
-      <div class="solution"><p>Any finite number of checks leaves other values unchecked. A proof needs a general argument.</p></div>
+      <ol class="ladder"><li>What are the two parts of a proof by induction?</li></ol>
+      <div class="solution"><p>A base case and an inductive step. &ldquo;And so on&rdquo; is not an inductive step.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Cara says: &ldquo;This proof by cases covers {m:x<0} and {m:x>=0}, but it also needs a third case, {m:x=0}.&rdquo; What is wrong?</p>
+      <p class="qtext">In a proof, line 2 says &ldquo;since {m:x>2}, {m:x-2>0}&rdquo;, and line 3 divides both sides of an equation by {m:x-2}. Finn says: &ldquo;line 3 divides by something that could be 0, so the proof is wrong.&rdquo; What is wrong with Finn&rsquo;s judgement?</p>
       <ul class="options">
-        <li data-correct>{m:x=0} is already inside the case {m:x>=0}, so the two cases cover everything</li>
-        <li data-why="The cases x less than 0 and x at least 0 together cover every real number. A third case would be repeated, not missing.">{m:x=0} is in neither case</li>
-        <li data-why="The number of cases does not need to be three. Two cases that cover everything are enough.">A proof by cases always needs three cases</li>
+        <li data-correct>Line 2 has already shown {m:x-2>0}, so dividing by it is valid</li>
+        <li data-why="Finn&rsquo;s worry is the right one to have, but line 2 answers it.">Nothing is wrong: dividing by an expression is never allowed</li>
+        <li data-why="Dividing by a non-zero expression keeps every solution.">Dividing can only lose solutions when the expression is positive</li>
+        <li data-why="Whether x &minus; 2 can be 0 is exactly what line 2 settles.">Line 3 is wrong for another reason</li>
       </ul>
-      <ol class="ladder"><li>Which case contains {m:x=0}?</li></ol>
-      <div class="solution"><p>The case {m:x>=0} includes 0. Cara&rsquo;s extra case is not wrong, but it is not missing either.</p></div>
+      <ol class="ladder"><li>Can {m:x-2} be 0 when {m:x>2}?</li></ol>
+      <div class="solution"><p>The check is the right one, but the earlier line settles it: under {m:x>2}, {m:x-2} is positive.</p></div>
     </div>
   </div>
 </section>
@@ -374,97 +276,39 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: mixed review</h2>
-    <div class="q" data-answers="2" data-mode="value">
-      <p class="qtext">Proof that {m:x>y} implies {m:frac(1, x)<frac(1, y)}. Line 1: {m:x>y}. Line 2: take reciprocals: {m:frac(1, x)<frac(1, y)}. Line 3: done. Give the first wrong line, or 0. Type the number only.</p>
-      <ol class="ladder"><li>Try {m:x=1} and {m:y=-1}.</li></ol>
-      <ul class="wrong">
-        <li data-if="3">Line 3 only says the proof is done. The fault is in line 2.</li>
-        <li data-if="0">That says the proof is fine. But {m:x=1}, {m:y=-1} give {m:1>-1} and {m:1<-1}, which is false.</li>
+    <div class="q" data-type="mc">
+      <p class="qtext">For real {m:x}, which of these steps is valid?</p>
+      <ul class="options">
+        <li data-why="x = &minus;3 has x squared &gt; 4 but is not greater than 2.">From {m:x^2>4} to {m:x>2}</li>
+        <li data-why="x = &minus;1 has 1/x = &minus;1 &lt; 1 but is not greater than 1.">From {m:frac(1,x)<1} to {m:x>1}</li>
+        <li data-correct>From {m:x^3>8} to {m:x>2}</li>
+        <li data-why="x = 0 has x squared &ge; x but is not at least 1.">From {m:x^2>=x} to {m:x>=1}</li>
+        <li data-why="x = pi has sin x = 0 but is not 0.">From {m:sin x=0} to {m:x=0}</li>
       </ul>
-      <div class="solution"><p>Taking reciprocals reverses the inequality only when both numbers have the same sign. Line 2 is the first wrong line.</p></div>
+      <ol class="ladder"><li>For each step, look for a value that makes the first line true and the second false.</li><li>Cubing is increasing on all real numbers; squaring is not.</li></ol>
+      <div class="solution"><p>{m:x^3} is increasing, so {m:x^3>8=2^3} gives {m:x>2}. Each other step has a counterexample.</p></div>
     </div>
-    <div class="q" data-answers="3" data-mode="value">
-      <p class="qtext">How many cases are needed to remove the modulus signs in {m:abs(x+3)+abs(x-4)}? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>The formulas change at {m:x=-3} and {m:x=4}.</li></ol>
-      <ul class="wrong">
-        <li data-if="2">That is the number of values where a formula changes. Those values split the line into one more region than that.</li>
-        <li data-if="4">That treats each modulus as giving two independent cases. They share one line, so the cases are the regions.</li>
+    <div class="q" data-type="mc">
+      <p class="qtext">A computer checks a statement about positive integers {m:n} for every {m:n} from 1 to 1000, and it holds each time. Which is right?</p>
+      <ul class="options">
+        <li data-correct>It is evidence, not a proof: the statement could fail for some larger {m:n}</li>
+        <li data-why="A thousand cases are still special cases; there are infinitely many more.">It is a proof, because 1000 cases is a lot</li>
+        <li data-why="A computer check is not a reason to think the statement false.">It shows the statement is false for large {m:n}</li>
+        <li data-why="Finitely many checks never cover every positive integer.">It is a proof by induction</li>
       </ul>
-      <div class="solution"><p>Two values give 3 regions: {m:x<-3}, {m:-3<=x<4}, {m:x>=4}.</p></div>
+      <ol class="ladder"><li>What does a proof of a &ldquo;for every&rdquo; statement have to cover?</li></ol>
+      <div class="solution"><p>Some statements hold for every {m:n} up to a very large number and then fail. Only an argument covering every {m:n} is a proof.</p></div>
     </div>
-    <div class="q" data-answers="5" data-mode="value">
-      <p class="qtext">Proof that {m:1=2}. Line 1: {m:a=b}. Line 2: {m:a^2=ab}. Line 3: {m:a^2-b^2=ab-b^2}. Line 4: {m:(a+b)(a-b)=b(a-b)}. Line 5: divide by {m:a-b}: {m:a+b=b}. Line 6: {m:2b=b}. Line 7: {m:2=1}. Give the first wrong line, or 0. Type the number only.</p>
-      <ol class="ladder"><li>Line 1 says {m:a=b}. What is {m:a-b}?</li></ol>
-      <ul class="wrong">
-        <li data-if="7">Line 7 is absurd, but it is not where the first fault is. A step before it has already failed.</li>
-        <li data-if="0">That says the proof is fine. But it ends in {m:2=1}, so a step must fail.</li>
+    <div class="q" data-type="mc">
+      <p class="qtext">To solve {m:abs(x-3)=2x}, a student squares both sides: {m:x^2-6x+9=4x^2}, so {m:3x^2+6x-9=0}, so {m:x=1} or {m:x=-3}, and states both are solutions. Which is right?</p>
+      <ul class="options">
+        <li data-correct>Only {m:x=1}: for {m:x=-3} the left side is 6 and the right side is {m:-6}</li>
+        <li data-why="Squaring can add values; x = &minus;3 does not satisfy the original.">Both are solutions</li>
+        <li data-why="x = 1 gives abs(&minus;2) = 2 = 2 times 1, so 1 is a solution.">Only {m:x=-3}</li>
+        <li data-why="x = 1 works, so there is a solution.">Neither is a solution</li>
       </ul>
-      <div class="solution"><p>Line 1 gives {m:a-b=0}, so line 5 divides by zero. Line 5 is the first wrong line.</p></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap narrow">
-    <h2>Exam style</h2>
-    <p class="intro">Write your own answer on paper first when a question says so. Then open the mark scheme and mark yourself honestly. No calculator.</p>
-    <h3>Question 1 (6 marks)</h3>
-    <div class="q" data-answers="2" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(a)</b> [2 marks] Proof that {m:(a+b)^2>=4ab}. Line 1: {m:(a+b)^2-4ab=a^2+2ab+b^2-4ab}. Line 2: {m:a^2-2ab-b^2}. Line 3: {m:(a-b)^2}. Line 4: this is at least 0. Line 5: so {m:(a+b)^2>=4ab}. Give the first wrong line, or 0. Type the number only.</p>
-      <ol class="ladder"><li>Collect the terms in line 1 yourself.</li></ol>
-      <ul class="wrong">
-        <li data-if="3">Line 3 only follows once line 2 is corrected, and line 2 as written is not equal to line 1.</li>
-        <li data-if="4">Line 4 is correct for {m:(a-b)^2}. The fault is earlier, in line 2.</li>
-      </ul>
-      <div class="solution">
-        <p>Line 1 collects to {m:a^2-2ab+b^2}. Line 2 has {m:-b^2} instead of {m:+b^2}, so line 2 is the first wrong line.</p>
-        <ul class="markscheme"><li><b>M1</b> for collecting the terms of line 1</li><li><b>A1</b> for line 2</li></ul>
-      </div>
-    </div>
-    <div class="q" data-answers="5" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(b)</b> [2 marks] How many cases are needed to remove the modulus signs in {m:abs(x-1)+abs(x-4)+abs(x-7)+abs(x+2)}? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>Count the values where a formula changes.</li></ol>
-      <ul class="wrong">
-        <li data-if="4">That is the number of values where a formula changes. Those values split the line into one more region than that.</li>
-        <li data-if="16">That assumes every modulus gives two independent cases. They share one line, so the cases are the regions.</li>
-      </ul>
-      <div class="solution">
-        <p>The formulas change at {m:-2}, 1, 4 and 7. Four values give 5 regions.</p>
-        <ul class="markscheme"><li><b>M1</b> for the four values</li><li><b>A1</b> for 5</li></ul>
-      </div>
-    </div>
-    <div class="q" data-type="show" data-marks="2">
-      <p class="qtext"><b>(c)</b> [2 marks] Here is a proof that {m:1=0}. Let {m:x=1}. Line 1: {m:x^2=x}. Line 2: {m:x^2-1=x-1}. Line 3: {m:(x+1)(x-1)=x-1}. Line 4: {m:x+1=1}. Line 5: {m:x=0}, so {m:1=0}. Find the first wrong line and explain why it is wrong. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>What is the value of {m:x-1}?</li></ol>
-      <div class="solution">
-        <p>Line 4 divides both sides by {m:x-1}. Since {m:x=1}, {m:x-1=0}, and dividing by zero is not allowed. Line 4 is the first wrong line.</p>
-        <ul class="markscheme"><li><b>B1</b> for line 4</li><li><b>B1</b> for the reason: {m:x-1=0}, so the division is by zero</li></ul>
-      </div>
-    </div>
-    <h3>Question 2 (4 marks)</h3>
-    <div class="q" data-answers="5" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(a)</b> [2 marks] Proof that if {m:n^2} is odd then {m:n} is odd. Line 1: take the case where {m:n=2k+1}. Line 2: {m:n^2=4k^2+4k+1}. Line 3: {m:n^2=2(2k^2+2k)+1}. Line 4: so {m:n^2} is odd. Line 5: hence if {m:n^2} is odd then {m:n} is odd. Give the first wrong line, or 0. Type the number only.</p>
-      <ol class="ladder"><li>What did lines 1 to 4 start from, and what did they end with?</li></ol>
-      <ul class="wrong">
-        <li data-if="4">Line 4 follows from line 3. The fault is in line 5, which claims the converse.</li>
-        <li data-if="0">That says the proof is sound. But lines 1 to 4 prove the converse of what line 5 claims.</li>
-      </ul>
-      <div class="solution">
-        <p>Lines 1 to 4 show that if {m:n} is odd then {m:n^2} is odd. Line 5 claims the converse. Line 5 is the first wrong line.</p>
-        <ul class="markscheme"><li><b>M1</b> for identifying that lines 1 to 4 prove the converse</li><li><b>A1</b> for line 5</li></ul>
-      </div>
-    </div>
-    <div class="q" data-answers="5" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(b)</b> [2 marks] A proof that {m:n^5-n} is divisible by 5 splits on the remainder when {m:n} is divided by 5. How many cases does it need? Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>List the possible remainders.</li></ol>
-      <ul class="wrong">
-        <li data-if="3">That uses the remainders on division by 3. Divisibility by 5 needs the remainders on division by 5.</li>
-        <li data-if="10">That counts the remainders on division by 10. Division by 5 has only 5 possible remainders.</li>
-      </ul>
-      <div class="solution">
-        <p>The remainders on division by 5 are 0, 1, 2, 3 and 4: 5 cases.</p>
-        <ul class="markscheme"><li><b>M1</b> for the remainders 0 to 4</li><li><b>A1</b> for 5</li></ul>
-      </div>
+      <ol class="ladder"><li>Squaring goes one way only. Substitute each value into the original.</li></ol>
+      <div class="solution"><p>{m:x=1}: {m:abs(-2)=2=2*1}. {m:x=-3}: {m:abs(-6)=6}, but {m:2*(-3)=-6}. Squaring added {m:x=-3}.</p></div>
     </div>
   </div>
 </section>
@@ -473,19 +317,114 @@
   <div class="wrap narrow">
     <h2>Why it works</h2>
     <ul class="tick">
-      <li><b>Why one wrong line is enough.</b> Each line is supposed to follow from the last, so a line that does not follow cuts the chain, and nothing after it is supported.</li>
-      <li><b>Why a counterexample to a step is decisive.</b> A step claims &ldquo;whenever the line before is true, this is&rdquo;. One value with the line before true and this one false breaks the claim.</li>
-      <li><b>Why examples do not prove.</b> A for-every statement is about infinitely many values, so a few cannot cover them.</li>
-      <li><b>Why cases must cover everything.</b> A proof by cases proves the statement only for the values the cases contain.</li>
+      <li><b>Why starting from the claim proves nothing.</b> &ldquo;If claim then true&rdquo; holds whether or not the claim is true: a true statement can follow from a false one.</li>
+      <li><b>Why one bad line spoils a proof.</b> A proof is a chain of valid steps; if one step can fail, the conclusion is no longer guaranteed.</li>
+      <li><b>Why the converse is not enough.</b> &ldquo;If Q then P&rdquo; and &ldquo;if P then Q&rdquo; are different claims, and one can be true while the other is false.</li>
     </ul>
     <h2>Common traps</h2>
     <ul class="tick traps">
-      <li>Judging a proof by its conclusion instead of by its steps.</li>
-      <li>Naming the last line when the first wrong line is earlier.</li>
-      <li>Accepting a special case as a proof for every value.</li>
-      <li>Accepting a proof of the converse as a proof of the claim.</li>
-      <li>Dividing by an expression that can be zero, or multiplying an inequality by one of unknown sign.</li>
+      <li>Accepting an argument because every line is correct algebra, without checking which way it goes.</li>
+      <li>Deciding the claim is false because the argument is flawed.</li>
+      <li>Missing a division by an expression that can be 0.</li>
+      <li>Accepting &ldquo;without loss of generality&rdquo; when the cases are not alike.</li>
+      <li>Stopping at the first suspicious line without testing it with a value.</li>
     </ul>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>From drill to exam</h2>
+    <h3>Why the examples on this page are small</h3>
+    <p>Short arguments let you see the flaw. The logic does not change when the mathematics gets harder, so it is learned first where you can check every case yourself. A question in the real test is not harder logic; it is the same logic with more in the way.</p>
+    <h3>What the real question looks like</h3>
+    <p>In the test the argument is longer, uses calculus or inequalities, and the flaw is hidden in a line that looks routine.</p>
+    <div class="worked">
+      <h3>Worked example: an exam-hard question</h3>
+      <p>This one is shown with its full solution, not asked. Read the question, cover the steps and try it for a few minutes, then compare.</p>
+      <p>Claim: the equation {m:x^3-3x+1=0} has exactly one real root. Argument: (1) Let {m:f(x)=x^3-3x+1}. (2) {m:f'(x)=3x^2-3}. (3) {m:f'(x)=0} when {m:x=1} or {m:x=-1}. (4) {m:f(1)=-1} and {m:f(-1)=3}. (5) {m:f(0)=1>0} and {m:f(1)=-1<0}, so f has a root between 0 and 1. (6) So f has exactly one real root. Which is the first line that is wrong?</p>
+      <ol class="steps"><li>Is the claim true? {m:f(-2)=-1}, {m:f(-1)=3}, {m:f(1)=-1}, {m:f(2)=3}: {m:f(0)=1} too, and the sign changes give a root in each of {m:(-2,-1)}, {m:(0,1)} and {m:(1,2)}. The claim is false.</li><li>Lines 1 to 5 are correct calculations and a correct use of a sign change.</li><li>Line 6 does not follow: finding one root does not show there are no others. In fact the values at the turning points, 3 and {m:-1}, have opposite signs, which is exactly when a cubic has three real roots.</li></ol>
+      <p>The first wrong line is line 6. A tempting wrong answer is line 5, because it looks like the important step; it is correct.</p>
+    </div>
+    <h3>Scaling up from the drill</h3>
+    <p>To scale up:</p>
+    <ul class="tick">
+      <li>First decide, separately, whether the claim is true: try a few values or sketch.</li>
+      <li>Then test each line with a value that makes the earlier lines true. The first line it breaks is the error.</li>
+      <li>If every line survives, check the whole argument: direction, cases, special cases, the negation at the start.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>Exam style</h2>
+    <p class="intro">These questions are worded the way the reasoning paper words its questions. They are made-up questions, not past-paper ones. No calculator; allow about 3 minutes each.</p>
+    <div class="q" data-type="mc" data-fixed-order>
+      <p class="qtext">Claim: if {m:x} and {m:y} are real numbers with {m:x<y}, then {m:x^2<y^2}. Argument: (1) Let {m:x<y}. (2) Then {m:y-x>0}. (3) {m:y^2-x^2=(y-x)(y+x)}. (4) Since {m:y-x>0}, {m:(y-x)(y+x)>0}. (5) So {m:y^2-x^2>0}. (6) So {m:x^2<y^2}. Which line contains the first error?</p>
+      <ul class="options">
+        <li data-why="Subtracting x from both sides of x &lt; y gives y &minus; x &gt; 0."><b>A</b> line 2</li>
+        <li data-why="This is the difference of two squares, which is correct."><b>B</b> line 3</li>
+        <li data-correct><b>C</b> line 4</li>
+        <li data-why="Line 5 follows from lines 3 and 4; the error is earlier."><b>D</b> line 5</li>
+        <li data-why="Line 6 follows from line 5; the error is earlier."><b>E</b> line 6</li>
+        <li data-why="x = &minus;3, y = 1 has x &lt; y but x squared = 9 &gt; 1, so the claim is false and some line is wrong."><b>F</b> there is no error</li>
+      </ul>
+      <ol class="ladder"><li>Is the claim true? Try a negative {m:x}.</li><li>Line 4 multiplies {m:y-x} by {m:y+x}. What does it need to know about {m:y+x}?</li></ol>
+      <div class="solution"><p>Line 4 needs {m:y+x>0}, which is not given. With {m:x=-3}, {m:y=1}, lines 1 to 3 hold but {m:(y-x)(y+x)=4*(-2)<0}. Answer C.</p></div>
+    </div>
+    <div class="q" data-type="mc" data-fixed-order>
+      <p class="qtext">Claim: if {m:n} is prime then {m:2^n-1} is prime. Argument: for {m:n=2}, 3, 5 and 7, {m:2^n-1} is 3, 7, 31 and 127, which are all prime; so the claim is true. Which one of the following is correct?</p>
+      <ul class="options">
+        <li data-why="The argument does not reason from Q to P; it checks cases."><b>A</b> The argument affirms the consequent</li>
+        <li data-why="No division appears in the argument: it only lists examples."><b>B</b> The argument divides by zero</li>
+        <li data-correct><b>C</b> The argument checks only special cases, and the claim is false</li>
+        <li data-why="The claim is false: n = 11 gives 2047 = 23 &times; 89."><b>D</b> The argument checks only special cases, but the claim is true</li>
+        <li data-why="The argument does not assume the claim; it checks examples."><b>E</b> The argument is circular</li>
+        <li data-why="Four examples cannot prove a claim about every prime."><b>F</b> The argument is a valid proof</li>
+      </ul>
+      <ol class="ladder"><li>What kind of argument is it? Can it prove a claim about every prime?</li><li>Is the claim true? Try the next prime, {m:n=11}: is 2047 prime? Try dividing by 23.</li></ol>
+      <div class="solution"><p>Checking examples is not a proof, and here the claim is false: {m:2^11-1=2047=23*89}. Answer C.</p></div>
+    </div>
+    <div class="q" data-type="mc" data-fixed-order>
+      <p class="qtext">Claim: if {m:n} is an integer and {m:n^2} is a multiple of 8, then {m:n} is a multiple of 4. Argument: (1) Suppose {m:n} is a multiple of 4, say {m:n=4k}. (2) Then {m:n^2=16k^2=8(2k^2)}. (3) So {m:n^2} is a multiple of 8. (4) This proves the claim. Which one of the following is correct?</p>
+      <ul class="options">
+        <li data-why="The argument proves the converse of the claim, so it is not a proof of the claim."><b>A</b> The argument is a valid proof, and the claim is true</li>
+        <li data-correct><b>B</b> The argument proves the converse of the claim; the claim itself is true</li>
+        <li data-why="The claim is true: if n is even, n = 2m, and 4m squared is a multiple of 8 only when m is even; odd n give odd squares."><b>C</b> The argument proves the converse of the claim; the claim itself is false</li>
+        <li data-why="16k squared = 8(2k squared) is correct."><b>D</b> Line 2 contains an algebraic error</li>
+        <li data-why="n = 4k is a general multiple of 4, not one special case; the problem is the direction."><b>E</b> The argument covers only the special case {m:n=4}</li>
+      </ul>
+      <ol class="ladder"><li>What does the argument assume, and what does it reach? Compare with the claim&rsquo;s &ldquo;if&rdquo; and &ldquo;then&rdquo;.</li><li>Is the claim true? Odd {m:n} give odd squares; for {m:n=2m}, when is {m:4m^2} a multiple of 8?</li></ol>
+      <div class="solution"><p>The argument shows &ldquo;if {m:n} is a multiple of 4 then {m:n^2} is a multiple of 8&rdquo;, the converse. The claim is true by a separate argument: {m:n^2} even forces {m:n=2m}, and {m:4m^2} a multiple of 8 forces {m:m} even. Answer B.</p></div>
+    </div>
+    <div class="q" data-type="mc" data-fixed-order>
+      <p class="qtext">A student wants to prove, by contradiction, that for every real {m:x>0}, {m:x+frac(4,x)>=4}. Which one of the following should the first line be?</p>
+      <ul class="options">
+        <li data-why="The negation of &ldquo;for every&rdquo; is &ldquo;there is&rdquo;, not &ldquo;for every&rdquo;."><b>A</b> Suppose that for every real {m:x>0}, {m:x+frac(4,x)<4}</li>
+        <li data-why="The opposite of &ge; is &lt;, not &le;: x = 2 gives exactly 4, which satisfies the claim."><b>B</b> Suppose there is a real {m:x>0} with {m:x+frac(4,x)<=4}</li>
+        <li data-correct><b>C</b> Suppose there is a real {m:x>0} with {m:x+frac(4,x)<4}</li>
+        <li data-why="The condition x &gt; 0 stays in the negation; only the conclusion is negated."><b>D</b> Suppose there is a real {m:x<=0} with {m:x+frac(4,x)>=4}</li>
+        <li data-why="This changes &lsquo;for every&rsquo; to &lsquo;for some&rsquo; but does not negate the inequality. It is true (x = 2), so no contradiction can come from it."><b>E</b> Suppose that {m:x+frac(4,x)>=4} for some real {m:x>0}</li>
+      </ul>
+      <ol class="ladder"><li>Negate &ldquo;for every {m:x>0}, {m:x+frac(4,x)>=4}&rdquo;: swap the quantifier, keep the condition, negate the inequality.</li></ol>
+      <div class="solution"><p>The negation is &ldquo;there is a real {m:x>0} with {m:x+frac(4,x)<4}&rdquo;. Then {m:x^2-4x+4<0}, that is {m:(x-2)^2<0}, a contradiction. Answer C.</p></div>
+    </div>
+    <div class="q" data-type="mc" data-fixed-order>
+      <p class="qtext">A student proves that for every integer {m:n}, {m:n^2} leaves remainder 0 or 1 on division by 4. Case {m:n} even, {m:n=2k}: {m:n^2=4k^2}, remainder 0. Case {m:n} odd, {m:n=2k+1}: {m:n^2=4k^2+4k+1}, remainder 1. Which of the following are true? I: the two cases cover every integer. II: the proof is complete and correct. III: the proof would still be complete if the odd case were written as {m:n=4k+1}.</p>
+      <ul class="options">
+        <li data-why="I is true: every integer is even or odd."><b>A</b> none of them</li>
+        <li data-why="II is true as well: each case is worked correctly and they cover every integer."><b>B</b> I only</li>
+        <li data-why="I is true as well: every integer is even or odd."><b>C</b> II only</li>
+        <li data-why="III is false: n = 4k + 1 misses n = 3, 7, 11, &hellip;, the integers of the form 4k + 3."><b>D</b> III only</li>
+        <li data-correct><b>E</b> I and II only</li>
+        <li data-why="III is false: the form 4k + 1 leaves out 4k + 3."><b>F</b> I and III only</li>
+        <li data-why="III is false, and I is true."><b>G</b> II and III only</li>
+        <li data-why="III is false: n = 3 is odd but not of the form 4k + 1."><b>H</b> I, II and III</li>
+      </ul>
+      <ol class="ladder"><li>Do &ldquo;even&rdquo; and &ldquo;odd&rdquo; cover every integer? Is each case worked correctly?</li><li>Which odd integers are not of the form {m:4k+1}?</li></ol>
+      <div class="solution"><p>Even and odd cover every integer, and each case is right, so I and II are true. {m:4k+1} misses the odd integers {m:4k+3}, such as 3, so III is false. Answer E.</p></div>
+    </div>
   </div>
 </section>
 
@@ -493,15 +432,15 @@
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>
     <ul class="checklist" data-checklist="logic-judging-proofs">
-      <li><label><input type="checkbox"> test each line of a proof against the line before it</label></li>
-      <li><label><input type="checkbox"> spot division by zero and multiplication by a number of unknown sign</label></li>
-      <li><label><input type="checkbox"> recognise a special case, a converse and a circular argument</label></li>
-      <li><label><input type="checkbox"> say when a proof is sound, and answer 0</label></li>
-      <li><label><input type="checkbox"> count the cases a proof by cases needs</label></li>
-      <li><label><input type="checkbox"> give the value that breaks a step</label></li>
+      <li><label><input type="checkbox"> name the common flaws: assuming the result, proving the converse, losing a sign, dividing by 0, special cases, wrong negation, a missing case</label></li>
+      <li><label><input type="checkbox"> find the first line that does not follow, by testing it with a value</label></li>
+      <li><label><input type="checkbox"> check the direction of a whole argument against its claim</label></li>
+      <li><label><input type="checkbox"> judge separately whether an argument is valid and whether its claim is true</label></li>
+      <li><label><input type="checkbox"> repair a flawed argument</label></li>
     </ul>
     <p class="muted">Come back in a week and tick again, without looking.</p>
     {unlocks}
+    <p><b>Next:</b> <a href="logic-ordering-proofs.html">Putting the lines of a proof in order</a>. <b>Back:</b> <a href="logic-quantifiers.html">For all, for some, there exists</a>.</p>
     <p><a class="btn btn-navy" href="index.html#pyramid">Back to the map</a></p>
   </div>
 </section>

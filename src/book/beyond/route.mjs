@@ -9,6 +9,7 @@
 // never down to look shorter.
 
 import { TOPICS, PARTS } from './topics.mjs';
+import { PAPERS, PAPER_KINDS, PAPER_STYLES } from './papers.mjs';
 
 /** Hours for one topic, by id. Every topic must be here (test-unit/beyond-route.test.mjs). */
 export const TOPIC_HOURS = Object.freeze({
@@ -18,6 +19,7 @@ export const TOPIC_HOURS = Object.freeze({
   'logic-language': 2, 'logic-necessary-sufficient': 2, 'logic-quantifiers': 2, 'logic-judging-proofs': 2, 'logic-ordering-proofs': 2, 'tmua-multiple-choice': 2,
   'step-inequalities-amgm': 2, 'step-sums-telescoping': 2, 'step-functional-equations': 2, 'step-polynomial-roots': 2,
   'step-integration-tricks': 2, 'step-curve-families': 2, 'step-recurrences': 2, 'step-writing-answers': 2,
+  'step-approach-paper': 2, 'step-approach-unseen': 2, 'step-approach-structure': 2, 'step-approach-algebra': 2, 'step-approach-practice': 2,
 });
 
 /** The hours a student is assumed to spend each week (the page says so, and says to change it). */
@@ -35,7 +37,7 @@ export const PART_LINES = Object.freeze({
   1: 'Ten habits that good problem solvers share. Both tests use them.',
   2: 'Short drills for the work you do without a calculator.',
   3: 'The language of logic, judging proofs and multiple choice, for the TMUA.',
-  4: 'The techniques that come up again and again in STEP, and how to write a full answer.',
+  4: 'The techniques that come up again and again in STEP, how to write a full answer, and how to approach the paper.',
 });
 
 /**
@@ -54,11 +56,17 @@ export function furtherPureNeedsOfStepTrack() {
 }
 
 /**
- * The practice papers (single source). The papers task adds entries here and nothing else: the route page renders them
- * in the "Practice papers" section, and renders nothing at all while the list is empty.
- * Shape: { title: string, href: string (a page inside this course, e.g. 'paper-hinted-1.html'), note: string, hinted: boolean }
+ * The practice papers on the route page, read from the papers registry (src/book/beyond/papers.mjs, the single source;
+ * docs/beyond-papers-authoring.md): the route page renders them in its "Practice papers" section, and renders nothing at
+ * all while the registry is empty.
+ * Shape: { title: string, href: string (a page inside this course, e.g. 'papers/<id>.html'), note: string, hinted: boolean }
  */
-export const PRACTICE_PAPERS = Object.freeze([]);
+export const PRACTICE_PAPERS = Object.freeze(PAPERS.map((paper) => Object.freeze({
+  title: paper.title,
+  href: `papers/${paper.id}.html`,
+  note: `${PAPER_KINDS[paper.kind].plain}: ${paper.questions} question${paper.questions === 1 ? '' : 's'}, ${PAPER_STYLES[paper.style].name}, about ${paper.minutes} minutes${paper.placeholder ? ' (a short sample)' : ''}.`,
+  hinted: paper.kind === 'guided',
+})));
 
 export const hoursOfTopic = (id) => {
   const hours = TOPIC_HOURS[id];

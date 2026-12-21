@@ -88,7 +88,7 @@ test('no id is used twice on a built page', () => {
 test('the guide names the real "Give me a clue" button, the warm-up and the calculator', () => {
   const guide = readFileSync(join(PAGES, 'how-to-use.html'), 'utf8');
   const code = readFileSync(join(ROOT, 'public', 'js', 'book.mjs'), 'utf8');
-  const label = /class: 'btn-stuck', text: '([^']+)'/.exec(code)?.[1];
+  const label = /class: 'btn-stuck', text: '([^']+)'/.exec(code)?.[1] ?? /const firstClueText = [^\n]*: '([^']+)';/.exec(code)?.[1];
   expect(label).toBe('Give me a clue');
   expect(guide).toContain(`"${label}" button`);
   expect(guide).not.toContain('Help, I');

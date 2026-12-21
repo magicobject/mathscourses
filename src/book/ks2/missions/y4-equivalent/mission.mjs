@@ -7,5 +7,5 @@ export const MISSION = {
   kid: "Learn to find families of equal fractions",
   needs: ["y3-fractions-equivalent","y4-tables-to-12"],
   words: ["equivalent-fraction","fraction","numerator","denominator"],
-  flip: "Work backwards: divide the top and the bottom by the same number to find a smaller fraction in the family, like 4/8 = 1/2.",
+  flip: "Work backwards: divide the numerator and the denominator by the same number to find a smaller fraction in the family, like 4/8 = 1/2.",
 };

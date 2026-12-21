@@ -43,4 +43,21 @@ export const BEYOND_TOPICS: BookPage[] = BEYOND_TOPIC_DATA
     heading: new RegExp(`^${escapeForRegExp(topic.title)}$`),
   }));
 
-export const BEYOND_PAGES: BookPage[] = [...BEYOND_HUB_PAGES, ...BEYOND_TOPICS];
+// The sample practice papers (src/book/beyond/papers.mjs), read the same way. Each is an indexed page in the sitemap, so it
+// joins BEYOND_PAGES (the axe checks in accessibility.spec.ts and the title, heading and sitemap checks in beyond-book.spec.ts).
+const papersModuleUrl = pathToFileURL(join(__dirname, '../../src/book/beyond/papers.mjs')).href;
+export interface BeyondPaperData { id: string; title: string; kind: 'guided' | 'open'; style: 'mc' | 'long'; minutes: number; questions: number; parts: number[]; needs: string[]; summary: string; placeholder?: true }
+export const BEYOND_PAPER_DATA: BeyondPaperData[] = JSON.parse(execFileSync(
+  process.execPath,
+  ['--input-type=module', '-e', `import { PAPERS } from ${JSON.stringify(papersModuleUrl)}; console.log(JSON.stringify(PAPERS));`],
+  { encoding: 'utf8' },
+));
+if (BEYOND_PAPER_DATA.length === 0) throw new Error('beyond-pages: no practice papers found');
+
+export const BEYOND_PAPERS: BookPage[] = BEYOND_PAPER_DATA.map((paper) => ({
+  path: `${BEYOND_BOOK_PATH}papers/${paper.id}.html`,
+  titleContains: escapeForRegExp(paper.title),
+  heading: new RegExp(`^${escapeForRegExp(paper.title)}$`),
+}));
+
+export const BEYOND_PAGES: BookPage[] = [...BEYOND_HUB_PAGES, ...BEYOND_TOPICS, ...BEYOND_PAPERS];

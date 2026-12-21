@@ -73,3 +73,18 @@ test.describe('the strand as a whole', () => {
     }
   });
 });
+
+test.describe('Keep exploring (Stage 4)', () => {
+  for (const bigIdeasPage of BIG_IDEAS_DATA.filter((candidate) => candidate.path !== BIG_IDEAS_HUB_PATH)) {
+    test(`${bigIdeasPage.path} ends with a Keep exploring list of two other pages of the strand`, async ({ page }) => {
+      await page.goto(bigIdeasPage.path);
+      await expect(page.getByRole('heading', { level: 3, name: 'Keep exploring' })).toHaveCount(1);
+      const hrefs = await page.locator('h3:has-text("Keep exploring") + ul a').evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+      expect(hrefs).toHaveLength(2);
+      for (const href of hrefs) {
+        expect(href).toMatch(/^[a-z-]+\.html$/);
+        expect(href).not.toBe(`${bigIdeasPage.id}.html`);
+      }
+    });
+  }
+});
