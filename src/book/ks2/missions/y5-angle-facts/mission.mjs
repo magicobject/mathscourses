@@ -5,7 +5,7 @@ export const MISSION = {
   title: "Angle facts",
   covers: "angles at a point (360°), on a straight line (180°), other multiples of 90°",
   kid: "Learn the angle facts for turns and straight lines",
-  needs: ["y5-angles-measure"],
-  words: ["angle", "degree", "right-angle", "reflex-angle"],
-  flip: "Start with how the angles are related and find each size: two angles on a line, one 20 bigger than the other, are 80 and 100.",
+  needs: ["y5-angles-measure", "y4-column-add-sub", "y5-short-div"],
+  words: ["angle", "degree", "right-angle", "reflex-angle", "multiple", "vertex"],
+  flip: "Start with how the angles are related and find each size: two angles on a line, one 12 bigger than the other, are 84 and 96.",
 };
