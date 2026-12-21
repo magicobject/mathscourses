@@ -11,6 +11,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { checkDrillToExamShape, isCapstonePart } from './support/beyond-toolkit-page.mjs';
+import * as exact from './support/beyond-toolkit-page.mjs';
 
 const SOURCE = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'beyond', 'step-sums-telescoping.html'), 'utf8');
 const plain = (html) => html.replace(/<[^>]+>/g, ' ').replace(/\{md?:[^{}]*\}/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').trim();
@@ -109,7 +111,7 @@ test('a mark scheme has as many marks as its question, and its last line names t
     assert.equal(lines.length, q.marks, `${q.text.slice(0, 60)}: ${lines.length} mark lines for ${q.marks} marks`);
     if (q.answers !== undefined) assert.ok(lines.at(-1)[2].includes(q.answers), `${q.text.slice(0, 60)}: last mark line names the key`);
   }
-  const examQuestions = questions.filter((candidate) => candidate.marks > 0);
+  const examQuestions = questions.filter((candidate) => candidate.marks > 0 && !isCapstonePart(candidate.raw));
   const total = (part) => part.reduce((t, q) => t + q.marks, 0);
   assert.equal(total(examQuestions), 10);
   assert.equal(total(examQuestions.slice(0, 3)), 6);
@@ -181,4 +183,53 @@ test('the faded blanks are the values worked out here', () => {
     [fact(5), range(1, 4).reduce((t, r) => t + r * fact(r), 0)],
     [4, times(24, sumFrac(1, 2, t2))],
   ]);
+});
+
+// ---------- From drill to exam: the sum below 2 and the long question on cubes, recomputed exactly ----------
+test('the page has its path box, From drill to exam with a 20-mark long question, and a Next line', () => {
+  checkDrillToExamShape(SOURCE, 'step-sums-telescoping');
+});
+
+test('the worked example: the sum of 1/r^2 is below 2 - 1/n, and below 2, for every n checked', () => {
+  for (const n of range(1, 300)) {
+    const sum = sumFrac(1, n, (r) => fr(1, r * r));
+    const telescoped = add(fr(1), sumFrac(2, n, (r) => sub(inv(r - 1), inv(r))));
+    assert.deepEqual(telescoped, n === 1 ? fr(1) : sub(fr(2), inv(n)));
+    if (n >= 2) assert.ok(sub(telescoped, sum).n > 0n, `the bound is above the sum at n = ${n}`);
+    assert.ok(sub(fr(2), sum).n > 0n);
+  }
+  for (const r of range(2, 50)) assert.deepEqual(fr(1, r * (r - 1)), sub(inv(r - 1), inv(r)));
+});
+
+test('the long question: the identity, both bounds on the sum of 1/r^3 and the 1/24 are recomputed exactly', () => {
+  const t3 = (r) => fr(1, r * (r + 1) * (r + 2));
+  const sumCubes = (n) => sumFrac(1, n, (r) => fr(1, r * r * r));
+  // (i) the identity and the closed form
+  for (const r of range(1, 60)) assert.deepEqual(sub(t1(r), fr(1, (r + 1) * (r + 2))), fr(2, r * (r + 1) * (r + 2)));
+  for (const n of range(1, 80)) assert.deepEqual(sumFrac(1, n, t3), sub(fr(1, 4), fr(1, 2 * (n + 1) * (n + 2))));
+  assert.deepEqual(mul(fr(1, 2), sub(fr(1, 2), fr(1, 6))), sub(fr(1, 4), fr(1, 2 * 2 * 3)));
+  // (ii) 1/r^3 < 1/((r-1)r(r+1)) = 1/(r^3 - r), the shifted sum, and the bound 5/4
+  for (const r of range(2, 60)) {
+    assert.equal((r - 1) * r * (r + 1), r ** 3 - r);
+    assert.ok(sub(fr(1, r ** 3 - r), fr(1, r ** 3)).n > 0n);
+  }
+  for (const n of range(2, 80)) {
+    assert.deepEqual(sumFrac(2, n, (r) => fr(1, (r - 1) * r * (r + 1))), sub(fr(1, 4), fr(1, 2 * n * (n + 1))));
+    assert.ok(sub(fr(5, 4), sumCubes(n)).n > 0n, `below 5/4 at n = ${n}`);
+  }
+  assert.ok(sub(fr(5, 4), sumCubes(1)).n > 0n);
+  // (iii) from r = 3: 1/12 - 1/(2n(n+1)), the bound 29/24, the small cases and the overestimate 1/(r^3(r^2-1))
+  for (const n of range(3, 80)) {
+    assert.deepEqual(sumFrac(3, n, (r) => fr(1, (r - 1) * r * (r + 1))), sub(fr(1, 12), fr(1, 2 * n * (n + 1))));
+    assert.ok(sub(fr(29, 24), sumCubes(n)).n > 0n, `below 29/24 at n = ${n}`);
+  }
+  assert.deepEqual(sub(fr(1, 4), fr(1, 6)), fr(1, 12));
+  assert.deepEqual(add(add(fr(1), fr(1, 8)), fr(1, 12)), fr(29, 24)); assert.equal(24 + 3 + 2, 29);
+  assert.deepEqual(sumCubes(1), fr(1)); assert.deepEqual(sumCubes(2), fr(9, 8)); assert.deepEqual(fr(9, 8), fr(27, 24));
+  assert.ok(sub(fr(29, 24), sumCubes(2)).n > 0n);
+  for (const r of range(2, 40)) assert.deepEqual(sub(fr(1, r ** 3 - r), fr(1, r ** 3)), fr(1, r ** 3 * (r * r - 1)));
+  assert.deepEqual(fr(1, 8 * 3), fr(1, 24));
+  assert.deepEqual(sub(fr(5, 4), fr(29, 24)), fr(1, 24)); assert.deepEqual(fr(30 - 1, 24), fr(29, 24));
+  // the bound is close: the sum to 2000 terms is within 0.007 of 29/24
+  assert.ok(29 / 24 - range(1, 2000).reduce((t, r) => t + 1 / r ** 3, 0) < 0.007);
 });
