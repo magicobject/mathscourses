@@ -9,7 +9,8 @@ import { appOfBuiltPath, appOfSourcePath, ownerOfSpec } from '../scripts/site-ap
 import { testScopeFor } from '../scripts/test-scope.mjs';
 import { affectedAppsFor } from '../scripts/affected-apps.mjs';
 import { snapshotOf } from '../scripts/built-site-snapshot.mjs';
-import { BIG_IDEAS_FOLDER, BIG_IDEAS_HUB, BIG_IDEAS_PAGES, bigIdeasPath } from '../src/pages/big-ideas/pages.mjs';
+import { AGE_BANDS, BIG_IDEAS, BIG_IDEAS_FOLDER, BIG_IDEAS_HUB, BIG_IDEAS_PAGES, bigIdeasPath } from '../src/pages/big-ideas/pages.mjs';
+import { fillBigIdeasHub, renderByAge, renderIdeaMap } from '../scripts/build-big-ideas-hub.mjs';
 import { renderBigIdeasSitemap } from '../scripts/build-big-ideas-sitemap.mjs';
 
 const noOtherSpecs = { otherSpecs: [] };
@@ -75,4 +76,28 @@ test('no page source still links to an old flat address', () => {
     const source = readFileSync(`src/pages/${BIG_IDEAS_FOLDER}/${page.id}.html`, 'utf8');
     assert.doesNotMatch(source, /href="big-ideas[^/"]*\.html"/, page.id);
   }
+});
+
+test('the hub shows each big idea, each page under its idea, and "coming soon" for an idea with no page', () => {
+  const map = renderIdeaMap();
+  for (const page of BIG_IDEAS_PAGES) assert.equal(map.split(`href="${page.id}.html"`).length - 1, 1, page.id);
+  const ideasWithPages = new Set(BIG_IDEAS_PAGES.map((page) => page.idea));
+  assert.equal(map.split('Coming soon').length - 1, BIG_IDEAS.filter((idea) => !ideasWithPages.has(idea.id)).length);
+  for (const idea of BIG_IDEAS) assert.ok(map.includes(idea.name), idea.name);
+});
+
+test('every page names a real big idea and a real age band, and the by-age list holds each page once', () => {
+  for (const page of BIG_IDEAS_PAGES) {
+    assert.ok(BIG_IDEAS.some((idea) => idea.id === page.idea), `${page.id}: idea ${page.idea}`);
+    assert.ok(AGE_BANDS.some((band) => band.id === page.band), `${page.id}: band ${page.band}`);
+    assert.match(page.pictureSvg, /aria-hidden="true"/, `${page.id}: the picture is decoration`);
+  }
+  const byAge = renderByAge();
+  for (const page of BIG_IDEAS_PAGES) assert.equal(byAge.split(`href="${page.id}.html"`).length - 1, 1, page.id);
+});
+
+test('filling the hub leaves no token behind, and a hub with an unknown token fails the build', () => {
+  const filled = fillBigIdeasHub(readFileSync('src/pages/big-ideas/index.html', 'utf8'));
+  assert.doesNotMatch(filled, /\{big-ideas-/);
+  assert.throws(() => fillBigIdeasHub('{big-ideas-map}{big-ideas-map}'), /was not filled/);
 });

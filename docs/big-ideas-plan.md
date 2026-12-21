@@ -45,7 +45,7 @@ Big Ideas is **its own application** for the CI gate (`scripts/site-apps.mjs`, i
 - The pages are listed once, in `src/pages/big-ideas/pages.mjs`. The build's page settings (`src/pages.config.mjs`), the strand's sitemap, the test page list (`test/support/big-ideas-pages.ts`) and the redirects test all read it, so adding a page edits only files that belong to the strand.
 - The strand has its own generated sitemap, `public/big-ideas/sitemap.xml` (`scripts/build-big-ideas-sitemap.mjs`), named in `robots.txt`; the hand-kept `public/sitemap.xml` does not list these pages.
 - Tests and support files are prefixed `big-ideas`. Do not edit shared files (`pages.config.mjs`, `test/support/pages.ts`, the sitemap, the stylesheets) for a new page: that would make the gate test more.
-- Linked from the Introduction page (free to link to courses). Menu entry: planned (stage 1 of the development plan).
+- Linked from the Introduction page (free to link to courses). In the menu since 21 Dec 2026 (between Courses and Parents), and linked from the Courses, Parents, Teachers and Introduction pages. The hub is made from the list: `scripts/build-big-ideas-hub.mjs` fills its idea map and its by-age list.
 
 ## Pilot (this PR)
 

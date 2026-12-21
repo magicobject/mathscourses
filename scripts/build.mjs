@@ -10,6 +10,7 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { fillBigIdeasHub } from './build-big-ideas-hub.mjs';
 import { NAV, PAGES } from '../src/pages.config.mjs';
 import { STRANDS, TOPICS } from '../src/book/topics.mjs';
 import { GLOSSARY } from '../src/book/glossary.mjs';
@@ -256,6 +257,7 @@ for (const page of ordered) {
   // The privacy page's route to the contact page depends on the contact page's own go-live gate.
   if (merged.slug === 'privacy') content = fillContactRoute(content);
   if (merged.slug === 'contact') content = fillContactPage(content);
+  if (merged.slug === 'big-ideas/index') content = fillBigIdeasHub(content);
   if (Object.hasOwn(TEACHING_RESEARCH_PAGES, merged.slug)) content = fillTeachingResearchPage(content, TEACHING_RESEARCH_PAGES[merged.slug]);
   if (isBook && !merged.keyTopic && !merged.lessonHtml) {
     content = renderBookContent(merged, content);

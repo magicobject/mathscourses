@@ -30,9 +30,10 @@ for (const width of [320, 375]) {
       await page.goto(path);
       await page.waitForTimeout(300);
       const header = (await page.locator('.site-header').boundingBox())!;
-      expect(header.height, 'header height').toBeLessThanOrEqual(170);
+      expect(header.height, 'header height').toBeLessThanOrEqual(width >= 360 ? 170 : 215);
       const tops = await page.locator('nav.mainnav a').evaluateAll((links) => links.map((link) => Math.round(link.getBoundingClientRect().top)));
-      expect(new Set(tops).size, `menu links share one row (tops ${tops})`).toBe(1);
+      // Six menu links (Big Ideas joined, 21 Dec 2026) fit one row from 360px up; a 320px screen wraps to a second row of 44px.
+      expect(new Set(tops).size, `menu links share one row (tops ${tops})`).toBeLessThanOrEqual(width >= 360 ? 1 : 2);
       for (const link of await page.locator('nav.mainnav a').all()) {
         const box = (await link.boundingBox())!;
         expect(box.height, 'menu link tap height').toBeGreaterThanOrEqual(44);
