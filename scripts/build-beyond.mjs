@@ -15,6 +15,7 @@ import { GLOSSARY } from '../src/book/beyond/glossary.mjs';
 import { BEYOND_PAGES, beyondTopicTitle, beyondTopicDescription } from '../src/book/beyond/pages.mjs';
 import { BEYOND_EXTERNAL_BOOKS, BEYOND_EXTERNAL_BOOK_NAMES } from '../src/book/beyond/external-books.mjs';
 import { PAPERS, PAPER_KINDS, PAPER_STYLES } from '../src/book/beyond/papers.mjs';
+import { routeTokens } from '../src/book/beyond/route.mjs';
 import { buildTopicBook } from './build-topic-book.mjs';
 import { buildBeyondPapers, renderPapersList } from './beyond-papers.mjs';
 
@@ -37,10 +38,13 @@ await buildTopicBook({
   courseName: 'Beyond A-level Course',
   extraCss: EXTRA_CSS,
   // The hub's "Practice papers" list, from the one registry (src/book/beyond/papers.mjs; docs/beyond-papers-authoring.md).
-  extraTokens: { 'practice-papers': () => renderPapersList(PAPERS, { kinds: PAPER_KINDS, styles: PAPER_STYLES, titleOf: topicTitle }) },
   externalBooks: BEYOND_EXTERNAL_BOOKS,
   pageFacts: { externalBookNames: BEYOND_EXTERNAL_BOOK_NAMES },
   requireRoadmap: true,
+  extraTokens: {
+    ...routeTokens(),
+    'practice-papers': () => renderPapersList(PAPERS, { kinds: PAPER_KINDS, styles: PAPER_STYLES, titleOf: topicTitle }),
+  },
 });
 
 // The sample practice papers and their answer keys, after the topic pages: their links back into the course are checked

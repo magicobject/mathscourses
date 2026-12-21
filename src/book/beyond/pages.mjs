@@ -17,6 +17,13 @@ export const BEYOND_PAGES = [
     canonicalPath: 'courses/beyond/',
   },
   {
+    slug: 'courses/beyond/how-to-use',
+    searchWords: 'how to use route start here plan weeks hours which order tmua step both further pure prerequisite why simple examples exam hard practice papers answer keys progress help ladder',
+    book: 'hub',
+    title: `How to use this course | ${TITLE_TAIL}`,
+    description: 'Which route to take through the course, how long each part takes, why the examples are small while the exams are hard, and how the pages work.',
+  },
+  {
     slug: 'courses/beyond/glossary',
     searchWords: 'dictionary words definitions terms vocabulary notation',
     book: 'glossary',
