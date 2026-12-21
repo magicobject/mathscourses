@@ -27,3 +27,35 @@
 .chip-be-fluency{background:var(--t-be-fluency);color:var(--c-be-fluency);}
 .chip-be-logic{background:var(--t-be-logic);color:var(--c-be-logic);}
 .chip-be-step{background:var(--t-be-step);color:var(--c-be-step);}
+
+/* Practice papers (/courses/beyond/papers/; docs/beyond-papers-authoring.md). No new colour pairings: every colour below
+   is one book.css already uses on the same background, with its contrast recorded there:
+     option letters and the paper chip: --navy on --white / --paper-dim (as .btn-stuck and its hover state);
+     radio options: as .mc-option (--ink on --white, border --navy-mid), right --c-right on --t-right, wrong --c-oops on
+     --t-oops (as .mc-option.is-right and .is-wrong); the clock: --navy on --white (as .mark-total).
+   Nothing here moves or animates, so there is nothing to switch off for reduced motion. */
+.opt-letter{display:inline-block;min-width:1.6em;margin-right:4px;padding:0 4px;border:2px solid var(--navy);border-radius:6px;color:var(--navy);background:var(--white);font-weight:700;text-align:center;}
+.paper-chip{color:var(--navy);background:var(--paper-dim);}
+.paper-line{color:var(--ink);font-size:.95rem;}
+.paper-list li{margin-bottom:10px;}
+.paper-facts{font-weight:700;}
+.paper-notice p + p{margin-top:.5em;}
+.paper-timer,.paper-check{border:2px solid var(--line);border-radius:var(--radius);padding:12px 18px;margin:18px 0;background:var(--white);color:var(--ink);}
+.paper-timer h3,.paper-check h3{margin-top:0;}
+.paper-timer-controls{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;}
+.paper-clock{font-size:1.4rem;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums;margin:6px 0;}
+.paper-summary p{font-weight:600;margin:6px 0;}
+.paper-summary:focus{outline:3px solid var(--navy);outline-offset:3px;}
+.paper-choices{border:0;margin:10px 0 6px;padding:0;display:grid;gap:8px;}
+.paper-choice{display:flex;align-items:baseline;gap:8px;min-height:44px;padding:8px 12px;border:2px solid var(--navy-mid);border-radius:10px;background:var(--white);color:var(--ink);cursor:pointer;}
+.paper-choice input{flex:none;width:20px;height:20px;accent-color:var(--navy);}
+.paper-choice:has(input:focus-visible){outline:3px solid var(--navy);outline-offset:2px;}
+.paper-choice.is-right{background:var(--t-right);border-color:var(--c-right);}
+.paper-choice.is-right::after{content:"\2713 correct";font-weight:700;color:var(--c-right);margin-left:auto;}
+.paper-choice.is-wrong{background:var(--t-oops);border-color:var(--c-oops);}
+.paper-choice.is-wrong::after{content:"your answer";font-weight:700;color:var(--c-oops);margin-left:auto;}
+.paper-on-paper{font-style:italic;color:var(--ink);}
+@media (forced-colors:active){
+  .paper-choice.is-right{border:3px solid Highlight;}
+  .paper-choice.is-wrong{border:3px dashed CanvasText;}
+}

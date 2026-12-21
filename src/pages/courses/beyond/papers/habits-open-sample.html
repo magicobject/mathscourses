@@ -1,0 +1,55 @@
+<div class="q" data-type="mc">
+  <p class="qtext">A number is doubled, then 7 is subtracted, and then the result is squared. The final answer is 81. What is the sum of all the possible starting numbers?</p>
+  <ul class="options">
+    <li data-why="That undoes &ldquo;subtract 7&rdquo; by subtracting 7 again. To undo a step, do the opposite: add 7.">&minus;7</li>
+    <li data-correct>7</li>
+    <li data-why="That uses only the positive square root of 81. The number before squaring could be &minus;9 as well as 9.">8</li>
+    <li data-why="That forgets to undo the doubling: 16 and &minus;2 are the numbers after doubling, so each must still be halved.">14</li>
+    <li data-why="That keeps only the positive square root and forgets to halve: 16 is twice the starting number 8.">16</li>
+  </ul>
+  <div class="solution">
+    <p><b>Habit:</b> work backwards, undoing the last step first ({see:habit-work-backwards#1}).</p>
+    <p>Undo the squaring: the number before it was 9 or &minus;9. Undo &ldquo;subtract 7&rdquo; by adding 7: 16 or &minus;2. Undo the doubling by halving: 8 or &minus;1.</p>
+    <p>Check forwards: {m:2*8-7=9} and {m:9^2=81}; {m:2(-1)-7=-9} and {m:(-9)^2=81}. The sum of the starting numbers is {m:8+(-1)=7}.</p>
+    <p><b>Answer:</b> B.</p>
+    <p><b>The trap:</b> undoing a square with only the positive root (option C). Every time you undo a square, ask whether the number could have been negative.</p>
+    <p><b>What the question tests:</b> &ldquo;all the possible&rdquo; is a signal that there is more than one answer. Asking for their sum lets a multiple-choice question check that you found both.</p>
+  </div>
+</div>
+<div class="q" data-type="mc">
+  <p class="qtext">Let {m:f(x)=x^3+3x}. What is the value of {m:f(-3)+f(-2)+f(-1)+f(0)+f(1)+f(2)+f(3)+f(4)}?</p>
+  <ul class="options">
+    <li data-why="The terms from f(&minus;3) to f(3) do cancel in pairs, but f(4) has no partner, so it is left over.">0</li>
+    <li data-why="That is 4^3 only. The value f(4) also has the term 3 &times; 4 = 12.">64</li>
+    <li data-correct>76</li>
+    <li data-why="That adds only f(1) to f(4), as if the values at negative numbers were zero. In fact f(&minus;x) is &minus;f(x).">130</li>
+    <li data-why="That treats f as even, with f(&minus;x) equal to f(x). But x^3 + 3x is odd: f(&minus;x) = &minus;f(x).">184</li>
+  </ul>
+  <div class="solution">
+    <p><b>Habit:</b> use symmetry: spot an odd function and pair the terms that match ({see:habit-symmetry#1}, {see:habit-symmetry#2}).</p>
+    <p>{m:f(-x)=(-x)^3+3(-x)=-x^3-3x=-f(x)}, so {m:f} is odd. The pairs {m:f(-3)+f(3)}, {m:f(-2)+f(2)} and {m:f(-1)+f(1)} are each 0, and {m:f(0)=0}.</p>
+    <p>Only {m:f(4)} is left: {m:f(4)=64+12=76}.</p>
+    <p><b>Answer:</b> C.</p>
+    <p><b>The trap:</b> cancelling everything (option A). A symmetric range cancels; the one term outside it does not.</p>
+    <p><b>What the question tests:</b> working out all eight values is possible but slow. The question is built so that seeing the symmetry saves most of the time.</p>
+  </div>
+</div>
+<div class="q" data-type="mc">
+  <p class="qtext">How many digits does {m:4^15*5^25} have?</p>
+  <ul class="options">
+    <li data-why="That treats 4^15 as 2^15. In fact 4^15 = 2^30.">22</li>
+    <li data-why="10^25 has 26 digits (a 1 and 25 zeros), not 25, and there is still a factor of 32 in front of it.">25</li>
+    <li data-why="That is the number of digits of 10^25. The factor 32 in front adds one more: the number is 32 followed by 25 zeros.">26</li>
+    <li data-correct>27</li>
+    <li data-why="That adds the powers, 15 + 25. Adding powers counts factors, not digits.">40</li>
+    <li data-why="That adds 30 + 25, the powers of 2 and 5. That counts prime factors, not digits.">55</li>
+  </ul>
+  <div class="solution">
+    <p><b>Habit:</b> trap the number between two powers of ten ({see:habit-estimate-bound#2}).</p>
+    <p>{m:4^15=(2^2)^15=2^30}. So {m:4^15*5^25=2^30*5^25=2^5*2^25*5^25=32*10^25}.</p>
+    <p>{m:10^26<=32*10^25<10^27}, and a number from {m:10^26} up to (but not including) {m:10^27} has 27 digits. In fact the number is 32 followed by 25 zeros.</p>
+    <p><b>Answer:</b> D.</p>
+    <p><b>The trap:</b> counting the digits of {m:10^25} and forgetting the 32 in front (option C).</p>
+    <p><b>What the question tests:</b> the number is far too big to work out, so the question rewards pairing each 2 with a 5 to make tens. That is why the powers do not match.</p>
+  </div>
+</div>
