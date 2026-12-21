@@ -5,7 +5,7 @@ export const MISSION = {
   title: "Volume and capacity",
   covers: "estimate volume and capacity (cm³, using cubes)",
   kid: "Learn how much space a solid shape takes up",
-  needs: ["y5-perimeter-area"],
-  words: ["volume", "cubic-centimetre", "cuboid", "capacity", "litre", "millilitre"],
-  flip: "Work back from the total: 6 layers of 11 cubes make 66, so 66 cubes in 6 layers means 11 in each layer.",
+  needs: ["y5-perimeter-area", "y5-convert-units"],
+  words: ["volume", "cubic-centimetre", "cuboid", "capacity", "litre", "millilitre", "cube"],
+  flip: "Work back from the total: 5 layers of 13 cubes make 65, so 65 cubes in 5 layers means 13 in each layer.",
 };
