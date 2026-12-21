@@ -26,7 +26,7 @@ const isFmech = (f) => /^(src\/book\/fmech\/|src\/pages\/courses\/further-mechan
 // Beyond A-level (the STEP and TMUA bridge course): every file and test is prefixed beyond. docs/step-tmua-plan.md, section 6.
 const isBeyond = (f) => /^(src\/book\/beyond\/|src\/pages\/courses\/beyond\/|scripts\/build-beyond\.mjs$|scripts\/beyond-[a-z-]+\.mjs$|public\/css\/book-beyond\.css$|test\/beyond-|test\/support\/beyond-|test-unit\/beyond|test-unit\/support\/beyond-)/.test(f);
 // Big Ideas (src/pages/big-ideas/, tests prefixed big-ideas): its own application, tested with the smoke set only.
-const isBigIdeas = (f) => /^(src\/pages\/big-ideas\/|scripts\/build-big-ideas[a-z-]*\.mjs$|test\/big-ideas|test\/support\/big-ideas-|test-unit\/big-ideas)/.test(f);
+const isBigIdeas = (f) => /^(src\/pages\/big-ideas\/|scripts\/build-big-ideas[a-z-]*\.mjs$|test\/big-ideas|test\/support\/big-ideas-|test-unit\/big-ideas|public\/js\/big-ideas-|public\/css\/big-ideas\.css$)/.test(f);
 // The Mechanics figure library and stylesheet are also used by Further Mechanics, so a change to either is shared.
 const isSharedWithFmech = (f) => f === 'src/book/mech/figure-lib.mjs' || f === 'public/css/book-mech.css';
 const isMech = (f) => !isSharedWithFmech(f) && /^(src\/book\/mech\/|src\/pages\/courses\/a-level-mechanics\/|scripts\/build-mech\.mjs$|public\/css\/book-mech\.css$|test\/mech-|test\/support\/mech-|test-unit\/mech)/.test(f);
