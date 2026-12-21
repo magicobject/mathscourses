@@ -40,7 +40,7 @@ A "simple page" is a top-level page that no course test names. The home page, th
 
 The last row of that table used to be where most PRs ended up. Since 18 Dec 2026 (the owner's decision) the gate takes one more look before it runs everything.
 
-The site is treated as a set of **applications**: each of the nine courses, the lesson starters, the games, and the main site's own pages. The one list is `scripts/site-apps.mjs`.
+The site is treated as a set of **applications**: each of the nine courses, the lesson starters, the games, the Big Ideas strand (`/big-ideas/`, its own application since 21 Dec 2026: a change to it runs `test/big-ideas.spec.ts` and the smoke set, nothing else) and the main site's own pages. The one list is `scripts/site-apps.mjs`.
 
 When the file names say "everything", the `scope` step:
 

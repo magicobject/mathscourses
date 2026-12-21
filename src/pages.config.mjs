@@ -2,6 +2,7 @@
 // Edit this file (and src/pages/*.html for content) — public/*.html is generated
 // by scripts/build.mjs and should not be hand-edited.
 
+import { BIG_IDEAS_FOLDER, BIG_IDEAS_HUB, BIG_IDEAS_PAGES } from './pages/big-ideas/pages.mjs';
 import { CONTACT_SENDING_APPROVED } from '../worker/contact-sending-approved.mjs';
 
 export const NAV = [
@@ -11,6 +12,16 @@ export const NAV = [
   { href: 'parents.html', label: 'Parents<span class="nav-more"> &amp; Carers</span>' },
   { href: 'teachers.html', label: 'Teachers' },
 ];
+
+/** The Big Ideas pages live in their own folder, so their links and styles are one level down. Reached from the Introduction page, not from the menu. */
+const BIG_IDEAS_PAGE_SETTINGS = [BIG_IDEAS_HUB, ...BIG_IDEAS_PAGES].map((page) => ({
+  slug: `${BIG_IDEAS_FOLDER}/${page.id}`,
+  title: page.title,
+  description: page.description,
+  active: null,
+  base: '../',
+  canonicalPath: page.id === BIG_IDEAS_HUB.id ? `${BIG_IDEAS_FOLDER}/` : `${BIG_IDEAS_FOLDER}/${page.id}.html`,
+}));
 
 export const PAGES = [
   {
@@ -72,31 +83,8 @@ export const PAGES = [
     description: 'Why Maths Courses lets students work at their own pace, and the teacher who showed the author how well that can work.',
     active: null,
   },
-  {
-    // The Big Ideas strand (docs/big-ideas-plan.md): reached from the Introduction page, not from the menu.
-    slug: 'big-ideas',
-    title: 'Big Ideas: Maths Worth Wondering About | Maths Courses',
-    description: 'Short, wonder-led maths pages with no marks and no timers: one good question each, a go for yourself, and the reason the answer has to be true.',
-    active: null,
-  },
-  {
-    slug: 'big-ideas-odd-numbers',
-    title: 'Add Up the Odd Numbers: Why Do You Get Squares? | Maths Courses',
-    description: 'Add 1, then 1 + 3, then 1 + 3 + 5. What pattern appears, and how does a picture of layers show that it never breaks?',
-    active: null,
-  },
-  {
-    slug: 'big-ideas-odd-plus-odd',
-    title: 'Odd Plus Odd: Odd or Even? | Maths Courses',
-    description: 'How can you know a fact about every pair of odd numbers without trying them all? A picture of dots in pairs gives a proof.',
-    active: null,
-  },
-  {
-    slug: 'big-ideas-infinite-primes',
-    title: 'Is There a Biggest Prime Number? | Maths Courses',
-    description: 'Euclid\'s argument that the prime numbers never run out, built up from a clever number and a list of primes.',
-    active: null,
-  },
+  // The Big Ideas strand (docs/big-ideas-plan.md; its pages are listed once, in src/pages/big-ideas/pages.mjs).
+  ...BIG_IDEAS_PAGE_SETTINGS,
   {
     slug: 'privacy',
     title: 'Privacy: What We Keep | Maths Courses',

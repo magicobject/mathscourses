@@ -27,6 +27,8 @@ export const SITE_APPS = /** @type {const} */ ([
   { id: 'beyond', folder: 'courses/beyond/', sourceFolders: ['src/pages/courses/beyond/', 'src/book/beyond/'], specPrefixes: ['beyond'] },
   { id: 'starters', folder: 'starters/', sourceFolders: ['src/starters/'], specPrefixes: ['starters', 'starter'] },
   { id: 'games', folder: 'games/', sourceFolders: ['src/games/'], specPrefixes: ['puzzles'] },
+  // Big Ideas (owner decision, 21 Dec 2026): a strand of wonder-led pages in its own folder, tested on its own. Its page list is src/pages/big-ideas/pages.mjs.
+  { id: 'bigideas', folder: 'big-ideas/', sourceFolders: ['src/pages/big-ideas/'], specPrefixes: ['big-ideas'] },
   { id: 'site', folder: null, sourceFolders: [], specPrefixes: [] },
 ]);
 
@@ -37,7 +39,7 @@ export const ALL_APP_IDS = SITE_APPS.map((app) => app.id);
 /** The support files that list an application's pages: a spec that imports one depends on that application. */
 const APP_OF_PAGE_LIST = /** @type {Record<string, AppId>} */ ({
   'book-pages': 'gcse', 'alevel-pages': 'alevel', 'further-pages': 'further', 'stats-pages': 'stats',
-  'mech-pages': 'mech', 'fstats-pages': 'fstats', 'fmech-pages': 'fmech', 'beyond-pages': 'beyond', 'ks3-pages': 'ks3',
+  'mech-pages': 'mech', 'fstats-pages': 'fstats', 'fmech-pages': 'fmech', 'beyond-pages': 'beyond', 'ks3-pages': 'ks3', 'big-ideas-pages': 'bigideas',
 });
 /** The list of the main site's pages. A spec that imports it reads those pages in its tests tagged @site-links. */
 const MAIN_PAGE_LIST = 'pages';

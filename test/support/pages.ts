@@ -1,3 +1,4 @@
+import { BIG_IDEAS_PAGES } from './big-ideas-pages';
 // Single source of truth for what each page in the main nav should look
 // like. Used by both the nav-behaviour specs and the per-page content specs.
 export interface SitePage {
@@ -102,13 +103,7 @@ export const TEACHERS_RESEARCH_PAGE: SitePage = {
 // The owner's decision (18 Dec 2026): the Introduction page may link straight to the courses. The link tests in the
 // course specs skip the pages named here. (Named here, not in those specs, so the page stays a simple page for
 // scripts/test-scope.mjs.)
-/** The Big Ideas strand (docs/big-ideas-plan.md): a hub and its pages, reached from the Introduction page, not from the menu. */
-export const BIG_IDEAS_PAGES: SitePage[] = [
-  { path: '/big-ideas.html', navLabel: 'Big ideas', titleContains: 'Big Ideas', heading: /Big ideas: maths worth wondering about/i },
-  { path: '/big-ideas-odd-numbers.html', navLabel: 'Odd numbers', titleContains: 'Add Up the Odd Numbers', heading: /Add up the odd numbers/i },
-  { path: '/big-ideas-odd-plus-odd.html', navLabel: 'Odd plus odd', titleContains: 'Odd Plus Odd', heading: /Odd plus odd/i },
-  { path: '/big-ideas-infinite-primes.html', navLabel: 'Biggest prime', titleContains: 'Biggest Prime', heading: /Is there a biggest prime number/i },
-];
+// The Big Ideas strand's pages are derived from src/pages/big-ideas/pages.mjs (see big-ideas-pages.ts).
 
 // The Big Ideas pages link into the courses at the topic that builds the idea up (the same freedom the Introduction has).
 export const PAGES_FREE_TO_LINK_TO_COURSES: readonly string[] = ['/introduction.html', ...BIG_IDEAS_PAGES.map((bigIdeasPage) => bigIdeasPage.path)];
