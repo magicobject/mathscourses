@@ -45,6 +45,8 @@ export const BIG_IDEAS_HUB = {
 export const BIG_IDEAS_PAGES = [
   {
     id: 'odd-numbers',
+    extraCss: ['css/big-ideas.css'],
+    extraModuleScripts: ['js/big-ideas-interactive.mjs'],
     idea: 'pattern',
     ages: '6 to 11',
     band: 'middle',
@@ -73,6 +75,8 @@ export const BIG_IDEAS_PAGES = [
   },
   {
     id: 'infinite-primes',
+    extraCss: ['css/big-ideas.css'],
+    extraModuleScripts: ['js/big-ideas-interactive.mjs'],
     idea: 'infinity',
     ages: '10 and up',
     band: 'older',

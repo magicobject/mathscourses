@@ -34,7 +34,7 @@ Added rules for this strand:
 - **Guided, not unguided.** The page sets up the problem and gives the reader the next step; it does not leave them to discover unaided.
 - **Age band on every page**, as a guide for a parent ("Ages 5 to 8: a grown-up reads along"), never as a limit.
 - **A figure carries a text equivalent**: every picture has a title and description, and the argument is also in words.
-- **No JavaScript in the pilot.** Pictures are inline SVG and reveals are `details` folds, so the pages work everywhere and add no new code to test.
+- **JavaScript only as an extra (Stage 3, 21 Dec 2026).** Every page makes its point in words and an inline SVG, and reveals are `details` folds, so it works with no script. An interactive piece is added to that, never instead of it: the page holds a `<div class="bi-box" data-bi="...">` with a sentence saying it needs JavaScript, and `public/js/big-ideas-interactive.mjs` (arithmetic in `public/js/big-ideas-logic.mjs`, unit tested) replaces it. A page that uses one lists `extraCss: ['css/big-ideas.css']` and `extraModuleScripts: ['js/big-ideas-interactive.mjs']` in its entry in `pages.mjs`. The pieces store nothing, send nothing, time nothing and set text with `textContent` only. Live so far: the square builder (odd numbers; it stops at 8 layers so the page's own 1 + 3 + ... + 19 question is still a question) and the number maker (biggest prime). Tests: `test/big-ideas-interactive.spec.ts` and `test-unit/big-ideas-interactive.test.mjs`.
 
 ## Where the pages live
 
@@ -61,5 +61,5 @@ Big Ideas is **its own application** for the CI gate (`scripts/site-apps.mjs`, i
 - Where the strand is linked from (Courses page, Parents page) and whether it earns a menu entry.
 - Whether pages are tagged by course topic, so each course topic can carry a "Big idea" line (as the Further Mechanics "Going further" lines are generated from one list).
 - **Stage 2 finished (21 Dec 2026):** the strand has eleven pages. New since the pilot: bar model and area model (representation), handshakes (pattern), think of a number (generalisation), the square root of 2 (infinity and proof), two dice, three doors and doubling (modelling and chance). Each new page was one HTML file plus one entry in pages.mjs, and every answer was checked by a second reviewer before merge. Not yet written: the birthday problem, and a second page for each idea that has only one or two (proof, infinity, generalisation). Stage 3 (interactives) and Stage 4 (course links and next-idea links) have not started.
-- Interactive versions (a "build the L" slider, a prime sieve) as small hand-written modules, once the static pages have been used by real children.
+- More interactive pieces (a dice roller for the two-dice page, a doubling chart) in the same module, once the first two have been used by real children.
 - Testing with children and teachers. The research is about averages; these pages need to be tried.
