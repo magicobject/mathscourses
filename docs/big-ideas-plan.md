@@ -75,3 +75,5 @@ Which three sticks make a triangle, cutting off the corners of a triangle (with 
 
 ## Number bases (22 Dec 2026, owner's request)
 A path by age: binary cards (7 to 11), counting with eight fingers (8 to 12), sixteen digits and computer colours (11 to 14), any number base (14 and up), joined by "Keep exploring". The strand now has 32 pages.
+
+Older readers (16+): "What the triangle inequality leads to" follows the three-sticks page (modulus, polynomial bounds, Cauchy-Schwarz, Ravi substitution). A separate inequalities set only once there are three or four such pages (AM-GM and Cauchy-Schwarz next). The strand now has 33 pages.
