@@ -264,7 +264,7 @@ const CHECKS: Check[] = [
   set('x^2-6x+14 for x >= 3. Find the range of f', rangeSet(fQuad14, xsFrom(3, 40)), rangeString('f(x)', fQuad14, xsFrom(3, 40), 'closed'), [{ value: 'f(x)>=14', says: /that is f\(0\)/i }, { value: 'f(x)>=-5', says: /lost the sign/ }]),
   inverse('x^2-6x+14 for x >= 3. Find f^(-1)(x). Type only the expression after f^(-1)(x)=. Type a square root like sqrt(x+1)', '3+sqrt(x-5)', fQuad14, [3, 3.5, 4.2, 6, 9], [5, 5.5, 7.2, 14, 30], [{ value: '3-sqrt(x-5)', fn: (x) => 3 - Math.sqrt(x - 5), says: /negative root/ }, { value: '3+sqrt(x+5)', fn: (x) => 3 + Math.sqrt(x + 5), says: /added 5 inside the root/ }]),
   val('Solve fg(x)=5. Give your answer', String(Number(solve((x) => Math.exp(2 * x + 1) - 5)[0].toPrecision(3))), [{ value: String(Math.round(((Math.log(5) + 1) / 2) * 10) / 10), says: /added 1/ }, { value: String(Number((Math.log(5) / 2).toPrecision(3))), says: /left out the 1/ }]),
-  set('3*sin(x)-1 for 0deg <= x <= 90deg', rangeSet((x) => 3 * sinD(x) - 1, xsFrom(0, 90)), rangeString('g(x)', (x) => 3 * sinD(x) - 1, xsFrom(0, 90), 'closed'), [{ value: '-4<=g(x)<=2', says: /lowest value of sin\(x\) over a whole turn/ }, { value: '0<=g(x)<=3', says: /range of 3\*sin\(x\)/ }]),
+  set('3 sin(x)-1 for 0deg <= x <= 90deg', rangeSet((x) => 3 * sinD(x) - 1, xsFrom(0, 90)), rangeString('g(x)', (x) => 3 * sinD(x) - 1, xsFrom(0, 90), 'closed'), [{ value: '-4<=g(x)<=2', says: /lowest value of sin\(x\) over a whole turn/ }, { value: '0<=g(x)<=3', says: /range of 3 sin\(x\)/ }]),
   val('Solve fg(x)=gf(x)', String(solve((x) => (x - 2) ** 2 - (x * x - 2))[0]), [{ value: String(-1.5), says: /sign error/ }, { value: '2/3', says: /divided -4 by -6/ }]),
   set('Find the largest possible domain of f. Type it like 2<=x<=8', definedSet((x) => Math.sqrt((x - 1) * (x - 5))), domainString(definedSet((x) => Math.sqrt((x - 1) * (x - 5)))), [{ value: '1<=x<=5', says: /negative or 0, between the roots/ }, { value: 'x>=5', says: /only one of the two regions/ }]),
 ];
@@ -340,7 +340,7 @@ test('students\' usual typings go through the real answer checker', async () => 
   reject('Find the largest possible domain of f. Type it like 2<=x<=8', ['1<=x<=5', 'x>=5', 'x<=1 and x>=5']);
   accept('h(x)=2+e^(-x) for all real x', ['h(x)>2', 'y>2', 'h(x) > 2']);
   reject('h(x)=2+e^(-x) for all real x', ['h(x)>=2', 'h(x)>3']);
-  accept('3*sin(x)-1 for 0deg <= x <= 90deg',['-1<=g(x)<=2', '-1 \u2264 g(x) \u2264 2', '2>=g(x)>=-1', '-1<=y<=2']);
+  accept('3 sin(x)-1 for 0deg <= x <= 90deg',['-1<=g(x)<=2', '-1 \u2264 g(x) \u2264 2', '2>=g(x)>=-1', '-1<=y<=2']);
   accept('Solve fg(x)=gf(x)', ['1.5', '3/2', '1.50']);
   accept('Solve fg(x)=5. Give your answer', ['0.305', '.305']);
   reject('Solve fg(x)=5. Give your answer', ['0.3', '0.3047', '1.3']);
