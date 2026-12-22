@@ -438,7 +438,7 @@
       <h3>Worked example: finding k from one reading</h3>
       <p>A population grows at a rate proportional to P, so {m:frac(dP, dt)=k P}. When {m:P=500}, the population grows by 40 each day. Find k.</p>
       <ol class="steps">
-        <li>The rate of change is 40, and P is 500. Put them in: {m:40=k*500}.</li>
+        <li>The rate of change is 40, and P is 500. Put them in: {m:40=500k}.</li>
         <li>So {m:k=frac(40, 500)=0.08}. The units are per day.</li>
       </ol>
       <!-- No figure: this is one substitution. -->
@@ -448,7 +448,7 @@
       <p>The speed v of a car decreases at a rate proportional to v. When {m:v=20} metres per second, the speed is falling at 3 metres per second every second. Write an equation, and find k.</p>
       <ol class="steps">
         <li>The speed is decreasing, so {m:frac(dv, dt)=} <span class="blank" data-answers="-kv;-k*v;-k v" data-mode="exact">___</span>.</li>
-        <li>Put in {m:frac(dv, dt)=-3} and {m:v=} <span class="blank" data-answers="20">___</span>: {m:-3=-k*20}.</li>
+        <li>Put in {m:frac(dv, dt)=-3} and {m:v=} <span class="blank" data-answers="20">___</span>: {m:-3=-20k}.</li>
         <li>So {m:k=} <span class="blank" data-answers="0.15;3/20">___</span>.</li>
       </ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:frac(dv, dt)=-k v}, and {m:-3=-20k} gives {m:k=frac(3, 20)=0.15}. The rate is negative because the car is slowing down.</p></details>
@@ -470,9 +470,9 @@
     </div>
     <div class="q" data-answers="0.075" data-mode="value">
       <p class="qtext">The mass m grams of a drug in the blood decreases at a rate proportional to m, so {m:frac(dm, dt)=-k m}, with {m:k>0}. When {m:m=80}, the mass is decreasing at 6 grams per hour. Find k. Type only the number.</p>
-      <ol class="ladder"><li>The rate of change is {m:-6}, because the mass is falling. Put it and m into the equation.</li><li>{m:-6=-k*80}.</li></ol>
+      <ol class="ladder"><li>The rate of change is {m:-6}, because the mass is falling. Put it and m into the equation.</li><li>{m:-6=-80k}.</li></ol>
       <ul class="wrong"><li data-if="13.3;40/3;13.33">You divided 80 by 6. The rate equals k times m, so k is the rate divided by m.</li><li data-if="480">You multiplied 6 by 80. The rate equals k times m, so you divide the rate by m.</li></ul>
-      <div class="solution"><p>{m:-6=-k*80}, so {m:k=frac(6, 80)=0.075}.</p></div>
+      <div class="solution"><p>{m:-6=-80k}, so {m:k=frac(6, 80)=0.075}.</p></div>
     </div>
     <div class="q" data-answers="0.06" data-mode="value">
       <p class="qtext">A cup of coffee at {m:theta} degrees cools in a room at 20 degrees, with {m:frac(d theta, dt)=-k(theta-20)}. When {m:theta=50}, the coffee is cooling at 1.8 degrees per minute. Find k. Type only the number.</p>
@@ -628,7 +628,7 @@
     </div>
     <div class="q" data-answers="12" data-mode="value">
       <p class="qtext">The curve {m:y=A x^2} passes through the point {m:(3, 18)}. Find the value of {m:frac(dy, dx)} at that point. Type only the number.</p>
-      <ol class="ladder"><li>Put the point into the equation to find A. Then differentiate.</li><li>{m:18=A*9}.</li></ol>
+      <ol class="ladder"><li>Put the point into the equation to find A. Then differentiate.</li><li>{m:18=9A}.</li></ol>
       <ul class="wrong"><li data-if="108">You used 18 as A. Put {m:x=3} and {m:y=18} into {m:y=A x^2} to find A first.</li><li data-if="6">You divided y by x. That is the gradient of the line from the origin to the point, not the gradient of the curve there.</li></ul>
       <div class="solution"><p>{m:18=9A} gives {m:A=2}. Then {m:y=2x^2} and {m:frac(dy, dx)=4x}. At {m:x=3}, the gradient is 12.</p></div>
     </div>
@@ -741,7 +741,7 @@
     </div>
     <div class="q" data-answers="0.1" data-mode="value" data-marks="2">
       <p class="qtext"><b>(a)</b> [2 marks] Water flows into a tank at 5 litres per minute. It leaks out at a rate proportional to the volume V litres in the tank, so {m:frac(dV, dt)=5-k V}. When {m:V=20}, the leak is 2 litres per minute. Find the value of k. Type only the number.</p>
-      <ol class="ladder"><li>The leak is the part {m:k V}. Put in the values for the leak.</li><li>{m:k*20=2}.</li></ol>
+      <ol class="ladder"><li>The leak is the part {m:k V}. Put in the values for the leak.</li><li>{m:20k=2}.</li></ol>
       <ul class="wrong"><li data-if="10">You divided 20 by 2. The leak equals k times V, so k is the leak divided by V.</li><li data-if="0.15;3/20">You took 2 as the net rate {m:frac(dV, dt)}. The 2 is the leak alone, {m:k V}.</li></ul>
       <div class="solution"><p>The leak is {m:k V=2} when {m:V=20}, so {m:k=frac(2, 20)=0.1}.</p>
         <ul class="markscheme"><li><b>M1</b> for {m:20k=2}</li><li><b>A1</b> for {m:k=0.1}</li></ul></div>
