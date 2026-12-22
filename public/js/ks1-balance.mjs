@@ -113,6 +113,12 @@ export function initBalance(doc) {
       const column = doc.createElement('div');
       column.className = 'ks1-bal-column';
       column.dataset.side = side;
+      // The words over each pair of buttons: which side they change. The arrow points the way the side sits.
+      const heading = doc.createElement('span');
+      heading.className = 'ks1-bal-column-title';
+      heading.setAttribute('aria-hidden', 'true');
+      heading.textContent = side === 'left' ? '\u25C0 Left side' : 'Right side \u25B6';
+      column.append(heading);
       controls.append(column);
     }
     const verdict = doc.createElement('p');
