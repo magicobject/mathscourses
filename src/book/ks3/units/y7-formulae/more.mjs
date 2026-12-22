@@ -1,6 +1,6 @@
 // "I want to know more" panel for this unit (plan: docs/extension-plan.md).
 export const MORE = {
-  deeper: `<p>A {term:formula|formula} is a rule that works for every case. Once you know the area of a rectangle is {nb:A = l &times; w}, you never need to work it out again from scratch.</p>
+  deeper: `<p>A {term:formula|formula} is a rule that works for every case. Once you know the area of a rectangle is {nb:A = lw}, you never need to work it out again from scratch.</p>
 <p>A good way to check a formula is to try a number that you already know the answer to. The formula {nb:F = 1.8C + 32} gives 32 when {nb:C = 0}, and 212 when {nb:C = 100}. Those are the freezing and boiling points of water, so the formula looks right.</p>
 <p>Here is a surprise. Put {nb:C = &minus;40} into the same formula and you get {nb:F = &minus;40}. At that one temperature the two scales show the same number.</p>
 <p>Check that every part of a formula uses matching units. An area formula works if both lengths are in centimetres, and it gives the answer in square centimetres.</p>`,

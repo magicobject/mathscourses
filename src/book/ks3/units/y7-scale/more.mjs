@@ -2,7 +2,7 @@
 export const MORE = {
   deeper: `<p>A scale has no unit, because it compares two lengths in the same unit. A map at {nb:1 : 50 000} means 1 cm on the map is 50 000 cm on the ground. That is 500 m. Walkers often use maps at this kind of scale, where 2 cm on the map is 1 km on the ground.</p>
 <p>Many model railways in Britain are built at about {nb:1 : 76}. A train that is 20 m long in real life is then a little over 26 cm long.</p>
-<p>Scale changes lengths, but areas change differently. If every length of a shape is made 2 times as long, the area becomes 4 times as big. A rectangle that is 3 by 2 has an area of 6. Double the lengths to 6 by 4 and the area is 24. A solid becomes 8 times as big.</p>`,
+<p>Scale changes lengths, but areas change differently. If every length of a shape is made 2 times as long, the area becomes 4 times as big. A rectangle that is 3 by 2 has an area of 6. Double the lengths to 6 by 4 and the area is 24. The volume of a solid becomes 8 times as big, because three lengths are each doubled.</p>`,
   next: {
     'y8-enlargement': 'it enlarges a shape by a scale factor, the same idea as a map scale.',
     'y9-bearings': 'a scale drawing with a bearing gives a direction as well as a distance.',
