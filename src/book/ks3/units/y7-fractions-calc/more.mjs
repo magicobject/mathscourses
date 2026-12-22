@@ -2,7 +2,7 @@
 export const MORE = {
   deeper: `<p>Dividing by a fraction asks "how many fit?". 6 &divide; {frac:1/2} asks how many halves fit into 6. The answer is 12. So dividing by {frac:1/2} gives the same answer as multiplying by 2. The number 2 is the {term:reciprocal|reciprocal} of {frac:1/2}. This is why you turn the second fraction upside down and multiply.</p>
 <p>Multiplying does not always make a number bigger. {frac:1/2} &times; {frac:1/2} = {frac:1/4}, which is smaller than both. Multiply a positive number by a fraction between 0 and 1 and the answer is smaller.</p>
-<p>You can cancel before you multiply. In {frac:2/3} &times; {frac:3/4}, the two 3s cancel, leaving {frac:2/4}, which is {frac:1/2}. The numbers stay small.</p>`,
+<p>You can cancel before you multiply. In {frac:2/3} &times; {frac:3/4}, the two 3s cancel, because multiplying by 3 and dividing by 3 undo each other, leaving {frac:2/4}, which is {frac:1/2}. The numbers stay small.</p>`,
   next: {
     'y8-ratio-proportion': `sharing in a ratio uses fractions of an amount.`,
     'y8-sample-spaces': `a chance is a fraction of all the possible outcomes.`,

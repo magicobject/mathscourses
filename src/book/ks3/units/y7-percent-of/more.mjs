@@ -15,8 +15,8 @@ export const MORE = {
     { subject: 'Shopping', note: 'A sale of 25% off, and a tax such as {term:vat|VAT}, are both percentages of an amount.' },
   ],
   puzzle: {
-    q: `<p>Is 8% of 25 the same as 25% of 8? Work out both. Then explain why they match, and use your idea to find 4% of 75 without a calculator.</p>`,
-    hint: 'Try one more pair of your own, such as 30% of 40 and 40% of 30. Does it always work?',
-    a: `8% of 25 is 2, and 25% of 8 is also 2. Both mean {nb:8 &times; 25 &divide; 100}, so the order does not matter. This works for any two numbers. So 4% of 75 is the same as 75% of 4. 75% of 4 is 3, so 4% of 75 is 3.`,
+    q: `<p>Is 12% of 25 the same as 25% of 12? Work out both. Then explain why they match, and use your idea to find 8% of 75 without a calculator.</p>`,
+    hint: 'Try one more pair of your own, such as 20% of 35 and 35% of 20. Does it always work?',
+    a: `12% of 25 is 3, and 25% of 12 is also 3. Both mean {nb:12 &times; 25 &divide; 100}, so the order does not matter. This works for any two numbers. So 8% of 75 is the same as 75% of 8. 75% of 8 is 6, so 8% of 75 is 6.`,
   },
 };

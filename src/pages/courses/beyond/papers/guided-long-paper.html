@@ -1,0 +1,299 @@
+<h3>Question 1: a sum that cancels (20 marks)</h3>
+<p class="intro">Allow about 30 minutes. In this question {m:n} is a positive whole number, and {m:S_n=sum(r=1, n) frac(1, (2r-1)(2r+1)(2r+3))}.</p>
+<div class="q" data-type="show" data-marks="3">
+  <p class="qtext"><b>(i)</b> [3 marks] Show that {m:frac(1, (2r-1)(2r+1))-frac(1, (2r+1)(2r+3))=frac(4, (2r-1)(2r+1)(2r+3))} for every positive whole number {m:r}. Write your answer on paper, then open the mark scheme.</p>
+  <ol class="ladder">
+    <li>Start from the left-hand side and put the two fractions over one {term:common-denominator}. Which three factors must it have? See {see:step-sums-telescoping#1}.</li>
+    <li>A &ldquo;show that&rdquo; is worked from one side to the other, never from the answer back. See {see:step-approach-structure#1}.</li>
+    <li>Over the common denominator, what does each numerator become? Subtract them, and watch the sign of the second.</li>
+  </ol>
+  <div class="solution">
+    <p><b>Habit:</b> split a fraction so that terms cancel ({see:step-sums-telescoping#1}), and write a &ldquo;show that&rdquo; from one side to the other ({see:step-approach-structure#1}).</p>
+    <p><b>The way in:</b> read all four parts before you write anything ({see:step-approach-structure#2}). Part (i) is the tool: it writes each term of {m:S_n} as a quarter of a difference. Part (ii) adds those differences so that the middle cancels, and part (iii) puts the formula from (ii) to work. Every later part rests on (i), so do it carefully and check it at {m:r=1}: {m:frac(1, 3)-frac(1, 15)=frac(4, 15)}, and {m:frac(4, 1*3*5)=frac(4, 15)}.</p>
+    <p><b>Model answer.</b> The common denominator of the two fractions on the left is {m:(2r-1)(2r+1)(2r+3)}. So</p>
+    <p>{m:frac(1, (2r-1)(2r+1))-frac(1, (2r+1)(2r+3))=frac((2r+3)-(2r-1), (2r-1)(2r+1)(2r+3))=frac(4, (2r-1)(2r+1)(2r+3))},</p>
+    <p>which is the right-hand side. So the identity holds for every positive whole number {m:r}.</p>
+    <ul class="markscheme"><li><b>M1</b> for writing both fractions over the common denominator {m:(2r-1)(2r+1)(2r+3)}</li><li><b>A1</b> for the numerator {m:(2r+3)-(2r-1)=4}</li><li><b>C1</b> for working from one side to the other and ending with a sentence that says the identity holds</li></ul>
+    <p><b>The trap:</b> starting from the answer and working back to something true, or writing both sides with an equals sign between them and &ldquo;simplifying both&rdquo;. That proves nothing and loses the C mark, even when the algebra is right. The other slip is the sign: {m:(2r+3)-(2r-1)} is 4, not 2 and not {m:4r+2}.</p>
+  </div>
+</div>
+<div class="q" data-type="show" data-marks="5">
+  <p class="qtext"><b>(ii)</b> [5 marks] Hence show that {m:S_n=frac(1, 12)-frac(1, 4(2n+1)(2n+3))}, and write {m:S_n} as a single fraction. Write your answer on paper, then open the mark scheme.</p>
+  <ol class="ladder">
+    <li>&ldquo;Hence&rdquo; means use part (i). Let {m:f(r)=frac(1, (2r-1)(2r+1))}. What is {m:f(r+1)}? Then each term of {m:S_n} is a number times {m:f(r)-f(r+1)}. See {see:step-sums-telescoping#2}.</li>
+    <li>Write out the first two terms and the last two terms in a column, and cross out what cancels. Which two pieces survive?</li>
+    <li>Before you go on, check your formula at {m:n=1}: {m:S_1=frac(1, 15)}. See {see:step-writing-answers#3}.</li>
+  </ol>
+  <div class="solution">
+    <p><b>Habit:</b> a term that is a difference, {m:f(r)-f(r+1)}, adds up to the first piece minus the last ({see:step-sums-telescoping#2}); then check the formula with a small case ({see:step-writing-answers#3}).</p>
+    <p><b>Model answer.</b> Let {m:f(r)=frac(1, (2r-1)(2r+1))}. Then {m:f(r+1)=frac(1, (2r+1)(2r+3))}, so by part (i) {m:f(r)-f(r+1)=frac(4, (2r-1)(2r+1)(2r+3))}, and each term of {m:S_n} is {m:frac(1, 4)(f(r)-f(r+1))}. Therefore</p>
+    <p>{m:4S_n=(f(1)-f(2))+(f(2)-f(3))} + &hellip; + {m:(f(n)-f(n+1))}.</p>
+    <p>Each of {m:f(2)}, {m:f(3)}, &hellip;, {m:f(n)} appears once with a plus sign and once with a minus sign, so they cancel. This is a {term:telescoping-sum}: only {m:f(1)} and {m:-f(n+1)} survive. So</p>
+    <p>{m:S_n=frac(1, 4)(f(1)-f(n+1))=frac(1, 4)(frac(1, 3)-frac(1, (2n+1)(2n+3)))=frac(1, 12)-frac(1, 4(2n+1)(2n+3))}, as required.</p>
+    <p>As a single fraction, over {m:12(2n+1)(2n+3)}: {m:S_n=frac((2n+1)(2n+3)-3, 12(2n+1)(2n+3))=frac(4n^2+8n, 12(2n+1)(2n+3))=frac(n(n+2), 3(2n+1)(2n+3))}.</p>
+    <p>Check at {m:n=1}: {m:frac(1*3, 3*3*5)=frac(1, 15)}, and {m:S_1=frac(1, 1*3*5)=frac(1, 15)}. They agree.</p>
+    <ul class="markscheme"><li><b>M1</b> for using part (i) to write each term as {m:frac(1, 4)(f(r)-f(r+1))}, or the two fractions in full</li><li><b>M1</b> for showing the cancelling: the first and last terms written out, and the middle seen to cancel</li><li><b>A1</b> for {m:frac(1, 4)(frac(1, 3)-frac(1, (2n+1)(2n+3)))}, and so the given form</li><li><b>M1</b> for putting the given form over the common denominator {m:12(2n+1)(2n+3)}</li><li><b>A1</b> for {m:S_n=frac(n(n+2), 3(2n+1)(2n+3))}</li></ul>
+    <p><b>The trap:</b> losing the {m:frac(1, 4)}. Without it the formula gives {m:frac(1, 3)-frac(1, 15)=frac(4, 15)} at {m:n=1}, not {m:frac(1, 15)}: the check at {m:n=1} catches it in ten seconds. The other common slip is a survivor one place out, {m:f(n)} for {m:f(n+1)}: write the last term out in full and the survivor is plain to see.</p>
+  </div>
+</div>
+<div class="q" data-type="show" data-marks="5">
+  <p class="qtext"><b>(iii)</b> [5 marks] Find the limit of {m:S_n} as {m:n -> infinity}. Find the least value of {m:n} for which {m:S_n} is within {m:frac(1, 10000)} of this limit. Write your answer on paper, then open the mark scheme.</p>
+  <ol class="ladder">
+    <li>Use the first form in part (ii). What happens to {m:frac(1, 4(2n+1)(2n+3))} as {m:n} grows? See {see:step-sums-telescoping#3}.</li>
+    <li>The gap between the limit and {m:S_n} is exactly that fraction. Write the condition &ldquo;the gap is less than {m:frac(1, 10000)}&rdquo; without fractions.</li>
+    <li>The question asks for the least whole number that works. Show that it works and that the one below it does not. See {see:step-writing-answers#2}.</li>
+  </ol>
+  <div class="solution">
+    <p><b>Habit:</b> answer the question that was asked, here the least whole number, and show why no smaller one works ({see:step-writing-answers#2}).</p>
+    <p><b>Model answer.</b> As {m:n -> infinity}, {m:(2n+1)(2n+3) -> infinity}, so {m:frac(1, 4(2n+1)(2n+3)) -> 0}, and by part (ii) {m:S_n -> frac(1, 12)}.</p>
+    <p>By part (ii), {m:frac(1, 12)-S_n=frac(1, 4(2n+1)(2n+3))}, which is positive, so {m:S_n} is below its limit and the gap is that fraction. The gap is less than {m:frac(1, 10000)} exactly when {m:4(2n+1)(2n+3)>10000} (both sides are positive), that is, when {m:(2n+1)(2n+3)>2500}.</p>
+    <p>The product {m:(2n+1)(2n+3)} increases as {m:n} increases. At {m:n=24}: {m:49*51=2499}, which is not more than 2500. At {m:n=25}: {m:51*53=2703>2500}. So the least value is {m:n=25}.</p>
+    <ul class="markscheme"><li><b>B1</b> for the limit {m:frac(1, 12)}, with the reason that the second term tends to 0</li><li><b>M1</b> for the condition {m:frac(1, 4(2n+1)(2n+3))<frac(1, 10000)}, or one equal to it</li><li><b>A1</b> for {m:(2n+1)(2n+3)>2500}</li><li><b>M1</b> for testing the whole numbers either side (or solving {m:4n^2+8n-2497>0} and choosing the whole number)</li><li><b>A1</b> for {m:n=25}, with 2499 and 2703 (or another reason why 24 is too small) seen</li></ul>
+    <p><b>The trap:</b> {m:n=24} misses by one: {m:49*51=2499}, which is not more than 2500. A student who solves {m:4n^2+8n-2497=0}, gets about 24.005 and rounds down to 24 falls into it. Dropping the 4 and solving {m:(2n+1)(2n+3)>10000} gives 50. Test the number either side of the boundary, and say which one is the answer.</p>
+  </div>
+</div>
+<div class="q" data-type="show" data-marks="7">
+  <p class="qtext"><b>(iv)</b> [7 marks] Let {m:T_n=sum(r=1, n) frac(2r+5, (2r-1)(2r+1)(2r+3))}. Show that {m:T_n=frac(2, 3)-frac(n+2, (2n+1)(2n+3))}, and state the limit of {m:T_n} as {m:n -> infinity}. Write your answer on paper, then open the mark scheme.</p>
+  <ol class="ladder">
+    <li>Can you split the numerator so that one piece cancels a factor of the denominator? See {see:step-sums-telescoping#1}.</li>
+    <li>{m:2r+5} is {m:2r-1} plus 6, and {m:frac(2r-1, (2r-1)(2r+1)(2r+3))} cancels. You now have two sums: the sum of {m:frac(1, (2r+1)(2r+3))}, and 6 times {m:S_n}. Do not work {m:S_n} out again: part (ii) gives it. See {see:step-approach-structure#2}.</li>
+    <li>Write {m:frac(1, (2r+1)(2r+3))} as {m:frac(1, 2)(frac(1, 2r+1)-frac(1, 2r+3))}. Its sum cancels in the same way as in part (ii).</li>
+  </ol>
+  <div class="solution">
+    <p><b>Habit:</b> early parts are tools: split the new term into pieces you can already sum, and use part (ii) instead of starting again ({see:step-approach-structure#2}).</p>
+    <p><b>Model answer.</b> For each {m:r>=1}, cancelling {m:2r-1} (which is not 0) in the first fraction,</p>
+    <p>{m:frac(2r+5, (2r-1)(2r+1)(2r+3))=frac(2r-1, (2r-1)(2r+1)(2r+3))+frac(6, (2r-1)(2r+1)(2r+3))=frac(1, (2r+1)(2r+3))+frac(6, (2r-1)(2r+1)(2r+3))}.</p>
+    <p>So {m:T_n=U_n+6S_n}, where {m:U_n=sum(r=1, n) frac(1, (2r+1)(2r+3))}. Since {m:frac(1, 2r+1)-frac(1, 2r+3)=frac((2r+3)-(2r+1), (2r+1)(2r+3))=frac(2, (2r+1)(2r+3))}, the sum {m:2U_n} is {m:(frac(1, 3)-frac(1, 5))+(frac(1, 5)-frac(1, 7))} + &hellip; + {m:(frac(1, 2n+1)-frac(1, 2n+3))}, and everything cancels except {m:frac(1, 3)-frac(1, 2n+3)}. So {m:U_n=frac(1, 6)-frac(1, 2(2n+3))}.</p>
+    <p>With part (ii), {m:6S_n=frac(1, 2)-frac(3, 2(2n+1)(2n+3))}, so</p>
+    <p>{m:T_n=frac(1, 6)+frac(1, 2)-frac(1, 2(2n+3))-frac(3, 2(2n+1)(2n+3))=frac(2, 3)-frac((2n+1)+3, 2(2n+1)(2n+3))=frac(2, 3)-frac(n+2, (2n+1)(2n+3))}, as required.</p>
+    <p>Check at {m:n=1}: {m:T_1=frac(7, 1*3*5)=frac(7, 15)}, and {m:frac(2, 3)-frac(3, 15)=frac(10-3, 15)=frac(7, 15)}. They agree.</p>
+    <p>As {m:n -> infinity}, dividing the numerator and the denominator by {m:n^2} shows that {m:frac(n+2, (2n+1)(2n+3)) -> 0}, so {m:T_n -> frac(2, 3)}.</p>
+    <ul class="markscheme"><li><b>M1</b> for splitting the numerator as {m:(2r-1)+6}, or for partial fractions in full</li><li><b>A1</b> for {m:frac(2r-1, (2r-1)(2r+1)(2r+3))=frac(1, (2r+1)(2r+3))}</li><li><b>M1</b> for {m:frac(1, 2)(frac(1, 2r+1)-frac(1, 2r+3))} and showing the cancelling</li><li><b>A1</b> for {m:U_n=frac(1, 6)-frac(1, 2(2n+3))}</li><li><b>M1</b> for using part (ii) for {m:6S_n}</li><li><b>A1</b> for reaching the given form, with the common denominator {m:2(2n+1)(2n+3)} shown</li><li><b>B1</b> for the limit {m:frac(2, 3)}, with a reason</li></ul>
+    <p><b>The trap:</b> the partial fractions in full, {m:frac(3, 4(2r-1))-frac(1, 2r+1)+frac(1, 4(2r+3))}, also work, but the pieces cancel across gaps of one and two terms at once, and students who write out too few terms lose a survivor ({see:step-sums-telescoping#3}). Splitting the numerator first keeps every sum to one you have already done. Forgetting the {m:frac(1, 2)} in {m:U_n} is the other common slip: check {m:U_1=frac(1, 15)}.</p>
+    <p><b>The whole question.</b> Marks: (i) 3, (ii) 5, (iii) 5, (iv) 7, a total of 20. A {term:time-budget} of 30 minutes is about 4, 8, 7 and 11 minutes.</p>
+    <p><b>What a partial answer still earns:</b> the results of (i) and (ii) are printed in the question, so a student who cannot prove (ii) can still use its result in (iii) and (iv): parts (i), (iii) and (iv) are worth 15 of the 20 marks without a proof of (ii) ({see:step-approach-unseen#3}). Part (i) in full and the cancelling in (ii), with no single fraction at the end, is worth 6 marks.</p>
+    <p><b>What the question tests:</b> whether you see that one identity, used once, does three jobs. The cancelling is the heart of the question, and the friendly first term {m:frac(1, 3)} keeps the arithmetic short. The threshold in (iii) is set so that the quick estimate is one short: the marks go to the student who tests the boundary instead of trusting a rounded root.</p>
+  </div>
+</div>
+
+<h3>Question 2: an integral that reduces (20 marks)</h3>
+<p class="intro">Allow about 30 minutes. In this question, for every whole number {m:n>=0}, {m:I_n=int(0, frac(pi, 2)) x^n cos x d x}.</p>
+<div class="q" data-type="show" data-marks="3">
+  <p class="qtext"><b>(i)</b> [3 marks] Show that {m:I_0=1} and that {m:I_1=frac(pi, 2)-1}. Write your answer on paper, then open the mark scheme.</p>
+  <ol class="ladder">
+    <li>{m:I_0} is the integral of {m:cos x} on its own.</li>
+    <li>For {m:I_1}, integrate by parts. Which factor should you differentiate so that it disappears? See {see:step-integration-tricks#3}.</li>
+  </ol>
+  <div class="solution">
+    <p><b>Habit:</b> find the starting values before the reduction step that uses them ({see:step-integration-tricks#3}).</p>
+    <p><b>The way in:</b> read the parts first ({see:step-approach-structure#2}). (i) gives the starting values, (ii) the {term:integral-reduction-step}, (iii) uses the step to climb from {m:I_0} and {m:I_1}, and (iv) turns a new integral into one you have found. Parts (i) and (ii) are tools; the last part is where they pay.</p>
+    <p><b>Model answer.</b> {m:I_0=int(0, frac(pi, 2)) cos x d x=[sin x]_0^(frac(pi, 2))=1-0=1}.</p>
+    <p>For {m:I_1}, integrate by parts, differentiating {m:x} and integrating {m:cos x}:</p>
+    <p>{m:I_1=[x sin x]_0^(frac(pi, 2))-int(0, frac(pi, 2)) sin x d x=frac(pi, 2)-[-cos x]_0^(frac(pi, 2))=frac(pi, 2)-(0-(-1))=frac(pi, 2)-1}.</p>
+    <ul class="markscheme"><li><b>B1</b> for {m:I_0=1}</li><li><b>M1</b> for integration by parts with {m:x} differentiated and {m:cos x} integrated</li><li><b>A1</b> for {m:I_1=frac(pi, 2)-1}, with the boundary values shown</li></ul>
+    <p><b>The trap:</b> the sign in {m:[-cos x]_0^(frac(pi, 2))}. It is {m:0-(-1)=1}, so the integral of {m:sin x} from 0 to {m:frac(pi, 2)} is 1. Since both are given, an answer that does not reach {m:frac(pi, 2)-1} tells you to look for the slip, not to fudge the last line.</p>
+  </div>
+</div>
+<div class="q" data-type="show" data-marks="6">
+  <p class="qtext"><b>(ii)</b> [6 marks] Show that, for {m:n>=2}, {m:I_n=(frac(pi, 2))^n-n(n-1)I_(n-2)}. Write your answer on paper, then open the mark scheme.</p>
+  <ol class="ladder">
+    <li>Integrate by parts twice. The first time, differentiate {m:x^n} and integrate {m:cos x}. See {see:step-integration-tricks#3}.</li>
+    <li>After the first step you have an integral of {m:x^(n-1) sin x}. Integrate by parts again, the same way round.</li>
+    <li>At each step, say why the boundary term is what it is: what are {m:sin} and {m:cos} at 0 and at {m:frac(pi, 2)}, and why does the step need {m:n>=2}? See {see:step-writing-answers#1}.</li>
+  </ol>
+  <div class="solution">
+    <p><b>Habit:</b> a reduction step comes from integration by parts, and every boundary term is worked out with a reason ({see:step-integration-tricks#3}); the reasons are where the C mark is ({see:step-writing-answers#1}).</p>
+    <p><b>Model answer.</b> Let {m:n>=2}. By parts, differentiating {m:x^n} and integrating {m:cos x},</p>
+    <p>{m:I_n=[x^n sin x]_0^(frac(pi, 2))-n int(0, frac(pi, 2)) x^(n-1) sin x d x=(frac(pi, 2))^n-n int(0, frac(pi, 2)) x^(n-1) sin x d x},</p>
+    <p>because {m:sin frac(pi, 2)=1}, and at {m:x=0} the term {m:x^n sin x} is 0.</p>
+    <p>By parts again, differentiating {m:x^(n-1)} and integrating {m:sin x},</p>
+    <p>{m:int(0, frac(pi, 2)) x^(n-1) sin x d x=[-x^(n-1) cos x]_0^(frac(pi, 2))+(n-1)int(0, frac(pi, 2)) x^(n-2) cos x d x=0+(n-1)I_(n-2)},</p>
+    <p>because {m:cos frac(pi, 2)=0}, and {m:x^(n-1)=0} at {m:x=0} since {m:n-1>=1}. (This is where {m:n>=2} is needed: for {m:n=1} the term {m:x^0} is 1 at {m:x=0}, not 0.) Putting the two together, {m:I_n=(frac(pi, 2))^n-n(n-1)I_(n-2)}, as required.</p>
+    <ul class="markscheme"><li><b>M1</b> for the first integration by parts, the right way round</li><li><b>A1</b> for {m:(frac(pi, 2))^n-n int(0, frac(pi, 2)) x^(n-1) sin x d x}, with the boundary term worked out</li><li><b>M1</b> for the second integration by parts</li><li><b>A1</b> for {m:(n-1)I_(n-2)}, with the boundary term 0</li><li><b>C1</b> for the reasons each boundary term takes its value, including why {m:n>=2} is needed</li><li><b>A1</b> for combining the two steps to the given result with the signs right</li></ul>
+    <p><b>The trap:</b> the signs. The first step has a minus; the second step&rsquo;s integral of {m:sin x} is {m:-cos x}, so its new integral comes with a plus. A slip here gives {m:(frac(pi, 2))^n+n(n-1)I_(n-2)}, which a check catches: at {m:n=2} it gives {m:I_2=frac(pi^2, 4)+2}, which is more than 4, yet {m:cos x<=1} means {m:I_2} is less than {m:int(0, frac(pi, 2)) x^2 d x=frac(pi^3, 24)}, which is about 1.3.</p>
+  </div>
+</div>
+<div class="q" data-type="show" data-marks="5">
+  <p class="qtext"><b>(iii)</b> [5 marks] Find {m:I_2}, {m:I_3} and {m:I_4} exactly, and check, without a calculator, that your value of {m:I_2} is positive, as it must be. Write your answer on paper, then open the mark scheme.</p>
+  <ol class="ladder">
+    <li>Use part (ii) with {m:n=2} and the value of {m:I_0} from part (i). See {see:step-approach-structure#2}.</li>
+    <li>{m:I_3} comes from {m:I_1}, and {m:I_4} from {m:I_2}: the step goes up by two each time.</li>
+    <li>For the check: {m:pi>3}, so {m:pi^2>9}. Compare {m:frac(pi^2, 4)} with 2. See {see:step-writing-answers#3}.</li>
+  </ol>
+  <div class="solution">
+    <p><b>Habit:</b> a reduction formula and a value in the next part: use the formula, do not start again, and check one value ({see:step-approach-structure#2}).</p>
+    <p><b>Model answer.</b> By part (ii) with {m:n=2} and {m:I_0=1}: {m:I_2=frac(pi^2, 4)-2I_0=frac(pi^2, 4)-2}.</p>
+    <p>With {m:n=3} and {m:I_1=frac(pi, 2)-1}: {m:I_3=frac(pi^3, 8)-6(frac(pi, 2)-1)=frac(pi^3, 8)-3pi+6}.</p>
+    <p>With {m:n=4}: {m:I_4=frac(pi^4, 16)-12I_2=frac(pi^4, 16)-12(frac(pi^2, 4)-2)=frac(pi^4, 16)-3pi^2+24}.</p>
+    <p>Check: on {m:0<x<frac(pi, 2)} both {m:x^2} and {m:cos x} are positive, so {m:I_2>0}. And {m:pi>3} gives {m:pi^2>9>8}, so {m:frac(pi^2, 4)>2} and {m:frac(pi^2, 4)-2>0}. The value agrees.</p>
+    <ul class="markscheme"><li><b>M1</b> for using part (ii) with {m:n=2} and {m:I_0=1}</li><li><b>A1</b> for {m:I_2=frac(pi^2, 4)-2}</li><li><b>A1</b> for {m:I_3=frac(pi^3, 8)-3pi+6}</li><li><b>A1</b> for {m:I_4=frac(pi^4, 16)-3pi^2+24}</li><li><b>B1</b> for the check that {m:I_2>0}, with a reason that uses no calculator</li></ul>
+    <p><b>The trap:</b> using the step one place out, such as {m:I_3} from {m:I_2}. The step joins {m:n} to {m:n-2}, so the odd values come from {m:I_1} and the even ones from {m:I_0}. Writing the chain down first ({m:I_0}, then {m:I_2}, then {m:I_4}) prevents it.</p>
+  </div>
+</div>
+<div class="q" data-type="show" data-marks="6">
+  <p class="qtext"><b>(iv)</b> [6 marks] Use the substitution {m:u=frac(pi, 2)-x} to show that {m:int(0, frac(pi, 2)) (frac(pi, 2)-x)^n sin x d x=I_n}. Hence find {m:int(0, frac(pi, 2)) (pi-2x)^3 sin x d x} exactly. Write your answer on paper, then open the mark scheme.</p>
+  <ol class="ladder">
+    <li>With {m:u=frac(pi, 2)-x}, write {m:d x} in terms of {m:d u}, find the new limits, and write {m:sin x} in terms of {m:u}. See {see:step-integration-tricks#2}.</li>
+    <li>{m:sin(frac(pi, 2)-u)=cos u}. The minus sign from {m:d x=-d u} turns the limits the right way round.</li>
+    <li>For the second integral, take a factor out of the bracket: {m:pi-2x=2(frac(pi, 2)-x)}. Then cube.</li>
+  </ol>
+  <div class="solution">
+    <p><b>Habit:</b> the {term:reflection-substitution} {m:u=a-x} keeps the limits, and here, with {m:a=frac(pi, 2)}, it swaps {m:sin} for {m:cos} ({see:step-integration-tricks#2}); the &ldquo;hence&rdquo; then turns a new integral into one already found ({see:step-approach-structure#2}).</p>
+    <p><b>Model answer.</b> Let {m:u=frac(pi, 2)-x}. Then {m:x=frac(pi, 2)-u} and {m:d x=-d u}; when {m:x=0}, {m:u=frac(pi, 2)}, and when {m:x=frac(pi, 2)}, {m:u=0}. Also {m:sin x=sin(frac(pi, 2)-u)=cos u}. So</p>
+    <p>{m:int(0, frac(pi, 2)) (frac(pi, 2)-x)^n sin x d x=int(frac(pi, 2), 0) u^n cos u (-d u)=int(0, frac(pi, 2)) u^n cos u d u=I_n},</p>
+    <p>since the minus sign reverses the limits, and the letter {m:u} is only a label.</p>
+    <p>Now {m:pi-2x=2(frac(pi, 2)-x)}, so {m:(pi-2x)^3=8(frac(pi, 2)-x)^3}. By the result with {m:n=3} and part (iii),</p>
+    <p>{m:int(0, frac(pi, 2)) (pi-2x)^3 sin x d x=8I_3=8(frac(pi^3, 8)-3pi+6)=pi^3-24pi+48}.</p>
+    <ul class="markscheme"><li><b>M1</b> for the substitution with {m:d x=-d u} and the new limits</li><li><b>B1</b> for {m:sin(frac(pi, 2)-u)=cos u}</li><li><b>A1</b> for reaching {m:I_n}, with the minus sign reversing the limits</li><li><b>M1</b> for {m:(pi-2x)^3=8(frac(pi, 2)-x)^3}</li><li><b>A1</b> for {m:8I_3}</li><li><b>A1</b> for {m:pi^3-24pi+48}</li></ul>
+    <p><b>The trap:</b> taking the 2 out of the bracket and forgetting to cube it, which gives {m:2I_3} instead of {m:8I_3}. The other is losing the minus sign from {m:d x=-d u}: the integral then comes out as {m:-I_n}, which is negative, but the integrand {m:(frac(pi, 2)-x)^n sin x} is never negative on the interval.</p>
+    <p><b>The whole question.</b> Marks: (i) 3, (ii) 6, (iii) 5, (iv) 6, a total of 20. A {term:time-budget} of 30 minutes is about 4, 10, 7 and 9 minutes.</p>
+    <p><b>What a partial answer still earns:</b> part (ii) is a &ldquo;show that&rdquo;, so a student who cannot prove it can still use it: (iii) is worth 5 marks from (i) and the printed formula, and the first half of (iv) needs no earlier part at all. A student who does (i), (iii) and (iv) without a proof of (ii) can earn 14 marks ({see:step-approach-unseen#3}).</p>
+    <p><b>What the question tests:</b> two tools from the toolkit in one question, and whether you keep them apart. The reduction step is ordinary integration by parts done twice with care; the marks are in the boundary terms and the signs. The last part looks new, but it is {m:I_3} in disguise: the exam-hard version gives you no substitution and expects you to see the reflection yourself.</p>
+  </div>
+</div>
+
+<h3>Question 3: the roots of a cubic (20 marks)</h3>
+<p class="intro">Allow about 30 minutes. In this question the cubic equation {m:x^3-ax^2+bx-c=0}, where {m:a}, {m:b} and {m:c} are real, has roots {m:alpha}, {m:beta} and {m:gamma}. The roots may be real or not, and a repeated root is counted as often as it repeats.</p>
+<div class="q" data-type="show" data-marks="5">
+  <p class="qtext"><b>(i)</b> [5 marks] Show that {m:alpha^2+beta^2+gamma^2=a^2-2b} and that {m:alpha^2 beta^2+beta^2 gamma^2+gamma^2 alpha^2=b^2-2ac}. Write your answer on paper, then open the mark scheme.</p>
+  <ol class="ladder">
+    <li>Start with the three facts about the roots of this cubic: their sum, the sum of the products in pairs, and their product. See {see:step-polynomial-roots#3}.</li>
+    <li>Square {m:alpha+beta+gamma}. Which terms are left over beside {m:alpha^2+beta^2+gamma^2}? See {see:step-polynomial-roots#1}.</li>
+    <li>Now square {m:alpha beta+beta gamma+gamma alpha}. Each cross term, such as {m:alpha beta} times {m:beta gamma}, has {m:alpha beta gamma} as a factor.</li>
+  </ol>
+  <div class="solution">
+    <p><b>Habit:</b> write each expression in the roots through the three sums, without finding the roots ({see:step-polynomial-roots#1}).</p>
+    <p><b>The way in:</b> read the parts first ({see:step-approach-structure#2}). Part (i) is the tool, (ii) uses it to build a new equation, (iii) is a numerical case of both, and (iv) is a general test that part (iii) leads into. Each {term:symmetric-function-of-roots} you find in (i) is used twice later.</p>
+    <p><b>Model answer.</b> Comparing {m:x^3-ax^2+bx-c} with {m:(x-alpha)(x-beta)(x-gamma)}: {m:alpha+beta+gamma=a}, {m:alpha beta+beta gamma+gamma alpha=b} and {m:alpha beta gamma=c}.</p>
+    <p>{m:(alpha+beta+gamma)^2=alpha^2+beta^2+gamma^2+2(alpha beta+beta gamma+gamma alpha)}, so {m:alpha^2+beta^2+gamma^2=a^2-2b}.</p>
+    <p>{m:(alpha beta+beta gamma+gamma alpha)^2=alpha^2 beta^2+beta^2 gamma^2+gamma^2 alpha^2+2(alpha beta^2 gamma+alpha beta gamma^2+alpha^2 beta gamma)}, and the bracket is {m:alpha beta gamma(beta+gamma+alpha)=ca}. So {m:alpha^2 beta^2+beta^2 gamma^2+gamma^2 alpha^2=b^2-2ac}.</p>
+    <ul class="markscheme"><li><b>B1</b> for the three facts: the sum {m:a}, the pairs {m:b}, the product {m:c}</li><li><b>M1</b> for squaring the sum of the roots</li><li><b>A1</b> for {m:a^2-2b}</li><li><b>M1</b> for squaring the sum of the pairs, with the cross terms written as {m:alpha beta gamma} times the sum</li><li><b>A1</b> for {m:b^2-2ac}</li></ul>
+    <p><b>The trap:</b> the signs of the three facts. For {m:x^3-ax^2+bx-c} the sum is {m:+a} and the product is {m:+c}; for a cubic written {m:x^3+px^2+qx+r} they are {m:-p} and {m:-r}. Check with a cubic whose roots you know, such as {m:(x-1)(x-2)(x-3)=x^3-6x^2+11x-6}: the sum is 6 and the product 6.</p>
+  </div>
+</div>
+<div class="q" data-type="show" data-marks="4">
+  <p class="qtext"><b>(ii)</b> [4 marks] Hence show that {m:alpha^2}, {m:beta^2} and {m:gamma^2} are the roots of {m:x^3-(a^2-2b)x^2+(b^2-2ac)x-c^2=0}. Write your answer on paper, then open the mark scheme.</p>
+  <ol class="ladder">
+    <li>A cubic with roots {m:p}, {m:q} and {m:r} is {m:(x-p)(x-q)(x-r)}. Expand it in terms of the sum, the pairs and the product. See {see:step-polynomial-roots#2}.</li>
+    <li>Part (i) gives two of the three. What is {m:alpha^2 beta^2 gamma^2} in terms of {m:c}?</li>
+  </ol>
+  <div class="solution">
+    <p><b>Habit:</b> to build an equation with new roots, find the sum, the pairs and the product of the new roots ({see:step-polynomial-roots#2}).</p>
+    <p><b>Model answer.</b> The cubic with roots {m:alpha^2}, {m:beta^2} and {m:gamma^2} is</p>
+    <p>{m:(x-alpha^2)(x-beta^2)(x-gamma^2)=x^3-(alpha^2+beta^2+gamma^2)x^2+(alpha^2 beta^2+beta^2 gamma^2+gamma^2 alpha^2)x-alpha^2 beta^2 gamma^2}.</p>
+    <p>By part (i) the first two brackets are {m:a^2-2b} and {m:b^2-2ac}, and {m:alpha^2 beta^2 gamma^2=(alpha beta gamma)^2=c^2}. So {m:alpha^2}, {m:beta^2} and {m:gamma^2} are the roots of {m:x^3-(a^2-2b)x^2+(b^2-2ac)x-c^2=0}, as required.</p>
+    <ul class="markscheme"><li><b>M1</b> for writing the cubic with the new roots through their sum, pairs and product (the {term:transformed-roots})</li><li><b>A1</b> for using part (i) for the sum and the pairs</li><li><b>B1</b> for the product {m:c^2}</li><li><b>A1</b> for the equation stated in full, with a concluding sentence</li></ul>
+    <p><b>The trap:</b> the sign of the last term. The constant of {m:(x-p)(x-q)(x-r)} is {m:-pqr}, so it is {m:-c^2}, not {m:+c^2}. Another route, substituting {m:x=sqrt(y)}, also works but is longer, and slips are common; &ldquo;hence&rdquo; asks you to use part (i).</p>
+  </div>
+</div>
+<div class="q" data-type="show" data-marks="5">
+  <p class="qtext"><b>(iii)</b> [5 marks] The equation {m:x^3-2x^2+3x-5=0} has roots {m:alpha}, {m:beta} and {m:gamma}. Find the cubic equation whose roots are {m:alpha^2}, {m:beta^2} and {m:gamma^2}, and hence find {m:alpha^4+beta^4+gamma^4}. Explain why {m:x^3-2x^2+3x-5=0} has exactly one real root. Write your answer on paper, then open the mark scheme.</p>
+  <ol class="ladder">
+    <li>Match {m:x^3-2x^2+3x-5} with {m:x^3-ax^2+bx-c}: what are {m:a}, {m:b} and {m:c}? Watch the signs. See {see:step-polynomial-roots#3}.</li>
+    <li>{m:alpha^4+beta^4+gamma^4} is the sum of the squares of the roots of the new equation. Use part (i) again, on the new equation.</li>
+    <li>What is {m:alpha^2+beta^2+gamma^2} here? Can three real numbers have squares that add to that?</li>
+    <li>How many of the roots of a cubic with real coefficients can be non-real?</li>
+  </ol>
+  <div class="solution">
+    <p><b>Habit:</b> use the general result on a case, and read its signs carefully ({see:step-polynomial-roots#3}).</p>
+    <p><b>Model answer.</b> Here {m:a=2}, {m:b=3} and {m:c=5}. So {m:a^2-2b=4-6=-2}, {m:b^2-2ac=9-20=-11} and {m:c^2=25}. By part (ii), the equation with roots {m:alpha^2}, {m:beta^2} and {m:gamma^2} is {m:x^3+2x^2-11x-25=0}.</p>
+    <p>This new equation has the form {m:x^3-Ax^2+Bx-C=0} with {m:A=-2}, {m:B=-11} and {m:C=25}. By part (i) applied to it, the sum of the squares of its roots is {m:alpha^4+beta^4+gamma^4=A^2-2B=4+22=26}.</p>
+    <p>Also {m:alpha^2+beta^2+gamma^2=-2}, which is negative. The square of a real number is never negative, so the three roots are not all real. A cubic with real coefficients has three roots, and its non-real roots come in conjugate pairs, so exactly two are non-real and exactly one is real.</p>
+    <ul class="markscheme"><li><b>M1</b> for using part (ii) with {m:a=2}, {m:b=3} and {m:c=5}</li><li><b>A1</b> for {m:x^3+2x^2-11x-25=0}</li><li><b>M1</b> for applying part (i) to the new equation</li><li><b>A1</b> for {m:alpha^4+beta^4+gamma^4=26}</li><li><b>C1</b> for the reason: the squares add to {m:-2}, so not all roots are real, and non-real roots come in conjugate pairs, so exactly one is real</li></ul>
+    <p><b>The trap:</b> taking {m:a=-2} because the equation shows {m:-2x^2}; the form {m:x^3-ax^2+bx-c} already has the minus signs in it. The other is stopping at &ldquo;not all real&rdquo;: the question asks for exactly one, and that needs the conjugate pairs.</p>
+  </div>
+</div>
+<div class="q" data-type="show" data-marks="6">
+  <p class="qtext"><b>(iv)</b> [6 marks] Show that, if {m:alpha}, {m:beta} and {m:gamma} are all real, then {m:a^2>=3b}, with equality only when {m:alpha=beta=gamma}. Hence show that, for every real number {m:k}, the equation {m:x^3-6x^2+13x-k=0} has exactly one real root. Write your answer on paper, then open the mark scheme.</p>
+  <ol class="ladder">
+    <li>By part (i), {m:a^2>=3b} says {m:alpha^2+beta^2+gamma^2>=alpha beta+beta gamma+gamma alpha}. Write the difference as half a sum of three squares. See {see:step-inequalities-amgm#2}.</li>
+    <li>Expand {m:(alpha-beta)^2+(beta-gamma)^2+(gamma-alpha)^2}. When is it 0?</li>
+    <li>For the family: what are {m:a} and {m:b}? Does {m:k} appear in the test at all? The test in part (iii) does not help here; why not?</li>
+    <li>How many of the roots of a cubic with real coefficients can be non-real?</li>
+  </ol>
+  <div class="solution">
+    <p><b>Habit:</b> the square trick: write the difference as a sum of squares, then say when the {term:equality-case} happens ({see:step-inequalities-amgm#2}).</p>
+    <p><b>Model answer.</b> Expanding,</p>
+    <p>{m:(alpha-beta)^2+(beta-gamma)^2+(gamma-alpha)^2=2(alpha^2+beta^2+gamma^2)-2(alpha beta+beta gamma+gamma alpha)}.</p>
+    <p>If {m:alpha}, {m:beta} and {m:gamma} are real, each square on the left is at least 0, so {m:alpha^2+beta^2+gamma^2>=alpha beta+beta gamma+gamma alpha}. By part (i) this is {m:a^2-2b>=b}, that is, {m:a^2>=3b}. Equality holds only when all three squares are 0, that is, only when {m:alpha=beta=gamma}.</p>
+    <p>For {m:x^3-6x^2+13x-k=0}, {m:a=6} and {m:b=13}, so {m:a^2=36} and {m:3b=39}. Since {m:36<39}, the roots are not all real (this is the {term:contrapositive} of the result above), whatever the value of {m:k}, because {m:k} plays no part in the test. As in part (iii), the non-real roots come in conjugate pairs, so the equation has exactly one real root for every real {m:k}.</p>
+    <ul class="markscheme"><li><b>M1</b> for writing the difference as a sum of three squares (or another valid route)</li><li><b>A1</b> for the identity with {m:2(alpha^2+beta^2+gamma^2)-2(alpha beta+beta gamma+gamma alpha)}</li><li><b>A1</b> for {m:a^2>=3b}, using part (i)</li><li><b>B1</b> for the equality case {m:alpha=beta=gamma}</li><li><b>M1</b> for {m:a=6}, {m:b=13} and {m:36<39}</li><li><b>C1</b> for the conclusion: by the contrapositive the roots are not all real, for every {m:k}, and conjugate pairs leave exactly one real root</li></ul>
+    <p><b>The trap:</b> trying the test from part (iii) on the family. There {m:a^2-2b=36-26=10}, which is positive, so the sum of the squares tells you nothing; the sharper test {m:a^2>=3b} is what settles it. Another route, showing the cubic is always increasing because its derivative {m:3x^2-12x+13} has a negative discriminant, is correct mathematics, but &ldquo;hence&rdquo; asks for this result, so the marks here are for using it.</p>
+    <p><b>The whole question.</b> Marks: (i) 5, (ii) 4, (iii) 5, (iv) 6, a total of 20. A {term:time-budget} of 30 minutes is about 7, 5, 8 and 10 minutes.</p>
+    <p><b>What a partial answer still earns:</b> every result in (i) and (ii) is printed, so a student stuck on (i) can still do (iii) for 5 marks and all of (iv). The square trick in the first half of (iv) needs only the printed result of (i). A student who does (iii) and (iv) alone, using the printed results, can earn 11 ({see:step-approach-unseen#3}).</p>
+    <p><b>What the question tests:</b> whether you can work with the roots without ever finding them. The cubic in (iii) has one ugly real root, and the question is built so that you never need it. The step from (iii) to (iv), from a test that sometimes works to one that always does, is a turn a last part can take: from a special case to a sharper general test.</p>
+  </div>
+</div>
+
+<h3>Question 4: a sequence and its ratios (20 marks)</h3>
+<p class="intro">Allow about 30 minutes. In this question the sequence {m:u_0}, {m:u_1}, {m:u_2}, &hellip; is defined by {m:u_0=0}, {m:u_1=1} and {m:u_(n+2)=u_(n+1)+2u_n} for {m:n>=0}.</p>
+<div class="q" data-type="show" data-marks="4">
+  <p class="qtext"><b>(i)</b> [4 marks] By trying {m:u_n=lambda^n}, show that {m:u_n=frac(2^n-(-1)^n, 3)} for every {m:n>=0}. Write your answer on paper, then open the mark scheme.</p>
+  <ol class="ladder">
+    <li>Put {m:u_n=lambda^n} into the rule and divide by {m:lambda^n}. You get the {term:auxiliary-equation}. See {see:step-recurrences#3}.</li>
+    <li>With the two roots, {m:u_n=A*2^n+B(-1)^n}. Use {m:u_0=0} and {m:u_1=1} to find {m:A} and {m:B}.</li>
+    <li>Check the formula against {m:u_2} and {m:u_3}, worked out from the rule. See {see:step-recurrences#1}.</li>
+  </ol>
+  <div class="solution">
+    <p><b>Habit:</b> for a second-order rule, try a power ({see:step-recurrences#3}), then check the formula against the first few terms ({see:step-recurrences#1}).</p>
+    <p><b>The way in:</b> read the parts first ({see:step-approach-structure#2}). (i) gives a formula; (ii) gives one neat fact that follows from it; (iii) moves to the ratios of terms, and (iv) uses (ii) and (iii) together. The fact in (ii) is the key to the whole question.</p>
+    <p><b>Model answer.</b> Put {m:u_n=lambda^n} into the rule: {m:lambda^(n+2)=lambda^(n+1)+2lambda^n}. Dividing by {m:lambda^n} (with {m:lambda!=0}) gives {m:lambda^2=lambda+2}, that is, {m:(lambda-2)(lambda+1)=0}, so {m:lambda=2} or {m:lambda=-1}. Both {m:2^n} and {m:(-1)^n} obey the rule, and so does every mix {m:u_n=A*2^n+B(-1)^n}, because the rule is linear.</p>
+    <p>From {m:u_0=0}: {m:A+B=0}. From {m:u_1=1}: {m:2A-B=1}. Adding, {m:3A=1}, so {m:A=frac(1, 3)} and {m:B=-frac(1, 3)}. Therefore {m:u_n=frac(2^n-(-1)^n, 3)}. This formula is the only one: the rule and the first two terms fix every term, and the formula obeys the rule and matches {m:u_0} and {m:u_1}, so it gives every term.</p>
+    <p>Check: the rule gives {m:u_2=1+0=1} and {m:u_3=1+2=3}; the formula gives {m:frac(4-1, 3)=1} and {m:frac(8+1, 3)=3}. They agree.</p>
+    <ul class="markscheme"><li><b>M1</b> for the auxiliary equation {m:lambda^2=lambda+2}</li><li><b>A1</b> for {m:lambda=2} and {m:lambda=-1}</li><li><b>M1</b> for the general form with two constants, and using {m:u_0} and {m:u_1} to find them</li><li><b>A1</b> for {m:u_n=frac(2^n-(-1)^n, 3)}</li></ul>
+    <p><b>The trap:</b> the roots with the wrong signs, {m:lambda=-2} and {m:lambda=1}, from writing the auxiliary equation as {m:lambda^2+lambda-2=0}. That route gives {m:u_n=frac(1-(-2)^n, 3)}, and the check catches it at once: it gives {m:u_2=-1}, but the rule gives {m:u_2=1}.</p>
+  </div>
+</div>
+<div class="q" data-type="show" data-marks="4">
+  <p class="qtext"><b>(ii)</b> [4 marks] Show that {m:u_(n+1)-2u_n=(-1)^n} for every {m:n>=0}. Deduce that {m:u_n} is odd for every {m:n>=1}. Write your answer on paper, then open the mark scheme.</p>
+  <ol class="ladder">
+    <li>Put the formula from part (i) into {m:u_(n+1)-2u_n}. The powers of 2 cancel. See {see:step-approach-structure#2}.</li>
+    <li>For &ldquo;odd&rdquo;: write {m:u_(n+1)=2u_n+(-1)^n}. Every {m:u_n} is a whole number, because the rule only adds whole numbers. What is even plus or minus 1? See {see:step-writing-answers#2}.</li>
+  </ol>
+  <div class="solution">
+    <p><b>Habit:</b> use the result of an early part as a tool, and say why each step holds ({see:step-approach-structure#2}).</p>
+    <p><b>Model answer.</b> By part (i),</p>
+    <p>{m:u_(n+1)-2u_n=frac(2^(n+1)-(-1)^(n+1)-2^(n+1)+2(-1)^n, 3)=frac((-1)^n+2(-1)^n, 3)=(-1)^n},</p>
+    <p>since {m:-(-1)^(n+1)=(-1)^n}.</p>
+    <p>Every {m:u_n} is a whole number: {m:u_0} and {m:u_1} are, and the rule makes each term from whole numbers by adding and doubling. Now {m:u_(n+1)=2u_n+(-1)^n}, where {m:2u_n} is even and {m:(-1)^n} is 1 or {m:-1}. An even number plus or minus 1 is odd, so {m:u_(n+1)} is odd for every {m:n>=0}, that is, {m:u_n} is odd for every {m:n>=1}.</p>
+    <ul class="markscheme"><li><b>M1</b> for putting the formula of part (i) into {m:u_(n+1)-2u_n} (or: {m:w_n=u_(n+1)-2u_n} has {m:w_(n+1)=-w_n} and {m:w_0=1})</li><li><b>A1</b> for {m:(-1)^n}</li><li><b>M1</b> for writing {m:u_(n+1)=2u_n+(-1)^n}, with {m:u_n} a whole number</li><li><b>C1</b> for the conclusion with its reason: even plus or minus 1 is odd, and the range {m:n>=1} (not {m:n>=0}: {m:u_0=0} is even)</li></ul>
+    <p><b>The trap:</b> claiming {m:u_n} is odd for every {m:n>=0}. {m:u_0=0} is even. Reading the range in the question ({m:n>=1}) and saying where it comes from earns the C mark.</p>
+  </div>
+</div>
+<div class="q" data-type="show" data-marks="5">
+  <p class="qtext"><b>(iii)</b> [5 marks] For {m:n>=1}, let {m:v_n=frac(u_(n+1), u_n)}. Show that {m:v_(n+1)=1+frac(2, v_n)}, and find the two values of {m:L} for which {m:L=1+frac(2, L)}. Show also that {m:v_n-2=frac((-1)^n, u_n)}. Write your answer on paper, then open the mark scheme.</p>
+  <ol class="ladder">
+    <li>First say why {m:v_n} is defined: why is {m:u_n} never 0 when {m:n>=1}?</li>
+    <li>Write {m:v_(n+1)=frac(u_(n+2), u_(n+1))} and use the rule for {m:u_(n+2)}. Divide each term by {m:u_(n+1)}.</li>
+    <li>The values of {m:L} are the values the rule leaves alone. Compare them with the roots in part (i). See {see:step-recurrences#2}.</li>
+  </ol>
+  <div class="solution">
+    <p><b>Habit:</b> look for the value a rule leaves alone, its {term:fixed-point-of-recurrence} ({see:step-recurrences#2}).</p>
+    <p><b>Model answer.</b> For {m:n>=1}, {m:2^n>=2}, so {m:u_n=frac(2^n-(-1)^n, 3)>=frac(2-1, 3)>0}. So {m:u_n!=0} and {m:v_n} is defined, and {m:v_n>0}.</p>
+    <p>{m:v_(n+1)=frac(u_(n+2), u_(n+1))=frac(u_(n+1)+2u_n, u_(n+1))=1+frac(2u_n, u_(n+1))=1+frac(2, v_n)}.</p>
+    <p>{m:L=1+frac(2, L)} means {m:L^2=L+2} (with {m:L!=0}), so {m:(L-2)(L+1)=0} and {m:L=2} or {m:L=-1}: the same as the roots in part (i).</p>
+    <p>Finally, {m:v_n-2=frac(u_(n+1)-2u_n, u_n)=frac((-1)^n, u_n)}, by part (ii).</p>
+    <ul class="markscheme"><li><b>C1</b> for the reason that {m:u_n!=0} for {m:n>=1}, so {m:v_n} is defined</li><li><b>M1</b> for using the rule for {m:u_(n+2)} and dividing by {m:u_(n+1)}</li><li><b>A1</b> for {m:v_(n+1)=1+frac(2, v_n)}</li><li><b>B1</b> for {m:L=2} and {m:L=-1}</li><li><b>B1</b> for {m:v_n-2=frac((-1)^n, u_n)}, using part (ii)</li></ul>
+    <p><b>The trap:</b> dividing by {m:u_n} without saying why it is not 0. Here it is safe for {m:n>=1}, but {m:u_0=0}, which is why {m:v_n} starts at {m:n=1}. A line on it costs ten seconds and is worth a mark.</p>
+  </div>
+</div>
+<div class="q" data-type="show" data-marks="7">
+  <p class="qtext"><b>(iv)</b> [7 marks] Hence show that {m:v_n -> 2} as {m:n -> infinity}, and that {m:v_n} is more than 2 when {m:n} is even and less than 2 when {m:n} is odd. Find the least {m:n} for which {m:abs(v_n-2)<frac(1, 1000)}. Write your answer on paper, then open the mark scheme.</p>
+  <ol class="ladder">
+    <li>Part (iii) gives {m:v_n-2} exactly. What happens to {m:u_n} as {m:n} grows? See {see:step-recurrences#2}.</li>
+    <li>{m:u_n} is positive, so the sign of {m:v_n-2} is the sign of {m:(-1)^n}.</li>
+    <li>{m:abs(v_n-2)=frac(1, u_n)}, so you need {m:u_n>1000}. Write out the terms with the rule until one passes 1000, and say why no earlier term does. See {see:step-writing-answers#2}.</li>
+  </ol>
+  <div class="solution">
+    <p><b>Habit:</b> an exact formula for the error answers &ldquo;how close?&rdquo; and &ldquo;from which side?&rdquo; at once; then answer the question asked, the least {m:n} ({see:step-writing-answers#2}).</p>
+    <p><b>Model answer.</b> By part (iii), {m:v_n-2=frac((-1)^n, u_n)}. Since {m:u_n>=frac(2^n-1, 3)} and {m:2^n -> infinity}, {m:u_n -> infinity}, so {m:frac((-1)^n, u_n) -> 0} and {m:v_n -> 2}.</p>
+    <p>Since {m:u_n>0} for {m:n>=1}, {m:v_n-2} has the sign of {m:(-1)^n}: positive when {m:n} is even, so {m:v_n>2}, and negative when {m:n} is odd, so {m:v_n<2}.</p>
+    <p>Also {m:abs(v_n-2)=frac(1, u_n)}, so {m:abs(v_n-2)<frac(1, 1000)} exactly when {m:u_n>1000}. From the rule, the terms from {m:u_1} are 1, 1, 3, 5, 11, 21, 43, 85, 171, 341, 683, 1365. So {m:u_11=683} and {m:u_12=1365}. For {m:n>=1}, {m:u_(n+2)-u_(n+1)=2u_n>0}, so the terms never go down after {m:u_1}, and every term up to {m:u_11} is at most 683. So the least value is {m:n=12}.</p>
+    <p>Check with the formula: {m:u_12=frac(4096-1, 3)=1365}.</p>
+    <ul class="markscheme"><li><b>M1</b> for {m:u_n -> infinity}, so that {m:frac((-1)^n, u_n) -> 0}</li><li><b>A1</b> for {m:v_n -> 2}, with the reason</li><li><b>B1</b> for the sides: {m:u_n>0}, so {m:v_n-2} has the sign of {m:(-1)^n}</li><li><b>M1</b> for {m:abs(v_n-2)=frac(1, u_n)<frac(1, 1000)} becoming {m:u_n>1000}</li><li><b>M1</b> for finding the terms near 1000: {m:u_11=683} and {m:u_12=1365}</li><li><b>A1</b> for {m:n=12}</li><li><b>C1</b> for the reason no smaller {m:n} works: the terms never go down, so every earlier term is at most 683</li></ul>
+    <p><b>The trap:</b> answering 11, the position of the last term below 1000, or 10, from solving {m:2^n>1000} and forgetting the 3 in the formula. Writing the terms in a numbered list, {m:u_0} first, prevents both.</p>
+    <p><b>The whole question.</b> Marks: (i) 4, (ii) 4, (iii) 5, (iv) 7, a total of 20. A {term:time-budget} of 30 minutes is about 6, 5, 8 and 11 minutes.</p>
+    <p><b>What a partial answer still earns:</b> the formula in (i), the fact in (ii) and the two results in (iii) are all printed, so each part can be done using the earlier results even if you could not prove them. Part (iv) alone is worth 7 marks from the printed result of (iii) ({see:step-approach-unseen#3}).</p>
+    <p><b>What the question tests:</b> whether you notice that part (ii) is the key. The ratios of terms approach the larger root of the auxiliary equation, here 2; the exact error {m:frac((-1)^n, u_n)} shows how fast, and from which side. A last part can turn like this to a rule whose roots are not whole numbers, such as {m:u_(n+2)=u_(n+1)+u_n}, where the ratios approach {m:frac(1+sqrt(5), 2)}.</p>
+  </div>
+</div>

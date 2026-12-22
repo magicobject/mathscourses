@@ -8,5 +8,5 @@ export const UNIT = {
   needs: ["y7-place-value-decimals"],
   leadsTo: ["place-value","bounds"],
   words: ["round","decimal-place","significant-figure","estimate"],
-  flip: "Start with the rounded answer and find what it could have been: if a number rounds to 500 to the nearest 100, it could be any number from 450 up to 549.",
+  flip: "Start with the rounded answer and find what it could have been: if a number rounds to 500 to the nearest 100, it could be any whole number from 450 up to 549.",
 };

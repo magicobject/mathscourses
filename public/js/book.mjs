@@ -237,7 +237,9 @@ export function enhanceQuestion(q, index) {
     const marked = html.replace(/Type it like [^<]*?\.(?=\s|$|<)/, (hint) => `<span class="type-hint">${hint}</span>`);
     if (marked !== html) text.innerHTML = marked;
   }
-  const number = el('span', { class: 'qnum', 'aria-hidden': 'true', text: String(index + 1) });
+  // A practice paper of long questions in parts (data-question, written by scripts/beyond-papers.mjs) numbers each part
+  // by its question, so the four parts of question 2 all show 2 beside their labels (i) to (iv), never 5 to 8.
+  const number = el('span', { class: 'qnum', 'aria-hidden': 'true', text: q.dataset.question ?? String(index + 1) });
   text?.prepend(number);
 
   const feedback = el('div', { class: 'q-feedback', role: 'status', 'aria-live': 'polite' });
@@ -618,10 +620,16 @@ function updateProgress() {
   if (line) {
     const qs = [...document.querySelectorAll('.q')];
     const got = qs.filter((q) => store.done[q.dataset.qid]).length;
+    // A paper to choose from (data-paper-answer): count parts, and say that not every question is needed.
+    const paper = document.querySelector('main[data-paper-answer]')?.dataset;
+    const unit = paper ? 'parts' : 'questions';
     line.innerHTML = '';
-    const bar = el('span', { class: 'bar', role: 'img', 'aria-label': `${got} of ${qs.length} questions finished` });
+    const bar = el('span', { class: 'bar', role: 'img', 'aria-label': `${got} of ${qs.length} ${unit} finished` });
     bar.append(el('span', { class: 'bar-fill', style: `width:${qs.length ? Math.round((got / qs.length) * 100) : 0}%` }));
-    line.append(bar, el('span', { text: ` You have finished ${got} of ${qs.length} questions on this page.` }));
+    const words = paper
+      ? ` You have finished ${got} of ${qs.length} parts. You only need to answer ${paper.paperAnswer} of the ${paper.paperFrom} questions.`
+      : ` You have finished ${got} of ${qs.length} questions on this page.`;
+    line.append(bar, el('span', { text: words }));
   }
   const doneCountByTopic = new Map();
   for (const node of document.querySelectorAll('[data-progress-for]')) {

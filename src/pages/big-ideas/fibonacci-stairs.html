@@ -1,0 +1,92 @@
+<section class="hero" style="padding:56px 0 48px;">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Big ideas: pattern</span>
+      <h1>Climbing stairs and the Fibonacci numbers</h1>
+      <p class="lead">You can climb a staircase one step at a time, or two steps at a time. How many different ways are there to climb it? The answers make a famous list of numbers, and a short argument shows why. Ages 9 to 13; a grown-up can read along with younger children.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap" style="max-width:780px;">
+    <p><a href="./">&larr; All the big ideas</a></p>
+
+    <details class="card">
+      <summary>A note for the grown-up</summary>
+      <p>This page is about a pattern where each answer is built from the two before it, and about explaining <em>why</em> by looking at the last step. Listen for the child saying that the last step was either a one or a two.</p>
+      <p>Try asking: &ldquo;What could the very last step be?&rdquo;, &ldquo;How many stairs are left after a one-step ending, and after a two-step ending?&rdquo; and &ldquo;Which earlier answers do we add?&rdquo; Real stairs, or a row of coins to hop along, make it concrete.</p>
+      <p>A common slip is to count the same climb twice, or to treat 1 + 2 and 2 + 1 as the same. They are different climbs, because the steps happen in a different order. Another is to forget the climb made only of two-steps.</p>
+    </details>
+
+    <h2>1. Try it</h2>
+    <p>You climb a staircase, and each move is either <b>1 stair</b> or <b>2 stairs</b>. The order of your moves matters, so going 1 then 2 is a different climb from 2 then 1. How many different climbs are there for a staircase with 1 stair? 2 stairs? 3 stairs? Write them out as lists such as 1 + 2, and write your answers down.</p>
+    <details class="card">
+      <summary>Check my answers</summary>
+      <p>1 stair: just 1, so 1 way. 2 stairs: 1 + 1 and 2, so 2 ways. 3 stairs: 1 + 1 + 1, 1 + 2 and 2 + 1, so 3 ways. The list so far is 1, 2, 3.</p>
+    </details>
+
+    <h2>2. Spot the pattern</h2>
+    <p>Now try 4 stairs yourself, then check against this picture of them, with each single stair as a blue square and each double stair as an orange rectangle.</p>
+    <figure class="figure" style="margin:16px 0;">
+      <svg viewBox="0 0 260 196" width="360" height="272" role="img" aria-labelledby="fs-title fs-desc" style="max-width:100%;height:auto;">
+        <title id="fs-title">The five ways to climb four stairs, drawn as rows of blocks</title>
+        <desc id="fs-desc">Five rows, each four stairs long. The first row is four single blocks. The second is two single blocks then one double block. The third is a single block, a double block, then a single block. The fourth is a double block then two single blocks. The fifth is two double blocks.</desc>
+        <g font-family="sans-serif" font-size="12" font-weight="700" fill="#1d1b2e" stroke="#1d1b2e" stroke-width="1.5">
+          <text x="102" y="29" text-anchor="end" stroke="none">1 + 1 + 1 + 1</text>
+          <rect x="112" y="10" width="30" height="28" rx="4" fill="#d8e8ff"/>
+          <rect x="146" y="10" width="30" height="28" rx="4" fill="#d8e8ff"/>
+          <rect x="180" y="10" width="30" height="28" rx="4" fill="#d8e8ff"/>
+          <rect x="214" y="10" width="30" height="28" rx="4" fill="#d8e8ff"/>
+          <text x="102" y="65" text-anchor="end" stroke="none">1 + 1 + 2</text>
+          <rect x="112" y="46" width="30" height="28" rx="4" fill="#d8e8ff"/>
+          <rect x="146" y="46" width="30" height="28" rx="4" fill="#d8e8ff"/>
+          <rect x="180" y="46" width="64" height="28" rx="4" fill="#ffe3cc"/>
+          <text x="102" y="101" text-anchor="end" stroke="none">1 + 2 + 1</text>
+          <rect x="112" y="82" width="30" height="28" rx="4" fill="#d8e8ff"/>
+          <rect x="146" y="82" width="64" height="28" rx="4" fill="#ffe3cc"/>
+          <rect x="214" y="82" width="30" height="28" rx="4" fill="#d8e8ff"/>
+          <text x="102" y="137" text-anchor="end" stroke="none">2 + 1 + 1</text>
+          <rect x="112" y="118" width="64" height="28" rx="4" fill="#ffe3cc"/>
+          <rect x="180" y="118" width="30" height="28" rx="4" fill="#d8e8ff"/>
+          <rect x="214" y="118" width="30" height="28" rx="4" fill="#d8e8ff"/>
+          <text x="102" y="173" text-anchor="end" stroke="none">2 + 2</text>
+          <rect x="112" y="154" width="64" height="28" rx="4" fill="#ffe3cc"/>
+          <rect x="180" y="154" width="64" height="28" rx="4" fill="#ffe3cc"/>
+        </g>
+      </svg>
+      <figcaption>The five ways to climb 4 stairs.</figcaption>
+    </figure>
+    <p>So the list is 1, 2, 3, 5. Try 5 stairs and 6 stairs too, and look at the whole list for a pattern. Can you predict the number of ways for 7 stairs?</p>
+    <details class="card">
+      <summary>Check my predictions</summary>
+      <p>For 5 stairs there are 8 ways and for 6 stairs 13. Each number is the <b>sum of the two before it</b>: 1 + 2 = 3, then 2 + 3 = 5, then 3 + 5 = 8, then 5 + 8 = 13. So 7 stairs should have 8 + 13 = 21 ways. A pattern is a good guess, but it is not yet a reason. Let us find the reason.</p>
+    </details>
+
+    <h2>3. Why it works</h2>
+    <p>Look at the <em>last</em> move of any climb of 5 stairs. It is either a 1 or a 2.</p>
+    <p>If it is a <b>1</b>, then the moves before it climbed the first 4 stairs, in any of the 5 ways. If it is a <b>2</b>, then the moves before it climbed the first 3 stairs, in any of the 3 ways. Every climb of 5 stairs ends in one of these two ways, and no climb is counted twice. So the number of climbs of 5 stairs is 5 + 3 = 8.</p>
+    <p>The same argument works for any number of stairs: the number of ways is the number for one fewer stair, plus the number for two fewer stairs. That is why each number is the sum of the two before.</p>
+    <p>A list in which every number is the sum of the two before it is called a <b>Fibonacci sequence</b>. The list 1, 2, 3, 5, 8, 13, &hellip; (often written with another 1 at the start) is known as the <b>Fibonacci numbers</b>.</p>
+
+    <h2>4. Predict, then check</h2>
+    <p>How many ways are there to climb 10 stairs? Decide how you will find it <em>before</em> you start, and think about how you can be sure you have not missed any.</p>
+    <details class="card">
+      <summary>Check my answer</summary>
+      <p>Keep adding the last two: 1, 2, 3, 5, 8, 13, 21, 34, 55, 89. The tenth number is <b>89</b>, so there are 89 ways to climb 10 stairs. Listing them all would take ages, but the reason in section 3 tells us the list is right.</p>
+    </details>
+
+    <h2>5. Where next?</h2>
+    <ul>
+      <li><b>Try your own:</b> change the rule. Suppose you may climb 1 stair or 3 stairs at a time. How many ways for 1, 2, 3, 4, 5 and 6 stairs? Is there still a pattern, and which numbers does each one depend on?</li>
+      <li><b>Think about it:</b> divide each Fibonacci number by the one before it: 3 &divide; 2, then 5 &divide; 3, 8 &divide; 5, 13 &divide; 8, 21 &divide; 13. Use a calculator. What do you notice about the answers as the numbers get bigger?</li>
+    </ul>
+    <details class="card">
+      <summary>Check what the divisions do</summary>
+      <p>3 &divide; 2 = 1.5, 5 &divide; 3 &asymp; 1.667, 8 &divide; 5 = 1.6, 13 &divide; 8 = 1.625, 21 &divide; 13 &asymp; 1.615. The answers jump above and below, and settle towards about 1.618. This number is called the golden ratio.</p>
+    </details>
+    <p>A rule that builds each term from earlier ones, like this one, is a <a href="../courses/ks3/y9-sequences-more.html">sequence</a>, and writing it down properly is part of <a href="../courses/gcse/sequences.html">GCSE sequences</a>. At A-level and beyond it becomes a <a href="../courses/further-pure/recurrence-relations.html">recurrence relation</a>.</p>
+
+    {big-ideas-next}
+  </div>
+</section>

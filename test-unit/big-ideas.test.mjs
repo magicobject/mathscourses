@@ -117,3 +117,24 @@ test('every page names two next pages for "Keep exploring" (Stage 4), each a rea
     }
   }
 });
+
+test('every course topic a Big Ideas page links to in its text is listed in its courseTopics, and each listed topic is a real source page', () => {
+  for (const page of BIG_IDEAS_PAGES) {
+    const html = readFileSync(join('src', 'pages', 'big-ideas', `${page.id}.html`), 'utf8');
+    const linked = [...html.matchAll(/href="\.\.\/courses\/([a-z0-9-]+\/[a-z0-9-]+)\.html"/g)].map((match) => match[1]);
+    for (const topic of linked) assert.ok(page.courseTopics?.includes(topic), `${page.id}: ${topic} is linked in the text but missing from courseTopics`);
+    assert.ok(page.courseTopics?.length >= 1, `${page.id} names at least one course topic`);
+  }
+});
+
+test('the Big idea line names each page that lists the topic, once, and adding it twice changes nothing', async () => {
+  const { bigIdeaLine, bigIdeasByCourseTopic } = await import('../scripts/build-big-ideas-course-lines.mjs');
+  const byTopic = bigIdeasByCourseTopic();
+  assert.deepEqual(byTopic.get('gcse/proof').map((page) => page.id), ['odd-plus-odd', 'pythagoras-picture', 'seven-bridges']);
+  assert.deepEqual(byTopic.get('ks3/y9-algebra-proof').map((page) => page.id), ['odd-numbers', 'think-of-a-number']);
+  const line = bigIdeaLine(byTopic.get('ks3/y9-algebra-proof'));
+  assert.match(line, /href="\.\.\/\.\.\/big-ideas\/odd-numbers\.html"/);
+  assert.match(line, /href="\.\.\/\.\.\/big-ideas\/think-of-a-number\.html"/);
+  assert.match(line, / and <a /);
+  assert.doesNotMatch(line, /https?:/);
+});

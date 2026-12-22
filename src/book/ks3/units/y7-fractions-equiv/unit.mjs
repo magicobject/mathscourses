@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "Show two fractions are equal, and decide which is bigger",
   needs: ["y7-factors-primes","y6-fractions-simplify"],
   leadsTo: ["fractions"],
-  words: [],
+  words: ["equivalent-fraction","numerator","denominator","simplest-form","improper-fraction","mixed-number"],
+  flip: "Start from the simplest form and rebuild a bigger fraction: two thirds is ten fifteenths, because the numerator and the denominator are both multiplied by 5.",
 };

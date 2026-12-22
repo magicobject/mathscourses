@@ -1,6 +1,6 @@
 // "I want to know more" panel for this unit (plan: docs/extension-plan.md).
 export const MORE = {
-  deeper: `<p>A letter in algebra can mean two different things. In {nb:2x + 1 = 7}, the letter x is a number that you do not know yet, and it has one value. In a formula such as {nb:A = l &times; w}, the letters can take many values, because every rectangle has its own length and width. A letter that can change like this is a {term:variable|variable}.</p>
+  deeper: `<p>A letter in algebra can mean two different things. In {nb:2x + 1 = 7}, the letter x is a number that you do not know yet, and it has one value. In a formula such as {nb:A = lw}, the letters can take many values, because every rectangle has its own length and width. A letter that can change like this is a {term:variable|variable}.</p>
 <p>Algebra leaves out the multiplication sign. One reason is that &times; looks like the letter x. So {nb:3 &times; y} is written 3y.</p>
 <p>Many books credit the Welsh mathematician Robert Recorde with the first use of the equals sign, in the 1500s. He chose two parallel lines because, he said, no two things could be more alike.</p>
 <p>Testing with numbers can show that two expressions are different. But it cannot prove that they are always equal, because a lucky number can make different expressions match.</p>`,
