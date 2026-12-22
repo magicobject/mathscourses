@@ -1,6 +1,6 @@
 // "I want to know more" panel for this unit (plan: docs/extension-plan.md). Optional reading; nothing here is assessed.
 export const MORE = {
-  deeper: `<p>Each {term:place-value|place} is worth ten times the place on its right. This carries on past the decimal point. The places there are tenths, hundredths, thousandths and so on, each ten times smaller than the one before.</p>
+  deeper: `<p>Each {term:place-value|place} is worth ten times the place on its right. This carries on past the decimal point. The places there are tenths, hundredths, thousandths and so on, each one tenth of the size of the one before.</p>
 <p>That is why multiplying by 10 moves every {term:digit|digit} one place to the left. It is not "adding a zero". Look at 2.5 &times; 10 = 25: nothing was added to the end.</p>
 <p>Zero is a placeholder. It holds a place open so the other digits keep their value. 305 and 35 use the same digits, but the 0 makes them very different numbers.</p>`,
   next: {
