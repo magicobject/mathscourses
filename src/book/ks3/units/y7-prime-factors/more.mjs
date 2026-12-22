@@ -1,7 +1,7 @@
 // "I want to know more" panel for this unit (plan: docs/extension-plan.md). Optional reading; nothing here is assessed.
 export const MORE = {
   deeper: `<p>Every whole number above 1 breaks into {term:prime-number|prime numbers} in only one way, if you ignore the order. 360 = 2 &times; 2 &times; 2 &times; 3 &times; 3 &times; 5 = 2&sup3; &times; 3&sup2; &times; 5, and no other set of primes multiplies to make 360. Primes are like the atoms of numbers: everything is built from them.</p>
-<p>The {term:prime-factorisation|prime factorisation} can tell you how many factors a number has. Take 12 = 2&sup2; &times; 3. Add 1 to each power and multiply: (2 + 1)(1 + 1) = 6. And 12 has six factors: 1, 2, 3, 4, 6 and 12. The same rule works for every whole number above 1.</p>`,
+<p>The {term:prime-factorisation|prime factorisation} can tell you how many factors a number has. Take 12 = 2&sup2; &times; 3. A prime written once has an index of 1. Add 1 to each index and multiply: (2 + 1)(1 + 1) = 6. And 12 has six factors: 1, 2, 3, 4, 6 and 12. The same rule works for every whole number above 1.</p>`,
   next: {
     'y8-powers-indices': `numbers written with powers follow rules when you multiply and divide them.`,
     'y9-surds': `prime factors help you write a root that is not a whole number in a simpler form.`,
