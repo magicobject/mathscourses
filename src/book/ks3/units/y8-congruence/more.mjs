@@ -11,7 +11,7 @@ export const MORE = {
   ],
   subjects: [
     { subject: 'Design and Technology', note: 'Bridges and shelf brackets use triangles in their frames, because a triangle keeps its shape when it is pushed.' },
-    { subject: 'Art', note: 'Tiled floors and wallpaper use many congruent tiles, which is why they fit together with no gaps.' },
+    { subject: 'Art', note: 'Tiled floors and wallpaper use many congruent tiles, so one tile shape can be repeated across the whole floor.' },
   ],
   puzzle: {
     q: 'You have a triangle with a perimeter of 12 cm, and every side is a whole number of centimetres. How many different triangles can you make? Different means not congruent. Show how you know you have found them all.',

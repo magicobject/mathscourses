@@ -1,7 +1,7 @@
 // "I want to know more" panel for Angle reasoning (docs/extension-plan.md). Optional; nothing here is needed to pass the unit.
 export const MORE = {
   deeper: `<p>Imagine a robot that walks along the sides of a {term:regular-polygon|regular polygon}. At each corner it turns through the {term:exterior-angle|exterior angle}. A robot that walks 5 equal sides of a regular pentagon turns 5 times, by 72&deg; each time, and ends up back where it began, facing the way it started. It has turned through 5 &times; 72&deg; = 360&deg;, one full turn.</p>
-<p>Now tell the robot to turn 144&deg; at each corner instead. After 5 sides it has turned 5 &times; 144&deg; = 720&deg;, which is two full turns, and it is back at the start again. But the path it drew is a five-pointed star. People who write computer programs use this idea all the time.</p>`,
+<p>Now tell the robot to turn 144&deg; at each corner instead. After 5 sides it has turned 5 &times; 144&deg; = 720&deg;, which is two full turns, and it is back at the start again. But the path it drew is a five-pointed star. Turtle graphics programs draw shapes in this way.</p>`,
   next: {
     'y9-circle-properties': 'the radii of a circle make isosceles triangles, so you can chain angle facts and give reasons in circles too.',
     'y9-geometric-proof': 'a chain of angle facts with a reason for every step is the start of a proof.',
