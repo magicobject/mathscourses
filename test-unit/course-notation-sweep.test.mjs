@@ -74,13 +74,11 @@ export const KNOWN_FRACTION_TOP_BOTTOM = {
   'ks2/y6-ready-secondary.html': 2,
   'ks2/y6-sats-arithmetic.html': 2,
   'ks3/glossary.html': 3,
-  'ks3/key/y8.html': 1,
   'ks3/y7-fractions-calc.html': 3,
   'ks3/y7-fractions-equiv.html': 3,
   'ks3/y7-place-value-decimals.html': 2,
   'ks3/y7-ready.html': 2,
   'ks3/y8-fractions-negative.html': 1,
-  'ks3/y8-powers-indices.html': 1,
   'ks3/y9-complex-equations.html': 1,
 
 };

@@ -201,14 +201,60 @@ function talkLevelOf(q) {
   return 'senior';
 }
 
-function talkItThroughRung(li, q, level) {
-  const words = TALK_IT_THROUGH[level];
+/**
+ * The prompts for one question. A question's own `data-talk="first;second;third"` wins (an author who knows what this
+ * question needs); a choose-one question swaps its last prompt for ruling choices out; otherwise the level's own three or four.
+ */
+function talkPromptsFor(level, { isChoice, custom }) {
+  const own = String(custom ?? '').split(';').map((prompt) => prompt.trim()).filter(Boolean).slice(0, 5);
+  if (own.length) return own;
+  const prompts = [...TALK_IT_THROUGH[level].prompts];
+  if (isChoice) prompts[prompts.length - 1] = 'Which choices can I rule out, and why?';
+  return prompts;
+}
+
+/** The worked example a question follows: the nearest full one above it (a half-finished "now you finish it" one only if there is no other). */
+function workedExampleBefore(q) {
+  const before = [...document.querySelectorAll('main .worked')].filter((example) => example.compareDocumentPosition(q) & Node.DOCUMENT_POSITION_FOLLOWING);
+  return before.filter((example) => !example.classList.contains('faded')).pop() ?? before.pop() ?? null;
+}
+
+/** "Look back at the worked example": jumps to it and moves focus there, so a keyboard or screen-reader user lands on it too. */
+function lookBackLink(q) {
+  const example = workedExampleBefore(q);
+  if (!example) return null;
+  example.id ||= `worked-${(uid += 1)}`;
+  const link = el('a', { class: 'duck-lookback', href: `#${example.id}`, text: 'Look back at the worked example' });
+  link.addEventListener('click', () => {
+    example.setAttribute('tabindex', '-1');
+    example.focus({ preventScroll: false });
+  });
+  return el('p', {}, link);
+}
+
+/** For whoever is listening (KS2 and up): how to help without giving the answer away. */
+function listenerFold() {
+  const questions = ['What is it asking?', 'What do you know?', 'What could you try first?', 'What happens if you try that?'];
+  return el('details', { class: 'duck-typed duck-listener' },
+    el('summary', { text: 'If you are the one listening' }),
+    el('p', { text: 'Thank you for listening. Please do not give the answer. Let them talk first. Then you could ask:' }),
+    el('div', { class: 'duck-prompts' }, ...questions.map((question) => el('p', { class: 'duck-listener-q', text: question }))),
+    el('p', { text: 'If they are stuck, ask them to point to the part they find hardest.' }));
+}
+
+function talkItThroughRung(li, q, rung) {
+  const words = TALK_IT_THROUGH[rung.talk];
   li.className = words.className;
-  li.innerHTML = `<div class="duck-body-text"><p class="duck-title">${words.icon}<b>${words.title}</b></p>`
-    + `<p>${words.intro}</p>`
-    + `<div class="duck-prompts">${words.prompts.map((prompt) => `<p class="duck-prompt">${prompt}</p>`).join('')}</div>`
-    + `<p>${words.outro}</p></div>`;
-  const body = li.querySelector('.duck-body-text');
+  const body = el('div', { class: 'duck-body-text' });
+  const title = el('p', { class: 'duck-title' });
+  if (words.icon) title.insertAdjacentHTML('beforeend', words.icon);
+  title.append(el('b', { text: words.title }));
+  body.append(title, el('p', { text: words.intro }),
+    el('div', { class: 'duck-prompts' }, ...talkPromptsFor(rung.talk, { isChoice: rung.choice, custom: rung.custom }).map((prompt) => el('p', { class: 'duck-prompt', text: prompt }))));
+  const lookBack = lookBackLink(q);
+  if (lookBack) body.append(lookBack);
+  body.append(el('p', { text: words.outro }), listenerFold());
+  li.replaceChildren(body);
   const writeBox = words.write ? writeItDownBox() : null;
   if (writeBox) body.append(writeBox.details);
   const done = el('button', { type: 'button', class: 'btn-check', text: "I'm ready to try again" });
@@ -280,9 +326,9 @@ export function enhanceQuestion(q, index) {
   const feedback = el('div', { class: 'q-feedback', role: 'status', 'aria-live': 'polite' });
   const isKs2Mission = Boolean(q.closest('main.ks2'));
   const rungs = ladder ? [...ladder.children].map((li) => li.innerHTML) : [];
-  if (isKs2Mission) rungs.push({ talk: 'ks2' }); // KS2: every ladder ends with "Talk it through"
+  if (isKs2Mission) rungs.push({ talk: 'ks2', choice: Boolean(optionList), custom: q.dataset.talk }); // KS2: every ladder ends with "Talk it through"
   else {
-    if ((ladder?.children.length ?? 0) > 1) rungs.push({ talk: talkLevelOf(q) });
+    if ((ladder?.children.length ?? 0) > 1) rungs.push({ talk: talkLevelOf(q), choice: Boolean(optionList), custom: q.dataset.talk });
     rungs.push('Still stuck? Show a friend, or take a photo of the question to show your teacher. Everyone gets stuck, and a person can often unstick you in a minute.');
   }
   let rungsShown = 0;
@@ -314,7 +360,7 @@ export function enhanceQuestion(q, index) {
       const rung = rungs[rungsShown];
       const asking = typeof rung === 'string' && rung.startsWith('Still stuck?');
       if (!solved) usedClue = true;
-      if (typeof rung === 'object') talkItThroughRung(li, q, rung.talk);
+      if (typeof rung === 'object') talkItThroughRung(li, q, rung);
       else {
         li.innerHTML = rung;
         if (asking) li.className = 'ask-rung';
