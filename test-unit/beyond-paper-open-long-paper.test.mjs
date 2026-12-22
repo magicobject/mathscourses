@@ -57,7 +57,7 @@ test('every question has 20 marks: data-marks, 20 mark-scheme lines whose marks 
   assert.equal(questions.reduce((n, q) => n + q.marks, 0), 120);
 });
 
-const lastSchemeLine = (q) => [...q.block.matchAll(/<li>([\s\S]*?)<\/li>/g)].at(-1)[1];
+const lastSchemeLine = (q) => [.../<ul class="markscheme">([\s\S]*?)<\/ul>/.exec(q.block)[1].matchAll(/<li>([\s\S]*?)<\/li>/g)].at(-1)[1];
 
 test('question 1: the roots are cos 2pi/9, cos 4pi/9, cos 8pi/9; secant sums 6 and 36; cosine squares 3/2', () => {
   const q = questionWith(questions, 'f(x)=8x^3-6x+1');
