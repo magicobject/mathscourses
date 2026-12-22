@@ -395,7 +395,7 @@ test('phone answer row: the box stays 9rem or wider, the symbol keys sit under i
   for (const width of [320, 375]) {
     await page.setViewportSize({ width, height: 800 });
     await page.goto(`/courses/ks2/${LIVE[0]}.html`);
-    const form = page.locator('.q-form').first();
+    const form = page.locator('.q-form', { has: page.locator('.sym-row') }).first(); // only questions that can need a key have a row
     await form.locator('input').focus();
     await page.waitForTimeout(700); // the page scrolls the box into view
     const symbols = form.locator('.sym-row');

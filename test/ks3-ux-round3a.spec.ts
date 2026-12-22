@@ -100,10 +100,10 @@ test('S9: a key still types its symbol into the box', async ({ page }) => {
   await expect(question.locator('input.q-input')).toHaveValue('2-');
 });
 
-test('S9: other courses keep their usual four keys (the narrowing is KS3 only)', async ({ page }) => {
+test('S9: other courses narrow their keys the same way (owner decision, 22 Dec 2026)', async ({ page }) => {
   await page.goto('/courses/gcse/fractions.html');
   const first = page.locator('.q-live', { has: page.locator('.sym-btn') }).first();
-  expect(await first.locator('.sym-btn').allTextContents()).toEqual(['-', '/', '.', '%']);
+  expect(await first.locator('.sym-btn').allTextContents()).toEqual(['/', '.']);
 });
 
 test('S9: the key row is axe-clean at 320px, light and dark', async ({ page }) => {
