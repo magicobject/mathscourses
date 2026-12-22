@@ -61,3 +61,32 @@ Words added to the list (owner to confirm): **hear** (the Listen button), **clea
 - Confusing: "Add one. Take one." with two columns of the same buttons; the Look step showed two groups of 7 and asked "What do you see?".
 - Done: "Press Add one under Left side", say to compare the two groups; the claim "A group has more than 6" is now a question.
 - Left: balance tool buttons (tool finding above).
+
+## Batch 2 (7 more Year 1 missions)
+
+What every one of these got, on top of the standard fixes: the part-whole question now has its own step with "Press Move one to part 1. Then press Check." said first; the claims are questions with "Tell the duck why you think so"; the tool text names the real buttons (Hop on, Hop back, Move one to part 1, Move one to part 2, Add one under Left side).
+
+### y1-add-20 (Add up to 20)
+- Confusing: "Tap a number. Hop on." with two tools one after the other; the "Make 18" question sat inside "What do you think?" and "Tell the duck" had no meaning.
+- Done: each tool has its instruction before it; Pip's step says "Press Hop on 5 times" and the numbers to say; "Make 18" is its own step; the questions say "count on", not "hop", where no number line is shown.
+- Left: the part-whole tool always makes 18, so the "Make 18" question cannot be got wrong (the checker accepts any press).
+
+### y1-sub-20 (Take away up to 20)
+- Confusing: "Tap the frame" did not say what a tap does; the claim "Take away makes a number less." was a statement.
+- Done: "Tap a square. A counter comes off", "Press Hop back"; the first claim is now "Does take away always make a number less?"; the find-every-pair step says what to press.
+- Left: none.
+
+### y1-bonds-5, y1-bonds-10, y1-bonds-20 (Bonds to 5, 10 and 20)
+- Confusing: "Move one to a part" did not name a button; "What do you see?" on the frame step; the bonds-20 hop question and number-line play said "hop on to 20" from 0 (20 presses).
+- Done: buttons named; the frame step asks to count the counters and the empty squares; bonds-20 starts the number line play at 12 and the hop question at 14; the "Find every one" step is its own step before the claim.
+- Left: the ten-frame question in bonds-10 starts with 3 counters already on the frame, so a child may think the frame is the answer; the tool cannot hide its start (tool finding).
+
+### y1-add-sub-language (+, − and =)
+- Confusing: the Look step asked "What do you see?"; "Add one. Take one away." said nothing about which side.
+- Done: "Find the +. Find the −."; the balance instruction names Left side and Right side; the claim is "Is it true? Both sides of = are the same."
+- Left: none.
+
+### y1-add-sub-problems (Add or take away in a problem)
+- Confusing: the claim "Dot gives. You take away." was not a statement that could be true or false; the Look step gave no story answer to think about.
+- Done: the claim is now "Dot gives. Do you always take away?" with Dot (take away) and Pip (add) as the two examples; the Look step says Pip has fewer cakes so you take away.
+- Left: the play step's counters tool starts with none on the mat, so "tap 2 on the mat to put back" is only possible after the first taps.
