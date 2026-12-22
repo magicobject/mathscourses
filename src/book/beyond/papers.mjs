@@ -74,6 +74,17 @@ export const PAPERS = [
     placeholder: true,
   },
   {
+    id: 'guided-reasoning-paper',
+    title: 'Habits, fluency and logic: a full guided paper',
+    kind: 'guided',
+    style: 'mc',
+    minutes: 75,
+    questions: 20,
+    parts: [1, 2, 3],
+    needs: ['habit-exam-craft', 'gym-inequalities', 'gym-sketching', 'logic-quantifiers', 'logic-judging-proofs', 'logic-ordering-proofs', 'tmua-multiple-choice'],
+    summary: 'Twenty multiple-choice questions on the habits, the fluency gym and logic, getting harder as you go. Every question has clues that send you back to the part of the course that teaches the idea.',
+  },
+  {
     // Six questions where a real long-question paper has twelve (three hours, best six count: docs/step-tmua-syllabus.md),
     // so reading and choosing is still practised. "Best four in two hours" is this course's suggestion, at the real pace
     // of 30 minutes a question, not a claim about any real paper. A-level content plus what this course teaches.
