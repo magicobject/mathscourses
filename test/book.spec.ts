@@ -2094,3 +2094,37 @@ test.describe('question figures keep their labels apart', () => {
     expect(overlaps).toEqual([]);
   });
 });
+
+test.describe('Clue C help (docs/clue-c-plan.md, step 3)', () => {
+  test('a question can set its own prompts with data-talk', async ({ page }) => {
+    await page.route('**/courses/gcse/solving-equations.html', async (route) => {
+      const response = await route.fetch();
+      const body = (await response.text()).replace('<div class="q"', '<div class="q" data-talk="Say the equation in words;What undoes adding?;Which side has the unknown?"');
+      await route.fulfill({ response, body });
+    });
+    await page.goto('/courses/gcse/solving-equations.html');
+    const q = page.locator('.q').first();
+    const help = q.locator('.btn-stuck');
+    while (!(await q.locator('.duck-rung').isVisible())) await help.click();
+    await expect(q.locator('.duck-rung .duck-prompt')).toHaveText(['Say the equation in words', 'What undoes adding?', 'Which side has the unknown?']);
+  });
+
+  test('a choose-one question swaps its last prompt for ruling choices out', async ({ page }) => {
+    await page.goto('/courses/gcse/algebraic-fractions.html');
+    const q = page.locator('.q').nth(7); // a choose-one question with two or more clues
+    const help = q.locator('.btn-stuck');
+    while (!(await q.locator('.duck-rung').isVisible())) await help.click();
+    await expect(q.locator('.duck-rung .duck-prompt').last()).toHaveText('Which choices can I rule out, and why?');
+  });
+
+  test('a GCSE clue links back to the worked example above it and has the listener fold-out', async ({ page }) => {
+    await page.goto('/courses/gcse/solving-equations.html');
+    // The first question that comes after a worked example and has two or more clues (so it ends with Clue C).
+    const q = page.locator('.worked').first().locator('xpath=following::div[contains(@class,"q-live")][.//button[contains(@class,"btn-stuck")]]').first();
+    const help = q.locator('.btn-stuck');
+    for (let i = 0; i < 3 && !(await q.locator('.duck-rung').isVisible()); i += 1) await help.click();
+    await q.getByRole('link', { name: 'Look back at the worked example' }).click();
+    await expect(page.locator('.worked:focus')).toHaveCount(1);
+    await expect(q.getByText('If you are the one listening')).toBeVisible();
+  });
+});

@@ -282,12 +282,15 @@ html.read-easy .rungs li::before,html.read-easy .q .ladder li::before{position:s
 .duck-body-text{flex:1;min-width:0;}
 .duck-body-text p{color:var(--ink);margin-bottom:.5em;}
 .duck-prompts{margin:.2em 0 .8em;color:var(--ink);}
-.duck-body-text .duck-prompt{position:relative;margin:0 0 .25em;padding-left:1.3em;}
-.duck-body-text .duck-prompt::before{content:"\2022";position:absolute;left:.35em;}
+.duck-body-text .duck-prompt,.duck-body-text .duck-listener-q{position:relative;margin:0 0 .25em;padding-left:1.3em;}
+.duck-body-text .duck-prompt::before,.duck-body-text .duck-listener-q::before{content:"\2022";position:absolute;left:.35em;}
 .duck-text{width:100%;font:inherit;padding:10px 12px;border:2px solid var(--navy-mid);border-radius:8px;background:var(--white);color:var(--ink);resize:vertical;}
 .duck-note{font-size:.88rem;}
 /* Room between "Type it here" (or its open box) and the button that follows it. */
 .duck-typed{margin:0 0 1.1rem;}
+/* "Look back": ink on the clue box (14.55 light, 12.97 dark, as the clue's own text), underlined so it reads as a link, with a 44px target. */
+.duck-body-text a.duck-lookback{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px;}
+.duck-listener p{margin-bottom:.5em;}
 .duck-try-again{margin-top:1.1rem;}
 .duck-typed + .duck-try-again{margin-top:0;}
 

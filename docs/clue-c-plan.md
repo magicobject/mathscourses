@@ -15,6 +15,11 @@ Nothing typed is ever stored or sent. The prompts are paragraphs, not list items
 ## Done (Step 1, PR 477)
 A gap before the button; the button reads "I'm ready to try again"; it clears the answer but keeps the clues open.
 
+## Done (Step 3, KS2 and up)
+- A "Look back at the worked example" link to the nearest full worked example above the question (none if there isn't one, such as warm-up questions); it moves focus there.
+- An "If you are the one listening" fold-out: don't give the answer; let them talk; four questions to ask.
+- Prompts that fit the question: `data-talk="a;b;c"` on a question overrides them; a choose-one question swaps its last prompt for "Which choices can I rule out, and why?".
+- The separate "Try a simpler one" clue was dropped: the worked example is the simpler one, and a per-topic simpler question would be new authored content for every topic. Raise it again if the worked-example link is not enough.
+
 ## Still to do
-- **Step 3, more real help:** a "For the listener" fold-out (don't give the answer; ask these questions); prompts that fit the question type (`data-talk` override); a "Look back" link to the worked example or section; a "Try a simpler one" clue.
 - **Step 4:** match the wording to `docs/explain-it-plan.md`.

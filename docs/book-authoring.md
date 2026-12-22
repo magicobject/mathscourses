@@ -76,6 +76,7 @@ Every question is a `<div class="q" ...>` (exactly that start; the build numbers
 - `<ul class="wrong">`: a specific message for a specific wrong answer. **Write the message for the mistake that produces that number**, not "wrong". Aim for the two or three most common slips.
 - Multiple choice: `data-type="mc"` with `<ul class="options">`; mark the right one `data-correct`; give each wrong one a `data-why`.
 - Hints (`ladder`) go from "what is it asking" to "first step" to "next step". The script adds a final "ask a person" rung itself.
+- The script also adds Clue C, "talk it through" (`docs/clue-c-plan.md`), worded for the book's level. It names the nearest worked example above the question in a "Look back" link, has a fold-out for whoever is listening, and uses the level's three or four prompts (a choose-one question swaps its last prompt for "Which choices can I rule out, and why?"). Where a question needs its own prompts, put `data-talk="First prompt;Second prompt;Third prompt"` on the `.q` (up to five, no answers in them).
 - Without JavaScript the hints and solutions simply show in full (which is also what the print edition uses).
 - Decimal answers: say "to 1 decimal place" in the question and give the rounded value in `data-answers`.
 
