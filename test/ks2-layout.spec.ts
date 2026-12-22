@@ -210,3 +210,60 @@ for (const scheme of ['dark', 'light'] as const) {
     });
   }
 }
+
+// Bar models: a box is as long as its number says, compared with every other box in the same picture, not only its own row.
+const WITH_BAR_MODEL = LIVE.filter((id) => sourceOf(id).includes('data-manip="bar-model"'));
+// The line between two boxes is 2px, so a part too small to see still takes that much.
+const BAR_TOLERANCE_PX = 3;
+
+for (const id of WITH_BAR_MODEL) {
+  test(`${id}: bar models are drawn to scale and every label can be read, at ${PHONE}px and ${DESKTOP}px`, async ({ page }) => {
+    for (const width of [PHONE, DESKTOP]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(`/courses/ks2/${id}.html`);
+      const problems = await page.locator('.manip[data-manip="bar-model"]').evaluateAll((boxes, tolerancePx) => boxes.flatMap((box, pictureIndex) => {
+        const rows = (box as HTMLElement).dataset.bars!.split('|').map((row) => row.split(',').map((part) => Number(part.split(':')[1])));
+        const longestTotal = Math.max(...rows.map((row) => row.reduce((sum, value) => sum + value, 0)));
+        const picture = box.querySelector('.bm')!.getBoundingClientRect();
+        const drawnRows = [...box.querySelectorAll('.bm-row')];
+        const frame = getComputedStyle(box);
+        const room = box.clientWidth - parseFloat(frame.paddingLeft) - parseFloat(frame.paddingRight);
+        const found: string[] = [];
+        if (picture.width > room + 0.5) found.push(`picture ${pictureIndex + 1}: ${picture.width.toFixed(1)}px wide in a ${room.toFixed(1)}px box`);
+        rows.forEach((row, rowIndex) => {
+          const parts = [...drawnRows[rowIndex].querySelectorAll('.bm-part')];
+          const note = drawnRows[rowIndex].nextElementSibling;
+          const noteText = note?.matches('.bm-note') ? note.textContent! : '';
+          row.forEach((value, partIndex) => {
+            const part = parts[partIndex];
+            const where = `picture ${pictureIndex + 1}, row ${rowIndex + 1}, "${part.textContent}"`;
+            const drawn = part.getBoundingClientRect();
+            const expected = (value / longestTotal) * picture.width;
+            if (Math.abs(drawn.width - expected) > tolerancePx) found.push(`${where}: ${drawn.width.toFixed(1)}px long, should be ${expected.toFixed(1)}px`);
+            if (drawn.right > picture.right + 0.5) found.push(`${where}: sticks out of the picture`);
+            const words = document.createRange();
+            words.selectNodeContents(part);
+            const wordsBox = words.getBoundingClientRect();
+            const isInside = wordsBox.left >= drawn.left && wordsBox.right <= drawn.right;
+            const isWritten = getComputedStyle(part.firstElementChild ?? part).visibility === 'visible' ? isInside : noteText.includes(part.textContent!);
+            if (!isWritten) found.push(`${where}: the label does not fit`);
+          });
+        });
+        return found;
+      }), BAR_TOLERANCE_PX);
+      expect(problems, `${width}px`).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth), `${width}px: the page never scrolls sideways`).toBeLessThanOrEqual(width);
+    }
+  });
+}
+
+test('a bar model part too thin for its label has the label written under the bar, and back inside when there is room', async ({ page }) => {
+  await page.setViewportSize({ width: PHONE, height: 900 });
+  await page.goto('/courses/ks2/y4-equivalent.html');
+  const notes = page.locator('.manip[data-manip="bar-model"]').first().locator('.bm-note');
+  await expect(notes).toHaveText(['Each thin part: 1/8']);
+  await page.setViewportSize({ width: DESKTOP, height: 900 });
+  await expect(notes).toHaveCount(0);
+  await page.goto('/courses/ks2/y4-place-value.html');
+  await expect(page.locator('.bm-note')).toHaveText(['Thin parts, left to right: 200, 30, 7']);
+});
