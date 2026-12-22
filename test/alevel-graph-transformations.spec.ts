@@ -158,7 +158,7 @@ const CHECKS: Check[] = [
   // flip it
   { find: 'form y=(x-a)^2+b', answer: '(x-2)^2-3', fn: parabF, slips: [{ value: '(x+2)^2-3', fn: (x) => (x + 2) ** 2 - 3, says: /copied the sign/ }, { value: '(x-2)^2+3', fn: (x) => (x - 2) ** 2 + 3, says: /below the x-axis/ }] },
   { find: 'in the form y=frac(a, x+b)+c', answer: '8/(x-2)-1', fn: recipF, slips: [{ value: '-8/(x-2)-1', fn: (x) => -8 / (x - 2) - 1, says: /does not fit/ }, { value: '8/(x+2)-1', fn: (x) => 8 / (x + 2) - 1, says: /bracket must be 0 when x=2/ }] },
-  { find: 'y=a*sin(x)+c. Find a and c', answer: `${trigA},${trigC}`, slips: [{ value: `${trigC},${trigA}`, says: /gave c first/ }, { value: '5,1', says: /highest and lowest values/ }] },
+  { find: 'y=a sin(x)+c. Find a and c', answer: `${trigA},${trigC}`, slips: [{ value: `${trigC},${trigA}`, says: /gave c first/ }, { value: '5,1', says: /highest and lowest values/ }] },
   { find: 'f(x+k)', answer: String(solve((k) => 4 - k - 1)[0]), slips: [{ value: String(-(4 - 1)), says: /3 to the right/ }, { value: String(4 + 1), says: /added the two numbers/ }] },
   // mixed review
   { find: 'The new graph passes through the point (k, 16)', answer: String(solve((x) => 2 ** -x - 16)[0]), slips: [{ value: String(solve((x) => 2 ** x - 16)[0]), says: /changes the sign of the x-coordinate/ }] },
@@ -682,7 +682,7 @@ test('the page states the conditions on a and b, and the reflection facts are wo
   const text = plain(SOURCE);
   expect(text).toContain('a negative a also reflects the graph in the x-axis');
   expect(text).toContain('a negative a also reflects the graph in the y-axis');
-  expect(text).toContain('For a positive a, y=a*sin(x) has amplitude a.');
+  expect(text).toContain('For a positive a, y=a sin(x) has amplitude a.');
   expect(text).toContain('For a positive k, y=sin(kx) has period');
   expect(text).toContain('if b=0 the y-axis is the asymptote');
   expect(text).toContain('If c=0 there is no x-intercept.');

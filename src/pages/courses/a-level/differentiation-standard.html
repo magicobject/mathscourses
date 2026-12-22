@@ -90,7 +90,7 @@
         <li>Do not use the power rule here. {m:frac(d, dx)(x^n)=nx^(n-1)} needs the variable in the base and a fixed power.</li>
       </ul>
     </div>
-    <p>Sometimes you must rewrite a function before you differentiate it. The laws of indices turn {m:e^(x+3)} into {m:e^3*e^x}, where {m:e^3} is a fixed number. A fixed multiplier stays, so the derivative of {m:e^(x+3)} is {m:e^3*e^x}, which is {m:e^(x+3)} again.</p>
+    <p>Sometimes you must rewrite a function before you differentiate it. The laws of indices turn {m:e^(x+3)} into {m:e^3 e^x}, where {m:e^3} is a fixed number. A fixed multiplier stays, so the derivative of {m:e^(x+3)} is {m:e^3 e^x}, which is {m:e^(x+3)} again.</p>
     <div class="worked">
       <h3>Worked example: a multiple of {m:e^(kx)}</h3>
       <p>Differentiate {m:y=5e^(3x)}.</p>
@@ -117,7 +117,7 @@
       <ol class="steps">
         <li>The variable is in both powers. Add the powers: {m:e^(2x)e^x=e^(3x)}.</li>
         <li>Now differentiate {m:e^(3x)} with {m:k=3}: {m:frac(dy, dx)=3e^(3x)}.</li>
-        <li>Check the rewriting at {m:x=1}: {m:e^2*e^1=e^3}, which is {m:e^(3*1)}.</li>
+        <li>Check the rewriting at {m:x=1}: {m:e^2 e^1=e^3}, which is {m:e^(3*1)}.</li>
       </ol>
       <!-- No figure: the working is a change of form, then one differentiation. -->
     </div>
@@ -193,8 +193,8 @@
     <div class="key">
       <p><b>Key idea:</b> differentiating {m:a^(kx)}. <b>[Rebuild]</b></p>
       <ul class="tick">
-        <li>For {m:a>0} with {m:a != 1}, and any constant k: {m:frac(d, dx)(a^(kx))=k*ln aa^(kx)}. You can rebuild it from the rule for {m:e^(kx)}, as above. If your board is Edexcel, learn it as well: its specification expects you to know it.</li>
-        <li>In particular {m:frac(d, dx)(a^x)=a^x*ln a}. The derivative is the function itself, times the number {m:ln a}.</li>
+        <li>For {m:a>0} with {m:a != 1}, and any constant k: {m:frac(d, dx)(a^(kx))=k ln aa^(kx)}. You can rebuild it from the rule for {m:e^(kx)}, as above. If your board is Edexcel, learn it as well: its specification expects you to know it.</li>
+        <li>In particular {m:frac(d, dx)(a^x)=a^x ln a}. The derivative is the function itself, times the number {m:ln a}.</li>
         <li>At {m:x=0} the curve {m:y=a^x} has height 1 and gradient {m:ln a}. That gradient is exactly 1 only when {m:a=e}.</li>
         <li>{m:ln a} is a number. Use the {m:ln} key on your calculator, not the {m:log} key, which is the logarithm to base 10.</li>
         <li>Do not use the power rule. {m:frac(d, dx)(2^x)} is not {m:x*2^(x-1)}.</li>
@@ -215,7 +215,7 @@
       <p>Differentiate {m:y=5^(3x)}.</p>
       <ol class="steps">
         <li>Here {m:a=5} and {m:k=3}.</li>
-        <li>The derivative is {m:k*ln aa^(kx)=3 ln 5*5^(3x)}.</li>
+        <li>The derivative is {m:k ln aa^(kx)=3 ln 5*5^(3x)}.</li>
         <li>So {m:frac(dy, dx)=3 ln 5*5^(3x)}. Leave {m:ln 5} in the answer for an exact value, or use 1.609 for a decimal.</li>
       </ol>
       <!-- No figure: this is a one-line differentiation. -->
@@ -767,7 +767,7 @@
       </table>
       <ul class="tick">
         <li>Differentiate each term on its own. A constant multiplier stays. A constant term gives 0.</li>
-        <li>Use the laws of indices and of logarithms first when they simplify a term, as in {m:e^(x+3)=e^3*e^x} and {m:ln(5x)=ln 5+ln x}.</li>
+        <li>Use the laws of indices and of logarithms first when they simplify a term, as in {m:e^(x+3)=e^3 e^x} and {m:ln(5x)=ln 5+ln x}.</li>
         <li>To find where the gradient is a given number, set the gradient function equal to it and solve. A point where the gradient is 0 is a {term:stationary-point}.</li>
       </ul>
     </div>
@@ -837,7 +837,7 @@
     </div>
     <div class="q" data-answers="2e^(2x)+5e^x;5e^x+2e^(2x);2e^(2x)+5e^(x);5e^(x)+2e^(2x)" data-mode="exact">
       <p class="qtext">Expand the bracket, then differentiate {m:y=e^x(e^x+5)}. Type it like 5e^(3x)+2e^x.</p>
-      <ol class="ladder"><li>Multiply out the bracket first, using {m:e^x*e^x=e^(2x)}.</li><li>Then differentiate each term.</li></ol>
+      <ol class="ladder"><li>Multiply out the bracket first, using {m:e^x e^x=e^(2x)}.</li><li>Then differentiate each term.</li></ol>
       <ul class="wrong"><li data-if="e^(2x)+5e^x">You left out the factor k = 2 for {m:e^(2x)}. Its derivative is {m:2e^(2x)}.</li><li data-if="2e^(2x)+5">The derivative of {m:5e^x} is {m:5e^x}. It does not change, so the answer keeps its {m:e^x}.</li></ul>
       <div class="solution"><p>{m:e^x(e^x+5)=e^(2x)+5e^x}. So {m:frac(dy, dx)=2e^(2x)+5e^x}.</p></div>
     </div>
@@ -1194,7 +1194,7 @@
     </ul>
     <p class="muted">Come back in a week and tick again, without looking.</p>
     <h2>Where this goes next</h2>
-    <p>In Chain, product, quotient and inverse rules you will differentiate functions built from these pieces, such as {m:e^(x^2)} or {m:x*sin(x)}. In Newton-Raphson iteration, the derivative of a function tells you how to home in on a root. In Further Pure and at university, the pattern {m:frac(d, dx)(e^x)=e^x} leads to power series: {m:e^x=1+x+frac(x^2, 2)+"..."}, and the cycle of sine, cosine, minus sine, minus cosine as you differentiate leads to the Maclaurin series of sine and cosine. Put together with complex numbers, it explains why {m:e^(i x)=cos(x)+i sin(x)}.</p>
+    <p>In Chain, product, quotient and inverse rules you will differentiate functions built from these pieces, such as {m:e^(x^2)} or {m:x sin(x)}. In Newton-Raphson iteration, the derivative of a function tells you how to home in on a root. In Further Pure and at university, the pattern {m:frac(d, dx)(e^x)=e^x} leads to power series: {m:e^x=1+x+frac(x^2, 2)+"..."}, and the cycle of sine, cosine, minus sine, minus cosine as you differentiate leads to the Maclaurin series of sine and cosine. Put together with complex numbers, it explains why {m:e^(i x)=cos(x)+i sin(x)}.</p>
     <p class="practise-it">Practise it with <a href="mixed-trig-calculus.html">Mixed problems: trigonometry and calculus</a> and <a href="mixed-exp-calculus.html">Mixed problems: exponentials and calculus</a>.</p>
     {know-more}
     {unlocks}
