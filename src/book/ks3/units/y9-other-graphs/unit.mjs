@@ -3,7 +3,7 @@ export const UNIT = {
   year: 9,
   strand: "a",
   title: "Other graphs",
-  covers: "recognise and read piece-wise, exponential and reciprocal graphs from given graphs; solve contextual problems from them",
+  covers: "core: recognise and read piece-wise and reciprocal graphs from given graphs; solve contextual problems from them; [optional, GCSE topic] exponential graphs",
   blurb: "Reciprocal, exponential and piece-wise graphs",
   needs: ["y8-real-graphs","y9-quadratic-graphs"],
   leadsTo: ["functions-graphs"],
