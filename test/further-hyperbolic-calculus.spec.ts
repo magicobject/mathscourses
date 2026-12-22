@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { reloadFresh } from './support/reload-fresh';
 
 // The Further Pure "Calculus of hyperbolic functions" page in a real browser: typed answers are marked as the page promises (any
 // equal fraction, any spelling of a derivative), the author's own message shows for a common slip, a multiple-choice option (picked
@@ -45,7 +46,7 @@ test.describe('the Calculus of hyperbolic functions page marks answers as it pro
     for (const typed of ['3/cosh^2(3x)', '3sech^2(3x)', '3/(cosh(3x))^2']) {
       await answer(page, q, typed);
       await expect(q, typed).toHaveClass(/q-correct/);
-      await page.reload();
+      await reloadFresh(page);
     }
   });
 
@@ -58,7 +59,7 @@ test.describe('the Calculus of hyperbolic functions page marks answers as it pro
     for (const typed of ['8/3', '16/6', '2 2/3']) {
       await answer(page, q, typed);
       await expect(q, typed).toHaveClass(/q-correct/);
-      await page.reload();
+      await reloadFresh(page);
     }
   });
 

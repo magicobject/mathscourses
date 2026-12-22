@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Locator, Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { reloadFresh } from './support/reload-fresh';
 
 // The Further Pure "Invariant points and lines" page in a real browser: typed numbers, lists of gradients and grids are marked
 // as the page promises, the author's own messages show for the common slips, a multiple-choice option explains itself, a
@@ -46,7 +47,7 @@ test.describe('the Invariant points and lines page marks answers as it promises'
       await q.getByLabel('Your answer').fill(typed);
       await q.getByRole('button', { name: 'Check' }).click();
       await expect(q, typed).toHaveClass(/q-correct/);
-      await page.reload();
+      await reloadFresh(page);
     }
   });
 
@@ -63,7 +64,7 @@ test.describe('the Invariant points and lines page marks answers as it promises'
       await q.getByLabel('Your answer').fill(typed);
       await q.getByRole('button', { name: 'Check' }).click();
       await expect(q, typed).toHaveClass(/q-correct/);
-      await page.reload();
+      await reloadFresh(page);
     }
   });
 

@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { reloadFresh } from './support/reload-fresh';
 
 // The Further Pure "Improper integrals and mean value" page in a real browser: typed fractions, whole numbers and decimals are
 // marked as the page promises (any equal form), the author's own messages show for the common slips, two figures are drawn from
@@ -50,7 +51,7 @@ test.describe('the Improper integrals page marks answers as it promises', () => 
     for (const typed of ['59/20', '118/40']) {
       await answer(page, q, typed);
       await expect(q, typed).toHaveClass(/q-correct/);
-      await page.reload();
+      await reloadFresh(page);
     }
   });
 

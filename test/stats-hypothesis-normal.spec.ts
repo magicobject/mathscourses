@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { reloadFresh } from './support/reload-fresh';
 
 // The Statistics "Testing a normal mean" page in a real browser: typed answers are marked as the page promises (a
 // p-value from the calculator or from a table is right, one rounded differently is not; a two-tailed critical region is
@@ -43,7 +44,7 @@ test.describe('the normal mean testing page marks answers as it promises', () =>
     await expect(await answer(page, P_VALUE, '0.074')).not.toHaveClass(/q-correct/);
     await expect(await answer(page, P_VALUE, '0.07448')).not.toHaveClass(/q-correct/);
     await expect(await answer(page, P_VALUE, '0.0749')).toHaveClass(/q-correct/);
-    await page.reload();
+    await reloadFresh(page);
     await expect(await answer(page, P_VALUE, '0.0745')).toHaveClass(/q-correct/);
   });
 

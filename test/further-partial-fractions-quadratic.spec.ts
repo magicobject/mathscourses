@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { reloadFresh } from './support/reload-fresh';
 
 // The Further Pure "Partial fractions with a quadratic factor" page in a real browser: typed whole numbers, fractions and
 // decimals are marked as the page promises, the author's own messages show for the common slips, a multiple-choice option
@@ -42,7 +43,7 @@ test.describe('the Partial fractions with a quadratic factor page marks answers 
     for (const typed of ['9/5', '18/10', '1.8']) {
       await answer(page, q, typed);
       await expect(q, typed).toHaveClass(/q-correct/);
-      await page.reload();
+      await reloadFresh(page);
     }
   });
 

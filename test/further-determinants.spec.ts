@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Locator, Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { reloadFresh } from './support/reload-fresh';
 
 // The Further Pure "Determinants" page in a real browser: typed numbers, lists of values and grids are marked as the page
 // promises, the author's own messages show for the common slips, a multiple-choice option explains itself, a written answer
@@ -73,7 +74,7 @@ test.describe('the Determinants page marks answers as it promises', () => {
       await q.getByLabel('Your answer').fill(typedAnswer);
       await q.getByRole('button', { name: 'Check' }).click();
       await expect(q, typedAnswer).toHaveClass(/q-correct/);
-      await page.reload();
+      await reloadFresh(page);
     }
   });
 

@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { reloadFresh } from './support/reload-fresh';
 
 // The Further Pure "Second-order equations: the auxiliary equation" page in a real browser: typed answers are marked as the page
 // promises (any equal number, any accepted way of writing a solution), the author's own message shows for a common slip, the four
@@ -43,7 +44,7 @@ test.describe('the Second-order equations page marks answers as it promises', ()
     for (const typed of ['(3+x)e^(2x)', 'e^(2x)(3+x)', '(x+3)e^(2x)']) {
       await answer(page, q, typed);
       await expect(q, typed).toHaveClass(/q-correct/);
-      await page.reload();
+      await reloadFresh(page);
     }
     await answer(page, q, '(3+13x)e^(2x)');
     await expect(q).not.toHaveClass(/q-correct/);
@@ -58,7 +59,7 @@ test.describe('the Second-order equations page marks answers as it promises', ()
     for (const typed of ['-1/2', '-2/4', '-0.5']) {
       await answer(page, q, typed);
       await expect(q, typed).toHaveClass(/q-correct/);
-      await page.reload();
+      await reloadFresh(page);
     }
   });
 

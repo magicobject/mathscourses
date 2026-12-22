@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { reloadFresh } from './support/reload-fresh';
 
 // The Further Pure "Reduction formulae" page in a real browser: typed answers are marked as the page promises (any equal number, any
 // accepted way of writing a particular integral), the author's own message shows for a common slip, a multiple-choice option (picked by
@@ -44,7 +45,7 @@ test.describe('the Reduction formulae page marks answers as it promises', () => 
     for (const typed of ['9e-24', '-24+9e']) {
       await answer(page, q, typed);
       await expect(q, typed).toHaveClass(/q-correct/);
-      await page.reload();
+      await reloadFresh(page);
     }
   });
 
@@ -57,7 +58,7 @@ test.describe('the Reduction formulae page marks answers as it promises', () => 
     for (const typed of ['16/35', '32/70', '0.457142857']) {
       await answer(page, q, typed);
       await expect(q, typed).toHaveClass(/q-correct/);
-      await page.reload();
+      await reloadFresh(page);
     }
   });
 

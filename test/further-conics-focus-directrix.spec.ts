@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { reloadFresh } from './support/reload-fresh';
 
 // The Further Pure "Focus, directrix and eccentricity" page in a real browser: typed answers are marked as the page promises (any equal
 // number, any accepted way of writing a fraction), the author's own message shows for a common slip, a multiple-choice option (picked
@@ -43,7 +44,7 @@ test.describe('the Focus, directrix and eccentricity page marks answers as it pr
     for (const typed of ['3/4', '6/8', '0.75']) {
       await answer(page, q, typed);
       await expect(q, typed).toHaveClass(/q-correct/);
-      await page.reload();
+      await reloadFresh(page);
     }
   });
 
@@ -56,7 +57,7 @@ test.describe('the Focus, directrix and eccentricity page marks answers as it pr
     for (const typed of ['12.5', '25/2']) {
       await answer(page, q, typed);
       await expect(q, typed).toHaveClass(/q-correct/);
-      await page.reload();
+      await reloadFresh(page);
     }
   });
 

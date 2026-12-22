@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Locator, Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { reloadFresh } from './support/reload-fresh';
 
 // The Further Pure "Matrices" page in a real browser: the grids mark answers as the page promises, the author's own messages show
 // for the common slips, the page is accessible in the states a student really sees (hints, wrong-answer messages, the recap,
@@ -60,13 +61,13 @@ test.describe('the Matrices page marks answers as it promises', () => {
     const q = page.locator('.q[data-answers^="2, 1/2 | -1, 3"]');
     await fillAndCheck(q, [['2', '1/2'], ['-1', '3']]);
     await expect(q).toHaveClass(/q-correct/);
-    await page.reload();
+    await reloadFresh(page);
     await fillAndCheck(q, [['2', '0.5'], ['-1', '3']]);
     await expect(q).toHaveClass(/q-correct/);
-    await page.reload();
+    await reloadFresh(page);
     await fillAndCheck(q, [['2', '2/4'], ['-1', '3']]);
     await expect(q).toHaveClass(/q-correct/);
-    await page.reload();
+    await reloadFresh(page);
     await fillAndCheck(q, [['2', '0.33'], ['-1', '3']]);
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.mx-cell.mx-wrong')).toHaveCount(1);

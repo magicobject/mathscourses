@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { reloadFresh } from './support/reload-fresh';
 
 // The Further Pure "Inverse hyperbolic functions" page in a real browser: typed answers are marked as the page promises (any equal
 // number, any spelling of an inverse function), the author's own message shows for a common slip, two figures are drawn from the
@@ -43,7 +44,7 @@ test.describe('the Inverse hyperbolic functions page marks answers as it promise
     for (const typed of ['4/3', '8/6', '1 1/3']) {
       await answer(page, q, typed);
       await expect(q, typed).toHaveClass(/q-correct/);
-      await page.reload();
+      await reloadFresh(page);
     }
   });
 
@@ -56,7 +57,7 @@ test.describe('the Inverse hyperbolic functions page marks answers as it promise
     for (const typed of ['sinh^-1(x)', 'sinh^(-1)(x)', 'arsinh(x)', 'arcsinh(x)', 'arsinh x']) {
       await answer(page, q, typed);
       await expect(q, typed).toHaveClass(/q-correct/);
-      await page.reload();
+      await reloadFresh(page);
     }
     await answer(page, q, '1/sinh(x)');
     await expect(q).not.toHaveClass(/q-correct/);

@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { reloadFresh } from './support/reload-fresh';
 
 // The Further Pure "Arc length and surface area of revolution" page in a real browser: typed answers are marked as the page promises
 // (any equal fraction, a decimal to 3 places), the author's own message shows for a common slip, a multiple-choice option (picked by
@@ -42,7 +43,7 @@ test.describe('the Arc length and surface area page marks answers as it promises
     for (const typed of ['38/3', '76/6', '114/9']) {
       await answer(page, q, typed);
       await expect(q, typed).toHaveClass(/q-correct/);
-      await page.reload();
+      await reloadFresh(page);
     }
   });
 

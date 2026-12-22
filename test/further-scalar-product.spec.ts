@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Locator, Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { reloadFresh } from './support/reload-fresh';
 
 // The Further Pure "The scalar product" page in a real browser: typed numbers, fractions, lists of values and columns of numbers
 // are marked as the page promises, the author's own messages show for the common slips (the acute angle for an obtuse one, a
@@ -94,7 +95,7 @@ test.describe('the Scalar product page marks answers as it promises', () => {
     for (const typedAnswer of ['-5, 5', '5 or -5']) {
       await typeAndCheck(q, typedAnswer);
       await expect(q, typedAnswer).toHaveClass(/q-correct/);
-      await page.reload();
+      await reloadFresh(page);
     }
   });
 

@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { reloadFresh } from './support/reload-fresh';
 
 // The Further Pure "Loci and regions" page in a real browser: a centre, a start, an angle and a gradient are marked as the page
 // promises, the author's own messages show for the common slips (the sign of the centre, the angle in the wrong quadrant, the
@@ -56,7 +57,7 @@ test.describe('the loci page marks answers as it promises', () => {
     for (const typed of ['2sqrt(5)', 'sqrt(20)']) {
       await answer(page, q, typed);
       await expect(q, typed).toHaveClass(/q-correct/);
-      await page.reload();
+      await reloadFresh(page);
     }
   });
 

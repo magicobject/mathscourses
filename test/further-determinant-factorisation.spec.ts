@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { reloadFresh } from './support/reload-fresh';
 
 // The Further Pure "Factorising determinants" page in a real browser: typed answers are marked as the page promises (any equal number,
 // a factorised answer in any order of its factors, two values in either order), the author's own message shows for a common slip, a
@@ -44,7 +45,7 @@ test.describe('the Factorising determinants page marks answers as it promises', 
     for (const typed of ['(x+10)(x-5)^2', '(x-5)^2(x+10)']) {
       await answer(page, q, typed);
       await expect(q, typed).toHaveClass(/q-correct/);
-      await page.reload();
+      await reloadFresh(page);
     }
   });
 
@@ -57,7 +58,7 @@ test.describe('the Factorising determinants page marks answers as it promises', 
     for (const typed of ['3, 9', '9, 3', '3 or 9', '9 or 3']) {
       await answer(page, q, typed);
       await expect(q, typed).toHaveClass(/q-correct/);
-      await page.reload();
+      await reloadFresh(page);
     }
   });
 

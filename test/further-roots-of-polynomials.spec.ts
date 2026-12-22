@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { reloadFresh } from './support/reload-fresh';
 
 // The Further Pure "Roots and coefficients" page in a real browser: typed numbers and fractions are marked as the page
 // promises, the author's own messages show for the common slips, a multiple-choice option explains itself, a written
@@ -35,7 +36,7 @@ test.describe('the Roots and coefficients page marks answers as it promises', ()
       await q.getByLabel('Your answer').fill(typed);
       await q.getByRole('button', { name: 'Check' }).click();
       await expect(q, typed).toHaveClass(/q-correct/);
-      await page.reload();
+      await reloadFresh(page);
     }
   });
 

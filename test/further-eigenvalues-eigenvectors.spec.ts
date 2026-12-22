@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Locator, Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { reloadFresh } from './support/reload-fresh';
 
 // The Further Pure "Eigenvalues and eigenvectors" page in a real browser: typed numbers are marked as the page promises, a list of
 // eigenvalues is right in either order, an eigenvector typed in the grid is right in any listed non-zero multiple, the author's own
@@ -62,7 +63,7 @@ test.describe('the Eigenvalues and eigenvectors page marks answers as it promise
     for (const typed of ['1, 5', '5, 1', '1 or 5', '5 or 1']) {
       await answer(page, q, typed);
       await expect(q, typed).toHaveClass(/q-correct/);
-      await page.reload();
+      await reloadFresh(page);
     }
   });
 
@@ -75,7 +76,7 @@ test.describe('the Eigenvalues and eigenvectors page marks answers as it promise
     for (const entries of [['3', '-1'], ['-6', '2'], ['9', '-3'], ['3/2', '-1/2']]) {
       await fillColumn(q, entries);
       await expect(q, entries.join(',')).toHaveClass(/q-correct/);
-      await page.reload();
+      await reloadFresh(page);
     }
     await fillColumn(q, ['0', '0']);
     await expect(q).not.toHaveClass(/q-correct/);
@@ -286,7 +287,7 @@ test.describe('the Eigenvalues and eigenvectors grid accepts an exactly equal de
     await fillColumn(q, ['1', '0.5']);
     await expect(q).toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).not.toContainText('different form');
-    await page.reload();
+    await reloadFresh(page);
     await fillColumn(page.locator(HALF_MULTIPLE_QUESTION), ['1', '2/4']);
     await expect(page.locator(HALF_MULTIPLE_QUESTION)).toHaveClass(/q-correct/);
   });

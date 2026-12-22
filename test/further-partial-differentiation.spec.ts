@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { reloadFresh } from './support/reload-fresh';
 
 // The Further Pure "Surfaces and partial differentiation" page in a real browser: typed answers are marked as the page promises (any equal fraction), the author's own
 // message shows for a common slip, a multiple-choice option (picked by its written letter, because the on-screen order is shuffled)
@@ -43,7 +44,7 @@ test.describe('the Surfaces and partial differentiation page marks answers as it
     for (const typed of ['-1/8', '-2/16']) {
       await answer(page, q, typed);
       await expect(q, typed).toHaveClass(/q-correct/);
-      await page.reload();
+      await reloadFresh(page);
     }
   });
 

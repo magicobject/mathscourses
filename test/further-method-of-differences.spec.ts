@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { reloadFresh } from './support/reload-fresh';
 
 // The Further Pure "Method of differences" page in a real browser: typed fractions and whole numbers are marked as the page
 // promises (any equal form), the author's own messages show for the common slips, a figure is drawn from the partial sums,
@@ -49,7 +50,7 @@ test.describe('the Method of differences page marks answers as it promises', () 
     for (const typed of ['19/20', '38/40', '0.95']) {
       await answer(page, q, typed);
       await expect(q, typed).toHaveClass(/q-correct/);
-      await page.reload();
+      await reloadFresh(page);
     }
   });
 

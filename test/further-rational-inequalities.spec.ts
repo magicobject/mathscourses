@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { reloadFresh } from './support/reload-fresh';
 
 // The Further Pure "Further inequalities" page in a real browser: typed answers are marked as the page promises (any accepted way of
 // writing a solution set, any equal number), the author's own message shows for a common slip, a multiple-choice option (picked by its
@@ -44,7 +45,7 @@ test.describe('the Further inequalities page marks answers as it promises', () =
     for (const typed of ['1<x<3 or x>6', 'x>6 or 1<x<3']) {
       await answer(page, q, typed);
       await expect(q, typed).toHaveClass(/q-correct/);
-      await page.reload();
+      await reloadFresh(page);
     }
   });
 

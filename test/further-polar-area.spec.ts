@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Locator, Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { reloadFresh } from './support/reload-fresh';
 
 // The Further Pure "Area in polar coordinates" page in a real browser: typed answers are marked as the page promises
 // (any equal form of a fraction or decimal), the author's own message shows for a common slip, a figure is drawn from the
@@ -42,7 +43,7 @@ test.describe('the Area in polar coordinates page marks answers as it promises',
     for (const typed of ['5.168', '5.1680']) {
       await answer(question, typed);
       await expect(question, typed).toHaveClass(/q-correct/);
-      await page.reload();
+      await reloadFresh(page);
     }
   });
 
@@ -55,7 +56,7 @@ test.describe('the Area in polar coordinates page marks answers as it promises',
     for (const typed of ['27/2', '13.5']) {
       await answer(question, typed);
       await expect(question, typed).toHaveClass(/q-correct/);
-      await page.reload();
+      await reloadFresh(page);
     }
   });
 

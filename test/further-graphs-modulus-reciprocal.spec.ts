@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { reloadFresh } from './support/reload-fresh';
 
 // The Further Pure "Graphs of modulus and reciprocal functions" page in a real browser: typed answers are marked as the page promises
 // (any accepted way of writing a solution set, any equal number), the author's own message shows for a common slip, a multiple-choice
@@ -54,7 +55,7 @@ test.describe('the Graphs of modulus and reciprocal functions page marks answers
     for (const typed of ['-4<x<-2 or 2<x<4', '2<x<4 or -4<x<-2']) {
       await answer(page, q, typed);
       await expect(q, typed).toHaveClass(/q-correct/);
-      await page.reload();
+      await reloadFresh(page);
     }
   });
 

@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { reloadFresh } from './support/reload-fresh';
 
 // The Further Pure "nth roots and roots of unity" page in a real browser: modulus-and-argument answers are marked as the
 // page promises, a list of roots is accepted in any order, the author's own messages show for common slips, a figure
@@ -38,7 +39,7 @@ test.describe('the roots page marks answers as it promises', () => {
     for (const typed of ['8e^(-i pi/2)', '(8, -pi/2)', '8(cos(-pi/2)+isin(-pi/2))']) {
       await answer(page, q, typed);
       await expect(q, typed).toHaveClass(/q-correct/);
-      await page.reload();
+      await reloadFresh(page);
     }
     await answer(page, q, '6e^(-i pi/2)');
     await expect(q).not.toHaveClass(/q-correct/);
