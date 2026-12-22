@@ -5,8 +5,8 @@
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-// U+202F, the narrow no-break space (the SI thin space that never breaks). Not &nbsp;: the Listen text treats the groups of a number joined
-// by U+202F as one number, but keeps the old reading of a hand-written {nb:...} space (U+00A0), whose recordings already exist.
+// U+202F, the narrow no-break space (the SI thin space that never breaks). The Listen text reads the groups of a number joined
+// by it, by a thin space (U+2009) or by a hand-written {nb:...} space (U+00A0) as one number (joinThousands in public/js/book-speech.mjs).
 const NO_BREAK_SPACE = '&#8239;';
 
 // 1 to 3 digits (no leading zero) then one to three " ddd" groups (up to 12 digits; a longer number is left to wrap, or it would run off a

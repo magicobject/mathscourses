@@ -5,6 +5,9 @@
 // A function's argument: a plain value or letter is said as it is; anything longer keeps its brackets.
 const bracketed = (arg) => (/^\s*[\w−-]+\s*$/.test(arg) ? arg.trim() : `(${arg.trim()})`);
 
+// Piper reads a bare "A" as the article "uh" and "ay" as "eye". "eigh" is the letter name, as in "hay" without the h.
+const LETTER_A = 'eigh';
+
 const PRONOUNCE = [
   [/\bBIDMAS\b/g, 'bid mass'],
   [/\bBODMAS\b/g, 'bod mass'],
@@ -57,6 +60,8 @@ const SYMBOLS = [
   [/(\d)\s*\|\s*(\d)/g, '$1 stem, $2 leaf'], // a stem-and-leaf key, "6 | 4"
   [/∪/g, ' union '],
   [/∩/g, ' intersection '],
+  // A letter a or A with a prime mark (U+2032) is notation, so the letter is named here; the words "a prime" keep the article (sayLetterA).
+  [/(?<![A-Za-z])[Aa]\u2032/g, `${LETTER_A} prime `],
   [/′/g, ' prime '],
   [/ξ/g, ' xi '],
   [/x10\^(-?)/g, (m, neg) => ` times ten to the power of ${neg ? 'minus ' : ''}`], // typed standard form, "3.2x10^5"
@@ -149,13 +154,19 @@ export function numberToWords(digits) {
   return words.join(', ');
 }
 
-// A number on its own, with thousands separators (4,872, or 10 000 with an ordinary or narrow no-break space; a plain no-break space from {nb:...} still splits the groups) and decimals: not part of a word or a label like x2 or T0.
-const NUMBER = /(?<![\w.,])(\d{1,3}(?:[, \u202f]\d{3})+|\d+)(?:\.(\d+))?(?!\d)(?!(?:st|nd|rd|th)\b)/g;
+// A number whose groups are kept together by a no-break, thin or narrow no-break space (U+00A0, U+2009, U+202F).
+const UNBROKEN_THOUSANDS = /(?<![\w.,])[1-9]\d{0,2}(?:[\u00a0\u2009\u202f]\d{3})+(?!\d)/g;
+
+/** "10 000" written with one of those spaces becomes "10000", so every later rule (money, ratios, units) sees one number. */
+const joinThousands = (text) => String(text).replace(UNBROKEN_THOUSANDS, (number) => number.replace(/\D/g, ''));
+
+// A number on its own, with thousands separators (4,872 or 10 000) and decimals: not part of a word or a label like x2 or T0.
+const NUMBER = /(?<![\w.,])(\d{1,3}(?:[, ]\d{3})+|\d+)(?:\.(\d+))?(?!\d)(?!(?:st|nd|rd|th)\b)/g;
 
 /** Every number in the text as words, so a voice never has to guess: "0.643" is "zero point six four three". */
 export function numbersToWords(text) {
-  return String(text).replace(NUMBER, (match, whole, decimals, offset, all) => {
-    const digits = whole.replace(/[, \u202f]/g, '');
+  return joinThousands(text).replace(NUMBER, (match, whole, decimals, offset, all) => {
+    const digits = whole.replace(/[, ]/g, '');
     const spoken = numberToWords(digits);
     const words = decimals ? `${spoken} point ${[...decimals].map((d) => SMALL[Number(d)]).join(' ')}` : spoken;
     return /[A-Za-z]/.test(all[offset + match.length] ?? '') ? `${words} ` : words; // 5x is "five x"
@@ -183,9 +194,7 @@ export function ratiosToWords(text) {
   });
 }
 
-// Piper reads a bare "A" as the article "uh" and "ay" as "eye". "eigh" is the letter name, as in "hay" without the h.
-const LETTER_A = 'eigh';
-const OPERATOR_WORDS = new Set(['equals', 'plus', 'minus', 'times', 'over', 'squared', 'cubed', 'comma', 'divided', 'union', 'intersection', 'prime']);
+const OPERATOR_WORDS = new Set(['equals', 'plus', 'minus', 'times', 'over', 'squared', 'cubed', 'comma', 'divided', 'union', 'intersection']);
 const AFTER_OPERATOR_OK = new Set([...'abcdefghijklmnopqrstuvwxyz']);
 const NUMBER_WORDS = new Set([...SMALL, ...TENS.filter(Boolean)]);
 const A_AFTER_SIGN = new Set(['is', 'and', 'means', 'comes', 'gives', 'to', 'has', 'when', 'where']);
@@ -264,7 +273,7 @@ export function sayLetterNames(text) {
 export function toSpoken(text) {
   // A "?" standing for a missing number beside a sign ("? + 238 = 500", "400 − ? = 175") is said "what".
   // A "?" ending a question is left alone.
-  let out = String(text)
+  let out = joinThousands(text)
     .replace(/(?<![\w)?])\?\/(\d+)/g, 'what over $1') // "?/8" is "what over eight"
     .replace(/(?<![\w)?])\?(?=\s*[+\-−×÷=])/g, 'what')
     .replace(/(?<=\d)\/\?(?![\w])/g, ' over what') // "4/8 = 1/?"
