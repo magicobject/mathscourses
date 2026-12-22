@@ -32,8 +32,8 @@
 
 export const PAPER_KINDS = {
   // name: the chip and the eyebrow; plain: the same in words, at the start of the facts line and the hub's line.
-  guided: { name: 'Guided', plain: 'With clues', ladder: 'required', feedback: 'at once' },
-  open: { name: 'Exam conditions', plain: 'In exam conditions', ladder: 'forbidden', feedback: 'when you check the paper' },
+  guided: { name: 'Guided sample', plain: 'With clues', ladder: 'required', feedback: 'at once' },
+  open: { name: 'Sample in exam conditions', plain: 'In exam conditions', ladder: 'forbidden', feedback: 'when you check the paper' },
 };
 
 // The body text that names the test a style imitates (never in a title or heading), and the real papers to use (named
@@ -61,7 +61,7 @@ export const PAPERS = [
     questions: 3,
     parts: [1],
     needs: ['habit-read-question', 'habit-small-cases', 'habit-estimate-bound'],
-    summary: 'Three multiple-choice questions on the habits, with clues that send you back to the part of the course that teaches each idea.',
+    summary: 'Three multiple-choice questions on the habits, with clues that send you back to the part of the course that teaches each idea. No timer: take as long as you need.',
     placeholder: true,
   },
   {
@@ -85,7 +85,7 @@ export const PAPERS = [
     questions: 20,
     parts: [1, 2, 3],
     needs: ['habit-exam-craft', 'gym-inequalities', 'gym-sketching', 'logic-quantifiers', 'logic-judging-proofs', 'logic-ordering-proofs', 'tmua-multiple-choice'],
-    summary: 'Twenty multiple-choice questions on the habits, the fluency gym and logic, getting harder as you go. Every question has clues that send you back to the part of the course that teaches the idea.',
+    summary: 'Twenty multiple-choice questions on the habits, the fluency gym and logic, getting harder as you go. Every question has clues that send you back to the part of the course that teaches the idea. No timer: take as long as you need.',
   },
   {
     id: 'guided-long-paper',
@@ -112,7 +112,7 @@ export const PAPERS = [
     choose: { answer: 4, from: 6 },
     parts: [4],
     needs: ['step-writing-answers', 'step-approach-paper', 'step-polynomial-roots', 'step-sums-telescoping', 'step-integration-tricks', 'step-inequalities-amgm'],
-    summary: 'Six long questions, each worth 20 marks: four on pure maths, one on mechanics and one on probability. A real paper of this kind lasts three hours and has twice as many questions as count, so choosing is part of the skill: this course suggests you read all six, choose four, take two hours and count your best four answers, out of 80.',
+    summary: 'Six long questions, each worth 20 marks: four on pure maths, one on mechanics and one on probability. A real paper of this kind lasts three hours. This course suggests you read all six, choose four, take two hours and count your best four answers, out of 80.',
   },
   {
     id: 'open-reasoning-paper',

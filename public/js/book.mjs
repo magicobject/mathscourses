@@ -108,13 +108,15 @@ function ks1KeysForAnswers(answers) {
   return wanted.filter(([ch]) => answers.some((answer) => answer.includes(ch)));
 }
 
-// KS3 shows only the symbol keys a question can use (docs/ks3-ux-review-2026-12-09.md, S9). The minus is always there; the
+// KS3 shows only the symbol keys a question can use (docs/ks3-ux-review-2026-12-09.md, S9). The minus only when an answer is negative or the question
+// talks of negatives (owner decision, 22 Dec 2026: a key on every question was clutter); the
 // decimal point and fraction bar come together when an answer is a decimal or a fraction (either form may be typed); the
-// percent key only when an answer or the question has a percent. The other courses keep all four keys.
+// percent key only when an answer or the question has a percent. Every course except KS1 (which has its own rule) uses this.
 function keysForAnswers(answers, questionText) {
   const needsPointAndBar = answers.some((answer) => /[./]/.test(answer));
   const needsPercent = answers.some((answer) => answer.includes('%')) || /%|percent/i.test(questionText);
-  return [['-', 'minus'], ...(needsPointAndBar ? [['/', 'fraction bar'], ['.', 'decimal point']] : []), ...(needsPercent ? [['%', 'percent']] : [])];
+  const needsMinus = answers.some((answer) => /[-\u2212]/.test(answer)) || /[-\u2212]|negative|minus|below|debt|freez|temperature|lower than|less than zero/i.test(questionText);
+  return [...(needsMinus ? [['-', 'minus']] : []), ...(needsPointAndBar ? [['/', 'fraction bar'], ['.', 'decimal point']] : []), ...(needsPercent ? [['%', 'percent']] : [])];
 }
 
 // KS2: how many right answers on this page took each route (book-praise.mjs), so the praise does not repeat itself.
@@ -592,7 +594,7 @@ export function enhanceQuestion(q, index) {
       ? createMatrixGrid({ rows: Number(q.dataset.rows), cols: Number(q.dataset.cols), questionNumber: index + 1, answerBox: input, idPrefix: inputId })
       : null;
     const symbols = el('div', { class: 'sym-row', role: 'group', 'aria-label': 'Symbol keys' });
-    const symbolList = BOOK_ID === 'ks1' ? ks1KeysForAnswers(answers) : BOOK_ID === 'ks3' ? keysForAnswers(answers, q.querySelector(':scope > .qtext')?.textContent ?? '') : [['-', 'minus'], ['/', 'fraction bar'], ['.', 'decimal point'], ['%', 'percent']];
+    const symbolList = BOOK_ID === 'ks1' ? ks1KeysForAnswers(answers) : keysForAnswers(answers, q.querySelector(':scope > .qtext')?.textContent ?? '');
     // A complex answer is typed with i, plus and minus, and a fraction bar: no percent key, and a key for i.
     if (mode === 'complex') symbolList.splice(0, symbolList.length, ['i', 'the imaginary unit i'], ['+', 'plus'], ['-', 'minus'], ['/', 'fraction bar'], ['.', 'decimal point'], ['(', 'open bracket'], [')', 'close bracket'], ['sqrt(', 'sqrt, the square root']);
     // A modulus and argument: pi, the brackets and comma of (r, theta), i, cos and sin, e^(, a root, the signs, and k and the degree sign where the question needs them.
@@ -632,7 +634,7 @@ export function enhanceQuestion(q, index) {
     });
     const label = el('label', { class: 'sr-only', for: inputId, text: `Your answer to question ${index + 1}` });
     const check = el('button', { type: 'submit', class: 'btn-check', text: 'Check' });
-    const form = el('form', { class: 'q-form', novalidate: '' }, grid ? grid.element : label, input, check, symbols);
+    const form = el('form', { class: 'q-form', novalidate: '' }, grid ? grid.element : label, input, check, ...(symbolList.length ? [symbols] : []));
     resetAnswer = () => {
       input.readOnly = false;
       input.value = '';
