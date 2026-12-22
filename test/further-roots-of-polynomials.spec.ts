@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
-import { reloadFresh } from './support/reload-fresh';
+import { openFresh, reloadFresh } from './support/reload-fresh';
 
 // The Further Pure "Roots and coefficients" page in a real browser: typed numbers and fractions are marked as the page
 // promises, the author's own messages show for the common slips, a multiple-choice option explains itself, a written
@@ -165,7 +165,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     test.setTimeout(150_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       const q = page.locator(SUM_OF_SQUARES).first();
       await q.getByLabel('Your answer').fill('59');
       await q.getByRole('button', { name: 'Check' }).click();
@@ -182,7 +182,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     test.setTimeout(150_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       const q = page.locator('.q[data-type="mc"]', { hasText: 'Ana says' });
       await q.getByRole('button', { name: /Nothing: the sum of the roots is/ }).click();
       const proof = page.locator('.exam-section .q[data-type="show"]').first();

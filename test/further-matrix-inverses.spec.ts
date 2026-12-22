@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Locator, Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
-import { reloadFresh } from './support/reload-fresh';
+import { openFresh, reloadFresh } from './support/reload-fresh';
 
 // The Further Pure "Inverse matrices" page in a real browser: typed numbers, lists of values and grids (2 by 2 and 3 by 3, with
 // fractions) are marked as the page promises, the author's own messages show for the common slips, a multiple-choice option
@@ -247,7 +247,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     test.setTimeout(150_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       const q = page.locator(TWO_VALUES).first();
       await q.getByLabel('Your answer').fill('-3, 2');
       await q.getByRole('button', { name: 'Check' }).click();
@@ -292,7 +292,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     test.setTimeout(150_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       const q = page.locator('.q[data-type="mc"]', { hasText: 'Dev says' });
       await q.getByRole('button', { name: /He is right/ }).click();
       const written = page.locator('.exam-section .q[data-type="show"]').first();

@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
-import { reloadFresh } from './support/reload-fresh';
+import { openFresh, reloadFresh } from './support/reload-fresh';
 
 // The Further Pure "nth roots and roots of unity" page in a real browser: modulus-and-argument answers are marked as the
 // page promises, a list of roots is accepted in any order, the author's own messages show for common slips, a figure
@@ -152,7 +152,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     test.setTimeout(150_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       const q = page.locator(CUBED).first();
       await answer(page, q, '8e^(i 3pi/2)');
       await q.getByRole('button', { name: /clue/i }).first().click();
@@ -167,7 +167,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     test.setTimeout(150_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       const q = page.locator(PICTURE_CHOICE, { hasText: 'four points on the circle' }).first();
       await q.locator('.mc button[data-letter="A"]').click();
       const proof = page.locator('.exam-section .q[data-type="show"]').first();

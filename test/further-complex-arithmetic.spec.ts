@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
-import { reloadFresh } from './support/reload-fresh';
+import { openFresh, reloadFresh } from './support/reload-fresh';
 
 // The Further Pure "Complex numbers" page in a real browser: the answers are marked as the page promises, the Argand figures
 // agree with the questions they sit in, and the page is accessible in the states a student really sees (hints, wrong-answer
@@ -152,7 +152,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     test.setTimeout(60_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       const q = page.locator('.q[data-answers="3-i"]').first();
       await q.getByLabel('Your answer').fill('6-2i');
       await q.getByRole('button', { name: 'Check' }).click();

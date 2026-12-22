@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
-import { reloadFresh } from './support/reload-fresh';
+import { openFresh, reloadFresh } from './support/reload-fresh';
 
 // The Further Pure "Method of differences" page in a real browser: typed fractions and whole numbers are marked as the page
 // promises (any equal form), the author's own messages show for the common slips, a figure is drawn from the partial sums,
@@ -172,7 +172,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     test.setTimeout(150_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       const q = page.locator(SQUARES);
       await answer(page, q, '529');
       await q.getByRole('button', { name: /clue/i }).first().click();
@@ -187,7 +187,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     test.setTimeout(150_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       const q = page.locator(SUM_TO_INFINITY_CHOICE, { hasText: 'has a sum to infinity' }).first();
       for (const letter of ['A', 'B', 'C']) {
         await q.locator(`.mc button[data-letter="${letter}"]`).click();

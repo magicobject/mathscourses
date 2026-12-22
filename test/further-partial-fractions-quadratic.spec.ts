@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
-import { reloadFresh } from './support/reload-fresh';
+import { openFresh, reloadFresh } from './support/reload-fresh';
 
 // The Further Pure "Partial fractions with a quadratic factor" page in a real browser: typed whole numbers, fractions and
 // decimals are marked as the page promises, the author's own messages show for the common slips, a multiple-choice option
@@ -169,7 +169,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     test.setTimeout(150_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       const q = page.locator(VALUE_AT_ONE);
       await answer(page, q, '18/5');
       await q.getByRole('button', { name: /clue/i }).first().click();
@@ -184,7 +184,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     test.setTimeout(150_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       const q = page.locator(RIGHT_CONSTANTS_CHOICE, { hasText: 'Which gives the right constants' });
       for (const letter of ['A', 'B', 'C', 'D']) {
         await q.locator(`.mc button[data-letter="${letter}"]`).click();

@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
-import { reloadFresh } from './support/reload-fresh';
+import { openFresh, reloadFresh } from './support/reload-fresh';
 
 // The Further Pure "Polar coordinates" page in a real browser: typed answers are marked as the page promises
 // (any equal form of an expression, any equal number), the author's own message shows for a common slip, a figure is drawn
@@ -164,7 +164,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     test.setTimeout(150_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       const q = page.locator(ANGLE_OF_MINUS_2_5);
       await answer(page, q, '-1.190');
       await q.getByRole('button', { name: /clue/i }).first().click();
@@ -179,7 +179,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     test.setTimeout(150_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       const q = page.locator(POINT_CHOICE, { hasText: POINT_CHOICE_TEXT }).first();
       for (const letter of ['A', 'B', 'C', 'D']) {
         await q.locator(`.mc button[data-letter="${letter}"]`).click();

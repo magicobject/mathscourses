@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Locator, Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { openFresh } from './support/reload-fresh';
 
 // The Further Pure "Groups" page in a real browser: the Cayley-table grids mark answers as the page promises, the author's own
 // messages show for the common slips, the page is accessible in the states a student really sees (hints, wrong-answer messages,
@@ -159,7 +160,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     test.setTimeout(150_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       const q = page.locator(TABLE_MOD_10);
       await fillAndCheck(q, UNREDUCED_TABLE);
       await q.getByRole('button', { name: /clue/i }).first().click();
