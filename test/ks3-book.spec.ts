@@ -1012,3 +1012,17 @@ test('the worksheet button at the end of the page prints questions only, by keyb
   await expect(page.locator('main.print-sheet')).toHaveCount(1); // questions only: the answers are hidden while it prints
   await expect(page.locator('main.print-answers')).toHaveCount(0);
 });
+
+// Owner's decisions, 22 Dec 2026: from KS3 up the "talk it through" clue has no mascot, and the student may write their words down.
+test('the KS3 talk-it-through clue is "Explain it to someone": no duck picture, three prompts, an optional write-it-down box', async ({ page }) => {
+  await page.goto(ANGLES);
+  const q = page.locator('.q').filter({ has: page.locator('.btn-stuck') }).first();
+  const help = q.locator('.btn-stuck');
+  while (!(await q.locator('.duck-rung').isVisible())) await help.click();
+  const clue = q.locator('.duck-rung');
+  await expect(clue.locator('.duck-title')).toContainText('Explain it to someone');
+  await expect(clue.locator('svg')).toHaveCount(0);
+  await expect(clue.locator('.duck-prompt')).toHaveText(['What is the question asking?', 'What do I know?', 'What could I try first?']);
+  await clue.getByText('Write it down (optional)').click();
+  await expect(clue.getByLabel('What you know so far')).toBeVisible();
+});

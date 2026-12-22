@@ -44,6 +44,8 @@ export const WORDS = Object.freeze({
   verdictRightPickExample: 'Now pick one that shows it.',
   verdictRightWrongExample: 'Your answer is right. Pick another one.',
   youHave: 'You have:',
+  duckKnow: 'Say what you know.',
+  duckFriend: 'Or tell a friend.',
 });
 
 /** "You have 4 of 7." */
@@ -211,6 +213,12 @@ function setUp(doc, question) {
   for (const rung of rungs) {
     if (!/^\s*tell the duck/i.test(rung.textContent)) continue;
     rung.classList.add('ks1-duck-clue');
+    // The authored words, then two spoken prompts (no typing at this age: the child talks to the duck or a friend).
+    const words = doc.createElement('div');
+    words.className = 'ks1-duck-words';
+    words.append(...rung.childNodes);
+    for (const line of [WORDS.duckKnow, WORDS.duckFriend]) { const prompt = doc.createElement('p'); prompt.textContent = line; words.append(prompt); }
+    rung.append(words);
     rung.insertAdjacentHTML('afterbegin', DUCK_PICTURE);
   }
   let clue = null;
