@@ -132,7 +132,7 @@ export function createMatrixGrid({ rows, cols, questionNumber, answerBox, idPref
       for (const line of cells) for (const input of line) input.readOnly = true;
       answerBox.readOnly = true;
     },
-    /** "Done: let me try again": every box empty, unmarked and editable again. */
+    /** "I'm ready to try again": every box empty, unmarked and editable again. */
     reset() {
       element.classList.remove('mx-locked');
       cells.forEach((line, row) => line.forEach((input, col) => {
