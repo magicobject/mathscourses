@@ -10,7 +10,7 @@ export const MORE = {
     { id: 'histograms-cumulative-frequency', why: 'you will draw bars of different widths, and running totals, to show grouped data.' },
   ],
   subjects: [
-    { subject: 'Geography', note: 'Population data is often given in age groups such as 0 to 4, 5 to 9 and 10 to 14. The groups make it easy to see how many young people and older people a place has.' },
+    { subject: 'Geography', note: 'Population data is often given in age groups such as 0 to 4, 5 to 9 and 10 to 14. The groups show at a glance how many young people and older people a place has.' },
     { subject: 'Biology', note: 'If you measure the lengths of 100 leaves, a grouped frequency table shows the pattern at a glance, and a frequency polygon shows its shape.' },
   ],
   puzzle: {

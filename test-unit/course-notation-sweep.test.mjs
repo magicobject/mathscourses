@@ -79,11 +79,8 @@ export const KNOWN_FRACTION_TOP_BOTTOM = {
   'ks3/y7-fractions-equiv.html': 3,
   'ks3/y7-place-value-decimals.html': 2,
   'ks3/y7-ready.html': 2,
-  'ks3/y8-formulae-subject.html': 1,
   'ks3/y8-fractions-negative.html': 1,
-  'ks3/y8-gradient-intercept.html': 1,
   'ks3/y8-powers-indices.html': 1,
-  'ks3/y8-straight-line-graphs.html': 4,
   'ks3/y9-complex-equations.html': 1,
   'ks3/y9-trig-sides.html': 1,
 
