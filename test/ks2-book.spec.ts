@@ -395,7 +395,7 @@ test('phone answer row: the box stays 9rem or wider, the symbol keys sit under i
   for (const width of [320, 375]) {
     await page.setViewportSize({ width, height: 800 });
     await page.goto(`/courses/ks2/${LIVE[0]}.html`);
-    const form = page.locator('.q-form').first();
+    const form = page.locator('.q-form', { has: page.locator('.sym-row') }).first(); // only questions that can need a key have a row
     await form.locator('input').focus();
     await page.waitForTimeout(700); // the page scrolls the box into view
     const symbols = form.locator('.sym-row');
@@ -994,4 +994,18 @@ test('Year 3 and 4 missions open in a child’s words; Years 5 and 6 keep the fu
   await page.goto('/courses/ks2/y5-percentages.html');
   await expect(page.locator('#bys-title')).toHaveText('Before you start: what this stands on');
   await expect(page.locator('.ks2-sticker-panel')).toContainText('Finish every question except the Challenge to win this sticker.');
+});
+
+// Step 3 of docs/clue-c-plan.md (22 Dec 2026): the talk-it-through clue links back to the worked example and helps the listener.
+test('the KS2 talk-it-through clue has a look-back link that moves focus to the worked example, and a fold-out for the listener', async ({ page }) => {
+  await page.goto('/courses/ks2/y6-equations.html');
+  const q = page.locator('.q', { hasText: 'How many pairs have 3x + 2y = 26?' });
+  const help = q.locator('.btn-stuck');
+  while (!(await q.locator('.duck-rung').isVisible())) await help.click();
+  const clue = q.locator('.duck-rung');
+  await clue.getByRole('link', { name: 'Look back at the worked example' }).click();
+  await expect(page.locator('.worked:focus')).toHaveCount(1);
+  await clue.getByText('If you are the one listening').click();
+  await expect(clue.locator('.duck-listener')).toContainText('Please do not give the answer');
+  await expect(clue.locator('.duck-listener .duck-listener-q')).toHaveCount(4);
 });

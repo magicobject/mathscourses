@@ -111,3 +111,46 @@ test.describe('accessibility with the pieces mounted', () => {
     });
   }
 });
+
+test.describe('the corner cutter on /big-ideas/triangle-angles.html', () => {
+  const PATH = '/big-ideas/triangle-angles.html';
+  const APART = 'The three corners are still in the triangle.';
+  const TOGETHER = 'The three corners sit side by side and make a straight line. That is half a turn, or 180 degrees.';
+
+  test('moves the corners to the line and back by keyboard, and draws a new triangle', async ({ page }) => {
+    await page.goto(PATH);
+    const cutter = page.locator('[data-bi="corner-cutter"]');
+    const corners = cutter.locator('path.bi-wedge');
+    await expect(corners).toHaveCount(3);
+    await expect(cutter.getByRole('status')).toHaveText(APART);
+    const home = await corners.first().getAttribute('d');
+    await cutter.getByRole('button', { name: 'Cut off the corners' }).focus();
+    await page.keyboard.press('Enter');
+    await expect(cutter.getByRole('status')).toHaveText(TOGETHER);
+    expect(await corners.first().getAttribute('d')).not.toBe(home);
+    await cutter.getByRole('button', { name: 'Put the corners back' }).click();
+    await expect(cutter.getByRole('status')).toHaveText(APART);
+    await expect(corners.first()).toHaveAttribute('d', home ?? '');
+    await cutter.getByRole('button', { name: 'New triangle' }).click();
+    await expect(corners.first()).not.toHaveAttribute('d', home ?? '');
+  });
+
+  test('jumps straight to the end for a reader who has asked for reduced motion', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto(PATH);
+    const cutter = page.locator('[data-bi="corner-cutter"]');
+    await cutter.getByRole('button', { name: 'Cut off the corners' }).click();
+    expect(await cutter.getByRole('status').textContent()).toBe(TOGETHER);
+  });
+
+  test('has no axe violations and fits 320px, before and after the move', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.goto(PATH);
+    const scan = async () => (await new AxeBuilder({ page }).withTags(TAGS).include('.bi-box').analyze()).violations.map((violation) => violation.id);
+    expect(await scan()).toEqual([]);
+    await page.getByRole('button', { name: 'Cut off the corners' }).click();
+    expect(await scan()).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  });
+});

@@ -855,9 +855,12 @@ test.describe('lettered hints', () => {
 test.describe('phone-friendly answers', () => {
   test('a number answer gets the number pad, and the symbol row types a minus', async ({ page }) => {
     await page.goto('/courses/gcse/place-value.html');
-    const q = page.locator('.q', { hasText: 'Work out 10 × 100.' }).first();
+    const plain = page.locator('.q', { hasText: 'Work out 10 × 100.' }).first();
+    await expect(plain.getByLabel(/Your answer/)).toHaveAttribute('inputmode', 'decimal');
+    await expect(plain.getByRole('button', { name: 'Type minus' }), 'no minus key where the answer cannot be negative').toHaveCount(0);
+    await page.goto('/courses/gcse/negative-numbers.html');
+    const q = page.locator('.q-live', { has: page.locator('.sym-btn[aria-label="Type minus"]') }).first(); // a question that can have a negative answer
     const input = q.getByLabel(/Your answer/);
-    await expect(input).toHaveAttribute('inputmode', 'decimal');
     await input.focus();
     await q.getByRole('button', { name: 'Type minus' }).click();
     await expect(input).toHaveValue('-');
@@ -2092,5 +2095,39 @@ test.describe('question figures keep their labels apart', () => {
       overlaps.push(...found.filter((problem) => !KNOWN_OVERLAPS.some((id) => problem.startsWith(`${id}-t:`))).map((problem) => `${file} ${problem}`));
     }
     expect(overlaps).toEqual([]);
+  });
+});
+
+test.describe('Clue C help (docs/clue-c-plan.md, step 3)', () => {
+  test('a question can set its own prompts with data-talk', async ({ page }) => {
+    await page.route('**/courses/gcse/solving-equations.html', async (route) => {
+      const response = await route.fetch();
+      const body = (await response.text()).replace('<div class="q"', '<div class="q" data-talk="Say the equation in words;What undoes adding?;Which side has the unknown?"');
+      await route.fulfill({ response, body });
+    });
+    await page.goto('/courses/gcse/solving-equations.html');
+    const q = page.locator('.q').first();
+    const help = q.locator('.btn-stuck');
+    while (!(await q.locator('.duck-rung').isVisible())) await help.click();
+    await expect(q.locator('.duck-rung .duck-prompt')).toHaveText(['Say the equation in words', 'What undoes adding?', 'Which side has the unknown?']);
+  });
+
+  test('a choose-one question swaps its last prompt for ruling choices out', async ({ page }) => {
+    await page.goto('/courses/gcse/algebraic-fractions.html');
+    const q = page.locator('.q').nth(7); // a choose-one question with two or more clues
+    const help = q.locator('.btn-stuck');
+    while (!(await q.locator('.duck-rung').isVisible())) await help.click();
+    await expect(q.locator('.duck-rung .duck-prompt').last()).toHaveText('Which choices can I rule out, and why?');
+  });
+
+  test('a GCSE clue links back to the worked example above it and has the listener fold-out', async ({ page }) => {
+    await page.goto('/courses/gcse/solving-equations.html');
+    // The first question that comes after a worked example and has two or more clues (so it ends with Clue C).
+    const q = page.locator('.worked').first().locator('xpath=following::div[contains(@class,"q-live")][.//button[contains(@class,"btn-stuck")]]').first();
+    const help = q.locator('.btn-stuck');
+    for (let i = 0; i < 3 && !(await q.locator('.duck-rung').isVisible()); i += 1) await help.click();
+    await q.getByRole('link', { name: 'Look back at the worked example' }).click();
+    await expect(page.locator('.worked:focus')).toHaveCount(1);
+    await expect(q.getByText('If you are the one listening')).toBeVisible();
   });
 });

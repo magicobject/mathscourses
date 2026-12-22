@@ -1,0 +1,77 @@
+<section class="hero" style="padding:56px 0 48px;">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Big ideas: generalisation</span>
+      <h1>Any number base you like</h1>
+      <p class="lead">Two, eight, ten, sixteen: any whole number from two upwards can be a base. Working with a base called b explains every one of them at once, and leads to some good puzzles. Ages 14 and up.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap" style="max-width:780px;">
+    <p><a href="./">&larr; All the big ideas</a></p>
+
+    <details class="card">
+      <summary>A note for the grown-up</summary>
+      <p>This page generalises place value: a number written in base b is a polynomial in b. Listen for the student moving between the digits and the polynomial.</p>
+      <p>Try asking: &ldquo;What is each place worth?&rdquo;, &ldquo;Why must every digit be smaller than the base?&rdquo; and &ldquo;What does the remainder tell you?&rdquo;</p>
+      <p>A common slip when converting by division is to read the remainders in the order they appear. The first remainder is the last digit.</p>
+    </details>
+
+    <h2>1. Try it</h2>
+    <p>In base b the places are worth 1, b, b&sup2;, b&sup3; and so on, and the digits run from 0 to b &minus; 1. Write the ordinary number 215 in base 7.</p>
+    <details class="card">
+      <summary>Check my answer</summary>
+      <p>215 is 4 lots of 49 with 19 left over, and 19 is 2 sevens and 5 ones. So 215 is written 425 in base 7.</p>
+    <figure class="figure" style="margin:16px 0;">
+      <svg viewBox="0 0 278 90" width="380" height="123" role="img" aria-labelledby="ab-title ab-desc" style="max-width:100%;height:auto;">
+        <title id="ab-title">The number 215 written in base seven</title>
+        <desc id="ab-desc">Three columns headed 7 squared which is 49, 7, and 1. The digits underneath are 4, 2 and 5.</desc>
+        <rect x="8" y="8" width="84" height="30" rx="4" fill="#d8e8ff" stroke="#1d1b2e" stroke-width="1.5"/>
+        <text x="50" y="29" font-family="sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#1d1b2e" >7&sup2; = 49</text>
+        <rect x="8" y="42" width="84" height="40" rx="4" fill="#fff" stroke="#1d1b2e" stroke-width="1.5"/>
+        <text x="50" y="69" font-family="sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#1d1b2e" >4</text>
+        <rect x="98" y="8" width="84" height="30" rx="4" fill="#d8e8ff" stroke="#1d1b2e" stroke-width="1.5"/>
+        <text x="140" y="29" font-family="sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#1d1b2e" >7</text>
+        <rect x="98" y="42" width="84" height="40" rx="4" fill="#fff" stroke="#1d1b2e" stroke-width="1.5"/>
+        <text x="140" y="69" font-family="sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#1d1b2e" >2</text>
+        <rect x="188" y="8" width="84" height="30" rx="4" fill="#d8e8ff" stroke="#1d1b2e" stroke-width="1.5"/>
+        <text x="230" y="29" font-family="sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#1d1b2e" >1</text>
+        <rect x="188" y="42" width="84" height="40" rx="4" fill="#fff" stroke="#1d1b2e" stroke-width="1.5"/>
+        <text x="230" y="69" font-family="sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#1d1b2e" >5</text>
+      </svg>
+      <figcaption>425 in base 7 is 4 &times; 49 + 2 &times; 7 + 5 = 215.</figcaption>
+    </figure>
+    </details>
+
+
+    <h2>2. Spot the pattern</h2>
+    <p>Divide 215 by 7 and note the remainder. Divide the whole-number part (the quotient) by 7 and note the remainder again. Carry on until the quotient is 0. Compare the remainders with your answer to part 1.</p>
+    <details class="card">
+      <summary>Check my answer</summary>
+      <p>215 = 30 &times; 7 + 5, then 30 = 4 &times; 7 + 2, then 4 = 0 &times; 7 + 4. The remainders 5, 2, 4 are the digits of 425, found from the right-hand end.</p>
+    </details>
+
+    <h2>3. Why it works</h2>
+    <p>Suppose a number has digits d, e, f in base b. It is db&sup2; + eb + f = b(db + e) + f. Since f is smaller than b, dividing by b leaves remainder f, the last digit, and a quotient of db + e, whose digits are d, e. Repeating peels off one digit at a time.</p>
+    <p>The same way of looking explains a famous test. When b is 3 or more, b leaves remainder 1 when divided by b &minus; 1, and so does every power of b. So <b>a number leaves the same remainder on division by b &minus; 1 as the sum of its digits</b>. In base 10 that is the test for 9. In base 8 it tests for 7, and in base 16 for 15.</p>
+
+    <h2>4. Predict, then check</h2>
+    <p>Show that the number written 121 is a square number in <em>every</em> base that has the digit 2. Then find the base in which 13 + 14 = 32.</p>
+    <details class="card">
+      <summary>Check my answers</summary>
+      <p>In base b, 121 means b&sup2; + 2b + 1 = (b + 1)&sup2;, a square, for every b of 3 or more. For the sum: (b + 3) + (b + 4) = 3b + 2, so 2b + 7 = 3b + 2 and b = 5. Check: 8 + 9 = 17, and 32 in base 5 is 3 &times; 5 + 2 = 17.</p>
+    </details>
+
+
+    <h2>5. Where next?</h2>
+    <ul>
+      <li><b>Try your own:</b> the digits 1331 are written in base b. What number is that, as an expression in b, and can you factorise it? In which bases does it make sense?</li>
+      <li><b>Think about it:</b> a set of weights 1, 3, 9 and 27 can weigh every whole number up to 40 on a balance, if weights may go on either side. How is that like base 3?</li>
+    </ul>
+    <p>Writing a number as db&sup2; + eb + f treats it as a polynomial, which connects place value to <a href="../courses/a-level/proof-methods.html">proof</a> and to <a href="../courses/gcse/proof.html">algebraic arguments</a>.</p>
+
+    {big-ideas-next}
+  </div>
+</section>
