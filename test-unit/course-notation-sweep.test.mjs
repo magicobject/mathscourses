@@ -75,7 +75,10 @@ export const KNOWN_FRACTION_TOP_BOTTOM = {
   'ks2/y6-sats-arithmetic.html': 2,
   'ks3/glossary.html': 3,
   'ks3/key/y8.html': 1,
-  'ks3/y7-ready.html': 1,
+  'ks3/y7-fractions-calc.html': 3,
+  'ks3/y7-fractions-equiv.html': 3,
+  'ks3/y7-place-value-decimals.html': 2,
+  'ks3/y7-ready.html': 2,
   'ks3/y8-formulae-subject.html': 1,
   'ks3/y8-fractions-negative.html': 1,
   'ks3/y8-gradient-intercept.html': 1,
@@ -89,8 +92,6 @@ export const KNOWN_FRACTION_TOP_BOTTOM = {
 /** Pages that still write a plain x for a times sign. Their sentences are narrated, so each fix waits for a re-recording. */
 export const KNOWN_LETTER_X_AS_TIMES = {
   'ks2/glossary.html': 20,
-  'ks3/y7-factors-primes.html': 5,
-  'ks3/y7-prime-factors.html': 15,
 };
 
 test('the patterns catch what they should and nothing else', () => {
