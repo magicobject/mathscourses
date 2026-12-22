@@ -855,9 +855,12 @@ test.describe('lettered hints', () => {
 test.describe('phone-friendly answers', () => {
   test('a number answer gets the number pad, and the symbol row types a minus', async ({ page }) => {
     await page.goto('/courses/gcse/place-value.html');
-    const q = page.locator('.q', { hasText: 'Work out 10 × 100.' }).first();
+    const plain = page.locator('.q', { hasText: 'Work out 10 × 100.' }).first();
+    await expect(plain.getByLabel(/Your answer/)).toHaveAttribute('inputmode', 'decimal');
+    await expect(plain.getByRole('button', { name: 'Type minus' }), 'no minus key where the answer cannot be negative').toHaveCount(0);
+    await page.goto('/courses/gcse/negative-numbers.html');
+    const q = page.locator('.q-live', { has: page.locator('.sym-btn[aria-label="Type minus"]') }).first(); // a question that can have a negative answer
     const input = q.getByLabel(/Your answer/);
-    await expect(input).toHaveAttribute('inputmode', 'decimal');
     await input.focus();
     await q.getByRole('button', { name: 'Type minus' }).click();
     await expect(input).toHaveValue('-');
