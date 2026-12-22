@@ -39,6 +39,10 @@
    colour, style.css) on the hero's navy gradient: 11.73:1 on --navy #0f2440 and 13.69:1 on --navy-dark #081627, so at
    least 11.73:1 anywhere on the gradient (AA needs 4.5:1). It was the default paragraph colour --ink-soft #4a5568, which
    measures 2.07:1 on --navy.
+   Three uses of pairings already recorded: a question's link in the strip is --navy on --white, and filled in when answered
+   --white on --navy (15.59:1, as .btn-check); the count in the bar is --navy on --white.
+   A link back into the course (.see-course) under the pointer: --navy-dark #081627 with a thicker underline, not the
+   site-wide gold (#c19a49 is 2.62:1 on white). Computed (22 Dec 2026): 18.19:1 on white, 16.71:1 on --paper #f8f5ee.
    Nothing here moves or animates, so there is nothing to switch off for reduced motion. */
 .opt-letter{display:inline-block;min-width:1.6em;margin-right:4px;padding:0 4px;border:2px solid var(--navy);border-radius:6px;color:var(--navy);background:var(--white);font-weight:700;text-align:center;}
 .paper-chip{color:var(--navy);background:var(--paper-dim);}
@@ -51,12 +55,36 @@
 .paper-timer h3,.paper-check h3{margin-top:0;}
 .paper-timer-controls{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;}
 .paper-clock{font-size:1.1rem;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums;margin:0;}
-/* The timer bar: once started, the clock and Pause stick to the top of the screen in a slim bar of their own, like the
-   timed sets' clock (book.css, main > .timed-clock), so a phone user sees the time without scrolling back up. */
-.paper-timer-bar{position:sticky;top:0;z-index:80;display:flex;align-items:center;gap:10px;width:fit-content;max-width:100%;margin:0 0 10px auto;padding:4px 6px 4px 14px;background:var(--white);border:2px solid var(--navy);border-radius:999px;box-shadow:var(--shadow);}
+/* The bar: the count of answers and, once started, the clock and Pause stick to the top of the screen in a slim bar of their
+   own, like the timed sets' clock (book.css, main > .timed-clock), so a phone user sees them without scrolling back up.
+   While it shows, the page's scroll padding is its height (set by beyond-paper.mjs) and a gap, so it never covers a focused
+   answer or the first line of a linked question (WCAG 2.4.11). On a short screen book.css's padding at the bottom, which
+   clears the round floating buttons, would leave no room between the two, so it is cut to a gap there. */
+html.has-paper-bar{scroll-padding-top:calc(var(--paper-bar-height,52px) + 12px);}
+@media (max-height:560px){html.has-paper-bar{scroll-padding-bottom:12px;}}
+.paper-timer-bar{position:sticky;top:0;z-index:80;display:flex;align-items:center;gap:10px;width:fit-content;max-width:100%;margin:0 0 10px auto;padding:4px 14px;background:var(--white);border:2px solid var(--navy);border-radius:999px;box-shadow:var(--shadow);}
 .paper-timer-bar[hidden]{display:none;}
 .paper-timer-bar button{min-height:40px;padding:6px 14px;margin:0;}
-.paper-timing .q{scroll-margin-top:64px;}
+.paper-timer-bar .btn-stuck,.paper-timer-bar .btn-check{line-height:1.1;}
+.paper-timer-bar:has(button:not([hidden])){padding-right:6px;}
+.paper-bar-words{padding:4px 0;line-height:1.2;}
+.paper-progress{margin:0;color:var(--navy);font-weight:700;font-size:.95rem;}
+.paper-timer-bar .paper-clock{font-size:1rem;}
+@media (max-width:400px){
+  .paper-timer-bar{gap:6px;padding-left:12px;margin-right:-12px;max-width:calc(100% + 24px);}
+  .paper-timer-bar .paper-clock,.paper-progress{font-size:.9rem;}
+  .paper-timer-bar button{flex:none;padding:6px 10px;font-size:.9rem;}
+  .paper-wide-words{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+}
+.paper-timer[hidden]{display:none;}
+.paper-strip ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;padding:0;}
+.paper-strip a{display:flex;align-items:center;justify-content:center;min-width:40px;min-height:40px;padding:0 8px;border:2px solid var(--navy);border-radius:10px;background:var(--white);color:var(--navy);font-weight:700;text-decoration:none;}
+.paper-strip a:hover{text-decoration:underline;}
+.paper-strip a.is-answered,.book .paper-strip a.is-answered:hover{background:var(--navy);color:var(--white);}
+.paper-clear{margin:0 0 8px;}
+.paper-written{width:fit-content;}
+.paper-written[hidden]{display:none;}
+.book section:not(.hero) a.see-course:hover{color:var(--navy-dark);text-decoration-thickness:3px;}
 .paper-q-status{display:inline-block;margin:0 8px 0 2px;padding:0 8px;border-radius:999px;font-size:.85rem;font-weight:700;vertical-align:middle;}
 .paper-q-status[hidden]{display:none;}
 .paper-q-status.is-right{color:var(--c-right);background:var(--t-right);}
@@ -81,6 +109,11 @@
 @media (forced-colors:active){
   .paper-q-status{border:1px solid CanvasText;}
   .paper-timer-bar{border:2px solid CanvasText;}
+  .paper-strip a.is-answered{border:3px double CanvasText;}
   .paper-choice.is-right{border:3px solid Highlight;}
   .paper-choice.is-wrong{border:3px dashed CanvasText;}
+}
+/* Printed, a paper is its questions: no timer, bar, strip, reading options, or button to press. */
+@media print{
+  .paper-page .paper-timer,.paper-page .paper-timer-bar,.paper-page .paper-strip,.paper-page .paper-check:not(:has(.paper-summary > *)),.paper-page .read-tools,.paper-page .btn-check,.paper-page .btn-stuck,.paper-page .paper-written{display:none !important;}
 }

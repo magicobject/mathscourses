@@ -6,11 +6,13 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { PAPERS, PAPER_KINDS, PAPER_STYLES } from '../src/book/beyond/papers.mjs';
+import { renderFinishFirst } from '../src/book/beyond/route.mjs';
 import { TOPICS, PARTS } from '../src/book/beyond/topics.mjs';
 import { addHeadingIds } from '../scripts/book-lib.mjs';
 import {
   validatePapers, paperFaults, questionsOfPaper, questionGroupsOfPaper, labelParts, sectionsOf, resolveSee, letterOptions, renderNotice, renderPaperPage, renderPapersList, MC_OPTIONS,
 } from '../scripts/beyond-papers.mjs';
+import { bestQuestionsScore, cleanAttempt } from '../public/js/beyond-paper.mjs';
 import { ROOT, paperSource } from './support/beyond-papers.mjs';
 
 const TOPIC_SOURCE = join(ROOT, 'src', 'pages', 'courses', 'beyond');
@@ -161,6 +163,44 @@ test('a long paper to choose from ("choose"): the registry check, the question h
   assert.match(renderPapersList([good], { kinds: PAPER_KINDS, styles: PAPER_STYLES, titleOf }), /2 questions in 4 parts, answer any 1, long questions/);
 });
 
+test('"What to do next" is placed after "Check my paper" on an exam-conditions paper, and stays after the last question on a guided one', () => {
+  for (const paper of PAPERS) {
+    const html = renderPaperPage(paper, paperSource(paper.id), { kinds: PAPER_KINDS, styles: PAPER_STYLES, titleOf });
+    assert.equal(html.split('paper-next').length, 2, `${paper.id} has the box once`);
+    const next = html.indexOf('paper-next');
+    assert.ok(next > html.lastIndexOf('class="q"'));
+    if (paper.kind === 'open') assert.ok(next > html.indexOf('data-paper-check'), paper.id);
+  }
+});
+
+test('a long paper of whole questions to choose from: no part labels or question headings needed, and no talk of parts', () => {
+  const paper = PAPERS.find((p) => p.id === 'open-long-paper');
+  assert.deepEqual(paper.choose, { answer: 4, from: 6 });
+  const html = renderPaperPage(paper, '', { kinds: PAPER_KINDS, styles: PAPER_STYLES, titleOf });
+  assert.match(html, /paper-facts">In exam conditions &middot; 6 questions &middot; answer any 4 &middot; long questions/);
+  assert.match(html, /There are 6 questions\. Answer any 4 of them\.</);
+  assert.match(renderPapersList([paper], { kinds: PAPER_KINDS, styles: PAPER_STYLES, titleOf }), /6 questions, answer any 4, long questions/);
+});
+
+test('an exam-conditions paper says, without JavaScript, why its answers show; a guided paper does not need to', () => {
+  const page = (kind) => renderPaperPage(PAPERS.find((p) => p.kind === kind), '', { kinds: PAPER_KINDS, styles: PAPER_STYLES, titleOf });
+  assert.match(page('open'), /<noscript>.*needs JavaScript to hide.*<\/noscript>/);
+  assert.doesNotMatch(page('guided'), /noscript/);
+});
+
+test('the best questions count, whole questions at a time, and the others with marks are extra practice', () => {
+  const parts = (...marks) => marks.map(([question, earned, available]) => ({ question, earned, available }));
+  assert.deepEqual(bestQuestionsScore(parts(['1', 20, 20], ['2', 0, 20], ['3', 0, 20]), 2), { earned: 20, available: 40, extra: [] });
+  // Question 1 is in two parts: they count together. Question 3 is the weakest, so it is left out.
+  assert.deepEqual(bestQuestionsScore(parts(['1', 3, 5], ['1', 4, 15], ['2', 9, 20], ['3', 6, 20]), 2), { earned: 16, available: 40, extra: [{ question: '3', earned: 6 }] });
+});
+
+test('a saved attempt keeps only the written answers this paper has', () => {
+  const paper = { optionCounts: { a: 5 }, markCounts: { b: 20 }, totalSeconds: 60 };
+  assert.deepEqual(cleanAttempt({ picks: { a: 'B' }, written: ['b', 'b', 'a', 'z', 3] }, paper).written, ['b']);
+  assert.deepEqual(cleanAttempt({ picks: { a: 'B' } }, paper).written, [], 'an attempt saved before this field existed');
+});
+
 test('the exam-conditions script finds a question by its item, never by its number, since a part is numbered "2(i)"', () => {
   const script = readFileSync(join(ROOT, 'public', 'js', 'beyond-paper.mjs'), 'utf8');
   assert.doesNotMatch(script, /items\[[^\]]*-\s*1\]/, 'no items[number - 1]');
@@ -231,6 +271,7 @@ test('the hub list names each paper once, with its kind, length and the pages to
   const list = renderPapersList(PAPERS, { kinds: PAPER_KINDS, styles: PAPER_STYLES, titleOf });
   for (const paper of PAPERS) {
     assert.equal(list.split(`href="papers/${paper.id}.html"`).length, 2, `${paper.id} is listed once`);
+    assert.ok(list.includes(renderFinishFirst(paper.needs.map((id) => ({ title: titleOf(id), href: `${id}.html` })))), `${paper.id}: the topics to finish first, folded as on the route page`);
     for (const need of paper.needs) assert.ok(list.includes(`href="${need}.html"`));
   }
   assert.match(readFileSync(join(TOPIC_SOURCE, 'index.html'), 'utf8'), /<section id="practice-papers">[\s\S]*\{practice-papers\}/, 'the hub keeps its insertion point');

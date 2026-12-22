@@ -13,6 +13,7 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { NAV } from '../src/pages.config.mjs';
+import { paperLength, renderFinishFirst } from '../src/book/beyond/route.mjs';
 import { addQuestionIds, checkClosedAttributes, expandInline, addHeadingIds, renderAnswerKey, plainText } from './book-lib.mjs';
 import { buildSearchIndex, renderSearchBox } from './book-search-lib.mjs';
 import { loadShell, renderShell } from './page-shell.mjs';
@@ -119,6 +120,9 @@ export function questionGroupsOfPaper(html) {
   });
 }
 
+/** True when a paper to choose from sets its long questions in parts (one <div class="q"> a part), not as whole questions. */
+const isInParts = (paper) => Boolean(paper.choose) && paper.questions > paper.choose.from;
+
 // A part of a long question starts its text with its label: <p class="qtext"><b>(ii)</b> ...
 const PART_LABEL = /<div class="q"([^>]*)>\s*<p class="qtext"><b>\(([ivx]+)\)<\/b>/;
 
@@ -176,8 +180,8 @@ export function paperFaults(source, paper) {
   if (questions.length !== paper.questions) faults.push(`has ${questions.length} questions, but the registry says ${paper.questions}`);
   if (/<h[12][\s>]/.test(source)) faults.push('has an h1 or h2: the build writes those; use h3 for a group of questions');
   if (/\shref="(?:[a-z]+:|\/\/)/i.test(source)) faults.push('links outside the site');
-  if (paper.choose) {
-    // A long-question paper the student chooses from: every part sits under its question's h3, which states its marks.
+  if (isInParts(paper)) {
+    // A long-question paper in parts that the student chooses from: every part sits under its question's h3, which states its marks.
     const groups = questionGroupsOfPaper(source);
     if (/<div class="q"[\s>]/.test(source.split(/<h3[\s>]/)[0])) faults.push('has a part before the first question heading (h3)');
     if (groups.length !== paper.choose.from) faults.push(`has ${groups.length} question headings (h3), but choose.from is ${paper.choose.from}`);
@@ -246,10 +250,6 @@ export function renderNotice(paper, styles) {
 }
 
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
-/** "16 questions", or on a paper with choose "4 questions in 16 parts · answer any 3" (joined by `join`). */
-const lengthOf = (paper, join) => (paper.choose
-  ? `${plural(paper.choose.from, 'question')} in ${plural(paper.questions, 'part')}${join}answer any ${paper.choose.answer}`
-  : plural(paper.questions, 'question'));
 
 /** The whole page content (the <main> element) for one paper. */
 export function renderPaperPage(paper, body, { kinds, styles, titleOf }) {
@@ -257,7 +257,7 @@ export function renderPaperPage(paper, body, { kinds, styles, titleOf }) {
   const kind = kinds[paper.kind];
   const needs = paper.needs.map((id) => `<li><a href="../${id}.html">${titleOf(id)}</a></li>`).join('\n        ');
   const choose = paper.choose
-    ? `\n        <li>There are ${paper.choose.from} questions. Answer any ${paper.choose.answer} of them. Each question is in parts that build, so read all its parts before you start: an early part is often the tool for a later one.</li>`
+    ? `\n        <li>There are ${paper.choose.from} questions. Answer any ${paper.choose.answer} of them.${isInParts(paper) ? ' Each question is in parts that build, so read all its parts before you start: an early part is often the tool for a later one.' : ''}</li>`
     : '';
   const feedbackLine = paper.style === 'long'
     ? '<li>Write each part on paper first. Then press &ldquo;I have written my answer&rdquo; to see the model answer and the mark scheme, and tick each mark you earned.</li>'
@@ -271,14 +271,19 @@ export function renderPaperPage(paper, body, { kinds, styles, titleOf }) {
     : `<ul class="tick">${choose}
         <li>Work as you would in the exam: on paper, with no calculator, no clues and no notes.</li>
         <li>Nothing is marked until you press &ldquo;Check my paper&rdquo; at the end. Then you see your score, the right answers and a full worked solution for every question.</li>
-        <li>The timer is optional. It runs on this device only, you can pause it, and nothing is sent anywhere. Once started, the clock stays at the top of the screen.</li>${paper.style === 'long' ? '\n        <li>You mark your written answers yourself, against the mark scheme that appears when you check: tick each mark you earned.</li>' : ''}
+        <li>The timer is optional. It runs on this device only, you can pause it, and nothing is sent anywhere. Once started, the clock stays at the top of the screen, beside the count of questions you have answered.</li>${paper.style === 'long' ? '\n        <li>You mark your written answers yourself, against the mark scheme that appears when you check: tick each mark you earned.</li>' : ''}
       </ul>`;
+  const noScript = paper.kind === 'open'
+    ? '\n    <noscript><p class="note-box paper-noscript">This paper needs JavaScript to hide its answers. JavaScript is off, so the answers and the worked solutions are shown below, under each question. Cover them while you work.</p></noscript>'
+    : '';
   const timer = paper.kind === 'open'
     ? `\n    <div class="paper-timer" data-paper-timer>\n      <h3>Timer (optional)</h3>\n      <p>This paper is meant to take ${plural(paper.minutes, 'minute')}. Start the timer when you are ready, or work without one.</p>\n    </div>`
     : '';
   const check = paper.kind === 'open'
     ? `\n    <div class="paper-check" data-paper-check>\n      <h3>Finished?</h3>\n      <p>When you have answered every question you can, check your paper to see your score, the answers and the worked solutions.</p>\n    </div>`
     : '';
+  // The source ends with "What to do next", which belongs after the results: the check box goes in front of it.
+  const [questions, whatNext] = body.trim().split(/(?=<div class="key paper-next">)/);
   const progress = paper.kind === 'guided' ? '\n      <p class="progress-line" data-topic-progress aria-live="polite"></p>' : '';
   return `<main class="book strand-${strand} paper-page" data-book-page="paper" data-topic="paper-${paper.id}" data-paper-id="${paper.id}" data-paper-kind="${paper.kind}" data-paper-style="${paper.style}" data-paper-minutes="${paper.minutes}"${paper.choose ? ` data-paper-answer="${paper.choose.answer}" data-paper-from="${paper.choose.from}"` : ''}>
 <section class="hero book-hero">
@@ -287,7 +292,7 @@ export function renderPaperPage(paper, body, { kinds, styles, titleOf }) {
       <span class="eyebrow">Practice paper &middot; ${kind.name}</span>
       <h1>${paper.title}</h1>
       <p class="lead">${paper.summary}</p>
-      <p class="paper-facts">${kind.plain} &middot; ${lengthOf(paper, ' &middot; ')} &middot; ${styles[paper.style].name} &middot; about ${plural(paper.minutes, 'minute')}</p>${progress}
+      <p class="paper-facts">${kind.plain} &middot; ${paperLength(paper).replace(', ', ' &middot; ')} &middot; ${styles[paper.style].name} &middot; about ${plural(paper.minutes, 'minute')}</p>${progress}
     </div>
   </div>
 </section>
@@ -308,8 +313,8 @@ export function renderPaperPage(paper, body, { kinds, styles, titleOf }) {
 
 <section class="paper-questions">
   <div class="wrap narrow">
-    <h2>The questions</h2>${timer}
-${body.trim()}${check}
+    <h2>The questions</h2>${noScript}${timer}
+${questions.trim()}${check}${whatNext ? `\n${whatNext}` : ''}
   </div>
 </section>
 </main>`;
@@ -319,10 +324,10 @@ ${body.trim()}${check}
 export function renderPapersList(papers, { kinds, styles, titleOf }) {
   if (papers.length === 0) return '<p>No practice papers yet.</p>';
   const items = papers.map((paper) => {
-    const needs = paper.needs.map((id) => `<a href="${id}.html">${titleOf(id)}</a>`).join(', ');
+    const needs = paper.needs.map((id) => ({ title: titleOf(id), href: `${id}.html` }));
     const sample = paper.placeholder ? ' <span class="soon">short sample</span>' : '';
     return `<li><a href="papers/${paper.id}.html">${paper.title}</a> <span class="chip paper-chip">${kinds[paper.kind].name}</span>${sample}<br>
-          <span class="paper-line">${kinds[paper.kind].plain}: ${lengthOf(paper, ', ')}, ${styles[paper.style].name}, about ${plural(paper.minutes, 'minute')}. Finish first: ${needs}.</span></li>`;
+          <span class="paper-line">${kinds[paper.kind].plain}: ${paperLength(paper)}, ${styles[paper.style].name}, about ${plural(paper.minutes, 'minute')}.</span>${renderFinishFirst(needs)}</li>`;
   }).join('\n        ');
   return `<ul class="year-list paper-list" aria-label="Practice papers">\n        ${items}\n      </ul>`;
 }
@@ -375,7 +380,7 @@ export async function buildBeyondPapers({ root, papers, kinds, styles, topics, p
 
     const slug = `courses/beyond/papers/${paper.id}`;
     let body = letterOptions(addQuestionIds(source, `paper-${paper.id}`));
-    if (paper.choose) body = labelParts(body);
+    if (isInParts(paper)) body = labelParts(body);
     body = expandSee(body, pages);
     let content = renderPaperPage(paper, body, { kinds, styles, titleOf });
     content = addHeadingIds(content);

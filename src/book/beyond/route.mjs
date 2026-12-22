@@ -147,12 +147,14 @@ export function renderRoutePapersLine(routeId) {
   return `<p><b>Practice papers.</b> ${steps.join(' ')} The <a href="#practice-papers">list of papers</a> says which topics to finish before each one.</p>`;
 }
 
+/** The topics to finish before a paper, folded away: used by both paper lists (here, and scripts/beyond-papers.mjs on the home page). */
+export const renderFinishFirst = (needs) => `<details><summary>Finish first: ${needs.length} topic${needs.length === 1 ? '' : 's'}</summary><ul>${needs.map((need) => `<li><a href="${need.href}">${need.title}</a></li>`).join('')}</ul></details>`;
+
 /** The practice-paper list, grouped by who each paper suits. Renders nothing while PRACTICE_PAPERS is empty. */
 export function renderPracticePapers(papers = PRACTICE_PAPERS) {
   if (papers.length === 0) return '';
-  const renderNeeds = (needs) => `<details><summary>Finish first: ${needs.length} topic${needs.length === 1 ? '' : 's'}</summary><ul>${needs.map((need) => `<li><a href="${need.href}">${need.title}</a></li>`).join('')}</ul></details>`;
   const renderGroup = (group) => {
-    const items = group.papers.map((p) => `<li><a href="${p.href}">${p.title}</a>. ${p.note}${renderNeeds(p.needs)}</li>`).join('\n        ');
+    const items = group.papers.map((p) => `<li><a href="${p.href}">${p.title}</a>. ${p.note}${renderFinishFirst(p.needs)}</li>`).join('\n        ');
     return `<h3>${group.name}</h3>\n      <ul class="route-papers">\n        ${items}\n      </ul>`;
   };
   return `<h2 id="practice-papers">Practice papers</h2>\n      ${groupPapersByAudience(papers, (p) => p.audience).map(renderGroup).join('\n      ')}`;

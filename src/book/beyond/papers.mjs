@@ -109,6 +109,7 @@ export const PAPERS = [
     style: 'long',
     minutes: 120,
     questions: 6,
+    choose: { answer: 4, from: 6 },
     parts: [4],
     needs: ['step-writing-answers', 'step-approach-paper', 'step-polynomial-roots', 'step-sums-telescoping', 'step-integration-tricks', 'step-inequalities-amgm'],
     summary: 'Six long questions, each worth 20 marks: four on pure maths, one on mechanics and one on probability. A real paper of this kind lasts three hours. This course suggests you read all six, choose four, take two hours and count your best four answers, out of 80.',
