@@ -1,0 +1,87 @@
+<section class="hero" style="padding:56px 0 48px;">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Big ideas: modelling and chance</span>
+      <h1>The birthday problem</h1>
+      <p class="lead">In a room of 23 people, how likely is it that two of them share a birthday? Most people guess far too low, and the reason is a lovely piece of counting. Ages 10 and up; a grown-up can read along.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap" style="max-width:780px;">
+    <p><a href="./">&larr; All the big ideas</a></p>
+
+    <details class="card">
+      <summary>A note for the grown-up</summary>
+      <p>This page is about a result that feels wrong and is right. Listen for the child saying how they first guessed, and for the moment they see that the question is about <em>pairs</em> of people, not about one person&rsquo;s birthday.</p>
+      <p>Try asking: &ldquo;How many different pairs are there?&rdquo;, &ldquo;Why is it easier to count the times <em>nobody</em> matches?&rdquo; and &ldquo;What would you expect in your own class?&rdquo; If you have a group handy, ask everyone for their birthday and see.</p>
+      <p>A common slip is to ask &ldquo;how likely is it that someone shares <em>my</em> birthday?&rdquo;, which is a much smaller chance. The question here is whether <em>any</em> two people match. Another is to think 23 is too small a number to matter beside 365.</p>
+    </details>
+
+    <h2>1. Try it</h2>
+    <p>Imagine 23 people in a room, with birthdays spread evenly through the year (we ignore 29 February). Is it more likely that <b>two of them share a birthday</b>, or that all 23 birthdays are different?</p>
+    <p>Write down your guess before you read on. Then guess again for a group of 60.</p>
+    <details class="card">
+      <summary>Check my guesses</summary>
+      <p>With 23 people it is a little more likely than not that two share a birthday: about 51 in 100. With 60 people it is almost certain, about 99 in 100. Most people guess a much smaller chance, so if you did, you are in good company.</p>
+    </details>
+
+    <h2>2. Spot the pattern</h2>
+    <p>Why is it so big? Here is a clue. Count the <b>pairs</b> of people instead of the people. With 3 people there are 3 pairs. With 4 people there are 6 pairs, and with 5 people there are 10. Does that list look familiar? How many pairs do you think there are with 23 people?</p>
+    <details class="card">
+      <summary>Check my answers</summary>
+      <p>It is the same list as on the <a href="handshakes.html">handshakes page</a>: 3, 6, 10, and so on, because a pair of people is just a handshake. With 23 people, each person pairs with the 22 others, which gives 23 &times; 22 = 506. But that counts every pair twice, once from each person&rsquo;s side, so halve it: 253 pairs.</p>
+    </details>
+    <p>That is 253 pairs that could match, not 23. Each pair is unlikely to match on its own, but there are a lot of pairs.</p>
+
+    <h2>3. Why it works</h2>
+    <p>To work out the chance of a match, it is easier to work out the chance of <em>no match at all</em>, and take that away from certain.</p>
+    <p>Line the people up. The first person can have any birthday. The second person avoids the first person&rsquo;s day with 364 days out of 365. The third person has to avoid both days, so 363 days out of 365. For three people, the chance that nobody matches is</p>
+    <p style="text-align:center;font-weight:700;">364/365 &times; 363/365 &asymp; 0.992</p>
+    <p>so the chance of a match is only about 0.008, less than 1 in 100. But each new person multiplies the &ldquo;nobody matches&rdquo; chance by another number that is a little smaller than 1, and the more people there are, the smaller each new number is. After 23 people the &ldquo;nobody matches&rdquo; chance has dropped to just under a half.</p>
+    <figure class="figure" style="margin:16px 0;">
+      <svg viewBox="0 0 320 190" width="420" height="250" role="img" aria-labelledby="bp-title bp-desc" style="max-width:100%;height:auto;">
+        <title id="bp-title">Bar chart: the chance that two people share a birthday, for groups of 10 to 50</title>
+        <desc id="bp-desc">Six bars. A group of 10 people has about 12 in 100. A group of 20 has about 41 in 100. A group of 23 has about 51 in 100. A group of 30 has about 71 in 100. A group of 40 has about 89 in 100. A group of 50 has about 97 in 100. The bars rise quickly and the bar for 23 is just over halfway.</desc>
+        <line x1="30" y1="150" x2="310" y2="150" stroke="#1d1b2e" stroke-width="1.5"/>
+        <line x1="30" y1="87" x2="310" y2="87" stroke="#1d1b2e" stroke-width="1" stroke-dasharray="4 4"/>
+        <text x="26" y="91" font-family="sans-serif" font-size="10" text-anchor="end" fill="#1d1b2e">50</text>
+        <text x="26" y="154" font-family="sans-serif" font-size="10" text-anchor="end" fill="#1d1b2e">0</text>
+        <text x="26" y="24" font-family="sans-serif" font-size="10" text-anchor="end" fill="#1d1b2e">100</text>
+        <rect x="42" y="135" width="30" height="15" fill="#d8e8ff" stroke="#1d1b2e" stroke-width="1.5"/>
+        <rect x="87" y="98" width="30" height="52" fill="#d8e8ff" stroke="#1d1b2e" stroke-width="1.5"/>
+        <rect x="132" y="86" width="30" height="64" fill="#ffe9a8" stroke="#1d1b2e" stroke-width="1.5"/>
+        <rect x="177" y="61" width="30" height="89" fill="#d8e8ff" stroke="#1d1b2e" stroke-width="1.5"/>
+        <rect x="222" y="38" width="30" height="112" fill="#d8e8ff" stroke="#1d1b2e" stroke-width="1.5"/>
+        <rect x="267" y="28" width="30" height="122" fill="#d8e8ff" stroke="#1d1b2e" stroke-width="1.5"/>
+        <g font-family="sans-serif" font-size="12" text-anchor="middle" fill="#1d1b2e">
+          <text x="57" y="168">10</text><text x="102" y="168">20</text><text x="147" y="168" font-weight="700">23</text><text x="192" y="168">30</text><text x="237" y="168">40</text><text x="282" y="168">50</text>
+          <text x="170" y="185">people in the group</text>
+        </g>
+      </svg>
+      <figcaption>The chance (out of 100) that at least two people share a birthday. The bar for 23 people is the first one past halfway.</figcaption>
+    </figure>
+    <p>How does the chance at 40 people compare with the chance at 20? Is it twice as big?</p>
+    <details class="card">
+      <summary>Check what the chart shows</summary>
+      <p>Yes, it is more than twice as big: about 41 in 100 at 20 people, and about 89 in 100 at 40 people. But the chance can never go above 100 in 100, so it must slow down and creep towards certain. The number of pairs grows much faster than the number of people (190 pairs for 20 people, 780 for 40), and that is what pushes the chance up so fast at first.</p>
+    </details>
+
+    <h2>4. Predict, then check</h2>
+    <p>How many pairs are there in a group of 30 people? Predict the number of pairs, and then say whether you expect a shared birthday to be more or less likely than in a group of 23, and why.</p>
+    <details class="card">
+      <summary>Check my answer</summary>
+      <p>With 30 people there are 30 &times; 29 &divide; 2 = 435 pairs. That is far more than the 253 pairs for 23 people, so a match is more likely: the chart shows about 71 in 100.</p>
+    </details>
+
+    <h2>5. Where next?</h2>
+    <ul>
+      <li><b>Try your own:</b> ask 23 people you know for their birthdays (the month and the day) and write them in a list. Is there a match? Pool results with other people to see how often it happens.</li>
+      <li><b>Think about it:</b> real birthdays are not spread perfectly evenly through the year. Would that make a shared birthday a little more likely, or a little less? The honest answer is that it makes one slightly <em>more</em> likely.</li>
+    </ul>
+    <p>Counting every way something can happen is the heart of <a href="../courses/gcse/probability-basics.html">probability</a>, and finding the chance that several things all happen is at the heart of <a href="../courses/ks3/y9-combined-events.html">combined events</a> and of <a href="../courses/a-level-statistics/probability-laws.html">the laws of probability</a>.</p>
+
+    {big-ideas-next}
+  </div>
+</section>
