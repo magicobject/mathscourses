@@ -7,6 +7,6 @@ export const UNIT = {
   blurb: "Measure chance on a scale from 0 to 1",
   needs: ["y7-fdp"],
   leadsTo: ["probability-basics"],
-  words: ["probability","outcome"],
+  words: ["probability","outcome","fair"],
   flip: "Start with the probability and work back to the numbers: if the chance of red is one fifth and the bag holds 15 counters, then 3 of them are red.",
 };
