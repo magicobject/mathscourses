@@ -73,6 +73,17 @@ export function initNumberLines(doc) {
       return button;
     });
     track.append(...buttons);
+    // A plain arrow with a fade at the right edge says "there are more numbers this way". It shows only while the line runs on
+    // past the box, and it never moves. It is drawn, not spoken: the number buttons already say every number.
+    const frame = doc.createElement('div');
+    frame.className = 'ks1-nl-frame';
+    const more = doc.createElement('span');
+    more.className = 'ks1-nl-more';
+    more.setAttribute('aria-hidden', 'true');
+    more.textContent = '\u25B6';
+    frame.append(track, more);
+    const showMore = () => { more.hidden = !(track.scrollWidth - track.clientWidth - track.scrollLeft > 4); };
+    track.addEventListener('scroll', showMore);
     const makeHop = (label, direction) => {
       const button = doc.createElement('button');
       button.type = 'button';
@@ -101,6 +112,7 @@ export function initNumberLines(doc) {
       live.textContent = '';
       if (announce) requestAnimationFrame(() => { live.textContent = lineWords(position, previous, hopped ? range : undefined); });
       tool.dataset.position = String(position);
+      showMore();
     };
     function move(next, focused, hopped = false) {
       const previous = position;
@@ -109,7 +121,7 @@ export function initNumberLines(doc) {
       focused.focus();
     }
     tool.querySelector('.manip-fallback')?.setAttribute('hidden', '');
-    tool.append(track, controls, live);
+    tool.append(frame, controls, live);
     render(false);
   }
   return tools.length;

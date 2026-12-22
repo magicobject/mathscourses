@@ -73,4 +73,15 @@ export const PAPERS = [
     summary: 'Three multiple-choice questions on the habits, with no clues and an optional timer. Check the whole paper at the end to see the answers and worked solutions.',
     placeholder: true,
   },
+  {
+    id: 'guided-reasoning-paper',
+    title: 'Habits, fluency and logic: a full guided paper',
+    kind: 'guided',
+    style: 'mc',
+    minutes: 75,
+    questions: 20,
+    parts: [1, 2, 3],
+    needs: ['habit-exam-craft', 'gym-inequalities', 'gym-sketching', 'logic-quantifiers', 'logic-judging-proofs', 'logic-ordering-proofs', 'tmua-multiple-choice'],
+    summary: 'Twenty multiple-choice questions on the habits, the fluency gym and logic, getting harder as you go. Every question has clues that send you back to the part of the course that teaches the idea.',
+  },
 ];

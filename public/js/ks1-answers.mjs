@@ -174,6 +174,12 @@ export function markClaim(config, chosenVerdict, examples, chosenExample) {
 
 let nextId = 0;
 
+const DUCK_PICTURE = '<svg class="ks1-duck" viewBox="0 0 64 56" width="56" height="49" aria-hidden="true" focusable="false">'
+  + '<path class="ks1-duck-body" d="M5 27 Q11 34 19 31 Q27 28 35 31 L49 33 Q59 37 57 45 Q54 53 38 53 L23 53 Q7 52 6 40 Z"/>'
+  + '<circle class="ks1-duck-body" cx="41" cy="20" r="12"/>'
+  + '<path class="ks1-duck-beak" d="M51 17 Q60 16 62 21 Q58 26 51 24 Z"/>'
+  + '<circle class="ks1-duck-eye" cx="44" cy="16" r="2.3"/></svg>';
+
 /** @param {Document} doc */
 export function initAnswers(doc) {
   const questions = [...doc.querySelectorAll('.ks1-q[data-ks1-answer]')];
@@ -201,6 +207,12 @@ function setUp(doc, question) {
   const rungs = [...question.querySelectorAll(':scope > .ladder > li')];
   let shown = 0;
   rungs.forEach((rung) => { rung.hidden = true; });
+  // "Tell the duck" needs a duck on the screen: a plain drawing shows beside that clue (decorative; the words say it all).
+  for (const rung of rungs) {
+    if (!/^\s*tell the duck/i.test(rung.textContent)) continue;
+    rung.classList.add('ks1-duck-clue');
+    rung.insertAdjacentHTML('afterbegin', DUCK_PICTURE);
+  }
   let clue = null;
   if (rungs.length) {
     clue = make('button', 'ks1-switch ks1-q-clue', WORDS.clue);
