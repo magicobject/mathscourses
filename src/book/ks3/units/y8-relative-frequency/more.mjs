@@ -13,8 +13,8 @@ export const MORE = {
     { subject: 'Computing', note: 'A computer can simulate thousands of dice rolls in a blink. People use simulations to test ideas when real experiments would be slow or costly.' },
   ],
   puzzle: {
-    q: 'Roll a fair dice again and again until you get your first 6. Count how many rolls it took. Do this 10 times and find the mean number of rolls. What mean would you expect if you did it a very large number of times? Is the mean from your 10 goes close to that?',
+    q: 'Roll a fair dice again and again until you get your first 6. Count how many rolls it took. Do this 10 times and find the mean number of rolls (add your 10 counts and divide by 10). What mean would you expect if you did it a very large number of times? Is the mean from your 10 goes close to that?',
     hint: 'Think about how many rolls you would expect to wait if a 6 comes up about once in every 6 rolls.',
-    a: 'In the long run the mean is 6 rolls. A 6 comes up on about 1 roll in 6, so on average you wait about 6 rolls to see one. A single go can take 1 roll or 20 rolls, and with only 10 goes your mean could easily be anywhere from about 4 to 9. If you pool the results of the whole class, the mean should move close to 6. More trials make the estimate better.',
+    a: 'In the long run the mean is 6 rolls. A 6 comes up on about 1 roll in 6, so on average you wait about 6 rolls to see one. A single go can take 1 roll or 20 rolls, and with only 10 goes your mean could well be anywhere from about 4 to 9. If you pool the results of the whole class, the mean should move close to 6. More trials make the estimate better.',
   },
 };
