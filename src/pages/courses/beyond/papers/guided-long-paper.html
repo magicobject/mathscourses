@@ -14,7 +14,7 @@
     <p>{m:frac(1, (2r-1)(2r+1))-frac(1, (2r+1)(2r+3))=frac((2r+3)-(2r-1), (2r-1)(2r+1)(2r+3))=frac(4, (2r-1)(2r+1)(2r+3))},</p>
     <p>which is the right-hand side. So the identity holds for every positive whole number {m:r}.</p>
     <ul class="markscheme"><li><b>M1</b> for writing both fractions over the common denominator {m:(2r-1)(2r+1)(2r+3)}</li><li><b>A1</b> for the numerator {m:(2r+3)-(2r-1)=4}</li><li><b>C1</b> for working from one side to the other and ending with a sentence that says the identity holds</li></ul>
-    <p><b>The trap:</b> starting from the answer and working back to something true, or writing both sides with an equals sign between them and &ldquo;simplifying both&rdquo;. That proves nothing and loses the C mark, even when the algebra is right. The other slip is the sign: {m:(2r+3)-(2r-1)} is 4, not {m:4r+2}.</p>
+    <p><b>The trap:</b> starting from the answer and working back to something true, or writing both sides with an equals sign between them and &ldquo;simplifying both&rdquo;. That proves nothing and loses the C mark, even when the algebra is right. The other slip is the sign: {m:(2r+3)-(2r-1)} is 4, not 2 and not {m:4r+2}.</p>
   </div>
 </div>
 <div class="q" data-type="show" data-marks="5">
@@ -55,8 +55,8 @@
 <div class="q" data-type="show" data-marks="7">
   <p class="qtext"><b>(iv)</b> [7 marks] Let {m:T_n=sum(r=1, n) frac(2r+5, (2r-1)(2r+1)(2r+3))}. Show that {m:T_n=frac(2, 3)-frac(n+2, (2n+1)(2n+3))}, and state the limit of {m:T_n} as {m:n -> infinity}. Write your answer on paper, then open the mark scheme.</p>
   <ol class="ladder">
-    <li>Split the numerator so that one piece cancels a factor of the denominator: {m:2r+5} is {m:2r-1} plus 6. What does {m:frac(2r-1, (2r-1)(2r+1)(2r+3))} cancel to? See {see:step-sums-telescoping#1}.</li>
-    <li>You now have two sums: the sum of {m:frac(1, (2r+1)(2r+3))}, and 6 times {m:S_n}. Do not work {m:S_n} out again: part (ii) gives it. See {see:step-approach-structure#2}.</li>
+    <li>Can you split the numerator so that one piece cancels a factor of the denominator? See {see:step-sums-telescoping#1}.</li>
+    <li>{m:2r+5} is {m:2r-1} plus 6, and {m:frac(2r-1, (2r-1)(2r+1)(2r+3))} cancels. You now have two sums: the sum of {m:frac(1, (2r+1)(2r+3))}, and 6 times {m:S_n}. Do not work {m:S_n} out again: part (ii) gives it. See {see:step-approach-structure#2}.</li>
     <li>Write {m:frac(1, (2r+1)(2r+3))} as {m:frac(1, 2)(frac(1, 2r+1)-frac(1, 2r+3))}. Its sum cancels in the same way as in part (ii).</li>
   </ol>
   <div class="solution">
@@ -72,7 +72,7 @@
     <p><b>The trap:</b> the partial fractions in full, {m:frac(3, 4(2r-1))-frac(1, 2r+1)+frac(1, 4(2r+3))}, also work, but the pieces cancel across gaps of one and two terms at once, and students who write out too few terms lose a survivor ({see:step-sums-telescoping#3}). Splitting the numerator first keeps every sum to one you have already done. Forgetting the {m:frac(1, 2)} in {m:U_n} is the other common slip: check {m:U_1=frac(1, 15)}.</p>
     <p><b>The whole question.</b> Marks: (i) 3, (ii) 5, (iii) 5, (iv) 7, a total of 20. A {term:time-budget} of 30 minutes is about 4, 8, 7 and 11 minutes.</p>
     <p><b>What a partial answer still earns:</b> the results of (i) and (ii) are printed in the question, so a student who cannot prove (ii) can still use its result in (iii) and (iv): parts (i), (iii) and (iv) are worth 15 of the 20 marks without a proof of (ii) ({see:step-approach-unseen#3}). Part (i) in full and the cancelling in (ii), with no single fraction at the end, is worth 6 marks.</p>
-    <p><b>What the question tests:</b> whether you see that one identity, used once, does three jobs. The cancelling is the heart of the question, and the friendly first term {m:frac(1, 3)} keeps the arithmetic short. The threshold in (iii) is set so that the obvious estimate is one short: the marks go to the student who tests the boundary instead of trusting a rounded root.</p>
+    <p><b>What the question tests:</b> whether you see that one identity, used once, does three jobs. The cancelling is the heart of the question, and the friendly first term {m:frac(1, 3)} keeps the arithmetic short. The threshold in (iii) is set so that the quick estimate is one short: the marks go to the student who tests the boundary instead of trusting a rounded root.</p>
   </div>
 </div>
 
@@ -218,10 +218,10 @@
     <p>If {m:alpha}, {m:beta} and {m:gamma} are real, each square on the left is at least 0, so {m:alpha^2+beta^2+gamma^2>=alpha beta+beta gamma+gamma alpha}. By part (i) this is {m:a^2-2b>=b}, that is, {m:a^2>=3b}. Equality holds only when all three squares are 0, that is, only when {m:alpha=beta=gamma}.</p>
     <p>For {m:x^3-6x^2+13x-k=0}, {m:a=6} and {m:b=13}, so {m:a^2=36} and {m:3b=39}. Since {m:36<39}, the roots are not all real (this is the {term:contrapositive} of the result above), whatever the value of {m:k}, because {m:k} plays no part in the test. As in part (iii), the non-real roots come in conjugate pairs, so the equation has exactly one real root for every real {m:k}.</p>
     <ul class="markscheme"><li><b>M1</b> for writing the difference as a sum of three squares (or another valid route)</li><li><b>A1</b> for the identity with {m:2(alpha^2+beta^2+gamma^2)-2(alpha beta+beta gamma+gamma alpha)}</li><li><b>A1</b> for {m:a^2>=3b}, using part (i)</li><li><b>B1</b> for the equality case {m:alpha=beta=gamma}</li><li><b>M1</b> for {m:a=6}, {m:b=13} and {m:36<39}</li><li><b>C1</b> for the conclusion: by the contrapositive the roots are not all real, for every {m:k}, and conjugate pairs leave exactly one real root</li></ul>
-    <p><b>The trap:</b> trying the test from part (iii) on the family. There {m:a^2-2b=36-26=10}, which is positive, so the sum of the squares tells you nothing; the sharper test {m:a^2>=3b} is what settles it. Another route, showing the cubic is always increasing because its derivative {m:3x^2-12x+13} has a negative discriminant, is correct mathematics, but &ldquo;hence&rdquo; asks for this result, and on a real paper that route may not earn the marks.</p>
+    <p><b>The trap:</b> trying the test from part (iii) on the family. There {m:a^2-2b=36-26=10}, which is positive, so the sum of the squares tells you nothing; the sharper test {m:a^2>=3b} is what settles it. Another route, showing the cubic is always increasing because its derivative {m:3x^2-12x+13} has a negative discriminant, is correct mathematics, but &ldquo;hence&rdquo; asks for this result, so the marks here are for using it.</p>
     <p><b>The whole question.</b> Marks: (i) 5, (ii) 4, (iii) 5, (iv) 6, a total of 20. A {term:time-budget} of 30 minutes is about 7, 5, 8 and 10 minutes.</p>
     <p><b>What a partial answer still earns:</b> every result in (i) and (ii) is printed, so a student stuck on (i) can still do (iii) for 5 marks and all of (iv). The square trick in the first half of (iv) needs only the printed result of (i). A student who does (iii) and (iv) alone, using the printed results, can earn 11 ({see:step-approach-unseen#3}).</p>
-    <p><b>What the question tests:</b> whether you can work with the roots without ever finding them. The cubic in (iii) has one ugly real root, and the question is built so that you never need it. The step from (iii) to (iv), from a test that sometimes works to one that always does, is the kind of turn a real paper takes in its last part.</p>
+    <p><b>What the question tests:</b> whether you can work with the roots without ever finding them. The cubic in (iii) has one ugly real root, and the question is built so that you never need it. The step from (iii) to (iv), from a test that sometimes works to one that always does, is a turn a last part can take: from a special case to a sharper general test.</p>
   </div>
 </div>
 
@@ -294,6 +294,6 @@
     <p><b>The trap:</b> answering 11, the position of the last term below 1000, or 10, from solving {m:2^n>1000} and forgetting the 3 in the formula. Writing the terms in a numbered list, {m:u_0} first, prevents both.</p>
     <p><b>The whole question.</b> Marks: (i) 4, (ii) 4, (iii) 5, (iv) 7, a total of 20. A {term:time-budget} of 30 minutes is about 6, 5, 8 and 11 minutes.</p>
     <p><b>What a partial answer still earns:</b> the formula in (i), the fact in (ii) and the two results in (iii) are all printed, so each part can be done using the earlier results even if you could not prove them. Part (iv) alone is worth 7 marks from the printed result of (iii) ({see:step-approach-unseen#3}).</p>
-    <p><b>What the question tests:</b> whether you notice that part (ii) is the key. The ratios of terms approach the larger root of the auxiliary equation, here 2; the exact error {m:frac((-1)^n, u_n)} shows how fast, and from which side. In a real paper the last part might ask the same about a rule whose roots are not whole numbers, such as {m:u_(n+2)=u_(n+1)+u_n}, where the ratios approach {m:frac(1+sqrt(5), 2)}.</p>
+    <p><b>What the question tests:</b> whether you notice that part (ii) is the key. The ratios of terms approach the larger root of the auxiliary equation, here 2; the exact error {m:frac((-1)^n, u_n)} shows how fast, and from which side. A last part can turn like this to a rule whose roots are not whole numbers, such as {m:u_(n+2)=u_(n+1)+u_n}, where the ratios approach {m:frac(1+sqrt(5), 2)}.</p>
   </div>
 </div>

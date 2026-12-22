@@ -345,15 +345,16 @@ function startPaper(main) {
     againBtn.hidden = false;
   }
   checkBtn.addEventListener('click', () => {
-    const blanks = items.filter((i) => i.radios && !attempt.picks[i.qid]).map((i) => i.number);
+    // The unanswered items themselves (not their numbers): a part's number can be a label such as "2(i)".
+    const blanks = items.filter((i) => i.radios && !attempt.picks[i.qid]);
     if (blanks.length && !confirmBlanks) {
       confirmBlanks = true;
       // Each question number is a link to that question.
-      const link = (n) => el('a', { href: `#${items[n - 1].q.id}`, text: String(n) });
+      const link = (item) => el('a', { href: `#${item.q.id}`, text: String(item.number) });
       const which = [blanks.length === 1 ? 'question ' : 'questions '];
-      blanks.forEach((n, i) => {
+      blanks.forEach((item, i) => {
         if (i > 0) which.push(i === blanks.length - 1 ? ' and ' : ', ');
-        which.push(link(n));
+        which.push(link(item));
       });
       summary.replaceChildren(
         el('p', {}, 'You have not answered ', ...which, '. A blank scores nothing and a guess may score, so have a go.'),

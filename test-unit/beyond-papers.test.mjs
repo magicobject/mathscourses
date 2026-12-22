@@ -161,6 +161,12 @@ test('a long paper to choose from ("choose"): the registry check, the question h
   assert.match(renderPapersList([good], { kinds: PAPER_KINDS, styles: PAPER_STYLES, titleOf }), /2 questions in 4 parts, answer any 1, long questions/);
 });
 
+test('the exam-conditions script finds a question by its item, never by its number, since a part is numbered "2(i)"', () => {
+  const script = readFileSync(join(ROOT, 'public', 'js', 'beyond-paper.mjs'), 'utf8');
+  assert.doesNotMatch(script, /items\[[^\]]*-\s*1\]/, 'no items[number - 1]');
+  assert.match(script, /number: q\.dataset\.part \?\? index \+ 1/);
+});
+
 // ---------- links back into the course ----------
 
 test('every {see:} link in every paper resolves to a live topic page and, where it names one, an existing section', () => {
