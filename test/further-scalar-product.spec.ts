@@ -170,7 +170,7 @@ test.describe('the maths is drawn and the page is navigable', () => {
     expect(alternatives.filter((text) => text.trim() === '')).toEqual([]);
     expect(alternatives.some((text) => text.includes('column vector'))).toBe(true);
     expect(alternatives.some((text) => text.includes('a.b'))).toBe(true);
-    expect(alternatives.some((text) => text.includes('|a||b|cos theta'))).toBe(true);
+    expect(alternatives.some((text) => text.includes('|a||b| cos theta'))).toBe(true);
     await expect(page.locator('main math mtable').first()).toBeAttached();
     await expect(page.locator('main math mfrac').first()).toBeAttached();
     await expect(page.locator('main math msqrt').first()).toBeAttached();
