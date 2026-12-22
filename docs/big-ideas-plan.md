@@ -66,3 +66,6 @@ Big Ideas is **its own application** for the CI gate (`scripts/site-apps.mjs`, i
 
 ## Six more pages (22 Dec 2026, owner's go-ahead)
 Added the birthday problem (modelling and chance), adding 1 to 100 (generalisation), Pythagoras from a picture (proof), 0.999&hellip; equals 1 (infinity), the seven bridges (representation) and climbing stairs and the Fibonacci numbers (pattern). Each follows the usual shape (Try it, Spot the pattern, Why it works, Predict then check, Where next), has a grown-up note, a "Keep exploring" pair and course topics. Every maths statement and drawing was checked by a reviewer other than the author. The strand now has 17 pages.
+
+## Six more pages, batch three (22 Dec 2026, owner's go-ahead)
+Pascal's triangle, the infinite hotel, the Tower of Hanoi, the pigeonhole principle, cutting a pizza and the sieve of Eratosthenes. Same shape, checks and review as the earlier pages. The strand now has 23 pages.

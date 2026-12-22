@@ -1,0 +1,97 @@
+<section class="hero" style="padding:56px 0 48px;">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Big ideas: pattern</span>
+      <h1>Finding the primes with a sieve</h1>
+      <p class="lead">A prime number can only be shared out evenly by 1 and itself. Is there a way to find all the primes up to 100 without testing each number one by one? A very old method does it by crossing things out. Ages 8 to 11; a grown-up can read along with younger children.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap" style="max-width:780px;">
+    <p><a href="./">&larr; All the big ideas</a></p>
+
+    <details class="card">
+      <summary>A note for the grown-up</summary>
+      <p>This page is about finding numbers by removing the ones you do not want. Listen for the child noticing that crossing out multiples of 2 removes half of everything in one go.</p>
+      <p>Try asking: &ldquo;Why can we cross out all the multiples of a prime?&rdquo;, &ldquo;What is the next number that is still standing?&rdquo; and &ldquo;When can we stop?&rdquo; Doing it on a printed grid with colouring pencils works well.</p>
+      <p>A common slip is to cross out the prime itself along with its multiples. Another is to think 1 is prime. It is not: a prime has exactly two factors, and 1 has only one.</p>
+    </details>
+
+    <h2>1. Try it</h2>
+    <p>Write the numbers from 1 to 30 in rows of ten. Cross out 1, because it is not prime. Circle 2, and cross out every other multiple of 2 (4, 6, 8, and so on). Circle the next number that has not been crossed out, which is 3, and cross out all its multiples. Keep going until nothing is left uncrossed except circled numbers. Which numbers are circled?</p>
+    <details class="card">
+      <summary>Check my answers</summary>
+      <p>The circled numbers are the primes up to 30: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29. Here is the picture.</p>
+    <figure class="figure" style="margin:16px 0;">
+      <svg viewBox="0 0 330 108" width="460" height="150" role="img" aria-labelledby="sv-title sv-desc" style="max-width:100%;height:auto;">
+        <title id="sv-title">The numbers 1 to 30, with the primes picked out in yellow</title>
+        <desc id="sv-desc">A grid of the numbers 1 to 30 in three rows of ten. The numbers 2, 3, 5, 7, 11, 13, 17, 19, 23 and 29 are shaded yellow. The other numbers apart from 1 are shaded grey because they are multiples of a smaller number.</desc>
+        <g font-family="sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#1d1b2e" stroke="#1d1b2e" stroke-width="1.5">
+        <rect x="8" y="8" width="28" height="28" rx="4" fill="#fff"/><text x="22" y="27" stroke="none">1</text>
+        <rect x="40" y="8" width="28" height="28" rx="4" fill="#ffe9a8" stroke-width="3"/><text x="54" y="27" stroke="none">2</text>
+        <rect x="72" y="8" width="28" height="28" rx="4" fill="#ffe9a8" stroke-width="3"/><text x="86" y="27" stroke="none">3</text>
+        <rect x="104" y="8" width="28" height="28" rx="4" fill="#e6e6ee"/><text x="118" y="27" stroke="none">4</text>
+        <rect x="136" y="8" width="28" height="28" rx="4" fill="#ffe9a8" stroke-width="3"/><text x="150" y="27" stroke="none">5</text>
+        <rect x="168" y="8" width="28" height="28" rx="4" fill="#e6e6ee"/><text x="182" y="27" stroke="none">6</text>
+        <rect x="200" y="8" width="28" height="28" rx="4" fill="#ffe9a8" stroke-width="3"/><text x="214" y="27" stroke="none">7</text>
+        <rect x="232" y="8" width="28" height="28" rx="4" fill="#e6e6ee"/><text x="246" y="27" stroke="none">8</text>
+        <rect x="264" y="8" width="28" height="28" rx="4" fill="#e6e6ee"/><text x="278" y="27" stroke="none">9</text>
+        <rect x="296" y="8" width="28" height="28" rx="4" fill="#e6e6ee"/><text x="310" y="27" stroke="none">10</text>
+        <rect x="8" y="40" width="28" height="28" rx="4" fill="#ffe9a8" stroke-width="3"/><text x="22" y="59" stroke="none">11</text>
+        <rect x="40" y="40" width="28" height="28" rx="4" fill="#e6e6ee"/><text x="54" y="59" stroke="none">12</text>
+        <rect x="72" y="40" width="28" height="28" rx="4" fill="#ffe9a8" stroke-width="3"/><text x="86" y="59" stroke="none">13</text>
+        <rect x="104" y="40" width="28" height="28" rx="4" fill="#e6e6ee"/><text x="118" y="59" stroke="none">14</text>
+        <rect x="136" y="40" width="28" height="28" rx="4" fill="#e6e6ee"/><text x="150" y="59" stroke="none">15</text>
+        <rect x="168" y="40" width="28" height="28" rx="4" fill="#e6e6ee"/><text x="182" y="59" stroke="none">16</text>
+        <rect x="200" y="40" width="28" height="28" rx="4" fill="#ffe9a8" stroke-width="3"/><text x="214" y="59" stroke="none">17</text>
+        <rect x="232" y="40" width="28" height="28" rx="4" fill="#e6e6ee"/><text x="246" y="59" stroke="none">18</text>
+        <rect x="264" y="40" width="28" height="28" rx="4" fill="#ffe9a8" stroke-width="3"/><text x="278" y="59" stroke="none">19</text>
+        <rect x="296" y="40" width="28" height="28" rx="4" fill="#e6e6ee"/><text x="310" y="59" stroke="none">20</text>
+        <rect x="8" y="72" width="28" height="28" rx="4" fill="#e6e6ee"/><text x="22" y="91" stroke="none">21</text>
+        <rect x="40" y="72" width="28" height="28" rx="4" fill="#e6e6ee"/><text x="54" y="91" stroke="none">22</text>
+        <rect x="72" y="72" width="28" height="28" rx="4" fill="#ffe9a8" stroke-width="3"/><text x="86" y="91" stroke="none">23</text>
+        <rect x="104" y="72" width="28" height="28" rx="4" fill="#e6e6ee"/><text x="118" y="91" stroke="none">24</text>
+        <rect x="136" y="72" width="28" height="28" rx="4" fill="#e6e6ee"/><text x="150" y="91" stroke="none">25</text>
+        <rect x="168" y="72" width="28" height="28" rx="4" fill="#e6e6ee"/><text x="182" y="91" stroke="none">26</text>
+        <rect x="200" y="72" width="28" height="28" rx="4" fill="#e6e6ee"/><text x="214" y="91" stroke="none">27</text>
+        <rect x="232" y="72" width="28" height="28" rx="4" fill="#e6e6ee"/><text x="246" y="91" stroke="none">28</text>
+        <rect x="264" y="72" width="28" height="28" rx="4" fill="#ffe9a8" stroke-width="3"/><text x="278" y="91" stroke="none">29</text>
+        <rect x="296" y="72" width="28" height="28" rx="4" fill="#e6e6ee"/><text x="310" y="91" stroke="none">30</text>
+        </g>
+      </svg>
+      <figcaption>The primes up to 30 in yellow with a thick outline. The grey numbers were crossed out as multiples.</figcaption>
+    </figure>
+
+    </details>
+
+    <h2>2. Spot the pattern</h2>
+    <p>Try the same on 1 to 100. After you cross out the multiples of every prime up to 10, are there any numbers that are not crossed out and are not prime? How many numbers are left?</p>
+    <details class="card">
+      <summary>Check my answer</summary>
+      <p>Every number still standing is prime. There are 25 primes up to 100: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97.</p>
+    </details>
+
+    <h2>3. Why it works</h2>
+    <p>Why can you stop after 7? Suppose a number up to 100 is not prime. Then it is made by multiplying two numbers that are bigger than 1 and smaller than it. They cannot both be bigger than 10, because 11 &times; 11 = 121, which is more than 100. So at least one of them is 10 or less, and so the number has a prime factor of 7 or less, which means it is a multiple of 2, 3, 5 or 7. Those multiples are exactly the numbers you crossed out.</p>
+    <p>And why is every number still standing prime? Anything that is not prime has a prime factor of 7 or less, so it was crossed out when you handled that prime.</p>
+
+    <h2>4. Predict, then check</h2>
+    <p>If you wanted the primes up to 200, which primes would you need to cross out multiples of? Decide before you work it out. (Hint: find the first number whose square is more than 200.)</p>
+    <details class="card">
+      <summary>Check my answer</summary>
+      <p>The square of 14 is 196 and the square of 15 is 225, so a non-prime up to 200 has a prime factor of 14 or less. You would cross out multiples of 2, 3, 5, 7, 11 and 13.</p>
+    </details>
+
+
+    <h2>5. Where next?</h2>
+    <ul>
+      <li><b>Try your own:</b> use the sieve to find the primes up to 100, and look for pairs of primes that are two apart, such as 11 and 13. These are called twin primes. How many pairs can you find?</li>
+      <li><b>Think about it:</b> the sieve only ever finds primes up to the number you choose. Does the list of primes ever stop? See the <a href="infinite-primes.html">infinite primes</a> page.</li>
+    </ul>
+    <p>Primes, multiples and <a href="../courses/ks3/y7-factors-primes.html">factors</a> are the key words here, and the reason for stopping early is the idea behind <a href="../courses/gcse/factors-multiples.html">prime factors</a>.</p>
+
+    {big-ideas-next}
+  </div>
+</section>
