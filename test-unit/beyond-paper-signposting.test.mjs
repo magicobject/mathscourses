@@ -19,7 +19,7 @@ test('every paper is in one audience group, and the guided paper comes before it
 
 test('the length of a paper counts its questions, not its parts, when the student chooses', () => {
   assert.equal(paperLength(paperById('guided-long-paper')), '4 questions in 16 parts, answer any 3');
-  assert.equal(paperLength({ questions: 6, choose: { answer: 4, from: 6 } }), '6 questions, answer any 4');
+  assert.equal(paperLength(paperById('open-long-paper')), '6 questions, answer any 4');
   assert.equal(paperLength({ questions: 20 }), '20 questions');
   assert.doesNotMatch(renderPracticePapers(), /: 16 questions/);
 });

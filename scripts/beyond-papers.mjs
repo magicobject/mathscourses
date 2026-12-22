@@ -13,6 +13,7 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { NAV } from '../src/pages.config.mjs';
+import { paperLength, renderFinishFirst } from '../src/book/beyond/route.mjs';
 import { addQuestionIds, checkClosedAttributes, expandInline, addHeadingIds, renderAnswerKey, plainText } from './book-lib.mjs';
 import { buildSearchIndex, renderSearchBox } from './book-search-lib.mjs';
 import { loadShell, renderShell } from './page-shell.mjs';
@@ -249,12 +250,6 @@ export function renderNotice(paper, styles) {
 }
 
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
-/** "16 questions", or on a paper with choose "4 questions in 16 parts · answer any 3" (joined by `join`), without "in ... parts" when each question is whole. */
-function lengthOf(paper, join) {
-  if (!paper.choose) return plural(paper.questions, 'question');
-  const inParts = isInParts(paper) ? ` in ${plural(paper.questions, 'part')}` : '';
-  return `${plural(paper.choose.from, 'question')}${inParts}${join}answer any ${paper.choose.answer}`;
-}
 
 /** The whole page content (the <main> element) for one paper. */
 export function renderPaperPage(paper, body, { kinds, styles, titleOf }) {
@@ -287,6 +282,8 @@ export function renderPaperPage(paper, body, { kinds, styles, titleOf }) {
   const check = paper.kind === 'open'
     ? `\n    <div class="paper-check" data-paper-check>\n      <h3>Finished?</h3>\n      <p>When you have answered every question you can, check your paper to see your score, the answers and the worked solutions.</p>\n    </div>`
     : '';
+  // The source ends with "What to do next", which belongs after the results: the check box goes in front of it.
+  const [questions, whatNext] = body.trim().split(/(?=<div class="key paper-next">)/);
   const progress = paper.kind === 'guided' ? '\n      <p class="progress-line" data-topic-progress aria-live="polite"></p>' : '';
   return `<main class="book strand-${strand} paper-page" data-book-page="paper" data-topic="paper-${paper.id}" data-paper-id="${paper.id}" data-paper-kind="${paper.kind}" data-paper-style="${paper.style}" data-paper-minutes="${paper.minutes}"${paper.choose ? ` data-paper-answer="${paper.choose.answer}" data-paper-from="${paper.choose.from}"` : ''}>
 <section class="hero book-hero">
@@ -295,7 +292,7 @@ export function renderPaperPage(paper, body, { kinds, styles, titleOf }) {
       <span class="eyebrow">Practice paper &middot; ${kind.name}</span>
       <h1>${paper.title}</h1>
       <p class="lead">${paper.summary}</p>
-      <p class="paper-facts">${kind.plain} &middot; ${lengthOf(paper, ' &middot; ')} &middot; ${styles[paper.style].name} &middot; about ${plural(paper.minutes, 'minute')}</p>${progress}
+      <p class="paper-facts">${kind.plain} &middot; ${paperLength(paper).replace(', ', ' &middot; ')} &middot; ${styles[paper.style].name} &middot; about ${plural(paper.minutes, 'minute')}</p>${progress}
     </div>
   </div>
 </section>
@@ -317,7 +314,7 @@ export function renderPaperPage(paper, body, { kinds, styles, titleOf }) {
 <section class="paper-questions">
   <div class="wrap narrow">
     <h2>The questions</h2>${noScript}${timer}
-${body.trim()}${check}
+${questions.trim()}${check}${whatNext ? `\n${whatNext}` : ''}
   </div>
 </section>
 </main>`;
@@ -327,10 +324,10 @@ ${body.trim()}${check}
 export function renderPapersList(papers, { kinds, styles, titleOf }) {
   if (papers.length === 0) return '<p>No practice papers yet.</p>';
   const items = papers.map((paper) => {
-    const needs = paper.needs.map((id) => `<a href="${id}.html">${titleOf(id)}</a>`).join(', ');
+    const needs = paper.needs.map((id) => ({ title: titleOf(id), href: `${id}.html` }));
     const sample = paper.placeholder ? ' <span class="soon">short sample</span>' : '';
     return `<li><a href="papers/${paper.id}.html">${paper.title}</a> <span class="chip paper-chip">${kinds[paper.kind].name}</span>${sample}<br>
-          <span class="paper-line">${kinds[paper.kind].plain}: ${lengthOf(paper, ', ')}, ${styles[paper.style].name}, about ${plural(paper.minutes, 'minute')}. Finish first: ${needs}.</span></li>`;
+          <span class="paper-line">${kinds[paper.kind].plain}: ${paperLength(paper)}, ${styles[paper.style].name}, about ${plural(paper.minutes, 'minute')}.</span>${renderFinishFirst(needs)}</li>`;
   }).join('\n        ');
   return `<ul class="year-list paper-list" aria-label="Practice papers">\n        ${items}\n      </ul>`;
 }

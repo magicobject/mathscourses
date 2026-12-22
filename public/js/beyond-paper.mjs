@@ -240,7 +240,8 @@ function startPaper(main) {
   // The slim bar that sticks to the top of the screen over the questions: the count of answers and, once the timer has been
   // started, the clock and the Pause (or Carry on) button. It is its own row in the page, after the strip of questions.
   const startHome = el('div', { class: 'paper-timer-controls' }, startBtn, hideBtn);
-  const bar = el('div', { class: 'paper-timer-bar' }, el('div', { class: 'paper-bar-words' }, progress, clock), pauseBtn);
+  const barWords = el('div', { class: 'paper-bar-words', tabindex: '-1' }, progress, clock);
+  const bar = el('div', { class: 'paper-timer-bar' }, barWords, pauseBtn);
   timerBox?.append(startHome, timerStatus);
   timerBox?.after(strip, bar);
   // The page's scroll padding is the bar's height, so a focused answer or a linked question never stops underneath it.
@@ -270,8 +271,9 @@ function startPaper(main) {
       stopTicking();
       attempt.left = 0;
       saveAttempt(paperId, attempt);
-      // The Pause button goes. If it had the focus, the next thing to do takes it.
-      if (document.activeElement === pauseBtn) checkBtn.focus();
+      // The Pause button goes. If it had the focus, the words beside it take it, and the page does not move: a student who
+      // started the timer by mouse still has the focus there while writing further down.
+      if (document.activeElement === pauseBtn) barWords.focus({ preventScroll: true });
       pauseBtn.hidden = true;
       timerStatus.textContent = 'Time is up. Finish the line you are writing, then check your paper. You can still change your answers.';
     }

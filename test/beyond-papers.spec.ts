@@ -37,6 +37,14 @@ test(`${BEYOND_BOOK_PATH}: the hub lists every practice paper in its "Practice p
   const section = page.locator('#practice-papers');
   await expect(section.getByRole('heading', { level: 2, name: 'Practice papers' })).toBeVisible();
   for (const paper of BEYOND_PAPER_DATA) await expect(section.getByRole('link', { name: paper.title, exact: true })).toHaveAttribute('href', `papers/${paper.id}.html`);
+  // The topics to finish first are folded away, one to a line, and open by keyboard.
+  const fold = section.getByRole('listitem').filter({ has: page.getByRole('link', { name: openFull.title, exact: true }) }).locator('details');
+  await expect(fold.getByRole('link').first()).toBeHidden();
+  await fold.locator('summary').focus();
+  await page.keyboard.press('Enter');
+  await expect(fold.getByRole('listitem')).toHaveCount(openFull.needs.length);
+  await expect(fold.getByRole('link').first()).toBeVisible();
+  expect(await violations(page), 'with a list of topics open').toEqual([]);
   // The kind is said in words on each paper's line, not only by the chip.
   await expect(section.locator('.paper-line', { hasText: 'In exam conditions:' })).toHaveCount(BEYOND_PAPER_DATA.filter((p) => p.kind === 'open').length);
   await expect(section.locator('.paper-line', { hasText: 'With clues:' })).toHaveCount(BEYOND_PAPER_DATA.filter((p) => p.kind === 'guided').length);
@@ -172,6 +180,8 @@ test.describe('an exam-conditions paper', () => {
     await expect(summary).toContainText(`You scored 1 out of ${open.questions}`);
     await expect(summary).toBeFocused();
     await expect(summary).toContainText('made-up sample questions');
+    // "What to do next" comes after the results, not between the last question and "Check my paper".
+    expect((await page.locator('.paper-next').boundingBox())!.y).toBeGreaterThan((await summary.boundingBox())!.y);
     // Under the score, a link to every question with how it went.
     const jump = summary.getByRole('list', { name: 'Each question and how it went' });
     await expect(jump.getByRole('link')).toHaveText(['1 right', '2 wrong', '3 not answered']);
@@ -376,14 +386,21 @@ test.describe('an exam-conditions paper', () => {
     }
   });
 
-  test(`${OPEN}: when the time runs out with the focus on Pause, the focus moves to "Check my paper"; anywhere else it stays put`, async ({ page }) => {
+  test(`${OPEN}: when the time runs out with the focus on Pause, the focus stays in the bar and the page does not move; anywhere else the focus stays put`, async ({ page }) => {
     await page.clock.install();
     await page.goto(OPEN);
     await page.getByRole('button', { name: /^Start the/ }).click();
     await expect(page.getByRole('button', { name: 'Pause' })).toBeFocused();
+    // Started by mouse, Pause keeps the focus while the student scrolls: the end of the time must not take them away.
+    const question = page.locator('#question-3');
+    await question.evaluate((node) => node.scrollIntoView({ block: 'start', behavior: 'instant' }));
+    const scrolledTo = await page.evaluate(() => window.scrollY);
     await page.clock.runFor(open.minutes * 60_000 + 1000);
     await expect(page.getByRole('timer')).toHaveText('Time is up');
-    await expect(page.getByRole('button', { name: 'Check my paper' })).toBeFocused();
+    await expect(page.locator('.paper-bar-words')).toBeFocused();
+    await expect(page.locator('.paper-bar-words')).toBeInViewport();
+    await expect(question).toBeInViewport();
+    expect(await page.evaluate(() => window.scrollY)).toBe(scrolledTo);
 
     page.once('dialog', (dialog) => dialog.accept());
     await page.getByRole('button', { name: 'Clear the whole paper' }).click();

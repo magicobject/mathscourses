@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { PAPERS, PAPER_KINDS, PAPER_STYLES } from '../src/book/beyond/papers.mjs';
+import { renderFinishFirst } from '../src/book/beyond/route.mjs';
 import { TOPICS, PARTS } from '../src/book/beyond/topics.mjs';
 import { addHeadingIds } from '../scripts/book-lib.mjs';
 import {
@@ -162,6 +163,16 @@ test('a long paper to choose from ("choose"): the registry check, the question h
   assert.match(renderPapersList([good], { kinds: PAPER_KINDS, styles: PAPER_STYLES, titleOf }), /2 questions in 4 parts, answer any 1, long questions/);
 });
 
+test('"What to do next" is placed after "Check my paper" on an exam-conditions paper, and stays after the last question on a guided one', () => {
+  for (const paper of PAPERS) {
+    const html = renderPaperPage(paper, paperSource(paper.id), { kinds: PAPER_KINDS, styles: PAPER_STYLES, titleOf });
+    assert.equal(html.split('paper-next').length, 2, `${paper.id} has the box once`);
+    const next = html.indexOf('paper-next');
+    assert.ok(next > html.lastIndexOf('class="q"'));
+    if (paper.kind === 'open') assert.ok(next > html.indexOf('data-paper-check'), paper.id);
+  }
+});
+
 test('a long paper of whole questions to choose from: no part labels or question headings needed, and no talk of parts', () => {
   const paper = PAPERS.find((p) => p.id === 'open-long-paper');
   assert.deepEqual(paper.choose, { answer: 4, from: 6 });
@@ -260,6 +271,7 @@ test('the hub list names each paper once, with its kind, length and the pages to
   const list = renderPapersList(PAPERS, { kinds: PAPER_KINDS, styles: PAPER_STYLES, titleOf });
   for (const paper of PAPERS) {
     assert.equal(list.split(`href="papers/${paper.id}.html"`).length, 2, `${paper.id} is listed once`);
+    assert.ok(list.includes(renderFinishFirst(paper.needs.map((id) => ({ title: titleOf(id), href: `${id}.html` })))), `${paper.id}: the topics to finish first, folded as on the route page`);
     for (const need of paper.needs) assert.ok(list.includes(`href="${need}.html"`));
   }
   assert.match(readFileSync(join(TOPIC_SOURCE, 'index.html'), 'utf8'), /<section id="practice-papers">[\s\S]*\{practice-papers\}/, 'the hub keeps its insertion point');
