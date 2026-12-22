@@ -69,3 +69,9 @@ Added the birthday problem (modelling and chance), adding 1 to 100 (generalisati
 
 ## Six more pages, batch three (22 Dec 2026, owner's go-ahead)
 Pascal's triangle, the infinite hotel, the Tower of Hanoi, the pigeonhole principle, cutting a pizza and the sieve of Eratosthenes. Same shape, checks and review as the earlier pages. The strand now has 23 pages.
+
+## Six more pages, batch four (22 Dec 2026)
+Which three sticks make a triangle, cutting off the corners of a triangle (with an animation, `public/js/big-ideas-corners.mjs`), five cards that make every number, the game of fifteen, matchstick squares, and three numbers in a row. The strand now has 29 pages.
+
+## Number bases (22 Dec 2026, owner's request)
+A path by age: binary cards (7 to 11), counting with eight fingers (8 to 12), sixteen digits and computer colours (11 to 14), any number base (14 and up), joined by "Keep exploring". The strand now has 32 pages.

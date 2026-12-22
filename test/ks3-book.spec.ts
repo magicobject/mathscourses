@@ -418,14 +418,18 @@ test('a right answer shows a green border and a tick badge, switches Check off, 
   expect(await axe(page)).toEqual([]);
 });
 
-test('the symbol keys stay on KS3 question cards (negatives and fractions are typed), and a wrong answer gets its own message', async ({ page }) => {
+test('the symbol keys show on KS3 question cards that need them (negatives and fractions are typed), not on the rest, and a wrong answer gets its own message', async ({ page }) => {
   await page.goto(TOOLS_PAGE);
   const q = page.locator('.q[data-mode="value"]').first();
   await q.locator('.q-form input').fill('7');
   await q.getByRole('button', { name: 'Check' }).click();
   await expect(q.locator('.q-feedback')).toContainText('Take the 3 away instead');
   await q.locator('.q-form input').focus();
-  await expect(q.locator('.sym-row')).toBeVisible();
+  await expect(q.locator('.sym-row'), 'no minus key on a question whose answer cannot be negative').toHaveCount(0);
+  await page.goto('/courses/ks3/y7-negatives-calc.html');
+  const negativeQuestion = page.locator('.q-live').first();
+  await negativeQuestion.locator('input.q-input').focus();
+  await expect(negativeQuestion.locator('.sym-row')).toBeVisible();
 });
 
 test('year colours: each year has its own accent, calmer than KS2, and the dark tokens flip', async ({ page }) => {

@@ -36,9 +36,9 @@
 <div class="solution"><p>{nb:45 &divide; 60 = 0.75}, so 45 minutes is 0.75 of an hour.</p></div>
 </div>
 <div class="q" data-answers="120" data-mode="value">
-<p class="qtext" data-say="d equals s times t. Find d when s equals 40 and t equals 3.">The formula {nb:d = s &times; t} gives a distance. Find d when {nb:s = 40} and {nb:t = 3}.</p>
-<ol class="ladder"><li>Put the values in place of s and t.</li><li>The formula multiplies the two values.</li></ol>
-<ul class="wrong"><li data-if="43">You added the two values. The formula has a times sign.</li></ul>
+<p class="qtext" data-say="d equals s t. Find d when s equals 40 and t equals 3.">The formula {nb:d = st} gives a distance. Find d when {nb:s = 40} and {nb:t = 3}.</p>
+<ol class="ladder"><li>Put the values in place of s and t.</li><li>st means s multiplied by t.</li></ol>
+<ul class="wrong"><li data-if="43">You added the two values. In the formula, s and t are multiplied.</li></ul>
 <div class="solution"><p>{nb:d = 40 &times; 3 = 120}.</p></div>
 </div>
 </div>
@@ -49,7 +49,7 @@
 <h2>1. Speed from distance and time</h2>
 <p class="muted">Questions tagged <b>Non-calculator</b> are for paper and your head. With no tag, use a calculator if you want to.</p>
 <div class="key">
-<p>{term:speed} is how far something travels in one unit of time. It combines a distance and a time.</p>
+<p>{term:speed|Speed} is how far something travels in one unit of time. A car that travels 100 kilometres in 2 hours covers 50 kilometres each hour.</p>
 <p>{nb:speed = distance &divide; time}</p>
 <p>The unit says what you divided by: kilometres per hour, or metres per second. Speed over a whole journey is the average speed.</p>
 </div>
@@ -74,15 +74,15 @@
 <ul class="wrong"><li data-if="0.4">You divided the time by the distance. Speed is distance divided by time.</li></ul>
 <div class="solution"><p>{nb:200 &divide; 80 = 2.5}, so the speed is 2.5 metres per second.</p></div>
 </div>
-<div class="q" data-answers="90" data-mode="value">
-<p class="qtext">A car travels 45 kilometres in 30 minutes. Find its speed in kilometres per hour.</p>
+<div class="q" data-answers="84" data-mode="value">
+<p class="qtext">A car travels 42 kilometres in 30 minutes. Find its speed in kilometres per hour.</p>
 <ol class="ladder"><li>Change 30 minutes to hours first.</li><li>Then divide the distance by the time in hours.</li></ol>
-<ul class="wrong"><li data-if="1.5">That is the speed in kilometres per minute. There are 60 minutes in an hour, so change the time to hours.</li></ul>
-<div class="solution"><p>30 minutes is 0.5 hours. {nb:45 &divide; 0.5 = 90}, so the speed is 90 kilometres per hour.</p></div>
+<ul class="wrong"><li data-if="1.4">That is the speed in kilometres per minute. There are 60 minutes in an hour, so change the time to hours.</li></ul>
+<div class="solution"><p>30 minutes is 0.5 hours. {nb:42 &divide; 0.5 = 84}, so the speed is 84 kilometres per hour.</p></div>
 </div>
 <div class="q" data-type="mc">
 <p class="qtext">A sloth moves 6 metres in 2 minutes. What is its speed?</p>
-<ul class="options"><li data-why="That multiplies 6 by 2. Speed is distance divided by time, not multiplied.">12 metres per minute</li><li data-why="That divides the time by the distance, which is the wrong way round. It would be minutes per metre.">0.33 minutes per metre</li><li data-correct>3 metres per minute</li></ul>
+<ul class="options"><li data-why="That multiplies 6 by 2. Speed is distance divided by time, not multiplied.">12 metres per minute</li><li data-why="That divides the time by the distance. Speed is distance divided by time.">0.33 metres per minute</li><li data-correct>3 metres per minute</li></ul>
 <ol class="ladder"><li>Divide the distance by the time.</li><li>The unit of the answer is distance per time.</li></ol>
 <div class="solution"><p>{nb:6 &divide; 2 = 3}, so the sloth moves 3 metres each minute.</p></div>
 </div>
@@ -92,12 +92,9 @@
 <section>
 <div class="wrap narrow">
 <h2>2. Distance and time from speed</h2>
-<div class="key" data-say="Rearrange speed equals distance divided by time to find the other two quantities. Distance equals speed times time. Time equals distance divided by speed. The units must match. A speed in kilometres per hour needs a time in hours. Change minutes to hours by dividing by 60.">
-<p>Rearrange {nb:speed = distance &divide; time} to find the other two quantities.</p>
-<ul>
-<li>{nb:distance = speed &times; time}</li>
-<li>{nb:time = distance &divide; speed}</li>
-</ul>
+<div class="key" data-say="At 25 kilometres per hour, 4 hours covers 25 times 4, which is 100 kilometres. Distance equals speed times time. A journey of 100 kilometres at 25 kilometres per hour takes 100 divided by 25, which is 4 hours. Time equals distance divided by speed. The units must match. A speed in kilometres per hour needs a time in hours. Change minutes to hours by dividing by 60.">
+<p>At 25 kilometres per hour, 4 hours covers {nb:25 &times; 4 = 100} kilometres: {nb:distance = speed &times; time}.</p>
+<p>A journey of 100 kilometres at 25 kilometres per hour takes {nb:100 &divide; 25 = 4} hours: {nb:time = distance &divide; speed}.</p>
 <p>The units must match. A speed in kilometres per hour needs a time in hours. Change minutes to hours by dividing by 60.</p>
 </div>
 <p class="muted">Not sure? Go back to <a href="y7-formulae.html">Formulae</a>.</p>
@@ -109,17 +106,17 @@
 <section class="ckw">
 <div class="wrap narrow">
 <h2>Check: distance and time from speed</h2>
-<div class="q" data-answers="112.5" data-mode="value">
-<p class="qtext">A car travels at 45 kilometres per hour for 2.5 hours. How many kilometres does it travel?</p>
+<div class="q" data-answers="196" data-mode="value">
+<p class="qtext">A car travels at 56 kilometres per hour for 3.5 hours. How many kilometres does it travel?</p>
 <ol class="ladder"><li>Which of the three quantities do you want to find?</li><li>Distance is speed multiplied by time.</li></ol>
-<ul class="wrong"><li data-if="47.5">You added the two numbers. Distance is speed multiplied by time.</li><li data-if="18">You divided the speed by the time. Distance is speed multiplied by time.</li></ul>
-<div class="solution"><p>{nb:45 &times; 2.5 = 112.5}, so the car travels 112.5 kilometres.</p></div>
+<ul class="wrong"><li data-if="59.5">You added the two numbers. Distance is speed multiplied by time.</li><li data-if="16">You divided the speed by the time. Distance is speed multiplied by time.</li></ul>
+<div class="solution"><p>{nb:56 &times; 3.5 = 196}, so the car travels 196 kilometres.</p></div>
 </div>
-<div class="q" data-answers="2.5" data-mode="value">
-<p class="qtext">A walker walks at 5 kilometres per hour. How many hours does she take to walk 12.5 kilometres?</p>
+<div class="q" data-answers="4.2" data-mode="value">
+<p class="qtext">A walker walks at 5 kilometres per hour. How many hours does she take to walk 21 kilometres?</p>
 <ol class="ladder"><li>Time is distance divided by speed.</li><li>The answer will be in hours, because the speed is per hour.</li></ol>
-<ul class="wrong"><li data-if="62.5">You multiplied the distance by the speed. Time is distance divided by speed.</li><li data-if="0.4">You divided the speed by the distance. Time is distance divided by speed.</li></ul>
-<div class="solution"><p>{nb:12.5 &divide; 5 = 2.5}, so the walk takes 2.5 hours.</p></div>
+<ul class="wrong"><li data-if="105">You multiplied the distance by the speed. Time is distance divided by speed.</li><li data-if="0.24">You divided the speed by the distance. Time is distance divided by speed.</li></ul>
+<div class="solution"><p>{nb:21 &divide; 5 = 4.2}, so the walk takes 4.2 hours.</p></div>
 </div>
 <div class="q" data-answers="9" data-mode="value">
 <p class="qtext">A runner runs at 12 kilometres per hour for 45 minutes. How many kilometres does the runner cover?</p>
@@ -127,11 +124,11 @@
 <ul class="wrong"><li data-if="540">You multiplied by 45 minutes, but the speed is in kilometres per hour. Change the time to hours first.</li></ul>
 <div class="solution"><p>45 minutes is 0.75 hours. {nb:12 &times; 0.75 = 9}, so the runner covers 9 kilometres.</p></div>
 </div>
-<div class="q" data-answers="150" data-mode="value">
-<p class="qtext">A lorry travels 150 kilometres at a steady 60 kilometres per hour. How many minutes does the journey take?</p>
+<div class="q" data-answers="105" data-mode="value">
+<p class="qtext">A lorry travels 140 kilometres at a steady 80 kilometres per hour. How many minutes does the journey take?</p>
 <ol class="ladder"><li>Find the time in hours first: distance divided by speed.</li><li>Then change the hours to minutes by multiplying by 60.</li></ol>
-<ul class="wrong"><li data-if="2.5">That is the time in hours. The question asks for minutes.</li></ul>
-<div class="solution"><p>{nb:150 &divide; 60 = 2.5} hours. Then {nb:2.5 &times; 60 = 150} minutes.</p></div>
+<ul class="wrong"><li data-if="1.75">That is the time in hours. The question asks for minutes.</li></ul>
+<div class="solution"><p>{nb:140 &divide; 80 = 1.75} hours. Then {nb:1.75 &times; 60 = 105} minutes.</p></div>
 </div>
 </div>
 </section>
@@ -139,10 +136,9 @@
 <section>
 <div class="wrap narrow">
 <h2>3. Density, mass and volume</h2>
-<div class="key" data-say="Density is how much mass there is in each unit of volume. Density equals mass divided by volume. If mass is in grams and volume is in cubic centimetres, the density is in grams per cubic centimetre. Rearranged, mass equals density times volume, and volume equals mass divided by density.">
-<p>{term:density} is how much mass there is in each unit of volume.</p>
-<p>{nb:density = mass &divide; volume}</p>
-<p>With mass in grams and volume in cubic centimetres, density is in grams per cubic centimetre. Rearranged: {nb:mass = density &times; volume} and {nb:volume = mass &divide; density}.</p>
+<div class="key" data-say="Density is how much mass there is in each unit of volume. A 40 gram block with a volume of 8 cubic centimetres has 5 grams in each cubic centimetre. Density equals mass divided by volume. Going back, 8 cubic centimetres at 5 grams each is 40 grams. Mass equals density times volume. And 40 divided by 5 is 8. Volume equals mass divided by density.">
+<p>{term:density|Density} is how much mass there is in each unit of volume. A 40 gram block with a volume of 8 cubic centimetres has 5 grams in each cubic centimetre: {nb:density = mass &divide; volume}.</p>
+<p>Going back, 8 cubic centimetres at 5 grams each is 40 grams: {nb:mass = density &times; volume}. And {nb:40 &divide; 5 = 8}: {nb:volume = mass &divide; density}.</p>
 </div>
 <div class="worked"><h3>Worked example</h3><p>A metal block has a mass of 540 grams and a volume of 200 cubic centimetres. (a) Find its density. (b) What is the mass of 50 cubic centimetres of the same metal?</p><ol class="steps"><li>(a) Density is mass divided by volume: {nb:540 &divide; 200 = 2.7}, so 2.7 grams per cubic centimetre.</li><li>(b) Mass is density times volume, because each cubic centimetre has a mass of 2.7 grams: {nb:2.7 &times; 50 = 135}.</li><li>The mass is 135 grams.</li></ol></div>
 <div class="worked faded"><h3>Now you finish it</h3><p>A stone has a mass of 150 grams and a volume of 60 cubic centimetres. (a) Find its density. (b) What is the mass of 40 cubic centimetres of the same stone?</p><ol class="steps"><li>(a) Divide the mass by the volume.</li><li>(b) Multiply the density by the new volume.</li></ol><details class="check-line"><summary>Check my answer</summary><p>(a) {nb:150 &divide; 60 = 2.5} grams per cubic centimetre. (b) {nb:2.5 &times; 40 = 100} grams.</p></details></div>
@@ -164,15 +160,15 @@
 <ul class="wrong"><li data-if="312.5">You divided the volume by the density. Mass is density multiplied by volume.</li></ul>
 <div class="solution"><p>{nb:0.8 &times; 250 = 200}, so the mass is 200 grams.</p></div>
 </div>
-<div class="q" data-answers="150" data-mode="value">
-<p class="qtext">A piece of wood has a density of 0.6 grams per cubic centimetre and a mass of 90 grams. What is its volume in cubic centimetres?</p>
-<ol class="ladder"><li>How many cubic centimetres of mass 0.6 grams each make up 90 grams?</li><li>Volume is mass divided by density.</li></ol>
-<ul class="wrong"><li data-if="54">You multiplied the mass by the density. Volume is mass divided by density.</li></ul>
-<div class="solution"><p>{nb:90 &divide; 0.6 = 150}, so the volume is 150 cubic centimetres.</p></div>
+<div class="q" data-answers="160" data-mode="value">
+<p class="qtext">A piece of wood has a density of 0.6 grams per cubic centimetre and a mass of 96 grams. What is its volume in cubic centimetres?</p>
+<ol class="ladder"><li>How many cubic centimetres of mass 0.6 grams each make up 96 grams?</li><li>Volume is mass divided by density.</li></ol>
+<ul class="wrong"><li data-if="57.6">You multiplied the mass by the density. Volume is mass divided by density.</li></ul>
+<div class="solution"><p>{nb:96 &divide; 0.6 = 160}, so the volume is 160 cubic centimetres.</p></div>
 </div>
 <div class="q" data-type="mc">
 <p class="qtext">Object A has a mass of 100 grams and a volume of 50 cubic centimetres. Object B has a mass of 90 grams and a volume of 30 cubic centimetres. Which is denser?</p>
-<ul class="options"><li data-why="Density is mass per unit of volume, not just mass. Work out both densities.">A, because it has the greater mass</li><li data-correct>B, because it has 3 grams for each cubic centimetre</li><li data-why="They are 2 and 3 grams per cubic centimetre, so they are not equal.">They are the same, because both are small</li></ul>
+<ul class="options"><li data-why="Density is mass per unit of volume, not mass alone. Work out both densities.">A, because it has the greater mass</li><li data-correct>B, because it has 3 grams for each cubic centimetre</li><li data-why="They are 2 and 3 grams per cubic centimetre, so they are not equal.">They are the same, because both are small</li></ul>
 <ol class="ladder"><li>Work out the density of each object.</li><li>The denser object has the larger density.</li></ol>
 <div class="solution"><p>A: {nb:100 &divide; 50 = 2}. B: {nb:90 &divide; 30 = 3}. B has more mass in each cubic centimetre, so B is denser.</p></div>
 </div>
@@ -213,7 +209,7 @@
 <div class="solution"><p>750 grams is 0.75 kilograms. {nb:3 &divide; 0.75 = 4} pounds a kilogram. {nb:4.2 &divide; 1.2 = 3.5} pounds a kilogram. The big pack is cheaper by {nb:4 &minus; 3.5 = 0.5} pounds a kilogram.</p></div>
 </div>
 <div class="q" data-answers="54" data-mode="value">
-<p class="qtext" data-say="Petrol costs 1.50 pounds per litre. A car takes 36 litres. How much does it cost in pounds?"><span class="qtag qtag-calc">Calculator</span> Petrol costs &pound;1.50 per litre. A car takes 36 litres. How much does the petrol cost, in pounds?</p>
+<p class="qtext" data-say="Petrol costs 1.50 pounds per litre. A car takes 36 litres. How much does the petrol cost, in pounds?"><span class="qtag qtag-calc">Calculator</span> Petrol costs &pound;1.50 per litre. A car takes 36 litres. How much does the petrol cost, in pounds?</p>
 <ol class="ladder"><li>The unit price is the cost of 1 litre.</li><li>Multiply the unit price by the number of litres.</li></ol>
 <ul class="wrong"><li data-if="24">You divided the number of litres by the unit price. Multiply instead.</li><li data-if="37.5">You added the two numbers. The cost is the unit price multiplied by the quantity.</li></ul>
 <div class="solution"><p>{nb:36 &times; 1.5 = 54}, so the petrol costs &pound;54.</p></div>
@@ -241,11 +237,11 @@
 <section class="ckw">
 <div class="wrap narrow">
 <h2>Check: rates per hour and per minute</h2>
-<div class="q" data-answers="90" data-mode="value">
-<p class="qtext">A machine packs 360 boxes in 4 hours. How many boxes does it pack each hour?</p>
+<div class="q" data-answers="95" data-mode="value">
+<p class="qtext">A machine packs 380 boxes in 4 hours. How many boxes does it pack each hour?</p>
 <ol class="ladder"><li>The rate is the total divided by the time.</li><li>The unit is boxes per hour.</li></ol>
-<ul class="wrong"><li data-if="1440">You multiplied the two numbers. A rate is found by dividing.</li></ul>
-<div class="solution"><p>{nb:360 &divide; 4 = 90}, so the machine packs 90 boxes an hour.</p></div>
+<ul class="wrong"><li data-if="1520">You multiplied the two numbers. A rate is found by dividing.</li></ul>
+<div class="solution"><p>{nb:380 &divide; 4 = 95}, so the machine packs 95 boxes an hour.</p></div>
 </div>
 <div class="q" data-answers="90" data-mode="value">
 <p class="qtext">A worker earns &pound;12 an hour. How many pounds does she earn in 7.5 hours?</p>
@@ -271,22 +267,22 @@
 <section class="flip-section">
 <div class="wrap narrow">
 <h2>Flip it: run it backwards</h2>
-<p>So far you have found a rate, or used one to find a total. Now you work back to a time, a volume or a rate for a different period.</p>
+<p>You have used each formula one way at a time. Now choose the formula yourself and work back to a time, a volume or a distance.</p>
 <div class="flip-grid">
 <div class="flip-side"><h3>Forwards</h3><p>A cyclist rides at 15 kilometres per hour for 2 hours. The distance is {nb:15 &times; 2 = 30} kilometres.</p></div>
-<div class="flip-side"><h3>Backwards</h3><p>You know the distance is 36 kilometres and the time is 4 hours. The speed is {nb:36 &divide; 4 = 9} kilometres per hour.</p></div>
+<div class="flip-side"><h3>Backwards</h3><p>You know the distance is 36 kilometres and the speed is 9 kilometres per hour. The time is {nb:36 &divide; 9 = 4} hours.</p></div>
 </div>
-<div class="q" data-answers="2.5" data-mode="value">
-<p class="qtext">A car&rsquo;s average speed was 48 kilometres per hour and it travelled 120 kilometres. How many hours did the journey take?</p>
+<div class="q" data-answers="3.25" data-mode="value">
+<p class="qtext">A car&rsquo;s average speed was 64 kilometres per hour and it travelled 208 kilometres. How many hours did the journey take?</p>
 <ol class="ladder"><li>Time is distance divided by speed.</li><li>The answer will be in hours.</li></ol>
-<ul class="wrong"><li data-if="5760">You multiplied the two numbers. Time is distance divided by speed.</li><li data-if="0.4">You divided the speed by the distance. Time is distance divided by speed.</li></ul>
-<div class="solution"><p>{nb:120 &divide; 48 = 2.5}, so the journey took 2.5 hours.</p></div>
+<ul class="wrong"><li data-if="13312">You multiplied the two numbers. Time is distance divided by speed.</li><li data-if="0.31">You divided the speed by the distance. Time is distance divided by speed.</li></ul>
+<div class="solution"><p>{nb:208 &divide; 64 = 3.25}, so the journey took 3.25 hours.</p></div>
 </div>
-<div class="q" data-answers="80" data-mode="value">
-<p class="qtext">A metal bar has a density of 7.5 grams per cubic centimetre and a mass of 600 grams. What is its volume in cubic centimetres?</p>
-<ol class="ladder"><li>How many cubic centimetres of mass 7.5 grams each make up 600 grams?</li><li>Volume is mass divided by density.</li></ol>
-<ul class="wrong"><li data-if="4500">You multiplied the mass by the density. Volume is mass divided by density.</li></ul>
-<div class="solution"><p>{nb:600 &divide; 7.5 = 80}, so the volume is 80 cubic centimetres.</p></div>
+<div class="q" data-answers="70" data-mode="value">
+<p class="qtext">A metal bar has a density of 7.5 grams per cubic centimetre and a mass of 525 grams. What is its volume in cubic centimetres?</p>
+<ol class="ladder"><li>How many cubic centimetres of mass 7.5 grams each make up 525 grams?</li><li>Volume is mass divided by density.</li></ol>
+<ul class="wrong"><li data-if="3937.5">You multiplied the mass by the density. Volume is mass divided by density.</li></ul>
+<div class="solution"><p>{nb:525 &divide; 7.5 = 70}, so the volume is 70 cubic centimetres.</p></div>
 </div>
 <div class="q" data-answers="18" data-mode="value">
 <p class="qtext">Ben runs at a steady speed. In 20 minutes he runs 4 kilometres. How many kilometres does he run in 1 hour 30 minutes at this speed?</p>
@@ -309,13 +305,13 @@
 </div>
 <div class="q" data-type="mc">
 <p class="qtext" data-say="Callum finds the density of a block with a mass of 300 grams and a volume of 100 cubic centimetres. He writes 100 divided by 300, which is 0.33. What went wrong?">Callum finds the density of a block with a mass of 300 grams and a volume of 100 cubic centimetres. He writes {nb:100 &divide; 300 = 0.33}. What went wrong?</p>
-<ul class="options"><li data-correct>Density is mass divided by volume, so it is {nb:300 &divide; 100 = 3}.</li><li data-why="Density is a division, and adding 300 and 100 gives 400, which is not a density.">He should add the mass and the volume, so the density is 400.</li><li data-why="He divided the right numbers the wrong way round, which would be correct only if density were volume over mass.">Nothing is wrong, since the smaller number goes on top.</li></ul>
+<ul class="options"><li data-correct>Density is mass divided by volume, so it is {nb:300 &divide; 100 = 3}.</li><li data-why="Density is a division, and adding 300 and 100 gives 400, which is not a density.">He should add the mass and the volume, so the density is 400.</li><li data-why="Density is mass divided by volume, whichever of the two numbers is smaller.">Nothing is wrong, since you divide the smaller number by the bigger.</li></ul>
 <ol class="ladder"><li>Which quantity is shared out over the other?</li><li>Density is mass per unit of volume.</li></ol>
 <div class="solution"><p>Density is mass divided by volume: {nb:300 &divide; 100 = 3} grams per cubic centimetre. Callum divided the volume by the mass.</p></div>
 </div>
 <div class="q" data-type="mc">
 <p class="qtext" data-say="Noor says 4 pens for 3 pounds is better value than 6 pens for 4.20 pounds, because it costs less. What went wrong?">Noor says 4 pens for &pound;3 is better value than 6 pens for &pound;4.20, because it costs less. What went wrong?</p>
-<ul class="options"><li data-why="The packs hold different numbers of pens, so the lower total does not settle it.">Nothing is wrong, since a lower total is always better value.</li><li data-why="Comparing the number of pens only ignores the price. Both numbers are needed to compare value.">The 6 pens are better value because there are more of them.</li><li data-correct>She should compare the price of one pen: &pound;0.75 and &pound;0.70, so 6 pens is better.</li></ul>
+<ul class="options"><li data-why="The packs hold different numbers of pens, so the lower total does not settle it.">Nothing is wrong, since a lower total is always better value.</li><li data-why="Comparing the number of pens only ignores the price. Both numbers are needed to compare value.">The 6 pens are better value because there are more of them.</li><li data-correct>She should compare one pen: &pound;0.75 and &pound;0.70, so 6 pens is better.</li></ul>
 <ol class="ladder"><li>The packs hold different numbers of pens, so the pack prices cannot be compared directly.</li><li>Work out the price of 1 pen in each pack.</li></ol>
 <div class="solution"><p>{nb:3 &divide; 4 = 0.75} pounds a pen for the first offer, and {nb:4.2 &divide; 6 = 0.7} pounds a pen for the second. The second is cheaper for each pen, so it is better value.</p></div>
 </div>

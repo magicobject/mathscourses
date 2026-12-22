@@ -321,6 +321,9 @@ function spokenSign(sign, items) {
   return `${inChain ? '' : 'is '}${SPOKEN_SIGNS[sign.lin]}`;
 }
 
+const startsWithName = (text) => /^[A-Za-z]{2,}/.test(text);
+const endsWithName = (text) => /[A-Za-z]{2,}$/.test(text);
+
 function linSeq(items) {
   let out = '';
   items.forEach((n, i) => {
@@ -334,10 +337,12 @@ function linSeq(items) {
       const afterBigOperator = prev?.k === 'func' && ['int', 'sum', 'lim'].includes(prev.name);
       const afterWord = (prev?.k === 'word' && ['var', 'num', 'greek', 'sup'].includes(n.k)) || (prev && isPartialSign(prev) && n.k !== 'partial' && n.k !== 'sup') || (prev && isPartialSign(prev) && n.k === 'sup' && n.base.k === 'var');
       const startsPartial = n.k === 'partial' && prev && prev.k !== 'op';
-      const startsDifferential = n.k === 'var' && n.v === 'd' && items[i + 1]?.k === 'var' && prev && prev.k !== 'op' && !(prev.k === 'var' && prev.v === 'd');
+      const startsDifferential = n.k === 'var' && n.v === 'd' && (items[i + 1]?.k === 'var' || (speaking && items[i + 1]?.k === 'greek')) && prev && prev.k !== 'op' && !(prev.k === 'var' && prev.v === 'd');
       const besideMatrix = (n.k === 'matrix' && prev && prev.k !== 'op') || prev?.k === 'matrix'; // "(1/2) matrix with rows ..." not "(1/2)matrix"
       const afterSpokenScript = speaking && (prev?.k === 'sup' || prev?.k === 'sub'); // "x squared y", not "x squaredy"
-      out += afterBigOperator || afterWord || startsPartial || startsDifferential || besideMatrix || afterSpokenScript ? ` ${text}` : text;
+      // A name read as a word (ln, Delta, pi, sqrt) must not run into its neighbour: "k ln a", never "kln a". A bracket stays on its function.
+      const besideName = speaking && prev && (prev.k !== 'op' || prev.prime || prev.lin === '!') && (startsWithName(text) || (n.k !== 'group' && endsWithName(lin(prev))));
+      out += afterBigOperator || afterWord || startsPartial || startsDifferential || besideMatrix || afterSpokenScript || besideName ? ` ${text}` : text;
       return;
     }
     // "a, b"  "n!"  "-3" (a sign at the start or after another operator) and "x - 1" (a sum).
