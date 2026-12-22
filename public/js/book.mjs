@@ -180,7 +180,7 @@ function explainToDuckRung(li, q) {
   addNotesAndTryAgain(li, q);
 }
 
-// Under either kind of "say it in words" clue: sentence starters, a box to type in, and "Done: let me try again".
+// Under either kind of "say it in words" clue: sentence starters, a box to type in, and "I'm ready to try again".
 function addNotesAndTryAgain(li, q) {
   const starts = ['The question asks me to find\u2026', 'I already know\u2026', 'I tried\u2026 and then\u2026', 'I got stuck when\u2026'];
   const chips = el('div', { class: 'duck-chips', role: 'group', 'aria-label': 'Sentence starters' });
@@ -197,15 +197,17 @@ function addNotesAndTryAgain(li, q) {
     chips.append(chip);
   }
   const note = el('p', { class: 'muted duck-note', text: 'What you type stays on this screen. It is not saved or sent anywhere.' });
-  const done = el('button', { type: 'button', class: 'btn-check', text: 'Done: let me try again' });
+  const done = el('button', { type: 'button', class: 'btn-check', text: "I'm ready to try again" });
   done.addEventListener('click', () => {
     area.value = '';
+    typed.open = false;
     // Reset the whole question (the question's own code listens for this), then put the cursor in the answer box.
     q.dispatchEvent(new CustomEvent('q-reset'));
     q.querySelector('.q-input:not([hidden]), .mx-cell, .mc-option')?.focus();
   });
   const typed = el('details', { class: 'duck-typed' }, el('summary', { text: 'Type it here' }), chips, area, note);
-  li.querySelector('.duck-body-text').append(typed, done);
+  const tryAgain = el('div', { class: 'duck-try-again' }, done);
+  li.querySelector('.duck-body-text').append(typed, tryAgain);
 }
 
 // ---------- questions ----------
@@ -269,7 +271,7 @@ export function enhanceQuestion(q, index) {
   function showSolution() {
     if (solution) {
       solution.classList.add('open');
-      hasSeenSolution = true; // stays true after "Done: let me try again", so later praise never says "first go"
+      hasSeenSolution = true; // stays true after "I'm ready to try again", so later praise never says "first go"
     }
   }
 
@@ -313,20 +315,20 @@ export function enhanceQuestion(q, index) {
     revealRung();
   });
 
-  // "Done: let me try again" (Clue C): start the question afresh. The answer box is emptied and editable again (after a
-  // right answer it was read-only), the clues, message and worked solution are put away, and the clues start from A.
-  // Progress already earned is kept: a question marked done stays done.
+  // "I'm ready to try again" (Clue C): the answer box is emptied and editable again (after a right answer it was read-only),
+  // and the message and worked solution are put away. The clues already opened stay open (owner's plan, 22 Dec 2026), so
+  // the student can read them while having another go. Progress already earned is kept: a question marked done stays done.
   q.addEventListener('q-reset', () => {
     solved = false;
     q.classList.remove('q-correct');
     solution?.classList.remove('open');
     feedback.className = 'q-feedback';
     feedback.replaceChildren();
-    hintList.replaceChildren();
-    rungsShown = 0;
-    delete helpBtn.dataset.final;
-    helpBtn.disabled = false;
-    helpBtn.textContent = firstClueText;
+    // With every clue open the button offers the worked answer again (it was closed with the solution above).
+    if (helpBtn.dataset.final && solution) {
+      helpBtn.disabled = false;
+      helpBtn.textContent = 'Show me the answer';
+    }
     q.querySelector('.btn-check[disabled]')?.removeAttribute('disabled');
     resetAnswer();
   });

@@ -347,17 +347,31 @@ test.describe('questions', () => {
     await q.getByText('Type it here').click();
     const text = q.getByLabel('What you know so far');
     await text.fill('my secret thought about the problem');
-    await q.getByRole('button', { name: /Done: let me try again/ }).click();
-    await expect(text).toHaveCount(0); // Done resets the question: the clues, and the box with what was typed, are gone
+    await q.getByRole('button', { name: /I'm ready to try again/ }).click();
+    await expect(text).toHaveValue(''); // the typed words are wiped, and the box is put away
+    await expect(q.getByText('Type it here')).toBeVisible();
     await expect(q.locator('.q-input')).toBeFocused();
     const stored = await page.evaluate(() => JSON.stringify({ ...window.localStorage }) + JSON.stringify({ ...window.sessionStorage }));
     expect(stored).not.toContain('secret thought');
     expect(requests).toEqual([]);
   });
 
+  // Room between "Type it here" and the button below it (owner's report, 22 Dec 2026).
+  test('there is a gap between "Type it here" and the try-again button', async ({ page }) => {
+    await page.goto('/courses/gcse/solving-equations.html');
+    const q = page.locator('.q').first();
+    const help = q.getByRole('button', { name: /Give me a clue|Another clue/ });
+    await help.click();
+    await help.click();
+    await help.click();
+    const summary = await q.getByText('Type it here').boundingBox();
+    const button = await q.getByRole('button', { name: /I'm ready to try again/ }).boundingBox();
+    expect(summary && button && button.y - (summary.y + summary.height)).toBeGreaterThanOrEqual(12);
+  });
+
   // Owner's report (9 Dec 2026): "Done: let me try again" put the cursor back in the answer box, but after a right answer
-  // the box was read-only, so nothing could be typed. Done now resets the question so the student can try it afresh.
-  test('"Done: let me try again" resets the question after a wrong answer', async ({ page }) => {
+  // the box was read-only, so nothing could be typed. Done now resets the answer so the student can try it afresh (the clues stay open, 22 Dec 2026).
+  test("\"I'm ready to try again\" resets the answer after a wrong one and keeps the clues open", async ({ page }) => {
     await page.goto('/courses/gcse/solving-equations.html');
     const q = page.locator('.q').first();
     const input = q.locator('.q-input');
@@ -368,18 +382,18 @@ test.describe('questions', () => {
     await help.click();
     await help.click();
     await help.click();
-    await q.getByRole('button', { name: /Done: let me try again/ }).click();
+    await q.getByRole('button', { name: /I'm ready to try again/ }).click();
     await expect(input).toBeFocused();
     await expect(input).toHaveValue('');
     await expect(input).toBeEditable();
     await expect(q.locator('.q-feedback')).toBeEmpty();
-    await expect(q.locator('.rungs li')).toHaveCount(0);
-    await expect(q.getByRole('button', { name: 'Give me a clue' })).toBeEnabled();
+    await expect(q.locator('.rungs li')).toHaveCount(3); // the clues already opened stay open
+    await expect(q.getByRole('button', { name: /I'm ready to try again/ })).toBeVisible();
     await page.keyboard.type('4');
     await expect(input).toHaveValue('4');
   });
 
-  test('"Done: let me try again" after a right answer unlocks the answer box so it can be answered again', async ({ page }) => {
+  test("\"I'm ready to try again\" after a right answer unlocks the answer box so it can be answered again", async ({ page }) => {
     await page.goto('/courses/gcse/solving-equations.html');
     const q = page.locator('.q').first();
     const input = q.locator('.q-input');
@@ -392,7 +406,7 @@ test.describe('questions', () => {
     await help.click();
     await help.click();
     await help.click();
-    await q.getByRole('button', { name: /Done: let me try again/ }).click();
+    await q.getByRole('button', { name: /I'm ready to try again/ }).click();
     await expect(input).toBeFocused();
     await expect(input).toBeEditable();
     await expect(input).toHaveValue('');
