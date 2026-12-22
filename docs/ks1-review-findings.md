@@ -90,3 +90,42 @@ What every one of these got, on top of the standard fixes: the part-whole questi
 - Confusing: the claim "Dot gives. You take away." was not a statement that could be true or false; the Look step gave no story answer to think about.
 - Done: the claim is now "Dot gives. Do you always take away?" with Dot (take away) and Pip (add) as the two examples; the Look step says Pip has fewer cakes so you take away.
 - Left: the play step's counters tool starts with none on the mat, so "tap 2 on the mat to put back" is only possible after the first taps.
+
+## Batch 3 (the last 3 Year 1 missions and the first 4 Year 2 missions)
+
+Every one got the standard fixes: instructions before each tool with the printed button names, "Press Next to go on", how to answer in "Try it", claims asked as "Is it true?" with "Tell the duck why you think so", and specific "On this page" lines.
+
+### y1-doubles-halves (Doubles and halves)
+- Confusing: "Add one. Take one away." and "What do you see?"; the clues said "Show 4 counters" with no counters to show.
+- Done: balance buttons named by side; Look says to count each part; clues say "Think of".
+- Left: none.
+
+### y1-equal-groups (Equal groups)
+- Confusing: "Make 2 groups on the mat" without saying how; the Look step asked about rows without saying what they hold.
+- Done: tap 4, then 4 more; array buttons named; Look says the rows have 5 and 2, so they are not equal.
+- Left: the counters tool has one mat, so "2 groups" are only in the child's head (tool finding).
+
+### y1-fact-families (Same 3 numbers)
+- Confusing: "Pip can add. Pip can take away." and "What is the same?"; "It makes all 4."
+- Done: buttons named; Look says both sums use 3, 4 and 7.
+- Left: none.
+
+### y2-add-ones-tens (Add ones or tens)
+- Confusing: "Add 4 ones" without a button name; "What do you see?".
+- Done: "Press Add a one 4 times", "Press Add a ten"; Look ends "Say each one."
+- Left: none.
+
+### y2-add-three (Add 3 numbers)
+- Confusing: "Put 6 counters on the frame" without saying to tap.
+- Done: "Tap a square. A counter goes on."
+- Left: none.
+
+### y2-add-two-digit (Add 2 big numbers)
+- Confusing: "Show 25" when the tool already shows 25; the claim had no clue.
+- Done: "You start with 25", buttons named; added a 2-rung clue to the claim.
+- Left: none.
+
+### y2-arrays-groups (Arrays and groups)
+- Confusing: "Add a row. Add a column." without "Press"; "Count forwards in 2s" is not a button.
+- Done: buttons named, "Press Count forwards 3 times. Say each number."
+- Left: the number track is set to count in 2s; the step buttons sit apart (tool finding).
