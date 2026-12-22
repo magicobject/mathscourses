@@ -22,7 +22,7 @@ A gap before the button; the button reads "I'm ready to try again"; it clears th
 - The separate "Try a simpler one" clue was dropped: the worked example is the simpler one, and a per-topic simpler question would be new authored content for every topic. Raise it again if the worked-example link is not enough.
 
 ## Done (Step 4, docs only)
-Wording matched to `docs/explain-it-plan.md`. That plan now has a section saying how its whole-topic "Explain it" box relates to Clue C (same listeners, same four-step shape; the topic box adds a model explanation, a checklist and saved notes, which need the security gate). The Clue C prompts already follow steps 1 to 3 and the worked-example link is step 4, so no code changed.
+Wording matched to `docs/explain-it-plan.md`. That plan now has a section saying how its whole-topic "Explain the idea" box relates to Clue C (same listeners, same four-step shape; the topic box adds a model explanation, a checklist and saved notes, which need the security gate). The Clue C prompts already follow steps 1 to 3 and the worked-example link is step 4, so no code changed.
 
-## Still to decide
-- The naming clash: the KS3 clue is headed "Explain it to someone" and the planned topic box is called "Explain it". One of them needs a new name before the box is built.
+## Decided
+- The topic box is named "Explain the idea" (owner, 22 Dec 2026), so it no longer clashes with the KS3 clue "Explain it to someone".
