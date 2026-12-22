@@ -13,6 +13,14 @@ const open = BEYOND_PAPER_DATA.find((paper) => paper.kind === 'open' && paper.st
 if (!guided || !open) throw new Error('beyond-papers.spec: needs a guided and an exam-conditions multiple-choice paper');
 const GUIDED = `${BEYOND_BOOK_PATH}papers/${guided.id}.html`;
 const OPEN = `${BEYOND_BOOK_PATH}papers/${open.id}.html`;
+// The full-length exam-conditions papers: twenty multiple-choice questions, and six long questions of which the best four count.
+const openFull = BEYOND_PAPER_DATA.find((paper) => paper.kind === 'open' && paper.style === 'mc' && !paper.placeholder);
+const openLong = BEYOND_PAPER_DATA.find((paper) => paper.kind === 'open' && paper.style === 'long');
+const guidedLong = BEYOND_PAPER_DATA.find((paper) => paper.kind === 'guided' && paper.style === 'long');
+if (!openFull || !openLong || !guidedLong) throw new Error('beyond-papers.spec: needs the full-length papers');
+const OPEN_FULL = `${BEYOND_BOOK_PATH}papers/${openFull.id}.html`;
+const OPEN_LONG = `${BEYOND_BOOK_PATH}papers/${openLong.id}.html`;
+const GUIDED_LONG = `${BEYOND_BOOK_PATH}papers/${guidedLong.id}.html`;
 const PUBLIC = join(__dirname, '..', 'public');
 
 /** The letter of the correct option of each question, read from the built page as served (book.mjs takes the option list out of the page). */
@@ -56,7 +64,7 @@ if (chooseFrom?.choose) {
     const parts = await page.locator('.q').evaluateAll((qs) => qs.map((q) => (q as HTMLElement).dataset.part));
     expect(parts[0]).toBe('1(i)');
     expect(parts[1]).toBe('1(ii)');
-    await expect(page.locator('[data-topic-progress]')).toContainText(`You have finished 0 of ${chooseFrom.questions} parts. You only need to answer ${answer} of the ${from} questions.`);
+    await expect(page.locator('[data-topic-progress]')).toContainText(`You have finished 0 of ${chooseFrom.questions} parts. A part counts once you have opened its mark scheme. You only need to answer ${answer} of the ${from} questions.`);
     await expect(page.locator('[data-topic-progress] .bar')).toHaveAttribute('aria-label', `0 of ${chooseFrom.questions} parts finished`);
     await expect(page.locator('.hero .paper-facts')).toContainText(`${from} questions in ${chooseFrom.questions} parts`);
   });
@@ -146,8 +154,8 @@ test.describe('an exam-conditions paper', () => {
     await expect(page.locator('.paper-result:visible')).toHaveCount(0);
     const check = page.getByRole('button', { name: 'Check my paper' });
     // Each fieldset of options is described by its question's words.
-    const described = await qs.nth(0).locator('fieldset').getAttribute('aria-describedby');
-    await expect(qs.nth(0).locator(`.qtext#${described}`)).toHaveCount(1);
+    const described = (await qs.nth(0).locator('fieldset').getAttribute('aria-describedby'))!.split(' ');
+    await expect(qs.nth(0).locator(`.qtext#${described[0]}`)).toHaveCount(1);
     await check.click();
     const summary = page.locator('.paper-summary');
     await expect(summary).toContainText('You have not answered question');
@@ -220,7 +228,7 @@ test.describe('an exam-conditions paper', () => {
     await expect(clock).toHaveAttribute('aria-live', 'off');
     await expect(page.locator('.paper-timer-status')).toHaveText(`Timer started: ${open.minutes} minutes.`);
     await page.clock.runFor(61_000);
-    await expect(clock).toHaveText(`Time left: ${open.minutes - 2}:59`);
+    await expect(clock).toHaveText(`${open.minutes - 2}:59 left of ${open.minutes} min`);
     expect(await clock.evaluate((node) => getComputedStyle(node).animationName)).toBe('none');
 
     const pause = page.getByRole('button', { name: 'Pause' });
@@ -228,7 +236,7 @@ test.describe('an exam-conditions paper', () => {
     await page.keyboard.press('Enter');
     await expect(page.locator('.paper-timer-status')).toContainText('Paused');
     await page.clock.runFor(30_000);
-    await expect(clock).toHaveText(`Time left: ${open.minutes - 2}:59`);
+    await expect(clock).toHaveText(`${open.minutes - 2}:59 left of ${open.minutes} min`);
     // Paused, the bar keeps the clock and offers Carry on beside it.
     await expect(page.locator('.paper-timer-bar').getByRole('button', { name: 'Carry on with the timer' })).toBeVisible();
 
@@ -253,7 +261,9 @@ test.describe('an exam-conditions paper', () => {
     await page.setViewportSize({ width: 375, height: 667 });
     await page.goto(OPEN);
     const bar = page.locator('.paper-timer-bar');
-    await expect(bar).toBeHidden();
+    // Before the timer is started the bar holds only the count of answers.
+    await expect(bar.getByText(`Answered 0 of ${open.questions}`)).toBeVisible();
+    await expect(bar.getByRole('timer')).toBeHidden();
     await page.getByRole('button', { name: `Start the ${open.minutes}-minute timer` }).click();
     await expect(bar).toBeVisible();
     await expect(bar.getByRole('timer')).toHaveAttribute('aria-live', 'off');
@@ -318,12 +328,274 @@ test.describe('an exam-conditions paper', () => {
     await expect(summary.getByRole('link').last()).toHaveText(`${open.questions + 1} mark it`);
   });
 
+  test(`${OPEN_FULL}: at 320 by 256 the bar never covers the focused answer, and at 375px it never covers a question's first line`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 256 });
+    await page.goto(OPEN_FULL);
+    // Scrolling lands at once, so every position below is a final one.
+    await page.addStyleTag({ content: 'html{scroll-behavior:auto !important;}' });
+    await page.getByRole('button', { name: /^Start the/ }).click();
+    const bar = page.locator('.paper-timer-bar');
+    const barBottom = async () => { const box = (await bar.boundingBox())!; return box.y + box.height; };
+    const firstRadios = [0, 1, 2, 3, 4].map((i) => page.locator('.q').first().getByRole('radio').nth(i));
+    const eachQuestion = [0, 1, 2, 3, 4].map((i) => page.locator('.q').nth(i).getByRole('radio').first());
+    for (const radio of [...firstRadios, ...eachQuestion]) {
+      // From further down the page, so the answer comes into view from under the bar.
+      await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+      await radio.focus();
+      const box = (await radio.boundingBox())!;
+      expect(box.y).toBeGreaterThanOrEqual(await barBottom());
+      expect(box.y + box.height, 'on the screen').toBeLessThanOrEqual(256);
+    }
+    // Shift+Tab walks backwards up the page, the case where a sticky bar hides the focus.
+    await page.locator('.q').nth(4).getByRole('radio').first().focus();
+    for (let step = 0; step < 3; step += 1) {
+      await page.keyboard.press('Shift+Tab');
+      const top = await page.evaluate(() => document.activeElement!.getBoundingClientRect().top);
+      expect(top).toBeGreaterThanOrEqual(await barBottom());
+    }
+    await page.setViewportSize({ width: 375, height: 667 });
+    await page.getByRole('link', { name: 'Go to question 3', exact: true }).click();
+    await expect.poll(async () => (await page.locator('#question-3 > .qtext').first().boundingBox())!.y).toBeLessThan(200);
+    expect((await page.locator('#question-3 > .qtext').first().boundingBox())!.y).toBeGreaterThanOrEqual(await barBottom());
+  });
+
+  test(`${OPEN}: checking the paper takes the bar and the timer box away and leaves no "Timer started"`, async ({ page }) => {
+    await page.goto(OPEN);
+    await page.getByRole('button', { name: /^Start the/ }).click();
+    await expect(page.getByRole('timer')).toHaveText(new RegExp(`^\\d+:\\d\\d left of ${open.minutes} min$`));
+    const check = page.getByRole('button', { name: 'Check my paper' });
+    await check.click();
+    await check.click();
+    await expect(page.locator('.paper-summary')).toContainText('You scored');
+    for (let visit = 0; visit < 2; visit += 1) {
+      await expect(page.locator('.paper-timer-bar')).toBeHidden();
+      await expect(page.locator('.paper-timer')).toBeHidden();
+      await expect(page.locator('.paper-strip')).toBeHidden();
+      await expect(page.locator('.paper-timer-status')).toHaveText('');
+      await page.reload();
+    }
+  });
+
+  test(`${OPEN}: when the time runs out with the focus on Pause, the focus moves to "Check my paper"; anywhere else it stays put`, async ({ page }) => {
+    await page.clock.install();
+    await page.goto(OPEN);
+    await page.getByRole('button', { name: /^Start the/ }).click();
+    await expect(page.getByRole('button', { name: 'Pause' })).toBeFocused();
+    await page.clock.runFor(open.minutes * 60_000 + 1000);
+    await expect(page.getByRole('timer')).toHaveText('Time is up');
+    await expect(page.getByRole('button', { name: 'Check my paper' })).toBeFocused();
+
+    page.once('dialog', (dialog) => dialog.accept());
+    await page.getByRole('button', { name: 'Clear the whole paper' }).click();
+    await page.getByRole('button', { name: /^Start the/ }).click();
+    const radio = page.locator('.q').nth(1).getByRole('radio').first();
+    await radio.focus();
+    await page.clock.runFor(open.minutes * 60_000 + 1000);
+    await expect(page.getByRole('timer')).toHaveText('Time is up');
+    await expect(radio).toBeFocused();
+  });
+
+  test(`${OPEN_FULL}: an answer can be cleared, and the whole paper cleared before checking, by keyboard; the count and the strip follow`, async ({ page }) => {
+    await page.goto(OPEN_FULL);
+    const progress = page.locator('.paper-progress');
+    const total = openFull.questions;
+    await expect(progress).toHaveText(`Answered 0 of ${total}`);
+    // Silent as answers change: neither the count nor anything around it is a live region.
+    expect(await progress.evaluate((node) => Boolean(node.closest('[aria-live], [role="status"]')))).toBe(false);
+    const strip = page.getByRole('navigation', { name: 'Questions on this paper' });
+    await expect(strip.getByRole('link')).toHaveCount(total);
+    await expect(strip.getByRole('link', { name: 'Go to question 13', exact: true })).toHaveAttribute('href', '#question-13');
+
+    const q = page.locator('.q').nth(1);
+    const clear = q.getByRole('button', { name: 'Clear my answer to question 2' });
+    await expect(clear).toBeHidden();
+    await q.getByRole('radio').nth(2).focus();
+    await page.keyboard.press('Space');
+    await expect(progress).toHaveText(`Answered 1 of ${total}`);
+    const answered = strip.getByRole('link', { name: 'Go to question 2, answered' });
+    await expect(answered).toHaveClass(/is-answered/);
+    expect(await violations(page), 'with an answer chosen').toEqual([]);
+    await clear.focus();
+    await page.keyboard.press('Enter');
+    await expect(q.getByRole('radio', { checked: true })).toHaveCount(0);
+    await expect(q.getByRole('radio').first()).toBeFocused();
+    await expect(clear).toBeHidden();
+    await expect(progress).toHaveText(`Answered 0 of ${total}`);
+    await expect(answered).toHaveCount(0);
+    await page.reload();
+    await expect(q.getByRole('radio', { checked: true })).toHaveCount(0);
+
+    // The whole paper: asks first.
+    await q.getByRole('radio').nth(2).check();
+    const reset = page.getByRole('button', { name: 'Clear the whole paper' });
+    page.once('dialog', (dialog) => dialog.dismiss());
+    await reset.click();
+    await expect(progress).toHaveText(`Answered 1 of ${total}`);
+    page.once('dialog', (dialog) => dialog.accept());
+    await reset.focus();
+    await page.keyboard.press('Enter');
+    await expect(progress).toHaveText(`Answered 0 of ${total}`);
+    await expect(page.getByRole('radio', { checked: true })).toHaveCount(0);
+  });
+
+  for (const [path, paper] of [[OPEN_FULL, openFull], [OPEN_LONG, openLong]] as const) {
+    test(`${path}: the count and the question strip fit a 320px screen, with the timer running and paused`, async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 640 });
+      await page.goto(path);
+      const bar = page.locator('.paper-timer-bar');
+      const fits = async () => {
+        expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+        expect(await bar.evaluate((node) => node.scrollWidth <= node.clientWidth), 'nothing spills out of the bar').toBe(true);
+        expect((await bar.boundingBox())!.height, 'slim').toBeLessThanOrEqual(64);
+      };
+      await expect(page.locator('.paper-strip a')).toHaveCount(paper.questions);
+      await fits();
+      await page.getByRole('button', { name: /^Start the/ }).click();
+      await fits();
+      expect(await violations(page)).toEqual([]);
+      // Paused within the first second, too, the button says Carry on, not Start.
+      await page.getByRole('button', { name: 'Pause' }).click();
+      await expect(bar.getByRole('button')).toHaveAccessibleName('Carry on with the timer');
+      await fits();
+      await page.locator('.q').last().evaluate((node) => node.scrollIntoView({ block: 'center' }));
+      await expect(page.locator('.paper-progress')).toBeInViewport();
+    });
+  }
+
+  test(`${OPEN_LONG}: a written answer is counted when the student says it is written, and the count can be undone`, async ({ page }) => {
+    await page.goto(OPEN_LONG);
+    const progress = page.locator('.paper-progress');
+    const box = page.getByRole('checkbox', { name: 'I have written my answer to question 2' });
+    await box.check();
+    await expect(progress).toHaveText(`Answered 1 of ${openLong.questions}`);
+    await page.reload();
+    await expect(box).toBeChecked();
+    await expect(page.getByRole('link', { name: 'Go to question 2, answered' })).toBeVisible();
+    await box.uncheck();
+    await expect(progress).toHaveText(`Answered 0 of ${openLong.questions}`);
+  });
+
+  test(`${OPEN_LONG}: a paper in parts names each part in the strip`, async ({ page }) => {
+    // No exam-conditions paper is in parts yet, so two questions of this one are labelled as the build labels parts.
+    await page.route(`**${OPEN_LONG}`, async (route) => {
+      const response = await route.fetch();
+      let part = 0;
+      const html = (await response.text()).replace(/<div class="q"/g, (tag) => { part += 1; return part <= 2 ? `${tag} data-question="1" data-part="1(${'i'.repeat(part)})"` : tag; });
+      await route.fulfill({ response, body: html });
+    });
+    await page.goto(OPEN_LONG);
+    await expect(page.locator('.paper-strip a').nth(1)).toHaveText('1(ii)');
+    await expect(page.getByRole('link', { name: 'Go to question 1(ii)', exact: true })).toHaveAttribute('href', '#question-2');
+  });
+
+  test(`${OPEN_LONG}: the summary counts the best four questions out of 80 and calls the rest extra practice`, async ({ page }) => {
+    await page.goto(OPEN_LONG);
+    await expect(page.locator('.hero .paper-facts')).toContainText('6 questions \u00b7 answer any 4');
+    await page.getByRole('button', { name: 'Check my paper' }).click();
+    const summary = page.locator('.paper-summary');
+    await expect(summary).toContainText('Your best four count: 0 of 80.');
+    const tick = (question: number, marks: number) => page.locator('.q').nth(question - 1).locator('.mark-box').evaluateAll((boxes, n) => boxes.slice(0, n).forEach((box) => (box as HTMLInputElement).click()), marks);
+    await tick(1, 20);
+    await expect(summary).toContainText('Your best four count: 20 of 80.');
+    await expect(summary).not.toContainText('of 120');
+    await expect(summary).not.toContainText('extra practice');
+    for (const [question, marks] of [[2, 3], [3, 10], [4, 11], [5, 12]]) await tick(question, marks);
+    await expect(summary).toContainText('Your best four count: 53 of 80.');
+    await expect(summary).toContainText('Question 2 is extra practice: its marks (3) are not in that total.');
+    await page.reload();
+    await expect(summary).toContainText('Your best four count: 53 of 80.');
+  });
+
+  test(`${OPEN_FULL}: the options are described by the whole question: the statements and the question after them`, async ({ page }) => {
+    await page.goto(OPEN_FULL);
+    const q = page.locator('.q').nth(12);
+    await expect(q.getByRole('group', { name: 'Your answer to question 13' })).toHaveAccessibleDescription(/three statements about a real number[\s\S]*if and only if[\s\S]*Which of these statements are true for every real number/);
+  });
+
+  test(`${OPEN}: printed, only the paper is left: no timer, bar, strip, buttons or reading options`, async ({ page }) => {
+    await page.goto(OPEN);
+    await page.getByRole('button', { name: /^Start the/ }).click();
+    await page.locator('.q').first().getByRole('radio').first().check();
+    await expect(page.locator('.read-tools')).toBeVisible();
+    await page.emulateMedia({ media: 'print' });
+    for (const gone of ['.paper-timer', '.paper-timer-bar', '.paper-strip', '.paper-check', '.read-tools']) await expect(page.locator(gone)).toBeHidden();
+    await expect(page.locator('main').getByRole('button')).toHaveCount(0);
+    await expect(page.locator('.q').first()).toBeVisible();
+    await expect(page.locator('.paper-choice').first()).toBeVisible();
+  });
+
+  test.describe('without JavaScript', () => {
+    test.use({ javaScriptEnabled: false });
+    test(`${OPEN}: a note says why the answers show`, async ({ page }) => {
+      await page.goto(OPEN);
+      await expect(page.locator('.paper-noscript')).toBeVisible();
+      await expect(page.locator('.paper-noscript')).toContainText('needs JavaScript to hide');
+      await expect(page.locator('.q .solution').first()).toBeVisible();
+    });
+  });
+
   test(`${OPEN}?review=1: the reviewer sees every option and solution, with no exam controls`, async ({ page }) => {
     await page.goto(`${OPEN}?review=1`);
     await expect(page.locator('.q ul.options').first()).toBeVisible();
     await expect(page.locator('.q .solution').first()).toBeVisible();
     await expect(page.getByRole('radio')).toHaveCount(0);
   });
+});
+
+test(`${GUIDED_LONG}: the clue comes before the mark scheme button, and opening the mark scheme finishes the part and puts the clue button away`, async ({ page }) => {
+  await page.goto(GUIDED_LONG);
+  const q = page.locator('.q').first();
+  const clue = q.locator('.q-help > button');
+  const reveal = q.getByRole('button', { name: 'I have written my answer: show me the mark scheme' });
+  expect((await clue.boundingBox())!.y).toBeLessThan((await reveal.boundingBox())!.y);
+  expect(await clue.evaluate((node, other) => Boolean(node.compareDocumentPosition(other!) & Node.DOCUMENT_POSITION_FOLLOWING), await reveal.elementHandle())).toBe(true);
+  await clue.click();
+  await reveal.click();
+  await expect(q.locator('.solution')).toBeVisible();
+  await expect(clue).toBeHidden();
+  await expect(q.locator('.rungs li').first()).toBeVisible();
+  await expect(page.locator('[data-topic-progress]')).toContainText(`You have finished 1 of ${guidedLong.questions} parts.`);
+  await page.reload();
+  await expect(page.locator('[data-topic-progress]')).toContainText(`You have finished 1 of ${guidedLong.questions} parts.`);
+  // Asking for the last clue, then the answer, opens the mark scheme too.
+  const second = page.locator('.q').nth(1);
+  const help = second.locator('.q-help > button');
+  while (!(await help.isDisabled())) await help.click();
+  await expect(second.locator('.solution')).toBeVisible();
+  await expect(second.getByRole('button', { name: /show me the mark scheme/ })).toBeDisabled();
+  await expect(page.locator('[data-topic-progress]')).toContainText(`You have finished 2 of ${guidedLong.questions} parts.`);
+});
+
+test(`${GUIDED}: a right answer puts the clue button away; printed, no help or reading options are left`, async ({ page }) => {
+  await page.goto(GUIDED);
+  const [right] = await correctLetters(page);
+  const q = page.locator('.q').first();
+  await q.locator('.mc-option').nth('ABCDEFGH'.indexOf(right)).click();
+  await expect(q.locator('.solution')).toBeVisible();
+  await expect(q.locator('.q-help > button')).toBeHidden();
+  await page.emulateMedia({ media: 'print' });
+  await expect(page.locator('.read-tools')).toBeHidden();
+  await expect(page.getByRole('button', { name: /clue/i })).toHaveCount(0);
+});
+
+/** WCAG contrast of two "rgb(r, g, b)" colours. */
+function contrast(one: string, two: string) {
+  const luminance = (colour: string) => colour.match(/\d+/g)!.slice(0, 3).map(Number).map((v) => v / 255)
+    .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const [light, dark] = [luminance(one), luminance(two)].sort((a, b) => b - a);
+  return (light + 0.05) / (dark + 0.05);
+}
+
+test(`${GUIDED}: a link back into the course keeps a readable colour under the pointer (4.5:1), with a thicker underline`, async ({ page }) => {
+  await page.goto(GUIDED);
+  const [right] = await correctLetters(page);
+  const q = page.locator('.q').first();
+  await q.locator('.mc-option').nth('ABCDEFGH'.indexOf(right)).click();
+  const link = q.locator('.solution a.see-course').first();
+  await link.hover();
+  const { colour, line } = await link.evaluate((node) => ({ colour: getComputedStyle(node).color, line: getComputedStyle(node).textDecorationThickness }));
+  for (const background of ['rgb(255, 255, 255)', 'rgb(248, 245, 238)']) expect(contrast(colour, background)).toBeGreaterThanOrEqual(4.5);
+  expect(line).toBe('3px');
 });
 
 test(`${BEYOND_BOOK_PATH}key/papers/: every paper has a noindex answer key that opens the paper`, async ({ page }) => {

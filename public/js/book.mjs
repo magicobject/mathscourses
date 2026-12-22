@@ -294,6 +294,7 @@ export function enhanceQuestion(q, index) {
   let usedClue = false;
   let hasSeenSolution = false;
   let solved = false;
+  let openedMarkScheme = () => {}; // a paper's written question: its mark scheme has been opened (set below)
   let resetAnswer = () => {}; // each kind of question (typed, multiple choice, show) clears its own answer: set below
 
   const help = el('div', { class: 'q-help' });
@@ -339,6 +340,7 @@ export function enhanceQuestion(q, index) {
     if (helpBtn.dataset.final) {
       showSolution();
       helpBtn.disabled = true;
+      openedMarkScheme();
       if (solution) {
         solution.setAttribute('tabindex', '-1');
         solution.focus({ preventScroll: false });
@@ -357,6 +359,7 @@ export function enhanceQuestion(q, index) {
     solution?.classList.remove('open');
     feedback.className = 'q-feedback';
     feedback.replaceChildren();
+    helpBtn.hidden = false;
     // With every clue open the button offers the worked answer again (it was closed with the solution above).
     if (helpBtn.dataset.final && solution) {
       helpBtn.disabled = false;
@@ -428,6 +431,7 @@ export function enhanceQuestion(q, index) {
     delete helpBtn.dataset.final;
     helpBtn.disabled = false;
     helpBtn.textContent = 'Another way to see it';
+    helpBtn.hidden = isPaperPage; // a paper's worked solution is showing, so its clues have nothing to add
   }
 
   function failure(message, html) {
@@ -502,6 +506,8 @@ export function enhanceQuestion(q, index) {
     reveal.addEventListener('click', (event) => {
       showSolution();
       reveal.disabled = true;
+      if (isPaperPage) helpBtn.hidden = true; // the clues already opened stay
+      openedMarkScheme();
       // A real press (not the timed set marking everything at once): move to the mark scheme and say what to do.
       if (event.isTrusted && solution) {
         solution.setAttribute('tabindex', '-1');
@@ -511,6 +517,13 @@ export function enhanceQuestion(q, index) {
     });
     (q.querySelector(':scope > .qfig, :scope > .qfig-lg') ?? text ?? q).after(reveal);
     reveal.after(feedback);
+    if (isPaperPage) {
+      // On a paper a part is finished once its mark scheme has been opened, however many marks the student ticks.
+      openedMarkScheme = () => {
+        reveal.disabled = true;
+        markDone(qid);
+      };
+    }
   } else {
     const answers = splitList(q.dataset.answers);
     const mode = parseAnswerMode(q.dataset.mode);
@@ -635,8 +648,11 @@ export function enhanceQuestion(q, index) {
     form.after(feedback);
   }
 
-  feedback.after(help);
-  if (solution) help.after(solution);
+  // A paper's written question offers a clue before it offers the mark scheme.
+  const isClueFirst = isPaperPage && q.dataset.type === 'show';
+  if (isClueFirst) q.querySelector(':scope > .btn-check').before(help);
+  else feedback.after(help);
+  if (solution) (isClueFirst ? feedback : help).after(solution);
   // A calculator only where the question allows one (its tag, or data-calc); non-calculator questions never get the button.
   if (calcAllowed(q)) feedback.after(createCalculator(layoutFor(q)).root);
   addSelfMarking();
@@ -662,7 +678,7 @@ function updateProgress() {
     const bar = el('span', { class: 'bar', role: 'img', 'aria-label': `${got} of ${qs.length} ${unit} finished` });
     bar.append(el('span', { class: 'bar-fill', style: `width:${qs.length ? Math.round((got / qs.length) * 100) : 0}%` }));
     const words = paper
-      ? ` You have finished ${got} of ${qs.length} parts. You only need to answer ${paper.paperAnswer} of the ${paper.paperFrom} questions.`
+      ? ` You have finished ${got} of ${qs.length} parts. A part counts once you have opened its mark scheme. You only need to answer ${paper.paperAnswer} of the ${paper.paperFrom} questions.`
       : ` You have finished ${got} of ${qs.length} questions on this page.`;
     line.append(bar, el('span', { text: words }));
   }

@@ -1,10 +1,12 @@
 // A Beyond A-level practice paper in exam conditions (main[data-paper-kind="open"]; docs/beyond-papers-authoring.md).
 // Only these pages load this module. book.mjs leaves their questions alone, and this module gives them exam behaviour:
 //  - a multiple-choice question is a set of radio buttons: choose an option, change your mind, no feedback;
-//  - a written question (data-type="show") is answered on paper;
-//  - an optional timer: start, pause, carry on, hide the clock. Once started, the clock and its Pause button sit in a slim
-//    bar that stays at the top of the screen while the questions scroll (in its own row, so it never sits on an option
-//    until the page scrolls under it). It never stops the student working, and it announces only what they did (started,
+//  - a written question (data-type="show") is answered on paper, and ticked by the student as written;
+//  - an answer can be cleared on its own, and the whole paper cleared before it is checked;
+//  - a strip of links to the questions, filled in when answered, and a count ("Answered 3 of 20") in a slim bar that stays
+//    at the top of the screen until the paper is checked. Neither is announced as it changes;
+//  - an optional timer: start, pause, carry on, hide the clock. Once started, the clock and its Pause button sit in
+//    the same bar (in its own row of the page; the page's scroll padding keeps a focused answer clear of it). It never stops the student working, and it announces only what they did (started,
 //    paused, carried on) and the end of the time, never the ticking seconds;
 //  - "Check my paper" warns once about unanswered questions (each a link to its question), then marks every
 //    multiple-choice answer at once: a word beside each question number (Right, Wrong, Not answered), the right answer,
@@ -12,7 +14,7 @@
 //    summary under the button has the score and a list of links to every question with its result, and takes the focus
 //    (it is not a live region as well, so it is read once);
 //  - "Try the paper again" asks first, then clears it.
-// Privacy: the attempt (the options chosen, the time left, the marks ticked) is kept in this browser's localStorage only,
+// Privacy: the attempt (the options chosen, the answers said to be written, the time left, the marks ticked) is kept in this browser's localStorage only,
 // under one key, so a reload does not lose it. Nothing is sent anywhere. Every storage call is wrapped, because storage can
 // be blocked. Without JavaScript the page shows every question, option and worked solution, like every book page.
 import { isReviewMode } from './book-review.mjs';
@@ -35,6 +37,31 @@ const el = (tag, attrs = {}, ...kids) => {
 
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
+const NUMBER_WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+/** "2", "2 and 5", "2, 5 and 6". */
+const joinWithAnd = (words) => (words.length < 2 ? words.join('') : `${words.slice(0, -1).join(', ')} and ${words.at(-1)}`);
+
+/**
+ * The written marks on a paper the student chooses from: only the best `answer` questions count.
+ * @param {{ question: string, earned: number, available: number }[]} parts one entry a part; parts of one question count together
+ * @param {number} answer how many questions count
+ * @returns {{ earned: number, available: number, extra: { question: string, earned: number }[] }} extra: questions with marks that do not count
+ */
+export function bestQuestionsScore(parts, answer) {
+  const byQuestion = new Map();
+  for (const { question, earned, available } of parts) {
+    const soFar = byQuestion.get(question) ?? { question, earned: 0, available: 0 };
+    byQuestion.set(question, { question, earned: soFar.earned + earned, available: soFar.available + available });
+  }
+  const best = [...byQuestion.values()].sort((a, b) => b.earned - a.earned);
+  const counted = best.slice(0, answer);
+  return {
+    earned: counted.reduce((sum, { earned }) => sum + earned, 0),
+    available: counted.reduce((sum, { available }) => sum + available, 0),
+    extra: best.slice(answer).filter(({ earned }) => earned > 0).map(({ question, earned }) => ({ question, earned })),
+  };
+}
+
 /** "12:05" for 725 seconds. */
 export function clockText(seconds) {
   const whole = Math.max(0, Math.round(seconds));
@@ -56,7 +83,7 @@ export function durationText(seconds) {
  * @param {{ optionCounts: Record<string, number>, markCounts: Record<string, number>, totalSeconds: number }} paper
  */
 export function cleanAttempt(raw, { optionCounts, markCounts, totalSeconds }) {
-  const empty = { picks: {}, left: null, checked: false, marks: {}, timeUsed: null };
+  const empty = { picks: {}, written: [], left: null, checked: false, marks: {}, timeUsed: null };
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return empty;
   const picks = {};
   for (const [qid, letter] of Object.entries(raw.picks ?? {})) {
@@ -69,10 +96,11 @@ export function cleanAttempt(raw, { optionCounts, markCounts, totalSeconds }) {
     const kept = [...new Set(ticked.filter((i) => Number.isInteger(i) && i >= 0 && i < markCounts[qid]))].sort((a, b) => a - b);
     if (kept.length) marks[qid] = kept;
   }
+  const written = Array.isArray(raw.written) ? [...new Set(raw.written.filter((qid) => typeof qid === 'string' && Object.hasOwn(markCounts, qid)))] : [];
   const left = Number.isInteger(raw.left) && raw.left >= 0 && raw.left <= totalSeconds ? raw.left : null;
   const checked = raw.checked === true;
   const timeUsed = checked && Number.isInteger(raw.timeUsed) && raw.timeUsed >= 0 && raw.timeUsed <= totalSeconds ? raw.timeUsed : null;
-  return { picks, left, checked, marks, timeUsed };
+  return { picks, written, left, checked, marks, timeUsed };
 }
 
 function loadAll() {
@@ -104,6 +132,7 @@ function startPaper(main) {
   const minutes = Number(main.dataset.paperMinutes);
   if (!paperId || !Number.isInteger(minutes) || minutes < 1) throw new Error('beyond-paper: the page has no paper id or length');
   const totalSeconds = minutes * 60;
+  const bestCount = Number(main.dataset.paperAnswer) || null; // a paper to choose from: how many questions count
   const questions = [...main.querySelectorAll('.q')];
 
   // ---------- the questions ----------
@@ -113,6 +142,9 @@ function startPaper(main) {
     q.setAttribute('role', 'group');
     q.id = q.id || `question-${index + 1}`; // the target of the links in the blanks warning and the results list
     const text = q.querySelector(':scope > .qtext');
+    // The whole question: everything written before its options (a list of statements, then the question about them).
+    const optionList = q.querySelector(':scope > ul.options');
+    const stem = optionList ? [...q.children].slice(0, [...q.children].indexOf(optionList)) : [];
     if (text) {
       text.id = text.id || `paper-qt-${index + 1}`;
       q.setAttribute('aria-labelledby', text.id);
@@ -125,13 +157,15 @@ function startPaper(main) {
     const solution = q.querySelector(':scope > .solution');
     const result = el('div', { class: 'q-feedback paper-result', hidden: '' });
     // A part of a long question is named by its question and label ("2(i)", data-part from scripts/beyond-papers.mjs).
-    const item = { q, qid, number: q.dataset.part ?? index + 1, solution, result, status, type: q.dataset.type };
+    const item = { q, qid, number: q.dataset.part ?? index + 1, question: q.dataset.question ?? String(index + 1), solution, result, status, type: q.dataset.type };
+    item.clearBtn = el('button', { type: 'button', class: 'btn-stuck paper-clear', hidden: '' }, 'Clear my answer', el('span', { class: 'sr-only', text: ` to question ${item.number}` }));
     if (item.type === 'mc') {
       const sources = [...q.querySelectorAll(':scope > ul.options > li')];
       item.correct = LETTERS[sources.findIndex((li) => li.hasAttribute('data-correct'))];
       item.why = Object.fromEntries(sources.map((li, i) => [LETTERS[i], li.dataset.why ?? '']));
-      const set = el('fieldset', { class: 'paper-choices' }, el('legend', { class: 'sr-only', text: `Your answer to question ${index + 1}` }));
-      if (text) set.setAttribute('aria-describedby', text.id);
+      const set = el('fieldset', { class: 'paper-choices' }, el('legend', { class: 'sr-only', text: `Your answer to question ${item.number}` }));
+      stem.forEach((node, i) => { node.id = node.id || `paper-stem-${index + 1}-${i + 1}`; });
+      if (stem.length) set.setAttribute('aria-describedby', stem.map((node) => node.id).join(' '));
       item.radios = sources.map((li, i) => {
         const radio = el('input', { type: 'radio', name: `paper-${qid}`, value: LETTERS[i] });
         const words = el('span', { class: 'paper-choice-text' });
@@ -142,13 +176,31 @@ function startPaper(main) {
           attempt.picks[qid] = LETTERS[i];
           confirmBlanks = false;
           saveAttempt(paperId, attempt);
+          showAnswered();
         });
         return radio;
       });
-      (q.querySelector(':scope > ul.options') ?? text ?? q).after(set);
-      set.after(result);
+      (optionList ?? text ?? q).after(set);
+      set.after(item.clearBtn, result);
+      item.clearBtn.addEventListener('click', () => {
+        delete attempt.picks[qid];
+        item.radios.forEach((radio) => { radio.checked = false; });
+        confirmBlanks = false;
+        saveAttempt(paperId, attempt);
+        item.radios[0].focus(); // before its button goes, so the focus is never lost
+        showAnswered();
+      });
     } else {
-      (q.querySelector(':scope > .qfig, :scope > .qfig-lg') ?? text ?? q).after(el('p', { class: 'paper-on-paper', text: 'Write your answer on paper. The mark scheme appears when you check your paper.' }), result);
+      item.writtenBox = el('input', { type: 'checkbox' });
+      item.writtenBox.addEventListener('change', () => {
+        attempt.written = attempt.written.filter((written) => written !== qid);
+        if (item.writtenBox.checked) attempt.written.push(qid);
+        saveAttempt(paperId, attempt);
+        showAnswered();
+      });
+      item.writtenLabel = el('label', { class: 'paper-choice paper-written' }, item.writtenBox, el('span', {}, 'I have written my answer', el('span', { class: 'sr-only', text: ` to question ${item.number}` })));
+      (q.querySelector(':scope > .qfig, :scope > .qfig-lg') ?? text ?? q).after(
+        el('p', { class: 'paper-on-paper', text: 'Write your answer on paper. The mark scheme appears when you check your paper.' }), item.writtenLabel, result);
       item.scheme = [...(solution?.querySelectorAll('ul.markscheme > li') ?? [])];
     }
     return item;
@@ -158,6 +210,25 @@ function startPaper(main) {
   let attempt = cleanAttempt(loadAll()[paperId], { optionCounts, markCounts, totalSeconds });
   let confirmBlanks = false;
 
+  // ---------- what has been answered ----------
+  // A link to each question, filled in when it is answered, and the count in the bar. Not live regions: a screen reader
+  // hears the choice it has made, and reads these when asked.
+  const progress = el('p', { class: 'paper-progress' });
+  for (const item of items) item.link = el('a', { href: `#${item.q.id}`, text: String(item.number) });
+  const strip = el('nav', { class: 'paper-strip', 'aria-label': 'Questions on this paper' }, el('ul', {}, ...items.map((item) => el('li', {}, item.link))));
+  const isAnswered = (item) => (item.radios ? Boolean(attempt.picks[item.qid]) : attempt.written.includes(item.qid));
+  function showAnswered() {
+    for (const item of items) {
+      const answered = isAnswered(item);
+      item.link.classList.toggle('is-answered', answered);
+      item.link.setAttribute('aria-label', `Go to question ${item.number}${answered ? ', answered' : ''}`);
+      item.clearBtn.hidden = !item.radios || !answered || attempt.checked;
+      if (item.writtenLabel) item.writtenLabel.hidden = attempt.checked;
+    }
+    progress.textContent = `Answered ${items.filter(isAnswered).length} of ${items.length}`;
+    strip.hidden = attempt.checked;
+  }
+
   // ---------- the timer ----------
   const timerBox = main.querySelector('[data-paper-timer]');
   const startBtn = el('button', { type: 'button', class: 'btn-check', text: `Start the ${minutes}-minute timer` });
@@ -166,17 +237,20 @@ function startPaper(main) {
   // The clock is not a live region: a screen reader reads it when asked, and is never interrupted by it.
   const clock = el('p', { class: 'paper-clock', role: 'timer', 'aria-live': 'off', hidden: '' });
   const timerStatus = el('p', { class: 'paper-timer-status', role: 'status', 'aria-live': 'polite' });
-  // Once the timer has been started, the clock and the Pause (or Carry on) button move into a slim bar that sticks to the
-  // top of the screen over the questions. It is its own row in the page, after the timer box.
+  // The slim bar that sticks to the top of the screen over the questions: the count of answers and, once the timer has been
+  // started, the clock and the Pause (or Carry on) button. It is its own row in the page, after the strip of questions.
   const startHome = el('div', { class: 'paper-timer-controls' }, startBtn, hideBtn);
-  const bar = el('div', { class: 'paper-timer-bar', hidden: '' }, clock, pauseBtn);
+  const bar = el('div', { class: 'paper-timer-bar' }, el('div', { class: 'paper-bar-words' }, progress, clock), pauseBtn);
   timerBox?.append(startHome, timerStatus);
-  timerBox?.after(bar);
+  timerBox?.after(strip, bar);
+  // The page's scroll padding is the bar's height, so a focused answer or a linked question never stops underneath it.
+  const root = document.documentElement;
+  new ResizeObserver(() => root.style.setProperty('--paper-bar-height', `${bar.offsetHeight}px`)).observe(bar);
   let deadline = null; // the time the clock reaches zero, while it runs
   let ticker = null;
   let lastSaved = 0;
   const secondsLeft = () => (deadline === null ? (attempt.left ?? totalSeconds) : Math.max(0, Math.round((deadline - Date.now()) / 1000)));
-  const paint = () => { clock.textContent = secondsLeft() > 0 ? `Time left: ${clockText(secondsLeft())}` : 'Time is up'; };
+  const paint = () => { clock.textContent = secondsLeft() > 0 ? `${clockText(secondsLeft())} left of ${minutes} min` : 'Time is up'; };
   function stopTicking() {
     window.clearInterval(ticker);
     ticker = null;
@@ -196,6 +270,8 @@ function startPaper(main) {
       stopTicking();
       attempt.left = 0;
       saveAttempt(paperId, attempt);
+      // The Pause button goes. If it had the focus, the next thing to do takes it.
+      if (document.activeElement === pauseBtn) checkBtn.focus();
       pauseBtn.hidden = true;
       timerStatus.textContent = 'Time is up. Finish the line you are writing, then check your paper. You can still change your answers.';
     }
@@ -209,16 +285,18 @@ function startPaper(main) {
   // The timer's buttons after a reload, a pause or a check: start, carry on, or nothing left to run.
   function showTimerAt(state) {
     const left = attempt.left ?? totalSeconds;
-    const unused = attempt.left === null && deadline === null;
-    const started = state !== 'new' && !(state === 'checked' && unused);
+    const checked = state === 'checked'; // the paper is over: the bar and the timer box go
+    const started = state === 'running' || state === 'paused';
     // Started: Carry on sits in the bar beside the clock; not yet started, Start sits in the timer box.
     if (started && startBtn.parentNode !== bar) bar.append(startBtn);
     if (!started && startBtn.parentNode !== startHome) startHome.prepend(startBtn);
-    bar.hidden = !started;
-    main.classList.toggle('paper-timing', started);
+    bar.hidden = checked;
+    if (timerBox) timerBox.hidden = checked;
+    root.classList.toggle('has-paper-bar', !checked);
     clock.hidden = !started || hideBtn.dataset.hidden === '1';
-    startBtn.hidden = state === 'running' || state === 'checked' || left <= 0;
-    startBtn.textContent = left < totalSeconds && left > 0 ? 'Carry on with the timer' : `Start the ${minutes}-minute timer`;
+    startBtn.hidden = state === 'running' || left <= 0;
+    // On a phone the bar shows only "Carry on"; the rest of the button's name is still read out.
+    startBtn.replaceChildren(...(started ? ['Carry on', el('span', { class: 'paper-wide-words', text: ' with the timer' })] : [`Start the ${minutes}-minute timer`]));
     pauseBtn.hidden = state !== 'running';
     hideBtn.hidden = !started;
     paint();
@@ -255,24 +333,33 @@ function startPaper(main) {
   const checkBox = main.querySelector('[data-paper-check]');
   const checkBtn = el('button', { type: 'button', class: 'btn-check', text: 'Check my paper' });
   const againBtn = el('button', { type: 'button', class: 'btn-stuck', text: 'Try the paper again', hidden: '' });
+  const clearAllBtn = el('button', { type: 'button', class: 'btn-stuck', text: 'Clear the whole paper' });
   // Not a live region: it takes the focus when it changes, so it is read once, and its links can be followed from there.
   const summary = el('div', { class: 'paper-summary', tabindex: '-1' });
-  checkBox?.append(el('div', { class: 'paper-timer-controls' }, checkBtn, againBtn), summary);
+  checkBox?.append(el('div', { class: 'paper-timer-controls' }, checkBtn, clearAllBtn, againBtn), summary);
 
-  function markTotals() {
-    const written = items.filter((i) => i.scheme?.length);
-    const earned = written.reduce((n, i) => n + (attempt.marks[i.qid]?.length ?? 0), 0);
-    const total = written.reduce((n, i) => n + i.scheme.length, 0);
-    return { written, earned, total };
+  /** The sentence with the marks ticked so far, or null on a paper with no written questions. */
+  function writtenMarksLine() {
+    const parts = items.filter((i) => i.scheme?.length).map((i) => ({ question: i.question, earned: attempt.marks[i.qid]?.length ?? 0, available: i.scheme.length }));
+    if (parts.length === 0) return null;
+    const { earned, available, extra } = bestQuestionsScore(parts, bestCount ?? parts.length);
+    const start = 'Written answers: tick each mark you earned in the mark scheme under each question.';
+    if (!bestCount) return `${start} Marks so far: ${earned} of ${available}.`;
+    const names = joinWithAnd(extra.map(({ question }) => question).sort((a, b) => Number(a) - Number(b)));
+    const extraMarks = extra.reduce((sum, { earned: marks }) => sum + marks, 0);
+    const extraLine = extra.length === 0 ? '' : extra.length === 1
+      ? ` Question ${names} is extra practice: its marks (${extraMarks}) are not in that total.`
+      : ` Questions ${names} are extra practice: their marks (${extraMarks} in all) are not in that total.`;
+    return `${start} Your best ${NUMBER_WORDS[bestCount] ?? bestCount} count: ${earned} of ${available}.${extraLine}`;
   }
   function writeSummary(timeUsed) {
     const choice = items.filter((i) => i.radios);
     const right = choice.filter((i) => attempt.picks[i.qid] === i.correct).length;
     const lines = [];
+    const writtenLine = writtenMarksLine();
     if (choice.length) lines.push(`You scored ${right} out of ${choice.length} on the multiple-choice questions.`);
-    const { written, earned, total } = markTotals();
-    if (written.length) lines.push(`Written answers: tick each mark you earned in the mark schemes below. Marks so far: ${earned} of ${total}.`);
-    if (choice.length && written.length) lines.push('The multiple-choice score and the written marks are counted separately, because the real tests mark them differently.');
+    if (writtenLine) lines.push(writtenLine);
+    if (choice.length && writtenLine) lines.push('The multiple-choice score and the written marks are counted separately, because the real tests mark them differently.');
     const jump = el('ul', { class: 'paper-jump', 'aria-label': 'Each question and how it went' },
       ...items.map((item) => el('li', {}, el('a', { href: `#${item.q.id}`, text: `${item.number} ${resultWord(item).toLowerCase()}` }))));
     const after = [];
@@ -296,9 +383,8 @@ function startPaper(main) {
       if (ticked.length) attempt.marks[item.qid] = ticked; else delete attempt.marks[item.qid];
       saveAttempt(paperId, attempt);
       tally.textContent = `Marks: ${ticked.length} of ${item.scheme.length}.`;
-      const { earned, total } = markTotals();
       const line = [...summary.querySelectorAll('p')].find((p) => p.textContent.startsWith('Written answers'));
-      if (line) line.textContent = `Written answers: tick each mark you earned in the mark schemes below. Marks so far: ${earned} of ${total}.`;
+      if (line) line.textContent = writtenMarksLine();
     };
     item.boxes = item.scheme.map((li, i) => {
       const box = el('input', { type: 'checkbox', class: 'mark-box', 'aria-label': `Question ${item.number}: I earned mark ${i + 1} of ${item.scheme.length}` });
@@ -342,7 +428,9 @@ function startPaper(main) {
       item.status.hidden = false;
     }
     checkBtn.hidden = true;
+    clearAllBtn.hidden = true;
     againBtn.hidden = false;
+    showAnswered();
   }
   checkBtn.addEventListener('click', () => {
     // The unanswered items themselves (not their numbers): a part's number can be a label such as "2(i)".
@@ -369,16 +457,18 @@ function startPaper(main) {
     attempt.checked = true;
     attempt.timeUsed = timeUsed;
     saveAttempt(paperId, attempt);
+    timerStatus.textContent = '';
     showTimerAt('checked');
     showResults();
     writeSummary(timeUsed);
     summary.focus();
   });
-  againBtn.addEventListener('click', () => {
+  /** Clear the paper, before or after it is checked, once the student has confirmed it. */
+  function clearPaper() {
     // The same plain confirm the book's "Clear my progress" button uses.
     if (!window.confirm('Clear your answers, marks and time on this paper, and start again?')) return;
     if (deadline !== null) stopTicking();
-    attempt = { picks: {}, left: null, checked: false, marks: {}, timeUsed: null };
+    attempt = { picks: {}, written: [], left: null, checked: false, marks: {}, timeUsed: null };
     confirmBlanks = false;
     saveAttempt(paperId, attempt);
     for (const item of items) {
@@ -392,24 +482,31 @@ function startPaper(main) {
         radio.checked = false;
         radio.closest('label').classList.remove('is-right', 'is-wrong');
       });
+      if (item.writtenBox) item.writtenBox.checked = false;
       item.boxes?.forEach((box) => { box.checked = false; });
       item.solution?.querySelector('.mark-total')?.replaceChildren(`Marks: 0 of ${item.scheme?.length ?? 0}.`);
     }
     summary.replaceChildren(el('p', { text: 'The paper is clear. Your answers and the timer have been reset.' }));
     checkBtn.hidden = false;
+    clearAllBtn.hidden = false;
     againBtn.hidden = true;
+    showAnswered();
     timerStatus.textContent = '';
     hideBtn.dataset.hidden = '';
     hideBtn.textContent = 'Hide the clock';
     showTimerAt('new');
-    (items[0]?.radios?.[0] ?? startBtn).focus();
-  });
+    (items[0]?.radios?.[0] ?? items[0]?.writtenBox ?? startBtn).focus();
+  }
+  againBtn.addEventListener('click', clearPaper);
+  clearAllBtn.addEventListener('click', clearPaper);
 
   // ---------- coming back to a paper ----------
   for (const item of items) {
     const picked = attempt.picks[item.qid];
     if (picked && item.radios) item.radios[LETTERS.indexOf(picked)].checked = true;
+    if (item.writtenBox) item.writtenBox.checked = attempt.written.includes(item.qid);
   }
+  showAnswered();
   if (attempt.checked) {
     showTimerAt('checked');
     showResults();
@@ -420,7 +517,8 @@ function startPaper(main) {
   }
 }
 
-const main = document.querySelector('main[data-paper-kind="open"]');
+// No document: a unit test has imported the module for its exported functions.
+const main = typeof document === 'undefined' ? null : document.querySelector('main[data-paper-kind="open"]');
 if (main && !isReviewMode(window.location.search)) {
   try {
     startPaper(main);
