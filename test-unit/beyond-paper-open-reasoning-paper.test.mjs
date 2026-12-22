@@ -250,6 +250,7 @@ test('the facts the number questions rest on', () => {
   assert.equal(q10a, 2, 'Q10: a = 2');
   assert.deepEqual(expansion(2).slice(0, 4), [1, 12, 60, 160], 'Q10: the first four terms of (1 + 2x)^6');
   assert.equal(q10slipA, 4);
+  assert.deepEqual(expansion(4).slice(2, 4), [240, 1280], 'Q10: with a = 4 the expansion has 240x^2 and 1280x^3');
 });
 
 for (const spec of NUMBER_CASES) {
@@ -290,11 +291,11 @@ const everyPasserHandedInAll = (c) => c.every((s) => implies(s.passed, s.handedI
 
 // Q17: the student's lines, checked by evaluating both sides at many points.
 const samePolynomial = (f, g) => range(-20, 20).every((x) => f(x) === g(x));
-const lineTwoRight = samePolynomial((x) => (x - 2) ** 2 - (3 * x + 4), (x) => x * x - 7 * x);
-const lineThreeRight = samePolynomial((x) => x * (x - 7), (x) => x * x - 7 * x);
-const candidates = range(-100, 100).filter((x) => x * x - 7 * x === 0);
-const solutions = grid(-4 / 3, 100, 1 / 12).filter((x) => close(Math.sqrt(3 * x + 4), x - 2));
-const lineOneFollows = grid(-4 / 3, 100, 1 / 12).every((x) => implies(close(Math.sqrt(3 * x + 4), x - 2), close(3 * x + 4, (x - 2) ** 2)));
+const lineTwoRight = samePolynomial((x) => (2 * x - 1) ** 2 - (x + 10), (x) => 4 * x * x - 5 * x - 9);
+const lineThreeRight = samePolynomial((x) => (4 * x - 9) * (x + 1), (x) => 4 * x * x - 5 * x - 9);
+const candidates = grid(-100, 100, 1 / 4).filter((x) => 4 * x * x - 5 * x - 9 === 0);
+const solutions = grid(-10, 100, 1 / 4).filter((x) => close(Math.sqrt(x + 10), 2 * x - 1));
+const lineOneFollows = grid(-10, 100, 1 / 4).every((x) => implies(close(Math.sqrt(x + 10), 2 * x - 1), close(x + 10, (2 * x - 1) ** 2)));
 const sameSet = (a, b) => a.length === b.length && a.every((x) => b.includes(x));
 
 // Q18: what each line uses and what it gives.
@@ -380,8 +381,8 @@ const STATEMENT_CASES = [
       () => !lineOneFollows,
       () => !lineTwoRight,
       () => !lineThreeRight,
-      () => lineOneFollows && lineTwoRight && lineThreeRight && sameSet(solutions, [7]),
-      () => lineTwoRight && lineThreeRight && sameSet(solutions, [0]),
+      () => lineOneFollows && lineTwoRight && lineThreeRight && sameSet(solutions, [9 / 4]),
+      () => lineTwoRight && lineThreeRight && sameSet(solutions, [-1]),
       () => lineTwoRight && lineThreeRight && solutions.length === 0,
     ],
   },
@@ -405,8 +406,8 @@ test('the facts the reasoning questions rest on', () => {
   assert.deepEqual(q16, [3]);
   assert.deepEqual(q20, [1, 3]);
   assert.ok(lineTwoRight && lineThreeRight && lineOneFollows);
-  assert.deepEqual(candidates, [0, 7]);
-  assert.deepEqual(solutions, [7]);
+  assert.deepEqual(candidates, [-1, 9 / 4]);
+  assert.deepEqual(solutions, [9 / 4]);
   // Q18: the claim itself and the fact line P uses, over a range of whole numbers.
   assert.ok(range(-1000, 1000).every((m) => (m * m - 3) % 4 !== 0), 'Q18: no m with m^2 = 4n + 3');
   assert.ok(range(-1000, 1000).every((m) => implies((m * m) % 2 === 1, Math.abs(m) % 2 === 1)), 'Q18: m^2 odd only if m odd');

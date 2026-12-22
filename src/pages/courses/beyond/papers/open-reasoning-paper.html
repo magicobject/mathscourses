@@ -178,11 +178,11 @@
     <li data-why="That is the coefficient of x^3 in (1 + 2x)^6 alone. Multiplying by (1 &minus; x) also turns the x^2 term, 60x^2, into &minus;60x^3.">{m:160}</li>
     <li data-why="That adds the 60 from the x^2 term instead of subtracting it. The bracket is (1 &minus; x), so 60x^2 times &minus;x gives &minus;60x^3.">{m:220}</li>
     <li data-why="That uses 6 &times; 5 &times; 4 = 120 for the number of ways to choose 3 from 6, forgetting to divide by 3 &times; 2 &times; 1 = 6. The binomial coefficient is 20.">{m:900}</li>
-    <li data-why="That forgets to square a in the x^2 term: the term is 15(ax)^2 = 15a^2 x^2, so 15a^2 = 60 and a = 2, not 15a = 60 and a = 4.">{m:1040}</li>
+    <li data-why="That forgets to square a in the x^2 term: the term is 15(ax)^2 = 15a^2 x^2, so 15a^2 = 60 and a = 2, not 15a = 60 and a = 4. With a = 4 the expansion has 240x^2 and 1280x^3, and 1280 &minus; 240 = 1040.">{m:1040}</li>
   </ul>
   <div class="solution">
     <p><b>Habit:</b> read what is given and what is asked: here, find {m:a} first, then only the two terms that can make {m:x^3} ({see:habit-read-question#1}).</p>
-    <p><b>Quickest route (about 2 minutes):</b> the {m:x^2} term of {m:(1+ax)^6} is {m:15(ax)^2}, so {m:15a^2=60}, {m:a^2=4} and, as {m:a>0}, {m:a=2}. In {m:(1+2x)^6} the {m:x^2} coefficient is 60 and the {m:x^3} coefficient is {m:20*2^3=160}. Multiplying by {m:(1-x)}, an {m:x^3} term comes from {m:160x^3*1} and from {m:60x^2*(-x)}: {m:160-60=100}.</p>
+    <p><b>Quickest route (about 2 minutes):</b> the {m:x^2} term of {m:(1+ax)^6} is {m:15(ax)^2}, so {m:15a^2=60}, {m:a^2=4} and, as {m:a>0}, {m:a=2}. In {m:(1+2x)^6} the {m:x^2} coefficient is 60 and the {m:x^3} coefficient is {m:20*2^3=160}. Multiplying by {m:(1-x)}, an {m:x^3} term comes from {m:160x^3} multiplied by 1 and from {m:60x^2} multiplied by {m:-x}: {m:160-60=100}.</p>
     <p><b>A slower, safe route (about 3 minutes):</b> write out the first four terms of {m:(1+2x)^6}: {m:1+12x+60x^2+160x^3}. Multiply by {m:(1-x)} term by term and collect the {m:x^3} terms: {m:160x^3-60x^3=100x^3}.</p>
     <p><b>Answer:</b> A.</p>
     <p><b>The trap:</b> forgetting that the {m:x^2} term also reaches {m:x^3} once it is multiplied by {m:-x} (option B), or losing its minus sign (option C).</p>
@@ -206,7 +206,7 @@
     <p><b>A slower, safe route (about 2 minutes):</b> rewrite every option as &ldquo;if ..., then ...&rdquo; and test it with {m:n=3} and {m:n=4}. Options B, C and E fail for 3, and option D fails for 4.</p>
     <p><b>Answer:</b> A.</p>
     <p><b>The trap:</b> the converse in disguise (options B and E). &ldquo;A if B&rdquo; puts the condition after the word &ldquo;if&rdquo;, wherever the &ldquo;if&rdquo; sits in the sentence.</p>
-    <p><b>What the question tests:</b> the four related statements, in the wordings the reasoning paper uses (&ldquo;if&rdquo;, &ldquo;only if&rdquo;, converse, contrapositive). The maths about squares is there to give you numbers to test with, not to be proved.</p>
+    <p><b>What the question tests:</b> the four related statements, in four different wordings (&ldquo;if ..., then&rdquo;, &ldquo;only if&rdquo;, &ldquo;if&rdquo; placed second, and the converse and contrapositive). The maths about squares is there to give you numbers to test with, not to be proved.</p>
     <p><b>Where it is taught:</b> {see:habit-logic#1}, {see:logic-language#2}, and the A-level page <a href="../../a-level/proof-logic.html">Logic: if, only if, necessary and sufficient</a>.</p>
   </div>
 </div>
@@ -249,7 +249,7 @@
     <li data-why="Statement 1 is false: x = &minus;3 has x^2 = 9 but is not 3.">1, 2 and 3</li>
   </ul>
   <div class="solution">
-    <p><b>Habit:</b> rewrite every exam wording as &ldquo;if ..., then ...&rdquo; before you judge it ({see:logic-language#3}).</p>
+    <p><b>Habit:</b> rewrite every wording as &ldquo;if ..., then ...&rdquo; before you judge it ({see:logic-language#3}).</p>
     <p><b>Quickest route (about 2 minutes):</b> &ldquo;A only if B&rdquo; means &ldquo;if A, then B&rdquo;. Statement 1: if {m:x^2=9}, then {m:x=3}: false, because of {m:x=-3}. Statement 2: if {m:x=3}, then {m:x^2=9}: true. Statement 3: both directions. If {m:x=3}, then {m:x^3=27}; and if {m:x^3=27}, then {m:x=3}, because {m:x^3} increases with {m:x}, so it takes the value 27 once. True.</p>
     <p><b>A check:</b> look for a counterexample to each statement among a few values ({m:x=3}, {m:-3}, 0). Only statement 1 has one.</p>
     <p><b>Answer:</b> G.</p>
@@ -327,27 +327,27 @@
   </div>
 </div>
 <div class="q" data-type="mc">
-  <p class="qtext">A student solves the equation {m:sqrt(3x+4)=x-2} as follows.</p>
+  <p class="qtext">A student solves the equation {m:sqrt(x+10)=2x-1} as follows.</p>
   <ol>
-    <li>Square both sides: {m:3x+4=x^2-4x+4}.</li>
-    <li>So {m:x^2-7x=0}.</li>
-    <li>So {m:x(x-7)=0}.</li>
-    <li>So {m:x=0} or {m:x=7}, and these are the solutions of the equation.</li>
+    <li>Square both sides: {m:x+10=4x^2-4x+1}.</li>
+    <li>So {m:4x^2-5x-9=0}.</li>
+    <li>So {m:(4x-9)(x+1)=0}.</li>
+    <li>So {m:x=frac(9, 4)} or {m:x=-1}, and these are the solutions of the equation.</li>
   </ol>
   <p class="qtext">Which of the following best describes the argument?</p>
   <ul class="options">
-    <li data-why="x = 0 gives &radic;4 = 2 on the left and 0 &minus; 2 = &minus;2 on the right, so it is not a solution.">The argument is correct.</li>
+    <li data-why="x = &minus;1 gives &radic;9 = 3 on the left and 2(&minus;1) &minus; 1 = &minus;3 on the right, so it is not a solution.">The argument is correct.</li>
     <li data-why="Squaring is allowed: every solution of the original equation is still a solution of line 1. The problem is that the step does not go back the other way.">Line 1 is wrong: squaring both sides of an equation is never allowed.</li>
-    <li data-why="(x &minus; 2)^2 = x^2 &minus; 4x + 4, and taking 3x + 4 from both sides gives x^2 &minus; 7x = 0. Line 2 is correct.">Line 2 is wrong: the algebra contains an error.</li>
-    <li data-why="x(x &minus; 7) = x^2 &minus; 7x, so line 3 is correct.">Line 3 is wrong: the quadratic has been factorised incorrectly.</li>
-    <li data-correct>Lines 1 to 3 are correct, but line 4 is wrong: only {m:x=7} is a solution.</li>
-    <li data-why="x = 0 makes the right-hand side 0 &minus; 2 = &minus;2, but a square root is never negative. It is x = 7 that works: &radic;25 = 5 = 7 &minus; 2.">Lines 1 to 3 are correct, but line 4 is wrong: only {m:x=0} is a solution.</li>
-    <li data-why="x = 7 works: &radic;25 = 5 and 7 &minus; 2 = 5.">Lines 1 to 3 are correct, but line 4 is wrong: neither value is a solution.</li>
+    <li data-why="(2x &minus; 1)^2 = 4x^2 &minus; 4x + 1, and taking x + 10 from both sides gives 4x^2 &minus; 5x &minus; 9 = 0. Line 2 is correct.">Line 2 is wrong: the algebra contains an error.</li>
+    <li data-why="(4x &minus; 9)(x + 1) = 4x^2 + 4x &minus; 9x &minus; 9 = 4x^2 &minus; 5x &minus; 9, so line 3 is correct.">Line 3 is wrong: the quadratic has been factorised incorrectly.</li>
+    <li data-correct>Lines 1 to 3 are correct, but line 4 is wrong: only {m:x=frac(9, 4)} is a solution.</li>
+    <li data-why="x = &minus;1 makes the right-hand side 2(&minus;1) &minus; 1 = &minus;3, but a square root is never negative. It is x = 9/4 that works: &radic;(49/4) = 7/2 = 2(9/4) &minus; 1.">Lines 1 to 3 are correct, but line 4 is wrong: only {m:x=-1} is a solution.</li>
+    <li data-why="x = 9/4 works: &radic;(49/4) = 7/2 and 2(9/4) &minus; 1 = 7/2.">Lines 1 to 3 are correct, but line 4 is wrong: neither value is a solution.</li>
   </ul>
   <div class="solution">
     <p><b>Habit:</b> spot a step that goes one way only, and check the candidates at the end ({see:logic-necessary-sufficient#3}).</p>
-    <p><b>Quickest route (about 2 minutes):</b> squaring goes one way: if {m:sqrt(3x+4)=x-2}, then {m:3x+4=(x-2)^2}, but not back again, because {m:3x+4=(x-2)^2} also holds when {m:sqrt(3x+4)=-(x-2)}. So lines 1 to 3 give candidates, which must be checked. {m:x=7}: {m:sqrt(25)=5=7-2}, a solution. {m:x=0}: {m:sqrt(4)=2}, but {m:0-2=-2}, not a solution.</p>
-    <p><b>A slower, safe route:</b> check each line in turn. Line 2: {m:x^2-4x+4-3x-4=x^2-7x}. Line 3: expand {m:x(x-7)} to get the same. Then substitute both values in the original equation.</p>
+    <p><b>Quickest route (about 2 minutes):</b> squaring goes one way: if {m:sqrt(x+10)=2x-1}, then {m:x+10=(2x-1)^2}, but not back again, because {m:x+10=(2x-1)^2} also holds when {m:sqrt(x+10)=-(2x-1)}. So lines 1 to 3 give candidates, which must be checked. {m:x=frac(9, 4)}: {m:sqrt(frac(49, 4))=frac(7, 2)} and {m:2(frac(9, 4))-1=frac(7, 2)}, a solution. {m:x=-1}: {m:sqrt(9)=3}, but {m:2(-1)-1=-3}, not a solution.</p>
+    <p><b>A slower, safe route:</b> check each line in turn. Line 2: {m:4x^2-4x+1-x-10=4x^2-5x-9}. Line 3: expand {m:(4x-9)(x+1)} to get the same. Then substitute both values in the original equation.</p>
     <p><b>Answer:</b> E.</p>
     <p><b>The trap:</b> blaming the squaring itself (option B). Squaring is a valid step; the error is treating it as reversible.</p>
     <p><b>What the question tests:</b> the difference between &ldquo;if&rdquo; and &ldquo;if and only if&rdquo; inside a calculation. A harder version could hide the same flaw in a longer chain, or use a sine instead of a square (going from {m:sin a=sin b} to {m:a=b}).</p>
