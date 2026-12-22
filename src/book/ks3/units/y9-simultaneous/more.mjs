@@ -16,6 +16,6 @@ export const MORE = {
   puzzle: {
     q: `A car park holds cars, which have 4 wheels, and motorbikes, which have 2 wheels. There are 12 vehicles and 38 wheels in total. How many cars and how many motorbikes are there?`,
     hint: `Imagine all 12 vehicles are motorbikes and count the wheels. Then think about what happens to the number of wheels each time you swap one motorbike for a car.`,
-    a: `Let c be the number of cars and m the number of motorbikes. Then {nb:c + m = 12} and {nb:4c + 2m = 38}. If all 12 were motorbikes there would be 24 wheels, which is 14 too few. Each swap of a motorbike for a car adds 2 wheels, so 7 swaps are needed. That makes 7 cars and 5 motorbikes. Check: 7 + 5 = 12 and {nb:4 &times; 7 + 2 &times; 5 = 28 + 10 = 38}.`,
+    a: `Let x be the number of cars and y the number of motorbikes. Then {nb:x + y = 12} and {nb:4x + 2y = 38}. If all 12 were motorbikes there would be 24 wheels, which is 14 too few. Each swap of a motorbike for a car adds 2 wheels, so 7 swaps are needed. That makes 7 cars and 5 motorbikes. Check: 7 + 5 = 12 and {nb:4 &times; 7 + 2 &times; 5 = 28 + 10 = 38}.`,
   },
 };
