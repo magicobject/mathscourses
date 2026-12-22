@@ -79,8 +79,8 @@ const halves = range(-200, 200).map((j) => j / 2);
 const ks = range(-100, 100);
 const q1 = theOne(ks, (k) => halves.some((x) => x * x - 6 * x + k === 0 && (x + 4) ** 2 - 6 * (x + 4) + k === 0));
 
-// Q2: the sums 3n^2 + 2n; build the terms by keeping a running total equal to the sum.
-const sumOfFirst = (n) => 3 * n * n + 2 * n;
+// Q2: the sums 2n^2 + 5n; build the terms by keeping a running total equal to the sum.
+const sumOfFirst = (n) => 2 * n * n + 5 * n;
 const terms = [];
 for (let n = 1, total = 0; n <= 12; n += 1) { terms[n] = sumOfFirst(n) - total; total += terms[n]; }
 
@@ -117,9 +117,18 @@ const ratiosWhere = (condition) => [...new Set(fractions.filter(([num, q]) => co
 // Q9: the line y = mx and the circle x^2 + y^2 - 8x + 12 = 0: substituting gives (1 + m^2)x^2 - 8x + 12 = 0.
 const tangentDiscriminant = (m) => 64 - 48 * (1 + m * m);
 
-// Q10: |x^2 - 4| = x + 2 at x = j/12, in whole numbers: |j^2 - 576| = 12(j + 24).
-const q10roots = range(-1200, 1200).filter((j) => Math.abs(j * j - 576) === 12 * (j + 24)).map((j) => j / 12);
-const q10 = (x) => Math.abs(x * x - 4) - x - 2;
+// Q10: expand (1 + ax)^6 by multiplying out six brackets (whole-number coefficients), search a > 0 in halves for an
+// x^2 coefficient of 60, then multiply by (1 - x).
+const multiply = (left, right) => {
+  const product = Array(left.length + right.length - 1).fill(0);
+  left.forEach((u, i) => right.forEach((v, j) => { product[i + j] += u * v; }));
+  return product;
+};
+const power = (bracket, times) => Array.from({ length: times }).reduce((result) => multiply(result, bracket), [1]);
+const expansion = (a) => power([1, a], 6);
+const positiveHalves = range(1, 80).map((j) => j / 2);
+const q10a = theOne(positiveHalves, (a) => expansion(a)[2] === 60);
+const q10slipA = theOne(positiveHalves, (a) => 15 * a === 60);
 
 const NUMBER_CASES = [
   {
@@ -136,9 +145,8 @@ const NUMBER_CASES = [
     find: 'What is the 10th term',
     correct: terms[10],
     slips: {
-      'the common difference': terms[2] - terms[1],
       'the mean of the first 10 terms': sumOfFirst(10) / 10,
-      'the derivative 6n + 2': 6 * 10 + 2,
+      'the derivative 4n + 5': 4 * 10 + 5,
       'the 11th term': terms[11],
       'the sum of the first 10 terms': sumOfFirst(10),
     },
@@ -157,8 +165,8 @@ const NUMBER_CASES = [
     find: '4^x-12*2^x+32=0',
     correct: sum(q4roots),
     slips: {
-      '4^x read as 4 times 2^x': sum(range(-40, 40).map((j) => j / 2).filter((x) => 4 * 2 ** x - 12 * 2 ** x + 32 === 0)),
       'the product of the solutions': q4roots[0] * q4roots[1],
+      'the larger value of 2^x': Math.max(...q4roots.map((x) => 2 ** x)),
       'the sum of the values of 2^x': sum(q4roots.map((x) => 2 ** x)),
       'the product of the values of 2^x': q4roots.map((x) => 2 ** x).reduce((a, b) => a * b, 1),
     },
@@ -167,17 +175,16 @@ const NUMBER_CASES = [
     find: 'How many solutions does the equation',
     correct: countZeros(q5, 0, TWO_PI),
     slips: {
+      'divided by sin x, and only the first solution of sin x = 1/2': countZeros((x) => 2 * Math.sin(x) - 1, 0, Math.PI / 2),
       'divided by sin x': countZeros((x) => 2 * Math.sin(x) - 1, 0, TWO_PI),
       'only sin x = 0': countZeros(Math.sin, 0, TWO_PI),
       'the end x = 2 pi missed': countZeros(q5, 0, TWO_PI, { includeEnd: false }),
-      'sin^2 x = 1/4 as well as sin x = 0': countZeros(Math.sin, 0, TWO_PI) + countZeros((x) => Math.sin(x) ** 2 - 0.25, 0, TWO_PI),
     },
   },
   {
     find: 'enclose a finite region',
     correct: integrate((x) => curve(x) - line(x), meets[0], meets[1]),
     slips: {
-      'line minus curve': integrate((x) => line(x) - curve(x), meets[0], meets[1]),
       'up to 4, where the curve meets the x-axis': integrate((x) => curve(x) - line(x), 0, 4),
       'the area under the curve, to 3': integrate(curve, meets[0], meets[1]),
       'the area under the curve, to 4': integrate(curve, 0, 4),
@@ -216,20 +223,20 @@ const NUMBER_CASES = [
     },
   },
   {
-    find: 'abs(x^2-4)=x+2',
-    correct: sum(q10roots),
+    find: 'In the expansion of (1+ax)^6',
+    correct: multiply(expansion(q10a), [1, -1])[3],
     slips: {
-      'only the case x^2 - 4 = -(x + 2)': sum(q10roots.filter((x) => x * x - 4 === -(x + 2))),
-      'x = -2 counted twice': sum(q10roots) + -2,
-      'only the case x^2 - 4 = x + 2': sum(q10roots.filter((x) => x * x - 4 === x + 2)),
-      'divided by x + 2': sum(q10roots.filter((x) => x !== -2)),
+      'the (1 - x) left out': expansion(q10a)[3],
+      'the minus sign of -x lost': multiply(expansion(q10a), [1, 1])[3],
+      '6 x 5 x 4 for the binomial coefficient': 6 * 5 * 4 * q10a ** 3 - expansion(q10a)[2],
+      'a not squared, so a = 4': multiply(expansion(q10slipA), [1, -1])[3],
     },
   },
   {
     find: 'is a counterexample to the statement',
-    correct: theOne([1, 4, 7, 9, 11], (n) => isPrime(n) && !isPrime(2 ** n - 1)),
+    correct: theOne([2, 7, 9, 11, 13], (n) => isPrime(n) && n % 2 === 1 && !isPrime(n * n + 4)),
     // The last option ("None of these values is a counterexample") is not a number; it is checked separately below.
-    slips: { 'not prime: 1': 1, 'not prime: 4': 4, '2^7 - 1 is prime': 7, 'not prime: 9': 9 },
+    slips: { 'prime but not odd: 2': 2, '7^2 + 4 = 53 is prime': 7, 'not prime: 9': 9, '13^2 + 4 = 173 is prime': 13 },
     textOptions: 1,
   },
 ];
@@ -240,13 +247,9 @@ test('the facts the number questions rest on', () => {
   assert.deepEqual(meets, [0, 3], 'Q6: the curve and the line meet at x = 0 and x = 3');
   assert.ok(curve(1.5) > line(1.5), 'Q6: the curve is above the line between them');
   assert.ok(close(bisect((m) => (4 * m) / Math.sqrt(1 + m * m) - 2, 0, 5), bisect(tangentDiscriminant, 0, 5)), 'Q9: the distance from the centre (4, 0) to the line is the radius 2 at the same m');
-  assert.deepEqual(q10roots, [-2, 1, 3], 'Q10: the solutions in twelfths');
-  const signChanges = range(0, 200000).filter((i) => {
-    const x = -10 + i * 0.0001 + 0.00003;
-    return q10(x) * q10(x + 0.0001) < 0;
-  }).map((i) => Math.round(-10 + i * 0.0001));
-  assert.deepEqual(signChanges, [1, 3], 'Q10: a scan finds sign changes only at 1 and 3 (x = -2 is a touching zero)');
-  assert.ok(q10(-2.001) > 0 && q10(-1.999) > 0, 'Q10: x = -2 touches zero from above');
+  assert.equal(q10a, 2, 'Q10: a = 2');
+  assert.deepEqual(expansion(2).slice(0, 4), [1, 12, 60, 160], 'Q10: the first four terms of (1 + 2x)^6');
+  assert.equal(q10slipA, 4);
 });
 
 for (const spec of NUMBER_CASES) {
@@ -287,19 +290,19 @@ const everyPasserHandedInAll = (c) => c.every((s) => implies(s.passed, s.handedI
 
 // Q17: the student's lines, checked by evaluating both sides at many points.
 const samePolynomial = (f, g) => range(-20, 20).every((x) => f(x) === g(x));
-const lineTwoRight = samePolynomial((x) => (x - 5) ** 2 - (x + 7), (x) => x * x - 11 * x + 18);
-const lineThreeRight = samePolynomial((x) => (x - 2) * (x - 9), (x) => x * x - 11 * x + 18);
-const candidates = range(-100, 100).filter((x) => x * x - 11 * x + 18 === 0);
-const solutions = grid(-7, 100, 1 / 4).filter((x) => close(Math.sqrt(x + 7), x - 5));
-const lineOneFollows = grid(-7, 100, 1 / 4).every((x) => implies(close(Math.sqrt(x + 7), x - 5), close(x + 7, (x - 5) ** 2)));
+const lineTwoRight = samePolynomial((x) => (x - 2) ** 2 - (3 * x + 4), (x) => x * x - 7 * x);
+const lineThreeRight = samePolynomial((x) => x * (x - 7), (x) => x * x - 7 * x);
+const candidates = range(-100, 100).filter((x) => x * x - 7 * x === 0);
+const solutions = grid(-4 / 3, 100, 1 / 12).filter((x) => close(Math.sqrt(3 * x + 4), x - 2));
+const lineOneFollows = grid(-4 / 3, 100, 1 / 12).every((x) => implies(close(Math.sqrt(3 * x + 4), x - 2), close(3 * x + 4, (x - 2) ** 2)));
 const sameSet = (a, b) => a.length === b.length && a.every((x) => b.includes(x));
 
 // Q18: what each line uses and what it gives.
 const LINES = {
-  P: { uses: ['the equation'], gives: ['m is even'] },
+  P: { uses: ['the equation'], gives: ['m is odd'] },
   Q: { uses: [], gives: ['the equation'] },
-  R: { uses: ['the equation', 'm is even'], gives: ['4k^2 = 4n + 2'] },
-  S: { uses: ['4k^2 = 4n + 2'], gives: ['a contradiction'] },
+  R: { uses: ['the equation', 'm is odd'], gives: ['4k^2 + 4k + 1 = 4n + 3'] },
+  S: { uses: ['4k^2 + 4k + 1 = 4n + 3'], gives: ['a contradiction'] },
 };
 const isValidOrder = (order) => {
   const known = new Set();
@@ -377,8 +380,8 @@ const STATEMENT_CASES = [
       () => !lineOneFollows,
       () => !lineTwoRight,
       () => !lineThreeRight,
-      () => lineOneFollows && lineTwoRight && lineThreeRight && sameSet(solutions, [9]),
-      () => lineTwoRight && lineThreeRight && sameSet(solutions, [2]),
+      () => lineOneFollows && lineTwoRight && lineThreeRight && sameSet(solutions, [7]),
+      () => lineTwoRight && lineThreeRight && sameSet(solutions, [0]),
       () => lineTwoRight && lineThreeRight && solutions.length === 0,
     ],
   },
@@ -386,9 +389,9 @@ const STATEMENT_CASES = [
   {
     find: 'Which one of the following statements is true',
     options: [
-      () => reals.every((x) => reals.some((y) => y * y === x)),
+      () => reals.every((x) => reals.some((y) => y * y === x + 1)),
       () => reals.some((y) => reals.every((x) => x * y === x)),
-      () => reals.every((x) => reals.some((y) => x * y === 1)),
+      () => reals.every((x) => reals.some((y) => (x - 1) * y === 2)),
       () => reals.some((y) => reals.every((x) => x + y > x * x)),
       () => reals.filter((x) => x > 0).every((x) => reals.some((y) => y > 0 && y < x && y * y > x)),
     ],
@@ -402,11 +405,12 @@ test('the facts the reasoning questions rest on', () => {
   assert.deepEqual(q16, [3]);
   assert.deepEqual(q20, [1, 3]);
   assert.ok(lineTwoRight && lineThreeRight && lineOneFollows);
-  assert.deepEqual(candidates, [2, 9]);
-  assert.deepEqual(solutions, [9]);
+  assert.deepEqual(candidates, [0, 7]);
+  assert.deepEqual(solutions, [7]);
   // Q18: the claim itself and the fact line P uses, over a range of whole numbers.
-  assert.ok(range(-1000, 1000).every((m) => (m * m - 2) % 4 !== 0), 'Q18: no m with m^2 = 4n + 2');
-  assert.ok(range(-1000, 1000).every((m) => implies((m * m) % 2 === 0, m % 2 === 0)), 'Q18: m^2 even only if m even');
+  assert.ok(range(-1000, 1000).every((m) => (m * m - 3) % 4 !== 0), 'Q18: no m with m^2 = 4n + 3');
+  assert.ok(range(-1000, 1000).every((m) => implies((m * m) % 2 === 1, Math.abs(m) % 2 === 1)), 'Q18: m^2 odd only if m odd');
+  assert.ok(range(-1000, 1000).every((k) => (2 * k + 1) ** 2 === 4 * k * k + 4 * k + 1), 'Q18: line R expands correctly');
   // Q20: a^3 + b^3 + c^3 = 3abc whenever a + b + c = 0.
   assert.ok(triples.every(([a, b, c]) => a ** 3 + b ** 3 + c ** 3 === 3 * a * b * c));
 });
@@ -415,16 +419,19 @@ test('the counterexamples and numbers named in the worked solutions and wrong-op
   // Q11
   assert.ok(!isPerfectSquare(3) && 3 % 3 !== 2 && isPerfectSquare(4) && 4 % 3 === 1);
   // Q12
-  assert.equal(2 ** 4 - 1, 15); assert.equal(2 ** 9 - 1, 7 * 73); assert.equal(2 ** 11 - 1, 23 * 89);
-  assert.ok(isPrime(127) && isPrime(23) && isPrime(89) && !isPrime(2047));
-  assert.ok([2, 3, 5, 7, 11, 13, 17, 19].every((d) => 2047 % d !== 0), 'Q12: 2047 has no prime factor below 23');
+  assert.deepEqual([2, 7, 9, 11, 13].map((n) => n * n + 4), [8, 53, 85, 125, 173]);
+  assert.equal(85, 5 * 17); assert.equal(125, 5 ** 3);
+  assert.ok(isPrime(53) && isPrime(173) && !isPrime(85) && !isPrime(125) && !isPrime(9));
+  assert.ok([2, 3, 5, 7, 11, 13].every((d) => 173 % d !== 0) && 17 ** 2 > 173, 'Q12: 173 has no prime factor up to 13');
   const q12 = questionWith(questions, 'is a counterexample to the statement');
   assert.match(q12.options.at(-1).text, /^None of these values/);
   assert.ok(!q12.options.at(-1).correct, 'Q12: "none" is wrong because n = 11 is a counterexample');
   // Q16
   assert.ok(1 > -2 && 1 ** 2 < (-2) ** 2); assert.ok((-3) ** 2 > 1 ** 2 && -3 < 1);
   // Q19
-  assert.ok(0 * 7 !== 1);
+  assert.ok(-2 + 1 < 0, 'Q19: x = -2 needs y^2 = -1');
+  assert.ok(reals.every((yy) => (1 - 1) * yy !== 2), 'Q19: x = 1 has no y with (x - 1)y = 2');
+  assert.ok(!reals.some((yy) => yy > 0 && yy < 1 && yy * yy > 1), 'Q19: x = 1 breaks option E');
   const y = 3; assert.ok(y < 4 && y * y > 4, 'Q19: x = 4 works with y = 3');
   assert.ok((1 / 4) ** 2 < 1 / 4, 'Q19: below 1/4, y^2 is below 1/16 < 1/4');
   assert.ok(grid(-50, 50, 1 / 2).every((yy) => {
