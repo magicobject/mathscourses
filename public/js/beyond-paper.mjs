@@ -116,7 +116,7 @@ function startPaper(main) {
     if (text) {
       text.id = text.id || `paper-qt-${index + 1}`;
       q.setAttribute('aria-labelledby', text.id);
-      text.prepend(el('span', { class: 'qnum', 'aria-hidden': 'true', text: String(index + 1) }));
+      text.prepend(el('span', { class: 'qnum', 'aria-hidden': 'true', text: q.dataset.question ?? String(index + 1) }));
     }
     // After checking, a word beside the number ("Right", "Not answered"), so colour is never the only signal. Hidden from
     // screen readers, which hear the same in the result line under the options.
@@ -124,7 +124,8 @@ function startPaper(main) {
     text?.querySelector(':scope > .qnum')?.after(status);
     const solution = q.querySelector(':scope > .solution');
     const result = el('div', { class: 'q-feedback paper-result', hidden: '' });
-    const item = { q, qid, number: index + 1, solution, result, status, type: q.dataset.type };
+    // A part of a long question is named by its question and label ("2(i)", data-part from scripts/beyond-papers.mjs).
+    const item = { q, qid, number: q.dataset.part ?? index + 1, solution, result, status, type: q.dataset.type };
     if (item.type === 'mc') {
       const sources = [...q.querySelectorAll(':scope > ul.options > li')];
       item.correct = LETTERS[sources.findIndex((li) => li.hasAttribute('data-correct'))];
@@ -344,15 +345,16 @@ function startPaper(main) {
     againBtn.hidden = false;
   }
   checkBtn.addEventListener('click', () => {
-    const blanks = items.filter((i) => i.radios && !attempt.picks[i.qid]).map((i) => i.number);
+    // The unanswered items themselves (not their numbers): a part's number can be a label such as "2(i)".
+    const blanks = items.filter((i) => i.radios && !attempt.picks[i.qid]);
     if (blanks.length && !confirmBlanks) {
       confirmBlanks = true;
       // Each question number is a link to that question.
-      const link = (n) => el('a', { href: `#${items[n - 1].q.id}`, text: String(n) });
+      const link = (item) => el('a', { href: `#${item.q.id}`, text: String(item.number) });
       const which = [blanks.length === 1 ? 'question ' : 'questions '];
-      blanks.forEach((n, i) => {
+      blanks.forEach((item, i) => {
         if (i > 0) which.push(i === blanks.length - 1 ? ' and ' : ', ');
-        which.push(link(n));
+        which.push(link(item));
       });
       summary.replaceChildren(
         el('p', {}, 'You have not answered ', ...which, '. A blank scores nothing and a guess may score, so have a go.'),
