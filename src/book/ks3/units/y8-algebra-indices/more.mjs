@@ -11,13 +11,13 @@ export const MORE = {
     { id: 'algebra-basics', why: 'collecting like terms and expanding brackets, where powers of letters appear all the time.' },
   ],
   subjects: [
-    { subject: 'Science', note: 'In the formula for the energy of a moving object, {nb:E = {frac:1/2} &times; m &times; v<sup>2</sup>}, the speed v is squared. Doubling the speed makes the energy 4 times as big.' },
+    { subject: 'Science', note: 'In the formula for the energy of a moving object, {nb:E = {frac:1/2}mv<sup>2</sup>}, the speed v is squared. Doubling the speed makes the energy 4 times as big.' },
     { subject: 'Computing', note: 'A spreadsheet uses the symbol ^ for a power, so x squared is written as x^2.' },
     { subject: 'Everyday life', note: 'The area of a square is its side squared, so doubling the side of a square patio makes its area 4 times as big.' },
   ],
   puzzle: {
-    q: 'Find whole numbers a and b, both at least 1, so that {nb:x<sup>a</sup> &times; x<sup>b</sup> = x<sup>12</sup>}. Count the pairs, counting a=1, b=11 and a=11, b=1 as the same pair. Then do the same for {nb:(x<sup>a</sup>)<sup>b</sup> = x<sup>12</sup>}. Which kind has more pairs? Which numbers n give only one pair for {nb:(x<sup>a</sup>)<sup>b</sup> = x<sup>n</sup>}?',
-    hint: 'For the first kind, the indices are added. For the second kind, they are multiplied. For the last part, try n = 5, 6, 7, 8, 9, 10 and 11 and count the pairs for each.',
-    a: 'For the first kind, a and b add to 12: they are 1 and 11, 2 and 10, 3 and 9, 4 and 8, 5 and 7, and 6 and 6. That is 6 pairs. For the second kind, a and b multiply to 12: they are 1 and 12, 2 and 6, and 3 and 4. That is 3 pairs. Adding gives more pairs than multiplying. For {nb:(x<sup>a</sup>)<sup>b</sup> = x<sup>n</sup>}, the pairs are the ways to write n as a multiplication. There is only one pair when n has no factors except 1 and itself, so n is a prime number. The number 1 also gives one pair, {nb:1 &times; 1}.',
+    q: 'Find whole numbers m and n, both at least 1, so that {nb:x<sup>m</sup> &times; x<sup>n</sup> = x<sup>12</sup>}. Count the pairs, counting m=1, n=11 and m=11, n=1 as the same pair. Then do the same for {nb:(x<sup>m</sup>)<sup>n</sup> = x<sup>12</sup>}. Which kind has more pairs? Which numbers k give only one pair for {nb:(x<sup>m</sup>)<sup>n</sup> = x<sup>k</sup>}?',
+    hint: 'For the first kind, the indices are added. For the second kind, they are multiplied. For the last part, try k = 5, 6, 7, 8, 9, 10 and 11 and count the pairs for each.',
+    a: 'For the first kind, m and n add to 12: they are 1 and 11, 2 and 10, 3 and 9, 4 and 8, 5 and 7, and 6 and 6. That is 6 pairs. For the second kind, m and n multiply to 12: they are 1 and 12, 2 and 6, and 3 and 4. That is 3 pairs. Adding gives more pairs than multiplying. For {nb:(x<sup>m</sup>)<sup>n</sup> = x<sup>k</sup>}, the pairs are the ways to write k as a multiplication. There is only one pair when k has no factors except 1 and itself, so k is a prime number. The number 1 also gives one pair, {nb:1 &times; 1}.',
   },
 };
