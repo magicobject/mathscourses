@@ -73,4 +73,18 @@ export const PAPERS = [
     summary: 'Three multiple-choice questions on the habits, with no clues and an optional timer. Check the whole paper at the end to see the answers and worked solutions.',
     placeholder: true,
   },
+  {
+    // Six questions where a real long-question paper has twelve (three hours, best six count: docs/step-tmua-syllabus.md),
+    // so reading and choosing is still practised. "Best four in two hours" is this course's suggestion, at the real pace
+    // of 30 minutes a question, not a claim about any real paper. A-level content only.
+    id: 'open-long-paper',
+    title: 'Long questions: a full paper in exam conditions',
+    kind: 'open',
+    style: 'long',
+    minutes: 120,
+    questions: 6,
+    parts: [4],
+    needs: ['step-writing-answers', 'step-approach-paper', 'step-polynomial-roots', 'step-sums-telescoping', 'step-integration-tricks', 'step-inequalities-amgm'],
+    summary: 'Six long questions, each worth 20 marks: four on pure maths, one on mechanics and one on probability. A real paper of this kind lasts three hours and has more questions than anyone answers, so choosing is part of the skill: this course suggests you read all six, choose four, take two hours and count your best four answers, out of 80.',
+  },
 ];

@@ -1,0 +1,309 @@
+<h3>Section A: pure maths</h3>
+<div class="q" data-type="show" data-marks="20">
+  <p class="qtext">Let {m:f(x)=8x^3-6x+1}. You may use the identities {m:cos 3phi=4cos^3phi-3cos phi} and {m:cos 2phi=2cos^2phi-1}.<br>
+    <b>(i)</b> [5 marks] By putting {m:x=cos phi}, show that the equation {m:f(x)=0} has the three roots {m:cos frac(2pi, 9)}, {m:cos frac(4pi, 9)} and {m:cos frac(8pi, 9)}, and explain why it has no other roots.<br>
+    <b>(ii)</b> [3 marks] Call the three roots {m:alpha}, {m:beta} and {m:gamma}. Write down the values of {m:alpha+beta+gamma}, {m:alpha beta+beta gamma+gamma alpha} and {m:alpha beta gamma}.<br>
+    <b>(iii)</b> [3 marks] Find the exact value of {m:sec frac(2pi, 9)+sec frac(4pi, 9)+sec frac(8pi, 9)}.<br>
+    <b>(iv)</b> [4 marks] Find the exact value of {m:sec^2 frac(2pi, 9)+sec^2 frac(4pi, 9)+sec^2 frac(8pi, 9)}.<br>
+    <b>(v)</b> [5 marks] Show that if {m:alpha} is a root of {m:f(x)=0}, then so is {m:2alpha^2-1}. By saying which root {m:2alpha^2-1} is for each of the three roots, find {m:cos^2 frac(2pi, 9)+cos^2 frac(4pi, 9)+cos^2 frac(8pi, 9)} without using part (ii), and then check your answer using part (ii).</p>
+  <div class="solution">
+    <p><b>Habit:</b> make the early parts into tools for the later ones. Part (i) turns the roots into cosines, part (ii) gives the three facts about the roots, and every later part is built from those facts, never from decimals ({see:step-approach-structure#2}).</p>
+    <p><b>The way in:</b> the {m:8} and the {m:-6} are twice the {m:4} and the {m:-3} of the triple-angle identity, so {m:f(cos phi)} is {m:2cos 3phi+1}. That is the signal to substitute. After that, a secant is {m:frac(1, cos)}, so a sum of secants is a sum of reciprocals of the roots, and the facts about the roots do the rest.</p>
+    <p><b>A model answer, written as you would write it:</b></p>
+    <p>(i) Put {m:x=cos phi}. Then {m:f(cos phi)=8cos^3phi-6cos phi+1}, which is {m:2(4cos^3phi-3cos phi)+1}, so {m:f(cos phi)=2cos 3phi+1}. So {m:f(cos phi)=0} exactly when {m:cos 3phi=-frac(1, 2)}.</p>
+    <p>Take {m:0<=phi<=pi}, so that {m:0<=3phi<=3pi}. In that range {m:cos 3phi=-frac(1, 2)} when {m:3phi=frac(2pi, 3)}, {m:frac(4pi, 3)} or {m:frac(8pi, 3)} (the next one, {m:frac(10pi, 3)}, is more than {m:3pi}). So {m:phi=frac(2pi, 9)}, {m:frac(4pi, 9)} or {m:frac(8pi, 9)}, and {m:cos frac(2pi, 9)}, {m:cos frac(4pi, 9)} and {m:cos frac(8pi, 9)} are roots of {m:f(x)=0}.</p>
+    <p>Cosine is decreasing from {m:0} to {m:pi}, so these three cosines are different numbers. A cubic equation has at most three roots, so these are all of them.</p>
+    <p>(ii) {m:f(x)=8x^3+0x^2-6x+1}, so {m:alpha+beta+gamma=0}, {m:alpha beta+beta gamma+gamma alpha=frac(-6, 8)=-frac(3, 4)} and {m:alpha beta gamma=-frac(1, 8)}.</p>
+    <p>(iii) The sum of secants is {m:frac(1, alpha)+frac(1, beta)+frac(1, gamma)}. Over a common denominator, this is {m:frac(beta gamma+gamma alpha+alpha beta, alpha beta gamma)}, which is {m:frac(-3/4, -1/8)=6}.</p>
+    <p>(iv) Square the sum of reciprocals: {m:(frac(1, alpha)+frac(1, beta)+frac(1, gamma))^2} is the sum of the squares of the reciprocals plus {m:2(frac(1, alpha beta)+frac(1, beta gamma)+frac(1, gamma alpha))}.</p>
+    <p>Over a common denominator, {m:frac(1, alpha beta)+frac(1, beta gamma)+frac(1, gamma alpha)=frac(gamma+alpha+beta, alpha beta gamma)}, which is {m:0}, because the sum of the roots is {m:0}. So the sum of the squared secants is {m:6^2-2*0=36}.</p>
+    <p>(v) A root {m:alpha} is {m:cos phi} for one of the three angles of part (i), so {m:cos 3phi=-frac(1, 2)}. Then {m:2alpha^2-1=cos 2phi}, and by part (i)'s working {m:f(cos 2phi)=2cos 6phi+1}. The double-angle identity gives {m:cos 6phi=2cos^2 3phi-1=2*frac(1, 4)-1=-frac(1, 2)}, so {m:f(cos 2phi)=0}: {m:2alpha^2-1} is a root.</p>
+    <p>Doubling the angles: {m:frac(2pi, 9)} goes to {m:frac(4pi, 9)}, {m:frac(4pi, 9)} goes to {m:frac(8pi, 9)}, and {m:frac(8pi, 9)} goes to {m:frac(16pi, 9)}, where {m:cos frac(16pi, 9)=cos(2pi-frac(2pi, 9))=cos frac(2pi, 9)}. So {m:2alpha^2-1}, {m:2beta^2-1} and {m:2gamma^2-1} are the three roots in a new order, and their sum is the sum of the roots, {m:0}.</p>
+    <p>So {m:2(alpha^2+beta^2+gamma^2)-3=0}, and {m:cos^2 frac(2pi, 9)+cos^2 frac(4pi, 9)+cos^2 frac(8pi, 9)=frac(3, 2)}. Check with part (ii): {m:(alpha+beta+gamma)^2-2(alpha beta+beta gamma+gamma alpha)=0+frac(3, 2)=frac(3, 2)}, which agrees.</p>
+    <ul class="markscheme">
+      <li><b>M1</b> (i) for putting {m:x=cos phi} and using the triple-angle identity</li>
+      <li><b>A1</b> (i) for {m:f(cos phi)=2cos 3phi+1}</li>
+      <li><b>M1</b> (i) for solving {m:cos 3phi=-frac(1, 2)} with {m:3phi} running from 0 to {m:3pi}</li>
+      <li><b>A1</b> (i) for the three angles {m:frac(2pi, 9)}, {m:frac(4pi, 9)} and {m:frac(8pi, 9)}</li>
+      <li><b>B1</b> (i) for saying the three cosines are different and a cubic has at most three roots</li>
+      <li><b>B1</b> (ii) for {m:alpha+beta+gamma=0}</li>
+      <li><b>B1</b> (ii) for {m:alpha beta+beta gamma+gamma alpha=-frac(3, 4)}</li>
+      <li><b>B1</b> (ii) for {m:alpha beta gamma=-frac(1, 8)}</li>
+      <li><b>M1</b> (iii) for writing the sum of secants as {m:frac(1, alpha)+frac(1, beta)+frac(1, gamma)}</li>
+      <li><b>M1</b> (iii) for the common denominator, the sum of products in pairs over the product</li>
+      <li><b>A1</b> (iii) for 6</li>
+      <li><b>M1</b> (iv) for squaring the sum of reciprocals and taking away twice the sum of the products in pairs</li>
+      <li><b>M1</b> (iv) for {m:frac(1, alpha beta)+frac(1, beta gamma)+frac(1, gamma alpha)=frac(alpha+beta+gamma, alpha beta gamma)}</li>
+      <li><b>A1</b> (iv) for that sum being 0</li>
+      <li><b>A1</b> (iv) for 36</li>
+      <li><b>M1</b> (v) for {m:2alpha^2-1=cos 2phi}</li>
+      <li><b>M1</b> (v) for {m:cos 6phi=2cos^2 3phi-1}, or another correct route to {m:cos 6phi}</li>
+      <li><b>A1</b> (v) for {m:cos 6phi=-frac(1, 2)}, so {m:2alpha^2-1} is a root</li>
+      <li><b>M1</b> (v) for showing the three new values are the three roots in a new order, with {m:cos frac(16pi, 9)=cos frac(2pi, 9)}</li>
+      <li><b>A1</b> (v) for {m:frac(3, 2)}, and the check with part (ii)</li>
+    </ul>
+    <p><b>The trap:</b> in part (i), solving {m:cos 3phi=-frac(1, 2)} for {m:3phi} only between 0 and {m:2pi}. That gives two angles, and the third root, {m:cos frac(8pi, 9)}, is lost. When the angle is multiplied by 3, the range must be multiplied by 3 too.</p>
+    <p><b>Other slips:</b> writing {m:alpha beta gamma=frac(1, 8)} (the product of the roots of a cubic is minus the constant term over the leading coefficient); in part (iv), squaring each secant sum term by term, which gives {m:6^2} and stops; in part (v), forgetting that {m:frac(16pi, 9)} is outside the three angles and needs {m:cos(2pi-x)=cos x} to bring it back.</p>
+    <p><b>Partial credit:</b> parts (i), (ii) and (iii) are 11 marks of steady work, and that is a respectable score for one question. If part (i) beats you, use its result anyway: the question tells you the three roots, and parts (ii) to (iv) need only that and the cubic&rsquo;s coefficients, so they are worth 10 marks on their own ({see:step-approach-unseen#3}).</p>
+    <p><b>Time:</b> about 30 minutes, the pace of a real paper (three hours for the six answers that count). If it takes you 45 minutes at first, that is normal: time every attempt and watch the number come down.</p>
+    <p><b>What the question tests:</b> whether you see the triple-angle identity inside a cubic, and whether you can then answer questions about awkward numbers such as {m:sec frac(4pi, 9)} without ever finding their values. The decimals would only give an approximate answer, and the question asks for exact values.</p>
+    <p><b>Where the course teaches this:</b> {see:step-polynomial-roots#1}; {see:step-polynomial-roots#3}; {see:habit-symmetry#3}; and, in the A-level book, <a href="../../a-level/trig-compound.html">compound and double angles</a>.</p>
+  </div>
+</div>
+<div class="q" data-type="show" data-marks="20">
+  <p class="qtext">This question is about sums whose terms cancel.<br>
+    <b>(i)</b> [5 marks] Find {m:sum(r=1, n) frac(1, r(r+3))} in terms of {m:n}, and write down its limit as {m:n} tends to infinity.<br>
+    A sequence is defined by {m:u_1=k} and {m:u_(r+1)=u_r^2-u_r+1}, where {m:k>1}.<br>
+    <b>(ii)</b> [4 marks] Show that {m:u_(r+1)-u_r=(u_r-1)^2}, and deduce that {m:u_r>=k} for every {m:r}. Show also that {m:u_(r+1)-1=u_r(u_r-1)}.<br>
+    <b>(iii)</b> [4 marks] Hence show that {m:frac(1, u_r)=frac(1, u_r-1)-frac(1, u_(r+1)-1)}, and find {m:sum(r=1, N) frac(1, u_r)} in terms of {m:k} and {m:u_(N+1)}.<br>
+    <b>(iv)</b> [3 marks] Take {m:k=3}. Find {m:u_2}, {m:u_3} and {m:u_4}, and use part (iii) to write {m:frac(1, 3)+frac(1, 7)+frac(1, 43)} as a single fraction in its lowest terms.<br>
+    <b>(v)</b> [4 marks] For any {m:k>1}, find the sum to infinity {m:sum(r=1, infinity) frac(1, u_r)}, justifying your answer.</p>
+  <div class="solution">
+    <p><b>Habit:</b> write out the first few terms and the last few terms, and watch which ones survive the cancelling ({see:step-sums-telescoping#3}).</p>
+    <p><b>The way in:</b> part (i) is a warm-up with the same idea as the rest. The recurrence looks hard to sum, because the terms grow very fast and have no formula. Part (ii) is the hint: {m:u_(r+1)-1} factorises as {m:u_r(u_r-1)}, and a reciprocal of a product of two factors splits into a difference. A difference of consecutive terms is a {term:telescoping-sum}.</p>
+    <p><b>A model answer, written as you would write it:</b></p>
+    <p>(i) {m:frac(1, r(r+3))=frac(1, 3)(frac(1, r)-frac(1, r+3))}: check by putting the bracket over the common denominator, {m:frac(1, r)-frac(1, r+3)=frac(3, r(r+3))}.</p>
+    <p>Write out the terms of {m:frac(1, r)-frac(1, r+3)}: each {m:frac(1, r)} with {m:r>=4} is cancelled by the {m:-frac(1, r)} three terms earlier. What survives is {m:1+frac(1, 2)+frac(1, 3)} at the start and {m:-frac(1, n+1)-frac(1, n+2)-frac(1, n+3)} at the end.</p>
+    <p>So the sum is {m:frac(11, 18)-frac(1, 3)(frac(1, n+1)+frac(1, n+2)+frac(1, n+3))}. Check with {m:n=1}: {m:frac(11, 18)-frac(1, 3)*frac(13, 12)=frac(1, 4)}, and the first term is {m:frac(1, 1*4)=frac(1, 4)}. As {m:n} tends to infinity, the three fractions tend to 0, so the limit is {m:frac(11, 18)}.</p>
+    <p>(ii) {m:u_(r+1)-u_r=u_r^2-2u_r+1=(u_r-1)^2}, which is never negative. So the sequence never decreases, and {m:u_r>=u_1=k} for every {m:r}.</p>
+    <p>Also {m:u_r(u_r-1)=u_r^2-u_r}, which is {m:u_(r+1)-1}.</p>
+    <p>(iii) Since {m:u_r>=k>1}, no denominator below is zero. By part (ii), {m:frac(1, u_(r+1)-1)=frac(1, u_r(u_r-1))}, and {m:frac(1, u_r(u_r-1))=frac(1, u_r-1)-frac(1, u_r)} (check: over the common denominator the numerator is {m:u_r-(u_r-1)=1}). Rearranging, {m:frac(1, u_r)=frac(1, u_r-1)-frac(1, u_(r+1)-1)}.</p>
+    <p>Add this for {m:r=1} to {m:N}. Each {m:frac(1, u_(r+1)-1)} is cancelled by the next line's first term, so {m:sum(r=1, N) frac(1, u_r)=frac(1, k-1)-frac(1, u_(N+1)-1)}.</p>
+    <p>(iv) {m:u_2=9-3+1=7}, {m:u_3=49-7+1=43} and {m:u_4=1849-43+1=1807}. With {m:N=3}: {m:frac(1, 3)+frac(1, 7)+frac(1, 43)=frac(1, 2)-frac(1, 1806)}, which is {m:frac(902, 1806)=frac(451, 903)}. Since {m:451=11*41} and {m:903=3*7*43}, this is in its lowest terms.</p>
+    <p>(v) By part (ii), {m:u_(r+1)-u_r=(u_r-1)^2>=(k-1)^2}, because {m:u_r>=k>1}. So each term is at least {m:(k-1)^2} more than the one before, and {m:u_r>=k+(r-1)(k-1)^2}, which grows without limit.</p>
+    <p>So {m:frac(1, u_(N+1)-1)} tends to 0 as {m:N} tends to infinity, and the sum to infinity is {m:frac(1, k-1)}.</p>
+    <ul class="markscheme">
+      <li><b>M1</b> (i) for splitting {m:frac(1, r(r+3))} into partial fractions</li>
+      <li><b>A1</b> (i) for {m:frac(1, 3)(frac(1, r)-frac(1, r+3))}</li>
+      <li><b>M1</b> (i) for writing out terms and finding the three that survive at each end</li>
+      <li><b>A1</b> (i) for {m:frac(11, 18)-frac(1, 3)(frac(1, n+1)+frac(1, n+2)+frac(1, n+3))}, or an equivalent form</li>
+      <li><b>B1</b> (i) for the limit {m:frac(11, 18)}</li>
+      <li><b>B1</b> (ii) for {m:u_(r+1)-u_r=(u_r-1)^2}</li>
+      <li><b>B1</b> (ii) for saying the sequence never decreases, so {m:u_r>=k}</li>
+      <li><b>M1</b> (ii) for expanding {m:u_r(u_r-1)}</li>
+      <li><b>A1</b> (ii) for {m:u_(r+1)-1=u_r(u_r-1)}</li>
+      <li><b>M1</b> (iii) for {m:frac(1, u_r(u_r-1))=frac(1, u_r-1)-frac(1, u_r)}</li>
+      <li><b>A1</b> (iii) for rearranging to the result</li>
+      <li><b>M1</b> (iii) for adding and seeing the terms cancel in pairs</li>
+      <li><b>A1</b> (iii) for {m:frac(1, k-1)-frac(1, u_(N+1)-1)}</li>
+      <li><b>B1</b> (iv) for 7, 43 and 1807</li>
+      <li><b>M1</b> (iv) for {m:frac(1, 2)-frac(1, 1806)}</li>
+      <li><b>A1</b> (iv) for {m:frac(451, 903)}</li>
+      <li><b>M1</b> (v) for {m:u_(r+1)-u_r>=(k-1)^2}, using {m:u_r>=k}</li>
+      <li><b>M1</b> (v) for deducing that {m:u_r} grows without limit</li>
+      <li><b>A1</b> (v) for {m:frac(1, u_(N+1)-1)} tending to 0</li>
+      <li><b>A1</b> (v) for the sum to infinity {m:frac(1, k-1)}</li>
+    </ul>
+    <p><b>The trap:</b> in part (v), saying &ldquo;the terms get bigger, so {m:frac(1, u_(N+1)-1)} tends to 0&rdquo;. A sequence can increase for ever and still stay below 2 (think of {m:2-frac(1, r)}). The marks are for showing the terms grow without limit, which is why part (ii) asks for {m:u_(r+1)-u_r} first.</p>
+    <p><b>Other slips:</b> in part (i), keeping only two surviving terms at each end (the gap is three, so three survive); writing the partial fractions without the {m:frac(1, 3)}; in part (iv), adding the three fractions directly: the value is right, but the question says &ldquo;use part (iii)&rdquo;, and the method mark is for that route.</p>
+    <p><b>Partial credit:</b> part (i) stands alone and is worth 5. If you cannot prove part (iii), use its result anyway: part (iv) is then 3 more marks and part (v) up to 4 ({see:step-approach-unseen#3}).</p>
+    <p><b>Time:</b> about 30 minutes. Part (i) should take under 5; if it takes longer, practise splitting fractions until it is automatic.</p>
+    <p><b>What the question tests:</b> whether you can spot a telescoping sum when it is disguised as a recurrence. The fast-growing numbers 3, 7, 43 and 1807 are there to make adding the fractions by hand painful, so the cancelling is the only sensible route.</p>
+    <p><b>Where the course teaches this:</b> {see:step-sums-telescoping#1}; {see:step-sums-telescoping#3}; {see:step-recurrences#1}; {see:habit-small-cases#3}.</p>
+  </div>
+</div>
+<div class="q" data-type="show" data-marks="20">
+  <p class="qtext">In this question you may use, without proof, that {m:arctan u} is an integral of {m:frac(1, 1+u^2)}.<br>
+    <b>(i)</b> [3 marks] Use the substitution {m:u=c-x} to show that {m:int(0, c) g(x) d x=int(0, c) g(c-x) d x} for any function {m:g} that can be integrated from 0 to {m:c}.<br>
+    <b>(ii)</b> [4 marks] Find {m:K=int(0, pi) frac(sin x, 1+cos^2x) d x}.<br>
+    <b>(iii)</b> [5 marks] Use parts (i) and (ii) to find {m:J=int(0, pi) frac(x sin x, 1+cos^2x) d x}.<br>
+    <b>(iv)</b> [3 marks] Find {m:int(0, pi) x sin x d x}.<br>
+    <b>(v)</b> [5 marks] By writing {m:sin^3x=sin x(1-cos^2x)}, find {m:L=int(0, pi) frac(x sin^3x, 1+cos^2x) d x}.</p>
+  <div class="solution">
+    <p><b>Habit:</b> when an integral has a factor {m:x} that no substitution removes, try the {term:reflection-substitution} {m:x} to {m:c-x}, and add the two forms ({see:step-integration-tricks#2}).</p>
+    <p><b>The way in:</b> {m:J} cannot be done by parts in any reasonable way, because the integral of {m:frac(sin x, 1+cos^2x)} is an arctangent, and multiplying that by {m:x} only makes it worse. But {m:sin x} and {m:cos^2x} do not change when {m:x} becomes {m:pi-x}. So the reflection turns the {m:x} into {m:pi-x}, and adding the two forms of {m:J} removes {m:x} altogether.</p>
+    <p><b>A model answer, written as you would write it:</b></p>
+    <p>(i) Let {m:u=c-x}, so {m:d u=-d x}. When {m:x=0}, {m:u=c}; when {m:x=c}, {m:u=0}. So {m:int(0, c) g(c-x) d x=int(c, 0) g(u)(-d u)}, which is {m:int(0, c) g(u) d u}, because the minus sign swaps the limits back. The letter used for the variable does not change the value, so this is {m:int(0, c) g(x) d x}.</p>
+    <p>(ii) Let {m:u=cos x}, so {m:d u=-sin x d x}. When {m:x=0}, {m:u=1}; when {m:x=pi}, {m:u=-1}. So {m:K=int(1, -1) frac(-1, 1+u^2) d u=int(-1, 1) frac(1, 1+u^2) d u}.</p>
+    <p>Then {m:K=arctan 1-arctan(-1)=frac(pi, 4)+frac(pi, 4)=frac(pi, 2)}.</p>
+    <p>(iii) By part (i) with {m:c=pi}: {m:sin(pi-x)=sin x} and {m:cos^2(pi-x)=cos^2x}, so {m:J=int(0, pi) frac((pi-x)sin x, 1+cos^2x) d x}.</p>
+    <p>Add this to the first form of {m:J}: the numerators add to {m:pi sin x}, so {m:2J=pi K}. So {m:J=frac(pi, 2)K=frac(pi^2, 4)}.</p>
+    <p>(iv) By parts, with {m:x} to differentiate and {m:sin x} to integrate: {m:int(0, pi) x sin x d x=[-x cos x]_0^pi+int(0, pi) cos x d x}.</p>
+    <p>{m:[-x cos x]_0^pi=-pi cos pi-0=pi}, and {m:int(0, pi) cos x d x=[sin x]_0^pi=0}. So the integral is {m:pi}.</p>
+    <p>(v) {m:1-cos^2x=2-(1+cos^2x)}, so {m:frac(sin^3x, 1+cos^2x)=frac(2sin x, 1+cos^2x)-sin x}.</p>
+    <p>Multiply by {m:x} and integrate from 0 to {m:pi}: {m:L=2J-int(0, pi) x sin x d x=2*frac(pi^2, 4)-pi}. So {m:L=frac(pi^2, 2)-pi}.</p>
+    <ul class="markscheme">
+      <li><b>M1</b> (i) for {m:u=c-x} with {m:d u=-d x}</li>
+      <li><b>A1</b> (i) for the new limits, with the minus sign used to swap them back</li>
+      <li><b>A1</b> (i) for the conclusion, noting that the name of the variable does not matter</li>
+      <li><b>M1</b> (ii) for the substitution {m:u=cos x}</li>
+      <li><b>A1</b> (ii) for {m:int(-1, 1) frac(1, 1+u^2) d u}, with the limits and the sign right</li>
+      <li><b>M1</b> (ii) for using the arctangent</li>
+      <li><b>A1</b> (ii) for {m:frac(pi, 2)}</li>
+      <li><b>M1</b> (iii) for applying part (i) with {m:c=pi}</li>
+      <li><b>A1</b> (iii) for using {m:sin(pi-x)=sin x} and {m:cos^2(pi-x)=cos^2x}</li>
+      <li><b>M1</b> (iii) for adding the two forms of {m:J} to remove {m:x}</li>
+      <li><b>A1</b> (iii) for {m:2J=pi K}</li>
+      <li><b>A1</b> (iii) for {m:frac(pi^2, 4)}</li>
+      <li><b>M1</b> (iv) for integrating by parts the right way round</li>
+      <li><b>A1</b> (iv) for {m:[-x cos x]_0^pi=pi}</li>
+      <li><b>A1</b> (iv) for the answer {m:pi}</li>
+      <li><b>M1</b> (v) for writing {m:1-cos^2x} as {m:2-(1+cos^2x)}, or another way to split the fraction</li>
+      <li><b>A1</b> (v) for {m:frac(2sin x, 1+cos^2x)-sin x}</li>
+      <li><b>M1</b> (v) for using {m:J} and part (iv)</li>
+      <li><b>A1</b> (v) for {m:2J-pi}</li>
+      <li><b>A1</b> (v) for {m:frac(pi^2, 2)-pi}</li>
+    </ul>
+    <p><b>The trap:</b> in part (ii), getting the limits the wrong way round and finding {m:K=-frac(pi, 2)}. A quick check catches it: {m:sin x} is positive between 0 and {m:pi}, so {m:K} must be positive. Check the sign of every answer like this ({see:step-writing-answers#3}).</p>
+    <p><b>Other slips:</b> in part (iii), writing {m:cos^2(pi-x)=-cos^2x} (the minus sign is squared away); stopping at {m:2J=pi K} and not dividing by 2; in part (iv), choosing to integrate {m:x}, which makes the new integral harder, not easier.</p>
+    <p><b>Partial credit:</b> parts (i), (ii) and (iv) are standard and worth 10 marks without the trick. Part (v) can still earn its first two marks from the algebra alone, and the rest by using the value of {m:J} even if you could not find it yourself.</p>
+    <p><b>Time:</b> about 30 minutes. Parts (i), (ii) and (iv) together should take about 12; the time is for parts (iii) and (v).</p>
+    <p><b>What the question tests:</b> whether you recognise that part (i) is a tool, set up for part (iii). The question never says &ldquo;use the reflection&rdquo; in part (v): a strong answer sees that the work of part (iii) can be reused, rather than starting again.</p>
+    <p><b>Where the course teaches this:</b> {see:step-integration-tricks#1}; {see:step-integration-tricks#2}; and, in the A-level book, <a href="../../a-level/integration-substitution.html">integration by substitution</a> and <a href="../../a-level/integration-parts.html">integration by parts</a>.</p>
+  </div>
+</div>
+<div class="q" data-type="show" data-marks="20">
+  <p class="qtext">In this question you may use, without proof, that for positive numbers {m:p}, {m:q} and {m:s}, {m:p+q+s>=3root(3, pqs)}, with equality only when {m:p=q=s}.<br>
+    <b>(i)</b> [2 marks] Prove that {m:a^2+b^2>=2ab} for all real numbers {m:a} and {m:b}, with equality only when {m:a=b}.<br>
+    <b>(ii)</b> [2 marks] Deduce that {m:frac(x, y)+frac(y, x)>=2} for all positive numbers {m:x} and {m:y}.<br>
+    <b>(iii)</b> [4 marks] Prove that {m:(x+y+z)(frac(1, x)+frac(1, y)+frac(1, z))>=9} for all positive numbers {m:x}, {m:y} and {m:z}, and say when equality holds.<br>
+    <b>(iv)</b> [4 marks] Prove that {m:(x+y)(y+z)(z+x)>=8xyz} for all positive numbers {m:x}, {m:y} and {m:z}.<br>
+    <b>(v)</b> [4 marks] Find the least value of {m:t+frac(32, t^2)} for {m:t>0}, and the value of {m:t} at which it occurs.<br>
+    <b>(vi)</b> [4 marks] Find the least value of {m:t+frac(32, t^2)} for {m:t>=5}.</p>
+  <div class="solution">
+    <p><b>Habit:</b> start from a square, which is never negative, and build every later inequality from it; then check that the case of equality is allowed ({see:step-inequalities-amgm#2}).</p>
+    <p><b>The way in:</b> each part uses the one before. Part (ii) is part (i) divided by {m:xy}; part (iii) is part (ii) three times; part (iv) is part (i) with square roots. Parts (v) and (vi) are the {term:am-gm-inequality} with three terms, and its most common mistake: an equality case outside the allowed range.</p>
+    <p><b>A model answer, written as you would write it:</b></p>
+    <p>(i) {m:(a-b)^2>=0}, because a square is never negative. Expanding, {m:a^2-2ab+b^2>=0}, so {m:a^2+b^2>=2ab}. Equality holds only when {m:(a-b)^2=0}, that is when {m:a=b}.</p>
+    <p>(ii) By part (i), {m:x^2+y^2>=2xy}. Since {m:x} and {m:y} are positive, {m:xy>0}, so dividing by {m:xy} keeps the direction of the inequality: {m:frac(x, y)+frac(y, x)>=2}.</p>
+    <p>(iii) Expanding gives nine terms: three of them are {m:frac(x, x)=frac(y, y)=frac(z, z)=1}, and the other six pair up. So the product is {m:3+(frac(x, y)+frac(y, x))+(frac(y, z)+frac(z, y))+(frac(z, x)+frac(x, z))}.</p>
+    <p>By part (ii) each bracket is at least 2, so the product is at least {m:3+2+2+2=9}. Equality needs equality in all three brackets, so {m:x=y}, {m:y=z} and {m:z=x}: equality holds exactly when {m:x=y=z}.</p>
+    <p>(iv) Use part (i) with {m:a=sqrt(x)} and {m:b=sqrt(y)}: {m:x+y>=2sqrt(xy)}. In the same way {m:y+z>=2sqrt(yz)} and {m:z+x>=2sqrt(zx)}.</p>
+    <p>All six sides are positive, so the three inequalities can be multiplied together: {m:(x+y)(y+z)(z+x)>=8sqrt(x^2y^2z^2)=8xyz}.</p>
+    <p>(v) Split {m:t} into two halves, so that the product of the three terms is a constant: {m:t+frac(32, t^2)=frac(t, 2)+frac(t, 2)+frac(32, t^2)}, and {m:frac(t, 2)*frac(t, 2)*frac(32, t^2)=8}.</p>
+    <p>By the given inequality, {m:t+frac(32, t^2)>=3root(3, 8)=6}. Equality needs {m:frac(t, 2)=frac(32, t^2)}, so {m:t^3=64} and {m:t=4}, which is allowed. Check: {m:4+frac(32, 16)=6}. The least value is 6, at {m:t=4}.</p>
+    <p>(vi) The least value 6 needs {m:t=4}, which is not allowed now, so the bound 6 is never reached for {m:t>=5}. Let {m:h(t)=t+frac(32, t^2)}. Then {m:h'(t)=1-frac(64, t^3)}, which is positive for {m:t>4}.</p>
+    <p>So {m:h} is increasing for {m:t>=5}, and its least value there is {m:h(5)=5+frac(32, 25)=frac(157, 25)}.</p>
+    <ul class="markscheme">
+      <li><b>M1</b> (i) for starting from {m:(a-b)^2>=0}</li>
+      <li><b>A1</b> (i) for the result with the equality case</li>
+      <li><b>M1</b> (ii) for dividing part (i) by {m:xy}</li>
+      <li><b>A1</b> (ii) for saying {m:xy>0}, so the inequality keeps its direction</li>
+      <li><b>M1</b> (iii) for expanding and grouping into three pairs</li>
+      <li><b>M1</b> (iii) for using part (ii) on each pair</li>
+      <li><b>A1</b> (iii) for at least 9</li>
+      <li><b>A1</b> (iii) for equality exactly when {m:x=y=z}</li>
+      <li><b>M1</b> (iv) for {m:x+y>=2sqrt(xy)} from part (i)</li>
+      <li><b>M1</b> (iv) for multiplying the three inequalities</li>
+      <li><b>B1</b> (iv) for saying the multiplying is allowed because every side is positive</li>
+      <li><b>A1</b> (iv) for {m:8xyz}</li>
+      <li><b>M1</b> (v) for splitting {m:t} so that the product of the three terms is constant</li>
+      <li><b>M1</b> (v) for using the given inequality</li>
+      <li><b>A1</b> (v) for the least value 6</li>
+      <li><b>A1</b> (v) for {m:t=4}, from the equality case</li>
+      <li><b>M1</b> (vi) for seeing that the equality case {m:t=4} is not allowed</li>
+      <li><b>M1</b> (vi) for {m:h'(t)=1-frac(64, t^3)}, or another way to show {m:h} is increasing</li>
+      <li><b>A1</b> (vi) for {m:h} increasing for {m:t>=5}, so the least value is at {m:t=5}</li>
+      <li><b>A1</b> (vi) for {m:frac(157, 25)}</li>
+    </ul>
+    <p><b>The trap:</b> in part (vi), writing &ldquo;the least value is 6&rdquo; again. An inequality {m:h(t)>=6} is true for {m:t>=5}, but 6 is the least value only if some allowed {m:t} reaches it, and the only one that does is {m:t=4}. Always check that the equality case is in the range.</p>
+    <p><b>Other slips:</b> in part (v), using {m:t+frac(32, t^2)>=2sqrt(frac(32, t))}, which is true but not a constant, so it gives no least value; in part (iv), multiplying inequalities without saying the sides are positive (with negative numbers it can fail); in part (iii), forgetting the equality case, which the question asks for.</p>
+    <p><b>Partial credit:</b> parts (i) to (iii) are 8 marks of short proofs, and part (v) uses only the given result, so it is 4 more even if part (iv) beats you. Write a concluding sentence for every proof: the marker needs to see what you have shown ({see:step-writing-answers#1}).</p>
+    <p><b>Time:</b> about 25 minutes. The proofs are short; the risk is losing marks for missing reasons, not for running out of time.</p>
+    <p><b>What the question tests:</b> whether your proofs give the reasons a marker looks for: why dividing keeps the direction, why multiplying is allowed, when equality holds. Part (vi) is there to catch the commonest wrong answer in this topic.</p>
+    <p><b>Where the course teaches this:</b> {see:step-inequalities-amgm#1}; {see:step-inequalities-amgm#2}; {see:step-inequalities-amgm#3}; {see:habit-estimate-bound#3}.</p>
+  </div>
+</div>
+<h3>Section B: mechanics</h3>
+<div class="q" data-type="show" data-marks="20">
+  <p class="qtext">A particle is projected from a point {m:O} on horizontal ground, with speed {m:u} metres per second at an angle {m:theta} above the horizontal, where {m:0<theta<frac(pi, 2)}. It moves freely under gravity, with acceleration {m:g} metres per second squared downwards. Coordinates {m:x} and {m:y}, in metres, are measured horizontally and vertically upwards from {m:O}.<br>
+    <b>(i)</b> [4 marks] Show that the path of the particle is {m:y=x tan theta-frac(gx^2, 2u^2)(1+tan^2theta)}.<br>
+    <b>(ii)</b> [2 marks] The particle passes through the point {m:P(a, b)}, where {m:a>0}. Let {m:T=tan theta} and {m:k=frac(ga^2, 2u^2)}. Show that {m:kT^2-aT+(b+k)=0}.<br>
+    <b>(iii)</b> [6 marks] Hence show that the particle can pass through {m:P} only if {m:u^2>=g(b+sqrt(a^2+b^2))}.<br>
+    <b>(iv)</b> [4 marks] Take {m:g=10}, {m:a=40} and {m:b=30}. Find the least speed of projection with which the particle can pass through {m:P}, and the value of {m:tan theta} needed at that speed.<br>
+    <b>(v)</b> [4 marks] For the projection in part (iv), find the time the particle takes to reach {m:P}, and its speed at {m:P}.</p>
+  <div class="solution">
+    <p><b>Habit:</b> turn the condition &ldquo;can reach {m:P}&rdquo; into an equation that must have a real solution, and use the discriminant ({see:gym-inequalities#1}).</p>
+    <p><b>The way in:</b> the angle is the unknown you control, so write the path as an equation in {m:tan theta}. The identity {m:sec^2theta=1+tan^2theta} makes it a quadratic in {m:T=tan theta}. &ldquo;The particle can reach {m:P}&rdquo; means &ldquo;some angle works&rdquo;, which means &ldquo;the quadratic has a real root&rdquo;. At the least speed the two possible angles become one, so the discriminant is zero.</p>
+    <p><b>A model answer, written as you would write it:</b></p>
+    <p>(i) The horizontal motion has no acceleration and the vertical motion has acceleration {m:-g}, so after {m:t} seconds {m:x=(u cos theta)t} and {m:y=(u sin theta)t-frac(1, 2)gt^2}.</p>
+    <p>From the first, {m:t=frac(x, u cos theta)}. Substituting, {m:y=x tan theta-frac(gx^2, 2u^2cos^2theta)}, and {m:frac(1, cos^2theta)=sec^2theta=1+tan^2theta}, which gives the path.</p>
+    <p>(ii) Put {m:x=a} and {m:y=b}: {m:b=aT-k(1+T^2)}. Rearranging, {m:kT^2-aT+(b+k)=0}.</p>
+    <p>(iii) The particle passes through {m:P} for some angle exactly when this quadratic has a real root {m:T} (every real {m:T} is the tangent of an angle between {m:-frac(pi, 2)} and {m:frac(pi, 2)}). So the discriminant is not negative: {m:a^2-4k(b+k)>=0}, that is {m:4k^2+4bk-a^2<=0}.</p>
+    <p>As a quadratic in {m:k}, this is zero when {m:k=frac(-b+-sqrt(a^2+b^2), 2)}, and it is not positive between those two values. Since {m:k>0}, the condition is {m:k<=frac(sqrt(a^2+b^2)-b, 2)}, and the right-hand side is positive because {m:a>0}.</p>
+    <p>Put back {m:k=frac(ga^2, 2u^2)}: {m:u^2>=frac(ga^2, sqrt(a^2+b^2)-b)}. Multiply the numerator and the denominator by {m:sqrt(a^2+b^2)+b}: the denominator becomes {m:(a^2+b^2)-b^2=a^2}, so {m:u^2>=g(sqrt(a^2+b^2)+b)}.</p>
+    <p>(iv) {m:sqrt(40^2+30^2)=50}, so {m:u^2>=10(30+50)=800}. The least speed is {m:sqrt(800)=20sqrt(2)} metres per second (about 28.3).</p>
+    <p>At this speed the discriminant is zero, so the quadratic has the one root {m:T=frac(a, 2k)}. Here {m:k=frac(10*1600, 2*800)=10}, so {m:tan theta=frac(40, 20)=2}. Check: {m:10T^2-40T+40=10(T-2)^2}.</p>
+    <p>(v) {m:tan theta=2}, so {m:cos theta=frac(1, sqrt(5))} and {m:sin theta=frac(2, sqrt(5))}. The horizontal speed is {m:u cos theta=frac(20sqrt(2), sqrt(5))=4sqrt(10)}, so the time to reach {m:x=40} is {m:frac(40, 4sqrt(10))=sqrt(10)} seconds (about 3.16).</p>
+    <p>Vertically, the initial speed is {m:u sin theta=8sqrt(10)}, and {m:v^2=u^2+2as} gives a vertical speed at {m:P} with {m:v_y^2=640-2*10*30=40}. The horizontal speed does not change, so the speed is {m:sqrt(160+40)=sqrt(200)=10sqrt(2)} metres per second (about 14.1).</p>
+    <ul class="markscheme">
+      <li><b>M1</b> (i) for {m:x} and {m:y} in terms of {m:t}</li>
+      <li><b>A1</b> (i) for both correct</li>
+      <li><b>M1</b> (i) for eliminating {m:t}</li>
+      <li><b>A1</b> (i) for using {m:sec^2theta=1+tan^2theta} to reach the path</li>
+      <li><b>M1</b> (ii) for substituting {m:x=a} and {m:y=b}</li>
+      <li><b>A1</b> (ii) for the quadratic in {m:T}</li>
+      <li><b>M1</b> (iii) for requiring a real root, so the discriminant is not negative</li>
+      <li><b>A1</b> (iii) for {m:4k^2+4bk-a^2<=0}</li>
+      <li><b>M1</b> (iii) for solving the quadratic inequality in {m:k}</li>
+      <li><b>A1</b> (iii) for {m:0<k<=frac(sqrt(a^2+b^2)-b, 2)}, using {m:k>0}</li>
+      <li><b>M1</b> (iii) for writing the condition in terms of {m:u^2} and multiplying by {m:sqrt(a^2+b^2)+b}</li>
+      <li><b>A1</b> (iii) for the given result</li>
+      <li><b>M1</b> (iv) for putting the numbers into part (iii): {m:u^2>=10(30+50)=800}</li>
+      <li><b>A1</b> (iv) for the least speed {m:20sqrt(2)} metres per second</li>
+      <li><b>M1</b> (iv) for the double root {m:T=frac(a, 2k)}, with {m:k=10}</li>
+      <li><b>A1</b> (iv) for {m:tan theta=2}</li>
+      <li><b>M1</b> (v) for the horizontal speed {m:u cos theta}, with {m:cos theta=frac(1, sqrt(5))}</li>
+      <li><b>A1</b> (v) for the time {m:sqrt(10)} seconds</li>
+      <li><b>M1</b> (v) for the vertical speed at {m:P}, from {m:v^2=u^2+2as} or {m:v=u+at}</li>
+      <li><b>A1</b> (v) for the speed {m:10sqrt(2)} metres per second</li>
+    </ul>
+    <p><b>The trap:</b> in part (iii), keeping both values of {m:k} and writing the condition as &ldquo;{m:k} between the two roots&rdquo; without using {m:k>0}. The negative root is impossible for {m:k}, and the marks are for saying so.</p>
+    <p><b>Other slips:</b> writing {m:frac(1, cos^2theta)=1-tan^2theta}; in part (iv), finding {m:tan theta} by trial instead of from the double root; in part (v), using {m:v^2=u^2+2as} on the whole speed, as if gravity slowed the horizontal motion too.</p>
+    <p><b>Partial credit:</b> parts (i) and (ii) are 6 marks of A-level projectile work. Part (iv) can use the result of part (iii) as given, so it is 4 marks even if the algebra of part (iii) beats you, and part (v) is 4 more ({see:step-approach-unseen#3}).</p>
+    <p><b>Time:</b> about 30 minutes. Draw the path and the point {m:P} first: it takes a minute and shows why there are two angles, one high and one low, that merge at the least speed.</p>
+    <p><b>What the question tests:</b> turning a physical question (&ldquo;can it get there?&rdquo;) into an algebraic one (&ldquo;does this quadratic have a real root?&rdquo;). The algebra of part (iii) is the hard step; the numbers in part (iv) are chosen so that {m:sqrt(a^2+b^2)} is a whole number and the answers stay exact.</p>
+    <p><b>Where the course teaches this:</b> {see:gym-inequalities#1}; {see:habit-draw#2}; {see:step-approach-structure#3}; and, in the A-level Mechanics book, <a href="../../a-level-mechanics/projectiles.html">projectiles</a> and <a href="../../a-level-mechanics/projectile-path.html">the path of a projectile</a>.</p>
+  </div>
+</div>
+<h3>Section C: probability</h3>
+<div class="q" data-type="show" data-marks="20">
+  <p class="qtext">Ann and Bob take turns to roll a fair six-sided dice, Ann first. Ann wins the game as soon as she rolls a 6. Bob wins the game as soon as he rolls a 5 or a 6. All the rolls are independent.<br>
+    <b>(i)</b> [4 marks] Find the probability that Ann wins the game.<br>
+    <b>(ii)</b> [3 marks] In a new game, Ann wins on each of her rolls with probability {m:p} and Bob wins on each of his rolls with probability {m:q}, where {m:0<p<1} and {m:0<q<=1}. Ann still rolls first. Find the probability that Ann wins, in terms of {m:p} and {m:q}, as a single fraction.<br>
+    <b>(iii)</b> [4 marks] Find {m:q} in terms of {m:p} when each player is equally likely to win, and say for which values of {m:p} this is possible. If Ann wins on a 6 only, can Bob's winning numbers on one fair dice be chosen so that the game is fair?<br>
+    <b>(iv)</b> [3 marks] In the game of part (i), given that Ann wins, find the probability that she wins on her first roll.<br>
+    <b>(v)</b> [6 marks] Ann and Bob play a match of games of part (i), with Ann rolling first in every game. The first player to win two games wins the match. Find the probability that Ann wins the match, and say whether the match is better or worse for Ann than a single game.</p>
+  <div class="solution">
+    <p><b>Habit:</b> break the game into rounds that repeat, and add a geometric series of the ways to win ({see:habit-small-cases#1}).</p>
+    <p><b>The way in:</b> a round is &ldquo;Ann rolls, then Bob rolls&rdquo;. The game starts again, as if new, every time a round has no winner. So Ann wins on her first roll, or after one empty round, or after two, and so on: the probabilities form a geometric series. Parts (ii) and (iii) are the same reasoning with letters; parts (iv) and (v) use the answer to part (i).</p>
+    <p><b>A model answer, written as you would write it:</b></p>
+    <p>(i) In one round, nobody wins if Ann misses (probability {m:frac(5, 6)}) and then Bob misses (probability {m:frac(4, 6)=frac(2, 3)}), so with probability {m:frac(5, 6)*frac(2, 3)=frac(5, 9)}.</p>
+    <p>Ann wins on her {m:n}th roll when the first {m:n-1} rounds have no winner and she then rolls a 6: probability {m:(frac(5, 9))^(n-1)*frac(1, 6)}. Adding the geometric series, P(Ann wins) is {m:frac(1/6, 1-5/9)=frac(1, 6)*frac(9, 4)=frac(3, 8)}.</p>
+    <p>(ii) A round has no winner with probability {m:(1-p)(1-q)}, so P(Ann wins) is {m:frac(p, 1-(1-p)(1-q))}. The denominator is {m:1-(1-p-q+pq)=p+q-pq}, so P(Ann wins) is {m:frac(p, p+q-pq)}. (The series adds up because {m:(1-p)(1-q)<1}, since {m:p>0}.) Check with part (i): {m:frac(1/6, 1/6+1/3-1/18)=frac(3, 8)}.</p>
+    <p>(iii) Fair means {m:frac(p, p+q-pq)=frac(1, 2)}, so {m:2p=p+q-pq}, {m:p=q(1-p)} and {m:q=frac(p, 1-p)}. Since {m:q<=1}, this needs {m:p<=1-p}, that is {m:p<=frac(1, 2)}.</p>
+    <p>If Ann wins on a 6 only, {m:p=frac(1, 6)}, so a fair game needs {m:q=frac(1/6, 5/6)=frac(1, 5)}. On one fair dice, Bob's chance is the number of his winning faces divided by 6, which is never {m:frac(1, 5)}. So no choice of Bob's numbers makes the game fair.</p>
+    <p>(iv) If Ann wins on her first roll, she wins the game, so P(first roll and Ann wins) is {m:frac(1, 6)}. So P(first roll, given Ann wins) is {m:frac(1/6, 3/8)=frac(8, 18)=frac(4, 9)}.</p>
+    <p>(v) The games are independent, and Ann wins each with probability {m:frac(3, 8)}. She wins the match by winning games 1 and 2, or by winning two of the first three with game 3 among them: the orders are Ann Ann, Ann Bob Ann, and Bob Ann Ann.</p>
+    <p>So P(Ann wins the match) is {m:(frac(3, 8))^2+2(frac(3, 8))^2*frac(5, 8)}, which is {m:frac(9, 64)(1+frac(10, 8))=frac(9, 64)*frac(9, 4)=frac(81, 256)}.</p>
+    <p>A single game gives Ann {m:frac(3, 8)=frac(96, 256)}, which is more than {m:frac(81, 256)}. So the match is worse for Ann: a longer contest favours the player more likely to win each game, and that is Bob.</p>
+    <ul class="markscheme">
+      <li><b>M1</b> (i) for the probability {m:frac(5, 9)} that a round has no winner</li>
+      <li><b>M1</b> (i) for Ann winning on her {m:n}th roll with probability {m:(frac(5, 9))^(n-1)*frac(1, 6)}</li>
+      <li><b>M1</b> (i) for adding the geometric series</li>
+      <li><b>A1</b> (i) for {m:frac(3, 8)}</li>
+      <li><b>M1</b> (ii) for a round with no winner having probability {m:(1-p)(1-q)}</li>
+      <li><b>M1</b> (ii) for the sum {m:frac(p, 1-(1-p)(1-q))}</li>
+      <li><b>A1</b> (ii) for {m:frac(p, p+q-pq)}</li>
+      <li><b>M1</b> (iii) for setting P(Ann wins) equal to {m:frac(1, 2)}</li>
+      <li><b>A1</b> (iii) for {m:q=frac(p, 1-p)}</li>
+      <li><b>B1</b> (iii) for {m:p<=frac(1, 2)}, because {m:q<=1}</li>
+      <li><b>A1</b> (iii) for {m:q=frac(1, 5)}, which no number of faces out of 6 gives, so the answer is no</li>
+      <li><b>M1</b> (iv) for the conditional probability, P(both) divided by P(Ann wins)</li>
+      <li><b>A1</b> (iv) for the numerator {m:frac(1, 6)}</li>
+      <li><b>A1</b> (iv) for {m:frac(4, 9)}</li>
+      <li><b>B1</b> (v) for the games being independent, each won by Ann with probability {m:frac(3, 8)}</li>
+      <li><b>M1</b> (v) for the three orders in which Ann wins the match</li>
+      <li><b>A1</b> (v) for {m:(frac(3, 8))^2+2(frac(3, 8))^2*frac(5, 8)}</li>
+      <li><b>M1</b> (v) for working out the value exactly</li>
+      <li><b>A1</b> (v) for {m:frac(81, 256)}</li>
+      <li><b>B1</b> (v) for comparing with {m:frac(3, 8)=frac(96, 256)}: the match is worse for Ann</li>
+    </ul>
+    <p><b>The trap:</b> in part (i), saying Ann wins with probability {m:frac(1, 6)} divided by {m:frac(1, 6)+frac(1, 3)}, which is {m:frac(1, 3)}. That treats the two players as rolling at the same time. Ann rolls first, and that is worth something: her answer is {m:frac(3, 8)}, more than {m:frac(1, 3)}.</p>
+    <p><b>Other slips:</b> in part (v), counting Ann Bob Ann only once, or adding a fourth order Ann Ann Bob (the match is over after Ann Ann); in part (iv), multiplying by {m:frac(3, 8)} instead of dividing; in part (iii), not checking that {m:q} is at most 1.</p>
+    <p><b>Partial credit:</b> part (i) is 4 marks, and parts (iv) and (v) use only its answer, so they are 9 more even if the letters of parts (ii) and (iii) beat you ({see:step-approach-unseen#3}).</p>
+    <p><b>Time:</b> about 30 minutes. Write the first few ways Ann can win as a list before you write any series: it shows the pattern and catches the slip in the trap.</p>
+    <p><b>What the question tests:</b> whether you can find the repeating structure in a game that could go on for ever. The question uses only A-level probability (independence, conditional probability, a geometric series); a real paper&rsquo;s probability questions may also use content from further maths.</p>
+    <p><b>Where the course teaches this:</b> {see:habit-small-cases#1}; {see:habit-read-question#2}; and, in the A-level books, <a href="../../a-level/series-geometric.html">geometric series</a>, <a href="../../a-level-statistics/probability-laws.html">the laws of probability</a> and <a href="../../a-level-statistics/conditional.html">conditional probability</a>.</p>
+  </div>
+</div>
