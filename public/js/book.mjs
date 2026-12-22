@@ -108,13 +108,15 @@ function ks1KeysForAnswers(answers) {
   return wanted.filter(([ch]) => answers.some((answer) => answer.includes(ch)));
 }
 
-// KS3 shows only the symbol keys a question can use (docs/ks3-ux-review-2026-12-09.md, S9). The minus is always there; the
+// KS3 shows only the symbol keys a question can use (docs/ks3-ux-review-2026-12-09.md, S9). The minus only when an answer is negative or the question
+// talks of negatives (owner decision, 22 Dec 2026: a key on every question was clutter); the
 // decimal point and fraction bar come together when an answer is a decimal or a fraction (either form may be typed); the
 // percent key only when an answer or the question has a percent. The other courses keep all four keys.
 function keysForAnswers(answers, questionText) {
   const needsPointAndBar = answers.some((answer) => /[./]/.test(answer));
   const needsPercent = answers.some((answer) => answer.includes('%')) || /%|percent/i.test(questionText);
-  return [['-', 'minus'], ...(needsPointAndBar ? [['/', 'fraction bar'], ['.', 'decimal point']] : []), ...(needsPercent ? [['%', 'percent']] : [])];
+  const needsMinus = answers.some((answer) => /[-\u2212]/.test(answer)) || /[-\u2212]|negative|minus|below|debt|freez|temperature|lower than|less than zero/i.test(questionText);
+  return [...(needsMinus ? [['-', 'minus']] : []), ...(needsPointAndBar ? [['/', 'fraction bar'], ['.', 'decimal point']] : []), ...(needsPercent ? [['%', 'percent']] : [])];
 }
 
 // KS2: how many right answers on this page took each route (book-praise.mjs), so the praise does not repeat itself.
@@ -573,7 +575,7 @@ export function enhanceQuestion(q, index) {
     });
     const label = el('label', { class: 'sr-only', for: inputId, text: `Your answer to question ${index + 1}` });
     const check = el('button', { type: 'submit', class: 'btn-check', text: 'Check' });
-    const form = el('form', { class: 'q-form', novalidate: '' }, grid ? grid.element : label, input, check, symbols);
+    const form = el('form', { class: 'q-form', novalidate: '' }, grid ? grid.element : label, input, check, ...(symbolList.length ? [symbols] : []));
     resetAnswer = () => {
       input.readOnly = false;
       input.value = '';
