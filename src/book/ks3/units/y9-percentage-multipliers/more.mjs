@@ -15,7 +15,7 @@ export const MORE = {
   ],
   puzzle: {
     q: `A price goes up by 50%. What percentage fall takes it back to the starting price? Then do the same for a rise of 10%. Give the second answer to 1 decimal place.`,
-    hint: `Choose an easy starting price, such as &pound;60. Work out the price after the rise. Then ask what share of the new price you must take off to get back to &pound;60.`,
+    hint: `Choose a round starting price, such as &pound;60. Work out the price after the rise. Then ask what share of the new price you must take off to get back to &pound;60.`,
     a: `Start with &pound;60. A rise of 50% gives &pound;90. To get back to &pound;60 you take off &pound;30, which is 30 out of 90, or one third. So the fall is 33.3%, to 1 decimal place. For a rise of 10%, start with &pound;100. It becomes &pound;110, and you must take off &pound;10, which is 10 out of 110. That is 9.1% to 1 decimal place. Another way to see it: the undoing multiplier is 1 &divide; 1.5, which is about 0.667, and 1 &divide; 1.1, which is about 0.909, so the falls are 33.3% and 9.1%.`,
   },
 };
