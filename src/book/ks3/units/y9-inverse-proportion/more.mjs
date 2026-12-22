@@ -1,7 +1,7 @@
 // "I want to know more" panel for Inverse proportion (docs/extension-plan.md). Optional; nothing here is needed to pass the unit.
 export const MORE = {
-  deeper: `<p>Going down is not enough to be inverse proportion. Compare {nb:y = 12 &minus; x} with {nb:y = {frac:12/x}}. Both get smaller as x gets bigger. Now double x from 2 to 4. The first goes from 10 to 8. The second goes from 6 to 3, which is half as much. Only the second is inverse proportion, and the test is that {nb:x &times; y} stays the same (here it is 12).</p>
-<p>The graph of {nb:y = {frac:k/x}} (with k not 0) never touches either axis. If x were 0 you would be dividing by 0, and if y were 0 then {nb:x &times; y} would be 0 and not k. The curve gets closer and closer to the axes without reaching them.</p>`,
+  deeper: `<p>Going down is not enough to be inverse proportion. Compare {nb:y = 12 &minus; x} with {nb:y = {frac:12/x}}. Both get smaller as x gets bigger. Now double x from 2 to 4. The first goes from 10 to 8. The second goes from 6 to 3, which is half as much. Only the second is inverse proportion, and the test is that xy stays the same (here it is 12).</p>
+<p>The graph of {nb:y = {frac:k/x}} (with k not 0) never touches either axis. If x were 0 you would be dividing by 0, and if y were 0 then xy would be 0 and not k. The curve gets closer and closer to the axes without reaching them.</p>`,
   gcse: [
     { id: 'direct-inverse-proportion', why: 'direct and inverse proportion written with k, and used to solve problems.' },
   ],
