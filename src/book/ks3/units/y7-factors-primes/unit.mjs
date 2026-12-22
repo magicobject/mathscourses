@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "Find what divides a number, and spot the primes",
   needs: ["y7-written-methods","y6-factors-multiples"],
   leadsTo: ["factors-multiples"],
-  words: [],
+  words: ["factor","multiple","prime-number","hcf","venn-diagram","lcm"],
+  flip: "Start with clues and find the number: if the factors of a number are 1, 2, 5 and 10, the number is 10, because the biggest factor of a number is the number itself.",
 };

@@ -41,6 +41,27 @@ test(`${OPEN}: the facts line in the header says the kind of paper, in the heade
   expect(await facts.evaluate((node) => getComputedStyle(node).color)).toBe('rgb(217, 224, 234)');
 });
 
+// A long-question paper the student chooses from (registry field "choose"): its parts are numbered by question, and the
+// progress line counts parts and says that only some of the questions are needed.
+const chooseFrom = BEYOND_PAPER_DATA.find((paper) => paper.choose);
+if (chooseFrom?.choose) {
+  const { answer, from } = chooseFrom.choose;
+  const CHOOSE = `${BEYOND_BOOK_PATH}papers/${chooseFrom.id}.html`;
+  test(`${CHOOSE}: each part shows its question's number, and the progress line counts parts and says only ${answer} of ${from} questions are needed`, async ({ page }) => {
+    await page.goto(CHOOSE);
+    const badges = await page.locator('.q .qnum').allTextContents();
+    expect(badges).toHaveLength(chooseFrom.questions);
+    expect(new Set(badges)).toEqual(new Set(Array.from({ length: from }, (_, i) => String(i + 1))));
+    expect(badges).toEqual([...badges].sort((a, b) => Number(a) - Number(b)));
+    const parts = await page.locator('.q').evaluateAll((qs) => qs.map((q) => (q as HTMLElement).dataset.part));
+    expect(parts[0]).toBe('1(i)');
+    expect(parts[1]).toBe('1(ii)');
+    await expect(page.locator('[data-topic-progress]')).toContainText(`You have finished 0 of ${chooseFrom.questions} parts. You only need to answer ${answer} of the ${from} questions.`);
+    await expect(page.locator('[data-topic-progress] .bar')).toHaveAttribute('aria-label', `0 of ${chooseFrom.questions} parts finished`);
+    await expect(page.locator('.hero .paper-facts')).toContainText(`${from} questions in ${chooseFrom.questions} parts`);
+  });
+}
+
 test(`${GUIDED}: lettered options in the written order, a reason for a wrong one, clues that link back, the solution when right`, async ({ page }) => {
   await page.goto(GUIDED);
   const q = page.locator('.q').first();

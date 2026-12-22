@@ -258,6 +258,9 @@ const STANDARD_RUNS = new Set([
   '2 3 5 and 7', '3 5 and 7 the', '2 times 2 times 3', '5 times 5 times 5', '3x 6 and x 2',
   'minus 5 minus 4 minus 3', '5 minus 4 minus 3 minus', 'minus 4 minus 3 minus 2', '4 minus 3 minus 2 minus', 'minus 3 minus 2 minus 1',
   '5 minus 4 minus 3', '4 minus 3 minus 2', '3 minus 2 minus 1',
+  // Counting products (26 × 26 × 10, 9 × 8 × 7, 5 × 4 × 3 × 2 × 1): these were written with a plain x in the plans, which this check never read as 'times'; now written with ×, they are the same standard counting lists as the line above.
+  '26 times 26 times 10', '26 times 10 times 10', '9 times 10 times 10', '10 times 10 times 10', '9 times 8 times 7', '8 times 7 times 6',
+  '5 times 4 times 3', '4 times 3 times 2', '3 times 2 times 1', 'times 8 times 7 504', '6 times 5 times 4', 'times 5 times 4 120',
 ]);
 
 /** Every run of COPY_RUN_WORDS words that has at least COPY_RUN_NUMBERS numbers in it. */
