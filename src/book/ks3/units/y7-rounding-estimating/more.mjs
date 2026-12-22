@@ -11,7 +11,7 @@ export const MORE = {
   ],
   subjects: [
     { subject: `Science`, note: `A ruler marked in millimetres can only measure to the nearest millimetre, so every measurement is a rounded one.` },
-    { subject: `Geography`, note: `The population of a country is always a rounded number, because people are born and move all the time.` },
+    { subject: `Geography`, note: `The population of a country is usually given as a rounded number, because people are born and move all the time.` },
     { subject: `Everyday life`, note: `Rounding each price in your basket to the nearest pound gives a quick check on the total at the till.` },
   ],
   puzzle: {
