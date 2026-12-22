@@ -1,78 +1,78 @@
 <h3>Question 1: a sum that cancels (20 marks)</h3>
-<p class="intro">Allow about 30 minutes. In this question {m:n} is a positive whole number, and {m:S_n=sum(r=1, n) frac(1, r(r+1)(r+2))}.</p>
+<p class="intro">Allow about 30 minutes. In this question {m:n} is a positive whole number, and {m:S_n=sum(r=1, n) frac(1, (2r-1)(2r+1)(2r+3))}.</p>
 <div class="q" data-type="show" data-marks="3">
-  <p class="qtext"><b>(i)</b> [3 marks] Show that {m:frac(1, r(r+1))-frac(1, (r+1)(r+2))=frac(2, r(r+1)(r+2))} for every positive whole number {m:r}. Write your answer on paper, then open the mark scheme.</p>
+  <p class="qtext"><b>(i)</b> [3 marks] Show that {m:frac(1, (2r-1)(2r+1))-frac(1, (2r+1)(2r+3))=frac(4, (2r-1)(2r+1)(2r+3))} for every positive whole number {m:r}. Write your answer on paper, then open the mark scheme.</p>
   <ol class="ladder">
     <li>Start from the left-hand side and put the two fractions over one {term:common-denominator}. Which three factors must it have? See {see:step-sums-telescoping#1}.</li>
-    <li>Over {m:r(r+1)(r+2)}, the first numerator becomes {m:r+2} and the second becomes {m:r}.</li>
-    <li>A &ldquo;show that&rdquo; is worked from one side to the other, never from the answer back. See {see:step-writing-answers#2}.</li>
+    <li>A &ldquo;show that&rdquo; is worked from one side to the other, never from the answer back. See {see:step-approach-structure#1}.</li>
+    <li>Over the common denominator, what does each numerator become? Subtract them, and watch the sign of the second.</li>
   </ol>
   <div class="solution">
-    <p><b>Habit:</b> split a fraction so that terms cancel ({see:step-sums-telescoping#1}), and write a &ldquo;show that&rdquo; from one side to the other ({see:step-writing-answers#2}).</p>
-    <p><b>The way in:</b> read all four parts before you write anything ({see:step-approach-structure#2}). Part (i) is the tool: it writes each term of {m:S_n} as half of a difference. Part (ii) adds those differences so that the middle cancels. Part (iii) puts the formula from (ii) to work, and part (iv) splits a new term into two sums you can already do. Every later part rests on (i), so do it carefully and check it at {m:r=1}: {m:frac(1, 2)-frac(1, 6)=frac(1, 3)}, and {m:frac(2, 1*2*3)=frac(1, 3)}.</p>
-    <p><b>Model answer.</b> The common denominator of the two fractions on the left is {m:r(r+1)(r+2)}. So</p>
-    <p>{m:frac(1, r(r+1))-frac(1, (r+1)(r+2))=frac(r+2, r(r+1)(r+2))-frac(r, r(r+1)(r+2))=frac((r+2)-r, r(r+1)(r+2))=frac(2, r(r+1)(r+2))},</p>
+    <p><b>Habit:</b> split a fraction so that terms cancel ({see:step-sums-telescoping#1}), and write a &ldquo;show that&rdquo; from one side to the other ({see:step-approach-structure#1}).</p>
+    <p><b>The way in:</b> read all four parts before you write anything ({see:step-approach-structure#2}). Part (i) is the tool: it writes each term of {m:S_n} as a quarter of a difference. Part (ii) adds those differences so that the middle cancels, and part (iii) puts the formula from (ii) to work. Every later part rests on (i), so do it carefully and check it at {m:r=1}: {m:frac(1, 3)-frac(1, 15)=frac(4, 15)}, and {m:frac(4, 1*3*5)=frac(4, 15)}.</p>
+    <p><b>Model answer.</b> The common denominator of the two fractions on the left is {m:(2r-1)(2r+1)(2r+3)}. So</p>
+    <p>{m:frac(1, (2r-1)(2r+1))-frac(1, (2r+1)(2r+3))=frac((2r+3)-(2r-1), (2r-1)(2r+1)(2r+3))=frac(4, (2r-1)(2r+1)(2r+3))},</p>
     <p>which is the right-hand side. So the identity holds for every positive whole number {m:r}.</p>
-    <ul class="markscheme"><li><b>M1</b> for writing both fractions over the common denominator {m:r(r+1)(r+2)}</li><li><b>A1</b> for the numerator {m:(r+2)-r=2}</li><li><b>C1</b> for working from one side to the other and ending with a sentence that says the identity holds</li></ul>
-    <p><b>The trap:</b> starting from the answer and working back to something true, or writing both sides with an equals sign between them and &ldquo;simplifying both&rdquo;. That proves nothing and loses the C mark, even when the algebra is right.</p>
+    <ul class="markscheme"><li><b>M1</b> for writing both fractions over the common denominator {m:(2r-1)(2r+1)(2r+3)}</li><li><b>A1</b> for the numerator {m:(2r+3)-(2r-1)=4}</li><li><b>C1</b> for working from one side to the other and ending with a sentence that says the identity holds</li></ul>
+    <p><b>The trap:</b> starting from the answer and working back to something true, or writing both sides with an equals sign between them and &ldquo;simplifying both&rdquo;. That proves nothing and loses the C mark, even when the algebra is right. The other slip is the sign: {m:(2r+3)-(2r-1)} is 4, not {m:4r+2}.</p>
   </div>
 </div>
 <div class="q" data-type="show" data-marks="5">
-  <p class="qtext"><b>(ii)</b> [5 marks] Hence show that {m:S_n=frac(1, 4)-frac(1, 2(n+1)(n+2))}, and write {m:S_n} as a single fraction. Write your answer on paper, then open the mark scheme.</p>
+  <p class="qtext"><b>(ii)</b> [5 marks] Hence show that {m:S_n=frac(1, 12)-frac(1, 4(2n+1)(2n+3))}, and write {m:S_n} as a single fraction. Write your answer on paper, then open the mark scheme.</p>
   <ol class="ladder">
-    <li>&ldquo;Hence&rdquo; means use part (i). Let {m:f(r)=frac(1, r(r+1))}. By part (i), each term of {m:S_n} is {m:frac(1, 2)(f(r)-f(r+1))}. See {see:step-sums-telescoping#2}.</li>
+    <li>&ldquo;Hence&rdquo; means use part (i). Let {m:f(r)=frac(1, (2r-1)(2r+1))}. What is {m:f(r+1)}? Then each term of {m:S_n} is a number times {m:f(r)-f(r+1)}. See {see:step-sums-telescoping#2}.</li>
     <li>Write out the first two terms and the last two terms in a column, and cross out what cancels. Which two pieces survive?</li>
-    <li>Before you go on, check your formula at {m:n=1}: {m:S_1=frac(1, 6)}. See {see:step-writing-answers#3}.</li>
+    <li>Before you go on, check your formula at {m:n=1}: {m:S_1=frac(1, 15)}. See {see:step-writing-answers#3}.</li>
   </ol>
   <div class="solution">
     <p><b>Habit:</b> a term that is a difference, {m:f(r)-f(r+1)}, adds up to the first piece minus the last ({see:step-sums-telescoping#2}); then check the formula with a small case ({see:step-writing-answers#3}).</p>
-    <p><b>Model answer.</b> Let {m:f(r)=frac(1, r(r+1))}. By part (i), {m:f(r)-f(r+1)=frac(2, r(r+1)(r+2))}, so each term of {m:S_n} is {m:frac(1, 2)(f(r)-f(r+1))}. Therefore</p>
-    <p>{m:2S_n=(f(1)-f(2))+(f(2)-f(3))} + &hellip; + {m:(f(n)-f(n+1))}.</p>
+    <p><b>Model answer.</b> Let {m:f(r)=frac(1, (2r-1)(2r+1))}. Then {m:f(r+1)=frac(1, (2r+1)(2r+3))}, so by part (i) {m:f(r)-f(r+1)=frac(4, (2r-1)(2r+1)(2r+3))}, and each term of {m:S_n} is {m:frac(1, 4)(f(r)-f(r+1))}. Therefore</p>
+    <p>{m:4S_n=(f(1)-f(2))+(f(2)-f(3))} + &hellip; + {m:(f(n)-f(n+1))}.</p>
     <p>Each of {m:f(2)}, {m:f(3)}, &hellip;, {m:f(n)} appears once with a plus sign and once with a minus sign, so they cancel. This is a {term:telescoping-sum}: only {m:f(1)} and {m:-f(n+1)} survive. So</p>
-    <p>{m:S_n=frac(1, 2)(f(1)-f(n+1))=frac(1, 2)(frac(1, 2)-frac(1, (n+1)(n+2)))=frac(1, 4)-frac(1, 2(n+1)(n+2))}, as required.</p>
-    <p>As a single fraction, over {m:4(n+1)(n+2)}: {m:S_n=frac((n+1)(n+2)-2, 4(n+1)(n+2))=frac(n^2+3n, 4(n+1)(n+2))=frac(n(n+3), 4(n+1)(n+2))}.</p>
-    <p>Check at {m:n=1}: {m:frac(1*4, 4*2*3)=frac(1, 6)}, and {m:S_1=frac(1, 1*2*3)=frac(1, 6)}. They agree.</p>
-    <ul class="markscheme"><li><b>M1</b> for using part (i) to write each term as {m:frac(1, 2)(f(r)-f(r+1))}, or the two fractions in full</li><li><b>M1</b> for showing the cancelling: the first and last terms written out, and the middle seen to cancel</li><li><b>A1</b> for {m:frac(1, 2)(frac(1, 2)-frac(1, (n+1)(n+2)))}, and so the given form</li><li><b>M1</b> for putting the given form over the common denominator {m:4(n+1)(n+2)}</li><li><b>A1</b> for {m:S_n=frac(n(n+3), 4(n+1)(n+2))}</li></ul>
-    <p><b>The trap:</b> losing the {m:frac(1, 2)}. Without it the formula gives {m:frac(1, 2)-frac(1, 6)=frac(1, 3)} at {m:n=1}, not {m:frac(1, 6)}: the check at {m:n=1} catches it in ten seconds. The other common slip is a survivor one place out, {m:f(n)} for {m:f(n+1)}: write the last term out in full and the survivor is plain to see.</p>
+    <p>{m:S_n=frac(1, 4)(f(1)-f(n+1))=frac(1, 4)(frac(1, 3)-frac(1, (2n+1)(2n+3)))=frac(1, 12)-frac(1, 4(2n+1)(2n+3))}, as required.</p>
+    <p>As a single fraction, over {m:12(2n+1)(2n+3)}: {m:S_n=frac((2n+1)(2n+3)-3, 12(2n+1)(2n+3))=frac(4n^2+8n, 12(2n+1)(2n+3))=frac(n(n+2), 3(2n+1)(2n+3))}.</p>
+    <p>Check at {m:n=1}: {m:frac(1*3, 3*3*5)=frac(1, 15)}, and {m:S_1=frac(1, 1*3*5)=frac(1, 15)}. They agree.</p>
+    <ul class="markscheme"><li><b>M1</b> for using part (i) to write each term as {m:frac(1, 4)(f(r)-f(r+1))}, or the two fractions in full</li><li><b>M1</b> for showing the cancelling: the first and last terms written out, and the middle seen to cancel</li><li><b>A1</b> for {m:frac(1, 4)(frac(1, 3)-frac(1, (2n+1)(2n+3)))}, and so the given form</li><li><b>M1</b> for putting the given form over the common denominator {m:12(2n+1)(2n+3)}</li><li><b>A1</b> for {m:S_n=frac(n(n+2), 3(2n+1)(2n+3))}</li></ul>
+    <p><b>The trap:</b> losing the {m:frac(1, 4)}. Without it the formula gives {m:frac(1, 3)-frac(1, 15)=frac(4, 15)} at {m:n=1}, not {m:frac(1, 15)}: the check at {m:n=1} catches it in ten seconds. The other common slip is a survivor one place out, {m:f(n)} for {m:f(n+1)}: write the last term out in full and the survivor is plain to see.</p>
   </div>
 </div>
 <div class="q" data-type="show" data-marks="5">
-  <p class="qtext"><b>(iii)</b> [5 marks] Find the limit of {m:S_n} as {m:n -> infinity}. Find the least value of {m:n} for which {m:S_n} is within {m:frac(1, 1000)} of this limit. Write your answer on paper, then open the mark scheme.</p>
+  <p class="qtext"><b>(iii)</b> [5 marks] Find the limit of {m:S_n} as {m:n -> infinity}. Find the least value of {m:n} for which {m:S_n} is within {m:frac(1, 10000)} of this limit. Write your answer on paper, then open the mark scheme.</p>
   <ol class="ladder">
-    <li>Use the first form in part (ii). What happens to {m:frac(1, 2(n+1)(n+2))} as {m:n} grows? See {see:step-sums-telescoping#3}.</li>
-    <li>The gap between the limit and {m:S_n} is exactly {m:frac(1, 2(n+1)(n+2))}. Write the condition &ldquo;the gap is less than {m:frac(1, 1000)}&rdquo; without fractions.</li>
-    <li>You need {m:(n+1)(n+2)>500}. There is no need to solve a quadratic: {m:22*23} is close to 500. Test the whole numbers either side, and answer the question asked, which is the least {m:n}. See {see:step-writing-answers#2}.</li>
+    <li>Use the first form in part (ii). What happens to {m:frac(1, 4(2n+1)(2n+3))} as {m:n} grows? See {see:step-sums-telescoping#3}.</li>
+    <li>The gap between the limit and {m:S_n} is exactly that fraction. Write the condition &ldquo;the gap is less than {m:frac(1, 10000)}&rdquo; without fractions.</li>
+    <li>The question asks for the least whole number that works. Show that it works and that the one below it does not. See {see:step-writing-answers#2}.</li>
   </ol>
   <div class="solution">
     <p><b>Habit:</b> answer the question that was asked, here the least whole number, and show why no smaller one works ({see:step-writing-answers#2}).</p>
-    <p><b>Model answer.</b> As {m:n -> infinity}, {m:(n+1)(n+2) -> infinity}, so {m:frac(1, 2(n+1)(n+2)) -> 0}, and by part (ii) {m:S_n -> frac(1, 4)}.</p>
-    <p>By part (ii), {m:frac(1, 4)-S_n=frac(1, 2(n+1)(n+2))}, which is positive, so {m:S_n} is below its limit and the gap is that fraction. The gap is less than {m:frac(1, 1000)} exactly when {m:2(n+1)(n+2)>1000} (both sides are positive), that is, when {m:(n+1)(n+2)>500}.</p>
-    <p>The product {m:(n+1)(n+2)} increases as {m:n} increases. At {m:n=20}: {m:21*22=462}, which is not more than 500. At {m:n=21}: {m:22*23=506>500}. So the least value is {m:n=21}.</p>
-    <ul class="markscheme"><li><b>B1</b> for the limit {m:frac(1, 4)}, with the reason that the second term tends to 0</li><li><b>M1</b> for the condition {m:frac(1, 2(n+1)(n+2))<frac(1, 1000)}, or one equal to it</li><li><b>A1</b> for {m:(n+1)(n+2)>500}</li><li><b>M1</b> for testing the whole numbers either side (or solving {m:n^2+3n-498>0} and choosing the whole number)</li><li><b>A1</b> for {m:n=21}, with 462 and 506 (or another reason why 20 is too small) seen</li></ul>
-    <p><b>The trap:</b> dropping the 2 and solving {m:(n+1)(n+2)>1000}, which gives 31; or solving {m:n^2+3n-498=0}, getting about 20.9, and rounding down to 20. The question asks for the least {m:n} that works, so test the number either side of the boundary and say which one is the answer.</p>
+    <p><b>Model answer.</b> As {m:n -> infinity}, {m:(2n+1)(2n+3) -> infinity}, so {m:frac(1, 4(2n+1)(2n+3)) -> 0}, and by part (ii) {m:S_n -> frac(1, 12)}.</p>
+    <p>By part (ii), {m:frac(1, 12)-S_n=frac(1, 4(2n+1)(2n+3))}, which is positive, so {m:S_n} is below its limit and the gap is that fraction. The gap is less than {m:frac(1, 10000)} exactly when {m:4(2n+1)(2n+3)>10000} (both sides are positive), that is, when {m:(2n+1)(2n+3)>2500}.</p>
+    <p>The product {m:(2n+1)(2n+3)} increases as {m:n} increases. At {m:n=24}: {m:49*51=2499}, which is not more than 2500. At {m:n=25}: {m:51*53=2703>2500}. So the least value is {m:n=25}.</p>
+    <ul class="markscheme"><li><b>B1</b> for the limit {m:frac(1, 12)}, with the reason that the second term tends to 0</li><li><b>M1</b> for the condition {m:frac(1, 4(2n+1)(2n+3))<frac(1, 10000)}, or one equal to it</li><li><b>A1</b> for {m:(2n+1)(2n+3)>2500}</li><li><b>M1</b> for testing the whole numbers either side (or solving {m:4n^2+8n-2497>0} and choosing the whole number)</li><li><b>A1</b> for {m:n=25}, with 2499 and 2703 (or another reason why 24 is too small) seen</li></ul>
+    <p><b>The trap:</b> {m:n=24} misses by one: {m:49*51=2499}, which is not more than 2500. A student who solves {m:4n^2+8n-2497=0}, gets about 24.005 and rounds down to 24 falls into it. Dropping the 4 and solving {m:(2n+1)(2n+3)>10000} gives 50. Test the number either side of the boundary, and say which one is the answer.</p>
   </div>
 </div>
 <div class="q" data-type="show" data-marks="7">
-  <p class="qtext"><b>(iv)</b> [7 marks] Let {m:T_n=sum(r=1, n) frac(r+3, r(r+1)(r+2))}. Show that {m:T_n=frac(5, 4)-frac(2n+5, 2(n+1)(n+2))}, and state the limit of {m:T_n} as {m:n -> infinity}. Write your answer on paper, then open the mark scheme.</p>
+  <p class="qtext"><b>(iv)</b> [7 marks] Let {m:T_n=sum(r=1, n) frac(2r+5, (2r-1)(2r+1)(2r+3))}. Show that {m:T_n=frac(2, 3)-frac(n+2, (2n+1)(2n+3))}, and state the limit of {m:T_n} as {m:n -> infinity}. Write your answer on paper, then open the mark scheme.</p>
   <ol class="ladder">
-    <li>Split the numerator: {m:r+3} is {m:r} plus 3. What does {m:frac(r, r(r+1)(r+2))} cancel to? See {see:step-sums-telescoping#1}.</li>
-    <li>You now have two sums: the sum of {m:frac(1, (r+1)(r+2))}, and 3 times {m:S_n}. Do not work {m:S_n} out again: part (ii) gives it. See {see:step-approach-structure#2}.</li>
-    <li>Write {m:frac(1, (r+1)(r+2))} as {m:frac(1, r+1)-frac(1, r+2)}. Its sum cancels in the same way as in part (ii).</li>
+    <li>Split the numerator so that one piece cancels a factor of the denominator: {m:2r+5} is {m:2r-1} plus 6. What does {m:frac(2r-1, (2r-1)(2r+1)(2r+3))} cancel to? See {see:step-sums-telescoping#1}.</li>
+    <li>You now have two sums: the sum of {m:frac(1, (2r+1)(2r+3))}, and 6 times {m:S_n}. Do not work {m:S_n} out again: part (ii) gives it. See {see:step-approach-structure#2}.</li>
+    <li>Write {m:frac(1, (2r+1)(2r+3))} as {m:frac(1, 2)(frac(1, 2r+1)-frac(1, 2r+3))}. Its sum cancels in the same way as in part (ii).</li>
   </ol>
   <div class="solution">
     <p><b>Habit:</b> early parts are tools: split the new term into pieces you can already sum, and use part (ii) instead of starting again ({see:step-approach-structure#2}).</p>
-    <p><b>Model answer.</b> For each {m:r>=1}, cancelling {m:r} (which is not 0) in the first fraction,</p>
-    <p>{m:frac(r+3, r(r+1)(r+2))=frac(r, r(r+1)(r+2))+frac(3, r(r+1)(r+2))=frac(1, (r+1)(r+2))+frac(3, r(r+1)(r+2))}.</p>
-    <p>So {m:T_n=U_n+3S_n}, where {m:U_n=sum(r=1, n) frac(1, (r+1)(r+2))}. Since {m:frac(1, r+1)-frac(1, r+2)=frac((r+2)-(r+1), (r+1)(r+2))=frac(1, (r+1)(r+2))}, the sum {m:U_n} is {m:(frac(1, 2)-frac(1, 3))+(frac(1, 3)-frac(1, 4))} + &hellip; + {m:(frac(1, n+1)-frac(1, n+2))}, and everything cancels except {m:frac(1, 2)-frac(1, n+2)}.</p>
-    <p>With part (ii),</p>
-    <p>{m:T_n=frac(1, 2)-frac(1, n+2)+frac(3, 4)-frac(3, 2(n+1)(n+2))=frac(5, 4)-frac(2(n+1)+3, 2(n+1)(n+2))=frac(5, 4)-frac(2n+5, 2(n+1)(n+2))}, as required.</p>
-    <p>Check at {m:n=1}: {m:T_1=frac(4, 1*2*3)=frac(2, 3)}, and {m:frac(5, 4)-frac(7, 12)=frac(15-7, 12)=frac(2, 3)}. They agree.</p>
-    <p>As {m:n -> infinity}, dividing the numerator and the denominator by {m:n^2} shows that {m:frac(2n+5, 2(n+1)(n+2)) -> 0}, so {m:T_n -> frac(5, 4)}.</p>
-    <ul class="markscheme"><li><b>M1</b> for splitting the numerator as {m:r+3}, or for partial fractions in full</li><li><b>A1</b> for {m:frac(r, r(r+1)(r+2))=frac(1, (r+1)(r+2))}</li><li><b>M1</b> for {m:frac(1, r+1)-frac(1, r+2)} and showing the cancelling</li><li><b>A1</b> for {m:U_n=frac(1, 2)-frac(1, n+2)}</li><li><b>M1</b> for using part (ii) for {m:3S_n}</li><li><b>A1</b> for reaching the given form, with the common denominator {m:2(n+1)(n+2)} shown</li><li><b>B1</b> for the limit {m:frac(5, 4)}, with a reason</li></ul>
-    <p><b>The trap:</b> the partial fractions in full, {m:frac(3, 2r)-frac(2, r+1)+frac(1, 2(r+2))}, also work, but the pieces cancel with gaps of one and two at once, and students who write out too few terms lose a survivor ({see:step-sums-telescoping#3}). Splitting the numerator first keeps every sum to one you have already done.</p>
+    <p><b>Model answer.</b> For each {m:r>=1}, cancelling {m:2r-1} (which is not 0) in the first fraction,</p>
+    <p>{m:frac(2r+5, (2r-1)(2r+1)(2r+3))=frac(2r-1, (2r-1)(2r+1)(2r+3))+frac(6, (2r-1)(2r+1)(2r+3))=frac(1, (2r+1)(2r+3))+frac(6, (2r-1)(2r+1)(2r+3))}.</p>
+    <p>So {m:T_n=U_n+6S_n}, where {m:U_n=sum(r=1, n) frac(1, (2r+1)(2r+3))}. Since {m:frac(1, 2r+1)-frac(1, 2r+3)=frac((2r+3)-(2r+1), (2r+1)(2r+3))=frac(2, (2r+1)(2r+3))}, the sum {m:2U_n} is {m:(frac(1, 3)-frac(1, 5))+(frac(1, 5)-frac(1, 7))} + &hellip; + {m:(frac(1, 2n+1)-frac(1, 2n+3))}, and everything cancels except {m:frac(1, 3)-frac(1, 2n+3)}. So {m:U_n=frac(1, 6)-frac(1, 2(2n+3))}.</p>
+    <p>With part (ii), {m:6S_n=frac(1, 2)-frac(3, 2(2n+1)(2n+3))}, so</p>
+    <p>{m:T_n=frac(1, 6)+frac(1, 2)-frac(1, 2(2n+3))-frac(3, 2(2n+1)(2n+3))=frac(2, 3)-frac((2n+1)+3, 2(2n+1)(2n+3))=frac(2, 3)-frac(n+2, (2n+1)(2n+3))}, as required.</p>
+    <p>Check at {m:n=1}: {m:T_1=frac(7, 1*3*5)=frac(7, 15)}, and {m:frac(2, 3)-frac(3, 15)=frac(10-3, 15)=frac(7, 15)}. They agree.</p>
+    <p>As {m:n -> infinity}, dividing the numerator and the denominator by {m:n^2} shows that {m:frac(n+2, (2n+1)(2n+3)) -> 0}, so {m:T_n -> frac(2, 3)}.</p>
+    <ul class="markscheme"><li><b>M1</b> for splitting the numerator as {m:(2r-1)+6}, or for partial fractions in full</li><li><b>A1</b> for {m:frac(2r-1, (2r-1)(2r+1)(2r+3))=frac(1, (2r+1)(2r+3))}</li><li><b>M1</b> for {m:frac(1, 2)(frac(1, 2r+1)-frac(1, 2r+3))} and showing the cancelling</li><li><b>A1</b> for {m:U_n=frac(1, 6)-frac(1, 2(2n+3))}</li><li><b>M1</b> for using part (ii) for {m:6S_n}</li><li><b>A1</b> for reaching the given form, with the common denominator {m:2(2n+1)(2n+3)} shown</li><li><b>B1</b> for the limit {m:frac(2, 3)}, with a reason</li></ul>
+    <p><b>The trap:</b> the partial fractions in full, {m:frac(3, 4(2r-1))-frac(1, 2r+1)+frac(1, 4(2r+3))}, also work, but the pieces cancel across gaps of one and two terms at once, and students who write out too few terms lose a survivor ({see:step-sums-telescoping#3}). Splitting the numerator first keeps every sum to one you have already done. Forgetting the {m:frac(1, 2)} in {m:U_n} is the other common slip: check {m:U_1=frac(1, 15)}.</p>
     <p><b>The whole question.</b> Marks: (i) 3, (ii) 5, (iii) 5, (iv) 7, a total of 20. A {term:time-budget} of 30 minutes is about 4, 8, 7 and 11 minutes.</p>
     <p><b>What a partial answer still earns:</b> the results of (i) and (ii) are printed in the question, so a student who cannot prove (ii) can still use its result in (iii) and (iv): parts (i), (iii) and (iv) are worth 15 of the 20 marks without a proof of (ii) ({see:step-approach-unseen#3}). Part (i) in full and the cancelling in (ii), with no single fraction at the end, is worth 6 marks.</p>
-    <p><b>What the question tests:</b> whether you see that one identity, used once, does three jobs. The numbers are friendly so that the cancelling is the whole question. In a real paper the term is often given without part (i), and finding the split is the hard step: the habit of asking &ldquo;what difference is this term?&rdquo; is what the question trains.</p>
+    <p><b>What the question tests:</b> whether you see that one identity, used once, does three jobs. The cancelling is the heart of the question, and the friendly first term {m:frac(1, 3)} keeps the arithmetic short. The threshold in (iii) is set so that the obvious estimate is one short: the marks go to the student who tests the boundary instead of trusting a rounded root.</p>
   </div>
 </div>
 
@@ -138,7 +138,7 @@
     <li>For the second integral, take a factor out of the bracket: {m:pi-2x=2(frac(pi, 2)-x)}. Then cube.</li>
   </ol>
   <div class="solution">
-    <p><b>Habit:</b> the {term:reflection-substitution} {m:u=a-x} keeps the limits and swaps {m:sin} for {m:cos} ({see:step-integration-tricks#2}); the &ldquo;hence&rdquo; then turns a new integral into one already found ({see:step-approach-structure#2}).</p>
+    <p><b>Habit:</b> the {term:reflection-substitution} {m:u=a-x} keeps the limits, and here, with {m:a=frac(pi, 2)}, it swaps {m:sin} for {m:cos} ({see:step-integration-tricks#2}); the &ldquo;hence&rdquo; then turns a new integral into one already found ({see:step-approach-structure#2}).</p>
     <p><b>Model answer.</b> Let {m:u=frac(pi, 2)-x}. Then {m:x=frac(pi, 2)-u} and {m:d x=-d u}; when {m:x=0}, {m:u=frac(pi, 2)}, and when {m:x=frac(pi, 2)}, {m:u=0}. Also {m:sin x=sin(frac(pi, 2)-u)=cos u}. So</p>
     <p>{m:int(0, frac(pi, 2)) (frac(pi, 2)-x)^n sin x d x=int(frac(pi, 2), 0) u^n cos u (-d u)=int(0, frac(pi, 2)) u^n cos u d u=I_n},</p>
     <p>since the minus sign reverses the limits, and the letter {m:u} is only a label.</p>
@@ -192,13 +192,14 @@
     <li>Match {m:x^3-2x^2+3x-5} with {m:x^3-ax^2+bx-c}: what are {m:a}, {m:b} and {m:c}? Watch the signs. See {see:step-polynomial-roots#3}.</li>
     <li>{m:alpha^4+beta^4+gamma^4} is the sum of the squares of the roots of the new equation. Use part (i) again, on the new equation.</li>
     <li>What is {m:alpha^2+beta^2+gamma^2} here? Can three real numbers have squares that add to that?</li>
+    <li>How many of the roots of a cubic with real coefficients can be non-real?</li>
   </ol>
   <div class="solution">
     <p><b>Habit:</b> use the general result on a case, and read its signs carefully ({see:step-polynomial-roots#3}).</p>
     <p><b>Model answer.</b> Here {m:a=2}, {m:b=3} and {m:c=5}. So {m:a^2-2b=4-6=-2}, {m:b^2-2ac=9-20=-11} and {m:c^2=25}. By part (ii), the equation with roots {m:alpha^2}, {m:beta^2} and {m:gamma^2} is {m:x^3+2x^2-11x-25=0}.</p>
     <p>This new equation has the form {m:x^3-Ax^2+Bx-C=0} with {m:A=-2}, {m:B=-11} and {m:C=25}. By part (i) applied to it, the sum of the squares of its roots is {m:alpha^4+beta^4+gamma^4=A^2-2B=4+22=26}.</p>
     <p>Also {m:alpha^2+beta^2+gamma^2=-2}, which is negative. The square of a real number is never negative, so the three roots are not all real. A cubic with real coefficients has three roots, and its non-real roots come in conjugate pairs, so exactly two are non-real and exactly one is real.</p>
-    <ul class="markscheme"><li><b>B1</b> for {m:a=2}, {m:b=3} and {m:c=5}</li><li><b>A1</b> for {m:x^3+2x^2-11x-25=0}</li><li><b>M1</b> for applying part (i) to the new equation</li><li><b>A1</b> for {m:alpha^4+beta^4+gamma^4=26}</li><li><b>C1</b> for the reason: the squares add to {m:-2}, so not all roots are real, and non-real roots come in conjugate pairs, so exactly one is real</li></ul>
+    <ul class="markscheme"><li><b>M1</b> for using part (ii) with {m:a=2}, {m:b=3} and {m:c=5}</li><li><b>A1</b> for {m:x^3+2x^2-11x-25=0}</li><li><b>M1</b> for applying part (i) to the new equation</li><li><b>A1</b> for {m:alpha^4+beta^4+gamma^4=26}</li><li><b>C1</b> for the reason: the squares add to {m:-2}, so not all roots are real, and non-real roots come in conjugate pairs, so exactly one is real</li></ul>
     <p><b>The trap:</b> taking {m:a=-2} because the equation shows {m:-2x^2}; the form {m:x^3-ax^2+bx-c} already has the minus signs in it. The other is stopping at &ldquo;not all real&rdquo;: the question asks for exactly one, and that needs the conjugate pairs.</p>
   </div>
 </div>
@@ -208,6 +209,7 @@
     <li>By part (i), {m:a^2>=3b} says {m:alpha^2+beta^2+gamma^2>=alpha beta+beta gamma+gamma alpha}. Write the difference as half a sum of three squares. See {see:step-inequalities-amgm#2}.</li>
     <li>Expand {m:(alpha-beta)^2+(beta-gamma)^2+(gamma-alpha)^2}. When is it 0?</li>
     <li>For the family: what are {m:a} and {m:b}? Does {m:k} appear in the test at all? The test in part (iii) does not help here; why not?</li>
+    <li>How many of the roots of a cubic with real coefficients can be non-real?</li>
   </ol>
   <div class="solution">
     <p><b>Habit:</b> the square trick: write the difference as a sum of squares, then say when the {term:equality-case} happens ({see:step-inequalities-amgm#2}).</p>
@@ -218,7 +220,7 @@
     <ul class="markscheme"><li><b>M1</b> for writing the difference as a sum of three squares (or another valid route)</li><li><b>A1</b> for the identity with {m:2(alpha^2+beta^2+gamma^2)-2(alpha beta+beta gamma+gamma alpha)}</li><li><b>A1</b> for {m:a^2>=3b}, using part (i)</li><li><b>B1</b> for the equality case {m:alpha=beta=gamma}</li><li><b>M1</b> for {m:a=6}, {m:b=13} and {m:36<39}</li><li><b>C1</b> for the conclusion: by the contrapositive the roots are not all real, for every {m:k}, and conjugate pairs leave exactly one real root</li></ul>
     <p><b>The trap:</b> trying the test from part (iii) on the family. There {m:a^2-2b=36-26=10}, which is positive, so the sum of the squares tells you nothing; the sharper test {m:a^2>=3b} is what settles it. Another route, showing the cubic is always increasing because its derivative {m:3x^2-12x+13} has a negative discriminant, is correct mathematics, but &ldquo;hence&rdquo; asks for this result, and on a real paper that route may not earn the marks.</p>
     <p><b>The whole question.</b> Marks: (i) 5, (ii) 4, (iii) 5, (iv) 6, a total of 20. A {term:time-budget} of 30 minutes is about 7, 5, 8 and 10 minutes.</p>
-    <p><b>What a partial answer still earns:</b> every result in (i) and (ii) is printed, so a student stuck on (i) can still do (iii) for 5 marks and most of (iv). The square trick in the first half of (iv) needs only the printed result of (i). A student who does (iii) and (iv) alone, using the printed results, can earn 11 ({see:step-approach-unseen#3}).</p>
+    <p><b>What a partial answer still earns:</b> every result in (i) and (ii) is printed, so a student stuck on (i) can still do (iii) for 5 marks and all of (iv). The square trick in the first half of (iv) needs only the printed result of (i). A student who does (iii) and (iv) alone, using the printed results, can earn 11 ({see:step-approach-unseen#3}).</p>
     <p><b>What the question tests:</b> whether you can work with the roots without ever finding them. The cubic in (iii) has one ugly real root, and the question is built so that you never need it. The step from (iii) to (iv), from a test that sometimes works to one that always does, is the kind of turn a real paper takes in its last part.</p>
   </div>
 </div>
@@ -236,7 +238,7 @@
     <p><b>Habit:</b> for a second-order rule, try a power ({see:step-recurrences#3}), then check the formula against the first few terms ({see:step-recurrences#1}).</p>
     <p><b>The way in:</b> read the parts first ({see:step-approach-structure#2}). (i) gives a formula; (ii) gives one neat fact that follows from it; (iii) moves to the ratios of terms, and (iv) uses (ii) and (iii) together. The fact in (ii) is the key to the whole question.</p>
     <p><b>Model answer.</b> Put {m:u_n=lambda^n} into the rule: {m:lambda^(n+2)=lambda^(n+1)+2lambda^n}. Dividing by {m:lambda^n} (with {m:lambda!=0}) gives {m:lambda^2=lambda+2}, that is, {m:(lambda-2)(lambda+1)=0}, so {m:lambda=2} or {m:lambda=-1}. Both {m:2^n} and {m:(-1)^n} obey the rule, and so does every mix {m:u_n=A*2^n+B(-1)^n}, because the rule is linear.</p>
-    <p>From {m:u_0=0}: {m:A+B=0}. From {m:u_1=1}: {m:2A-B=1}. Adding, {m:3A=1}, so {m:A=frac(1, 3)} and {m:B=-frac(1, 3)}. Therefore {m:u_n=frac(2^n-(-1)^n, 3)}.</p>
+    <p>From {m:u_0=0}: {m:A+B=0}. From {m:u_1=1}: {m:2A-B=1}. Adding, {m:3A=1}, so {m:A=frac(1, 3)} and {m:B=-frac(1, 3)}. Therefore {m:u_n=frac(2^n-(-1)^n, 3)}. This formula is the only one: the rule and the first two terms fix every term, and the formula obeys the rule and matches {m:u_0} and {m:u_1}, so it gives every term.</p>
     <p>Check: the rule gives {m:u_2=1+0=1} and {m:u_3=1+2=3}; the formula gives {m:frac(4-1, 3)=1} and {m:frac(8+1, 3)=3}. They agree.</p>
     <ul class="markscheme"><li><b>M1</b> for the auxiliary equation {m:lambda^2=lambda+2}</li><li><b>A1</b> for {m:lambda=2} and {m:lambda=-1}</li><li><b>M1</b> for the general form with two constants, and using {m:u_0} and {m:u_1} to find them</li><li><b>A1</b> for {m:u_n=frac(2^n-(-1)^n, 3)}</li></ul>
     <p><b>The trap:</b> the roots with the wrong signs, {m:lambda=-2} and {m:lambda=1}, from writing the auxiliary equation as {m:lambda^2+lambda-2=0}. That route gives {m:u_n=frac(1-(-2)^n, 3)}, and the check catches it at once: it gives {m:u_2=-1}, but the rule gives {m:u_2=1}.</p>

@@ -119,6 +119,22 @@ export function questionGroupsOfPaper(html) {
   });
 }
 
+// A part of a long question starts its text with its label: <p class="qtext"><b>(ii)</b> ...
+const PART_LABEL = /<div class="q"([^>]*)>\s*<p class="qtext"><b>\(([ivx]+)\)<\/b>/;
+
+/**
+ * On a paper with "choose", give every part its question number and label (data-question="2" data-part="2(ii)"), so
+ * the page numbers the parts by question (public/js/book.mjs, public/js/beyond-paper.mjs) instead of 1 to 16.
+ */
+export function labelParts(html) {
+  let question = 0;
+  return html.split(/(?=<h3[\s>])/).map((chunk) => {
+    if (!chunk.startsWith('<h3')) return chunk;
+    question += 1;
+    return chunk.replace(new RegExp(PART_LABEL.source, 'g'), (whole, attrs, label) => whole.replace(`<div class="q"${attrs}>`, `<div class="q"${attrs} data-question="${question}" data-part="${question}(${label})">`));
+  }).join('');
+}
+
 /** Each question of a paper source: its opening tag's attributes and its whole block. */
 export function questionsOfPaper(html) {
   return html.split(/(?=<div class="q"[\s>])/).filter((part) => part.startsWith('<div class="q"')).map((block) => {
@@ -165,6 +181,8 @@ export function paperFaults(source, paper) {
     const groups = questionGroupsOfPaper(source);
     if (/<div class="q"[\s>]/.test(source.split(/<h3[\s>]/)[0])) faults.push('has a part before the first question heading (h3)');
     if (groups.length !== paper.choose.from) faults.push(`has ${groups.length} question headings (h3), but choose.from is ${paper.choose.from}`);
+    const unlabelled = questions.findIndex((q) => !PART_LABEL.test(q.block));
+    if (unlabelled >= 0) faults.push(`part ${unlabelled + 1} must start its text with its label, such as <b>(i)</b>`);
     for (const group of groups) {
       if (group.parts === 0) faults.push(`"${group.heading}" has no parts`);
       else if (group.stated !== group.marks) faults.push(`"${group.heading}" must say "(${group.marks} marks)", the total of its parts`);
@@ -262,7 +280,7 @@ export function renderPaperPage(paper, body, { kinds, styles, titleOf }) {
     ? `\n    <div class="paper-check" data-paper-check>\n      <h3>Finished?</h3>\n      <p>When you have answered every question you can, check your paper to see your score, the answers and the worked solutions.</p>\n    </div>`
     : '';
   const progress = paper.kind === 'guided' ? '\n      <p class="progress-line" data-topic-progress aria-live="polite"></p>' : '';
-  return `<main class="book strand-${strand} paper-page" data-book-page="paper" data-topic="paper-${paper.id}" data-paper-id="${paper.id}" data-paper-kind="${paper.kind}" data-paper-style="${paper.style}" data-paper-minutes="${paper.minutes}">
+  return `<main class="book strand-${strand} paper-page" data-book-page="paper" data-topic="paper-${paper.id}" data-paper-id="${paper.id}" data-paper-kind="${paper.kind}" data-paper-style="${paper.style}" data-paper-minutes="${paper.minutes}"${paper.choose ? ` data-paper-answer="${paper.choose.answer}" data-paper-from="${paper.choose.from}"` : ''}>
 <section class="hero book-hero">
   <div class="wrap" style="grid-template-columns:1fr;">
     <div>
@@ -357,6 +375,7 @@ export async function buildBeyondPapers({ root, papers, kinds, styles, topics, p
 
     const slug = `courses/beyond/papers/${paper.id}`;
     let body = letterOptions(addQuestionIds(source, `paper-${paper.id}`));
+    if (paper.choose) body = labelParts(body);
     body = expandSee(body, pages);
     let content = renderPaperPage(paper, body, { kinds, styles, titleOf });
     content = addHeadingIds(content);

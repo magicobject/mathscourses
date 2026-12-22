@@ -89,6 +89,8 @@ Write it as the course's own "From drill to exam" questions are written: an `<h3
 </div>
 ```
 
+Every part must start its text with its label (`<b>(i)</b>`; the build checks it). The build gives each part `data-question` and `data-part` ("2(i)"), so the page shows the question's number beside each part instead of numbering the parts 1 to 16, the exam-conditions summary names a part "2(i)", and the guided progress line counts parts and says how many questions are needed (`public/js/book.mjs`, `public/js/beyond-paper.mjs`).
+
 The intro paragraph gives nothing away (no plan, no answer). The first part's solution adds **The way in** (what each part gives the next); the last part's solution adds **The whole question** (the marks of each part, adding to the total, and the time budget), **What a partial answer still earns** and **What the question tests**. Only `show` parts are allowed on a long paper, so each part is marked by the student against its mark scheme; a typed answer box is not used there.
 
 ### The ladder (guided papers only; forbidden on exam-conditions papers)

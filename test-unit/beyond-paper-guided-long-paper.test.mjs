@@ -7,7 +7,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { PAPERS } from '../src/book/beyond/papers.mjs';
 import { questionGroupsOfPaper } from '../scripts/beyond-papers.mjs';
-import { paperQuestions, paperSource, questionWith, plain } from './support/beyond-papers.mjs';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { paperQuestions, paperSource, questionWith, plain, ROOT } from './support/beyond-papers.mjs';
 
 const ID = 'guided-long-paper';
 const paper = PAPERS.find((p) => p.id === ID);
@@ -108,57 +110,71 @@ test('every whole-question summary states its part marks, and they are the marks
 
 // ---------- question 1: a sum that cancels ----------
 
-test('Q1 (i): 1/(r(r+1)) - 1/((r+1)(r+2)) = 2/(r(r+1)(r+2)) for r = 1 to 200', () => {
-  for (const r of range(1, 200).map(BigInt)) assert.ok(eq(sub(frac(1n, r * (r + 1n)), frac(1n, (r + 1n) * (r + 2n))), frac(2n, r * (r + 1n) * (r + 2n))));
-  assert.ok(eq(sub(frac(1, 2), frac(1, 6)), frac(1, 3)), 'the check at r = 1 in "The way in"');
+test('Q1 (i): 1/((2r-1)(2r+1)) - 1/((2r+1)(2r+3)) = 4/((2r-1)(2r+1)(2r+3)) for r = 1 to 200', () => {
+  const D = (r) => (2n * r - 1n) * (2n * r + 1n) * (2n * r + 3n);
+  for (const r of range(1, 200).map(BigInt)) assert.ok(eq(sub(frac(1n, (2n * r - 1n) * (2n * r + 1n)), frac(1n, (2n * r + 1n) * (2n * r + 3n))), frac(4n, D(r))));
+  assert.ok(eq(sub(frac(1, 3), frac(1, 15)), frac(4, 15)), 'the check at r = 1 in "The way in"');
+  assert.ok(eq(frac(4, 1 * 3 * 5), frac(4, 15)));
 });
 
-const S = (n) => sumTo(n, (r) => frac(1n, r * (r + 1n) * (r + 2n)));
-const T = (n) => sumTo(n, (r) => frac(r + 3n, r * (r + 1n) * (r + 2n)));
+const D = (r) => (2n * r - 1n) * (2n * r + 1n) * (2n * r + 3n);
+const S = (n) => sumTo(n, (r) => frac(1n, D(r)));
+const T = (n) => sumTo(n, (r) => frac(2n * r + 5n, D(r)));
 
-test('Q1 (ii): S_n, added term by term, is 1/4 - 1/(2(n+1)(n+2)) = n(n+3)/(4(n+1)(n+2)) for n = 1 to 60', () => {
-  assert.match(questionWith(questions, 'as a single fraction').text, /S_n=frac\(1, 4\)-frac\(1, 2\(n\+1\)\(n\+2\)\)/);
-  for (const k of range(1, 60)) {
+test('Q1 (ii): S_n, added term by term, is 1/12 - 1/(4(2n+1)(2n+3)) = n(n+2)/(3(2n+1)(2n+3)) for n = 1 to 80', () => {
+  assert.match(questionWith(questions, 'as a single fraction').text, /S_n=frac\(1, 12\)-frac\(1, 4\(2n\+1\)\(2n\+3\)\)/);
+  for (const k of range(1, 80)) {
     const n = BigInt(k);
-    assert.ok(eq(S(k), sub(frac(1, 4), frac(1n, 2n * (n + 1n) * (n + 2n)))));
-    assert.ok(eq(S(k), frac(n * (n + 3n), 4n * (n + 1n) * (n + 2n))));
+    assert.ok(eq(S(k), sub(frac(1, 12), frac(1n, 4n * (2n * n + 1n) * (2n * n + 3n)))));
+    assert.ok(eq(S(k), frac(n * (n + 2n), 3n * (2n * n + 1n) * (2n * n + 3n))));
+    assert.equal((2n * n + 1n) * (2n * n + 3n) - 3n, 4n * n * n + 8n * n, 'the numerator over 12(2n+1)(2n+3)');
   }
-  assert.ok(eq(S(1), frac(1, 6)));
-  // The slip named in the trap: without the half, n = 1 gives 1/3.
-  assert.ok(eq(sub(frac(1, 2), frac(1, 6)), frac(1, 3)));
+  assert.ok(eq(S(1), frac(1, 15)));
+  assert.ok(eq(frac(1 * 3, 3 * 3 * 5), frac(1, 15)));
+  // The slip named in the trap: without the quarter, n = 1 gives 4/15.
+  assert.ok(eq(sub(frac(1, 3), frac(1, 15)), frac(4, 15)));
 });
 
-test('Q1 (iii): the limit is 1/4, and the least n with 1/4 - S_n < 1/1000 is 21 (searched with exact sums); the slips give 20 and 31', () => {
-  close(Number(S(3000).n) / Number(S(3000).d), 0.25, 1e-7);
-  const least = range(1, 200).find((n) => less(sub(frac(1, 4), S(n)), frac(1, 1000)));
-  assert.equal(least, 21);
-  assert.equal(21 * 22, 462);
-  assert.equal(22 * 23, 506);
-  assert.ok(!less(sub(frac(1, 4), S(20)), frac(1, 1000)));
-  // Slips: the 2 dropped, (n+1)(n+2) > 1000, gives 31; the root of n^2 + 3n - 498 = 0 (about 20.9) rounded down gives 20.
-  assert.equal(range(1, 100).find((n) => (n + 1) * (n + 2) > 1000), 31);
-  const root = (-3 + Math.sqrt(9 + 4 * 498)) / 2;
-  assert.ok(root > 20.8 && root < 20.9);
-  assert.equal(Math.floor(root), 20);
-  assert.equal(range(1, 100).find((n) => n * n + 3 * n - 498 > 0), 21);
+test('Q1 (iii): the limit is 1/12, and the least n with 1/12 - S_n < 1/10000 is 25 (searched with exact sums); the slips give 24 and 50', () => {
+  close(Number(S(3000).n) / Number(S(3000).d), 1 / 12, 1e-7);
+  const least = range(1, 200).find((n) => less(sub(frac(1, 12), S(n)), frac(1, 10000)));
+  assert.equal(least, 25);
+  assert.equal(49 * 51, 2499);
+  assert.equal(51 * 53, 2703);
+  assert.ok(!less(sub(frac(1, 12), S(24)), frac(1, 10000)), 'n = 24 misses');
+  // Slips: the 4 dropped, (2n+1)(2n+3) > 10000, gives 50; the root of 4n^2 + 8n - 2497 = 0 (about 24.005) rounded down gives 24.
+  assert.equal(range(1, 200).find((n) => (2 * n + 1) * (2 * n + 3) > 10000), 50);
+  const root = (-8 + Math.sqrt(64 + 16 * 2497)) / 8;
+  assert.ok(root > 24.004 && root < 24.006);
+  assert.equal(Math.floor(root), 24);
+  assert.equal(range(1, 200).find((n) => 4 * n * n + 8 * n - 2497 > 0), 25);
   const finalLine = /<ul class="markscheme">([\s\S]*?)<\/ul>/.exec(questionWith(questions, 'within').solution)[1].split('<li>').at(-1);
-  assert.match(finalLine, /n=21/);
+  assert.match(finalLine, /n=25/);
 });
 
-test('Q1 (iv): T_n, added term by term, is 5/4 - (2n+5)/(2(n+1)(n+2)); the split and the partial fractions are right; the limit is 5/4', () => {
-  for (const k of range(1, 60)) {
+test('Q1 (iv): T_n, added term by term, is 2/3 - (n+2)/((2n+1)(2n+3)); the split and the partial fractions are right; the limit is 2/3', () => {
+  for (const k of range(1, 80)) {
     const n = BigInt(k);
-    assert.ok(eq(T(k), sub(frac(5, 4), frac(2n * n + 5n, 2n * (n + 1n) * (n + 2n)))));
-    assert.ok(eq(sumTo(k, (r) => frac(1n, (r + 1n) * (r + 2n))), sub(frac(1, 2), frac(1n, n + 2n))), 'U_n = 1/2 - 1/(n+2)');
+    assert.ok(eq(T(k), sub(frac(2, 3), frac(n + 2n, (2n * n + 1n) * (2n * n + 3n)))));
+    assert.ok(eq(sumTo(k, (r) => frac(1n, (2n * r + 1n) * (2n * r + 3n))), sub(frac(1, 6), frac(1n, 2n * (2n * n + 3n)))), 'U_n = 1/6 - 1/(2(2n+3))');
+    assert.ok(eq(mul(frac(6), S(k)), sub(frac(1, 2), frac(3n, 2n * (2n * n + 1n) * (2n * n + 3n)))), '6 S_n');
   }
-  assert.ok(eq(T(1), frac(2, 3)));
-  assert.ok(eq(sub(frac(5, 4), frac(7, 12)), frac(2, 3)));
+  assert.ok(eq(T(1), frac(7, 15)));
+  assert.ok(eq(sub(frac(2, 3), frac(3, 15)), frac(7, 15)));
+  assert.ok(eq(sumTo(1, (r) => frac(1n, (2n * r + 1n) * (2n * r + 3n))), frac(1, 15)), 'U_1 = 1/15, the check in the trap');
   for (const r of range(1, 100).map(BigInt)) {
-    const term = frac(r + 3n, r * (r + 1n) * (r + 2n));
-    assert.ok(eq(term, add(frac(1n, (r + 1n) * (r + 2n)), frac(3n, r * (r + 1n) * (r + 2n)))));
-    assert.ok(eq(term, add(sub(frac(3n, 2n * r), frac(2n, r + 1n)), frac(1n, 2n * (r + 2n)))), 'the partial fractions in the trap');
+    const term = frac(2n * r + 5n, D(r));
+    assert.ok(eq(term, add(frac(1n, (2n * r + 1n) * (2n * r + 3n)), frac(6n, D(r)))));
+    assert.ok(eq(term, add(sub(frac(3n, 4n * (2n * r - 1n)), frac(1n, 2n * r + 1n)), frac(1n, 4n * (2n * r + 3n)))), 'the partial fractions in the trap');
   }
-  close(Number(T(3000).n) / Number(T(3000).d), 1.25, 1e-3);
+  close(Number(T(3000).n) / Number(T(3000).d), 2 / 3, 1e-3);
+});
+
+test('Q1 is not the course\'s own sum: the new term appears on none of the pages that teach it', () => {
+  for (const page of ['beyond/step-sums-telescoping', 'beyond/step-approach-structure', 'further-pure/method-of-differences']) {
+    const html = readFileSync(join(ROOT, 'src', 'pages', 'courses', `${page}.html`), 'utf8').replace(/\s/g, '');
+    for (const data of ['(2r-1)(2r+1)(2r+3)', '(2n+1)(2n+3)', '2r+5']) assert.ok(!html.includes(data), `${page} has ${data}`);
+  }
 });
 
 // ---------- question 2: an integral that reduces ----------
