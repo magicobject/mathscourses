@@ -212,6 +212,10 @@ test('question 5: the least speed to (40, 30) with g = 10 is 20 sqrt 2 at tan th
   close(uy * time - (g * time * time) / 2, b);
   close(Math.hypot(ux, uy - g * time), 10 * Math.sqrt(2));
   close(ux, 4 * Math.sqrt(10));
+  // The whole-speed route the scheme also accepts, and the two slips it names (vertical speed alone; components added).
+  close(Math.sqrt(800 - 2 * g * b), 10 * Math.sqrt(2));
+  close(Math.abs(uy - g * time), 2 * Math.sqrt(10));
+  assert.ok(Math.abs(ux + Math.abs(uy - g * time) - 10 * Math.sqrt(2)) > 1);
   close(uy, 8 * Math.sqrt(10));
   assert.match(lastSchemeLine(q), /\{m:10sqrt\(2\)\}/);
 });
@@ -236,6 +240,8 @@ test('question 6: Ann wins with 3/8; the general formula; no fair choice for Bob
   // (iv)
   const pA = div(frac(1, 6), sub(frac(1), mul(frac(5, 6), frac(4, 6))));
   assert.equal(str(pA), '3/8');
+  // The equation route the scheme also accepts: P = 1/6 + (5/9)P.
+  assert.ok(same(pA, add(frac(1, 6), mul(frac(5, 9), pA))));
   assert.equal(str(div(frac(1, 6), pA)), '4/9');
   // (v) list every way the match can go, first to two wins.
   let match = frac(0);
