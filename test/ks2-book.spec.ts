@@ -513,7 +513,7 @@ test('a second go after seeing the worked answer is never praised as a first go'
 
 // Owner's request, 16 Dec 2026: every KS2 clue ladder ends with "Explain it to the duck" (public/js/book.mjs). The written
 // clues are all kept before it, and it replaces the "think it through" and "show a friend" steps the other books have.
-test('the last clue on a KS2 question is "Explain it to the duck", after every written clue', async ({ page }) => {
+test('the last clue on a KS2 question is "Talk it through" (with the duck), after every written clue', async ({ page }) => {
   await page.goto('/courses/ks2/y6-equations.html');
   const q = page.locator('.q', { hasText: 'How many pairs have 3x + 2y = 26?' });
   const help = q.locator('.btn-stuck');
@@ -528,9 +528,11 @@ test('the last clue on a KS2 question is "Explain it to the duck", after every w
   const duck = rungs.nth(3);
   await expect(duck).toHaveClass(/duck-rung/);
   await expect(duck.locator('.sr-only').first()).toHaveText('Clue D: ');
-  await expect(duck.locator('.duck-title')).toContainText('Explain it to the duck');
-  await expect(duck).toContainText('out loud to a rubber duck');
-  await expect(duck).toContainText('a grown-up or another student');
+  await expect(duck.locator('.duck-title')).toContainText('Talk it through');
+  await expect(duck).toContainText('Tell the duck');
+  await expect(duck).toContainText('a grown-up, a brother or sister, or a friend');
+  await expect(duck).toContainText('What could I try first?');
+  await expect(duck.locator('textarea')).toHaveCount(0); // KS2 is spoken only (owner, 22 Dec 2026)
   const icon = duck.locator('svg.duck-icon');
   await expect(icon).toBeVisible();
   await expect(icon).toHaveAttribute('aria-hidden', 'true');

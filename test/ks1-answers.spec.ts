@@ -156,3 +156,12 @@ test('/courses/ks1/answers-preview.html: is noindex, is not in the sitemap and m
   expect(sitemap).not.toContain('answers-preview');
   await page.evaluate(() => localStorage.clear());
 });
+
+// Owner's decisions, 22 Dec 2026: at KS1 the duck clue is spoken only (no typing), with two short prompts.
+test('/courses/ks1/answers-preview.html: the duck clue shows the duck and two spoken prompts, with nothing to type', async ({ page }) => {
+  await page.goto(PAGE);
+  const duckClue = page.locator('.ks1-duck-clue').first();
+  await expect(duckClue.locator('svg.ks1-duck')).toHaveCount(1);
+  await expect(duckClue.locator('.ks1-duck-words p')).toHaveText(['Say what you know.', 'Or tell a friend.'].map((line) => line));
+  await expect(duckClue.locator('textarea, input')).toHaveCount(0);
+});
