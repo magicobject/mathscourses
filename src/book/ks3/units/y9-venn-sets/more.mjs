@@ -1,13 +1,13 @@
 // "I want to know more" panel for Venn diagrams and sets (docs/extension-plan.md). Optional; nothing here is needed to pass the unit.
 export const MORE = {
   deeper: `<p>The sets in this unit were short enough to list. Some sets cannot be listed, because they never end. The even numbers 2, 4, 6, ... form a set with infinitely many elements, so a list can only show the start and then say that it carries on. A Venn diagram can still describe such a set with a rule.</p>
-<p>A set can also have no elements at all. It is called the empty set. For example, the set of even prime numbers greater than 2 is empty. The overlap of two circles can be empty too, when nothing belongs to both. Two events like that are the mutually exclusive events from the unit on combined events, and their circles do not touch.</p>`,
+<p>A set can also have no elements at all. It is called the empty set. For example, the set of even prime numbers greater than 2 is empty. The overlap of two circles can be empty too, when nothing belongs to both. Two events like that are the mutually exclusive events from the later unit on combined events, and their circles do not touch.</p>`,
   gcse: [
     { id: 'conditional-probability', why: 'you will use Venn diagrams and two-way tables to find the probability of one event when you already know that another one has happened.' },
   ],
   subjects: [
     { subject: 'Computing', note: 'A search for &quot;cats AND dogs&quot; keeps only results in both circles. A search for &quot;cats OR dogs&quot; keeps results in either circle, and &quot;NOT&quot; takes a circle away.' },
-    { subject: 'Biology', note: 'Sorting animals gives overlapping groups. Birds both fly and lay eggs, bats fly but do not lay eggs, a platypus lays eggs but does not fly, and a dog does neither.' },
+    { subject: 'Biology', note: 'Sorting animals gives overlapping groups. A robin both flies and lays eggs, bats fly but do not lay eggs, a platypus lays eggs but does not fly, and a dog does neither.' },
     { subject: 'Health and statistics', note: 'Studies sort people into overlapping groups, such as those who exercise and those who sleep well. A two-way table or Venn diagram shows how many belong to each group.' },
   ],
   puzzle: {
