@@ -150,7 +150,7 @@ export function renderRoutePapersLine(routeId) {
 /** The practice-paper list, grouped by who each paper suits. Renders nothing while PRACTICE_PAPERS is empty. */
 export function renderPracticePapers(papers = PRACTICE_PAPERS) {
   if (papers.length === 0) return '';
-  const renderNeeds = (needs) => `<details><summary>Finish first: ${needs.length} topics</summary><ul>${needs.map((need) => `<li><a href="${need.href}">${need.title}</a></li>`).join('')}</ul></details>`;
+  const renderNeeds = (needs) => `<details><summary>Finish first: ${needs.length} topic${needs.length === 1 ? '' : 's'}</summary><ul>${needs.map((need) => `<li><a href="${need.href}">${need.title}</a></li>`).join('')}</ul></details>`;
   const renderGroup = (group) => {
     const items = group.papers.map((p) => `<li><a href="${p.href}">${p.title}</a>. ${p.note}${renderNeeds(p.needs)}</li>`).join('\n        ');
     return `<h3>${group.name}</h3>\n      <ul class="route-papers">\n        ${items}\n      </ul>`;

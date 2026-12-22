@@ -144,6 +144,7 @@ test('the practice-paper list is read from the papers registry, renders nothing 
   const html = renderPracticePapers([{ title: 'Sample paper 1', href: 'paper-1.html', note: 'With hints.', hinted: true, audience: 'tmua', needs: [{ title: 'A topic', href: 'a-topic.html' }] }]);
   assert.match(html, /<h2 id="practice-papers">Practice papers<\/h2>/);
   assert.match(html, /<a href="paper-1\.html">Sample paper 1<\/a>/);
+  assert.match(html, /Finish first: 1 topic</);
 });
 
 // ---------- the arithmetic of the two illustrations on the route page ----------

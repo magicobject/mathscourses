@@ -118,7 +118,7 @@ Each solution is written for a student who got it wrong, and in this order:
 
 ### The end of the paper, and the mark codes
 
-After the last question, every source ends with the "What to do next" box (`<div class="key paper-next">`): read the linked pages again, try the partner paper (linked by its registry title), then do a real past paper. It has no heading, because an `<h3>` would count as a question. A long paper also explains its mark codes above the first mark scheme. `test-unit/beyond-paper-signposting.test.mjs` checks both. The two lists of papers and the line on each route are grouped by who a paper suits, worked out from its `parts` (`audienceOfPaper` in `src/book/beyond/route.mjs`).
+After the last question, every source ends with the "What to do next" box (`<div class="key paper-next">`): read the linked pages again, try the partner paper (linked by its registry title), then do a real past paper. It has no heading, because an `<h3>` would count as a question. A long paper also explains its mark codes before the first question (a student may skip question 1). `test-unit/beyond-paper-signposting.test.mjs` checks both. The two lists of papers and the line on each route are grouped by who a paper suits, worked out from its `parts` (`audienceOfPaper` in `src/book/beyond/route.mjs`).
 
 ## 4. Kind by kind: what the build and the tests enforce
 

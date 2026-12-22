@@ -37,10 +37,10 @@ test('each route says near its start which papers to take, in order, and links t
   assert.match(readSource('index.html'), /id="start-here"[^]*?<div class="key">\s*<p>[^<]*<a href="#practice-papers">/);
 });
 
-test('each long paper explains the mark codes above its first mark scheme, with a link to the page that defines them', () => {
+test('each long paper explains the mark codes before its first question, which a student may skip, with a link to the page that defines them', () => {
   for (const paper of PAPERS.filter((p) => p.style === 'long')) {
-    const beforeFirstScheme = paperSource(paper.id).split('<ul class="markscheme">')[0];
-    assert.match(beforeFirstScheme, /<b>The mark codes:<\/b> M is a mark for a correct method, and A is a mark for an accurate value[^\n]*\{see:step-writing-answers#1\}/, paper.id);
+    const intro = paperSource(paper.id).split(/<h3[\s>]|<div class="q"/)[0];
+    assert.match(intro, /<b>The mark codes:<\/b> M is a mark for a correct method, and A is a mark for an accurate value[^\n]*\{see:step-writing-answers#1\}/, paper.id);
   }
 });
 
