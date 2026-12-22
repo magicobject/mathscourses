@@ -2,7 +2,7 @@
 export const MORE = {
   deeper: `<p>The {term:prime-number|primes} never run out. However big a prime you find, there is a bigger one. Mathematicians have known this for a very long time.</p>
 <p>Primes that are two apart, such as 11 and 13, or 17 and 19, are called twin primes. Nobody has yet shown whether twin primes go on for ever.</p>
-<p>The number 1 is not prime. If it were, 6 could be written as 2 &times; 3, and also as 1 &times; 2 &times; 3, and also as 1 &times; 1 &times; 2 &times; 3. Leaving 1 out keeps one clear way to break each number into primes. You will see that in the next unit.</p>`,
+<p>The number 1 is not prime. If it were, 6 could be written as 2 &times; 3, and also as 1 &times; 2 &times; 3, and also as 1 &times; 1 &times; 2 &times; 3. Leaving 1 out keeps one clear way to break each number into primes. You will see that in Prime factorisation.</p>`,
   next: {
     'y7-prime-factors': `every whole number above 1 breaks into primes in one way.`,
     'y7-fractions-equiv': `the highest common factor helps you reach the simplest form of a fraction.`,

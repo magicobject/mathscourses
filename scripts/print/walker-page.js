@@ -12,7 +12,7 @@
   const note = (el, where) => unknown.push({ where, tag: tagOf(el), cls: el.className && typeof el.className === 'string' ? el.className : '', text: (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60) });
 
   // Screen-only parts that print CSS does not hide because they are built by script (and so are absent here), or only clipped.
-  const SKIP_CLASS = ['sr-only', 'sr', 'listen', 'btn', 'crumbs', 'progress-line', 'hero-actions', 'read-tools', 'toc', 'fast-route', 'print-route', 'to-top', 'next-up', 'eyebrow', 'q-help', 'q-form', 'g-tools', 'q-calc'];
+  const SKIP_CLASS = ['sr-only', 'sr', 'listen', 'btn', 'crumbs', 'progress-line', 'hero-actions', 'read-tools', 'toc', 'fast-route', 'print-route', 'to-top', 'next-up', 'big-idea-line', 'eyebrow', 'q-help', 'q-form', 'g-tools', 'q-calc'];
   const SKIP_TAG = new Set(['nav', 'button', 'noscript', 'script', 'style', 'template', 'select']);
   const TRANSPARENT_DIV = ['wrap', 'narrow', 'section-head', 'flip-grid', 'flip-side', 'qtable', 'qtable-wide', 'pairs', 'dq', 'grid'];
   const SECTION_KINDS = ['hero', 'ckw', 'flip-section', 'exam-section', 'section-alt', 'print-title', 'print-copyright', 'print-how'];

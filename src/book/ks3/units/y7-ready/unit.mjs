@@ -7,6 +7,6 @@ export const UNIT = {
   blurb: "Check you have the primary school essentials",
   needs: ["y6-ready-secondary"],
   leadsTo: ["place-value","four-operations"],
-  words: ["place-value","decimal","round","brackets","denominator","equivalent-fraction","percent","area","perimeter"],
+  words: ["place-value","decimal","round","brackets","numerator","denominator","equivalent-fraction","percent","area","perimeter"],
   flip: "Start with the answer and find what it came from: if a rectangle has an area of 40 square centimetres and one side of 8 cm, the other side is 40 divided by 8, which is 5 cm.",
 };

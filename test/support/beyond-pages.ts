@@ -46,7 +46,7 @@ export const BEYOND_TOPICS: BookPage[] = BEYOND_TOPIC_DATA
 // The sample practice papers (src/book/beyond/papers.mjs), read the same way. Each is an indexed page in the sitemap, so it
 // joins BEYOND_PAGES (the axe checks in accessibility.spec.ts and the title, heading and sitemap checks in beyond-book.spec.ts).
 const papersModuleUrl = pathToFileURL(join(__dirname, '../../src/book/beyond/papers.mjs')).href;
-export interface BeyondPaperData { id: string; title: string; kind: 'guided' | 'open'; style: 'mc' | 'long'; minutes: number; questions: number; parts: number[]; needs: string[]; summary: string; placeholder?: true }
+export interface BeyondPaperData { id: string; title: string; kind: 'guided' | 'open'; style: 'mc' | 'long'; minutes: number; questions: number; parts: number[]; needs: string[]; summary: string; placeholder?: true; choose?: { answer: number; from: number } }
 export const BEYOND_PAPER_DATA: BeyondPaperData[] = JSON.parse(execFileSync(
   process.execPath,
   ['--input-type=module', '-e', `import { PAPERS } from ${JSON.stringify(papersModuleUrl)}; console.log(JSON.stringify(PAPERS));`],

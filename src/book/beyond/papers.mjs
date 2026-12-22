@@ -24,6 +24,9 @@
 //   parts      the parts of the course it covers (PARTS in topics.mjs)
 //   needs      the topic pages to finish first (ids in topics.mjs, each with a live page)
 //   summary    one or two plain sentences for the hub and the page's description
+//   choose     (long papers only, optional) { answer, from }: the paper has `from` long questions, each an h3 heading
+//              "Question N: ... (M marks)" followed by its parts (one <div class="q"> each, so `questions` counts the
+//              parts), and the student answers any `answer` of them. The build checks the headings and each mark total.
 //   placeholder  true only for the two short proof papers that came with the engine (PR "Beyond: sample papers
 //              engine"); the full papers replace them. A placeholder is labelled "short sample" on the hub.
 
@@ -83,6 +86,18 @@ export const PAPERS = [
     parts: [1, 2, 3],
     needs: ['habit-exam-craft', 'gym-inequalities', 'gym-sketching', 'logic-quantifiers', 'logic-judging-proofs', 'logic-ordering-proofs', 'tmua-multiple-choice'],
     summary: 'Twenty multiple-choice questions on the habits, the fluency gym and logic, getting harder as you go. Every question has clues that send you back to the part of the course that teaches the idea.',
+  },
+  {
+    id: 'guided-long-paper',
+    title: 'Long questions: a guided paper',
+    kind: 'guided',
+    style: 'long',
+    minutes: 90,
+    questions: 16,
+    choose: { answer: 3, from: 4 },
+    parts: [4],
+    needs: ['step-writing-answers', 'step-approach-structure', 'step-sums-telescoping', 'step-integration-tricks', 'step-polynomial-roots', 'step-inequalities-amgm', 'step-recurrences'],
+    summary: 'Four long questions of 20 marks, each in parts that build: answer any three in 90 minutes. Every part has clues that link back to the course, a model answer and a mark scheme. It assumes integration by parts, the method of differences and the roots of polynomials from Further Pure.',
   },
   {
     id: 'open-reasoning-paper',

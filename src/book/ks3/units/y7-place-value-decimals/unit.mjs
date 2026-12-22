@@ -7,6 +7,6 @@ export const UNIT = {
   blurb: "Compare and order numbers: big, small and negative",
   needs: ["y7-ready","y6-place-value","y6-decimals","y6-negative"],
   leadsTo: ["place-value","negative-numbers"],
-  words: ["digit","place-value","decimal","negative-number","integer"],
+  words: ["digit","place-value","decimal","numerator","denominator","negative-number","integer"],
   flip: "Start with the answer and find the number that made it: if a number times 100 gives 70, the number is 70 divided by 100, which is 0.7.",
 };
