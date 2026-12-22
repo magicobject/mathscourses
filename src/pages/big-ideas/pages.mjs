@@ -45,6 +45,7 @@ export const BIG_IDEAS_HUB = {
 export const BIG_IDEAS_PAGES = [
   {
     id: 'odd-numbers',
+    courseTopics: ['ks3/y7-sequences', 'ks3/y9-algebra-proof'],
     extraCss: ['css/big-ideas.css'],
     extraModuleScripts: ['js/big-ideas-interactive.mjs'],
     idea: 'pattern',
@@ -65,6 +66,7 @@ export const BIG_IDEAS_PAGES = [
   },
   {
     id: 'odd-plus-odd',
+    courseTopics: ['gcse/proof'],
     extraCss: ['css/big-ideas.css'],
     idea: 'proof',
     next: [
@@ -84,6 +86,7 @@ export const BIG_IDEAS_PAGES = [
   },
   {
     id: 'infinite-primes',
+    courseTopics: ['a-level/proof-contradiction'],
     extraCss: ['css/big-ideas.css'],
     extraModuleScripts: ['js/big-ideas-interactive.mjs'],
     idea: 'infinity',
@@ -104,6 +107,7 @@ export const BIG_IDEAS_PAGES = [
   },
   {
     id: 'area-model',
+    courseTopics: ['ks2/y5-long-mult', 'ks3/y8-expand'],
     extraCss: ['css/big-ideas.css'],
     idea: 'representation',
     next: [
@@ -122,6 +126,7 @@ export const BIG_IDEAS_PAGES = [
   },
   {
     id: 'bar-model',
+    courseTopics: ['ks3/y7-ratio-intro', 'ks3/y8-forming-equations'],
     extraCss: ['css/big-ideas.css'],
     idea: 'representation',
     next: [
@@ -140,6 +145,7 @@ export const BIG_IDEAS_PAGES = [
   },
   {
     id: 'think-of-a-number',
+    courseTopics: ['ks3/y7-algebra-notation', 'ks3/y9-algebra-proof'],
     extraCss: ['css/big-ideas.css'],
     idea: 'generalisation',
     next: [
@@ -158,6 +164,7 @@ export const BIG_IDEAS_PAGES = [
   },
   {
     id: 'handshakes',
+    courseTopics: ['gcse/sequences', 'ks3/y7-sequences'],
     extraCss: ['css/big-ideas.css'],
     idea: 'pattern',
     next: [
@@ -176,6 +183,7 @@ export const BIG_IDEAS_PAGES = [
   },
   {
     id: 'two-dice',
+    courseTopics: ['gcse/probability-basics', 'ks3/y7-probability-intro'],
     extraCss: ['css/big-ideas.css'],
     idea: 'modelling-chance',
     next: [
@@ -194,6 +202,7 @@ export const BIG_IDEAS_PAGES = [
   },
   {
     id: 'root-two',
+    courseTopics: ['a-level/proof-contradiction', 'gcse/surds'],
     extraCss: ['css/big-ideas.css'],
     idea: 'infinity',
     next: [
@@ -212,6 +221,7 @@ export const BIG_IDEAS_PAGES = [
   },
   {
     id: 'doubling',
+    courseTopics: ['ks3/y7-powers-roots', 'a-level/exponentials-logs'],
     extraCss: ['css/big-ideas.css'],
     idea: 'modelling-chance',
     next: [
@@ -230,6 +240,7 @@ export const BIG_IDEAS_PAGES = [
   },
   {
     id: 'three-doors',
+    courseTopics: ['gcse/conditional-probability', 'ks3/y7-probability-intro'],
     extraCss: ['css/big-ideas.css'],
     idea: 'modelling-chance',
     next: [

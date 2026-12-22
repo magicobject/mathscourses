@@ -103,3 +103,24 @@ test.describe('Polish (Stage 5)', () => {
     });
   }
 });
+
+test.describe('the Big idea line on course topics', () => {
+  const topics = [...new Set(BIG_IDEAS_DATA.flatMap((candidate) => candidate.courseTopics ?? []))];
+  test('the page list is available to the tests', () => {
+    expect(topics.length).toBeGreaterThan(10);
+  });
+  for (const topic of topics) {
+    test(`/courses/${topic}.html ends with one Big idea line whose links reach Big Ideas pages`, async ({ page, request }) => {
+      await page.goto(`/courses/${topic}.html`);
+      await expect(page.locator('.big-idea-line')).toHaveCount(1);
+      const hrefs = await page.locator('.big-idea-line a').evaluateAll((links) => links.map((link) => (link as HTMLAnchorElement).pathname));
+      expect(hrefs.length).toBeGreaterThan(0);
+      const results = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+      expect(results.violations.map((violation) => `${violation.id}: ${violation.help}`), 'the line adds no accessibility violation').toEqual([]);
+      for (const pathname of hrefs) {
+        expect(pathname).toMatch(/^\/big-ideas\/[a-z-]+\.html$/);
+        expect((await request.get(pathname)).status()).toBe(200);
+      }
+    });
+  }
+});
