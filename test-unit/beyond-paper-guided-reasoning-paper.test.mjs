@@ -100,16 +100,17 @@ const CASES = [
     },
   },
   {
-    find: 'whole numbers from 1 to 200',
+    find: 'whole numbers from 1 to 250',
     run() {
       const upTo = (top) => range(1, top);
-      const m6 = (n) => n % 6 === 0;
-      const m8 = (n) => n % 8 === 0;
-      checkNumeric(this.find, count(upTo(200), (n) => m6(n) !== m8(n)), {
-        'the multiples of both': count(upTo(200), (n) => m6(n) && m8(n)),
-        'stopping at 199': count(upTo(199), (n) => m6(n) !== m8(n)),
-        'or including both': count(upTo(200), (n) => m6(n) || m8(n)),
-        'the two counts added': count(upTo(200), m6) + count(upTo(200), m8),
+      const m10 = (n) => n % 10 === 0;
+      const m15 = (n) => n % 15 === 0;
+      checkNumeric(this.find, count(upTo(250), (n) => m10(n) !== m15(n)), {
+        'the multiples of both': count(upTo(250), (n) => m10(n) && m15(n)),
+        'the multiples of 10 only, the other list forgotten': count(upTo(250), (n) => m10(n) && !m15(n)),
+        'stopping at 249': count(upTo(249), (n) => m10(n) !== m15(n)),
+        'or including both': count(upTo(250), (n) => m10(n) || m15(n)),
+        'the two counts added': count(upTo(250), m10) + count(upTo(250), m15),
       });
     },
   },
@@ -212,8 +213,8 @@ const CASES = [
   {
     find: 'The roots of',
     run() {
-      // The roots of x^2 - 6x + 4 = 0, found by bisection from the sign changes of the quadratic (not from a formula).
-      const p = (x) => x * x - 6 * x + 4;
+      // The roots of x^2 - 8x + 4 = 0, found by bisection from the sign changes of the quadratic (not from a formula).
+      const p = (x) => x * x - 8 * x + 4;
       const roots = [];
       for (let x = -20; x < 20; x += 0.5) {
         if (p(x) === 0) roots.push(x);
@@ -281,7 +282,6 @@ const CASES = [
       const ns = range(-1000, 1000);
       assert.ok(ns.every((n) => Math.abs((n - 4) - (n + 2)) === 6), 'the modulus of the difference is always 6');
       checkNumeric(this.find, count(ns, (n) => sum(n) < 10), {
-        'strictly between -2 and 4 only': count(ns, (n) => n > -2 && n < 4),
         'the flat middle only': count(ns, (n) => n >= -2 && n <= 4),
         'the middle counted as 4 - (-2), then -3 and 5': (4 - (-2)) + 2,
         'at most 10, not less than 10': count(ns, (n) => sum(n) <= 10),
@@ -307,14 +307,14 @@ const CASES = [
   {
     find: 'sum of all the real solutions',
     run() {
-      const quartic = (x) => (x * x - 3 * x) ** 2 - (x * x - 3 * x) - 12;
+      const quartic = (x) => (x * x - 3 * x) ** 2 + (x * x - 3 * x) - 20;
       // The factorisation is a polynomial identity of degree 4, so checking it at more than 4 points proves it.
-      for (const x of range(-10, 10)) assert.equal(quartic(x), (x * x - 3 * x - 4) * (x * x - 3 * x + 3));
-      // x^2 - 3x + 3 is positive on a fine grid (its least value is 3/4 at x = 3/2).
-      assert.ok(range(-100000, 100000).every((i) => { const x = i / 1000; return x * x - 3 * x + 3 > 0; }));
+      for (const x of range(-10, 10)) assert.equal(quartic(x), (x * x - 3 * x - 4) * (x * x - 3 * x + 5));
+      // x^2 - 3x + 5 is positive on a fine grid (its least value is 11/4 at x = 3/2).
+      assert.ok(range(-100000, 100000).every((i) => { const x = i / 1000; return x * x - 3 * x + 5 > 0; }));
       const realRoots = range(-100, 100).filter((x) => x * x - 3 * x - 4 === 0);
       assert.equal(realRoots.length, 2, 'a quadratic has at most two roots, and both are integers here');
-      const ys = range(-100, 100).filter((y) => y * y - y - 12 === 0);
+      const ys = range(-100, 100).filter((y) => y * y + y - 20 === 0);
       checkNumeric(this.find, realRoots.reduce((a, b) => a + b, 0), {
         'the sum of the roots taken as b, not -b': -realRoots.reduce((a, b) => a + b, 0),
         'the sum of the values of y': ys.reduce((a, b) => a + b, 0),
@@ -340,7 +340,8 @@ const CASES = [
         assert.ok(2n * k * (k - 1n) - 1n >= 3n);
         assert.ok(3n ** (k + 1n) > (k + 1n) ** 2n);
       }
-      assert.ok(3 * 1 - (1 + 1) ** 2 < 0, 'the step fails at k = 1, which is why the statement starts at n = 2');
+      assert.ok(3 * 1 - (1 + 1) ** 2 < 0, 'the step 3k^2 > (k + 1)^2 fails at k = 1, which is why the proof starts at n = 2');
+      assert.ok(3 ** 1 > 1 ** 2, 'the statement itself is true at n = 1, as the solution says');
       assert.ok(q.options.every((o) => o.correct || o.why));
     },
   },
