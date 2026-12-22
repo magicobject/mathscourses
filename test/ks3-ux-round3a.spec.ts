@@ -65,7 +65,7 @@ test('S1: the plotter still works and is axe-clean, light and dark, at 320 and 1
 
 const keysOf = (page: Page, questionNumber: number) => page.locator('.q-live').nth(questionNumber - 1).locator('.sym-btn').allTextContents();
 
-test('S9: a question shows only the keys its answer can use, and "-" is always there', async ({ page }) => {
+test('S9: a question shows only the keys its answer can use, and "-" only when a negative is possible', async ({ page }) => {
   await page.goto(NEGATIVES_UNIT);
   expect(await keysOf(page, 1), 'the answer -2 needs only the minus').toEqual(['-']);
   expect(await keysOf(page, 2), 'the answer 3.45 is a decimal, so the point and fraction bar').toEqual(['-', '/', '.']);
@@ -100,10 +100,10 @@ test('S9: a key still types its symbol into the box', async ({ page }) => {
   await expect(question.locator('input.q-input')).toHaveValue('2-');
 });
 
-test('S9: other courses keep their usual four keys (the narrowing is KS3 only)', async ({ page }) => {
+test('S9: other courses narrow their keys the same way (owner decision, 22 Dec 2026)', async ({ page }) => {
   await page.goto('/courses/gcse/fractions.html');
   const first = page.locator('.q-live', { has: page.locator('.sym-btn') }).first();
-  expect(await first.locator('.sym-btn').allTextContents()).toEqual(['-', '/', '.', '%']);
+  expect(await first.locator('.sym-btn').allTextContents()).toEqual(['/', '.']);
 });
 
 test('S9: the key row is axe-clean at 320px, light and dark', async ({ page }) => {

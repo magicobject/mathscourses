@@ -150,7 +150,7 @@ const CHECKS: Check[] = [
   { find: 'moved 4 units down and then reflected', answer: '-x^2+4', fn: (x) => -(x * x - 4), slips: [{ value: '-x^2-4', fn: (x) => -(x * x) - 4, says: /reflection first and then a move down/ }] },
   { find: 'lowest point of the new graph', answer: pt(img([0, 0], { a: 3, c: 2, d: -1 })), slips: [{ value: pt(img([0, 0], { c: -2, d: -1 })), says: /copied the sign/ }, { value: pt([-2, 3 * -1]), says: /multiplied the -1 by 3/ }] },
   // 6. trigonometric and exponential graphs
-  { find: 'largest value of y=4*sin(x)+2', answer: String(topOf((x) => 4 * sinD(x) + 2)), slips: [{ value: String(4 * 1), says: /largest value of 4\*sin\(x\)/ }, { value: String(4 * (1 + 2)), says: /added 2 before you multiplied/ }] },
+  { find: 'largest value of y=4 sin(x)+2', answer: String(topOf((x) => 4 * sinD(x) + 2)), slips: [{ value: String(4 * 1), says: /largest value of 4 sin\(x\)/ }, { value: String(4 * (1 + 2)), says: /added 2 before you multiplied/ }] },
   { find: 'period of y=sin(3x)', answer: String(periodOf((x) => sinD(3 * x))), slips: [{ value: String(360 * 3), says: /multiplied by 3/ }, { value: '360', says: /period of sin\(x\)/ }] },
   { find: 'its first highest point for x greater than 0', answer: String(img([90, 1], { c: -40 })[0]), slips: [{ value: String(90 - 40), says: /moved the point to the left/ }, { value: '90', says: /where the highest point of sin\(x\) is/ }] },
   { find: 'horizontal asymptote y=k', answer: String(0 - 5), slips: [{ value: '5', says: /Down means a smaller y-value/ }, { value: '0', says: /before the move/ }] },
@@ -167,7 +167,7 @@ const CHECKS: Check[] = [
   { find: 'y=f(-x)-4', answer: pt(img([-3, 2], { b: -1, d: -4 })), slips: [{ value: pt([-3, 2 - 4]), says: /reflects the graph in the y-axis/ }, { value: pt([3, 2 + 4]), says: /added 4/ }] },
   { find: 'y=frac(2, x+3)-4 meets the x-axis', answer: String(solve((x) => 2 / (x + 3) - 4)[0]), slips: [{ value: String(0.5 + 3), says: /added 3/ }, { value: '0.5', says: /last step/ }] },
   { find: 'y=f(3x) crosses the x-axis. Type them like 1 or 2.', answer: typedList([-3, 3].map((r) => img([r, 0], { b: 3 })[0])), slips: [{ value: typedList([-3, 3].map((r) => r * 3)), says: /multiplied by 3/ }, { value: typedList([-3, 3]), says: /original crossing points/ }] },
-  { find: 'smallest value of y=3*sin(x)-2', answer: String(-topOf((x) => -(3 * sinD(x) - 2))), slips: [{ value: String(3 * -1), says: /smallest value of 3\*sin\(x\)/ }, { value: String(3 * (-1 - 2)), says: /subtracted 2 before you multiplied/ }] },
+  { find: 'smallest value of y=3 sin(x)-2', answer: String(-topOf((x) => -(3 * sinD(x) - 2))), slips: [{ value: String(3 * -1), says: /smallest value of 3 sin\(x\)/ }, { value: String(3 * (-1 - 2)), says: /subtracted 2 before you multiplied/ }] },
   { find: 'lowest point of the graph of y=2f(x)+5', answer: pt(img([3, -1], { a: 2, d: 5 })), slips: [{ value: pt([3, -1 + 5]), says: /did not multiply by 2/ }, { value: pt([6, 2 * -1 + 5]), says: /doubled the x-coordinate/ }] },
   // exam style
   { find: 'y=3f(frac(x, 2))', answer: pt(img([4, -1], { a: 3, b: 0.5 })), slips: [{ value: pt(img([4, -1], { a: 3, b: 2 })), says: /halved the x-coordinate/ }, { value: pt([8, -1]), says: /left out the 3/ }] },

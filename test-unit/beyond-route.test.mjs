@@ -141,9 +141,10 @@ test('the practice-paper list is read from the papers registry, renders nothing 
   assert.ok(routeSource.includes('{route-papers}'), 'the route page has the place for the papers');
   assert.equal(tokens['route-papers'](), renderPracticePapers());
   for (const p of PAPERS) assert.ok(tokens['route-papers']().includes(`<a href="papers/${p.id}.html">`), `the route page links ${p.id}`);
-  const html = renderPracticePapers([{ title: 'Sample paper 1', href: 'paper-1.html', note: 'With hints.', hinted: true }]);
+  const html = renderPracticePapers([{ title: 'Sample paper 1', href: 'paper-1.html', note: 'With hints.', hinted: true, audience: 'tmua', needs: [{ title: 'A topic', href: 'a-topic.html' }] }]);
   assert.match(html, /<h2 id="practice-papers">Practice papers<\/h2>/);
   assert.match(html, /<a href="paper-1\.html">Sample paper 1<\/a>/);
+  assert.match(html, /Finish first: 1 topic</);
 });
 
 // ---------- the arithmetic of the two illustrations on the route page ----------
