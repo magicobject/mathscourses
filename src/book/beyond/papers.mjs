@@ -24,6 +24,9 @@
 //   parts      the parts of the course it covers (PARTS in topics.mjs)
 //   needs      the topic pages to finish first (ids in topics.mjs, each with a live page)
 //   summary    one or two plain sentences for the hub and the page's description
+//   choose     (long papers only, optional) { answer, from }: the paper has `from` long questions, each an h3 heading
+//              "Question N: ... (M marks)" followed by its parts (one <div class="q"> each, so `questions` counts the
+//              parts), and the student answers any `answer` of them. The build checks the headings and each mark total.
 //   placeholder  true only for the two short proof papers that came with the engine (PR "Beyond: sample papers
 //              engine"); the full papers replace them. A placeholder is labelled "short sample" on the hub.
 
@@ -83,5 +86,42 @@ export const PAPERS = [
     parts: [1, 2, 3],
     needs: ['habit-exam-craft', 'gym-inequalities', 'gym-sketching', 'logic-quantifiers', 'logic-judging-proofs', 'logic-ordering-proofs', 'tmua-multiple-choice'],
     summary: 'Twenty multiple-choice questions on the habits, the fluency gym and logic, getting harder as you go. Every question has clues that send you back to the part of the course that teaches the idea.',
+  },
+  {
+    id: 'guided-long-paper',
+    title: 'Long questions: a guided paper',
+    kind: 'guided',
+    style: 'long',
+    minutes: 90,
+    questions: 16,
+    choose: { answer: 3, from: 4 },
+    parts: [4],
+    needs: ['step-writing-answers', 'step-approach-structure', 'step-sums-telescoping', 'step-integration-tricks', 'step-polynomial-roots', 'step-inequalities-amgm', 'step-recurrences'],
+    summary: 'Four long questions of 20 marks, each in parts that build: answer any three in 90 minutes. Every part has clues that link back to the course, a model answer and a mark scheme. It assumes integration by parts, the method of differences and the roots of polynomials from Further Pure.',
+  },
+  {
+    // Six questions where a real long-question paper has twelve (three hours, best six count: docs/step-tmua-syllabus.md),
+    // so reading and choosing is still practised. "Best four in two hours" is this course's suggestion, at the real pace
+    // of 30 minutes a question, not a claim about any real paper. A-level content plus what this course teaches.
+    id: 'open-long-paper',
+    title: 'Long questions: a full paper in exam conditions',
+    kind: 'open',
+    style: 'long',
+    minutes: 120,
+    questions: 6,
+    parts: [4],
+    needs: ['step-writing-answers', 'step-approach-paper', 'step-polynomial-roots', 'step-sums-telescoping', 'step-integration-tricks', 'step-inequalities-amgm'],
+    summary: 'Six long questions, each worth 20 marks: four on pure maths, one on mechanics and one on probability. A real paper of this kind lasts three hours and has twice as many questions as count, so choosing is part of the skill: this course suggests you read all six, choose four, take two hours and count your best four answers, out of 80.',
+  },
+  {
+    id: 'open-reasoning-paper',
+    title: 'Knowledge and reasoning: a full paper in exam conditions',
+    kind: 'open',
+    style: 'mc',
+    minutes: 75,
+    questions: 20,
+    parts: [3],
+    needs: ['logic-language', 'logic-necessary-sufficient', 'logic-quantifiers', 'logic-judging-proofs', 'logic-ordering-proofs', 'tmua-multiple-choice'],
+    summary: 'Twenty multiple-choice questions in 75 minutes: ten on algebra, sequences, trigonometry and calculus, and ten on logic and proof. No clues and an optional timer; check the whole paper at the end for full worked solutions.',
   },
 ];

@@ -31,6 +31,8 @@ Nothing else. The build (`scripts/beyond-papers.mjs`, run by `npm run build`) wr
 }
 ```
 
+A long-question paper the student chooses from also has `choose: { answer: 3, from: 4 }` (style `long` only): the paper has `from` long questions, the student answers any `answer` of them, and `questions` counts the parts (one `<div class="q">` each). The facts line and the hub then say "4 questions in 16 parts, answer any 3", and the guided paper's "How this paper works" says so too. The build checks that there are exactly `from` question headings and that each states the total of its parts' marks (section 3, "A long question in parts"). The first such paper is `guided-long-paper`.
+
 Leave out `placeholder` (it is only on the two short proof papers that came with the engine; delete them, or their entries, when the full papers replace them, together with their two tests and their sitemap and smoke entries). Timing guide from the syllabus: a multiple-choice paper in the TMUA style is 20 questions in 75 minutes (about 3.75 minutes each); a long-question paper in the STEP style is 3 hours, 12 questions, of which the best 6 count. Set `minutes` from the real pace for the number of questions you write.
 
 ## 3. The questions (the source file)
@@ -73,6 +75,23 @@ The source holds only `<div class="q">` blocks, written exactly as on a topic pa
 ```
 
 `data-marks` must equal the number of mark-scheme lines. On a guided paper the student presses "I have written my answer" and ticks marks at once; on an exam-conditions paper the mark schemes appear, with tick boxes, after "Check my paper". Only `mc` and `show` questions are allowed on a paper.
+
+### A long question in parts (style `long` with `choose`)
+
+Write it as the course's own "From drill to exam" questions are written: an `<h3>` that names the question and states its total, one intro paragraph with the stem and the time to allow, then one written part per `<div class="q">`, each starting with its label and marks:
+
+```html
+<h3>Question 1: a sum that cancels (20 marks)</h3>
+<p class="intro">Allow about 30 minutes. In this question ...</p>
+<div class="q" data-type="show" data-marks="3">
+  <p class="qtext"><b>(i)</b> [3 marks] Show that ... Write your answer on paper, then open the mark scheme.</p>
+  ... ladder and solution as above ...
+</div>
+```
+
+Every part must start its text with its label (`<b>(i)</b>`; the build checks it). The build gives each part `data-question` and `data-part` ("2(i)"), so the page shows the question's number beside each part instead of numbering the parts 1 to 16, the exam-conditions summary names a part "2(i)", and the guided progress line counts parts and says how many questions are needed (`public/js/book.mjs`, `public/js/beyond-paper.mjs`).
+
+The intro paragraph gives nothing away (no plan, no answer). The first part's solution adds **The way in** (what each part gives the next); the last part's solution adds **The whole question** (the marks of each part, adding to the total, and the time budget), **What a partial answer still earns** and **What the question tests**. Only `show` parts are allowed on a long paper, so each part is marked by the student against its mark scheme; a typed answer box is not used there.
 
 ### The ladder (guided papers only; forbidden on exam-conditions papers)
 

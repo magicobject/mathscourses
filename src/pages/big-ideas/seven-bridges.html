@@ -1,0 +1,84 @@
+<section class="hero" style="padding:56px 0 48px;">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Big ideas: representation</span>
+      <h1>The seven bridges puzzle</h1>
+      <p class="lead">A town has a river, two islands and seven bridges. Can you take a walk that crosses every bridge exactly once? Rubbing out everything except dots and lines turns a hard puzzle into an easy one. Ages 9 to 13; a grown-up can read along with younger children.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap" style="max-width:780px;">
+    <p><a href="./">&larr; All the big ideas</a></p>
+
+    <details class="card">
+      <summary>A note for the grown-up</summary>
+      <p>This page is about choosing what to leave out. A map has streets, rivers and buildings; the puzzle needs only which pieces of land are joined by how many bridges. Listen for the child saying that the shape of the map does not matter.</p>
+      <p>Try asking: &ldquo;What does the walk need to know about the map, and what can we ignore?&rdquo;, &ldquo;How many bridges meet at each piece of land?&rdquo; and &ldquo;What happens at a piece of land that you walk through in the middle of the walk?&rdquo; Tracing with a finger while counting out loud helps.</p>
+      <p>A common slip is to keep trying route after route and conclude that the puzzle is just hard. The page is about a short argument that shows <em>no</em> route can work, which is a different and stronger thing than failing to find one.</p>
+    </details>
+
+    <h2>1. Try it</h2>
+    <p>A town stands on a river with two islands. There are four pieces of land: the north bank <b>A</b>, the south bank <b>B</b>, one island <b>C</b> and the other island <b>D</b>. Seven bridges join them. Two bridges join A to C, and two join B to C. One bridge each joins A to D, B to D and C to D.</p>
+    <p>Can you walk across all seven bridges, crossing each one <b>exactly once</b>? You can start and finish anywhere. Try to find a route on a sheet of paper, and keep count of how many attempts you make.</p>
+    <details class="card">
+      <summary>Check what happens</summary>
+      <p>You will not find one, however many routes you try. A famous mathematician showed in the 1700s that no such route exists, for the real town that this puzzle is based on. The rest of this page shows why.</p>
+    </details>
+
+    <h2>2. Spot the pattern</h2>
+    <p>The map has far more detail than the puzzle needs. Draw each piece of land as a dot, and each bridge as a line joining two dots. Here is the town drawn that way.</p>
+    <figure class="figure" style="margin:16px 0;">
+      <svg viewBox="0 0 270 190" width="380" height="267" role="img" aria-labelledby="sb-title sb-desc" style="max-width:100%;height:auto;">
+        <title id="sb-title">The seven bridges drawn as four dots and seven lines</title>
+        <desc id="sb-desc">Four dots labelled A at the top, B at the bottom, C on the left and D on the right. Two lines join A to C and two lines join B to C. One line each joins A to D, B to D and C to D. That makes seven lines in all.</desc>
+        <g fill="none" stroke="#1d1b2e" stroke-width="2">
+          <path d="M135 25 Q70 35 40 95"/>
+          <path d="M135 25 Q95 70 40 95"/>
+          <path d="M135 165 Q70 155 40 95"/>
+          <path d="M135 165 Q95 120 40 95"/>
+          <path d="M135 25 L230 95"/>
+          <path d="M135 165 L230 95"/>
+          <path d="M40 95 L230 95"/>
+        </g>
+        <g stroke="#1d1b2e" stroke-width="2">
+          <circle cx="135" cy="25" r="14" fill="#ffe9a8"/>
+          <circle cx="135" cy="165" r="14" fill="#ffe9a8"/>
+          <circle cx="40" cy="95" r="14" fill="#d8e8ff"/>
+          <circle cx="230" cy="95" r="14" fill="#d8e8ff"/>
+        </g>
+        <g font-family="sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#1d1b2e">
+          <text x="135" y="30">A</text><text x="135" y="170">B</text><text x="40" y="100">C</text><text x="230" y="100">D</text>
+        </g>
+      </svg>
+      <figcaption>The map with everything except the dots and lines rubbed out.</figcaption>
+    </figure>
+    <p>Count how many lines meet at each dot. Add up all four counts. What do you notice about the total?</p>
+    <details class="card">
+      <summary>Check my answers</summary>
+      <p>A has 3 lines, B has 3, C has 5 and D has 3. The total is 3 + 3 + 5 + 3 = 14, which is twice the number of bridges (7). Every bridge has two ends, and each end is counted at one dot. All four counts are <b>odd</b> numbers.</p>
+    </details>
+
+    <h2>3. Why it works</h2>
+    <p>Think about a piece of land that you walk <em>through</em>, in the middle of your walk. Each time you visit it, you arrive over one bridge and leave over a different one. That uses up bridges <b>two at a time</b>. If you cross every bridge once, then the bridges at that dot have to be used up in pairs, so the number of bridges there must be <b>even</b>.</p>
+    <p>The only pieces of land that can have an odd number of bridges are the place where you <em>start</em> (you leave once more than you arrive) and the place where you <em>finish</em> (you arrive once more than you leave). So a route that crosses every bridge exactly once can have <b>at most two</b> dots with an odd number of lines.</p>
+    <p>The seven bridges drawing has four such dots. So no route is possible, and no amount of trying could ever find one.</p>
+
+    <h2>4. Predict, then check</h2>
+    <p>Draw a square with its two diagonals. Can you trace every line exactly once without lifting your pen? Decide using the rule before you try. Then try a square with just <em>one</em> diagonal.</p>
+    <details class="card">
+      <summary>Check my answers</summary>
+      <p>The square with both diagonals has four corners and each has 3 lines, so four dots are odd and it cannot be done. The square with one diagonal, say from corner A to corner C, has two odd dots (A and C each have 3 lines) and two even ones (B and D each have 2), so it can be done if you start at A or C. For example: A, B, C, A, D, C.</p>
+    </details>
+
+    <h2>5. Where next?</h2>
+    <ul>
+      <li><b>Try your own:</b> a triangle has three dots, each with 2 lines. Can you trace it? Where must you start and finish? (Any corner works, and you finish where you started.) Then draw your own shape and decide before tracing it.</li>
+      <li><b>Think about it:</b> suppose someone built one more bridge, between A and B. Would a walk over all eight bridges be possible now? Count the odd dots to find out.</li>
+    </ul>
+    <p>Drawing a problem as dots and lines is a way to <a href="../courses/ks3/y9-investigations.html">investigate</a> that mathematicians use for road maps, computer networks and timetables. The rule you found is a small piece of <a href="../courses/gcse/proof.html">proof</a>: it shows something is impossible, which trying alone never could.</p>
+
+    {big-ideas-next}
+  </div>
+</section>

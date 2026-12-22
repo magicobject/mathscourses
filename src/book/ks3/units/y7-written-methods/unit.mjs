@@ -7,6 +7,6 @@ export const UNIT = {
   blurb: "Add, subtract, multiply and divide on paper",
   needs: ["y7-place-value-decimals","y6-long-div"],
   leadsTo: ["four-operations"],
-  words: ["remainder","inverse-operation"],
+  words: ["remainder","inverse-operation","mixed-number"],
   flip: "Start with the answer and find what it came from: if a number divided by 6 gives 15, the number is 15 times 6, which is 90.",
 };

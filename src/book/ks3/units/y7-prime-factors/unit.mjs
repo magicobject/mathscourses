@@ -7,5 +7,6 @@ export const UNIT = {
   blurb: "Break any number into a product of primes",
   needs: ["y7-factors-primes","y7-powers-roots"],
   leadsTo: ["factors-multiples","surds"],
-  words: [],
+  words: ["prime-factorisation","power"],
+  flip: "Start with the primes and rebuild the number: if a number is 3 times 3 times 5, multiply the primes back together to get 45.",
 };

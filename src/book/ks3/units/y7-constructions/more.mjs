@@ -4,7 +4,7 @@
 export const MORE = {
   deeper: `<p>A pair of {term:compasses} copies a length: every point on an {term:arc} is the same distance from the centre. That is why the constructions work. When you {term:bisect} a line, both arcs have the same radius, so the points where they cross are the same distance from both ends of the line.</p>
 <p>Try a six-petal flower. Draw a {term:circle}. Keep the compasses at the same width, put the point on the circle and draw an arc that crosses the circle. Move the point to where the arc crosses and do it again. After six steps you are back where you started, and the six crossing points are the corners of a regular hexagon.</p>
-<p>The ancient Greeks loved building shapes with only compasses and a straight edge with no marks. Splitting an angle in two is easy. They also wanted to split any angle into three equal parts with the same tools. Mathematicians later proved that this cannot be done for every angle.</p>`,
+<p>The ancient Greeks loved building shapes with only compasses and a straight edge with no marks. Splitting an angle in two can always be done. They also wanted to split any angle into three equal parts with the same tools. Mathematicians later proved that this cannot be done for every angle.</p>`,
   next: {
     'y8-congruence': 'drawing a triangle from its three sides uses the same compass arcs, and shows when two triangles must be {term:congruent}.',
     'y9-constructions-triangles': 'you will build whole triangles from sides and angles, using the skills from this unit.',

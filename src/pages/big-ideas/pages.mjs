@@ -45,6 +45,7 @@ export const BIG_IDEAS_HUB = {
 export const BIG_IDEAS_PAGES = [
   {
     id: 'odd-numbers',
+    courseTopics: ['ks3/y7-sequences', 'ks3/y9-algebra-proof'],
     extraCss: ['css/big-ideas.css'],
     extraModuleScripts: ['js/big-ideas-interactive.mjs'],
     idea: 'pattern',
@@ -65,6 +66,7 @@ export const BIG_IDEAS_PAGES = [
   },
   {
     id: 'odd-plus-odd',
+    courseTopics: ['gcse/proof'],
     extraCss: ['css/big-ideas.css'],
     idea: 'proof',
     next: [
@@ -84,6 +86,7 @@ export const BIG_IDEAS_PAGES = [
   },
   {
     id: 'infinite-primes',
+    courseTopics: ['a-level/proof-contradiction'],
     extraCss: ['css/big-ideas.css'],
     extraModuleScripts: ['js/big-ideas-interactive.mjs'],
     idea: 'infinity',
@@ -104,6 +107,7 @@ export const BIG_IDEAS_PAGES = [
   },
   {
     id: 'area-model',
+    courseTopics: ['ks2/y5-long-mult', 'ks3/y8-expand'],
     extraCss: ['css/big-ideas.css'],
     idea: 'representation',
     next: [
@@ -122,6 +126,7 @@ export const BIG_IDEAS_PAGES = [
   },
   {
     id: 'bar-model',
+    courseTopics: ['ks3/y7-ratio-intro', 'ks3/y8-forming-equations'],
     extraCss: ['css/big-ideas.css'],
     idea: 'representation',
     next: [
@@ -140,6 +145,7 @@ export const BIG_IDEAS_PAGES = [
   },
   {
     id: 'think-of-a-number',
+    courseTopics: ['ks3/y7-algebra-notation', 'ks3/y9-algebra-proof'],
     extraCss: ['css/big-ideas.css'],
     idea: 'generalisation',
     next: [
@@ -158,6 +164,7 @@ export const BIG_IDEAS_PAGES = [
   },
   {
     id: 'handshakes',
+    courseTopics: ['gcse/sequences', 'ks3/y7-sequences'],
     extraCss: ['css/big-ideas.css'],
     idea: 'pattern',
     next: [
@@ -176,6 +183,7 @@ export const BIG_IDEAS_PAGES = [
   },
   {
     id: 'two-dice',
+    courseTopics: ['gcse/probability-basics', 'ks3/y7-probability-intro'],
     extraCss: ['css/big-ideas.css'],
     idea: 'modelling-chance',
     next: [
@@ -194,6 +202,7 @@ export const BIG_IDEAS_PAGES = [
   },
   {
     id: 'root-two',
+    courseTopics: ['a-level/proof-contradiction', 'gcse/surds'],
     extraCss: ['css/big-ideas.css'],
     idea: 'infinity',
     next: [
@@ -212,6 +221,7 @@ export const BIG_IDEAS_PAGES = [
   },
   {
     id: 'doubling',
+    courseTopics: ['ks3/y7-powers-roots', 'a-level/exponentials-logs'],
     extraCss: ['css/big-ideas.css'],
     idea: 'modelling-chance',
     next: [
@@ -230,6 +240,7 @@ export const BIG_IDEAS_PAGES = [
   },
   {
     id: 'three-doors',
+    courseTopics: ['gcse/conditional-probability', 'ks3/y7-probability-intro'],
     extraCss: ['css/big-ideas.css'],
     idea: 'modelling-chance',
     next: [
@@ -245,6 +256,120 @@ export const BIG_IDEAS_PAGES = [
     navLabel: 'Three doors',
     titleContains: 'Three Doors',
     headingPattern: 'Three doors: should you switch',
+  },
+  {
+    id: 'birthday-problem',
+    courseTopics: ['gcse/probability-basics', 'ks3/y9-combined-events', 'a-level-statistics/probability-laws'],
+    extraCss: ['css/big-ideas.css'],
+    idea: 'modelling-chance',
+    next: [
+      { id: 'two-dice', why: 'Counting every way something can happen.' },
+      { id: 'handshakes', why: 'Pairs again: the same counting as the handshakes.' },
+    ],
+    ages: '10 and up',
+    band: 'older',
+    question: 'In a room of 23 people, how likely is it that two share a birthday?',
+    pictureSvg: '<svg viewBox="0 0 60 60" width="60" height="60" aria-hidden="true" focusable="false"><g stroke="#1d1b2e" stroke-width="1.5"><rect x="6" y="38" width="10" height="14" fill="#d8e8ff"/><rect x="19" y="30" width="10" height="22" fill="#d8e8ff"/><rect x="32" y="20" width="10" height="32" fill="#ffe9a8"/><rect x="45" y="10" width="10" height="42" fill="#d8e8ff"/></g></svg>',
+    title: 'The Birthday Problem: Shared Birthdays | Maths Courses',
+    description: 'In a room of 23 people it is more likely than not that two share a birthday. Count the pairs, then count the ways nobody matches, to see why.',
+    navLabel: 'Birthday problem',
+    titleContains: 'The Birthday Problem',
+    headingPattern: 'The birthday problem',
+  },
+  {
+    id: 'one-to-a-hundred',
+    courseTopics: ['gcse/sequences', 'a-level/series-arithmetic'],
+    extraCss: ['css/big-ideas.css'],
+    idea: 'generalisation',
+    next: [
+      { id: 'handshakes', why: 'The same total, found with two staircases.' },
+      { id: 'odd-numbers', why: 'Adding odd numbers, and what shape they make.' },
+    ],
+    ages: '8 to 12',
+    band: 'middle',
+    question: 'Add up every whole number from 1 to 100. Is there a way that takes seconds?',
+    pictureSvg: '<svg viewBox="0 0 60 60" width="60" height="60" aria-hidden="true" focusable="false"><g font-family="sans-serif" font-size="13" font-weight="700" fill="#1d1b2e" text-anchor="middle"><rect x="4" y="8" width="24" height="20" rx="4" fill="#d8e8ff" stroke="#1d1b2e" stroke-width="1.5"/><text x="16" y="23">1</text><rect x="32" y="8" width="24" height="20" rx="4" fill="#d8e8ff" stroke="#1d1b2e" stroke-width="1.5"/><text x="44" y="23">100</text><rect x="4" y="32" width="24" height="20" rx="4" fill="#ffe3cc" stroke="#1d1b2e" stroke-width="1.5"/><text x="16" y="47">100</text><rect x="32" y="32" width="24" height="20" rx="4" fill="#ffe3cc" stroke="#1d1b2e" stroke-width="1.5"/><text x="44" y="47">1</text></g></svg>',
+    title: 'Adding 1 to 100 in a Flash | Maths Courses',
+    description: 'Add up the whole numbers from 1 to 100 by pairing them off, then see that the same trick works for any list that goes up by the same amount.',
+    navLabel: 'Adding 1 to 100',
+    titleContains: 'Adding 1 to 100',
+    headingPattern: 'Adding 1 to 100 in a flash',
+  },
+  {
+    id: 'pythagoras-picture',
+    courseTopics: ['ks3/y9-pythagoras', 'gcse/pythagoras', 'gcse/proof'],
+    extraCss: ['css/big-ideas.css'],
+    idea: 'proof',
+    next: [
+      { id: 'root-two', why: 'Another proof, about a number that is not a fraction.' },
+      { id: 'area-model', why: 'Reading a picture as areas.' },
+    ],
+    ages: '10 and up',
+    band: 'older',
+    question: 'Why is a squared plus b squared equal to c squared? A picture shows why.',
+    pictureSvg: '<svg viewBox="0 0 60 60" width="60" height="60" aria-hidden="true" focusable="false"><g stroke="#1d1b2e" stroke-width="1.5" stroke-linejoin="round"><rect x="6" y="6" width="48" height="48" fill="#fff"/><path d="M6 6 L26 6 L6 34 Z" fill="#ffe3cc"/><path d="M54 6 L26 6 L54 26 Z" fill="#ffe3cc"/><path d="M54 54 L54 26 L34 54 Z" fill="#ffe3cc"/><path d="M6 54 L34 54 L6 34 Z" fill="#ffe3cc"/><path d="M26 6 L54 26 L34 54 L6 34 Z" fill="#d6f5df"/></g></svg>',
+    title: 'Pythagoras, from a Picture | Maths Courses',
+    description: 'See why the squares on the two short sides of a right-angled triangle add up to the square on the longest side, using two arrangements of the same four triangles.',
+    navLabel: 'Pythagoras picture',
+    titleContains: 'Pythagoras, from a Picture',
+    headingPattern: 'Pythagoras, from a picture',
+  },
+  {
+    id: 'point-nine-recurring',
+    courseTopics: ['ks3/y7-fdp', 'gcse/fractions'],
+    extraCss: ['css/big-ideas.css'],
+    idea: 'infinity',
+    next: [
+      { id: 'root-two', why: 'Another number that goes on for ever.' },
+      { id: 'infinite-primes', why: 'A list that never stops, and what can be said about it.' },
+    ],
+    ages: '10 and up',
+    band: 'older',
+    question: 'Is 0.999 with nines going on for ever the same as 1?',
+    pictureSvg: '<svg viewBox="0 0 60 60" width="60" height="60" aria-hidden="true" focusable="false"><g stroke="#1d1b2e" stroke-width="1.5"><rect x="4" y="8" width="52" height="10" fill="#fff"/><rect x="4" y="8" width="47" height="10" fill="#d8e8ff"/><rect x="4" y="25" width="52" height="10" fill="#fff"/><rect x="4" y="25" width="51" height="10" fill="#d8e8ff"/><rect x="4" y="42" width="52" height="10" fill="#ffe9a8"/></g></svg>',
+    title: 'Is 0.999... the Same as 1? | Maths Courses',
+    description: 'Does 0.999 with the nines going on for ever equal 1? Three different arguments, from thirds, from the gap, and from a little algebra, all say yes.',
+    navLabel: 'Is 0.999... equal to 1?',
+    titleContains: 'the Same as 1',
+    headingPattern: 'Is 0\\.999',
+  },
+  {
+    id: 'seven-bridges',
+    courseTopics: ['ks3/y9-investigations', 'gcse/proof'],
+    extraCss: ['css/big-ideas.css'],
+    idea: 'representation',
+    next: [
+      { id: 'odd-plus-odd', why: 'Odd and even again, used to be sure of something.' },
+      { id: 'root-two', why: 'Another argument that shows something cannot happen.' },
+    ],
+    ages: '9 to 13',
+    band: 'middle',
+    question: 'Can you cross each of seven bridges exactly once? Dots and lines show the answer.',
+    pictureSvg: '<svg viewBox="0 0 60 60" width="60" height="60" aria-hidden="true" focusable="false"><g fill="none" stroke="#1d1b2e" stroke-width="2"><path d="M30 8 Q16 14 8 30"/><path d="M30 8 Q22 22 8 30"/><path d="M30 52 Q16 46 8 30"/><path d="M30 52 Q22 38 8 30"/><path d="M30 8 L52 30"/><path d="M30 52 L52 30"/><path d="M8 30 L52 30"/></g><g fill="#ffe9a8" stroke="#1d1b2e" stroke-width="1.5"><circle cx="30" cy="8" r="5"/><circle cx="30" cy="52" r="5"/><circle cx="8" cy="30" r="5"/><circle cx="52" cy="30" r="5"/></g></svg>',
+    title: 'The Seven Bridges Puzzle | Maths Courses',
+    description: 'Can you cross each of seven bridges exactly once? Turn the map into dots and lines, count the odd dots, and see why no route can work.',
+    navLabel: 'Seven bridges',
+    titleContains: 'Seven Bridges',
+    headingPattern: 'The seven bridges puzzle',
+  },
+  {
+    id: 'fibonacci-stairs',
+    courseTopics: ['ks3/y9-sequences-more', 'gcse/sequences', 'further-pure/recurrence-relations'],
+    extraCss: ['css/big-ideas.css'],
+    idea: 'pattern',
+    next: [
+      { id: 'handshakes', why: 'Another pattern in a list of counting answers.' },
+      { id: 'one-to-a-hundred', why: 'Another quick way through a list of numbers.' },
+    ],
+    ages: '9 to 13',
+    band: 'middle',
+    question: 'How many ways are there to climb a staircase, one or two steps at a time?',
+    pictureSvg: '<svg viewBox="0 0 60 60" width="60" height="60" aria-hidden="true" focusable="false"><g stroke="#1d1b2e" stroke-width="1.5"><rect x="4" y="10" width="12" height="9" rx="2" fill="#d8e8ff"/><rect x="18" y="10" width="12" height="9" rx="2" fill="#d8e8ff"/><rect x="32" y="10" width="24" height="9" rx="2" fill="#ffe3cc"/><rect x="4" y="25" width="26" height="9" rx="2" fill="#ffe3cc"/><rect x="32" y="25" width="12" height="9" rx="2" fill="#d8e8ff"/><rect x="46" y="25" width="10" height="9" rx="2" fill="#d8e8ff"/><rect x="4" y="40" width="26" height="9" rx="2" fill="#ffe3cc"/><rect x="32" y="40" width="24" height="9" rx="2" fill="#ffe3cc"/></g></svg>',
+    title: 'Climbing Stairs and the Fibonacci Numbers | Maths Courses',
+    description: 'Count the ways to climb a staircase one or two stairs at a time, find the pattern 1, 2, 3, 5, 8, and see why each number is the sum of the two before.',
+    navLabel: 'Fibonacci stairs',
+    titleContains: 'Fibonacci Numbers',
+    headingPattern: 'Climbing stairs and the Fibonacci numbers',
   },
 ];
 

@@ -10,6 +10,7 @@ import { pathToFileURL } from 'node:url';
 interface BigIdeasPageData {
   id: string;
   flatName?: string;
+  courseTopics?: string[];
   title: string;
   description: string;
   navLabel: string;

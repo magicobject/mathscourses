@@ -495,14 +495,14 @@ test('praise is said only after a right answer, is true to how the child got the
   expect(secondLine).not.toBe(firstLine);
 });
 
-// Tester finding (16 Dec 2026): after the worked answer has been shown, "Done: let me try again" must not lead to "first go" praise.
+// Tester finding (16 Dec 2026): after the worked answer has been shown, "I'm ready to try again" must not lead to "first go" praise.
 test('a second go after seeing the worked answer is never praised as a first go', async ({ page }) => {
   await page.goto('/courses/ks2/y6-equations.html');
   const q = page.locator('.q', { hasText: 'How many pairs have 3x' });
   await q.locator('.q-form input').fill('4');
   await q.getByRole('button', { name: 'Check' }).click();
   await expect(q.locator('.q-feedback')).toHaveText(/Here is why:$/);
-  const tryAgain = q.getByRole('button', { name: 'Done: let me try again' });
+  const tryAgain = q.getByRole('button', { name: "I'm ready to try again" });
   for (let i = 0; i < 6 && !(await tryAgain.isVisible()); i += 1) await q.locator('.btn-stuck').click();
   await tryAgain.click();
   await q.locator('.q-form input').fill('4');

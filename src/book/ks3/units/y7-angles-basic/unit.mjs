@@ -7,6 +7,6 @@ export const UNIT = {
   blurb: "Use a protractor, then the facts about angles at a point",
   needs: ["y6-angles","y6-draw-shapes"],
   leadsTo: ["shapes-angles"],
-  words: ["angle","protractor","acute-angle","right-angle","obtuse-angle","reflex-angle","vertically-opposite","perpendicular"],
+  words: ["angle","vertex","protractor","acute-angle","right-angle","obtuse-angle","reflex-angle","vertically-opposite","perpendicular"],
   flip: "Start with the total and work back: if two angles on a straight line differ by 70 degrees, take 70 from 180 and share what is left to find the smaller angle.",
 };
