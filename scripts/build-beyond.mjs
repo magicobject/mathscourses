@@ -15,7 +15,7 @@ import { GLOSSARY } from '../src/book/beyond/glossary.mjs';
 import { BEYOND_PAGES, beyondTopicTitle, beyondTopicDescription } from '../src/book/beyond/pages.mjs';
 import { BEYOND_EXTERNAL_BOOKS, BEYOND_EXTERNAL_BOOK_NAMES } from '../src/book/beyond/external-books.mjs';
 import { PAPERS, PAPER_KINDS, PAPER_STYLES } from '../src/book/beyond/papers.mjs';
-import { routeTokens } from '../src/book/beyond/route.mjs';
+import { groupPapersByAudience, routeTokens } from '../src/book/beyond/route.mjs';
 import { buildTopicBook } from './build-topic-book.mjs';
 import { buildBeyondPapers, renderPapersList } from './beyond-papers.mjs';
 
@@ -43,7 +43,9 @@ await buildTopicBook({
   requireRoadmap: true,
   extraTokens: {
     ...routeTokens(),
-    'practice-papers': () => renderPapersList(PAPERS, { kinds: PAPER_KINDS, styles: PAPER_STYLES, titleOf: topicTitle }),
+    'practice-papers': () => groupPapersByAudience(PAPERS)
+      .map(({ name, papers }) => `<h3>${name}</h3>\n      ${renderPapersList(papers, { kinds: PAPER_KINDS, styles: PAPER_STYLES, titleOf: topicTitle })}`)
+      .join('\n      '),
   },
 });
 

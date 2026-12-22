@@ -116,6 +116,10 @@ Each solution is written for a student who got it wrong, and in this order:
 4. `<p><b>The trap:</b> ...</p>`: the commonest wrong route, naming its option ("option A"), and how to avoid it.
 5. `<p><b>What the question tests:</b> ...</p>`: the examiner's thinking. Why the question is built the way it is (why the powers do not match, why it asks for a sum of answers), and, where the question is gentler than the exam, what the exam-hard version would add. This is where a student learns why a simple example still trains the real thing.
 
+### The end of the paper, and the mark codes
+
+After the last question, every source ends with the "What to do next" box (`<div class="key paper-next">`): read the linked pages again, try the partner paper (linked by its registry title), then do a real past paper. It has no heading, because an `<h3>` would count as a question. A long paper also explains its mark codes before the first question (a student may skip question 1). `test-unit/beyond-paper-signposting.test.mjs` checks both. The two lists of papers and the line on each route are grouped by who a paper suits, worked out from its `parts` (`audienceOfPaper` in `src/book/beyond/route.mjs`).
+
 ## 4. Kind by kind: what the build and the tests enforce
 
 | Rule | guided | open (exam conditions) |
