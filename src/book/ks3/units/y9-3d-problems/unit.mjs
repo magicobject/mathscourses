@@ -7,6 +7,6 @@ export const UNIT = {
   blurb: "Volume and surface area of combined solids",
   needs: ["y8-volume-prisms","y9-pythagoras"],
   leadsTo: ["area-perimeter","pythagoras"],
-  words: ["pyramid","cone","sphere","vertex","face","edge","cylinder","composite-shape","surface-area","volume","pi"],
+  words: ["pyramid","cone","sphere","vertex","face","edge","cylinder","composite-shape","surface-area","volume","cross-section","pi"],
   flip: "Start with the volume and work back to a length: if a prism with an L-shaped end is 4 cm long and holds 96 cubic centimetres, the end has an area of 24 square centimetres.",
 };
