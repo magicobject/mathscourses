@@ -1,0 +1,430 @@
+<h3>Section A: mathematical knowledge</h3>
+<div class="q" data-type="mc">
+  <p class="qtext">The equation {m:x^2-6x+k=0} has two distinct real roots, and the roots differ by 4. What is the value of {m:k}?</p>
+  <ul class="options">
+    <li data-why="That uses (root of the discriminant) divided by 2a as the gap between the roots. The two roots are (6 + &radic;D)/2 and (6 &minus; &radic;D)/2, so the gap is &radic;D itself, not &radic;D/2.">{m:-7}</li>
+    <li data-correct>{m:5}</li>
+    <li data-why="That sets 36 &minus; 4k equal to 4. The gap is &radic;(36 &minus; 4k), so squaring the equation &radic;(36 &minus; 4k) = 4 gives 36 &minus; 4k = 16: the 4 on the right must be squared too.">{m:8}</li>
+    <li data-why="That is the value that makes the discriminant zero, so the two roots are equal and their gap is 0, not 4.">{m:9}</li>
+    <li data-why="That drops the 4 in 4ac: the discriminant of x^2 &minus; 6x + k is 36 &minus; 4k, not 36 &minus; k.">{m:20}</li>
+  </ul>
+  <div class="solution">
+    <p><b>Habit:</b> use the sum and the product of the roots instead of finding the roots ({see:gym-algebra-fast#3}).</p>
+    <p><b>Quickest route (under a minute):</b> the roots add up to 6 and differ by 4, so they are 1 and 5 (half of {m:6-4} and half of {m:6+4}). The constant term is their product: {m:k=1*5=5}.</p>
+    <p><b>A slower, safe route (about 2 minutes):</b> the roots are {m:frac(6+sqrt(36-4k), 2)} and {m:frac(6-sqrt(36-4k), 2)}, so they differ by {m:sqrt(36-4k)}. Set {m:sqrt(36-4k)=4}, square: {m:36-4k=16}, so {m:k=5}. Check: {m:x^2-6x+5=(x-1)(x-5)}, roots 1 and 5, which differ by 4.</p>
+    <p><b>Answer:</b> B.</p>
+    <p><b>The trap:</b> taking {m:frac(sqrt(D), 2)} as the gap between the roots (option A), one halving too many. Writing the two roots out in full shows the gap is {m:sqrt(36-4k)}.</p>
+    <p><b>What the question tests:</b> whether you see the roots as a pair with a known sum. A harder version could put letters everywhere (&ldquo;the roots differ by {m:d}; find {m:k} in terms of {m:d}&rdquo;), where the sum-and-product route is the only quick one.</p>
+    <p><b>Where it is taught:</b> {see:gym-algebra-fast#3}, and the A-level page <a href="../../a-level/quadratics.html">Quadratics</a>.</p>
+  </div>
+</div>
+<div class="q" data-type="mc">
+  <p class="qtext">The sum of the first {m:n} terms of a sequence is {m:2n^2+5n}, for every positive integer {m:n}. What is the 10th term of the sequence?</p>
+  <ul class="options">
+    <li data-why="That divides the sum of the first 10 terms by 10, which gives the mean of the first 10 terms, not the 10th term.">{m:25}</li>
+    <li data-correct>{m:43}</li>
+    <li data-why="That differentiates 2n^2 + 5n to get 4n + 5. The terms come from differences of sums, not from a derivative.">{m:45}</li>
+    <li data-why="That is the sum of the first 11 terms minus the sum of the first 10, which is the 11th term.">{m:47}</li>
+    <li data-why="That is the sum of the first 10 terms, not the 10th term on its own.">{m:250}</li>
+  </ul>
+  <div class="solution">
+    <p><b>Habit:</b> read what is given (a sum of terms, not a term) and use the smallest cases to check ({see:habit-read-question#1}, {see:habit-small-cases#1}).</p>
+    <p><b>Quickest route (about a minute):</b> the 10th term is the sum of the first 10 terms minus the sum of the first 9: {m:(2*100+50)-(2*81+45)=250-207=43}.</p>
+    <p><b>A slower, safe route (about 2 minutes):</b> the first term is the sum of the first 1 term, {m:2+5=7}. The sum of the first 2 terms is {m:8+10=18}, so the second term is 11; the sum of the first 3 is {m:18+15=33}, so the third term is 15. The terms go up by 4, so the 10th term is {m:7+9*4=43}.</p>
+    <p><b>Answer:</b> B.</p>
+    <p><b>The trap:</b> answering with the sum itself (option E) or with the 11th term (option D). Say in words which two sums you are subtracting before you work them out.</p>
+    <p><b>What the question tests:</b> the difference between a sum and a term. A harder version could give a sum that is not a quadratic (such as {m:2^n-1}), so the sequence is not arithmetic, and only the subtraction works.</p>
+    <p><b>Where it is taught:</b> {see:habit-small-cases#1}, and the A-level page <a href="../../a-level/series-arithmetic.html">Arithmetic sequences and series</a>.</p>
+  </div>
+</div>
+<div class="q" data-type="mc">
+  <p class="qtext">The polynomial {m:p(x)=x^3+ax^2+bx-10} has {m:(x+2)} as a factor. When {m:p(x)} is divided by {m:(x-1)} the remainder is {m:-6}. What is the value of {m:a}?</p>
+  <ul class="options">
+    <li data-why="That uses p(2) = 0. If (x + 2) is a factor, the root is x = &minus;2, so the condition is p(&minus;2) = 0.">{m:-2}</li>
+    <li data-why="That leaves out the constant term &minus;10 when working out p(&minus;2) and p(1).">{m:-1}</li>
+    <li data-correct>{m:4}</li>
+    <li data-why="That sets p(1) = 0, as if (x &minus; 1) were a factor too. The remainder is &minus;6, so p(1) = &minus;6.">{m:6}</li>
+    <li data-why="That sets p(1) = 6. The remainder is &minus;6: the sign matters.">{m:8}</li>
+  </ul>
+  <div class="solution">
+    <p><b>Habit:</b> turn each fact you are given into one equation ({see:habit-read-question#1}).</p>
+    <p><b>Quickest route (about 2 minutes):</b> the factor gives {m:p(-2)=-8+4a-2b-10=0}, so {m:2a-b=9}. The remainder gives {m:p(1)=1+a+b-10=-6}, so {m:a+b=3}. Add the two equations: {m:3a=12}, so {m:a=4} (and {m:b=-1}).</p>
+    <p><b>A slower, safe route:</b> the same two equations, then check with the values found: {m:p(x)=x^3+4x^2-x-10}, {m:p(-2)=-8+16+2-10=0} and {m:p(1)=1+4-1-10=-6}. The check takes 30 seconds and catches every sign slip.</p>
+    <p><b>Answer:</b> C.</p>
+    <p><b>The trap:</b> using {m:p(2)} for the factor {m:(x+2)} (option A). The factor {m:(x+2)} means {m:x=-2} is a root.</p>
+    <p><b>What the question tests:</b> the factor theorem and the remainder theorem side by side, with the signs set so that each slip gives a different option.</p>
+    <p><b>Where it is taught:</b> {see:habit-read-question#1}, and the A-level page <a href="../../a-level/polynomials.html">Polynomials and the factor theorem</a>.</p>
+  </div>
+</div>
+<div class="q" data-type="mc">
+  <p class="qtext">What is the sum of all the real solutions of {m:4^x-12*2^x+32=0}?</p>
+  <ul class="options">
+    <li data-correct>{m:5}</li>
+    <li data-why="That is the product of the two solutions, 2 &times; 3, not their sum.">{m:6}</li>
+    <li data-why="That is the larger value of 2^x, not a value of x. Each value of 2^x must be turned back into x, and there are two of them.">{m:8}</li>
+    <li data-why="That adds the two values of 2^x (4 and 8). The question asks about x, so each value of 2^x must be turned back into x.">{m:12}</li>
+    <li data-why="That is the product of the two values of 2^x (4 &times; 8), from the constant term of the quadratic. The question asks about x.">{m:32}</li>
+  </ul>
+  <div class="solution">
+    <p><b>Habit:</b> spot a quadratic in disguise ({see:habit-change-viewpoint#1}).</p>
+    <p><b>Quickest route (about a minute):</b> put {m:y=2^x}, so {m:4^x=y^2} and {m:y^2-12y+32=0}, that is {m:(y-4)(y-8)=0}. So {m:2^x=4} or {m:2^x=8}, giving {m:x=2} or {m:x=3}. The sum is 5.</p>
+    <p><b>A slower, safe route:</b> try small whole numbers: {m:x=2} gives {m:16-48+32=0} and {m:x=3} gives {m:64-96+32=0}. A quadratic in {m:2^x} has at most two values of {m:2^x}, so there are at most two solutions, and you have found both.</p>
+    <p><b>Answer:</b> A.</p>
+    <p><b>The trap:</b> stopping at the values of {m:2^x} (options C, D and E). Read the last line of the question again: it asks about {m:x}.</p>
+    <p><b>What the question tests:</b> seeing {m:4^x} as {m:(2^x)^2}. A harder version could make one value of {m:2^x} negative, so that it gives no solution, and asks how many solutions there are.</p>
+    <p><b>Where it is taught:</b> {see:habit-change-viewpoint#1}, {see:gym-powers-logs#1}, and the A-level page <a href="../../a-level/exponentials-logs.html">Exponentials and logarithms</a>.</p>
+  </div>
+</div>
+<div class="q" data-type="mc">
+  <p class="qtext">How many solutions does the equation {m:2 sin^2(x)=sin x} have in the interval {m:0<=x<=2pi}?</p>
+  <ul class="options">
+    <li data-why="That divides both sides by sin x, losing every solution with sin x = 0, and then keeps only the first solution of sin x = 1/2, x = &pi;/6. The sine graph reaches 1/2 twice between 0 and 2&pi;.">{m:1}</li>
+    <li data-why="That divides both sides by sin x, which throws away every solution with sin x = 0.">{m:2}</li>
+    <li data-why="That counts only the solutions of sin x = 0 and forgets the other factor, 2 sin x &minus; 1 = 0.">{m:3}</li>
+    <li data-why="That misses x = 2&pi;. The interval includes both ends, and sin 2&pi; = 0.">{m:4}</li>
+    <li data-correct>{m:5}</li>
+  </ul>
+  <div class="solution">
+    <p><b>Habit:</b> count solutions by looking at the graph ({see:gym-sketching#3}).</p>
+    <p><b>Quickest route (about a minute):</b> {m:2 sin^2(x)-sin x=sin x(2 sin x-1)=0}. So {m:sin x=0}, which happens at {m:0}, {m:pi} and {m:2pi} (3 solutions), or {m:sin x=frac(1, 2)}, which happens at {m:frac(pi, 6)} and {m:frac(5pi, 6)} (2 solutions). In all, 5.</p>
+    <p><b>A slower, safe route:</b> sketch {m:y=sin x} from 0 to {m:2pi} and draw the lines {m:y=0} and {m:y=frac(1, 2)}. Count the crossings, including both ends of the interval.</p>
+    <p><b>Answer:</b> E.</p>
+    <p><b>The trap:</b> dividing by {m:sin x} (option B). Never divide by something that could be zero: move everything to one side and factorise.</p>
+    <p><b>What the question tests:</b> two separate habits: not dividing by zero, and reading the ends of an interval. A harder version could use a less familiar interval (such as {m:-pi<x<3pi}) so that counting from the graph is the only safe way.</p>
+    <p><b>Where it is taught:</b> {see:gym-sketching#3}, and the A-level page <a href="../../a-level/trig-identities.html">Trigonometric identities and equations</a>.</p>
+  </div>
+</div>
+<div class="q" data-type="mc">
+  <p class="qtext">The curve {m:y=x(4-x)} and the line {m:y=x} enclose a finite region. What is the area of the region?</p>
+  <ul class="options">
+    <li data-why="That integrates (curve minus line) from 0 to 4, where the curve meets the x-axis. The region ends where the curve meets the line, at x = 3.">{m:frac(8, 3)}</li>
+    <li data-correct>{m:frac(9, 2)}</li>
+    <li data-why="That is the area under the curve from 0 to 3. The triangle under the line must be taken away.">{m:9}</li>
+    <li data-why="That is the whole area under the curve, from 0 to 4. The region is bounded by the line, not by the x-axis.">{m:frac(32, 3)}</li>
+    <li data-why="That adds the line to the curve instead of subtracting it.">{m:frac(27, 2)}</li>
+  </ul>
+  <div class="solution">
+    <p><b>Habit:</b> draw it first, so you know which graph is on top and where the region ends ({see:habit-draw#1}).</p>
+    <p><b>Quickest route (about 2 minutes):</b> the graphs meet where {m:4x-x^2=x}, that is {m:x(3-x)=0}, so {m:x=0} or {m:x=3}. Between them the curve is above the line, so the area is {m:int(0, 3) (3x-x^2) dx=[frac(3x^2, 2)-frac(x^3, 3)]=frac(27, 2)-9=frac(9, 2)}.</p>
+    <p><b>A slower, safe route (about 3 minutes):</b> area under the curve from 0 to 3, {m:int(0, 3) (4x-x^2) dx=18-9=9}, minus the triangle under the line, {m:frac(1, 2)*3*3=frac(9, 2)}. This leaves {m:frac(9, 2)}.</p>
+    <p><b>Answer:</b> B.</p>
+    <p><b>The trap:</b> integrating up to 4, where the curve meets the x-axis (option A), or forgetting the line (option C). The sketch shows both.</p>
+    <p><b>What the question tests:</b> setting up the integral. The integration itself takes seconds; the marks are in the limits and in which graph is on top. A harder version could have the graphs swapping over, so the area must be split into two integrals.</p>
+    <p><b>Where it is taught:</b> {see:habit-draw#1}, and the A-level page <a href="../../a-level/area-between-curves.html">Area between curves and integration as a limit</a>.</p>
+  </div>
+</div>
+<div class="q" data-type="mc">
+  <p class="qtext">For how many integer values of {m:k} does the curve {m:y=x^3+kx^2+3x} have no stationary points?</p>
+  <ul class="options">
+    <li data-why="That assumes every cubic has a stationary point. A cubic whose gradient is always positive, such as x^3 + x, has none.">{m:0}</li>
+    <li data-why="That counts only the positive values of k. The condition is k^2 &lt; 9, so the negative values &minus;1 and &minus;2, and 0, count too.">{m:2}</li>
+    <li data-correct>{m:5}</li>
+    <li data-why="That includes k = 3 and k = &minus;3. For those the gradient is 3(x &plusmn; 1)^2, and the gradient is zero at one point, so the curve has a stationary point there (a stationary point of inflexion is still a stationary point).">{m:7}</li>
+    <li data-why="That uses k for the middle coefficient of the gradient. The gradient is 3x^2 + 2kx + 3, so the middle coefficient is 2k and the discriminant is 4k^2 &minus; 36.">{m:11}</li>
+    <li data-why="That uses k for the middle coefficient of the gradient (it is 2k), and also includes the end values where the discriminant is zero.">{m:13}</li>
+  </ul>
+  <div class="solution">
+    <p><b>Habit:</b> a square is never negative, so complete the square to see when the gradient is always positive ({see:habit-estimate-bound#3}).</p>
+    <p><b>Quickest route (about 2 minutes):</b> {m:frac(dy, dx)=3x^2+2kx+3}. There is no stationary point when this is never zero, that is when its discriminant is negative: {m:4k^2-36<0}, so {m:k^2<9} and {m:-3<k<3}. The integers are {m:-2}, {m:-1}, 0, 1 and 2: five of them.</p>
+    <p><b>A slower, safe route:</b> complete the square: {m:3x^2+2kx+3=3(x+frac(k, 3))^2+3-frac(k^2, 3)}. This is always positive when {m:3-frac(k^2, 3)>0}, that is {m:k^2<9}. At {m:k=3} the gradient is {m:3(x+1)^2}, which is zero at {m:x=-1}, so {m:k=3} is out.</p>
+    <p><b>Answer:</b> C.</p>
+    <p><b>The trap:</b> letting the discriminant be zero as well (option D). &ldquo;No stationary points&rdquo; means the gradient is never zero, so the discriminant must be strictly negative.</p>
+    <p><b>What the question tests:</b> turning a statement about a curve into a statement about a quadratic. A harder version could hide the same step inside a question about an increasing function.</p>
+    <p><b>Where it is taught:</b> {see:habit-estimate-bound#3}, and the A-level page <a href="../../a-level/differentiation-applications.html">Tangents, normals and stationary points</a>.</p>
+  </div>
+</div>
+<div class="q" data-type="mc">
+  <p class="qtext">A geometric series has first term {m:a} and common ratio {m:r}, where {m:-1<r<1}. Its sum to infinity is 12. The squares of its terms form another geometric series, whose sum to infinity is 48. What is the value of {m:r}?</p>
+  <ul class="options">
+    <li data-why="That writes (1 + r)/(1 &minus; r) = 1/3, with the fraction upside down. Dividing the two sums gives (1 &minus; r)/(1 + r) = 48/144 = 1/3.">{m:-frac(1, 2)}</li>
+    <li data-why="That is r^2, the common ratio of the series of squares. The question asks for r.">{m:frac(1, 4)}</li>
+    <li data-why="That takes the ratio of the two sums, 48/144, to be r. That ratio is (1 &minus; r)/(1 + r).">{m:frac(1, 3)}</li>
+    <li data-correct>{m:frac(1, 2)}</li>
+    <li data-why="That gives the series of squares the ratio r instead of r^2, so its sum is written a^2/(1 &minus; r).">{m:frac(2, 3)}</li>
+  </ul>
+  <div class="solution">
+    <p><b>Habit:</b> factorise, then cancel: {m:1-r^2=(1-r)(1+r)} ({see:gym-algebra-fast#2}).</p>
+    <p><b>Quickest route (about 2 minutes):</b> {m:frac(a, 1-r)=12} and {m:frac(a^2, 1-r^2)=48}. Square the first: {m:frac(a^2, (1-r)^2)=144}. Divide the second by it: {m:frac((1-r)^2, (1-r)(1+r))=frac(1-r, 1+r)=frac(48, 144)=frac(1, 3)}. So {m:3-3r=1+r} and {m:r=frac(1, 2)}.</p>
+    <p><b>A slower, safe route (about 3 minutes):</b> test each option. For {m:r=frac(1, 2)}: {m:a=12(1-frac(1, 2))=6}, and the squares have first term 36 and ratio {m:frac(1, 4)}, with sum {m:frac(36, 3/4)=48}. It fits.</p>
+    <p><b>Answer:</b> D.</p>
+    <p><b>The trap:</b> stopping at {m:r^2=frac(1, 4)} (option B), or forgetting that squaring every term squares the ratio too (option E).</p>
+    <p><b>What the question tests:</b> eliminating a letter by dividing two equations, and the factorisation of {m:1-r^2}. Testing the options is a fair route in a multiple-choice paper when the algebra stalls.</p>
+    <p><b>Where it is taught:</b> {see:gym-algebra-fast#2}, {see:tmua-multiple-choice#2}, and the A-level page <a href="../../a-level/series-geometric.html">Geometric sequences and series</a>.</p>
+  </div>
+</div>
+<div class="q" data-type="mc">
+  <p class="qtext">The line {m:y=mx}, where {m:m>0}, is a tangent to the circle {m:x^2+y^2-8x+12=0}. What is the value of {m:m}?</p>
+  <ul class="options">
+    <li data-why="That writes the coefficient of x^2 after substituting as (1 + m) instead of (1 + m^2), giving 64 &minus; 48(1 + m) = 0.">{m:frac(1, 3)}</li>
+    <li data-why="That sets the distance from the centre to the line as |4m| = 2, leaving out the &radic;(1 + m^2) in the distance from a point to a line.">{m:frac(1, 2)}</li>
+    <li data-correct>{m:frac(1, sqrt(3))}</li>
+    <li data-why="That finds the 30&deg; angle between the line and the x-axis correctly, then takes its cosine. The gradient is the tangent of the angle.">{m:frac(sqrt(3), 2)}</li>
+    <li data-why="That takes the radius squared as 12 instead of 16 &minus; 12 = 4.">{m:sqrt(3)}</li>
+  </ul>
+  <div class="solution">
+    <p><b>Habit:</b> draw the situation to find the right triangle ({see:habit-draw#2}).</p>
+    <p><b>Quickest route (about a minute):</b> complete the square: {m:(x-4)^2+y^2=4}, centre {m:(4, 0)}, radius 2. Draw the tangent from the origin: the radius to the point of contact is at right angles to it, so the right triangle has hypotenuse 4 (origin to centre) and opposite side 2. The angle {m:theta} at the origin has {m:sin theta=frac(2, 4)}, so {m:theta=30deg} and {m:m=tan 30deg=frac(1, sqrt(3))}.</p>
+    <p><b>A slower, safe route (about 3 minutes):</b> substitute {m:y=mx}: {m:(1+m^2)x^2-8x+12=0}. A tangent meets the circle once, so the discriminant is zero: {m:64-48(1+m^2)=0}, {m:m^2=frac(1, 3)}, and with {m:m>0}, {m:m=frac(1, sqrt(3))}.</p>
+    <p><b>Answer:</b> C.</p>
+    <p><b>The trap:</b> finding the 30&deg; angle and then taking its cosine (option D), or its sine, which is the same number as option B. The gradient of a line is the tangent of its angle with the x-axis.</p>
+    <p><b>What the question tests:</b> whether you draw before you calculate. The sketch makes it a two-line question; the discriminant route works but takes three times as long.</p>
+    <p><b>Where it is taught:</b> {see:habit-draw#2}, and the A-level page <a href="../../a-level/circles.html">Circles</a>.</p>
+  </div>
+</div>
+<div class="q" data-type="mc">
+  <p class="qtext">In the expansion of {m:(1+ax)^6}, where {m:a>0}, the coefficient of {m:x^2} is 60. What is the coefficient of {m:x^3} in the expansion of {m:(1+ax)^6(1-x)}?</p>
+  <ul class="options">
+    <li data-correct>{m:100}</li>
+    <li data-why="That is the coefficient of x^3 in (1 + 2x)^6 alone. Multiplying by (1 &minus; x) also turns the x^2 term, 60x^2, into &minus;60x^3.">{m:160}</li>
+    <li data-why="That adds the 60 from the x^2 term instead of subtracting it. The bracket is (1 &minus; x), so 60x^2 times &minus;x gives &minus;60x^3.">{m:220}</li>
+    <li data-why="That uses 6 &times; 5 &times; 4 = 120 for the number of ways to choose 3 from 6, forgetting to divide by 3 &times; 2 &times; 1 = 6. The binomial coefficient is 20.">{m:900}</li>
+    <li data-why="That forgets to square a in the x^2 term: the term is 15(ax)^2 = 15a^2 x^2, so 15a^2 = 60 and a = 2, not 15a = 60 and a = 4. With a = 4 the expansion has 240x^2 and 1280x^3, and 1280 &minus; 240 = 1040.">{m:1040}</li>
+  </ul>
+  <div class="solution">
+    <p><b>Habit:</b> read what is given and what is asked: here, find {m:a} first, then only the two terms that can make {m:x^3} ({see:habit-read-question#1}).</p>
+    <p><b>Quickest route (about 2 minutes):</b> the {m:x^2} term of {m:(1+ax)^6} is {m:15(ax)^2}, so {m:15a^2=60}, {m:a^2=4} and, as {m:a>0}, {m:a=2}. In {m:(1+2x)^6} the {m:x^2} coefficient is 60 and the {m:x^3} coefficient is {m:20*2^3=160}. Multiplying by {m:(1-x)}, an {m:x^3} term comes from {m:160x^3} multiplied by 1 and from {m:60x^2} multiplied by {m:-x}: {m:160-60=100}.</p>
+    <p><b>A slower, safe route (about 3 minutes):</b> write out the first four terms of {m:(1+2x)^6}: {m:1+12x+60x^2+160x^3}. Multiply by {m:(1-x)} term by term and collect the {m:x^3} terms: {m:160x^3-60x^3=100x^3}.</p>
+    <p><b>Answer:</b> A.</p>
+    <p><b>The trap:</b> forgetting that the {m:x^2} term also reaches {m:x^3} once it is multiplied by {m:-x} (option B), or losing its minus sign (option C).</p>
+    <p><b>What the question tests:</b> two steps that must both be right: finding {m:a} from a coefficient, and picking every pair of terms that multiply to {m:x^3}. A harder version could leave {m:a} unknown in the answer, or ask for the term that does not contain {m:x} in an expansion with negative powers.</p>
+    <p><b>Where it is taught:</b> {see:habit-read-question#1}, {see:gym-algebra-fast#1}, and the A-level page <a href="../../a-level/binomial-positive.html">Binomial expansion (positive whole-number powers)</a>.</p>
+  </div>
+</div>
+<h3>Section B: mathematical reasoning</h3>
+<div class="q" data-type="mc">
+  <p class="qtext">The following statement about a positive integer {m:n} is true: &ldquo;If {m:n} leaves remainder 2 when divided by 3, then {m:n} is not a perfect square.&rdquo; Which of the following must also be true for every positive integer {m:n}?</p>
+  <ul class="options">
+    <li data-correct>If {m:n} is a perfect square, then {m:n} does not leave remainder 2 when divided by 3.</li>
+    <li data-why="That is the converse. It is false: 3 is not a perfect square, and leaves remainder 0.">If {m:n} is not a perfect square, then {m:n} leaves remainder 2 when divided by 3.</li>
+    <li data-why="That is the inverse (the converse of the contrapositive). It is false: 3 does not leave remainder 2, and is not a perfect square.">If {m:n} does not leave remainder 2 when divided by 3, then {m:n} is a perfect square.</li>
+    <li data-why="&ldquo;A only if B&rdquo; means &ldquo;if A, then B&rdquo;. So this says: if n is a perfect square, then n leaves remainder 2. It is false: 4 leaves remainder 1.">{m:n} is a perfect square only if {m:n} leaves remainder 2 when divided by 3.</li>
+    <li data-why="&ldquo;A if B&rdquo; means &ldquo;if B, then A&rdquo;, so this is the converse again, written the other way round. It is false: take n = 3.">{m:n} leaves remainder 2 when divided by 3 if {m:n} is not a perfect square.</li>
+  </ul>
+  <div class="solution">
+    <p><b>Habit:</b> write the claim, its converse and its contrapositive side by side ({see:habit-logic#1}).</p>
+    <p><b>Quickest route (under a minute):</b> the contrapositive of &ldquo;if A, then B&rdquo; is &ldquo;if not B, then not A&rdquo;, and it is always true when the statement is. Here not B is &ldquo;{m:n} is a perfect square&rdquo; and not A is &ldquo;{m:n} does not leave remainder 2&rdquo;. That is option A.</p>
+    <p><b>A slower, safe route (about 2 minutes):</b> rewrite every option as &ldquo;if ..., then ...&rdquo; and test it with {m:n=3} and {m:n=4}. Options B, C and E fail for 3, and option D fails for 4.</p>
+    <p><b>Answer:</b> A.</p>
+    <p><b>The trap:</b> the converse in disguise (options B and E). &ldquo;A if B&rdquo; puts the condition after the word &ldquo;if&rdquo;, wherever the &ldquo;if&rdquo; sits in the sentence.</p>
+    <p><b>What the question tests:</b> the four related statements, in four different wordings (&ldquo;if ..., then&rdquo;, &ldquo;only if&rdquo;, &ldquo;if&rdquo; placed second, and the converse and contrapositive). The maths about squares is there to give you numbers to test with, not to be proved.</p>
+    <p><b>Where it is taught:</b> {see:habit-logic#1}, {see:logic-language#2}, and the A-level page <a href="../../a-level/proof-logic.html">Logic: if, only if, necessary and sufficient</a>.</p>
+  </div>
+</div>
+<div class="q" data-type="mc">
+  <p class="qtext">Consider the statement: &ldquo;For every positive integer {m:n}, if {m:n} is an odd prime, then {m:n^2+4} is prime.&rdquo; Which of the following values of {m:n} is a counterexample to the statement?</p>
+  <ul class="options">
+    <li data-why="2^2 + 4 = 8 is not prime, and 2 is prime, but 2 is not odd, so the &ldquo;if&rdquo; part fails. A counterexample must make the whole &ldquo;if&rdquo; part true and the &ldquo;then&rdquo; part false.">{m:n=2}</li>
+    <li data-why="7 is an odd prime, and 7^2 + 4 = 53 is prime too, so n = 7 agrees with the statement.">{m:n=7}</li>
+    <li data-why="9^2 + 4 = 85 = 5 &times; 17 is not prime, but 9 is not prime either (9 = 3 &times; 3), so the &ldquo;if&rdquo; part fails.">{m:n=9}</li>
+    <li data-correct>{m:n=11}</li>
+    <li data-why="13 is an odd prime, and 13^2 + 4 = 173 is prime too (it has no prime factor up to 13, and 17^2 = 289 is more than 173), so n = 13 agrees with the statement.">{m:n=13}</li>
+    <li data-why="n = 11 is a counterexample: 11 is an odd prime and 11^2 + 4 = 125 = 5^3 is not prime.">None of these values is a counterexample.</li>
+  </ul>
+  <div class="solution">
+    <p><b>Habit:</b> negate the statement before you look for a counterexample ({see:habit-logic#2}).</p>
+    <p><b>Quickest route (about 2 minutes):</b> the negation is &ldquo;there is an odd prime {m:n} for which {m:n^2+4} is not prime&rdquo;. So a counterexample makes the &ldquo;if&rdquo; part true (an odd prime) and the &ldquo;then&rdquo; part false. Cross out 2 (not odd) and 9 (not prime) without any working. That leaves 7, 11 and 13: {m:7^2+4=53}, which is prime; {m:11^2+4=125=5^3}, which is not. So 11 is a counterexample.</p>
+    <p><b>A slower, safe route (about 3 minutes):</b> check 13 as well, so that you know option F is wrong for the right reason: {m:13^2+4=173}, and 173 is not divisible by 2, 3, 5, 7, 11 or 13, while {m:17^2=289>173}, so 173 is prime. Exactly one of the options, 11, is a counterexample.</p>
+    <p><b>Answer:</b> D.</p>
+    <p><b>The trap:</b> choosing a value that makes the conclusion false but not the hypothesis true (option A, where 8 is not prime, or option C, where 85 is not prime). Those values are not counterexamples, whatever {m:n^2+4} is.</p>
+    <p><b>What the question tests:</b> what a counterexample is: every part of the &ldquo;if&rdquo; must hold. A harder version could ask which of several statements a given value is a counterexample to, so that you have to check the hypothesis of each one.</p>
+    <p><b>Where it is taught:</b> {see:habit-logic#2}, {see:logic-language#4}, and the A-level page <a href="../../a-level/proof-methods.html">Proof: direct, exhaustion, counterexample</a>.</p>
+  </div>
+</div>
+<div class="q" data-type="mc">
+  <p class="qtext">Here are three statements about a real number {m:x}.</p>
+  <ol>
+    <li>{m:x^2=9} only if {m:x=3}.</li>
+    <li>{m:x=3} only if {m:x^2=9}.</li>
+    <li>{m:x^3=27} if and only if {m:x=3}.</li>
+  </ol>
+  <p class="qtext">Which of these statements are true for every real number {m:x}?</p>
+  <ul class="options">
+    <li data-why="Statement 2 says &ldquo;if x = 3, then x^2 = 9&rdquo;, which is true.">none of them</li>
+    <li data-why="Statement 1 says &ldquo;if x^2 = 9, then x = 3&rdquo;. It is false: x = &minus;3.">1 only</li>
+    <li data-why="Statement 3 is true too: the cube of a real number is 27 only when the number is 3, because x^3 increases as x increases.">2 only</li>
+    <li data-why="Statement 2 is true too: &ldquo;x = 3 only if x^2 = 9&rdquo; means &ldquo;if x = 3, then x^2 = 9&rdquo;.">3 only</li>
+    <li data-why="Statement 1 is false (take x = &minus;3), and statement 3 is true.">1 and 2 only</li>
+    <li data-why="Statement 1 is false: it says &ldquo;if x^2 = 9, then x = 3&rdquo;, and x = &minus;3 breaks it.">1 and 3 only</li>
+    <li data-correct>2 and 3 only</li>
+    <li data-why="Statement 1 is false: x = &minus;3 has x^2 = 9 but is not 3.">1, 2 and 3</li>
+  </ul>
+  <div class="solution">
+    <p><b>Habit:</b> rewrite every wording as &ldquo;if ..., then ...&rdquo; before you judge it ({see:logic-language#3}).</p>
+    <p><b>Quickest route (about 2 minutes):</b> &ldquo;A only if B&rdquo; means &ldquo;if A, then B&rdquo;. Statement 1: if {m:x^2=9}, then {m:x=3}: false, because of {m:x=-3}. Statement 2: if {m:x=3}, then {m:x^2=9}: true. Statement 3: both directions. If {m:x=3}, then {m:x^3=27}; and if {m:x^3=27}, then {m:x=3}, because {m:x^3} increases with {m:x}, so it takes the value 27 once. True.</p>
+    <p><b>A check:</b> look for a counterexample to each statement among a few values ({m:x=3}, {m:-3}, 0). Only statement 1 has one.</p>
+    <p><b>Answer:</b> G.</p>
+    <p><b>The trap:</b> reading &ldquo;only if&rdquo; as &ldquo;if&rdquo;, which swaps statements 1 and 2 (option F). The word &ldquo;only&rdquo; points to the conclusion.</p>
+    <p><b>What the question tests:</b> the wordings &ldquo;only if&rdquo; and &ldquo;if and only if&rdquo;. A harder version could ask the same thing about a statement where the maths is harder, so the translation into &ldquo;if ..., then ...&rdquo; has to be automatic.</p>
+    <p><b>Where it is taught:</b> {see:logic-language#3}, {see:habit-logic#3}.</p>
+  </div>
+</div>
+<div class="q" data-type="mc">
+  <p class="qtext">Which of the following is the negation of the statement &ldquo;Every student in the class who passed the test handed in all of the homework&rdquo;?</p>
+  <ul class="options">
+    <li data-why="That says something different from the negation: it rules out every passing student who handed everything in. The negation needs only one passing student who missed something, and in a class where nobody passed this option is true while the negation is false.">No student in the class who passed the test handed in all of the homework.</li>
+    <li data-correct>There is a student in the class who passed the test and did not hand in all of the homework.</li>
+    <li data-why="That is too strong: missing one piece of homework is enough to break the statement, so the student need not have handed in none.">There is a student in the class who passed the test and handed in none of the homework.</li>
+    <li data-why="That is about the students who did not pass, who play no part in the statement.">Every student in the class who did not pass the test handed in all of the homework.</li>
+    <li data-why="A student who did not pass cannot break a statement about the students who passed.">There is a student in the class who did not pass the test and handed in all of the homework.</li>
+    <li data-why="That is the converse of the statement, not its negation. A statement and its converse can both be true.">Every student in the class who handed in all of the homework passed the test.</li>
+  </ul>
+  <div class="solution">
+    <p><b>Habit:</b> negate one quantifier at a time: &ldquo;every ... has&rdquo; becomes &ldquo;there is one ... without&rdquo; ({see:logic-quantifiers#2}).</p>
+    <p><b>Quickest route (about a minute):</b> the statement is &ldquo;for every student, if the student passed, then the student handed in all the homework&rdquo;. Its negation: there is a student who passed and did not hand in all the homework. Not handing in all of it means missing at least one piece, which is option B.</p>
+    <p><b>A slower, safe route:</b> ask what would show the statement is false. One student who passed but missed some homework. Then check each option against that picture: only option B describes it exactly.</p>
+    <p><b>Answer:</b> B.</p>
+    <p><b>The trap:</b> negating every part of the sentence (option A), or making the negation too strong (option C). The negation of &ldquo;all of the homework&rdquo; is &ldquo;not all of it&rdquo;, not &ldquo;none of it&rdquo;.</p>
+    <p><b>What the question tests:</b> the negation of a statement with a hidden &ldquo;for every&rdquo; and an &ldquo;if&rdquo; inside it. Note what happens to a class where nobody passed: the statement is true there, and option A is true too, but the negation must be false. That is why option A cannot be the negation.</p>
+    <p><b>Where it is taught:</b> {see:logic-quantifiers#2}, {see:logic-language#4}.</p>
+  </div>
+</div>
+<div class="q" data-type="mc">
+  <p class="qtext">Which of the following is a necessary but not a sufficient condition for the real number {m:x} to satisfy {m:x^2>4x}?</p>
+  <ul class="options">
+    <li data-why="x &gt; 4 is sufficient (every such x works) but not necessary: x = &minus;1 satisfies x^2 &gt; 4x without it.">{m:x>4}</li>
+    <li data-why="That is exactly the solution set of x^2 &gt; 4x, so it is necessary and sufficient.">{m:x<0} or {m:x>4}</li>
+    <li data-why="x &gt; 0 is neither: x = 1 has x &gt; 0, but 1 squared is not greater than 4 times 1; and x = &minus;1 satisfies x^2 &gt; 4x without x &gt; 0. Dividing by x to get x &gt; 4 is safe only when x &gt; 0.">{m:x>0}</li>
+    <li data-why="x^2 &gt; 16 is sufficient (it means x &gt; 4 or x &lt; &minus;4, and both work) but not necessary: x = &minus;1 satisfies x^2 &gt; 4x without it.">{m:x^2>16}</li>
+    <li data-correct>{m:x!=2}</li>
+    <li data-why="x &lt; 4 is neither: x = 5 satisfies x^2 &gt; 4x without it, and x = 1 has x &lt; 4 but does not satisfy x^2 &gt; 4x.">{m:x<4}</li>
+  </ul>
+  <div class="solution">
+    <p><b>Habit:</b> a necessary condition follows from the statement; a sufficient condition is enough to give it ({see:logic-necessary-sufficient#2}).</p>
+    <p><b>Quickest route (about 2 minutes):</b> solve first: {m:x^2-4x=x(x-4)>0} exactly when {m:x<0} or {m:x>4}. A necessary condition must contain this whole set; it is not sufficient if it also contains some {m:x} from 0 to 4. Only {m:x!=2} does both: every solution of the inequality is not 2, but {m:x=1} is not 2 and does not satisfy it.</p>
+    <p><b>A slower, safe route:</b> mark the solution set on a number line. Shade each option&rsquo;s set and compare: sufficient means inside the solution set, necessary means covering it.</p>
+    <p><b>Answer:</b> E.</p>
+    <p><b>The trap:</b> choosing the condition that is sufficient but not necessary (options A and D). The direction matters: &ldquo;necessary for P&rdquo; means &ldquo;if P, then the condition&rdquo;.</p>
+    <p><b>What the question tests:</b> the two directions, with an answer that looks too weak to matter. A condition can be very weak and still be necessary.</p>
+    <p><b>Where it is taught:</b> {see:logic-necessary-sufficient#1}, {see:logic-necessary-sufficient#2}, and the A-level page <a href="../../a-level/inequalities.html">Inequalities</a>.</p>
+  </div>
+</div>
+<div class="q" data-type="mc">
+  <p class="qtext">Here are three statements about real numbers {m:a} and {m:b}.</p>
+  <ol>
+    <li>If {m:a>b}, then {m:a^2>b^2}.</li>
+    <li>If {m:a^2>b^2}, then {m:a>b}.</li>
+    <li>If {m:a>b}, then {m:a^3>b^3}.</li>
+  </ol>
+  <p class="qtext">Which of these statements are true for all real numbers {m:a} and {m:b}?</p>
+  <ul class="options">
+    <li data-why="Statement 3 is true: x^3 increases as x increases, for negative numbers as well as positive ones.">none of them</li>
+    <li data-why="Statement 1 is false: a = 1 and b = &minus;2 have a &gt; b but a^2 = 1 &lt; 4 = b^2.">1 only</li>
+    <li data-why="Statement 2 is false: a = &minus;3 and b = 1 have a^2 &gt; b^2 but a &lt; b.">2 only</li>
+    <li data-correct>3 only</li>
+    <li data-why="Both are false once negative numbers are allowed: a = 1, b = &minus;2 breaks statement 1, and a = &minus;3, b = 1 breaks statement 2.">1 and 2 only</li>
+    <li data-why="Statement 1 is false: a = 1 and b = &minus;2 have a &gt; b but a^2 &lt; b^2.">1 and 3 only</li>
+    <li data-why="Statement 2 is false: a = &minus;3 and b = 1 have a^2 &gt; b^2 but a &lt; b.">2 and 3 only</li>
+    <li data-why="Statements 1 and 2 are true for positive numbers only. The question says all real numbers.">1, 2 and 3</li>
+  </ul>
+  <div class="solution">
+    <p><b>Habit:</b> test a value against every option, choosing values that are awkward: negatives and zero ({see:tmua-multiple-choice#2}).</p>
+    <p><b>Quickest route (about 2 minutes):</b> try {m:a=1}, {m:b=-2}: {m:a>b} but {m:a^2<b^2}, so statement 1 is false. Try {m:a=-3}, {m:b=1}: {m:a^2>b^2} but {m:a<b}, so statement 2 is false. Statement 3: {m:a^3-b^3=(a-b)(a^2+ab+b^2)}, and {m:a^2+ab+b^2=(a+frac(b, 2))^2+frac(3b^2, 4)}, which is positive unless {m:a=b=0}. So if {m:a>b}, then {m:a^3-b^3>0}.</p>
+    <p><b>A slower, safe route:</b> sketch {m:y=x^2} and {m:y=x^3}. The cubic rises all the way along, so a bigger input always gives a bigger output; the parabola falls and then rises, so it does not.</p>
+    <p><b>Answer:</b> D.</p>
+    <p><b>The trap:</b> testing with positive numbers only (option H). The word &ldquo;all&rdquo; includes every negative number.</p>
+    <p><b>What the question tests:</b> whether you look for a counterexample where it is likely to be: at negative numbers. A harder version could add a condition such as {m:b>0} to one statement, so that you have to see which counterexamples are still allowed.</p>
+    <p><b>Where it is taught:</b> {see:tmua-multiple-choice#2}, {see:habit-estimate-bound#3}.</p>
+  </div>
+</div>
+<div class="q" data-type="mc">
+  <p class="qtext">A student solves the equation {m:sqrt(x+10)=2x-1} as follows.</p>
+  <ol>
+    <li>Square both sides: {m:x+10=4x^2-4x+1}.</li>
+    <li>So {m:4x^2-5x-9=0}.</li>
+    <li>So {m:(4x-9)(x+1)=0}.</li>
+    <li>So {m:x=frac(9, 4)} or {m:x=-1}, and these are the solutions of the equation.</li>
+  </ol>
+  <p class="qtext">Which of the following best describes the argument?</p>
+  <ul class="options">
+    <li data-why="x = &minus;1 gives &radic;9 = 3 on the left and 2(&minus;1) &minus; 1 = &minus;3 on the right, so it is not a solution.">The argument is correct.</li>
+    <li data-why="Squaring is allowed: every solution of the original equation is still a solution of line 1. The problem is that the step does not go back the other way.">Line 1 is wrong: squaring both sides of an equation is never allowed.</li>
+    <li data-why="(2x &minus; 1)^2 = 4x^2 &minus; 4x + 1, and taking x + 10 from both sides gives 4x^2 &minus; 5x &minus; 9 = 0. Line 2 is correct.">Line 2 is wrong: the algebra contains an error.</li>
+    <li data-why="(4x &minus; 9)(x + 1) = 4x^2 + 4x &minus; 9x &minus; 9 = 4x^2 &minus; 5x &minus; 9, so line 3 is correct.">Line 3 is wrong: the quadratic has been factorised incorrectly.</li>
+    <li data-correct>Lines 1 to 3 are correct, but line 4 is wrong: only {m:x=frac(9, 4)} is a solution.</li>
+    <li data-why="x = &minus;1 makes the right-hand side 2(&minus;1) &minus; 1 = &minus;3, but a square root is never negative. It is x = 9/4 that works: &radic;(49/4) = 7/2 = 2(9/4) &minus; 1.">Lines 1 to 3 are correct, but line 4 is wrong: only {m:x=-1} is a solution.</li>
+    <li data-why="x = 9/4 works: &radic;(49/4) = 7/2 and 2(9/4) &minus; 1 = 7/2.">Lines 1 to 3 are correct, but line 4 is wrong: neither value is a solution.</li>
+  </ul>
+  <div class="solution">
+    <p><b>Habit:</b> spot a step that goes one way only, and check the candidates at the end ({see:logic-necessary-sufficient#3}).</p>
+    <p><b>Quickest route (about 2 minutes):</b> squaring goes one way: if {m:sqrt(x+10)=2x-1}, then {m:x+10=(2x-1)^2}, but not back again, because {m:x+10=(2x-1)^2} also holds when {m:sqrt(x+10)=-(2x-1)}. So lines 1 to 3 give candidates, which must be checked. {m:x=frac(9, 4)}: {m:sqrt(frac(49, 4))=frac(7, 2)} and {m:2(frac(9, 4))-1=frac(7, 2)}, a solution. {m:x=-1}: {m:sqrt(9)=3}, but {m:2(-1)-1=-3}, not a solution.</p>
+    <p><b>A slower, safe route:</b> check each line in turn. Line 2: {m:4x^2-4x+1-x-10=4x^2-5x-9}. Line 3: expand {m:(4x-9)(x+1)} to get the same. Then substitute both values in the original equation.</p>
+    <p><b>Answer:</b> E.</p>
+    <p><b>The trap:</b> blaming the squaring itself (option B). Squaring is a valid step; the error is treating it as reversible.</p>
+    <p><b>What the question tests:</b> the difference between &ldquo;if&rdquo; and &ldquo;if and only if&rdquo; inside a calculation. A harder version could hide the same flaw in a longer chain, or use a sine instead of a square (going from {m:sin a=sin b} to {m:a=b}).</p>
+    <p><b>Where it is taught:</b> {see:logic-necessary-sufficient#3}, {see:logic-judging-proofs#1}.</p>
+  </div>
+</div>
+<div class="q" data-type="mc">
+  <p class="qtext">The four lines below, in the wrong order, form a proof by contradiction that there are no integers {m:m} and {m:n} with {m:m^2=4n+3}.</p>
+  <ul class="tick">
+    <li>P: Then {m:m^2} is odd, so {m:m} is odd.</li>
+    <li>Q: Suppose that there are integers {m:m} and {m:n} with {m:m^2=4n+3}.</li>
+    <li>R: So {m:m=2k+1} for some integer {m:k}, and {m:4k^2+4k+1=4n+3}.</li>
+    <li>S: Rearranging gives {m:2(k^2+k-n)=1}. The left-hand side is even and the right-hand side is odd, which is impossible.</li>
+  </ul>
+  <p class="qtext">In which order should the lines be written?</p>
+  <ul class="options">
+    <li data-correct>Q, P, R, S</li>
+    <li data-why="Line P says &ldquo;then m^2 is odd&rdquo;, which uses the equation m^2 = 4n + 3 before line Q has introduced it.">P, Q, R, S</li>
+    <li data-why="Line R writes m = 2k + 1, which needs m to be odd: that is line P, so P must come first.">Q, R, P, S</li>
+    <li data-why="Line S rearranges the equation 4k^2 + 4k + 1 = 4n + 3, which line R produces, so R must come before S. A contradiction ends the proof.">Q, P, S, R</li>
+    <li data-why="Line R uses m and n before line Q has said what they are, and uses &ldquo;m is odd&rdquo; before line P.">R, Q, P, S</li>
+    <li data-why="Line S needs 4k^2 + 4k + 1 = 4n + 3 from line R, so it cannot come second.">Q, S, P, R</li>
+  </ul>
+  <div class="solution">
+    <p><b>Habit:</b> a proof by contradiction starts with &ldquo;suppose&rdquo; and ends with the impossible line ({see:logic-ordering-proofs#3}).</p>
+    <p><b>Quickest route (about a minute):</b> Q is the &ldquo;suppose&rdquo; line, so it comes first, and S contains the contradiction, so it comes last. That leaves P and R: R uses &ldquo;{m:m} is odd&rdquo;, which P proves, so P comes before R.</p>
+    <p><b>A slower, safe route:</b> for each line, write what it uses. P uses the equation (from Q). R uses &ldquo;{m:m} is odd&rdquo; (from P) and the equation. S uses {m:4k^2+4k+1=4n+3} (from R). The only order in which every line comes after what it uses is Q, P, R, S.</p>
+    <p><b>Answer:</b> A.</p>
+    <p><b>The trap:</b> putting R before P (option C) because R looks like the &ldquo;set up&rdquo; line. Writing {m:m=2k+1} is allowed only once you know {m:m} is odd.</p>
+    <p><b>What the question tests:</b> what each line depends on. A harder version could have six or seven lines, some of which could go in more than one place, with options that differ by one swap at a time.</p>
+    <p><b>Where it is taught:</b> {see:logic-ordering-proofs#1}, {see:logic-ordering-proofs#3}, and the A-level page <a href="../../a-level/proof-contradiction.html">Proof by contradiction</a>.</p>
+  </div>
+</div>
+<div class="q" data-type="mc">
+  <p class="qtext">Which one of the following statements is true?</p>
+  <ul class="options">
+    <li data-why="False: take x = &minus;2. Then y^2 would have to be &minus;1, and no real number has a negative square.">For every real number {m:x}, there is a real number {m:y} such that {m:y^2=x+1}.</li>
+    <li data-correct>There is a real number {m:y} such that, for every real number {m:x}, {m:xy=x}.</li>
+    <li data-why="False: take x = 1. Then (x &minus; 1)y = 0 for every y, never 2.">For every real number {m:x}, there is a real number {m:y} such that {m:(x-1)y=2}.</li>
+    <li data-why="False: whatever y is chosen, a large enough x (for example x = |y| + 2) has x^2 &gt; x + y. &ldquo;There is a y such that, for every x&rdquo; needs one y that works for all x at once.">There is a real number {m:y} such that, for every real number {m:x}, {m:x+y>x^2}.</li>
+    <li data-why="False: take x = 1/4. A positive y below 1/4 has y^2 below 1/16, which is less than 1/4. It does hold for x = 4 (take y = 3), but it must hold for every positive x.">For every positive real number {m:x}, there is a positive real number {m:y} such that {m:y<x} and {m:y^2>x}.</li>
+  </ul>
+  <div class="solution">
+    <p><b>Habit:</b> read the order of the quantifiers: &ldquo;there is a {m:y} such that for every {m:x}&rdquo; asks for one {m:y} that works for all {m:x} ({see:logic-quantifiers#3}).</p>
+    <p><b>Quickest route (about 3 minutes):</b> look for the one {m:y} in option B: {m:y=1} gives {m:xy=x} for every {m:x}. So B is true. The others each have a counterexample: {m:x=-2} for A, {m:x=1} for C, a large {m:x} for D, and {m:x=frac(1, 4)} for E.</p>
+    <p><b>A slower, safe route:</b> for each &ldquo;for every&rdquo; statement, try awkward values first (0, 1, a negative number, a number between 0 and 1); for each &ldquo;there is&rdquo; statement, try to name the number.</p>
+    <p><b>Answer:</b> B.</p>
+    <p><b>The trap:</b> option E, which works for every {m:x} greater than 1, so testing with whole numbers greater than 1 makes it look true. {m:x=1} is a counterexample (a {m:y} below 1 has {m:y^2} below 1), and so is every fraction between 0 and 1.</p>
+    <p><b>What the question tests:</b> the order of two quantifiers, and the habit of testing small and awkward values. A harder version could use the same structure with functions: &ldquo;there is a {m:k} such that {m:f(x)<k} for every {m:x}&rdquo; is very different from &ldquo;for every {m:x} there is a {m:k}&rdquo;.</p>
+    <p><b>Where it is taught:</b> {see:logic-quantifiers#3}, {see:logic-quantifiers#1}.</p>
+  </div>
+</div>
+<div class="q" data-type="mc">
+  <p class="qtext">The integers {m:a}, {m:b} and {m:c} satisfy {m:a+b+c=0}. Here are three statements.</p>
+  <ol>
+    <li>{m:a^3+b^3+c^3} is a multiple of 6.</li>
+    <li>{m:a^2+b^2+c^2} is a multiple of 4.</li>
+    <li>{m:abc} is even.</li>
+  </ol>
+  <p class="qtext">Which of these statements must be true?</p>
+  <ul class="options">
+    <li data-why="Statement 3 is always true: a, b and c cannot all be odd, because three odd numbers add up to an odd number, not 0.">none of them</li>
+    <li data-why="Statement 3 is always true as well: if a, b and c were all odd, their sum would be odd, not 0.">1 only</li>
+    <li data-why="Statement 2 is false: a = 1, b = 1, c = &minus;2 gives 1 + 1 + 4 = 6, which is not a multiple of 4.">2 only</li>
+    <li data-why="Statement 1 is true as well: when a + b + c = 0, a^3 + b^3 + c^3 = 3abc, and abc is even, so 3abc is a multiple of 6.">3 only</li>
+    <li data-why="Statement 2 is false: a = 1, b = 1, c = &minus;2 gives 6. The sum of the squares is always even, but not always a multiple of 4.">1 and 2 only</li>
+    <li data-correct>1 and 3 only</li>
+    <li data-why="Statement 2 is false (a = 1, b = 1, c = &minus;2 gives 6), and statement 1 is true.">2 and 3 only</li>
+    <li data-why="Statement 2 is false: a = 1, b = 1, c = &minus;2 gives a^2 + b^2 + c^2 = 6.">1, 2 and 3</li>
+  </ul>
+  <div class="solution">
+    <p><b>Habit:</b> try small cases first, then prove what survives; a pattern is a guess until it is tested ({see:habit-small-cases#3}).</p>
+    <p><b>Quickest route (about 4 minutes):</b> small case {m:a=1}, {m:b=1}, {m:c=-2}: {m:a^3+b^3+c^3=1+1-8=-6}, {m:a^2+b^2+c^2=6}, {m:abc=-2}. Statement 2 fails, so options C, E, G and H go. Statement 3: if {m:a}, {m:b} and {m:c} were all odd, {m:a+b+c} would be odd, not 0; so one of them is even and {m:abc} is even. Statement 1: put {m:c=-(a+b)}: {m:a^3+b^3-(a+b)^3=-3a^2b-3ab^2=-3ab(a+b)=3abc}. Since {m:abc} is even, {m:3abc} is a multiple of 6.</p>
+    <p><b>A slower, safe route (about 5 minutes):</b> list a few more cases ({m:a=2}, {m:b=-1}, {m:c=-1}; {m:a=3}, {m:b=-1}, {m:c=-2}) to gain confidence, then prove statements 1 and 3 as above. Cases alone never prove &ldquo;must be true&rdquo;.</p>
+    <p><b>Answer:</b> F.</p>
+    <p><b>The trap:</b> trusting a pattern in statement 2 (the sum of the squares is always even, which looks close to a multiple of 4), giving option H; or not seeing that statement 3 proves statement 1 (option D).</p>
+    <p><b>What the question tests:</b> a chain of reasoning in which one statement does the work for another. The identity {m:a^3+b^3+c^3=3abc} (when {m:a+b+c=0}) is worth deriving in a line when you need it, rather than remembering.</p>
+    <p><b>Where it is taught:</b> {see:habit-small-cases#3}, {see:tmua-multiple-choice#4}.</p>
+  </div>
+</div>

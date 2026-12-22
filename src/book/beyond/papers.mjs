@@ -113,4 +113,15 @@ export const PAPERS = [
     needs: ['step-writing-answers', 'step-approach-paper', 'step-polynomial-roots', 'step-sums-telescoping', 'step-integration-tricks', 'step-inequalities-amgm'],
     summary: 'Six long questions, each worth 20 marks: four on pure maths, one on mechanics and one on probability. A real paper of this kind lasts three hours and has twice as many questions as count, so choosing is part of the skill: this course suggests you read all six, choose four, take two hours and count your best four answers, out of 80.',
   },
+  {
+    id: 'open-reasoning-paper',
+    title: 'Knowledge and reasoning: a full paper in exam conditions',
+    kind: 'open',
+    style: 'mc',
+    minutes: 75,
+    questions: 20,
+    parts: [3],
+    needs: ['logic-language', 'logic-necessary-sufficient', 'logic-quantifiers', 'logic-judging-proofs', 'logic-ordering-proofs', 'tmua-multiple-choice'],
+    summary: 'Twenty multiple-choice questions in 75 minutes: ten on algebra, sequences, trigonometry and calculus, and ten on logic and proof. No clues and an optional timer; check the whole paper at the end for full worked solutions.',
+  },
 ];
