@@ -3,7 +3,7 @@
 export const MORE = {
   deeper: `<p>A chart can be correct and still give the wrong idea. Look at the numbers on the axis first. Suppose a {term:bar-chart|bar chart} shows 52 and 55. If the scale starts at 50 instead of 0, the bars are 2 and 5 units tall. The second bar looks 2.5 times as tall as the first, but 55 is only about 6% more than 52.</p>
 <p>Take care with 3D pie charts too. A sector nearer to you can look bigger than it really is.</p>
-<p>In the 1850s, the nurse Florence Nightingale used a chart shaped like a flower to show where soldiers' deaths came from. Many people say it helped to persuade the government to improve army hospitals.</p>`,
+<p>In the 1850s, the nurse Florence Nightingale used a chart shaped like a flower to show where soldiers' deaths came from. Her charts were printed in her reports to the government about army hospitals.</p>`,
   next: {
     'y8-grouped-data': 'when there are many different values, you group them into classes before you draw the chart.',
     'y8-scatter': 'you plot two measurements for each person on one graph, to look for a link between them.',
