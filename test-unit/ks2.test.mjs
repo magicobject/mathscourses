@@ -180,3 +180,18 @@ for (const { id, q } of orderQuestions) {
     for (const [, slip] of q.matchAll(/data-if="([^"]+)"/g)) assert.ok(!matches(slip, keys, 'exact'), `slip ${slip} must be wrong`);
   });
 }
+
+test('a bar model that says its bars are the same length has rows that add up to the same number', () => {
+  const folder = new URL('../src/book/ks2/missions/', import.meta.url);
+  let checked = 0;
+  for (const { id } of missions.filter((m) => m.status === 'live')) {
+    const source = readFileSync(new URL(`${id}/page.html`, folder), 'utf8');
+    for (const [, bars, words] of source.matchAll(/data-manip="bar-model"[^>]*data-bars="([^"]*)" data-say="([^"]*)"/g)) {
+      if (!/same (total )?length/.test(words)) continue;
+      const totals = bars.split('|').map((row) => row.split(',').reduce((sum, part) => sum + Number(part.split(':')[1]), 0));
+      assert.ok(totals.every((total) => Math.abs(total - totals[0]) < 1e-9), `${id}: ${bars}`);
+      checked += 1;
+    }
+  }
+  assert.ok(checked > 20, `only ${checked} bar models checked`);
+});
