@@ -73,4 +73,15 @@ export const PAPERS = [
     summary: 'Three multiple-choice questions on the habits, with no clues and an optional timer. Check the whole paper at the end to see the answers and worked solutions.',
     placeholder: true,
   },
+  {
+    id: 'open-reasoning-paper',
+    title: 'Knowledge and reasoning: a full paper in exam conditions',
+    kind: 'open',
+    style: 'mc',
+    minutes: 75,
+    questions: 20,
+    parts: [3],
+    needs: ['logic-language', 'logic-necessary-sufficient', 'logic-quantifiers', 'logic-judging-proofs', 'logic-ordering-proofs', 'tmua-multiple-choice'],
+    summary: 'Twenty multiple-choice questions in 75 minutes: ten on algebra, sequences, trigonometry and calculus, and ten on logic and proof. No clues and an optional timer; check the whole paper at the end for full worked solutions.',
+  },
 ];
