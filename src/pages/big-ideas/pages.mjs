@@ -492,7 +492,7 @@ export const BIG_IDEAS_PAGES = [
     idea: 'proof',
     next: [
       { id: 'triangle-angles', why: 'Another fact that is true of every triangle.' },
-      { id: 'seven-bridges', why: 'Another argument that shows something cannot be done.' },
+      { id: 'triangle-consequences', why: 'For older readers: how far this one rule reaches.' },
     ],
     ages: '8 to 12',
     band: 'middle',
@@ -656,6 +656,25 @@ export const BIG_IDEAS_PAGES = [
     navLabel: 'Any number base',
     titleContains: 'Number Base',
     headingPattern: 'Any number base you like',
+  },
+  {
+    id: 'triangle-consequences',
+    courseTopics: ['beyond/gym-inequalities', 'beyond/step-inequalities-amgm'],
+    extraCss: ['css/big-ideas.css'],
+    idea: 'generalisation',
+    next: [
+      { id: 'triangle-inequality', why: 'Where it starts: three sticks.' },
+      { id: 'pythagoras-picture', why: 'Another fact about triangles, proved by a picture.' },
+    ],
+    ages: '16 and up',
+    band: 'older',
+    question: 'What grows from the fact that a detour is never shorter?',
+    pictureSvg: '<svg viewBox="0 0 60 60" width="60" height="60" aria-hidden="true" focusable="false"><rect x="6" y="12" width="48" height="36" rx="5" fill="#d8e8ff" stroke="#1d1b2e" stroke-width="1.5"/><text x="30" y="36" font-family="sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#1d1b2e">|x+y|</text></svg>',
+    title: 'What the Triangle Inequality Leads To | Maths Courses',
+    description: 'From a detour to the modulus, bounds on polynomials, Cauchy-Schwarz and the Ravi substitution, for students aiming at STEP.',
+    navLabel: 'Triangle inequalities',
+    titleContains: 'Triangle Inequality',
+    headingPattern: 'What the triangle inequality leads to',
   },
 ];
 

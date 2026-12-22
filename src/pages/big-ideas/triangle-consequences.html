@@ -1,0 +1,109 @@
+<section class="hero" style="padding:56px 0 48px;">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Big ideas: generalisation</span>
+      <h1>What the triangle inequality leads to</h1>
+      <p class="lead">A detour is never shorter than the straight road. Said with numbers, and then with letters, that one plain fact grows into a whole family of inequalities, some of them used in university entrance papers such as STEP. Ages 16 and up.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap" style="max-width:780px;">
+    <p><a href="./">&larr; All the big ideas</a></p>
+
+    <details class="card">
+      <summary>A note for the grown-up</summary>
+      <p>This page is about taking one simple fact and seeing how far it reaches: from a triangle to numbers, polynomials, vectors and back to triangles.</p>
+      <p>Try asking: &ldquo;When are the two sides equal?&rdquo;, &ldquo;Which step would fail if a number were negative?&rdquo; and &ldquo;Can you find values that reach the bound?&rdquo;</p>
+      <p>A common slip is to subtract one inequality from another. Inequalities that point the same way can be added, but not subtracted.</p>
+    </details>
+
+    <h2>1. Try it</h2>
+    <p>The <b>modulus</b> |x| is the distance of x from 0, so |&minus;4| = 4. Work out both |x + y| and |x| + |y| for these pairs: (3, 4), (3, &minus;4), (&minus;3, &minus;4) and (0, &minus;5).</p>
+    <details class="card">
+      <summary>Check my answers</summary>
+      <p>(3, 4) gives 7 and 7. (3, &minus;4) gives 1 and 7. (&minus;3, &minus;4) gives 7 and 7. (0, &minus;5) gives 5 and 5.</p>
+    </details>
+
+    <h2>2. Spot the pattern</h2>
+    <p>Which is never the bigger of the two? And exactly when are they equal? Make your statement precise before you open the fold.</p>
+    <details class="card">
+      <summary>Check my answer</summary>
+      <p>For all real x and y, |x + y| &le; |x| + |y|. This is the triangle inequality for numbers. The two sides are equal exactly when xy &ge; 0: the numbers have the same sign, or at least one of them is 0.</p>
+    </details>
+
+    <h2>3. Why it works</h2>
+    <p>Both sides are zero or more, so it is enough to compare their squares. Using |x|&sup2; = x&sup2;,</p>
+    <p style="text-align:center;">(|x| + |y|)&sup2; &minus; (x + y)&sup2; = 2(|xy| &minus; xy).</p>
+    <p>A modulus is never less than the number inside it, so the right-hand side is zero or more, and it is zero exactly when xy &ge; 0. That proves both the inequality and the equality case.</p>
+
+    <h3>The other way round</h3>
+    <p>Write x as (x &minus; y) + y. Then |x| &le; |x &minus; y| + |y|, so |x| &minus; |y| &le; |x &minus; y|. Swapping x and y gives |y| &minus; |x| &le; |x &minus; y| too. Together,</p>
+    <p style="text-align:center;">| |x| &minus; |y| | &le; |x &minus; y|.</p>
+
+    <h3>Many terms at once</h3>
+    <p>Apply the inequality again and again (a proof by induction) and it holds for any number of terms: the modulus of a sum is at most the sum of the moduli. So a polynomial can be bounded without drawing its graph.</p>
+    <p>Suppose |x| &le; 1. How large can |x&sup3; &minus; 2x&sup2; + 3x &minus; 4| be? Find a bound, then decide whether any x reaches it.</p>
+    <details class="card">
+      <summary>Check my answer</summary>
+      <p>The bound is |x|&sup3; + 2|x|&sup2; + 3|x| + 4 &le; 1 + 2 + 3 + 4 = 10. It is reached: x = &minus;1 gives &minus;10.</p>
+    </details>
+
+    <h3>From numbers to arrows</h3>
+    <p>For two vectors <b>u</b> and <b>v</b>, write |<b>u</b>| for the length of <b>u</b>, and <b>u</b> &middot; <b>v</b> for their scalar (dot) product. Going along <b>u</b> then <b>v</b> is a detour compared with going straight, so |<b>u</b> + <b>v</b>| &le; |<b>u</b>| + |<b>v</b>|. Squaring both sides shows that this says the same as <b>u</b> &middot; <b>v</b> &le; |<b>u</b>| |<b>v</b>|.</p>
+    <p>In components, with <b>u</b> = (a, b) and <b>v</b> = (c, d), a stronger statement is (ac + bd)&sup2; &le; (a&sup2; + b&sup2;)(c&sup2; + d&sup2;). This is the <b>Cauchy&ndash;Schwarz inequality</b>.</p>
+    <p>Can you prove it with algebra alone?</p>
+    <details class="card">
+      <summary>Check my proof</summary>
+      <p>The right-hand side minus the left-hand side is (ad &minus; bc)&sup2;, which is never negative. Equality holds when ad = bc, that is, when the two vectors lie along the same line.</p>
+    </details>
+
+    <h3>Back to the triangle</h3>
+    <p>Let a, b and c be the sides of a triangle. The inscribed circle touches all three sides, and the two tangents from each corner have equal length. Call those lengths x, y and z. Then a = y + z, b = z + x and c = x + y, with x, y and z all positive.</p>
+    <figure class="figure" style="margin:16px 0;">
+      <svg viewBox="0 0 220 210" width="300" height="286" role="img" aria-labelledby="tc-title tc-desc" style="max-width:100%;height:auto;">
+        <title id="tc-title">A triangle split into pairs of equal tangent lengths</title>
+        <desc id="tc-desc">A triangle with a circle inside it that touches all three sides. The points where it touches cut the sides so that the two pieces next to the top corner are both x, the two next to the right corner are both y, and the two next to the left corner are both z.</desc>
+        <path d="M60 20 L180 180 L60 180 Z" fill="#fff3c4" stroke="#1d1b2e" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="100" cy="140" r="40" fill="#d8e8ff" stroke="#1d1b2e" stroke-width="1.5"/>
+        <g fill="#1d1b2e"><circle cx="100" cy="180" r="4"/><circle cx="60" cy="140" r="4"/><circle cx="132" cy="116" r="4"/></g>
+        <g font-family="sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#1d1b2e">
+          <text x="46" y="85">x</text>
+          <text x="108" y="64">x</text>
+          <text x="140" y="199">y</text>
+          <text x="168" y="145">y</text>
+          <text x="80" y="199">z</text>
+          <text x="46" y="165">z</text>
+        </g>
+      </svg>
+      <figcaption>The tangent lengths x, y and z.</figcaption>
+    </figure>
+    <p>Why are x, y and z positive? Solving gives x = (b + c &minus; a)/2, and that is positive precisely because of the triangle inequality. So any statement about the sides of a triangle can be rewritten as a statement about three positive numbers with no conditions on them. It works the other way too: for any positive x, y and z, b + c &minus; a = 2x is positive, and likewise for the other two sides, so those lengths do make a triangle. This is called the <b>Ravi substitution</b>.</p>
+
+    <h2>4. Predict, then check</h2>
+    <p>Show that every triangle satisfies</p>
+    <p style="text-align:center;">abc &ge; (b + c &minus; a)(c + a &minus; b)(a + b &minus; c).</p>
+    <p>Predict which triangles give equality, then prove it. You will need the fact that the average of two positive numbers is at least the square root of their product.</p>
+    <details class="card">
+      <summary>Check my proof</summary>
+      <p>With the Ravi substitution it becomes (y + z)(z + x)(x + y) &ge; 8xyz. By the AM&ndash;GM inequality, y + z &ge; 2&radic;(yz), z + x &ge; 2&radic;(zx) and x + y &ge; 2&radic;(xy). All six quantities are positive, so the three can be multiplied: the product of the right-hand sides is 8xyz. Equality needs x = y = z, so only the equilateral triangle.</p>
+      <p>A bonus: if R is the radius of the circle through the three corners and r the radius of the circle inside, the same work gives R &ge; 2r. Use abc = 4R&Delta;, r = &Delta;/s and Heron&rsquo;s formula &Delta;&sup2; = sxyz, where &Delta; is the area and s = x + y + z is half the perimeter. Then R/r = abc/(4xyz), which is at least 2.</p>
+    </details>
+
+    <h2>5. Where next?</h2>
+    <ul>
+      <li><b>A longer one:</b> the equation x&sup3; + px&sup2; + qx + r = 0 has coefficients with |p|, |q| and |r| all at most M. Show that every real root satisfies |x| &lt; 1 + M.</li>
+    </ul>
+    <details class="card">
+      <summary>Check my proof</summary>
+      <p>If |x| &le; 1 and M &gt; 0 there is nothing to prove, and if M = 0 the only root is 0. If |x| &gt; 1, then |x|&sup3; = |px&sup2; + qx + r| &le; M(|x|&sup2; + |x| + 1) = M(|x|&sup3; &minus; 1)/(|x| &minus; 1), which is less than M|x|&sup3;/(|x| &minus; 1). Divide by |x|&sup3; to get |x| &minus; 1 &lt; M. The same proof works for any degree, as long as the leading coefficient is 1.</p>
+    </details>
+    <ul>
+      <li><b>Think about it:</b> is abc &ge; (b + c &minus; a)(c + a &minus; b)(a + b &minus; c) still true for positive a, b and c that are not the sides of any triangle?</li>
+    </ul>
+    <p>More of this kind of work is in the inequalities practice and the AM&ndash;GM inequality topics of the Beyond A-level course, on the Courses page.</p>
+
+    {big-ideas-next}
+  </div>
+</section>

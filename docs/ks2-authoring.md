@@ -88,7 +88,7 @@ A tool is `<div class="manip" data-manip="..."><p>fallback sentence</p></div>`: 
 | `number-line` | `data-min`, `data-max`, `data-step`, `data-jump`, `data-value`, `data-label` | counting, ordering, rounding |
 | `counters` | `data-groups`, `data-each`, `data-max` | times and divide |
 | `fraction-bar` | `data-parts`, `data-shaded` | fractions of a whole |
-| `bar-model` | `data-bars="label:value\|label:value,label:value"`, `data-whole`, `data-say` | word problems; a picture drawn to scale, not a tool |
+| `bar-model` | `data-bars="label:value\|label:value,label:value"` (`\|` starts a new bar), `data-say` | word problems; a picture, not a tool. **Every part in the picture is drawn to one scale**, so give bars meant to be the same length the same total, in one unit (5 miles and 8 km are both `8`). A part too thin for its label has it written under the bar |
 
 Under every typed answer the page adds a big **number pad** (a button that opens big keys), so a tablet needs no keyboard.
 

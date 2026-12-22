@@ -189,20 +189,40 @@ function fractionBar(box) {
   box.replaceChildren(bar, total, out);
 }
 
-// Bar model (a picture, not a tool). data-bars: "label:value|label:value" one bar per row, drawn to scale;
-// data-whole (optional): a total drawn as a bracket above. The words are in a visually hidden sentence.
+// A bar model part too thin for its label keeps its true length: the label moves to a line under the bar.
+function placeBarLabels(row) {
+  const parts = [...row.children];
+  const note = row.nextElementSibling?.matches('.bm-note') ? row.nextElementSibling : null;
+  for (const part of parts) part.classList.remove('bm-thin');
+  const thinParts = parts.filter((part) => part.scrollWidth > part.clientWidth);
+  for (const part of thinParts) part.classList.add('bm-thin');
+  if (!thinParts.length) { note?.remove(); return; }
+  const labels = thinParts.map((part) => part.textContent);
+  const isOneRepeated = labels.length > 1 && labels.every((label) => label === labels[0]);
+  const text = isOneRepeated ? `Each thin part: ${labels[0]}`
+    : labels.length > 1 ? `Thin parts, left to right: ${labels.join(', ')}` : `Thin part: ${labels[0]}`;
+  if (note) note.textContent = text;
+  else row.after(make('p', { class: 'bm-note', text }));
+}
+
+// Bar model (a picture, not a tool). data-bars: "label:value|label:value" one bar per row. Every part in the picture is
+// drawn to one scale, with the longest row as the full width. The words are in a visually hidden sentence.
 function barModel(box) {
   const bars = (box.dataset.bars ?? '').split('|').filter(Boolean).map((row) => row.split(',').map((p) => {
     const [label, v] = p.split(':');
     return { label: label.trim(), value: num(v, 1) };
   }));
-  const widest = Math.max(1, ...bars.map((r) => r.reduce((s, p) => s + p.value, 0)));
+  const longestTotal = Math.max(...bars.map((r) => r.reduce((s, p) => s + p.value, 0)));
   const wrap = make('div', { class: 'bm', 'aria-hidden': 'true' });
-  for (const row of bars) {
-    wrap.append(make('div', { class: 'bm-row' }, ...row.map((p) => make('span', { class: 'bm-part', style: `flex:${p.value} 1 0`, text: p.label }))));
-  }
+  const rows = bars.map((row) => make('div', { class: 'bm-row' }, ...row.map((p) =>
+    make('span', { class: 'bm-part', style: `flex-basis:${(p.value / longestTotal) * 100}%` }, make('span', { text: p.label })))));
+  wrap.append(...rows);
   const words = make('p', { class: 'sr-only', text: box.dataset.say ?? bars.map((r) => r.map((p) => p.label).join(' and ')).join('; ') });
   box.replaceChildren(wrap, words);
+  // Now, and again whenever the picture changes size (a turned phone, bigger text).
+  const placeLabels = () => rows.forEach(placeBarLabels);
+  placeLabels();
+  new ResizeObserver(() => requestAnimationFrame(placeLabels)).observe(wrap);
 }
 
 const TOOLS = { 'place-value': placeValue, 'number-line': numberLine, counters, 'fraction-bar': fractionBar, 'bar-model': barModel };
