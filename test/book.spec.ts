@@ -327,7 +327,8 @@ test.describe('questions', () => {
     await expect(q.locator('.rungs li')).toHaveCount(2);
     await help.click(); // think it through
     await expect(q.locator('.duck-rung')).toBeVisible();
-    await expect(q.locator('.duck-rung')).toContainText('The question asks me to find');
+    await expect(q.locator('.duck-rung')).toContainText('Say it out loud');
+    await expect(q.locator('.duck-rung')).toContainText('What is the first step?');
     await help.click(); // a person
     await expect(q.locator('.rungs li').last()).toContainText('Show a friend');
     await expect(help).toHaveText('Show me the answer');
@@ -344,27 +345,27 @@ test.describe('questions', () => {
     await help.click();
     await help.click();
     await help.click();
-    await q.getByText('Type it here').click();
+    await q.getByText('Write it down (optional)').click();
     const text = q.getByLabel('What you know so far');
     await text.fill('my secret thought about the problem');
     await q.getByRole('button', { name: /I'm ready to try again/ }).click();
     await expect(text).toHaveValue(''); // the typed words are wiped, and the box is put away
-    await expect(q.getByText('Type it here')).toBeVisible();
+    await expect(q.getByText('Write it down (optional)')).toBeVisible();
     await expect(q.locator('.q-input')).toBeFocused();
     const stored = await page.evaluate(() => JSON.stringify({ ...window.localStorage }) + JSON.stringify({ ...window.sessionStorage }));
     expect(stored).not.toContain('secret thought');
     expect(requests).toEqual([]);
   });
 
-  // Room between "Type it here" and the button below it (owner's report, 22 Dec 2026).
-  test('there is a gap between "Type it here" and the try-again button', async ({ page }) => {
+  // Room between "Write it down" and the button below it (owner's report, 22 Dec 2026).
+  test('there is a gap between "Write it down" and the try-again button', async ({ page }) => {
     await page.goto('/courses/gcse/solving-equations.html');
     const q = page.locator('.q').first();
     const help = q.getByRole('button', { name: /Give me a clue|Another clue/ });
     await help.click();
     await help.click();
     await help.click();
-    const summary = await q.getByText('Type it here').boundingBox();
+    const summary = await q.getByText('Write it down (optional)').boundingBox();
     const button = await q.getByRole('button', { name: /I'm ready to try again/ }).boundingBox();
     expect(summary && button && button.y - (summary.y + summary.height)).toBeGreaterThanOrEqual(12);
   });
@@ -1646,8 +1647,8 @@ test.describe('round 6 engine and look', () => {
     await expect(q.locator('.duck-rung')).toBeVisible();
     await expect(q.locator('.duck-rung .sr-only').first()).toHaveText('Clue C: ');
     expect(await q.locator('.rungs').innerText()).not.toMatch(/duck|programmer/i);
-    expect(await q.locator('.duck-rung').innerText()).toContain('Type what you know so far');
-    expect(await q.locator('.duck-rung').innerText()).toContain('Write it on paper');
+    expect(await q.locator('.duck-rung').innerText()).toContain('Say it out loud');
+    expect(await q.locator('.duck-rung').innerText()).toContain('What is being asked?');
     expect(await q.locator('.rungs li').first().evaluate((e) => getComputedStyle(e, '::before').content)).toContain('Clue');
   });
 

@@ -62,6 +62,11 @@ for (const mission of live) {
       assert.deepEqual(lintLine(teaches, { kind: 'spoken', year: mission.year, allowedWords }), [], `"${teaches}"`);
     }
   });
+  test(`${mission.id}: every claim question is asked as "Is it true?"`, () => {
+    for (const match of html.matchAll(/data-ks1-answer="claim"[^>]*>\s*<p class="qtext">([^<]*)<\/p>/g)) {
+      assert.match(match[1], /^Is it true\?/, match[1]);
+    }
+  });
   test(`${mission.id}: a picture that belongs to a question comes before its words`, () => {
     // Owner decision (21 Dec 2026): the picture sits at the top of the question.
     assert.doesNotMatch(html, /<p class="qtext">[^\n]*<\/p>\s*(\{(?:objects|ten-frame):[^}]*\}|<div class="manip")/);

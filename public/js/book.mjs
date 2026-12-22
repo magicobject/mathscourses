@@ -148,21 +148,12 @@ function markDone(qid, clean = false) {
   updateProgress();
 }
 
-// ---------- the "think it through" clue ----------
-// Putting a problem into words (typed, written or said quietly) often unsticks you.
-// What is typed here stays on screen: it is never stored or sent anywhere.
+// ---------- Clue C: "talk it through" (one clue, worded for the student's age) ----------
+// Putting a problem into words, out loud to a person or a toy, or quietly to yourself, often shows the next step. Owner's
+// decisions, 22 Dec 2026: KS2 is spoken only (no typing) and keeps the duck as a friendly picture; KS3 and up have no mascot
+// and may write their words down. Nothing typed is ever stored or sent: it stays on the screen.
+// KS1 has its own clue engine (ks1-answers.mjs) and a spoken-only "Tell the duck".
 
-function duckRung(li, q) {
-  li.className = 'duck-rung';
-  li.innerHTML = '<div class="duck-body-text"><p class="duck-title"><b>Think it through</b> <span class="muted">(optional)</span></p>'
-    + '<p>Type what you know so far, even half an answer.</p>'
-    + '<p>Write it on paper (or say it quietly in your head). Putting it into words often shows the next step.</p></div>';
-  addNotesAndTryAgain(li, q);
-}
-
-// KS2 only (owner's request, 16 Dec 2026): the last clue of every question is "Explain it to the duck". Saying a problem
-// out loud, to a rubber duck or to a person, often shows the next step. It takes the place of the "think it through" and
-// "show a friend" clues, so it is the final clue; the written clues before it are all kept.
 // The duck is decorative (the words beside it say what it is), so it is hidden from screen readers and has no title.
 const DUCK_ICON = '<svg class="duck-icon" viewBox="0 0 64 56" aria-hidden="true" focusable="false">'
   + '<path class="duck-body" d="M5 27 Q11 34 19 31 Q27 28 35 31 L49 33 Q59 37 57 45 Q54 53 38 53 L23 53 Q7 52 6 40 Z"/>'
@@ -172,20 +163,71 @@ const DUCK_ICON = '<svg class="duck-icon" viewBox="0 0 64 56" aria-hidden="true"
   + '<path class="duck-wing" d="M19 40 Q29 33 40 41 Q30 47 19 40 Z"/>'
   + '</svg>';
 
-function explainToDuckRung(li, q) {
-  li.className = 'duck-rung ks2-duck-rung';
-  li.innerHTML = `<div class="duck-body-text"><p class="duck-title">${DUCK_ICON}<b>Explain it to the duck</b></p>`
-    + '<p>Explain the question out loud to a rubber duck (a toy or a pretend one is fine). Say what it asks, what you know, and where you got stuck.</p>'
-    + '<p>Saying it out loud often shows you the next step. You could explain it to a grown-up or another student instead.</p></div>';
-  addNotesAndTryAgain(li, q);
+/** The wording of Clue C for each level. `write` says whether the "Write it down" box is offered. */
+const TALK_IT_THROUGH = Object.freeze({
+  ks2: {
+    className: 'duck-rung ks2-duck-rung',
+    icon: DUCK_ICON,
+    title: 'Talk it through',
+    intro: 'Tell the duck (a toy or a pretend one is fine). Or tell a grown-up, a brother or sister, or a friend.',
+    prompts: ['What is the question asking?', 'What do I know?', 'What could I try first?'],
+    outro: 'Saying it out loud often shows you the next step.',
+    write: false,
+  },
+  ks3: {
+    className: 'duck-rung',
+    icon: '',
+    title: 'Explain it to someone',
+    intro: 'Tell a friend, someone at home or your teacher. Or say it out loud to yourself.',
+    prompts: ['What is the question asking?', 'What do I know?', 'What could I try first?'],
+    outro: 'Saying it in your own words often shows you the next step.',
+    write: true,
+  },
+  senior: {
+    className: 'duck-rung',
+    icon: '',
+    title: 'Say it out loud',
+    intro: 'Explain this question as if you were teaching it, to someone else or to yourself.',
+    prompts: ['What is given?', 'What is being asked?', 'Which topic or method does this look like?', 'What is the first step?'],
+    outro: 'If you cannot say a step clearly, that is the step to work on.',
+    write: true,
+  },
+});
+
+/** Which wording a question gets: KS2 and KS3 have their own books; every other book (GCSE, A-level and beyond) shares one. */
+function talkLevelOf(q) {
+  if (q.closest('main.ks2')) return 'ks2';
+  if (q.closest('main.ks3')) return 'ks3';
+  return 'senior';
 }
 
-// Under either kind of "say it in words" clue: sentence starters, a box to type in, and "I'm ready to try again".
-function addNotesAndTryAgain(li, q) {
+function talkItThroughRung(li, q, level) {
+  const words = TALK_IT_THROUGH[level];
+  li.className = words.className;
+  li.innerHTML = `<div class="duck-body-text"><p class="duck-title">${words.icon}<b>${words.title}</b></p>`
+    + `<p>${words.intro}</p>`
+    + `<div class="duck-prompts">${words.prompts.map((prompt) => `<p class="duck-prompt">${prompt}</p>`).join('')}</div>`
+    + `<p>${words.outro}</p></div>`;
+  const body = li.querySelector('.duck-body-text');
+  const writeBox = words.write ? writeItDownBox() : null;
+  if (writeBox) body.append(writeBox.details);
+  const done = el('button', { type: 'button', class: 'btn-check', text: "I'm ready to try again" });
+  done.addEventListener('click', () => {
+    writeBox?.clear();
+    // Reset the answer (the question's own code listens for this), then put the cursor in the answer box.
+    q.dispatchEvent(new CustomEvent('q-reset'));
+    q.querySelector('.q-input:not([hidden]), .mx-cell, .mc-option')?.focus();
+  });
+  body.append(el('div', { class: 'duck-try-again' }, done));
+}
+
+// (The prompts are paragraphs, not list items: a list item inside the clue ladder would be styled and counted as a clue.)
+// KS3 and up: sentence starters and a box to write in. Optional; closed until opened.
+function writeItDownBox() {
   const starts = ['The question asks me to find\u2026', 'I already know\u2026', 'I tried\u2026 and then\u2026', 'I got stuck when\u2026'];
   const chips = el('div', { class: 'duck-chips', role: 'group', 'aria-label': 'Sentence starters' });
   const area = el('textarea', {
-    class: 'duck-text', rows: '3', maxlength: '600', 'aria-label': 'What you know so far', placeholder: 'Type what you know so far, even half an answer',
+    class: 'duck-text', rows: '3', maxlength: '600', 'aria-label': 'What you know so far', placeholder: 'Write what you know so far, even half an answer',
   });
   for (const start of starts) {
     const chip = el('button', { type: 'button', class: 'duck-chip', text: start });
@@ -196,18 +238,9 @@ function addNotesAndTryAgain(li, q) {
     });
     chips.append(chip);
   }
-  const note = el('p', { class: 'muted duck-note', text: 'What you type stays on this screen. It is not saved or sent anywhere.' });
-  const done = el('button', { type: 'button', class: 'btn-check', text: "I'm ready to try again" });
-  done.addEventListener('click', () => {
-    area.value = '';
-    typed.open = false;
-    // Reset the whole question (the question's own code listens for this), then put the cursor in the answer box.
-    q.dispatchEvent(new CustomEvent('q-reset'));
-    q.querySelector('.q-input:not([hidden]), .mx-cell, .mc-option')?.focus();
-  });
-  const typed = el('details', { class: 'duck-typed' }, el('summary', { text: 'Type it here' }), chips, area, note);
-  const tryAgain = el('div', { class: 'duck-try-again' }, done);
-  li.querySelector('.duck-body-text').append(typed, tryAgain);
+  const note = el('p', { class: 'muted duck-note', text: 'What you write stays on this screen. It is not saved or sent anywhere.' });
+  const details = el('details', { class: 'duck-typed' }, el('summary', { text: 'Write it down (optional)' }), chips, area, note);
+  return { details, clear: () => { area.value = ''; details.open = false; } };
 }
 
 // ---------- questions ----------
@@ -247,9 +280,9 @@ export function enhanceQuestion(q, index) {
   const feedback = el('div', { class: 'q-feedback', role: 'status', 'aria-live': 'polite' });
   const isKs2Mission = Boolean(q.closest('main.ks2'));
   const rungs = ladder ? [...ladder.children].map((li) => li.innerHTML) : [];
-  if (isKs2Mission) rungs.push({ duck: 'explain' }); // KS2: every ladder ends with "Explain it to the duck"
+  if (isKs2Mission) rungs.push({ talk: 'ks2' }); // KS2: every ladder ends with "Talk it through"
   else {
-    if ((ladder?.children.length ?? 0) > 1) rungs.push({ duck: 'think' });
+    if ((ladder?.children.length ?? 0) > 1) rungs.push({ talk: talkLevelOf(q) });
     rungs.push('Still stuck? Show a friend, or take a photo of the question to show your teacher. Everyone gets stuck, and a person can often unstick you in a minute.');
   }
   let rungsShown = 0;
@@ -281,7 +314,7 @@ export function enhanceQuestion(q, index) {
       const rung = rungs[rungsShown];
       const asking = typeof rung === 'string' && rung.startsWith('Still stuck?');
       if (!solved) usedClue = true;
-      if (typeof rung === 'object') (rung.duck === 'explain' ? explainToDuckRung : duckRung)(li, q);
+      if (typeof rung === 'object') talkItThroughRung(li, q, rung.talk);
       else {
         li.innerHTML = rung;
         if (asking) li.className = 'ask-rung';

@@ -157,3 +157,4 @@ The sticker (the medal with one of the cast, chosen from the mission id) goes on
 5. **A picture that belongs to a question goes at the top of that question**, above its words.
 6. **"Skip the basics" is removed.**
 7. **Print Worksheet and Print with answers become icons**, placed at the side with the same Top button the other courses have.
+8. **Claims are asked as "Is it true?" (owner decision, 22 Dec 2026).** The prompt of every claim question on every mission starts with "Is it true?" (the plan's wording), followed by one plain statement that can be yes, some of the time, or no. The three answer choices (Yes every time, Some of the time, No not once) and the "Pick one that shows it" step are unchanged. `test-unit/ks1-pages.test.mjs` checks that every claim question starts this way.

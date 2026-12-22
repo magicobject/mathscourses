@@ -61,12 +61,12 @@ test('the route page states the same totals the data gives, in the table, in the
   assert.match(text, /Both tests Parts 1, 2, 3 and 4 about 65\u00bd hours about 14 weeks/);
   assert.match(text, /Part 1: the habits \(about 20 hours\)/);
   assert.match(text, /Part 2: the fluency gym \(about 7\u00bd hours\)/);
-  assert.match(text, /Part 3: the TMUA track \(about 12 hours\)/);
-  assert.match(text, /Part 4: the STEP track \(about 26 hours\)/);
+  assert.match(text, /Part 3: the multiple-choice track \(about 12 hours\)/);
+  assert.match(text, /Part 4: the long-question track \(about 26 hours\)/);
   const homeText = plainText(withRouteTokens(homeSource));
   assert.match(homeText, /The TMUA route is about 39\u00bd hours, the STEP route about 53\u00bd hours, and both about 65\u00bd hours/);
   for (const [part, hours] of [[1, '20'], [2, '7\u00bd'], [3, '12'], [4, '26']]) {
-    assert.match(homeText, new RegExp(`Part ${part}: [a-z A-Z]+ \\(about ${hours} hours\\)`), `the home page path states Part ${part}'s time`);
+    assert.match(homeText, new RegExp(`Part ${part}: [a-z A-Z-]+ \\(about ${hours} hours\\)`), `the home page path states Part ${part}'s time`);
   }
   assert.ok(!/\bhours\b[^.]*\bguarantee/i.test(text));
   assert.match(text, /estimates/i, 'the page says the hours are estimates');
@@ -119,9 +119,8 @@ test('the route page has a section on why the examples are small and the exam is
 
 test('the route page and the home page keep the course rules: general headings, no banned words, no arrows, no outside links', () => {
   for (const [name, source] of [['route', routeSource], ['home', homeSource]]) {
-    // The home page's part headings ("The TMUA track") predate this task and come from the part names; the route page is new and keeps to the rule.
     const headings = [...source.matchAll(/<h[1-6][^>]*>([^<]*)</g)].map((m) => m[1]).join(' | ');
-    if (name === 'route') assert.doesNotMatch(headings, /\b(STEP|TMUA|MAT|Oxford|Cambridge|Imperial|Warwick|Durham|LSE)\b/, `${name}: headings name a test or university`);
+    assert.doesNotMatch(headings.replace(/The STEP toolkit/g, ''), /\b(STEP|TMUA|MAT|Oxford|Cambridge|Imperial|Warwick|Durham|LSE)\b/, `${name}: headings name a test or university`);
     const text = plainText(withRouteTokens(source)).replace(/\{m:[^}]*\}/g, ' ');
     assert.doesNotMatch(text, /\b(just|simply|easy|easily|obviously|clearly)\b/i, `${name}: banned word`);
     assert.doesNotMatch(source, /[\u21d2\u21d4\u2192\u2194]/, `${name}: arrow symbols are not used on pages`);

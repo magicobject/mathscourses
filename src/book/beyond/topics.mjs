@@ -29,8 +29,8 @@ export const STRANDS = {
 export const PARTS = {
   1: { name: 'Part 1: the habits' },
   2: { name: 'Part 2: the fluency gym' },
-  3: { name: 'Part 3: the TMUA track' },
-  4: { name: 'Part 4: the STEP track' },
+  3: { name: 'Part 3: the multiple-choice track' },
+  4: { name: 'Part 4: the long-question track' },
 };
 
 const t = (id, title, strand, part, needs, flip) => ({ id, title, strand: `be-${strand}`, part, needs, flip });
@@ -53,14 +53,14 @@ export const TOPICS = [
   t('gym-algebra-fast', 'Algebraic manipulation under pressure', 'fluency', 2, ['gym-exact-arithmetic', 'al:polynomials', 'al:algebraic-fractions'], 'Expanding what you factorised, to check it'),
   t('gym-inequalities', 'Inequalities in a hurry', 'fluency', 2, ['gym-algebra-fast', 'al:inequalities'], 'Testing a solution set with a number in each region'),
   t('gym-sketching', 'Sketching without a table of values', 'fluency', 2, ['gym-algebra-fast', 'al:curve-sketching'], 'Reading the equation off a sketch'),
-  // Part 3: the TMUA track (plan section 5, Part C)
+  // Part 3: the multiple-choice track (plan section 5, Part C)
   t('logic-language', 'The language of logic', 'logic', 3, ['habit-logic', 'al:proof-logic'], 'Turning an everyday sentence into a precise statement, and back'),
   t('logic-necessary-sufficient', 'Necessary and sufficient', 'logic', 3, ['logic-language'], 'Deciding which of two statements implies the other, or both, or neither'),
   t('logic-quantifiers', 'For all, for some, there exists', 'logic', 3, ['logic-necessary-sufficient'], 'Negating a statement that has "for all" or "there exists" in it'),
   t('logic-judging-proofs', 'Judging a proof', 'logic', 3, ['logic-quantifiers', 'habit-write-up', 'al:proof-contradiction'], 'Finding the line where a proof goes wrong, and saying why it does'),
   t('logic-ordering-proofs', 'Putting the lines of a proof in order', 'logic', 3, ['logic-judging-proofs', 'fp:induction'], 'Taking a proof apart into the steps that each one needs'),
   t('tmua-multiple-choice', 'Multiple choice: elimination and shortcuts', 'logic', 3, ['habit-exam-craft', 'gym-inequalities', 'gym-sketching'], 'Working out why each wrong option is wrong'),
-  // Part 4: the STEP track (plan section 5, Parts D and E)
+  // Part 4: the long-question track (plan section 5, Parts D and E)
   t('step-inequalities-amgm', 'Inequalities and the AM-GM inequality', 'step', 4, ['gym-inequalities', 'habit-estimate-bound', 'al:inequalities'], 'Finding when equality holds, and why that is the minimum'),
   t('step-sums-telescoping', 'Sums and telescoping', 'step', 4, ['habit-small-cases', 'fp:method-of-differences', 'fp:sums-of-series'], 'Taking a closed form apart to see what cancels'),
   t('step-functional-equations', 'Functional equations and iteration', 'step', 4, ['habit-symmetry', 'al:functions', 'fp:induction'], 'Checking that a candidate function satisfies the condition'),
