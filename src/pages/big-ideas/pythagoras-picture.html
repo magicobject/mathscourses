@@ -1,0 +1,88 @@
+<section class="hero" style="padding:56px 0 48px;">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">Big ideas: proof</span>
+      <h1>Pythagoras, from a picture</h1>
+      <p class="lead">You may have been told that in a right-angled triangle the squares on the two shorter sides add up to the square on the longest. Here is a way to see why, with a picture, a little counting and nothing to remember. Ages 10 and up; a grown-up can read along.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap" style="max-width:780px;">
+    <p><a href="./">&larr; All the big ideas</a></p>
+
+    <details class="card">
+      <summary>A note for the grown-up</summary>
+      <p>This page is about a proof you can see: the same four triangles are arranged two ways inside the same big square, so what is left over must be the same size. Listen for the child saying that &ldquo;the same bits are taken away from the same square&rdquo;.</p>
+      <p>Try asking: &ldquo;How do you know the two big squares are the same size?&rdquo;, &ldquo;What is the same in both pictures?&rdquo; and &ldquo;What is different?&rdquo; Cutting four triangles out of paper and moving them about makes the point very well.</p>
+      <p>A common slip is to read the rule as being about the lengths, as in 3 + 4 = 5, when it is about the <em>areas of the squares</em>: 9 + 16 = 25. Another is to think that the tilted shape in the middle is obviously a square; the page asks why it has to be.</p>
+    </details>
+
+    <h2>1. Try it</h2>
+    <p>Take a right-angled triangle whose two short sides are 3 and 4 units long. The longest side, opposite the right angle, is called the <b>hypotenuse</b>, and here it is 5 units. Draw a square on each side. How many unit squares fit inside each of the three squares?</p>
+    <details class="card">
+      <summary>Check my answers</summary>
+      <p>The square on the side of length 3 holds 3 &times; 3 = 9 unit squares. The one on the side of length 4 holds 16, and the one on the hypotenuse holds 25. Notice that 9 + 16 = 25. Is that a coincidence?</p>
+    </details>
+
+    <h2>2. Spot the pattern</h2>
+    <p>Try another right-angled triangle with short sides 6 and 8. The hypotenuse is 10. Find the area of the three squares and see whether the same thing happens. Then try 5 and 12, where the hypotenuse is 13.</p>
+    <details class="card">
+      <summary>Check my answers</summary>
+      <p>For 6, 8 and 10: 36 + 64 = 100, which is 10 &times; 10. For 5, 12 and 13: 25 + 144 = 169, which is 13 &times; 13. It works every time, but trying a few triangles is not a proof. Let us find the reason.</p>
+    </details>
+
+    <h2>3. Why it works</h2>
+    <p>Call the short sides <b>a</b> (the shorter one) and <b>b</b>, and the hypotenuse <b>c</b>. Make four copies of the triangle and put them inside a big square whose sides are each a + b long, in two different ways.</p>
+    <figure class="figure" style="margin:16px 0;">
+      <svg viewBox="0 0 320 160" width="470" height="235" role="img" aria-labelledby="py-title py-desc" style="max-width:100%;height:auto;">
+        <title id="py-title">Two big squares of the same size, each holding the same four triangles</title>
+        <desc id="py-desc">On the left, a big square with four matching right-angled triangles placed one in each corner, leaving a tilted square in the middle, labelled c squared. On the right, the same size of big square with the same four triangles, which now sit in pairs to make two rectangles, leaving a smaller square labelled a squared and a larger square labelled b squared.</desc>
+        <g stroke="#1d1b2e" stroke-width="1.5" stroke-linejoin="round">
+          <rect x="10" y="10" width="140" height="140" fill="#fff"/>
+          <path d="M10 10 L70 10 L10 90 Z" fill="#ffe3cc"/>
+          <path d="M150 10 L70 10 L150 70 Z" fill="#ffe3cc"/>
+          <path d="M150 150 L150 70 L90 150 Z" fill="#ffe3cc"/>
+          <path d="M10 150 L90 150 L10 90 Z" fill="#ffe3cc"/>
+          <path d="M70 10 L150 70 L90 150 L10 90 Z" fill="#d6f5df"/>
+          <rect x="170" y="10" width="140" height="140" fill="#fff"/>
+          <path d="M170 10 L250 10 L170 70 Z" fill="#ffe3cc"/>
+          <path d="M250 70 L250 10 L170 70 Z" fill="#ffe3cc"/>
+          <path d="M250 70 L310 70 L250 150 Z" fill="#ffe3cc"/>
+          <path d="M310 150 L310 70 L250 150 Z" fill="#ffe3cc"/>
+          <rect x="250" y="10" width="60" height="60" fill="#d8e8ff"/>
+          <rect x="170" y="70" width="80" height="80" fill="#efdfff"/>
+        </g>
+        <g font-family="sans-serif" font-size="15" font-weight="700" text-anchor="middle" fill="#1d1b2e">
+          <text x="80" y="85">c&#178;</text><text x="280" y="45">a&#178;</text><text x="210" y="115">b&#178;</text>
+        </g>
+      </svg>
+      <figcaption>Two big squares of the same size, with the same four triangles in each. Left: the leftover is one tilted square. Right: the leftover is two squares.</figcaption>
+    </figure>
+    <p>Both big squares have sides of length a + b, so they have the <em>same area</em>. Both contain the <em>same four triangles</em>. So whatever is left after the triangles are taken away must be the same size in both pictures.</p>
+    <p>On the left, what is left is a tilted square whose side is the hypotenuse, so its area is c&sup2;. On the right, what is left is two squares, with sides a and b, so their area is a&sup2; + b&sup2;. The same leftover, so</p>
+    <p style="text-align:center;font-weight:700;">a&sup2; + b&sup2; = c&sup2;</p>
+    <p>One thing needs checking: why is the tilted shape on the left really a <em>square</em>, with square corners? Think about the angles along each side of the big square.</p>
+    <details class="card">
+      <summary>Check my answer</summary>
+      <p>The two sharp angles of a right-angled triangle add up to 90&deg;, because all three angles add up to 180&deg; and the third is 90&deg;. At each corner of the tilted shape, a straight line of 180&deg; holds one sharp angle from one triangle, a <em>different</em> sharp angle from the next, and the corner of the tilted shape. So the corner is 180&deg; &minus; 90&deg; = 90&deg;. All four sides have length c, so it is a square.</p>
+    </details>
+
+    <h2>4. Predict, then check</h2>
+    <p>Use the picture for the 5, 12, 13 triangle. The big square has sides 5 + 12 = 17. Without drawing it, work out the area of the tilted square c&sup2; by taking away the four triangles from the big square.</p>
+    <details class="card">
+      <summary>Check my answer</summary>
+      <p>The big square has area 17 &times; 17 = 289. Each triangle has area 5 &times; 12 &divide; 2 = 30, so the four triangles take 120. What is left is 289 &minus; 120 = 169, which is 13 &times; 13. It fits: the hypotenuse is 13.</p>
+    </details>
+
+    <h2>5. Where next?</h2>
+    <ul>
+      <li><b>Try your own:</b> use a right-angled triangle with short sides 8 and 15. The big square has sides 23. Find the area of the tilted square, and then its side. (It is a whole number.)</li>
+      <li><b>Think about it:</b> does a<sup>2</sup> + b<sup>2</sup> = c<sup>2</sup> work for a triangle that does <em>not</em> have a right angle? Try a triangle with sides 3, 4 and 6. What goes wrong with the tilted shape?</li>
+    </ul>
+    <p>The rule is called <a href="../courses/gcse/pythagoras.html">Pythagoras&rsquo; theorem</a>, and you first use it to find missing sides in <a href="../courses/ks3/y9-pythagoras.html">Year 9</a>. Pictures like this one are one kind of <a href="../courses/gcse/proof.html">proof</a>.</p>
+
+    {big-ideas-next}
+  </div>
+</section>
