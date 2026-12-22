@@ -1,6 +1,6 @@
 // "I want to know more" panel for Proportion problems (docs/extension-plan.md). Optional; nothing here is needed to pass the unit.
 export const MORE = {
-  deeper: `<p>When a problem has several steps, finding the amount for one unit makes it easier to compare. Which is the better buy: 500 g for &pound;1.60, or 750 g for &pound;2.25? Find the price for 100 g in each case. The first is {nb:160 &divide; 5 = 32p} for 100 g, and the second is {nb:225 &divide; 7.5 = 30p} for 100 g. The larger pack is cheaper per 100 g here. A bigger pack is not always cheaper per unit, so it is worth checking.</p>
+  deeper: `<p>When a problem has several steps, finding the amount for one unit lets you compare. Which is the better buy: 500 g for &pound;1.60, or 750 g for &pound;2.25? Find the price for 100 g in each case. The first is {nb:160 &divide; 5 = 32p} for 100 g, and the second is {nb:225 &divide; 7.5 = 30p} for 100 g. The larger pack is cheaper per 100 g here. A bigger pack is not always cheaper per unit, so it is worth checking.</p>
 <p>Exchange rates can need care. Money changers usually offer a different rate for buying a currency than for selling it back. Suppose &pound;1 buys 1.20 euros, but 1 euro buys only 80p when you change back. Then &pound;100 becomes 120 euros, and changing those back gives {nb:120 &times; 0.80 = &pound;96}. You lose &pound;4 even though the rates do not change.</p>`,
   next: {
     'y9-investigations': 'an investigation often starts with a question about rates, ratios or best buys, and you choose which of these methods to use.',

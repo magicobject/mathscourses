@@ -1,9 +1,9 @@
 // "I want to know more" panel for Ready for GCSE? (docs/extension-plan.md). Optional; nothing here is needed to pass the unit.
 export const MORE = {
-  deeper: `<p>A check like this one is most useful when you try to answer before you look at any help. Studies of learning suggest that trying to recall something, even if you get it wrong, helps you remember it better than reading about it again. A wrong answer is a useful result, because it shows exactly what to practise.</p>
-<p>It also helps to come back to a topic after a gap of some days rather than doing it all in one sitting. A few short sessions on different days tend to work better than one long one. The GCSE course uses these ideas too: its questions come with hints, and it expects you to have a go first.</p>`,
+  deeper: `<p>A check like this one is most useful when you try to answer before you look at any help. Even a wrong answer is useful, because it shows exactly what to practise.</p>
+<p>You can also come back to a topic after a few days, and see what you still remember. The GCSE course works in this way too: its questions come with hints, and it expects you to have a go first.</p>`,
   subjects: [
-    { subject: 'Science', note: 'GCSE physics, chemistry and biology use ratio, percentages, standard form and rearranging formulae. A secure grasp of Years 7 to 9 makes the science easier.' },
+    { subject: 'Science', note: 'GCSE physics, chemistry and biology use ratio, percentages, standard form and rearranging formulae. A secure grasp of Years 7 to 9 helps with the science.' },
     { subject: 'Geography', note: 'Geography uses graphs, percentages and comparing data, including the mean and the range, to describe places and how they change.' },
     { subject: 'Computing', note: 'Computer science uses powers of 2, algebra and logical reasoning, so the skills in this course carry over.' },
   ],
