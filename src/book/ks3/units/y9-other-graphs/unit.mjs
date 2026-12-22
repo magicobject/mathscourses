@@ -7,6 +7,6 @@ export const UNIT = {
   blurb: "Reciprocal, exponential and piece-wise graphs",
   needs: ["y8-real-graphs","y9-quadratic-graphs"],
   leadsTo: ["functions-graphs"],
-  words: ["reciprocal","exponential","piece-wise-graph","rate"],
+  words: ["reciprocal","cubic","exponential","piece-wise-graph","rate"],
   flip: "Going forwards, you are given a rule and work out values from it. Backwards, you are given a point or a value, such as the cost someone paid, and find the missing number in the rule or the missing input.",
 };

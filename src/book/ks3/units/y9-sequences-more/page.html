@@ -35,11 +35,11 @@
 <ul class="wrong"><li data-if="10">That is {nb:2 &times; 5}. A power means the base is multiplied by itself that many times.</li></ul>
 <div class="solution"><p>{nb:2 &times; 2 &times; 2 &times; 2 &times; 2 = 32}.</p></div>
 </div>
-<div class="q" data-answers="16" data-mode="value">
-<p class="qtext" data-say="The nth term of a sequence is 3 n plus 2. Which position has the term 50?">The nth term of a sequence is {nb:3n + 2}. Which position has the term 50?</p>
-<ol class="ladder"><li>Make {nb:3n + 2} equal to 50.</li><li>Undo the adding, then undo the multiplying.</li></ol>
-<ul class="wrong"><li data-if="48">That is what {nb:3n} equals. One more step gets back to n.</li><li data-if="152">You put 50 in place of n. 50 is the term, and n is its position.</li></ul>
-<div class="solution"><p>{nb:3n + 2 = 50}, so {nb:3n = 48} and {nb:n = 16}.</p></div>
+<div class="q" data-answers="12" data-mode="value">
+<p class="qtext" data-say="The nth term of a sequence is 4 n plus 2. Which position has the term 50?">The nth term of a sequence is {nb:4n + 2}. Which position has the term 50?</p>
+<ol class="ladder"><li>Make {nb:4n + 2} equal to 50.</li><li>Undo the adding, then undo the multiplying.</li></ol>
+<ul class="wrong"><li data-if="48">That is what {nb:4n} equals. One more step gets back to n.</li><li data-if="202">You put 50 in place of n. 50 is the term, and n is its position.</li></ul>
+<div class="solution"><p>{nb:4n + 2 = 50}, so {nb:4n = 48} and {nb:n = 12}.</p></div>
 </div>
 </div>
 </section>
@@ -49,7 +49,7 @@
 <h2>1. Geometric sequences</h2>
 <div class="key">
 <p>In a {term:geometric-sequence}, each term is the one before multiplied by the same number. That number is the {term:common-ratio}.</p>
-<p>In 2, 6, 18, 54 the common ratio is 3. Find it by dividing a term by the term before. The ratio can be a fraction: in 80, 40, 20 it is a half.</p>
+<p>In 2, 6, 18, 54 the common ratio is 3. Find it by dividing a term by the term before. The ratio can be a fraction: in 80, 40, 20 it is {nb:40 &divide; 80}, which is a half.</p>
 </div>
 <p class="muted">Not sure? Go back to <a href="y7-sequences.html">Sequences</a> or <a href="y8-sequences-nth.html">The nth term</a>.</p>
 <div class="worked"><h3>Worked example</h3><p>Find the common ratio of 4, 12, 36, 108, &hellip; and the next two terms.</p><ol class="steps"><li>Divide each term by the term before: {nb:12 &divide; 4 = 3} and {nb:36 &divide; 12 = 3}. The ratio is the same each time, so it is 3.</li><li>Multiply the last term by 3: {nb:108 &times; 3 = 324}.</li><li>Multiply again, because each new term needs the ratio: {nb:324 &times; 3 = 972}.</li></ol></div>
@@ -72,11 +72,11 @@
 <ul class="wrong"><li data-if="450">You added 200, the last gap. A geometric sequence multiplies by the ratio each time.</li></ul>
 <div class="solution"><p>The ratio is {nb:10 &divide; 2 = 5}. The next term is {nb:250 &times; 5 = 1250}.</p></div>
 </div>
-<div class="q" data-answers="2" data-mode="value">
-<p class="qtext" data-say="Find the next term of the sequence 162, 54, 18, 6, and so on.">Find the next term of the sequence 162, 54, 18, 6, &hellip;</p>
+<div class="q" data-answers="11" data-mode="value">
+<p class="qtext" data-say="Find the next term of the sequence 891, 297, 99, 33, and so on.">Find the next term of the sequence 891, 297, 99, 33, &hellip;</p>
 <ol class="ladder"><li>The terms are getting smaller, so the ratio is less than 1.</li><li>Divide a term by the one before it to find the ratio.</li></ol>
-<ul class="wrong"><li data-if="12">That multiplies by 2. The terms are getting smaller, so the next term is smaller than 6.</li></ul>
-<div class="solution"><p>The ratio is {nb:{frac:54/162} = {frac:1/3}}, so each term is one third of the one before. The next term is {nb:6 &divide; 3 = 2}.</p></div>
+<ul class="wrong"><li data-if="66">That multiplies by 2. The terms are getting smaller.</li></ul>
+<div class="solution"><p>The ratio is {nb:{frac:297/891} = {frac:1/3}}, so each term is one third of the one before. The next term is {nb:33 &divide; 3 = 11}.</p></div>
 </div>
 <div class="q" data-type="mc">
 <p class="qtext" data-say="Which of these sequences is geometric?">Which of these sequences is geometric?</p>
@@ -91,7 +91,7 @@
 <div class="wrap narrow">
 <h2>2. Square, cube, triangular and Fibonacci sequences</h2>
 <div class="key">
-<ul><li>{term:square-number|Square numbers}: 1, 4, 9, 16, &hellip; The nth term is {nb:n&sup2;}.</li><li>{term:cube-number|Cube numbers}: 1, 8, 27, 64, &hellip; The nth term is {nb:n&sup3;}.</li><li>{term:triangular-number|Triangular numbers}: 1, 3, 6, 10, &hellip; Add 2, then 3, then 4, and so on.</li><li>The {term:fibonacci-sequence|Fibonacci sequence}: 1, 1, 2, 3, 5, 8, &hellip; Each term is the sum of the two before it.</li></ul>
+<ul><li>{term:square-number|Square numbers}: 1, 4, 9, 16, &hellip; The nth term is {nb:n&sup2;}.</li><li>{term:cube-number|Cube numbers}: 1, 8, 27, 64, &hellip; The nth term is {nb:n&sup3;}.</li><li>{term:triangular-number|Triangular numbers}: 1, 3, 6, 10, &hellip; They count the dots in a triangle: each new row has one more dot. So add 2, then 3, then 4, and so on.</li><li>The {term:fibonacci-sequence|Fibonacci sequence}: 1, 1, 2, 3, 5, 8, &hellip; Each term is the sum of the two before it.</li></ul>
 </div>
 <div class="worked"><h3>Worked example</h3><p>The first five triangular numbers are 1, 3, 6, 10, 15. Find the next two.</p><ol class="steps"><li>The gaps are 2, 3, 4, 5, so each gap is 1 more than the one before.</li><li>The next gap is 6, because the gaps increase by 1 each time: {nb:15 + 6 = 21}.</li><li>The gap after that is 7: {nb:21 + 7 = 28}.</li></ol></div>
 <div class="worked faded"><h3>Now you finish it</h3><p>Each term of a Fibonacci-type sequence is the sum of the two before. The sequence starts 2, 3, 5, 8, &hellip; Find the next three terms.</p><ol class="steps"><li>Add the last two terms: &hellip;</li><li>Add the last two terms again: &hellip;</li><li>Once more: &hellip;</li></ol><details class="check-line"><summary>Check my answer</summary><p>{nb:5 + 8 = 13}, then {nb:8 + 13 = 21}, then {nb:13 + 21 = 34}. The next three terms are 13, 21 and 34.</p></details></div>
@@ -156,11 +156,11 @@
 <ul class="wrong"><li data-if="15">You repeated the last difference, 5. The first differences themselves increase by the second difference.</li></ul>
 <div class="solution"><p>The first differences are 1, 3, 5, so the second differences are 2. The next first difference is 7, and {nb:10 + 7 = 17}.</p></div>
 </div>
-<div class="q" data-answers="8" data-mode="value">
-<p class="qtext" data-say="Find the next term of the sequence 20, 14, 10, 8, and so on.">Find the next term of the sequence 20, 14, 10, 8, &hellip;</p>
+<div class="q" data-answers="31" data-mode="value">
+<p class="qtext" data-say="Find the next term of the sequence 71, 58, 47, 38, and so on.">Find the next term of the sequence 71, 58, 47, 38, &hellip;</p>
 <ol class="ladder"><li>Find the first differences. They can be negative.</li><li>Then find the second differences.</li></ol>
-<ul class="wrong"><li data-if="6">You repeated the last difference, &minus;2. The first differences themselves change by the second difference.</li></ul>
-<div class="solution"><p>The first differences are {nb:&minus;6}, {nb:&minus;4}, {nb:&minus;2}, so the second differences are 2. The next first difference is 0, and the next term is {nb:8 + 0 = 8}.</p></div>
+<ul class="wrong"><li data-if="29">You took 9 away again. The differences change by 2 each time.</li></ul>
+<div class="solution"><p>The first differences are {nb:&minus;13}, {nb:&minus;11}, {nb:&minus;9}, so the second differences are 2. The next first difference is &minus;7, and the next term is {nb:38 &minus; 7 = 31}.</p></div>
 </div>
 <div class="q" data-type="mc">
 <p class="qtext" data-say="Which sequence has constant second differences of 4?">Which sequence has constant second differences of 4?</p>
@@ -193,11 +193,11 @@
 <ul class="wrong"><li data-if="n^2+8">That is the first term, not the amount added. Compare each term with its square number.</li><li data-if="n+7">That adds to n, not to the square. This sequence uses n squared.</li></ul>
 <div class="solution"><p>Each term is 7 more than the square number, so the nth term is {nb:n&sup2; + 7}.</p></div>
 </div>
-<div class="q" data-answers="n^2+1" data-mode="exact" data-keys="n ^ + - ( )">
-<p class="qtext" data-say="Find the nth term of the sequence 2, 5, 10, 17, and so on.">Find the nth term of the sequence 2, 5, 10, 17, &hellip;</p>
+<div class="q" data-answers="n^2+9" data-mode="exact" data-keys="n ^ + - ( )">
+<p class="qtext" data-say="Find the nth term of the sequence 10, 13, 18, 25, and so on.">Find the nth term of the sequence 10, 13, 18, 25, &hellip;</p>
 <ol class="ladder"><li>Write the square numbers 1, 4, 9, 16 next to the sequence.</li><li>How much more is each term than its square?</li></ol>
 <ul class="wrong"><li data-if="n^2">That gives 1, 4, 9, 16. Every term in this sequence is bigger than that.</li></ul>
-<div class="solution"><p>Each term is 1 more than the square number, so the nth term is {nb:n&sup2; + 1}.</p></div>
+<div class="solution"><p>Each term is 9 more than the square number, so the nth term is {nb:n&sup2; + 9}.</p></div>
 </div>
 <div class="q" data-answers="106" data-mode="value">
 <p class="qtext" data-say="The nth term of a sequence is n squared plus 6. Find the 10th term."><span class="qtag qtag-calc">Non-calculator</span> The nth term of a sequence is {nb:n&sup2; + 6}. Find the 10th term.</p>
@@ -222,17 +222,17 @@
 <div class="flip-side"><h3>Forwards</h3><p>The nth term {nb:n&sup2; &minus; 3} gives {nb:1 &minus; 3 = &minus;2}, then 1, 6, 13. Substitute 1, 2, 3, 4 for n.</p></div>
 <div class="flip-side"><h3>Backwards</h3><p>Start from {nb:&minus;2}, 1, 6, 13. Compare with the squares 1, 4, 9, 16. Each term is 3 less, so the nth term is {nb:n&sup2; &minus; 3}.</p></div>
 </div>
-<div class="q" data-answers="6" data-mode="value">
-<p class="qtext" data-say="The nth term of a sequence is n squared plus what. The 3rd term is 15. What number does the question mark stand for?">The nth term of a sequence is {nb:n&sup2; + ?}. The 3rd term is 15. What number does the ? stand for?</p>
-<ol class="ladder"><li>Put 3 in for n and work out the square.</li><li>What must be added to the square to make 15?</li></ol>
-<ul class="wrong"><li data-if="12">You took 3 away from 15. n squared means {nb:n &times; n}, which is more than 3.</li><li data-if="24">You added the square to 15. The ? is what is added to the square.</li></ul>
-<div class="solution"><p>{nb:3&sup2; = 9}, so {nb:9 + ? = 15} and {nb:? = 6}. Check: {nb:3&sup2; + 6 = 15}.</p></div>
+<div class="q" data-answers="13" data-mode="value">
+<p class="qtext" data-say="The nth term of a sequence is n squared plus what. The 4th term is 29. What number does the question mark stand for?">The nth term of a sequence is {nb:n&sup2; + ?}. The 4th term is 29. What number does the ? stand for?</p>
+<ol class="ladder"><li>Put 4 in for n and work out the square.</li><li>What must be added to the square to make 29?</li></ol>
+<ul class="wrong"><li data-if="25">You took 4 away. n squared is {nb:4 &times; 4}.</li><li data-if="45">You added the square to 29. The ? is what is added to the square.</li></ul>
+<div class="solution"><p>{nb:4&sup2; = 16}, so {nb:16 + ? = 29} and {nb:? = 13}. Check: {nb:4&sup2; + 13 = 29}.</p></div>
 </div>
-<div class="q" data-answers="18" data-mode="value">
-<p class="qtext" data-say="A geometric sequence has common ratio 3. Its 4th term is 54. What is its 3rd term?">A geometric sequence has common ratio 3. Its 4th term is 54. What is its 3rd term?</p>
-<ol class="ladder"><li>Each term is the one before multiplied by 3.</li><li>To go back one term, do the opposite.</li></ol>
-<ul class="wrong"><li data-if="162">You multiplied by 3. The 3rd term comes before the 4th, so go back.</li><li data-if="51">You took 3 away. The terms are multiplied by the ratio, not added to.</li></ul>
-<div class="solution"><p>The 4th term is the 3rd term times 3, so the 3rd term is {nb:54 &divide; 3 = 18}.</p></div>
+<div class="q" data-answers="75" data-mode="value">
+<p class="qtext" data-say="A geometric sequence has common ratio 5. Its 4th term is 375. What is its 3rd term?">A geometric sequence has common ratio 5. Its 4th term is 375. What is its 3rd term?</p>
+<ol class="ladder"><li>Each term is the one before multiplied by 5.</li><li>To go back one term, do the opposite.</li></ol>
+<ul class="wrong"><li data-if="1875">You multiplied. An earlier term is found by dividing.</li><li data-if="370">You took 5 away. To go back a term, divide by the ratio.</li></ul>
+<div class="solution"><p>The 4th term is the 3rd term times 5, so the 3rd term is {nb:375 &divide; 5 = 75}.</p></div>
 </div>
 <div class="q" data-answers="21" data-mode="value">
 <p class="qtext" data-say="A sequence starts at 3. Its first differences are 4, 6, 8. Find its 4th term.">A sequence starts at 3. Its first differences are 4, 6, 8. Find its 4th term.</p>
@@ -272,10 +272,10 @@
 <div class="wrap narrow">
 <h2>Always, sometimes or never?</h2>
 <div class="q" data-type="mc" data-fixed-order>
-<p class="qtext" data-say="In a geometric sequence, dividing any term by the term before gives the same number. Is that always, sometimes or never true?">&ldquo;In a geometric sequence, dividing any term by the term before gives the same number.&rdquo; Is that always, sometimes or never true?</p>
-<ul class="options"><li data-correct>Always</li><li data-why="Try 3, 6, 12, 24 and then 80, 40, 20. Divide each term by the one before.">Sometimes</li><li data-why="Try 3, 6, 12, 24. What is 6 divided by 3, and 12 divided by 6?">Never</li></ul>
-<ol class="ladder"><li>Try a geometric sequence that multiplies.</li><li>Try one that divides.</li></ol>
-<div class="solution"><p>Each term is the one before multiplied by the common ratio. So dividing a term by the one before gives that ratio every time. It is always true.</p></div>
+<p class="qtext">&ldquo;A geometric sequence starts at a whole number and has common ratio 2. Its 2nd term is odd.&rdquo; Is that always, sometimes or never true?</p>
+<ul class="options"><li data-why="Try starting at 3. What is the 2nd term?">Always</li><li data-why="Try starting at 3, then at 4. Is the 2nd term ever odd?">Sometimes</li><li data-correct>Never</li></ul>
+<ol class="ladder"><li>Choose a whole number to start at, and find the 2nd term.</li><li>Try an odd start and an even start.</li></ol>
+<div class="solution"><p>The 2nd term is 2 times a whole number, so it is even. It is never true.</p></div>
 </div>
 <div class="q" data-type="mc" data-fixed-order>
 <p class="qtext" data-say="The first differences of a sequence are all equal. Is that always, sometimes or never true?">&ldquo;The first differences of a sequence are all equal.&rdquo; Is that always, sometimes or never true?</p>
@@ -298,11 +298,11 @@
 <ul class="wrong"><li data-if="2n">2n gives 2, 4, 6, 8. This sequence grows faster than that.</li><li data-if="n^2">n squared gives 1, 4, 9, 16, which are smaller than these terms.</li></ul>
 <div class="solution"><p>Each term is twice the square number, so the nth term is {nb:2n&sup2;}. Check: {nb:2 &times; 3&sup2; = 18}.</p></div>
 </div>
-<div class="q" data-answers="5" data-mode="value">
-<p class="qtext" data-say="A ball is dropped from a height of 160 centimetres. After each bounce it rises to half of its previous height. How high, in centimetres, does it rise after the 5th bounce?"><span class="qtag qtag-challenge">Problem</span> A ball is dropped from a height of 160 centimetres. After each bounce it rises to half of its previous height. How high, in centimetres, does it rise after the 5th bounce?</p>
-<ol class="ladder"><li>After the 1st bounce the ball rises to half of 160 centimetres.</li><li>Halve again for each bounce, until you reach the bounce the question asks about.</li></ol>
-<ul class="wrong"><li data-if="10">That is the height after the 4th bounce. Halve once more.</li><li data-if="80">That is the height after the 1st bounce. Keep halving until the 5th.</li><li data-if="2.5">That is the height after the 6th bounce. The question asks for the 5th.</li></ul>
-<div class="solution"><p>The heights after each bounce are 80, 40, 20, 10 and 5 centimetres. The 5th bounce rises to 5 centimetres.</p></div>
+<div class="q" data-answers="7" data-mode="value">
+<p class="qtext" data-say="A ball is dropped from a height of 224 centimetres. After each bounce it rises to half of its previous height. How high, in centimetres, does it rise after the 5th bounce?"><span class="qtag qtag-challenge">Problem</span> A ball is dropped from a height of 224 centimetres. After each bounce it rises to half of its previous height. How high, in centimetres, does it rise after the 5th bounce?</p>
+<ol class="ladder"><li>After the 1st bounce the ball rises to half of 224 centimetres.</li><li>Halve again for each bounce, until you reach the bounce the question asks about.</li></ol>
+<ul class="wrong"><li data-if="14">That is the height after the 4th bounce. Halve once more.</li><li data-if="112">That is the height after the 1st bounce. Keep halving until the 5th.</li><li data-if="3.5">That is the height after the 6th bounce. The question asks for the 5th.</li></ul>
+<div class="solution"><p>The heights after each bounce are 112, 56, 28, 14 and 7 centimetres. The 5th bounce rises to 7 centimetres.</p></div>
 </div>
 </div>
 </section>
