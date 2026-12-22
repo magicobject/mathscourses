@@ -122,11 +122,11 @@ KS1 assumed: counting to 100 and in 2s, 3s, 5s, 10s; number bonds to 20; 2/5/10 
 | y6-fdp | fr | Fractions, decimals and percentages | associate a fraction with division; decimal equivalents of fractions (e.g. 0.375 = ⅜); equivalence between FDP in different contexts | y5-percentages, y6-fractions-simplify, y5-short-div |
 | y6-decimals | fr | Multiply and divide decimals | ×/÷ by 10, 100, 1000 to 3 dp; multiply one-digit numbers with up to 2 dp by whole numbers; divide giving up to 2 dp; round answers | y5-decimals-add-sub, y6-long-div, y5-mult-div-10 |
 | y6-ratio | rp | Ratio | relative sizes using integer multiplication and division facts; unequal sharing and grouping | y6-fractions-simplify, y5-md-problems |
-| y6-scale | rp | Scale factors and similar shapes | similar shapes where the scale factor is known or can be found | y6-ratio |
+| y6-scale | rp | Scale factors and similar shapes | similar shapes where the scale factor is known or can be found | y6-ratio, y5-perimeter-area, y6-decimals |
 | y6-percentages | rp | Percentages of amounts | calculate percentages of whole numbers; use percentages for comparison | y6-fdp |
-| y6-formulae | al | Formulae | use simple formulae; express missing-number problems algebraically | y6-order-operations |
-| y6-sequences | al | Linear sequences | generate and describe linear number sequences | y6-formulae |
-| y6-equations | al | Two unknowns | find pairs of numbers satisfying an equation with two unknowns; enumerate possibilities | y6-formulae |
+| y6-formulae | al | Formulae | use simple formulae; express missing-number problems algebraically | y6-order-operations, y5-perimeter-area |
+| y6-sequences | al | Linear sequences | generate and describe linear number sequences | y6-formulae, y5-negative, y5-decimals-add-sub |
+| y6-equations | al | Two unknowns | find pairs of numbers satisfying an equation with two unknowns; enumerate possibilities | y6-formulae, y5-factors-primes, y4-money |
 | y6-convert-units | ms | Converting measures | convert between standard units to 3 dp; miles ↔ km | y5-convert-units, y6-decimals |
 | y6-area-shapes | ms | Area of triangles and parallelograms | formulae for area of triangles and parallelograms; same area, different perimeters | y5-perimeter-area, y6-formulae, y6-decimals |
 | y6-volume | ms | Volume of cuboids | calculate, estimate and compare volume of cubes and cuboids (cm³, m³, mm³, km³) | y5-volume, y6-formulae |
@@ -136,7 +136,7 @@ KS1 assumed: counting to 100 and in 2s, 3s, 5s, 10s; number bonds to 20; 2/5/10 
 | y6-circles | gs | Circles | parts of a circle: centre, radius, diameter, circumference; diameter = 2 × radius | y5-shapes, y5-decimals |
 | y6-coordinates | gp | Four quadrants | full coordinate grid; draw and translate simple shapes; reflect in the axes | y5-reflection-translation, y6-negative, y4-area |
 | y6-pie-charts | st | Pie charts and line graphs | interpret and construct pie charts and line graphs and use them to solve problems | y5-line-graphs, y6-percentages, y5-angle-facts |
-| y6-mean | st | The mean | calculate and interpret the mean as an average | y6-mental |
+| y6-mean | st | The mean | calculate and interpret the mean as an average | y6-mental, y6-decimals, y4-data |
 | y6-sats-arithmetic | — | SATs-style arithmetic practice | mixed arithmetic paper, original questions | y6-fractions-mult-div, y6-decimals, y6-long-div, y6-percentages, y6-order-operations, y6-fractions-add-sub |
 | y6-sats-reasoning | — | SATs-style reasoning practice | mixed reasoning, original questions | y6-sats-arithmetic, y6-equations, y6-pie-charts, y6-angles, y6-ratio |
 | y6-ready-secondary | — | Ready for secondary | bridge to the KS3 course | y6-sats-reasoning, y6-scale, y6-negative, y5-squares-cubes |
