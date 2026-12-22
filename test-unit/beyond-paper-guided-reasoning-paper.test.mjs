@@ -100,17 +100,23 @@ const CASES = [
     },
   },
   {
-    find: 'whole numbers from 1 to 250',
+    find: 'whole numbers from 1 to 200',
     run() {
       const upTo = (top) => range(1, top);
       const m10 = (n) => n % 10 === 0;
       const m15 = (n) => n % 15 === 0;
-      checkNumeric(this.find, count(upTo(250), (n) => m10(n) !== m15(n)), {
-        'the multiples of both': count(upTo(250), (n) => m10(n) && m15(n)),
-        'the multiples of 10 only, the other list forgotten': count(upTo(250), (n) => m10(n) && !m15(n)),
-        'stopping at 249': count(upTo(249), (n) => m10(n) !== m15(n)),
-        'or including both': count(upTo(250), (n) => m10(n) || m15(n)),
-        'the two counts added': count(upTo(250), m10) + count(upTo(250), m15),
+      const answer = count(upTo(200), (n) => m10(n) !== m15(n));
+      // The answer is not the plain count of either list, so ignoring one list cannot land on it.
+      assert.notEqual(answer, count(upTo(200), m10));
+      assert.notEqual(answer, count(upTo(200), m15));
+      // Stopping at 199 and ignoring the multiples of 15 happen to give the same wrong option, 20.
+      assert.equal(count(upTo(199), (n) => m10(n) !== m15(n)), count(upTo(200), m10));
+      checkNumeric(this.find, answer, {
+        'the multiples of both': count(upTo(200), (n) => m10(n) && m15(n)),
+        'the multiples of 10 only, the other list forgotten': count(upTo(200), (n) => m10(n) && !m15(n)),
+        'stopping at 199 (or every multiple of 10, the 15s ignored)': count(upTo(199), (n) => m10(n) !== m15(n)),
+        'or including both': count(upTo(200), (n) => m10(n) || m15(n)),
+        'the two counts added': count(upTo(200), m10) + count(upTo(200), m15),
       });
     },
   },
