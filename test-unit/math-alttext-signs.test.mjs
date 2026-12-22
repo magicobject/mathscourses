@@ -132,3 +132,34 @@ test('no built Further Pure maths alt text holds a raw typed sign', { skip: !exi
   assert.ok(checked > 1000, `expected thousands of formulas, found ${checked}`);
   assert.deepEqual(offenders.slice(0, 10), []);
 });
+
+test('a name read as a word is kept apart from what is beside it ("k ln a", not "kln a")', () => {
+  const cases = {
+    'k ln a': 'k ln a',
+    'e ln e': 'e ln e',
+    '3 sin(x)': '3 sin(x)',
+    'x cos(x)': 'x cos(x)',
+    'sin(x) cos(x)': 'sin(x) cos(x)',
+    'u Delta v': 'u Delta v',
+    'Delta u Delta v': 'Delta u Delta v',
+    '2 pi r': '2 pi r',
+    'r theta': 'r theta',
+    '2 sqrt(3)': '2 sqrt(3)',
+    '(x+1) ln x': '(x + 1) ln x',
+    'omega t': 'omega t',
+    '3 d theta': '3 d theta',
+    'r d theta': 'r d theta',
+    "u' cosh(u)": "u' cosh(u)",
+    'x! ln x': 'x! ln x',
+  };
+  for (const [source, spoken] of Object.entries(cases)) assert.equal(alt(source), spoken, source);
+});
+
+test('letters and numbers written side by side stay together, and a function keeps its bracket', () => {
+  for (const [source, spoken] of Object.entries({ '2x': '2x', 'uv': 'uv', 'k x': 'kx', 'sin(2 theta)': 'sin(2 theta)', 'ln(x)': 'ln(x)' })) assert.equal(alt(source), spoken, source);
+});
+
+test('the typed plain-text form (answer keys, search, recordings) is not changed by the spoken spacing', () => {
+  assert.equal(toLinear('k ln a'), 'kln a');
+  assert.equal(toLinear('u Delta v'), 'uDeltav');
+});
