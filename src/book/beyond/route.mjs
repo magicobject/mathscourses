@@ -56,16 +56,49 @@ export function furtherPureNeedsOfStepTrack() {
 }
 
 /**
+ * Who a practice paper suits, in the order both paper lists show them (the home page and the route page). The names are
+ * headings, so they name no test.
+ */
+export const PAPER_AUDIENCES = Object.freeze({
+  all: 'For all learners',
+  tmua: 'For the multiple-choice route',
+  step: 'For the long-question route',
+});
+
+/** Who one paper suits: a paper on the habits and fluency alone is for everyone; the rest go by the route that uses their last part. */
+export function audienceOfPaper(paper) {
+  const lastPart = Math.max(...paper.parts);
+  if (lastPart <= 2) return 'all';
+  return lastPart === 3 ? 'tmua' : 'step';
+}
+
+/** The papers in audience groups, in order, leaving out an empty group: [{ audience, name, papers }]. */
+export const groupPapersByAudience = (papers, audienceOf = audienceOfPaper) => Object.entries(PAPER_AUDIENCES)
+  .map(([audience, name]) => ({ audience, name, papers: papers.filter((paper) => audienceOf(paper) === audience) }))
+  .filter((group) => group.papers.length > 0);
+
+/** "20 questions", "4 questions in 16 parts, answer any 3", or "6 questions, answer any 4" when each question is one block. */
+export function paperLength({ questions, choose }) {
+  const plural = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
+  if (!choose) return plural(questions, 'question');
+  const inParts = questions === choose.from ? '' : ` in ${plural(questions, 'part')}`;
+  return `${plural(choose.from, 'question')}${inParts}, answer any ${choose.answer}`;
+}
+
+/**
  * The practice papers on the route page, read from the papers registry (src/book/beyond/papers.mjs, the single source;
  * docs/beyond-papers-authoring.md): the route page renders them in its "Practice papers" section, and renders nothing at
  * all while the registry is empty.
- * Shape: { title: string, href: string (a page inside this course, e.g. 'papers/<id>.html'), note: string, hinted: boolean }
+ * Shape: { title: string, href: string (a page inside this course, e.g. 'papers/<id>.html'), note: string, hinted: boolean,
+ *          audience: an id in PAPER_AUDIENCES, needs: [{ title, href }] (the topics to finish first) }
  */
 export const PRACTICE_PAPERS = Object.freeze(PAPERS.map((paper) => Object.freeze({
   title: paper.title,
   href: `papers/${paper.id}.html`,
-  note: `${PAPER_KINDS[paper.kind].plain}: ${paper.questions} question${paper.questions === 1 ? '' : 's'}, ${PAPER_STYLES[paper.style].name}, about ${paper.minutes} minutes${paper.placeholder ? ' (a short sample)' : ''}.`,
+  note: `${PAPER_KINDS[paper.kind].plain}: ${paperLength(paper)}, ${PAPER_STYLES[paper.style].name}, about ${paper.minutes} minutes${paper.placeholder ? ' (a short sample)' : ''}.`,
   hinted: paper.kind === 'guided',
+  audience: audienceOfPaper(paper),
+  needs: paper.needs.map((id) => ({ title: TOPICS.find((topic) => topic.id === id).title, href: `${id}.html` })),
 })));
 
 export const hoursOfTopic = (id) => {
@@ -102,11 +135,27 @@ export function renderRouteSteps(routeId, { toRoutePage = false } = {}) {
   return `<ol class="route-steps">\n        ${items}\n      </ol>`;
 }
 
-/** The practice-paper list. Renders nothing while PRACTICE_PAPERS is empty. */
+/** One short line near the start of a route: which papers to take, in order, and after which part (all from the registry). */
+export function renderRoutePapersLine(routeId) {
+  const steps = groupPapersByAudience(PAPERS)
+    .filter(({ audience }) => audience !== 'all' && (routeId === 'both' || routeId === audience))
+    .map(({ papers }) => {
+      const lastPart = Math.max(...papers.flatMap((paper) => paper.parts));
+      const inOrder = [...papers].sort((a, b) => Object.keys(PAPER_KINDS).indexOf(a.kind) - Object.keys(PAPER_KINDS).indexOf(b.kind));
+      return `After Part ${lastPart}, take ${inOrder.map((paper) => `<a href="papers/${paper.id}.html">${paper.title}</a>`).join(', then ')}.`;
+    });
+  return `<p><b>Practice papers.</b> ${steps.join(' ')} The <a href="#practice-papers">list of papers</a> says which topics to finish before each one.</p>`;
+}
+
+/** The practice-paper list, grouped by who each paper suits. Renders nothing while PRACTICE_PAPERS is empty. */
 export function renderPracticePapers(papers = PRACTICE_PAPERS) {
   if (papers.length === 0) return '';
-  const items = papers.map((p) => `<li><a href="${p.href}">${p.title}</a>. ${p.note}</li>`).join('\n        ');
-  return `<h2 id="practice-papers">Practice papers</h2>\n      <ul class="route-papers">\n        ${items}\n      </ul>`;
+  const renderNeeds = (needs) => `<details><summary>Finish first: ${needs.length} topics</summary><ul>${needs.map((need) => `<li><a href="${need.href}">${need.title}</a></li>`).join('')}</ul></details>`;
+  const renderGroup = (group) => {
+    const items = group.papers.map((p) => `<li><a href="${p.href}">${p.title}</a>. ${p.note}${renderNeeds(p.needs)}</li>`).join('\n        ');
+    return `<h3>${group.name}</h3>\n      <ul class="route-papers">\n        ${items}\n      </ul>`;
+  };
+  return `<h2 id="practice-papers">Practice papers</h2>\n      ${groupPapersByAudience(papers, (p) => p.audience).map(renderGroup).join('\n      ')}`;
 }
 
 /** Links to the Further Pure topics STEP builds on (from this course: ../further-pure/<id>.html). */
@@ -127,6 +176,7 @@ export function routeTokens() {
     tokens[`route-hours-${routeId}`] = () => formatHours(hoursOfRoute(routeId));
     tokens[`route-weeks-${routeId}`] = () => String(weeksOfRoute(routeId));
     tokens[`route-steps-${routeId}`] = () => renderRouteSteps(routeId);
+    tokens[`route-papers-line-${routeId}`] = () => renderRoutePapersLine(routeId);
   }
   tokens['route-hours-per-week'] = () => String(HOURS_PER_WEEK);
   tokens['route-further-pure-needs'] = () => renderFurtherPureNeeds();
