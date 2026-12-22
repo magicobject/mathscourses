@@ -82,7 +82,6 @@ export const KNOWN_FRACTION_TOP_BOTTOM = {
   'ks3/y8-fractions-negative.html': 1,
   'ks3/y8-powers-indices.html': 1,
   'ks3/y9-complex-equations.html': 1,
-  'ks3/y9-trig-sides.html': 1,
 
 };
 

@@ -13,7 +13,7 @@ export const MORE = {
   ],
   puzzle: {
     q: 'Reflect the point {nb:(3, 1)} in the y-axis, and then reflect the image in the line {nb:y = x}. Where does it end up? Do the same with {nb:(2, 5)}. One single transformation does the job of both reflections: describe it fully. Then do the two reflections in the opposite order, first in {nb:y = x} and then in the y-axis. Is the single transformation the same?',
-    hint: 'Try the easy point {nb:(1, 0)} first and see where it goes. Then think about the angle between the two mirror lines.',
+    hint: 'Try the point {nb:(1, 0)} first and see where it goes. The line {nb:y = x} joins the points whose two coordinates are equal, such as {nb:(2, 2)}. Its mirror image of {nb:(1, 0)} is {nb:(0, 1)}. Then think about the angle between the two mirror lines.',
     a: 'Reflecting {nb:(3, 1)} in the y-axis gives {nb:(&minus;3, 1)}. Reflecting in the line {nb:y = x} swaps the coordinates, so it ends at {nb:(1, &minus;3)}. For {nb:(2, 5)} the steps are {nb:(&minus;2, 5)} and then {nb:(5, &minus;2)}. Both points have turned a quarter turn clockwise about the origin, so the single transformation is a rotation of 90&deg; clockwise about the origin. This fits the idea that two crossing mirror lines make a rotation through twice the angle between them, because the y-axis and the line {nb:y = x} are at 45&deg; to each other. In the opposite order, {nb:(3, 1)} goes to {nb:(1, 3)} and then to {nb:(&minus;1, 3)}. That is a rotation of 90&deg; anticlockwise about the origin. So the result is different: the order of the two reflections changes the direction of the turn.',
   },
 };

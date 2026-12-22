@@ -6,8 +6,8 @@ export const UNIT = {
   covers: "[optional, GCSE topic] three-figure bearings; back bearings; scale drawing with a protractor; link to parallel-line angles. Interpreting scale drawings is core in the Year 7 unit on scale and maps; bearings themselves are GCSE",
   blurb: "Give a direction as an angle from north",
   preview: true,
-  needs: ["y7-scale","y7-angles-parallel"],
+  needs: ["y7-scale","y7-angles-parallel","y9-pythagoras"],
   leadsTo: ["bearings"],
-  words: ["bearing","scale-drawing","protractor","parallel","co-interior-angles","scale-factor"],
-  flip: "Start from the answer: if the bearing of a lighthouse from a boat is 300 degrees, the bearing of the boat from the lighthouse is 300 minus 180, which is 120 degrees.",
+  words: ["bearing","scale-drawing","protractor","parallel","co-interior-angles"],
+  flip: "Start from the answer: if the bearing of a harbour from a ship is 345 degrees, the bearing of the ship from the harbour is 345 minus 180, which is 165 degrees.",
 };
