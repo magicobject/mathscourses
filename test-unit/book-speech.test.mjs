@@ -287,3 +287,29 @@ test('capital letters that are words, initialisms or numbers are not spelled as 
   assert.equal(toSpoken('Look for a small D or DEG on the screen.'), 'Look for a small D or DEG on the screen.');
   assert.equal(toSpoken('Year 9 and KS3 work.'), 'Year nine and KS3 work.');
 });
+
+test('"a prime" is the article and the word prime, but a letter with a prime mark is still said as the letter', () => {
+  assert.equal(toSpoken('Is 51 a prime number?'), 'Is fifty-one a prime number?');
+  assert.equal(toSpoken('If p is a prime, then p divides it.'), 'If p is a prime, then p divides it.');
+  assert.equal(toSpoken('N equals a prime times 4.'), 'N equals a prime times four.');
+  assert.equal(toSpoken('A prime number has exactly two factors.'), 'A prime number has exactly two factors.');
+  assert.equal(toSpoken('Pip says: A prime factor is a factor that is also a prime.'), 'Pip says: A prime factor is a factor that is also a prime.');
+  assert.equal(toSpoken('a\u2032 = 4 and 3a\u2032 = 12'), 'eigh prime equals four and three eigh prime equals twelve');
+  assert.equal(toSpoken('A\u2032 is everything outside A.'), 'eigh prime is everything outside eigh.');
+  assert.equal(toSpoken('P(A\u2032) = 0.4, and OA\u2032 is a line.'), 'the probability of eigh prime equals zero point four, and O eigh prime is a line.');
+});
+
+test('a number grouped with a no-break or thin space is one number', () => {
+  for (const space of ['\u00a0', '\u2009', '\u202f']) {
+    const code = space.codePointAt(0).toString(16);
+    assert.equal(toSpoken(`Work out 4 \u00d7 25${space}000.`), 'Work out four times twenty-five thousand.', code);
+    assert.equal(toSpoken(`It is 1${space}000${space}000 cm long.`), 'It is one million centimetres long.', code);
+    assert.equal(toSpoken(`A map has the scale 1 : 50${space}000.`), 'A map has the scale one to fifty thousand.', code);
+    assert.equal(toSpoken(`A car worth \u00a310${space}000 loses value.`), 'A car worth ten thousand pounds loses value.', code);
+    assert.equal(toSpoken(`It costs \u00a312${space}500.50.`), 'It costs twelve thousand, five hundred pounds fifty.', code);
+  }
+  // Two numbers side by side are not joined: a mixed number, a decimal, a group that is not three digits
+  assert.equal(toSpoken('3\u00a01 over 2'), 'three one over two');
+  assert.equal(toSpoken('2.5\u00a0100'), 'two point five one hundred');
+  assert.equal(toSpoken('6\u00a045'), 'six forty-five');
+});
