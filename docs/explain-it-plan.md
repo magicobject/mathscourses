@@ -1,16 +1,32 @@
-# Plan: "Explain it" (the Feynman technique) in every course
+# Plan: "Explain the idea" (the Feynman technique) in every course
 
 Status: plan only (owner, 17 Dec 2026). Not started. Pilot first, then roll out course by course.
 
 ## Why
 
-Explaining an idea in your own words, then finding where the explanation breaks, is one of the best-evidenced ways to learn (self-explanation and learning by teaching). Rereading and highlighting do little. The courses already lean this way (the KS2 "Explain it to the duck" clue, Flip it, Spot the mistake, "show that" questions), but no page yet asks a student to explain a whole idea, check it and go back to the part they missed.
+Explaining an idea in your own words, then finding where the explanation breaks, is one of the best-evidenced ways to learn (self-explanation and learning by teaching). Rereading and highlighting do little. The courses already lean this way (the per-question "Talk it through" clue, Flip it, Spot the mistake, "show that" questions), but no page yet asks a student to explain a whole idea, check it and go back to the part they missed.
 
 The technique, in four steps:
 1. name the idea;
 2. explain it in plain words, with an example;
 3. find the gaps (where you got stuck or fell back on "you just do it");
 4. go back to the source for those parts, and explain it again more simply.
+
+## How this relates to Clue C (22 Dec 2026)
+
+Every question already has a small version of this habit: its third clue, "Clue C", asks the student to put *that question* into words (plan: `docs/clue-c-plan.md`). The "Explain the idea" box is the whole-topic version, so a student meets one habit at two sizes.
+
+| | Clue C (built) | "Explain the idea" box (this plan) |
+|---|---|---|
+| Size | one question | the topic's big idea |
+| Spoken | yes, all ages (KS1 and KS2 tell the duck, a friend or a grown-up) | yes, same choices |
+| Typed | optional "Write it down" from KS3, never saved | optional notes from KS3, saved on the device (needs the gate below) |
+| Help | worked-example link, a "listener" fold-out | model explanation, checklist, gaps link back |
+
+Keep these in step:
+- The same people to explain to (a friend, a brother or sister, a carer or parent; the duck for KS1 and KS2 only, no mascot from KS3).
+- The same four-step shape: name the idea, say it in your own words with an example, find where you got stuck, go back and say it more simply. Clue C's prompts are the one-question form of steps 1 to 3, and "Look back at the worked example" is step 4.
+- **Name (owner decision, 22 Dec 2026):** the whole-topic box is called "Explain the idea". Clue C at KS3 keeps its heading "Explain it to someone", so the two no longer clash.
 
 ## Who the student explains to (owner, 17 Dec 2026)
 
@@ -20,7 +36,7 @@ Two ways in, side by side, and the student picks one:
 
 ## What goes on each topic page
 
-An **"Explain it"** box at the end of the topic, before the "I can..." list:
+An **"Explain the idea"** box at the end of the topic, before the "I can..." list:
 1. **The prompt:** one sentence naming the topic's big idea, with "use an example with numbers". For example: "Explain why dividing by a fraction is the same as multiplying by its reciprocal."
 2. **Out loud, or notes:** two buttons. "Notes for future me" opens a text box. The notes are saved on this device only, in the same store as progress.
 3. **Check my explanation:** this reveals a model explanation and a checklist of 3 or 4 points, for example "an example with numbers", "says why, not only what", "uses the word reciprocal correctly". The student ticks what they covered.
@@ -52,7 +68,7 @@ Typed notes are a child's own words stored in the browser, like progress. Nothin
 
 ## Lesson plans
 
-An "Explain it" pair activity in the teacher plans. One student explains while a partner ticks the checklist, then they swap. It needs no technology.
+An "Explain the idea" pair activity in the teacher plans. One student explains while a partner ticks the checklist, then they swap. It needs no technology.
 
 ## Stages
 
@@ -63,6 +79,6 @@ An "Explain it" pair activity in the teacher plans. One student explains while a
 
 ## Owner decisions
 
-- the box's name ("Explain it", "Teach it back" or "Notes for future me");
+- the box's name: decided, "Explain the idea" (22 Dec 2026);
 - whether notes print with the "My notes" page;
 - the pilot topics.

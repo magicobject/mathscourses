@@ -7,6 +7,6 @@ export const UNIT = {
   blurb: "Prove angle results step by step",
   needs: ["y8-angle-reasoning","y8-congruence"],
   leadsTo: ["shapes-angles","circle-theorems"],
-  words: ["interior-angle","exterior-angle","isosceles-triangle","congruent","polygon","vertically-opposite","alternate-angles","co-interior-angles"],
+  words: ["interior-angle","exterior-angle","isosceles-triangle","midpoint","congruent","polygon","vertex","vertically-opposite","alternate-angles","co-interior-angles"],
   flip: "Start from the angles and work back to the shape: if the interior angles of a polygon add up to 540 degrees, it splits into 3 triangles, so it has 5 sides.",
 };

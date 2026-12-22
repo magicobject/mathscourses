@@ -1,13 +1,13 @@
 // "I want to know more" panel for 3-D problems (docs/extension-plan.md). Optional; nothing here is needed to pass the unit.
 export const MORE = {
-  deeper: `<p>The unit counts faces, edges and vertices of pyramids. There is a pattern hiding in counts like these. Take a solid with flat faces and no holes through it, such as a cube, a prism or a pyramid. Add the number of vertices to the number of faces, then take away the number of edges. The answer is 2. This is called Euler's formula, usually written {nb:V + F &minus; E = 2}.</p>
-<p>Check it on a cube: {nb:8 + 6 &minus; 12 = 2}. Check it on a pyramid with an n-sided base, which has {nb:n + 1} vertices, {nb:n + 1} faces and {nb:2n} edges: {nb:(n + 1) + (n + 1) &minus; 2n = 2}. The rule needs the solid to have no holes. A flat-faced solid shaped like a picture frame, with a hole through it, gives 0 instead.</p>`,
+  deeper: `<p>The unit counts faces, edges and vertices of pyramids. There is a pattern hiding in counts like these. Take a solid with flat faces that has no hole through it and no hollow space inside, and where every face is one piece with no hole in it. A cube, a prism and a pyramid are all like this. Add the number of vertices to the number of faces, then take away the number of edges. The answer is 2. This is called Euler's formula, usually written {nb:V + F &minus; E = 2}.</p>
+<p>Check it on a cube: {nb:8 + 6 &minus; 12 = 2}. Check it on a pyramid with an n-sided base, which has {nb:n + 1} vertices, {nb:n + 1} faces and {nb:2n} edges: {nb:(n + 1) + (n + 1) &minus; 2n = 2}. The rule can fail for other solids. Make a picture frame from four pieces with slanted joins at the corners, so that the front and the back are each four flat faces. It has 16 vertices, 16 faces and 32 edges, and {nb:16 + 16 &minus; 32 = 0}, not 2.</p>`,
   gcse: [
     { id: 'area-perimeter', why: 'you will find areas and volumes of more solids, including how to work with parts of circles.' },
     { id: 'pythagoras', why: 'you will use right-angled triangles to find lengths and diagonals inside solid shapes.' },
   ],
   subjects: [
-    { subject: 'Biology', note: 'A small cell has more surface for its volume than a large one. This is one reason cells take in food and oxygen through their surface and stay small.' },
+    { subject: 'Biology', note: 'Cells take in food and oxygen through their surface. A small cell has more surface for its volume than a large one, which is one reason cells stay small.' },
     { subject: 'Packaging and design', note: 'A box is made by folding a flat net. A designer looks for a shape that holds the product using as little card, and so as small a surface area, as possible.' },
     { subject: 'Geography', note: 'Crystals form shapes with flat faces. Counting faces, edges and vertices is one way to describe and compare them.' },
   ],
