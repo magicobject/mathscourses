@@ -9,7 +9,7 @@ import { PAPERS, PAPER_KINDS, PAPER_STYLES } from '../src/book/beyond/papers.mjs
 import { TOPICS, PARTS } from '../src/book/beyond/topics.mjs';
 import { addHeadingIds } from '../scripts/book-lib.mjs';
 import {
-  validatePapers, paperFaults, questionsOfPaper, sectionsOf, resolveSee, letterOptions, renderNotice, renderPaperPage, renderPapersList, MC_OPTIONS,
+  validatePapers, paperFaults, questionsOfPaper, questionGroupsOfPaper, sectionsOf, resolveSee, letterOptions, renderNotice, renderPaperPage, renderPapersList, MC_OPTIONS,
 } from '../scripts/beyond-papers.mjs';
 import { ROOT, paperSource } from './support/beyond-papers.mjs';
 
@@ -129,6 +129,33 @@ test('the rule check finds the faults it should', () => {
   assert.deepEqual(paperFaults(long, { ...guided, style: 'long' }), []);
   assert.match(paperFaults(long.replace('data-marks="2"', 'data-marks="3"'), { ...guided, style: 'long' }).join(), /worth 3 marks but its mark scheme has 2/);
   assert.match(paperFaults(mc(5), { ...guided, style: 'long' }).join(), /must be a written answer/);
+});
+
+test('a long paper to choose from ("choose"): the registry check, the question headings and their mark totals, the facts line and the hub line', () => {
+  const good = { ...PAPERS[0], style: 'long', questions: 4, choose: { answer: 1, from: 2 } };
+  validatePapers([good], context);
+  const refuses = (change, message) => assert.throws(() => validatePapers([{ ...good, ...change }], context), message);
+  refuses({ style: 'mc' }, /long-question paper only/);
+  refuses({ choose: { answer: 3, from: 2 } }, /choose is \{ answer, from \}/);
+  refuses({ choose: { answer: 1, from: 5 } }, /choose is \{ answer, from \}/);
+  refuses({ choose: { answer: 1 } }, /choose is \{ answer, from \}/);
+  refuses({ choose: { answer: 1, from: 2, best: 1 } }, /choose is \{ answer, from \}/);
+  const part = (marks) => `<div class="q" data-type="show" data-marks="${marks}"><p class="qtext">Show it.</p><ol class="ladder"><li>{see:habit-draw}</li><li>Two</li></ol>
+  <div class="solution"><p><b>Habit:</b> {see:habit-draw}</p><ul class="markscheme">${'<li>M1 m</li>'.repeat(marks)}</ul></div>
+</div>`;
+  const source = `<h3>Question 1 (5 marks)</h3>\n<p class="intro">Stem.</p>\n${part(2)}${part(3)}<h3>Question 2 (4 marks)</h3>\n${part(1)}${part(3)}`;
+  const paper = { id: 'x', kind: 'guided', style: 'long', questions: 4, choose: { answer: 1, from: 2 } };
+  assert.deepEqual(questionGroupsOfPaper(source).map((g) => [g.stated, g.marks, g.parts]), [[5, 5, 2], [4, 4, 2]]);
+  assert.deepEqual(paperFaults(source, paper), []);
+  assert.match(paperFaults(source.replace('(4 marks)', '(6 marks)'), paper).join(), /must say "\(4 marks\)"/);
+  assert.match(paperFaults(source, { ...paper, choose: { answer: 1, from: 3 } }).join(), /has 2 question headings/);
+  assert.match(paperFaults(`${part(1)}${source}`, { ...paper, questions: 5 }).join(), /a part before the first question heading/);
+  const html = renderPaperPage({ ...good, kind: 'guided' }, source, { kinds: PAPER_KINDS, styles: PAPER_STYLES, titleOf });
+  assert.match(html, /paper-facts">With clues &middot; 2 questions in 4 parts &middot; answer any 1 &middot; long questions/);
+  assert.match(html, /There are 2 questions\. Answer any 1 of them\./);
+  assert.match(html, /I have written my answer/, 'a guided long paper says how its written answers are marked');
+  assert.doesNotMatch(html, /You are told at once whether an answer is right/, 'written answers are not marked at once');
+  assert.match(renderPapersList([good], { kinds: PAPER_KINDS, styles: PAPER_STYLES, titleOf }), /2 questions in 4 parts, answer any 1, long questions/);
 });
 
 // ---------- links back into the course ----------
