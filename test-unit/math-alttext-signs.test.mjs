@@ -159,7 +159,10 @@ test('letters and numbers written side by side stay together, and a function kee
   for (const [source, spoken] of Object.entries({ '2x': '2x', 'uv': 'uv', 'k x': 'kx', 'sin(2 theta)': 'sin(2 theta)', 'ln(x)': 'ln(x)' })) assert.equal(alt(source), spoken, source);
 });
 
-test('the typed plain-text form (answer keys, search, recordings) is not changed by the spoken spacing', () => {
-  assert.equal(toLinear('k ln a'), 'kln a');
-  assert.equal(toLinear('u Delta v'), 'uDeltav');
+test('the typed plain-text form (answer keys, search) keeps the same space, so "a sin(x)" never reads as "asin(x)"', () => {
+  const cases = { 'a sin(x)': 'a sin(x)', 'k ln a': 'k ln a', 'u Delta v': 'u Delta v', 'e^c e^(2x)': 'e^c e^(2x)', 'lambda x': 'lambda x', '2 pi r': '2pi r', 'm g cos theta': 'mg cos theta' };
+  for (const [source, typed] of Object.entries(cases)) assert.equal(toLinear(source), typed, source);
+  assert.equal(toLinear('d theta'), 'dtheta', 'a differential stays whole');
+  assert.equal(toLinear('d theta^2'), 'dtheta^2', 'a squared differential stays whole');
+  assert.equal(toLinear('x^2 y'), 'x^2y');
 });
