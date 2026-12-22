@@ -4,13 +4,29 @@ Status: plan only (owner, 17 Dec 2026). Not started. Pilot first, then roll out 
 
 ## Why
 
-Explaining an idea in your own words, then finding where the explanation breaks, is one of the best-evidenced ways to learn (self-explanation and learning by teaching). Rereading and highlighting do little. The courses already lean this way (the KS2 "Explain it to the duck" clue, Flip it, Spot the mistake, "show that" questions), but no page yet asks a student to explain a whole idea, check it and go back to the part they missed.
+Explaining an idea in your own words, then finding where the explanation breaks, is one of the best-evidenced ways to learn (self-explanation and learning by teaching). Rereading and highlighting do little. The courses already lean this way (the per-question "Talk it through" clue, Flip it, Spot the mistake, "show that" questions), but no page yet asks a student to explain a whole idea, check it and go back to the part they missed.
 
 The technique, in four steps:
 1. name the idea;
 2. explain it in plain words, with an example;
 3. find the gaps (where you got stuck or fell back on "you just do it");
 4. go back to the source for those parts, and explain it again more simply.
+
+## How this relates to Clue C (22 Dec 2026)
+
+Every question already has a small version of this habit: its third clue, "Clue C", asks the student to put *that question* into words (plan: `docs/clue-c-plan.md`). The "Explain it" box is the whole-topic version, so a student meets one habit at two sizes.
+
+| | Clue C (built) | "Explain it" box (this plan) |
+|---|---|---|
+| Size | one question | the topic's big idea |
+| Spoken | yes, all ages (KS1 and KS2 tell the duck, a friend or a grown-up) | yes, same choices |
+| Typed | optional "Write it down" from KS3, never saved | optional notes from KS3, saved on the device (needs the gate below) |
+| Help | worked-example link, a "listener" fold-out | model explanation, checklist, gaps link back |
+
+Keep these in step:
+- The same people to explain to (a friend, a brother or sister, a carer or parent; the duck for KS1 and KS2 only, no mascot from KS3).
+- The same four-step shape: name the idea, say it in your own words with an example, find where you got stuck, go back and say it more simply. Clue C's prompts are the one-question form of steps 1 to 3, and "Look back at the worked example" is step 4.
+- **Naming clash for the owner to decide before building:** Clue C at KS3 is already headed "Explain it to someone", so this box needs a different name (for example "Explain the idea") or the clue does.
 
 ## Who the student explains to (owner, 17 Dec 2026)
 
