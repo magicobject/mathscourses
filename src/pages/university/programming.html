@@ -1,0 +1,210 @@
+<main class="book strand-uni-computation" data-book-page="topic" data-topic="programming">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">University Maths &middot; A taste of year 1</span>
+      <h1>Programming and computation</h1>
+      <p class="lead">Here is a program with three lines. On paper it finishes in seconds. On a computer it runs for ever, and the computer is not broken.</p>
+      {when}
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">University Maths</a> <span aria-hidden="true">/</span> <span>Programming and computation</span></nav>
+    <h2>1. A puzzle to start with</h2>
+    <div class="key">
+      <ol>
+        <li>Start with {m:x=0}.</li>
+        <li>If {m:x} is equal to 1, stop.</li>
+        <li>Add 0.1 to {m:x}, and go back to line 2.</li>
+      </ol>
+    </div>
+    <p>Follow it on paper: 0, 0.1, 0.2, 0.3 and so on. After ten additions you reach 1, and you stop.</p>
+    <p>Now type it into a computer, in almost any programming language, using the usual kind of decimal numbers. It never stops. It goes sailing past 1 and carries on, until somebody turns it off.</p>
+    <p>If you know how to program, try it. (Know how to stop it first.) Either way, what do you think goes wrong? To find out, imagine a machine that is worse at arithmetic than you are.</p>
+    <div class="q" data-answers="1.0002" data-mode="value">
+      <p class="qtext">This machine keeps only 4 decimal places of any number, rounded in the usual way. It works out {m:frac(1,6)} and stores the result. Then it adds six copies of the stored number. What total does it get?</p>
+      <ol class="ladder"><li>What is {m:frac(1,6)} as a decimal? What is left of it after rounding to 4 decimal places?</li><li>It stores 0.1667. Now multiply that by 6.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That is the true total of six sixths. The machine does not have a sixth, only a number close to it.</li>
+        <li data-if="0.9996">You have cut the decimal off at 0.1666. Rounded to 4 decimal places, a sixth is 0.1667.</li>
+        <li data-if="0.1667">That is the number it stores. It still has to add six of them.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1,6)=0.16666}&hellip;, which is stored as 0.1667. Six of those make 1.0002. If this machine were told to stop when the total equals 1, it would miss.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    {roadmap}
+    <h2>2. The question behind it</h2>
+    <p>A real computer keeps far more digits, but it has the same trouble, and with a number you would never suspect. Computers work in <a href="../big-ideas/any-base.html">base 2</a>. There, one tenth goes on for ever, as one sixth does in base 10. So the computer stores a number very slightly different from 0.1.</p>
+    <p>After ten additions the tiny errors have not cancelled. Most computers reach 0.9999999999999999. That is not equal to 1, so the program carries on, to about 1.1, then 1.2, and away.</p>
+    <p>The machine did exactly what it was told. The mistake was in thinking that its numbers were ours. So this subject has a double question: <b>how do you get a computer to do mathematics, and when should you trust it?</b></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Where you have met it at school</h2>
+    <ul class="tick">
+      <li>You have followed step-by-step methods, such as <a href="../courses/a-level/iteration.html">iteration</a> to solve an equation, or the <a href="../courses/a-level/trapezium-rule.html">trapezium rule</a>. Those are exactly the jobs to hand to a computer.</li>
+      <li>You have found <a href="../courses/gcse/factors-multiples.html">highest common factors</a>. You are about to see a much faster way.</li>
+      <li>You may have used a spreadsheet, or written programs. If you have never written one, you can still do everything on this page.</li>
+    </ul>
+    <h3>Is it called coding?</h3>
+    <p>People often call this &ldquo;coding&rdquo;. In a maths degree, be careful. A {term:code|code} usually means something else: a set of strings of symbols, chosen so that mistakes in a message can be found or put right. A course called coding theory is about those, and you could pass it without writing a program. What this page is about is called programming.</p>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>4. A taste</h2>
+    <p>Before you write a program you need a method. And a mathematician wants to know that the method works, for every input, before it runs.</p>
+    {words}
+    <div class="key">
+      <p><b>Definition.</b> An {term:algorithm|algorithm} for a problem is a finite list of exact steps that, for every input allowed,</p>
+      <ul class="tick">
+        <li>stops after finitely many steps, and</li>
+        <li>gives a right answer when it does.</li>
+      </ul>
+    </div>
+    <p>So each algorithm comes with two things to prove. Here is one of the oldest there is. It finds the {term:greatest-common-divisor|greatest common divisor} of two positive whole numbers, which you know as the highest common factor.</p>
+    <div class="worked">
+      <h3>An example, with its proof</h3>
+      <p><b>Euclid&rsquo;s algorithm.</b> Divide the larger number by the smaller and note the remainder. Now do the same with the smaller number and the remainder. Go on until a remainder is 0. The last number you divided by is the answer. For 84 and 30:</p>
+      <p class="sum-line">{m:84=2*30+24}<br>{m:30=1*24+6}<br>{m:24=4*6+0}</p>
+      <p>The answer is 6. You can see it as well: keep cutting the largest square you can from a rectangle, and the last squares have side 6.</p>
+      {fig:programming-euclid}
+      <p>Show that it always stops, and is always right.</p>
+      <ol class="steps">
+        <li>It stops: each remainder is a whole number, at least 0, and smaller than the one before. Whole numbers cannot go down for ever without reaching 0.</li>
+        <li>It is right: write one line as {m:a=qb+r}. Any number that divides both {m:b} and {m:r} also divides {m:qb+r}, which is {m:a}.</li>
+        <li>The other way, any number that divides both {m:a} and {m:b} also divides {m:a-qb}, which is {m:r}.</li>
+        <li>So the pair {m:a}, {m:b} and the pair {m:b}, {m:r} have exactly the same common divisors, and the same greatest one. It never changes from line to line.</li>
+        <li>In the last line the remainder is 0, and everything divides 0. So the greatest common divisor there is the number you divided by.</li>
+      </ol>
+      <p>No amount of testing could have told you that. The proof covers every pair of numbers there will ever be.</p>
+    </div>
+    <div class="worked">
+      <h3>A non-example</h3>
+      <p>Take the three lines at the start of this page. As instructions about exact numbers, they stop. As instructions to a computer that rounds, they fail the first condition, so they are not an algorithm.</p>
+      <ol class="steps">
+        <li>What went wrong: the test asks whether two rounded numbers are <em>equal</em>.</li>
+        <li>One cure: count in whole numbers, which a computer can store exactly. Let {m:n} go from 0 to 10 and work out {m:x=frac(n,10)} each time.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Now you try</h2>
+    <p class="intro">Take your time. Every question has clues, and nobody is counting. You need no computer: for a few minutes, you are the computer.</p>
+    <div class="q" data-answers="23" data-mode="value">
+      <p class="qtext">Use Euclid&rsquo;s algorithm to find the greatest common divisor of 391 and 299.</p>
+      <ol class="ladder"><li>Begin with {m:391=1*299+92}. Which two numbers do you use next?</li><li>Next divide 299 by 92. The remainder is 23.</li><li>Now divide 92 by 23.</li></ol>
+      <ul class="wrong">
+        <li data-if="92">That is the first remainder. Carry on: divide 299 by 92.</li>
+        <li data-if="1">Both numbers look as if they might be prime, and neither is. Follow the steps and see what the last divisor is.</li>
+        <li data-if="0">A remainder of 0 tells you to stop. The answer is the number you had divided by.</li>
+        <li data-if="4">That is how many times 23 goes into 92. The answer is what you divided by.</li>
+      </ul>
+      <div class="solution"><p>{m:391=1*299+92}, then {m:299=3*92+23}, then {m:92=4*23+0}. So the answer is 23. Check: {m:391=17*23} and {m:299=13*23}. You never had to factorise anything.</p></div>
+    </div>
+    <div class="q" data-answers="150" data-mode="value" data-reverse>
+      <p class="qtext">Now run it backwards. Somebody uses Euclid&rsquo;s algorithm on two numbers. It takes three divisions. The numbers of times it divides are 2, then 3, then 4, and the greatest common divisor is 5. What was the larger of the two numbers?</p>
+      <ol class="ladder"><li>Start from the last line. The divisor there is 5, it goes in 4 times, and the remainder is 0.</li><li>So the last line is {m:20=4*5+0}. The line before divides something by 20, goes in 3 times, and leaves 5.</li><li>That line is {m:65=3*20+5}. One more line to rebuild.</li></ol>
+      <ul class="wrong">
+        <li data-if="65">That is the smaller of the two numbers. There is one more line above it.</li>
+        <li data-if="120">Multiplying them all together misses the remainders. Rebuild one line at a time.</li>
+        <li data-if="130">You have {m:2*65}. The remainder in that line was 20.</li>
+      </ul>
+      <div class="solution"><p>From the last line up: {m:20=4*5+0}, then {m:65=3*20+5}, then {m:150=2*65+20}. So the numbers were 150 and 65. Any list of divisions can be turned back into a pair of numbers like this.</p></div>
+    </div>
+    <h3>Which numbers can it hold?</h3>
+    <p>A number has an exact, finite form in base 2 when it can be made from halves, quarters, eighths and so on. In other words, as a fraction in its lowest terms, its denominator is 1, 2, 4, 8 or another power of 2. A tenth fails, because {m:10=2*5} and the 5 will not go away.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these numbers has an exact, finite form in base 2?</p>
+      <ul class="options">
+        <li data-correct>0.375</li>
+        <li data-why="0.2 is 1/5, and 5 is not a power of 2.">0.2</li>
+        <li data-why="0.3 is 3/10, and 10 has a factor of 5.">0.3</li>
+        <li data-why="0.45 is 9/20, and 20 has a factor of 5.">0.45</li>
+      </ul>
+      <ol class="ladder"><li>Write each one as a fraction in its lowest terms.</li><li>Which of the denominators is a power of 2?</li></ol>
+      <div class="solution"><p>{m:0.375=frac(375,1000)=frac(3,8)}, and 8 is a power of 2. It is a quarter plus an eighth. The other three look tidier to us only because we count in tens.</p></div>
+    </div>
+    <div class="q" data-answers="3" data-mode="value" data-reverse>
+      <p class="qtext">What is the smallest positive whole number {m:k} for which {m:frac(k,24)} has an exact, finite form in base 2?</p>
+      <ol class="ladder"><li>Write 24 as a product of primes. Which prime is causing the trouble?</li><li>{m:24=2*2*2*3}. Choose {m:k} so that the 3 cancels.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">The denominator 24 is not a power of 2: it has a factor of 3.</li>
+        <li data-if="2">{m:frac(2,24)=frac(1,12)}, and 12 still has a factor of 3.</li>
+        <li data-if="24">That does work, because it makes 1. A smaller number works too.</li>
+        <li data-if="6;12">That does work. Look for a smaller one that still cancels the 3.</li>
+        <li data-if="8">{m:frac(8,24)=frac(1,3)}. You have cancelled the 2s and kept the 3. You need the opposite.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(3,24)=frac(1,8)}. For {m:k=1} and {m:k=2} the factor of 3 stays in the denominator, so 3 is the smallest.</p></div>
+    </div>
+    <h3>A guess, and a warning</h3>
+    <p>Computers are wonderful for finding things that might be true. Look at the numbers 31, 331, 3331, 33331 and so on: some 3s and then a 1.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext">You write a program to test the first seven of them, from 31 up to 33,333,331. It works correctly, and it reports that all seven are prime. What do you now know?</p>
+      <ul class="options">
+        <li data-correct>Those seven are prime, and the rest are still an open question for you</li>
+        <li data-why="Seven cases, or seven million, cannot cover a list that never ends.">Every number in the pattern is prime</li>
+        <li data-why="A pattern can fail on the very next case, whatever came before.">The eighth one is almost certainly prime too</li>
+        <li data-why="Each of the seven really was checked, and that settles those seven for good.">Nothing at all, because a computer cannot prove anything</li>
+      </ul>
+      <ol class="ladder"><li>What exactly did the program check? What did it not check?</li><li>If you have a calculator, try dividing the eighth number, 333,333,331, by 17.</li></ol>
+      <div class="solution"><p>The program settled seven cases and no others. The eighth number is {m:333333331=17*19607843}, so the pattern breaks at once. A computer can show you what to try to prove, and it can find the case that ruins a guess. It cannot check for ever.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. What it is used for</h2>
+    <ul class="tick">
+      <li><b>Exploring.</b> Draw it, try a thousand cases, look for a pattern. Then you know what to try to prove.</li>
+      <li><b>The rest of the degree.</b> Statistics uses programs to work with data, and applied maths uses them for equations that nobody can solve by hand.</li>
+      <li><b>Prediction.</b> Weather forecasts and engineering simulations are long calculations with rounded numbers. Somebody has to know that the {term:rounding-error|rounding errors} stay small.</li>
+      <li><b>Privacy.</b> Methods that keep messages secret use numbers with hundreds of digits. Euclid&rsquo;s algorithm finds the greatest common divisor of two such numbers in an instant. Trying every possible divisor would outlast the Sun.</li>
+    </ul>
+
+    <h2>6. A little history</h2>
+    <p>Algorithms are far older than computers. The method you used is in Euclid&rsquo;s <em>Elements</em>, from around 300 BC. The word comes from the name of al-Khwarizmi, who worked in Baghdad in the ninth century and wrote about calculating with Indian numerals, the ancestors of the ones we use.</p>
+    <p>In 1843 Ada Lovelace published detailed steps for a machine to calculate a famous list of numbers. The machine, designed by Charles Babbage, was never finished. In 1936 Alan Turing described an imaginary computer in order to answer a question in logic, years before real ones were built.</p>
+    <p>In 1976 Kenneth Appel and Wolfgang Haken proved that four colours are enough for any flat map of countries, each in one piece. No two countries that share a stretch of border need to match. Their proof needed a computer to check many cases. People argued about whether that counts, which is this page&rsquo;s question again: when should you trust it?</p>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>7. Where it can take you</h2>
+    <p>Here is one more very short program. Start with any positive whole number. If it is even, halve it. If it is odd, multiply by 3 and add 1. Stop when you reach 1.</p>
+    <p class="sum-line">6, 3, 10, 5, 16, 8, 4, 2, 1</p>
+    <p>Try 7. Try 27, if you have a while. Does it stop for <em>every</em> starting number? Every one that anybody has tried does, up to far beyond a billion billion. Nobody has been able to prove that they all do. So nobody knows whether those few lines deserve the name algorithm.</p>
+    <p>It would be useful, then, to have a checker: a program that reads any program, with its input, and tells you whether it will ever stop. Turing proved that no such checker can exist. Not that it would be slow, or that we have not found it yet. It <em>cannot</em> exist.</p>
+    <p>You can find his idea yourself. Suppose somebody hands you a perfect checker. Use it to build a contrary program. You give the contrary program any program, and it asks the checker: would that one stop, if it were given a copy of itself to read? Then it does the opposite. If the checker says &ldquo;it stops&rdquo;, the contrary program goes round for ever. If the checker says &ldquo;it never stops&rdquo;, the contrary program stops.</p>
+    <p>Now give the contrary program a copy of itself. What happens?</p>
+    <details class="check-line"><summary>A first clue</summary><p>It must either stop or run for ever. Take the cases one at a time. Suppose that it stops. What must the checker have said?</p></details>
+    <details class="check-line"><summary>A second clue</summary><p>It stops only when the checker says &ldquo;it never stops&rdquo;. But you supposed that it stops, so the checker was wrong. Now try the other case.</p></details>
+    <details class="check-line"><summary>What it proves</summary><p>If the contrary program runs for ever, the checker must have said &ldquo;it stops&rdquo;, and that is wrong too. Either way, the perfect checker has made a mistake. So there never was a perfect checker, and nobody will ever write one.</p>
+    <p>It is a proof by contradiction, of the kind you meet at A level, and it sets a limit on every computer there will ever be. The full version says exactly what counts as a program. The heart of it is in these few lines.</p></details>
+    {needs-and-leads-to}
+    <h3>How did that feel?</h3>
+    <p>If you wanted to run something, change it and run it again, you will enjoy this side of the degree. If the best part was proving that Euclid&rsquo;s algorithm never fails, look at <a href="foundations.html">foundations and proof</a> as well. And if you would mostly like to build things, compare maths with a computer science degree, or a joint one. They share a good deal, and they feel different.</p>
+    <ul class="checklist" data-checklist="programming">
+      <li><label><input type="checkbox"> say the two things you must prove about an algorithm</label></li>
+      <li><label><input type="checkbox"> explain why a computer may say that ten tenths are not 1</label></li>
+      <li><label><input type="checkbox"> say what a code usually is in a maths degree</label></li>
+    </ul>
+    <p><b>Next:</b> <a href="map.html">the map of a degree</a>, or <a href="coping.html">coping with the change</a>.</p>
+  </div>
+</section>
+</main>
