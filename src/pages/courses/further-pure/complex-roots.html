@@ -1179,6 +1179,35 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">How many different complex numbers {m:z} satisfy {m:(z+1)^5=z^5}? Type only the number.</p>
+      <ol class="ladder"><li>Expand the left side as far as you need to. What happens to the highest power?</li><li>Or divide by {m:z^5}: the fraction {m:frac(z+1, z)} is a fifth root of 1. Can it be any of the five?</li></ol>
+      <ul class="wrong">
+        <li data-if="5">The {m:z^5} terms cancel, so this is not an equation of degree 5. In terms of roots of unity, {m:frac(z+1, z)=1} is impossible.</li>
+        <li data-if="0">{m:z+1=z} has no solutions, but {m:z+1=omega z} does, when {m:omega} is another fifth root of 1.</li>
+      </ul>
+      <div class="solution"><p>{m:z=0} is not a solution, so divide by {m:z^5}: {m:(frac(z+1, z))^5=1}. So {m:z+1=omega z}, where {m:omega} is a fifth root of 1. When {m:omega=1} this says {m:1=0}, which is impossible. Each of the other four gives one solution, {m:z=frac(1, omega-1)}, and they are all different. So there are 4.</p>
+        <p>The degree agrees: {m:(z+1)^5-z^5=5z^4+10z^3+10z^2+5z+1}, which has degree 4.</p>
+        <p>You can say where they are without solving. If the fifth powers are equal, then {m:abs(z+1)=abs(z)}, so every solution is the same distance from {m:-1} as from 0. All four are on the line {m:"Re"~z=-frac(1, 2)}.</p></div>
+    </div>
+    <div class="q" data-answers="60" data-mode="value">
+      <p class="qtext">The point {m:P} is {m:2+i}. Find the sum of the squares of the distances from {m:P} to the ten roots of {m:z^10=1}. Type only the number.</p>
+      <ol class="ladder"><li>Do not work out ten distances. Write {m:abs(p-omega)^2} as {m:(p-omega)(p^("*")-omega^("*"))} and expand it.</li><li>Add the ten expansions. What is the sum of the ten roots, and of their conjugates?</li></ol>
+      <ul class="wrong">
+        <li data-if="50">You added {m:abs(p)^2=5} ten times. Each square also has {m:omega omega^("*")=1} in it.</li>
+        <li data-if="6">That is the mean of the ten squares. The question asks for the sum.</li>
+        <li data-if="40">You took {m:omega omega^("*")=1} away. It is added: {m:(-omega)(-omega^("*"))=+1}.</li>
+      </ul>
+      <div class="solution"><p>Let {m:p=2+i}, and let {m:omega} be one of the roots. Then {m:abs(p-omega)^2=(p-omega)(p^("*")-omega^("*"))}, which is {m:pp^("*")-p omega^("*")-p^("*")omega+omega omega^("*")}.</p>
+        <p>Here {m:pp^("*")=2^2+1^2=5} and {m:omega omega^("*")=1}. Add over all ten roots. The two middle terms add to 0, because the ten roots add to 0 and so do their conjugates. That leaves {m:10(5+1)=60}.</p>
+        <p>Nothing in this used the direction of {m:P}. For {m:n} roots, with {m:n} at least 2, the sum is {m:n(1+abs(p)^2)}. So if {m:P} moves round a circle with centre the origin, the ten distances all change but the sum of their squares does not.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

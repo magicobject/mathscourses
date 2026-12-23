@@ -1216,6 +1216,30 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="1, -1/2;-1/2, 1;1 or -1/2;-1/2 or 1;1 and -1/2;-1/2 and 1;1, -0.5;-0.5, 1;1 or -0.5;-0.5 or 1" data-mode="value">
+      <p class="qtext">{m:frac(dx, dt)=3x+2y} and {m:frac(dy, dt)=4x+5y}. For two values of the number {m:k}, the mixture {m:u=x+k y} has a rate of change that is a multiple of {m:u} itself. So {m:u} satisfies a first-order equation with no other letters in it. Find both values of {m:k}. Type them like <span class="typed">-4 or 7</span>.</p>
+      <ol class="ladder"><li>Work out {m:u'=x'+k y'} in terms of {m:x} and {m:y}.</li><li>{m:u'=(3+4k)x+(2+5k)y}. For this to be a multiple of {m:x+k y}, the coefficient of {m:y} must be {m:k} times the coefficient of {m:x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7 or 1">Those are the multiples: {m:u'=7u} for one mixture and {m:u'=u} for the other, so 7 and 1 are the roots of the auxiliary equation. The question asks for the values of {m:k}.</li>
+        <li data-if="-1 or 1/2">The signs are the wrong way round. {m:2k^2-k-1=(2k+1)(k-1)}, so the roots are 1 and {m:-frac(1, 2)}, not -1 and {m:frac(1, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:u'=x'+k y'}, which is {m:3x+2y+k(4x+5y)}. Collect the terms: {m:u'=(3+4k)x+(2+5k)y}. This is a multiple of {m:x+k y} when {m:2+5k=k(3+4k)}.</p><p>So {m:4k^2-2k-2=0}, which is {m:2k^2-k-1=0}, or {m:(2k+1)(k-1)=0}. The values of {m:k} are 1 and {m:-frac(1, 2)}, and a quadratic has no more.</p><p>The multiple is {m:3+4k}. For {m:k=1}, {m:u'=7u}, so {m:x+y=A e^(7t)}. For {m:k=-frac(1, 2)}, {m:u'=u}, so {m:x-frac(1, 2)y=B e^t}.</p><p>The two equations have come apart. From here {m:x} and {m:y} need only a pair of simultaneous equations, and no second-order equation at all.</p></div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">{m:frac(dx, dt)=y} and {m:frac(dy, dt)=-4x}, and {m:(x, y)} starts at {m:(3, 8)}. A certain mixture of {m:x^2} and {m:y^2} never changes. Use it to find the greatest value that {m:x} ever reaches, without solving for {m:x}. Type only the number.</p>
+      <ol class="ladder"><li>Differentiate {m:x^2} and {m:y^2} with respect to {m:t}, and use the two equations to write the results in terms of {m:x} and {m:y}.</li><li>The derivatives are {m:2x y} and {m:-8x y}. How many lots of {m:x^2} do you need with one {m:y^2} to make the total rate 0?</li></ol>
+      <ul class="wrong">
+        <li data-if="10">That is the greatest value of {m:y}: at {m:x=0}, {m:y^2=100}, so {m:y=10}. For the greatest {m:x}, put {m:y=0} instead.</li>
+        <li data-if="25">That is the greatest value of {m:x^2}, which is 25. Take the square root.</li>
+      </ul>
+      <div class="solution"><p>The derivative of {m:x^2} is {m:2x x'=2x y}, and the derivative of {m:y^2} is {m:2y y'=-8x y}. So the derivative of {m:4x^2+y^2} is {m:8x y-8x y=0}, and {m:4x^2+y^2} never changes.</p><p>At the start it is {m:4*9+64=100}, so {m:4x^2+y^2=100} for ever. {m:y^2} cannot be negative, so {m:4x^2<=100} and {m:x<=5}.</p><p>The system does reach {m:x=5}. It goes round and round the closed curve {m:4x^2+y^2=100}, an oval, because it never stops: both rates are 0 only at {m:(0, 0)}, which is not on the curve. So the greatest value is 5.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

@@ -1193,6 +1193,32 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">For most values of {m:k} the equation {m:abs(abs(abs(x)-6)-2)=k} has an even number of solutions. For one value of {m:k} the number of solutions is odd. Find that value of {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>You do not need the whole graph. If {m:x=a} is a solution, which other value of {m:x} must be a solution too?</li><li>Solutions come in pairs {m:a} and {m:-a}. Which solution has no partner?</li></ol>
+      <ul class="wrong">
+        <li data-if="0">With {m:k=0} there are four solutions, {m:-8}, {m:-4}, 4 and 8, which is an even number.</li>
+        <li data-if="2">With {m:k=2} there are six solutions, {m:-10}, {m:-6}, {m:-2}, 2, 6 and 10, which is an even number.</li>
+        <li data-if="6">That is the value of {m:abs(abs(x)-6)} at {m:x=0}, which is 6. There is one more modulus to do: {m:abs(6-2)}.</li>
+      </ul>
+      <div class="solution"><p>The equation contains {m:x} only as {m:abs(x)}, so if {m:a} is a solution then {m:-a} is one too. The solutions pair up, except for {m:x=0}, which is its own partner.</p><p>So the number of solutions is odd only when {m:x=0} is a solution. That happens when {m:k=abs(abs(0-6)-2)=4}.</p><p>Check: {m:abs(abs(x)-6)-2} must be 4 or {m:-4}. So {m:abs(abs(x)-6)} is 6, because it cannot be {m:-2}. Then {m:abs(x)} is 12 or 0, which gives the three solutions {m:-12}, 0 and 12.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The graphs of {m:y=abs(f(x))} and {m:y=f(abs(x))} are usually different. For which of these functions are they the same graph?</p>
+      <ul class="options">
+        <li data-correct>{m:f(x)=x^3}</li>
+        <li data-why="Try x equal to 0. The function is -1 there, so one graph is at 1 and the other is at -1. For 0 and positive x, the second graph is f itself, so f must never be negative there.">{m:f(x)=x^2-1}</li>
+        <li data-why="This is positive for every positive x, which is needed, but try x equal to -3. One graph is at 2 and the other is at 4, so the left-hand halves are different.">{m:f(x)=x+1}</li>
+      </ul>
+      <ol class="ladder"><li>Look at {m:x>=0} first. There {m:f(abs(x))} is {m:f(x)}. What does that tell you about the sign of {m:f(x)}?</li><li>Then look at a negative number, {m:-a}. One graph has the height {m:abs(f(-a))} and the other has the height {m:f(a)}.</li></ol>
+      <div class="solution"><p>For {m:x>=0}, {m:f(abs(x))=f(x)}. This equals {m:abs(f(x))} only when {m:f(x)} is not negative. So {m:f} must be at or above the {m:x}-axis for all {m:x>=0}.</p><p>At {m:x=-a}, with {m:a>0}, the graphs agree when {m:abs(f(-a))=f(a)}. So {m:f(-a)} must be {m:f(a)} or {m:-f(a)}.</p><p>{m:f(x)=x^3} passes both tests: {m:a^3>=0} for {m:a>=0}, and {m:(-a)^3=-a^3}. {m:f(x)=x^2-1} fails the first test and {m:f(x)=x+1} fails the second.</p><p>Any function that passes both tests works, and no other function does. {m:f(x)=x^2} is another example.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

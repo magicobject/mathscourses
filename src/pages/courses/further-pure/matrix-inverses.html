@@ -1428,6 +1428,32 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:M} is a 2 by 2 matrix with {m:M^3-2M+I=0}, where 0 is the zero matrix. You are not told any of its entries. Which matrix must be {m:M^(-1)}?</p>
+      <ul class="options">
+        <li data-correct>{m:2I-M^2}</li>
+        <li data-why="Multiply M by this and you get M cubed minus 2M. The equation says that this is minus I, not I, so every sign needs to change.">{m:M^2-2I}</li>
+        <li data-why="You cannot take a matrix away from the number 2. When M is taken out of 2M as a factor, what is left is 2I.">{m:2-M^2}</li>
+      </ul>
+      <ol class="ladder"><li>An inverse of {m:M} is a matrix that multiplies {m:M} to give {m:I}. Get {m:I} on its own on one side of the equation.</li><li>The other side is {m:2M-M^3}. Take {m:M} out as a factor, and remember that {m:2M=M(2I)}.</li></ol>
+      <div class="solution"><p>{m:I=2M-M^3=M(2I-M^2)}. The other order gives the same: {m:(2I-M^2)M=2M-M^3=I}.</p><p>So {m:M} times {m:2I-M^2} is the identity matrix, which is what an inverse has to do. {m:M^(-1)} is {m:2I-M^2}. The formula with the determinant was no use here, because there are no entries to put into it. Finding a matrix that works also proves that {m:M} is not singular.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">A 2 by 2 matrix has whole-number entries, which may be negative or zero. Its top left entry is 4, and it is its own inverse. How many different matrices fit this description? Type only the number.</p>
+      <ol class="ladder"><li>Call the other entries {m:b}, {m:c} and {m:d}. Multiply the matrix by itself and compare all four entries with {m:I}.</li><li>The top right entry gives {m:b(4+d)=0}. Can {m:b} be 0? Look at the top left entry before you decide.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You counted only the matrices with a positive {m:b}. The product {m:b c} is negative, so {m:b} can be the negative one.</li>
+        <li data-if="16">You allowed {m:d=4} as well as {m:d=-4}. Both fit {m:b c+d^2=1}, but only {m:d=-4} makes the other two entries 0.</li>
+        <li data-if="2">You used only two of the factor pairs of 15. Both {m:1*15} and {m:3*5} give matrices, in either order and with either one negative.</li>
+      </ul>
+      <div class="solution"><p>Let the entries be 4, {m:b}, {m:c} and {m:d}. The matrix times itself must be {m:I}. The top left entry gives {m:16+b c=1}, so {m:b c=-15}. So neither {m:b} nor {m:c} is 0.</p><p>The top right entry gives {m:4b+b d=b(4+d)=0}, and {m:b} is not 0, so {m:d=-4}. Then the other two entries are right as well: {m:c(4+d)=0} and {m:b c+d^2=-15+16=1}.</p><p>So {m:d} is fixed, and {m:c=-frac(15, b)}. For {m:c} to be a whole number, {m:b} must divide 15: 1, 3, 5, 15 or one of their negatives. That is 8 values of {m:b}, each with one {m:c}, so there are 8 matrices and no more.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

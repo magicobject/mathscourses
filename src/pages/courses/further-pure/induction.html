@@ -1207,6 +1207,35 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">Here is a proof that all counters are the same colour. {m:P(n)}: in every group of {m:n} counters, all the counters have the same colour. Basis: one counter has the same colour as itself. Step: take {m:k+1} counters in a row. The first {m:k} match, by {m:P(k)}, and the last {m:k} match, by {m:P(k)}. The two groups overlap, so all {m:k+1} match. Where does the proof break?</p>
+      <ul class="options">
+        <li data-correct>The step from {m:k=1} to {m:k=2} fails, and every later step is sound</li>
+        <li data-why="P(1) is true. A group of one counter has only one colour in it. The mistake is somewhere else.">The basis fails, because one counter is not enough to test a colour</li>
+        <li data-why="Take k = 5. The first 5 and the last 5 of 6 counters share four counters, so if both groups match, all 6 do match. The step is sound there.">The step fails for every value of {m:k}</li>
+      </ul>
+      <ol class="ladder"><li>Read the step again with small values of {m:k}. Draw the counters and ring the two groups.</li><li>The step uses the word &ldquo;overlap&rdquo;. Is there always a counter in both groups?</li></ol>
+      <div class="solution"><p>The first {m:k} and the last {m:k} of {m:k+1} counters share {m:k-1} counters. When {m:k} is 2 or more, they share at least one, and its colour ties the two groups together.</p>
+        <p>When {m:k=1}, they share none: the groups are the first counter alone and the second counter alone, and nothing says that these two match. So this is the fault. The step from {m:k=1} to {m:k=2} fails, and every later step is sound.</p>
+        <p>One broken link is enough. {m:P(1)} is true, but it never reaches {m:P(2)}, and {m:P(2)} is false. A step has to work for every {m:k} from the basis on.</p></div>
+    </div>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">{m:f(n)=10^n+3*4^(n+2)+5}. Find the largest whole number that divides {m:f(n)} for every positive whole number {m:n}. Type only the number.</p>
+      <ol class="ladder"><li>The number has to divide {m:f(1)} and {m:f(2)}. Work them out. What does that leave?</li><li>Find the highest common factor of {m:f(1)} and {m:f(2)}. Then ask whether it always works: write {m:f(k+1)} using {m:10f(k)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="207">That is {m:f(1)}. It has to divide {m:f(2)=873} as well, and it does not.</li>
+        <li data-if="3">3 always divides {m:f(n)}, but a larger number does too. Find the highest common factor of the first two values.</li>
+      </ul>
+      <div class="solution"><p>{m:f(1)=10+192+5=207=9*23} and {m:f(2)=100+768+5=873=9*97}. The highest common factor of 207 and 873 is 9, so no number larger than 9 can divide every value.</p>
+        <p>Now show that 9 always works. The basis is {m:f(1)=9*23}. Assume that 9 divides {m:f(k)}. Then {m:f(k+1)=10*10^k+12*4^(k+2)+5}, which is {m:10f(k)-18*4^(k+2)-45}.</p>
+        <p>Each of the three terms is a multiple of 9, so 9 divides {m:f(k+1)}. By induction 9 divides {m:f(n)} for every positive whole number {m:n}, and the first two values show that nothing larger does. So the answer is 9.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

@@ -1139,6 +1139,35 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">For {m:I_n=int(0, 1) x^n e^x dx}, you know that {m:I_n=a e+b}, where {m:a} and {m:b} are whole numbers that depend on {m:n}. You may also use {m:0<I_n<frac(e, n+1)}. Suppose that {m:e=frac(p, q)}, with {m:p} and {m:q} positive whole numbers. What goes wrong?</p>
+      <ul class="options">
+        <li data-correct>For large {m:n}, {m:q I_n} is a whole number between 0 and 1</li>
+        <li data-why="The integrand is positive between 0 and 1, so the integral is positive for every n. Exact working never makes it negative.">For large {m:n}, the formula makes {m:I_n} negative</li>
+        <li data-why="The reduction formula takes n lots of the integral before it away from e. That only multiplies a and b by whole numbers and adds whole numbers, so they stay whole for every n.">For large {m:n}, {m:a} and {m:b} stop being whole numbers</li>
+      </ul>
+      <ol class="ladder"><li>Replace {m:e} by {m:frac(p, q)} in {m:I_n=a e+b}, and multiply by {m:q}. What kind of number is {m:q I_n}?</li><li>The number {m:q} is fixed. What happens to {m:frac(q e, n+1)} as {m:n} grows?</li></ol>
+      <div class="solution"><p>If {m:e=frac(p, q)}, then {m:q I_n=a p+b q}. This is a whole number for every {m:n}, and it is positive because {m:I_n} is.</p>
+        <p>But {m:q I_n<frac(q e, n+1)}, and {m:q e} is fixed. As soon as {m:n+1} is bigger than {m:q e}, the right side is less than 1. For large {m:n}, {m:q I_n} is a whole number between 0 and 1. There is no such number.</p>
+        <p>So {m:e} cannot be written as a fraction: it is irrational. The bound in the question comes from {m:e^x<e} for {m:0<=x<1}, which gives {m:I_n<e int(0, 1) x^n dx=frac(e, n+1)}. A reduction formula and one inequality prove a famous theorem.</p></div>
+    </div>
+    <div class="q" data-answers="3628800" data-mode="value">
+      <p class="qtext">Kit finds {m:I_10=int(0, 1) x^10 e^x dx} on a calculator with {m:I_n=e-n I_(n-1)}. She starts from a rounded value of {m:I_0}, which is wrong by a small amount {m:h}. Every later step is exact. Her value of {m:I_10} is wrong by {m:w h}. Find the positive number {m:w}. Type only the number.</p>
+      <ol class="ladder"><li>If {m:I_0} is wrong by {m:h}, how wrong is {m:I_1}? How wrong is {m:I_2}?</li><li>The {m:e} is exact, so each step multiplies the error by {m:-n}.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">That is only the last step. The error is multiplied at every step, by 1, then 2, then 3, and so on.</li>
+        <li data-if="55">You added the numbers from 1 to 10. Each step multiplies the error, so multiply them.</li>
+      </ul>
+      <div class="solution"><p>Suppose {m:I_(n-1)} is wrong by {m:E}. Then {m:e-n I_(n-1)} is wrong by {m:-n E}. So the error {m:h} is multiplied by {m:-1}, then {m:-2}, then {m:-3}, up to {m:-10}.</p>
+        <p>There are ten minus signs, so the product is {m:10! =3628800}, and {m:w=3628800}.</p>
+        <p>With {m:I_0=1.718}, {m:h} has size about 0.00028, so her answer is wrong by more than 1000, although {m:I_10} is between 0 and 1. The formula is right, but it is used in the wrong direction. Backwards, {m:I_(n-1)=frac(e-I_n, n)} divides the error by {m:n} each time. You can start from {m:I_20=0}, which is wrong by less than 0.13, and still find {m:I_10} very accurately.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

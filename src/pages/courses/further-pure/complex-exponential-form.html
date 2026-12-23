@@ -1306,6 +1306,41 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">{m:e^x=-1} has no real solution. How many complex numbers {m:z} with {m:abs(z)<20} satisfy {m:e^z=-1}? Type only the number.</p>
+      <ol class="ladder"><li>Write {m:z=x+yi}, so {m:e^z=e^x e^(yi)}. What does the modulus of {m:-1} tell you about {m:x}?</li><li>Now you need {m:e^(yi)=-1}. One value of {m:y} is famous. Which others give the same point on the circle?</li></ol>
+      <ul class="wrong">
+        <li data-if="1">{m:pi i} is one solution. Adding a full turn to the angle gives the same point, so there are more.</li>
+        <li data-if="3">You counted the positive values of {m:y} only. An angle can be negative too.</li>
+        <li data-if="13">You counted every multiple of {m:pi}. The even multiples give {m:e^(yi)=1}, not {m:-1}.</li>
+      </ul>
+      <div class="solution">
+        <p>Let {m:z=x+yi}. Then {m:e^z=e^x e^(yi)}, which has modulus {m:e^x} and argument {m:y}.</p>
+        <p>The modulus of {m:-1} is 1, so {m:e^x=1} and {m:x=0}. The argument must be {m:pi}, or {m:pi} plus a whole number of turns. So {m:z=(2n+1)pi i} for whole numbers {m:n}, and there are no others.</p>
+        <p>{m:5pi} is about 15.7 and {m:7pi} is about 22.0. So the solutions with {m:abs(z)<20} are {m:plusminus pi i}, {m:plusminus 3pi i} and {m:plusminus 5pi i}. That is 6.</p>
+        <p>With no limit on {m:abs(z)} there are infinitely many. But {m:e^z=0} still has none, because {m:abs(e^z)=e^x}, which is never 0.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Two students work out {m:1^i}.<br>First: {m:1=e^0}, so {m:1^i=(e^0)^i=e^0=1}.<br>Second: {m:1=e^(2pi i)}, so {m:1^i=(e^(2pi i))^i=e^(-2pi)}, which is about 0.002.<br>Both use the rule {m:(e^a)^b=e^(ab)}. What has gone wrong?</p>
+      <ul class="options">
+        <li data-correct>The rule holds when {m:b} is a whole number, but not for every complex {m:b}</li>
+        <li data-why="A turn through 2 pi brings you back to 1 on the unit circle, so this part of the second line is true.">{m:e^(2pi i)} is not equal to 1, so the second line is false from the start</li>
+        <li data-why="i times i is minus 1, so the power is minus 2 pi, as the line says. With 2 pi the two lines would still disagree.">{m:2pi i*i} should be {m:2pi}, so the second line should end in {m:e^(2pi)}</li>
+      </ul>
+      <ol class="ladder"><li>Check the facts first. Is {m:e^(2pi i)=1} true? What is {m:i*i}?</li><li>If every fact is true, the fault is in the rule. For which values of {m:b} have you seen it proved?</li></ol>
+      <div class="solution">
+        <p>{m:e^0=1} and {m:e^(2pi i)=1} are both true, and {m:2pi i*i=-2pi} is right. So the only thing left to doubt is the rule itself.</p>
+        <p>The rule holds when {m:b} is a whole number, but not for every complex {m:b}. For a whole number {m:b} the power means repeated multiplication, so adding {m:2pi i} to {m:a} adds {m:2pi b i} to the power. That is a whole number of turns, and nothing changes.</p>
+        <p>When {m:b=i}, adding {m:2pi i} to {m:a} adds {m:-2pi} to the power. That is not a turn: it changes the size of the answer. So {m:1^i} has a different value for each way of writing 1 as a power of {m:e}, and you have to say which one you mean.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

@@ -1252,6 +1252,43 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">{m:frac(dy, dx)=frac(y, x+2y^3)} is not linear in {m:y}. A solution curve passes through {m:(3, 1)}. Find the value of {m:x} when {m:y=2}. Type only the number.</p>
+      <ol class="ladder"><li>Nothing says that {m:x} has to be the variable you start from. Turn the equation over and look at {m:frac(dx, dy)}.</li><li>{m:frac(dx, dy)=frac(x, y)+2y^2}. This is linear in {m:x}. Put it in standard form, with {m:y} doing the job that {m:x} normally does.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">You left out the constant of integration. Use the point {m:(3, 1)} to find it.</li>
+        <li data-if="10">You added the constant after multiplying by {m:y}, which gives {m:2^3+2=10}. The constant belongs to {m:frac(x, y)}, so it is multiplied by {m:y} as well.</li>
+      </ul>
+      <div class="solution">
+        <p>Turn it over: {m:frac(dx, dy)=frac(x+2y^3, y)=frac(x, y)+2y^2}. In standard form this is {m:frac(dx, dy)-frac(1, y)x=2y^2}, a linear equation for {m:x} in terms of {m:y}.</p>
+        <p>The integrating factor is {m:e^(-ln y)=frac(1, y)}, for {m:y>0}. So {m:frac(d, dy)(frac(x, y))=2y}, and {m:frac(x, y)=y^2+c}.</p>
+        <p>At {m:(3, 1)}: {m:3=1+c}, so {m:c=2} and {m:x=y^3+2y}.</p>
+        <p>When {m:y=2}, {m:x=8+4=12}.</p>
+        <p>The word linear depends on which letter you treat as the unknown. Turning the equation over did lose one solution: {m:y=0} satisfies the first equation (for {m:x} not 0), but it is not one of these curves.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="27" data-mode="value">
+      <p class="qtext">{m:P} and {m:Q} are functions of {m:x}. You are not told what they are, but {m:y=x} and {m:y=x^2} are both solutions of {m:frac(dy, dx)+Py=Q} for {m:x>1}. A third solution has {m:y=10} when {m:x=2}. Find its value when {m:x=3}. Type only the number.</p>
+      <ol class="ladder"><li>Take the difference of the two solutions you know. Which equation does it satisfy?</li><li>{m:x^2-x} satisfies the equation with 0 on the right, and so does any multiple of it. Add such a multiple to a solution you know.</li></ol>
+      <ul class="wrong">
+        <li data-if="15">You used a multiple of {m:y=x}. A multiple of a solution is not a solution here, unless {m:Q} is 0.</li>
+        <li data-if="24">That is only the multiple of {m:x^2-x}. Add the solution {m:y=x} to it.</li>
+        <li data-if="22.5">You used a multiple of {m:y=x^2}. A multiple of a solution is not a solution here, unless {m:Q} is 0.</li>
+      </ul>
+      <div class="solution">
+        <p>Let {m:w=x^2-x}, the difference of the two solutions. Subtracting their equations gives {m:frac(dw, dx)+Pw=Q-Q=0}. Any multiple {m:cw} satisfies this too.</p>
+        <p>So {m:y=x+c(x^2-x)} is a solution for every {m:c}. The first term gives {m:Q}, and the second adds 0.</p>
+        <p>{m:y=10} when {m:x=2}: {m:10=2+2c}, so {m:c=4}. When {m:x=3}, {m:y=3+4(9-3)=27}.</p>
+        <p>No other curve is possible: {m:y-x} satisfies {m:frac(dw, dx)+Pw=0}, which separates, and its solutions are exactly the multiples of one function.</p>
+        <p>You never needed {m:P} or {m:Q}. Two solutions of a first-order linear equation fix all the rest.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

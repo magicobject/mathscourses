@@ -1086,6 +1086,42 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">No function has {m:f_x=2y} and {m:f_y=6x}. But multiply both of them by the same power, {m:y^p}, and there is a function with the two new slopes. Find {m:p}. Type only the number.</p>
+      <ol class="ladder"><li>For a function like the ones on this page, {m:f_(xy)} and {m:f_(yx)} are equal. Test that on {m:2y} and {m:6x} to see why there is no function.</li><li>Now do the same test on {m:2y^(p+1)} and {m:6x y^p}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">With {m:p=0} nothing has changed: one mixed derivative is 2 and the other is 6.</li>
+        <li data-if="3">3 is the value of {m:p+1}. Take away 1.</li>
+      </ul>
+      <div class="solution">
+        <p>If {m:f_x=2y} then {m:f_(xy)=2}. If {m:f_y=6x} then {m:f_(yx)=6}. The mixed derivatives must be equal, so no such function exists.</p>
+        <p>After multiplying, {m:f_x=2y^(p+1)} and {m:f_y=6x y^p}. Now {m:f_(xy)=2(p+1)y^p} and {m:f_(yx)=6y^p}.</p>
+        <p>These are equal when {m:2(p+1)=6}, so {m:p=2}. No other power does it.</p>
+        <p>Equal mixed derivatives do not hand you the function, so find it: {m:f_x=2y^3} gives {m:f=2x y^3+c}. Then {m:f_y=6x y^2}, as it should be.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:f(x, y)=x^2+y^2(1+x)^3} has only one stationary point, a minimum at the origin. Is {m:f(0, 0)} the least value that {m:f} takes?</p>
+      <ul class="options">
+        <li data-correct>No, because {m:f(-2, 3)} is less than {m:f(0, 0)}</li>
+        <li data-why="That is true for a smooth curve, with one variable. A surface has more room: it can drop away to one side without another stationary point.">Yes, because a minimum with no other stationary point must be the least value</li>
+        <li data-why="Work out the second derivatives at the origin again. Both of the unmixed ones are 2 and the mixed one is 0, so D is 4.">No, because the origin is a saddle point</li>
+      </ul>
+      <ol class="ladder"><li>A minimum is lower than the points near it. Does that tell you about points far away?</li><li>{m:(1+x)^3} is negative when {m:x<-1}. Try a point there, with {m:y} not 0.</li></ol>
+      <div class="solution">
+        <p>The origin is a minimum: {m:f_(xx)=2}, {m:f_(yy)=2} and {m:f_(xy)=0} there, so {m:D=4>0}, and {m:f(0, 0)=0}.</p>
+        <p>But {m:f(-2, 3)=4+9(-1)^3=4-9=-5}. Is the origin the lowest point? No, because {m:f(-2, 3)} is less than {m:f(0, 0)}.</p>
+        <p>There is no least value at all. On the line {m:x=-2}, {m:f=4-y^2}, which goes down without limit.</p>
+        <p>There really is only one stationary point. {m:f_y=2y(1+x)^3} is 0 when {m:y=0} or {m:x=-1}. With {m:y=0}, {m:f_x=2x}, which is 0 only at the origin. With {m:x=-1}, {m:f_x=-2}, which is not 0.</p>
+        <p>For a smooth curve {m:y=f(x)}, a minimum that is the only stationary point is always the least value. With two variables that fails.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

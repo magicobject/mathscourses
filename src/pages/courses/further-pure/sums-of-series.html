@@ -1222,6 +1222,33 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="27" data-mode="value">
+      <p class="qtext">Some sets of two or more consecutive positive whole numbers add up to 100. Find every such set, then add together the smallest number from each set. Type only the number.</p>
+      <ol class="ladder"><li>Let there be {m:k} numbers, starting at {m:a}. Write their total with a standard sum, then double it to clear the fraction.</li><li>You should reach {m:k(2a+k-1)=200}. One of these two factors is odd and the other is even. Why? And which one is bigger?</li></ol>
+      <ul class="wrong">
+        <li data-if="18">That is the set of five numbers only. There is a longer set as well.</li>
+        <li data-if="9">That is the set of eight numbers only. There is a shorter set as well.</li>
+        <li data-if="127">You included 100 on its own. The set needs at least two numbers.</li>
+        <li data-if="19">You included the set of 25 numbers that starts at {m:-8}. The numbers must all be positive.</li>
+      </ul>
+      <div class="solution"><p>The numbers are {m:a+r} for {m:r} from 0 to {m:k-1}, so the total is {m:k a+frac(k(k-1), 2)=100}. Double it: {m:k(2a+k-1)=200}.</p><p>The two factors differ by {m:2a-1}, which is odd and positive. So one factor is odd, the other is even, and {m:k} is the smaller.</p><p>The odd factors of 200 are 1, 5 and 25, so the pairs with one odd factor are {m:1*200}, {m:5*40} and {m:8*25}. {m:k=1} is a single number, which is not allowed. {m:k=5} gives {m:2a+4=40}, so {m:a=18}. {m:k=8} gives {m:2a+7=25}, so {m:a=9}.</p><p>The list of factors is complete, so there are two sets: {m:18+19+20+21+22=100}, and the eight numbers from 9 to 16, whose total is {m:frac(8, 2)(9+16)=100}. The smallest numbers add up to {m:18+9=27}.</p></div>
+    </div>
+    <div class="q" data-answers="-1830" data-mode="value">
+      <p class="qtext">The squares from {m:1^2} to {m:60^2} are written in a row, and the signs between them alternate, starting {m:1^2-2^2+3^2-4^2}. The row ends with {m:-60^2}. Find the total. Type only the number.</p>
+      <ol class="ladder"><li>The formula for {m:sum(r=1, n) r^2} has no alternating signs. Can you group the terms so that the signs go away?</li><li>Put the terms in pairs. The {m:r}th pair is {m:(2r-1)^2-(2r)^2}. How many pairs are there?</li></ol>
+      <ul class="wrong">
+        <li data-if="1830">The size is right. In each pair the bigger square is taken away, so every pair is negative.</li>
+        <li data-if="35990">You took the even squares away once from the sum of all the squares. That removes them. To change their sign from plus to minus, take them away twice.</li>
+        <li data-if="-7260">You let {m:r} go up to 60. There are 60 squares, so there are only 30 pairs.</li>
+      </ul>
+      <div class="solution"><p>Pair the terms. {m:(2r-1)^2-(2r)^2=1-4r}, and there are 30 pairs. The total is {m:sum(r=1, 30)(1-4r)}, which is {m:30-4*465=-1830}.</p><p>Another way, as a check: add all the squares, then take the even squares away twice. All the squares give {m:frac(60*61*121, 6)=73810}. The even squares are {m:4sum(r=1, 30) r^2=4*9455=37820}. Then {m:73810-2*37820=-1830}.</p><p>The size, 1830, is also {m:1+2+3} and so on up to 60. The difference of two squares says why: the two numbers differ by 1, so {m:(2r-1)^2-(2r)^2} is minus the sum {m:(2r-1)+2r} of its own two numbers.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

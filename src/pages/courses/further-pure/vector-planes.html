@@ -1099,6 +1099,42 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="35.3" data-mode="value">
+      <p class="qtext">Many planes contain the line {m:r=t col(1, 1, 1)}. Turn the plane about this line. What is the smallest angle it can make with the plane {m:z=0}? Give your answer in degrees to 1 decimal place. Type only the number.</p>
+      <ol class="ladder"><li>The plane contains the line, so its normal is perpendicular to {m:col(1, 1, 1)}. What does that say about the three components of the normal?</li><li>Let the normal be {m:col(a, b, c)} with {m:c=-(a+b)}. You want {m:cos theta} as big as possible. For a fixed value of {m:a+b}, when is {m:a^2+b^2} least?</li></ol>
+      <ul class="wrong">
+        <li data-if="0">A plane parallel to {m:z=0} cannot contain the line, because the line climbs.</li>
+        <li data-if="45">The plane {m:x=z} contains the line and makes {m:45deg}, but it is not the least. Try a normal with {m:a=b}.</li>
+        <li data-if="54.7">That is the angle between the line and the z-axis. You want the angle between two planes, which is the angle between their normals.</li>
+      </ul>
+      <div class="solution">
+        <p>Let the normal be {m:col(a, b, c)}. It is perpendicular to {m:col(1, 1, 1)}, so {m:a+b+c=0} and {m:c=-(a+b)}. The normal of {m:z=0} is {m:col(0, 0, 1)}.</p>
+        <p>So {m:cos^2 theta=frac(c^2, a^2+b^2+c^2)}. The angle is least when {m:a^2+b^2} is as small as it can be compared with {m:c^2}.</p>
+        <p>{m:2(a^2+b^2)=(a+b)^2+(a-b)^2}, and {m:(a+b)^2=c^2}. So {m:a^2+b^2} is at least {m:frac(1, 2)c^2}, with equality when {m:a=b}.</p>
+        <p>So {m:cos^2 theta<=frac(2, 3)}. The least angle is {m:arccos(sqrt(frac(2, 3)))}, which is 35.3 degrees. The plane is {m:x+y-2z=0}.</p>
+        <p>This is also the angle between the line itself and the plane {m:z=0}. A plane can never be less steep than a line that lies in it.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="1&lt;h&lt;2" data-mode="value">
+      <p class="qtext">A cube has the points {m:(0, 0, 0)} and {m:(1, 1, 1)} as opposite corners, and its edges are parallel to the axes. The plane {m:x+y+z=h} slices through it. For which values of {m:h} is the slice a hexagon? Type your answer like <span class="typed">3&lt;h&lt;5</span>.</p>
+      <ol class="ladder"><li>Each corner of the slice is a point where the plane cuts an edge of the cube. So a hexagon needs six edges to be cut.</li><li>Work out {m:x+y+z} at each of the eight corners of the cube. What does it do as you go along one edge?</li></ol>
+      <ul class="wrong">
+        <li data-if="0&lt;h&lt;3">Those are the values for which the plane cuts through the inside of the cube. Near a corner of the cube, how many edges does it cut?</li>
+        <li data-if="1&lt;=h&lt;=2">Look at {m:h=1}. The plane passes through three corners of the cube, and the slice is a triangle.</li>
+      </ul>
+      <div class="solution">
+        <p>The slice has a corner wherever the plane cuts an edge. Along any edge, one coordinate goes from 0 to 1 and the others stay fixed. So {m:x+y+z} goes up by 1, from one whole number to the next.</p>
+        <p>At the eight corners of the cube, {m:x+y+z} is 0 once, 1 three times, 2 three times and 3 once. So three edges go from 0 to 1, six edges go from 1 to 2, and three edges go from 2 to 3.</p>
+        <p>For {m:0<h<1} the plane cuts the first three edges, so the slice is a triangle. For {m:1<h<2} it cuts six edges, a hexagon. For {m:2<h<3} it cuts three edges, a triangle again.</p>
+        <p>At {m:h=1} and {m:h=2} the plane goes through three corners of the cube, which is a triangle. So the slice is a hexagon exactly when {m:1<h<2}. At {m:h=frac(3, 2)} it cuts all six edges at their midpoints, and the hexagon is regular.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

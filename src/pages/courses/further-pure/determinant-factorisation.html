@@ -1311,6 +1311,36 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="11550" data-mode="value">
+      <p class="qtext">{m:dmat(a, b, c; c, a, b; b, c, a)=a^3+b^3+c^3-3a b c}. Use a row operation on the determinant to find {m:25^3-14^3-11^3} without working out any cubes. Type only the number.</p>
+      <ol class="ladder"><li>Choose {m:a}, {m:b} and {m:c} so that {m:a^3+b^3+c^3} is what you want. Two of them are negative.</li><li>What does every column of the determinant add up to with your three numbers?</li></ol>
+      <ul class="wrong">
+        <li data-if="-11550">Check the sign. {m:a b c=25(-14)(-11)} is positive, because two of the three numbers are negative.</li>
+        <li data-if="3850">That is {m:a b c}. The determinant is 0 when {m:a^3+b^3+c^3=3a b c}, so multiply by 3.</li>
+        <li data-if="0">The determinant is 0, but it has {m:-3a b c} in it as well as the cubes.</li>
+      </ul>
+      <div class="solution"><p>The change {m:R_1 -> R_1+R_2+R_3} makes every entry of row 1 equal to {m:a+b+c}. So {m:a+b+c} is a factor of the determinant.</p>
+        <p>Take {m:a=25}, {m:b=-14} and {m:c=-11}. Then {m:a+b+c=0}, so the determinant is 0, and {m:a^3+b^3+c^3=3a b c}.</p>
+        <p>So {m:25^3-14^3-11^3=3*25(-14)(-11)}, which is {m:75*154=11550}. Whenever three numbers add to 0, their cubes add to three times their product.</p></div>
+    </div>
+    <div class="q" data-answers="-216" data-mode="value">
+      <p class="qtext">Nine consecutive square numbers fill a 3 by 3 determinant, row by row, starting with {m:n^2} in the top left corner: {m:n^2}, {m:(n+1)^2}, {m:(n+2)^2} in row 1, and so on up to {m:(n+8)^2}. Its value is the same for every {m:n}. Find it. Type only the number.</p>
+      <ol class="ladder"><li>Column operations first: {m:C_3 -> C_3-C_2}, then {m:C_2 -> C_2-C_1}. The squares turn into expressions with no {m:n^2}, except in column 1.</li><li>Take {m:C_2} from {m:C_3} again. Column 3 is now the same number three times.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">Nine consecutive whole numbers give 0. Their squares do not.</li>
+        <li data-if="216">Check the signs in the expansion. The size is right.</li>
+        <li data-if="-108">That is the 2 by 2 determinant that is left at the end. Multiply it by the entry 2 from column 3.</li>
+      </ul>
+      <div class="solution"><p>Take {m:C_2} from {m:C_3}, then {m:C_1} from {m:C_2}. Row 1 becomes {m:n^2}, {m:2n+1}, {m:2n+3}. Then take the new {m:C_2} from the new {m:C_3}, and row 1 is {m:n^2}, {m:2n+1}, 2. The other rows are the same with {m:n+3} and {m:n+6} in place of {m:n}.</p>
+        <p>Now use {m:R_3 -> R_3-R_2} and then {m:R_2 -> R_2-R_1}. Row 2 is {m:6n+9}, 6, 0 and row 3 is {m:6n+27}, 6, 0.</p>
+        <p>Expand along column 3: {m:2(6(6n+9)-6(6n+27))=2(54-162)=-216}. The {m:n} has cancelled, so the value is {m:-216} wherever you start. You can check it with {m:n=0}, where row 1 is 0, 1, 4.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

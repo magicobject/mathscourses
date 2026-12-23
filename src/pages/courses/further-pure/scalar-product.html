@@ -1522,6 +1522,40 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="15" data-mode="value">
+      <p class="qtext">{m:x}, {m:y} and {m:z} are real numbers with {m:x^2+y^2+z^2=25}. Find the greatest value of {m:x+2y+2z}. You do not need calculus. Type only the number.</p>
+      <ol class="ladder"><li>Can you write {m:x+2y+2z} as a scalar product of two vectors?</li><li>You know the length of both vectors. The only thing that can change is the angle between them.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">That puts all of the length into {m:y} or {m:z}. Sharing it out between all three does better.</li>
+        <li data-if="75">You used 25 as the length of the vector. {m:x^2+y^2+z^2} is the square of the length.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:x+2y+2z} is the scalar product of {m:col(1, 2, 2)} and {m:col(x, y, z)}. Their lengths are {m:sqrt(1+4+4)=3} and {m:sqrt(25)=5}.</p>
+        <p>So {m:x+2y+2z=3*5*cos theta=15cos theta}, where {m:theta} is the angle between the vectors. Since {m:cos theta<=1}, it can never be more than 15.</p>
+        <p>It is 15 when {m:theta=0}, so the vectors point the same way: {m:col(x, y, z)=frac(5, 3)col(1, 2, 2)}. That vector has length 5, so 15 is reached, and only there.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="45" data-mode="value">
+      <p class="qtext">A vector in three dimensions makes the same angle {m:theta} with {m:i} as it does with {m:j}. What is the smallest that {m:theta} can be, in degrees? Type only the number.</p>
+      <ol class="ladder"><li>Take the vector to have length 1. What does its scalar product with {m:i} tell you about its first component?</li><li>Two of the components are now the same. The three squares add up to 1. What does that say about {m:cos theta}?</li></ol>
+      <ul class="wrong">
+        <li data-if="0">An angle of 0 with {m:i} means the vector points along {m:i}. Then it makes {m:90deg} with {m:j}.</li>
+        <li data-if="60">That angle can be done, but you can go lower. Look at what happens to the third component.</li>
+        <li data-if="54.7">That vector makes the same angle with all three axes. The question asks only about {m:i} and {m:j}, so the third component is free.</li>
+      </ul>
+      <div class="solution">
+        <p>Take a vector of length 1, {m:col(x, y, z)}. Its scalar product with {m:i} is {m:x}, and this equals {m:1*1*cos theta}. So {m:x=cos theta}, and in the same way {m:y=cos theta}.</p>
+        <p>The length is 1, so {m:2cos^2 theta+z^2=1}. A square is never negative, so {m:2cos^2 theta<=1} and {m:cos theta<=frac(1, sqrt(2))}. So {m:theta>=45deg}.</p>
+        <p>{m:theta=45deg} is reached when {m:z=0}: the vector points halfway between {m:i} and {m:j}, in their plane. The smallest angle is 45 degrees.</p>
+        <p>The same line of working gives {m:cos theta>=-frac(1, sqrt(2))}, so {m:theta} can be anything from {m:45deg} to {m:135deg}, and nothing else.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

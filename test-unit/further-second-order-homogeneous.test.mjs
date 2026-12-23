@@ -22,9 +22,10 @@ import {
   FIGURES, realRootsStaying, realRootsCrossing, REAL_ROOTS_CROSSING_X, repeatedRootRising, repeatedRootCrossing, REPEATED_ROOT_CROSSING_X,
   complexRootsSolution, complexRootsEnvelope, crossingsSolution, CROSSING_XS,
 } from '../src/book/further/figures/second-order-homogeneous.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
-const SOURCE = readFileSync(join(ROOT, 'src', 'pages', 'courses', 'further-pure', 'second-order-homogeneous.html'), 'utf8');
+const SOURCE = withoutPushIt(readFileSync(join(ROOT, 'src', 'pages', 'courses', 'further-pure', 'second-order-homogeneous.html'), 'utf8')); // the optional "Push it!" questions are checked in further-push-it.test.mjs
 
 const ENTITIES = { quot: '"', lt: '<', gt: '>', amp: '&', minus: '-' };
 const decode = (text) => text.replace(/&([a-z]+);/gi, (whole, name) => ENTITIES[name] ?? whole);

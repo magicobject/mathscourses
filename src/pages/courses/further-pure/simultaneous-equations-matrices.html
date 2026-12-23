@@ -1472,6 +1472,35 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">Two equations in {m:x} and {m:y} have whole numbers for all their coefficients and right-hand sides. Their only solution is {m:x=frac(1, 2)}, {m:y=-frac(1, 3)}. The matrix of coefficients has a positive determinant. Find its smallest possible value. Type only the number.</p>
+      <ol class="ladder"><li>Write the solution with the inverse matrix. Which part of the formula can bring in a fraction?</li><li>Multiply {m:x} and {m:y} by the determinant. What kind of numbers must you get?</li></ol>
+      <ul class="wrong">
+        <li data-if="1">When the determinant is 1, the inverse has whole-number entries, so {m:x} and {m:y} would be whole numbers.</li>
+        <li data-if="2">That allows {m:x=frac(1, 2)}, but 2 times {m:-frac(1, 3)} is not a whole number.</li>
+        <li data-if="3">That allows {m:y=-frac(1, 3)}, but 3 times {m:frac(1, 2)} is not a whole number.</li>
+      </ul>
+      <div class="solution"><p>Let the matrix be {m:mat(a, b; c, d)} with determinant {m:D}, and let the right-hand sides be {m:s} and {m:t}. The inverse gives {m:D x=d s-b t} and {m:D y=a t-c s}. Both of these are whole numbers.</p>
+        <p>So {m:frac(D, 2)} and {m:frac(D, 3)} are whole numbers. {m:D} is a multiple of 2 and of 3, so it is a multiple of 6, and it cannot be smaller than 6.</p>
+        <p>It can be 6: {m:2x+3y=0} and {m:2x+6y=-1} have determinant {m:12-6=6}, and {m:x=frac(1, 2)}, {m:y=-frac(1, 3)} satisfies both. So the smallest value is 6. The determinant decides which fractions can appear in a solution.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">Four unknowns satisfy {m:x+y=4}, {m:y+z=9}, {m:z+w=7} and {m:w+x=k}. There are solutions for only one value of {m:k}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>You do not need a matrix. Which two equations contain all four unknowns between them, once each?</li><li>There are two ways to choose such a pair, and both give {m:x+y+z+w}.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">You matched the first two equations against the last two. {m:x+y+y+z} has {m:y} twice, and {m:z+w+w+x} has {m:w} twice, so those totals need not be equal.</li>
+        <li data-if="20">You added the first three right-hand sides. The left sides then come to {m:x+2y+2z+w}, which is not {m:w+x}.</li>
+      </ul>
+      <div class="solution"><p>The first and third equations give {m:(x+y)+(z+w)=4+7=11}. The second and fourth give {m:(y+z)+(w+x)=9+k}. Both left sides are {m:x+y+z+w}, so {m:9+k=11} and {m:k=2}. For any other {m:k} there is no solution.</p>
+        <p>When {m:k=2} there are infinitely many solutions. Choose any {m:x}. Then {m:y=4-x}, {m:z=5+x} and {m:w=2-x}, and {m:w+x=2} as needed.</p>
+        <p>With three unknowns in a ring, {m:x+y}, {m:y+z} and {m:z+x} always fix the unknowns, because adding all three gives {m:2(x+y+z)}. With four, the matrix of coefficients is singular.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

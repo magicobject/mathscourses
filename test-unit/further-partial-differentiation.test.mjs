@@ -19,10 +19,11 @@ import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { mathToLinear } from '../scripts/book-math.mjs';
 import { FIGURES, bowl, pass, sliceOfBowl, SLICE_TANGENT_X, SLICE_TANGENT_GRADIENT, BOWL_RING_HEIGHTS, PASS_HEIGHTS, passCrossing } from '../src/book/further/figures/partial-differentiation.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const PAGES = join(ROOT, 'src', 'pages', 'courses');
-const SOURCE = readFileSync(join(PAGES, 'further-pure', 'partial-differentiation.html'), 'utf8');
+const SOURCE = withoutPushIt(readFileSync(join(PAGES, 'further-pure', 'partial-differentiation.html'), 'utf8')); // the optional "Push it!" questions are checked in further-push-it.test.mjs
 
 const ENTITIES = { quot: '"', lt: '<', gt: '>', amp: '&', minus: '-' };
 const decode = (text) => text.replace(/&([a-z]+);/gi, (whole, name) => ENTITIES[name] ?? whole);

@@ -1388,6 +1388,35 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">The integral {m:int(0, frac(1, 2)ln 3)frac(1, cosh(x))dx} equals {m:frac(pi, k)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>No standard result fits. Go back to the definition of {m:cosh(x)} in terms of {m:e^x}.</li><li>Multiply the numerator and the denominator by {m:2e^x}, then let {m:u=e^x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">You left out the 2 in {m:frac(2, u^2+1)}.</li>
+        <li data-if="3/2;1.5">You used only the upper limit, which gives {m:frac(2pi, 3)}. At {m:x=0}, {m:u=1}, and {m:2arctan(1)} is not 0.</li>
+      </ul>
+      <div class="solution"><p>{m:cosh(x)=frac(e^x+e^(-x), 2)}, so {m:frac(1, cosh(x))=frac(2, e^x+e^(-x))=frac(2e^x, e^(2x)+1)}.</p>
+        <p>Let {m:u=e^x}, so {m:du=e^x dx}. The limits 0 and {m:frac(1, 2)ln 3} become 1 and {m:sqrt(3)}. The integral is {m:int(1, sqrt(3))frac(2, u^2+1)du=[2arctan(u)]_1^(sqrt(3))}.</p>
+        <p>This is {m:2(frac(pi, 3)-frac(pi, 4))=frac(pi, 6)}, so {m:k=6}. A hyperbolic function was integrated, and the answer is an angle. The function {m:2arctan(e^x)} links the two families with no complex numbers.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Three students integrate {m:sec(x)} for {m:-frac(pi, 2)<x<frac(pi, 2)}. Ana gets {m:ln(sec(x)+tan(x))}. Ben gets {m:sinh^(-1)(tan(x))}. Cleo gets {m:2tanh^(-1)(tan(frac(x, 2)))}. Each of them adds {m:c}. Who is right?</p>
+      <ul class="options">
+        <li data-correct>All three are right, and the three functions are equal</li>
+        <li data-why="Differentiate the other two answers. Each gives sec x as well, so Ana is not the only one.">Only Ana is right</li>
+        <li data-why="Put x = 0 into each function. Each gives 0, so no constant separates them.">All three are right, but the three functions differ by constants that are not 0</li>
+      </ul>
+      <ol class="ladder"><li>Differentiate each answer. For Cleo&rsquo;s, use {m:cos^2(frac(x, 2))-sin^2(frac(x, 2))=cos(x)}.</li><li>If two functions have the same derivative on an interval, they differ by a constant. Test {m:x=0} to find it.</li></ol>
+      <div class="solution"><p>Ana: the derivative is {m:frac(sec(x)tan(x)+sec^2(x), sec(x)+tan(x))=sec(x)}. Ben: it is {m:frac(sec^2(x), sqrt(1+tan^2(x)))=sec(x)}, because {m:sec(x)} is positive here.</p>
+        <p>Cleo: it is {m:frac(sec^2(frac(x, 2)), 1-tan^2(frac(x, 2)))}. Multiply the numerator and the denominator by {m:cos^2(frac(x, 2))} to get {m:frac(1, cos^2(frac(x, 2))-sin^2(frac(x, 2)))=frac(1, cos(x))}.</p>
+        <p>So all three have the derivative {m:sec(x)}. At {m:x=0} each of them is 0, so the constants between them are 0. All three are right, and the three functions are equal. Answers that look different can be the same function, so differentiate before you decide that one is wrong.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

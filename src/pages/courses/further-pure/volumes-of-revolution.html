@@ -1035,6 +1035,40 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="36" data-mode="value">
+      <p class="qtext">A straight hole is drilled right through the centre of a wooden ball. The ring that is left is 6 cm high, measured along the hole. You are not told the radius of the ball or of the hole. The volume of the ring is {m:V=k pi} cubic centimetres. Type {m:k}.</p>
+      <ol class="ladder"><li>Call the radius of the ball {m:R}. Put the hole along the x-axis, so the ring runs from {m:x=-3} to {m:x=3}. What is the radius of the hole in terms of {m:R}?</li><li>A slice of the ring is a disc with a smaller disc removed. Write its area in terms of {m:x} and {m:R}, and simplify it before you integrate.</li></ol>
+      <ul class="wrong">
+        <li data-if="18">That is half of the ring, from {m:x=0} to {m:x=3}.</li>
+        <li data-if="288">You used 6 as half the height. The ring runs from {m:x=-3} to {m:x=3}.</li>
+      </ul>
+      <div class="solution">
+        <p>Spin {m:x^2+y^2=R^2} about the x-axis to make the ball, with the hole along the axis. The ring ends where the hole meets the ball, at {m:x=plusminus 3}. So the hole has radius {m:r} with {m:r^2=R^2-9}.</p>
+        <p>The slice at {m:x} has area {m:pi(R^2-x^2)-pi(R^2-9)=pi(9-x^2)}. The {m:R^2} has gone.</p>
+        <p>{m:V=pi int(-3, 3) (9-x^2) dx}. The integral is {m:(27-9)-(-27+9)=36}, so {m:V=36pi} and {m:k=36}.</p>
+        <p>The radius does not matter. A big ball needs a wide hole to leave a ring only 6 cm high, so the ring is thin, and the two effects balance exactly. The smallest ball, with radius 3 and no hole at all, has the same volume: {m:frac(4, 3)pi*27=36pi}.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">The circle {m:x^2+(y-3)^2=1} is spun about the x-axis to make a ring shaped like a doughnut. Its volume is {m:V=k pi^2}. Type {m:k}. You do not need a substitution.</p>
+      <ol class="ladder"><li>Solve the equation of the circle for {m:y}. The two signs give the outer curve and the inner curve.</li><li>Subtract the squares and simplify. You are left with a number times {m:int(-1, 1) sqrt(1-x^2) dx}. Which shape has that area?</li></ol>
+      <ul class="wrong">
+        <li data-if="3">Check {m:(3+s)^2-(3-s)^2}. Each square has a middle term {m:6s} in size, and they add, to give {m:12s}.</li>
+        <li data-if="12">{m:y=sqrt(1-x^2)} is only the upper half of a circle, so its area is {m:frac(pi, 2)}, not {m:pi}.</li>
+      </ul>
+      <div class="solution">
+        <p>Let {m:s=sqrt(1-x^2)}. The circle is {m:y=3+s} (outer) and {m:y=3-s} (inner), for {m:-1<=x<=1}.</p>
+        <p>{m:(3+s)^2-(3-s)^2=12s}, so {m:V=12pi int(-1, 1) sqrt(1-x^2) dx}.</p>
+        <p>That integral is the area under the half-circle of radius 1, which is {m:frac(pi, 2)}. So {m:V=12pi*frac(pi, 2)=6pi^2} and {m:k=6}.</p>
+        <p>Here is another way to see it. The circle has area {m:pi}, and its centre travels {m:2pi*3=6pi} as it spins. Multiply them: {m:6pi^2}.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

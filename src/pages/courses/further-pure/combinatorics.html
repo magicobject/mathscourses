@@ -1273,6 +1273,33 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="5120" data-mode="value">
+      <p class="qtext">A club of 10 people chooses a committee of any size from 1 to 10, and one member of the committee is its chair. Two choices are different if the committee or the chair is different. In how many ways can this be done? Look for a way that avoids adding ten numbers. Type only the number.</p>
+      <ol class="ladder"><li>If you choose the committee first, you need {m:r*nCr(10, r)} for each size {m:r}, and then a long sum. What else could you choose first?</li><li>Choose the chair first. Then each of the other 9 people is either on the committee or not.</li></ol>
+      <ul class="wrong">
+        <li data-if="1023">That counts the committees without a chair, {m:2^10-1=1023}. Each committee can have any of its members as the chair.</li>
+        <li data-if="10240">You let all 10 people be in or out after choosing the chair, which gives {m:10*2^10=10240}. The chair is already on the committee, so only 9 people are left to decide.</li>
+        <li data-if="5110">You left out the committees with only one person, which gives {m:10*(2^9-1)=5110}. A committee of size 1 is allowed, and its only member is the chair.</li>
+      </ul>
+      <div class="solution"><p>There are 10 ways to choose the chair. Each of the other 9 people is in or out, which gives {m:2^9=512} choices. The total is {m:10*512=5120}.</p><p>Choosing the committee first gives the same total as a long sum: {m:r*nCr(10, r)} for every {m:r} from 1 to 10, all added up. Both ways count the same thing, so the long sum is 5120 as well.</p><p>The same argument for {m:n} people shows that the sum of {m:r*nCr(n, r)} is {m:n*2^(n-1)}. Counting one thing in two ways has proved a formula without any algebra.</p></div>
+    </div>
+    <div class="q" data-answers="42" data-mode="value">
+      <p class="qtext">A path goes from {m:(0, 0)} to {m:(5, 5)} on a grid. Each step moves 1 right or 1 up. The path may touch the line {m:y=x}, but it must never go above it. How many paths are there? Type only the number.</p>
+      <ol class="ladder"><li>Count every path, then take away the bad ones. A bad path has to touch the line {m:y=x+1}.</li><li>Take a bad path and reflect the part before it first touches {m:y=x+1} in that line. Where does the new path start?</li></ol>
+      <ul class="wrong">
+        <li data-if="252">That is every path, {m:nCr(10, 5)=252}. Take away the ones that go above the line.</li>
+        <li data-if="210">That is the number of bad paths, {m:nCr(10, 4)=210}. Take it away from the total of 252.</li>
+        <li data-if="126">You halved the total, {m:frac(252, 2)=126}. Many paths go above the line in one place and below it in another, so the paths do not split into two halves like that.</li>
+        <li data-if="14">You counted only the paths that stay below the line between the two ends, which gives 14. Touching the line is allowed.</li>
+      </ul>
+      <div class="solution"><p>A path has 10 steps, and 5 of them go up. So there are {m:nCr(10, 5)=252} paths altogether.</p><p>A bad path touches the line {m:y=x+1}. Reflect the part before the first touch in that line. The start {m:(0, 0)} moves to {m:(-1, 1)}, and the rest of the path stays the same. The result is a path from {m:(-1, 1)} to {m:(5, 5)}, with 6 steps right and 4 up.</p><p>Every path from {m:(-1, 1)} to {m:(5, 5)} starts above the line {m:y=x+1} and ends below it, so it must touch it. Reflecting its first part back gives one bad path. So bad paths and these paths match one to one, and there are {m:nCr(10, 4)=210} of each.</p><p>The number of good paths is {m:252-210=42}.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

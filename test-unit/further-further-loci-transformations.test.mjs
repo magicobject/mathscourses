@@ -25,9 +25,10 @@ import { assessModArg, readModArg, readModArgSettings } from '../public/js/book-
 import {
   FIGURES, circlePoint, SHIFT_TURN, INVERSE_LINE, APOLLONIUS, ARC, SQUARE, squareImageHeight, QUESTION_CIRCLE, QUESTION_PARABOLA, questionParabolaHeight,
 } from '../src/book/further/figures/further-loci-transformations.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
-const SOURCE = readFileSync(join(ROOT, 'src', 'pages', 'courses', 'further-pure', 'further-loci-transformations.html'), 'utf8');
+const SOURCE = withoutPushIt(readFileSync(join(ROOT, 'src', 'pages', 'courses', 'further-pure', 'further-loci-transformations.html'), 'utf8')); // the optional "Push it!" questions are checked in further-push-it.test.mjs
 
 const ENTITIES = { quot: '"', lt: '<', gt: '>', amp: '&', minus: '-', rsquo: "'", ldquo: '"', rdquo: '"', hellip: '...', ouml: 'o' };
 const decode = (text) => text.replace(/&([a-z]+);/gi, (whole, name) => ENTITIES[name] ?? whole);

@@ -1567,6 +1567,32 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="30" data-mode="value">
+      <p class="qtext">{m:m} and {m:n} are positive whole numbers with {m:m<=n}, and {m:arctan(frac(1, m))+arctan(frac(1, n))} is equal to {m:arctan(frac(1, 3))}. Find every pair that works. Then add together all the numbers in all your pairs. Type only the number.</p>
+      <ol class="ladder"><li>{m:arctan(frac(1, m))} is the argument of {m:m+i}. Which product has the left-hand side as its argument?</li><li>Compare the real and imaginary parts of {m:(m+i)(n+i)} with those of {m:3+i}. Then rearrange until one side is a product of two brackets.</li></ol>
+      <ul class="wrong">
+        <li data-if="17">That is the pair 4 and 13 only. The product of the two brackets can be split into factors in more than one way.</li>
+        <li data-if="13">That is the pair 5 and 8 only. The product of the two brackets can be split into factors in more than one way.</li>
+        <li data-if="18">You added the factors, {m:1+10+2+5}. Each factor is 3 less than {m:m} or {m:n}, so add 3 to each one first.</li>
+        <li data-if="60">You counted each pair twice, once in each order. The condition {m:m<=n} keeps one order only.</li>
+      </ul>
+      <div class="solution"><p>{m:arctan(frac(1, m))} is the argument of {m:m+i}, and arguments add when you multiply. So the left-hand side is the argument of {m:(m+i)(n+i)}, which is {m:(m n-1)+(m+n)i}.</p><p>This must point the same way as {m:3+i}, so its real part is 3 times its imaginary part: {m:m n-1=3(m+n)}. Rearranged, {m:m n-3m-3n+9=10}, which is {m:(m-3)(n-3)=10}.</p><p>Now list the factors of 10. {m:1*10} gives 4 and 13. {m:2*5} gives 5 and 8. Two negative factors do not work: {m:m} and {m:n} are at least 1, so each bracket is at least {m:-2}, and the product of two negative brackets is at most 4. So there are no more pairs.</p><p>The total is {m:4+13+5+8=30}.</p></div>
+    </div>
+    <div class="q" data-answers="pi/4" data-mode="modarg" data-asks="argument">
+      <p class="qtext">In 1706 this expression was used to work out 100 decimal places of {m:pi}: {m:4arctan(frac(1, 5))-arctan(frac(1, 239))}. Find its exact value in radians, by working out {m:(5+i)^4(239-i)}. Type it like <span class="typed">pi/3</span>.</p>
+      <ol class="ladder"><li>What are the arguments of {m:5+i} and {m:239-i}? What happens to them in the product?</li><li>Square twice: {m:(5+i)^2=24+10i}, then square that. After the last multiplication, compare the real and imaginary parts.</li></ol>
+      <ul class="wrong">
+        <li data-if="9pi/4">That is an argument of the product, but with a whole turn too many. {m:arctan(frac(1, 5))} is less than {m:frac(pi, 4)}, so the expression is less than {m:pi}.</li>
+        <li data-if="1">That is the imaginary part of the product divided by the real part, which is the tangent of the angle. The question asks for the angle.</li>
+      </ul>
+      <div class="solution"><p>{m:(5+i)^2=24+10i}, and {m:(24+10i)^2=476+480i}, because {m:576-100=476}.</p><p>Then {m:(476+480i)(239-i)}: the real part is {m:476*239+480=114244} and the imaginary part is {m:480*239-476=114244}. They are equal and positive, so one argument of the product is {m:frac(pi, 4)}.</p><p>The arguments add up to {m:4arctan(frac(1, 5))-arctan(frac(1, 239))}, so this is {m:frac(pi, 4)} plus a whole number of turns. It is positive, because {m:arctan(frac(1, 5))} is the bigger angle, and it is less than {m:pi}, because {m:arctan(frac(1, 5))<frac(pi, 4)}. So there are no extra turns, and the value is exactly {m:frac(pi, 4)}.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

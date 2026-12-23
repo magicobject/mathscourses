@@ -1343,6 +1343,36 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="12, 29;12 and 29;12 or 29" data-mode="value">
+      <p class="qtext">Find every positive whole number {m:n} for which {m:n+5} divides {m:n^2+9}. Type them with a comma between, like <span class="typed">3, 8</span>.</p>
+      <ol class="ladder"><li>Write {m:n^2+9} as {m:n+5} times something, plus a remainder with no {m:n} in it.</li><li>{m:(n+5)(n-5)=n^2-25}. So what is left, and what must {m:n+5} divide?</li></ol>
+      <ul class="wrong">
+        <li data-if="17, 34">Those are the values of {m:n+5}. Take 5 from each.</li>
+        <li data-if="29">That is one of them. {m:n+5} can be any divisor of 34 that is bigger than 5.</li>
+        <li data-if="12">That is one of them. {m:n+5} can be any divisor of 34 that is bigger than 5.</li>
+      </ul>
+      <div class="solution"><p>{m:n^2+9=(n+5)(n-5)+34}. The first part is a multiple of {m:n+5}. So {m:n+5} divides {m:n^2+9} exactly when it divides 34.</p>
+        <p>The positive divisors of 34 are 1, 2, 17 and 34. {m:n} is positive, so {m:n+5} is at least 6. That leaves {m:n+5=17} and {m:n+5=34}, so {m:n=12} or {m:n=29}.</p>
+        <p>Check: {m:12^2+9=153=17*9} and {m:29^2+9=850=34*25}. There are no more, although there were infinitely many values of {m:n} to try. The remainder turned them into four divisors.</p></div>
+    </div>
+    <div class="q" data-answers="89" data-mode="value">
+      <p class="qtext">Two different whole numbers, both less than 100, are put into Euclid&rsquo;s algorithm, with the larger one divided by the smaller. The pair is chosen so that the algorithm needs as many lines as possible, counting the last line, whose remainder is 0. Find the larger number. Type only the number.</p>
+      <ol class="ladder"><li>Work backwards from the last line. To keep the numbers small for as long as possible, what should each quotient be?</li><li>Start from the last two numbers, 2 and 1. Each new number is the sum of the two before it.</li></ol>
+      <ul class="wrong">
+        <li data-if="55">That is the smaller number of the pair.</li>
+        <li data-if="99">Large numbers do not have to need many lines. {m:99=1*98+1} finishes on the next line.</li>
+        <li data-if="144">That continues the pattern one step too far. Both numbers are less than 100.</li>
+      </ul>
+      <div class="solution"><p>Build the lines from the last one upwards. The HCF should be as small as possible, 1. In the last line the quotient cannot be 1, because the two numbers are different, so the smallest choice is {m:2=2*1+0}. In every other line the smallest quotient is 1.</p>
+        <p>So, going up from the last line, each number is the sum of the two before it: 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144. Any other quotients or a larger HCF would make the numbers grow faster.</p>
+        <p>The largest pair below 100 is 89 and 55, and it needs 9 lines. A pair that needs 10 lines must have a larger number of at least 144, so 9 is the most. For another pair with 9 lines, one change to the quotients already takes the larger number past 100. So the larger number is 89. The slowest pairs are neighbouring Fibonacci numbers.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

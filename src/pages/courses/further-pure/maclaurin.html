@@ -1021,6 +1021,35 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="590490" data-mode="value">
+      <p class="qtext">{m:f(x)=x^2 e^(3x)}. Find the value of the tenth derivative of {m:f} at {m:x=0}. Type only the number.</p>
+      <ol class="ladder"><li>Do not differentiate ten times. Which term of the Maclaurin series of {m:f} holds the tenth derivative?</li><li>The coefficient of {m:x^10} is the tenth derivative at 0, divided by {m:10!}. The factor {m:x^2} already supplies two of the ten powers.</li></ol>
+      <ul class="wrong">
+        <li data-if="59049">That is {m:3^10}, the tenth derivative of {m:e^(3x)} at 0. The factor {m:x^2} changes which term of the exponential series you need.</li>
+        <li data-if="6561">That is {m:3^8}. The coefficient of {m:x^10} is {m:frac(3^8, 8!)}, and you multiply it by {m:10!}, not by {m:8!}.</li>
+      </ul>
+      <div class="solution"><p>The series of {m:e^(3x)} has the term {m:frac(3^8 x^8, 8!)}. Multiply by {m:x^2}: the {m:x^10} term of {m:f} has coefficient {m:frac(3^8, 8!)}.</p>
+        <p>In any Maclaurin series the coefficient of {m:x^10} is the tenth derivative at 0, divided by {m:10!}. So the tenth derivative is {m:10!*frac(3^8, 8!)=10*9*3^8}, which is {m:90*6561=590490}.</p>
+        <p>Usually derivatives give you the series. Here the series gives you a derivative that would take ten rounds of the product rule.</p></div>
+    </div>
+    <div class="q" data-answers="-5/12" data-mode="value">
+      <p class="qtext">Two numbers {m:a} and {m:b} make the Maclaurin series of {m:frac(1+a x^2, 1+b x^2)} the same as the series of {m:cos x}, up to and including the term in {m:x^4}. Find {m:a}. Type it as a fraction.</p>
+      <ol class="ladder"><li>Multiply both sides by {m:1+b x^2}, so that there is no fraction to expand.</li><li>Compare the {m:x^4} terms first. They contain only {m:b}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/12">That is {m:b}. Use the {m:x^2} terms, {m:a=b-frac(1, 2)}, to find {m:a}.</li>
+        <li data-if="-7/12">The {m:x^2} terms give {m:a=b-frac(1, 2)}, with {m:b} added. You took {m:b} away.</li>
+        <li data-if="7/12">The {m:x^2} term of {m:cos x} is negative, so {m:a=b-frac(1, 2)}. You added the half.</li>
+      </ul>
+      <div class="solution"><p>You need {m:1+a x^2=(1+b x^2)(1-frac(x^2, 2)+frac(x^4, 24))} up to {m:x^4}.</p>
+        <p>Terms in {m:x^4}: {m:0=frac(1, 24)-frac(b, 2)}, so {m:b=frac(1, 12)}. Terms in {m:x^2}: {m:a=b-frac(1, 2)=-frac(5, 12)}.</p>
+        <p>Is the fraction a better copy than the polynomial {m:1-frac(x^2, 2)+frac(x^4, 24)}? Test {m:x=1}, where {m:cos 1=0.54030}. The fraction gives {m:frac(7, 13)=0.53846}, and the polynomial gives {m:frac(13, 24)=0.54167}. The polynomial is slightly closer there. Two functions can agree up to {m:x^4} and still differ later on.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

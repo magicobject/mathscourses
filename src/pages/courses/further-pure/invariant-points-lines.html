@@ -1346,6 +1346,37 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">{m:M=mat(4, 3; 1, d)} has an invariant line that does not pass through the origin. Find {m:d}. Type only the number.</p>
+      <ol class="ladder"><li>Let the line be {m:y=mx+k} with {m:k} not 0. Send the point {m:(x, mx+k)} through M, and ask for the image to be on the same line for every {m:x}.</li><li>You get two conditions: one from the terms with {m:x} and one from the terms with {m:k}. Both contain {m:m} and {m:d}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">With {m:d=1} the condition from the {m:k} terms gives {m:m=0}. Test a line like {m:y=1}: {m:(1, 1)} goes to {m:(7, 2)}, which is not on it.</li>
+        <li data-if="0">You used {m:3(d-1)+3=0} to look for points that do not move. The product of the top right and bottom left entries is taken away: {m:3(d-1)-3=0}.</li>
+        <li data-if="3/4">With {m:d=frac(3, 4)} the first row of M is 4 times the second, so every image is on the line {m:y=frac(1, 4)x}, through the origin. The question is about a line that misses the origin and is mapped to itself.</li>
+      </ul>
+      <div class="solution"><p>The point {m:(x, mx+k)} goes to {m:x'=(4+3m)x+3k} and {m:y'=(1+d m)x+d k}. The image is on the line when {m:y'=m x'+k} for every {m:x}.</p>
+        <p>Terms with {m:k}: {m:d k=3m k+k}, and {m:k} is not 0, so {m:d=3m+1}. Terms with {m:x}: {m:1+d m=m(4+3m)}. Put in {m:d=3m+1}: {m:1+3m^2+m=4m+3m^2}, so {m:1=3m}. Then {m:m=frac(1, 3)} and {m:d=2}.</p>
+        <p>The line cannot be vertical, because the top right entry is not 0. So 2 is the only value. Check with {m:y=frac(1, 3)x+1}: {m:(0, 1)} goes to {m:(3, 2)} and {m:(3, 2)} goes to {m:(18, 7)}, and both images are on the line.</p>
+        <p>There is a pattern behind this. With {m:d=2}, the point {m:(1, -1)} does not move, so M has a line of invariant points as well. A matrix with an invariant line that misses the origin always has one.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:M=mat(a, b; c, d)} sends no point except the origin to the origin. It has exactly two invariant lines through the origin, and they are {m:y=x} and {m:y=-x}. Which statement describes every matrix M like this?</p>
+      <ul class="options">
+        <li data-correct>The entries have {m:d=a} and {m:c=b}, with {m:b} not 0</li>
+        <li data-why="Then the gradients satisfy m squared = c divided by b, so they are 1 and -1 only when c equals b. And a and d do not have to be 0: they only have to be equal.">Both {m:a} and {m:d} are 0, and {m:b} and {m:c} can be any numbers except 0</li>
+        <li data-why="Then the gradients satisfy m squared + 1 = 0, which has no real solutions. That is a turn with an enlargement, and it keeps no line through the origin.">The entries have {m:d=a} and {m:c=-b}, with {m:b} not 0</li>
+      </ul>
+      <ol class="ladder"><li>The gradients satisfy {m:b m^2+(a-d)m-c=0}. You know both roots.</li><li>Put {m:m=1} and then {m:m=-1} into the equation. Add the two results, and then subtract them.</li></ol>
+      <div class="solution"><p>The gradients 1 and {m:-1} both satisfy {m:b m^2+(a-d)m-c=0}. So {m:b+(a-d)-c=0} and {m:b-(a-d)-c=0}. Adding gives {m:c=b}, and subtracting gives {m:d=a}.</p>
+        <p>If {m:b=0} as well, M is an enlargement, and then every line through the origin is invariant, which is too many. So the answer is this. The entries have {m:d=a} and {m:c=b}, with {m:b} not 0.</p>
+        <p>Every one of these works: the point {m:(1, 1)} goes to {m:(a+b)} times itself, and {m:(1, -1)} goes to {m:(a-b)} times itself. Neither number is 0, because M sends no point except the origin to the origin. So a whole family of matrices has these two lines, and not one matrix.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

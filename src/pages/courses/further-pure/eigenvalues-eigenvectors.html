@@ -1300,6 +1300,43 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">A matrix {m:mat(a, b; b, d)} has whole-number entries (they may be negative or 0), with the same number {m:b} in both places. Its eigenvalues are 0 and 5. How many such matrices are there? Type only the number.</p>
+      <ol class="ladder"><li>The trace and the determinant give you two equations for {m:a}, {m:b} and {m:d}.</li><li>{m:ad=b^2}, so {m:ad} is a square number and cannot be negative. With {m:a+d=5}, which pairs are left to test?</li></ol>
+      <ul class="wrong">
+        <li data-if="2">Those are only the ones with {m:b=0}. Test the other pairs that add up to 5.</li>
+        <li data-if="3">{m:b^2=4} has two solutions. Check that you counted {m:b=-2}, and both orders of {m:a} and {m:d}.</li>
+        <li data-if="4">You need to include {m:b=0} as well. A matrix with 0s off the main diagonal can have these eigenvalues.</li>
+      </ul>
+      <div class="solution">
+        <p>The eigenvalues add up to the trace and multiply to the determinant. So {m:a+d=5} and {m:ad-b^2=0}.</p>
+        <p>So {m:ad=b^2>=0}. If one of {m:a} and {m:d} were negative, the other would be more than 5 and their product would be negative. So neither is negative, and the pairs {m:(a, d)} are {m:(0, 5)}, {m:(1, 4)}, {m:(2, 3)} and their reverses.</p>
+        <p>Their products are 0, 4 and 6. The product must be a square, so 6 is out.</p>
+        <p>Product 0 gives {m:b=0}: {m:mat(5, 0; 0, 0)} and {m:mat(0, 0; 0, 5)}. Product 4 gives {m:b=2} or {m:b=-2}, each with {m:a=1} or {m:a=4}: four more.</p>
+        <p>That makes 6 matrices, and every case has been checked, so there are no more.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="25" data-mode="value">
+      <p class="qtext">A {m:10*10} matrix has 7 in every place on the main diagonal and 2 in every other place. Find its largest eigenvalue. Do not try to write down the characteristic equation. Type only the number.</p>
+      <ol class="ladder"><li>What happens when this matrix multiplies a column of ten 1s?</li><li>That gives one eigenvalue. Now try a column whose entries add up to 0, such as 1, then {m:-1}, then eight 0s.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That is an eigenvalue, {m:7-2}, but there is a larger one.</li>
+        <li data-if="9">You added one 2 to the 7. A row has nine 2s in it.</li>
+        <li data-if="27">Count again. Each row has ten entries, and one of them is the 7, so there are nine 2s.</li>
+      </ul>
+      <div class="solution">
+        <p>Every row adds up to {m:7+9*2=25}. So the matrix sends a column of ten 1s to a column of ten 25s, and 25 is an eigenvalue.</p>
+        <p>Now take any column whose entries add up to 0, with entry {m:x} in one place. The other entries add up to {m:-x}. So that row gives {m:7x+2(-x)=5x}. Every such column is an eigenvector, with eigenvalue 5.</p>
+        <p>Is there anything else? Any column is a multiple of the column of 1s plus a column whose entries add up to 0. The matrix multiplies the first part by 25 and the second part by 5. If both parts are there, the column is not an eigenvector. So the only eigenvalues are 25 and 5.</p>
+        <p>The largest is 25. An equation of degree 10 was never needed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

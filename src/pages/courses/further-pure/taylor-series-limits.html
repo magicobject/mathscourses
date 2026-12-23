@@ -1337,6 +1337,32 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="-1/6" data-mode="value">
+      <p class="qtext">As {m:x} tends to 0, {m:frac(sin x, x)} tends to 1, and {m:frac(1, x^2)} grows without bound. The limit of {m:(frac(sin x, x))^(frac(1, x^2))} as {m:x} tends to 0 is {m:e^k}. Find {m:k}. Type it as a fraction, like <span class="typed">-2/9</span>.</p>
+      <ol class="ladder"><li>Take logarithms. What happens to the power {m:frac(1, x^2)}?</li><li>You need {m:lim(x -> 0) frac(ln(frac(sin x, x)), x^2)}. Use the series for {m:sin x}, then {m:ln(1+u)=u-frac(u^2, 2)+"..."} with a small {m:u}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">You took 1 to any power to be 1, which gives {m:k=0}. But the bracket is a little less than 1 all the way in, and the power grows at the same time, so the two effects compete.</li>
+        <li data-if="1/6">The size is right, but the sign is not: {m:frac(1, 6)} would make the limit bigger than 1. The series is {m:frac(sin x, x)=1-frac(x^2, 6)+"..."}, with a minus sign.</li>
+        <li data-if="-1/2">You used the series for {m:cos x}, which starts {m:1-frac(x^2, 2)} and gives {m:-frac(1, 2)}. For {m:frac(sin x, x)} the second term is {m:-frac(x^2, 6)}.</li>
+      </ul>
+      <div class="solution"><p>The logarithm of the expression is {m:frac(1, x^2)ln(frac(sin x, x))}.</p><p>{m:frac(sin x, x)=1-frac(x^2, 6)+"..."}, so {m:ln(frac(sin x, x))=-frac(x^2, 6)+"..."}, where the terms left out have {m:x^4} or a higher power.</p><p>Divide by {m:x^2}: the logarithm is {m:-frac(1, 6)+"..."}, and the terms left out tend to 0. So the logarithm tends to {m:-frac(1, 6)}, the expression tends to {m:e^(-frac(1, 6))}, and {m:k=-frac(1, 6)}.</p><p>The limit is about 0.846, not 1. A base that tends to 1 with a power that grows without bound is another indeterminate form.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Sam wants the limit of {m:frac(x+sin x, x)} as {m:x} grows without bound. The numerator and the denominator both grow without bound, so Sam differentiates each of them and gets {m:frac(1+cos x, 1)}. What is the right conclusion?</p>
+      <ul class="options">
+        <li data-correct>The limit is 1, and l&rsquo;H&ocirc;pital&rsquo;s rule cannot find it here</li>
+        <li data-why="The new fraction has no limit, but that says nothing about the first fraction. The rule only speaks when the new limit exists.">There is no limit, because {m:1+cos x} keeps going up and down</li>
+        <li data-why="Here x is growing without bound, not tending to 0. The value of the new fraction at 0 has nothing to do with it.">The limit is 2, because {m:1+cos x} is 2 when {m:x=0}</li>
+      </ul>
+      <ol class="ladder"><li>Read the rule again. What does it need the new fraction to do?</li><li>Go back to the first fraction and divide each term by {m:x}. How big can {m:frac(sin x, x)} be when {m:x} is large?</li></ol>
+      <div class="solution"><p>{m:frac(x+sin x, x)=1+frac(sin x, x)}. {m:sin x} stays between {m:-1} and 1, so {m:frac(sin x, x)} is between {m:-frac(1, x)} and {m:frac(1, x)}, and it tends to 0. The limit is 1.</p><p>The rule says that if the new fraction has a limit, the first one has the same limit. {m:1+cos x} keeps moving between 0 and 2, so it has no limit, and the rule tells you nothing at all.</p><p>So the limit is 1, and l&rsquo;H&ocirc;pital&rsquo;s rule cannot find it here. &ldquo;The rule fails&rdquo; does not mean &ldquo;there is no limit&rdquo;.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

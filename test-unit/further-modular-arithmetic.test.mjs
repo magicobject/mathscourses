@@ -23,10 +23,11 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { FIGURES, powerCycle, CYCLE_BASE, CYCLE_MODULUS } from '../src/book/further/figures/modular-arithmetic.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const readSource = (...parts) => readFileSync(join(ROOT, ...parts), 'utf8');
-const SOURCE = readSource('src', 'pages', 'courses', 'further-pure', 'modular-arithmetic.html');
+const SOURCE = withoutPushIt(readSource('src', 'pages', 'courses', 'further-pure', 'modular-arithmetic.html')); // the optional "Push it!" questions are checked in further-push-it.test.mjs
 
 const ENTITIES = { quot: '"', lt: '<', gt: '>', amp: '&', minus: '-' };
 const decode = (text) => text.replace(/&([a-z]+);/gi, (whole, name) => ENTITIES[name] ?? whole);
