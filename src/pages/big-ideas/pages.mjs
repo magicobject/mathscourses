@@ -607,7 +607,7 @@ export const BIG_IDEAS_PAGES = [
     idea: 'representation',
     next: [
       { id: 'hex-colours', why: 'The next step: sixteen digits, and what computers use.' },
-      { id: 'binary-cards', why: 'Counting with only two digits.' },
+      { id: 'three-ways-one-number', why: 'How binary, octal and hex fit together.' },
     ],
     ages: '8 to 12',
     band: 'middle',
@@ -626,7 +626,7 @@ export const BIG_IDEAS_PAGES = [
     idea: 'representation',
     next: [
       { id: 'any-base', why: 'What all number bases have in common.' },
-      { id: 'counting-in-eights', why: 'The same idea with bundles of eight.' },
+      { id: 'three-ways-one-number', why: 'How hex, octal and binary fit together.' },
     ],
     ages: '11 to 14',
     band: 'older',
@@ -675,6 +675,25 @@ export const BIG_IDEAS_PAGES = [
     navLabel: 'Triangle inequalities',
     titleContains: 'Triangle Inequality',
     headingPattern: 'What the triangle inequality leads to',
+  },
+  {
+    id: 'three-ways-one-number',
+    courseTopics: ['ks3/y8-powers-indices'],
+    extraCss: ['css/big-ideas.css'],
+    idea: 'representation',
+    next: [
+      { id: 'any-base', why: 'What all number bases have in common.' },
+      { id: 'hex-colours', why: 'See hex at work in the colours on a screen.' },
+    ],
+    ages: '11 to 14',
+    band: 'older',
+    question: 'How do binary, octal and hex fit together?',
+    pictureSvg: '<svg viewBox="0 0 60 60" width="60" height="60" aria-hidden="true" focusable="false"><rect x="6" y="12" width="48" height="36" rx="5" fill="#d8e8ff" stroke="#1d1b2e" stroke-width="1.5"/><text x="30" y="36" font-family="sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#1d1b2e">2 8 16</text></svg>',
+    title: 'Binary, Octal and Hex: One Number, Three Ways | Maths Courses',
+    description: 'Cut binary digits into threes or fours to get octal or hex, see why it works, and why bytes and processors make it matter.',
+    navLabel: 'Binary, octal, hex',
+    titleContains: 'Three Ways',
+    headingPattern: 'One number, three ways to write it',
   },
 ];
 
