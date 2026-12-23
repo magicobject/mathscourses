@@ -1,0 +1,196 @@
+<main class="book strand-uni-applied" data-book-page="topic" data-topic="mechanics">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">University Maths &middot; A taste of year 1</span>
+      <h1>Mechanics</h1>
+      <p class="lead">Can you throw a ball so hard that it never comes down, and never leaves? With A-level maths you can work out exactly how hard.</p>
+      {when}
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">University Maths</a> <span aria-hidden="true">/</span> <span>Mechanics</span></nav>
+    <h2>1. A puzzle to start with</h2>
+    <p>Astronauts in a space station float about as if there were no gravity. The station is only about 400 kilometres up. If you built a tower that high and stood on the top, gravity would pull you down almost nine tenths as hard as it does now. You could walk about, drop things, and fall off.</p>
+    <p>So why does the astronaut float, at the same height, when you would not?</p>
+    <p>Hold that thought, and climb a very tall mountain instead. Throw a ball level with the ground. It curves down and lands. Throw harder, and it lands further away. Forget about the air for the whole of this page: suppose there is none.</p>
+    <div class="q" data-answers="4.9" data-mode="value">
+      <p class="qtext">One ball is dropped from the mountain top. At the same moment another is fired level from beside it, extremely fast. Take {m:g=9.8} metres per second squared. How many metres does the <em>fast</em> ball fall in the first second?</p>
+      <ol class="ladder"><li>Does going sideways change how fast something falls? Treat the level motion and the downward motion separately.</li><li>Going down, it starts from rest: use {m:s=ut+frac(1,2)a t^2} with {m:u=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="9.8">That is its downward speed after one second. It started from rest, so its average downward speed was half of that.</li>
+        <li data-if="0">It is fired level, so it starts with no downward speed. Gravity still acts on it from the first moment.</li>
+      </ul>
+      <div class="solution"><p>{m:s=frac(1,2)*9.8*1^2=4.9} metres, exactly the same as the ball that was dropped. Speed along does not hold it up at all.</p></div>
+    </div>
+    <p>So the fast ball falls like any other. But the Earth is round. While the ball falls, the ground is curving away underneath it. What if the ground drops away as fast as the ball does?</p>
+    {fig:mechanics-cannon}
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    {roadmap}
+    <h2>2. The question behind it</h2>
+    <p>The four balls in the picture feel the same law of gravity. Nothing is different except the speed they start with. Three of them land, and one goes on for ever, always falling and never getting any lower.</p>
+    <p>The astronaut&rsquo;s secret is in that picture too. See if you can say what it is before the question about it further down.</p>
+    <p>The question of this subject is <b>how do forces decide the way things move?</b> Newton&rsquo;s answer is a surprise when you first see it plainly. A force does not tell you where a thing goes, or how fast. It tells you how the velocity is <em>changing</em>. To get from there to the path, you have a differential equation to solve.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Where you have met it at school</h2>
+    <ul class="tick">
+      <li>You know <a href="../courses/a-level-mechanics/newton-second.html">Newton&rsquo;s second law</a>, and what happens when the acceleration is constant: <a href="../courses/a-level-mechanics/suvat.html">suvat</a> and <a href="../courses/a-level-mechanics/projectiles.html">projectiles</a>.</li>
+      <li>You have found acceleration by <a href="../courses/a-level-mechanics/kinematics-calculus.html">differentiating twice</a>, and solved some <a href="../courses/a-level/differential-equations.html">differential equations</a>.</li>
+      <li>If you take Further Maths, you may have met <a href="../courses/further-mechanics/circular-motion.html">circular motion</a>. You do not need it here: you are about to prove its main result.</li>
+    </ul>
+    <p>School projectiles fly over flat ground, under gravity that always points the same way. At university the acceleration can change from place to place, and calculus takes over from the suvat formulas.</p>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>4. A taste</h2>
+    {words}
+    <div class="key">
+      <p><b>Definition.</b> Say where a moving object is by giving its coordinates {m:x} and {m:y} as functions of the time {m:t}.</p>
+      <ul class="tick">
+        <li>Its acceleration has components {m:frac(d^2x, dt^2)} and {m:frac(d^2y, dt^2)}.</li>
+        <li>Newton&rsquo;s second law says that mass times acceleration equals the total force. Written with those derivatives, it is called the {term:equation-of-motion|equation of motion}.</li>
+        <li>The object is in {term:free-fall|free fall} if gravity is the only force on it, whichever way it is moving.</li>
+      </ul>
+    </div>
+    <p>Near a planet, gravity points towards the planet&rsquo;s centre. The mass of the object cancels, so in free fall everything has the same acceleration: {m:g}, towards the centre.</p>
+    <div class="worked">
+      <h3>An example, with its proof</h3>
+      <p>An object goes round a circle of radius {m:R} at a steady speed {m:v}. Show that its acceleration always points to the centre and has size {m:frac(v^2,R)}.</p>
+      {fig:mechanics-circle}
+      <ol class="steps">
+        <li>Put the centre at the origin. Going round steadily means {m:x=R cos(omega t)} and {m:y=R sin(omega t)}, where {m:omega} is the angle turned each second, in radians.</li>
+        <li>Differentiate once: the velocity has components {m:-R omega sin(omega t)} and {m:R omega cos(omega t)}. By Pythagoras its size is {m:R omega}. So {m:v=R omega}.</li>
+        <li>Differentiate again: {m:frac(d^2x, dt^2)=-R omega^2 cos(omega t)}, which is {m:-omega^2 x}. In the same way {m:frac(d^2y, dt^2)=-omega^2 y}.</li>
+        <li>So the acceleration is the position, reversed, times {m:omega^2}. Reversing the position gives an arrow pointing to the centre.</li>
+        <li>The position has size {m:R}, so the acceleration has size {m:omega^2 R}. Since {m:omega=frac(v,R)}, that is {m:frac(v^2,R)}.</li>
+      </ol>
+      <p>Two lines of calculus, and the direction came out by itself. Nobody had to guess that it points inwards.</p>
+    </div>
+    <div class="worked">
+      <h3>A non-example</h3>
+      <p>Could a ball in free fall circle the Earth close to the ground at 5 kilometres per second? Take {m:g=9.8} metres per second squared, and the radius of the Earth as 6,400,000 metres.</p>
+      <ol class="steps">
+        <li>That circle needs an acceleration of {m:frac(5000^2,6400000)}, which is about 3.9 metres per second squared.</li>
+        <li>In free fall the acceleration is 9.8. The two do not agree, so this motion does not satisfy the equation of motion.</li>
+      </ol>
+      <p>Gravity pulls more strongly than the circle needs. So the ball drops inside the circle, and lands.</p>
+    </div>
+    <p>Notice how that worked. You did not solve anything. You proposed a motion, and tested whether the equation allows it.</p>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Now you try</h2>
+    <p class="intro">Take your time. Every question has clues, and nobody is counting. Keep to {m:g=9.8} metres per second squared and a radius of 6,400,000 metres for the Earth.</p>
+    <div class="q" data-answers="7.9" data-mode="value">
+      <p class="qtext">At what speed would the ball circle the Earth close to the ground, falling for ever? Give your answer in kilometres per second, to 1 decimal place.</p>
+      <ol class="ladder"><li>For the motion to be allowed, the acceleration the circle needs must be the acceleration gravity gives.</li><li>So {m:frac(v^2,R)=g}, which means {m:v^2=gR}.</li><li>{m:v^2=9.8*6400000=62720000}. Take the square root, then change metres to kilometres.</li></ol>
+      <ul class="wrong">
+        <li data-if="7920;7919.6;7900;7919">That is right in metres per second. Now change it to kilometres per second.</li>
+        <li data-if="62720000;62720;62.7;62.72">That is {m:v^2}. There is a square root still to take.</li>
+        <li data-if="250;250.4">You have used the radius in kilometres with {m:g} in metres. Put the radius in metres first.</li>
+      </ul>
+      <div class="solution"><p>{m:v=sqrt(gR)=sqrt(62720000)}, which is about 7920 metres per second, or 7.9 kilometres per second. That is the answer to the puzzle. At this speed the ground curves away exactly as fast as the ball falls.</p></div>
+    </div>
+    <div class="q" data-answers="85" data-mode="value">
+      <p class="qtext">How long does that ball take to go once round the Earth and come back past you? Give your answer to the nearest minute.</p>
+      <ol class="ladder"><li>It travels the whole way round a circle of radius 6,400,000 metres.</li><li>The distance is {m:2 pi R}, about 40,200,000 metres. Divide by the speed in metres per second, then change seconds to minutes.</li></ol>
+      <ul class="wrong">
+        <li data-if="42">That is half way round. The circumference is {m:2 pi R}, not {m:pi R}.</li>
+        <li data-if="5077;5078;5090;5080">That is the time in seconds. Change it to minutes.</li>
+        <li data-if="13;14;13.5">That is the time to travel one radius. The ball goes all the way round.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(2 pi R, v)} is about {m:frac(40212000,7920)}, which is about 5077 seconds, or 85 minutes. Real satellites have to stay above the air, so they go a little slower and further round. A low one takes about an hour and a half.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Why do astronauts float inside a space station that is circling the Earth?</p>
+      <ul class="options">
+        <li data-correct>They and the station are falling together, so the floor never pushes on them</li>
+        <li data-why="At that height gravity is still almost nine tenths as strong as it is on the ground.">There is no gravity at that height</li>
+        <li data-why="If the forces on them balanced, they would move in a straight line, not round the Earth.">An outward force balances the pull of the Earth</li>
+        <li data-why="The Moon is far lighter than the Earth and more than fifty times further from them than the Earth&rsquo;s centre is. Its pull on them is a tiny fraction of the Earth&rsquo;s.">The pull of the Moon cancels the pull of the Earth</li>
+      </ul>
+      <ol class="ladder"><li>What you feel as weight is the floor pushing up on you. What would you feel in a lift if the cable broke?</li><li>The station is in free fall, and everything in free fall has the same acceleration.</li></ol>
+      <div class="solution"><p>Gravity is the only force on the station and on the people in it. They all have the same acceleration, so nothing presses anything against the floor. It is not a lack of gravity. It is gravity with nothing to stop it.</p></div>
+    </div>
+    <div class="q" data-answers="3.6" data-mode="value" data-reverse>
+      <p class="qtext">Now backwards. A small planet has no air, and its radius is 2,500,000 metres. A ball thrown level at 3000 metres per second circles close to its surface for ever. What is the acceleration due to gravity there, in metres per second squared?</p>
+      <ol class="ladder"><li>This time you know the motion and want the gravity that causes it.</li><li>Gravity must supply exactly the acceleration the circle needs: {m:frac(v^2,R)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0012">You have {m:frac(v,R)}. The speed has to be squared.</li>
+        <li data-if="0.0036">You have used kilometres. Put both the speed and the radius in metres.</li>
+      </ul>
+      <div class="solution"><p>{m:g=frac(v^2,R)=frac(9000000,2500000)=3.6} metres per second squared. This is how planets are weighed. You cannot stand on them, so you watch something go round them.</p></div>
+    </div>
+    <h3>The same idea reaches the Moon</h3>
+    <p>The Moon goes round the Earth in very nearly a circle, once every 27.3 days, at about 384,000,000 metres from the Earth&rsquo;s centre. So the Moon is falling too. The formula you proved gives its acceleration. In each second it falls about 1.36 <em>millimetres</em> towards us, away from the straight line it would otherwise follow.</p>
+    <p>Close to the ground, things fall 4.9 metres in the first second. That is 4900 millimetres. Gravity is weaker out there. How much weaker, and by what rule?</p>
+    <div class="q" data-answers="2" data-mode="value" data-reverse>
+      <p class="qtext">The Moon is 60 times as far from the Earth&rsquo;s centre as you are. Suppose that gravity at 60 times the distance is divided by {m:60^n}, where {m:n} is a whole number. Which value of {m:n} fits the two falls, 4900 millimetres and 1.36 millimetres?</p>
+      <ol class="ladder"><li>How many times larger is 4900 than 1.36?</li><li>It is about 3600 times. Which power of 60 is that?</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That would make the Moon&rsquo;s fall {m:frac(4900,60)}, which is about 82 millimetres. It is much less than that.</li>
+        <li data-if="3">{m:60^3} is 216,000. Dividing 4900 by that gives far less than 1.36.</li>
+        <li data-if="3600;3603">That is how many times weaker gravity is. The question asks which power of 60 it is.</li>
+        <li data-if="60">That is how many times further away the Moon is. You want the power to raise it to.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(4900,1.36)} is about 3600, and {m:60^2=3600}. So {m:n=2}. At 60 times the distance, gravity is divided by the <em>square</em> of 60.</p><p>You have read a law of nature off the sky. Newton did this same sum, and it told him that what pulls an apple down is what holds the Moon in its orbit.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. What it is used for</h2>
+    <ul class="tick">
+      <li><b>Space.</b> Satellites and spacecraft are sent to the right place by solving equations of motion before anything is launched.</li>
+      <li><b>Engineering.</b> Bridges sway, engines shake and buildings move in earthquakes. The equations of vibration say how much, and how to calm them.</li>
+      <li><b>Games and films.</b> Things that fall, bounce and swing on a screen look right because a computer is solving Newton&rsquo;s equations.</li>
+      <li><b>The rest of physics.</b> Fluid flow, quantum mechanics and relativity all begin from ideas you meet here, such as energy, {term:conserved|conserved quantities} and {term:frame-of-reference|frames of reference}.</li>
+    </ul>
+
+    <h2>6. A little history</h2>
+    <p>In 1609 Johannes Kepler showed, from years of careful observations by Tycho Brahe, that Mars moves in an ellipse with the Sun at one {term:focus|focus}. He did not know why. In 1638 Galileo published his proof that a projectile follows a parabola.</p>
+    <p>In 1687 Isaac Newton&rsquo;s <em>Principia</em> explained both with one set of laws. The mountain is his own: a book printed soon after his death has a drawing of one, with balls thrown harder and harder until they go all the way round. In 1957, exactly 270 years after the <em>Principia</em>, the first artificial satellite did it.</p>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>7. Where it can take you</h2>
+    <p>You found that gravity falls off with the square of the distance. What if you fire the ball a little faster than the circle needs? Newton proved that its path is then an ellipse, with the centre of the Earth at a focus. Faster still, and it escapes along a parabola or a hyperbola. All of it comes from that one power, 2.</p>
+    <p>And the power matters more than anyone would guess. Suppose gravity fell off with the <em>cube</em> of the distance. A circular orbit would still be possible, but the slightest nudge would send the planet spiralling in, or drifting away for good. Why should 2 be safe and 3 be fatal?</p>
+    <p>You can find the reason with what is on this page and one more fact. Gravity pulls straight towards the centre, so the planet&rsquo;s {term:angular-momentum|angular momentum} never changes. That means that at half the distance, its speed around the centre is doubled. Skaters use the same effect when they pull in their arms to spin faster.</p>
+    <details class="check-line"><summary>A first clue</summary><p>Suppose a nudge takes the planet in to half its distance. Its speed around is doubled. A circle there would need an acceleration of {m:frac(v^2,R)}. How many times larger is that than before?</p></details>
+    <details class="check-line"><summary>A second clue</summary><p>{m:v^2} is 4 times as large and {m:R} is halved, so the circle needs 8 times as much. Now, how many times stronger is gravity at half the distance, if it follows the square? And if it follows the cube?</p></details>
+    <details class="check-line"><summary>Why 2 is safe</summary><p>With the square, gravity is 4 times stronger, and holding the planet in would take 8 times. Gravity cannot hold it there, so it swings back out. If it drifts too far out, the same comparison goes the other way, and gravity pulls it back in.</p>
+    <p>With the cube, gravity is 8 times stronger, exactly what is needed. That is true at every distance. So nothing ever corrects a drift: a planet that starts to move in, or out, keeps going. Our year repeats because of a power of 2.</p>
+    <p>This is the idea and not the full proof. The proof turns it into one differential equation for the distance, and studies its solutions.</p></details>
+    <p>Then put in one more body. For the Sun and one planet, you can describe the path exactly. For three bodies that all pull on each other, there is in general no neat formula, and tiny changes at the start can lead to utterly different futures. People have worked on it since Newton, and they still do.</p>
+    {needs-and-leads-to}
+    <h3>How did that feel?</h3>
+    <p>If it pleased you that a page of calculus could reach the Moon, applied maths may be your side of the map. You will spend much of your time turning a situation into equations and judging what may safely be left out, as the air was here. If you kept wanting to know why the calculus itself can be trusted, look at <a href="map.html#analysis">analysis</a>. Many people like both.</p>
+    <p>Mechanics is often optional. If you never want to see a pulley again, there are plenty of degrees where you need not.</p>
+    <ul class="checklist" data-checklist="mechanics">
+      <li><label><input type="checkbox"> explain why something in orbit is falling</label></li>
+      <li><label><input type="checkbox"> show with calculus that circular motion needs an acceleration towards the centre</label></li>
+      <li><label><input type="checkbox"> test whether a motion satisfies an equation of motion</label></li>
+    </ul>
+    <p><b>Next:</b> <a href="map.html">the map of a degree</a>, or <a href="what-changes.html">what changes from school to university</a>.</p>
+  </div>
+</section>
+</main>

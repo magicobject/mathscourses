@@ -1,0 +1,87 @@
+// The words of Calculus and differential equations (src/pages/university/calculus.html). A-level already defines
+// differential equation, stationary point and the gradient of a curve.
+export const GLOSSARY_ENTRIES = [
+  {
+    id: 'partial-derivative', term: 'Partial derivative',
+    def: 'The rate of change of a function of several variables when one variable changes and all the others are held still.',
+    example: 'For {m:f(x, y)=x^2y+y^3} the two are {m:frac(partial f,partial x)=2xy} and {m:frac(partial f,partial y)=x^2+3y^2}.',
+    watch: 'Partial does not mean unfinished. It means that only one of the variables is allowed to move.',
+    see: ['gradient-vector', 'partial-differential-equation'], aka: ['partial differentiation', 'curly d'],
+  },
+  {
+    id: 'gradient-vector', term: 'Gradient (of a function of several variables)',
+    def: 'The vector made of all the partial derivatives of a function. Where it is not zero, it points in the direction in which the function rises fastest, and its length is that steepest slope.',
+    example: 'For {m:f(x, y)=x^2+y^2} the gradient at (1, 2) is the vector (2, 4). It points directly away from the origin, which is straight up the side of the bowl.',
+    watch: 'At school a gradient is a number: the slope of a line or a curve. Here it is a vector, with a direction as well as a size.',
+    see: ['partial-derivative', 'level-curve', 'vector'], aka: ['grad', 'del', 'nabla', 'steepest ascent'],
+  },
+  {
+    id: 'level-curve', term: 'Level curve',
+    def: 'A curve joining the points where a function of two variables has one fixed value, like a contour line on a map.',
+    example: 'The level curves of {m:f(x, y)=x^2+y^2} are circles around the origin. The circle of radius 3 is where the value is 9.',
+    watch: 'The gradient is at right angles to the level curve, not along it: the steepest way up a hill crosses the contour lines.',
+    see: ['gradient-vector', 'saddle-point'], aka: ['contour', 'level set'],
+  },
+  {
+    id: 'saddle-point', term: 'Saddle point',
+    def: 'A point where a surface is level, but which is neither a maximum nor a minimum: however close to it you look, some places are higher and some are lower.',
+    example: 'The surface {m:z=x^2-3y^2} has a saddle point at the origin. It rises along the x-axis and falls along the y-axis.',
+    watch: 'Both partial derivatives are 0 there, as they are at a maximum or a minimum. A zero gradient alone does not tell you which you have.',
+    see: ['partial-derivative', 'level-curve'], aka: ['stationary point', 'mountain pass', 'critical point'],
+  },
+  {
+    id: 'multiple-integral', term: 'Multiple integral',
+    def: 'An integral over a region of a plane or of space. It adds up a quantity over an area or a volume, often by doing one ordinary integral inside another.',
+    example: 'For the integral of {m:xy} over the square with {m:x} and {m:y} from 0 to 2, hold {m:y} still first: {m:int(0,2) xy dx=2y}. Then {m:int(0,2) 2y dy=4}.',
+    see: ['line-integral'], aka: ['double integral', 'triple integral', 'volume under a surface'],
+  },
+  {
+    id: 'field-of-values', term: 'Field (a value at every point)',
+    def: 'A quantity that has a value at every point of a region. The value may be a number, as with temperature, or a vector, as with wind.',
+    example: 'The rule {m:(x, y)} goes to {m:(-y, x)} puts an arrow at each point of the plane. Together the arrows go round and round the origin.',
+    watch: 'It is not a piece of land. It is also not the field of algebra, which is a number system where you can add, subtract, multiply and divide. The two meanings have nothing to do with each other.',
+    see: ['gradient-vector', 'divergence', 'curl', 'conservative'], aka: ['vector field', 'scalar field', 'field in physics'],
+  },
+  {
+    id: 'divergence', term: 'Divergence (of a vector field)',
+    def: 'A number at each point that measures how strongly a vector field spreads out from there. It is found by adding the rate of change of each part of the vector in its own direction.',
+    example: 'The field {m:(x, y)} points outwards everywhere, and its divergence is {m:1+1=2}. The field {m:(-y, x)} only goes round, and its divergence is 0.',
+    watch: 'It has nothing to do with a series that diverges. If the field is the flow of water, a positive divergence means that more is flowing out of a small region than into it.',
+    see: ['curl', 'field-of-values', 'diverge'], aka: ['div'],
+  },
+  {
+    id: 'curl', term: 'Curl',
+    def: 'A measure of how strongly a vector field swirls around each point: how fast a tiny paddle wheel placed there would turn, and about which axis.',
+    example: 'In the plane, the curl of {m:(P, Q)} is {m:frac(partial Q,partial x)-frac(partial P,partial y)}. For {m:(-y, x)} it is {m:1-(-1)=2}.',
+    watch: 'A field can go straight and still have curl. In a river that runs faster in the middle than at the banks, a paddle wheel near one bank would turn.',
+    see: ['divergence', 'field-of-values', 'conservative'], aka: ['rot', 'rotation of a field'],
+  },
+  {
+    id: 'line-integral', term: 'Line integral',
+    def: 'An integral along a path instead of along the x-axis. For a force field it gives the work done in moving along the path.',
+    example: 'If a constant force of 5 newtons points along a straight path of 3 metres, the line integral is {m:5*3=15} joules.',
+    watch: 'The path need not be a straight line, in spite of the name. Different paths between the same two points can give different answers.',
+    see: ['conservative', 'field-of-values'], aka: ['path integral', 'work done'],
+  },
+  {
+    id: 'conservative', term: 'Conservative',
+    def: 'Of a vector field: the line integral from one point to another is the same along every path. Such a field is the gradient of some function.',
+    example: 'Gravity near the ground is conservative: the work done against it in climbing a hill depends only on the height gained, not on the route.',
+    watch: 'It is nothing to do with politics or with being cautious. The name comes from the conservation of energy.',
+    see: ['line-integral', 'gradient-vector'], aka: ['potential', 'path independent'],
+  },
+  {
+    id: 'equilibrium', term: 'Equilibrium',
+    def: 'A constant solution of a differential equation: a value at which the rate of change is zero, so that something starting there stays there.',
+    example: 'The equation {m:frac(dy,dt)=y(3-y)} has two: {m:y=0} and {m:y=3}.',
+    watch: 'It need not be where things end up. Here a start a little above 0 moves away from 0 and towards 3, so {m:y=3} is called stable and {m:y=0} unstable.',
+    see: ['partial-differential-equation'], aka: ['steady state', 'fixed point', 'stable', 'unstable'],
+  },
+  {
+    id: 'partial-differential-equation', term: 'Partial differential equation',
+    def: 'An equation about an unknown function of several variables that involves its partial derivatives.',
+    example: 'The wave equation {m:frac(partial^2u,partial t^2)=c^2 frac(partial^2u,partial x^2)} describes a vibrating string, where {m:u} depends on the place {m:x} and the time {m:t}.',
+    watch: 'If the unknown depends on one variable only, the equation is called an ordinary differential equation. Ordinary here means neither dull nor straightforward.',
+    see: ['partial-derivative'], aka: ['PDE', 'ordinary differential equation', 'ODE', 'heat equation', 'wave equation'],
+  },
+];

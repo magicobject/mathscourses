@@ -1,0 +1,72 @@
+// The words of Groups (src/pages/university/groups.html).
+export const GLOSSARY_ENTRIES = [
+  {
+    id: 'group', term: 'Group',
+    def: 'A set with a way of combining any two of its elements that follows four rules: the result is always in the set, the way you bracket makes no difference, there is an identity element that changes nothing, and every element has an inverse that undoes it.',
+    example: 'The integers form a group under addition. The identity is 0, and the inverse of 5 is {m:-5}. They do not form a group under multiplication, because no integer undoes multiplying by 5.',
+    watch: 'It is not any collection of things. A group of people has no rule for combining two of them, so it is only a set.',
+    see: ['binary-operation', 'identity', 'subgroup', 'symmetry'], aka: ['group axioms', 'closure', 'associative', 'inverse'],
+  },
+  {
+    id: 'binary-operation', term: 'Binary operation',
+    def: 'A rule that takes any two elements of a set, in order, and gives back one element of the same set.',
+    example: 'Addition is a binary operation on the positive integers. Subtraction is not, because {m:3-5} is not a positive integer.',
+    watch: 'Binary here means &ldquo;taking two inputs&rdquo;. It has nothing to do with writing numbers in base 2.',
+    see: ['group', 'function'], aka: ['operation', 'closed under'],
+  },
+  {
+    id: 'identity', term: 'Identity',
+    def: 'The element of a group that changes nothing when it is combined with any other. Every group has exactly one.',
+    example: 'For addition of integers it is 0, for multiplication of positive fractions it is 1, and for the moves of a shape it is leaving the shape alone.',
+    watch: 'At school an identity is an equation that is true for every value, such as {m:sin^2 x+cos^2 x=1}. That is a different meaning of the same word.',
+    see: ['group', 'unique'], aka: ['identity element', 'neutral element'],
+  },
+  {
+    id: 'order', term: 'Order',
+    def: 'Of a group: how many elements it has. Of an element: the smallest number of copies of it that combine to give the identity.',
+    example: 'The rotations of a square form a group of order 4. In it a quarter turn has order 4 and a half turn has order 2.',
+    watch: 'It does not mean the way things are arranged, or a command. An element whose copies never combine to give the identity, such as 1 in the integers under addition, has infinite order.',
+    see: ['group', 'identity'], aka: ['order of an element', 'order of a group', 'infinite order'],
+  },
+  {
+    id: 'subgroup', term: 'Subgroup',
+    def: 'Part of a group that is a group itself, using the same way of combining elements.',
+    example: 'The even integers are a subgroup of the integers under addition: the sum of two even integers is even, 0 is even, and so is the negative of an even integer.',
+    watch: 'Not every subset is one. The odd integers are not a subgroup under addition, because {m:3+5=8} is not odd.',
+    see: ['group', 'subset'],
+  },
+  {
+    id: 'symmetry', term: 'Symmetry',
+    def: 'A move or change that leaves an object looking exactly as it did before. The symmetries of an object, combined by doing one after another, form a group.',
+    example: 'A rectangle that is not a square has four: leaving it alone, a half turn, and two reflections.',
+    watch: 'In everyday speech symmetry is a quality that a shape has. Here each symmetry is a thing you do, and doing nothing counts as one.',
+    see: ['group', 'permutation'], aka: ['symmetry group', 'dihedral group', 'reflection', 'rotation'],
+  },
+  {
+    id: 'permutation', term: 'Permutation',
+    def: 'A bijection from a set to itself: a way of moving the elements around so that each place is filled exactly once.',
+    example: 'Sending 1 to 2, 2 to 3 and 3 to 1 is a permutation of the set {1, 2, 3}. There are {m:3!=6} permutations of that set.',
+    watch: 'At school a permutation is an arrangement, which is a result. Here it is the act of rearranging, and two of them can be done one after the other.',
+    see: ['bijective', 'symmetry', 'group'], aka: ['symmetric group', 'shuffle'],
+  },
+  {
+    id: 'homomorphism', term: 'Homomorphism',
+    def: 'A function from one group to another that respects how elements combine: combine and then apply the function, or apply it and then combine, and you get the same answer.',
+    example: 'Send each integer {m:n} to {m:2^n}. Adding on one side becomes multiplying on the other, because {m:2^(m+n)=2^m 2^n}.',
+    see: ['isomorphism', 'linear-map'], aka: ['structure preserving map'],
+  },
+  {
+    id: 'isomorphism', term: 'Isomorphism',
+    def: 'A perfect matching between two structures that also matches how their elements combine. If there is one, the two are the same in everything but the names, and are called isomorphic.',
+    example: 'Match the rotations of a square by 0, 90, 180 and 270 degrees with the numbers 0, 1, 2 and 3 on a four-hour clock. Combining rotations matches adding hours.',
+    watch: 'Having the same number of elements is not enough. The four symmetries of a rectangle are not isomorphic to the four rotations of a square: every one of the first undoes itself, and a quarter turn does not.',
+    see: ['homomorphism', 'bijective', 'same-size'], aka: ['isomorphic', 'same structure'],
+  },
+  {
+    id: 'simple-group', term: 'Simple group',
+    def: 'A group with more than one element that cannot be broken into smaller ones, in an exact sense: it has no normal subgroup except itself and the one holding only the identity.',
+    example: 'A clock with 5 hours is a simple group. A clock group is simple exactly when its number of hours is prime.',
+    watch: 'It does not mean that the group is small or gentle. One of them, called the Monster, has more than {m:8*10^53} elements. Simple groups are to finite groups rather as primes are to whole numbers.',
+    see: ['subgroup', 'normal'], aka: ['the Monster', 'classification of finite simple groups'],
+  },
+];
