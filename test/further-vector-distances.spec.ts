@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Locator, Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { openFresh } from './support/reload-fresh';
 
 // The Further Pure "distances" page in a real browser: typed numbers, fractions and columns of three are marked as the page promises,
 // the author's own messages show for the common slips (no division by the length of the normal, a lost sign in the normal, the
@@ -205,7 +206,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     test.setTimeout(240_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       const q = page.locator(POINT_LINE_DISTANCE).first();
       await typeAndCheck(q, '8.66');
       await q.getByRole('button', { name: /clue/i }).first().click();
@@ -220,7 +221,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     test.setTimeout(240_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       const q = page.locator(COLUMN_NORMAL).first();
       await fillAndCheck(q, [['-3'], ['6'], ['1']]);
       expect(await violations(page), `${scheme}: wrong column answer`).toEqual([]);
@@ -234,7 +235,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     test.setTimeout(240_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       const q = page.locator(PLANES_CHOICE).first();
       await q.locator('button[data-letter="B"]').click();
       const written = page.locator('.exam-section .q[data-type="show"]').first();

@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Locator, Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { openFresh } from './support/reload-fresh';
 
 // The Further Pure "Subgroups, Lagrange and isomorphism" page in a real browser: the 2 by 2 grids mark answers as the page promises,
 // the author's own messages show for the common slips, multiple-choice options are picked by letter (they are shuffled), the page is
@@ -174,7 +175,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     test.setTimeout(150_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       const q = page.locator(PRODUCT_GRID);
       await fillAndCheck(q, MULTIPLIED_ENTRIES);
       await q.getByRole('button', { name: /clue/i }).first().click();

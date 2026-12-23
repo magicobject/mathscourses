@@ -568,7 +568,8 @@ export const STARTERS = [
     level: 'ks3',
     story: [
       'Read this sentence: <em>This sentence is false.</em> If it is true, then what it says is correct, so it is false. If it is false, then what it says is wrong, so it is true. What is going on?',
-      'This is the liar paradox. It is attributed to a Greek philosopher, Eubulides of Miletus, who lived in the 300s BC, so people have been puzzled by it for more than 2,000 years. In 1931 the logician Kurt G&ouml;del used a cousin of it, a sentence that says \u201cthis cannot be proved\u201d, to show that maths can never prove everything that is true.',
+      'This is the liar paradox. It is attributed to a Greek philosopher, Eubulides of Miletus, who lived in the 300s BC, so people have been puzzled by it for more than 2,000 years. In 1931 the logician Kurt G&ouml;del used a cousin of it, a sentence about numbers that says, in effect, \u201cthese rules cannot prove me\u201d.',
+      'Take any set of rules for ordinary whole-number arithmetic, with adding and multiplying, that a computer could list and that never contradicts itself. G&ouml;del\u2019s work, later sharpened by others, shows that some true statement about whole numbers cannot be proved from those rules. A bigger set of rules of the same kind may prove it, but then it has gaps of its own.',
       'The American logician Raymond Smullyan (1919 to 2017) wrote hundreds of puzzles about an island where knights always tell the truth and knaves always lie.',
     ],
     task: {
@@ -580,6 +581,7 @@ export const STARTERS = [
     sources: [
       'Stanford Encyclopedia of Philosophy: Liar Paradox',
       'R. Smullyan, What Is the Name of This Book? (Prentice-Hall, 1978)',
+      'Stanford Encyclopedia of Philosophy: G\u00f6del\u2019s Incompleteness Theorems',
       'MacTutor History of Mathematics archive: Kurt G&ouml;del biography',
     ],
   },
@@ -878,7 +880,7 @@ export const STARTERS = [
     level: 'ks3',
     story: [
       'In August 1900, at the International Congress of Mathematicians in Paris, the German mathematician David Hilbert (1862 to 1943) gave a talk that helped to shape maths for the next hundred years. He listed 23 unsolved problems that he thought mathematicians should work on. He described ten of them in the talk and published all 23.',
-      'Some were solved within a few years. Some took decades. A few are still open. Number 8 contains the Riemann hypothesis, which is also one of the seven Millennium Prize problems.',
+      'Some were solved within a few years. Some took decades. A few are still open, at least in part. Number 8 is about prime numbers. It includes Goldbach\u2019s conjecture, still unproved, and the Riemann hypothesis, one of the seven Millennium Prize Problems, for which a computer-checked proof was released in 2026.',
       'Hilbert\u2019s tenth problem asked for a method that always works to decide whether an equation like 3<em>x</em> + 5<em>y</em> = 1, in which <em>x</em> and <em>y</em> must be whole numbers, has a solution. In 1970 the Russian mathematician Yuri Matiyasevich, building on work by the Americans Martin Davis, Hilary Putnam and Julia Robinson, showed that no such method can exist.',
     ],
     task: {
@@ -899,6 +901,7 @@ export const STARTERS = [
     notes: 'Hilbert\u2019s first problem, the continuum hypothesis, was shown in 1963 by Paul Cohen to be impossible to decide from the usual rules of maths, building on work by Kurt G&ouml;del in 1940. Whether some of the 23 count as \u201csolved\u201d is a matter of opinion for several of them.',
     sources: [
       'D. Hilbert, Mathematical Problems, Bulletin of the American Mathematical Society 8 (1902)',
+      'Clay Mathematics Institute: Millennium Prize Problems Update, 23 December 2026',
       'J. Gray, The Hilbert Challenge (Oxford University Press, 2000)',
       'MacTutor History of Mathematics archive: David Hilbert biography',
     ],
@@ -911,7 +914,7 @@ export const STARTERS = [
     topics: ['number', 'logic'],
     level: 'ks3',
     story: [
-      'On 24 May 2000, in Paris, the Clay Mathematics Institute, an American charity, announced seven \u201cMillennium Prize Problems\u201d. Anyone who solves one, and whose answer survives years of checking, wins one million US dollars. So far only one has been solved, the Poincar&eacute; conjecture.',
+      'On 24 May 2000, in Paris, the Clay Mathematics Institute, an American charity, announced seven \u201cMillennium Prize Problems\u201d. Anyone who solves one, and whose answer survives years of checking, wins one million US dollars. So far only one has been accepted as solved, the Poincar&eacute; conjecture, although solutions to some others were announced in 2026.',
       'One of the seven is called P versus NP. It asks whether every problem whose answer is quick to <em>check</em> is also quick to <em>find</em>. For many puzzles, such as sudoku of any size or the travelling salesman problem, checking is quick, but nobody has found a quick way of finding the answer, and nobody has proved that there is not one.',
       'If a quick way of finding answers always existed, it could break much of the secret code that protects online shopping and banking.',
     ],
@@ -924,6 +927,7 @@ export const STARTERS = [
     sources: [
       'Clay Mathematics Institute: the Millennium Prize Problems (announced 24 May 2000) and the official description of P versus NP by Stephen Cook',
       'J. Carlson, A. Jaffe and A. Wiles (eds), The Millennium Prize Problems (Clay Mathematics Institute and American Mathematical Society, 2006)',
+      'Clay Mathematics Institute: Millennium Prize Problems Update, 23 December 2026',
     ],
   },
   {
@@ -1095,14 +1099,15 @@ export const STARTERS = [
   {
     slug: 'riemann-hypothesis-prime-counts',
     title: 'How often is a number prime?',
-    hook: 'If you pick a number at random, what is the chance it is prime? The answer hides a million-dollar secret.',
+    hook: 'If you pick a number at random, what is the chance it is prime? The answer leads to a million-dollar problem.',
     theme: 'prizes',
     topics: ['statistics', 'probability', 'number'],
     level: 'ks3',
     story: [
       'Primes get rarer as numbers get bigger, but how quickly? About 1792, when he was fifteen, the German mathematician Carl Friedrich Gauss looked at tables of primes and spotted a pattern in how they thin out. In modern terms it says that, among numbers with <em>d</em> digits, about 1 in every 2.3 \u00d7 <em>d</em> is prime.',
-      'In 1859 Bernhard Riemann (1826 to 1866) wrote a short paper that explained how the primes are spread out, using a mysterious function. He guessed that the places where it equals zero all lie on one straight line. That guess is the Riemann hypothesis. Computers have checked trillions of its zeros and they all lie on the line, but nobody has a proof.',
-      'It is one of the seven Millennium Prize Problems, with a prize of one million dollars. It is also on Hilbert\u2019s list from 1900.',
+      'In 1859 Bernhard Riemann (1826 to 1866) wrote a short paper that explained how the primes are spread out, using a mysterious function. He guessed that the interesting places where it equals zero all lie on one straight line. That guess is the Riemann hypothesis. Computers checked trillions of its zeros and found them all on the line, but for over 160 years nobody had a proof.',
+      'In November 2026 Levent Alp&ouml;ge, a mathematician at the AI company Anthropic, working with its AI, Claude, released a proof written in Lean, a language that lets a computer check every step. The teams who look after Lean and its maths library checked it and said it is correct. Mathematicians are still working to understand it.',
+      'It is one of the seven Millennium Prize Problems, each worth one million dollars. The Clay Mathematics Institute, which gives the prize, has not awarded it.',
     ],
     task: {
       prompt: 'Here are some counts of primes: there are 4 primes below 10, 25 below 100, 168 below 1,000 and 1,229 below 10,000. (a) How many primes have exactly 2 digits? 3 digits? 4 digits? (b) How many 2-digit, 3-digit and 4-digit numbers are there? What fraction of each kind is prime, as a percentage to one decimal place? (c) Gauss\u2019s rule says that about 1 in every 2.3 \u00d7 <em>d</em> numbers with <em>d</em> digits is prime. Compare its prediction with the real figures. (d) You pick a 4-digit number at random. About what is the probability that it is prime?',
@@ -1118,12 +1123,15 @@ export const STARTERS = [
       credit: 'Unknown photographer, 1863, via Wikimedia Commons (File:Georg Friedrich Bernhard Riemann.jpeg), public domain',
       licence: 'public domain',
     },
-    discuss: 'The Riemann hypothesis says that the primes follow their pattern as smoothly as they possibly can. Why would anyone pay a million dollars to know whether a pattern continues for ever?',
-    notes: 'The number 2.3 is the natural logarithm of 10 (2.3026...). Gauss\u2019s guess was proved in 1896 by Jacques Hadamard and Charles de la Vall&eacute;e Poussin, and is called the prime number theorem. The Riemann hypothesis is about how far the real counts can stray from the smooth formula.',
+    discuss: 'A computer has checked the proof, but mathematicians are still working to understand it. Does a proof count if no person fully understands it yet? Why or why not?',
+    notes: 'The number 2.3 is the natural logarithm of 10 (2.3026...). Gauss\u2019s guess was proved in 1896 by Jacques Hadamard and Charles de la Vall&eacute;e Poussin, and is called the prime number theorem. The Riemann hypothesis is about how far the real counts can stray from the smooth formula: it says they follow it about as closely as they possibly can. The story of the proof is as it stood in December 2026, so check for newer news.',
     sources: [
       'B. Riemann, On the Number of Primes Less Than a Given Magnitude (1859)',
       'L. J. Goldstein, A History of the Prime Number Theorem, American Mathematical Monthly 80 (1973)',
       'Clay Mathematics Institute: the Riemann Hypothesis, official problem description by Enrico Bombieri',
+      'Lean FRO and Mathlib Initiative: Lean verification of the Riemann Hypothesis, November 2026',
+      'Scientific American: report on Levent Alp&ouml;ge&rsquo;s proof of the Riemann hypothesis, 20 November 2026',
+      'Clay Mathematics Institute: Millennium Prize Problems Update, 23 December 2026',
     ],
   },
   {

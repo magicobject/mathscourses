@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { openFresh } from './support/reload-fresh';
 
 // The Further Statistics "Cumulative distribution functions, medians and quartiles" page in a real browser: typed answers
 // are marked as the page promises (a right answer is right as a decimal or a fraction, including the algebraic answer in x
@@ -28,7 +29,7 @@ test.describe('the cumulative distribution functions page marks answers as it pr
 
   test('the right answer is marked right, as a decimal or a fraction', async ({ page }) => {
     await expect(await answer(page, F_VALUE, '0.512')).toHaveClass(/q-correct/);
-    await page.goto(PAGE_PATH);
+    await openFresh(page, PAGE_PATH);
     await expect(await answer(page, F_VALUE, '64/125')).toHaveClass(/q-correct/);
     await expect(await answer(page, QUARTILE, '0.823')).toHaveClass(/q-correct/);
   });
@@ -47,9 +48,9 @@ test.describe('the cumulative distribution functions page marks answers as it pr
 
   test('an algebraic answer in x is right in an equivalent form, and a slip gets its own message', async ({ page }) => {
     await expect(await answer(page, FORMULA, '(1/32)x^5')).toHaveClass(/q-correct/);
-    await page.goto(PAGE_PATH);
+    await openFresh(page, PAGE_PATH);
     await expect(await answer(page, FORMULA, '0.03125*x^5')).toHaveClass(/q-correct/);
-    await page.goto(PAGE_PATH);
+    await openFresh(page, PAGE_PATH);
     const slip = await answer(page, FORMULA, '5x^5/32');
     await expect(slip).not.toHaveClass(/q-correct/);
     await expect(slip.locator('.q-feedback')).toContainText('cancels');

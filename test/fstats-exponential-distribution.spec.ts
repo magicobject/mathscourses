@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { openFresh } from './support/reload-fresh';
 
 // The Further Statistics "exponential distribution" page in a real browser: typed answers are marked as the page
 // promises (a right answer is right as a decimal or a fraction, and a value from a named slip gets its own message),
@@ -27,7 +28,7 @@ test.describe('the exponential distribution page marks answers as it promises', 
 
   test('the right answer is marked right, as a decimal or a fraction', async ({ page }) => {
     await expect(await answer(page, PROBABILITY, '0.301')).toHaveClass(/q-correct/);
-    await page.goto(PAGE_PATH);
+    await openFresh(page, PAGE_PATH);
     await expect(await answer(page, MEAN, '6.25')).toHaveClass(/q-correct/);
     await expect(await answer(page, VARIANCE, '25/64')).toHaveClass(/q-correct/);
   });

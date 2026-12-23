@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { openFresh, reloadFresh } from './support/reload-fresh';
 
 // The Further Pure "Further complex loci and transformations" page in a real browser: typed answers are marked as the page promises (any equal
 // number, any accepted way of writing a fraction), the author's own message shows for a common slip, a multiple-choice option (picked
@@ -43,7 +44,7 @@ test.describe('the Further complex loci and transformations page marks answers a
     for (const typed of ['3/25', '6/50', '0.12']) {
       await answer(page, q, typed);
       await expect(q, typed).toHaveClass(/q-correct/);
-      await page.reload();
+      await reloadFresh(page);
     }
   });
 
@@ -56,7 +57,7 @@ test.describe('the Further complex loci and transformations page marks answers a
     for (const typed of ['0.375', '3/8']) {
       await answer(page, q, typed);
       await expect(q, typed).toHaveClass(/q-correct/);
-      await page.reload();
+      await reloadFresh(page);
     }
   });
 
@@ -203,7 +204,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     test.setTimeout(150_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       const q = page.locator(FRACTION_QUESTION);
       await answer(page, q, '3/5');
       expect(await violations(page), `${scheme}: wrong answer`).toEqual([]);
@@ -216,7 +217,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     test.setTimeout(150_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       const q = page.locator(CHOICE_QUESTION, { hasText: CHOICE_TEXT });
       for (const letter of ['A', 'B', 'C']) {
         await q.locator(`.mc button[data-letter="${letter}"]`).click();

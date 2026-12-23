@@ -3,6 +3,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { openFresh } from './support/reload-fresh';
 
 const HUB = '/courses/ks3/';
 const PLOTTER_UNIT = '/courses/ks3/y9-line-equations.html';
@@ -52,7 +53,7 @@ test('S1: the plotter still works and is axe-clean, light and dark, at 320 and 1
     await page.setViewportSize({ width, height: 800 });
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PLOTTER_UNIT);
+      await openFresh(page, PLOTTER_UNIT);
       const tool = page.locator('.manip[data-manip="graph-plotter"]').first();
       await tool.locator('.gp-input').first().fill('3');
       await expect(tool.locator('.gp-equation')).toContainText('3x');
@@ -238,7 +239,20 @@ test('C7: "Finished?" says how many of the questions finish the unit, and counts
   await expect(state).toHaveText(`0 of ${total} questions answered so far. ${total - optional} core questions finish the unit; the other ${optional} are optional.`);
 });
 
+test('C7: "Push it!" questions are optional, so only the rest finish the unit', async ({ page }) => {
+  await page.goto(NEGATIVES_UNIT);
+  const total = await page.locator('.q-live').count();
+  const extra = await page.locator('section[data-push] .q-live').count();
+  expect(extra).toBeGreaterThan(0);
+  await expect(page.locator('[data-ks3-finish-state]')).toHaveText(`0 of ${total} questions answered so far. ${total - extra} core questions finish the unit; the other ${extra} are optional.`);
+});
+
 test('C7: a unit with no optional questions says every question counts', async ({ page }) => {
+  // Every live unit has some optional questions now, so the page is served with all its questions marked core.
+  await page.route(`**${NEGATIVES_UNIT}`, async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({ response, body: (await response.text()).replace(/data-core="[^"]*"/, 'data-core="1-99"') });
+  });
   await page.goto(NEGATIVES_UNIT);
   const total = await page.locator('.q-live').count();
   await expect(page.locator('[data-ks3-finish-state]')).toHaveText(`0 of ${total} questions answered so far. Every question counts towards finishing the unit.`);
