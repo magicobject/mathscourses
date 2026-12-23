@@ -20,6 +20,8 @@ writeFileSync('node_modules/built', '');
 process.exit(${STUB_BUILD_EXIT});
 `;
 const SHARED_FILE = 'templates/page.html';
+/** No file list, as in a run by hand (only the Stop hook passes one, and it never queues). With no origin/main here, that counts as a shared change. */
+const BY_HAND = '';
 /** Far longer than a run that does not queue needs, on a loaded machine. */
 const TIMEOUT_MS = 60_000;
 /** A runner still going after this is stopped, so a test fails instead of hanging. */
@@ -96,7 +98,7 @@ test('a state that has already passed finishes while another run holds the lock'
 
 test('a real run queues, then runs and releases the lock', { timeout: TIMEOUT_MS }, () => withScratchCheckout(async ({ lockDir, start, hasBuilt }) => {
   assert.equal(tryTakeLock(lockDir), true);
-  const run = start(SHARED_FILE);
+  const run = start(BY_HAND);
   await run.queued();
   assert.equal(hasBuilt(), false, 'nothing runs while another run holds the lock');
   releaseLock(lockDir);
@@ -108,7 +110,7 @@ test('a real run queues, then runs and releases the lock', { timeout: TIMEOUT_MS
 
 test('a state that passes while the run is queued is not run again', { timeout: TIMEOUT_MS }, () => withScratchCheckout(async ({ root, lockDir, start, hasBuilt }) => {
   assert.equal(tryTakeLock(lockDir), true);
-  const run = start(SHARED_FILE);
+  const run = start(BY_HAND);
   await run.queued();
   recordPassForCurrentState(root);
   releaseLock(lockDir);
@@ -121,7 +123,7 @@ test('a state that passes while the run is queued is not run again', { timeout: 
 
 test('a tree that changes while the run is queued is tested, not taken as the state that passed', { timeout: TIMEOUT_MS }, () => withScratchCheckout(async ({ root, lockDir, start, hasBuilt }) => {
   assert.equal(tryTakeLock(lockDir), true);
-  const run = start(SHARED_FILE);
+  const run = start(BY_HAND);
   await run.queued();
   recordPassForCurrentState(root);
   writeFileSync(join(root, 'edited-while-waiting.txt'), 'new');
