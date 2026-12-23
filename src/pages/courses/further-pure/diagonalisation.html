@@ -676,7 +676,7 @@
       <p><b>Key idea (inverse and square root):</b> if {m:M=U D U^-1}, then</p>
       <ul>
         <li>{m:M^-1=U D^-1 U^-1}, where {m:D^-1} has the reciprocals {m:frac(1, lambda_1)} and {m:frac(1, lambda_2)} on its diagonal. This needs every eigenvalue to be non-zero, which is the same as {m:M} having an inverse.</li>
-        <li>{m:R=U (sqrt D) U^-1} satisfies {m:R^2=M}, where {m:sqrt D} has the square roots of the eigenvalues on its diagonal. This needs the eigenvalues to be positive (or zero). Choosing a minus sign on a root gives other square roots.</li>
+        <li>{m:R=U (sqrt(D)) U^-1} satisfies {m:R^2=M}, where {m:sqrt(D)} has the square roots of the eigenvalues on its diagonal. This needs the eigenvalues to be positive (or zero). Choosing a minus sign on a root gives other square roots.</li>
       </ul>
     </div>
     <div class="worked">
@@ -694,14 +694,14 @@
       <ol class="steps">
         <li>The trace is {m:13} and the determinant is {m:-14+50=36}, so {m:lambda^2-13 lambda+36=(lambda-4)(lambda-9)=0}: {m:lambda=4} or {m:lambda=9}.</li>
         <li>{m:M-4I=mat(-5, 5; -10, 10)} gives {m:x=y}: {m:col(1, 1)}. {m:M-9I=mat(-10, 5; -10, 5)} gives {m:y=2x}: {m:col(1, 2)}. So {m:U=mat(1, 1; 1, 2)}, {m:D=mat(4, 0; 0, 9)} and {m:U^-1=mat(2, -1; -1, 1)}.</li>
-        <li>Take the positive square roots, {m:sqrt 4=2} and {m:sqrt 9=3}: {m:U mat(2, 0; 0, 3)=mat(1, 1; 1, 2) mat(2, 0; 0, 3)=mat(2, 3; 2, 6)}.</li>
+        <li>Take the positive square roots, {m:sqrt(4)=2} and {m:sqrt(9)=3}: {m:U mat(2, 0; 0, 3)=mat(1, 1; 1, 2) mat(2, 0; 0, 3)=mat(2, 3; 2, 6)}.</li>
         <li>{m:R=mat(2, 3; 2, 6) mat(2, -1; -1, 1)=mat(4-3, -2+3; 4-6, -2+6)=mat(1, 1; -2, 4)}.</li>
         <li>Check: {m:R^2=mat(1, 1; -2, 4) mat(1, 1; -2, 4)=mat(1-2, 1+4; -2-8, -2+16)=mat(-1, 5; -10, 14)}. The other signs, such as {m:2} and {m:-3}, give three more square roots.</li>
       </ol>
     </div>
     <div class="key">
-      <p><b>Key idea (Cayley-Hamilton):</b> every square matrix satisfies its own {term:characteristic-equation|characteristic equation}. For a 2 by 2 matrix with a trace and determinant {m:det M}, the characteristic equation is {m:lambda^2-(trace) lambda+det M=0}, so</p>
-      <p>{m:M^2-(trace) M+(det M) I=0},</p>
+      <p><b>Key idea (Cayley-Hamilton):</b> every square matrix satisfies its own {term:characteristic-equation|characteristic equation}. For a 2 by 2 matrix with a trace and determinant {m:det M}, the characteristic equation is {m:lambda^2-("trace") lambda+det M=0}, so</p>
+      <p>{m:M^2-("trace") M+(det M) I=0},</p>
       <p>where the {m:0} on the right is the zero matrix. This lets you write {m:M^2}, {m:M^3} and {m:M^-1} using only {m:M} and {m:I}.</p>
     </div>
     <div class="worked">
@@ -760,13 +760,13 @@
       <div class="solution"><p>The eigenvalues of {m:M^-1} are {m:frac(1, 4)} and {m:frac(1, -2)=-frac(1, 2)}. The larger is {m:frac(1, 4)}.</p></div>
     </div>
     <div class="q" data-answers="-4, 4 | -12, 10" data-mode="matrix" data-rows="2" data-cols="2">
-      <p class="qtext">{m:M=U D U^-1}, where {m:U=mat(2, 1; 3, 2)}, {m:D=mat(4, 0; 0, 16)} and {m:U^-1=mat(2, -1; -3, 2)}. Find {m:R=U (sqrt D) U^-1}, taking the positive square roots. Type it in the grid.</p>
-      <ol class="ladder"><li>{m:sqrt D=mat(2, 0; 0, 4)}.</li><li>First work out {m:U (sqrt D)=mat(2, 1; 3, 2) mat(2, 0; 0, 4)}, then multiply by {m:U^-1}.</li></ol>
+      <p class="qtext">{m:M=U D U^-1}, where {m:U=mat(2, 1; 3, 2)}, {m:D=mat(4, 0; 0, 16)} and {m:U^-1=mat(2, -1; -3, 2)}. Find {m:R=U (sqrt(D)) U^-1}, taking the positive square roots. Type it in the grid.</p>
+      <ol class="ladder"><li>{m:sqrt(D)=mat(2, 0; 0, 4)}.</li><li>First work out {m:U (sqrt(D))=mat(2, 1; 3, 2) mat(2, 0; 0, 4)}, then multiply by {m:U^-1}.</li></ol>
       <ul class="wrong">
-        <li data-if="2, 0 | 0, 4">You gave {m:sqrt D=mat(2, 0; 0, 4)} only. The square root of the matrix is {m:U (sqrt D) U^-1}: you still have to multiply by {m:U} on the left and {m:U^-1} on the right.</li>
-        <li data-if="4, 4 | 6, 8">You stopped at {m:U (sqrt D)=mat(4, 4; 6, 8)}. You still have to multiply by {m:U^-1} on the right: {m:mat(4, 4; 6, 8) mat(2, -1; -3, 2)=mat(-4, 4; -12, 10)}.</li>
+        <li data-if="2, 0 | 0, 4">You gave {m:sqrt(D)=mat(2, 0; 0, 4)} only. The square root of the matrix is {m:U (sqrt(D)) U^-1}: you still have to multiply by {m:U} on the left and {m:U^-1} on the right.</li>
+        <li data-if="4, 4 | 6, 8">You stopped at {m:U (sqrt(D))=mat(4, 4; 6, 8)}. You still have to multiply by {m:U^-1} on the right: {m:mat(4, 4; 6, 8) mat(2, -1; -3, 2)=mat(-4, 4; -12, 10)}.</li>
       </ul>
-      <div class="solution"><p>{m:U (sqrt D)=mat(2, 1; 3, 2) mat(2, 0; 0, 4)=mat(4, 4; 6, 8)}, and {m:mat(4, 4; 6, 8) mat(2, -1; -3, 2)=mat(8-12, -4+8; 12-24, -6+16)=mat(-4, 4; -12, 10)}. Check: {m:R^2=mat(-4, 4; -12, 10) mat(-4, 4; -12, 10)=mat(16-48, -16+40; 48-120, -48+100)=mat(-32, 24; -72, 52)}, whose trace {m:20} is {m:4+16}.</p></div>
+      <div class="solution"><p>{m:U (sqrt(D))=mat(2, 1; 3, 2) mat(2, 0; 0, 4)=mat(4, 4; 6, 8)}, and {m:mat(4, 4; 6, 8) mat(2, -1; -3, 2)=mat(8-12, -4+8; 12-24, -6+16)=mat(-4, 4; -12, 10)}. Check: {m:R^2=mat(-4, 4; -12, 10) mat(-4, 4; -12, 10)=mat(16-48, -16+40; 48-120, -48+100)=mat(-32, 24; -72, 52)}, whose trace {m:20} is {m:4+16}.</p></div>
     </div>
     <div class="q" data-answers="21" data-mode="value">
       <p class="qtext">A 2 by 2 matrix {m:M} satisfies {m:M^2=5M-4I}. Then {m:M^3=cM-20I}. Find {m:c}. Type only the number.</p>
@@ -1234,7 +1234,7 @@
       <li><b>Why the middle cancels in a power.</b> In {m:M M=(U D U^-1)(U D U^-1)} the {m:U^-1} meets the {m:U}, and {m:U^-1 U=I}. Only {m:D} is left in the middle. The picture is: change to the eigenvector axes, stretch along each axis, change back. Doing that {m:n} times changes axes once at each end and stretches {m:n} times in between.</li>
       <li><b>Why the larger eigenvalue wins for large {m:n}.</b> {m:M^n} is a sum of one matrix for each eigenvalue, multiplied by that eigenvalue to the power {m:n}. The term with the biggest size ends up far larger than the rest, so {m:M^n} lines up with its eigenvector. When that size is 1 and the rest are below 1, the powers settle to a limit.</li>
       <li><b>Why induction proves the formula.</b> The base case checks {m:n=1}. The step shows that each case makes the next one true, since {m:M^(k+1)=M^k M}. That chain covers every positive whole number, and it needs no diagonalisation, so it also works for a shear.</li>
-      <li><b>Why Cayley-Hamilton holds when M is diagonalisable.</b> Put {m:M=U D U^-1} into {m:M^2-(trace) M+(det M) I}. The result is {m:U} times {m:(D^2-(trace) D+(det M) I)} times {m:U^-1}, and each diagonal entry of the middle matrix is {m:lambda^2-(trace) lambda+det M}, which is zero because each eigenvalue solves the characteristic equation.</li>
+      <li><b>Why Cayley-Hamilton holds when M is diagonalisable.</b> Put {m:M=U D U^-1} into {m:M^2-("trace") M+(det M) I}. The result is {m:U} times {m:(D^2-("trace") D+(det M) I)} times {m:U^-1}, and each diagonal entry of the middle matrix is {m:lambda^2-("trace") lambda+det M}, which is zero because each eigenvalue solves the characteristic equation.</li>
       <li><b>Why symmetric matrices have right-angled eigenvectors.</b> Taking the {term:scalar-product|scalar product} of {m:S v_1} with {m:v_2} two ways, one using {m:S v_1=lambda_1 v_1} and one moving {m:S} across to {m:v_2}, gives {m:(lambda_1-lambda_2) v_1^T v_2=0}. With different eigenvalues, the scalar product must be zero.</li>
     </ul>
     <h2>Common traps</h2>
