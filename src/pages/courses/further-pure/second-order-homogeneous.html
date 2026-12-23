@@ -1444,6 +1444,31 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">The function {m:y=0} always satisfies {m:frac(d^2y, dx^2)+k y=0} with {m:y=0} at {m:x=0} and {m:y=0} at {m:x=pi}. For how many real values of {m:k}, with {m:k<=50}, is there another solution as well? Type only the number.</p>
+      <ol class="ladder"><li>There are three cases: {m:k} negative, zero and positive. Write the general solution for each one, then use the two conditions.</li><li>For {m:k>0}, let {m:k=q^2} with {m:q>0}. The condition at 0 leaves {m:y=B sin(q x)}. What does the condition at {m:pi} say about {m:q}?</li></ol>
+      <ul class="wrong">
+        <li data-if="8">You included {m:k=0}, which gives 8. But then {m:y=A+B x}, and a straight line that is 0 at both ends is 0 everywhere.</li>
+        <li data-if="50">You counted every whole number from 1 to 50. It is {m:q} that must be a whole number, and {m:k=q^2}.</li>
+        <li data-if="14">You counted the negative values of {m:q} as well, which gives 14. {m:q=-3} and {m:q=3} give the same {m:k=9}.</li>
+      </ul>
+      <div class="solution"><p>If {m:k<0}, let {m:k=-q^2} with {m:q>0}. Then {m:y=A e^(q x)+B e^(-q x)}. The condition at 0 gives {m:B=-A}, and the condition at {m:pi} gives {m:A(e^(q pi)-e^(-q pi))=0}. The bracket is not 0, so {m:A=0} and {m:y=0}.</p><p>If {m:k=0}, then {m:y=A+B x}, and the conditions give {m:A=0} and {m:B=0}.</p><p>If {m:k=q^2} with {m:q>0}, then {m:y=A cos(q x)+B sin(q x)}. The condition at 0 gives {m:A=0}. The condition at {m:pi} gives {m:B sin(q pi)=0}. For {m:B} not to be 0, {m:sin(q pi)=0}, so {m:q} is a whole number.</p><p>So {m:k} is a square: 1, 4, 9, 16, 25, 36 or 49, which is 7 values up to 50. All other cases have been ruled out. This is why a string fixed at both ends plays only certain notes.</p></div>
+    </div>
+    <div class="q" data-answers="-3" data-mode="value">
+      <p class="qtext">The method also works for third-order equations with constant coefficients: the auxiliary equation is then a cubic. One such equation, with 0 on the right-hand side and with 1 as the coefficient of the third derivative, has both {m:y=x e^(2x)} and {m:y=e^(-x)} as solutions. Find the coefficient of {m:frac(d^2y, dx^2)}. Type only the number.</p>
+      <ol class="ladder"><li>What does the {m:x} in {m:x e^(2x)} tell you about the root 2?</li><li>Write the cubic as a product of three brackets, one for each root, counting a repeated root twice. Then expand.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1">You used the root 2 only once, which gives -1. Then the equation would be of second order, {m:m^2-m-2=0}, and {m:x e^(2x)} would not be a solution.</li>
+        <li data-if="3">You added the roots, {m:2+2-1=3}. In the expanded cubic the coefficient of {m:m^2} is minus the sum of the roots.</li>
+      </ul>
+      <div class="solution"><p>{m:x e^(2x)} is a solution only when 2 is a repeated root. {m:e^(-x)} needs the root {m:-1}. That is three roots, counting 2 twice, so a second-order equation could not do it.</p><p>The auxiliary equation is {m:(m-2)^2(m+1)=0}. Expand: {m:(m^2-4m+4)(m+1)} is {m:m^3-3m^2+4}.</p><p>So the coefficient of {m:frac(d^2y, dx^2)} is {m:-3}. The coefficient of {m:frac(dy, dx)} is 0 and the coefficient of {m:y} is 4. A cubic with leading coefficient 1 is fixed by its three roots, so there is no other equation of this kind.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

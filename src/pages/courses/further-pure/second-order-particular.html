@@ -1458,6 +1458,35 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="-ln(x);-ln x;-lnx;ln(1/x)" data-mode="exact">
+      <p class="qtext">The equation {m:frac(d^2y, dx^2)+2 frac(dy, dx)+y=frac(e^(-x), x^2)}, for {m:x>0}, has the general solution {m:y=e^(-x)(A+B x+f(x))}. None of the usual trials finds {m:f(x)}. Find {m:f(x)}. Type it like <span class="typed">3cos(x)</span>.</p>
+      <ol class="ladder"><li>Multiply the whole equation by {m:e^x}. What does the right-hand side become?</li><li>Work out the second derivative of {m:e^x y} with the product rule, and compare it with the new left-hand side.</li></ol>
+      <ul class="wrong">
+        <li data-if="ln(x);ln x;lnx">Integrating {m:frac(1, x^2)} gives {m:-frac(1, x)}. Integrate that once more, and keep the minus sign.</li>
+        <li data-if="-1/x">You have integrated {m:frac(1, x^2)} once. The left side is a second derivative, so integrate again.</li>
+        <li data-if="1/x^2">That is the second derivative of {m:e^x y}. Integrate it twice.</li>
+      </ul>
+      <div class="solution"><p>The product rule, used twice, gives {m:frac(d^2, dx^2)(e^x y)=e^x(frac(d^2y, dx^2)+2 frac(dy, dx)+y)}. So multiplying the equation by {m:e^x} turns it into {m:frac(d^2, dx^2)(e^x y)=frac(1, x^2)}.</p>
+        <p>Integrate once: {m:frac(d, dx)(e^x y)=-frac(1, x)+B}. Integrate again, with {m:x>0}: {m:e^x y=-ln(x)+B x+A}.</p>
+        <p>So {m:y=e^(-x)(A+B x-ln(x))} and {m:f(x)=-ln(x)}. This is the idea of an integrating factor, one order up. It gives the two constants and the particular integral together.</p></div>
+    </div>
+    <div class="q" data-answers="2x-3;-3+2x" data-mode="exact">
+      <p class="qtext">The functions {m:x}, {m:x+e^x} and {m:x+e^(2x)} are all solutions of {m:frac(d^2y, dx^2)+b frac(dy, dx)+c y=f(x)}, where {m:b} and {m:c} are numbers. Find {m:f(x)}. Type it like <span class="typed">5x+1</span>.</p>
+      <ol class="ladder"><li>Subtract one solution from another. Which equation does the difference satisfy?</li><li>{m:e^x} and {m:e^(2x)} satisfy the equation with 0 on the right. So you know both roots of the auxiliary equation.</li></ol>
+      <ul class="wrong">
+        <li data-if="2x+3">The roots 1 and 2 give {m:m^2-3m+2=0}, so {m:b=-3}. Check its sign.</li>
+        <li data-if="-3x+2">You have swapped {m:b} and {m:c}. {m:b} multiplies {m:frac(dy, dx)=1}, and {m:c} multiplies {m:y=x}.</li>
+      </ul>
+      <div class="solution"><p>The difference of two solutions satisfies the equation with 0 on the right. So {m:e^x} and {m:e^(2x)} both do. The roots of the auxiliary equation are 1 and 2: {m:(m-1)(m-2)=m^2-3m+2}. So {m:b=-3} and {m:c=2}.</p>
+        <p>Now put the solution {m:y=x} into the left side. {m:frac(d^2y, dx^2)=0} and {m:frac(dy, dx)=1}, so {m:f(x)=0-3+2x=2x-3}.</p>
+        <p>No other equation of this form has these three solutions, because each step had only one possible result. Three solutions were enough to fix the whole equation.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

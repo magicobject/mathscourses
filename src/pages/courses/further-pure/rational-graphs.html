@@ -1412,6 +1412,42 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="6 or -6" data-mode="value">
+      <p class="qtext">The curve {m:y=frac(a x+b, x^2+1)} has range exactly {m:-1<=y<=9}. Find every possible value of {m:a}. Type your answers like <span class="typed">-4 or 7</span>.</p>
+      <ol class="ladder"><li>Put {m:y=k} and make a quadratic in {m:x}. When does it have real roots?</li><li>The condition is a quadratic inequality in {m:k}, and you already know its solution. So you know the two roots of that quadratic. Use their sum and their product.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That value works, but the condition gives you {m:a^2}. What else has the same square?</li>
+        <li data-if="-6">That value works, but the condition gives you {m:a^2}. What else has the same square?</li>
+        <li data-if="3 or -3">The product of the roots is {m:-frac(a^2, 4)}, not {m:-a^2}. So {m:a^2=36}.</li>
+      </ul>
+      <div class="solution">
+        <p>Put {m:y=k}: {m:k(x^2+1)=a x+b}, so {m:kx^2-ax+(k-b)=0}.</p>
+        <p>For real {m:x} the discriminant is not negative: {m:a^2-4k(k-b)>=0}, which is {m:4k^2-4bk-a^2<=0}. (When {m:k=0} this always holds. The curve does reach 0, at {m:x=-frac(b, a)}, because {m:a} is not 0.)</p>
+        <p>The range says that the solution is {m:-1<=k<=9}. So {m:4k^2-4bk-a^2=0} has the roots {m:-1} and 9. Their sum is {m:b=8}. Their product is {m:-frac(a^2, 4)=-9}, so {m:a^2=36}.</p>
+        <p>So {m:a} is 6 or -6, and nothing else, with {m:b=8} both times. The two curves are reflections of each other in the y-axis, which is why they have the same range.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">On a curve, {m:y} is a cubic in {m:x} divided by a quadratic in {m:x}. The curve is not a straight line, and it has a sloping asymptote. What is the greatest number of times that the curve can cross this asymptote? Type only the number.</p>
+      <ol class="ladder"><li>Divide the cubic by the quadratic. Which part of the answer is the asymptote, and what is left over?</li><li>The curve meets the asymptote where the left-over fraction is 0. The remainder on division by a quadratic has a limited degree.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">The answer is more than 0. Try {m:y=x+frac(x, x^2+1)}, near {m:x=0}.</li>
+        <li data-if="2">2 is the degree of the denominator. The curve meets the asymptote where the numerator of the left-over fraction is 0, and that has a lower degree.</li>
+        <li data-if="3">3 is the degree of the cubic, which tells you about the x-axis. Look at the remainder after you divide.</li>
+      </ul>
+      <div class="solution">
+        <p>Divide: {m:y} is {m:mx+c} plus a remainder over the quadratic. The remainder has a lower degree than the quadratic, so it is {m:px+q}. The asymptote is {m:y=mx+c}, because the last fraction tends to 0.</p>
+        <p>The curve meets the asymptote where {m:px+q=0}. The remainder is not 0 everywhere, because the curve is not a straight line. So this equation has at most one solution.</p>
+        <p>One crossing can happen: {m:y=x+frac(x, x^2+1)} has the asymptote {m:y=x}, and crosses it at {m:x=0}. So the greatest number is 1.</p>
+        <p>If the denominator is linear, the remainder is a number that is not 0, so the curve never meets its sloping asymptote. The remainder decides, not a rule of thumb.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

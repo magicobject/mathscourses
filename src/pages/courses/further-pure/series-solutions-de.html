@@ -1383,6 +1383,42 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="16/7;2.286;2.2857" data-mode="value">
+      <p class="qtext">{m:frac(dy, dx)+frac(y, x)=x^2y^2} for {m:x>0}, and {m:y=2} when {m:x=1}. A substitution {m:z=y^n} makes the equation linear, but you are not told {m:n}. Find the value of {m:y} when {m:x=frac(1, 2)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>The {m:y^2} on the right is the trouble. Divide the whole equation by it. Which power of {m:y} is now multiplied by {m:frac(1, x)}?</li><li>Take {m:z=y^(-1)}, so {m:frac(dz, dx)=-y^(-2)frac(dy, dx)}. You get a linear equation for {m:z}.</li></ol>
+      <ul class="wrong">
+        <li data-if="16">Check the sign on the right-hand side. {m:frac(dz, dx)} has a minus sign, so the equation is {m:frac(dz, dx)-frac(z, x)=-x^2}.</li>
+        <li data-if="7/16;0.4375">That is {m:z}, not {m:y}. Turn it over at the end.</li>
+      </ul>
+      <div class="solution">
+        <p>Divide by {m:y^2}: {m:y^(-2)frac(dy, dx)+frac(1, x)y^(-1)=x^2}. This suggests {m:z=y^(-1)}, with {m:frac(dz, dx)=-y^(-2)frac(dy, dx)}. So {m:n=-1}.</p>
+        <p>Then {m:frac(dz, dx)-frac(z, x)=-x^2}. The integrating factor is {m:frac(1, x)}, so {m:frac(d, dx)(frac(z, x))=-x} and {m:frac(z, x)=c-frac(x^2, 2)}.</p>
+        <p>{m:y=2} gives {m:z=frac(1, 2)} when {m:x=1}, so {m:c=1} and {m:z=x-frac(x^3, 2)}.</p>
+        <p>At {m:x=frac(1, 2)}, {m:z=frac(1, 2)-frac(1, 16)=frac(7, 16)}, so {m:y=frac(16, 7)}, typed 16/7.</p>
+        <p>Dividing by {m:y^2} loses the solution {m:y=0}. It is not the one here, because {m:y=2} at the start.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="10" data-mode="value">
+      <p class="qtext">Most series solutions go on for ever. For some whole numbers {m:k}, the equation {m:y''-2x y'+k y=0} has a solution that is a polynomial (and not 0 everywhere). How many of the whole numbers from 1 to 20 do this? Type only the number.</p>
+      <ol class="ladder"><li>Put {m:y=sum(n=0, infinity) c_n x^n} into the equation and compare the coefficients of {m:x^n}. You get {m:c_(n+2)} from {m:c_n}.</li><li>The series stops when some {m:c_(n+2)} is 0 although {m:c_n} is not. When can that happen?</li></ol>
+      <ul class="wrong">
+        <li data-if="5">You used only the series of even powers. The series of odd powers can stop too.</li>
+        <li data-if="11">{m:k=0} works too, but it is not between 1 and 20.</li>
+        <li data-if="20">Look at the rule for {m:c_(n+2)}. The numerator is {m:2n-k}, not {m:n-k}. When is it 0 for some whole number {m:n}?</li>
+      </ul>
+      <div class="solution">
+        <p>The coefficient of {m:x^n} gives {m:(n+2)(n+1)c_(n+2)-2n c_n+k c_n=0}, so {m:c_(n+2)=frac((2n-k)c_n, (n+2)(n+1))}.</p>
+        <p>If {m:k=2n} for some whole number {m:n}, then {m:c_(n+2)=0}, and so is every later coefficient in that chain. Start only that chain (the even powers or the odd powers), and the solution is a polynomial of degree {m:n}.</p>
+        <p>If {m:k} is odd, {m:2n-k} is never 0. Then no chain that starts can stop, so there is no polynomial solution.</p>
+        <p>So {m:k} must be even: 2, 4, 6 and so on up to 20. That is 10 values. For example, {m:k=6} gives {m:n=3}: {m:c_3=frac(2-6, 6)c_1=-frac(2, 3)c_1}, and {m:y=x-frac(2, 3)x^3} is a solution.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

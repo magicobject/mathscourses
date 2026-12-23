@@ -1284,6 +1284,32 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="125/3" data-mode="value">
+      <p class="qtext">A regular tetrahedron has six edges, all of length {m:5sqrt(2)}. Find its volume without using any angles. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Choosing coordinates well removes the square roots. What is the diagonal of a square with side 5?</li><li>Take a cube with side 5. Can you pick four of its eight corners so that every two of them are at opposite ends of a diagonal of a face?</li></ol>
+      <ul class="wrong">
+        <li data-if="125">That is the volume of the cube, 125. The tetrahedron fills only part of it.</li>
+        <li data-if="250">You left out the {m:frac(1, 6)}. The size of the scalar triple product is 250, which is the volume of the parallelepiped.</li>
+        <li data-if="250/3">You used {m:frac(1, 3)}, which gives {m:frac(250, 3)}. The floor of a tetrahedron is half of a parallelogram, so the fraction is {m:frac(1, 6)}.</li>
+      </ul>
+      <div class="solution"><p>A square with side 5 has a diagonal of length {m:sqrt(25+25)=5sqrt(2)}. So take a cube with side 5 and use the corners {m:(0, 0, 0)}, {m:(5, 5, 0)}, {m:(5, 0, 5)} and {m:(0, 5, 5)}. Every two of them are at opposite ends of a diagonal of a face, so all six edges are {m:5sqrt(2)}.</p><p>The edges from the origin are {m:a=col(5, 5, 0)}, {m:b=col(5, 0, 5)} and {m:c=col(0, 5, 5)}. Then {m:b*c=col(-25, -25, 25)} and {m:a"."(b*c)=-250}, from {m:-125-125+0}.</p><p>The volume is {m:frac(1, 6)*250=frac(125, 3)}, which is one third of the cube. A tetrahedron with edges 1 would have needed square roots from the start, but in the cube they never appear.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Three corners of a tetrahedron are {m:(6, 4, 0)}, {m:(7, 4, 0)} and {m:(6, 5, 0)}. The fourth has height {m:h}, a whole number that can be as big as you like. For which fourth corner are the four corners always the only points of the tetrahedron, inside or on its surface, with three whole-number coordinates?</p>
+      <ul class="options">
+        <li data-correct>{m:(7, 5, h)}</li>
+        <li data-why="The edge from (6, 4, 0) goes straight up to this corner, so when h is 2 or more it passes through (6, 4, 1), which has whole-number coordinates.">{m:(6, 4, h)}</li>
+        <li data-why="The edge from (7, 4, 0) goes straight up to this corner, so when h is 2 or more it passes through (7, 4, 1), which has whole-number coordinates.">{m:(7, 4, h)}</li>
+      </ul>
+      <ol class="ladder"><li>Look for whole-number points on the edges first.</li><li>Then cut the tetrahedron at a height between 0 and {m:h}. The cut is a triangle. Where are its corners, seen from above?</li></ol>
+      <div class="solution"><p>With {m:(6, 4, h)} or {m:(7, 4, h)} one edge is vertical, and it passes through a whole-number point at height 1 when {m:h} is 2 or more.</p><p>With {m:(7, 5, h)}, cut at a fraction {m:p} of the way up, with {m:0<p<1}. Seen from above, the three corners of the cut have moved a fraction {m:p} of the way towards {m:(7, 5)}: they are at {m:(6+p, 4+p)}, {m:(7, 4+p)} and {m:(6+p, 5)}.</p><p>In this triangle the first coordinate is more than 6 and at most 7, and the second is more than 4 and at most 5. So a whole-number point would have to be {m:(7, 5)}, where the coordinates add up to 12. But each corner of the triangle has coordinates that add up to at most {m:11+p}, which is less than 12, so no point of the triangle reaches 12. So there is none at any height between 0 and {m:h}. At height 0 the floor has only its three corners, and at height {m:h} there is only the fourth corner.</p><p>The volume is {m:frac(h, 6)}, as big as you like. For shapes on a flat grid, counting the grid points inside and on the edge gives the area. In three dimensions no count like that can give the volume.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

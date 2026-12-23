@@ -1389,6 +1389,31 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="55/111" data-mode="value">
+      <p class="qtext">Work out {m:sum(r=1, 10) frac(r, r^4+r^2+1)} exactly, without adding ten fractions. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>The denominator has no linear factors, but it does have two quadratic ones. Write it as {m:(r^2+1)^2-r^2}.</li><li>The factors are {m:r^2-r+1} and {m:r^2+r+1}. What do you get when you put {m:r+1} in place of {m:r} in the first one?</li></ol>
+      <ul class="wrong">
+        <li data-if="110/111">You left out a factor of {m:frac(1, 2)}. The difference of the two fractions has numerator {m:2r}, not {m:r}.</li>
+        <li data-if="45/91">You stopped at {m:r=9}. The last denominator comes from {m:r=10}: {m:100+10+1=111}.</li>
+      </ul>
+      <div class="solution"><p>Use the difference of two squares: {m:r^4+r^2+1} is {m:(r^2+1)^2-r^2}, which is {m:(r^2-r+1)(r^2+r+1)}.</p><p>Now {m:frac(1, r^2-r+1)-frac(1, r^2+r+1)} is {m:frac(2r, r^4+r^2+1)}. So each term of the sum is half of this difference.</p><p>Let {m:f(r)=r^2-r+1}. Then {m:f(r+1)=(r+1)^2-(r+1)+1}, which is {m:r^2+r+1}. So the second fraction of one term is the first fraction of the next, and everything between the ends cancels.</p><p>What is left is {m:frac(1, 2)(frac(1, 1)-frac(1, 111))=frac(1, 2)*frac(110, 111)=frac(55, 111)}.</p></div>
+    </div>
+    <div class="q" data-answers="51/100" data-mode="value">
+      <p class="qtext">This time the terms are multiplied, not added. The factors are {m:1-frac(1, r^2)} for every whole number {m:r} from 2 to 50. Find their product exactly. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>In a sum, a term cancels when it is taken away again. In a product, what makes a number cancel?</li><li>{m:1-frac(1, r^2)=frac((r-1)(r+1), r^2)}. Split this into two fractions, and follow each kind of fraction along the product on its own.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/50">That is the product of the fractions {m:frac(r-1, r)} only. Multiply by the product of the fractions {m:frac(r+1, r)} as well.</li>
+        <li data-if="51/2">That is the product of the fractions {m:frac(r+1, r)} only. Multiply by the product of the fractions {m:frac(r-1, r)} as well.</li>
+        <li data-if="1/2">That is what the product gets close to when there are more and more factors. With the last factor at {m:r=50} it is a little more than this.</li>
+      </ul>
+      <div class="solution"><p>Each factor is {m:frac(r^2-1, r^2)=frac(r-1, r)*frac(r+1, r)}.</p><p>The fractions {m:frac(r-1, r)} start {m:frac(1, 2)*frac(2, 3)*frac(3, 4)}. Each denominator cancels with the next numerator, so up to {m:r=50} the product is {m:frac(1, 50)}.</p><p>The fractions {m:frac(r+1, r)} start {m:frac(3, 2)*frac(4, 3)*frac(5, 4)}. Each numerator cancels with the next denominator, so up to {m:r=50} the product is {m:frac(51, 2)}.</p><p>Together they give {m:frac(1, 50)*frac(51, 2)=frac(51, 100)}.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

@@ -1234,6 +1234,35 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="-1" data-mode="value">
+      <p class="qtext">{m:a=col(1, 2, -1)}. There is a vector {m:x} for which {m:a*x=col(3, k, 1)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>You do not need to find {m:x}. What is always true about the direction of {m:a*x}?</li><li>{m:a*x} is perpendicular to {m:a}. Use a scalar product.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2">You used {m:3+2k+1=0}. The last product is {m:(-1)(1)=-1}.</li>
+        <li data-if="1">The equation is {m:3+2k-1=0}, so {m:2k=-2}. Check the sign.</li>
+      </ul>
+      <div class="solution"><p>{m:a*x} is perpendicular to {m:a}, whatever {m:x} is. So the scalar product of {m:col(1, 2, -1)} and {m:col(3, k, 1)} is 0: {m:3+2k-1=0}. This gives {m:k=-1}.</p>
+        <p>There is such an {m:x}. Look for one with top entry 0, {m:x=col(0, p, q)}. Then {m:a*x=col(2q+p, -q, p)}, so {m:q=1} and {m:p=1}, and the top entry is {m:2+1=3} as needed.</p>
+        <p>It is not the only one. Adding any multiple of {m:a} to {m:x} leaves {m:a*x} the same, because {m:a*a=0}. So undoing a vector product gives a whole line of answers, or none at all.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The vector {m:a} is not the zero vector, and {m:a*b=a*c}. Which statement must be true?</p>
+      <ul class="options">
+        <li data-why="Try a = i, b = j and c = i + j. Then a &times; b and a &times; c are both k, but b and c are different. You cannot cancel a vector product.">The vectors {m:b} and {m:c} are equal</li>
+        <li data-why="Try a = i, b = j and c = i + j. Then a &times; b and a &times; c are both k, but b has length 1 and c has length root 2.">The vectors {m:b} and {m:c} have the same length</li>
+        <li data-correct>The vector {m:b-c} is a multiple of {m:a}</li>
+      </ul>
+      <ol class="ladder"><li>Move everything to one side, and take out the common factor {m:a}.</li><li>If {m:a*(b-c)=0} and {m:a} is not zero, what can {m:b-c} be?</li></ol>
+      <div class="solution"><p>{m:a*b-a*c=0}, so {m:a*(b-c)=0}. A vector product is zero only when the two vectors are parallel or one of them is zero. Here {m:a} is not zero.</p>
+        <p>So this must be true. The vector {m:b-c} is a multiple of {m:a}. The multiple can be 0, and that is the one case where {m:b=c}.</p>
+        <p>With ordinary numbers you can cancel a factor that is not 0. Here you cannot. {m:a*b} keeps only the part of {m:b} that is perpendicular to {m:a}, so it cannot tell you about the part along {m:a}.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

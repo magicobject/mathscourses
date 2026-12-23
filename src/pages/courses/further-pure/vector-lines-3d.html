@@ -1342,6 +1342,31 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="2 | 1 | 2" data-mode="matrix" data-rows="3" data-cols="1">
+      <p class="qtext">The line {m:l_1} is {m:r=col(1, 0, 1)+lambda col(0, 1, 0)} and the line {m:l_2} is {m:r=col(0, 1, 2)+mu col(1, 0, 0)}. They are skew. A third line goes through the origin and meets both of them. Find the point where it meets {m:l_2}. Type its position vector in the grid.</p>
+      <ol class="ladder"><li>Write a general point of each line. What must be true of their position vectors if the two points are in line with the origin?</li><li>The points are {m:(1, lambda, 1)} and {m:(mu, 1, 2)}. One position vector is a multiple of the other. The z-components tell you which multiple.</li></ol>
+      <ul class="wrong">
+        <li data-if="1 | 1/2 | 1">That is the point where the third line meets {m:l_1}. The point on {m:l_2} is twice as far from the origin.</li>
+        <li data-if="1 | 1 | 2">That is the point of {m:l_2} with {m:mu=1}, but the point of {m:l_1} would then need to be {m:(frac(1, 2), frac(1, 2), 1)}, and every point of {m:l_1} has x-component 1.</li>
+      </ul>
+      <div class="solution"><p>A line through the origin contains the multiples of one vector. So the point {m:(mu, 1, 2)} on {m:l_2} is a multiple of the point {m:(1, lambda, 1)} on {m:l_1}.</p><p>The z-components are 2 and 1, so the multiple is 2. The x-components give {m:mu=2}, and the y-components give {m:1=2lambda}, so {m:lambda=frac(1, 2)}.</p><p>The points are {m:(1, frac(1, 2), 1)} on {m:l_1} and {m:(2, 1, 2)} on {m:l_2}, both on the line {m:r=t col(2, 1, 2)}. Each step had one possible value, so this is the only line that works.</p></div>
+    </div>
+    <div class="q" data-answers="1.35" data-mode="value">
+      <p class="qtext">Two drones fly in straight lines. After {m:t} seconds the first is at {m:col(0, 1, 0)+t col(2, 1, 1)} and the second is at {m:col(3, 3, 3)+t col(1, 0, -1)}, in metres. Find the least distance between the drones, in metres to 3 significant figures. Type only the number.</p>
+      <ol class="ladder"><li>Both drones use the same {m:t}, because it is the time. Find the vector from one drone to the other at time {m:t}.</li><li>The components of that vector are {m:t-3}, {m:t-2} and {m:2t-3}. Find the squared distance, then complete the square or differentiate.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">The two paths do cross, at {m:(4, 3, 2)}. But the first drone is there after 2 seconds and the second after 1 second, so they never meet.</li>
+        <li data-if="1.41">That is the distance at {m:t=2}, when the first drone reaches the crossing point. A little earlier than that, the drones are closer.</li>
+        <li data-if="1.83">That is the least value of the squared distance. Take the square root.</li>
+      </ul>
+      <div class="solution"><p>At time {m:t} the vector from the second drone to the first is {m:col(t-3, t-2, 2t-3)}. The squared distance is {m:(t-3)^2+(t-2)^2+(2t-3)^2}, which expands to {m:6t^2-22t+22}.</p><p>Its derivative {m:12t-22} is 0 at {m:t=frac(11, 6)}. The squared distance there is {m:22-frac(121, 6)=frac(11, 6)}, so the least distance is {m:sqrt(frac(11, 6))}, which is 1.35 metres to 3 significant figures.</p><p>The paths, as lines, do meet: {m:lambda=2} on the first and {m:mu=1} on the second both give {m:(4, 3, 2)}. That is why the two lines need different letters when you ask whether they meet. Here one letter {m:t} is right, because the question is about the same moment.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

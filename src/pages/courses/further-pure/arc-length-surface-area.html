@@ -1353,6 +1353,31 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="1/4;0.25" data-mode="value">
+      <p class="qtext">Someone who writes exam questions wants a curve whose length can be found exactly. They choose {m:frac(dy, dx)=x^3-frac(c, x^3)} for {m:x>0}. For which value of {m:c} is {m:1+(frac(dy, dx))^2} equal to {m:(x^3+frac(c, x^3))^2} for every {m:x>0}? Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Expand {m:(x^3-frac(c, x^3))^2}. The middle term has no {m:x} in it.</li><li>Adding 1 has to turn the middle term {m:-2c} into {m:+2c}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/2">With {m:c=frac(1, 2)} the middle term is {m:-1}, and adding 1 removes it. You need the middle term to change sign, not to disappear.</li>
+        <li data-if="1">With {m:c=1} the middle term is {m:-2}, and adding 1 makes it {m:-1}. It needs to be {m:+2}.</li>
+        <li data-if="-1/4">The size is right, but this makes the middle term of the square {m:+frac(1, 2)}, and adding 1 makes it {m:frac(3, 2)}, not {m:-frac(1, 2)}.</li>
+      </ul>
+      <div class="solution"><p>{m:(x^3-frac(c, x^3))^2=x^6-2c+frac(c^2, x^6)}. Add 1 and the middle term is {m:1-2c}.</p><p>{m:(x^3+frac(c, x^3))^2=x^6+2c+frac(c^2, x^6)}. The two match when {m:1-2c=2c}, so {m:c=frac(1, 4)}, and that is the only value.</p><p>This is how such questions are made. Take any positive {m:g(x)} and let {m:frac(dy, dx)=g(x)-frac(1, 4g(x))}. The product of the two parts is {m:frac(1, 4)}, so adding 1 turns the minus into a plus, and the square root disappears. Now you can invent your own.</p></div>
+    </div>
+    <div class="q" data-answers="9/8;1.125" data-mode="value">
+      <p class="qtext">A smooth curve starts at {m:(0, frac(5, 4))} and climbs as {m:x} increases. For every {m:b>0}, the area under it from {m:x=0} to {m:x=b} is the same number as its length from {m:x=0} to {m:x=b}. Find the area under it from {m:x=0} to {m:x=ln 2}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>If two integrals from 0 to {m:b} are equal for every {m:b}, their integrands are equal. Write down that equation.</li><li>{m:y=sqrt(1+(frac(dy, dx))^2)}, so {m:frac(dy, dx)=sqrt(y^2-1)}. Separate the variables. Which function has this derivative?</li></ol>
+      <ul class="wrong">
+        <li data-if="3/4">You used {m:y=cosh(x)}, which gives {m:sinh(ln 2)=frac(3, 4)}. That curve starts at 1, not {m:frac(5, 4)}, so you need a constant inside the bracket.</li>
+        <li data-if="15/8">That is {m:sinh(2 ln 2)}, the value at the upper limit. Take away the value at {m:x=0}, which is {m:sinh(ln 2)=frac(3, 4)}.</li>
+      </ul>
+      <div class="solution"><p>The integrands must be equal at every point: {m:y=sqrt(1+(frac(dy, dx))^2)}. So {m:(frac(dy, dx))^2=y^2-1}, and the curve climbs, so {m:frac(dy, dx)=sqrt(y^2-1)}.</p><p>Separate the variables: {m:int() frac(1, sqrt(y^2-1)) dy=int() 1 dx}, so {m:cosh^(-1)(y)=x+c} and {m:y=cosh(x+c)}.</p><p>At {m:x=0}, {m:cosh(c)=frac(5, 4)}. The curve climbs from the start, so {m:c>0}, and {m:c=ln 2}: {m:cosh(ln 2)=frac(1, 2)(2+frac(1, 2))=frac(5, 4)}.</p><p>The area is {m:int(0, ln 2) cosh(x+ln 2) dx}, which is {m:sinh(2 ln 2)-sinh(ln 2)}. {m:sinh(2 ln 2)=frac(1, 2)(4-frac(1, 4))=frac(15, 8)} and {m:sinh(ln 2)=frac(3, 4)}, so the area is {m:frac(15, 8)-frac(3, 4)=frac(9, 8)}.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

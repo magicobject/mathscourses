@@ -1346,6 +1346,31 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="75" data-mode="value">
+      <p class="qtext">{m:f} is a continuous function for {m:x>=0}. For every {m:b>0}, its mean value over {m:0<=x<=b} is one third of {m:f(b)}, the value at the right-hand end. Also {m:f(2)=12}. Find {m:f(5)}. Type only the number.</p>
+      <ol class="ladder"><li>Let {m:F(b)=int(0, b) f(x) dx}. Write the condition with {m:F(b)} and {m:f(b)}. How else is {m:f(b)} connected to {m:F(b)}?</li><li>{m:F(b)} differentiates to {m:f(b)}. So {m:b} times the derivative of {m:F} is {m:3F}. Which power of {m:b} does that?</li></ol>
+      <ul class="wrong">
+        <li data-if="30">You used a straight line through the origin. The mean value of {m:6x} from 0 to {m:b} is half of the value at the end, not one third.</li>
+        <li data-if="187.5">You used a multiple of {m:x^3}. Its mean value from 0 to {m:b} is one quarter of the value at the end, not one third.</li>
+      </ul>
+      <div class="solution"><p>Let {m:F(b)=int(0, b) f(x) dx}, so that the derivative of {m:F} is {m:f}. The condition says {m:frac(F(b), b)=frac(f(b), 3)}, so {m:b f(b)=3F(b)}.</p><p>Differentiate {m:frac(F(b), b^3)} with the quotient rule: the result is {m:frac(b^3 f(b)-3b^2F(b), b^6)}, which cancels to {m:frac(b f(b)-3F(b), b^4)=0}. So {m:frac(F(b), b^3)} never changes. Call it {m:c}.</p><p>So {m:F(b)=c b^3}, and {m:f(x)=3c x^2}. Only multiples of {m:x^2} have this property. {m:f(2)=12} gives {m:12c=12}, so {m:c=1}, {m:f(x)=3x^2} and {m:f(5)=75}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">You may assume that {m:int(0, infinity) frac(ln x, 1+x^2) dx} converges. You are not expected to find an antiderivative. Which statement about its value is right?</p>
+      <ul class="options">
+        <li data-correct>It is 0, because putting {m:x=frac(1, u)} turns the integral into minus itself</li>
+        <li data-why="An odd function needs values at both x and minus x, and ln x is not defined when x is negative. There are no two halves of that kind here.">It is 0, because {m:ln x} is an odd function and the two halves cancel</li>
+        <li data-why="The positive part has an endless interval, but its integrand is small there. The negative part has a short interval, but ln x goes down without limit near 0. The lengths alone do not settle it.">It is positive, because {m:ln x} is negative only from 0 to 1 and positive for ever after that</li>
+      </ul>
+      <ol class="ladder"><li>Which substitution swaps the part from 0 to 1 with the part from 1 to infinity?</li><li>With {m:x=frac(1, u)}, {m:ln x=-ln u} and {m:dx=-frac(1, u^2) du}. Do not forget what happens to the limits.</li></ol>
+      <div class="solution"><p>Put {m:x=frac(1, u)}. Then {m:ln x=-ln u}, {m:dx=-frac(1, u^2) du}, and {m:frac(1, 1+x^2)=frac(u^2, u^2+1)}. The {m:u^2} cancels, and the two minus signs make a plus.</p><p>As {m:x} goes from 0 up to infinity, {m:u} comes from infinity down to 0. So the integral is {m:int(infinity, 0) frac(ln u, 1+u^2) du}, which is {m:-int(0, infinity) frac(ln u, 1+u^2) du}.</p><p>The letter inside an integral does not matter, so the value equals minus itself. Only one number does that. It is 0, because putting {m:x=frac(1, u)} turns the integral into minus itself. The assumption matters: without it, there might be no value to talk about.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

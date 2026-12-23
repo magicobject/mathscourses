@@ -1398,6 +1398,40 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">Every entry of a {m:3*3} matrix is either 0 or 1. What is the greatest determinant it can have? Type only the number.</p>
+      <ol class="ladder"><li>Multiply out the expansion fully. You get six products of three entries: three with a plus sign and three with a minus sign.</li><li>What would the three plus products have to be for the determinant to be 3? Between them, which entries of the matrix do they use?</li></ol>
+      <ul class="wrong">
+        <li data-if="1">The identity matrix gives 1, but you can do better. Try a matrix with 0s on the main diagonal.</li>
+        <li data-if="3">That needs all three plus products to be 1. Between them they use all nine entries, so every entry is 1. Then the minus products are 1 as well, and the determinant is 0.</li>
+      </ul>
+      <div class="solution">
+        <p>For {m:mat(a, b, c; d, f, g; h, j, k)} the determinant is {m:afk+bgh+cdj}, minus {m:agj+bdk+cfh}. Each product is 0 or 1, so the determinant cannot be more than 3.</p>
+        <p>To reach 3, all three plus products must be 1. Between them they use every one of the nine entries once, so every entry is 1. But then the three minus products are 1 too, and the determinant is 0. So 3 is impossible.</p>
+        <p>A determinant of 2 can be done: {m:det mat(0, 1, 1; 1, 0, 1; 1, 1, 0)=0-1(0-1)+1(1-0)=2}.</p>
+        <p>The greatest determinant is 2. There are 512 matrices of 0s and 1s, and this argument covers them all without listing any.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="-7" data-mode="value">
+      <p class="qtext">{m:det(A+B)=det A+det B} is not a rule, but it can be true by accident. {m:A=mat(k, 5; 3, 7)} and {m:I} is the {m:2*2} identity matrix. Find the value of {m:k} for which {m:det(A+I)=det A+det I}. Type only the number.</p>
+      <ol class="ladder"><li>Write out the matrix {m:A+I} first. Only two entries change.</li><li>Find each of the three determinants, then put them into the equation. Do not forget {m:det I}.</li></ol>
+      <ul class="wrong">
+        <li data-if="7">Check the sign when you solve {m:8k-7=7k-14}.</li>
+        <li data-if="-8">You left out {m:det I}, which is 1. That solves {m:det(A+I)=det A}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:A+I=mat(k+1, 5; 3, 8)}, so {m:det(A+I)=8(k+1)-15=8k-7}.</p>
+        <p>{m:det A+det I=(7k-15)+1=7k-14}.</p>
+        <p>These are equal when {m:8k-7=7k-14}, so {m:k=-7}.</p>
+        <p>Look at the matrix: its main diagonal is {m:-7} and 7, which add to 0. That is no accident. For {m:A=mat(a, b; c, d)}, {m:det(A+I)=(a+1)(d+1)-bc=det A+(a+d)+1}. So the claim is true for {m:A} and {m:I} exactly when {m:a+d=0}.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

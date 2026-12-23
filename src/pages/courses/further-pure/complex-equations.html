@@ -1312,6 +1312,40 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="1+i, 1-i, -1+i, -1-i" data-mode="complex">
+      <p class="qtext">Solve {m:z^4+4=0}. You are given no root and no factor. Type all four roots like <span class="typed">2, -2, 3i, -3i</span>.</p>
+      <ol class="ladder"><li>A difference of two squares factorises. Can you add a term to {m:z^4+4} and take it away again, so that you have one?</li><li>{m:z^4+4z^2+4} is a perfect square. What has to be taken away to get back to {m:z^4+4}, and is that a square too?</li></ol>
+      <ul class="wrong">
+        <li data-if="1+i, 1-i">Those two are right, and they come from one quadratic factor. A quartic has four roots, so solve the other factor as well.</li>
+        <li data-if="sqrt(2), -sqrt(2), sqrt(2)i, -sqrt(2)i">Those are the roots of {m:z^4=4}. Here {m:z^4=-4}, so try the fourth power of one of your roots and look at its sign.</li>
+      </ul>
+      <div class="solution">
+        <p>Add {m:4z^2} and take it away again: {m:z^4+4=(z^4+4z^2+4)-4z^2=(z^2+2)^2-(2z)^2}.</p>
+        <p>This is a difference of two squares, so {m:z^4+4=(z^2-2z+2)(z^2+2z+2)}.</p>
+        <p>{m:z^2-2z+2=0} gives {m:z=1 plusminus i}, and {m:z^2+2z+2=0} gives {m:z=-1 plusminus i}.</p>
+        <p>The four roots are {m:1+i}, {m:1-i}, {m:-1+i} and {m:-1-i}. A quartic has only four roots, so there are no more. Check one: {m:(1+i)^2=2i} and {m:(2i)^2=-4}.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="z^4-2z^2+9" data-mode="value">
+      <p class="qtext">{m:sqrt(2)+i} is a root of a polynomial in {m:z} whose leading coefficient is 1 and whose other coefficients are all whole numbers (positive, negative or 0). Find the polynomial of lowest degree that does this. Type it like <span class="typed">z^3+4z-7</span>.</p>
+      <ol class="ladder"><li>Use the conjugate pair to write down a quadratic first. Which of its coefficients is not a whole number?</li><li>Put {m:z=sqrt(2)+i} and work out {m:z^2}. Get the part that is not a whole number on its own on one side, then square both sides.</li></ol>
+      <ul class="wrong">
+        <li data-if="z^2-2sqrt(2)z+3">That has the right root and real coefficients, but {m:-2sqrt(2)} is not a whole number. One more step removes the root sign.</li>
+        <li data-if="z^4-2z^2-7">Check the square of {m:2sqrt(2)i}. It has a factor {m:i^2}, so it is {m:-8}, not 8.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:z^2=(sqrt(2)+i)^2=2+2sqrt(2)i-1=1+2sqrt(2)i}, so {m:z^2-1=2sqrt(2)i}.</p>
+        <p>Square both sides: {m:(z^2-1)^2=-8}. So {m:z^4-2z^2+1=-8}, and the polynomial is {m:z^4-2z^2+9}.</p>
+        <p>Why nothing smaller works: the coefficients are real, so {m:sqrt(2)-i} is a root too, and {m:z^2-2sqrt(2)z+3} must be a factor. That rules out degree 1, and degree 2 as well, because {m:2sqrt(2)} is not a whole number.</p>
+        <p>For a cubic, the other factor would be {m:(z-k)} with {m:k} real. The {m:z^2} coefficient would be {m:-k-2sqrt(2)} and the constant {m:-3k}. If {m:-3k} is whole, {m:k} is a whole number or a fraction, and then {m:-k-2sqrt(2)} is not whole. So degree 4 is the lowest.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

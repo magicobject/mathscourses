@@ -1401,6 +1401,36 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="1/4-i/4" data-mode="complex">
+      <p class="qtext">A map of the form {m:w=frac(a z+b, c z+d)} sends 2 to 0 and sends 0 to 1. The number {m:i} has no image. Find the image of {m:z=1}. Type it like <span class="typed">2/5+3i/5</span>.</p>
+      <ol class="ladder"><li>Build the map one fact at a time. What makes the numerator 0? What makes the denominator 0?</li><li>So {m:w=frac(k(z-2), z-i)} for some number {m:k}. Use the image of 0 to find {m:k}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1/2-i/2">You used {m:w=frac(z-2, z-i)}. That has the right zero and the right gap, but it sends 0 to {m:-2i}, not to 1. It needs a multiplier.</li>
+        <li data-if="-1+i">You multiplied by {m:-2i}. The multiplier must turn {m:-2i} into 1, so it is {m:frac(1, -2i)=frac(i, 2)}.</li>
+      </ul>
+      <div class="solution"><p>2 goes to 0, so the numerator is a multiple of {m:z-2}. {m:i} has no image, so the denominator is a multiple of {m:z-i}. So {m:w=frac(k(z-2), z-i)}.</p>
+        <p>0 goes to {m:frac(-2k, -i)=frac(2k, i)=-2i k}. This must be 1, so {m:k=frac(1, -2i)=frac(i, 2)}.</p>
+        <p>Then 1 goes to {m:frac(i, 2)*frac(-1, 1-i)=frac(-i, 2(1-i))}. Multiply the numerator and the denominator by {m:1+i}: {m:frac(-i(1+i), 4)=frac(1-i, 4)}. The image is {m:frac(1, 4)-frac(1, 4)i}.</p>
+        <p>Each of the three facts removed one choice, and nothing was left to choose. Three facts like these always fix a map of this form.</p></div>
+    </div>
+    <div class="q" data-answers="2sqrt(2);sqrt(8)" data-mode="value">
+      <p class="qtext">The map {m:w=frac(1, z)} sends the circle {m:abs(z-3)=r} to itself. Find {m:r}. Type it like <span class="typed">3sqrt(5)</span>.</p>
+      <ol class="ladder"><li>The circle crosses the real axis at {m:3-r} and {m:3+r}. Where does the map send these two numbers?</li><li>A real number other than 1 and {m:-1} does not stay where it is, so the two crossing points must swap.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">The circle {m:abs(z)=1} goes to itself, but this circle has its centre at 3. With {m:r=1} it crosses the axis at 2 and 4, which go to {m:frac(1, 2)} and {m:frac(1, 4)}.</li>
+        <li data-if="sqrt(10)">You used {m:(3-r)(3+r)=-1}. That sends {m:3-r} to {m:-(3+r)}, not to {m:3+r}.</li>
+      </ul>
+      <div class="solution"><p>The map sends real numbers to real numbers, so the two crossing points {m:3-r} and {m:3+r} go to crossing points. They cannot both stay still, because only 1 and {m:-1} do that, and halfway between those is 0, not 3. So they swap: {m:frac(1, 3-r)=3+r}.</p>
+        <p>Then {m:(3-r)(3+r)=1}, so {m:9-r^2=1} and {m:r=sqrt(8)=2sqrt(2)}.</p>
+        <p>The whole circle does go to itself. Its equation is {m:zz^("*")-3z-3z^("*")+1=0}. Put {m:z=frac(1, w)} and multiply by {m:ww^("*")}: you get {m:1-3w^("*")-3w+ww^("*")=0}, the same equation.</p>
+        <p>So the unit circle is not the only one that this map keeps. Any circle with a real centre {m:c}, where {m:abs(c)>1}, and {m:r^2=c^2-1} is kept too.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

@@ -475,7 +475,7 @@
       <li><b>Cyclic groups.</b> A cyclic group of order {m:n} has exactly one subgroup of order {m:d} for each divisor {m:d} of {m:n}, and no others. (Lesson 2 found one subgroup of each such order. The proof that there is no other is in the prove-it section.)</li>
     </ol>
     <div class="key">
-      <p><b>The converse is false.</b> Lagrange&rsquo;s theorem says that if a subgroup has order {m:d}, then {m:d} divides the order of the group. It does <b>not</b> say that if {m:d} divides the order of a group, then there is a subgroup of order {m:d}. In general there need not be one. The group of rotations of a regular {term:tetrahedron|tetrahedron} has order 12, and it has no subgroup of order 6, although 6 divides 12. (That fact is true, but proving it is beyond this course, so you only need to remember that the converse fails.) For a <b>cyclic</b> group the converse does hold, by point 5.</p>
+      <p><b>The converse is false.</b> Lagrange&rsquo;s theorem says that if a subgroup has order {m:d}, then {m:d} divides the order of the group. It does <b>not</b> say that if {m:d} divides the order of a group, then there is a subgroup of order {m:d}. In general there need not be one. The group of rotations of a regular {term:tetrahedron|tetrahedron} has order 12, and it has no subgroup of order 6, although 6 divides 12. (You only need to remember that the converse fails. The optional last questions on this page show why it fails here.) For a <b>cyclic</b> group the converse does hold, by point 5.</p>
     </div>
     <div class="worked">
       <h3>Worked example: the possible orders of subgroups</h3>
@@ -1568,6 +1568,32 @@
       <li>Forgetting that an isomorphism sends the identity to the identity, so a map such as {m:x+1} on a group of addition is not an isomorphism.</li>
       <li>Counting only the elements that look like the generator when you count elements of a given order. The inverse of a generator is also one.</li>
     </ul>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">The rotations of a regular tetrahedron form a group {m:G} of order 12: the identity, 8 rotations of order 3 and 3 rotations of order 2. Suppose {m:G} had a subgroup {m:H} of order 6. Then {m:H} would have to contain the square {m:x^2} of every element {m:x} of {m:G}. How many different squares are there? Type only the number.</p>
+      <ol class="ladder"><li>Square each kind of element in turn. What is the square of an element of order 2?</li><li>If {m:x} has order 3, then {m:(x^2)^2=x^4=x}. So can two different elements of order 3 have the same square?</li></ol>
+      <ul class="wrong">
+        <li data-if="8">That counts the squares of the elements of order 3, which are 8 different elements. The identity is a square as well.</li>
+        <li data-if="12">That gives each of the 12 elements a square of its own. But the 3 elements of order 2 all have the same square, the identity.</li>
+        <li data-if="5">You put each element of order 3 in a pair with its inverse, which gives 4 pairs, and added the identity to make 5. An element and its inverse have different squares here, because {m:x^2} is the inverse of {m:x}.</li>
+      </ul>
+      <div class="solution"><p>The identity and the 3 elements of order 2 all have the identity as their square. If {m:x} has order 3, then {m:x=x^4=(x^2)^2}, so {m:x} is itself a square. That makes all 8 elements of order 3 squares. No other squares are possible, because the square of an element of order 3 has order 3. The total is {m:8+1=9}.</p><p>Here is why {m:H} would contain every square. A subgroup of order 6 has 2 left cosets, {m:H} and one other. If {m:x} is in {m:H}, so is {m:x^2}. If {m:x} is not in {m:H}, the other coset is {m:xH}. Suppose {m:x^2} were not in {m:H}. Then {m:x^2} would be in {m:xH}, so {m:x^2=xh} for some {m:h} in {m:H}. Cancel {m:x} to get {m:x=h}, which says that {m:x} is in {m:H} after all. That is a contradiction.</p><p>So {m:H} would have 6 elements and contain at least 9. No such subgroup exists, although 6 divides 12. This proves that the converse of Lagrange&rsquo;s theorem is false.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:H} and {m:K} are subgroups of {m:G}. The elements that are in both of them always form a subgroup. Now take the elements that are in {m:H} or in {m:K} or in both. When do these form a subgroup of {m:G}?</p>
+      <ul class="options">
+        <li data-correct>Only when one of {m:H} and {m:K} contains the other</li>
+        <li data-why="Try the integers under addition, with the multiples of 2 and the multiples of 3. Both 2 and 3 are in the collection, but their sum 5 is in neither subgroup.">Always, in the same way that the elements in both of them do</li>
+        <li data-why="If K is inside H, the collection is H itself, and H is a subgroup. So it can happen.">Never, whatever the two subgroups are</li>
+      </ul>
+      <ol class="ladder"><li>Test closure first. Take {m:a} in {m:H} but not in {m:K}, and {m:b} in {m:K} but not in {m:H}. Where could {m:ab} be?</li><li>If {m:ab} were in {m:H}, combine it with the inverse of {m:a}, which is also in {m:H}.</li></ol>
+      <div class="solution"><p>If one contains the other, the collection is the larger subgroup, so it is a subgroup.</p><p>If neither contains the other, there is an {m:a} in {m:H} but not in {m:K}, and a {m:b} in {m:K} but not in {m:H}. If {m:ab} were in {m:H}, then {m:a^(-1)(ab)=b} would be in {m:H}, which is false. If {m:ab} were in {m:K}, then {m:(ab)b^(-1)=a} would be in {m:K}, which is also false. So {m:ab} is in neither, and the collection is not closed.</p><p>The answer is: only when one of {m:H} and {m:K} contains the other.</p></div>
+    </div>
   </div>
 </section>
 

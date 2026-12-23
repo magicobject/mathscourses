@@ -1472,6 +1472,55 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">In this table, {m:e} is the identity, and every element appears exactly once in each row and once in each column. It is still not a group table. Which fact proves it?</p>
+      <div class="qtable-wide" tabindex="0" role="region" aria-label="Table for the set e, a, b, c, d">
+      <table class="key-table">
+        <caption>A table for the set e, a, b, c, d</caption>
+        <thead><tr><th scope="col"><span aria-hidden="true">&compfn;</span><span class="sr-only">Row combined with column</span></th><th scope="col">e</th><th scope="col">a</th><th scope="col">b</th><th scope="col">c</th><th scope="col">d</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">e</th><td>e</td><td>a</td><td>b</td><td>c</td><td>d</td></tr>
+          <tr><th scope="row">a</th><td>a</td><td>e</td><td>c</td><td>d</td><td>b</td></tr>
+          <tr><th scope="row">b</th><td>b</td><td>d</td><td>e</td><td>a</td><td>c</td></tr>
+          <tr><th scope="row">c</th><td>c</td><td>b</td><td>d</td><td>e</td><td>a</td></tr>
+          <tr><th scope="row">d</th><td>d</td><td>c</td><td>a</td><td>b</td><td>e</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <ul class="options">
+        <li data-why="They are different, but that only shows the table is not abelian. Many groups are not abelian.">{m:ab} and {m:ba} are different elements</li>
+        <li data-correct>{m:(aa)b} and {m:a(ab)} are different elements</li>
+        <li data-why="Look along the row of b. The entry in the column of b is e, so b is its own inverse.">{m:b} has no inverse, because {m:e} is not in its row</li>
+      </ul>
+      <ol class="ladder"><li>Closure, the identity and inverses can all be seen in the table. Which rule cannot be seen at a glance?</li><li>Work out each side from the table, one step at a time. In {m:(aa)b}, find {m:aa} first.</li></ol>
+      <div class="solution">
+        <p>{m:aa=e}, so {m:(aa)b=eb=b}. And {m:ab=c}, so {m:a(ab)=ac=d}. So {m:(aa)b} and {m:a(ab)} are different elements, and the table is not associative.</p>
+        <p>A group must be associative, so this is not a group. One example that fails is enough.</p>
+        <p>The other rules hold: the table is closed, {m:e} is the identity, and every element is its own inverse because {m:e} is all along the main diagonal.</p>
+        <p>In a group table each element does appear once in every row and column. This table shows that the converse is false.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="100" data-mode="value">
+      <p class="qtext">101 is prime, so the numbers {m:1, 2, 3, "..."} below 101 form a group under multiplication modulo 101. Multiply all the elements of this group together. Which element do you get? Type only the number.</p>
+      <ol class="ladder"><li>You do not need a calculator. Put each element next to its inverse. What does each pair multiply to?</li><li>Some elements are their own inverse, so they have no partner. Solve {m:x^2=1} modulo 101 to find them.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">0 would need 101 to divide the product. It is prime and bigger than every factor, so it does not.</li>
+        <li data-if="1">Pairing elements with their inverses gives 1s, but one element other than 1 is its own inverse. It is left over.</li>
+        <li data-if="-1">{m:-1} is the right idea, but it is not in the list of elements. Which positive number below 101 is the same as {m:-1} modulo 101?</li>
+      </ul>
+      <div class="solution">
+        <p>Pair each element with its inverse. Each pair multiplies to 1, so only the elements that are their own inverse are left.</p>
+        <p>Those satisfy {m:x^2=1} modulo 101, so 101 divides {m:x^2-1=(x-1)(x+1)}. It is prime, so it divides {m:x-1} or {m:x+1}. The only elements that fit are {m:x=1} and {m:x=100}.</p>
+        <p>So the whole product is {m:1*100}, together with many 1s. The answer is 100.</p>
+        <p>The same argument works for every odd prime {m:p}: the product of all the elements is {m:p-1}. For {m:p=5}, {m:1*2*3*4=24}, which leaves remainder 4.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

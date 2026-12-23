@@ -1424,6 +1424,41 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">A door closer follows {m:frac(d^2x, dt^2)+b frac(dx, dt)+16x=0}, with {m:b>0}. With {m:b=17} the damping is heavy. A closer with light damping dies away at the same rate as the slowest part of that motion. Find its value of {m:b}. Type only the number.</p>
+      <ol class="ladder"><li>Find the two roots of the auxiliary equation when {m:b=17}. Which of the two exponentials lasts longer?</li><li>With light damping, the roots are {m:-p plusminus q i}. How is {m:p} connected to {m:b}?</li></ol>
+      <ul class="wrong">
+        <li data-if="1">1 is the rate, the {m:p} in {m:e^(-p t)}. With light damping, {m:p} is half of {m:b}.</li>
+        <li data-if="8">That is critical damping. It dies away like {m:e^(-4t)}, which is much quicker.</li>
+        <li data-if="32">You used the other root, {m:-16}. That part dies away quickly. The slowest part is the one that lasts.</li>
+      </ul>
+      <div class="solution">
+        <p>With {m:b=17}: {m:m^2+17m+16=(m+1)(m+16)=0}, so {m:x=A e^(-t)+B e^(-16t)}. The slowest part is {m:A e^(-t)}.</p>
+        <p>With light damping the roots are {m:-frac(b, 2) plusminus q i}, so the motion dies away like {m:e^(-frac(b, 2)t)}. For the same rate, {m:frac(b, 2)=1} and {m:b=2}. This is light damping, because {m:2^2<4*16}.</p>
+        <p>So more damping is not always better. As {m:b} grows from 0 to 8 the motion dies away faster and faster, up to {m:e^(-4t)}. After 8, one of the two roots moves back towards 0, and the door gets slower again.</p>
+        <p>The best closer has critical damping, {m:b=8}.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">{m:frac(d^2x, dt^2)+4 frac(dx, dt)+13x=F cos Omega t}, where {m:F} is fixed and {m:Omega>0} can be chosen. The natural frequency without damping has {m:Omega^2=13}, but the steady state is not largest there. Find the value of {m:Omega^2} that gives the steady state its greatest amplitude. Type only the number.</p>
+      <ol class="ladder"><li>The amplitude is {m:F} over a square root. Only what is inside the root changes. Should it be as large or as small as possible?</li><li>Let {m:u=Omega^2}. What is inside the root is a quadratic in {m:u}. Complete the square.</li></ol>
+      <ul class="wrong">
+        <li data-if="9">That is {m:q^2} for the free motion, whose roots are {m:-2 plusminus 3i}. The steady state peaks at a different place.</li>
+        <li data-if="-3">You took the whole of {m:b^2=16} from 13. When you complete the square, half of it is used.</li>
+      </ul>
+      <div class="solution">
+        <p>The amplitude is {m:frac(F, sqrt((13-Omega^2)^2+16Omega^2))}. It is greatest when the denominator is least.</p>
+        <p>Let {m:u=Omega^2}. Inside the root: {m:(13-u)^2+16u=u^2-10u+169=(u-5)^2+144}. This is least when {m:u=5}, so {m:Omega^2=5}.</p>
+        <p>There are three different frequencies here. With no damping, the free motion has {m:Omega^2=13}. The damped free motion has {m:q^2=9}. The peak response is at 5.</p>
+        <p>In general the peak is at {m:Omega^2=c-frac(b^2, 2)}. If {m:b^2>=2c} this is not positive, and then there is no peak at all for {m:Omega>0}.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

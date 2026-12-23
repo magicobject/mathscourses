@@ -1401,6 +1401,31 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="1, 0 | 0, -1" data-mode="matrix" data-rows="2" data-cols="2">
+      <p class="qtext">A reflection in the line {m:y=-x} is followed by a second reflection. Together they make the rotation through {m:90deg} anticlockwise about the origin. Find the matrix of the second reflection.</p>
+      <ol class="ladder"><li>Follow i and j. Where does the first reflection send each of them, and where must each one finish?</li><li>The first reflection sends i to {m:(0, -1)}, and the rotation sends i to {m:(0, 1)}. So the second reflection sends {m:(0, -1)} to {m:(0, 1)}. Do the same for j.</li></ol>
+      <ul class="wrong">
+        <li data-if="-1, 0 | 0, 1">That is the reflection in the y-axis. After the reflection in {m:y=-x} it makes the rotation through {m:90deg} clockwise. It gives the anticlockwise turn only if it is done first.</li>
+        <li data-if="0, -1 | 1, 0">That is the matrix of the whole rotation. You need the reflection that finishes the job after the first one.</li>
+      </ul>
+      <div class="solution"><p>The first reflection sends i to {m:(0, -1)} and j to {m:(-1, 0)}. The rotation must send i to {m:(0, 1)} and j to {m:(-1, 0)}.</p><p>So the second reflection sends {m:(0, -1)} to {m:(0, 1)}, and leaves {m:(-1, 0)} where it is. A matrix sends the opposite of a vector to the opposite of its image, so i stays at {m:(1, 0)} and j goes to {m:(0, -1)}.</p><p>The matrix is {m:mat(1, 0; 0, -1)}, the reflection in the x-axis. The x-axis is {m:45deg} anticlockwise from the line {m:y=-x}, and the turn is {m:90deg}, twice as much.</p></div>
+    </div>
+    <div class="q" data-answers="65" data-mode="value">
+      <p class="qtext">A reflection in the x-axis is followed by a reflection in another line through the origin. Together they make a rotation through {m:130deg} anticlockwise. The second mirror line makes an acute angle with the x-axis, measured anticlockwise. Find that angle in degrees. Type only the number.</p>
+      <ol class="ladder"><li>You do not need a matrix. Follow one point whose direction makes an angle {m:theta} with the x-axis. Where does the first mirror send it?</li><li>Call the angle of the second mirror {m:alpha}. The point is now at {m:-theta}. A mirror puts the image as far beyond the line as the point was before it.</li></ol>
+      <ul class="wrong">
+        <li data-if="130">That is the angle of the turn. A point at an angle {m:theta} beyond the mirror goes to the same angle on the other side, so the mirror is halfway, not at the full turn.</li>
+        <li data-if="115">You halved {m:360-130=230}. Mirrors in that position make a turn of {m:230deg} anticlockwise, which is {m:130deg} clockwise.</li>
+        <li data-if="260">You doubled the turn. The turn is twice the angle between the mirrors, so halve it.</li>
+      </ul>
+      <div class="solution"><p>Take a point in the direction {m:theta}. The x-axis mirror sends it to {m:-theta}. A mirror at an angle {m:alpha} is halfway between a point and its image, so the image of {m:-theta} is at {m:2alpha+theta}.</p><p>The point started at {m:theta} and finished at {m:2alpha+theta}. The {m:theta} cancels, so every point turns through the same angle, {m:2alpha}, and distances from the origin do not change. That is a rotation.</p><p>So {m:2alpha=130} and {m:alpha=65}. A turn is always twice the angle between its two mirrors.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

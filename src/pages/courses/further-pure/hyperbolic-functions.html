@@ -1368,6 +1368,41 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">Find the least value of {m:13cosh(x)+5sinh(x)}, for real {m:x}. You do not need calculus. Type only the number.</p>
+      <ol class="ladder"><li>Try to write it as one function, {m:R cosh(x+alpha)}. What is the least value of {m:cosh}?</li><li>Expand {m:R cosh(x+alpha)} and compare. You need {m:R cosh(alpha)=13} and {m:R sinh(alpha)=5}. Which identity removes {m:alpha}?</li></ol>
+      <ul class="wrong">
+        <li data-if="13">That is the value at {m:x=0}, where {m:cosh} is least. But {m:sinh} is negative to the left of 0, so the sum can go lower.</li>
+        <li data-if="18">That is {m:13+5}. {m:cosh(x)} and {m:sinh(x)} are never both 1 at the same {m:x}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:R cosh(x+alpha)=R cosh(x)cosh(alpha)+R sinh(x)sinh(alpha)}. So you need {m:R cosh(alpha)=13} and {m:R sinh(alpha)=5}.</p>
+        <p>Square and subtract: {m:R^2(cosh^2(alpha)-sinh^2(alpha))=169-25=144}. The bracket is 1, so {m:R=12}. Here {m:R} is positive because {m:cosh} is.</p>
+        <p>An {m:alpha} exists, because {m:sinh} takes every real value: choose {m:sinh(alpha)=frac(5, 12)}, and then {m:cosh(alpha)=frac(13, 12)}.</p>
+        <p>So the expression is {m:12cosh(x+alpha)}. {m:cosh} is never less than 1, so the least value is 12, reached once, at {m:x=-alpha}.</p>
+        <p>It cannot be done for every pair of numbers. For {m:5cosh(x)+13sinh(x)} you would need {m:R^2=25-169}, which is negative. That expression takes every real value, so it has no least value.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="1/(1-x^2);1/((1-x)(1+x))" data-mode="exact">
+      <p class="qtext">{m:e^x} is the sum of an even function, {m:cosh(x)}, and an odd function, {m:sinh(x)}. Split {m:f(x)=frac(1, 1-x)} in the same way, for {m:-1<x<1}. What is the even function? Type it as one fraction, like <span class="typed">1/(3+x^2)</span>.</p>
+      <ol class="ladder"><li>How is {m:cosh(x)} made from {m:e^x} and {m:e^(-x)}? Do the same with {m:f(x)} and {m:f(-x)}.</li><li>{m:f(-x)=frac(1, 1+x)}. Add the two fractions, and remember to halve.</li></ol>
+      <ul class="wrong">
+        <li data-if="x/(1-x^2)">That is the odd function. The even one comes from adding {m:f(x)} and {m:f(-x)}.</li>
+        <li data-if="2/(1-x^2)">You added {m:f(x)} and {m:f(-x)} but did not halve.</li>
+      </ul>
+      <div class="solution">
+        <p>For {m:e^x}, the even function is {m:frac(e^x+e^(-x), 2)}. In the same way, take {m:frac(f(x)+f(-x), 2)}.</p>
+        <p>{m:frac(1, 1-x)+frac(1, 1+x)=frac(2, 1-x^2)}. Half of this is {m:frac(1, 1-x^2)}, typed 1/(1-x^2). It does not change when {m:x} becomes {m:-x}, so it is even.</p>
+        <p>The odd function is what is left: {m:frac(1, 1-x)-frac(1, 1-x^2)=frac(x, 1-x^2)}.</p>
+        <p>There is only one way to do this. If two splits gave the same {m:f}, the difference of the even functions would equal the difference of the odd functions, the other way round. That difference would be both even and odd, and only the function that is always 0 is both.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

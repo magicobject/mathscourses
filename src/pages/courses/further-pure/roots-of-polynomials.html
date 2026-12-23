@@ -1300,6 +1300,41 @@
     </ul>
   </div>
 </section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="-2 or 1 or 3" data-mode="value">
+      <p class="qtext">Three numbers add up to 2. Their squares add up to 14, and their cubes add up to 20. Find the three numbers. Type them like <span class="typed">2 or 4 or 7</span>, in any order.</p>
+      <ol class="ladder"><li>Call the numbers {m:alpha}, {m:beta} and {m:gamma}. If you knew &Sigma;{m:alpha beta} and {m:alpha beta gamma}, you could write down a cubic with these numbers as its roots.</li><li>The sum and the sum of the squares give &Sigma;{m:alpha beta}. For the product, each number satisfies your cubic, so put each one in and add the three equations.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3 or -1 or 2">Check the signs of the coefficients. The cubic starts {m:t^3-2t^2}, because the {m:t^2} coefficient is minus the sum of the roots.</li>
+        <li data-if="1 or 2 or 3">Check the total. Those add up to 6, and the squares do not tell you the signs.</li>
+      </ul>
+      <div class="solution">
+        <p>Let the numbers be {m:alpha}, {m:beta} and {m:gamma}. The square of the sum is the sum of the squares plus 2&Sigma;{m:alpha beta}. So 2&Sigma;{m:alpha beta=2^2-14=-10}, and &Sigma;{m:alpha beta=-5}.</p>
+        <p>So they are the roots of {m:t^3-2t^2-5t-P=0}, where {m:P=alpha beta gamma}. Put each root in and add the three equations: {m:20-2(14)-5(2)-3P=0}. This gives {m:3P=-18} and {m:P=-6}.</p>
+        <p>The cubic is {m:t^3-2t^2-5t+6=0}. {m:t=1} is a root, and {m:t^3-2t^2-5t+6=(t-1)(t^2-t-6)=(t-1)(t-3)(t+2)}.</p>
+        <p>The numbers are {m:-2}, 1 and 3 (typed -2 or 1 or 3). The three totals fix the cubic, and a cubic has only three roots, so there is no other set.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="393" data-mode="value">
+      <p class="qtext">{m:alpha} and {m:beta} are the roots of {m:x^2-3x-1=0}. Find {m:alpha^5+beta^5} without finding {m:alpha} or {m:beta}. Type only the number.</p>
+      <ol class="ladder"><li>{m:alpha} satisfies the equation, so {m:alpha^2=3alpha+1}. Multiply both sides by a power of {m:alpha}.</li><li>Write {m:S_n=alpha^n+beta^n}. Your equations for {m:alpha} and {m:beta} add to give a rule for {m:S_n} from the two before it. Begin with {m:S_0} and {m:S_1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="119">That is {m:alpha^4+beta^4}. Use the rule once more.</li>
+        <li data-if="123">Check the sign of the constant term. The equation gives {m:alpha^2=3alpha+1}, not {m:3alpha-1}.</li>
+        <li data-if="243">That is {m:(alpha+beta)^5}. Expanding the bracket gives other terms as well as {m:alpha^5+beta^5}.</li>
+      </ul>
+      <div class="solution">
+        <p>Write {m:S_n=alpha^n+beta^n}. Since {m:alpha^2=3alpha+1}, multiplying by {m:alpha^(n-2)} gives {m:alpha^n=3alpha^(n-1)+alpha^(n-2)}. The same is true for {m:beta}.</p>
+        <p>Add the two: {m:S_n=3S_(n-1)+S_(n-2)}.</p>
+        <p>{m:S_0=2} and {m:S_1=3}. Then {m:S_2=9+2=11}, {m:S_3=33+3=36}, {m:S_4=108+11=119} and {m:S_5=357+36=393}.</p>
+        <p>So {m:alpha^5+beta^5=393}. The rule replaces a new formula for every power, and it shows that {m:S_n} is always a whole number, even though {m:alpha} and {m:beta} are not.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

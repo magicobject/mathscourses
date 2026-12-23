@@ -1251,6 +1251,30 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">{m:M=mat(8, 2; 4, 1)} has the eigenvalues 9 and 0. How many real 2 by 2 matrices {m:R} satisfy {m:R^2=M}? Type only the number.</p>
+      <ol class="ladder"><li>First show that {m:R} has the same eigenvectors as {m:M}. Start from {m:M R=R^3=R M}, and let both sides act on an eigenvector {m:v}.</li><li>If {m:M v=9v}, then {m:M(R v)=R(M v)=9(R v)}. So {m:R v} is along the same line as {m:v}. What can the eigenvalues of {m:R} be?</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You counted 4, two signs for each eigenvalue. That is right when both eigenvalues are positive, but here one of them is 0, and 0 has only one square root.</li>
+        <li data-if="1">You counted 1, the root with the positive eigenvalue 3. The eigenvalue {m:-3} also has the square 9.</li>
+      </ul>
+      <div class="solution"><p>{m:R} commutes with its own square, so {m:M R=R M}. If {m:M v=9v}, then {m:M(R v)=R(M v)=9(R v)}. The eigenvectors for 9 lie along one line, so {m:R v} is a multiple of {m:v}. That makes {m:v} an eigenvector of {m:R}. The same works for the eigenvalue 0.</p><p>So {m:R=U D U^-1}, with the same {m:U} as {m:M}, and the entries of {m:D} have the squares 9 and 0. The first is 3 or {m:-3}, and the second must be 0. That gives 2 matrices and no more.</p><p>They are {m:frac(1, 3)M} and {m:-frac(1, 3)M}. Check: {m:M^2=mat(72, 18; 36, 9)=9M} and {m:(frac(1, 3)M)^2=M}.</p></div>
+    </div>
+    <div class="q" data-answers="-1" data-mode="value">
+      <p class="qtext">The Fibonacci numbers start 1, 1, 2, 3, 5, 8, and each one is the sum of the two before it. Write {m:F_n} for the {m:n}th one, with {m:F_0=0}. Find the exact value of {m:F_102 F_100-(F_101)^2}. Type only the number.</p>
+      <ol class="ladder"><li>Work out the first few powers of {m:mat(1, 1; 1, 0)}. Where do the Fibonacci numbers appear?</li><li>The entries of the {m:n}th power are {m:F_(n+1)}, {m:F_n}, {m:F_n} and {m:F_(n-1)}. What does the expression in the question look like?</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That is the value 1 for an even power, such as {m:F_3 F_1-(F_2)^2=2-1=1}. Here the middle number is {m:F_101}, and 101 is odd.</li>
+        <li data-if="0">You treated the ratio of neighbours as if it never changed, which gives 0. The ratios settle down but are never equal, so the difference is small but not 0.</li>
+      </ul>
+      <div class="solution"><p>Let {m:M=mat(1, 1; 1, 0)}. Multiplying by {m:M} adds two neighbours: {m:F_(n+1)+F_n=F_(n+2)}. So, by induction, {m:M^n=mat(F_(n+1), F_n; F_n, F_(n-1))}.</p><p>Take determinants. {m:det M=1*0-1*1=-1}, and the determinant of a product is the product of the determinants, so {m:F_(n+1)F_(n-1)-(F_n)^2=(-1)^n}.</p><p>With {m:n=101} the power is odd, so the value is {m:-1}. The numbers {m:F_100}, {m:F_101} and {m:F_102} have 21 digits each, and you did not need any of them.</p><p>Diagonalising the same matrix gives more. Its eigenvalues are {m:frac(1+sqrt(5), 2)} and {m:frac(1-sqrt(5), 2)}, which lead to an exact formula for {m:F_n}.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

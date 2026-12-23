@@ -1196,6 +1196,37 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="-64" data-mode="value">
+      <p class="qtext">{m:y=e^x sin x}. Differentiating {m:y} twelve times gives {m:w e^x sin x}, where {m:w} is a number. Find {m:w}. Type only the number.</p>
+      <ol class="ladder"><li>Do not go straight to twelve. Differentiate four times, and simplify each time.</li><li>Write the fourth derivative as a number times {m:y}. What do four more derivatives do?</li></ol>
+      <ul class="wrong">
+        <li data-if="64">The size is right. Each group of four derivatives multiplies by {m:-4}, and there are three groups, so the sign is negative.</li>
+        <li data-if="-12">You added {m:-4} three times. Each group of four derivatives multiplies what is there, so work out {m:(-4)^3}.</li>
+        <li data-if="-4">That is the number after four derivatives. There are eight more to do.</li>
+      </ul>
+      <div class="solution"><p>The first derivative is {m:e^x(sin x+cos x)}. The second is {m:2e^x cos x}, because the sine terms cancel. The third is {m:2e^x(cos x-sin x)}. The fourth is {m:-4e^x sin x}, which is {m:-4y}.</p>
+        <p>So every four derivatives multiply by {m:-4}. After twelve, {m:w=(-4)^3=-64}.</p>
+        <p>This is an induction in steps of 4. {m:P(n)}: the derivative of order {m:4n} is {m:(-4)^n y}. The four lines above are the basis, and also the step, because {m:(-4)^k} is a constant and stays in front.</p></div>
+    </div>
+    <div class="q" data-answers="18" data-mode="value">
+      <p class="qtext">A post office sells only 4 p stamps and 7 p stamps, as many as you want of each. Every whole number of pence from {m:N} upwards can be paid exactly, and {m:N} is as small as possible. Find {m:N}. Type only the number.</p>
+      <ol class="ladder"><li>Adding one 4 p stamp turns a way to pay {m:k} into a way to pay {m:k+4}. How many amounts in a row does the basis then need?</li><li>List the amounts that can be made, and look for the first run of four in a row.</li></ol>
+      <ul class="wrong">
+        <li data-if="17">17 cannot be paid: taking away no 7 p stamp, one or two leaves 17, 10 or 3. {m:N} itself can be paid.</li>
+        <li data-if="14">14 can be paid as {m:7+7}, and so can 15 and 16. But 17 cannot, so the run breaks.</li>
+        <li data-if="11">11 can be paid as {m:4+7}, but 13 cannot be paid.</li>
+        <li data-if="28">Every amount from 28 can be paid, but so can some smaller ones. Look for four amounts in a row.</li>
+      </ul>
+      <div class="solution"><p>The basis has four cases: {m:18=4+7+7}, {m:19=4+4+4+7}, {m:20=5*4} and {m:21=3*7}. The step: if {m:k} can be paid, add a 4 p stamp, and {m:k+4} can be paid. So 18, 19, 20 and 21 give 22, 23, 24 and 25, and so on for ever.</p>
+        <p>One basis case would not be enough. From 18 alone, the step reaches only 22, 26, 30 and so on.</p>
+        <p>17 cannot be paid. With no 7 p stamp, one or two, the rest is 17, 10 or 3, and none of these is a multiple of 4. Three 7 p stamps are already too much. So {m:N=18}.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

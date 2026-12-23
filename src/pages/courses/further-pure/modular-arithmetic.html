@@ -1358,6 +1358,43 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="25 or 76" data-mode="value">
+      <p class="qtext">{m:6^2=36} ends in 6, the number you started with. Find both two-digit numbers {m:x} (from 10 to 99) for which {m:x^2} ends in the same two digits as {m:x}. Type them like <span class="typed">41 or 83</span>.</p>
+      <ol class="ladder"><li>{m:x^2-x} must be divisible by 100. Factorise it.</li><li>{m:x} and {m:x-1} have no common factor other than 1. So how can the factors 4 and 25 be shared between them?</li></ol>
+      <ul class="wrong">
+        <li data-if="25">That one works. There is another: let 25 divide {m:x-1}, and 4 divide {m:x}.</li>
+        <li data-if="76">That one works. There is another: let 25 divide {m:x}, and 4 divide {m:x-1}.</li>
+      </ul>
+      <div class="solution">
+        <p>You need {m:x^2=x~"(mod 100)"}, so 100 divides {m:x(x-1)}.</p>
+        <p>{m:x} and {m:x-1} are next to each other, so they have no common factor other than 1. So 25 must divide one of them completely, and 4 must divide one of them completely. That gives four cases.</p>
+        <p>If 100 divides {m:x}, or 100 divides {m:x-1}, then {m:x} is 0 or 1 modulo 100. Neither is a two-digit number.</p>
+        <p>If 25 divides {m:x} and 4 divides {m:x-1}, then {m:x} is 25, 50 or 75 and leaves remainder 1 when divided by 4. Only 25 does.</p>
+        <p>If 25 divides {m:x-1} and 4 divides {m:x}, then {m:x} is 26, 51 or 76 and is a multiple of 4. Only 76 is.</p>
+        <p>So the numbers are 25 or 76, and there are no more: {m:25^2=625} and {m:76^2=5776}.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="-5" data-mode="value">
+      <p class="qtext">Here is a way to test for 17. Write a number as {m:10a+b}, where {m:b} is its last digit. It is divisible by 17 exactly when {m:a+kb} is. Find the whole number {m:k}, with {m:-8<=k<=8}, that makes this true. Type only the number.</p>
+      <ol class="ladder"><li>Multiply {m:10a+b} by a number that turns the {m:10a} into {m:a} modulo 17.</li><li>You need the inverse of 10 modulo 17. Then change it by 17 so that it is between {m:-8} and 8.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">Check the sign: {m:10*5=50}, which leaves remainder 16. That is {m:-1}, not 1.</li>
+        <li data-if="12">12 is the inverse of 10 modulo 17, so it does work. Take away 17 to bring it between {m:-8} and 8.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:10*12=120=7*17+1}, so 12 is the inverse of 10 modulo 17. And {m:12=-5~"(mod 17)"}.</p>
+        <p>Multiply {m:10a+b} by 12: {m:12(10a+b)=120a+12b=a-5b~"(mod 17)"}. So if 17 divides {m:10a+b}, it divides {m:a-5b}.</p>
+        <p>It works the other way too. 12 and 17 have no common factor other than 1, so if 17 divides {m:12(10a+b)}, it divides {m:10a+b}. So {m:k=-5}.</p>
+        <p>No other {m:k} in the range works. Test the number 51, which is {m:3*17}: {m:5+k} must be a multiple of 17, and from {m:-8} to 8 only {m:k=-5} does that.</p>
+        <p>Try it on 2023: {m:202-5*3=187}, then {m:18-5*7=-17}. So 17 divides 2023.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>
