@@ -7,6 +7,7 @@
 // the GCSE course. Differences by design: no voice output at all, ten strands instead of six, Year 1 / Year 2
 // instead of Foundation / Higher, and maths written as native MathML ({m:...}).
 
+import { markPushSection } from './book-build-lib.mjs';
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -104,6 +105,7 @@ function renderBookContent(page, raw) {
   checkClosedAttributes(raw, page.slug);
   let html = raw;
   if (topic) html = addQuestionIds(html, topic.id);
+  if (topic) html = markPushSection(html, `a-level ${topic.id}`);
   else if (page.questionIdPrefix) html = addQuestionIds(html, page.questionIdPrefix);
   if (topic) {
     html = expandKnowMore(html, {

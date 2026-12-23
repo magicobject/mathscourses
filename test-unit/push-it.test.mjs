@@ -7,6 +7,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 // A source is a folder per topic with a page.html (KS3), or one file per topic (GCSE).
 const COURSES = [
   { id: 'ks3', dir: new URL('../src/book/ks3/units/', import.meta.url), file: (name) => `${name}/page.html`, idOf: (entry) => entry },
+  { id: 'a-level', dir: new URL('../src/pages/courses/a-level/', import.meta.url), file: (name) => `${name}.html`, idOf: (entry) => entry.replace(/[.]html$/, '') },
   { id: 'gcse', dir: new URL('../src/pages/courses/gcse/', import.meta.url), file: (name) => `${name}.html`, idOf: (entry) => entry.replace(/[.]html$/, '') },
 ];
 

@@ -7,6 +7,7 @@
 // by design: a topic is live when its page exists (no status field); a prerequisite written "<prefix>:<id>" points
 // into another book (`externalBooks`); topics in `boardParts` carry the exam boards they are for; no voice output.
 
+import { markPushSection } from './book-build-lib.mjs';
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -148,6 +149,7 @@ export async function buildTopicBook(config) {
     checkClosedAttributes(raw, page.slug);
     let html = raw;
     if (topic) html = addQuestionIds(html, topic.id);
+    if (topic) html = markPushSection(html, page.slug);
     html = html
       .replaceAll('{prereqs}', () => (topic ? renderPrereqs(topic.id, graph) : ''))
       .replaceAll('{unlocks}', () => (topic ? renderUnlocks(topic.id, graph) : ''))
