@@ -247,7 +247,8 @@ for (const u of live) {
   });
 
   test(`${u.id}: structure (28 to 36 questions, a warm-up, 4 or 5 taught sections each with a worked and a faded example and a check set, Flip it, Spot the mistake, Always/sometimes/never with Explain it, Challenge, I can, a calculator tag)`, () => {
-    assert.ok(qs.length >= 28 && qs.length <= 36, `${qs.length} questions`);
+    const core = questionsOf(html.split('<h2>Push it!</h2>')[0]); // "Push it!" is extra, on top of the unit
+    assert.ok(core.length >= 28 && core.length <= 36, `${core.length} questions`);
     assert.ok(numberedSections >= 4 && numberedSections <= 5, `${numberedSections} numbered sections`);
     assert.equal((html.match(/<div class="worked">/g) ?? []).length, numberedSections, 'one worked example per section');
     assert.equal((html.match(/<div class="worked faded">/g) ?? []).length, numberedSections, 'one faded example per section');

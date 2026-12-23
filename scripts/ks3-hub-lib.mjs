@@ -54,7 +54,7 @@ export function countQuestions(html) {
   let total = 0;
   const coreNumbers = [];
   for (const [, heading, question, questionText] of html.matchAll(/<h2[^>]*>(.*?)<\/h2>|(<div class="q"(?=[ >]))[^>]*>(?:\s*<p class="qtext"[^>]*>([\s\S]*?)<\/p>)?/g)) {
-    if (heading !== undefined) { optionalNow = /optional/i.test(heading); continue; }
+    if (heading !== undefined) { optionalNow = /optional|^Push it!/i.test(heading); continue; }
     if (question === undefined) continue;
     total += 1;
     const isMarkedOptional = questionText?.includes('Optional, GCSE topic') ?? false;
