@@ -91,9 +91,9 @@ test.describe('Keep exploring (Stage 4)', () => {
 
 test.describe('Polish (Stage 5)', () => {
   for (const bigIdeasPage of BIG_IDEAS_DATA.filter((candidate) => candidate.path !== BIG_IDEAS_HUB_PATH)) {
-    test(`${bigIdeasPage.path} has a closed note for the grown-up and prints without the site header, footer or interactive boxes`, async ({ page }) => {
+    test(`${bigIdeasPage.path} has a closed note for the adult and prints without the site header, footer or interactive boxes`, async ({ page }) => {
       await page.goto(bigIdeasPage.path);
-      const note = page.locator('details', { has: page.locator('summary', { hasText: 'A note for the grown-up' }) });
+      const note = page.locator('details', { has: page.locator('summary', { hasText: 'A note for the adult' }) });
       await expect(note).toHaveCount(1);
       expect(await note.evaluate((element) => (element as HTMLDetailsElement).open)).toBe(false);
       await page.emulateMedia({ media: 'print' });

@@ -1,0 +1,80 @@
+<main class="book" data-book-page="hub">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">University Maths</span>
+      <h1>What changes from school to university</h1>
+      <p class="lead">The short answer: school maths asks &ldquo;what is the answer?&rdquo; and university maths also asks &ldquo;how do you know?&rdquo; Here is one question answered both ways, so that you can see what that means.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">University Maths</a> <span aria-hidden="true">/</span> <span>What changes</span></nav>
+    <h2>One question, two answers</h2>
+    <p>A sequence is given by {m:u_n=frac(2n+1,n)}. Its first few terms are 3, 2.5, 2.33&hellip;, 2.25. What happens to {m:u_n} as {m:n} gets larger and larger?</p>
+    <div class="worked">
+      <h3>The school way</h3>
+      <ol class="steps">
+        <li>Divide each part of the numerator by {m:n}: {m:u_n=2+frac(1,n)}.</li>
+        <li>As {m:n} gets larger, {m:frac(1,n)} gets closer to 0.</li>
+        <li>So {m:u_n} gets closer to 2. The limit is 2.</li>
+      </ol>
+      <p>This is a good answer. It is right, and it says why.</p>
+    </div>
+    <p>But a careful friend could ask an awkward question. The terms get closer to 2, and they also get closer to 1.9, and to 0: every term is larger than those numbers, and the terms keep going down. So &ldquo;getting closer to&rdquo; cannot be the whole story. What is special about 2?</p>
+    <p>The university answer is to say what we mean. The terms get <em>as close to 2 as anyone could ask</em>, and then stay that close. They never get within 0.05 of 1.9.</p>
+    <div class="key">
+      <p><b>The {term:definition|definition}:</b> {m:u_n} tends to 2 if, for every number {m:epsilon>0}, there is a whole number {m:N} such that {m:abs(u_n-2)<epsilon} for every {m:n>N}. The Greek letter {m:epsilon} (epsilon) stands for the gap somebody has asked for.</p>
+    </div>
+    <p>Think of it as a game. Somebody names a gap. You must say how far along the sequence to go so that every later term is within that gap of 2. Suppose they say 0.01. You need {m:frac(1,n)<0.01}, so any {m:n} above 100 will do, and you win that round. To win every round at once, you need one argument that covers every gap.</p>
+    <div class="worked">
+      <h3>The university way</h3>
+      <ol class="steps">
+        <li>Let {m:epsilon>0}. (Whatever gap is asked for, the argument must work.)</li>
+        <li>Choose a whole number {m:N} with {m:N>=frac(1,epsilon)}. There is one, because the whole numbers go on for ever.</li>
+        <li>Suppose {m:n>N}. Then {m:n>frac(1,epsilon)}, so {m:frac(1,n)<epsilon}.</li>
+        <li>So {m:abs(u_n-2)=abs(2+frac(1,n)-2)=frac(1,n)<epsilon}.</li>
+        <li>This works for every {m:epsilon>0}, so {m:u_n} tends to 2.</li>
+      </ol>
+    </div>
+    <p>Both answers say 2. The second one does more: it says exactly what is being claimed, and it leaves no room for doubt. The {term:quantifier|quantifiers}, &ldquo;for every&rdquo; and &ldquo;there is&rdquo;, carry the meaning, and their order matters.</p>
+    <h3>Why go to the trouble?</h3>
+    <p>For this sequence the school answer was enough. But in the 1820s mathematicians were discovering infinite sums where plausible arguments gave false results. The sum on the <a href="why-study-maths.html">Why study maths?</a> page, whose total depends on the order, is one that will trip up anyone relying on &ldquo;gets closer to&rdquo;. An exact definition is what lets you walk safely where your intuition gives out.</p>
+    <details class="check-line"><summary>Turn it round: which gap?</summary><p>Somebody names a gap, and you find that {m:n>250} is exactly what you need: 250 itself is not far enough. What gap did they name? You need {m:frac(1,n)<epsilon} to be true for {m:n>250} and false for {m:n=250}, so {m:epsilon=frac(1,250)=0.004} fits. (So does any slightly smaller gap, as long as it is more than {m:frac(1,251)}.)</p></details>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>Side by side</h2>
+    <p>Neither column is better. University builds on what you do at school. Courses differ, so read &ldquo;usually&rdquo; into every line.</p>
+    <div class="qtable-wide" role="region" aria-label="School and university compared" tabindex="0">
+    <table class="key-table">
+      <caption>School and university maths compared</caption>
+      <thead><tr><th scope="col">What</th><th scope="col">At school</th><th scope="col">At university</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">The question</th><td>&ldquo;Find&rdquo;, &ldquo;solve&rdquo;, &ldquo;calculate&rdquo;</td><td>Those, and more often &ldquo;prove&rdquo;, &ldquo;decide whether&rdquo;, &ldquo;give an example&rdquo;</td></tr>
+        <tr><th scope="row">An answer</th><td>A number or an expression, with working</td><td>An argument in sentences that someone else can follow</td></tr>
+        <tr><th scope="row">Definitions</th><td>Helpful descriptions</td><td>Exact, learned word for word, and used in the first line of many proofs</td></tr>
+        <tr><th scope="row">Practice</th><td>Many questions of each kind</td><td>A few questions, often each of a different kind, taking hours or days</td></tr>
+        <tr><th scope="row">Pace</th><td>A topic a week or two, with time to go over it in class</td><td>New ideas in every lecture, made sense of afterwards in your own time</td></tr>
+        <tr><th scope="row">Being stuck</th><td>A sign to ask the teacher</td><td>Where most of the work, and most of the learning, happens</td></tr>
+        <tr><th scope="row">Choice</th><td>One syllabus</td><td>Mostly set at first, then more and more of your own choosing</td></tr>
+        <tr><th scope="row">Your time</th><td>Planned for you</td><td>Mostly planned by you</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h2>What stays the same</h2>
+    <p>The skills you have are still needed. You will use algebra every day, and being fluent with it leaves you free to think about the new ideas. Calculus carries on where it stopped. Some courses are mostly about methods and calculation, and feel familiar from the start.</p>
+    <p>The proofs you have met already are the real thing, only shorter: <a href="../courses/a-level/proof-contradiction.html">{m:sqrt(2)} is irrational</a> is proved at university in the same way as at school.</p>
+
+    <h2>Is it harder?</h2>
+    <p>Yes, and in a way that can be misread. Students who have always found maths quick meet, often for the first time, questions they cannot start. It can feel like proof that they do not belong. It is not. The questions have changed, and everybody in the room is learning a new skill at once. It is learned like any other, by practice, and <a href="coping.html">Coping with the change</a> says how.</p>
+    <p>There is a reward on the other side. The day you finish a proof of your own, you are not hoping it is right. You know.</p>
+    <p><b>Next:</b> <a href="foundations.html">try some</a>, or <a href="map.html">see the whole map</a>.</p>
+  </div>
+</section>
+</main>

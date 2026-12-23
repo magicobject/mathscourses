@@ -124,10 +124,12 @@ function runUnitTestsOnlyAndExit() {
 if (fromHook && playwrightRunningHere()) runUnitTestsOnlyAndExit();
 
 const waitStartMs = Date.now();
+let hasReportedWaiting = false;
 while (!takeLock()) {
   if (fromHook) runUnitTestsOnlyAndExit();
   if (Date.now() - waitStartMs > 30 * 60_000) { console.error('test:changed: another test run held the lock for 30 minutes.'); process.exit(1); }
-  if (Date.now() - waitStartMs < 1000) console.log('test:changed: another test run is going; waiting for it to finish.');
+  if (!hasReportedWaiting) console.log('test:changed: another test run is going; waiting for it to finish.');
+  hasReportedWaiting = true;
   Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 5000);
 }
 process.on('exit', () => releaseLock(lockDir));

@@ -1,0 +1,200 @@
+<main class="book strand-uni-applied" data-book-page="topic" data-topic="calculus">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">University Maths &middot; A taste of year 1</span>
+      <h1>Calculus and differential equations</h1>
+      <p class="lead">You are standing on a hillside in thick fog. Whichever straight path you try, the ground goes up. Are you at the bottom of a dip? The answer is not what almost everyone expects.</p>
+      {when}
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">University Maths</a> <span aria-hidden="true">/</span> <span>Calculus and differential equations</span></nav>
+    <h2>1. A puzzle to start with</h2>
+    <p>In the fog you can see nothing, so you test the ground with your feet. You walk a little way north: it goes up. Back to where you began, then a little way east: up again. South-west, up. You try every straight line there is, and each one starts by going up.</p>
+    <p>So you must be at a lowest point. What else could you be?</p>
+    <p>Here is a map of some ground that says otherwise. You are at (0, 0), and the height of the ground at {m:(x, y)} is</p>
+    <p class="sum-line">{m:f(x, y)=(y-x^2)(y-3x^2)}</p>
+    {fig:calculus-fog}
+    <p>The height is 0 where you stand. In the shaded strip between the two curves the ground is below 0, and everywhere else off the curves it is above 0. Every straight line through (0, 0) starts outside the strip, so every straight path starts by going up.</p>
+    <div class="q" data-answers="-1" data-mode="value">
+      <p class="qtext">Now follow a <em>curved</em> path from (0, 0), along {m:y=2x^2}. What is the height of the ground when you reach {m:x=1}?</p>
+      <ol class="ladder"><li>Find {m:y} first. When {m:x=1} on this path, {m:y=2}.</li><li>Put {m:x=1} and {m:y=2} into {m:(y-x^2)(y-3x^2)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">Check the second bracket: {m:2-3=-1}, not 1.</li>
+        <li data-if="3">You may have used {m:y=4}, which is {m:(2x)^2}. On this path {m:y} is 2 lots of {m:x^2}.</li>
+      </ul>
+      <div class="solution"><p>{m:(2-1)(2-3)=-1}. The ground is lower than where you started. And you were going down all the way: at any {m:x} on this path the height is {m:(2x^2-x^2)(2x^2-3x^2)=-x^4}, which is below 0 however close to the start you are.</p></div>
+    </div>
+    <p>So you were never at the bottom of a dip. There is lower ground right beside you, as close as you like, and no straight path finds it. Testing one direction at a time is not enough.</p>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    {roadmap}
+    <h2>2. The question behind it</h2>
+    <p>School calculus is about one quantity that depends on one other: a height that depends on time, say. The world is seldom so tidy. The temperature of the air depends on where you are, how high you are and what time it is. The fog puzzle shows that going from one variable to two is not a small step. Things can happen that a single graph could never show.</p>
+    <p>This subject asks: <b>how do you describe and predict anything that changes?</b> It carries school calculus on in two directions.</p>
+    <ul class="tick">
+      <li><b>More variables.</b> Slopes in every direction, areas and volumes under surfaces, and quantities with a value at every point of space, such as the wind.</li>
+      <li><b>From the rates back to the thing itself.</b> The laws of nature often say how fast something is changing. A <a href="../courses/a-level/differential-equations.html">differential equation</a> writes that down, and solving it tells you the future.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Where you have met it at school</h2>
+    <p>This subject carries straight on from school calculus.</p>
+    <ul class="tick">
+      <li><a href="../courses/a-level/differentiation-rules.html">Differentiation</a> and <a href="../courses/a-level/definite-integrals.html">integration</a>: you will use the same rules, in larger problems.</li>
+      <li><a href="../courses/a-level/differentiation-applications.html">Stationary points</a>: a gradient of zero, and then a test to see what kind of point it is.</li>
+      <li><a href="../courses/a-level/differential-equations.html">Differential equations</a> with separable variables, such as growth and decay.</li>
+      <li>In mechanics, <a href="../courses/a-level-mechanics/kinematics-calculus.html">velocity and acceleration</a> as rates of change.</li>
+    </ul>
+    <p>So being fluent with school calculus pays off here.</p>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>4. A taste</h2>
+    <p>How do you differentiate something that depends on two variables? The first idea is to change one of them and hold the other still.</p>
+    {words}
+    <div class="key">
+      <p><b>Definition.</b> Let {m:f} be a function of {m:x} and {m:y}. The {term:partial-derivative|partial derivative} of {m:f} with respect to {m:x} is</p>
+      <p class="sum-line">{m:lim(h->0) frac(f(x+h,y)-f(x,y),h)}</p>
+      <p>It is written {m:frac(partial f,partial x)}. To find it, differentiate with respect to {m:x} and treat {m:y} as a constant. For {m:frac(partial f,partial y)}, differentiate with respect to {m:y} and treat {m:x} as a constant.</p>
+    </div>
+    <p>The curly {m:partial} is a signal that other variables are being held still. If {m:f} is the height of the ground, with {m:x} pointing east and {m:y} north, these are the slopes you feel walking east and walking north. Put the two together as an arrow and you have the {term:gradient-vector|gradient}. Where it is not zero, it points straight uphill, in the steepest direction.</p>
+    <div class="worked">
+      <h3>An example, with its proof</h3>
+      <p>Take {m:f(x, y)=x^2y^3}. Differentiate with respect to {m:x}, and then differentiate the result with respect to {m:y}. Now do it in the other order. What do you notice?</p>
+      <ol class="steps">
+        <li>{m:x} first: {m:2xy^3}. Then {m:y}: {m:6xy^2}.</li>
+        <li>{m:y} first: {m:3x^2y^2}. Then {m:x}: {m:6xy^2}. The same!</li>
+        <li>That was no accident. Take any term {m:x^m y^n} with {m:m} and {m:n} at least 1. In either order the result is {m:mn x^(m-1) y^(n-1)}, because {m:mn=nm}.</li>
+        <li>If a term has no {m:x}, or no {m:y}, both orders give 0. Every polynomial is a sum of terms like these, multiplied by constants, so the order never matters for a polynomial.</li>
+      </ol>
+      <p>It is true for a much wider family of functions, but not for every function, and finding the exact condition is part of the subject.</p>
+    </div>
+    <div class="worked">
+      <h3>A non-example</h3>
+      <p>At school, a gradient of zero usually meant a maximum or a minimum. With two variables, both partial derivatives can be 0 at a point that is neither.</p>
+      <ol class="steps">
+        <li>Let {m:f(x, y)=x^2-y^2}. The partial derivatives are {m:2x} and {m:-2y}, and both are 0 at (0, 0).</li>
+        <li>Walk along the x-axis from there, and the height is {m:x^2}: you go up both ways.</li>
+        <li>Walk along the y-axis, and the height is {m:-y^2}: you go down both ways.</li>
+      </ol>
+      <p>This is a {term:saddle-point|saddle point}, shaped like a saddle, or like a mountain pass.</p>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Now you try</h2>
+    <p class="intro">Take your time. Every question has clues, and nobody is counting.</p>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">Let {m:f(x, y)=x^3y+5y^2}. Find the value of {m:frac(partial f,partial x)} at the point (2, 1).</p>
+      <ol class="ladder"><li>Treat {m:y} as a constant, like 7. What happens to a term with no {m:x} in it?</li><li>{m:frac(partial f,partial x)=3x^2y}. Now put in {m:x=2} and {m:y=1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="22">You differentiated {m:5y^2} as well. With {m:y} held still, that term is a constant.</li>
+        <li data-if="18">That is {m:frac(partial f,partial y)}, the slope in the y direction.</li>
+        <li data-if="13">That is the value of {m:f} itself. The question asks for a slope.</li>
+      </ul>
+      <div class="solution"><p>With {m:y} constant, {m:x^3y} gives {m:3x^2y} and {m:5y^2} gives 0. At (2, 1) that is {m:3*4*1=12}. If you walk in the x direction from there, the ground climbs 12 up for 1 along.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Each of these surfaces is level at (0, 0): both partial derivatives are 0 there. Which one has a saddle point at (0, 0)?</p>
+      <ul class="options">
+        <li data-correct>The surface with height x times y</li>
+        <li data-why="Squares are never negative, so the height is 0 at the origin and positive everywhere else: the bottom of a dip.">The surface with height x&sup2; + y&sup2;</li>
+        <li data-why="The height is 0 at the origin and negative everywhere else, so this is the top of a hill.">The surface with height &minus;x&sup2; &minus; 3y&sup2;</li>
+        <li data-why="This is a dip again. It is steeper in the y direction, but it goes up in every direction.">The surface with height x&sup2; + 5y&sup2;</li>
+      </ul>
+      <ol class="ladder"><li>A saddle goes up in some directions and down in others. For each surface, can the height be positive? Can it be negative?</li><li>For the first one, walking along the axes tells you nothing. Try walking along {m:y=x}, and then along {m:y=-x}.</li></ol>
+      <div class="solution"><p>Take the height {m:xy}. Along {m:y=x} it is {m:x^2}, so you go up. Along {m:y=-x} it is {m:-x^2}, so you go down. Along the axes it stays at 0. So (0, 0) is a saddle point, turned round so that its high and low directions run diagonally.</p></div>
+    </div>
+    <div class="q" data-answers="2" data-mode="value" data-reverse>
+      <p class="qtext">Now backwards: you are given the slopes and not the surface. A polynomial {m:f(x, y)} has {m:frac(partial f,partial x)=4xy+1} and {m:frac(partial f,partial y)=a x^2+5}. What must {m:a} be?</p>
+      <ol class="ladder"><li>Look back at the example. What do you get if you differentiate each of these with respect to the <em>other</em> variable?</li><li>The two orders must agree, so {m:4x=2a x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">Differentiate {m:a x^2} with respect to {m:x}: it gives {m:2a x}, not {m:a x}.</li>
+        <li data-if="0.5;1/2">Compare again: {m:4x} has to equal {m:2a x}.</li>
+        <li data-if="8">Differentiating {m:a x^2} brings the 2 down as a multiplier, so {m:2a=4}.</li>
+      </ul>
+      <div class="solution"><p>Differentiate the first with respect to {m:y}: {m:4x}. Differentiate the second with respect to {m:x}: {m:2a x}. They must be equal for every {m:x}, so {m:a=2}. The surface is {m:f(x, y)=2x^2y+x+5y}, with any constant added. For any other {m:a}, no such surface exists: slopes cannot be chosen freely.</p></div>
+    </div>
+    <h3>From the rates to the thing itself</h3>
+    <p>Now the other direction. A hot drink cools quickly at first, then more slowly. A good model says that its rate of cooling is proportional to how much hotter than the room it is. If the room is at 20 degrees and the drink is at {m:T} degrees after {m:t} minutes, that is the equation</p>
+    <p class="sum-line">{m:frac(dT,dt)=-k(T-20)}</p>
+    <p>Before you solve such an equation, you can learn a good deal by asking what it says.</p>
+    <div class="q" data-answers="40" data-mode="value" data-reverse>
+      <p class="qtext">In this model, the drink is cooling at 3 degrees a minute when it is at 80 degrees. At what temperature will it be cooling at 1 degree a minute?</p>
+      <ol class="ladder"><li>At 80 degrees, how much hotter than the room is the drink?</li><li>It is 60 degrees hotter, and cooling at 3 degrees a minute. For a third of that rate, how much hotter than the room must it be?</li></ol>
+      <ul class="wrong">
+        <li data-if="26.67;26.7;80/3">You took a third of 80. The rate depends on how much hotter than the <em>room</em> the drink is, not on its own temperature.</li>
+        <li data-if="20">That is how much hotter than the room it is. What does the thermometer in the drink say?</li>
+        <li data-if="60">At 60 degrees it is 40 hotter than the room, so it is cooling at 2 degrees a minute.</li>
+      </ul>
+      <div class="solution"><p>At 80 degrees it is 60 degrees hotter than the room, so {m:3=60k} and {m:k=frac(1,20)}. For a rate of 1 you need {m:T-20=20}, so {m:T=40}. You never had to solve the equation.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The number of fish in a lake follows {m:frac(dP,dt)=frac(1,10) P(1-frac(P,500))}, where {m:t} is in years. There are 200 fish now. What does the equation predict in the long run?</p>
+      <ul class="options">
+        <li data-correct>The number rises, more and more slowly at the end, and settles towards 500</li>
+        <li data-why="As P gets near 500 the bracket shrinks to 0, and so does the rate. The number cannot run away past 500.">The number grows faster and faster for ever</li>
+        <li data-why="At 500 the rate of change is 0. Nothing in the equation makes the number fall from there.">The number rises to 500 and then falls back to 0</li>
+        <li data-why="At 200 the rate is 20 times 0.6, which is 12 fish a year, so the number is changing.">The number stays at 200</li>
+      </ul>
+      <ol class="ladder"><li>Work out whether the rate of change is positive, negative or zero when {m:P=200}.</li><li>For which values of {m:P} is the rate of change 0? What is its sign a little below and a little above each of them?</li></ol>
+      <div class="solution"><p>The rate is 0 when {m:P=0} or {m:P=500}, positive in between, and negative above 500. Starting from 200 the number must rise, and it slows down as it nears 500. This way of thinking still works for equations that nobody can solve with a formula, and that is most of them.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. What it is used for</h2>
+    <ul class="tick">
+      <li><b>Weather and climate.</b> A forecast is a set of differential equations for air, heat and water, solved step by step on a computer.</li>
+      <li><b>The spread of disease.</b> Equations for how fast people catch an infection and recover show what a vaccine, or staying at home, might do.</li>
+      <li><b>Electricity, light and radio.</b> All of them are described by four equations about how {term:field-of-values|fields} change from place to place and from moment to moment.</li>
+      <li><b>Machine learning.</b> Many systems learn by walking downhill: they work out the gradient of their error, which may depend on millions of variables, and take a small step the other way.</li>
+    </ul>
+
+    <h2>6. A little history</h2>
+    <p>Isaac Newton and Gottfried Leibniz worked out calculus separately in the second half of the 1600s. In 1687 Newton published his laws of motion and gravity, and showed that they explain the paths of the planets.</p>
+    <p>In the 1700s Leonhard Euler, Jean d&rsquo;Alembert and others took calculus to several variables, to describe vibrating strings and flowing water. In 1828 George Green, who worked in his family&rsquo;s windmill and had very little schooling, published an essay with a theorem that now appears in vector calculus courses everywhere.</p>
+    <p>In the 1860s James Clerk Maxwell used his equations for electricity and magnetism to work out the speed of the waves they predicted. It matched the speed of light, and so he concluded that light is one of those waves.</p>
+    <p>The fog puzzle is old too. In the late 1800s Giuseppe Peano used a surface like that one to show that a proposed test for highest and lowest points does not work.</p>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>7. Where it can take you</h2>
+    <p>Here is something that later theory proves. At every moment there is at least one place on Earth where the wind is not blowing along the ground at all. (That is for a model in which the wind changes smoothly from place to place.) You cannot comb a hairy ball flat, and you cannot have wind everywhere at once.</p>
+    <p>And here is something you can reach now. Draw the graph of {m:y=e^(-x^2)}. It is the shape behind the normal distribution: a smooth hump that never quite touches the axis. What is the whole area under it?</p>
+    <p>Integration, as you know it, gets stuck. It has been proved that no formula made from the usual functions differentiates to give {m:e^(-x^2)}. And yet the area is known exactly. It is</p>
+    <p class="sum-line">{m:sqrt(pi)}</p>
+    <p>The way to find it is a lovely trick, and you can follow it with A-level integration. Instead of one hump, think of a round hill, whose height at {m:(x, y)} is {m:e^(-x^2-y^2)}. The problem looks harder, because now it is about a volume. But the hill is round, so you can slice it into thin upright rings, like the layers of an onion. Can you find its volume?</p>
+    <details class="check-line"><summary>A clue</summary><p>Take the ring at distance {m:r} from the centre, with a tiny thickness {m:dr}. Its height is {m:e^(-r^2)}. Unroll it, and it is nearly a flat strip as long as the circle, {m:2pi r}. So its volume is about {m:2pi r e^(-r^2) dr}. Add them all up with an integral, and look for a function whose derivative is {m:2r e^(-r^2)}.</p></details>
+    <details class="check-line"><summary>The volume, and the area</summary><p>The derivative of {m:-e^(-r^2)} is {m:2r e^(-r^2)}. That extra {m:r}, from the length of the circle, is what lets you integrate. From {m:r=0} outwards for ever, the volume is {m:pi(0-(-1))=pi}. Now slice the same hill in straight lines instead. The height is {m:e^(-x^2)} times {m:e^(-y^2)}, so the volume is also the area under the hump multiplied by itself. If the area times itself is {m:pi}, the area is {m:sqrt(pi)}. Going up a dimension made the problem easier, and the circles explain the {m:pi}.</p></details>
+    {needs-and-leads-to}
+    <h3>How did that feel?</h3>
+    <p>If you liked reading a prediction out of an equation, or picturing a surface you could walk on, the applied side of a degree has a great deal for you. If the fog puzzle left you wanting to know exactly when a test can be trusted, that is the question <a href="analysis.html">analysis</a> asks.</p>
+    <ul class="checklist" data-checklist="calculus">
+      <li><label><input type="checkbox"> find a partial derivative, and say what it means on a hillside</label></li>
+      <li><label><input type="checkbox"> explain why a level point need not be a maximum or a minimum</label></li>
+      <li><label><input type="checkbox"> say something true about the future from a differential equation, without solving it</label></li>
+    </ul>
+    <p><b>Next:</b> <a href="linear-algebra.html">Linear algebra</a>, or <a href="map.html">the map of a degree</a>.</p>
+  </div>
+</section>
+</main>

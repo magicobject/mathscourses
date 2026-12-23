@@ -19,6 +19,19 @@
 .bi-box button:focus-visible,
 .bi-box input:focus-visible{outline:3px solid #0f2440;outline-offset:2px;}
 
+/* The hub: jump links, the grid of page cards and the search box. #1b2430 and #0f2440 on white, as above; #4a5261 on white is about 7.8:1. */
+.bi-jump ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:16px 0;}
+.bi-jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid #0f2440;border-radius:8px;background:#fff;color:#0f2440;font-weight:700;}
+.bi-idea{margin:28px 0 0;scroll-margin-top:90px;}
+.bi-grid{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;}
+.bi-page{display:flex;gap:14px;align-items:flex-start;padding:14px;border:1px solid #dfd8c4;border-radius:10px;background:#fff;color:#1b2430;min-width:0;}
+.bi-finder{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;}
+.bi-finder label{display:block;font-weight:700;}
+.bi-finder input,.bi-finder select{font:inherit;min-height:44px;box-sizing:border-box;padding:8px 10px;border:2px solid #0f2440;border-radius:8px;background:#fff;color:#1b2430;max-width:100%;}
+.bi-finder input{width:min(100%,360px);}
+.bi-finder select:focus-visible{outline:3px solid #0f2440;outline-offset:2px;}
+.bi-jump[hidden],.bi-idea[hidden],.bi-page[hidden]{display:none;}
+
 /* Printing a Big Ideas page (Stage 5): plain black on white, no site chrome, nothing that needs a screen.
    Answer folds stay as they are on screen (closed), so a printed page works as a worksheet. */
 @media print {
