@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import type { Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { reloadFresh } from './support/reload-fresh';
 
 // The Further Pure engine, build step E2 (docs/further-pure-engine-design.md): the complex answer mode in a real page,
 // and an Argand figure. No Further topic page exists yet, so the demo questions are put into the real hub page by the
@@ -115,7 +116,7 @@ test.describe('a complex answer in a real page', () => {
     await openDemo(page);
     const q = await ask(page, 1, '1-2i and 1+2i');
     await expect(q).toHaveClass(/q-correct/);
-    await page.reload();
+    await reloadFresh(page);
     const one = await ask(page, 1, '1+2i');
     await expect(one.locator('.q-feedback')).toContainText('That is one root');
   });

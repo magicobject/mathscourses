@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { openFresh } from './support/reload-fresh';
 
 // The Statistics "The normal distribution" page in a real browser: typed answers are marked as the page promises
 // (a correctly rounded answer is right, a value rounded differently is not, and where a table route rounds
@@ -62,9 +63,9 @@ test.describe('the normal page marks answers as it promises', () => {
 
   test('where a table rounds differently, both the calculator and the table answer are right', async ({ page }) => {
     await expect(await answer(page, TABLE_ROUTE, '0.8042')).toHaveClass(/q-correct/);
-    await page.goto(PAGE_PATH);
+    await openFresh(page, PAGE_PATH);
     await expect(await answer(page, TABLE_ROUTE, '0.8041')).toHaveClass(/q-correct/);
-    await page.goto(PAGE_PATH);
+    await openFresh(page, PAGE_PATH);
     await expect(await answer(page, TABLE_ROUTE, '0.804')).not.toHaveClass(/q-correct/);
   });
 
@@ -189,7 +190,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     test.setTimeout(150_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       const q = await answer(page, MORE, '0.4483');
       await q.getByRole('button', { name: /clue/i }).first().click();
       expect(await violations(page), `${scheme}: wrong answer and a hint`).toEqual([]);

@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Locator, Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { openFresh, reloadFresh } from './support/reload-fresh';
 
 // The Further Pure "Simultaneous equations with matrices" page in a real browser: typed numbers, lists of values, columns and
 // grids (2 by 2 and 3 by 3, with fractions) are marked as the page promises, the author's own messages show for the common
@@ -53,7 +54,7 @@ test.describe('the Simultaneous equations page marks answers as it promises', ()
       await q.getByLabel('Your answer').fill(typedAnswer);
       await q.getByRole('button', { name: 'Check' }).click();
       await expect(q, typedAnswer).toHaveClass(/q-correct/);
-      await page.reload();
+      await reloadFresh(page);
     }
   });
 
@@ -223,7 +224,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     test.setTimeout(150_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       const q = page.locator(TWO_VALUES).first();
       await q.getByLabel('Your answer').fill('36');
       await q.getByRole('button', { name: 'Check' }).click();
@@ -240,7 +241,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     test.setTimeout(150_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       const q = page.locator(FRACTION_COLUMN).first();
       await fillAndCheck(q, [['1'], ['7']]);
       expect(await violations(page), `${scheme}: wrong column answer`).toEqual([]);
@@ -254,7 +255,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     test.setTimeout(150_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       const q = page.locator(THREE_BY_THREE).first();
       await fillAndCheck(q, [['1', '1', '1'], ['1', '2', '-1'], ['1', '1', '-3']]);
       expect(await violations(page), `${scheme}: wrong 3 by 3 answer`).toEqual([]);
@@ -268,7 +269,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     test.setTimeout(150_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       const q = page.locator('.q[data-type="mc"]', { hasText: 'Dev says' });
       await q.getByRole('button', { name: /He is right/ }).click();
       const written = page.locator('.exam-section .q[data-type="show"]').first();

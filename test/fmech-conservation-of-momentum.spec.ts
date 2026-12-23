@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { reloadFresh } from './support/reload-fresh';
 
 // The Further Mechanics "Collisions in a line: conservation of momentum" page in a real browser: typed answers are
 // marked as the page promises (a right answer is right, a value from a named slip gets its own message), the figures
@@ -51,7 +52,7 @@ test.describe('the conservation of momentum page marks answers as it promises', 
 
   test('an answer to 3 significant figures is right written as 7.00 or as 7', async ({ page }) => {
     await expect(await answer(page, HAMMER_SPEED, '7.00')).toHaveClass(/q-correct/);
-    await page.reload();
+    await reloadFresh(page);
     await expect(await answer(page, HAMMER_SPEED, '7')).toHaveClass(/q-correct/);
   });
 

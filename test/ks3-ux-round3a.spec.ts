@@ -3,6 +3,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { openFresh } from './support/reload-fresh';
 
 const HUB = '/courses/ks3/';
 const PLOTTER_UNIT = '/courses/ks3/y9-line-equations.html';
@@ -52,7 +53,7 @@ test('S1: the plotter still works and is axe-clean, light and dark, at 320 and 1
     await page.setViewportSize({ width, height: 800 });
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PLOTTER_UNIT);
+      await openFresh(page, PLOTTER_UNIT);
       const tool = page.locator('.manip[data-manip="graph-plotter"]').first();
       await tool.locator('.gp-input').first().fill('3');
       await expect(tool.locator('.gp-equation')).toContainText('3x');

@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { openFresh, reloadFresh } from './support/reload-fresh';
 
 // The Further Pure "Taylor series and limits" page in a real browser: typed answers are marked as the page promises (any equal number,
 // a fraction or its decimal), the author's own message shows for a common slip, a multiple-choice option (picked by its written letter,
@@ -43,7 +44,7 @@ test.describe('the Taylor series and limits page marks answers as it promises', 
     for (const typed of ['-1/18', '-2/36']) {
       await answer(page, q, typed);
       await expect(q, typed).toHaveClass(/q-correct/);
-      await page.reload();
+      await reloadFresh(page);
     }
   });
 
@@ -56,7 +57,7 @@ test.describe('the Taylor series and limits page marks answers as it promises', 
     for (const typed of ['9/2', '4.5']) {
       await answer(page, q, typed);
       await expect(q, typed).toHaveClass(/q-correct/);
-      await page.reload();
+      await reloadFresh(page);
     }
   });
 
@@ -182,7 +183,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     test.setTimeout(150_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       const q = page.locator(FRACTION_QUESTION);
       await answer(page, q, '1/18');
       await q.getByRole('button', { name: /clue/i }).first().click();
@@ -197,7 +198,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     test.setTimeout(150_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       const q = page.locator(CHOICE_QUESTION, { hasText: CHOICE_TEXT });
       for (const letter of ['A', 'B', 'C']) {
         await q.locator(`.mc button[data-letter="${letter}"]`).click();

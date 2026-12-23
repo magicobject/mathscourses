@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Locator, Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { openFresh } from './support/reload-fresh';
 
 // The Further Pure "Proof by induction" page in a real browser: typed answers and matrix grids are marked as the page
 // promises, the author's own messages show for the common slips, a multiple-choice option explains itself, a written proof
@@ -171,7 +172,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     test.setTimeout(150_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       const q = page.locator(SQUARES).first();
       await q.getByLabel('Your answer').fill('80');
       await q.getByRole('button', { name: 'Check' }).click();
@@ -188,7 +189,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     test.setTimeout(150_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       await fillAndCheck(page.locator(POWER), [['3', '2'], ['-2', '-1']]);
       const proof = page.locator('.exam-section .q[data-type="show"]').first();
       await proof.getByRole('button', { name: /show me the mark scheme/ }).click();
