@@ -239,7 +239,7 @@
 <section>
   <div class="wrap narrow">
     <h2>2. Powers of sin x and cos x</h2>
-    <p>Now take {m:S_n=int(0, pi/2) sin^n x dx}. Parts needs a product, so write {m:sin^n x=sin^(n-1) x*sin x} and integrate the {m:sin x}. This time the working brings back {m:sin^(n-2) x}, two powers lower, because the derivative of {m:sin^(n-1) x} is {m:(n-1)sin^(n-2) x cos x}, and the extra {m:cos^2 x} can be written as {m:1-sin^2 x}. The result steps down by 2, so there are <em>two</em> base cases to find directly, {m:S_0} and {m:S_1}, one for even {m:n} and one for odd {m:n}.</p>
+    <p>Now take {m:S_n=int(0, pi/2) sin^n x dx}. Parts needs a product, so write {m:sin^n x=sin^(n-1) x sin x} and integrate the {m:sin x}. This time the working brings back {m:sin^(n-2) x}, two powers lower, because the derivative of {m:sin^(n-1) x} is {m:(n-1)sin^(n-2) x cos x}, and the extra {m:cos^2 x} can be written as {m:1-sin^2 x}. The result steps down by 2, so there are <em>two</em> base cases to find directly, {m:S_0} and {m:S_1}, one for even {m:n} and one for odd {m:n}.</p>
     <figure class="figure-lg">{fig:reduction-formulae-sine-powers}<figcaption>The curves {m:y=sin^2 x} (solid), {m:y=sin^4 x} (dashed) and {m:y=sin^8 x} (dotted) from 0 to {m:pi/2}. All three end at the dot {m:(pi/2, 1)}. The area under {m:sin^2 x} is {m:S_2=frac(pi, 4)} and the area under {m:sin^4 x} is {m:S_4=frac(3 pi, 16)}. The higher the power, the smaller the area.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> {m:S_n=frac(n-1, n)S_(n-2)} for {m:n>=2}, with base cases {m:S_0=frac(pi, 2)} and {m:S_1=1}. For an even index you finish at {m:S_0}, so the answer has a factor {m:pi}. For an odd index you finish at {m:S_1}, so the answer is a fraction with no {m:pi}. The same formula holds for {m:int(0, pi/2) cos^n x dx}. With other limits there is a {term:boundary-term|boundary term} left over: {m:int() sin^n x dx=-frac(1, n)sin^(n-1) x cos x+frac(n-1, n)int() sin^(n-2) x dx}.</p>
@@ -376,7 +376,7 @@
         <li data-why="This identity is true, but the integrand already has cos squared in it, so it is no help here. The step needs that cos squared rewritten as 1 minus sin squared.">{m:sin^2 x=1-cos^2 x}</li>
         <li data-why="The double angle formula is correct, but it changes the argument to 2x and would not bring back a power of sin x with the same angle. The integral needs cos squared written as 1 minus sin squared.">{m:cos 2x=2cos^2 x-1}</li>
       </ul>
-      <ol class="ladder"><li>You want {m:sin^n x} to reappear: {m:sin^(n-2) x*sin^2 x=sin^n x}.</li><li>So write {m:cos^2 x} using {m:sin^2 x}.</li></ol>
+      <ol class="ladder"><li>You want {m:sin^n x} to reappear: {m:sin^(n-2) x sin^2 x=sin^n x}.</li><li>So write {m:cos^2 x} using {m:sin^2 x}.</li></ol>
       <div class="solution"><p>{m:sin^(n-2) x cos^2 x=sin^(n-2) x(1-sin^2 x)=sin^(n-2) x-sin^n x}.</p></div>
     </div>
     <div class="q" data-type="mc">
@@ -539,7 +539,7 @@
       <h3>Worked example: deriving the formula</h3>
       <p>Show that {m:T_n=frac(1, n-1)-T_(n-2)} for {m:n>=2}.</p>
       <ol class="steps">
-        <li>{m:tan^n x=tan^(n-2) x*tan^2 x=tan^(n-2) x(sec^2 x-1)=tan^(n-2) x sec^2 x-tan^(n-2) x}.</li>
+        <li>{m:tan^n x=tan^(n-2) x tan^2 x=tan^(n-2) x(sec^2 x-1)=tan^(n-2) x sec^2 x-tan^(n-2) x}.</li>
         <li>{m:int() tan^(n-2) x sec^2 x dx=frac(tan^(n-1) x, n-1)}, because the derivative of {m:tan^(n-1) x} is {m:(n-1)tan^(n-2) x sec^2 x}.</li>
         <li>So {m:T_n=[frac(tan^(n-1) x, n-1)]_0^(pi/4)-T_(n-2)}. The bracket is {m:frac(1, n-1)-0}.</li>
         <li>{m:T_n=frac(1, n-1)-T_(n-2)}.</li>

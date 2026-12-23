@@ -79,7 +79,9 @@ const overSlip = (numerator, denominator) => formsOf(numerator, denominator);
 
 // ---------- the page, split into questions ----------
 const NEW_SECTIONS_START = html.indexOf('<h2>4. Turning a fraction into a decimal</h2>');
-const NEW_SECTIONS_END = html.indexOf('<h2>I can&hellip;</h2>');
+// The "Explain the idea" box (docs/explain-the-idea-design.md) sits between the new sections and "I can", and is not one of them.
+const EXPLAIN_BOX_START = html.indexOf('<section class="explain-idea"');
+const NEW_SECTIONS_END = EXPLAIN_BOX_START > 0 ? EXPLAIN_BOX_START : html.indexOf('<h2>I can&hellip;</h2>');
 const ORIGINAL_QUESTION_COUNT = 49; // questions before the new sections: their numbered ids must never shift
 const HIGHER_START = html.indexOf('<h2>6. Turning a recurring decimal into a fraction');
 const questionBlocks = (text) => {

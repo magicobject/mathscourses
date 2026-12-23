@@ -477,7 +477,7 @@ Already pushes: finds the equation from its solution and P from its factor. Ever
    Answer: differentiating I(Py − Q) with respect to y gives IP, and differentiating I with respect to x gives dI/dx. So I = Ae^(∫P dx).
    Why it pushes: the standard recipe becomes one case of a bigger idea. Needs: the exactness test. Size: S.
 
-Wording to change if these are built: the worked example "not linear" ends "an integrating factor will not work". It should say that no integrating factor made from x alone will work, which is how "Why it works" already puts it.
+Wording (fixed 23 Dec 2026): the "not linear" worked example now says that no factor that depends only on x will work, which is how "Why it works" already puts it.
 
 ### Second-order equations: the auxiliary equation (`second-order-homogeneous`)
 Already pushes: rebuilds equations from general solutions, and proves the repeated-root and superposition results.

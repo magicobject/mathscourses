@@ -2134,3 +2134,133 @@ test.describe('Clue C help (docs/clue-c-plan.md, step 3)', () => {
     await expect(q.getByText('If you are the one listening')).toBeVisible();
   });
 });
+
+test.describe('Explain the idea: notes for future me (design: docs/explain-the-idea-design.md)', () => {
+  const PILOT_TOPICS = ['fractions', 'solving-equations', 'pythagoras', 'ratio', 'probability-basics'];
+  const NOTES_KEY = 'mc-gcse-notes-v1';
+  const box = (page: import('@playwright/test').Page) => page.locator('.explain-idea');
+
+  for (const topic of PILOT_TOPICS) {
+    test(`/courses/gcse/${topic}.html has the box, with the model and checklist behind "Check my explanation"`, async ({ page }) => {
+      await page.goto(`/courses/gcse/${topic}.html`);
+      const section = box(page);
+      await expect(section).toHaveCount(1);
+      await expect(section.getByRole('heading', { name: 'Explain the idea' })).toBeVisible();
+      await expect(section.locator('.explain-model')).toBeHidden();
+      await section.getByRole('button', { name: 'Check my explanation' }).click();
+      await expect(section.locator('.explain-model')).toBeVisible();
+      const boxes = section.locator('.explain-points input[type=checkbox]');
+      expect(await boxes.count()).toBeGreaterThanOrEqual(3);
+      // An unticked point links back to the lesson; a ticked one does not.
+      const firstLink = section.locator('.explain-back').first();
+      await expect(firstLink).toBeVisible();
+      await boxes.first().check();
+      await expect(firstLink).toBeHidden();
+      // Each link goes to a heading that exists.
+      for (const href of await section.locator('.explain-back').evaluateAll((links) => links.map((a) => a.getAttribute('href')))) {
+        await expect(page.locator(`[id="${(href ?? '').slice(1)}"]`)).toHaveCount(1);
+      }
+    });
+  }
+
+  test('the note box turns spellcheck and autofill off, says who can read it, and nothing is sent anywhere', async ({ page }) => {
+    const requests: string[] = [];
+    page.on('request', (request) => requests.push(`${request.url()} ${request.postData() ?? ''}`));
+    await page.goto('/courses/gcse/fractions.html');
+    const area = page.locator('#explain-notes-fractions');
+    await page.locator('.explain-notes summary').click();
+    await expect(area).toHaveAttribute('spellcheck', 'false');
+    await expect(area).toHaveAttribute('autocomplete', 'off');
+    await expect(area).toHaveAttribute('maxlength', '1500');
+    await expect(area).not.toHaveAttribute('name', /.+/);
+    await expect(page.locator('.explain-note')).toContainText('Saved in this browser. Anyone who uses it can read this.');
+    await area.fill('SECRETNOTE-4821 dividing by a half asks how many halves fit');
+    await expect(page.locator('.explain-status')).toContainText('Saved in this browser.');
+    expect(requests.filter((entry) => entry.includes('SECRETNOTE-4821') || !entry.startsWith('http://127.0.0.1') && !entry.startsWith('http://localhost'))).toEqual([]);
+  });
+
+  test('a note is saved in its own key, comes back after a reload, and "Delete this note" keeps progress', async ({ page }) => {
+    await page.goto('/courses/gcse/fractions.html');
+    await page.evaluate(() => window.localStorage.setItem('mc-gcse-v1', JSON.stringify({ done: { 'fractions-q1': 1 }, ticks: {}, days: [], rq: {}, diag: [], marks: {} })));
+    await page.reload();
+    await page.locator('.explain-notes summary').click();
+    await page.locator('#explain-notes-fractions').fill('Dividing by a half counts halves.');
+    await expect(page.locator('.explain-status')).toContainText('Saved');
+    const stored = await page.evaluate((key) => JSON.parse(window.localStorage.getItem(key) ?? 'null'), NOTES_KEY);
+    expect(stored.notes.fractions).toBe('Dividing by a half counts halves.');
+    expect(await page.evaluate(() => window.localStorage.getItem('mc-gcse-v1'))).not.toContain('halves');
+    await page.reload();
+    await expect(page.locator('#explain-notes-fractions')).toHaveValue('Dividing by a half counts halves.');
+    await page.getByRole('button', { name: 'Delete this note' }).click();
+    await expect(page.locator('#explain-notes-fractions')).toHaveValue('');
+    expect(await page.evaluate((key) => window.localStorage.getItem(key), NOTES_KEY)).toBeNull();
+    expect(await page.evaluate(() => window.localStorage.getItem('mc-gcse-v1'))).toContain('fractions-q1');
+  });
+
+  test('a note is capped at 1,500 characters and stored text is shown as text, never as HTML', async ({ page }) => {
+    await page.goto('/courses/gcse/fractions.html');
+    await page.evaluate((key) => window.localStorage.setItem(key, JSON.stringify({ notes: { fractions: '<img src=x onerror="window.__pwned=1">' + 'a'.repeat(3000), 'BAD ID': 'x', constructor: 'x' }, ticks: { fractions: [1, 7, 'x'] } })), NOTES_KEY);
+    await page.reload();
+    await expect(page.locator('.explain-idea img')).toHaveCount(0);
+    expect(await page.evaluate(() => (window as unknown as { __pwned?: number }).__pwned)).toBeUndefined();
+    const value = await page.locator('#explain-notes-fractions').inputValue();
+    expect(value.length).toBe(1500);
+    expect(value.startsWith('<img src=x')).toBe(true);
+    const ticks = await page.locator('.explain-points input[type=checkbox]').evaluateAll((boxes) => boxes.map((b) => (b as HTMLInputElement).checked));
+    expect(ticks[0]).toBe(true);
+    expect(ticks.slice(1).every((on) => on === false)).toBe(true);
+  });
+
+  test('the clear button on the GCSE front page deletes notes and ticks too', async ({ page }) => {
+    await page.goto('/courses/gcse/ratio.html');
+    await page.locator('.explain-notes summary').click();
+    await page.locator('#explain-notes-ratio').fill('Add the parts first.');
+    await expect(page.locator('.explain-status')).toContainText('Saved');
+    await page.goto('/courses/gcse/index.html');
+    page.once('dialog', async (dialog) => {
+      expect(dialog.message()).toContain('notes');
+      await dialog.accept();
+    });
+    await page.getByRole('button', { name: 'Clear my ticks on this device' }).click();
+    await page.waitForLoadState('load');
+    expect(await page.evaluate((key) => window.localStorage.getItem(key), NOTES_KEY)).toBeNull();
+  });
+
+  test('a note deleted in another tab does not come back from a stale tab', async ({ page, context }) => {
+    await page.goto('/courses/gcse/pythagoras.html');
+    await page.locator('.explain-notes summary').click();
+    await page.locator('#explain-notes-pythagoras').fill('Add the squares for the longest side.');
+    await expect(page.locator('.explain-status')).toContainText('Saved');
+    const other = await context.newPage();
+    await other.goto('/courses/gcse/pythagoras.html');
+    await other.getByRole('button', { name: 'Delete this note' }).click();
+    await expect(page.locator('#explain-notes-pythagoras')).toHaveValue('');
+    await page.getByRole('button', { name: 'Check my explanation' }).click();
+    await page.locator('.explain-points input[type=checkbox]').first().check();
+    const stored = await page.evaluate((key) => JSON.parse(window.localStorage.getItem(key) ?? 'null'), NOTES_KEY);
+    expect(stored.notes).toEqual({});
+    expect(stored.ticks.pythagoras[0]).toBe(1);
+    await other.close();
+  });
+});
+
+test.describe('Explain the idea: delete and print', () => {
+  test('when storage refuses the write, "Delete this note" says it failed and keeps the note', async ({ page }) => {
+    await page.goto('/courses/gcse/fractions.html');
+    await page.locator('.explain-notes summary').click();
+    await page.locator('#explain-notes-fractions').fill('Keep me.');
+    await expect(page.locator('.explain-status')).toContainText('Saved');
+    await page.evaluate(() => { Storage.prototype.setItem = () => { throw new Error('full'); }; Storage.prototype.removeItem = () => { throw new Error('full'); }; });
+    await page.getByRole('button', { name: 'Delete this note' }).click();
+    await expect(page.locator('.explain-status')).toContainText('could not be deleted');
+    await expect(page.locator('#explain-notes-fractions')).toHaveValue('Keep me.');
+  });
+
+  test('notes are not printed', async ({ page }) => {
+    await page.goto('/courses/gcse/fractions.html');
+    await page.locator('.explain-notes summary').click();
+    await page.locator('#explain-notes-fractions').fill('Private.');
+    await page.emulateMedia({ media: 'print' });
+    await expect(page.locator('.explain-notes')).toBeHidden();
+  });
+});

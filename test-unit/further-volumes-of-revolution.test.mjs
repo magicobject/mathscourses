@@ -98,15 +98,15 @@ test('every typed number answer is worked out again from the question, and each 
   expectNumber('A cylinder has radius 3 and length 2', 3 ** 2 * 2, [3 * 2, (3 * 2) ** 2]);
   expectNumber('Expand {m:(x+2)^2}.', multiply([2, 1], [2, 1])[1], [0, 2]); // squaring each term gives x^2 + 4, with no x term; or the 2 from the bracket
   expectVolume('between {m:x=0} and {m:x=9}', volumeAboutX(Math.sqrt, 0, 9), [9 ** 2, 9]);
-  expectVolume('between {m:x=0} and {m:x=1} is spun about the x-axis. {m:V=k*pi}', volumeAboutX((x) => x * x, 0, 1), [integrate((x) => x * x, 0, 1), 1 ** 4]);
-  expectVolume('For the solid in the last question, {m:V=k*pi}. Type {m:k}.', volumeAboutX((x) => 2 * Math.sqrt(x), 1, 4), [2 * 4 ** 2, 2 * 4 ** 2 + 2 * 1 ** 2]);
+  expectVolume('between {m:x=0} and {m:x=1} is spun about the x-axis. {m:V=k pi}', volumeAboutX((x) => x * x, 0, 1), [integrate((x) => x * x, 0, 1), 1 ** 4]);
+  expectVolume('For the solid in the last question, {m:V=k pi}. Type {m:k}.', volumeAboutX((x) => 2 * Math.sqrt(x), 1, 4), [2 * 4 ** 2, 2 * 4 ** 2 + 2 * 1 ** 2]);
   expectVolume('{m:y=frac(1, x)} between {m:x=1} and {m:x=2}', volumeAboutX((x) => 1 / x, 1, 2), [-volumeAboutX((x) => 1 / x, 1, 2), -1 / 2 + 1 + 1]);
   // lesson 2: about the y-axis
   expectNumber('{m:y=2x}. Work out {m:x^2} when {m:y=6}', (6 / 2) ** 2, [6 ** 2, 6 / 2]);
   expectVolume('the line {m:y=6} is spun about the y-axis', volumeAboutY(Math.sqrt, 0, 6), [6 ** 2, 6]);
   expectVolume('For the solid about the y-axis in the last question', volumeAboutY((y) => Math.sqrt(y / 3), 0, 12), [12 ** 2 / 3, 12 / 3]);
-  expectVolume('{m:V=pi int(0, 2) y^4 dy=k*pi}', volumeAboutY((y) => y * y, 0, 2), [integrate((y) => y * y, 0, 2), 2 ** 4]);
-  expectVolume('{m:V=pi int(0, 4)(4-y) dy=k*pi}', volumeAboutY((y) => Math.sqrt(4 - y), 0, 4), [4 * 4, 4 - 4]);
+  expectVolume('{m:V=pi int(0, 2) y^4 dy=k pi}', volumeAboutY((y) => y * y, 0, 2), [integrate((y) => y * y, 0, 2), 2 ** 4]);
+  expectVolume('{m:V=pi int(0, 4)(4-y) dy=k pi}', volumeAboutY((y) => Math.sqrt(4 - y), 0, 4), [4 * 4, 4 - 4]);
   // lesson 3: between two curves
   const tube = volumeBetween(() => 3, () => 1, 0, 2);
   assert.ok(near(tube, 3 ** 2 * 2 - 1 ** 2 * 2));
@@ -153,9 +153,9 @@ test('every typed number answer is worked out again from the question, and each 
   expectNumber('The line {m:y=x} for {m:0<=x<=h} is spun about the x-axis. The volume is {m:9pi}', limitFor(9, (h) => volumeAboutX((x) => x, 0, h)), [3 ** 3, 9]);
   assert.equal(limitFor(9, (h) => volumeAboutX((x) => x, 0, h)), 3);
   // mixed review
-  expectVolume('{m:V=pi int(1, 2) x^4 dx=k*pi}', volumeAboutX((x) => x * x, 1, 2), [32 / 5, 32 / 5 + 1 / 5]);
+  expectVolume('{m:V=pi int(1, 2) x^4 dx=k pi}', volumeAboutX((x) => x * x, 1, 2), [32 / 5, 32 / 5 + 1 / 5]);
   expectVolume('{m:y=sqrt(2x)}', volumeAboutX((x) => Math.sqrt(2 * x), 0, 3), [2 * 3 ** 2, 2 * 3]);
-  expectVolume('{m:V=pi int(0, 1) y^(2/3) dy=k*pi}', volumeAboutY((y) => y ** (1 / 3), 0, 1), [5 / 3, 1]);
+  expectVolume('{m:V=pi int(0, 1) y^(2/3) dy=k pi}', volumeAboutY((y) => y ** (1 / 3), 0, 1), [5 / 3, 1]);
   expectVolume('between the lines {m:y=x} and {m:y=2x}', volumeBetween((x) => 2 * x, (x) => x, 0, 1), [integrate((x) => (2 * x - x) ** 2, 0, 1), integrate((x) => 4 * x * x, 0, 1)]);
   expectVolume('The curve {m:x=t}, {m:y=t^2}', volumeParametric((t) => t * t, () => 1, 0, 3), [integrate((t) => t * t, 0, 3), 3 ** 4]);
   expectNumber('A cone has base radius 6 and height 5', coneVolume(6, 5), [6 * 6 * 5, (2 / 3) * 6 * 6 * 5]);
