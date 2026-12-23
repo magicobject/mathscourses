@@ -498,6 +498,30 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">There is a pile of 30 stones. Players take turns to take 1, 2 or 3 stones, and the player who takes the last stone <strong>loses</strong>. You go first and want to win. How many stones do you take?</p>
+      <ol class="ladder"><li>Start from the end again. Which pile is bad to face, now that taking the last stone loses?</li><li>A pile of 1 is bad. Find the next bad pile, and the next.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That leaves 28, a multiple of 4. It is right when the last stone wins, but here it loses.</li>
+        <li data-if="3">That leaves 27. Your opponent takes 2 and leaves you 25, which is a bad pile.</li>
+      </ul>
+      <div class="solution"><p>A pile of 1 is bad: you must take the last stone. From 2, 3 or 4 you can leave 1, so those are good. From 5, every move leaves 2, 3 or 4, so 5 is bad. The bad piles go up in steps of 4: 1, 5, 9, 13, 17, 21, 25, 29. So take 1 stone and leave 29. After each move of your opponent, take enough to make 4 stones between you.</p></div>
+    </div>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">Now the rule changes: players take turns to take 1, 3 or 4 stones (never 2), and the player who takes the last stone wins. The pile has 20 stones and you go first. How many stones do you take?</p>
+      <ol class="ladder"><li>Work up from 0 and mark each pile good or bad for the player whose turn it is.</li><li>A pile is bad if every allowed move leaves a good pile. The first bad piles are 0, 2 and 7.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That leaves 19. Your opponent takes 3 and leaves you 16, which is a bad pile.</li>
+        <li data-if="3">That leaves 17. Your opponent takes 1 and leaves you 16, which is a bad pile.</li>
+      </ul>
+      <div class="solution"><p>Call a pile bad if every move from it leaves a good pile, and good if some move leaves a bad one. From 0 upwards, the bad piles are 0, 2, 7, 9, 14, 16, 21: those that leave remainder 0 or 2 when divided by 7. From 20 you can leave 19, 17 or 16, and only 16 is bad. So take 4. The steps between bad piles are 2, 5, 2, 5, not equal, so the pattern of the usual game has to be worked out again and not copied.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

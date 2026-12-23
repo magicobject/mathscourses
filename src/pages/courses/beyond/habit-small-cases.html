@@ -520,6 +520,31 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="322" data-mode="value">
+      <p class="qtext">The whole numbers 1 to 12 are written round a circle, so 12 is next to 1. How many subsets of them (the empty subset counts) contain no two numbers that are next to each other on the circle?</p>
+      <ol class="ladder"><li>Cut the circle at the number 12, and take two cases: 12 is not in the subset, or it is.</li><li>In each case, which numbers may still be used? They now lie in a line, with no circle left.</li></ol>
+      <ul class="wrong">
+        <li data-if="89">89 counts the subsets that contain 12. Now add the ones without it.</li>
+        <li data-if="233">233 counts the subsets without 12. Now add the ones that contain 12.</li>
+        <li data-if="377">377 is the count for 1 to 12 in a line. On the circle, 1 and 12 are neighbours as well.</li>
+      </ul>
+      <div class="solution"><p>For numbers 1 to {m:n} in a line, the counts are 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, 233, each the sum of the two before. If 12 is not in the subset, the numbers 1 to 11 are in a line: 233 subsets. If 12 is in, then 11 and 1 are both out, and 2 to 10 are nine numbers in a line: 89 subsets. The two cases cover everything and do not overlap, so the total is {m:233+89=322}.</p></div>
+    </div>
+    <div class="q" data-answers="17/30" data-mode="value">
+      <p class="qtext">The rule {m:2^(n-1)+cP}, where {m:P=(n-1)(n-2)(n-3)(n-4)(n-5)}, gives 1, 2, 4, 8, 16 for {m:n=1} to 5, whatever the number {m:c} is. Find the value of {m:c} that makes the 6th term 100. Give the answer as a fraction.</p>
+      <ol class="ladder"><li>Put {m:n=6} into the rule. What are the five brackets in {m:P}?</li><li>The 6th term is {m:32+120c}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5/6">That is {m:frac(100, 120)}. The {m:2^(n-1)} part already gives 32 of the 100.</li>
+        <li data-if="17/6">The five brackets are 5, 4, 3, 2 and 1, and their product is 120, not 24.</li>
+      </ul>
+      <div class="solution"><p>At {m:n=6} the brackets are 5, 4, 3, 2 and 1, with product 120, so the 6th term is {m:32+120c}. Then {m:32+120c=100} gives {m:c=frac(68, 120)=frac(17, 30)}, that is 17/30. At {m:n=1} to 5 one bracket is 0, which is why the first five terms never change. Any 6th term can be made in this way, so five terms alone never fix the next one.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>
