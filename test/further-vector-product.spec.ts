@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Locator, Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { openFresh } from './support/reload-fresh';
 
 // The Further Pure "vector product" page in a real browser: typed numbers, fractions and columns of three are marked as the page promises,
 // the author's own messages show for the common slips (the cosine for the sine, the obtuse angle for the acute one, a calculator
@@ -204,7 +205,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     test.setTimeout(240_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       const q = page.locator(LINE_PLANE_ANGLE).first();
       await typeAndCheck(q, '47.2');
       await q.getByRole('button', { name: /clue/i }).first().click();
@@ -219,7 +220,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     test.setTimeout(240_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       const q = page.locator(COLUMN_NORMAL).first();
       await fillAndCheck(q, [['6'], ['3'], ['1']]);
       expect(await violations(page), `${scheme}: wrong column answer`).toEqual([]);
@@ -233,7 +234,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     test.setTimeout(240_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       const q = page.locator('.q[data-type="mc"]').first();
       await q.getByRole('button', { name: 'column vector (2, -1, 4)', exact: true }).click();
       const written = page.locator('.exam-section .q[data-type="show"]').first();

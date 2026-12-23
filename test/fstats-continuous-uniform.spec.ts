@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { openFresh } from './support/reload-fresh';
 
 // The Further Statistics "continuous uniform (rectangular) distribution" page in a real browser: typed answers are
 // marked as the page promises (a right answer is right as a decimal or a fraction, and a value from a named slip gets
@@ -27,7 +28,7 @@ test.describe('the continuous uniform page marks answers as it promises', () => 
 
   test('the right answer is marked right, as a decimal or a fraction', async ({ page }) => {
     await expect(await answer(page, PROBABILITY, '0.375')).toHaveClass(/q-correct/);
-    await page.goto(PAGE_PATH);
+    await openFresh(page, PAGE_PATH);
     await expect(await answer(page, PROBABILITY, '3/8')).toHaveClass(/q-correct/);
     await expect(await answer(page, ROUNDING_VARIANCE, '1/3')).toHaveClass(/q-correct/);
   });

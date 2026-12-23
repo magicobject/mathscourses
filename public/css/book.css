@@ -593,7 +593,6 @@ body:has(.calc:not([hidden]):not(.calc-floating)) .to-top{display:none;}
   /* "html body", not "body": book.css loads before style.css, whose body{background:var(--paper)} would otherwise win and print cream. */
   html,html body{background:#fff;}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
 
 /* Footer and kicker contrast on book pages (computed: footer text #c9d3e0 on #081627 = 11.6;
    kicker #7a5a14 on white 6.1 / paper 5.6 / paper-dim 5.0). The main site's own pages need the
@@ -608,6 +607,9 @@ footer p{color:#c9d3e0;}
 /* A question you finished earlier shows it after a reload. */
 .q.q-was-done{border-left:6px solid var(--c-right);}
 .q.q-was-done .qnum::after{content:"\2713";margin-left:2px;}
+/* A right answer from an earlier visit (book.mjs): what was typed is never saved, so the empty answer box is put away. */
+.q.q-restored .q-form{display:none;}
+.fresh-start{margin:10px 0 0;}
 .set-done{font-weight:700;color:var(--navy);background:var(--t-right);border-radius:10px;padding:10px 14px;margin:14px 0;}
 .range-banner{max-width:800px;margin:10px auto;padding:10px 24px;background:var(--t-term);font-weight:700;}
 /* Timed set: the clock stays in view while you answer. */

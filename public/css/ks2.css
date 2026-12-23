@@ -278,7 +278,7 @@ body:has(main.ks2) .to-top { bottom: 14px; }
   border-radius: 999px; background: var(--c-right); color: var(--white); font-weight: 800; font-size: 1.1rem; line-height: 1.5;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .ks2 .q.q-correct::after { animation: ks2-pop .45s ease-out; }
+  .ks2 .q.q-correct:not(.q-restored)::after { animation: ks2-pop .45s ease-out; }
 }
 @keyframes ks2-pop { 0% { transform: scale(.4); opacity: 0; } 70% { transform: scale(1.15); opacity: 1; } 100% { transform: scale(1); } }
 
@@ -405,6 +405,9 @@ body:has(main.ks2) .to-top { bottom: 14px; }
 .ks2 .ord-item.is-dragging .ord-grab { cursor: grabbing; }
 .ks2 .q-order-ready .q-form .q-input { display: none; }
 .ks2 .ord-locked .ord-item { border-style: double; }
+/* Answered right on an earlier visit: the answer box is put away (book.css), and so are the number pad and the "put in order" column
+   (which would show the starting order), until the question is tried again. */
+.ks2 .q-restored .ks2-pad-wrap, .ks2 .q-restored .ord-help, .ks2 .q-restored .ord-rule, .ks2 .q-restored .ord-list { display: none; }
 @media (max-width: 480px) {
   /* Narrow screens: the number and its position on one line, the Up and Down buttons on a second line under it. */
   .ks2 .ord-item { flex-wrap: wrap; gap: .3rem .5rem; padding: .3rem .4rem; }

@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './fixtures';
+import { openFresh } from './reload-fresh';
 
 // Shared checks for the A-level Mixed problems pages (test/alevel-mixed-*.spec.ts). Each page's own spec recomputes every key and every slip
 // from the question's own function (numerical differentiation, Simpson's rule, a grid search, exact arithmetic); nothing is retyped from the
@@ -278,7 +279,7 @@ export function registerMixedStructureTests({ file, heading, count, exampleQuest
       const key = q.answers.find((k) => / or /.test(k))!;
       const [first, second] = key.split(' or ');
       for (const [attempt, accepted] of [[`${first} or ${second}`, true], [`${second} or ${first}`, true], [first, false], [second, false]] as [string, boolean][]) {
-        await page.goto(route);
+        await openFresh(page, route);
         const box = page.locator('.q').nth(q.number - 1);
         await box.locator('input[type="text"], input:not([type])').first().fill(attempt);
         await box.getByRole('button', { name: 'Check' }).click();

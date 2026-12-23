@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { openFresh, reloadFresh } from './support/reload-fresh';
 
 // The Further Pure "Polynomial equations with complex roots" page in a real browser: typed answers and lists of roots are
 // marked as the page promises, the author's own messages show for the common slips, a multiple-choice option explains
@@ -42,7 +43,7 @@ test.describe('the Polynomial equations with complex roots page marks answers as
       await q.getByLabel('Your answer').fill(typed);
       await q.getByRole('button', { name: 'Check' }).click();
       await expect(q, typed).toHaveClass(/q-correct/);
-      await page.reload();
+      await reloadFresh(page);
     }
   });
 
@@ -73,11 +74,11 @@ test.describe('the Polynomial equations with complex roots page marks answers as
     await q.getByLabel('Your answer').fill('-1/2+3i/2, -1/2-3i/2');
     await q.getByRole('button', { name: 'Check' }).click();
     await expect(q).toHaveClass(/q-correct/);
-    await page.reload();
+    await reloadFresh(page);
     await q.getByLabel('Your answer').fill('-0.5+1.5i, -0.5-1.5i');
     await q.getByRole('button', { name: 'Check' }).click();
     await expect(q).toHaveClass(/q-correct/);
-    await page.reload();
+    await reloadFresh(page);
     await q.getByLabel('Your answer').fill('-1/2+3/2i, -1/2-3/2i');
     await q.getByRole('button', { name: 'Check' }).click();
     await expect(q).not.toHaveClass(/q-correct/);
@@ -212,7 +213,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     test.setTimeout(150_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       const q = page.locator(TWO_ROOTS).first();
       await q.getByLabel('Your answer').fill('2+4i, 2-4i');
       await q.getByRole('button', { name: 'Check' }).click();
@@ -229,7 +230,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     test.setTimeout(150_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       const q = page.locator('.q[data-type="mc"]', { hasText: 'Ben says' });
       await q.getByRole('button', { name: /Nothing: the other root is minus the first root/ }).click();
       const proof = page.locator('.exam-section .q[data-type="show"]').first();

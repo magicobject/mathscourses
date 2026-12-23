@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { reloadFresh } from './support/reload-fresh';
 
 // The Further Mechanics "Dimensional analysis" page in a real browser: typed powers are marked as the page promises
 // (a right answer is right, a half typed as a fraction is right, a value from a named slip gets its own message), the
@@ -38,7 +39,7 @@ test.describe('the dimensional analysis page marks answers as it promises', () =
 
   test('a half is right typed as a decimal or as a fraction', async ({ page }) => {
     await expect(await answer(page, SPRING_POWER, '0.5')).toHaveClass(/q-correct/);
-    await page.reload();
+    await reloadFresh(page);
     await expect(await answer(page, SPRING_POWER, '1/2')).toHaveClass(/q-correct/);
   });
 

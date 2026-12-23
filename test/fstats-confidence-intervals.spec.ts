@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { openFresh } from './support/reload-fresh';
 
 // The Further Statistics "confidence intervals for a mean" page in a real browser: typed answers are marked as the page
 // promises (a right answer is right as a decimal, and a value from a named slip gets its own message), the two figures are
@@ -27,7 +28,7 @@ test.describe('the confidence intervals page marks answers as it promises', () =
 
   test('the right answer is marked right', async ({ page }) => {
     await expect(await answer(page, LOWER_LIMIT, '70.8')).toHaveClass(/q-correct/);
-    await page.goto(PAGE_PATH);
+    await openFresh(page, PAGE_PATH);
     await expect(await answer(page, SAMPLE_SIZE, '217')).toHaveClass(/q-correct/);
     await expect(await answer(page, EXPECTED_MISSES, '8')).toHaveClass(/q-correct/);
   });

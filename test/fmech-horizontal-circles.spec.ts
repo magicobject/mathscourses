@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { openFresh } from './support/reload-fresh';
 
 // The Further Mechanics "Horizontal circles" page in a real browser: typed answers are marked as the page promises (a
 // right answer is right, a value from a named slip gets its own message), the side views are drawn, the page fits
@@ -47,7 +48,7 @@ test.describe('the horizontal circles page marks answers as it promises', () => 
 
   test('the faded least-speed example accepts both the rounded and the unrounded squared speed', async ({ page }) => {
     for (const typedAnswer of ['115', '114.58', '114.78']) {
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       const box = page.locator(FADED_LEAST_SPEED);
       const inputs = box.locator('.blank-input');
       await inputs.nth(0).fill('0.244');

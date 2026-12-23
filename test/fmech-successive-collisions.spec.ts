@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { reloadFresh } from './support/reload-fresh';
 
 // The Further Mechanics "Successive collisions" page in a real browser: typed answers are marked as the page promises
 // (a right answer is right, a value from a named slip gets its own message, a letter answer is right in each written
@@ -61,7 +62,7 @@ test.describe('the successive collisions page marks answers as it promises', () 
 
   test('an answer to 3 significant figures is right written as 4.00 or 4', async ({ page }) => {
     await expect(await answer(page, TOTAL_TIME, '4.00')).toHaveClass(/q-correct/);
-    await page.reload();
+    await reloadFresh(page);
     await expect(await answer(page, TOTAL_TIME, '4')).toHaveClass(/q-correct/);
   });
 

@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { openFresh, reloadFresh } from './support/reload-fresh';
 
 // The Further Pure "The Argand diagram and modulus-argument form" page in a real browser: modulus-argument answers are
 // marked as the page promises (in each range, in degrees, in decimals and as a general argument), the author's own
@@ -46,7 +47,7 @@ test.describe('the Argand diagram page marks answers as it promises', () => {
     for (const typed of ['(2, pi/6)', '2(cos(pi/6)+isin(pi/6))']) {
       await answer(page, q, typed);
       await expect(q, typed).toHaveClass(/q-correct/);
-      await page.reload();
+      await reloadFresh(page);
     }
     await answer(page, q, '(2, pi/3)');
     await expect(q).not.toHaveClass(/q-correct/);
@@ -195,7 +196,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     test.setTimeout(150_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       const q = page.locator(BOTH_POSITIVE).first();
       await answer(page, q, '(2, -5pi/6)');
       await q.getByRole('button', { name: /clue/i }).first().click();
@@ -210,7 +211,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     test.setTimeout(150_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       const q = page.locator('.q[data-type="mc"]', { hasText: 'Ben says' });
       await q.getByRole('button', { name: /Arctan of 1 is not pi over 4/ }).click();
       const proof = page.locator('.exam-section .q[data-type="show"]').first();
