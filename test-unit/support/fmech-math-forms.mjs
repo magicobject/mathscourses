@@ -8,6 +8,6 @@ export const FMECH_FORMS = {
   'sqrt(5ga)': 'sqrt(5ga)',
   'v^2 = omega^2(a^2 - x^2)': 'v^2 = omega^2(a^2 - x^2)',
   '"M" "L" "T"^(-2)': 'MLT^(-2)',
-  'T = frac(lambda x, l)': 'T = (lambdax)/l',
-  'frac(2r sin alpha, 3alpha)': '(2rsin alpha)/(3alpha)',
+  'T = frac(lambda x, l)': 'T = (lambda x)/l',
+  'frac(2r sin alpha, 3alpha)': '(2r sin alpha)/(3alpha)',
 };

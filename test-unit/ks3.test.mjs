@@ -84,7 +84,7 @@ test('every unit says what it covers, has a short plain blurb that differs from 
   assert.equal(new Set(units.map((u) => u.title)).size, units.length, 'two units share a title');
 });
 
-test('GCSE preview: two whole units are flagged, and seventeen more units carry a preview part in their wording', () => {
+test('GCSE preview: two whole units are flagged, and eighteen more units carry a preview part in their wording', () => {
   const whole = units.filter((u) => u.preview).map((u) => u.id).sort();
   assert.deepEqual(whole, ['y9-bearings', 'y9-fractional-indices']);
   for (const id of whole) assert.match(units.find((u) => u.id === id).covers, /^\[optional, GCSE topic\]/);
@@ -94,6 +94,8 @@ test('GCSE preview: two whole units are flagged, and seventeen more units carry 
     'y8-inequalities', 'y9-3d-problems', 'y9-factorise', 'y9-percentage-multipliers', 'y9-simultaneous', 'y9-surds', 'y9-transformations-combined',
     // the eleven found by the syllabus check (docs/ks3-syllabus-check.md section 2), labelled on 7 Dec 2026; the lists are sorted below
     'y8-3d-shapes', 'y8-algebra-indices', 'y8-scatter', 'y8-standard-form', 'y8-transformations', 'y9-algebra-proof', 'y9-circle-properties', 'y9-combined-events', 'y9-line-equations', 'y9-quadratic-graphs',
+    // its section 4 was already optional on the page; the wording was made to agree (owner decision, 22 Dec 2026)
+    'y9-other-graphs',
   ].sort());
   for (const u of units) assert.equal(typeof u.preview, 'boolean', `${u.id} preview must be a boolean`);
 });
@@ -110,8 +112,11 @@ const PREVIEW_SECTIONS = {
   'y9-transformations-combined': [3],
   'y9-algebra-proof': [1, 2, 3],
   'y9-combined-events': [2, 4],
+  'y9-other-graphs': [4],
+  'y9-percentage-multipliers': [4, 5],
+  'y9-surds': [5],
 };
-const PREVIEW_NOTES = { 'y8-transformations': 'Invariant points', 'y9-quadratic-graphs': 'The turning point', 'y9-circle-properties': 'The names chord, tangent' };
+const PREVIEW_NOTES = { 'y8-transformations': 'Invariant points', 'y9-quadratic-graphs': 'The turning point', 'y9-circle-properties': 'The names arc, sector' };
 test('GCSE preview: every unit with a preview part says so on its page, and the labelled sections and notes are all there', () => {
   for (const u of units.filter((x) => x.status === 'live' && !x.preview && x.covers.includes('[optional, GCSE topic]'))) {
     assert.match(readFileSync(u.pageFile, 'utf8'), /optional, GCSE topic/i, `${u.id}: the wording has a [optional, GCSE topic] part but the page does not say so`);
@@ -131,6 +136,41 @@ test('GCSE preview: every unit with a preview part says so on its page, and the 
   for (const [id, start] of Object.entries(PREVIEW_NOTES)) {
     const html = readPage(id);
     assert.ok(html.includes('<p class="muted"><b>Optional, GCSE topic.</b> ' + start), `${id} has no optional-GCSE-topic note`);
+  }
+});
+
+// Owner decision, 22 Dec 2026: an optional section stays optional, and every later question that relies on it is optional too.
+// The questions outside the optional sections, by number, that must say so (and must say so aloud).
+const OPTIONAL_LATER_QUESTIONS = {
+  'y8-3d-shapes': [24],
+  'y8-algebra-indices': [24, 25, 26, 27, 28, 29, 30, 31, 32, 33],
+  'y8-inequalities': [28, 29],
+  'y8-scatter': [21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33],
+  'y8-standard-form': [26, 29, 32, 33],
+  'y8-transformations': [17, 27],
+  'y9-3d-problems': [28],
+  'y9-algebra-proof': [20, 21, 22, 24, 25, 26, 28, 29],
+  'y9-circle-properties': [6],
+  'y9-combined-events': [20, 22, 23, 25, 27, 28, 29],
+  'y9-factorise': [28],
+  'y9-investigations': [26],
+  'y9-line-equations': [21, 22, 26, 29, 32, 33],
+  'y9-other-graphs': [28, 29],
+  'y9-percentage-multipliers': [32],
+  'y9-quadratic-graphs': [13, 28, 29, 31],
+  'y9-simultaneous': [28],
+  'y9-surds': [32, 33],
+  'y9-transformations-combined': [17, 22, 25, 27, 29],
+};
+test('every question that relies on an optional section is marked optional, on the page and aloud, and no other question is', () => {
+  for (const u of units.filter((x) => x.status === 'live')) {
+    const questions = readFileSync(u.pageFile, 'utf8').split(/<div class="q"[ >]/).slice(1).map((chunk) => chunk.match(/<p class="qtext"([^>]*)>([\s\S]*?)<\/p>/));
+    const marked = questions.flatMap(([, , text], i) => (text.includes('Optional, GCSE topic') ? [i + 1] : []));
+    assert.deepEqual(marked, OPTIONAL_LATER_QUESTIONS[u.id] ?? [], u.id);
+    for (const number of marked) {
+      const attributes = questions[number - 1][1];
+      if (attributes.includes('data-say=')) assert.match(attributes, /data-say="Optional, GCSE topic\. /, `${u.id} question ${number} is not marked aloud`);
+    }
   }
 });
 

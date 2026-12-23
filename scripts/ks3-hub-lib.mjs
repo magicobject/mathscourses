@@ -47,16 +47,18 @@ export function compactRanges(numbers) {
 /**
  * How many questions a built unit page has, and which of them (by number) are core. A heading that says "optional" makes
  * every question up to the next heading optional: they are GCSE work and do not count towards finishing the unit.
+ * A question whose own text says "Optional, GCSE topic" relies on an optional section, so it is optional too (22 Dec 2026).
  */
 export function countQuestions(html) {
   let optionalNow = false;
   let total = 0;
   const coreNumbers = [];
-  for (const [, heading, question] of html.matchAll(/<h2[^>]*>(.*?)<\/h2>|(<div class="q"[ >])/g)) {
+  for (const [, heading, question, questionText] of html.matchAll(/<h2[^>]*>(.*?)<\/h2>|(<div class="q"(?=[ >]))[^>]*>(?:\s*<p class="qtext"[^>]*>([\s\S]*?)<\/p>)?/g)) {
     if (heading !== undefined) { optionalNow = /optional/i.test(heading); continue; }
     if (question === undefined) continue;
     total += 1;
-    if (!optionalNow) coreNumbers.push(total);
+    const isMarkedOptional = questionText?.includes('Optional, GCSE topic') ?? false;
+    if (!optionalNow && !isMarkedOptional) coreNumbers.push(total);
   }
   return { total, coreNumbers };
 }

@@ -36,6 +36,8 @@ Copy the structure below. The tests in `test-unit/ks3.test.mjs` check every item
 9. **Optional: "Your five areas"** (`y7-ready` shows the pattern): `<div class="wrap narrow ks3-areas" data-ks3-areas>` with a list item `<li data-section="1">` per taught section, a `<span class="ks3-area-score">` and a hidden `<span class="ks3-area-back">` holding the "Go back to ..." links. `ks3.mjs` fills in the score from the answers saved on the device (nothing is sent) and shows the links when the score is not full.
 10. **I can** (`<ul class="ican" data-checklist="ican-<id>">`, 4 to 6 items, each `<li><label><input type="checkbox"> ...</label></li>`: tickable and saved) and `{unlocks}`. The build adds a "Finished?" block after it with the progress, "Back to the KS3 hub" and "Next unit" (when the next unit is live).
 
+**Optional sections (owner decision, 22 Dec 2026).** A section marked "(optional, GCSE topic)" stays optional, and every later question that relies on it is optional too. Start that question's text with `<b>Optional, GCSE topic.</b>` (after its Calculator, Challenge or Problem tag) and its `data-say` with "Optional, GCSE topic. ". The build then leaves it out of the core questions that finish the unit. Mark an Explain it the same way, and put a `<p class="muted">` note beside a Flip it panel or an example that relies on the section. `OPTIONAL_LATER_QUESTIONS` in `test-unit/ks3.test.mjs` lists the questions by number.
+
 Totals: 28 to 36 questions (the pilots have 33). Headings are `h2` for sections and `h3` below, never skipping a level. Questions are numbered by the build (`<id>-1`, `<id>-2` ...), so do not reorder questions on a live unit.
 
 ### Question markup
