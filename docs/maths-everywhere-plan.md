@@ -1,0 +1,236 @@
+# Plan: maths everywhere (hooks that join what a child likes to the maths)
+
+Status: plan only (owner's request, 23 Dec 2026). Nothing here is built yet. Ages: 11 to 13 first, then 14 and up.
+
+## 1. The aim
+
+A child who says "I only like football" (or drawing, or animals, or history, or nothing at school) should find a door into mathematics through that thing, and come out knowing a piece of maths they can use. Maths is the way in to none of these subjects alone and turns up in all of them.
+
+## 2. What the site already has
+
+The content gap is smaller than it looks. The gap is that a student does not meet it.
+
+| Asset | What it holds | What is missing |
+| --- | --- | --- |
+| Lesson starters (`/starters/`, 385 stories with sources) | History, lives, science, nature, arts, everyday life, codes, mistakes, puzzles | Linked from the Teachers page only. No course page links to one |
+| Big Ideas (`/big-ideas/`, 34 pages) | Wonder-led maths, no marks | Entered through ideas (proof, infinity), not through a child's interests |
+| "I want to know more" panels (GCSE, KS3) | A "where else it turns up" list and a puzzle | At the bottom, optional: the student who most needs a reason never opens it |
+| Backlog idea "show where the maths is used" (15 Dec 2026) | One honest use near the top of each topic | Not started. This plan takes it over |
+
+So the first job is **joining up**, not writing hundreds of new pages.
+
+## 3. How a hook works
+
+A hook is a question the reader wants answered, where the maths is what answers it.
+
+1. **The maths does the work.** Entertaining detail that the lesson does not need can harm learning (the "seductive details" effect, Harp and Mayer, 1998). Their experiments suggest it sets readers thinking along the wrong lines, and does most harm at the start. So a hook near the top must be about the maths itself. A footballer's picture on a fractions page is decoration. "Which penalty taker would you pick: 9 out of 11, or 17 out of 22?" is a hook.
+2. **Question first, answer on request.** The reader guesses, then checks. No answer is printed before it is asked (`docs/course-lessons.md`).
+3. **The reader chooses the door.** Problems set in a student's own interests have helped in algebra tutoring, most for students who were struggling (Walkington, 2013), and asking students to write about how a subject connects to their own lives raised interest and grades for those who expected to do badly (Hulleman and Harackiewicz, 2009, in school science; a later replication was mixed). Being shown a use is not the same as finding one, so some hooks ask the reader for their own example. These studies were mostly with students older than 11 to 13, so read them as "suggests".
+4. **Short.** Three to five minutes, then either back to the topic or on to a longer story.
+5. **Honest.** One real, checkable use. Never "used in engineering".
+6. **Not babyish, not try-hard.** No mascots from age 11, no slang, no forced jokes.
+7. **For everyone.** People and interests from many cultures, and both sexes, across the whole set.
+
+### By age
+
+| Age | What catches | What the hook asks for |
+| --- | --- | --- |
+| 11 to 13 | Games, animals, puzzles, secrets and codes, gross or huge numbers, fairness, "is that really true?" | Guess, try a few cases, spot a pattern |
+| 14 to 16 | Money, phones, sport, health claims, arguments that mislead, what jobs use | Model a real situation, then question the model |
+| 16 and up | Why it is true, open problems, what a degree or career opens | Proof, limits of models, unsolved questions |
+
+## 4. The map: school subjects
+
+Course ids are pages that exist now (KS3 ids start `y7-`, `y8-`, `y9-`; others are GCSE unless marked). "Story" is a lesson starter already written.
+
+| Subject | Where maths acts | A hook for 11 to 13 | Going further | Topics | Story |
+| --- | --- | --- | --- | --- | --- |
+| Physics | Motion, forces, light, sound, electricity, space: physical laws are written as equations | You see lightning, then count to 15 before the thunder. How far away is it? | Why does doubling your speed multiply braking distance by about four? | `compound-measures`, `rearranging-formulae`; A-level Mechanics `suvat` | `lightning-count-the-seconds` |
+| Chemistry | Counting atoms, ratios in reactions, pH, half-lives, crystal shapes | A water molecule is 2 hydrogen and 1 oxygen. With 10 hydrogen and 4 oxygen atoms, what runs out first? | One step on the pH scale means ten times the acidity. Why use such a scale? | `ratio`, `indices`; A-level `exponentials-logs` | `ph-scale-lemon-coffee-water` |
+| Biology | Inheritance, growth, disease spread, body size, DNA | One bacterium splits every 20 minutes. How many after 5 hours? | Why could an ant not be scaled up to the size of a bus? | `indices`, `similarity`, `probability-basics`; `y8-relative-frequency` | `why-there-are-no-giant-ants` |
+| Geography | Maps, scale, contours, time zones, populations, weather | Why does Greenland look about as big as Africa on some maps, when Africa is about 14 times larger? | No flat map can keep every shape and every area right. Why? | `y7-scale`, `bearings`, `y9-bearings` | `mercator-map-greenland-africa` |
+| History | Dating, calendars, censuses, codes in war, the story of number itself | In 1752 Britain went to bed on 2 September and woke on 14 September. Why? | Can a few captured serial numbers tell you how many tanks an enemy built? | `y7-factors-primes`, `y7-averages`, `averages` | `britain-eleven-missing-days-1752`, `german-tank-problem`, `french-decimal-time` |
+| English | Rhythm, word counts, secret patterns in text, argument | In English, which letter turns up most? Could that break a secret code? | Can counting words show who probably wrote an anonymous text? | `y7-data-charts`, `y7-fdp` | `al-kindi-counting-letters`, `fibonacci-poem-syllables` |
+| Modern languages | Number words that show different bases, grammar as pattern | In French, 80 is "four twenties". What other ways of counting hide in words? | A language is partly rules that build endless sentences from a few pieces. So is algebra | `place-value`; Big Ideas `any-base` | `maya-numbers-and-zero` |
+| Latin and classics | Roman numerals, Greek geometry, ancient calendars | Try multiplying XIV by VI without changing to our numbers | How did Eratosthenes estimate the size of the Earth with a shadow? | `y7-place-value-decimals`, `y7-angles-parallel` | `roman-numerals-sums`, `eratosthenes-measures-earth` |
+| Art and design | Perspective, symmetry, proportion, tiling | How do you draw a floor so that it looks as if it goes away from you? | Which shapes can tile a floor, and why can regular pentagons not? | `y7-symmetry`, `transformations`, `similarity` | `brunelleschi-peephole-perspective`, `marjorie-rice-pentagon-tiles` |
+| Music | Pitch, rhythm, tuning, loudness | One clap every 3 beats, one stamp every 4. When do they land together? | Why can a piano not be tuned so every interval is a perfect simple ratio? | `factors-multiples`, `ratio`, `surds` | `polyrhythm-lowest-common-multiple`, `piano-twelve-notes-twelfth-root` |
+| Drama and dance | Counts, floor patterns, sight lines, lighting angles | Four dancers stand on the four corners of a square. In how many different ways can they be arranged? | A written notation for movement uses directions in three dimensions | `probability-basics`, `three-d-pythagoras-trig` | `laban-dancing-icosahedron` |
+| PE and games | Speed, scoring, tactics, fitness data | Who is faster over 100 metres: a sprinter or a cheetah? | Why can a treatment or a team be better in every group and worse overall? | `compound-measures`, `percentages`, `averages` | `cheetah-versus-bolt`, `simpsons-paradox-kidney-stones` |
+| Computing | Binary, logic, algorithms, encryption, graphics | How high can you count on one hand, using binary? | Why is multiplying two large primes easy and undoing it, as far as anyone knows, very hard? | `y7-factors-primes`, `indices`; Big Ideas `binary-cards` | `leibniz-binary-fingers`, `rsa-two-primes-multiplied` |
+| Design and technology | Measuring, tolerances, strength, nets, gears | How big a piece of card do you need to make a box that holds a litre? | Why does a hanging chain, turned upside down, make a strong arch? | `y7-units-measures`, `y8-3d-shapes`, `y8-volume-prisms` | `drinks-can-shape`, `gaudi-hanging-chain-arches` |
+| Food and nutrition | Scaling recipes, energy, safe times | A recipe feeds 4. You are feeding 10. What changes and what does not (the oven, the time)? | A joint of meat twice as heavy does not need twice as long in the oven. Why not? | `y8-ratio-proportion`, `direct-inverse-proportion`, `similarity` | `scaling-a-recipe-fannie-farmer` |
+| Religious studies | Calendars, pattern in sacred art and building | Why does Easter move? | How do Islamic star patterns repeat for ever from a few shapes? | `y7-constructions`, `y7-symmetry` | `when-is-easter-computus`, `alhambra-star-symmetry` |
+| Citizenship and politics | Votes, polls, budgets | A poll asks 2 million people and still gets an election badly wrong. How? | Three voting methods, one set of ballots, three winners. Is any of them fair? | `y7-data-charts`, `percentages` | `literary-digest-1936-poll` |
+| PSHE (health and money) | Risk, interest, offers, screen time | "50% extra free" or "one third off": which is the better deal? | A test for a rare illness is right 99% of the time, and yours is positive. Why might you still probably be well? | `percentage-change`, `conditional-probability` | `sale-discounts-black-friday`, `positive-test-false-alarm` |
+| Economics | Prices, inflation, supply and demand, growth | £100 grows by 10% a year. When has it doubled? | Where do the lines of supply and demand cross, and what moves them? | `y9-percentage-multipliers`, `percentage-change`; A-level `series-geometric` | `compound-interest-bernoulli`, `inflation-shopping-basket` |
+| Business | Profit, break-even, queues, forecasting | You sell lemonade at 50p and the stall cost £12. How many cups before you earn anything? | How many tills stop a queue growing for ever? | `y9-simultaneous`, `simultaneous-equations` | `queueing-erlang-supermarket` |
+| Psychology and sociology | Experiments, surveys, chance findings | A friend says they can taste whether milk went in first. How would you test it? | Why does one "significant" result not prove much? | `probability-basics`; A-level Statistics `hypothesis-binomial` | `fisher-lady-tasting-tea` |
+| Media studies | Misleading graphs, headlines, audience figures | This bar chart makes one bar look three times the other. What is wrong with it? | "Risk doubles!" From what to what? | `y7-data-charts`, `y9-statistics-compare`, `percentages` | `gee-whiz-graph-cakes` |
+| Law | Evidence, probability, reasoning | Is it proof if only 1 person in a million would match? How many people live here? | How did a wrong probability, given by an expert witness, help to convict an innocent mother? | `probability-basics`, `proof` | `sally-clark-multiplying-chances` |
+| Philosophy | Logic, infinity, paradox | "This sentence is false." True or false? | Are some infinities bigger than others? | `proof`; A-level `proof-logic` | `liar-paradox-knights-and-knaves`, `cantor-diagonal-bigger-infinity` |
+| Astronomy and geology | Huge distances, orbits, ages of rocks, earthquakes | If the Sun were a football, how far away would the Earth be? | An earthquake one magnitude higher releases about 32 times the energy. Why? | `indices`, `similarity`; A-level `exponentials-logs` | `richter-scale-powers-of-ten`, `neptune-found-by-calculation` |
+
+## 5. The map: things children like that are not school subjects
+
+| Interest | A hook | Maths behind it | Story |
+| --- | --- | --- | --- |
+| Video games | How does a game know two characters have touched? | Coordinates, Pythagoras: `coordinates-graphs`, `pythagoras` | |
+| Loot and dice in games | A drop has a 1 in 100 chance. After 100 tries, are you sure to have it? (No.) | `probability-basics`, `conditional-probability` | `mozart-dice-waltz-probability` |
+| Football | Which counts for more: who had more shots, or where they were taken from? | Probability, angles | `expected-goals-xg`, `penalty-spot-angle` |
+| Animals and nature | Why six sides on a honeycomb? | Area and perimeter: `area-perimeter` | `honeycomb-hexagons`, `waggle-dance-bearings` |
+| Plants | Count the spirals on a sunflower or pine cone | `y7-sequences`, Fibonacci | `sunflower-fibonacci-spirals` |
+| Space | How long would it take a spacecraft to reach the next star? | Standard form: `y8-standard-form` | `voyager-to-the-nearest-star` |
+| Weather and climate | Why is a forecast for tomorrow better than for next week? | Data, modelling | `richardson-forecast-factory`, `keeling-curve-carbon-dioxide` |
+| Spies and secrets | Send a friend a shifted-alphabet message, then break one without the key | Letter frequencies: `y7-data-charts` | `caesar-shift-of-three`, `enigma-million-settings` |
+| Magic and puzzles | Think of a number: why does the trick always work? | `algebra-basics` | Big Ideas `think-of-a-number` |
+| Medicine | How did someone show that dirty water spread cholera? | Rates and fair comparison | `john-snow-water-company-rates` |
+| Forensics | How tall was someone, from one bone? How long ago did a drink cool? | Straight-line graphs, cooling curves | `newton-cooling-cup-of-tea` |
+| Building and architecture | How can you find a tree's height without climbing it? | `similarity`, `trigonometry` | `tree-height-from-shadows` |
+| Cars, bikes and travel | Why do your stopping distances grow so fast? Why do bikes have gears? | `compound-measures`, `ratio` | `stopping-distances-highway-code`, `tour-de-france-gear-ratios` |
+| Planes, ships, satnav | How does a phone know where you are? | Circles, distance, time | `gps-circles-and-signals` |
+| Fashion and textiles | If 22 stitches make 10 cm, how many do you need for a scarf 20 cm wide? | `ratio`, `y7-units-measures` | `knitting-gauge-scarf` |
+| Photos, film and animation | How many different colours can one pixel be? | `indices` | `rgb-colour-count`, `animation-frames-per-second` |
+| AI and the internet | How does a search engine decide what comes first? How does a filter guess a message is junk? | Probability, networks | `pagerank-random-surfer`, `spam-filter-word-counts` |
+| Money and shopping | Why do prices end in 99? | Place value, percentages | `prices-ending-in-99` |
+| Records and huge numbers | Can you fold paper 12 times? How thick would 42 folds be? | `indices` | `britney-gallivan-twelve-folds` |
+
+Two cautions. **Gambling** appears only to show why the player loses (`lottery-odds-poor-bet`), never as a betting hook. **Brand, game and club names** are left out: "a block-building game", not a product.
+
+## 6. History, people, and "True or legend?"
+
+History is a door of its own: people who were stubborn, secretive, self-taught, shut out, or wrong. 106 starters are already about lives and 42 about maths in history. What is new here is a set of short **"True or legend?"** cards: the reader decides, then opens the verdict. A legend is welcome as long as the page says it is one (owner, 23 Dec 2026).
+
+| The claim | Verdict | What the card adds | Maths door |
+| --- | --- | --- | --- |
+| Archimedes leapt from his bath shouting "Eureka!" | Legend: written down about two centuries after his death | His real work on floating bodies and on the circle (`archimedes-squeezing-pi`) | `circles`, `compound-measures` |
+| The young Gauss added 1 to 100 in seconds | Early biographers tell of a quick sum; the numbers 1 to 100 are a later detail | The pairing trick (`gauss-adding-1-to-100`) | `sequences`; Big Ideas `one-to-a-hundred` |
+| Galois invented a whole theory the night before his fatal duel | Legend. True: he wrote a long letter that night setting out his ideas, and he was 20 | Years of earlier work | `quadratic-equations` (`galois-order-of-swaps`) |
+| Pythagoras was first to find his theorem | False: a Babylonian tablet shows such number triples more than a thousand years earlier (whether anyone had proved it is not known) | `plimpton-322-tablet` | `pythagoras` |
+| A Pythagorean was drowned for revealing that some lengths are not fractions | Legend, from writers many centuries later | Why the square root of 2 is not a fraction | `surds`; Big Ideas `root-two` |
+| Newton saw an apple fall and thought about gravity | Probably true: he told the story himself in old age; the apple hitting his head was added by others | `newton-year-at-home` | A-level Mechanics `newton-second` |
+| Descartes invented coordinates while watching a fly on the ceiling | Legend | `descartes-fly-on-the-ceiling` | `coordinates-graphs` |
+| Einstein failed maths at school | Myth: he was strong at it | Why people like the story | `algebra-basics` |
+| There is no Nobel prize for maths because of a love affair | Myth: no evidence | `why-no-nobel-prize-for-maths` | |
+| The Parthenon was built on the golden ratio | No good evidence | Measure and test it yourself (`parthenon-golden-ratio-myth`) | `ratio` |
+| Fermat had a wonderful proof that would not fit in the margin | Probably true that he wrote it: his own copy is lost, and we have the note from the edition his son printed in 1670. Almost certainly he had no correct proof | Over 350 years until Andrew Wiles (`wiles-fermat-last-theorem`) | `proof` |
+| Florence Nightingale used a chart to change hospital policy | True in substance: her diagrams helped argue for sanitary reform | `nightingale-rose-diagram` | `y7-data-charts` |
+
+People to lead with, across times and places: Hypatia, al-Khwarizmi (the words "algorithm" and "algebra" lead back to his name and book), Omar Khayyam, Liu Hui, Zu Chongzhi, Aryabhata, Brahmagupta, Madhava, Sophie Germain (who wrote as "Monsieur Le Blanc"), Ada Lovelace, Ramanujan, Emmy Noether, Katherine Johnson, Maryam Mirzakhani. All have starters.
+
+## 7. Can maths prove everything? Gödel, and machines that do maths
+
+This is the live question for a child growing up now: **if a computer can solve the problem, what is left for me?** Meet it head on.
+
+**What has happened (as of December 2026; recheck on the day of publishing, it moves fast).** In 2024 AI systems from Google DeepMind solved four of the six International Mathematical Olympiad problems, a silver-medal score. In 2025 AI systems solved five, a gold-medal score. In 2026 two companies said their systems had scored full marks. AI has also moved on to unsolved problems. In May 2026 an AI model disproved a conjecture that Paul Erdős made in 1946, and mathematicians checked the argument. In November 2026 a mathematician working with an AI released a proof of the Riemann hypothesis, one of the most famous problems in mathematics. Proof assistants, programs that check every step of a proof written in a formal language, have accepted it. Mathematicians are still working to understand it, and the institute that offers a prize for the problem has not awarded it.
+
+That last case is the best hook of all: a computer says it is right, and people are still working out why. Is that enough?
+
+**What Gödel showed (1931).** Take any list of starting rules (axioms) that a computer could write out, that never contradicts itself and is strong enough to do ordinary whole-number arithmetic, with both adding and multiplying. Then:
+
+1. there are statements about whole numbers that it can neither prove nor disprove;
+2. it cannot prove, using only its own rules, that it never contradicts itself.
+
+**What it does not show.** It does not say that maths is broken, that some truths can never be proved by any means (a stronger set of rules may prove them, and then has gaps of its own), that computers cannot do maths, or that human minds can do something machines cannot. Some thinkers have argued the last one from Gödel; most logicians do not accept the argument. The pages must say which parts are theorem and which are opinion.
+
+**What follows for a learner.** A machine can find and check proofs, but people still choose which questions matter, which rules to start from, what a model leaves out, and whether an answer can be trusted and understood.
+
+| Age | Hook | Maths | Course link |
+| --- | --- | --- | --- |
+| 11 to 13 | "This sentence is false." Is it true or false? | Statements that talk about themselves | `liar-paradox-knights-and-knaves` |
+| 11 to 13 | A letter game with four rules: start with MI, can you ever make MU? | Proving something is impossible by finding what never changes (the number of Is is never a multiple of 3). From Hofstadter's *Gödel, Escher, Bach* | `factors-multiples` |
+| 11 to 13 | An AI gives you an answer. How would you check it? | Estimating, testing a special case, working backwards | `y7-rounding-estimating` |
+| 14 to 16 | How can a number stand for a sentence? | Gödel numbering with primes (`godel-numbers-for-words`) | `indices`; A-level `proof-contradiction` |
+| 16 and up | Which is stronger: "true" or "provable"? | Formal systems, induction, infinity (`cantor-diagonal-bigger-infinity`) | Further Pure `induction`; A-level `proof-logic` |
+| 16 and up | Goldbach: checked for enormous numbers, never proved. Could it be unprovable? | What checking can and cannot settle (`goldbach-conjecture-publisher-prize`) | A-level `proof-methods` |
+
+## 8. Alan Turing: one life, nearly every door
+
+Turing connects codes, computers, AI, biology and running, so he suits a "follow one person" trail.
+
+| Area of his work | Hook | Maths | Where it goes |
+| --- | --- | --- | --- |
+| What can be computed (1936) | Can one program tell whether any other program will ever stop? He proved it cannot | Proof by contradiction; the halting problem (as we now call it), a close cousin of Gödel's result | A-level `proof-contradiction` |
+| The universal machine (1936) | Act as a machine: follow a rule table with coins on a paper strip | Algorithms, functions | `y7-sequences`, `functions-graphs` |
+| Breaking Enigma (from 1939) | How many settings would you have to try? Why is trying them all hopeless? | Counting, and ruling out settings by contradiction. He designed the Bombe, building on Polish mathematicians' work, and Gordon Welchman improved it | `probability-basics`; `enigma-million-settings` |
+| Weighing evidence (Banburismus) | How sure are you now, after one more clue? | Probability and logarithms | `conditional-probability`; A-level `exponentials-logs` |
+| Secret speech (the "Delilah" system) | How can a voice be hidden? | Sampling a wave, modular arithmetic | A-level `trig-graphs`; Further Pure `modular-arithmetic` |
+| Designing computers (1945 onwards) | Why do computers count in twos? | Binary and memory | Big Ideas `binary-cards` |
+| Rounding errors (1948) | A tiny error each step: can it grow? | Matrices and error | `bounds`; Further Pure `matrices-arithmetic` |
+| Machine intelligence (1950) | If you could only send messages, how would you tell a person from a machine? | What a fair test is | `captcha-are-you-a-robot` |
+| A chess program on paper | What should a machine count to choose a move? | Scoring and trees of possibilities | `probability-basics` |
+| Patterns in living things (1952) | How might a leopard get its spots? | Turing's idea: two chemicals spreading and reacting | `turing-patterns-stripes-spots`; A-level `differential-equations` |
+| Statistics and primes (his student fellowship work on the bell curve; later, computer checks on the Riemann hypothesis, for which a computer-checked proof was announced in November 2026) | Why does the bell shape appear so often? | The normal distribution, primes | A-level Statistics `normal`; `y9-statistics-compare` |
+| Running | He ran a marathon in under 3 hours. What pace is that? | Speed | `compound-measures`; `turing-marathon-pace` |
+
+**True or legend?** "Turing broke Enigma on his own": false, thousands of people worked at Bletchley Park and Polish codebreakers made the first breaks. "He built Colossus": false, Tommy Flowers led that. "The Apple logo is a tribute to him": a legend, denied by its designer.
+
+**His life** is told honestly and suited to the age: he was gay when that was a crime in Britain, was convicted in 1952 and punished, and died in 1954. The government apologised in 2009 and a royal pardon followed in 2013.
+
+## 9. Joining it to the courses
+
+One list, used in every direction.
+
+### 9.1 The single source
+
+A new module, `src/site/connections.mjs`: each entry has an id, the door (a subject or interest), the age band, one hook question, one line of honest use, the course topic ids, and optionally a starter slug and a Big Ideas page. The build fails on an unknown topic, starter or page, so a link cannot rot. Sections 4 and 5 are its first draft.
+
+### 9.2 On each topic page: "Where you will see this"
+
+Near the top, two or three lines: the hook question, a fold with the answer or a first step, and "Read the story". Generated from the list, never typed into pages. KS3 first, then GCSE, then A level. It is skippable and never blocks the method. For later courses it leads with the modelling situation (mechanics and statistics are the natural showcases).
+
+### 9.3 "Start from what you like"
+
+One page inside Big Ideas (already in the menu, so no new menu entry): large buttons for the doors (games, sport, animals, music, art, codes, space, money, history, and so on). Each opens three hooks, each with "the maths behind this" links. Works with no script; no account, nothing saved or sent.
+
+### 9.4 Back from the stories
+
+Each connected starter gets a "Learn the maths" line linking to its topics, so a child who arrives for the story can carry on.
+
+### 9.5 Making it engaging, not only informative
+
+- **Predict, then reveal** on every hook.
+- **Do something:** fold, measure, clap, code a message, count spirals.
+- **Small interactives** where moving something is the point (a code wheel, a ball's path, a loot-drop simulator), as extras over a page that works without them.
+- **Investigations** for a week or a holiday, building on `y9-investigations`: "Is our class typical?", "Design the best drinks carton".
+- **For teachers and families:** the lesson plans take their opening hook from the same list, and the Parents page suggests "ask about what they like".
+
+## 10. Stages
+
+Each stage is its own PR or few, and is useful on its own.
+
+| Stage | What | Done when |
+| --- | --- | --- |
+| E1 Pilot | `connections.mjs`, the build check, "Where you will see this" on ten topics across KS3, GCSE and A level | A ux-designer says it reads as a reason, not a lecture; every claim checked by a second reviewer |
+| E2 Stories join up | "Learn the maths" links on connected starters | Every connection with a story links both ways |
+| E3 Door page | "Start from what you like" in Big Ideas | Each door has at least three hooks |
+| E4 True or legend? | The cards in section 6, as a Big Ideas page or a starter set | Each verdict has a named book or institution source |
+| E5 Gödel, AI and Turing | The pages from sections 7 and 8: a Gödel and AI trail and a Turing trail in Big Ideas | A reviewer checks every theorem statement; the AI facts are rechecked on the day; the two starters in section 13 are corrected first |
+| E6 Roll out | Every live topic has a line; the build requires one | No topic without one |
+| E7 Deepen | Interactives and investigations, chosen by what children in E1 to E3 liked | |
+
+**Testing with children.** The site has no analytics and will not add any. After E1 and E3, the pages are tried with a few 11 to 13 year olds: which door they pick, whether they open the answer, whether they go on to the topic. Nothing may claim a page was tested with children until it has been.
+
+## 11. Rules that apply
+
+Everything in `CLAUDE.md`. In particular: the maths accuracy gate (a reviewer other than the author checks every claim, history included); no invented facts; legends labelled; no external links and no third-party requests from course pages; sources named as plain text; no data collected; every new page passes the accessibility checks; no personal reference to the author. War, disease and injustice come into several stories; they are told plainly, without gore.
+
+## 12. Choices made here that the owner may change
+
+1. The door page lives in Big Ideas, not as a new menu entry.
+2. "Where you will see this" sits near the top of a topic page, above the method.
+3. No brand, game or club names.
+4. Ten topics are piloted before rolling out.
+
+## Sources for section 3
+
+- Harp, S. F. and Mayer, R. E. (1998). How seductive details do their damage: a theory of cognitive interest in science learning. *Journal of Educational Psychology*, 90(3), 414 to 434.
+- Hulleman, C. S. and Harackiewicz, J. M. (2009). Promoting interest and performance in high school science classes. *Science*, 326, 1410 to 1412.
+- Walkington, C. A. (2013). Using adaptive learning technologies to personalize instruction to student interests: the impact of relevant contexts on performance and learning outcomes. *Journal of Educational Psychology*, 105(4), 932 to 945.
+
+## 13. Existing starters to correct
+
+Found while checking this plan. Each is a small fix in `src/starters/content/`.
+
+1. `riemann-hypothesis-prime-counts` says nobody has a proof. A computer-checked proof was announced in November 2026.
+2. `liar-paradox-knights-and-knaves` says Gödel showed that maths can never prove everything that is true. Better: no single set of rules for arithmetic can prove everything that is true, unless the rules contradict themselves.
