@@ -20,18 +20,21 @@ interface BigIdeasPageData {
 }
 
 const pagesModuleUrl = pathToFileURL(join(__dirname, '../../src/pages/big-ideas/pages.mjs')).href;
-const listed: { hub: BigIdeasPageData; pages: BigIdeasPageData[]; folder: string } = JSON.parse(execFileSync(
+const listed: { hub: BigIdeasPageData; doors: BigIdeasPageData; pages: BigIdeasPageData[]; folder: string } = JSON.parse(execFileSync(
   process.execPath,
   ['--input-type=module', '-e', `import * as strand from ${JSON.stringify(pagesModuleUrl)};
     const withPath = (page) => ({ ...page, path: strand.bigIdeasPath(page.id) });
-    console.log(JSON.stringify({ folder: strand.BIG_IDEAS_FOLDER, hub: withPath(strand.BIG_IDEAS_HUB), pages: strand.BIG_IDEAS_PAGES.map(withPath) }));`],
+    console.log(JSON.stringify({ folder: strand.BIG_IDEAS_FOLDER, hub: withPath(strand.BIG_IDEAS_HUB), doors: withPath(strand.BIG_IDEAS_DOORS), pages: strand.BIG_IDEAS_PAGES.map(withPath) }));`],
   { encoding: 'utf8' },
 ));
 
 export const BIG_IDEAS_FOLDER = listed.folder;
 export const BIG_IDEAS_HUB_PATH = listed.hub.path;
+/** The idea pages alone: not the hub, and not "Start from what you like". */
+export const BIG_IDEAS_IDEA_DATA: BigIdeasPageData[] = listed.pages;
+export const BIG_IDEAS_DOORS_PATH = listed.doors.path;
 /** The pages of the strand as the site-wide tests' page list wants them: the hub first, then each page. */
-export const BIG_IDEAS_DATA: BigIdeasPageData[] = [listed.hub, ...listed.pages];
+export const BIG_IDEAS_DATA: BigIdeasPageData[] = [listed.hub, listed.doors, ...listed.pages];
 export const BIG_IDEAS_PAGES: SitePage[] = BIG_IDEAS_DATA.map((page) => ({
   path: page.path,
   navLabel: page.navLabel,

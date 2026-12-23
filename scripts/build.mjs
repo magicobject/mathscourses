@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { fillBigIdeasHub } from './build-big-ideas-hub.mjs';
 import { addBigIdeaLines } from './build-big-ideas-course-lines.mjs';
+import { addDoors } from './build-big-ideas-doors.mjs';
 import { addCourseConnections } from './build-course-connections.mjs';
 import { NAV, PAGES } from '../src/pages.config.mjs';
 import { STRANDS, TOPICS } from '../src/book/topics.mjs';
@@ -314,5 +315,6 @@ writeTokenedModules(root, readBuildId()); // public/js/built/: the hand-written 
 writeSiteSwitchFiles(root); // public/robots.txt and public/_headers, from the go-live switch in site.config.mjs
 checkBuiltPrivacyPage(root); // fails the build if the site is live and the privacy page still has a placeholder
 console.log(`added "Why learn this?" to ${await addCourseConnections(root)} course topic pages`); // after every course builder, like the line below
+console.log(`filled ${await addDoors(root)} doors on "What do you like?"`); // after every course builder: it names each topic from its page
 console.log(`added the Big Ideas line to ${addBigIdeaLines(root)} course topic pages`); // after every course builder: it edits their built pages
 console.log(`built public/sitemap-pages.xml (${writePagesSitemap(root)} pages)`); // last: it reads every built page
