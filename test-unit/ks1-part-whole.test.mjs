@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { safeWhole, partsOf, moveOne, partWholeWords, moreLabel, groupLabel, DEFAULT_WHOLE, MAX_WHOLE } from '../public/js/ks1-part-whole.mjs';
+import { safeWhole, partsOf, moveOne, partWholeWords, moreLabel, groupLabel, DEFAULT_WHOLE, MAX_WHOLE, freeParts, changePart, makeWords, makeGroupLabel } from '../public/js/ks1-part-whole.mjs';
 import { lintLine, allowedWordsFrom } from '../src/book/ks1/lint-lib.mjs';
 
 const allowedWords = allowedWordsFrom(readFileSync(new URL('../docs/ks1-word-list.md', import.meta.url), 'utf8'));
@@ -50,4 +50,21 @@ test('everything the tool says is short and on the word list', () => {
   const lines = [moreLabel(1), moreLabel(2), 'Whole', 'Part 1', 'Part 2', groupLabel({ first: 6, second: 4 }),
     partWholeWords({ first: 6, second: 4 }, 1), partWholeWords({ first: 0, second: 10 }, 1, false), partWholeWords({ first: 10, second: 0 }, 2, false)];
   for (const line of lines) assert.deepEqual(lintLine(line, { year: 1, allowedWords }), [], line);
+});
+
+test('a "make" tool keeps each part between 0 and the number, and the parts need not make it', () => {
+  assert.deepEqual(freeParts(18, 9, 6), { first: 9, second: 6 });
+  assert.deepEqual(freeParts(18, 99, Number.NaN), { first: 18, second: 0 });
+  assert.deepEqual(changePart({ first: 9, second: 6 }, 2, 1, 18), { first: 9, second: 7 });
+  assert.deepEqual(changePart({ first: 9, second: 6 }, 1, -1, 18), { first: 8, second: 6 });
+  const full = { first: 18, second: 0 };
+  assert.equal(changePart(full, 1, 1, 18), full);
+  assert.equal(changePart(full, 2, -1, 18), full);
+});
+
+test('the words of a "make" tool name each part and never add them up', () => {
+  assert.equal(makeWords({ first: 9, second: 6 }, 1, 1), 'Part 1 is 9. Part 2 is 6.');
+  assert.equal(makeWords({ first: 0, second: 6 }, 1, -1, false), 'Part 1 is empty. Part 1 is 0. Part 2 is 6.');
+  assert.equal(makeWords({ first: 18, second: 6 }, 1, 1, false), 'Part 1 is full. Part 1 is 18. Part 2 is 6.');
+  assert.equal(makeGroupLabel({ first: 9, second: 6 }, 18), 'Make 18. Part 1 is 9. Part 2 is 6.');
 });
