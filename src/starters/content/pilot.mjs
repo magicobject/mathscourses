@@ -45,7 +45,7 @@ export const STARTERS = [
     story: [
       'In 2000 the Clay Mathematics Institute offered a prize of one million dollars each for seven of the hardest unsolved problems in maths. One was the Poincar&eacute; conjecture, about the shape of three-dimensional space, which had been open for almost a hundred years.',
       'In 2002 and 2003 the Russian mathematician Grigori Perelman quietly put his solution on the internet. Experts spent years checking it. It was right.',
-      'In 2006 he was awarded the Fields Medal, the highest honour in maths, and he turned it down. In 2010 he was awarded the million dollars, and he turned that down too. He said he was not interested in money or fame. He is still the only person to have solved one of the seven problems.',
+      'In 2006 he was awarded the Fields Medal, the highest honour in maths, and he turned it down. In 2010 he was awarded the million dollars, and he turned that down too. He said he was not interested in money or fame. As of December 2026, his is still the only one of the seven that the Institute lists as solved.',
     ],
     task: {
       prompt: 'Perelman worked in <em>topology</em>, the study of shapes that can be stretched. A famous result connects the faces (F), vertices (V) and edges (E) of a solid. Count them for a cube, a square-based pyramid and a triangular prism. What is V − E + F each time?',
@@ -62,6 +62,7 @@ export const STARTERS = [
     discuss: 'Would you have turned down the prize? Is solving a problem its own reward?',
     sources: [
       'Clay Mathematics Institute: the Millennium Prize Problems and the Poincaré conjecture prize announcement, 18 March 2010',
+      'Clay Mathematics Institute: Millennium Prize Problems Update, 23 December 2026',
       'International Mathematical Union: Fields Medals 2006',
       'MacTutor History of Mathematics archive: Grigori Perelman biography',
     ],

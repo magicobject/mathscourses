@@ -303,7 +303,7 @@ Everything in `CLAUDE.md`. In particular: the maths accuracy gate (a reviewer ot
 
 ## 13. Existing starters to correct
 
-Found while checking this plan. Each is a small fix in `src/starters/content/`.
+Found while checking this plan. Each is a small fix in `src/starters/content/`. Both were corrected on 23 December 2026, along with four other starters that spoke of the Riemann hypothesis or the other Millennium problems as unsolved.
 
 1. `riemann-hypothesis-prime-counts` says nobody has a proof. A computer-checked proof was announced in November 2026.
 2. `liar-paradox-knights-and-knaves` says Gödel showed that maths can never prove everything that is true. Better: no single set of rules for arithmetic can prove everything that is true, unless the rules contradict themselves.
