@@ -17,6 +17,7 @@ test('one letter stuck to pi or theta is the letter, then the Greek letter', () 
 test('one letter stuck to a sum or a selection keeps the sign', () => {
   assert.equal(toMathML('csum(r=1, n)f(r)'), toMathML('c sum(r=1, n)f(r)'));
   assert.equal(toMathML('xnCr(n, x)'), toMathML('x nCr(n, x)'));
+  assert.equal(toMathML('tcol(-3, 2)'), toMathML('t col(-3, 2)'));
 });
 
 test('sqrt without brackets fails the build', () => {
@@ -31,7 +32,7 @@ test('no page draws a word letter by letter: quote it, as "trace"', () => {
   const words = [];
   for (const name of sources) {
     for (const [, maths] of readFileSync(join('src', name), 'utf8').matchAll(/\{md?:((?:[^{}\n$]|\{[^{}\n]*\})*)\}/g)) {
-      for (const [word] of maths.replace(/"[^"]*"/g, ' ').matchAll(/(?<![A-Za-z])[a-z]{4,}(?![A-Za-z])/g)) {
+      for (const [word] of maths.replace(/"[^"]*"/g, ' ').matchAll(/(?<![A-Za-z])(?:and|arg|div|so|or|for|the|if|[a-z]{4,})(?![A-Za-z])/g)) {
         const gluedSum = /^[a-z](sum|col|theta)$/.test(word);
         if (!known.has(word) && !lettersOnPurpose.has(word) && !gluedSum) words.push(`${name}: ${word} in {m:${maths}}`);
       }
