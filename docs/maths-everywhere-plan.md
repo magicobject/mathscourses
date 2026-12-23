@@ -96,6 +96,52 @@ The types below overlap, and real projects use several at once: an electric car 
 
 **What could make engineering stick:** small challenges with paper, string and coins at home (a bridge between two books, a paper plane trial), each with a table to fill in and one question about what the numbers say. Nothing needs heat, blades or mains electricity.
 
+### 4.2 Cryptography: secrets and trust
+
+Private messages, card payments and well-kept passwords all rest on maths. It is also a contest a child can join: make a code, then break a friend's.
+
+| Step | A hook for 11 to 13 | Going further | Maths and topics | Story |
+| --- | --- | --- | --- | --- |
+| Shifting letters | Shift every letter 3 places along the alphabet, so A becomes D. What does ROBOT become? | How many different shifts change the message? What happens to X, Y and Z? | `y7-negatives-calc` (moving along a line and back); Further Pure `modular-arithmetic` (wrapping round) | `caesar-shift-of-three` |
+| Breaking a code by counting | In a long English message, every letter has been swapped for another, always the same one. K turns up most. Which letter might K stand for, and why can you not be sure? | Why does a longer message make the guess safer? | `y7-data-charts`, `y8-relative-frequency` | `al-kindi-counting-letters`, `babington-plot-cipher-of-mary` |
+| Passwords | A lock has 3 wheels, each showing 0 to 5. How many codes are there? How many with 4 wheels? | Why does one more character help far more than swapping a letter for a symbol people can guess? | `indices`, `probability-basics` | `passwords-how-many-combinations` |
+| Locks that need no shared secret | Work out 13 × 17. Now find the two primes that multiply to make 323. Which took longer? | RSA rests on multiplying being easy and factorising being, as far as anyone knows, very hard | `y7-prime-factors`; Further Pure `modular-arithmetic` | `rsa-two-primes-multiplied` |
+| Sharing a key in public | Two friends each start with one spoonful of the same yellow paint, which everyone can see. Each secretly stirs in one spoonful of a colour of their own, then they swap pots in public. What can each do next so that both end up with the same secret colour? (Paint cannot be unmixed.) | Diffie and Hellman's method (1976) does this with powers and remainders | `indices`; Further Pure `modular-arithmetic` | |
+| What comes next | Some locks are safe only because nobody can split a huge number into its two primes quickly. If a new kind of computer could, what would happen to messages locked that way? | A large enough quantum computer could do it, using Shor's method (1994), and could break Diffie and Hellman's method too. None that large is known to exist yet. New methods designed to resist it were published as standards in 2024 | A-level `vectors-2d` (some of the new methods use lattices, which start with vectors) | |
+
+A rule for every page: any code a child is asked to break is our own or historical. Nothing invites a child to try to get into a real account or system.
+
+### 4.3 AI: how a language model learns
+
+Many children already use AI. The hook is that they can understand what is inside it. The ideas start with maths met at school, and some go on to A-level Further Maths and beyond.
+
+**The idea in four steps.** A language model guesses the next piece of text. The text so far is split into pieces, and each piece is turned into a list of numbers. Those numbers are multiplied by *weights* and added up, over many layers, with a simple bend between layers, to give a chance for each possible next piece. Training measures how wrong the guess was (the *loss*) and nudges every weight, often billions of them, a little in the direction that makes the loss smaller. That is called *gradient descent*.
+
+**Try it with one weight.** The model's answer is `w × 3` and the right answer is 12. Score a guess by (answer − 12)², so that 0 is perfect.
+
+On the page the reader picks a weight and sees only its loss. This table is for the author and is not shown first.
+
+| Weight | 2 | 3 | 4 | 5 |
+| --- | --- | --- | --- | --- |
+| Loss | Over two days, one forecaster was 3 degrees out both times. Another was exactly right one day and 5 degrees out the next. Who was more wrong? Is there more than one fair way to decide? | 9 | `y7-powers-roots`; A-level `exponentials-logs` | 9 |
+
+An 11 year old can find the best weight by playing hotter and colder. A real model has the same aim, often with billions of weights at once. Testing them one by one would take far too long, so it works out which way is downhill for all of them together. That is what the gradient tells it.
+
+**The same example at A level.** The loss is L = (3w − 12)², so dL/dw = 6(3w − 12). At w = 2 the gradient is −36. With a step size of 0.02 the new weight is 2 − 0.02 × (−36) = 2.72, and the loss falls from 36 to about 14.7. With a step size of 0.12 the new weight is 6.32 and the loss rises to about 48: the step jumped so far past the bottom that it landed higher up the other side. Choosing the step size is a real engineering problem.
+
+| Idea inside the model | A hook for 11 to 13 | Maths | Topics |
+| --- | --- | --- | --- |
+| Guessing the next word | In "the cat sat on the ...", what would you guess, and how sure are you? | Probability, counting from data | `y7-probability-intro`, `conditional-probability` |
+| Words as numbers | Score a mouse, a horse, a cheetah and an elephant from 0 to 10 for size and for speed, and plot them as points. Which two are closest together? | Coordinates and vectors; a model uses far more than two numbers | `y7-coordinates`, `vectors`; A-level `vectors-2d` |
+| Weights | You score 60 in a quiz and 80 in an exam. The quiz counts 1 part and the exam counts 3 parts. What is the overall mark? | Weighted sums, then matrices | `y8-grouped-data`; Further Pure `matrices-arithmetic` |
+| Loss | Two forecasters were both wrong. Who was more wrong? | Squares, then logarithms | `y7-negatives-calc`; A-level `exponentials-logs` |
+| Gradient descent | In thick fog, how could you find your way down into a valley? Could you get stuck in a dip that is not the lowest place? | Gradient, differentiation, repeating a step | `y8-gradient-intercept`, `iteration`; A-level `differentiation-rules` |
+| Many weights at once | A radio has two dials, and a meter shows how much crackle there is. How could you find out which dial to turn, and which way? | Partial derivatives and the chain rule | A-level `differentiation-rules`; Further Pure `partial-differentiation` |
+
+**The connection to say out loud:** "Like AI? Most people will use it. Algebra, probability, vectors and calculus, with some programming, are how you start to build it, test it and say when it is wrong."
+
+**Honest limits, on the page.** A model can be confidently wrong. It learns from the text it is given, including its mistakes and unfairness. How large models do what they do is still being studied.
+
 ## 5. The map: things children like that are not school subjects
 
 | Interest | A hook | Maths behind it | Story |
