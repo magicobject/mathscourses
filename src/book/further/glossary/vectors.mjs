@@ -154,7 +154,7 @@ export const GLOSSARY_ENTRIES = [
     term: 'Angle between a line and a plane',
     strand: 'fp-vectors',
     def: 'The acute angle between the line and the plane, measured between the line and its shadow on the plane. It is found from sin \u03b8 = |d \u00b7 n| \u00f7 (|d| |n|), where d is the direction of the line and n is a normal to the plane.',
-    example: 'The line with direction {m:d=col(0, 0, 1)} and the plane with normal {m:n=col(1, 0, 1)} give {m:sin theta=frac(1, 1*sqrt(2))}, so {m:theta=45deg}.',
+    example: 'The line with direction {m:d=col(0, 0, 1)} and the plane with normal {m:n=col(1, 0, 1)} give {m:sin theta=frac(1, 1 sqrt(2))}, so {m:theta=45deg}.',
     watch: 'This formula has a sine, not a cosine, because the normal is at 90\u00b0 to the plane: the angle between the line and the normal is 90\u00b0 minus the angle between the line and the plane.',
     see: ['angle-between-two-planes', 'normal-to-a-plane'],
   },

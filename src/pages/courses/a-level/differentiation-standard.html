@@ -189,11 +189,11 @@
     <h2>2. Exponentials with other bases</h2>
     <p>Now take {m:y=2^x}. It looks like {m:e^x}, but its derivative is not {m:2^x}. The picture shows two curves through (0, 1), with their tangents at that point.</p>
     <figure class="figure-lg">{fig:differentiation-standard-a-to-the-x}<figcaption>At (0, 1) the dashed curve y = 2^x has gradient about 0.69 and the solid curve y = 5^x has gradient about 1.61. These two gradients are ln 2 and ln 5. Only the curve y = e^x has gradient exactly 1 there.</figcaption></figure>
-    <p>To see why, write 2 as a power of e. {m:2=e^(ln 2)}, because {m:ln} undoes {m:e^x}, and {m:ln 2} is about 0.69. So {m:2^x=(e^(ln 2))^x=e^(x ln 2)}. This is {m:e^(kx)} with {m:k=ln 2}, so its derivative is {m:ln 2e^(x ln 2)=ln 2*2^x}. The same steps work for any base a with {m:a>0}: {m:a^x=e^(x ln a)}, with derivative {m:ln aa^x}. For {m:a^(kx)} the number that multiplies x is {m:k ln a}, so the derivative is {m:k ln aa^(kx)}.</p>
+    <p>To see why, write 2 as a power of e. {m:2=e^(ln 2)}, because {m:ln} undoes {m:e^x}, and {m:ln 2} is about 0.69. So {m:2^x=(e^(ln 2))^x=e^(x ln 2)}. This is {m:e^(kx)} with {m:k=ln 2}, so its derivative is {m:ln 2e^(x ln 2)=ln 2*2^x}. The same steps work for any base a with {m:a>0}: {m:a^x=e^(x ln a)}, with derivative {m:ln aa^x}. For {m:a^(kx)} the number that multiplies x is {m:k ln a}, so the derivative is {m:k a^(kx) ln a}.</p>
     <div class="key">
       <p><b>Key idea:</b> differentiating {m:a^(kx)}. <b>[Rebuild]</b></p>
       <ul class="tick">
-        <li>For {m:a>0} with {m:a != 1}, and any constant k: {m:frac(d, dx)(a^(kx))=k ln aa^(kx)}. You can rebuild it from the rule for {m:e^(kx)}, as above. If your board is Edexcel, learn it as well: its specification expects you to know it.</li>
+        <li>For {m:a>0} with {m:a != 1}, and any constant k: {m:frac(d, dx)(a^(kx))=k a^(kx) ln a}. You can rebuild it from the rule for {m:e^(kx)}, as above. If your board is Edexcel, learn it as well: its specification expects you to know it.</li>
         <li>In particular {m:frac(d, dx)(a^x)=a^x ln a}. The derivative is the function itself, times the number {m:ln a}.</li>
         <li>At {m:x=0} the curve {m:y=a^x} has height 1 and gradient {m:ln a}. That gradient is exactly 1 only when {m:a=e}.</li>
         <li>{m:ln a} is a number. Use the {m:ln} key on your calculator, not the {m:log} key, which is the logarithm to base 10.</li>
@@ -215,7 +215,7 @@
       <p>Differentiate {m:y=5^(3x)}.</p>
       <ol class="steps">
         <li>Here {m:a=5} and {m:k=3}.</li>
-        <li>The derivative is {m:k ln aa^(kx)=3 ln 5*5^(3x)}.</li>
+        <li>The derivative is {m:k a^(kx) ln a=3 ln 5*5^(3x)}.</li>
         <li>So {m:frac(dy, dx)=3 ln 5*5^(3x)}. Leave {m:ln 5} in the answer for an exact value, or use 1.609 for a decimal.</li>
       </ol>
       <!-- No figure: this is a one-line differentiation. -->
@@ -276,7 +276,7 @@
     <div class="q" data-answers="3ln2;3ln(2);3*ln2;3*ln(2);ln8;ln(8)" data-mode="value">
       <p class="qtext">Find the exact gradient of {m:y=2^(3x)} at {m:x=0}. Type it like 5 ln 2.</p>
       <ol class="ladder"><li>Here the power is {m:3x}, so {m:k=3}.</li><li>At {m:x=0} the power is 0.</li></ol>
-      <ul class="wrong"><li data-if="2.08;2.079;2.0794">That is the decimal value. The question asks for an exact answer, so leave {m:ln 2} in it.</li><li data-if="ln2;ln(2);0.693;0.69">You left out the factor k = 3. The derivative of {m:a^(kx)} is {m:k ln aa^(kx)}.</li><li data-if="3">You found the factor k = 3 and left out {m:ln 2}. The derivative of {m:2^(3x)} is {m:3 ln 2*2^(3x)}.</li></ul>
+      <ul class="wrong"><li data-if="2.08;2.079;2.0794">That is the decimal value. The question asks for an exact answer, so leave {m:ln 2} in it.</li><li data-if="ln2;ln(2);0.693;0.69">You left out the factor k = 3. The derivative of {m:a^(kx)} is {m:k a^(kx) ln a}.</li><li data-if="3">You found the factor k = 3 and left out {m:ln 2}. The derivative of {m:2^(3x)} is {m:3 ln 2*2^(3x)}.</li></ul>
       <div class="solution"><p>{m:frac(dy, dx)=3 ln 2*2^(3x)}. At {m:x=0}: {m:3 ln 2*1=3 ln 2}, which is about 2.08.</p></div>
     </div>
     <div class="q" data-type="mc">
@@ -758,7 +758,7 @@
         <thead><tr><th scope="col">Function</th><th scope="col">Derivative</th><th scope="col">Conditions</th></tr></thead>
         <tbody>
           <tr><th scope="row">{m:e^(kx)} <b>[Learn]</b></th><td>{m:ke^(kx)}</td><td>any constant k</td></tr>
-          <tr><th scope="row">{m:a^(kx)} <b>[Rebuild]</b></th><td>{m:k ln aa^(kx)}</td><td>{m:a>0}, {m:a != 1}, any constant k</td></tr>
+          <tr><th scope="row">{m:a^(kx)} <b>[Rebuild]</b></th><td>{m:k a^(kx) ln a}</td><td>{m:a>0}, {m:a != 1}, any constant k</td></tr>
           <tr><th scope="row">{m:ln x} <b>[Learn]</b></th><td>{m:frac(1, x)}</td><td>{m:x>0}</td></tr>
           <tr><th scope="row">{m:sin(k x)} <b>[Learn]</b></th><td>{m:k cos(k x)}</td><td>x in radians</td></tr>
           <tr><th scope="row">{m:cos(k x)} <b>[Learn]</b></th><td>{m:-k sin(k x)}</td><td>x in radians</td></tr>
