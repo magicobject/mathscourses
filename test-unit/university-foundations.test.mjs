@@ -57,3 +57,12 @@ test('the gap game on the What changes page: 0.004 needs n > 250 exactly', () =>
   assert.equal(integers(1, 1000).find((n) => isWithin(n, 0.004)), 251);
   assert.equal(integers(1, 1000).find((n) => isWithin(n, 0.01)), 101);
 });
+
+test('the last puzzle boxes the diagonal digits, and its worked answer differs from every number shown', () => {
+  const page = PAGE_SOURCES['foundations.html'];
+  const numbers = [...page.matchAll(/<li>0\.(\d*)<b>(\d)<\/b>(\d*)&hellip;/g)].map(([, before, boxed, after]) => ({ digits: before + boxed + after, place: before.length }));
+  assert.deepEqual(numbers.map(({ digits }) => digits), ['513029', '141592', '333333', '718281']);
+  assert.deepEqual(numbers.map(({ place }) => place), [0, 1, 2, 3], 'the boxed digits run down the diagonal');
+  const built = numbers.map(({ digits, place }) => (digits[place] === '5' ? '4' : '5')).join('');
+  assert.ok(page.includes(`0.${built}&hellip;`), `the page shows 0.${built}`);
+});

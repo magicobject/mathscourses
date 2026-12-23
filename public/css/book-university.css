@@ -65,9 +65,8 @@
 .uni-links dd{margin:0 0 10px;color:var(--ink);}
 .uni-list li{margin-bottom:10px;color:var(--ink);}
 
-/* The diagram of years 1 and 2: on a phone it scrolls inside its own box, so the words stay readable. */
-.uni-map-scroll{overflow-x:auto;}
-.uni-map-scroll svg{min-width:640px;}
+/* The diagram of years 1 and 2 is too small to read on a phone. The same links are in words under each subject. */
+@media (max-width:700px){.uni-map-wide{display:none;}}
 .uni-link{stroke:var(--navy);stroke-width:2;opacity:.55;}
 .uni-link-end{fill:var(--navy);}
 
@@ -75,3 +74,15 @@
 .uni-wonders{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;list-style:none;padding:0;margin:18px 0;}
 .uni-wonders li{background:var(--white);border:1px solid var(--line);border-top:5px solid var(--navy);border-radius:var(--radius);padding:14px 20px;color:var(--ink);}
 .uni-wonders h3{margin:0 0 .4em;}
+
+/* Folds that open an answer, a clue or a subject's links look like buttons. Navy on white is 15.59:1, as above. */
+.book details.check-line,.book details.uni-needs{margin:12px 0;}
+.book details.check-line > summary,.book details.uni-needs > summary{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border:2px solid var(--navy);border-radius:8px;background:var(--white);color:var(--navy);font-weight:700;cursor:pointer;list-style:none;}
+.book details.check-line > summary::-webkit-details-marker,.book details.uni-needs > summary::-webkit-details-marker{display:none;}
+.book details.check-line > summary::after,.book details.uni-needs > summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);}
+.book details.check-line[open] > summary,.book details.uni-needs[open] > summary{margin-bottom:10px;}
+.book details.check-line[open] > summary::after,.book details.uni-needs[open] > summary::after{transform:translateY(2px) rotate(-135deg);}
+
+/* The endless list of decimals: fixed-width digits so that they line up, and a box round each digit on the diagonal. */
+.uni-decimals{width:fit-content;margin:18px auto;padding:0;list-style:none;font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:1.4rem;line-height:2;color:var(--ink);}
+.uni-decimals b{font-weight:900;color:var(--strand);outline:2px solid var(--strand);outline-offset:1px;}

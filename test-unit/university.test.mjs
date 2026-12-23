@@ -34,6 +34,14 @@ test('years are ranges, as docs/university-maths-syllabus.md found', () => {
   assert.match(subjectCalled('calculus').about, /several variables/);
 });
 
+test('labels and needs found wrong in review stay right', () => {
+  assert.equal(subjectCalled('further-linear-algebra').status, 'often-core');
+  assert.equal(subjectCalled('statistical-inference').status, 'option');
+  assert.equal(subjectCalled('rings-fields').status, 'option');
+  assert.deepEqual(subjectCalled('general-relativity').needs, ['electromagnetism-relativity', 'calculus']);
+  assert.equal(subjectCalled('logic-set-theory').question, 'Are there true statements that a given set of rules can never prove?');
+});
+
 test('a mistake in the subject list stops the build', () => {
   const others = [madeUp({ id: 'later', years: [3, 4] })];
   assert.throws(() => checkSubjects([madeUp({ needs: ['later'] }), ...others], vocabulary), /usually met later/);
@@ -58,6 +66,7 @@ test('the map has one paragraph, with an address of its own, for every subject',
   const graph = graphOf(SUBJECTS);
   const map = Object.keys(BANDS).map((band) => renderBand(Number(band), graph, STATUSES)).join('');
   for (const { id, title } of SUBJECTS) assert.equal(map.split(`id="${id}"`).length - 1, 1, title);
+  assert.equal(map.split('<summary>What it needs and leads to</summary>').length - 1, SUBJECTS.length, 'folded away for each subject');
   for (const band of Object.keys(BANDS)) assert.ok(PAGE_SOURCES['map.html'].includes(`{band-${band}}`), `map.html shows band ${band}`);
 });
 

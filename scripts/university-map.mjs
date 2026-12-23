@@ -62,7 +62,7 @@ export function renderBand(band, graph, statuses) {
         <p class="uni-question">${subject.question}</p>
         <p>${subject.about}</p>
         ${renderWhen(subject, statuses)}
-        <p><b>Needs:</b> ${needsText(subject, graph)}. <b>Leads to:</b> ${leadsToText(subject, graph)}.</p>${subject.status === 'live' ? `
+        <details class="uni-needs"><summary>What it needs and leads to</summary><p><b>Needs:</b> ${needsText(subject, graph)}. <b>Leads to:</b> ${leadsToText(subject, graph)}.</p></details>${subject.status === 'live' ? `
         <p><a class="uni-more" href="${subject.id}.html">Try a taste of it: ${subject.title}</a></p>` : ''}
       </article>`).join('\n      ');
 }

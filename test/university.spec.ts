@@ -63,14 +63,31 @@ test.describe('the section as a whole', () => {
     }
   });
 
-  test('on a phone the diagram on the map scrolls inside its own box, and the keyboard can reach it', async ({ page }) => {
+  test('the diagram on the map is hidden on a phone, where the same links are in words, and shown on a wider screen', async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 800 });
     await page.goto(`${UNIVERSITY_PATH}map.html`);
-    const diagram = page.getByRole('region', { name: 'Diagram: how year 1 feeds year 2' });
-    await diagram.focus();
-    await expect(diagram).toBeFocused();
-    expect(await diagram.evaluate((box) => box.scrollWidth > box.clientWidth)).toBe(true);
+    const diagram = page.locator('.uni-map-figure');
+    const leadIn = page.getByText('The lines below show');
+    await expect(diagram).toBeHidden();
+    await expect(leadIn).toBeHidden();
+    const needs = page.locator('#analysis details');
+    await expect(needs.getByText('Needs:')).toBeHidden();
+    await needs.locator('summary').click();
+    await expect(needs.getByText('Needs:')).toBeVisible();
+
+    await page.setViewportSize({ width: 1000, height: 800 });
+    await expect(diagram).toBeVisible();
+    await expect(leadIn).toBeVisible();
   });
+
+  for (const slug of ['why-study-maths', 'what-changes']) {
+    test(`${UNIVERSITY_PATH}${slug}.html shows its reveal as a button big enough to tap`, async ({ page }) => {
+      await page.goto(`${UNIVERSITY_PATH}${slug}.html`);
+      const summary = page.locator('main details.check-line > summary');
+      expect((await summary.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44);
+      await expect(summary).toHaveCSS('border-top-style', 'solid');
+    });
+  }
 
   test('progress is kept in this section\u2019s own store', async ({ page }) => {
     await page.goto(UNIVERSITY_SUBJECT_PAGES[0].path);
