@@ -884,6 +884,39 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="29" data-mode="value">
+      <p class="qtext">A computer picks {m:n} numbers from 0 to 1, independently. For each number, the probability that it is at most {m:x} is {m:x}. {m:X} is the largest of the {m:n} numbers. Find the smallest {m:n} for which {m:P(X>0.9)} is at least 0.95. Type the number only.</p>
+      <ol class="ladder"><li>Do not start with the density. What must be true of every one of the {m:n} numbers, for the largest to be at most {m:x}?</li><li>Use that to write {m:F(x)} for the largest number. Then use logarithms, and remember that the logarithm of a number below 1 is negative.</li></ol>
+      <ul class="wrong">
+        <li data-if="28">{m:0.9^28=0.052}, which is still more than 0.05. Round up.</li>
+        <li data-if="2">That uses {m:1-0.1^n}, the probability that the numbers are not all above 0.9. You need the probability that they are not all at most 0.9.</li>
+      </ul>
+      <div class="solution">
+        <p>The largest is at most {m:x} exactly when all {m:n} numbers are at most {m:x}. They are independent, so {m:F(x)=x^n} for {m:x} from 0 to 1. Its density is {m:n x^(n-1)}.</p>
+        <p>{m:P(X>0.9)=1-0.9^n}, so you need {m:0.9^n<=0.05}. That gives {m:n>=frac(ln 0.05, ln 0.9)=28.4}, so {m:n=29}.</p>
+        <p>Going through {m:F} is the clever choice. &ldquo;The largest is at most&rdquo; splits into one condition for each number. There is no direct way to split &ldquo;the largest is near&rdquo;.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="-0.5" data-mode="value">
+      <p class="qtext">{m:X} is continuous, with {m:F(x)=cx^3+dx} for {m:x} from 0 to 1, {m:F(x)=0} for {m:x} below 0 and {m:F(x)=1} for {m:x} above 1. Many pairs of values of {m:c} and {m:d} are possible. Find the least possible value of {m:c}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>There is no jump at {m:x=1}, which gives one equation. Use it to write {m:d} in terms of {m:c}.</li><li>{m:F} must never go down, so {m:f(x)} must not be negative anywhere from 0 to 1. Where is {m:f(x)} smallest when {m:c} is negative?</li></ol>
+      <ul class="wrong">
+        <li data-if="0">{m:c} can be negative, as long as the {m:dx} part makes {m:F} go up fast enough.</li>
+        <li data-if="1">That is the greatest possible value of {m:c}. The question asks for the least.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:F(1)=1}, so {m:c+d=1} and {m:d=1-c}.</p>
+        <p>{m:f(x)=3cx^2+1-c}. Between 0 and 1 this either only rises or only falls, so it is never negative if it is not negative at the two ends.</p>
+        <p>{m:f(0)=1-c>=0} gives {m:c<=1}. {m:f(1)=2c+1>=0} gives {m:c>=-0.5}.</p>
+        <p>So {m:c} can be anything from {m:-0.5} to 1, and the least value is {m:-0.5}. Then {m:F(x)=1.5x-0.5x^3}, whose graph is flat when it reaches {m:x=1}. Any smaller {m:c} takes {m:F} above 1 and back down, so a probability would be negative.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

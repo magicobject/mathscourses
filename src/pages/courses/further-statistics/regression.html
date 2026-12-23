@@ -886,6 +886,41 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="0.5" data-mode="value">
+      <p class="qtext">[OCR A, MEI] The two regression lines for a data set, {m:y} on {m:x} and {m:x} on {m:y}, are {m:y=0.4x+5} and {m:y=1.6x-4}. The labels saying which is which are lost. Find the correlation coefficient {m:r}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The line of {m:x} on {m:y} is written {m:x=c+dy}. Multiply the formulas for {m:b} and {m:d}: what do you get, in terms of {m:r}?</li><li>Try it both ways round. One way gives a correlation that cannot happen.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That comes from the labels the other way round. No correlation coefficient is more than 1, so that way is impossible.</li>
+        <li data-if="0.25">That is {m:r^2}. Take the square root, and use the sign of the gradients.</li>
+        <li data-if="0.8">That is the square root of the product of the two gradients as they are printed. Rearrange the line of {m:x} on {m:y} to make {m:x} the subject first.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:b=frac(S_(xy), S_(xx))} and {m:d=frac(S_(xy), S_(yy))}, so {m:bd=frac(S_(xy)^2, S_(xx)S_(yy))=r^2}.</p>
+        <p>Suppose {m:y=1.6x-4} is the line of {m:y} on {m:x}. The other line becomes {m:x=2.5y-12.5}, so {m:r^2=1.6*2.5=4}. That is impossible.</p>
+        <p>So {m:y=0.4x+5} is the line of {m:y} on {m:x}. The other line becomes {m:x=0.625y+2.5}, and {m:r^2=0.4*0.625=0.25}. Both gradients are positive, so {m:r=0.5}.</p>
+        <p>The lines meet at the means, so you also know that {m:bar(x)=7.5} and {m:bar(y)=8}.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="2.22" data-mode="value">
+      <p class="qtext">A spring with no load has no extension, so its line must pass through the origin: {m:y=bx}. The data points are (4, 9), (5, 9) and (8, 19). Find the value of {m:b} that makes the sum of the squared residuals as small as possible, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The usual formula for {m:b} allows the line to have any constant {m:a}. Here {m:a} is fixed at 0, so start again from the sum of the squares of {m:y-bx}.</li><li>The sum of squares is a quadratic in {m:b}. Differentiate it, or complete the square.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.69">That is the gradient of the usual regression line, which is free to miss the origin. This one is not.</li>
+        <li data-if="2.18">That is the line from the origin through the mean point. The best line through the origin need not pass through the means.</li>
+      </ul>
+      <div class="solution">
+        <p>The sum of the squares is {m:(9-4b)^2+(9-5b)^2+(19-8b)^2}. Multiply out: {m:105b^2-466b+523}.</p>
+        <p>Differentiate and set equal to 0: {m:210b-466=0}, so {m:b=frac(233, 105)=2.219}, which is 2.22. The coefficient of {m:b^2} is positive, so this is the least value.</p>
+        <p>In general the sum of {m:(y-bx)^2} is least when {m:b} is the sum of {m:xy} divided by the sum of {m:x^2}. No means are needed.</p>
+        <p>The residuals are 0.124, {m:-2.095} and 1.248. They add up to {m:-0.724}, not 0. Residuals add up to 0 only when the line is free to choose its own constant.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

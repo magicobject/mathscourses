@@ -1051,6 +1051,31 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">A coin is tested at the 5% level, with {m:H_0}: {m:p=0.5} and {m:H_1}: {m:p>0.5}, where {m:p} is the probability of heads. In fact the coin is biased, and {m:p=0.8}. You may choose any number of flips from 5 to 8. Which choice gives the test the smallest chance of rejecting {m:H_0}? Give your answer as a whole number. Type the number only.</p>
+      <ol class="ladder"><li>For each number of flips, find the critical region first, using {m:p=0.5}.</li><li>Then find the probability that the number of heads is in that region, using {m:p=0.8}.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">Fewer flips sounds like the weakest test, but work out the chance for each choice. With 5 flips it is 0.3277, which is not the smallest.</li>
+        <li data-if="8">With 8 flips the critical region has two values, and the chance of rejecting is 0.5033, the greatest of the four.</li>
+      </ul>
+      <div class="solution"><p>For 5, 6 and 7 flips, the critical region is &ldquo;all heads&rdquo;. One more value, all heads but one, would make the probability under {m:H_0} more than 0.05: it is 0.1875, 0.1094 and 0.0625. For 8 flips, 7 heads or more has probability 0.0352, so the region is {m:X>=7}.</p><p>If {m:p=0.8}, the chance of rejecting is {m:0.8^5=0.3277} with 5 flips, {m:0.8^6=0.2621} with 6 and {m:0.8^7=0.2097} with 7. With 8 flips it is 0.5033.</p><p>So 7 flips give the smallest chance. From 5 to 7 flips the region is still &ldquo;all heads&rdquo;, which gets harder to reach, so the extra flips make the test worse at finding this bias. At 8 flips the region gains a second value, and the chance jumps up.</p></div>
+    </div>
+    <div class="q" data-answers="0.6415" data-mode="value">
+      <p class="qtext">A researcher carries out 20 separate tests, independent of each other. In every one of them the null hypothesis is true, and the actual significance level is exactly 5%. Find the probability that at least one of the tests gives a significant result, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>If {m:H_0} is true, what is the probability that one test does not reject it?</li><li>&ldquo;At least one&rdquo; is everything except &ldquo;none&rdquo;.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">You added 0.05 twenty times. That gives the mean number of significant results, not the probability of at least one.</li>
+        <li data-if="0.3585">That is the probability that none of the tests is significant. Take it away from 1.</li>
+        <li data-if="0.3774">That is the probability of exactly one significant result. At least one includes two or more.</li>
+      </ul>
+      <div class="solution"><p>Each test wrongly rejects {m:H_0} with probability 0.05, so it does not reject with probability 0.95. The tests are independent, so P(none is significant) {m:=0.95^20=0.3585}.</p><p>P(at least one is significant) {m:=1-0.358486=0.641514}, which is 0.6415.</p><p>So a researcher who runs many tests and reports only the significant one has probably found nothing. This is one way that false headlines are made. Ask how many tests were carried out, not only whether one was significant.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

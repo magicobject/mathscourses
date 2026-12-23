@@ -1000,6 +1000,32 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="4/15" data-mode="exact">
+      <p class="qtext">A bag holds 5 red and 11 blue beads. All 16 are taken out at random, one at a time, and laid in a row. The last bead in the row is red. Given this, find the probability that the first bead is also red. Give your answer as a fraction in its simplest form.</p>
+      <ol class="ladder"><li>A full tree has thousands of paths. Think about the finished row instead: is any place in it more likely to be red than another?</li><li>You know which colour is in the last place. How many beads are left for the first place, and how many of them are red?</li></ol>
+      <ul class="wrong">
+        <li data-if="5/16">That is the probability that the first bead is red when you know nothing else. Here you know that the last one is red.</li>
+        <li data-if="5/15;1/3">You took one bead off the total, but the bead in the last place is red, so there is one red bead fewer too.</li>
+        <li data-if="4/16;1/4">You took one red bead away, but there is also one bead fewer in total.</li>
+      </ul>
+      <div class="solution"><p>Every bead is equally likely to be in every place in the row. So look at the last place first: it holds one red bead. The other 15 beads, 4 of them red, are equally likely to be in the first place.</p><p>So P(first red {m:given} last red) {m:=frac(4, 15)}.</p><p>The order in which you find things out does not matter. This is the same as P(second red {m:given} first red), and P(last red) is {m:frac(5, 16)}, the same as P(first red).</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">These figures are made up. Treatment A cures 19 of 20 mild cases and 48 of 80 severe cases. Treatment B cures 72 of 80 mild cases and 10 of 20 severe cases. A report says that B is better, because it cures more of its 100 patients. Which is the best reply?</p>
+      <ul class="options">
+        <li data-correct>A does better on mild cases and on severe cases; its total is lower because most of its patients were severe cases</li>
+        <li data-why="The totals compare different mixes of patients. 80 of the patients given A were severe cases, but only 20 of those given B.">The report is right: the total uses all the patients, so it is the fairest comparison</li>
+        <li data-why="Work out both rates for severe cases: 48 out of 80 is 0.6, and 10 out of 20 is 0.5.">A does better on mild cases and B does better on severe cases, so neither is better</li>
+      </ul>
+      <ol class="ladder"><li>Find P(cured {m:given} mild) and P(cured {m:given} severe) for each treatment.</li><li>Now find P(cured) for each treatment. Which kind of patient did each treatment mostly get?</li></ol>
+      <div class="solution"><p>Mild cases: A cures {m:frac(19, 20)=0.95} and B cures {m:frac(72, 80)=0.9}. Severe cases: A cures {m:frac(48, 80)=0.6} and B cures {m:frac(10, 20)=0.5}. A is ahead both times.</p><p>All patients: A cures {m:frac(67, 100)=0.67} and B cures {m:frac(82, 100)=0.82}. Now B is ahead.</p><p>Severe cases are cured less often, and A was given 80 of them while B was given 20. So A does better on mild cases and on severe cases; its total is lower because most of its patients were severe cases. A fair comparison is given the kind of case as well as the treatment.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

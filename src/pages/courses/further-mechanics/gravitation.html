@@ -969,6 +969,40 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="0.333;1/3" data-mode="value">
+      <p class="qtext">A rocket leaves the surface of a planet of radius {m:R}, straight up, at half the escape speed. Its engine is off after that. Ignore the atmosphere and the rotation of the planet. Find the greatest height it reaches above the surface, as a multiple of {m:R}. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Write {m:u^2} in terms of {m:g} and {m:R}, using the escape speed. Half the speed is not half the square.</li><li>Use the greatest distance formula, where {m:v=0}. Then turn the distance from the centre into a height.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.25;1/4">That uses a constant pull, as in {m:u^2=2g h}. The pull gets weaker as the rocket rises, so it goes higher.</li>
+        <li data-if="1.33;4/3">That is the greatest distance from the centre. The question asks for the height above the surface.</li>
+      </ul>
+      <div class="solution">
+        <p>The escape speed squared is {m:2g R}, so {m:u^2=frac(1, 4)*2g R=frac(1, 2)g R}.</p>
+        <p>At the greatest distance {m:v=0}, so {m:frac(1, 2)g R=2g R^2(frac(1, R)-frac(1, x))}. Divide by {m:2g R}: {m:frac(1, 4)=1-frac(R, x)}, so {m:x=frac(4, 3)R}.</p>
+        <p>The height is {m:frac(1, 3)R}, which is 0.333 of the radius to 3 significant figures.</p>
+        <p>Half the escape speed takes the rocket only a third of a radius up. For a fraction {m:c} of the escape speed the height is {m:frac(c^2, 1-c^2)R}, which grows without limit as {m:c} gets close to 1.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A student uses {m:u^2=2g h}, with the surface value of {m:g}, to choose a launch speed that should take a body to a height {m:h=R} above a planet of radius {m:R}. The body is launched straight up at that speed. Ignore the atmosphere. What really happens?</p>
+      <ul class="options">
+        <li data-correct>It never comes back</li>
+        <li data-why="That is what the formula says, but the formula takes the pull as constant. The true pull gets weaker as the body rises.">It rises to a height {m:R} and falls back</li>
+        <li data-why="It does rise higher than R, but this is only a guess at how much. Put the launch speed into the true energy equation.">It rises to a height {m:2R} and falls back</li>
+      </ul>
+      <ol class="ladder"><li>What is {m:u^2} in terms of {m:g} and {m:R}?</li><li>Put it into the equation for {m:v^2} in terms of {m:x}. Is there any distance at which {m:v=0}?</li></ol>
+      <div class="solution">
+        <p>The formula gives {m:u^2=2g R}. The true equation is {m:v^2=u^2-2g R^2(frac(1, R)-frac(1, x))}, which becomes {m:v^2=frac(2g R^2, x)}.</p>
+        <p>This is positive at every distance {m:x}, so the body never stops. The student has chosen the escape speed by accident: once launched, it never comes back.</p>
+        <p>For a smaller launch speed, one that the formula says will reach a height {m:h}, the true height is {m:frac(h R, R-h)}. When {m:h} is small compared with {m:R}, the two agree closely. At {m:h=R} the denominator is zero, and the formula breaks down completely.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

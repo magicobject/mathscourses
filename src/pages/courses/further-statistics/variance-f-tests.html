@@ -936,6 +936,40 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">A 95% confidence interval for {m:sigma} is to be found from a random sample of a normal population. Before collecting any data, find the smallest sample size for which the upper limit for {m:sigma} is certain to be at most three times the lower limit. You will need chi-squared points, from the table or a calculator. Type the number only.</p>
+      <ol class="ladder"><li>Write the two limits for {m:sigma^2}, and divide the upper one by the lower one. What cancels?</li><li>The limits for {m:sigma} are square roots of the limits for {m:sigma^2}. So what must the ratio of the two chi-squared values be at most?</li></ol>
+      <ul class="wrong">
+        <li data-if="8">That is the number of degrees of freedom. The sample has one more value than that.</li>
+        <li data-if="28">That makes the upper limit for {m:sigma^2} at most three times the lower one. The question is about {m:sigma}, so square the 3.</li>
+      </ul>
+      <div class="solution">
+        <p>The limits for {m:sigma^2} are {m:(n-1)s^2} divided by the two chi-squared points. When you divide the limits, {m:(n-1)s^2} cancels. So the ratio is the upper 2.5% point over the lower 2.5% point, whatever the data are.</p>
+        <p>For {m:sigma} the ratio must be at most 3, so for {m:sigma^2} it must be at most {m:3^2=9}.</p>
+        <p>{m:nu=7}: {m:frac(16.013, 1.690)=9.48}, too large. {m:nu=8}: {m:frac(17.535, 2.180)=8.04}, small enough. The ratio falls as {m:nu} grows, so {m:n=8+1=9}.</p>
+        <p>A sample of 9 fixes {m:sigma} only to within a factor of 3. To get the factor down to 2 you need 18 values. A spread is much harder to pin down than a mean.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="2.23" data-mode="value">
+      <p class="qtext">The upper 5% point of {m:F} with 1 and 10 degrees of freedom is 4.96. A variable with a t-distribution is a standard normal variable divided by the square root of an independent chi-squared variable over its degrees of freedom. Without a t table, find the upper 2.5% point of the t-distribution with {m:nu=10}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Square the description of a t variable. What kind of variable is the square of a standard normal variable, and what is the whole fraction then?</li><li>When a t variable is squared, both of its tails go to the upper end. So how much is in each tail of t, if the two together hold 5%?</li></ol>
+      <ul class="wrong">
+        <li data-if="24.6">That squares 4.96. The {m:F} variable is the square of the t variable, so go the other way.</li>
+        <li data-if="2.48">That halves the {m:F} value. It is the probability that is halved, not the value.</li>
+      </ul>
+      <div class="solution">
+        <p>The square of a standard normal variable is chi-squared with 1 degree of freedom. So the square of the t variable is a chi-squared variable over 1, divided by a chi-squared variable over its 10 degrees of freedom. That is exactly the definition of {m:F} with 1 and 10 degrees of freedom.</p>
+        <p>{m:F} is above 4.96 when the t variable is above {m:sqrt(4.96)} or below {m:-sqrt(4.96)}. The two tails are equal and hold 5% together, so each holds 2.5%.</p>
+        <p>So the upper 2.5% point of t is {m:sqrt(4.96)=2.23}.</p>
+        <p>The normal, chi-squared, t and {m:F} tables are one family. A two-tailed t-test and an upper-tailed F-test with 1 degree of freedom in the numerator always give the same verdict.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

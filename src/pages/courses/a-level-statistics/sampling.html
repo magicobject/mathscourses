@@ -1178,6 +1178,31 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="5" data-mode="value">
+      <p class="qtext">A weather file has one row for each month, 360 rows in date order. A systematic sample takes every {m:k}th row from a random start, where {m:k} divides exactly into 360. With {m:k=1} the sample is a census, so every calendar month appears in it. Only one other value of {m:k} is certain to give all the calendar months. Find it. Give your answer as a whole number. Type the number only.</p>
+      <ol class="ladder"><li>The months repeat every 12 rows. Try {m:k=10}, starting at a January. Which months do you land on before they repeat?</li><li>You miss some months whenever {m:k} and 12 share a factor bigger than 1. Write 360 as a product of primes.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">Every 12th row is always the same calendar month, so only one month appears.</li>
+        <li data-if="7;11">Jumps of that size do reach every month, but {m:k} must divide exactly into 360, and this one does not.</li>
+        <li data-if="10">From a January, jumps of 10 land on November, September, July, May, March and then January again. That is only 6 months.</li>
+      </ul>
+      <div class="solution"><p>Moving on by {m:k} rows moves round the 12 months in jumps of {m:k}. If {m:k} and 12 share a factor of 2, the jumps never leave the odd-numbered months or never leave the even-numbered ones. If they share a factor of 3, they reach at most every third month. So {m:k} must have no factor of 2 or 3.</p><p>{m:360=2^3*3^2*5}. Its only factors with no 2 or 3 in them are 1 and 5, so 5 is the only other value.</p><p>It does work. From a January, jumps of 5 give months 1, 6, 11, 4, 9, 2, 7, 12, 5, 10, 3 and 8: all twelve. The 72 rows hold each month exactly 6 times.</p></div>
+    </div>
+    <div class="q" data-answers="25" data-mode="value">
+      <p class="qtext">A stratified sample of 60 is taken from the 1,500 students of a college. The number from Year 12, rounded to the nearest whole number, is 7. How many different sizes could Year 12 be? Give your answer as a whole number. Type the number only.</p>
+      <ol class="ladder"><li>If Year 12 has {m:x} students, what is its share of the sample before rounding?</li><li>The share before rounding is between 6.5 and 7.5. Find the smallest and the largest whole number {m:x} that fit.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">Scaling 7 back up gives 175, but that is only one possible size. Other sizes also round to 7.</li>
+        <li data-if="24">That is {m:187-163}, which leaves out one of the two ends. Count both 163 and 187.</li>
+      </ul>
+      <div class="solution"><p>Before rounding, the share is {m:frac(60x, 1500)=frac(x, 25)}. It rounds to 7 when it is between 6.5 and 7.5, so {m:x} is between {m:6.5*25=162.5} and {m:7.5*25=187.5}.</p><p>So Year 12 could have any number of students from 163 to 187. That is {m:187-163+1=25} sizes.</p><p>Each member of the sample stands for {m:1500/60=25} students, so one rounded number hides 25 possible sizes.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

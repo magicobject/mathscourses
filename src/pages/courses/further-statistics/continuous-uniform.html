@@ -790,6 +790,39 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="17.6" data-mode="value">
+      <p class="qtext">Two friends agree to meet. Each arrives at a random moment between 1 pm and 2 pm, independently, waits for the same number of minutes and then leaves, even if that is after 2 pm. How long must each be willing to wait, for an even chance that they meet? Give your answer in minutes, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>There are two uniform times, one for each friend. Draw a square 60 by 60, with one friend&rsquo;s arrival along each side. Every point of the square is equally likely.</li><li>Shade the points where they miss each other, because the arrival times are too far apart. What shape do the two shaded parts make when you put them together?</li></ol>
+      <ul class="wrong">
+        <li data-if="30">With a wait of 30 minutes they meet with probability 0.75. It is the area of the shaded part that counts, not its length.</li>
+        <li data-if="42.4">That is the side of the square where they miss each other. The wait is what is left of the 60 minutes.</li>
+      </ul>
+      <div class="solution">
+        <p>Let each wait {m:x} minutes. The pair of arrival times is a point in a square of side 60. All points are equally likely, so a probability is an area divided by {m:60^2}.</p>
+        <p>They miss each other when the times differ by more than {m:x}. That is two right-angled triangles in opposite corners, each with short sides {m:60-x}. Together they make a square of area {m:(60-x)^2}.</p>
+        <p>An even chance needs {m:(60-x)^2=0.5*60^2}, so {m:60-x=frac(60, sqrt(2))=42.43}, and {m:x=17.57}, which is 17.6 minutes.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="1/4" data-mode="value">
+      <p class="qtext">A stick 1 metre long is cut at two points. Each point is chosen independently, and is equally likely to be anywhere along the stick. Find the probability that the three pieces can be put together to make a triangle, as a fraction in its simplest form.</p>
+      <ol class="ladder"><li>Three lengths make a triangle when each is shorter than the other two together. What does that say about each piece, if the total length is 1?</li><li>Draw a square with the first cut along one side and the second cut up the other. Mark the region where no piece is 0.5 or longer.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/2">That checks only that the cuts are on opposite sides of the middle. The middle piece must be shorter than 0.5 too.</li>
+        <li data-if="0.125;1/8">That is the region where the first cut is to the left of the second. The other order has the same area.</li>
+      </ul>
+      <div class="solution">
+        <p>The pieces add up to 1, so each is shorter than the other two together exactly when it is shorter than 0.5.</p>
+        <p>All the pairs of cuts fill a square of side 1, so a probability is an area. First suppose that the first cut is to the left of the second. The left piece is shorter than 0.5 when the first cut is in the left half of the stick. The right piece is shorter than 0.5 when the second cut is in the right half. Those pairs fill a small square of side 0.5.</p>
+        <p>In that small square, the middle piece is shorter than 0.5 when the second cut is less far into its half than the first cut is into its own. That is half of the small square, with area {m:frac(1, 8)}.</p>
+        <p>The other order of the cuts is the mirror image, with the same area. So the probability is {m:frac(1, 8)+frac(1, 8)=frac(1, 4)}, or 1/4.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

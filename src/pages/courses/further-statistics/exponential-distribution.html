@@ -918,6 +918,39 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="2/3" data-mode="value">
+      <p class="qtext">Bus A arrives after an exponential wait with mean 3 minutes. Bus B arrives after an independent exponential wait with mean 6 minutes. You take whichever comes first. Find the probability that you take bus A, as a fraction in its simplest form.</p>
+      <ol class="ladder"><li>Suppose bus A arrives at a time close to {m:t}. What must bus B do for you to take bus A?</li><li>Multiply the density of A&rsquo;s wait at {m:t} by the probability that B&rsquo;s wait is longer than {m:t}. Then integrate over every {m:t} from 0 upwards.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/2">That treats the two buses alike. Bus A comes at twice the rate of bus B.</li>
+        <li data-if="1/3">That is the probability that you take bus B.</li>
+      </ul>
+      <div class="solution">
+        <p>The rates are {m:frac(1, 3)} and {m:frac(1, 6)} a minute. A comes near time {m:t} with density {m:frac(1, 3)e^(-t/3)}, and B has not come by then with probability {m:e^(-t/6)}.</p>
+        <p>The product is {m:frac(1, 3)e^(-t/2)}, because {m:frac(1, 3)+frac(1, 6)=frac(1, 2)}. The integral of {m:e^(-t/2)} from 0 upwards is 2, so the probability is {m:frac(2, 3)}, or 2/3.</p>
+        <p>Your own wait is more than {m:t} when neither bus has come, with probability {m:e^(-t/3)e^(-t/6)=e^(-t/2)}. So your wait is exponential too, with mean 2 minutes.</p>
+        <p>In general the rates add, and each bus wins with probability equal to its share of the total rate.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="6.8" data-mode="value">
+      <p class="qtext">The gaps between buses are 4 minutes, then 16 minutes, then 4, then 16, and so on. The mean gap is 10 minutes. You arrive at a random moment. Find your mean wait for the next bus, in minutes. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Are you equally likely to arrive in a short gap and in a long one? Think about one full cycle of the two gaps.</li><li>Find your mean wait if you land in a short gap, and if you land in a long one. Then weight the two by how likely each is.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That is half of the mean gap. It treats the two gaps as equally likely, but a random moment is more likely to be in a long gap.</li>
+        <li data-if="8">That is your mean wait if you land in a long gap. Sometimes you land in a short one.</li>
+      </ul>
+      <div class="solution">
+        <p>In every 20 minutes, 16 belong to a long gap. So you land in a long gap with probability 0.8 and in a short one with probability 0.2.</p>
+        <p>In a long gap your mean wait is 8 minutes, and in a short one it is 2 minutes. The mean wait is {m:0.8*8+0.2*2=6.8} minutes, more than half of the mean gap.</p>
+        <p>Exponential gaps are more extreme still. If they have mean 10 minutes, there is no memory, so from the moment you arrive the mean wait is the full 10 minutes. Long gaps catch more people, so passengers find buses rarer than the timetable suggests.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

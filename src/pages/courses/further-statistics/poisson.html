@@ -1087,6 +1087,39 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="0.2475" data-mode="value">
+      <p class="qtext">{m:X sim "Po"(3)} and {m:Y sim "Po"(5)} are independent. You are told that {m:X+Y=10}. Now find the probability that {m:X=4}, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>You know the total, so divide: the probability that {m:X=4} and {m:Y} makes up the rest of the total, over the probability of that total.</li><li>What is the distribution of {m:X+Y}? Write all three probabilities with the Poisson formula before you use a calculator, and see what cancels.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.1680">That is {m:P(X=4)} before you know the total. Knowing that the total is 10, which is higher than usual, makes 4 more likely.</li>
+        <li data-if="0.0246">That is the probability that {m:X=4} and {m:Y=6}. Divide it by the probability that the total is 10.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:X+Y sim "Po"(8)}. Given the total, the probability is {m:frac(P(X=4)P(Y=6), P(X+Y=10))}.</p>
+        <p>The powers of e cancel, because {m:e^(-3)e^(-5)=e^(-8)}. The factorials make {m:frac(10!, 4!6!)=nCr(10, 4)}. What is left is {m:nCr(10, 4)(frac(3, 8))^4(frac(5, 8))^6=0.2475}.</p>
+        <p>That is a binomial probability. Once the total is known, {m:X sim B(10, frac(3, 8))}: each of the 10 events came from the first source with probability {m:frac(3, 3+5)}, independently.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="0.347" data-mode="value">
+      <p class="qtext">{m:X sim "Po"(lambda)}, and 0 counts as an even number. Find the value of {m:lambda} for which the probability that {m:X} is even is 0.75, to 3 decimal places. You may use {m:e^t=1+t+frac(t^2, 2!)+frac(t^3, 3!)+"..."}, which is true for every {m:t}, negative numbers included. Type the number only.</p>
+      <ol class="ladder"><li>Write out {m:P(X=0)+P(X=2)+P(X=4)+"..."}. You need a series with only the even powers of {m:lambda}.</li><li>Add the series for {m:e^lambda} and the series for {m:e^(-lambda)}. Which terms cancel?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.693">That is {m:ln 2}, which is {m:2 lambda}. Divide by 2.</li>
+        <li data-if="0.144">That solves {m:e^(-2 lambda)=0.75}. The probability of an even number is half of {m:1+e^(-2 lambda)}.</li>
+      </ul>
+      <div class="solution">
+        <p>Adding the two series cancels the odd powers. {m:e^lambda+e^(-lambda)} is twice {m:1+frac(lambda^2, 2!)+frac(lambda^4, 4!)+"..."}.</p>
+        <p>The probability of an even number is that series multiplied by {m:e^(-lambda)}. Half of {m:e^lambda+e^(-lambda)}, multiplied by {m:e^(-lambda)}, is {m:frac(1+e^(-2 lambda), 2)}.</p>
+        <p>Set this equal to 0.75: {m:e^(-2 lambda)=0.5}, so {m:lambda=frac(ln 2, 2)=0.347}.</p>
+        <p>{m:e^(-2 lambda)} is always positive, so an even number always has a probability above 0.5. For a large {m:lambda} it is very close to 0.5, but it is never equal to it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

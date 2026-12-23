@@ -833,6 +833,39 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="0.917" data-mode="value">
+      <p class="qtext">A shop rounds each of 100 bills to the nearest pound and adds them up. Each rounding error is equally likely to be anywhere from {m:-0.5} to 0.5 pounds, so it has mean 0 and variance {m:frac(1, 12)}, and the errors are independent. In the worst case the total is &pound;50 out. Find the probability that it is within &pound;5 of the true total, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The error in the total is the sum of 100 independent errors. What are its mean and its variance?</li><li>The sum is approximately normal. &ldquo;Within &pound;5&rdquo; has two ends.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.958">That is the probability that the total is less than &pound;5 too high. It can also be more than &pound;5 too low.</li>
+        <li data-if="0.138">That multiplies the standard deviation of one error by 100. It is the variance that is multiplied by 100.</li>
+      </ul>
+      <div class="solution">
+        <p>The total error {m:T} has mean 0 and variance {m:100*frac(1, 12)=8.333}, so its standard deviation is 2.887. By the central limit theorem it is approximately normal.</p>
+        <p>&pound;5 is {m:frac(5, 2.887)=1.732} standard deviations. A normal variable is within 1.732 standard deviations of its mean with probability 0.917.</p>
+        <p>The worst case is &pound;50, but a typical error is about &pound;3. For the worst case, all 100 errors would have to be as large as possible and in the same direction. Independent errors mostly cancel: their total grows like {m:sqrt(n)}, not like {m:n}.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="7400" data-mode="value">
+      <p class="qtext">In a game at a fair, each play wins &pound;1 with probability {m:frac(18, 37)} and loses &pound;1 otherwise. The plays are independent. Over a few plays, luck decides who is ahead. After about how many plays is the probability that the player is ahead down to 0.01? A normal variable is more than 2.326 standard deviations above its mean with probability 0.01. Treat the total as normal with no continuity correction, and give your answer to 2 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Find the mean and the variance of the gain on one play. The mean is small and negative.</li><li>Write the mean and the standard deviation of the total gain after {m:n} plays. How many standard deviations above its mean must 0 be?</li></ol>
+      <ul class="wrong">
+        <li data-if="86">That is {m:sqrt(n)}. Square it.</li>
+        <li data-if="3700">That uses 1.645, which leaves 0.05 in the tail. For 0.01 use 2.326.</li>
+      </ul>
+      <div class="solution">
+        <p>One play has mean {m:frac(18, 37)-frac(19, 37)=-frac(1, 37)}. Its square is always 1, so its variance is {m:1-frac(1, 37^2)=0.99927}, and its standard deviation is 0.99963.</p>
+        <p>After {m:n} plays the total has mean {m:-frac(n, 37)} and standard deviation {m:0.99963 sqrt(n)}. The player is ahead when the total is above 0.</p>
+        <p>So {m:frac(n/37, 0.99963 sqrt(n))=2.326}, which gives {m:sqrt(n)=2.326*37*0.99963=86.03} and {m:n=7401}, or 7400 to 2 significant figures.</p>
+        <p>The disadvantage is less than 3p a play, but it grows like {m:n}, while luck grows only like {m:sqrt(n)}. In the end the small steady loss always wins.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

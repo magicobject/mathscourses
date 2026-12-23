@@ -889,6 +889,40 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="0.498" data-mode="value">
+      <p class="qtext">{m:G_X(t)=(frac(1+2t, 3))^5}. Find the probability that {m:X} is an even number, counting 0 as even, to 3 significant figures. There is a way that needs no expansion. Type the number only.</p>
+      <ol class="ladder"><li>Write {m:G(t)} as {m:P(X=0)+P(X=1)t+P(X=2)t^2+"..."}. You want to keep the even powers and lose the odd ones.</li><li>Which number {m:t} makes every even power equal to 1 and every odd power equal to {m:-1}? Compare {m:G} there with {m:G(1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.502">That is the probability that {m:X} is odd. Check the sign: an odd power of a negative number is negative.</li>
+        <li data-if="0.5">Even and odd are close to equally likely here, but not exactly. Work out {m:G(-1)}.</li>
+      </ul>
+      <div class="solution">
+        <p>Put {m:t=-1}: {m:G(-1)=P(X=0)-P(X=1)+P(X=2)-"..."}. Add {m:G(1)=1}, which is the sum of all the probabilities. The odd terms cancel, and each even term is counted twice.</p>
+        <p>So the probability of an even number is {m:frac(1+G(-1), 2)}.</p>
+        <p>Here {m:G(-1)=(frac(1-2, 3))^5=-frac(1, 243)}. The probability is {m:frac(1, 2)(1-frac(1, 243))=frac(121, 243)=0.498}.</p>
+        <p>No probabilities had to be found one by one. A value of {m:t} that means nothing as a score still tells you something about the whole distribution.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Two six-sided dice, numbered 1 to 6, can each be loaded in any way. Could all the totals from 2 to 12 be equally likely? Suppose they could. Divide each dice&rsquo;s generating function by {m:t}, which leaves two polynomials of degree 5. Multiplied together they must give {m:frac(1, 11)(1+t+t^2+"..."+t^10)}. Which fact shows that this is impossible?</p>
+      <ul class="options">
+        <li data-correct>Every polynomial of odd degree has a real root, but {m:1+t+t^2+"..."+t^10} has none.</li>
+        <li data-why="Degrees add when polynomials are multiplied, so 5 and 5 do give 10.">Two polynomials of degree 5 multiply to give degree 25, not degree 10.</li>
+        <li data-why="It can. For example {m:(1+t)(1+t^2)=1+t+t^2+t^3}.">A product of two polynomials can never have all its coefficients equal.</li>
+      </ul>
+      <ol class="ladder"><li>If a product of two polynomials is 0 at some {m:t}, what does that say about the two polynomials? And the other way round?</li><li>The graph of a polynomial of odd degree goes from one side of the axis to the other. Now multiply {m:1+t+t^2+"..."+t^10} by {m:t-1}.</li></ol>
+      <div class="solution">
+        <p>A total of 12 must be possible, so each dice can score 6, and each polynomial really has degree 5. That is odd, so its graph runs from below the axis to above it, or the other way, and must cross it. Each polynomial has a real root, and so their product has one too.</p>
+        <p>But {m:(t-1)(1+t+t^2+"..."+t^10)=t^11-1}, and the only real number with {m:t^11=1} is {m:t=1}. There the long polynomial is 11, not 0. So it has no real root.</p>
+        <p>That is the contradiction: Every polynomial of odd degree has a real root, but {m:1+t+t^2+"..."+t^10} has none. So no loading works, however clever, and there was no need to look at a single probability.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

@@ -996,6 +996,39 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="0.36" data-mode="value">
+      <p class="qtext">A laboratory tests 1000 ideas, each at the 5% level. In 100 of them there is a real effect, and for those the test has power 0.8. In the rest, {m:H_0} is true. What proportion of the significant results are false discoveries, where {m:H_0} is in fact true? Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The answer is not 5%. Count how many significant results come from each kind of idea.</li><li>How many of the real effects are found? How many of the ideas with no effect give a significant result?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.05">That is the probability of a significant result when {m:H_0} is true. The question is the other way round: of the significant results, how many have {m:H_0} true?</li>
+        <li data-if="0.045">That is out of all 1000 ideas. The question asks for a proportion of the significant results only.</li>
+      </ul>
+      <div class="solution">
+        <p>Of the 100 real effects, {m:0.8*100=80} are found. Of the 900 ideas with no effect, {m:0.05*900=45} give a Type I error.</p>
+        <p>So there are {m:80+45=125} significant results, and {m:frac(45, 125)=0.36} of them are false.</p>
+        <p>The 5% level controls how often a true {m:H_0} is rejected. It does not say that 5% of discoveries are false. When real effects are rare, false discoveries can be a large share of the total, even though every test was done correctly.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="33, 35, 36" data-mode="value">
+      <p class="qtext">A coin is tossed {m:n} times to test {m:H_0}: {m:p=0.5} against {m:H_1}: {m:p>0.5}. The critical region is {m:X>=c}, made as large as it can be with a Type I error probability of at most 0.05. You want a power of at least 0.9 when {m:p=0.75}. Which of the sample sizes 33, 34, 35 and 36 give it? Type them in order, smallest first, with commas between them, like <span class="typed">12, 15</span>.</p>
+      <ol class="ladder"><li>For each {m:n}, find the critical value first, with the value of {m:p} in {m:H_0}. It does not always go up when {m:n} does.</li><li>Then use the other value of {m:p} to find the power for each {m:n}. Do not assume that a larger sample always has more power.</li></ol>
+      <ul class="wrong">
+        <li data-if="33, 34, 35, 36">Check 34 again. Its critical value is one more than for 33, and that costs more power than the extra toss gives.</li>
+        <li data-if="35, 36">Check 33 again. {m:X>=22} has probability 0.0401 under {m:H_0}, so 22 is allowed.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:n=33}: the region is {m:X>=22}, with Type I probability 0.0401 and power 0.901.</p>
+        <p>{m:n=34}: {m:X>=22} would have Type I probability 0.0607, which is too large, so the region is {m:X>=23}. The Type I probability is 0.0288 and the power is 0.881.</p>
+        <p>{m:n=35}: the region is {m:X>=23}, with Type I probability 0.0448 and power 0.924. {m:n=36}: the region is {m:X>=24}, with 0.0326 and power 0.908.</p>
+        <p>So the sizes that work are 33, 35, 36. With a count, the region can only move in whole steps. One more toss can force it to a stricter value, and the power drops. &ldquo;The smallest {m:n} that works&rdquo; does not mean that every larger {m:n} works.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>
