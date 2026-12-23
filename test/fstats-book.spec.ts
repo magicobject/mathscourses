@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
 import { ALL_PAGES, PAGES_FREE_TO_LINK_TO_COURSES } from './support/pages';
 import { FSTATS_BOOK_PATH, FSTATS_PAGES, FSTATS_TOPICS, FSTATS_TOPIC_DATA } from './support/fstats-pages';
+import { servedPath } from '../scripts/served-path.mjs';
 
 // The Further Statistics book (docs/further-statistics-plan.md, section 10). Since the links stage (batch 12) the home page, the Courses
 // page and the A-level Statistics home page link to it once each, and its pages are in the sitemap; its pages are indexable like the
@@ -31,7 +32,7 @@ test.describe('the Further Statistics book is public: linked from the home, Cour
     }
     const sitemap = readFileSync(join(PUBLIC, 'sitemap.xml'), 'utf8');
     const listed = [...sitemap.matchAll(/<loc>https:\/\/mathscourses\.uk\/courses\/further-statistics\/([^<]*)<\/loc>/g)].map((found) => found[1]);
-    const expectedPages = ['', ...FSTATS_PAGES.map((p) => p.path.replace(FSTATS_BOOK_PATH, '')).filter((name) => name !== '')];
+    const expectedPages = ['', ...FSTATS_PAGES.map((p) => servedPath(p.path.replace(FSTATS_BOOK_PATH, ''))).filter((name) => name !== '')];
     expect(listed.sort(), 'the home page, boards, glossary, tables and every live topic: no answer key').toEqual(expectedPages.sort());
     expect(sitemap).not.toMatch(/further-statistics\/key\//);
     expect(readFileSync(join(PUBLIC, 'robots.txt'), 'utf8'), 'robots.txt does not block the book').not.toMatch(/Disallow:\s*\/courses/i);

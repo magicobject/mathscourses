@@ -433,7 +433,7 @@ test('the glossary page lists every term, links back to the units that teach it,
   assert.match(html, /Taught in:/);
   assert.match(html, /<meta name="robots"|<h1>The language of KS3 maths<\/h1>/);
   assert.doesNotMatch(html, /name="robots" content="noindex/);
-  assert.ok(readFileSync(new URL('../public/sitemap.xml', import.meta.url), 'utf8').includes('<loc>https://mathscourses.uk/courses/ks3/glossary.html</loc>'));
+  assert.ok(readFileSync(new URL('../public/sitemap.xml', import.meta.url), 'utf8').includes('<loc>https://mathscourses.uk/courses/ks3/glossary</loc>'));
   // a term link in a unit points at an entry that exists
   const unit = readFileSync(new URL('../public/courses/ks3/y7-ready.html', import.meta.url), 'utf8');
   for (const [, id] of unit.matchAll(/href="glossary\.html#([a-z0-9-]+)"/g)) assert.ok(html.includes(`id="${id}"`), `glossary entry ${id}`);
@@ -470,7 +470,7 @@ test('the scheme of work has every unit once, in syllabus order, each year in th
   assert.equal((html.match(/<h3 id="y\d-term-\d">/g) ?? []).length, 9);
   assert.match(html, /suggestion/);
   assert.doesNotMatch(html, /name="robots" content="noindex/);
-  assert.ok(readFileSync(new URL('../public/sitemap.xml', import.meta.url), 'utf8').includes('<loc>https://mathscourses.uk/courses/ks3/scheme.html</loc>'));
+  assert.ok(readFileSync(new URL('../public/sitemap.xml', import.meta.url), 'utf8').includes('<loc>https://mathscourses.uk/courses/ks3/scheme</loc>'));
   assert.ok(built('search-index.json').includes('scheme.html'));
 });
 

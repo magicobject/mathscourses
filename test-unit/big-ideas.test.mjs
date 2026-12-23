@@ -12,6 +12,7 @@ import { snapshotOf } from '../scripts/built-site-snapshot.mjs';
 import { AGE_BANDS, BIG_IDEAS, BIG_IDEAS_FOLDER, BIG_IDEAS_HUB, BIG_IDEAS_PAGES, bigIdeasPath } from '../src/pages/big-ideas/pages.mjs';
 import { fillBigIdeasHub, renderByAge, renderIdeaMap } from '../scripts/build-big-ideas-hub.mjs';
 import { renderBigIdeasSitemap } from '../scripts/build-big-ideas-sitemap.mjs';
+import { servedPath } from '../scripts/served-path.mjs';
 
 const noOtherSpecs = { otherSpecs: [] };
 
@@ -63,7 +64,7 @@ test('every page of the list has a built page and a source file in the strand fo
   const sitemap = renderBigIdeasSitemap();
   for (const page of [BIG_IDEAS_HUB, ...BIG_IDEAS_PAGES]) {
     assert.ok(readFileSync(`src/pages/${BIG_IDEAS_FOLDER}/${page.id}.html`, 'utf8').length > 0, page.id);
-    assert.equal(sitemap.split(`<loc>https://mathscourses.uk${bigIdeasPath(page.id)}</loc>`).length - 1, 1, page.id);
+    assert.equal(sitemap.split(`<loc>https://mathscourses.uk${servedPath(bigIdeasPath(page.id))}</loc>`).length - 1, 1, page.id);
   }
 });
 

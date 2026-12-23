@@ -5,6 +5,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
+import { servedPath } from '../scripts/served-path.mjs';
 
 const ROOT = join(__dirname, '..');
 const UNITS = join(ROOT, 'src/book/ks3/units');
@@ -116,7 +117,7 @@ test('the private pages (tools preview, recordings review) are noindex, out of t
 
 test('the parents, teachers and scheme pages are public: in the sitemap, indexable, linked from the hub', async ({ page }) => {
   for (const path of ADULT_PAGES) {
-    expect(sitemap(), path).toContain(`<loc>https://mathscourses.uk${path}</loc>`);
+    expect(sitemap(), path).toContain(`<loc>https://mathscourses.uk${servedPath(path)}</loc>`);
     await page.goto('/courses/ks3/');
     await expect(page.locator(`a[href="${path.split('/').pop()}"]`).first()).toBeVisible();
     await page.goto(path);

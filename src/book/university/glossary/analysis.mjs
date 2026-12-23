@@ -1,0 +1,81 @@
+// The words of Analysis (src/pages/university/analysis.html). School courses already define sequence, series and term;
+// the words here either are new or get an exact meaning at university.
+export const GLOSSARY_ENTRIES = [
+  {
+    id: 'limit', term: 'Limit',
+    def: 'The number that the terms of a sequence get as close to as anyone could ask, and then stay that close to. Every gap you name, however small, is kept to from some place on.',
+    example: 'The sequence {m:frac(1,n)} has the limit 0. For a gap of 0.01, every term after the 100th is close enough.',
+    watch: 'It is not a barrier. A speed limit is something you must not pass, but terms can go past their limit, or land on it: {m:1, -frac(1,2), frac(1,3), -frac(1,4)} and so on jumps from side to side of its limit, 0.',
+    see: ['converge', 'epsilon', 'eventually'], aka: ['tends to', 'epsilon N definition'],
+  },
+  {
+    id: 'converge', term: 'Converge',
+    def: 'To have a limit. A sequence converges if there is a number that its terms get and stay as close to as you like; an infinite sum converges if its running totals do.',
+    example: 'The sequence 0.3, 0.33, 0.333, &hellip; converges to {m:frac(1,3)}.',
+    watch: 'It does not mean that the terms get close to each other in any loose sense. The steps between the square roots of 1, 2, 3, 4 and so on shrink towards 0, and yet the square roots grow past every number.',
+    see: ['limit', 'diverge', 'absolutely-convergent'], aka: ['convergent', 'convergence'],
+  },
+  {
+    id: 'diverge', term: 'Diverge',
+    def: 'Not to converge: there is no limit.',
+    example: 'The sequence 1, 2, 3, 4, &hellip; diverges, and so does 1, 0, 1, 0, &hellip;.',
+    watch: 'It does not have to mean growing without end. A sequence that jumps between two values for ever also diverges.',
+    see: ['converge', 'harmonic-series'], aka: ['divergent', 'divergence of a series'],
+  },
+  {
+    id: 'epsilon', term: 'Epsilon',
+    def: 'The Greek letter that usually stands for any positive number, thought of as small. In the definition of a limit it is the gap that somebody has asked for.',
+    example: '&ldquo;Let {m:epsilon>0}&rdquo; begins many proofs in analysis. The proof must then work whatever positive number {m:epsilon} is.',
+    watch: 'It is an ordinary number, not an infinitely small one. You do not get to choose it: you have to cope with every one.',
+    see: ['limit', 'arbitrary', 'let'],
+  },
+  {
+    id: 'eventually', term: 'Eventually',
+    def: 'For every term from some place onwards. It says nothing about the terms before that place, however many there are.',
+    example: 'The sequence {m:frac(1000,n)} is eventually less than 1: this is true of every term after the 1000th.',
+    watch: 'It does not mean &ldquo;at some point&rdquo;. In 1, 0, 1, 0, &hellip; a 0 turns up, but the sequence is not eventually 0, because it does not stay there.',
+    see: ['limit'], aka: ['for all sufficiently large n', 'sufficiently large'],
+  },
+  {
+    id: 'partial-sums', term: 'Partial sums',
+    def: 'The running totals of an infinite sum: the first term, then the first two added, then the first three, and so on. The value of the infinite sum is the limit of these totals, if they have one.',
+    example: 'For {m:frac(1,2)+frac(1,4)+frac(1,8)} + &hellip; the partial sums are {m:frac(1,2)}, {m:frac(3,4)}, {m:frac(7,8)} and so on, and their limit is 1.',
+    watch: 'Keep the terms and the totals apart. Here the terms tend to 0 and the partial sums tend to 1.',
+    see: ['converge', 'harmonic-series'], aka: ['infinite series', 'sum to infinity', 'running total'],
+  },
+  {
+    id: 'harmonic-series', term: 'Harmonic series',
+    def: 'The sum of one over each positive whole number: one, plus a half, plus a third, plus a quarter, and so on for ever. Its terms shrink to 0, and its total still passes every number.',
+    example: 'The total first passes 2 after four terms, because {m:1+frac(1,2)+frac(1,3)+frac(1,4)=frac(25,12)}.',
+    watch: 'It is the standard warning that shrinking terms are not enough to make a sum converge.',
+    see: ['diverge', 'partial-sums'],
+  },
+  {
+    id: 'absolutely-convergent', term: 'Absolutely convergent',
+    def: 'Of an infinite sum: still having a finite total when every minus sign is changed to a plus. Such a sum can be added in any order without changing the answer.',
+    example: '{m:1-frac(1,2)+frac(1,4)-frac(1,8)} + &hellip; is absolutely convergent, because {m:1+frac(1,2)+frac(1,4)+frac(1,8)} + &hellip; has the total 2.',
+    watch: 'It does not mean &ldquo;definitely convergent&rdquo;. The sum {m:1-frac(1,2)+frac(1,3)-frac(1,4)} + &hellip; converges, but not absolutely, and changing its order can change its total.',
+    see: ['converge', 'harmonic-series'], aka: ['conditionally convergent', 'rearrangement'],
+  },
+  {
+    id: 'bounded', term: 'Bounded',
+    def: 'Having a ceiling and a floor: there are two fixed numbers that every member lies between.',
+    example: 'The sequence 1, 0, 1, 0, &hellip; is bounded. The sequence 1, 2, 3, 4, &hellip; is not, because it has no ceiling.',
+    watch: 'A bounded sequence need not have a limit. But if it is bounded and never goes down, it must have one.',
+    see: ['supremum', 'converge'], aka: ['bounded above', 'bounded below', 'unbounded', 'monotone'],
+  },
+  {
+    id: 'supremum', term: 'Supremum',
+    def: 'The lowest possible ceiling of a set of real numbers: the smallest number that is at least as large as every member. It does not have to belong to the set.',
+    example: 'The set of real numbers {m:x} with {m:x<3} has no largest member, but its supremum is 3.',
+    watch: 'It is not the same as the maximum. The maximum has to be in the set. When a set has a maximum, that is also its supremum.',
+    see: ['bounded'], aka: ['least upper bound', 'sup', 'infimum', 'completeness'],
+  },
+  {
+    id: 'continuous', term: 'Continuous',
+    def: 'Of a function at a point: you can keep the output as close as you like to its value there, by keeping the input close enough to the point. A continuous function does this at every point of its domain.',
+    example: 'Rounding a number down to a whole number is not continuous at 2: inputs a little below 2 give 1, however close to 2 they are.',
+    watch: '&ldquo;You can draw it without lifting your pen&rdquo; is a guide, not the definition. The function {m:frac(1,x)} is continuous at every point of its domain, although its graph is in two pieces, because 0 is not in the domain.',
+    see: ['limit', 'domain'], aka: ['continuity', 'discontinuous', 'epsilon delta'],
+  },
+];

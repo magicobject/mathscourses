@@ -112,5 +112,5 @@ test('a run with nothing to do never joins the queue, and a run that waited plan
   assert.ok(script.indexOf('exitIfNothingToDo(planRun());') > 0 && script.indexOf('exitIfNothingToDo(planRun());') < lockTaken, 'nothing to do is decided before the queue');
   const planAfterWaiting = script.indexOf('const run = planRun();');
   assert.ok(planAfterWaiting > script.indexOf('isLockAbandoned(playwrightRunLockDir)'), 'the plan that is run is made after both waits');
-  assert.ok(script.indexOf("sh('node scripts/build.mjs')") > planAfterWaiting);
+  assert.ok(script.lastIndexOf("sh('node scripts/build.mjs')") > planAfterWaiting);
 });

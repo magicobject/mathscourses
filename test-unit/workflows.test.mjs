@@ -110,8 +110,13 @@ describe('claude-pr-automerge.yml', () => {
     const merge = jobText('merge');
     assert.match(merge, /needs: gate\n/);
     // Without a status function such as !cancelled(), GitHub skips this job whenever a job earlier in the chain was skipped.
-    assert.match(merge, /if: \$\{\{ !cancelled\(\) && needs\.gate\.result == 'success' && needs\.gate\.outputs\.action == 'merge' \}\}/);
+    assert.match(merge, /if: \$\{\{ !cancelled\(\) && !github\.event\.pull_request\.draft && needs\.gate\.result == 'success' && needs\.gate\.outputs\.action == 'merge' \}\}/);
     assert.match(merge, /gh pr merge --squash --delete-branch --match-head-commit "\$HEAD_SHA" "\$PR_NUMBER"/);
+  });
+
+  test('a draft is never merged, and marking it ready runs the gate again', () => {
+    assert.match(jobText('merge'), /!github\.event\.pull_request\.draft/);
+    assert.match(text, /types: \[[^\]]*\bready_for_review\b[^\]]*\]/);
   });
 });
 
@@ -120,7 +125,7 @@ describe('the full-suite label', () => {
   test('a PR that carries it runs every test on twelve machines, and the comparison does not narrow it', () => {
     assert.match(text, /FULL_SUITE: \$\{\{ contains\(github\.event\.pull_request\.labels\.\*\.name, 'full-suite'\) \}\}/);
     assert.match(text, /if \[\[ "\$FULL_SUITE" == "true" \]\]; then\n[^\n]*\n\s+printf 'course=all\\nplaywright=all\\nshards=\[1,2,3,4,5,6,7,8,9,10,11,12\]\\n' \| tee -a "\$GITHUB_OUTPUT"/);
-    assert.match(text, /types: \[opened, synchronize, reopened, labeled\]/, 'adding the label starts the gate again');
+    assert.match(text, /types: \[opened, synchronize, reopened, labeled, ready_for_review\]/, 'adding the label starts the gate again');
   });
 });
 

@@ -1,0 +1,210 @@
+<main class="book strand-uni-foundations" data-book-page="topic" data-topic="foundations">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">University Maths &middot; A taste of year 1</span>
+      <h1>Foundations and proof</h1>
+      <p class="lead">Is one infinity bigger than another? You can start to answer that today, with nothing more than GCSE algebra. What you need is not more knowledge. It is an exact idea of what the question means.</p>
+      {when}
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">University Maths</a> <span aria-hidden="true">/</span> <span>Foundations and proof</span></nav>
+    <h2>1. A puzzle to start with</h2>
+    <p>Think of the whole numbers 1, 2, 3, 4, 5 and so on, for ever. Now think of only the even ones: 2, 4, 6, 8, 10 and so on. Are there more numbers in the first collection than in the second?</p>
+    <p>Of course there are, says one voice. The first has all of the even numbers and all of the odd ones as well. Half of it is missing from the second.</p>
+    <p>But look at this.</p>
+    {fig:foundations-pairing}
+    <p>Every whole number has a partner, and every even number is somebody&rsquo;s partner. Nobody is left out on either side. If this were a dance, you would say there were equally many of each.</p>
+    <p>So which is it? Decide what you think before you read on. First, check that you trust the picture.</p>
+    <div class="q" data-answers="85" data-mode="value" data-reverse>
+      <p class="qtext">The picture goes on for ever to the right. Which number in the first row has 170 as its partner?</p>
+      <ol class="ladder"><li>Each number in the first row is paired with its double. You know the double, and want the number.</li><li>Undo the doubling: what is half of 170?</li></ol>
+      <ul class="wrong"><li data-if="340">You doubled 170. That finds the partner of 170 in the second row. Here 170 is already in the second row, so go back the other way.</li></ul>
+      <div class="solution"><p>{m:2*85=170}, so 170 is the partner of 85. You can do this for any even number, so no even number is ever left out.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    {roadmap}
+    <h2>2. The question behind it</h2>
+    <p>Both voices sound right, and they disagree. When that happens, a mathematician suspects the words. What does &ldquo;more&rdquo; mean when the collections never end? You cannot count each one and compare the totals, because the counting never finishes.</p>
+    <p>That is what this subject is about: <b>how do you say something exactly, and be sure that it is true?</b> You choose a {term:definition|definition} that says precisely what you mean, and then you prove things from it, even when the results feel strange.</p>
+    <p>For sizes, the definition mathematicians settled on is the dance. Two sets have the {term:same-size|same size} if their members can be paired off, one from each, with nobody left over on either side. For small sets that agrees with counting. For endless ones it gives an answer where counting cannot.</p>
+    <p>So the whole numbers and the even numbers <em>are</em> the same size. The first voice was right that one sits inside the other with plenty left out. It was wrong that this settles the matter.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Where you have met it at school</h2>
+    <p>You have more of this than you may think.</p>
+    <ul class="tick">
+      <li>Pairing is what a <a href="../courses/a-level/functions.html">function</a> does: it sends each input to one output. A function that can be undone, one with an inverse, is a perfect pairing.</li>
+      <li>You have proved things: by <a href="../courses/a-level/proof-methods.html">deduction and by checking every case</a>, by <a href="../courses/a-level/proof-contradiction.html">contradiction</a>, and, if you take Further Maths, by <a href="../courses/further-pure/induction.html">induction</a>.</li>
+      <li>If you like the puzzle, <a href="../big-ideas/hilbert-hotel.html">the hotel with infinitely many rooms</a> tells it as a story.</li>
+    </ul>
+    <p>At university the words are made exact, and the proofs are the main event.</p>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>4. A taste</h2>
+    <p>A perfect pairing has to pass two tests, and each has a name.</p>
+    {words}
+    <div class="key">
+      <p><b>Definition.</b> Let {m:f} be a {term:function|function} from a set A to a set B.</p>
+      <ul class="tick">
+        <li>{m:f} is {term:injective|injective} if different inputs always give different outputs. (No two people share a partner.)</li>
+        <li>{m:f} is {term:surjective|surjective} if every member of B is the output of some input. (Nobody in B is left out.)</li>
+        <li>{m:f} is {term:bijective|bijective} if it is both. That is the perfect pairing.</li>
+      </ul>
+    </div>
+    <div class="worked">
+      <h3>An example, with its proof</h3>
+      <p>Let A be the positive whole numbers and B the positive even numbers, and let {m:f(n)=2n}. Show that {m:f} is bijective.</p>
+      <ol class="steps">
+        <li>Injective: suppose two inputs {m:a} and {m:b} give the same output. Then {m:2a=2b}, so {m:a=b}. They were the same input all along.</li>
+        <li>Surjective: take any positive even number {m:m}. By the definition of even, {m:m=2k} for some positive whole number {m:k}. Then {m:f(k)=m}, so {m:m} is an output.</li>
+        <li>So {m:f} is bijective, and A and B have the same size.</li>
+      </ol>
+      <p>That is a complete university proof. Notice its shape: write out what the word means, then show it.</p>
+    </div>
+    <div class="worked">
+      <h3>A non-example</h3>
+      <p>Let {m:f(x)=x^2}, from the real numbers to the real numbers. It fails both tests.</p>
+      <ol class="steps">
+        <li>Not injective: {m:f(3)=9} and {m:f(-3)=9}. Two inputs share an output.</li>
+        <li>Not surjective: {m:-1} is a real number, and no real {m:x} has {m:x^2=-1}.</li>
+      </ol>
+      <p>To show that a test fails, one example is enough.</p>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Now you try</h2>
+    <p class="intro">Take your time. Every question has clues, and nobody is counting.</p>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">The function f from the real numbers to the real numbers is given by {m:f(x)=x^2-10x}. It is not injective, because two different inputs can share an output. One input is 2. Which other input has the same output as 2?</p>
+      <ol class="ladder"><li>First work out {m:f(2)}.</li><li>{m:f(2)=4-20=-16}. Now solve {m:x^2-10x=-16}.</li><li>{m:x^2-10x+16=(x-2)(x-8)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="-16">That is the output {m:f(2)}. The question asks for another input that gives this output.</li>
+        <li data-if="2">2 is the input you were given. Look for a different one.</li>
+        <li data-if="-8">Check the sign: {m:(x-8)} is 0 when {m:x=8}.</li>
+        <li data-if="-2">{m:f(-2)=4+20=24}, not {m:-16}. This graph is symmetrical about the line {m:x=5}, not about the y-axis.</li>
+      </ul>
+      <div class="solution"><p>{m:f(2)=-16}. Solving {m:x^2-10x+16=0} gives {m:x=2} or {m:x=8}, and {m:f(8)=64-80=-16}. So 2 and 8 share an output, and that one pair proves that f is not injective.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these functions is injective?</p>
+      <ul class="options">
+        <li data-correct>From the real numbers to the real numbers, sending {m:x} to {m:x^3}</li>
+        <li data-why="1 and &minus;1 both go to 2.">From the integers to the integers, sending {m:n} to {m:n^2+1}</li>
+        <li data-why="There are 30 students and only 12 months, so two students must share one.">From the 30 students in a class to the 12 months, sending each to the month of their birthday</li>
+        <li data-why="0 and 180 degrees both go to 0.">From the real numbers to the real numbers, sending {m:x} to the sine of {m:x} degrees</li>
+      </ul>
+      <ol class="ladder"><li>For each one, look for two different inputs with the same output. One pair is enough to rule it out.</li><li>Try a number and its negative. For the class, compare the number of students with the number of months.</li></ol>
+      <div class="solution"><p>If {m:a^3=b^3} then {m:a=b}, because every real number has exactly one real cube root. So cubing is injective. Each of the others has a pair of inputs that share an output.</p></div>
+    </div>
+    <div class="q" data-answers="-3" data-mode="value" data-reverse>
+      <p class="qtext">Sending {m:x} to {m:x^2+6x} is not injective on all the real numbers. Suppose only inputs with {m:x>=a} are allowed. What is the smallest value of {m:a} that makes the function injective?</p>
+      <ol class="ladder"><li>Sketch the graph, or complete the square. Where does it turn?</li><li>{m:x^2+6x=(x+3)^2-9}. Inputs the same distance either side of the turning point share an output.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">Check the sign: {m:(x+3)^2} is smallest when {m:x=-3}.</li>
+        <li data-if="0">That does make it injective, but it cuts off more than you need. You can let in some negative inputs too.</li>
+        <li data-if="-6">With {m:a=-6} you allow both {m:-6} and 0, and both of them give 0.</li>
+        <li data-if="-9">{m:-9} is the lowest output. The question asks for an input.</li>
+      </ul>
+      <div class="solution"><p>{m:x^2+6x=(x+3)^2-9} turns at {m:x=-3}. From there to the right it only goes up, so no output is repeated. If {m:a} were less than {m:-3}, some inputs on both sides of {m:-3} would be allowed, and those come in pairs. So {m:a=-3}. The rule stayed the same, and changing the set of inputs changed the answer.</p></div>
+    </div>
+    <h3>Back to infinity</h3>
+    <p>Now the integers: all the positive whole numbers, all the negative ones, and 0. They run on for ever in <em>two</em> directions. Surely there are more of them than there are positive whole numbers? Here is a way to put them in one list:</p>
+    <p class="sum-line">0, 1, {m:-1}, 2, {m:-2}, 3, {m:-3}, &hellip;</p>
+    <p>The list pairs position 1 with 0, position 2 with 1, position 3 with {m:-1}, and so on.</p>
+    <div class="q" data-answers="50" data-mode="value">
+      <p class="qtext">Which integer is in position 100 of the list?</p>
+      <ol class="ladder"><li>Look at the even positions: 2, 4, 6. Which integers are there?</li><li>Position 2 holds 1, position 4 holds 2 and position 6 holds 3.</li></ol>
+      <ul class="wrong">
+        <li data-if="-50">That one comes next, in position 101. The even positions hold the positive integers.</li>
+        <li data-if="100">The list uses up two positions for each number and its negative, so it does not reach 100 so soon.</li>
+        <li data-if="49">Close. Count again from the start: 0 is in position 1, and 1 is in position 2.</li>
+      </ul>
+      <div class="solution"><p>Position {m:2k} holds the integer {m:k}. So position 100 holds 50.</p></div>
+    </div>
+    <div class="q" data-answers="41" data-mode="value" data-reverse>
+      <p class="qtext">Now go the other way. In which position is the integer {m:-20}?</p>
+      <ol class="ladder"><li>Find the position of 20 first.</li><li>20 is in position 40. Each negative integer comes straight after the positive one.</li></ol>
+      <ul class="wrong">
+        <li data-if="40">That is the position of 20. Where is {m:-20} compared with it?</li>
+        <li data-if="39">That position comes before 20. In this list the negative integer comes after the positive one.</li>
+        <li data-if="42">Position 42 is even, so it holds a positive integer: 21.</li>
+      </ul>
+      <div class="solution"><p>20 is in position 40, and {m:-20} comes next, in position 41. In general {m:-k} is in position {m:2k+1}. So every integer has a position and every position has one integer: a perfect pairing. The integers and the positive whole numbers have the same size.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Sending {m:n} to {m:n+1} is a function from the positive whole numbers to the positive whole numbers. It is not surjective, because nothing is sent to 1. What does that show about the size of the set?</p>
+      <ul class="options">
+        <li data-correct>Nothing: this rule misses a number, and a different rule could still be a perfect pairing</li>
+        <li data-why="A set cannot be a different size from itself: sending each n to n pairs it perfectly.">The set of positive whole numbers is smaller than itself</li>
+        <li data-why="It is injective: if a + 1 = b + 1 then a = b.">The function is not injective either</li>
+        <li data-why="It is one: each input has exactly one output. An output that is never used is allowed.">The rule is not a function</li>
+      </ul>
+      <ol class="ladder"><li>&ldquo;The same size&rdquo; means that <em>some</em> perfect pairing exists. Does one failed attempt rule that out?</li><li>Can you think of a very short rule that pairs this set with itself?</li></ol>
+      <div class="solution"><p>The definition asks for at least one perfect pairing. This rule is not one, but sending {m:n} to {m:n} is. To show that two sets are <em>not</em> the same size, you would have to show that every possible rule fails. Hold on to that thought.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. What it is used for</h2>
+    <ul class="tick">
+      <li><b>Every other subject.</b> A definition, an example, a theorem and a proof: this is the language the rest of the degree is written in.</li>
+      <li><b>Secret messages.</b> Encryption has to be undone by the right person, so it has to be injective. If two messages were scrambled into the same text, nobody could tell which had been sent.</li>
+      <li><b>Computing.</b> Some tasks can never be done by any program. The first proofs of that use the same idea about sizes of infinity.</li>
+      <li><b>Thinking.</b> Spotting that two people disagree because they mean different things by a word is useful everywhere.</li>
+    </ul>
+
+    <h2>6. A little history</h2>
+    <p>Around 300 BC, Euclid&rsquo;s <em>Elements</em> set the pattern: say what you assume, then prove everything else. For infinity, though, people relied on instinct for a very long time. In 1638 Galileo wrote about the pairing of whole numbers with their squares, and decided that words like &ldquo;more&rdquo; could not be used for endless collections.</p>
+    <p>In the 1870s Georg Cantor took the pairing seriously and made it the definition. What he found was so strange that some leading mathematicians of the time rejected it. Then, in 1901, Bertrand Russell noticed that a careless idea of a set leads to a contradiction, and the foundations had to be rebuilt with more care. University maths still stands on that rebuilding.</p>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>7. Where it can take you</h2>
+    <p>So far, everything endless has turned out to be the same size. It goes on working: even the positive fractions can be put in a list. You might begin to think that infinity is always the same size.</p>
+    <p>It is not. Think of all the decimals between 0 and 1 that go on for ever. Suppose somebody hands you an endless list and claims that every one of those decimals is on it:</p>
+    <ul class="uni-decimals">
+      <li>0.<b>5</b>13029&hellip;<span class="sr-only"> (the boxed digit is the first after the point: 5)</span></li>
+      <li>0.1<b>4</b>1592&hellip;<span class="sr-only"> (the boxed digit is the second after the point: 4)</span></li>
+      <li>0.33<b>3</b>333&hellip;<span class="sr-only"> (the boxed digit is the third after the point: 3)</span></li>
+      <li>0.718<b>2</b>81&hellip;<span class="sr-only"> (the boxed digit is the fourth after the point: 2)</span></li>
+      <li aria-hidden="true">&hellip;</li>
+    </ul>
+    <p>You can always build a decimal that is <em>not</em> on their list, whatever list it is. Can you see how? Look at the boxed digits. Give it a day or two. If you find it, you have found one of the most famous arguments in mathematics, and you have shown that some infinities really are bigger than others.</p>
+    <details class="check-line uni-puzzle-help"><summary>Clue A</summary><p>Build your number one digit at a time. Make its first digit differ from the boxed 5.</p></details>
+    <details class="check-line uni-puzzle-help"><summary>Clue B</summary><p>Make its second digit differ from the second number&rsquo;s second digit. Carry on.</p></details>
+    <details class="check-line uni-puzzle-help"><summary>Show one way to build it</summary><p>Write 4 where the boxed digit is 5, and 5 otherwise: 0.4555&hellip; It differs from the first number in the first place, from the second in the second place, and so on. So it is not on the list. The same method works whatever the list is.</p></details>
+    <p>In the first year of many degrees you would see that proof written out in full, and then use the same tools on limits, symmetry, primes and chance.</p>
+    {needs-and-leads-to}
+    <h3>How did that feel?</h3>
+    <p>Were you annoyed that the first voice was wrong, and did you want to know why? Is that last puzzle still going round in your head? Then you have had a fair taste of the subject. If you would rather have had more to calculate, look at the <a href="map.html#calculus">calculus</a> and <a href="map.html#mathematical-modelling">modelling</a> side of the map, which has a different flavour.</p>
+    <ul class="checklist" data-checklist="foundations">
+      <li><label><input type="checkbox"> say what it means for two sets to have the same size</label></li>
+      <li><label><input type="checkbox"> tell whether a function is injective, and prove that one is not</label></li>
+      <li><label><input type="checkbox"> explain why the set of inputs matters as well as the rule</label></li>
+    </ul>
+    <p><b>Next:</b> <a href="what-changes.html">What changes from school to university</a>, or <a href="map.html">the map of a degree</a>.</p>
+  </div>
+</section>
+</main>

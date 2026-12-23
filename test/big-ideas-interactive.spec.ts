@@ -154,3 +154,23 @@ test.describe('the corner cutter on /big-ideas/triangle-angles.html', () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   });
 });
+
+test.describe('finding a page on the hub', () => {
+  test('search and age narrow the cards, say how many match, and clearing brings them all back', async ({ page }) => {
+    await page.goto('/big-ideas/');
+    const cards = page.locator('.bi-page');
+    const total = await cards.count();
+    await page.getByRole('searchbox', { name: 'Search the Big Ideas' }).fill('binary');
+    await expect(page.getByRole('link', { name: 'Five Cards That Make Every Number' })).toBeVisible();
+    await expect(page.locator('.bi-page:visible')).not.toHaveCount(total);
+    await expect(page.getByRole('status')).toContainText('match');
+    await page.getByRole('searchbox').fill('zzzz');
+    await expect(page.locator('.bi-page:visible')).toHaveCount(0);
+    await expect(page.getByRole('status')).toContainText('No pages match');
+    await page.getByRole('searchbox').fill('');
+    await page.getByRole('combobox', { name: 'Age' }).selectOption('younger');
+    await expect(page.locator('.bi-page:visible:not([data-band="younger"])')).toHaveCount(0);
+    await page.getByRole('combobox', { name: 'Age' }).selectOption('');
+    await expect(page.locator('.bi-page:visible')).toHaveCount(total);
+  });
+});

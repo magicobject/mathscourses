@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
 import { ALL_PAGES, PAGES_FREE_TO_LINK_TO_COURSES } from './support/pages';
 import { ALEVEL_PAGES, ALEVEL_TOPICS } from './support/alevel-pages';
+import { servedPath } from '../scripts/served-path.mjs';
 
 const PUBLIC = join(__dirname, '..', 'public');
 
@@ -23,7 +24,7 @@ test.describe('the A-level book is public (decision, 9 Dec 2026): linked from th
     await expect(page.locator(toBook), 'the home page links to the A-level book once').toHaveCount(1);
     await expect(page.locator(toBook)).toHaveAttribute('href', 'courses/a-level/');
     const sitemap = readFileSync(join(PUBLIC, 'sitemap.xml'), 'utf8');
-    for (const loc of ['courses/a-level/', 'courses/a-level/glossary.html']) expect(sitemap, loc).toContain(`<loc>https://mathscourses.uk/${loc}</loc>`);
+    for (const loc of ['courses/a-level/', 'courses/a-level/glossary.html']) expect(sitemap, loc).toContain(`<loc>https://mathscourses.uk/${servedPath(loc)}</loc>`);
     expect(sitemap, 'no answer key in the sitemap').not.toMatch(/a-level\/key\//);
     expect(readFileSync(join(PUBLIC, 'robots.txt'), 'utf8'), 'robots.txt does not block the book').not.toMatch(/Disallow:\s*\/courses/i);
   });

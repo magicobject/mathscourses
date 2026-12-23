@@ -28,6 +28,7 @@ import { loadTermFigures, addTermFigureBlock } from './term-figures-lib.mjs';
 /**
  * @typedef {object} TopicBookConfig
  * @property {string} root the repo root
+ * @property {string} [folder] the folder of the pages, in src/pages/ and in the built site (default 'courses/<book>'; University Maths uses 'university')
  * @property {string} book the URL folder under courses/ (e.g. 'further-pure')
  * @property {string} bookId the book's id (data-book-id, progress key, error labels; e.g. 'further')
  * @property {string} dataDir the book's data folder (e.g. 'src/book/further'): topics.mjs, figures/, topics/
@@ -43,11 +44,14 @@ import { loadTermFigures, addTermFigureBlock } from './term-figures-lib.mjs';
  * @property {string} courseName used in the answer keys' titles (e.g. 'Further Pure Maths Course')
  * @property {string[]} extraCss
  * @property {Record<string, { topics: { id: string, title: string }[], isLive: (id: string) => boolean, hrefBase: string, label: string }>} externalBooks
- * @property {Record<string, () => string>} [extraTokens] `{name}` tokens this book's pages may use, e.g. { 'data-table': () => html }
+ * @property {Record<string, (page: { topic: object | null, graph: Map<string, object> }) => string>} [extraTokens] `{name}` tokens this book's pages may use, e.g. { 'data-table': () => html }; each is given the topic whose page it is on (null on a hub page) and the topic graph
  * @property {{ externalBookNames?: Record<string, string>, wording?: import('./page-facts.mjs').PageFactsWording }} [pageFacts] opt in to {page-facts} on this book's topic pages (scripts/page-facts.mjs); externalBookNames: how a cross-book prerequisite names its book, by prefix; wording: the calculator and accuracy paragraphs (default: the Mechanics wording)
  * @property {boolean} [requireRoadmap] every topic page must have {roadmap} ("The plan for this page"; docs/course-lessons.md); checked after {page-facts}, which writes it
  * @property {(topicId: string) => string} [topicEndNote] html added at the foot of a topic page's last section (the "Going further" line); return '' for none
  * @property {string} [topicRobots] a robots line for every topic page (e.g. 'noindex, nofollow' while a course is an unlinked skeleton); none by default
+ * @property {boolean} [hasAnswerKeys] build a teacher answer key for every topic page (default true)
+ * @property {string} [searchGlossaryHref] the page a glossary word in the search results opens (default 'index.html')
+ * @property {Set<string>} [neverAutoLink] ids of glossary terms the build must not link by itself in questions and glossary entries (default: the list in book-lib.mjs)
  * @property {(part: number) => string} [partListLabel] the accessible name of a part's topic list on the hub (default "Part N topics")
  */
 
@@ -56,12 +60,14 @@ export async function buildTopicBook(config) {
   const {
     root, book: BOOK, bookId: BOOK_ID, dataDir, topics: TOPICS, strands: STRANDS, parts: PARTS, boards: BOARDS = {}, boardParts = [],
     glossary: GLOSSARY, hubPages, topicTitle, topicDescription, courseName, extraCss, externalBooks, extraTokens = {},
+    folder: FOLDER = `courses/${BOOK}`, hasAnswerKeys = true, searchGlossaryHref = 'index.html', neverAutoLink,
   } = config;
+  const baseToSiteRoot = '../'.repeat(FOLDER.split('/').length);
   const label = BOOK_ID;
   const topicsPath = `${dataDir}/topics.mjs`;
   const bookNames = { label, topicsPath };
   const read = (path) => readFileSync(join(root, path), 'utf8');
-  const SRC = `src/pages/courses/${BOOK}`;
+  const SRC = `src/pages/${FOLDER}`;
   const shell = loadShell(root);
 
   // Figures: <dataDir>/figures/<topic-id>.mjs each export FIGURES = { '<topic-id>-<name>': () => '<svg ...>' }.
@@ -97,7 +103,7 @@ export async function buildTopicBook(config) {
 
   validateTopics(TOPICS, { label, strands: STRANDS, parts: PARTS, boards: BOARDS, boardParts });
   const pageIds = existsSync(join(root, SRC)) ? readdirSync(join(root, SRC)).filter((f) => f.endsWith('.html')).map((f) => f.replace(/\.html$/, '')) : [];
-  const hubPageIds = hubPages.map((p) => p.slug.replace(`courses/${BOOK}/`, ''));
+  const hubPageIds = hubPages.map((p) => p.slug.replace(`${FOLDER}/`, ''));
   checkEveryPageHasATopic(pageIds, TOPICS.map((t) => t.id), hubPageIds, bookNames);
 
   const hasPage = (id) => existsSync(join(root, `${SRC}/${id}.html`));
@@ -156,7 +162,7 @@ export async function buildTopicBook(config) {
         if (!questionCounts.has(id)) throw new Error(`qcount: "${id}" is not a live topic`);
         return String(questionCounts.get(id));
       });
-    for (const name of extraTokenNames) html = html.replaceAll(`{${name}}`, () => extraTokens[name]());
+    for (const name of extraTokenNames) html = html.replaceAll(`{${name}}`, () => extraTokens[name]({ topic, graph }));
     // {m:...} inside an attribute (data-why, data-answers, title ...) would put MathML and quotes inside the quotes and silently break the page.
     const inAttribute = html.match(/[\w-]+="[^"]*\{md?:[^"]*"/);
     if (inAttribute) throw new Error(`${page.slug}: maths shorthand inside an attribute (use plain text and entities there): ${inAttribute[0].slice(0, 80)}`);
@@ -180,24 +186,24 @@ export async function buildTopicBook(config) {
   }
 
   const bookTopicPages = liveTopics.map((t) => ({
-    slug: `courses/${BOOK}/${t.id}`,
+    slug: `${FOLDER}/${t.id}`,
     bookTopic: t.id,
     title: topicTitle(t),
     description: topicDescription(t),
     ...(config.topicRobots ? { robots: config.topicRobots } : {}),
   }));
-  const keyPages = liveTopics.map((t) => ({
-    slug: `courses/${BOOK}/key/${t.id}`,
+  const keyPages = (hasAnswerKeys ? liveTopics : []).map((t) => ({
+    slug: `${FOLDER}/key/${t.id}`,
     book: 'key',
     keyTopic: t.id,
-    base: '../../../',
+    base: `${baseToSiteRoot}../`,
     robots: 'noindex, nofollow', // the answers stay out of search results
     title: `${t.title}: teacher answer key | ${courseName} | Maths Courses`,
     description: `Answers and mark schemes for every question on the ${t.title} page.`,
   }));
 
   const pageDefaults = {
-    base: '../../',
+    base: baseToSiteRoot,
     active: null,
     extraCss,
     // The figure-label font (latin, bold), preloaded so labels are first drawn, and measured by the tests, in it.
@@ -209,7 +215,7 @@ export async function buildTopicBook(config) {
   // Glossary last: it needs the term usage collected from every other page.
   const allPages = [...hubPages, ...bookTopicPages, ...keyPages];
   const orderedPages = [...allPages.filter((p) => p.book !== 'glossary'), ...allPages.filter((p) => p.book === 'glossary')];
-  const glossaryPatterns = buildAutoPatterns(GLOSSARY);
+  const glossaryPatterns = buildAutoPatterns(GLOSSARY, neverAutoLink);
 
   const searchPages = [];
   for (const page of orderedPages) {
@@ -233,7 +239,7 @@ export async function buildTopicBook(config) {
       content = content.replace('<main class="book', `<main id="main" tabindex="-1" data-book-id="${BOOK_ID}" data-audio="off" class="book`);
       const topic = merged.bookTopic ? graph.get(merged.bookTopic) : null;
       searchPages.push({
-        href: `${merged.slug.replace(`courses/${BOOK}/`, '')}.html`,
+        href: `${merged.slug.replace(`${FOLDER}/`, '')}.html`,
         title: plainText(merged.title.split(' | ')[0]),
         kind: topic ? 'Topic' : 'Page',
         sub: topic ? topic.strandName : 'Course',
@@ -246,15 +252,15 @@ export async function buildTopicBook(config) {
       content = content.replace('<main class="book', '<main id="main" tabindex="-1" class="book');
     }
 
-    const html = renderShell({ shell, nav: NAV, merged, content, isBook: true, searchBox: renderSearchBox(merged.base ?? '', `courses/${BOOK}`) });
+    const html = renderShell({ shell, nav: NAV, merged, content, isBook: true, searchBox: renderSearchBox(merged.base ?? '', FOLDER) });
     const outFile = join(root, 'public', `${merged.slug}.html`);
     mkdirSync(dirname(outFile), { recursive: true });
     writeFileSync(outFile, html);
     console.log(`built public/${merged.slug}.html`);
   }
 
-  const searchIndex = buildSearchIndex({ pages: searchPages, glossary: GLOSSARY, strands: STRANDS, glossaryHref: 'index.html', synonyms: {} });
-  writeFileSync(join(root, `public/courses/${BOOK}/search-index.json`), JSON.stringify(searchIndex));
-  console.log(`built public/courses/${BOOK}/search-index.json (${searchIndex.length} entries)`);
+  const searchIndex = buildSearchIndex({ pages: searchPages, glossary: GLOSSARY, strands: STRANDS, glossaryHref: searchGlossaryHref, synonyms: {} });
+  writeFileSync(join(root, `public/${FOLDER}/search-index.json`), JSON.stringify(searchIndex));
+  console.log(`built public/${FOLDER}/search-index.json (${searchIndex.length} entries)`);
   return { graph, liveTopics };
 }

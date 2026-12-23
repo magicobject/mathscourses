@@ -1,5 +1,6 @@
 import { test, expect } from './support/fixtures';
 import { ALL_PAGES, PAGES } from './support/pages';
+import { servedPath } from '../scripts/served-path.mjs';
 
 // Regression guard: each page's file once served the wrong page's content
 // entirely (e.g. lessons.html rendered the Contact form, contact.html
@@ -44,6 +45,6 @@ test('every page links to a unique canonical URL matching its own filename', asy
   for (const sitePage of ALL_PAGES) {
     await page.goto(sitePage.path);
     const canonical = page.locator('link[rel="canonical"]');
-    await expect(canonical).toHaveAttribute('href', `https://mathscourses.uk${sitePage.path}`);
+    await expect(canonical).toHaveAttribute('href', `https://mathscourses.uk${servedPath(sitePage.path)}`);
   }
 });

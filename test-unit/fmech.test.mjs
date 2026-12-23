@@ -131,7 +131,7 @@ test('since the links stage (plan batch 10) the course is linked once from the h
   }
   const sitemap = readFileSync(join(root, 'public/sitemap.xml'), 'utf8');
   for (const page of [...FMECH_PAGES.map((p) => p.slug.replace('courses/further-mechanics/', '')), ...TOPICS.map((t) => t.id)]) {
-    const path = page === 'index' ? '' : `${page}.html`;
+    const path = page === 'index' ? '' : page;
     assert.ok(sitemap.includes(`<loc>https://mathscourses.uk/courses/further-mechanics/${path}</loc>`), `${page} is in the sitemap`);
   }
   assert.ok(!sitemap.includes('further-mechanics/key/'), 'no answer key in the sitemap');

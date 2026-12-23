@@ -1,0 +1,202 @@
+<main class="book strand-uni-algebra" data-book-page="topic" data-topic="groups">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">University Maths &middot; A taste of year 1</span>
+      <h1>Groups</h1>
+      <p class="lead">Pick up a playing card, a bank card or a phone. It can show you, in about a minute, why mathematicians study symmetry with algebra.</p>
+      {when}
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">University Maths</a> <span aria-hidden="true">/</span> <span>Groups</span></nav>
+    <h2>1. A puzzle to start with</h2>
+    <p>Put the card flat on a table, upright, and imagine its outline drawn round it. There are four ways for the card to fit back into its outline: face up or face down, and either way up. So there are four moves, counting leaving it alone.</p>
+    {fig:groups-card}
+    <p>Here is the puzzle. <b>Can you choose one move and, by repeating only that move, put the card in all four positions?</b> Try it, with a real card if you can.</p>
+    <p>Then try the same puzzle with a square coaster that must stay face up. It also has four positions. Is there one move that takes it through all four?</p>
+    <div class="q" data-type="mc">
+      <p class="qtext">Turn the card over like the page of a book. Then flip it end over end, so that its top edge goes to the bottom. Which single move would have done the same?</p>
+      <ul class="options">
+        <li data-correct>A half turn, keeping the card flat on the table</li>
+        <li data-why="Both of the moves turn the card over, so after two of them it is face up again.">One page flip</li>
+        <li data-why="An end flip leaves the card face down. After two flips it is face up.">One end flip</li>
+        <li data-why="It is face up again, but look at which way up it is: the top edge is now at the bottom.">Leaving it alone</li>
+      </ul>
+      <ol class="ladder"><li>Is the card face up or face down after two flips?</li><li>Now follow one corner. The page flip moves the top left corner to the top right. Where does the end flip send it next?</li></ol>
+      <div class="solution"><p>The top left corner goes to the top right and then to the bottom right, and the card is face up. That is a half turn. So the four moves are a closed world: do any two, one after the other, and the result is one of the four.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    {roadmap}
+    <h2>2. The question behind it</h2>
+    <p>For the coaster, a quarter turn does it: repeat it and you visit all four positions. For the card, nothing does. A page flip done twice puts the card back where it began. So does an end flip, and so does a half turn. Repeat any one of them and you only ever see two positions.</p>
+    <p>So the card and the coaster both have four moves, and yet they are different at heart. The difference has nothing to do with cardboard. It is in how the moves <em>combine</em>.</p>
+    <p>That is the question this subject answers: <b>what is symmetry, and how do you calculate with it?</b> Forget what the moves are. Write down only what happens when you do one and then another. You are left with a kind of arithmetic, and the same arithmetic turns up in clocks, card shuffles, crystals and equations.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Where you have met it at school</h2>
+    <p>You have been using groups for years, without the word.</p>
+    <ul class="tick">
+      <li><a href="../courses/gcse/transformations.html">Rotations and reflections</a>. &ldquo;Which single transformation is the same as these two?&rdquo; is a question about a group.</li>
+      <li>Clocks. Four hours after 10 o&rsquo;clock is 2 o&rsquo;clock: you add, and take off 12 when you need to.</li>
+      <li><a href="../courses/a-level/functions.html">Functions</a>: doing one after another, and undoing them with an inverse.</li>
+      <li>If you take Further Maths, you may have met <a href="../courses/further-pure/groups.html">groups</a> already, as an option. If not, nothing is lost: this page starts from the beginning.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>4. A taste</h2>
+    <p>What do card moves and clock arithmetic share? Mathematicians boiled it down to four rules.</p>
+    {words}
+    <div class="key">
+      <p><b>Definition.</b> A {term:group|group} is a set with a way of combining any two of its elements {m:a} and {m:b}, written {m:ab}, that follows four rules.</p>
+      <ul class="tick">
+        <li><b>Closed:</b> {m:ab} is always in the set too.</li>
+        <li><b>Associative:</b> {m:(ab)c=a(bc)} for all {m:a}, {m:b} and {m:c}.</li>
+        <li><b>Identity:</b> one element, called {m:e}, changes nothing: {m:ea=ae=a} for every {m:a}.</li>
+        <li><b>Inverses:</b> every element {m:a} can be undone: there is an element {m:b} with {m:ab=ba=e}.</li>
+      </ul>
+    </div>
+    <p>Here {m:ab} does not have to mean &ldquo;multiply&rdquo;. It stands for whatever way of combining you have chosen: adding, multiplying, or doing one move and then another.</p>
+    <div class="worked">
+      <h3>An example, with its proof</h3>
+      <p>Imagine a clock with only four hours, 0, 1, 2 and 3. Add in the usual way, and take off 4 if you reach 4 or more. So adding 3 and 2 gives 1. Show that this is a group.</p>
+      <ol class="steps">
+        <li>Closed: adding two of these numbers, and taking off 4 when needed, always leaves 0, 1, 2 or 3.</li>
+        <li>Associative: whichever pair you add first, you end with the ordinary total of all three, less a multiple of 4. Only one of 0, 1, 2 and 3 fits.</li>
+        <li>Identity: adding 0 changes nothing.</li>
+        <li>Inverses: adding 1 and 3 gives 0, so they undo each other. Adding 2 and 2 gives 0, so 2 undoes itself, and so does 0.</li>
+      </ol>
+      <p>This is the coaster in disguise: read 1 as &ldquo;a quarter turn&rdquo;, 2 as &ldquo;a half turn&rdquo; and so on. Two groups that match like that are called {term:isomorphism|isomorphic}.</p>
+    </div>
+    <div class="worked">
+      <h3>A non-example</h3>
+      <p>The integers with <em>subtraction</em> are not a group.</p>
+      <ol class="steps">
+        <li>Closed: yes. An integer minus an integer is an integer.</li>
+        <li>Associative: no. {m:(8-3)-2=3}, but {m:8-(3-2)=7}.</li>
+      </ol>
+      <p>One broken rule is enough. (With addition, the integers are a group.)</p>
+    </div>
+    <h3>One proof, every group</h3>
+    <p>Here is what the rules buy you. In any group at all, if {m:ab=ac} then {m:b=c}. To prove it, take the inverse of {m:a} and combine it with both sides, on the left. The {m:a} is undone, and {m:b=c} is left.</p>
+    <p>That took two lines, and it is now true of cards, clocks and every group anybody will ever find. If you like sudoku, it also tells you something about the full table of a group: no element appears twice in the same row.</p>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Now you try</h2>
+    <p class="intro">Take your time. Every question has clues, and nobody is counting.</p>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">On a 12-hour clock, start at 0 (which is 12 o&rsquo;clock) and keep adding 8 hours. How many times do you add 8 before you are back at 0 for the first time?</p>
+      <ol class="ladder"><li>Write down where you are after each step. After one step you are at 8.</li><li>{m:8+8=16}, and taking off 12 leaves 4. Add 8 once more.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">Twelve steps do bring you back, but you were back at 0 before that.</li>
+        <li data-if="2">After two steps you are at 4, and not yet at 0.</li>
+        <li data-if="24">That is how many hours you have added. How many steps of 8 is it?</li>
+      </ul>
+      <div class="solution"><p>0, 8, 4, 0. After 3 steps you are back. Mathematicians say that 8 has order 3 in this group. On the card, each flip has order 2.</p></div>
+    </div>
+    <div class="q" data-answers="30" data-mode="value" data-reverse>
+      <p class="qtext">Now design the clock. It has {m:n} hours, numbered from 0. Starting at 0 and adding 6 again and again, you are back at 0 for the first time after exactly 5 steps. What is the largest that {m:n} can be?</p>
+      <ol class="ladder"><li>After 5 steps, how many hours have you added altogether?</li><li>You have added {m:5*6} hours and you are at 0, so that total is a multiple of {m:n}. Which is the largest number that allows?</li></ol>
+      <ul class="wrong">
+        <li data-if="5;10;15">A clock with that many hours does work, but it is not the largest one that does.</li>
+        <li data-if="11">Adding 6 five times is not the same as adding 5 to 6.</li>
+        <li data-if="6">On a 6-hour clock, adding 6 brings you back at once, after one step.</li>
+        <li data-if="60">After 5 steps on that clock you would be only half way round.</li>
+      </ul>
+      <div class="solution"><p>Five steps add 30 hours. To be at 0, {m:n} must divide 30, so it is at most 30. And 30 works: 6, 12, 18, 24, 0 takes exactly five steps.</p></div>
+    </div>
+    <h3>Shuffling cards</h3>
+    <p>A perfect shuffle cuts a pack into two equal halves and lets the cards fall alternately, one from each half. Here is one, with eight cards. The top card stays on top.</p>
+    {fig:groups-shuffle}
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">Keep doing exactly that shuffle to the eight cards. After how many shuffles are they first back in their original order?</p>
+      <ol class="ladder"><li>Do it on paper, or with eight real cards. The next shuffle takes the new row, 1 5 2 6 3 7 4 8, and cuts it into 1 5 2 6 and 3 7 4 8.</li><li>That shuffle gives 1 3 5 7 2 4 6 8. Keep going.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">After two shuffles the order is 1 3 5 7 2 4 6 8. You are nearly there.</li>
+        <li data-if="8">There are eight cards, but it takes far fewer shuffles. Try it and see.</li>
+        <li data-if="4">Check your second row: it should be 1 3 5 7 2 4 6 8.</li>
+        <li data-if="6">That also works, but the cards were back in order before that.</li>
+      </ul>
+      <div class="solution"><p>1 5 2 6 3 7 4 8, then 1 3 5 7 2 4 6 8, then 1 2 3 4 5 6 7 8. So 3 shuffles bring them home, and this shuffle has order 3.</p></div>
+    </div>
+    <p>For a full pack of 52, eight perfect shuffles put every card back where it began. A few magicians can really do it. Let the other half fall first instead, so that the top card moves, and it takes 52. Neither number is luck: both come out of a small calculation with remainders.</p>
+    <h3>Symmetries of shapes</h3>
+    <p>A {term:symmetry|symmetry} of a flat shape is a move that puts it back exactly into its own outline. A square, if you may turn it over, has 8 symmetries: 4 rotations (counting leaving it alone) and 4 flips.</p>
+    <div class="q" data-answers="10" data-mode="value" data-reverse>
+      <p class="qtext">A regular polygon has exactly 20 symmetries, counting rotations, flips and leaving it alone. How many sides does it have?</p>
+      <ol class="ladder"><li>Work forwards first. How many symmetries does an equilateral triangle have?</li><li>A triangle has 3 rotations and 3 flips. A square has 4 and 4. What about a regular polygon with {m:n} sides?</li></ol>
+      <ul class="wrong">
+        <li data-if="20">A polygon with 20 sides has 20 rotations, and then 20 flips as well.</li>
+        <li data-if="40">That is how many symmetries a polygon with 20 sides has. You are going the wrong way.</li>
+        <li data-if="5">A regular pentagon has 5 rotations and 5 flips. Is that 20 altogether?</li>
+      </ul>
+      <div class="solution"><p>A regular polygon with {m:n} sides has {m:n} rotations and {m:n} flips, so {m:2n} symmetries. {m:2n=20} gives {m:n=10}.</p></div>
+    </div>
+    <h3>Back to the card</h3>
+    <div class="q" data-type="mc">
+      <p class="qtext">Each of these is a group with four elements. Which one is the card in disguise, matching its moves exactly?</p>
+      <ul class="options">
+        <li data-correct>1, 3, 5 and 7: multiply, then keep the remainder after dividing by 8</li>
+        <li data-why="Here 2 goes 2, 4, 3, 1. It takes four steps to get back to 1, and no move of the card does that.">1, 2, 3 and 4: multiply, then keep the remainder after dividing by 5</li>
+        <li data-why="Adding 1 again and again visits all four numbers. That is the coaster, not the card.">0, 1, 2 and 3: add, on a clock with four hours</li>
+      </ul>
+      <ol class="ladder"><li>What is special about the card? Every move, done twice, brings you back to where you began.</li><li>In each group, combine every element with itself. Do you always get the identity?</li></ol>
+      <div class="solution"><p>{m:3*3=9}, {m:5*5=25} and {m:7*7=49} all leave the remainder 1 when divided by 8. So every element undoes itself, as on the card. Also {m:3*5=15} leaves 7: two different moves make the third, again as on the card. Match 1 with leaving it alone and the other three with the other moves, and the two groups are the same.</p></div>
+    </div>
+    <p>A flipped card and a calculation with odd numbers have turned out to be one thing seen twice. That is what this subject feels like when it goes well.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. What it is used for</h2>
+    <ul class="tick">
+      <li><b>Crystals and molecules.</b> Chemists sort molecules and crystals by their symmetry groups, which help to explain how they vibrate and how they scatter X-rays.</li>
+      <li><b>Physics.</b> Conservation of energy and of momentum both come from symmetries: the laws of motion are the same tomorrow as today, and the same over there as here.</li>
+      <li><b>Private messages.</b> Much of the encryption used online works inside a group where going forwards is quick and going back is believed to be extremely slow.</li>
+      <li><b>Puzzles.</b> The moves of a Rubik&rsquo;s cube form a group with more than 43 million million million elements. Group theory finds a way through it.</li>
+    </ul>
+
+    <h2>6. A little history</h2>
+    <p>There are formulae for solving equations with {m:x^2}, {m:x^3} and {m:x^4}. For {m:x^5} people searched for centuries. Around 1770 Joseph-Louis Lagrange looked at what happens when you shuffle the roots of an equation among themselves. In 1824 Niels Henrik Abel published a proof that no general formula using only arithmetic and roots exists for {m:x^5}.</p>
+    <p>&Eacute;variste Galois then explained which equations can be solved in that way and which cannot, by giving each one a group. He died in 1832, aged 20, after a duel. The night before it, he wrote a long letter to a friend about his ideas. His main work was not published until 1846.</p>
+    <p>In 1918 Emmy Noether published the theorem that links symmetries to conservation laws. She was one of the greatest algebraists there has been, and for years she had to teach without pay because she was a woman.</p>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>7. Where it can take you</h2>
+    <p>Think of all the wallpaper in the world: every pattern that repeats in two directions, for ever. People have been designing them for thousands of years. Sort them by their symmetry group. How many kinds are there?</p>
+    <p>Exactly 17. Not &ldquo;17 so far&rdquo;. Evgraf Fedorov proved in 1891 that there can never be an eighteenth. A few rules about combining moves, followed carefully, put a limit on what any artist can ever do.</p>
+    <p>And here is a pattern you can discover for yourself. On the 12-hour clock, 8 had order 3. Find the order of each of the other numbers from 0 to 11, and compare your list with the number 12. What do you notice?</p>
+    <details class="check-line"><summary>A clue</summary><p>Which orders turn up, and which never do? For instance, adding 3 takes four steps to come back to 0, and adding 2 takes six. Does any number take five steps, or seven?</p></details>
+    <details class="check-line"><summary>What you should find</summary><p>From 0 to 11 the orders are 1, 12, 6, 4, 3, 12, 2, 12, 3, 4, 6, 12. Every one of them divides 12 exactly. That is no accident of clocks. In any group with finitely many elements, the order of each element divides the number of elements. So a group with 12 elements can never hold an element of order 5, whatever it is made of. This follows from a result called Lagrange&rsquo;s theorem, and its proof is one of the pleasures waiting for you in the course.</p></details>
+    {needs-and-leads-to}
+    <h3>How did that feel?</h3>
+    <p>If you enjoyed a card and a sum turning out to be the same thing, you may find that algebra is your favourite part of the degree. It is more about structure than calculation, and it can feel very abstract until you have a few examples of your own to think with. Collect them. If you would rather have a picture and a prediction, look at <a href="calculus.html">calculus</a>.</p>
+    <ul class="checklist" data-checklist="groups">
+      <li><label><input type="checkbox"> give two examples of groups, and one thing that is not a group</label></li>
+      <li><label><input type="checkbox"> find the order of an element by repeating it</label></li>
+      <li><label><input type="checkbox"> explain why two groups with the same number of elements can still be different</label></li>
+    </ul>
+    <p><b>Next:</b> <a href="linear-algebra.html">Linear algebra</a>, or <a href="map.html">the map of a degree</a>.</p>
+  </div>
+</section>
+</main>

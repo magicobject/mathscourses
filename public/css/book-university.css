@@ -1,0 +1,88 @@
+/* University Maths (public/university/, docs/university-maths-plan.md). Hand-maintained, like book.css. Loaded after book.css
+   and book-alevel.css (the maths and figure styles every advanced book shares).
+
+   COLOUR TOKENS: each area reuses one of the A-level colour pairs, which were computed against WCAG AA (as text on white,
+   paper, paper-dim and its own tint; see the table at the top of book-alevel.css):
+     uni-foundations  = algebra
+     uni-analysis     = differentiation
+     uni-algebra      = exponentials
+     uni-geometry     = vectors
+     uni-applied      = coordinate
+     uni-probability  = trigonometry
+     uni-computation  = integration
+     uni-everyday     = proof
+   Nothing new is invented here, so there is nothing new to measure. Colour is never the only signal: every chip carries
+   the area's name. */
+
+:root{
+  --c-uni-foundations:var(--c-al-algebra);--t-uni-foundations:var(--t-al-algebra);
+  --c-uni-analysis:var(--c-al-differentiation);--t-uni-analysis:var(--t-al-differentiation);
+  --c-uni-algebra:var(--c-al-exponentials);--t-uni-algebra:var(--t-al-exponentials);
+  --c-uni-geometry:var(--c-al-vectors);--t-uni-geometry:var(--t-al-vectors);
+  --c-uni-applied:var(--c-al-coordinate);--t-uni-applied:var(--t-al-coordinate);
+  --c-uni-probability:var(--c-al-trigonometry);--t-uni-probability:var(--t-al-trigonometry);
+  --c-uni-computation:var(--c-al-integration);--t-uni-computation:var(--t-al-integration);
+  --c-uni-everyday:var(--c-al-proof);--t-uni-everyday:var(--t-al-proof);
+}
+
+.book.strand-uni-foundations,.uni-subject.strand-uni-foundations,.g-entry.strand-uni-foundations{--strand:var(--c-uni-foundations);--tint:var(--t-uni-foundations);}
+.book.strand-uni-analysis,.uni-subject.strand-uni-analysis,.g-entry.strand-uni-analysis{--strand:var(--c-uni-analysis);--tint:var(--t-uni-analysis);}
+.book.strand-uni-algebra,.uni-subject.strand-uni-algebra,.g-entry.strand-uni-algebra{--strand:var(--c-uni-algebra);--tint:var(--t-uni-algebra);}
+.book.strand-uni-geometry,.uni-subject.strand-uni-geometry,.g-entry.strand-uni-geometry{--strand:var(--c-uni-geometry);--tint:var(--t-uni-geometry);}
+.book.strand-uni-applied,.uni-subject.strand-uni-applied,.g-entry.strand-uni-applied{--strand:var(--c-uni-applied);--tint:var(--t-uni-applied);}
+.book.strand-uni-probability,.uni-subject.strand-uni-probability,.g-entry.strand-uni-probability{--strand:var(--c-uni-probability);--tint:var(--t-uni-probability);}
+.book.strand-uni-computation,.uni-subject.strand-uni-computation,.g-entry.strand-uni-computation{--strand:var(--c-uni-computation);--tint:var(--t-uni-computation);}
+.book.strand-uni-everyday,.uni-subject.strand-uni-everyday,.g-entry.strand-uni-everyday{--strand:var(--c-uni-everyday);--tint:var(--t-uni-everyday);}
+
+.chip-uni-foundations{background:var(--t-uni-foundations);color:var(--c-uni-foundations);}
+.chip-uni-analysis{background:var(--t-uni-analysis);color:var(--c-uni-analysis);}
+.chip-uni-algebra{background:var(--t-uni-algebra);color:var(--c-uni-algebra);}
+.chip-uni-geometry{background:var(--t-uni-geometry);color:var(--c-uni-geometry);}
+.chip-uni-applied{background:var(--t-uni-applied);color:var(--c-uni-applied);}
+.chip-uni-probability{background:var(--t-uni-probability);color:var(--c-uni-probability);}
+.chip-uni-computation{background:var(--t-uni-computation);color:var(--c-uni-computation);}
+.chip-uni-everyday{background:var(--t-uni-everyday);color:var(--c-uni-everyday);}
+
+/* Pages that belong to no one area use navy where book.css would use gold, which is too pale for text on paper (2.62:1).
+   Navy on white is 15.59:1 (recorded in book-beyond.css). */
+.book[data-book-page="hub"],.book[data-book-page="glossary"]{--strand:var(--navy);}
+
+/* These pages put several headings in one section, so a heading after a list or a table needs its own space above. */
+.book .wrap.narrow > :not(.crumbs) + h2{margin-top:1.8em;}
+/* "Know the basics? Skip the basics" (book.mjs) is for revision pages: a taste has no basics to skip. */
+.fast-label,.fast-toggle{display:none;}
+
+/* The map: one block for each subject. */
+.uni-subject{background:var(--white);border:1px solid var(--line);border-left:7px solid var(--strand);border-radius:var(--radius);padding:14px 22px 8px;margin:16px 0;scroll-margin-top:90px;}
+.uni-subject h3{margin:0 0 .3em;}
+.uni-subject h3 .chip{font-size:.75rem;vertical-align:middle;}
+.uni-question{font-weight:700;color:var(--ink);}
+.uni-when{color:var(--ink);font-size:.95rem;}
+/* In the hero, the same pair as .hero .where-use in book.css (contrast recorded in book-beyond.css). */
+.hero .uni-when{color:#d9e0ea;}
+.uni-more{font-weight:700;}
+.uni-links dt{font-weight:700;color:var(--ink);}
+.uni-links dd{margin:0 0 10px;color:var(--ink);}
+.uni-list li{margin-bottom:10px;color:var(--ink);}
+
+/* The diagram of years 1 and 2 is too small to read on a phone. The same links are in words under each subject. */
+@media (max-width:700px){.uni-map-wide{display:none;}}
+.uni-link{stroke:var(--navy);stroke-width:2;opacity:.55;}
+.uni-link-end{fill:var(--navy);}
+
+/* The questions at the top of the home page. */
+.uni-wonders{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;list-style:none;padding:0;margin:18px 0;}
+.uni-wonders li{background:var(--white);border:1px solid var(--line);border-top:5px solid var(--navy);border-radius:var(--radius);padding:14px 20px;color:var(--ink);}
+.uni-wonders h3{margin:0 0 .4em;}
+
+/* Folds that open an answer, a clue or a subject's links look like buttons. Navy on white is 15.59:1, as above. */
+.book details.check-line,.book details.uni-needs{margin:12px 0;}
+.book details.check-line > summary,.book details.uni-needs > summary{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border:2px solid var(--navy);border-radius:8px;background:var(--white);color:var(--navy);font-weight:700;cursor:pointer;list-style:none;}
+.book details.check-line > summary::-webkit-details-marker,.book details.uni-needs > summary::-webkit-details-marker{display:none;}
+.book details.check-line > summary::after,.book details.uni-needs > summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);}
+.book details.check-line[open] > summary,.book details.uni-needs[open] > summary{margin-bottom:10px;}
+.book details.check-line[open] > summary::after,.book details.uni-needs[open] > summary::after{transform:translateY(2px) rotate(-135deg);}
+
+/* The endless list of decimals: fixed-width digits so that they line up, and a box round each digit on the diagonal. */
+.uni-decimals{width:fit-content;margin:18px auto;padding:0;list-style:none;font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:1.4rem;line-height:2;color:var(--ink);}
+.uni-decimals b{font-weight:900;color:var(--strand);outline:2px solid var(--strand);outline-offset:1px;}

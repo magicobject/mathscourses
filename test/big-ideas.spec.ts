@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
 import { BIG_IDEAS_DATA, BIG_IDEAS_FOLDER, BIG_IDEAS_HUB_PATH, BIG_IDEAS_OLD_ADDRESSES } from './support/big-ideas-pages';
+import { servedPath } from '../scripts/served-path.mjs';
 
 // The Big Ideas strand (/big-ideas/, docs/big-ideas-plan.md): short, wonder-led pages with no marks and no timers.
 // It is its own application for the CI gate (scripts/site-apps.mjs), so a change to it runs these tests and the smoke set.
@@ -16,7 +17,7 @@ for (const bigIdeasPage of BIG_IDEAS_DATA) {
       await expect(page).toHaveTitle(new RegExp(bigIdeasPage.titleContains));
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(new RegExp(bigIdeasPage.headingPattern, 'i'));
       expect(new URL(page.url()).pathname.startsWith(`/${BIG_IDEAS_FOLDER}/`)).toBe(true);
-      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://mathscourses.uk${bigIdeasPage.path}`);
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', `https://mathscourses.uk${servedPath(bigIdeasPage.path)}`);
     });
 
     test(`${bigIdeasPage.path} has no axe violations in light and dark, and fits 320px`, async ({ page }) => {
@@ -61,7 +62,7 @@ test.describe('the strand as a whole', () => {
 
   test('the strand has its own sitemap listing every page, and the main sitemap lists none of them', () => {
     const ownSitemap = readFileSync(join(PUBLIC, BIG_IDEAS_FOLDER, 'sitemap.xml'), 'utf8');
-    for (const bigIdeasPage of BIG_IDEAS_DATA) expect(ownSitemap, bigIdeasPage.path).toContain(`<loc>https://mathscourses.uk${bigIdeasPage.path}</loc>`);
+    for (const bigIdeasPage of BIG_IDEAS_DATA) expect(ownSitemap, bigIdeasPage.path).toContain(`<loc>https://mathscourses.uk${servedPath(bigIdeasPage.path)}</loc>`);
     expect(readFileSync(join(PUBLIC, 'sitemap.xml'), 'utf8')).not.toContain(`/${BIG_IDEAS_FOLDER}`);
     expect(readFileSync(join(PUBLIC, 'robots.txt'), 'utf8')).toContain(`/${BIG_IDEAS_FOLDER}/sitemap.xml`);
   });
@@ -91,9 +92,9 @@ test.describe('Keep exploring (Stage 4)', () => {
 
 test.describe('Polish (Stage 5)', () => {
   for (const bigIdeasPage of BIG_IDEAS_DATA.filter((candidate) => candidate.path !== BIG_IDEAS_HUB_PATH)) {
-    test(`${bigIdeasPage.path} has a closed note for the grown-up and prints without the site header, footer or interactive boxes`, async ({ page }) => {
+    test(`${bigIdeasPage.path} has a closed note for the adult and prints without the site header, footer or interactive boxes`, async ({ page }) => {
       await page.goto(bigIdeasPage.path);
-      const note = page.locator('details', { has: page.locator('summary', { hasText: 'A note for the grown-up' }) });
+      const note = page.locator('details', { has: page.locator('summary', { hasText: 'A note for the adult' }) });
       await expect(note).toHaveCount(1);
       expect(await note.evaluate((element) => (element as HTMLDetailsElement).open)).toBe(false);
       await page.emulateMedia({ media: 'print' });

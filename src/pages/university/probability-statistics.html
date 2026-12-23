@@ -1,0 +1,195 @@
+<main class="book strand-uni-probability" data-book-page="topic" data-topic="probability-statistics">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">University Maths &middot; A taste of year 1</span>
+      <h1>Probability and statistics</h1>
+      <p class="lead">A million people each take a coat at random from an enormous pile. On average, how many get their own? You can work it out today, with one short idea and no long list.</p>
+      {when}
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">University Maths</a> <span aria-hidden="true">/</span> <span>Probability and statistics</span></nav>
+    <h2>1. A puzzle to start with</h2>
+    <p>Some friends leave their coats in a pile at a party. The lights go out, and each person takes one coat at random. Some may be lucky and pick up their own.</p>
+    <p>Would you expect more lucky people at a party of ten, or at a party of a million? A bigger party has more people who might be lucky. But each of them has a far bigger pile to search. Make a guess before you go on.</p>
+    <p>Then try the smallest party worth having. Amy, Ben and Cal own coats a, b and c. There are six ways for the coats to go home, all equally likely.</p>
+    {fig:probability-statistics-coats}
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">For each of the six ways, count how many of the three friends have their own coat. What is the average of your six counts?</p>
+      <ol class="ladder"><li>Take one column at a time. Amy is lucky if she has coat a, Ben if he has b, and Cal if he has c.</li><li>In the first way all three are lucky, so that count is 3. Now do the other five, add the six counts, and divide by 6.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">That is the total of the six counts. Divide by the number of ways to get the average.</li>
+        <li data-if="1/3">That is the chance that one named friend, say Amy, is lucky. The question asks for the average number of lucky friends.</li>
+        <li data-if="2">Check the ways where two friends have swapped coats. Only the third friend is lucky there.</li>
+      </ul>
+      <div class="solution"><p>The counts are 3, 1, 1, 0, 0 and 1. They add up to 6, and {m:frac(6,6)=1}. On average, exactly one friend gets the right coat.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    {roadmap}
+    <h2>2. The question behind it</h2>
+    <p>With ten friends you could not make that list by hand: there are 3,628,800 ways to give out the coats. With a million friends no computer could make it. Yet the average is still 1. It is 1 for every size of party.</p>
+    <p>Something so tidy needs a reason, and a reason that never lists the ways. That is the pull of this subject. Chance looks like the one thing you could never be sure about, and there are exact, provable facts about it.</p>
+    <p>It asks two questions, and they run in opposite directions: <b>how do you reason about chance, and what can data tell you?</b> Probability starts from how the world works and says what you should expect to see. Statistics starts from what you saw and works back to the world.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Where you have met it at school</h2>
+    <ul class="tick">
+      <li>You know the <a href="../courses/a-level-statistics/probability-laws.html">laws of probability</a> and <a href="../courses/a-level-statistics/conditional.html">conditional probability</a>.</li>
+      <li>You have used <a href="../courses/a-level-statistics/discrete-distributions.html">discrete distributions</a>. If you take Further Maths you may know the <a href="../courses/further-statistics/expectation-variance.html">expectation</a> of a random variable as well.</li>
+      <li>You have worked from data back to a cause in a <a href="../courses/a-level-statistics/hypothesis-binomial.html">hypothesis test</a>.</li>
+      <li>You may have been caught out by <a href="../big-ideas/birthday-problem.html">shared birthdays</a> or <a href="../big-ideas/three-doors.html">the three doors</a>.</li>
+    </ul>
+    <p>At school you use the formulas. At university you also prove them, and some of the proofs are surprisingly short.</p>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>4. A taste</h2>
+    <p>First, exact words. One of them hides a surprise.</p>
+    {words}
+    <div class="key">
+      <p><b>Definition.</b> Suppose that only finitely many things can happen.</p>
+      <ul class="tick">
+        <li>The {term:sample-space|sample space} is the set of all the outcomes. Each outcome has a probability. None is negative, and together they add up to 1.</li>
+        <li>An {term:event|event} is a set of outcomes. Its probability is the total for the outcomes in it.</li>
+        <li>A {term:random-variable|random variable} {m:X} is a function that gives a number to each outcome.</li>
+        <li>The {term:expectation|expectation} {m:E(X)} is its average. For each outcome, multiply its number by its probability. Then add up the results.</li>
+      </ul>
+    </div>
+    <p>Look at the third line. A random variable is not random, and it is not a variable. It is a function. All the luck is in which outcome happens; after that, the number is fixed. In the puzzle, an outcome is one way of giving out the coats, and {m:X} is the number of lucky friends.</p>
+    <p>That small change of view pays at once. Functions can be added.</p>
+    <div class="worked">
+      <h3>An example, with its proof</h3>
+      <p>Show that {m:E(X+Y)=E(X)+E(Y)} for any two random variables on the same sample space. Then settle the puzzle for {m:n} friends.</p>
+      <ol class="steps">
+        <li>Take one outcome. Say it has probability {m:p}, that {m:X} gives it the number {m:x}, and that {m:Y} gives it {m:y}.</li>
+        <li>Then {m:X+Y} gives it {m:x+y}, so it adds {m:(x+y)p} to {m:E(X+Y)}. That is {m:xp+yp}.</li>
+        <li>Now add over all the outcomes. The {m:xp} parts make {m:E(X)} and the {m:yp} parts make {m:E(Y)}. That proves it, and the same goes for a sum of three or more.</li>
+        <li>For the coats, give each friend a random variable of their own: 1 if they get their own coat, and 0 if not. This is called an {term:indicator|indicator}.</li>
+        <li>One friend is equally likely to get any of the {m:n} coats. So the expectation of one friend&rsquo;s indicator is {m:1*frac(1,n)+0*frac(n-1,n)=frac(1,n)}.</li>
+        <li>The number of lucky friends is the sum of the {m:n} indicators. So its expectation is {m:n} lots of {m:frac(1,n)}, which is 1.</li>
+      </ol>
+      <p>Notice what the proof never needed. The friends affect each other: if Amy has Ben&rsquo;s coat, then Ben cannot have it. For adding up averages, that does not matter at all.</p>
+    </div>
+    <div class="worked">
+      <h3>A non-example</h3>
+      <p>Is there a rule like that for multiplying? Roll a fair die. Let {m:X} be the score on the upper face and {m:Y} the score hidden underneath. Opposite faces add up to 7.</p>
+      <ol class="steps">
+        <li>Each score is equally likely, so {m:E(X)=3.5} and {m:E(Y)=3.5}. They add up to 7, as they should. Multiplied, they make 12.25.</li>
+        <li>The product {m:XY} is 6, 10, 12, 12, 10 or 6. The average of those is {m:frac(56,6)}, which is about 9.33.</li>
+        <li>So {m:E(XY)} need not equal {m:E(X)E(Y)}.</li>
+      </ol>
+      <p>Multiplying is safe when {m:X} and {m:Y} are {term:independent|independent}, which means that knowing one tells you nothing about the other. Here, knowing one tells you everything.</p>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Now you try</h2>
+    <p class="intro">Take your time. Every question has clues, and nobody is counting.</p>
+    <div class="q" data-answers="4.8" data-mode="value">
+      <p class="qtext">Six red cards and four blue cards are shuffled and laid in a row. On average, how many times do two cards next to each other have different colours?</p>
+      <ol class="ladder"><li>Listing every order is hopeless. Give an indicator to each pair of neighbours: 1 if the colours differ, 0 if they match. How many pairs of neighbours are there?</li><li>There are 9 pairs. Look at one of them. What is the probability that its cards are red then blue, or blue then red?</li><li>Red then blue has probability {m:frac(6,10)*frac(4,9)}. Blue then red has probability {m:frac(4,10)*frac(6,9)}. Add them, then use all 9 pairs.</li></ol>
+      <ul class="wrong">
+        <li data-if="4.5">That treats each pair as a coin toss, with probability one half. Here the chance of different colours is a little more than that.</li>
+        <li data-if="8/15">That is the expectation for one pair of neighbours. There are 9 pairs in the row.</li>
+        <li data-if="2.4">You have counted red then blue. Blue then red also gives different colours.</li>
+        <li data-if="16/3;5.33">Ten cards in a row have only 9 pairs of neighbours.</li>
+        <li data-if="4.32">That puts the first card back before the second is taken. Once one card is placed, 9 are left.</li>
+      </ul>
+      <div class="solution"><p>For one pair, the probability of different colours is {m:frac(24,90)+frac(24,90)=frac(8,15)}. There are 9 pairs, so the expectation is {m:9*frac(8,15)=4.8}. Neighbouring pairs share a card, so they affect each other, and the adding rule does not mind.</p></div>
+    </div>
+    <div class="q" data-answers="49" data-mode="value" data-reverse>
+      <p class="qtext">Now backwards. A fair die is rolled again and again, and you count how many rolls show the same score as the roll before. On average you expect to count 8. How many rolls are there?</p>
+      <ol class="ladder"><li>Whatever one roll shows, what is the probability that the next roll matches it?</li><li>Each chance to match adds {m:frac(1,6)} to the expectation. How many chances make 8?</li><li>Now ask which rolls have a roll before them.</li></ol>
+      <ul class="wrong">
+        <li data-if="48">That is the number of chances to match. The first roll has nothing before it, so there is one more roll than that.</li>
+        <li data-if="47">You need one more roll than the number of chances, not one fewer.</li>
+        <li data-if="288;289">The score can be anything, as long as the two match. So the probability of a match is {m:frac(1,6)}, not {m:frac(1,36)}.</li>
+      </ul>
+      <div class="solution"><p>With {m:n} rolls there are {m:n-1} chances to match, each with probability {m:frac(1,6)}. So {m:frac(n-1,6)=8}, which gives {m:n-1=48} and {m:n=49}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Two fair dice are rolled, one red and one blue. Events A and B are independent when the probability of both together is P(A) times P(B). Which of these events is independent of &ldquo;the total is 7&rdquo;?</p>
+      <ul class="options">
+        <li data-correct>The red die shows 3</li>
+        <li data-why="A total of 7 is odd, so the two can never happen together. That is the opposite of independent.">The total is even</li>
+        <li data-why="Two equal scores have an even total, so knowing this rules out 7.">The two dice show the same score</li>
+        <li data-why="This has probability 11/36. Both together have probability 2/36 = 12/216, but the product is 11/216.">At least one die shows 6</li>
+      </ul>
+      <ol class="ladder"><li>The probability that the total is 7 is {m:frac(6,36)=frac(1,6)}. For each option, ask whether knowing it happened would change that.</li><li>Suppose you are told the red score. How many blue scores bring the total to 7?</li></ol>
+      <div class="solution"><p>&ldquo;Red is 3 and the total is 7&rdquo; happens only with a blue 4, so its probability is {m:frac(1,36)}. That equals {m:frac(1,6)*frac(1,6)}. Whatever red shows, one blue score out of six makes 7. No other total behaves like this: a total of 8 is impossible once red shows 1.</p></div>
+    </div>
+    <h3>Turn the whole subject round</h3>
+    <p>So far you knew the dice and the cards, and worked out what to expect. Statistics gives you only what happened. Here is a first taste of it.</p>
+    <div class="q" data-answers="7" data-mode="value" data-reverse>
+      <p class="qtext">A bag holds 10 balls, each red or blue, and you are not told how many are red. You take out a ball, note its colour and put it back, three times. You see red, red, blue. Which number of red balls makes that result most likely?</p>
+      <ol class="ladder"><li>Suppose {m:r} of the balls are red. What is the probability of red, then red, then blue?</li><li>It is {m:frac(r,10)*frac(r,10)*frac(10-r,10)}. So you want the whole number {m:r} that makes {m:r^2(10-r)} as large as possible.</li><li>Try some values of {m:r}, or use calculus to find where the maximum is and check the whole numbers on each side.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">Very close. {m:r=6} gives {m:36*4=144}. Try the numbers next to it.</li>
+        <li data-if="20/3;6.67;6.7">That is where the curve has its maximum, but the number of balls is whole. Compare the whole numbers on each side of it.</li>
+        <li data-if="5">{m:r=5} gives {m:25*5=125}. You saw more red than blue, so try more red balls.</li>
+        <li data-if="10">With 10 red balls you could never have seen a blue one.</li>
+      </ul>
+      <div class="solution"><p>The probability is {m:frac(r^2(10-r),1000)}. For {m:r=6} the numerator is 144, for {m:r=7} it is 147, and for {m:r=8} it is 128. So 7 red balls explain what you saw best.</p><p>You have used {term:likelihood|likelihood}, one of the most important ideas in statistics. It does not say that there are 7 red balls. It says that 7 fits the evidence better than any other number.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. What it is used for</h2>
+    <ul class="tick">
+      <li><b>Medicine.</b> Did the patients recover because of the treatment, or would they have recovered anyway? A fair trial is designed, and judged, with statistics.</li>
+      <li><b>Risk.</b> Insurance, flood defences and safety checks all depend on reasoning about things that may never happen.</li>
+      <li><b>Computing.</b> Some of the fastest methods known make random choices on purpose, and probability proves that they still work.</li>
+      <li><b>Learning from data.</b> Finding the values that best explain what was seen, as you did with the bag, is how many machine learning systems are trained.</li>
+    </ul>
+
+    <h2>6. A little history</h2>
+    <p>In 1654 Blaise Pascal and Pierre de Fermat wrote letters to each other about a gambling question: how should two players share the money if a game has to stop early? Their answer was to weigh up everything that could still have happened, and it is often taken as the start of the subject.</p>
+    <p>The coat puzzle is nearly as old. Pierre R&eacute;mond de Montmort studied it as a card game in a book of 1708. In 1713 a book by Jacob Bernoulli, printed after his death, gave the first proof of a {term:law-of-large-numbers|law of large numbers}: over many trials, proportions settle down.</p>
+    <p>For a long time nobody could say exactly what a probability <em>was</em>. In 1933 Andrey Kolmogorov answered with a few short rules, close to the definition above but able to deal with infinitely many outcomes. Almost everything since has been built on them.</p>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>7. Where it can take you</h2>
+    <p>Go back to the party once more, and ask a different question. What is the chance that <em>nobody</em> gets their own coat? For three friends you can read it from the picture: 2 ways out of 6. Here is how it goes on.</p>
+    <p class="sum-line">3 friends: 0.3333&hellip;<br>4 friends: 0.375<br>5 friends: 0.3666&hellip;<br>6 friends: 0.3680&hellip;<br>10 friends: 0.36787&hellip;<br>a million: 0.36787&hellip;</p>
+    <p>It hardly moves after that. So a party of ten and a party of a million have almost exactly the same chance that everybody goes home in the wrong coat.</p>
+    <p>And you have met this number before. Take your calculator and work out {m:frac(1,e)}. There is nothing growing here and no calculus in sight, only a pile of coats. What is {m:e} doing there?</p>
+    <p>See if you can catch it. You need nothing beyond A-level maths and a calculator.</p>
+    <details class="check-line"><summary>A first clue</summary><p>Suppose there are {m:n} friends. What is the chance that one particular friend misses their own coat?</p></details>
+    <details class="check-line"><summary>A second clue</summary><p>It is {m:1-frac(1,n)}. Pretend for a moment that the friends do not affect each other. Then what is the chance that all {m:n} of them miss? Try it with {m:n=10}, then with {m:n=1000000}.</p></details>
+    <details class="check-line"><summary>Where e comes from</summary><p>If the friends did not affect each other, the chance would be {m:(1-frac(1,n))^n}. For {m:n=10} that is about 0.349, and for a million it is 0.36787&hellip;. As {m:n} grows, this gets closer and closer to {m:frac(1,e)}, in the same way that {m:(1+frac(1,n))^n} gets closer to {m:e}.</p>
+    <p>That is the reason, but it is not yet a proof, because the friends <em>do</em> affect each other. An exact count gives this for the chance that nobody is lucky:</p>
+    <p>{m:1-frac(1,1!)+frac(1,2!)-frac(1,3!)} and so on, as far as {m:frac(1,n!)}.</p>
+    <p>Check it with three friends: {m:1-1+frac(1,2)-frac(1,6)=frac(1,3)}. The terms shrink so fast that ten friends are already as good as a million, and the total they are heading for is {m:frac(1,e)}. Proving both of those facts is a good example of what comes next.</p></details>
+    <p>Then the outcomes become infinite, and it gets stranger. Toss a fair coin for ever. &ldquo;Never a single head&rdquo; is not impossible, and its probability is exactly 0. Mathematicians say that a head comes up {term:almost-surely|almost surely}, and they mean something precise by it.</p>
+    {needs-and-leads-to}
+    <h3>How did that feel?</h3>
+    <p>Did you like it when a million coats turned into one line of adding? Are you wondering about {m:e}? Then this subject has something for you. If you enjoyed the bag more than the coats, notice that too: you may be a statistician. And if you would rather have certainty all the way down, try <a href="foundations.html">foundations and proof</a>.</p>
+    <ul class="checklist" data-checklist="probability-statistics">
+      <li><label><input type="checkbox"> say what a random variable is, and why the name is misleading</label></li>
+      <li><label><input type="checkbox"> find an average by adding up indicators</label></li>
+      <li><label><input type="checkbox"> explain how statistics runs probability backwards</label></li>
+    </ul>
+    <p><b>Next:</b> <a href="map.html">the map of a degree</a>, or <a href="why-study-maths.html">why study maths?</a></p>
+  </div>
+</section>
+</main>

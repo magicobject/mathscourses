@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
 import { violations } from './support/axe-violations';
 import { BEYOND_BOOK_PATH, BEYOND_PAPER_DATA } from './support/beyond-pages';
+import { servedPath } from '../scripts/served-path.mjs';
 
 // The Beyond A-level sample practice papers (src/book/beyond/papers.mjs; docs/beyond-papers-authoring.md) in a browser:
 // a guided paper (clues that link back into the course, feedback at once) and an exam-conditions paper (no clues, no
@@ -622,6 +623,6 @@ test(`${BEYOND_BOOK_PATH}key/papers/: every paper has a noindex answer key that 
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
     await expect(page.locator('.key-table tbody tr')).toHaveCount(paper.questions);
     await expect(page.getByRole('link', { name: 'Open the questions' })).toHaveAttribute('href', `../../papers/${paper.id}.html`);
-    expect(sitemap).toContain(`https://mathscourses.uk${BEYOND_BOOK_PATH}papers/${paper.id}.html`);
+    expect(sitemap).toContain(`<loc>https://mathscourses.uk${BEYOND_BOOK_PATH}papers/${paper.id}</loc>`);
   }
 });
