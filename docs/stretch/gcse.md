@@ -1,5 +1,7 @@
 # GCSE: pushing the maths further
 
+Status (23 Dec 2026): built as the "Push it!" sections on the topic pages. Where a page and this list differ, the page is right.
+
 ## Summary
 
 All 47 topic pages, the stretch paper (`stretch.html`) and the "I want to know more" panels (`src/book/extensions.mjs`) were read for this list. The course already runs many questions backwards: the "Flip it" sections do that on every topic, and `factors-multiples` and `proof` are rich. Three things are thin:

@@ -23,6 +23,9 @@ const questionBlocks = (text) => {
   return openings.map((opening, index) => ({ attributes: opening[1], markup: text.slice(opening.index, index + 1 < openings.length ? openings[index + 1].index : text.length) }));
 };
 const newQuestions = questionBlocks(html.slice(NEW_SECTIONS_START, NEW_SECTIONS_END));
+// "Push it!" (the optional stretch section, added later) sits between the new sections and "I can". Its questions get every check below,
+// but they are not counted as new-section questions, and its heading mixes tiers so it carries no Higher chip.
+const PUSH_IT_START = html.includes('<h2>Push it!</h2>') ? html.indexOf('<h2>Push it!</h2>') : NEW_SECTIONS_END;
 const findQuestion = (needle) => {
   const matches = newQuestions.filter((question) => question.markup.includes(`<p class="qtext">${needle}`) || question.markup.includes(`] ${needle}`));
   assert.equal(matches.length, 1, `exactly one new question starts "${needle}" (found ${matches.length})`);
@@ -62,7 +65,7 @@ function solveAll(fn, k) {
 test('new sections are appended: the original questions keep their numbers, and there is one flip section', () => {
   const before = html.slice(0, NEW_SECTIONS_START);
   assert.equal(questionBlocks(before).length, ORIGINAL_QUESTION_COUNT);
-  assert.equal(newQuestions.length, 35);
+  assert.equal(questionBlocks(html.slice(NEW_SECTIONS_START, PUSH_IT_START)).length, 35);
   assert.equal((html.match(/class="flip-section"/g) ?? []).length, 1);
   assert.ok(NEW_SECTIONS_START > 0 && NEW_SECTIONS_END > NEW_SECTIONS_START);
 });
@@ -70,7 +73,7 @@ test('new sections are appended: the original questions keep their numbers, and 
 test('every new section heading carries the Higher chip, and the headings do not skip a level', () => {
   const newMarkup = html.slice(NEW_SECTIONS_START - 40, NEW_SECTIONS_END);
   for (const heading of newMarkup.matchAll(/<h2>([^<]*(?:<span[^>]*>[^<]*<\/span>)?[^<]*)<\/h2>/g)) {
-    assert.match(heading[1], /chip-higher/, `Higher chip missing in "${heading[1]}"`);
+    if (heading[1] !== 'Push it!') assert.match(heading[1], /chip-higher/, `Higher chip missing in "${heading[1]}"`);
   }
   assert.ok(!/<h4/.test(newMarkup));
 });

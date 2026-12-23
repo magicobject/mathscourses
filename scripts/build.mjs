@@ -33,6 +33,7 @@ import {
   sizeWideDiagrams,
 } from './book-lib.mjs';
 import { buildSearchIndex, renderSearchBox } from './book-search-lib.mjs';
+import { markPushSection } from './book-build-lib.mjs';
 import { loadShell, readBuildId, renderShell } from './page-shell.mjs';
 import { writePagesSitemap } from './pages-sitemap.mjs';
 import { copyPersonalDetailsScreen, copyReplyAddressCheck, writeFeedbackPageList } from './feedback-pages.mjs';
@@ -87,6 +88,7 @@ function renderBookContent(page, raw) {
   if (topic && !raw.includes('{roadmap}')) throw new Error(`${page.slug}: a GCSE topic page needs {roadmap} after its breadcrumb`);
   let html = raw;
   if (topic) html = addQuestionIds(html, topic.id);
+  if (topic) html = markPushSection(html, page.slug);
   html = html
     .replaceAll('{prereqs}', () => (topic ? renderPrereqs(topic.id, graph) : ''))
     .replaceAll('{unlocks}', () => (topic ? renderUnlocks(topic.id, graph) : ''))

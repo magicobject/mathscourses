@@ -391,6 +391,25 @@
 <div class="q" data-answers="8" data-mode="value"><p class="qtext">A plumber stacks pipes in rows. The bottom row has 12 pipes and each row above has one pipe fewer: 12, 11, 10 &hellip; The nth term is 13 &minus; n. Which row has 5 pipes? Give the row number.</p><ol class="ladder"><li>Set 13 &minus; n equal to 5.</li><li>What number n makes that true?</li></ol><ul class="wrong"><li data-if="18">That looks like adding 13 and 5. The rule takes n away from 13.</li><li data-if="5">That looks like the number of pipes. The question asks which row.</li></ul><div class="solution"><p>13 &minus; n = 5, so n = 13 &minus; 5 = 8. Row 8 has 5 pipes. Check: the rows go 12, 11, 10, 9, 8, 7, 6, 5, so 5 is the 8th number.</p></div></div>
 </div></section>
 
+<section class="ckw">
+<div class="wrap narrow">
+<h2>Push it!</h2>
+<div class="q" data-answers="31" data-mode="value">
+  <p class="qtext">Mark some points on a circle and join every pair with a straight line. Count the regions inside the circle. The picture has 4 points and 8 regions. For 1, 2, 3, 4 and 5 points, the greatest number of regions is 1, 2, 4, 8 and 16. What is the greatest number of regions for 6 points?</p>
+  <figure class="figure qfig"><svg viewBox="0 0 220 180" role="img" aria-labelledby="sqpush-t sqpush-d" class="geo-svg"><title id="sqpush-t">Four points on a circle, all joined</title><desc id="sqpush-d">A circle with four points marked on it. Every pair of points is joined by a straight line, which makes six lines. Two of the lines cross inside the circle.</desc><circle cx="110" cy="90" r="75" fill="#fff" stroke="#0f2440" stroke-width="2"/><line x1="178.0" y1="58.3" x2="84.3" y2="19.5" stroke="#0f2440" stroke-width="2"/><line x1="178.0" y1="58.3" x2="37.6" y2="109.4" stroke="#0f2440" stroke-width="2"/><line x1="178.0" y1="58.3" x2="135.7" y2="160.5" stroke="#0f2440" stroke-width="2"/><line x1="84.3" y1="19.5" x2="37.6" y2="109.4" stroke="#0f2440" stroke-width="2"/><line x1="84.3" y1="19.5" x2="135.7" y2="160.5" stroke="#0f2440" stroke-width="2"/><line x1="37.6" y1="109.4" x2="135.7" y2="160.5" stroke="#0f2440" stroke-width="2"/><circle cx="178.0" cy="58.3" r="5" fill="#0f2440"/><circle cx="84.3" cy="19.5" r="5" fill="#0f2440"/><circle cx="37.6" cy="109.4" r="5" fill="#0f2440"/><circle cx="135.7" cy="160.5" r="5" fill="#0f2440"/></svg></figure>
+  <ol class="ladder"><li>You can guess from the pattern, but do not trust it yet. Draw a big circle with 6 points on it, not evenly spaced.</li><li>Join every pair of points: there are 15 lines. Make sure no three lines cross at the same place. Number each region as you count it.</li></ol>
+  <ul class="wrong"><li data-if="32">That is what doubling predicts. Draw a big circle and count: the pattern breaks here.</li><li data-if="30">You may have spaced the points evenly. Then three lines cross at the centre and one small region disappears. Move one point a little and count again.</li></ul>
+  <div class="solution"><p>The answer is 31, not 32. The sequence starts 1, 2, 4, 8, 16, 31, so the rule was never &ldquo;multiply by 2&rdquo;.</p><p>Here is a way to check the count. Start with 1 region. Each line you draw adds 1 region, and so does each place where two lines cross. With 6 points there are 15 lines. Each crossing comes from choosing 4 of the points, and there are 15 ways to do that. So there are 1 + 15 + 15 = 31 regions.</p><p>Five terms that fit a rule do not prove the rule. You need a reason why it works.</p></div>
+</div>
+<div class="q" data-answers="4" data-mode="value">
+  <p class="qtext">A sequence starts with two positive whole numbers. After that, each term is the sum of the two terms before it. The 5th term is 30. How many different ways could the sequence start?</p>
+  <ol class="ladder"><li>Call the first two terms <i>a</i> and <i>b</i>. Write the 3rd, 4th and 5th terms using <i>a</i> and <i>b</i>.</li><li>The 5th term is 2<i>a</i> + 3<i>b</i>, so 2<i>a</i> + 3<i>b</i> = 30. 30 and 2<i>a</i> are both even. What does that tell you about <i>b</i>?</li></ol>
+  <ul class="wrong"><li data-if="6">You may have counted the starts 0, 10 and 15, 0. Zero is not a positive number.</li><li data-if="1">One start works, but there are more. Try increasing <i>a</i> by 3 and decreasing <i>b</i> by 2.</li></ul>
+  <div class="solution"><p>The terms are <i>a</i>, <i>b</i>, <i>a</i> + <i>b</i>, <i>a</i> + 2<i>b</i> and 2<i>a</i> + 3<i>b</i>. So 2<i>a</i> + 3<i>b</i> = 30.</p><p>30 and 2<i>a</i> are even, so 3<i>b</i> is even and <i>b</i> must be even. <i>b</i> = 2, 4, 6 and 8 give <i>a</i> = 12, 9, 6 and 3. <i>b</i> = 10 would make <i>a</i> = 0, which is not positive.</p><p>So there are 4 starts: 12, 2 and 9, 4 and 6, 6 and 3, 8. Check the last one: 3, 8, 11, 19, 30.</p></div>
+</div>
+</div>
+</section>
+
 <section class="explain-idea" id="explain-the-idea" data-explain="sequences">
   <div class="wrap narrow">
     <h2>Explain the idea</h2>
