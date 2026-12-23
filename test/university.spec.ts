@@ -1,0 +1,112 @@
+import AxeBuilder from '@axe-core/playwright';
+import { test, expect } from './support/fixtures';
+import { ALL_PAGES } from './support/pages';
+import { UNIVERSITY_GLOSSARY_PATH, UNIVERSITY_PAGES, UNIVERSITY_PATH, UNIVERSITY_SUBJECT_PAGES } from './support/university-pages';
+
+// The University Maths section (/university/, docs/university-maths-plan.md). It is its own application for the CI gate
+// (scripts/site-apps.mjs), so a change to it runs these tests and the smoke set.
+const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
+
+for (const universityPage of UNIVERSITY_PAGES) {
+  test.describe(universityPage.path, () => {
+    test(`${universityPage.path} has its own title and one heading, and is hidden from search engines`, async ({ page }) => {
+      await page.goto(universityPage.path);
+      await expect(page).toHaveTitle(new RegExp(universityPage.titleContains));
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(universityPage.heading);
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
+    });
+
+    test(`${universityPage.path} has no axe violations in light and dark with everything open, and fits 320px`, async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 800 });
+      for (const scheme of ['light', 'dark'] as const) {
+        await page.emulateMedia({ colorScheme: scheme });
+        await page.goto(universityPage.path);
+        await page.locator('main details').evaluateAll((folds) => folds.forEach((fold) => { (fold as HTMLDetailsElement).open = true; }));
+        const results = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+        expect(results.violations.map((violation) => `${violation.id}: ${violation.nodes.map((node) => node.target.join(' ')).join(', ')}`), scheme).toEqual([]);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth), `${scheme}: no sideways scroll`).toBeLessThanOrEqual(320);
+      }
+    });
+
+    test(`${universityPage.path} links only to places that exist on this site`, async ({ page, request }) => {
+      await page.goto(universityPage.path);
+      const links = await page.locator('main a[href]').evaluateAll((anchors) => anchors.map((anchor) => (anchor as HTMLAnchorElement).href));
+      const ownOrigin = new URL(page.url()).origin;
+      const anchorsByPath = new Map<string, Set<string>>();
+      for (const link of new Set(links)) {
+        const url = new URL(link);
+        expect(url.origin, link).toBe(ownOrigin);
+        if (!anchorsByPath.has(url.pathname)) anchorsByPath.set(url.pathname, new Set());
+        if (url.hash) anchorsByPath.get(url.pathname)?.add(url.hash.slice(1));
+      }
+      for (const [path, anchors] of anchorsByPath) {
+        const response = await request.get(path);
+        expect(response.status(), path).toBe(200);
+        const html = await response.text();
+        for (const anchor of anchors) expect(html.includes(`id="${anchor}"`), `${path}#${anchor}`).toBe(true);
+      }
+    });
+  });
+}
+
+test.describe('the section as a whole', () => {
+  test('is a hidden preview: no main page of the site links to it', { tag: '@site-links' }, async ({ request }) => {
+    for (const { path } of [...ALL_PAGES, { path: '/courses/beyond/' }]) {
+      expect(await (await request.get(path)).text(), path).not.toMatch(/href="[^"]*university\//);
+    }
+  });
+
+  test('the home page reaches every other page of the section', async ({ page }) => {
+    await page.goto(UNIVERSITY_PATH);
+    for (const { path } of UNIVERSITY_PAGES.filter((candidate) => candidate.path !== UNIVERSITY_PATH)) {
+      expect(await page.locator(`main a[href="${path.replace(UNIVERSITY_PATH, '')}"]`).count(), path).toBeGreaterThan(0);
+    }
+  });
+
+  test('on a phone the diagram on the map scrolls inside its own box, and the keyboard can reach it', async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.goto(`${UNIVERSITY_PATH}map.html`);
+    const diagram = page.getByRole('region', { name: 'Diagram: how year 1 feeds year 2' });
+    await diagram.focus();
+    await expect(diagram).toBeFocused();
+    expect(await diagram.evaluate((box) => box.scrollWidth > box.clientWidth)).toBe(true);
+  });
+
+  test('progress is kept in this section\u2019s own store', async ({ page }) => {
+    await page.goto(UNIVERSITY_SUBJECT_PAGES[0].path);
+    const question = page.locator('.q[data-mode="value"]').first();
+    await question.locator('.q-input').fill((await question.getAttribute('data-answers')) ?? '');
+    await question.getByRole('button', { name: 'Check' }).click();
+    await expect(question).toHaveClass(/q-correct/);
+    expect(await page.evaluate(() => Object.keys(localStorage).filter((key) => /-v\d+$/.test(key)))).toEqual(['mc-university-v1']);
+  });
+});
+
+test.describe('the glossary', () => {
+  test('filters by area, finds a word, and has a Top button that works', async ({ page }) => {
+    await page.goto(UNIVERSITY_GLOSSARY_PATH);
+    const visibleEntries = page.locator('.g-entry:visible');
+    const wholeGlossary = await visibleEntries.count();
+    for (const entry of await visibleEntries.all()) await expect(entry.locator('.chip')).toHaveCount(1);
+
+    const topButton = page.locator('button.to-top');
+    await page.evaluate(() => window.scrollTo(0, 6000));
+    await topButton.click();
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(50);
+
+    for (const area of await page.locator('[data-glossary-filter] option').all()) {
+      await page.locator('[data-glossary-filter]').selectOption(await area.getAttribute('value'));
+      expect(await visibleEntries.count(), (await area.textContent()) ?? '').toBeGreaterThan(0);
+    }
+    await page.locator('[data-glossary-filter]').selectOption('uni-everyday');
+    expect(await visibleEntries.count()).toBeLessThan(wholeGlossary);
+    await page.locator('[data-glossary-filter]').selectOption('all');
+    await page.locator('[data-glossary-search]').fill('coding');
+    await expect(page.locator('.g-entry#code')).toBeVisible();
+  });
+
+  test('a search result for a word opens its glossary entry', async ({ request }) => {
+    const index: { u: string }[] = await (await request.get(`${UNIVERSITY_PATH}search-index.json`)).json();
+    expect(index.map((entry) => entry.u)).toContain('glossary.html#trivial');
+  });
+});
