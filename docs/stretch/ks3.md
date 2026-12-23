@@ -2,6 +2,8 @@
 
 Format, tags and rules: [README.md](README.md). Nothing here is built.
 
+Status (23 Dec 2026): built as the "Push it!" sections in the units (all but the scatter graphs idea, which needs an optional section). Where a page and this list differ, the page is right.
+
 ## Summary
 
 All 94 units in [ks3-syllabus.md](../ks3-syllabus.md) are covered. Units already stretch in a consistent way: a **Flip it** section (mostly one-step reverse questions), two **Always, sometimes or never?** statements, a **Challenge** section (often a longer routine problem) and, in "I want to know more", a **puzzle** (often a good open one). "Already pushes" below names what is worth knowing about each unit beyond that shared pattern.

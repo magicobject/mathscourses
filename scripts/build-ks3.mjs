@@ -10,7 +10,7 @@ import { dirname, join } from 'node:path';
 import { NAV } from '../src/pages.config.mjs';
 import { STRANDS, YEARS, ENFORCE_KNOW_MORE, loadUnits, loadGlossary, buildUnitGraph, syllabusOrder, splitIntoTerms } from '../src/book/ks3/load.mjs';
 import { expandInline, addQuestionIds, checkClosedAttributes, renderUnlocks, renderWords, addHeadingIds, renderRoadmap, renderGlossaryPage, extractKey } from './book-lib.mjs';
-import { renderLivePrereqs, addStartButton, keepTogether, writeBookPages, writeSearchIndex } from './book-build-lib.mjs';
+import { renderLivePrereqs, addStartButton, keepTogether, markPushSection, writeBookPages, writeSearchIndex } from './book-build-lib.mjs';
 import { renderKnowMore, checkExtensionCoverage, expandKnowMore } from './know-more-lib.mjs';
 import { TOPICS as GCSE_TOPICS } from '../src/book/topics.mjs';
 import { loadTermFigures, addTermFigureBlock } from './term-figures-lib.mjs';
@@ -143,6 +143,7 @@ function renderUnit(u) {
   // The roadmap: every unit in a year listed in ROADMAP_YEARS must have one (docs/course-lessons.md).
   if (ROADMAP_YEARS.includes(u.year) && !html.includes('{roadmap}')) throw new Error(`ks3 ${u.id}: a Year ${u.year} unit needs {roadmap} after its breadcrumb`);
   html = renderRoadmap(html, `ks3 ${u.id}`, {}, { title: 'The plan for this unit' });
+  html = markPushSection(html, `ks3 ${u.id}`);
   html = addStartButton(html, u.id, { book: BOOK, cls: 'ks3-start', label: 'Start the unit' });
   // The eyebrow names the unit's place in its year; the end of the page offers the hub and the next live unit.
   html = html.replace(/(<span class="eyebrow">[^<]*)(<\/span>)/, (_, start, end) => `${start} &middot; Unit ${u.number} of ${u.yearCount}${end}`);

@@ -119,3 +119,19 @@ export const keepTogether = (html) => html.replace(/\{nb:((?:[^{}]|\{[^}]*\})*)\
   }).join('');
   return `<span class="m${isLong ? ' m-long' : ''}">${inner}</span>`;
 });
+
+/**
+ * "Push it!" (decision, 23 Dec 2026): a topic's optional stretch questions, under one heading after the Challenge.
+ * A page may have one such section; the build marks it as extra, so the wording and look live in one place. (KS2 has its
+ * own wording about stickers, in build-ks2.mjs.)
+ */
+export function markPushSection(html, where) {
+  const headings = html.match(/<h2[^>]*>Push it!<\/h2>/g) ?? [];
+  if (headings.length === 0) return html;
+  const opening = /<section class="ckw">(\s*<div class="wrap narrow">\s*<h2[^>]*>Push it!<\/h2>)/;
+  if (headings.length !== 1 || !opening.test(html)) throw new Error(`${where}: "Push it!" must head one ckw section`);
+  return html.replace(opening, (_, head) => `<section class="ckw push-it" data-push>${head}
+<p class="push-note"><span class="push-badge">Extra</span> ${PUSH_NOTE}</p>`);
+}
+
+const PUSH_NOTE = 'Want to go further? These have a twist: run the idea backwards, find every case, or spot a clever way in. They are optional.';
