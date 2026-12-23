@@ -5,6 +5,7 @@ import { ALL_PAGES, PAGES_FREE_TO_LINK_TO_COURSES } from './support/pages';
 import { BOOK_PAGES, BOOK_TOPICS } from './support/book-pages';
 import { ALEVEL_PAGES } from './support/alevel-pages';
 import { inChunks } from './support/chunks';
+import { servedPath } from '../scripts/served-path.mjs';
 
 const PUBLIC = join(__dirname, '..', 'public');
 const BOOK_CRAWL_PARTS = 8;
@@ -50,7 +51,7 @@ test.describe('the GCSE book is public (decision, 27 Nov 2026)', () => {
       }
     }
     const sitemap = readFileSync(join(PUBLIC, 'sitemap.xml'), 'utf8');
-    for (const loc of ['courses/', 'courses/gcse/', 'courses/gcse/glossary.html']) expect(sitemap, loc).toContain(`<loc>https://mathscourses.uk/${loc}</loc>`);
+    for (const loc of ['courses/', 'courses/gcse/', 'courses/gcse/glossary.html']) expect(sitemap, loc).toContain(`<loc>https://mathscourses.uk/${servedPath(loc)}</loc>`);
     expect(sitemap, 'no answer key in the sitemap').not.toMatch(/key\/|audio-review/);
     expect(readFileSync(join(PUBLIC, 'robots.txt'), 'utf8')).not.toMatch(/Disallow:\s*\/courses/i);
     await page.goto('/courses/gcse/key/fractions.html');

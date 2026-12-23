@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { test, expect } from './support/fixtures';
+import { servedPath } from '../scripts/served-path.mjs';
 
 // The puzzles under /games/ (docs/starters.md, "Puzzles"): magic square, number pyramid, cross-number, missing digits, code cracker, sudoku, reading scales and the logic puzzle. Each runs in the
 // browser, can be checked, hinted and revealed, and asks no other host for anything.
@@ -118,7 +119,7 @@ test('the puzzles are linked from the Games page and listed in the sitemap, and 
   await page.goto('/games/');
   for (const name of PUZZLES.map((puzzle) => puzzle.heading)) await page.getByRole('link', { name }).click().then(() => page.goBack());
   const sitemap = await (await request.get('/sitemap.xml')).text();
-  for (const puzzle of PUZZLES) expect(sitemap).toContain(`/games/${puzzle.id}.html`);
+  for (const puzzle of PUZZLES) expect(sitemap).toContain(`/games/${puzzle.id}</loc>`);
   await page.goto('/games/magic-square.html#medium-9');
   const inputs = await page.locator('.pz-square input').evaluateAll((list) => list.map((input) => (input as HTMLInputElement).value));
   expect(inputs.every((value) => value === '')).toBe(true);
@@ -212,7 +213,7 @@ test('the logic puzzle and reading scales are in the sitemap and linked from the
   const sitemap = await (await request.get('/sitemap.xml')).text();
   await page.goto('/games/');
   for (const [id, name] of [['logic-puzzle', 'Logic puzzle'], ['reading-scales', 'Reading scales puzzle']]) {
-    expect(sitemap).toContain(`/games/${id}.html`);
+    expect(sitemap).toContain(`/games/${id}</loc>`);
     await page.getByRole('link', { name }).click();
     await page.goBack();
   }

@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
 import { ALL_PAGES } from './support/pages';
 import { BEYOND_BOOK_PATH, BEYOND_PAGES, BEYOND_TOPICS, BEYOND_TOPIC_DATA } from './support/beyond-pages';
+import { servedPath } from '../scripts/served-path.mjs';
 
 // The Beyond A-level book (docs/step-tmua-plan.md): the bridge from A-level to the TMUA and STEP. Until its links stage
 // (plan section 8, E5, owner's go-ahead 20 Dec 2026) it is live: the Courses page and the home page link to it, its home page,
@@ -30,7 +31,7 @@ test.describe('the Beyond A-level book is live and linked', () => {
       await expect(page.locator(toBook), `${path} links to the Beyond A-level book`).toHaveCount(0);
     }
     const sitemap = readFileSync(join(PUBLIC, 'sitemap.xml'), 'utf8');
-    for (const bookPage of BEYOND_PAGES) expect(sitemap, `${bookPage.path} is in the sitemap`).toContain(`https://mathscourses.uk${bookPage.path}`);
+    for (const bookPage of BEYOND_PAGES) expect(sitemap, `${bookPage.path} is in the sitemap`).toContain(`<loc>https://mathscourses.uk${servedPath(bookPage.path)}</loc>`);
     expect(sitemap, 'the answer keys are not in the sitemap').not.toContain('/courses/beyond/key/');
   });
 

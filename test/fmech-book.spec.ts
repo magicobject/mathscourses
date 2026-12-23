@@ -6,6 +6,7 @@ import { ALL_PAGES } from './support/pages';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { FMECH_BOOK_PATH, FMECH_PAGES, FMECH_TOPICS, FMECH_TOPIC_DATA } from './support/fmech-pages';
+import { servedPath } from '../scripts/served-path.mjs';
 
 // The Further Mechanics book (docs/further-mechanics-plan.md, section 10). Since the links stage (batch 10) the home page, the Courses
 // page and the A-level Mechanics home page link to it once each (and five A-level Mechanics topic pages carry one "Going further" line),
@@ -53,7 +54,7 @@ test.describe('the Further Mechanics book is public: linked from the home, Cours
     }
     const sitemap = readFileSync(join(PUBLIC, 'sitemap.xml'), 'utf8');
     const listed = [...sitemap.matchAll(/<loc>https:\/\/mathscourses\.uk\/courses\/further-mechanics\/([^<]*)<\/loc>/g)].map((found) => found[1]);
-    const expectedPages = ['', ...FMECH_PAGES.map((p) => p.path.replace(FMECH_BOOK_PATH, '')).filter((name) => name !== '')];
+    const expectedPages = ['', ...FMECH_PAGES.map((p) => servedPath(p.path.replace(FMECH_BOOK_PATH, ''))).filter((name) => name !== '')];
     expect(listed.sort(), 'the home page, boards, glossary and every live topic: no answer key').toEqual(expectedPages.sort());
     expect(sitemap).not.toMatch(/further-mechanics\/key\//);
     expect(readFileSync(join(PUBLIC, 'robots.txt'), 'utf8'), 'robots.txt does not block the book').not.toMatch(/Disallow:\s*\/courses/i);

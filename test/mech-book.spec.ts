@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
 import { ALL_PAGES } from './support/pages';
 import { MECH_BOOK_PATH, MECH_PAGES, MECH_TOPICS, MECH_TOPIC_DATA } from './support/mech-pages';
+import { servedPath } from '../scripts/served-path.mjs';
 
 // The A-level Mechanics book (docs/alevel-mechanics-plan.md). It is linked in (phase 3) the way the Statistics book is: from the Courses page, the
 // home page's course list and the A-level Pure home page, and its home page is in the sitemap. Its pages are indexable like the other books'
@@ -36,7 +37,7 @@ test.describe('the Mechanics book is linked in, is indexable, and its answer key
     }
     const sitemap = readFileSync(join(PUBLIC, 'sitemap.xml'), 'utf8');
     const listed = [...sitemap.matchAll(/<loc>https:\/\/mathscourses\.uk\/courses\/a-level-mechanics\/([^<]*)<\/loc>/g)].map((found) => found[1]);
-    const expectedPages = MECH_PAGES.map((bookPage) => bookPage.path.replace(MECH_BOOK_PATH, ''));
+    const expectedPages = MECH_PAGES.map((bookPage) => servedPath(bookPage.path.replace(MECH_BOOK_PATH, '')));
     expect(listed.sort(), 'the home page, the glossary and every live topic: no answer key').toEqual(expectedPages.sort());
     expect(sitemap, 'no teacher answer key in the sitemap').not.toMatch(/a-level-mechanics\/[^<]*(key|audio-review)/);
     expect(readFileSync(join(PUBLIC, 'robots.txt'), 'utf8'), 'robots.txt does not block the book').not.toMatch(/Disallow:\s*\/courses/i);
