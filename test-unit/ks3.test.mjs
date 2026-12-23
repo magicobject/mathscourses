@@ -149,18 +149,18 @@ const OPTIONAL_LATER_QUESTIONS = {
   'y8-standard-form': [26, 29, 32, 33],
   'y8-transformations': [17, 27],
   'y9-3d-problems': [28],
-  'y9-algebra-proof': [20, 21, 22, 24, 25, 26, 28, 29],
+  'y9-algebra-proof': [20, 21, 22, 24, 25, 26, 28, 29, 30],
   'y9-circle-properties': [6],
-  'y9-combined-events': [20, 22, 23, 25, 27, 28, 29],
-  'y9-factorise': [28],
+  'y9-combined-events': [20, 22, 23, 25, 27, 28, 29, 30],
+  'y9-factorise': [28, 30],
   'y9-investigations': [26],
-  'y9-line-equations': [21, 22, 26, 29, 32, 33],
-  'y9-other-graphs': [28, 29],
-  'y9-percentage-multipliers': [32],
-  'y9-quadratic-graphs': [13, 28, 29, 31],
-  'y9-simultaneous': [28],
-  'y9-surds': [32, 33],
-  'y9-transformations-combined': [17, 22, 25, 27, 29],
+  'y9-line-equations': [21, 22, 26, 29, 32, 33, 34],
+  'y9-other-graphs': [28, 29, 30],
+  'y9-percentage-multipliers': [32, 34],
+  'y9-quadratic-graphs': [13, 28, 29, 31, 34],
+  'y9-simultaneous': [28, 30],
+  'y9-surds': [32, 33, 36],
+  'y9-transformations-combined': [17, 22, 25, 27, 29, 30],
 };
 test('every question that relies on an optional section is marked optional, on the page and aloud, and no other question is', () => {
   for (const u of units.filter((x) => x.status === 'live')) {
@@ -410,7 +410,7 @@ for (const u of live) {
     const text = strip(html);
     assert.doesNotMatch(text, /\b(just|simply|easy|obviously)\b/i);
     assert.doesNotMatch(text, /\b(Pip|Dot|Captain Count)\b/);
-    assert.doesNotMatch(text, /!/, 'exclamation marks');
+    assert.doesNotMatch(text.replace('Push it!', ''), /!/, 'exclamation marks'); // the "Push it!" heading is the one exception (decision, 23 Dec 2026)
     assert.doesNotMatch(text, /\b(awesome|amazing|fantastic|well done|yay|super)\b/i);
   });
 }
