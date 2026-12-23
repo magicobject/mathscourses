@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { SITE_LINKS_TAG, SITE_SPECS, SMOKE_SPEC, sitePlaywrightFilter, testScopeFor } from '../scripts/test-scope.mjs';
+import { SITE_LINKS_TAG, SITE_SPECS, SMOKE_SPEC, sitePlaywrightFilter, testScopeFor, topicScopeFor } from '../scripts/test-scope.mjs';
 
 test('docs and Markdown only: no browser tests', () => {
   assert.deepEqual(testScopeFor(['docs/further-pure-plan.md', 'README.md']), { course: 'docs', unitTests: '', playwrightFilters: 'none' });
@@ -259,4 +259,42 @@ test('every scope that runs browser tests also runs the smoke set, so the other 
     assert.ok(scope.playwrightFilters.includes(SMOKE_SPEC), `${file}: the ${scope.course} scope runs the smoke set`);
   }
   assert.ok(sitePlaywrightFilter.endsWith('|@smoke'), 'the site scope selects the tests tagged @smoke');
+});
+
+test('a change to one topic of a book runs that topic, the tests naming its page and the smoke set, on the laptop', () => {
+  const scope = topicScopeFor(['src/pages/courses/further-pure/vector-product.html', 'test-unit/fixtures/question-ids.json', 'docs/backlog.md']);
+  assert.deepEqual(scope?.topics, ['further-vector-product']);
+  const grep = new RegExp(scope.playwrightFilter.replace('--grep=', ''));
+  assert.match(' further-vector-product.spec.ts:1:1 anything', grep);
+  assert.match('further-book.spec.ts:1:1 /courses/further-pure/vector-product.html has no axe violations', grep);
+  assert.match('smoke.spec.ts:1:1 a page loads @smoke', grep);
+  assert.doesNotMatch(' further-vector-planes.spec.ts:1:1 anything', grep);
+  assert.doesNotMatch('further-book.spec.ts:1:1 /courses/further-pure/vector-planes.html has no axe violations', grep);
+});
+
+test('two topics, from two books, run both', () => {
+  const scope = topicScopeFor(['src/pages/courses/a-level/trig-triangles.html', 'src/book/further/figures/vector-product.mjs']);
+  assert.deepEqual(scope?.topics, ['alevel-trig-triangles', 'further-vector-product']);
+});
+
+test('the whole-book checks and other topic specs that visit the page run too', () => {
+  const grep = new RegExp(topicScopeFor(['src/pages/courses/a-level/vectors-3d.html']).playwrightFilter.replace('--grep=', ''));
+  for (const spec of ['alevel-language', 'alevel-structure', 'alevel-key', 'alevel-proofs']) assert.match(` ${spec}.spec.ts:1:1 anything`, grep, spec);
+  assert.doesNotMatch(' alevel-book.spec.ts:1:1 anything', grep);
+});
+
+test('a figure module that another figure module imports is shared', () => {
+  for (const shared of ['src/book/alevel/figures/vectors-3d.mjs', 'src/book/further/figures/vector-planes.mjs', 'src/book/further/figures/polar-coordinates.mjs']) {
+    assert.equal(topicScopeFor([shared]), null, shared);
+  }
+});
+
+test('anything beyond named topics keeps the wider scope', () => {
+  const topicPage = 'src/pages/courses/further-pure/vector-product.html';
+  for (const other of ['public/css/book.css', 'scripts/book-math.mjs', 'src/book/further/topics.mjs', 'src/book/further/topics/vector-product.mjs', 'src/book/alevel/glossary/sequences.mjs', 'src/book/mech/term-figures/projectiles.mjs', 'src/pages/courses/further-pure/index.html', 'src/pages/courses/further-pure/glossary.html', 'test/further-book.spec.ts', 'src/pages/courses/gcse/index.html']) {
+    assert.equal(topicScopeFor([topicPage, other]), null, other);
+  }
+  assert.equal(topicScopeFor(['test-unit/fixtures/question-ids.json']), null);
+  assert.equal(topicScopeFor(['docs/backlog.md']), null);
+  assert.equal(topicScopeFor([]), null);
 });

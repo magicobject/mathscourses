@@ -58,9 +58,9 @@ const appsWithFolder = SITE_APPS.filter((app) => app.folder !== null);
 export function appOfBuiltPath(builtPath) {
   const owner = appsWithFolder.find((app) => builtPath.startsWith(app.folder));
   if (owner) return owner.id;
-  // The main site: its pages at the top, the Courses page, and the two files that list pages for search engines.
+  // The main site: its pages at the top, the Courses page, and the files that list pages for search engines.
   if (/^[a-z0-9-]+\.html$/.test(builtPath) || builtPath === 'courses/index.html') return 'site';
-  if (builtPath === 'sitemap.xml' || builtPath === 'robots.txt') return 'site';
+  if (builtPath === 'sitemap.xml' || builtPath === 'sitemap-pages.xml' || builtPath === 'robots.txt') return 'site';
   return null;
 }
 

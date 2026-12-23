@@ -33,6 +33,7 @@ import {
 } from './book-lib.mjs';
 import { buildSearchIndex, renderSearchBox } from './book-search-lib.mjs';
 import { loadShell, readBuildId, renderShell } from './page-shell.mjs';
+import { writePagesSitemap } from './pages-sitemap.mjs';
 import { copyPersonalDetailsScreen, copyReplyAddressCheck, writeFeedbackPageList } from './feedback-pages.mjs';
 import { writeTokenedModules } from './module-tokens.mjs';
 import { writeSiteSwitchFiles } from './site-switch.mjs';
@@ -311,3 +312,4 @@ writeTokenedModules(root, readBuildId()); // public/js/built/: the hand-written 
 writeSiteSwitchFiles(root); // public/robots.txt and public/_headers, from the go-live switch in site.config.mjs
 checkBuiltPrivacyPage(root); // fails the build if the site is live and the privacy page still has a placeholder
 console.log(`added the Big Ideas line to ${addBigIdeaLines(root)} course topic pages`); // after every course builder: it edits their built pages
+console.log(`built public/sitemap-pages.xml (${writePagesSitemap(root)} pages)`); // last: it reads every built page

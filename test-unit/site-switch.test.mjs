@@ -19,6 +19,7 @@ test('live: robots.txt allows everything and names the sitemap on the site host'
   assert.match(robots, /Allow: \//);
   assert.doesNotMatch(robots, /Disallow:\s*\/\s*$/m);
   assert.ok(robots.includes(`Sitemap: ${SITE_ORIGIN}/sitemap.xml`));
+  assert.ok(robots.includes(`Sitemap: ${SITE_ORIGIN}/sitemap-pages.xml`));
 });
 
 test('not live: the headers file sends noindex on every path, under the same /* block as the CSP', () => {
