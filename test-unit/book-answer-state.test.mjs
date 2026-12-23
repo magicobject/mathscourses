@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { untouchedView, packView, unpackView, cleanViews } from '../public/js/book-answer-state.mjs';
 
-const QUESTION = { fingerprint: 'k3j9x', optionCount: 4, messageCount: 3, clueCount: 5, markCount: 3 };
+const QUESTION = { fingerprint: 'k3j9x', optionCount: 4, clueCount: 5, markCount: 3 };
 const view = (changes) => ({ ...untouchedView(), ...changes });
 
 test('an untouched question takes no room at all', () => {
@@ -15,7 +15,7 @@ test('every kind of view comes back exactly as it was saved, through JSON', () =
     view({ answer: 'right' }),
     view({ answer: 'right', wrongOptions: [3, 0], clueCount: 2 }),
     view({ answer: 'wrong', wrongOptions: [2] }),
-    view({ answer: 'wrong', message: 0 }),
+    view({ answer: 'wrong' }),
     view({ answer: 'nearly' }),
     view({ clueCount: 5, isSolutionOpen: true }),
     view({ isSolutionOpen: true, tickedMarks: [0, 2] }),
@@ -31,10 +31,17 @@ test('a record is small: the usual ones are under 30 characters', () => {
   assert.ok(JSON.stringify(packView(view({ clueCount: 2 }), QUESTION.fingerprint)).length < 30);
 });
 
-test('a question that has been reworded, or that has lost an option, a message, a clue or a mark, opens fresh', () => {
-  const record = packView(view({ answer: 'wrong', wrongOptions: [3], message: 2, clueCount: 5, tickedMarks: [2] }), QUESTION.fingerprint);
+test('a typed answer is saved as its outcome and nothing else, whatever else is asked for', () => {
+  for (const [answer, code] of [['right', 'r'], ['wrong', 'w'], ['nearly', 'n']]) {
+    assert.deepEqual(packView(view({ answer, message: 2, typed: '42' }), QUESTION.fingerprint), { f: 'k3j9x', a: code });
+  }
+  assert.deepEqual(cleanViews({ 'ratio-1': { f: 'k3j9x', a: 'w', m: 2 } }), { 'ratio-1': { f: 'k3j9x', a: 'w' } });
+});
+
+test('a question that has been reworded, or that has lost an option, a clue or a mark, opens fresh', () => {
+  const record = packView(view({ answer: 'wrong', wrongOptions: [3], clueCount: 5, tickedMarks: [2] }), QUESTION.fingerprint);
   assert.ok(unpackView(record, QUESTION));
-  for (const change of [{ fingerprint: 'other' }, { optionCount: 3 }, { messageCount: 2 }, { clueCount: 4 }, { markCount: 2 }]) {
+  for (const change of [{ fingerprint: 'other' }, { optionCount: 3 }, { clueCount: 4 }, { markCount: 2 }]) {
     assert.equal(unpackView(record, { ...QUESTION, ...change }), null, JSON.stringify(change));
   }
 });

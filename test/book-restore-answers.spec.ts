@@ -9,7 +9,7 @@ const TOPIC_PAGES = [
   { path: '/courses/gcse/ratio.html', store: 'mc-gcse-v1' },
   { path: '/courses/ks2/y6-equations.html', store: 'mc-ks2-v1' },
   { path: '/courses/ks3/y7-coordinates.html', store: 'mc-ks3-v1' },
-  { path: '/courses/a-level/inequalities.html', store: 'mc-alevel-v1' },
+  { path: '/courses/a-level/inequalities.html', store: 'mc-a-level-v1' },
   { path: '/courses/beyond/habit-small-cases.html', store: 'mc-beyond-v1' },
 ];
 const WRONG_ANSWER = '987654321';
@@ -69,7 +69,9 @@ for (const { path, store } of TOPIC_PAGES) {
     await questionById(page, ids.clue).locator('.btn-stuck').click();
     const clueText = await questionById(page, ids.clue).locator('.rungs').textContent();
     const progressText = await page.locator('[data-topic-progress]').textContent();
-    expect(await savedText(page, store)).not.toContain(WRONG_ANSWER);
+    const saved = await savedText(page, store);
+    expect(saved, 'the right store is being read').toContain(ids.wrong);
+    expect(saved).not.toContain(WRONG_ANSWER);
 
     await page.reload();
     const right = questionById(page, ids.right);
@@ -121,6 +123,42 @@ for (const { path, store } of TOPIC_PAGES) {
     await expect(question.locator('.mc-option.is-right')).toHaveAttribute('data-letter', right);
     await expect(question.locator('.mc-option.is-wrong')).toHaveAttribute('data-letter', wrong);
     await expect(question.locator('.solution')).toBeVisible();
+  });
+}
+
+const savedRecord = async (page: Page, store: string, id: string) => JSON.parse(await savedText(page, store)).view[id];
+
+for (const { path, store } of TOPIC_PAGES) {
+  test(`${path} saves the outcome of a typed answer and nothing else: two different wrong answers leave the same record`, async ({ page }) => {
+    // a typed question that has its own message for a common slip, and that slip
+    await page.goto(path);
+    const { id, slip } = await page.evaluate(async () => {
+      const source = new DOMParser().parseFromString(await (await fetch(window.location.href)).text(), 'text/html');
+      for (const question of source.querySelectorAll<HTMLElement>('.q[data-qid][data-answers]:not([data-order]):not([data-mode="matrix"])')) {
+        const slipAnswer = question.querySelector<HTMLElement>('ul.wrong > li[data-if]')?.dataset.if?.split(';')[0].trim();
+        if (slipAnswer) return { id: question.dataset.qid ?? '', slip: slipAnswer };
+      }
+      return { id: '', slip: '' };
+    });
+    expect(slip).not.toBe('');
+    const question = questionById(page, id);
+
+    const records: unknown[] = [];
+    const messages: (string | null)[] = [];
+    for (const wrongAnswer of [slip, WRONG_ANSWER]) {
+      await typeAnswer(question, wrongAnswer);
+      await expect(question.locator('.q-feedback')).toHaveClass(/oops/);
+      messages.push(await question.locator('.q-feedback').textContent());
+      records.push(await savedRecord(page, store, id));
+      await page.reload();
+      await expect(question.locator('.q-feedback.oops')).toHaveText('Your last answer was not right yet. Have another go.');
+    }
+    expect(messages[0], 'the slip has a message of its own').not.toBe(messages[1]);
+    expect(records[0]).toEqual({ f: expect.any(String), a: 'w' });
+    expect(records[1]).toEqual(records[0]);
+
+    await typeRightAnswer(question);
+    expect(await savedRecord(page, store, id)).toEqual({ f: expect.any(String), a: 'r' });
   });
 }
 
@@ -233,6 +271,11 @@ test('/courses/gcse/index.html "Clear my ticks" stays cleared when a topic page 
   expect(Object.keys(saved.view)).toEqual([await idOf(answeredNext)]);
 });
 
+test('/teachers.html tells teachers how to clear a page on a shared device, in the words of the button itself', async ({ page }) => {
+  await page.goto('/teachers.html');
+  await expect(page.locator('body')).toContainText(/Shared devices\..*reload each course page.*Start this page again/);
+});
+
 test(`${GCSE_TOPIC} opens cleanly on a save from before answers were kept, on a damaged one, and on a record of another question`, async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
@@ -288,6 +331,13 @@ test('/courses/further-pure/matrices-arithmetic.html a matrix answer comes back 
   await page.goto('/courses/further-pure/matrices-arithmetic.html');
   const question = questionById(page, await idOf(page.locator('.q[data-mode="matrix"]').first()));
   const entries = ((await question.getAttribute('data-answers')) ?? '').split(';')[0].split(/[|,]/);
+  const id = await idOf(question);
+  for (const wrongEntry of ['91', '92']) {
+    for (const at of entries.keys()) await question.locator('.mx-cell').nth(at).fill(wrongEntry);
+    await question.locator('.q-form .btn-check').click();
+    await expect(question.locator('.q-feedback')).toHaveClass(/oops/);
+    expect(await savedRecord(page, 'mc-further-v1', id)).toEqual({ f: expect.any(String), a: 'w' });
+  }
   for (const [at, entry] of entries.entries()) await question.locator('.mx-cell').nth(at).fill(entry.trim());
   await question.locator('.q-form .btn-check').click();
   await expect(question).toHaveClass(/q-correct/);

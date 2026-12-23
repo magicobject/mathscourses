@@ -365,10 +365,9 @@ export function enhanceQuestion(q, index, { keepsAnswers = false } = {}) {
   let solved = false;
   let openedMarkScheme = () => {}; // a paper's written question: its mark scheme has been opened (set below)
   let resetAnswer = () => {}; // each kind of question (typed, multiple choice, show) clears its own answer: set below
-  // Each kind of question also says how it looks when it was answered before: which wrong options, and the message by its number.
+  // Each kind of question also says how it looks when it was answered before: which options were tried.
   let showWrongOptions = () => {};
   let showRightOption = () => {};
-  let messageOf = () => null;
   let answerView = untouchedView();
 
   function remember(changes) {
@@ -453,7 +452,7 @@ export function enhanceQuestion(q, index, { keepsAnswers = false } = {}) {
     }
     q.querySelector('.btn-check[disabled]')?.removeAttribute('disabled');
     resetAnswer();
-    remember({ answer: null, wrongOptions: [], message: null, isSolutionOpen: false });
+    remember({ answer: null, wrongOptions: [], isSolutionOpen: false });
   });
 
   // Mark scheme with tick boxes: the student ticks each mark they earned. Counted on screen only.
@@ -526,7 +525,7 @@ export function enhanceQuestion(q, index, { keepsAnswers = false } = {}) {
     markDone(qid, wrongCount === 0 && rungsShown === 0);
     setDoneBanner(q);
     restartClues();
-    remember({ answer: 'right', message: null, clueCount: 0 });
+    remember({ answer: 'right', clueCount: 0 });
   }
 
   // Keep Help available after a right answer, and start the hints again from Hint A.
@@ -539,18 +538,17 @@ export function enhanceQuestion(q, index, { keepsAnswers = false } = {}) {
     helpBtn.hidden = isPaperPage; // a paper's worked solution is showing, so its clues have nothing to add
   }
 
-  /** `messageIndex`: which of the page's own messages this is, when it is one of them. */
-  function failure(message, html, messageIndex = null) {
+  function failure(message, html) {
     wrongCount += 1;
-    remember({ answer: 'wrong', message: messageIndex });
+    remember({ answer: 'wrong' });
     q.classList.add('q-tried');
     // An empty message (nothing specific to say) still gets a nudge, so a wrong answer is never met with silence.
     say('q-feedback oops', message || NUDGES[Math.min(wrongCount - 1, NUDGES.length - 1)], html);
   }
 
   // The value is right but the form is not what was asked for: not a mistake, so no cross.
-  function nearly(messageHtml, messageIndex = null) {
-    remember({ answer: 'nearly', message: messageIndex });
+  function nearly(messageHtml) {
+    remember({ answer: 'nearly' });
     q.classList.add('q-tried');
     say('q-feedback nearly', '', messageHtml);
   }
@@ -659,7 +657,6 @@ export function enhanceQuestion(q, index, { keepsAnswers = false } = {}) {
     const wrongs = wrongBox
       ? [...wrongBox.children].map((li) => ({ list: splitList(li.dataset.if), message: li.innerHTML }))
       : [];
-    messageOf = (messageIndex) => wrongs[messageIndex]?.message ?? null;
     const inputId = `ans-${(uid += 1)}`;
     // Number-only answers get the number pad on a phone; the symbol row below gives minus, fraction bar, point and percent.
     const numeric = mode !== 'modarg' && answers.every((a) => /^[0-9.,]+$/.test(a)); // an angle needs minus, pi and the degree sign, which the number pad lacks
@@ -745,28 +742,27 @@ export function enhanceQuestion(q, index, { keepsAnswers = false } = {}) {
         return;
       }
       const specific = wrongs.find((w) => matches(value, w.list, mode, '', modArgSettings ?? {}));
-      const messageIndex = specific ? wrongs.indexOf(specific) : null;
       const rightValue = mode === 'exact' && rightValueWrongForm(value, answers);
       const complexNote = mode === 'complex' ? complexNearly(value, answers) : null; // right value, not written as a + bi
       const matrixNote = mode === 'matrix' ? matrixNearly(value, answers) : null; // every entry has the right value, not all in the form asked for
       const modArgNote = mode === 'modarg' ? modArgNearly(value, answers, options) : null; // right value, but outside the range or not in the standard form
       if (grid) grid.mark(matrixCellStates(value, answers)); // each box: right, nearly or not right
       if (matrixNote) {
-        nearly(specific ? specific.message : matrixNote, messageIndex);
+        nearly(specific ? specific.message : matrixNote);
       } else if (mode === 'matrix' && !specific) {
         failure(matrixNudge(value, answers) ?? 'Not yet. Check each entry, then have another go.');
       } else if (complexNote) {
-        nearly(specific ? specific.message : complexNote, messageIndex);
+        nearly(specific ? specific.message : complexNote);
       } else if (mode === 'complex' && !specific) {
         failure(complexNudge(value, answers) ?? 'Not yet. Write the number as a real part and an i part, like 3 - 2i, then have another go.');
       } else if (modArgNote) {
-        nearly(specific ? specific.message : modArgNote, messageIndex);
+        nearly(specific ? specific.message : modArgNote);
       } else if (mode === 'modarg' && !specific) {
         failure(modArgNudge(value, answers, options) ?? 'Not yet. Check the modulus and the argument, then have another go.');
       } else if (rightValue) {
-        nearly(specific ? specific.message : 'Right value! The question wants it in a different form (for example, fully simplified). One more step.', messageIndex);
+        nearly(specific ? specific.message : 'Right value! The question wants it in a different form (for example, fully simplified). One more step.');
       } else if (specific) {
-        failure(null, specific.message, messageIndex);
+        failure(null, specific.message);
       } else {
         failure(feedbackOrDefault(value, answers, unitContext));
       }
@@ -790,7 +786,7 @@ export function enhanceQuestion(q, index, { keepsAnswers = false } = {}) {
   if (store.done[qid]) q.classList.add('q-was-done');
 
   const saved = keepsAnswers ? unpackView(store.view[qid], {
-    fingerprint, optionCount: optionList?.children.length ?? 0, messageCount: wrongBox?.children.length ?? 0, clueCount: rungs.length, markCount: markSchemeItems.length,
+    fingerprint, optionCount: optionList?.children.length ?? 0, clueCount: rungs.length, markCount: markSchemeItems.length,
   }) : null;
   if (saved) showAsLeft(saved);
   else if (keepsAnswers) delete store.view[qid]; // a record of an older wording of this question is no use to anyone
@@ -813,9 +809,8 @@ export function enhanceQuestion(q, index, { keepsAnswers = false } = {}) {
       wrongCount = view.answer === 'wrong' ? Math.max(1, view.wrongOptions.length) : 0;
       q.classList.add('q-tried');
       feedback.className = `q-feedback ${view.answer === 'wrong' ? 'oops' : 'nearly'}`;
-      const pageMessage = view.message === null ? null : messageOf(view.message);
-      if (pageMessage) feedback.innerHTML = pageMessage; // the page's own words, chosen by number: never text from the saved record
-      else feedback.textContent = optionReason ?? (view.answer === 'wrong' ? 'Your last answer was not right yet. Have another go.' : 'Your last answer was nearly there: the right value, but not in the form the question asks for. Have another go.');
+      // The reason for a wrong option is shown again. A typed answer gets a general message: which one it had is not saved.
+      feedback.textContent = optionReason ?? (view.answer === 'wrong' ? 'Your last answer was not right yet. Have another go.' : 'Your last answer was nearly there: the right value, but not in the form the question asks for. Have another go.');
     }
     for (let clue = 0; clue < view.clueCount; clue += 1) revealRung();
     if (view.tickedMarks.length) showTickedMarks(view.tickedMarks);
