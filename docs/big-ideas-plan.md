@@ -81,3 +81,6 @@ Older readers (16+): "What the triangle inequality leads to" follows the three-s
 "One number, three ways to write it" (11 to 14) joins binary, octal and hex by grouping digits, with bytes and processors; counting with eight fingers and hex colours lead to it. The strand now has 34 pages.
 
 "Euclid: start with a few things, prove the rest" (12 and up, proof) covers axioms, postulates, theorems and proof, the gap in the first proof and the parallel postulate. The strand now has 35 pages.
+
+## Finding pages, wording and five more (23 Dec 2026, owner's request)
+The notes for readers say "adult" and "pupil" (not "grown-up" and "child"). The hub has jump links to each idea, the pages as a grid, the by-age lists folded, and a search box with an age choice (`public/js/big-ideas-finder.mjs`; it only hides cards, nothing is sent). New pages: the one-sided strip, the board with two corners missing, the snowflake with an endless edge, heartbeats in a day and the middle of the magic square. The strand now has 40 pages.
