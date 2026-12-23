@@ -84,3 +84,6 @@ Older readers (16+): "What the triangle inequality leads to" follows the three-s
 
 ## Finding pages, wording and five more (23 Dec 2026, owner's request)
 The notes for readers say "adult" and "pupil" (not "grown-up" and "child"). The hub has jump links to each idea, the pages as a grid, the by-age lists folded, and a search box with an age choice (`public/js/big-ideas-finder.mjs`; it only hides cards, nothing is sent). New pages: the one-sided strip, the board with two corners missing, the snowflake with an endless edge, heartbeats in a day and the middle of the magic square. The strand now has 40 pages.
+
+## Eight more pages (23 Dec 2026, owner's go-ahead)
+Tiling shapes (proof), the race to 21 (pattern), colouring maps (proof), the hundred lockers (pattern), the number trap (pattern), dividing by zero (generalisation), halve or treble, the open Collatz question (infinity), and sizes of infinity (infinity). Most have a question that runs the idea backwards. The strand now has 48 pages.
