@@ -8,6 +8,7 @@ import { matches, rightValueWrongForm, splitList, diagnose, feedbackOrDefault, d
 import { createMatrixGrid } from './book-matrix-grid.mjs';
 import { mathOptionName, mixedOptionName } from './book-option-name.mjs';
 import { review, isDue, sanitize } from './book-queue.mjs';
+import { untouchedView, packView, unpackView, cleanViews } from './book-answer-state.mjs';
 import { rankVoice, bestVoice, voiceLabel } from './book-voice.mjs';
 import { splitSentences } from './book-speech.mjs';
 import { unitText, playClip, stopClip } from './book-audio.mjs';
@@ -34,14 +35,21 @@ const NUDGES = [
 
 // ---------- saved progress ----------
 
+const emptyStore = () => ({ done: {}, ticks: {}, days: [], rq: {}, diag: [], marks: {}, view: {} });
+
+/** The progress saved on this device, or null when it cannot be read. */
 function load() {
+  try { return parseStore(window.localStorage.getItem(STORE_KEY)); } catch { return null; /* storage unavailable */ }
+}
+
+/** Saved progress from its text, or null when the text is damaged. */
+function parseStore(raw) {
   try {
-    const raw = window.localStorage.getItem(STORE_KEY);
     const data = raw ? JSON.parse(raw) : null;
     const plain = (o) => (o && typeof o === 'object' && !Array.isArray(o) ? o : {});
-    if (data && typeof data === 'object') return { done: plain(data.done), ticks: plain(data.ticks), days: Array.isArray(data.days) ? data.days : [], rq: sanitize(data.rq), diag: Array.isArray(data.diag) ? data.diag.filter((r) => r && Number.isFinite(r.score) && Number.isFinite(r.total) && r.total > 0).slice(-20) : [], marks: cleanMarks(data.marks) };
-  } catch { /* storage unavailable: carry on without saving */ }
-  return { done: {}, ticks: {}, days: [], rq: {}, diag: [], marks: {} };
+    if (data && typeof data === 'object') return { done: plain(data.done), ticks: plain(data.ticks), days: Array.isArray(data.days) ? data.days : [], rq: sanitize(data.rq), diag: Array.isArray(data.diag) ? data.diag.filter((r) => r && Number.isFinite(r.score) && Number.isFinite(r.total) && r.total > 0).slice(-20) : [], marks: cleanMarks(data.marks), view: cleanViews(data.view) };
+    return emptyStore();
+  } catch { return null; }
 }
 
 // Marks you gave yourself on mark schemes: { questionId: [earned, available] }. Plain numbers only.
@@ -54,11 +62,43 @@ function cleanMarks(raw) {
   return out;
 }
 
-let store = load();
+let store = load() ?? emptyStore();
+let unsavedChanges = []; // changes the browser refused to save (its storage was full, say): tried again with the next one
 
-function save() {
-  try { window.localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch { /* ignore */ }
+/**
+ * Change the saved progress. It is read again first, so only this page's change is made to it: another tab may have saved an
+ * answer, or cleared everything, since this page opened. So `applyTo` must work from the progress it is given, and change
+ * only what the student has done, never copy in what this page was showing.
+ */
+function saveChange(applyTo) {
+  const saved = load();
+  if (saved) {
+    store = saved;
+    for (const applyUnsaved of unsavedChanges) applyUnsaved(store);
+  }
+  applyTo(store);
+  try {
+    window.localStorage.setItem(STORE_KEY, JSON.stringify(store));
+    unsavedChanges = [];
+  } catch { unsavedChanges.push(applyTo); }
 }
+
+// Answers cleared in another tab stay cleared: changes this page could not save before that are dropped, not tried again.
+window.addEventListener('storage', (event) => {
+  if (event.key !== STORE_KEY && event.key !== null) return;
+  const before = parseStore(event.oldValue) ?? emptyStore();
+  const after = parseStore(event.newValue) ?? emptyStore();
+  const isCleared = ['done', 'view'].some((part) => Object.keys(before[part]).some((qid) => !(qid in after[part])));
+  if (isCleared) unsavedChanges = [];
+});
+
+// The pages that show each question as it was left (book-answer-state.mjs): the ones whose questions are always the same, in
+// the same order. Not "Give me five" or the timed sets (they draw questions at random, to be tried fresh), and not KS1, whose
+// stars and own answer types (ks1-answers.mjs) start again on every visit.
+const KEEPS_ANSWERS = document.querySelector('main.book:not(.ks1)')?.matches('[data-book-page="topic"], [data-book-page="mixed"], [data-book-page="paper"]') ?? false;
+
+/** How to scroll to something: gliding there, or at once for a reader who has asked their device for less movement. */
+const scrollBehaviour = () => (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
 
 // ---------- helpers ----------
 
@@ -123,6 +163,13 @@ function keysForAnswers(answers, questionText) {
 // KS2: how many right answers on this page took each route (book-praise.mjs), so the praise does not repeat itself.
 const praiseTurns = new Map();
 const hashOf = (text) => [...text].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
+
+/** A short code for a question's words and its answer key, so an answer saved for an older version of it is not shown (book-answer-state.mjs). */
+function fingerprintOf(q) {
+  const rightOption = [...q.querySelectorAll(':scope > ul.options > li')].findIndex((li) => li.hasAttribute('data-correct'));
+  return hashOf(`${q.textContent.replace(/\s+/g, ' ')}|${q.dataset.answers ?? ''}|${rightOption}`).toString(36);
+}
+
 let uid = 0;
 
 function pageKey() {
@@ -136,18 +183,11 @@ function today() {
 }
 
 function markDone(qid, clean = false) {
-  let changed = false;
-  store.rq[qid] = review(store.rq[qid], clean, today());
-  changed = true;
-  if (!store.done[qid]) {
-    store.done[qid] = 1;
-    changed = true;
-  }
-  if (!store.days.includes(today())) {
-    store.days.push(today());
-    changed = true;
-  }
-  if (changed) save();
+  saveChange((progress) => {
+    progress.rq[qid] = review(progress.rq[qid], clean, today());
+    progress.done[qid] = 1;
+    if (!progress.days.includes(today())) progress.days.push(today());
+  });
   updateProgress();
 }
 
@@ -294,7 +334,8 @@ function writeItDownBox() {
 
 // ---------- questions ----------
 
-export function enhanceQuestion(q, index) {
+/** `keepsAnswers`: show the question as it was left on this device, and remember how it is left this time. */
+export function enhanceQuestion(q, index, { keepsAnswers = false } = {}) {
   // Reviewer mode (?review=1): leave the question as plain markup so every hint and answer shows.
   if (REVIEW) {
     annotateForReview(q);
@@ -302,6 +343,7 @@ export function enhanceQuestion(q, index) {
   }
   const qid = q.dataset.qid ?? `${pageKey()}-${index + 1}`;
   q.dataset.qid = qid;
+  const fingerprint = fingerprintOf(q); // taken before anything is added to the question
   q.classList.add('q-live');
   q.setAttribute('role', 'group');
   const qtextNode = q.querySelector(':scope > .qtext');
@@ -345,6 +387,25 @@ export function enhanceQuestion(q, index) {
   let solved = false;
   let openedMarkScheme = () => {}; // a paper's written question: its mark scheme has been opened (set below)
   let resetAnswer = () => {}; // each kind of question (typed, multiple choice, show) clears its own answer: set below
+  // Each kind of question also says how it looks when it was answered before: which options were tried.
+  let showWrongOptions = () => {};
+  let showRightOption = () => {};
+
+  /** How this question was left, as saved: null when there is no record, or it is for an older wording. */
+  const savedView = (progress) => unpackView(progress.view[qid], {
+    fingerprint, optionCount: optionList?.children.length ?? 0, clueCount: rungs.length, markCount: markSchemeItems.length,
+  });
+
+  /** Save what the student has now done. `changesTo` is given the question as it is saved, which another tab may have changed or cleared. */
+  function remember(changesTo) {
+    if (!keepsAnswers) return;
+    saveChange((progress) => {
+      const left = savedView(progress) ?? untouchedView();
+      const record = packView({ ...left, ...changesTo(left) }, fingerprint);
+      if (record) progress.view[qid] = record;
+      else delete progress.view[qid];
+    });
+  }
 
   const help = el('div', { class: 'q-help' });
   const hintList = el('ol', { class: 'rungs', 'aria-live': 'polite' });
@@ -388,6 +449,7 @@ export function enhanceQuestion(q, index) {
   helpBtn.addEventListener('click', () => {
     if (helpBtn.dataset.final) {
       showSolution();
+      remember(() => ({ isSolutionOpen: true }));
       helpBtn.disabled = true;
       openedMarkScheme();
       if (solution) {
@@ -397,6 +459,8 @@ export function enhanceQuestion(q, index) {
       return;
     }
     revealRung();
+    const opened = rungsShown;
+    remember((left) => ({ clueCount: Math.max(left.clueCount, opened) }));
   });
 
   // "I'm ready to try again" (Clue C): the answer box is emptied and editable again (after a right answer it was read-only),
@@ -404,7 +468,7 @@ export function enhanceQuestion(q, index) {
   // the student can read them while having another go. Progress already earned is kept: a question marked done stays done.
   q.addEventListener('q-reset', () => {
     solved = false;
-    q.classList.remove('q-correct');
+    q.classList.remove('q-correct', 'q-restored');
     solution?.classList.remove('open');
     feedback.className = 'q-feedback';
     feedback.replaceChildren();
@@ -416,11 +480,14 @@ export function enhanceQuestion(q, index) {
     }
     q.querySelector('.btn-check[disabled]')?.removeAttribute('disabled');
     resetAnswer();
+    remember(() => ({ answer: null, wrongOptions: [], isSolutionOpen: false }));
   });
 
   // Mark scheme with tick boxes: the student ticks each mark they earned. Counted on screen only.
+  const markSchemeItems = [...(solution?.querySelectorAll('ul.markscheme > li') ?? [])];
+  let showTickedMarks = () => {}; // set by addSelfMarking when there is a mark scheme
   function addSelfMarking() {
-    const items = [...(solution?.querySelectorAll('ul.markscheme > li') ?? [])];
+    const items = markSchemeItems;
     if (items.length === 0) return;
     const total = el('p', { class: 'mark-total', role: 'status', 'aria-live': 'polite', text: `Tick each mark you earned. Marks: 0 of ${items.length}.` });
     const boxes = items.map((li, i) => {
@@ -428,18 +495,32 @@ export function enhanceQuestion(q, index) {
       li.prepend(box, ' ');
       return box;
     });
-    const update = () => {
+    const showTotal = () => {
       const n = boxes.filter((x) => x.checked).length;
-      store.marks[qid] = [n, items.length];
-      save();
       total.textContent = `Marks: ${n} of ${items.length}.${n === items.length ? ' Full marks!' : n >= items.length - 1 ? ' So close: look at the mark you missed.' : ''}`;
-      if (n === items.length && !solved) {
-        solved = true;
-        q.classList.add('q-correct');
+      return n;
+    };
+    let savedTicks = []; // the marks this page has saved, for a page that does not keep its answers
+    const update = (i) => {
+      const isTicked = boxes[i].checked;
+      const isFullMarks = showTotal() === items.length;
+      const withThisTick = (ticked) => [...ticked.filter((mark) => mark !== i), ...(isTicked ? [i] : [])].sort((a, b) => a - b);
+      remember((left) => ({ tickedMarks: withThisTick(left.tickedMarks) }));
+      saveChange((progress) => {
+        if (keepsAnswers) savedTicks = savedView(progress)?.tickedMarks ?? [];
+        else savedTicks = withThisTick(progress.marks[qid] ? savedTicks : []);
+        progress.marks[qid] = [savedTicks.length, items.length];
+      });
+      if (isFullMarks && savedTicks.length === items.length && !solved) {
+        showAsSolved();
         markDone(qid, wrongCount === 0 && rungsShown === 0);
       }
     };
-    boxes.forEach((x) => x.addEventListener('change', update));
+    boxes.forEach((box, i) => box.addEventListener('change', () => update(i)));
+    showTickedMarks = (ticked, isSolutionOpen) => {
+      for (const i of ticked) boxes[i].checked = true;
+      if (showTotal() === items.length && isSolutionOpen) showAsSolved();
+    };
     solution.append(total);
   }
 
@@ -464,9 +545,13 @@ export function enhanceQuestion(q, index) {
     return ks2Praise(attempt, turn, hashOf(pageKey()));
   }
 
-  function success() {
+  function showAsSolved() {
     solved = true;
     q.classList.add('q-correct');
+  }
+
+  function success() {
+    showAsSolved();
     q.dispatchEvent(new CustomEvent('mc-solved', { bubbles: true }));
     const isKs2 = Boolean(q.closest('main.ks2, main.ks3')); // the small books: shorter success message, Check switched off
     say('q-feedback ok', q.closest('main.ks3') ? 'Right. Here is why:' : isKs2Mission ? `${nextKs2Praise()} Here is why:` : `${CHEERS[hashOf(qid) % CHEERS.length]} The worked solution is below.`);
@@ -474,7 +559,12 @@ export function enhanceQuestion(q, index) {
     showSolution();
     markDone(qid, wrongCount === 0 && rungsShown === 0);
     setDoneBanner(q);
-    // Keep Help available after a right answer, and start the hints again from Hint A.
+    restartClues();
+    remember(() => ({ answer: 'right', clueCount: 0 }));
+  }
+
+  // Keep Help available after a right answer, and start the hints again from Hint A.
+  function restartClues() {
     hintList.replaceChildren();
     rungsShown = 0;
     delete helpBtn.dataset.final;
@@ -485,6 +575,7 @@ export function enhanceQuestion(q, index) {
 
   function failure(message, html) {
     wrongCount += 1;
+    remember(() => ({ answer: 'wrong' }));
     q.classList.add('q-tried');
     // An empty message (nothing specific to say) still gets a nudge, so a wrong answer is never met with silence.
     say('q-feedback oops', message || NUDGES[Math.min(wrongCount - 1, NUDGES.length - 1)], html);
@@ -492,6 +583,7 @@ export function enhanceQuestion(q, index) {
 
   // The value is right but the form is not what was asked for: not a mistake, so no cross.
   function nearly(messageHtml) {
+    remember(() => ({ answer: 'nearly' }));
     q.classList.add('q-tried');
     say('q-feedback nearly', '', messageHtml);
   }
@@ -500,6 +592,18 @@ export function enhanceQuestion(q, index) {
     const source = [...optionList.children];
     const items = q.hasAttribute('data-fixed-order') ? [...source] : shuffle([...source]); // Always / Sometimes / Never keeps its order
     const group = el('div', { class: 'mc', role: 'group', 'aria-label': `Choose one answer for question ${index + 1}` });
+    const buttonAt = []; // the buttons in the written order
+    const markRight = (btn) => {
+      btn.classList.add('is-right');
+      group.querySelectorAll('.mc-option').forEach((o) => o.setAttribute('aria-disabled', 'true'));
+    };
+    const markWrong = (btn) => {
+      btn.classList.add('is-wrong');
+      btn.setAttribute('aria-disabled', 'true');
+      btn.append(el('span', { class: 'sr-only', text: ' (incorrect)' }));
+      // A button with an aria-label ignores its content, so the label has to say it too.
+      if (btn.hasAttribute('aria-label')) btn.setAttribute('aria-label', `${btn.getAttribute('aria-label')} (incorrect)`);
+    };
     for (const li of items) {
       const correct = li.hasAttribute('data-correct');
       const why = li.dataset.why;
@@ -519,20 +623,19 @@ export function enhanceQuestion(q, index) {
       }
       // On screen the options are shuffled; a printed worksheet lists them in the written order, lettered A, B, C, D.
       const at = source.indexOf(li);
+      buttonAt[at] = btn;
       btn.dataset.letter = String.fromCharCode(65 + at);
       btn.style.setProperty('--src', String(at));
       btn.addEventListener('click', () => {
         if (solved) return;
         if (correct) {
-          btn.classList.add('is-right');
+          markRight(btn);
           success();
-          group.querySelectorAll('.mc-option').forEach((o) => o.setAttribute('aria-disabled', 'true'));
         } else {
-          btn.classList.add('is-wrong');
-          btn.setAttribute('aria-disabled', 'true');
-          btn.append(el('span', { class: 'sr-only', text: ' (incorrect)' }));
-          // A button with an aria-label ignores its content, so the label has to say it too.
-          if (btn.hasAttribute('aria-label')) btn.setAttribute('aria-label', `${btn.getAttribute('aria-label')} (incorrect)`);
+          if (!btn.classList.contains('is-wrong')) {
+            markWrong(btn);
+            remember((left) => ({ wrongOptions: [...left.wrongOptions.filter((option) => option !== at), at] }));
+          }
           failure(why ?? NUDGES[Math.min(wrongCount, NUDGES.length - 1)]);
         }
       });
@@ -540,6 +643,11 @@ export function enhanceQuestion(q, index) {
     }
     optionList.after(group);
     group.after(feedback);
+    showWrongOptions = (wrongOptions) => {
+      for (const at of wrongOptions) markWrong(buttonAt[at]);
+      return source[wrongOptions.at(-1)]?.dataset.why ?? null;
+    };
+    showRightOption = () => markRight(buttonAt[source.findIndex((li) => li.hasAttribute('data-correct'))]);
     resetAnswer = () => {
       for (const option of group.querySelectorAll('.mc-option')) {
         option.classList.remove('is-right', 'is-wrong');
@@ -554,6 +662,7 @@ export function enhanceQuestion(q, index) {
     const reveal = el('button', { type: 'button', class: 'btn-check', text: 'I have written my answer: show me the mark scheme' });
     reveal.addEventListener('click', (event) => {
       showSolution();
+      remember(() => ({ isSolutionOpen: true }));
       reveal.disabled = true;
       if (isPaperPage) helpBtn.hidden = true; // the clues already opened stay
       openedMarkScheme();
@@ -631,7 +740,7 @@ export function enhanceQuestion(q, index) {
     input.addEventListener('focus', () => {
       if (isRestoringFocusAfterCalculator || !window.matchMedia('(max-width: 640px)').matches) return;
       // Not once the calculator sheet is open: centring the box would slide it back under the sheet.
-      setTimeout(() => { if (!isCalculatorSheetOpen()) input.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 250);
+      setTimeout(() => { if (!isCalculatorSheetOpen()) input.scrollIntoView({ block: 'center', behavior: scrollBehaviour() }); }, 250);
     });
     const label = el('label', { class: 'sr-only', for: inputId, text: `Your answer to question ${index + 1}` });
     const check = el('button', { type: 'submit', class: 'btn-check', text: 'Check' });
@@ -710,6 +819,55 @@ export function enhanceQuestion(q, index) {
   optionList?.remove();
 
   if (store.done[qid]) q.classList.add('q-was-done');
+
+  const saved = keepsAnswers ? savedView(store) : null;
+  if (saved) showAsLeft(saved);
+  else if (keepsAnswers) delete store.view[qid]; // a record of an older wording of this question is no use to anyone
+
+  // Show the question as it was left on this device. All at once and in silence: no focus, no scrolling, no event for the
+  // stickers and sounds to hear, and the messages are in place before a screen reader first meets them.
+  function showAsLeft(view) {
+    if (view.isSolutionOpen || view.answer === 'right') showSolution();
+    const optionReason = showWrongOptions(view.wrongOptions);
+    if (view.answer === 'right') {
+      showAsSolved();
+      q.classList.add('q-restored'); // hides the empty answer box (what was typed is never saved) and stills the tick
+      showRightOption();
+      restartClues();
+      feedback.className = 'q-feedback ok';
+      feedback.textContent = `You got this one right. ${q.closest('main.ks2, main.ks3') ? 'Here is why:' : 'The worked solution is below.'}`;
+      setDoneBanner(q);
+    } else if (view.answer) {
+      wrongCount = view.answer === 'wrong' ? Math.max(1, view.wrongOptions.length) : 0;
+      q.classList.add('q-tried');
+      feedback.className = `q-feedback ${view.answer === 'wrong' ? 'oops' : 'nearly'}`;
+      // The reason for a wrong option is shown again. A typed answer gets a general message: which one it had is not saved.
+      feedback.textContent = optionReason ?? (view.answer === 'wrong' ? 'Your last answer was not right yet. Have another go.' : 'Your last answer was nearly there: the right value, but not in the form the question asks for. Have another go.');
+    }
+    for (let clue = 0; clue < view.clueCount; clue += 1) revealRung();
+    if (view.tickedMarks.length) showTickedMarks(view.tickedMarks, view.isSolutionOpen);
+    if (view.isSolutionOpen && helpBtn.dataset.final) helpBtn.disabled = true;
+    if (view.isSolutionOpen && q.dataset.type === 'show') {
+      q.querySelector(':scope > .btn-check')?.setAttribute('disabled', '');
+      if (isPaperPage) helpBtn.hidden = true;
+    }
+  }
+}
+
+// A page showing answers from an earlier visit offers a fresh start, so it can be practised again. Only what the page shows is
+// cleared: finished questions, marks and review dates are kept.
+function offerFreshStart() {
+  if (!KEEPS_ANSWERS) return;
+  const questionIds = [...document.querySelectorAll('.q[data-qid]')].map((q) => q.dataset.qid);
+  const line = document.querySelector('[data-topic-progress]');
+  if (!line || !questionIds.some((qid) => store.view[qid])) return;
+  const button = el('button', { type: 'button', class: 'fast-toggle', text: 'Start this page again' });
+  button.addEventListener('click', () => {
+    if (!window.confirm('Clear the answers, clues and mark ticks shown on this page? The questions you have finished still count.')) return;
+    saveChange((progress) => { for (const qid of questionIds) delete progress.view[qid]; });
+    window.location.reload();
+  });
+  line.after(el('p', { class: 'fresh-start' }, button));
 }
 
 // ---------- progress ----------
@@ -782,12 +940,15 @@ function enhanceChecklists() {
   for (const list of document.querySelectorAll('[data-checklist]')) {
     const id = list.dataset.checklist;
     const saved = store.ticks[id] ?? [];
-    [...list.querySelectorAll('input[type="checkbox"]')].forEach((box, i) => {
+    const boxes = [...list.querySelectorAll('input[type="checkbox"]')];
+    boxes.forEach((box, i) => {
       box.checked = Boolean(saved[i]);
       box.addEventListener('change', () => {
-        const state = [...list.querySelectorAll('input[type="checkbox"]')].map((b) => b.checked);
-        store.ticks[id] = state;
-        save();
+        const isTicked = box.checked;
+        saveChange((progress) => {
+          const before = Array.isArray(progress.ticks[id]) ? progress.ticks[id] : [];
+          progress.ticks[id] = boxes.map((_, at) => (at === i ? isTicked : Boolean(before[at])));
+        });
       });
     });
   }
@@ -1183,8 +1344,7 @@ function addTopButton() {
   top.append(el('span', { class: 'to-top-word', text: 'Top ' }), document.createTextNode('\u2191')); // a phone shows the arrow alone (CSS)
   top.hidden = true;
   top.addEventListener('click', () => {
-    const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+    window.scrollTo({ top: 0, behavior: scrollBehaviour() });
     document.querySelector('main')?.focus({ preventScroll: true });
   });
   document.body.append(top);
@@ -1320,9 +1480,8 @@ function addFastRoute(main, after) {
     // Skipping the basics lands you on the exam-style questions, so the page does not just go quiet under your feet.
     const exam = find(/^Exam style/i);
     if (on && exam) {
-      const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       exam.setAttribute('tabindex', '-1');
-      exam.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
+      exam.scrollIntoView({ block: 'start', behavior: scrollBehaviour() });
       exam.focus({ preventScroll: true });
     }
   });
@@ -1627,9 +1786,9 @@ function startDiagnostic() {
       if (!ok) wrong.push({ topic: d.dataset.topic, title: d.dataset.title, layer: Number(d.dataset.layer) });
     });
     const score = items.length - wrong.length;
-    store.diag.push({ date: today(), score, total: items.length, wrong: wrong.map((w) => w.topic) });
-    store.diag = store.diag.slice(-20);
-    save();
+    saveChange((progress) => {
+      progress.diag = [...progress.diag, { date: today(), score, total: items.length, wrong: wrong.map((w) => w.topic) }].slice(-20);
+    });
     try { window.sessionStorage.removeItem(DRAFT_KEY); } catch { /* ignore */ }
     results.replaceChildren();
     results.append(el('h2', { text: score === items.length ? 'Your foundations look secure' : 'Where to start' }));
@@ -1669,7 +1828,7 @@ function startDiagnostic() {
     box.value = summary;
     results.append(el('p', { class: 'muted', text: 'To show your teacher, copy this line:' }), box);
     showHistory();
-    results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    results.scrollIntoView({ behavior: scrollBehaviour(), block: 'start' });
   });
 }
 
@@ -1951,7 +2110,8 @@ function start() {
   initReadingTools();
   // A Beyond A-level practice paper in exam conditions (data-paper-kind="open") marks its own questions, all at once,
   // when the student presses "Check my paper" (public/js/beyond-paper.mjs), so they are left alone here.
-  document.querySelectorAll('.q').forEach((q, index) => { if (REVIEW || !q.closest('[data-paper-kind="open"]')) enhanceQuestion(q, index); });
+  document.querySelectorAll('.q').forEach((q, index) => { if (REVIEW || !q.closest('[data-paper-kind="open"]')) enhanceQuestion(q, index, { keepsAnswers: KEEPS_ANSWERS }); });
+  offerFreshStart();
   if (!REVIEW) document.querySelectorAll('.worked.faded').forEach(enhanceFaded);
   addListenButtons();
   startPractice().catch((e) => console.error('practice failed', e));
@@ -1968,8 +2128,7 @@ function start() {
   updateProgress();
   document.querySelector('[data-reset-progress]')?.addEventListener('click', () => {
     if (window.confirm('Clear all your saved ticks, answers and notes on this device?')) {
-      store = { done: {}, ticks: {}, days: [], rq: {}, diag: [], marks: {} };
-      save();
+      saveChange((progress) => Object.assign(progress, emptyStore()));
       try { window.localStorage.removeItem(READ_KEY); } catch { /* storage may be unavailable */ }
       try { clearNotesStore(window.localStorage, BOOK_ID); } catch { /* storage may be unavailable */ }
       window.location.reload();

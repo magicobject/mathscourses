@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { openFresh, reloadFresh } from './support/reload-fresh';
 
 // The Further Pure "Loci and regions" page in a real browser: a centre, a start, an angle and a gradient are marked as the page
 // promises, the author's own messages show for the common slips (the sign of the centre, the angle in the wrong quadrant, the
@@ -56,7 +57,7 @@ test.describe('the loci page marks answers as it promises', () => {
     for (const typed of ['2sqrt(5)', 'sqrt(20)']) {
       await answer(page, q, typed);
       await expect(q, typed).toHaveClass(/q-correct/);
-      await page.reload();
+      await reloadFresh(page);
     }
   });
 
@@ -192,7 +193,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     test.setTimeout(150_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       const q = page.locator(ANGLE_QUESTION).first();
       await answer(page, q, '5pi/4');
       await q.getByRole('button', { name: /clue/i }).first().click();
@@ -207,7 +208,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     test.setTimeout(150_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       const q = page.locator('.q[data-type="mc"]', { hasText: 'Ben says' });
       await q.getByRole('button', { name: /The locus is not a circle/ }).click();
       const proof = page.locator('.exam-section .q[data-type="show"]').first();

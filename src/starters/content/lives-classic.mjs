@@ -1061,7 +1061,7 @@ export const STARTERS = [
     level: 'ks3',
     story: [
       'Kurt G&ouml;del was born in 1906 in Brno, now in the Czech Republic, which was then part of Austria-Hungary. He studied in Vienna, where he joined a group of thinkers who loved logic. In 1931, aged 25, he published two theorems that astonished mathematicians.',
-      'Many people hoped maths could be built on a complete list of rules from which every true statement could be proved. G&ouml;del showed this is impossible. In any set of rules that is powerful enough to include ordinary arithmetic, and that does not contradict itself, there are statements that are true but cannot be proved from the rules.',
+      'Many people hoped maths could be built on a complete list of rules from which every true statement could be proved. G&ouml;del showed that this cannot be done, even for ordinary whole-number arithmetic with adding and multiplying. Take any set of rules for it that a computer could list and that never contradicts itself. Some true statement about whole numbers cannot be proved from those rules.',
       'His method was a clever trick: give every symbol a number, then give every sentence its own number, so that statements about maths become statements about numbers. These are called G&ouml;del numbers. He left Austria in 1940 and lived in Princeton, USA, where he became friends with Albert Einstein. They often walked home together.',
     ],
     task: {
@@ -1078,12 +1078,13 @@ export const STARTERS = [
       credit: 'Unknown photographer, about 1925, via Wikimedia Commons (File:1925 kurt gödel.png), public domain',
       licence: 'public domain',
     },
-    discuss: 'G&ouml;del proved that some true statements cannot be proved. Does that mean we can never be sure of anything in maths? What does &ldquo;true&rdquo; mean here?',
+    discuss: 'G&ouml;del showed that any such set of rules leaves some true statements unproved. Does that mean we can never be sure of anything in maths? What does &ldquo;true&rdquo; mean here?',
     notes: 'G&ouml;del used exactly this idea: powers of successive primes. His real code covered symbols for arithmetic, and his clever step was to make a statement that says &ldquo;this statement cannot be proved&rdquo;.',
     sources: [
       'MacTutor History of Mathematics archive, University of St Andrews: Kurt G&ouml;del biography',
       'John Dawson, Logical Dilemmas: The Life and Work of Kurt G&ouml;del, A K Peters, 1997',
       'Ernest Nagel and James Newman, G&ouml;del&rsquo;s Proof, New York University Press, 1958',
+      'Stanford Encyclopedia of Philosophy: G&ouml;del&rsquo;s Incompleteness Theorems',
     ],
   },
   {

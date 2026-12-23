@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Locator, Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { openFresh, reloadFresh } from './support/reload-fresh';
 
 // The Further Pure "The scalar product" page in a real browser: typed numbers, fractions, lists of values and columns of numbers
 // are marked as the page promises, the author's own messages show for the common slips (the acute angle for an obtuse one, a
@@ -94,7 +95,7 @@ test.describe('the Scalar product page marks answers as it promises', () => {
     for (const typedAnswer of ['-5, 5', '5 or -5']) {
       await typeAndCheck(q, typedAnswer);
       await expect(q, typedAnswer).toHaveClass(/q-correct/);
-      await page.reload();
+      await reloadFresh(page);
     }
   });
 
@@ -238,7 +239,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     test.setTimeout(240_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       const q = page.locator(TWO_VALUES).first();
       await typeAndCheck(q, '25');
       await q.getByRole('button', { name: /clue/i }).first().click();
@@ -253,7 +254,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     test.setTimeout(240_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       const q = page.locator(COLUMN_OF_THREE).first();
       await fillAndCheck(q, [['4'], ['-3'], ['0']]);
       expect(await violations(page), `${scheme}: wrong column answer`).toEqual([]);
@@ -267,7 +268,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     test.setTimeout(240_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       const q = page.locator('.q[data-type="mc"]', { hasText: 'Dev says' });
       await q.getByRole('button', { name: /He is right/ }).click();
       const written = page.locator('.exam-section .q[data-type="show"]').first();

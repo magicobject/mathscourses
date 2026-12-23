@@ -272,6 +272,8 @@ Each stage is its own PR or few, and is useful on its own.
 
 **E1 is built (23 Dec 2026).** The list is `src/site/connections.mjs`; `scripts/build-course-connections.mjs` puts each entry above the plan on its topic page and links its story back. To add a topic, add an entry: the question must not repeat one on the topic page or in the story, and someone other than the author checks it. The box is headed with the interest ("Like electronics?") and the guess comes first. Still to try with children.
 
+**E3 is built (23 Dec 2026)** at `/big-ideas/what-do-you-like.html`, linked from the Big Ideas hub. Its doors and hooks are one list, `src/pages/big-ideas/doors.mjs`: eight interests with three guesses each, every guess leading to a KS3 topic and, where there is one, a story. To add a hook, add an entry; the question must not repeat one on its topic page or in its story, and someone other than the author checks it. The two-way story links of E2 cover the ten pilot topics; the door page's story links go one way. Still to try with children.
+
 | Stage | What | Done when |
 | --- | --- | --- |
 | E1 Pilot | `connections.mjs`, the build check, "Where you will see this" on ten topics across KS3, GCSE and A level | A ux-designer says it reads as a reason, not a lecture; every claim checked by a second reviewer |
@@ -303,7 +305,7 @@ Everything in `CLAUDE.md`. In particular: the maths accuracy gate (a reviewer ot
 
 ## 13. Existing starters to correct
 
-Found while checking this plan. Each is a small fix in `src/starters/content/`.
+Found while checking this plan. Each is a small fix in `src/starters/content/`. Both were corrected on 23 December 2026, along with four other starters that spoke of the Riemann hypothesis or the other Millennium problems as unsolved.
 
 1. `riemann-hypothesis-prime-counts` says nobody has a proof. A computer-checked proof was announced in November 2026.
 2. `liar-paradox-knights-and-knaves` says Gödel showed that maths can never prove everything that is true. Better: no single set of rules for arithmetic can prove everything that is true, unless the rules contradict themselves.

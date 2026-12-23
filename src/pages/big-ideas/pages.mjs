@@ -41,6 +41,20 @@ export const BIG_IDEAS_HUB = {
 };
 
 /**
+ * "Start from what you like": a way in by interest, not one of the idea pages. Its doors are in doors.mjs, and
+ * scripts/build-big-ideas-doors.mjs puts them on the built page.
+ */
+export const BIG_IDEAS_DOORS = {
+  id: 'what-do-you-like',
+  extraCss: ['css/big-ideas.css'],
+  title: 'What Do You Like? The Maths Inside It | Maths Courses',
+  description: 'Games, sport, music, animals, space, money, codes and building: pick what you like, guess the answer to a question about it, and follow it into the maths.',
+  navLabel: 'What do you like?',
+  titleContains: 'What Do You Like',
+  headingPattern: 'What do you like',
+};
+
+/**
  * The pages of the strand, each at /big-ideas/<id>.html. `flatName` is the address the page had before the strand got
  * its own folder (4 Dec 2026 to 21 Dec 2026): it is kept only to redirect from it.
  */
