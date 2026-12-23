@@ -22,7 +22,7 @@ function books() {
   }).join('');
   const table = rect(20, TABLE_TOP, TABLE_EDGE - 20, 34, { rx: 0 }) + text(130, TABLE_TOP + 66, 'table');
   const edge = seg(TABLE_EDGE, 60, TABLE_EDGE, TABLE_TOP + 60, 'guide') + text(TABLE_EDGE, 44, 'edge of the table', { cls: 'small' });
-  const description = 'Three equal books in a pile at the edge of a table, seen from the side. The bottom book sticks out past the table by one sixth of its length, the middle book sticks out past the bottom one by a quarter, and the top book sticks out past the middle one by a half.';
+  const description = 'Three equal books in a pile at the edge of a table, seen from the side. The bottom one sticks out past the table by one sixth of its length, the middle one sticks out past the bottom one by a quarter, and the top one sticks out past the middle one by a half.';
   return `<figure class="figure-lg">${frame('analysis-books', 'Three books leaning out over the edge of a table', description, table + pile + edge, { height: 310 })}<figcaption>Each thick line is how far a book sticks out past what is under it, as a fraction of a book&rsquo;s length.</figcaption></figure>`;
 }
 
