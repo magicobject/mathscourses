@@ -75,3 +75,45 @@
     {big-ideas-next}
   </div>
 </section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+
+    <h3>Swap the digits, double the number</h3>
+    <p>In base 5, the number written 13 is worth 8. Swap its digits and 31 is worth 16, which is exactly double. That never happens to a two-digit number in base 10. Which other bases have a two-digit number that doubles when you swap its digits, and how many such numbers does each base have?</p>
+    <details class="card">
+      <summary>Give me a clue</summary>
+      <p>Call the digits x and y, so the number is worth xb + y and the swapped one is worth yb + x. Write down what &ldquo;double&rdquo; says, and collect the x terms on one side and the y terms on the other.</p>
+    </details>
+    <details class="card">
+      <summary>Check my answer</summary>
+      <p>The bases are 5, 8, 11, 14 and so on: 5 or more, leaving remainder 2 when divided by 3. Each has exactly one such number. In base 8 it is 25, which is worth 21, and 52 is worth 42.</p>
+      <p>Here is why. 2(xb + y) = yb + x gives x(2b &minus; 1) = y(b &minus; 2). Any common factor of 2b &minus; 1 and b &minus; 2 also divides (2b &minus; 1) &minus; 2(b &minus; 2) = 3, so it is 1 or 3. If it is 1, then y is a multiple of 2b &minus; 1, which is too big for a digit. So it is 3, and b = 3k + 2 for some k of 1 or more. The equation becomes x(2k + 1) = yk, and the only digits that fit are x = k and y = 2k + 1.</p>
+    </details>
+
+    <h3>Never prime, never square</h3>
+    <p>Two claims about every base at once. First: the number written 10101 is never prime, whatever the base. Second: the number written 111 is never a square number. Prove both.</p>
+    <details class="card">
+      <summary>Give me a clue</summary>
+      <p>For the first, look for two factors of b&#8308; + b&sup2; + 1, starting from (b&sup2; + 1)&sup2;. For the second, find two square numbers next to each other with 111 trapped between them.</p>
+    </details>
+    <details class="card">
+      <summary>Check my answer</summary>
+      <p>10101 is worth b&#8308; + b&sup2; + 1 = (b&sup2; + 1)&sup2; &minus; b&sup2; = (b&sup2; + b + 1)(b&sup2; &minus; b + 1). Both factors are bigger than 1 when b is 2 or more, so it is not prime. In base 10 that says 10,101 = 111 &times; 91.</p>
+      <p>111 is worth b&sup2; + b + 1. That is more than b&sup2; and less than b&sup2; + 2b + 1 = (b + 1)&sup2;. There is no square number between two neighbouring squares, so 111 is never one.</p>
+    </details>
+
+    <h3>A base below zero</h3>
+    <p>Who says a base has to be positive? In base &minus;2 the places are worth 1, &minus;2, 4, &minus;8, 16 and so on, and the only digits are 0 and 1. Write the numbers 1 to 6. Then write &minus;1.</p>
+    <details class="card">
+      <summary>Give me a clue</summary>
+      <p>To make 2, start with a 4 and bring it down.</p>
+    </details>
+    <details class="card">
+      <summary>Check my answer</summary>
+      <p>1 is 1. 2 is 110, because 4 &minus; 2 = 2. 3 is 111, 4 is 100 and 5 is 101. 6 is 11010, because 16 &minus; 8 &minus; 2 = 6. And &minus;1 is 11, because &minus;2 + 1 = &minus;1.</p>
+      <p>So this base writes negative numbers without ever needing a minus sign.</p>
+    </details>
+  </div>
+</section>

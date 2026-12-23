@@ -1350,6 +1350,10 @@ export const STARTERS = [
       credit: 'Thane Plambeck, via Wikimedia Commons (File:John H Conway 2005 (cropped).jpg), licensed CC BY 2.0, creativecommons.org/licenses/by/2.0',
       licence: 'CC BY',
     },
+    push: {
+      prompt: "Be the detective. An old diary says that 25 December was a Friday that year. On which day of the week did the doomsday fall?",
+      answer: "Saturday. 26 December is exactly two weeks after 12 December, so it falls on the doomsday. If the 25th was a Friday, the 26th was a Saturday.",
+    },
     discuss: 'Conway practised until the trick was automatic. What skills do you have that started as tricks and became automatic?',
     notes: 'In a leap year, the doomsday dates in January and February move: 3 January becomes 4 January and the last day of February becomes 29 February, but the rest are unchanged. 14 March is a doomsday because it falls 14 days after the last day of February. Conway is also said to have trained by having his computer test him on dates whenever he logged in.',
     sources: [
@@ -1384,6 +1388,10 @@ export const STARTERS = [
       caption: 'Andrew Wiles in October 1995 at the monument to Fermat in Beaumont-de-Lomagne, the French town where Fermat was born.',
       credit: 'Klaus Barner, via Wikimedia Commons (File:Wiles vor Sockel.JPG), licensed CC BY-SA 3.0, creativecommons.org/licenses/by-sa/3.0',
       licence: 'CC BY-SA',
+    },
+    push: {
+      prompt: "Run the rule backwards. Which m and k give the triangle 20, 21, 29? Can the rule make 9, 12, 15?",
+      answer: "m = 5 and k = 2: 25 &minus; 4 = 21, 2 &times; 5 &times; 2 = 20 and 25 + 4 = 29. It cannot make 9, 12, 15, because m<sup>2</sup> + k<sup>2</sup> = 15 would need two square numbers that add to 15, and there are none. So the rule misses some triangles, although this one is 3, 4, 5 made three times as big.",
     },
     discuss: 'Wiles worked in secret for seven years, and Fermat never shared his proof. Why do mathematicians share proofs? What is lost if they do not?',
     notes: 'Fermat&rsquo;s note was found after his death, in his copy of Diophantus&rsquo;s <em>Arithmetica</em>, and published by his son in 1670. Most historians doubt that Fermat had a correct proof. The proof by Wiles uses ideas far beyond anything known in Fermat&rsquo;s time.',

@@ -96,6 +96,10 @@ export const STARTERS = [
       credit: 'Merdal, via Wikimedia Commons (File:Honey comb.jpg), licensed CC BY-SA 3.0, creativecommons.org/licenses/by-sa/3.0',
       licence: 'CC BY-SA',
     },
+    push: {
+      prompt: "Mix your tiles. Which mixtures of regular triangles and squares, with at least one of each, fit round a point with no gap? How many different orders can they go in?",
+      answer: "Only 3 triangles and 2 squares: 3 &times; 60&deg; + 2 &times; 90&deg; = 360&deg;. One square leaves 270&deg; and three squares leave 90&deg;, and neither is a multiple of 60&deg;. There are two orders: the squares side by side, or with a triangle between them.",
+    },
     discuss: 'Do bees &ldquo;know&rdquo; this maths? Or could the hexagons come from something simpler, like soft wax being pulled by neighbouring cells?',
     notes: 'One recent study (Karihaloo and others, 2013) suggested that bees first build round cells and the warm wax flows into hexagons where cells touch, so no calculation is needed. The classroom answer is that nature finds efficient shapes whether or not anything &ldquo;knows&rdquo; the maths. Check the hexagon area: (3&radic;3 &divide; 2) &times; 6.2<sup>2</sup> = 99.9 cm<sup>2</sup>.',
     sources: [
@@ -276,6 +280,10 @@ export const STARTERS = [
       caption: 'A 17-year cicada in Ohio, USA, in 2016.',
       credit: 'James St. John, via Wikimedia Commons (File:Magicicada cassini (17-year periodical cicada) (Flint Ridge, Ohio, USA) (27294270804).jpg), licensed CC BY 2.0, creativecommons.org/licenses/by/2.0',
       licence: 'CC BY',
+    },
+    push: {
+      prompt: "Be the cicada. Predators peak every 2, 3, 4, 5 or 6 years. Which cycles from 7 to 30 years do not divide exactly by any of those numbers? Are they all prime? Is that always true for longer cycles?",
+      answer: "7, 11, 13, 17, 19, 23 and 29, and they are all prime. It is not always true: the first cycle that works but is not prime is 49 = 7 &times; 7. Being prime is not quite what matters. What matters is sharing no factor with the predators.",
     },
     discuss: 'Prime numbers helped the cicadas, according to this idea, but no cicada can do sums. How can evolution &ldquo;find&rdquo; a maths answer?',
     notes: 'The predator cycles here are made up to show how the idea works. The idea was explored in computer models by Goles, Schulz and Markus (2001), who found that prime cycles survived best, and discussed earlier by Stephen Jay Gould. It remains a hypothesis.',

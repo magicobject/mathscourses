@@ -15,6 +15,10 @@ import { CALENDAR } from './calendar.mjs';
  * @property {string[]} [parts] Optional follow-on parts, each a sentence.
  * @property {string} answer   The answer, with enough working for a teacher to explain it.
  *
+ * @typedef {object} StarterPush
+ * @property {string} prompt   One more question with a twist, for anyone who finishes.
+ * @property {string} answer   Its answer, with the reason.
+ *
  * @typedef {object} Starter
  * @property {string} slug       Lower-case words joined by hyphens, unique across all starters.
  * @property {string} title      Short, for the card and the page heading.
@@ -24,6 +28,7 @@ import { CALENDAR } from './calendar.mjs';
  * @property {keyof typeof LEVELS} level
  * @property {string[]} story    Two to four short paragraphs.
  * @property {StarterTask} task
+ * @property {StarterPush} [push] The optional "Push it!" question, shown apart from the task so the task still fits.
  * @property {string} discuss    One question to talk about, with no single right answer.
  * @property {StarterFigure} [figure] A diagram (inline SVG) or a photo, shown with the task. See docs/starters.md.
  * @property {string} [interactive] A box from INTERACTIVES in taxonomy.mjs, shown after the task.
@@ -118,6 +123,10 @@ export function checkStarter(raw, file) {
   checkText(`${where}.task.prompt`, s.task.prompt);
   checkText(`${where}.task.answer`, s.task.answer);
   (s.task.parts ?? []).forEach((part, i) => checkText(`${where}.task.parts[${i}]`, part));
+  if (s.push !== undefined) {
+    checkText(`${where}.push.prompt`, s.push.prompt);
+    checkText(`${where}.push.answer`, s.push.answer);
+  }
   if (!Array.isArray(s.sources) || s.sources.length < 1) throw new Error(`${where}: name at least one source`);
   s.sources.forEach((source, i) => checkText(`${where}.sources[${i}]`, source));
   return s;

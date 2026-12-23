@@ -201,6 +201,10 @@ export const STARTERS = [
       body: '<rect x="60" y="50" width="200" height="120" fill="none" stroke="currentColor" stroke-width="2"/><rect x="300" y="50" width="200" height="120" fill="none" stroke="currentColor" stroke-width="2"/><text x="160" y="38" text-anchor="middle">sixties</text><text x="400" y="38" text-anchor="middle">ones</text><polygon points="131,88 149,88 140,102" fill="currentColor"/><line x1="140" y1="102" x2="140" y2="132" stroke="currentColor" stroke-width="3"/><polygon points="171,88 189,88 180,102" fill="currentColor"/><line x1="180" y1="102" x2="180" y2="132" stroke="currentColor" stroke-width="3"/><path d="M 345 90 L 325 110 L 345 130" fill="none" stroke="currentColor" stroke-width="5"/><polygon points="376,62 394,62 385,76" fill="currentColor"/><line x1="385" y1="76" x2="385" y2="106" stroke="currentColor" stroke-width="3"/><polygon points="406,62 424,62 415,76" fill="currentColor"/><line x1="415" y1="76" x2="415" y2="106" stroke="currentColor" stroke-width="3"/><polygon points="436,62 454,62 445,76" fill="currentColor"/><line x1="445" y1="76" x2="445" y2="106" stroke="currentColor" stroke-width="3"/><polygon points="391,114 409,114 400,128" fill="currentColor"/><line x1="400" y1="128" x2="400" y2="158" stroke="currentColor" stroke-width="3"/><polygon points="421,114 439,114 430,128" fill="currentColor"/><line x1="430" y1="128" x2="430" y2="158" stroke="currentColor" stroke-width="3"/><polygon points="164.6,190 175.4,190 170,198.4" fill="currentColor"/><line x1="170" y1="198.4" x2="170" y2="216.4" stroke="currentColor" stroke-width="3"/><text x="186" y="210" text-anchor="start">= 1</text><path d="M 336 190 L 324 202 L 336 214" fill="none" stroke="currentColor" stroke-width="4"/><text x="346" y="210" text-anchor="start">= 10</text>',
       caption: 'The digits 2 and 15 as a scribe pressed them into clay.',
     },
+    push: {
+      prompt: "Beat the Babylonians. Sixty minutes will not share into sevenths. What is the smallest number of minutes an hour could have so that halves, thirds, quarters, fifths, sixths and sevenths are all whole numbers of minutes?",
+      answer: "420. Sixty already works for halves up to sixths, and it is the smallest number that does. Seven shares no factor with 60, so multiply: 60 &times; 7 = 420.",
+    },
     discuss: 'Would a day of 10 hours or a week of 10 days be better? What would we lose if we changed?',
     notes: 'Some historians point out that 12 (the number of finger joints counted with the thumb) times 5 (fingers on the other hand) also makes 60, but this is only a suggestion. Our 24-hour day comes separately, from the Egyptians.',
     sources: [
@@ -235,6 +239,10 @@ export const STARTERS = [
       caption: 'Part of the Rhind papyrus, now in the British Museum.',
       credit: 'Ahmes (scribe), British Museum EA10057, via Wikimedia Commons (File:Rhind Mathematical Papyrus.jpg), public domain',
       licence: 'public domain',
+    },
+    push: {
+      prompt: "Find every way to write &#188; as a sum of two fractions that each have numerator 1. How do you know when to stop looking?",
+      answer: "Three ways: 1/5 + 1/20, 1/6 + 1/12 and 1/8 + 1/8. Each fraction is smaller than &#188;, so its denominator is more than 4. The bigger of the two is at least half of &#188;, which is 1/8, so its denominator is at most 8. That leaves only 5, 6, 7 and 8 to try, and 7 fails: &#188; &minus; 1/7 = 3/28.",
     },
     discuss: 'Our way is to say each person gets 2⁄5. Why might the Egyptian way be better for sharing real bread?',
     notes: 'Paper strips work well as loaves. Many fractions have several unit-fraction forms: 2⁄5 is also ⅕ + ⅕, but the Egyptians avoided repeating a fraction, which is why ⅓ + 1⁄15 is used.',

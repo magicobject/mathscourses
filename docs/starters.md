@@ -36,6 +36,7 @@ it on the board; students can browse it too. Linked from the Teachers page.
 | `level` | the youngest stage the **task** suits: `ks3`, `gcse` or `alevel` |
 | `story` | two to four short paragraphs, at most 240 words in all |
 | `task` | `prompt`, optional `parts`, and an `answer` with enough working for a teacher to explain it |
+| `push` | optional: a `prompt` and an `answer`, shown as "Push it!" with an "Extra" badge, for anyone who finishes. One twist on the task: run it backwards, find every case, or break it. The task must still work without it |
 | `discuss` | one question with no single right answer |
 | `notes` | optional, for the teacher: myths, how to run it, a practical version |
 | `sources` | at least one: book, archive or institution titles, never web addresses |

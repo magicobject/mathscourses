@@ -89,6 +89,7 @@ function renderStarterPage(starter) {
         </details>
       </section>
       ${starter.interactive ? renderInteractive(starter.interactive) : ''}
+      ${starter.push ? renderPush(starter.push) : ''}
       <section class="st-panel st-discuss" aria-labelledby="st-discuss-h">
         <h2 id="st-discuss-h">Talk about it</h2>
         <p>${starter.discuss}</p>
@@ -167,6 +168,19 @@ function renderFigure(starter) {
     default:
       throw new Error(`build-starters: unknown figure kind on starter ${starter.number}`);
   }
+}
+
+/** The optional extra for anyone who finishes the task. @param {import('../src/starters/load.mjs').StarterPush} push */
+function renderPush(push) {
+  return `<section class="st-panel st-push" aria-labelledby="st-push-h">
+        <h2 id="st-push-h">Push it!</h2>
+        <p class="st-push-note"><span class="st-push-badge">Extra</span> Finished? Here is one more, with a twist. It is optional.</p>
+        <p>${push.prompt}</p>
+        <details class="st-answer">
+          <summary>Show the answer</summary>
+          <p>${push.answer}</p>
+        </details>
+      </section>`;
 }
 
 /** The box a starter asks for with `interactive`. Hidden until its script runs, so it never shows without working. */
