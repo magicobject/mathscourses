@@ -27,7 +27,6 @@ This section replaces the older priority order below where they differ. The sect
 ### Added 23 Dec 2026 (from the review of how the site is built)
 
 - **Turn the maths on its head (owner, 23 Dec 2026):** add questions that run an idea backwards, course by course, as `course-lessons.md` section 2 describes. Do it inside the clarity batches; new questions go at the end of a set so saved progress does not move.
-- **Integral signs:** about 49 places write "int" without brackets and show the letters instead of the sign.
 - **Times signs and slanted letters:** × between letters or brackets in the Further books; "dθ", "2kπ" and "√D" set wrongly; "k ln a a^(kx)" to read "k a^(kx) ln a".
 - **Contexts and cast:** a short guide to varied contexts (sport, music, games, animals, building, money, art, nature, space) and character names, added to `course-lessons.md`.
 - **Housekeeping:** the untracked `pr-body-*.md` files in the main checkout; browser tests that time out on a busy laptop.
