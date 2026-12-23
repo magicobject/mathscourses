@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
+import * as push from './support/push-it';
 
 // Checks for the Arithmetic sequences and series page that a general test cannot make:
 //   - every typed key is RECOMPUTED here from the question's own numbers (terms by stepping, sums by adding the terms one at a time,
@@ -221,9 +222,10 @@ test('every typed key is recomputed, and every wrong-answer value is tied to the
     const vals = (c.slips ?? []).map((x) => x.value);
     for (let i = 0; i < vals.length; i += 1) for (let j = i + 1; j < vals.length; j += 1) if (sameValue(vals[i], vals[j], 1e-4) && !/kr\+3/.test(c.find) ) problems.push(`${c.find}: two slips share the value ${vals[i]}`);
   }
-  for (const q of qs) if (q.answers.length > 0 && !checked.has(q)) problems.push(`no recomputed key for: ${q.plain.slice(0, 70)}`);
+  // the two "Push it!" questions are recomputed in their own test at the end of this file
+  for (const q of qs) if (q.answers.length > 0 && !checked.has(q) && !isPushIt(q.block)) problems.push(`no recomputed key for: ${q.plain.slice(0, 70)}`);
   expect(CHECKS.length).toBe(50);
-  expect(qs.length).toBe(61);
+  expect(qs.length).toBe(63); // 61 and the two "Push it!" questions
   expect(qs.filter((q) => q.type === 'mc').length).toBe(9);
   expect(qs.filter((q) => q.type === 'show').length).toBe(2);
   expect(problems).toEqual([]);
@@ -1190,7 +1192,7 @@ test('the page has at least 55 questions, one ladder and one solution on each, a
   expect((exam.match(/<ul class="markscheme">/g) ?? []).length).toBe(examQs.length);
   expect(examQs.every((q) => /data-marks="\d"/.test(q))).toBe(true);
   expect((SOURCE.match(/class="flip-section"/g) ?? []).length).toBe(1);
-  expect((SOURCE.match(/class="ckw"/g) ?? []).length).toBe(10); // the warm-up, six lesson sets, the flip set, the mixed review and more practice on earlier sections
+  expect((SOURCE.match(/class="ckw"/g) ?? []).length).toBe(11); // the warm-up, six lesson sets, the flip set, the mixed review, more practice on earlier sections and "Push it!"
 });
 
 test('every word in the "Words you need" strip and every {term:} on the page is in the glossary, and the new terms are Year 2 in the sequences strand', async () => {
@@ -1265,4 +1267,42 @@ test('the decimal for an exact fraction: the slip for an exact answer that is al
   // the 1110 / 210 slip is the one a student gets by leaving out the 20 threes: 1110 - 60 = 1050 is the right numerator
   expect(1110 - 20 * 3).toBe(1050);
   expect(1050 / 210).toBe(5);
+});
+
+// ---------- "Push it!": the two questions that end the page, each recomputed here (test/support/push-it.ts compares) ----------
+const isPushIt = push.isPushItQuestion('series-arithmetic.html');
+
+test('"Push it!": S5 = S12 makes S17 = 0, and the squares 49, 169, 289 are in arithmetic sequence', async () => {
+  // S5 = S12 means the 6th to the 12th terms add up to 0: 7a + 56d = 0, so a = -8d. Whole numbers keep the sums exact
+  const zeroSums = new Set<number>();
+  const zeroTerms = new Set<number>();
+  for (const d of [1, -3, 7]) {
+    const a = -8 * d;
+    const termAt = (n: number) => a + (n - 1) * d;
+    const sumTo = (n: number) => { let total = 0; for (let k = 1; k <= n; k += 1) total += termAt(k); return total; };
+    expect(sumTo(5)).toBe(sumTo(12));
+    for (let n = 1; n <= 500; n += 1) { if (sumTo(n) === 0) zeroSums.add(n); if (termAt(n) === 0) zeroTerms.add(n); }
+  }
+  expect(zeroSums.size).toBe(1);
+  expect(zeroTerms.size).toBe(1);
+  const [zeroSumAt] = [...zeroSums];
+
+  // squares p^2 < 169 < q^2 with p^2 + q^2 = 2 times 169
+  const middle = 169;
+  const triples: [number, number][] = [];
+  for (let p = 0; p * p < middle; p += 1) { const last = 2 * middle - p * p; const q = Math.round(Math.sqrt(last)); if (q * q === last) triples.push([p * p, last]); }
+  expect(triples).toHaveLength(1);
+  // the squares that add up to 169 itself
+  const addToMiddle: number[] = [];
+  for (let p = 1; p * p < middle; p += 1) { const other = Math.round(Math.sqrt(middle - p * p)); if (other > 0 && other * other === middle - p * p) addToMiddle.push(p * p); }
+  await push.expectPushIt('series-arithmetic.html', [
+    { find: 'For which positive value of n is S_n=0', key: push.number(zeroSumAt), accept: ['17', 'n=17'], reject: ['9', '8.5', '7', '0'], slips: [
+      { typed: '9', is: push.number([...zeroTerms][0]), says: /You found the term that is 0/ },
+      { typed: '8.5', is: push.number((0 + zeroSumAt) / 2), says: /symmetrical about n=8\.5/ },
+      { typed: '7', is: push.number(12 - 5), says: /number of terms from the 6th to the 12th/ }] },
+    { find: 'Find the smallest of the three square numbers', key: push.number(triples[0][0]), accept: ['49'], reject: ['7', '289', '25'], slips: [
+      { typed: '289', is: push.number(triples[0][1]), says: /largest of the three squares/ },
+      { typed: '7', is: push.number(Math.sqrt(triples[0][0])), says: /That is the number you square/ },
+      { typed: '25', is: push.typedAs(`one of ${addToMiddle.join(', ')}`, (typed) => addToMiddle.includes(Number(typed))), says: /You used 25\+144=169/ }] },
+  ]);
 });

@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
 import { ALEVEL_TOPICS } from './support/alevel-pages';
+import * as push from './support/push-it';
 
 // Checks for the Exponential modelling page that a general test cannot make:
 //  - every typed answer is RECOMPUTED here, to the rounding the question states,
@@ -157,7 +158,8 @@ test('every typed numeric question on the page has a recomputed case, and none i
   const qs = questions();
   const typed = qs.filter((q) => q.type !== 'mc');
   expect(typed.filter((q) => q.mode !== 'value').map((q) => q.text.slice(0, 80))).toEqual([]);
-  const uncovered = typed.filter((q) => !CASES.some((c) => q.raw.includes(c.find))).map((q) => q.text.slice(0, 80));
+  // the two "Push it!" questions are recomputed in their own test at the end of this file
+  const uncovered = typed.filter((q) => !isPushIt(q.block) && !CASES.some((c) => q.raw.includes(c.find))).map((q) => q.text.slice(0, 80));
   expect(uncovered).toEqual([]);
   // a power of ten may be typed as 10^5: the page lists it with the plain number, and both mean 100000
   const hundredThousand = qs.find((q) => q.raw.includes('{m:log y=3 log x+2}'));
@@ -745,4 +747,35 @@ test('the wording the review asked for is on the page, and the numbers in it are
   expect(BODY).toContain('{m:a>0} and {m:x>0}');
   expect(BODY).toContain('with {m:A>0}, use ln');
   expect(BODY).not.toMatch(/in Differentiation[,.]/);
+});
+
+// ---------- "Push it!": the two questions that end the page, each recomputed here (test/support/push-it.ts compares) ----------
+const isPushIt = push.isPushItQuestion('exp-modelling.html');
+
+test('"Push it!": the room is at 21 degrees, and two ways out with half-lives 3 and 6 hours give a half-life of 2 hours', async () => {
+  // T = c + A b^t at t = 0, 10, 20: the falls above c are multiplied by the same number each time
+  const [start, afterTen, afterTwenty] = [85, 69, 57];
+  const ratioGap = (c: number) => (afterTen - c) / (start - c) - (afterTwenty - c) / (afterTen - c);
+  let low = 0; let high = 56;
+  expect(ratioGap(low) * ratioGap(high)).toBeLessThan(0);
+  for (let i = 0; i < 80; i += 1) { const middle = (low + high) / 2; if (ratioGap(low) * ratioGap(middle) <= 0) high = middle; else low = middle; }
+  const room = (low + high) / 2;
+  expect(afterTen / start).not.toBeCloseTo(afterTwenty / afterTen, 3); // "69/85 and 57/69 are not equal"
+  // the falls taken as going down by the same amount each time: 16, 12, 8, 4, 0
+  const falls = [start - afterTen, afterTen - afterTwenty];
+  const step = falls[0] - falls[1];
+  let level = afterTwenty;
+  for (let fall = falls[1] - step; fall > 0; fall -= step) level -= fall;
+
+  const [firstHalfLife, secondHalfLife] = [3, 6];
+  const decayConstant = (halfLife: number) => Math.log(2) / halfLife;
+  const together = Math.log(2) / (decayConstant(firstHalfLife) + decayConstant(secondHalfLife));
+  await push.expectPushIt('exp-modelling.html', [
+    { find: 'Find c, the temperature of the room', key: push.number(room, 1e-6), accept: ['21', '21.0'], reject: ['20', '22', '45'], slips: [
+      { typed: '0', is: push.number(0), says: /if T itself decays exponentially/ },
+      { typed: '45', is: push.number(level), says: /16, 12, 8, 4 and then 0/ }] },
+    { find: 'How many hours does the amount take to halve', key: push.number(together, 1e-9), accept: ['2', '2.0'], reject: ['3', '6', '4.5'], slips: [
+      { typed: '9', is: push.number(firstHalfLife + secondHalfLife), says: /added the two half-lives/ },
+      { typed: '4.5', is: push.number((firstHalfLife + secondHalfLife) / 2), says: /mean of the two half-lives/ }] },
+  ]);
 });

@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
+import * as push from './support/push-it';
 
 // Checks for the Definite integrals and area page that a general test cannot make:
 //  - every typed answer is RECOMPUTED here by numerical integration (Simpson's rule, written below, not the page's method),
@@ -124,7 +125,8 @@ test('every typed numeric answer is recomputed, and every slip value is recomput
 });
 
 test('every typed value question on the page has a recomputed case, and none of them has a decimal key that is not exact', () => {
-  const uncovered = questions().filter((q) => q.mode === 'value').filter((q) => !CASES.some((c) => q.head.includes(c.find))).map((q) => q.head.slice(0, 90));
+  // the two "Push it!" questions are recomputed in their own test at the end of this file
+  const uncovered = questions().filter((q) => q.mode === 'value' && !isPushIt(q.block)).filter((q) => !CASES.some((c) => q.head.includes(c.find))).map((q) => q.head.slice(0, 90));
   expect(uncovered).toEqual([]);
   const decimals = questions().flatMap((q) => q.answers).filter((a) => /\./.test(a));
   expect(decimals).toEqual([]);
@@ -408,4 +410,35 @@ test('a defined word is linked with its plain name, with no bracketed extra in t
   const texts = await page.locator('main a.term:not(.words-strip a)').allTextContents();
   expect(texts.length).toBeGreaterThan(3);
   expect(texts.filter((t) => t.includes('('))).toEqual([]);
+});
+
+// ---------- "Push it!": the two questions that end the page, each recomputed here (test/support/push-it.ts compares) ----------
+const isPushIt = push.isPushItQuestion('definite-integrals.html');
+
+test('"Push it!": f(x) = 6x + 4 times its own integral from 0 to 1 is 6x - 4, and the integral of x^7 - 5x^3 + 2x^2 + 1 from -3 to 3 is 42', async () => {
+  const simpson = (f: (x: number) => number, a: number, b: number) => { const n = 2000; const h = (b - a) / n; let s = f(a) + f(b); for (let i = 1; i < n; i += 1) s += f(a + i * h) * (i % 2 ? 4 : 2); return (s * h) / 3; };
+  /** A typed f(x) for which f(x) = 6x + (multiple) times (the integral of `integrated` from 0 to 1), at every x tried. */
+  const satisfies = (shown: string, rule: (f: (x: number) => number, x: number) => number) => push.typedAs(shown, (typed) => {
+    const f = (x: number) => push.typedValue(typed.replace(/^f\(x\)\s*=\s*/, ''), { x });
+    return [-2, 0, 0.7, 3].every((x) => Math.abs(f(x) - rule(f, x)) < 1e-9);
+  });
+  const theEquation = satisfies('a function equal to 6x + 4 times its own integral from 0 to 1', (f, x) => 6 * x + 4 * simpson(f, 0, 1));
+  // the slips, each as the rule the student followed
+  const C = simpson((x) => 6 * x - 4, 0, 1); // the value of the integral for the function that works
+  const signSlip = satisfies('6x + 4C with the sign of C wrong', (_f, x) => 6 * x + 4 * -C);
+  const onlyC = satisfies('6x + C', (_f, x) => 6 * x + C);
+  const onlyThe6x = satisfies('6x + 4 times the integral of 6x alone', (_f, x) => 6 * x + 4 * simpson((t) => 6 * t, 0, 1));
+
+  const p = (x: number) => x ** 7 - 5 * x ** 3 + 2 * x * x + 1;
+  const evenPart = (x: number) => 2 * x * x + 1;
+  await push.expectPushIt('definite-integrals.html', [
+    { find: 'The function f is described using its own integral', key: theEquation, accept: ['6x-4', '-4+6x', '6x - 4'], reject: ['6x+4', '6x-1', '6x', '6x+12'], slips: [
+      { typed: '6x+4', is: signSlip, says: /Check the signs when you solve C=3\+4C/ },
+      { typed: '6x-1', is: onlyC, says: /f contains 4C, not C/ },
+      { typed: '6x+12', is: onlyThe6x, says: /You integrated only the 6x/ }] },
+    { find: 'Look at the limits before you integrate', key: push.number(simpson(p, -3, 3), 1e-9), accept: ['42', '42.0'], reject: ['0', '21', '36', '84'], slips: [
+      { typed: '0', is: push.number(simpson((x) => x ** 7 - 5 * x ** 3, -3, 3) + 0, 1e-9), says: /Only the odd powers of x cancel/ },
+      { typed: '21', is: push.number(simpson(evenPart, 0, 3), 1e-9), says: /That is the integral of 2x\^2\+1 from 0 to 3/ },
+      { typed: '36', is: push.number(simpson((x) => p(x) - 1, -3, 3), 1e-9), says: /You left out the constant term/ }] },
+  ]);
 });

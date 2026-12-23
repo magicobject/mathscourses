@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
 import { unbracketedTrigSnippets } from './support/trig-brackets';
+import * as push from './support/push-it';
 
 // Checks for the Integration by parts page that a general test cannot make:
 //   - every typed key is RECOMPUTED here from the question's own integrand: an indefinite integral is right when ITS derivative
@@ -246,9 +247,10 @@ test('every typed key is recomputed from the maths, and every wrong-answer value
     }
     for (const w of q.wrongs) if (!w.claimed) problems.push(`${c.find}: wrong-answer entry "${w.values.slice(0, 2).join(' | ')}" has no recomputed slip`);
   }
-  for (const q of qs) if (!checked.has(q)) problems.push(`no recomputed key for: ${q.plain.slice(0, 70)}`);
-  expect(CASES.length).toBe(typedQs().length);
-  expect(questions().length).toBe(48);
+  // the typed "Push it!" questions are recomputed in their own test at the end of this file
+  for (const q of qs) if (!checked.has(q) && !isPushIt(q.block)) problems.push(`no recomputed key for: ${q.plain.slice(0, 70)}`);
+  expect(CASES.length).toBe(typedQs().filter((q) => !isPushIt(q.block)).length);
+  expect(questions().length).toBe(50); // 48 and the two "Push it!" questions
   expect(problems).toEqual([]);
   // the equation behind the unknown-limit question: a lower limit equal to the upper limit gives an integral of 0, not 1
   expect(I(ln, 1, 1)).toBe(0);
@@ -296,6 +298,15 @@ test('the answer checker accepts every key and the usual typings, and refuses ev
 const options = (q: Question) => [...(/<ul class="options">([\s\S]*?)<\/ul>/.exec(q.block)?.[1] ?? '').matchAll(/<li( data-correct| data-why="[^"]*")?>([\s\S]*?)<\/li>/g)].filter((m) => !/class=/.test(m[0])).map((m) => ({ correct: m[1]?.trim() === 'data-correct', why: /data-why="([^"]*)"/.exec(m[1] ?? '')?.[1] ?? '', text: decode(m[2]) }));
 
 const MC: { find: string; correct: string; check: () => void }[] = [
+  // "Push it!": parts on 1/x with u = 1/x and v = x gives the true line (the integral) = 1 + (the integral); the two integrals differ by a constant
+  { find: 'Subtract the integral from both sides, and 0=1', correct: 'Two integrals of the same function can differ by a constant, so subtracting them need not give 0', check: () => {
+    for (const x of [0.4, 1.7, 5]) {
+      expect((1 / x) * x).toBeCloseTo(1, 12); // uv = 1
+      expect(x * D((t) => 1 / t, x)).toBeCloseTo(-1 / x, 6); // v du/dx = -1/x, so subtracting its integral adds the integral of 1/x
+      expect(D((t) => ln(t), x)).toBeCloseTo(D((t) => ln(t) + 1, x), 8); // ln(x) and ln(x) + 1 are both integrals of 1/x
+      expect(ln(x) + 1 - ln(x)).toBeCloseTo(1, 12);
+    }
+  } },
   { find: 'which choice of u gives a simpler new integral', correct: 'u = x, with dv/dx = e^x', check: () => {
     // u = x: du/dx = 1 and v = e^x. u = e^x: du/dx = e^x and v = x^2/2, whose derivative is x. A new integral of (x^2/2) e^x has a higher power than x e^x.
     expect(D((x) => x, 1.3)).toBeCloseTo(1, 6);
@@ -888,4 +899,29 @@ test('every sin, cos, tan, sec, cosec and cot on the page and in its figures tak
   const figureText = Object.keys(figures).map((id) => figures[id]());
   const pageSourceWithoutAnswers = SOURCE.replace(/data-(answers|if)="[^"]*"/g, 'data-$1=""');
   expect([...unbracketedTrigSnippets(pageSourceWithoutAnswers), ...figureText.flatMap(unbracketedTrigSnippets)]).toEqual([]);
+});
+
+// ---------- "Push it!": the two questions that end the page, each recomputed here (test/support/push-it.ts compares) ----------
+const isPushIt = push.isPushItQuestion('integration-parts.html');
+
+test('"Push it!": the integral of ln(x + 5) with v = x + 5 is (x + 5) ln(x + 5) - x + c', async () => {
+  const D5 = (f: (x: number) => number, x: number) => (f(x + 1e-5) - f(x - 1e-5)) / 2e-5;
+  const lnOf = (x: number) => Math.log(x + 5);
+  const antiderivative = push.typedAs('an integral of ln(x + 5), with + c', (typed) => [-3.2, -0.6, 1.4, 4.1].every((x) => {
+    const at = (value: number, c: number) => push.typedValue(typed, { x: value, c });
+    return close(D5((t) => at(t, 0.3), x), lnOf(x), 1e-6) && close(at(x, 1.3) - at(x, 0.3), 1, 1e-9);
+  }));
+  // with v = x + 5 the new integral is the integral of (x + 5) times 1/(x + 5), which is 1
+  for (const x of [-2, 0.5, 3]) expect((x + 5) * D5(lnOf, x)).toBeCloseTo(1, 6);
+  const samples = [-3.2, -0.6, 1.4, 4.1];
+  await push.expectPushIt('integration-parts.html', [
+    { find: 'Choose a different v that makes the new integral as short as possible', key: antiderivative, accept: ['(x+5)ln(x+5)-x+c', '(x+5)ln(x+5)-(x+5)+c', '(x+5)(ln(x+5)-1)+c', 'xln(x+5)+5ln(x+5)-x+c'], reject: ['(x+5)ln(x+5)-x', 'xln(x+5)-x+c', '(x+5)ln(x+5)+x+c'], slips: [
+      { typed: 'xln(x+5)-x+c', is: push.expression((x, c) => x * lnOf(x) - x + c, 'x', samples), says: /shape of the integral of ln x/ },
+      { typed: '(x+5)ln(x+5)+c', is: push.expression((x, c) => (x + 5) * lnOf(x) + c, 'x', samples), says: /You have found uv/ },
+      { typed: '(x+5)ln(x+5)+x+c', is: push.expression((x, c) => (x + 5) * lnOf(x) + x + c, 'x', samples), says: /The formula subtracts the new integral/ },
+      { typed: '1/(x+5)+c', is: push.expression((x, c) => D5(lnOf, x) + c, 'x', samples, 1e-6), says: /You differentiated ln\(x\+5\)/ }] },
+  ], [
+    // the maths of this one is in the MC list above
+    { find: 'Subtract the integral from both sides, and 0=1', correct: 'Two integrals of the same function can differ by a constant, so subtracting them need not give 0', wrong: [['Integration by parts cannot be used on 1/x', /The choice does not help, but it is not an error/], ['The sign is wrong: the 1 should be -1', /The line is right/]] },
+  ]);
 });

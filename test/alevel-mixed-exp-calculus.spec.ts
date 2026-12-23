@@ -8,7 +8,7 @@ const { expectKeysToBe, expectSlip } = loadMixedPage(FILE);
 const E = Math.E;
 const ln = Math.log;
 
-registerMixedStructureTests({ file: FILE, heading: 'Mixed problems: exponentials and calculus', count: 9, exampleQuestions: [1, 2, 4, 6, 8], topicLines: 10 });
+registerMixedStructureTests({ file: FILE, heading: 'Mixed problems: exponentials and calculus', count: 10, exampleQuestions: [1, 2, 4, 6, 8], topicLines: 10, pushQuestions: [10] });
 
 test('1: the maximum value of y = x e^(-x) is 1/e', () => {
   const y = (x: number) => x * Math.exp(-x);
@@ -100,4 +100,14 @@ test('9 (challenge): the integral of (ln x)^2 from 1 to e^2 is 2e^2 - 2', () => 
   expectSlip(9, '2e^2', F(E * E), /only the upper limit/);
   expectSlip(9, '2e^2+2', F(E * E) + F(1), /subtraction/);
   expect(PI).toBeGreaterThan(3);
+});
+
+test('10 (push it): the integral of e^x (ln x + 1/x) from 1 to 2 is e^2 ln 2', () => {
+  const integrand = (x: number) => Math.exp(x) * (ln(x) + 1 / x);
+  const value = integral(integrand, 1, 2);
+  expectKeysToBe(10, value);
+  // the product the solution names really has this derivative, at several points
+  for (const x of [1, 1.3, 1.7, 2]) expect(derivative((t) => Math.exp(t) * ln(t), x)).toBeCloseTo(integrand(x), 5);
+  expectSlip(10, 'e^2ln(2)-e', E * E * ln(2) - E * 1, /lower limit/); // ln(1) taken as 1
+  expectSlip(10, 'e^2ln(2)+e^2/2-e', integrand(2) - integrand(1), /Integrate it first/); // the limits put into the integrand
 });

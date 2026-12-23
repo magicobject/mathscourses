@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
+import * as push from './support/push-it';
 
 // Checks for the First-order differential equations page that a general test cannot make:
 //   - every typed key is RECOMPUTED here from the question's own equation: a differential equation is solved numerically (fourth-order
@@ -371,9 +372,10 @@ test('every typed key is recomputed from the maths, and every wrong-answer value
     }
     for (const w of q.wrongs) if (!w.claimed) problems.push(`${c.find}: wrong-answer entry "${w.values.slice(0, 2).join(' | ')}" has no recomputed slip`);
   }
-  for (const q of qs) if (!checked.has(q)) problems.push(`no recomputed key for: ${q.plain.slice(0, 70)}`);
-  expect(CASES.length).toBe(typedQs().length);
-  expect(questions().length).toBe(46);
+  // the two "Push it!" questions are recomputed in their own test at the end of this file
+  for (const q of qs) if (!checked.has(q) && !isPushIt(q.block)) problems.push(`no recomputed key for: ${q.plain.slice(0, 70)}`);
+  expect(CASES.length).toBe(typedQs().filter((q) => !isPushIt(q.block)).length);
+  expect(questions().length).toBe(48); // 46 and the two "Push it!" questions
   expect(problems).toEqual([]);
 });
 
@@ -704,4 +706,41 @@ test('every figure on the page exists and is used once, and no question figure g
   expect(cap('differential-equations-tank-family')).toContain('(0, 60)');
   expect(cap('differential-equations-tank-family')).toContain('V = 40');
   expect(cap('differential-equations-reciprocal-solution')).toContain('(0, 1)');
+});
+
+// ---------- "Push it!": the two questions that end the page, each recomputed here (test/support/push-it.ts compares) ----------
+const isPushIt = push.isPushItQuestion('differential-equations.html');
+
+test('"Push it!": x dy/dx + y = 6x^2 with y(1) = 5 gives y(2) = 9.5, and dy/dx = x + y with y(0) = 2 gives y = 3e^x - x - 1', async () => {
+  /** y at the end of the range, from the differential equation alone (Runge-Kutta, 4000 steps). */
+  const solve = (slope: (x: number, y: number) => number, x0: number, y0: number, x1: number) => {
+    const steps = 4000; const h = (x1 - x0) / steps; let x = x0; let y = y0;
+    for (let i = 0; i < steps; i += 1) { const k1 = slope(x, y); const k2 = slope(x + h / 2, y + (h * k1) / 2); const k3 = slope(x + h / 2, y + (h * k2) / 2); const k4 = slope(x + h, y + h * k3); y += (h * (k1 + 2 * k2 + 2 * k3 + k4)) / 6; x += h; }
+    return y;
+  };
+  const first = (x: number, y: number) => (6 * x * x - y) / x;
+  const atTwo = solve(first, 1, 5, 2);
+  // xy = 2x^3 + C: the slips each drop or misplace the constant
+  const product = 2 * atTwo; // the value of xy at x = 2
+  const noConstant = (2 * 2 ** 3) / 2;
+  const constantAfterDividing = 2 * 2 ** 2 + (5 - 2 * 1 ** 2);
+
+  const second = (x: number, y: number) => x + y;
+  const solutionOf = (slope: (x: number, y: number) => number, start: number, shown: string) => push.typedAs(shown, (typed) => {
+    const y = (x: number) => push.typedValue(typed.replace(/^y\s*=\s*/, ''), { x });
+    return Math.abs(y(0) - start) < 1e-9 && [-1, 0.4, 1.3, 2.2].every((x) => Math.abs((y(x + 1e-5) - y(x - 1e-5)) / 2e-5 - slope(x, y(x))) < 1e-5);
+  });
+  const curve = (f: (x: number) => number, shown: string) => push.typedAs(shown, (typed) => [-1, 0, 0.4, 1.3, 2.2].every((x) => Math.abs(push.typedValue(typed.replace(/^y\s*=\s*/, ''), { x }) - f(x)) < 1e-9));
+  const y = (x: number) => solve(second, 0, 2, x); // the solution, from the equation alone
+  expect(y(1)).toBeCloseTo(3 * Math.E - 2, 8);
+  await push.expectPushIt('differential-equations.html', [
+    { find: 'find the value of y when x=2', key: push.number(atTwo, 1e-9), accept: ['9.5', '19/2', '9 1/2'], reject: ['8', '19', '11', '9'], slips: [
+      { typed: '8', is: push.number(noConstant), says: /You left out the constant of integration/ },
+      { typed: '19', is: push.number(product, 1e-9), says: /That is the value of the product xy/ },
+      { typed: '11', is: push.number(constantAfterDividing), says: /You divided by x before you added the constant/ }] },
+    { find: 'does not separate, but it does if you give the right expression a new name', key: solutionOf(second, 2, 'the solution of dy/dx = x + y with y(0) = 2'), accept: ['3e^x-x-1', 'y=3e^x-x-1', '3e^x-(x+1)', '-1-x+3e^x'], reject: ['3e^x-1', '2e^x-x', '3e^x', '3e^x-x'], slips: [
+      { typed: '3e^x-1', is: curve((x) => x + (3 * Math.exp(x) - x - 1), 'v = x + y'), says: /That is v, not y/ },
+      { typed: '2e^x-x', is: curve((x) => 2 * Math.exp(x) - x, 'y from dv/dx = v with v(0) = 2'), says: /You used frac\(dv, dx\)=v/ },
+      { typed: '3e^x', is: curve((x) => 1 + x + (3 * Math.exp(x) - x - 1), '1 + v'), says: /That is 1\+v/ }] },
+  ]);
 });

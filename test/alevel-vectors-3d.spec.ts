@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
 import { unbracketedTrigSnippets } from './support/trig-brackets';
+import * as push from './support/push-it';
 
 // Checks for the Vectors in three dimensions page that a general test cannot make:
 //   - every typed key is RECOMPUTED here from the question's own numbers (vectors added, scaled and measured; a missing part
@@ -244,9 +245,10 @@ test('every typed key is recomputed, and every wrong-answer value is tied to the
     }
     for (const w of q.wrongs) if (!w.claimed) problems.push(`${c.find}: wrong-answer entry "${w.values.join(' | ')}" has no recomputed slip`);
   }
-  for (const q of qs) if (q.answers.length > 0 && !checked.has(q)) problems.push(`no recomputed key for: ${q.plain.slice(0, 70)}`);
+  // the two "Push it!" questions are recomputed in their own test at the end of this file
+  for (const q of qs) if (q.answers.length > 0 && !checked.has(q) && !isPushIt(q.block)) problems.push(`no recomputed key for: ${q.plain.slice(0, 70)}`);
   expect(CHECKS.length).toBe(56);
-  expect(qs.length).toBe(65);
+  expect(qs.length).toBe(67); // 65 and the two "Push it!" questions
   expect(qs.filter((q) => q.type === 'mc').length).toBe(9);
   expect(problems).toEqual([]);
 });
@@ -988,7 +990,7 @@ test('the page has at least 55 questions, one ladder and one solution on each, a
   for (const area of [/t\^2-2t-8=0/, /tan\^\(-1\)/, /equilibrium/, /Find the angle between the diagonal/]) expect(text).toMatch(area);
   expect((exam.match(/<ul class="markscheme">/g) ?? []).length).toBe(examQs.length);
   expect((SOURCE.match(/class="flip-section"/g) ?? []).length).toBe(1);
-  expect((SOURCE.match(/class="ckw"/g) ?? []).length).toBe(9);
+  expect((SOURCE.match(/class="ckw"/g) ?? []).length).toBe(10); // nine, and "Push it!"
 });
 
 test('every word in the "Words you need" strip and every {term:} on the page is in the glossary, and the new terms are Year 2', async () => {
@@ -1103,7 +1105,7 @@ test('every exact square-root key has its 3 significant figure decimal among the
     expect(q.wrongs.some((w) => matches(dec, w.values, q.mode)), `${q.plain.slice(0, 50)}: ${dec}`).toBe(true);
     expect(matches(dec, q.answers, q.mode), `${dec} must not be accepted`).toBe(false);
   }
-  expect(n).toBe(6);
+  expect(n).toBe(7); // six, and the spider's path in "Push it!"
 });
 
 test('every edge and arrow that is hidden behind its solid is dashed, and every other one is solid (the viewing direction follows from the drawing rule)', async () => {
@@ -1153,4 +1155,34 @@ test('every sin, cos, tan, sec, cosec and cot on the page and in its figures tak
   const figureText = Object.keys(figures).map((id) => figures[id]());
   const pageSourceWithoutAnswers = SOURCE.replace(/data-(answers|if)="[^"]*"/g, 'data-$1=""');
   expect([...unbracketedTrigSnippets(pageSourceWithoutAnswers), ...figureText.flatMap(unbracketedTrigSnippets)]).toEqual([]);
+});
+
+// ---------- "Push it!": the two questions that end the page, each recomputed here (test/support/push-it.ts compares) ----------
+const isPushIt = push.isPushItQuestion('vectors-3d.html');
+
+test('"Push it!": 30 vectors with whole-number parts have magnitude 3, and the spider walks sqrt(74) cm', async () => {
+  const vectors: number[][] = [];
+  for (let p = -3; p <= 3; p += 1) for (let q = -3; q <= 3; q += 1) for (let r = -3; r <= 3; r += 1) if (p * p + q * q + r * r === 9) vectors.push([p, q, r]);
+  const alongAnAxis = vectors.filter((v) => v.filter((part) => part !== 0).length === 1);
+  const theRest = vectors.filter((v) => !alongAnAxis.includes(v));
+  expect(theRest.every((v) => v.map(Math.abs).sort().join() === '1,2,2')).toBe(true);
+
+  // the box unfolded: the path crosses two faces that share an edge, so it is the diagonal of a rectangle (one side) by (the other two added)
+  const sides = [3, 4, 5];
+  const unfolded = sides.map((alone, i) => { const others = sides.filter((_, j) => j !== i); return { rectangle: [others[0] + others[1], alone], path: Math.hypot(others[0] + others[1], alone) }; });
+  const shortest = Math.min(...unfolded.map((u) => u.path));
+  const longer = unfolded.map((u) => u.path).filter((path) => path > shortest).sort((a, b) => a - b);
+  expect(unfolded.map((u) => u.rectangle.join(' by '))).toEqual(['9 by 3', '8 by 4', '7 by 5']);
+  await push.expectPushIt('vectors-3d.html', [
+    { find: 'How many different vectors like this are there', key: push.number(vectors.length), accept: ['30'], reject: ['6', '24', '27', '26'], slips: [
+      { typed: '6', is: push.number(alongAnAxis.length), says: /Count again/ },
+      { typed: '24', is: push.number(theRest.length), says: /There are also vectors along the axes/ },
+      { typed: '27', is: push.number(theRest.length + alongAnAxis.length / 2), says: /can be 3 or -3/ }] },
+    { find: 'Find the exact length, in centimetres, of its shortest path to the fly', key: push.number(shortest, 1e-12), accept: ['sqrt(74)', 'sqrt74', '\u221a74'], reject: ['sqrt(50)', '8.60', '74', 'sqrt(80)'], slips: [
+      { typed: 'sqrt(50)', is: push.number(Math.hypot(...sides), 1e-12), says: /space diagonal/ },
+      { typed: 'sqrt(80)', is: push.number(longer[0], 1e-12), says: /a rectangle 8 cm by 4 cm/ },
+      { typed: 'sqrt(90)', is: push.number(longer[1], 1e-12), says: /a rectangle 9 cm by 3 cm/ },
+      { typed: '12', is: push.number(sides.reduce((a, b) => a + b, 0)), says: /length along three edges/ },
+      { typed: '8.60', is: push.roundingOf(shortest, 1), says: /That is the decimal value/, sameValue: true }] },
+  ]);
 });

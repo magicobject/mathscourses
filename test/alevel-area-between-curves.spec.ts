@@ -118,7 +118,8 @@ function fx(text: string, v: string): Fn {
 const sameFn = (a: Fn, b: Fn, xs = [0.4, 0.9, 1.7, 2.6, 3.3, 4.8, 6.1, 7.7]) => xs.every((x) => close(a(x), b(x), 1e-9));
 
 // ---------- the typed questions, each with the maths that decides its key ----------
-type Slip = { value: string; is: number | number[] | Fn; says: RegExp };
+/** `also`: other numbers listed with the same message, each one recomputed (the same slip rounded at a different step). */
+type Slip = { value: string; is: number | number[] | Fn; says: RegExp; also?: number[] };
 type Case = { find: string; kind: 'num' | 'list' | 'expr'; key: number | number[] | Fn; v?: string; accept?: string[]; reject?: string[]; slips?: Slip[] };
 const N = (find: string, key: number, o: Partial<Case> = {}): Case => ({ find, kind: 'num', key, ...o });
 const L = (find: string, key: number[], o: Partial<Case> = {}): Case => ({ find, kind: 'list', key, ...o });
@@ -208,6 +209,30 @@ const CASES: Case[] = [
   E('Show that its area is frac(k^3, 6)', 'k', kArea, { accept: ['k^3/6', '(1/6)k^3', 'k^3/6', '(k^3)/6', 'k³/6', 'k^3 / 6'], reject: ['k^3/2', 'k^3', 'k^2/6'], slips: [{ value: 'k^3/2', is: (k) => I((x) => k * x, 0, k, 20000), says: /area under the line only.*frac\(k\^3, 3\)/ }] }),
   N('The area is frac(32, 3). Find k', solveFor(kArea, 32 / 3), { accept: ['4', '4.0'], reject: ['64', '2'], slips: [{ value: '64', is: 6 * (32 / 3), says: /That is \{m:k\^3\}/ }] }),
   E('Find an equation of the straight line through A and B', 'x', (x) => ((25 - 4) / (5 - 2)) * (x - 2) + 4, { accept: ['y=7x-10', '7x-10', '-10+7x', 'y = 7x - 10'], reject: ['7x+10', '7x-14', 'y=7x'], slips: [{ value: '7x-14', is: (x) => 7 * (x - 2), says: /did not add the 4/ }] }),
+  // ----- Push it! -----
+  ...((): Case[] => {
+    // the line y = mx cuts off, above it and under the curve, the area from 0 to where they meet again (4 - m): find the m that makes it half
+    const whole = I((x) => 4 * x - x * x, 0, 4);
+    const cutOff = (m: number) => I((x) => 4 * x - x * x - m * x, 0, 4 - m, 20000);
+    let lo = 0; let hi = 4; // cutOff falls from the whole area at m = 0 to nothing at m = 4
+    for (let i = 0; i < 60; i += 1) { const mid = (lo + hi) / 2; if (cutOff(mid) > whole / 2) lo = mid; else hi = mid; }
+    const m = (lo + hi) / 2;
+    const to3sf = (v: number) => Number(v.toPrecision(3));
+    expect(close(cutOff(2) / whole, 1 / 8, 1e-9), 'the line y = 2x cuts off one eighth, as the message for 2 says').toBe(true);
+    return [N('A line through the origin cuts the region into two parts with equal areas', to3sf(m), { accept: ['0.825', '.825', '0.8250'], reject: ['0.82', '0.83', '0.8', '3.17', '2'], slips: [
+      { value: '3.17', is: to3sf(4 - m), also: [4 - to3sf(m)], says: /x-coordinate where the line meets the curve again/ },
+      { value: '2', is: 4 / 2, says: /Halving the gradient 4 does not halve the area/ }] })];
+  })(),
+  ...((): Case[] => {
+    // the tangent to y = x^3 at x = a: the three roots of x^3 - (tangent) add up to 0 (no x^2 term) and two of them are a
+    const tangent = (a: number): Fn => (x) => 3 * a * a * (x - a) + a ** 3;
+    const again = (a: number) => 0 - a - a;
+    const gap = (a: number): Fn => (x) => x ** 3 - tangent(a)(x);
+    for (const a of [0.7, 2.3]) expect(close(gap(a)(again(a)), 0, 1e-9), 'the tangent meets the curve again at x = -2a').toBe(true);
+    return [E('meets the curve again. Find the area enclosed by the curve and this tangent', 'a', (a) => I(gap(a), again(a), a, 20000), { accept: ['27a^4/4', '(27a^4)/4', '(27/4)a^4', '6.75a^4', '27a^4 / 4'], reject: ['27a^4', '27a^3/4', '27a^4/2'], slips: [
+      { value: '3a^4/4', is: (a) => I(gap(a), 0, a, 20000), says: /integrated from 0 to a/ },
+      { value: '-27a^4/4', is: (a) => I((x) => -gap(a)(x), again(a), a, 20000), says: /An area is positive/ }] })];
+  })(),
   N('Find the area of the region between the line AB and the curve', A((x) => 7 * x - 10, sq, 2, 5), { accept: ['9/2', '4.5', '4 1/2'], reject: ['-9/2', '87/2'], slips: [{ value: '-9/2', is: -A((x) => 7 * x - 10, sq, 2, 5), says: /took the line away from the curve/ }, { value: '87/2', is: I((x) => 7 * x - 10, 2, 5), says: /area under the line only/ }] }),
 ];
 
@@ -255,7 +280,7 @@ test('every typed key is recomputed from the maths, every typing a student may u
       if (!s.says.test(li.text) && !s.says.test(plain(li.text))) problems.push(`${c.find}: the message for "${s.value}" does not name the slip ${s.says}: ${plain(li.text).slice(0, 140)}`);
       if (matches(s.value, q.answers, q.mode) || isKey(s.value)) problems.push(`${c.find}: the slip value "${s.value}" is also a right answer`);
       if (!isSlip(s.value, s)) problems.push(`${c.find}: "${s.value}" is not what the slip named in its message gives`);
-      for (const v of li.values) if (!isSlip(v, s)) problems.push(`${c.find}: "${v}" is listed with the slip but is not the slip value "${s.value}"`);
+      for (const v of li.values) if (!isSlip(v, s) && !(s.also ?? []).some((other) => close(numberOf(v), other, 1e-9))) problems.push(`${c.find}: "${v}" is listed with the slip but is not the slip value "${s.value}"`);
     }
     for (const w of q.wrongs) if (!w.claimed) problems.push(`${c.find}: wrong-answer entry "${w.values.join(' | ')}" has no recomputed slip`);
   }

@@ -164,7 +164,8 @@ function questions(): Question[] {
 }
 
 // ---------- the typed questions, each with the maths that decides its key ----------
-type Slip = { value: string | ((c: number[]) => string); says: RegExp; equal?: boolean; expect?: Fx };
+/** `words` marks a slip typed in words ("no solution"): every value listed with it must be words too, with no number in it. */
+type Slip = { value: string | ((c: number[]) => string); says: RegExp; equal?: boolean; expect?: Fx; words?: boolean };
 type Base = { find: string; shows?: string[]; accept?: string[]; reject?: string[]; slips?: Slip[] };
 /** The key is an expression: every key must equal `target` as a function of x. */
 type ExprCheck = Base & { kind: 'expr'; target: Fx };
@@ -254,6 +255,28 @@ const CHECKS: Check[] = [
   N('Solve frac(3, e^x-1)-frac(2, e^x+1)=1', String(Math.log(rootsOf((u) => 3 * (u + 1) - 2 * (u - 1) - (u - 1) * (u + 1)).filter((u) => u > 0 && u !== 1)[0])), { accept: ['ln3', 'ln(3)', 'x=ln3'], reject: ['3', '-2 or 3', 'ln2'], slips: [{ value: '3', says: /3 is the value of e\^x, not of x/ }, { value: '-2 or 3', says: /values of e\^x, not of x.*e\^x=-2 has no solution/ }] }),
   N('Find int(0, 3)', String((() => { const f = fx('frac(x^2+x-2, x+2)'); const n = 600; let s = f(0) + f(3); for (let i = 1; i < n; i += 1) s += f((3 * i) / n) * (i % 2 ? 4 : 2); return Math.round(((s * 3) / n / 3) * 1e6) / 1e6; })()), { shows: ['frac(x^2+x-2, x+2)'], accept: ['3/2', '1.5', '9/6'], reject: ['9/2', '3'], slips: [{ value: String(4.5), says: /left out the -x term/ }] }),
   E('Show that (x-1) is a factor of x^3-2x^2-5x+6', ['frac(13x-19, x^3-2x^2-5x+6)'], fx('frac(13x-19, x^3-2x^2-5x+6)'), { accept: ['1/(x-1)+2/(x-3)-3/(x+2)', '2/(x-3)+1/(x-1)-3/(x+2)', '-3/(x+2)+1/(x-1)+2/(x-3)', '1/(x-1) + 2/(x-3) - 3/(x+2)'], reject: ['1/(x-1)+2/(x-3)+3/(x+2)', '-1/(x-1)+2/(x-3)-3/(x+2)', '(13x-19)/((x-1)(x-3)(x+2))'], slips: [{ value: '1/(x-1)+2/(x-3)+3/(x+2)', says: /Check the sign of C.*-45=C\(-3\)\(-5\)/ }, { value: '-1/(x-1)+2/(x-3)-3/(x+2)', says: /Check the sign of A.*-6=A\(-2\)\(3\)/ }] }),
+  // ----- Push it! -----
+  N('Solve frac(1, x-1)+frac(1, x-6)=frac(1, x-2)+frac(1, x-5)', (() => {
+    // every root of left side minus right side: scan for a change of sign that is not a jump at a denominator of 0, then bisect
+    const gap = (x: number) => 1 / (x - 1) + 1 / (x - 6) - 1 / (x - 2) - 1 / (x - 5);
+    const found: number[] = [];
+    for (let x = -60.0037; x < 60; x += 0.01) {
+      if (gap(x) * gap(x + 0.01) >= 0 || Math.abs(gap(x)) > 1) continue;
+      let lo = x; let hi = x + 0.01;
+      for (let i = 0; i < 60; i += 1) { const mid = (lo + hi) / 2; if (gap(lo) * gap(mid) <= 0) hi = mid; else lo = mid; }
+      found.push(Math.round(((lo + hi) / 2) * 1e9) / 1e9);
+    }
+    if (found.length !== 1) throw new Error(`the equation has ${found.length} roots, not 1`);
+    return String(found[0]);
+  })(), { accept: ['7/2', '3.5', '3 1/2'], reject: ['2/7', '7'], slips: [{ value: 'no solution', says: /only allowed when it is not 0, so you lost a solution/, words: true }, { value: String(-7 / 2), says: /sign when you solve 2x-7=0/ }] }),
+  N('Find every integer n for which frac(n^2+3n+5, n+2)', (() => {
+    const whole: number[] = [];
+    for (let n = -2000; n <= 2000; n += 1) if (n + 2 !== 0 && (n * n + 3 * n + 5) % (n + 2) === 0) whole.push(n);
+    return whole.join(' or ');
+  })(), { accept: ['-5 or -3 or -1 or 1', '1 or -1 or -3 or -5', '-5, -3, -1, 1'], reject: ['-5 or -3 or -1', '-1 or 1'], slips: [
+    { value: [1, 3].map((factor) => factor - 2).join(' or '), says: /only the positive factors/ }, // n + 2 = 1 or 3, the positive factors of the remainder 3
+    { value: [-3, -1, 1, 3].join(' or '), says: /values of n\+2[\s\S]*Subtract 2/ }, // every factor of 3, not yet turned into n
+    { value: '1', says: /works, but there are others/ }] }),
   E('Write frac(2, x+1)-frac(3, x-2)', ['frac(2, x+1)-frac(3, x-2)'], fx('frac(2, x+1)-frac(3, x-2)'), { accept: ['(x+7)/((x+1)(2-x))', '(x+7)/((2-x)(x+1))', '(-x-7)/((x+1)(x-2))', '(-x-7)/((x-2)(x+1))', '(-x-7)/(x^2-x-2)', '-(x+7)/((x+1)(x-2))', '-(x+7)/(x^2-x-2)'], reject: ['(-x-1)/((x+1)(x-2))', '(x+7)/((x+1)(x-2))'], slips: [{ value: '(-x-1)/((x+1)(x-2))', says: /did not change the sign of the second part/, expect: fx('frac(2(x-2)-3x+3, (x+1)(x-2))') }] }),
 ];
 
@@ -335,7 +358,7 @@ test('every typed key is recomputed from the maths, every typing a student may u
       if (s.equal && (!isKey(value) || accepted)) problems.push(`${c.find}: the form slip "${value}" must equal the key in value and must not be accepted as the key`);
       if (c.kind === 'expr' && s.expect && !same(fx(value), s.expect)) problems.push(`${c.find}: the slip "${value}" is not what the slip named in its message gives`);
       if (c.kind !== 'expr' && s.expect) problems.push(`${c.find}: expect is only used for an expression`);
-      for (const v of li.values) if (!isSlip(v, value)) problems.push(`${c.find}: "${v}" is listed with the slip but is not the slip value "${value}"`);
+      for (const v of li.values) if (s.words ? /\d/.test(v) || !/^[a-z ]+$/.test(v) : !isSlip(v, value)) problems.push(`${c.find}: "${v}" is listed with the slip but is not the slip value "${value}"`);
     }
     for (const w of q.wrongs) if (!w.claimed) problems.push(`${c.find}: wrong-answer entry "${w.values.join(' | ')}" has no recomputed slip`);
   }

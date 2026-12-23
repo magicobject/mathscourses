@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
 import { unbracketedTrigSnippets } from './support/trig-brackets';
+import * as push from './support/push-it';
 
 // Checks for the Geometric sequences and series page that a general test cannot make:
 //   - every typed key is RECOMPUTED here from the question's own numbers (a term by multiplying on, a sum by adding the terms one by one, a sum to
@@ -239,9 +240,10 @@ test('every typed key is recomputed, and every wrong-answer value is tied to the
     }
     for (const w of q.wrongs) if (!w.claimed) problems.push(`${c.find}: wrong-answer entry "${w.values.join(' | ')}" has no recomputed slip`);
   }
-  for (const q of qs) if (q.answers.length > 0 && !checked.has(q)) problems.push(`no recomputed key for: ${q.plain.slice(0, 70)}`);
+  // the two "Push it!" questions are recomputed in their own test at the end of this file
+  for (const q of qs) if (q.answers.length > 0 && !checked.has(q) && !isPushIt(q.block)) problems.push(`no recomputed key for: ${q.plain.slice(0, 70)}`);
   expect(CHECKS.length).toBe(59);
-  expect(qs.length).toBe(69);
+  expect(qs.length).toBe(71); // 69 and the two "Push it!" questions
   expect(qs.filter((q) => q.type === 'mc').length).toBe(10);
   expect(problems).toEqual([]);
 });
@@ -1206,7 +1208,7 @@ test('the page has at least 55 questions, one ladder and one solution on each, a
     expect(scheme, q.slice(0, 80)).toBe(marks);
   }
   expect((SOURCE.match(/class="flip-section"/g) ?? []).length).toBe(1);
-  expect((SOURCE.match(/class="ckw"/g) ?? []).length).toBe(8); // the warm-up and seven check sets
+  expect((SOURCE.match(/class="ckw"/g) ?? []).length).toBe(9); // the warm-up, seven check sets and "Push it!"
 });
 
 test('every word in the "Words you need" strip and every {term:} on the page is in the glossary, and the new terms are Year 2', async () => {
@@ -1256,4 +1258,32 @@ test('every sin, cos, tan, sec, cosec and cot on the page and in its figures tak
   const figureText = Object.keys(figures).map((id) => figures[id]());
   const pageSourceWithoutAnswers = SOURCE.replace(/data-(answers|if)="[^"]*"/g, 'data-$1=""');
   expect([...unbracketedTrigSnippets(pageSourceWithoutAnswers), ...figureText.flatMap(unbracketedTrigSnippets)]).toEqual([]);
+});
+
+// ---------- "Push it!": the two questions that end the page, each recomputed here (test/support/push-it.ts compares) ----------
+const isPushIt = push.isPushItQuestion('series-geometric.html');
+
+test('"Push it!": 1/3 + 2/9 + 3/27 + ... adds up to 3/4, and each term is 3 times all that follow when r = 1/4', async () => {
+  let total = 0;
+  let geometric = 0;
+  for (let n = 1; n <= 200; n += 1) { total += n / 3 ** n; geometric += 1 / 3 ** n; }
+  // S - S/3 is the geometric series 1/3 + 1/9 + ...
+  expect(total - total / 3).toBeCloseTo(geometric, 12);
+
+  /** For first term 1 and ratio r: the first term minus `times` times the sum of every later term (added up, not from a formula). */
+  const firstMinusMultipleOfRest = (r: number, times: number) => { let rest = 0; for (let n = 1; n <= 4000; n += 1) rest += r ** n; return 1 - times * rest; };
+  const ratioFor = (gap: (r: number) => number) => { let low = 0.01; let high = 0.99; for (let i = 0; i < 80; i += 1) { const middle = (low + high) / 2; if (gap(middle) > 0) low = middle; else high = middle; } return (low + high) / 2; };
+  const ratio = ratioFor((r) => firstMinusMultipleOfRest(r, 3));
+  const restIsThreeTimesTerm = ratioFor((r) => 3 - (1 - firstMinusMultipleOfRest(r, 1))); // the later terms add up to 3 times the term
+  // the sum of the whole series used in place of the later terms: 1 = 3/(1 - r)
+  const fromWholeSum = 1 - 3;
+  await push.expectPushIt('series-geometric.html', [
+    { find: 'Find its sum to infinity', key: push.number(total, 1e-9), accept: ['3/4', '0.75'], reject: ['1/2', '3/2', '1'], slips: [
+      { typed: '1/2', is: push.number(geometric, 1e-9), says: /sum of the geometric series left after you subtract/ },
+      { typed: '3/2', is: push.number(geometric / (1 / 3), 1e-9), says: /not frac\(1, 3\)S/ }] },
+    { find: 'every term is 3 times the sum of all the terms that come after it', key: push.number(ratio, 1e-9), accept: ['1/4', '0.25'], reject: ['1/3', '3/4', '4', '-2'], slips: [
+      { typed: '1/3', is: push.number(1 / 3), says: /3 times the next term only/ },
+      { typed: '3/4', is: push.number(restIsThreeTimesTerm, 1e-9), says: /the other way round/ },
+      { typed: '-2', is: push.number(fromWholeSum), says: /sum of the whole series, first term included/ }] },
+  ]);
 });

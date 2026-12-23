@@ -105,8 +105,8 @@ function renderBookContent(page, raw) {
   checkClosedAttributes(raw, page.slug);
   let html = raw;
   if (topic) html = addQuestionIds(html, topic.id);
-  html = markPushSection(html, `a-level ${topic ? topic.id : page.slug}`); // mixed-practice pages have no topic
   else if (page.questionIdPrefix) html = addQuestionIds(html, page.questionIdPrefix);
+  html = markPushSection(html, `a-level ${topic ? topic.id : page.slug}`); // mixed-practice pages have no topic
   if (topic) {
     html = expandKnowMore(html, {
       entry: EXTENSIONS[topic.id],

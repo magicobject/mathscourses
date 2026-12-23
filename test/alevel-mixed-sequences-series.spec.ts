@@ -6,7 +6,7 @@ import { loadMixedPage, registerMixedStructureTests, root, roots, derivative } f
 const FILE = 'mixed-sequences-series.html';
 const { expectKeysToBe, expectSlip, expectListKeys } = loadMixedPage(FILE);
 
-registerMixedStructureTests({ file: FILE, heading: 'Mixed problems: sequences and series', count: 8, exampleQuestions: [2], topicLines: 7 });
+registerMixedStructureTests({ file: FILE, heading: 'Mixed problems: sequences and series', count: 9, exampleQuestions: [2], topicLines: 7, pushQuestions: [9] });
 
 /** The sum of the first n terms of the arithmetic sequence a, a + d, ... added term by term. */
 const arithmeticSum = (a: number, d: number, n: number) => { let total = 0; for (let k = 0; k < n; k += 1) total += a + k * d; return total; };
@@ -89,4 +89,20 @@ test('8 (challenge): S(n) = 2^(n+1) - n - 2 has tenth term 1023', () => {
   expect(S(1)).toBe(1); // the first term is 1, as 2^1 - 1 says
   expectSlip(8, '2036', S(10), /sum of the first ten/);
   expectSlip(8, '1024', S(10) - (2 ** 10 - 10 - 2), /Put n-1 in place of n in every part/);
+});
+
+test('9 (push it): the sum of 2^k times nCk first passes one million at n = 13', () => {
+  /** Row n of Pascal's triangle, built by adding. */
+  const row = (n: number) => { let r = [1]; for (let i = 0; i < n; i += 1) r = [1, ...r.slice(1).map((v, k) => v + r[k]), 1]; return r; };
+  const weighted = (n: number) => row(n).reduce((total, c, k) => total + c * 2 ** k, 0);
+  let n = 1;
+  while (weighted(n) <= 1e6) n += 1;
+  expectKeysToBe(9, n);
+  expect(weighted(n - 1)).toBe(531441); // the value the message for 12 quotes
+  expect(weighted(n)).toBe(1594323);
+  expectSlip(9, '12', n - 1, /less than one million/);
+  let plain = 1; // the sum without the powers of 2
+  while (row(plain).reduce((a, b) => a + b, 0) <= 1e6) plain += 1;
+  expectSlip(9, '20', plain, /without the powers of 2/);
+  expectSlip(9, '12.6', Math.log(1e6) / Math.log(3), /whole number/, 2);
 });

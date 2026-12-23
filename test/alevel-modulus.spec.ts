@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
 import { plainExpect } from './support/plain-expect';
+import * as push from './support/push-it';
 
 // Checks for the Modulus page that a general test cannot make:
 //   - every typed key is RECOMPUTED here from the question's own numbers (an equation by scanning for the places where the two sides
@@ -324,10 +325,11 @@ test('every typed key is recomputed, and every wrong-answer value is tied to the
     }
     for (const w of q.wrongs) if (!w.claimed) problems.push(`${c.find}: wrong-answer entry "${w.values.join(' | ')}" has no recomputed slip`);
   }
-  for (const q of qs) if (q.answers.length > 0 && !checked.has(q)) problems.push(`no recomputed key for: ${q.plain.slice(0, 70)}`);
+  // the two "Push it!" questions are recomputed in their own test at the end of this file
+  for (const q of qs) if (q.answers.length > 0 && !checked.has(q) && !isPushIt(q.block)) problems.push(`no recomputed key for: ${q.plain.slice(0, 70)}`);
   expect(problems).toEqual([]);
-  expect(CHECKS.length).toBe(qs.filter((q) => q.type !== 'mc').length);
-  expect(qs.length).toBe(CHECKS.length + qs.filter((q) => q.type === 'mc').length);
+  expect(CHECKS.length).toBe(qs.filter((q) => q.type !== 'mc' && !isPushIt(q.block)).length);
+  expect(qs.length).toBe(CHECKS.length + qs.filter((q) => q.type === 'mc').length + 2);
   expect(qs.filter((q) => q.type === 'mc').length).toBe(13);
 });
 
@@ -1208,7 +1210,7 @@ test('the page has at least 55 questions, one ladder and one solution on each, a
   for (const area of [/x\^2-3x\+1/, /area of triangle ABC/, /f\^\(-1\)\(5\)/, /x\^2-2x-3 > 0/]) expect(text).toMatch(area);
   expect((exam.match(/<ul class="markscheme">/g) ?? []).length).toBe(examQs.length);
   expect((SOURCE.match(/class="flip-section"/g) ?? []).length).toBe(1);
-  expect((SOURCE.match(/class="ckw"/g) ?? []).length).toBe(12); // the warm-up and eleven check sets (one is more practice on earlier sections)
+  expect((SOURCE.match(/class="ckw"/g) ?? []).length).toBe(13); // the warm-up, eleven check sets (one is more practice on earlier sections) and "Push it!"
 });
 
 test('every word in the "Words you need" strip and every {term:} on the page is in the glossary, and the new terms are Year 2', async () => {
@@ -1270,4 +1272,41 @@ test('every axis letter drawn is the one the figure names, and no blank repeats 
     }
   }
   expect(problems).toEqual([]);
+});
+
+// ---------- "Push it!": the two questions that end the page, each recomputed here (test/support/push-it.ts compares) ----------
+const isPushIt = push.isPushItQuestion('modulus.html');
+
+test('"Push it!": the least total distance to the houses at 2, 5 and 20 km is 18 km, and ||x - 2| - 5| = k has three solutions only for k = 5', async () => {
+  const houses = [2, 5, 20];
+  const total = (x: number) => houses.reduce((sum, house) => sum + Math.abs(x - house), 0);
+  let bestPlace = 0;
+  for (let step = 0; step <= 2500; step += 1) if (total(step / 100) < total(bestPlace)) bestPlace = step / 100;
+  const mean = houses.reduce((a, b) => a + b, 0) / houses.length;
+
+  // ||x - 2| - 5| = k: |x - 2| is 5 + k or 5 - k, and a modulus cannot be negative
+  const nested = (x: number) => Math.abs(Math.abs(x - 2) - 5);
+  const solutions = (k: number) => {
+    const distances = [5 + k, 5 - k].filter((d) => d >= 0);
+    const found = [...new Set(distances.flatMap((d) => [2 - d, 2 + d]))].sort((a, b) => a - b);
+    for (const x of found) expect(nested(x)).toBeCloseTo(k, 12);
+    // and a fine scan finds no crossing anywhere else
+    for (let x = -40.00005; x < 40; x += 0.0001) if ((nested(x) - k) * (nested(x + 0.0001) - k) < 0) expect(found.some((s) => Math.abs(s - x) < 0.001), `a crossing near ${x} for k = ${k}`).toBe(true);
+    return found;
+  };
+  const withThree = [0, 0.5, 1, 2.5, 4.99, 5, 5.01, 6, 9].filter((k) => solutions(k).length === 3);
+  expect(withThree).toEqual([5]);
+  const three = solutions(5);
+  await push.expectPushIt('modulus.html', [
+    { find: 'Find the least possible value of this total', key: push.number(total(bestPlace)), accept: ['18', '18.0'], reject: ['5', '21', '22', '24'], slips: [
+      { typed: '22', is: push.number(total(mean)), says: /depot at 9 km, the mean/ },
+      { typed: '24', is: push.number(total((Math.min(...houses) + Math.max(...houses)) / 2)), says: /depot at 11 km, halfway between the outer houses/ },
+      { typed: '21', is: push.number(total(houses[0])), says: /depot at the house 2 km from the town/ },
+      { typed: '5', is: push.number(bestPlace), says: /That is where the depot should go/ }] },
+    { find: 'has a modulus inside a modulus', key: push.numbersInAnyOrder(three), accept: ['-8 or 2 or 12', '12 or 2 or -8'], reject: ['-8 or 12', '2', '-3 or 7', '-8 or 2 or 12 or 5'], slips: [
+      { typed: '-3 or 7', is: push.numbersInAnyOrder(solutions(0)), says: /solutions for k=0/ },
+      { typed: '-8 or 12', is: push.numbersInAnyOrder(three.filter((x) => Math.abs(x - 2) > 0)), says: /abs\(x-2\) can also be 0/ },
+      { typed: '2 or 12', is: push.numbersInAnyOrder(three.filter((x) => x >= 2)), says: /second solution, to the left of 2/ },
+      { typed: '5', is: push.number(withThree[0]), says: /That is the value of k/ }] },
+  ]);
 });

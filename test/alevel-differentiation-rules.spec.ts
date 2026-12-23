@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
 import { unbracketedTrigSnippets } from './support/trig-brackets';
+import * as push from './support/push-it';
 
 // Checks for the Differentiating standard functions page that a general test cannot make:
 //   - every typed key is RECOMPUTED here from the question's own function: a derivative key is compared, at several values of x, with a
@@ -202,7 +203,8 @@ test('every typed key is recomputed, and every wrong-answer value is tied to the
     }
     for (const w of q.wrongs) if (!w.claimed) problems.push(`${c.find}: wrong-answer entry "${w.values.slice(0, 2).join(' | ')}" has no recomputed slip`);
   }
-  const typed = qs.filter((q) => q.answers.length > 0 && !q.plain.includes('x sqrt(x+3)'));
+  // the two "Push it!" questions are recomputed in their own test at the end of this file
+  const typed = qs.filter((q) => q.answers.length > 0 && !q.plain.includes('x sqrt(x+3)') && !isPushIt(q.block));
   for (const q of typed) if (!checked.has(q)) problems.push(`no recomputed key for: ${q.plain.slice(0, 70)}`);
   expect(problems).toEqual([]);
   expect(NCHECKS.length + ECHECKS.length).toBe(typed.length);
@@ -896,4 +898,38 @@ test('every sin, cos, tan, sec, cosec, cot and inverse on the page and in its fi
   const figureText = Object.keys(figures).map((id) => figures[id]());
   const pageSourceWithoutAnswers = SOURCE.replace(/data-(answers|if)="[^"]*"/g, 'data-$1=""');
   expect([...unbracketedTrigSnippets(pageSourceWithoutAnswers), ...figureText.flatMap(unbracketedTrigSnippets)]).toEqual([]);
+});
+
+// ---------- "Push it!": the two questions that end the page, each recomputed here (test/support/push-it.ts compares) ----------
+const isPushIt = push.isPushItQuestion('differentiation-rules.html');
+
+test('"Push it!": the wrong product rule is right for e^(4x) e^(bx) when b = 4/3, and the least value of x^x is 0.692', async () => {
+  const derivative = (f: (x: number) => number, x: number) => (f(x + 1e-6) - f(x - 1e-6)) / 2e-6;
+  const u = (x: number) => Math.exp(4 * x);
+  // the true derivative of uv minus the student's u'v', at a fixed x: 0 when the student's rule happens to work
+  const mismatch = (b: number) => { const v = (x: number) => Math.exp(b * x); return derivative((x) => u(x) * v(x), 0.1) - derivative(u, 0.1) * derivative(v, 0.1); };
+  let low = 0.5; let high = 3; // one change of sign between these
+  expect(mismatch(low) * mismatch(high)).toBeLessThan(0);
+  for (let i = 0; i < 60; i += 1) { const middle = (low + high) / 2; if (mismatch(low) * mismatch(middle) <= 0) high = middle; else low = middle; }
+  const b = (low + high) / 2;
+  // "if b = 4 the true derivative is 8e^(8x), but the student writes 16e^(8x)"
+  const sameAsU = (x: number) => Math.exp(4 * x);
+  expect(derivative((x) => u(x) * sameAsU(x), 0) / Math.exp(0)).toBeCloseTo(8, 4);
+  expect(derivative(u, 0) * derivative(sameAsU, 0)).toBeCloseTo(16, 4);
+
+  // the least value of x^x for x > 0: a fine scan, then narrowed
+  const curve = (x: number) => x ** x;
+  let lowestX = 0.001;
+  for (let x = 0.001; x < 5; x += 0.001) if (curve(x) < curve(lowestX)) lowestX = x;
+  let left = lowestX - 0.001; let right = lowestX + 0.001;
+  for (let i = 0; i < 80; i += 1) { const a = left + (right - left) / 3; const c = right - (right - left) / 3; if (curve(a) < curve(c)) right = c; else left = a; }
+  lowestX = (left + right) / 2;
+  await push.expectPushIt('differentiation-rules.html', [
+    { find: 'Find the value of b for which it does', key: push.number(b, 1e-6), accept: ['4/3', '1 1/3'], reject: ['3/4', '4', '1.3'], slips: [
+      { typed: '4/5', is: push.number(4 / (4 + 1)), says: /sign wrong in 4b=4\+b/ }, // 4b = 4 - b
+      { typed: '4', is: push.number(4), says: /true derivative is 8e\^\(8x\), but the student writes 16e\^\(8x\)/ }] },
+    { find: 'Find the least value of y, to 3 significant figures', key: push.number(push.toSignificantFigures(curve(lowestX), 3)), accept: ['0.692', '.692'], reject: ['0.69', '0.7', '0.368'], slips: [
+      { typed: '0.368', is: push.roundingOf(lowestX, 3), says: /x-coordinate of the lowest point/ },
+      { typed: '1', is: push.number(curve(1)), says: /rule for a\^x/ }] }, // x^x ln(x) = 0 at x = 1, where y = 1
+  ]);
 });

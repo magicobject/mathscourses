@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
+import * as push from './support/push-it';
 
 // Checks for The trapezium rule page that a general test cannot make. The page is full of claims about numbers and shapes, so each
 // one is recomputed here by brute force (never retyped from the page):
@@ -201,7 +202,8 @@ test('every typed key is recomputed, and every wrong-answer value is tied to the
     }
     for (const w of q.wrongs) if (!w.claimed) problems.push(`${c.find}: wrong-answer entry "${w.values.slice(0, 2).join(' | ')}" has no recomputed slip`);
   }
-  const typed = qs.filter((q) => q.type === 'typed');
+  // the two "Push it!" questions are recomputed in their own test at the end of this file
+  const typed = qs.filter((q) => q.type === 'typed' && !isPushIt(q.block));
   for (const q of typed) if (!checked.has(q)) problems.push(`no recomputed key for: ${q.plain.slice(0, 70)}`);
   expect(CHECKS.length).toBe(typed.length);
   expect(typed.length).toBeGreaterThanOrEqual(40);
@@ -1100,4 +1102,34 @@ test('the ways a student types an answer are accepted, and a wrong one is not', 
   const e2 = err.find((k) => k.includes('e^x'))!;
   for (const t of ['e^x', 'e^(x)']) expect(matches(t, e2, 'exact'), t).toBe(true);
   expect(matches('e^2x', e2, 'exact')).toBe(false);
+});
+
+// ---------- "Push it!": the two questions that end the page, each recomputed here (test/support/push-it.ts compares) ----------
+const isPushIt = push.isPushItQuestion('trapezium-rule.html');
+
+test('"Push it!": estimates 5.2 and 4.6 with the error quartered give 4.4, and one strip is exact for x^3 + kx^2 from 0 to 2 when k = -3', async () => {
+  const [twoStrips, fourStrips] = [5.2, 4.6];
+  // (fourStrips - exact) is a quarter of (twoStrips - exact): find the exact value by a search, not a formula
+  const quarterGap = (exact: number) => (fourStrips - exact) - (twoStrips - exact) / 4;
+  let low = 0; let high = fourStrips;
+  expect(quarterGap(low) * quarterGap(high)).toBeLessThan(0);
+  for (let i = 0; i < 80; i += 1) { const middle = (low + high) / 2; if (quarterGap(low) * quarterGap(middle) <= 0) high = middle; else low = middle; }
+  const exact = Math.round(((low + high) / 2) * 1e9) / 1e9;
+  const difference = twoStrips - fourStrips;
+
+  const curve = (k: number) => (x: number) => x ** 3 + k * x * x;
+  const simpson = (f: (x: number) => number, a: number, b: number) => { const n = 2000; const h = (b - a) / n; let s = f(a) + f(b); for (let i = 1; i < n; i += 1) s += f(a + i * h) * (i % 2 ? 4 : 2); return (s * h) / 3; };
+  const oneStrip = (f: (x: number) => number, a: number, b: number) => ((b - a) / 2) * (f(a) + f(b));
+  const kWhere = (estimate: (k: number) => number) => { let a = -20; let b = 20; const gap = (k: number) => estimate(k) - simpson(curve(k), 0, 2); for (let i = 0; i < 80; i += 1) { const m = (a + b) / 2; if (gap(a) * gap(m) <= 0) b = m; else a = m; } return Math.round(((a + b) / 2) * 1e9) / 1e9 + 0; };
+  const k = kWhere((value) => oneStrip(curve(value), 0, 2));
+  const withHalfWidthOne = kWhere((value) => (1 / 2) * (curve(value)(0) + curve(value)(2))); // h taken as 1
+  await push.expectPushIt('trapezium-rule.html', [
+    { find: 'Find the exact value of the integral', key: push.number(exact), accept: ['4.4', '4.40'], reject: ['4.9', '4', '4.45', '4.6'], slips: [
+      { typed: '4.9', is: push.number((twoStrips + fourStrips) / 2), says: /halfway between the two estimates/ },
+      { typed: '4', is: push.number(fourStrips - difference, 1e-9), says: /whole difference between the estimates away from 4\.6/ },
+      { typed: '4.45', is: push.number(fourStrips - difference / 4, 1e-9), says: /a quarter of the difference/ }] },
+    { find: 'For one value of k it gives the exact value', key: push.number(k), accept: ['-3', 'k=-3'], reject: ['3', '0', '-4'], slips: [
+      { typed: '3', is: push.number(-k), says: /Check the signs/ },
+      { typed: '0', is: push.number(withHalfWidthOne), says: /You used h=1/ }] },
+  ]);
 });

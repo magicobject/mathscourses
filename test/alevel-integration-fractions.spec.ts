@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
+import * as push from './support/push-it';
 
 // Checks for the Integrating with partial fractions page that a general test cannot make:
 //   - every typed key is RECOMPUTED here from the question's own integrand or equation: an indefinite integral is right when ITS
@@ -288,9 +289,10 @@ test('every typed key is recomputed from the maths, and every wrong-answer value
       problems.push(`${c.find}: wrong-answer entry "${w.values.slice(0, 2).join(' | ')}" has no recomputed slip`);
     }
   }
-  for (const q of qs) if (!checked.has(q)) problems.push(`no recomputed key for: ${q.plain.slice(0, 70)}`);
-  expect(CASES.length).toBe(typedQs().length);
-  expect(questions().length).toBe(55);
+  // the typed "Push it!" questions are recomputed in their own test at the end of this file
+  for (const q of qs) if (!checked.has(q) && !isPushIt(q.block)) problems.push(`no recomputed key for: ${q.plain.slice(0, 70)}`);
+  expect(CASES.length).toBe(typedQs().filter((q) => !isPushIt(q.block)).length);
+  expect(questions().length).toBe(57); // 55 and the two "Push it!" questions
   expect(problems).toEqual([]);
 });
 
@@ -584,10 +586,10 @@ test('the page states its scope, its board coverage and the conventions for typi
 
 test('the page has the questions, sets, figures and sections the book asks for', () => {
   const qs = questions();
-  expect(qs.length).toBe(55);
-  expect(CASES.length + 12).toBe(qs.length);
+  expect(qs.length).toBe(57);
+  expect(CASES.length + 12 + 2).toBe(qs.length); // 12 multiple-choice questions and the two typed "Push it!" questions
   expect([...SOURCE.matchAll(/<h2>(\d)\. ([^<]*)/g)].map((m) => `${m[1]}. ${m[2].trim()}`)).toEqual(['1. One bracket in the denominator', '2. A squared bracket in the denominator', '3. Two different brackets', '4. Three brackets, and a repeated bracket', '5. Exact values of definite integrals', '6. Partial fractions, or another method?']);
-  expect((SOURCE.match(/<section class="ckw">/g) ?? []).length).toBe(9);
+  expect((SOURCE.match(/<section class="ckw">/g) ?? []).length).toBe(10); // nine, and "Push it!"
   expect((SOURCE.match(/class="flip-section"/g) ?? []).length).toBe(1);
   expect((SOURCE.match(/class="worked faded"/g) ?? []).length).toBe(6);
   expect((SOURCE.match(/<div class="worked">/g) ?? []).length).toBe(25);
@@ -1171,4 +1173,35 @@ test('a question for labelled A and B accepts only the labelled or bracketed lis
   const first = asking[0];
   for (const bad of ['3,2', 'A=3,B=2', '3 and 2']) expect(matches(bad, first.answers, first.mode), bad).toBe(false);
   for (const good of ['A=2, B=3', 'A=2,B=3', '(2,3)']) expect(matches(good, first.answers, first.mode), good).toBe(true);
+});
+
+// ---------- "Push it!": the two questions that end the page, each recomputed here (test/support/push-it.ts compares) ----------
+const isPushIt = push.isPushItQuestion('integration-fractions.html');
+
+test('"Push it!": the integral of 1/(x^2 (x + 1)) without A, B and C, and the area under 1/(x(x + 1)) from 1 onwards tends to ln 2', async () => {
+  /** A typed answer that differentiates to the integrand for x > 0, and has the constant c added once. */
+  const antiderivativeOf = (integrand: Fn, shown: string) => push.typedAs(`an integral of ${shown}, with + c`, (typed) => [0.4, 1.1, 2.7, 5.3].every((x) => {
+    const at = (value: number, c: number) => push.typedValue(typed, { x: value, c });
+    return close(D((t) => at(t, 0.3), x), integrand(x), 1e-6) && close(at(x, 1.3) - at(x, 0.3), 1, 1e-9);
+  }));
+  const whole: Fn = (x) => 1 / (x * x * (x + 1));
+  // the split the question describes, checked: 1/(x^2 (x+1)) = 1/x^2 - (1/x - 1/(x+1))
+  for (const x of [0.3, 1.9, 6]) expect(1 / (x * x) - (1 / x - 1 / (x + 1))).toBeCloseTo(whole(x), 10);
+
+  // A(k) for large k: with x = e^t the integrand 1/(x(x+1)) dx becomes 1/(e^t + 1) dt, and what is left after t = 40 is less than e^(-40)
+  const limit = I((t) => 1 / (Math.exp(t) + 1), 0, 40, 40000);
+  const area = (k: number) => I((x) => 1 / (x * (x + 1)), 1, k);
+  expect(area(50)).toBeLessThan(area(500));
+  expect(area(500)).toBeLessThan(limit);
+  const upperLimitAlone = Math.log(1e12 / (1e12 + 1)); // what [ln(x/(x+1))] gives at a very large k
+  await push.expectPushIt('integration-fractions.html', [
+    { find: 'without any letters A, B and C', key: antiderivativeOf(whole, '1/(x^2 (x+1))'), accept: ['ln|x+1|-ln|x|-1/x+c', 'ln(x+1)-ln(x)-1/x+c', '-1/x-ln(x)+ln(x+1)+c', 'c+ln(x+1)-ln(x)-1/x'], reject: ['ln|x+1|-ln|x|-1/x', 'ln(x+1)-ln(x)+1/x+c', 'ln(x+1)+ln(x)-1/x+c'], slips: [
+      { typed: 'ln(x+1)-ln(x)+1/x+c', is: antiderivativeOf((x) => 1 / (x + 1) - 1 / x - 1 / (x * x), 'the fractions with the integral of 1/x^2 given the wrong sign'), says: /Check the integral of frac\(1, x\^2\)/ },
+      { typed: '-ln(x+1)+ln(x)-1/x+c', is: antiderivativeOf((x) => 1 / (x * x) + (1 / x - 1 / (x + 1)), 'the second fraction added'), says: /second fraction is taken away, so the signs of both its pieces change/ },
+      { typed: '-ln(x+1)-ln(x)-1/x+c', is: antiderivativeOf((x) => 1 / (x * x) - 1 / x - 1 / (x + 1), 'the minus sign given to the first piece only'), says: /not only the first/ }] },
+    { find: 'It gets as close as you like to a number L', key: push.number(limit, 1e-9), accept: ['ln2', 'ln(2)', 'ln 2'], reject: ['ln3', '2', '-ln2'], slips: [
+      { typed: '0', is: push.number(Math.round(upperLimitAlone * 1e9) / 1e9 + 0), says: /what the upper limit gives as k gets large/ },
+      { typed: '-ln2', is: push.number(-limit, 1e-9), says: /You added the value at the lower limit/ },
+      { typed: '0.693', is: push.roundingOf(limit, 2), says: /That is a decimal/, sameValue: true }] },
+  ]);
 });

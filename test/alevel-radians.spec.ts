@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
 import { unbracketedTrigSnippets } from './support/trig-brackets';
+import * as push from './support/push-it';
 
 // Checks for the Radians, arcs and sectors page that a general test cannot make:
 //   - every typed key is RECOMPUTED here from the question's own numbers (by formula, or by scanning for every root),
@@ -224,7 +225,8 @@ test('every typed key is recomputed, and every wrong-answer value is tied to the
     }
     for (const w of q.wrongs) if (!w.claimed) problems.push(`${c.find}: wrong-answer entry "${w.values.slice(0, 2).join(' | ')}" has no recomputed slip`);
   }
-  const typed = qs.filter((q) => q.answers.length > 0);
+  // the two "Push it!" questions are recomputed in their own test at the end of this file
+  const typed = qs.filter((q) => q.answers.length > 0 && !isPushIt(q.block));
   for (const q of typed) if (!checked.has(q)) problems.push(`no recomputed key for: ${q.plain.slice(0, 70)}`);
   expect(CHECKS.length).toBe(typed.length);
   expect(qs.length).toBeGreaterThanOrEqual(55);
@@ -1329,4 +1331,37 @@ test('every sin, cos, tan, sec, cosec and cot on the page and in its figures tak
   const figures = FIGURES as Record<string, () => string>;
   const figureText = Object.keys(figures).map((id) => figures[id]());
   expect([...unbracketedTrigSnippets(SOURCE), ...figureText.flatMap(unbracketedTrigSnippets)]).toEqual([]);
+});
+
+// ---------- "Push it!": the two questions that end the page, each recomputed here (test/support/push-it.ts compares) ----------
+const isPushIt = push.isPushItQuestion('radians.html');
+
+test('"Push it!": a sector with whole-number radius and angle has area equal to perimeter for r = 3, 4 or 6, and sin(x radians) = sin(x degrees) first at x = 3.09', async () => {
+  // every whole-number radius up to 2000 with every whole-number angle less than a full turn
+  const pairs: [number, number][] = [];
+  for (let r = 1; r <= 2000; r += 1) for (let theta = 1; theta < 2 * Math.PI; theta += 1) if (r * r * theta === 2 * (2 * r + r * theta)) pairs.push([r, theta]);
+  const radii = pairs.map(([r]) => r).sort((a, b) => a - b);
+  // r = 2 + 4/theta is less than 3 once theta is more than 4, so no radius past the ones found
+  const someOf = (count: number) => push.typedAs(`${count} of the radii`, (typed) => { const got = typed.split(/\s+or\s+/).map(Number); return got.length === count && new Set(got).size === count && got.every((v) => radii.includes(v)); });
+
+  const difference = (x: number) => Math.sin(x) - Math.sin((x * Math.PI) / 180);
+  const crossings: number[] = [];
+  for (let x = 0.00005; x < 10; x += 0.0001) {
+    if (difference(x) * difference(x + 0.0001) >= 0) continue;
+    let low = x; let high = x + 0.0001;
+    for (let i = 0; i < 60; i += 1) { const middle = (low + high) / 2; if (difference(low) * difference(middle) <= 0) high = middle; else low = middle; }
+    crossings.push((low + high) / 2);
+  }
+  expect(crossings.length).toBeGreaterThanOrEqual(2);
+  const subtracted = Math.PI / (1 - Math.PI / 180); // x - (x in radians of the degree angle) = pi, the two angles subtracted
+  await push.expectPushIt('radians.html', [
+    { find: 'Find every possible value of r', key: push.numbersInAnyOrder(radii), accept: ['3 or 4 or 6', '6 or 4 or 3'], reject: ['3 or 4', '1 or 2 or 4', '6', '3 or 4 or 6 or 8'], slips: [
+      { typed: '1 or 2 or 4', is: push.numbersInAnyOrder(pairs.map(([, theta]) => theta)), says: /Those are the values of theta/ },
+      { typed: '3 or 4', is: someOf(2), says: /You have missed one/ },
+      { typed: '6', is: someOf(1), says: /That value works, but there are others/ }] },
+    { find: 'Find the smallest positive x for which this happens', key: push.number(push.toSignificantFigures(crossings[0], 3)), accept: ['3.09'], reject: ['3.1', '3.08', '3.14', '6.39'], slips: [
+      { typed: '3.20', is: push.roundingOf(subtracted, 1), says: /You subtracted the two angles/ },
+      { typed: '6.39', is: push.roundingOf(crossings[1], 2), says: /That value works too/ },
+      { typed: '0', is: push.number(0), says: /asks for a positive x/ }] },
+  ]);
 });
