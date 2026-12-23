@@ -117,6 +117,8 @@ function runUnitTestsOnlyAndExit() {
   // A run in this worktree (a queued-up test:changed, or Playwright by hand) is using public/: do not rebuild under it.
   if (!playwrightRunningHere() && !holderIsThisWorktree()) sh('node scripts/build.mjs');
   sh('node --test test-unit/*.test.mjs');
+  // Read by the Stop hook: success with this line is not a pass, so it runs again next time and says what was skipped.
+  console.log('MW_PARTIAL_RUN: the browser tests did not run here, because another test run was going.');
   process.exit(0);
 }
 if (fromHook && playwrightRunningHere()) runUnitTestsOnlyAndExit();

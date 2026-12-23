@@ -36,6 +36,7 @@ test('with another run holding the lock, the hook builds, runs the unit tests on
     const run = runAsHook(root);
     assert.equal(run.status, 0, run.stdout + run.stderr);
     assert.match(run.stdout, /running the unit tests only/);
+    assert.match(run.stdout, /^MW_PARTIAL_RUN: the browser tests did not run/m);
     assert.doesNotMatch(run.stdout, /playwright test/);
     assert.ok(existsSync(join(root, 'built.txt')));
     assert.ok(!existsSync(passedMarkerPathFor(root)), 'a unit-only run is not a pass of the scope');
