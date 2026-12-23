@@ -8,8 +8,10 @@ import { join } from 'node:path';
 import { FIGURES } from '../src/book/fmech/figures/vertical-circles.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/vertical-circles.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/vertical-circles.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
-const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'vertical-circles.html'), 'utf8');
+const fullPage = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'vertical-circles.html'), 'utf8');
+const page = withoutPushIt(fullPage); // the optional "Push it!" questions are checked in fmech-push-it.test.mjs
 
 // ---- independent formulae -------------------------------------------------------------------------------------
 const G = 9.8;
@@ -153,10 +155,10 @@ test('the worked results printed on the page are the recomputed ones', () => {
 test('the review fixes: four times too big, the whole-acceleration example, the AQA skip line and the new letters', () => {
   const wrongTop = tensionAt(0.2, 0.6, 36, 180) / tensionAt(0.2, 0.6, speedSquaredAt(6, 0.6, 180), 180);
   assert.ok(wrongTop > 4 && wrongTop < 5, `the slip makes the tension ${wrongTop.toFixed(2)} times too big`);
-  assert.ok(page.includes('more than four times too big'));
-  assert.ok(page.includes(Math.hypot(10, G * sin(30)).toFixed(3)), 'the whole acceleration, 11.136');
-  assert.ok(page.includes('AQA students can skip these questions'));
-  for (const letter of ['{m:w}', '{m:l}', '{m:T_1}', '{m:T_2}']) assert.ok(/<b>The letters on this page\.<\/b>[^]*?\{\/page-facts\}/.exec(page)[0].includes(letter), letter);
+  assert.ok(fullPage.includes('more than four times too big'));
+  assert.ok(fullPage.includes(Math.hypot(10, G * sin(30)).toFixed(3)), 'the whole acceleration, 11.136');
+  assert.ok(fullPage.includes('AQA students can skip these questions'));
+  for (const letter of ['{m:w}', '{m:l}', '{m:T_1}', '{m:T_2}']) assert.ok(/<b>The letters on this page\.<\/b>[^]*?\{\/page-facts\}/.exec(fullPage)[0].includes(letter), letter);
   // the exam hoop question is built on the speed at the highest point, and the lowest minus the highest is 6 m g whatever w is
   assert.ok(Math.abs(reactionFromTop(0.8, 0.9, 3.2, 0) - reactionFromTop(0.8, 0.9, 3.2, 180) - 6 * 0.8 * G) < 1e-9);
   // the exam answers are not on a rounding edge
@@ -217,7 +219,7 @@ test('the figures are on the page and drawn from the numbers the page states', (
 });
 
 test('the letters keep one meaning: no period as T, no centrifugal, no "book", no particles P and Q', () => {
-  const text = page.replace(/\{md?:[^}]*\}/g, ' ').replace(/<[^>]+>/g, ' ');
+  const text = fullPage.replace(/\{md?:[^}]*\}/g, ' ').replace(/<[^>]+>/g, ' ');
   assert.doesNotMatch(text, /centrifugal|\bbook\b/i);
-  assert.doesNotMatch(page, /particle[s]? P\b|\bQ\b/);
+  assert.doesNotMatch(fullPage, /particle[s]? P\b|\bQ\b/);
 });

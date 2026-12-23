@@ -16,9 +16,11 @@ import { matches } from '../public/js/book-answer.mjs';
 import { FIGURES } from '../src/book/mech/figures/forces-equilibrium.mjs';
 import { assertAccuracyConvention } from './support/mech-accuracy-line.mjs';
 import { expandedMechPageSource } from './support/mech-page-source.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
 const PAGE = join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'a-level-mechanics', 'forces-equilibrium.html');
-const SOURCE = await expandedMechPageSource('forces-equilibrium'); // the page with its {page-facts} block written out, as the build does
+const FULL_SOURCE = await expandedMechPageSource('forces-equilibrium'); // the page with its {page-facts} block written out, as the build does
+const SOURCE = withoutPushIt(FULL_SOURCE); // the optional "Push it!" questions are checked in mech-push-it.test.mjs
 const G = 9.8;
 
 // ---------- this file's own mechanics ----------
@@ -374,12 +376,12 @@ test('the numbers in a figure are the numbers on the page, and a question figure
 });
 
 test('the page keeps the mechanics conventions: modelling section, g = 9.8, no "just", a Flip it section, units in words', () => {
-  assert.match(SOURCE, /<h2>Modelling assumptions<\/h2>/);
-  for (const word of ['particle', 'light', 'inextensible', 'smooth', 'rough']) assert.match(SOURCE.split('<h2>Modelling assumptions</h2>')[1], new RegExp(word, 'i'), `${word} is explained`);
-  assert.match(SOURCE, /g=9\.8/);
-  assert.doesNotMatch(SOURCE, /\bjust\b|\bsimply\b|\bobviously\b|\bclearly\b|\beasy\b|\beasily\b/i);
-  assert.match(SOURCE, /<section class="flip-section">/);
-  assert.doesNotMatch(SOURCE, /@|https?:\/\//, 'no email address and no external link');
+  assert.match(FULL_SOURCE, /<h2>Modelling assumptions<\/h2>/);
+  for (const word of ['particle', 'light', 'inextensible', 'smooth', 'rough']) assert.match(FULL_SOURCE.split('<h2>Modelling assumptions</h2>')[1], new RegExp(word, 'i'), `${word} is explained`);
+  assert.match(FULL_SOURCE, /g=9\.8/);
+  assert.doesNotMatch(FULL_SOURCE, /\bjust\b|\bsimply\b|\bobviously\b|\bclearly\b|\beasy\b|\beasily\b/i);
+  assert.match(FULL_SOURCE, /<section class="flip-section">/);
+  assert.doesNotMatch(FULL_SOURCE, /@|https?:\/\//, 'no email address and no external link');
 });
 
 test('the page follows the book-wide accuracy convention (plan section 7a)', () => {

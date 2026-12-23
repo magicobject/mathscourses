@@ -9,8 +9,10 @@ import { join } from 'node:path';
 import { FIGURES } from '../src/book/fmech/figures/work-power-vectors.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/work-power-vectors.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/work-power-vectors.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
-const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'work-power-vectors.html'), 'utf8');
+const fullPage = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'work-power-vectors.html'), 'utf8');
+const page = withoutPushIt(fullPage); // the optional "Push it!" questions are checked in fmech-push-it.test.mjs
 
 // ---- independent vector arithmetic ---------------------------------------------------------------------------------
 /** An exact value written as the page writes it (no floating point dust). */
@@ -295,10 +297,10 @@ test('the figures are drawn from the numbers the page states', () => {
 
 test('the notation and wording rules of this page', () => {
   // particles are A and B throughout (no P and Q as particles); no "book"; no "centrifugal"; unit vectors are bold HTML
-  assert.doesNotMatch(page, /particle [PQ]\b|Particle [PQ]\b/);
-  assert.doesNotMatch(page.replace(/<[^>]+>/g, ' '), /\bbook\b|centrifugal/i);
-  assert.doesNotMatch(page, /vec\(i\)|vec\(j\)/);
-  assert.ok(page.includes('<b>i</b>') && page.includes('<b>j</b>'));
+  assert.doesNotMatch(fullPage, /particle [PQ]\b|Particle [PQ]\b/);
+  assert.doesNotMatch(fullPage.replace(/<[^>]+>/g, ' '), /\bbook\b|centrifugal/i);
+  assert.doesNotMatch(fullPage, /vec\(i\)|vec\(j\)/);
+  assert.ok(fullPage.includes('<b>i</b>') && fullPage.includes('<b>j</b>'));
   // the board line follows the syllabus: OCR A only, A-level only, and no other board is named
   assert.match(TOPIC_EXTRAS.facts.examBoards, /^OCR A only/);
   assert.match(TOPIC_EXTRAS.facts.examBoards, /not part of the AS course/);
@@ -309,14 +311,14 @@ test('the notation and wording rules of this page', () => {
   assert.equal(sample, '-4.6');
   assert.ok(!typed.some((q) => q.keys.some((key) => Number(key) === Number(sample))), 'the sample is not an answer');
   // no answer uses g, and every angle answer is to 3 significant figures
-  assert.doesNotMatch(page, /(?<![\d.])9\.8(?!\d)/);
+  assert.doesNotMatch(fullPage, /(?<![\d.])9\.8(?!\d)/);
   const angleQuestions = typed.filter((q) => /\bangle\b/.test(q.text) && /degrees/.test(q.text));
   assert.equal(angleQuestions.length, 3);
   for (const q of angleQuestions) assert.match(q.text, /3 significant figures/, q.text.slice(0, 60));
   // work is a number in joules: the page never writes it as a vector answer
-  assert.doesNotMatch(page, /work (?:done )?is \(\d/);
+  assert.doesNotMatch(fullPage, /work (?:done )?is \(\d/);
   // letters: P is power, T is tension, W is never work
-  assert.doesNotMatch(page, /\{m:W\s*=/);
+  assert.doesNotMatch(fullPage, /\{m:W\s*=/);
 });
 
 test('every ladder says what to do and prints no evaluated number', () => {

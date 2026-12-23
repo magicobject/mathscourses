@@ -4,10 +4,14 @@
 // questions, with tables and counts written for that page. Those tests read the page through withoutPushIt, so their
 // tables and counts stay exactly as they were. The stretch questions are checked together, in
 // test-unit/further-push-it.test.mjs, which works every answer out again and uses the tools in this file.
+//
+// The two Mechanics books do the same (test-unit/mech-push-it.test.mjs): pushItPages and pushItSection take the book's
+// folder name, and Further Pure is the default.
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
-const PAGES = join(import.meta.dirname, '..', '..', 'src', 'pages', 'courses', 'further-pure');
+const FURTHER_PURE = 'further-pure';
+const pagesFolder = (book) => join(import.meta.dirname, '..', '..', 'src', 'pages', 'courses', book);
 const HEADING = '<h2>Push it!</h2>';
 const OPENING = '<section class="ckw">';
 
@@ -34,12 +38,12 @@ export const decodeEntities = (text) => text.replace(/&#(\d+);/g, (_, n) => Stri
 /** The words of a piece of page source: tags and the {m:...} wrapper removed, entities decoded. */
 export const plainText = (html) => decodeEntities(html.replace(/\{m:([^}]*)\}/g, (_, maths) => maths.replace(/</g, '&lt;')).replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
 
-/** The ids of the Further Pure pages that have a "Push it!" section. */
-export const pushItPages = () => readdirSync(PAGES).filter((name) => name.endsWith('.html')).map((name) => name.replace(/[.]html$/, '')).filter((id) => readFileSync(join(PAGES, `${id}.html`), 'utf8').includes(HEADING));
+/** The ids of a book's pages that have a "Push it!" section (the Further Pure book unless another folder is named). */
+export const pushItPages = (book = FURTHER_PURE) => readdirSync(pagesFolder(book)).filter((name) => name.endsWith('.html')).map((name) => name.replace(/[.]html$/, '')).filter((id) => readFileSync(join(pagesFolder(book), `${id}.html`), 'utf8').includes(HEADING));
 
 /** The section's source, and its questions in page order. */
-export function pushItSection(id) {
-  const source = readFileSync(join(PAGES, `${id}.html`), 'utf8');
+export function pushItSection(id, book = FURTHER_PURE) {
+  const source = readFileSync(join(pagesFolder(book), `${id}.html`), 'utf8');
   const span = pushItSpan(source);
   if (!span) throw new Error(`${id} has no "Push it!" section`);
   const section = source.slice(span.start, span.end);

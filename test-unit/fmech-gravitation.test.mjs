@@ -12,8 +12,10 @@ import { join } from 'node:path';
 import { FIGURES, PULL_ON_ONE_KILOGRAM, EARTH_RADIUS_MILLIONS, EARTH_G } from '../src/book/fmech/figures/gravitation.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/gravitation.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/gravitation.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
-const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'gravitation.html'), 'utf8');
+const fullPage = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'gravitation.html'), 'utf8');
+const page = withoutPushIt(fullPage); // the optional "Push it!" questions are checked in fmech-push-it.test.mjs
 
 const exactText = (value) => String(Number(value.toFixed(9)));
 /** a key to 3 significant figures, keeping its zeros (49.0), and written in full when large (11200) */
@@ -297,10 +299,10 @@ test('the page facts: the board line, g used, and the typing sample is not a key
 test('letters keep their course meanings: R is the radius, no P, D, F, I, T or G as a quantity, no p or q', () => {
   const maths = [...page.matchAll(/\{m:([^}]*)\}/g)].map((m) => m[1]);
   for (const expression of maths) assert.doesNotMatch(expression.replace(/frac\(d|\bd[xtvy]\b/g, ' '), /(?<![A-Za-z_])[PDFITG](?![A-Za-z])/, expression);
-  assert.doesNotMatch(page, /\{m:[pq]\b/, 'no p or q');
-  assert.match(page, /on this page it is never a normal reaction/);
-  assert.doesNotMatch(page, /\b(just|simply|easy|easily|obviously|clearly|centrifugal)\b/i);
-  assert.doesNotMatch(page.replace(/<[^>]*>/g, ' '), /\bbook\b/i);
+  assert.doesNotMatch(fullPage, /\{m:[pq]\b/, 'no p or q');
+  assert.match(fullPage, /on this page it is never a normal reaction/);
+  assert.doesNotMatch(fullPage, /\b(just|simply|easy|easily|obviously|clearly|centrifugal)\b/i);
+  assert.doesNotMatch(fullPage.replace(/<[^>]*>/g, ' '), /\bbook\b/i);
 });
 
 test('the university paragraph is 40 to 80 words, hedged, names no institution and has no link', () => {

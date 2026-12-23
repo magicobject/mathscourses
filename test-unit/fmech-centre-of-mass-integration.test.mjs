@@ -10,8 +10,10 @@ import { join } from 'node:path';
 import { FIGURES } from '../src/book/fmech/figures/centre-of-mass-integration.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/centre-of-mass-integration.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/centre-of-mass-integration.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
-const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'centre-of-mass-integration.html'), 'utf8');
+const fullPage = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'centre-of-mass-integration.html'), 'utf8');
+const page = withoutPushIt(fullPage); // the optional "Push it!" questions are checked in fmech-push-it.test.mjs
 
 // ---- independent numerical integration ---------------------------------------------------------------------------
 const SIMPSON_STEPS = 20000;
@@ -358,28 +360,28 @@ test('the "type it like" sample in the accuracy notes is not a key', () => {
 });
 
 test('the page keeps the course letters: no P or Q particles, no "book", no "centrifugal"', () => {
-  const text = page.replace(/<[^>]+>/g, ' ');
+  const text = fullPage.replace(/<[^>]+>/g, ' ');
   assert.doesNotMatch(text, /\bbook\b/i);
   assert.doesNotMatch(text, /centrifugal/i);
-  assert.doesNotMatch(page, /\{m:[PQ]\}/);
+  assert.doesNotMatch(fullPage, /\{m:[PQ]\}/);
 });
 
 test('the four-strip table, the lesson 2 worked example and the defined letters (batch 7 review)', () => {
   // the table under the four-strip example is the midpoint strips of y = x^2 / 4
   const strips = midpointStrips((x) => (x * x) / 4, 0, 4, 4);
-  const table = /<caption>The four strips under y = x squared over 4<\/caption>([\s\S]*?)<\/table>/.exec(page)[1];
+  const table = /<caption>The four strips under y = x squared over 4<\/caption>([\s\S]*?)<\/table>/.exec(fullPage)[1];
   const cells = [...table.matchAll(/<t[dh][^>]*>([^<]*)<\/t[dh]>/g)].map((m) => m[1]);
   for (const [area, x] of strips) for (const value of [x, area, area * x]) assert.ok(cells.includes(String(value)), `${value} is in the table`);
   assert.ok(cells.includes('5.25') && cells.includes('15.5'));
   // lesson 2: rho = 4, y = 10 - 2x, the strip at x = 3 of width 0.1
   const height = 10 - 2 * 3;
   const mass = 4 * height * 0.1;
-  for (const value of [height, height * 0.1, mass, height / 2, mass * 3, mass * (height / 2)]) assert.ok(page.includes(exactText(value)), `${exactText(value)} is printed in the strip example`);
+  for (const value of [height, height * 0.1, mass, height / 2, mass * 3, mass * (height / 2)]) assert.ok(fullPage.includes(exactText(value)), `${exactText(value)} is printed in the strip example`);
   // every letter the page uses is defined in its letters paragraph
-  const letters = /<p><b>The letters on this page\.<\/b>([\s\S]*?)<\/p>/.exec(page)[1];
+  const letters = /<p><b>The letters on this page\.<\/b>([\s\S]*?)<\/p>/.exec(fullPage)[1];
   for (const letter of ['{m:a_1}', '{m:a_2}', '{m:c}', '{m:t}', '{m:a}', '{m:k}']) assert.ok(letters.includes(letter), `${letter} is defined`);
   // ladders and messages say "upper limit" and "lower limit"
-  assert.doesNotMatch(page, /top limit|bottom limit/);
+  assert.doesNotMatch(fullPage, /top limit|bottom limit/);
   // the calculator line names the exponential key
   assert.match(TOPIC_EXTRAS.facts.calculator.use, /exponential key/);
 });

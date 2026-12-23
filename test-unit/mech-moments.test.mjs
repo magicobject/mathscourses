@@ -15,9 +15,11 @@ import { join } from 'node:path';
 import { expandedMechPageSource } from './support/mech-page-source.mjs';
 import { matches } from '../public/js/book-answer.mjs';
 import { FIGURES } from '../src/book/mech/figures/moments.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
 const PAGE = join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'a-level-mechanics', 'moments.html');
-const SOURCE = await expandedMechPageSource('moments'); // the page with its {page-facts} block written out, as the build does
+const FULL_SOURCE = await expandedMechPageSource('moments'); // the page with its {page-facts} block written out, as the build does
+const SOURCE = withoutPushIt(FULL_SOURCE); // the optional "Push it!" questions are checked in mech-push-it.test.mjs
 const G = 9.8;
 
 // ---------- this file's own mechanics ----------

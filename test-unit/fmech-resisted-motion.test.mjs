@@ -11,8 +11,10 @@ import { join } from 'node:path';
 import { FIGURES, boatSpeed, linearLawSpeed, squareLawSpeed, stoneSpeed } from '../src/book/fmech/figures/resisted-motion.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/resisted-motion.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/resisted-motion.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
-const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'resisted-motion.html'), 'utf8');
+const fullPage = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'resisted-motion.html'), 'utf8');
+const page = withoutPushIt(fullPage); // the optional "Push it!" questions are checked in fmech-push-it.test.mjs
 
 const G = 9.8;
 const exactText = (value) => String(Number(value.toFixed(9)));
@@ -290,11 +292,11 @@ test('letters keep their course meanings: D resistance, P power, F driving force
     assert.doesNotMatch(expression.replace(/frac\(d|d\^2|\bd[xtvy]\b|\bdx\b/g, ' '), /(?<![A-Za-z_])[RTIWABQ](?![A-Za-z])/, expression);
   }
   for (const expression of maths.filter((e) => e !== 'F' && /(?<![A-Za-z_])F(?![A-Za-z])/.test(e))) assert.match(expression, /F=frac\(|P=F v/, `F is only the driving force: ${expression}`);
-  assert.match(page, /\{m:D\} is the resistance to the motion/);
-  assert.match(page, /\{m:P\} is a power in watts and \{m:F\} is the driving force/);
-  assert.doesNotMatch(page, /\{m:[pq]\b/, 'no p or q');
-  assert.doesNotMatch(page, /\b(just|simply|easy|easily|obviously|clearly|centrifugal)\b/i);
-  assert.doesNotMatch(page.replace(/<[^>]*>/g, ' '), /\bbook\b/i);
+  assert.match(fullPage, /\{m:D\} is the resistance to the motion/);
+  assert.match(fullPage, /\{m:P\} is a power in watts and \{m:F\} is the driving force/);
+  assert.doesNotMatch(fullPage, /\{m:[pq]\b/, 'no p or q');
+  assert.doesNotMatch(fullPage, /\b(just|simply|easy|easily|obviously|clearly|centrifugal)\b/i);
+  assert.doesNotMatch(fullPage.replace(/<[^>]*>/g, ' '), /\bbook\b/i);
 });
 
 test('the university paragraph is 40 to 80 words, hedged, names no institution and has no link', () => {

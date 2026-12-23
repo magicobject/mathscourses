@@ -9,8 +9,10 @@ import { join } from 'node:path';
 import { FIGURES } from '../src/book/fmech/figures/centre-of-mass-particles.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/centre-of-mass-particles.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/centre-of-mass-particles.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
-const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'centre-of-mass-particles.html'), 'utf8');
+const fullPage = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'centre-of-mass-particles.html'), 'utf8');
+const page = withoutPushIt(fullPage); // the optional "Push it!" questions are checked in fmech-push-it.test.mjs
 
 // ---- independent formulae -------------------------------------------------------------------------------------
 /** Each particle is [mass, x, y]. The coordinate of the centre of mass is the sum of mass times coordinate, over the total mass. */

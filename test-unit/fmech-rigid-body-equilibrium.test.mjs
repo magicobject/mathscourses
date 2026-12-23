@@ -10,8 +10,10 @@ import { join } from 'node:path';
 import { FIGURES } from '../src/book/fmech/figures/rigid-body-equilibrium.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/rigid-body-equilibrium.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/rigid-body-equilibrium.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
-const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'rigid-body-equilibrium.html'), 'utf8');
+const fullPage = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'rigid-body-equilibrium.html'), 'utf8');
+const page = withoutPushIt(fullPage); // the optional "Push it!" questions are checked in fmech-push-it.test.mjs
 
 // ---- independent formulae -------------------------------------------------------------------------------------
 const radians = (degrees) => (degrees * Math.PI) / 180;
@@ -389,13 +391,13 @@ test('the "type it like" sample in the accuracy notes is not a key', () => {
 });
 
 test('the page keeps to the house wording: a positive direction, no forbidden words, the letters defined', () => {
-  assert.match(page, /<b>Which way is positive\?<\/b>/);
-  assert.doesNotMatch(page.replace(/(?:class|data-[a-z-]+)="[^"]*"/g, ''), /\bbook\b|centrifugal/i);
-  const letters = /<b>The letters on this page\.<\/b>([\s\S]*?)<\/p>/.exec(page)[1];
+  assert.match(fullPage, /<b>Which way is positive\?<\/b>/);
+  assert.doesNotMatch(fullPage.replace(/(?:class|data-[a-z-]+)="[^"]*"/g, ''), /\bbook\b|centrifugal/i);
+  const letters = /<b>The letters on this page\.<\/b>([\s\S]*?)<\/p>/.exec(fullPage)[1];
   for (const letter of ['A B', 'A', 'B', 'C', 'R', 'F', 'R_w', 'F_w', 'mu', 'mu_w', 'T', 'T_A', 'T_B', 'T_C', 'X', 'Y', 'theta', 'alpha', 'd', 'L', 'x', 'R_C', 'm', 'g', 'm g']) {
     assert.ok(letters.includes(`{m:${letter}}`), `${letter} is defined`);
   }
   // the letters keep one meaning across the course: no P or Q for a particle or a point, no W for a weight
-  assert.doesNotMatch(page, /\{m:[^}]*\b[PQW]\b[^}]*\}/);
-  assert.doesNotMatch(page, /\{m:[^}]*\bw\b[^}]*\}/, 'a weight left as a letter is m g');
+  assert.doesNotMatch(fullPage, /\{m:[^}]*\b[PQW]\b[^}]*\}/);
+  assert.doesNotMatch(fullPage, /\{m:[^}]*\bw\b[^}]*\}/, 'a weight left as a letter is m g');
 });

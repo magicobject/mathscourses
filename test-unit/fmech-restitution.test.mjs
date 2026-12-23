@@ -10,8 +10,10 @@ import { join } from 'node:path';
 import { FIGURES } from '../src/book/fmech/figures/restitution.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/restitution.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/restitution.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
-const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'restitution.html'), 'utf8');
+const fullPage = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'restitution.html'), 'utf8');
+const page = withoutPushIt(fullPage); // the optional "Push it!" questions are checked in fmech-push-it.test.mjs
 
 // ---- independent formulae -------------------------------------------------------------------------------------
 const G = 9.8;
@@ -334,8 +336,8 @@ test('every ladder says what to do and prints no evaluated number', () => {
 // ---- the review fixes, each pinned -----------------------------------------------------------------------------------
 test('review fixes: Ali, the lesson 7 letter question, the lesson 5 head-on swap and the exam wrong message', () => {
   // Ali: A at 8 hits B at rest with e = 0.25; the slip is the order, and the right line gives +2
-  assert.match(page, /moves right at 8 m s<sup>&minus;1<\/sup> and hits B, at rest, with \{m:e=0\.25\}\. Right is positive\. He writes \{m:v_B-v_A=0\.25\(0-8\)=-2\}/);
-  assert.match(page, /\{m:v_B-v_A=0\.25\(8-0\)=2\}/);
+  assert.match(fullPage, /moves right at 8 m s<sup>&minus;1<\/sup> and hits B, at rest, with \{m:e=0\.25\}\. Right is positive\. He writes \{m:v_B-v_A=0\.25\(0-8\)=-2\}/);
+  assert.match(fullPage, /\{m:v_B-v_A=0\.25\(8-0\)=2\}/);
   assert.equal(collide(1, 8, 1, 0, 0.25).vB - collide(1, 8, 1, 0, 0.25).vA, 2);
   // lesson 7: B has mass 3m, so its speed is u(1 + e)/4 (the equal-mass form, u(1 + e)/2, is the exam question's own key)
   const letterQuestion = typed.find((q) => q.text.includes('Find the speed of B after the collision, in terms of'));
@@ -347,7 +349,7 @@ test('review fixes: Ali, the lesson 7 letter question, the lesson 5 head-on swap
   // lesson 5: equal masses, perfectly elastic, head-on: the velocities swap, so A goes back at 4
   assert.deepEqual([collide(1, 7, 1, -4, 1).vA, collide(1, 7, 1, -4, 1).vB], [-4, 7]);
   // exam 2(c): the wrong 0.6mu uses the mass m, not B's mass 2m
-  assert.match(page, /That uses the mass \{m:m\}\. B&rsquo;s mass is \{m:2m\}\./);
+  assert.match(fullPage, /That uses the mass \{m:m\}\. B&rsquo;s mass is \{m:2m\}\./);
   // the 0.5 answers are varied: the find-e question and the flip question 2 now have their own values
   assert.equal(exactText(2 / 5), '0.4');
   assert.equal(exactText(4.2 / 0.7), '6');

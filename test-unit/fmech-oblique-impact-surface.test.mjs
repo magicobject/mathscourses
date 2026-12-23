@@ -10,8 +10,10 @@ import { join } from 'node:path';
 import { FIGURES } from '../src/book/fmech/figures/oblique-impact-surface.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/oblique-impact-surface.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/oblique-impact-surface.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
-const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'oblique-impact-surface.html'), 'utf8');
+const fullPage = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'oblique-impact-surface.html'), 'utf8');
+const page = withoutPushIt(fullPage); // the optional "Push it!" questions are checked in fmech-push-it.test.mjs
 
 // ---- independent arithmetic of a smooth impact -------------------------------------------------------------------
 const exactText = (value) => String(Number(value.toFixed(9)));
@@ -309,25 +311,25 @@ test('the figures are drawn from the angles the page states, and the exam figure
 });
 
 test('the notation and wording rules of this page', () => {
-  assert.doesNotMatch(page, /particle [PQ]\b|Particle [PQ]\b|\{m:[PQ]\}/);
-  assert.doesNotMatch(page.replace(/<[^>]+>/g, ' '), /\bbook\b|centrifugal/i);
+  assert.doesNotMatch(fullPage, /particle [PQ]\b|Particle [PQ]\b|\{m:[PQ]\}/);
+  assert.doesNotMatch(fullPage.replace(/<[^>]+>/g, ' '), /\bbook\b|centrifugal/i);
   // one angle convention: alpha and beta are from the surface, and the rule is stated with both from it
-  assert.match(page, /Every angle on this page is measured from the surface/);
-  assert.match(page, /\{md:tan\(beta\)=e tan\(alpha\)\}/);
+  assert.match(fullPage, /Every angle on this page is measured from the surface/);
+  assert.match(fullPage, /\{md:tan\(beta\)=e tan\(alpha\)\}/);
   // the rule comes after the component method (lesson 5), never before lesson 4's worked examples
-  assert.ok(page.indexOf('{md:tan(beta)=e tan(alpha)}') > page.indexOf('<h3>Worked example: numbers all the way</h3>'));
-  assert.ok(page.indexOf('e tan(alpha)') > page.indexOf('<h2>5. The angle rule'), 'the shortcut is not written before lesson 5 derives it');
+  assert.ok(fullPage.indexOf('{md:tan(beta)=e tan(alpha)}') > fullPage.indexOf('<h3>Worked example: numbers all the way</h3>'));
+  assert.ok(fullPage.indexOf('e tan(alpha)') > fullPage.indexOf('<h2>5. The angle rule'), 'the shortcut is not written before lesson 5 derives it');
   // the board line: every board, A-level only, lesson 8 for Edexcel only
   assert.match(TOPIC_EXTRAS.facts.examBoards, /A-level content for all four/);
   assert.match(TOPIC_EXTRAS.facts.examBoards, /Lesson 8[^.]*Edexcel only/);
-  assert.match(page, /<h2>8\. Two walls: a ball in a corner \[Edexcel\]<\/h2>/);
+  assert.match(fullPage, /<h2>8\. Two walls: a ball in a corner \[Edexcel\]<\/h2>/);
   assert.equal(TOPIC_EXTRAS.facts.usesGravity, false);
   // the typing sample in the accuracy notes is not an answer to any question
   const sample = /as in (-?\d+(?:\.\d+)?)\./.exec(TOPIC_EXTRAS.facts.accuracyNotes)[1];
   assert.ok(!typed.some((q) => q.keys.some((key) => Number(key) === Number(sample))), 'the sample is not an answer');
-  assert.doesNotMatch(page, /(?<![\d.])9\.8(?!\d)/);
+  assert.doesNotMatch(fullPage, /(?<![\d.])9\.8(?!\d)/);
   // every e on the page is between 0 and 1
-  for (const match of page.matchAll(/(?:coefficient of restitution (?:is|of) |e=)(\d+(?:\.\d+)?)/g)) assert.ok(Number(match[1]) <= 1, match[0]);
+  for (const match of fullPage.matchAll(/(?:coefficient of restitution (?:is|of) |e=)(\d+(?:\.\d+)?)/g)) assert.ok(Number(match[1]) <= 1, match[0]);
 });
 
 test('every ladder says what to do and prints no evaluated number', () => {

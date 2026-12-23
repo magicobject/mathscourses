@@ -11,8 +11,10 @@ import { join } from 'node:path';
 import { FIGURES, SLACK_EXAMPLE, TIME_TO_SLACK, SPEED_AT_SLACK, TIME_SLACK, SHM_STAGE, SLACK_STAGE, SLACK_ANGLE } from '../src/book/fmech/figures/oscillating-springs.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/oscillating-springs.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/oscillating-springs.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
-const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'oscillating-springs.html'), 'utf8');
+const fullPage = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'oscillating-springs.html'), 'utf8');
+const page = withoutPushIt(fullPage); // the optional "Push it!" questions are checked in fmech-push-it.test.mjs
 
 const G = 9.8;
 const exactText = (value) => String(Number(value.toFixed(9)));
@@ -317,7 +319,7 @@ test('the scaffolding plan is carried out in order', () => {
 });
 
 test('the pendulum lesson is marked as OCR MEI only, and the board line names exactly the two boards', () => {
-  assert.match(page, /<h2>8\. The simple pendulum<\/h2>\s*<p class="muted"><b>Boards\.<\/b> The simple pendulum is named by OCR MEI only\./);
+  assert.match(fullPage, /<h2>8\. The simple pendulum<\/h2>\s*<p class="muted"><b>Boards\.<\/b> The simple pendulum is named by OCR MEI only\./);
   assert.match(TOPIC_EXTRAS.facts.examBoards, /Edexcel Further Mechanics 2/);
   assert.match(TOPIC_EXTRAS.facts.examBoards, /MEI \(in the Mechanics major only\)/);
   assert.doesNotMatch(TOPIC_EXTRAS.facts.examBoards, /AQA|OCR A\b/);
@@ -331,9 +333,9 @@ test('letters keep their course meanings: a is never the acceleration, no p or q
     assert.doesNotMatch(expression.replace(/frac\(d|d\^2|\bd[xtvy]\b|\bdx\b|\bdt\b/g, ' '), /(?<![A-Za-z_])[PDRFI](?![A-Za-z])/, expression);
     assert.doesNotMatch(expression, /(?:^|[^A-Za-z_])a\s*=/, `a is the amplitude: ${expression}`);
   }
-  assert.doesNotMatch(page, /\{m:[pq]\b/, 'no p or q');
-  assert.doesNotMatch(page, /\b(just|simply|easy|easily|obviously|clearly|centrifugal)\b/i);
-  assert.doesNotMatch(page.replace(/<[^>]*>/g, ' '), /\bbook\b/i);
+  assert.doesNotMatch(fullPage, /\{m:[pq]\b/, 'no p or q');
+  assert.doesNotMatch(fullPage, /\b(just|simply|easy|easily|obviously|clearly|centrifugal)\b/i);
+  assert.doesNotMatch(fullPage.replace(/<[^>]*>/g, ' '), /\bbook\b/i);
 });
 
 test('the university paragraph is 40 to 80 words, names no institution and has no link; the Further Pure links are there', () => {

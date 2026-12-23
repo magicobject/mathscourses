@@ -15,8 +15,10 @@ import { join } from 'node:path';
 import { FIGURES } from '../src/book/mech/figures/units-modelling.mjs';
 import { assertAccuracyConvention } from './support/mech-accuracy-line.mjs';
 import { expandedMechPageSource } from './support/mech-page-source.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
-const SOURCE = await expandedMechPageSource('units-modelling'); // the page with its {page-facts} block written out, as the build does
+const FULL_SOURCE = await expandedMechPageSource('units-modelling'); // the page with its {page-facts} block written out, as the build does
+const SOURCE = withoutPushIt(FULL_SOURCE); // the optional "Push it!" questions are checked in mech-push-it.test.mjs
 const G = 9.8;
 const plain = (html) => html.replace(/<[^>]+>/g, ' ').replace(/\{md?:[^{}]*\}/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').trim();
 const questions = SOURCE.split(/(?=<div class="q[" ])/).slice(1).map((block) => ({
@@ -143,10 +145,10 @@ test('every multiple-choice question has exactly one right option and a reason f
 });
 
 test('the page keeps to the wording rules: no "just", no top and bottom, no second meaning for g or W', () => {
-  const words = plain(SOURCE).toLowerCase();
+  const words = plain(FULL_SOURCE).toLowerCase();
   assert.deepEqual(words.match(/\b(?:just|simply|easy|easily|obviously|clearly)\b/g) ?? [], []);
   assert.doesNotMatch(words, /\btop and bottom\b/);
-  assert.doesNotMatch(SOURCE, /g\s*=\s*10\b[^<]*<\/p>\s*<p class="qtext"/, 'no question sets g = 10');
+  assert.doesNotMatch(FULL_SOURCE, /g\s*=\s*10\b[^<]*<\/p>\s*<p class="qtext"/, 'no question sets g = 10');
 });
 
 // ---------- the figures ----------

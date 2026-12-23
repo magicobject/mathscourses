@@ -9,8 +9,10 @@ import { join } from 'node:path';
 import { FIGURES } from '../src/book/fmech/figures/leaving-the-circle.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/leaving-the-circle.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/leaving-the-circle.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
-const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'leaving-the-circle.html'), 'utf8');
+const fullPage = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'leaving-the-circle.html'), 'utf8');
+const page = withoutPushIt(fullPage); // the optional "Push it!" questions are checked in fmech-push-it.test.mjs
 
 // ---- independent formulae -------------------------------------------------------------------------------------
 const G = 9.8;
@@ -248,11 +250,11 @@ test('the figures are on the page and drawn from the numbers the page states', (
 });
 
 test('the letters keep one meaning: w is the speed at the top, no period as T, no centrifugal, no "book", no particles P and Q', () => {
-  const letters = /<b>The letters on this page\.<\/b>[^]*?\{\/page-facts\}/.exec(page)[0];
+  const letters = /<b>The letters on this page\.<\/b>[^]*?\{\/page-facts\}/.exec(fullPage)[0];
   for (const letter of ['{m:w} the speed at the highest point', '{m:T} is the tension', '{m:R} is a normal reaction', '{m:phi}']) assert.ok(letters.includes(letter), letter);
-  const text = page.replace(/\{md?:[^}]*\}/g, ' ').replace(/<[^>]+>/g, ' ');
+  const text = fullPage.replace(/\{md?:[^}]*\}/g, ' ').replace(/<[^>]+>/g, ' ');
   assert.doesNotMatch(text, /centrifugal|\bbook\b|\bjust\b/i);
-  assert.doesNotMatch(page, /particle[s]? P\b|\bQ\b/);
+  assert.doesNotMatch(fullPage, /particle[s]? P\b|\bQ\b/);
 });
 
 test('review fixes are pinned: the exam string is 1 m, the peg leaves 0.45 m, the apostrophes are curly and v_y is defined', () => {

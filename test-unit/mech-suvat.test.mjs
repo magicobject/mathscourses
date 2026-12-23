@@ -19,9 +19,11 @@ import { GLOSSARY_ENTRIES } from '../src/book/mech/glossary/suvat.mjs';
 import { STRANDS } from '../src/book/mech/topics.mjs';
 import { assertAccuracyConvention } from './support/mech-accuracy-line.mjs';
 import { expandedMechPageSource } from './support/mech-page-source.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
 const PAGE = join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'a-level-mechanics', 'suvat.html');
-const SOURCE = await expandedMechPageSource('suvat'); // the page with its {page-facts} block written out, as the build does
+const FULL_SOURCE = await expandedMechPageSource('suvat'); // the page with its {page-facts} block written out, as the build does
+const SOURCE = withoutPushIt(FULL_SOURCE); // the optional "Push it!" questions are checked in mech-push-it.test.mjs
 
 // ---------- this file's own solvers for motion with constant acceleration ----------
 const finalVelocity = (u, a, t) => u + a * t;
@@ -275,10 +277,10 @@ test('the five formulae are all taught, with a derivation of each', () => {
 });
 
 test('the page has a Modelling assumptions section, a Flip it section, and the notation lesson says what each letter means once', () => {
-  assert.match(SOURCE, /<h2>Modelling assumptions<\/h2>/);
-  assert.match(SOURCE, /<h2>Flip it:/);
-  assert.match(SOURCE, /<main class="book strand-me-motion"[^>]*data-topic="suvat"/);
-  for (const letter of ['s', 'u', 'v', 'a', 't']) assert.ok(SOURCE.includes('<b>' + letter + '</b>') || SOURCE.includes('{m:' + letter + '}'), letter + ' is introduced');
+  assert.match(FULL_SOURCE, /<h2>Modelling assumptions<\/h2>/);
+  assert.match(FULL_SOURCE, /<h2>Flip it:/);
+  assert.match(FULL_SOURCE, /<main class="book strand-me-motion"[^>]*data-topic="suvat"/);
+  for (const letter of ['s', 'u', 'v', 'a', 't']) assert.ok(FULL_SOURCE.includes('<b>' + letter + '</b>') || FULL_SOURCE.includes('{m:' + letter + '}'), letter + ' is introduced');
 });
 
 // ---------- figures, search words, glossary ----------

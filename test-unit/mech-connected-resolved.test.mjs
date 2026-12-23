@@ -18,9 +18,11 @@ import { FIGURES } from '../src/book/mech/figures/connected-resolved.mjs';
 import { TOPIC_EXTRAS } from '../src/book/mech/topics/connected-resolved.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/mech/glossary/connected-resolved.mjs';
 import { STRANDS } from '../src/book/mech/topics.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
 const PAGE = join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'a-level-mechanics', 'connected-resolved.html');
-const SOURCE = await expandedMechPageSource('connected-resolved'); // the page with its {page-facts} block written out, as the build does
+const FULL_SOURCE = await expandedMechPageSource('connected-resolved'); // the page with its {page-facts} block written out, as the build does
+const SOURCE = withoutPushIt(FULL_SOURCE); // the optional "Push it!" questions are checked in mech-push-it.test.mjs
 const G = 9.8;
 
 // ---------- this file's own solvers ----------
@@ -242,7 +244,7 @@ test('every exam part is worth the marks it says, with a mark scheme of that man
 });
 
 test('every multiple-choice question has three options and exactly one right', () => {
-  const blocks = SOURCE.split(/(?=<div class="q" data-type="mc")/).filter((block) => block.startsWith('<div class="q" data-type="mc"')).map((block) => block.split('<ol class="ladder">')[0]);
+  const blocks = FULL_SOURCE.split(/(?=<div class="q" data-type="mc")/).filter((block) => block.startsWith('<div class="q" data-type="mc"')).map((block) => block.split('<ol class="ladder">')[0]);
   assert.equal(blocks.length, 8);
   for (const block of blocks) {
     assert.equal((block.match(/<li data-correct>/g) ?? []).length, 1);
@@ -469,15 +471,15 @@ test('the numbers in a figure are the numbers on the page, and a question figure
 // ---------- the words ----------
 
 test('the page keeps the mechanics conventions: modelling section, g = 9.8, no "just", a Flip it section, units in words', () => {
-  assert.match(SOURCE, /<h2>Modelling assumptions<\/h2>/);
-  const assumptions = SOURCE.split('<h2>Modelling assumptions</h2>')[1].split('</section>')[0];
+  assert.match(FULL_SOURCE, /<h2>Modelling assumptions<\/h2>/);
+  const assumptions = FULL_SOURCE.split('<h2>Modelling assumptions</h2>')[1].split('</section>')[0];
   for (const word of ['particle', 'light', 'inextensible', 'smooth', 'rough']) assert.match(assumptions, new RegExp(word, 'i'), `${word} is explained`);
-  assert.match(SOURCE, /g=9\.8/);
-  assert.doesNotMatch(SOURCE, /\bjust\b|\bsimply\b|\bobviously\b|\bclearly\b|\beasy\b|\beasily\b/i);
-  assert.match(SOURCE, /<section class="flip-section">/);
-  assert.doesNotMatch(SOURCE, /@|https?:\/\//, 'no email address and no external link');
-  assert.doesNotMatch(SOURCE, /\bm\/s\b|\bm s\b|\bkm\/h\b/, 'units are written in words');
-  assert.doesNotMatch(SOURCE.replace(/<[^>]+>/g, ' '), /\b[0-9.]+\s*s\b(?!\w)/, 'seconds are written in full');
+  assert.match(FULL_SOURCE, /g=9\.8/);
+  assert.doesNotMatch(FULL_SOURCE, /\bjust\b|\bsimply\b|\bobviously\b|\bclearly\b|\beasy\b|\beasily\b/i);
+  assert.match(FULL_SOURCE, /<section class="flip-section">/);
+  assert.doesNotMatch(FULL_SOURCE, /@|https?:\/\//, 'no email address and no external link');
+  assert.doesNotMatch(FULL_SOURCE, /\bm\/s\b|\bm s\b|\bkm\/h\b/, 'units are written in words');
+  assert.doesNotMatch(FULL_SOURCE.replace(/<[^>]+>/g, ' '), /\b[0-9.]+\s*s\b(?!\w)/, 'seconds are written in full');
 });
 
 test('the page has the accuracy line of plan section 7a, states its positive direction and names no board without a source', () => {
@@ -488,9 +490,9 @@ test('the page has the accuracy line of plan section 7a, states its positive dir
 });
 
 test('the letters keep one meaning: F is friction (never the resultant), R a normal reaction, T a tension, M an unknown mass', () => {
-  const text = plain(SOURCE);
+  const text = plain(FULL_SOURCE);
   assert.doesNotMatch(text, /\bF=ma\b|resultant force F\b/, 'F is never the resultant');
-  assert.match(SOURCE, /{m:F} is the friction on {m:A}, and it is never the resultant force/);
+  assert.match(FULL_SOURCE, /{m:F} is the friction on {m:A}, and it is never the resultant force/);
 });
 
 test('the search words are text, and the glossary entries are well formed', () => {

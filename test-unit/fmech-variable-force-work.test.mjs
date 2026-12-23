@@ -10,8 +10,10 @@ import { join } from 'node:path';
 import { FIGURES } from '../src/book/fmech/figures/variable-force-work.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/variable-force-work.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/variable-force-work.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
-const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'variable-force-work.html'), 'utf8');
+const fullPage = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'variable-force-work.html'), 'utf8');
+const page = withoutPushIt(fullPage); // the optional "Push it!" questions are checked in fmech-push-it.test.mjs
 
 // ---- independent formulae -------------------------------------------------------------------------------------
 const exactText = (value) => String(Number(value.toFixed(9)));
@@ -303,10 +305,10 @@ test('the figures are drawn from the numbers the page states, and a question fig
 });
 
 test('the letters: no W for work, no T for a time (T is tension), particles named A, never P or Q', () => {
-  assert.doesNotMatch(page, /\{md?:W\s*=/);
-  assert.doesNotMatch(page, /\{m:T[}^=\s]|int\(0, T\)/);
-  assert.doesNotMatch(page.replace(/<[^>]+>/g, ' '), /\b[PQ]\b/);
-  assert.match(page, /there is no friction on this page, so \{m:F\} has one meaning here/);
+  assert.doesNotMatch(fullPage, /\{md?:W\s*=/);
+  assert.doesNotMatch(fullPage, /\{m:T[}^=\s]|int\(0, T\)/);
+  assert.doesNotMatch(fullPage.replace(/<[^>]+>/g, ' '), /\b[PQ]\b/);
+  assert.match(fullPage, /there is no friction on this page, so \{m:F\} has one meaning here/);
 });
 
 test('the board line is AQA at AS and OCR A at A-level only, every lesson on both, and g is never used', () => {
@@ -345,12 +347,12 @@ test('the topic accuracy note gives a negative answer that is not on the page', 
 });
 
 test('the review fixes are pinned: the squares description, the letters c and s, the printed roots, and no order claim', () => {
-  assert.match(page, /3 whole squares under the line at its left edge, and above them a triangle 1 metre wide and 2 newtons high, which is 1 square/);
-  assert.doesNotMatch(page, /triangle on top/);
-  const letters = /<b>The letters on this page\.<\/b>([\s\S]*?)<\/p>/.exec(page)[1];
+  assert.match(fullPage, /3 whole squares under the line at its left edge, and above them a triangle 1 metre wide and 2 newtons high, which is 1 square/);
+  assert.doesNotMatch(fullPage, /triangle on top/);
+  const letters = /<b>The letters on this page\.<\/b>([\s\S]*?)<\/p>/.exec(fullPage)[1];
   for (const letter of ['c', 's', 'F_1', 'F_2']) assert.ok(letters.includes(`{m:${letter}}`), `${letter} is defined`);
-  assert.ok(page.includes(String(Number(impulse.eightExp.toPrecision(5)))), '3.8009 is printed');
-  assert.ok(page.includes(String(Number(speedFromEnergy(2, work.sortedX).toPrecision(5)))), '5.7446 is printed');
-  assert.doesNotMatch(/<p class="where-use">([\s\S]*?)<\/p>/.exec(page)[1], /elastic potential energy/, 'elastic energy comes before this topic, so it is not "where you will use this"');
+  assert.ok(fullPage.includes(String(Number(impulse.eightExp.toPrecision(5)))), '3.8009 is printed');
+  assert.ok(fullPage.includes(String(Number(speedFromEnergy(2, work.sortedX).toPrecision(5)))), '5.7446 is printed');
+  assert.doesNotMatch(/<p class="where-use">([\s\S]*?)<\/p>/.exec(fullPage)[1], /elastic potential energy/, 'elastic energy comes before this topic, so it is not "where you will use this"');
   assert.ok(Math.abs(impulse.bat + 0.125 * -10 - 0.125 * 14) < 1e-9, 'the exam ball leaves the bat at 14 m/s');
 });

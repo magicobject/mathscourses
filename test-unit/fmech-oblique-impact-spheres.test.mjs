@@ -12,8 +12,10 @@ import { join } from 'node:path';
 import { FIGURES } from '../src/book/fmech/figures/oblique-impact-spheres.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/oblique-impact-spheres.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/oblique-impact-spheres.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
-const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'oblique-impact-spheres.html'), 'utf8');
+const fullPage = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'oblique-impact-spheres.html'), 'utf8');
+const page = withoutPushIt(fullPage); // the optional "Push it!" questions are checked in fmech-push-it.test.mjs
 
 // ---- independent arithmetic of an oblique impact of two smooth spheres ----------------------------------------------
 const exactText = (value) => String(Number(value.toFixed(9)));
@@ -349,11 +351,11 @@ test('the figures are drawn from the components the page states, and the exam fi
 });
 
 test('the notation and wording rules of this page', () => {
-  assert.doesNotMatch(page, /particle [PQ]\b|Particle [PQ]\b|sphere [PQ]\b|\{m:[PQ]\}/);
-  assert.doesNotMatch(page.replace(/<[^>]+>/g, ' '), /\bbook\b|centrifugal/i);
-  assert.match(page, /the positive direction is from the centre of A towards the centre of B/);
+  assert.doesNotMatch(fullPage, /particle [PQ]\b|Particle [PQ]\b|sphere [PQ]\b|\{m:[PQ]\}/);
+  assert.doesNotMatch(fullPage.replace(/<[^>]+>/g, ' '), /\bbook\b|centrifugal/i);
+  assert.match(fullPage, /the positive direction is from the centre of A towards the centre of B/);
   // the table of components is used in the worked examples (at rest equal, at rest unequal, both moving, vectors)
-  assert.ok((page.match(/<table class="data-table">/g) ?? []).length >= 9);
+  assert.ok((fullPage.match(/<table class="data-table">/g) ?? []).length >= 9);
   // and the faded examples of lessons 4, 5 and 8 each hold a table of blanks to fill in
   assert.equal([...page.matchAll(/<div class="worked faded">[\s\S]*?<\/details>/g)].filter((m) => /<table class="data-table">[\s\S]*class="blank"/.test(m[0])).length, 3);
   // the board line: Edexcel, OCR A and OCR MEI (major), A-level only, spheres of the same radius
@@ -363,9 +365,9 @@ test('the notation and wording rules of this page', () => {
   // the typing sample in the accuracy notes is not an answer to any question
   const sample = /as in (-?\d+(?:\.\d+)?)\./.exec(TOPIC_EXTRAS.facts.accuracyNotes)[1];
   assert.ok(!typed.some((q) => q.keys.some((key) => Number(key) === Number(sample))), 'the sample is not an answer');
-  assert.doesNotMatch(page, /(?<![\d.])9\.8(?!\d)/);
+  assert.doesNotMatch(fullPage, /(?<![\d.])9\.8(?!\d)/);
   // the why-it-works paragraph says why the push is along the line of centres
-  assert.match(page, /<b>Why the push is along the line of centres\.<\/b>/);
+  assert.match(fullPage, /<b>Why the push is along the line of centres\.<\/b>/);
 });
 
 test('every ladder says what to do and prints no evaluated number', () => {
