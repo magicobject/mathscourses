@@ -69,6 +69,7 @@ export function renderKeepExploring(pageId, pages = BIG_IDEAS_PAGES) {
 
 /** The source of a strand page with its tokens filled: the hub's map and age list, or a page's "Keep exploring" block. */
 export function fillBigIdeasHub(content, slug = 'big-ideas/index') {
+  if (slug === 'big-ideas/what-do-you-like') return content; // filled after the courses are built (build-big-ideas-doors.mjs)
   if (slug !== 'big-ideas/index') {
     const filled = content.replace('{big-ideas-next}', () => renderKeepExploring(slug.replace(/^big-ideas\//, '')));
     if (filled.includes('{big-ideas-next}')) throw new Error(`Big Ideas ${slug}: {big-ideas-next} was not filled`);
