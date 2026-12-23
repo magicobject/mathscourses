@@ -82,6 +82,11 @@ function tokenise(src) {
     if (word) {
       const w = word[0];
       if (FUNCS.has(w) && src[i + w.length] === '(') { out.push({ t: 'func', v: w }); i += w.length; continue; }
+      // "int y^2 dx": int with no brackets is the integral sign with no limits, the same as int().
+      if (w === 'int') {
+        if (/^\s*[_^]/.test(src.slice(i + w.length))) fail(src, 'write limits as int(lower, upper), not int_a^b');
+        out.push({ t: 'func', v: w }, { t: '(' }, { t: ')' }); i += w.length; continue;
+      }
       if (SYMS[w]) { out.push({ t: 'named', name: w }); i += w.length; continue; }
       if (w === 'partial') { out.push({ t: 'partial' }); i += w.length; continue; }
       if (w === 'infinity') { out.push({ t: 'sym', v: '∞' }); i += w.length; continue; }
@@ -330,7 +335,7 @@ function linSeq(items) {
     const text = lin(n);
     const prev = items[i - 1];
     // A fraction next to other terms must be bracketed, or "(1/2)x" reads as "1/2x" and "27^(2/3)" as "27^2/3".
-    if (n.k === 'func' && n.name === 'frac' && ((prev && prev.k !== 'op') || (items[i + 1] && items[i + 1].k !== 'op'))) { out += `${speaking && prev?.k === 'func' ? ' ' : ''}(${text})`; return; }
+    if (n.k === 'func' && n.name === 'frac' && ((prev && prev.k !== 'op') || (items[i + 1] && items[i + 1].k !== 'op'))) { out += `${prev?.k === 'func' && (speaking || ['int', 'sum', 'lim'].includes(prev.name)) ? ' ' : ''}(${text})`; return; }
     if (n.k === 'named' && SYMS[n.name][2] === 'op') { out += ` ${text} `; return; }
     if (speaking && n.k === 'op' && SPOKEN_SIGNS[n.lin]) { out += ` ${spokenSign(n, items)} `; return; }
     if (n.k !== 'op') {
