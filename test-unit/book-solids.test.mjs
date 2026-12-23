@@ -139,6 +139,8 @@ const CASES = [
   { q: /radius of a sphere is doubled/, key: sphereVolume(2) / sphereVolume(1), slips: [sphereArea(2) / sphereArea(1), 2] },
   // r cubed is 1050 here, because the cylinder (as tall as its radius) holds pi r cubed
   { q: /cone, a hemisphere and a cylinder all have the same radius/, key: ((4 / 3) * 1050) / 2, slips: [1050 / 3, (4 / 3) * 1050] },
+  // Push it: the slush cone has half the depth, so the full cup is an enlargement of it with scale factor 2 and holds 2 cubed scoops; one is in already
+  { q: /paper cup is a cone.*half of its depth/, key: 2 ** 3 - 1, slips: [1, 2 ** 2 - 1, 2 ** 3] },
 ];
 
 test('every numeric question has the key and the slips worked out from scratch', () => {

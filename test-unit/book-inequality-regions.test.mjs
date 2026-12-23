@@ -47,6 +47,10 @@ const questions = region.split(/(?=<div class="q")/).filter((chunk) => chunk.sta
     html: part,
   };
 });
+// "Push it!" (the optional stretch section, added later) sits inside the region by position. It mixes tiers: the chip is on its Higher questions only,
+// not on its heading. Every other check in this file still applies to its questions.
+const pushItMarkup = region.includes('<h2>Push it!</h2>') ? region.slice(region.indexOf('<h2>Push it!</h2>')) : '';
+const isInPushIt = (question) => pushItMarkup.includes(question.html);
 const questionWith = (fragment) => {
   const found = questions.filter((question) => question.text.includes(fragment));
   assert.equal(found.length, 1, `exactly one question contains "${fragment}" (found ${found.length})`);
@@ -591,7 +595,7 @@ test('every new question has hints, a worked solution, a Higher mark, and there 
   assert.ok(questions.length >= 35, `plenty of new questions (${questions.length})`);
   for (const question of questions) {
     assert.ok(question.hintCount >= 2 && question.hasSolution, `hints and a solution: ${question.text}`);
-    assert.match(question.html, /<p class="qtext"> <span class="chip chip-higher">Higher<\/span>/, question.text);
+    if (!isInPushIt(question)) assert.match(question.html, /<p class="qtext"> <span class="chip chip-higher">Higher<\/span>/, question.text);
     assert.ok(question.isChoice ? question.options.length >= 3 && question.options.filter((o) => o.correct).length === 1 : question.keys.length >= 1, question.text);
   }
   assert.equal((region.match(/<div class="q"/g) ?? []).length, (region.match(/<ol class="ladder">/g) ?? []).length);
@@ -638,7 +642,7 @@ test('no wrong-answer token equals a key token on the same question, and every m
 });
 
 test('every new h2 is Higher-chipped, every figure has a title and a description, and ids are unique on the page', () => {
-  for (const heading of region.match(/<h2>[\s\S]*?<\/h2>/g)) assert.match(heading, /chip chip-higher/, heading);
+  for (const heading of region.match(/<h2>[\s\S]*?<\/h2>/g).filter((h2) => h2 !== '<h2>Push it!</h2>')) assert.match(heading, /chip chip-higher/, heading);
   const figures = region.match(/<svg[\s\S]*?<\/svg>/g);
   assert.ok(figures.length >= 15);
   for (const svg of figures) {

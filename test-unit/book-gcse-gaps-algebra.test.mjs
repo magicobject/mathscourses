@@ -488,7 +488,8 @@ test('every new question has hints and a worked solution, and the new text never
 test('every new h2 is Higher-chipped, every figure has a title and a description, and ids are unique on the page', () => {
   for (const file of ['quadratic-equations.html', 'simultaneous-equations.html']) {
     const region = NEW_SECTIONS.find(([name]) => name === file)[1];
-    for (const heading of region.match(/<h2>[\s\S]*?<\/h2>/g)) assert.match(heading, /chip chip-higher/, `${file}: ${heading}`);
+    // "Push it!" (the optional stretch section, added later) sits inside the region by position. It mixes tiers, so the chip is on its Higher questions, not on its heading.
+    for (const heading of region.match(/<h2>[\s\S]*?<\/h2>/g).filter((h2) => h2 !== '<h2>Push it!</h2>')) assert.match(heading, /chip chip-higher/, `${file}: ${heading}`);
     for (const svg of region.match(/<svg[\s\S]*?<\/svg>/g)) {
       assert.match(svg, /role="img"/);
       assert.match(svg, /<title id="[^"]+">[^<]+<\/title>/);

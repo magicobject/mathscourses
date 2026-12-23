@@ -29,7 +29,10 @@ const splitQuestions = (source) => {
   });
 };
 const questions = splitQuestions(html);
-const quadraticQuestions = splitQuestions(quadraticHtml.slice(quadraticHtml.indexOf('<h2>When b is odd')));
+// The quadratic page's "Push it!" (its optional stretch section, added later) comes after the new quadratic sections, so they end where it starts.
+const quadraticPushItHeading = quadraticHtml.indexOf('<h2>Push it!</h2>');
+const quadraticNewSectionsEnd = quadraticPushItHeading === -1 ? quadraticHtml.indexOf('<h2>I can') : quadraticHtml.lastIndexOf('<section', quadraticPushItHeading);
+const quadraticQuestions = splitQuestions(quadraticHtml.slice(quadraticHtml.indexOf('<h2>When b is odd'), quadraticNewSectionsEnd));
 const plain = (text) => text.replace(/<[^>]+>/g, '').replace(/&minus;/g, '-').replace(/&sup2;/g, '^2').replace(/&times;/g, 'x').replace(/&deg;/g, ' deg').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ');
 const stemOf = (question) => /<p class="qtext">([\s\S]*?)<\/p>/.exec(question.markup)?.[1] ?? '';
 const finder = (list) => (needle) => {
@@ -385,7 +388,7 @@ test('the topic is registered: every real prerequisite is listed, it is live, Hi
 });
 
 test('the page has the structure every topic needs', () => {
-  assert.equal(questions.length, 58, `${questions.length} questions`);
+  assert.equal(questions.length, 60, `${questions.length} questions`); // 58, and the 2 of "Push it!"
   assert.ok((html.match(/<section class="ckw"/g) ?? []).length >= 9, 'a Check-your-knowledge set after every chunk');
   assert.ok(html.includes('<section class="flip-section">'));
   assert.ok(html.includes('<h2>Spot the mistake</h2>') && html.includes('<h2>Exam style</h2>'));
@@ -412,7 +415,8 @@ test('the page has the structure every topic needs', () => {
 
 test('an answer box that wants a number says "just the number", unless it accepts the unit; a "percentage" stem accepts key%', () => {
   for (const question of [...questions, ...quadraticQuestions].filter((candidate) => /data-mode="value"/.test(candidate.attributes))) {
-    assert.match(plain(stemOf(question)), /just the number|as a decimal or a fraction/, plain(stemOf(question)).slice(0, 60));
+    // "the number only" says the same thing without the banned word "just" (the wording of the "Push it!" question)
+    assert.match(plain(stemOf(question)), /just the number|the number only|as a decimal or a fraction/, plain(stemOf(question)).slice(0, 60));
   }
   const percentageStems = [...questions, ...quadraticQuestions].filter((question) => /percentage/i.test(plain(stemOf(question))) && /data-answers/.test(question.attributes));
   for (const question of percentageStems) assert.ok(acceptedAnswers(question).some((answer) => answer.endsWith('%')), 'a percentage stem accepts key%');
@@ -433,7 +437,7 @@ test('the typed questions accept their listed spellings and the superscript form
 });
 
 test('the new quadratic sections carry the Higher chip, have a check set each, and the two I-can lines are on the page', () => {
-  const added = quadraticHtml.slice(quadraticHtml.indexOf('<h2>When b is odd'), quadraticHtml.indexOf('<h2>I can'));
+  const added = quadraticHtml.slice(quadraticHtml.indexOf('<h2>When b is odd'), quadraticNewSectionsEnd);
   assert.equal((added.match(/<h2>/g) ?? []).length, 4);
   assert.equal((added.match(/chip chip-higher/g) ?? []).length, 4);
   assert.equal((added.match(/<section class="ckw">/g) ?? []).length, 2);
