@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
+import * as push from './support/push-it';
 
 // Checks for the Locating roots page that a general test cannot make:
 //   - every typed key is RECOMPUTED here from the question's own numbers (a value by evaluating the function, a root by scanning for a
@@ -219,10 +220,11 @@ test('every typed key is recomputed, and every wrong-answer value is tied to the
     }
     for (const w of q.wrongs) if (!w.claimed) problems.push(`${c.find}: wrong-answer entry "${w.values.join(' | ')}" has no recomputed slip`);
   }
-  for (const q of qs) if (q.answers.length > 0 && !checked.has(q)) problems.push(`no recomputed key for: ${q.plain.slice(0, 70)}`);
+  // the two "Push it!" questions (one typed, one multiple choice) are recomputed in their own test at the end of this file
+  for (const q of qs) if (q.answers.length > 0 && !checked.has(q) && !isPushIt(q.block)) problems.push(`no recomputed key for: ${q.plain.slice(0, 70)}`);
   expect(CHECKS.length).toBe(44);
-  expect(qs.length).toBe(64);
-  expect(qs.filter((q) => q.type === 'mc').length).toBe(20);
+  expect(qs.length).toBe(66);
+  expect(qs.filter((q) => q.type === 'mc').length).toBe(21);
   expect(problems).toEqual([]);
 });
 
@@ -1017,7 +1019,7 @@ test('the page has at least 55 questions, one ladder and one solution on each, a
   for (const area of [/x\^3-6x\^2\+9x/, /3\^x/, /50e\^\(0\.2t\)/, /frac\(x\+1, x-3\)/, /\(x-3\) is a factor/]) expect(text).toMatch(area);
   expect((exam.match(/<ul class="markscheme">/g) ?? []).length).toBe(examQs.length);
   expect((SOURCE.match(/class="flip-section"/g) ?? []).length).toBe(1);
-  expect((SOURCE.match(/class="ckw"/g) ?? []).length).toBe(9); // the warm-up and eight check sets
+  expect((SOURCE.match(/class="ckw"/g) ?? []).length).toBe(10); // the warm-up, eight check sets and "Push it!"
 });
 
 test('every word in the "Words you need" strip and every {term:} on the page is in the glossary, and the new terms are Year 2', async () => {
@@ -1078,4 +1080,48 @@ test('every axis letter drawn is x and y', async () => {
     expect(xs[xs.length - 1].t, `${id}: horizontal axis letter`).toBe('x');
     expect(ys.map((t) => t.text), `${id}: vertical axis letter`).toEqual(['y']);
   }
+});
+
+// ---------- "Push it!": the two questions that end the page, each recomputed here (test/support/push-it.ts compares) ----------
+const isPushIt = push.isPushItQuestion('roots-change-of-sign.html');
+
+test('"Push it!": x^2 - 5x + k has two different roots between 2 and 3 for 6 < k < 6.25, and the two walks are compared by a difference', async () => {
+  /** The real roots of x^2 - 5x + k, found from where the curve is lowest and a search on each side. */
+  const rootsFor = (k: number): number[] => {
+    const curve = (x: number) => x * x - 5 * x + k;
+    const lowest = 2.5; // the curve is symmetrical about x = 5/2
+    if (curve(lowest) > 0) return [];
+    if (curve(lowest) === 0) return [lowest];
+    const search = (far: number) => { let near = lowest; let away = far; for (let i = 0; i < 200; i += 1) { const middle = (near + away) / 2; if (curve(middle) < 0) near = middle; else away = middle; } return (near + away) / 2; };
+    return [search(-1000), search(1000)];
+  };
+  const hasBothBetween = (k: number) => { const found = rootsFor(k); return found.length === 2 && found.every((x) => x > 2 + 1e-9 && x < 3 - 1e-9); };
+  const samples = [-2, 4, 5.9, 6, 6.001, 6.1, 6.2, 6.249, 6.25, 6.251, 7, 10];
+  expect(rootsFor(4).map((x) => Math.round(x * 1e6) / 1e6)).toEqual([1, 4]); // "Test k = 4: its roots are 1 and 4"
+  expect(rootsFor(10)).toEqual([]); // "Test k = 10"
+  const inside = samples.filter((k) => k !== 6 && k !== 6.25);
+  const withAnEndValue = push.typedAs('the right interval with an end value included', (typed) => inside.every((k) => push.typedInequalityHolds(typed, 'k', k) === hasBothBetween(k)) && (push.typedInequalityHolds(typed, 'k', 6) || push.typedInequalityHolds(typed, 'k', 6.25)));
+
+  // the walker: any way up on Monday and any way down on Tuesday, as distances from the foot of a path of length 10 at hours 0 to 8
+  const pathLength = 10;
+  const walks: [(t: number) => number, (t: number) => number][] = [
+    [(t) => (pathLength * t) / 8, (t) => pathLength - (pathLength * t) / 8],
+    [(t) => pathLength * (t / 8) ** 3, (t) => pathLength * (1 - Math.sin((Math.PI * t) / 16))],
+    [(t) => (t < 4 ? 2 * t - 0.4 * Math.sin(Math.PI * t) : 8 + (t - 4) / 2), (t) => (t < 1 ? pathLength : pathLength - (pathLength * (t - 1)) / 7)],
+  ];
+  for (const [monday, tuesday] of walks) {
+    expect([monday(0), monday(8), tuesday(0), tuesday(8)].map((v) => Math.round(v * 1e9) / 1e9)).toEqual([0, pathLength, pathLength, 0]);
+    expect((monday(0) - tuesday(0)) * (monday(8) - tuesday(8))).toBeLessThan(0); // the difference changes sign
+    expect(monday(0) + tuesday(0)).toBe(pathLength); // the sum is the path length at both ends: no change of sign
+    expect(monday(8) + tuesday(8)).toBe(pathLength);
+    expect((monday(0) - pathLength / 2) * (monday(8) - pathLength / 2)).toBeLessThan(0); // this changes sign, but Tuesday is not in it
+  }
+  await push.expectPushIt('roots-change-of-sign.html', [
+    { find: 'both are between 2 and 3', key: push.inequality(hasBothBetween, 'k', samples), accept: ['6<k<6.25', '6<k<25/4', '6 < k < 6.25'], reject: ['6<=k<=6.25', 'k>6', 'k<6.25', '6<k<7'], slips: [
+      { typed: 'k<6.25', is: push.inequality((k) => rootsFor(k).length === 2, 'k', samples), says: /two different roots, but not that they are between 2 and 3/ },
+      { typed: 'k>6', is: push.inequality((k) => 2 * 2 - 5 * 2 + k > 0 && 3 * 3 - 5 * 3 + k > 0, 'k', samples), says: /positive at 2 and at 3, but it may not reach the x-axis/ },
+      { typed: '6<=k<=6.25', is: withAnEndValue, says: /Check the two end values/ }] },
+  ], [
+    { find: 'For which function of the time of day does a change of sign prove it', correct: 'Her Monday distance minus her Tuesday distance', wrong: [['Her Monday distance plus her Tuesday distance', /so it does not change sign/], ['Her Monday distance minus half of the path length', /It says nothing about Tuesday/]] },
+  ]);
 });

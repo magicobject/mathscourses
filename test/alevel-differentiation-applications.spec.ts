@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
 import { ALEVEL_TOPICS } from './support/alevel-pages';
+import * as push from './support/push-it';
 
 // Checks for the Tangents, normals and stationary points page that a general test cannot make:
 //  - every typed answer is RECOMPUTED here from the maths, to the form the question asks for,
@@ -177,11 +178,12 @@ test('every typed answer is recomputed, and every slip value is recomputed from 
 
 test('every typed question on the page has a recomputed case, and the multiple-choice questions are the rest', () => {
   const qs = questions();
-  const typed = qs.filter((q) => q.type !== 'mc');
+  // the two "Push it!" questions are recomputed in their own test at the end of this file
+  const typed = qs.filter((q) => q.type !== 'mc' && !isPushIt(q.block));
   const uncovered = typed.filter((q) => !CASES.some((c) => q.raw.includes(c.find))).map((q) => q.text.slice(0, 80));
   expect(uncovered).toEqual([]);
   expect(typed.length).toBe(CASES.length);
-  expect(qs.filter((q) => q.type === 'mc').length).toBe(qs.length - CASES.length);
+  expect(qs.filter((q) => q.type === 'mc').length).toBe(qs.length - CASES.length - 2);
 });
 
 test('a hint never states the answer, and the solution does', () => {
@@ -916,3 +918,46 @@ for (const width of [320, 1100]) {
     expect(problems).toEqual([]);
   });
 }
+
+// ---------- "Push it!": the two questions that end the page, each recomputed here (test/support/push-it.ts compares) ----------
+const isPushIt = push.isPushItQuestion('differentiation-applications.html');
+
+test('"Push it!": the tangent to y = x^3 that meets the curve again at x = 6 touches at x = -3, and the tangents to y = x^2 through (2, -5) have gradients 10 and -2', async () => {
+  const slopeAt = (f: (x: number) => number, x: number) => (f(x + 1e-5) - f(x - 1e-5)) / 2e-5;
+  /** Every p in the range where g changes sign, to 6 decimal places. */
+  const signChanges = (g: (p: number) => number, from: number, to: number) => {
+    const found: number[] = [];
+    for (let p = from + 0.00037; p < to; p += 0.001) {
+      if (g(p) * g(p + 0.001) >= 0) continue;
+      let low = p; let high = p + 0.001;
+      for (let i = 0; i < 60; i += 1) { const middle = (low + high) / 2; if (g(low) * g(middle) <= 0) high = middle; else low = middle; }
+      found.push(Math.round(((low + high) / 2) * 1e6) / 1e6 + 0);
+    }
+    return found;
+  };
+  const cube = (x: number) => x ** 3;
+  // how far the tangent at p is from the point (6, 216) of the curve: 0 when that tangent meets the curve again there (or touches there)
+  const missBy = (p: number) => cube(p) + slopeAt(cube, p) * (6 - p) - cube(6);
+  const touching = signChanges(missBy, -30, 30); // p = 6 itself is a touch of this function, not a change of sign
+  expect(touching).toHaveLength(1);
+  const whereAgain = (p: number) => signChanges((x) => cube(x) - (cube(p) + slopeAt(cube, p) * (x - p)), -40, 40)[0];
+  expect(whereAgain(touching[0])).toBeCloseTo(6, 4);
+
+  const square = (x: number) => x * x;
+  const through: [number, number] = [2, -5];
+  const contacts = signChanges((a) => square(a) + slopeAt(square, a) * (through[0] - a) - through[1], -30, 30);
+  const gradients = contacts.map((a) => Math.round(slopeAt(square, a) * 1e4) / 1e4);
+  expect(gradients).toHaveLength(2);
+  const oneOfTheGradients = (which: number) => push.number(gradients[which], 1e-6);
+  await push.expectPushIt('differentiation-applications.html', [
+    { find: 'meets the curve again at the point where x=6', key: push.number(touching[0], 1e-6), accept: ['-3', 'x=-3'], reject: ['3', '6', '-12', '-2'], slips: [
+      { typed: '-12', is: push.number(whereAgain(6), 1e-4), says: /You went forwards from 6/ },
+      { typed: '3', is: push.number(-touching[0], 1e-6), says: /Check the sign of the third factor/ },
+      { typed: '6', is: push.number(6), says: /That is the point where the tangent meets the curve again/ }] },
+    { find: 'Two tangents to the curve y=x^2 pass through the point (2, -5)', key: push.numbersInAnyOrder(gradients, 1e-6), accept: ['10 or -2', '-2 or 10'], reject: ['10', '-2', '5 or -1', '4'], slips: [
+      { typed: '5 or -1', is: push.numbersInAnyOrder(contacts, 1e-6), says: /x-coordinates where the tangents touch the curve/ },
+      { typed: '4', is: push.number(slopeAt(square, through[0]), 1e-6), says: /You put x=2 into frac\(dy, dx\)/ },
+      { typed: '10', is: oneOfTheGradients(gradients.indexOf(Math.max(...gradients))), says: /That is one tangent/ },
+      { typed: '-2', is: oneOfTheGradients(gradients.indexOf(Math.min(...gradients))), says: /That is one tangent/ }] },
+  ]);
+});

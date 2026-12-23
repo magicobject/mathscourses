@@ -7,7 +7,7 @@ import { loadMixedPage, registerMixedStructureTests, derivative, integral, roots
 const FILE = 'mixed-numerical-calculus.html';
 const { expectKeysToBe, expectSlip, question, source } = loadMixedPage(FILE);
 
-registerMixedStructureTests({ file: FILE, heading: 'Mixed problems: numerical methods and calculus', count: 8, exampleQuestions: [], topicLines: 7, mcQuestions: [6] });
+registerMixedStructureTests({ file: FILE, heading: 'Mixed problems: numerical methods and calculus', count: 9, exampleQuestions: [], topicLines: 7, mcQuestions: [6], pushQuestions: [9] });
 
 /** One Newton-Raphson step from x0, with the derivative found numerically. */
 const newtonStep = (f: (x: number) => number, x0: number) => x0 - f(x0) / derivative(f, x0);
@@ -100,6 +100,25 @@ test('8 (challenge): e^x = 3x has the larger root 1.512 and the smaller root 0.6
   expect(printed('x_3')).toBeCloseTo(round(values[3], 4), 4);
   expect(printed('x_\\(11\\)')).toBeCloseTo(round(values[11], 4), 4);
   for (const n of [11, 12, 13]) expect(round(values[n], 3), `x_${n} to 3 decimal places`).toBe(1.512);
+});
+
+test('9 (push it): one Newton-Raphson step on sin x from 3 gives 3.14255, closer to pi than 4 times the trapezium estimate of question 3', () => {
+  const x1 = newtonStep(Math.sin, 3);
+  expectKeysToBe(9, x1, 5);
+  expectSlip(9, '2.85745', 3 + Math.sin(3) / derivative(Math.sin, 3), /subtracts/, 5);
+  const degrees = (x: number) => Math.sin((x * Math.PI) / 180);
+  expectSlip(9, '2.94759', 3 - degrees(3) / Math.cos((3 * Math.PI) / 180), /degrees/, 5); // the calculator in degrees for sin and cos
+  // what the solution says about the two roads
+  const trapeziumRoad = round(4 * round(trapezium((x) => 1 / (1 + x * x), 0, 1, 4), 4), 4);
+  const solution = question(9).solution;
+  expect(solution).toContain(`4*0.7828=${trapeziumRoad}`);
+  expect(round(Math.PI - trapeziumRoad, 4)).toBe(0.0104);
+  expect(round(x1 - Math.PI, 4)).toBe(0.001);
+  expect(Math.round((Math.PI - trapeziumRoad) / (x1 - Math.PI))).toBe(11);
+  expect(solution).toMatch(/about 0\.0104[\s\S]*about 0\.0010[\s\S]*factor of about 11/);
+  expect(Math.abs(newtonStep(Math.sin, x1) - Math.PI)).toBeLessThan(0.5e-8); // "a second step is correct to 8 decimal places"
+  // "thousands of strips": 1000 strips are still not enough for 8 decimal places
+  expect(Math.abs(4 * trapezium((x) => 1 / (1 + x * x), 0, 1, 1000) - Math.PI)).toBeGreaterThan(0.5e-8);
 });
 
 // Brackets on every trig function (spec 3.3, B5). The page source writes each sin, cos, tan, sec, cosec and cot with its

@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
 import { unbracketedTrigSnippets } from './support/trig-brackets';
+import * as push from './support/push-it';
 
 // Checks for the Iterative methods and Newton-Raphson page that a general test cannot make:
 //   - every typed key is RECOMPUTED here by running the iteration, the Newton-Raphson step or the function it names;
@@ -172,11 +173,12 @@ test('every typed key is recomputed, and every wrong-answer value is tied to the
     }
     for (const w of q.wrongs) if (!w.claimed) problems.push(`${c.find}: wrong-answer entry "${w.values.join(' | ')}" has no recomputed slip`);
   }
-  for (const q of qs) if (q.type !== 'mc' && q.answers.length > 0 && !checked.has(q)) problems.push(`no recomputed key for: ${q.plain.slice(0, 70)}`);
+  // the two "Push it!" questions are recomputed in their own test at the end of this file
+  for (const q of qs) if (q.type !== 'mc' && q.answers.length > 0 && !checked.has(q) && !isPushIt(q.block)) problems.push(`no recomputed key for: ${q.plain.slice(0, 70)}`);
   expect(problems).toEqual([]);
   expect(CHECKS.length).toBe(42);
   expect(qs.length).toBeGreaterThanOrEqual(55);
-  expect(qs.filter((q) => q.type === 'mc').length).toBe(qs.length - CHECKS.length - 0);
+  expect(qs.filter((q) => q.type === 'mc').length).toBe(qs.length - CHECKS.length - 2); // the 2 are the "Push it!" questions
 });
 
 test('no typed key contains a function name, and the two algebra keys reject plausible wrong forms', async () => {
@@ -801,7 +803,7 @@ test('the page has seven numbered lessons in order, each with a Key idea, worked
   expect(SOURCE.match(/data-calc=/g)?.length).toBe(1);
   expect(SOURCE).toMatch(/<main[^>]*data-calc="scientific"/);
   expect((SOURCE.match(/class="flip-section"/g) ?? []).length).toBe(1);
-  expect((SOURCE.match(/class="ckw"/g) ?? []).length).toBe(11); // the warm-up and ten check sets (one is more practice on earlier sections)
+  expect((SOURCE.match(/class="ckw"/g) ?? []).length).toBe(12); // the warm-up, ten check sets (one is more practice on earlier sections) and "Push it!"
   // the page says how to iterate with Ans, and to set RAD for angles
   expect(SOURCE).toContain('Ans');
   expect(SOURCE).toContain('set the calculator on this page to RAD');
@@ -944,4 +946,38 @@ test('more practice: the roots of e^x=5x are fixed points of g(x)=ln(5x) and of 
     for (const g of [(x: number) => 5 * Math.log(x), (x: number) => Math.exp(x) - 5]) expect(close(g(r), r, 1e-6)).toBe(false);
   }
   expect(SOURCE).toContain('<li data-correct>{m:x=ln(5x)}</li>');
+});
+
+// ---------- "Push it!": the two questions that end the page, each recomputed here (test/support/push-it.ts compares) ----------
+const isPushIt = push.isPushItQuestion('iteration.html');
+
+test('"Push it!": the best k in x + k(7 - x^2) is 0.189, and Newton-Raphson on the cube root doubles and changes sign: x10 = 1024', async () => {
+  const slopeAt = (f: (x: number) => number, x: number) => (f(x + 1e-6) - f(x - 1e-6)) / 2e-6;
+  let low = 2; let high = 3; // the positive root of x^2 = 7
+  for (let i = 0; i < 80; i += 1) { const middle = (low + high) / 2; if (middle * middle < 7) low = middle; else high = middle; }
+  const root = (low + high) / 2;
+  const gradientAt = (k: number, x: number) => slopeAt((t) => t + k * (7 - t * t), x);
+  /** The k for which the gradient of g at x is the target (the gradient falls as k grows). */
+  const kFor = (target: number, x: number) => { let a = 0; let b = 1; for (let i = 0; i < 80; i += 1) { const m = (a + b) / 2; if (gradientAt(m, x) > target) a = m; else b = m; } return (a + b) / 2; };
+  const best = kFor(0, root);
+  // the best k really is faster than the page's 0.05: fewer steps from 3 to agree with the root to 9 decimal places
+  const stepsFor = (k: number) => { let x = 3; let steps = 0; while (Math.abs(x - root) > 5e-10 && steps < 500) { x += k * (7 - x * x); steps += 1; } return steps; };
+  expect(stepsFor(best)).toBeLessThan(stepsFor(0.05));
+
+  // Newton-Raphson on the cube root, which has a real value for negative x too
+  const cubeRoot = (x: number) => Math.cbrt(x);
+  const cubeRootSlope = (x: number) => 1 / (3 * Math.cbrt(x) ** 2);
+  const terms = [1];
+  for (let n = 0; n < 10; n += 1) terms.push(terms[n] - cubeRoot(terms[n]) / cubeRootSlope(terms[n]));
+  for (const x of [0.3, 2, -5]) expect(cubeRootSlope(x)).toBeCloseTo(slopeAt(cubeRoot, x), 5);
+  const whole = (v: number) => Math.round(v * 1e6) / 1e6;
+  await push.expectPushIt('iteration.html', [
+    { find: 'Find the best value of k', key: push.number(push.toSignificantFigures(best, 3)), accept: ['0.189', '.189'], reject: ['0.19', '0.2', '0.05', '0.378'], slips: [
+      { typed: '0.378', is: push.roundingOf(kFor(-1, root), 3), says: /makes the gradient -1 at the root/ },
+      { typed: '0.0714', is: push.roundingOf(kFor(0, 7), 3), says: /You put x=7 into the derivative/ }] },
+    { find: 'then use it to find x_10', key: push.number(whole(terms[10])), accept: ['1024'], reject: ['-1024', '512', '-512'], slips: [
+      { typed: '-1024', is: push.number(-whole(terms[10])), says: /ten steps, an even number/ },
+      { typed: '-512', is: push.number(whole(terms[9])), says: /That is x_9/ },
+      { typed: '-20', is: push.number(whole(terms[1]) * 10), says: /once and then by 10/ }] },
+  ]);
 });

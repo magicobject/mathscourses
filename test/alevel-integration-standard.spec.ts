@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
 import { unbracketedTrigSnippets } from './support/trig-brackets';
+import * as push from './support/push-it';
 
 // Checks for the Integrating standard functions page that a general test cannot make:
 //   - every typed key is RECOMPUTED here from the question's own integrand or equation: an indefinite integral is right when ITS
@@ -336,8 +337,9 @@ test('every typed key is recomputed from the maths, and every wrong-answer value
       problems.push(`${c.find}: wrong-answer entry "${w.values.slice(0, 2).join(' | ')}" has no recomputed slip`);
     }
   }
-  for (const q of qs) if (!checked.has(q)) problems.push(`no recomputed key for: ${q.plain.slice(0, 70)}`);
-  expect(CASES.length).toBe(typedQs().length);
+  // the typed "Push it!" questions are recomputed in their own test at the end of this file
+  for (const q of qs) if (!checked.has(q) && !isPushIt(q.block)) problems.push(`no recomputed key for: ${q.plain.slice(0, 70)}`);
+  expect(CASES.length).toBe(typedQs().filter((q) => !isPushIt(q.block)).length);
   expect(questions().length).toBeGreaterThanOrEqual(60);
   expect(problems).toEqual([]);
 });
@@ -369,7 +371,16 @@ const options = (find: string) => {
 const correctText = (find: string) => options(find).find((o) => o.correct)?.text ?? '';
 
 test('multiple-choice keys: each correct option is the one the maths gives, and each reason quotes right numbers', () => {
-  expect(mcQs().length).toBe(15);
+  expect(mcQs().length).toBe(16);
+  // "Push it!": sec(x) times (sec(x) + tan(x)) is the derivative of sec(x) + tan(x); the other two options do not give that shape
+  for (const x of [-1.2, 0.3, 1.1]) {
+    expect(D((t) => sec(t) + Math.tan(t), x)).toBeCloseTo(sec(x) * (sec(x) + Math.tan(x)), 5);
+    expect(sec(x) * Math.cos(x)).toBeCloseTo(1, 12); // multiplying by cos(x): the numerator is 1 ...
+    expect(Math.abs(D(Math.cos, x) - 1)).toBeGreaterThan(0.05); // ... and the derivative of the denominator cos(x) is -sin(x), not 1
+    expect(D(sec, x)).toBeCloseTo(sec(x) * Math.tan(x), 5); // multiplying by tan(x): the numerator is the derivative of sec(x), but the denominator is tan(x)
+    expect(Math.abs(D(Math.tan, x) - sec(x) * Math.tan(x))).toBeGreaterThan(0.05);
+  }
+  expect(correctText('Which expression makes the numerator the derivative of the denominator')).toBe('sec(x) + tan(x)');
   // warm-up: d/dx tan x = sec^2 x = 1/cos^2 x; d/dx sec x = sec x tan x; d/dx cot x = -1/sin^2 x
   for (const x of [0.3, 1.1]) {
     expect(D(Math.tan, x)).toBeCloseTo(1 / Math.cos(x) ** 2, 6);
@@ -723,8 +734,8 @@ test('the page states its scope and the conditions of every rule', () => {
 test('the page has the questions, sets, figures and sections the book asks for', () => {
   const qs = questions();
   expect(qs.length).toBeGreaterThanOrEqual(60);
-  expect(qs.length).toBeLessThanOrEqual(70);
-  expect(CASES.length + 15).toBe(qs.length);
+  expect(qs.length).toBeLessThanOrEqual(72); // two more for "Push it!"
+  expect(CASES.length + 16 + 1).toBe(qs.length); // 16 multiple-choice questions, and the typed "Push it!" question
   expect((SOURCE.match(/<h2>\d\. /g) ?? []).length).toBe(7);
   expect([...SOURCE.matchAll(/<h2>(\d)\. ([^<]*)/g)].map((m) => `${m[1]}. ${m[2].trim()}`)).toEqual(['1. Integrating e to the power kx', '2. Integrating 1/x', '3. Integrating sine and cosine', '4. Integrating secant squared', '5. Integrating sums of standard functions', '6. Fractions whose numerator is the derivative', '7. Squares of sine and cosine']);
   expect((SOURCE.match(/<section class="ckw">/g) ?? []).length).toBeGreaterThanOrEqual(8);
@@ -1407,4 +1418,22 @@ test('every sin, cos, tan, sec, cosec and cot on the page and in its figures tak
   const figureText = Object.keys(figures).map((id) => figures[id]());
   const pageSourceWithoutAnswers = SOURCE.replace(/data-(answers|if)="[^"]*"/g, 'data-$1=""');
   expect([...unbracketedTrigSnippets(pageSourceWithoutAnswers), ...figureText.flatMap(unbracketedTrigSnippets)]).toEqual([]);
+});
+
+// ---------- "Push it!": the two questions that end the page, each recomputed here (test/support/push-it.ts compares) ----------
+const isPushIt = push.isPushItQuestion('integration-standard.html');
+
+test('"Push it!": the integral of 1/(1 + e^x) from 0 to ln 3 is ln(3/2)', async () => {
+  const value = I((x) => 1 / (1 + Math.exp(x)), 0, Math.log(3));
+  // the change the question asks for: 1/(1 + e^x) = 1 - e^x/(1 + e^x)
+  for (const x of [0, 0.4, 1]) expect(1 - Math.exp(x) / (1 + Math.exp(x))).toBeCloseTo(1 / (1 + Math.exp(x)), 12);
+  const logOfDenominator = (x: number) => Math.log(1 + Math.exp(x));
+  await push.expectPushIt('integration-standard.html', [
+    { find: 'as a single logarithm', key: push.number(value, 1e-9), accept: ['ln(3/2)', 'ln(1.5)', 'ln3-ln2', 'ln 3 - ln 2'], reject: ['ln2', 'ln(2/3)', 'ln3'], slips: [
+      { typed: 'ln2', is: push.number(logOfDenominator(Math.log(3)) - logOfDenominator(0), 1e-9), says: /You integrated to ln\(1\+e\^x\)/ },
+      { typed: 'ln(2/3)', is: push.number(-value, 1e-9), says: /the integral cannot be negative/ },
+      { typed: '0.405', is: push.roundingOf(value, 2), says: /That is the decimal value/, sameValue: true }] },
+  ], [
+    { find: 'Which expression makes the numerator the derivative of the denominator', correct: 'sec(x) + tan(x)', wrong: [['cos(x)', /derivative of cos\(x\) is -sin\(x\), not 1/], ['tan(x)', /But the denominator is tan\(x\)/]] },
+  ]);
 });

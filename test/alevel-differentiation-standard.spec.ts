@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
 import { unbracketedTrigSnippets } from './support/trig-brackets';
+import * as push from './support/push-it';
 
 // Checks for the Differentiating standard functions page that a general test cannot make:
 //   - every typed key is RECOMPUTED here from the question's own function: a derivative key is compared, at several values of x, with a
@@ -279,7 +280,8 @@ test('every typed key is recomputed, and every wrong-answer value is tied to the
     }
     for (const w of q.wrongs) if (!w.claimed) problems.push(`${c.find}: wrong-answer entry "${w.values.slice(0, 2).join(' | ')}" has no recomputed slip`);
   }
-  const typed = qs.filter((q) => q.answers.length > 0);
+  // the two "Push it!" questions are recomputed in their own test at the end of this file
+  const typed = qs.filter((q) => q.answers.length > 0 && !isPushIt(q.block));
   for (const q of typed) if (!checked.has(q)) problems.push(`no recomputed key for: ${q.plain.slice(0, 70)}`);
   expect(NCHECKS.length + ECHECKS.length).toBe(typed.length);
   expect(qs.length).toBeGreaterThanOrEqual(55);
@@ -929,4 +931,42 @@ test('every trig function on the page and in its figures takes its angle in brac
   const figureText = Object.keys(figures).map((id) => figures[id]());
   const pageSourceWithoutAnswers = SOURCE.replace(/data-(answers|if)="[^"]*"/g, 'data-$1=""');
   expect([...unbracketedTrigSnippets(pageSourceWithoutAnswers), ...figureText.flatMap(unbracketedTrigSnippets)]).toEqual([]);
+});
+
+// ---------- "Push it!": the two questions that end the page, each recomputed here (test/support/push-it.ts compares) ----------
+const isPushIt = push.isPushItQuestion('differentiation-standard.html');
+
+test('"Push it!": y = a^x touches y = x when a = 1.44, and the 2026th derivative of sin(2x) is -2^2026 sin(2x)', async () => {
+  // the least gap between a^x and x (the gap is convex in x): the curve touches the line when that least gap is 0
+  const leastGap = (a: number) => {
+    let left = 0; let right = 50;
+    for (let i = 0; i < 200; i += 1) { const p = left + (right - left) / 3; const q = right - (right - left) / 3; if (a ** p - p < a ** q - q) right = q; else left = p; }
+    return { x: (left + right) / 2, gap: a ** ((left + right) / 2) - (left + right) / 2 };
+  };
+  let low = 1.1; let high = 2; // the gap is negative somewhere for a = 1.1 and positive everywhere for a = 2
+  expect(leastGap(low).gap).toBeLessThan(0);
+  expect(leastGap(high).gap).toBeGreaterThan(0);
+  for (let i = 0; i < 60; i += 1) { const middle = (low + high) / 2; if (leastGap(middle).gap < 0) low = middle; else high = middle; }
+  const a = (low + high) / 2;
+
+  // differentiate p sin(2x) + q cos(2x) 2026 times, keeping the whole numbers p and q exact
+  let sineCoefficient = 1n; let cosineCoefficient = 0n;
+  for (let step = 0; step < 2026; step += 1) [sineCoefficient, cosineCoefficient] = [-2n * cosineCoefficient, 2n * sineCoefficient];
+  expect(cosineCoefficient).toBe(0n);
+  /** A whole number typed as a power, such as "-2^2026" or "-(2^2026)", or in full. */
+  const wholeNumber = (typed: string) => {
+    const m = /^(-?)\(?(\d+)(?:\^(\d+))?\)?$/.exec(typed.replace(/\s+/g, ''));
+    if (!m) throw new Error(`cannot read ${typed}`);
+    return (m[1] ? -1n : 1n) * BigInt(m[2]) ** BigInt(m[3] ?? '1');
+  };
+  const exactly = (value: bigint) => push.typedAs(`the whole number ${value < 0n ? '-' : ''}(${value.toString().length} digits)`, (typed) => wholeNumber(typed) === value);
+  await push.expectPushIt('differentiation-standard.html', [
+    { find: 'touches the line y=x at exactly one point', key: push.number(push.toSignificantFigures(a, 3)), accept: ['1.44'], reject: ['1.4', '1.45', '2.72'], slips: [
+      { typed: '2.72', is: push.roundingOf(leastGap(a).x, 2), says: /x-coordinate of the point where they touch/ },
+      { typed: '0.368', is: push.roundingOf(Math.log(a), 3), says: /That is ln a/ }] },
+    { find: 'differentiate it 2026 times', key: exactly(sineCoefficient), accept: ['-2^2026', '-(2^2026)', '- 2^2026'], reject: ['2^2026', '-2^2025', '-2026^2'], slips: [
+      { typed: '2^2026', is: exactly(-sineCoefficient), says: /The size is right. Check the sign/ },
+      { typed: '-1', is: exactly(sineCoefficient < 0n ? -1n : 1n), says: /The sign is right/ },
+      { typed: '-4052', is: exactly(-(2n * 2026n)), says: /multiply together. They do not add up/ }] },
+  ]);
 });

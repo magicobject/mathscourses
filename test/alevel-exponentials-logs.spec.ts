@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
+import * as push from './support/push-it';
 
 // Checks for the Exponentials and logarithms page that a general test cannot make:
 //  - every typed answer is RECOMPUTED here, to the rounding the question states,
@@ -122,6 +123,7 @@ test('every typed numeric answer is recomputed to its stated rounding, and every
 test('every typed numeric question on the page has a recomputed case', () => {
   const uncovered = questions()
     .filter((q) => q.mode === 'value')
+    .filter((q) => !isPushIt(q.raw)) // the two "Push it!" questions are recomputed in their own test at the end of this file
     .filter((q) => !CASES.some((c) => q.raw.includes(c.find)))
     .map((q) => q.text.slice(0, 80));
   expect(uncovered).toEqual([]);
@@ -780,3 +782,34 @@ for (const width of [320, 1100]) {
     expect(problems).toEqual([]);
   });
 }
+
+// ---------- "Push it!": the two questions that end the page, each recomputed here (test/support/push-it.ts compares) ----------
+const isPushIt = push.isPushItQuestion('exponentials-logs.html');
+
+test('"Push it!": 4^x + 6^x = 9^x at x = 1.19, and x^(log2 x) = 64x at x = 1/4 or 8', async () => {
+  const gap = (x: number) => 4 ** x + 6 ** x - 9 ** x;
+  let low = 0; let high = 3;
+  expect(gap(low)).toBeGreaterThan(0);
+  expect(gap(high)).toBeLessThan(0);
+  for (let i = 0; i < 80; i += 1) { const middle = (low + high) / 2; if (gap(middle) > 0) low = middle; else high = middle; }
+  const x = (low + high) / 2;
+  const u = 1.5 ** x; // the solution's u = (3/2)^x
+
+  // x^(log2 x) = 64x: every root for x from 2^-10 to 2^10, found on the scale of L = log2 x
+  const difference = (L: number) => L * L - (6 + L); // logs base 2 of the two sides
+  expect(Math.log2((2 ** 1.7) ** 1.7)).toBeCloseTo(1.7 * 1.7, 9); // log2 of x^(log2 x) is L^2
+  const logs: number[] = [];
+  for (let L = -10.0003; L < 10; L += 0.001) if (difference(L) * difference(L + 0.001) < 0) logs.push(Math.round(L * 1000) / 1000 + 0);
+  expect(logs).toHaveLength(2);
+  for (const L of logs) expect((2 ** L) ** L).toBeCloseTo(64 * 2 ** L, 9);
+  const roots = logs.map((L) => 2 ** L);
+  await push.expectPushIt('exponentials-logs.html', [
+    { find: 'Solve 4^x+6^x=9^x', key: push.number(push.toSignificantFigures(x, 3)), accept: ['1.19'], reject: ['1.2', '1.18', '1.62'], slips: [
+      { typed: '1.62', is: push.roundingOf(u, 2), says: /That is the value of u/ },
+      { typed: '-1.19', is: push.roundingOf(-x, 2), says: /which way up your fraction is/ },
+      { typed: '0.481', is: push.roundingOf(Math.log(u), 3), says: /That is ln u/ }] },
+    { find: 'the unknown is in the base and in the power. Find both solutions', key: push.numbersInAnyOrder(roots), accept: ['1/4 or 8', '0.25 or 8', '8 or 1/4'], reject: ['8', '1/4', '-2 or 3', '4 or 8'], slips: [
+      { typed: '-2 or 3', is: push.numbersInAnyOrder(logs), says: /values of log_2 x/ },
+      { typed: '8', is: push.number(Math.max(...roots)), says: /There is a second solution/ }] },
+  ]);
+});

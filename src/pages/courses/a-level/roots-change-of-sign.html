@@ -1142,6 +1142,40 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="6&lt;k&lt;6.25;6&lt;k&lt;25/4" data-mode="exact">
+      <p class="qtext">The equation {m:x^2-5x+k=0} has two different roots, and both are between 2 and 3. A table of values at whole numbers shows no change of sign there. Find all the possible values of k. Type your answer like 1&lt;k&lt;4.5.</p>
+      <ol class="ladder"><li>Let {m:f(x)=x^2-5x+k}. What must the signs of {m:f(2)} and {m:f(3)} be if both roots are hidden between them?</li><li>The signs at 2 and 3 give one condition. Having two different roots gives another.</li></ol>
+      <ul class="wrong">
+        <li data-if="k&lt;6.25;k&lt;25/4">That makes sure there are two different roots, but not that they are between 2 and 3. Test {m:k=4}: its roots are 1 and 4.</li>
+        <li data-if="k&gt;6">That makes the curve positive at 2 and at 3, but it may not reach the x-axis at all. Test {m:k=10}.</li>
+        <li data-if="6&lt;=k&lt;=6.25;6&lt;=k&lt;6.25;6&lt;k&lt;=6.25">Check the two end values. At {m:k=6} the roots are 2 and 3 themselves. At {m:k=6.25} there is only one root.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:f(2)=4-10+k=k-6} and {m:f(3)=9-15+k=k-6}. The curve opens upwards, so with both roots strictly between 2 and 3 it must be positive at 2 and at 3. That needs {m:k>6}.</p>
+        <p>Two different roots need a positive discriminant: {m:25-4k>0}, so {m:k<6.25}.</p>
+        <p>Together: 6&lt;k&lt;6.25. This is enough, because the curve is symmetrical about {m:x=2.5}, where it is negative, so it crosses the x-axis once on each side, before it reaches 2 and 3. For every such k, the table shows two positive values and hides two roots.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A walker climbs a path from 8 am to 4 pm on Monday. On Tuesday she walks down the same path from 8 am to 4 pm. She may stop, or turn back for a while, on either day. You want to prove that at some time of day she was at the same place on both days. All distances are measured along the path from its foot. For which function of the time of day does a change of sign prove it?</p>
+      <ul class="options">
+        <li data-why="At 8 am and at 4 pm this is the full length of the path, so it does not change sign. If it were 0, she would be at the foot on both days.">Her Monday distance plus her Tuesday distance</li>
+        <li data-correct>Her Monday distance minus her Tuesday distance</li>
+        <li data-why="This does change sign, but it only proves that she passed the halfway point on Monday. It says nothing about Tuesday.">Her Monday distance minus half of the path length</li>
+      </ul>
+      <ol class="ladder"><li>The test finds where a function is 0. Which function is 0 exactly when the two places are the same?</li><li>Work out the sign of each function at 8 am and at 4 pm.</li></ol>
+      <div class="solution">
+        <p>Her Monday distance minus her Tuesday distance. It is 0 exactly when she is at the same place on both days.</p>
+        <p>At 8 am she is at the foot on Monday and at the far end on Tuesday, so the difference is negative. At 4 pm it is positive. She cannot jump from place to place, so the difference is continuous. It changes sign, so it is 0 at some time between.</p>
+        <p>The same idea proves a famous result. If f is continuous, and all its inputs and outputs are from 0 to 1, then {m:f(x)=x} for some x. Test {m:g(x)=f(x)-x}: {m:g(0)>=0} and {m:g(1)<=0}, so g is 0 at an end or changes sign in between.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

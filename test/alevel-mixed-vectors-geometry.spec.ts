@@ -4,9 +4,9 @@ import { loadMixedPage, registerMixedStructureTests, roots, PI, integral } from 
 // Mixed problems: vectors and geometry. Every key and slip is recomputed from the coordinates in the question
 // (distances from components, tangent points found from a right angle, a root scan for the line and circle).
 const FILE = 'mixed-vectors-geometry.html';
-const { expectKeysToBe, expectSlip } = loadMixedPage(FILE);
+const { expectKeysToBe, expectSlip, expectListKeys, expectSlipList, question } = loadMixedPage(FILE);
 
-registerMixedStructureTests({ file: FILE, heading: 'Mixed problems: vectors and geometry', count: 9, exampleQuestions: [2, 3, 9], topicLines: 6 });
+registerMixedStructureTests({ file: FILE, heading: 'Mixed problems: vectors and geometry', count: 10, exampleQuestions: [2, 3, 9], topicLines: 6, pushQuestions: [10] });
 
 type Point3 = [number, number, number];
 const length = (...parts: number[]) => Math.hypot(...parts);
@@ -111,4 +111,24 @@ test('9 (challenge): y = x meets the circle with centre (3, 4) and radius 5 at p
   expectKeysToBe(9, distance);
   expectSlip(9, '7', found[1] - found[0], /x-coordinates only/);
   expectSlip(9, '98', distance ** 2, /square of the distance/);
+});
+
+test('10 (push it): P on the y-axis sees A(-1, 0) and B(9, 0) at a right angle when y = -3 or 3', () => {
+  const A = [-1, 0];
+  const B = [9, 0];
+  // PA and PB are at right angles when (A - P).(B - P) = 0, a test the page does not use
+  const rightAngle = (y: number) => (A[0] - 0) * (B[0] - 0) + (A[1] - y) * (B[1] - y);
+  const found = roots(rightAngle, -20, 20);
+  expect(found).toHaveLength(2);
+  expectListKeys(10, found);
+  expectSlipList(10, '3', [Math.max(...found)], /one of them/);
+  const radius = Math.hypot(B[0] - A[0], B[1] - A[1]) / 2;
+  expectSlipList(10, '-5 or 5', [-radius, radius], /radius of the circle/);
+  // y^2 typed in place of y: every number in the entry is 9 or -9
+  const squared = question(10).wrongs.find((w) => w.values.includes('9'))!;
+  for (const form of squared.values) for (const part of form.split(' or ')) expect(Math.abs(Number(part))).toBeCloseTo(found[1] ** 2, 6);
+  expect(squared.text).toMatch(/square root/);
+  // the second way: the circle with diameter AB meets the y-axis at the same points
+  const centre = [(A[0] + B[0]) / 2, 0];
+  for (const y of found) expect(Math.hypot(0 - centre[0], y - centre[1])).toBeCloseTo(radius, 6);
 });

@@ -1112,6 +1112,24 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="c-1;-1+c" data-mode="exact">
+      <p class="qtext">Could a different constant give a formula that always makes primes? Take {m:n^2+n+c}, where c is a whole number greater than 1. When {m:n=c}, every term is a multiple of c, so the value is not prime. Find, in terms of c, a smaller positive value of n for which {m:n^2+n+c} is certain not to be prime. Type it like 2c+3.</p>
+      <ol class="ladder"><li>Factorise the first two terms: {m:n^2+n=n(n+1)}. When {m:n=c}, the factor n is equal to c.</li><li>Could the other factor be equal to c instead?</li></ol>
+      <ul class="wrong"><li data-if="c">That value does work, but the question gives it. Find a smaller one.</li><li data-if="c+1">Check your sign when you solve {m:n+1=c}.</li><li data-if="40">That is the value for one formula, {m:n^2+n+41}. Give an answer in terms of c that works for every c.</li></ul>
+      <div class="solution"><p>Write {m:n^2+n+c=n(n+1)+c}. Choose n so that {m:n+1=c}, which is {m:n=c-1}. Then the value is {m:(c-1)c+c}. Take out the factor c: {m:c(c-1+1)=c^2}.</p><p>Since c is greater than 1, {m:c^2} is c times c, with both factors greater than 1. So it is not prime.</p><p>This one line covers every c. No formula of the form {m:n^2+n+c} can give primes for ever, and none can last beyond {m:n=c-2}. For {m:c=41} it must fail by {m:n=40}, and that is where it does fail.</p></div>
+    </div>
+    <div class="q" data-answers="2 or 6 or 22" data-mode="value">
+      <p class="qtext">Find every positive whole number n for which {m:n^2+45} is a square number. Type your answers like 1 or 5 or 9.</p>
+      <ol class="ladder"><li>Write {m:n^2+45=m^2}, where m is a positive whole number. Get 45 on its own, and factorise the other side.</li><li>Two whole numbers multiply to make 45. List every pair they could be, then find n from each pair.</li></ol>
+      <ul class="wrong"><li data-if="7 or 9 or 23">Those are the values of m, the numbers that are squared to give {m:n^2+45}. The question asks for n.</li><li data-if="2 or 6">You have missed a factor pair of 45. Remember the pair that uses 1.</li><li data-if="2 or 22;6 or 22">You have missed a factor pair of 45. There are three pairs.</li><li data-if="2;6;22">That value works, but there are others. Use every factor pair of 45.</li></ul>
+      <div class="solution"><p>Let {m:n^2+45=m^2}, with m positive. Then {m:m^2-n^2=45}, so {m:(m-n)(m+n)=45}. Both brackets are whole numbers, {m:m+n} is positive, and {m:m-n} is the smaller one.</p><p>The factor pairs of 45 are 1 and 45, 3 and 15, and 5 and 9. Subtract the brackets to get {m:2n}.</p><p>1 and 45: {m:2n=44}, so {m:n=22}. 3 and 15: {m:2n=12}, so {m:n=6}. 5 and 9: {m:2n=4}, so {m:n=2}.</p><p>Check: {m:2^2+45=49=7^2}, {m:6^2+45=81=9^2} and {m:22^2+45=529=23^2}. So n is 2 or 6 or 22.</p><p>There are no more, because 45 has no other factor pairs. Factorising turned an endless search into three cases, so this is a proof by exhaustion.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

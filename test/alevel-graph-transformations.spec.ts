@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
 import { unbracketedTrigSnippets } from './support/trig-brackets';
+import * as push from './support/push-it';
 
 // Checks for the Transformations of graphs page that a general test cannot make:
 //   - every typed key is RECOMPUTED here from the question's numbers (a point is moved by solving "the inside of the bracket
@@ -207,7 +208,8 @@ test('every typed key is recomputed, and every wrong-answer value is tied to the
     }
     for (const w of q.wrongs) if (!w.claimed) problems.push(`${c.find}: wrong-answer entry "${w.values.join(' | ')}" has no recomputed slip`);
   }
-  for (const q of qs) if (q.answers.length > 0 && !checked.has(q)) problems.push(`no recomputed key for: ${q.plain.slice(0, 70)}`);
+  // the two "Push it!" questions are recomputed in their own test at the end of this file
+  for (const q of qs) if (q.answers.length > 0 && !checked.has(q) && !isPushIt(q.block)) problems.push(`no recomputed key for: ${q.plain.slice(0, 70)}`);
   expect(CHECKS.length).toBe(48);
   expect(qs.length).toBeGreaterThanOrEqual(55);
   expect(problems).toEqual([]);
@@ -697,4 +699,30 @@ test('every sin, cos, tan, sec, cosec and cot on the page and in its figures tak
   const figureText = Object.keys(figures).map((id) => figures[id]());
   const pageSourceWithoutAnswers = SOURCE.replace(/data-(answers|if)="[^"]*"/g, 'data-$1=""');
   expect([...unbracketedTrigSnippets(pageSourceWithoutAnswers), ...figureText.flatMap(unbracketedTrigSnippets)]).toEqual([]);
+});
+
+// ---------- "Push it!": the two questions that end the page, each recomputed here (test/support/push-it.ts compares) ----------
+const isPushIt = push.isPushItQuestion('graph-transformations.html');
+
+test('"Push it!": a stretch of y = 2^x by 32 is a move 5 to the left, and y = f(8 - x) is a reflection in x = 4', async () => {
+  const scaleFactor = 32;
+  let moveLeft = 0;
+  while (2 ** moveLeft < scaleFactor) moveLeft += 1;
+  for (const x of [-2, 0.3, 4]) expect(scaleFactor * 2 ** x).toBeCloseTo(2 ** (x + moveLeft), 9);
+
+  // y = f(8 - x) has at x the height f has at 8 - x: the mirror is halfway between x and 8 - x, for every x
+  const mirrors = [-3, 0, 2.5, 11].map((x) => (x + (8 - x)) / 2);
+  expect(new Set(mirrors).size).toBe(1);
+  const f = (x: number) => x ** 3 - 2 * x + Math.sin(x);
+  for (const distance of [0.4, 3, 7.5]) expect(f(8 - (mirrors[0] + distance))).toBeCloseTo(f(mirrors[0] - distance), 9);
+  await push.expectPushIt('graph-transformations.html', [
+    { find: 'How many units to the left', key: push.number(moveLeft), accept: ['5'], reject: ['32', '-5', '16'], slips: [
+      { typed: '32', is: push.number(scaleFactor), says: /scale factor of the stretch/ },
+      { typed: '16', is: push.number(scaleFactor / 2), says: /You halved 32/ },
+      { typed: '-5', is: push.number(-moveLeft), says: /already says that the move is to the left/ }] },
+    { find: 'one reflection in a vertical line x=c', key: push.number(mirrors[0]), accept: ['4'], reject: ['8', '-4', '0'], slips: [
+      { typed: '8', is: push.number(8 - 0), says: /mirror line is halfway/ }, // where the point with x = 0 goes
+      { typed: '0', is: push.number(0), says: /Reflection in x=0 gives f\(-x\)/ },
+      { typed: '-4', is: push.number(-mirrors[0]), says: /It is -\(x-8\)/ }] },
+  ]);
 });

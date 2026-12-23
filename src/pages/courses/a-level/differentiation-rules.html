@@ -1232,6 +1232,24 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="4/3" data-mode="value">
+      <p class="qtext">A student believes that the derivative of {m:uv} is {m:frac(du, dx)*frac(dv, dx)}. This is wrong, but for some pairs of functions it happens to give the right answer. Take {m:u=e^(4x)} and {m:v=e^(bx)}. Find the value of b for which it does. Type it as a fraction like 2/7.</p>
+      <ol class="ladder"><li>Find the true derivative of {m:uv}, then find what the student would write.</li><li>Both answers contain the same power of e, which is never 0. Divide by it to get an equation in b.</li></ol>
+      <ul class="wrong"><li data-if="4/5">You have a sign wrong in {m:4b=4+b}. Subtract b from both sides.</li><li data-if="4">If {m:b=4}, the true derivative is {m:8e^(8x)}, but the student writes {m:16e^(8x)}.</li></ul>
+      <div class="solution"><p>{m:uv=e^(4x)*e^(bx)=e^((4+b)x)}, so the true derivative is {m:(4+b)e^((4+b)x)}.</p><p>The student writes {m:4e^(4x)*b e^(bx)=4b e^((4+b)x)}.</p><p>The power of e is never 0, so these are equal exactly when {m:4b=4+b}. So {m:3b=4} and {m:b=frac(4, 3)}.</p><p>In general {m:e^(ax)} and {m:e^(bx)} work when {m:ab=a+b}. The tidiest pair is {m:a=b=2}. One lucky case does not make a rule: for nearly every other pair the student is wrong.</p></div>
+    </div>
+    <div class="q" data-answers="0.692" data-mode="value">
+      <p class="qtext">The curve {m:y=x^x}, for {m:x>0}, has x in the base and in the power. The rule for {m:x^n} needs a fixed power, and the rule for {m:a^x} needs a fixed base, so neither applies. Find the least value of y, to 3 significant figures. Type only the number.</p>
+      <ol class="ladder"><li>Rewrite the base as a power of e: {m:x=e^(ln x)}.</li><li>Now y is e to a power, and the power is a product. Use the chain rule and the product rule, and find where the gradient is 0.</li></ol>
+      <ul class="wrong"><li data-if="0.368">That is the x-coordinate of the lowest point, {m:frac(1, e)}. Put it back into {m:x^x} to find y.</li><li data-if="1">You used the rule for {m:a^x}, which gives {m:x^x ln x} and {m:x=1}. That rule needs a base that does not change.</li></ul>
+      <div class="solution"><p>Since {m:x=e^(ln x)}, {m:x^x=e^(x ln x)}.</p><p>The derivative of {m:x ln x} is {m:ln x+1}, by the product rule. So by the chain rule {m:frac(dy, dx)=e^(x ln x)(ln x+1)=x^x(1+ln x)}.</p><p>{m:x^x} is never 0, so the gradient is 0 only when {m:ln x=-1}, which is {m:x=e^(-1)=frac(1, e)}.</p><p>For smaller x, {m:1+ln x} is negative and the curve falls. For larger x it is positive and the curve rises. So this point is the lowest on the whole curve.</p><p>The least value is {m:(frac(1, e))^(frac(1, e))=e^(-frac(1, e))=0.692} to 3 significant figures.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

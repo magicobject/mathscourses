@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
 import { unbracketedTrigSnippets } from './support/trig-brackets';
+import * as push from './support/push-it';
 
 // Checks for the Vectors in two dimensions page that a general test cannot make:
 //   - every typed key is RECOMPUTED here from the question's numbers (magnitudes and directions to their stated rounding);
@@ -183,7 +184,8 @@ test('every typed key is recomputed, and every wrong-answer value is tied to the
     }
     for (const w of q.wrongs) if (!w.claimed) problems.push(`${c.find}: wrong-answer entry "${w.values.join(' | ')}" has no recomputed slip`);
   }
-  for (const q of qs) if (q.answers.length > 0 && !checked.has(q)) problems.push(`no recomputed key for: ${q.plain.slice(0, 70)}`);
+  // the two "Push it!" questions are recomputed in their own test at the end of this file
+  for (const q of qs) if (q.answers.length > 0 && !checked.has(q) && !isPushIt(q.block)) problems.push(`no recomputed key for: ${q.plain.slice(0, 70)}`);
   expect(CHECKS.length).toBeGreaterThan(50);
   expect(problems).toEqual([]);
 });
@@ -484,4 +486,43 @@ test('every sin, cos, tan, sec, cosec and cot on the page and in its figures tak
   const figureText = Object.keys(figures).map((id) => figures[id]());
   const pageSourceWithoutAnswers = SOURCE.replace(/data-(answers|if)="[^"]*"/g, 'data-$1=""');
   expect([...unbracketedTrigSnippets(pageSourceWithoutAnswers), ...figureText.flatMap(unbracketedTrigSnippets)]).toEqual([]);
+});
+
+// ---------- "Push it!": the two questions that end the page, each recomputed here (test/support/push-it.ts compares) ----------
+const isPushIt = push.isPushItQuestion('vectors-2d.html');
+
+test('"Push it!": (11, 10) points halfway between (8, 15) and (12, 5), and (11, 7) is the furthest fourth corner of the parallelogram', async () => {
+  type Pair = [number, number];
+  const lengthOf = ([x, y]: Pair) => Math.hypot(x, y);
+  const angleOf = ([x, y]: Pair) => Math.atan2(y, x);
+  const highestCommonFactor = (a: number, b: number): number => (b === 0 ? Math.abs(a) : highestCommonFactor(b, a % b));
+  const pairTyped = (typed: string): Pair => { const parts = typed.replace(/[()\s]/g, '').split(',').map(Number); if (parts.length !== 2 || parts.some((v) => !Number.isInteger(v))) throw new Error(typed); return [parts[0], parts[1]]; };
+  const first: Pair = [8, 15];
+  const second: Pair = [12, 5];
+  // the sum of the two unit vectors, times both lengths to keep whole numbers, then in lowest terms
+  const scaled: Pair = [first[0] * lengthOf(second) + second[0] * lengthOf(first), first[1] * lengthOf(second) + second[1] * lengthOf(first)];
+  const factor = highestCommonFactor(scaled[0], scaled[1]);
+  const halfway: Pair = [scaled[0] / factor, scaled[1] / factor];
+  expect(angleOf(halfway) - angleOf(second)).toBeCloseTo(angleOf(first) - angleOf(halfway), 12);
+  const plainSum: Pair = [first[0] + second[0], first[1] + second[1]];
+  const sameDirectionAs = (target: Pair, shown: string, isLowestTerms: boolean | null) => push.typedAs(shown, (typed) => {
+    const [x, y] = pairTyped(typed);
+    const isParallel = x * target[1] === y * target[0] && x * target[0] > 0;
+    return isParallel && (isLowestTerms === null || (highestCommonFactor(x, y) === 1) === isLowestTerms);
+  });
+
+  const corners: Pair[] = [[1, 1], [5, 2], [7, 6]];
+  // the fourth corner is opposite one of the three: the other two added, take away that one
+  const fourthOpposite = (i: number): Pair => { const [a, b] = corners.filter((_, j) => j !== i); return [a[0] + b[0] - corners[i][0], a[1] + b[1] - corners[i][1]]; };
+  const fourths = corners.map((_, i) => fourthOpposite(i));
+  const furthest = [...fourths].sort((a, b) => lengthOf(b) - lengthOf(a))[0];
+  expect(lengthOf(fourthOpposite(2)) ** 2).toBeCloseTo(10, 12); // "its distance from the origin is sqrt(10)"
+  await push.expectPushIt('vectors-2d.html', [
+    { find: 'Find a vector that points exactly halfway between them', key: push.numbersInOrder(halfway), accept: ['(11, 10)', '11,10', '(11,10)'], reject: ['(10, 11)', '(20, 20)', '(22, 20)', '(1, 1)'], slips: [
+      { typed: '(20, 20)', is: sameDirectionAs(plainSum, 'a vector along the plain sum of the two', null), says: /You added the vectors as they are/ },
+      { typed: '(22, 20)', is: sameDirectionAs(halfway, 'the right direction, not in lowest terms', false), says: /Divide both components by their highest common factor/ }] },
+    { find: 'Find the possible fourth corner that is furthest from the origin', key: push.numbersInOrder(furthest), accept: ['(11, 7)', '11,7'], reject: ['(3, 5)', '(-1, -3)', '(7, 11)'], slips: [
+      { typed: '(3, 5)', is: push.numbersInOrder(fourthOpposite(1)), says: /with \(5, 2\) opposite it/ },
+      { typed: '(-1, -3)', is: push.numbersInOrder(fourthOpposite(2)), says: /with \(7, 6\) opposite it/ }] },
+  ]);
 });

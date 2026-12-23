@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
 import { unbracketedTrigSnippets } from './support/trig-brackets';
+import * as push from './support/push-it';
 
 // Checks for the Functions page that a general test cannot make:
 //   - every typed key is RECOMPUTED here from the question's own numbers (a value by evaluating, a solution by scanning for a sign
@@ -294,9 +295,10 @@ test('every typed key is recomputed, and every wrong-answer value is tied to the
     }
     for (const w of q.wrongs) if (!w.claimed) problems.push(`${c.find}: wrong-answer entry "${w.values.join(' | ')}" has no recomputed slip`);
   }
-  for (const q of qs) if (q.answers.length > 0 && !checked.has(q)) problems.push(`no recomputed key for: ${q.plain.slice(0, 70)}`);
+  // the two "Push it!" questions are recomputed in their own test at the end of this file
+  for (const q of qs) if (q.answers.length > 0 && !checked.has(q) && !isPushIt(q.block)) problems.push(`no recomputed key for: ${q.plain.slice(0, 70)}`);
   expect(CHECKS.length).toBe(49);
-  expect(qs.length).toBe(61);
+  expect(qs.length).toBe(63); // 61 and the two "Push it!" questions
   expect(qs.filter((q) => q.type === 'mc').length).toBe(12);
   expect(problems).toEqual([]);
 });
@@ -1088,7 +1090,7 @@ test('the page has at least 55 questions, one ladder and one solution on each, a
   for (const area of [/x\^2-6x\+14/, /e\^x/, /sin\(x\)/, /fg\(x\)=gf\(x\)/, /\(x-1\)\(x-5\)/]) expect(text).toMatch(area);
   expect((exam.match(/<ul class="markscheme">/g) ?? []).length).toBe(examQs.length);
   expect((SOURCE.match(/class="flip-section"/g) ?? []).length).toBe(1);
-  expect((SOURCE.match(/class="ckw"/g) ?? []).length).toBe(10); // the warm-up and nine check sets
+  expect((SOURCE.match(/class="ckw"/g) ?? []).length).toBe(11); // the warm-up, nine check sets and "Push it!"
 });
 
 test('every word in the "Words you need" strip and every {term:} on the page is in the glossary, and the new terms are Year 2', async () => {
@@ -1161,4 +1163,34 @@ test('every sin, cos, tan, sec, cosec and cot on the page and in its figures tak
   const figureText = Object.keys(figures).map((id) => figures[id]());
   const pageSourceWithoutAnswers = SOURCE.replace(/data-(answers|if)="[^"]*"/g, 'data-$1=""');
   expect([...unbracketedTrigSnippets(pageSourceWithoutAnswers), ...figureText.flatMap(unbracketedTrigSnippets)]).toEqual([]);
+});
+
+// ---------- "Push it!": the two questions that end the page, each recomputed here (test/support/push-it.ts compares) ----------
+const isPushIt = push.isPushItQuestion('functions.html');
+
+test('"Push it!": f(x) = 1 - x^2 (x >= 0) meets its inverse at 3 points, and f(x) = (x - 1)/(x + 1) applied 2026 times to 2 gives -1/2', async () => {
+  // a point (a, b) is on both graphs when b = f(a) and a = f(b), with a and b in the domain: so f(f(a)) = a
+  const f = (x: number) => 1 - x * x;
+  const twiceMinusStart = (a: number) => f(f(a)) - a; // a polynomial of degree 4, so it has at most 4 roots
+  const candidates = [0, 1, (-1 + Math.sqrt(5)) / 2, (-1 - Math.sqrt(5)) / 2];
+  for (const a of candidates) expect(twiceMinusStart(a)).toBeCloseTo(0, 12);
+  expect(new Set(candidates.map((a) => a.toFixed(9))).size).toBe(4);
+  const inDomain = candidates.filter((a) => a >= 0 && f(a) >= 0);
+  const onTheLine = inDomain.filter((a) => Math.abs(f(a) - a) < 1e-12);
+
+  // exact fractions, as [numerator, denominator]
+  const lowest = ([n, d]: [bigint, bigint]): [bigint, bigint] => { let [a, b] = [n < 0n ? -n : n, d < 0n ? -d : d]; while (b) [a, b] = [b, a % b]; const sign = d < 0n ? -1n : 1n; return [(sign * n) / a, (sign * d) / a]; };
+  const apply = ([n, d]: [bigint, bigint]) => lowest([n - d, n + d]); // (n/d - 1)/(n/d + 1)
+  const after = (steps: number) => { let value: [bigint, bigint] = [2n, 1n]; for (let i = 0; i < steps; i += 1) value = apply(value); return Number(value[0]) / Number(value[1]); };
+  expect(after(4)).toBe(2); // the cycle has length 4
+  await push.expectPushIt('functions.html', [
+    { find: 'At how many points does the graph of f meet the graph of f^(-1)', key: push.number(inDomain.length), accept: ['3'], reject: ['1', '2', '4'], slips: [
+      { typed: '1', is: push.number(onTheLine.length), says: /found the meeting point on the line y=x/ },
+      { typed: '2', is: push.number(inDomain.length - onTheLine.length), says: /You have some of them/ }, // the pair that reflect onto each other
+      { typed: '4', is: push.number(candidates.length), says: /Check the domain/ }] },
+    { find: 'until you have applied f 2026 times in total', key: push.number(after(2026)), accept: ['-1/2', '-0.5', '-.5'], reject: ['1/2', '2', '-3', '1/3'], slips: [
+      { typed: '1/3', is: push.roundingOf(after(1), 3), says: /after 1 step/ },
+      { typed: '-3', is: push.number(after(3)), says: /after 3 steps/ },
+      { typed: '2', is: push.number(after(2024)), says: /multiple of 4/ }] },
+  ]);
 });

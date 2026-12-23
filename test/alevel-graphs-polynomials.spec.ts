@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
+import * as push from './support/push-it';
 
 // Checks for the Graphs of polynomials and reciprocals page that a general test cannot make:
 //   - every typed key is RECOMPUTED here from the question's numbers (a polynomial is held as its brackets, a root list is
@@ -209,7 +210,8 @@ test('every typed key is recomputed, and every wrong-answer value is tied to the
     }
     for (const w of q.wrongs) if (!w.claimed) problems.push(`${c.find}: wrong-answer entry "${w.values.join(' | ')}" has no recomputed slip`);
   }
-  for (const q of qs) if (q.answers.length > 0 && !checked.has(q)) problems.push(`no recomputed key for: ${q.plain.slice(0, 70)}`);
+  // the two "Push it!" questions are recomputed in their own test at the end of this file
+  for (const q of qs) if (q.answers.length > 0 && !checked.has(q) && !isPushIt(q.block)) problems.push(`no recomputed key for: ${q.plain.slice(0, 70)}`);
   expect(CHECKS.length).toBeGreaterThan(35);
   expect(problems).toEqual([]);
 });
@@ -652,4 +654,36 @@ test('every numbered lesson section has a Key idea box and a faded "Now you fini
     expect(sec, `${name}: a Key idea box`).toContain('class="key"');
     expect(sec, `${name}: a faded example`).toContain('class="worked faded"');
   }
+});
+
+// ---------- "Push it!": the two questions that end the page, each recomputed here (test/support/push-it.ts compares) ----------
+const isPushIt = push.isPushItQuestion('graphs-polynomials.html');
+
+test('"Push it!": the line through x = 1 and x = 4 on y = x^3 meets it again at x = -5, and infinitely many quartics meet the x-axis only at -1 and 2', async () => {
+  const cube = (x: number) => x ** 3;
+  const slope = (cube(4) - cube(1)) / (4 - 1);
+  const gap = (x: number) => cube(x) - (cube(1) + slope * (x - 1));
+  const meetings: number[] = [];
+  for (let x = -50.0005; x < 50; x += 0.001) if (gap(x) * gap(x + 0.001) < 0) meetings.push(Math.round((x + 0.0005) * 1000) / 1000 + 0);
+  expect(meetings).toHaveLength(3);
+  const third = meetings.filter((x) => x !== 1 && x !== 4);
+  expect(third).toHaveLength(1);
+
+  // (x + 1)(x - 2)(x^2 + q) is a quartic with leading coefficient 1 for every q, and for q > 0 it is 0 only at -1 and 2
+  for (const q of [0.5, 1, 2, 7.3]) {
+    const quartic = (x: number) => (x + 1) * (x - 2) * (x * x + q);
+    const roots: number[] = [];
+    for (let x = -30.0005; x < 30; x += 0.001) if (quartic(x) * quartic(x + 0.001) < 0) roots.push(Math.round((x + 0.0005) * 1000) / 1000 + 0);
+    expect(roots).toEqual([-1, 2]);
+  }
+  // made only from the two brackets, the powers add up to 4 with each at least 1: three ways
+  const fromBracketsOnly = [1, 2, 3].map((power) => [power, 4 - power]).filter(([, other]) => other >= 1);
+  expect(fromBracketsOnly).toHaveLength(3);
+  await push.expectPushIt('graphs-polynomials.html', [
+    { find: 'It meets the curve once more', key: push.number(third[0]), accept: ['-5', 'x=-5'], reject: ['5', '-1', '-4'], slips: [
+      { typed: '5', is: push.number(-third[0]), says: /Check the sign/ },
+      { typed: '-1', is: push.typedAs('a given x-coordinate after a half turn about the origin', (typed) => [-1, -4].includes(Number(typed))), says: /half turn about the origin/ }] },
+  ], [
+    { find: 'How many quartics with x^4 coefficient 1', correct: 'Infinitely many', wrong: [['Exactly three', /quadratic factor that is never 0/], ['Exactly two', /more ways to share the powers/]] },
+  ]);
 });

@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
 import { unbracketedTrigSnippets } from './support/trig-brackets';
+import * as push from './support/push-it';
 
 // Checks for the Addition formulae, double angles and the R-form page that a general test cannot make:
 //   - every typed key is RECOMPUTED here from the question's own numbers (equations are solved by scanning the interval for
@@ -279,7 +280,8 @@ test('every typed key is recomputed, and every wrong-answer value is tied to the
     }
     for (const w of q.wrongs) if (!w.claimed) problems.push(`${c.find}: wrong-answer entry "${w.values.join(' | ')}" has no recomputed slip`);
   }
-  const typed = qs.filter((q) => q.answers.length > 0);
+  // the two "Push it!" questions are recomputed in their own test at the end of this file
+  const typed = qs.filter((q) => q.answers.length > 0 && !isPushIt(q.block));
   for (const q of typed) if (!checked.has(q)) problems.push(`no recomputed key for: ${q.plain.slice(0, 70)}`);
   expect(CHECKS.length).toBe(typed.length);
   expect(problems).toEqual([]);
@@ -1641,4 +1643,31 @@ test('every sin, cos, tan, sec, cosec and cot on the page and in its figures tak
   const figureText = Object.keys(figures).map((id) => figures[id]());
   const shownSource = SOURCE.replace(/data-(?:answers|if)="[^"]*"/g, '');
   expect([...unbracketedTrigSnippets(shownSource), ...figureText.flatMap(unbracketedTrigSnippets)]).toEqual([]);
+});
+
+// ---------- "Push it!": the two questions that end the page, each recomputed here (test/support/push-it.ts compares) ----------
+const isPushIt = push.isPushItQuestion('trig-compound.html');
+
+test('"Push it!": cos 20 cos 40 cos 80 = 1/8, and the only whole-number tangents of a triangle are 1, 2 and 3', async () => {
+  const degrees = (angle: number) => (angle * Math.PI) / 180;
+  const product = Math.cos(degrees(20)) * Math.cos(degrees(40)) * Math.cos(degrees(80));
+  // the three angles add up to 180 degrees, with whole-number tangents p <= q <= r up to 300
+  const triples: number[][] = [];
+  for (let p = 1; p <= 300; p += 1) for (let q = p; q <= 300; q += 1) {
+    // tan(C) = -tan(A + B) = (p + q)/(pq - 1), which must be a whole number r >= q
+    if (p * q === 1) continue;
+    const r = (p + q) / (p * q - 1);
+    if (Number.isInteger(r) && r >= q) triples.push([p, q, r]);
+  }
+  expect(triples).toHaveLength(1);
+  expect(triples[0].reduce((sum, t) => sum + Math.atan(t), 0)).toBeCloseTo(Math.PI, 12);
+  expect(3 * 45).toBe(135); // three angles with tangent 1
+  expect(180 - 2 * 45).toBe(90); // two of them leave 90 degrees, which has no tangent
+  await push.expectPushIt('trig-compound.html', [
+    { find: 'Find the exact value of cos(20deg) cos(40deg) cos(80deg)', key: push.number(product, 1e-12), accept: ['1/8', '0.125'], reject: ['1/4', '1/2', '1/16', '0.13'], slips: [
+      { typed: '1/4', is: push.typedAs('the product with one or two factors of 1/2 lost', (typed) => [2, 4].some((lost) => Math.abs(push.typedValue(typed) - product * lost) < 1e-12)), says: /You have lost a factor/ }] },
+    { find: 'The tangents of the three angles of a triangle are all positive whole numbers', key: push.numbersInAnyOrder(triples[0]), accept: ['1,2,3', '1, 2, 3', '1 or 2 or 3'], reject: ['1,1,1', '1,2', '2,3,4', '1,1,2'], slips: [
+      { typed: '1,1,1', is: push.numbersInAnyOrder([1, 1, 1]), says: /Three of those add up to 135deg/ },
+      { typed: '1,1,2', is: push.numbersInAnyOrder([1, 1, 2]), says: /tan\(90deg\) does not exist/ }] },
+  ]);
 });

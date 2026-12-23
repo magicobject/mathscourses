@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
 import { unbracketedTrigSnippets } from './support/trig-brackets';
+import * as push from './support/push-it';
 
 // Checks for the Parametric equations page that a general test cannot make:
 //   - every typed key is RECOMPUTED here from the question's own numbers, by brute force (a curve is sampled and every key is
@@ -478,7 +479,8 @@ test('every typed key is recomputed, and every wrong-answer value is tied to the
     }
     for (const w of q.wrongs) if (!w.claimed) problems.push(`${c.find}: wrong-answer entry "${w.values.join(' | ')}" has no recomputed slip`);
   }
-  const typed = qs.filter((q) => q.answers.length > 0);
+  // the two "Push it!" questions are recomputed in their own test at the end of this file
+  const typed = qs.filter((q) => q.answers.length > 0 && !isPushIt(q.block));
   for (const q of typed) if (!checked.has(q)) problems.push(`no recomputed key for: ${q.plain.slice(0, 70)}`);
   expect(CHECKS.length).toBe(typed.length);
   expect(problems).toEqual([]);
@@ -1638,4 +1640,36 @@ test('every sin, cos, tan, sec, cosec and cot on the page and in its figures tak
   const figureText = Object.keys(figures).map((id) => figures[id]());
   const pageSourceWithoutAnswers = SOURCE.replace(/data-(answers|if)="[^"]*"/g, 'data-$1=""');
   expect([...unbracketedTrigSnippets(pageSourceWithoutAnswers), ...figureText.flatMap(unbracketedTrigSnippets)]).toEqual([]);
+});
+
+// ---------- "Push it!": the two questions that end the page, each recomputed here (test/support/push-it.ts compares) ----------
+const isPushIt = push.isPushItQuestion('parametric.html');
+
+test('"Push it!": x = t + 1/t, y = t^2 + 1/t^2 is y = x^2 - 2, and the line of gradient 2/5 through (-1, 0) meets the unit circle at (21/29, 20/29)', async () => {
+  const parameters = [-4, -1.5, -0.3, 0.2, 0.8, 1, 2.7, 9];
+  /** A typed expression in x that gives f(t) at x = t + 1/t, for every t tried. */
+  const onTheCurve = (f: (t: number) => number, shown: string) => push.typedAs(shown, (typed) => parameters.every((t) => Math.abs(push.typedValue(typed.replace(/^y\s*=\s*/, ''), { x: t + 1 / t }) - f(t)) < 1e-9));
+  const y = (t: number) => t * t + 1 / (t * t);
+
+  // the line through (-1, 0) with gradient t is the points (-1 + s, ts): find the s, not 0, that puts the point on the circle
+  const secondPoint = (t: number): [number, number] => {
+    const offCircle = (s: number) => (-1 + s) ** 2 + (t * s) ** 2 - 1;
+    let low = 1e-6; let high = 3; // negative close to s = 0, positive at s = 3
+    for (let i = 0; i < 100; i += 1) { const middle = (low + high) / 2; if (offCircle(middle) < 0) low = middle; else high = middle; }
+    return [-1 + (low + high) / 2, t * ((low + high) / 2)];
+  };
+  const gradient = 2 / 5;
+  const P = secondPoint(gradient);
+  expect(P[0] ** 2 + P[1] ** 2).toBeCloseTo(1, 12);
+  // the sign slip in x - 1 + t^2 (x + 1) = 0: x with the wrong sign, then y from the line
+  const wrongSignX = -P[0];
+  await push.expectPushIt('parametric.html', [
+    { find: 'Find y in terms of x another way', key: onTheCurve(y, 'y in terms of x'), accept: ['x^2-2', 'y=x^2-2', 'y = x^2 - 2'], reject: ['x^2', 'x^2+2', 't^2+1/t^2'], slips: [
+      { typed: 'x^2', is: onTheCurve((t) => (t + 1 / t) ** 2, 'x squared'), says: /there is a middle term/ },
+      { typed: 'x^2+2', is: onTheCurve((t) => (t + 1 / t) ** 2 + 2 * t * (1 / t), 'the middle term added'), says: /check its sign/ }] },
+    { find: 'Find P when t=frac(2, 5)', key: push.numbersInOrder(P), accept: ['(21/29,20/29)', '(21/29, 20/29)'], reject: ['(20/29,21/29)', '(-1,0)', '(0.72,0.69)'], slips: [
+      { typed: '(20/29,21/29)', is: push.numbersInOrder([P[1], P[0]]), says: /wrong way round/ },
+      { typed: '(-21/29,16/145)', is: push.numbersInOrder([wrongSignX, gradient * (wrongSignX + 1)]), says: /Check the sign when you solve/ },
+      { typed: '(-1,0)', is: push.numbersInOrder([-1, 0]), says: /point the line starts from/ }] },
+  ]);
 });

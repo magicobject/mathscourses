@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
 import { unbracketedTrigSnippets } from './support/trig-brackets';
+import * as push from './support/push-it';
 
 // Checks for the Trigonometric identities and equations page that a general test cannot make:
 //   - every typed key is RECOMPUTED here from the question's own numbers, by scanning the interval for every root
@@ -198,7 +199,8 @@ test('every typed key is recomputed, and every wrong-answer value is tied to the
     }
     for (const w of q.wrongs) if (!w.claimed) problems.push(`${c.find}: wrong-answer entry "${w.values.join(' | ')}" has no recomputed slip`);
   }
-  const typed = qs.filter((q) => q.answers.length > 0);
+  // the two "Push it!" questions are recomputed in their own test at the end of this file
+  const typed = qs.filter((q) => q.answers.length > 0 && !isPushIt(q.block));
   for (const q of typed) if (!checked.has(q)) problems.push(`no recomputed key for: ${q.plain.slice(0, 70)}`);
   expect(CHECKS.length).toBe(typed.length);
   expect(qs.length).toBeGreaterThanOrEqual(55);
@@ -946,4 +948,26 @@ test('Q59: the first ladder rung asks for a quadratic in sin(x) and does not giv
   expect(q59).toBeDefined();
   expect(q59?.hints.join(' | ')).not.toContain('6 sin^2(x)-sin(x)-1');
   expect(q59?.hints).toContain('Rearrange into a quadratic in sin(x), then factorise it.');
+});
+
+// ---------- "Push it!": the two questions that end the page, each recomputed here (test/support/push-it.ts compares) ----------
+const isPushIt = push.isPushItQuestion('trig-identities.html');
+
+test('"Push it!": tan x = 3 makes 1/(sin x cos x) = 10/3, and sin^2 of 1 to 89 degrees add up to 44.5', async () => {
+  const x = Math.atan(3);
+  const value = 1 / (Math.sin(x) * Math.cos(x));
+  const other = x + Math.PI; // the other angle with tangent 3 gives the same value
+  expect(1 / (Math.sin(other) * Math.cos(other))).toBeCloseTo(value, 10);
+  let total = 0;
+  for (let angle = 1; angle <= 89; angle += 1) total += Math.sin((angle * Math.PI) / 180) ** 2;
+  const pairs = (89 - 1) / 2; // 1 with 89, 2 with 88, ..., 44 with 46
+  await push.expectPushIt('trig-identities.html', [
+    { find: 'Find the exact value of frac(1, sin(x) cos(x))', key: push.number(value, 1e-9), accept: ['10/3', '3 1/3'], reject: ['3/10', '10', '3.3'], slips: [
+      { typed: '3/10', is: push.number(Math.sin(x) * Math.cos(x), 1e-9), says: /That is sin\(x\) cos\(x\)/ },
+      { typed: '10', is: push.number(1 / Math.cos(x) ** 2, 1e-9), says: /1 divided by cos\^2\(x\)/ }] },
+    { find: 'Then add up all 89 of them', key: push.number(total, 1e-9), accept: ['44.5', '89/2'], reject: ['44', '45', '89'], slips: [
+      { typed: '44', is: push.number(pairs), says: /one angle has no partner/ },
+      { typed: '45', is: push.number(pairs + 1), says: /The square of its sine is not 1/ },
+      { typed: '89', is: push.number(89), says: /Each pair adds up to 1, not each angle/ }] },
+  ]);
 });

@@ -912,6 +912,28 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="(x+5)ln(x+5)-x+c;(x+5)ln(x+5)-(x+5)+c;(x+5)ln(x+5)-x-5+c;xln(x+5)+5ln(x+5)-x+c;(x+5)(ln(x+5)-1)+c" data-mode="value">
+      <p class="qtext">To find {m:int() ln(x+5) dx}, for {m:x>-5}, take {m:u=ln(x+5)} and {m:frac(dv, dx)=1}. If you choose {m:v=x}, the new integral is {m:int() frac(x, x+5) dx}, which needs more work. Choose a different v that makes the new integral as short as possible, and find {m:int() ln(x+5) dx}. Include + c. Type it like (x+2)ln(3x)-4x+c.</p>
+      <ol class="ladder"><li>The rule only needs v to have the derivative 1. Is x the only function like that?</li><li>You will multiply v by {m:frac(1, x+5)}. Add a number to x so that this product cancels completely.</li></ol>
+      <ul class="wrong"><li data-if="xln(x+5)-x+c">This has the shape of the integral of {m:ln x}, but the bracket is different. With {m:v=x} the new integral is {m:int() frac(x, x+5) dx}, not {m:int() 1 dx}.</li><li data-if="(x+5)ln(x+5)+c">You have found {m:uv}. Now subtract the integral of {m:v frac(du, dx)}.</li><li data-if="(x+5)ln(x+5)+x+c">Check the sign. The formula subtracts the new integral.</li><li data-if="1/(x+5)+c">You differentiated {m:ln(x+5)}. The question asks for its integral.</li></ul>
+      <div class="solution"><p>Any function with derivative 1 will do for v, so take {m:v=x+5}. Also {m:frac(du, dx)=frac(1, x+5)}.</p><p>Then {m:v frac(du, dx)=(x+5)*frac(1, x+5)=1}, so the new integral is {m:int() 1 dx=x}.</p><p>So {m:int() ln(x+5) dx=(x+5)ln(x+5)-x+c}.</p><p>Check by differentiating: {m:ln(x+5)+(x+5)*frac(1, x+5)-1=ln(x+5)}.</p><p>You usually leave out the constant in v because it cancels in the end. Here a well-chosen constant saves a step.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Use parts on {m:int() frac(1, x) dx}, for {m:x>0}, with {m:u=frac(1, x)} and {m:frac(dv, dx)=1}. The result is {m:int() frac(1, x) dx=1+int() frac(1, x) dx}. Subtract the integral from both sides, and {m:0=1}. What went wrong?</p>
+      <ul class="options">
+        <li data-why="It can. With u = 1/x and v = x, both derivatives exist for x &gt; 0, and the formula holds. The choice does not help, but it is not an error.">Integration by parts cannot be used on 1/x</li>
+        <li data-why="uv = 1. The derivative of 1/x is &minus;1/x&sup2;, so v times it is &minus;1/x. Subtracting the integral of &minus;1/x adds the integral of 1/x. The line is right.">The sign is wrong: the 1 should be &minus;1</li>
+        <li data-correct>Two integrals of the same function can differ by a constant, so subtracting them need not give 0</li>
+      </ul>
+      <ol class="ladder"><li>Check each step of the parts formula. Is the line before the subtraction true?</li><li>What does the + c at the end of an indefinite integral tell you? Try the same steps with limits a and b.</li></ol>
+      <div class="solution"><p>The parts line is correct. {m:uv=frac(1, x)*x=1}, and {m:v frac(du, dx)=x*(-frac(1, x^2))=-frac(1, x)}.</p><p>The mistake is the subtraction. An indefinite integral is a whole family of functions, {m:ln x+c}. Two integrals of the same function can differ by a constant, so subtracting them need not give 0. The line says only that {m:ln x+c_1=1+ln x+c_2}, which is true when {m:c_1=1+c_2}.</p><p>With limits there is no paradox. The 1 becomes {m:[1]_a^b=1-1=0}, and the two definite integrals are equal.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

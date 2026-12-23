@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
+import * as push from './support/push-it';
 
 // Checks for the Proof by contradiction page that a general test cannot make. The page is full of claims about numbers
 // ("30031 is 59 times 509", "no integers solve 14m + 21n = 1", "these slips are wrong"), so each one is recomputed here
@@ -258,6 +259,9 @@ test('the ways a student types an answer are accepted, and the wrong ones are no
 // ---------- multiple-choice keys, decided from the maths ----------
 const options = (q: Question) => [...q.block.matchAll(/<li( data-correct| data-why="([^"]*)")?>([\s\S]*?)<\/li>/g)].filter((m) => m[1]).map((m) => ({ correct: m[1] === ' data-correct', why: decode(m[2] ?? ''), text: plain(m[3]) }));
 const MC: { find: string; correct: string }[] = [
+  // "Push it!" (the maths of these two is in the last test of this file)
+  { find: 'Which number should replace 12 in the two "multiple of" steps', correct: 'The number 3' },
+  { find: 'Can an irrational number to an irrational power be rational', correct: 'a = c and b = sqrt2' },
   { find: 'What is its converse?', correct: 'If n^2 is even, then n is an even integer' },
   { find: 'is a counterexample to the claim "n^2>n for every positive integer n"', correct: 'n = 1' },
   { find: 'checks a statement for 100 different integers', correct: 'It is evidence, but not a proof, because the 101st integer could fail' },
@@ -926,6 +930,8 @@ test('the page never says just, simply, clearly, obviously, easy, and every "alw
     // examples never prove a statement about all integers: n^2+n+41 is prime 40 times, then fails
     [/Checking examples never proves a statement about all integers/, () => range(0, 39).every((n) => isPrime(n * n + n + 41)) && !isPrime(40 * 40 + 40 + 41)],
     [/either true or false, never both/, () => true],
+    // "Push it!": whichever case holds, the example works, because (sqrt2^sqrt2)^sqrt2 = sqrt2^2 = 2
+    [/The proof never says which case is true/, () => Math.abs((Math.SQRT2 ** Math.SQRT2) ** Math.SQRT2 - 2) < 1e-12],
     [/It is never "none"/, () => true],
     [/Exactly one of a statement and its negation is true/, () => true],
     [/They are never both true and never both false/, () => true],
@@ -1019,4 +1025,31 @@ test('a defined word is linked with its plain name, with no bracketed extra in t
   const texts = await page.locator('main a.term:not(.words-strip a)').allTextContents();
   expect(texts.length).toBeGreaterThan(10);
   expect(texts.filter((t) => t.includes('('))).toEqual([]);
+});
+
+// ---------- "Push it!": the two questions that end the page, each recomputed here (test/support/push-it.ts compares) ----------
+const isPushIt = push.isPushItQuestion('proof-contradiction.html');
+
+test('"Push it!": the proof for sqrt(12) works with multiples of 3, and (sqrt2^sqrt2)^sqrt2 = 2', async () => {
+  const upTo = (n: number) => Array.from({ length: n }, (_, i) => i + 1);
+  /** Whether "a^2 is a multiple of m, so a is a multiple of m" holds for every a up to 2000. */
+  const squareStepHolds = (m: number) => upTo(2000).every((a) => (a * a) % m !== 0 || a % m === 0);
+  expect(squareStepHolds(3)).toBe(true);
+  expect(squareStepHolds(2)).toBe(true); // true as well, but it does not finish the proof: see below
+  expect(squareStepHolds(12)).toBe(false);
+  expect(squareStepHolds(4)).toBe(false);
+  expect([(6 * 6) % 4, 6 % 4]).toEqual([0, 2]); // "6^2 = 36 is a multiple of 4, but 6 is not a multiple of 4"
+  // with 3: a = 3k in a^2 = 12 b^2 gives 3k^2 = 4b^2, so b^2 is a multiple of 3 (4 and 3 share no factor), and so is b: a contradiction
+  expect(upTo(300).every((k) => upTo(300).every((b) => 3 * k * k !== 4 * b * b || b % 3 === 0))).toBe(true);
+  expect((3 * 5) ** 2 / 12).not.toBe(Math.round((3 * 5) ** 2 / 12)); // 12 b^2 = 9 k^2 is the same line as 4 b^2 = 3 k^2
+  // with 2: a = 2k gives k^2 = 3b^2, which does not make b even: k = 3, b = sqrt(3) aside, odd b is not ruled out by evenness alone
+  expect(upTo(50).some((b) => b % 2 === 1 && (3 * b * b) % 2 === 1)).toBe(true);
+
+  const c = Math.SQRT2 ** Math.SQRT2;
+  expect(c ** Math.SQRT2).toBeCloseTo(2, 12); // a = c, b = sqrt2
+  expect(Math.SQRT2 * Math.SQRT2).toBeCloseTo(2, 12); // the index law multiplies the powers
+  await push.expectPushIt('proof-contradiction.html', [], [
+    { find: 'Which number should replace 12 in the two "multiple of" steps', correct: 'The number 3', wrong: [['The number 2', /nothing here makes b even, so there is no contradiction/], ['The number 4', /6 is not a multiple of 4/]] },
+    { find: 'Can an irrational number to an irrational power be rational', correct: 'a = c and b = sqrt2', wrong: [['a = c and b = c', /Nothing in that index becomes a whole number/], ['a = sqrt2 and b = c', /No index law simplifies it/]] },
+  ]);
 });

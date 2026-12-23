@@ -1002,6 +1002,39 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="x^2-2x+2;2-2x+x^2" data-mode="exact">
+      <p class="qtext">A polynomial f has {m:f(x)+f'(x)=x^2} for every value of x. Integrating both sides does not help, because you do not know {m:f(x)}. Find {m:f(x)}. Type it like 3x^2+4x-5.</p>
+      <ol class="ladder"><li>Think about the highest power. Differentiating lowers it by 1, so which part of the left side gives {m:x^2}?</li><li>Try {m:f(x)=x^2+bx+c}. Differentiate it, add, and compare with {m:x^2+0x+0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="x^2">Test it: the derivative adds {m:2x}, so the total is {m:x^2+2x}. Something in {m:f(x)} must cancel the {m:2x}.</li>
+        <li data-if="x^2-2x">Test it: the derivative is {m:2x-2}, so the total is {m:x^2-2}. Something must cancel the {m:-2}.</li>
+        <li data-if="x^2-2x-2">Check the sign of the constant. The numbers must add up to 0: {m:c+b=0}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:f'(x)} has a lower degree than {m:f(x)}, so the {m:x^2} must come from {m:f(x)}. Let {m:f(x)=x^2+bx+c}. Then {m:f'(x)=2x+b}.</p>
+        <p>Add them: {m:x^2+(b+2)x+(c+b)}. This equals {m:x^2} for every x, so {m:b+2=0} and {m:c+b=0}. So {m:b=-2}, {m:c=2} and {m:f(x)=x^2-2x+2}.</p>
+        <p>No other polynomial works, because each coefficient was forced.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="4.5;9/2" data-mode="value">
+      <p class="qtext">A function f has {m:f'(x)=frac(1, x^2)} for every x except 0. Also {m:f(1)=1} and {m:f(-1)=5}. Find {m:f(-2)}. Type only the number.</p>
+      <ol class="ladder"><li>Integrate, then try to find c from each of the two facts. Do they agree?</li><li>The function has no value at {m:x=0}, so its graph is in two separate pieces. Must both pieces have the same constant?</li></ol>
+      <ul class="wrong">
+        <li data-if="2.5">You used the constant from {m:f(1)=1}. That belongs to the piece with {m:x>0}. Test it at {m:x=-1}.</li>
+        <li data-if="3.5">Check the sign: {m:-frac(1, x)} at {m:x=-2} is positive.</li>
+      </ul>
+      <div class="solution">
+        <p>Integrating {m:x^(-2)} gives {m:-frac(1, x)+c}. From {m:f(1)=1} you get {m:c=2}. From {m:f(-1)=5} you get {m:c=4}. Both are right.</p>
+        <p>The graph has a break at {m:x=0}. Each piece can move up or down on its own without changing any gradient, so each piece has its own constant: {m:f(x)=-frac(1, x)+2} for {m:x>0}, and {m:f(x)=-frac(1, x)+4} for {m:x<0}.</p>
+        <p>{m:x=-2} is in the second piece, so {m:f(-2)=frac(1, 2)+4=4.5}. One constant c is enough only when the graph is in one piece.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

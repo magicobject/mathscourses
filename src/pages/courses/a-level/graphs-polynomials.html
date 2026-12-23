@@ -1163,6 +1163,28 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="-5" data-mode="value">
+      <p class="qtext">A straight line meets the curve {m:y=x^3} at {m:x=1} and at {m:x=4}. It meets the curve once more. Find the x-coordinate of that point, without finding the equation of the line.</p>
+      <ol class="ladder"><li>Call the line {m:y=mx+k}. The x-coordinates are the roots of {m:x^3-mx-k=0}. Which power of x is missing?</li><li>The same cubic is {m:(x-1)(x-4)(x-r)}. What is its {m:x^2} term?</li></ol>
+      <ul class="wrong"><li data-if="5">Check the sign. The {m:x^2} term of {m:(x-1)(x-4)(x-r)} is {m:-(1+4+r)x^2}, and it must be 0.</li><li data-if="-1;-4">The curve looks the same after a half turn about the origin, but this line does not pass through the origin. So the points do not match up in that way.</li></ul>
+      <div class="solution"><p>Let the line be {m:y=mx+k}. It meets the curve where {m:x^3=mx+k}, which is {m:x^3-mx-k=0}. This cubic has no {m:x^2} term.</p><p>Its roots are 1, 4 and a third root r, so it is also {m:(x-1)(x-4)(x-r)}. The {m:x^2} term of that is {m:-(1+4+r)x^2}. It must be 0, so {m:1+4+r=0} and {m:r=-5}.</p><p>The same argument works for every line: if a line meets {m:y=x^3} three times, the three x-coordinates add up to 0.</p><p>Check: the line through (1, 1) and (4, 64) is {m:y=21x-20}. At {m:x=-5} it gives {m:-105-20=-125}, which is {m:(-5)^3}.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Exactly two cubics with {m:x^3} coefficient 1 meet the x-axis at {m:x=-1} and {m:x=2} and nowhere else. They are {m:y=(x+1)^2(x-2)} and {m:y=(x+1)(x-2)^2}. How many quartics with {m:x^4} coefficient 1 meet the x-axis at these two points and nowhere else?</p>
+      <ul class="options">
+        <li data-why="You counted the ones made only from the brackets x + 1 and x &minus; 2: powers 3 and 1, 2 and 2, or 1 and 3. A quartic can also have a quadratic factor that is never 0.">Exactly three</li>
+        <li data-correct>Infinitely many</li>
+        <li data-why="A quartic has one more bracket than a cubic, so there are more ways to share the powers. Start by listing those.">Exactly two</li>
+      </ul>
+      <ol class="ladder"><li>Two of the factors must be {m:(x+1)} and {m:(x-2)}. What is left to choose?</li><li>What is left is a quadratic. Which quadratics give no new point on the x-axis?</li></ol>
+      <div class="solution"><p>The quartic is {m:(x+1)(x-2)q(x)}, where q is a quadratic with {m:x^2} coefficient 1. It must not give a new point on the x-axis.</p><p>If q has real roots, they can only be {m:-1} or 2. That gives three quartics: {m:(x+1)^3(x-2)}, {m:(x+1)^2(x-2)^2} and {m:(x+1)(x-2)^3}.</p><p>But q may have no real roots at all. For example {m:q(x)=x^2+k} is never 0 when k is positive. So {m:(x+1)(x-2)(x^2+k)} works for every positive k, and there are infinitely many.</p><p>This cannot happen for a cubic. There the factor left over is a single bracket, and a single bracket always has a real root.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

@@ -12,7 +12,7 @@ const SOURCE = readFileSync(join(ROOT, 'src', 'pages', 'courses', 'a-level', 'mi
 const FILE = 'mixed-parametric-calculus.html';
 const { expectKeysToBe, expectSlip, expectPairKeys, expectSlipPair } = loadMixedPage(FILE);
 
-registerMixedStructureTests({ file: FILE, heading: 'Mixed problems: parametric equations and calculus', count: 8, exampleQuestions: [7, 8], topicLines: 8 });
+registerMixedStructureTests({ file: FILE, heading: 'Mixed problems: parametric equations and calculus', count: 9, exampleQuestions: [7, 8], topicLines: 8, pushQuestions: [9] });
 
 test('1: x = t^2, y = t^3 - 3t has gradient 9/4 at t = 2', () => {
   const x = (t: number) => t * t;
@@ -91,6 +91,22 @@ test('8 (challenge): x = 3 cos t, y = 2 sin t encloses 6 pi', () => {
   expectKeysToBe(8, whole);
   expectSlip(8, '3pi', polygonArea(0, PI), /above the x-axis only/);
   expectSlip(8, '12pi', 2 * whole, /integral of sin\^2\(t\)/);
+});
+
+test('9 (push it): the tangent to x = 3t, y = 2/t cuts off a triangle of area 12 with the axes, for every t', () => {
+  const x = (t: number) => 3 * t;
+  const y = (t: number) => 2 / t;
+  for (const t of [0.25, 0.5, 1, 2, 7]) {
+    const slope = derivative(y, t) / derivative(x, t);
+    const xAxis = x(t) - y(t) / slope; // where the tangent has y = 0
+    const yAxis = y(t) - slope * x(t); // where the tangent has x = 0
+    expectKeysToBe(9, 0.5 * xAxis * yAxis);
+    expectSlip(9, '24', xAxis * yAxis, /rectangle[\s\S]*half/);
+    expectSlip(9, '6', [0.5 * x(t) * yAxis, 0.5 * xAxis * y(t)], /coordinate of P/);
+    // P is the midpoint of the part of the tangent between the axes, as the solution says
+    expect(xAxis / 2).toBeCloseTo(x(t), 6);
+    expect(yAxis / 2).toBeCloseTo(y(t), 6);
+  }
 });
 
 // Brackets on every trig function (spec 3.3, B5, docs/specs/improvements/a-level/trig-identities.md). The page source writes

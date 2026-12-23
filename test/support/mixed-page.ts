@@ -171,18 +171,31 @@ type Options = {
   topicLines: number;
   /** The number of the multiple-choice questions, if any. */
   mcQuestions?: number[];
+  /** The numbers of the optional "Push it!" questions, which follow the challenge (decision, 23 Dec 2026). They are counted in `count`. */
+  pushQuestions?: number[];
 };
 
 /** The checks every Mixed problems page must pass, whatever its maths. */
-export function registerMixedStructureTests({ file, heading, count, exampleQuestions, topicLines, mcQuestions = [] }: Options) {
+export function registerMixedStructureTests({ file, heading, count, exampleQuestions, topicLines, mcQuestions = [], pushQuestions = [] }: Options) {
   const { source, questions, question } = loadMixedPage(file);
   const route = `/courses/a-level/${file}`;
+  // The challenge is the last question of the page proper; any "Push it!" questions come after it.
+  const challengeNumber = count - pushQuestions.length;
+  const startOf = (n: number) => source.indexOf(question(n).block.slice(0, 100));
 
-  test(`${file}: ${count} questions, the last one a challenge, with the marks added up`, () => {
+  test(`${file}: ${count} questions, ${pushQuestions.length ? 'a challenge and then "Push it!"' : 'the last one a challenge'}, with the marks added up`, () => {
     expect(questions).toHaveLength(count);
     expect(source).toMatch(/<h2>Challenge<\/h2>/);
-    expect(source.indexOf('<h2>Challenge</h2>')).toBeGreaterThan(source.indexOf(question(count - 1).block.slice(0, 100)));
-    expect(source.indexOf('<h2>Challenge</h2>')).toBeLessThan(source.indexOf(question(count).block.slice(0, 100)));
+    expect(source.indexOf('<h2>Challenge</h2>')).toBeGreaterThan(startOf(challengeNumber - 1));
+    expect(source.indexOf('<h2>Challenge</h2>')).toBeLessThan(startOf(challengeNumber));
+    // Only one question sits between the Challenge heading and the next heading, and "Push it!" holds exactly the questions named.
+    expect(pushQuestions).toEqual(Array.from({ length: pushQuestions.length }, (_, i) => challengeNumber + 1 + i));
+    const pushHeading = source.indexOf('<h2>Push it!</h2>');
+    if (pushQuestions.length === 0) expect(pushHeading).toBe(-1);
+    else {
+      expect(pushHeading).toBeGreaterThan(startOf(challengeNumber));
+      expect(pushHeading).toBeLessThan(startOf(challengeNumber + 1));
+    }
     expect(questions.reduce((total, q) => total + q.marks, 0)).toBeGreaterThanOrEqual(25);
     expect(questions.filter((q) => q.type === 'mc').map((q) => q.number)).toEqual(mcQuestions);
   });
@@ -249,7 +262,7 @@ export function registerMixedStructureTests({ file, heading, count, exampleQuest
   });
 
   test(`${file}: the challenge has two nudges that do not name the method, and the page says so`, () => {
-    const challenge = question(count);
+    const challenge = question(challengeNumber);
     expect(challenge.hints).toHaveLength(2);
     expect(source).toMatch(/neither names the method/);
     expect(challenge.hintLinks).toEqual([]);

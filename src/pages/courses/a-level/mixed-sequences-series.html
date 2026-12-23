@@ -19,9 +19,9 @@
         <li><a href="sequences.html">Sequences and recurrence relations</a>: recurrence relations and the limit of a sequence. Question 6.</li>
         <li><a href="series-arithmetic.html">Arithmetic sequences and series</a>: the nth term, the sum of an arithmetic series and sigma notation. Questions 1, 5 and 8.</li>
         <li><a href="series-geometric.html">Geometric sequences and series</a>: the nth term, the sum, and the sum to infinity. Questions 2 and 7.</li>
-        <li><a href="binomial-positive.html">Binomial expansion (positive whole-number powers)</a>: expanding a bracket to a whole-number power. Question 3.</li>
+        <li><a href="binomial-positive.html">Binomial expansion (positive whole-number powers)</a>: expanding a bracket to a whole-number power. Questions 3 and 9.</li>
         <li><a href="binomial-general.html">Binomial expansion (fractional and negative powers)</a>: expanding a bracket to a fractional or negative power, and using it to estimate. Question 4.</li>
-        <li><a href="exponentials-logs.html">Exponentials and logarithms</a>: solving an inequality in which the unknown is a power. Question 7.</li>
+        <li><a href="exponentials-logs.html">Exponentials and logarithms</a>: solving an inequality in which the unknown is a power. Questions 7 and 9.</li>
         <li><a href="quadratics.html">Quadratics</a>: solving the quadratic equations that unknowns lead to. Questions 2 and 5.</li>
       </ul>
     </details></div>
@@ -119,6 +119,21 @@
       <div class="solution">
         <p>{m:u_n=S_n-S_(n-1)}. {m:S_n=2^(n+1)-n-2} and {m:S_(n-1)=2^n-(n-1)-2=2^n-n-1}. So {m:u_n=2^(n+1)-n-2-2^n+n+1}. Now {m:2^(n+1)=2*2^n}, so {m:2^(n+1)-2^n=2^n}, and {m:-n-2+n+1=-1}. So {m:u_n=2^n-1}. {m:u_10=2^10-1=1023}.</p>
         <ul class="markscheme"><li><b>M1</b> for {m:u_n=S_n-S_(n-1)}</li><li><b>A1</b> for {m:S_(n-1)=2^n-n-1}</li><li><b>M1</b> for subtracting, with the signs right</li><li><b>A1</b> for {m:u_n=2^n-1}</li><li><b>M1</b> for {m:n=10}</li><li><b>A1</b> for 1023</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="13" data-mode="value" data-marks="4">
+      <p class="qtext"><b>9.</b> [4 marks] For a positive whole number n, the sum <math alttext="nC0"><mmultiscripts><mi>C</mi><mn>0</mn><none/><mprescripts/><none/><mi>n</mi></mmultiscripts></math> + 2(<math alttext="nC1"><mmultiscripts><mi>C</mi><mn>1</mn><none/><mprescripts/><none/><mi>n</mi></mmultiscripts></math>) + 4(<math alttext="nC2"><mmultiscripts><mi>C</mi><mn>2</mn><none/><mprescripts/><none/><mi>n</mi></mmultiscripts></math>) + 8(<math alttext="nC3"><mmultiscripts><mi>C</mi><mn>3</mn><none/><mprescripts/><none/><mi>n</mi></mmultiscripts></math>) + &hellip; + {m:2^n}(<math alttext="nCn"><mmultiscripts><mi>C</mi><mi>n</mi><none/><mprescripts/><none/><mi>n</mi></mmultiscripts></math>) is greater than one million. Find the smallest possible value of n. <span class="uses"><b>Uses:</b> <a href="binomial-positive.html">Binomial expansion (positive whole-number powers)</a>, <a href="exponentials-logs.html">Exponentials and logarithms</a>.</span></p>
+      <ol class="ladder"><li>Do not add the terms. Each one is a number from Pascal&rsquo;s triangle multiplied by a power of 2. Which bracket, to the power n, expands to give these terms?</li><li>Write the sum as one power, and then use logarithms. Remember that n is a whole number.</li></ol>
+      <ul class="wrong"><li data-if="12">Check the size: {m:3^12=531441}, which is less than one million. Round up.</li><li data-if="20">You used {m:2^n}, which is the sum without the powers of 2 in front. Those powers change the bracket.</li><li data-if="12.6;12.58">The value of n must be a whole number, and the sum must be greater than one million.</li></ul>
+      <div class="solution">
+        <p>The expansion of {m:(1+x)^n} is <math alttext="nC0"><mmultiscripts><mi>C</mi><mn>0</mn><none/><mprescripts/><none/><mi>n</mi></mmultiscripts></math> + <math alttext="nC1"><mmultiscripts><mi>C</mi><mn>1</mn><none/><mprescripts/><none/><mi>n</mi></mmultiscripts></math>{m:x} + <math alttext="nC2"><mmultiscripts><mi>C</mi><mn>2</mn><none/><mprescripts/><none/><mi>n</mi></mmultiscripts></math>{m:x^2} + &hellip; + <math alttext="nCn"><mmultiscripts><mi>C</mi><mi>n</mi><none/><mprescripts/><none/><mi>n</mi></mmultiscripts></math>{m:x^n}. Put {m:x=2}: the sum is {m:(1+2)^n=3^n}.</p><p>{m:3^n>1000000} gives {m:n>frac(ln(1000000), ln(3))=12.58} to 2 decimal places. So the smallest value is {m:n=13}. Check: {m:3^12=531441} and {m:3^13=1594323}.</p>
+        <ul class="markscheme"><li><b>M1</b> for recognising the expansion of {m:(1+2)^n}</li><li><b>A1</b> for {m:3^n}</li><li><b>M1</b> for using logarithms, or trying powers of 3</li><li><b>A1</b> for {m:n=13}</li></ul>
       </div>
     </div>
   </div>

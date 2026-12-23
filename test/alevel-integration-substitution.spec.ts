@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
 import { unbracketedTrigSnippets } from './support/trig-brackets';
+import * as push from './support/push-it';
 
 // Checks for the Integration by substitution page that a general test cannot make:
 //   - every typed key is RECOMPUTED here from the question's own integrand or equation: an indefinite integral is right when ITS
@@ -313,9 +314,10 @@ test('every typed key is recomputed from the maths, and every wrong-answer value
     }
     for (const w of q.wrongs) if (!w.claimed) problems.push(`${c.find}: wrong-answer entry "${w.values.slice(0, 2).join(' | ')}" has no recomputed slip`);
   }
-  for (const q of qs) if (!checked.has(q)) problems.push(`no recomputed key for: ${q.plain.slice(0, 70)}`);
-  expect(CASES.length).toBe(typedQs().length);
-  expect(questions().length).toBe(45);
+  // the typed "Push it!" questions are recomputed in their own test at the end of this file
+  for (const q of qs) if (!checked.has(q) && !isPushIt(q.block)) problems.push(`no recomputed key for: ${q.plain.slice(0, 70)}`);
+  expect(CASES.length).toBe(typedQs().filter((q) => !isPushIt(q.block)).length);
+  expect(questions().length).toBe(47); // 45 and the two "Push it!" questions
   expect(problems).toEqual([]);
 });
 
@@ -336,6 +338,9 @@ test('no hint gives the answer, and a "Type it like" example is never the key', 
 // ---------- multiple choice: the key is decided from the maths ----------
 type McCase = { find: string; correct: RegExp; verify: () => boolean };
 const MC_CASES: McCase[] = [
+  // "Push it!": the integral is positive (it is pi/2), and u = 1/x has no value at x = 0, which is between the limits
+  { find: 'Noor puts u=frac(1, x)', correct: /1\/x has no value at x = 0, inside the range/, verify: () => close(I((x) => 1 / (1 + x * x), -1, 1), Math.PI / 2, 1e-9) && !Number.isFinite(1 / 0) && -1 < 0 && 0 < 1
+    && [0.5, 2].every((x) => close(D((t) => 1 / t, x), -1 / (x * x), 1e-6)) && 1 / -1 === -1 && 1 / 1 === 1 },
   { find: 'Which is the derivative of ln(x^2+1)', correct: /^2x\/\(x\^2 \+ 1\)$/, verify: () => [0.5, 1, 2].every((x) => close(D((t) => ln(t * t + 1), x), (2 * x) / (x * x + 1), 1e-6)) },
   // front / derivative of the inside is a constant only for the first option
   { find: 'Which of these can you integrate by the reverse chain rule', correct: /3x\^2 \(x\^3 \+ 2\)\^5/, verify: () => {
@@ -633,4 +638,23 @@ test('every sin, cos, tan, sec, cosec and cot on the page and in its figures tak
   const figureText = Object.keys(figures).map((id) => figures[id]());
   const pageSourceWithoutAnswers = SOURCE.replace(/data-(answers|if)="[^"]*"/g, 'data-$1=""');
   expect([...unbracketedTrigSnippets(pageSourceWithoutAnswers), ...figureText.flatMap(unbracketedTrigSnippets)]).toEqual([]);
+});
+
+// ---------- "Push it!": the two questions that end the page, each recomputed here (test/support/push-it.ts compares) ----------
+const isPushIt = push.isPushItQuestion('integration-substitution.html');
+
+test('"Push it!": the integral of 1/(x(1 + x^5)) from 1/3 to 3 is ln 3', async () => {
+  const integrand = (x: number) => 1 / (x * (1 + x ** 5));
+  const value = I(integrand, 1 / 3, 3, 200000);
+  // u = 1/x turns the integral into the integral of u^4/(1 + u^5) between the same limits, and the two add up to the integral of 1/x
+  const partner = I((u) => u ** 4 / (1 + u ** 5), 1 / 3, 3, 200000);
+  expect(partner).toBeCloseTo(value, 8);
+  for (const x of [0.4, 1.3, 2.8]) expect(integrand(x) + x ** 4 / (1 + x ** 5)).toBeCloseTo(1 / x, 10);
+  await push.expectPushIt('integration-substitution.html', [
+    { find: 'Partial fractions would need 1+x^5 to be factorised', key: push.number(value, 1e-8), accept: ['ln3', 'ln(3)', 'ln 3'], reject: ['ln9', '-ln3', '5ln3', '1.10'], slips: [
+      { typed: '-ln3', is: push.number(-value, 1e-8), says: /order of the limits/ },
+      { typed: '5ln3', is: push.number(5 * value, 1e-8), says: /factor of frac\(1, 5\)/ }] },
+  ], [
+    { find: 'Noor puts u=frac(1, x)', correct: 'The substitution itself: 1/x has no value at x = 0, inside the range', wrong: [['The derivative: du/dx should be 1 over x squared, with no minus sign', /so the minus sign is right/], ['The limits: they should change from -1 and 1 to 1 and -1', /so they stay as they are/]] },
+  ]);
 });

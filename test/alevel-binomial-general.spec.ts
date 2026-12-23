@@ -240,8 +240,29 @@ const CHECKS: Check[] = [
   { find: 'Using the partial fractions', ans: num(F(3).mul(coef(F(-1), F(-1), 2)).add(F(2).mul(coef(F(-1), F(2), 2)))), slips: [{ val: num(F(3).mul(coef(F(-1), F(-1), 2)).add(coef(F(-1), F(2), 2))), says: /without the factor 2/ }] },
   { find: 'coefficient of x^2 in the expansion of frac((1+x)^4, 1-2x)', ans: num(mulSeries(series(F(4), ONE, ONE, 5), series(F(-1), ONE, F(-2), 3), 3)[2]), slips: [{ val: num(series(F(4), ONE, ONE, 3)[2].add(series(F(4), ONE, ONE, 3)[1].mul(series(F(-1), ONE, F(-2), 3)[1]))), says: /left out the product of the constant term 1/ }] },
   { find: 'estimate sqrt(10), giving', ans: num(decimal(round(partial(n12, F(9), F(2), F(1, 2), 3), 3))), slips: [{ val: num(decimal(round(partial(n12, F(9), F(2), F(1, 2), 2), 3))), says: /used two terms/ }] },
+  // ----- Push it! -----
+  // 1/N = 10^(-6) (1 - x)^(-2) with x = 10^(-3), whose coefficients 1, 2, 3, ... are the counting numbers
+  { find: 'counting three digits at a time', ans: num(F(1000000).mul(frPow(ONE.sub(F(1, 1000)), 2))), slips: [
+    { val: num(F(1000).mul(ONE.sub(F(1, 1000)))), says: /still has to be squared/ },
+    { val: num(F(1000000).mul(frPow(ONE.add(F(1, 1000)), 2))), says: /alternating signs/ },
+    { val: num(frPow(ONE.sub(F(1, 1000)), 2)), says: /1000000 times as big/ }] },
+  // 1/(1 + x) = (1/x)(1 + 1/x)^(-1), valid for |x| > 1: three terms at x = 10
+  { find: 'Use its first three terms to estimate frac(1, 11)', ans: num(F(1, 10).mul(partial(F(-1), ONE, ONE, F(1, 10), 3))), slips: [
+    { val: num(partial(F(-1), ONE, ONE, F(10), 3)), says: /not valid there/ },
+    { val: num(partial(F(-1), ONE, ONE, F(1, 10), 3)), says: /left out the factor frac\(1, x\)/ },
+    { val: num(F(1, 10).mul(partial(F(-1), ONE, F(-1), F(1, 10), 3))), says: /Check the signs/ }] },
   { find: 'Find a and n.', ans: ((): Val => { const c1 = F(6); const c2 = F(24); const n = nFrom(c1, c2); return pair(c1.div(n), n); })(), slips: [{ val: pair(F(-3), F(-2)), says: /wrong way round/ }] },
 ];
+
+test('"Push it!": the decimals of 1/9801 and 1/998001 begin as the question says, and the first three terms for 1/11 are close to it', () => {
+  const digits = (n: bigint, places: number) => (10n ** BigInt(places) / n).toString().padStart(places, '0');
+  const push = QUESTIONS.find((q) => q.plain.includes('counting three digits at a time'))!;
+  expect(push.plain).toContain(`0.${digits(9801n, 16)}`);
+  expect(push.plain).toContain(`0.${digits(998001n, 18)}`);
+  expect(digits(9801n, 16)).toBe('0001020304050607');
+  expect(digits(998001n, 18)).toBe('000001002003004005');
+  expect(Math.abs(1 / 11 - 0.091)).toBeLessThan(0.0001);
+});
 
 const equalsAny = (val: Val, entries: string[]) => entries.every((e) => sameVal(parseVal(e), val));
 
@@ -271,7 +292,7 @@ test('every typed key is recomputed from the maths, and every wrong-answer value
   const typed = QUESTIONS.filter((q) => q.answers.length > 0);
   for (const q of typed) if (!checked.has(q)) problems.push(`no recomputed key for: ${q.plain.slice(0, 70)}`);
   expect(CHECKS.length).toBe(typed.length);
-  expect(typed.length).toBe(50);
+  expect(typed.length).toBe(52); // 50 and the two "Push it!" questions
   expect(QUESTIONS.length).toBeGreaterThanOrEqual(60);
   expect(problems).toEqual([]);
 });

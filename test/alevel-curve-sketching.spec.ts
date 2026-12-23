@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
 import { unbracketedTrigSnippets } from './support/trig-brackets';
+import * as push from './support/push-it';
 
 const ROOT = join(__dirname, '..');
 const SOURCE = readFileSync(join(ROOT, 'src', 'pages', 'courses', 'a-level', 'curve-sketching.html'), 'utf8');
@@ -298,7 +299,8 @@ test('every typed key is recomputed, and every wrong-answer value is tied to the
     }
     for (const w of q.wrongs) if (!w.claimed) problems.push(`${c.find}: wrong-answer entry "${w.values.slice(0, 2).join(' | ')}" has no recomputed slip`);
   }
-  const typed = qs.filter((q) => q.answers.length > 0 && !q.plain.includes(PAIR));
+  // the two "Push it!" questions are recomputed in their own test at the end of this file
+  const typed = qs.filter((q) => q.answers.length > 0 && !q.plain.includes(PAIR) && !isPushIt(q.block));
   for (const q of typed) if (!checked.has(q)) problems.push(`no recomputed key for: ${q.plain.slice(0, 70)}`);
   expect(problems).toEqual([]);
   expect(NCHECKS.length + ECHECKS.length).toBe(typed.length);
@@ -870,7 +872,7 @@ test('the page follows the book rules: calculator, links, markers, language, cou
   expect(SOURCE).not.toMatch(/\{m:[^}]*&[a-z]+;/); // no entity inside the maths shorthand
   const qs = questions();
   expect(qs.length).toBeGreaterThanOrEqual(30);
-  expect(qs.length).toBe(54);
+  expect(qs.length).toBe(56); // 54 and the two "Push it!" questions
   expect(qs.filter((q) => /data-type="mc"/.test(q.block)).length).toBe(20);
   for (const q of qs) {
     expect((q.block.match(/class="solution"/g) ?? []).length, q.plain.slice(0, 40)).toBe(1);
@@ -1007,4 +1009,47 @@ test('every sin, cos, tan, sec, cosec and cot on the page and in its figures tak
   const figureText = Object.keys(figures).map((id) => figures[id]());
   const pageSourceWithoutAnswers = SOURCE.replace(/data-(answers|if)="[^"]*"/g, 'data-$1=""');
   expect([...unbracketedTrigSnippets(pageSourceWithoutAnswers), ...figureText.flatMap(unbracketedTrigSnippets)]).toEqual([]);
+});
+
+// ---------- "Push it!": the two questions that end the page, each recomputed here (test/support/push-it.ts compares) ----------
+const isPushIt = push.isPushItQuestion('curve-sketching.html');
+
+test('"Push it!": y = x^4 + 4x^3 + cx^2 has no point of inflection for c >= 6, and 2^4 = 4^2 is the only whole-number pair', async () => {
+  // the second derivative, from the curve itself, changes sign somewhere or it does not
+  const secondDerivative = (c: number) => (x: number) => { const y = (t: number) => t ** 4 + 4 * t ** 3 + c * t * t; const h = 1e-3; return (y(x + h) - 2 * y(x) + y(x - h)) / (h * h); };
+  for (const x of [-2, 0.5, 3]) expect(secondDerivative(4)(x)).toBeCloseTo(12 * x * x + 24 * x + 8, 4);
+  const exactSecond = (c: number) => (x: number) => 12 * x * x + 24 * x + 2 * c;
+  // a million times the second derivative at x = step/1000, in whole numbers, so that a value of exactly 0 is not lost to rounding
+  const scaledSecond = (c: number, step: number) => 12 * step * step + 24000 * step + Math.round(2 * c * 1e6);
+  for (const step of [-2500, 0, 1700]) expect(scaledSecond(5.9, step) / 1e6).toBeCloseTo(exactSecond(5.9)(step / 1000), 9);
+  // a change of sign is from the last value that was not 0 to the next one that is not 0 (a root can fall exactly on a step)
+  const hasNoInflection = (c: number) => {
+    let lastSign = 0;
+    for (let step = -20000; step <= 20000; step += 1) { const sign = Math.sign(scaledSecond(c, step)); if (sign !== 0 && lastSign !== 0 && sign !== lastSign) return false; if (sign !== 0) lastSign = sign; }
+    return true;
+  };
+  const samples = [-4, 0, 5, 5.9, 5.99, 6, 6.01, 7, 30];
+  expect(exactSecond(6)(-1)).toBe(0); // at c = 6 the second derivative is 0 at one point, and does not change sign
+  const below = samples.filter((c) => c < 6);
+  const above = samples.filter((c) => c > 6);
+  const wrongDirection = push.typedAs('c below 6 (with or without 6)', (typed) => below.every((c) => push.typedInequalityHolds(typed, 'c', c)) && above.every((c) => !push.typedInequalityHolds(typed, 'c', c)));
+
+  // a^b = b^a for whole numbers 1 <= a < b <= 200, exactly
+  const equalPairs: number[][] = [];
+  const nearMisses: number[][] = [];
+  for (let a = 1n; a <= 200n; a += 1n) for (let b = a + 1n; b <= 200n; b += 1n) {
+    const gap = a ** b - b ** a;
+    if (gap === 0n) equalPairs.push([Number(a), Number(b)]);
+    if (a > 1n && (gap === 1n || gap === -1n)) nearMisses.push([Number(a), Number(b)]);
+  }
+  expect(equalPairs).toHaveLength(1);
+  expect(nearMisses).toEqual([[2, 3]]);
+  await push.expectPushIt('curve-sketching.html', [
+    { find: 'has no point of inflection', key: push.inequality(hasNoInflection, 'c', samples), accept: ['c>=6', '6<=c', 'c >= 6'], reject: ['c>6', 'c<=6', 'c=6', 'c>=5'], slips: [
+      { typed: 'c>6', is: push.inequality((c) => hasNoInflection(c) && c !== 6, 'c', samples), says: /Test c=6/ },
+      { typed: 'c<=6', is: wrongDirection, says: /Check the direction/ }] },
+    { find: 'There is only one such pair', key: push.numbersInOrder(equalPairs[0]), accept: ['2,4', 'a=2,b=4', '2, 4'], reject: ['4,2', '2,3', '2,2'], slips: [
+      { typed: '2,3', is: push.numbersInOrder(nearMisses[0]), says: /They are close, but they are not equal/ },
+      { typed: '4,2', is: push.numbersInOrder([...equalPairs[0]].reverse()), says: /right numbers in the wrong order/ }] },
+  ]);
 });

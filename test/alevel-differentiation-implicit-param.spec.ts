@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
 import { unbracketedTrigSnippets } from './support/trig-brackets';
+import * as push from './support/push-it';
 
 const ROOT = join(__dirname, '..');
 const SOURCE = readFileSync(join(ROOT, 'src', 'pages', 'courses', 'a-level', 'differentiation-implicit-param.html'), 'utf8');
@@ -419,9 +420,10 @@ test('every typed answer is recomputed, and each wrong answer is the slip its me
   ]);
 
   // ---------- every typed question has been claimed ----------
-  const unclaimed = QUESTIONS.filter((q) => !/data-type="mc"/.test(q.block) && !claimed.has(q)).map((q) => q.plain.slice(0, 60));
+  // the two "Push it!" questions are recomputed in their own test at the end of this file
+  const unclaimed = QUESTIONS.filter((q) => !/data-type="mc"/.test(q.block) && !claimed.has(q) && !isPushIt(q.block)).map((q) => q.plain.slice(0, 60));
   expect(unclaimed, 'typed questions that this test does not recompute').toEqual([]);
-  expect(QUESTIONS.filter((q) => !/data-type="mc"/.test(q.block)).length).toBe(40);
+  expect(QUESTIONS.filter((q) => !/data-type="mc"/.test(q.block) && !isPushIt(q.block)).length).toBe(40);
 });
 
 test('the multiple-choice keys are decided from the maths', () => {
@@ -714,7 +716,7 @@ test('the page follows the book rules: calculator, links, markers, language, cou
   expect(SOURCE).not.toMatch(/\b(just|simply|obviously|easy|easily|clearly)\b/i);
   expect(SOURCE).not.toMatch(/data-[a-z-]+="[^"]*[<>][^"]*"/);
   expect(SOURCE).not.toMatch(/\{m:[^}]*&[a-z]+;/);
-  expect(QUESTIONS.length).toBe(52);
+  expect(QUESTIONS.length).toBe(54); // 52 and the two "Push it!" questions
   expect(QUESTIONS.length).toBeGreaterThanOrEqual(30);
   for (const q of QUESTIONS) {
     expect((q.block.match(/class="solution"/g) ?? []).length, q.plain.slice(0, 40)).toBe(1);
@@ -764,7 +766,7 @@ test('the page at its own address: the built page has its figures, its answer bo
   await page.goto('/courses/a-level/differentiation-implicit-param.html');
   await expect(page.locator('h1')).toHaveText('Implicit and parametric differentiation');
   expect(await page.locator('main svg.graph-svg').count()).toBe(9);
-  expect(await page.locator('.q').count()).toBe(52);
+  expect(await page.locator('.q').count()).toBe(54);
   const text = await page.locator('main').innerText();
   expect(text).not.toMatch(/\{m:|\{fig:|\{term:|\{prereqs\}|\{words\}|\{unlocks\}/);
   // the first typed question accepts its key
@@ -783,4 +785,39 @@ test('every sin, cos, tan, sec, cosec, cot and arc function on the page and in i
   const figureText = Object.keys(figures).map((id) => figures[id]());
   const pageSourceWithoutAnswers = SOURCE.replace(/data-(answers|if)="[^"]*"/g, 'data-$1=""');
   expect([...unbracketedTrigSnippets(pageSourceWithoutAnswers), ...figureText.flatMap(unbracketedTrigSnippets)]).toEqual([]);
+});
+
+// ---------- "Push it!": the two questions that end the page, each recomputed here (test/support/push-it.ts compares) ----------
+const isPushIt = push.isPushItQuestion('differentiation-implicit-param.html');
+
+test('"Push it!": xy = c and x^2 - y^2 = k cross at 90 degrees, and x^y = y^x has gradient -3.18 at (2, 4)', async () => {
+  const slope = (F: (x: number, y: number) => number, x: number, y: number) => {
+    const h = 1e-6;
+    return -((F(x + h, y) - F(x - h, y)) / (2 * h)) / ((F(x, y + h) - F(x, y - h)) / (2 * h));
+  };
+  // any point off the axes is the meeting point of one curve of each family
+  const angles: number[] = [];
+  const products: number[] = [];
+  for (const [x, y] of [[1.3, 0.7], [-2.1, 0.4], [0.6, -3.2], [-1.1, -1.9]]) {
+    const first = slope((u, v) => u * v, x, y);
+    const second = slope((u, v) => u * u - v * v, x, y);
+    products.push(first * second);
+    angles.push(Math.abs(Math.atan(first) - Math.atan(second)) * (180 / Math.PI));
+  }
+  for (const angle of angles) expect(angle).toBeCloseTo(angles[0], 6);
+  for (const product of products) expect(product).toBeCloseTo(products[0], 6);
+
+  // x^y = y^x, in the form the solution uses: y ln(x) = x ln(y)
+  const F = (x: number, y: number) => y * Math.log(x) - x * Math.log(y);
+  expect(F(2, 4)).toBeCloseTo(0, 12);
+  const gradient = slope(F, 2, 4);
+  // the derivative of ln(y) taken as 1/y, with no dy/dx: ln(x) y' + y/x = ln(y) + x/y
+  const withoutChainRule = (Math.log(4) + 2 / 4 - 4 / 2) / Math.log(2);
+  await push.expectPushIt('differentiation-implicit-param.html', [
+    { find: 'At what angle do their tangents at P cross', key: push.number(Math.round(angles[0] * 1e6) / 1e6), accept: ['90', '90.0'], reject: ['-1', '45', '0'], slips: [
+      { typed: '-1', is: push.number(Math.round(products[0] * 1e6) / 1e6), says: /product of the two gradients/ }] },
+    { find: 'Find the gradient of the curve at (2, 4)', key: push.number(push.toSignificantFigures(gradient, 3)), accept: ['-3.18'], reject: ['3.18', '-3.2', '-3'], slips: [
+      { typed: '-0.164', is: push.roundingOf(withoutChainRule, 3), says: /left out the frac\(dy, dx\)/ },
+      { typed: '-0.315', is: push.roundingOf(slope(F, 4, 2), 3), says: /gradient at \(4, 2\)/ }] },
+  ]);
 });

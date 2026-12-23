@@ -217,9 +217,24 @@ test('9 (challenge): the integral of 1/(sin x + cos x)^2 from 0 to pi/4 is 1/2',
   expectSlip(9, 'ln(2)', Math.log(2), /logarithm/);
 });
 
+test('10 (push it): the integral of 3 sin^2 x + 5 cos^2 x from 0 to pi/2 is 2 pi', () => {
+  const value = integral((x) => 3 * Math.sin(x) ** 2 + 5 * Math.cos(x) ** 2, 0, PI / 2);
+  expectKeysToBe(10, value);
+  // the two areas the solution compares are equal, and they add up to pi/2
+  const sineSquared = integral((x) => Math.sin(x) ** 2, 0, PI / 2);
+  const cosineSquared = integral((x) => Math.cos(x) ** 2, 0, PI / 2);
+  expect(close(sineSquared, cosineSquared)).toBe(true);
+  expect(close(sineSquared + cosineSquared, PI / 2)).toBe(true);
+  expectSlip(10, '4pi', (3 + 5) * (sineSquared + cosineSquared), /each one is half/); // each area taken as the total of the two
+  expectSlip(10, 'pi/2', integral((x) => Math.sin(x) ** 2 + Math.cos(x) ** 2, 0, PI / 2), /use the 3 and the 5/);
+});
+
 // ---------- the shape of the page ----------
-test('the page has 8 exam-style questions and a challenge, and every typed key is checked above', () => {
-  expect(QUESTIONS).toHaveLength(9);
+test('the page has 8 exam-style questions, a challenge and one "Push it!" question after it, and every typed key is checked above', () => {
+  expect(QUESTIONS).toHaveLength(10);
+  expect(SOURCE.indexOf('<h2>Push it!</h2>')).toBeGreaterThan(SOURCE.indexOf(question(9).block.slice(0, 60)));
+  expect(SOURCE.indexOf('<h2>Push it!</h2>')).toBeLessThan(SOURCE.indexOf(question(10).block.slice(0, 60)));
+  expect(SOURCE.indexOf('<h2>Challenge</h2>')).toBeLessThan(SOURCE.indexOf(question(9).block.slice(0, 60)));
   expect(QUESTIONS.filter((q) => q.type === 'mc')).toHaveLength(1);
   expect(SOURCE).toMatch(/<h2>Challenge<\/h2>/);
   expect(SOURCE.indexOf('<h2>Challenge</h2>')).toBeGreaterThan(SOURCE.indexOf(question(8).block.slice(0, 60)));
@@ -271,7 +286,7 @@ test('the multiple-choice question gives no option away in its clues, and each w
 
 test('the page links to the topics it uses in its opening box', () => {
   const opening = SOURCE.slice(0, SOURCE.indexOf('<h2>Exam style</h2>'));
-  for (const topic of ['trig-compound', 'trig-reciprocal-inverse', 'differentiation-standard', 'differentiation-rules', 'differentiation-applications', 'differentiation-implicit-param', 'integration-standard', 'integration-substitution', 'integration-parts']) {
+  for (const topic of ['trig-graphs', 'trig-identities', 'trig-compound', 'trig-reciprocal-inverse', 'differentiation-standard', 'differentiation-rules', 'differentiation-applications', 'differentiation-implicit-param', 'integration-standard', 'integration-substitution', 'integration-parts']) {
     expect(opening, topic).toContain(`href="${topic}.html"`);
   }
 });
@@ -279,9 +294,9 @@ test('the page links to the topics it uses in its opening box', () => {
 test('the page is built, linked from the hub, and its questions are numbered for progress', async ({ page }) => {
   await page.goto('/courses/a-level/mixed-trig-calculus.html');
   await expect(page.locator('h1')).toHaveText('Mixed problems: trigonometry and calculus');
-  await expect(page.locator('.q')).toHaveCount(9);
+  await expect(page.locator('.q')).toHaveCount(10);
   const ids = await page.locator('.q').evaluateAll((nodes) => nodes.map((n) => (n as HTMLElement).dataset.qid));
-  expect(ids).toEqual(Array.from({ length: 9 }, (_, i) => `mixed-trig-calculus-${i + 1}`));
+  expect(ids).toEqual(Array.from({ length: 10 }, (_, i) => `mixed-trig-calculus-${i + 1}`));
   await page.goto('/courses/a-level/');
   await expect(page.getByRole('link', { name: 'Mixed problems: trigonometry and calculus' })).toHaveAttribute('href', 'mixed-trig-calculus.html');
 });
@@ -313,7 +328,7 @@ test('the topic list in the opening box matches the Uses lines: each topic names
     const using = QUESTIONS.filter((q) => q.usesLinks.includes(m[1])).map((q) => q.number);
     if (said.join() !== using.join()) problems.push(`${m[1]}: the box says questions ${said}, the Uses lines say ${using}`);
   }
-  expect(listed).toBe(9);
+  expect(listed).toBe(11);
   expect(problems).toEqual([]);
 });
 

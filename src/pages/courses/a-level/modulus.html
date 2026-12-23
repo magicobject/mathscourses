@@ -1441,6 +1441,42 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="18" data-mode="value">
+      <p class="qtext">Three houses stand beside a straight road, 2 km, 5 km and 20 km from a town. A depot will be built beside the road, x km from the town. The three distances from the depot to the houses add up to {m:abs(x-2)+abs(x-5)+abs(x-20)}. Find the least possible value of this total, in km. Type only the number.</p>
+      <ol class="ladder"><li>Start with the two outer houses only. What is the least their two distances can add up to, and where can the depot be?</li><li>Now choose, from all those places, the one that is best for the middle house.</li></ol>
+      <ul class="wrong">
+        <li data-if="22">That is the total with the depot at 9 km, the mean of the three distances. Move the depot a little towards the town. Two distances shrink and only one grows.</li>
+        <li data-if="24">That is the total with the depot at 11 km, halfway between the outer houses. That is no better for them than any other place between them.</li>
+        <li data-if="21">That is the total with the depot at the house 2 km from the town. Move it a little away from the town. Two distances shrink and only one grows.</li>
+        <li data-if="5">That is where the depot should go. The question asks for the total distance.</li>
+      </ul>
+      <div class="solution">
+        <p>The outer houses are {m:20-2=18} km apart. So their two distances add up to at least 18, and to exactly 18 when the depot is anywhere between them.</p>
+        <p>The middle house adds a distance that is at least 0. It is 0 when {m:x=5}, which is between the outer houses. So both parts are as small as they can be at the same time.</p>
+        <p>The least total is 18 km, at {m:x=5}. Check: {m:abs(3)+abs(0)+abs(-15)=18}. The best place is the middle house (the median), not the mean.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="-8 or 2 or 12" data-mode="value">
+      <p class="qtext">The equation {m:abs(abs(x-2)-5)=k} has a modulus inside a modulus. For one value of k it has exactly three solutions. Find those three solutions. Type them with &ldquo;or&rdquo; between them, smallest first, like 1 or 4 or 6.</p>
+      <ol class="ladder"><li>Sketch {m:y=abs(x-2)-5} first. Then reflect the part below the x-axis. How many times does a horizontal line meet the new graph?</li><li>The graph has a line of symmetry. For an odd number of solutions, one of them must be on that line.</li></ol>
+      <ul class="wrong">
+        <li data-if="-3 or 7">Those are the solutions for {m:k=0}, and there are only two of them. Slide the horizontal line up until it meets the graph three times.</li>
+        <li data-if="-8 or 12">Those two are right, but {m:abs(x-2)} can also be 0. That gives the third solution.</li>
+        <li data-if="2 or 12">Those two are right, but {m:abs(x-2)=10} has a second solution, to the left of 2.</li>
+        <li data-if="5">That is the value of k. The question asks for the three values of x.</li>
+      </ul>
+      <div class="solution">
+        <p>The graph of {m:y=abs(abs(x-2)-5)} is symmetrical in the line {m:x=2}. Solutions come in pairs, one on each side, unless one is at {m:x=2} itself. So three solutions need {m:x=2} to be one of them, and {m:k=abs(0-5)=5}.</p>
+        <p>With {m:k=5}: {m:abs(x-2)-5=5} or {m:abs(x-2)-5=-5}. So {m:abs(x-2)=10} or {m:abs(x-2)=0}. The solutions are -8 or 2 or 12.</p>
+        <p>For every other k the number of solutions is even: none for {m:k<0}, two for {m:k=0}, four for {m:0<k<5} and two for {m:k>5}.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

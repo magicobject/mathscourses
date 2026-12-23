@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
 import { unbracketedTrigSnippets } from './support/trig-brackets';
+import * as push from './support/push-it';
 
 // Checks for the Reciprocal and inverse trigonometric functions page that a general test cannot make:
 //   - every typed key is RECOMPUTED here from the question's own numbers (equations are solved by scanning the interval for
@@ -284,7 +285,8 @@ test('every typed key is recomputed, and every wrong-answer value is tied to the
     }
     for (const w of q.wrongs) if (!w.claimed) problems.push(`${c.find}: wrong-answer entry "${w.values.join(' | ')}" has no recomputed slip`);
   }
-  const typed = qs.filter((q) => q.answers.length > 0);
+  // the two "Push it!" questions are recomputed in their own test at the end of this file
+  const typed = qs.filter((q) => q.answers.length > 0 && !isPushIt(q.block));
   for (const q of typed) if (!checked.has(q)) problems.push(`no recomputed key for: ${q.plain.slice(0, 70)}`);
   expect(CHECKS.length).toBe(typed.length);
   expect(problems).toEqual([]);
@@ -1369,4 +1371,29 @@ test('every sin, cos, tan, sec, cosec and cot on the page and in its figures tak
   const figureText = Object.keys(figures).map((id) => figures[id]());
   const shownSource = SOURCE.replace(/data-(?:answers|if)="[^"]*"/g, '');
   expect([...unbracketedTrigSnippets(shownSource), ...figureText.flatMap(unbracketedTrigSnippets)]).toEqual([]);
+});
+
+// ---------- "Push it!": the two questions that end the page, each recomputed here (test/support/push-it.ts compares) ----------
+const isPushIt = push.isPushItQuestion('trig-reciprocal-inverse.html');
+
+test('"Push it!": sec x + tan x = 7 gives cos x = 7/25, and arctan x + arctan(1/x) is -90 degrees for negative x', async () => {
+  // sec x + tan x increases from 0 to infinity between -90 and 90 degrees: find where it is 7
+  const sum = (x: number) => 1 / Math.cos(x) + Math.tan(x);
+  let low = -1.5; let high = 1.5;
+  for (let i = 0; i < 100; i += 1) { const middle = (low + high) / 2; if (sum(middle) < 7) low = middle; else high = middle; }
+  const x = (low + high) / 2;
+  const secant = 1 / Math.cos(x);
+  const inDegrees = (radians: number) => (radians * 180) / Math.PI;
+  const leftSide = (value: number) => inDegrees(Math.atan(value) + Math.atan(1 / value));
+  for (const value of [-0.01, -0.4, -1, -3, -250]) expect(leftSide(value)).toBeCloseTo(leftSide(-2), 9);
+  await push.expectPushIt('trig-reciprocal-inverse.html', [
+    { find: 'Given that sec(x)+tan(x)=7, find cos(x)', key: push.number(Math.cos(x), 1e-9), accept: ['7/25', '0.28'], reject: ['25/7', '1/7', '7/50', '24/25'], slips: [
+      { typed: '25/7', is: push.number(secant, 1e-9), says: /That is sec\(x\)/ },
+      { typed: '7/50', is: push.number(1 / (2 * secant), 1e-9), says: /Adding gives 2 sec\(x\)/ },
+      { typed: '1/7', is: push.number(secant - Math.tan(x), 1e-9), says: /That is sec\(x\)-tan\(x\)/ }] },
+    { find: 'Find the value of the left side when x is negative', key: push.number(leftSide(-2), 1e-9), accept: ['-90', '-90.0'], reject: ['90', '-45', '270', '-180'], slips: [
+      { typed: '90', is: push.number(leftSide(2), 1e-9), says: /right for positive x/ },
+      { typed: '-45', is: push.number(inDegrees(Math.atan(-1)), 1e-9), says: /one of the two terms/ },
+      { typed: '270', is: push.number(135 + 135), says: /outside the range of the inverse tangent/ }] },
+  ]);
 });

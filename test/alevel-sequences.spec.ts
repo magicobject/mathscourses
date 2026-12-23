@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
+import * as push from './support/push-it';
 
 // Checks for the Sequences and recurrence relations page that a general test cannot make:
 //   - every typed key is RECOMPUTED here from the question's own numbers (a term by running the rule, a position by scanning, a limit by
@@ -226,9 +227,10 @@ test('every typed key is recomputed, and every wrong-answer value is tied to the
     }
     for (const w of q.wrongs) if (!w.claimed) problems.push(`${c.find}: wrong-answer entry "${w.values.join(' | ')}" has no recomputed slip`);
   }
-  for (const q of qs) if (q.answers.length > 0 && !checked.has(q)) problems.push(`no recomputed key for: ${q.plain.slice(0, 70)}`);
+  // the two "Push it!" questions are recomputed in their own test at the end of this file
+  for (const q of qs) if (q.answers.length > 0 && !checked.has(q) && !isPushIt(q.block)) problems.push(`no recomputed key for: ${q.plain.slice(0, 70)}`);
   expect(CHECKS.length).toBe(51);
-  expect(qs.length).toBe(62);
+  expect(qs.length).toBe(64); // 62 and the two "Push it!" questions
   expect(qs.filter((q) => q.type === 'mc').length).toBe(11);
   expect(problems).toEqual([]);
 });
@@ -962,7 +964,7 @@ test('the page has at least 55 questions, one ladder and one solution on each, a
   for (const area of [/ku_n\+5/, /frac\(1, 1-u_n\)/, /5\*3\^n/, /sin\(90n deg\)/, /sqrt\(2u_n\+8\)/, /0\.9u_n\+k/]) expect(text).toMatch(area);
   expect((exam.match(/<ul class="markscheme">/g) ?? []).length).toBe(examQs.length);
   expect((SOURCE.match(/class="flip-section"/g) ?? []).length).toBe(1);
-  expect((SOURCE.match(/class="ckw"/g) ?? []).length).toBe(9); // the warm-up and eight check sets (one is more practice on earlier sections)
+  expect((SOURCE.match(/class="ckw"/g) ?? []).length).toBe(10); // the warm-up, eight check sets (one is more practice on earlier sections) and "Push it!"
 });
 
 test('every word in the "Words you need" strip and every {term:} on the page is in the glossary', async () => {
@@ -1004,4 +1006,43 @@ test('a question that asks for two named values accepts them typed with their le
     }
   }
   expect(pairs).toBe(2);
+});
+
+// ---------- "Push it!": the two questions that end the page, each recomputed here (test/support/push-it.ts compares) ----------
+const isPushIt = push.isPushItQuestion('sequences.html');
+
+test('"Push it!": u(n) = n^2 - cn is increasing for c < 3, and u(n+1) = u(n)^2 - 13 alternates between -4 and 3', async () => {
+  const term = (c: number, n: number) => n * n - c * n;
+  const isIncreasing = (c: number) => { for (let n = 1; n <= 400; n += 1) if (!(term(c, n + 1) > term(c, n))) return false; return true; };
+  const neverFalls = (c: number) => { for (let n = 1; n <= 400; n += 1) if (term(c, n + 1) < term(c, n)) return false; return true; };
+  const samples = [-6, 0, 1.9, 2, 2.1, 2.5, 2.99, 3, 3.01, 4, 11];
+  expect(isIncreasing(2.5)).toBe(true); // "Test c = 2.5"
+  expect([term(3, 1), term(3, 2)]).toEqual([-2, -2]); // "With c = 3, u1 = -2 and u2 = -2"
+  // the lowest point of y = x^2 - cx is at x = c/2: kept at or to the left of x = 1 (the end value typed either way)
+  const vertexNotRightOfOne = push.typedAs('c/2 at most 1', (typed) => samples.filter((c) => c !== 2).every((c) => push.typedInequalityHolds(typed, 'c', c) === c / 2 <= 1));
+
+  const next = (u: number) => u * u - 13;
+  const returnsAfterTwo: number[] = [];
+  for (let u = -10.0005; u < 10; u += 0.001) {
+    const gap = (v: number) => next(next(v)) - v;
+    if (gap(u) * gap(u + 0.001) >= 0) continue;
+    let low = u; let high = u + 0.001;
+    for (let i = 0; i < 60; i += 1) { const middle = (low + high) / 2; if (gap(low) * gap(middle) <= 0) high = middle; else low = middle; }
+    returnsAfterTwo.push(Math.round(((low + high) / 2) * 1e9) / 1e9 + 0);
+  }
+  expect(returnsAfterTwo).toHaveLength(4); // a polynomial of degree 4: these are all of them
+  const neverChange = returnsAfterTwo.filter((u) => Math.abs(next(u) - u) < 1e-6);
+  const alternating = returnsAfterTwo.filter((u) => Math.abs(next(u) - u) >= 1e-6);
+  expect(neverChange).toHaveLength(2);
+  const roundedPair = (values: number[]) => push.typedAs(`${values.join(' or ')} rounded`, (typed) => { const got = typed.split(/\s+or\s+/).map(Number).sort((a, b) => a - b); return got.length === values.length && got.every((v, i) => Math.abs(v - [...values].sort((a, b) => a - b)[i]) <= 0.005); });
+  const oneOf = (values: number[]) => push.typedAs(`one of ${values.join(', ')}`, (typed) => values.includes(Number(typed)));
+  await push.expectPushIt('sequences.html', [
+    { find: 'Find every value of c for which the sequence is increasing', key: push.inequality(isIncreasing, 'c', samples), accept: ['c<3', '3>c', 'c < 3'], reject: ['c<=3', 'c<2', 'c>3', 'c<=2'], slips: [
+      { typed: 'c<=2', is: vertexNotRightOfOne, says: /lowest point of the curve y=x\^2-cx/ },
+      { typed: 'c<=3', is: push.inequality(neverFalls, 'c', samples), says: /the second term is not bigger than the first/ }] },
+    { find: 'Its terms alternate for ever between two different values', key: push.numbersInAnyOrder(alternating), accept: ['-4 or 3', '3 or -4'], reject: ['3', '-4', '-3 or 4', '4.14 or -3.14'], slips: [
+      { typed: '4.14 or -3.14', is: roundedPair(neverChange), says: /first terms that never change/ },
+      { typed: '-3 or 4', is: push.numbersInAnyOrder(alternating.map((u) => -u)), says: /Look at the signs in your factors/ },
+      { typed: '3', is: oneOf(alternating), says: /That is one of the two values/ }] },
+  ]);
 });
