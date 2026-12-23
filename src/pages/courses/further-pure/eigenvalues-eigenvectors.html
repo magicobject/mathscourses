@@ -234,7 +234,7 @@
     <p>Now {m:v} is not the zero vector, so the matrix {m:A-lambda I} sends a non-zero vector to zero. A matrix with an inverse could not do that, because the inverse would send the zero back to {m:v}, giving {m:v=0}. So {m:A-lambda I} has no inverse, and its determinant is zero.</p>
     <div class="key">
       <p><b>Key idea:</b> the eigenvalues of {m:A} are the solutions of the <b>{term:characteristic-equation|characteristic equation}</b> {m:det(A-lambda I)=0}. To form {m:A-lambda I}, take {m:lambda} from each entry on the main diagonal and leave the other entries alone.</p>
-      <p>For a 2 by 2 matrix {m:A=mat(a, b; c, d)} this gives {m:lambda^2-(a+d) lambda+(a d-b c)=0}, which is {m:lambda^2-(trace) lambda+det A=0}. So the two eigenvalues <b>add up to the trace</b> and <b>multiply to the determinant</b>. That is a quick check on every answer.</p>
+      <p>For a 2 by 2 matrix {m:A=mat(a, b; c, d)} this gives {m:lambda^2-(a+d) lambda+(a d-b c)=0}, which is {m:lambda^2-("trace") lambda+det A=0}. So the two eigenvalues <b>add up to the trace</b> and <b>multiply to the determinant</b>. That is a quick check on every answer.</p>
     </div>
     <div class="worked">
       <h3>Worked example: the characteristic equation</h3>
@@ -357,8 +357,8 @@
         <li data-why="A negative determinant means the two roots multiply to a negative number, so one is positive and one is negative, and both are real. The matrix with rows 1, 2 and 3, 2 has determinant minus 4 and eigenvalues 4 and minus 1.">When the determinant is negative, because the two roots then have opposite signs</li>
         <li data-why="A negative trace says nothing about whether the roots are real. The matrix with rows minus 3, 0 and 0, minus 1 has trace minus 4, and its eigenvalues are minus 3 and minus 1, both real.">When the trace is negative, because then the sum of the roots is below zero</li>
       </ul>
-      <ol class="ladder"><li>The roots of {m:lambda^2-(trace) lambda+det A=0} are real when the discriminant is not negative.</li><li>The discriminant is {m:(trace)^2-4 det A}.</li></ol>
-      <div class="solution"><p>The roots are real when {m:(trace)^2-4 det A>=0}, so they are not real when {m:(trace)^2<4 det A}.</p></div>
+      <ol class="ladder"><li>The roots of {m:lambda^2-("trace") lambda+det A=0} are real when the discriminant is not negative.</li><li>The discriminant is {m:("trace")^2-4 det A}.</li></ol>
+      <div class="solution"><p>The roots are real when {m:("trace")^2-4 det A>=0}, so they are not real when {m:("trace")^2<4 det A}.</p></div>
     </div>
     <div class="q" data-answers="8" data-mode="value">
       <p class="qtext">A 2 by 2 matrix has trace {m:11} and determinant {m:24}. Find its larger eigenvalue. Type only the number.</p>
@@ -903,7 +903,7 @@
       <h3>Worked example: from the characteristic equation</h3>
       <p>The characteristic equation of a 2 by 2 matrix is {m:lambda^2-6 lambda+5=0}. Find its trace, its determinant and its eigenvalues.</p>
       <ol class="steps">
-        <li>The equation is {m:lambda^2-(trace) lambda+det A=0}, so the trace is {m:6} and the determinant is {m:5}.</li>
+        <li>The equation is {m:lambda^2-("trace") lambda+det A=0}, so the trace is {m:6} and the determinant is {m:5}.</li>
         <li>{m:lambda^2-6 lambda+5=(lambda-1)(lambda-5)=0}, so the eigenvalues are {m:1} and {m:5}.</li>
         <li>Check: {m:1+5=6} and {m:1*5=5}.</li>
       </ol>
@@ -949,12 +949,12 @@
     </div>
     <div class="q" data-answers="20" data-mode="value">
       <p class="qtext">A 2 by 2 matrix has the characteristic equation {m:lambda^2-9 lambda+20=0}. Find its determinant. Type only the number.</p>
-      <ol class="ladder"><li>The characteristic equation is {m:lambda^2-(trace) lambda+det A=0}.</li><li>Compare the constant terms.</li></ol>
+      <ol class="ladder"><li>The characteristic equation is {m:lambda^2-("trace") lambda+det A=0}.</li><li>Compare the constant terms.</li></ol>
       <ul class="wrong">
         <li data-if="9">You gave 9, the trace, which is the number that goes with {m:lambda}. The determinant is the constant term, {m:20}.</li>
-        <li data-if="-20">You changed the sign of the constant term. The equation is {m:lambda^2-(trace) lambda+det A=0}, so the determinant is the constant term, {m:+20}, not {m:-20}.</li>
+        <li data-if="-20">You changed the sign of the constant term. The equation is {m:lambda^2-("trace") lambda+det A=0}, so the determinant is the constant term, {m:+20}, not {m:-20}.</li>
       </ul>
-      <div class="solution"><p>Comparing with {m:lambda^2-(trace) lambda+det A=0}: the trace is {m:9} and the determinant is {m:20}. (The eigenvalues are 4 and 5.)</p></div>
+      <div class="solution"><p>Comparing with {m:lambda^2-("trace") lambda+det A=0}: the trace is {m:9} and the determinant is {m:20}. (The eigenvalues are 4 and 5.)</p></div>
     </div>
     <div class="q" data-answers="-1" data-mode="value">
       <p class="qtext">The matrix {m:mat(1, k; 2, 4)} has the eigenvalues {m:2} and {m:3}. Find {m:k}. Type only the number.</p>
@@ -1280,7 +1280,7 @@
     <ul class="tick">
       <li><b>Why the determinant is set to zero.</b> An eigenvector is a non-zero vector that {m:A-lambda I} sends to zero. A matrix with an inverse sends only the zero vector to zero, so {m:A-lambda I} must have no inverse. That is exactly the statement that its determinant is zero.</li>
       <li><b>Why the equations for an eigenvector say the same thing.</b> The determinant of {m:A-lambda I} is zero, so for a 2 by 2 matrix its two rows are multiples of each other. Two equations that are multiples of each other are one equation, and one equation in two unknowns fixes only the ratio, which is the direction. That is why the eigenvector can be scaled.</li>
-      <li><b>Why the trace is the sum and the determinant is the product.</b> {m:det(A-lambda I)=lambda^2-(trace) lambda+det A} for a 2 by 2 matrix, and a quadratic with roots {m:p} and {m:q} is {m:lambda^2-(p+q) lambda+p q}. Comparing the two gives both facts.</li>
+      <li><b>Why the trace is the sum and the determinant is the product.</b> {m:det(A-lambda I)=lambda^2-("trace") lambda+det A} for a 2 by 2 matrix, and a quadratic with roots {m:p} and {m:q} is {m:lambda^2-(p+q) lambda+p q}. Comparing the two gives both facts.</li>
       <li><b>Why {m:A^2}, {m:A^-1} and {m:A+kI} keep the eigenvectors.</b> Applying a matrix to {m:v} only multiplies it by a number, so applying it again multiplies by that number again, and the inverse undoes the multiplication. Adding {m:k I} adds {m:k v}, which is another copy of {m:v}.</li>
       <li><b>Why a triangular matrix shows its eigenvalues.</b> Expanding {m:det(A-lambda I)} down the column with the zeros leaves a product of the diagonal entries each with {m:lambda} taken away.</li>
       <li><b>Why a real matrix can have no real eigenvalues.</b> A rotation turns every vector. No non-zero vector stays on its line, so there is no real number {m:lambda} with {m:A v=lambda v}. The characteristic equation has complex roots instead.</li>

@@ -28,7 +28,7 @@ const WORDS = new Set(['sin', 'cos', 'tan', 'sec', 'cosec', 'cot', 'arcsin', 'ar
 const GREEK = {
   pi: 'π', theta: 'θ', alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', Delta: 'Δ',
   lambda: 'λ', mu: 'μ', sigma: 'σ', phi: 'φ', omega: 'ω', epsilon: 'ε', rho: 'ρ', tau: 'τ',
-  chi: '\u03c7', nu: '\u03bd', // chi-squared and degrees of freedom (Further Statistics)
+  Omega: '\u03a9', chi: '\u03c7', nu: '\u03bd', // chi-squared and degrees of freedom (Further Statistics)
 };
 const FUNCS = new Set(['frac', 'sqrt', 'root', 'abs', 'vec', 'hat', 'int', 'sum', 'lim', 'col', 'nCr', 'mat', 'dmat', 'bar']);
 const MAX_MATRIX_SIDE = 4;
@@ -38,6 +38,7 @@ const SYMS = {
   elementof: ['∈', 'in', 'op'], notelementof: ['∉', 'not in', 'op'], union: ['∪', 'union', 'op'], intersect: ['∩', 'intersect', 'op'],
   implies: ['⇒', '=>', 'op'], iff: ['⇔', '<=>', 'op'], mapsto: ['↦', '->', 'op'], therefore: ['∴', 'therefore', 'op'], prop: ['∝', 'prop', 'op'],
   plusminus: ['±', '+-', 'op'],
+  div: ['\u00f7', 'divided by', 'op'],
   sim: ['\u223c', '~', 'op'], // X sim B(n, p): 'is distributed as'
   given: ['\u2223', '|', 'op'], // P(A given B): the conditional bar, read 'given'
 };
@@ -82,6 +83,10 @@ function tokenise(src) {
     if (word) {
       const w = word[0];
       if (FUNCS.has(w) && src[i + w.length] === '(') { out.push({ t: 'func', v: w }); i += w.length; continue; }
+      if (w === 'sqrt') fail(src, 'write sqrt(x), with brackets');
+      // One letter stuck to a name: "2kpi" is 2k then pi, "dtheta" is d theta, "csum(" is c then the sum sign.
+      const stuck = /^([a-z])(pi|theta)$/.exec(w) ?? (src[i + w.length] === '(' ? /^([a-z])(sum|nCr|col)$/.exec(w) : null);
+      if (stuck) { out.push({ t: 'var', v: stuck[1] }); i += 1; continue; }
       // "int y^2 dx": int with no brackets is the integral sign with no limits, the same as int().
       if (w === 'int') {
         if (/^\s*[_^]/.test(src.slice(i + w.length))) fail(src, 'write limits as int(lower, upper), not int_a^b');
