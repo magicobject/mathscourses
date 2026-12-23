@@ -38,7 +38,7 @@ export function renderConnection(entry, startersBySlug) {
   const story = startersBySlug.get(entry.story);
   const doors = entry.also.map((door) => `<li><b>${capitalise(door.interest)}:</b> ${door.use}</li>`).join('');
   const others = entry.also.map((door) => door.interest).join(' or ');
-  return `<aside class="${CONNECTION_CLASS}" aria-labelledby="connect-title">
+  return `<aside class="${CONNECTION_CLASS}" aria-labelledby="connect-title" data-print="">
 <h2 id="connect-title">Like ${entry.interest}?</h2>
 <p class="connect-lead">This maths can help make you ${entry.becomes}.</p>
 <p><b>Have a guess:</b> ${entry.question}</p>

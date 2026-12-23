@@ -30,6 +30,7 @@ test('the box says what the reader likes, what they can become, and hides the an
   assert.ok(html.includes(sample.becomes));
   assert.ok(html.indexOf(sample.answer) > html.indexOf('<summary>Check your guess</summary>'));
   assert.ok(html.includes(`href="../../starters/${starters.get(sample.story).number}.html"`));
+  assert.match(html, /<aside [^>]*data-print=""/, 'the box is for the screen: it stays out of the printed book');
   assert.doesNotMatch(html, /class="q"|qtext|data-q/, 'a hook must never be counted or recorded as a course question');
 });
 
