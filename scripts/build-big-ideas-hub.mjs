@@ -5,28 +5,37 @@ import { AGE_BANDS, BIG_IDEAS, BIG_IDEAS_PAGES } from '../src/pages/big-ideas/pa
 
 const TOKENS = ['{big-ideas-map}', '{big-ideas-by-age}'];
 
-/** One page as a row: its picture, then its link, its age guide and its question. */
-function pageRow(page) {
-  return `<li class="bi-page" style="display:flex;gap:14px;align-items:flex-start;margin:0 0 14px;">
+/** The words the hub's search looks through for a page, safe inside a double-quoted attribute. */
+function searchWords(page, ideaName) {
+  return [page.title.replace(/ \| Maths Courses$/, ''), page.navLabel, page.question, page.description, ideaName, `ages ${page.ages}`].join(' ').replaceAll('"', '&quot;');
+}
+
+/** One page as a card: its picture, then its link, its age guide and its question. */
+function pageRow(page, ideaName) {
+  return `<li class="bi-page" data-band="${page.band}" data-search="${searchWords(page, ideaName)}">
           <span style="flex:none;" aria-hidden="true">${page.pictureSvg}</span>
           <span><a href="${page.id}.html"><b>${page.title.replace(/ \| Maths Courses$/, '')}</b></a><br><span class="lvl-tag">Ages ${page.ages}</span><br>${page.question}</span>
         </li>`;
 }
 
-/** The six big ideas as cards. An idea with no page yet says so, so the plan is visible and nothing is promised. */
+/**
+ * Links that jump to each big idea, then the six ideas, each with its pages as a grid of cards. An idea with no page yet
+ * says so, so the plan is visible and nothing is promised.
+ */
 export function renderIdeaMap(pages = BIG_IDEAS_PAGES, ideas = BIG_IDEAS) {
-  const cards = ideas.map((idea) => {
+  const jumps = ideas.map((idea) => `<li><a href="#idea-${idea.id}">${idea.name} (${pages.filter((page) => page.idea === idea.id).length})</a></li>`);
+  const blocks = ideas.map((idea) => {
     const ideaPages = pages.filter((page) => page.idea === idea.id);
     const body = ideaPages.length
-      ? `<ul style="list-style:none;padding:0;margin:12px 0 0;">\n        ${ideaPages.map(pageRow).join('\n        ')}\n      </ul>`
-      : '<p style="margin:12px 0 0;"><em>Coming soon.</em></p>';
-    return `<div class="card">
+      ? `<ul class="bi-grid">\n        ${ideaPages.map((page) => pageRow(page, idea.name)).join('\n        ')}\n      </ul>`
+      : '<p><em>Coming soon.</em></p>';
+    return `<div class="bi-idea" id="idea-${idea.id}">
       <h3>${idea.name}</h3>
       <p>${idea.blurb}</p>
       ${body}
     </div>`;
   });
-  return `<div class="grid grid-3">\n    ${cards.join('\n    ')}\n    </div>`;
+  return `<nav aria-label="Jump to a big idea" class="bi-jump"><ul>\n      ${jumps.join('\n      ')}\n    </ul></nav>\n    ${blocks.join('\n    ')}`;
 }
 
 /** The pages grouped by the age band they suit: a guide for a parent, never a limit. A band with no page is left out. */
@@ -36,7 +45,7 @@ export function renderByAge(pages = BIG_IDEAS_PAGES, bands = AGE_BANDS) {
       const bandPages = pages.filter((page) => page.band === band.id);
       if (!bandPages.length) return '';
       const items = bandPages.map((page) => `<li><a href="${page.id}.html">${page.title.replace(/ \| Maths Courses$/, '')}</a></li>`).join('\n        ');
-      return `<h3>${band.name} (${band.ages})</h3>\n    <p>${band.note}</p>\n    <ul>\n        ${items}\n    </ul>`;
+      return `<details class="card">\n    <summary>${band.name} (${band.ages}): ${bandPages.length} pages</summary>\n    <p>${band.note}</p>\n    <ul>\n        ${items}\n    </ul>\n    </details>`;
     })
     .filter(Boolean)
     .join('\n    ');
