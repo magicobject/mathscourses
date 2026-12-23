@@ -2,7 +2,7 @@
 // Edit this file (and src/pages/*.html for content) — public/*.html is generated
 // by scripts/build.mjs and should not be hand-edited.
 
-import { BIG_IDEAS_FOLDER, BIG_IDEAS_HUB, BIG_IDEAS_PAGES } from './pages/big-ideas/pages.mjs';
+import { BIG_IDEAS_FOLDER, BIG_IDEAS_DOORS, BIG_IDEAS_HUB, BIG_IDEAS_PAGES } from './pages/big-ideas/pages.mjs';
 import { CONTACT_SENDING_APPROVED } from '../worker/contact-sending-approved.mjs';
 
 export const NAV = [
@@ -15,7 +15,7 @@ export const NAV = [
 ];
 
 /** The Big Ideas pages live in their own folder, so their links and styles are one level down. In the menu since 21 Dec 2026 (owner decision), between Courses and Parents. */
-const BIG_IDEAS_PAGE_SETTINGS = [BIG_IDEAS_HUB, ...BIG_IDEAS_PAGES].map((page) => ({
+const BIG_IDEAS_PAGE_SETTINGS = [BIG_IDEAS_HUB, BIG_IDEAS_DOORS, ...BIG_IDEAS_PAGES].map((page) => ({
   slug: `${BIG_IDEAS_FOLDER}/${page.id}`,
   title: page.title,
   description: page.description,

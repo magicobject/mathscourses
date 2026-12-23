@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
-import { BIG_IDEAS_DATA, BIG_IDEAS_FOLDER, BIG_IDEAS_HUB_PATH, BIG_IDEAS_OLD_ADDRESSES } from './support/big-ideas-pages';
+import { BIG_IDEAS_DATA, BIG_IDEAS_DOORS_PATH, BIG_IDEAS_FOLDER, BIG_IDEAS_HUB_PATH, BIG_IDEAS_IDEA_DATA, BIG_IDEAS_OLD_ADDRESSES } from './support/big-ideas-pages';
 import { servedPath } from '../scripts/served-path.mjs';
 
 // The Big Ideas strand (/big-ideas/, docs/big-ideas-plan.md): short, wonder-led pages with no marks and no timers.
@@ -49,10 +49,29 @@ for (const bigIdeasPage of BIG_IDEAS_DATA) {
   });
 }
 
+test.describe('start from what you like', () => {
+  test(`${BIG_IDEAS_DOORS_PATH} is offered on the hub, and every door has three guesses that lead to a course topic`, async ({ page }) => {
+    await page.goto(BIG_IDEAS_HUB_PATH);
+    await page.getByRole('link', { name: /Start from what you like/ }).click();
+    await expect(page).toHaveURL(new RegExp('what-do-you-like'));
+    const doors = page.locator('.bi-idea');
+    await expect(doors).toHaveCount(await page.locator('.bi-jump ul a').count());
+    expect(await doors.count()).toBeGreaterThanOrEqual(8);
+    for (const door of await doors.all()) {
+      await expect(door.locator('.bi-hook')).toHaveCount(3);
+      await expect(door.locator('.bi-hook > p > a[href^="../courses/"]')).toHaveCount(3);
+    }
+    const firstAnswer = page.locator('.bi-hook details').first();
+    await expect(firstAnswer.locator('p').first()).toBeHidden();
+    await firstAnswer.locator('summary').click();
+    await expect(firstAnswer.locator('p').first()).toBeVisible();
+  });
+});
+
 test.describe('the strand as a whole', () => {
   test(`the hub (${BIG_IDEAS_HUB_PATH}) links to every page of the strand (in the map of ideas and in the list by age), and each page links back`, async ({ page }) => {
     await page.goto(BIG_IDEAS_HUB_PATH);
-    for (const bigIdeasPage of BIG_IDEAS_DATA.filter((candidate) => candidate.path !== BIG_IDEAS_HUB_PATH)) {
+    for (const bigIdeasPage of BIG_IDEAS_IDEA_DATA) {
       await expect(page.locator(`section a[href="${bigIdeasPage.id}.html"]`), bigIdeasPage.path).toHaveCount(2);
       await page.goto(bigIdeasPage.path);
       await expect(page.getByRole('link', { name: /All the big ideas/ })).toHaveAttribute('href', './');
@@ -76,7 +95,7 @@ test.describe('the strand as a whole', () => {
 });
 
 test.describe('Keep exploring (Stage 4)', () => {
-  for (const bigIdeasPage of BIG_IDEAS_DATA.filter((candidate) => candidate.path !== BIG_IDEAS_HUB_PATH)) {
+  for (const bigIdeasPage of BIG_IDEAS_IDEA_DATA) {
     test(`${bigIdeasPage.path} ends with a Keep exploring list of two other pages of the strand`, async ({ page }) => {
       await page.goto(bigIdeasPage.path);
       await expect(page.getByRole('heading', { level: 3, name: 'Keep exploring' })).toHaveCount(1);
@@ -91,7 +110,7 @@ test.describe('Keep exploring (Stage 4)', () => {
 });
 
 test.describe('Polish (Stage 5)', () => {
-  for (const bigIdeasPage of BIG_IDEAS_DATA.filter((candidate) => candidate.path !== BIG_IDEAS_HUB_PATH)) {
+  for (const bigIdeasPage of BIG_IDEAS_IDEA_DATA) {
     test(`${bigIdeasPage.path} has a closed note for the adult and prints without the site header, footer or interactive boxes`, async ({ page }) => {
       await page.goto(bigIdeasPage.path);
       const note = page.locator('details', { has: page.locator('summary', { hasText: 'A note for the adult' }) });
