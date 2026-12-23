@@ -220,9 +220,12 @@ export function initNumberTrack(doc) {
       }
     }
     tool.querySelector('.manip-fallback')?.setAttribute('hidden', '');
-    tool.append(controls, group);
-    if (steps.length > 1) tool.append(stepControls);
-    tool.append(live);
+    // All the buttons sit together in one box above the squares, so it is plain that they work together.
+    const panel = doc.createElement('div');
+    panel.className = 'ks1-nt-panel';
+    panel.append(controls);
+    if (steps.length > 1) panel.append(stepControls);
+    tool.append(panel, group, live);
     render(false);
   }
   return tools.length;

@@ -121,3 +121,61 @@ test('/courses/ks1/y1-add-20.html: the print buttons are two icons at the side, 
     expect(found).toEqual([]);
   }
 });
+
+for (const [path, total] of [['/courses/ks1/y1-add-20.html', 18], ['/courses/ks1/y2-facts-20.html', 17]] as const) {
+  test(`${path}: "Make ${total}" can be got wrong, says why, and takes a right pair`, async ({ page }) => {
+    await page.goto(path);
+    await page.getByRole('button', { name: 'Show the whole page' }).click();
+    const question = page.locator('.ks1-q[data-ks1-answer="property"]');
+    const check = question.getByRole('button', { name: 'Check' });
+    const add = question.getByRole('button', { name: 'Add one to part 2' });
+    await add.click(); // one more than the start, still short of the number
+    await check.click();
+    const start = total === 18 ? 9 + 6 + 1 : 8 + 6 + 1;
+    await expect(question.locator('.q-feedback')).toHaveText(`Have another go. Those make ${start}, not ${total}.`);
+    for (let made = start; made < total; made += 1) await add.click();
+    await check.click();
+    await expect(question.locator('.q-feedback')).toHaveText('Well done! That is right.');
+  });
+}
+
+test('/courses/ks1/y1-equal-groups.html: two group boxes take counters and give them back', async ({ page }) => {
+  await page.goto('/courses/ks1/y1-equal-groups.html');
+  await page.getByRole('button', { name: 'Show the whole page' }).click();
+  const tool = page.locator('[data-manip="counters"]');
+  await tool.getByRole('button', { name: 'Add one to group 1' }).click();
+  await tool.getByRole('button', { name: 'Add one to group 2' }).click();
+  await expect(tool.getByRole('status')).toHaveText('Group 2 has 1. 6 in the tray.');
+  await tool.getByRole('group', { name: 'Group 1' }).getByRole('button', { name: /^Counter/ }).click();
+  await expect(tool.getByRole('status')).toHaveText('Group 1 has 0. 7 in the tray.');
+  await expect(tool.getByRole('button', { name: 'Add one to group 1' })).toBeFocused();
+});
+
+test('/courses/ks1/y1-bonds-10.html: the "Tap 3 squares" frame starts empty', async ({ page }) => {
+  await page.goto('/courses/ks1/y1-bonds-10.html');
+  await expect(page.locator('.q [data-manip="ten-frame"]')).toHaveAttribute('data-count', '0');
+});
+
+test('/courses/ks1/y2-count-steps.html: the number track buttons sit together above the squares', async ({ page }) => {
+  await page.goto('/courses/ks1/y2-count-steps.html');
+  await page.getByRole('button', { name: 'Show the whole page' }).click();
+  const panel = page.locator('.ks1-nt-panel');
+  for (const name of ['Count forwards', 'Count in 5s']) await expect(panel.getByRole('button', { name })).toBeVisible();
+  const panelBox = (await panel.boundingBox())!;
+  expect(panelBox.y + panelBox.height).toBeLessThanOrEqual((await page.locator('.ks1-nt-grid').boundingBox())!.y);
+});
+
+for (const scheme of ['light', 'dark'] as const) for (const path of ['/courses/ks1/y1-add-20.html', '/courses/ks1/y2-md-problems.html', '/courses/ks1/y2-count-steps.html']) {
+  test(`${path}: the changed tools pass the accessibility check and fit 320px, ${scheme}`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.goto(path);
+    await page.getByRole('button', { name: 'Show the whole page' }).click();
+    for (const name of ['Add one to group 1', 'Add one to part 1']) {
+      const button = page.getByRole('button', { name }).first();
+      if (await button.count()) { await button.click(); expect((await button.boundingBox())!.height).toBeGreaterThanOrEqual(56); }
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    expect(await violations(page)).toEqual([]);
+  });
+}
