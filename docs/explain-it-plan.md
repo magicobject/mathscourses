@@ -1,6 +1,6 @@
 # Plan: "Explain the idea" (the Feynman technique) in every course
 
-Status: pilot built on five GCSE topics (23 Dec 2026), awaiting security-engineer release review and owner review; design in `docs/explain-the-idea-design.md`. Not yet rolled out to other courses. Not in the pilot: the "My notes" page and printing.
+Status: the pilot (five GCSE topics, #514) passed both security reviews and the owner liked it (23 Dec 2026). Rolled out to every live GCSE topic (47) on 23 Dec 2026: each box written by one agent and every number, link and example checked by another; the brief is `docs/explain-rollout-brief.md` and `test-unit/explain-gcse-rollout.test.mjs` pins the structure. Next courses, in order: A-level Pure, Further Pure, KS3, KS2 (spoken only), then Statistics and Mechanics (see `docs/backlog.md`). Design: `docs/explain-the-idea-design.md`. Not yet built: the "My notes" page and printing notes.
 
 ## Why
 

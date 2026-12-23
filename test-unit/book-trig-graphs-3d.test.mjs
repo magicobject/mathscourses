@@ -14,7 +14,9 @@ const rulesHtml = readFileSync(join(root, 'src', 'pages', 'courses', 'gcse', 'si
 
 // ---------- the page, split into questions ----------
 const NEW_SECTIONS_START = html.indexOf('<h2>Graphs of sin x, cos x and tan x');
-const NEW_SECTIONS_END = html.indexOf('<h2>I can&hellip;</h2>');
+// The "Explain the idea" box (docs/explain-the-idea-design.md) sits between the new sections and "I can", and is not one of them.
+const EXPLAIN_BOX_START = html.indexOf('<section class="explain-idea"');
+const NEW_SECTIONS_END = EXPLAIN_BOX_START > 0 ? EXPLAIN_BOX_START : html.indexOf('<h2>I can&hellip;</h2>');
 const ORIGINAL_QUESTION_COUNT = 73; // questions before the new sections: their numbered ids must never shift
 const questionBlocks = (text) => {
   const openings = [...text.matchAll(/<div class="q"([^>]*)>/g)];

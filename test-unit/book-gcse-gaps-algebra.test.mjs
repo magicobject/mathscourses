@@ -24,7 +24,9 @@ const splitTokens = (value) => value.split(';').map((token) => token.trim()).fil
 function newRegion(file, startHeading) {
   const html = readPage(file);
   const start = html.indexOf(`<h2>${startHeading}`);
-  const end = html.indexOf('<h2>I can');
+  // The "Explain the idea" box (docs/explain-the-idea-design.md) sits between the new sections and "I can", and is not one of them.
+  const explainBox = html.indexOf('<section class="explain-idea"', start);
+  const end = explainBox > 0 ? explainBox : html.indexOf('<h2>I can');
   assert.ok(start > 0 && end > start, `${file}: new sections found`);
   return html.slice(html.lastIndexOf('<section', start), end);
 }

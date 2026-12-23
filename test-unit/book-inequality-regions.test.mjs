@@ -25,7 +25,9 @@ const splitTokens = (value) => value.split(';').map((token) => token.trim()).fil
 // ---------- the new region of the page ----------
 
 const start = page.indexOf('<h2>8. Set notation');
-const end = page.indexOf('<h2>I can&hellip;</h2>');
+// The "Explain the idea" box (docs/explain-the-idea-design.md) sits between the new sections and "I can", and is not one of them.
+const explainBoxStart = page.indexOf('<section class="explain-idea"');
+const end = explainBoxStart > 0 ? explainBoxStart : page.indexOf('<h2>I can&hellip;</h2>');
 assert.ok(start > 0 && end > start, 'the new sections sit at the end, before "I can..." (so existing question ids do not move)');
 const region = page.slice(page.lastIndexOf('<section', start), page.lastIndexOf('<section', end));
 
