@@ -1,11 +1,6 @@
 // The pages of the University Maths section (/university/) that are not subject pages. Subject pages come from
 // subjects.mjs. Plan: docs/university-maths-plan.md, section 3.
-
-/**
- * A hidden preview until the whole of the first release is in (plan, section 6): not indexed, in no sitemap, and linked
- * from no page outside the section. test/university.spec.ts checks all of it; the links stage changes both together.
- */
-export const PREVIEW_ROBOTS = 'noindex, nofollow';
+// Live and indexed since the links stage: the generated public/sitemap-pages.xml lists every page (test/university.spec.ts).
 
 const TITLE_TAIL = 'University Maths | Maths Courses';
 
@@ -61,7 +56,7 @@ export const UNIVERSITY_PAGES = [
     title: `University Maths Glossary | ${TITLE_TAIL}`,
     description: 'Words with an exact meaning in university maths, in plain English, with an example and a warning where the everyday meaning is different.',
   },
-].map((page) => ({ ...page, robots: PREVIEW_ROBOTS }));
+];
 
 export const subjectPageTitle = (subject) => `${subject.title} | ${TITLE_TAIL}`;
 export const subjectPageDescription = (subject) => `${subject.question} A taste of ${subject.title.toLowerCase()} from a maths degree, with a puzzle, an example and questions to try.`;

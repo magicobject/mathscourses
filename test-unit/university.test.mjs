@@ -8,7 +8,6 @@ import { appOfBuiltPath, appOfSourcePath, ownerOfSpec } from '../scripts/site-ap
 import { SMOKE_SPEC, testScopeFor } from '../scripts/test-scope.mjs';
 import { bandOf, checkSubjects, renderBand, renderFirstTwoYearsDiagram, renderNeedsAndLeadsTo, subjectHref, titleLines, yearsLabel } from '../scripts/university-map.mjs';
 import { BANDS, STATUSES, STRANDS, SUBJECTS } from '../src/book/university/subjects.mjs';
-import { PREVIEW_ROBOTS, UNIVERSITY_PAGES } from '../src/book/university/pages.mjs';
 import { PAGE_SOURCES } from './support/university-pages.mjs';
 
 const vocabulary = { strands: STRANDS, statuses: STATUSES, bands: BANDS };
@@ -101,12 +100,15 @@ test('the section is its own application: a change to it runs only its own specs
   assert.equal(testScopeFor(['src/pages/university/index.html', 'public/css/book.css']).course, 'all', 'with something shared');
 });
 
-test('the section is a hidden preview: every built page says noindex, no sitemap names one, and there are no answer keys', () => {
+test('the section is live: every built page can be indexed and is in the generated sitemap once, and there are no answer keys', () => {
   const built = new URL('../public/university/', import.meta.url);
   const pages = readdirSync(built).filter((file) => file.endsWith('.html'));
   assert.deepEqual(pages.sort(), Object.keys(PAGE_SOURCES).sort());
-  for (const page of pages) assert.ok(readFileSync(new URL(page, built), 'utf8').includes(`<meta name="robots" content="${PREVIEW_ROBOTS}">`), page);
-  for (const page of UNIVERSITY_PAGES) assert.equal(page.robots, PREVIEW_ROBOTS, page.slug);
-  for (const sitemap of ['sitemap.xml', 'sitemap-pages.xml']) assert.doesNotMatch(readFileSync(new URL(`../public/${sitemap}`, import.meta.url), 'utf8'), /\/university\//, sitemap);
+  const sitemap = readFileSync(new URL('../public/sitemap-pages.xml', import.meta.url), 'utf8');
+  for (const page of pages) {
+    assert.doesNotMatch(readFileSync(new URL(page, built), 'utf8'), /name="robots" content="[^"]*noindex/, page);
+    const address = `https://mathscourses.uk/university/${page === 'index.html' ? '' : page}`;
+    assert.equal(sitemap.split(`<loc>${address}</loc>`).length - 1, 1, `${page} is in sitemap-pages.xml once`);
+  }
   assert.equal(existsSync(new URL('key/', built)), false);
 });

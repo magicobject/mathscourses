@@ -8,27 +8,30 @@ import { fileURLToPath } from 'node:url';
 export const repoRoot = fileURLToPath(new URL('..', import.meta.url));
 export const fixturePath = join(repoRoot, 'test-unit', 'fixtures', 'question-ids.json');
 
-// Courses whose pages are plain files in src/pages/courses/<course>/. GCSE keeps its original bare keys.
-const pageCourses = ['gcse', 'a-level', 'a-level-statistics', 'a-level-mechanics', 'further-pure', 'further-statistics'];
+// Courses whose pages are plain files in src/pages/courses/<course>/ (University Maths: src/pages/university/). GCSE keeps its original bare keys.
+const pageCourses = ['gcse', 'a-level', 'a-level-statistics', 'a-level-mechanics', 'further-pure', 'further-statistics', 'university'];
 // KS2 and KS3 keep one page.html per mission/unit folder.
 const folderCourses = { ks2: 'src/book/ks2/missions', ks3: 'src/book/ks3/units' };
 
 /** The key a page has in the fixture. GCSE pages are keyed by bare name (as before), the rest by "course/page". */
 export const fixtureKey = (course, page) => (course === 'gcse' ? page : `${course}/${page}`);
 
+// University Maths has its own folder of pages, outside src/pages/courses/.
+const sourceFolderOf = (course) => (course === 'university' ? join(repoRoot, 'src', 'pages', 'university') : join(repoRoot, 'src', 'pages', 'courses', course));
+
 /** The source file for a fixture key. */
 export function sourceFileForKey(key) {
   const [course, page] = key.includes('/') ? key.split('/') : ['gcse', key];
   return folderCourses[course]
     ? join(repoRoot, folderCourses[course], page, 'page.html')
-    : join(repoRoot, 'src', 'pages', 'courses', course, `${page}.html`);
+    : join(sourceFolderOf(course), `${page}.html`);
 }
 
 /** Every source page that has questions, as fixture keys. */
 export function allQuestionPageKeys() {
   const keys = [];
   for (const course of pageCourses) {
-    const dir = join(repoRoot, 'src', 'pages', 'courses', course);
+    const dir = sourceFolderOf(course);
     for (const file of readdirSync(dir).filter((f) => f.endsWith('.html')).sort()) {
       if (questionTexts(readFileSync(join(dir, file), 'utf8')).length > 0) keys.push(fixtureKey(course, file.replace(/\.html$/, '')));
     }
