@@ -197,6 +197,42 @@ test('/courses/gcse/index.html "Clear my ticks" clears the answers shown on the 
   await expect(page.locator('.q-correct, .q-was-done')).toHaveCount(0);
 });
 
+test(`${GCSE_TOPIC} and another topic open in two tabs keep both their answers, whichever was answered last`, async ({ page, context }) => {
+  const otherTab = await context.newPage();
+  await page.goto(GCSE_TOPIC);
+  await otherTab.goto('/courses/gcse/percentage-change.html');
+  const answered: { tab: Page; id: string }[] = [];
+  for (const at of [0, 1]) {
+    for (const tab of [page, otherTab]) {
+      const question = typedQuestions(tab).filter({ visible: true }).nth(at);
+      await typeRightAnswer(question);
+      answered.push({ tab, id: await idOf(question) });
+    }
+  }
+  const saved = JSON.parse(await savedText(page, 'mc-gcse-v1'));
+  const answeredIds = answered.map(({ id }) => id).sort();
+  expect(Object.keys(saved.done).sort()).toEqual(answeredIds);
+  expect(Object.keys(saved.view).sort()).toEqual(answeredIds);
+  await page.reload();
+  await otherTab.reload();
+  for (const { tab, id } of answered) await expect(questionById(tab, id)).toHaveClass(/q-correct/);
+});
+
+test('/courses/gcse/index.html "Clear my ticks" stays cleared when a topic page left open in another tab is answered next', async ({ page, context }) => {
+  await page.goto(GCSE_TOPIC);
+  await typeRightAnswer(typedQuestions(page).nth(0));
+  const hubTab = await context.newPage();
+  await hubTab.goto('/courses/gcse/index.html');
+  hubTab.once('dialog', (dialog) => dialog.accept());
+  await Promise.all([hubTab.waitForEvent('load'), hubTab.locator('[data-reset-progress]').click()]);
+  await page.bringToFront();
+  const answeredNext = typedQuestions(page).nth(1);
+  await typeRightAnswer(answeredNext);
+  const saved = JSON.parse(await savedText(page, 'mc-gcse-v1'));
+  expect(Object.keys(saved.done)).toEqual([await idOf(answeredNext)]);
+  expect(Object.keys(saved.view)).toEqual([await idOf(answeredNext)]);
+});
+
 test(`${GCSE_TOPIC} opens cleanly on a save from before answers were kept, on a damaged one, and on a record of another question`, async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));

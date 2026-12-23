@@ -34,14 +34,17 @@ const NUDGES = [
 
 // ---------- saved progress ----------
 
+const emptyStore = () => ({ done: {}, ticks: {}, days: [], rq: {}, diag: [], marks: {}, view: {} });
+
+/** The progress saved on this device, or null when it cannot be read. */
 function load() {
   try {
     const raw = window.localStorage.getItem(STORE_KEY);
     const data = raw ? JSON.parse(raw) : null;
     const plain = (o) => (o && typeof o === 'object' && !Array.isArray(o) ? o : {});
     if (data && typeof data === 'object') return { done: plain(data.done), ticks: plain(data.ticks), days: Array.isArray(data.days) ? data.days : [], rq: sanitize(data.rq), diag: Array.isArray(data.diag) ? data.diag.filter((r) => r && Number.isFinite(r.score) && Number.isFinite(r.total) && r.total > 0).slice(-20) : [], marks: cleanMarks(data.marks), view: cleanViews(data.view) };
-  } catch { /* storage unavailable: carry on without saving */ }
-  return { done: {}, ticks: {}, days: [], rq: {}, diag: [], marks: {}, view: {} };
+    return emptyStore();
+  } catch { return null; /* storage unavailable or damaged */ }
 }
 
 // Marks you gave yourself on mark schemes: { questionId: [earned, available] }. Plain numbers only.
@@ -54,10 +57,17 @@ function cleanMarks(raw) {
   return out;
 }
 
-let store = load();
+let store = load() ?? emptyStore();
+let isSaving = true; // false once the browser refuses a save: progress is then kept for this visit only
 
-function save() {
-  try { window.localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch { /* ignore */ }
+/**
+ * Change the saved progress. It is read again first, so only this change is made to it: another tab may have saved an answer,
+ * or cleared everything, since this page opened.
+ */
+function saveChange(applyTo) {
+  if (isSaving) store = load() ?? store;
+  applyTo(store);
+  try { window.localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch { isSaving = false; }
 }
 
 // The pages that show each question as it was left (book-answer-state.mjs): the ones whose questions are always the same, in
@@ -151,18 +161,11 @@ function today() {
 }
 
 function markDone(qid, clean = false) {
-  let changed = false;
-  store.rq[qid] = review(store.rq[qid], clean, today());
-  changed = true;
-  if (!store.done[qid]) {
-    store.done[qid] = 1;
-    changed = true;
-  }
-  if (!store.days.includes(today())) {
-    store.days.push(today());
-    changed = true;
-  }
-  if (changed) save();
+  saveChange((progress) => {
+    progress.rq[qid] = review(progress.rq[qid], clean, today());
+    progress.done[qid] = 1;
+    if (!progress.days.includes(today())) progress.days.push(today());
+  });
   updateProgress();
 }
 
@@ -372,9 +375,10 @@ export function enhanceQuestion(q, index, { keepsAnswers = false } = {}) {
     if (!keepsAnswers) return;
     answerView = { ...answerView, ...changes };
     const record = packView(answerView, fingerprint);
-    if (record) store.view[qid] = record;
-    else delete store.view[qid];
-    save();
+    saveChange((progress) => {
+      if (record) progress.view[qid] = record;
+      else delete progress.view[qid];
+    });
   }
 
   const help = el('div', { class: 'q-help' });
@@ -471,8 +475,7 @@ export function enhanceQuestion(q, index, { keepsAnswers = false } = {}) {
     };
     const update = () => {
       const n = showTotal();
-      store.marks[qid] = [n, items.length];
-      save();
+      saveChange((progress) => { progress.marks[qid] = [n, items.length]; });
       remember({ tickedMarks: boxes.flatMap((box, i) => (box.checked ? [i] : [])) });
       if (n === items.length && !solved) {
         showAsSolved();
@@ -834,8 +837,7 @@ function offerFreshStart() {
   const button = el('button', { type: 'button', class: 'fast-toggle', text: 'Start this page again' });
   button.addEventListener('click', () => {
     if (!window.confirm('Clear the answers, clues and mark ticks shown on this page? The questions you have finished still count.')) return;
-    for (const qid of questionIds) delete store.view[qid];
-    save();
+    saveChange((progress) => { for (const qid of questionIds) delete progress.view[qid]; });
     window.location.reload();
   });
   line.after(el('p', { class: 'fresh-start' }, button));
@@ -915,8 +917,7 @@ function enhanceChecklists() {
       box.checked = Boolean(saved[i]);
       box.addEventListener('change', () => {
         const state = [...list.querySelectorAll('input[type="checkbox"]')].map((b) => b.checked);
-        store.ticks[id] = state;
-        save();
+        saveChange((progress) => { progress.ticks[id] = state; });
       });
     });
   }
@@ -1754,9 +1755,9 @@ function startDiagnostic() {
       if (!ok) wrong.push({ topic: d.dataset.topic, title: d.dataset.title, layer: Number(d.dataset.layer) });
     });
     const score = items.length - wrong.length;
-    store.diag.push({ date: today(), score, total: items.length, wrong: wrong.map((w) => w.topic) });
-    store.diag = store.diag.slice(-20);
-    save();
+    saveChange((progress) => {
+      progress.diag = [...progress.diag, { date: today(), score, total: items.length, wrong: wrong.map((w) => w.topic) }].slice(-20);
+    });
     try { window.sessionStorage.removeItem(DRAFT_KEY); } catch { /* ignore */ }
     results.replaceChildren();
     results.append(el('h2', { text: score === items.length ? 'Your foundations look secure' : 'Where to start' }));
@@ -2095,8 +2096,7 @@ function start() {
   updateProgress();
   document.querySelector('[data-reset-progress]')?.addEventListener('click', () => {
     if (window.confirm('Clear all your saved ticks and answers on this device?')) {
-      store = { done: {}, ticks: {}, days: [], rq: {}, diag: [], marks: {}, view: {} };
-      save();
+      saveChange((progress) => Object.assign(progress, emptyStore()));
       try { window.localStorage.removeItem(READ_KEY); } catch { /* storage may be unavailable */ }
       window.location.reload();
     }
