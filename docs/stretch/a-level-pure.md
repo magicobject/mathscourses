@@ -1,5 +1,7 @@
 # A-level Pure: where to push the maths further
 
+Status (23 Dec 2026): built as the "Push it!" sections on the topic and mixed-practice pages. Where a page and this list differ, the page is right.
+
 Reviewed 23 Dec 2026: all 48 topic pages, the 8 mixed-problem pages, the proofs index and the "I want to know more" panels (`src/book/alevel/extensions.mjs`). The proposals below follow [README.md](README.md).
 
 ## Summary
