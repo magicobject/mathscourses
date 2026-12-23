@@ -241,7 +241,7 @@ number('Find the top-left entry of {M^4}', (() => { const U = [[1, 1, 0], [1, -1
 number('Find {det(M^5)}', (() => { const eigenvalues = [1, 2, -1]; return eigenvalues.reduce((product, lambda) => product * lambda ** 5, 1); })(), { 32: 2 ** 5, '-10': -2 * 5 });
 // lesson 5
 number('Find the larger eigenvalue of {M^-1}', Math.max(...[4, -2].map((lambda) => 1 / lambda)), { 4: 4, '-1/2': 1 / -2 });
-grid('Find {R=U (sqrt D) U^-1}', (() => { const U = [[2, 1], [3, 2]]; const root = mulMM(mulMM(U, diagonal(2, 4)), inverse(U)); assert.ok(sameMatrix(inverse(U), [[2, -1], [-3, 2]])); const M = mulMM(mulMM(U, diagonal(4, 16)), inverse(U)); assert.ok(sameMatrix(mulMM(root, root), M)); return root; })(), { '2, 0 | 0, 4': diagonal(2, 4), '4, 4 | 6, 8': mulMM([[2, 1], [3, 2]], diagonal(2, 4)) });
+grid('Find {R=U (sqrt(D)) U^-1}', (() => { const U = [[2, 1], [3, 2]]; const root = mulMM(mulMM(U, diagonal(2, 4)), inverse(U)); assert.ok(sameMatrix(inverse(U), [[2, -1], [-3, 2]])); const M = mulMM(mulMM(U, diagonal(4, 16)), inverse(U)); assert.ok(sameMatrix(mulMM(root, root), M)); return root; })(), { '2, 0 | 0, 4': diagonal(2, 4), '4, 4 | 6, 8': mulMM([[2, 1], [3, 2]], diagonal(2, 4)) });
 number('Then {M^3=cM-20I}', (() => { const { constant, linear } = reduceByCayleyHamilton(5, 4, 3); assert.equal(constant, -20); return linear; })(), { 25: 5 * 5 });
 number('Divide it by its length', 5 / Math.hypot(5, 12), { 5: 5, '5/17': 5 / (5 + 12) });
 number('M^-1=cM+dI}. Find {c}', (() => {

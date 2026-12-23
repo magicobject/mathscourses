@@ -28,7 +28,7 @@ const WORDS = new Set(['sin', 'cos', 'tan', 'sec', 'cosec', 'cot', 'arcsin', 'ar
 const GREEK = {
   pi: 'π', theta: 'θ', alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', Delta: 'Δ',
   lambda: 'λ', mu: 'μ', sigma: 'σ', phi: 'φ', omega: 'ω', epsilon: 'ε', rho: 'ρ', tau: 'τ',
-  chi: '\u03c7', nu: '\u03bd', // chi-squared and degrees of freedom (Further Statistics)
+  Omega: '\u03a9', chi: '\u03c7', nu: '\u03bd', // chi-squared and degrees of freedom (Further Statistics)
 };
 const FUNCS = new Set(['frac', 'sqrt', 'root', 'abs', 'vec', 'hat', 'int', 'sum', 'lim', 'col', 'nCr', 'mat', 'dmat', 'bar']);
 const MAX_MATRIX_SIDE = 4;
@@ -82,6 +82,10 @@ function tokenise(src) {
     if (word) {
       const w = word[0];
       if (FUNCS.has(w) && src[i + w.length] === '(') { out.push({ t: 'func', v: w }); i += w.length; continue; }
+      if (w === 'sqrt') fail(src, 'write sqrt(x), with brackets');
+      // One letter stuck to a name: "2kpi" is 2k then pi, "dtheta" is d theta, "csum(" is c then the sum sign.
+      const stuck = /^([a-z])(pi|theta)$/.exec(w) ?? (src[i + w.length] === '(' ? /^([a-z])(sum|nCr)$/.exec(w) : null);
+      if (stuck) { out.push({ t: 'var', v: stuck[1] }); i += 1; continue; }
       if (SYMS[w]) { out.push({ t: 'named', name: w }); i += w.length; continue; }
       if (w === 'partial') { out.push({ t: 'partial' }); i += w.length; continue; }
       if (w === 'infinity') { out.push({ t: 'sym', v: '∞' }); i += w.length; continue; }

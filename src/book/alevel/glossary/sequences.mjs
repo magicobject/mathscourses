@@ -325,7 +325,7 @@ export const TERMS = [
       'In 7, 11, 15 the middle term is the mean of the other two. So if {m:x}, {m:2x + 1} and {m:5x - 4} are in this order in an arithmetic sequence, then {m:2x + 1 = frac(x + 5x - 4, 2)}.',
     ],
     watch: 'Do not forget to halve. The middle term is half of the sum of its neighbours, not the whole sum.',
-    flip: 'To find three terms of an arithmetic sequence from the middle one, use the middle term and the common difference: it is {m:middle - d}, {m:middle}, {m:middle + d}.',
+    flip: 'To find three terms of an arithmetic sequence from the middle one, use the middle term and the common difference: it is {m:"middle" - d}, {m:"middle"}, {m:"middle" + d}.',
     see: ['arithmetic-sequence', 'common-difference'],
   },
   {
