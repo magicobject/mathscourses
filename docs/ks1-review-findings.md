@@ -168,3 +168,32 @@ All eight lost their template "On this page" lines ("Pip says hello. Think how t
 - Confusing: "Swap the parts" with no way named; "?" in two questions and one line, which the voice reads badly.
 - Done: "Press Move one to part 2 three times."; "What add 6 makes 15?" in words.
 - Left: "Take away in any order" as above.
+
+## Batch 5 (the last 8 Year 2 missions)
+
+This finishes the review: all 37 live missions have been through it.
+
+### Claims marked "No" that are true when the numbers match (fixes the "Left" notes in batch 4)
+- Wrong: "Take away in any order. It is the same." (y2-facts-20, y2-order-inverse) and "Divide in any order is the same." (y2-md-facts).
+- Done: each names its numbers ("9 take away 5 is 5 take away 9."), so "No not once" is exactly right, with a message for each other answer and examples about those numbers.
+
+### y2-patterns (Find the pattern)
+- Wrong: "Every number in the 5s pattern has last digit 5" was marked "No not once", though one of its own examples fits.
+- Done: "A number in the 5s pattern has last digit 5", marked "Some of the time".
+
+### y2-place-value-problems (Tens and ones problems)
+- Confusing: tool steps without button names; a question ending in "?" as a number.
+- Done: buttons named; "28, 38, 48. What comes next?"
+
+### y2-sub-ones-tens and y2-sub-two-digit (Take away)
+- Confusing: "Show 36" when the tool already shows it.
+- Done: "You start with 36", presses counted out; the swap claim says what the swap is for and has a clue.
+
+### y2-tens-ones (Tens and ones)
+- Confusing: "Add tens. Add ones." and "Hop on in 10s." named no button.
+- Done: buttons named, each instruction before its tool.
+
+### y2-times-10, y2-times-2 and y2-times-5 (Times tables)
+- Confusing: questions ending "= ?"; one clue asked for a button that is not on that step.
+- Done: "What is 6 × 10?"; buttons named; the clue now says "Count in 2s."
+- Left: none.
