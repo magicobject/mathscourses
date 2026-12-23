@@ -29,6 +29,8 @@ const isFmech = (f) => /^(src\/book\/fmech\/|src\/pages\/courses\/further-mechan
 const isBeyond = (f) => /^(src\/book\/beyond\/|src\/pages\/courses\/beyond\/|scripts\/build-beyond\.mjs$|scripts\/beyond-[a-z-]+\.mjs$|public\/css\/book-beyond\.css$|public\/js\/beyond-[a-z-]+\.mjs$|test\/beyond-|test\/support\/beyond-|test-unit\/beyond|test-unit\/support\/beyond-)/.test(f);
 // Big Ideas (src/pages/big-ideas/, tests prefixed big-ideas): its own application, tested with the smoke set only.
 const isBigIdeas = (f) => /^(src\/pages\/big-ideas\/|scripts\/build-big-ideas[a-z-]*\.mjs$|test\/big-ideas|test\/support\/big-ideas-|test-unit\/big-ideas|public\/js\/big-ideas-|public\/css\/big-ideas\.css$)/.test(f);
+// University Maths (src/pages/university/, every file and test prefixed university): its own application. docs/university-maths-plan.md.
+const isUniversity = (f) => /^(src\/book\/university\/|src\/pages\/university\/|scripts\/build-university\.mjs$|scripts\/university-[a-z-]+\.mjs$|public\/css\/book-university\.css$|test\/university[-.]|test\/support\/university-|test-unit\/university[-.]|test-unit\/support\/university-)/.test(f);
 // The Mechanics figure library and stylesheet are also used by Further Mechanics, so a change to either is shared.
 const isSharedWithFmech = (f) => f === 'src/book/mech/figure-lib.mjs' || f === 'public/css/book-mech.css';
 const isMech = (f) => !isSharedWithFmech(f) && /^(src\/book\/mech\/|src\/pages\/courses\/a-level-mechanics\/|scripts\/build-mech\.mjs$|public\/css\/book-mech\.css$|test\/mech-|test\/support\/mech-|test-unit\/mech)/.test(f);
@@ -149,7 +151,7 @@ export function topicScopeFor(changedFiles, { exists = existsSync, specs = readO
 /**
  * @param {string[]} changedFiles paths relative to the repo root
  * @param {{ otherSpecs?: { name: string, text: string }[] }} [options] the specs outside SITE_SPECS (read from test/ when left out)
- * @returns {{ course: 'docs' | 'ks1' | 'ks2' | 'ks3' | 'alevel' | 'further' | 'stats' | 'gcse' | 'starters' | 'mech' | 'fstats' | 'fmech' | 'beyond' | 'bigideas' | 'site' | 'all', unitTests: string, playwrightFilters: string[] | 'all' | 'none' }}
+ * @returns {{ course: 'docs' | 'ks1' | 'ks2' | 'ks3' | 'alevel' | 'further' | 'stats' | 'gcse' | 'starters' | 'mech' | 'fstats' | 'fmech' | 'beyond' | 'bigideas' | 'university' | 'site' | 'all', unitTests: string, playwrightFilters: string[] | 'all' | 'none' }}
  */
 export function testScopeFor(changedFiles, { otherSpecs = readOtherSpecs() } = {}) {
   const files = changedFiles.map((f) => f.trim().replace(/\\/g, '/')).filter(Boolean);
@@ -175,6 +177,9 @@ export function testScopeFor(changedFiles, { otherSpecs = readOtherSpecs() } = {
   }
   if (code.length && code.every(isBigIdeas)) {
     return { course: 'bigideas', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/big-ideas', SMOKE_SPEC] };
+  }
+  if (code.length && code.every(isUniversity)) {
+    return { course: 'university', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/university', SMOKE_SPEC] };
   }
   if (code.length && code.every(isMech)) {
     return { course: 'mech', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/mech-', SMOKE_SPEC] };
