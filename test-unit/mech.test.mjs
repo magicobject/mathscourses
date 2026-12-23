@@ -13,6 +13,7 @@ import { TOPICS as ALEVEL_TOPICS } from '../src/book/alevel/topics.mjs';
 import { buildGraph, renderPrereqs } from '../scripts/book-lib.mjs';
 import { validateTopics, checkEveryPageHasATopic, checkEveryExtrasFileHasATopic, makeExternalResolver } from '../scripts/topic-book-lib.mjs';
 import { MECH_EXTERNAL_BOOKS } from '../src/book/mech/external-books.mjs';
+import { servedPath } from '../scripts/served-path.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const MECH = { label: 'mech', topicsPath: 'src/book/mech/topics.mjs' };
@@ -88,7 +89,7 @@ test('the book is linked from the Courses page, the home page and the A-level Pu
     assert.equal(html.split(`href="${href}"`).length - 1, 1, `${file} links to the Mechanics home page exactly once`);
   }
   const sitemap = readFileSync(join(root, 'public/sitemap.xml'), 'utf8');
-  for (const loc of ['courses/a-level-mechanics/', 'courses/a-level-mechanics/glossary.html']) assert.ok(sitemap.includes(`<loc>https://mathscourses.uk/${loc}</loc>`), `the sitemap lists ${loc}`);
+  for (const loc of ['courses/a-level-mechanics/', 'courses/a-level-mechanics/glossary.html']) assert.ok(sitemap.includes(`<loc>https://mathscourses.uk/${servedPath(loc)}</loc>`), `the sitemap lists ${loc}`);
   assert.match(readFileSync(join(root, 'src/pages/courses/a-level-mechanics/index.html'), 'utf8'), /href="glossary\.html"/, 'the home page links to the glossary');
   assert.doesNotMatch(sitemap, /a-level-mechanics\/[^<]*(key|audio-review)/, 'no teacher answer key in the sitemap');
   assert.equal(readFileSync(join(root, 'src/pages.config.mjs'), 'utf8').includes('a-level-mechanics'), false, 'the page list for the feedback form still does not know the book (its pages have no feedback form)');

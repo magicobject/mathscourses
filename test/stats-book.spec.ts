@@ -38,10 +38,10 @@ test.describe('the Statistics book is public: linked from the home, Courses and 
     await expect(page).toHaveURL(/\/courses\/a-level-statistics\/$/);
     const sitemap = readFileSync(join(PUBLIC, 'sitemap.xml'), 'utf8');
     expect(sitemap).toContain('<loc>https://mathscourses.uk/courses/a-level-statistics/</loc>');
-    expect(sitemap).toContain('<loc>https://mathscourses.uk/courses/a-level-statistics/data-set.html</loc>');
+    expect(sitemap).toContain('<loc>https://mathscourses.uk/courses/a-level-statistics/data-set</loc>');
     const listed = [...sitemap.matchAll(/<loc>([^<]*a-level-statistics[^<]*)<\/loc>/g)].map((found) => found[1]);
     expect(listed, 'only the hub pages, like the other books: no topic page and no answer key').toEqual([
-      'https://mathscourses.uk/courses/a-level-statistics/', 'https://mathscourses.uk/courses/a-level-statistics/data-set.html',
+      'https://mathscourses.uk/courses/a-level-statistics/', 'https://mathscourses.uk/courses/a-level-statistics/data-set',
     ]);
     expect(readFileSync(join(PUBLIC, 'robots.txt'), 'utf8'), 'robots.txt does not block the book').not.toMatch(/Disallow:\s*\/courses/i);
   });

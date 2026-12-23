@@ -7,6 +7,7 @@ import { randomBytes } from 'node:crypto';
 import { join } from 'node:path';
 import { feedbackCourseFor, renderFeedback } from './feedback-pages.mjs';
 import { SITE_ORIGIN } from '../site.config.mjs';
+import { servedPath } from './served-path.mjs';
 import { BUILT_DIR_NAME } from './module-tokens.mjs';
 
 // Links that already point somewhere absolute are left alone; site-relative
@@ -86,7 +87,7 @@ export function renderShell({ shell, nav, merged, content, isBook, searchBox = '
   let extraHead = '';
   if (merged.robots) extraHead += `<meta name="robots" content="${merged.robots}">\n`;
   if (merged.canonical !== false) {
-    const canonicalPath = merged.canonicalPath ?? `${merged.slug}.html`;
+    const canonicalPath = servedPath(merged.canonicalPath ?? `${merged.slug}.html`);
     extraHead += `<link rel="canonical" href="${SITE_ORIGIN}/${canonicalPath}">\n`;
     extraHead += linkPreviewTags({ title: merged.title, description: merged.description, url: `${SITE_ORIGIN}/${canonicalPath}` });
   }

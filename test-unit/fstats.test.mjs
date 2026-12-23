@@ -116,7 +116,7 @@ test('since the links stage (plan batch 12) the book is linked once from the hom
   }
   const sitemap = readFileSync(join(root, 'public/sitemap.xml'), 'utf8');
   for (const page of [...FSTATS_PAGES.map((p) => p.slug.replace('courses/further-statistics/', '')), ...TOPICS.map((t) => t.id)]) {
-    const path = page === 'index' ? '' : `${page}.html`;
+    const path = page === 'index' ? '' : page;
     assert.ok(sitemap.includes(`<loc>https://mathscourses.uk/courses/further-statistics/${path}</loc>`), `${page} is in the sitemap`);
   }
   assert.equal(readFileSync(join(root, 'src/pages.config.mjs'), 'utf8').includes('further-statistics'), false, 'not in the feedback form\'s page list');

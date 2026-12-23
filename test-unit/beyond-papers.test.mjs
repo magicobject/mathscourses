@@ -14,6 +14,7 @@ import {
 } from '../scripts/beyond-papers.mjs';
 import { bestQuestionsScore, cleanAttempt } from '../public/js/beyond-paper.mjs';
 import { ROOT, paperSource } from './support/beyond-papers.mjs';
+import { servedPath } from '../scripts/served-path.mjs';
 
 const TOPIC_SOURCE = join(ROOT, 'src', 'pages', 'courses', 'beyond');
 const PAPER_SOURCE = join(TOPIC_SOURCE, 'papers');
@@ -314,7 +315,7 @@ test('built papers: indexed, with the notice near the top of every page and the 
   for (const paper of PAPERS) {
     const html = readFileSync(join(BUILT, 'papers', `${paper.id}.html`), 'utf8');
     assert.doesNotMatch(html, /<meta name="robots"/, `${paper.id} is indexable`);
-    assert.ok(sitemap.includes(`https://mathscourses.uk/courses/beyond/papers/${paper.id}.html`), `${paper.id} is in the sitemap`);
+    assert.ok(sitemap.includes(`<loc>https://mathscourses.uk/courses/beyond/papers/${paper.id}</loc>`), `${paper.id} is in the sitemap`);
     assert.doesNotMatch(html.match(/<title>([^<]*)<\/title>/)[1], NAMED);
     assert.match(html, /These are made-up sample questions/);
     assert.equal(html.includes('js/built/beyond-paper.mjs'), paper.kind === 'open', `${paper.id}: the exam-conditions script loads on open papers only`);

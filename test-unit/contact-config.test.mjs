@@ -194,8 +194,8 @@ test('C5: a <noscript> says what else to do when JavaScript is off', () => {
 
 test('C5: the page is kept out of search results until its own gate is open, and nothing links to it before then', () => {
   assert.equal(/<meta name="robots" content="noindex, nofollow">/.test(contactHtml), !CONTACT_SENDING_APPROVED);
-  assert.equal(read('public/sitemap.xml').includes('<loc>https://mathscourses.uk/contact.html</loc>'), CONTACT_SENDING_APPROVED, 'in the sitemap exactly when the gate is open');
-  assert.match(contactHtml, /<link rel="canonical" href="https:\/\/mathscourses\.uk\/contact\.html">/);
+  assert.equal(read('public/sitemap.xml').includes('<loc>https://mathscourses.uk/contact</loc>'), CONTACT_SENDING_APPROVED, 'in the sitemap exactly when the gate is open');
+  assert.match(contactHtml, /<link rel="canonical" href="https:\/\/mathscourses\.uk\/contact">/);
 });
 
 test('C6: the page script sends only to the two contact routes, stores nothing, and has no outside address', () => {

@@ -5,6 +5,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
 import { KS2_PRAISE } from '../public/js/book-praise.mjs';
+import { servedPath } from '../scripts/served-path.mjs';
 
 const ROOT = join(__dirname, '..');
 const MISSIONS = join(ROOT, 'src/book/ks2/missions');
@@ -53,7 +54,7 @@ for (const path of PAGES) {
 test('the parents and teachers pages are public: in the sitemap, indexable, linked from the hub', async ({ page }) => {
   const sitemap = readFileSync(join(ROOT, 'public/sitemap.xml'), 'utf8');
   for (const path of ADULT_PAGES) {
-    expect(sitemap, path).toContain(`<loc>https://mathscourses.uk${path}</loc>`);
+    expect(sitemap, path).toContain(`<loc>https://mathscourses.uk${servedPath(path)}</loc>`);
     await page.goto('/courses/ks2/');
     await expect(page.locator(`a[href="${path.split('/').pop()}"]`).first()).toBeVisible();
     await page.goto(path);
