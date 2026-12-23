@@ -24,6 +24,9 @@ This section replaces the older priority order below where they differ. The sect
 7. Fix the Listen voice reading "a prime" as "eigh prime" and grouped thousands digit by digit.
 8. Keep the other defaults (xy and πr² with no times sign, standard form times signs, C and c, 0.1 drawing tolerance, two-question Flip sections, revision repeats). Add a sine, cosine and tangent memory aid to the finding-sides page.
 
+### Pushing the maths further (decision, 23 Dec 2026)
+Lists of stretch questions for every course (reverse, clever choice, find every case, break the claim and so on), with answers checked by a second agent, are in [stretch/](stretch/README.md). Nothing is built. Start from each file's "Start here" list.
+
 ### Added 23 Dec 2026 (from the review of how the site is built)
 
 - **Turn the maths on its head (owner, 23 Dec 2026):** add questions that run an idea backwards, course by course, as `course-lessons.md` section 2 describes. Do it inside the clarity batches; new questions go at the end of a set so saved progress does not move.
@@ -197,7 +200,7 @@ The independent review found that fractions.html checked students on the same nu
 
 ## Idea: show where the maths is used, in every course (owner, 15 Dec 2026)
 
-Not started. The owner's suggestion, from thinking about how to engage students who are disaffected with maths: enjoying maths is half the battle, and a student who can see where an idea is used has a reason to learn it. Be purposeful about pointing out where the maths is used, in every course.
+Not started. Now part of the wider plan in [maths-everywhere-plan.md](maths-everywhere-plan.md) (23 Dec 2026). The owner's suggestion, from thinking about how to engage students who are disaffected with maths: enjoying maths is half the battle, and a student who can see where an idea is used has a reason to learn it. Be purposeful about pointing out where the maths is used, in every course.
 
 - **Where it goes:** a short "Where you will see this" line near the top of each topic page (not hidden in the optional "I want to know more" panel, because the students who most need it will not open that), so the reason arrives before the method. The "I want to know more" panel keeps the longer version.
 - **Rules:** one honest, specific use per topic (a real thing, named, that the idea does in it), not a vague "used in engineering". No invented facts: each use must be checkable, and the maths-accuracy gate applies to the wording. Prefer uses a teenager meets: games, sport, phones and music, money, maps, medicine, building, the natural world. For A level and beyond, the A-level Mechanics book is the natural showcase, because mechanics is where the pure maths gets used (forces, motion, projectiles); its skeleton exists (`docs/alevel-mechanics-plan.md`), so its topics can lead with a real situation before the equations.
