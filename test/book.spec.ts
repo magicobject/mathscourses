@@ -1013,6 +1013,9 @@ test.describe('the Courses page', () => {
     const beyond = page.locator('.card', { hasText: 'Beyond A-level' });
     await expect(beyond.getByRole('link')).toHaveCount(1);
     await expect(beyond.getByRole('link', { name: /Open the Beyond A-level topics/ })).toHaveAttribute('href', 'beyond/');
+    const university = page.locator('.card', { hasText: 'University Maths' });
+    await expect(university.getByRole('link')).toHaveCount(1);
+    await expect(university.getByRole('link', { name: /See what a maths degree is like/ })).toHaveAttribute('href', '../university/');
     await page.getByRole('link', { name: /Open the GCSE Maths Course/ }).click();
     await expect(page).toHaveURL(/\/courses\/gcse\/$/);
     const response = await page.goto('/this-page-does-not-exist.html');

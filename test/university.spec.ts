@@ -9,11 +9,11 @@ const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 
 for (const universityPage of UNIVERSITY_PAGES) {
   test.describe(universityPage.path, () => {
-    test(`${universityPage.path} has its own title and one heading, and is hidden from search engines`, async ({ page }) => {
+    test(`${universityPage.path} has its own title and one heading, and can be indexed`, async ({ page }) => {
       await page.goto(universityPage.path);
       await expect(page).toHaveTitle(new RegExp(universityPage.titleContains));
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(universityPage.heading);
-      await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
+      await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
     });
 
     test(`${universityPage.path} has no axe violations in light and dark with everything open, and fits 320px`, async ({ page }) => {
@@ -50,9 +50,19 @@ for (const universityPage of UNIVERSITY_PAGES) {
 }
 
 test.describe('the section as a whole', () => {
-  test('is a hidden preview: no main page of the site links to it', { tag: '@site-links' }, async ({ request }) => {
-    for (const { path } of [...ALL_PAGES, { path: '/courses/beyond/' }]) {
-      expect(await (await request.get(path)).text(), path).not.toMatch(/href="[^"]*university\//);
+  test('is linked once each from the Courses page, the home page and the Beyond A-level home page, and from no other main page or menu', { tag: '@site-links' }, async ({ page }) => {
+    const toSection = 'a[href*="university/"]';
+    const linking = ['/courses/', '/index.html', '/courses/beyond/'];
+    for (const path of linking) {
+      await page.goto(path);
+      await expect(page.locator(toSection), `${path} links to University Maths once`).toHaveCount(1);
+      await expect(page.locator('header a[href*="university"], footer a[href*="university"]'), path).toHaveCount(0);
+      await page.locator(toSection).click();
+      await expect(page, `${path} leads to the section`).toHaveURL(/\/university\/$/);
+    }
+    for (const { path } of ALL_PAGES.filter((candidate) => !linking.includes(candidate.path))) {
+      await page.goto(path);
+      await expect(page.locator(toSection), `${path} links to University Maths`).toHaveCount(0);
     }
   });
 

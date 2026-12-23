@@ -14,7 +14,7 @@ Owner decision, 23 Dec 2026: success is **"a section someone reads then decides 
 
 ## The files to add
 
-The subject is already in `src/book/university/subjects.mjs`, with its id, years, needs and map paragraph. To write the page for a subject with the id `groups`, add these files and change no others:
+The subject is already in `src/book/university/subjects.mjs`, with its id, years, needs and map paragraph. To write the page for a subject with the id `groups`, add these files (and freeze the new page's question ids, step 3 below) and change no others:
 
 | File | What it holds | Needed? |
 |---|---|---|
@@ -79,5 +79,5 @@ Inside them:
 
 1. `npm run build`, then read the page on a phone-sized screen, in light and dark.
 2. Run the unit tests, then `npm run test:changed`. A change to these files runs only this section's browser tests and the smoke set.
-3. The section is a hidden preview until the first release is complete: every page is `noindex`, in no sitemap and linked from nowhere else (`PREVIEW_ROBOTS` in `src/book/university/pages.mjs`). Leave that alone.
+3. The section is live: a new page is indexed and goes into `public/sitemap-pages.xml` by itself. For a new page, run `node scripts/freeze-question-ids.mjs` once and commit `test-unit/fixtures/question-ids.json`; after that, new questions go at the end of the page, so that saved progress stays on the right question.
 4. Someone who did not write the page checks every definition, answer, clue and historical date.

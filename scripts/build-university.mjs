@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { BANDS, STATUSES, STRANDS, SUBJECTS } from '../src/book/university/subjects.mjs';
 import { GLOSSARY, GLOSSARY_STRANDS } from '../src/book/university/glossary.mjs';
-import { PREVIEW_ROBOTS, UNIVERSITY_PAGES, subjectPageDescription, subjectPageTitle } from '../src/book/university/pages.mjs';
+import { UNIVERSITY_PAGES, subjectPageDescription, subjectPageTitle } from '../src/book/university/pages.mjs';
 import { buildTopicBook } from './build-topic-book.mjs';
 import { bandOf, checkSubjects, renderAreaOptions, renderBand, renderFirstTwoYearsDiagram, renderFirstYearList, renderNeedsAndLeadsTo, renderWhen } from './university-map.mjs';
 
@@ -40,7 +40,6 @@ await buildTopicBook({
   hubPages: UNIVERSITY_PAGES,
   topicTitle: subjectPageTitle,
   topicDescription: subjectPageDescription,
-  topicRobots: PREVIEW_ROBOTS,
   courseName: 'University Maths',
   extraCss: ['css/book.css', 'css/book-alevel.css', 'css/book-university.css'],
   externalBooks: {},

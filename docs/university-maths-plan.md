@@ -2,7 +2,7 @@
 
 **The success test (owner decision, 23 Dec 2026): "a section someone reads then decides to study university maths".** Every page is judged by it. The main reader is a sixth former who has not decided. The section shows what is exciting, lets the reader feel it, and is honest about what is hard, so that it also helps someone judge whether maths suits them. It never oversells.
 
-**Status.** Being built as a hidden preview: not indexed, in no sitemap, and linked from nowhere else on the site. Decided (23 Dec 2026): the first release includes the year-1 subject pages, a glossary, "Why study maths?" and "After the degree". The skeleton is in, with one complete subject page (Foundations and proof). How to add a subject: [university-maths-authoring.md](university-maths-authoring.md).
+**Status.** Live (links stage, 23 Dec 2026): indexed, listed in the generated `public/sitemap-pages.xml`, and linked once each from the Courses page, the home page and the Beyond A-level home page. Decided (23 Dec 2026): the first release includes the year-1 subject pages, a glossary, "Why study maths?" and "After the degree". The skeleton is in, with one complete subject page (Foundations and proof). How to add a subject: [university-maths-authoring.md](university-maths-authoring.md).
 
 Relates to [university-bridge-plan.md](university-bridge-plan.md) (a proof-based bridge book, never built). This plan keeps that book as a later, optional stage.
 
