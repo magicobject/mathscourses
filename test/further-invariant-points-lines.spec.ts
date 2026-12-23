@@ -243,7 +243,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     test.setTimeout(150_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       const q = page.locator(IMAGE_GRID).first();
       await fillAndCheck(q, [['11'], ['10']]);
       expect(await violations(page), `${scheme}: wrong grid answer`).toEqual([]);

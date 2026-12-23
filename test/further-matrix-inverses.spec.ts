@@ -264,7 +264,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     test.setTimeout(150_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       const q = page.locator(FRACTION_GRID).first();
       await fillAndCheck(q, [['2', '-1'], ['-4', '3']]);
       expect(await violations(page), `${scheme}: wrong grid answer`).toEqual([]);
@@ -278,7 +278,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     test.setTimeout(150_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       const q = page.locator(THREE_BY_THREE).first();
       await fillAndCheck(q, [['1', '0', '0'], ['-3', '1', '0'], ['-10', '3', '-1']]);
       expect(await violations(page), `${scheme}: wrong 3 by 3 answer`).toEqual([]);

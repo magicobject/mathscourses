@@ -254,7 +254,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     test.setTimeout(240_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       const q = page.locator(COLUMN_OF_THREE).first();
       await fillAndCheck(q, [['4'], ['-3'], ['0']]);
       expect(await violations(page), `${scheme}: wrong column answer`).toEqual([]);
