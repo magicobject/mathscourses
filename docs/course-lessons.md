@@ -41,6 +41,15 @@ Read the page as a capable student meeting the topic for the first time who has 
 - **Wording:** plain, short sentences. "just", "simply", "easy", "obviously" and "clearly" are banned. Say numerator and denominator, never top and bottom (A-level and Further). Units in full where they are read aloud.
 - **Layout:** every formula fits a 320px screen (split a long sum into steps; the math-fit specs check this); no page scrolls sideways at 320px.
 
+### Turn the maths on its head (owner, 23 Dec 2026)
+
+Wherever possible, a topic asks some questions that run the idea backwards: the student is given what is normally the answer and asked for what is normally given. The example to copy is in Big Ideas (`three-ways-one-number`): after working out what 101 is worth in binary, octal and hex, "Now turn it round: in which number base is 101 worth 170 in ordinary base 10?"
+
+- **Other shapes:** find a quadratic with these roots; what was the list if the mean is 6 and the range is 4; which shape has this area; find the mistake that gives this wrong answer; how many ways are there to get this result.
+- **After the forward skill is secure,** not in place of it, and using only what the page and its prerequisites teach.
+- **More than one answer is good** when the question says so and the checker or the worked solution allows for it.
+- **Writers add them and reviewers ask for them** on every new or revised topic. A page with none says why in its review.
+
 ### The roadmap at the top of every lesson page (owner, 14 Dec 2026)
 
 Every topic or mission page opens its lessons with a roadmap: the page's numbered lesson sections, linked, in order, so a student sees where the page is going and why, then the prerequisites. Piloted on A-level Statistics sampling, GCSE fractions and A-level compound angles (PRs 224, 231, 233, 234); being rolled out course by course, starting with KS2.
