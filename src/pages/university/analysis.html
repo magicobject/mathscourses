@@ -1,0 +1,199 @@
+<main class="book strand-uni-analysis" data-book-page="topic" data-topic="analysis">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">University Maths &middot; A taste of year 1</span>
+      <h1>Analysis</h1>
+      <p class="lead">How far can a pile of books lean out over the edge of a table before it falls? The answer depends on adding up infinitely many numbers, and on being very careful about what that means.</p>
+      {when}
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">University Maths</a> <span aria-hidden="true">/</span> <span>Analysis</span></nav>
+    <h2>1. A puzzle to start with</h2>
+    <p>Put a book at the edge of a table and slide it out until it is about to tip. It sticks out by half its length. Now use more books, all the same size, with one on each level. How far out can you get the top one? Could it be completely past the edge of the table, with nothing but air underneath?</p>
+    <p>Here is the best way to stack three of them. (Try it with books, or a pack of cards.)</p>
+    {fig:analysis-books}
+    <p>Counting from the top, the first book sticks out past the second by {m:frac(1,2)} of a length. The second sticks out past the third by {m:frac(1,4)}, and the third past the table by {m:frac(1,6)}. With more books the pattern carries on: {m:frac(1,8)}, {m:frac(1,10)} and so on.</p>
+    <details class="check-line"><summary>Why a half, a quarter, a sixth?</summary><p>Each pile balances with its centre of mass exactly over the edge below it. Slide a new book under a balanced pile of {m:k} books. The new book&rsquo;s own centre is half a length further in. It is one book out of {m:k+1}, so it pulls the centre of mass in by {m:frac(1,2)*frac(1,k+1)} of a length. That is how much further out you can now push.</p></details>
+    <div class="q" data-answers="11/12" data-mode="value">
+      <p class="qtext">With three books, how far past the edge of the table does the top book reach? Give your answer as a fraction of the length of a book.</p>
+      <ol class="ladder"><li>Each book is further out than the one below it. Add up the three steps.</li><li>{m:frac(1,2)+frac(1,4)+frac(1,6)}. All three denominators divide 12.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/2">That is only the last step, from the second book to the top one. The books below are already sticking out.</li>
+        <li data-if="3/4">That is two of the steps. The third book also sticks out past the table.</li>
+        <li data-if="3/12;1/4">Adding fractions does not mean adding the denominators. Write all three as twelfths first.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(6,12)+frac(3,12)+frac(2,12)=frac(11,12)}. Three books very nearly do it.</p></div>
+    </div>
+    <p>The fourth book adds {m:frac(1,8)}, and that takes the total to {m:frac(25,24)}. So with four books the top one is completely past the edge of the table. (In real life, pull each book back a hair so that the pile is not on the point of falling.)</p>
+    <p>Now the real question. With enough books, could the top one be <em>two</em> lengths out? Ten? A thousand? Or is there a distance that no pile can reach? Decide what you think before you read on.</p>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    {roadmap}
+    <h2>2. The question behind it</h2>
+    <p>The reach of the pile is half of this sum:</p>
+    <p class="sum-line">{m:1+frac(1,2)+frac(1,3)+frac(1,4)+frac(1,5)} + &hellip;</p>
+    <p>Each new book adds less than the one before, and what it adds shrinks towards nothing. Does the total then stop somewhere? For another sum with shrinking terms, it does:</p>
+    <p class="sum-line">{m:1+frac(1,2)+frac(1,4)+frac(1,8)+frac(1,16)} + &hellip;</p>
+    <p>That one never passes 2, however long you go on.</p>
+    <p>You might ask a computer about the first sum. After 10 terms the total is about 2.93. After 100 it is about 5.19, and after 1000 about 7.49. After a million it is still only about 14.39. It looks tired. But a computer can only ever add finitely many terms, so it can never tell you what happens in the end.</p>
+    <p>That is the job of analysis: <b>what does it mean to get closer and closer to something, and why does calculus work?</b> Gradients, areas and infinite sums all depend on a {term:limit|limit}. Analysis says exactly what a limit is, and then proves what you may do with one.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Where you have met it at school</h2>
+    <ul class="tick">
+      <li><a href="../courses/a-level/series-geometric.html">Geometric series</a> have a sum to infinity when the ratio is between {m:-1} and 1. You have already added up infinitely many numbers.</li>
+      <li>The <a href="../courses/a-level/differentiation-basics.html">gradient of a curve</a> is a limit: the slopes of shorter and shorter chords.</li>
+      <li><a href="../courses/a-level/iteration.html">Iteration</a> homes in on a root of an equation, or runs away from it.</li>
+      <li><a href="../big-ideas/point-nine-recurring.html">Is 0.999&hellip; the same as 1?</a> is a question about a limit in disguise.</li>
+    </ul>
+    <p>School asks you to use all of these. Analysis asks what they mean and when they can go wrong. You will meet familiar results again, this time with nothing taken on trust.</p>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>4. A taste</h2>
+    <p>Here is the definition the whole subject rests on. Read it slowly, and more than once.</p>
+    {words}
+    <div class="key">
+      <p><b>Definition.</b> A sequence {m:u_n} has the {term:limit|limit} {m:L} if, for every {m:epsilon>0}, there is a whole number {m:N} such that {m:abs(u_n-L)<epsilon} for every {m:n>N}. We then say that {m:u_n} {term:converge|converges} to {m:L}.</p>
+    </div>
+    <p>It is a game for two players. Your opponent names a gap, {term:epsilon|epsilon}, as small as they like. You answer with a place in the sequence, {m:N}. You win if <em>every</em> term after that place is within the gap. The limit is {m:L} if you can win whatever gap they name.</p>
+    <p>For an infinite sum, look at the totals so far: one term, two terms, three terms. These are the {term:partial-sums|partial sums}. If they converge to a number, that number is what the infinite sum means.</p>
+    <div class="worked">
+      <h3>An example, with its proof</h3>
+      <p>Show that {m:frac(1,2)+frac(1,4)+frac(1,8)} + &hellip; is exactly 1.</p>
+      <ol class="steps">
+        <li>The total of the first {m:n} terms is {m:s_n=1-frac(1,2^n)}, because each term covers half of the distance that was left.</li>
+        <li>So the distance from the limit is {m:abs(s_n-1)=frac(1,2^n)}. It is less than {m:frac(1,n)}, because {m:2^n>n}.</li>
+        <li>Let {m:epsilon>0}. Choose a whole number {m:N} with {m:N>=frac(1,epsilon)}.</li>
+        <li>If {m:n>N}, then {m:abs(s_n-1)<frac(1,n)<frac(1,N)<=epsilon}. That is what the definition asks for, so {m:s_n} converges to 1.</li>
+      </ol>
+      <p>Nobody had to add up for ever. The proof deals with every gap at once.</p>
+    </div>
+    <div class="worked">
+      <h3>A non-example</h3>
+      <p>The sum from the pile of books, {m:1+frac(1,2)+frac(1,3)+frac(1,4)} + &hellip;, is called the {term:harmonic-series|harmonic series}. Its terms shrink to 0. Does it have a total? Put the terms in bundles.</p>
+      <ol class="steps">
+        <li>{m:frac(1,3)+frac(1,4)} is more than {m:frac(1,4)+frac(1,4)=frac(1,2)}.</li>
+        <li>{m:frac(1,5)+frac(1,6)+frac(1,7)+frac(1,8)} is more than four lots of {m:frac(1,8)}, which is {m:frac(1,2)} again.</li>
+        <li>The next 8 terms are each at least {m:frac(1,16)}, so they add more than {m:frac(1,2)}. So do the next 16, and the next 32.</li>
+        <li>So every time you double the number of terms, you add at least another half. The total passes every number there is.</li>
+      </ol>
+      <p>So the sum has no limit: it {term:diverge|diverges}. Shrinking terms are not enough. And the pile of books has no limit either. With enough of them, the top one can be as far out as you please.</p>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Now you try</h2>
+    <p class="intro">Take your time. Every question has clues, and nobody is counting.</p>
+    <div class="q" data-answers="100" data-mode="value">
+      <p class="qtext">The sequence {m:u_n=frac(1,sqrt(n))} has the limit 0. Your opponent names the gap 0.1. What is the smallest whole number {m:N} for which every term with {m:n>N} is within 0.1 of 0?</p>
+      <ol class="ladder"><li>&ldquo;Within 0.1 of 0&rdquo; means {m:frac(1,sqrt(n))<0.1}.</li><li>That happens when {m:sqrt(n)>10}. Which values of {m:n} is that?</li></ol>
+      <ul class="wrong">
+        <li data-if="10">That is {m:sqrt(n)}. The term in place 11 is about 0.30, which is still outside the gap.</li>
+        <li data-if="101">The term in place 101 is the first one inside. {m:N} is the place it comes after: the condition is about {m:n>N}.</li>
+        <li data-if="99">Then {m:n=100} would have to work, and {m:frac(1,sqrt(100))} is exactly 0.1. The definition needs less than 0.1.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(1,sqrt(n))<0.1} exactly when {m:sqrt(n)>10}, which is when {m:n>100}. So {m:N=100}. A larger {m:N} would win the game too. The definition never asks for the smallest one.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">The sequence 1, 0, 1, 0, 1, 0, &hellip; does not have the limit 0. Which reason proves it?</p>
+      <ul class="options">
+        <li data-correct>For the gap one half, however far along you go, there is a later term outside the gap</li>
+        <li data-why="That alone proves nothing: 1, 1/2, 1/3 and so on has no term equal to 0, and its limit is 0.">Some of the terms are not equal to 0</li>
+        <li data-why="It does reach 0, at every second term. Reaching the limit is neither needed nor enough.">The sequence never reaches 0</li>
+        <li data-why="For the gap 2, every term is inside. One gap where you win is not the problem: you need one where you lose.">For the gap 2, some of the terms are inside and others are outside</li>
+      </ul>
+      <ol class="ladder"><li>The definition says &ldquo;for every gap&rdquo;. To show that it fails, you need one gap for which no place in the sequence works.</li><li>How far from 0 are the terms that equal 1?</li></ol>
+      <div class="solution"><p>Name the gap {m:frac(1,2)}. Whatever {m:N} is offered, there is a later term equal to 1, and 1 is not within {m:frac(1,2)} of 0. So no {m:N} works for this gap. That is how to say &ldquo;it never settles down&rdquo; exactly.</p></div>
+    </div>
+    <div class="q" data-answers="14" data-mode="value" data-reverse>
+      <p class="qtext">Now backwards. The sequence {m:u_n=frac(a n+3,2n+5)} has the limit 7. What is {m:a}?</p>
+      <ol class="ladder"><li>Divide every part of the numerator and the denominator by {m:n}. Which parts shrink to 0?</li><li>{m:u_n=frac(a+frac(3,n),2+frac(5,n))}. What is left in the limit?</li></ol>
+      <ul class="wrong">
+        <li data-if="7">With {m:a=7} the limit is {m:frac(7,2)}, because of the 2 in the denominator.</li>
+        <li data-if="3.5;7/2">You divided by 2. The limit is {m:frac(a,2)}, and you want that to be 7.</li>
+        <li data-if="46">That makes the first term, {m:u_1}, equal to 7. The limit is about what happens far along the sequence.</li>
+      </ul>
+      <div class="solution"><p>As {m:n} grows, {m:frac(3,n)} and {m:frac(5,n)} tend to 0, so the limit is {m:frac(a,2)}. If {m:frac(a,2)=7} then {m:a=14}. The step &ldquo;take the limit of each part&rdquo; looks harmless, and analysis proves that it is allowed.</p></div>
+    </div>
+    <h3>Back to the books</h3>
+    <p>To get the top book two lengths out takes 31 books. Five lengths takes more than 12 000. There is no limit, but the pile is in no hurry.</p>
+    <div class="q" data-answers="1024" data-mode="value" data-reverse>
+      <p class="qtext">Look again at the bundles in the non-example. They show that the first 2 terms of the harmonic series add up to 1.5, the first 4 to at least 2, and the first 8 to at least 2.5. After how many terms does this argument first promise a total of at least 6?</p>
+      <ol class="ladder"><li>Each doubling of the number of terms adds at least {m:frac(1,2)}. Start from 1 term, with a total of 1.</li><li>You need to go from 1 up to 6. How many halves is that? Double that many times.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">That is the number of doublings. How many terms do you have after 10 doublings, starting from 1?</li>
+        <li data-if="4096">That is 12 doublings. You already have a total of 1 before you start doubling.</li>
+        <li data-if="512">That is 9 doublings, which promises 5.5.</li>
+        <li data-if="20">Going from 1 to 6 does take 10 steps, but at each step the number of terms doubles.</li>
+      </ul>
+      <div class="solution"><p>After {m:k} doublings there are {m:2^k} terms, and the total is at least {m:1+frac(k,2)}. That is 6 when {m:k=10}, so after {m:2^10=1024} terms. In fact the total passes 6 after only 227 terms. The argument is wasteful, and that does not matter: it only had to show that no number is out of reach.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">Only one of these infinite sums has a finite total. Which?</p>
+      <ul class="options">
+        <li data-correct>One over each square number: 1 + 1/4 + 1/9 + 1/16 + &hellip;</li>
+        <li data-why="This is the harmonic series divided by 100. A hundredth of something that passes every number still passes every number.">One over each multiple of 100: 1/100 + 1/200 + 1/300 + &hellip;</li>
+        <li data-why="Each term is larger than the matching term of 1/2 + 1/4 + 1/6 and so on, which is half of the harmonic series.">One over each odd number: 1 + 1/3 + 1/5 + 1/7 + &hellip;</li>
+        <li data-why="The totals go 1, 0, 1, 0 and never settle, so there is no limit.">Ones with alternating signs: 1 &minus; 1 + 1 &minus; 1 + &hellip;</li>
+      </ul>
+      <ol class="ladder"><li>Compare each sum with the harmonic series. Which of them are like it, only scaled or slightly changed?</li><li>For the squares, use {m:frac(1,n^2)<frac(1,(n-1)n)=frac(1,n-1)-frac(1,n)} when {m:n} is 2 or more, and add these up.</li></ol>
+      <div class="solution"><p>From the second term on, each {m:frac(1,n^2)} is less than {m:frac(1,n-1)-frac(1,n)}. Add those differences and nearly everything cancels, leaving less than 1. So the totals keep rising and never pass 2. A rising sequence with a ceiling must have a limit: that is a theorem of analysis.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. What it is used for</h2>
+    <ul class="tick">
+      <li><b>Making calculus safe.</b> Differentiation and integration are limits. Analysis proves the rules you use at school, and finds the cases where they fail.</li>
+      <li><b>Computing.</b> A computer has to stop after finitely many steps. Analysis tells you how many are enough for the accuracy you need.</li>
+      <li><b>Sound, pictures and signals.</b> Splitting a signal into pure waves is an infinite sum. Analysis says when the pieces add back up to the original.</li>
+      <li><b>Chance.</b> &ldquo;The average settles down in the long run&rdquo; is a statement about a limit. Probability needs analysis to say what it means and to prove it.</li>
+    </ul>
+
+    <h2>6. A little history</h2>
+    <p>The argument that the harmonic series passes every number is old. Nicole Oresme found it in about 1350, centuries before calculus.</p>
+    <p>Newton and Leibniz built calculus in the late 1600s, and it worked wonderfully, but nobody could say exactly why. In 1734 the philosopher George Berkeley made fun of quantities that were treated as not zero and then, a line later, as zero. He had a point.</p>
+    <p>The repair took more than a century. In 1821 Augustin-Louis Cauchy built calculus on limits, and later Karl Weierstrass gave the definitions the exact form used today. In 1872 Weierstrass showed why the care was needed. He described a curve with no breaks in it that is so jagged that it has no tangent at any point.</p>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>7. Where it can take you</h2>
+    <p>You now know that {m:1+frac(1,4)+frac(1,9)+frac(1,16)} + &hellip; has a total, and that it is less than 2. So what is it? In the 1730s, after others had tried for decades, Leonhard Euler found the exact answer:</p>
+    <p class="sum-line">{m:frac(pi^2,6)}</p>
+    <p>There is no circle anywhere in that sum. So where does {m:pi} come from? There are many proofs, and the tools for some of them come from the courses that build on this one.</p>
+    <p>And here is a last puzzle that you can win now. Take the harmonic series, the one that passes every number. Cross out every term with a 9 anywhere in its denominator: {m:frac(1,9)}, {m:frac(1,19)}, {m:frac(1,90)} and so on. It seems a small change. But what is left has a finite total, less than 80. Can you see why?</p>
+    <details class="check-line"><summary>A first clue</summary><p>Sort the numbers that survive by how many digits they have. How many one-digit numbers have no 9 in them? How many two-digit numbers? (There are 8 choices for the first digit and 9 for the second.)</p></details>
+    <details class="check-line"><summary>A second clue</summary><p>Every two-digit number is at least 10, so each of those terms is at most {m:frac(1,10)}. What is the most that all the two-digit terms can add up to? Then do the same for three digits.</p></details>
+    <details class="check-line"><summary>Why the total is less than 80</summary><p>There are 8 one-digit survivors, and their terms add up to less than 8. There are {m:8*9=72} with two digits, each giving at most {m:frac(1,10)}, so they add less than {m:8*frac(9,10)}. There are {m:8*9*9} with three digits, each giving at most {m:frac(1,100)}, so they add less than {m:8*frac(9,10)*frac(9,10)}. Each step brings in another {m:frac(9,10)}. That is a geometric series, and its sum to infinity is {m:frac(8,1-frac(9,10))=80}. A comparison with a series you know has tamed one you did not. It works because most very long numbers have a 9 in them somewhere.</p></details>
+    {needs-and-leads-to}
+    <h3>How did that feel?</h3>
+    <p>If you were pleased that a computer could not settle it and an argument could, this subject will suit you. The definition of a limit can seem strange at first, and nobody expects you to feel at home with it after one reading. If you were happier with the balancing books than with the epsilons, look at <a href="map.html#mechanics">mechanics</a> and <a href="map.html#mathematical-modelling">modelling</a>, where calculus is put to work.</p>
+    <ul class="checklist" data-checklist="analysis">
+      <li><label><input type="checkbox"> explain what a limit is, as a game about gaps</label></li>
+      <li><label><input type="checkbox"> explain why terms that shrink to 0 are not enough for a sum to have a total</label></li>
+      <li><label><input type="checkbox"> show that a sequence does not have a certain limit, by naming one gap</label></li>
+    </ul>
+    <p><b>Next:</b> <a href="foundations.html">Foundations and proof</a>, if you have not tried it, or <a href="map.html">the map of a degree</a>.</p>
+  </div>
+</section>
+</main>
