@@ -433,7 +433,7 @@ test('the typed questions accept their listed spellings and the superscript form
 });
 
 test('the new quadratic sections carry the Higher chip, have a check set each, and the two I-can lines are on the page', () => {
-  const added = quadraticHtml.slice(quadraticHtml.indexOf('<h2>When b is odd'), quadraticHtml.indexOf('<h2>I can'));
+  const added = quadraticHtml.slice(quadraticHtml.indexOf('<h2>When b is odd'), (quadraticHtml.includes('<section class="explain-idea"') ? quadraticHtml.indexOf('<section class="explain-idea"') : quadraticHtml.indexOf('<h2>I can')));
   assert.equal((added.match(/<h2>/g) ?? []).length, 4);
   assert.equal((added.match(/chip chip-higher/g) ?? []).length, 4);
   assert.equal((added.match(/<section class="ckw">/g) ?? []).length, 2);
