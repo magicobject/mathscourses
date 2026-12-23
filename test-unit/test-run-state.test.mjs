@@ -105,10 +105,12 @@ test('an untracked file that cannot be read makes the fingerprint throw; one del
   assert.doesNotThrow(() => fingerprintWorkTree(root, { readFile: readFileSync }));
 }));
 
-test('a run with nothing to do never joins the queue: docs only and already passed are decided before the lock', () => {
+test('a run with nothing to do never joins the queue, and a run that waited plans again from the tree as it is', () => {
   const script = readFileSync(join(import.meta.dirname, '..', 'scripts', 'test-changed.mjs'), 'utf8');
   const lockTaken = script.indexOf('tryTakeLock(lockDir)');
   assert.ok(lockTaken > 0);
-  assert.ok(script.indexOf("course === 'docs'") < lockTaken, 'docs-only is decided first');
-  assert.ok(script.indexOf('hasAlreadyPassed(markerPath') < lockTaken, 'already passed is decided first');
+  assert.ok(script.indexOf('exitIfNothingToDo(planRun());') > 0 && script.indexOf('exitIfNothingToDo(planRun());') < lockTaken, 'nothing to do is decided before the queue');
+  const planAfterWaiting = script.indexOf('const run = planRun();');
+  assert.ok(planAfterWaiting > script.indexOf('isLockAbandoned(playwrightRunLockDir)'), 'the plan that is run is made after both waits');
+  assert.ok(script.indexOf("sh('node scripts/build.mjs')") > planAfterWaiting);
 });
