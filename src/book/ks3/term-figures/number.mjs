@@ -29,10 +29,10 @@ const digitBoxes = (x, y, digits, size, classes = []) => digits.map((d, i) => gr
   d === '.' ? text(x + i * size + size / 2, y + size - 8, '.', 'xl') : group(rect(x + i * size, y, size, size, classes[i] || 'fw'), text(x + i * size + size / 2, y + size / 2 + 9, d, 'xl'))));
 
 export const NUMBER_FIGURES = {
-  numerator: figure('A bar cut into eight equal parts with three of them coloured, and beside it the fraction three over eight with its top number picked out',
+  numerator: figure('A bar cut into eight equal parts with three of them coloured, and beside it the fraction three over eight with the number above the line picked out',
     fractionBar(20, 70, 176, 40, 8, 3), fractionText(256, 100, '3', '8', 'xl', 'c-hl'), text(256, 40, 'numerator', 'lg c-hl'), text(160, 170, 'counts the parts you have', 'sm'), text(108, 134, '8 equal parts', 'sm')),
 
-  denominator: figure('A bar cut into five equal parts with two of them coloured, and beside it the fraction two over five with its bottom number picked out',
+  denominator: figure('A bar cut into five equal parts with two of them coloured, and beside it the fraction two over five with the number below the line picked out',
     fractionBar(20, 70, 180, 40, 5, 2), fractionText(256, 100, '2', '5', 'xl', '', 'c-hl'), text(256, 178, 'denominator', 'lg c-hl'), text(160, 152, 'how many equal parts make the whole', 'sm')),
 
   'equivalent-fraction': figure('Three bars of the same length, cut into two, four and eight equal parts, each coloured to the same length',
@@ -40,13 +40,13 @@ export const NUMBER_FIGURES = {
     text(160, 196, 'same amount, different sized pieces', 'sm')),
 
   'improper-fraction': figure('Two bars each cut into three equal parts, the first completely coloured and the second coloured in two parts',
-    fractionBar(20, 60, 130, 40, 3, 3), fractionBar(170, 60, 130, 40, 3, 2), text(160, 40, '5/3', 'xl c-hl'), text(160, 140, 'more than one whole:', 'sm'), text(160, 162, 'the top number is bigger', 'sm')),
+    fractionBar(20, 60, 130, 40, 3, 3), fractionBar(170, 60, 130, 40, 3, 2), text(160, 40, '5/3', 'xl c-hl'), text(160, 140, 'more than one whole:', 'sm'), text(160, 162, 'the numerator is bigger', 'sm')),
 
   'mixed-number': figure('Three bars each cut into four equal parts, the first two completely coloured and the third coloured in three parts, showing a whole number and a fraction together',
     fractionBar(10, 60, 92, 40, 4, 4), fractionBar(114, 60, 92, 40, 4, 4), fractionBar(218, 60, 92, 40, 4, 3), text(160, 34, '2 and 3/4', 'xl c-hl'), text(160, 140, 'whole numbers and a fraction', 'sm'), text(160, 162, 'written together', 'sm')),
 
   'simplest-form': figure('A bar of eight parts with six coloured above a bar of four parts with three coloured, both the same length, with an arrow marked divide by two on each number',
-    fractionBar(30, 30, 200, 36, 8, 6), fractionBar(30, 110, 200, 36, 4, 3), text(268, 56, '6/8', 'lg'), text(268, 136, '3/4', 'lg c-hl'), arrow(160, 76, 160, 102, 's-teal'), text(176, 94, '&divide; 2 top and bottom', 'sm c-teal', 'start'),
+    fractionBar(30, 30, 200, 36, 8, 6), fractionBar(30, 110, 200, 36, 4, 3), text(268, 56, '6/8', 'lg'), text(268, 136, '3/4', 'lg c-hl'), arrow(160, 76, 160, 102, 's-teal'), text(176, 94, '&divide; 2 each number', 'sm c-teal', 'start'),
     text(160, 182, 'no number divides both: simplest form', 'sm')),
 
   'place-value': figure('Four columns headed hundreds, tens, ones and tenths with a digit in each, and arrows between them showing times ten going left and divide by ten going right',
@@ -65,7 +65,7 @@ export const NUMBER_FIGURES = {
       return [cells.join(''), gridLines(30, 30, 10, 10, 14, 'thin')];
     })(), text(240, 84, '28%', 'xl c-hl'), text(240, 116, '28 out of', 'sm'), text(240, 136, 'every 100', 'sm')),
 
-  reciprocal: figure('A fraction with the top and bottom numbers swapped by a curved arrow, and the two fractions multiplied together to give one',
+  reciprocal: figure('A fraction with the numerator and denominator swapped by a curved arrow, and the two fractions multiplied together to give one',
     fractionText(70, 90, '3', '4'), arc(160, 90, 40, 30, 150, 's-teal'), head(...pt(160, 90, 40, 150), 240, 'k-teal'), text(160, 30, 'flip', 'lg c-teal'), fractionText(250, 90, '4', '3', 'xl', 'c-hl', 'c-hl'),
     text(160, 164, '3/4 &times; 4/3 = 1', 'lg'), text(160, 190, 'a number times its reciprocal is 1', 'sm')),
 

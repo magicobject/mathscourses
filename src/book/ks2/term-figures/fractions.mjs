@@ -42,13 +42,13 @@ export const FRACTION_FIGURES = {
   ),
 
   numerator: fractionWords(
-    'A bar cut into equal parts with some shaded, and a fraction written beside it with its top number named.',
-    5, 3, 'top', 'numerator', ['the top number:', 'how many parts', 'you have'],
+    'A bar cut into equal parts with some shaded, and a fraction written beside it with the number above the line named.',
+    5, 3, 'top', 'numerator', ['above the line:', 'how many parts', 'you have'],
   ),
 
   denominator: fractionWords(
-    'A bar cut into equal parts with some shaded, and a fraction written beside it with its bottom number named.',
-    5, 3, 'bottom', 'denominator', ['the bottom number:', 'how many equal', 'parts in all'],
+    'A bar cut into equal parts with some shaded, and a fraction written beside it with the number below the line named.',
+    5, 3, 'bottom', 'denominator', ['below the line:', 'how many equal', 'parts in all'],
   ),
 
   whole: fig(
@@ -62,7 +62,7 @@ export const FRACTION_FIGURES = {
     'Two bars cut into different numbers of equal parts, each with exactly one part shaded, and the fractions written beside them.',
     fractionBar(20, 34, 180, 44, 4, 1, { fill: T_ORANGE }), text(255, 66, '1/4', { size: 26 }),
     fractionBar(20, 100, 180, 44, 10, 1, { fill: T_ORANGE }), text(255, 132, '1/10', { size: 26 }),
-    text(160, 180, 'A 1 on the top: one equal part.', { size: 16 }),
+    text(160, 180, 'A numerator of 1: one equal part.', { size: 16 }),
   ),
 
   'non-unit-fraction': fig(
@@ -70,7 +70,7 @@ export const FRACTION_FIGURES = {
     fractionBar(20, 40, 280, 56, 4, 3, { fill: T_BLUE }),
     [0, 1, 2].map((i) => text(55 + i * 70, 75, '1/4', { size: 18 })).join(''),
     text(160, 140, '3/4 is 3 lots of 1/4', { size: 22, fill: BLUE }),
-    text(160, 176, 'A top number bigger than 1.', { size: 16 }),
+    text(160, 176, 'A numerator bigger than 1.', { size: 16 }),
   ),
 
   'equivalent-fraction': fig(
@@ -83,18 +83,18 @@ export const FRACTION_FIGURES = {
   ),
 
   simplify: fig(
-    'A bar cut into many equal parts with some shaded, above a bar cut into fewer equal parts with the same amount shaded, joined by an arrow that divides top and bottom.',
+    'A bar cut into many equal parts with some shaded, above a bar cut into fewer equal parts with the same amount shaded, joined by an arrow that divides the numerator and the denominator.',
     text(36, 58, '6/8', { size: 20 }), fractionBar(70, 32, 220, 36, 8, 6, { fill: T_ORANGE }),
     arrow(180, 76, 180, 106, { stroke: ORANGE, width: 4 }), text(196, 98, '&#247; 2', { size: 18, anchor: 'start', fill: ORANGE }),
     text(36, 138, '3/4', { size: 20 }), fractionBar(70, 112, 220, 36, 4, 3, { fill: T_ORANGE }),
-    text(160, 184, 'Divide the top and the bottom by 2.', { size: 15 }),
+    text(160, 184, 'Divide numerator and denominator by 2.', { size: 15 }),
   ),
 
   'improper-fraction': fig(
-    'Two bars each cut into equal parts, the first completely shaded and the second partly shaded, written together as one fraction with a top number bigger than the bottom.',
+    'Two bars each cut into equal parts, the first completely shaded and the second partly shaded, written together as one fraction with a numerator bigger than the denominator.',
     fractionBar(16, 34, 136, 40, 4, 4, { fill: T_ORANGE }), fractionBar(168, 34, 136, 40, 4, 3, { fill: T_ORANGE }),
     text(160, 118, '7 quarters = 7/4', { size: 22 }),
-    text(160, 150, 'The top is bigger than the bottom,', { size: 15 }),
+    text(160, 150, 'The numerator is bigger,', { size: 15 }),
     text(160, 172, 'so it is 1 whole or more.', { size: 15 }),
   ),
 
@@ -113,6 +113,6 @@ export const FRACTION_FIGURES = {
     text(160, 96, 'Cut both into 12 equal parts:', { size: 15 }),
     fractionBar(20, 106, 220, 26, 12, 3, { fill: T_BLUE }), text(272, 127, '3/12', { size: 18 }),
     fractionBar(20, 138, 220, 26, 12, 2, { fill: T_ORANGE }), text(272, 159, '2/12', { size: 18 }),
-    text(160, 190, 'Now the bottom numbers match.', { size: 15 }),
+    text(160, 190, 'Now the denominators match.', { size: 15 }),
   ),
 };
