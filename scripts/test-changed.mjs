@@ -7,6 +7,8 @@
 //   - only docs or Markdown changed: nothing to run
 //   - only one course's files changed (KS2, KS3, a book, A-level topic pages, GCSE pages, the starters): build, that
 //     course's unit tests and browser specs
+//   - only named topics of an A-level or Further book changed (a topic's page, figures or tests): build, unit
+//     tests, that topic's spec, the book's whole-book checks, the tests naming its page, and the smoke set.
 //   - only simple pages of the main site changed (/introduction.html, say): build, unit tests, the main site's specs
 //     and the tests tagged @site-links
 //   - anything else is shared: build, every unit test and the six sitewide specs of `npm run test:quick`. The gate
@@ -23,7 +25,7 @@
 import { spawnSync, execSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { SMOKE_SPEC, testScopeFor } from './test-scope.mjs';
+import { SMOKE_SPEC, testScopeFor, topicScopeFor } from './test-scope.mjs';
 import { isLockAbandoned, releaseLock, takeOverAbandonedLock, tryTakeLock } from './test-lock.mjs';
 import { filtersKey, fingerprintWorkTree, hasAlreadyPassed, passedMarkerPathFor, playwrightRunLockDirFor, recordPassed } from './test-run-state.mjs';
 
@@ -78,9 +80,11 @@ const sh = (cmd) => {
 
 const scope = testScopeFor(files);
 // No list of changed files at all (git could not say) is treated as a shared change.
-const course = files.length ? scope.course : 'all';
+const topicScope = topicScopeFor(files);
+const course = topicScope ? 'topic' : files.length ? scope.course : 'all';
 // The smoke set runs with the quick specs too (owner decision, 18 Dec 2026): every application is at least smoke tested.
-const filters = course !== 'all' && Array.isArray(scope.playwrightFilters) ? scope.playwrightFilters : [...QUICK_SPECS, SMOKE_SPEC];
+const filters = topicScope ? [topicScope.playwrightFilter]
+  : course !== 'all' && Array.isArray(scope.playwrightFilters) ? scope.playwrightFilters : [...QUICK_SPECS, SMOKE_SPEC];
 if (course === 'docs') {
   console.log('test:changed: only docs changed, no tests to run.');
   process.exit(0);
@@ -104,8 +108,10 @@ if (fingerprint !== null && hasAlreadyPassed(markerPath, fingerprint, markerScop
 
 console.log(course === 'all'
   ? 'test:changed: shared files changed. Running the unit tests and the six sitewide specs here; the CI gate runs the whole browser suite on the PR.'
-  : `test:changed: only ${course} files changed, running ${filters.join(' ')}.`);
+  : topicScope
+    ? `test:changed: only ${topicScope.topics.join(', ')} changed, running those topics and the smoke set only.`
+    : `test:changed: only ${course} files changed, running ${filters.join(' ')}.`);
 sh('node scripts/build.mjs');
-sh(`node --test ${course === 'all' ? 'test-unit/*.test.mjs' : scope.unitTests}`);
+sh(`node --test ${course === 'all' || topicScope ? 'test-unit/*.test.mjs' : scope.unitTests}`);
 playwright(filters);
 if (fingerprint !== null) recordPassed(markerPath, fingerprint, markerScope, filtersOfThisRun);
