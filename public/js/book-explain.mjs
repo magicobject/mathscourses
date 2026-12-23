@@ -170,10 +170,14 @@ export function enhanceExplain(section, bookId) {
   });
   deleteButton.addEventListener('click', () => {
     cancelPendingSave();
-    area.value = '';
-    if (storage) saveTopic(storage, bookId, topic, { note: '' });
-    deleteButton.disabled = true;
-    status.textContent = 'Note deleted.';
+    const deleted = storage ? saveTopic(storage, bookId, topic, { note: '' }) : true;
+    if (deleted) {
+      area.value = '';
+      deleteButton.disabled = true;
+      status.textContent = 'Note deleted.';
+    } else {
+      status.textContent = 'This note could not be deleted. Clear this site\u2019s data in your browser to remove it.';
+    }
     area.focus();
   });
   boxes.forEach(({ box }) => box.addEventListener('change', () => {

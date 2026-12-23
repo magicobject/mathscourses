@@ -2240,3 +2240,24 @@ test.describe('Explain the idea: notes for future me (design: docs/explain-the-i
     await other.close();
   });
 });
+
+test.describe('Explain the idea: delete and print', () => {
+  test('when storage refuses the write, "Delete this note" says it failed and keeps the note', async ({ page }) => {
+    await page.goto('/courses/gcse/fractions.html');
+    await page.locator('.explain-notes summary').click();
+    await page.locator('#explain-notes-fractions').fill('Keep me.');
+    await expect(page.locator('.explain-status')).toContainText('Saved');
+    await page.evaluate(() => { Storage.prototype.setItem = () => { throw new Error('full'); }; Storage.prototype.removeItem = () => { throw new Error('full'); }; });
+    await page.getByRole('button', { name: 'Delete this note' }).click();
+    await expect(page.locator('.explain-status')).toContainText('could not be deleted');
+    await expect(page.locator('#explain-notes-fractions')).toHaveValue('Keep me.');
+  });
+
+  test('notes are not printed', async ({ page }) => {
+    await page.goto('/courses/gcse/fractions.html');
+    await page.locator('.explain-notes summary').click();
+    await page.locator('#explain-notes-fractions').fill('Private.');
+    await page.emulateMedia({ media: 'print' });
+    await expect(page.locator('.explain-notes')).toBeHidden();
+  });
+});

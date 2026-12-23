@@ -1971,7 +1971,7 @@ function start() {
       store = { done: {}, ticks: {}, days: [], rq: {}, diag: [], marks: {} };
       save();
       try { window.localStorage.removeItem(READ_KEY); } catch { /* storage may be unavailable */ }
-      clearNotesStore(window.localStorage, BOOK_ID);
+      try { clearNotesStore(window.localStorage, BOOK_ID); } catch { /* storage may be unavailable */ }
       window.location.reload();
     }
   });
