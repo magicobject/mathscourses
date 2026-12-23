@@ -5,6 +5,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
 import { KS2_PRAISE } from '../public/js/book-praise.mjs';
+import { openFresh } from './support/reload-fresh';
 import { servedPath } from '../scripts/served-path.mjs';
 
 const ROOT = join(__dirname, '..');
@@ -562,7 +563,7 @@ test('the Challenge section stands out in words and colour, light and dark, at 3
   await page.setViewportSize({ width: 320, height: 800 });
   for (const scheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme: scheme });
-    await page.goto('/courses/ks2/y6-equations.html');
+    await openFresh(page, '/courses/ks2/y6-equations.html');
     const challenge = page.locator('section.ks2-challenge[data-challenge]');
     await expect(challenge).toHaveCount(1);
     await expect(challenge.getByRole('heading', { level: 2 })).toHaveText('Challenge');
@@ -647,7 +648,7 @@ test('a wrong multiple-choice option is readable in dark mode and its label sits
   // The options are shuffled, and a right answer locks the question (aria-disabled, which Playwright waits on), so
   // click the first option and, if it was the right one, reload for a fresh shuffle until a wrong one is clicked.
   for (let attempt = 0; attempt < 20; attempt += 1) {
-    await page.goto('/courses/ks2/y6-equations.html');
+    await openFresh(page, '/courses/ks2/y6-equations.html');
     await q.locator('.mc-option').first().click();
     if (await q.locator('.mc-option.is-wrong').count()) break;
   }

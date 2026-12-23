@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { openFresh } from './support/reload-fresh';
 
 // The Further Statistics "Continuous random variables and density functions" page in a real browser: typed answers are
 // marked as the page promises (a right answer is right, including the algebraic answers in x in any equivalent form, and
@@ -29,7 +30,7 @@ test.describe('the continuous random variables page marks answers as it promises
 
   test('the right answer is marked right, as a decimal or a fraction', async ({ page }) => {
     await expect(await answer(page, CONSTANT, '0.024')).toHaveClass(/q-correct/);
-    await page.goto(PAGE_PATH);
+    await openFresh(page, PAGE_PATH);
     await expect(await answer(page, CONSTANT, '3/125')).toHaveClass(/q-correct/);
     await expect(await answer(page, PAST_END, '0.36')).toHaveClass(/q-correct/);
   });
@@ -52,7 +53,7 @@ test.describe('the continuous random variables page marks answers as it promises
     const slip = await answer(page, DERIVATIVE, '24x^2-x^4');
     await expect(slip).not.toHaveClass(/q-correct/);
     await expect(slip.locator('.q-feedback')).toContainText('needs differentiating too');
-    await page.goto(PAGE_PATH);
+    await openFresh(page, PAGE_PATH);
     await page.locator('details.recap').evaluate((box) => { (box as HTMLDetailsElement).open = true; });
     await expect(await answer(page, DERIVATIVE, '-4x^3+24x^2')).toHaveClass(/q-correct/);
   });

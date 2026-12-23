@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Locator, Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { openFresh, reloadFresh } from './support/reload-fresh';
 
 // The Further Pure "Matrix transformations" page in a real browser: the grids mark answers as the page promises, the messages
 // for the common slips show, the page is accessible in the states a student really sees (hints, wrong-answer messages, the
@@ -38,7 +39,7 @@ test.describe('the Matrix transformations page marks answers as it promises', ()
     await fillAndCheck(q, [['sqrt(3)/2', '1/2'], ['-1/2', 'sqrt(3)/2']]);
     await expect(q).toHaveClass(/q-correct/);
     await expect(q.locator('.mx-cell.mx-right')).toHaveCount(4);
-    await page.reload();
+    await reloadFresh(page);
     await fillAndCheck(q, [['sqrt(3)/2', '0.5'], ['-0.5', 'sqrt(3)/2']]);
     await expect(q).toHaveClass(/q-correct/);
   });
@@ -146,7 +147,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     test.setTimeout(150_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       const q = page.locator(ROTATION_30_CLOCKWISE);
       await fillAndCheck(q, [['sqrt(3)/2', '-1/2'], ['1/2', 'sqrt(3)/2']]);
       await q.getByRole('button', { name: /clue/i }).first().click();

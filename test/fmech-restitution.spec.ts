@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { reloadFresh } from './support/reload-fresh';
 
 // The Further Mechanics "Newton's law of restitution" page in a real browser: typed answers are marked as the page
 // promises (a right answer is right, a value from a named slip gets its own message, a letter answer is right in each
@@ -48,7 +49,7 @@ test.describe('the restitution page marks answers as it promises', () => {
 
   test('a letter answer with the wrong sign is not right, and e applied to one particle gets its message', async ({ page }) => {
     await expect(await answer(page, LETTERS_B_OF_MASS_3M, 'u(1-e)/4')).not.toHaveClass(/q-correct/);
-    await page.reload();
+    await reloadFresh(page);
     const q = await answer(page, LETTERS_B_OF_MASS_3M, 'eu');
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('alone');
@@ -56,13 +57,13 @@ test.describe('the restitution page marks answers as it promises', () => {
 
   test('an exam letter answer is right in two written forms', async ({ page }) => {
     await expect(await answer(page, EXAM_A_LETTERS, 'u(1-e)/2')).toHaveClass(/q-correct/);
-    await page.reload();
+    await reloadFresh(page);
     await expect(await answer(page, EXAM_A_LETTERS, '(u-eu)/2')).toHaveClass(/q-correct/);
   });
 
   test('an answer to 3 significant figures is right written as 0.900 or 0.9', async ({ page }) => {
     await expect(await answer(page, DROP_HEIGHT, '0.900')).toHaveClass(/q-correct/);
-    await page.reload();
+    await reloadFresh(page);
     await expect(await answer(page, DROP_HEIGHT, '0.9')).toHaveClass(/q-correct/);
   });
 

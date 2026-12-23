@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { openFresh } from './support/reload-fresh';
 
 // The Further Statistics "testing a mean with a large sample" page in a real browser: typed answers are marked as the page
 // promises (a right answer is right as a decimal, and a value from a named slip gets its own message), the figure is drawn
@@ -27,7 +28,7 @@ test.describe('the large-sample tests page marks answers as it promises', () => 
 
   test('the right answer is marked right', async ({ page }) => {
     await expect(await answer(page, TEST_STATISTIC, '-2.33')).toHaveClass(/q-correct/);
-    await page.goto(PAGE_PATH);
+    await openFresh(page, PAGE_PATH);
     await expect(await answer(page, P_VALUE, '0.0209')).toHaveClass(/q-correct/);
     await expect(await answer(page, SAMPLE_SIZE, '62')).toHaveClass(/q-correct/);
   });

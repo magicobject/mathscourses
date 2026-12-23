@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { openFresh, reloadFresh } from './support/reload-fresh';
 
 // The Further Pure "Exponential form and Euler's formula" page in a real browser: exponential-form answers are marked as
 // the page promises (typed as r e^(i theta), as a pair, or as r(cos + i sin)), the author's own messages show for the
@@ -41,7 +42,7 @@ test.describe('the exponential form page marks answers as it promises', () => {
     for (const typed of ['6e^(i pi/6)', '(6, pi/6)', '6(cos(pi/6)+isin(pi/6))']) {
       await answer(page, q, typed);
       await expect(q, typed).toHaveClass(/q-correct/);
-      await page.reload();
+      await reloadFresh(page);
     }
     await answer(page, q, '6e^(i pi/3)');
     await expect(q).not.toHaveClass(/q-correct/);
@@ -159,7 +160,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     test.setTimeout(150_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       const q = page.locator(POSITIVE_RANGE).first();
       await answer(page, q, '2sqrt(2)e^(-i pi/4)');
       await q.getByRole('button', { name: /clue/i }).first().click();
@@ -174,7 +175,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     test.setTimeout(150_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       const q = page.locator('.q[data-type="mc"]', { hasText: 'Which labelled point is' }).first();
       await q.getByRole('button', { name: 'B', exact: true }).click();
       const proof = page.locator('.exam-section .q[data-type="show"]').first();

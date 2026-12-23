@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { openFresh } from './support/reload-fresh';
 
 // The Further Statistics "The distribution of a function of a random variable" page in a real browser: typed answers are
 // marked as the page promises (a right answer is right as a decimal or a fraction, an algebraic answer in y is right in
@@ -27,7 +28,7 @@ test.describe('the functions of random variables page marks answers as it promis
 
   test('the right answer is marked right, as a decimal or a fraction', async ({ page }) => {
     await expect(await answer(page, DECREASING, '0.84375')).toHaveClass(/q-correct/);
-    await page.goto(PAGE_PATH);
+    await openFresh(page, PAGE_PATH);
     await expect(await answer(page, DECREASING, '27/32')).toHaveClass(/q-correct/);
   });
 
@@ -39,7 +40,7 @@ test.describe('the functions of random variables page marks answers as it promis
 
   test('an algebraic answer in y is right in an equivalent form, and a slip gets its own message', async ({ page }) => {
     await expect(await answer(page, FORMULA, 'y^2/48+y/24')).toHaveClass(/q-correct/);
-    await page.goto(PAGE_PATH);
+    await openFresh(page, PAGE_PATH);
     const slip = await answer(page, FORMULA, '(4y^2+2y)/12');
     await expect(slip).not.toHaveClass(/q-correct/);
     await expect(slip.locator('.q-feedback')).toContainText('F(2y)');
@@ -47,7 +48,7 @@ test.describe('the functions of random variables page marks answers as it promis
 
   test('a density with the chain rule\'s sign missed gets its own message', async ({ page }) => {
     await expect(await answer(page, DENSITY, '(4-y)^3/64')).toHaveClass(/q-correct/);
-    await page.goto(PAGE_PATH);
+    await openFresh(page, PAGE_PATH);
     const slip = await answer(page, DENSITY, '-(4-y)^3/64');
     await expect(slip).not.toHaveClass(/q-correct/);
     await expect(slip.locator('.q-feedback')).toContainText('cannot be negative');

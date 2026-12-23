@@ -187,7 +187,7 @@ export const STARTERS = [
     story: [
       'Bernhard Riemann (1826 to 1866) was the son of a Lutheran pastor in northern Germany. He was very shy, and his father hoped he would become a minister too, but he was allowed to switch to mathematics at the University of G&ouml;ttingen.',
       'To become a lecturer there, he had to offer three possible topics for a trial lecture. Usually the first was chosen. But the great Gauss, then in his seventies, picked the third: the foundations of geometry, the one Riemann had prepared least. In June 1854 Riemann gave a lecture that imagined spaces which curve, where the old rules of flat geometry need not hold. Sixty years later Einstein used these ideas to describe gravity.',
-      'Riemann was often ill, and he died of tuberculosis in Italy in 1866, aged 39. He left behind the most famous unsolved problem in maths, the Riemann hypothesis, about prime numbers.',
+      'Riemann was often ill, and he died of tuberculosis in Italy in 1866, aged 39. He left behind a guess about prime numbers, the Riemann hypothesis, which became the most famous unsolved problem in maths. A computer-checked proof of it was released only in 2026.',
     ],
     task: {
       prompt: 'Imagine an ant on a globe. It starts at the North Pole and walks straight down to the equator. It turns to walk a quarter of the way round the equator, then turns again and walks straight back up to the North Pole. (a) What is the angle at each corner where it meets the equator? (b) What is the angle at the North Pole? (c) What do the three angles add up to? How does that compare with a flat triangle?',
@@ -207,6 +207,7 @@ export const STARTERS = [
       'MacTutor History of Mathematics archive, University of St Andrews: Bernhard Riemann biography',
       'Richard Dedekind, memoir of Riemann in Riemann&rsquo;s collected works, 1876',
       'Encyclopaedia Britannica: Bernhard Riemann',
+      'Clay Mathematics Institute: Millennium Prize Problems Update, 23 December 2026',
     ],
   },
   {

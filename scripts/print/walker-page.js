@@ -17,7 +17,7 @@
   const TRANSPARENT_DIV = ['wrap', 'narrow', 'section-head', 'flip-grid', 'flip-side', 'qtable', 'qtable-wide', 'pairs', 'dq', 'grid'];
   const SECTION_KINDS = ['hero', 'ckw', 'flip-section', 'exam-section', 'section-alt', 'print-title', 'print-copyright', 'print-how'];
   // 'aim': the one-line aim under a lesson heading (docs/course-lessons.md), printed as an ordinary paragraph.
-  const P_KINDS = ['lead', 'intro', 'muted', 'sum-line', 'where-use', 'qtext', 'ar-keys', 'aim'];
+  const P_KINDS = ['lead', 'intro', 'muted', 'sum-line', 'where-use', 'qtext', 'ar-keys', 'aim', 'push-note'];
   const LIST_KINDS = ['facts', 'tick', 'traps', 'checklist', 'needs', 'steps', 'markscheme', 'method', 'legend'];
   const BLOCK_TAGS = new Set(['p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'ul', 'ol', 'dl', 'table', 'figure', 'div', 'section', 'aside', 'details', 'article', 'hr']);
 
@@ -106,7 +106,7 @@
       out.push({ x: 'br' });
     } else if (tag === 'input' && el.closest('ul.checklist')) {
       // the tick box of an "I can..." list: the list draws its own
-    } else if (tag === 'span' && (!el.className || has(el, 'kicker') || has(el, 'tier-tag') || has(el, 'muted') || has(el, 'qtag-paper') || has(el, 'rec'))) {
+    } else if (tag === 'span' && (!el.className || has(el, 'kicker') || has(el, 'tier-tag') || has(el, 'muted') || has(el, 'qtag-paper') || has(el, 'rec') || has(el, 'push-badge'))) {
       // span.rec is a recurring decimal: its text already carries the dots as combining characters (U+0307), so print it as it is
       inline(el, fmt, out);
     } else if (tag === 'label' && el.closest('ul.checklist')) {

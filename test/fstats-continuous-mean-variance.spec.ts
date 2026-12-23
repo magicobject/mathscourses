@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { openFresh } from './support/reload-fresh';
 
 // The Further Statistics "Mean and variance of a continuous random variable" page in a real browser: typed answers are
 // marked as the page promises (a right answer is right as a decimal or a fraction, and a value from a named slip gets
@@ -27,7 +28,7 @@ test.describe('the continuous mean and variance page marks answers as it promise
 
   test('the right answer is marked right, as a decimal or a fraction', async ({ page }) => {
     await expect(await answer(page, MEAN, '2.4')).toHaveClass(/q-correct/);
-    await page.goto(PAGE_PATH);
+    await openFresh(page, PAGE_PATH);
     await expect(await answer(page, MEAN, '12/5')).toHaveClass(/q-correct/);
     await expect(await answer(page, MEAN_OF_PIECES, '2.2')).toHaveClass(/q-correct/);
   });

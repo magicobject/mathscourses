@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Locator, Page } from '@playwright/test';
 import { test, expect } from './support/fixtures';
+import { openFresh, reloadFresh } from './support/reload-fresh';
 
 // The Further Pure "Invariant points and lines" page in a real browser: typed numbers, lists of gradients and grids are marked
 // as the page promises, the author's own messages show for the common slips, a multiple-choice option explains itself, a
@@ -46,7 +47,7 @@ test.describe('the Invariant points and lines page marks answers as it promises'
       await q.getByLabel('Your answer').fill(typed);
       await q.getByRole('button', { name: 'Check' }).click();
       await expect(q, typed).toHaveClass(/q-correct/);
-      await page.reload();
+      await reloadFresh(page);
     }
   });
 
@@ -63,7 +64,7 @@ test.describe('the Invariant points and lines page marks answers as it promises'
       await q.getByLabel('Your answer').fill(typed);
       await q.getByRole('button', { name: 'Check' }).click();
       await expect(q, typed).toHaveClass(/q-correct/);
-      await page.reload();
+      await reloadFresh(page);
     }
   });
 
@@ -225,7 +226,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     test.setTimeout(150_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       const q = page.locator(TWO_GRADIENTS).first();
       await q.getByLabel('Your answer').fill('-1, -2');
       await q.getByRole('button', { name: 'Check' }).click();
@@ -242,7 +243,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     test.setTimeout(150_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       const q = page.locator(IMAGE_GRID).first();
       await fillAndCheck(q, [['11'], ['10']]);
       expect(await violations(page), `${scheme}: wrong grid answer`).toEqual([]);
@@ -256,7 +257,7 @@ test.describe('the page is accessible in the states a student sees', () => {
     test.setTimeout(150_000);
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(PAGE_PATH);
+      await openFresh(page, PAGE_PATH);
       const q = page.locator('.q[data-type="mc"]', { hasText: 'Ana says' });
       await q.getByRole('button', { name: /no invariant points at all/ }).click();
       const written = page.locator('.exam-section .q[data-type="show"]').first();
