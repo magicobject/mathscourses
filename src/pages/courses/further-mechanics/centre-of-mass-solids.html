@@ -964,39 +964,6 @@
   </div>
 </section>
 
-<section class="ckw">
-  <div class="wrap narrow">
-    <h2>Push it!</h2>
-    <div class="q" data-type="mc">
-      <p class="qtext">A solid cylinder has radius {m:r} and height {m:r}. A cone is removed from it. The cone&rsquo;s vertex is at the centre of the bottom face, and its base is the whole top face. Which of these solids has the same area of cross-section as the one that is left, at every height above the ground?</p>
-      <ul class="options">
-        <li data-correct>A hemisphere of radius {m:r}, resting on its flat face</li>
-        <li data-why="Its area of cross-section at height x is pi times (r - x) squared. Compare that at height r/2 with the cylinder minus the hole.">A cone of radius {m:r} and height {m:r}, resting on its base</li>
-        <li data-why="Its cross-section is only a point at the ground. The solid that is left has no hole at the ground, so its cross-section there is a whole circle.">A hemisphere of radius {m:r}, with its flat face upwards</li>
-      </ul>
-      <ol class="ladder"><li>At height {m:x} the hole is a circle. What is its radius? Remember that the cone is as wide as it is high.</li><li>Take the area of the hole from the area of the circle. Then use Pythagoras to find the area of cross-section of each hemisphere at height {m:x}.</li></ol>
-      <div class="solution">
-        <p>At height {m:x} the hole has radius {m:x}, so the area left is {m:pi r^2-pi x^2}.</p>
-        <p>In a hemisphere resting on its flat face, the radius squared at height {m:x} is {m:r^2-x^2}, by Pythagoras. Its area of cross-section is {m:pi(r^2-x^2)}, the same at every height. So the answer is a hemisphere of radius {m:r}, resting on its flat face.</p>
-        <p>Matching slices have the same volume and the same height, so the two solids have the same volume and the same height of the centre of mass. That gives the hemisphere without integrating: the cylinder&rsquo;s mass is 3 times the cone&rsquo;s, and the height is {md:frac(3*frac(1, 2)r-frac(3, 4)r, 3-1)=0.375r}</p>
-      </div>
-    </div>
-    <div class="q" data-answers="4" data-mode="value">
-      <p class="qtext">The region under {m:y=x^(-3/2)}, from {m:x=1} to {m:x=a}, is turned a full turn about the x-axis to make a uniform solid. Its centre of mass has {m:bar(x)=1.6}. Find {m:a}. Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>Find {m:y^2} first. It is a simpler power of {m:x} than {m:y} is.</li><li>Integrate {m:y^2} and {m:x y^2} from 1 to {m:a}, and divide. The difference of two squares makes the fraction much simpler.</li></ol>
-      <ul class="wrong">
-        <li data-if="2.56">That is the answer for a lamina under the curve. For a solid, the discs need {m:y^2}, not {m:y}.</li>
-      </ul>
-      <div class="solution">
-        <p>{m:y^2=x^(-3)}. The volume is {m:pi int(1, a) x^(-3) dx}, which is {m:frac(pi, 2)(1-frac(1, a^2))}. The moment is {m:pi int(1, a) x^(-2) dx}, which is {m:pi(1-frac(1, a))}.</p>
-        <p>Divide, using {m:1-frac(1, a^2)=(1-frac(1, a))(1+frac(1, a))}: {md:bar(x)=frac(2, 1+frac(1, a))=frac(2a, a+1)}</p>
-        <p>Set this equal to 1.6: {m:2a=1.6a+1.6}, so {m:0.4a=1.6} and {m:a=4}.</p>
-        <p>However long the solid is, {m:bar(x)} stays below 2, because {m:frac(2a, a+1)} is always less than 2. A solid of this shape that went on for ever would balance at {m:x=2}.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

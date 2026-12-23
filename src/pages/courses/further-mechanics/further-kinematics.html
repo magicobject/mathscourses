@@ -996,37 +996,6 @@
   </div>
 </section>
 
-<section class="ckw">
-  <div class="wrap narrow">
-    <h2>Push it!</h2>
-    <div class="q" data-answers="4" data-mode="value">
-      <p class="qtext">A boat&rsquo;s engine stops, and its speed is measured every second. At {m:t=0}, 1, 2 and 3 seconds the speeds are 24, 12, 8 and 6 metres per second. The deceleration is either constant, or proportional to {m:v}, or proportional to {m:v^2}. Decide which rule fits the readings, and use it to find the speed at {m:t=5}, in metres per second. Give the answer exactly. Type the number only.</p>
-      <ol class="ladder"><li>For each rule, find what should change by the same amount every second: {m:v}, {m:ln v} or something else. Solve the differential equation to find out.</li><li>For the third rule, separate the variables and look at {m:frac(1, v)}. Test it on all the readings.</li></ol>
-      <ul class="wrong">
-        <li data-if="0.75">That halves the speed every second, which suits a deceleration proportional to {m:v}. It fits the first two readings but not the third.</li>
-      </ul>
-      <div class="solution">
-        <p>A constant deceleration would take away the same speed each second, but the speed falls by 12, then 4, then 2. A deceleration {m:k v} would multiply the speed by the same number each second, but the multipliers are {m:frac(1, 2)}, {m:frac(2, 3)} and {m:frac(3, 4)}.</p>
-        <p>For {m:frac(dv, dt)=-k v^2}, separating the variables gives {m:frac(1, v)=k t+c}, so {m:frac(1, v)} should rise by the same amount each second. The readings give {m:frac(1, 24)}, {m:frac(2, 24)}, {m:frac(3, 24)} and {m:frac(4, 24)}: they fit, with {m:k=frac(1, 24)}.</p>
-        <p>At {m:t=5}, {m:frac(1, v)=frac(6, 24)}, so {m:v=4} metres per second.</p>
-      </div>
-    </div>
-    <div class="q" data-type="mc">
-      <p class="qtext">A student suggests a rule for a falling stone: its speed is proportional to the distance it has fallen, {m:v=k x}. The stone is released from rest at {m:x=0}. What does this rule predict?</p>
-      <ul class="options">
-        <li data-correct>The stone never starts to move</li>
-        <li data-why="That is what a real stone does. Solve the differential equation with x = 0 at t = 0 and see what this rule gives.">The stone moves slowly at first, then faster and faster</li>
-        <li data-why="With v = kx, the acceleration v dv/dx is k squared times x. That changes with x, so it is not constant.">The stone falls with a constant acceleration</li>
-      </ul>
-      <ol class="ladder"><li>Write {m:v} as {m:frac(dx, dt)}. Which functions satisfy {m:frac(dx, dt)=k x}?</li><li>Put the starting condition into the solution. What must the constant be?</li></ol>
-      <div class="solution">
-        <p>The rule says {m:frac(dx, dt)=k x}, and its solutions are {m:x=c e^(k t)}. At {m:t=0}, {m:x=0}, so {m:c=0}. Then {m:x=0} at every later time: the stone never starts to move.</p>
-        <p>The rule sounds reasonable, but one starting condition destroys it. For a real stone with acceleration {m:g}, {m:v^2=2g x}, so the speed is proportional to {m:sqrt(x)}. That rule does allow the stone to start.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>
