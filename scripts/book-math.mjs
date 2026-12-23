@@ -38,6 +38,7 @@ const SYMS = {
   elementof: ['∈', 'in', 'op'], notelementof: ['∉', 'not in', 'op'], union: ['∪', 'union', 'op'], intersect: ['∩', 'intersect', 'op'],
   implies: ['⇒', '=>', 'op'], iff: ['⇔', '<=>', 'op'], mapsto: ['↦', '->', 'op'], therefore: ['∴', 'therefore', 'op'], prop: ['∝', 'prop', 'op'],
   plusminus: ['±', '+-', 'op'],
+  div: ['\u00f7', 'divided by', 'op'],
   sim: ['\u223c', '~', 'op'], // X sim B(n, p): 'is distributed as'
   given: ['\u2223', '|', 'op'], // P(A given B): the conditional bar, read 'given'
 };
@@ -86,6 +87,11 @@ function tokenise(src) {
       // One letter stuck to a name: "2kpi" is 2k then pi, "dtheta" is d theta, "csum(" is c then the sum sign.
       const stuck = /^([a-z])(pi|theta)$/.exec(w) ?? (src[i + w.length] === '(' ? /^([a-z])(sum|nCr|col)$/.exec(w) : null);
       if (stuck) { out.push({ t: 'var', v: stuck[1] }); i += 1; continue; }
+      // "int y^2 dx": int with no brackets is the integral sign with no limits, the same as int().
+      if (w === 'int') {
+        if (/^\s*[_^]/.test(src.slice(i + w.length))) fail(src, 'write limits as int(lower, upper), not int_a^b');
+        out.push({ t: 'func', v: w }, { t: '(' }, { t: ')' }); i += w.length; continue;
+      }
       if (SYMS[w]) { out.push({ t: 'named', name: w }); i += w.length; continue; }
       if (w === 'partial') { out.push({ t: 'partial' }); i += w.length; continue; }
       if (w === 'infinity') { out.push({ t: 'sym', v: '∞' }); i += w.length; continue; }
@@ -334,7 +340,7 @@ function linSeq(items) {
     const text = lin(n);
     const prev = items[i - 1];
     // A fraction next to other terms must be bracketed, or "(1/2)x" reads as "1/2x" and "27^(2/3)" as "27^2/3".
-    if (n.k === 'func' && n.name === 'frac' && ((prev && prev.k !== 'op') || (items[i + 1] && items[i + 1].k !== 'op'))) { out += `${speaking && prev?.k === 'func' ? ' ' : ''}(${text})`; return; }
+    if (n.k === 'func' && n.name === 'frac' && ((prev && prev.k !== 'op') || (items[i + 1] && items[i + 1].k !== 'op'))) { out += `${prev?.k === 'func' && (speaking || ['int', 'sum', 'lim'].includes(prev.name)) ? ' ' : ''}(${text})`; return; }
     if (n.k === 'named' && SYMS[n.name][2] === 'op') { out += ` ${text} `; return; }
     if (speaking && n.k === 'op' && SPOKEN_SIGNS[n.lin]) { out += ` ${spokenSign(n, items)} `; return; }
     if (n.k !== 'op') {
