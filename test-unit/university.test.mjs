@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { buildGraph } from '../scripts/book-lib.mjs';
+import { servedPath } from '../scripts/served-path.mjs';
 import { appOfBuiltPath, appOfSourcePath, ownerOfSpec } from '../scripts/site-apps.mjs';
 import { SMOKE_SPEC, testScopeFor } from '../scripts/test-scope.mjs';
 import { bandOf, checkSubjects, renderBand, renderFirstTwoYearsDiagram, renderNeedsAndLeadsTo, subjectHref, titleLines, yearsLabel } from '../scripts/university-map.mjs';
@@ -107,7 +108,7 @@ test('the section is live: every built page can be indexed and is in the generat
   const sitemap = readFileSync(new URL('../public/sitemap-pages.xml', import.meta.url), 'utf8');
   for (const page of pages) {
     assert.doesNotMatch(readFileSync(new URL(page, built), 'utf8'), /name="robots" content="[^"]*noindex/, page);
-    const address = `https://mathscourses.uk/university/${page === 'index.html' ? '' : page}`;
+    const address = `https://mathscourses.uk/${servedPath(`university/${page}`)}`;
     assert.equal(sitemap.split(`<loc>${address}</loc>`).length - 1, 1, `${page} is in sitemap-pages.xml once`);
   }
   assert.equal(existsSync(new URL('key/', built)), false);
