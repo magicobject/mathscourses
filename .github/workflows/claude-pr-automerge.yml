@@ -34,7 +34,7 @@ name: Auto-merge Claude Code PRs
 on:
   pull_request:
     branches: [main]
-    types: [opened, synchronize, reopened, labeled]
+    types: [opened, synchronize, reopened, labeled, ready_for_review]
   pull_request_review:
     types: [submitted]
 
@@ -445,9 +445,10 @@ jobs:
   # merged is the one the gate tested, even if someone pushed in between.
   # !cancelled() is needed: without a status function GitHub skips a job when any job before it in the chain was
   # skipped, and a docs-only PR skips the browser tests on purpose. (18 Dec 2026: such PRs went green and never merged.)
+  # A draft is never merged (GitHub refuses, which showed as a failed build). Marking it ready starts the gate again.
   merge:
     needs: gate
-    if: ${{ !cancelled() && needs.gate.result == 'success' && needs.gate.outputs.action == 'merge' }}
+    if: ${{ !cancelled() && !github.event.pull_request.draft && needs.gate.result == 'success' && needs.gate.outputs.action == 'merge' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

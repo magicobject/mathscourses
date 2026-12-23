@@ -12,7 +12,7 @@ A rule on `main` (the ruleset "main: gate must pass") means nothing reaches `mai
 | `unit-and-audit` | Builds the site, runs the unit tests, the type check and the security audit (`npm audit --omit=dev`). These always run, whatever the scope. | 2 minutes |
 | `tests (1)` to `tests (12)` | The browser tests, shared between up to twelve machines that run at the same time. Each machine installs the tools, builds the site, works out its share, runs it, and checks that every test in its share ran. | a few minutes to about 15 each |
 | `gate` | Waits for everything above, then decides: merge, or hold with a note saying why. This is the check that `main` requires. | under 1 minute |
-| `merge` | Squash-merges the PR and deletes its branch, but only the exact commit the gate tested. | under 1 minute |
+| `merge` | Squash-merges the PR and deletes its branch, but only the exact commit the gate tested. Skipped while the PR is a draft; marking it ready runs the gate again. | under 1 minute |
 
 The PR takes as long as its slowest `tests` machine, plus a minute or two.
 
