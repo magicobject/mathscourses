@@ -1,6 +1,6 @@
 # Plan: "Explain the idea" (the Feynman technique) in every course
 
-Status: plan only (owner, 17 Dec 2026). Not started. Pilot first, then roll out course by course.
+Status: pilot built on five GCSE topics (23 Dec 2026), awaiting security-engineer release review and owner review; design in `docs/explain-the-idea-design.md`. Not yet rolled out to other courses. Not in the pilot: the "My notes" page and printing.
 
 ## Why
 
@@ -64,7 +64,7 @@ Typed notes are a child's own words stored in the browser, like progress. Nothin
 - **privacy page:** add a line saying notes stay on this device;
 - **"Reset progress":** it must clear notes too, with a warning that it deletes them;
 - **storage limits:** a length limit per note (about 1,500 characters) and a safe failure if storage is full;
-- **no autofill:** no autocomplete on the box, and `spellcheck` left to the browser.
+- **no autofill:** no autocomplete on the box, and `spellcheck="false"`, because some browsers send spellchecked text to a third party (security-architect, 23 Dec 2026).
 
 ## Lesson plans
 
