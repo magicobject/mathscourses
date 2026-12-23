@@ -1,0 +1,201 @@
+<main class="book strand-uni-algebra" data-book-page="topic" data-topic="linear-algebra">
+<section class="hero book-hero">
+  <div class="wrap" style="grid-template-columns:1fr;">
+    <div>
+      <span class="eyebrow">University Maths &middot; A taste of year 1</span>
+      <h1>Linear algebra</h1>
+      <p class="lead">Add two magic squares together, number by number, and you get another magic square. That small surprise is the way in to one of the most useful ideas in mathematics.</p>
+      {when}
+      <p class="progress-line" data-topic-progress aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">University Maths</a> <span aria-hidden="true">/</span> <span>Linear algebra</span></nav>
+    <h2>1. A puzzle to start with</h2>
+    <p>In a magic square, every row, every column and both diagonals add up to the same total. Here the numbers do not have to be different, and they can be negative or fractions. Most of this one has been rubbed out.</p>
+    {fig:linear-algebra-puzzle}
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">Every line in this magic square adds up to 30. Which number belongs in the middle of the left-hand column?</p>
+      <ol class="ladder"><li>You cannot fill that cell straight away. Which cells can you fill first?</li><li>The top row gives the top right corner: {m:30-7-18}. Then use the diagonal through that corner.</li><li>The top right is 5, so the bottom left is {m:30-5-10=15}. Now use the left-hand column.</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That is the top right corner. It is the first step on the way.</li>
+        <li data-if="15">That is the bottom left corner. You are one step away.</li>
+        <li data-if="12">That is the other end of the middle row, on the right.</li>
+        <li data-if="13">That is the bottom right corner. Use the other diagonal as well.</li>
+      </ul>
+      <div class="solution"><p>The top right is {m:30-7-18=5}. The diagonal gives the bottom left: {m:30-5-10=15}. The left-hand column gives {m:30-7-15=8}. The whole square is 7, 18, 5, then 8, 10, 12, then 15, 2, 13.</p></div>
+    </div>
+    <p>You were told more than you needed. The total 30 could have been left out, because in a 3 by 3 magic square it is always three times the middle number. (Can you see why? There is a proof further down.)</p>
+    <p>So those three numbers fixed the other six. Would two have been enough? Is there a magic square that needs four? And now try the surprise: put any two magic squares on top of each other and add.</p>
+    {fig:linear-algebra-sum}
+    <p>It works every time. Double every number in a magic square and that works too. Magic squares can be added and scaled, exactly like arrows.</p>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    {roadmap}
+    <h2>2. The question behind it</h2>
+    <p><b>What do equations, arrows and matrices have in common?</b> The same thing that magic squares have. You can add two of them, or multiply one by a number, and you get another of the same kind.</p>
+    <p>A great many things behave like that. Here are three more.</p>
+    <ul class="tick">
+      <li>Forces, which add like arrows.</li>
+      <li>Sounds. Play two at once and the waves add; turn up the volume and they scale.</li>
+      <li>The solutions of {m:frac(d^2y,dx^2)=-y}. Both {m:sin x} and {m:cos x} are solutions, and so is any mixture such as {m:3 sin x-2 cos x}.</li>
+    </ul>
+    <p>A collection like this is called a {term:vector-space|vector space}, and anything in it is called a {term:vector|vector}. A vector does not have to be an arrow. It can be a magic square, a sound or a function.</p>
+    <p>The gain is enormous. Prove something once, using only adding and scaling, and it is true of all of them together. The subject is called linear algebra, and it begins with a very natural question: how many numbers does it take to pin one of these things down?</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>3. Where you have met it at school</h2>
+    <ul class="tick">
+      <li><a href="../courses/a-level/vectors-2d.html">Vectors</a>: 3<b>i</b> + 4<b>j</b> is a mixture of two basic arrows, and every arrow in the plane is a mixture of those two.</li>
+      <li><a href="../courses/a-level/simultaneous.html">Simultaneous equations</a>: sometimes one solution, sometimes none, sometimes infinitely many. Linear algebra explains which, and why there is no fourth case.</li>
+      <li><a href="../courses/gcse/transformations.html">Rotations, reflections and enlargements</a>: the ones that leave the origin where it is are all examples of the maps you will study.</li>
+      <li>If you take Further Maths, <a href="../courses/further-pure/matrix-transformations.html">matrices</a>. If you do not, this page does not need them.</li>
+    </ul>
+    <p>Some of the work is familiar calculation. What is new is asking what the calculation is really about.</p>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>4. A taste</h2>
+    <p>The arrows <b>i</b> and <b>j</b> do two jobs. Every arrow in the plane can be made from them, and in only one way. That idea has a name, and it works in any vector space.</p>
+    {words}
+    <div class="key">
+      <p><b>Definition.</b> A {term:basis|basis} of a vector space is a list of its vectors from which every vector in the space can be made, by scaling them and adding, in <em>exactly one way</em>.</p>
+      <p>The number of vectors in a basis is the {term:dimension|dimension} of the space.</p>
+    </div>
+    <p>There is a theorem hiding in that second line. A space has many different bases, and it takes a proof to show that they all have the same number of vectors in them.</p>
+    <div class="worked">
+      <h3>An example, with its proof</h3>
+      <p>Show that these three squares are a basis for the 3 by 3 magic squares.</p>
+      {fig:linear-algebra-basis}
+      <ol class="steps">
+        <li>First, the total. Take any magic square with total {m:T} and middle number {m:c}. Add up the middle row, the middle column and both diagonals: that makes {m:4T}.</li>
+        <li>Those four lines cover every cell once, except the middle one, which they cover four times. All the cells together make {m:3T}. So {m:4T=3T+3c}, and {m:T=3c}.</li>
+        <li>Now choose {m:a} and {m:b} so that the top left corner is {m:c-b} and the top right corner is {m:c-a}. The top row then forces {m:c+a+b} between them.</li>
+        <li>Lines through the middle force the three cells opposite these, and the two side columns force the last two. The square is {m:c} lots of O, {m:a} lots of A and {m:b} lots of B, added together.</li>
+        <li>There is only one way to do it, because the middle number gives {m:c} and the two corners give {m:a} and {m:b}.</li>
+      </ol>
+      <p>So the space of 3 by 3 magic squares has dimension 3. That is why three numbers were enough, and why two could never be.</p>
+    </div>
+    <div class="worked">
+      <h3>A non-example</h3>
+      <p>A list of vectors can fail to be a basis in two ways. Both of these are lists of arrows in the plane.</p>
+      <ol class="steps">
+        <li>(1, 2) and (2, 4) cannot make everything. They point the same way, so every mixture of them lies on one line, and (1, 0) is never reached.</li>
+        <li>(1, 0), (0, 1) and (1, 1) can make everything, but not in one way only. The arrow (1, 1) is itself, and it is also the first two added together.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Now you try</h2>
+    <p class="intro">Take your time. Every question has clues, and nobody is counting.</p>
+    <div class="q" data-answers="-1" data-mode="value">
+      <p class="qtext">The most famous magic square of all has rows 2, 7, 6, then 9, 5, 1, then 4, 3, 8. Write it as {m:c} lots of O, {m:a} lots of A and {m:b} lots of B, as in the example. What is {m:a}?</p>
+      <ol class="ladder"><li>The middle number gives {m:c} straight away.</li><li>The top right corner is {m:c-a}. Here that corner is 6.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">Check the sign. The top right corner is {m:c-a}, so {m:5-a=6}.</li>
+        <li data-if="3">That is {m:b}, which comes from the top left corner.</li>
+        <li data-if="5">That is {m:c}, the middle number.</li>
+      </ul>
+      <div class="solution"><p>{m:c=5}. The top right corner gives {m:5-a=6}, so {m:a=-1}. The top left gives {m:5-b=2}, so {m:b=3}. Check with the cell between them: {m:c+a+b=5-1+3=7}, as it should be. The three numbers 5, {m:-1} and 3 say everything there is to say about this square.</p></div>
+    </div>
+    <div class="q" data-answers="6" data-mode="value" data-reverse>
+      <p class="qtext">Now spoil a basis on purpose. For exactly one value of {m:k}, the arrows (1, 2) and (3, {m:k}) are <em>not</em> a basis for the arrows in the plane. Which value?</p>
+      <ol class="ladder"><li>When do two arrows fail to make every arrow in the plane?</li><li>They fail when they lie along the same line. What do you multiply (1, 2) by to get a first number of 3?</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You added 2 to each number. Two arrows lie along the same line when one is a <em>multiple</em> of the other.</li>
+        <li data-if="1.5;3/2">Which way round? The first number goes from 1 to 3, so the second is multiplied by the same amount.</li>
+        <li data-if="-6">(3, {m:-6}) points off in a different direction from (1, 2), so those two do make a basis.</li>
+        <li data-if="2">(1, 2) and (3, 2) point in different directions, so they are a basis.</li>
+      </ul>
+      <div class="solution"><p>(3, 6) is three times (1, 2), so with {m:k=6} every mixture of the two lies on one line. For any other {m:k} the arrows point along different lines, and every arrow in the plane can be made from them in exactly one way.</p></div>
+    </div>
+    <h3>Maps that respect the rules</h3>
+    <p>A {term:linear-map|linear map} is a function between vector spaces that respects adding and scaling. If you add two vectors and then apply the map, you get the same result as applying the map to each and then adding. The same goes for scaling.</p>
+    <div class="q" data-type="mc">
+      <p class="qtext">Which of these is a linear map?</p>
+      <ul class="options">
+        <li data-correct>Sending the arrow (x, y) to the arrow (y, x + y)</li>
+        <li data-why="Doubling the input should double the output. Here 1 goes to 4, but 2 goes to 7, not 8.">Sending the number x to the number 3x + 1</li>
+        <li data-why="Doubling the input should double the output. Here 1 goes to 1, but 2 goes to 4.">Sending the number x to its square</li>
+        <li data-why="It respects doubling, but not adding: (1, 0) and (&minus;1, 0) both have length 1, and their sum has length 0.">Sending an arrow to its length</li>
+      </ul>
+      <ol class="ladder"><li>Test each one with small numbers. Does doubling the input double the output?</li><li>If it passes that test, try adding two inputs that point in opposite directions.</li></ol>
+      <div class="solution"><p>Adding two arrows and then applying the rule gives the same as applying it first and then adding, and the same is true of scaling. So the rule in the first option is linear. The surprise is {m:3x+1}. At school its graph is called linear because it is a straight line, but it does not send 0 to 0, and a linear map always does.</p></div>
+    </div>
+    <div class="q" data-answers="8" data-mode="value">
+      <p class="qtext">Take that linear map, which sends {m:(x, y)} to {m:(y, x+y)}. Start with (0, 1) and apply the map five times. What is the second number of the arrow you reach?</p>
+      <ol class="ladder"><li>The first step gives (1, 1). Apply the rule to that.</li><li>Next come (1, 2) and (2, 3). Do you recognise the numbers?</li></ol>
+      <ul class="wrong">
+        <li data-if="5">That is the first number after five steps. The question asks for the second.</li>
+        <li data-if="13">That is one step too many.</li>
+        <li data-if="3">That is after three steps. Two more to go.</li>
+      </ul>
+      <div class="solution"><p>(0, 1), (1, 1), (1, 2), (2, 3), (3, 5), (5, 8). These are the Fibonacci numbers, where each one is the sum of the two before. A famous sequence turns out to be one linear map, used again and again.</p></div>
+    </div>
+    <p>Most arrows are turned by this map. But a few special ones are only stretched, and keep their direction. Finding them is one of the great tricks of the subject.</p>
+    <div class="q" data-answers="1.62" data-mode="value">
+      <p class="qtext">The same map sends (1, {m:k}) to {m:(k, 1+k)}. For one positive value of {m:k}, the new arrow points in exactly the same direction as the old one. Find {m:k}, to 2 decimal places.</p>
+      <ol class="ladder"><li>Same direction means that the new arrow is a multiple of the old one. Look at the first numbers: what has 1 been multiplied by?</li><li>1 has become {m:k}, so the arrow has been multiplied by {m:k}. Then the second number must have become {m:k} times {m:k}.</li><li>Solve {m:k^2=1+k}, and take the positive root.</li></ol>
+      <ul class="wrong">
+        <li data-if="-0.62;-0.618">That is the other root. It gives a second special arrow, but the question asks for a positive value.</li>
+        <li data-if="0.62;0.618">Check the signs in the quadratic formula: {m:k^2-k-1=0} has {m:b=-1}.</li>
+        <li data-if="1.6;1.618">You have the right number. Round it to exactly 2 decimal places.</li>
+      </ul>
+      <div class="solution"><p>The arrow is multiplied by {m:k}, so {m:1+k=k^2}. The positive root is {m:k=frac(1+sqrt(5),2)}, which is about 1.618. This number is the golden ratio. Each step stretches this arrow by the same factor, while the part of an arrow along the other special direction shrinks away. That is why each Fibonacci number is about 1.618 times the one before.</p></div>
+    </div>
+    <p>An arrow that is only stretched is called an {term:eigenvector|eigenvector}, and the number it is stretched by is its {term:eigenvalue|eigenvalue}. You have found your first one.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <h2>5. What it is used for</h2>
+    <ul class="tick">
+      <li><b>Computer graphics.</b> Turning, stretching and viewing a scene in a game or a film is done with matrices, which are linear maps written as numbers.</li>
+      <li><b>Search engines.</b> One famous way to rank web pages is to treat the links between them as an enormous linear map and find an eigenvector.</li>
+      <li><b>Statistics and machine learning.</b> A table of data is a matrix. Fitting a line to data, and training a large computer model, are full of linear algebra.</li>
+      <li><b>Physics.</b> In quantum mechanics the state of a particle is a vector, and the values you can measure are eigenvalues.</li>
+      <li><b>The rest of the degree.</b> Hard problems about curves and change are often solved by finding a linear problem close to them.</li>
+    </ul>
+
+    <h2>6. A little history</h2>
+    <p>The famous square with rows 2, 7, 6, then 9, 5, 1, then 4, 3, 8 has been known in China for about two thousand years. So has a method for solving simultaneous equations by working on a table of their numbers. It is in a Chinese book called the <em>Nine Chapters</em>, and it is very close to the method taught today.</p>
+    <p>The general idea came much later. In 1844 Hermann Grassmann, a schoolteacher, published a theory of spaces of any dimension. Hardly anyone read it. In 1858 Arthur Cayley set out the algebra of matrices, and in 1888 Giuseppe Peano wrote down rules for a vector space much like the ones you would learn now.</p>
+  </div>
+</section>
+
+<section class="section-alt">
+  <div class="wrap narrow">
+    <h2>7. Where it can take you</h2>
+    <p>To find the 100th Fibonacci number you seem to need the 99 before it. You do not. Write {m:p=frac(1+sqrt(5),2)} and {m:q=frac(1-sqrt(5),2)}, the two roots you met above. Then the Fibonacci number in place {m:n} is exactly</p>
+    <p class="sum-line">{m:frac(p^n-q^n,sqrt(5))}</p>
+    <p>Try it with {m:n=6} on a calculator. A formula full of {m:sqrt(5)} gives a whole number every time. It comes from using the two special arrows as a basis: in that basis the map only stretches, and doing a stretch a hundred times is no harder than doing it once. Choosing the right basis to make a hard problem melt away is what much of this subject is about.</p>
+    <p>And one to take away. Three numbers fix a 3 by 3 magic square. How many do you need for a 4 by 4 one? Make a guess first.</p>
+    <details class="check-line"><summary>A first clue</summary><p>With no rules at all you could choose all 16 numbers freely. Now bring in the rules one at a time. Each new rule takes away one free choice, unless it already follows from the rules before it.</p></details>
+    <details class="check-line"><summary>A second clue</summary><p>There are 10 lines: 4 rows, 4 columns and 2 diagonals. The first row may add up to anything you like. The other 9 lines each have to match it, so that is 9 rules. But one of the 9 comes free. If all four rows match, and three of the columns match, what about the last column?</p></details>
+    <details class="check-line"><summary>How many for a 4 by 4 square?</summary><p>The rows and the columns both add up to the total of all 16 numbers, so the last column has to match. That leaves 8 rules that count, and {m:16-8=8} free choices. So the space of 4 by 4 magic squares has dimension 8, and eight well-chosen numbers fix the whole square. Try the same count on a 3 by 3 square: {m:9-6=3}, as you found. (A full proof also checks that no other rule comes free. None does.)</p></details>
+    {needs-and-leads-to}
+    <h3>How did that feel?</h3>
+    <p>If you liked seeing magic squares, arrows and Fibonacci numbers turn out to be one idea, you have seen what draws people to algebra. There is plenty of honest calculation in this subject too, beside the proofs. If you would rather see symmetry than equations, look at <a href="map.html#groups">groups</a> on the map.</p>
+    <ul class="checklist" data-checklist="linear-algebra">
+      <li><label><input type="checkbox"> give an example of a vector that is not an arrow</label></li>
+      <li><label><input type="checkbox"> say what a basis is, and spot a list that is not one</label></li>
+      <li><label><input type="checkbox"> tell whether a map is linear by testing it</label></li>
+    </ul>
+    <p><b>Next:</b> <a href="analysis.html">Analysis</a>, or <a href="map.html">the map of a degree</a>.</p>
+  </div>
+</section>
+</main>
