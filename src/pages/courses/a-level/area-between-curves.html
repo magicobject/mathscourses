@@ -876,6 +876,24 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="0.825" data-mode="value">
+      <p class="qtext">The curve {m:y=4x-x^2} and the x-axis enclose a region. A line through the origin cuts the region into two parts with equal areas. Find the gradient of the line. Give your answer to 3 significant figures. Type only the number.</p>
+      <ol class="ladder"><li>Call the line {m:y=mx}. Where does it meet the curve again, in terms of m?</li><li>Find the area between the line and the curve in terms of m. It must be half of the whole region.</li></ol>
+      <ul class="wrong"><li data-if="3.17;3.175">That is {m:4-m}, the x-coordinate where the line meets the curve again. Use it to find m.</li><li data-if="2">Halving the gradient 4 does not halve the area. The line {m:y=2x} cuts off only one eighth of the region.</li></ul>
+      <div class="solution"><p>The whole region has area {m:int(0, 4) (4x-x^2) dx=32-frac(64, 3)=frac(32, 3)}.</p><p>The line {m:y=mx} meets the curve where {m:4x-x^2=mx}, so {m:x=0} or {m:x=4-m}. Write {m:w=4-m}. The area between the curve and the line is {m:int(0, w) (wx-x^2) dx=frac(w^3, 2)-frac(w^3, 3)=frac(w^3, 6)}.</p><p>This must be half of {m:frac(32, 3)}, so {m:frac(w^3, 6)=frac(16, 3)} and {m:w^3=32}. So {m:w=root(3, 32)} and {m:m=4-root(3, 32)=0.825} to 3 significant figures. There is only one such line, because {m:w^3=32} has only one solution.</p></div>
+    </div>
+    <div class="q" data-answers="27a^4/4;(27a^4)/4;(27/4)a^4;27/4a^4;6.75a^4" data-mode="exact">
+      <p class="qtext">The tangent to {m:y=x^3} at the point where {m:x=a}, with {m:a>0}, meets the curve again. Find the area enclosed by the curve and this tangent, in terms of a. Type it like 5a^3/2.</p>
+      <ol class="ladder"><li>The tangent is {m:y=3a^2x-2a^3}. The curve minus the tangent is 0 where they meet, and it has a repeated solution at {m:x=a}. What is its other solution?</li><li>The curve minus the tangent is {m:(x-a)^2(x+2a)}. Use the two meeting points as the limits, and integrate the expanded form.</li></ol>
+      <ul class="wrong"><li data-if="3a^4/4;(3a^4)/4;(3/4)a^4;3/4a^4;0.75a^4">You integrated from 0 to a. The region starts where the tangent meets the curve again, to the left of the y-axis.</li><li data-if="-27a^4/4;-(27a^4)/4;-(27/4)a^4;-27/4a^4;-6.75a^4">An area is positive. Between the two meeting points the curve is above the tangent, so take the tangent away from the curve.</li></ul>
+      <div class="solution"><p>The gradient at {m:x=a} is {m:3a^2}, so the tangent is {m:y=a^3+3a^2(x-a)=3a^2x-2a^3}. The curve minus the tangent is {m:x^3-3a^2x+2a^3=(x-a)^2(x+2a)}. So they meet again at {m:x=-2a}, and the curve is above the tangent between {m:-2a} and a.</p><p>Let {m:F(x)=frac(x^4, 4)-frac(3a^2x^2, 2)+2a^3x}. Then {m:F(a)=frac(3a^4, 4)} and {m:F(-2a)=4a^4-6a^4-4a^4=-6a^4}.</p><p>The area is {m:F(a)-F(-2a)=frac(3a^4, 4)+6a^4=frac(27a^4, 4)}, which you type as 27a^4/4. If a is doubled, the area is multiplied by {m:2^4=16}.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

@@ -19,10 +19,10 @@
         <li><a href="exponentials-logs.html">Exponentials and logarithms</a>: the laws of logarithms, and solving equations with {m:e^x} and {m:ln x}. Questions 2, 3, 5 and 9.</li>
         <li><a href="exp-modelling.html">Exponential modelling</a>: growth and decay models, and a rate of change that follows from them. Questions 3 and 7.</li>
         <li><a href="differentiation-standard.html">Differentiating standard functions</a>: the derivatives of {m:e^(kx)} and {m:ln x}. Questions 1, 4, 5 and 7.</li>
-        <li><a href="differentiation-rules.html">The chain, product, quotient and inverse rules</a>: the product and chain rules. Questions 1, 4 and 8.</li>
+        <li><a href="differentiation-rules.html">The chain, product, quotient and inverse rules</a>: the product and chain rules. Questions 1, 4, 8 and 10.</li>
         <li><a href="differentiation-applications.html">Tangents, normals and stationary points</a>: tangents and stationary points. Questions 1, 4 and 5.</li>
         <li><a href="curve-sketching.html">Convexity and points of inflection</a>: the second derivative and a point of inflection. Question 8.</li>
-        <li><a href="integration-standard.html">Integrating standard functions</a>: integrating {m:e^(kx)} and {m:frac(1, x)}. Questions 2 and 6.</li>
+        <li><a href="integration-standard.html">Integrating standard functions</a>: integrating {m:e^(kx)} and {m:frac(1, x)}. Questions 2, 6 and 10.</li>
         <li><a href="integration-substitution.html">Integration by substitution</a>: a change of variable in a definite integral. Question 6.</li>
         <li><a href="integration-parts.html">Integration by parts</a>: the parts formula, with a logarithm or an exponential. Questions 2 and 9.</li>
         <li><a href="differential-equations.html">First-order differential equations</a>: separating the variables. Question 3.</li>
@@ -132,6 +132,21 @@
       <div class="solution">
         <p>Write {m:(ln x)^2=1(ln x)^2}, with {m:u=(ln x)^2} and {m:frac(dv, dx)=1}. {m:frac(du, dx)=frac(2 ln x, x)} and {m:v=x}, so the parts formula gives {m:x(ln x)^2-int() x*frac(2 ln x, x) dx}. The x cancels, so {m:int() (ln x)^2 dx=x(ln x)^2-int() 2 ln x dx}. For the new integral, {m:int() ln x dx=x ln x-x}. So {m:F(x)=x(ln x)^2-2x ln x+2x}. {m:ln(e^2)=2}, so {m:F(e^2)=4e^2-4e^2+2e^2=2e^2}, and {m:F(1)=0-0+2=2}. The integral is {m:2e^2-2}.</p>
         <ul class="markscheme"><li><b>M1</b> for {m:u=(ln x)^2} and {m:frac(dv, dx)=1}</li><li><b>A1</b> for {m:x(ln x)^2-int() 2 ln x dx}</li><li><b>M1</b> for a second round on {m:int() ln x dx}</li><li><b>A1</b> for {m:F(x)=x(ln x)^2-2x ln x+2x}</li><li><b>M1</b> for {m:F(e^2)-F(1)}</li><li><b>A1</b> for {m:2e^2-2}</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="e^2ln(2);e^2*ln(2);e^2ln2;e^2 ln 2;ln(2)e^2;ln(2)*e^2" data-mode="value" data-marks="4">
+      <p class="qtext"><b>10.</b> [4 marks] Find the exact value of {m:int(1, 2) e^x(ln x+frac(1, x)) dx}. <span class="uses"><b>Uses:</b> <a href="differentiation-rules.html">The chain, product, quotient and inverse rules</a>, <a href="integration-standard.html">Integrating standard functions</a>.</span></p>
+      <ol class="ladder"><li>Neither half can be integrated on its own with the functions in this course. Keep the two halves together, and look at how {m:ln x} and {m:frac(1, x)} are related.</li><li>Integration reverses differentiation. Which product has a derivative with exactly these two terms?</li></ol>
+      <ul class="wrong"><li data-if="e^2ln(2)-e;e^2*ln(2)-e;e^2ln2-e">Check the lower limit. {m:ln(1)} is 0, not 1.</li><li data-if="e^2ln(2)+e^2/2-e;e^2ln2+e^2/2-e">You put the limits into the function you were given. Integrate it first.</li></ul>
+      <div class="solution">
+        <p>The product rule gives {m:frac(d, dx)(e^x ln x)=e^x ln x+e^x frac(1, x)=e^x(ln x+frac(1, x))}. So the integral is {m:[e^x ln x]_1^2=e^2 ln(2)-e ln(1)=e^2 ln(2)}, typed as e^2ln(2).</p><p>It works for any function f in place of {m:ln x}: the derivative of {m:e^x f(x)} is {m:e^x(f(x)+f'(x))}. So a function plus its own derivative, multiplied by {m:e^x}, can always be integrated in one line.</p>
+        <ul class="markscheme"><li><b>M1</b> for using the product rule to look for an antiderivative</li><li><b>A1</b> for {m:e^x ln x}</li><li><b>M1</b> for putting in both limits, with {m:ln(1)=0}</li><li><b>A1</b> for {m:e^2 ln(2)}</li></ul>
       </div>
     </div>
   </div>

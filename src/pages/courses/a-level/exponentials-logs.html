@@ -1314,6 +1314,39 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="1.19" data-mode="value">
+      <p class="qtext">Solve {m:4^x+6^x=9^x}. Taking logarithms straight away does not help, because the left side is a sum. Give x to 3 significant figures. Type only the number.</p>
+      <ol class="ladder"><li>Write 4, 6 and 9 using only 2 and 3. How is 6 related to the other two?</li><li>Divide every term by {m:4^x}. Then let {m:u=(frac(3, 2))^x}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.62">That is the value of u. You still need to solve {m:(frac(3, 2))^x=u}.</li>
+        <li data-if="-1.19">Check which way up your fraction is. If you divide by {m:9^x}, the new base is {m:frac(2, 3)}, and {m:ln(frac(2, 3))} is negative.</li>
+        <li data-if="0.481">That is {m:ln u}. Divide it by {m:ln(frac(3, 2))}.</li>
+      </ul>
+      <div class="solution">
+        <p>Divide by {m:4^x}, which is never 0. Since {m:frac(6, 4)=frac(3, 2)} and {m:frac(9, 4)=(frac(3, 2))^2}, letting {m:u=(frac(3, 2))^x} gives {m:1+u=u^2}.</p>
+        <p>So {m:u^2-u-1=0} and {m:u=frac(1+sqrt(5), 2)} or {m:u=frac(1-sqrt(5), 2)}. The second value is negative, and a power of {m:frac(3, 2)} is always positive, so reject it. There is only one solution.</p>
+        <p>{m:(frac(3, 2))^x=1.618}, to 4 significant figures, so {m:x=frac(ln 1.618, ln 1.5)=1.19} to 3 significant figures.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="1/4 or 8;0.25 or 8" data-mode="value">
+      <p class="qtext">In the equation {m:x^(log_2 x)=64x} the unknown is in the base and in the power. Find both solutions. Type them with &ldquo;or&rdquo; between them, smallest first, like 1/3 or 5.</p>
+      <ol class="ladder"><li>A logarithm brings a power down. Take {m:log_2} of both sides.</li><li>Let {m:L=log_2 x}. The left side becomes {m:L*L}. Use a law of logarithms on the right side.</li></ol>
+      <ul class="wrong">
+        <li data-if="-2 or 3">Those are the values of {m:log_2 x}. Turn each one back into a value of x.</li>
+        <li data-if="8">There is a second solution. A logarithm can be negative, so keep both values of L.</li>
+      </ul>
+      <div class="solution">
+        <p>x must be positive, so you can take {m:log_2} of both sides. With {m:L=log_2 x}, the left side is {m:log_2(x^L)=L^2}. The right side is {m:log_2 64+log_2 x=6+L}.</p>
+        <p>So {m:L^2-L-6=0}, which is {m:(L-3)(L+2)=0}. Then {m:L=3} gives {m:x=2^3=8}, and {m:L=-2} gives {m:x=2^(-2)=frac(1, 4)}. The solutions are 1/4 or 8.</p>
+        <p>Check {m:x=8}: {m:8^3=512} and {m:64*8=512}. Check {m:x=frac(1, 4)}: {m:(frac(1, 4))^(-2)=16} and {m:64*frac(1, 4)=16}.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

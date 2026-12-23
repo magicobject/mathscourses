@@ -125,6 +125,26 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="3.14255" data-mode="value" data-marks="3">
+      <p class="qtext"><b>9.</b> [3 marks] Here are two roads to {m:pi}. The exact value of the integral in question 3 is {m:frac(pi, 4)}, so 4 times the estimate there is an estimate of {m:pi}. For the second road, use the Newton-Raphson method once on {m:sin(x)=0}, with {m:x_0=3}. Find {m:x_1}, to 5 decimal places. Then decide which road came closer. <span class="uses"><b>Uses:</b> <a href="iteration.html">Iterative methods and Newton-Raphson</a>, <a href="trapezium-rule.html">The trapezium rule</a>, <a href="differentiation-standard.html">Differentiating standard functions</a>.</span></p>
+      <ol class="ladder"><li>The number {m:pi} is a root of {m:sin(x)=0}, and 3 is close to it. Differentiate {m:sin(x)}. See <a href="differentiation-standard.html">Differentiating standard functions</a>.</li><li>Put {m:x_0=3} into {m:x_1=x_0-frac(f(x_0), f'(x_0))}, in radians. The fraction simplifies to one trigonometric function. See <a href="iteration.html">Iterative methods and Newton-Raphson</a>.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.85745;2.8575;2.857">Newton-Raphson subtracts {m:frac(f(x_0), f'(x_0))}. You have added it.</li>
+        <li data-if="2.94759;2.9476;2.948">Your calculator was in degrees. Calculus with trigonometric functions needs radians.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:f(x)=sin(x)} and {m:f'(x)=cos(x)}, so {m:x_1=3-frac(sin(3), cos(3))=3-tan(3)=3.14255} to 5 decimal places.</p>
+        <p>The trapezium rule road gives {m:4*0.7828=3.1312}. The true value is {m:pi=3.14159} to 5 decimal places. The trapezium estimate misses by about 0.0104, and the Newton-Raphson value misses by about 0.0010. So one step of Newton-Raphson came closer, by a factor of about 11.</p>
+        <p>A second step from {m:x_1} is correct to 8 decimal places. To get that from the trapezium rule you would need thousands of strips.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:f'(x)=cos(x)}</li><li><b>M1</b> for the Newton-Raphson formula with {m:x_0=3}, in radians</li><li><b>A1</b> for 3.14255</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <p><a class="btn btn-navy" href="index.html#joining-up">Back to Mixed problems and proofs</a> <a class="btn btn-ghost-dark" href="proofs.html">Proofs index</a> <a class="btn btn-ghost-dark" href="glossary.html">Glossary of terms</a></p>

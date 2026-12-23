@@ -1161,6 +1161,44 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="5&lt;=k&lt;8;8&gt;k&gt;=5" data-mode="exact">
+      <p class="qtext">The inequality {m:x^2-6x+k<0} has exactly three integer solutions. Find all the possible values of k, which need not be an integer. Type your answer like -1&lt;k&lt;=4.</p>
+      <ol class="ladder"><li>The curve {m:y=x^2-6x+k} has a line of symmetry. So which three integers must the solutions be?</li><li>The curve must be below the x-axis at the greatest of your three integers. What must be true at the next integer up?</li></ol>
+      <ul class="wrong">
+        <li data-if="5&lt;k&lt;8;8&gt;k&gt;5">Test {m:k=5}. The solution is then {m:1<x<5}. How many integers is that?</li>
+        <li data-if="5&lt;=k&lt;=8;8&gt;=k&gt;=5">Test {m:k=8}. The solution is then {m:2<x<4}. How many integers is that?</li>
+        <li data-if="5&lt;k&lt;=8;8&gt;=k&gt;5">Both ends are the wrong way round. Test {m:k=5} and {m:k=8} in the inequality, and count the integers.</li>
+        <li data-if="k&lt;8;8&gt;k">That makes sure there are at least three integers. You also need a condition that stops a fourth and a fifth.</li>
+        <li data-if="k&lt;9;9&gt;k">That is the condition for any solutions at all. Now count the integers between the roots.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:x^2-6x+k=(x-3)^2+k-9}, so the curve is symmetrical about {m:x=3}. If 4 is a solution, then so is 2. So three integer solutions must be 2, 3 and 4.</p>
+        <p>At {m:x=4} the curve must be below the axis: {m:16-24+k<0}, so {m:k<8}. By symmetry, {m:x=2} gives the same condition, and {m:x=3} is lower still.</p>
+        <p>At {m:x=5} the curve must not be below the axis: {m:25-30+k>=0}, so {m:k>=5}. By symmetry, {m:x=1} is not a solution either, and integers further out are higher up.</p>
+        <p>So {m:5<=k<8}. The two ends behave differently. When {m:k=5}, the roots are 1 and 5, and they are not solutions, so 5 is allowed. When {m:k=8}, the roots are 2 and 4, so only 3 is left.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="1&lt;x&lt;5;5&gt;x&gt;1" data-mode="exact">
+      <p class="qtext">Solve {m:frac(x+3, x-1)>2}, where {m:x != 1}. Take care: you do not know whether {m:x-1} is positive or negative. Type your answer like -2&lt;x&lt;=6.</p>
+      <ol class="ladder"><li>Multiplying by {m:x-1} is not safe, because its sign depends on x. What could you multiply by instead that is positive whenever {m:x != 1}?</li><li>Multiply both sides by {m:(x-1)^2}. Do not expand. Move everything to one side and take out the common factor {m:(x-1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="x&lt;5;5&gt;x">You multiplied by {m:x-1} as if it were always positive. Test {m:x=0}: the fraction is {m:-3}, which is not greater than 2.</li>
+        <li data-if="x&lt;1 or x&gt;5;x&gt;5 or x&lt;1">Your critical values are right, but check which side. Test {m:x=0} and {m:x=2} in the original inequality.</li>
+        <li data-if="1&lt;=x&lt;5;5&gt;x&gt;=1">At {m:x=1} the denominator is 0, so the fraction does not exist there.</li>
+      </ul>
+      <div class="solution">
+        <p>When {m:x != 1}, {m:(x-1)^2} is positive, so multiplying by it keeps the sign: {m:(x+3)(x-1)>2(x-1)^2}.</p>
+        <p>Move everything to the left and take out the common factor: {m:(x-1)((x+3)-2(x-1))>0}, so {m:(x-1)(5-x)>0}.</p>
+        <p>The critical values are 1 and 5, and the curve {m:y=(x-1)(5-x)} is above the axis between them. So {m:1<x<5}.</p>
+        <p>Check: {m:x=2} gives 5, which is greater than 2. {m:x=6} gives 1.8, and {m:x=0} gives {m:-3}. Both are too small.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

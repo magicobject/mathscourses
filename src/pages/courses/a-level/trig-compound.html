@@ -1111,6 +1111,39 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="1/8;0.125" data-mode="value">
+      <p class="qtext">Find the exact value of {m:cos(20deg) cos(40deg) cos(80deg)}. Type it like 3/7.</p>
+      <ol class="ladder"><li>Each angle is twice the one before. Which double-angle formula has a sine and a cosine of the same angle in it?</li><li>There is no sine in the product, so bring one in: multiply by {m:sin(20deg)}, and divide by it at the end. Then use the double-angle formula again and again.</li></ol>
+      <ul class="wrong">
+        <li data-if="1/4;0.25;1/2;0.5">You have lost a factor. Each use of {m:sin(A) cos(A)=frac(1, 2) sin(2A)} brings in another {m:frac(1, 2)}. Count how many times you used it.</li>
+      </ul>
+      <div class="solution">
+        <p>Call the product P and multiply it by {m:sin(20deg)}. Use {m:sin(A) cos(A)=frac(1, 2) sin(2A)} three times.</p>
+        <p>{m:sin(20deg) cos(20deg)=frac(1, 2) sin(40deg)}. Then {m:sin(40deg) cos(40deg)=frac(1, 2) sin(80deg)}. Then {m:sin(80deg) cos(80deg)=frac(1, 2) sin(160deg)}.</p>
+        <p>So {m:P sin(20deg)=frac(1, 8) sin(160deg)}. But {m:sin(160deg)=sin(180deg-160deg)=sin(20deg)}, which is not 0. Divide by it: {m:P=frac(1, 8)}.</p>
+        <p>The factor {m:sin(20deg)} was not in the question. You chose it because it makes the product fold up, and it leaves again at the end.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="1,2,3;1 or 2 or 3" data-mode="value">
+      <p class="qtext">The tangents of the three angles of a triangle are all positive whole numbers. Find the three tangents. Type them from smallest to largest, like 2,5,6.</p>
+      <ol class="ladder"><li>Call the angles A, B and C, with tangents a, b and c. The third angle is {m:C=180deg-(A+B)}. Use the formula for {m:tan(A+B)} to write c in terms of a and b.</li><li>Rearrange until the sum of the three tangents is equal to their product. Then ask how big the product of the two smaller tangents can be.</li></ol>
+      <ul class="wrong">
+        <li data-if="1,1,1">A tangent of 1 means an angle of {m:45deg}. Three of those add up to {m:135deg}, not {m:180deg}.</li>
+        <li data-if="1,1,2">Two angles of {m:45deg} leave {m:90deg} for the third angle, and {m:tan(90deg)} does not exist.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:tan(C)=tan(180deg-(A+B))=-tan(A+B)}, so {m:c=-frac(a+b, 1-ab)}. Multiply by {m:1-ab}: {m:c-abc=-a-b}, so {m:a+b+c=abc}.</p>
+        <p>Put the tangents in order, with {m:a<=b<=c}. Then {m:abc=a+b+c<=3c}, so {m:ab<=3}. That leaves three cases.</p>
+        <p>{m:a=1} and {m:b=1} gives {m:2+c=c}, which is impossible. {m:a=1} and {m:b=2} gives {m:3+c=2c}, so {m:c=3}. {m:a=1} and {m:b=3} gives {m:4+c=3c}, so {m:c=2}, which is the same three numbers.</p>
+        <p>So the tangents are 1, 2 and 3 (typed 1,2,3), and there is no other triangle like this. Check the angles: {m:45deg+63.4deg+71.6deg=180deg}.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

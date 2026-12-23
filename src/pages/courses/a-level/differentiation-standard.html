@@ -1180,6 +1180,39 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="1.44" data-mode="value">
+      <p class="qtext">For one value of a, with {m:a>1}, the curve {m:y=a^x} touches the line {m:y=x} at exactly one point and does not cross it. Find a, to 3 significant figures. Type only the number.</p>
+      <ol class="ladder"><li>Touching gives two facts about the same point: the curve and the line have the same height there, and the same gradient.</li><li>The two equations are {m:a^x=x} and {m:a^x ln a=1}. Put the first into the second. Then take ln of both sides of the first.</li></ol>
+      <ul class="wrong">
+        <li data-if="2.72;2.718">That is the x-coordinate of the point where they touch. Now use it to find a.</li>
+        <li data-if="0.368">That is {m:ln a}. Find a from it.</li>
+      </ul>
+      <div class="solution">
+        <p>Same height: {m:a^x=x}. Same gradient: {m:a^x ln a=1}, because the line {m:y=x} has gradient 1. Putting the first into the second gives {m:x ln a=1}.</p>
+        <p>Take ln of {m:a^x=x}: {m:x ln a=ln x}. So {m:ln x=1} and {m:x=e}.</p>
+        <p>Then {m:ln a=frac(1, e)}, so {m:a=e^(frac(1, e))=1.44} to 3 significant figures. The curve touches the line at {m:(e, e)}. A smaller base above 1 gives a curve that crosses the line twice. A bigger base gives a curve that never meets it.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="-2^2026;-(2^2026)" data-mode="exact">
+      <p class="qtext">Start with {m:y=sin(2x)} and differentiate it 2026 times. The result is {m:A sin(2x)}, where A is a number. Find A. It is a very large number, so write it as a power. Type it like 5^300 or -5^300.</p>
+      <ol class="ladder"><li>Differentiate four times and write down each result. What happens to the function, and what happens to the number in front?</li><li>The function repeats every 4 steps. What is the remainder when 2026 is divided by 4?</li></ol>
+      <ul class="wrong">
+        <li data-if="2^2026">The size is right. Check the sign: after 2 steps {m:sin(2x)} has become a negative multiple of {m:sin(2x)}.</li>
+        <li data-if="-1">The sign is right. Each time you differentiate, the 2 in the angle also comes out as a multiplier.</li>
+        <li data-if="-4052">The factors of 2 multiply together. They do not add up.</li>
+      </ul>
+      <div class="solution">
+        <p>The first four derivatives are {m:2 cos(2x)}, {m:-4 sin(2x)}, {m:-8 cos(2x)} and {m:16 sin(2x)}. After 4 steps you are back at {m:sin(2x)}, multiplied by {m:2^4}.</p>
+        <p>Each step gives one factor of 2, so after 2026 steps the size of A is {m:2^2026}.</p>
+        <p>{m:2026=4*506+2}, so the sign and the function are the same as after 2 steps: a negative multiple of {m:sin(2x)}. So {m:A=-2^2026}. In typed form this is -2^2026.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

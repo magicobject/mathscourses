@@ -1386,6 +1386,24 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="998001" data-mode="value">
+      <p class="qtext">As a decimal, {m:frac(1, 9801)} begins 0.0001020304050607. It counts, two digits at a time. There is a whole number N for which {m:frac(1, N)} begins 0.000001002003004005, counting three digits at a time. Use a binomial expansion to find N. Type only the number.</p>
+      <ol class="ladder"><li>Which power of {m:(1-x)} has an expansion with coefficients 1, 2, 3, 4 and so on?</li><li>Which value of x moves each coefficient three decimal places further on? Try it on 9801 first, with two places.</li></ol>
+      <ul class="wrong"><li data-if="999">The power is {m:-2}, so this number still has to be squared.</li><li data-if="1002001">You used {m:(1+x)^(-2)}. Its terms have alternating signs, so the decimal does not count upwards.</li><li data-if="0.998001">That is {m:(1-x)^2}. The decimal starts six places after the point, so N is 1000000 times as big.</li></ul>
+      <div class="solution"><p>The expansion is {m:(1-x)^(-2)=1+2x+3x^2+4x^3+"..."}, valid for {m:abs(x) < 1}.</p><p>Put {m:x=0.01}, which is in the range. Then {m:1+0.02+0.0003+"..."=frac(1, 0.99^2)=frac(10000, 9801)}. Divide by 10000 to get {m:frac(1, 9801)}, with the counting numbers in blocks of two digits.</p><p>For blocks of three digits put {m:x=0.001}, also in the range. Then {m:1+0.002+0.000003+"..."=frac(1, 0.999^2)=frac(1000000, 998001)}. Divide by 1000000 to get {m:frac(1, 998001)}.</p><p>So {m:N=999^2=998001}.</p></div>
+    </div>
+    <div class="q" data-answers="0.091" data-mode="value">
+      <p class="qtext">The expansion of {m:(1+x)^(-1)} is not valid when {m:x=10}. Rewrite {m:frac(1, 1+x)} so that a different binomial expansion is valid when {m:x=10}. Use its first three terms to estimate {m:frac(1, 11)}. Type your answer as a decimal.</p>
+      <ol class="ladder"><li>The rule needs a bracket that starts with 1. You could take a factor out of {m:1+x} first.</li><li>Take x out as a factor. What is left in the bracket, and how big is its second term when {m:x=10}?</li></ol>
+      <ul class="wrong"><li data-if="91">You used {m:1-x+x^2} with {m:x=10}. That expansion is not valid there, and its terms grow instead of shrinking.</li><li data-if="0.91">You expanded the new bracket correctly, but left out the factor {m:frac(1, x)} in front of it.</li><li data-if="0.111">Check the signs. The expansion of {m:(1+t)^(-1)} has alternating signs.</li></ul>
+      <div class="solution"><p>Take x out of the bracket: {m:1+x=x(1+frac(1, x))}. So {m:frac(1, 1+x)=frac(1, x)(1+frac(1, x))^(-1)}.</p><p>Expand in powers of {m:frac(1, x)}: {m:frac(1, x)(1-frac(1, x)+frac(1, x^2)-"...")}. This is valid for {m:abs(frac(1, x)) < 1}, which is {m:abs(x) > 1}. So {m:x=10} is allowed.</p><p>With {m:x=10} the first three terms are {m:0.1-0.01+0.001=0.091}. The true value of {m:frac(1, 11)} is 0.0909 to 4 decimal places.</p><p>The old expansion works for small x and the new one for large x. What you take out of the bracket decides the range.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

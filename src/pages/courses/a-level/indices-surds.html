@@ -1173,6 +1173,41 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="1 or 2 or 3 or 4 or 5" data-mode="value">
+      <p class="qtext">Find every real number x for which {m:(x^2-5x+5)^(x^2-9x+20)=1}. Type all the solutions with &ldquo;or&rdquo; between them, smallest first, like 6 or 8.</p>
+      <ol class="ladder"><li>A power can equal 1 for more than one reason. What can the base be? What can the index be?</li><li>One reason is a base of 1. Another is an index of 0. There is a third, which needs a negative base.</li></ol>
+      <ul class="wrong">
+        <li data-if="1 or 4">Those make the base equal to 1. The index can also be 0, and there is a third way, with a negative base.</li>
+        <li data-if="4 or 5">Those make the index 0. A base of 1 also works, and so does one negative base.</li>
+        <li data-if="1 or 4 or 5">You have used a base of 1 and an index of 0. What is {m:(-1)^2}?</li>
+        <li data-if="2 or 3">Those make the base {m:-1}, with an even index. The base can also be 1, and the index can be 0.</li>
+      </ul>
+      <div class="solution">
+        <p><b>Base 1.</b> {m:x^2-5x+5=1} gives {m:(x-1)(x-4)=0}, so {m:x=1} or {m:x=4}.</p>
+        <p><b>Index 0, with a base that is not 0.</b> {m:x^2-9x+20=0} gives {m:(x-4)(x-5)=0}, so {m:x=4} or {m:x=5}. The base is 1 at {m:x=4} and 5 at {m:x=5}, so both work.</p>
+        <p><b>Base {m:-1}, with an even index.</b> {m:x^2-5x+5=-1} gives {m:(x-2)(x-3)=0}. The index is 6 at {m:x=2} and 2 at {m:x=3}. Both are even, so both work.</p>
+        <p>There are no more. If the base is not 1, {m:-1} or 0, its size is not 1, and then only the index 0 gives 1. If the base is 0, the power is never 1 here, because the index is not 0 at those values of x. So the solutions are 1 or 2 or 3 or 4 or 5.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="2500" data-mode="value">
+      <p class="qtext">The gap between {m:sqrt(n)} and {m:sqrt(n+1)} gets smaller as n grows. Without a calculator, find the smallest whole number n for which {m:sqrt(n+1)-sqrt(n)} is less than {m:frac(1, 100)}. Type only the number.</p>
+      <ol class="ladder"><li>You have used a conjugate to clear a denominator. Write the gap as a fraction with denominator 1, and use the conjugate on the numerator.</li><li>The gap becomes 1 divided by a sum of two roots. How big must that sum be?</li></ol>
+      <ul class="wrong">
+        <li data-if="2499">Test it. With this n, {m:sqrt(n+1)} is exactly 50 and {m:sqrt(n)} is a little less than 50. So the sum of the roots is less than 100, and the gap is a little too big.</li>
+        <li data-if="10000;10001">You used only one of the two roots in the denominator. The gap is 1 divided by the sum of both roots.</li>
+      </ul>
+      <div class="solution">
+        <p>Multiply the numerator and the denominator by {m:sqrt(n+1)+sqrt(n)}. The numerator becomes {m:(n+1)-n=1}, so the gap is {m:frac(1, sqrt(n+1)+sqrt(n))}.</p>
+        <p>This is less than {m:frac(1, 100)} when {m:sqrt(n+1)+sqrt(n)>100}.</p>
+        <p>At {m:n=2499} the sum is {m:50+sqrt(2499)}, which is less than 100. At {m:n=2500} it is {m:sqrt(2501)+50}, which is more than 100. The sum grows with n, so the smallest n is 2500.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

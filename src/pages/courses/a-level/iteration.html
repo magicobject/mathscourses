@@ -1226,6 +1226,24 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="0.189" data-mode="value">
+      <p class="qtext">To solve {m:x^2=7} you can use {m:x_(n+1)=x_n+k(7-x_n^2)}, where k is a constant that you choose, not 0. If the values settle on a positive number, it is {m:sqrt(7)}, whatever k is. Near the root, the closer the gradient of {m:g(x)=x+k(7-x^2)} is to 0, the faster the values settle. Find the best value of k, to 3 significant figures. Type only the number.</p>
+      <ol class="ladder"><li>Differentiate g, treating k as a number.</li><li>Put the root itself into your derivative, and choose k so that the result is 0.</li></ol>
+      <ul class="wrong"><li data-if="0.378">That makes the gradient {m:-1} at the root. You want it to be 0.</li><li data-if="0.0714;0.071">You put {m:x=7} into the derivative. The root is {m:sqrt(7)}.</li></ul>
+      <div class="solution"><p>{m:g'(x)=1-2k x}. At the root this is {m:1-2k sqrt(7)}.</p><p>It is 0 when {m:k=frac(1, 2 sqrt(7))=0.189} to 3 significant figures.</p><p>This is why a small k such as 0.05 is so slow. The gradient at the root is then about 0.74, so each error is still about three quarters of the one before.</p><p>You need to know {m:sqrt(7)} to find the best k. But you can use your latest value {m:x_n} in its place: {m:k=frac(1, 2x_n)}. The rule becomes {m:x_(n+1)=x_n-frac(x_n^2-7, 2x_n)}, which is Newton&ndash;Raphson. You have built the method by tuning your own.</p></div>
+    </div>
+    <div class="q" data-answers="1024" data-mode="value">
+      <p class="qtext">The equation {m:root(3, x)=0} has one root, {m:x=0}, and the curve {m:y=root(3, x)} has no stationary points. Use Newton&ndash;Raphson on {m:f(x)=root(3, x)} with {m:x_0=1}. Find a simple rule for {m:x_(n+1)}, then use it to find {m:x_10}. Type only the number.</p>
+      <ol class="ladder"><li>Write {m:f(x)=x^(frac(1, 3))} and differentiate it.</li><li>Simplify {m:frac(f(x), f'(x))} with the laws of indices. The powers of x combine into one short term.</li></ol>
+      <ul class="wrong"><li data-if="-1024">Check the sign. The multiplier is negative, and there are ten steps, an even number.</li><li data-if="-512">You stopped one step early. That is {m:x_9}.</li><li data-if="-20">Each step multiplies by {m:-2}. You multiplied by {m:-2} once and then by 10.</li></ul>
+      <div class="solution"><p>{m:f(x)=x^(frac(1, 3))}, so {m:f'(x)=frac(1, 3) x^(-frac(2, 3))}. Then {m:frac(f(x), f'(x))=3x^(frac(1, 3)+frac(2, 3))=3x}.</p><p>So {m:x_(n+1)=x_n-3x_n=-2x_n}. Each value is twice as far from the root as the one before, on the other side.</p><p>From {m:x_0=1} the values are {m:-2}, 4, {m:-8} and so on, and {m:x_10=(-2)^10=1024}.</p><p>Every start except 0 fails in the same way, however close it is to the root. The cause is at the root itself: the tangent to the curve there is vertical, so {m:f'(0)} does not exist.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

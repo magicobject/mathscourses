@@ -787,6 +787,42 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="9.5;19/2" data-mode="value">
+      <p class="qtext">The equation {m:x frac(dy, dx)+y=6x^2}, for {m:x>0}, does not separate. The left side is the derivative of something, so there is another way in. Given that {m:y=5} when {m:x=1}, find the value of y when {m:x=2}. Type only the number.</p>
+      <ol class="ladder"><li>Two terms, one with {m:frac(dy, dx)} and one with y. Which rule for differentiating gives two terms like that?</li><li>The left side comes from the product rule. Which two things were multiplied together? Write the left side as one derivative, then integrate both sides.</li></ol>
+      <ul class="wrong">
+        <li data-if="8">You left out the constant of integration. Use {m:y=5} when {m:x=1} to find it.</li>
+        <li data-if="19">That is the value of the product {m:xy}. Divide by x to get y.</li>
+        <li data-if="11">You divided by x before you added the constant. The constant belongs to {m:xy}, so it is divided by x as well.</li>
+      </ul>
+      <div class="solution">
+        <p>By the product rule, {m:frac(d, dx)(xy)=x frac(dy, dx)+y}. That is exactly the left side, so the equation says {m:frac(d, dx)(xy)=6x^2}.</p>
+        <p>Integrate both sides: {m:xy=2x^3+c}. When {m:x=1}, {m:y=5}, so {m:5=2+c} and {m:c=3}.</p>
+        <p>So {m:y=frac(2x^3+3, x)}. At {m:x=2}, {m:y=frac(19, 2)=9.5}.</p>
+        <p>Some equations need a push before the left side is a product. For {m:frac(dy, dx)+y=x}, multiply every term by {m:e^x}. The left side is then the derivative of {m:y e^x}.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="3e^x-x-1;3e^x-1-x;-x+3e^x-1;-1+3e^x-x;-x-1+3e^x;-1-x+3e^x;3e^x-(x+1);3e^x-(1+x)" data-mode="exact">
+      <p class="qtext">The equation {m:frac(dy, dx)=x+y} does not separate, but it does if you give the right expression a new name. Solve it, given that {m:y=2} when {m:x=0}. Give y in terms of x. Type it like 5e^(2x)+x-4.</p>
+      <ol class="ladder"><li>Which part of the equation stops you separating? Call that whole expression v.</li><li>Put {m:v=x+y}. Differentiate this to write {m:frac(dv, dx)} in terms of {m:frac(dy, dx)}, and then in terms of v only.</li></ol>
+      <ul class="wrong">
+        <li data-if="3e^x-1;-1+3e^x">That is v, not y. You named {m:v=x+y}, so take x away to get y.</li>
+        <li data-if="2e^x-x;-x+2e^x">You used {m:frac(dv, dx)=v}. Differentiate {m:v=x+y} again: the derivative of x is 1, so {m:frac(dv, dx)=1+frac(dy, dx)}.</li>
+        <li data-if="3e^x">That is {m:1+v}. Take away 1 to get v, and then use {m:v=x+y} to get y.</li>
+      </ul>
+      <div class="solution">
+        <p>Put {m:v=x+y}. Then {m:frac(dv, dx)=1+frac(dy, dx)=1+v}. This separates: {m:int() frac(1, 1+v) dv=int() 1 dx}.</p>
+        <p>So {m:ln(1+v)=x+c}, which gives {m:1+v=A e^x}. When {m:x=0}, {m:v=0+2=2}, so {m:A=3}. No modulus is needed, because {m:1+v} starts at 3, which is positive.</p>
+        <p>So {m:v=3e^x-1}, and {m:y=v-x=3e^x-x-1}.</p>
+        <p>Check: {m:frac(dy, dx)=3e^x-1}, and {m:x+y=3e^x-1} as well. At {m:x=0}, {m:y=3-0-1=2}.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

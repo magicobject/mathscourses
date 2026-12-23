@@ -985,6 +985,40 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="c&gt;=6;6&lt;=c" data-mode="exact">
+      <p class="qtext">The curve {m:y=x^4+4x^3+cx^2} has no point of inflection. Find all the possible values of c. Type your answer like c&lt;2 or c&lt;=2.</p>
+      <ol class="ladder"><li>Find the second derivative. For there to be no point of inflection, what must it never do?</li><li>The second derivative is a quadratic in x. Look closely at the value of c for which it has a repeated root.</li></ol>
+      <ul class="wrong">
+        <li data-if="c&gt;6;6&lt;c">Test {m:c=6}. The second derivative is 0 at one point there, but does it change sign?</li>
+        <li data-if="c&lt;=6;6&gt;=c;c&lt;6;6&gt;c">Check the direction. When c is large, is the second derivative always positive, or does it change sign?</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(d^2y, dx^2)=12x^2+24x+2c}. A point of inflection needs this to change sign. It is a quadratic with a positive {m:x^2} term, so it changes sign only if it has two different roots.</p>
+        <p>The discriminant is {m:24^2-4*12*2c=576-96c}. No change of sign needs {m:576-96c<=0}, so {m:c>=6}.</p>
+        <p>The end value {m:c=6} is allowed. There, {m:frac(d^2y, dx^2)=12(x+1)^2}. It is 0 at {m:x=-1}, but it is positive on both sides, so the curve is convex and has no point of inflection.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="2,4;a=2,b=4" data-mode="exact">
+      <p class="qtext">a and b are different positive whole numbers with {m:a<b} and {m:a^b=b^a}. There is only one such pair. Find a and b. Type them like 3,5, with a first.</p>
+      <ol class="ladder"><li>Take natural logarithms of both sides. Then rearrange so that only a is on one side and only b is on the other.</li><li>You now have the same expression in a and in b. Sketch {m:y=frac(ln(x), x)} for {m:x>0}. Where is its highest point, and what does that say about a?</li></ol>
+      <ul class="wrong">
+        <li data-if="2,3">Check: {m:2^3=8} but {m:3^2=9}. They are close, but they are not equal.</li>
+        <li data-if="4,2">Those are the right numbers in the wrong order. a is the smaller one.</li>
+      </ul>
+      <div class="solution">
+        <p>Taking logarithms, {m:b ln(a)=a ln(b)}. Divide by {m:ab}: {m:frac(ln(a), a)=frac(ln(b), b)}. So the curve {m:y=frac(ln(x), x)} has the same height at a and at b.</p>
+        <p>{m:frac(dy, dx)=frac(1-ln(x), x^2)}, which is positive for {m:x<e} and negative for {m:x>e}. The curve rises to its maximum at {m:x=e} and then falls, so it can have the same height at two points only if they are on opposite sides of {m:x=e}. As {m:e=2.718} to 3 decimal places, a is 1 or 2.</p>
+        <p>If {m:a=1}, the height is {m:ln(1)=0}. For {m:x>1} the curve is above the axis, so there is no b.</p>
+        <p>If {m:a=2}, then {m:b=4} works, because {m:2^4=16=4^2}. The curve falls all the way after {m:x=e}, so it reaches this height only once there.</p>
+        <p>So a = 2 and b = 4 (typed 2,4). The sketch has checked every whole number at once.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

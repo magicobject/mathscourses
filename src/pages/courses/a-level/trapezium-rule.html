@@ -1100,6 +1100,24 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="4.4" data-mode="value">
+      <p class="qtext">The trapezium rule gives 5.2 for an integral with 2 strips, and 4.6 for the same integral with 4 strips. For this curve, halving the strip width makes the error exactly a quarter of what it was. Find the exact value of the integral. Type only the number.</p>
+      <ol class="ladder"><li>Call the error with 4 strips e. What is the error with 2 strips, in terms of e?</li><li>The exact value is the same both times. So what is the difference between the two estimates, in terms of e?</li></ol>
+      <ul class="wrong"><li data-if="4.9">That is halfway between the two estimates. The estimate with more strips is much closer, so the two do not count equally.</li><li data-if="4">You took the whole difference between the estimates away from 4.6. The difference is more than the error that is left.</li><li data-if="4.45">You took away a quarter of the difference between the estimates. The difference is not the first error. It is the first error minus the second.</li></ul>
+      <div class="solution"><p>Let the exact value be I and the error with 4 strips be e. Then {m:4.6=I+e} and {m:5.2=I+4e}. Subtract: {m:3e=0.6}, so {m:e=0.2} and {m:I=4.6-0.2=4.4}.</p><p>Check: the errors are {m:5.2-4.4=0.8} and {m:4.6-4.4=0.2}, and 0.2 is a quarter of 0.8.</p><p>In one line, {m:I=frac(4*4.6-5.2, 3)}. Two estimates that are both wrong make one that is right, because you know how their errors are linked. For most smooth curves the new error is only about a quarter of the old one, so this gives a better estimate and not the exact value.</p></div>
+    </div>
+    <div class="q" data-answers="-3" data-mode="value">
+      <p class="qtext">The trapezium rule with 1 strip is used on {m:int(0, 2) (x^3+kx^2) dx}. For one value of k it gives the exact value, although the curve is not a straight line. Find k. Type only the number.</p>
+      <ol class="ladder"><li>With 1 strip, only the heights at the two ends are used. Write the estimate in terms of k.</li><li>Integrate to get the exact value in terms of k. Then put the two expressions equal.</li></ol>
+      <ul class="wrong"><li data-if="3">Check the signs when you collect the terms in k.</li><li data-if="0">You used {m:h=1}. With 1 strip from 0 to 2, the width is 2, so {m:frac(h, 2)=1}.</li></ul>
+      <div class="solution"><p>With 1 strip, {m:h=2}. The end heights are 0 and {m:8+4k}, so the estimate is {m:frac(2, 2)(0+8+4k)=8+4k}. The exact value is {m:[frac(x^4, 4)+frac(kx^3, 3)]_0^2=4+frac(8k, 3)}.</p><p>Put them equal: {m:8+4k=4+frac(8k, 3)}, so {m:frac(4k, 3)=-4} and {m:k=-3}. Both are then {m:-4}.</p><p>Why it works: for {m:y=x^3-3x^2} the second derivative is {m:6x-6}. The curve bends downwards for x below 1 and upwards for x above 1. It has half-turn symmetry about its point at {m:x=1}, so the error in the first half is cancelled by the error in the second. A rule that gives the exact value does not prove that the graph is a straight line.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

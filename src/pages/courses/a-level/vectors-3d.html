@@ -1212,6 +1212,42 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="30" data-mode="value">
+      <p class="qtext">A vector {m:col(p, q, r)} has magnitude 3, and p, q and r are all integers (they can be negative or 0). How many different vectors like this are there? Type only the number.</p>
+      <ol class="ladder"><li>{m:p^2+q^2+r^2=9}. Find every way to make 9 by adding three square numbers. 0 counts as a square number.</li><li>For each way, count the orders. Then count the choices of sign.</li></ol>
+      <ul class="wrong">
+        <li data-if="6">Count again. 9 can be made as {m:9+0+0} and as {m:4+4+1}, and each number that is not 0 can be positive or negative.</li>
+        <li data-if="24">Those are the vectors made from 2, 2 and 1. There are also vectors along the axes.</li>
+        <li data-if="27">Check the vectors along the axes. The one part that is not 0 can be 3 or {m:-3}.</li>
+      </ul>
+      <div class="solution">
+        <p>The square numbers up to 9 are 0, 1, 4 and 9. Three of them add up to 9 in only two ways: {m:9+0+0} and {m:4+4+1}. (Without a 9, the largest total with only one 4 is {m:4+1+1=6}, and {m:4+4+4} is too big, so exactly two 4s are needed.)</p>
+        <p><b>{m:9+0+0}:</b> the part that is not 0 has 3 possible places, and it is 3 or {m:-3}. That gives {m:3*2=6} vectors.</p>
+        <p><b>{m:4+4+1}:</b> the 1 has 3 possible places. Each of the three parts can be positive or negative, which is {m:2*2*2=8} choices. That gives {m:3*8=24} vectors.</p>
+        <p>The total is {m:6+24=30}. All 30 points are on a sphere of radius 3 with its centre at the origin.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="sqrt(74);&#8730;74;sqrt74" data-mode="exact">
+      <p class="qtext">A closed box measures 3 cm by 4 cm by 5 cm. A spider is at one corner, and a fly is at the corner furthest from it. The spider can only walk on the outside of the box. Find the exact length, in centimetres, of its shortest path to the fly. Type it like sqrt(13).</p>
+      <ol class="ladder"><li>The path crosses two faces. Unfold those two faces so that they lie flat, side by side. What does the shortest path look like then?</li><li>There is more than one pair of faces to unfold, and they do not all give the same length. Try each one.</li></ol>
+      <ul class="wrong">
+        <li data-if="sqrt(50);sqrt50;5sqrt(2);5sqrt2">That is the space diagonal, straight through the inside of the box. The spider has to stay on the surface.</li>
+        <li data-if="sqrt(80);sqrt80;4sqrt(5);4sqrt5">That is the straight path for one way of unfolding: a rectangle 8 cm by 4 cm. Another way is shorter.</li>
+        <li data-if="sqrt(90);sqrt90;3sqrt(10);3sqrt10">That is the straight path for one way of unfolding: a rectangle 9 cm by 3 cm. Another way is shorter.</li>
+        <li data-if="12">That is the length along three edges. Cutting across the faces is shorter.</li>
+      </ul>
+      <div class="solution">
+        <p>Unfold two faces that share an edge into one flat rectangle. The shortest path across it is a straight line, the diagonal. The shared edge is one side of the rectangle, and the other two measurements add up to make the other side.</p>
+        <p>Shared edge 5: {m:(3+4)^2+5^2=74}. Shared edge 4: {m:(3+5)^2+4^2=80}. Shared edge 3: {m:(4+5)^2+3^2=90}.</p>
+        <p>The smallest is 74, so the shortest path is sqrt(74) cm, about 8.60 cm. The shortest path keeps the longest edge as the shared one. The straight line through the box, {m:sqrt(3^2+4^2+5^2)=sqrt(50)} cm, is shorter still, but the spider cannot use it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

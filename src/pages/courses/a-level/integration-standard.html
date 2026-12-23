@@ -1240,6 +1240,42 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">No rule on this page gives {m:int() sec(x) dx} directly. For {m:-frac(pi, 2)<x<frac(pi, 2)}, write {m:sec(x)} as a fraction by multiplying it by an expression and dividing by the same expression. Which expression makes the numerator the derivative of the denominator?</p>
+      <ul class="options">
+        <li data-why="The numerator becomes 1 and the denominator is cos(x). The derivative of cos(x) is -sin(x), not 1.">cos(x)</li>
+        <li data-why="The numerator becomes sec(x) tan(x), which is the derivative of sec(x). But the denominator is tan(x).">tan(x)</li>
+        <li data-correct>sec(x) + tan(x)</li>
+      </ul>
+      <ol class="ladder"><li>Whatever you multiply by, the numerator has {m:sec(x)} as a factor. Which functions have a derivative with {m:sec(x)} as a factor?</li><li>For each choice, write the new numerator, then differentiate the new denominator. Compare the two.</li></ol>
+      <div class="solution">
+        <p>Choose sec(x) + tan(x). Then {m:sec(x)=frac(sec^2(x)+sec(x) tan(x), sec(x)+tan(x))}.</p>
+        <p>The derivative of {m:sec(x)} is {m:sec(x) tan(x)}, and the derivative of {m:tan(x)} is {m:sec^2(x)}. So the numerator is exactly the derivative of the denominator.</p>
+        <p>So {m:int() sec(x) dx=ln(sec(x)+tan(x))+c}. No modulus is needed: {m:sec(x)+tan(x)=frac(1+sin(x), cos(x))}, which is positive for these values of x.</p>
+        <p>Multiplying by a fraction equal to 1 changes nothing except the shape, and here the shape is what matters. Can you find the matching expression for {m:cosec(x)}? The derivatives of {m:cosec(x)} and {m:cot(x)} will help.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="ln(3/2);ln(1.5);ln3-ln2;ln(3)-ln(2)" data-mode="value">
+      <p class="qtext">Find the exact value of {m:int(0, ln 3) frac(1, 1+e^x) dx} as a single logarithm. The numerator is not a multiple of the derivative of the denominator, so change the fraction first. Type it like ln(7/5).</p>
+      <ol class="ladder"><li>The derivative of {m:1+e^x} is {m:e^x}. Can you write the numerator 1 so that both {m:1+e^x} and {m:e^x} appear in it?</li><li>Write {m:1=(1+e^x)-e^x} and split the fraction into two parts. You can integrate each part.</li></ol>
+      <ul class="wrong">
+        <li data-if="ln2;ln(2)">You integrated to {m:ln(1+e^x)}. Differentiate that to check: it gives {m:frac(e^x, 1+e^x)}, so the numerator does not match.</li>
+        <li data-if="ln(2/3);ln2-ln3;ln(2)-ln(3)">Check the signs. The integrand is positive, so the integral cannot be negative.</li>
+        <li data-if="0.405;0.4055;0.41">That is the decimal value. The question asks for an exact answer, so leave it as a logarithm.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:frac(1, 1+e^x)=frac((1+e^x)-e^x, 1+e^x)=1-frac(e^x, 1+e^x)}. The second part has the form {m:frac(f'(x), f(x))}. So an antiderivative is {m:F(x)=x-ln(1+e^x)}.</p>
+        <p>{m:F(ln 3)=ln 3-ln 4} and {m:F(0)=-ln 2}. So the integral is {m:ln 3-ln 4+ln 2=ln(frac(3, 2))}, about 0.405.</p>
+        <p>There is another way in. Multiply the numerator and the denominator by {m:e^(-x)} to get {m:frac(e^(-x), e^(-x)+1)}. Now the numerator is {m:-1} times the derivative of the denominator, so an antiderivative is {m:-ln(1+e^(-x))}.</p>
+        <p>The two antiderivatives look different, but they are equal: {m:1+e^(-x)=frac(1+e^x, e^x)}, so {m:ln(1+e^(-x))=ln(1+e^x)-x}.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

@@ -1150,6 +1150,40 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="11,10;11, 10" data-mode="exact">
+      <p class="qtext">The vectors {m:col(8, 15)} and {m:col(12, 5)} start at the same point. Find a vector that points exactly halfway between them, so that it cuts the angle between them in half. Use the smallest whole-number components you can. Type it like (3, -2).</p>
+      <ol class="ladder"><li>Adding the two vectors gives the diagonal of a parallelogram. For which kind of parallelogram does the diagonal cut the angle in half?</li><li>You need two vectors with these directions but with equal lengths. Find each magnitude, and make unit vectors. Then add them.</li></ol>
+      <ul class="wrong">
+        <li data-if="20,20;20, 20;1,1;1, 1">You added the vectors as they are. They have different lengths, 17 and 13, so the sum leans towards the longer one.</li>
+        <li data-if="308,280;308, 280;77,70;77, 70;154,140;154, 140;44,40;44, 40;22,20;22, 20">The direction is right. Divide both components by their highest common factor.</li>
+      </ul>
+      <div class="solution">
+        <p>The diagonal of a parallelogram cuts the angle in half only when the sides are equal, so that the shape is a rhombus. The magnitudes here are {m:sqrt(8^2+15^2)=17} and {m:sqrt(12^2+5^2)=13}, so adding the vectors as they are does not work.</p>
+        <p>Use unit vectors, which both have length 1. Their sum is {m:frac(1, 17)col(8, 15)+frac(1, 13)col(12, 5)}.</p>
+        <p>Only the direction matters, so multiply by {m:17*13}: {m:13*col(8, 15)+17*col(12, 5)=col(104, 195)+col(204, 85)=col(308, 280)}. Divide by 28 to get {m:col(11, 10)}.</p>
+        <p>Check the directions, measured from the positive x-axis: {m:col(8, 15)} is at {m:61.9deg}, {m:col(12, 5)} is at {m:22.6deg} and {m:col(11, 10)} is at {m:42.3deg}, which is halfway to 1 decimal place.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="11,7;11, 7" data-mode="exact">
+      <p class="qtext">The points {m:(1, 1)}, {m:(5, 2)} and {m:(7, 6)} are three corners of a parallelogram. You are not told their order round the shape, so the fourth corner could be in more than one place. Find the possible fourth corner that is furthest from the origin. Type it like (2, 5).</p>
+      <ol class="ladder"><li>Any one of the three given corners could be the one opposite the fourth corner. So how many cases are there?</li><li>Choose which corner is opposite the fourth one. Then go from that corner to each of the other two, one journey after the other.</li></ol>
+      <ul class="wrong">
+        <li data-if="3,5;3, 5">That is a possible corner, with {m:(5, 2)} opposite it. Try the other two cases as well.</li>
+        <li data-if="-1,-3;-1, -3">That is a possible corner, with {m:(7, 6)} opposite it. Its distance from the origin is {m:sqrt(10)}, and another case is further away.</li>
+      </ul>
+      <div class="solution">
+        <p>Call the given corners A, B and C, in the order in the question. If A is opposite the fourth corner, its position vector is <b>b</b> + <b>c</b> &minus; <b>a</b>. The other two cases work the same way.</p>
+        <p>A opposite: {m:col(5, 2)+col(7, 6)-col(1, 1)=col(11, 7)}. B opposite: {m:col(1, 1)+col(7, 6)-col(5, 2)=col(3, 5)}. C opposite: {m:col(1, 1)+col(5, 2)-col(7, 6)=col(-1, -3)}.</p>
+        <p>The fourth corner must be opposite one of A, B and C, so there are only these three. Their distances from the origin are {m:sqrt(170)}, {m:sqrt(34)} and {m:sqrt(10)}. The furthest is {m:(11, 7)}.</p>
+        <p>Draw all three. They make a larger triangle, and A, B and C are the midpoints of its sides.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>
