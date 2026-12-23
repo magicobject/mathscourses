@@ -63,9 +63,9 @@ for (const mission of live) {
     }
   });
   test(`${mission.id}: every claim question is asked as "Is it true?"`, () => {
-    for (const match of html.matchAll(/data-ks1-answer="claim"[^>]*>\s*<p class="qtext">([^<]*)<\/p>/g)) {
-      assert.match(match[1], /^Is it true\?/, match[1]);
-    }
+    const claimPrompts = [...html.matchAll(/data-ks1-answer="claim"(?:(?!data-ks1-answer=)[\s\S])*?<p class="qtext">([^<]*)<\/p>/g)];
+    assert.equal(claimPrompts.length, html.match(/data-ks1-answer="claim"/g)?.length ?? 0, 'every claim question has a plain qtext');
+    for (const [, prompt] of claimPrompts) assert.match(prompt, /^Is it true\?/, prompt);
   });
   test(`${mission.id}: a picture that belongs to a question comes before its words`, () => {
     // Owner decision (21 Dec 2026): the picture sits at the top of the question.

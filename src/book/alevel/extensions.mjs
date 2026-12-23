@@ -1149,7 +1149,7 @@ export const EXTENSIONS = {
   },
 
   'integration-standard': {
-    deeper: `<p>The power rule {m:int() x^n dx = frac(x^(n+1), n + 1)} fails for {m:n = -1}, because it would divide by 0. The integral of {m:frac(1, x)} is a new function, {m:ln x}. Some books define {m:ln x} as the area under {m:frac(1, t)} from {m:t = 1} to {m:t = x}, and then show that it has all the usual properties of a logarithm. The link between the area under {m:frac(1, x)} and logarithms was noticed in the 1600s, with the owneroire de Saint-Vincent usually credited with an early form of it.</p>
+    deeper: `<p>The power rule {m:int() x^n dx = frac(x^(n+1), n + 1)} fails for {m:n = -1}, because it would divide by 0. The integral of {m:frac(1, x)} is a new function, {m:ln x}. Some books define {m:ln x} as the area under {m:frac(1, t)} from {m:t = 1} to {m:t = x}, and then show that it has all the usual properties of a logarithm. The link between the area under {m:frac(1, x)} and logarithms was noticed in the 1600s, with de Saint-Vincent, a Flemish mathematician, usually credited with an early form of it.</p>
 <p>The integral of {m:frac(1, x)} for a negative {m:x} is written {m:ln abs(x)}, because the logarithm itself is only defined for positive numbers. The modulus makes the formula work on both sides of 0.</p>
 <p>Not every function that you can write down has an integral you can write using the standard functions. The curve {m:e^(-x^2)}, which is the shape of the bell curve in statistics, is a famous case: its antiderivative is not a combination of the functions on this page. The area under it still exists, and it is found numerically or by special methods.</p>`,
     next: {

@@ -89,7 +89,7 @@ const CASES = [
   // mixed review
   { q: 'stack of bricks', keys: [potentialEnergy(3.5, 9)], sig: true, wrongs: [3.5 * 9] },
   { q: 'toy train is released from rest', keys: [speedAfterFall(0, 0.45)], sig: true, wrongs: [2 * G * 0.45] },
-  { q: 'basketball of mass 0.2 kilograms', keys: [(kineticEnergy(0.2, 16) - kineticEnergy(0.2, 10)) / (0.2 * G)], sig: true, wrongs: [sig(16 ** 2 / (2 * G))] },
+  { q: 'basketball of mass 0.6 kilograms', keys: [(kineticEnergy(0.6, 16) - kineticEnergy(0.6, 10)) / (0.6 * G)], sig: true, wrongs: [sig(16 ** 2 / (2 * G))] },
   { q: 'girl of mass 40 kilograms slides', keys: [potentialEnergy(40, 2.5) - kineticEnergy(40, 4.5)], sig: true, wrongs: [sig(potentialEnergy(40, 2.5)), sig(kineticEnergy(40, 4.5))] },
   { q: 'lift of mass 600 kilograms descends', keys: [potentialEnergy(600, -24)], sig: true, wrongs: [sig(potentialEnergy(600, 24))] },
   // exam question 1: the smooth track with a rough section

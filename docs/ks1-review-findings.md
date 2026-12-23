@@ -129,3 +129,71 @@ Every one got the standard fixes: instructions before each tool with the printed
 - Confusing: "Add a row. Add a column." without "Press"; "Count forwards in 2s" is not a button.
 - Done: buttons named, "Press Count forwards 3 times. Say each number."
 - Left: the number track is set to count in 2s; the step buttons sit apart (tool finding).
+
+## Batch 4 (8 Year 2 missions)
+
+All eight lost their template "On this page" lines ("Pip says hello. Think how to ...", "Think. Is it always true?"): each now says what that step teaches.
+
+### Every "Find every one" step (also fixed in six missions reviewed earlier)
+- Confusing: the step named only "Move one to part 1", which cannot reach every pair from the starting split.
+- Done: "Press Move one to part 1 or 2." in y1-add-sub-language, y1-add-sub-problems, y1-bonds-5, y1-bonds-10, y1-fact-families, y1-sub-20 and y2-order-inverse.
+
+### y2-as-problems (Add or take away?)
+- Confusing: tool steps did not name buttons; one claim had no message for "No not once".
+- Done: buttons named, a second wrong-answer message added.
+
+### y2-compare-order (Which number is more?)
+- Wrong: "A number with more ones is always greater" was marked "No not once", though one of its own examples (35 and 31) fits.
+- Done: now "A number with more ones is greater", marked "Some of the time", with a message for each other answer.
+
+### y2-count-steps (Count in 3s)
+- Confusing: the 3s mission showed 15 counters in rows of five.
+- Done: an array with 3 in each row, counted in 3s; "count on and back" named by button.
+
+### y2-facts-20 (Facts to 20)
+- Confusing: "red" and "green" apples that look the same; "Hop on 2" without saying to press it twice.
+- Done: Pip and Dot each have a group; presses counted out.
+- Left: "Make 17 with 2 parts" cannot be answered wrongly (tool finding); "Take away in any order. It is the same." is marked "No not once", though it is true when the two numbers match.
+
+### y2-md-facts and y2-md-problems (Times and divide)
+- Confusing: "Turn the array", "Move 6 counters" and "Show 3 trays" did not say what to press.
+- Done: buttons and taps named; the times claim has a message for each wrong answer.
+- Left: the counters tool has one mat, so separate groups are only in the child's head.
+
+### y2-odd-even (Odd and even)
+- Confusing: tool steps did not say what to tap or press.
+- Done: taps and "Count forwards" named.
+
+### y2-order-inverse (Swap and check)
+- Confusing: "Swap the parts" with no way named; "?" in two questions and one line, which the voice reads badly.
+- Done: "Press Move one to part 2 three times."; "What add 6 makes 15?" in words.
+- Left: "Take away in any order" as above.
+
+## Batch 5 (the last 8 Year 2 missions)
+
+This finishes the review: all 37 live missions have been through it.
+
+### Claims marked "No" that are true when the numbers match (fixes the "Left" notes in batch 4)
+- Wrong: "Take away in any order. It is the same." (y2-facts-20, y2-order-inverse) and "Divide in any order is the same." (y2-md-facts).
+- Done: each names its numbers ("9 take away 5 is 5 take away 9."), so "No not once" is exactly right, with a message for each other answer and examples about those numbers.
+
+### y2-patterns (Find the pattern)
+- Wrong: "Every number in the 5s pattern has last digit 5" was marked "No not once", though one of its own examples fits.
+- Done: "A number in the 5s pattern has last digit 5", marked "Some of the time".
+
+### y2-place-value-problems (Tens and ones problems)
+- Confusing: tool steps without button names; a question ending in "?" as a number.
+- Done: buttons named; "28, 38, 48. What comes next?"
+
+### y2-sub-ones-tens and y2-sub-two-digit (Take away)
+- Confusing: "Show 36" when the tool already shows it.
+- Done: "You start with 36", presses counted out; the swap claim says what the swap is for and has a clue.
+
+### y2-tens-ones (Tens and ones)
+- Confusing: "Add tens. Add ones." and "Hop on in 10s." named no button.
+- Done: buttons named, each instruction before its tool.
+
+### y2-times-10, y2-times-2 and y2-times-5 (Times tables)
+- Confusing: questions ending "= ?"; one clue asked for a button that is not on that step.
+- Done: "What is 6 × 10?"; buttons named; the clue now says "Count in 2s."
+- Left: none.

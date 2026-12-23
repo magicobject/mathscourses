@@ -29,7 +29,9 @@ const regionOf = (page) => {
   const start = html.indexOf(NEW_SECTION_START[page]);
   assert.ok(start > 0, `${page}: the new sections are missing`);
   const startOfSection = html.lastIndexOf('<section', start);
-  const end = html.indexOf('<h2>I can', start);
+  // The "Explain the idea" box (docs/explain-the-idea-design.md) sits between the new sections and "I can", and is not one of them.
+  const explainBox = html.indexOf('<section class="explain-idea"', start);
+  const end = explainBox > 0 ? explainBox + 1 : html.indexOf('<h2>I can', start);
   assert.ok(end > start, `${page}: the "I can" section must come after the new sections`);
   return { html, region: html.slice(startOfSection, html.lastIndexOf('<section', end)), start: startOfSection, endOfRegion: html.lastIndexOf('<section', end) };
 };
@@ -172,7 +174,7 @@ test('headings keep the outline: new sections are h2, their parts h3, and every 
 
 test('new sections go in at the end of each page, just before "I can": nothing is put in front of an existing question', () => {
   for (const [page, { html, endOfRegion }] of Object.entries(regions)) {
-    assert.ok(/^<section>\s*<div class="wrap narrow">\s*<h2>I can/.test(html.slice(endOfRegion)), `${page}: "I can" follows the new region directly`);
+    assert.ok(/^(?:<section class="explain-idea"[\s\S]*?<\/section>\s*)?<section>\s*<div class="wrap narrow">\s*<h2>I can/.test(html.slice(endOfRegion)), `${page}: "I can" follows the new region directly`);
   }
   const frozen = JSON.parse(readFileSync(join(root, 'test-unit', 'fixtures', 'question-ids.json'), 'utf8'));
   for (const page of Object.keys(SPEC)) assert.ok(page in frozen, `${page} is frozen in question-ids.json`);

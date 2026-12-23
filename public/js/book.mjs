@@ -17,6 +17,7 @@ import { calcAllowed, layoutFor, createCalculator, usesPageCalculator } from './
 import { parseRanges, rangeBanner } from './book-ranges.mjs';
 import { isReviewMode, annotateForReview, startReviewMode } from './book-review.mjs';
 import { ks2Praise, routeTo } from './book-praise.mjs';
+import { startExplain, clearNotesStore } from './book-explain.mjs';
 
 const REVIEW = isReviewMode(window.location.search);
 
@@ -2085,14 +2086,16 @@ function start() {
   keyPageTools();
   showMarksSummary();
   enhanceChecklists();
+  startExplain(BOOK_ID);
   enhanceTerms();
   enhanceEquations();
   enhanceGlossary();
   updateProgress();
   document.querySelector('[data-reset-progress]')?.addEventListener('click', () => {
-    if (window.confirm('Clear all your saved ticks and answers on this device?')) {
+    if (window.confirm('Clear all your saved ticks, answers and notes on this device?')) {
       saveChange((progress) => Object.assign(progress, emptyStore()));
       try { window.localStorage.removeItem(READ_KEY); } catch { /* storage may be unavailable */ }
+      try { clearNotesStore(window.localStorage, BOOK_ID); } catch { /* storage may be unavailable */ }
       window.location.reload();
     }
   });

@@ -77,3 +77,7 @@ Which three sticks make a triangle, cutting off the corners of a triangle (with 
 A path by age: binary cards (7 to 11), counting with eight fingers (8 to 12), sixteen digits and computer colours (11 to 14), any number base (14 and up), joined by "Keep exploring". The strand now has 32 pages.
 
 Older readers (16+): "What the triangle inequality leads to" follows the three-sticks page (modulus, polynomial bounds, Cauchy-Schwarz, Ravi substitution). A separate inequalities set only once there are three or four such pages (AM-GM and Cauchy-Schwarz next). The strand now has 33 pages.
+
+"One number, three ways to write it" (11 to 14) joins binary, octal and hex by grouping digits, with bytes and processors; counting with eight fingers and hex colours lead to it. The strand now has 34 pages.
+
+"Euclid: start with a few things, prove the rest" (12 and up, proof) covers axioms, postulates, theorems and proof, the gap in the first proof and the parallel postulate. The strand now has 35 pages.

@@ -22,6 +22,26 @@ export function readBuildId() {
   return buildId;
 }
 
+// The tags that chat apps and social sites read to show a title, a description and a picture for a shared link. They
+// are only read by whoever fetches the link: a visitor's browser loads nothing extra. The picture is public/img/share-card.png.
+export function linkPreviewTags({ title, description, url }) {
+  const image = `${SITE_ORIGIN}/img/share-card.png`;
+  const tags = [
+    ['property', 'og:type', 'website'],
+    ['property', 'og:site_name', 'Maths Courses'],
+    ['property', 'og:locale', 'en_GB'],
+    ['property', 'og:title', title],
+    ['property', 'og:description', description],
+    ['property', 'og:url', url],
+    ['property', 'og:image', image],
+    ['property', 'og:image:width', '1200'],
+    ['property', 'og:image:height', '630'],
+    ['property', 'og:image:alt', 'Maths Courses: free online maths, from primary school to A level'],
+    ['name', 'twitter:card', 'summary_large_image'],
+  ];
+  return tags.map(([key, name, value]) => `<meta ${key}="${name}" content="${String(value).replaceAll('"', '&quot;')}">\n`).join('');
+}
+
 export function loadShell(root) {
   const read = (path) => readFileSync(join(root, path), 'utf8');
   return {
@@ -68,6 +88,7 @@ export function renderShell({ shell, nav, merged, content, isBook, searchBox = '
   if (merged.canonical !== false) {
     const canonicalPath = merged.canonicalPath ?? `${merged.slug}.html`;
     extraHead += `<link rel="canonical" href="${SITE_ORIGIN}/${canonicalPath}">\n`;
+    extraHead += linkPreviewTags({ title: merged.title, description: merged.description, url: `${SITE_ORIGIN}/${canonicalPath}` });
   }
   for (const font of merged.preloadFonts ?? []) {
     extraHead += `<link rel="preload" href="${base}${font}" as="font" type="font/woff2" crossorigin>\n`;
