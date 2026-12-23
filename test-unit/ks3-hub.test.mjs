@@ -97,6 +97,17 @@ test('questions after an "optional" heading are not core, until the next heading
   assert.deepEqual(countQuestions('<h2>x</h2>'), { total: 0, coreNumbers: [] });
 });
 
+test('a question whose own text says "Optional, GCSE topic" is not core, but a note between questions changes nothing', () => {
+  const page = [
+    '<h2>Challenge</h2>',
+    '<div class="q"><p class="qtext"><span class="qtag">Challenge</span> <b>Optional, GCSE topic.</b> Solve it.</p></div>',
+    '<div class="q"><p class="qtext" data-say="Two">Two</p></div>',
+    '<p class="muted"><b>Optional, GCSE topic.</b> A note about an example.</p>',
+    '<div class="q"><p class="qtext">Three</p></div>',
+  ].join('\n');
+  assert.deepEqual(countQuestions(page), { total: 3, coreNumbers: [2, 3] });
+});
+
 test('the built hub: a check-up card says Check-up (not Number), and every live card carries its core question numbers', () => {
   const card = (id) => hub.match(new RegExp(`<li class="ks3-card [^"]*" data-unit="${id}"[\\s\\S]*?</li>`))[0];
   for (const id of ['y7-ready', 'y9-ready-gcse']) {

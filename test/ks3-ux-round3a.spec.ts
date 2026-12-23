@@ -227,11 +227,12 @@ test('C6: "Ready for Year 7?" and "Ready for GCSE?" are labelled Check-up, not N
 });
 
 // ---------- C7: "Finished?" says how many questions are core ----------
+// Optional: a question in a section whose heading says so, or one that says "Optional, GCSE topic" itself (owner decision, 22 Dec 2026).
 
 test('C7: "Finished?" says how many of the questions finish the unit, and counts only core ones for "Unit complete"', async ({ page }) => {
   await page.goto(OPTIONAL_UNIT);
   const total = await page.locator('.q-live').count();
-  const optional = await page.locator('.q-live').evaluateAll((questions) => questions.filter((q) => /optional/i.test(q.closest('section')?.querySelector('h2')?.textContent ?? '')).length);
+  const optional = await page.locator('.q-live').evaluateAll((questions) => questions.filter((q) => /optional/i.test(q.closest('section')?.querySelector('h2')?.textContent ?? '') || (q.querySelector('.qtext')?.textContent ?? '').includes('Optional, GCSE topic')).length);
   expect(optional).toBeGreaterThan(0);
   const state = page.locator('[data-ks3-finish-state]');
   await expect(state).toHaveText(`0 of ${total} questions answered so far. ${total - optional} core questions finish the unit; the other ${optional} are optional.`);
@@ -246,7 +247,7 @@ test('C7: a unit with no optional questions says every question counts', async (
 test('C7: answering every core question (not the optional ones) says the unit is complete', async ({ page }) => {
   const done: Record<string, boolean> = {};
   await page.goto(OPTIONAL_UNIT);
-  const ids = await page.locator('.q-live').evaluateAll((questions) => questions.map((q) => ({ id: (q as HTMLElement).dataset.qid!, optional: /optional/i.test(q.closest('section')?.querySelector('h2')?.textContent ?? '') })));
+  const ids = await page.locator('.q-live').evaluateAll((questions) => questions.map((q) => ({ id: (q as HTMLElement).dataset.qid!, optional: /optional/i.test(q.closest('section')?.querySelector('h2')?.textContent ?? '') || (q.querySelector('.qtext')?.textContent ?? '').includes('Optional, GCSE topic') })));
   for (const { id, optional } of ids) if (!optional) done[id] = true;
   await saveProgress(page, done);
   await page.reload();
