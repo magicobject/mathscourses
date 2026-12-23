@@ -512,7 +512,7 @@ export const BIG_IDEAS_PAGES = [
     idea: 'proof',
     next: [
       { id: 'triangle-inequality', why: 'Which lengths can make a triangle at all?' },
-      { id: 'pythagoras-picture', why: 'Another picture that shows why, this time about squares.' },
+      { id: 'euclid-axioms', why: 'How can we be sure a fact holds for every triangle?' },
     ],
     ages: '6 to 11',
     band: 'younger',
@@ -694,6 +694,25 @@ export const BIG_IDEAS_PAGES = [
     navLabel: 'Binary, octal, hex',
     titleContains: 'Three Ways',
     headingPattern: 'One number, three ways to write it',
+  },
+  {
+    id: 'euclid-axioms',
+    courseTopics: ['ks3/y7-constructions', 'gcse/proof'],
+    extraCss: ['css/big-ideas.css'],
+    idea: 'proof',
+    next: [
+      { id: 'triangle-angles', why: 'A famous fact that Euclid proved.' },
+      { id: 'infinite-primes', why: 'Another of Euclid\'s proofs: the primes never run out.' },
+    ],
+    ages: '12 and up',
+    band: 'older',
+    question: 'How did Euclid build geometry from a few starting points?',
+    pictureSvg: '<svg viewBox="0 0 60 60" width="60" height="60" aria-hidden="true" focusable="false"><g fill="none" stroke="#1d1b2e" stroke-width="1.5"><circle cx="23" cy="34" r="16"/><circle cx="39" cy="34" r="16"/></g><path d="M23 34 L39 34 L31 20 Z" fill="#fff3c4" stroke="#1d1b2e" stroke-width="2" stroke-linejoin="round"/></svg>',
+    title: 'Euclid: Axioms, Logic and Proof | Maths Courses',
+    description: 'Make an equilateral triangle with compasses, prove why it works, and see how Euclid built geometry from axioms and logic.',
+    navLabel: 'Euclid and axioms',
+    titleContains: 'Axioms',
+    headingPattern: 'Euclid: start with a few things, prove the rest',
   },
 ];
 
