@@ -51,6 +51,7 @@ test('each diagram belongs to a real term, is accessible and has no outside link
   }
 });
 
-test('the home page links to the glossary twice', () => {
-  assert.equal(PAGE_SOURCES['index.html'].split('href="glossary.html"').length - 1, 2);
+test('the home page links to the glossary once, from the callout and not from the hero', () => {
+  assert.equal(PAGE_SOURCES['index.html'].split('href="glossary.html"').length - 1, 1);
+  assert.match(PAGE_SOURCES['index.html'], /<p class="glossary-callout"><a href="glossary\.html">/);
 });

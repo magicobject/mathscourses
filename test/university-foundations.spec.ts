@@ -18,6 +18,22 @@ test.describe(PATH, () => {
     await expect(puzzle.locator('.q-feedback')).not.toContainText('You doubled 170');
   });
 
+  test(`${PATH} marks the digits of the last puzzle so they can be seen and heard, and opens two clues then an answer`, async ({ page }) => {
+    await page.goto(PATH);
+    const boxed = page.locator('.uni-decimals b');
+    await expect(boxed).toHaveText(['5', '4', '3', '2']);
+    for (const digit of await boxed.all()) await expect(digit).toHaveCSS('outline-style', 'solid');
+    await expect(page.locator('.uni-decimals .sr-only')).toHaveCount(4);
+    const lefts = await page.locator('.uni-decimals li').evaluateAll((rows) => rows.map((row) => Math.round(row.getBoundingClientRect().left)));
+    expect(new Set(lefts).size, 'the numbers line up').toBe(1);
+
+    const folds = page.locator('details.uni-puzzle-help');
+    await expect(folds.locator('summary')).toHaveText(['Clue A', 'Clue B', 'Show one way to build it']);
+    await expect(page.getByText('0.4555')).toBeHidden();
+    for (const summary of await folds.locator('summary').all()) await summary.click();
+    await expect(page.getByText('0.4555')).toBeVisible();
+  });
+
   test(`${PATH} shows a word's meaning and picture in a pop-up, with no axe violations while it is open`, async ({ page }) => {
     await page.goto(PATH);
     await page.locator('.key a.term', { hasText: 'injective' }).click();

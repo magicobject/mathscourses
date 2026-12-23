@@ -91,12 +91,12 @@ export const SUBJECTS = [
     about: 'The second half of the story that analysis begins. It defines the integral exactly, proves the link between differentiation and integration, and studies sequences of functions. The central idea, uniform convergence, is a condition that makes it safe to integrate an infinite sum of functions one term at a time.',
   },
   {
-    id: 'further-linear-algebra', title: 'Further linear algebra', years: [2, 2], status: 'core', strand: 'uni-algebra', needs: ['linear-algebra'],
+    id: 'further-linear-algebra', title: 'Further linear algebra', years: [2, 2], status: 'often-core', strand: 'uni-algebra', needs: ['linear-algebra'],
     question: 'What is the best way to look at a linear map?',
     about: 'The same map can be written as many different matrices, and a good choice of axes makes it far clearer. The course proves which maps can be made diagonal, what to do with the ones that cannot, and how lengths and angles work in spaces of any dimension.',
   },
   {
-    id: 'rings-fields', title: 'Rings and fields', years: [2, 3], band: 2, status: 'often-core', strand: 'uni-algebra', needs: ['groups'],
+    id: 'rings-fields', title: 'Rings and fields', years: [2, 3], band: 2, status: 'option', strand: 'uni-algebra', needs: ['groups'],
     question: 'Why do integers and polynomials behave so alike?',
     about: 'Rings are systems where you can add, subtract and multiply; fields are those where you can also divide by anything except zero. Integers and polynomials both form rings, which is why both have factors, remainders and an idea of prime. The subject opens the way to number theory, Galois theory and codes.',
   },
@@ -111,7 +111,7 @@ export const SUBJECTS = [
     about: 'A larger toolkit for applied maths. It includes systems of differential equations, a first meeting with partial differential equations, and Fourier series, which build a repeating shape, even one with corners, out of smooth sine waves.',
   },
   {
-    id: 'statistical-inference', title: 'Statistical inference', years: [2, 2], status: 'often-core', strand: 'uni-probability', needs: ['probability-statistics'],
+    id: 'statistical-inference', title: 'Statistical inference', years: [2, 2], status: 'option', strand: 'uni-probability', needs: ['probability-statistics'],
     question: 'How sure can you be of a conclusion drawn from data?',
     about: 'The theory behind estimates, confidence intervals and tests. Instead of being handed a method, you ask what makes one method better than another, and prove it. It leads to every kind of statistical modelling.',
   },
@@ -221,7 +221,7 @@ export const SUBJECTS = [
   },
   {
     id: 'logic-set-theory', title: 'Logic and set theory', years: [3, 4], status: 'option', strand: 'uni-foundations', needs: ['foundations'],
-    question: 'Are there true statements that can never be proved?',
+    question: 'Are there true statements that a given set of rules can never prove?',
     about: 'Mathematics turned on itself. Proofs become objects to study, and you learn what a system of rules can and cannot prove. It also compares sizes of infinity, and shows that some infinite sets are larger than others.',
   },
   {
@@ -250,7 +250,7 @@ export const SUBJECTS = [
     about: 'Algebraic number theory studies larger number systems, where a number may split into primes in more than one way. Analytic number theory uses complex analysis to study how the primes are spread out. They are usually separate courses.',
   },
   {
-    id: 'general-relativity', title: 'General relativity', years: [3, 4], status: 'option', strand: 'uni-applied', needs: ['electromagnetism-relativity', 'differential-geometry'],
+    id: 'general-relativity', title: 'General relativity', years: [3, 4], status: 'option', strand: 'uni-applied', needs: ['electromagnetism-relativity', 'calculus'],
     question: 'What is gravity?',
     about: 'Einstein&rsquo;s answer is that matter curves space and time, and that falling things follow the straightest paths there are. The course develops the geometry it needs and uses it to study the bending of light, black holes and the universe as a whole.',
   },

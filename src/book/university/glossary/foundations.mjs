@@ -135,7 +135,7 @@ export const GLOSSARY_ENTRIES = [
   {
     id: 'equivalence-relation', term: 'Equivalence relation',
     def: 'A way of calling things "the same" that follows three rules: everything is the same as itself; if a is the same as b then b is the same as a; and if a is the same as b and b is the same as c then a is the same as c.',
-    example: 'Call two integers the same if they leave the same remainder when divided by 5. Then 7, 12 and {m:-3} are all the same, and the integers fall into five separate groups.',
+    example: 'Call two integers the same if they leave the same remainder when divided by 5. Then 7, 12 and {m:-3} are all the same, and the integers fall into five separate classes.',
     watch: '&ldquo;Is within 1 of&rdquo; is not one: 1 is within 1 of 2, and 2 is within 1 of 3, but 1 is not within 1 of 3.',
     aka: ['equivalence class', 'reflexive', 'symmetric', 'transitive'],
   },
