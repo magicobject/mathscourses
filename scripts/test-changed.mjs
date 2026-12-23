@@ -29,28 +29,9 @@ import { SMOKE_SPEC, testScopeFor, topicScopeFor } from './test-scope.mjs';
 import { isLockAbandoned, releaseLock, takeOverAbandonedLock, tryTakeLock } from './test-lock.mjs';
 import { filtersKey, fingerprintWorkTree, hasAlreadyPassed, passedMarkerPathFor, playwrightRunLockDirFor, recordPassed } from './test-run-state.mjs';
 
-const gitCommonDir = execSync('git rev-parse --git-common-dir', { encoding: 'utf8' }).trim();
-const lockDir = join(gitCommonDir, 'wm-test-lock');
-const waitStartMs = Date.now();
-for (;;) {
-  if (tryTakeLock(lockDir)) break;
-  if (takeOverAbandonedLock(lockDir)) { console.log('test:changed: the last run stopped without releasing its lock; taking it over.'); continue; }
-  if (Date.now() - waitStartMs > 30 * 60_000) { console.error('test:changed: another test run held the lock for 30 minutes.'); process.exit(1); }
-  if (Date.now() - waitStartMs < 1000) console.log('test:changed: another test run is going; waiting for it to finish.');
-  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 5000);
-}
-process.on('exit', () => releaseLock(lockDir));
-for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => process.exit(130));
-
-// A Playwright run started by hand in this worktree has its own lock: wait for it too.
+// Which files changed and what they need is worked out first: a run with nothing to do (docs only, or this exact state
+// already passed) must not wait in the queue behind other runs, where the Stop hook's time limit would cut it off.
 const worktreeRoot = join(import.meta.dirname, '..');
-const playwrightRunLockDir = playwrightRunLockDirFor(worktreeRoot);
-while (existsSync(playwrightRunLockDir) && !isLockAbandoned(playwrightRunLockDir)) {
-  if (Date.now() - waitStartMs > 30 * 60_000) { console.error('test:changed: a Playwright run in this worktree went on for 30 minutes.'); process.exit(1); }
-  console.log('test:changed: a Playwright run is going in this worktree; waiting for it to finish.');
-  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 5000);
-}
-
 /** What this branch changes from main: committed, uncommitted and new files. Empty when git cannot say (no origin/main). */
 function filesChangedFromMain() {
   try {
@@ -63,25 +44,12 @@ function filesChangedFromMain() {
 }
 const filesFromHook = (process.env.MW_CHANGED_FILES ?? '').split('\n');
 const files = (filesFromHook.some((f) => f.trim()) ? filesFromHook : filesChangedFromMain()).map((f) => f.trim().replace(/\\/g, '/')).filter(Boolean);
-/** Runs the browser tests with these arguments. No shell: a filter may hold characters a shell would act on (| and \). */
-const playwright = (args) => {
-  console.log(`> playwright test ${args.join(' ')}`);
-  const r = spawnSync(process.execPath, ['node_modules/@playwright/test/cli.js', 'test', ...args], { cwd: worktreeRoot, stdio: 'inherit' });
-  if (r.status !== 0) process.exit(r.status ?? 1);
-};
-// The six sitewide specs of `npm run test:quick`: what a shared change runs here before the gate runs everything.
-const QUICK_SPECS = ['test/nav.spec.ts', 'test/footer.spec.ts', 'test/not-found.spec.ts', 'test/page-content.spec.ts', 'test/no-third-party.spec.ts', 'test/contact.spec.ts'];
-const sh = (cmd) => {
-  console.log(`> ${cmd}`);
-  if (cmd === 'node scripts/build.mjs') process.env.WM_ALREADY_BUILT = '1'; // the Playwright server then skips its own build
-  const r = spawnSync(cmd, { shell: true, stdio: 'inherit' });
-  if (r.status !== 0) process.exit(r.status ?? 1);
-};
-
 const scope = testScopeFor(files);
 // No list of changed files at all (git could not say) is treated as a shared change.
 const topicScope = topicScopeFor(files);
 const course = topicScope ? 'topic' : files.length ? scope.course : 'all';
+// The six sitewide specs of `npm run test:quick`: what a shared change runs here before the gate runs everything.
+const QUICK_SPECS = ['test/nav.spec.ts', 'test/footer.spec.ts', 'test/not-found.spec.ts', 'test/page-content.spec.ts', 'test/no-third-party.spec.ts', 'test/contact.spec.ts'];
 // The smoke set runs with the quick specs too (owner decision, 18 Dec 2026): every application is at least smoke tested.
 const filters = topicScope ? [topicScope.playwrightFilter]
   : course !== 'all' && Array.isArray(scope.playwrightFilters) ? scope.playwrightFilters : [...QUICK_SPECS, SMOKE_SPEC];
@@ -101,6 +69,44 @@ try {
 } catch (error) {
   console.log(`test:changed: could not fingerprint the working tree (${error instanceof Error ? error.message : error}); running the tests.`);
 }
+if (fingerprint !== null && hasAlreadyPassed(markerPath, fingerprint, markerScope, filtersOfThisRun)) {
+  console.log(`test:changed: this exact commit and working tree already passed (${markerScope} scope); not running again.`);
+  process.exit(0);
+}
+const gitCommonDir = execSync('git rev-parse --git-common-dir', { encoding: 'utf8' }).trim();
+const lockDir = join(gitCommonDir, 'wm-test-lock');
+const waitStartMs = Date.now();
+for (;;) {
+  if (tryTakeLock(lockDir)) break;
+  if (takeOverAbandonedLock(lockDir)) { console.log('test:changed: the last run stopped without releasing its lock; taking it over.'); continue; }
+  if (Date.now() - waitStartMs > 30 * 60_000) { console.error('test:changed: another test run held the lock for 30 minutes.'); process.exit(1); }
+  if (Date.now() - waitStartMs < 1000) console.log('test:changed: another test run is going; waiting for it to finish.');
+  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 5000);
+}
+process.on('exit', () => releaseLock(lockDir));
+for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => process.exit(130));
+
+// A Playwright run started by hand in this worktree has its own lock: wait for it too.
+const playwrightRunLockDir = playwrightRunLockDirFor(worktreeRoot);
+while (existsSync(playwrightRunLockDir) && !isLockAbandoned(playwrightRunLockDir)) {
+  if (Date.now() - waitStartMs > 30 * 60_000) { console.error('test:changed: a Playwright run in this worktree went on for 30 minutes.'); process.exit(1); }
+  console.log('test:changed: a Playwright run is going in this worktree; waiting for it to finish.');
+  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 5000);
+}
+
+/** Runs the browser tests with these arguments. No shell: a filter may hold characters a shell would act on (| and \). */
+const playwright = (args) => {
+  console.log(`> playwright test ${args.join(' ')}`);
+  const r = spawnSync(process.execPath, ['node_modules/@playwright/test/cli.js', 'test', ...args], { cwd: worktreeRoot, stdio: 'inherit' });
+  if (r.status !== 0) process.exit(r.status ?? 1);
+};
+const sh = (cmd) => {
+  console.log(`> ${cmd}`);
+  if (cmd === 'node scripts/build.mjs') process.env.WM_ALREADY_BUILT = '1'; // the Playwright server then skips its own build
+  const r = spawnSync(cmd, { shell: true, stdio: 'inherit' });
+  if (r.status !== 0) process.exit(r.status ?? 1);
+};
+
 if (fingerprint !== null && hasAlreadyPassed(markerPath, fingerprint, markerScope, filtersOfThisRun)) {
   console.log(`test:changed: this exact commit and working tree already passed (${markerScope} scope); not running again.`);
   process.exit(0);

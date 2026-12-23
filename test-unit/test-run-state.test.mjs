@@ -104,3 +104,11 @@ test('an untracked file that cannot be read makes the fingerprint throw; one del
   assert.doesNotThrow(() => fingerprintWorkTree(root, { readFile: failWith('ENOENT') }));
   assert.doesNotThrow(() => fingerprintWorkTree(root, { readFile: readFileSync }));
 }));
+
+test('a run with nothing to do never joins the queue: docs only and already passed are decided before the lock', () => {
+  const script = readFileSync(join(import.meta.dirname, '..', 'scripts', 'test-changed.mjs'), 'utf8');
+  const lockTaken = script.indexOf('tryTakeLock(lockDir)');
+  assert.ok(lockTaken > 0);
+  assert.ok(script.indexOf("course === 'docs'") < lockTaken, 'docs-only is decided first');
+  assert.ok(script.indexOf('hasAlreadyPassed(markerPath') < lockTaken, 'already passed is decided first');
+});
