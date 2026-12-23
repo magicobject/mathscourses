@@ -29,6 +29,57 @@ import { SMOKE_SPEC, testScopeFor, topicScopeFor } from './test-scope.mjs';
 import { isLockAbandoned, releaseLock, takeOverAbandonedLock, tryTakeLock } from './test-lock.mjs';
 import { filtersKey, fingerprintWorkTree, hasAlreadyPassed, passedMarkerPathFor, playwrightRunLockDirFor, recordPassed } from './test-run-state.mjs';
 
+// Which files changed and what they need is worked out first: a run with nothing to do (docs only, or this exact state
+// already passed) must not wait in the queue behind other runs, where the Stop hook's time limit would cut it off.
+const worktreeRoot = join(import.meta.dirname, '..');
+/** What this branch changes from main: committed, uncommitted and new files. Empty when git cannot say (no origin/main). */
+function filesChangedFromMain() {
+  try {
+    const git = (args) => execSync(`git ${args}`, { cwd: worktreeRoot, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+    const mergeBase = git('merge-base origin/main HEAD').trim();
+    return [...git(`diff --name-only ${mergeBase}`).split('\n'), ...git('ls-files --others --exclude-standard').split('\n')];
+  } catch {
+    return [];
+  }
+}
+// The six sitewide specs of `npm run test:quick`: what a shared change runs here before the gate runs everything.
+const QUICK_SPECS = ['test/nav.spec.ts', 'test/footer.spec.ts', 'test/not-found.spec.ts', 'test/page-content.spec.ts', 'test/no-third-party.spec.ts', 'test/contact.spec.ts'];
+const markerPath = passedMarkerPathFor(worktreeRoot);
+
+/** What this run has to do, from the worktree as it is now. `nothingToDo` is the reason when there is nothing. */
+function planRun() {
+  const filesFromHook = (process.env.MW_CHANGED_FILES ?? '').split('\n');
+  const files = (filesFromHook.some((f) => f.trim()) ? filesFromHook : filesChangedFromMain()).map((f) => f.trim().replace(/\\/g, '/')).filter(Boolean);
+  const scope = testScopeFor(files);
+  const topicScope = topicScopeFor(files);
+  // No list of changed files at all (git could not say) is treated as a shared change.
+  const course = topicScope ? 'topic' : files.length ? scope.course : 'all';
+  // The smoke set runs with the quick specs too (owner decision, 18 Dec 2026): every application is at least smoke tested.
+  const filters = topicScope ? [topicScope.playwrightFilter]
+    : course !== 'all' && Array.isArray(scope.playwrightFilters) ? scope.playwrightFilters : [...QUICK_SPECS, SMOKE_SPEC];
+  // A shared change runs only the quick tier here, so its pass is recorded as 'shared', never as 'all': the marker's
+  // 'all' means the whole suite passed, which covers every narrower scope, and that is not what ran.
+  const markerScope = course === 'all' ? 'shared' : course;
+  const filtersOfThisRun = filtersKey(filters);
+  let fingerprint = null; // null: the state could not be fingerprinted, so it counts as not passed and nothing is recorded
+  try {
+    fingerprint = fingerprintWorkTree(worktreeRoot);
+  } catch (error) {
+    console.log(`test:changed: could not fingerprint the working tree (${error instanceof Error ? error.message : error}); running the tests.`);
+  }
+  let nothingToDo = null;
+  if (course === 'docs') nothingToDo = 'only docs changed, no tests to run.';
+  else if (fingerprint !== null && hasAlreadyPassed(markerPath, fingerprint, markerScope, filtersOfThisRun)) nothingToDo = `this exact commit and working tree already passed (${markerScope} scope); not running again.`;
+  return { scope, topicScope, course, filters, markerScope, filtersOfThisRun, fingerprint, nothingToDo };
+}
+
+function exitIfNothingToDo({ nothingToDo }) {
+  if (nothingToDo === null) return;
+  console.log(`test:changed: ${nothingToDo}`);
+  process.exit(0);
+}
+exitIfNothingToDo(planRun());
+
 const gitCommonDir = execSync('git rev-parse --git-common-dir', { encoding: 'utf8' }).trim();
 const lockDir = join(gitCommonDir, 'wm-test-lock');
 const waitStartMs = Date.now();
@@ -43,7 +94,6 @@ process.on('exit', () => releaseLock(lockDir));
 for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => process.exit(130));
 
 // A Playwright run started by hand in this worktree has its own lock: wait for it too.
-const worktreeRoot = join(import.meta.dirname, '..');
 const playwrightRunLockDir = playwrightRunLockDirFor(worktreeRoot);
 while (existsSync(playwrightRunLockDir) && !isLockAbandoned(playwrightRunLockDir)) {
   if (Date.now() - waitStartMs > 30 * 60_000) { console.error('test:changed: a Playwright run in this worktree went on for 30 minutes.'); process.exit(1); }
@@ -51,60 +101,22 @@ while (existsSync(playwrightRunLockDir) && !isLockAbandoned(playwrightRunLockDir
   Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 5000);
 }
 
-/** What this branch changes from main: committed, uncommitted and new files. Empty when git cannot say (no origin/main). */
-function filesChangedFromMain() {
-  try {
-    const git = (args) => execSync(`git ${args}`, { cwd: worktreeRoot, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
-    const mergeBase = git('merge-base origin/main HEAD').trim();
-    return [...git(`diff --name-only ${mergeBase}`).split('\n'), ...git('ls-files --others --exclude-standard').split('\n')];
-  } catch {
-    return [];
-  }
-}
-const filesFromHook = (process.env.MW_CHANGED_FILES ?? '').split('\n');
-const files = (filesFromHook.some((f) => f.trim()) ? filesFromHook : filesChangedFromMain()).map((f) => f.trim().replace(/\\/g, '/')).filter(Boolean);
 /** Runs the browser tests with these arguments. No shell: a filter may hold characters a shell would act on (| and \). */
 const playwright = (args) => {
   console.log(`> playwright test ${args.join(' ')}`);
   const r = spawnSync(process.execPath, ['node_modules/@playwright/test/cli.js', 'test', ...args], { cwd: worktreeRoot, stdio: 'inherit' });
   if (r.status !== 0) process.exit(r.status ?? 1);
 };
-// The six sitewide specs of `npm run test:quick`: what a shared change runs here before the gate runs everything.
-const QUICK_SPECS = ['test/nav.spec.ts', 'test/footer.spec.ts', 'test/not-found.spec.ts', 'test/page-content.spec.ts', 'test/no-third-party.spec.ts', 'test/contact.spec.ts'];
 const sh = (cmd) => {
   console.log(`> ${cmd}`);
   if (cmd === 'node scripts/build.mjs') process.env.WM_ALREADY_BUILT = '1'; // the Playwright server then skips its own build
   const r = spawnSync(cmd, { shell: true, stdio: 'inherit' });
   if (r.status !== 0) process.exit(r.status ?? 1);
 };
-
-const scope = testScopeFor(files);
-// No list of changed files at all (git could not say) is treated as a shared change.
-const topicScope = topicScopeFor(files);
-const course = topicScope ? 'topic' : files.length ? scope.course : 'all';
-// The smoke set runs with the quick specs too (owner decision, 18 Dec 2026): every application is at least smoke tested.
-const filters = topicScope ? [topicScope.playwrightFilter]
-  : course !== 'all' && Array.isArray(scope.playwrightFilters) ? scope.playwrightFilters : [...QUICK_SPECS, SMOKE_SPEC];
-if (course === 'docs') {
-  console.log('test:changed: only docs changed, no tests to run.');
-  process.exit(0);
-}
-
-const markerPath = passedMarkerPathFor(worktreeRoot);
-// A shared change runs only the quick tier here, so its pass is recorded as 'shared', never as 'all': the marker's
-// 'all' means the whole suite passed, which covers every narrower scope, and that is not what ran.
-const markerScope = course === 'all' ? 'shared' : course;
-const filtersOfThisRun = filtersKey(filters);
-let fingerprint = null; // null: the state could not be fingerprinted, so it counts as not passed and nothing is recorded
-try {
-  fingerprint = fingerprintWorkTree(worktreeRoot);
-} catch (error) {
-  console.log(`test:changed: could not fingerprint the working tree (${error instanceof Error ? error.message : error}); running the tests.`);
-}
-if (fingerprint !== null && hasAlreadyPassed(markerPath, fingerprint, markerScope, filtersOfThisRun)) {
-  console.log(`test:changed: this exact commit and working tree already passed (${markerScope} scope); not running again.`);
-  process.exit(0);
-}
+// Plan again: the tree may have changed while this run waited, and the tests run on what is there now.
+const run = planRun();
+exitIfNothingToDo(run);
+const { scope, topicScope, course, filters, markerScope, filtersOfThisRun, fingerprint } = run;
 
 console.log(course === 'all'
   ? 'test:changed: shared files changed. Running the unit tests and the six sitewide specs here; the CI gate runs the whole browser suite on the PR.'
