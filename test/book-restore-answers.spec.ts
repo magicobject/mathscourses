@@ -271,9 +271,146 @@ test('/courses/gcse/index.html "Clear my ticks" stays cleared when a topic page 
   expect(Object.keys(saved.view)).toEqual([await idOf(answeredNext)]);
 });
 
-test('/teachers.html tells teachers how to clear a page on a shared device, in the words of the button itself', async ({ page }) => {
+/** Makes the browser refuse every save, as it does when its storage is full, until allowSaves is called. */
+const refuseSaves = (page: Page) => page.evaluate(() => {
+  const setItem = Storage.prototype.setItem;
+  Storage.prototype.setItem = () => { throw new DOMException('full', 'QuotaExceededError'); };
+  Object.assign(window, { allowSaving: () => { Storage.prototype.setItem = setItem; } });
+});
+const allowSaves = (page: Page) => page.evaluate(() => (Reflect.get(window, 'allowSaving') as () => void)());
+
+/** Everything saved for the GCSE course. */
+const savedProgress = async (page: Page) => JSON.parse(await savedText(page, 'mc-gcse-v1'));
+
+test(`${GCSE_TOPIC} open twice: what "Start this page again" clears in one tab does not come back from the other`, async ({ page, context }) => {
+  await page.goto(GCSE_TOPIC);
+  const ids = { right: await idOf(typedQuestions(page).nth(0)), wrong: await idOf(typedQuestions(page).nth(1)), choice: await idOf(page.locator('.q[data-type="mc"]').first()) };
+  const wrongLetters = await page.locator(`.q[data-qid="${ids.choice}"]`).evaluate(async (node) => {
+    const source = new DOMParser().parseFromString(await (await fetch(window.location.href)).text(), 'text/html');
+    const options = [...source.querySelectorAll(`.q[data-qid="${(node as HTMLElement).dataset.qid}"] ul.options > li`)];
+    return options.flatMap((li, at) => (li.hasAttribute('data-correct') ? [] : [String.fromCharCode(65 + at)]));
+  });
+  const choose = (letter: string) => questionById(page, ids.choice).locator(`.mc-option[data-letter="${letter}"]`).click();
+  await typeRightAnswer(questionById(page, ids.right));
+  await typeAnswer(questionById(page, ids.wrong), WRONG_ANSWER);
+  await choose(wrongLetters[0]);
+
+  const otherTab = await context.newPage();
+  await otherTab.goto(GCSE_TOPIC);
+  otherTab.once('dialog', (dialog) => dialog.accept());
+  await Promise.all([otherTab.waitForEvent('load'), otherTab.getByRole('button', { name: 'Start this page again' }).click()]);
+  expect((await savedProgress(otherTab)).view).toEqual({});
+
+  // this tab still shows the old answers: each thing done here now saves itself and nothing older
+  await page.bringToFront();
+  for (const id of [ids.right, ids.wrong]) await questionById(page, id).locator('.btn-stuck').click();
+  await choose(wrongLetters[1]);
+  const { view } = await savedProgress(page);
+  expect(view[ids.right]).toEqual({ f: expect.any(String), c: 1 });
+  expect(view[ids.wrong]).toEqual({ f: expect.any(String), c: 1 });
+  expect(view[ids.choice]).toEqual({ f: expect.any(String), a: 'w', o: [wrongLetters[1].charCodeAt(0) - 65] });
+  await page.reload();
+  await expect(questionById(page, ids.right)).not.toHaveClass(/q-correct/);
+  await expect(questionById(page, ids.wrong).locator('.q-feedback')).toBeEmpty();
+  await expect(questionById(page, ids.choice).locator('.mc-option.is-wrong')).toHaveCount(1);
+});
+
+test(`${GCSE_TOPIC} open twice: a clue opened in one tab keeps the right answer given in the other`, async ({ page, context }) => {
+  const otherTab = await context.newPage();
+  await otherTab.goto(GCSE_TOPIC);
+  await page.goto(GCSE_TOPIC);
+  const id = await idOf(typedQuestions(page).first());
+  await typeRightAnswer(questionById(page, id));
+  await questionById(otherTab, id).locator('.btn-stuck').click();
+  expect((await savedProgress(page)).view[id]).toEqual({ f: expect.any(String), a: 'r', c: 1 });
+});
+
+test('/courses/gcse/index.html "Clear my ticks" stays cleared when a topic page left open opens a clue and ticks a box', async ({ page, context }) => {
+  await page.goto(GCSE_TOPIC);
+  const question = typedQuestions(page).first();
+  const checklist = page.locator('[data-checklist] input');
+  await typeRightAnswer(question);
+  await checklist.nth(0).check();
+  const hubTab = await context.newPage();
+  await hubTab.goto('/courses/gcse/index.html');
+  hubTab.once('dialog', (dialog) => dialog.accept());
+  await Promise.all([hubTab.waitForEvent('load'), hubTab.locator('[data-reset-progress]').click()]);
+
+  await page.bringToFront();
+  await question.locator('.btn-stuck').click();
+  await checklist.nth(1).check();
+  const saved = await savedProgress(page);
+  expect(saved.view).toEqual({ [await idOf(question)]: { f: expect.any(String), c: 1 } });
+  expect(saved.done).toEqual({});
+  expect(saved.rq).toEqual({});
+  const [ticks] = Object.values(saved.ticks) as boolean[][];
+  expect(ticks.flatMap((isTicked, at) => (isTicked ? [at] : []))).toEqual([1]);
+});
+
+test(`${GCSE_TOPIC} a save the browser refuses is made with the next one, and never overwrites what another tab saved since`, async ({ page, context }) => {
+  await page.goto(GCSE_TOPIC);
+  const mine = [await idOf(typedQuestions(page).nth(0)), await idOf(typedQuestions(page).nth(1))];
+  await refuseSaves(page);
+  await typeRightAnswer(questionById(page, mine[0]));
+  expect(await savedText(page, 'mc-gcse-v1')).toBe('');
+  await allowSaves(page);
+
+  const otherTab = await context.newPage();
+  await otherTab.goto('/courses/gcse/percentage-change.html');
+  const otherQuestion = typedQuestions(otherTab).filter({ visible: true }).first();
+  await typeRightAnswer(otherQuestion);
+
+  await page.bringToFront();
+  await typeRightAnswer(questionById(page, mine[1]));
+  const everyAnswer = [...mine, await idOf(otherQuestion)].sort();
+  const saved = await savedProgress(page);
+  expect(Object.keys(saved.done).sort()).toEqual(everyAnswer);
+  expect(Object.keys(saved.view).sort()).toEqual(everyAnswer);
+});
+
+test(`${GCSE_TOPIC} an answer the browser refused to save does not come back once the progress is cleared in another tab`, async ({ page, context }) => {
+  await page.goto(GCSE_TOPIC);
+  await typeRightAnswer(typedQuestions(page).nth(0));
+  await refuseSaves(page);
+  await typeRightAnswer(typedQuestions(page).nth(1));
+  await allowSaves(page);
+  const hubTab = await context.newPage();
+  await hubTab.goto('/courses/gcse/index.html');
+  hubTab.once('dialog', (dialog) => dialog.accept());
+  await Promise.all([hubTab.waitForEvent('load'), hubTab.locator('[data-reset-progress]').click()]);
+  await page.bringToFront();
+  const answeredNext = typedQuestions(page).nth(2);
+  await typeRightAnswer(answeredNext);
+  expect(Object.keys((await savedProgress(page)).done)).toEqual([await idOf(answeredNext)]);
+});
+
+test('/teachers.html names the buttons that clear a shared device, and each is on the page it says', async ({ page }) => {
   await page.goto('/teachers.html');
-  await expect(page.locator('body')).toContainText(/Shared devices\..*reload each course page.*Start this page again/);
+  const text = (await page.locator('body').innerText()).replace(/\s+/g, ' ');
+  const buttons = ['Start this page again', 'Clear the whole paper', 'Try the paper again', 'Delete this note', 'Clear my ticks on this device'];
+  for (const name of buttons) expect(text).toContain(name);
+
+  // "Start this page again" is checked above; the note stays when it is pressed, and has its own button
+  await page.goto(GCSE_TOPIC);
+  await typeRightAnswer(typedQuestions(page).first());
+  await page.locator('.explain-notes summary').click();
+  await page.locator('.explain-text').fill('Share in equal parts');
+  await expect(page.locator('.explain-status')).toHaveText('Saved in this browser.');
+  await page.reload();
+  page.once('dialog', (dialog) => dialog.accept());
+  await Promise.all([page.waitForEvent('load'), page.getByRole('button', { name: 'Start this page again' }).click()]);
+  await expect(page.locator('.explain-text')).toHaveValue('Share in equal parts');
+  await page.getByRole('button', { name: 'Delete this note' }).click();
+  await page.reload();
+  await expect(page.locator('.explain-text')).toHaveValue('');
+
+  await page.goto('/courses/gcse/index.html');
+  await expect(page.getByRole('button', { name: 'Clear my ticks on this device' })).toBeVisible();
+  for (const paper of ['habits-open-sample', 'open-long-paper', 'open-reasoning-paper']) {
+    await page.goto(`/courses/beyond/papers/${paper}.html`);
+    await expect(page.getByRole('button', { name: 'Clear the whole paper' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Start this page again' })).toHaveCount(0);
+  }
 });
 
 test(`${GCSE_TOPIC} opens cleanly on a save from before answers were kept, on a damaged one, and on a record of another question`, async ({ page }) => {
@@ -385,6 +522,23 @@ test(`${WRITTEN_PAPER} shows opened mark schemes, ticked marks and opened clues 
   await expect(page.locator('.mark-box:checked')).toHaveCount(0);
   await expect(page.locator('.q .solution.open')).toHaveCount(0);
   await expect(page.locator('.q .rungs > li')).toHaveCount(0);
+});
+
+test(`${WRITTEN_PAPER} open twice: marks cleared in one tab do not come back when a mark is ticked in the other`, async ({ page, context }) => {
+  await page.goto(WRITTEN_PAPER);
+  const part = page.locator('.q').first();
+  const id = await idOf(part);
+  await part.locator(':scope > .btn-check').click();
+  await part.locator('.mark-box').nth(0).check();
+  const otherTab = await context.newPage();
+  await otherTab.goto(WRITTEN_PAPER);
+  otherTab.once('dialog', (dialog) => dialog.accept());
+  await Promise.all([otherTab.waitForEvent('load'), otherTab.getByRole('button', { name: 'Start this page again' }).click()]);
+  await page.bringToFront();
+  await part.locator('.mark-box').nth(1).check();
+  const saved = JSON.parse(await savedText(page, 'mc-beyond-v1'));
+  expect(saved.view[id]).toEqual({ f: expect.any(String), t: [1] });
+  expect(saved.marks[id][0]).toBe(1);
 });
 
 test(`${CHOICE_PAPER} shows the options chosen after a reload`, async ({ page }) => {

@@ -39,13 +39,17 @@ const emptyStore = () => ({ done: {}, ticks: {}, days: [], rq: {}, diag: [], mar
 
 /** The progress saved on this device, or null when it cannot be read. */
 function load() {
+  try { return parseStore(window.localStorage.getItem(STORE_KEY)); } catch { return null; /* storage unavailable */ }
+}
+
+/** Saved progress from its text, or null when the text is damaged. */
+function parseStore(raw) {
   try {
-    const raw = window.localStorage.getItem(STORE_KEY);
     const data = raw ? JSON.parse(raw) : null;
     const plain = (o) => (o && typeof o === 'object' && !Array.isArray(o) ? o : {});
     if (data && typeof data === 'object') return { done: plain(data.done), ticks: plain(data.ticks), days: Array.isArray(data.days) ? data.days : [], rq: sanitize(data.rq), diag: Array.isArray(data.diag) ? data.diag.filter((r) => r && Number.isFinite(r.score) && Number.isFinite(r.total) && r.total > 0).slice(-20) : [], marks: cleanMarks(data.marks), view: cleanViews(data.view) };
     return emptyStore();
-  } catch { return null; /* storage unavailable or damaged */ }
+  } catch { return null; }
 }
 
 // Marks you gave yourself on mark schemes: { questionId: [earned, available] }. Plain numbers only.
@@ -59,17 +63,34 @@ function cleanMarks(raw) {
 }
 
 let store = load() ?? emptyStore();
-let isSaving = true; // false once the browser refuses a save: progress is then kept for this visit only
+let unsavedChanges = []; // changes the browser refused to save (its storage was full, say): tried again with the next one
 
 /**
- * Change the saved progress. It is read again first, so only this change is made to it: another tab may have saved an answer,
- * or cleared everything, since this page opened.
+ * Change the saved progress. It is read again first, so only this page's change is made to it: another tab may have saved an
+ * answer, or cleared everything, since this page opened. So `applyTo` must work from the progress it is given, and change
+ * only what the student has done, never copy in what this page was showing.
  */
 function saveChange(applyTo) {
-  if (isSaving) store = load() ?? store;
+  const saved = load();
+  if (saved) {
+    store = saved;
+    for (const applyUnsaved of unsavedChanges) applyUnsaved(store);
+  }
   applyTo(store);
-  try { window.localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch { isSaving = false; }
+  try {
+    window.localStorage.setItem(STORE_KEY, JSON.stringify(store));
+    unsavedChanges = [];
+  } catch { unsavedChanges.push(applyTo); }
 }
+
+// Answers cleared in another tab stay cleared: changes this page could not save before that are dropped, not tried again.
+window.addEventListener('storage', (event) => {
+  if (event.key !== STORE_KEY && event.key !== null) return;
+  const before = parseStore(event.oldValue) ?? emptyStore();
+  const after = parseStore(event.newValue) ?? emptyStore();
+  const isCleared = ['done', 'view'].some((part) => Object.keys(before[part]).some((qid) => !(qid in after[part])));
+  if (isCleared) unsavedChanges = [];
+});
 
 // The pages that show each question as it was left (book-answer-state.mjs): the ones whose questions are always the same, in
 // the same order. Not "Give me five" or the timed sets (they draw questions at random, to be tried fresh), and not KS1, whose
@@ -369,13 +390,18 @@ export function enhanceQuestion(q, index, { keepsAnswers = false } = {}) {
   // Each kind of question also says how it looks when it was answered before: which options were tried.
   let showWrongOptions = () => {};
   let showRightOption = () => {};
-  let answerView = untouchedView();
 
-  function remember(changes) {
+  /** How this question was left, as saved: null when there is no record, or it is for an older wording. */
+  const savedView = (progress) => unpackView(progress.view[qid], {
+    fingerprint, optionCount: optionList?.children.length ?? 0, clueCount: rungs.length, markCount: markSchemeItems.length,
+  });
+
+  /** Save what the student has now done. `changesTo` is given the question as it is saved, which another tab may have changed or cleared. */
+  function remember(changesTo) {
     if (!keepsAnswers) return;
-    answerView = { ...answerView, ...changes };
-    const record = packView(answerView, fingerprint);
     saveChange((progress) => {
+      const left = savedView(progress) ?? untouchedView();
+      const record = packView({ ...left, ...changesTo(left) }, fingerprint);
       if (record) progress.view[qid] = record;
       else delete progress.view[qid];
     });
@@ -423,7 +449,7 @@ export function enhanceQuestion(q, index, { keepsAnswers = false } = {}) {
   helpBtn.addEventListener('click', () => {
     if (helpBtn.dataset.final) {
       showSolution();
-      remember({ isSolutionOpen: true });
+      remember(() => ({ isSolutionOpen: true }));
       helpBtn.disabled = true;
       openedMarkScheme();
       if (solution) {
@@ -433,7 +459,8 @@ export function enhanceQuestion(q, index, { keepsAnswers = false } = {}) {
       return;
     }
     revealRung();
-    remember({ clueCount: rungsShown });
+    const opened = rungsShown;
+    remember((left) => ({ clueCount: Math.max(left.clueCount, opened) }));
   });
 
   // "I'm ready to try again" (Clue C): the answer box is emptied and editable again (after a right answer it was read-only),
@@ -453,7 +480,7 @@ export function enhanceQuestion(q, index, { keepsAnswers = false } = {}) {
     }
     q.querySelector('.btn-check[disabled]')?.removeAttribute('disabled');
     resetAnswer();
-    remember({ answer: null, wrongOptions: [], isSolutionOpen: false });
+    remember(() => ({ answer: null, wrongOptions: [], isSolutionOpen: false }));
   });
 
   // Mark scheme with tick boxes: the student ticks each mark they earned. Counted on screen only.
@@ -473,19 +500,26 @@ export function enhanceQuestion(q, index, { keepsAnswers = false } = {}) {
       total.textContent = `Marks: ${n} of ${items.length}.${n === items.length ? ' Full marks!' : n >= items.length - 1 ? ' So close: look at the mark you missed.' : ''}`;
       return n;
     };
-    const update = () => {
-      const n = showTotal();
-      saveChange((progress) => { progress.marks[qid] = [n, items.length]; });
-      remember({ tickedMarks: boxes.flatMap((box, i) => (box.checked ? [i] : [])) });
-      if (n === items.length && !solved) {
+    let savedTicks = []; // the marks this page has saved, for a page that does not keep its answers
+    const update = (i) => {
+      const isTicked = boxes[i].checked;
+      const isFullMarks = showTotal() === items.length;
+      const withThisTick = (ticked) => [...ticked.filter((mark) => mark !== i), ...(isTicked ? [i] : [])].sort((a, b) => a - b);
+      remember((left) => ({ tickedMarks: withThisTick(left.tickedMarks) }));
+      saveChange((progress) => {
+        if (keepsAnswers) savedTicks = savedView(progress)?.tickedMarks ?? [];
+        else savedTicks = withThisTick(progress.marks[qid] ? savedTicks : []);
+        progress.marks[qid] = [savedTicks.length, items.length];
+      });
+      if (isFullMarks && savedTicks.length === items.length && !solved) {
         showAsSolved();
         markDone(qid, wrongCount === 0 && rungsShown === 0);
       }
     };
-    boxes.forEach((x) => x.addEventListener('change', update));
-    showTickedMarks = (ticked) => {
+    boxes.forEach((box, i) => box.addEventListener('change', () => update(i)));
+    showTickedMarks = (ticked, isSolutionOpen) => {
       for (const i of ticked) boxes[i].checked = true;
-      if (showTotal() === items.length && answerView.isSolutionOpen) showAsSolved();
+      if (showTotal() === items.length && isSolutionOpen) showAsSolved();
     };
     solution.append(total);
   }
@@ -526,7 +560,7 @@ export function enhanceQuestion(q, index, { keepsAnswers = false } = {}) {
     markDone(qid, wrongCount === 0 && rungsShown === 0);
     setDoneBanner(q);
     restartClues();
-    remember({ answer: 'right', clueCount: 0 });
+    remember(() => ({ answer: 'right', clueCount: 0 }));
   }
 
   // Keep Help available after a right answer, and start the hints again from Hint A.
@@ -541,7 +575,7 @@ export function enhanceQuestion(q, index, { keepsAnswers = false } = {}) {
 
   function failure(message, html) {
     wrongCount += 1;
-    remember({ answer: 'wrong' });
+    remember(() => ({ answer: 'wrong' }));
     q.classList.add('q-tried');
     // An empty message (nothing specific to say) still gets a nudge, so a wrong answer is never met with silence.
     say('q-feedback oops', message || NUDGES[Math.min(wrongCount - 1, NUDGES.length - 1)], html);
@@ -549,7 +583,7 @@ export function enhanceQuestion(q, index, { keepsAnswers = false } = {}) {
 
   // The value is right but the form is not what was asked for: not a mistake, so no cross.
   function nearly(messageHtml) {
-    remember({ answer: 'nearly' });
+    remember(() => ({ answer: 'nearly' }));
     q.classList.add('q-tried');
     say('q-feedback nearly', '', messageHtml);
   }
@@ -600,7 +634,7 @@ export function enhanceQuestion(q, index, { keepsAnswers = false } = {}) {
         } else {
           if (!btn.classList.contains('is-wrong')) {
             markWrong(btn);
-            remember({ wrongOptions: [...answerView.wrongOptions, at] });
+            remember((left) => ({ wrongOptions: [...left.wrongOptions.filter((option) => option !== at), at] }));
           }
           failure(why ?? NUDGES[Math.min(wrongCount, NUDGES.length - 1)]);
         }
@@ -628,7 +662,7 @@ export function enhanceQuestion(q, index, { keepsAnswers = false } = {}) {
     const reveal = el('button', { type: 'button', class: 'btn-check', text: 'I have written my answer: show me the mark scheme' });
     reveal.addEventListener('click', (event) => {
       showSolution();
-      remember({ isSolutionOpen: true });
+      remember(() => ({ isSolutionOpen: true }));
       reveal.disabled = true;
       if (isPaperPage) helpBtn.hidden = true; // the clues already opened stay
       openedMarkScheme();
@@ -786,16 +820,13 @@ export function enhanceQuestion(q, index, { keepsAnswers = false } = {}) {
 
   if (store.done[qid]) q.classList.add('q-was-done');
 
-  const saved = keepsAnswers ? unpackView(store.view[qid], {
-    fingerprint, optionCount: optionList?.children.length ?? 0, clueCount: rungs.length, markCount: markSchemeItems.length,
-  }) : null;
+  const saved = keepsAnswers ? savedView(store) : null;
   if (saved) showAsLeft(saved);
   else if (keepsAnswers) delete store.view[qid]; // a record of an older wording of this question is no use to anyone
 
   // Show the question as it was left on this device. All at once and in silence: no focus, no scrolling, no event for the
   // stickers and sounds to hear, and the messages are in place before a screen reader first meets them.
   function showAsLeft(view) {
-    answerView = view;
     if (view.isSolutionOpen || view.answer === 'right') showSolution();
     const optionReason = showWrongOptions(view.wrongOptions);
     if (view.answer === 'right') {
@@ -814,7 +845,7 @@ export function enhanceQuestion(q, index, { keepsAnswers = false } = {}) {
       feedback.textContent = optionReason ?? (view.answer === 'wrong' ? 'Your last answer was not right yet. Have another go.' : 'Your last answer was nearly there: the right value, but not in the form the question asks for. Have another go.');
     }
     for (let clue = 0; clue < view.clueCount; clue += 1) revealRung();
-    if (view.tickedMarks.length) showTickedMarks(view.tickedMarks);
+    if (view.tickedMarks.length) showTickedMarks(view.tickedMarks, view.isSolutionOpen);
     if (view.isSolutionOpen && helpBtn.dataset.final) helpBtn.disabled = true;
     if (view.isSolutionOpen && q.dataset.type === 'show') {
       q.querySelector(':scope > .btn-check')?.setAttribute('disabled', '');
@@ -909,11 +940,15 @@ function enhanceChecklists() {
   for (const list of document.querySelectorAll('[data-checklist]')) {
     const id = list.dataset.checklist;
     const saved = store.ticks[id] ?? [];
-    [...list.querySelectorAll('input[type="checkbox"]')].forEach((box, i) => {
+    const boxes = [...list.querySelectorAll('input[type="checkbox"]')];
+    boxes.forEach((box, i) => {
       box.checked = Boolean(saved[i]);
       box.addEventListener('change', () => {
-        const state = [...list.querySelectorAll('input[type="checkbox"]')].map((b) => b.checked);
-        saveChange((progress) => { progress.ticks[id] = state; });
+        const isTicked = box.checked;
+        saveChange((progress) => {
+          const before = Array.isArray(progress.ticks[id]) ? progress.ticks[id] : [];
+          progress.ticks[id] = boxes.map((_, at) => (at === i ? isTicked : Boolean(before[at])));
+        });
       });
     });
   }
