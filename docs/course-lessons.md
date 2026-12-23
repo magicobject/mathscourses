@@ -184,3 +184,10 @@ Narration and recordings: the owner decided (13 Dec 2026) that there will be no 
 Counts (29 rules): before this audit 18 had some check and 11 had none; now 19 have a check and 10 have none (rows 2, 6 to 10, 12, 13, 14 and 16 need review or a new design). Many of the 19 are partial: the Courses column says where.
 
 The process rules in sections 4, 6 and 7 (independent reviews, one worktree per batch, one Playwright run at a time) are about how the work is done, not about a page, so they are not in the table; CI and the auto-merge gate carry what can be machine-checked.
+
+## "Push it!": the extension questions (decision, 23 Dec 2026)
+
+- A topic's stretch questions go in one section headed **Push it!**, after the Challenge. The build marks it as extra; it is never needed to finish the topic. KS2 is the model (`markPushSection` in `scripts/build-ks2.mjs`).
+- Keep it fun: a character, a small story, a twist (run it backwards, find every answer, show none exists, a clever choice). A plain extra sum does not belong there.
+- One to three questions, added after the last existing question so saved ticks do not move. The ideas are listed in `docs/stretch/`.
+- Each needs clues, wrong-answer messages, a solution, an independent maths check and, where the course has them, a Listen recording.

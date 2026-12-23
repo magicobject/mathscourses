@@ -1,5 +1,7 @@
 # KS2: pushing the maths further
 
+Status (23 Dec 2026): built as the "Push it!" sections in the missions. Where a page and this list differ, the page is right: some numbers were changed to avoid repeats.
+
 ## Summary
 
 KS2 already pushes a lot. Every mission has a "Flip it" run-it-backwards set, an "Always, sometimes or never?" claim and a Challenge section, and almost every one has a "want to know more" puzzle. Some of those puzzles are very strong (lockers, four 4s, twenty questions, broken bar chart axis, the pigeonhole birthdays). So the gaps are narrower than they look. They are mostly:

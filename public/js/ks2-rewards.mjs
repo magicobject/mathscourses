@@ -19,9 +19,9 @@ function missionSticker(page) {
   const panel = make('div', { class: 'ks2-sticker-panel' });
   ican.after(panel);
 
-  // The Challenge section is for going deeper, so a child who skips it still finishes the mission.
+  // The Challenge and "Push it!" sections are for going deeper, so a child who skips them still finishes the mission.
   const requiredIds = () => [...page.querySelectorAll('.q[data-qid]')]
-    .filter((q) => !q.closest('section')?.querySelector('h2')?.textContent.trim().startsWith('Challenge'))
+    .filter((q) => !q.closest('section[data-challenge], section[data-push]'))
     .map((q) => q.dataset.qid);
   const remaining = () => {
     const finished = loadFinishedQuestions();
