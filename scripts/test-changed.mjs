@@ -83,11 +83,13 @@ exitIfNothingToDo(planRun());
 const gitCommonDir = execSync('git rev-parse --git-common-dir', { encoding: 'utf8' }).trim();
 const lockDir = join(gitCommonDir, 'wm-test-lock');
 const waitStartMs = Date.now();
+let hasReportedWaiting = false;
 for (;;) {
   if (tryTakeLock(lockDir)) break;
   if (takeOverAbandonedLock(lockDir)) { console.log('test:changed: the last run stopped without releasing its lock; taking it over.'); continue; }
   if (Date.now() - waitStartMs > 30 * 60_000) { console.error('test:changed: another test run held the lock for 30 minutes.'); process.exit(1); }
-  if (Date.now() - waitStartMs < 1000) console.log('test:changed: another test run is going; waiting for it to finish.');
+  if (!hasReportedWaiting) console.log('test:changed: another test run is going; waiting for it to finish.');
+  hasReportedWaiting = true;
   Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 5000);
 }
 process.on('exit', () => releaseLock(lockDir));
