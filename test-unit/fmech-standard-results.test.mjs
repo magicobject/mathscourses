@@ -13,8 +13,8 @@ test('the list is the seven results the AQA, Edexcel and OCR A booklets print, w
   const results = Object.fromEntries(STANDARD_RESULTS.map((r) => [r.id, toLinear(r.result)]));
   assert.deepEqual(results, {
     triangle: '2/3',
-    arc: '(rsin alpha)/alpha',
-    sector: '(2rsin alpha)/(3alpha)',
+    arc: '(r sin alpha)/alpha',
+    sector: '(2r sin alpha)/(3alpha)',
     'solid-hemisphere': '(3/8)r',
     'hemispherical-shell': '(1/2)r',
     'solid-cone': '(1/4)h',

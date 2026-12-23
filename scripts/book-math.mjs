@@ -342,7 +342,10 @@ function linSeq(items) {
       const afterSpokenScript = speaking && (prev?.k === 'sup' || prev?.k === 'sub'); // "x squared y", not "x squaredy"
       // A name read as a word (ln, Delta, pi, sqrt) must not run into its neighbour: "k ln a", never "kln a". A bracket stays on its function.
       const besideName = speaking && prev && (prev.k !== 'op' || prev.prime || prev.lin === '!') && (startsWithName(text) || (n.k !== 'group' && endsWithName(lin(prev))));
-      out += afterBigOperator || afterWord || startsPartial || startsDifferential || besideMatrix || afterSpokenScript || besideName ? ` ${text}` : text;
+      // The typed form too (answer keys, search): "a sin(x)", never "asin(x)", and "e^c e^(2x)", never "e^ce^(2x)".
+      const lettersMeet = !speaking && prev && prev.k !== 'op' && !(prev.k === 'var' && prev.v === 'd' && (n.k === 'greek' || (n.k === 'sup' && n.base.k === 'greek'))) && /[A-Za-z]$/.test(lin(prev)) && /^[A-Za-z]/.test(text) && (startsWithName(text) || endsWithName(lin(prev)));
+      const powersMeet = !speaking && prev?.k === 'sup' && n.k === 'sup';
+      out += afterBigOperator || afterWord || startsPartial || startsDifferential || besideMatrix || afterSpokenScript || besideName || lettersMeet || powersMeet ? ` ${text}` : text;
       return;
     }
     // "a, b"  "n!"  "-3" (a sign at the start or after another operator) and "x - 1" (a sum).

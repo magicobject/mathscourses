@@ -190,7 +190,7 @@
         <li>Put an integral sign on each side: {m:int() frac(1, g(y)) dy=int() f(x) dx}.</li>
         <li>Integrate both sides. Put one + c, on one side only. Two constants would join into one.</li>
         <li>Use the given condition to find c. Then rearrange to y = &hellip; if the question asks for it.</li>
-        <li>A solution of {m:frac(dy, dx)=k y} always has the form {m:y=A e^(k x)}. After a logarithm, write {m:e^(k x+c)=e^c*e^(k x)=A e^(k x)}.</li>
+        <li>A solution of {m:frac(dy, dx)=k y} always has the form {m:y=A e^(k x)}. After a logarithm, write {m:e^(k x+c)=e^c e^(k x)=A e^(k x)}.</li>
         <li>Dividing by {m:g(y)} hides any solution where {m:g(y)=0}. Such a solution is a {term:constant-solution}. Check whether the general solution already includes it.</li>
         <li>Integrating {m:frac(1, y)} gives {m:ln(abs(y))}, with bars. If the question says {m:y>0}, or the starting value makes the bracket positive, you may write {m:ln y} without bars. Say why when you leave them out.</li>
       </ul>
@@ -332,7 +332,7 @@
       <h3>Worked example: e to the power of minus y</h3>
       <p>Solve {m:frac(dy, dx)=e^(x-y)}, given that {m:y=ln 2} when {m:x=0}.</p>
       <ol class="steps">
-        <li>Write {m:e^(x-y)=e^x*e^(-y)}. Separate: {m:e^y dy=e^x dx}.</li>
+        <li>Write {m:e^(x-y)=e^x e^(-y)}. Separate: {m:e^y dy=e^x dx}.</li>
         <li>Integrate: {m:e^y=e^x+c}. Put in {m:x=0}, {m:y=ln 2}: {m:2=1+c}, so {m:c=1}.</li>
         <li>Take logarithms: {m:y=ln(e^x+1)}. Check at {m:x=0}: {m:y=ln 2}.</li>
       </ol>
@@ -378,8 +378,8 @@
         <li data-why="Taking e of both sides gives y = e^(2x + c) = e^(2x) times e^c. The constant multiplies the exponential. It is not added.">y = e^(2x) + c</li>
         <li data-why="The 2x is in the power of e, so it cannot come out as a factor. The exponential e^(2x + c) is e^c times e^(2x).">y = 2xe^c</li>
       </ul>
-      <ol class="ladder"><li>Take e to the power of both sides. Use the rule for adding powers.</li><li>{m:e^(a+b)=e^a*e^b}.</li></ol>
-      <div class="solution"><p>{m:y=e^(2x+c)=e^c*e^(2x)}. Write {m:A=e^c}, so {m:y=A e^(2x)}.</p></div>
+      <ol class="ladder"><li>Take e to the power of both sides. Use the rule for adding powers.</li><li>{m:e^(a+b)=e^a e^b}.</li></ol>
+      <div class="solution"><p>{m:y=e^(2x+c)=e^c e^(2x)}. Write {m:A=e^c}, so {m:y=A e^(2x)}.</p></div>
     </div>
   </div>
 </section>
@@ -656,7 +656,7 @@
         <li data-why="The integral of 1/y is ln y, and that part is right. The error is in the last step.">The integral of 1/y is not ln y</li>
       </ul>
       <ol class="ladder"><li>Take e to the power of both sides of {m:ln y=3x+c}.</li><li>{m:e^(3x+c)} is a product, not a sum.</li></ol>
-      <div class="solution"><p>{m:y=e^(3x+c)=e^c*e^(3x)=A e^(3x)}. Check {m:y=e^(3x)+c}: its derivative is {m:3 e^(3x)}, which is {m:3y-3c}, not {m:3y}.</p></div>
+      <div class="solution"><p>{m:y=e^(3x+c)=e^c e^(3x)=A e^(3x)}. Check {m:y=e^(3x)+c}: its derivative is {m:3 e^(3x)}, which is {m:3y-3c}, not {m:3y}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Zoe says:</b> &ldquo;The mass m of a substance decreases at a rate proportional to m, so {m:frac(dm, dt)=k m}, with {m:k>0}.&rdquo; What went wrong?</p>
