@@ -4,11 +4,15 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 
-const COURSES = [{ id: 'ks3', sources: new URL('../src/book/ks3/units/', import.meta.url) }];
+// A source is a folder per topic with a page.html (KS3), or one file per topic (GCSE).
+const COURSES = [
+  { id: 'ks3', dir: new URL('../src/book/ks3/units/', import.meta.url), file: (name) => `${name}/page.html`, idOf: (entry) => entry },
+  { id: 'gcse', dir: new URL('../src/pages/courses/gcse/', import.meta.url), file: (name) => `${name}.html`, idOf: (entry) => entry.replace(/[.]html$/, '') },
+];
 
 for (const course of COURSES) {
-  const source = (id) => new URL(`${id}/page.html`, course.sources);
-  const live = readdirSync(course.sources).filter((id) => existsSync(source(id)));
+  const source = (id) => new URL(course.file(id), course.dir);
+  const live = readdirSync(course.dir).map(course.idOf).filter((id) => existsSync(source(id)));
   const pushed = live.filter((id) => />Push it!<\/h2>/.test(readFileSync(source(id), 'utf8')));
 
   for (const id of pushed) {
