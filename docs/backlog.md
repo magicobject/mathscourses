@@ -24,6 +24,9 @@ This section replaces the older priority order below where they differ. The sect
 7. Fix the Listen voice reading "a prime" as "eigh prime" and grouped thousands digit by digit.
 8. Keep the other defaults (xy and πr² with no times sign, standard form times signs, C and c, 0.1 drawing tolerance, two-question Flip sections, revision repeats). Add a sine, cosine and tangent memory aid to the finding-sides page.
 
+### Pushing the maths further (decision, 23 Dec 2026)
+Lists of stretch questions for every course (reverse, clever choice, find every case, break the claim and so on), with answers checked by a second agent, are in [stretch/](stretch/README.md). Nothing is built. Start from each file's "Start here" list.
+
 ### Added 23 Dec 2026 (from the review of how the site is built)
 
 - **Turn the maths on its head (owner, 23 Dec 2026):** add questions that run an idea backwards, course by course, as `course-lessons.md` section 2 describes. Do it inside the clarity batches; new questions go at the end of a set so saved progress does not move.
