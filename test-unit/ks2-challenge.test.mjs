@@ -23,7 +23,7 @@ for (const id of live) {
     assert.match(note, /^<span class="ks2-challenge-badge"><svg class="ks2-challenge-icon"[^>]*aria-hidden="true"[^>]*>[\s\S]*?<\/svg>Extra hard<\/span> /);
     assert.ok(note.endsWith(NOTE), 'the note says the questions are tricky, the clues are fine and the sticker does not need them');
     const sections = [...html.matchAll(/<section class="([^"]*)"/g)].map((m) => m[1]).filter((cls) => cls.split(' ').includes('ckw'));
-    assert.equal(sections.at(-1), 'ckw ks2-challenge', 'the Challenge is the last check set on the page');
+    assert.equal(sections.filter((cls) => cls !== 'ckw ks2-push').at(-1), 'ckw ks2-challenge', 'the Challenge is the last check set on the page, apart from "Push it!"');
   });
 }
 

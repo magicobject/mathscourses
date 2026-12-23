@@ -137,6 +137,22 @@ function markChallengeSection(html, missionId) {
 <p class="ks2-challenge-note"><span class="ks2-challenge-badge">${CHALLENGE_FLAG}Extra hard</span> ${CHALLENGE_NOTE}</p>`);
 }
 
+// "Push it!" (decision, 23 Dec 2026): optional questions that stretch a child further (run the idea backwards, find every
+// answer, show none exists). A mission may have one such section; it follows the Challenge, and like it is never needed
+// for the sticker. The build marks it the same way, so the wording and look live in one place.
+const PUSH_ICON = '<svg class="ks2-challenge-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+  + '<path d="M12 2 L20 11 H15 V16 H9 V11 H4 Z"/><path d="M9 19 H15 M9 22 H15"/></svg>';
+const PUSH_NOTE = 'Want to go further? These have a twist: you might need to work backwards, or find every answer. Skip them if you like: you win your sticker without them.';
+
+function markPushSection(html, missionId) {
+  const headings = html.match(/<h2[^>]*>Push it!<\/h2>/g) ?? [];
+  if (headings.length === 0) return html;
+  const opening = /<section class="ckw">(\s*<div class="wrap narrow">\s*<h2[^>]*>Push it!<\/h2>)/;
+  if (headings.length !== 1 || !opening.test(html)) throw new Error(`ks2 ${missionId}: "Push it!" must head one ckw section`);
+  return html.replace(opening, (_, head) => `<section class="ckw ks2-push" data-push>${head}
+<p class="ks2-challenge-note"><span class="ks2-challenge-badge">${PUSH_ICON}Extra</span> ${PUSH_NOTE}</p>`);
+}
+
 // Years whose every mission page has the roadmap. The owner's rollout (14 Dec 2026) adds one year at a time; when all
 // four are here, every KS2 mission has one, and a new mission must too.
 const ROADMAP_YEARS = [3, 4, 5, 6];
@@ -154,6 +170,7 @@ function renderMission(m) {
   if (ROADMAP_YEARS.includes(m.year) && !html.includes('{roadmap}')) throw new Error(`ks2 ${m.id}: a Year ${m.year} mission needs {roadmap} after its breadcrumb`);
   html = renderRoadmap(html, `ks2 ${m.id}`, {}, { title: 'Your mission plan' });
   html = markChallengeSection(html, m.id);
+  html = markPushSection(html, m.id);
   html = addStartButton(html, m.id, { book: BOOK, cls: 'ks2-start', label: 'Start the mission' });
   html = expandInline(html, { glossaryById, usage, page: m.id });
   html = addTermFigureBlock(html, termFigures);
