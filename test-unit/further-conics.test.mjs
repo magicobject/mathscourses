@@ -23,9 +23,10 @@ import {
   FIGURES, ellipsePoint, ELLIPSE_POINTS, hyperbolaRightPoint, hyperbolaLeftPoint, HYPERBOLA_POINTS, HYPERBOLA_ASYMPTOTE_SLOPE, parabolaPoint,
   PARABOLA_POINTS, rectangularHeight, RECTANGULAR_POINTS, movedEllipsePoint, MOVED_ELLIPSE_POINTS, questionUpperPoint, questionLowerPoint, QUESTION_POINTS,
 } from '../src/book/further/figures/conics.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
-const SOURCE = readFileSync(join(ROOT, 'src', 'pages', 'courses', 'further-pure', 'conics.html'), 'utf8');
+const SOURCE = withoutPushIt(readFileSync(join(ROOT, 'src', 'pages', 'courses', 'further-pure', 'conics.html'), 'utf8')); // the optional "Push it!" questions are checked in further-push-it.test.mjs
 
 const ENTITIES = { quot: '"', lt: '<', gt: '>', amp: '&', minus: '-' };
 const decode = (text) => text.replace(/&([a-z]+);/gi, (whole, name) => ENTITIES[name] ?? whole);

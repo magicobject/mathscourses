@@ -12,9 +12,10 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { readMatrix, MAX_ENTRY_LENGTH } from '../public/js/book-answer-matrix.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
 const PAGES = join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-pure');
-const SOURCE = readFileSync(join(PAGES, 'subgroups-isomorphism.html'), 'utf8');
+const SOURCE = withoutPushIt(readFileSync(join(PAGES, 'subgroups-isomorphism.html'), 'utf8')); // the optional "Push it!" questions are checked in further-push-it.test.mjs
 const GROUPS_SOURCE = readFileSync(join(PAGES, 'groups.html'), 'utf8');
 
 const ENTITIES = { quot: '"', lt: '<', gt: '>', amp: '&', minus: '-' };

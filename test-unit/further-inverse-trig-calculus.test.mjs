@@ -15,9 +15,10 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { FIGURES, arcsinGradient, END_POINTS, TANGENT_HALF_WIDTH } from '../src/book/further/figures/inverse-trig-calculus.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
-const SOURCE = readFileSync(join(ROOT, 'src', 'pages', 'courses', 'further-pure', 'inverse-trig-calculus.html'), 'utf8');
+const SOURCE = withoutPushIt(readFileSync(join(ROOT, 'src', 'pages', 'courses', 'further-pure', 'inverse-trig-calculus.html'), 'utf8')); // the optional "Push it!" questions are checked in further-push-it.test.mjs
 
 const ENTITIES = { quot: '"', lt: '<', gt: '>', amp: '&', minus: '-' };
 const decode = (text) => text.replace(/&([a-z]+);/gi, (whole, name) => ENTITIES[name] ?? whole);

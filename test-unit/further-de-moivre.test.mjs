@@ -19,9 +19,10 @@ import { matches } from '../public/js/book-answer.mjs';
 import { readComplexAnswer } from '../public/js/book-answer-complex.mjs';
 import { assessModArg, readModArg, readModArgSettings } from '../public/js/book-answer-modarg.mjs';
 import { FIGURES } from '../src/book/further/figures/de-moivre.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
-const SOURCE = readFileSync(join(ROOT, 'src', 'pages', 'courses', 'further-pure', 'de-moivre.html'), 'utf8');
+const SOURCE = withoutPushIt(readFileSync(join(ROOT, 'src', 'pages', 'courses', 'further-pure', 'de-moivre.html'), 'utf8')); // the optional "Push it!" questions are checked in further-push-it.test.mjs
 const PI = Math.PI;
 const TURN = 2 * PI;
 

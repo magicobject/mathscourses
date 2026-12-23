@@ -22,9 +22,10 @@ import {
   FIGURES, lessonParabolaPoint, LESSON_PARABOLA, lessonEllipsePoint, LESSON_ELLIPSE, lessonHyperbolaRightPoint, lessonHyperbolaLeftPoint,
   LESSON_HYPERBOLA, tangentParabolaPoint, TANGENT_PARABOLA, rectangularHeight, RECTANGULAR, questionCurvePoint, QUESTION_CURVE,
 } from '../src/book/further/figures/conics-focus-directrix.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
-const SOURCE = readFileSync(join(ROOT, 'src', 'pages', 'courses', 'further-pure', 'conics-focus-directrix.html'), 'utf8');
+const SOURCE = withoutPushIt(readFileSync(join(ROOT, 'src', 'pages', 'courses', 'further-pure', 'conics-focus-directrix.html'), 'utf8')); // the optional "Push it!" questions are checked in further-push-it.test.mjs
 
 const ENTITIES = { quot: '"', lt: '<', gt: '>', amp: '&', minus: '-' };
 const decode = (text) => text.replace(/&([a-z]+);/gi, (whole, name) => ENTITIES[name] ?? whole);

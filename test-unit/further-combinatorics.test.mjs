@@ -15,10 +15,11 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const PAGE_DIRECTORY = join(ROOT, 'src', 'pages', 'courses', 'further-pure');
-const SOURCE = readFileSync(join(PAGE_DIRECTORY, 'combinatorics.html'), 'utf8');
+const SOURCE = withoutPushIt(readFileSync(join(PAGE_DIRECTORY, 'combinatorics.html'), 'utf8')); // the optional "Push it!" questions are checked in further-push-it.test.mjs
 
 const ENTITIES = { quot: '"', lt: '<', gt: '>', amp: '&', minus: '-' };
 const decode = (text) => text.replace(/&([a-z]+);/gi, (whole, name) => ENTITIES[name] ?? whole);

@@ -8,9 +8,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
 const PAGE = join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-pure', 'sums-of-series.html');
-const SOURCE = readFileSync(PAGE, 'utf8');
+const SOURCE = withoutPushIt(readFileSync(PAGE, 'utf8')); // the optional "Push it!" questions are checked in further-push-it.test.mjs
 
 const ENTITIES = { quot: '"', lt: '<', gt: '>', amp: '&', minus: '-' };
 const decode = (text) => text.replace(/&([a-z]+);/gi, (whole, name) => ENTITIES[name] ?? whole);

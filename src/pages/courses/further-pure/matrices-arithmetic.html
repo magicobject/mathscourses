@@ -1234,15 +1234,15 @@
       </div>
     </div>
     <div class="q" data-answers="4, 7 | 0, 4" data-mode="matrix" data-rows="2" data-cols="2">
-      <p class="qtext">{m:M=mat(1, 1; 0, 1)}. The matrix {m:X} has first row {m:4, 7}, and {m:MX=XM}. Find {m:X}.</p>
+      <p class="qtext">{m:M=mat(1, 5; 0, 1)}. The matrix {m:X} has first row {m:4, 7}, and {m:MX=XM}. Find {m:X}.</p>
       <ol class="ladder"><li>Call the second row of {m:X} {m:c, d}. Work out {m:MX} and {m:XM} separately.</li><li>Two equal matrices have equal entries. Compare the entries in row 1.</li></ol>
       <ul class="wrong">
-        <li data-if="4, 7 | 7, 4">Row 1, column 1 of {m:MX} is {m:4+c}, and row 1, column 1 of {m:XM} is 4. With {m:c=7} these are different.</li>
-        <li data-if="4, 7 | 0, 1">Row 1, column 2 of {m:MX} is {m:7+d}, and row 1, column 2 of {m:XM} is {m:4+7}. With {m:d=1} these are different.</li>
+        <li data-if="4, 7 | 7, 4">Row 1, column 1 of {m:MX} is {m:4+5c}, and row 1, column 1 of {m:XM} is 4. With {m:c=7} these are different.</li>
+        <li data-if="4, 7 | 0, 1">Row 1, column 2 of {m:MX} is {m:7+5d}, and row 1, column 2 of {m:XM} is {m:20+7}. With {m:d=1} these are different.</li>
       </ul>
       <div class="solution">
-        <p>Let {m:X=mat(4, 7; c, d)}. Then {m:MX=mat(4+c, 7+d; c, d)} and {m:XM=mat(4, 11; c, c+d)}.</p>
-        <p>Row 1, column 1: {m:4+c=4}, so {m:c=0}. Row 1, column 2: {m:7+d=11}, so {m:d=4}. Row 2 then agrees as well.</p>
+        <p>Let {m:X=mat(4, 7; c, d)}. Then {m:MX=mat(4+5c, 7+5d; c, d)} and {m:XM=mat(4, 27; c, 5c+d)}.</p>
+        <p>Row 1, column 1: {m:4+5c=4}, so {m:c=0}. Row 1, column 2: {m:7+5d=27}, so {m:d=4}. Row 2 then agrees as well.</p>
         <p>So {m:X=mat(4, 7; 0, 4)}.</p>
         <p>The 4 and the 7 were not special. The matrices that commute with {m:M} are exactly those of the form {m:mat(a, b; 0, a)}, with any numbers {m:a} and {m:b}.</p>
       </div>

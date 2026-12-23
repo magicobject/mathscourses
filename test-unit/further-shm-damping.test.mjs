@@ -23,9 +23,10 @@ import { matches } from '../public/js/book-answer.mjs';
 import {
   FIGURES, shmMotion, SHM_AMPLITUDE, SHM_PERIOD, SHM_FIRST_MAXIMUM_TIME, lightFromRest, criticalFromRest, heavyFromRest, lightMotion, lightEnvelope, questionMotion,
 } from '../src/book/further/figures/shm-damping.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
-const SOURCE = readFileSync(join(ROOT, 'src', 'pages', 'courses', 'further-pure', 'shm-damping.html'), 'utf8');
+const SOURCE = withoutPushIt(readFileSync(join(ROOT, 'src', 'pages', 'courses', 'further-pure', 'shm-damping.html'), 'utf8')); // the optional "Push it!" questions are checked in further-push-it.test.mjs
 
 const ENTITIES = { quot: '"', lt: '<', gt: '>', amp: '&', minus: '-' };
 const decode = (text) => text.replace(/&([a-z]+);/gi, (whole, name) => ENTITIES[name] ?? whole);

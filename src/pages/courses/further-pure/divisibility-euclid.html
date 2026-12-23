@@ -1366,7 +1366,7 @@
         <li data-if="99">Large numbers do not have to need many lines. {m:99=1*98+1} finishes on the next line.</li>
         <li data-if="144">That continues the pattern one step too far. Both numbers are less than 100.</li>
       </ul>
-      <div class="solution"><p>Build the lines from the bottom. The HCF should be as small as possible, 1. In the last line the quotient cannot be 1, because the two numbers are different, so the smallest choice is {m:2=2*1+0}. In every other line the smallest quotient is 1.</p>
+      <div class="solution"><p>Build the lines from the last one upwards. The HCF should be as small as possible, 1. In the last line the quotient cannot be 1, because the two numbers are different, so the smallest choice is {m:2=2*1+0}. In every other line the smallest quotient is 1.</p>
         <p>So, going up from the last line, each number is the sum of the two before it: 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144. Any other quotients or a larger HCF would make the numbers grow faster.</p>
         <p>The largest pair below 100 is 89 and 55, and it needs 9 lines. A pair that needs 10 lines must have a larger number of at least 144, so 9 is the most. For another pair with 9 lines, one change to the quotients already takes the larger number past 100. So the larger number is 89. The slowest pairs are neighbouring Fibonacci numbers.</p></div>
     </div>

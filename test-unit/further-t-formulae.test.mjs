@@ -19,10 +19,11 @@ import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { TOPICS } from '../src/book/further/topics.mjs';
 import { FIGURES, halfAngleTangent, sineAgainstT } from '../src/book/further/figures/t-formulae.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 // A glossary link {term:id|shown words} reads as its shown words.
-const SOURCE = readFileSync(join(ROOT, 'src', 'pages', 'courses', 'further-pure', 't-formulae.html'), 'utf8').replace(/\{term:[a-z0-9-]+\|([^}]*)\}/g, '$1');
+const SOURCE = withoutPushIt(readFileSync(join(ROOT, 'src', 'pages', 'courses', 'further-pure', 't-formulae.html'), 'utf8')).replace(/\{term:[a-z0-9-]+\|([^}]*)\}/g, '$1'); // the optional "Push it!" questions are checked in further-push-it.test.mjs
 const EXTRAS = readFileSync(join(ROOT, 'src', 'book', 'further', 'topics', 't-formulae.mjs'), 'utf8');
 const FIGURE_FILE = readFileSync(join(ROOT, 'src', 'book', 'further', 'figures', 't-formulae.mjs'), 'utf8');
 

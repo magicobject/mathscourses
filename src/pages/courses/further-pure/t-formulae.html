@@ -1375,25 +1375,25 @@
     <h2>Push it!</h2>
     <div class="q" data-answers="2/3" data-mode="value">
       <p class="qtext">For {m:int(0, 2 pi) frac(1, 5+4cos(theta)) d theta}, a student puts {m:t=tan(theta/2)}. Both limits become 0, so the student writes 0. But the integrand is always positive. The true value is {m:k pi}. Find {m:k}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
-      <ol class="ladder"><li>The range crosses {m:theta=pi}, where {m:t} is undefined. The graph of {m:cos(theta)} is symmetrical about {m:theta=pi}. How does that help?</li><li>Integrate from 0 to {m:pi}, where {m:t} climbs from 0 without limit. What does {m:arctan(frac(t, 3))} get close to?</li></ol>
+      <ol class="ladder"><li>The range crosses {m:theta=pi}, where {m:t} is undefined. The graph of {m:cos(theta)} is symmetrical about {m:theta=pi}. How does that help?</li><li>Integrate from 0 to {m:pi}, where {m:t} climbs from 0 without limit. What does {m:tan^(-1)(frac(t, 3))} get close to?</li></ol>
       <ul class="wrong">
         <li data-if="1/3">That is the integral from 0 to {m:pi}. The other half of the range gives the same again.</li>
-        <li data-if="2">You left out the {m:frac(1, 3)} in {m:int() frac(1, 9+t^2) dt=frac(1, 3)arctan(frac(t, 3))}.</li>
+        <li data-if="2">You left out the {m:frac(1, 3)} in {m:int() frac(1, 9+t^2) dt=frac(1, 3)tan^(-1)(frac(t, 3))}.</li>
       </ul>
-      <div class="solution"><p>The substitution gives {m:5+4cos(theta)=frac(9+t^2, 1+t^2)}, so the integral becomes {m:int() frac(2, 9+t^2) dt=frac(2, 3)arctan(frac(t, 3))}. This is correct on any range that does not cross {m:theta=pi}.</p>
-        <p>As {m:theta} goes from 0 up to {m:pi}, {m:t} climbs from 0 without limit, and {m:arctan(frac(t, 3))} gets as close as you like to {m:frac(pi, 2)}. So the first half gives {m:frac(2, 3)*frac(pi, 2)=frac(pi, 3)}.</p>
+      <div class="solution"><p>The substitution gives {m:5+4cos(theta)=frac(9+t^2, 1+t^2)}, so the integral becomes {m:int() frac(2, 9+t^2) dt=frac(2, 3)tan^(-1)(frac(t, 3))}. This is correct on any range that does not cross {m:theta=pi}.</p>
+        <p>As {m:theta} goes from 0 up to {m:pi}, {m:t} climbs from 0 without limit, and {m:tan^(-1)(frac(t, 3))} gets as close as you like to {m:frac(pi, 2)}. So the first half gives {m:frac(2, 3)*frac(pi, 2)=frac(pi, 3)}.</p>
         <p>{m:cos(2 pi-theta)=cos(theta)}, so the second half gives the same. The total is {m:frac(2 pi, 3)}, and {m:k=frac(2, 3)}. The student&rsquo;s {m:t} went from 0 up without limit, jumped to very large negative values, and came back to 0. Using only the two ends hides the jump.</p></div>
     </div>
     <div class="q" data-answers="0.554" data-mode="value">
       <p class="qtext">Let {m:f(theta)=frac(1, cos^2(theta)+4sin^2(theta))}. Find {m:int(0, pi/4) f(theta) d theta}. Give your answer to 3 decimal places.</p>
       <ol class="ladder"><li>Try {m:t=tan(theta/2)} for one line. Which power of {m:t} appears in the denominator? Is there a better letter to choose?</li><li>Divide the numerator and the denominator of {m:f(theta)} by {m:cos^2(theta)}, and let {m:u=tan(theta)}, not {m:tan(theta/2)}.</li></ol>
       <ul class="wrong">
-        <li data-if="1.107">You left out the factor {m:frac(1, 2)}. {m:int() frac(1, 1+4u^2) du=frac(1, 2)arctan(2u)}.</li>
+        <li data-if="1.107">You left out the factor {m:frac(1, 2)}. {m:int() frac(1, 1+4u^2) du=frac(1, 2)tan^(-1)(2u)}.</li>
         <li data-if="0.331">{m:4u^2=(2u)^2}, so the arctan is of {m:2u}, not {m:4u}, and the factor in front is {m:frac(1, 2)}, not {m:frac(1, 4)}.</li>
       </ul>
       <div class="solution"><p>With {m:t=tan(theta/2)} the denominator becomes {m:(1-t^2)^2+16t^2}, which has {m:t^4} in it. That is correct, but it is hard to integrate.</p>
         <p>Only squares of {m:sin(theta)} and {m:cos(theta)} appear, and that is the clue. Divide by {m:cos^2(theta)}: {m:f(theta)=frac(sec^2(theta), 1+4tan^2(theta))}. Let {m:u=tan(theta)}, so {m:du=sec^2(theta)d theta}. The limits become 0 and 1.</p>
-        <p>The integral is {m:int(0, 1) frac(1, 1+4u^2) du}. This is {m:[frac(1, 2)arctan(2u)]_0^1}, or {m:frac(1, 2)arctan(2)}, which is 0.554. The half-angle substitution always works, but it is not always the best tool.</p></div>
+        <p>The integral is {m:int(0, 1) frac(1, 1+4u^2) du}. This is {m:[frac(1, 2)tan^(-1)(2u)]_0^1}, or {m:frac(1, 2)tan^(-1)(2)}, which is 0.554. The half-angle substitution always works, but it is not always the best tool.</p></div>
     </div>
   </div>
 </section>
