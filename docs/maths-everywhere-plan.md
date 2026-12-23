@@ -199,6 +199,8 @@ Each connected starter gets a "Learn the maths" line linking to its topics, so a
 
 Each stage is its own PR or few, and is useful on its own.
 
+**E1 is built (23 Dec 2026).** The list is `src/site/connections.mjs`; `scripts/build-course-connections.mjs` puts each entry above the plan on its topic page and links its story back. To add a topic, add an entry: the question must not repeat one on the topic page or in the story, and someone other than the author checks it. The box is headed with the interest ("Like electronics?") and the guess comes first. Still to try with children.
+
 | Stage | What | Done when |
 | --- | --- | --- |
 | E1 Pilot | `connections.mjs`, the build check, "Where you will see this" on ten topics across KS3, GCSE and A level | A ux-designer says it reads as a reason, not a lecture; every claim checked by a second reviewer |
