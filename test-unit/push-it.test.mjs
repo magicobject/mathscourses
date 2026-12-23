@@ -9,6 +9,8 @@ const COURSES = [
   { id: 'ks3', dir: new URL('../src/book/ks3/units/', import.meta.url), file: (name) => `${name}/page.html`, idOf: (entry) => entry },
   { id: 'a-level', dir: new URL('../src/pages/courses/a-level/', import.meta.url), file: (name) => `${name}.html`, idOf: (entry) => entry.replace(/[.]html$/, '') },
   { id: 'gcse', dir: new URL('../src/pages/courses/gcse/', import.meta.url), file: (name) => `${name}.html`, idOf: (entry) => entry.replace(/[.]html$/, '') },
+  { id: 'a-level-statistics', dir: new URL('../src/pages/courses/a-level-statistics/', import.meta.url), file: (name) => `${name}.html`, idOf: (entry) => entry.replace(/[.]html$/, '') },
+  { id: 'further-statistics', dir: new URL('../src/pages/courses/further-statistics/', import.meta.url), file: (name) => `${name}.html`, idOf: (entry) => entry.replace(/[.]html$/, '') },
   { id: 'further-pure', dir: new URL('../src/pages/courses/further-pure/', import.meta.url), file: (name) => `${name}.html`, idOf: (entry) => entry.replace(/[.]html$/, '') },
 ];
 

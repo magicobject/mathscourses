@@ -12,6 +12,7 @@ import { FIGURES, FLOUR_BOUNDARIES, FLOUR_MEAN, FLOUR_SD, flourDensity, TUBE_EXP
 import { TOPIC_EXTRAS } from '../src/book/fstats/topics/goodness-of-fit-continuous.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fstats/glossary/goodness-of-fit-continuous.mjs';
 import { roundedWrongForms } from './support/rounded-wrong-forms.mjs';
+import { isInPushIt } from './support/further-push-it.mjs';
 
 const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-statistics', 'goodness-of-fit-continuous.html'), 'utf8');
 
@@ -150,10 +151,12 @@ const CASES = [
 ];
 
 const caseOf = (q) => CASES.filter((c) => q.text.includes(c.q.replace(/&ldquo;/g, '“').replace(/&rdquo;/g, '”')) || q.text.includes(c.q));
+// the optional "Push it!" questions have their own table, in fstats-push-it.test.mjs: the table here is for the taught questions
+const taught = typed.filter((q) => !isInPushIt(page, q.block));
 test('every typed-answer question on the page has a recomputed case, and every case is on the page', () => {
-  assert.equal(typed.length, 37);
+  assert.equal(taught.length, 37);
   assert.equal(CASES.length, 37);
-  for (const q of typed) {
+  for (const q of taught) {
     const cases = caseOf(q);
     assert.equal(cases.length, 1, `"${q.text.slice(0, 60)}" matches ${cases.length} cases`);
     const [c] = cases;
@@ -364,7 +367,7 @@ test('no typed question shares three or more numbers with an earlier worked exam
 
 test('no ladder prints an evaluated number or expression: every number in it is in its own question, and it never prints the answer', () => {
   const numbersOf = (html) => (html.replace(/<[^>]+>/g, ' ').match(/\d+(?:\.\d+)?/g) ?? []).map(Number);
-  assert.equal(questions.length, 49);
+  assert.equal(questions.filter((q) => !isInPushIt(page, q.block)).length, 49); // the rule below is for the "Push it!" questions too
   for (const q of questions) {
     const allowed = new Set([...numbersOf(q.text), 0, 0.5, 1, 2, 3]);
     for (const n of numbersOf(q.ladder)) assert.ok(allowed.has(n), `the ladder of "${q.text.slice(0, 50)}" prints ${n}`);

@@ -14,6 +14,7 @@ import { TOPIC_EXTRAS } from '../src/book/fstats/topics/continuous-random-variab
 import { GLOSSARY_ENTRIES } from '../src/book/fstats/glossary/continuous-random-variables.mjs';
 import { matches } from '../public/js/book-answer.mjs';
 import { roundedWrongForms } from './support/rounded-wrong-forms.mjs';
+import { isInPushIt } from './support/further-push-it.mjs';
 
 const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-statistics', 'continuous-random-variables.html'), 'utf8');
 
@@ -138,13 +139,15 @@ const CASES = [
   { q: 'more than 8 minutes in all', keys: [exact(pWait8 / pWait6), '1/4'], wrongs: [exact(pWait8), '1/20'] },
 ];
 
+// the optional "Push it!" questions have their own table, in fstats-push-it.test.mjs: the table here is for the taught questions
+const taught = typed.filter((q) => !isInPushIt(page, q.block));
 test('every typed-answer question on the page has a recomputed case, and every case is on the page', () => {
   const singleCases = CASES.filter((c) => !c.all);
-  const modeParts = typed.filter((q) => q.text.includes(CASES.find((c) => c.all).q.replace('</p>', '')));
+  const modeParts = taught.filter((q) => q.text.includes(CASES.find((c) => c.all).q.replace('</p>', '')));
   assert.equal(modeParts.length, 2, 'the two "write down the mode" exam parts');
-  assert.equal(singleCases.length + modeParts.length, typed.length, `${typed.length} typed questions on the page`);
+  assert.equal(singleCases.length + modeParts.length, taught.length, `${taught.length} typed questions on the page`);
   for (const testCase of singleCases) {
-    const found = typed.filter((q) => q.text.includes(testCase.q));
+    const found = taught.filter((q) => q.text.includes(testCase.q));
     assert.equal(found.length, 1, `"${testCase.q}" should match exactly one typed question, matched ${found.length}`);
   }
   // the two exam modes: the battery density is symmetric about 4, the help-line density peaks at its join, 2

@@ -14,6 +14,7 @@ import { spearmanCritical, spearmanSumSquaresCounts } from '../scripts/fstats-di
 import { FIGURES, JUDGE_ONE_RANKS, JUDGE_TWO_RANKS, CELL_HOURS, CELL_COUNTS } from '../src/book/fstats/figures/spearman-rank.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fstats/topics/spearman-rank.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fstats/glossary/spearman-rank.mjs';
+import { isInPushIt } from './support/further-push-it.mjs';
 
 const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-statistics', 'spearman-rank.html'), 'utf8');
 
@@ -141,10 +142,12 @@ const CASES = [
   { q: 'Find Spearman\u2019s rank correlation coefficient as the product moment', keys: [sf(spearmanOfRanks(...SLEEP))], wrongs: [sf(shortFormula(sumSquaredDifferences(...SLEEP), SLEEP[0].length))], figures: 3 },
 ];
 
+// the optional "Push it!" questions have their own table, in fstats-push-it.test.mjs: the table here is for the taught questions
+const taught = typed.filter((q) => !isInPushIt(page, q.block));
 test('every typed-answer question on the page has a recomputed case, and every case is on the page', () => {
-  assert.equal(CASES.length, typed.length, `${typed.length} typed questions on the page`);
+  assert.equal(CASES.length, taught.length, `${taught.length} typed questions on the page`);
   for (const testCase of CASES) {
-    const matches = typed.filter((q) => q.text.replace(/&rsquo;/g, '\u2019').includes(testCase.q));
+    const matches = taught.filter((q) => q.text.replace(/&rsquo;/g, '\u2019').includes(testCase.q));
     assert.equal(matches.length, 1, `"${testCase.q}" should match exactly one typed question, matched ${matches.length}`);
   }
 });

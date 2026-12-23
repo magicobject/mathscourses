@@ -12,6 +12,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { FIGURES } from '../src/book/stats/figures/measures.mjs';
+import { isInPushIt } from './support/further-push-it.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const SOURCE = readFileSync(join(ROOT, 'src', 'pages', 'courses', 'a-level-statistics', 'measures.html'), 'utf8');
@@ -511,8 +512,10 @@ test('the interpolation recap uses the book\'s letters and links the page that t
 
 // ---------- rules over every question ----------
 
+// the optional "Push it!" questions have their own table, in stats-push-it.test.mjs: the table here is for the taught questions
+const taught = typed.filter((q) => !isInPushIt(SOURCE, q.block));
 test('every typed question is checked above', () => {
-  const missed = typed.filter((q) => !covered.has(q)).map((q) => q.text.slice(0, 70));
+  const missed = taught.filter((q) => !covered.has(q)).map((q) => q.text.slice(0, 70));
   assert.deepEqual(missed, []);
 });
 
