@@ -74,6 +74,20 @@
     <p>Well-known early home computers used <b>8-bit</b> processors, which handled one byte at a time. Today most computers and phones have <b>64-bit</b> processors, which can handle 8 bytes at a time. A person can write those 8 bytes as 16 hex digits instead of 64 binary digits. You meet hex in colour codes, in the addresses of places in a computer&rsquo;s memory and in error messages.</p>
     <p>Some older computers with 12-bit or 36-bit numbers used octal: the digits split evenly into threes, and it needs no letters. It is still used to set who may read or change a file on Linux and similar systems.</p>
 
+    <h3>Which 101?</h3>
+    <p>The digits 101 could be binary, octal, hex or ordinary base 10. Work out what 101 is worth in each of the first three.</p>
+    <details class="card">
+      <summary>Check my answer</summary>
+      <p>In binary, 101 is 4 + 1 = 5. In octal it is 64 + 1 = 65. In hex it is 256 + 1 = 257.</p>
+    </details>
+    <p>So programmers put a mark in front to say which base they mean. In many programming languages <code>0x101</code> is hex and <code>0b101</code> is binary. In the C language, and in some others that copied it, a number that starts with <code>0</code>, such as <code>0101</code>, is octal. That catches people out, because 010 then means eight, not ten. Some newer languages, Python among them, ask for <code>0o101</code> (a zero and the letter o) instead.</p>
+
+    <p><b>Now turn it round:</b> in which number base is 101 worth 170 in ordinary base 10?</p>
+    <details class="card">
+      <summary>Check my answer</summary>
+      <p>Call the base b. The places are worth b&sup2;, b and 1, so 101 is worth b&sup2; + 1. That is 170 when b&sup2; = 169, so b = 13. Base 13 needs thirteen digits: 0 to 9, then A, B and C.</p>
+    </details>
+
     <h2>4. Predict, then check</h2>
     <p>A byte is 11010110. Write it in octal and in hex without working out its ordinary value. Then work out the value from both answers and see that they agree.</p>
     <details class="card">
