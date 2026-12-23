@@ -7,6 +7,7 @@
 // where <args> is `none`, `all`, or the space-separated filters to pass to `playwright test` (so no filter may
 // contain a space), and a line `shards=[1,2,...]`, the machines the CI gate shares those tests between.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { posix } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const isDoc = (f) => f.startsWith('docs/') || (f.endsWith('.md') && !f.startsWith('public/') && !f.startsWith('src/'));
@@ -71,6 +72,79 @@ function isSimplePage(pageName, otherSpecs) {
 
 /** The one Playwright argument that selects the site scope: every test in SITE_SPECS, every test tagged @site-links, and the smoke set. */
 export const sitePlaywrightFilter = `--grep=[\\\\/\\s](${SITE_SPECS.join('|')})[.]spec[.]ts|${SITE_LINKS_TAG}|${SMOKE_TAG}`;
+
+// One topic at a time, on the laptop only (owner decision, 23 Dec 2026): a change to a topic of a book runs that
+// topic's spec and the other topic specs that name its page, the book's whole-book checks, the tests whose title names
+// its page, and the smoke set. The CI gate does not use this. [pages folder, source folder and test prefix]
+const TOPIC_BOOKS = [
+  { pages: 'a-level', book: 'alevel' },
+  { pages: 'further-pure', book: 'further' },
+  { pages: 'a-level-statistics', book: 'stats' },
+  { pages: 'further-statistics', book: 'fstats' },
+  { pages: 'a-level-mechanics', book: 'mech' },
+  { pages: 'further-mechanics', book: 'fmech' },
+];
+// Changes with any in-place change to a question's wording, so it goes with the topic that changed.
+const QUESTION_FIXTURE = 'test-unit/fixtures/question-ids.json';
+const notTopics = new Set(['index', 'glossary']);
+// The specs that check every page of a book from its source (and the figures): their titles name no page.
+const BOOK_CHECK_SPECS = ['structure', 'language', 'key', 'figures'];
+
+/** The figure modules that import other modules: a figure file one of these imports is not one topic's own. */
+function figureImports() {
+  if (!existsSync('src/book')) return new Set();
+  const imported = new Set();
+  for (const bookFolder of readdirSync('src/book', { withFileTypes: true }).filter((entry) => entry.isDirectory())) {
+    for (const figureFolder of ['figures', 'term-figures']) {
+      const folder = `src/book/${bookFolder.name}/${figureFolder}`;
+      if (!existsSync(folder)) continue;
+      for (const name of readdirSync(folder).filter((file) => file.endsWith('.mjs'))) {
+        for (const [, specifier] of readFileSync(`${folder}/${name}`, 'utf8').matchAll(/from '([.][^']+)'/g)) imported.add(posix.join(folder, specifier));
+      }
+    }
+  }
+  return imported;
+}
+
+/** The topic a file belongs to alone, as `{ pages, book, topic }`, or null when it belongs to more than one topic or none. */
+function topicOfFile(file, exists, imported) {
+  // A topic's data (topics/), glossary and term figures feed other pages, so they are never one topic's alone.
+  if (imported.has(file)) return null;
+  for (const { pages, book } of TOPIC_BOOKS) {
+    const topic = [
+      `^src/pages/courses/${pages}/([a-z0-9-]+)[.]html$`,
+      `^src/book/${book}/figures/([a-z0-9-]+)[.]mjs$`,
+      `^test/${book}-([a-z0-9-]+)[.]spec[.]ts$`,
+      `^test-unit/${book}-([a-z0-9-]+)[.]test[.]mjs$`,
+    ].map((pattern) => file.match(new RegExp(pattern))?.[1]).find(Boolean);
+    // A topic is a name with both a page and a spec of its own; anything else (book.spec, say) is not one.
+    if (topic && !notTopics.has(topic) && exists(`src/pages/courses/${pages}/${topic}.html`) && exists(`test/${book}-${topic}.spec.ts`)) return { pages, book, topic };
+  }
+  return null;
+}
+
+/**
+ * The Playwright `--grep` for a change that touches only named topics, or null when it touches anything else.
+ * @param {string[]} changedFiles paths relative to the repo root
+ * @param {{ exists?: (path: string) => boolean, specs?: { name: string, text: string }[], imported?: Set<string> }} [options] seams for the unit tests
+ * @returns {{ topics: string[], playwrightFilter: string } | null}
+ */
+export function topicScopeFor(changedFiles, { exists = existsSync, specs = readOtherSpecs(), imported = figureImports() } = {}) {
+  const code = changedFiles.map((f) => f.trim().replace(/\\/g, '/')).filter((f) => f && !isDoc(f) && f !== QUESTION_FIXTURE);
+  const owners = code.map((f) => topicOfFile(f, exists, imported));
+  if (!code.length || owners.includes(null)) return null;
+  const unique = [...new Map(owners.map((o) => [`${o.book}-${o.topic}`, o])).values()];
+  const names = new Set();
+  for (const { book, topic } of unique) {
+    for (const check of BOOK_CHECK_SPECS) names.add(`${book}-${check}`);
+    names.add(`${book}-${topic}`);
+    // Another topic's spec that visits this page: specs name it as 'topic', '.../topic' or 'topic.html'.
+    const namesThePage = new RegExp(`['"\`/]${topic}([.]html|['"\`])`);
+    for (const spec of specs) if (spec.name.startsWith(`${book}-`) && spec.name !== `${book}-book.spec.ts` && namesThePage.test(spec.text)) names.add(spec.name.replace('.spec.ts', ''));
+  }
+  const pagePaths = unique.map((o) => `/courses/${o.pages}/(key/)?${o.topic}[.]html`);
+  return { topics: unique.map((o) => `${o.book}-${o.topic}`), playwrightFilter: `--grep=[\\\\/\\s](${[...names].join('|')})[.]spec[.]ts|${pagePaths.join('|')}|${SMOKE_TAG}` };
+}
 
 /**
  * @param {string[]} changedFiles paths relative to the repo root
