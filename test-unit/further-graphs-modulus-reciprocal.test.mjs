@@ -252,7 +252,7 @@ number('highest point between its asymptotes', () => extremes((x) => 1 / examDen
 set('Solve 1/(x^2-2x-15)>0', gt((x) => 1 / examDenominator(x)), [-3, 5], { '-3<x<5': lt((x) => 1 / examDenominator(x)) }, 'Exam style');
 asymptote('horizontal asymptote of C', () => ({ axis: 'y', value: horizontalAsymptote(examFractionModulus) }), { 'x=-1': () => ({ axis: 'x', value: verticalAsymptotes(examFractionModulus)[0] }), 'y=3': () => ({ axis: 'y', value: onlySolution((x) => (2 * x - 6) / (x + 1)) }) }, 'Exam style');
 set('C is below its horizontal asymptote', lt(examFractionModulus, () => 2), [-1, 1], { 'x>-1': (x) => x > -1 }, 'Exam style');
-number('How many whole numbers', () => wholeNumbersWhere(lt(examFractionModulus, () => 2), -5, 5), { 5: () => wholeNumbersWhere(le(examFractionModulus, () => 2), -5, 5) }, 'Exam style');
+number('are in your answer to part (c)', () => wholeNumbersWhere(lt(examFractionModulus, () => 2), -5, 5), { 5: () => wholeNumbersWhere(le(examFractionModulus, () => 2), -5, 5) }, 'Exam style');
 number('How many times does C meet the x-axis', () => solutionsOf(examFourModulusOfX).length, { 2: () => solutionsOf(examQuadraticFour).length }, 'Exam style');
 number('least value of y on C', () => extremes(examFourModulusOfX, -80, 80).min, { 3: () => Math.abs(extremes(examFourModulusOfX, -80, 80).argMin), 8: () => examQuadraticFour(Math.abs(0)) }, 'Exam style');
 set('Solve f(abs(x))<0', lt(examFourModulusOfX), [-4, -2, 2, 4], { '2<x<4': (x) => x > 2 && x < 4 }, 'Exam style');

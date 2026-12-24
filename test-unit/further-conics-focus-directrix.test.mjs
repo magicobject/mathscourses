@@ -323,7 +323,7 @@ const heightAtCentre = (focusX, e, directrixX) => {
   return { a: rightVertex, b: locusHeight([focusX, 0], directrixX, e, centre) };
 };
 number('(9, 0)', () => heightAtCentre(9, 3 / 5, 25).b, { 144: () => heightAtCentre(9, 3 / 5, 25).b ** 2, 15: () => heightAtCentre(9, 3 / 5, 25).a }, HEADINGS.chords);
-number('y^2=36x}, a focal chord', () => { const other = focalPartner(9, 2); assert.ok(close(other, -1 / 2, 1e-9)); return hypot(...[0, 1].map((i) => parabolaAt(9)(2)[i] - parabolaAt(9)(other)[i])); }, { 45: () => hypot(parabolaAt(9)(2)[0] - 9, parabolaAt(9)(2)[1]), 36: () => parabolaFocusOf(parabolaF(36)).k }, HEADINGS.chords);
+number('y^2=72x}, a focal chord', () => { const other = focalPartner(18, 3); assert.ok(close(other, -1 / 3, 1e-9)); return hypot(...[0, 1].map((i) => parabolaAt(18)(3)[i] - parabolaAt(18)(other)[i])); }, { 180: () => hypot(parabolaAt(18)(3)[0] - 18, parabolaAt(18)(3)[1]), 72: () => parabolaFocusOf(parabolaF(72)).k }, HEADINGS.chords);
 // flip it
 number('gradient {m:frac(1, 5)}', () => { const t = bisect((u) => gradientParametric(parabolaAt(10), u) - 1 / 5, 0.5, 100); return parabolaAt(10)(t)[1]; }, { 50: () => 10 * 5, 5: () => bisect((u) => gradientParametric(parabolaAt(10), u) - 1 / 5, 0.5, 100) }, HEADINGS.flip);
 number('y=2x+7', () => bisect((a) => { const { A, B, C } = quadraticOf((x) => (2 * x + 7) ** 2 - 4 * a * x); return B * B - 4 * A * C; }, 1, 100), { 7: () => 7, 28: () => 7 / (1 / 4) }, HEADINGS.flip);
