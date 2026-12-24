@@ -350,6 +350,15 @@ export const GLOSSARY_ENTRIES = [
     aka: ['conic'],
   },
   {
+    id: 'secant',
+    term: 'Secant (sec t)',
+    strand: 'fp-algebra',
+    def: 'sec t means 1 divided by cos t. It is defined whenever cos t is not 0. With tan t it gives the parametric form of a hyperbola, because sec² t − tan² t = 1.',
+    example: '{m:cos frac(pi, 3)=frac(1, 2)}, so {m:sec frac(pi, 3)=2}.',
+    watch: 'sec t is not the inverse cosine. A secant of a curve, a line that cuts it twice, is a different use of the word.',
+    see: ['hyperbola', 'parametric-form-of-conic'],
+  },
+  {
     id: 'standard-parabola',
     term: 'Standard parabola',
     strand: 'fp-algebra',
