@@ -49,6 +49,12 @@ const CLARITY_BATCH_PAGES = [
   'vector-product',
   'vector-distances',
   'maclaurin',
+  // clarity review batch 3
+  'eigenvalues-eigenvectors',
+  'diagonalisation',
+  'determinant-factorisation',
+  'vector-product-applications',
+  'further-loci-transformations',
   'volumes-of-revolution',
   'improper-integrals-mean-value',
   'inverse-trig-calculus',
@@ -60,12 +66,12 @@ const CLARITY_BATCH_PAGES = [
   'graphs-modulus-reciprocal',
   'conics',
   'conics-focus-directrix',
-  // The Part 3 pages of the clarity review of Dec 2026, batch 3.
-  'eigenvalues-eigenvectors',
-  'diagonalisation',
-  'determinant-factorisation',
-  'vector-product-applications',
-  'further-loci-transformations',
+  // clarity review batch 5
+  'arc-length-surface-area',
+  'reduction-formulae',
+  'further-numerical-methods',
+  't-formulae',
+  'partial-differentiation',
 ];
 
 const PAGES = [...MATRIX_PAGES, ...SERIES_AND_COMPLEX_PAGES, ...CLARITY_BATCH_PAGES];
@@ -225,6 +231,78 @@ const ALLOWED_REUSE = [
     reused: 'theta=0',
     question: 'Find the area of the part of the loop between {m:theta=0} and {m:theta=frac(pi, 6)}',
     reason: 'theta = 0 is only the lower limit; the lemniscate r^2 = 8cos(2theta) and the limit pi/6 are new data',
+  },
+  {
+    page: 'further-numerical-methods',
+    reused: 'frac(T+2M, 3)',
+    question: 'Show that this equals {m:frac(T+2M, 3)}',
+    reason: 'the worked example puts numbers into (T + 2M)/3; the question proves the rule in letters, which the page does not',
+  },
+  {
+    page: 't-formulae',
+    reused: 'cos(theta)=frac(1-t^2, 1+t^2)',
+    question: 'Use {m:cos(theta)=2cos^2(theta/2)-1} to show that',
+    reason: 'it is a formula of the page, quoted in every example; the question proves it from a different identity',
+  },
+  {
+    page: 't-formulae',
+    reused: 't=tan(theta/2)',
+    question: 'turns {m:int() frac(1, m+n cos(theta)) d theta} into',
+    reason: 't = tan(theta/2) only names the substitution; the question does it for general letters m and n',
+  },
+  {
+    page: 't-formulae',
+    reused: 't=tan(theta/2)',
+    question: 'is acute. Find {m:t=tan(theta/2)}',
+    reason: 't = tan(theta/2) only says what t is; the data is the given sine or tangent',
+  },
+  {
+    page: 't-formulae',
+    reused: 't=tan(theta/2)',
+    question: '{m:cos(theta)=frac(8, 17)} and {m:0<theta<180deg}. Find',
+    reason: 't = tan(theta/2) only says what t is; the data is cos(theta) = 8/17',
+  },
+  {
+    page: 't-formulae',
+    reused: 'theta=180deg',
+    question: 'is a solution of the equation exactly when the {m:t^2} term vanishes',
+    reason: 'theta = 180 degrees is the special case of the method; the question proves when it happens, in general letters',
+  },
+  {
+    page: 't-formulae',
+    reused: 'theta=180deg',
+    question: 'Show that {m:theta=180deg} is also a solution of the equation',
+    reason: 'theta = 180 degrees is the special case of the method; the exam question checks it in its own equation',
+  },
+  {
+    page: 't-formulae',
+    reused: '0<=theta<360deg',
+    question: '{m:3 cos(theta)-4 sin(theta)=-4} has the solution',
+    reason: 'it is only the range of angles; the equation is new',
+  },
+  {
+    page: 'partial-differentiation',
+    reused: 'f_x(2, 1)',
+    question: 'For {m:f(x, y)=3x^2 y^3}, find',
+    reason: 'f_x(2, 1) is only the notation for a slope at a point; the function is new',
+  },
+  {
+    page: 'partial-differentiation',
+    reused: 'f(2, 1)',
+    question: '{m:f_x=6x y^2} and {m:f(0, y)=2y}. Find',
+    reason: 'f(2, 1) is only the notation for a value at a point; the function is new',
+  },
+  {
+    page: 'partial-differentiation',
+    reused: 'f(1, 2)',
+    question: 'and {m:f(0, 0)=3}. Find',
+    reason: 'f(1, 2) is only the notation for a value at a point; both slopes given are new',
+  },
+  {
+    page: 'partial-differentiation',
+    reused: 'f_y(2, 1)',
+    question: 'For {m:f(x, y)=(x+2y)^3}, find',
+    reason: 'f_y(2, 1) is only the notation for a slope at a point; the function is new',
   },
 ];
 

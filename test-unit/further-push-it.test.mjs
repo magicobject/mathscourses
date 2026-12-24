@@ -439,6 +439,10 @@ const TABLE = {
         assert.ok(range(2, 50).every((k) => shared(k) >= 1));
       }),
       typed('Find the largest whole number that divides', number(Number(common)), [['207', number(Number(f(1)))], ['3', number(3)]]),
+      choice('A power of 2 is never negative', 'There is no basis', () => {
+        for (const value of [-8, -1, -0.5]) assert.ok(2 * value < 0, 'the step keeps a negative number negative');
+        assert.ok(range(1, 60).every((n) => 2 ** n > 0), 'no value of n gives a basis');
+      }),
     ];
   },
   'integrating-factor': () => {
@@ -997,7 +1001,7 @@ const PAGES = pushItPages();
 
 test('every Further Pure "Push it!" section is in the table, and every entry names a page', () => {
   assert.deepEqual(Object.keys(TABLE).sort(), [...PAGES].sort());
-  assert.equal(sum(PAGES.map((id) => pushItSection(id).questions.length)), 124, 'the book has 124 "Push it!" questions');
+  assert.equal(sum(PAGES.map((id) => pushItSection(id).questions.length)), 125, 'the book has 125 "Push it!" questions');
 });
 
 for (const id of PAGES) {
@@ -1006,7 +1010,7 @@ for (const id of PAGES) {
   test(`${id}: every "Push it!" answer is the recomputed one, every wrong answer is its named slip, and the checker agrees`, () => {
     const { questions } = pushItSection(id);
     const entries = entriesFor();
-    assert.equal(questions.length, 2, 'two questions');
+    assert.equal(questions.length, id === 'induction' ? 3 : 2, 'two questions, and a third on induction');
     assert.equal(entries.length, questions.length, 'every question has an entry');
     const covered = new Set();
     for (const entry of entries) {

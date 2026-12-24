@@ -119,16 +119,16 @@ number('y=frac(2, 3)(1+x)^(3/2)}', () => lengthOf(cartesian((x) => (2 / 3) * (1 
 number('frac(1, 2)ln x}', () => lengthOf(cartesian((x) => (x * x) / 4 - log(x) / 2), 1, 4), { 3.75: () => integrate((x) => x / 2, 1, 4), 5.136: () => integrate((x) => x / 2, 1, 4) + log(4) }, LESSON_1);
 number('y=2cosh(frac(x, 2))}', () => lengthOf(cartesian((x) => 2 * cosh(x / 2)), 0, 2 * log(3)), { '4/3': () => sinh(log(3)), '10/3': () => 2 * cosh(log(3)) }, LESSON_1);
 number('x=frac(2, 3)y^(3/2)}', () => lengthOf([(t) => (2 / 3) * t ** 1.5, (t) => t], 3, 15), { 56: () => 64 - 8, '104/3': () => (2 / 3) * 64 - 8 }, LESSON_1);
-number('Find the length of {m:y=frac(x^2, 2)} from {m:x=0} to {m:x=1.6}', () => lengthOf(cartesian((x) => (x * x) / 2), 0, 1.6), { 2.965: () => integrate((x) => 1 + x * x, 0, 1.6), 1.887: () => sqrt(1 + 1.6 ** 2) }, LESSON_1);
+number('Find the length of {m:y=frac(x^2, 4)} from {m:x=0} to {m:x=8}', () => lengthOf(cartesian((x) => (x * x) / 4), 0, 8), { 50.667: () => integrate((x) => 1 + (x * x) / 4, 0, 8), 9.294: () => integrate((w) => sqrt(1 + w * w), 0, 4) }, LESSON_1);
 number('(2x+1)^2}, with', () => integrate((x) => sqrt((2 * x + 1) ** 2), 0, 2), { '62/3': () => integrate((x) => (2 * x + 1) ** 2, 0, 2) }, LESSON_1);
 // lesson 2
 const LESSON_2 = 'Check your knowledge: arc length of a parametric';
 number('Find the length of the line {m:x=4t}', () => lengthOf([(t) => 4 * t, (t) => 3 * t], 0, 2), { 14: () => 7 * 2, 50: () => 25 * 2 }, LESSON_2);
 number('x=t^3-3t}, {m:y=3t^2} for {m:0<=t<=2}', () => lengthOf([(t) => t ** 3 - 3 * t, (t) => 3 * t * t], 0, 2), { '14/3': () => integrate((t) => t * t + 1, 0, 2), 30: () => 3 * (8 + 2) }, LESSON_2);
-number('x=2(t-sin(t))}', () => lengthOf([(t) => 2 * (t - sin(t)), (t) => 2 * (1 - cos(t))], 0, PI), { 4: () => 4 * 1 }, LESSON_2);
+number('x=9(t-sin(t))}', () => lengthOf([(t) => 9 * (t - sin(t)), (t) => 9 * (1 - cos(t))], 0, (2 * PI) / 3), { 9: () => 18 * (1 - cos(PI / 3)) }, LESSON_2);
 number('x=frac(t^2, 2)}, {m:y=frac(t^3, 6)', () => lengthOf([(t) => (t * t) / 2, (t) => t ** 3 / 6 - t / 2], 1, 3), { '32/3': () => integrate((t) => t * t + 1, 1, 3), 6: () => 0.5 * 12 }, LESSON_2);
 number('x=t^3}, {m:y=frac(3, 2)t^2}', () => lengthOf([(t) => t ** 3, (t) => 1.5 * t * t], 0, sqrt(3)), { 8: () => (1 + 3) ** 1.5 }, LESSON_2);
-number('x=4cos^3(t)}', () => lengthOf([(t) => 4 * cos(t) ** 3, (t) => 4 * sin(t) ** 3], 0, PI / 2), { 12: () => 12 * 1 }, LESSON_2);
+number('x=e^t+e^(-t)}', () => lengthOf([(t) => exp(t) + exp(-t), (t) => 2 * t], 0, log(6)), { '25/6': () => 6 + 1 / 6 - 2 }, LESSON_2);
 number('x=t^2}, {m:y=2t} for {m:0<=t<=frac(3, 2)}', () => lengthOf([(t) => t * t, (t) => 2 * t], 0, 1.5), { 5.25: () => 2 * (1.5 ** 2 / 2 + 1.5) }, LESSON_2);
 // lesson 3
 const LESSON_3 = 'Check your knowledge: arc length in polar';
@@ -141,29 +141,29 @@ number('r=2sec(theta)}', () => lengthOf(polar((t) => 2 / cos(t)), 0, PI / 3), { 
 // lesson 4
 const LESSON_4 = 'Check your knowledge: surface area from a Cartesian curve';
 number('y=frac(5, 12)x} for {m:0<=x<=12}', () => areaAboutX(cartesian((x) => (5 * x) / 12), 0, 12), { '65/2': () => 65 / 2, 60: () => 2 * integrate((x) => (5 * x) / 12, 0, 12) }, LESSON_4);
-number('The curve {m:y=sqrt(x)} for {m:0<=x<=6}', () => areaAboutX([(u) => u * u, (u) => u], 0, sqrt(6)), { '31/3': () => 62 / 3 / 2, 31: () => 2 * (125 / 8 - 1 / 8) }, LESSON_4);
+number('The curve {m:y=3 sqrt(x)} for {m:0<=x<=4}', () => areaAboutX([(u) => u * u, (u) => 3 * u], 0, 2), { '49/2': () => 49 / 2, '147/2': () => 2 * 3 * (6.25 ** 1.5 - 2.25 ** 1.5) }, LESSON_4);
 number('y=sqrt(25-x^2)}', () => areaAboutX([(u) => 5 * cos(u), (u) => 5 * sin(u)], Math.acos(4 / 5), Math.acos(2 / 5)), { 10: () => 20 / 2, 60: () => 2 * 5 * (4 + 2) }, LESSON_4);
-number('y=frac(x^2, 2)} for {m:0<=x<=2 sqrt(2)}', () => areaAboutY(cartesian((x) => (x * x) / 2), 0, 2 * sqrt(2)), { '26/3': () => 52 / 3 / 2, 52: () => 2 * (27 - 1) }, LESSON_4);
-number('y=cosh(x)} for {m:0<=x<=ln 3}', () => areaAboutX(cartesian(cosh), 0, log(3)), { 2.222: () => sinh(2 * log(3)) / 2, 5.543: () => log(3) + sinh(2 * log(3)) }, LESSON_4);
-number('x=2 sqrt(y)}', () => areaAboutY([(u) => 2 * u, (u) => u * u], 0, sqrt(8)), { '104/3': () => 208 / 3 / 2 }, LESSON_4);
+number('y=frac(x^2, 6)} for {m:0<=x<=6 sqrt(2)}', () => areaAboutY(cartesian((x) => (x * x) / 6), 0, 6 * sqrt(2)), { 78: () => 156 / 2, 52: () => 2 * (27 - 1) }, LESSON_4);
+number('y=3cosh(frac(x, 3))} for {m:0<=x<=3}', () => areaAboutX(cartesian((x) => 3 * cosh(x / 3)), 0, 3), { 16.321: () => 4.5 * sinh(2), 19.881: () => 3 * (3 + sinh(2)) }, LESSON_4);
+number('x=frac(1, 3)y^3}', () => areaAboutY([(u) => u ** 3 / 3, (u) => u], 0, 2), { 3.838: () => (17 ** 1.5 - 1) / 18, 30.708: () => 2 * (1 / 3) * (2 / 3) * (17 ** 1.5 - 1) }, LESSON_4);
 // lesson 5
 const LESSON_5 = 'Check your knowledge: surface area from parametric';
 number('x=6cos(t)}, {m:y=6sin(t)}', () => areaAboutX([(t) => 6 * cos(t), (t) => 6 * sin(t)], 0, PI / 2), { 36: () => 72 / 2, 144: () => 2 * 72 }, LESSON_5);
 number('x=t^3-3t}, {m:y=3t^2} for {m:0<=t<=1}', () => areaAboutX([(t) => t ** 3 - 3 * t, (t) => 3 * t * t], 0, 1), { '24/5': () => 48 / 5 / 2, '16/5': () => 2 * integrate((t) => 3 * t * t * (t * t + 1), 0, 1) }, LESSON_5);
-number('y=frac(t^3, 6)-frac(t, 2)} for {m:0<=t<=3}', () => areaAboutY([(t) => (t * t) / 2, (t) => t ** 3 / 6 - t / 2], 0, 3), { '288/5': () => 2 * 144 / 5 }, LESSON_5);
+number('x=2t}, {m:y=frac(t^2, 2)-ln t}', () => areaAboutY([(t) => 2 * t, (t) => (t * t) / 2 - log(t)], 1, 4), { 48: () => 96 / 2, 84: () => 2 * integrate((t) => 2 * t * t, 1, 4) }, LESSON_5);
 number('The line {m:x=4t}, {m:y=3t} for {m:1<=t<=3}', () => areaAboutX([(t) => 4 * t, (t) => 3 * t], 1, 3), { 240: () => 2 * 15 * 8, 135: () => 2 * 15 * (9 / 2) }, LESSON_5);
-number('x=5cos^3(t)}', () => areaAboutX([(t) => 5 * cos(t) ** 3, (t) => 5 * sin(t) ** 3], 0, PI / 2), { 15: () => 30 / 2 }, LESSON_5);
+number('x=e^t-t}, {m:y=4e^(t/2)}', () => areaAboutX([(t) => exp(t) - t, (t) => 4 * exp(t / 2)], 0, 2 * log(2)), { '80/3': () => 160 / 3 / 2 }, LESSON_5);
 number('x=t^2}, {m:y=2t} for {m:0<=t<=1}', () => areaAboutX([(t) => t * t, (t) => 2 * t], 0, 1), { 2.438: () => areaAboutX([(t) => t * t, (t) => 2 * t], 0, 1) / 2 }, LESSON_5);
 // flip it
 const FLIP = 'Check your knowledge: flip it';
 number('The curve {m:y=cosh(x)} has length', () => solveIncreasing((k) => lengthOf(cartesian(cosh), 0, k), 24 / 7, 0, 5), { 1.903: () => Math.acosh(24 / 7), '24/7': () => 24 / 7 }, FLIP);
-number('has length {m:42}', () => solveIncreasing((u) => lengthOf(power32, 0, u), 42, 0, 10) ** 2, { 16: () => 1 + 15 }, FLIP);
+number('The spiral {m:r=3e^theta}', () => solveIncreasing((end) => lengthOf(polar((t) => 3 * exp(t)), 0, end), 30 * sqrt(2), 0, 5), { 2.303: () => log(10), 3.434: () => log(31) }, FLIP);
 number('and the surface area is {m:585 pi}', () => solveIncreasing((k) => areaAboutX(cartesian((x) => (5 * x) / 12), 0, k), 585, 0, 100), { 1296: () => 36 ** 2 }, FLIP);
-number('frac(ds, dx)=sqrt(1+9x)', () => integrate((u) => sqrt((1 + 9 * u * u) - 1) * 2 * u, 0, 2), { 72: () => integrate((x) => 9 * x, 0, 4) }, FLIP);
+number('frac(ds, dx)=sqrt(1+36x^4)', () => integrate((x) => sqrt((1 + 36 * x ** 4) - 1), 0, 4), { 96: () => sqrt((1 + 36 * 4 ** 4) - 1), 384: () => 6 * 4 ** 3 }, FLIP);
 // mixed review
 const MIXED = 'Check your knowledge: mixed review';
 number('y=frac(x^4, 8)+frac(1, 4x^2)}', () => lengthOf(cartesian((x) => x ** 4 / 8 + 1 / (4 * x * x)), 1, 2), { '31/16': () => 2 - 1 / 16 }, MIXED);
-number('x=3t^2}, {m:y=2t^3}', () => lengthOf([(t) => 3 * t * t, (t) => 2 * t ** 3], 0, sqrt(3)), { 7: () => 8 - 1, 16: () => 2 * 8 }, MIXED);
+number('x=3t^2}, {m:y=2t^3}', () => lengthOf([(t) => 3 * t * t, (t) => 2 * t ** 3], 0, sqrt(15)), { 63: () => 64 - 1, 128: () => 2 * 64 }, MIXED);
 number('Find the length of {m:r=e^(2 theta)}', () => lengthOf(polar((t) => exp(2 * t)), 0, log(2)), { 6.708: () => 3 * sqrt(5), 1.5: () => (4 - 1) / 2 }, MIXED);
 number('y=sqrt(16-x^2)}', () => areaAboutX([(u) => 4 * sin(u), (u) => 4 * cos(u)], 0, PI / 2), { 16: () => 32 / 2, 64: () => 2 * 32 }, MIXED);
 number('The line {m:x=3t}, {m:y=4t} for {m:1<=t<=2}', () => areaAboutY([(t) => 3 * t, (t) => 4 * t], 1, 2), { 90: () => 2 * 15 * 3, '45/2': () => 45 / 2 }, MIXED);
@@ -172,8 +172,8 @@ number('The line {m:y=frac(3, 4)x} for {m:0<=x<=8}', () => { const line = cartes
 // exam style: question 1 is y = x^4/16 + 1/(2x^2), 1 <= x <= 2
 const EXAM = 'Exam style';
 const examOne = cartesian((x) => x ** 4 / 16 + 1 / (2 * x * x));
-number('Find the gradient of {m:C}', () => derivative(examOne[1], 1), { '5/4': () => 1 / 4 + 1 }, EXAM);
-number('Find the exact length of {m:C}', () => lengthOf(examOne, 1, 2), { '7/8': () => 1 - 1 / 8 }, EXAM);
+number('Find the gradient of the curve at', () => derivative(examOne[1], 1), { '5/4': () => 1 / 4 + 1 }, EXAM);
+number('Find the exact length of this curve', () => lengthOf(examOne, 1, 2), { '7/8': () => 1 - 1 / 8 }, EXAM);
 number('Find the length of the curve minus the length of the chord', () => lengthOf(examOne, 1, 2) - chordLength(examOne, 1, 2), { 1.147: () => chordLength(examOne, 1, 2) }, EXAM);
 // question 2: x = (2/3)t^3 - 2t, y = 2t^2, 1 <= t <= 3
 const examTwo = [(t) => (2 / 3) * t ** 3 - 2 * t, (t) => 2 * t * t];
@@ -365,7 +365,7 @@ test('every wrong answer is a named slip with its own value, never also a right 
 
 test('typed answers are accepted in their other written forms', () => {
   assert.ok(matches('4.5', ['9/2', '4.5'], 'value'));
-  assert.ok(matches('21/16', findIn(EXAM, 'Find the exact length of {m:C}').keys, 'value'));
+  assert.ok(matches('21/16', findIn(EXAM, 'Find the exact length of this curve').keys, 'value'));
   assert.ok(matches('1.3125', ['21/16', '1.3125'], 'value'));
 });
 
@@ -440,8 +440,7 @@ test('the solutions in the spot-the-mistake and flip-it options quote true numbe
   // r = theta on 0 to 3.5 is 7.353, and a student who rounds as they go (3dp intermediates) lands on the same answer
   const rounded = (roundTo3(3.5 * sqrt(13.25)) + roundTo3(asinh(3.5))) / 2;
   assert.equal(roundTo3(rounded), 7.353);
-  const halfCurve = (roundTo3(1.6 * sqrt(3.56)) + roundTo3(asinh(1.6))) / 2;
-  assert.equal(roundTo3(halfCurve), 2.134);
+  assert.equal(roundTo3(roundTo3(4 * sqrt(17)) + roundTo3(asinh(4))), 18.587);
 });
 
 test('every typed decimal answer is at least 0.0003 from a rounding boundary', () => {

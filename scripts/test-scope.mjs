@@ -157,9 +157,11 @@ export function testScopeFor(changedFiles, { otherSpecs = readOtherSpecs() } = {
   const files = changedFiles.map((f) => f.trim().replace(/\\/g, '/')).filter(Boolean);
   const code = files.filter((f) => !isDoc(f));
   if (files.length && code.length === 0) return { course: 'docs', unitTests: '', playwrightFilters: 'none' };
-  if (code.length && code.every(isKs1)) return { course: 'ks1', unitTests: 'test-unit/ks1.test.mjs', playwrightFilters: ['ks1', SMOKE_SPEC] };
-  if (code.length && code.every(isKs2)) return { course: 'ks2', unitTests: 'test-unit/ks2.test.mjs', playwrightFilters: ['ks2', SMOKE_SPEC] };
-  if (code.length && code.every(isKs3)) return { course: 'ks3', unitTests: 'test-unit/ks3*.test.mjs', playwrightFilters: ['ks3', SMOKE_SPEC] };
+  // Playwright matches a filter against a spec's whole path, so each one names test/: a bare "ks2" matches every spec
+  // in a worktree folder such as mathscourses-ks2-pictures (it ran the whole suite, 24 December 2026).
+  if (code.length && code.every(isKs1)) return { course: 'ks1', unitTests: 'test-unit/ks1.test.mjs', playwrightFilters: ['test/ks1-', SMOKE_SPEC] };
+  if (code.length && code.every(isKs2)) return { course: 'ks2', unitTests: 'test-unit/ks2.test.mjs', playwrightFilters: ['test/ks2-', SMOKE_SPEC] };
+  if (code.length && code.every(isKs3)) return { course: 'ks3', unitTests: 'test-unit/ks3*.test.mjs', playwrightFilters: ['test/ks3-', SMOKE_SPEC] };
   if (code.length && code.every(isFurther)) {
     return { course: 'further', unitTests: 'test-unit/*.test.mjs', playwrightFilters: ['test/further-', SMOKE_SPEC] };
   }

@@ -95,6 +95,7 @@ const K = (n) => integrate((x) => Math.tan(x) ** n, 0, PI / 6); // tan^n, 0 to p
 const V = (n) => integrate((x) => x ** n * exp(-2 * x), 0, 1); // x^n e^(-2x), 0 to 1
 const B = (n) => integrate((x) => ln(x) ** n / x ** 4, 1, e); // (ln x)^n / x^4, 1 to e
 const W = (n, k) => integrate((x) => x ** n * exp(k * x), 0, 1); // x^n e^(kx), 0 to 1
+const X = (n) => integrate((x) => x ** n * exp(-x), 0, 2); // x^n e^(-x), 0 to 2
 const factorial = (n) => (n <= 1 ? 1 : n * factorial(n - 1));
 const invE = exp(-1);
 const invECubed = exp(-3);
@@ -219,36 +220,37 @@ number(LESSON_ONE, 'Find {m:F_1} to 3 decimal places', F(1), 'value', { 1: e * e
 // lesson 2: sin^n and cos^n
 number(LESSON_TWO, 'Find {m:S_6=', S(6), 'exact', { '5/16': (5 / 6) * (3 / 4) * (1 / 2) * 1, 0: (4 / 6) * (2 / 4) * (0 / 2) * (PI / 2) });
 number(LESSON_TWO, 'Find {m:S_7=', S(7), 'value', { '4/7': (6 / 7) * S(3), '15pi/112': (6 / 7) * S(6) });
-number(LESSON_TWO, 'Find {m:k} when {m:n=9}', S(9) / S(7), 'value', { '9/8': S(7) / S(9), '7/9': 7 / 9 });
+number(LESSON_TWO, 'Find {m:m} when {m:n=9}', S(9) / S(7), 'value', { '9/8': S(7) / S(9), '7/9': 7 / 9 });
 number(LESSON_TWO, 'Find {m:J_2} to 3 decimal places', J(2), 'value', { '0.524': J(0) / 2, '0.740': (sqrt3 / 4 + J(0)) / 2 });
 number(LESSON_TWO, 'to find {m:J_4} to 3 decimal places', J(4), 'value', { '0.230': 0.75 * J(2), '-0.004': -(Math.sin(PI / 3) ** 3) * Math.cos(PI / 3) / 4 + J(2) / 4 });
 number(LESSON_TWO, 'Find {m:int(0, pi/2) cos^8 x dx} exactly', C(8), 'exact', { '35/128': (7 / 8) * (5 / 6) * (3 / 4) * (1 / 2) * 1, '2/5': (7 / 8) * S(7) });
 // lesson 3: (ln x)^n
-formulaInN(LESSON_THREE, 'Parts gives {m:R_n=frac(e^4, 4)-q R_(n-1)}', (n) => (e ** 4 / 4 - R(n)) / R(n - 1), { 'n/3': (n) => n / 3, n: (n) => n });
+formulaInN(LESSON_THREE, 'Parts gives {m:R_n=frac(e^4, 4)-m R_(n-1)}', (n) => (e ** 4 / 4 - R(n)) / R(n - 1), { 'n/3': (n) => n / 3, n: (n) => n });
 number(LESSON_THREE, 'Find {m:R_1} to 3 decimal places', R(1), 'value', { '0.25': e ** 4 / 4 - R(0), '10.237': e ** 4 / 4 - (e ** 4 / 4) / 4 });
 number(LESSON_THREE, 'Find {m:M_2} to 3 decimal places', M(2), 'value', { '-9.389': e * e - 2 * M(1), '46.334': 4 * e * e + 2 * M(1) });
 number(LESSON_THREE, 'to find {m:R_2} to 2 decimal places', R(2), 'value', { '-6.95': e ** 4 / 4 - 2 * R(1) });
 // lesson 4: tan^n
-number(LESSON_FOUR, 'find {m:T_7} to 3 decimal places', T(7), 'value', { '0.263': 1 / 6 + T(5), '0.046': 1 / 7 - T(5) });
+number(LESSON_FOUR, 'find {m:T_9} to 3 decimal places', T(9), 'value', { '0.195': 1 / 8 + T(7), '0.041': 1 / 9 - T(7) });
 number(LESSON_FOUR, 'find {m:T_5} exactly', T(5), 'exact', { '3/4-(1/2)ln2': 1 / 4 + T(3), '(1/2)ln2-3/10': 1 / 5 - T(3) });
 CHECKS.at(-1).notation = { '1/2ln2-1/4': '0.4713' }; // a typing note: the checker will not take this unbracketed form, so there is no slip value to compare
-number(LESSON_FOUR, 'Find {m:k} when {m:n=9}', T(9) + T(7), 'value', { '1/9': 1 / 9, '1/10': 1 / 10 });
+number(LESSON_FOUR, 'Find {m:m} when {m:n=12}', T(12) + T(10), 'value', { '1/12': 1 / 12, '1/13': 1 / 13 });
 number(LESSON_FOUR, 'find the area to 3 decimal places', T(6), 'value', { '0.319': 1 / 5 + T(4), '0.048': 1 / 6 - T(4) });
 number(LESSON_FOUR, 'find {m:U_3} to 3 decimal places', U(3), 'value', { '-0.193': 1 / 2 - U(1), '2.193': 3 / 2 + U(1) });
 // flip it
 number(FLIP, 'Given {m:H_3=frac(e^2+3, 8)}', H(2), 'value', { '0.799': (e * e / 2 - H(3)) / 3, '3.329': (e * e + 2 * H(3)) / 3 });
-number(FLIP, 'has a reduction formula that begins', (() => {
-  const exponent = [1, 2, 3, 4, 5, 6].filter((k) => [1, 2, 3, 4].every((n) => close(W(n, k), exp(k) / k - (n / k) * W(n - 1, k), 1e-9)) && close(exp(k) / k, e ** 3 / 3, 1e-9));
-  assert.deepEqual(exponent, [3], 'only k = 3 gives the stated formula');
-  return exponent[0];
-})(), 'value', { '1/3': 1 / 3 });
-number(FLIP, 'has the value {m:frac(5 pi, 32)}', (() => {
-  const found = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].filter((n) => close(S(n), 5 * PI / 32, 1e-9));
-  assert.deepEqual(found, [6]);
+number(FLIP, 'it satisfies {m:P_n=3^n e^3-n P_(n-1)}', (() => {
+  const P = (n, limit) => integrate((x) => ln(x) ** n, 1, limit);
+  const limits = [e, e ** 2, 3, e ** 3, e ** 4].filter((limit) => [1, 2, 3, 4].every((n) => close(P(n, limit), 3 ** n * e ** 3 - n * P(n - 1, limit), 1e-7)));
+  assert.deepEqual(limits, [e ** 3], 'only the limit e^3 gives the stated formula');
+  return limits[0];
+})(), 'exact', { 3: 3, e });
+number(FLIP, 'has the value {m:frac(231 pi, 2048)}', (() => {
+  const found = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14].filter((n) => close(S(n), 231 * PI / 2048, 1e-9));
+  assert.deepEqual(found, [12]);
   return found[0];
-})(), 'value', { 4: 4, 5: 5 });
+})(), 'value', { 10: 10, 11: 11 });
 // mixed review
-number(MIXED, 'Find {m:S_11}', S(11), 'value', { '704/1575': (11 / 10) * S(9) });
+number(MIXED, 'Find {m:S_15}', S(15), 'value', { '2560/7007': (15 / 14) * S(13) });
 number(MIXED, 'Find {m:T_8} to 3 decimal places', T(8), 'value', { '0.224': 1 / 7 + T(6), '0.044': 1 / 8 - T(6) });
 number(MIXED, 'Find {m:Q_3} to 2 decimal places', Q(3), 'value', { '5.48': e ** 3 / 3 - Q(2) / 3 });
 number(MIXED, 'Find {m:int(0, pi/2) sin^2 x cos^2 x dx} exactly', integrate((x) => Math.sin(x) ** 2 * Math.cos(x) ** 2, 0, PI / 2), 'exact', { '7pi/16': S(2) + S(4), 'pi^2/16': S(2) * C(2) });
@@ -276,14 +278,14 @@ const everywhere = (test_) => probe.every((x) => test_(x));
 mc('Which expression is equal to {m:tan^2 x}?', [everywhere((x) => close(Math.tan(x) ** 2, 1 / Math.cos(x) ** 2 - 1)), everywhere((x) => close(Math.tan(x) ** 2, 1 / Math.cos(x) ** 2 + 1)), everywhere((x) => close(Math.tan(x) ** 2, 1 - 1 / Math.cos(x) ** 2))]);
 mc('what does the inductive step do?', [null, null, null]);
 mc('Which expression is equal to {m:cos^2 x}?', [everywhere((x) => close(Math.cos(x) ** 2, 1 - Math.sin(x) ** 2)), everywhere((x) => close(Math.cos(x) ** 2, Math.sin(x) ** 2 - 1)), everywhere((x) => close(Math.cos(x) ** 2, 1 + Math.sin(x) ** 2))]);
-mc('Which reduction formula is correct for {m:G_n=', [[2, 3, 4].every((n) => close(G(n), n * G(n - 1) - invE)), [2, 3, 4].every((n) => close(G(n), invE - n * G(n - 1))), [2, 3, 4].every((n) => close(G(n), n * G(n - 1) + invE))]);
+mc('Which reduction formula is correct for {m:X_n=', [[1, 2, 3, 4].every((n) => close(X(n), n * X(n - 1) - 2 ** n * exp(-2))), [1, 2, 3, 4].every((n) => close(X(n), 2 ** n * exp(-2) - n * X(n - 1))), [1, 2, 3, 4].every((n) => close(X(n), n * X(n - 1) - exp(-2)))]);
 mc('always end at {m:I_0}', [null, null, null]);
 mc('which fact turns', [everywhere((x) => close(Math.cos(x) ** 2, 1 - Math.sin(x) ** 2)), null, null]);
 mc('Why does the boundary term {m:[sin^(n-1) x cos x]_0^(pi/2)} equal 0', [[2, 3, 5].every((n) => close(Math.sin(PI / 2) ** (n - 1) * Math.cos(PI / 2), 0, 1e-12) && close(Math.sin(0) ** (n - 1) * Math.cos(0), 0, 1e-12)), close(Math.sin(PI / 2), 0, 1e-9), null]);
 mc('Why is {m:u=(ln x)^n} the right choice', [null, null, null]);
-mc('What is the value of {m:[x(ln x)^n]_1^e}', (() => {
-  const bracket = (n) => e * ln(e) ** n - 1 * ln(1) ** n;
-  return [[1, 2, 5].every((n) => close(bracket(n), e)), [1, 2, 5].every((n) => close(bracket(n), 0)), [1, 2, 5].every((n) => close(bracket(n), e - 1))];
+mc('What is the value of {m:[x^2(ln x)^n]_1^(e^3)}', (() => {
+  const bracket = (n) => (e ** 3) ** 2 * ln(e ** 3) ** n - 1 * ln(1) ** n;
+  return [[1, 2, 5].every((n) => close(bracket(n), 3 ** n * e ** 6, 1e-6)), [1, 2, 5].every((n) => close(bracket(n), e ** 6, 1e-6)), [1, 2, 5].every((n) => close(bracket(n), 3 ** n * e ** 3, 1e-6))];
 })());
 mc('Which reduction formula is correct for {m:D_n=', [[1, 2, 3, 4].every((n) => close(D(n), e * e / 2 - (n / 2) * D(n - 1))), [1, 2, 3, 4].every((n) => close(D(n), e * e / 2 - n * D(n - 1))), [1, 2, 3, 4].every((n) => close(D(n), e * e - (n / 2) * D(n - 1)))]);
 mc('Why does the tan formula need no integration by parts?', [null, null, null]);
@@ -298,7 +300,7 @@ mc('Which integral {m:Z_n} satisfies {m:Z_n+Z_(n-2)=frac(1, n-1)}', [
   [2, 3, 4].every((n) => close(S(n) + S(n - 2), 1 / (n - 1))),
   [2, 3, 4].every((n) => close(L(n) + L(n - 2), 1 / (n - 1))),
 ]);
-mc('Which expression gives {m:I_(n-1)} from {m:I_n}', [[1, 2, 3, 4].every((n) => close((e - I(n)) / n, I(n - 1))), [1, 2, 3, 4].every((n) => close((I(n) - e) / n, I(n - 1))), [1, 2, 3, 4].every((n) => close(e - I(n) / n, I(n - 1)))]);
+mc('Which expression gives {m:G_(n-1)} from {m:G_n}', [[1, 2, 3, 4].every((n) => close((G(n) + invE) / n, G(n - 1))), [1, 2, 3, 4].every((n) => close((G(n) - invE) / n, G(n - 1))), [1, 2, 3, 4].every((n) => close(G(n) / n + invE, G(n - 1)))]);
 mc('{m:S_4=frac(3, 4)S_3', [close(S(4), (3 / 4) * S(2)) && close(S(4), 3 * PI / 16), close(S(3), 1 / 2), close(S(4), (4 / 3) * S(3))]);
 mc('{m:I_n=[x^n e^x]_0^1+n int', [close(I(1), e - I(0)), close(I(1), 0 - I(0)), close(I(1), e - 1 * I(2))]);
 mc('{m:T_n=frac(1, n-1)+T_(n-2)}', [close(T(2), 1 - PI / 4), close(T(2), 1 / 2 - T(0)), close(T(2), 1 - 1)]);
@@ -314,14 +316,15 @@ test('the exact values in the worked examples agree with numerical integration',
     ['F_0 = e^2 - 1', F(0), e * e - 1], ['F_1 = e^2 + 1', F(1), e * e + 1],
     ['H_0 = (e^2 - 1)/2', H(0), (e * e - 1) / 2], ['H_1 = (e^2 + 1)/4', H(1), (e * e + 1) / 4], ['H_2 = (e^2 - 1)/4', H(2), (e * e - 1) / 4], ['H_3 = (e^2 + 3)/8', H(3), (e * e + 3) / 8],
     ['S_0 = pi/2', S(0), PI / 2], ['S_1 = 1', S(1), 1], ['S_2 = pi/4', S(2), PI / 4], ['S_3 = 2/3', S(3), 2 / 3], ['S_4 = 3pi/16', S(4), 3 * PI / 16], ['S_5 = 8/15', S(5), 8 / 15], ['S_6 = 5pi/32', S(6), 5 * PI / 32],
-    ['S_7 = 16/35', S(7), 16 / 35], ['S_8 = 35pi/256', S(8), 35 * PI / 256], ['S_9 = 128/315', S(9), 128 / 315], ['S_10 = 63pi/512', S(10), 63 * PI / 512], ['S_11 = 256/693', S(11), 256 / 693],
+    ['S_7 = 16/35', S(7), 16 / 35], ['S_8 = 35pi/256', S(8), 35 * PI / 256], ['S_12 = 231pi/2048', S(12), 231 * PI / 2048], ['S_13 = 1024/3003', S(13), 1024 / 3003], ['S_15 = 2048/6435', S(15), 2048 / 6435],
+    ['I_6 = 265e - 720', I(6), 265 * e - 720], ['I_7 = 5040 - 1854e', I(7), 5040 - 1854 * e], ['I_8 = 14833e - 40320', I(8), 14833 * e - 40320],
     ['J_0 = pi/3', J(0), PI / 3], ['J_2 = pi/6 - sqrt3/8', J(2), PI / 6 - sqrt3 / 8],
     ['L_0 = e - 1', L(0), e - 1], ['L_1 = 1', L(1), 1], ['L_2 = e - 2', L(2), e - 2],
     ['Q_0 = (e^3 - 1)/3', Q(0), (e ** 3 - 1) / 3], ['Q_1 = (2e^3 + 1)/9', Q(1), (2 * e ** 3 + 1) / 9], ['Q_2 = (5e^3 - 2)/27', Q(2), (5 * e ** 3 - 2) / 27], ['Q_3 = (4e^3 + 2)/27', Q(3), (4 * e ** 3 + 2) / 27],
     ['R_0 = (e^4 - 1)/4', R(0), (e ** 4 - 1) / 4], ['R_1 = (3e^4 + 1)/16', R(1), (3 * e ** 4 + 1) / 16], ['R_2 = (5e^4 - 1)/32', R(2), (5 * e ** 4 - 1) / 32],
     ['M_1 = e^2 + 1', M(1), e * e + 1], ['M_2 = 2e^2 - 2', M(2), 2 * e * e - 2],
     ['T_0 = pi/4', T(0), PI / 4], ['T_1 = ln2/2', T(1), ln(2) / 2], ['T_2 = 1 - pi/4', T(2), 1 - PI / 4], ['T_3 = 1/2 - ln2/2', T(3), 1 / 2 - ln(2) / 2], ['T_4 = pi/4 - 2/3', T(4), PI / 4 - 2 / 3],
-    ['T_5 = ln2/2 - 1/4', T(5), ln(2) / 2 - 1 / 4], ['T_6 = 13/15 - pi/4', T(6), 13 / 15 - PI / 4], ['T_7 = 5/12 - ln2/2', T(7), 5 / 12 - ln(2) / 2], ['T_8 = pi/4 - 76/105', T(8), PI / 4 - 76 / 105],
+    ['T_5 = ln2/2 - 1/4', T(5), ln(2) / 2 - 1 / 4], ['T_6 = 13/15 - pi/4', T(6), 13 / 15 - PI / 4], ['T_7 = 5/12 - ln2/2', T(7), 5 / 12 - ln(2) / 2], ['T_8 = pi/4 - 76/105', T(8), PI / 4 - 76 / 105], ['T_9 = ln2/2 - 7/24', T(9), ln(2) / 2 - 7 / 24],
     ['U_1 = ln 2', U(1), ln(2)], ['U_3 = 3/2 - ln 2', U(3), 3 / 2 - ln(2)],
     ['K_0 = pi/6', K(0), PI / 6], ['K_1 = ln(2/sqrt3)', K(1), ln(2 / sqrt3)], ['K_2 = 1/sqrt3 - pi/6', K(2), 1 / sqrt3 - PI / 6],
     ['V_0 = (1 - e^-2)/2', V(0), (1 - exp(-2)) / 2], ['V_1 = (1 - 3e^-2)/4', V(1), (1 - 3 * exp(-2)) / 4], ['V_2 = (1 - 5e^-2)/4', V(2), (1 - 5 * exp(-2)) / 4], ['V_3 = (3 - 19e^-2)/8', V(3), (3 - 19 * exp(-2)) / 8],
@@ -330,7 +333,7 @@ test('the exact values in the worked examples agree with numerical integration',
   ];
   for (const [name, found, stated] of printed) assert.ok(close(found, stated, 1e-9), `${name}: numerical ${found}, stated ${stated}`);
   // the decimals the working prints
-  const decimals = [[I(3), 0.563], [I(4), 0.4645], [I(5), 0.3956], [I(6), 0.3447], [S(4), 0.589], [T(0), 0.785], [T(1), 0.347], [T(2), 0.215], [T(3), 0.153], [T(4), 0.119], [T(5), 0.0966], [T(6), 0.0813], [G(1), 0.2642],
+  const decimals = [[I(3), 0.563], [I(4), 0.4645], [I(5), 0.3956], [I(6), 0.3447], [S(4), 0.589], [T(0), 0.785], [T(1), 0.347], [T(2), 0.215], [T(4), 0.119], [T(7), 0.0701], [T(6), 0.0813], [S(5), 0.533], [S(3), 0.667], [S(10), 0.387], [S(12), 0.354], [I(7), 0.3055], [I(8), 0.2744], [G(1), 0.2642],
     [G(2), 0.1606], [J(2), 0.3071], [R(1), 10.2997], [V(0), 0.4323], [V(2), 0.08083], [K(2), 0.05375], [K(1), 0.14384], [integrate((x) => Math.sin(x) ** 2, 0, PI / 4), 0.143], [L(2), 0.718]];
   for (const [found, stated] of decimals) assert.ok(Math.abs(found - stated) < 6e-4 * (1 + stated), `the printed decimal ${stated} is ${found}`);
   assert.equal(roundTo(G(1), 2), 0.26);
@@ -373,6 +376,9 @@ test('every reduction formula the page states is true for several values of n', 
   }
   assert.ok(close(integrate((x) => Math.sin(x) ** 2, 0, PI / 4), PI / 8 - 1 / 4));
   // the integrals shrink with n, which is the sanity check the page recommends
+  // ... and the three families whose base goes above 1 rise, which is why the page limits the check
+  for (const family of [F, M]) assert.ok(family(2) > family(1), 'a family on a wide interval rises');
+  assert.ok(F(1) > F(0) && U(3) > U(1));
   for (const family of [I, G, H, S, T, L]) for (let n = 1; n <= 8; n += 1) assert.ok(family(n) < family(n - 1), `the integrals fall with n at ${n}`);
 });
 
@@ -383,8 +389,8 @@ test('the proof questions and exam show-that parts are true: tested with numbers
   for (let n = 1; n <= 9; n += 1) { a = 1 - n * a; b = -n * b; assert.ok(Number.isInteger(a) && Number.isInteger(b)); assert.ok(close(a * e + b, I(n), 1e-6), `I_${n} = ${a}e + ${b}`); }
   // prove it 2: S_n S_(n+1) = pi / (2(n+1))
   for (let n = 0; n <= 10; n += 1) assert.ok(close(S(n) * S(n + 1), PI / (2 * (n + 1))), `S_n S_(n+1) at ${n}`);
-  // prove it 3: the cos and sin integrals agree
-  for (let n = 1; n <= 7; n += 1) assert.ok(close(C(n), S(n)));
+  // prove it 3: from 0 to pi the integral is twice the one from 0 to pi/2
+  for (let n = 1; n <= 7; n += 1) assert.ok(close(integrate((x) => Math.sin(x) ** n, 0, PI), 2 * S(n)));
   // prove it 4: the bounds on T_n
   for (let n = 2; n <= 14; n += 1) assert.ok(1 / (2 * (n + 1)) < T(n) && T(n) < 1 / (2 * (n - 1)), `bounds at ${n}`);
   // exam Q4(d): B_n < n!
@@ -467,8 +473,9 @@ test('typed answers are accepted in their other written forms, and wrong ones ar
   assert.ok(bareHalfLn, '1/2ln2-1/4 gets its own message');
   assert.ok(bareHalfLn.message.includes('0.4713'), 'the message states the value 0.4713');
   assert.ok(close(1 / (2 * ln(2)) - 1 / 4, 0.4713, 5e-5), '1/(2 ln 2) - 1/4 is 0.4713 to 4 places');
-  assert.ok(matches('n/2', find('Integrating by parts gives {m:H_n=frac(e^2, 2)-q H_(n-1)}').keys, 'exact'));
-  assert.ok(matches('n/4', find('Parts gives {m:R_n=frac(e^4, 4)-q R_(n-1)}').keys, 'exact'));
+  assert.ok(matches('e^3', find('{m:P_n=3^n e^3-n P_(n-1)}').keys, 'exact'));
+  assert.ok(matches('n/2', find('Integrating by parts gives {m:H_n=frac(e^2, 2)-m H_(n-1)}').keys, 'exact'));
+  assert.ok(matches('n/4', find('Parts gives {m:R_n=frac(e^4, 4)-m R_(n-1)}').keys, 'exact'));
   assert.ok(matches('0.3', ['0.3'], 'value'));
   assert.ok(matches('0.114', find('Find {m:G_3} to 3 decimal places').keys, 'value'));
   assert.ok(matches('10.3', find('Find {m:R_1} to 3 decimal places').keys, 'value'));
@@ -688,11 +695,11 @@ test('the figures are drawn from the functions they name, and the question figur
   assert.ok(/^[\x00-\x7f]*$/.test(figures), 'the figures file is plain ASCII'); // eslint-disable-line no-control-regex
 });
 
-test('the page builds on integration by parts and induction, and the topic row is in place', () => {
+test('the page builds on parts, substitution and induction, and the topic row is in place', () => {
   const firstKeyBox = /<div class="key">([\s\S]*?)<\/div>/.exec(SOURCE)[1];
-  assert.deepEqual([...firstKeyBox.matchAll(/href="([^"]*)"/g)].map((found) => found[1]), ['../a-level/integration-parts.html', 'induction.html']);
+  assert.deepEqual([...firstKeyBox.matchAll(/href="([^"]*)"/g)].map((found) => found[1]), ['../a-level/integration-parts.html', '../a-level/integration-substitution.html', 'induction.html', 'induction-further.html']);
   const topics = readFileSync(join(ROOT, 'src', 'book', 'further', 'topics.mjs'), 'utf8');
-  assert.match(topics, /t\('reduction-formulae', 'Reduction formulae', 'calculus', 3, \['al:integration-parts', 'induction'\]/);
+  assert.match(topics, /t\('reduction-formulae', 'Reduction formulae', 'calculus', 3, \['al:integration-parts', 'al:integration-substitution', 'induction', 'induction-further'\]/);
   const extras = readFileSync(join(ROOT, 'src', 'book', 'further', 'topics', 'reduction-formulae.mjs'), 'utf8');
   assert.ok(/^[\x00-\x7f]*$/.test(extras), 'the extras file is plain ASCII'); // eslint-disable-line no-control-regex
   assert.match(extras, /reduction formula/);

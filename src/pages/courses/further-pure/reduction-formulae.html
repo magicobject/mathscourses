@@ -5,7 +5,7 @@
       <span class="eyebrow">Calculus &middot; Part 3 &middot; Extension</span>
       <h1>Reduction formulae</h1>
       <p class="lead">Some integrals, such as {m:int(0, 1) x^5 e^x dx}, would take five rounds of integration by parts. A <b>{term:reduction-formula|reduction formula}</b> does the work once. It writes the integral with index {m:n} in terms of the same kind of integral with a smaller index: {m:I_n} in terms of {m:I_(n-1)}, or in terms of {m:I_(n-2)}. Find the formula by integration by parts (or, for powers of tan, by an identity), find the first one or two values directly, and then build up one step at a time. This page derives the formula for powers of {m:x} times {m:e^x}, for powers of sin and cos, for powers of {m:ln x} and for powers of tan; it uses each one to evaluate a definite integral, and proves two results about them by induction.</p>
-      <p class="where-use"><b>Where you will use this:</b> in exam questions that say &ldquo;show that {m:I_n} satisfies a reduction formula&rdquo; and then &ldquo;hence find {m:I_4}&rdquo;, and in later work on {term:arc-length-of-curve|arc length} and {term:surface-area-of-revolution|surface area}, where powers of trigonometric functions appear.</p>
+      <p class="where-use"><b>Where you will use this:</b> in exam questions that say &ldquo;show that {m:I_n} satisfies a reduction formula&rdquo; and then &ldquo;hence find {m:I_4}&rdquo;, and in work on {term:arc-length-of-curve|arc length} and {term:surface-area-of-revolution|surface area}, where powers of trigonometric functions appear.</p>
       <p class="progress-line" data-topic-progress aria-live="polite"></p>
     </div>
   </div>
@@ -16,10 +16,10 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Reduction formulae</span></nav>
     {roadmap}
     {prereqs}
-    <div class="key"><p>This page builds on the topics <a href="../a-level/integration-parts.html">Integration by parts</a> and <a href="induction.html">Proof by induction</a>. You need to integrate a product with {m:int() u frac(dv, dx) dx=u v-int() v frac(du, dx) dx}, including a definite integral, and to write an induction proof with a base case and a step. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p>This page builds on the topics <a href="../a-level/integration-parts.html">Integration by parts</a>, <a href="../a-level/integration-substitution.html">Integration by substitution</a>, <a href="induction.html">Proof by induction</a> and <a href="induction-further.html">Further induction</a>. You need to integrate a product with {m:int() u frac(dv, dx) dx=u v-int() v frac(du, dx) dx}, including a definite integral; to change the limits of an integral when you substitute; and to write an induction proof with a base case and a step, including one about an inequality with a factorial. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-powers-of-x-times">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
     <p><b>Which exam boards need this?</b> Reduction formulae are listed in some Further Maths specifications as part of the compulsory content and in others as an option or extension, so check your own specification before you decide whether you need them. Where they are set, the usual question gives the integral, asks you to show the reduction formula, and then asks you to use it to find a particular value.</p>
-    <p><b>Names.</b> {m:I_n} is the {term:indexed-integral|integral with index} {m:n}, and {m:I_(n-1)} is the same integral with index {m:n-1}. This page gives each family of integrals its own letter, so the letter always tells you which integral is meant. The first value (often {m:I_0}, or {m:I_0} and {m:I_1}) is the <b>{term:reduction-base-case|base case}</b>, found directly. The formula then carries you up from it.</p>
+    <p><b>Names.</b> {m:I_n} is the {term:indexed-integral|integral with index} {m:n}, and {m:I_(n-1)} is the same integral with index {m:n-1}. This page gives each family of integrals its own letter, so the letter always tells you which integral is meant. The first value (often {m:I_0}, or {m:I_0} and {m:I_1}) is the <b>{term:reduction-base-case|base case}</b>, found directly. The formula then carries you up from it. The induction proofs on this page use {m:j} for the value you assume, where the induction topics use {m:k}, because {m:k} is the missing number in the examples you finish.</p>
     <p><b>Calculator or by hand?</b> The reduction is done by hand and the answers are exact, in terms of {m:e}, {m:pi} and {m:ln 2}. Use a calculator only where a question asks for a decimal, and keep the exact form until the last line, because the formulas subtract numbers that are close together.</p></div>
   </div>
 </section>
@@ -98,6 +98,16 @@
       <p><b>Key idea:</b> a <b>reduction formula</b> expresses {m:I_n} in terms of {m:I_(n-1)} (or {m:I_(n-2)}). To use one: (1) find the base case, here {m:I_0}, by integrating directly; (2) put {m:n=1}, then {m:n=2}, and so on, each time using the value you found in the step before; (3) stop at the {m:n} you want. The formula holds for {m:n>=1}: it says nothing about {m:I_0}, which has no {m:I_(-1)} to come from.</p>
     </div>
     <div class="worked">
+      <h3>Worked example: one round, with numbers</h3>
+      <p>Write {m:I_2=int(0, 1) x^2 e^x dx} in terms of {m:I_1=int(0, 1) x e^x dx}, and {m:I_3} in terms of {m:I_2}.</p>
+      <ol class="steps">
+        <li>Take {m:u=x^2} and {m:frac(dv, dx)=e^x}. Then {m:frac(du, dx)=2x} and {m:v=e^x}.</li>
+        <li>{m:I_2=[x^2 e^x]_0^1-int(0, 1) 2x e^x dx=e-2 I_1}.</li>
+        <li>The same round with {m:u=x^3} gives {m:I_3=[x^3 e^x]_0^1-int(0, 1) 3x^2 e^x dx=e-3 I_2}.</li>
+        <li>The number in front of the earlier integral is the power you started with. So the pattern is {m:e-n I_(n-1)}. The next example proves it for every {m:n}.</li>
+      </ol>
+    </div>
+    <div class="worked">
       <h3>Worked example: deriving the formula</h3>
       <p>Show that {m:I_n=e-n I_(n-1)} for {m:n>=1}, where {m:I_n=int(0, 1) x^n e^x dx}.</p>
       <ol class="steps">
@@ -146,8 +156,10 @@
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>For {m:G_n=int(0, 1) x^n e^(-x) dx}, parts with {m:u=x^n} and {m:v=-e^(-x)} give {m:G_n=n G_(n-1)-e^(-1)}. Find {m:G_1}.</p>
+      <p>Let {m:G_n=int(0, 1) x^n e^(-x) dx}. Find a reduction formula for {m:G_n}, and use it to find {m:G_1}.</p>
       <ol class="steps">
+        <li>Take {m:u=x^n} and {m:frac(dv, dx)=e^(-x)}. Then {m:frac(du, dx)=n x^(n-1)} and {m:v=-e^(-x)}.</li>
+        <li>{m:G_n=[-x^n e^(-x)]_0^1+n int(0, 1) x^(n-1) e^(-x) dx}. The two minus signs make a plus. The bracket is {m:-e^(-1)}, so {m:G_n=n G_(n-1)-e^(-1)}.</li>
         <li>The base case is {m:G_0=[-e^(-x)]_0^1=1-e^(-1)}.</li>
         <li>{m:G_1=1G_0-e^(-1)=1-k e^(-1)}, where {m:k=}<span class="blank" data-answers="2">___</span>.</li>
         <li>The value of {m:G_1} to 2 decimal places is <span class="blank" data-answers="0.26">___</span>.</li>
@@ -179,13 +191,13 @@
       <div class="solution"><p>{m:I_5=e-5(9e-24)=120-44e=120-119.604=0.396}.</p></div>
     </div>
     <div class="q" data-answers="n/2;0.5n;(1/2)n;1/2n" data-mode="exact">
-      <p class="qtext">Let {m:H_n=int(0, 1) x^n e^(2x) dx}. Integrating by parts gives {m:H_n=frac(e^2, 2)-q H_(n-1)}, where {m:q} depends on {m:n}. Find {m:q}. Type it like <span class="typed">3n/4</span>.</p>
+      <p class="qtext">Let {m:H_n=int(0, 1) x^n e^(2x) dx}. Integrating by parts gives {m:H_n=frac(e^2, 2)-m H_(n-1)}, where {m:m} depends on {m:n}. Find {m:m}. Type it like <span class="typed">3n/4</span>.</p>
       <ol class="ladder"><li>Take {m:u=x^n} and {m:frac(dv, dx)=e^(2x)}. What is {m:v}?</li><li>{m:v=frac(1, 2)e^(2x)}, so the integral term is {m:frac(1, 2)int(0, 1) n x^(n-1) e^(2x) dx}.</li></ol>
       <ul class="wrong">
-        <li data-if="n">You took {m:v=e^(2x)}. The integral of {m:e^(2x)} is {m:frac(1, 2)e^(2x)}, so the factor {m:n} is halved and {m:q=frac(n, 2)}, not {m:n}.</li>
-        <li data-if="2n">You multiplied by 2 instead of dividing: {m:2n}. The integral of {m:e^(2x)} has a {m:frac(1, 2)}, so {m:q=frac(n, 2)}.</li>
+        <li data-if="n">You took {m:v=e^(2x)}. The integral of {m:e^(2x)} is {m:frac(1, 2)e^(2x)}, so the factor {m:n} is halved and {m:m=frac(n, 2)}, not {m:n}.</li>
+        <li data-if="2n">You multiplied by 2 instead of dividing: {m:2n}. The integral of {m:e^(2x)} has a {m:frac(1, 2)}, so {m:m=frac(n, 2)}.</li>
       </ul>
-      <div class="solution"><p>{m:H_n=[frac(1, 2)x^n e^(2x)]_0^1-frac(n, 2)int(0, 1) x^(n-1) e^(2x) dx=frac(e^2, 2)-frac(n, 2)H_(n-1)}, so {m:q=frac(n, 2)}.</p></div>
+      <div class="solution"><p>{m:H_n=[frac(1, 2)x^n e^(2x)]_0^1-frac(n, 2)int(0, 1) x^(n-1) e^(2x) dx=frac(e^2, 2)-frac(n, 2)H_(n-1)}, so {m:m=frac(n, 2)}.</p></div>
     </div>
     <div class="q" data-answers="2.097" data-mode="value">
       <p class="qtext">For {m:H_n=int(0, 1) x^n e^(2x) dx}, the formula is {m:H_n=frac(e^2, 2)-frac(n, 2)H_(n-1)} and {m:H_0=frac(e^2-1, 2)}. Find {m:H_1} to 3 decimal places.</p>
@@ -211,17 +223,17 @@
         <li data-if="1">You used the boundary term {m:e^2} instead of {m:2^1 e^2}. The upper limit is 2, so {m:[x e^x]_0^2=2e^2}, and {m:F_1=2e^2-(e^2-1)=8.389}, not {m:e^2-(e^2-1)=1}.</li>
         <li data-if="7.389">You took {m:F_0=e^2}, forgetting to take off the 1 from the lower limit: {m:2e^2-e^2=7.389}. {m:F_0=[e^x]_0^2=e^2-1}, so {m:F_1=8.389}.</li>
       </ul>
-      <div class="solution"><p>{m:F_1=2e^2-(e^2-1)=e^2+1=7.389+1=8.389}.</p></div>
+      <div class="solution"><p>{m:F_1=2e^2-(e^2-1)=e^2+1=7.389+1=8.389}. It is bigger than the one before, which is right here because {m:x} goes above 1 on the interval.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which reduction formula is correct for {m:G_n=int(0, 1) x^n e^(-x) dx}?</p>
+      <p class="qtext">Which reduction formula is correct for {m:X_n=int(0, 2) x^n e^(-x) dx}?</p>
       <ul class="options">
-        <li data-correct>{m:G_n=n G_(n-1)-e^(-1)}</li>
-        <li data-why="This is the formula for powers of x times e to the plus x, with the signs swapped. For e to the minus x, the boundary term is minus x to the n times e to the minus x, which gives minus 1 over e, and the integral term has a plus n.">{m:G_n=e^(-1)-n G_(n-1)}</li>
-        <li data-why="The sign of the boundary term is wrong. Evaluating minus x to the n times e to the minus x between 0 and 1 gives minus 1 over e, not plus. A quick test: with n equal to 1 this would give a larger value than G 0, but G 1 is smaller.">{m:G_n=n G_(n-1)+e^(-1)}</li>
+        <li data-correct>{m:X_n=n X_(n-1)-2^n e^(-2)}</li>
+        <li data-why="Both signs are reversed. For e to the minus x, the boundary term is minus x to the n times e to the minus x, which is negative at the upper limit, and the two minus signs in the integral term make a plus.">{m:X_n=2^n e^(-2)-n X_(n-1)}</li>
+        <li data-why="The upper limit is 2, not 1. The boundary term has x to the n in it, and at x equal to 2 that is 2 to the n, not 1. So a factor is missing from the last term.">{m:X_n=n X_(n-1)-e^(-2)}</li>
       </ul>
-      <ol class="ladder"><li>Take {m:u=x^n} and {m:frac(dv, dx)=e^(-x)}, so {m:v=-e^(-x)}.</li><li>The boundary term is {m:[-x^n e^(-x)]_0^1} and the integral term is {m:-int() v frac(du, dx) dx}, with {m:v=-e^(-x)}.</li></ol>
-      <div class="solution"><p>{m:G_n=[-x^n e^(-x)]_0^1+n int(0, 1) x^(n-1) e^(-x) dx=-e^(-1)+n G_(n-1)}.</p></div>
+      <ol class="ladder"><li>Take {m:u=x^n} and {m:frac(dv, dx)=e^(-x)}, so {m:v=-e^(-x)}.</li><li>The boundary term is {m:[-x^n e^(-x)]_0^2}. What is it at {m:x=2}?</li></ol>
+      <div class="solution"><p>{m:X_n=[-x^n e^(-x)]_0^2+n int(0, 2) x^(n-1) e^(-x) dx=-2^n e^(-2)+n X_(n-1)}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Why does the chain of calculations for {m:I_n=e-n I_(n-1)} always end at {m:I_0}?</p>
@@ -243,6 +255,16 @@
     <figure class="figure-lg">{fig:reduction-formulae-sine-powers}<figcaption>The curves {m:y=sin^2 x} (solid), {m:y=sin^4 x} (dashed) and {m:y=sin^8 x} (dotted) from 0 to {m:pi/2}. All three end at the dot {m:(pi/2, 1)}. The area under {m:sin^2 x} is {m:S_2=frac(pi, 4)} and the area under {m:sin^4 x} is {m:S_4=frac(3 pi, 16)}. The higher the power, the smaller the area.</figcaption></figure>
     <div class="key">
       <p><b>Key idea:</b> {m:S_n=frac(n-1, n)S_(n-2)} for {m:n>=2}, with base cases {m:S_0=frac(pi, 2)} and {m:S_1=1}. For an even index you finish at {m:S_0}, so the answer has a factor {m:pi}. For an odd index you finish at {m:S_1}, so the answer is a fraction with no {m:pi}. The same formula holds for {m:int(0, pi/2) cos^n x dx}. With other limits there is a {term:boundary-term|boundary term} left over: {m:int() sin^n x dx=-frac(1, n)sin^(n-1) x cos x+frac(n-1, n)int() sin^(n-2) x dx}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: one round, with numbers</h3>
+      <p>Write {m:S_3=int(0, pi/2) sin^3 x dx} in terms of {m:S_1=int(0, pi/2) sin x dx}.</p>
+      <ol class="steps">
+        <li>Write {m:sin^3 x=sin^2 x sin x}. Take {m:u=sin^2 x} and {m:frac(dv, dx)=sin x}. Then {m:frac(du, dx)=2sin x cos x} and {m:v=-cos x}.</li>
+        <li>{m:S_3=[-sin^2 x cos x]_0^(pi/2)+2 int(0, pi/2) sin x cos^2 x dx}. The bracket is 0 at both ends.</li>
+        <li>Put {m:cos^2 x=1-sin^2 x}. The last integral is {m:int(0, pi/2) sin x dx-int(0, pi/2) sin^3 x dx=S_1-S_3}.</li>
+        <li>So {m:S_3=2 S_1-2 S_3}. The integral you started with has come back. Add {m:2 S_3} to both sides: {m:3 S_3=2 S_1}, so {m:S_3=frac(2, 3)S_1}.</li>
+      </ol>
     </div>
     <div class="worked">
       <h3>Worked example: deriving the formula</h3>
@@ -304,8 +326,8 @@
       <h3>Now you finish it</h3>
       <p>Find {m:S_5}, using {m:S_3=frac(2, 3)}.</p>
       <ol class="steps">
-        <li>{m:S_5=frac(4, 5)S_3}, so the multiplier is {m:frac(n-1, n)=frac(k, 5)} with {m:k=}<span class="blank" data-answers="4">___</span>.</li>
-        <li>{m:S_5=frac(4, 5)*frac(2, 3)=frac(p, 15)} with {m:p=}<span class="blank" data-answers="8">___</span>.</li>
+        <li>Put {m:n=5} into the multiplier {m:frac(n-1, n)}. It is {m:frac(k, 5)} with {m:k=}<span class="blank" data-answers="4">___</span>.</li>
+        <li>Multiply {m:S_3=frac(2, 3)} by it: {m:S_5=frac(p, 15)} with {m:p=}<span class="blank" data-answers="8">___</span>.</li>
       </ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:S_5=frac(4, 5)*frac(2, 3)=frac(8, 15)}, so {m:k=4} and {m:p=8}.</p></details>
     </div>
@@ -334,7 +356,7 @@
       <div class="solution"><p>{m:S_7=frac(6, 7)*frac(4, 5)*frac(2, 3)=frac(48, 105)=frac(16, 35)}.</p></div>
     </div>
     <div class="q" data-answers="8/9" data-mode="value">
-      <p class="qtext">The formula {m:S_n=k S_(n-2)} has a multiplier {m:k} that depends on {m:n}. Find {m:k} when {m:n=9}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <p class="qtext">The formula {m:S_n=m S_(n-2)} has a multiplier {m:m} that depends on {m:n}. Find {m:m} when {m:n=9}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
       <ol class="ladder"><li>The multiplier is {m:frac(n-1, n)}.</li><li>Put {m:n=9}.</li></ol>
       <ul class="wrong">
         <li data-if="9/8">You turned the fraction upside down. {m:frac(n-1, n)} is less than 1, because each integral is smaller than the one before it, so the multiplier is {m:frac(8, 9)}, not {m:frac(9, 8)}.</li>
@@ -461,11 +483,11 @@
   <div class="wrap narrow">
     <h2>Check your knowledge: powers of ln x</h2>
     <div class="q" data-answers="n/4;0.25n;(1/4)n;1/4n" data-mode="exact">
-      <p class="qtext">Let {m:R_n=int(1, e) x^3(ln x)^n dx}. Parts gives {m:R_n=frac(e^4, 4)-q R_(n-1)}, where {m:q} depends on {m:n}. Find {m:q}. Type it like <span class="typed">3n/5</span>.</p>
+      <p class="qtext">Let {m:R_n=int(1, e) x^3(ln x)^n dx}. Parts gives {m:R_n=frac(e^4, 4)-m R_(n-1)}, where {m:m} depends on {m:n}. Find {m:m}. Type it like <span class="typed">3n/5</span>.</p>
       <ol class="ladder"><li>Take {m:u=(ln x)^n} and {m:frac(dv, dx)=x^3}. What is {m:v}?</li><li>{m:v=frac(x^4, 4)}, and the {m:frac(1, x)} from the chain rule reduces {m:x^4} to {m:x^3}.</li></ol>
       <ul class="wrong">
-        <li data-if="n/3">You used {m:frac(1, 3)} from the power 3. Integrating {m:x^3} gives {m:frac(x^4, 4)}, with a 4 in the denominator, so {m:q=frac(n, 4)}, not {m:frac(n, 3)}.</li>
-        <li data-if="n">You left out the denominator from integrating {m:x^3}. The value of {m:v} is {m:frac(x^4, 4)}, so each term carries {m:frac(1, 4)}, and {m:q=frac(n, 4)}, not {m:n}.</li>
+        <li data-if="n/3">You used {m:frac(1, 3)} from the power 3. Integrating {m:x^3} gives {m:frac(x^4, 4)}, with a 4 in the denominator, so {m:m=frac(n, 4)}, not {m:frac(n, 3)}.</li>
+        <li data-if="n">You left out the denominator from integrating {m:x^3}. The value of {m:v} is {m:frac(x^4, 4)}, so each term carries {m:frac(1, 4)}, and {m:m=frac(n, 4)}, not {m:n}.</li>
       </ul>
       <div class="solution"><p>{m:R_n=[frac(x^4, 4)(ln x)^n]_1^e-frac(n, 4)int(1, e) x^3(ln x)^(n-1) dx=frac(e^4, 4)-frac(n, 4)R_(n-1)}.</p></div>
     </div>
@@ -485,7 +507,7 @@
         <li data-if="-9.389">You used {m:e^2} for the boundary term, instead of {m:2^2 e^2}. The upper limit {m:e^2} has {m:ln(e^2)=2}, so the bracket is {m:e^2*2^n}. {m:e^2-2(e^2+1)=-9.389} is negative, which is impossible, and the true value is {m:2e^2-2=12.778}.</li>
         <li data-if="46.334">You added {m:2 M_1} instead of subtracting it: {m:4e^2+2(e^2+1)=46.334}. The formula has {m:-n M_(n-1)}, so {m:M_2=2e^2-2=12.778}.</li>
       </ul>
-      <div class="solution"><p>{m:M_2=4e^2-2(e^2+1)=2e^2-2=14.778-2=12.778}.</p></div>
+      <div class="solution"><p>{m:M_2=4e^2-2(e^2+1)=2e^2-2=14.778-2=12.778}. It is bigger than the one before, which is right here because {m:ln x} goes above 1 on the interval.</p></div>
     </div>
     <div class="q" data-answers="8.50;8.5" data-mode="value">
       <p class="qtext">Continue with {m:R_n=int(1, e) x^3(ln x)^n dx} and {m:R_1=frac(3e^4+1, 16)}. Use {m:R_n=frac(e^4, 4)-frac(n, 4)R_(n-1)} to find {m:R_2} to 2 decimal places.</p>
@@ -506,14 +528,14 @@
       <div class="solution"><p>{m:frac(d, dx)(ln x)^n=frac(n(ln x)^(n-1), x)}, and {m:v=x}, so {m:v*frac(du, dx)=n(ln x)^(n-1)}, a lower power of the same kind.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">What is the value of {m:[x(ln x)^n]_1^e} for {m:n>=1}?</p>
+      <p class="qtext">What is the value of {m:[x^2(ln x)^n]_1^(e^3)} for {m:n>=1}?</p>
       <ul class="options">
-        <li data-correct>{m:e}</li>
-        <li data-why="At the upper limit x equal to e, the natural logarithm of e is 1, so the term is e times 1, which is not zero. Only the lower limit gives zero, because the logarithm of 1 is 0.">{m:0}</li>
-        <li data-why="The lower limit contributes 0, not 1, because the logarithm of 1 is 0 and any power of 0 is 0 for n at least 1. So nothing is taken away from the value at the upper limit.">{m:e-1}</li>
+        <li data-correct>{m:3^n e^6}</li>
+        <li data-why="This takes the logarithm of the upper limit to be 1. That is true when the limit is e, but here the limit is e cubed, and its natural logarithm is 3. That 3 is raised to the power n.">{m:e^6}</li>
+        <li data-why="The power of the logarithm is right, but x is squared in the bracket. The square of e cubed is e to the 6, because the powers multiply.">{m:3^n e^3}</li>
       </ul>
-      <ol class="ladder"><li>Put {m:x=e}, where {m:ln e=1}.</li><li>Put {m:x=1}, where {m:ln 1=0}.</li></ol>
-      <div class="solution"><p>{m:e*1^n-1*0^n=e-0=e}.</p></div>
+      <ol class="ladder"><li>What is {m:ln(e^3)}?</li><li>What is {m:(e^3)^2}? The lower limit has {m:ln 1=0}.</li></ol>
+      <div class="solution"><p>{m:(e^3)^2(ln(e^3))^n-1^2(ln 1)^n=e^6*3^n-0=3^n e^6}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Which reduction formula is correct for {m:D_n=int(1, e) x(ln x)^n dx}?</p>
@@ -531,7 +553,7 @@
 <section>
   <div class="wrap narrow">
     <h2>4. Powers of tan x</h2>
-    <p>For {m:T_n=int(0, pi/4) tan^n x dx} integration by parts is not needed. The identity {m:tan^2 x=sec^2 x-1} splits {m:tan^n x} into {m:tan^(n-2) x sec^2 x}, which integrates by the reverse chain rule because {m:sec^2 x} is the derivative of {m:tan x}, and a lower power {m:tan^(n-2) x}. Again the index goes down by 2, so there are two base cases, {m:T_0} and {m:T_1}.</p>
+    <p>For {m:T_n=int(0, pi/4) tan^n x dx} integration by parts is not needed. The identity {m:tan^2 x=sec^2 x-1} splits {m:tan^n x} into {m:tan^(n-2) x sec^2 x}, which integrates by the reverse chain rule because {m:sec^2 x} is the derivative of {m:tan x}, and a lower power {m:tan^(n-2) x}. For example, {m:tan^4 x=tan^2 x sec^2 x-tan^2 x}, so {m:T_4=[frac(tan^3 x, 3)]_0^(pi/4)-T_2=frac(1, 3)-T_2}. Again the index goes down by 2, so there are two base cases, {m:T_0} and {m:T_1}.</p>
     <div class="key">
       <p><b>Key idea:</b> {m:T_n+T_(n-2)=frac(1, n-1)} for {m:n>=2}, which is {m:T_n=frac(1, n-1)-T_(n-2)}. The base cases are {m:T_0=frac(pi, 4)} and {m:T_1=frac(1, 2)ln 2}. The upper limit {m:pi/4} has {m:tan(pi/4)=1}, so the boundary term is {m:frac(1, n-1)}. For other limits it is {m:frac(tan^(n-1) h, n-1)}, where {m:h} is the upper limit. For an indefinite integral, {m:int() tan^n x dx=frac(tan^(n-1) x, n-1)-int() tan^(n-2) x dx}.</p>
     </div>
@@ -550,7 +572,7 @@
       <p>Find {m:T_0} and {m:T_1}.</p>
       <ol class="steps">
         <li>{m:T_0=int(0, pi/4) 1 dx=frac(pi, 4)}.</li>
-        <li>{m:T_1=int(0, pi/4) tan x dx=[ln(sec x)]_0^(pi/4)=ln(sqrt(2))-ln 1=frac(1, 2)ln 2}.</li>
+        <li>{m:T_1=int(0, pi/4) tan x dx=[-ln(cos x)]_0^(pi/4)=-ln(frac(1, sqrt(2)))+ln 1=ln(sqrt(2))}.</li>
         <li>{m:ln(sqrt(2))=frac(1, 2)ln 2}, about {m:0.347}.</li>
       </ol>
     </div>
@@ -564,11 +586,11 @@
     </div>
     <div class="worked">
       <h3>Worked example: sizes get smaller</h3>
-      <p>Explain why {m:T_0>T_1>T_2>T_3} must be true.</p>
+      <p>Explain why {m:T_0>T_1>T_2} must be true, and why the values go on falling.</p>
       <ol class="steps">
         <li>On {m:0<=x<=pi/4}, {m:0<=tan x<=1}.</li>
         <li>A number between 0 and 1 gets smaller when raised to a higher power, so {m:tan^n x<=tan^(n-1) x} and the area is smaller.</li>
-        <li>Check: {m:T_0=0.785}, {m:T_1=0.347}, {m:T_2=0.215}, and the next is {m:T_3=frac(1, 2)-T_1=0.153}. Each is smaller.</li>
+        <li>Check: {m:T_0=0.785}, {m:T_1=0.347}, {m:T_2=0.215}. Each is smaller.</li>
       </ol>
     </div>
     <div class="worked">
@@ -595,14 +617,14 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: powers of tan x</h2>
-    <div class="q" data-answers="0.070" data-mode="value">
-      <p class="qtext">Given {m:T_5=frac(1, 2)ln 2-frac(1, 4)}, use {m:T_n=frac(1, n-1)-T_(n-2)} to find {m:T_7} to 3 decimal places.</p>
-      <ol class="ladder"><li>{m:T_7=frac(1, 6)-T_5}.</li><li>{m:T_5=0.3466-0.25=0.0966}.</li></ol>
+    <div class="q" data-answers="0.055" data-mode="value">
+      <p class="qtext">Given {m:T_7=frac(5, 12)-frac(1, 2)ln 2}, use {m:T_n=frac(1, n-1)-T_(n-2)} to find {m:T_9} to 3 decimal places.</p>
+      <ol class="ladder"><li>{m:T_9=frac(1, 8)-T_7}.</li><li>{m:T_7=0.4167-0.3466=0.0701}.</li></ol>
       <ul class="wrong">
-        <li data-if="0.263">You added {m:T_5} instead of subtracting it: {m:frac(1, 6)+0.0966=0.263}. The formula is {m:T_n=frac(1, n-1)-T_(n-2)}, and every {m:T_n} is smaller than the one before, so {m:T_7=0.070}.</li>
-        <li data-if="0.046">You used {m:frac(1, n)=frac(1, 7)}. The boundary term is {m:frac(1, n-1)=frac(1, 6)}, because the reverse chain rule gives {m:frac(tan^(n-1) x, n-1)}. So {m:frac(1, 7)-0.0966=0.046} is wrong and {m:T_7=0.070}.</li>
+        <li data-if="0.195">You added {m:T_7} instead of subtracting it: {m:frac(1, 8)+0.0701=0.195}. The formula is {m:T_n=frac(1, n-1)-T_(n-2)}, and every {m:T_n} is smaller than the one before, so {m:T_9=0.055}.</li>
+        <li data-if="0.041">You used {m:frac(1, n)=frac(1, 9)}. The boundary term is {m:frac(1, n-1)=frac(1, 8)}, because the reverse chain rule gives {m:frac(tan^(n-1) x, n-1)}. So {m:frac(1, 9)-0.0701=0.041} is wrong and {m:T_9=0.055}.</li>
       </ul>
-      <div class="solution"><p>{m:T_7=frac(1, 6)-(frac(1, 2)ln 2-frac(1, 4))=frac(5, 12)-frac(1, 2)ln 2=0.4167-0.3466=0.070}.</p></div>
+      <div class="solution"><p>{m:T_9=frac(1, 8)-(frac(5, 12)-frac(1, 2)ln 2)=frac(1, 2)ln 2-frac(7, 24)=0.3466-0.2917=0.055}.</p></div>
     </div>
     <div class="q" data-answers="(1/2)ln2-1/4;ln2/2-1/4;0.5ln2-0.25;-1/4+(1/2)ln2;-1/4+ln2/2;(ln2)/2-1/4;(2ln2-1)/4;(1/2)ln2-0.25;ln2/2-0.25" data-mode="exact">
       <p class="qtext">Given {m:T_3=frac(1, 2)-frac(1, 2)ln 2}, find {m:T_5} exactly. Type it like <span class="typed">1/3-ln3</span>.</p>
@@ -614,14 +636,14 @@
       </ul>
       <div class="solution"><p>{m:T_5=frac(1, 4)-(frac(1, 2)-frac(1, 2)ln 2)=frac(1, 2)ln 2-frac(1, 4)}, about {m:0.097}.</p></div>
     </div>
-    <div class="q" data-answers="1/8" data-mode="value">
-      <p class="qtext">{m:T_n+T_(n-2)=k}, where {m:k} depends on {m:n}. Find {m:k} when {m:n=9}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
-      <ol class="ladder"><li>The sum is {m:frac(1, n-1)}.</li><li>Put {m:n=9}.</li></ol>
+    <div class="q" data-answers="1/11" data-mode="value">
+      <p class="qtext">{m:T_n+T_(n-2)=m}, where {m:m} depends on {m:n}. Find {m:m} when {m:n=12}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>The sum is {m:frac(1, n-1)}.</li><li>Put {m:n=12}.</li></ol>
       <ul class="wrong">
-        <li data-if="1/9">You used {m:frac(1, n)}. The sum is {m:frac(1, n-1)}, because the reverse chain rule gives {m:frac(tan^(n-1) x, n-1)}, so with {m:n=9} it is {m:frac(1, 8)}, not {m:frac(1, 9)}.</li>
-        <li data-if="1/10">You used {m:frac(1, n+1)=frac(1, 10)}. The sum is {m:frac(1, n-1)=frac(1, 8)}, and this is the boundary term, with the power one less than {m:n}.</li>
+        <li data-if="1/12">You used {m:frac(1, n)}. The sum is {m:frac(1, n-1)}, because the reverse chain rule gives {m:frac(tan^(n-1) x, n-1)}, so with {m:n=12} it is {m:frac(1, 11)}, not {m:frac(1, 12)}.</li>
+        <li data-if="1/13">You used {m:frac(1, n+1)=frac(1, 13)}. The sum is {m:frac(1, n-1)=frac(1, 11)}, and this is the boundary term, with the power one less than {m:n}.</li>
       </ul>
-      <div class="solution"><p>{m:k=frac(1, n-1)=frac(1, 8)}.</p></div>
+      <div class="solution"><p>{m:m=frac(1, n-1)=frac(1, 11)}.</p></div>
     </div>
     <div class="q" data-answers="0.081" data-mode="value">
       <p class="qtext">The shaded area in the figure is {m:T_6=int(0, pi/4) tan^6 x dx}. Given {m:T_4=frac(pi, 4)-frac(2, 3)}, find the area to 3 decimal places.</p>
@@ -640,7 +662,7 @@
         <li data-if="-0.193">You used {m:tan(pi/3)=1}, which belongs to the limit {m:pi/4}. The boundary term is {m:frac(3, 2)}, not {m:frac(1, 2)}, so {m:U_3=frac(3, 2)-ln 2=0.807}, not {m:frac(1, 2)-ln 2=-0.193}.</li>
         <li data-if="2.193">You added {m:U_1} instead of subtracting it: {m:frac(3, 2)+ln 2=2.193}. The formula has {m:-U_(n-2)}, so {m:U_3=0.807}.</li>
       </ul>
-      <div class="solution"><p>{m:U_3=frac(3, 2)-ln 2=1.5-0.6931=0.807}.</p></div>
+      <div class="solution"><p>{m:U_3=frac(3, 2)-ln 2=1.5-0.6931=0.807}. It is bigger than the one before, which is right here because {m:tan x} goes above 1 on the interval.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">Why does the tan formula need no integration by parts?</p>
@@ -686,11 +708,11 @@
       </div>
     </div>
     <div class="q" data-type="show" data-marks="3">
-      <p class="qtext">[3 marks] Show that {m:int(0, pi/2) cos^n x dx=int(0, pi/2) sin^n x dx}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Substitute {m:w=frac(pi, 2)-x}.</li><li>What do the limits become? What is {m:cos(frac(pi, 2)-w)}?</li></ol>
+      <p class="qtext">[3 marks] Let {m:S_n=int(0, pi/2) sin^n x dx}. Show that {m:int(0, pi) sin^n x dx=2 S_n}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Split the integral at {m:x=pi/2}. The first piece is {m:S_n}.</li><li>In the second piece, from {m:pi/2} to {m:pi}, substitute {m:w=pi-x}. What is {m:sin(pi-w)}?</li></ol>
       <div class="solution">
-        <p>Let {m:w=frac(pi, 2)-x}, so {m:dx=-dw} and {m:cos x=sin w}. When {m:x=0}, {m:w=frac(pi, 2)}, and when {m:x=frac(pi, 2)}, {m:w=0}. So {m:int(0, pi/2) cos^n x dx=-int(pi/2, 0) sin^n w dw}. Swapping the limits changes the sign, so this is {m:int(0, pi/2) sin^n w dw}.</p>
-        <ul class="markscheme"><li><b>M1</b> for the substitution {m:w=frac(pi, 2)-x} with {m:dx=-dw}</li><li><b>M1</b> for {m:cos x=sin w} and the new limits {m:frac(pi, 2)} and {m:0}</li><li><b>A1</b> for swapping the limits and the result</li></ul>
+        <p>Split at {m:pi/2}: {m:int(0, pi) sin^n x dx=S_n+int(pi/2, pi) sin^n x dx}. In the second piece let {m:w=pi-x}, so {m:dx=-dw} and {m:sin x=sin(pi-w)=sin w}. When {m:x=pi/2}, {m:w=pi/2}, and when {m:x=pi}, {m:w=0}. So the second piece is {m:-int(pi/2, 0) sin^n w dw}. Swapping the limits changes the sign, so it is {m:int(0, pi/2) sin^n w dw=S_n}. The total is {m:2 S_n}.</p>
+        <ul class="markscheme"><li><b>M1</b> for splitting the integral at {m:pi/2}</li><li><b>M1</b> for the substitution {m:w=pi-x}, with {m:dx=-dw}, {m:sin x=sin w} and the new limits {m:pi/2} and {m:0}</li><li><b>A1</b> for swapping the limits to reach {m:S_n}, and the total {m:2 S_n}</li></ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="4">
@@ -770,34 +792,35 @@
         <li data-why="The integral of the logarithm to the n has the relation with e in it and steps down by 1. For n equal to 4, the sum of L 4 and L 2 is about 1.18, not one third.">{m:int(1, e) (ln x)^n dx}</li>
       </ul>
       <ol class="ladder"><li>Test {m:n=4}: the sum should be {m:frac(1, 3)}.</li><li>Which integral is about {m:0.12} for {m:n=4}?</li></ol>
-      <div class="solution"><p>{m:T_4+T_2=0.119+0.215=0.333=frac(1, 3)}.</p></div>
+      <div class="solution"><p>{m:T_4+T_2=0.1187+0.2146=0.3333}, which is {m:frac(1, 3)} to 4 decimal places.</p></div>
     </div>
-    <div class="q" data-answers="3" data-mode="value">
-      <p class="qtext">{m:W_n=int(0, 1) x^n e^(r x) dx} has a reduction formula that begins {m:W_n=frac(e^3, 3)-frac(n, 3)W_(n-1)}. Find {m:r}. Type only the number.</p>
-      <ol class="ladder"><li>The boundary term is {m:[frac(x^n e^(r x), r)]_0^1}.</li><li>At {m:x=1} it is {m:frac(e^r, r)}. Match it to {m:frac(e^3, 3)}.</li></ol>
+    <div class="q" data-answers="e^3;e^(3)" data-mode="exact">
+      <p class="qtext">{m:P_n=int(1, a) (ln x)^n dx}, where {m:a>1}. For every {m:n>=1} it satisfies {m:P_n=3^n e^3-n P_(n-1)}. Find {m:a}. Type it like <span class="typed">e^5</span>.</p>
+      <ol class="ladder"><li>Use parts with {m:u=(ln x)^n} and {m:frac(dv, dx)=1}. What is the bracket {m:[x(ln x)^n]_1^a}?</li><li>The bracket is {m:a(ln a)^n}. Match it to {m:3^n e^3} for every {m:n}. What must {m:ln a} be?</li></ol>
       <ul class="wrong">
-        <li data-if="1/3">You took {m:r} to be the fraction {m:frac(1, 3)} that appears when you integrate. The boundary term is {m:frac(e^r, r)}, and both the exponent and the denominator are {m:r}, so {m:r=3}. Check: {m:e^(1/3)} is not {m:e^3}.</li>
+        <li data-if="3">You found {m:ln a=3}, which is the number raised to the power {m:n}. The limit is {m:a}, not {m:ln a}, so you still need the value whose natural logarithm is 3.</li>
+        <li data-if="e">That is the limit in the lesson. With {m:a=e} the logarithm at the upper limit is 1, so the bracket would be {m:e}, with no {m:3^n}.</li>
       </ul>
-      <div class="solution"><p>{m:frac(e^r, r)=frac(e^3, 3)} gives {m:r=3}.</p></div>
+      <div class="solution"><p>The bracket is {m:a(ln a)^n-1(ln 1)^n=a(ln a)^n}. This equals {m:3^n e^3} for every {m:n>=1} when {m:ln a=3} and {m:a=e^3}. The two agree, because {m:ln(e^3)=3}.</p></div>
     </div>
-    <div class="q" data-answers="6" data-mode="value">
-      <p class="qtext">{m:S_n=int(0, pi/2) sin^n x dx} has the value {m:frac(5 pi, 32)}. Find {m:n}. Type only the number.</p>
-      <ol class="ladder"><li>The answer has a factor {m:pi}, so {m:n} is even.</li><li>List {m:S_2}, {m:S_4}, {m:S_6} and see which is {m:frac(5 pi, 32)}.</li></ol>
+    <div class="q" data-answers="12" data-mode="value">
+      <p class="qtext">{m:S_n=int(0, pi/2) sin^n x dx} has the value {m:frac(231 pi, 2048)}. Find {m:n}. Type only the number.</p>
+      <ol class="ladder"><li>The value has a factor {m:pi}. What does that tell you about {m:n}?</li><li>Carry the chain on from {m:S_8=frac(35 pi, 256)}. Multiply by {m:frac(9, 10)}, then by the next multiplier, and compare.</li></ol>
       <ul class="wrong">
-        <li data-if="4">{m:S_4=frac(3 pi, 16)}, which is {m:frac(6 pi, 32)}, not {m:frac(5 pi, 32)}. The next one, {m:S_6=frac(5, 6)S_4=frac(5 pi, 32)}, is the right one.</li>
-        <li data-if="5">An odd index gives a fraction with no {m:pi}: {m:S_5=frac(8, 15)}. A value with {m:pi} in it comes from an even index, so {m:n=6}.</li>
+        <li data-if="10">You stopped one step too soon. {m:S_10=frac(9, 10)S_8} is about 0.387, and {m:frac(231 pi, 2048)} is about 0.354. The next even index is needed.</li>
+        <li data-if="11">An odd index gives a fraction with no {m:pi}, because the chain ends at {m:S_1=1}. A value with {m:pi} in it comes from an even index, so {m:n} cannot be 11.</li>
       </ul>
-      <div class="solution"><p>{m:S_2=frac(pi, 4)}, {m:S_4=frac(3 pi, 16)} and {m:S_6=frac(5, 6)*frac(3 pi, 16)=frac(5 pi, 32)}. So {m:n=6}.</p></div>
+      <div class="solution"><p>{m:n} is even, because the value has a factor {m:pi}. Two steps on from {m:S_8}: {m:S_12=frac(11, 12)*frac(9, 10)*frac(35 pi, 256)=frac(3465 pi, 30720)=frac(231 pi, 2048)}. So {m:n=12}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which expression gives {m:I_(n-1)} from {m:I_n} when {m:I_n=e-n I_(n-1)}?</p>
+      <p class="qtext">Which expression gives {m:G_(n-1)} from {m:G_n} when {m:G_n=n G_(n-1)-e^(-1)}?</p>
       <ul class="options">
-        <li data-correct>{m:frac(e-I_n, n)}</li>
-        <li data-why="This has the wrong sign, so it would give a negative number. Subtract I n from e first: e minus I n is positive here, and dividing by n keeps it positive.">{m:frac(I_n-e, n)}</li>
-        <li data-why="The whole of e minus I n has to be divided by n. Here only I n is divided by n and e is left alone, which does not undo the formula. A test with n equal to 3 gives about 2.5, not the true value 0.72.">{m:e-frac(I_n, n)}</li>
+        <li data-correct>{m:frac(G_n+e^(-1), n)}</li>
+        <li data-why="The formula takes 1 over e away, so to undo it you add 1 over e to both sides. This version takes it away a second time, and with n equal to 1 it gives a negative number.">{m:frac(G_n-e^(-1), n)}</li>
+        <li data-why="Adding 1 over e is right, but it has to be done before dividing, so the whole sum is divided by n. With n equal to 3 this gives about 0.41, not the true value 0.16.">{m:frac(G_n, n)+e^(-1)}</li>
       </ul>
-      <ol class="ladder"><li>Start from {m:n I_(n-1)=e-I_n}.</li><li>Divide by {m:n}.</li></ol>
-      <div class="solution"><p>{m:I_n=e-n I_(n-1)} gives {m:n I_(n-1)=e-I_n}, so {m:I_(n-1)=frac(e-I_n, n)}.</p></div>
+      <ol class="ladder"><li>Add {m:e^(-1)} to both sides first.</li><li>Then {m:n G_(n-1)=G_n+e^(-1)}. Divide every term by {m:n}.</li></ol>
+      <div class="solution"><p>{m:G_n=n G_(n-1)-e^(-1)} gives {m:n G_(n-1)=G_n+e^(-1)}, so {m:G_(n-1)=frac(G_n+e^(-1), n)}.</p></div>
     </div>
   </div>
 </section>
@@ -813,7 +836,7 @@
         <li data-why="The value of S 3 is correct: it is two thirds, found from S 1. The fault is that S 4 does not come from S 3. The reduction formula links an index to the one two below it.">{m:S_3} should be {m:frac(1, 2)}, because it should be found from the value of {m:S_1}</li>
         <li data-why="The multiplier is the right one for n equal to 4: it is three quarters. What is wrong is which earlier integral it multiplies, so changing the multiplier would not repair the working.">The multiplier should be {m:frac(4, 3)}, exactly the reciprocal of the one Ana used at this very step</li>
       </ul>
-      <ol class="ladder"><li>Which index does the formula connect {m:S_n} to?</li><li>Does {m:frac(1, 2)} look right for the area under {m:sin^4 x}? Compare with {m:S_2=0.785}.</li></ol>
+      <ol class="ladder"><li>Which index does the formula connect {m:S_n} to?</li><li>The values fall as {m:n} grows, so {m:S_4} must lie between {m:S_5=frac(8, 15)=0.533} and {m:S_3=frac(2, 3)=0.667}. Is {m:frac(1, 2)} between them?</li></ol>
       <div class="solution"><p>{m:S_n=frac(n-1, n)S_(n-2)}, so {m:S_4=frac(3, 4)S_2=frac(3 pi, 16)=0.589}, and {m:frac(1, 2)} is wrong.</p></div>
     </div>
     <div class="q" data-type="mc">
@@ -862,13 +885,13 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: mixed review</h2>
-    <div class="q" data-answers="256/693" data-mode="value">
-      <p class="qtext">{m:S_n=int(0, pi/2) sin^n x dx}, and {m:S_9=frac(128, 315)}. Find {m:S_11}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
-      <ol class="ladder"><li>{m:S_11=frac(10, 11)S_9}.</li><li>{m:frac(10, 11)*frac(128, 315)=frac(1280, 3465)}. Divide the numerator and the denominator by 5.</li></ol>
+    <div class="q" data-answers="2048/6435" data-mode="value">
+      <p class="qtext">{m:S_n=int(0, pi/2) sin^n x dx}, and {m:S_13=frac(1024, 3003)}. Find {m:S_15}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:S_15=frac(14, 15)S_13}.</li><li>{m:frac(14, 15)*frac(1024, 3003)=frac(14336, 45045)}. Divide the numerator and the denominator by 7.</li></ol>
       <ul class="wrong">
-        <li data-if="704/1575">You used {m:frac(n, n-1)=frac(11, 10)}, upside down: {m:frac(11, 10)*frac(128, 315)=frac(704, 1575)}. That is bigger than {m:S_9}, but the integrals get smaller. The multiplier is {m:frac(10, 11)}.</li>
+        <li data-if="2560/7007">You used {m:frac(n, n-1)=frac(15, 14)}, upside down: {m:frac(15, 14)*frac(1024, 3003)=frac(2560, 7007)}. That is bigger than {m:S_13}, but the integrals get smaller. The multiplier is {m:frac(14, 15)}.</li>
       </ul>
-      <div class="solution"><p>{m:S_11=frac(10, 11)*frac(128, 315)=frac(1280, 3465)=frac(256, 693)}.</p></div>
+      <div class="solution"><p>{m:S_15=frac(14, 15)*frac(1024, 3003)=frac(14336, 45045)=frac(2048, 6435)}.</p></div>
     </div>
     <div class="q" data-answers="0.062" data-mode="value">
       <p class="qtext">{m:T_n=int(0, pi/4) tan^n x dx}, and {m:T_6=frac(13, 15)-frac(pi, 4)}. Find {m:T_8} to 3 decimal places.</p>
@@ -917,12 +940,12 @@
     </div>
     <div class="q" data-answers="8" data-mode="value">
       <p class="qtext">{m:I_n=int(0, 1) x^n e^x dx} gets smaller as {m:n} grows. Find the smallest {m:n} for which {m:I_n<0.3}. Type only the number.</p>
-      <ol class="ladder"><li>Use {m:I_n=e-n I_(n-1)}, starting from {m:I_5=120-44e=0.3956}.</li><li>Work out {m:I_6}, {m:I_7} and {m:I_8} in turn, keeping 4 decimal places, and stop at the first one below 0.3.</li></ol>
+      <ol class="ladder"><li>Use {m:I_n=e-n I_(n-1)}, starting from {m:I_5=120-44e=0.3956}.</li><li>Keep each one exact, then use the calculator: {m:I_6=e-6(120-44e)=265e-720}. Do the same for {m:I_7} and {m:I_8}, and stop at the first one below 0.3.</li></ol>
       <ul class="wrong">
         <li data-if="7">{m:I_7=e-7 I_6=0.3055} is still above 0.3. The first one below 0.3 is {m:I_8=e-8 I_7=0.2744}.</li>
         <li data-if="9">{m:I_9=0.2490} is below 0.3, but so is {m:I_8=0.2744}, which comes first. The smallest such {m:n} is 8.</li>
       </ul>
-      <div class="solution"><p>{m:I_6=0.3447}, {m:I_7=0.3055} and {m:I_8=e-8 I_7=0.2744}. The first value below 0.3 is {m:I_8}, so {m:n=8}.</p></div>
+      <div class="solution"><p>{m:I_6=265e-720=0.3447}, {m:I_7=e-7 I_6=5040-1854e=0.3055} and {m:I_8=e-8 I_7=14833e-40320=0.2744}. The first value below 0.3 is {m:I_8}, so {m:n=8}.</p></div>
     </div>
     <div class="q" data-answers="0.088" data-mode="value">
       <p class="qtext">{m:G_n=int(0, 1) x^n e^(-x) dx} satisfies {m:G_n=n G_(n-1)-e^(-1)}, and {m:G_3=6-16e^(-1)}. Find {m:G_4} to 3 decimal places. Keep {m:G_3} exact: the two parts you subtract are close together.</p>
@@ -1007,8 +1030,8 @@
       </div>
     </div>
     <div class="q" data-answers="1.214" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(c)</b> [2 marks] The region under {m:y=cos^5 x} from {m:x=0} to {m:x=pi/2} is rotated through {m:2 pi} about the {m:x}-axis. Using {m:C_10=frac(63 pi, 512)}, find the volume of the solid to 3 decimal places.</p>
-      <ol class="ladder"><li>The volume is {m:pi int(0, pi/2) y^2 dx}, with {m:y=cos^5 x}.</li><li>{m:y^2=cos^10 x}.</li></ol>
+      <p class="qtext"><b>(c)</b> [2 marks] The region under {m:y=cos^5 x} from {m:x=0} to {m:x=pi/2} is rotated through {m:2 pi} about the {m:x}-axis. The volume of the solid is {m:pi int(0, pi/2) y^2 dx}. Use your value of {m:C_10} to find the volume of the solid to 3 decimal places.</p>
+      <ol class="ladder"><li>Square {m:y=cos^5 x}. What power of {m:cos x} do you get?</li><li>{m:y^2=cos^10 x}, so the integral is {m:C_10}.</li></ol>
       <ul class="wrong">
         <li data-if="0.387">You found {m:int(0, pi/2) cos^10 x dx=0.387} and left out the factor {m:pi} in the volume formula. The volume is {m:pi C_10=frac(63 pi^2, 512)=1.214}.</li>
       </ul>
@@ -1018,7 +1041,7 @@
       </div>
     </div>
     <div class="q" data-answers="128/315" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(d)</b> [2 marks] It is given that {m:C_n C_(n+1)=frac(pi, 2(n+1))}. Use this with {m:n=9} and {m:C_10=frac(63 pi, 512)} to find {m:C_9}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <p class="qtext"><b>(d)</b> [2 marks] It is given that {m:C_n C_(n+1)=frac(pi, 2(n+1))}. Use this with {m:n=9} and your value of {m:C_10} to find {m:C_9}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
       <ol class="ladder"><li>With {m:n=9}: {m:C_9 C_10=frac(pi, 20)}.</li><li>Divide {m:frac(pi, 20)} by {m:frac(63 pi, 512)}. The {m:pi} cancels.</li></ol>
       <ul class="wrong">
         <li data-if="256/567">You used {m:2n=18} in the denominator instead of {m:2(n+1)=20}. That gives {m:frac(pi, 18)frac(512, 63 pi)=frac(256, 567)}. With {m:n=9}, {m:2(n+1)=20}, and the answer is {m:frac(128, 315)}.</li>
@@ -1050,8 +1073,8 @@
       </div>
     </div>
     <div class="q" data-answers="0.0104" data-mode="value" data-marks="3">
-      <p class="qtext"><b>(c)</b> [3 marks] Find {m:K_4} to 4 decimal places. Keep {m:K_2=frac(1, sqrt(3))-frac(pi, 6)} exact until the last line.</p>
-      <ol class="ladder"><li>{m:K_4=frac(1, 3)(frac(1, sqrt(3)))^3-K_2}.</li><li>{m:(frac(1, sqrt(3)))^3=frac(1, 3 sqrt(3))=0.19245}.</li></ol>
+      <p class="qtext"><b>(c)</b> [3 marks] Find {m:K_4} to 4 decimal places. Keep your {m:K_2} exact until the last line.</p>
+      <ol class="ladder"><li>{m:K_4=frac(1, 3)(frac(1, sqrt(3)))^3-K_2}, with {m:K_2=frac(1, sqrt(3))-frac(pi, 6)}.</li><li>{m:(frac(1, sqrt(3)))^3=frac(1, 3 sqrt(3))=0.19245}.</li></ol>
       <ul class="wrong">
         <li data-if="0.1387">You forgot to divide the boundary term by {m:n-1=3}: {m:0.19245-0.05375=0.1387}. The boundary term is {m:frac(1, 3)*0.19245=0.06415}, so {m:K_4=0.06415-0.05375=0.0104}.</li>
       </ul>
@@ -1122,19 +1145,19 @@
       <li><b>Why a base case is always needed.</b> The formula only passes information from a smaller index to a larger one. Something has to start the chain, and that is the integral with the lowest index, found directly. This is the same shape as a {term:proof-by-induction|proof by induction}.</li>
       <li><b>Why sin and tan step down by 2.</b> For {m:sin^n x} the parts working brings in {m:cos^2 x=1-sin^2 x}, which makes {m:sin^(n-2) x} and brings back {m:sin^n x}. For {m:tan^n x} the identity {m:tan^2 x=sec^2 x-1} takes off a {m:tan^2 x}. Either way the index falls by 2, and two base cases are needed.</li>
       <li><b>Why the boundary term often vanishes.</b> The parts formula leaves {m:[u v]}. Over a quarter turn for sin and cos it is 0 at both ends. For {m:ln x} the lower limit gives {m:ln 1=0}. With other limits it does not vanish and has to be kept.</li>
-      <li><b>Why the integrals shrink.</b> On the interval used, {m:x}, {m:sin x} and {m:tan x} lie between 0 and 1, so a higher power is smaller, and the area gets smaller as {m:n} grows. This gives a quick check on every value you calculate.</li>
+      <li><b>Why most of the integrals shrink.</b> For {m:x} from 0 to 1, {m:sin x} from 0 to {m:pi/2} and {m:tan x} from 0 to {m:pi/4}, the values lie between 0 and 1, so a higher power is smaller, and the area gets smaller as {m:n} grows. This gives a quick check whenever {m:x}, {m:sin x}, {m:ln x} or {m:tan x} stays between 0 and 1. If it goes above 1, as {m:x} does from 0 to 2, the values can rise.</li>
       <li><b>Why the same formula turns up twice.</b> The substitution {m:x=e^t} turns {m:int(1, e) (ln x)^n dx} into {m:int(0, 1) t^n e^t dt}, so the logarithm formula and the exponential formula are the same one in different clothes.</li>
     </ul>
     <h2>Common traps</h2>
     <ul class="tick traps">
       <li>Using the wrong sign: the second integral from the parts formula is taken away, so {m:I_n=e-n I_(n-1)} and not {m:e+n I_(n-1)}.</li>
-      <li>Forgetting the multiplier {m:n}, or using {m:frac(n-1, n)} the wrong way up. If the answer is bigger than the one before it, the formula has been misused.</li>
+      <li>Forgetting the multiplier {m:n}, or using {m:frac(n-1, n)} the wrong way up. If the function raised to a power stays between 0 and 1 and the answer is bigger than the one before it, the formula has been misused.</li>
       <li>Starting a sin or cos chain from the wrong base case: an even index ends at {m:S_0=frac(pi, 2)} and an odd index at {m:S_1=1}.</li>
       <li>Stepping down by 1 when the formula steps down by 2, so that the chain skips a link or lands on the wrong integral.</li>
       <li>Treating the boundary term as 0 when the limits are not the quarter turn. Work it out for the limits you are given.</li>
       <li>Using the formula for an index too low, such as {m:n=1} in {m:S_n=frac(n-1, n)S_(n-2)}. Check the range {m:n>=2} and use a base case instead.</li>
       <li>Rounding in the middle of a chain. The terms are subtracted from numbers that are close, so rounding early can wreck the last digits: keep exact values.</li>
-      <li>Leaving a negative or too-large answer unchecked. Every integral on this page is positive and falls as {m:n} rises: use that as a test.</li>
+      <li>Leaving a negative or too-large answer unchecked. Every integral on this page is positive. When the function raised to a power also stays between 0 and 1 ({m:x} on 0 to 1, {m:ln x} on 1 to {m:e}), the integrals fall as {m:n} rises. On a wider interval, such as 0 to 2, they can rise, so only the first test is left.</li>
     </ul>
   </div>
 </section>
@@ -1176,7 +1199,7 @@
       <li><label><input type="checkbox"> use a reduction formula one step at a time from its base case, and say which base case is needed</label></li>
       <li><label><input type="checkbox"> derive and use the reduction formulae for powers of {m:x} times {m:e^x}, of sin and cos, of {m:ln x} and of tan</label></li>
       <li><label><input type="checkbox"> decide whether the boundary term vanishes, and keep it when it does not</label></li>
-      <li><label><input type="checkbox"> check an answer by size: positive, and smaller than the one before</label></li>
+      <li><label><input type="checkbox"> check an answer by size: positive, and smaller than the one before when the function raised to a power is between 0 and 1</label></li>
       <li><label><input type="checkbox"> prove a statement about the values a reduction formula gives, by induction</label></li>
       <li><label><input type="checkbox"> run a formula backwards to find an earlier value, or identify the integral it comes from</label></li>
     </ul>
