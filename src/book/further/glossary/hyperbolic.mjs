@@ -12,6 +12,24 @@ export const GLOSSARY_ENTRIES = [
     see: ['hyperbolic-sine', 'hyperbolic-cosine', 'hyperbolic-tangent', 'hyperbolic-identity'],
   },
   {
+    id: 'even-function',
+    term: 'Even function',
+    strand: 'fp-hyperbolic',
+    def: 'A function with f(−x) = f(x) for every x in its domain. Its graph is its own mirror image in the y-axis.',
+    example: '{m:f(x)=x^2} is even: {m:(-3)^2=9=3^2}. So are cos x and cosh x.',
+    watch: 'It has nothing to do with even numbers as such, though powers of x with an even index, such as x⁴, are even functions.',
+    see: ['odd-function', 'hyperbolic-cosine'],
+  },
+  {
+    id: 'odd-function',
+    term: 'Odd function',
+    strand: 'fp-hyperbolic',
+    def: 'A function with f(−x) = −f(x) for every x in its domain. A half turn about the origin maps its graph onto itself.',
+    example: '{m:f(x)=x^3} is odd: {m:(-2)^3=-8=-(2^3)}. So are sin x, sinh x and tanh x.',
+    watch: 'A function need not be even or odd: f(x) = x + 1 is neither.',
+    see: ['even-function', 'hyperbolic-sine'],
+  },
+  {
     id: 'hyperbolic-sine',
     term: 'Hyperbolic sine (sinh)',
     strand: 'fp-hyperbolic',
@@ -60,7 +78,7 @@ export const GLOSSARY_ENTRIES = [
     id: 'osborns-rule',
     term: 'Osborn\'s rule',
     strand: 'fp-hyperbolic',
-    def: 'A rule for turning a trigonometric identity into the matching hyperbolic identity: replace each trigonometric function by the hyperbolic one with the same name, and change the sign of any term that contains the product of two sines, which includes sin\u00b2 and tan\u00b2.',
+    def: 'A rule for turning a trigonometric identity into the matching hyperbolic identity: replace each trigonometric function by the hyperbolic one with the same name, and change the sign of a term once for every pair of sines multiplied together in it (tan\u00b2 counts as such a pair). So a term with sin\u00b2 changes sign, and a term with sin\u2074, two pairs, keeps it.',
     example: [
       '{m:cos(2x)=cos^2(x)-sin^2(x)} becomes {m:cosh(2x)=cosh^2(x)+sinh^2(x)}, because sin\u00b2 is a product of two sines.',
       '{m:1+tan^2(x)=sec^2(x)} becomes {m:1-tanh^2(x)=sech^2(x)}, because tan\u00b2 contains sin\u00b2.',

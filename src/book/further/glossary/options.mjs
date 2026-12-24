@@ -438,6 +438,15 @@ export const GLOSSARY_ENTRIES = [
     aka: ['multiplicative inverse', 'modular inverse'],
   },
   {
+    id: 'quadratic-residue',
+    term: 'Quadratic residue',
+    strand: 'fp-options',
+    def: 'A remainder that a square number can leave when divided by n. On these pages 0 counts as one; some books leave it out.',
+    example: 'Every square is congruent to 0 or 1 modulo 4, so the quadratic residues modulo 4 are 0 and 1.',
+    watch: 'Some remainders may not be one. For example, no square leaves remainder 2 or 3 when divided by 4.',
+    see: ['congruent-modulo-n'],
+  },
+  {
     id: 'linear-congruence',
     term: 'Linear congruence',
     strand: 'fp-options',
