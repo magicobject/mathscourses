@@ -135,6 +135,8 @@ html.read-tint .ks2 { --ks2-paper: #fdf1d6; --white: #fffaf0; --paper: #fdf1d6; 
 /* A part's length is its number (flex-basis, set by ks2.mjs), so no side padding, minimum width or margin may change it. */
 .ks2 .bm-part { flex: 0 1 auto; min-width: 0; padding: .5rem 0; text-align: center; font-weight: 700; background: var(--ks2-paper); color: var(--ks2-ink); border: 2px solid var(--ks2-ink); }
 .ks2 .bm-part + .bm-part { border-left: 0; }
+/* Ink mixed into the paper. Ink text on it: 8.8:1 light, 7.9:1 tinted paper, 6.5:1 dark (WCAG AA 4.5:1). */
+.ks2 .bm-shaded { background: color-mix(in srgb, var(--ks2-ink) 30%, var(--ks2-paper)); }
 .ks2 .bm-thin { overflow: hidden; white-space: nowrap; }
 .ks2 .bm-thin > span { visibility: hidden; }
 .ks2 .bm-note { margin: 0; font-size: 1.1rem; font-weight: 600; color: var(--ks2-ink); }

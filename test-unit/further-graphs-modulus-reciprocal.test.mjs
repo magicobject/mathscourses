@@ -178,7 +178,7 @@ const examFractionModulus = (x) => Math.abs((2 * x - 6) / (x + 1));
 const examQuadraticFour = (x) => x * x - 6 * x + 8;
 const examFourModulusOfX = (x) => examQuadraticFour(Math.abs(x));
 const bForCorner = search(ints(-20, 20), (b) => solutionsOf((x) => Math.abs(2 * x + b)).some((root) => close(root, 4)));
-const factorForPoint = search([-2, -1, -0.5, 0.5, 1, 2, 4], (a) => close(1 / (a * (0 - 2) * (0 + 4)), -0.25));
+const factorForPoint = search([-2, -1, -0.5, -0.25, 0.25, 0.5, 1, 2, 4], (a) => close(1 / (a * (0 - 2) * (0 + 4)), -0.5));
 
 // ---- the table: every typed question, its true answer, and every named slip ----
 const CHECKS = [];
@@ -230,8 +230,8 @@ roots('Solve abs(x^2-6x)=x', solutionsOf((x) => Math.abs(x * x - 6 * x) - x), { 
 set('Use the picture to solve', lt((x) => Math.abs(2 * x - 6), (x) => x), [2, 6], { 'x<2 or x>6': gt((x) => Math.abs(2 * x - 6), (x) => x), 'x>2': (x) => x > 2 });
 number('abs(x-4)=0.5x', () => solutionsOf((x) => Math.abs(x - 4) - 0.5 * x).length, { 1: () => solutionsOf((x) => (x - 4) - 0.5 * x).length });
 // flip it
-number('f(x)=a(x-2)(x+4)', () => factorForPoint, { '-0.5': () => -factorForPoint });
-number('a(x+2)(x-4)', () => search([0.5, 1, 1.5, 2, 2.5, 3, 4, 5], (a) => close(extremes((x) => Math.abs(a * (x + 2) * (x - 4)), -2, 4).max, 18, 1e-5)), { 0.5: () => 9 / 18 });
+number('f(x)=a(x-2)(x+4)', () => factorForPoint, { '-0.25': () => -factorForPoint });
+number('a(x+2)(x-4)', () => search([0.5, 1, 1.5, 2, 2.5, 3, 4, 5], (a) => close(extremes((x) => Math.abs(a * (x + 2) * (x - 4)), -2, 4).max, 27, 1e-5)), { '1/3': () => 9 / 27 });
 number('f(x)=2x+3', () => ((x) => 2 * x + 3)(Math.abs(-5)), { '-7': () => ((x) => 2 * x + 3)(-5), 7: () => Math.abs(((x) => 2 * x + 3)(-5)) });
 number('y=abs(2x+b)', () => bForCorner, { 8: () => -bForCorner });
 number('f(x)=(2x+1)/(bx-4)', () => search(ints(-10, 20), (b) => close(horizontalAsymptote((x) => (b * x - 4) / (2 * x + 1)), 3)), { 3: () => 3 });
@@ -251,8 +251,8 @@ roots('vertical asymptotes of C', verticalAsymptotes((x) => 1 / examDenominator(
 number('highest point between its asymptotes', () => extremes((x) => 1 / examDenominator(x), -2.9995, 4.9995).max, { '-16': () => extremes(examDenominator, -80, 80).min, 0.0625: () => Math.abs(extremes((x) => 1 / examDenominator(x), -2.9995, 4.9995).max) }, 'Exam style');
 set('Solve 1/(x^2-2x-15)>0', gt((x) => 1 / examDenominator(x)), [-3, 5], { '-3<x<5': lt((x) => 1 / examDenominator(x)) }, 'Exam style');
 asymptote('horizontal asymptote of C', () => ({ axis: 'y', value: horizontalAsymptote(examFractionModulus) }), { 'x=-1': () => ({ axis: 'x', value: verticalAsymptotes(examFractionModulus)[0] }), 'y=3': () => ({ axis: 'y', value: onlySolution((x) => (2 * x - 6) / (x + 1)) }) }, 'Exam style');
-set('Solve abs((2x-6)/(x+1))<2', lt(examFractionModulus, () => 2), [-1, 1], { 'x>-1': (x) => x > -1 }, 'Exam style');
-number('How many whole numbers', () => wholeNumbersWhere(lt(examFractionModulus, () => 2), -5, 5), { 5: () => wholeNumbersWhere(le(examFractionModulus, () => 2), -5, 5) }, 'Exam style');
+set('C is below its horizontal asymptote', lt(examFractionModulus, () => 2), [-1, 1], { 'x>-1': (x) => x > -1 }, 'Exam style');
+number('are in your answer to part (c)', () => wholeNumbersWhere(lt(examFractionModulus, () => 2), -5, 5), { 5: () => wholeNumbersWhere(le(examFractionModulus, () => 2), -5, 5) }, 'Exam style');
 number('How many times does C meet the x-axis', () => solutionsOf(examFourModulusOfX).length, { 2: () => solutionsOf(examQuadraticFour).length }, 'Exam style');
 number('least value of y on C', () => extremes(examFourModulusOfX, -80, 80).min, { 3: () => Math.abs(extremes(examFourModulusOfX, -80, 80).argMin), 8: () => examQuadraticFour(Math.abs(0)) }, 'Exam style');
 set('Solve f(abs(x))<0', lt(examFourModulusOfX), [-4, -2, 2, 4], { '2<x<4': (x) => x > 2 && x < 4 }, 'Exam style');
