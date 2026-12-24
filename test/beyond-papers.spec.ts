@@ -626,3 +626,173 @@ test(`${BEYOND_BOOK_PATH}key/papers/: every paper has a noindex answer key that 
     expect(sitemap).toContain(`<loc>https://mathscourses.uk${BEYOND_BOOK_PATH}papers/${paper.id}</loc>`);
   }
 });
+
+test.describe('an exam-conditions paper open in two tabs', () => {
+  type Page = import('@playwright/test').Page;
+  const STORE = 'mc-beyond-papers-v1';
+  const savedAttempt = (page: Page, id: string) => page.evaluate(([key, paperId]) => JSON.parse(window.localStorage.getItem(key) ?? '{}')[paperId], [STORE, id] as const);
+  const radio = (page: Page, question: number, option: number) => page.locator('.q').nth(question).getByRole('radio').nth(option);
+  const press = (page: Page, name: string) => page.getByRole('button', { name, exact: true }).click();
+  async function clearIn(tab: Page, name: string) {
+    tab.once('dialog', (dialog) => dialog.accept());
+    await press(tab, name);
+    await expect(tab.locator('.paper-summary')).toContainText('The paper is clear.');
+  }
+  const CLEARED = { picks: {}, written: [], left: null, checked: false, marks: {}, timeUsed: null };
+
+  test(`${OPEN}: "Clear the whole paper" in one tab stays cleared while the other tab's timer was running`, async ({ page, context }) => {
+    await context.clock.install();
+    await page.goto(OPEN);
+    await radio(page, 0, 0).check();
+    await press(page, `Start the ${open.minutes}-minute timer`);
+    await context.clock.runFor(12_000);
+    const otherTab = await context.newPage();
+    await otherTab.goto(OPEN);
+    await clearIn(otherTab, 'Clear the whole paper');
+
+    await context.clock.runFor(30_000);
+    await expect(page.locator('.paper-summary')).toHaveText('This paper was cleared in another tab.');
+    await expect(page.locator('.paper-clock')).toBeHidden();
+    await expect(page.getByRole('button', { name: `Start the ${open.minutes}-minute timer` })).toBeVisible();
+    await expect(page.locator('.q input:checked')).toHaveCount(0);
+    expect(await savedAttempt(page, open.id)).toMatchObject(CLEARED);
+    // leaving the stale tab does not bring the old attempt back either
+    await page.reload();
+    await otherTab.reload();
+    for (const tab of [page, otherTab]) await expect(tab.locator('.q input:checked')).toHaveCount(0);
+    expect(await savedAttempt(page, open.id)).toMatchObject(CLEARED);
+  });
+
+  test(`${OPEN}: "Try the paper again" in one tab clears the results shown in the other, and they do not come back`, async ({ page, context }) => {
+    await page.goto(OPEN);
+    await radio(page, 0, 0).check();
+    await press(page, 'Check my paper');
+    await press(page, 'Check my paper');
+    const otherTab = await context.newPage();
+    await otherTab.goto(OPEN);
+    await clearIn(otherTab, 'Try the paper again');
+
+    await expect(page.locator('.paper-result:visible')).toHaveCount(0);
+    await expect(page.locator('.q .solution').first()).toBeHidden();
+    await radio(page, 1, 1).check();
+    const saved = await savedAttempt(page, open.id);
+    expect(saved).toMatchObject({ checked: false, timeUsed: null });
+    expect(Object.values(saved.picks)).toEqual(['B']);
+  });
+
+  test(`${OPEN}: answers given in two tabs are all kept, and checking in one shows the same results in both`, async ({ page, context }) => {
+    const otherTab = await context.newPage();
+    await otherTab.goto(OPEN);
+    await page.goto(OPEN);
+    await radio(page, 0, 0).check();
+    await radio(otherTab, 1, 1).check();
+    await expect(radio(page, 1, 1)).toBeChecked();
+    await expect(radio(otherTab, 0, 0)).toBeChecked();
+    expect(Object.values((await savedAttempt(page, open.id)).picks)).toEqual(['A', 'B']);
+
+    await press(otherTab, 'Check my paper');
+    await press(otherTab, 'Check my paper');
+    await expect(page.locator('.paper-summary')).toContainText('You scored');
+    await expect(radio(page, 2, 0)).toBeDisabled();
+    expect(await page.locator('.paper-summary').textContent()).toBe(await otherTab.locator('.paper-summary').textContent());
+  });
+
+  test(`${OPEN}: a tab that has not heard of a change still saves only what is done in it, on top of what is saved now`, async ({ page }) => {
+    await page.goto(OPEN);
+    await radio(page, 0, 0).check();
+    // A write made by the page itself raises no storage event: the tab is as stale as one whose event is still on its way.
+    await page.evaluate(([key, paperId]) => {
+      const all = JSON.parse(window.localStorage.getItem(key) ?? '{}');
+      all[paperId] = { picks: {}, written: [], left: null, checked: false, marks: {}, timeUsed: null, round: 1 };
+      window.localStorage.setItem(key, JSON.stringify(all));
+    }, [STORE, open.id] as const);
+    await radio(page, 1, 1).check();
+    expect(Object.values((await savedAttempt(page, open.id)).picks)).toEqual(['B']);
+    await expect(radio(page, 0, 0)).not.toBeChecked();
+  });
+
+  test(`${OPEN}: a clock with more time left does not give back time another tab has used`, async ({ page, context }) => {
+    await context.clock.install();
+    await page.goto(OPEN);
+    await press(page, `Start the ${open.minutes}-minute timer`);
+    await context.clock.runFor(10_000);
+    // Saved without a storage event, as if another tab had used nearly all of the time and this one had not heard yet.
+    await page.evaluate(([key, paperId]) => {
+      const all = JSON.parse(window.localStorage.getItem(key) ?? '{}');
+      all[paperId].left = 100;
+      window.localStorage.setItem(key, JSON.stringify(all));
+    }, [STORE, open.id] as const);
+    await context.clock.runFor(10_000);
+    expect((await savedAttempt(page, open.id)).left).toBe(100);
+    await press(page, 'Pause');
+    expect((await savedAttempt(page, open.id)).left).toBe(100);
+    await expect(page.locator('.paper-clock')).toContainText('1:40 left');
+  });
+
+  test(`${OPEN_LONG}: ticks and answers cleared in one tab do not come back when the other tab is used`, async ({ page, context }) => {
+    await page.goto(OPEN_LONG);
+    const written = (tab: Page, at: number) => tab.getByRole('checkbox', { name: /^I have written my answer/ }).nth(at);
+    await written(page, 0).check();
+    await press(page, 'Check my paper');
+    await page.locator('.mark-box').nth(0).check();
+    const otherTab = await context.newPage();
+    await otherTab.goto(OPEN_LONG);
+    await expect(otherTab.locator('.mark-box').nth(0)).toBeChecked();
+    await otherTab.locator('.mark-box').nth(1).check();
+    await expect(page.locator('.mark-box').nth(1)).toBeChecked();
+    await expect(page.locator('.mark-total').first()).toContainText('Marks: 2 of');
+    await clearIn(otherTab, 'Try the paper again');
+
+    await expect(page.locator('.mark-box:visible')).toHaveCount(0);
+    await expect(written(page, 0)).not.toBeChecked();
+    await written(page, 1).check();
+    const saved = await savedAttempt(page, openLong.id);
+    expect(saved).toMatchObject({ marks: {}, checked: false });
+    expect(saved.written).toHaveLength(1);
+  });
+
+  test(`${OPEN}: a clear the browser refuses to save stays cleared on this page, and is not blamed on another tab`, async ({ page }) => {
+    await page.goto(OPEN);
+    await radio(page, 0, 0).check();
+    await page.evaluate(() => {
+      const setItem = Storage.prototype.setItem;
+      Storage.prototype.setItem = () => { throw new DOMException('full', 'QuotaExceededError'); };
+      Object.assign(window, { allowSaving: () => { Storage.prototype.setItem = setItem; } });
+    });
+    await clearIn(page, 'Clear the whole paper');
+    await radio(page, 1, 1).check();
+    await expect(radio(page, 0, 0)).not.toBeChecked();
+    await expect(page.locator('.paper-summary')).not.toContainText('another tab');
+    await page.evaluate(() => (Reflect.get(window, 'allowSaving') as () => void)());
+    await radio(page, 2, 0).check();
+    expect(Object.values((await savedAttempt(page, open.id)).picks)).toEqual(['B', 'A']);
+  });
+
+  test(`${OPEN}: the warning about blank questions is given again after another tab changes the answers`, async ({ page, context }) => {
+    await page.goto(OPEN);
+    await radio(page, 0, 0).check();
+    await press(page, 'Check my paper');
+    await expect(page.locator('.paper-summary')).toContainText('You have not answered');
+    const otherTab = await context.newPage();
+    await otherTab.goto(OPEN);
+    await otherTab.locator('.q').first().locator('.paper-clear').click();
+    await expect(page.locator('.paper-summary')).toBeEmpty();
+    await press(page, 'Check my paper');
+    await expect(page.locator('.paper-summary')).toContainText('You have not answered');
+  });
+
+  test(`${OPEN}: checking or clearing in another tab does not drop the focus, and a clear is said aloud`, async ({ page, context }) => {
+    await page.goto(OPEN);
+    await radio(page, 0, 0).check();
+    await radio(page, 0, 0).focus();
+    const otherTab = await context.newPage();
+    await otherTab.goto(OPEN);
+    await press(otherTab, 'Check my paper');
+    await press(otherTab, 'Check my paper');
+    await expect(page.locator('.paper-summary')).toBeFocused();
+    await page.locator('.paper-summary a').first().focus();
+    await clearIn(otherTab, 'Try the paper again');
+    await expect(page.locator('.paper-summary')).toBeFocused();
+    await expect(page.getByRole('status').filter({ hasText: 'This paper was cleared in another tab.' })).toBeVisible();
+  });
+});

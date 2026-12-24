@@ -712,6 +712,41 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="0.0366" data-mode="value">
+      <p class="qtext">{m:X sim B(10, p)}, and a test of {m:H_0}, that {m:p=0.3}, against {m:H_1}, that {m:p!=0.3}, rejects {m:H_0} if {m:X=0} or {m:X>=7}. Find the power of the test when {m:p=0.32}, to 4 decimal places. Type the number only. After that, find the size of the test and compare the two.</p>
+      <ol class="ladder"><li>The power is the probability that {m:X} lands in the critical region. This region has two parts.</li><li>For the size, use the same region with the value of {m:p} in {m:H_0}. Which of the two numbers did you expect to be larger?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0388">That is the size of the test, at {m:p=0.3}. The power asked for is at {m:p=0.32}.</li>
+        <li data-if="0.0211">That is only {m:P(X=0)}. Add the probability of 7 or more.</li>
+        <li data-if="0.0155">That is only {m:P(X>=7)}. Add {m:P(X=0)}.</li>
+      </ul>
+      <div class="solution">
+        <p>At {m:p=0.32}, {m:P(X=0)=0.68^10=0.02114} and {m:P(X>=7)=0.01550}. The power is 0.0366.</p>
+        <p>At {m:p=0.3}, {m:P(X=0)=0.02825} and {m:P(X>=7)=0.01059}. The size is 0.0388.</p>
+        <p>So when {m:p=0.32} and {m:H_0} is false, this test is a little less likely to reject it than when {m:H_0} is true.</p>
+        <p>The two tails are not balanced. As {m:p} goes up from 0.3, the chance of 0 falls faster than the chance of 7 or more rises. The power function has its lowest point near {m:p=0.323}, not at 0.3. For a two-tailed test of a count, do not assume that the power is always more than the size.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="0.5513" data-mode="value">
+      <p class="qtext">A buyer takes 10 items from a very large batch. If none is faulty she accepts the batch, and if 3 or more are faulty she rejects it. If 1 or 2 are faulty she takes 10 more, and accepts the batch only if none of those is faulty. Find the probability that she accepts a batch in which 10% of the items are faulty, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>There are two separate ways to be accepted. Say each one in words before you use any numbers.</li><li>For the second way, the first 10 items must have 1 or 2 faulty, and then the next 10 must have none.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.3487">That is acceptance from the first 10 items only. A batch can also be accepted at the second try.</li>
+        <li data-if="0.9298">That is the probability of at most 2 faulty in the first 10. With 1 or 2 faulty, the second 10 must pass as well.</li>
+      </ul>
+      <div class="solution">
+        <p>Let {m:X sim B(10, 0.1)} be the number faulty in the first 10. {m:P(X=0)=0.9^10=0.34868}, and {m:P(X=1)+P(X=2)} is {m:0.38742+0.19371=0.58113}.</p>
+        <p>The second 10 are all good with probability 0.34868 again. So the probability of accepting is {m:0.34868+0.58113*0.34868=0.5513}.</p>
+        <p>Write the same sum with any proportion {m:p} in place of 0.1, and you have the probability of accepting as a function of {m:p}. Take it away from 1 and you have the power function of a test in two stages.</p>
+        <p>The second sample is only taken 58% of the time, so the mean number of items tested is {m:10+10*0.58113=15.8}, not 20. She looks harder only when the first result is unclear.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

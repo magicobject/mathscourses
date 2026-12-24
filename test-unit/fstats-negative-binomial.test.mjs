@@ -12,6 +12,7 @@ import { TOPIC_EXTRAS } from '../src/book/fstats/topics/negative-binomial.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fstats/glossary/negative-binomial.mjs';
 import { negativeBinomialPmf } from '../scripts/fstats-distributions.mjs';
 import { roundedWrongForms } from './support/rounded-wrong-forms.mjs';
+import { isInPushIt } from './support/further-push-it.mjs';
 
 const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-statistics', 'negative-binomial.html'), 'utf8');
 
@@ -103,10 +104,12 @@ const CASES = [
   { q: 'needs more than 5 spins', dp: 4, keys: [1 - nbCdf(5, 3, 0.25)], wrongs: [nbCdf(5, 3, 0.25)] },
 ];
 
+// the optional "Push it!" questions have their own table, in fstats-push-it.test.mjs: the table here is for the taught questions
+const taught = typed.filter((q) => !isInPushIt(page, q.block));
 test('every typed-answer question on the page has a recomputed case, and every case is on the page', () => {
-  assert.equal(CASES.length, typed.length, `${typed.length} typed questions on the page`);
+  assert.equal(CASES.length, taught.length, `${taught.length} typed questions on the page`);
   for (const testCase of CASES) {
-    const matches = typed.filter((q) => q.text.includes(testCase.q));
+    const matches = taught.filter((q) => q.text.includes(testCase.q));
     assert.equal(matches.length, 1, `"${testCase.q}" should match exactly one typed question, matched ${matches.length}`);
   }
 });

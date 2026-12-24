@@ -911,6 +911,40 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">A student says that he rolled a die 600 times and got 100, 101, 99, 100, 100 and 100 of the six scores. For a uniform model {m:X^2=0.02}. Which is the best comment?</p>
+      <ul class="options">
+        <li data-correct>The numbers look invented: real rolls are almost never this close to the model.</li>
+        <li data-why="A test never shows that a model is true. And a fair die would very rarely give counts as even as these.">The numbers show that the die is fair, and there is nothing more to say.</li>
+        <li data-why="The usual test rejects only when the test statistic is large, above the critical value 11.07. This one is far below it.">The model should be rejected, because {m:X^2} is not zero.</li>
+      </ul>
+      <ol class="ladder"><li>The usual test asks whether {m:X^2} is too large. What would a very small {m:X^2} mean?</li><li>Each expected frequency is 100. Think how much a count like this normally varies from one set of 600 rolls to the next.</li></ol>
+      <div class="solution">
+        <p>With {m:nu=5}, a chi-squared variable is 0.02 or less with probability about 0.000003. That is about 3 times in a million honest experiments.</p>
+        <p>So the best comment is: The numbers look invented: real rolls are almost never this close to the model. A count of sixes in 600 rolls has standard deviation {m:sqrt(600*frac(1, 6)*frac(5, 6))}, about 9, so gaps of 0 and 1 in all six classes are astonishing.</p>
+        <p>The usual test looks only at the upper tail, so it would never notice. A test answers only the question it was built for.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="400" data-mode="value">
+      <p class="qtext">A coin is tossed {m:N} times, and heads come up in exactly 55% of the tosses. The model says that heads and tails are equally likely. Find the smallest {m:N} for which a goodness of fit test, with no correction, rejects the model at the 5% level. Type the number only.</p>
+      <ol class="ladder"><li>Write the observed and expected numbers of heads and of tails in terms of {m:N}, then find {m:X^2} in terms of {m:N}.</li><li>Compare with the critical value for two classes. Then check that 55% of your {m:N} is a whole number of heads.</li></ol>
+      <ul class="wrong">
+        <li data-if="385">55% of 385 is 211.75, which is not a number of heads. {m:N} has to be larger.</li>
+        <li data-if="780">That uses only the contribution of heads. Tails have a contribution of the same size.</li>
+      </ul>
+      <div class="solution">
+        <p>Heads: {m:O=0.55N} and {m:E=0.5N}. Tails: {m:O=0.45N} and {m:E=0.5N}. Both gaps have size {m:0.05N}, so {m:X^2=2*frac((0.05N)^2, 0.5N)=0.01N}.</p>
+        <p>There are two classes, so {m:nu=1} and the critical value is 3.841. That gives {m:N>=384.1}.</p>
+        <p>55% is {m:frac(11, 20)}, so {m:N} must be a multiple of 20. The first multiple of 20 from 385 up is 400.</p>
+        <p>A normal test of the same coin has {m:z=frac(0.05N, sqrt(0.25N))}, and {m:z^2=0.01N} again. The critical values match too: {m:1.96^2=3.84}. With two classes, the chi-squared test and the two-tailed normal test are the same test.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

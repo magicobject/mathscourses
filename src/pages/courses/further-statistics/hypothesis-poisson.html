@@ -704,6 +704,39 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="0.0378" data-mode="value">
+      <p class="qtext">Last year a road had 18 accidents. This year it had 8. Accidents happen at random, but nobody knows the mean number in a year. Suppose the mean has not changed. Given that there were 26 accidents in the two years together, find the probability that at most 8 of them were this year, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>The unknown mean is the same in both years. So, for any one of the 26 accidents, how likely is it to have been this year and not last year?</li><li>Count how many of the 26 were this year. There is a fixed number of accidents, and each has the same chance of being this year. Which distribution is that?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0233">That is the probability of exactly 8. A result at least as extreme is 8 or fewer.</li>
+        <li data-if="0.0071">That treats last year&rsquo;s 18 as the true mean. It was one count, and it might have been an unlucky year.</li>
+      </ul>
+      <div class="solution">
+        <p>If the mean is the same in both years, each of the 26 accidents is equally likely to have been in either year. So the number this year is {m:B(26, 0.5)}, whatever the mean is. The unknown mean has gone.</p>
+        <p>Check it with the Poisson formula. If both counts are {m:"Po"(lambda)}, the total is {m:"Po"(2 lambda)}. Divide the two probabilities by the probability of the total: every {m:lambda} cancels and {m:nCr(26, x)*0.5^26} is left.</p>
+        <p>{m:P(X<=8)=0.0378}. As a one-tailed test at the 5% level: 0.0378 is less than 0.05. There is evidence at the 5% level to suggest that the mean number of accidents in a year has fallen.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="0.334" data-mode="value">
+      <p class="qtext">In each of 20 hospital wards the number of falls in a month is {m:"Po"(6)}, independently. One month the worst ward had 12 falls. A manager says: &ldquo;{m:P(X>=12)=0.0201}, so this ward must have a problem.&rdquo; But the ward was picked because it was the worst. Find the probability that at least one of the 20 wards has 12 or more falls, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The manager&rsquo;s probability is for one ward that was chosen before looking. How many wards had the chance to be the worst?</li><li>Start from the opposite: no ward has 12 or more. Use the unrounded value of {m:P(X>=12)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.402">That adds the 20 probabilities. It counts a month with two such wards twice.</li>
+        <li data-if="0.0201">That is the probability for one ward chosen in advance. This ward was picked out because it had the most falls.</li>
+        <li data-if="0.666">That is the probability that no ward has 12 or more. Take it away from 1.</li>
+      </ul>
+      <div class="solution">
+        <p>For one ward, {m:P(X>=12)=0.020092}. So one ward has fewer than 12 falls with probability 0.979908.</p>
+        <p>All 20 wards have fewer than 12 with probability {m:0.979908^20=0.6664}. So at least one has 12 or more with probability {m:1-0.6664=0.3336}, which is 0.334.</p>
+        <p>If every ward is the same, a month like this still happens about one time in three. The manager&rsquo;s sum is right, but it answers a different question. To test this ward fairly, count its falls in a new month.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

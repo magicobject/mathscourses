@@ -847,6 +847,40 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="6, 7, 8" data-mode="value">
+      <p class="qtext">[OCR A] There are 8 differences, with no zeros and no ties, and {m:H_1} says that the median is more than the stated value. At the 5% level, for some patterns of signs the sign test rejects {m:H_0} but the Wilcoxon signed-rank test does not. In every such pattern exactly one difference is negative. Find every rank that it can have. Type them in order, smallest first, with commas between them, like <span class="typed">1, 4</span>.</p>
+      <ol class="ladder"><li>Which numbers of negative signs make the sign test reject? Check with {m:B(8, 0.5)}.</li><li>With one negative difference, {m:T} is its rank. Use the table to see which values of {m:T} do not reject.</li></ol>
+      <ul class="wrong">
+        <li data-if="1, 2, 3, 4, 5">Those are the ranks for which both tests reject. A small {m:T} rejects, so you want the ranks that are too large.</li>
+        <li data-if="5, 6, 7, 8">{m:T=5} is in the critical region for 8 differences, so rank 5 makes both tests reject.</li>
+      </ul>
+      <div class="solution">
+        <p>Sign test: 0 or 1 negative signs have probability {m:frac(1+8, 256)=0.0352}, so the test rejects. 2 negative signs give {m:frac(37, 256)=0.1445}, so it does not. With no negative signs {m:T=0} and both tests reject. So there is exactly one negative.</p>
+        <p>Signed-rank test: for 8 differences the table gives 5, so it rejects when {m:T<=5}. With one negative difference {m:T} is its rank, so the test does not reject when that rank is 6, 7, 8.</p>
+        <p>There are no more patterns, so there are exactly three. In each, the only value on the wrong side is one of the furthest away. The sign test counts it as one sign. The signed-rank test sees how large it is.</p>
+        <p>It can go the other way too. Two negatives with ranks 1 and 2 give {m:T=3}, which the signed-rank test rejects and the sign test does not.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="0.9785" data-mode="value">
+      <p class="qtext">Ten values are taken at random from a continuous population. You know nothing about its shape. Before looking at the values, find the probability that the population median will lie between the second smallest and the second largest of them, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Each value is above the median with probability 0.5. When is the median below the second smallest value?</li><li>Count how many of the ten values are below the median. Which counts put the median outside the interval?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.9893">That allows for the median being outside at one end only. It can be outside at the other end too.</li>
+        <li data-if="0.9980">That is for the interval from the smallest to the largest. The second smallest and second largest are closer together.</li>
+      </ul>
+      <div class="solution">
+        <p>Let {m:X} be the number of values below the population median, so {m:X sim B(10, 0.5)}. It does not matter what the population looks like.</p>
+        <p>The median is below the second smallest value when at most 1 value is below it: {m:P(X<=1)=frac(1+10, 1024)=0.01074}. It is above the second largest with the same probability.</p>
+        <p>So it is between them with probability {m:1-2*0.01074=0.9785}.</p>
+        <p>This is a 97.9% confidence interval for a median, found with no normal model, no standard deviation and no formula: write the ten values in order and read off the second from each end. It is the sign test turned round.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

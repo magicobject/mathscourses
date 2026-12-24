@@ -150,6 +150,11 @@ html[data-theme="dark"] .ks1-stage { background: #12263d; }
 .ks1 .ks1-ct-counter:focus-visible { outline: 4px solid var(--ks1-ink); outline-offset: 2px; }
 .ks1-ct-count { font-size: 1.5rem; font-weight: 700; min-height: 2.4rem; margin: .5rem 0; }
 .ks1-ct-clear { margin-top: .25rem; }
+.ks1-ct-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: .5rem; max-width: 22rem; }
+.ks1-ct-groups .ks1-ct-place { display: flex; flex-direction: column; margin: 0; }
+.ks1-ct-groups .ks1-ct-row { flex: 1; align-content: flex-start; margin-bottom: .5rem; }
+.ks1-ct-add { min-height: 56px; min-width: 56px; }
+span.ks1-ct-counter { cursor: default; box-sizing: border-box; }
 @media (forced-colors: active) { .ks1-ct-counter[data-on-mat="true"] { border-color: Highlight; } .ks1-ct-dot { background: CanvasText; } }
 
 /* The number line tool (public/js/ks1-number-line.mjs). The line scrolls sideways inside its own box, so the page never does.
@@ -181,6 +186,7 @@ html[data-theme="dark"] .ks1-stage { background: #12263d; }
 .ks1-pw-parts { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
 .ks1-pw-controls { display: flex; flex-wrap: wrap; gap: .5rem; }
 .ks1-pw-more { min-height: 56px; min-width: 56px; }
+.ks1-pw-own { display: flex; flex-direction: column; gap: .5rem; margin: .5rem 0 .25rem; }
 .ks1-pw-words { font-size: 1.5rem; font-weight: 700; min-height: 2.4rem; margin: .5rem 0; }
 @media (forced-colors: active) { .ks1-pw-cell, .ks1-pw-arms { border-color: CanvasText; } }
 
@@ -246,11 +252,13 @@ html[data-theme="dark"] .ks1-stage { background: #12263d; }
 .ks1-nt-cell[data-wide="true"] { font-size: .6rem; letter-spacing: -.05em; }
 @media (max-width: 400px) { .ks1-nt-cell { font-size: .7rem; } .ks1-nt-cell[data-wide="true"] { font-size: .6rem; } }
 .ks1-nt-said { font-size: 1.25rem; font-weight: 700; margin: .5rem 0 0; min-height: 2.4rem; overflow-wrap: anywhere; }
-.ks1-nt-controls, .ks1-nt-steps { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; max-width: 26rem; margin-top: .75rem; }
+.ks1-nt-panel { max-width: 26rem; margin: .75rem 0; padding: .5rem; border: 3px solid var(--ks1-ink); border-radius: 1rem; box-sizing: border-box; }
+.ks1-nt-controls, .ks1-nt-steps { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.ks1-nt-steps { margin-top: .75rem; }
 .ks1-nt-button { min-height: 56px; min-width: 56px; }
 .ks1-nt-button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: 4px; font-weight: 700; box-shadow: inset 0 0 0 3px var(--ks1-ink); }
 .ks1-nt-words { font-size: 1.25rem; font-weight: 700; min-height: 2.4rem; margin: .5rem 0; }
-@media (forced-colors: active) { .ks1-nt-grid, .ks1-nt-cell { border-color: CanvasText; } .ks1-nt-cell[data-landed="true"] { forced-color-adjust: none; background: CanvasText; color: Canvas; } .ks1-nt-cell[data-here="true"] { outline-color: Canvas; } }
+@media (forced-colors: active) { .ks1-nt-panel, .ks1-nt-grid, .ks1-nt-cell { border-color: CanvasText; } .ks1-nt-cell[data-landed="true"] { forced-color-adjust: none; background: CanvasText; color: Canvas; } .ks1-nt-cell[data-here="true"] { outline-color: Canvas; } }
 
 /* Rewards (public/js/ks1-rewards.mjs). A right answer gets a short sparkle in the corner of its question (it never covers the
    answer area: it is small, ignores taps and is hidden from a screen reader). It plays once, for 0.8s (the sparkle animation near the top of this file: opacity and

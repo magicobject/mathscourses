@@ -18,6 +18,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { FIGURES } from '../src/book/stats/figures/hypothesis-binomial.mjs';
+import { isInPushIt } from './support/further-push-it.mjs';
 
 const PAGES = join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'a-level-statistics');
 const SOURCE = readFileSync(join(PAGES, 'hypothesis-binomial.html'), 'utf8');
@@ -222,10 +223,12 @@ const TYPED = [
 const distOf = (entry) => (entry.dist ? binomial(...entry.dist) : null);
 const valueOf = (entry) => entry.value(distOf(entry), entry);
 
+// the optional "Push it!" questions have their own table, in stats-push-it.test.mjs: the table here is for the taught questions
+const taught = typed.filter((question) => !isInPushIt(SOURCE, question.block));
 test('every typed question is in the table above, once (a new question cannot slip past these checks)', () => {
-  const covered = TYPED.map((entry) => findQuestion(entry.find, typed));
+  const covered = TYPED.map((entry) => findQuestion(entry.find, taught));
   assert.equal(new Set(covered).size, TYPED.length, 'two table entries find the same question');
-  const left = typed.filter((question) => !covered.includes(question)).map((question) => plain(question.text).slice(0, 80));
+  const left = taught.filter((question) => !covered.includes(question)).map((question) => plain(question.text).slice(0, 80));
   assert.deepEqual(left, []);
 });
 
@@ -386,6 +389,9 @@ const SHOWN = [
   ['[4 marks] Find the critical region for a two-tailed test', [[30, 0.3]]],
   ['[1 mark] If {m:H_0} is true', [[30, 0.3]]],
   ['[4 marks] Test, at the 1% level', [[80, 0.12]]],
+  // the two "Push it!" questions: their keys and slips are recomputed in stats-push-it.test.mjs, and the numbers they show are checked here
+  ['the smallest chance of rejecting', [5, 6, 7, 8].flatMap((n) => [[n, 0.5], [n, 0.8]])],
+  ['A researcher carries out 20 separate tests', [[20, 0.05]]],
 ];
 
 test('every probability shown in a question, its options, hints, messages and solution is worked out here', () => {

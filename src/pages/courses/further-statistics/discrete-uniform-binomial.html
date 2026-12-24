@@ -895,6 +895,40 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="9, 12, 18, 36" data-mode="value">
+      <p class="qtext">{m:X sim B(n, p)} with {m:0<p<1}. The mean of {m:X} is 6 and its variance is a whole number. Find every possible value of {m:n}. Type them in order, smallest first, with commas between them, like <span class="typed">5, 7, 11</span>.</p>
+      <ol class="ladder"><li>Divide the variance by the mean to get {m:1-p}. Which whole numbers can the variance be?</li><li>Write {m:n} in terms of the variance. {m:n} must be a whole number too, which rules out one of the cases.</li></ol>
+      <ul class="wrong">
+        <li data-if="2, 3, 4, 5">Those are the variances that work. The question asks for the matching values of {m:n}.</li>
+        <li data-if="7.2, 9, 12, 18, 36">A variance of 1 gives {m:n=7.2}, and a number of trials must be a whole number.</li>
+      </ul>
+      <div class="solution">
+        <p>Let the variance be {m:v}. Then {m:1-p=frac(v, 6)}, so {m:p=frac(6-v, 6)} and {m:n=frac(6, p)=frac(36, 6-v)}.</p>
+        <p>{m:p} is between 0 and 1, so {m:v} is 1, 2, 3, 4 or 5. For {m:n} to be whole, {m:6-v} must divide 36.</p>
+        <p>{m:v=1} gives {m:frac(36, 5)}, which is not whole. {m:v=2}, 3, 4 and 5 give {m:n=9}, 12, 18 and 36, with {m:p=frac(2, 3)}, {m:frac(1, 2)}, {m:frac(1, 3)} and {m:frac(1, 6)}.</p>
+        <p>So the values are 9, 12, 18, 36. No other whole number is a possible variance, so there are no more.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="3, 4, 5, 6" data-mode="value">
+      <p class="qtext">{m:X} has a discrete uniform distribution on 1 to {m:k}, where {m:k} is at least 2. For some values of {m:k} there is a binomial distribution with the same mean and the same variance as {m:X}. Find every such {m:k}. Type them in order, smallest first, with commas between them, like <span class="typed">7, 9, 12</span>.</p>
+      <ol class="ladder"><li>Divide the variance of {m:X} by its mean, and simplify. For a binomial, what does that ratio equal?</li><li>{m:p} must be more than 0, and the number of trials must be a whole number. Test each {m:k} that is left.</li></ol>
+      <ul class="wrong">
+        <li data-if="2, 3, 4, 5, 6">{m:k=2} gives a value of {m:p} that works, but the number of trials is 1.8. That is not a whole number.</li>
+        <li data-if="3, 5, 9, 21">Those are the numbers of trials of the binomials. The question asks for {m:k}.</li>
+      </ul>
+      <div class="solution">
+        <p>The variance is {m:frac(k^2-1, 12)} and the mean is {m:frac(k+1, 2)}. {m:k^2-1=(k-1)(k+1)}, so the ratio is {m:frac(k-1, 6)}.</p>
+        <p>For a binomial this ratio is {m:1-p}, so {m:p=frac(7-k, 6)}. That is positive only when {m:k<7}.</p>
+        <p>The number of trials is the mean divided by {m:p}: {m:n=frac(3(k+1), 7-k)}. For {m:k=2} it is 1.8, which is impossible. For {m:k=3}, 4, 5 and 6 it is 3, 5, 9 and 21.</p>
+        <p>So {m:k} is 3, 4, 5, 6 and nothing else. An ordinary fair dice, {m:k=6}, has the same mean and variance as {m:B(21, frac(1, 6))}. The mean and variance do not fix a distribution.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

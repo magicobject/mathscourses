@@ -17,6 +17,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { FIGURES, RICE_CLASSES, LEAF_CLASSES, OXFORD_RAIN_CLASSES } from '../src/book/stats/figures/normal.mjs';
+import { isInPushIt } from './support/further-push-it.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const PAGE = join(ROOT, 'src', 'pages', 'courses', 'a-level-statistics', 'normal.html');
@@ -276,10 +277,12 @@ const TYPED = [
 
 const keyValues = (question) => question.keys.map((key) => (/ and /.test(key) ? key.split(' and ').map(Number) : Number(key)));
 
+// the optional "Push it!" questions have their own table, in stats-push-it.test.mjs: the table here is for the taught questions
+const taught = typed.filter((question) => !isInPushIt(SOURCE, question.block));
 test('every typed question is in the table above, once (a new question cannot slip past these checks)', () => {
-  const covered = TYPED.map((entry) => findQuestion(entry.find, typed));
+  const covered = TYPED.map((entry) => findQuestion(entry.find, taught));
   assert.equal(new Set(covered).size, TYPED.length, 'two table entries find the same question');
-  const left = typed.filter((question) => !covered.includes(question)).map((question) => plain(question.text).slice(0, 80));
+  const left = taught.filter((question) => !covered.includes(question)).map((question) => plain(question.text).slice(0, 80));
   assert.deepEqual(left, []);
 });
 

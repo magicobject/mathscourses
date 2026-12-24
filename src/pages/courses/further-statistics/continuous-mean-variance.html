@@ -819,6 +819,40 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">From {m:x=0} to {m:x=6} the graph of a density is one straight line. It can slope up, slope down or be flat, and the density is 0 everywhere else. Find the greatest possible value of {m:E(X)}. Type the number only.</p>
+      <ol class="ladder"><li>Write {m:f(x)=k+ux} from 0 to 6. The total area gives one equation in {m:k} and {m:u}.</li><li>Find {m:E(X)} in terms of {m:k} only. Then remember what a density is never allowed to be.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is for a flat line. A line that slopes up has more of its area on the right.</li>
+        <li data-if="6">{m:X} is not always at the far end. A straight line has to spread its area along the whole interval.</li>
+      </ul>
+      <div class="solution">
+        <p>Let {m:f(x)=k+ux}. The area is {m:6k+18u=1}, so {m:18u=1-6k}.</p>
+        <p>{m:E(X)=int(0, 6) (kx+ux^2) dx}, which is {m:18k+72u}. Since {m:72u=4(1-6k)}, this is {m:E(X)=4-6k}.</p>
+        <p>The density at {m:x=0} is {m:k}, which must not be negative. So the mean is greatest when {m:k=0}, and it is 4. Then {m:u=frac(1, 18)}, and the graph is a triangle that starts from 0.</p>
+        <p>So a straight-line density can never have a mean more than two thirds of the way along. By symmetry it can never be less than one third of the way, which is 2 here. If data on this interval have a mean of 5, no straight line fits them.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="1.5" data-mode="value">
+      <p class="qtext">{m:X} takes values from 0 to 4 only. You are not told its density. You know only that the area under the graph of its cumulative distribution function {m:F(x)}, from {m:x=0} to {m:x=4}, is 2.5. Find {m:E(X)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Use the product rule to differentiate {m:x F(x)}. Which two terms do you get?</li><li>Integrate both sides of that result from 0 to 4. One integral is the mean, and the other is the area you know. What is {m:F(4)}?</li></ol>
+      <ul class="wrong">
+        <li data-if="2.5">That is the area under the graph of {m:F(x)}. The mean is the area between that graph and the line at height 1.</li>
+        <li data-if="0.625">That divides the area by 4, which gives the average height of {m:F(x)}. It is not a value of {m:X}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:F(x)} differentiates to {m:f(x)}, so {m:x F(x)} differentiates to {m:F(x)+x f(x)}.</p>
+        <p>Integrate from 0 to 4. The left side is {m:4F(4)-0=4}, because {m:F(4)=1}. The right side is the area under the graph of {m:F(x)}, plus {m:E(X)}.</p>
+        <p>So {m:4=2.5+E(X)}, and {m:E(X)=1.5}.</p>
+        <p>The rectangle from 0 to 4 with height 1 has area 4. The graph of {m:F(x)} cuts it in two: 2.5 below, and the mean, 1.5, above. The later the graph climbs, the more area is left above it, and the larger the mean is.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

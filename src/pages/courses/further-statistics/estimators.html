@@ -961,6 +961,41 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="0.707" data-mode="value">
+      <p class="qtext">{m:S^2} is an unbiased estimator of {m:sigma^2}. A student claims that its square root, {m:T=sqrt(S^2)}, must then be an unbiased estimator of {m:sigma}. Test the claim. A population takes the values 0 and 2, each with probability 0.5, so {m:sigma=1}. For a random sample of 2 values, find {m:E(T)}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>There are only four equally likely samples. List them, and find {m:S^2} for each, with the divisor {m:n-1}.</li><li>Take the square root for each sample first, and then find the mean. The other order gives a different answer.</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That is the square root of {m:E(S^2)}. {m:E(T)} is the mean of the square roots, which is not the same.</li>
+        <li data-if="0.5">That uses the divisor {m:n}. {m:S^2} has the divisor {m:n-1}, which is 1 here.</li>
+      </ul>
+      <div class="solution">
+        <p>The samples are 0, 0 and 2, 2, which have {m:S^2=0}, and 0, 2 and 2, 0, which have mean 1 and {m:S^2=frac(1+1, 1)=2}. So {m:S^2} is 0 or 2, each with probability 0.5.</p>
+        <p>{m:E(S^2)=0.5*0+0.5*2=1}, which is {m:sigma^2}: unbiased, as promised.</p>
+        <p>But {m:T} is 0 or {m:sqrt(2)}, so {m:E(T)=0.5 sqrt(2)=0.707}, which is less than {m:sigma=1}. The claim is false.</p>
+        <p>This happens in general. {m:Var(T)=E(T^2)-(E(T))^2} is positive whenever {m:T} varies, and {m:E(T^2)=sigma^2}. So {m:(E(T))^2} is less than {m:sigma^2}, and {m:T} is too small on average.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="4/7" data-mode="value">
+      <p class="qtext">Three instruments measure the same length. Their readings are independent and unbiased, with variances 1, 2 and 4. The readings are combined, with multipliers that add up to 1. Find the least possible variance of the combined estimator, as a fraction in its simplest form.</p>
+      <ol class="ladder"><li>Start with the two best instruments, with multipliers {m:k} and {m:1-k}. Which {m:k} gives the least variance?</li><li>Now treat that best pair as one instrument with its own variance, and combine it with the third in the same way.</li></ol>
+      <ul class="wrong">
+        <li data-if="7/9">That is for equal multipliers. The better instruments should count for more.</li>
+        <li data-if="1">That uses only the best instrument. Even the worst one adds some information, if it is given a small multiplier.</li>
+        <li data-if="2/3">That is the best you can do with the first two instruments. The third one makes it smaller still.</li>
+      </ul>
+      <div class="solution">
+        <p>For the first two, the variance is {m:k^2+2(1-k)^2=3(k-frac(2, 3))^2+frac(2, 3)}. It is least at {m:k=frac(2, 3)}, where it is {m:frac(2, 3)}.</p>
+        <p>Now combine that pair, with multiplier {m:c}, and the third instrument. The variance is {m:frac(2, 3)c^2+4(1-c)^2}. Its derivative {m:frac(4, 3)c-8(1-c)} is 0 when {m:c=frac(6, 7)}.</p>
+        <p>The variance is then {m:frac(2, 3)*frac(36, 49)+4*frac(1, 49)=frac(4, 7)}, or 4/7.</p>
+        <p>The multipliers are {m:frac(4, 7)}, {m:frac(2, 7)} and {m:frac(1, 7)}, in the ratio of 1 to {m:frac(1, 2)} to {m:frac(1, 4)}: one over each variance. Working in two stages loses nothing, because in the best combination the first two must already be shared in their own best way.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

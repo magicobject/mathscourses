@@ -18,6 +18,7 @@ import { TOPICS } from '../src/book/fstats/topics.mjs';
 import { normalUpper, normalCdf } from '../scripts/fstats-distributions.mjs';
 import { matches } from '../public/js/book-answer.mjs';
 import { roundedWrongForms } from './support/rounded-wrong-forms.mjs';
+import { isInPushIt } from './support/further-push-it.mjs';
 
 const root = join(import.meta.dirname, '..');
 const pageFolder = join(root, 'src', 'pages', 'courses', 'further-statistics');
@@ -127,10 +128,12 @@ const CASES = [
 ];
 
 const questionsFor = (testCase) => typed.filter((q) => q.text.includes(testCase.q));
+// the optional "Push it!" questions have their own table, in fstats-push-it.test.mjs: the table here is for the taught questions
+const taught = typed.filter((q) => !isInPushIt(page, q.block));
 test('every typed-answer question on the page has a recomputed case, and every case is on the page', () => {
-  assert.equal(CASES.length, typed.length, `${typed.length} typed questions on the page`);
+  assert.equal(CASES.length, taught.length, `${taught.length} typed questions on the page`);
   for (const testCase of CASES) assert.equal(questionsFor(testCase).length, 1, `"${testCase.q.slice(0, 60)}" should match exactly one typed question`);
-  assert.deepEqual(CASES.map((testCase) => questionsFor(testCase)[0]), typed, 'the cases are in page order');
+  assert.deepEqual(CASES.map((testCase) => questionsFor(testCase)[0]), taught, 'the cases are in page order');
 });
 
 for (const testCase of CASES) {

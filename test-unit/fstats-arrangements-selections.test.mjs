@@ -10,6 +10,7 @@ import { join } from 'node:path';
 import { FIGURES } from '../src/book/fstats/figures/arrangements-selections.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fstats/topics/arrangements-selections.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fstats/glossary/arrangements-selections.mjs';
+import { isInPushIt } from './support/further-push-it.mjs';
 
 const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-statistics', 'arrangements-selections.html'), 'utf8');
 
@@ -139,10 +140,12 @@ const CASES = [
   { q: 'the team has at least 3 men', dp: 4, keys: [ratio(choose(6, 3) * choose(7, 1) + choose(6, 4), choose(13, 4))], wrongs: [ratio(choose(6, 3) * choose(7, 1), choose(13, 4))], marks: 2 },
 ];
 
+// the optional "Push it!" questions have their own table, in fstats-push-it.test.mjs: the table here is for the taught questions
+const taught = typed.filter((q) => !isInPushIt(page, q.block));
 test('every typed-answer question on the page has a recomputed case, and every case is on the page', () => {
-  assert.equal(CASES.length, typed.length, `${typed.length} typed questions on the page`);
+  assert.equal(CASES.length, taught.length, `${taught.length} typed questions on the page`);
   for (const testCase of CASES) {
-    const matches = typed.filter((q) => q.text.includes(testCase.q));
+    const matches = taught.filter((q) => q.text.includes(testCase.q));
     assert.equal(matches.length, 1, `"${testCase.q}" should match exactly one typed question, matched ${matches.length}`);
   }
 });

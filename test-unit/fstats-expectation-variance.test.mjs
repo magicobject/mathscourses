@@ -15,6 +15,7 @@ import { TOPIC_EXTRAS } from '../src/book/fstats/topics/expectation-variance.mjs
 import { GLOSSARY_ENTRIES } from '../src/book/fstats/glossary/expectation-variance.mjs';
 import { TOPICS } from '../src/book/fstats/topics.mjs';
 import { expandedFstatsPageSource, readFstatsPageSource } from './support/fstats-page-source.mjs';
+import { isInPushIt } from './support/further-push-it.mjs';
 
 const SOURCE = await expandedFstatsPageSource('expectation-variance');
 const RAW = readFstatsPageSource('expectation-variance');
@@ -274,9 +275,11 @@ function resolve(result) {
   return { float: Number(result) };
 }
 
+// the optional "Push it!" questions have their own table, in fstats-push-it.test.mjs: the table here is for the taught questions
+const taught = typed.filter((question) => !isInPushIt(SOURCE, question.block));
 test('every typed question on the page has an entry here, and every entry finds its question', () => {
   const covered = new Set(TYPED.map((entry) => findQuestion(entry.find)));
-  const uncovered = typed.filter((question) => !covered.has(question));
+  const uncovered = taught.filter((question) => !covered.has(question));
   assert.deepEqual(uncovered.map((question) => plain(question.text).slice(0, 70)), [], 'a typed question with no entry here');
   assert.equal(covered.size, TYPED.length, 'no two entries are the same question');
 });

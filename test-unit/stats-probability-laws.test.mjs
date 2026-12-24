@@ -14,6 +14,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { FIGURES } from '../src/book/stats/figures/probability-laws.mjs';
+import { isInPushIt } from './support/further-push-it.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const SOURCE = readFileSync(join(ROOT, 'src', 'pages', 'courses', 'a-level-statistics', 'probability-laws.html'), 'utf8');
@@ -194,10 +195,12 @@ function statedForm(questionText) {
   return 'none';
 }
 
+// the optional "Push it!" questions have their own table, in stats-push-it.test.mjs: the table here is for the taught questions
+const taught = typed.filter((question) => !isInPushIt(SOURCE, question.block));
 test('every typed question is in the table here, once', () => {
-  const found = TYPED.map((entry) => findQuestion(entry.find, typed));
+  const found = TYPED.map((entry) => findQuestion(entry.find, taught));
   assert.equal(new Set(found).size, TYPED.length);
-  assert.deepEqual(typed.filter((question) => !found.includes(question)).map((question) => plain(question.text).slice(0, 70)), []);
+  assert.deepEqual(taught.filter((question) => !found.includes(question)).map((question) => plain(question.text).slice(0, 70)), []);
 });
 
 test('every key is the exact answer, written in the form its question asks for', () => {

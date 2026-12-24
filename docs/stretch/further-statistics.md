@@ -1,5 +1,7 @@
 # Further Statistics: where to push further
 
+Status (23 Dec 2026): built as the "Push it!" sections on the topic pages. Where a page and this list differ, the page is right.
+
 **Summary.** All 33 topics were read. This is already a strong course for reverse questions: every topic has a "Flip it" section, and most have short proofs, "When this model fails" and "Spot the mistake". But nearly all the reverse questions undo one formula in one step. The gaps are **clever conditioning**, **constructing** data or distributions, **breaking** plausible claims about significance, and **all solutions** questions. The course also has few links between its own topics, and some of the best mathematics is in those links (t² = F, a comparison of two Poisson rates that is really binomial, two exponentials that race). There are 87 ideas below, two to four to a topic.
 
 Maths check (23 Dec 2026): answers checked by a second agent; 2 corrected. Questions and clues still need the usual check when built.

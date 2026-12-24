@@ -906,6 +906,27 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="0.352" data-mode="value">
+      <p class="qtext">Four people score 21, 27, 34 and 42 before a course and 24, 30, 37 and 46 after it, in the same order. The paired test gives a very large {m:t}, and rejects {m:H_0}. The record of who scored what after the course is then found to be wrong. The after scores belong to the four people in the opposite order, so the first person scored 46. Find the new paired {m:t}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The two lists of numbers have not changed, so neither have their means. What has changed?</li><li>Write out the four new differences, find their mean, and find {m:s_d}, with divisor {m:n-1}.</li></ol>
+      <ul class="wrong">
+        <li data-if="13">That is the value from the first pairing. The mean difference is the same, but the four differences are now far more spread out. Work out {m:s_d} again.</li>
+        <li data-if="0.496">That treats the lists as two independent samples and pools their variances. The scores are still paired, in a new way.</li>
+        <li data-if="0.176">That divides by {m:s_d} in place of the standard error, {m:frac(s_d, sqrt(n))}.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu_d=0} and {m:H_1}: {m:mu_d!=0}, and the differences are assumed to be normal. At first the differences were 3, 3, 3 and 4, with mean 3.25 and {m:s_d=0.5}, which gave {m:t=13}. The new differences are {m:46-21=25}, {m:37-27=10}, {m:30-34=-4} and {m:24-42=-18}. Their mean is still 3.25.</p>
+        <p>{m:s_d=18.464}, so the standard error is {m:frac(18.464, sqrt(4))=9.232} and {m:t=frac(3.25, 9.232)=0.352}.</p>
+        <p>For a two-tailed test at the 5% level with {m:nu=3} the critical value is 3.182. The first pairing rejects {m:H_0} and the second does not come close, with the same eight numbers.</p>
+        <p>The evidence was in the pairing. Every person went up by nearly the same amount, so the differences hardly varied at all, although the people themselves were very different. A two-sample test of the same lists, assuming normal populations with equal variances, gives {m:t=0.496} whichever way they are paired, because it never looks at who is who.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

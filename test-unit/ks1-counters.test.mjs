@@ -1,7 +1,7 @@
 // The KS1 counters tool's logic: where each counter is, and the words said after every change.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { countersWith, moved, onMatCount, inTrayCount, countersWords, counterLabel, safeTotal, DEFAULT_COUNTERS, MAX_COUNTERS } from '../public/js/ks1-counters.mjs';
+import { countersWith, moved, onMatCount, inTrayCount, countersWords, counterLabel, safeTotal, DEFAULT_COUNTERS, MAX_COUNTERS, safeGroups, addToGroup, backToTray, groupWords } from '../public/js/ks1-counters.mjs';
 
 test('the total is a whole number from 1 to 20, else 10', () => {
   assert.equal(safeTotal(6), 6);
@@ -45,4 +45,22 @@ test('the places can be named for another mission, and the sentences stay short'
 test('a counter label says which counter (where it is is said by aria-pressed)', () => {
   assert.equal(counterLabel(0, 6), 'Counter 1 of 6');
   assert.equal(counterLabel(5, 6), 'Counter 6 of 6');
+});
+
+test('group boxes: 2 to 4, else one mat', () => {
+  for (const good of [2, 3, 4]) assert.equal(safeGroups(good), good);
+  for (const bad of [0, 1, 5, 2.5, Number.NaN]) assert.equal(safeGroups(bad), 0);
+});
+
+test('Add one brings a counter from the tray into its group, and a tap sends it back', () => {
+  const start = [0, 0, 0];
+  const one = addToGroup(start, 2);
+  assert.deepEqual(one, [2, 0, 0]);
+  assert.deepEqual(addToGroup(one, 1), [2, 1, 0]);
+  const full = [1, 1, 2];
+  assert.equal(addToGroup(full, 2), full, 'an empty tray changes nothing');
+  assert.deepEqual(backToTray(full, 1), [1, 0, 2]);
+  assert.equal(backToTray(one, 2), one);
+  assert.equal(backToTray(one, 9), one);
+  assert.equal(groupWords(one, 2), 'Group 2 has 1. 2 in the tray.');
 });

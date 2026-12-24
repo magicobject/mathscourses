@@ -1017,6 +1017,30 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="75.4" data-mode="value">
+      <p class="qtext">The scores in a large competition are modelled by {m:N(60, 144)}. The highest-scoring 20% of the people go through to a final. Find the median score of the people in the final, to 1 decimal place. Type the number only.</p>
+      <ol class="ladder"><li>The median of the finalists has half of the finalists above it. What percentage of all the people is that?</li><li>Turn that percentage into an area to the left, and use the inverse normal function.</li></ol>
+      <ul class="wrong">
+        <li data-if="70.1">That is the lowest score in the final, with 20% of the people above it. The median finalist has only half of that group above.</li>
+        <li data-if="44.6">You used the area above the score. The inverse normal function needs the area to the left.</li>
+      </ul>
+      <div class="solution"><p>Half of the 20% is 10%, so 10% of all the people score more than the median finalist. That makes it the score with area 0.9 to its left.</p><p>Inverse normal: area 0.9, {m:sigma=12}, {m:mu=60} gives 75.379, which is 75.4.</p><p>The scores in the final are not normal themselves: they start at about 70.1 and tail off. The question never needs their distribution.</p></div>
+    </div>
+    <div class="q" data-answers="0.1573;0.1574" data-mode="value">
+      <p class="qtext">A club has equal numbers of adults and juniors. The adults&rsquo; heights, in cm, are modelled by {m:N(180, 25)} and the juniors&rsquo; by {m:N(160, 25)}. All the members together have mean height 170 cm and standard deviation 11.2 cm. From these two numbers, a student uses one normal model for everyone. It gives 0.345 for the probability that a member is within 5 cm of 170 cm. Use the two separate models to find a better value, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Within 5 cm of 170 cm means from 165 to 175. Find that probability for an adult, and then for a junior.</li><li>Half of the members are in each group, so take half of each probability and add.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.6827;0.6826">That uses one normal curve with mean 170 and standard deviation 5. Neither group has mean 170.</li>
+        <li data-if="0.0787">That is half of the probability for one group. Add the half from the other group.</li>
+      </ul>
+      <div class="solution"><p>Adults: from 165 to 175 is from 3 to 1 standard deviations below 180. The probability is {m:0.998650-0.841345=0.157305}.</p><p>Juniors: 165 to 175 is from 1 to 3 standard deviations above 160. By symmetry the probability is the same.</p><p>Half of 0.157305 from each group adds up to 0.157305 for all the members, which is 0.1573. From a table, {m:0.9987-0.8413=0.1574}: both are accepted.</p><p>The single model says 0.345, more than twice as much. Its mean and standard deviation are right, but its peak is at 170, where the real distribution has a dip between two humps. Two good normal models mixed together need not make a normal one.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

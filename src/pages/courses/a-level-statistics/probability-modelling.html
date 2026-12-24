@@ -831,6 +831,32 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">Ana and Ben want to choose one of themselves fairly, but their only coin is biased. It lands heads with probability 0.6, and its flips are independent. Which method gives each of them exactly the same chance?</p>
+      <ul class="options">
+        <li data-correct>Flip twice: heads then tails chooses Ana, tails then heads chooses Ben, and two the same means start again</li>
+        <li data-why="P(two the same) is 0.36 + 0.16 = 0.52, so Ana has a slightly better chance.">Flip twice: two the same chooses Ana, and two different chooses Ben</li>
+        <li data-why="Ana is chosen on the very first flip with probability 0.6, which is already more than one half.">Ana and Ben take turns to flip, Ana first, and the first to get heads is chosen</li>
+      </ul>
+      <ol class="ladder"><li>You need two results with exactly the same probability.</li><li>Write the probabilities of the four results of two flips as products of 0.6 and 0.4.</li></ol>
+      <div class="solution"><p>P(heads then tails) {m:=0.6*0.4} and P(tails then heads) {m:=0.4*0.6}. The products are the same, because the order of multiplying does not matter.</p><p>So this is fair. Flip twice: heads then tails chooses Ana, tails then heads chooses Ben, and two the same means start again.</p><p>A pair of flips decides nothing with probability {m:0.6^2+0.4^2=0.52}, so they may have to flip a few times. But the method never uses the number 0.6: it is fair for any biased coin that can land both ways, as long as the flips are independent.</p></div>
+    </div>
+    <div class="q" data-answers="0.32" data-mode="value">
+      <p class="qtext">A survey asks people whether they have ever cheated in a test. To protect them, each person first flips a fair coin in secret. On heads they answer truthfully. On tails they say yes, whatever the truth is. In a large sample, 66% of the answers are yes. Use this to estimate the proportion of people who have cheated. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>Let {m:p} be the proportion who have cheated. Draw a tree: the coin first, then the answer.</li><li>Everyone who flips tails says yes. Of those who flip heads, a proportion {m:p} say yes.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.66">That is the proportion who say yes. Many of them say it only because their coin landed on tails.</li>
+        <li data-if="0.16">That is {m:0.66-0.5}, the proportion of all the people who flip heads and say yes. Divide it by P(heads).</li>
+        <li data-if="0.33">You halved 0.66. The people who flip tails all say yes, so take their share away first.</li>
+      </ul>
+      <div class="solution"><p>P(yes) {m:=0.5*1+0.5p}. So {m:0.5+0.5p=0.66}, which gives {m:0.5p=0.16} and {m:p=0.32}.</p><p>A yes gives nobody away, because it might only mean tails. The coin adds randomness on purpose. That makes people more likely to be honest, and its effect can be taken out afterwards because its probability is known.</p><p>The model assumes that people follow the instructions and that the coin is fair.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

@@ -992,6 +992,39 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="0.834" data-mode="value">
+      <p class="qtext">A 95% confidence interval for {m:mu} is to be found from a random sample of a normal population with known {m:sigma}. Later a second independent random sample of the same size will be taken. A student claims that the second sample mean has a 95% chance of lying inside the first interval. Find the true probability, before either sample is taken, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The student forgets that the first interval is not centred on {m:mu}. Its centre varies as well. Which difference has to be small?</li><li>Both sample means have variance {m:frac(sigma^2, n)}, and they are independent. What is the variance of their difference?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.95">That would be right if the first interval were centred exactly on {m:mu}. Its centre is a sample mean, which has its own error.</li>
+        <li data-if="0.994">That multiplies 1.96 by {m:sqrt(2)}. The difference varies more than one sample mean does, so the probability should fall below 0.95: divide.</li>
+      </ul>
+      <div class="solution">
+        <p>The second mean is inside the first interval when the two sample means differ by less than {m:1.96*frac(sigma, sqrt(n))}.</p>
+        <p>They are independent, so their difference is normal with mean 0 and variance {m:frac(2 sigma^2, n)}. Its standard deviation is {m:sqrt(2)} times one standard error.</p>
+        <p>So you need the probability that {m:Z} is within {m:frac(1.96, sqrt(2))=1.386} of 0, which is 0.834.</p>
+        <p>The 95% describes how often such intervals catch {m:mu}, which stays still. A second sample mean is a moving target, and it is missed about one time in six.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="2.77" data-mode="value">
+      <p class="qtext">Two independent samples come from normal populations with known standard deviations, and each sample mean has a standard error of 1 unit. A report reads &ldquo;The two 95% confidence intervals overlap, so the means are not significantly different.&rdquo; Find how far apart the sample means must be for a two-tailed test at the 5% level to find a difference, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Do not use the two intervals. If the population means are equal, how is the difference of the two sample means distributed?</li><li>The variances of independent sample means add, even for a difference. Find the standard deviation of the difference first.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.92">That is the gap at which the two intervals stop overlapping. It adds the two standard errors, but it is the variances that add.</li>
+        <li data-if="1.96">That uses a standard deviation of 1 for the difference. Two sample means vary here, not one.</li>
+      </ul>
+      <div class="solution">
+        <p>The difference of the sample means has variance {m:1+1=2}, so its standard deviation is {m:sqrt(2)}. If the population means are equal, the difference is significant when it is at least {m:1.96 sqrt(2)=2.77}.</p>
+        <p>The intervals each reach 1.96 from their centres, so they overlap until the gap is {m:2*1.96=3.92}.</p>
+        <p>So for any gap from 2.77 to 3.92 the intervals overlap and yet the difference is significant. The rule in the report is wrong. The other direction is safe: if the intervals do not overlap, the difference is significant.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

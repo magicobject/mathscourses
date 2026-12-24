@@ -965,6 +965,38 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="21" data-mode="value">
+      <p class="qtext">{m:X} can take any values from 0 to 10, with any probabilities, but its mean must be {m:E(X)=3}. Find the largest possible value of {m:Var(X)}. Type the number only.</p>
+      <ol class="ladder"><li>The mean is fixed, so the variance is largest when {m:E(X^2)} is as large as it can be.</li><li>Every value is between 0 and 10. Compare {m:X^2} with {m:10X}: which is larger, and when are they equal?</li></ol>
+      <ul class="wrong">
+        <li data-if="25">That is the variance when 0 and 10 each have probability 0.5. That is the most spread-out choice of all, but its mean is 5, not 3.</li>
+        <li data-if="30">That is the largest value of {m:E(X^2)}. Take off the square of the mean.</li>
+      </ul>
+      <div class="solution">
+        <p>Each value of {m:X} is from 0 to 10, so {m:X^2<=10X}. Take means: {m:E(X^2)<=10E(X)=30}.</p>
+        <p>So {m:Var(X)=E(X^2)-3^2<=30-9=21}, whatever the distribution is.</p>
+        <p>The variance reaches 21 only if {m:X^2=10X} every time, so {m:X} is always 0 or 10. A mean of 3 then needs {m:P(X=10)=0.3} and {m:P(X=0)=0.7}. The most spread-out distribution has all its probability at the two ends.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="4.96" data-mode="value">
+      <p class="qtext">Three fair six-sided dice are rolled, and {m:M} is the largest of the three scores. Find {m:E(M)}, to 3 significant figures. You can do it without finding the distribution of {m:M}. Type the number only.</p>
+      <ol class="ladder"><li>Think of a score of 4 as four separate ones: one because {m:M>=1}, one because {m:M>=2}, and so on. What do you get if you add the probabilities {m:P(M>=1)}, {m:P(M>=2)}, and so on up to {m:P(M>=6)}?</li><li>To find {m:P(M>=k)}, start from the opposite: all three scores are less than {m:k}.</li></ol>
+      <ul class="wrong">
+        <li data-if="3.96">That uses {m:P(M>k)} in place of {m:P(M>=k)}, so every score has been counted one too few times.</li>
+        <li data-if="1.04">That is the sum of the probabilities that {m:M} is less than 1, less than 2, and so on. Take it away from 6.</li>
+      </ul>
+      <div class="solution">
+        <p>In the sum {m:P(M>=1)+P(M>=2)+"..."+P(M>=6)}, the probability of a score of {m:m} is counted {m:m} times, once in each of the first {m:m} terms. So the sum is {m:E(M)}.</p>
+        <p>{m:M} is less than {m:k} when all three dice show at most {m:k-1}, so {m:P(M>=k)=1-(frac(k-1, 6))^3}.</p>
+        <p>Add for {m:k} from 1 to 6. The cubes give {m:0+1+8+27+64+125=225}, so {m:E(M)=6-frac(225, 216)=4.9583}, which is 4.96.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

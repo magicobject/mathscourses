@@ -1,5 +1,7 @@
 # A-level Statistics: where to push further
 
+Status (23 Dec 2026): built as the "Push it!" sections on the topic pages. Where a page and this list differ, the page is right.
+
 **Summary.** All 16 topics were read. The course already runs a lot of its maths backwards: every topic has a "Flip it" section (n or p from a probability, σ from a percentile, the sample size that makes a result significant), and many have "When this model fails" and "Spot the mistake" sections that test judgement. What is mostly missing is the next step: questions where the student has to **prove** something, **build** an example, find **every** answer, or notice that a plausible rule of thumb **fails**. That is where nearly all the ideas below sit. There are 54, three or four to a topic.
 
 Maths check (23 Dec 2026): answers checked by a second agent; 0 corrected. Questions and clues still need the usual check when built.

@@ -5,13 +5,13 @@
 // tables and counts stay exactly as they were. The stretch questions are checked together, in
 // test-unit/further-push-it.test.mjs, which works every answer out again and uses the tools in this file.
 //
-// The two Mechanics books do the same (test-unit/mech-push-it.test.mjs): pushItPages and pushItSection take the book's
-// folder name, and Further Pure is the default.
+// The two statistics books use the same tools for their own sections (support/stats-push-it.mjs): pass their folder
+// (courseFolder) to pushItPages and pushItSection. Their topic tests keep reading the whole page, so that their house
+// rules cover the stretch questions too, and leave those questions out of their tables with isInPushIt.
 import { readFileSync, readdirSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 
-const FURTHER_PURE = 'further-pure';
-const pagesFolder = (book) => join(import.meta.dirname, '..', '..', 'src', 'pages', 'courses', book);
+const PAGES = join(import.meta.dirname, '..', '..', 'src', 'pages', 'courses', 'further-pure');
 const HEADING = '<h2>Push it!</h2>';
 const OPENING = '<section class="ckw">';
 
@@ -26,6 +26,14 @@ function pushItSpan(source) {
   return { start, end: close + '</section>'.length };
 }
 
+/** Whether a piece of a page source (a question block, say) lies inside the page's "Push it!" section. */
+export function isInPushIt(source, fragment) {
+  const span = pushItSpan(source);
+  const at = source.indexOf(fragment);
+  if (at === -1) throw new Error('the fragment is not in the page source');
+  return span !== null && at >= span.start && at < span.end;
+}
+
 /** The page source without its "Push it!" section: what a topic's own test checks. */
 export function withoutPushIt(source) {
   const span = pushItSpan(source);
@@ -38,12 +46,17 @@ export const decodeEntities = (text) => text.replace(/&#(\d+);/g, (_, n) => Stri
 /** The words of a piece of page source: tags and the {m:...} wrapper removed, entities decoded. */
 export const plainText = (html) => decodeEntities(html.replace(/\{m:([^}]*)\}/g, (_, maths) => maths.replace(/</g, '&lt;')).replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
 
-/** The ids of a book's pages that have a "Push it!" section (the Further Pure book unless another folder is named). */
-export const pushItPages = (book = FURTHER_PURE) => readdirSync(pagesFolder(book)).filter((name) => name.endsWith('.html')).map((name) => name.replace(/[.]html$/, '')).filter((id) => readFileSync(join(pagesFolder(book), `${id}.html`), 'utf8').includes(HEADING));
+/** The folder of a course's page sources (src/pages/courses/<course>). */
+export const courseFolder = (course) => resolve(import.meta.dirname, '..', '..', 'src', 'pages', 'courses', course);
 
-/** The section's source, and its questions in page order. */
-export function pushItSection(id, book = FURTHER_PURE) {
-  const source = readFileSync(join(pagesFolder(book), `${id}.html`), 'utf8');
+/** The ids of the pages in a folder that have a "Push it!" section (the Further Pure pages when no folder is given). */
+export const pushItPages = (folder = PAGES) => readdirSync(courseFolder(folder)).filter((name) => name.endsWith('.html')).map((name) => name.replace(/[.]html$/, '')).filter((id) => readFileSync(join(courseFolder(folder), `${id}.html`), 'utf8').includes(HEADING));
+
+/** The section's source, and its questions in page order (a Further Pure page when no folder is given). */
+export const pushItSection = (id, folder = PAGES) => pushItSectionOf(readFileSync(join(courseFolder(folder), `${id}.html`), 'utf8'), id);
+
+/** The same, from a page's source: for a book that builds its pages from elsewhere (support/beyond-push-it.mjs). */
+export function pushItSectionOf(source, id) {
   const span = pushItSpan(source);
   if (!span) throw new Error(`${id} has no "Push it!" section`);
   const section = source.slice(span.start, span.end);

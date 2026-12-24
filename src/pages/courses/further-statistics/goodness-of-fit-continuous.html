@@ -794,6 +794,40 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="41.6" data-mode="value">
+      <p class="qtext">100 values are to be tested against the model {m:N(45, 4^2)}. You are free to choose the classes. You want five classes, with open ends, that all have the same expected frequency. Find the lowest class boundary, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>What probability must each class have? How many boundaries do five classes need?</li><li>Find the value that the model is below with that probability. It is less than the mean, so its {m:z} is negative.</li></ol>
+      <ul class="wrong">
+        <li data-if="48.4">That is the highest boundary, with one class above it. The lowest is the same distance below the mean.</li>
+        <li data-if="39.9">That leaves a probability of 0.1 below the boundary. Each class needs one fifth of the whole.</li>
+      </ul>
+      <div class="solution">
+        <p>Each class must have probability 0.2, so each expects 20 of the 100 values. The boundaries are where the cumulative probability is 0.2, 0.4, 0.6 and 0.8.</p>
+        <p>The value of {m:Z} with 0.2 below it is {m:-0.8416}, so the lowest boundary is {m:45-0.8416*4=41.63}, which is 41.6.</p>
+        <p>The others are 43.99, 46.01 and 48.37. The classes are narrow near the mean, where values are crowded, and the end ones are wide open.</p>
+        <p>No class expects fewer than 5 values, so nothing has to be combined and no degrees of freedom are lost. And you fixed the classes before seeing any data, so nobody can say that you chose them to suit the result.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="1.8" data-mode="value">
+      <p class="qtext">A model says {m:Y sim U[0, 4]}. Of 80 values, 32, 14, 10 and 24 are in the classes 0 to 1, 1 to 2, 2 to 3 and 3 to 4. With these four classes {m:X^2=14.8}, and the model is rejected at the 5% level. A student who likes the model uses the same 80 values with two classes, 0 to 2 and 2 to 4. Find the new value of {m:X^2}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Add the counts of the classes that are combined. What does the model expect in each of the two new classes?</li><li>Once you have {m:X^2}, find the new critical value and compare the two verdicts.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.9">That is the contribution of one class. There are two.</li>
+        <li data-if="14.8">That is the value for four classes. {m:X^2} has to be worked out again from the combined counts.</li>
+      </ul>
+      <div class="solution">
+        <p>The new counts are {m:32+14=46} and {m:10+24=34}, and the model expects 40 in each.</p>
+        <p>{m:X^2=frac(6^2, 40)+frac(6^2, 40)=1.8}. With {m:nu=1} the critical value is 3.841, so now there is not enough evidence to reject the model.</p>
+        <p>{m:H_0}: the model {m:U[0, 4]} fits. With four classes {m:nu=3} and the critical value is 7.815, so 14.8 rejects {m:H_0} firmly. The same values and the same model give opposite verdicts.</p>
+        <p>The values crowd at both ends and avoid the middle. Each wide class joins a crowded part to an empty one, so the pattern disappears. Classes should be fixed before looking at the data, and combined only when an expected frequency is too small.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

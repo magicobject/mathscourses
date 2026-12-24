@@ -1130,6 +1130,31 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="3/11" data-mode="exact">
+      <p class="qtext">{m:X sim B(10, p)}, where {m:p} is not 0 or 1. On a bar chart of the distribution, the bars for {m:X=2} and {m:X=3} are exactly the same height. Find {m:p}, as a fraction in its simplest form.</p>
+      <ol class="ladder"><li>Write {m:P(X=2)} and {m:P(X=3)} with the formula, and put them equal.</li><li>Both sides have {m:p^2} and {m:(1-p)^7} as factors. Divide by them.</li></ol>
+      <ul class="wrong">
+        <li data-if="6/22">That is the right value, but the fraction can be simplified: divide the numerator and denominator by 2.</li>
+        <li data-if="1/4;0.25">You put the mean halfway between 2 and 3. Two equal bars do not have to be the same distance either side of the mean.</li>
+        <li data-if="8/11">Check which side each factor is on after dividing: {m:P(X=2)} keeps {m:1-p}, and {m:P(X=3)} keeps {m:p}.</li>
+      </ul>
+      <div class="solution"><p>{m:nCr(10, 2)=45} and {m:nCr(10, 3)=120}. So {m:45p^2(1-p)^8=120p^3(1-p)^7}.</p><p>Neither {m:p} nor {m:1-p} is 0, so divide both sides by {m:15p^2(1-p)^7}: {m:3(1-p)=8p}. So {m:3=11p} and {m:p=frac(3, 11)}.</p><p>The same working with {m:n} trials and the bars for {m:k} and {m:k+1} gives {m:p=frac(k+1, n+1)}. Here that is {m:frac(2+1, 10+1)}.</p></div>
+    </div>
+    <div class="q" data-answers="0.6826" data-mode="value">
+      <p class="qtext">Two players play games until one of them has won 3, and that player wins the match. Mia wins each game with probability 0.6, independently of the others. Find the probability that Mia wins the match, to 4 decimal places. Try to do it without listing the ways the match can end. Type the number only.</p>
+      <ol class="ladder"><li>The number of games is not fixed, so the number Mia wins is not binomial. Imagine that they always play on until 5 games are finished.</li><li>Playing on cannot change who won the match. How many of the 5 games does Mia win when she is the winner of the match?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.216">That is {m:0.6^3}, winning the first 3 games. Mia can also win the match after losing one or two games.</li>
+        <li data-if="0.3456">That is the probability of winning exactly 3 of 5 games. Winning 4 or 5 of them wins the match too.</li>
+      </ul>
+      <div class="solution"><p>Imagine that 5 games are always played. If Mia wins 3 or more of them, the other player wins at most 2, so Mia reaches 3 first. If she wins 2 or fewer, the other player wins at least 3 and reaches 3 first. So Mia wins the match exactly when she wins at least 3 of the 5 games.</p><p>The number she wins is now {m:X sim B(5, 0.6)}, and {m:P(X>=3)=1-P(X<=2)=1-0.31744=0.68256}, which is 0.6826.</p><p>The extra games are never played, but imagining them turns a match of unknown length into a binomial question.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

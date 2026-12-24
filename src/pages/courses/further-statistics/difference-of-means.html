@@ -871,6 +871,39 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="84" data-mode="value">
+      <p class="qtext">Two populations have known standard deviations {m:sigma_X=7} and {m:sigma_Y=3}. You can afford 120 observations in total. How many should come from the first population, to make {m:Var(bar(X)-bar(Y))} as small as possible? Type the number only.</p>
+      <ol class="ladder"><li>More observations should go to the population that varies more, but how many more? Write the variance with {m:n_X} as the only unknown.</li><li>Differentiate and set the result equal to 0. You can take the square root of both sides, because everything is positive.</li></ol>
+      <ul class="wrong">
+        <li data-if="60">Equal samples give a variance of 0.967. You can do better than that.</li>
+        <li data-if="101">That shares the sample in the ratio of the variances, 49 to 9. Check what the condition says after you take square roots.</li>
+      </ul>
+      <div class="solution">
+        <p>The second sample has {m:120-n_X} values, so the variance is {m:frac(49, n_X)+frac(9, 120-n_X)}.</p>
+        <p>Its derivative is {m:-frac(49, n_X^2)+frac(9, (120-n_X)^2)}. This is 0 when {m:frac(7, n_X)=frac(3, 120-n_X)}, so {m:840-7n_X=3n_X} and {m:n_X=84}.</p>
+        <p>The variance is very large if either sample is tiny, so this single turning point is the least value. It is {m:frac(49, 84)+frac(9, 36)=0.833}.</p>
+        <p>The best sizes, 84 and 36, are in the ratio of the standard deviations, 7 to 3. It can be worth taking more observations from the population that varies more, and you can decide this before the study starts.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="0.707" data-mode="value">
+      <p class="qtext">Two memory exercises are tried on large independent samples of adults. The first has a mean gain of 2.5 points and the second has a mean gain of 1.5 points, and each mean gain has a standard error of 1 point. A headline reads &ldquo;The first exercise works and the second does not, so the first is better.&rdquo; Test the difference: find the test statistic {m:z} for whether the two mean gains are equal, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Each exercise was compared with 0. The headline compares the exercises with each other, so work with the difference of the two means.</li><li>You know the two standard errors. How do you combine them to get the standard error of a difference?</li></ol>
+      <ul class="wrong">
+        <li data-if="1">That uses a standard error of 1 for the difference. Both means vary, so the difference varies more than either.</li>
+        <li data-if="0.5">That adds the two standard errors. Add their squares, then take the square root.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu_X=mu_Y} and {m:H_1}: {m:mu_X!=mu_Y}. The difference is {m:2.5-1.5=1}, and its standard error is {m:sqrt(1^2+1^2)=1.414}. So {m:z=frac(1, 1.414)=0.707}.</p>
+        <p>That is far below 1.96, so there is not enough evidence at the 5% level to suggest that the two mean gains differ.</p>
+        <p>On its own, the first exercise has {m:z=2.5}, which is significant. The second has {m:z=1.5}, which is not. So the headline has some true facts in it. But &ldquo;significant&rdquo; and &ldquo;not significant&rdquo; can be very close together, and the gap between them need not be significant itself. To compare two treatments, test the difference.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

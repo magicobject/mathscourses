@@ -5,6 +5,9 @@
 // Reusable: the ten frame and the bonds missions read `data-count` (counters on the mat) from the tool element, and the
 // two places can be named with data-mat-name and data-tray-name (the words said, for example "on this side") and
 // data-mat-title and data-tray-title (the headings shown, for example "This side").
+// data-groups="2" (2 to 4) is for missions about groups: the mat becomes that many boxes, "Group 1", "Group 2", each with an
+// Add one button that brings a counter from the tray. Tapping a counter in a group sends it back. data-count is still the
+// number of counters out of the tray.
 
 export const MIN_COUNTERS = 1;
 export const MAX_COUNTERS = 20;
@@ -36,6 +39,32 @@ export function inTrayCount(counters) {
   return counters.length - onMatCount(counters);
 }
 
+export const MAX_GROUPS = 4;
+
+/** How many group boxes: 2 to 4, else 0 (one mat, the ordinary tool). */
+export function safeGroups(groups) {
+  return Number.isInteger(groups) && groups >= 2 && groups <= MAX_GROUPS ? groups : 0;
+}
+
+/** Puts the first counter still in the tray into group `group` (1, 2 ...). `places` holds 0 (tray) or a group number each.
+ *  With an empty tray the same places come back. */
+export function addToGroup(places, group) {
+  const next = places.indexOf(0);
+  return next < 0 ? places : places.map((place, index) => (index === next ? group : place));
+}
+
+/** Sends counter `index` back to the tray. A counter already there, or a bad index, changes nothing. */
+export function backToTray(places, index) {
+  if (!places[index]) return places;
+  return places.map((place, position) => (position === index ? 0 : place));
+}
+
+/** "Group 1 has 4. 4 in the tray." Only the group that changed is named, so the line stays short for a young reader. */
+export function groupWords(places, group) {
+  const inGroup = places.filter((place) => place === group).length;
+  return `Group ${group} has ${inGroup}. ${places.filter((place) => place === 0).length} in the tray.`;
+}
+
 const part = (count, name) => `${count} ${name}`;
 
 /** What the screen reader hears after every change. It names both places, so nothing depends on colour or position. */
@@ -55,6 +84,8 @@ export function initCounters(doc) {
   const tools = [...doc.querySelectorAll('[data-manip="counters"]')];
   for (const tool of tools) {
     const total = safeTotal(Number(tool.dataset.total ?? DEFAULT_COUNTERS));
+    const groups = safeGroups(Number(tool.dataset.groups ?? 0));
+    if (groups) { initGroups(doc, tool, total, groups, tools.indexOf(tool)); continue; }
     let counters = countersWith(total, Number(tool.dataset.start ?? 0));
     const names = { mat: tool.dataset.matName, tray: tool.dataset.trayName };
     const makePlace = (kind, heading) => {
@@ -107,6 +138,72 @@ export function initCounters(doc) {
     render(false);
   }
   return tools.length;
+}
+
+/** The tool with a box for each group (data-groups). */
+function initGroups(doc, tool, total, groups, toolIndex) {
+  let places = Array.from({ length: total }, () => 0);
+  const make = (tag, className, text) => { const node = doc.createElement(tag); if (className) node.className = className; if (text !== undefined) node.textContent = text; return node; };
+  const makePlace = (kind, key, heading) => {
+    const place = make('div', `ks1-ct-place ks1-ct-${kind}`);
+    place.setAttribute('role', 'group');
+    const title = make('p', 'ks1-ct-title', heading);
+    title.id = `ks1-ct-${key}-${toolIndex}`;
+    place.setAttribute('aria-labelledby', title.id);
+    const row = make('div', 'ks1-ct-row');
+    place.append(title, row);
+    return { place, row };
+  };
+  const tray = makePlace('tray', 'tray', 'Tray');
+  const boxes = make('div', 'ks1-ct-groups');
+  const live = make('p', 'ks1-ct-count');
+  live.setAttribute('role', 'status');
+  const say = (text) => { live.textContent = ''; setTimeout(() => { live.textContent = text; }, 40); };
+  const groupBoxes = Array.from({ length: groups }, (_, at) => {
+    const box = makePlace('mat', `group${at + 1}`, `Group ${at + 1}`);
+    const add = make('button', 'ks1-switch ks1-ct-add', 'Add one');
+    add.type = 'button';
+    add.setAttribute('aria-label', `Add one to group ${at + 1}`);
+    add.addEventListener('click', () => {
+      const next = addToGroup(places, at + 1);
+      const changed = next !== places;
+      places = next;
+      render();
+      say(changed ? groupWords(places, at + 1) : `The tray is empty. ${groupWords(places, at + 1)}`);
+    });
+    box.place.append(add);
+    boxes.append(box.place);
+    return { ...box, add };
+  });
+  const dot = '<span class="ks1-ct-dot" aria-hidden="true"></span>';
+  const render = () => {
+    tray.row.textContent = '';
+    for (const box of groupBoxes) box.row.textContent = '';
+    places.forEach((place, index) => {
+      // In the tray a counter is only a picture (the Add one buttons move it); in a group it is a button that sends it back.
+      const counter = make(place ? 'button' : 'span', 'ks1-ct-counter');
+      counter.innerHTML = dot;
+      counter.dataset.onMat = String(place > 0);
+      counter.setAttribute('aria-label', place ? `${counterLabel(index, total)}. Put it back.` : counterLabel(index, total));
+      if (place) {
+        counter.type = 'button';
+        counter.addEventListener('click', () => {
+          places = backToTray(places, index);
+          render();
+          groupBoxes[place - 1].add.focus();
+          say(groupWords(places, place));
+        });
+      } else counter.setAttribute('role', 'img');
+      (place ? groupBoxes[place - 1].row : tray.row).append(counter);
+    });
+    tool.dataset.count = String(places.filter(Boolean).length);
+  };
+  const clear = make('button', 'ks1-switch ks1-ct-clear', 'Put them all back');
+  clear.type = 'button';
+  clear.addEventListener('click', () => { places = places.map(() => 0); render(); say(`${total} in the tray.`); });
+  tool.querySelector('.manip-fallback')?.setAttribute('hidden', '');
+  tool.append(tray.place, boxes, clear, live);
+  render();
 }
 
 if (typeof document !== 'undefined') initCounters(document);

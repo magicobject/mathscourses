@@ -995,6 +995,31 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="3" data-mode="value">
+      <p class="qtext">For {m:x=1}, 2, 4 and 5, the values of {m:y} are 5, 16, 56 and 85. The model is {m:y=c x^2+d x}. Taking logarithms does not turn this model into a straight line. Find something else to plot against {m:x} so that the points lie on a straight line, and use the line to find {m:c}, exactly. Type the number only.</p>
+      <ol class="ladder"><li>Both terms on the right have a factor of {m:x}. What happens if you divide the whole equation by {m:x}?</li><li>Work out {m:frac(y, x)} for each pair. Find the gradient of the line through the new points.</li></ol>
+      <ul class="wrong">
+        <li data-if="2">That is the intercept of the line, which is {m:d}. The gradient is {m:c}.</li>
+        <li data-if="5">That is the value of {m:y} when {m:x=1}, which is {m:c+d}.</li>
+      </ul>
+      <div class="solution"><p>Divide by {m:x}: {m:frac(y, x)=c x+d}. So plot {m:frac(y, x)} against {m:x}. The gradient is {m:c} and the intercept is {m:d}.</p><p>The values of {m:frac(y, x)} are 5, 8, 14 and 17. They go up by 3 for each 1 that {m:x} goes up, so the points lie on a straight line with gradient 3, and {m:c=3}.</p><p>At {m:x=1}, {m:5=3+d}, so {m:d=2}. The model is {m:y=3x^2+2x}. Check: at {m:x=5} it gives {m:75+10=85}.</p><p>Logarithms work for {m:y=a x^n} and {m:y=k b^x} because they turn multiplying into adding. They do nothing useful to a sum such as {m:c x^2+d x}, so a different change is needed.</p></div>
+    </div>
+    <div class="q" data-answers="2.25" data-mode="value">
+      <p class="qtext">A student records 10 variables for a random sample of people. He tests every possible pair of variables for correlation, each test at the 5% level. Suppose that no two of the variables are correlated in the population. How many significant results should he expect, on average? Give your answer exactly. Type the number only.</p>
+      <ol class="ladder"><li>How many different pairs can be made from 10 variables?</li><li>Each test gives a significant result with probability 0.05, even though there is nothing to find.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.5">That is 5% of 10, the number of variables. Each test uses a pair, so count the pairs.</li>
+        <li data-if="4.5">You counted every pair twice. Testing height with age is the same test as age with height.</li>
+        <li data-if="45">That is the number of tests. Find 5% of it.</li>
+      </ul>
+      <div class="solution"><p>Each of the 10 variables pairs with 9 others, and that counts every pair twice. So there are {m:frac(10*9, 2)=45} tests.</p><p>If there is no correlation in the population, each test is significant with probability 0.05. The mean number of significant results is {m:45*0.05=2.25}.</p><p>So he should expect about two &ldquo;discoveries&rdquo; when there is nothing to discover. A pair found by searching like this needs testing again on a new sample.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>
