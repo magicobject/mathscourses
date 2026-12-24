@@ -20,7 +20,7 @@ function pushSectionOf(id) {
 }
 
 test('the pages the stretch list has ideas for have a "Push it!" section', () => {
-  assert.equal(pushedIds.length, 34);
+  assert.equal(pushedIds.length, 42);
 });
 
 for (const id of pushedIds) {
