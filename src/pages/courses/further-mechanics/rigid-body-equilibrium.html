@@ -1013,6 +1013,41 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="63.4" data-mode="value">
+      <p class="qtext">A uniform ladder leans against a smooth vertical wall, with its foot on rough horizontal ground. The coefficient of friction of the ground is 0.5. You want to choose one angle between the ladder and the ground that is safe for a person of any weight, however heavy, to climb all the way to the top. Find the least such angle, in degrees. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Let the person&rsquo;s weight be {m:n} times the weight of the ladder, and put the person at the top. Take moments about the foot, and use the limit on the friction.</li><li>You get a condition on {m:tan(theta)} that contains {m:n}. What happens to it as {m:n} gets larger and larger?</li></ol>
+      <ul class="wrong">
+        <li data-if="45;45.0">That is the least angle for the ladder with nobody on it. A person at the top makes it more likely to slip.</li>
+        <li data-if="26.6">That has the tangent the wrong way up.</li>
+      </ul>
+      <div class="solution">
+        <p>Let the ladder have weight {m:m g} and length {m:L}, and let the person have weight {m:n m g}. Vertically {m:R=(1+n)m g}, and horizontally {m:F=R_w}.</p>
+        <p>Moments about the foot of the ladder: {m:R_w L sin(theta)=m g(frac(1, 2)+n)L cos(theta)}. So {m:F tan(theta)=m g(frac(1, 2)+n)}.</p>
+        <p>The ladder does not slip if {m:F<=0.5R}, that is, if {md:tan(theta)>=frac(1+2n, 1+n)=2-frac(1, 1+n)}</p>
+        <p>As {m:n} grows, the right-hand side rises towards 2 but never reaches it. So {m:tan(theta)=2} is safe for everyone, and any smaller value fails for someone heavy enough.</p>
+        <p>The angle is 63.435 degrees, which is 63.4 to 3 significant figures. In general the rule is {m:tan(theta)=frac(1, mu)}.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="33.7" data-mode="value">
+      <p class="qtext">A light rod {m:AB} of length 1.6 metres has a particle of weight 30 newtons fixed at {m:A} and a particle of weight 10 newtons fixed at {m:B}. The rod rests in a vertical plane, with its ends on the inside of a smooth hollow sphere of radius 1 metre. Find the angle between the rod and the horizontal, in degrees. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The sphere is smooth. Which point do both reactions go through?</li><li>Take moments about that point, so that neither reaction appears. Where must the resultant of the two weights act?</li></ol>
+      <ul class="wrong">
+        <li data-if="56.3">That is the angle between the rod and the vertical. Check which side of the triangle is opposite the angle you want.</li>
+      </ul>
+      <div class="solution">
+        <p>The reactions are at right angles to the sphere, so both go through its centre, {m:O}. Moments about {m:O} then contain only the two weights, so the resultant weight must act through {m:O} too.</p>
+        <p>The resultant of the weights acts at a point {m:C} of the rod with {m:30*AC=10*CB}. So {m:AC=0.4} m, which is 0.4 m from the middle of the rod.</p>
+        <p>The middle of the rod is {m:sqrt(1^2-0.8^2)=0.6} m from {m:O}, and the line from {m:O} to the middle is at right angles to the rod.</p>
+        <p>{m:C} is vertically below {m:O}. So the rod makes an angle {m:theta} with the horizontal, where {m:tan(theta)=frac(0.4, 0.6)}. This gives {m:theta=33.690} degrees, which is 33.7 to 3 significant figures, with the heavier end lower.</p>
+        <p>You never found either reaction.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

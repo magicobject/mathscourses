@@ -12,8 +12,10 @@ import { join } from 'node:path';
 import { FIGURES, bounceHeight } from '../src/book/fmech/figures/successive-collisions.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/successive-collisions.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/successive-collisions.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
-const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'successive-collisions.html'), 'utf8');
+const fullPage = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'successive-collisions.html'), 'utf8');
+const page = withoutPushIt(fullPage); // the optional "Push it!" questions are checked in fmech-push-it.test.mjs
 
 // ---- independent formulae -------------------------------------------------------------------------------------
 const G = 9.8;
@@ -460,17 +462,17 @@ test('the figures are drawn from the numbers the page states', () => {
 });
 
 test('the page carries out the scaffolding plan: numbers before letters, a "no further collision" example, a wall, both faded with a wall', () => {
-  const lesson = (n) => page.indexOf(`<h2>${n}. `);
-  assert.ok(page.indexOf('{m:frac(u(1-3e), 4)}') > lesson(5), 'letters only from lesson 5');
-  assert.ok(!page.slice(0, lesson(5)).includes('{m:e<'), 'no inequality in e before lesson 5');
-  assert.match(page, /<h3>Worked example: no further collision<\/h3>/);
+  const lesson = (n) => fullPage.indexOf(`<h2>${n}. `);
+  assert.ok(fullPage.indexOf('{m:frac(u(1-3e), 4)}') > lesson(5), 'letters only from lesson 5');
+  assert.ok(!fullPage.slice(0, lesson(5)).includes('{m:e<'), 'no inequality in e before lesson 5');
+  assert.match(fullPage, /<h3>Worked example: no further collision<\/h3>/);
   assert.equal([...page.matchAll(/<div class="worked faded">/g)].length, 7);
-  assert.match(page.slice(lesson(4), lesson(5)), /<div class="worked faded">[\s\S]*fixed smooth wall/);
-  assert.match(page, /<b>Each collision on its own\.<\/b>/);
-  assert.match(page, /&ldquo;Why it works&rdquo; \(&ldquo;Each collision on its own&rdquo;\)/);
+  assert.match(fullPage.slice(lesson(4), lesson(5)), /<div class="worked faded">[\s\S]*fixed smooth wall/);
+  assert.match(fullPage, /<b>Each collision on its own\.<\/b>/);
+  assert.match(fullPage, /&ldquo;Why it works&rdquo; \(&ldquo;Each collision on its own&rdquo;\)/);
   assert.equal([...page.matchAll(/class="key just-enough"/g)].length, 1);
-  assert.match(page, /<b>Just enough of the sum to infinity\.<\/b>[\s\S]*?href="\.\.\/a-level\/series-geometric\.html"/);
-  assert.ok(page.indexOf('class="key just-enough"') > lesson(6), 'the box is in lesson 6, the only lesson that uses it');
+  assert.match(fullPage, /<b>Just enough of the sum to infinity\.<\/b>[\s\S]*?href="\.\.\/a-level\/series-geometric\.html"/);
+  assert.ok(fullPage.indexOf('class="key just-enough"') > lesson(6), 'the box is in lesson 6, the only lesson that uses it');
 });
 
 test('the page keeps the course rules: A, B and C only, a stated positive direction, the typing sample not a key', () => {

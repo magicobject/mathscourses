@@ -529,6 +529,21 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="46" data-mode="value">
+      <p class="qtext">Find the smallest positive whole number {m:n} for which {m:2^n} begins with the digit 7. (A calculator is not needed.)</p>
+      <ol class="ladder"><li>{m:2^10=1024}, so adding 10 to {m:n} multiplies by a little more than 1000. The first digits grow by 2.4% each time.</li><li>Which of 2, 4, 8, 16, 32, 64, 128, 256 and 512 is the closest below a number that begins with 7? How many growths of 2.4% does it need?</li></ol>
+      <ul class="wrong">
+        <li data-if="36">{m:2^36} is about 68.7 thousand million, so it begins with 6. One more step of 10 is needed.</li>
+        <li data-if="56">{m:2^56} does begin with 7, but it is not the first.</li>
+      </ul>
+      <div class="solution"><p>Write {m:n=10k+r}, where {m:r} is from 0 to 9. The first digits of {m:2^n} are those of {m:2^r} multiplied by {m:1.024^k}. The value 64 needs a factor of {m:frac(70, 64)}, about 1.094. Now {m:1.024^3} is about 1.074, too small, and {m:1.024^4} is about 1.0995, enough: 64 becomes about 70.4. So {m:n=46} works. For every smaller {m:n} the factor is at most 1.0995. After 64, the value closest below a 7 is 512, which needs a factor of about 1.37. So none of the others gets there first, and the answer is 46.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

@@ -9,8 +9,10 @@ import { join } from 'node:path';
 import { FIGURES } from '../src/book/fmech/figures/dimensional-analysis.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/dimensional-analysis.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/dimensional-analysis.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
-const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'dimensional-analysis.html'), 'utf8');
+const fullPage = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'dimensional-analysis.html'), 'utf8');
+const page = withoutPushIt(fullPage); // the optional "Push it!" questions are checked in fmech-push-it.test.mjs
 
 // ---- dimensions as [M, L, T] powers ----------------------------------------------------------------------------
 const dim = (M, L, T) => [M, L, T];
@@ -172,16 +174,16 @@ test('the revised questions: the printed dimensions are the recomputed ones', ()
 });
 
 test('g is declared before it is used, its value is never printed, and the page uses no stray letters from earlier drafts', () => {
-  const letters = /<b>The letters on this page\.<\/b>[\s\S]*?<\/p>/.exec(page)[0];
+  const letters = /<b>The letters on this page\.<\/b>[\s\S]*?<\/p>/.exec(fullPage)[0];
   assert.match(letters, /\{m:g\} is the acceleration due to gravity, so \{m:\[g\]="L" "T"\^\(-2\)\}; this page never needs its value/);
-  assert.ok(page.indexOf('{m:g}') >= page.indexOf('The letters on this page'));
-  assert.doesNotMatch(page, /<i>g<\/i>/, 'g is written as {m:g}');
-  assert.doesNotMatch(page, /9\.8/);
+  assert.ok(fullPage.indexOf('{m:g}') >= fullPage.indexOf('The letters on this page'));
+  assert.doesNotMatch(fullPage, /<i>g<\/i>/, 'g is written as {m:g}');
+  assert.doesNotMatch(fullPage, /9\.8/);
   assert.match(letters, /Pressure is always written out in words/, 'pressure is never a letter, so it is never confused with the power P');
-  assert.doesNotMatch(page, /\{m:p[ ^=}]|\{m:\[p\]/, 'no lower-case p for a pressure');
-  assert.doesNotMatch(page, /f\(theta\)/, 'the function of the angle is not called f, the frequency letter');
-  assert.doesNotMatch(page, /\{m:m=\}|with \{m:m=/, 'm (a mass) is never used as an unknown power');
-  assert.doesNotMatch(/<b>How to type a power\.<\/b>[\s\S]*?<\/p>/.exec(page)[0], /0\.5|1\/2/, 'the typing sample is not a key');
+  assert.doesNotMatch(fullPage, /\{m:p[ ^=}]|\{m:\[p\]/, 'no lower-case p for a pressure');
+  assert.doesNotMatch(fullPage, /f\(theta\)/, 'the function of the angle is not called f, the frequency letter');
+  assert.doesNotMatch(fullPage, /\{m:m=\}|with \{m:m=/, 'm (a mass) is never used as an unknown power');
+  assert.doesNotMatch(/<b>How to type a power\.<\/b>[\s\S]*?<\/p>/.exec(fullPage)[0], /0\.5|1\/2/, 'the typing sample is not a key');
 });
 
 test('the exam powers are the ones the solutions print', () => {

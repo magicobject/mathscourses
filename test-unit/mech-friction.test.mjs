@@ -15,9 +15,11 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { FIGURES } from '../src/book/mech/figures/friction.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
 const PAGE = join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'a-level-mechanics', 'friction.html');
-const SOURCE = readFileSync(PAGE, 'utf8');
+const FULL_SOURCE = readFileSync(PAGE, 'utf8');
+const SOURCE = withoutPushIt(FULL_SOURCE); // the optional "Push it!" questions are checked in mech-push-it.test.mjs
 const G = 9.8;
 
 // ---------- this file's own mechanics ----------

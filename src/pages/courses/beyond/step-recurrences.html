@@ -563,6 +563,31 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">{m:u_(n+2)=frac(5, 2)u_(n+1)-u_n} and {m:u_1=8}. For most values of {m:u_2} the size of the terms grows without limit. For exactly one value of {m:u_2} the terms approach 0. Find that value.</p>
+      <ol class="ladder"><li>Solve the auxiliary equation {m:r^2=frac(5, 2)r-1}. Which root makes the terms grow?</li><li>{m:u_n=A*2^n+B(frac(1, 2))^n}. What must {m:A} be?</li></ol>
+      <ul class="wrong">
+        <li data-if="16">That makes {m:u_n=8*2^(n-1)}, which uses the root that grows.</li>
+        <li data-if="20">That is {m:frac(5, 2)*8}. The rule needs two terms before it can start.</li>
+      </ul>
+      <div class="solution"><p>{m:2r^2-5r+2=0}, so {m:(2r-1)(r-2)=0} and {m:r=2} or {m:r=frac(1, 2)}. So {m:u_n=A*2^n+B(frac(1, 2))^n}. If {m:A} is not 0, the first part grows without limit and the second does not stop it. So {m:A=0}, each term is half of the one before, and {m:u_2=4}. The sequence is 8, 4, 2, 1. Any other start, however close to 4, runs away in the end.</p></div>
+    </div>
+    <div class="q" data-answers="32" data-mode="value">
+      <p class="qtext">{m:u_1=frac(5, 2)} and {m:u_(n+1)=u_n^2-2}. Then {m:u_6=2^k+frac(1, 2^k)} for a whole number {m:k}. Find {m:k}.</p>
+      <ol class="ladder"><li>{m:frac(5, 2)=2+frac(1, 2)}. Square {m:t+frac(1, t)} and take away 2. What is left?</li><li>Each step replaces {m:t} by {m:t^2}. How many steps from {m:u_1} to {m:u_6}?</li></ol>
+      <ul class="wrong">
+        <li data-if="6">The index does not go up by 1 each time: squaring {m:2^k} doubles {m:k}.</li>
+        <li data-if="10">The index doubles at each step: 1, 2, 4. It does not go up by 2 each time.</li>
+        <li data-if="64">That is one step too many: from {m:u_1} to {m:u_6} there are 5 steps.</li>
+      </ul>
+      <div class="solution"><p>{m:(t+frac(1, t))^2-2=t^2+frac(1, t^2)}, so the rule turns {m:t+frac(1, t)} into the same expression with {m:t^2}. Start with {m:t=2}: {m:u_1=2+frac(1, 2)}, {m:u_2=2^2+frac(1, 2^2)}, {m:u_3=2^4+frac(1, 2^4)}. The index doubles at every step, and there are 5 steps to {m:u_6}, so {m:k=2^5=32}. The rule is not linear, so the methods of this page do not apply directly. The right way to write the first term does all the work.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

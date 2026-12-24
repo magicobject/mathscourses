@@ -11,7 +11,10 @@ const COURSES = [
   { id: 'gcse', dir: new URL('../src/pages/courses/gcse/', import.meta.url), file: (name) => `${name}.html`, idOf: (entry) => entry.replace(/[.]html$/, '') },
   { id: 'a-level-statistics', dir: new URL('../src/pages/courses/a-level-statistics/', import.meta.url), file: (name) => `${name}.html`, idOf: (entry) => entry.replace(/[.]html$/, '') },
   { id: 'further-statistics', dir: new URL('../src/pages/courses/further-statistics/', import.meta.url), file: (name) => `${name}.html`, idOf: (entry) => entry.replace(/[.]html$/, '') },
+  { id: 'beyond', dir: new URL('../src/pages/courses/beyond/', import.meta.url), file: (name) => `${name}.html`, idOf: (entry) => entry.replace(/[.]html$/, '') },
   { id: 'further-pure', dir: new URL('../src/pages/courses/further-pure/', import.meta.url), file: (name) => `${name}.html`, idOf: (entry) => entry.replace(/[.]html$/, '') },
+  { id: 'a-level-mechanics', dir: new URL('../src/pages/courses/a-level-mechanics/', import.meta.url), file: (name) => `${name}.html`, idOf: (entry) => entry.replace(/[.]html$/, '') },
+  { id: 'further-mechanics', dir: new URL('../src/pages/courses/further-mechanics/', import.meta.url), file: (name) => `${name}.html`, idOf: (entry) => entry.replace(/[.]html$/, '') },
 ];
 
 for (const course of COURSES) {

@@ -10,8 +10,10 @@ import { FIGURES } from '../src/book/fmech/figures/centre-of-mass-laminas.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/centre-of-mass-laminas.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/centre-of-mass-laminas.mjs';
 import { STANDARD_RESULTS } from '../src/book/fmech/standard-results.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
-const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'centre-of-mass-laminas.html'), 'utf8');
+const fullPage = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'centre-of-mass-laminas.html'), 'utf8');
+const page = withoutPushIt(fullPage); // the optional "Push it!" questions are checked in fmech-push-it.test.mjs
 
 // ---- independent formulae -------------------------------------------------------------------------------------
 /** Each piece is [weight, x, y]: weight is area, length or mass, negative for a piece cut out. */
@@ -366,10 +368,10 @@ test('the review fixes of batch 5 are pinned: the sector multiple choice, the fo
   assert.match(sectorQuestion.block, /\{m:frac\(pi, 2\)\}<\/li>/, 'the whole angle is a distractor');
   assert.match(sectorQuestion.block, />45<\/li>/, 'degrees are a distractor');
   assert.equal(exactText(Math.PI / 4), exactText((Math.PI / 2) / 2));
-  assert.match(page, /moved to the left, from the unfolded value 6 to 5\.25/);
+  assert.match(fullPage, /moved to the left, from the unfolded value 6 to 5\.25/);
   assert.equal(centreX([[54, 4.5], [18, 7.5]]), 5.25);
-  assert.match(page, /\{fig:centre-of-mass-laminas-triangle\}[\s\S]{0,200}with its three medians dashed/);
-  assert.match(page, /\{m:k\} is a number that two areas or masses are compared by/);
-  assert.match(page, /The lamina that is left is symmetrical about the x-axis and has a mass of 8 kg\./);
-  assert.match(page, /adds the hole&rsquo;s area and moment|adds the hole's area and moment/);
+  assert.match(fullPage, /\{fig:centre-of-mass-laminas-triangle\}[\s\S]{0,200}with its three medians dashed/);
+  assert.match(fullPage, /\{m:k\} is a number that two areas or masses are compared by/);
+  assert.match(fullPage, /The lamina that is left is symmetrical about the x-axis and has a mass of 8 kg\./);
+  assert.match(fullPage, /adds the hole&rsquo;s area and moment|adds the hole's area and moment/);
 });

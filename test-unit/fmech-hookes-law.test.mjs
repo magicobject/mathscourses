@@ -8,8 +8,10 @@ import { join } from 'node:path';
 import { FIGURES } from '../src/book/fmech/figures/hookes-law.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/hookes-law.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/hookes-law.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
-const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'hookes-law.html'), 'utf8');
+const fullPage = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'hookes-law.html'), 'utf8');
+const page = withoutPushIt(fullPage); // the optional "Push it!" questions are checked in fmech-push-it.test.mjs
 
 // ---- independent formulae -------------------------------------------------------------------------------------
 const G = 9.8;
@@ -275,11 +277,11 @@ test('the lesson on slopes and the exam questions on slopes are marked for board
 });
 
 test('the page uses the letters it defines: lambda and k, never e for the extension, and a string is never given a thrust', () => {
-  assert.doesNotMatch(page, /\{m:e\b/);
-  assert.match(page, /The letters on this page/);
-  assert.match(page, /\{m:lambda\} is the modulus of elasticity/);
-  assert.match(page, /\{m:k\} is the stiffness/);
+  assert.doesNotMatch(fullPage, /\{m:e\b/);
+  assert.match(fullPage, /The letters on this page/);
+  assert.match(fullPage, /\{m:lambda\} is the modulus of elasticity/);
+  assert.match(fullPage, /\{m:k\} is the stiffness/);
   // every subscripted letter and the distance letter the lessons use is defined with the letters
-  const letters = /<b>The letters on this page\.<\/b>([\s\S]*?)<\/p>/.exec(page)[1];
+  const letters = /<b>The letters on this page\.<\/b>([\s\S]*?)<\/p>/.exec(fullPage)[1];
   for (const letter of ['x_1', 'x_2', 'k_1', 'k_2', 'l_1', 'l_2', 'T_1', 'T_2', 'd']) assert.ok(letters.includes(`{m:${letter}}`), `${letter} is defined in the letters paragraph`);
 });

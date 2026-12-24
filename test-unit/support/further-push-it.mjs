@@ -9,7 +9,7 @@
 // (courseFolder) to pushItPages and pushItSection. Their topic tests keep reading the whole page, so that their house
 // rules cover the stretch questions too, and leave those questions out of their tables with isInPushIt.
 import { readFileSync, readdirSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 
 const PAGES = join(import.meta.dirname, '..', '..', 'src', 'pages', 'courses', 'further-pure');
 const HEADING = '<h2>Push it!</h2>';
@@ -47,14 +47,16 @@ export const decodeEntities = (text) => text.replace(/&#(\d+);/g, (_, n) => Stri
 export const plainText = (html) => decodeEntities(html.replace(/\{m:([^}]*)\}/g, (_, maths) => maths.replace(/</g, '&lt;')).replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
 
 /** The folder of a course's page sources (src/pages/courses/<course>). */
-export const courseFolder = (course) => join(import.meta.dirname, '..', '..', 'src', 'pages', 'courses', course);
+export const courseFolder = (course) => resolve(import.meta.dirname, '..', '..', 'src', 'pages', 'courses', course);
 
 /** The ids of the pages in a folder that have a "Push it!" section (the Further Pure pages when no folder is given). */
-export const pushItPages = (folder = PAGES) => readdirSync(folder).filter((name) => name.endsWith('.html')).map((name) => name.replace(/[.]html$/, '')).filter((id) => readFileSync(join(folder, `${id}.html`), 'utf8').includes(HEADING));
+export const pushItPages = (folder = PAGES) => readdirSync(courseFolder(folder)).filter((name) => name.endsWith('.html')).map((name) => name.replace(/[.]html$/, '')).filter((id) => readFileSync(join(courseFolder(folder), `${id}.html`), 'utf8').includes(HEADING));
 
 /** The section's source, and its questions in page order (a Further Pure page when no folder is given). */
-export function pushItSection(id, folder = PAGES) {
-  const source = readFileSync(join(folder, `${id}.html`), 'utf8');
+export const pushItSection = (id, folder = PAGES) => pushItSectionOf(readFileSync(join(courseFolder(folder), `${id}.html`), 'utf8'), id);
+
+/** The same, from a page's source: for a book that builds its pages from elsewhere (support/beyond-push-it.mjs). */
+export function pushItSectionOf(source, id) {
   const span = pushItSpan(source);
   if (!span) throw new Error(`${id} has no "Push it!" section`);
   const section = source.slice(span.start, span.end);

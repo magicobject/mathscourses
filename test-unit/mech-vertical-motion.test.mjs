@@ -17,9 +17,11 @@ import { FIGURES } from '../src/book/mech/figures/vertical-motion.mjs';
 import { TOPIC_EXTRAS } from '../src/book/mech/topics/vertical-motion.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/mech/glossary/vertical-motion.mjs';
 import { STRANDS } from '../src/book/mech/topics.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
 const PAGE = join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'a-level-mechanics', 'vertical-motion.html');
-const SOURCE = readFileSync(PAGE, 'utf8');
+const FULL_SOURCE = readFileSync(PAGE, 'utf8');
+const SOURCE = withoutPushIt(FULL_SOURCE); // the optional "Push it!" questions are checked in mech-push-it.test.mjs
 
 // ---------- this file's own solvers: motion under gravity, g = 9.8 unless a case says otherwise ----------
 const G = 9.8;
@@ -256,7 +258,7 @@ test('units are in full: no m/s or km/h, seconds are never "s" after a number, a
 });
 
 test('g is taken as 9.8 and g = 10 only where a question says so; no question or key leans on another value', () => {
-  assert.ok(/\{m:g=9\.8\}/.test(SOURCE), 'the page says to take g = 9.8');
+  assert.ok(/\{m:g=9\.8\}/.test(FULL_SOURCE), 'the page says to take g = 9.8');
   for (const question of QUESTIONS) {
     const asksForTen = /g=10/.test(question.text);
     if (/-?10\b/.test(question.keys[0] ?? '') && !asksForTen) continue;
@@ -266,7 +268,7 @@ test('g is taken as 9.8 and g = 10 only where a question says so; no question or
 
 test('the kinds of question the topic needs are all there: falling, thrown up, landing below, g changed, two objects, g as a letter', () => {
   for (const phrase of ['dropped', 'thrown straight up', 'above the ground', 'g=10', 'two objects', 'frac(2u, g)', 'frac(u^2, 2g)', 'weight']) {
-    assert.ok(SOURCE.replaceAll(' ', '').toLowerCase().includes(phrase.replaceAll(' ', '').toLowerCase()), 'the page covers: ' + phrase);
+    assert.ok(FULL_SOURCE.replaceAll(' ', '').toLowerCase().includes(phrase.replaceAll(' ', '').toLowerCase()), 'the page covers: ' + phrase);
   }
 });
 
@@ -276,10 +278,10 @@ test('the highest point is explained: zero velocity, acceleration still -9.8, in
 });
 
 test('the page has a Modelling assumptions section, a Flip it section, and the notation lesson says what each letter means once', () => {
-  assert.match(SOURCE, /<h2>Modelling assumptions<\/h2>/);
-  assert.match(SOURCE, /<h2>Flip it:/);
-  assert.match(SOURCE, /<main class="book strand-me-motion"[^>]*data-topic="vertical-motion"/);
-  for (const letter of ['s', 'u', 'v', 'a', 't']) assert.ok(SOURCE.includes('<b>' + letter + '</b>') || SOURCE.includes('{m:' + letter + '}'), letter + ' is introduced');
+  assert.match(FULL_SOURCE, /<h2>Modelling assumptions<\/h2>/);
+  assert.match(FULL_SOURCE, /<h2>Flip it:/);
+  assert.match(FULL_SOURCE, /<main class="book strand-me-motion"[^>]*data-topic="vertical-motion"/);
+  for (const letter of ['s', 'u', 'v', 'a', 't']) assert.ok(FULL_SOURCE.includes('<b>' + letter + '</b>') || FULL_SOURCE.includes('{m:' + letter + '}'), letter + ' is introduced');
 });
 
 // ---------- figures, search words, glossary ----------

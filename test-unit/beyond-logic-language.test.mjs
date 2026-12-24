@@ -12,8 +12,11 @@ import {
   readBeyondPage, parseQuestions, checkCases, checkEveryQuestion, checkExamStyle, checkLogicPageParts,
   range, implies, isPrime, isEven, isMultipleOf, ROWS2, sameInEveryRow, REAL_GRID,
 } from './support/beyond-logic-checks.mjs';
+import { withoutPushIt } from './support/beyond-push-it.mjs';
 
-const SOURCE = readBeyondPage('logic-language');
+// The optional "Push it!" section is checked in beyond-push-it.test.mjs; the house rules below still read the whole page.
+const WHOLE_PAGE = readBeyondPage('logic-language');
+const SOURCE = withoutPushIt(WHOLE_PAGE);
 const WHOLE = range(1, 2000);
 /** The counterexamples to "for every n in the list, if P(n) then Q(n)". */
 const counterexamples = (list, p, q) => list.filter((n) => p(n) && !q(n));
@@ -193,7 +196,7 @@ test('the exam-style questions are lettered multiple choice with at least five o
 });
 
 test('the page has the parts a logic page needs, no banned word and no arrow', () => {
-  checkLogicPageParts(SOURCE, { id: 'logic-language', nextId: 'logic-necessary-sufficient', nextTitle: 'Necessary and sufficient', numberedSections: 4 });
+  checkLogicPageParts(WHOLE_PAGE, { id: 'logic-language', nextId: 'logic-necessary-sufficient', nextTitle: 'Necessary and sufficient', numberedSections: 4 });
   assert.match(SOURCE, /Optional: check it by cases/, 'the truth table is an optional aside');
   assert.doesNotMatch(SOURCE, /For how many values/, 'counting true cases is not taught');
 });

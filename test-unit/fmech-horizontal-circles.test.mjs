@@ -8,8 +8,10 @@ import { join } from 'node:path';
 import { FIGURES } from '../src/book/fmech/figures/horizontal-circles.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/horizontal-circles.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/horizontal-circles.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
-const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'horizontal-circles.html'), 'utf8');
+const fullPage = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'horizontal-circles.html'), 'utf8');
+const page = withoutPushIt(fullPage); // the optional "Push it!" questions are checked in fmech-push-it.test.mjs
 
 // ---- independent formulae -------------------------------------------------------------------------------------
 const G = 9.8;
@@ -275,16 +277,16 @@ test('the ring figure draws its acceleration under the horizontal string, not al
 });
 
 test('the letters paragraph defines a and l (a string or a bowl radius), the bowl uses l, and the friction box has its own title', () => {
-  const letters = /<b>The letters on this page\.<\/b>([\s\S]*?)<\/p>/.exec(page)[1];
+  const letters = /<b>The letters on this page\.<\/b>([\s\S]*?)<\/p>/.exec(fullPage)[1];
   assert.match(letters, /\{m:a\} is the acceleration towards the centre, shown as a dotted arrow/);
   assert.match(letters, /\{m:l\} is the length of a string, or the radius of a bowl/);
-  assert.match(page, /bowl of radius \{m:l\}[^<]*string of length \{m:l\}[^<]*\{m:R=m l omega\^2\}/);
-  assert.doesNotMatch(page, /\{m:P\}/, 'P is a power, never a force, on this page');
-  assert.match(page, /<b>Just enough of limiting friction\.<\/b>/);
-  assert.doesNotMatch(page, /inclined-planes/);
+  assert.match(fullPage, /bowl of radius \{m:l\}[^<]*string of length \{m:l\}[^<]*\{m:R=m l omega\^2\}/);
+  assert.doesNotMatch(fullPage, /\{m:P\}/, 'P is a power, never a force, on this page');
+  assert.match(fullPage, /<b>Just enough of limiting friction\.<\/b>/);
+  assert.doesNotMatch(fullPage, /inclined-planes/);
 });
 
 test('the period is never written as T, and no outward force is named', () => {
-  assert.doesNotMatch(page, /\{m:T\s*=\s*frac\(2 pi/);
-  assert.doesNotMatch(page, /centrifugal/i);
+  assert.doesNotMatch(fullPage, /\{m:T\s*=\s*frac\(2 pi/);
+  assert.doesNotMatch(fullPage, /centrifugal/i);
 });

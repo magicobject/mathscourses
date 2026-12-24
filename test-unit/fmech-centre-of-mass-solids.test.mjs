@@ -10,8 +10,10 @@ import { join } from 'node:path';
 import { FIGURES, CYLINDER_CONE_G, SCOOPED_G } from '../src/book/fmech/figures/centre-of-mass-solids.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/centre-of-mass-solids.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/centre-of-mass-solids.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
-const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'centre-of-mass-solids.html'), 'utf8');
+const fullPage = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'centre-of-mass-solids.html'), 'utf8');
+const page = withoutPushIt(fullPage); // the optional "Push it!" questions are checked in fmech-push-it.test.mjs
 
 // ---- independent numerical integration ---------------------------------------------------------------------------
 const SIMPSON_STEPS = 20000;
@@ -341,10 +343,10 @@ test('the "type it like" sample in the accuracy notes is not a key', () => {
 });
 
 test('the page keeps the course letters: no P or Q particles, no "book", no "centrifugal"', () => {
-  const text = page.replace(/<[^>]+>/g, ' ');
+  const text = fullPage.replace(/<[^>]+>/g, ' ');
   assert.doesNotMatch(text, /\bbook\b/i);
   assert.doesNotMatch(text, /centrifugal/i);
-  assert.doesNotMatch(page, /\{m:[PQ]\}/);
-  const letters = /<p><b>The letters on this page\.<\/b>([\s\S]*?)<\/p>/.exec(page)[1];
+  assert.doesNotMatch(fullPage, /\{m:[PQ]\}/);
+  const letters = /<p><b>The letters on this page\.<\/b>([\s\S]*?)<\/p>/.exec(fullPage)[1];
   for (const letter of ['{m:O}', '{m:G}', '{m:bar(x)}', '{m:y}', '{m:delta x}', '{m:C}', '{m:V}', '{m:M}', '{m:rho}', '{m:h}', '{m:r}', '{m:H}', '{m:a}', '{m:A}', '{m:B}', '{m:k}']) assert.ok(letters.includes(letter), `${letter} is defined`);
 });

@@ -9,8 +9,10 @@ import { join } from 'node:path';
 import { FIGURES } from '../src/book/fmech/figures/conservation-of-energy.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/conservation-of-energy.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/conservation-of-energy.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
-const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'conservation-of-energy.html'), 'utf8');
+const fullPage = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'conservation-of-energy.html'), 'utf8');
+const page = withoutPushIt(fullPage); // the optional "Push it!" questions are checked in fmech-push-it.test.mjs
 
 // ---- independent formulae -------------------------------------------------------------------------------------
 const G = 9.8;
@@ -341,9 +343,9 @@ test('the warm-up has three typed questions outside its recap', () => {
 });
 
 test('R is the normal reaction and D the resistance: the letter R never stands for a resistance', () => {
-  assert.match(page, /\{m:R\} is the normal reaction, \{m:F\} is a friction force and \{m:D\} is a constant resistance to the motion/);
-  for (const text of ['{m:D*90=10720}', '{m:D=frac(856, 25)=34.24}', '{m:D=frac(297700, 120)=2481}', '{m:D*120}']) assert.ok(page.includes(text), text);
-  assert.doesNotMatch(page, /\{m:R\*\d|\{m:R=frac\(\d+, \d+\)=\d/);
+  assert.match(fullPage, /\{m:R\} is the normal reaction, \{m:F\} is a friction force and \{m:D\} is a constant resistance to the motion/);
+  for (const text of ['{m:D*90=10720}', '{m:D=frac(856, 25)=34.24}', '{m:D=frac(297700, 120)=2481}', '{m:D*120}']) assert.ok(fullPage.includes(text), text);
+  assert.doesNotMatch(fullPage, /\{m:R\*\d|\{m:R=frac\(\d+, \d+\)=\d/);
 });
 
 test('the particles are called A and B, never P and Q', () => {

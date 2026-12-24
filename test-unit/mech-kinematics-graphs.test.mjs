@@ -16,9 +16,11 @@ import { matches } from '../public/js/book-answer.mjs';
 import { FIGURES } from '../src/book/mech/figures/kinematics-graphs.mjs';
 import { assertAccuracyConvention } from './support/mech-accuracy-line.mjs';
 import { expandedMechPageSource } from './support/mech-page-source.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
 const PAGE = join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'a-level-mechanics', 'kinematics-graphs.html');
-const SOURCE = await expandedMechPageSource('kinematics-graphs'); // the page with its {page-facts} block written out, as the build does
+const FULL_SOURCE = await expandedMechPageSource('kinematics-graphs'); // the page with its {page-facts} block written out, as the build does
+const SOURCE = withoutPushIt(FULL_SOURCE); // the optional "Push it!" questions are checked in mech-push-it.test.mjs
 
 // ---------- this file's own working ----------
 
@@ -297,7 +299,7 @@ test('every figure is drawn from its data (the same call twice gives the same by
 });
 
 test('the page keeps the book\'s rules for its own words: no "just", no outside link, no "top and bottom", no maths shorthand in an attribute', () => {
-  const visible = SOURCE.replace(/<!--[\s\S]*?-->/g, '');
+  const visible = FULL_SOURCE.replace(/<!--[\s\S]*?-->/g, '');
   const none = (pattern) => assert.equal(visible.match(pattern)?.[0], undefined);
   none(/\b(?:just|simply|obviously|easy|easily|clearly)\b/i);
   none(/href="https?:/);

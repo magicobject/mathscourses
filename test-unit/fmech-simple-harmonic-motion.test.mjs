@@ -11,8 +11,10 @@ import { join } from 'node:path';
 import { FIGURES, SINE_START, COSINE_START, SPEED_AT, lowerAngle } from '../src/book/fmech/figures/simple-harmonic-motion.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/simple-harmonic-motion.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/simple-harmonic-motion.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
-const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'simple-harmonic-motion.html'), 'utf8');
+const fullPage = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'simple-harmonic-motion.html'), 'utf8');
+const page = withoutPushIt(fullPage); // the optional "Push it!" questions are checked in fmech-push-it.test.mjs
 
 const exactText = (value) => String(Number(value.toFixed(9)));
 /** a key to 3 significant figures, keeping its zeros (0.800, 1.00) */
@@ -268,10 +270,10 @@ test('the scaffolding plan is carried out in order', () => {
 
 test('the page facts: boards, no g, the amplitude letter, and the typing sample is not a key', () => {
   assert.equal(TOPIC_EXTRAS.facts.usesGravity, false);
-  assert.doesNotMatch(page, /9\.8/);
+  assert.doesNotMatch(fullPage, /9\.8/);
   assert.doesNotMatch(TOPIC_EXTRAS.facts.examBoards, /AQA|OCR A\b/);
   assert.match(TOPIC_EXTRAS.facts.examBoards, /OCR MEI writes A/);
-  assert.equal((page.match(/OCR MEI writes it \{m:A\}/g) ?? []).length, 1, 'MEI\'s A is mentioned once on the page');
+  assert.equal((fullPage.match(/OCR MEI writes it \{m:A\}/g) ?? []).length, 1, 'MEI\'s A is mentioned once on the page');
   const samples = TOPIC_EXTRAS.facts.accuracyNotes.match(/\d+\.\d+/g) ?? [];
   for (const sample of samples) assert.ok(!typed.some((q) => q.keys.includes(sample)), `${sample} is a key`);
 });
@@ -282,9 +284,9 @@ test('letters keep their course meanings: no P, D, R, F, I or T as a quantity, a
     assert.doesNotMatch(expression.replace(/frac\(d|d\^2|\bd[xtvy]\b|\bdx\b/g, ' '), /(?<![A-Za-z_])[PDRFIT](?![A-Za-z])/, expression);
     assert.doesNotMatch(expression, /(?:^|[^A-Za-z_])a\s*=/, `a is the amplitude: ${expression}`);
   }
-  assert.doesNotMatch(page, /\{m:[pq]\b/, 'no p or q');
-  assert.doesNotMatch(page, /\b(just|simply|easy|easily|obviously|clearly|centrifugal)\b/i);
-  assert.doesNotMatch(page.replace(/<[^>]*>/g, ' '), /\bbook\b/i);
+  assert.doesNotMatch(fullPage, /\{m:[pq]\b/, 'no p or q');
+  assert.doesNotMatch(fullPage, /\b(just|simply|easy|easily|obviously|clearly|centrifugal)\b/i);
+  assert.doesNotMatch(fullPage.replace(/<[^>]*>/g, ' '), /\bbook\b/i);
 });
 
 test('the university paragraph is 40 to 80 words, names no institution and has no link; the Further Pure links are there', () => {

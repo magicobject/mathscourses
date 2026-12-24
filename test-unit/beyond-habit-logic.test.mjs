@@ -13,8 +13,11 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { checkNoArrows } from './support/beyond-logic-checks.mjs';
+import { withoutPushIt } from './support/beyond-push-it.mjs';
 
-const SOURCE = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'beyond', 'habit-logic.html'), 'utf8');
+// The optional "Push it!" section is checked in beyond-push-it.test.mjs; the house rules below still read the whole page.
+const WHOLE_PAGE = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'beyond', 'habit-logic.html'), 'utf8');
+const SOURCE = withoutPushIt(WHOLE_PAGE);
 const plain = (html) => html.replace(/<[^>]+>/g, ' ').replace(/\{md?:[^{}]*\}/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').trim();
 const questions = SOURCE.split(/(?=<div class="q[" ])/).slice(1).map((block) => {
   const opening = block.slice(0, block.indexOf('>') + 1);
@@ -196,11 +199,11 @@ test('the page has the parts a topic needs and no banned word', () => {
   assert.match(SOURCE, /\{unlocks\}/);
   const lessons = [...SOURCE.matchAll(/<h2>(\d+)\. ([^<]+)<\/h2>/g)].map((m) => Number(m[1]));
   assert.deepEqual(lessons, [1, 2, 3]);
-  assert.equal(/\b(just|simply|easy|easily|obviously|clearly)\b/i.test(plain(SOURCE)), false, 'a banned word');
-  assert.equal(/https?:\/\//.test(SOURCE), false, 'no external link');
+  assert.equal(/\b(just|simply|easy|easily|obviously|clearly)\b/i.test(plain(WHOLE_PAGE)), false, 'a banned word');
+  assert.equal(/https?:\/\//.test(WHOLE_PAGE), false, 'no external link');
   assert.doesNotMatch(SOURCE, /how many whole numbers \{m:n\} from 1 to \d+ (is|make)[^?]*true/i, 'counting where a statement is true is not taught here');
   assert.match(SOURCE, /href="logic-language.html"/, 'points on to the logic pages');
-  checkNoArrows(SOURCE);
+  checkNoArrows(WHOLE_PAGE);
 });
 
 test('the trimmed page no longer teaches negating and/or, and keeps the reviewed wordings', () => {

@@ -9,8 +9,10 @@ import { join } from 'node:path';
 import { FIGURES, bodyOnSlope, RUNNING_BLOCK, SLOPE_STAGES } from '../src/book/fmech/figures/toppling-sliding.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/toppling-sliding.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/toppling-sliding.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
-const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'toppling-sliding.html'), 'utf8');
+const fullPage = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'toppling-sliding.html'), 'utf8');
+const page = withoutPushIt(fullPage); // the optional "Push it!" questions are checked in fmech-push-it.test.mjs
 
 // ---- independent formulae -------------------------------------------------------------------------------------
 const toDegrees = (radians) => (radians * 180) / Math.PI;

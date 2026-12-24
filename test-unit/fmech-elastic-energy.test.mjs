@@ -8,8 +8,10 @@ import { join } from 'node:path';
 import { FIGURES } from '../src/book/fmech/figures/elastic-energy.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/elastic-energy.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/elastic-energy.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
-const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'elastic-energy.html'), 'utf8');
+const fullPage = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'elastic-energy.html'), 'utf8');
+const page = withoutPushIt(fullPage); // the optional "Push it!" questions are checked in fmech-push-it.test.mjs
 
 // ---- independent formulae -------------------------------------------------------------------------------------
 const G = 9.8;
@@ -242,16 +244,16 @@ test('the page facts name every need and the glossary defines the term the page 
   assert.deepEqual(Object.keys(TOPIC_EXTRAS.facts.buildsOn).sort(), ['al:definite-integrals', 'al:quadratics', 'conservation-of-energy', 'hookes-law']);
   assert.deepEqual(GLOSSARY_ENTRIES.map((entry) => entry.id), ['elastic-potential-energy']);
   assert.deepEqual(TOPIC_EXTRAS.words, ['elastic-potential-energy']);
-  assert.match(page, /\{term:elastic-potential-energy\|/);
+  assert.match(fullPage, /\{term:elastic-potential-energy\|/);
 });
 
 test('the page defines its letters, measures x from the natural length, and says where every zero level is', () => {
-  const letters = /<b>The letters on this page\.<\/b>([\s\S]*?)<\/p>/.exec(page)[1];
+  const letters = /<b>The letters on this page\.<\/b>([\s\S]*?)<\/p>/.exec(fullPage)[1];
   for (const letter of ['T', 'l', 'x', 'lambda', 'k', 'm', 'g', 'u', 'v', 'h', 'R', 'F', 'mu', 'd', 'theta']) assert.ok(letters.includes(`{m:${letter}}`), `${letter} is defined`);
   assert.match(letters, /always measured from the natural length/);
-  assert.doesNotMatch(page, /\{m:e\b/);
+  assert.doesNotMatch(fullPage, /\{m:e\b/);
   // every vertical worked example names its zero level
-  for (const block of page.match(/<div class="worked(?: faded)?">[\s\S]*?<\/div>/g)) {
+  for (const block of fullPage.match(/<div class="worked(?: faded)?">[\s\S]*?<\/div>/g)) {
     if (/vertical|bungee|dropped|O, and|from O/.test(block)) assert.match(block, /[Zz]ero level/, block.slice(0, 120));
   }
 });

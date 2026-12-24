@@ -956,6 +956,41 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="1.20;1.2" data-mode="value">
+      <p class="qtext">A particle of mass 1 kilogram starts from rest at {m:x=0} and moves in the positive direction. A force of {m:x+1} newtons drives it forwards, and the resistance is {m:v^2} newtons. Its equation of motion is {m:v frac(dv, dx)=x+1-v^2}, and the variables do not separate. There is a way in that needs only the chain rule and the product rule: write {m:z} for {m:v^2}, and then multiply the equation by {m:e^(2x)}. Find its speed at {m:x=1}, in metres per second. Give the answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Let {m:z=v^2}. Then {m:v frac(dv, dx)} is half of {m:frac(dz, dx)}. Write the equation in terms of {m:z}, with all the terms in {m:z} on the left.</li><li>Multiply every term by {m:e^(2x)}. Use the product rule backwards on the left. For the right, differentiate {m:(x+frac(1, 2))e^(2x)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.43">That is {m:v^2}. Take the square root.</li>
+        <li data-if="1.22">That leaves out the constant of integration. The particle starts from rest, so {m:z=0} at {m:x=0}.</li>
+      </ul>
+      <div class="solution">
+        <p>With {m:z=v^2}, the chain rule gives {m:frac(dz, dx)=2v frac(dv, dx)}. The equation becomes {m:frac(dz, dx)+2z=2x+2}.</p>
+        <p>Multiply by {m:e^(2x)}. By the product rule the left-hand side is the derivative of {m:z e^(2x)}. The right-hand side, {m:(2x+2)e^(2x)}, is the derivative of {m:(x+frac(1, 2))e^(2x)}.</p>
+        <p>So {m:z e^(2x)=(x+frac(1, 2))e^(2x)+c}. At {m:x=0}, {m:z=0}, so {m:c=-frac(1, 2)}. This gives {md:v^2=x+frac(1, 2)-frac(1, 2)e^(-2x)}</p>
+        <p>At {m:x=1}, {m:v^2=1.4323} and {m:v=1.1968} metres per second, which is 1.20 to 3 significant figures.</p>
+        <p>The equation is awkward for {m:v}, but it is a friendly one for {m:v^2}. Choosing the right unknown did the work.</p>
+      </div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A ball is thrown straight up and returns to the hand. Air resistance acts on it all the time, but you do not know the rule for it. Which takes longer, going up or coming down?</p>
+      <ul class="options">
+        <li data-correct>Coming down, because at every height it is slower than it was at that height on the way up</li>
+        <li data-why="The two forces together do make the ball stop sooner. But that makes the way up shorter in time, not longer.">Going up, because its weight and the resistance both act against the motion</li>
+        <li data-why="The rule changes the two times, but not which is longer. Think about the energy of the ball at one height, on the way up and on the way down.">It depends on the rule for the resistance</li>
+      </ul>
+      <ol class="ladder"><li>Choose one height. The ball passes it twice. How does its total energy the second time compare with the first?</li><li>The distance up and the distance down are the same. Compare the speeds at each height.</li></ol>
+      <div class="solution">
+        <p>Resistance takes energy from the ball all the time. At any one height the gravitational potential energy is the same on the way up and on the way down, so the kinetic energy is less on the way down.</p>
+        <p>So the ball takes longer coming down, because at every height it is slower than it was at that height on the way up, and it has the same distance to cover.</p>
+        <p>No differential equation was needed, and the argument works for every rule of resistance.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

@@ -9,8 +9,10 @@ import { join } from 'node:path';
 import { FIGURES } from '../src/book/fmech/figures/momentum-impulse.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/momentum-impulse.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/momentum-impulse.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
-const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'momentum-impulse.html'), 'utf8');
+const fullPage = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'momentum-impulse.html'), 'utf8');
+const page = withoutPushIt(fullPage); // the optional "Push it!" questions are checked in fmech-push-it.test.mjs
 
 // ---- independent formulae -------------------------------------------------------------------------------------
 const G = 9.8;

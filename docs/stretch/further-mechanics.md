@@ -1,5 +1,7 @@
 # Further Mechanics: where to push further
 
+Status (23 Dec 2026): built as the "Push it!" sections on the topic pages. Where a page and this list differ, the page is right.
+
 **Summary.** All 31 topics were opened and read. The course is strong on reversing one quantity (find e, find the modulus, find the launch speed) and on naming traps. Three kinds of push are thin: choosing a clever quantity to follow (the centre of mass, v² instead of v, energy measured from equilibrium), asking for the best value, and pushing a model to the point where it breaks. The ideas below aim at those.
 
 Maths check (23 Dec 2026): answers checked by a second agent; 6 corrected. Questions and clues still need the usual check when built.

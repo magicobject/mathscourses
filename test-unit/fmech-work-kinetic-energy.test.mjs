@@ -9,8 +9,10 @@ import { join } from 'node:path';
 import { FIGURES } from '../src/book/fmech/figures/work-kinetic-energy.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/work-kinetic-energy.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/work-kinetic-energy.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
-const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'work-kinetic-energy.html'), 'utf8');
+const fullPage = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'work-kinetic-energy.html'), 'utf8');
+const page = withoutPushIt(fullPage); // the optional "Push it!" questions are checked in fmech-push-it.test.mjs
 
 // ---- independent formulae -------------------------------------------------------------------------------------
 const G = 9.8;
@@ -230,7 +232,7 @@ test('no question or option uses a {term:...} (terms are for teaching text only)
 });
 
 test('the work done is never written as W', () => {
-  assert.doesNotMatch(page, /\{md?:W\s*=/);
+  assert.doesNotMatch(fullPage, /\{md?:W\s*=/);
 });
 
 test('the figures are drawn from the numbers the page states', () => {

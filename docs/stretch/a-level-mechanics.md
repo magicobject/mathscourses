@@ -1,5 +1,7 @@
 # A-level Mechanics: where to push further
 
+Status (23 Dec 2026): built as the "Push it!" sections on the topic pages. Where a page and this list differ, the page is right.
+
 **Summary.** All 16 topics were opened and read. The course already runs many questions backwards by substituting an answer into the usual equation (find the mass from the tension, find the coefficient of friction from the acceleration). What it rarely asks for is a better point of view. Four are missing almost everywhere: watching from a moving object, reversing time, choosing a direction or a point so that an unknown drops out, and asking for every value that works rather than one. The ideas below aim at those.
 
 Maths check (23 Dec 2026): answers checked by a second agent; 2 corrected. Questions and clues still need the usual check when built.

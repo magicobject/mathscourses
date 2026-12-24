@@ -15,9 +15,11 @@ import { expandedMechPageSource } from './support/mech-page-source.mjs';
 import { matches, splitList } from '../public/js/book-answer.mjs';
 import { FIGURES, RULES } from '../src/book/mech/figures/kinematics-calculus.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/mech/glossary/kinematics-calculus.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
 const PAGE = join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'a-level-mechanics', 'kinematics-calculus.html');
-const SOURCE = await expandedMechPageSource('kinematics-calculus'); // the page with its {page-facts} block written out, as the build does
+const FULL_SOURCE = await expandedMechPageSource('kinematics-calculus'); // the page with its {page-facts} block written out, as the build does
+const SOURCE = withoutPushIt(FULL_SOURCE); // the optional "Push it!" questions are checked in mech-push-it.test.mjs
 
 // ---------- this file's own calculus ----------
 // A rule in t is { power: coefficient }, so 3t^2 - 18t + 15 is { 2: 3, 1: -18, 0: 15 }.

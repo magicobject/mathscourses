@@ -9,8 +9,10 @@ import { join } from 'node:path';
 import { FIGURES } from '../src/book/fmech/figures/circular-motion.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/circular-motion.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/circular-motion.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
-const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'circular-motion.html'), 'utf8');
+const fullPage = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'circular-motion.html'), 'utf8');
+const page = withoutPushIt(fullPage); // the optional "Push it!" questions are checked in fmech-push-it.test.mjs
 
 // ---- independent formulae -------------------------------------------------------------------------------------
 const G = 9.8;
@@ -242,15 +244,15 @@ test('the figures are drawn from the numbers the page states', () => {
 });
 
 test('the page keeps its two words apart: the period is never written with the letter T, and no outward force is named', () => {
-  const text = page.replace(/\{md?:[^}]*\}/g, ' ').replace(/<[^>]+>/g, ' ');
-  assert.doesNotMatch(page, /\{m:T\s*=\s*frac\(2 pi/);
+  const text = fullPage.replace(/\{md?:[^}]*\}/g, ' ').replace(/<[^>]+>/g, ' ');
+  assert.doesNotMatch(fullPage, /\{m:T\s*=\s*frac\(2 pi/);
   assert.doesNotMatch(text, /centrifugal/i);
 });
 
 test('the just-enough box is the one place the page uses the word "just"', () => {
   assert.equal([...page.matchAll(/class="key just-enough"/g)].length, 2);
-  assert.match(page, /<b>Just enough of radians\.<\/b>/);
-  assert.match(page, /<b>Just enough of limiting friction\.<\/b>/);
+  assert.match(fullPage, /<b>Just enough of radians\.<\/b>/);
+  assert.match(fullPage, /<b>Just enough of limiting friction\.<\/b>/);
 });
 
 test('every ladder says what to do and prints no evaluated number', () => {
@@ -311,11 +313,11 @@ test('the lesson 4 key idea points to the reason in Why it works', () => {
 });
 
 test('the letter F is used only for friction, and exam question 2 gives only the masses it uses', () => {
-  const exam = page.slice(page.indexOf('<h3>Question 2'), page.indexOf('<h3>Question 3'));
+  const exam = fullPage.slice(fullPage.indexOf('<h3>Question 2'), fullPage.indexOf('<h3>Question 3'));
   assert.doesNotMatch(exam, /\{m:F=/);
   assert.doesNotMatch(exam, /mass 0\.5 kg/);
   assert.match(exam, /Particle B, of mass 0\.3 kg/);
-  const satellite = page.slice(page.indexOf('<h3>Question 3'), page.indexOf('<h3>Question 4'));
+  const satellite = fullPage.slice(fullPage.indexOf('<h3>Question 3'), fullPage.indexOf('<h3>Question 4'));
   assert.doesNotMatch(satellite, /\{m:F=/);
 });
 

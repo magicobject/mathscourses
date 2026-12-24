@@ -10,8 +10,10 @@ import { join } from 'node:path';
 import { FIGURES, decaySpeed, decaySpeedByDistance, risingSpeed } from '../src/book/fmech/figures/further-kinematics.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/further-kinematics.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/further-kinematics.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
-const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'further-kinematics.html'), 'utf8');
+const fullPage = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'further-kinematics.html'), 'utf8');
+const page = withoutPushIt(fullPage); // the optional "Push it!" questions are checked in fmech-push-it.test.mjs
 
 const exactText = (value) => String(Number(value.toFixed(9)));
 /** a key to 3 significant figures, keeping its zeros (18.0, 0.220) */
@@ -249,9 +251,9 @@ test('letters keep their course meanings: no P, D, R, F, I or T as a quantity, n
   for (const expression of maths) {
     assert.doesNotMatch(expression.replace(/frac\(d|d\^2|\bd[xtvy]\b|\bdx\b/g, ' '), /(?<![A-Za-z_])[PDRFIT](?![A-Za-z])/, expression);
   }
-  assert.doesNotMatch(page, /\{m:[pq]\b/, 'no p or q');
-  assert.doesNotMatch(page, /\b(just|simply|easy|easily|obviously|clearly|centrifugal)\b/i);
-  assert.doesNotMatch(page.replace(/<[^>]*>/g, ' '), /\bbook\b/i);
+  assert.doesNotMatch(fullPage, /\{m:[pq]\b/, 'no p or q');
+  assert.doesNotMatch(fullPage, /\b(just|simply|easy|easily|obviously|clearly|centrifugal)\b/i);
+  assert.doesNotMatch(fullPage.replace(/<[^>]*>/g, ' '), /\bbook\b/i);
 });
 
 test('the university paragraph is 40 to 80 words, names no institution and has no link', () => {

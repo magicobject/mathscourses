@@ -8,8 +8,10 @@ import { join } from 'node:path';
 import { FIGURES } from '../src/book/fmech/figures/power.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/power.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/power.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
-const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'power.html'), 'utf8');
+const fullPage = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'power.html'), 'utf8');
+const page = withoutPushIt(fullPage); // the optional "Push it!" questions are checked in fmech-push-it.test.mjs
 
 // ---- independent formulae -------------------------------------------------------------------------------------
 const G = 9.8;
@@ -299,15 +301,15 @@ test('the positive direction is stated, g is 9.8, and the page never writes the 
 });
 
 test('letters keep one meaning: P power, F driving force, D resistance, T tension, R reaction; no friction letter, no P or Q for particles', () => {
-  assert.match(page, /\{m:P\} is power in watts \(W\)/);
-  assert.match(page, /\{m:F\} is the driving force/);
-  assert.match(page, /\{m:D\} is the resistance to the motion/);
-  assert.match(page, /\{m:T\} is a tension and \{m:R\} is the normal reaction/);
+  assert.match(fullPage, /\{m:P\} is power in watts \(W\)/);
+  assert.match(fullPage, /\{m:F\} is the driving force/);
+  assert.match(fullPage, /\{m:D\} is the resistance to the motion/);
+  assert.match(fullPage, /\{m:T\} is a tension and \{m:R\} is the normal reaction/);
   // the old meaning of F as friction, and the words for them, never appear
-  assert.doesNotMatch(page, /friction force|F is a friction/i);
-  assert.doesNotMatch(page.replace(/<[^>]+>/g, ' ').replace(/\{md?:[^}]*\}/g, ' '), /\b[PQ]\b(?!\s*=)/, 'a bare P or Q in the words');
+  assert.doesNotMatch(fullPage, /friction force|F is a friction/i);
+  assert.doesNotMatch(fullPage.replace(/<[^>]+>/g, ' ').replace(/\{md?:[^}]*\}/g, ' '), /\b[PQ]\b(?!\s*=)/, 'a bare P or Q in the words');
   // the weight is written m g, and the resistance never has the letter R
-  assert.doesNotMatch(page, /\{m:R\*\d|\{m:R=frac\(\d+, \d+\)=\d/);
+  assert.doesNotMatch(fullPage, /\{m:R\*\d|\{m:R=frac\(\d+, \d+\)=\d/);
 });
 
 test('the board line says AS for all four boards, and AQA AS can leave out lesson 4 and the questions marked "on a hill"', () => {
@@ -411,7 +413,7 @@ test('the topic accuracy note gives a negative answer that is not a worked answe
 });
 
 test('the page never uses the words book or centrifugal, and the glossary entries are complete', () => {
-  assert.doesNotMatch(page.replace(/<[^>]+>/g, ' '), /\b(book|centrifugal)\b/i);
+  assert.doesNotMatch(fullPage.replace(/<[^>]+>/g, ' '), /\b(book|centrifugal)\b/i);
   for (const entry of GLOSSARY_ENTRIES) {
     for (const field of ['id', 'term', 'strand', 'def', 'example', 'watch']) assert.ok(entry[field], `${entry.id} has ${field}`);
     assert.equal(entry.strand, 'fm-energy');

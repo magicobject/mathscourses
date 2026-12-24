@@ -9,8 +9,10 @@ import { join } from 'node:path';
 import { FIGURES } from '../src/book/fmech/figures/suspended-bodies.mjs';
 import { TOPIC_EXTRAS } from '../src/book/fmech/topics/suspended-bodies.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fmech/glossary/suspended-bodies.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
-const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'suspended-bodies.html'), 'utf8');
+const fullPage = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-mechanics', 'suspended-bodies.html'), 'utf8');
+const page = withoutPushIt(fullPage); // the optional "Push it!" questions are checked in fmech-push-it.test.mjs
 
 // ---- independent formulae -------------------------------------------------------------------------------------
 /** Each piece is [weight, x, y]: weight is area or mass, negative for a piece cut out. */
@@ -382,12 +384,12 @@ test('the "type it like" sample in the accuracy notes is not a key', () => {
 });
 
 test('the page keeps to the house wording: a positive direction, no forbidden words, the letters defined', () => {
-  assert.match(page, /<b>Which way is positive\?<\/b>/);
-  assert.doesNotMatch(page.replace(/(?:class|data-[a-z-]+)="[^"]*"/g, ''), /\bbook\b|centrifugal/i);
-  const letters = /<b>The letters on this page\.<\/b>([\s\S]*?)<\/p>/.exec(page)[1];
+  assert.match(fullPage, /<b>Which way is positive\?<\/b>/);
+  assert.doesNotMatch(fullPage.replace(/(?:class|data-[a-z-]+)="[^"]*"/g, ''), /\bbook\b|centrifugal/i);
+  const letters = /<b>The letters on this page\.<\/b>([\s\S]*?)<\/p>/.exec(fullPage)[1];
   for (const letter of ['A', 'B', 'C', 'D', 'G', 'O', 'theta', 'm', 'M', 'N', 'E', 'K', 'b', 'd']) assert.ok(letters.includes(`{m:${letter}}`), `${letter} is defined`);
   // the letters keep one meaning across the course: no P or Q for a particle, no P for a point
-  assert.doesNotMatch(page, /\{m:[^}]*\b[PQ]\b[^}]*\}/);
+  assert.doesNotMatch(fullPage, /\{m:[^}]*\b[PQ]\b[^}]*\}/);
 });
 
 test('the batch 6 review fixes are pinned', () => {

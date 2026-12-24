@@ -13,9 +13,11 @@ import { join } from 'node:path';
 import { matches, splitList } from '../public/js/book-answer.mjs';
 import { FIGURES } from '../src/book/mech/figures/projectiles.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/mech/glossary/projectiles.mjs';
+import { withoutPushIt } from './support/further-push-it.mjs';
 
 const PAGE = join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'a-level-mechanics', 'projectiles.html');
-const SOURCE = readFileSync(PAGE, 'utf8');
+const FULL_SOURCE = readFileSync(PAGE, 'utf8');
+const SOURCE = withoutPushIt(FULL_SOURCE); // the optional "Push it!" questions are checked in mech-push-it.test.mjs
 
 // ---------- this file's own projectile helpers (g = 9.8, up positive) ----------
 const G = 9.8;
@@ -442,8 +444,8 @@ test('the glossary entries are complete', () => {
 });
 
 test('the page keeps the book\'s plain-words rules: no "just", no personal reference, no external link', () => {
-  const words = plain(SOURCE.replace(/<script[\s\S]*?<\/script>/g, ''));
+  const words = plain(FULL_SOURCE.replace(/<script[\s\S]*?<\/script>/g, ''));
   assert.ok(!/\bjust\b/i.test(words), 'the word "just"');
-  assert.ok(!/href="https?:/.test(SOURCE), 'an external link');
-  assert.ok(!/\b[\w.+-]+@[\w-]+\.[a-z]{2,}\b/i.test(SOURCE), 'an email address');
+  assert.ok(!/href="https?:/.test(FULL_SOURCE), 'an external link');
+  assert.ok(!/\b[\w.+-]+@[\w-]+\.[a-z]{2,}\b/i.test(FULL_SOURCE), 'an email address');
 });
