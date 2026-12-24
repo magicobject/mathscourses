@@ -390,7 +390,7 @@ number('Find the time when {m:x=0}', () => zeroTimes(startRun(ode(1, 10, 25), 3,
 number('How many times does {m:x} equal 0', () => zeroTimes(startRun(ode(1, 3, 2), 1, 1, 30)).length, { 1: () => 1 }, CRIT);
 number('greatest value of {m:x}', () => maxDisplacement(startRun(ode(1, 6, 9), 0, 15, 10)), { 5: () => 15 / 3, 0.747: () => 15 * exp(-3) }, CRIT);
 number('close to {m:C e^(-r t)}', () => decayRate(startRun(ode(1, 11, 18), 1, 0, 10), 6, 8), { 9: () => 9 }, CRIT);
-formula('Find {m:x}. Type it like', (fn) => agreesWith(startRun(ode(1, 8, 16), 0, 2, 6), fn), { '2e^(-4t)': (t) => 2 * exp(-4 * t), '2te^(4t)': (t) => 2 * t * exp(4 * t) }, CRIT);
+formula('Find {m:x}. Type it like', (fn) => agreesWith(startRun(ode(1, 16, 64), 0, 2, 6), fn), { '2e^(-8t)': (t) => 2 * exp(-8 * t), '2te^(8t)': (t) => 2 * t * exp(8 * t) }, CRIT);
 // lesson 5
 const FORCED = 'Check your knowledge: forced';
 const steadyThree = () => steadyState(ode(1, 3, 7), cosForce(45, 2), 2);
@@ -507,11 +507,11 @@ mc('Ben says', [classify(ode(1, 4, 5)) === 'light' && discriminantOf(ode(1, 4, 5
 mc('Cleo says', [close(periodFromZeros(ode(1, 8, 52)), PI / 3, 1e-4) && !close(periodFromZeros(ode(1, 8, 52)), 2 * PI / Math.sqrt(52), 1e-2), null, null]);
 mc('Dan says', [fits(ode(1, 0, 9), [(t) => t * Math.sin(3 * t)], cosForce(6, 3)) && close(fitTrial(ode(1, 0, 9), [(t) => t * Math.sin(3 * t)], cosForce(6, 3)).numbers[0], 1) && !fits(ode(1, 0, 9), [(t) => Math.cos(3 * t), (t) => Math.sin(3 * t)], cosForce(6, 3)), null, null]);
 mc('Eve says', (() => {
-  const critical = ode(2, 8, 8); const heavy = ode(2, 20, 8);
-  assert.ok(close(criticalConstant(2, 8), 8, 1e-3));
+  const critical = ode(1, 20, 100); const heavy = ode(1, 25, 100);
+  assert.ok(close(criticalConstant(1, 100), 20, 1e-3));
   const at = (eq, time) => displacementAt(startRun(eq, 1, 0, 12), time);
   const slowRoot = rootsOf(heavy).roots[0];
-  return [at(critical, 5) < at(heavy, 5) && at(critical, 10) < at(heavy, 10) && close(slowRoot, -0.42, 2e-2) && close(rootsOf(critical).roots[0], -2), null, null];
+  return [at(critical, 1) < at(heavy, 1) && at(critical, 2) < at(heavy, 2) && close(slowRoot, -5) && close(rootsOf(critical).roots[0], -10), null, null];
 })());
 mc('A mass of 5 kg is on a spring of stiffness 20', [classify(ode(5, 15, 20)) === 'light' && oscillates(ode(5, 15, 20)), classify(ode(5, 15, 20)) === 'critical', classify(ode(5, 15, 20)) === 'heavy']);
 
@@ -599,7 +599,7 @@ test('typed answers are accepted in their other written forms, by the real answe
   for (const written of ['e^(-4t)(cos(3t)+2sin(3t))', 'e^(-4t)(2sin(3t)+cos(3t))', 'e^(-4t) (cos(3t) + 2sin(3t))', 'e^(-4t)cos(3t)+2e^(-4t)sin(3t)']) assert.ok(matches(written, lightKeys, 'exact'), `${written} is accepted`);
   assert.ok(!matches('e^(-4t)(cos(3t)+3sin(3t))', lightKeys, 'exact'));
   const criticalKeys = findIn('Check your knowledge: critical', 'Find {m:x}. Type it like').keys;
-  for (const written of ['2te^(-4t)', 'te^(-4t)*2', '2t*e^(-4t)']) assert.ok(matches(written, criticalKeys, 'exact'), `${written} is accepted`);
+  for (const written of ['2te^(-8t)', 'te^(-8t)*2', '2t*e^(-8t)']) assert.ok(matches(written, criticalKeys, 'exact'), `${written} is accepted`);
   const shmKeys = findIn('Check your knowledge: simple', 'Find {m:x}. Type it like').keys;
   for (const written of ['2cos(2t)+5sin(2t)', '5sin(2t)+2cos(2t)']) assert.ok(matches(written, shmKeys, 'exact'), `${written} is accepted`);
   const forcedKeys = findIn('Check your knowledge: forced', 'Find a particular integral of {m:frac(d^2x, dt^2)+3 frac(dx, dt)+2x=10 sin t}').keys;

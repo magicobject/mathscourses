@@ -89,7 +89,7 @@
 <section>
   <div class="wrap narrow">
     <h2>1. Two equations become one</h2>
-    <p>Two tanks of water are joined by pipes. Let {m:x} be the kilograms of salt in the first tank and {m:y} the kilograms in the second, at time {m:t}. Salt flows both ways, so the rate at which {m:x} changes depends on how much salt is in each tank. Suppose {m:frac(dx, dt)=x+2y} and {m:frac(dy, dt)=3x+2y}. The first equation contains {m:y}, so it cannot be solved by itself. The second contains {m:x}, so neither can it. The two are <b>{term:coupled-equations|coupled}</b>.</p>
+    <p>Two kinds of bacteria grow in the same dish. Let {m:x} be the mass of the first kind and {m:y} the mass of the second, in milligrams, at time {m:t}. Each kind makes something that helps the other to grow, so the rate at which {m:x} changes depends on how much there is of each kind. Suppose {m:frac(dx, dt)=x+2y} and {m:frac(dy, dt)=3x+2y}. The first equation contains {m:y}, so it cannot be solved by itself. The second contains {m:x}, so neither can it. The two are <b>{term:coupled-equations|coupled}</b>.</p>
     <p>The way out is to turn two first-order equations into one second-order equation, using only differentiation and substitution.</p>
     <div class="worked">
       <h3>Worked example: eliminating y</h3>
@@ -322,13 +322,13 @@
       </ul>
       <div class="solution"><p>{m:x=3e-e^2=8.155-7.389=0.766}.</p></div>
     </div>
-    <div class="q" data-answers="2" data-mode="value">
-      <p class="qtext">{m:frac(dx, dt)=x+4y} and {m:frac(dy, dt)=2x+3y}. The solution is {m:x=A e^(5t)+B e^(-t)} and {m:y=A e^(5t)-frac(1, 2)B e^(-t)}. Given {m:x=5} and {m:y=2} when {m:t=0}, find {m:B}. Type only the number.</p>
-      <ol class="ladder"><li>At {m:t=0}: {m:A+B=5}.</li><li>And {m:A-frac(1, 2)B=2}.</li></ol>
+    <div class="q" data-answers="4" data-mode="value">
+      <p class="qtext">{m:frac(dx, dt)=x+4y} and {m:frac(dy, dt)=2x+3y}. The solution is {m:x=A e^(5t)+B e^(-t)} and {m:y=A e^(5t)-frac(1, 2)B e^(-t)}. Given {m:x=7} and {m:y=1} when {m:t=0}, find {m:B}. Type only the number.</p>
+      <ol class="ladder"><li>At {m:t=0}: {m:A+B=7}.</li><li>And {m:A-frac(1, 2)B=1}.</li></ol>
       <ul class="wrong">
-        <li data-if="6">You lost the minus sign in {m:y}, so you solved {m:A+frac(1, 2)B=2} with {m:A+B=5}, which gives {m:B=6}. The second term of {m:y} is {m:-frac(1, 2)B e^(-t)}, so {m:A-frac(1, 2)B=2}.</li>
+        <li data-if="12">You lost the minus sign in {m:y}, so you solved {m:A+frac(1, 2)B=1} with {m:A+B=7}, which gives {m:B=12}. The second term of {m:y} is {m:-frac(1, 2)B e^(-t)}, so {m:A-frac(1, 2)B=1}.</li>
       </ul>
-      <div class="solution"><p>Subtract {m:A-frac(1, 2)B=2} from {m:A+B=5}: {m:frac(3, 2)B=3}, so {m:B=2} and {m:A=3}.</p></div>
+      <div class="solution"><p>Subtract {m:A-frac(1, 2)B=1} from {m:A+B=7}: {m:frac(3, 2)B=6}, so {m:B=4} and {m:A=3}.</p></div>
     </div>
     <div class="q" data-answers="-4" data-mode="value">
       <p class="qtext">{m:frac(dx, dt)=5x-2y} and {m:frac(dy, dt)=3x+y}, with {m:x=2} and {m:y=7} when {m:t=0}. Find {m:frac(dx, dt)} when {m:t=0}. Type only the number.</p>
@@ -943,13 +943,13 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: mixed review</h2>
-    <div class="q" data-answers="1" data-mode="value">
-      <p class="qtext">{m:frac(dx, dt)=y} and {m:frac(dy, dt)=-12x+7y}, with {m:x=2} and {m:y=7} when {m:t=0}. The solution for {m:x} is {m:x=A e^(3t)+B e^(4t)}. Find {m:A}. Type only the number.</p>
-      <ol class="ladder"><li>The first equation gives {m:x'(0)=y(0)=7}.</li><li>{m:A+B=2} and {m:3A+4B=7}.</li></ol>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">{m:frac(dx, dt)=y} and {m:frac(dy, dt)=-12x+7y}, with {m:x=3} and {m:y=10} when {m:t=0}. The solution for {m:x} is {m:x=A e^(3t)+B e^(4t)}. Find {m:A}. Type only the number.</p>
+      <ol class="ladder"><li>The first equation gives {m:x'(0)=y(0)=10}.</li><li>{m:A+B=3} and {m:3A+4B=10}.</li></ol>
       <ul class="wrong">
-        <li data-if="8">You took {m:x'(0)=0}. Then {m:3A+4B=0} and {m:A+B=2} give {m:A=8}. The first equation gives {m:x'(0)=y(0)=7}, so {m:3A+4B=7}, and {m:A=1}.</li>
+        <li data-if="12">You took {m:x'(0)=0}. Then {m:3A+4B=0} and {m:A+B=3} give {m:A=12}. The first equation gives {m:x'(0)=y(0)=10}, so {m:3A+4B=10}, and {m:A=2}.</li>
       </ul>
-      <div class="solution"><p>{m:A+B=2} and {m:3A+4B=7}. Subtract three times the first: {m:B=1}, so {m:A=1}.</p></div>
+      <div class="solution"><p>{m:A+B=3} and {m:3A+4B=10}. Subtract three times the first: {m:B=1}, so {m:A=2}.</p></div>
     </div>
     <div class="q" data-answers="0.208" data-mode="value">
       <p class="qtext">{m:frac(dx, dt)=-3x+5y} and {m:frac(dy, dt)=-4x+y}. Its solutions swing up and down. By what factor is the size of the swings multiplied over one period? Give your answer to 3 decimal places.</p>

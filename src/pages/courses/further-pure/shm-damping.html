@@ -735,14 +735,14 @@
       </ul>
       <div class="solution"><p>{m:(m+2)(m+9)=0}. The term {m:e^(-9t)} is negligible for large {m:t}, so {m:r=2}.</p></div>
     </div>
-    <div class="q" data-answers="2te^(-4t);2e^(-4t)t;2*t*e^(-4t)" data-mode="exact">
-      <p class="qtext">{m:frac(d^2x, dt^2)+8 frac(dx, dt)+16x=0}, with {m:x=0} and {m:frac(dx, dt)=2} when {m:t=0}. Find {m:x}. Type it like <span class="typed">5te^(-2t)</span>.</p>
-      <ol class="ladder"><li>{m:x=(A+B t)e^(-4t)}, and {m:A=0}.</li><li>The derivative at 0 is {m:B-4A=B}.</li></ol>
+    <div class="q" data-answers="2te^(-8t);2e^(-8t)t;2*t*e^(-8t)" data-mode="exact">
+      <p class="qtext">{m:frac(d^2x, dt^2)+16 frac(dx, dt)+64x=0}, with {m:x=0} and {m:frac(dx, dt)=2} when {m:t=0}. Find {m:x}. Type it like <span class="typed">5te^(-2t)</span>.</p>
+      <ol class="ladder"><li>{m:x=(A+B t)e^(-8t)}, and {m:A=0}.</li><li>The derivative at 0 is {m:B-8A=B}.</li></ol>
       <ul class="wrong">
-        <li data-if="2e^(-4t)">You left out the factor {m:t}. With {m:A=0} the solution is {m:B t e^(-4t)}, and the derivative at 0 is {m:B=2}, so {m:x=2t e^(-4t)}. The function {m:2e^(-4t)} has value 2 at {m:t=0}, not 0.</li>
-        <li data-if="2te^(4t)">You wrote the exponent as {m:e^(4t)}, which grows. The repeated root is {m:-4}, so the factor is {m:e^(-4t)}, and {m:2t e^(-4t)} dies away.</li>
+        <li data-if="2e^(-8t)">You left out the factor {m:t}. With {m:A=0} the solution is {m:B t e^(-8t)}, and the derivative at 0 is {m:B=2}, so {m:x=2t e^(-8t)}. The function {m:2e^(-8t)} has value 2 at {m:t=0}, not 0.</li>
+        <li data-if="2te^(8t)">You wrote the exponent as {m:e^(8t)}, which grows. The repeated root is {m:-8}, so the factor is {m:e^(-8t)}, and {m:2t e^(-8t)} dies away.</li>
       </ul>
-      <div class="solution"><p>{m:x=B t e^(-4t)} with {m:B=2}, so {m:x=2t e^(-4t)}.</p></div>
+      <div class="solution"><p>{m:x=B t e^(-8t)} with {m:B=2}, so {m:x=2t e^(-8t)}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">A system is released from rest away from equilibrium, and must return to equilibrium as quickly as possible without passing through it. Which damping is best?</p>
@@ -1129,14 +1129,14 @@
       <div class="solution"><p>For {m:x=t(P cos 3t+Q sin 3t)}, {m:frac(d^2x, dt^2)+9x=-6P sin 3t+6Q cos 3t}. So {m:P=0}, and {m:6Q=6} gives {m:Q=1}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Eve says:</b> A critical damping constant for {m:2 frac(d^2x, dt^2)+b frac(dx, dt)+8x=0} is {m:b=8}. My door closer has {m:b=20}, which is more damping, so it settles faster than the critically damped one. What went wrong?</p>
+      <p class="qtext"><b>Eve says:</b> The critical damping constant for {m:frac(d^2x, dt^2)+b frac(dx, dt)+100x=0} is {m:b=20}. My door closer has {m:b=25}, which is more damping, so it settles faster than the critically damped one. What went wrong?</p>
       <ul class="options">
-        <li data-correct>More damping than critical is heavy damping, and it is slower. With {m:b=20} one root is close to zero, {m:-0.42}, so the motion dies away much more slowly than for critical damping, where the root is {m:-2}</li>
-        <li data-why="The value of b for critical damping is right: b squared is 4 times 2 times 8, which is 64, so b is 8. The error is in thinking that more damping always means a faster return.">The critical value should be {m:b=20}, because Eve&rsquo;s door closer has that value</li>
+        <li data-correct>More damping than critical is heavy damping, and it is slower. With {m:b=25} one root is {m:-5}, so the motion dies away much more slowly than for critical damping, where the root is {m:-10}</li>
+        <li data-why="The value of b for critical damping is right: b squared is 4 times 100, which is 400, so b is 20. The error is in thinking that more damping always means a faster return.">The critical value should be {m:b=25}, because Eve&rsquo;s door closer has that value</li>
         <li data-why="Heavy damping does not make the door oscillate, so there is no crossing to count. The error is the idea of speed. The slowest term dies away more slowly than in the critical case.">A heavily damped door oscillates, but with the swings dying away quickly</li>
       </ul>
-      <ol class="ladder"><li>Find the roots of {m:2m^2+20m+8=0}.</li><li>Which root controls the long-term decay?</li></ol>
-      <div class="solution"><p>{m:m^2+10m+4=0} gives {m:m=-5 plusminus sqrt(21)}, which is {m:-0.42} or {m:-9.58}. The term {m:e^(-0.42t)} lasts a long time. For {m:b=8}, the root {m:-2} is repeated.</p></div>
+      <ol class="ladder"><li>Find the roots of {m:m^2+25m+100=0}.</li><li>Which root controls the long-term decay?</li></ol>
+      <div class="solution"><p>{m:m^2+25m+100=(m+5)(m+20)=0} gives {m:-5} or {m:-20}. The term {m:e^(-5t)} lasts the longest. For {m:b=20}, the root {m:-10} is repeated, and {m:e^(-10t)} dies away much sooner than {m:e^(-5t)}.</p></div>
     </div>
   </div>
 </section>

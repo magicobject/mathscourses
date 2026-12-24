@@ -200,7 +200,7 @@ const CHECKS = [
   { where: [HEADINGS.lHopital, 'frac(1-cos 4x, x^2)}'], truth: () => limitAt((x) => (1 - cos(4 * x)) / (x * x), 0), slips: { 16: () => (16 * cos(0)) / 1, 2: () => (4 * cos(0)) / 2 } },
   { where: [HEADINGS.lHopital, 'frac(4x^2+3, x^2-5x)}'], truth: () => limitAtInfinity((x) => (4 * x * x + 3) / (x * x - 5 * x), [1e6, 1e9]), slips: { 8: () => limitAtInfinity((x) => (8 * x) / (x - 5), [1e6, 1e9]) } },
   { where: [HEADINGS.lHopital, 'frac(e^x-e^(-x)-2x, x^3)} by'], truth: () => limitAt((x) => (exp(x) - exp(-x) - 2 * x) / x ** 3, 0), slips: { 0: () => exp(0) + exp(-0) - 2, '2/3': () => limitAt((x) => (exp(x) + exp(-x)) / 3, 0) } },
-  { where: [HEADINGS.lHopital, 'frac(ln x, x^2-x)}'], truth: () => limitAt((x) => ln(x) / (x * x - x), 1), slips: { '1/2': () => (1 / 1) / (2 * 1), 0: () => ln(1) } },
+  { where: [HEADINGS.lHopital, 'frac(ln x, x^2+x-2)}'], truth: () => limitAt((x) => ln(x) / (x * x + x - 2), 1), slips: { '1/2': () => (1 / 1) / (2 * 1), 3: () => limitAt((x) => (x * x + x - 2) / ln(x), 1), 0: () => ln(1) } },
   // ---- lesson 5: powers, logarithms and exponentials ----
   { where: [HEADINGS.powers, 'frac(5x^2+3 ln x, x^2+e^(-x))}'], truth: () => limitAtInfinity((x) => (5 * x * x + 3 * ln(x)) / (x * x + exp(-x)), [1e4, 1e8]), slips: { 8: () => 5 + 3 } },
   { where: [HEADINGS.powers, 'frac(2x ln x+3, x ln x+1)}'], truth: () => limitFromAbove((x) => (2 * x * ln(x) + 3) / (x * ln(x) + 1)), slips: { '5/2': () => (2 + 3) / (1 + 1), 2: () => 2 } },
@@ -511,6 +511,12 @@ test('the limits in the worked examples are what the page says, and the warnings
   assert.ok(close((1.01 + 2) / (1.01 - 1), 301, 1e-9) && (1.001 + 2) / (1.001 - 1) > 3000);
   assert.deepEqual([0.1, 0.001].map((x) => (x * ln(x)).toFixed(4)), ['-0.2303', '-0.0069']);
   for (const phrase of ['2.9524', '3.0085', '3.0010', 'is 301 when', '-0.2303', '-0.0069']) assert.ok(SOURCE.includes(phrase), `the page prints ${phrase}`);
+  // the general cases: x^k ln x from above, and x^k e^(-x) for a k that is not whole, below x^n e^(-x)
+  for (const k of [0.5, 1.5, 3]) {
+    for (const x of [0.3, 0.05]) assert.ok(close((1 / x) / (-k * x ** (-k - 1)), -(x ** k) / k, 1e-9));
+    assert.ok(Math.abs(limitFromAbove((x) => x ** k * ln(x), [1e-24, 1e-28])) < 1e-6, `x^${k} ln x tends to 0`);
+  }
+  for (const x of [2, 20, 80]) assert.ok(x ** 1.5 * exp(-x) < x ** 2 * exp(-x));
   // x^2 in powers of (x-3), and the two standard limits given with their first terms
   assert.ok(sameFunction((x) => 9 + 6 * (x - 3) + (x - 3) ** 2, (x) => x * x));
   assert.ok(close(coefficientOf((x) => x * x, 3, 1), 6, 1e-5) && close(coefficientOf((x) => x * x, 3, 2), 1, 1e-5));

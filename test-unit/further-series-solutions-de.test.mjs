@@ -428,7 +428,7 @@ mc('Ana says', (() => {
   return [derivativeValue(solution, 2).equals(frac(3)) && derivativeValue(solution, 1).isZero(), derivativeValue(solution, 1).equals(frac(3)), null];
 })());
 mc('Ben says', [frac(6).dividedBy(frac(2)).equals(frac(3)), frac(2).equals(frac(4)), frac(1).equals(frac(2))]);
-mc('Cleo says', [close(eulerLinearCoefficient(2, -6), 1, 1e-6), null, null]);
+mc('Cleo says', [close(eulerLinearCoefficient(4, -10), 3, 1e-6), null, null]);
 mc('Dan says', (() => {
   const y = (x) => exp(0.9 * x) + x * x;
   const z = (x) => x * y(x);

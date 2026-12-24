@@ -311,7 +311,7 @@ const FOUR_SIX = system(4, -1, 6, -1);
 const ONE_FOUR_TWO_THREE = system(1, 4, 2, 3);
 number('Find {m:B}. Type only the number', () => fitBasis((t) => xAt(CHAIN, 1, 3, t), [expOf(1), expOf(2)])[1], { '-1': () => constantsFor([expOf(1), expOf(2)], 1, 0)[1] }, L2);
 number('Find {m:x} when {m:t=1}', () => { assert.ok(reproduces(FOUR_SIX, 2, 7, (t) => 3 * exp(t) - exp(2 * t)), 'the solution printed in the question'); return xAt(FOUR_SIX, 2, 7, 1); }, { 8.155: () => 3 * exp(1) }, L2);
-number('Given {m:x=5} and {m:y=2} when {m:t=0}, find {m:B}', () => fitBasis((t) => xAt(ONE_FOUR_TWO_THREE, 5, 2, t), [expOf(5), expOf(-1)])[1], { 6: () => solveLinear([[1, 1], [1, 0.5]], [5, 2])[1] }, L2);
+number('Given {m:x=7} and {m:y=1} when {m:t=0}, find {m:B}', () => fitBasis((t) => xAt(ONE_FOUR_TWO_THREE, 7, 1, t), [expOf(5), expOf(-1)])[1], { 12: () => solveLinear([[1, 1], [1, 0.5]], [7, 1])[1] }, L2);
 number('Find {m:frac(dx, dt)} when {m:t=0}', () => slopesAt(system(5, -2, 3, 1), 2, 7, 0).dx, { 13: () => slopesAt(system(5, -2, 3, 1), 2, 7, 0).dy, 24: () => 5 * 2 + 2 * 7 }, L2);
 const SIX_FIVE = system(0, 1, -6, 5);
 formula('Type {m:x} as a function of {m:t}', (t) => xAt(SIX_FIVE, 1, 4, t), { '3e^(2t)-2e^(3t)': (t) => 3 * exp(2 * t) - 2 * exp(3 * t) }, L2);
@@ -350,7 +350,7 @@ number('have an equilibrium at {m:x=6}', () => { const k = 15; const s = system(
 // mixed review
 const MIX = 'Check your knowledge: mixed review';
 const TWELVE_SEVEN = system(0, 1, -12, 7);
-number('Find {m:A}. Type only the number', () => fitBasis((t) => xAt(TWELVE_SEVEN, 2, 7, t), [expOf(3), expOf(4)])[0], { 8: () => constantsFor([expOf(3), expOf(4)], 2, 0)[0] }, MIX);
+number('Find {m:A}. Type only the number', () => fitBasis((t) => xAt(TWELVE_SEVEN, 3, 10, t), [expOf(3), expOf(4)])[0], { 12: () => constantsFor([expOf(3), expOf(4)], 3, 0)[0] }, MIX);
 const SWING = system(-3, 5, -4, 1);
 number('multiplied over one period', () => { const period = periodOf(SWING, 1, 0); return xAt(SWING, 1, 0, 0.2 + period) / xAt(SWING, 1, 0, 0.2); }, { '4.810': () => 1 / (xAt(SWING, 1, 0, 0.2 + periodOf(SWING, 1, 0)) / xAt(SWING, 1, 0, 0.2)) }, MIX);
 number('Find the value of {m:y} at the equilibrium', () => stateAt(system(-1, 1, 2, -3, () => 4), 1, 1, 150).y, { 12: () => stateAt(system(-1, 1, 2, -3, () => 4), 1, 1, 150).x }, MIX);
