@@ -970,7 +970,7 @@ export const STARTERS = [
     },
     push: {
       prompt: "Try odd numbers instead. Which odd numbers up to 30 are the sum of two primes? Find a quick test.",
-      answer: "5, 7, 9, 13, 15, 19, 21 and 25. Two odd primes add up to an even number, so to make an odd number one of the primes must be 2. The test: take away 2 and see whether a prime is left. So the claim that is believed for every even number fails at once for odd ones, at 3 and then at 11.",
+      answer: "5, 7, 9, 13, 15, 19, 21 and 25. Two odd primes add up to an even number, so to make an odd number one of the primes must be 2. The test: take away 2 and see whether a prime is left. So the claim that is believed for every even number bigger than 2 fails at once for odd ones: 3 cannot be done, and nor can 11.",
     },
     discuss: 'Billions of billions of cases have been checked. Is that proof? Can you think of a pattern that works for a long time and then stops working?',
     notes: 'Patterns do fail late. One famous example, P&oacute;lya\u2019s conjecture about the prime factors of numbers, fails for the first time at 906,150,257. That is why checking by computer cannot replace a proof.',
