@@ -25,9 +25,9 @@ async function answer(page: Page, question: ReturnType<Page['locator']>, typed: 
   await question.getByRole('button', { name: 'Check' }).click();
 }
 
-// arsinh(x) = ln 3 gives x = 4/3 (and 8/3 forgets to halve); arsinh(sqrt 35) is 2.478; "x = sinh(t), write t in terms of x" is the one
+// arsinh(x) = ln(7/2) gives x = 45/28 (and 45/14 forgets to halve); arsinh(sqrt 35) is 2.478; "x = 3cosh(t), write t in terms of x" is the one
 // question that is typed as a formula; "Which statement about arcosh(x) is true?" is a multiple-choice question
-const ARSINH_OF_X_IS_LN_THREE = '.q[data-answers="4/3"]';
+const ARSINH_OF_X_IS_LN_SEVEN_HALVES = '.q[data-answers="45/28"]';
 const ARSINH_SQRT_THIRTY_FIVE = '.q[data-answers="2.478"]';
 const NAME_QUESTION = '.q[data-mode="exact"]';
 const ARCOSH_CHOICE = '.q[data-type="mc"]';
@@ -36,12 +36,12 @@ test.describe('the Inverse hyperbolic functions page marks answers as it promise
   test.beforeEach(async ({ page }) => { await page.goto(PAGE_PATH); });
 
   test('a value is marked right however it is written, and a forgotten halving gets its own message', async ({ page }) => {
-    const q = page.locator(ARSINH_OF_X_IS_LN_THREE);
+    const q = page.locator(ARSINH_OF_X_IS_LN_SEVEN_HALVES);
     await expect(q).toHaveCount(1);
-    await answer(page, q, '8/3');
+    await answer(page, q, '45/14');
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('did not halve');
-    for (const typed of ['4/3', '8/6', '1 1/3']) {
+    for (const typed of ['45/28', '90/56', '1 17/28']) {
       await answer(page, q, typed);
       await expect(q, typed).toHaveClass(/q-correct/);
       await reloadFresh(page);
@@ -51,15 +51,15 @@ test.describe('the Inverse hyperbolic functions page marks answers as it promise
   test('an inverse function is marked right in each spelling, and a different function gets its message', async ({ page }) => {
     const q = page.locator(NAME_QUESTION);
     await expect(q).toHaveCount(1);
-    await answer(page, q, 'cosh^-1(x)');
+    await answer(page, q, 'sinh^-1(x/3)');
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('undoes');
-    for (const typed of ['sinh^-1(x)', 'sinh^(-1)(x)', 'arsinh(x)', 'arcsinh(x)', 'arsinh x']) {
+    for (const typed of ['cosh^-1(x/3)', 'cosh^(-1)(x/3)', 'arcosh(x/3)', 'arccosh(x/3)', 'cosh^-1 (x/3)']) {
       await answer(page, q, typed);
       await expect(q, typed).toHaveClass(/q-correct/);
       await reloadFresh(page);
     }
-    await answer(page, q, '1/sinh(x)');
+    await answer(page, q, '1/cosh(x/3)');
     await expect(q).not.toHaveClass(/q-correct/);
     await expect(q.locator('.q-feedback')).toContainText('reciprocal');
   });
@@ -100,7 +100,7 @@ test.describe('the Inverse hyperbolic functions page marks answers as it promise
   test('a "Now you finish it" blank marks a right and a wrong entry, and "Check my answer" opens', async ({ page }) => {
     const faded = page.locator('.worked.faded').first();
     const blanks = faded.locator('input.blank-input');
-    await blanks.nth(0).fill('17');
+    await blanks.nth(0).fill('1/4');
     await blanks.nth(1).fill('2');
     await faded.getByRole('button', { name: 'Check' }).click();
     await expect(blanks.nth(0)).toHaveClass(/blank-right/);
@@ -191,8 +191,8 @@ test.describe('the page is accessible in the states a student sees', () => {
     for (const scheme of ['light', 'dark'] as const) {
       await page.emulateMedia({ colorScheme: scheme });
       await openFresh(page, PAGE_PATH);
-      const q = page.locator(ARSINH_OF_X_IS_LN_THREE);
-      await answer(page, q, '8/3');
+      const q = page.locator(ARSINH_OF_X_IS_LN_SEVEN_HALVES);
+      await answer(page, q, '45/14');
       await q.getByRole('button', { name: /clue/i }).first().click();
       expect(await violations(page), `${scheme}: wrong answer and a hint`).toEqual([]);
       await answer(page, q, '4/3');

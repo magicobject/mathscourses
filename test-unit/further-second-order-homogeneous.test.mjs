@@ -275,13 +275,13 @@ number('general solution of {m:frac(d^2y, dx^2)-12 frac(dy, dx)+36y=0}', () => r
 number('{m:y=x e^(2x)}. Find', () => derivative((x) => x * Math.exp(2 * x), 1), { 14.778: () => 1 * 2 * Math.exp(2), 7.389: () => Math.exp(2) });
 number('{m:9 frac(d^2y, dx^2)+12 frac(dy, dx)+k y=0} has a repeated root', () => { const k = 144 / (4 * 9); assert.equal(rootsOf(ode(9, 12, k)).kind, 'repeated'); return k; }, { 16: () => 144 / 9 });
 // lesson 3
-number(['+6 frac(dy, dx)+25y=0} are {m:p plusminus q i}', 'Find {m:p}'], () => realPartOf(ode(1, 6, 25)), { 3: () => 3 });
+number('+10 frac(dy, dx)+41y=0} are {m:p plusminus q i}', () => realPartOf(ode(1, 10, 41)), { 5: () => 5 });
 number('-2 frac(dy, dx)+10y=0}', () => imaginaryPartOf(ode(1, -2, 10)), { 6: () => 2 * imaginaryPartOf(ode(1, -2, 10)) });
 number('4 frac(d^2y, dx^2)+4 frac(dy, dx)+17y=0} are', () => realPartOf(ode(4, 4, 17)), { '1/2': () => 1 / 2, '-1': () => -4 / 4 });
-number('+16y=0} is {m:y=A cos k x', () => imaginaryPartOf(ode(1, 0, 16)), { 16: () => 16, 8: () => 2 * imaginaryPartOf(ode(1, 0, 16)) });
+number('+16y=0} is {m:y=A cos q x', () => imaginaryPartOf(ode(1, 0, 16)), { 16: () => 16, 8: () => 2 * imaginaryPartOf(ode(1, 0, 16)) });
 number('+2 frac(dy, dx)+17y=0} is {m:y=e^(p x)', () => realPartOf(ode(1, 2, 17)) + imaginaryPartOf(ode(1, 2, 17)), { 5: () => 1 + imaginaryPartOf(ode(1, 2, 17)), 7: () => realPartOf(ode(1, 2, 17)) + 2 * imaginaryPartOf(ode(1, 2, 17)) });
 number('+frac(dy, dx)+3y=0} are', () => imaginaryPartOf(ode(1, 1, 3)), { 3.317: () => Math.sqrt(11) });
-number('{m:e^((2+3i)x)=e^(2x)(cos k x', () => { const x = 0.4; const real = Math.exp(2 * x) * Math.cos(3 * x); const imaginary = Math.exp(2 * x) * Math.sin(3 * x); return Math.atan2(imaginary, real) / x; }, { 5: () => 2 + 3 });
+number('{m:e^((2+3i)x)=e^(2x)(cos q x', () => { const x = 0.4; const real = Math.exp(2 * x) * Math.cos(3 * x); const imaginary = Math.exp(2 * x) * Math.sin(3 * x); return Math.atan2(imaginary, real) / x; }, { 5: () => 2 + 3 });
 // lesson 4
 number('y=A e^x+B e^(4x)}, with', () => constantsFor([(x) => Math.exp(x), (x) => Math.exp(4 * x)], 3, 9)[1], { 1: () => constantsFor([(x) => Math.exp(4 * x), (x) => Math.exp(x)], 3, 9)[1] });
 number('y=(A+B x)e^(-3x)}, with', () => constantsFor([(x) => Math.exp(-3 * x), (x) => x * Math.exp(-3 * x)], 4, -5)[1], { '-5': () => -5, '-17': () => constantsFor([(x) => Math.exp(3 * x), (x) => x * Math.exp(3 * x)], 4, -5)[1] });
@@ -292,8 +292,8 @@ formula('-4 frac(dy, dx)+4y=0}, with', ode(1, -4, 4), { y0: 3, v0: 7 }, { '(3+13
 formula('frac(d^2y, dx^2)+4y=0}, with', ode(1, 0, 4), { y0: 1, v0: 6 }, { 'cos(2x)+6sin(2x)': (x) => Math.cos(2 * x) + 6 * Math.sin(2 * x) });
 // lesson 5
 number(['+4 frac(dy, dx)+13y=0} oscillate', 'Find the period'], () => (2 * Math.PI) / imaginaryPartOf(ode(1, 4, 13)), { 1.047: () => (2 * Math.PI) / 6, 3.142: () => (2 * Math.PI) / 2 });
-number('crosses the {m:x}-axis, and then crosses it again', () => { const crossings = zerosOf((x) => Math.exp(-x) * Math.sin(4 * x), 0.01, 3); return crossings[1] - crossings[0]; }, { 1.571: () => (2 * Math.PI) / 4 });
-number('By what factor is the height multiplied', () => { const [cosine] = basisOf(ode(4, 4, 17)); const period = 2 * (zerosOf((x) => basisOf(ode(4, 4, 17))[1](x), 0.01, 8)[1] - zerosOf((x) => basisOf(ode(4, 4, 17))[1](x), 0.01, 8)[0]); return cosine(0.3 + period) / cosine(0.3); }, { 0.043: () => Math.exp(-1 * Math.PI) });
+number('crosses the {m:x}-axis, and then crosses it again', () => { const crossings = zerosOf((x) => Math.exp(-x) * Math.sin(6 * x), 0.01, 3); assert.ok(solves(ode(1, 2, 37), (x) => Math.exp(-x) * Math.sin(6 * x))); return crossings[1] - crossings[0]; }, { 1.047: () => (2 * Math.PI) / 6 });
+number('By what factor is the height multiplied', () => { const [cosine, sine] = basisOf(ode(4, 4, 65)); const crossings = zerosOf((x) => sine(x), 0.01, 8); const period = 2 * (crossings[1] - crossings[0]); return cosine(0.3 + period) / cosine(0.3); }, { 0.208: () => Math.exp(-1 * (Math.PI / 2)) });
 number('{m:y=(2-5x)e^(-3x)} crosses', () => zeroBetween((x) => (2 - 5 * x) * Math.exp(-3 * x), 0, 3), { '5/2': () => 5 / 2, '-2/5': () => -2 / 5 });
 number('largest {m:k} for which the solutions oscillate', () => { let largest = 0; for (let k = 1; k <= 30; k += 1) if (discriminantOf(ode(1, k, 25)) < 0) largest = k; return largest; }, { 10: () => 10 });
 number('-6 frac(dy, dx)+34y=0} oscillate', () => realPartOf(ode(1, -6, 34)), { '-3': () => -3, 5: () => imaginaryPartOf(ode(1, -6, 34)) });
@@ -302,8 +302,8 @@ number('The graph shows part of a solution', () => { assert.ok(CROSSING_XS.every
 // flip it
 number('{m:y=A e^(2x)+B e^(5x)} is the general solution', () => equationOf((x) => Math.exp(2 * x), (x) => Math.exp(5 * x)).b, { 7: () => 7 });
 number('{m:y=A e^(3x)+B e^(-4x)} is the general solution', () => equationOf((x) => Math.exp(3 * x), (x) => Math.exp(-4 * x)).c, { 12: () => 12 });
-number('{m:y=(A+B x)e^(-3x)} is the general solution', () => equationOf((x) => Math.exp(-3 * x), (x) => x * Math.exp(-3 * x)).b, { '-6': () => -6, 3: () => 3 });
-number('{m:y=e^(-x)(A cos 2x+B sin 2x)} is the general solution', () => equationOf((x) => Math.exp(-x) * Math.cos(2 * x), (x) => Math.exp(-x) * Math.sin(2 * x)).c, { 3: () => 4 - 1, 4: () => 4 });
+number('{m:y=(A+B x)e^(-9x)} is the general solution', () => equationOf((x) => Math.exp(-9 * x), (x) => x * Math.exp(-9 * x)).b, { '-18': () => -18, 9: () => 9 });
+number('{m:y=e^(-4x)(A cos 2x+B sin 2x)} is the general solution', () => equationOf((x) => Math.exp(-4 * x) * Math.cos(2 * x), (x) => Math.exp(-4 * x) * Math.sin(2 * x)).c, { 12: () => 16 - 4, 4: () => 4 });
 number('{m:y=A cos 5x+B sin 5x} is the general solution', () => { const found = equationOf((x) => Math.cos(5 * x), (x) => Math.sin(5 * x)); assert.ok(Math.abs(found.b) < 1e-6); return found.c; }, { 5: () => 5 });
 // mixed review
 number('larger root of the auxiliary equation of {m:6 frac(d^2y, dx^2)', () => Math.max(...rootsOf(ode(6, 5, 1)).roots), { '-1/2': () => Math.min(...rootsOf(ode(6, 5, 1)).roots), '1/3': () => 1 / 3 });
@@ -311,21 +311,21 @@ number('-2 frac(dy, dx)+y=0}, with', () => particularSolution(ode(1, -2, 1), 3, 
 number('+4 frac(dy, dx)+5y=0}, with', () => constantsFor(basisOf(ode(1, 4, 5)), 3, 1)[1], { '-5': () => constantsFor([(x) => Math.exp(2 * x) * Math.cos(x), (x) => Math.exp(2 * x) * Math.sin(x)], 3, 1)[1] });
 number('-frac(dy, dx)-2y=0}, with', () => particularSolution(ode(1, -1, -2), 0, 3)(Math.LN2), { '21/2': () => { const [constantA, constantB] = solveTwo([[1, 1], [2, 1]], [0, 3]); return constantA * Math.exp(2 * Math.LN2) + constantB * Math.exp(-Math.LN2); } });
 number('+6 frac(dy, dx)+5y=0}, with', () => { const solution = solutionFrom(ode(1, 6, 5), 0, 4); return zeroBetween((x) => derivative(solution, x), 0.05, 1.5); }, { 0.805: () => Math.log(5) / 2 });
-number('-6 frac(dy, dx)+9y=0}, with', () => { const solution = solutionFrom(ode(1, -6, 9), 1, 0); return zeroBetween(solution, 0.01, 1); }, { '-1/3': () => zeroBetween((x) => (1 + 3 * x) * Math.exp(3 * x), -1, 0) });
+number('-6 frac(dy, dx)+9y=0}, with', () => { const solution = solutionFrom(ode(1, -6, 9), 2, -1); return zeroBetween(solution, 0.01, 1); }, { '-2/5': () => zeroBetween((x) => (2 + 5 * x) * Math.exp(3 * x), -1, 0) });
 formula('+2 frac(dy, dx)+2y=0}, with', ode(1, 2, 2), { y0: 2, v0: -2 }, { 'e^(-x)(2cos(x)-2sin(x))': (x) => Math.exp(-x) * (2 * Math.cos(x) - 2 * Math.sin(x)) });
-number('{m:k>0}, has a repeated root', () => { const k = Math.sqrt(16); assert.equal(rootsOf(ode(1, k, 4)).kind, 'repeated'); return k; }, { 16: () => 16, 2: () => 4 / 2 });
+number('{m:k>0}, has a repeated root', () => { const k = Math.sqrt(4 * 121); assert.equal(rootsOf(ode(1, k, 121)).kind, 'repeated'); return k; }, { 484: () => 4 * 121, 11: () => Math.sqrt(121) });
 // exam style
 roots('-2 frac(dy, dx)-15y=0}. Find the roots', ode(1, -2, -15), { '3, -5': [3, -5] }, 'Exam style');
-number('{m:y=A e^(5x)+B e^(-3x)}. Given that', () => constantsFor([(x) => Math.exp(5 * x), (x) => Math.exp(-3 * x)], 4, -8)[0], { '7/2': () => constantsFor([(x) => Math.exp(-3 * x), (x) => Math.exp(5 * x)], 4, -8)[0] }, 'Exam style');
+number('find the constant that multiplies the exponential that grows', () => constantsFor([(x) => Math.exp(5 * x), (x) => Math.exp(-3 * x)], 4, -8)[0], { '7/2': () => constantsFor([(x) => Math.exp(-3 * x), (x) => Math.exp(5 * x)], 4, -8)[0] }, 'Exam style');
 number('Find {m:y} when {m:x=1}', () => particularSolution(ode(1, -2, -15), 4, -8)(1), { 519.471: () => 3.5 * e ** 5 + 0.5 * e ** -3 }, 'Exam style');
 roots('9 frac(d^2y, dx^2)-6 frac(dy, dx)+y=0}', ode(9, -6, 1), { '-1/3': [-1 / 3] }, 'Exam style');
-number('{m:y=(A+B x)e^(x/3)}. Given that', () => constantsFor([(x) => Math.exp(x / 3), (x) => x * Math.exp(x / 3)], 2, 2)[1], { 2: () => 2, '8/3': () => constantsFor([(x) => Math.exp(-x / 3), (x) => x * Math.exp(-x / 3)], 2, 2)[1] }, 'Exam style');
-number('{m:y=(2+frac(4, 3)x)e^(x/3)}. Find', () => zeroBetween((x) => (2 + (4 / 3) * x) * Math.exp(x / 3), -3, 0), { '3/2': () => 3 / 2 }, 'Exam style');
+number('in the form {m:y=(A+B x)e^(m x)}. Given that', () => constantsFor([(x) => Math.exp(x / 3), (x) => x * Math.exp(x / 3)], 2, 2)[1], { 2: () => 2, '8/3': () => constantsFor([(x) => Math.exp(-x / 3), (x) => x * Math.exp(-x / 3)], 2, 2)[1] }, 'Exam style');
+number('where your solution from part (b) crosses', () => zeroBetween((x) => (2 + (4 / 3) * x) * Math.exp(x / 3), -3, 0), { '3/2': () => 3 / 2 }, 'Exam style');
 number('-4 frac(dy, dx)+20y=0}. The roots', () => imaginaryPartOf(ode(1, -4, 20)), { 8: () => 2 * imaginaryPartOf(ode(1, -4, 20)) }, 'Exam style');
 formula('Given that {m:y=1} and {m:frac(dy, dx)=6}', ode(1, -4, 20), { y0: 1, v0: 6 }, { 'e^(2x)(cos(4x)+6sin(4x))': (x) => Math.exp(2 * x) * (Math.cos(4 * x) + 6 * Math.sin(4 * x)), 'e^(2x)(cos(4x)+(3/2)sin(4x))': (x) => Math.exp(2 * x) * (Math.cos(4 * x) + 1.5 * Math.sin(4 * x)) }, 'Exam style');
 number('Find the period of the oscillation', () => (2 * Math.PI) / imaginaryPartOf(ode(1, -4, 20)), { 3.142: () => (2 * Math.PI) / 2 }, 'Exam style');
 number('has equal roots. Find', () => { const k = 8; assert.equal(discriminantOf(ode(1, k, 16)), 0); return k; }, { 4: () => Math.sqrt(16) }, 'Exam style');
-formula('With {m:k=8}', ode(1, 8, 16), { y0: 3, v0: -4 }, { '(3-4x)e^(-4x)': (x) => (3 - 4 * x) * Math.exp(-4 * x), '(3-16x)e^(-4x)': (x) => (3 - 16 * x) * Math.exp(-4 * x) }, 'Exam style');
+formula('Use your value of {m:k} from part (a)', ode(1, 8, 16), { y0: 3, v0: -4 }, { '(3-4x)e^(-4x)': (x) => (3 - 4 * x) * Math.exp(-4 * x), '(3-16x)e^(-4x)': (x) => (3 - 16 * x) * Math.exp(-4 * x) }, 'Exam style');
 number('x=frac(1, 2)}. Give', () => particularSolution(ode(1, 8, 16), 3, -4)(0.5), { 1.489: () => 11 * Math.exp(-2) }, 'Exam style');
 
 const questionFor = (check) => findIn(check.within, ...check.fragments);
@@ -509,11 +509,11 @@ test('the facts the multiple-choice questions rely on are true', () => {
   assert.ok(close(complexPart(0.6).re ** 2 + complexPart(0.6).im ** 2, Math.exp(-0.6) ** 2, 1e-9));
   assert.deepEqual([ode(1, 4, 5), ode(1, 4, 4), ode(1, 4, 3)].map(discriminantOf), [-4, 0, 4]);
   // lesson 4: y'(0) for (A + Bx)e^(mx) is B + mA (not B, not mB + A), and for e^(px)(A cos qx + B sin qx) it is pA + qB (not qB, not pB + qA)
-  for (const [constantA, constantB, m] of [[2, 3, -1.5], [-1, 0.5, 0.7]]) {
+  for (const [constantA, constantB, m] of [[2, 3, -1.5], [-1, 0.5, 0.7], [2, 3, 6]]) {
     const y = (x) => (constantA + constantB * x) * Math.exp(m * x);
     assert.ok(close(derivative(y, 0), constantB + m * constantA, 1e-6) && !close(derivative(y, 0), constantB, 1e-3) && !close(derivative(y, 0), m * constantB + constantA, 1e-3));
   }
-  for (const [constantA, constantB, p, q] of [[2, 3, -1, 2], [1, -2, 0.5, 3]]) {
+  for (const [constantA, constantB, p, q] of [[2, 3, -1, 2], [1, -2, 0.5, 3], [2, 3, -2, 5]]) {
     const y = (x) => Math.exp(p * x) * (constantA * Math.cos(q * x) + constantB * Math.sin(q * x));
     assert.ok(close(derivative(y, 0), p * constantA + q * constantB, 1e-6) && !close(derivative(y, 0), q * constantB, 1e-3) && !close(derivative(y, 0), p * constantB + q * constantA, 1e-3));
   }
@@ -522,8 +522,8 @@ test('the facts the multiple-choice questions rely on are true', () => {
   const [first, second] = basisOf(growth);
   assert.ok([0.5, 2].every((constantA) => { const constantB = 3 - constantA; return close(combine([first, second], [constantA, constantB])(0), 3, 1e-9); }));
   assert.ok(!close(combine([first, second], [0.5, 2.5])(1), combine([first, second], [2, 1])(1), 1e-3));
-  // lesson 5: e^(x)(cos 2x) type: the first option (y'' - 2y' + 5y) grows, the second (+2y') shrinks, the third (y'' + 5y) stays level
-  assert.ok(realPartOf(ode(1, -2, 5)) > 0 && realPartOf(ode(1, 2, 5)) < 0 && realPartOf(ode(1, 0, 5)) === 0 && [ode(1, -2, 5), ode(1, 2, 5), ode(1, 0, 5)].every((eq) => discriminantOf(eq) < 0));
+  // lesson 5: the first option (y'' - 4y' + 40y, roots 2 +/- 6i) grows, the second (+4y') shrinks, the third (y'' + 40y) stays level
+  assert.ok(realPartOf(ode(1, -4, 40)) === 2 && imaginaryPartOf(ode(1, -4, 40)) === 6 && realPartOf(ode(1, 4, 40)) < 0 && realPartOf(ode(1, 0, 40)) === 0 && [ode(1, -4, 40), ode(1, 4, 40), ode(1, 0, 40)].every((eq) => discriminantOf(eq) < 0));
   assert.ok(realPartOf(ode(1, 6, 25)) === -3 && imaginaryPartOf(ode(1, 6, 25)) === 4 && Math.exp(-3 * 50) < 1e-30);
   // (A + Bx)e^(-x) is zero only where A + Bx = 0: one crossing for A = 1, B = -2 (at 1/2), none for x > 0 with A = 1, B = 2
   assert.ok(close(zeroBetween((x) => (1 - 2 * x) * Math.exp(-x), 0, 2), 0.5, 1e-9) && zerosOf((x) => (1 + 2 * x) * Math.exp(-x), 0.01, 20).length === 0);
@@ -532,12 +532,12 @@ test('the facts the multiple-choice questions rely on are true', () => {
   assert.deepEqual(flipEquations.map((eq) => solves(eq, (x) => Math.exp(x)) && solves(eq, (x) => Math.exp(-x))), [true, false, false]);
   assert.deepEqual(flipEquations.map((eq) => discriminantOf(eq)), [4, -4, 1]);
   assert.deepEqual([ode(1, 2, 1), ode(1, 2, 2), ode(1, 2, 0)].map(discriminantOf), [0, -4, 4]);
-  // mixed review: y'' + 4y' + 9y = 0 oscillates with p = -2; y'' + 9y = 0 has cos 3x and sin 3x, and y'' - 9y and y'' + 3y do not
+  // mixed review: y'' + 4y' + 9y = 0 oscillates with p = -2; y'' + 64y = 0 has cos 8x and sin 8x, and y'' - 64y and y'' + 8y do not
   assert.ok(discriminantOf(ode(1, 4, 9)) < 0 && realPartOf(ode(1, 4, 9)) === -2);
-  assert.ok(solves(ode(1, 0, 9), (x) => Math.cos(3 * x)) && solves(ode(1, 0, 9), (x) => Math.sin(3 * x)));
-  assert.ok(!solves(ode(1, 0, -9), (x) => Math.cos(3 * x)) && !solves(ode(1, 0, 3), (x) => Math.cos(3 * x)));
-  // the equation y'' + 4y = 0 has roots +/- 2i and the solution cos 2x; "no real roots" does not mean "no solution"
-  assert.ok(rootsOf(ode(1, 0, 4)).kind === 'complex' && solves(ode(1, 0, 4), (x) => Math.cos(2 * x)));
+  assert.ok(solves(ode(1, 0, 64), (x) => Math.cos(8 * x)) && solves(ode(1, 0, 64), (x) => Math.sin(8 * x)));
+  assert.ok(!solves(ode(1, 0, -64), (x) => Math.cos(8 * x)) && !solves(ode(1, 0, 8), (x) => Math.cos(8 * x)));
+  // the equation y'' + 100y = 0 has roots +/- 10i and the solution cos 10x; "no real roots" does not mean "no solution"
+  assert.ok(rootsOf(ode(1, 0, 100)).kind === 'complex' && solves(ode(1, 0, 100), (x) => Math.cos(10 * x)));
 });
 
 const FIRST_MATH = /\{m:([^{}]*)\}/;
@@ -564,23 +564,23 @@ test('each spot-the-mistake claim is true: the wrong working fails a check, and 
   const spotSection = SOURCE.split('<h2>Spot the mistake</h2>')[1].split('</section>')[0];
   for (const name of ['Ana', 'Ben', 'Cleo', 'Dan', 'Eve', 'Faye']) assert.equal((spotSection.match(new RegExp(`<b>${name} says:</b>`, 'g')) ?? []).length, 1, name);
   assert.equal((spotSection.match(/<div class="q"/g) ?? []).length, 6, 'six spot-the-mistake questions');
-  // Ana: m^2 + m - 12 has the roots -4 and 3, not -3 and 4 (4 gives 8, -3 gives -6); the correct solution solves y'' + y' - 12y = 0
-  const ana = ode(1, 1, -12);
-  assert.ok(sameList(rootsOf(ana).roots, [-4, 3]) && 16 + 4 - 12 === 8 && 9 - 3 - 12 === -6 && discriminantOf(ana) === 49);
-  assert.ok(solves(ana, (x) => 1.1 * Math.exp(3 * x) - 0.6 * Math.exp(-4 * x)) && !solves(ana, (x) => Math.exp(-3 * x)) && !solves(ana, (x) => Math.exp(4 * x)));
+  // Ana: m^2 + m - 30 has the roots -6 and 5, not -5 and 6 (6 gives 12, -5 gives -10); the correct solution solves y'' + y' - 30y = 0
+  const ana = ode(1, 1, -30);
+  assert.ok(sameList(rootsOf(ana).roots, [-6, 5]) && 36 + 6 - 30 === 12 && 25 - 5 - 30 === -10 && discriminantOf(ana) === 121);
+  assert.ok(solves(ana, (x) => 1.1 * Math.exp(5 * x) - 0.6 * Math.exp(-6 * x)) && !solves(ana, (x) => Math.exp(-5 * x)) && !solves(ana, (x) => Math.exp(6 * x)));
   // Ben: (m + 3)^2 is the one repeated root -3 and A e^(-3x) alone is a family with one constant; m = 3 gives 36; (A + Bx)e^(-3x) is the solution
   const ben = ode(1, 6, 9);
   assert.ok(rootsOf(ben).kind === 'repeated' && close(rootsOf(ben).roots[0], -3) && 9 + 18 + 9 === 36);
   assert.ok(solves(ben, (x) => (0.8 - 1.7 * x) * Math.exp(-3 * x)) && !solves(ben, (x) => Math.exp(3 * x)) && !solves(ben, (x) => x * Math.exp(3 * x)));
-  // Cleo: the roots of y'' + 2y' + 5y = 0 are -1 +/- 2i, so p = -1 goes in the exponential and q = 2 in the angle; e^(2x)(cos x ...) fails
-  const cleo = ode(1, 2, 5);
-  assert.ok(close(realPartOf(cleo), -1) && close(imaginaryPartOf(cleo), 2) && discriminantOf(cleo) === -16);
-  assert.ok(solves(cleo, (x) => Math.exp(-x) * (0.7 * Math.cos(2 * x) - 1.9 * Math.sin(2 * x))) && !solves(cleo, (x) => Math.exp(2 * x) * Math.cos(x)) && !solves(cleo, (x) => Math.exp(-x) * Math.cos(x)));
+  // Cleo: the roots of y'' + 4y' + 29y = 0 are -2 +/- 5i, so p = -2 goes in the exponential and q = 5 in the angle; e^(5x)(cos 2x ...) fails
+  const cleo = ode(1, 4, 29);
+  assert.ok(close(realPartOf(cleo), -2) && close(imaginaryPartOf(cleo), 5) && discriminantOf(cleo) === -100);
+  assert.ok(solves(cleo, (x) => Math.exp(-2 * x) * (0.7 * Math.cos(5 * x) - 1.9 * Math.sin(5 * x))) && !solves(cleo, (x) => Math.exp(5 * x) * Math.cos(2 * x)) && !solves(cleo, (x) => Math.exp(-2 * x) * Math.cos(10 * x)));
   // Dan: (A + Bx)e^(-x) with y(0) = 2, y'(0) = 5 has B = 7, not 5; the corrected y = (2 + 7x)e^(-x) has y'(0) = 5, and (2 + 5x)e^(-x) has y'(0) = 3
   const dan = (constantB) => (x) => (2 + constantB * x) * Math.exp(-x);
   assert.ok(close(constantsFor([(x) => Math.exp(-x), (x) => x * Math.exp(-x)], 2, 5)[1], 7) && close(derivative(dan(7), 0), 5, 1e-6) && close(derivative(dan(5), 0), 3, 1e-6));
-  // Eve: y'' + 4y = 0 has the complex roots +/- 2i and the solution cos 2x; there is no real root, and there is a solution
-  assert.ok(sameList([], []) && rootsOf(ode(1, 0, 4)).kind === 'complex' && close(imaginaryPartOf(ode(1, 0, 4)), 2) && solves(ode(1, 0, 4), (x) => 1.3 * Math.cos(2 * x) - 0.4 * Math.sin(2 * x)) && !solves(ode(1, 0, 4), (x) => Math.exp(2 * x)));
+  // Eve: y'' + 100y = 0 has the complex roots +/- 10i and the solution cos 10x; there is no real root, and there is a solution
+  assert.ok(rootsOf(ode(1, 0, 100)).kind === 'complex' && close(imaginaryPartOf(ode(1, 0, 100)), 10) && solves(ode(1, 0, 100), (x) => 1.3 * Math.cos(10 * x) - 0.4 * Math.sin(10 * x)) && !solves(ode(1, 0, 100), (x) => Math.exp(10 * x)));
   // Faye: at x = 1 with A = B = 1, e + e^2 is 10.107 and 2e^3 is 40.171
   assert.equal(roundTo3(e + e ** 2), 10.107);
   assert.equal(roundTo3(2 * e ** 3), 40.171);
@@ -592,6 +592,7 @@ test('the roots, solutions and values the lessons work out are right', () => {
   const accept = (eq, y) => assert.ok(solves(eq, y), `a solution of ${eq.a} y'' + ${eq.b} y' + ${eq.c} y`);
   // lesson 1: each worked example's roots and solutions
   const lessonOne = [
+    [ode(1, -8, 15), [3, 5]],
     [ode(1, -5, 6), [2, 3]], [ode(1, 1, -6), [2, -3]], [ode(2, -1, -6), [2, -1.5]], [ode(1, 0, -9), [3, -3]], [ode(1, -3, 0), [0, 3]],
     [ode(1, 2, -4), [-1 + Math.sqrt(5), -1 - Math.sqrt(5)]], [ode(1, 3, -10), [2, -5]],
   ];
@@ -682,6 +683,16 @@ test('the roots, solutions and values the lessons work out are right', () => {
       assert.ok(close(a * (2 * m + m * m * x) + b * (1 + m * x) + c * x, x * (a * m * m + b * m + c) + (2 * a * m + b), 1e-9) && close(2 * a * m + b, 0, 1e-9));
     }
   }
+  assert.ok(solves(ode(1, 1, -6), (x) => 1.3 * Math.exp(2 * x) - 0.7 * Math.exp(-3 * x)));
+  const secondSolution = (x) => x * Math.exp(-2 * x); // y' = (1 - 2x)e^(-2x), y'' = (-4 + 4x)e^(-2x), and the bracket sums to 0
+  assert.ok(solves(ode(1, 4, 4), secondSolution) && [0.4, 1.3].every((x) => close(derivative(secondSolution, x), (1 - 2 * x) * Math.exp(-2 * x), 1e-6) && close(secondDerivative(secondSolution, x), (-4 + 4 * x) * Math.exp(-2 * x), 1e-5) && close(-4 + 4 * x + 4 * (1 - 2 * x) + 4 * x, 0)));
+  // the reasons in lesson 5: the bracket A cos qx + B sin qx is never larger in size than |A| + |B|, and its zeros are pi/q apart
+  for (const [constantA, constantB, q] of [[2, -3, 4], [1, 0, 2], [-0.5, 1.5, 3]]) {
+    const bracket = (x) => constantA * Math.cos(q * x) + constantB * Math.sin(q * x);
+    for (let x = 0; x < 7; x += 0.05) assert.ok(Math.abs(bracket(x)) <= Math.abs(constantA) + Math.abs(constantB) + 1e-12);
+    const crossings = zerosOf(bracket, 0.01, 5);
+    assert.ok(crossings.length > 2 && crossings.slice(1).every((x, index) => close(x - crossings[index], Math.PI / q, 1e-6)));
+  }
   const sine = (x) => Math.exp(-x) * Math.sin(2 * x);
   assert.ok(solves(ode(1, 2, 5), sine) && [0.4, 1.3].every((x) => close(derivative(sine, x), Math.exp(-x) * (2 * Math.cos(2 * x) - Math.sin(2 * x)), 1e-6) && close(secondDerivative(sine, x), Math.exp(-x) * (-4 * Math.cos(2 * x) - 3 * Math.sin(2 * x)), 1e-5)));
   assert.ok(solves(ode(1, 2, 5), (x) => 1.3 * Math.exp(-x) * Math.cos(2 * x) + 0.6 * Math.exp(-x) * Math.sin(2 * x)));
@@ -719,10 +730,13 @@ test('the exam solutions and the mixed-review values the page states are right',
   assert.ok(close(threeA, 1) && close(threeB, 1) && roundTo3(Math.PI / 2) === 1.571);
   const threeSolution = particularSolution(questionThree, 1, 6);
   assert.ok(close(zerosOf(threeSolution, 0.001, 3)[0], (3 * Math.PI) / 16, 1e-6) && close(Math.tan((3 * Math.PI) / 4), -1, 1e-9));
+  // question 4: y = (3 + 8x)e^(-4x) has y' = (-4 - 32x)e^(-4x), zero only at x = -1/8, where y = 2 sqrt(e)
+  const fourSolution = particularSolution(ode(1, 8, 16), 3, -4);
+  assert.ok([-0.5, 0, 0.7].every((x) => close(derivative(fourSolution, x), (-4 - 32 * x) * Math.exp(-4 * x), 1e-4)) && close(derivative(fourSolution, -1 / 8), 0, 1e-6) && close(fourSolution(-1 / 8), 2 * Math.sqrt(e), 1e-6));
   // mixed review: y'' - 2y' + y = 0 with (3, 2) is (3 - x)e^x; y'' + 4y' + 5y = 0 gives B = 7; y'' + 6y' + 5y = 0 gives e^(-x) - e^(-5x) with its peak at ln(5)/4
   assert.ok(close(particularSolution(ode(1, -2, 1), 3, 2)(2), Math.exp(2), 1e-6) && roundTo3(Math.exp(2)) === 7.389 && roundTo3(7 * Math.exp(2)) === 51.723);
   assert.ok(close(particularSolution(ode(1, 6, 5), 0, 4)(0.9), Math.exp(-0.9) - Math.exp(-4.5), 1e-6) && roundTo3(Math.log(5) / 4) === 0.402);
-  assert.ok(close(particularSolution(ode(1, -6, 9), 1, 0)(0.2), (1 - 0.6) * Math.exp(0.6), 1e-6));
+  assert.ok(close(particularSolution(ode(1, -6, 9), 2, -1)(0.2), (2 - 1.4) * Math.exp(0.6), 1e-6));
   assert.ok(close(particularSolution(ode(1, -1, -2), 0, 3)(Math.LN2), 3.5, 1e-6));
   assert.ok(close(particularSolution(ode(1, 2, 2), 2, -2)(0.8), 2 * Math.exp(-0.8) * Math.cos(0.8), 1e-6));
 });

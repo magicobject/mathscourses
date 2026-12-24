@@ -2,7 +2,7 @@
 <section class="hero book-hero">
   <div class="wrap" style="grid-template-columns:1fr;">
     <div>
-      <span class="eyebrow">Hyperbolic functions &middot; Part 3</span>
+      <span class="eyebrow">Hyperbolic functions &middot; Part 2</span>
       <h1>Calculus of hyperbolic functions</h1>
       <p class="lead">Differentiate {m:sinh(x)} and you get {m:cosh(x)}. Differentiate {m:cosh(x)} and you get {m:sinh(x)}, with no minus sign to remember. The calculus of the {term:hyperbolic-functions|hyperbolic functions} is tidier than the calculus of sine and cosine, and it opens a door that trig does not: the integral of {m:frac(1, sqrt(x^2+a^2))}, which is {m:sinh^(-1)(frac(x, a))}. This page {term:derivative-of-hyperbolic-functions|differentiates the hyperbolic functions} and their inverses, integrates them, learns the two {term:standard-hyperbolic-integrals|standard integrals} with a square root, and shows how to choose between a hyperbolic and a trig substitution, including when you must {term:completing-the-square-under-a-root|complete the square} first.</p>
       <p class="where-use"><b>Where you will use this:</b> in exam questions that ask for an exact answer such as {m:ln 3}, in finding stationary points of curves built from {m:sinh} and {m:cosh}, and in the topic on arc length and {term:surface-area-of-revolution|surface area of revolution}, where integrals of this kind can turn up.</p>
@@ -16,11 +16,11 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Calculus of hyperbolic functions</span></nav>
     {roadmap}
     {prereqs}
-    <div class="key"><p>This page builds on <a href="hyperbolic-functions.html">Hyperbolic functions</a>, <a href="inverse-hyperbolic.html">Inverse hyperbolic functions</a> and <a href="inverse-trig-calculus.html">Calculus of inverse trig functions</a>. You need the definitions of {m:sinh}, {m:cosh} and {m:tanh} in terms of {m:e^x}, the identity {m:cosh^2(x)-sinh^2(x)=1}, the inverse functions, and how to complete the square and use the chain rule. The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p>This page builds on <a href="hyperbolic-functions.html">Hyperbolic functions</a>, <a href="inverse-hyperbolic.html">Inverse hyperbolic functions</a> and <a href="inverse-trig-calculus.html">Calculus of inverse trig functions</a>, and on two A-level topics, <a href="../a-level/differentiation-implicit-param.html">Implicit and parametric differentiation</a> and <a href="../a-level/integration-parts.html">Integration by parts</a>. You need the definitions of {m:sinh}, {m:cosh} and {m:tanh} in terms of {m:e^x}, the identity {m:cosh^2(x)-sinh^2(x)=1} and the inverse functions. You also need to complete the square, to use the chain, product and quotient rules, to integrate {m:frac(f'(x), f(x))}, and to change the limits in a substitution. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-differentiating-sinh-cosh-and-tanh">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
     <p><b>Which exam boards need this?</b> Further Maths specifications generally include differentiating and integrating the hyperbolic functions, and the two standard integrals {m:frac(1, sqrt(x^2+a^2))} and {m:frac(1, sqrt(x^2-a^2))}. Boards differ over which derivatives you must remember and which are printed in the formula booklet, and over how far {term:hyperbolic-substitution|hyperbolic substitution} goes, so check your own specification for what is given and what you must learn.</p>
     <p><b>Names.</b> This page writes the inverse of {m:sinh} as {m:sinh^(-1)(x)}, like {m:sin^(-1)(x)} in the A-level course. Some textbooks and formula booklets use other names: {m:arsinh(x)} or {m:arcsinh(x)}. The same goes for {m:cosh^(-1)} (arcosh, arccosh) and {m:tanh^(-1)} (artanh, arctanh). The answer boxes accept every spelling.</p>
-    <p><b>Calculator or by hand?</b> Exact answers, such as {m:ln 3} or {m:frac(2, 3)}, are done by hand. A scientific calculator has keys for {m:sinh}, {m:cosh}, {m:tanh} and their inverses, usually behind a hyperbolic button. Use them to turn an exact answer into a decimal, or to check a result. If yours does not have an inverse key, the logarithm forms from the last topic always work.</p></div>
+    <p><b>Calculator or by hand?</b> Exact answers, such as {m:ln 3} or {m:frac(2, 3)}, are done by hand. A scientific calculator has keys for {m:sinh}, {m:cosh}, {m:tanh} and their inverses, usually behind a hyperbolic button. Use them to turn an exact answer into a decimal, or to check a result. If yours does not have an inverse key, the logarithm forms from Inverse hyperbolic functions always work.</p></div>
   </div>
 </section>
 
@@ -34,7 +34,7 @@
         <li>Type an answer that is a formula on one line, with brackets round a numerator or a denominator that has more than one term: <span class="typed">1/(x^2+4)</span>. Type a square root as <span class="typed">sqrt(x^2+4)</span>, and a hyperbolic function with brackets round what is inside: <span class="typed">cosh(2x)</span>. Type an inverse as <span class="typed">sinh^-1(x/2)</span>.</li>
         <li>Do not type the constant of integration, {m:+c}. The questions say when to leave it out.</li>
         <li>Type a fraction like <span class="typed">7/12</span> and a negative number like <span class="typed">-3</span>, with the minus sign first.</li>
-        <li>An exact answer that has a logarithm in it is asked for in parts: the question gives the answer as {m:ln(k)} and asks for the number {m:k}. A decimal answer says how many decimal places.</li>
+        <li>An exact answer that has a logarithm in it is asked for in parts: the question gives the answer as {m:ln(N)} and asks for the number {m:N}. A decimal answer says how many decimal places.</li>
         <li>Questions where you choose between formulas are multiple choice, or are written on paper and marked by you against a mark scheme.</li>
       </ul>
     </div>
@@ -66,13 +66,13 @@
     </div>
     <details class="recap"><summary>Quick recap of earlier topics (skip it if you are confident)</summary>
     <div class="q" data-answers="2" data-mode="value">
-      <p class="qtext">{m:sinh^(-1)(frac(3, 4))=ln(k)}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>Find a number {m:k} with {m:sinh(ln(k))=frac(3, 4)}.</li><li>{m:sinh(ln(k))=frac(k-frac(1, k), 2)}. Try {m:k=2}.</li></ol>
+      <p class="qtext">{m:sinh^(-1)(frac(3, 4))=ln(N)}. Find {m:N}. Type only the number.</p>
+      <ol class="ladder"><li>Find a number {m:N} with {m:sinh(ln(N))=frac(3, 4)}.</li><li>{m:sinh(ln(N))=frac(N-frac(1, N), 2)}. Try {m:N=2}.</li></ol>
       <ul class="wrong">
-        <li data-if="3/4">That is the input copied inside the logarithm. {m:sinh(ln 2)=frac(2-frac(1, 2), 2)=frac(3, 4)}, so {m:sinh^(-1)(frac(3, 4))=ln 2} and {m:k=2}.</li>
-        <li data-if="1/2">That gives {m:ln(frac(1, 2))=-ln 2}, which is {m:sinh^(-1)(-frac(3, 4))}, the answer for the negative input. For {m:+frac(3, 4)}, {m:k=2}.</li>
+        <li data-if="3/4">That is the input copied inside the logarithm. {m:sinh(ln 2)=frac(2-frac(1, 2), 2)=frac(3, 4)}, so {m:sinh^(-1)(frac(3, 4))=ln 2} and {m:N=2}.</li>
+        <li data-if="1/2">That gives {m:ln(frac(1, 2))=-ln 2}, which is {m:sinh^(-1)(-frac(3, 4))}, the answer for the negative input. For {m:+frac(3, 4)}, {m:N=2}.</li>
       </ul>
-      <div class="solution"><p>{m:sinh(ln 2)=frac(2-frac(1, 2), 2)=frac(3, 4)}, so {m:sinh^(-1)(frac(3, 4))=ln 2} and {m:k=2}.</p></div>
+      <div class="solution"><p>{m:sinh(ln 2)=frac(2-frac(1, 2), 2)=frac(3, 4)}, so {m:sinh^(-1)(frac(3, 4))=ln 2} and {m:N=2}.</p></div>
     </div>
     <div class="q" data-answers="4" data-mode="value">
       <p class="qtext">{m:x^2-6x+13=(x-3)^2+k}. Find {m:k}. Type only the number.</p>
@@ -111,7 +111,7 @@
       <ol class="steps"><li>Quotient rule with {m:u=sinh(x)} and {m:v=cosh(x)}: {m:u'=cosh(x)} and {m:v'=sinh(x)}.</li><li>The derivative of {m:tanh(x)} is {m:frac(cosh(x)cosh(x)-sinh(x)sinh(x), cosh^2(x))}, which is {m:frac(cosh^2(x)-sinh^2(x), cosh^2(x))}.</li><li>The numerator is 1, because {m:cosh^2(x)-sinh^2(x)=1}. So {m:frac(d, dx)tanh(x)=frac(1, cosh^2(x))=sech^2(x)}.</li></ol>
     </div>
     <div class="key">
-      <p><b>Key idea:</b> {m:frac(d, dx)sinh(x)=cosh(x)}, {m:frac(d, dx)cosh(x)=sinh(x)} and {m:frac(d, dx)tanh(x)=sech^2(x)=frac(1, cosh^2(x))}. With a number {m:k} multiplying {m:x}, the chain rule gives {m:frac(d, dx)sinh(kx)=k cosh(kx)}, {m:frac(d, dx)cosh(kx)=k sinh(kx)} and {m:frac(d, dx)tanh(kx)=k sech^2(kx)}. Put a function {m:u} inside and each result is multiplied by {m:u'}. The signs never change, unlike {m:cos}.</p>
+      <p><b>Key idea:</b> {m:frac(d, dx)sinh(x)=cosh(x)}, {m:frac(d, dx)cosh(x)=sinh(x)} and {m:frac(d, dx)tanh(x)=sech^2(x)=frac(1, cosh^2(x))}. With a number {m:k} multiplying {m:x}, the chain rule gives {m:frac(d, dx)sinh(kx)=k cosh(kx)}, {m:frac(d, dx)cosh(kx)=k sinh(kx)} and {m:frac(d, dx)tanh(kx)=k sech^2(kx)}. Put a function {m:f(x)} inside and each result is multiplied by {m:f'(x)}. The signs never change, unlike {m:cos}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a multiple of x inside</h3>
@@ -145,8 +145,8 @@
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>Differentiate {m:cosh(7x)}.</p>
-      <ol class="steps"><li>The inside is {m:u=7x}, so {m:u'=a}, where {m:a=}<span class="blank" data-answers="7">___</span>.</li><li>The second derivative of {m:cosh(7x)} is {m:m cosh(7x)}, where {m:m=}<span class="blank" data-answers="49">___</span>.</li></ol>
+      <p>Differentiate {m:cosh(7x)}, then differentiate again.</p>
+      <ol class="steps"><li>The inside is {m:u=7x}, so {m:u'=}<span class="blank" data-answers="7">___</span>, and that number multiplies {m:sinh(7x)}.</li><li>Differentiate again. The second derivative is a number times {m:cosh(7x)}, and that number is <span class="blank" data-answers="49">___</span>.</li></ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:frac(d, dx)cosh(7x)=7sinh(7x)}, and differentiating again gives {m:49cosh(7x)}.</p></details>
     </div>
   </div>
@@ -244,7 +244,7 @@
 <section>
   <div class="wrap narrow">
     <h2>2. Differentiating the inverse hyperbolic functions</h2>
-    <p>The inverse functions come from the same method as the inverse trig functions. Write {m:y=sinh^(-1)(x)}, which means {m:sinh(y)=x}, differentiate both sides with respect to {m:x}, and use the identity {m:cosh^2(y)-sinh^2(y)=1} to get rid of {m:y}.</p>
+    <p>The inverse functions come from the same method as the inverse trig functions. Write {m:y=sinh^(-1)(x)}, which means {m:sinh(y)=x}, and use <b>implicit differentiation</b>: differentiate both sides with respect to {m:x}. A function of {m:y} is differentiated with respect to {m:y} and then multiplied by {m:frac(dy, dx)}, which is the chain rule. Then use the identity {m:cosh^2(y)-sinh^2(y)=1} to get rid of {m:y}.</p>
     <div class="worked">
       <h3>Worked example: where the result for inverse sinh comes from</h3>
       <p>Find {m:frac(dy, dx)} when {m:y=sinh^(-1)(x)}.</p>
@@ -261,7 +261,7 @@
       <ol class="steps"><li>{m:y=tanh^(-1)(x)} means {m:tanh(y)=x}. Differentiate both sides: {m:sech^2(y)frac(dy, dx)=1}.</li><li>Use {m:sech^2(y)=1-tanh^2(y)=1-x^2}.</li><li>So {m:frac(dy, dx)=frac(1, 1-x^2)}.</li></ol>
     </div>
     <div class="key">
-      <p><b>Key idea:</b> {m:frac(d, dx)sinh^(-1)(x)=frac(1, sqrt(x^2+1))}, {m:frac(d, dx)cosh^(-1)(x)=frac(1, sqrt(x^2-1))} for {m:x>1}, and {m:frac(d, dx)tanh^(-1)(x)=frac(1, 1-x^2)} for {m:-1<x<1}. Put a function {m:u} inside, and the chain rule multiplies each one by {m:u'}. Compare the three square roots: {m:arcsin} has {m:1-x^2} under a root, {m:sinh^(-1)} has {m:x^2+1}, and {m:cosh^(-1)} has {m:x^2-1}.</p>
+      <p><b>Key idea:</b> {m:frac(d, dx)sinh^(-1)(x)=frac(1, sqrt(x^2+1))}, {m:frac(d, dx)cosh^(-1)(x)=frac(1, sqrt(x^2-1))} for {m:x>1}, and {m:frac(d, dx)tanh^(-1)(x)=frac(1, 1-x^2)} for {m:-1<x<1}. Put a function {m:f(x)} inside, and the chain rule multiplies each one by {m:f'(x)}. Compare the three square roots: {m:arcsin} has {m:1-x^2} under a root, {m:sinh^(-1)} has {m:x^2+1}, and {m:cosh^(-1)} has {m:x^2-1}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a multiple of x inside</h3>
@@ -296,13 +296,13 @@
     </div>
     <div class="worked">
       <h3>Worked example: a check from the logarithm form</h3>
-      <p>The last topic showed {m:sinh^(-1)(x)=ln(x+sqrt(x^2+1))}. Differentiate that, and see whether the answer agrees.</p>
+      <p>Inverse hyperbolic functions showed {m:sinh^(-1)(x)=ln(x+sqrt(x^2+1))}. Differentiate that, and see whether the answer agrees.</p>
       <ol class="steps"><li>Let {m:s=sqrt(x^2+1)}. Then {m:frac(d, dx)s=frac(x, s)}, so {m:frac(d, dx)(x+s)=1+frac(x, s)=frac(s+x, s)}.</li><li>{m:frac(d, dx)ln(x+s)=frac(1, x+s)frac(s+x, s)=frac(1, s)}.</li><li>That is {m:frac(1, sqrt(x^2+1))}, the same answer as before.</li></ol>
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>Differentiate {m:cosh^(-1)(5x)}.</p>
-      <ol class="steps"><li>The inside is {m:u=5x}, so {m:u'=a}, where {m:a=}<span class="blank" data-answers="5">___</span>.</li><li>{m:u^2-1=(5x)^2-1=kx^2-1}, where {m:k=}<span class="blank" data-answers="25">___</span>.</li></ol>
+      <ol class="steps"><li>The inside is {m:u=5x}, so {m:u'=}<span class="blank" data-answers="5">___</span>. This is the numerator.</li><li>Under the root is {m:u^2-1=(5x)^2-1}. When the bracket is expanded, the number in front of {m:x^2} is <span class="blank" data-answers="25">___</span>.</li></ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:frac(d, dx)cosh^(-1)(5x)=frac(5, sqrt(25x^2-1))}.</p></details>
     </div>
   </div>
@@ -338,14 +338,14 @@
       </ul>
       <div class="solution"><p>{m:frac(d, dx)tanh^(-1)(4x)=frac(4, 1-(4x)^2)=frac(4, 1-16x^2)}.</p></div>
     </div>
-    <div class="q" data-answers="1/sqrt(x^2+4);1/sqrt(4+x^2);1/(2sqrt(1+x^2/4))" data-mode="exact">
-      <p class="qtext">Differentiate {m:sinh^(-1)(frac(x, 2))} with respect to {m:x}. Type your answer on one line, like <span class="typed">6/(2+x^3)</span>.</p>
-      <ol class="ladder"><li>The inside is {m:u=frac(x, 2)}, so {m:u'=frac(1, 2)}.</li><li>{m:1+frac(x^2, 4)=frac(4+x^2, 4)}, and the square root of that is {m:frac(sqrt(4+x^2), 2)}.</li></ol>
+    <div class="q" data-answers="1/sqrt(x^2+36);1/sqrt(36+x^2);1/(6sqrt(1+x^2/36))" data-mode="exact">
+      <p class="qtext">Differentiate {m:sinh^(-1)(frac(x, 6))} with respect to {m:x}. Type your answer on one line, like <span class="typed">6/(2+x^3)</span>.</p>
+      <ol class="ladder"><li>The inside is {m:u=frac(x, 6)}, so {m:u'=frac(1, 6)}.</li><li>{m:1+frac(x^2, 36)=frac(36+x^2, 36)}, and the square root of that is {m:frac(sqrt(36+x^2), 6)}.</li></ol>
       <ul class="wrong">
-        <li data-if="1/sqrt(1+x^2/4)">You forgot the factor {m:u'=frac(1, 2)} in the numerator. The chain rule multiplies by the derivative of the inside, and the answer simplifies to {m:frac(1, sqrt(x^2+4))}.</li>
-        <li data-if="1/(2sqrt(1+x^2))">You did not divide {m:x} by 2 inside the root. {m:u^2=frac(x^2, 4)}, so the denominator has {m:sqrt(1+frac(x^2, 4))}, and the answer simplifies to {m:frac(1, sqrt(x^2+4))}.</li>
+        <li data-if="1/sqrt(1+x^2/36)">You forgot the factor {m:u'=frac(1, 6)} in the numerator. The chain rule multiplies by the derivative of the inside, and the answer simplifies to {m:frac(1, sqrt(x^2+36))}.</li>
+        <li data-if="1/(6sqrt(1+x^2))">You did not divide {m:x} by 6 inside the root. {m:u^2=frac(x^2, 36)}, so the denominator has {m:sqrt(1+frac(x^2, 36))}, and the answer simplifies to {m:frac(1, sqrt(x^2+36))}.</li>
       </ul>
-      <div class="solution"><p>{m:frac(frac(1, 2), sqrt(1+frac(x^2, 4)))=frac(frac(1, 2), frac(sqrt(4+x^2), 2))=frac(1, sqrt(x^2+4))}.</p></div>
+      <div class="solution"><p>{m:frac(frac(1, 6), sqrt(1+frac(x^2, 36)))=frac(frac(1, 6), frac(sqrt(36+x^2), 6))=frac(1, sqrt(x^2+36))}.</p></div>
     </div>
     <div class="q" data-answers="2x/sqrt(1+x^4);2x/sqrt(x^4+1)" data-mode="exact">
       <p class="qtext">Differentiate {m:sinh^(-1)(x^2)} with respect to {m:x}. Type your answer on one line, like <span class="typed">6/(2+x^3)</span>.</p>
@@ -385,14 +385,14 @@
       <div class="solution"><p>{m:frac(d, dx)tanh^(-1)(2x)=frac(2, 1-4x^2)}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which of these functions has derivative {m:frac(1, sqrt(x^2+16))}?</p>
+      <p class="qtext">Which of these functions has derivative {m:frac(1, sqrt(x^2+100))}?</p>
       <ul class="options">
-        <li data-correct>{m:sinh^(-1)(frac(x, 4))}</li>
-        <li data-why="The derivative of this is one over the root of x squared plus one. It does not have the sixteen, which comes from dividing x by four inside.">{m:sinh^(-1)(x)}</li>
-        <li data-why="This is a quarter of the right answer. The one over four from the chain rule is already cancelled by the root, so no extra factor is needed.">{m:frac(1, 4)sinh^(-1)(frac(x, 4))}</li>
+        <li data-correct>{m:sinh^(-1)(frac(x, 10))}</li>
+        <li data-why="The derivative of this is one over the root of x squared plus one. It does not have the hundred, which comes from dividing x by ten inside.">{m:sinh^(-1)(x)}</li>
+        <li data-why="This is a tenth of the right answer. The one over ten from the chain rule is already cancelled by the root, so no extra factor is needed.">{m:frac(1, 10)sinh^(-1)(frac(x, 10))}</li>
       </ul>
-      <ol class="ladder"><li>Remember the worked example with {m:sinh^(-1)(frac(x, 3))}.</li><li>The same pattern works with 4 in place of 3.</li></ol>
-      <div class="solution"><p>{m:frac(d, dx)sinh^(-1)(frac(x, 4))=frac(frac(1, 4), sqrt(frac(x^2, 16)+1))=frac(1, sqrt(x^2+16))}.</p></div>
+      <ol class="ladder"><li>Remember the worked example with {m:sinh^(-1)(frac(x, 3))}.</li><li>The same pattern works with 10 in place of 3.</li></ol>
+      <div class="solution"><p>{m:frac(d, dx)sinh^(-1)(frac(x, 10))=frac(frac(1, 10), sqrt(frac(x^2, 100)+1))=frac(1, sqrt(x^2+100))}.</p></div>
     </div>
   </div>
 </section>
@@ -400,7 +400,7 @@
 <section>
   <div class="wrap narrow">
     <h2>3. Integrating hyperbolic functions</h2>
-    <p>Integration undoes differentiation, so the results of lesson 1 run backwards. Because {m:sinh} and {m:cosh} differentiate to each other with no signs to track, their integrals are as tidy. The one new idea is that {m:tanh} is a fraction whose numerator is the derivative of its denominator, so its integral is a logarithm.</p>
+    <p>Integration undoes differentiation, so the results of lesson 1 run backwards. For example, {m:frac(d, dx)cosh(3x)=3sinh(3x)}, so {m:int()3sinh(3x)dx=cosh(3x)+c}, and dividing by 3 gives {m:int()sinh(3x)dx=frac(1, 3)cosh(3x)+c}. Because {m:sinh} and {m:cosh} differentiate to each other with no signs to track, their integrals are as tidy. The one new idea is that {m:tanh} is a fraction whose numerator is the derivative of its denominator, so its integral is a logarithm.</p>
     <div class="key">
       <p><b>Key idea:</b> {m:int()sinh(x)dx=cosh(x)+c}, {m:int()cosh(x)dx=sinh(x)+c} and {m:int()sech^2(x)dx=tanh(x)+c}. With {m:kx} inside, divide by {m:k}: {m:int()sinh(kx)dx=frac(1, k)cosh(kx)+c}, and so on. Also {m:int()tanh(x)dx=ln(cosh(x))+c}: {m:cosh(x)} is never below 1, so it needs no modulus signs. For squares, use {m:cosh(2x)=2cosh^2(x)-1=1+2sinh^2(x)} to get {m:cosh^2(x)=frac(1+cosh(2x), 2)} and {m:sinh^2(x)=frac(cosh(2x)-1, 2)}.</p>
     </div>
@@ -444,10 +444,15 @@
       <p>Find {m:int()cosh(x)sinh^3(x)dx}.</p>
       <ol class="steps"><li>Let {m:u=sinh(x)}. Then {m:frac(du, dx)=cosh(x)}, so {m:cosh(x)dx} becomes {m:du}.</li><li>{m:int()u^3du=frac(u^4, 4)}, so the answer is {m:frac(sinh^4(x), 4)+c}.</li></ol>
     </div>
+    <div class="worked">
+      <h3>Worked example: integration by parts</h3>
+      <p>Find {m:int()x sinh(2x)dx}.</p>
+      <ol class="steps"><li>This is a product, and {m:x} gets simpler when it is differentiated. Take {m:u=x} and {m:frac(dv, dx)=sinh(2x)}, so {m:frac(du, dx)=1} and {m:v=frac(1, 2)cosh(2x)}.</li><li>Parts: {m:int()u frac(dv, dx)dx=u v-int()v frac(du, dx)dx}. Here that is {m:frac(x, 2)cosh(2x)-int()frac(1, 2)cosh(2x)dx}.</li><li>The last integral is {m:frac(1, 4)sinh(2x)}, so the answer is {m:frac(x, 2)cosh(2x)-frac(1, 4)sinh(2x)+c}.</li></ol>
+    </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>Work out {m:int(0, frac(ln 2, 5))cosh(5x)dx}.</p>
-      <ol class="steps"><li>{m:int()cosh(5x)dx=frac(1, k)sinh(5x)}, where {m:k=}<span class="blank" data-answers="5">___</span>.</li><li>At the upper limit {m:5x=ln 2}, and {m:sinh(ln 2)=frac(m, 4)}, where {m:m=}<span class="blank" data-answers="3">___</span>.</li></ol>
+      <ol class="steps"><li>To integrate {m:cosh(5x)}, divide {m:sinh(5x)} by <span class="blank" data-answers="5">___</span>.</li><li>At the upper limit {m:5x=ln 2}, and {m:sinh(ln 2)=}<span class="blank" data-answers="3/4;0.75">___</span>. At the lower limit the value is 0.</li></ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:frac(1, 5)sinh(ln 2)-frac(1, 5)sinh(0)=frac(1, 5)*frac(3, 4)=frac(3, 20)}.</p></details>
     </div>
   </div>
@@ -456,15 +461,15 @@
 <section class="ckw">
   <div class="wrap narrow">
     <h2>Check your knowledge: integrating hyperbolic functions</h2>
-    <div class="q" data-answers="cosh(3x)/3;(1/3)cosh(3x)" data-mode="exact">
-      <p class="qtext">Find {m:int()sinh(3x)dx}. Leave out the {m:+c}. Type your answer on one line, like <span class="typed">6/(2+x^3)</span>.</p>
-      <ol class="ladder"><li>The integral of {m:sinh(u)} is {m:cosh(u)}.</li><li>The inside is {m:3x}, so divide by 3.</li></ol>
+    <div class="q" data-answers="cosh(8x)/8;(1/8)cosh(8x)" data-mode="exact">
+      <p class="qtext">Find {m:int()sinh(8x)dx}. Leave out the {m:+c}. Type your answer on one line, like <span class="typed">6/(2+x^3)</span>.</p>
+      <ol class="ladder"><li>The integral of {m:sinh(u)} is {m:cosh(u)}.</li><li>The inside is {m:8x}, so divide by 8.</li></ol>
       <ul class="wrong">
-        <li data-if="3cosh(3x)">You multiplied by 3, but integrating divides by the number in front of {m:x}. The answer is {m:frac(1, 3)cosh(3x)}, whose derivative is {m:sinh(3x)}, not {m:3cosh(3x)}.</li>
-        <li data-if="cosh(3x)">You forgot the {m:frac(1, 3)}. Differentiating {m:cosh(3x)} gives {m:3sinh(3x)}, which is three times too big, so the answer is {m:frac(1, 3)cosh(3x)}.</li>
-        <li data-if="-cosh(3x)/3">You put in the minus sign that belongs to the integral of {m:sin}. The integral of {m:sinh} is {m:cosh} with no minus sign, so the answer is {m:frac(1, 3)cosh(3x)}.</li>
+        <li data-if="8cosh(8x)">You multiplied by 8, but integrating divides by the number in front of {m:x}. The answer is {m:frac(1, 8)cosh(8x)}, whose derivative is {m:sinh(8x)}, not {m:8cosh(8x)}.</li>
+        <li data-if="cosh(8x)">You forgot the {m:frac(1, 8)}. Differentiating {m:cosh(8x)} gives {m:8sinh(8x)}, which is eight times too big, so the answer is {m:frac(1, 8)cosh(8x)}.</li>
+        <li data-if="-cosh(8x)/8">You put in the minus sign that belongs to the integral of {m:sin}. The integral of {m:sinh} is {m:cosh} with no minus sign, so the answer is {m:frac(1, 8)cosh(8x)}.</li>
       </ul>
-      <div class="solution"><p>{m:int()sinh(3x)dx=frac(1, 3)cosh(3x)+c}.</p></div>
+      <div class="solution"><p>{m:int()sinh(8x)dx=frac(1, 8)cosh(8x)+c}.</p></div>
     </div>
     <div class="q" data-answers="2sinh(x/2)" data-mode="exact">
       <p class="qtext">Find {m:int()cosh(frac(x, 2))dx}. Leave out the {m:+c}. Type your answer on one line, like <span class="typed">6/(2+x^3)</span>.</p>
@@ -484,14 +489,15 @@
       </ul>
       <div class="solution"><p>{m:int()sech^2(2x)dx=frac(1, 2)tanh(2x)+c}.</p></div>
     </div>
-    <div class="q" data-answers="ln(cosh(x));ln(cosh x)" data-mode="exact">
-      <p class="qtext">Find {m:int()tanh(x)dx}. Leave out the {m:+c}. Type your answer on one line, like <span class="typed">6/(2+x^3)</span>.</p>
-      <ol class="ladder"><li>Write {m:tanh(x)=frac(sinh(x), cosh(x))}.</li><li>The numerator is the derivative of the denominator.</li></ol>
+    <div class="q" data-answers="ln(cosh(6x))/6;(1/6)ln(cosh(6x))" data-mode="exact">
+      <p class="qtext">Find {m:int()tanh(6x)dx}. Leave out the {m:+c}. Type your answer on one line, like <span class="typed">6/(2+x^3)</span>.</p>
+      <ol class="ladder"><li>Write {m:tanh(6x)=frac(sinh(6x), cosh(6x))}.</li><li>The derivative of the denominator is {m:6sinh(6x)}, which is 6 times the numerator.</li></ol>
       <ul class="wrong">
-        <li data-if="ln(sinh(x))">You put {m:sinh} inside the logarithm. {m:tanh(x)=frac(sinh(x), cosh(x))}, and the numerator is the derivative of the denominator, so the answer is {m:ln(cosh(x))}. The derivative of {m:ln(sinh(x))} is {m:coth(x)}.</li>
-        <li data-if="1/cosh^2(x)">That is the derivative of {m:tanh(x)}, so you differentiated instead of integrating. The integral is {m:ln(cosh(x))}.</li>
+        <li data-if="ln(cosh(6x))">You forgot the {m:frac(1, 6)}. Differentiating {m:ln(cosh(6x))} gives {m:frac(6sinh(6x), cosh(6x))=6tanh(6x)}, six times too big, so the answer is {m:frac(1, 6)ln(cosh(6x))}.</li>
+        <li data-if="ln(sinh(6x))/6">You put {m:sinh} inside the logarithm. The denominator of {m:frac(sinh(6x), cosh(6x))} goes inside, so the answer is {m:frac(1, 6)ln(cosh(6x))}.</li>
+        <li data-if="6/cosh^2(6x)">That is the derivative of {m:tanh(6x)}, so you differentiated instead of integrating. The integral is {m:frac(1, 6)ln(cosh(6x))}.</li>
       </ul>
-      <div class="solution"><p>{m:int()frac(sinh(x), cosh(x))dx=ln(cosh(x))+c}.</p></div>
+      <div class="solution"><p>{m:int()frac(sinh(6x), cosh(6x))dx=frac(1, 6)int()frac(6sinh(6x), cosh(6x))dx=frac(1, 6)ln(cosh(6x))+c}.</p></div>
     </div>
     <div class="q" data-answers="cosh^3(x)/3;(1/3)cosh^3(x)" data-mode="exact">
       <p class="qtext">Find {m:int()sinh(x)cosh^2(x)dx}. Leave out the {m:+c}. Type your answer on one line, like <span class="typed">6/(2+x^3)</span>.</p>
@@ -540,14 +546,14 @@
       <div class="solution"><p>{m:int()cosh(4x)dx=frac(1, 4)sinh(4x)+c}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which of these is {m:int()frac(1, cosh^2(x))dx}?</p>
+      <p class="qtext">Which of these is {m:int()frac(8, cosh^2(4x))dx}?</p>
       <ul class="options">
-        <li data-correct>{m:tanh(x)}</li>
-        <li data-why="That is the integral of tanh, not of one over cosh squared. Differentiating it gives tanh of x, not one over cosh squared.">{m:ln(cosh(x))}</li>
-        <li data-why="Differentiating sech gives minus sech times tanh, not sech squared. The function whose derivative is one over cosh squared is tanh.">{m:sech(x)}</li>
+        <li data-correct>{m:2tanh(4x)}</li>
+        <li data-why="This multiplies by four, which is what differentiating does. Integrating divides by the number in front of x, so eight becomes two, not thirty-two.">{m:32tanh(4x)}</li>
+        <li data-why="This forgets to divide by the number in front of x. Differentiating it gives thirty-two over cosh squared of four x, which is four times too big.">{m:8tanh(4x)}</li>
       </ul>
-      <ol class="ladder"><li>{m:frac(1, cosh^2(x))=sech^2(x)}.</li><li>Which function differentiates to {m:sech^2(x)}?</li></ol>
-      <div class="solution"><p>{m:frac(d, dx)tanh(x)=sech^2(x)}, so {m:int()frac(1, cosh^2(x))dx=tanh(x)+c}.</p></div>
+      <ol class="ladder"><li>{m:frac(1, cosh^2(4x))=sech^2(4x)}.</li><li>Which function differentiates to {m:sech^2(4x)}, apart from a number in front?</li></ol>
+      <div class="solution"><p>{m:frac(d, dx)tanh(4x)=4sech^2(4x)}, so {m:int()8sech^2(4x)dx=2tanh(4x)+c}.</p></div>
     </div>
   </div>
 </section>
@@ -556,8 +562,9 @@
   <div class="wrap narrow">
     <h2>4. The standard integrals with a square root</h2>
     <p>Lesson 2 found {m:frac(d, dx)sinh^(-1)(frac(x, 3))=frac(1, sqrt(x^2+9))}. Run it backwards and you have an integral that trig substitution could do, but only with effort. For {m:frac(1, sqrt(x^2+a^2))} the answer comes straight from {m:sinh^(-1)}, and for {m:frac(1, sqrt(x^2-a^2))} from {m:cosh^(-1)}. The sign inside the root tells you which function to use.</p>
+    <p>The same steps work for any {m:a>0}: {m:frac(d, dx)sinh^(-1)(frac(x, a))=frac(frac(1, a), sqrt(frac(x^2, a^2)+1))}. Multiply the numerator and the denominator by {m:a}, and it is {m:frac(1, sqrt(x^2+a^2))}. For {m:cosh^(-1)(frac(x, a))} the only change is a minus sign in the root. &ldquo;Why it works&rdquo; gives the reason with a substitution.</p>
     <div class="key">
-      <p><b>Key idea:</b> For {m:a>0}: {m:int()frac(1, sqrt(x^2+a^2))dx=sinh^(-1)(frac(x, a))+c=ln(x+sqrt(x^2+a^2))+c}, and {m:int()frac(1, sqrt(x^2-a^2))dx=cosh^(-1)(frac(x, a))+c=ln(x+sqrt(x^2-a^2))+c} for {m:x>a}. Both forms are the same answer: the logarithm form differs from the {m:sinh^(-1)} form by the constant {m:ln(a)}, which {m:+c} absorbs. Compare the third look-alike from the last topic, {m:int()frac(1, sqrt(a^2-x^2))dx=arcsin(frac(x, a))+c}.</p>
+      <p><b>Key idea:</b> For {m:a>0}: {m:int()frac(1, sqrt(x^2+a^2))dx=sinh^(-1)(frac(x, a))+c=ln(x+sqrt(x^2+a^2))+c}, and {m:int()frac(1, sqrt(x^2-a^2))dx=cosh^(-1)(frac(x, a))+c=ln(x+sqrt(x^2-a^2))+c} for {m:x>a}. Both forms are the same answer: each logarithm form differs from the inverse form by the constant {m:ln(a)}, which {m:+c} absorbs. Compare the third look-alike, from Calculus of inverse trig functions: {m:int()frac(1, sqrt(a^2-x^2))dx=arcsin(frac(x, a))+c}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a plus sign inside the root</h3>
@@ -572,7 +579,7 @@
     <div class="worked">
       <h3>Worked example: the logarithm form</h3>
       <p>Show that {m:int()frac(1, sqrt(x^2+9))dx} can be written as {m:ln(x+sqrt(x^2+9))+c}.</p>
-      <ol class="steps"><li>{m:int()frac(1, sqrt(x^2+9))dx=sinh^(-1)(frac(x, 3))+c}, and by the last topic {m:sinh^(-1)(y)=ln(y+sqrt(y^2+1))}.</li><li>{m:sinh^(-1)(frac(x, 3))=ln(frac(x, 3)+sqrt(frac(x^2, 9)+1))=ln(frac(x+sqrt(x^2+9), 3))=ln(x+sqrt(x^2+9))-ln 3}.</li><li>The {m:-ln 3} is a constant, so it joins the {m:+c}. The answer is {m:ln(x+sqrt(x^2+9))+c}.</li></ol>
+      <ol class="steps"><li>{m:int()frac(1, sqrt(x^2+9))dx=sinh^(-1)(frac(x, 3))+c}, and the logarithm form is {m:sinh^(-1)(y)=ln(y+sqrt(y^2+1))}.</li><li>{m:sinh^(-1)(frac(x, 3))=ln(frac(x, 3)+sqrt(frac(x^2, 9)+1))=ln(frac(x+sqrt(x^2+9), 3))=ln(x+sqrt(x^2+9))-ln 3}.</li><li>The {m:-ln 3} is a constant, so it joins the {m:+c}. The answer is {m:ln(x+sqrt(x^2+9))+c}.</li></ol>
     </div>
     <div class="worked">
       <h3>Worked example: an exact definite integral</h3>
@@ -582,7 +589,7 @@
     <div class="worked">
       <h3>Worked example: exact limits with inverse cosh</h3>
       <p>Work out {m:int(frac(15, 4), 5)frac(1, sqrt(x^2-9))dx}.</p>
-      <ol class="steps"><li>The value is {m:cosh^(-1)(frac(5, 3))-cosh^(-1)(frac(15, 12))}, because {m:frac(x, 3)} at the limits is {m:frac(5, 3)} and {m:frac(5, 4)}.</li><li>{m:cosh^(-1)(frac(5, 3))=ln(frac(5, 3)+frac(4, 3))=ln 3} and {m:cosh^(-1)(frac(5, 4))=ln(frac(5, 4)+frac(3, 4))=ln 2}.</li><li>The value is {m:ln 3-ln 2=ln(frac(3, 2))}.</li></ol>
+      <ol class="steps"><li>The integral is {m:cosh^(-1)(frac(x, 3))}. At the limits, {m:frac(x, 3)} is {m:frac(5, 3)} and {m:frac(15, 4)/3=frac(5, 4)}, so the value is {m:cosh^(-1)(frac(5, 3))-cosh^(-1)(frac(5, 4))}.</li><li>{m:cosh^(-1)(frac(5, 3))=ln(frac(5, 3)+frac(4, 3))=ln 3} and {m:cosh^(-1)(frac(5, 4))=ln(frac(5, 4)+frac(3, 4))=ln 2}.</li><li>The value is {m:ln 3-ln 2=ln(frac(3, 2))}.</li></ol>
     </div>
     <div class="worked">
       <h3>Worked example: a number in front of x squared</h3>
@@ -602,7 +609,7 @@
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>Work out {m:int(0, 24)frac(1, sqrt(x^2+49))dx} as a logarithm.</p>
-      <ol class="steps"><li>{m:49=a^2}, so {m:a=}<span class="blank" data-answers="7">___</span>.</li><li>The upper limit gives {m:sqrt(frac(576, 49)+1)=frac(m, 7)}, where {m:m=}<span class="blank" data-answers="25">___</span>.</li></ol>
+      <ol class="steps"><li>{m:49=a^2}, so {m:a=}<span class="blank" data-answers="7">___</span>.</li><li>At the upper limit, {m:frac(x, a)=frac(24, 7)}, and then {m:sqrt(frac(576, 49)+1)=}<span class="blank" data-answers="25/7">___</span>. The two are added inside the logarithm.</li></ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:sinh^(-1)(frac(24, 7))=ln(frac(24, 7)+frac(25, 7))=ln 7}.</p></details>
     </div>
   </div>
@@ -620,14 +627,14 @@
       </ul>
       <div class="solution"><p>{m:4=a^2} gives {m:a=2}, so {m:int()frac(1, sqrt(x^2+4))dx=sinh^(-1)(frac(x, 2))+c}.</p></div>
     </div>
-    <div class="q" data-answers="cosh^-1(x/3)" data-mode="exact">
-      <p class="qtext">Find {m:int()frac(1, sqrt(x^2-9))dx} for {m:x>3}. Leave out the {m:+c}. Type your answer on one line, like <span class="typed">6/(2+x^3)</span>.</p>
+    <div class="q" data-answers="cosh^-1(x/6)" data-mode="exact">
+      <p class="qtext">Find {m:int()frac(1, sqrt(x^2-36))dx} for {m:x>6}. Leave out the {m:+c}. Type your answer on one line, like <span class="typed">6/(2+x^3)</span>.</p>
       <ol class="ladder"><li>Compare with {m:frac(1, sqrt(x^2-a^2))}. What is {m:a}?</li><li>The integral is {m:cosh^(-1)(frac(x, a))}.</li></ol>
       <ul class="wrong">
-        <li data-if="cosh^-1(x/9)">You used {m:a^2=9} instead of {m:a=3}. The result has {m:frac(x, a)}, so it is {m:cosh^(-1)(frac(x, 3))}, not {m:cosh^(-1)(frac(x, 9))}.</li>
-        <li data-if="sinh^-1(x/3)">The sign inside the root decides the function. {m:x^2-9} has a minus, so the answer is {m:cosh^(-1)(frac(x, 3))}, and {m:sinh^(-1)(frac(x, 3))} belongs to {m:x^2+9}.</li>
+        <li data-if="cosh^-1(x/36)">You used {m:a^2=36} instead of {m:a=6}. The result has {m:frac(x, a)}, so it is {m:cosh^(-1)(frac(x, 6))}, not {m:cosh^(-1)(frac(x, 36))}.</li>
+        <li data-if="sinh^-1(x/6)">The sign inside the root decides the function. {m:x^2-36} has a minus, so the answer is {m:cosh^(-1)(frac(x, 6))}, and {m:sinh^(-1)(frac(x, 6))} belongs to {m:x^2+36}.</li>
       </ul>
-      <div class="solution"><p>{m:9=a^2} gives {m:a=3}, so {m:int()frac(1, sqrt(x^2-9))dx=cosh^(-1)(frac(x, 3))+c}.</p></div>
+      <div class="solution"><p>{m:36=a^2} gives {m:a=6}, so {m:int()frac(1, sqrt(x^2-36))dx=cosh^(-1)(frac(x, 6))+c}.</p></div>
     </div>
     <div class="q" data-answers="5sinh^-1(x)" data-mode="exact">
       <p class="qtext">Find {m:int()frac(5, sqrt(x^2+1))dx}. Leave out the {m:+c}. Type your answer on one line, like <span class="typed">6/(2+x^3)</span>.</p>
@@ -656,23 +663,23 @@
       </ul>
       <div class="solution"><p>{m:int()frac(1, sqrt(x^2+25))dx=ln(x+sqrt(x^2+25))+c}.</p></div>
     </div>
-    <div class="q" data-answers="2" data-mode="value">
-      <p class="qtext">{m:int(0, 3)frac(1, sqrt(x^2+16))dx=ln(k)}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>{m:int(0, 3)frac(1, sqrt(x^2+16))dx=sinh^(-1)(frac(3, 4))}.</li><li>{m:sinh^(-1)(y)=ln(y+sqrt(y^2+1))}.</li></ol>
+    <div class="q" data-answers="5/3" data-mode="value">
+      <p class="qtext">{m:int(0, 8)frac(1, sqrt(x^2+225))dx=ln(N)}. Find {m:N}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:225=15^2}, so the value is {m:sinh^(-1)(frac(8, 15))}.</li><li>{m:sinh^(-1)(y)=ln(y+sqrt(y^2+1))}.</li></ol>
       <ul class="wrong">
-        <li data-if="3/4">That is {m:frac(x, a)} on its own at the upper limit. {m:sinh^(-1)(frac(3, 4))=ln(frac(3, 4)+sqrt(frac(9, 16)+1))=ln(frac(3, 4)+frac(5, 4))}, so {m:k=2}.</li>
-        <li data-if="5/4">That is {m:sqrt(frac(x^2, a^2)+1)} on its own. {m:sinh^(-1)(frac(3, 4))=ln(frac(3, 4)+frac(5, 4))}, so {m:k=frac(3, 4)+frac(5, 4)=2}.</li>
+        <li data-if="8/15">That is {m:frac(x, a)} on its own at the upper limit. {m:sinh^(-1)(frac(8, 15))=ln(frac(8, 15)+frac(17, 15))}, so {m:N=frac(25, 15)=frac(5, 3)}.</li>
+        <li data-if="17/15">That is {m:sqrt(frac(x^2, a^2)+1)} on its own. {m:sinh^(-1)(frac(8, 15))=ln(frac(8, 15)+frac(17, 15))}, so {m:N=frac(25, 15)=frac(5, 3)}.</li>
       </ul>
-      <div class="solution"><p>{m:sinh^(-1)(frac(3, 4))=ln(frac(3, 4)+frac(5, 4))=ln 2}, so {m:k=2}.</p></div>
+      <div class="solution"><p>{m:sqrt(frac(64, 225)+1)=frac(17, 15)}, so {m:sinh^(-1)(frac(8, 15))=ln(frac(8, 15)+frac(17, 15))=ln(frac(5, 3))}, and {m:N=frac(5, 3)}.</p></div>
     </div>
     <div class="q" data-answers="4/3" data-mode="value">
-      <p class="qtext">{m:int(13, 15)frac(1, sqrt(x^2-144))dx=ln(k)}. Find {m:k}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <p class="qtext">{m:int(13, 15)frac(1, sqrt(x^2-144))dx=ln(N)}. Find {m:N}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
       <ol class="ladder"><li>The value is {m:cosh^(-1)(frac(15, 12))-cosh^(-1)(frac(13, 12))}.</li><li>{m:sqrt(frac(225, 144)-1)=frac(9, 12)} and {m:sqrt(frac(169, 144)-1)=frac(5, 12)}.</li></ol>
       <ul class="wrong">
         <li data-if="2">You used only the upper limit. {m:cosh^(-1)(frac(15, 12))=ln 2}, but the lower limit gives {m:cosh^(-1)(frac(13, 12))=ln(frac(3, 2))}, and the value is {m:ln 2-ln(frac(3, 2))=ln(frac(4, 3))}.</li>
         <li data-if="15/13">You took the logarithm of {m:x} at each limit, which is the integral of {m:frac(1, x)}. The answer is {m:ln 2-ln(frac(3, 2))=ln(frac(4, 3))}.</li>
       </ul>
-      <div class="solution"><p>{m:cosh^(-1)(frac(5, 4))=ln(frac(5, 4)+frac(3, 4))=ln 2} and {m:cosh^(-1)(frac(13, 12))=ln(frac(13, 12)+frac(5, 12))=ln(frac(3, 2))}. So {m:k=frac(2, frac(3, 2))=frac(4, 3)}.</p></div>
+      <div class="solution"><p>{m:cosh^(-1)(frac(5, 4))=ln(frac(5, 4)+frac(3, 4))=ln 2} and {m:cosh^(-1)(frac(13, 12))=ln(frac(13, 12)+frac(5, 12))=ln(frac(3, 2))}. So {m:N=frac(2, frac(3, 2))=frac(4, 3)}.</p></div>
     </div>
     <div class="q" data-answers="0.874" data-mode="value">
       <p class="qtext">Work out {m:int(5, 10)frac(1, sqrt(x^2-16))dx}. Give your answer to 3 decimal places.</p>
@@ -684,24 +691,24 @@
       <div class="solution"><p>{m:cosh^(-1)(2.5)-cosh^(-1)(1.25)=1.567-0.693=0.874}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which of these is {m:int()frac(1, sqrt(x^2-4))dx}?</p>
+      <p class="qtext">Which of these is {m:int()frac(1, sqrt(x^2-49))dx}?</p>
       <ul class="options">
-        <li data-correct>{m:cosh^(-1)(frac(x, 2))}</li>
-        <li data-why="This belongs to the root of x squared plus four. The minus sign inside the root of x squared minus four means the answer uses inverse cosh, not inverse sinh.">{m:sinh^(-1)(frac(x, 2))}</li>
-        <li data-why="The number inside is a, where a squared is four. So a is two, and the answer has x over two, not x over four.">{m:cosh^(-1)(frac(x, 4))}</li>
+        <li data-correct>{m:cosh^(-1)(frac(x, 7))}</li>
+        <li data-why="This belongs to the root of x squared plus forty-nine. The minus sign inside the root of x squared minus forty-nine means the answer uses inverse cosh, not inverse sinh.">{m:sinh^(-1)(frac(x, 7))}</li>
+        <li data-why="The number inside is a, where a squared is forty-nine. So a is seven, and the answer has x over seven, not x over forty-nine.">{m:cosh^(-1)(frac(x, 49))}</li>
       </ul>
-      <ol class="ladder"><li>The sign inside the root is a minus.</li><li>{m:a^2=4}, so {m:a=2}.</li></ol>
-      <div class="solution"><p>{m:int()frac(1, sqrt(x^2-4))dx=cosh^(-1)(frac(x, 2))+c}.</p></div>
+      <ol class="ladder"><li>The sign inside the root is a minus.</li><li>{m:a^2=49}, so {m:a=7}.</li></ol>
+      <div class="solution"><p>{m:int()frac(1, sqrt(x^2-49))dx=cosh^(-1)(frac(x, 7))+c}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which of these integrals gives an arcsin, and not an inverse hyperbolic function?</p>
+      <p class="qtext">Which of these integrals gives an inverse cosh?</p>
       <ul class="options">
-        <li data-correct>{m:int()frac(1, sqrt(9-x^2))dx}</li>
-        <li data-why="This has a plus sign inside the root, which gives an inverse hyperbolic sine. Arcsin needs the x squared to be subtracted from a number.">{m:int()frac(1, sqrt(x^2+9))dx}</li>
-        <li data-why="This has x squared first and then a minus, which gives an inverse hyperbolic cosine. Arcsin needs the x squared to be subtracted from a number.">{m:int()frac(1, sqrt(x^2-9))dx}</li>
+        <li data-correct>{m:int()frac(1, sqrt(x^2-81))dx}</li>
+        <li data-why="This has a plus sign inside the root, which gives an inverse sinh. Inverse cosh needs a number to be subtracted from x squared.">{m:int()frac(1, sqrt(x^2+100))dx}</li>
+        <li data-why="This has x squared subtracted from a number, which gives an arcsin. Inverse cosh needs it the other way round: a number subtracted from x squared.">{m:int()frac(1, sqrt(25-x^2))dx}</li>
       </ul>
-      <ol class="ladder"><li>Which sign tells you it is arcsin?</li><li>For arcsin, the {m:x^2} is subtracted from a number.</li></ol>
-      <div class="solution"><p>{m:int()frac(1, sqrt(9-x^2))dx=arcsin(frac(x, 3))+c}. The other two give {m:sinh^(-1)(frac(x, 3))} and {m:cosh^(-1)(frac(x, 3))}.</p></div>
+      <ol class="ladder"><li>Look at the sign, and at which term comes first.</li><li>For inverse cosh, a number is subtracted from {m:x^2}.</li></ol>
+      <div class="solution"><p>{m:int()frac(1, sqrt(x^2-81))dx=cosh^(-1)(frac(x, 9))+c}. The other two give {m:sinh^(-1)(frac(x, 10))} and {m:arcsin(frac(x, 5))}.</p></div>
     </div>
   </div>
 </section>
@@ -711,7 +718,7 @@
     <h2>5. Completing the square and choosing a substitution</h2>
     <p>Many square roots in an integral are not a plain {m:x^2+a^2}. A quadratic such as {m:x^2+4x+13} hides a square inside it, so complete the square first, exactly as in the calculus of inverse trig functions. After that, three signs decide everything: if the bracket is added to a number, use {m:sinh^(-1)}; if a number is subtracted from the bracket, use {m:cosh^(-1)}; and if the bracket is subtracted from a number, use arcsin.</p>
     <div class="key">
-      <p><b>Key idea:</b> {m:(x+p)^2+a^2} gives {m:sinh^(-1)(frac(x+p, a))}. {m:(x+p)^2-a^2} gives {m:cosh^(-1)(frac(x+p, a))}. {m:a^2-(x+p)^2} gives {m:arcsin(frac(x+p, a))}. If the numerator is not a constant, split it: one part is a multiple of the derivative of the quadratic, which gives a square root, and the rest is a constant, which gives one of the results above. For integrals of the square root itself, use {m:x=a sinh(u)} for {m:sqrt(x^2+a^2)} and {m:x=a cosh(u)} for {m:sqrt(x^2-a^2)}.</p>
+      <p><b>Key idea:</b> {m:(x+h)^2+a^2} gives {m:sinh^(-1)(frac(x+h, a))}. {m:(x+h)^2-a^2} gives {m:cosh^(-1)(frac(x+h, a))}. {m:a^2-(x+h)^2} gives {m:arcsin(frac(x+h, a))}. If the numerator is not a constant, split it: one part is a multiple of the derivative of the quadratic, which gives a square root, and the rest is a constant, which gives one of the results above. For integrals of the square root itself, use {m:x=a sinh(u)} for {m:sqrt(x^2+a^2)} and {m:x=a cosh(u)} for {m:sqrt(x^2-a^2)}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a plus sign after completing the square</h3>
@@ -761,7 +768,7 @@
     <div class="worked faded">
       <h3>Now you finish it</h3>
       <p>Find {m:int()frac(1, sqrt(x^2+2x+17))dx}.</p>
-      <ol class="steps"><li>{m:x^2+2x+17=(x+1)^2+k}, where {m:k=}<span class="blank" data-answers="16">___</span>.</li><li>So {m:a^2=16}, and {m:a=}<span class="blank" data-answers="4">___</span>.</li></ol>
+      <ol class="steps"><li>The square is {m:(x+1)^2=x^2+2x+1}. Take it away from {m:x^2+2x+17}, and the number left over is <span class="blank" data-answers="16">___</span>.</li><li>That number is added to the bracket, and it is {m:a^2}. So the integral is a {m:sinh^(-1)}, with {m:a=}<span class="blank" data-answers="4">___</span>.</li></ol>
       <details class="check-line"><summary>Check my answer</summary><p>{m:int()frac(1, sqrt((x+1)^2+16))dx=sinh^(-1)(frac(x+1, 4))+c}.</p></details>
     </div>
   </div>
@@ -797,14 +804,14 @@
       </ul>
       <div class="solution"><p>{m:int()frac(1, sqrt((x-2)^2-9))dx=cosh^(-1)(frac(x-2, 3))+c}.</p></div>
     </div>
-    <div class="q" data-answers="2" data-mode="value">
-      <p class="qtext">{m:int(-3, 0)frac(1, sqrt(x^2+6x+25))dx=ln(k)}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>{m:x^2+6x+25=(x+3)^2+16}, so {m:a=4}.</li><li>The value is {m:sinh^(-1)(frac(3, 4))-sinh^(-1)(0)}.</li></ol>
+    <div class="q" data-answers="3/2" data-mode="value">
+      <p class="qtext">{m:int(-3, 2)frac(1, sqrt(x^2+6x+153))dx=ln(N)}. Find {m:N}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:x^2+6x+153=(x+3)^2+144}, so {m:a=12}.</li><li>The value is {m:sinh^(-1)(frac(5, 12))-sinh^(-1)(0)}.</li></ol>
       <ul class="wrong">
-        <li data-if="3/4">That is the value of {m:frac(x+3, 4)} at the upper limit on its own. {m:sinh^(-1)(frac(3, 4))=ln(frac(3, 4)+frac(5, 4))}, so {m:k=2}.</li>
-        <li data-if="5/4">That is {m:sqrt(frac(9, 16)+1)} on its own. {m:sinh^(-1)(frac(3, 4))=ln(frac(3, 4)+frac(5, 4))}, so {m:k=frac(3, 4)+frac(5, 4)=2}.</li>
+        <li data-if="5/12">That is the value of {m:frac(x+3, 12)} at the upper limit on its own. {m:sinh^(-1)(frac(5, 12))=ln(frac(5, 12)+frac(13, 12))}, so {m:N=frac(18, 12)=frac(3, 2)}.</li>
+        <li data-if="13/12">That is {m:sqrt(frac(25, 144)+1)} on its own. {m:sinh^(-1)(frac(5, 12))=ln(frac(5, 12)+frac(13, 12))}, so {m:N=frac(18, 12)=frac(3, 2)}.</li>
       </ul>
-      <div class="solution"><p>{m:sinh^(-1)(frac(3, 4))=ln(frac(3, 4)+frac(5, 4))=ln 2}, and {m:sinh^(-1)(0)=0}, so {m:k=2}.</p></div>
+      <div class="solution"><p>{m:sinh^(-1)(frac(5, 12))=ln(frac(5, 12)+frac(13, 12))=ln(frac(3, 2))}, and {m:sinh^(-1)(0)=0}, so {m:N=frac(3, 2)}.</p></div>
     </div>
     <div class="q" data-answers="sqrt(x^2-4)" data-mode="exact">
       <p class="qtext">Find {m:int()frac(x, sqrt(x^2-4))dx} for {m:x>2}. Leave out the {m:+c}. Type your answer on one line, like <span class="typed">6/(2+x^3)</span>.</p>
@@ -824,23 +831,26 @@
       </ul>
       <div class="solution"><p>{m:int()u^(-frac(1, 2))du=2u^(frac(1, 2))}, so the answer is {m:2sqrt(x^2+6x+2)+c}.</p></div>
     </div>
-    <div class="q" data-answers="3.261" data-mode="value">
-      <p class="qtext">Work out {m:int(0, frac(3, 2))sqrt(x^2+4)dx}, using the substitution {m:x=2sinh(u)}. Give your answer to 3 decimal places.</p>
-      <ol class="ladder"><li>{m:dx=2cosh(u)du} and {m:sqrt(x^2+4)=2cosh(u)}.</li><li>The upper limit {m:x=frac(3, 2)} gives {m:sinh(u)=frac(3, 4)}, so {m:u=ln 2}.</li></ol>
+    <div class="q" data-answers="6.642" data-mode="value">
+      <p class="qtext">Work out {m:int(0, frac(8, 3))sqrt(x^2+4)dx}, using the substitution {m:x=2sinh(u)}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>{m:dx=2cosh(u)du} and {m:sqrt(x^2+4)=2cosh(u)}.</li><li>The upper limit {m:x=frac(8, 3)} gives {m:sinh(u)=frac(4, 3)}. Which logarithm is {m:u}?</li></ol>
       <ul class="wrong">
-        <li data-if="1.631">You forgot one of the two factors of 2. {m:dx=2cosh(u)du} and {m:sqrt(x^2+4)=2cosh(u)}, so the integrand is {m:4cosh^2(u)}, not {m:2cosh^2(u)}.</li>
-        <li data-if="13.018">You did not change the upper limit. {m:x=frac(3, 2)} gives {m:sinh(u)=frac(3, 4)}, so {m:u=ln 2}, not {m:frac(3, 2)}.</li>
+        <li data-if="3.321">You forgot one of the two factors of 2. {m:dx=2cosh(u)du} and {m:sqrt(x^2+4)=2cosh(u)}, so the integrand is {m:4cosh^2(u)}, not {m:2cosh^2(u)}.</li>
+        <li data-if="108.895">You did not change the upper limit. {m:x=frac(8, 3)} gives {m:sinh(u)=frac(4, 3)}, so {m:u=ln 3}, not {m:frac(8, 3)}.</li>
       </ul>
-      <div class="solution"><p>{m:int(0, ln 2)4cosh^2(u)du=2u+sinh(2u)} between the limits, which is {m:2ln 2+frac(15, 8)=3.261}.</p></div>
+      <div class="solution"><p>{m:u=sinh^(-1)(frac(4, 3))=ln(frac(4, 3)+frac(5, 3))=ln 3}. {m:int(0, ln 3)4cosh^2(u)du=2u+sinh(2u)} between the limits, which is {m:2ln 3+frac(40, 9)=6.642}.</p></div>
     </div>
-    <div class="q" data-answers="5.056" data-mode="value">
-      <p class="qtext">Work out {m:int(3, 5)sqrt(x^2-9)dx}, using the substitution {m:x=3cosh(u)}. Give your answer to 3 decimal places.</p>
-      <ol class="ladder"><li>{m:dx=3sinh(u)du} and {m:sqrt(x^2-9)=3sinh(u)}. The upper limit {m:x=5} gives {m:cosh(u)=frac(5, 3)}.</li><li>{m:u=ln 3}. The integral is {m:9int(0, ln 3)sinh^2(u)du}.</li></ol>
+    <div class="q" data-answers="11.691" data-mode="value">
+      <p class="qtext">Work out {m:int(3, frac(51, 8))sqrt(x^2-9)dx}, using the substitution {m:x=3cosh(u)}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>{m:dx=3sinh(u)du} and {m:sqrt(x^2-9)=3sinh(u)}. The upper limit {m:x=frac(51, 8)} gives {m:cosh(u)=frac(17, 8)}.</li><li>{m:u=ln 4}. The integral is {m:9int(0, ln 4)sinh^2(u)du}.</li></ol>
       <ul class="wrong">
-        <li data-if="1.685">You forgot one of the two factors of 3. {m:dx=3sinh(u)du} and {m:sqrt(x^2-9)=3sinh(u)}, so the integrand is {m:9sinh^2(u)}, not {m:3sinh^2(u)}.</li>
-        <li data-if="14.944">You used {m:cosh^2(u)} instead of {m:sinh^2(u)}. {m:sinh^2(u)=frac(cosh(2u)-1, 2)} has a minus, so the integral has {m:-frac(u, 2)}, not {m:+frac(u, 2)}.</li>
+        <li data-if="3.897">You forgot one of the two factors of 3. {m:dx=3sinh(u)du} and {m:sqrt(x^2-9)=3sinh(u)}, so the integrand is {m:9sinh^2(u)}, not {m:3sinh^2(u)}.</li>
+        <li data-if="24.168">You used {m:cosh^2(u)} instead of {m:sinh^2(u)}. {m:sinh^2(u)=frac(cosh(2u)-1, 2)} has a minus, so the integral has {m:-frac(u, 2)}, not {m:+frac(u, 2)}.</li>
       </ul>
-      <div class="solution"><p>{m:9(frac(sinh(2u), 4)-frac(u, 2))=9(frac(10, 9)-frac(ln 3, 2))=10-frac(9ln 3, 2)=5.056}.</p></div>
+      <div class="solution">
+        <p>{m:cosh^(-1)(frac(17, 8))=ln(frac(17, 8)+frac(15, 8))=ln 4}, and {m:sinh(2ln 4)=frac(16-frac(1, 16), 2)=frac(255, 32)}.</p>
+        <p>{m:9(frac(sinh(2u), 4)-frac(u, 2))} at {m:u=ln 4} is {m:9(frac(255, 128)-frac(ln 4, 2))=11.691}, and at {m:u=0} it is 0.</p>
+      </div>
     </div>
     <div class="q" data-answers="3" data-mode="value">
       <p class="qtext">With {m:x=3sinh(u)}, {m:sqrt(x^2+9)=k cosh(u)}. Find {m:k}. Type only the number.</p>
@@ -878,19 +888,20 @@
     <h2>Check your knowledge: prove it</h2>
     <p class="muted">Write each proof on paper, then open the mark scheme and mark your own work. M1 is a mark for a correct method, A1 for a correct result, and B1 for a correct fact or value.</p>
     <div class="q" data-type="show" data-marks="4">
-      <p class="qtext">[4 marks] Show that {m:frac(d, dx)cosh^(-1)(x)=frac(1, sqrt(x^2-1))} for {m:x>1}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Let {m:y=cosh^(-1)(x)}, so {m:cosh(y)=x}. Differentiate both sides.</li><li>Use {m:cosh^2(y)-sinh^2(y)=1}, and think about the sign of {m:sinh(y)}.</li></ol>
+      <p class="qtext">[4 marks] {m:a} is a positive number. Show that {m:frac(d, dx)tanh^(-1)(frac(x, a))=frac(a, a^2-x^2)} for {m:-a<x<a}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Let {m:y=tanh^(-1)(frac(x, a))}, so {m:a tanh(y)=x}. Differentiate both sides with respect to {m:x}.</li><li>Use {m:sech^2(y)=1-tanh^2(y)}, then write {m:tanh(y)} in terms of {m:x}.</li></ol>
       <div class="solution">
-        <p>{m:cosh(y)=x} gives {m:sinh(y)frac(dy, dx)=1}. {m:sinh^2(y)=cosh^2(y)-1=x^2-1}, and {m:y>=0} makes {m:sinh(y)>=0}, so {m:sinh(y)=sqrt(x^2-1)}. Then {m:frac(dy, dx)=frac(1, sqrt(x^2-1))}.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:cosh(y)=x} differentiated to {m:sinh(y)frac(dy, dx)=1}</li><li><b>M1</b> for {m:sinh^2(y)=cosh^2(y)-1=x^2-1}</li><li><b>A1</b> for taking the positive root, because {m:y>=0}</li><li><b>A1</b> for {m:frac(dy, dx)=frac(1, sqrt(x^2-1))}</li></ul>
+        <p>{m:a tanh(y)=x} gives {m:a sech^2(y)frac(dy, dx)=1}. {m:sech^2(y)=1-tanh^2(y)=1-frac(x^2, a^2)}, so {m:frac(dy, dx)=frac(1, a(1-frac(x^2, a^2)))}.</p>
+        <p>Multiply the numerator and the denominator by {m:a}: {m:frac(dy, dx)=frac(a, a^2-x^2)}. Using the chain rule on {m:tanh^(-1)(u)} with {m:u=frac(x, a)} is also correct.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:a tanh(y)=x} differentiated to {m:a sech^2(y)frac(dy, dx)=1}, or the chain rule with {m:u'=frac(1, a)}</li><li><b>M1</b> for {m:sech^2(y)=1-frac(x^2, a^2)}, or {m:frac(1, 1-u^2)} with {m:u=frac(x, a)}</li><li><b>A1</b> for a correct {m:frac(dy, dx)}, not yet simplified</li><li><b>A1</b> for multiplying the numerator and the denominator to reach {m:frac(a, a^2-x^2)}</li></ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="3">
-      <p class="qtext">[3 marks] Show that {m:frac(d, dx)tanh(x)=sech^2(x)}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Write {m:tanh(x)=frac(sinh(x), cosh(x))} and use the quotient rule.</li><li>Use {m:cosh^2(x)-sinh^2(x)=1}.</li></ol>
+      <p class="qtext">[3 marks] Show that {m:frac(d, dx)sech(x)=-sech(x)tanh(x)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>{m:sech(x)=frac(1, cosh(x))}, which is {m:cosh(x)} to the power {m:-1}. Use the chain rule, or the quotient rule.</li><li>Split {m:cosh^2(x)} in the denominator into two factors.</li></ol>
       <div class="solution">
-        <p>{m:frac(d, dx)frac(sinh(x), cosh(x))=frac(cosh(x)cosh(x)-sinh(x)sinh(x), cosh^2(x))=frac(1, cosh^2(x))=sech^2(x)}.</p>
-        <ul class="markscheme"><li><b>M1</b> for the quotient rule with {m:u=sinh(x)} and {m:v=cosh(x)}</li><li><b>M1</b> for the numerator {m:cosh^2(x)-sinh^2(x)=1}</li><li><b>A1</b> for {m:frac(1, cosh^2(x))=sech^2(x)}</li></ul>
+        <p>{m:frac(d, dx)(cosh(x))^(-1)=-(cosh(x))^(-2)sinh(x)=-frac(sinh(x), cosh^2(x))}. That is {m:-frac(1, cosh(x))*frac(sinh(x), cosh(x))}, which is {m:-sech(x)tanh(x)}. Here a minus sign does appear: {m:sech(x)} falls as {m:x} grows from 0.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:sech(x)=(cosh(x))^(-1)} with the chain rule, or the quotient rule</li><li><b>A1</b> for {m:-frac(sinh(x), cosh^2(x))}</li><li><b>A1</b> for splitting it into {m:-sech(x)tanh(x)}</li></ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="3">
@@ -925,8 +936,8 @@
     <h2>Flip it: from the gradient back to the curve</h2>
     <p>So far you started with a curve and found a gradient or an area. You can also start with the gradient and rebuild the curve. Integrate the gradient, and use a point on the curve to find the constant {m:c}.</p>
     <div class="flip-grid">
-      <div class="flip-side"><h3>Forwards</h3><p>From the curve to its gradient: differentiate with the chain rule.</p><p>{m:y=cosh(3x)} has {m:frac(dy, dx)=3sinh(3x)}.</p></div>
-      <div class="flip-side"><h3>Backwards</h3><p>From the gradient to the curve: integrate, then use a point on the curve to find {m:c}.</p><p>{m:frac(dy, dx)=3sinh(3x)} gives {m:y=cosh(3x)+c}, and a point on the curve fixes {m:c}.</p></div>
+      <div class="flip-side"><h3>Forwards</h3><p>From the curve to its gradient: differentiate with the chain rule.</p><p>{m:y=cosh(9x)} has {m:frac(dy, dx)=9sinh(9x)}.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the gradient to the curve: integrate, then use a point on the curve to find {m:c}.</p><p>{m:frac(dy, dx)=9sinh(9x)} gives {m:y=cosh(9x)+c}, and a point on the curve fixes {m:c}.</p></div>
     </div>
     <div class="worked">
       <h3>Worked example: finding the curve</h3>
@@ -935,8 +946,8 @@
     </div>
     <div class="worked">
       <h3>Worked example: a curve with an inverse hyperbolic function</h3>
-      <p>{m:f'(x)=frac(1, sqrt(x^2+1))} and {m:f(0)=0}. Find {m:f(frac(3, 4))} as a logarithm.</p>
-      <ol class="steps"><li>{m:f(x)=sinh^(-1)(x)+c}, and {m:f(0)=0} gives {m:c=0}.</li><li>{m:f(frac(3, 4))=sinh^(-1)(frac(3, 4))=ln(frac(3, 4)+frac(5, 4))=ln 2}.</li></ol>
+      <p>{m:f'(x)=frac(1, sqrt(x^2+1))} and {m:f(0)=0}. Find {m:f(frac(7, 24))} as a logarithm.</p>
+      <ol class="steps"><li>{m:f(x)=sinh^(-1)(x)+c}, and {m:f(0)=0} gives {m:c=0}.</li><li>{m:f(frac(7, 24))=sinh^(-1)(frac(7, 24))=ln(frac(7, 24)+frac(25, 24))=ln(frac(4, 3))}.</li></ol>
     </div>
   </div>
 </section>
@@ -952,14 +963,14 @@
       </ul>
       <div class="solution"><p>{m:y=cosh(3x)+c}. At {m:x=0}: {m:1+c=4}, so {m:c=3}, and {m:y=cosh(3x)+3}.</p></div>
     </div>
-    <div class="q" data-answers="5" data-mode="value">
-      <p class="qtext">{m:f'(x)=frac(1, sqrt(x^2+25))} and {m:f(0)=0}. Then {m:f(12)=ln(k)}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>{m:f(x)=sinh^(-1)(frac(x, 5))+c}, and {m:f(0)=0}.</li><li>{m:sqrt(frac(144, 25)+1)=frac(13, 5)}.</li></ol>
+    <div class="q" data-answers="9" data-mode="value">
+      <p class="qtext">{m:f'(x)=frac(1, sqrt(x^2+81))} and {m:f(0)=0}. Then {m:f(40)=ln(N)}. Find {m:N}. Type only the number.</p>
+      <ol class="ladder"><li>{m:f(x)=sinh^(-1)(frac(x, 9))+c}, and {m:f(0)=0}.</li><li>{m:sqrt(frac(1600, 81)+1)=frac(41, 9)}.</li></ol>
       <ul class="wrong">
-        <li data-if="12/5">That is {m:frac(x, a)} at {m:x=12}, copied inside the logarithm. {m:f(12)=sinh^(-1)(frac(12, 5))=ln(frac(12, 5)+frac(13, 5))}, so {m:k=5}.</li>
-        <li data-if="13/5">That is {m:sqrt(frac(144, 25)+1)} on its own. {m:f(12)=ln(frac(12, 5)+frac(13, 5))=ln 5}, so {m:k=5}.</li>
+        <li data-if="40/9">That is {m:frac(x, a)} at {m:x=40}, copied inside the logarithm. {m:f(40)=sinh^(-1)(frac(40, 9))=ln(frac(40, 9)+frac(41, 9))}, so {m:N=9}.</li>
+        <li data-if="41/9">That is {m:sqrt(frac(1600, 81)+1)} on its own. {m:f(40)=ln(frac(40, 9)+frac(41, 9))=ln 9}, so {m:N=9}.</li>
       </ul>
-      <div class="solution"><p>{m:c=0}, so {m:f(12)=sinh^(-1)(frac(12, 5))=ln(frac(12, 5)+frac(13, 5))=ln 5}, and {m:k=5}.</p></div>
+      <div class="solution"><p>{m:c=0}, so {m:f(40)=sinh^(-1)(frac(40, 9))=ln(frac(40, 9)+frac(41, 9))=ln 9}, and {m:N=9}.</p></div>
     </div>
     <div class="q" data-answers="17/5" data-mode="value">
       <p class="qtext">{m:f'(x)=frac(6, cosh^2(2x))} and {m:f(0)=1}. Find {m:f(frac(ln 3, 2))}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
@@ -970,23 +981,26 @@
       </ul>
       <div class="solution"><p>{m:f(x)=3tanh(2x)+1}. {m:tanh(ln 3)=frac(8, 10)=frac(4, 5)}, so {m:f=frac(12, 5)+1=frac(17, 5)}.</p></div>
     </div>
-    <div class="q" data-answers="4" data-mode="value">
-      <p class="qtext">{m:frac(dy, dx)=frac(1, sqrt(x^2-9))} for {m:x>3}, and the curve passes through {m:(5, ln 6)}. When {m:x=frac(15, 4)}, {m:y=ln(k)}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>{m:y=cosh^(-1)(frac(x, 3))+c}. Use the point {m:(5, ln 6)} to find {m:c}.</li><li>{m:cosh^(-1)(frac(5, 3))=ln 3}, so {m:c=ln 6-ln 3}.</li></ol>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">{m:frac(dy, dx)=frac(1, sqrt(x^2-225))} for {m:x>15}, and the curve passes through {m:(17, ln 2)}. When {m:x=39}, {m:y=ln(N)}. Find {m:N}. Type only the number.</p>
+      <ol class="ladder"><li>{m:y=cosh^(-1)(frac(x, 15))+c}. Use the point {m:(17, ln 2)} to find {m:c}.</li><li>{m:cosh^(-1)(frac(17, 15))=ln(frac(5, 3))}, so {m:c=ln 2-ln(frac(5, 3))=ln(frac(6, 5))}.</li></ol>
       <ul class="wrong">
-        <li data-if="2">You forgot the constant. {m:cosh^(-1)(frac(5, 4))=ln 2}, but the curve passes through {m:(5, ln 6)}, which fixes {m:c=ln 2}, so {m:y=ln 2+ln 2=ln 4}.</li>
-        <li data-if="12">You added the whole {m:y}-value {m:ln 6} as the constant. The constant is {m:c=ln 6-cosh^(-1)(frac(5, 3))=ln 6-ln 3=ln 2}, so {m:y=ln 2+ln 2=ln 4}.</li>
+        <li data-if="5">You forgot the constant. {m:cosh^(-1)(frac(39, 15))=ln 5}, but the curve passes through {m:(17, ln 2)}, which fixes {m:c=ln(frac(6, 5))}, so {m:y=ln 5+ln(frac(6, 5))=ln 6}.</li>
+        <li data-if="10">You added the whole {m:y}-value {m:ln 2} as the constant. The constant is {m:c=ln 2-cosh^(-1)(frac(17, 15))=ln(frac(6, 5))}, so {m:y=ln 5+ln(frac(6, 5))=ln 6}.</li>
       </ul>
-      <div class="solution"><p>{m:c=ln 2}. At {m:x=frac(15, 4)}: {m:cosh^(-1)(frac(5, 4))=ln 2}, so {m:y=ln 2+ln 2=ln 4} and {m:k=4}.</p></div>
+      <div class="solution">
+        <p>{m:cosh^(-1)(frac(17, 15))=ln(frac(17, 15)+frac(8, 15))=ln(frac(5, 3))}, so {m:c=ln 2-ln(frac(5, 3))=ln(frac(6, 5))}.</p>
+        <p>At {m:x=39}: {m:cosh^(-1)(frac(13, 5))=ln(frac(13, 5)+frac(12, 5))=ln 5}. So {m:y=ln 5+ln(frac(6, 5))=ln 6} and {m:N=6}.</p>
+      </div>
     </div>
-    <div class="q" data-answers="11/4" data-mode="value">
-      <p class="qtext">{m:frac(dy, dx)=5cosh(5x)} and the curve passes through {m:(0, 2)}. Find {m:y} when {m:x=frac(ln 2, 5)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
-      <ol class="ladder"><li>{m:y=sinh(5x)+c}. Find {m:c} from the point {m:(0, 2)}.</li><li>At the new {m:x}, {m:5x=ln 2}.</li></ol>
+    <div class="q" data-answers="31/8" data-mode="value">
+      <p class="qtext">{m:frac(dy, dx)=4cosh(4x)} and the curve passes through {m:(0, 2)}. Find {m:y} when {m:x=frac(ln 4, 4)}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:y=sinh(4x)+c}. Find {m:c} from the point {m:(0, 2)}.</li><li>At the new {m:x}, {m:4x=ln 4}.</li></ol>
       <ul class="wrong">
-        <li data-if="3/4">You forgot the constant. {m:y=sinh(5x)+c}, and {m:y=2} at {m:x=0} gives {m:c=2}, so {m:y=frac(3, 4)+2=frac(11, 4)}.</li>
-        <li data-if="13/4">You used {m:cosh} where {m:sinh} belongs. The integral of {m:5cosh(5x)} is {m:sinh(5x)}, and {m:sinh(ln 2)=frac(3, 4)}, so {m:y=frac(3, 4)+2=frac(11, 4)}.</li>
+        <li data-if="15/8">You forgot the constant. {m:y=sinh(4x)+c}, and {m:y=2} at {m:x=0} gives {m:c=2}, so {m:y=frac(15, 8)+2=frac(31, 8)}.</li>
+        <li data-if="33/8">You used {m:cosh} where {m:sinh} belongs. The integral of {m:4cosh(4x)} is {m:sinh(4x)}, and {m:sinh(ln 4)=frac(15, 8)}, so {m:y=frac(15, 8)+2=frac(31, 8)}.</li>
       </ul>
-      <div class="solution"><p>{m:y=sinh(5x)+2}. {m:sinh(ln 2)=frac(3, 4)}, so {m:y=frac(3, 4)+2=frac(11, 4)}.</p></div>
+      <div class="solution"><p>{m:y=sinh(4x)+2}. {m:sinh(ln 4)=frac(4-frac(1, 4), 2)=frac(15, 8)}, so {m:y=frac(15, 8)+2=frac(31, 8)}.</p></div>
     </div>
   </div>
 </section>
@@ -1052,7 +1066,7 @@
         <li data-why="The inside must be squared, so two x becomes four x squared. The square is right. The mistake is the missing factor of two on the numerator.">She should have used one plus two x, not one plus four x squared</li>
         <li data-why="It differentiates to u dash over a root, where u dash is the derivative of the inside. Here u dash is two, so the numerator must be two.">Nothing: inverse sinh always differentiates to one over a root</li>
       </ul>
-      <ol class="ladder"><li>Near {m:x=0}, {m:sinh^(-1)(y)} is close to {m:y}.</li><li>So {m:sinh^(-1)(2x)} is close to {m:2x}. What is its gradient?</li></ol>
+      <ol class="ladder"><li>At 0, the gradient of {m:sinh^(-1)(x)} is {m:frac(1, sqrt(0+1))=1}. So for a small number {m:s}, {m:sinh^(-1)(s)} is close to {m:s}.</li><li>So near {m:x=0}, {m:sinh^(-1)(2x)} is close to {m:2x}. What is its gradient?</li></ol>
       <div class="solution"><p>{m:frac(d, dx)sinh^(-1)(2x)=frac(2, sqrt(1+(2x)^2))=frac(2, sqrt(1+4x^2))}, which is 2 at {m:x=0}.</p></div>
     </div>
   </div>
@@ -1115,13 +1129,13 @@
       <div class="solution"><p>{m:frac(cosh(2)-cosh(0), 2)=frac(3.7622-1, 2)=1.381}.</p></div>
     </div>
     <div class="q" data-answers="4" data-mode="value">
-      <p class="qtext">{m:int(0, 15)frac(1, sqrt(x^2+64))dx=ln(k)}. Find {m:k}. Type only the number.</p>
+      <p class="qtext">{m:int(0, 15)frac(1, sqrt(x^2+64))dx=ln(N)}. Find {m:N}. Type only the number.</p>
       <ol class="ladder"><li>The value is {m:sinh^(-1)(frac(15, 8))-sinh^(-1)(0)}.</li><li>{m:sqrt(frac(225, 64)+1)=frac(17, 8)}.</li></ol>
       <ul class="wrong">
-        <li data-if="15/8">That is {m:frac(x, a)} at the upper limit, copied inside the logarithm. {m:sinh^(-1)(frac(15, 8))=ln(frac(15, 8)+frac(17, 8))}, so {m:k=4}.</li>
-        <li data-if="17/8">That is {m:sqrt(frac(225, 64)+1)} on its own. {m:sinh^(-1)(frac(15, 8))=ln(frac(15, 8)+frac(17, 8))=ln 4}, so {m:k=4}.</li>
+        <li data-if="15/8">That is {m:frac(x, a)} at the upper limit, copied inside the logarithm. {m:sinh^(-1)(frac(15, 8))=ln(frac(15, 8)+frac(17, 8))}, so {m:N=4}.</li>
+        <li data-if="17/8">That is {m:sqrt(frac(225, 64)+1)} on its own. {m:sinh^(-1)(frac(15, 8))=ln(frac(15, 8)+frac(17, 8))=ln 4}, so {m:N=4}.</li>
       </ul>
-      <div class="solution"><p>{m:sinh^(-1)(frac(15, 8))=ln(frac(15, 8)+frac(17, 8))=ln 4}, so {m:k=4}.</p></div>
+      <div class="solution"><p>{m:sinh^(-1)(frac(15, 8))=ln(frac(15, 8)+frac(17, 8))=ln 4}, so {m:N=4}.</p></div>
     </div>
     <div class="q" data-answers="cosh^-1((x-4)/3)" data-mode="exact">
       <p class="qtext">Find {m:int()frac(1, sqrt(x^2-8x+7))dx} for {m:x>7}. Leave out the {m:+c}. Type your answer on one line, like <span class="typed">6/(2+x^3)</span>.</p>
@@ -1132,14 +1146,14 @@
       </ul>
       <div class="solution"><p>{m:int()frac(1, sqrt((x-4)^2-9))dx=cosh^(-1)(frac(x-4, 3))+c}.</p></div>
     </div>
-    <div class="q" data-answers="9" data-mode="value">
-      <p class="qtext">{m:y=5cosh(x)-4sinh(x)}. The stationary point has {m:x=frac(1, 2)ln(k)}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>{m:frac(dy, dx)=5sinh(x)-4cosh(x)}. Set it to 0 and divide by {m:cosh(x)}.</li><li>{m:tanh(x)=frac(4, 5)}, and {m:tanh^(-1)(x)=frac(1, 2)ln(frac(1+x, 1-x))}.</li></ol>
+    <div class="q" data-answers="1/4" data-mode="value">
+      <p class="qtext">{m:y=5cosh(x)+3sinh(x)}. The stationary point has {m:x=frac(1, 2)ln(N)}. Find {m:N}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:frac(dy, dx)=5sinh(x)+3cosh(x)}. Set it to 0 and divide by {m:cosh(x)}.</li><li>{m:tanh(x)=-frac(3, 5)}, and {m:tanh^(-1)(x)=frac(1, 2)ln(frac(1+x, 1-x))}.</li></ol>
       <ul class="wrong">
-        <li data-if="4/5">That is the value of {m:tanh(x)} at the stationary point, not of {m:k}. {m:tanh(x)=frac(4, 5)} gives {m:x=frac(1, 2)ln(frac(1+frac(4, 5), 1-frac(4, 5)))=frac(1, 2)ln 9}.</li>
-        <li data-if="1/9">That gives {m:x=-frac(1, 2)ln 9}, a negative value of {m:x}. {m:tanh(x)=frac(4, 5)} is positive, so {m:x>0} and {m:k=frac(1+frac(4, 5), 1-frac(4, 5))=9}.</li>
+        <li data-if="4">You lost a minus sign: {m:frac(dy, dx)=0} gives {m:5sinh(x)=-3cosh(x)}, so {m:tanh(x)=-frac(3, 5)}. {m:x} is negative, so {m:N} is below 1: {m:N=frac(1, 4)}.</li>
+        <li data-if="-3/5">That is the value of {m:tanh(x)} at the stationary point, not of {m:N}. {m:tanh(x)=-frac(3, 5)} gives {m:N=frac(1-frac(3, 5), 1+frac(3, 5))=frac(1, 4)}.</li>
       </ul>
-      <div class="solution"><p>{m:tanh(x)=frac(4, 5)} gives {m:x=frac(1, 2)ln(frac(frac(9, 5), frac(1, 5)))=frac(1, 2)ln 9}, so {m:k=9}.</p></div>
+      <div class="solution"><p>{m:tanh(x)=-frac(3, 5)} gives {m:x=frac(1, 2)ln(frac(frac(2, 5), frac(8, 5)))=frac(1, 2)ln(frac(1, 4))}, so {m:N=frac(1, 4)}.</p></div>
     </div>
     <div class="q" data-answers="1/12" data-mode="value">
       <p class="qtext">Find the gradient of the curve {m:y=cosh^(-1)(frac(x, 5))} at the point where {m:x=13}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
@@ -1161,7 +1175,7 @@
       <div class="solution"><p>{m:frac(d, dx)(sinh(x)cosh(x))=cosh(x)cosh(x)+sinh(x)sinh(x)=cosh^2(x)+sinh^2(x)=cosh(2x)}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which of these is {m:int()frac(1, sqrt(16x^2-9))dx}?</p>
+      <p class="qtext">Which of these is {m:int()frac(1, sqrt(16x^2-9))dx} for {m:x>frac(3, 4)}?</p>
       <ul class="options">
         <li data-correct>{m:frac(1, 4)cosh^(-1)(frac(4x, 3))}</li>
         <li data-why="This is four times too big. Differentiating it brings out a factor of four from the inside, so you need a factor of one quarter in front to cancel it.">{m:cosh^(-1)(frac(4x, 3))}</li>
@@ -1188,15 +1202,15 @@
       </div>
     </div>
     <div class="q" data-answers="7" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(b)</b> [2 marks] The stationary point has {m:x=frac(1, 2)ln(k)}. Find {m:k}. Type only the number.</p>
+      <p class="qtext"><b>(b)</b> [2 marks] The stationary point has {m:x=frac(1, 2)ln(N)}. Find {m:N}. Type only the number.</p>
       <ol class="ladder"><li>Use {m:tanh^(-1)(x)=frac(1, 2)ln(frac(1+x, 1-x))}.</li><li>Put in {m:x=frac(3, 4)}.</li></ol>
       <ul class="wrong">
         <li data-if="7/4">That is only the numerator of {m:frac(1+x, 1-x)}. With {m:x=frac(3, 4)}, the fraction is {m:frac(frac(7, 4), frac(1, 4))=7}.</li>
-        <li data-if="1/7">That gives {m:x=-frac(1, 2)ln 7}, a negative value. {m:tanh(x)=frac(3, 4)} is positive, so {m:x>0} and {m:k=frac(1+frac(3, 4), 1-frac(3, 4))=7}.</li>
+        <li data-if="1/7">That gives {m:x=-frac(1, 2)ln 7}, a negative value. {m:tanh(x)=frac(3, 4)} is positive, so {m:x>0} and {m:N=frac(1+frac(3, 4), 1-frac(3, 4))=7}.</li>
       </ul>
       <div class="solution">
         <p>{m:x=tanh^(-1)(frac(3, 4))=frac(1, 2)ln(frac(1+frac(3, 4), 1-frac(3, 4)))}, which is {m:frac(1, 2)ln(frac(frac(7, 4), frac(1, 4)))=frac(1, 2)ln 7}.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:tanh^(-1)(frac(3, 4))=frac(1, 2)ln(frac(1+frac(3, 4), 1-frac(3, 4)))}</li><li><b>A1</b> for {m:k=7}</li></ul>
+        <ul class="markscheme"><li><b>M1</b> for {m:tanh^(-1)(frac(3, 4))=frac(1, 2)ln(frac(1+frac(3, 4), 1-frac(3, 4)))}</li><li><b>A1</b> for {m:N=7}</li></ul>
       </div>
     </div>
     <div class="q" data-answers="2.646" data-mode="value" data-marks="3">
@@ -1245,7 +1259,7 @@
       </div>
     </div>
     <div class="q" data-answers="2.549" data-mode="value" data-marks="3">
-      <p class="qtext"><b>(c)</b> [3 marks] Let {m:f(x)=cosh^2(x)+sinh(x)cosh(x)}. Hence work out {m:int(0, ln 3)f(x)dx}, to 3 decimal places.</p>
+      <p class="qtext"><b>(c)</b> [3 marks] Let {m:f(x)=cosh^2(x)+sinh(x)cosh(x)}. Use parts (a) and (b) to work out {m:int(0, ln 3)f(x)dx}, to 3 decimal places.</p>
       <ol class="ladder"><li>Add the answers to parts (a) and (b).</li><li>{m:frac(1, 2)ln 3=0.549}.</li></ol>
       <ul class="wrong">
         <li data-if="2">You left out the {m:frac(1, 2)ln 3} from part (a). The value is {m:frac(10, 9)+frac(8, 9)+frac(1, 2)ln 3=2+0.549=2.549}.</li>
@@ -1256,16 +1270,16 @@
         <ul class="markscheme"><li><b>M1</b> for adding the results of (a) and (b)</li><li><b>M1</b> for {m:frac(10, 9)+frac(8, 9)=2}</li><li><b>A1</b> for {m:2.549}</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="5" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(d)</b> [2 marks] {m:int(0, 12)frac(1, sqrt(x^2+25))dx=ln(k)}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>The value is {m:sinh^(-1)(frac(12, 5))}.</li><li>{m:sqrt(frac(144, 25)+1)=frac(13, 5)}.</li></ol>
+    <div class="q" data-answers="7/3" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] {m:int(0, 20)frac(1, sqrt(x^2+441))dx=ln(N)}. Find {m:N}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:441=21^2}, so the value is {m:sinh^(-1)(frac(20, 21))}.</li><li>{m:sqrt(frac(400, 441)+1)=frac(29, 21)}.</li></ol>
       <ul class="wrong">
-        <li data-if="12/5">That is {m:frac(x, a)} at the upper limit, copied inside the logarithm. {m:sinh^(-1)(frac(12, 5))=ln(frac(12, 5)+frac(13, 5))}, so {m:k=5}.</li>
-        <li data-if="13/5">That is {m:sqrt(frac(144, 25)+1)} on its own. {m:sinh^(-1)(frac(12, 5))=ln(frac(12, 5)+frac(13, 5))=ln 5}, so {m:k=5}.</li>
+        <li data-if="20/21">That is {m:frac(x, a)} at the upper limit, copied inside the logarithm. {m:sinh^(-1)(frac(20, 21))=ln(frac(20, 21)+frac(29, 21))}, so {m:N=frac(49, 21)=frac(7, 3)}.</li>
+        <li data-if="29/21">That is {m:sqrt(frac(400, 441)+1)} on its own. {m:sinh^(-1)(frac(20, 21))=ln(frac(20, 21)+frac(29, 21))}, so {m:N=frac(49, 21)=frac(7, 3)}.</li>
       </ul>
       <div class="solution">
-        <p>{m:sinh^(-1)(frac(12, 5))=ln(frac(12, 5)+frac(13, 5))=ln 5}, so {m:k=5}.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:sinh^(-1)(frac(12, 5))=ln(frac(12, 5)+sqrt(frac(144, 25)+1))}</li><li><b>A1</b> for {m:k=5}</li></ul>
+        <p>{m:sinh^(-1)(frac(20, 21))=ln(frac(20, 21)+frac(29, 21))=ln(frac(49, 21))}, so {m:N=frac(7, 3)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:sinh^(-1)(frac(20, 21))=ln(frac(20, 21)+sqrt(frac(400, 441)+1))}</li><li><b>A1</b> for {m:N=frac(7, 3)}</li></ul>
       </div>
     </div>
     <h3>Question 3 (10 marks)</h3>
@@ -1289,28 +1303,29 @@
         <ul class="markscheme"><li><b>M1</b> for {m:sinh^(-1)(3)-sinh^(-1)(0)}</li><li><b>A1</b> for 1.818</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="2" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(c)</b> [2 marks] With {m:x=2cosh(u)}, the limit {m:x=frac(5, 2)} becomes {m:u=ln(k)}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>{m:2cosh(u)=frac(5, 2)}, so {m:cosh(u)=frac(5, 4)}.</li><li>{m:cosh^(-1)(y)=ln(y+sqrt(y^2-1))}.</li></ol>
+    <div class="q" data-answers="5/2" data-mode="value" data-marks="2">
+      <p class="qtext"><b>(c)</b> [2 marks] With {m:x=2cosh(u)}, the limit {m:x=frac(29, 10)} becomes {m:u=ln(N)}. Find {m:N}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:2cosh(u)=frac(29, 10)}, so {m:cosh(u)=frac(29, 20)}.</li><li>{m:cosh^(-1)(y)=ln(y+sqrt(y^2-1))}.</li></ol>
       <ul class="wrong">
-        <li data-if="5/4">That is {m:cosh(u)}, not {m:u}. {m:cosh(u)=frac(5, 4)} gives {m:u=cosh^(-1)(frac(5, 4))=ln(frac(5, 4)+frac(3, 4))=ln 2}.</li>
-        <li data-if="1/2">That gives {m:u=-ln 2}, a negative value. {m:u>=0} on the {m:cosh^(-1)} branch, so {m:u=ln 2} and {m:k=2}.</li>
+        <li data-if="29/20">That is {m:cosh(u)}, not {m:N}. {m:cosh(u)=frac(29, 20)} gives {m:u=cosh^(-1)(frac(29, 20))=ln(frac(29, 20)+frac(21, 20))=ln(frac(5, 2))}.</li>
+        <li data-if="2/5">That gives {m:u=-ln(frac(5, 2))}, a negative value. {m:u>=0} on the {m:cosh^(-1)} branch, so {m:u=ln(frac(5, 2))} and {m:N=frac(5, 2)}.</li>
       </ul>
       <div class="solution">
-        <p>{m:cosh(u)=frac(5, 4)} gives {m:u=ln(frac(5, 4)+sqrt(frac(25, 16)-1))=ln(frac(5, 4)+frac(3, 4))=ln 2}, so {m:k=2}.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:cosh(u)=frac(5, 4)}</li><li><b>A1</b> for {m:k=2}</li></ul>
+        <p>{m:cosh(u)=frac(29, 20)} gives {m:u=ln(frac(29, 20)+sqrt(frac(841, 400)-1))=ln(frac(29, 20)+frac(21, 20))=ln(frac(5, 2))}, so {m:N=frac(5, 2)}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:cosh(u)=frac(29, 20)}</li><li><b>A1</b> for {m:N=frac(5, 2)}</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="0.489" data-mode="value" data-marks="3">
-      <p class="qtext"><b>(d)</b> [3 marks] Work out {m:int(2, frac(5, 2))sqrt(x^2-4)dx}, using the substitution {m:x=2cosh(u)}. Give your answer to 3 decimal places.</p>
-      <ol class="ladder"><li>{m:dx=2sinh(u)du} and {m:sqrt(x^2-4)=2sinh(u)}.</li><li>The integral is {m:4int(0, ln 2)sinh^2(u)du}, using part (c).</li></ol>
+    <div class="q" data-answers="1.212" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(d)</b> [3 marks] Work out {m:int(2, frac(29, 10))sqrt(x^2-4)dx}, using the substitution {m:x=2cosh(u)}. Give your answer to 3 decimal places.</p>
+      <ol class="ladder"><li>{m:dx=2sinh(u)du} and {m:sqrt(x^2-4)=2sinh(u)}.</li><li>The integrand becomes {m:4sinh^2(u)}. The lower limit is {m:u=0}, and the upper limit is the {m:u} you found in part (c).</li></ol>
       <ul class="wrong">
-        <li data-if="0.244">You forgot one of the two factors of 2. {m:dx=2sinh(u)du} and {m:sqrt(x^2-4)=2sinh(u)}, so the integrand is {m:4sinh^2(u)}, not {m:2sinh^2(u)}.</li>
-        <li data-if="3.261">You used {m:cosh^2(u)} instead of {m:sinh^2(u)}. {m:sinh^2(u)=frac(cosh(2u)-1, 2)} has a minus, so the result has {m:-2u}, not {m:+2u}.</li>
+        <li data-if="0.606">You forgot one of the two factors of 2. {m:dx=2sinh(u)du} and {m:sqrt(x^2-4)=2sinh(u)}, so the integrand is {m:4sinh^2(u)}, not {m:2sinh^2(u)}.</li>
+        <li data-if="4.878">You used {m:cosh^2(u)} instead of {m:sinh^2(u)}. {m:sinh^2(u)=frac(cosh(2u)-1, 2)} has a minus, so the result has {m:-2u}, not {m:+2u}.</li>
       </ul>
       <div class="solution">
-        <p>{m:4(frac(sinh(2u), 4)-frac(u, 2))=sinh(2u)-2u}. At {m:u=ln 2}: {m:frac(15, 8)-2ln 2=0.489}. At {m:u=0} the value is 0.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:dx=2sinh(u)du} and {m:sqrt(x^2-4)=2sinh(u)}, giving {m:4sinh^2(u)}</li><li><b>M1</b> for {m:sinh(2u)-2u} between 0 and {m:ln 2}</li><li><b>A1</b> for {m:0.489}</li></ul>
+        <p>{m:4(frac(sinh(2u), 4)-frac(u, 2))=sinh(2u)-2u}. At {m:u=ln(frac(5, 2))}, {m:e^(2u)=frac(25, 4)}, so {m:sinh(2u)=frac(frac(25, 4)-frac(4, 25), 2)=3.045}.</p>
+        <p>The value is {m:3.045-2ln(frac(5, 2))=1.212}. At {m:u=0} it is 0.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:dx=2sinh(u)du} and {m:sqrt(x^2-4)=2sinh(u)}, giving {m:4sinh^2(u)}</li><li><b>M1</b> for {m:sinh(2u)-2u} between 0 and {m:ln(frac(5, 2))}</li><li><b>A1</b> for {m:1.212}</li></ul>
       </div>
     </div>
     <h3>Question 4 (10 marks)</h3>
@@ -1365,11 +1380,11 @@
   <div class="wrap narrow">
     <h2>Why it works</h2>
     <ul class="tick">
-      <li><b>Why sinh and cosh differentiate to each other.</b> They are built from {m:e^x} and {m:e^(-x)}. The derivative of {m:e^(-x)} is {m:-e^(-x)}, and the minus sign lands where {m:sinh} already has one, so {m:sinh} turns into {m:cosh} with no sign change. In trig the sign appears because {m:cos} and {m:sin} come from rotating, not from growing.</li>
+      <li><b>Why sinh and cosh differentiate to each other.</b> They are built from {m:e^x} and {m:e^(-x)}. The derivative of {m:e^(-x)} is {m:-e^(-x)}, and the minus sign lands where {m:sinh} already has one, so {m:sinh} turns into {m:cosh} with no sign change.</li>
       <li><b>Why tanh has sech squared.</b> {m:tanh} is {m:sinh} over {m:cosh}, and the quotient rule leaves {m:cosh^2(x)-sinh^2(x)} on the numerator. That is the identity {m:cosh^2(x)-sinh^2(x)=1}, so only {m:frac(1, cosh^2(x))} is left.</li>
       <li><b>Why the inverse derivatives have a square root.</b> Differentiating {m:sinh(y)=x} brings out {m:cosh(y)}, and the identity {m:cosh^2(y)=1+sinh^2(y)} turns it into {m:sqrt(1+x^2)}. The sign inside the root is the sign in the identity.</li>
       <li><b>Why the sign inside the root chooses the function.</b> {m:x=a sinh(u)} makes {m:x^2+a^2=a^2cosh^2(u)}, which is a perfect square. {m:x=a cosh(u)} makes {m:x^2-a^2=a^2sinh^2(u)}. Each substitution is chosen so the root disappears, and each turns the integral of {m:frac(1, sqrt(x^2+a^2))} or {m:frac(1, sqrt(x^2-a^2))} into the integral of 1.</li>
-      <li><b>Why the answer can be written as a logarithm.</b> Each inverse hyperbolic function is a logarithm, from the last topic. The two forms differ by a constant, which {m:+c} absorbs.</li>
+      <li><b>Why the answer can be written as a logarithm.</b> Each inverse hyperbolic function is a logarithm. The two forms differ by a constant, which {m:+c} absorbs.</li>
       <li><b>Why complete the square.</b> A quadratic in the root has a middle term that none of the standard results has. Completing the square moves it into the bracket, where it becomes a shift of {m:x}, and a shift does not change which function you need.</li>
     </ul>
     <h2>Common traps</h2>
@@ -1417,13 +1432,38 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Turn it round</h2>
+    <p>These questions run the topic backwards: you are given what is usually the answer, and you find what is usually given.</p>
+    <div class="q" data-answers="16/3" data-mode="value">
+      <p class="qtext">{m:int(0, b)frac(1, sqrt(x^2+16))dx=ln 3}. Find {m:b}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>The integral is {m:sinh^(-1)(frac(x, 4))}, so {m:sinh^(-1)(frac(b, 4))=ln 3}.</li><li>Undo the inverse: {m:frac(b, 4)=sinh(ln 3)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="12">You put {m:frac(b, 4)=3}, the number inside the logarithm. But {m:frac(b, 4)=sinh(ln 3)=frac(4, 3)}, so {m:b=frac(16, 3)}.</li>
+        <li data-if="4/3">That is {m:sinh(ln 3)=frac(4, 3)}, which equals {m:frac(b, 4)}, not {m:b}. Multiply by 4: {m:b=frac(16, 3)}.</li>
+      </ul>
+      <div class="solution"><p>{m:frac(b, 4)=sinh(ln 3)=frac(3-frac(1, 3), 2)=frac(4, 3)}, so {m:b=frac(16, 3)}. Check: {m:sinh^(-1)(frac(4, 3))=ln(frac(4, 3)+frac(5, 3))=ln 3}.</p></div>
+    </div>
+    <div class="q" data-answers="25/4" data-mode="value">
+      <p class="qtext">The curve {m:y=a cosh(x)-5sinh(x)} has its stationary point at {m:x=ln 3}. Find {m:a}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>{m:frac(dy, dx)=a sinh(x)-5cosh(x)}, and it is 0 when {m:x=ln 3}.</li><li>Work out {m:sinh(ln 3)} and {m:cosh(ln 3)}, then solve for {m:a}.</li></ol>
+      <ul class="wrong">
+        <li data-if="4">You have the fraction upside down. {m:a sinh(x)=5cosh(x)} gives {m:tanh(x)=frac(5, a)}, not {m:frac(a, 5)}. So {m:frac(5, a)=frac(4, 5)} and {m:a=frac(25, 4)}.</li>
+        <li data-if="4/5">That is {m:tanh(ln 3)=frac(4, 5)}, which equals {m:frac(5, a)}, not {m:a}. So {m:a=5/frac(4, 5)=frac(25, 4)}.</li>
+      </ul>
+      <div class="solution"><p>{m:sinh(ln 3)=frac(4, 3)} and {m:cosh(ln 3)=frac(5, 3)}. {m:frac(4, 3)a=5*frac(5, 3)=frac(25, 3)}, so {m:a=frac(25, 4)}.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>
     <ul class="checklist" data-checklist="hyperbolic-calculus">
       <li><label><input type="checkbox"> differentiate {m:sinh}, {m:cosh} and {m:tanh}, with the chain, product and quotient rules, and explain why there is no minus sign</label></li>
       <li><label><input type="checkbox"> differentiate {m:sinh^(-1)}, {m:cosh^(-1)} and {m:tanh^(-1)}, and derive the results by implicit differentiation</label></li>
-      <li><label><input type="checkbox"> integrate {m:sinh(kx)}, {m:cosh(kx)}, {m:sech^2(kx)} and {m:tanh(x)}, and the squares {m:sinh^2(x)} and {m:cosh^2(x)}</label></li>
+      <li><label><input type="checkbox"> integrate {m:sinh(kx)}, {m:cosh(kx)}, {m:sech^2(kx)} and {m:tanh(x)}, the squares {m:sinh^2(x)} and {m:cosh^2(x)}, and products such as {m:x cosh(x)} by parts</label></li>
       <li><label><input type="checkbox"> use the standard integrals of {m:frac(1, sqrt(x^2+a^2))} and {m:frac(1, sqrt(x^2-a^2))}, in inverse hyperbolic or logarithm form</label></li>
       <li><label><input type="checkbox"> complete the square under a root, and pick between {m:sinh^(-1)}, {m:cosh^(-1)} and arcsin</label></li>
       <li><label><input type="checkbox"> use {m:x=a sinh(u)} or {m:x=a cosh(u)} to integrate a square root, and change the limits</label></li>

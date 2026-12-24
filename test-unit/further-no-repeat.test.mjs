@@ -55,6 +55,11 @@ const CLARITY_BATCH_PAGES = [
   'partial-fractions-quadratic',
   'polar-coordinates',
   'polar-area',
+  'hyperbolic-functions',
+  'inverse-hyperbolic',
+  'hyperbolic-calculus',
+  'integrating-factor',
+  'second-order-homogeneous',
 ];
 
 const PAGES = [...MATRIX_PAGES, ...SERIES_AND_COMPLEX_PAGES, ...CLARITY_BATCH_PAGES];
@@ -65,6 +70,10 @@ const EXPRESSION_CHECK_DOES_NOT_FIT = new Map([
   [
     'maclaurin',
     "nearly every question gives its own function and asks for f''(0), f'''(0) or y''(0), so the first expression after the verb is that notation, not data",
+  ],
+  [
+    'hyperbolic-functions',
+    'the questions give new values of sinh(x), cosh(x) or tanh(x) and ask for sinh(2x), cosh(2x), tanh(2x) or cosh(3x), so the first expression after the verb is that notation; one proof, cosh^2(x) - sinh^2(x) = 1, is repeated on purpose as bookwork',
   ],
 ]);
 
@@ -190,6 +199,30 @@ const ALLOWED_REUSE = [
     reused: 'theta=0',
     question: 'Find the area of the part of the loop between {m:theta=0} and {m:theta=frac(pi, 6)}',
     reason: 'theta = 0 is only the lower limit; the lemniscate r^2 = 8cos(2theta) and the limit pi/6 are new data',
+  },
+  {
+    page: 'inverse-hyperbolic',
+    reused: 'cosh^(-1)(x)=ln(x+sqrt(x^2-1))',
+    question: '[4 marks] Show that {m:cosh^(-1)(x)=ln(x+sqrt(x^2-1))}',
+    reason: 'bookwork kept on purpose: deriving a log form is a skill the exam asks for, and it is the one log-form proof the questions repeat',
+  },
+  {
+    page: 'integrating-factor',
+    reused: 'y=x^2+c x',
+    question: 'Show that {m:y=x^2+c x} satisfies',
+    reason: 'the worked example reaches y = x^2 + cx with an integrating factor; the question checks it by differentiating and substituting, which that example does not do',
+  },
+  {
+    page: 'second-order-homogeneous',
+    reused: 'y=A e^(2x)+B e^(-3x)',
+    question: 'Show that {m:y=A e^(2x)+B e^(-3x)} satisfies',
+    reason: 'the worked example finds this solution from the roots; the question checks it by differentiating twice, for every A and B, which the page does not do',
+  },
+  {
+    page: 'second-order-homogeneous',
+    reused: 'frac(d^2y, dx^2)',
+    question: 'Find the coefficient of {m:frac(d^2y, dx^2)}',
+    reason: 'only the name of the second derivative: the question is about a third-order equation, which no worked example uses',
   },
 ];
 

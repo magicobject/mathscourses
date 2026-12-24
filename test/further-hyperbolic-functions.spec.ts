@@ -90,7 +90,7 @@ test.describe('the Hyperbolic functions page marks answers as it promises', () =
   test('a "Now you finish it" blank marks a right and a wrong entry, and "Check my answer" opens', async ({ page }) => {
     const faded = page.locator('.worked.faded').first();
     const blanks = faded.locator('input.blank-input');
-    await blanks.nth(0).fill('5');
+    await blanks.nth(0).fill('26');
     await blanks.nth(1).fill('12');
     await faded.getByRole('button', { name: 'Check' }).click();
     await expect(blanks.nth(0)).toHaveClass(/blank-right/);

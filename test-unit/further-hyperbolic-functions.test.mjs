@@ -233,12 +233,12 @@ number('Work out {m:cosh(ln 4)}', () => constant('cosh(ln 4)'), { '17/4': () => 
 number('Work out {m:tanh(ln 3)}', () => constant('tanh(ln 3)'), { '5/4': () => cosh(Math.log(3)) / sinh(Math.log(3)), '4/3': () => sinh(Math.log(3)) });
 number('Work out {m:sinh(ln 5)}', () => constant('sinh(ln 5)'), { '13/5': () => cosh(Math.log(5)), '24/5': () => 5 - 1 / 5 });
 number('Work out {m:sinh(2)}', () => sinh(2), { 7.254: () => Math.exp(2) - Math.exp(-2), 3.762: () => cosh(2) });
-formula('in terms of {m:e}, as one power', () => asFunction('e^x'), { '2e^x': () => (x) => 2 * Math.exp(x), 'e^(-x)': () => (x) => Math.exp(-x) });
-number('Find {m:e^(-x)}. Type it as a fraction', () => Math.exp(-Math.asinh(3 / 4)), { 2: () => Math.exp(Math.asinh(3 / 4)) });
+formula('in terms of {m:e}, as one power', () => asFunction('cosh(4x)-sinh(4x)'), { '2e^(-4x)': () => (x) => 2 * Math.exp(-4 * x), 'e^(4x)': () => (x) => Math.exp(4 * x) });
+number('Find {m:e^(-x)}. Type it as a fraction', () => Math.exp(-Math.asinh(399 / 40)), { 20: () => 399 / 40 + 401 / 40 });
 // lesson 2
 number('Find the minimum value of {m:3cosh(x)+2}', () => Math.min(...Array.from({ length: 2001 }, (_, index) => 3 * cosh((index - 1000) / 100) + 2)), { 2: () => 3 * 0 + 2 });
 number('approaches the line {m:y=k}', () => 2 * tanh(40), { 1: () => tanh(40) });
-number('How many solutions does {m:cosh(x)=3}', () => countSolutions(cosh, 3), { 1: () => countSolutions((x) => (x > 0 ? cosh(x) : 0), 3), 0: () => countSolutions(cosh, 0.5) });
+number('How many solutions does {m:cosh(x)=7}', () => countSolutions(cosh, 7), { 1: () => countSolutions((x) => (x > 0 ? cosh(x) : 0), 7), 0: () => countSolutions(cosh, 0.5) });
 number('How many solutions does {m:sinh(x)=5}', () => countSolutions(sinh, 5), { 2: () => countSolutions(cosh, 5) });
 number('Work out {m:sinh(-ln 2)}', () => constant('sinh(-ln 2)'), { '3/4': () => sinh(Math.log(2)) });
 number('Work out {m:cosh(-ln 3)}', () => constant('cosh(-ln 3)'), { '-5/3': () => -cosh(Math.log(3)) });
@@ -255,22 +255,22 @@ number('{m:sin(3x)=3sin(x)-4sin^3(x)}', () => (sinh(3) - 3 * sinh(1)) / sinh(1) 
 number('{m:cos(3x)=4cos^3(x)-3cos(x)}', () => (4 * cosh(1) ** 3 - cosh(3)) / cosh(1), { '-3': () => -(4 * cosh(1) ** 3 - cosh(3)) / cosh(1) });
 // lesson 4
 number('Work out {m:tanh(ln 4)}', () => constant('tanh(ln 4)'), { '3/5': () => (4 - 1) / (4 + 1), '17/15': () => 1 / constant('tanh(ln 4)') });
-number('{m:e^x=5}. Find {m:sinh(x)}', () => sinh(Math.log(5)), { '24/5': () => 5 - 1 / 5, '13/5': () => cosh(Math.log(5)) });
-number('{m:e^(2x)=9} and {m:x>0}. Find {m:cosh(x)}', () => cosh(Math.log(9) / 2), { '41/9': () => cosh(Math.log(9)) });
-number('Find {m:cosh(x)-sinh(x)}', () => cosh(Math.log(4)) - sinh(Math.log(4)), { 4: () => cosh(Math.log(4)) + sinh(Math.log(4)), '-4': () => -4 });
-formula('Simplify {m:(cosh(x)+sinh(x))^2}', () => asFunction('(cosh(x)+sinh(x))^2'), { 'cosh(2x)': () => (x) => cosh(2 * x), 1: () => () => 1 });
+number('{m:e^x=8}. Find {m:sinh(x)}', () => sinh(Math.log(8)), { '63/8': () => 8 - 1 / 8, '65/16': () => cosh(Math.log(8)) });
+number('{m:e^(2x)=121}. Find {m:cosh(x)}', () => cosh(Math.log(121) / 2), { '7321/121': () => cosh(Math.log(121)) });
+number('Find {m:cosh(x)-sinh(x)}', () => cosh(Math.log(12)) - sinh(Math.log(12)), { 12: () => cosh(Math.log(12)) + sinh(Math.log(12)), '-12': () => -12 });
+formula('Simplify {m:(cosh(x)-sinh(x))^3}', () => asFunction('(cosh(x)-sinh(x))^3'), { 'e^(3x)': () => (x) => (cosh(x) + sinh(x)) ** 3, 'e^(-x)': () => (x) => cosh(x) - sinh(x) });
 number('{m:sinh(x)cosh(x)=k sinh(2x)}', () => (sinh(1) * cosh(1)) / sinh(2), { 2: () => sinh(2) / (sinh(1) * cosh(1)) });
 number('to find {m:cosh(2x)}. Type it as a fraction', () => cosh(2 * Math.asinh(1 / 2)), { '1/2': () => 1 - 2 * (1 / 4) });
 // lesson 5
-number('{m:sinh(x)=frac(4, 3)}. Write the solution', () => asLnArgument(onlyRoot('{m:sinh(x)=frac(4, 3)}')), { '-1/3': () => 4 / 3 - Math.sqrt((4 / 3) ** 2 + 1), '8/3': () => 2 * (4 / 3) });
+number('{m:sinh(x)=frac(35, 12)}. Write the solution', () => asLnArgument(onlyRoot('{m:sinh(x)=frac(35, 12)}')), { '-1/6': () => 35 / 12 - Math.sqrt((35 / 12) ** 2 + 1), '35/6': () => 2 * (35 / 12) });
 number('{m:cosh(x)=frac(17, 15)} and {m:x>0}. Write', () => asLnArgument(positiveRoot('{m:cosh(x)=frac(17, 15)}')), { '3/5': () => asLnArgument(negativeRoot('{m:cosh(x)=frac(17, 15)}')) });
-number('{m:tanh(x)=frac(3, 5)}. Write', () => asLnArgument(onlyRoot('{m:tanh(x)=frac(3, 5)}')), { 4: () => asLnArgument(onlyRoot('{m:tanh(x)=frac(3, 5)}')) ** 2 });
+number('{m:tanh(x)=frac(12, 13)}. Write', () => asLnArgument(onlyRoot('{m:tanh(x)=frac(12, 13)}')), { 25: () => asLnArgument(onlyRoot('{m:tanh(x)=frac(12, 13)}')) ** 2 });
 number('Solve {m:cosh(x)=3} for {m:x>0}', () => positiveRoot('Solve {m:cosh(x)=3}'), { 1.099: () => Math.log(3) });
 number('Solve {m:sinh(x)=1}, to 3 decimal places', () => onlyRoot('Solve {m:sinh(x)=1}'), { 0.481: () => Math.log((1 + Math.sqrt(5)) / 2) });
 number('{m:5cosh(x)+sinh(x)=7} has a solution with', () => asLnArgument(positiveRoot('{m:5cosh(x)+sinh(x)=7}')), { '1/3': () => asLnArgument(negativeRoot('{m:5cosh(x)+sinh(x)=7}')) });
 number('has one negative solution', () => negativeRoot('{m:cosh(2x)+sinh(x)=1}'), { 0.481: () => -negativeRoot('{m:cosh(2x)+sinh(x)=1}') });
 // flip it
-number('Find {m:a}. Type only the number.', () => coshSinhParts((x) => 3 * Math.exp(x) + 5 * Math.exp(-x)).a, { 3: () => 3, '-2': () => coshSinhParts((x) => 3 * Math.exp(x) + 5 * Math.exp(-x)).b });
+number('{m:3e^x+5e^(-x)=a cosh(x)+b sinh(x)}. Find {m:a}', () => coshSinhParts((x) => 3 * Math.exp(x) + 5 * Math.exp(-x)).a, { 3: () => 3, '-2': () => coshSinhParts((x) => 3 * Math.exp(x) + 5 * Math.exp(-x)).b });
 number('{m:5e^x-3e^(-x)=a cosh(x)+b sinh(x)}. Find {m:b}', () => coshSinhParts((x) => 5 * Math.exp(x) - 3 * Math.exp(-x)).b, { 2: () => coshSinhParts((x) => 5 * Math.exp(x) - 3 * Math.exp(-x)).a });
 formula('Write {m:frac(e^(3x)+e^(-3x), 2)} as one function', () => asFunction('frac(e^(3x)+e^(-3x), 2)'), { 'cosh(x)^3': () => (x) => cosh(x) ** 3, 'sinh(3x)': () => (x) => sinh(3 * x) });
 number('{m:e^(2x)-e^(-2x)=k sinh(2x)}', () => (Math.exp(2) - Math.exp(-2)) / sinh(2), { '1/2': () => sinh(2) / (Math.exp(2) - Math.exp(-2)) });
@@ -281,18 +281,18 @@ number('Work out {m:sinh(-ln 3)}', () => constant('sinh(-ln 3)'), { '4/3': () =>
 number('Simplify {m:5cosh^2(x)-5sinh^2(x)}', () => constant('5cosh^2(1.3)-5sinh^2(1.3)'), { 1: () => constant('cosh^2(1.3)-sinh^2(1.3)') });
 formula('Write {m:2cosh^2(x)-1} as one function', () => asFunction('2cosh^2(x)-1'), { 'sinh(2x)': () => (x) => sinh(2 * x) });
 number('Find {m:sech^2(x)}', () => sech(Math.atanh(5 / 13)) ** 2, { '194/169': () => 1 + (5 / 13) ** 2 });
-number('{m:cosh(x)=frac(13, 12)} and {m:x>0}. Write', () => asLnArgument(positiveRoot('{m:cosh(x)=frac(13, 12)} and {m:x>0}. Write')), { '2/3': () => asLnArgument(negativeRoot('{m:cosh(x)=frac(13, 12)} and {m:x>0}. Write')) });
-number('{m:sinh(x)=frac(8, 15)}. Write', () => asLnArgument(onlyRoot('{m:sinh(x)=frac(8, 15)}. Write')), { '-3/5': () => 8 / 15 - Math.sqrt((8 / 15) ** 2 + 1) });
-number('Solve {m:cosh(x)=2} for {m:x>0}', () => positiveRoot('Solve {m:cosh(x)=2}'), { 0.693: () => Math.log(2) });
+number('{m:cosh(x)=frac(25, 24)} and {m:x>0}. Write', () => asLnArgument(positiveRoot('{m:cosh(x)=frac(25, 24)}')), { '3/4': () => asLnArgument(negativeRoot('{m:cosh(x)=frac(25, 24)}')) });
+number('{m:sinh(x)=frac(21, 20)}. Write', () => asLnArgument(onlyRoot('{m:sinh(x)=frac(21, 20)}')), { '-2/5': () => 21 / 20 - Math.sqrt((21 / 20) ** 2 + 1) });
+number('Solve {m:cosh(x)=4} for {m:x>0}', () => positiveRoot('Solve {m:cosh(x)=4}'), { 1.386: () => Math.log(4) });
 number('{m:5e^x+3e^(-x)=a cosh(x)+b sinh(x)}. Find {m:b}', () => coshSinhParts((x) => 5 * Math.exp(x) + 3 * Math.exp(-x)).b, { 8: () => coshSinhParts((x) => 5 * Math.exp(x) + 3 * Math.exp(-x)).a });
 number('How many solutions does {m:tanh(x)=-frac(3, 4)}', () => countSolutions(tanh, -3 / 4), { 0: () => countSolutions(tanh, 3 / 2) });
-number('{m:e^(2x)=9} and {m:x>0}. Find {m:sinh(x)}', () => sinh(Math.log(9) / 2), { '40/9': () => sinh(Math.log(9)) });
+number('{m:e^(2x)=144}. Find {m:sinh(x)}', () => sinh(Math.log(144) / 2), { '20735/288': () => sinh(Math.log(144)) });
 // exam style
-number('{m:cosh(x)=frac(5, 3)} and {m:x>0}. Find {m:sinh(x)}', () => sinh(Math.acosh(5 / 3)), { '16/9': () => sinh(Math.acosh(5 / 3)) ** 2, '2/3': () => 5 / 3 - 1 });
-number('Use part (a) to work out {m:cosh(2x)}', () => cosh(2 * Math.acosh(5 / 3)), { '50/9': () => 2 * (5 / 3) ** 2, '25/9': () => (5 / 3) ** 2 });
-number('Hence work out {m:tanh(2x)}', () => tanh(2 * Math.acosh(5 / 3)), { '41/40': () => 1 / tanh(2 * Math.acosh(5 / 3)) });
+number('{m:cosh(x)=frac(25, 7)} and {m:x>0}. Find {m:sinh(x)}', () => sinh(Math.acosh(25 / 7)), { '576/49': () => sinh(Math.acosh(25 / 7)) ** 2, '18/7': () => 25 / 7 - 1 });
+number('Use part (a) to work out {m:cosh(2x)}', () => cosh(2 * Math.acosh(25 / 7)), { '1152/49': () => 2 * sinh(Math.acosh(25 / 7)) ** 2, '-1103/49': () => 1 - 2 * sinh(Math.acosh(25 / 7)) ** 2 });
+number('Hence work out {m:tanh(2x)}', () => tanh(2 * Math.acosh(25 / 7)), { '1201/1200': () => 1 / tanh(2 * Math.acosh(25 / 7)) });
 number('Hence solve {m:sinh(x)=frac(5, 12)}', () => asLnArgument(onlyRoot('Hence solve {m:sinh(x)=frac(5, 12)}')), { '-2/3': () => 5 / 12 - Math.sqrt((5 / 12) ** 2 + 1), '2/3': () => Math.abs(5 / 12 - Math.sqrt((5 / 12) ** 2 + 1)) });
-number('Solve {m:2cosh(x)+sinh(x)=3}', () => positiveRoot('Solve {m:2cosh(x)+sinh(x)=3}'), { '-1.696': () => negativeRoot('Solve {m:2cosh(x)+sinh(x)=3}') });
+number('Solve {m:3cosh(x)+sinh(x)=4}', () => positiveRoot('Solve {m:3cosh(x)+sinh(x)=4}'), { '-1.228': () => negativeRoot('Solve {m:3cosh(x)+sinh(x)=4}') });
 number('has a minimum point. Find its', () => Math.min(...Array.from({ length: 2001 }, (_, index) => 3 + 2 * cosh((index - 1000) / 100))), { 3: () => 3 + 2 * 0 });
 number('find {m:cosh(3x)}', () => cosh(3 * Math.acosh(2)), { 38: () => 4 * 8 + 3 * 2 });
 number('{m:e^(2x)=7}. Find {m:tanh(x)}', () => tanh(Math.log(7) / 2), { '4/3': () => 1 / tanh(Math.log(7) / 2) });
@@ -303,6 +303,13 @@ number('Use part (a) to find {m:tanh(A+B)}', () => tanh(tanhHalf + tanhThird), {
 /** The positive x with 2cosh(2x) = 7cosh(x) when cosh(2x) is wrongly taken as 2cosh^2(x) + 1: a root c of 4c^2 - 7c + 2 = 0 that is at least 1. */
 const wrongPlusOneSolution = () => Math.acosh(Math.max(...[1, -1].map((sign) => (7 + sign * Math.sqrt(49 - 32)) / 8)));
 number('Solve {m:2cosh(2x)=7cosh(x)}', () => positiveRoot('Solve {m:2cosh(2x)=7cosh(x)}'), { 0.693: () => Math.log(2), 0.857: wrongPlusOneSolution });
+// turn it round: the two solutions fix a and b, two linear equations in cosh and sinh at x = ln 2 and x = ln 5
+const twoSolutions = () => {
+  const [first, second] = [Math.log(2), Math.log(5)];
+  const determinant = cosh(first) * sinh(second) - sinh(first) * cosh(second);
+  return { a: (7 * sinh(second) - 7 * sinh(first)) / determinant, b: (7 * cosh(first) - 7 * cosh(second)) / determinant };
+};
+number('has the two solutions {m:x=ln 2} and {m:x=ln 5}. Find {m:a}', () => twoSolutions().a, { 10: () => (twoSolutions().a - twoSolutions().b) / 2, '-9': () => twoSolutions().b });
 
 // The question for a table entry: a fragment that is matched against the readable text. "TYPED" stands for the hidden typed example.
 const questionFor = (check) => find(...check.fragments);
@@ -527,6 +534,11 @@ test('the results of the lessons hold for many values of x', () => {
   assert.ok(close(printedRoots[0], -printedRoots[1], 1e-6) && roundTo3(printedRoots[0]) === -1.317 && 2 * cosh(0) !== 7 * cosh(0));
   // the exam question 3(b): the long way through cosh(2x + x)
   for (const x of POINTS) assert.ok(close(cosh(3 * x), cosh(2 * x) * cosh(x) + sinh(2 * x) * sinh(x)) && close(cosh(2 * x) * cosh(x) + 2 * sinh(x) ** 2 * cosh(x), 4 * cosh(x) ** 3 - 3 * cosh(x)));
+  // Osborn's rule with two pairs of sines: the sin^4 term of cos(4x) = 1 - 8sin^2(x) + 8sin^4(x) keeps its sign
+  for (const x of POINTS) assert.ok(close(Math.cos(4 * x), 1 - 8 * Math.sin(x) ** 2 + 8 * Math.sin(x) ** 4) && close(cosh(4 * x), 1 + 8 * sinh(x) ** 2 + 8 * sinh(x) ** 4));
+  // the split of e^x at x = 1, the lowest value of cosh, and tanh written with one fraction
+  assert.ok(roundTo3(cosh(1)) === 1.543 && roundTo3(sinh(1)) === 1.175 && roundTo3(Math.E) === 2.718 && roundTo3(1 / Math.E) === 0.368);
+  for (const x of POINTS) assert.ok(cosh(x) >= 1 && close(tanh(x), 1 - 2 / (Math.exp(2 * x) + 1)));
   // Osborn's rule on the trig identities named on the page: the hyperbolic identity is the trig one with each sin^2 sign changed
   assert.ok(close(Math.cos(2 * 0.7), 1 - 2 * Math.sin(0.7) ** 2));
   assert.ok(close(Math.sin(3 * 0.7), 3 * Math.sin(0.7) - 4 * Math.sin(0.7) ** 3));
@@ -539,15 +551,15 @@ test('the values and the solutions the lessons work out are right', () => {
   assert.equal(sinh(0), 0); assert.equal(cosh(0), 1); assert.equal(tanh(0), 0);
   assert.equal(Math.round(cosh(1.5) * 1000) / 1000, 2.352);
   assert.ok(close(Math.exp(1.5), 4.4817, 1e-4) && close(Math.exp(-1.5), 0.2231, 1e-3));
-  // worked: cosh x = 5/3 and sinh x = 4/3 give e^x = 3
-  assert.ok(close(Math.exp(Math.log(3)), 3) && close(cosh(Math.log(3)) + sinh(Math.log(3)), 3));
+  // worked: cosh x = 53/28 and sinh x = 45/28 give e^x = 7/2
+  assert.ok(close(cosh(Math.log(7 / 2)), 53 / 28) && close(sinh(Math.log(7 / 2)), 45 / 28));
   // worked: cosh x = 5/4 and x > 0: sinh x = 3/4, sinh 2x = 15/8, cosh 2x = 17/8
   const fiveQuarters = Math.acosh(5 / 4);
   assert.ok(close(sinh(fiveQuarters), 3 / 4) && close(sinh(2 * fiveQuarters), 15 / 8) && close(cosh(2 * fiveQuarters), 17 / 8));
   // worked: tanh x = 1/3 gives tanh 2x = 3/5; faded: sinh x = 4/3 gives cosh x = 5/3 and cosh 2x = 41/9
   assert.ok(close(tanh(2 * Math.atanh(1 / 3)), 3 / 5) && close(cosh(Math.asinh(4 / 3)), 5 / 3) && close(cosh(2 * Math.asinh(4 / 3)), 41 / 9));
-  // the lesson-4 examples: tanh(ln 3) = 8/10, e^(2x) = 16 gives sinh x = 15/8
-  assert.ok(close(tanh(Math.log(3)), 8 / 10) && close(sinh(Math.log(16) / 2), 15 / 8));
+  // the lesson-4 examples: tanh(ln 7) = 48/50, e^(2x) = 16 gives sinh x = 15/8
+  assert.ok(close(tanh(Math.log(7)), 48 / 50) && close(sinh(Math.log(16) / 2), 15 / 8));
   // lesson 2: the minimum of 4 cosh x - 1 is 3, the range of 2 + 3 tanh x is -1 to 5, 5 tanh x approaches 5, cosh x + 6 has minimum 7
   assert.ok(close(4 * cosh(0) - 1, 3) && close(2 + 3 * tanh(40), 5) && close(5 * tanh(40), 5) && close(cosh(0) + 6, 7));
   assert.equal(countSolutions(cosh, 3), 2); assert.equal(countSolutions(sinh, 3), 1); assert.equal(countSolutions(tanh, 3), 0);
@@ -602,7 +614,7 @@ test('the figures are drawn from sinh, cosh and tanh built from e^x: the curves,
   const firstDots = dots(first);
   assert.equal(firstDots.length, 3);
   for (const [dotX, graphY] of [[0, 1], [Math.log(2), 3 / 4], [Math.log(2), 5 / 4]]) assert.ok(firstDots.some(([pixelX, pixelY]) => Math.abs(pixelX - a.x(dotX)) < 0.01 && Math.abs(pixelY - a.y(graphY)) < 0.01), `a dot at (${dotX}, ${graphY})`);
-  for (const stated of ['cosh curve is a U shape', 'lowest point at 0, 1', 'sinh curve is an S shape', 'e to the x over 2', 'sinh at 3 over 4 and cosh at 5 over 4']) assert.ok(/<desc[^>]*>([^<]*)<\/desc>/.exec(first)[1].includes(stated), stated);
+  for (const stated of ['cosh curve is a U shape', 'lowest point at 0, 1', 'sinh curve is an S shape', 'cosh curve lies just above the dotted curve e to the x over 2 and the sinh curve just under it', 'sinh at 3 over 4 and cosh at 5 over 4']) assert.ok(/<desc[^>]*>([^<]*)<\/desc>/.exec(first)[1].includes(stated), stated);
 
   const second = FIGURES['hyperbolic-functions-tanh-graph']();
   const b = pixels(-4, 4, -1.5, 1.5);
@@ -699,7 +711,7 @@ test('the maths is long enough to be split at 320px: no single piece of shorthan
 test('the first Key box links the topics the page builds on, and each exists', () => {
   const firstKey = /<div class="key">([\s\S]*?)<\/div>/.exec(SOURCE)[1];
   const links = [...firstKey.matchAll(/href="([^"]+)"/g)].map((found) => found[1]);
-  assert.deepEqual(links, ['../a-level/exponentials-logs.html', '../a-level/functions.html']);
+  assert.deepEqual(links, ['../a-level/exponentials-logs.html', '../a-level/functions.html', '../a-level/trig-compound.html']);
   for (const link of links) assert.ok(readFileSync(join(ROOT, 'src', 'pages', 'courses', 'a-level', link.split('/').pop()), 'utf8').length > 0, link);
 });
 
