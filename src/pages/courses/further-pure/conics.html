@@ -2,7 +2,7 @@
 <section class="hero book-hero">
   <div class="wrap" style="grid-template-columns:1fr;">
     <div>
-      <span class="eyebrow">Algebra &middot; Part 3</span>
+      <span class="eyebrow">Algebra, series and graphs &middot; Part 3</span>
       <h1>Conic sections</h1>
       <p class="lead">Slice a cone with a flat sheet and the edge of the cut is a <b>{term:conic-section|conic}</b>: a parabola, an ellipse or a hyperbola, and a circle as a special ellipse. Each has a short standard equation and {term:parametric-form-of-conic|a standard pair of parametric equations}. This page shows you how to read a conic&rsquo;s shape from its equation and sketch it, how to move it with {term:translated-conic|a translation} (by completing the square) and with a {term:matrix|matrix} (a stretch, a reflection or a turn), and how to find {term:line-and-conic-discriminant|where a line meets it using the discriminant}.</p>
       <p class="where-use"><b>Where you will use this:</b> in the next topic, Focus, directrix and eccentricity, where each conic is described by a rule about distances, and where you find tangents and normals. Ellipses and parabolas also turn up as the paths of planets and projectiles in mechanics.</p>
@@ -16,9 +16,9 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Further Pure Maths</a> <span aria-hidden="true">/</span> <span>Conic sections</span></nav>
     {roadmap}
     {prereqs}
-    <div class="key"><p>This page builds on the A-level topics <a href="../a-level/circles.html">Circles</a> (the equation of a circle, and completing the square to find its centre) and <a href="../a-level/parametric.html">Parametric equations</a> (a point given by a parameter, and eliminating the parameter), and on <a href="matrix-transformations.html">Matrices as transformations</a> (the {term:image-of-a-point|image} of a point under a 2 by 2 matrix). The warm-up shows you where to look if you have forgotten any of it.</p></div>
+    <div class="key"><p>This page builds on the A-level topics <a href="../a-level/circles.html">Circles</a> (the equation of a circle, and completing the square to find its centre) and <a href="../a-level/parametric.html">Parametric equations</a> (a point given by a parameter, and eliminating the parameter) and <a href="../a-level/trig-reciprocal-inverse.html">Reciprocal and inverse trigonometric functions</a> ({m:sec t} and the identity {m:1+tan^2 t=sec^2 t}), and on <a href="matrix-transformations.html">Matrices as transformations</a> (the {term:image-of-a-point|image} of a point under a 2 by 2 matrix). The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-the-four-standard-conics">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
-    <p><b>Which exam boards need this?</b> Further Maths specifications generally include the standard parabola, ellipse, hyperbola and rectangular hyperbola, their parametric forms, translations of them, and the effect of a transformation on them. Boards differ over which forms are given in the formula booklet and how much of the matrix work they set, so check your own specification for what is given and what you must learn.</p>
+    <p><b>Which exam boards need this?</b> This topic is on the AQA course and in Edexcel&rsquo;s Further Pure 1 option (where the AS part has only the parabola and the rectangular hyperbola). On other boards, check your own specification.</p>
     <p><b>Names.</b> A conic is <b>centred</b> at its centre of symmetry: the origin for the standard ellipse and hyperbola. The <b>vertex</b> of a parabola is the point where it turns. A hyperbola has two <b>{term:graph-branch|branches}</b> and two <b>asymptotes</b>: straight lines that a branch gets closer and closer to without touching them. The standard equations on this page have the letters {m:a}, {m:b} and {m:c} for positive numbers.</p>
     <p><b>Calculator or by hand?</b> Everything is done by hand, in exact form. A calculator is only for a decimal answer, and for checking that a point you found does lie on the curve.</p></div>
   </div>
@@ -84,27 +84,27 @@
 <section>
   <div class="wrap narrow">
     <h2>1. The four standard conics</h2>
-    <p>A conic is named after the cone it is cut from, but you never need the cone. You need four standard equations, and what each one tells you about the shape. Learn the equations, and learn to read the three or four numbers that fix the sketch.</p>
+    <p>A conic is named after the cone it is cut from, but you never need the cone. You need four standard equations, and what each one tells you about the shape. Learn the equations, and learn to read the few numbers that fix the sketch. Start with one ellipse in numbers. The Key idea after it gives all four equations in letters.</p>
+    <div class="worked">
+      <h3>Worked example: an ellipse</h3>
+      <p>Sketch {m:frac(x^2, 9)+frac(y^2, 4)=1}, and mark where it meets the axes.</p>
+      <ol class="steps">
+        <li>Put {m:y=0}: {m:x^2=9}, so the curve meets the {m:x}-axis at {m:(3, 0)} and {m:(-3, 0)}.</li>
+        <li>Put {m:x=0}: {m:y^2=4}, so it meets the {m:y}-axis at {m:(0, 2)} and {m:(0, -2)}.</li>
+        <li>Join the four points with a smooth oval. It is wider than it is tall, because 3 is more than 2.</li>
+        <li>Look at where 3 and 2 came from: they are the square roots of the denominators, {m:sqrt(9)} and {m:sqrt(4)}. In the letters used below, {m:a=3} and {m:b=2}.</li>
+      </ol>
+      <figure class="figure-lg">{fig:conics-ellipse}<figcaption>The ellipse {m:frac(x^2, 9)+frac(y^2, 4)=1}. It crosses the {m:x}-axis at {m:plusminus 3} and the {m:y}-axis at {m:plusminus 2}. It is the same on both sides of each axis.</figcaption></figure>
+    </div>
     <div class="key">
       <p><b>Key idea:</b> the four standard conics are</p>
       <ul>
         <li>the <b>{term:standard-parabola|parabola}</b> {m:y^2=4a x}, with {m:a>0}: vertex at the origin, opening to the right, symmetrical about the {m:x}-axis;</li>
         <li>the <b>{term:standard-ellipse|ellipse}</b> {m:frac(x^2, a^2)+frac(y^2, b^2)=1}: a closed oval that meets the axes at {m:(plusminus a, 0)} and {m:(0, plusminus b)}. If {m:a=b} it is a circle of radius {m:a};</li>
-        <li>the <b>{term:hyperbola|hyperbola}</b> {m:frac(x^2, a^2)-frac(y^2, b^2)=1}: two branches, with vertices at {m:(plusminus a, 0)}, never meeting the {m:y}-axis, and with asymptotes {m:y=plusminus frac(b, a)x};</li>
+        <li>the <b>{term:hyperbola|hyperbola}</b> {m:frac(x^2, a^2)-frac(y^2, b^2)=1}: two branches, with vertices at {m:(plusminus a, 0)}, never meeting the {m:y}-axis, and with asymptotes {m:y=plusminus frac(b, a)x} (the hyperbola example below shows why);</li>
         <li>the <b>{term:rectangular-hyperbola|rectangular hyperbola}</b> {m:x y=c^2}: two branches, in the first and third quadrants, and with the two axes as asymptotes. It is called rectangular because its asymptotes are at right angles.</li>
       </ul>
       <p>In each fraction the numerator is {m:x^2} or {m:y^2}, and the denominator is the square of a length: to read the length, take the square root of the denominator.</p>
-    </div>
-    <div class="worked">
-      <h3>Worked example: an ellipse</h3>
-      <p>Sketch {m:frac(x^2, 9)+frac(y^2, 4)=1}, and mark where it meets the axes.</p>
-      <ol class="steps">
-        <li>It has the form {m:frac(x^2, a^2)+frac(y^2, b^2)=1} with {m:a^2=9} and {m:b^2=4}, so {m:a=3} and {m:b=2}.</li>
-        <li>Put {m:y=0}: {m:x^2=9}, so the curve meets the {m:x}-axis at {m:(3, 0)} and {m:(-3, 0)}.</li>
-        <li>Put {m:x=0}: {m:y^2=4}, so it meets the {m:y}-axis at {m:(0, 2)} and {m:(0, -2)}.</li>
-        <li>Join the four points with a smooth oval. It is wider than it is tall, because {m:a>b}.</li>
-      </ol>
-      <figure class="figure-lg">{fig:conics-ellipse}<figcaption>The ellipse {m:frac(x^2, 9)+frac(y^2, 4)=1}. It crosses the {m:x}-axis at {m:plusminus 3} and the {m:y}-axis at {m:plusminus 2}. It is the same on both sides of each axis.</figcaption></figure>
     </div>
     <div class="worked">
       <h3>Worked example: an ellipse that needs dividing first</h3>
@@ -124,7 +124,7 @@
         <li>Here {m:a=2} and {m:b=3}. Far from the origin the {m:1} on the right is tiny compared with the other terms, so the curve is close to {m:frac(x^2, 4)-frac(y^2, 9)=0}, which gives {m:y^2=frac(9x^2, 4)}.</li>
         <li>The asymptotes are {m:y=frac(3x, 2)} and {m:y=-frac(3x, 2)}, that is {m:y=plusminus frac(b, a)x}.</li>
       </ol>
-      <figure class="figure-lg">{fig:conics-hyperbola}<figcaption>The hyperbola {m:frac(x^2, 4)-frac(y^2, 9)=1}, with the dashed asymptotes {m:y=plusminus frac(3x, 2)}. The picture is not drawn to scale: the {m:y}-axis is squeezed. Each branch bends towards the dashed lines.</figcaption></figure>
+      <figure class="figure-lg">{fig:conics-hyperbola}<figcaption>The hyperbola {m:frac(x^2, 4)-frac(y^2, 9)=1}, with the dashed asymptotes {m:y=plusminus frac(3x, 2)}. The scales on the two axes are the same, so you can see that the dashed lines go up or down 3 for every 2 across. Each branch bends towards the dashed lines.</figcaption></figure>
     </div>
     <div class="worked">
       <h3>Worked example: a hyperbola that opens up and down</h3>
@@ -294,13 +294,13 @@
         <li>hyperbola {m:frac(x^2, a^2)-frac(y^2, b^2)=1}: {m:x=a sec t}, {m:y=b tan t};</li>
         <li>rectangular hyperbola {m:x y=c^2}: {m:x=c t}, {m:y=frac(c, t)}, with {m:t!=0}.</li>
       </ul>
-      <p>The ellipse uses {m:cos^2 t+sin^2 t=1}. The hyperbola uses {m:1+tan^2 t=sec^2 t}, which is the same identity divided by {m:cos^2 t}.</p>
+      <p>The ellipse uses {m:cos^2 t+sin^2 t=1}. The hyperbola uses the <b>secant</b>: {m:sec t} means {m:frac(1, cos t)} (see <a href="../a-level/trig-reciprocal-inverse.html">Reciprocal and inverse trigonometric functions</a>). Divide every term of {m:cos^2 t+sin^2 t=1} by {m:cos^2 t}: {m:1+frac(sin^2 t, cos^2 t)=frac(1, cos^2 t)}, which is {m:1+tan^2 t=sec^2 t}. For example, at {m:t=frac(pi, 3)}: {m:cos t=frac(1, 2)}, so {m:sec t=2} and {m:sec^2 t=4}, and {m:tan t=sqrt(3)}, so {m:1+tan^2 t=1+3=4}.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a point on a parabola</h3>
       <p>The parabola {m:y^2=12x} has parametric equations {m:x=3t^2}, {m:y=6t}. Find the point with {m:t=2}.</p>
       <ol class="steps">
-        <li>{m:y^2=4a x} with {m:4a=12} gives {m:a=3}, so {m:x=3t^2} and {m:y=2*3t=6t}.</li>
+        <li>{m:y^2=4a x} with {m:4a=12} gives {m:a=3}, so {m:x=3t^2} and {m:y=2(3t)=6t}.</li>
         <li>At {m:t=2}: {m:x=3*4=12} and {m:y=12}. The point is {m:(12, 12)}.</li>
         <li>Check: {m:y^2=144} and {m:12x=144}.</li>
       </ol>
@@ -310,7 +310,7 @@
       <p>Show that the point {m:(a t^2, 2a t)} is on the parabola {m:y^2=4a x} for every value of {m:t}.</p>
       <ol class="steps">
         <li>The left side is {m:y^2=(2a t)^2=4a^2 t^2}.</li>
-        <li>The right side is {m:4a x=4aa t^2=4a^2 t^2}.</li>
+        <li>The right side is {m:4a x=4a(a t^2)=4a^2 t^2}.</li>
         <li>The two sides are equal for every {m:t}, so every point of this form is on the parabola.</li>
       </ol>
     </div>
@@ -345,7 +345,7 @@
       <h3>Worked example: a rectangular hyperbola</h3>
       <p>Show that {m:x=3t}, {m:y=frac(3, t)} lies on a rectangular hyperbola, and find the point with {m:t=-1}.</p>
       <ol class="steps">
-        <li>{m:x y=3t*frac(3, t)=9}, so the curve is {m:x y=9}, with {m:c=3}.</li>
+        <li>{m:x y=(3t)(frac(3, t))=9}, so the curve is {m:x y=9}, with {m:c=3}.</li>
         <li>At {m:t=-1}: {m:x=-3} and {m:y=frac(3, -1)=-3}. The point is {m:(-3, -3)}, on the branch in the third quadrant.</li>
       </ol>
     </div>
@@ -363,7 +363,9 @@
       <ol class="steps">
         <li>The points are {m:(t^2, 2t)}: {m:(1, 2)} and {m:(9, 6)}.</li>
         <li>The gradient is {m:frac(6-2, 9-1)=frac(4, 8)=frac(1, 2)}.</li>
-        <li>In general the gradient between {m:t_1} and {m:t_2} is {m:frac(2a(t_2-t_1), a(t_2^2-t_1^2))=frac(2, t_1+t_2)}, and here {m:frac(2, 1+3)=frac(1, 2)}.</li>
+        <li>In general, the change in {m:y} between {m:t_1} and {m:t_2} is {m:2a t_2-2a t_1=2a(t_2-t_1)}, and the change in {m:x} is {m:a t_2^2-a t_1^2=a(t_2^2-t_1^2)}.</li>
+        <li>The second one is a difference of two squares: {m:t_2^2-t_1^2=(t_2-t_1)(t_2+t_1)}. So {m:a(t_2-t_1)} is in the numerator and in the denominator, and it cancels: the gradient is {m:frac(2a(t_2-t_1), a(t_2-t_1)(t_2+t_1))=frac(2, t_1+t_2)}.</li>
+        <li>Check: here {m:frac(2, 1+3)=frac(1, 2)}.</li>
       </ol>
     </div>
     <div class="worked">
@@ -372,7 +374,9 @@
       <ol class="steps">
         <li>The points are {m:(2, 2)} and {m:(4, 1)}.</li>
         <li>The gradient is {m:frac(1-2, 4-2)=-frac(1, 2)}.</li>
-        <li>In general the gradient between {m:t_1} and {m:t_2} is {m:-frac(1, t_1 t_2)}, and here {m:-frac(1, 1*2)=-frac(1, 2)}.</li>
+        <li>In general, the change in {m:y} between {m:t_1} and {m:t_2} is {m:frac(c, t_2)-frac(c, t_1)=frac(c(t_1-t_2), t_1 t_2)}, and the change in {m:x} is {m:c(t_2-t_1)}.</li>
+        <li>Divide. The {m:c} cancels, and {m:t_1-t_2} is {m:-1} times {m:t_2-t_1}, so the gradient is {m:-frac(1, t_1 t_2)}.</li>
+        <li>Check: here {m:-frac(1, 1*2)=-frac(1, 2)}.</li>
       </ol>
     </div>
     <div class="worked faded">
@@ -626,14 +630,15 @@
       </ul>
       <div class="solution"><p>{m:y^2+6y=(y+3)^2-9}, so the centre has {m:y=-3}.</p></div>
     </div>
-    <div class="q" data-answers="16" data-mode="value">
-      <p class="qtext">Completing the squares in {m:4x^2+y^2-8x+6y-3=0} gives {m:4(x-1)^2+(y+3)^2=k}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>{m:4x^2-8x=4(x-1)^2-4} and {m:y^2+6y=(y+3)^2-9}.</li><li>Move the numbers to the right: {m:3+4+9}.</li></ol>
+    <div class="q" data-answers="25" data-mode="value">
+      <p class="qtext">Completing the squares in {m:x^2+9y^2+4x-18y-12=0} gives {m:(x+2)^2+9(y-1)^2=k}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>{m:x^2+4x=(x+2)^2-4} and {m:9y^2-18y=9(y-1)^2-9}.</li><li>Move the numbers to the right: {m:12+4+9}.</li></ol>
       <ul class="wrong">
-        <li data-if="3">You left out the numbers taken off when completing the squares. They go to the right-hand side: {m:3+4+9=16}, not 3.</li>
-        <li data-if="12">You left out the 4 that came from the {m:x} bracket. The right-hand side is {m:3+4+9=16}, not {m:3+9=12}.</li>
+        <li data-if="12">You left out the numbers taken off when completing the squares. They go to the right-hand side: {m:12+4+9=25}, not 12.</li>
+        <li data-if="21">You left out the 4 that came from the {m:x} bracket. The right-hand side is {m:12+4+9=25}, not {m:12+9=21}.</li>
+        <li data-if="17">You took off 1 for the {m:y} bracket, but that bracket is multiplied by 9, so 9 is taken off. The right-hand side is {m:12+4+9=25}, not {m:12+4+1=17}.</li>
       </ul>
-      <div class="solution"><p>{m:4(x-1)^2-4+(y+3)^2-9-3=0}, so {m:4(x-1)^2+(y+3)^2=3+4+9=16}.</p></div>
+      <div class="solution"><p>{m:(x+2)^2-4+9(y-1)^2-9-12=0}, so {m:(x+2)^2+9(y-1)^2=12+4+9=25}.</p></div>
     </div>
     <div class="q" data-answers="9" data-mode="value">
       <p class="qtext">The curve {m:(x-2)(y-5)=12} passes through {m:(5, k)}. Find {m:k}. Type only the number.</p>
@@ -801,14 +806,14 @@
       </ul>
       <div class="solution"><p>{m:x=y'} and {m:y=-x'}, so the image is {m:frac(y'^2, 9)-frac(x'^2, 16)=1}. So {m:d=9}.</p></div>
     </div>
-    <div class="q" data-answers="30" data-mode="value">
-      <p class="qtext">The curve {m:x y=5} is mapped by {m:mat(3, 0; 0, 2)}. The image is {m:x y=k}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>{m:x'=3x} and {m:y'=2y}, so {m:x' y'=6x y}.</li><li>Put {m:x y=5}.</li></ol>
+    <div class="q" data-answers="70" data-mode="value">
+      <p class="qtext">The curve {m:x y=5} is mapped by {m:mat(7, 0; 0, 2)}. The image is {m:x y=k}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>{m:x'=7x} and {m:y'=2y}, so {m:x' y'=14x y}.</li><li>Put {m:x y=5}.</li></ol>
       <ul class="wrong">
-        <li data-if="5/6">You divided. Substituting {m:x=frac(x', 3)} and {m:y=frac(y', 2)} gives {m:frac(x' y', 6)=5}, so {m:x' y'=5*6=30}, not {m:frac(5, 6)}.</li>
-        <li data-if="11">You added the area factor 6 to 5, giving {m:5+6=11}. The product {m:x y} is multiplied by {m:3*2=6}, so {m:k=5*6=30}.</li>
+        <li data-if="5/14">You divided. Substituting {m:x=frac(x', 7)} and {m:y=frac(y', 2)} gives {m:frac(x' y', 14)=5}, so {m:x' y'=5*14=70}, not {m:frac(5, 14)}.</li>
+        <li data-if="19">You added the area factor 14 to 5, giving {m:5+14=19}. The product {m:x y} is multiplied by {m:7*2=14}, so {m:k=5*14=70}.</li>
       </ul>
-      <div class="solution"><p>{m:x' y'=3x*2y=6x y=6*5=30}.</p></div>
+      <div class="solution"><p>{m:x' y'=(7x)(2y)=14x y=14*5=70}.</p></div>
     </div>
     <div class="q" data-answers="6" data-mode="value">
       <p class="qtext">The curve {m:x y=3} is rotated through 45 degrees anticlockwise about the origin. The image is {m:y^2-x^2=k}. Find {m:k}. Type only the number.</p>
@@ -958,12 +963,12 @@
       <div class="solution"><p>{m:(2k-12)^2-4k^2=144-48k=0}, so {m:k=3}.</p></div>
     </div>
     <div class="q" data-answers="1/3" data-mode="value">
-      <p class="qtext">The line {m:y=3x+c} is a tangent to the parabola {m:y^2=4x}. Find {m:c}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
-      <ol class="ladder"><li>Substitute: {m:(3x+c)^2=4x}, so {m:9x^2+(6c-4)x+c^2=0}.</li><li>The discriminant is {m:(6c-4)^2-36c^2}.</li></ol>
+      <p class="qtext">The line {m:y=3x+k} is a tangent to the parabola {m:y^2=4x}. Find {m:k}. Type it as a fraction, like <span class="typed">2/9</span>.</p>
+      <ol class="ladder"><li>Substitute: {m:(3x+k)^2=4x}, so {m:9x^2+(6k-4)x+k^2=0}.</li><li>The discriminant is {m:(6k-4)^2-36k^2}.</li></ol>
       <ul class="wrong">
-        <li data-if="3">You turned the fraction upside down. The discriminant is {m:(6c-4)^2-36c^2=16-48c}, which is zero when {m:c=frac(1, 3)}, not 3.</li>
+        <li data-if="3">You turned the fraction upside down. The discriminant is {m:(6k-4)^2-36k^2=16-48k}, which is zero when {m:k=frac(1, 3)}, not 3.</li>
       </ul>
-      <div class="solution"><p>{m:(6c-4)^2-36c^2=16-48c=0}, so {m:c=frac(1, 3)}.</p></div>
+      <div class="solution"><p>{m:(6k-4)^2-36k^2=16-48k=0}, so {m:k=frac(1, 3)}.</p></div>
     </div>
     <div class="q" data-answers="0" data-mode="value">
       <p class="qtext">How many points do the line {m:y=x+7} and the ellipse {m:frac(x^2, 9)+frac(y^2, 4)=1} have in common? Type only the number.</p>
@@ -1033,27 +1038,27 @@
       </div>
     </div>
     <div class="q" data-type="show" data-marks="4">
-      <p class="qtext">[4 marks] The points {m:P(a t_1^2, 2a t_1)} and {m:Q(a t_2^2, 2a t_2)} are on the parabola {m:y^2=4a x}, with {m:t_1} different from {m:t_2}. Show that the gradient of the chord {m:P Q} is {m:frac(2, t_1+t_2)}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Gradient is the change in {m:y} divided by the change in {m:x}.</li><li>{m:t_2^2-t_1^2} is a difference of two squares.</li></ol>
+      <p class="qtext">[4 marks] The points {m:P(a t^2, 2a t)} and {m:Q} are on the parabola {m:y^2=4a x}, with {m:t>0}. The parameter of {m:Q} is {m:-t}. Show that the chord {m:P Q} is parallel to the {m:y}-axis, and that its length is {m:4a t}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Put {m:-t} in place of {m:t} to find {m:Q}.</li><li>Two points with the same {m:x}-coordinate are on a line parallel to the {m:y}-axis.</li></ol>
       <div class="solution">
-        <p>The change in {m:y} is {m:2a t_2-2a t_1=2a(t_2-t_1)}. The change in {m:x} is {m:a t_2^2-a t_1^2=a(t_2-t_1)(t_2+t_1)}. The gradient is {m:frac(2a(t_2-t_1), a(t_2-t_1)(t_2+t_1))=frac(2, t_1+t_2)}, after cancelling {m:a(t_2-t_1)}, which is not 0.</p>
-        <ul class="markscheme"><li><b>M1</b> for the change in {m:y}, {m:2a(t_2-t_1)}</li><li><b>M1</b> for the change in {m:x}, {m:a(t_2^2-t_1^2)}</li><li><b>M1</b> for factorising {m:t_2^2-t_1^2=(t_2-t_1)(t_2+t_1)}</li><li><b>A1</b> for cancelling to get {m:frac(2, t_1+t_2)}</li></ul>
+        <p>{m:Q} has {m:x=a(-t)^2=a t^2} and {m:y=2a(-t)=-2a t}. So {m:P} and {m:Q} have the same {m:x}-coordinate, {m:a t^2}, and the chord is parallel to the {m:y}-axis. Its length is the difference of the {m:y}-coordinates, {m:2a t-(-2a t)=4a t}, which is positive because {m:a>0} and {m:t>0}.</p>
+        <ul class="markscheme"><li><b>M1</b> for putting {m:-t} into both coordinates</li><li><b>A1</b> for {m:Q(a t^2, -2a t)}</li><li><b>B1</b> for the same {m:x}-coordinate, so the chord is parallel to the {m:y}-axis</li><li><b>A1</b> for the length {m:2a t-(-2a t)=4a t}</li></ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="3">
-      <p class="qtext">[3 marks] The points {m:P(c t_1, frac(c, t_1))} and {m:Q(c t_2, frac(c, t_2))} are on the rectangular hyperbola {m:x y=c^2}, with {m:t_1} different from {m:t_2}. Show that the gradient of the chord {m:P Q} is {m:-frac(1, t_1 t_2)}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Combine {m:frac(c, t_2)-frac(c, t_1)} into one fraction.</li><li>The change in {m:x} is {m:c(t_2-t_1)}.</li></ol>
+      <p class="qtext">[3 marks] The points {m:P(c t_1, frac(c, t_1))} and {m:Q(c t_2, frac(c, t_2))} are on the rectangular hyperbola {m:x y=c^2}. Show that the midpoint of {m:P Q} lies on the line {m:y=frac(x, t_1 t_2)}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Each coordinate of the midpoint is half the sum of the two coordinates.</li><li>Write {m:frac(c, t_1)+frac(c, t_2)} as one fraction.</li></ol>
       <div class="solution">
-        <p>The change in {m:y} is {m:frac(c, t_2)-frac(c, t_1)=frac(c(t_1-t_2), t_1 t_2)}. The change in {m:x} is {m:c(t_2-t_1)}. The gradient is {m:frac(c(t_1-t_2), t_1 t_2c(t_2-t_1))=-frac(1, t_1 t_2)}, because {m:t_1-t_2=-(t_2-t_1)}.</p>
-        <ul class="markscheme"><li><b>M1</b> for the change in {m:y} over a common denominator, {m:frac(c(t_1-t_2), t_1 t_2)}</li><li><b>M1</b> for dividing by the change in {m:x}, {m:c(t_2-t_1)}</li><li><b>A1</b> for {m:t_1-t_2=-(t_2-t_1)} and the result {m:-frac(1, t_1 t_2)}</li></ul>
+        <p>The midpoint has {m:x=frac(c(t_1+t_2), 2)}. Its {m:y}-coordinate is half of {m:frac(c, t_1)+frac(c, t_2)=frac(c(t_2+t_1), t_1 t_2)}, so {m:y=frac(c(t_1+t_2), 2t_1 t_2)}. That is the {m:x}-coordinate divided by {m:t_1 t_2}, so {m:y=frac(x, t_1 t_2)} at the midpoint.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:x=frac(c(t_1+t_2), 2)}</li><li><b>M1</b> for adding {m:frac(c, t_1)} and {m:frac(c, t_2)} over the common denominator {m:t_1 t_2}</li><li><b>A1</b> for {m:y=frac(c(t_1+t_2), 2t_1 t_2)}, and saying that it is {m:frac(x, t_1 t_2)}</li></ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="4">
-      <p class="qtext">[4 marks] The curve {m:x y=c^2} is rotated through 45 degrees anticlockwise about the origin, with {m:x'=frac(x-y, sqrt(2))} and {m:y'=frac(x+y, sqrt(2))}. Show that the image has equation {m:y^2-x^2=2c^2}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Find {m:x} and {m:y} in terms of {m:x'} and {m:y'}: add the two equations, then subtract them.</li><li>{m:(y'+x')(y'-x')=y'^2-x'^2}.</li></ol>
+      <p class="qtext">[4 marks] The curve {m:x y=c^2} is rotated through 45 degrees <b>clockwise</b> about the origin, with {m:x'=frac(x+y, sqrt(2))} and {m:y'=frac(y-x, sqrt(2))}. Show that the image has equation {m:x^2-y^2=2c^2}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Find {m:x} and {m:y} in terms of {m:x'} and {m:y'}: add the two equations, then subtract them.</li><li>Look for a difference of two squares when you multiply {m:x} by {m:y}.</li></ol>
       <div class="solution">
-        <p>Adding gives {m:x'+y'=sqrt(2)x}, and subtracting gives {m:y'-x'=sqrt(2)y}. So {m:x=frac(x'+y', sqrt(2))} and {m:y=frac(y'-x', sqrt(2))}. Then {m:x y=frac((x'+y')(y'-x'), 2)=frac(y'^2-x'^2, 2)}. Putting {m:x y=c^2} gives {m:y'^2-x'^2=2c^2}.</p>
-        <ul class="markscheme"><li><b>B1</b> for {m:x=frac(x'+y', sqrt(2))} and {m:y=frac(y'-x', sqrt(2))}</li><li><b>M1</b> for forming the product {m:x y}</li><li><b>M1</b> for the difference of two squares, {m:frac(y'^2-x'^2, 2)}</li><li><b>A1</b> for {m:y'^2-x'^2=2c^2}</li></ul>
+        <p>Adding gives {m:x'+y'=sqrt(2)y}, and subtracting gives {m:x'-y'=sqrt(2)x}. So {m:x=frac(x'-y', sqrt(2))} and {m:y=frac(x'+y', sqrt(2))}. Then {m:x y=frac((x'-y')(x'+y'), 2)=frac(x'^2-y'^2, 2)}. Putting {m:x y=c^2} gives {m:x'^2-y'^2=2c^2}. This is a hyperbola of the standard kind, with one branch on the left and one on the right.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:x=frac(x'-y', sqrt(2))} and {m:y=frac(x'+y', sqrt(2))}</li><li><b>M1</b> for forming the product {m:x y}</li><li><b>M1</b> for the difference of two squares, {m:frac(x'^2-y'^2, 2)}</li><li><b>A1</b> for {m:x'^2-y'^2=2c^2}</li></ul>
       </div>
     </div>
   </div>
@@ -1271,14 +1276,14 @@
       </ul>
       <div class="solution"><p>{m:5(k-3)=10} gives {m:k-3=2}, so {m:k=5}.</p></div>
     </div>
-    <div class="q" data-answers="14" data-mode="value">
-      <p class="qtext">The ellipse {m:frac(x^2, 4)+frac(y^2, 49)=1} is mapped by {m:mat(3, 0; 0, 2)}. The image meets the positive {m:y}-axis at {m:(0, k)}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>The original ellipse meets the positive {m:y}-axis at {m:(0, 7)}.</li><li>The matrix multiplies the {m:y}-coordinate by 2.</li></ol>
+    <div class="q" data-answers="35" data-mode="value">
+      <p class="qtext">The ellipse {m:frac(x^2, 4)+frac(y^2, 49)=1} is mapped by {m:mat(3, 0; 0, 5)}. The image meets the positive {m:y}-axis at {m:(0, k)}. Find {m:k}. Type only the number.</p>
+      <ol class="ladder"><li>The original ellipse meets the positive {m:y}-axis at {m:(0, 7)}.</li><li>The matrix multiplies the {m:y}-coordinate by 5.</li></ol>
       <ul class="wrong">
-        <li data-if="7/2">You divided by 2. The points of the curve are multiplied by the stretch factor, so {m:(0, 7)} goes to {m:(0, 14)}, not {m:(0, frac(7, 2))}.</li>
-        <li data-if="98">You multiplied {m:b^2=49} by 2. The distance {m:b=7} is what is multiplied: {m:2*7=14}. The new denominator is {m:196}, not 98.</li>
+        <li data-if="7/5">You divided by 5. The points of the curve are multiplied by the stretch factor, so {m:(0, 7)} goes to {m:(0, 35)}, not {m:(0, frac(7, 5))}.</li>
+        <li data-if="245">You multiplied {m:b^2=49} by 5. The distance {m:b=7} is what is multiplied: {m:5*7=35}. The new denominator is {m:35^2=1225}, not 245.</li>
       </ul>
-      <div class="solution"><p>{m:mat(3, 0; 0, 2)mat(0; 7)=mat(0; 14)}, so {m:k=14}.</p></div>
+      <div class="solution"><p>{m:mat(3, 0; 0, 5)mat(0; 7)=mat(0; 35)}, so {m:k=35}.</p></div>
     </div>
     <div class="q" data-answers="4" data-mode="value">
       <p class="qtext">The line {m:y=x+4} touches the parabola {m:y^2=16x}. Find the {m:x}-coordinate of the point of contact. Type only the number.</p>
@@ -1314,7 +1319,7 @@
         <li data-why="This is a circle. A circle would need cosine and sine in the parametric equations, not t and one over t.">{m:x^2+y^2=16}</li>
       </ul>
       <ol class="ladder"><li>Multiply {m:x} by {m:y}.</li><li>The {m:t} cancels.</li></ol>
-      <div class="solution"><p>{m:x y=4t*frac(4, t)=16}.</p></div>
+      <div class="solution"><p>{m:x y=(4t)(frac(4, t))=16}.</p></div>
     </div>
   </div>
 </section>
@@ -1360,10 +1365,10 @@
       </div>
     </div>
     <div class="q" data-type="show" data-marks="3">
-      <p class="qtext"><b>(d)</b> [3 marks] Show that, for every {m:k!=0}, the line {m:y=frac(3x, 4)+k} meets {m:H} at exactly one point. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Substitute {m:y} into the equation of {m:H}.</li><li>Look at what happens to the {m:x^2} terms.</li></ol>
+      <p class="qtext"><b>(d)</b> [3 marks] A line has the gradient you found in part (a), and meets the {m:y}-axis at {m:(0, k)}, with {m:k!=0}. Show that it meets {m:H} at exactly one point, whatever the value of {m:k}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Write the equation of the line in the form {m:y=} gradient times {m:x}, plus {m:k}. Substitute {m:y} into the equation of {m:H}.</li><li>Look at what happens to the {m:x^2} terms.</li></ol>
       <div class="solution">
-        <p>{m:frac(x^2, 16)-frac((3x/4+k)^2, 9)=1}. The square is {m:frac(9x^2, 16)+frac(3k x, 2)+k^2}, so dividing by 9 gives {m:frac(x^2, 16)+frac(k x, 6)+frac(k^2, 9)}. The {m:x^2} terms cancel, leaving {m:-frac(k x, 6)-frac(k^2, 9)=1}. This is a linear equation, and as {m:k!=0} it has exactly one solution for {m:x}: {m:x=-frac(6, k)(1+frac(k^2, 9))}.</p>
+        <p>The line is {m:y=frac(3x, 4)+k}, so {m:frac(x^2, 16)-frac((3x/4+k)^2, 9)=1}. The square is {m:frac(9x^2, 16)+frac(3k x, 2)+k^2}, so dividing by 9 gives {m:frac(x^2, 16)+frac(k x, 6)+frac(k^2, 9)}. The {m:x^2} terms cancel, leaving {m:-frac(k x, 6)-frac(k^2, 9)=1}. This is a linear equation, and as {m:k!=0} it has exactly one solution for {m:x}: {m:x=-frac(6, k)(1+frac(k^2, 9))}.</p>
         <ul class="markscheme"><li><b>M1</b> for substituting {m:y=frac(3x, 4)+k} into the equation of {m:H}</li><li><b>M1</b> for the {m:x^2} terms cancelling, leaving a linear equation in {m:x}</li><li><b>A1</b> for exactly one solution, because {m:k!=0}</li></ul>
       </div>
     </div>
@@ -1403,11 +1408,11 @@
       </div>
     </div>
     <div class="q" data-type="show" data-marks="3">
-      <p class="qtext"><b>(d)</b> [3 marks] {m:C} is stretched by {m:mat(1, 0; 0, 2)}. Show that the image has equation {m:y^2=96x}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>{m:x'=x} and {m:y'=2y}.</li><li>Write {m:y} in terms of {m:y'}, and put it into {m:y^2=24x}.</li></ol>
+      <p class="qtext"><b>(d)</b> [3 marks] {m:C} is stretched by {m:mat(1, 0; 0, 5)}. Show that the image has equation {m:y^2=600x}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>{m:x'=x} and {m:y'=5y}.</li><li>Write {m:y} in terms of {m:y'}, and put it into the equation of {m:C} from part (a).</li></ol>
       <div class="solution">
-        <p>{m:x'=x} and {m:y'=2y}, so {m:x=x'} and {m:y=frac(y', 2)}. Then {m:y^2=24x} becomes {m:frac(y'^2, 4)=24x'}, so {m:y'^2=96x'}.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:x'=x} and {m:y'=2y}</li><li><b>M1</b> for writing {m:y=frac(y', 2)} and substituting into {m:y^2=24x}</li><li><b>A1</b> for {m:y^2=96x}</li></ul>
+        <p>{m:x'=x} and {m:y'=5y}, so {m:x=x'} and {m:y=frac(y', 5)}. Then {m:y^2=24x} becomes {m:frac(y'^2, 25)=24x'}, so {m:y'^2=600x'}.</p>
+        <ul class="markscheme"><li><b>M1</b> for {m:x'=x} and {m:y'=5y}</li><li><b>M1</b> for writing {m:y=frac(y', 5)} and substituting into {m:y^2=24x}</li><li><b>A1</b> for {m:y^2=600x}</li></ul>
       </div>
     </div>
     <h3>Question 3 (10 marks)</h3>
@@ -1447,10 +1452,10 @@
       </div>
     </div>
     <div class="q" data-type="show" data-marks="3">
-      <p class="qtext"><b>(d)</b> [3 marks] Show that the line {m:y=2} touches {m:E} at exactly one point. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Put {m:y=2} into {m:frac((x-2)^2, 4)+frac((y+1)^2, 9)=1}.</li><li>Solve for {m:x}.</li></ol>
+      <p class="qtext"><b>(d)</b> [3 marks] Show that the horizontal line at the height you found in part (c) touches {m:E} at exactly one point. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Put your value of {m:y} into {m:frac((x-2)^2, 4)+frac((y+1)^2, 9)=1}.</li><li>Solve for {m:x}.</li></ol>
       <div class="solution">
-        <p>With {m:y=2}, {m:frac((y+1)^2, 9)=frac(9, 9)=1}. So {m:frac((x-2)^2, 4)=0}, which gives {m:x=2} only. The line meets {m:E} at one point, {m:(2, 2)}.</p>
+        <p>The line is {m:y=2}, and then {m:frac((y+1)^2, 9)=frac(9, 9)=1}. So {m:frac((x-2)^2, 4)=0}, which gives {m:x=2} only. The line meets {m:E} at one point, {m:(2, 2)}.</p>
         <ul class="markscheme"><li><b>B1</b> for {m:frac((y+1)^2, 9)=1} when {m:y=2}</li><li><b>M1</b> for {m:frac((x-2)^2, 4)=0}</li><li><b>A1</b> for the single solution {m:x=2}, so the line touches {m:E} at {m:(2, 2)}</li></ul>
       </div>
     </div>
@@ -1492,8 +1497,8 @@
       </div>
     </div>
     <div class="q" data-type="show" data-marks="3">
-      <p class="qtext"><b>(d)</b> [3 marks] The point {m:(6cos t, 3 sin t)} is on {m:E}. Show that its image under {m:M} is {m:(9 sin t, 6cos t)}, and that this point is on {m:E'}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Multiply {m:M} by the column {m:mat(6cos t; 3 sin t)}.</li><li>Put the image into {m:frac(x^2, 81)+frac(y^2, 36)=1}.</li></ol>
+      <p class="qtext"><b>(d)</b> [3 marks] The point {m:(6cos t, 3 sin t)} is on {m:E}. Find its image under {m:M} in terms of {m:t}, and show that the image is on {m:E'} for every {m:t}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Multiply {m:M} by the column {m:mat(6cos t; 3 sin t)}.</li><li>Put the image into the equation of {m:E'} from part (b).</li></ol>
       <div class="solution">
         <p>{m:mat(0, 3; 1, 0)mat(6cos t; 3 sin t)=mat(9 sin t; 6cos t)}. Then {m:frac((9 sin t)^2, 81)+frac((6cos t)^2, 36)=sin^2 t+cos^2 t=1}.</p>
         <ul class="markscheme"><li><b>M1</b> for multiplying {m:M} by the column</li><li><b>A1</b> for the image {m:(9 sin t, 6cos t)}</li><li><b>B1</b> for substituting and using {m:sin^2 t+cos^2 t=1}</li></ul>
@@ -1545,13 +1550,13 @@
     </div>
     <div class="q" data-answers="6" data-mode="value">
       <p class="qtext">The ellipse {m:frac(x^2, 20)+frac(y^2, 16)=1} has two tangents from every point outside it. The points where the two tangents are at right angles all lie on a circle with its centre at the origin. Find the radius of the circle. Type only the number.</p>
-      <ol class="ladder"><li>Let the point be {m:(h, k)}, with a tangent {m:y=m x+c} through it. Find the condition on {m:c} and {m:m} for a tangent.</li><li>The tangents from {m:(h, k)} give a quadratic in {m:m}. What is the product of its roots when they are at right angles?</li></ol>
+      <ol class="ladder"><li>Let the point be {m:(h, k)}, with a tangent {m:y=m x+n} through it. Find the condition on {m:n} and {m:m} for a tangent.</li><li>The tangents from {m:(h, k)} give a quadratic in {m:m}. What is the product of its roots when they are at right angles?</li></ol>
       <ul class="wrong">
         <li data-if="36">That is the square of the radius.</li>
         <li data-if="sqrt(20)">That is the distance from the centre to the ellipse along the {m:x}-axis. The point {m:(sqrt(20), 0)} is on the ellipse, so it has only one tangent.</li>
       </ul>
-      <div class="solution"><p>Put {m:y=m x+c} into {m:4x^2+5y^2=80}: {m:(4+5m^2)x^2+10m c x+5c^2-80=0}. For a tangent the discriminant is 0, which simplifies to {m:c^2=20m^2+16}.</p>
-        <p>The line passes through {m:(h, k)}, so {m:c=k-m h} and {m:(k-m h)^2=20m^2+16}. As a quadratic in {m:m} this is {m:(h^2-20)m^2-2h k m+k^2-16=0}. Its roots are the two gradients, and their product is {m:frac(k^2-16, h^2-20)}.</p>
+      <div class="solution"><p>Put {m:y=m x+n} into {m:4x^2+5y^2=80}: {m:(4+5m^2)x^2+10m n x+5n^2-80=0}. For a tangent the discriminant is 0, which simplifies to {m:n^2=20m^2+16}.</p>
+        <p>The line passes through {m:(h, k)}, so {m:n=k-m h} and {m:(k-m h)^2=20m^2+16}. As a quadratic in {m:m} this is {m:(h^2-20)m^2-2h k m+k^2-16=0}. Its roots are the two gradients, and their product is {m:frac(k^2-16, h^2-20)}.</p>
         <p>At right angles the product is {m:-1}, so {m:k^2-16=20-h^2} and {m:h^2+k^2=36}. The radius is 6. You never had to find a tangent.</p>
         <p>There is a quick check. The vertical tangent {m:x=sqrt(20)} and the horizontal tangent {m:y=4} are at right angles, and they meet at a distance {m:sqrt(20+16)=6} from the origin.</p></div>
     </div>

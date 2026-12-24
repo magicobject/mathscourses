@@ -253,7 +253,8 @@ number('has the form {m:(y-q)^2=4a(x-p)}. Find {m:a}', () => { const [vertexX, v
 number('has two vertices. Find the larger', () => { const F = (x, y) => (x + 1) ** 2 / 25 - (y - 3) ** 2 / 9 - 1; const [, centreY] = centreOf(F); return Math.max(...xRootsAt(F, centreY)); }, { 5: () => 5, 6: () => 1 + 5 }, HEADINGS.moved);
 const expandedEllipse = (x, y) => 4 * x * x + y * y - 8 * x + 6 * y - 3;
 number('Find the {m:y}-coordinate of its centre', () => centreOf(expandedEllipse)[1], { 3: () => 3, '-6': () => -6 }, HEADINGS.moved);
-number('gives {m:4(x-1)^2+(y+3)^2=k}', () => { const [centreX, centreY] = centreOf(expandedEllipse); return -expandedEllipse(centreX, centreY); }, { 3: () => 3, 12: () => 3 + 9 }, HEADINGS.moved);
+const otherExpandedEllipse = (x, y) => x * x + 9 * y * y + 4 * x - 18 * y - 12;
+number('gives {m:(x+2)^2+9(y-1)^2=k}', () => { const [centreX, centreY] = centreOf(otherExpandedEllipse); return -otherExpandedEllipse(centreX, centreY); }, { 12: () => 12, 21: () => 12 + 9, 17: () => 12 + 4 + 1 }, HEADINGS.moved);
 number('passes through {m:(5, k)}', () => bisect((k) => (5 - 2) * (k - 5) - 12, 0, 1000), { 4: () => 12 / 3 }, HEADINGS.moved);
 number('is multiplied out and written as', () => ((x, y) => (x - 3) * (y + 1) - 5)(0, 0), { '-3': () => -3, 2: () => -3 + 5 }, HEADINGS.moved);
 // lesson 4
@@ -261,7 +262,7 @@ number('is mapped by {m:mat(4, 0; 0, 5)}', () => applyMatrix(diagonal(4, 5), [0,
 number('is stretched by {m:mat(2, 0; 0, 1)}', () => { const matrix = diagonal(2, 1); const t = bisect((u) => applyMatrix(matrix, ellipseAt(5, 3)(u))[1], -0.5, 0.5); return applyMatrix(matrix, ellipseAt(5, 3)(t))[0]; }, { '5/2': () => 5 / 2, 50: () => 25 * 2 }, HEADINGS.matrix);
 number('is mapped by {m:mat(1, 0; 0, 3)}', () => { const [first, second] = [0.5, 1.5].map((t) => { const [x, y] = applyMatrix(diagonal(1, 3), parabolaAt(3)(t)); return (y * y) / x; }); assert.ok(close(first, second), 'the image is y^2 = kx'); return first; }, { 36: () => 12 * 3, 4: () => 12 / 3 }, HEADINGS.matrix);
 number('is rotated through 90 degrees anticlockwise', () => { const points = imagePoints(hyperbolaAt(3, 4), ROTATE_NINETY); const [alpha] = fitCurve(points, [(x, y) => y * y, (x) => x * x]); return 1 / alpha; }, { 16: () => 16 }, HEADINGS.matrix);
-number('The curve {m:x y=5}', () => { const products = SAMPLES.map((t) => { const [x, y] = applyMatrix(diagonal(3, 2), rectangularAt(sqrt(5))(t)); return x * y; }); assert.ok(products.every((value) => close(value, products[0])), 'x y is constant'); return products[0]; }, { '5/6': () => 5 / 6, 11: () => 5 + 6 }, HEADINGS.matrix);
+number('The curve {m:x y=5}', () => { const products = SAMPLES.map((t) => { const [x, y] = applyMatrix(diagonal(7, 2), rectangularAt(sqrt(5))(t)); return x * y; }); assert.ok(products.every((value) => close(value, products[0])), 'x y is constant'); return products[0]; }, { '5/14': () => 5 / 14, 19: () => 5 + 14 }, HEADINGS.matrix);
 number('The curve {m:x y=3} is rotated', () => { const differences = SAMPLES.map((t) => { const [x, y] = applyMatrix(ROTATE_FORTY_FIVE, rectangularAt(sqrt(3))(t)); return y * y - x * x; }); assert.ok(differences.every((value) => close(value, differences[0])), 'y^2 - x^2 is constant'); return differences[0]; }, { 3: () => 3, '3/2': () => 3 / 2 }, HEADINGS.matrix);
 number('The unit circle {m:x^2+y^2=1} is mapped by {m:mat(5, 0; 0, 2)}', () => enclosedArea((t) => applyMatrix(diagonal(5, 2), unitCircle(t))) / PI, { 7: () => 5 + 2 }, HEADINGS.matrix);
 number('maps the unit circle to an ellipse of area', () => bisect((a) => enclosedArea((t) => applyMatrix(diagonal(a, 3), unitCircle(t))) / PI - 12, 0.1, 100), { 9: () => 12 - 3 }, HEADINGS.matrix);
@@ -287,7 +288,7 @@ const mixedParabola = (x, y) => (y - 1) ** 2 - 20 * (x + 2);
 number('has the form {m:(y-q)^2=4a(x-p)}. Find {m:a}', () => { const [vertexX, vertexY] = leftmostPoint(mixedParabola, -50, 50); const y = vertexY + 10; const x = Math.min(...xRootsAt(mixedParabola, y)); return (y - vertexY) ** 2 / (4 * (x - vertexX)); }, { 20: () => 20 }, HEADINGS.mixed);
 number('has a point with {m:t=frac(pi, 6)}', () => ellipseAt(5, 4)(PI / 6)[1], { 3.464: () => 4 * cos(PI / 6) }, HEADINGS.mixed);
 number('passes through the point {m:(3, k)}', () => bisect((k) => (3 + 2) * (k - 3) - 10, 0, 1000), { 2: () => 10 / 5 }, HEADINGS.mixed);
-number('is mapped by {m:mat(3, 0; 0, 2)}', () => { const matrix = diagonal(3, 2); const t = bisect((u) => applyMatrix(matrix, ellipseAt(2, 7)(u))[0], 0.1, 3); return applyMatrix(matrix, ellipseAt(2, 7)(t))[1]; }, { '7/2': () => 7 / 2, 98: () => 49 * 2 }, HEADINGS.mixed);
+number('is mapped by {m:mat(3, 0; 0, 5)}', () => { const matrix = diagonal(3, 5); const t = bisect((u) => applyMatrix(matrix, ellipseAt(2, 7)(u))[0], 0.1, 3); return applyMatrix(matrix, ellipseAt(2, 7)(t))[1]; }, { '7/5': () => 7 / 5, 245: () => 49 * 5 }, HEADINGS.mixed);
 number('touches the parabola {m:y^2=16x}', () => realRoots(quadraticOf((x) => parabolaF(16)(x, x + 4)))[0], { 8: () => 4 + 4 }, HEADINGS.mixed);
 const mixedEllipse = (x, y) => x * x + 4 * y * y - 2 * x + 8 * y + 1;
 number('Find the greatest {m:x}-coordinate', () => Math.max(...xRootsAt(mixedEllipse, centreOf(mixedEllipse)[1])), { 2: () => 2, 4: () => 4 }, HEADINGS.mixed);
@@ -596,17 +597,23 @@ test('every wrong option explains why it is wrong without giving away the right 
 test('the show-that parts are true: tested with numbers', () => {
   // prove it 1: (a sec t, b tan t) is on the hyperbola
   for (const [a, b] of [[1, 1], [2, 5], [3.5, 0.5]]) for (const t of SAMPLES) assert.ok(onCurve(hyperbolaF(a * a, b * b), [a / cos(t), b * tan(t)]), `hyperbola ${a}, ${b}`);
-  // prove it 2: the chord of the parabola has gradient 2 / (t1 + t2)
+  // lesson 2: the chord of the parabola has gradient 2 / (t1 + t2)
   for (const [a, first, second] of [[1, 1, 3], [2.5, -2, 0.7], [0.4, 3, 8]]) { const [x1, y1] = parabolaAt(a)(first); const [x2, y2] = parabolaAt(a)(second); assert.ok(close((y2 - y1) / (x2 - x1), 2 / (first + second))); }
-  // prove it 3: the chord of the rectangular hyperbola has gradient -1 / (t1 t2)
+  // lesson 2: the chord of the rectangular hyperbola has gradient -1 / (t1 t2)
   for (const [c, first, second] of [[1, 1, 2], [3, -1, 4], [0.5, 2, 7]]) { const [x1, y1] = rectangularAt(c)(first); const [x2, y2] = rectangularAt(c)(second); assert.ok(close((y2 - y1) / (x2 - x1), -1 / (first * second))); }
-  // prove it 4: xy = c^2 turned through 45 degrees is y^2 - x^2 = 2 c^2
-  for (const c of [1, 2, 3.3]) for (const t of SAMPLES) { const [x, y] = applyMatrix(ROTATE_FORTY_FIVE, rectangularAt(c)(t)); assert.ok(close(y * y - x * x, 2 * c * c)); }
+  // prove it 2: the chord joining t and -t is parallel to the y-axis, with length 4at
+  for (const [a, t] of [[1, 2], [2.5, 0.7], [0.4, 3]]) { const [x1, y1] = parabolaAt(a)(t); const [x2, y2] = parabolaAt(a)(-t); assert.ok(close(x1, x2) && close(y1 - y2, 4 * a * t)); }
+  // prove it 3: the midpoint of a chord of xy = c^2 is on y = x / (t1 t2)
+  for (const [c, first, second] of [[1, 1, 2], [3, -1, 4], [0.5, 2, 7]]) { const [x1, y1] = rectangularAt(c)(first); const [x2, y2] = rectangularAt(c)(second); assert.ok(close((y1 + y2) / 2, (x1 + x2) / 2 / (first * second))); }
+  // prove it 4: xy = c^2 turned through 45 degrees clockwise is x^2 - y^2 = 2 c^2, with the x' and y' the question gives
+  const clockwise = [[1 / sqrt(2), 1 / sqrt(2)], [-1 / sqrt(2), 1 / sqrt(2)]];
+  assert.ok(clockwise.every((row, index) => row.every((entry, column) => close(entry, ROTATE_FORTY_FIVE[column][index]))), 'the inverse of the anticlockwise turn');
+  for (const c of [1, 2, 3.3]) for (const t of SAMPLES) { const [x, y] = applyMatrix(clockwise, rectangularAt(c)(t)); assert.ok(close(x * x - y * y, 2 * c * c)); }
   // exam 1(d): y = 3x/4 + k meets x^2/16 - y^2/9 = 1 exactly once for every k that is not 0
   for (const k of [-3, -0.5, 0.2, 1, 8]) { const quadratic = quadraticOf((x) => hyperbolaH(x, (3 * x) / 4 + k)); assert.ok(Math.abs(quadratic.A) < 1e-9 && Math.abs(quadratic.B) > 1e-6, `k = ${k}: the x^2 terms cancel`); assert.equal(realRoots(quadratic).length, 1); }
   assert.equal(realRoots(quadraticOf((x) => hyperbolaH(x, (3 * x) / 4))).length, 0, 'k = 0 is the asymptote itself, and misses');
-  // exam 2(d): the image of y^2 = 12x under the stretch is y^2 = 48x
-  assert.ok(imagePoints(parabolaAt(6), diagonal(1, 2)).every((point) => onCurve(parabolaF(96), point)));
+  // exam 2(d): the image of y^2 = 24x under the stretch is y^2 = 600x
+  assert.ok(imagePoints(parabolaAt(6), diagonal(1, 5)).every((point) => onCurve(parabolaF(600), point)));
   // exam 3(d): y = 2 touches E at one point, (2, 2)
   assert.deepEqual(realRoots(quadraticOf((x) => examEllipse(x, 2))), [2]);
   // exam 4(d): the image of (6 cos t, 3 sin t) is (9 sin t, 6 cos t), and it is on x^2/81 + y^2/36 = 1
@@ -634,6 +641,10 @@ test('the figures are drawn from curves that satisfy their equations, with the d
   for (const [x, y] of QUESTION_POINTS) assert.ok(onCurve((px, py) => (py * py) / 4 - (px * px) / 9 - 1, [x, y]));
   assert.ok(MOVED_ELLIPSE_POINTS.slice(1).every(([x, y]) => onCurve((px, py) => (px - 3) ** 2 / 16 + (py + 1) ** 2 / 4 - 1, [x, y])));
   assert.deepEqual(MOVED_ELLIPSE_POINTS[0], [3, -1], 'the first dot is the centre');
+  // the hyperbola is drawn with equal scales, so its asymptotes look as steep as they are
+  const guides = [...FIGURES['conics-hyperbola']().matchAll(/<line class="guide" x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)"/g)].map((found) => found.slice(1).map(Number));
+  assert.equal(guides.length, 2);
+  for (const [x1, y1, x2, y2] of guides) assert.ok(close(Math.abs((y2 - y1) / (x2 - x1)), HYPERBOLA_ASYMPTOTE_SLOPE, 1e-2), 'the drawn gradient is 3/2');
   // each figure is placed once on the page, has a title and a description, and the question figure does not give its answer away
   for (const id of Object.keys(FIGURES)) {
     assert.equal((SOURCE.match(new RegExp(`\\{fig:${id}\\}`, 'g')) ?? []).length, 1, `the page places ${id} once`);
@@ -710,11 +721,11 @@ test('the maths shorthand follows the rules', () => {
   assert.ok(!/(data-why|data-if)="[^"]*>/.test(SOURCE), 'no ">" inside an attribute');
 });
 
-test('the page builds on the three prerequisites and nothing else, and the topic row is in place', () => {
+test('the page builds on the four prerequisites and nothing else, and the topic row is in place', () => {
   const firstKeyBox = /<div class="key">([\s\S]*?)<\/div>/.exec(SOURCE)[1];
-  assert.deepEqual([...firstKeyBox.matchAll(/href="([^"]*)"/g)].map((found) => found[1]), ['../a-level/circles.html', '../a-level/parametric.html', 'matrix-transformations.html']);
+  assert.deepEqual([...firstKeyBox.matchAll(/href="([^"]*)"/g)].map((found) => found[1]), ['../a-level/circles.html', '../a-level/parametric.html', '../a-level/trig-reciprocal-inverse.html', 'matrix-transformations.html']);
   const topics = readFileSync(join(ROOT, 'src', 'book', 'further', 'topics.mjs'), 'utf8');
-  assert.match(topics, /t\('conics', 'Conic sections', 'algebra', 3, \['al:circles', 'al:parametric', 'matrix-transformations'\]/);
+  assert.match(topics, /t\('conics', 'Conic sections', 'algebra', 3, \['al:circles', 'al:parametric', 'al:trig-reciprocal-inverse', 'matrix-transformations'\]/);
   const extras = readFileSync(join(ROOT, 'src', 'book', 'further', 'topics', 'conics.mjs'), 'utf8');
   assert.ok(/^[\x00-\x7f]*$/.test(extras), 'the extras file is plain ASCII');
   assert.match(extras, /ellipse/);

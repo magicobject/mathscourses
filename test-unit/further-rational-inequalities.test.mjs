@@ -20,7 +20,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
-import { FIGURES, cubicCurve, hyperbolaSix, lineThroughOrigin, hyperbolaFour, lineFiveMinus } from '../src/book/further/figures/rational-inequalities.mjs';
+import { FIGURES, FRACTION_FACTORS, PRODUCT_FACTORS, cubicCurve, gapTestValues, hyperbolaSix, lineThroughOrigin, hyperbolaFour, lineFiveMinus } from '../src/book/further/figures/rational-inequalities.mjs';
 import { withoutPushIt } from './support/further-push-it.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
@@ -258,10 +258,10 @@ mc('Which inequality is true for every x except x=2?', [
   sameSet(ge((x) => (x - 2) ** 2), not((x) => x === 2), [2]),
   sameSet(le((x) => (x - 2) ** 2), not((x) => x === 2), [2]),
 ]);
-mc('Which inequality has the solution -2<x<1 or x>3?', [
-  sameSet(gt(product(-2, 1, 3)), setFromAnswer('-2<x<1 or x>3'), [-2, 1, 3]),
-  sameSet(le(product(-3, 1, 4)), setFromAnswer('-2<x<1 or x>3'), [-3, -2, 1, 3, 4]),
-  sameSet(gt(product(2, -1, -3)), setFromAnswer('-2<x<1 or x>3'), [-2, 1, 3]),
+mc('Which inequality has the solution -6<x<-1 or x>2?', [
+  sameSet(gt(product(-6, -1, 2)), setFromAnswer('-6<x<-1 or x>2'), [-6, -1, 2]),
+  sameSet(le(product(-7, -1, 3)), setFromAnswer('-6<x<-1 or x>2'), [-7, -6, -1, 2, 3]),
+  sameSet(gt(product(6, 1, -2)), setFromAnswer('-6<x<-1 or x>2'), [-6, -2, -1, 1, 2, 6]),
 ]);
 // spot the mistake
 mc('Ana says', [
@@ -280,9 +280,9 @@ mc('Cleo says', [
   sameSet(le((x) => (x + 1) / (x - 2)), setFromAnswer('x<=-1 or x>2'), [-1, 2]),
 ]);
 mc('Dan says', [
-  !sameSet(ge((x) => (x - 3) ** 2 * (x + 2)), setFromAnswer('x<=-2 or x>=3'), [-2, 3]) && sameSet(ge((x) => (x - 3) ** 2 * (x + 2)), setFromAnswer('x>=-2'), [-2, 3]),
-  !(((x) => (x - 3) ** 2 * (x + 2))(4) > 0),
-  sameSet(ge((x) => (x - 3) ** 2 * (x + 2)), setFromAnswer('x<=-2 or x>=3'), [-2, 3]),
+  !sameSet(ge((x) => (x - 4) ** 2 * (x + 6)), setFromAnswer('x<=-6 or x>=4'), [-6, 4]) && sameSet(ge((x) => (x - 4) ** 2 * (x + 6)), setFromAnswer('x>=-6'), [-6, 4]),
+  !(((x) => (x - 4) ** 2 * (x + 6))(5) > 0),
+  sameSet(ge((x) => (x - 4) ** 2 * (x + 6)), setFromAnswer('x<=-6 or x>=4'), [-6, 4]),
 ]);
 mc('Eve says', [
   !sameSet(gt((x) => (x * x - 4) / (x - 2)), (x) => x > -2, [-2, 2]) && sameSet(gt((x) => (x * x - 4) / (x - 2)), both((x) => x > -2, (x) => x !== 2), [-2, 2]),
@@ -296,6 +296,7 @@ mc('What is the sign of f(2)?', [(((2 - 1) * (2 - 4)) / (2 + 2)) < 0, (((2 - 1) 
 const WORKED = [
   ['three different roots', gt(product(-1, 2, 4)), 'x>4 or -1<x<2', [-1, 2, 4]],
   ['move everything to one side', gt((x) => x ** 3, (x) => 9 * x), '-3<x<0 or x>3', [-3, 0, 3]],
+  ['a bracket written the other way round', gt((x) => (4 - x) * (x + 3)), '-3<x<4', [-3, 4]],
   ['or equal to', ge((x) => x ** 3 - 3 * x * x - 10 * x), '-2<=x<=0 or x>=5', [-2, 0, 5]],
   ['the factor theorem', lt((x) => x ** 3 - 7 * x + 6), 'x<-3 or 1<x<2', [-3, 1, 2]],
   ['a squared factor', le((x) => (x - 1) ** 2 * (x + 3)), 'x<=-3 or x=1', [-3, 1]],
@@ -325,6 +326,7 @@ const WORKED = [
   ['flip it, an end value that is included', ge((x) => (x - 4) / (x - 1)), 'x<1 or x>=4', [1, 4]],
   ['flip it, every value except one', gt((x) => (x - 3) ** 2), 'x<3 or x>3', [3]],
   ['the page opening Backwards example', gt((x) => (x - 4) / (x - 1)), 'x<1 or x>4', [1, 4]],
+  ['the other right answer to the Backwards example', gt(product(1, 4)), 'x<1 or x>4', [1, 4]],
 ];
 
 // ================= the tests =================
@@ -471,7 +473,7 @@ test('every worked example states a solution that is the true solution', () => {
 });
 
 test('the figures are drawn from the curves the page names, with the dots where the page says', () => {
-  assert.deepEqual(Object.keys(FIGURES).sort(), ['rational-inequalities-above-line', 'rational-inequalities-cubic', 'rational-inequalities-which-region']);
+  assert.deepEqual(Object.keys(FIGURES).sort(), ['rational-inequalities-above-line', 'rational-inequalities-cubic', 'rational-inequalities-sign-diagram-fraction', 'rational-inequalities-sign-diagram-product', 'rational-inequalities-which-region']);
   const pixels = (xmin, xmax, ymin, ymax) => ({
     x: (value) => 64 + ((value - xmin) / (xmax - xmin)) * (720 - 64 - 48),
     y: (value) => 44 + (440 - 44 - 52) - ((value - ymin) / (ymax - ymin)) * (440 - 44 - 52),
@@ -517,6 +519,29 @@ test('the figures are drawn from the curves the page names, with the dots where 
   assert.ok(questionWithFigure.block.includes('{fig:rational-inequalities-which-region}') && questionWithFigure.block.includes('figure class="figure qfig"'), 'the question figure sits in its question, in a qfig figure');
   const lessonFigure = /<figure class="figure-lg">\{fig:rational-inequalities-above-line\}/.test(SOURCE) && /<figure class="figure-lg">\{fig:rational-inequalities-cubic\}/.test(SOURCE);
   assert.ok(lessonFigure, 'the lesson figures are large figures');
+});
+
+test('each sign diagram shows the true sign of every factor and of the whole expression in every gap', () => {
+  const diagrams = [
+    ['rational-inequalities-sign-diagram-product', PRODUCT_FACTORS, cubicCurve, [-1, 2, 4], []],
+    ['rational-inequalities-sign-diagram-fraction', FRACTION_FACTORS, (x) => ((x + 2) * (x - 3)) / (x * (x - 1)), [-2, 0, 1, 3], [0, 1]],
+  ];
+  for (const [id, factors, whole, criticalValues, undefinedValues] of diagrams) {
+    const svg = FIGURES[id]();
+    const texts = [...svg.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map((found) => found[1]);
+    const signs = texts.filter((text) => text === '+' || text === '\u2212');
+    const testValues = gapTestValues(criticalValues);
+    const expected = [...factors.map((factor) => factor.value), whole].flatMap((valueAt) => testValues.map((x) => (valueAt(x) > 0 ? '+' : '\u2212')));
+    assert.deepEqual(signs, expected, `${id}: the signs, row by row`);
+    assert.deepEqual(factors.map((factor) => factor.root).sort((first, second) => first - second), criticalValues);
+    for (const factor of factors) assert.equal(factor.value(factor.root), 0, `${factor.name} is zero at its critical value`);
+    // an open circle at each value the expression is undefined at, a solid dot at the others
+    const marks = [...svg.matchAll(/<circle class="(pt|pt-open)"/g)].map((found) => found[1]);
+    assert.deepEqual(marks, criticalValues.map((value) => (undefinedValues.includes(value) ? 'pt-open' : 'pt')));
+    // the description reads the last row out from left to right
+    const lastRow = testValues.map((x) => (whole(x) > 0 ? 'positive' : 'negative')).join(', ');
+    assert.ok(svg.includes(`is ${lastRow}.</desc>`), `${id}: the description gives the last row`);
+  }
 });
 
 test('the page has the planned shape: questions, check sets, help and mark schemes', () => {
@@ -643,7 +668,7 @@ test('where the page says a curve touches without crossing, the sign is the same
   const touchingPoints = [
     [(x) => x ** 3 - (3 * x + 2), -1, 'below'], // the worked example: the cubic touches the line y = 3x + 2
     [(x) => (x - 1) ** 2 * (x + 3), 1, 'above'], // the squared-factor worked example
-    [(x) => (x - 3) ** 2 * (x + 2), 3, 'above'], // Dan's product
+    [(x) => (x - 4) ** 2 * (x + 6), 4, 'above'], // Dan's product
     [(x) => x ** 3 - 12 * x + 16, 2, 'above'], // the cubic with a squared factor
   ];
   for (const [difference, point, side] of touchingPoints) {

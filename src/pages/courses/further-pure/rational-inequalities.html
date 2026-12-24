@@ -18,7 +18,7 @@
     {prereqs}
     <div class="key"><p>This page builds on the A-level topics <a href="../a-level/inequalities.html">Inequalities</a> and <a href="../a-level/graphs-polynomials.html">Graphs of polynomials and reciprocals</a>. You need to solve a quadratic inequality, factorise a cubic using the factor theorem, and say where a polynomial curve is above or below the x-axis. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-cubic-and-quartic-inequalities">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
-    <p><b>Which exam boards need this?</b> Further Maths specifications generally include solving inequalities that involve a rational function, and cubic or quartic inequalities, by sketching a graph or using a sign diagram. Boards differ over how much they expect you to show, so check your own specification for what is set and what you must learn.</p>
+    <p><b>Which exam boards need this?</b> This topic is on the AQA course and in Edexcel&rsquo;s Further Pure 1 option. On other boards, check your own specification.</p>
     <p><b>Names.</b> A <b>critical value</b> is a value of {m:x} where an expression is zero or undefined. A <b>{term:sign-diagram|sign diagram}</b> lists the critical values in order and shows the sign of the expression in each gap. A value that makes a denominator zero is <b>{term:excluded-value|excluded}</b>: it is never part of an answer. The answer to an inequality is a set of values, written as a chain such as {m:-1<x<2} or with the word or.</p>
     <p><b>Calculator or by hand?</b> Everything is done by hand. A calculator can check a test value, and a graph can check the whole answer, but neither replaces the working.</p></div>
   </div>
@@ -89,7 +89,7 @@
     <h2>1. Cubic and quartic inequalities</h2>
     <p>A quadratic inequality is solved by looking at where a curve is above or below the axis. A cubic or a quartic works the same way. The curve of a polynomial is smooth, so it can only go from above the axis to below it by crossing the axis, and that happens at a root. Between two neighbouring roots the sign stays the same. So the roots, which are the <b>critical values</b>, cut the number line into gaps, and the sign is the same all the way across each gap.</p>
     <div class="key">
-      <p><b>Key idea:</b> to solve a polynomial inequality, (1) move everything to one side so the other side is {m:0}; (2) factorise, and find the critical values; (3) find the sign in each gap, by {term:test-value|testing one value} or by working from the right-hand end, where the sign is that of the highest power; (4) choose the gaps with the sign the inequality asks for. Include a critical value only if the inequality says <em>or equal to</em>. A factor that appears once makes the sign change. A factor that is squared does not.</p>
+      <p><b>Key idea:</b> to solve a polynomial inequality, (1) move everything to one side so the other side is {m:0}; (2) factorise, and find the critical values; (3) find the sign in each gap, by {term:test-value|testing one value} or by working from the right-hand end, where every bracket of the form {m:(x-4)} or {m:(x+1)} is positive, so the product is positive (a bracket written the other way round, such as {m:(4-x)}, is negative there, so check it); (4) choose the gaps with the sign the inequality asks for. Include a critical value only if the inequality says <em>or equal to</em>. A factor that appears once makes the sign change. A factor that is squared does not.</p>
     </div>
     <div class="worked">
       <h3>Worked example: three different roots</h3>
@@ -97,10 +97,11 @@
       <ol class="steps">
         <li>The critical values are {m:-1}, {m:2} and {m:4}.</li>
         <li>For {m:x>4}, every bracket is positive, so the product is positive.</li>
-        <li>Each time you cross a critical value, one bracket changes sign, so the sign of the product changes. Moving left, the signs are: positive for {m:x>4}, negative for {m:2<x<4}, positive for {m:-1<x<2}, negative for {m:x<-1}.</li>
+        <li>Each time you cross a critical value, one bracket changes sign, so the sign of the product changes. Moving left, the signs are: positive for {m:x>4}, negative for {m:2<x<4}, positive for {m:-1<x<2}, negative for {m:x<-1}. The sign diagram below shows this: one row for each bracket, and the product in the last row.</li>
         <li>The product is positive for {m:-1<x<2} and for {m:x>4}.</li>
       </ol>
     </div>
+    <figure class="figure-lg">{fig:rational-inequalities-sign-diagram-product}<figcaption>A sign diagram for {m:(x+1)(x-2)(x-4)}. The critical values cut the number line into gaps, and there is one sign in each gap. To fill in the last row, count the negative brackets: an odd number of them makes the product negative.</figcaption></figure>
     <figure class="figure-lg">{fig:rational-inequalities-cubic}<figcaption>The curve {m:y=(x+1)(x-2)(x-4)}. It is above the x-axis, so the product is positive, between {m:-1} and 2, and to the right of 4.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: move everything to one side</h3>
@@ -119,6 +120,16 @@
         <li>Dividing gives {m:x^2>9}, so {m:x<-3} or {m:x>3}.</li>
         <li>Test {m:x=-4}: {m:x^3=-64} and {m:9x=-36}. Is {m:-64>-36}? No. So {m:x=-4} is not a solution, although this answer includes it.</li>
         <li>The division was only safe for {m:x>0}. For {m:x<0}, dividing by {m:x} reverses the inequality. Moving everything to one side avoids having to know the sign.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: a bracket written the other way round</h3>
+      <p>Solve {m:(4-x)(x+3)>0}.</p>
+      <ol class="steps">
+        <li>The critical values are {m:-3} and 4.</li>
+        <li>For {m:x>4}, the bracket {m:(4-x)} is negative and {m:(x+3)} is positive, so the product is negative. The right-hand end does not always start positive.</li>
+        <li>The sign changes at each critical value: positive for {m:-3<x<4}, negative for {m:x<-3}.</li>
+        <li>So the solution is {m:-3<x<4}. Check {m:x=0}: {m:(4)(3)=12>0}, which is true.</li>
       </ol>
     </div>
     <div class="worked">
@@ -446,7 +457,7 @@
     <h2>3. One fraction and a sign diagram</h2>
     <p>When there are fractions on both sides, or an {m:x} on one side and a fraction on the other, you can still multiply by a square, but the working grows. A tidier way is to <b>subtract so that one side is zero</b>, put everything over a common denominator, and factorise the numerator and the denominator. The sign of a fraction depends on the signs of its factors, and it changes at every critical value, whether the factor is in the numerator or the denominator. List the critical values from both in order, find the sign in each gap, and you have a <b>sign diagram</b>.</p>
     <div class="key">
-      <p><b>Key idea:</b> to solve {m:frac(P, Q)>0}, {m:frac(P, Q)<0} and the versions with <em>or equal to</em>: (1) move everything to one side and combine into one fraction; (2) factorise the numerator and denominator; (3) list every critical value, from both, in order; (4) find the sign of the fraction in each gap: it is positive for {m:x} larger than every critical value (when the factors have positive coefficients of {m:x}), and it changes each time you cross a value that makes a factor of odd power zero; (5) choose the gaps. A critical value from the numerator is included only with <em>or equal to</em>. A critical value from the denominator is <b>never</b> included.</p>
+      <p><b>Key idea:</b> to solve {m:frac(P, Q)>0}, {m:frac(P, Q)<0} and the versions with <em>or equal to</em>, where {m:P} is the numerator and {m:Q} is the denominator, both polynomials: (1) move everything to one side and combine into one fraction; (2) factorise the numerator and denominator; (3) list every critical value, from both, in order; (4) find the sign of the fraction in each gap: it is positive for {m:x} larger than every critical value (when the factors have positive coefficients of {m:x}), and it changes each time you cross a value that makes a factor of odd power zero; (5) choose the gaps. A critical value from the numerator is included only with <em>or equal to</em>. A critical value from the denominator is <b>never</b> included.</p>
     </div>
     <div class="worked">
       <h3>Worked example: two fractions</h3>
@@ -478,6 +489,7 @@
         <li>The fraction is negative or zero for {m:-2<=x<0} and for {m:1<x<=3}. The values {m:-2} and 3 are included (numerator zero). The values 0 and 1 are not. Check {m:x=2}: {m:frac(4*(-1), 2*1)=-2<=0}.</li>
       </ol>
     </div>
+    <figure class="figure-lg">{fig:rational-inequalities-sign-diagram-fraction}<figcaption>A sign diagram for {m:frac((x+2)(x-3), x(x-1))}. A solid dot marks a value that makes the numerator zero, so the fraction is zero there. An open circle marks a value that makes the denominator zero, so the fraction does not exist there and the value is never in the answer.</figcaption></figure>
     <div class="worked">
       <h3>Worked example: a squared factor in the denominator</h3>
       <p>Solve {m:frac(x-2, (x+1)^2)<0}.</p>
@@ -758,11 +770,11 @@
       </div>
     </div>
     <div class="q" data-type="show" data-marks="3">
-      <p class="qtext">[3 marks] Show that {m:frac(1, x-a)-frac(1, x-b)=frac(a-b, (x-a)(x-b))}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Use the common denominator {m:(x-a)(x-b)}.</li><li>Write the numerator, taking care with the brackets.</li></ol>
+      <p class="qtext">[3 marks] Show that {m:frac(1, x-r)-frac(1, x-s)=frac(r-s, (x-r)(x-s))}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Use the common denominator {m:(x-r)(x-s)}.</li><li>Write the numerator, taking care with the brackets.</li></ol>
       <div class="solution">
-        <p>The common denominator is {m:(x-a)(x-b)}, so the left side is {m:frac((x-b)-(x-a), (x-a)(x-b))}. The numerator is {m:x-b-x+a=a-b}.</p>
-        <ul class="markscheme"><li><b>M1</b> for the common denominator {m:(x-a)(x-b)}</li><li><b>M1</b> for the numerator {m:(x-b)-(x-a)}, with the brackets</li><li><b>A1</b> for {m:x-b-x+a=a-b}</li></ul>
+        <p>The common denominator is {m:(x-r)(x-s)}, so the left side is {m:frac((x-s)-(x-r), (x-r)(x-s))}. The numerator is {m:x-s-x+r=r-s}.</p>
+        <ul class="markscheme"><li><b>M1</b> for the common denominator {m:(x-r)(x-s)}</li><li><b>M1</b> for the numerator {m:(x-s)-(x-r)}, with the brackets</li><li><b>A1</b> for {m:x-s-x+r=r-s}</li></ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="4">
@@ -790,7 +802,7 @@
     <p>So far you started with an inequality and found its solution. You can also start with a solution and build an inequality that has it. The critical values tell you which factors to use, and the pattern of signs tells you which way the inequality goes. This is a good way to test that you understand sign diagrams: if you can build one, you can read one.</p>
     <div class="flip-grid">
       <div class="flip-side"><h3>Forwards</h3><p>From the inequality to the solution: {m:frac(x-4, x-1)>0} has the critical values 1 and 4, and the signs from the right are positive, negative, positive. So {m:x<1} or {m:x>4}.</p></div>
-      <div class="flip-side"><h3>Backwards</h3><p>From the solution to the inequality: the solution {m:x<1} or {m:x>4} has the critical values 1 and 4. The solution is positive on the outside, and 1 must be an excluded value. So {m:frac(x-4, x-1)>0} has this solution.</p></div>
+      <div class="flip-side"><h3>Backwards</h3><p>From the solution to the inequality: the solution {m:x<1} or {m:x>4} has the critical values 1 and 4. Neither end is included, so a strict inequality is enough. {m:(x-1)(x-4)>0} has this solution, and so does {m:frac(x-4, x-1)>0}. There is more than one right answer.</p></div>
     </div>
     <div class="worked">
       <h3>Worked example: a cubic</h3>
@@ -868,14 +880,14 @@
       <div class="solution"><p>{m:(x-2)^2} is positive for every {m:x} except {m:x=2}, where it is zero. So {m:(x-2)^2>0} fails only at {m:x=2}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext">Which inequality has the solution {m:-2<x<1} or {m:x>3}?</p>
+      <p class="qtext">Which inequality has the solution {m:-6<x<-1} or {m:x>2}?</p>
       <ul class="options">
-        <li data-correct>{m:(x+2)(x-1)(x-3)>0}</li>
-        <li data-why="The critical values are wrong. This product is zero at minus 3, 1 and 4, but the solution has critical values minus 2, 1 and 3.">{m:(x+3)(x-1)(x-4)<=0}</li>
-        <li data-why="These brackets have the wrong signs. This product is zero at 2, minus 1 and minus 3, not at minus 2, 1 and 3.">{m:(x-2)(x+1)(x+3)>0}</li>
+        <li data-correct>{m:(x+6)(x+1)(x-2)>0}</li>
+        <li data-why="The critical values are wrong. This product is zero at minus 7, minus 1 and 3, but the solution has critical values minus 6, minus 1 and 2.">{m:(x+7)(x+1)(x-3)<=0}</li>
+        <li data-why="These brackets have the wrong signs. This product is zero at 6, 1 and minus 2, not at minus 6, minus 1 and 2.">{m:(x-6)(x-1)(x+2)>0}</li>
       </ul>
-      <ol class="ladder"><li>Find the three critical values and write the factors.</li><li>For {m:x>3} the product is positive. Which gaps are positive?</li></ol>
-      <div class="solution"><p>The critical values are {m:-2}, 1 and 3. The product is positive for {m:x>3}, negative for {m:1<x<3}, positive for {m:-2<x<1} and negative for {m:x<-2}. So {m:(x+2)(x-1)(x-3)>0}.</p></div>
+      <ol class="ladder"><li>Find the three critical values and write the factors.</li><li>For {m:x>2} the product is positive. Which gaps are positive?</li></ol>
+      <div class="solution"><p>The critical values are {m:-6}, {m:-1} and 2. The product is positive for {m:x>2}, negative for {m:-1<x<2}, positive for {m:-6<x<-1} and negative for {m:x<-6}. So {m:(x+6)(x+1)(x-2)>0}.</p></div>
     </div>
     <div class="q" data-answers="4" data-mode="value">
       <p class="qtext">Find the largest whole number {m:x} that satisfies {m:(x-1)^2(x-4)<=0}. Type only the number.</p>
@@ -923,14 +935,14 @@
       <div class="solution"><p>The square step is right, and gives {m:-1<=x<=2}. But the fraction does not exist at {m:x=2}, so that value is removed: {m:-1<=x<2}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Dan says:</b> To solve {m:(x-3)^2(x+2)>=0}, I put {m:-2} and 3 on a sign diagram. The product is positive for {m:x>3}, so it is negative for {m:-2<x<3}, and positive for {m:x<-2}. The solution is {m:x<=-2} or {m:x>=3}. What went wrong?</p>
+      <p class="qtext"><b>Dan says:</b> To solve {m:(x-4)^2(x+6)>=0}, I put {m:-6} and 4 on a sign diagram. The product is positive for {m:x>4}, so it is negative for {m:-6<x<4}, and positive for {m:x<-6}. The solution is {m:x<=-6} or {m:x>=4}. What went wrong?</p>
       <ul class="options">
-        <li data-correct>The squared factor does not change sign. The solution is {m:x>=-2}</li>
-        <li data-why="The sign at the right-hand end is right: all brackets are positive for x greater than 3. The fault is that a squared factor does not change the sign when you cross its root.">The sign should change at every critical value, but he started with the wrong sign at the right-hand end</li>
-        <li data-why="A squared factor does not change the sign at all. Test x equal to 0: the product is 9 times 2, which is 18, and 18 is at least 0, but 0 is not in his answer.">Nothing is wrong, because a squared factor changes the sign twice and the answer is correct</li>
+        <li data-correct>The squared factor does not change sign. The solution is {m:x>=-6}</li>
+        <li data-why="The sign at the right-hand end is right: all brackets are positive for x greater than 4. The fault is that a squared factor does not change the sign when you cross its root.">The sign should change at every critical value, but he started with the wrong sign at the right-hand end</li>
+        <li data-why="A squared factor does not change the sign at all. Test x equal to 0: the product is 16 times 6, which is 96, and 96 is at least 0, but 0 is not in his answer.">Nothing is wrong, because a squared factor changes the sign twice and the answer is correct</li>
       </ul>
       <ol class="ladder"><li>Test {m:x=0} in the original inequality.</li><li>How many times does the sign change at a squared factor?</li></ol>
-      <div class="solution"><p>{m:(x-3)^2>=0} for every {m:x}, so the sign of the product is the sign of {m:x+2}. It is at least 0 for {m:x>=-2}. At {m:x=0}, the product is {m:9*2=18>=0}, and {m:x=0} is in the solution.</p></div>
+      <div class="solution"><p>{m:(x-4)^2>=0} for every {m:x}, so the sign of the product is the sign of {m:x+6}. It is at least 0 for {m:x>=-6}. At {m:x=0}, the product is {m:16*6=96>=0}, and {m:x=0} is in the solution.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Eve says:</b> To solve {m:frac(x^2-4, x-2)>0}, I cancel {m:x-2} to get {m:x+2>0}. So {m:x>-2}. What went wrong?</p>
@@ -1209,7 +1221,7 @@
     <h2>Why it works</h2>
     <ul class="tick">
       <li><b>Why the sign only changes at a critical value.</b> A polynomial is a smooth curve with no gaps, so to go from above the axis to below it, the curve must cross the axis, and that happens only at a root. A fraction of polynomials can also jump from one sign to the other, but only across a value where the denominator is zero. Between neighbouring critical values the sign cannot change.</li>
-      <li><b>Why a squared factor does not change the sign.</b> {m:(x-a)^2} is never negative, so on both sides of {m:x=a} it has the same sign. The curve touches the axis at {m:x=a} and turns back.</li>
+      <li><b>Why a squared factor does not change the sign.</b> {m:(x-r)^2} is never negative, so on both sides of {m:x=r} it has the same sign. If the squared factor is the only one that is zero at {m:x=r}, the curve touches the axis there and turns back.</li>
       <li><b>Why you may not multiply by an expression of unknown sign.</b> Multiplying an inequality by a negative number reverses it. If the sign depends on {m:x}, the inequality reverses for some {m:x} and not for others, so a single line of working cannot be right for all of them.</li>
       <li><b>Why the square of the denominator is safe.</b> A square is positive for every {m:x} where the denominator is not zero, and those are the only {m:x} that can be in an answer. So the direction never changes, and one factor of the square cancels the denominator.</li>
       <li><b>Why the denominator's values are never included.</b> The fraction does not exist there. A value from the numerator makes the fraction zero, which is allowed by <em>or equal to</em> and not by a strict inequality.</li>
@@ -1253,7 +1265,7 @@
       </ul>
       <ol class="ladder"><li>The solution has one point on its own, at 2. On a graph, what does a curve do at a point like that?</li><li>The product must be 0 at 2 and negative on both sides of it. Which kind of factor does not change sign?</li></ol>
       <div class="solution"><p>A squared factor is never negative, so {m:(x-2)^2} does not change the sign of the product. For {m:x<5}, with {m:x} not 2, the product {m:(x-2)^2(x-5)} is negative. At {m:x=2} it is 0. For {m:x>=5} it is 0 or positive.</p>
-        <p>So &ldquo;greater than or equal to 0&rdquo; picks out {m:x=2} and {m:x>=5}, and nothing else. The answer is this. The inequality {m:(x-2)^2(x-5)>=0}.</p>
+        <p>So &ldquo;greater than or equal to 0&rdquo; picks out {m:x=2} and {m:x>=5}, and nothing else. So the inequality is {m:(x-2)^2(x-5)>=0}.</p>
         <p>A point on its own needs both parts of the design: a squared factor, so that the curve touches the axis from below, and &ldquo;or equal to&rdquo;, so that the touching point counts.</p></div>
     </div>
   </div>

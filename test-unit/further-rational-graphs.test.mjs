@@ -227,7 +227,7 @@ number('sloping asymptote of y=(5x^2+1)/(x+4) crosses the y-axis', () => sloping
 // lesson 4
 number('greatest value of y=8x/(x^2+64)', () => extremes((x) => (8 * x) / (x * x + 64), -200, 200).max, { 8: () => extremes((x) => (8 * x) / (x * x + 64), -200, 200).argMax, 0.25: () => extremes((x) => (8 * x) / (x * x + 64), -200, 200).max ** 2 });
 number('smallest positive value of y on the curve', () => extremes((x) => (x * x - 6 * x + 10) / (x - 3), 3.0005, 80).min, { '-2': () => extremes((x) => (x * x - 6 * x + 10) / (x - 3), -80, 2.9995).max, 0: () => 0 });
-number('y=x/(x^2+25) takes its greatest value at 0.1', () => crossingsWith((x) => x / (x * x + 25), 0.08).length, { 0: () => crossingsWith((x) => x / (x * x + 25), 0.2).length, 1: () => crossingsWith((x) => x / (x * x + 25), 0.1).length === 0 ? 1 : 1 });
+number('y=x/(x^2+25) is 0.1. How many real values', () => crossingsWith((x) => x / (x * x + 25), 0.08).length, { 0: () => crossingsWith((x) => x / (x * x + 25), 0.2).length, 1: () => crossingsWith((x) => x / (x * x + 25), 0.1).length === 0 ? 1 : 1 });
 number('every real number except one value', () => search(ints(-10, 10), (k) => crossingsWith((x) => (4 * x + 1) / (x - 3), k).length === 0), { 3: () => verticalAsymptotes((x) => (4 * x + 1) / (x - 3))[0], '-1/4': () => xIntercepts((x) => (4 * x + 1) / (x - 3))[0] });
 number('the one on the right-hand piece', () => extremes(shifted, 2.0005, 80).min, { 5: () => extremes(shifted, 2.0005, 80).argMin, '-6': () => extremes(shifted, -80, 1.9995).max });
 number('Find the least value of y=(x^2+6x+1)/(x^2+1)', () => extremes((x) => (x * x + 6 * x + 1) / (x * x + 1), -300, 300).min, { 4: () => extremes((x) => (x * x + 6 * x + 1) / (x * x + 1), -300, 300).max, 1: () => horizontalAsymptote((x) => (x * x + 6 * x + 1) / (x * x + 1)) });
@@ -303,9 +303,9 @@ const withHole = (x) => (x * x - 9) / (x - 3);
 mc('Ben says', [
   sameList(holes(withHole).map((hole) => hole.x), [3]) && holes(withHole)[0].y === 6 && verticalAsymptotes(withHole).length === 0, verticalAsymptotes(withHole).includes(-3), verticalAsymptotes(withHole).includes(3) && verticalAsymptotes(withHole).includes(-3),
 ]);
-const squaredTop = (x) => (x - 1) ** 2 / (x + 2);
+const squaredTop = (x) => (x + 3) ** 2 / (x - 1);
 mc('Cleo says', [
-  squaredTop(1) === 0 && squaredTop(0.99) > 0 && squaredTop(1.01) > 0, xIntercepts(squaredTop).length === 0, verticalAsymptotes(squaredTop).includes(1),
+  squaredTop(-3) === 0 && squaredTop(-3.01) < 0 && squaredTop(-2.99) < 0, xIntercepts(squaredTop).length === 0, verticalAsymptotes(squaredTop).includes(-3),
 ]);
 const dan = (x) => (x * x - 3) / (x + 1);
 mc('Dan says', [
@@ -335,7 +335,7 @@ const WORKED = [
   ['a denominator that is never zero', () => { const fn = (x) => (2 * x * x - 8) / (x * x + 4); return hasAsymptotes(fn, [], 2) && sameList(xIntercepts(fn), [-2, 2]) && close(fn(0), -2) && crossingsWith(fn, 2).length === 0 && extremes(fn, -80, 80).max < 2 && close(extremes(fn, -80, 80).min, -2); }],
   ['which side of the asymptote', () => { const fn = (x) => (2 * x * x + 3 * x) / (x * x - 4); return close(horizontalAsymptote(fn), 2) && fn(100) > 2 && fn(-100) < 2 && close(crossingsWith(fn, 2)[0], -8 / 3, 1e-5) && [-5, 0.5, 6].every((x) => close(fn(x) - 2, (3 * x + 8) / (x * x - 4))); }],
   ['faded, lesson 2', () => hasAsymptotes((x) => ((x - 2) * (x + 4)) / (x * (x - 6)), [0, 6], 1) && sameList(xIntercepts((x) => ((x - 2) * (x + 4)) / (x * (x - 6))), [-4, 2])],
-  ['dividing by inspection', () => sameLine(slopingLine(obliqueCurve), { m: 1, n: 2 }) && sameList(verticalAsymptotes(obliqueCurve), [3]) && sameList(xIntercepts(obliqueCurve), [-1, 2]) && close(obliqueCurve(0), 2 / 3) && obliqueCurve(100) > 102 && obliqueCurve(-100) < -98],
+  ['dividing by matching the terms', () => sameLine(slopingLine(obliqueCurve), { m: 1, n: 2 }) && sameList(verticalAsymptotes(obliqueCurve), [3]) && sameList(xIntercepts(obliqueCurve), [-1, 2]) && close(obliqueCurve(0), 2 / 3) && obliqueCurve(100) > 102 && obliqueCurve(-100) < -98],
   ['long division', () => { const fn = (x) => (2 * x * x + 3 * x - 5) / (x + 1); return sameLine(slopingLine(fn), { m: 2, n: 1 }) && [-4, 0.5, 6].every((x) => close(fn(x), 2 * x + 1 - 6 / (x + 1))) && fn(100) < 201 && fn(-100) > -199; }],
   ['a touching point with a sloping asymptote', () => { const fn = (x) => (x * x) / (x - 3); return sameLine(slopingLine(fn), { m: 1, n: 3 }) && fn(0) === 0 && fn(0.1) < 0 && fn(-0.1) < 0; }],
   ['crossing a sloping asymptote', () => { const fn = (x) => (x ** 3) / (x * x - 4); return sameLine(slopingLine(fn), { m: 1, n: 0 }) && sameList(verticalAsymptotes(fn), [-2, 2]) && fn(3) > 3 && fn(1) < 1 && fn(-1) > -1 && fn(-3) < -3 && close(fn(0), 0); }],
