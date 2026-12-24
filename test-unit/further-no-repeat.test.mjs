@@ -55,6 +55,11 @@ const CLARITY_BATCH_PAGES = [
   'partial-fractions-quadratic',
   'polar-coordinates',
   'polar-area',
+  'second-order-particular',
+  'shm-damping',
+  'coupled-systems',
+  'series-solutions-de',
+  'taylor-series-limits',
 ];
 
 const PAGES = [...MATRIX_PAGES, ...SERIES_AND_COMPLEX_PAGES, ...CLARITY_BATCH_PAGES];

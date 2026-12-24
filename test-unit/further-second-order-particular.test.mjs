@@ -261,7 +261,7 @@ const imaginaryPartOf = (eq) => rootsOf(eq).imaginaryPart;
 // warm-up and recap
 roots('Solve {m:m^2-7m+12=0}', ode(1, -7, 12), { '-3, -4': [-3, -4] });
 number('Find the value of {m:frac(d^2y, dx^2)+2 frac(dy, dx)+y} when', () => { const y = (x) => x * x + 3 * x; return lhs(ode(1, 2, 1), y, 1); }, { 14: () => 2 * 5 + 4, 11: () => 2 + 5 + 4 });
-number('{m:m^2+2m+5=0} has roots', () => imaginaryPartOf(ode(1, 2, 5)), { 4: () => 2 * imaginaryPartOf(ode(1, 2, 5)) });
+number('{m:m^2+2m+5=0} has two complex roots', () => imaginaryPartOf(ode(1, 2, 5)), { 4: () => 2 * imaginaryPartOf(ode(1, 2, 5)) });
 number('general solution of {m:frac(d^2y, dx^2)-4 frac(dy, dx)+4y=0}', () => rootsOf(ode(1, -4, 4)).roots[0], { '-2': () => -2 });
 number('y=A e^(3x)+B e^(-x)}, with', () => constantsFor([expOf(3), expOf(-1)], 5, 7)[0], { 1: () => constantsFor([expOf(3), expOf(1)], 5, 7)[0] });
 // lesson 1
@@ -269,12 +269,12 @@ number('is a particular integral of {m:frac(d^2y, dx^2)+2 frac(dy, dx)+4y=12x+k}
 number('larger root of the auxiliary equation of {m:frac(d^2y, dx^2)-2 frac(dy, dx)-8y=5}', () => Math.max(...rootsOf(ode(1, -2, -8)).roots), { 2: () => Math.max(...rootsOf(ode(1, 2, -8)).roots) });
 number('-6y=8} has a particular integral', () => fitted(ode(1, 1, -6), [one], () => 8).numbers[0], { '4/3': () => 8 / 6, 8: () => 8 });
 number('A general solution is {m:y=A e^(-x)+B e^(3x)+2}', () => 2 * exp(-1) + exp(3) + 2, { 20.821: () => 2 * exp(-1) + exp(3) });
-number('{m:y=2e^x} is a particular integral of {m:frac(d^2y, dx^2)+5 frac(dy, dx)+2y=r e^x}', () => lhs(ode(1, 5, 2), expFunction(2, 1), 0.4) / exp(0.4), { 8: () => 1 + 5 + 2 });
+number('{m:y=2e^x} is a particular integral of {m:frac(d^2y, dx^2)+5 frac(dy, dx)+2y=h e^x}', () => lhs(ode(1, 5, 2), expFunction(2, 1), 0.4) / exp(0.4), { 8: () => 1 + 5 + 2 });
 number('How many arbitrary constants are there in the general solution', () => basisOf(ode(1, 4, 3)).length, { 4: () => basisOf(ode(1, 4, 3)).length + fitted(ode(1, 4, 3), [times, one], (x) => 6 * x).numbers.length });
 // lesson 2
 number('+3y=6} has a particular integral', () => fitted(ode(1, 4, 3), [one], () => 6).numbers[0], { 6: () => 6, '3/2': () => 6 / 4 });
 number('gives {m:p=1}. Find {m:q}', () => fitted(ode(1, -4, 3), [times, one], (x) => 3 * x + 1).numbers[1], { '-1': () => (1 - 4) / 3, '1/3': () => 1 / 3 });
-formula('Find a particular integral of {m:frac(d^2y, dx^2)+3 frac(dy, dx)+2y=4x+10}', ode(1, 3, 2), (x) => 4 * x + 10, { '2x+5': (x) => 2 * x + 5 });
+formula('Find a particular integral of {m:frac(d^2y, dx^2)+3 frac(dy, dx)+4y=12x+1}', ode(1, 3, 4), (x) => 12 * x + 1, { '3x+1/4': (x) => 3 * x + 1 / 4 });
 number('with {m:p=1}. Find {m:q}', () => fitted(ode(1, 2, 1), [square, times, one], (x) => x * x + 3 * x + 5).numbers[1], { 3: () => 3, 7: () => 3 + 4 });
 number('8x-5} has the trial', () => fitted(ode(3, 2, 4), [times, one], (x) => 8 * x - 5).numbers[1], { '-5/4': () => -5 / 4, '-1/4': () => (-5 + 4) / 4 });
 number('How many unknown numbers does it have', () => fitted(ode(1, 3, 2), [square, times, one], (x) => 5 * x * x).numbers.length, { 1: () => 1 });
@@ -284,7 +284,7 @@ number('has a particular integral {m:y=k e^(-2x)}', () => fitted(ode(1, 2, -3), 
 formula('{m:frac(d^2y, dx^2)+2 frac(dy, dx)-8y=-15e^x}', ode(1, 2, -8), expFunction(-15, 1), { '-3e^x': expFunction(-3, 1) });
 number('has a particular integral {m:y=P cos x+Q sin x}. Find {m:P}', () => fitted(ode(1, 4, 3), [cosOf(1), sinOf(1)], sinFunction(10, 1)).numbers[0], { 2: () => 2, 0: () => 0 });
 formula('+2y=5 cos x}', ode(1, 2, 2), (x) => 5 * Math.cos(x), { 'cos(x)': (x) => Math.cos(x), '2cos(x)+sin(x)': (x) => 2 * Math.cos(x) + Math.sin(x) });
-number('Find the value of its particular integral {m:y=k e^x} when', () => fitted(ode(1, 3, 2), [expOf(1)], expFunction(12, 1)).numbers[0] * e, { 32.619: () => 12 * e });
+number('Find the value of its particular integral {m:y=k e^x} when', () => fitted(ode(1, 4, 1), [expOf(1)], expFunction(12, 1)).numbers[0] * e, { 32.619: () => 12 * e });
 formula('=6+4e^(2x)}', ode(1, -4, 3), (x) => 6 + 4 * exp(2 * x), { '2+4e^(2x)': (x) => 2 + 4 * exp(2 * x) });
 // lesson 4
 number('has a particular integral {m:y=k x e^(5x)}', () => fitted(ode(1, -7, 10), [timesExp(5)], expFunction(9, 5)).numbers[0], { '-9/2': () => 9 / (5 - 7), 9: () => 9 });
@@ -316,9 +316,9 @@ number('{m:y=(A+B x)e^(-2x)+x+1} is the general solution', () => { const w = who
 });
 // flip it
 number('{m:y=x+3} is a particular integral', () => lhs(ode(1, 5, 6), (x) => x + 3, 0), { 18: () => 6 * 3, 5: () => 5 * 1 });
-number('{m:y=e^(3x)} is a particular integral of {m:frac(d^2y, dx^2)-frac(dy, dx)-2y=r e^(3x)}', () => lhs(ode(1, -1, -2), expOf(3), 0.3) / exp(0.9), { 6: () => 9 - 3, 10: () => 9 + 3 - 2 });
+number('{m:y=e^(3x)} is a particular integral of {m:frac(d^2y, dx^2)-frac(dy, dx)-2y=h e^(3x)}', () => lhs(ode(1, -1, -2), expOf(3), 0.3) / exp(0.9), { 6: () => 9 - 3, 10: () => 9 + 3 - 2 });
 number('{m:y=cos 2x} is a particular integral', () => lhs(ode(1, 3, 2), cosOf(2), Math.PI / 4), { 6: () => 6, 0: () => 0 });
-number('{m:y=x^2} is a particular integral of {m:frac(d^2y, dx^2)+4 frac(dy, dx)+4y=f(x)}', () => lhs(ode(1, 4, 4), square, 1), { 12: () => 8 + 4, 6: () => 2 + 4 });
+number('{m:y=x^2+1} is a particular integral of {m:frac(d^2y, dx^2)+4 frac(dy, dx)+4y=f(x)}', () => lhs(ode(1, 4, 4), (x) => x * x + 1, 1), { 16: () => 4 * 2 + 4 * 2, 10: () => 2 + 4 * 2 });
 number('{m:y=x e^x} is a particular integral', () => lhs(ode(1, -3, 2), timesExp(1), 0.6) / exp(0.6), { 1: () => 1 });
 // mixed review
 number('-3y=8e^(3x)} has a particular integral', () => fitted(ode(1, -2, -3), [timesExp(3)], expFunction(8, 3)).numbers[0], { 1: () => 8 / (6 + 2), 8: () => 8 });
@@ -327,25 +327,24 @@ number('-2y=12e^(2x)} has a particular integral', () => fitted(ode(1, 1, -2), [e
 number('The general solution is {m:y=A e^(2x)+B e^(-2x)+2x e^(2x)}', () => { const eq = ode(1, 0, -4); const particular = fitted(eq, [timesExp(2)], expFunction(8, 2)).fn; return wholeSolution(eq, particular, expFunction(8, 2), 1, 3).constants[0]; }, { '5/4': () => constantsFor(basisOf(ode(1, 0, -4)), 1, 3)[0] });
 number('The general solution is {m:y=e^(-x)(A cos 2x+B sin 2x)+2}', () => { const eq = ode(1, 2, 5); const particular = fitted(eq, [one], () => 10).fn; return wholeSolution(eq, particular, () => 10, 3, 1).constants[1]; }, { 2: () => constantsFor(basisOf(ode(1, 2, 5)), 3, 1)[1] });
 number('{m:y=k x^2 e^x}', () => fitted(ode(1, -2, 1), [squareExp(1)], expFunction(4, 1)).numbers[0], { 4: () => 4, 8: () => 8 });
-number('has the trial {m:y=x(P cos 2x+Q sin 2x)}', () => fitted(ode(1, 0, 4), [timesCos(2), timesSin(2)], sinFunction(12, 2)).numbers[0], { 3: () => 3, '-6': () => -6 });
-number('is a solution of {m:frac(d^2y, dx^2)-3 frac(dy, dx)+2y=2x+c}', () => lhs(ode(1, -3, 2), (x) => x + 2, 0.3) - 2 * 0.3, { 7: () => 3 + 4, 4: () => 2 * 2 });
+number('has the trial {m:y=x(P cos 5x+Q sin 5x)}', () => fitted(ode(1, 0, 25), [timesCos(5), timesSin(5)], sinFunction(20, 5)).numbers[0], { 2: () => 20 / 10, '-4': () => 20 / -5 });
+number('is a solution of {m:frac(d^2y, dx^2)-3 frac(dy, dx)+2y=2x+k}', () => lhs(ode(1, -3, 2), (x) => x + 2, 0.3) - 2 * 0.3, { 7: () => 3 + 4, 4: () => 2 * 2 });
 // exam style
 const wholeExamOne = () => { const eq = ode(1, -7, 10); const particular = fitted(eq, [times, one], (x) => 20 * x + 6).fn; return { eq, particular, basis: [expOf(2), expOf(5)] }; };
 roots('Form the auxiliary equation', ode(1, -7, 10), { '-2, -5': [-2, -5] }, 'Exam style');
 formula('integral of the equation. Type it', ode(1, -7, 10), (x) => 20 * x + 6, { '2x+3/5': (x) => 2 * x + 3 / 5 }, 'Exam style');
-number('The general solution is {m:y=A e^(2x)+B e^(5x)+2x+2}', () => { const w = wholeExamOne(); return wholeSolution(w.eq, w.particular, (x) => 20 * x + 6, 3, 10, w.basis).constants[0]; }, { '5/3': () => constantsFor(wholeExamOne().basis, 3, 10)[0] }, 'Exam style');
+number(['Use your answers to (a) and (b)', 'find {m:A}'], () => { const w = wholeExamOne(); return wholeSolution(w.eq, w.particular, (x) => 20 * x + 6, 3, 10, w.basis).constants[0]; }, { '5/3': () => constantsFor(wholeExamOne().basis, 3, 10)[0] }, 'Exam style');
 const wholeExamTwo = () => { const eq = ode(1, -6, 8); const particular = fitted(eq, [timesExp(4)], expFunction(10, 4)).fn; return { eq, particular, basis: [expOf(2), expOf(4)] }; };
 roots('Find the roots of the auxiliary equation', ode(1, -6, 8), { '-2, -4': [-2, -4] }, 'Exam style');
-number('The exponent 4 is a root', () => fitted(ode(1, -6, 8), [timesExp(4)], expFunction(10, 4)).numbers[0], { '-5': () => 10 / (4 - 6), 10: () => 10 }, 'Exam style');
-number('The general solution is {m:y=A e^(2x)+B e^(4x)+5x e^(4x)}', () => { const w = wholeExamTwo(); return wholeSolution(w.eq, w.particular, expFunction(10, 4), 1, 11, w.basis).constants[1]; }, { '9/2': () => constantsFor(wholeExamTwo().basis, 1, 11)[1] }, 'Exam style');
+number('Use your roots to choose the power', () => fitted(ode(1, -6, 8), [timesExp(4)], expFunction(10, 4)).numbers[0], { '-5': () => 10 / (4 - 6), 10: () => 10 }, 'Exam style');
+number(['Use your answers to (a) and (b)', 'find {m:B}'], () => { const w = wholeExamTwo(); return wholeSolution(w.eq, w.particular, expFunction(10, 4), 1, 11, w.basis).constants[1]; }, { '9/2': () => constantsFor(wholeExamTwo().basis, 1, 11)[1] }, 'Exam style');
 const wholeExamThree = () => { const eq = ode(1, 5, 6); const particular = fitted(eq, [cosOf(2), sinOf(2)], sinFunction(52, 2)).fn; return { eq, particular, basis: basisOf(eq) }; };
-number('Find {m:P}. Type only the number', () => fitted(ode(1, 5, 6), [cosOf(2), sinOf(2)], sinFunction(52, 2)).numbers[0], { 0: () => fitTrial(ode(1, 0, 6), [cosOf(2), sinOf(2)], sinFunction(52, 2)).numbers[0], 5: () => -fitted(ode(1, 5, 6), [cosOf(2), sinOf(2)], sinFunction(52, 2)).numbers[0] }, 'Exam style');
-number('Find {m:Q}. Type only the number', () => fitted(ode(1, 5, 6), [cosOf(2), sinOf(2)], sinFunction(52, 2)).numbers[1], { 26: () => fitTrial(ode(1, 0, 6), [cosOf(2), sinOf(2)], sinFunction(52, 2)).numbers[1] }, 'Exam style');
-number('The general solution is {m:y=A e^(-2x)+B e^(-3x)-5cos 2x+sin 2x}', () => { const w = wholeExamThree(); return wholeSolution(w.eq, w.particular, sinFunction(52, 2), 0, -3).constants[0]; }, { 12: () => { const w = wholeExamThree(); return constantsFor(w.basis, 0 - w.particular(0), -3)[0]; } }, 'Exam style');
+number('Type the value of {m:P} only', () => fitted(ode(1, 5, 6), [cosOf(2), sinOf(2)], sinFunction(52, 2)).numbers[0], { 5: () => -fitted(ode(1, 5, 6), [cosOf(2), sinOf(2)], sinFunction(52, 2)).numbers[0], 1: () => fitted(ode(1, 5, 6), [cosOf(2), sinOf(2)], sinFunction(52, 2)).numbers[1] }, 'Exam style');
+number('The general solution is {m:y=A e^(-2x)+B e^(-3x)P cos 2x+Q sin 2x}, with your values', () => { const w = wholeExamThree(); return wholeSolution(w.eq, w.particular, sinFunction(52, 2), 0, -3).constants[0]; }, { 12: () => { const w = wholeExamThree(); return constantsFor(w.basis, 0 - w.particular(0), -3)[0]; } }, 'Exam style');
 number('The auxiliary equation has a repeated root', () => rootsOf(ode(1, 6, 9)).roots[0], { 3: () => 3 }, 'Exam style');
 formula('integral. Type it like', ode(1, 6, 9), (x) => 9 * x + 15, { 'x+5/3': (x) => x + 5 / 3 }, 'Exam style');
 const wholeExamFour = () => { const eq = ode(1, 6, 9); const particular = fitted(eq, [times, one], (x) => 9 * x + 15).fn; return { eq, particular, basis: basisOf(eq) }; };
-number('The general solution is {m:y=(A+B x)e^(-3x)+x+1}', () => { const w = wholeExamFour(); return wholeSolution(w.eq, w.particular, (x) => 9 * x + 15, 4, -2).constants[1]; }, {
+number('The general solution is {m:y=(A+B x)e^(m x)+y_p}', () => { const w = wholeExamFour(); return wholeSolution(w.eq, w.particular, (x) => 9 * x + 15, 4, -2).constants[1]; }, {
   7: () => { const w = wholeExamFour(); return constantsFor(w.basis, 4 - w.particular(0), -2)[1]; },
   '-3': () => { const w = wholeExamFour(); return -2 - derivative(w.particular, 0); },
 }, 'Exam style');
@@ -376,14 +375,14 @@ mc('Which is a particular integral of {m:frac(d^2y, dx^2)+2 frac(dy, dx)+y=4x}',
   solves(ode(1, 2, 1), (x) => 4 * x, (x) => 4 * x),
 ]);
 mc('+2y=5 cos 2x}', [fits(ode(1, 3, 2), [cosOf(2), sinOf(2)], (x) => 5 * Math.cos(2 * x)), fits(ode(1, 3, 2), [cosOf(2)], (x) => 5 * Math.cos(2 * x)), fits(ode(1, 3, 2), [cosOf(1), sinOf(1)], (x) => 5 * Math.cos(2 * x))]);
-mc('Why does the trial {m:y=k e^(p x)} work', [null, null, null]);
+mc('Why does the trial {m:y=k e^(lambda x)} work', [null, null, null]);
 mc('=7e^x+3 sin 2x}', (() => {
   const rhs = (x) => 7 * exp(x) + 3 * Math.sin(2 * x);
   const eq = ode(1, 6, 8);
   return [fits(eq, [expOf(1), cosOf(2), sinOf(2)], rhs), fits(eq, [expOf(1), sinOf(2)], rhs), fits(eq, [(x) => exp(x) * Math.cos(2 * x), (x) => exp(x) * Math.sin(2 * x)], rhs)];
 })());
-mc('+6y=4e^(2x)}', [fits(ode(1, -5, 6), [timesExp(2)], expFunction(4, 2)), fits(ode(1, -5, 6), [expOf(2)], expFunction(4, 2)), fits(ode(1, -5, 6), [squareExp(2)], expFunction(4, 2))]);
-mc('{m:frac(d^2y, dx^2)+4 frac(dy, dx)+4y=e^(-2x)}', [fits(ode(1, 4, 4), [squareExp(-2)], expFunction(1, -2)), fits(ode(1, 4, 4), [timesExp(-2)], expFunction(1, -2)), fits(ode(1, 4, 4), [expOf(-2)], expFunction(1, -2))]);
+mc('+15y=4e^(3x)}', [fits(ode(1, -8, 15), [timesExp(3)], expFunction(4, 3)), fits(ode(1, -8, 15), [expOf(3)], expFunction(4, 3)), fits(ode(1, -8, 15), [squareExp(3)], expFunction(4, 3))]);
+mc('{m:frac(d^2y, dx^2)+8 frac(dy, dx)+16y=e^(-4x)}', [fits(ode(1, 8, 16), [squareExp(-4)], expFunction(1, -4)), fits(ode(1, 8, 16), [timesExp(-4)], expFunction(1, -4)), fits(ode(1, 8, 16), [expOf(-4)], expFunction(1, -4))]);
 mc('+16y=5 cos 4x}', [fits(ode(1, 0, 16), [timesCos(4), timesSin(4)], (x) => 5 * Math.cos(4 * x)), fits(ode(1, 0, 16), [cosOf(4), sinOf(4)], (x) => 5 * Math.cos(4 * x)), fits(ode(1, 0, 16), [timesCos(4)], (x) => 5 * Math.cos(4 * x))]);
 mc('finds {m:A} and {m:B} from the complementary function alone', [null, null, null]);
 mc('Which do you differentiate', [null, null, null]);
@@ -393,7 +392,7 @@ mc('For {m:y=A e^(-x)+B e^(-2x)+3e^x}', (() => {
   const slope = derivative((x) => constantA * exp(-x) + constantB * exp(-2 * x) + 3 * exp(x), 0);
   return [close(slope, -constantA - 2 * constantB + 3), close(slope, -constantA - 2 * constantB), close(slope, constantA + 2 * constantB + 3)];
 })());
-mc('{m:y=x} is a particular integral of {m:frac(d^2y, dx^2)+2 frac(dy, dx)+y=f(x)}', [solves(ode(1, 2, 1), times, (x) => x + 2), solves(ode(1, 2, 1), times, (x) => x), solves(ode(1, 2, 1), times, () => 2)]);
+mc('{m:y=2x} is a particular integral of {m:frac(d^2y, dx^2)+3 frac(dy, dx)+y=f(x)}', [solves(ode(1, 3, 1), (x) => 2 * x, (x) => 2 * x + 6), solves(ode(1, 3, 1), (x) => 2 * x, (x) => 2 * x), solves(ode(1, 3, 1), (x) => 2 * x, () => 6)]);
 mc('Why can {m:y=e^(2x)} not be a particular integral', [Math.abs(lhs(ode(1, 0, -4), expOf(2), 0.3)) < 1e-5 && rootsOf(ode(1, 0, -4)).roots.includes(2), null, null]);
 mc('Ana says', [Math.abs(lhs(ode(1, 3, 2), expOf(-1), 0.3)) < 1e-5 && close(fitted(ode(1, 3, 2), [timesExp(-1)], expFunction(6, -1)).numbers[0], 6), null, null]);
 mc('Ben says', (() => {
@@ -403,10 +402,10 @@ mc('Ben says', (() => {
   return [sineAlone && close(found[0], -0.5) && close(found[1], 0.5), null, null];
 })());
 mc('Cleo says', (() => {
-  const eq = ode(1, 3, 2);
-  const particular = fitted(eq, [one], () => 6).fn;
-  const [constantA, constantB] = wholeSolution(eq, particular, () => 6, 4, 0).constants;
-  return [close(constantA, 2) && close(constantB, -1), null, null];
+  const eq = ode(1, 6, 5);
+  const particular = fitted(eq, [one], () => 10).fn;
+  const [constantA, constantB] = wholeSolution(eq, particular, () => 10, 6, 0).constants;
+  return [close(constantA, 5) && close(constantB, -1), null, null];
 })());
 mc('Dan says', [rootsOf(ode(1, -4, 4)).kind === 'repeated' && close(fitted(ode(1, -4, 4), [squareExp(2)], expFunction(6, 2)).numbers[0], 3), fits(ode(1, -4, 4), [expOf(2)], expFunction(6, 2)), null]);
 mc('Eve says', [close(fitted(ode(1, 1, -6), [one], () => 12).numbers[0], -2), fits(ode(1, 1, -6), [times], () => 12), null]);
@@ -543,7 +542,7 @@ test('typed answers are accepted in their other written forms', () => {
   assert.ok(matches('2x+2', findIn('Exam style', 'integral of the equation. Type it').keys, 'exact'));
   assert.ok(matches('2+2x', findIn('Exam style', 'integral of the equation. Type it').keys, 'exact'));
   assert.ok(!matches('2x+3', findIn('Exam style', 'integral of the equation. Type it').keys, 'exact'));
-  assert.ok(matches('-1', findIn('Exam style', 'The general solution is {m:y=A e^(2x)+B e^(5x)+2x+2}').keys, 'value'));
+  assert.ok(matches('-1', findIn('Exam style', 'Use your answers to (a) and (b)', 'find {m:A}').keys, 'value'));
   assert.ok(matches('4.5', ['9/2', '4.5'], 'value'));
 });
 
@@ -602,8 +601,15 @@ test('every exam-style show-that part is true', () => {
   // Q1(d): y = -e^(2x) + 2e^(5x) + 2x + 2 is the solution and is positive for x >= 0
   const solutionOne = wholeSolution(ode(1, -7, 10), (x) => 2 * x + 2, (x) => 20 * x + 6, 3, 10).fn;
   for (const x of [0, 0.5, 1, 2, 5]) { assert.ok(close(solutionOne(x), -exp(2 * x) + 2 * exp(5 * x) + 2 * x + 2, 1e-9)); assert.ok(solutionOne(x) > 0); }
-  // Q2(d): y = 5x e^(4x) satisfies the equation
+  // Q2(d): y'' = 68 at x = 0, from the equation and from the solution; and y = 5x e^(4x) satisfies the equation
+  const solutionTwo = wholeSolution(ode(1, -6, 8), (x) => 5 * x * exp(4 * x), expFunction(10, 4), 1, 11).fn;
+  assert.equal(6 * 11 - 8 * 1 + 10, 68);
+  assert.ok(close(secondDerivative(solutionTwo, 0), 68, 1e-5));
   assert.ok(solves(ode(1, -6, 8), (x) => 5 * x * exp(4 * x), expFunction(10, 4)));
+  // Q3(a): the trial gives (2P + 10Q) cos 2x + (2Q - 10P) sin 2x
+  for (const [P, Q] of [[1, 0], [0, 1], [2, -3]]) {
+    for (const x of POINTS) assert.ok(close(lhs(ode(1, 5, 6), (t) => P * Math.cos(2 * t) + Q * Math.sin(2 * t), x), (2 * P + 10 * Q) * Math.cos(2 * x) + (2 * Q - 10 * P) * Math.sin(2 * x), 1e-6));
+  }
   // Q3(d): the solution tends to -5 cos 2x + sin 2x, of amplitude sqrt(26)
   const solutionThree = wholeSolution(ode(1, 5, 6), (x) => -5 * Math.cos(2 * x) + Math.sin(2 * x), sinFunction(52, 2), 0, -3).fn;
   const wave = (x) => -5 * Math.cos(2 * x) + Math.sin(2 * x);
@@ -646,7 +652,7 @@ test('every whole solution in a worked example meets its starting values and sat
 
 test('the page has the planned shape: questions, check sets, help and mark schemes', () => {
   assert.equal(choices.length, 24, 'multiple-choice questions');
-  assert.equal(written.length, 8, 'written show-that questions');
+  assert.equal(written.length, 9, 'written show-that questions');
   assert.equal(CHECKS.length, typed.length, 'every typed question is in the table');
   assert.ok(typed.length >= 50, 'typed questions');
   for (const question of QUESTIONS) {
@@ -679,7 +685,7 @@ test('the exam-style questions have four ten-mark questions, each part with a ma
     const scheme = /<ul class="markscheme">([\s\S]*?)<\/ul>/.exec(part.block)[1];
     assert.equal((scheme.match(/<li><b>(?:M|A|B)1<\/b>/g) ?? []).length, part.marks, `${readableText(part).slice(0, 60)}: one mark-scheme line per mark`);
   }
-  assert.equal(QUESTIONS.filter((question) => question.type === 'show' && question.heading === 'Exam style').length, 4);
+  assert.equal(QUESTIONS.filter((question) => question.type === 'show' && question.heading === 'Exam style').length, 5);
 });
 
 test('the page wording follows the house style', () => {

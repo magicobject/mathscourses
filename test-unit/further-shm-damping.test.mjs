@@ -341,10 +341,10 @@ const startRun = (eq, x0, v0, tEnd = 8, forcing = noForce) => simulate(eq, { x0,
 
 // warm-up and recap
 const WARM = 'Warm-up';
-number('Find {m:q}. Type only the number', () => imaginaryPartMeasured(ode(1, 6, 25)), { 8: () => 2 * imaginaryPartMeasured(ode(1, 6, 25)) }, WARM);
+number('The roots of {m:m^2+6m+25=0}', () => imaginaryPartMeasured(ode(1, 6, 25)), { 8: () => 2 * imaginaryPartMeasured(ode(1, 6, 25)) }, WARM);
 number('{m:x=sin 4t}, and', () => -secondDerivative((t) => Math.sin(4 * t), 0.37) / Math.sin(4 * 0.37), { 4: () => 4 }, WARM);
-number('has a particular integral {m:y=k}', () => fitTrial(ode(1, 0, 4), [() => 1], () => 8).numbers[0], { 8: () => 8 }, WARM);
-number('{m:y=A cos k x+B sin k x}', () => 2 * PI / periodOf(ode(1, 0, 9)), { 9: () => 9 }, WARM);
+number('has a particular integral that is a constant', () => fitTrial(ode(1, 0, 4), [() => 1], () => 8).numbers[0], { 8: () => 8 }, WARM);
+number('{m:y=A cos q x+B sin q x}', () => 2 * PI / periodOf(ode(1, 0, 9)), { 9: () => 9 }, WARM);
 number('has a repeated root', () => { const eq = ode(1, 10, 25); assert.equal(rootsOf(eq).kind, 'repeated'); basisOf(eq); return rootsOf(eq).roots[0]; }, { 5: () => 5 }, WARM);
 // lesson 1
 const SHM = 'Check your knowledge: simple';
@@ -364,14 +364,14 @@ formula('with {m:x=2} and {m:frac(dx, dt)=10}', (fn) => agreesWith(startRun(ode(
 const DAMP = 'Check your knowledge: the three cases of damping';
 number('Find the discriminant', () => discriminantOf(ode(1, 4, 13)), { '-48': () => 4 - 4 * 13, 3: () => 16 - 13 }, DAMP);
 number('nearer to zero', () => -decayRate(startRun(ode(1, 8, 12), 1, 0, 10), 6, 8), { '-6': () => -6, 2: () => 2 }, DAMP);
-number('gives critical damping for', () => criticalConstant(1, 36), { 6: () => Math.sqrt(36), 144: () => 4 * 36 }, DAMP);
+number('gives critical damping for', () => criticalConstant(1, 121), { 11: () => Math.sqrt(121), 484: () => 4 * 121 }, DAMP);
 number('A mass of 2 kg is on a spring of stiffness 50', () => criticalConstant(2, 50), { 10: () => Math.sqrt(2 * 50), 400: () => 4 * 2 * 50 }, DAMP);
 number('+34x=0}', () => imaginaryPartMeasured(ode(1, 6, 34)), { 10: () => 2 * imaginaryPartMeasured(ode(1, 6, 34)) }, DAMP);
 number('Type it as a fraction', () => { const eq = ode(4, 12, 9); assert.equal(rootsOf(eq).kind, 'repeated'); basisOf(eq); return rootsOf(eq).roots[0]; }, { '3/2': () => 3 / 2, '-3': () => -12 / 4 }, DAMP);
 // lesson 3
 const LIGHT = 'Check your knowledge: light';
 number('Find the pseudo-period', () => periodFromZeros(ode(1, 4, 20)), { 1.405: () => 2 * PI / Math.sqrt(20) }, LIGHT);
-number('Find {m:p}. Type only', () => decayMeasured(ode(1, 6, 25)), { 6: () => 6 }, LIGHT);
+number('Find {m:p}. Type only', () => decayMeasured(ode(1, 10, 61)), { 10: () => 10 }, LIGHT);
 number('ratio of one maximum', () => peakRatio(ode(1, 4, 13)).ratio, { 0.135: () => exp(-2), 0.123: () => exp(-2 * PI / 3) }, LIGHT);
 number('with {m:x=3} and {m:frac(dx, dt)=1}', () => constantBFromRun(startRun(ode(1, 2, 5), 3, 1), 1, 2, 3, 0.4), { '1/2': () => 1 / 2, '-1': () => -1 }, LIGHT);
 number('fall to half', () => Math.log(2) / peakRatio(ode(4, 4, 17)).decay, { 0.693: () => Math.log(2), 0.173: () => Math.log(2) / 4 }, LIGHT);
@@ -389,15 +389,15 @@ number('Find {m:A}. Type it as a fraction', () => coefficientA(-9), { '16/5': ()
 number('Find the time when {m:x=0}', () => zeroTimes(startRun(ode(1, 10, 25), 3, -30, 3))[0], { 5: () => 15 / 3, '-0.2': () => -0.2 }, CRIT);
 number('How many times does {m:x} equal 0', () => zeroTimes(startRun(ode(1, 3, 2), 1, 1, 30)).length, { 1: () => 1 }, CRIT);
 number('greatest value of {m:x}', () => maxDisplacement(startRun(ode(1, 6, 9), 0, 15, 10)), { 5: () => 15 / 3, 0.747: () => 15 * exp(-3) }, CRIT);
-number('close to {m:C e^(-k t)}', () => decayRate(startRun(ode(1, 11, 18), 1, 0, 10), 6, 8), { 9: () => 9 }, CRIT);
-formula('Find {m:x}. Type it like', (fn) => agreesWith(startRun(ode(1, 6, 9), 0, 2, 6), fn), { '2e^(-3t)': (t) => 2 * exp(-3 * t), '2te^(3t)': (t) => 2 * t * exp(3 * t) }, CRIT);
+number('close to {m:C e^(-r t)}', () => decayRate(startRun(ode(1, 11, 18), 1, 0, 10), 6, 8), { 9: () => 9 }, CRIT);
+formula('Find {m:x}. Type it like', (fn) => agreesWith(startRun(ode(1, 8, 16), 0, 2, 6), fn), { '2e^(-4t)': (t) => 2 * exp(-4 * t), '2te^(4t)': (t) => 2 * t * exp(4 * t) }, CRIT);
 // lesson 5
 const FORCED = 'Check your knowledge: forced';
 const steadyThree = () => steadyState(ode(1, 3, 7), cosForce(45, 2), 2);
 number('+7x=45cos 2t} has the particular', () => steadyThree().P, { 15: () => 45 / (7 - 4), '-5': () => -5 }, FORCED);
 number('+3x=5cos t}', () => steadyState(ode(1, 1, 3), cosForce(5, 1), 1).P, { '5/2': () => 5 / (3 - 1), 1: () => 1 }, FORCED);
 formula('+2x=10cos t}', (fn) => solves(ode(1, 2, 2), fn, cosForce(10, 1)), { '4cos(t)+2sin(t)': (t) => 4 * Math.cos(t) + 2 * Math.sin(t), '10cos(t)': (t) => 10 * Math.cos(t) }, FORCED);
-number('x=k t sin 4t', () => fitTrial(ode(1, 0, 16), [(t) => t * Math.sin(4 * t)], cosForce(20, 4)).numbers[0], { 5: () => 20 / 4, '5/4': () => 20 / 16 }, FORCED);
+number('x=Q t sin 4t', () => fitTrial(ode(1, 0, 16), [(t) => t * Math.sin(4 * t)], cosForce(20, 4)).numbers[0], { 5: () => 20 / 4, '5/4': () => 20 / 16 }, FORCED);
 number('amplitude of the steady state', () => { const { P, Q } = steadyThree(); return Math.hypot(P, Q); }, { 9: () => 3 + 6 }, FORCED);
 formula('+2x=10 sin t}', (fn) => solves(ode(1, 3, 2), fn, (t) => 10 * Math.sin(t)), { '3cos(t)+sin(t)': (t) => 3 * Math.cos(t) + Math.sin(t), '10sin(t)': (t) => 10 * Math.sin(t) }, FORCED);
 number('Given that {m:x=5}', () => {
@@ -429,30 +429,30 @@ number('x=2cos 9t}', () => -secondDerivative((t) => 2 * Math.cos(9 * t), 0.21) /
 const MIXED = 'Check your knowledge: mixed';
 number('has a repeated root', () => { const eq = ode(3, 12, 12); assert.equal(rootsOf(eq).kind, 'repeated'); basisOf(eq); return rootsOf(eq).roots[0]; }, { '-4': () => -12 / 3, 2: () => 2 }, MIXED);
 number('+37x=0}', () => imaginaryPartMeasured(ode(1, 2, 37)), { 12: () => 2 * imaginaryPartMeasured(ode(1, 2, 37)) }, MIXED);
-number('Find {m:Q}', () => steadyState(ode(1, 3, 5), cosForce(25, 1), 1).Q, { 4: () => 4, 0: () => 0 }, MIXED);
+number('x=P cos t+Q sin t}. Find {m:Q}', () => steadyState(ode(1, 3, 5), cosForce(25, 1), 1).Q, { 4: () => 4, 0: () => 0 }, MIXED);
 number('greatest displacement', () => maxima(startRun(ode(1, 0, 9), 8, 45, 6))[0].time, { 1.081: () => Math.atan2(15, 8), 0.163: () => Math.atan2(8, 15) / 3 }, MIXED);
 number('Find the time when {m:x=0}', () => zeroTimes(startRun(ode(1, 4, 4), 1, -6, 3))[0], { 4: () => 4, '-0.25': () => -0.25 }, MIXED);
 number('Find {m:x} when {m:t=1}', () => displacementAt(startRun(ode(1, 6, 5), 0, 4, 3), 1), { '-0.361': () => exp(-5) - exp(-1), 0.368: () => exp(-1) }, MIXED);
-number('x=k t sin 5t}', () => fitTrial(ode(1, 0, 25), [(t) => t * Math.sin(5 * t)], cosForce(10, 5)).numbers[0], { 0.4: () => 10 / 25 }, MIXED);
+number('x=Q t sin 5t}', () => fitTrial(ode(1, 0, 25), [(t) => t * Math.sin(5 * t)], cosForce(10, 5)).numbers[0], { 0.4: () => 10 / 25 }, MIXED);
 // exam style
 const EXAM = 'Exam style';
 number('Find the period of the motion', () => periodOf(ode(1, 0, 16)), { 25.133: () => 2 * PI * 4, 0.393: () => 2 * PI / 16 }, EXAM);
 number('x=A cos 4t+B sin 4t', () => (displacementAt(startRun(ode(1, 0, 16), 5, 48, 4), 0.2) - 5 * Math.cos(0.8)) / Math.sin(0.8), { 48: () => 48, 192: () => 48 * 4 }, EXAM);
 number('greatest speed of the particle', () => maxSpeed(startRun(ode(1, 0, 16), 5, 48, 8)), { 13: () => Math.hypot(5, 12), 48: () => 48 }, EXAM);
-number('Find the value of {m:c} for critical damping', () => criticalConstant(2, 18), { 6: () => Math.sqrt(36), 144: () => 4 * 2 * 18 }, EXAM);
+number('Find the value of {m:b} for critical damping', () => criticalConstant(2, 18), { 6: () => Math.sqrt(36), 144: () => 4 * 2 * 18 }, EXAM);
 roots('Find the roots of the auxiliary equation', () => { const eq = ode(2, 15, 18); const found = rootsOf(eq); assert.equal(found.kind, 'real'); basisOf(eq); return found.roots; }, { '1.5, 6': [1.5, 6] }, EXAM);
-number('close to {m:C e^(-k t)}', () => decayRate(startRun(ode(2, 15, 18), 1, 0, 10), 6, 8), { 6: () => 6 }, EXAM);
+number('close to {m:C e^(-r t)}', () => decayRate(startRun(ode(2, 15, 18), 1, 0, 10), 6, 8), { 6: () => 6 }, EXAM);
 number('{m:-p plusminus q i} with {m:q>0}', () => imaginaryPartMeasured(ode(1, 4, 68)), { 16: () => 2 * imaginaryPartMeasured(ode(1, 4, 68)) }, EXAM);
 number('ratio of one maximum', () => peakRatio(ode(1, 4, 68)).ratio, { 0.135: () => exp(-2), 0.456: () => exp(-PI / 4) }, EXAM);
-number('x=e^(-2t)(A cos 8t+B sin 8t)', () => constantBFromRun(startRun(ode(1, 4, 68), 4, 8), 2, 8, 4, 0.1), { 1: () => 1 }, EXAM);
-number('A particular integral has the form', () => steadyState(ode(1, 6, 13), cosForce(75, 2), 2).P, { '25/3': () => 75 / (13 - 4), 4: () => 4 }, EXAM);
-number('Find {m:Q}', () => steadyState(ode(1, 6, 13), cosForce(75, 2), 2).Q, { 0: () => 0, 3: () => 3 }, EXAM);
+number('x=e^(-p t)(A cos q t+B sin q t)}, with your values', () => constantBFromRun(startRun(ode(1, 4, 68), 4, 8), 2, 8, 4, 0.1), { 1: () => 1 }, EXAM);
+number('A particular integral has the form', () => steadyState(ode(1, 6, 13), cosForce(150, 2), 2).P, { '50/3': () => 150 / (13 - 4), 8: () => 8 }, EXAM);
+number('Find {m:Q}', () => steadyState(ode(1, 6, 13), cosForce(150, 2), 2).Q, { 0: () => 0, 6: () => 6 }, EXAM);
 number('find {m:B}', () => {
   const eq = ode(1, 6, 13);
-  const forcing = cosForce(75, 2);
+  const forcing = cosForce(150, 2);
   const { P, Q } = steadyState(eq, forcing, 2);
-  return constantBFromRun(startRun(eq, 3, 4, 6, forcing), 3, 2, 3 - P, 0.3, (t) => P * Math.cos(2 * t) + Q * Math.sin(2 * t));
-}, { 2: () => 2, '5/2': () => 5 / 2 }, EXAM);
+  return constantBFromRun(startRun(eq, 8, 0, 6, forcing), 3, 2, 8 - P, 0.3, (t) => P * Math.cos(2 * t) + Q * Math.sin(2 * t));
+}, { 3: () => (3 * 2) / 2, 4: () => (3 * 8 - 16) / 2 }, EXAM);
 
 // ---- multiple choice: the claims each option makes, in the order the page lists them (the correct option first). null = a claim in words only ----
 const MC_CHECKS = [];
@@ -465,18 +465,18 @@ mc('Which equation describes SHM with a period of 2 seconds', [
   close(periodOf(ode(1, 0, PI * PI)), 2, 1e-4), close(periodOf(ode(1, 0, 4 * PI * PI)), 2, 1e-4), close(periodOf(ode(1, 0, PI)), 2, 1e-4),
 ]);
 mc('Why is {m:frac(d^2x, dt^2)=4x} not simple harmonic motion', [(() => { const run = startRun(ode(1, 0, -4), 1, 0, 6); return rootsOf(ode(1, 0, -4)).kind === 'real' && maxDisplacement(run) > 100; })(), null, null]);
-mc('What kind of damping does {m:frac(d^2x, dt^2)+10', [classify(ode(1, 10, 25)) === 'critical' && neverCrossesFromRest(ode(1, 10, 25)), classify(ode(1, 10, 25)) === 'light', classify(ode(1, 10, 25)) === 'heavy']);
+mc('What kind of damping does {m:frac(d^2x, dt^2)+18', [classify(ode(1, 18, 81)) === 'critical' && neverCrossesFromRest(ode(1, 18, 81)), classify(ode(1, 18, 81)) === 'light', classify(ode(1, 18, 81)) === 'heavy']);
 mc('What does the auxiliary equation of its equation of motion have', (() => {
   const figureEquation = ode(1, 0.6, 4.09);
   assert.ok(solves(figureEquation, questionMotion, noForce, [0.2, 1.3, 3.1, 6.4]), 'the question figure is a solution of x\'\' + 0.6x\' + 4.09x = 0');
   return [classify(figureEquation) === 'light' && oscillates(figureEquation), classify(figureEquation) === 'heavy', classify(figureEquation) === 'critical'];
 })());
 mc('For which values of {m:b} does it oscillate', [
-  [1, 3, 5.5].every((b) => oscillates(ode(1, b, 9))), [6.5, 8, 20].some((b) => oscillates(ode(1, b, 9))), oscillates(ode(1, 6, 9)),
+  [1, 8, 15].every((b) => oscillates(ode(2, b, 32))), [17, 20, 40].some((b) => oscillates(ode(2, b, 32))), oscillates(ode(2, 16, 32)),
 ]);
-mc('how does the time between successive maxima change', [periodOf(ode(1, 2, 10)) > periodOf(ode(1, 0, 10)), close(periodOf(ode(1, 2, 10)), periodOf(ode(1, 0, 10)), 1e-3), periodOf(ode(1, 2, 10)) < periodOf(ode(1, 0, 10))]);
-mc('Which is the general solution of {m:frac(d^2x, dt^2)+6 frac(dx, dt)+13x=0}', [
-  solves(ode(1, 6, 13), (t) => exp(-3 * t) * (Math.cos(2 * t) + Math.sin(2 * t))), solves(ode(1, 6, 13), (t) => exp(-3 * t) * (Math.cos(3 * t) + Math.sin(3 * t))), solves(ode(1, 6, 13), (t) => exp(3 * t) * (Math.cos(2 * t) + Math.sin(2 * t))),
+mc('how does the time between successive maxima change', [periodOf(ode(1, 4, 29)) > periodOf(ode(1, 0, 29)), close(periodOf(ode(1, 4, 29)), periodOf(ode(1, 0, 29)), 1e-3), periodOf(ode(1, 4, 29)) < periodOf(ode(1, 0, 29))]);
+mc('Which is the general solution of {m:frac(d^2x, dt^2)+10 frac(dx, dt)+26x=0}', [
+  solves(ode(1, 10, 26), (t) => exp(-5 * t) * (Math.cos(t) + Math.sin(t))), solves(ode(1, 10, 26), (t) => exp(-5 * t) * (Math.cos(5 * t) + Math.sin(5 * t))), solves(ode(1, 10, 26), (t) => exp(5 * t) * (Math.cos(t) + Math.sin(t))),
 ]);
 mc('must return to equilibrium as quickly as possible', (() => {
   const light = ode(1, 2, 4); const critical = ode(1, 4, 4); const heavy = ode(1, 5, 4);
@@ -489,9 +489,9 @@ mc('How many times can the door pass through its closed position', (() => {
   return [counts.every((count) => count <= 1) && counts.some((count) => count === 1), counts.every((count) => count === 0), counts.some((count) => count >= 2)];
 })());
 mc('After a long time, which part of the solution is the motion close to', (() => {
-  const eq = ode(1, 2, 7);
-  const run = startRun(eq, 10, -3, 30, cosForce(25, 2));
-  const steady = (t) => 3 * Math.cos(2 * t) + 4 * Math.sin(2 * t);
+  const eq = ode(1, 2, 10);
+  const run = startRun(eq, 10, -3, 30, cosForce(37, 3));
+  const steady = (t) => Math.cos(3 * t) + 6 * Math.sin(3 * t);
   const transient = displacementAt(run, 30) - steady(30);
   return [close(displacementAt(run, 30), steady(30), 1e-6) && Math.abs(transient) < 1e-9, Math.abs(steady(30)) < 0.01, close(Math.abs(transient), Math.abs(steady(30)), 0.1)];
 })());
@@ -502,9 +502,9 @@ mc('Which of these has an amplitude that grows without limit', (() => {
 mc('Which is the equation', [
   solves(ode(1, 4, 5), (t) => exp(-2 * t) * Math.cos(t)), solves(ode(1, 2, 5), (t) => exp(-2 * t) * Math.cos(t)), solves(ode(1, 4, 3), (t) => exp(-2 * t) * Math.cos(t)),
 ]);
-mc('Ana says', [close(periodOf(ode(1, 0, 25)), 2 * PI / 5, 1e-4) && !close(periodOf(ode(1, 0, 25)), 10 * PI, 1e-2), null, null]);
+mc('Ana says', [close(periodOf(ode(1, 0, 144)), PI / 6, 1e-4) && !close(periodOf(ode(1, 0, 144)), 24 * PI, 1e-2), null, null]);
 mc('Ben says', [classify(ode(1, 4, 5)) === 'light' && discriminantOf(ode(1, 4, 5)) === -4 && oscillates(ode(1, 4, 5)), null, null]);
-mc('Cleo says', [close(periodFromZeros(ode(1, 4, 13)), 2 * PI / 3, 1e-4) && !close(periodFromZeros(ode(1, 4, 13)), 2 * PI / Math.sqrt(13), 1e-2), null, null]);
+mc('Cleo says', [close(periodFromZeros(ode(1, 8, 52)), PI / 3, 1e-4) && !close(periodFromZeros(ode(1, 8, 52)), 2 * PI / Math.sqrt(52), 1e-2), null, null]);
 mc('Dan says', [fits(ode(1, 0, 9), [(t) => t * Math.sin(3 * t)], cosForce(6, 3)) && close(fitTrial(ode(1, 0, 9), [(t) => t * Math.sin(3 * t)], cosForce(6, 3)).numbers[0], 1) && !fits(ode(1, 0, 9), [(t) => Math.cos(3 * t), (t) => Math.sin(3 * t)], cosForce(6, 3)), null, null]);
 mc('Eve says', (() => {
   const critical = ode(2, 8, 8); const heavy = ode(2, 20, 8);
@@ -599,7 +599,7 @@ test('typed answers are accepted in their other written forms, by the real answe
   for (const written of ['e^(-4t)(cos(3t)+2sin(3t))', 'e^(-4t)(2sin(3t)+cos(3t))', 'e^(-4t) (cos(3t) + 2sin(3t))', 'e^(-4t)cos(3t)+2e^(-4t)sin(3t)']) assert.ok(matches(written, lightKeys, 'exact'), `${written} is accepted`);
   assert.ok(!matches('e^(-4t)(cos(3t)+3sin(3t))', lightKeys, 'exact'));
   const criticalKeys = findIn('Check your knowledge: critical', 'Find {m:x}. Type it like').keys;
-  for (const written of ['2te^(-3t)', 'te^(-3t)*2', '2t*e^(-3t)']) assert.ok(matches(written, criticalKeys, 'exact'), `${written} is accepted`);
+  for (const written of ['2te^(-4t)', 'te^(-4t)*2', '2t*e^(-4t)']) assert.ok(matches(written, criticalKeys, 'exact'), `${written} is accepted`);
   const shmKeys = findIn('Check your knowledge: simple', 'Find {m:x}. Type it like').keys;
   for (const written of ['2cos(2t)+5sin(2t)', '5sin(2t)+2cos(2t)']) assert.ok(matches(written, shmKeys, 'exact'), `${written} is accepted`);
   const forcedKeys = findIn('Check your knowledge: forced', 'Find a particular integral of {m:frac(d^2x, dt^2)+3 frac(dx, dt)+2x=10 sin t}').keys;
@@ -651,7 +651,7 @@ test('the worked examples about simple harmonic motion are true', () => {
   assert.equal(roundTo3(periodOf(ode(0.5, 0, 18))), 1.047);
   assert.equal(roundTo3(Math.atan2(4, 3)), 0.927);
   // faded example
-  assert.ok(agreesWith(startRun(ode(1, 0, 16), 3, 8, 6), (t) => 3 * Math.cos(4 * t) + 2 * Math.sin(4 * t)));
+  assert.ok(agreesWith(startRun(ode(1, 0, 100), 3, 20, 6), (t) => 3 * Math.cos(10 * t) + 2 * Math.sin(10 * t)));
   // the speed at displacement identity, for several starting conditions
   for (const [omega, x0, v0] of [[3, 3, 12], [2, 1, 5], [5, -2, 3]]) {
     const test = startRun(ode(1, 0, omega * omega), x0, v0, 4);
@@ -668,8 +668,8 @@ test('the worked examples about damping are true', () => {
   assert.ok(close(decayRate(startRun(heavyEq, 1, 0, 14), 10, 12), 2, 1e-4));
   assert.ok(close(criticalConstant(2, 8), 8, 1e-3));
   assert.equal(classify(ode(2, 5, 8)), 'light');
-  for (const c of [3, 7.9]) assert.ok(oscillates(ode(2, c, 8)));
-  for (const c of [8.2, 12]) assert.ok(neverCrossesFromRest(ode(2, c, 8)));
+  for (const b of [3, 7.9]) assert.ok(oscillates(ode(2, b, 8)));
+  for (const b of [8.2, 12]) assert.ok(neverCrossesFromRest(ode(2, b, 8)));
   // 0.5x'' + 6x' + 18x = 0 is critical with root -6
   assert.equal(classify(ode(0.5, 6, 18)), 'critical');
   assert.equal(rootsOf(ode(0.5, 6, 18)).roots[0], -6);
@@ -679,7 +679,7 @@ test('the worked examples about damping are true', () => {
     const realParts = found.kind === 'real' ? found.roots : found.kind === 'repeated' ? found.roots : [found.realPart];
     assert.ok(realParts.every((part) => part < 0));
   }
-  // faded example: critical at c = 10 for x'' + c x' + 25x = 0
+  // faded example: critical at b = 10 for x'' + b x' + 25x = 0
   assert.ok(close(criticalConstant(1, 25), 10, 1e-3));
 });
 
@@ -831,12 +831,12 @@ test('the worked examples in "flip it" and the exam parts that say "show that" a
   assert.ok(agreesWith(light, (t) => exp(-2 * t) * (4 * Math.cos(8 * t) + 2 * Math.sin(8 * t))));
   const zeros = zeroTimes(light);
   for (let i = 1; i < 6; i += 1) assert.ok(close(zeros[i] - zeros[i - 1], PI / 8, 1e-4));
-  // Q4(d): for large t the motion is a wave of amplitude 5 and period pi
-  const driven = startRun(ode(1, 6, 13), 3, 4, 40, cosForce(75, 2));
-  const wave = (t) => 3 * Math.cos(2 * t) + 4 * Math.sin(2 * t);
+  // Q4(d): for large t the motion is a wave of amplitude 10 and period pi
+  const driven = startRun(ode(1, 6, 13), 8, 0, 40, cosForce(150, 2));
+  const wave = (t) => 6 * Math.cos(2 * t) + 8 * Math.sin(2 * t);
   assert.ok(close(displacementAt(driven, 30), wave(30), 1e-6));
-  assert.ok(close(maxDisplacement({ ...driven, positions: driven.positions.slice(30000) }), 5, 1e-4));
-  assert.ok(agreesWith(startRun(ode(1, 6, 13), 3, 4, 6, cosForce(75, 2)), (t) => exp(-3 * t) * (0 * Math.cos(2 * t) - 2 * Math.sin(2 * t)) + wave(t)));
+  assert.ok(close(maxDisplacement({ ...driven, positions: driven.positions.slice(30000) }), 10, 1e-4));
+  assert.ok(agreesWith(startRun(ode(1, 6, 13), 8, 0, 6, cosForce(150, 2)), (t) => exp(-3 * t) * (2 * Math.cos(2 * t) - 5 * Math.sin(2 * t)) + wave(t)));
 });
 
 test('the figures are drawn from curves that satisfy their equations, with the dots where the page says', () => {
@@ -881,7 +881,7 @@ test('the figures are drawn from curves that satisfy their equations, with the d
   const secondPaths = drawnFrom(second, pixels(-0.5, 6, -0.5, 1.5), [lightFromRest, criticalFromRest, heavyFromRest], 3);
   assert.deepEqual(secondPaths.map((path) => path.className).sort(), ['curve', 'curve-b', 'curve-c']);
   assert.equal(dots(second).length, 1);
-  for (const stated of ['solid curve, for c equal to 2', 'dashed curve, for c equal to 4', 'dotted curve, for c equal to 5', 'without ever crossing it']) assert.ok(descOf(second).includes(stated), stated);
+  for (const stated of ['solid curve, for b equal to 2', 'dashed curve, for b equal to 4', 'dotted curve, for b equal to 5', 'without ever crossing it']) assert.ok(descOf(second).includes(stated), stated);
 
   const third = FIGURES['shm-damping-light-envelope']();
   const thirdPaths = drawnFrom(third, pixels(-0.5, 5, -2.5, 2.5), [lightMotion, lightEnvelope, (t) => -lightEnvelope(t)], 3);
