@@ -840,12 +840,12 @@ test('the maths shorthand follows the rules', () => {
   assert.ok(!/(data-why|data-if)="[^"]*>/.test(SOURCE), 'no ">" inside an attribute');
 });
 
-test('the page builds on the three topics in its row and nothing else, and the topic row is in place', () => {
+test('the page builds on the four topics in its row and nothing else, and the topic row is in place', () => {
   const firstKeyBox = /<div class="key">([\s\S]*?)<\/div>/.exec(SOURCE)[1];
-  assert.deepEqual([...firstKeyBox.matchAll(/href="([^"]*)"/g)].map((found) => found[1]), ['matrix-inverses.html', 'invariant-points-lines.html', 'three-planes.html']);
+  assert.deepEqual([...firstKeyBox.matchAll(/href="([^"]*)"/g)].map((found) => found[1]), ['matrix-inverses.html', 'invariant-points-lines.html', 'three-planes.html', '../a-level/polynomials.html']);
   assert.match(SOURCE, /^<main class="book strand-fp-matrices" data-calc="scientific" data-book-page="topic" data-topic="eigenvalues-eigenvectors">/);
   const topics = readFileSync(join(ROOT, 'src', 'book', 'further', 'topics.mjs'), 'utf8');
-  assert.match(topics, /t\('eigenvalues-eigenvectors', 'Eigenvalues and eigenvectors', 'matrices', 3, \['matrix-inverses', 'invariant-points-lines', 'three-planes'\]/);
+  assert.match(topics, /t\('eigenvalues-eigenvectors', 'Eigenvalues and eigenvectors', 'matrices', 3, \['matrix-inverses', 'invariant-points-lines', 'three-planes', 'al:polynomials'\]/);
   const extras = readFileSync(join(ROOT, 'src', 'book', 'further', 'topics', `${TOPIC}.mjs`), 'utf8');
   assert.ok(/^[\x00-\x7f]*$/.test(extras), 'the extras file is plain ASCII');
   assert.match(extras, /characteristic equation/);

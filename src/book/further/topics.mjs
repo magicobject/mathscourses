@@ -89,7 +89,7 @@ export const TOPICS = [
 
   // Part 3
   t('determinant-factorisation', 'Factorising determinants', 'matrices', 3, ['determinants'], 'Using row and column operations to take factors out of a determinant', ['aqa']),
-  t('eigenvalues-eigenvectors', 'Eigenvalues and eigenvectors', 'matrices', 3, ['matrix-inverses', 'invariant-points-lines', 'three-planes'], 'Finding the directions a matrix keeps on the same line through the origin, and the factor it scales them by', ['aqa', 'edexcel-fp2', 'mei-extra']),
+  t('eigenvalues-eigenvectors', 'Eigenvalues and eigenvectors', 'matrices', 3, ['matrix-inverses', 'invariant-points-lines', 'three-planes', 'al:polynomials'], 'Finding the directions a matrix keeps on the same line through the origin, and the factor it scales them by', ['aqa', 'edexcel-fp2', 'mei-extra']),
   t('diagonalisation', 'Diagonalisation', 'matrices', 3, ['eigenvalues-eigenvectors', 'induction'], 'Writing a matrix as U D U^-1, with its eigenvectors as the columns of U and its eigenvalues on the diagonal of D, and using that for high powers', ['aqa', 'edexcel-fp2', 'mei-extra']),
   t('rational-inequalities', 'Further inequalities', 'algebra', 3, ['al:inequalities', 'al:graphs-polynomials'], 'Solving cubic, quartic and rational inequalities, and reading the answer off a sketch', ['aqa', 'edexcel-fp1']),
   t('rational-graphs', 'Graphs of rational functions', 'algebra', 3, ['rational-inequalities', 'al:graph-transformations', 'al:algebraic-fractions'], 'Sketching a fraction of polynomials from its asymptotes and intercepts', ['aqa']),

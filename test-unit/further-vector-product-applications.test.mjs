@@ -687,6 +687,8 @@ test('the worked examples: every vector, volume and angle quoted is right', () =
   assert.ok(near(2 * (3 / 8) + Math.cos(toRadians(60)) ** 2, 1));
   // lesson 1: doubling a vector doubles the triple product
   assert.equal(tripleProduct([2, 4, -6], [-3, -2, 4], [1, 4, -2]), 28);
+  // prove it: (2a + 3b) . (c x a) = 3 a . (b x c)
+  for (const [a, b, c] of [[[1, 2, -3], [-3, -2, 4], [1, 4, -2]], [[2, 1, 0], [1, 3, 1], [0, 2, 4]]]) assert.equal(tripleProduct(plus(scaled(2, a), scaled(3, b)), c, a), 3 * tripleProduct(a, b, c));
   // prove it: adding b to a changes nothing, and the angles 45, 45, 90 and 135, 135, 90 are possible
   assert.equal(tripleProduct(plus([1, 2, -3], [-3, -2, 4]), [-3, -2, 4], [1, 4, -2]), 14);
   for (const angle of [45, 135]) assert.ok(near(2 * Math.cos(toRadians(angle)) ** 2, 1));
