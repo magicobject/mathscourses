@@ -294,37 +294,43 @@ number('{m:x=(A+B t)e^(2t)}, with', () => constantsFor([expOf(2), timesExp(2)], 
 // lesson 1
 const L1 = 'Check your knowledge: two equations become one';
 const FIVE_TWO = system(5, 2, 1, 4);
-number('x\'\'-p x\'+q x=0', () => -fitEquation(FIVE_TWO, 1, 0.3, 'x').Q, { 20: () => 5 * 4, 22: () => 5 * 4 + 2 * 1 }, L1);
+number('x\'\'-9x\'+h x=0', () => -fitEquation(FIVE_TWO, 1, 0.3, 'x').Q, { 20: () => 5 * 4, 22: () => 5 * 4 + 2 * 1 }, L1);
 const THREE_TWO_TWO_SIX = system(3, 2, 2, 6);
 number('Find the larger root of the auxiliary equation for', () => Math.max(...rootsFromSystem(THREE_TWO_TWO_SIX, 1, 0.3).roots), { '-2': () => Math.max(...rootsFromSystem(THREE_TWO_TWO_SIX, 1, 0.3).roots.map((root) => -root)) }, L1);
 const ONE_THREE_FOUR_TWO = system(1, 3, 4, 2);
 roots('Find the roots of the auxiliary equation for', () => rootsFromSystem(ONE_THREE_FOUR_TWO, 1, 0.3).roots, { '2, -5': [2, -5] }, L1);
 // the coefficient of e^(5t) in y when A = 3: start on that exponential's line and check the numerical solution stays on it
 const modeAmplitudeInY = (s, root, amplitudeInX) => { const ratio = (root - s.a) / s.b; assert.ok(reproduces(s, amplitudeInX, amplitudeInX * ratio, (t) => amplitudeInX * exp(root * t), (t) => amplitudeInX * ratio * exp(root * t)), 'the numerical solution stays on the exponential'); return amplitudeInX * ratio; };
-number('find the coefficient of {m:e^(5t)} in', () => modeAmplitudeInY(ONE_THREE_FOUR_TWO, 5, 3), { 5: () => 5 * 3 / 3, 12: () => 5 * 3 - 3 }, L1);
+const ONE_THREE_FIVE_THREE = system(1, 3, 5, 3);
+assert.deepEqual(quadraticRoots(4, -12), [-2, 6], 'the solution printed in the question');
+number('find the coefficient of {m:e^(6t)} in', () => modeAmplitudeInY(ONE_THREE_FIVE_THREE, 6, 3), { 6: () => 6 * 3 / 3, 15: () => 6 * 3 - 3 }, L1);
 // lesson 2
 const L2 = 'Check your knowledge: constants from the starting values';
 const CHAIN = system(0, 1, -2, 3);
+const FOUR_SIX = system(4, -1, 6, -1);
+const ONE_FOUR_TWO_THREE = system(1, 4, 2, 3);
 number('Find {m:B}. Type only the number', () => fitBasis((t) => xAt(CHAIN, 1, 3, t), [expOf(1), expOf(2)])[1], { '-1': () => constantsFor([expOf(1), expOf(2)], 1, 0)[1] }, L2);
-number('Find {m:x} when {m:t=1}', () => xAt(CHAIN, 1, 3, 1), { 14.778: () => 2 * exp(2) }, L2);
-number('Given {m:x=4} and {m:y=3} when {m:t=0}, find {m:B}', () => fitBasis((t) => xAt(ONE_THREE_FOUR_TWO, 4, 3, t), [expOf(5), expOf(-2)])[1], { '13/5': () => solveLinear([[1, 1], [4, -1]], [4, 3])[1] }, L2);
+number('Find {m:x} when {m:t=1}', () => { assert.ok(reproduces(FOUR_SIX, 2, 7, (t) => 3 * exp(t) - exp(2 * t)), 'the solution printed in the question'); return xAt(FOUR_SIX, 2, 7, 1); }, { 8.155: () => 3 * exp(1) }, L2);
+number('Given {m:x=7} and {m:y=1} when {m:t=0}, find {m:B}', () => fitBasis((t) => xAt(ONE_FOUR_TWO_THREE, 7, 1, t), [expOf(5), expOf(-1)])[1], { 12: () => solveLinear([[1, 1], [1, 0.5]], [7, 1])[1] }, L2);
 number('Find {m:frac(dx, dt)} when {m:t=0}', () => slopesAt(system(5, -2, 3, 1), 2, 7, 0).dx, { 13: () => slopesAt(system(5, -2, 3, 1), 2, 7, 0).dy, 24: () => 5 * 2 + 2 * 7 }, L2);
 const SIX_FIVE = system(0, 1, -6, 5);
 formula('Type {m:x} as a function of {m:t}', (t) => xAt(SIX_FIVE, 1, 4, t), { '3e^(2t)-2e^(3t)': (t) => 3 * exp(2 * t) - 2 * exp(3 * t) }, L2);
 // lesson 3
 const L3 = 'Check your knowledge: repeated roots and complex roots';
 const COMPLEX_CHECK = system(1, -4, 2, 5);
+const REAL_PART_CHECK = system(3, -2, 4, 7);
 number('Find {m:q}. Type only the number', () => rootsFromSystem(COMPLEX_CHECK, 1, 0.3).imaginaryPart, { 4: () => 2 * rootsFromSystem(COMPLEX_CHECK, 1, 0.3).imaginaryPart }, L3);
-number('Find the real part {m:p}', () => rootsFromSystem(COMPLEX_CHECK, 1, 0.3).realPart, { 6: () => 2 * rootsFromSystem(COMPLEX_CHECK, 1, 0.3).realPart }, L3);
+number('Find the real part {m:p}', () => rootsFromSystem(REAL_PART_CHECK, 1, 0.3).realPart, { 10: () => 2 * rootsFromSystem(REAL_PART_CHECK, 1, 0.3).realPart }, L3);
 const REPEATED_CHECK = system(3, 1, -1, 5);
 number('has a repeated root. Find it', () => { const found = rootsFromSystem(REPEATED_CHECK, 1, 0.3); assert.equal(found.kind, 'repeated'); return found.roots[0]; }, { '-4': () => -4 }, L3);
-number('Given {m:x=3} and {m:y=2} when {m:t=0}, find {m:B}', () => fitBasis((t) => xAt(REPEATED_CHECK, 3, 2, t), [expOf(4), timesExp(4)])[1], { 2: () => 2 }, L3);
+number('Given {m:x=3} and {m:y=2} when {m:t=0}, find {m:B}', () => fitBasis((t) => xAt(system(1, 1, -1, 3), 3, 2, t), [expOf(2), timesExp(2)])[1], { 2: () => 2 }, L3);
 // lesson 4
 const L4 = 'Check your knowledge: constant terms and equilibrium';
 const NINE = system(-2, 1, 1, -2, () => 9);
-number('Find the value of {m:x} at the equilibrium', () => stateAt(NINE, 12, 7, 40).x, { 3: () => stateAt(NINE, 12, 7, 40).y }, L4);
-number('gives {m:x\'\'+4x\'+3x=k}', () => fitEquation(NINE, 12, 7, 'x', [() => 1]).forcing[0], { 9: () => 9 }, L4);
-number('Given {m:x=12} and {m:y=7} when {m:t=0}, find {m:B}', () => fitBasis((t) => xAt(NINE, 12, 7, t) - stateAt(NINE, 12, 7, 40).x, [expOf(-1), expOf(-3)])[1], { '5/2': () => solveLinear([[1, 1], [1, -1]], [12, 7])[1] }, L4);
+const FIFTEEN = system(-2, 1, 1, -3, () => 15);
+number('Find the value of {m:x} at the equilibrium', () => stateAt(FIFTEEN, 1, 1, 40).x, { 3: () => stateAt(FIFTEEN, 1, 1, 40).y }, L4);
+number('gives {m:x\'\'+4x\'+3x=h}', () => fitEquation(NINE, 12, 7, 'x', [() => 1]).forcing[0], { 9: () => 9 }, L4);
+number('Given {m:x=11} and {m:y=4} when {m:t=0}, find {m:B}', () => fitBasis((t) => xAt(NINE, 11, 4, t) - stateAt(NINE, 11, 4, 40).x, [expOf(-1), expOf(-3)])[1], { '7/2': () => solveLinear([[1, 1], [1, -1]], [11, 4])[1] }, L4);
 number('Find {m:x} when {m:t=1}', () => xAt(NINE, 12, 7, 1), { 1.889: () => 5 * exp(-1) + exp(-3) }, L4);
 // lesson 5
 const L5 = 'Check your knowledge: long-term behaviour of a model';
@@ -333,42 +339,47 @@ const ONE_TWO_FOUR_THREE = system(1, 2, 4, 3);
 number('what does {m:frac(y, x)} tend to', () => { const { x, y } = stateAt(ONE_TWO_FOUR_THREE, 1, 1, 6); return y / x; }, { '-1': () => { const [smaller] = rootsFromSystem(ONE_TWO_FOUR_THREE, 1, 1).roots; return (smaller - 1) / 2; } }, L5);
 const TANKS_FIVE = system(-5, 2, 3, -6);
 number('At what time is {m:y} greatest', () => timeOfMaximum((t) => yAt(TANKS_FIVE, 5, 0, t), 0, 1), { 0.981: () => Math.log(8 / 3) }, L5);
-number('Find the time between successive peaks, to 2 decimal places', () => periodOf(system(-1, -5, 2, -3), 1, 0), { 3.14: () => 2 * Math.PI / 2 }, L5);
+number('Find the time between successive peaks, to 2 decimal places', () => periodOf(system(-2, -5, 5, -2), 1, 0), { 3.14: () => 2 * Math.PI / 2 }, L5);
 // flip it
 const FLIP = 'Check your knowledge: flip it';
 const FLIP_TARGET = system(0, 1, -15, 8);
-number('Find {m:q}. Type only the number', () => { const fit = fitEquation(FLIP_TARGET, 1, 0.3, 'x'); assert.ok(close(fit.P, 8) && close(fit.Q, -15), 'the system gives x\'\' = 8x\' - 15x'); return fit.P; }, { '-8': () => -8 }, FLIP);
-number('Find {m:p}. Type only the number', () => fitEquation(FLIP_TARGET, 1, 0.3, 'x').Q, { 15: () => 15 }, FLIP);
-number('Find {m:c}. Type only the number', () => { const c = (slopeAtZero((t) => -2 * exp(2 * t) + 2 * exp(5 * t)) - 3 * 0) / 3; assert.ok(reproduces(system(4, 1, c, 3), 3, 0, (t) => exp(2 * t) + 2 * exp(5 * t), (t) => -2 * exp(2 * t) + 2 * exp(5 * t)), 'the system with this c has the given solution'); return c; }, { '-4': () => -4 }, FLIP);
+number('Find {m:d}. Type only the number', () => { const fit = fitEquation(FLIP_TARGET, 1, 0.3, 'x'); assert.ok(close(fit.P, 8) && close(fit.Q, -15), 'the system gives x\'\' = 8x\' - 15x'); return fit.P; }, { '-8': () => -8 }, FLIP);
+number('{m:x\'\'+4x\'-12x=0} is written', () => { const fit = fitEquation(system(0, 1, 12, -4), 1, 0.3, 'x'); assert.ok(close(fit.P, -4), 'the system gives x\'\' = -4x\' + 12x'); return fit.Q; }, { '-12': () => -12 }, FLIP);
+number('{m:x=e^t+3e^(6t)}', () => { const y = (t) => -4 * exp(t) + 3 * exp(6 * t); const c = (slopeAtZero(y) - 2 * y(0)) / 4; assert.ok(reproduces(system(5, 1, c, 2), 4, -1, (t) => exp(t) + 3 * exp(6 * t), y), 'the system with this c has the given solution'); return c; }, { '-4': () => -4 }, FLIP);
 number('have an equilibrium at {m:x=6}', () => { const k = 15; const s = system(-3, 1, 1, -2, () => k); assert.ok(close(stateAt(s, 6, 3, 5).x, 6, 1e-9) && close(stateAt(s, 6, 3, 5).y, 3, 1e-9), 'the point (6, 3) stays put'); assert.ok(close(stateAt(s, 1, 9, 40).x, 6, 1e-6), 'other starts settle at (6, 3)'); return k; }, { 21: () => 3 * 6 + 3 }, FLIP);
 // mixed review
 const MIX = 'Check your knowledge: mixed review';
 const TWELVE_SEVEN = system(0, 1, -12, 7);
-number('Find {m:A}. Type only the number', () => fitBasis((t) => xAt(TWELVE_SEVEN, 1, 5, t), [expOf(3), expOf(4)])[0], { 4: () => constantsFor([expOf(3), expOf(4)], 1, 0)[0] }, MIX);
-const SWING = system(-2, 5, -1, 0);
-number('multiplied over one full swing', () => { const period = periodOf(SWING, 1, 0); return xAt(SWING, 1, 0, 0.2 + period) / xAt(SWING, 1, 0, 0.2); }, { 23.141: () => 1 / (xAt(SWING, 1, 0, 0.2 + periodOf(SWING, 1, 0)) / xAt(SWING, 1, 0, 0.2)) }, MIX);
+number('Find {m:A}. Type only the number', () => fitBasis((t) => xAt(TWELVE_SEVEN, 3, 10, t), [expOf(3), expOf(4)])[0], { 12: () => constantsFor([expOf(3), expOf(4)], 3, 0)[0] }, MIX);
+const SWING = system(-3, 5, -4, 1);
+number('multiplied over one period', () => { const period = periodOf(SWING, 1, 0); return xAt(SWING, 1, 0, 0.2 + period) / xAt(SWING, 1, 0, 0.2); }, { '4.810': () => 1 / (xAt(SWING, 1, 0, 0.2 + periodOf(SWING, 1, 0)) / xAt(SWING, 1, 0, 0.2)) }, MIX);
 number('Find the value of {m:y} at the equilibrium', () => stateAt(system(-1, 1, 2, -3, () => 4), 1, 1, 150).y, { 12: () => stateAt(system(-1, 1, 2, -3, () => 4), 1, 1, 150).x }, MIX);
-number('What does {m:x} tend to as {m:t} grows', () => stateAt(system(-3, 4, 3, -4), 7, 0, 40).x, { 3.5: () => 7 / 2 }, MIX);
+number('What does {m:x} tend to as {m:t} grows', () => stateAt(system(-3, 4, 3, -4), 14, 0, 40).x, { 7: () => 14 / 2 }, MIX);
 number('Given {m:x=2} and {m:y=3} when {m:t=0}, find {m:x} when {m:t=1}', () => xAt(system(-1, 1, -1, -3), 2, 3, 1), { 0.677: () => 5 * exp(-2) }, MIX);
-number('has a repeated root. Find {m:k}', () => { const discriminantAt = (k) => k * k - 4 * 9; let low = 0; let high = 20; for (let round = 0; round < 60; round += 1) { const middle = (low + high) / 2; if (discriminantAt(middle) < 0) low = middle; else high = middle; } return low; }, { 36: () => 36 }, MIX);
+number('has a repeated root. Find {m:h}', () => { const discriminantAt = (k) => k * k - 4 * 9; let low = 0; let high = 20; for (let round = 0; round < 60; round += 1) { const middle = (low + high) / 2; if (discriminantAt(middle) < 0) low = middle; else high = middle; } return low; }, { 36: () => 36 }, MIX);
 // exam style
 const EXAM = 'Exam style';
 const EXAM_ONE = system(-5, 2, 3, -4, () => 14);
-number('Find the value of {m:x} at the equilibrium', () => stateAt(EXAM_ONE, 10, 7, 40).x, { 3: () => stateAt(EXAM_ONE, 10, 7, 40).y }, EXAM);
-number('gives {m:x\'\'+9x\'+14x=k}', () => fitEquation(EXAM_ONE, 10, 7, 'x', [() => 1]).forcing[0], { 14: () => 14, 28: () => 2 * 14 }, EXAM);
-number('Given {m:x=10} and {m:y=7} when {m:t=0}, find {m:A}', () => fitBasis((t) => xAt(EXAM_ONE, 10, 7, t) - stateAt(EXAM_ONE, 10, 7, 40).x, [expOf(-2), expOf(-7)])[0], { 9.6: () => solveLinear([[1, 1], [2, 7]], [10, 22])[0] }, EXAM);
+number('Find the value of {m:x} at the equilibrium', () => stateAt(EXAM_ONE, 9, 3, 40).x, { 3: () => stateAt(EXAM_ONE, 9, 3, 40).y }, EXAM);
+number('gives {m:x\'\'+9x\'+14x=h}', () => fitEquation(EXAM_ONE, 9, 3, 'x', [() => 1]).forcing[0], { 14: () => 14, 28: () => 2 * 14 }, EXAM);
+number('Given {m:x=9} and {m:y=3} when {m:t=0}, find {m:A}', () => fitBasis((t) => xAt(EXAM_ONE, 9, 3, t) - stateAt(EXAM_ONE, 9, 3, 40).x, [expOf(-2), expOf(-7)])[0], { 7.6: () => solveLinear([[1, 1], [2, 7]], [9, 25])[0] }, EXAM);
 const EXAM_TWO = system(-1, -3, 3, -1);
-number('gives {m:x\'\'+2x\'+k x=0}', () => -fitEquation(EXAM_TWO, 4, -2, 'x').Q, { '-8': () => (-1) * (-1) + (-3) * 3 }, EXAM);
+number('gives {m:x\'\'+2x\'+h x=0}', () => -fitEquation(EXAM_TWO, 4, -2, 'x').Q, { '-8': () => (-1) * (-1) + (-3) * 3 }, EXAM);
 number('{m:-1 plusminus q i}', () => rootsFromSystem(EXAM_TWO, 4, -2).imaginaryPart, { 6: () => 2 * rootsFromSystem(EXAM_TWO, 4, -2).imaginaryPart }, EXAM);
 number('Given {m:x=4} and {m:y=-2} when {m:t=0}, find {m:B}', () => fitBasis((t) => xAt(EXAM_TWO, 4, -2, t), [expCos(-1, 3), expSin(-1, 3)])[1], { '2/3': () => slopesAt(EXAM_TWO, 4, -2, 0).dx / 3 }, EXAM);
 const EXAM_THREE = system(2, 2, 2, -1);
 roots('Find the roots of the auxiliary equation for {m:x}', () => rootsFromSystem(EXAM_THREE, 7, -4).roots, { '2, -3': [2, -3] }, EXAM);
 number('Given {m:x=7} and {m:y=-4} when {m:t=0}, find {m:A}', () => fitBasis((t) => xAt(EXAM_THREE, 7, -4, t), [expOf(3), expOf(-2)])[0], { 2.8: () => constantsFor([expOf(3), expOf(-2)], 7, 0)[0] }, EXAM);
-number('Find the time at which {m:y=0}', () => firstZero((t) => yAt(EXAM_THREE, 7, -4, t), 0, 2), { 1.099: () => Math.log(3) }, EXAM);
+number('find the time at which {m:y=0}', () => firstZero((t) => yAt(EXAM_THREE, 7, -4, t), 0, 2), { 1.099: () => Math.log(3) }, EXAM);
 const EXAM_FOUR = system(-1, 1, -2, -4, none, (t) => 24 * exp(t), none, (t) => 24 * exp(t));
-number('gives {m:x\'\'+5x\'+q x=24e^t}', () => -fitEquation(EXAM_FOUR, 0, 0, 'x', [expOf(1)]).Q, { 2: () => 4 - 2 }, EXAM);
+number('gives {m:x\'\'+5x\'+h x=24e^t}', () => -fitEquation(EXAM_FOUR, 0, 0, 'x', [expOf(1)]).Q, { 2: () => 4 - 2 }, EXAM);
 number('A particular integral has the form', () => fitBasis((t) => xAt(EXAM_FOUR, 0, 0, t), [expOf(-2), expOf(-3), expOf(1)])[2], { 4: () => 24 / 6 }, EXAM);
 number('Given {m:x=0} and {m:y=0} when {m:t=0}, find {m:B}', () => fitBasis((t) => xAt(EXAM_FOUR, 0, 0, t), [expOf(-2), expOf(-3), expOf(1)])[1], { 0: () => solveLinear([[1, 1], [-2, -3]], [0, 0])[1] }, EXAM);
+
+// more practice on earlier sections: two questions that run the idea backwards
+const MORE = 'Check your knowledge: more practice on earlier sections';
+number('Find {m:b}. Type only the number', () => { const b = 3; const found = rootsFromSystem(system(2, b, 4, 3), 1, 0.3).roots; assert.ok(sameList([...found].sort((first, second) => first - second), [-1, 6]), 'b = 3 gives the roots -1 and 6'); return b; }, { 0: () => (6 - 6) / 4 }, MORE);
+number('with period {m:pi}. Find {m:c}', () => { const c = -4; const s = system(2, 1, c, 2); assert.ok(close(periodOf(s, 1, 0), Math.PI, 1e-5), 'c = -4 gives the period pi'); assert.ok(close(rootsFromSystem(s, 1, 0.3).realPart, 2, 1e-5), 'the swings grow'); return c; }, { 4: () => 4, '-2': () => -2 }, MORE);
 
 // ================= the tests =================
 const valueOfKey = (key) => { const text = key.trim(); const fraction = /^(-?\d+)\/(\d+)$/.exec(text); return fraction ? Number(fraction[1]) / Number(fraction[2]) : Number(text); };
@@ -450,8 +461,8 @@ test('typed answers are accepted in their other written forms', () => {
   assert.ok(matches('5 or -2', findIn(L1, 'Find the roots of the auxiliary equation for').keys, 'value'));
   assert.ok(matches('-2, 5', findIn(L1, 'Find the roots of the auxiliary equation for').keys, 'value'));
   assert.ok(!matches('2 or -5', findIn(L1, 'Find the roots of the auxiliary equation for').keys, 'value'));
-  assert.ok(matches('0.22', findIn(EXAM, 'Find the time at which {m:y=0}').keys, 'value'));
-  assert.ok(matches('0.220', findIn(EXAM, 'Find the time at which {m:y=0}').keys, 'value'));
+  assert.ok(matches('0.22', findIn(EXAM, 'find the time at which {m:y=0}').keys, 'value'));
+  assert.ok(matches('0.220', findIn(EXAM, 'find the time at which {m:y=0}').keys, 'value'));
   assert.ok(matches('13/5', ['13/5'], 'value') && matches('2.6', ['13/5'], 'value'));
 });
 
@@ -460,9 +471,9 @@ const MC_CHECKS = [];
 const mc = (headingStart, fragments, claims) => MC_CHECKS.push({ headingStart, fragments: [].concat(fragments), claims });
 const equationHolds = (s, x0, y0, variable, P, Q, forcing = []) => { const fit = fitEquation(s, x0, y0, variable, forcing); return close(fit.P, P, 1e-6) && close(fit.Q, Q, 1e-6); };
 mc(L1, 'Which equation does {m:x} satisfy', [
-  equationHolds(system(3, 1, 2, 4), 1, 0.3, 'x', 7, -10),
-  equationHolds(system(3, 1, 2, 4), 1, 0.3, 'x', 7, 10),
-  equationHolds(system(3, 1, 2, 4), 1, 0.3, 'x', 7, -14),
+  equationHolds(system(3, 1, 2, 6), 1, 0.3, 'x', 9, -16),
+  equationHolds(system(3, 1, 2, 6), 1, 0.3, 'x', 9, 16),
+  equationHolds(system(3, 1, 2, 6), 1, 0.3, 'x', 9, -20),
 ]);
 mc(L1, 'Which gives {m:y} in terms of', (() => {
   const s = system(4, -2, 1, 3);
@@ -471,10 +482,8 @@ mc(L1, 'Which gives {m:y} in terms of', (() => {
 })());
 mc(L2, 'which pair of equations gives {m:A} and {m:B}', (() => {
   const s = system(2, 1, 3, 0);
-  const A = 1.3;
-  const B = 0.7;
-  const formulaX = (t) => A * exp(3 * t) + B * exp(-t);
-  return [[A - 3 * B], [A + 3 * B], [3 * A - B]].map(([secondStart]) => reproduces(s, A + B, secondStart, formulaX));
+  // the start x = 6, y = 2, and the constants each option's pair of equations gives
+  return [[1, -3], [1, 3], [3, -1]].map((second) => { const [A, B] = solveLinear([[1, 1], second], [6, 2]); return reproduces(s, 6, 2, (t) => A * exp(3 * t) + B * exp(-t)); });
 })());
 mc(L2, 'Why does {m:y} need no new arbitrary constants', [null, null, null]);
 mc(L3, 'What does {m:x} do as {m:t} increases', (() => {
@@ -486,15 +495,15 @@ mc(L3, 'What does {m:x} do as {m:t} increases', (() => {
   const settles = Math.abs(xAt(s, 1, 0, 6) - xAt(s, 1, 0, 5.5)) < 1e-3;
   return [signChanges >= 3 && grows, signChanges >= 3 && shrinks, settles];
 })());
-mc(L3, 'Which gives {m:P} and {m:Q}', (() => {
+mc(L3, 'Which gives {m:R} and {m:S}', (() => {
   const A = 1;
   const B = 2;
-  const formulaX = (t) => exp(3 * t) * (A * Math.cos(2 * t) + B * Math.sin(2 * t));
-  const withCoefficients = (cosineCoefficient, sineCoefficient) => (t) => exp(3 * t) * (cosineCoefficient * Math.cos(2 * t) + sineCoefficient * Math.sin(2 * t));
-  const optionOne = withCoefficients(-(A + B) / 2, (A - B) / 2);
-  const optionTwo = withCoefficients((A + B) / 2, (B - A) / 2);
-  const optionThree = withCoefficients(-(A + B) / 2, (B - A) / 2);
-  return [optionOne, optionTwo, optionThree].map((option) => reproduces(system(1, -4, 2, 5), A, option(0), formulaX, option));
+  const formulaX = (t) => exp(3 * t) * (A * Math.cos(3 * t) + B * Math.sin(3 * t));
+  const withCoefficients = (cosineCoefficient, sineCoefficient) => (t) => exp(3 * t) * (cosineCoefficient * Math.cos(3 * t) + sineCoefficient * Math.sin(3 * t));
+  const optionOne = withCoefficients(-(A + 3 * B) / 5, (3 * A - B) / 5);
+  const optionTwo = withCoefficients((A + 3 * B) / 5, (B - 3 * A) / 5);
+  const optionThree = withCoefficients(-(A + 3 * B) / 5, (B - 3 * A) / 5);
+  return [optionOne, optionTwo, optionThree].map((option) => reproduces(system(2, -5, 2, 4), A, option(0), formulaX, option));
 })());
 mc(L4, 'Which system do {m:u=x-6} and {m:v=y-3} satisfy', (() => {
   const original = (t) => stateAt(NINE, 12, 7, t);
@@ -502,8 +511,10 @@ mc(L4, 'Which system do {m:u=x-6} and {m:v=y-3} satisfy', (() => {
   return [shifted(system(-2, 1, 1, -2)), shifted(system(-2, 1, 1, -2, () => 9)), shifted(system(-2, 1, 1, -2, () => -3))];
 })());
 mc(L4, 'What do {m:x} and {m:y} tend to as {m:t} grows', (() => {
-  const late = stateAt(NINE, 12, 7, 40);
-  return [close(late.x, 6, 1e-6) && close(late.y, 3, 1e-6), close(late.x, 0, 1e-3) && close(late.y, 0, 1e-3), close(late.x, 12, 1e-3) && close(late.y, 7, 1e-3)];
+  const twenty = system(-4, 3, 1, -2, () => 20);
+  assert.deepEqual(quadraticRoots(-6, 5), [-5, -1], 'the two exponentials in the question');
+  const late = stateAt(twenty, 12, 7, 40);
+  return [close(late.x, 8, 1e-6) && close(late.y, 4, 1e-6), close(late.x, 0, 1e-3) && close(late.y, 0, 1e-3), close(late.x, 12, 1e-3) && close(late.y, 7, 1e-3)];
 })());
 mc(L5, 'roots of the auxiliary equation are {m:plusminus 3i}', [null, null, null]);
 mc(L5, 'gives a negative value for a population', [null, null, null]);
@@ -516,8 +527,8 @@ mc(SPOT, 'Ben says:', (() => {
   return [close(firstConstant, 1) && close(secondConstant, 2) && close(slopesAt(s, 3, 0, 0).dx, 9), null, null];
 })());
 mc(SPOT, 'Cleo says:', (() => {
-  const s = system(3, 1, -1, 5);
-  return [reproduces(s, 3, 2, (t) => (3 - t) * exp(4 * t)) && !reproduces(s, 3, 2, (t) => 3 * exp(4 * t)), null, null];
+  const s = system(4, 1, -1, 6);
+  return [reproduces(s, 3, 2, (t) => (3 - t) * exp(5 * t)) && !reproduces(s, 3, 2, (t) => 3 * exp(5 * t)), null, null];
 })());
 mc(SPOT, 'Dan says:', (() => {
   const s = system(0, 1, 4, -3);
@@ -525,10 +536,10 @@ mc(SPOT, 'Dan says:', (() => {
   return [close(found.roots[0], -4) && close(found.roots[1], 1) && xAt(s, 1, 1, 8) > 1000, null, null];
 })());
 mc(MIX, 'For an unforced system, what happens to {m:x} as {m:t} grows', (() => {
-  const s = system(0, 1, 4, -3);
+  const s = system(0, 1, -8, -6);
   const found = rootsFromSystem(s, 1, 0.3);
-  assert.ok(close(found.roots[0], -4) && close(found.roots[1], 1));
-  return [xAt(s, 1, 1, 8) > 1000, Math.abs(xAt(s, 1, 1, 8)) < 0.1, [...Array(100).keys()].some((index) => xAt(s, 1, 1, index * 0.05) * xAt(s, 1, 1, (index + 1) * 0.05) < 0)];
+  assert.ok(close(found.roots[0], -4) && close(found.roots[1], -2));
+  return [Math.abs(xAt(s, 1, 1, 8)) < 0.1, xAt(s, 1, 1, 8) > 1000, [...Array(100).keys()].some((index) => xAt(s, 1, 1, index * 0.05) * xAt(s, 1, 1, (index + 1) * 0.05) < 0)];
 })());
 mc(MIX, 'Which statement about the arbitrary constants', [null, null, null]);
 
@@ -581,27 +592,27 @@ test('the written proofs are true: tested with numbers', () => {
     const moved = stateAt(shifted, 3 - equilibriumX, 2 - equilibriumY, time);
     assert.ok(close(original.x - equilibriumX, moved.x, 1e-6) && close(original.y - equilibriumY, moved.y, 1e-6), 'the shifted variables follow the system without constants');
   }
-  // P4: x = e^(-t)(A cos 2t + B sin 2t) satisfies x'' + 2x' + 5x = 0, with the derivatives printed on the page
+  // P4: x = e^(2t)(A cos 3t + B sin 3t) satisfies x'' - 4x' + 13x = 0, with the derivatives printed on the page
   for (const [A, B] of [[1, 0], [0, 1], [2, -3], [-1.5, 0.5]]) {
-    const x = (t) => exp(-t) * (A * Math.cos(2 * t) + B * Math.sin(2 * t));
-    const printedFirst = (t) => exp(-t) * ((-A + 2 * B) * Math.cos(2 * t) + (-B - 2 * A) * Math.sin(2 * t));
-    const printedSecond = (t) => exp(-t) * ((-3 * A - 4 * B) * Math.cos(2 * t) + (4 * A - 3 * B) * Math.sin(2 * t));
-    const h = 1e-3;
+    const x = (t) => exp(2 * t) * (A * Math.cos(3 * t) + B * Math.sin(3 * t));
+    const printedFirst = (t) => exp(2 * t) * ((2 * A + 3 * B) * Math.cos(3 * t) + (2 * B - 3 * A) * Math.sin(3 * t));
+    const printedSecond = (t) => exp(2 * t) * ((-5 * A + 12 * B) * Math.cos(3 * t) + (-12 * A - 5 * B) * Math.sin(3 * t));
+    const h = 1e-4;
     for (const time of POINTS) {
       assert.ok(close((x(time + h) - x(time - h)) / (2 * h), printedFirst(time), 1e-5), `P4 first derivative ${A}, ${B}`);
       assert.ok(close((printedFirst(time + h) - printedFirst(time - h)) / (2 * h), printedSecond(time), 1e-5), `P4 second derivative ${A}, ${B}`);
-      assert.ok(close(printedSecond(time) + 2 * printedFirst(time) + 5 * x(time), 0, 1e-9), `P4 equation ${A}, ${B}`);
+      assert.ok(close(printedSecond(time) - 4 * printedFirst(time) + 13 * x(time), 0, 1e-9), `P4 equation ${A}, ${B}`);
     }
-    assert.ok(reproduces(system(-1, 2, -2, -1), A, B, x), `P4 matches the system ${A}, ${B}`);
+    assert.ok(reproduces(system(1, -2, 5, 3), A, -(A + 3 * B) / 2, x), `P4 matches the system ${A}, ${B}`);
   }
 });
 
 test('every exam-style show-that part is true', () => {
   // Question 1 (d)
-  const solutionOne = (t) => 4 * exp(-2 * t) + 2 * exp(-7 * t) + 4;
-  assert.ok(reproduces(EXAM_ONE, 10, 7, solutionOne));
+  const solutionOne = (t) => 2 * exp(-2 * t) + 3 * exp(-7 * t) + 4;
+  assert.ok(reproduces(EXAM_ONE, 9, 3, solutionOne));
   for (const time of [0, 0.5, 2, 6]) assert.ok(solutionOne(time) > 4);
-  assert.ok(close(stateAt(EXAM_ONE, 10, 7, 12).x, 4, 1e-9));
+  assert.ok(close(stateAt(EXAM_ONE, 9, 3, 12).x, 4, 1e-9));
   // Question 2 (d): x(t + 2 pi / 3) = e^(-2 pi / 3) x(t), from the numerical solution
   for (const time of [0.1, 0.5, 1.3]) assert.ok(close(xAt(EXAM_TWO, 4, -2, time + (2 * Math.PI) / 3), exp(-(2 * Math.PI) / 3) * xAt(EXAM_TWO, 4, -2, time), 1e-6));
   assert.ok(close(exp(-(2 * Math.PI) / 3), 0.123, 1e-2), 'each swing is about 0.12 of the one before');
@@ -619,7 +630,7 @@ test('every exam-style show-that part is true', () => {
   const reducedFour = (t) => (8 * exp(-3 * t) - 12 * exp(-4 * t) + 4) / (-8 * exp(-3 * t) + 6 * exp(-4 * t) + 2);
   assert.ok(close(reducedFour(0.9), yAt(EXAM_FOUR, 0, 0, 0.9) / xAt(EXAM_FOUR, 0, 0, 0.9), 1e-6));
   // the plain tank's equilibrium in Question 1 (a) is (4, 3)
-  assert.ok(close(stateAt(EXAM_ONE, 10, 7, 40).x, 4, 1e-9) && close(stateAt(EXAM_ONE, 10, 7, 40).y, 3, 1e-9));
+  assert.ok(close(stateAt(EXAM_ONE, 9, 3, 40).x, 4, 1e-9) && close(stateAt(EXAM_ONE, 9, 3, 40).y, 3, 1e-9));
 });
 
 // ---- every printed solution and equation in a worked example ----
@@ -640,9 +651,9 @@ test('every general solution in a worked example satisfies its system, and is pr
     }
     assert.ok(SOURCE.includes(printed), `worked example: ${name}: the page prints ${printed}`);
   }
-  // when one equation has no y: y'' - 7y' + 10y = 0 and y = D e^(2t) + E e^(5t), with x = -D e^(2t)
+  // when one equation has no y: y'' - 7y' + 10y = 0 and x = A e^(2t) and y = -A e^(2t) + B e^(5t)
   const noY = system(2, 0, 3, 5);
-  for (const [D, E] of [[1, 0.5], [-2, 1]]) assert.ok(reproduces(noY, -D, D + E, (t) => -D * exp(2 * t), (t) => D * exp(2 * t) + E * exp(5 * t)));
+  for (const [A, B] of [[1, 0.5], [-2, 1]]) assert.ok(reproduces(noY, A, B - A, (t) => A * exp(2 * t), (t) => -A * exp(2 * t) + B * exp(5 * t)));
   assert.ok(equationHolds(noY, 1, 0.3, 'y', 7, -10));
 });
 
@@ -650,7 +661,8 @@ test('every worked example and flip-it example works out as printed', () => {
   // elimination results
   assert.ok(equationHolds(WORKED_ONE, 1, 0.3, 'x', 3, 4), 'x\'\' - 3x\' - 4x = 0');
   assert.ok(equationHolds(TWO_ONE_ONE_TWO, 1, 0.3, 'x', 4, -3) && equationHolds(TWO_ONE_ONE_TWO, 1, 0.3, 'y', 4, -3), 'x and y both satisfy z\'\' - 4z\' + 3z = 0');
-  assert.ok(equationHolds(system(4, 1, 2, 3), 1, 0.3, 'x', 7, -10), 'the faded example in lesson 1');
+  assert.ok(equationHolds(system(3, 1, 3, 5), 1, 0.3, 'x', 8, -12), 'the faded example in lesson 1');
+  for (const [A, B] of [[1, 0.5], [-0.7, 1.3]]) assert.ok(reproduces(system(3, 1, 3, 5), A + B, 3 * B - A, (t) => A * exp(2 * t) + B * exp(6 * t), (t) => -A * exp(2 * t) + 3 * B * exp(6 * t)), 'its check line');
   assert.ok(equationHolds(COMPLEX_WORKED, 1, 0.3, 'x', -2, -5) && close(rootsFromSystem(COMPLEX_WORKED, 1, 0.3).imaginaryPart, 2));
   assert.ok(equationHolds(system(0, -9, 1, 0), 1, 0.3, 'x', 0, -9));
   assert.ok(equationHolds(REPEATED_WORKED, 1, 0.3, 'x', 6, -9) && rootsFromSystem(REPEATED_WORKED, 1, 0.3).kind === 'repeated');
@@ -686,7 +698,7 @@ test('every worked example and flip-it example works out as printed', () => {
   const wood = system(0, -4, 1, 0);
   assert.ok(reproduces(wood, 3, 0, (t) => 3 * Math.cos(2 * t), (t) => 1.5 * Math.sin(2 * t)), 'predator and prey');
   assert.ok(close(periodOf(wood, 3, 0), Math.PI, 1e-5), 'the period is pi');
-  assert.ok(close(periodOf(SWING, 1, 0), Math.PI, 1e-5) && close(rootsFromSystem(SWING, 1, 0).realPart, -1), 'the swings shrink like e^(-t) with period pi');
+  assert.ok(close(periodOf(COMPLEX_WORKED, 1, 0), Math.PI, 1e-5) && close(rootsFromSystem(COMPLEX_WORKED, 1, 0).realPart, -1), 'the swings shrink like e^(-t) with period pi');
   const tradingTanks = system(-1, 2, 1, -2);
   assert.ok(equationHolds(tradingTanks, 1, 0.3, 'x', -3, 0), 'x\'\' + 3x\' = 0');
   assert.ok(close(stateAt(tradingTanks, 6, 0, 3).x + stateAt(tradingTanks, 6, 0, 3).y, 6, 1e-9), 'the total is constant');
@@ -712,14 +724,14 @@ test('every worked example and flip-it example works out as printed', () => {
   const secondVariable = (t) => -exp(2 * t) + exp(5 * t);
   assert.ok(reproduces(system(3, 2, 1, 4), 3, 0, two, secondVariable), 'b = 2 in the flip-it example');
   assert.ok(!reproduces(system(3, 5, 1, 4), 3, 0, two, secondVariable));
-  assert.ok(close(stateAt(system(-1, 2, 1, -1, () => -3), 3, 3, 3).x, 3, 1e-9), 'k = -3');
+  assert.ok(close(stateAt(system(-1, 2, 1, -1, () => -3), 3, 3, 3).x, 3, 1e-9), 'g = -3');
 });
 
 test('the page has the planned shape: questions, check sets, help and mark schemes', () => {
   assert.equal(choices.length, 17, 'multiple-choice questions');
   assert.equal(written.length, 8, 'written show-that questions');
   assert.equal(CHECKS.length, typed.length, 'every typed question is in the table');
-  assert.equal(typed.length, 48, 'typed questions');
+  assert.equal(typed.length, 50, 'typed questions');
   assert.ok(typed.length + choices.length + written.length >= 70, 'at least 70 questions');
   for (const question of QUESTIONS) {
     assert.ok(question.ladderSteps >= 2, `${readableText(question).slice(0, 60)}: a help ladder of at least two steps`);
@@ -734,6 +746,7 @@ test('the page has the planned shape: questions, check sets, help and mark schem
   assert.equal(QUESTIONS.filter((question) => question.heading === FLIP).length, 5);
   assert.equal(QUESTIONS.filter((question) => question.heading === 'Spot the mistake').length, 4);
   assert.equal(QUESTIONS.filter((question) => question.heading === MIX).length, 8);
+  assert.equal(QUESTIONS.filter((question) => question.heading === MORE).length, 2);
   assert.equal(QUESTIONS.filter((question) => question.heading === 'Exam style').length, 16);
   assert.equal(QUESTIONS.filter((question) => question.heading === 'Warm-up: what do you remember?').length, 5);
   assert.equal((SOURCE.match(/<div class="worked faded">/g) ?? []).length, 5, 'a "Now you finish it" in each lesson');

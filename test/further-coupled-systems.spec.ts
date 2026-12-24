@@ -90,12 +90,12 @@ test.describe('the Coupled first-order systems page marks answers as it promises
   test('a "Now you finish it" blank marks a right and a wrong entry, and "Check my answer" opens', async ({ page }) => {
     const faded = page.locator('.worked.faded').first();
     const blanks = faded.locator('input.blank-input');
-    await blanks.nth(0).fill('5');
+    await blanks.nth(0).fill('6');
     await blanks.nth(1).fill('3');
     await faded.getByRole('button', { name: 'Check' }).click();
     await expect(blanks.nth(0)).toHaveClass(/blank-right/);
     await expect(blanks.nth(1)).toHaveClass(/blank-wrong/);
-    await blanks.nth(1).fill('-2');
+    await blanks.nth(1).fill('-1');
     await faded.getByRole('button', { name: 'Check' }).click();
     await expect(blanks.nth(1)).toHaveClass(/blank-right/);
     await expect(faded.locator('details.check-line')).toHaveAttribute('open', '');
