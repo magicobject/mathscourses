@@ -172,6 +172,8 @@ Two cautions. **Gambling** appears only to show why the player loses (`lottery-o
 
 History is a door of its own: people who were stubborn, secretive, self-taught, shut out, or wrong. 106 starters are already about lives and 42 about maths in history. What is new here is a set of short **"True or legend?"** cards: the reader decides, then opens the verdict. A legend is welcome as long as the page says it is one (owner, 23 Dec 2026).
 
+**Built (24 Dec 2026)** as `/big-ideas/true-or-legend`. The cards now live in `src/pages/big-ideas/legends.mjs`, with only three verdicts (True, Probably true, Legend) and a source each; the table below is the first draft.
+
 | The claim | Verdict | What the card adds | Maths door |
 | --- | --- | --- | --- |
 | Archimedes leapt from his bath shouting "Eureka!" | Legend: written down about two centuries after his death | His real work on floating bodies and on the circle (`archimedes-squeezing-pi`) | `circles`, `compound-measures` |

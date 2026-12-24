@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { test, expect } from './support/fixtures';
-import { BIG_IDEAS_DATA, BIG_IDEAS_DOORS_PATH, BIG_IDEAS_FOLDER, BIG_IDEAS_HUB_PATH, BIG_IDEAS_IDEA_DATA, BIG_IDEAS_OLD_ADDRESSES } from './support/big-ideas-pages';
+import { BIG_IDEAS_DATA, BIG_IDEAS_DOORS_PATH, BIG_IDEAS_FOLDER, BIG_IDEAS_HUB_PATH, BIG_IDEAS_IDEA_DATA, BIG_IDEAS_LEGENDS_PATH, BIG_IDEAS_OLD_ADDRESSES } from './support/big-ideas-pages';
 import { servedPath } from '../scripts/served-path.mjs';
 
 // The Big Ideas strand (/big-ideas/, docs/big-ideas-plan.md): short, wonder-led pages with no marks and no timers.
@@ -65,6 +65,20 @@ test.describe('start from what you like', () => {
     await expect(firstAnswer.locator('p').first()).toBeHidden();
     await firstAnswer.locator('summary').click();
     await expect(firstAnswer.locator('p').first()).toBeVisible();
+  });
+});
+
+test.describe('true or legend', () => {
+  test(`${BIG_IDEAS_LEGENDS_PATH} is offered on the hub, and every verdict and source is folded away until asked for`, async ({ page }) => {
+    await page.goto(BIG_IDEAS_HUB_PATH);
+    await page.getByRole('link', { name: /true or legend/i }).click();
+    await expect(page).toHaveURL(new RegExp('true-or-legend'));
+    const cards = page.locator('.bi-hook');
+    expect(await cards.count()).toBeGreaterThanOrEqual(12);
+    await expect(page.locator('.bi-hook details a[href^="../courses/"]')).toHaveCount(await cards.count());
+    await expect(page.locator('.bi-source:visible')).toHaveCount(0);
+    await cards.first().locator('summary').click();
+    await expect(cards.first().locator('.bi-source')).toBeVisible();
   });
 });
 

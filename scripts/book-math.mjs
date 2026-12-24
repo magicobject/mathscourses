@@ -231,7 +231,7 @@ function parse(src) {
         arg = { k: 'row', body: [{ k: 'op', v: sign.v, lin: sign.lin }, n.t === 'num' ? { k: 'num', v: n.v } : n.t === 'var' ? { k: 'var', v: n.v } : { k: 'greek', v: n.v, name: n.name }] };
       } else {
         const t = take();
-        if (t.t === 'num') arg = { k: 'num', v: /^\d+/.exec(t.v)[0] }; // x^23 means x to the 23: one number
+        if (t.t === 'num') arg = { k: 'num', v: t.v }; // x^23 means x to the 23, x^2.5 to the 2.5: the whole number
         else if (t.t === 'var') arg = { k: 'var', v: t.v };
         else if (t.t === 'greek') arg = { k: 'greek', v: t.v, name: t.name };
         else if (t.t === 'word') arg = { k: 'word', v: t.v };
@@ -444,9 +444,18 @@ function linFunc({ name, args }) {
 
 // ---------- public ----------
 
+// Every number typed must be drawn: a formula that loses one ("10^0.5" shown as 10^0) is wrong maths, so it stops the build.
+// The tags are dropped first (their quoted attributes, such as the alttext, may hold ">").
+const numbersIn = (text) => (text.match(/\d+(\.\d+)?/g) ?? []).sort().join(' ');
+function assertNumbersKept(src, drawn) {
+  if (numbersIn(drawn.replace(/<(?:[^>"]|"[^"]*")*>/g, ' ')) !== numbersIn(src)) fail(src, 'a number was lost or changed while drawing it');
+}
+
 /** The <math> element for one {m:...} shorthand. `display` puts it on its own line. */
 export function toMathML(src, { display = false } = {}) {
-  return mathElement(parse(src), display);
+  const html = mathElement(parse(src), display);
+  assertNumbersKept(src, html);
+  return html;
 }
 
 /**
@@ -473,7 +482,11 @@ const LONG_PIECE = 16; // characters of plain text; shorter pieces stay in one <
 
 export function toInlineMathML(src, punct = '') {
   const tree = parse(src);
-  if (linSeq(tree).length <= LONG_PIECE) return punct ? `<span class="mw">${mathElement(tree)}${punct}</span>` : mathElement(tree); // short: never split
+  if (linSeq(tree).length <= LONG_PIECE) { // short: never split
+    const whole = mathElement(tree);
+    assertNumbersKept(src, whole);
+    return punct ? `<span class="mw">${whole}${punct}</span>` : whole;
+  }
   const pieces = [];
   let current = [];
   for (const node of tree) {
@@ -499,6 +512,7 @@ export function toInlineMathML(src, punct = '') {
     return parts;
   });
   const html = wrapped.map((piece, i) => mathElement(piece, false, i > 0));
+  assertNumbersKept(src, html.join(' '));
   const last = html.pop();
   const tail = punct ? `<span class="mw">${last}${punct}</span>` : last;
   return [...html, tail].join(' ');
