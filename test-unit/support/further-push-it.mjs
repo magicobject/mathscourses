@@ -38,8 +38,10 @@ export const plainText = (html) => decodeEntities(html.replace(/\{m:([^}]*)\}/g,
 export const pushItPages = () => readdirSync(PAGES).filter((name) => name.endsWith('.html')).map((name) => name.replace(/[.]html$/, '')).filter((id) => readFileSync(join(PAGES, `${id}.html`), 'utf8').includes(HEADING));
 
 /** The section's source, and its questions in page order. */
-export function pushItSection(id) {
-  const source = readFileSync(join(PAGES, `${id}.html`), 'utf8');
+export const pushItSection = (id) => pushItSectionOf(readFileSync(join(PAGES, `${id}.html`), 'utf8'), id);
+
+/** The same, from a page's source: for the other books that keep the section (test-unit/support/beyond-push-it.mjs). */
+export function pushItSectionOf(source, id) {
   const span = pushItSpan(source);
   if (!span) throw new Error(`${id} has no "Push it!" section`);
   const section = source.slice(span.start, span.end);
