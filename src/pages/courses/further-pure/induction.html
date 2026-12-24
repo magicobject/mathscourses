@@ -1211,13 +1211,13 @@
   <div class="wrap narrow">
     <h2>Push it!</h2>
     <div class="q" data-type="mc">
-      <p class="qtext">Here is a proof that all counters are the same colour. {m:P(n)}: in every group of {m:n} counters, all the counters have the same colour. Basis: one counter has the same colour as itself. Step: take {m:k+1} counters in a row. The first {m:k} match, by {m:P(k)}, and the last {m:k} match, by {m:P(k)}. The two groups overlap, so all {m:k+1} match. Where does the proof break?</p>
+      <p class="qtext">Here is a proof that all counters are the same colour. {m:P(n)}: in every group of {m:n} counters, all the counters have the same colour. A bag can hold red and blue counters, so this cannot be true. Your job is to find the line that is wrong.<br><br><strong>Basis.</strong> A group of one counter has only one colour in it, so {m:P(1)} is true.<br><br><strong>Assumption.</strong> Suppose that {m:P(k)} is true: every group of {m:k} counters is all one colour.<br><br><strong>Step.</strong> Take any {m:k+1} counters and put them in a row. Leave out the last one. The {m:k} that are left are all one colour, by the assumption. Now leave out the first one instead. These {m:k} are all one colour too. Some counters are in both groups, so the two colours are the same. So all {m:k+1} counters match.<br><br>For example, take {m:k=4}, so there are 5 counters. If every group of 4 is one colour, then counters 1 to 4 match, and counters 2 to 5 match. Counters 2, 3 and 4 are in both groups, so all 5 match.<br><br><strong>Conclusion.</strong> By induction {m:P(n)} is true for every {m:n}, so all counters are the same colour.<br><br>Where does the proof break?</p>
       <ul class="options">
         <li data-correct>The step from {m:k=1} to {m:k=2} fails, and every later step is sound</li>
         <li data-why="P(1) is true. A group of one counter has only one colour in it. The mistake is somewhere else.">The basis fails, because one counter is not enough to test a colour</li>
         <li data-why="Take k = 5. The first 5 and the last 5 of 6 counters share four counters, so if both groups match, all 6 do match. The step is sound there.">The step fails for every value of {m:k}</li>
       </ul>
-      <ol class="ladder"><li>Read the step again with small values of {m:k}. Draw the counters and ring the two groups.</li><li>The step uses the word &ldquo;overlap&rdquo;. Is there always a counter in both groups?</li></ol>
+      <ol class="ladder"><li>Read the step again with small values of {m:k}. Draw the counters and ring the two groups.</li><li>The step says that some counters are in both groups. Is that true for every {m:k}?</li></ol>
       <div class="solution"><p>The first {m:k} and the last {m:k} of {m:k+1} counters share {m:k-1} counters. When {m:k} is 2 or more, they share at least one, and its colour ties the two groups together.</p>
         <p>When {m:k=1}, they share none: the groups are the first counter alone and the second counter alone, and nothing says that these two match. So this is the fault. The step from {m:k=1} to {m:k=2} fails, and every later step is sound.</p>
         <p>One broken link is enough. {m:P(1)} is true, but it never reaches {m:P(2)}, and {m:P(2)} is false. A step has to work for every {m:k} from the basis on.</p></div>
@@ -1232,6 +1232,17 @@
       <div class="solution"><p>{m:f(1)=10+192+5=207=9*23} and {m:f(2)=100+768+5=873=9*97}. The highest common factor of 207 and 873 is 9, so no number larger than 9 can divide every value.</p>
         <p>Now show that 9 always works. The basis is {m:f(1)=9*23}. Assume that 9 divides {m:f(k)}. Then {m:f(k+1)=10*10^k+12*4^(k+2)+5}, which is {m:10f(k)-18*4^(k+2)-45}.</p>
         <p>Each of the three terms is a multiple of 9, so 9 divides {m:f(k+1)}. By induction 9 divides {m:f(n)} for every positive whole number {m:n}, and the first two values show that nothing larger does. So the answer is 9.</p></div>
+    </div>
+    <div class="q" data-type="mc">
+      <p class="qtext">A power of 2 is never negative, yet here is a proof that {m:2^n<0} for every positive whole number {m:n}.<br><br>Suppose that {m:2^k<0} for some {m:k}. Multiply both sides by 2. Since 2 is positive, the inequality stays the same way round, so {m:2^(k+1)<0}.<br><br>So if it is true for {m:n=k}, it is true for {m:n=k+1}. By induction {m:2^n<0} for every positive whole number {m:n}.<br><br>What is wrong with the proof?</p>
+      <ul class="options">
+        <li data-correct>There is no basis: nothing shows that it is true for any value of {m:n}</li>
+        <li data-why="An inequality turns round only when you multiply by a negative number. 2 is positive, so this line is right.">Multiplying both sides by 2 should turn the inequality round</li>
+        <li data-why="The step says that if the first inequality is true, then so is the second. That is correct reasoning, even though the first is never true.">The step is wrong, because {m:2^k} is never negative</li>
+      </ul>
+      <ol class="ladder"><li>Check each line of the algebra on its own. Is any of them wrong?</li><li>A proof by induction has four parts. Which of them can you find here?</li></ol>
+      <div class="solution"><p>The step is correct: if {m:2^k} were negative, then {m:2^(k+1)} would be negative too. But there is no basis. Try {m:n=1}: {m:2<0} is false, and no other starting value works either.</p>
+        <p>A step only passes the truth along from one value to the next. It never creates it. Think of a line of dominoes, each ready to knock over the next, where nobody pushes the first.</p></div>
     </div>
   </div>
 </section>

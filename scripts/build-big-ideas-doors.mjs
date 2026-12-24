@@ -54,17 +54,22 @@ ${hooks.join('\n')}
   return `<nav id="pick" aria-label="Jump to something you like" class="bi-jump"><ul>${jumps}</ul></nav>\n${sections.join('\n')}`;
 }
 
+/** Reads a course topic page's heading from the built site under `root`; an unknown topic fails the build. */
+export function courseTopicTitle(root) {
+  return (topic) => {
+    const file = join(root, 'public', 'courses', `${topic}.html`);
+    if (!existsSync(file)) throw new Error(`big ideas: ${topic} has no built page`);
+    const heading = /<h1[^>]*>([\s\S]*?)<\/h1>/.exec(readFileSync(file, 'utf8'))?.[1];
+    if (!heading) throw new Error(`big ideas: ${topic} has no heading`);
+    return heading.replace(/<[^>]*>/g, '').trim();
+  };
+}
+
 /** Fills the built page under `root`/public. */
 export async function addDoors(root, doors = DOORS) {
   const startersBySlug = new Map((await loadStarters()).map((starter) => [starter.slug, starter]));
   checkDoors(doors, startersBySlug);
-  const topicTitle = (topic) => {
-    const file = join(root, 'public', 'courses', `${topic}.html`);
-    if (!existsSync(file)) throw new Error(`doors: ${topic} has no built page`);
-    const heading = /<h1[^>]*>([\s\S]*?)<\/h1>/.exec(readFileSync(file, 'utf8'))?.[1];
-    if (!heading) throw new Error(`doors: ${topic} has no heading`);
-    return heading.replace(/<[^>]*>/g, '').trim();
-  };
+  const topicTitle = courseTopicTitle(root);
   const pageFile = join(root, 'public', BIG_IDEAS_FOLDER, `${BIG_IDEAS_DOORS.id}.html`);
   const html = readFileSync(pageFile, 'utf8');
   if (!html.includes(DOORS_PLACEHOLDER)) throw new Error('doors: the page has nowhere to put them');
