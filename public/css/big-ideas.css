@@ -20,7 +20,7 @@
 .bi-box input:focus-visible{outline:3px solid #0f2440;outline-offset:2px;}
 
 /* The hub: jump links, the grid of page cards and the search box. #1b2430 and #0f2440 on white, as above; #4a5261 on white is about 7.8:1. */
-.bi-jump>a{display:inline-flex;}
+.bi-jump>a{display:inline-flex;margin:0 8px 8px 0;}
 .bi-jump ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:16px 0;}
 .bi-jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:2px solid #0f2440;border-radius:8px;background:#fff;color:#0f2440;font-weight:700;}
 .bi-idea{margin:28px 0 0;scroll-margin-top:90px;}
@@ -46,7 +46,11 @@
 /* "What do you like?": three hooks behind each interest, as cards. #1b2430 on white, as above. */
 .bi-hook{padding:14px 18px;border:1px solid #dfd8c4;border-radius:10px;background:#fff;color:#1b2430;min-width:0;}
 .bi-hook h3{margin-top:0;}
-.bi-hook summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer;}
+/* The fold looks like a button: #0f2440 on #fff is about 15:1. The + and - say it opens and shuts. */
+.bi-hook summary{min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 14px;border:2px solid #0f2440;border-radius:8px;color:#0f2440;font-weight:700;cursor:pointer;list-style:none;}
+.bi-hook summary::-webkit-details-marker{display:none;}
+.bi-hook summary::before{content:'+' / '';}
+.bi-hook details[open] summary::before{content:'\2212' / '';}
 .bi-hook a{display:inline-block;padding:10px 0;}
 .bi-jump{scroll-margin-top:90px;}
 
@@ -59,3 +63,8 @@
 .push-note{margin:.25rem 0 1.25rem;padding:.4rem 1rem;border-left:5px solid var(--navy);}
 .push-badge{display:inline-block;margin-right:.35rem;padding:0 .7rem;border:2px solid currentColor;border-radius:999px;font-weight:700;}
 @media print{.push-note{border-color:#000;}}
+.bi-hook h2{margin-top:0;font-size:1.2rem;}
+/* #4a5568 on #fff is about 7.5:1. */
+.bi-source{font-size:0.9rem;color:#4a5568;}
+.bi-verdict{font-size:1.3rem;font-weight:700;color:#0f2440;margin:12px 0 4px;}
+.bi-cards{align-items:start;}

@@ -209,12 +209,16 @@ check(6, 'Given {m:t=3}, find {m:cos(theta)}', 'number', () => cosOfT(3), { '4/5
 check(7, 'Given {m:t=4}, find {m:tan(theta)}', 'number', () => tanOfT(4), { '8/17': () => 8 / (1 + 16), '8/15': () => 8 / (16 - 1) });
 check(8, 'Given {m:t=frac(3, 4)}, find {m:cos(theta)}', 'number', () => cosOfT(0.75), { '7/16': () => 1 - 0.5625, '25/7': () => (1 + 0.5625) / (1 - 0.5625) });
 check(9, 'when {m:theta=120deg}', 'number', () => tFromDegrees(120), { '-1.732': () => Math.tan(120 * DEGREE) });
-check(10, '{m:t=tan(theta/2)=1} and', 'number', () => 2 * atanDegrees(1), { 45: () => atanDegrees(1) });
-check(11, 'is {m:t=tan(theta/2)} undefined', 'number', () => 2 * Math.acos(0) / DEGREE, { 90: () => Math.acos(0) / DEGREE });
+check(10, '{m:t=tan(theta/2)=2.414} and', 'number', () => 2 * atanDegrees(2.414), { '67.5': () => atanDegrees(2.414) });
+check(11, 'is undefined at {m:theta=180deg}', 'number', () => {
+  const undefinedAt = Array.from({ length: 1000 }, (_, degrees) => degrees).filter((degrees) => Math.abs(Math.cos((degrees * DEGREE) / 2)) < 1e-9);
+  assert.deepEqual(undefinedAt.slice(0, 2), [180, 540]);
+  return undefinedAt.find((degrees) => degrees > 360);
+}, { 720: () => 360 + 360, 450: () => 360 + 90 });
 // lesson 2
 check(12, 'Write {m:4+cos(theta)}', 'formula', (t) => 4 + cosOfT(t), { '(5-t^2)/(1+t^2)': (t) => (5 - t * t) / (1 + t * t) });
 check(15, 'Write {m:2-cos(theta)}', 'formula', (t) => 2 - cosOfT(t), { '(3+t^2)/(1+t^2)': (t) => (3 + t * t) / (1 + t * t) });
-check(16, 'Given {m:t=3}, use the formulae', 'number', () => (1 - cosOfT(3)) / sinOfT(3), { '1/3': () => sinOfT(3) / (1 - cosOfT(3)) });
+check(16, '{m:sin(theta)=frac(12, 37)} and', 'number', () => { assert.ok(close(12 * 12 + 35 * 35, 37 * 37)); return Math.tan(Math.atan2(12, 35) / 2); }, { 6: () => 1 / Math.tan(Math.atan2(12, 35) / 2) });
 check(17, '{m:2+3cos(theta)=', 'number', () => coefficientOfTSquared((theta) => 2 + 3 * Math.cos(theta), () => 5), { 5: () => 5, 1: () => 3 - 2 });
 check(18, '{m:5-4cos(theta)=', 'number', () => coefficientOfTSquared((theta) => 5 - 4 * Math.cos(theta), () => 1), { 1: () => 5 - 4 });
 check(19, '{m:3 sin(theta)-cos(theta)+2=', 'number', () => coefficientOfTSquared((theta) => 3 * Math.sin(theta) - Math.cos(theta) + 2, (t) => 6 * t + 1), { 1: () => -1 + 2 });
@@ -231,12 +235,13 @@ check(30, '{m:t=tan(theta/2)=frac(1, 4)} and', 'number', () => 2 * Math.atan(0.2
 // lesson 4
 check(34, 'The substitution gives {m:d theta}', 'number', () => { const k = (t) => (1 + t * t) * derivative(angleFromT, t); assert.ok(close(k(0.4), k(2.2), 1e-7)); return k(0.4); }, { 1: () => 1, '1/2': () => 0.5 });
 check(35, 'upper limit for {m:t=tan(theta/2)}', 'number', () => Math.tan(5 * Math.PI / 12), { '-0.577': () => Math.tan(5 * Math.PI / 6) });
-check(36, 'Find {m:int(0, pi/2) frac(1, 7+cos', 'number', () => integrate((theta) => 1 / (7 + Math.cos(theta)), 0, Math.PI / 2), { '0.103': () => integrate((theta) => 1 / (7 + Math.cos(theta)), 0, Math.PI / 2) / 2 });
+const sineIntegral = integrate((theta) => 1 / (1 + Math.sin(theta)), 0, 2 * Math.PI / 3);
+check(36, 'Find {m:int(0, 2 pi/3) frac(1, 1+sin', 'number', () => sineIntegral, { '0.634': () => sineIntegral / 2 });
 check(37, 'Find the exact value of {m:int(pi/3, 2 pi/3) frac(1, sin', 'number', () => integrate((theta) => 1 / Math.sin(theta), Math.PI / 3, 2 * Math.PI / 3), { 'ln(3)/2': () => Math.log(3) / 2 });
 check(38, 'Find {m:int(pi/2, 5 pi/6) frac(1, 1+cos', 'number', () => integrate((theta) => 1 / (1 + Math.cos(theta)), Math.PI / 2, 5 * Math.PI / 6), { '4.732': () => Math.tan(5 * Math.PI / 12) + Math.tan(Math.PI / 4) });
 check(39, '{m:int() frac(1, t^w) dt}', 'number', () => { const integrand = (t) => (1 / (1 - Math.cos(angleFromT(t)))) * derivative(angleFromT, t); const w = (t) => -Math.log(integrand(t)) / Math.log(t); assert.ok(close(w(0.5), w(2.5), 1e-6)); return w(0.5); }, { 1: () => 1 });
 // lesson 5
-check(42, 'Find the exact value of {m:int(0, pi/2) frac(1, 4+5cos(theta))', 'number', () => integrate((theta) => 1 / (4 + 5 * Math.cos(theta)), 0, Math.PI / 2), { 'ln(2)': () => Math.log(2) });
+check(42, 'Find the exact value of {m:int(0, pi/2) frac(1, 4+5cos(theta))', 'number', () => integrate((theta) => 1 / (4 + 5 * Math.cos(theta)), 0, Math.PI / 2), { 'ln(2)': () => Math.log(2), 'ln(8/9)/3': () => integrate((t) => (1 / (3 + t) - 1 / (3 - t)) / 3, 0, 1) });
 check(43, 'frac(1, 17+8cos(theta))', 'number', () => integrate((theta) => 1 / (17 + 8 * Math.cos(theta)), 0, Math.PI / 2), { '0.540': () => Math.atan(0.6) });
 check(44, 'frac(1, 5+13cos(theta))', 'number', () => integrate((theta) => 1 / (5 + 13 * Math.cos(theta)), 0, Math.PI / 2), { 'ln(5)/6': () => Math.log(5) / 6 });
 check(45, 'frac(2, 10+w t^2)', 'number', () => { const w = (t) => (2 / ((1 / (7 + 3 * Math.cos(angleFromT(t)))) * derivative(angleFromT, t)) - 10) / (t * t); assert.ok(close(w(0.6), w(1.8), 1e-6)); return w(0.6); }, { 10: () => 7 + 3 });
@@ -246,8 +251,9 @@ check(47, 'frac(2, 9+t^2) dt', 'number', () => integrate((t) => 2 / (9 + t * t),
 check(55, '{m:sin(theta)=frac(5, 13)} and', 'number', () => tFromDegrees(Math.asin(5 / 13) / DEGREE), { 5: () => tFromDegrees(180 - Math.asin(5 / 13) / DEGREE) });
 check(56, '{m:cos(theta)=frac(8, 17)}', 'number', () => tFromDegrees(Math.acos(8 / 17) / DEGREE), { '9/25': () => tFromDegrees(Math.acos(8 / 17) / DEGREE) ** 2 });
 check(57, '{m:tan(theta)=frac(8, 15)} and', 'number', () => tFromDegrees(atanDegrees(8 / 15)), { '-4': () => tFromDegrees(atanDegrees(8 / 15) + 180) });
-check(58, '{m:sin(theta)=frac(3, 5)} gives two values', 'number', () => Math.max(tFromDegrees(Math.asin(0.6) / DEGREE), tFromDegrees(180 - Math.asin(0.6) / DEGREE)), { '1/3': () => Math.min(tFromDegrees(Math.asin(0.6) / DEGREE), tFromDegrees(180 - Math.asin(0.6) / DEGREE)) });
-check(59, 'The derivative of {m:tan(theta/2)}', 'number', () => { const w = (theta) => derivative((x) => Math.tan(x / 2), theta) * (1 + Math.cos(theta)); assert.ok(close(w(1.1), w(2.2), 1e-6)); return w(1.1); }, { '1/2': () => 0.5 });
+const twoAngles = [Math.asin(20 / 29) / DEGREE, 180 - Math.asin(20 / 29) / DEGREE].map(tFromDegrees);
+check(58, '{m:sin(theta)=frac(20, 29)} gives two values', 'number', () => Math.max(...twoAngles), { '2/5': () => Math.min(...twoAngles) });
+check(59, 'The derivative of {m:-frac(1, tan(theta/2))}', 'number', () => { const w = (theta) => derivative((x) => -1 / Math.tan(x / 2), theta) * (1 - Math.cos(theta)); assert.ok(close(w(1.1), w(2.2), 1e-6)); return w(1.1); }, { '1/2': () => 0.5, '-1': () => derivative((x) => 1 / Math.tan(x / 2), 1.1) * (1 - Math.cos(1.1)) });
 // mixed review
 check(67, 'Given {m:t=5}, find {m:sin(theta)}', 'number', () => sinOfT(5), { '-5/12': () => tanOfT(5) });
 check(68, 'Given {m:t=frac(2, 3)}, find {m:tan(theta)}', 'number', () => tanOfT(2 / 3), { '12/13': () => sinOfT(2 / 3) });
@@ -271,6 +277,18 @@ check(89, 'Find its discriminant', 'number', () => discriminantOf(quadraticFor(2
 check(91, 'The quadratic {m:49t^2-42t+9=0} gives', 'number', () => { assert.equal(solutionsDegrees(20, 21, 29).length, 1); return solutionsDegrees(20, 21, 29)[0]; }, { '23.2': () => solutionsDegrees(20, 21, 29)[0] / 2 });
 check(92, 'The smallest value of', 'number', () => { assert.equal(solutionsDegrees(20, 21, -29).length, 1); return solutionsDegrees(20, 21, -29)[0]; }, { '-133.6': () => solutionsDegrees(20, 21, -29)[0] - 360 });
 // the three exam parts whose typed forms need their own checks
+// more practice: the questions run backwards
+check(93, 'Find {m:b}', 'number', () => {
+  const fits = Array.from({ length: 41 }, (_, index) => index - 20).filter((b) => solutionsDegrees(8, b, -8).some((degrees) => close(degrees, 2 * atanDegrees(4))) && solutionsDegrees(8, b, -8).some((degrees) => close(degrees, 180)));
+  assert.equal(fits.length, 1, 'one whole number b fits');
+  assert.ok(Math.abs(quadraticFor(8, fits[0], -8).p) < 1e-9);
+  return fits[0];
+}, { 2: () => 16 / 8, '-1': () => -8 / 8 });
+check(94, 'Find the number {m:n}', 'number', () => {
+  const atOne = 1 / ((1 / (8 + 3 * Math.cos(angleFromT(1)))) * derivative(angleFromT, 1));
+  assert.ok(close(atOne, (11 + 5) / 2, 1e-6), 'the integrand is 2 / (11 + 5t^2)');
+  return (11 - 5) / 2;
+}, { 5: () => 5, 6: () => 11 - 5 });
 check(77 + 100, 'unused', 'none', null); CHECKS.pop();
 
 const TYPED_INDEXES = QUESTIONS.map((question, index) => (question.type === undefined ? index : -1)).filter((index) => index >= 0);
@@ -291,9 +309,9 @@ mc(40, 'What integral in {m:t} does it give', (() => {
   return [everyT((t) => close(exact(t), 1 / (3 + 2 * t * t), 1e-6)), everyT((t) => close(exact(t), 2 / (5 + t * t), 1e-6)), everyT((t) => close(exact(t), 1 / (3 - 2 * t * t), 1e-6))];
 })());
 mc(41, 'not be used directly on an integral from', [Math.abs(Math.cos(Math.PI / 2)) < 1e-12 && Math.PI > 0 && Math.PI < 2 * Math.PI, everyT((t) => derivative(angleFromT, t) === 0), !everyT((t) => close(cosOfT(t), (1 - t * t) / (1 + t * t)))]);
-mc(48, 'What kind of answer does {m:int() frac(1, 2+3cos(theta))', [2 - 3 < 0 && (2 + 3) / (3 - 2) > 0, 2 - 3 > 0, false]);
-mc(49, 'What kind of answer does {m:int() frac(1, 6+cos(theta))', [6 - 1 > 0, 4 * 5 * 7 >= 0 && false, null]);
-mc(60, 'gives the same {m:sin(theta)}', [close(sinOfT(0.5), sinOfT(2)), close(sinOfT(-2), sinOfT(2)), close(sinOfT(-0.5), sinOfT(2))]);
+mc(48, 'What kind of answer does {m:int() frac(1, 3+7cos(theta))', [3 - 7 < 0 && 3 + 7 > 0, 3 - 7 > 0, false]);
+mc(49, 'What kind of answer does {m:int() frac(1, 9+2cos(theta))', [9 - 2 > 0 && 9 + 2 > 0, 9 - 2 < 0, null]);
+mc(60, 'gives the same {m:sin(theta)}', [close(sinOfT(1 / 8), sinOfT(8)), close(sinOfT(-8), sinOfT(8)), close(sinOfT(-1 / 8), sinOfT(8))]);
 mc(61, 'gives the same {m:cos(theta)} as a given', [everyT((t) => close(cosOfT(-t), cosOfT(t))), everyT((t) => close(cosOfT(1 / t), cosOfT(t))), everyT((t) => close(cosOfT(t + 1), cosOfT(t)))]);
 mc(62, 'Ana says', [solutionsDegrees(5, 12, -5).some((degrees) => close(degrees, 180)) && close(solutionsDegrees(5, 12, -5).at(-1), 2 * (atanDegrees(-5 / 12) + 180)), !solutionsDegrees(5, 12, -5).some((degrees) => close(degrees, 2 * (atanDegrees(-5 / 12) + 180))), Math.abs(quadraticFor(5, 12, -5).p) > 1e-9]);
 mc(63, 'Ben says', [close(2 * atanDegrees(-3) + 360, 216.87, 1e-4) && close(tFromDegrees(216.87), -3, 1e-4), tFromDegrees(216.87) >= 0, close(2 * atanDegrees(3), 216.87, 1e-4)]);
@@ -318,6 +336,10 @@ const IDENTITIES = [
   ['1 + cos + 2 sin', (theta) => 1 + Math.cos(theta) + 2 * Math.sin(theta), (t) => (2 + 4 * t) / (1 + t * t)],
   ['1 + sin + cos', (theta) => 1 + Math.sin(theta) + Math.cos(theta), (t) => (2 + 2 * t) / (1 + t * t)],
   ['sin + cos', (theta) => Math.sin(theta) + Math.cos(theta), (t) => (1 + 2 * t - t * t) / (1 + t * t)],
+  ['8 + 3 cos', (theta) => 8 + 3 * Math.cos(theta), (t) => (11 + 5 * t * t) / (1 + t * t)],
+  ['3 + 7 cos', (theta) => 3 + 7 * Math.cos(theta), (t) => (10 - 4 * t * t) / (1 + t * t)],
+  ['9 + 2 cos', (theta) => 9 + 2 * Math.cos(theta), (t) => (11 + 7 * t * t) / (1 + t * t)],
+  ['8 + 5 cos', (theta) => 8 + 5 * Math.cos(theta), (t) => (13 + 3 * t * t) / (1 + t * t)],
   ['7 + 3 cos', (theta) => 7 + 3 * Math.cos(theta), (t) => (10 + 4 * t * t) / (1 + t * t)],
   ['1 + tan^2(theta/2)', (theta) => 1 + Math.tan(theta / 2) ** 2, (t) => 1 + t * t],
 ];
@@ -421,6 +443,8 @@ const WORKED_INTEGRALS = [
   ['1 / (5 + 3 cos) from 0 to pi/2', (theta) => 1 / (5 + 3 * Math.cos(theta)), 0, Math.PI / 2, 0.5 * Math.atan(0.5)],
 
 
+  ['1 / (6 + cos) from 0 to pi/2', (theta) => 1 / (6 + Math.cos(theta)), 0, Math.PI / 2, (2 / (5 * Math.sqrt(1.4))) * Math.atan(1 / Math.sqrt(1.4))],
+  ['1 / (7 + 25 cos) from 0 to pi/2', (theta) => 1 / (7 + 25 * Math.cos(theta)), 0, Math.PI / 2, Math.log(7) / 24],
   ['1 / (5 + 13 cos) from 0 to pi/2', (theta) => 1 / (5 + 13 * Math.cos(theta)), 0, Math.PI / 2, Math.log(5) / 12],
 ];
 test('every worked integral has the value the page gives, and the range may not cross pi', () => {
@@ -452,7 +476,7 @@ const DECIMAL_FACTS = {
   '0.072': integrate((theta) => 1 / (17 + 8 * Math.cos(theta)), 0, Math.PI / 2), '0.098': (Math.atan(1.5) - Math.atan(5 / 12)) / 6, '0.2145': (2 / 3) * Math.atan(1 / 3),
   '0.2318': 0.5 * Math.atan(0.5), '0.32175': Math.atan(1 / 3), '0.46365': Math.atan(0.5), '0.98279': Math.atan(1.5), '0.39479': Math.atan(5 / 12), '0.605': Math.PI / (3 * sq3),
   '0.693': Math.log(2), '1.0986': Math.log(3), '5.4931': 5 * Math.log(3), '5.5': 5 * Math.log(3), '11.0': 10 * Math.log(3),
-  '157.38': atanDegrees(-5 / 12) + 180, '314.8': 2 * (atanDegrees(-5 / 12) + 180), '0.206': integrate((theta) => 1 / (7 + Math.cos(theta)), 0, Math.PI / 2), '0.103': integrate((theta) => 1 / (7 + Math.cos(theta)), 0, Math.PI / 2) / 2, '4.732': 3 + sq3, '0.364': Math.tan(20 * DEGREE), '26.57': atanDegrees(0.5), '153.43': atanDegrees(-0.5) + 180, '306.9': 2 * (atanDegrees(-0.5) + 180), '0.6': 3 / 5, '0.75': 3 / 4, '0.25': 1 / 4, '0.5': 1 / 2, '1.5': 3 / 2, '2.4': 12 / 5, '0.8': 4 / 5,
+  '157.38': atanDegrees(-5 / 12) + 180, '314.8': 2 * (atanDegrees(-5 / 12) + 180), '1.268': 2 - 2 / (1 + sq3), '0.634': 1 - 1 / (1 + sq3), '2.414': Math.tan(67.5 * DEGREE), '67.5': atanDegrees(2.414), '1.4': 7 / 5, '1.1832': Math.sqrt(1.4), '0.33806': 2 / (5 * Math.sqrt(1.4)), '0.70167': Math.atan(1 / Math.sqrt(1.4)), '0.2372': integrate((theta) => 1 / (6 + Math.cos(theta)), 0, Math.PI / 2), '4.732': 3 + sq3, '0.364': Math.tan(20 * DEGREE), '26.57': atanDegrees(0.5), '153.43': atanDegrees(-0.5) + 180, '306.9': 2 * (atanDegrees(-0.5) + 180), '0.6': 3 / 5, '0.75': 3 / 4, '0.25': 1 / 4, '0.5': 1 / 2, '1.5': 3 / 2, '2.4': 12 / 5, '0.8': 4 / 5,
 };
 test('every decimal printed on the page is a recomputed number, correctly rounded', () => {
   const seen = new Set();
@@ -472,7 +496,7 @@ test('no check question repeats the values given in a worked example, a faded ex
   const exampleMath = new Set(exampleChunks.flatMap(mathIn));
   // each question is compared only with the examples, never with its own page text: a question's given values are the {m:} pieces of its text
   // that carry a number and are long enough to be specific (a bare "t=2" or "theta=90deg" is allowed to be shared)
-  const GENERAL = new Set(['(a+c)t^2-2bt+(c-a)=0', 'a+bcos(theta)', 'acos(theta)+bsin(theta)=c', 'acos(theta)+bsin(theta)']);
+  const GENERAL = new Set(['(a+c)t^2-2bt+(c-a)=0', 'm+ncos(theta)', 'acos(theta)+bsin(theta)=c', 'acos(theta)+bsin(theta)']);
   const repeats = [];
   for (const [index, question] of QUESTIONS.entries()) {
     if (question.heading.startsWith('Exam style') || question.heading.startsWith('Spot the mistake')) continue;
@@ -624,6 +648,7 @@ test('every exam-style show-that part is true, tested with numbers', () => {
   const smallest = Math.min(...Array.from({ length: 36000 }, (_, index) => 20 * Math.cos(index * 0.01 * DEGREE) + 21 * Math.sin(index * 0.01 * DEGREE)));
   assert.ok(Math.abs(smallest + 29) < 1e-4);
   // Prove it: every one of the five statements, with numbers
+  for (const [a, b] of [[3, 4], [5, -2], [-4, 7]]) assert.ok(solutionsDegrees(a, b, -a).some((degrees) => close(tFromDegrees(degrees), -a / b, 1e-7)), 'when c = -a the other solution has t = -a/b');
   for (const t of T_POINTS) {
     assert.ok(close(cosOfT(t), 2 / (1 + t * t) - 1));
     assert.ok(close((1 + sinOfT(t) - cosOfT(t)) / (1 + sinOfT(t) + cosOfT(t)), t, 1e-7));
@@ -633,7 +658,7 @@ test('every exam-style show-that part is true, tested with numbers', () => {
 // ---- the shape of the page ----
 test('the page has the parts a topic needs, in the numbers the plan asks for', () => {
   assert.ok(typed.length >= 60 && choices.length >= 15 && written.length >= 10, `${typed.length} typed, ${choices.length} multiple choice, ${written.length} written`);
-  assert.equal((SOURCE.match(/<h2>Check your knowledge/g) ?? []).length, 8, 'a check set after each of the five lessons, and after prove it, flip it and the mixed review');
+  assert.equal((SOURCE.match(/<h2>Check your knowledge/g) ?? []).length, 9, 'a check set after each of the five lessons, and after prove it, flip it and the mixed review, and more practice at the end');
   assert.equal((SOURCE.match(/<h2>\d\. /g) ?? []).length, 5, 'five lessons');
   assert.ok(/<h2>Warm-up/.test(SOURCE) && /details class="recap"/.test(SOURCE), 'a warm-up and a recap');
   assert.ok(/<h2>Flip it/.test(SOURCE) && /<h2>Spot the mistake/.test(SOURCE) && /<h2>Exam style/.test(SOURCE) && /<h2>Why it works/.test(SOURCE) && /<h2>Common traps/.test(SOURCE));
@@ -685,10 +710,10 @@ test('house style: plain ASCII, the right words, no outside links, and shorthand
 
 test('the first Key box links the prerequisites, and the topic row is unchanged', () => {
   const firstKey = /<div class="key">([\s\S]*?)<\/div>/.exec(SOURCE)[1];
-  assert.deepEqual([...firstKey.matchAll(/href="([^"]+)"/g)].map((found) => found[1]), ['../a-level/trig-compound.html', '../a-level/integration-substitution.html']);
+  assert.deepEqual([...firstKey.matchAll(/href="([^"]+)"/g)].map((found) => found[1]), ['../a-level/trig-compound.html', '../a-level/integration-substitution.html', '../a-level/integration-fractions.html', 'inverse-trig-calculus.html']);
   const row = TOPICS.find((topic) => topic.id === 't-formulae');
   assert.ok(row, 'the topic row exists');
-  assert.deepEqual(row.needs, ['al:trig-compound', 'al:integration-substitution']);
+  assert.deepEqual(row.needs, ['al:trig-compound', 'al:integration-substitution', 'al:integration-fractions', 'inverse-trig-calculus']);
   assert.equal(row.strand, 'fp-calculus');
   assert.equal(row.part, 3);
 });

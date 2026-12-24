@@ -73,7 +73,7 @@ export function renderKeepExploring(pageId, pages = BIG_IDEAS_PAGES) {
  * A page's optional "Push it!" section is marked as in the course books.
  */
 export function fillBigIdeasHub(content, slug = 'big-ideas/index') {
-  if (slug === 'big-ideas/what-do-you-like') return content; // filled after the courses are built (build-big-ideas-doors.mjs)
+  if (slug === 'big-ideas/what-do-you-like' || slug === 'big-ideas/true-or-legend') return content; // filled after the courses are built (build-big-ideas-doors.mjs)
   if (slug !== 'big-ideas/index') {
     const filled = content.replace('{big-ideas-next}', () => renderKeepExploring(slug.replace(/^big-ideas\//, '')));
     if (filled.includes('{big-ideas-next}')) throw new Error(`Big Ideas ${slug}: {big-ideas-next} was not filled`);
