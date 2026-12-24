@@ -1,6 +1,6 @@
 # Plan: International GCSE and the AQA Level 2 Further Maths qualification
 
-Status: plan (owner, 17 Dec 2026). Step 1, the syllabus check, started 24 Dec 2026; nothing else started. Nothing here about a specification's content counts as fact until step 1 has checked it at source. Write "to confirm" until then.
+Status: plan (owner, 17 Dec 2026). Step 1, the syllabus check, was done on 24 Dec 2026; steps 2 to 4 are not started. The record is `igcse-syllabus.md` (and the AQA and OCR files named under step 1). A second, separate reading of the two International GCSEs is in `igcse-edexcel-mapping.md` and `igcse-cambridge-mapping.md`. It disagrees with the record: it finds more content only partly covered, and estimates about 20 to 22 lessons and about 21 small additions, well above the 3 to 8 guessed under step 2 and "Order and effort" below. The two have not been compared row by row: do that before planning lessons. Nothing here about a specification's content counts as fact until step 1 has checked it at source. Write "to confirm" until then.
 
 ## Goal
 
