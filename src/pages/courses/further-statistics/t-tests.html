@@ -904,6 +904,40 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="1.16" data-mode="value">
+      <p class="qtext">For {m:H_0}: {m:mu=0} and {m:H_1}: {m:mu>0}, the sample 1, 2, 3 gives {m:t=3.46}. The critical value at the 5% level is 2.920, so {m:H_0} is rejected. Now the 3 is changed to 30, which is much further from 0. Find the new value of {m:t}, to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>The mean goes up. What else changes when one value is far from the others?</li><li>Find the new {m:s}, with divisor {m:n-1}, before you find the standard error.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.42">That finds {m:s} with divisor {m:n}. This course uses {m:n-1}.</li>
+        <li data-if="0.668">That divides by {m:s}. Divide by the standard error, {m:frac(s, sqrt(n))}.</li>
+      </ul>
+      <div class="solution">
+        <p>The mean of 1, 2, 30 is 11. The squared deviations are 100, 81 and 361, which add up to 542, so {m:s=sqrt(frac(542, 2))=16.462}.</p>
+        <p>{m:t=frac(11, 16.462/sqrt(3))=1.16}. That is below 2.920, so {m:H_0} is no longer rejected.</p>
+        <p>Every value is still positive, one is far larger, and the mean has gone from 2 to 11. Yet the evidence against {m:H_0} has gone. The far value raises {m:s} even more than it raises the mean.</p>
+        <p>Replace the 30 by a larger and larger number {m:x}. The mean gets close to {m:frac(x, 3)}, and so does the standard error. So {m:t} gets close to 1 and never reaches 2.920.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="1.17" data-mode="value">
+      <p class="qtext">A random sample of only 2 values comes from a normal population. Both values are positive. A two-tailed test at the 5% level rejects {m:H_0}: {m:mu=0} only if the two values are close enough together. At most how many times the smaller value can the larger value be? Give your answer to 3 significant figures. Type the number only.</p>
+      <ol class="ladder"><li>Call the smaller value {m:x_1} and the larger one {m:x_2}. Find the mean and {m:s} in terms of them.</li><li>{m:t} simplifies to one fraction in {m:x_1} and {m:x_2}. Set it equal to the critical value for one degree of freedom, and find {m:frac(x_2, x_1)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="1.38">That uses 6.314, the one-tailed value. A two-tailed test at the 5% level leaves 2.5% in each tail.</li>
+        <li data-if="3.08">That uses 1.96 from the normal table. With {m:s} from 2 values, use the t table with one degree of freedom.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:H_0}: {m:mu=0} and {m:H_1}: {m:mu!=0}. The mean is {m:frac(x_1+x_2, 2)}. Each value is {m:frac(x_2-x_1, 2)} from the mean, so {m:s^2=frac((x_2-x_1)^2, 2)} and the standard error is {m:frac(s, sqrt(2))=frac(x_2-x_1, 2)}.</p>
+        <p>So {m:t=frac(x_1+x_2, x_2-x_1)}. With {m:nu=1} the critical value is 12.706.</p>
+        <p>{m:x_1+x_2=12.706(x_2-x_1)} gives {m:13.706x_1=11.706x_2}, so {m:frac(x_2, x_1)=frac(13.706, 11.706)=1.17}.</p>
+        <p>Two values can give a significant result, but only if they agree to within about 17%. That is what a critical value as large as 12.706 means.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

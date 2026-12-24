@@ -1006,6 +1006,30 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="11" data-mode="value">
+      <p class="qtext">A student uses the rule &ldquo;more than 3 standard deviations from the mean&rdquo; (divisor {m:n}) on very small data sets, and it never finds an outlier, however extreme a value is. What is the smallest number of values, {m:n}, for which this rule can ever find one? Give your answer as a whole number. Type the number only.</p>
+      <ol class="ladder"><li>The best chance for the rule is one extreme value and all the others equal. Try {m:n-1} values of 0 and one value of {m:n}.</li><li>That data has mean 1. Find its standard deviation, and how many standard deviations the extreme value is from the mean.</li></ol>
+      <ul class="wrong">
+        <li data-if="10">With 10 values, an extreme value can be exactly 3 standard deviations from the mean, but not more than 3.</li>
+        <li data-if="6">That is for the rule with 2 standard deviations. This rule uses 3.</li>
+      </ul>
+      <div class="solution"><p>Take {m:n-1} values of 0 and one value of {m:n}. The mean is 1 and the variance is {m:frac(n^2, n)-1^2=n-1}. The extreme value is {m:n-1} above the mean, which is {m:frac(n-1, sqrt(n-1))=sqrt(n-1)} standard deviations.</p><p>No other data does better. If one value is a distance {m:d} above the mean, the deviations of the others add up to {m:-d}. The squares of those deviations have the smallest total when they are all equal, and that makes the standard deviation as small as it can be.</p><p>So the rule needs {m:sqrt(n-1)>3}, which is {m:n>10}. The smallest number of values is 11.</p></div>
+    </div>
+    <div class="q" data-answers="29" data-mode="value">
+      <p class="qtext">Ten values have mean 20 and standard deviation 3 (divisor {m:n}), so a value above 26 is more than 2 standard deviations from the mean. An eleventh value, a whole number greater than 20, is added. The mean and standard deviation are worked out again from all 11 values, and the same rule is used. What is the smallest eleventh value that is an outlier? Give your answer as a whole number. Type the number only.</p>
+      <ol class="ladder"><li>The new value moves the mean and the standard deviation, so the limit is no longer 26. Call the new value {m:20+d}.</li><li>The new mean is {m:20+frac(d, 11)}, and the new variance is {m:frac(90+d^2, 11)-(frac(d, 11))^2}.</li></ol>
+      <ul class="wrong">
+        <li data-if="27">27 is above the old limit, but adding it raises the limit to about 27.6, so it is not found.</li>
+        <li data-if="9">That is how far the value is above 20. Add it to 20.</li>
+      </ul>
+      <div class="solution"><p>Let the new value be {m:20+d}. The squared distances of the first ten values from 20 add up to {m:10*3^2=90}.</p><p>The new mean is {m:20+frac(d, 11)}, so the new value is {m:frac(10d, 11)} above it. The new variance is {m:frac(90+d^2, 11)-frac(d^2, 121)=frac(990+10d^2, 121)}.</p><p>The value is an outlier when {m:frac(100d^2, 121)>4*frac(990+10d^2, 121)}. So {m:60d^2>3960}, which is {m:d^2>66}.</p><p>{m:8^2=64} is too small and {m:9^2=81} is enough, so the smallest value is {m:20+9=29}. The values 27 and 28 hide themselves: they raise the limit to about 27.6 and 28.1.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

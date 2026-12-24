@@ -916,6 +916,38 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="0.25" data-mode="value">
+      <p class="qtext">Two players take turns, and the first to succeed wins. The first player succeeds with probability 0.2 on each of her turns. All the turns are independent. What probability of success on each turn must the second player have, for the game to be fair? Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>You do not need an infinite series. Look at one round: a turn for the first player, then a turn for the second player if it is needed.</li><li>If nobody wins a round, the game starts again exactly as before. So compare the two chances of winning in one round.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.2">With equal chances the first player has the advantage, because the second player only gets a turn if the first one fails.</li>
+        <li data-if="0.16">That multiplies 0.2 by 0.8. The second player needs a larger chance, to make up for the turns he never gets.</li>
+      </ul>
+      <div class="solution">
+        <p>Let the second player succeed with probability {m:p}. In one round the first player wins with probability 0.2. The second player wins with probability {m:0.8p}, because the first must fail before he has a turn.</p>
+        <p>If neither wins, the next round is the same again. So the game is fair when {m:0.8p=0.2}, which gives {m:p=0.25}.</p>
+        <p>If the first player succeeds with probability {m:a}, the second needs {m:frac(a, 1-a)}. When {m:a>0.5} that is more than 1, so no second player is good enough: going first is too great an advantage.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="14.7" data-mode="value">
+      <p class="qtext">A fair six-sided dice is rolled until every score from 1 to 6 has appeared at least once. Find the mean number of rolls. You may use the fact that the mean of a sum is the sum of the means. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Split the wait into six shorter waits, each one ending when a score you have not seen before appears.</li><li>Suppose you have already seen some of the scores. What is the probability that the next roll is new? Each short wait is geometric.</li></ol>
+      <ul class="wrong">
+        <li data-if="36">That is six waits of 6 rolls, as if you needed one named score each time. At the start, any score is new.</li>
+        <li data-if="13.7">That leaves out the first roll, which always gives a new score.</li>
+      </ul>
+      <div class="solution">
+        <p>The first roll always gives a new score, so the first wait is 1 roll. After that, 5 of the 6 scores are new, so the wait is {m:"Geo"(frac(5, 6))}, with mean {m:frac(6, 5)}.</p>
+        <p>The next waits have probabilities {m:frac(4, 6)}, {m:frac(3, 6)}, {m:frac(2, 6)} and {m:frac(1, 6)}, so their means are {m:frac(6, 4)}, {m:frac(6, 3)}, {m:frac(6, 2)} and 6.</p>
+        <p>The mean total is {m:1+1.2+1.5+2+3+6=14.7}. The last new score alone takes 6 rolls on average, which is why sets of cards are so slow to finish.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

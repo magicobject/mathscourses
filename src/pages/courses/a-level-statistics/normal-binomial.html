@@ -870,6 +870,30 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="205" data-mode="value">
+      <p class="qtext">A plane has 200 seats. Each person with a ticket turns up with probability 0.95, independently of the others. The airline sells more than 200 tickets, but wants the probability that more than 200 people turn up to be at most 5%. Use a normal approximation to find the greatest number of tickets it can sell. Give a whole number. Type the number only.</p>
+      <ol class="ladder"><li>With {m:n} tickets, the mean is {m:0.95n} and the variance is {m:0.0475n}. &ldquo;More than 200&rdquo; starts at 200.5.</li><li>The z-value of 200.5 must be at least 1.6449. Test some values of {m:n} a little above 200, or solve a quadratic in {m:sqrt(n)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="210">With 210 tickets the mean is 199.5, below 200, but the probability that too many people turn up is over a third.</li>
+        <li data-if="204">That comes from a continuity correction the wrong way. More than 200 means 201 or more, so the area starts at 200.5, not 199.5.</li>
+      </ul>
+      <div class="solution"><p>Let {m:X sim B(n, 0.95)}, approximated by {m:Y sim N(0.95n, 0.0475n)}. We need {m:P(Y>200.5)} to be at most 0.05.</p><p>For {m:n=205}: the mean is 194.75, the standard deviation is {m:sqrt(9.7375)=3.120497}, {m:z=1.842655} and the probability is 0.032690. That is allowed.</p><p>For {m:n=206}: the mean is 195.7, the standard deviation is {m:sqrt(9.785)=3.128098}, {m:z=1.534479} and the probability is 0.062456. That is too big, and more tickets make it bigger still.</p><p>So the greatest number is 205. The exact binomial probabilities, 0.0224 for 205 tickets and 0.0522 for 206, agree. In real life families travel together, so &ldquo;independently&rdquo; is doubtful.</p></div>
+    </div>
+    <div class="q" data-answers="400" data-mode="value">
+      <p class="qtext">A fair coin is flipped 100 times. A normal approximation gives about 0.08 for the probability of exactly 50 heads. A friend says that with more flips, exactly half heads becomes more likely. In fact it becomes less likely. For how many flips is the probability of exactly half heads about half as big as it is for 100 flips? Give your answer to the nearest hundred. Type the number only.</p>
+      <ol class="ladder"><li>With the continuity correction, the probability is a strip of width 1 in the middle of the normal curve. When the standard deviation grows, what happens to the height there?</li><li>The strip is about half as high when the standard deviation is twice as big. How does the standard deviation depend on {m:n}?</li></ol>
+      <ul class="wrong">
+        <li data-if="200">Twice as many flips makes the variance twice as big, but the standard deviation only {m:sqrt(2)} times as big. The probability is then about 0.056.</li>
+        <li data-if="50">With fewer flips the standard deviation is smaller, so exactly half heads is more likely, about 0.112.</li>
+      </ul>
+      <div class="solution"><p>For {m:n} flips the standard deviation is {m:sqrt(n*0.5*0.5)=0.5sqrt(n)}. The probability is the area of a strip of width 1 at the peak. The curve always has total area 1, so when it is twice as wide it is half as high.</p><p>For the probability to halve, {m:sqrt(n)} must double from 10 to 20, so {m:n=400}.</p><p>Check: for 100 flips, {m:P(49.5<Y<50.5)=0.079656}. For 400 flips, {m:P(199.5<Y<200.5)=0.039878}, about half as big.</p><p>More flips bring the proportion of heads closer to a half, but not the number of heads closer to exactly half of the flips.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

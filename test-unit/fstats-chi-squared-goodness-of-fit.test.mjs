@@ -12,6 +12,7 @@ import { FIGURES, GOALS_EXPECTED, GOALS_OBSERVED } from '../src/book/fstats/figu
 import { TOPIC_EXTRAS } from '../src/book/fstats/topics/chi-squared-goodness-of-fit.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fstats/glossary/chi-squared-goodness-of-fit.mjs';
 import { roundedWrongForms } from './support/rounded-wrong-forms.mjs';
+import { isInPushIt } from './support/further-push-it.mjs';
 
 const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-statistics', 'chi-squared-goodness-of-fit.html'), 'utf8');
 
@@ -127,10 +128,12 @@ const CASES = [
   { q: 'After the combining in (b), how many degrees', keys: [String(4 - 1 - 1)], wrongs: [String(4 - 1)] },
 ];
 
+// the optional "Push it!" questions have their own table, in fstats-push-it.test.mjs: the table here is for the taught questions
+const taught = typed.filter((q) => !isInPushIt(page, q.block));
 test('every typed-answer question on the page has a recomputed case, and every case is on the page', () => {
-  assert.equal(CASES.length, typed.length, `${typed.length} typed questions on the page`);
+  assert.equal(CASES.length, taught.length, `${taught.length} typed questions on the page`);
   for (const testCase of CASES) {
-    const matches = typed.filter((q) => q.text.includes(testCase.q));
+    const matches = taught.filter((q) => q.text.includes(testCase.q));
     assert.equal(matches.length, 1, `"${testCase.q}" should match exactly one typed question, matched ${matches.length}`);
   }
 });

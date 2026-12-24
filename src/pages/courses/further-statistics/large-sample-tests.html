@@ -969,6 +969,38 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="0.5" data-mode="value">
+      <p class="qtext">A one-tailed test at the 5% level, with {m:H_1} saying that the mean is larger, gives a test statistic exactly equal to the critical value. Suppose the true mean is exactly the sample mean that was found. The experiment is repeated with a new sample of the same size, and {m:s} is the same. Find the probability that the new result is significant. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>You do not need any tables. Where is the critical value for {m:bar(X)}, compared with the true mean?</li><li>Sketch the normal curve for the new sample mean, and mark the region that rejects {m:H_0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.95">The 5% level describes what happens when {m:H_0} is true. It says nothing about how often a result repeats.</li>
+        <li data-if="0.05">That is the probability of rejecting {m:H_0} when {m:H_0} is true. Here the true mean is larger than the claimed one.</li>
+      </ul>
+      <div class="solution">
+        <p>Here {m:H_0}: {m:mu} is the claimed value, and {m:H_1}: {m:mu} is larger. The first sample mean was exactly on the edge of the rejection region. The true mean is supposed to be that same number.</p>
+        <p>So the new sample mean is approximately normal, centred on the edge of the rejection region. Half of its curve is on each side, so the probability of a significant result is 0.5.</p>
+        <p>A result that only reaches significance is weak grounds for expecting the same again, even if the effect is real and exactly as large as it looked. That is one reason why some published findings are not found when an experiment is repeated.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="0.01" data-mode="value">
+      <p class="qtext">An upper-tailed test uses a large sample, and {m:H_0} is true, so the test statistic {m:Z} has the standard normal distribution. Find the probability that its p-value is between 0.04 and 0.05. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>The p-value changes from sample to sample, so it is a random variable. When is it 0.05 or less?</li><li>Let {m:z} be the value with 0.05 above it. The p-value is at most 0.05 exactly when the test statistic is at least {m:z}. How likely is that?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.05">That is the probability that the p-value is anywhere from 0 to 0.05. Take off the part below 0.04.</li>
+        <li data-if="0.004">That is the probability that {m:Z} itself is between 0.04 and 0.05. The p-value is an area above {m:Z}, not a value of {m:Z}.</li>
+      </ul>
+      <div class="solution">
+        <p>Take {m:H_0}: {m:mu} is the claimed value, which is true here. The p-value is the area above the test statistic. It is 0.05 or less exactly when the statistic is at least 1.645, the value with 0.05 above it. That has probability 0.05.</p>
+        <p>In the same way the p-value is 0.04 or less with probability 0.04. So it is between them with probability {m:0.05-0.04=0.01}.</p>
+        <p>The same works for every number from 0 to 1. When {m:H_0} is true, a p-value of at most 0.3 has probability 0.3, and so on: every p-value is equally likely. So a p-value of 0.9 is no more &ldquo;normal&rdquo; than one of 0.1. If {m:H_0} is false, small p-values become more likely.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

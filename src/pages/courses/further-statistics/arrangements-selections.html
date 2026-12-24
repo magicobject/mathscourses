@@ -902,6 +902,40 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="0.3571" data-mode="value">
+      <p class="qtext">Five boys and three girls stand in a line at random. Find the probability that no two of the girls are next to each other, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Taking away the lines with all three girls together is not enough, because two of them could still be side by side. Can you build the good lines directly?</li><li>Line up the boys first. Then look at the gaps between them and at the ends.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.8929">That takes away only the lines with all three girls together. Lines with exactly two girls side by side are still in it.</li>
+        <li data-if="0.0714">That uses only the gaps between boys. A girl can also stand at either end of the line.</li>
+      </ul>
+      <div class="solution">
+        <p>Line up the five boys: {m:5! =120} ways. They leave 6 gaps, 4 between them and one at each end.</p>
+        <p>No two girls are side by side when they are in different gaps. The girls can take 3 of the 6 gaps in {m:6*5*4=120} ways.</p>
+        <p>So there are {m:120*120=14400} good lines out of {m:8! =40320}. The probability is {m:frac(14400, 40320)=frac(5, 14)=0.3571}.</p>
+        <p>Placing the others first and then filling gaps works for any number of people who must be kept apart. Subtracting gets more tangled with each extra person.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="10, 16, 120" data-mode="value">
+      <p class="qtext">{m:n} is a whole number, and {m:nCr(n, r)=120} for at least one value of {m:r}. Find every possible {m:n}. Type them in order, smallest first, with commas between them, like <span class="typed">4, 9, 35</span>.</p>
+      <ol class="ladder"><li>{m:nCr(n, r)=nCr(n, n-r)}, so you only need values of {m:r} up to half of {m:n}. Try {m:r=1}, then 2, then 3.</li><li>How do you know when to stop? For each larger {m:r}, find the smallest possible value of {m:nCr(n, r)}.</li></ol>
+      <ul class="wrong">
+        <li data-if="16, 120">There is another one with {m:r=3}.</li>
+        <li data-if="10, 16">There is another one with {m:r=1}.</li>
+      </ul>
+      <div class="solution">
+        <p>Because of the symmetry, take {m:r} to be at most half of {m:n}.</p>
+        <p>{m:r=1}: {m:n=120}. {m:r=2}: {m:n(n-1)=240}, so {m:n=16}. {m:r=3}: {m:n(n-1)(n-2)=720}, so {m:n=10}.</p>
+        <p>{m:r=4}: {m:nCr(8, 4)=70} is too small and {m:nCr(9, 4)=126} is too large, so there is none. {m:r=5} or more: {m:n} is at least 10, and the values are at least {m:nCr(10, 5)=252}, which is already too large. {m:r=0} gives 1.</p>
+        <p>So {m:n} is 10, 16, 120 and there are no more. The search ends because, for {m:r} up to half of {m:n}, the values keep growing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

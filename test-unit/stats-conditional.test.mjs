@@ -14,6 +14,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { FIGURES } from '../src/book/stats/figures/conditional.mjs';
+import { isInPushIt } from './support/further-push-it.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const SOURCE = readFileSync(join(ROOT, 'src', 'pages', 'courses', 'a-level-statistics', 'conditional.html'), 'utf8');
@@ -206,10 +207,12 @@ const TYPED = [
   { find: 'A bulb does not flower', value: () => div(mul(...d('0.25 0.2')), pathSum(d('0.75 0.06'), d('0.25 0.2'))), wrongs: { 0.2: () => q('0.2'), 0.05: () => mul(...d('0.25 0.2')) } },
 ];
 
+// the optional "Push it!" questions have their own table, in stats-push-it.test.mjs: the table here is for the taught questions
+const taught = typed.filter((question) => !isInPushIt(SOURCE, question.block));
 test('every typed question is in the table above, once (a new question cannot slip past these checks)', () => {
-  const covered = TYPED.map((entry) => findQuestion(entry.find, typed));
+  const covered = TYPED.map((entry) => findQuestion(entry.find, taught));
   assert.equal(new Set(covered).size, TYPED.length, 'two table entries find the same question');
-  assert.deepEqual(typed.filter((question) => !covered.includes(question)).map((question) => plain(question.text).slice(0, 80)), []);
+  assert.deepEqual(taught.filter((question) => !covered.includes(question)).map((question) => plain(question.text).slice(0, 80)), []);
 });
 
 test('every key is the answer worked out here, written exactly as its question asks', () => {

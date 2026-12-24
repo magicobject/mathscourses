@@ -16,6 +16,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { FIGURES } from '../src/book/stats/figures/discrete-distributions.mjs';
+import { isInPushIt } from './support/further-push-it.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const SOURCE = readFileSync(join(ROOT, 'src', 'pages', 'courses', 'a-level-statistics', 'discrete-distributions.html'), 'utf8');
@@ -218,10 +219,12 @@ function tireeNovember() {
   return { byYear, none: frac(count((d) => d === 0), byYear.length), atLeastOne: frac(count((d) => d >= 1), byYear.length), counts: [0, 1, 2, 3].map((d) => count((days) => days === d)), estimated: rows.filter((cells) => cells[column('estimated')] === 'yes').map((cells) => cells[column('year')]) };
 }
 
+// the optional "Push it!" questions have their own table, in stats-push-it.test.mjs: the table here is for the taught questions
+const taught = typed.filter((question) => !isInPushIt(SOURCE, question.block));
 test('every typed question is in the table above, once (a new question cannot slip past these checks)', () => {
-  const covered = TYPED.map((entry) => findQuestion(entry.find, typed));
+  const covered = TYPED.map((entry) => findQuestion(entry.find, taught));
   assert.equal(new Set(covered).size, TYPED.length, 'two table entries find the same question');
-  const left = typed.filter((question) => !covered.includes(question)).map((question) => plain(question.text).slice(0, 80));
+  const left = taught.filter((question) => !covered.includes(question)).map((question) => plain(question.text).slice(0, 80));
   assert.deepEqual(left, []);
 });
 

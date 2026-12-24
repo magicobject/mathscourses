@@ -13,6 +13,7 @@ import { TOPIC_EXTRAS } from '../src/book/fstats/topics/continuous-mean-variance
 import { GLOSSARY_ENTRIES } from '../src/book/fstats/glossary/continuous-mean-variance.mjs';
 import { matches } from '../public/js/book-answer.mjs';
 import { roundedWrongForms } from './support/rounded-wrong-forms.mjs';
+import { isInPushIt } from './support/further-push-it.mjs';
 
 const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-statistics', 'continuous-mean-variance.html'), 'utf8');
 
@@ -161,10 +162,12 @@ const CASES = [
 ];
 
 const questionsFor = (testCase) => typed.filter((q) => q.text.includes(testCase.q));
+// the optional "Push it!" questions have their own table, in fstats-push-it.test.mjs: the table here is for the taught questions
+const taught = typed.filter((q) => !isInPushIt(page, q.block));
 test('every typed-answer question on the page has a recomputed case, and every case is on the page', () => {
-  assert.equal(CASES.length, typed.length, `${typed.length} typed questions on the page`);
+  assert.equal(CASES.length, taught.length, `${taught.length} typed questions on the page`);
   for (const testCase of CASES) assert.equal(questionsFor(testCase).length, 1, `"${testCase.q.slice(0, 60)}" should match exactly one typed question`);
-  assert.deepEqual(CASES.map((testCase) => questionsFor(testCase)[0]), typed, 'the cases are in page order');
+  assert.deepEqual(CASES.map((testCase) => questionsFor(testCase)[0]), taught, 'the cases are in page order');
 });
 
 for (const testCase of CASES) {
@@ -369,7 +372,7 @@ test('the board line names all four boards, and the Edexcel lesson and every que
   const flip = page.indexOf('<section class="flip-section">');
   for (const q of questions.filter((x) => page.indexOf(x.block) > lessonSix && page.indexOf(x.block) < flip)) assert.match(q.text, /\[Edexcel\]/);
   const questionThree = page.slice(page.indexOf('<h3>Question 3'));
-  for (const q of questions.filter((x) => page.indexOf(x.block) > page.indexOf('<h3>Question 3'))) assert.match(q.text, /\[Edexcel\]/);
+  for (const q of questions.filter((x) => page.indexOf(x.block) > page.indexOf('<h3>Question 3') && !isInPushIt(page, x.block))) assert.match(q.text, /\[Edexcel\]/);
   assert.match(questionThree, /^<h3>Question 3 \(6 marks\) \[Edexcel\]/);
   // MEI excludes improper integrals: every density on the page lives on a finite interval
   assert.doesNotMatch(page, /infinity/);

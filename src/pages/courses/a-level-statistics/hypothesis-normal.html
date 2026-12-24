@@ -968,6 +968,30 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="1.98" data-mode="value">
+      <p class="qtext">Two researchers each test {m:H_0}: {m:mu=50} against {m:H_1}: {m:mu>50} at the 5% level. They take separate random samples of the same size from the same normal population, whose standard deviation is known. One gets {m:z=1.3} and the other gets {m:z=1.5}, so neither result is significant. They then put their two samples together and test again. Find the new value of {m:z}, to 2 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>The samples are the same size, so the mean of all the values is halfway between the two sample means.</li><li>There are twice as many values. What does that do to the standard deviation of the sample mean?</li></ol>
+      <ul class="wrong">
+        <li data-if="1.4">That is halfway between the two z-values. But the combined sample is twice as big, so its mean has a smaller standard deviation.</li>
+        <li data-if="2.8">You added the z-values. The new mean is halfway between the two sample means, and its standard deviation is divided by {m:sqrt(2)}.</li>
+      </ul>
+      <div class="solution"><p>Let {m:s} be the standard deviation of each sample mean. The two sample means are {m:50+1.3s} and {m:50+1.5s}, so the mean of all the values is halfway between them, {m:50+1.4s}.</p><p>Twice as many values divides the standard deviation of the mean by {m:sqrt(2)}. So {m:z=1.4s/frac(s, sqrt(2))=1.4*sqrt(2)=1.979899}, which is 1.98.</p><p>This is more than 1.6449, and the p-value is 0.0239. The combined result is significant, although neither one was alone: their p-values were 0.0968 and 0.0668. &ldquo;Not significant&rdquo; means not enough evidence yet. It does not mean that there is no effect.</p></div>
+    </div>
+    <div class="q" data-answers="48.08 and 55.92" data-mode="value">
+      <p class="qtext">A random sample of 36 values from a normal population with standard deviation 12 has mean 52. Many people make claims of the form {m:H_0}: {m:mu=mu_0}, each with a different number {m:mu_0}. Every claim is tested with this same sample, in a two-tailed test at the 5% level. The claims that are not rejected are the ones with {m:mu_0} between two numbers. Find these numbers, each to 2 decimal places. Type the two numbers, the smaller first, like <span class="typed">12.34 and 56.78</span>.</p>
+      <ol class="ladder"><li>Here the sample mean is fixed and {m:mu_0} changes. How far can {m:mu_0} be from 52 before the claim is rejected?</li><li>Find the standard deviation of the sample mean. The distance must be less than 1.96 of them.</li></ol>
+      <ul class="wrong">
+        <li data-if="48.71 and 55.29">You put 5% in each tail, with 1.6449. A two-tailed test at 5% puts 0.025 in each, so use 1.96.</li>
+        <li data-if="28.48 and 75.52">You used 12 as the standard deviation. The mean of 36 values has a smaller one: divide by {m:sqrt(36)}.</li>
+      </ul>
+      <div class="solution"><p>The sample mean has standard deviation {m:frac(12, sqrt(36))=2}. A claim is not rejected when 52 is less than {m:1.959964*2=3.919928} away from {m:mu_0}.</p><p>So {m:mu_0} is between {m:52-3.919928=48.080072} and {m:52+3.919928=55.919928}. The numbers are 48.08 and 55.92.</p><p>One sample has tested every possible claim at once. The values between 48.08 and 55.92 are the ones that this sample does not rule out. That says more than a single test, which only gives a yes or no about one number.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

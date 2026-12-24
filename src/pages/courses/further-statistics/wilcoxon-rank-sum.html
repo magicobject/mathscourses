@@ -758,6 +758,39 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="5/9" data-mode="value">
+      <p class="qtext">Sample A is 2, 4, 9. Sample B is 1, 6, 8. Sample C is 3, 5, 7. One value is picked at random from each of two samples, and the larger value wins. A beats B with probability more than a half, and B beats C with probability more than a half. Find the probability that C beats A, as a fraction in its simplest form.</p>
+      <ol class="ladder"><li>Do not guess from the first two results. There are 9 equally likely pairs made of a value from C and a value from A.</li><li>For each value of C, count how many values of A it is above.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.444;0.44;0.4444;4/9">That is the probability that A beats C. It seems natural after the first two results, but count the pairs.</li>
+        <li data-if="1/2">There are 9 equally likely pairs and no ties, so the probability cannot be a half.</li>
+      </ul>
+      <div class="solution">
+        <p>3 is above one value of A (the 2). 5 is above two (2 and 4). 7 is above two (2 and 4). That is {m:1+2+2=5} of the 9 pairs, so C beats A with probability {m:frac(5, 9)}, or 5/9.</p>
+        <p>In the same way A beats B in 5 of 9 pairs ({m:1+1+3=5}), and B beats C in 5 of 9 ({m:0+2+3=5}).</p>
+        <p>So A tends to beat B, B tends to beat C, and C tends to beat A. &ldquo;Tends to be larger&rdquo; does not have to put three groups in order. That is worth remembering before you use rank-sum tests on pairs of samples to put several groups in order.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="23" data-mode="value">
+      <p class="qtext">A rank-sum test has {m:m=5}, {m:n=7} and {m:R_m=38}, with no ties. Every value of the smaller sample is compared with every value of the other sample, which makes 35 pairs. In how many of these pairs is the value from the smaller sample the higher one? The answer can be found without knowing any of the values. Type the number only.</p>
+      <ol class="ladder"><li>The rank of a value tells you how many values, from both samples together, are at or below it.</li><li>Suppose that every value of the smaller sample was below all the others. What would {m:R_m} be? How does {m:R_m} change each time one of them climbs past a value of the other sample?</li></ol>
+      <ul class="wrong">
+        <li data-if="12">That is the number of pairs in which the value from the other sample is higher.</li>
+        <li data-if="38">That is the rank sum. It also counts places that come from values inside the smaller sample itself.</li>
+      </ul>
+      <div class="solution">
+        <p>Put the smaller sample in order. Its lowest value has rank 1 plus the number of values of the other sample below it. Its second lowest has rank 2 plus the number below it, and so on up to the fifth.</p>
+        <p>Add these up: {m:R_m} is {m:1+2+3+4+5=15} plus the number of pairs in which the smaller sample has the higher value.</p>
+        <p>So that number is {m:38-15=23}, and the other sample is higher in the remaining {m:35-23=12} pairs.</p>
+        <p>In general it is {m:R_m-frac(m(m+1), 2)}. The rank sum is really a way of counting wins, pair by pair. If the two populations are the same, you expect about half of the pairs, 17.5 here.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

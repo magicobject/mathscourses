@@ -1306,6 +1306,32 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="8.75" data-mode="value">
+      <p class="qtext">Two students each guess the mean of the same 8 values, and both guess wrong. Asha guesses 5. She subtracts 5 from every value, squares the results and adds them: her total is 120. Ben does the same with his guess, 9, and his total is 88. Find the variance of the 8 values. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Expand {m:(x-5)^2=x^2-10x+25}. Adding this over all 8 values gives an equation in <math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math> and <math alttext="sum of x squared"><mo>&Sigma;</mo><msup><mi>x</mi><mn>2</mn></msup></math>.</li><li>Do the same with {m:(x-9)^2}. Then subtract one equation from the other.</li></ol>
+      <ul class="wrong">
+        <li data-if="7.5">That is the mean. Use it to find the variance.</li>
+        <li data-if="15">That is {m:120/8}, which would be the variance if the mean were 5. It is not.</li>
+        <li data-if="11">That is {m:88/8}, which would be the variance if the mean were 9. It is not.</li>
+      </ul>
+      <div class="solution"><p>Asha: <math alttext="sum of x squared"><mo>&Sigma;</mo><msup><mi>x</mi><mn>2</mn></msup></math> &minus; 10<math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math> + 200 = 120. Ben: <math alttext="sum of x squared"><mo>&Sigma;</mo><msup><mi>x</mi><mn>2</mn></msup></math> &minus; 18<math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math> + 648 = 88.</p><p>Subtract: 8<math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math> &minus; 448 = 32, so <math alttext="sum of x"><mo>&Sigma;</mo><mi>x</mi></math> = 60 and the mean is {m:60/8=7.5}.</p><p>Then <math alttext="sum of x squared"><mo>&Sigma;</mo><msup><mi>x</mi><mn>2</mn></msup></math> = {m:120-200+600=520}, and the variance is {m:520/8-7.5^2=65-56.25=8.75}.</p><p>Check with Asha&rsquo;s guess, which is 2.5 away from the mean: {m:120/8=15}, and {m:15-2.5^2=8.75}. A wrong guess always makes the total too big, so the mean is the guess with the smallest total.</p></div>
+    </div>
+    <div class="q" data-answers="24" data-mode="value">
+      <p class="qtext">Five values all lie from 0 to 10, and they need not be different. What is the greatest variance they can have, dividing by the number of values? Give your answer as a whole number. Type the number only.</p>
+      <ol class="ladder"><li>Keep four of the values fixed and slide the fifth. Where does it make the spread greatest?</li><li>Only 0s and 10s need checking. How many of each?</li></ol>
+      <ul class="wrong">
+        <li data-if="25">That needs half of the values at 0 and half at 10. Five values cannot be split in half.</li>
+        <li data-if="20">That is the variance of 0, 0, 5, 10 and 10. Moving the 5 to an end makes the spread greater.</li>
+        <li data-if="16">That is the variance with four values at one end and one at the other. A more even split does better.</li>
+      </ul>
+      <div class="solution"><p>Keep four values fixed and let the fifth be {m:x}. The variance is a quadratic in {m:x}, and its {m:x^2} term is {m:frac(1, 5)x^2-frac(1, 25)x^2}, which is positive. So its graph is U-shaped, and between 0 and 10 it is greatest at an end. This is true for each value in turn, so only 0s and 10s need checking.</p><p>With one 10 and four 0s, the variance is {m:100/5-2^2=16}. With two 10s and three 0s, it is {m:200/5-4^2=24}. Swapping the 0s and 10s gives the same variances, and five equal values give 0.</p><p>So the greatest variance is 24, from two values at one end and three at the other.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

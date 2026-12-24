@@ -1221,6 +1221,32 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">A fair dice has 7 faces, numbered 1 to 7. Event {m:A} happens on {m:a} of the faces, event {m:B} on {m:b} of the faces, and both happen on {m:c} of the faces. Neither event is certain or impossible. Whatever events you choose, {m:A} and {m:B} are never independent. Which reason proves it?</p>
+      <ul class="options">
+        <li data-correct>Independence needs 7 to be a factor of a times b, but 7 is prime and both a and b are from 1 to 6</li>
+        <li data-why="Independent events do not need a probability of one half. On a fair 9-sided dice, &ldquo;at most 3&rdquo; and &ldquo;1, 4 or 7&rdquo; are independent, and 9 is odd.">7 is odd, so no event can have probability one half</li>
+        <li data-why="Two events about one roll can be independent. On a fair six-sided dice, &ldquo;even&rdquo; and &ldquo;at most 4&rdquo; are.">Both events are about the same roll, so one must affect the other</li>
+      </ul>
+      <ol class="ladder"><li>Write {m:P(A)}, {m:P(B)} and {m:P(A intersect B)} as fractions, and put them into the test for independence.</li><li>Clear the fractions. What does the equation say about the factors of {m:ab}?</li></ol>
+      <div class="solution"><p>Independence needs {m:frac(c, 7)=frac(a, 7)*frac(b, 7)}. Multiply both sides by 49: {m:7c=ab}.</p><p>So 7 is a factor of {m:ab}. As 7 is prime, it must then be a factor of {m:a} or of {m:b}. Neither can be 0 or 7, because neither event is impossible or certain, so both are from 1 to 6, and none of those has a factor of 7.</p><p>So independence needs 7 to be a factor of a times b, but 7 is prime and both a and b are from 1 to 6: it cannot happen. The same proof works for any prime number of faces. It fails for 6 faces, because 6 is {m:2*3}.</p></div>
+    </div>
+    <div class="q" data-answers="0.37" data-mode="value">
+      <p class="qtext">{m:P(A)=0.72} and {m:P(B)=0.65}. Nothing else is known about {m:A} and {m:B}. Find the least value that {m:P(A intersect B)} could have. Give your answer as an exact decimal. Type the number only.</p>
+      <ol class="ladder"><li>A smaller overlap means a bigger union. How big can a union be?</li><li>Put the biggest possible {m:P(A union B)} into the addition rule.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">Then {m:P(A union B)} would be {m:0.72+0.65=1.37}, which is more than 1.</li>
+        <li data-if="0.468">That is {m:0.72*0.65}, the value if the events are independent. The overlap can be smaller than that.</li>
+        <li data-if="0.65">That is the greatest value, when {m:B} is completely inside {m:A}.</li>
+      </ul>
+      <div class="solution"><p>{m:P(A intersect B)=0.72+0.65-P(A union B)}. The union is at most 1, so the overlap is at least {m:0.72+0.65-1=0.37}. This happens when at least one of the events always happens.</p><p>The overlap is greatest when {m:B} is completely inside {m:A}, and then it is 0.65. So {m:P(A intersect B)} can be anything from 0.37 to 0.65.</p><p>Independent events are one point in that range: {m:0.72*0.65=0.468}.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

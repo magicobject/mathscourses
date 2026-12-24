@@ -15,6 +15,7 @@ import { TOPIC_EXTRAS } from '../src/book/fstats/topics/functions-of-random-vari
 import { GLOSSARY_ENTRIES } from '../src/book/fstats/glossary/functions-of-random-variables.mjs';
 import { matches } from '../public/js/book-answer.mjs';
 import { roundedWrongForms } from './support/rounded-wrong-forms.mjs';
+import { isInPushIt } from './support/further-push-it.mjs';
 
 const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-statistics', 'functions-of-random-variables.html'), 'utf8');
 
@@ -211,8 +212,10 @@ const CASES = [
 ];
 
 const questionsFor = (testCase) => typed.filter((q) => q.text.includes(testCase.q));
+// the optional "Push it!" questions have their own table, in fstats-push-it.test.mjs: the table here is for the taught questions
+const taught = typed.filter((q) => !isInPushIt(page, q.block));
 test('every typed-answer question on the page has a recomputed case, and every case is on the page', () => {
-  assert.equal(CASES.length, typed.length, `${typed.length} typed questions on the page`);
+  assert.equal(CASES.length, taught.length, `${taught.length} typed questions on the page`);
   for (const testCase of CASES) assert.equal(questionsFor(testCase).length, 1, `"${testCase.q.slice(0, 60)}" should match exactly one typed question`);
 });
 
@@ -378,7 +381,7 @@ test('no typed question shares three or more numbers with an earlier worked exam
 
 test('no ladder prints an evaluated number or expression: every number in it is in its own question, and it says what to do', () => {
   const numbersOf = (html) => (html.replace(/<[^>]+>/g, ' ').match(/\d+(?:\.\d+)?/g) ?? []).map(Number);
-  assert.equal(questions.length, 39);
+  assert.equal(questions.filter((q) => !isInPushIt(page, q.block)).length, 39); // the rule below is for the "Push it!" questions too
   for (const q of questions) {
     assert.doesNotMatch(q.ladder, /\]_/, q.text.slice(0, 50));
     const allowed = new Set([...numbersOf(q.text), 0, 0.5, 1, 2, 3]);

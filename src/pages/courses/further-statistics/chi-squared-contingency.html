@@ -1022,6 +1022,38 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="7" data-mode="value">
+      <p class="qtext">A 2 by 3 table of counts gives {m:X^2=0.9}. A much larger survey finds exactly the same proportions, so every count in the table is multiplied by the same whole number. Find the smallest whole number that makes the result significant at the 5% level. Type the number only.</p>
+      <ol class="ladder"><li>Every {m:O} is multiplied by the same number. What happens to every {m:E}, and to one contribution {m:frac((O-E)^2, E)}?</li><li>Find the critical value for this shape of table, and see how many times larger {m:X^2} has to be.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That multiplies {m:X^2} by the square of the number. The numerator of each contribution is multiplied by the square of the number, but its denominator is multiplied by the number too.</li>
+        <li data-if="6">That is rounded down. {m:X^2} would be 5.4, which is still below the critical value.</li>
+      </ul>
+      <div class="solution">
+        <p>Multiply every count by {m:k}. Then every {m:E} is multiplied by {m:k} too, so {m:(O-E)^2} is multiplied by {m:k^2} and is divided by an {m:E} that is {m:k} times as large. Each contribution is multiplied by {m:k}, and so is {m:X^2}.</p>
+        <p>A 2 by 3 table has {m:nu=2}, so the critical value is 5.991. {m:0.9k>=5.991} gives {m:k>=6.66}, so the smallest whole number is 7.</p>
+        <p>The pattern in the table is no stronger than before. Only the evidence for it has grown. So significant does not mean strong, and percentages alone cannot be tested: they hide how many people were asked.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="25.92" data-mode="value">
+      <p class="qtext">Two groups are asked whether they play video games and whether they go to bed before 9 pm. Of 100 children, 64 do both, 16 play but go to bed later, 16 do not play but go to bed early, and 4 do neither. Of 100 adults the numbers, in the same order, are 4, 16, 16 and 64. For each group on its own, the value of {m:X^2} is 0. The two groups are now added together to make one 2 by 2 table of 200 people. Find {m:X^2} for that table, without Yates&rsquo; correction. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Add the matching counts first. What are the row totals and the column totals of the new table?</li><li>All four expected frequencies come out the same. Find the gap between observed and expected in each cell.</li></ol>
+      <ul class="wrong">
+        <li data-if="0">That adds the two statistics. {m:X^2} for a combined table is not the sum of the two values: work it out from the new counts.</li>
+        <li data-if="12.96">That adds the contributions of only two of the four cells.</li>
+      </ul>
+      <div class="solution">
+        <p>The combined counts are 68, 32, 32 and 68, and every total is 100. So every expected frequency is {m:frac(100*100, 200)=50}, and every gap is 18.</p>
+        <p>{m:X^2=4*frac(18^2, 50)=25.92}. With {m:nu=1} the critical value at the 1% level is 6.635, so this looks like very strong evidence.</p>
+        <p>Yet neither group has any association: 80 of the 100 children go to bed early, and it is the same proportion, 80%, for those who play and those who do not. For adults it is 20% both ways. Children play more and go to bed earlier, so mixing the groups creates a pattern that is in neither.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

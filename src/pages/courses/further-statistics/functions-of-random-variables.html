@@ -630,6 +630,40 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="2/3" data-mode="value">
+      <p class="qtext">{m:X} is equally likely to be anywhere from {m:-1} to 2, so {m:F(x)=frac(x+1, 3)} for {m:x} from {m:-1} to 2. {m:Y=X^2}. This function goes down and then up, so the usual step from {m:G(y)} to one value of {m:F} does not work. Find {m:g(0.25)}, the density of {m:Y} at {m:y=0.25}, as a fraction in its simplest form.</p>
+      <ol class="ladder"><li>Go back to {m:G(y)=P(Y<=y)=P(X^2<=y)}. For {m:y=0.25}, which values of {m:X} make this true?</li><li>For {m:y} below 1, {m:X} can be on either side of 0. Write {m:G(y)} as a difference of two values of {m:F}, and then differentiate.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.333;0.33;0.3333;1/3">That uses only the positive square root. {m:X=-0.5} also gives {m:Y=0.25}.</li>
+        <li data-if="1/6">That multiplies by {m:sqrt(y)} where it should divide. Differentiate {m:sqrt(y)} again.</li>
+      </ul>
+      <div class="solution">
+        <p>For {m:y} from 0 to 1, {m:X^2<=y} means that {m:X} is between {m:-sqrt(y)} and {m:sqrt(y)}, and both are in the interval from {m:-1} to 2.</p>
+        <p>{m:G(y)=F(sqrt(y))-F(-sqrt(y))}, which is {m:frac(2 sqrt(y), 3)}. So {m:g(y)=frac(1, 3 sqrt(y))}. At {m:y=0.25} the square root is 0.5, so {m:g(0.25)=frac(1, 1.5)=frac(2, 3)}, or 2/3.</p>
+        <p>For {m:y} from 1 to 4, {m:-sqrt(y)} is below {m:-1}, so only the positive root counts: {m:G(y)=F(sqrt(y))=frac(sqrt(y)+1, 3)} and {m:g(y)=frac(1, 6 sqrt(y))}.</p>
+        <p>Check: the first part has area {m:G(1)=frac(2, 3)} and the second has {m:frac(1, 3)}, which add up to 1. The density halves suddenly at {m:y=1}, where one of the two roots drops out.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="0.3" data-mode="value">
+      <p class="qtext">{m:X} is a continuous random variable. You are not told its distribution, only that its cumulative distribution function {m:F} is increasing. A new variable is made by putting {m:X} into its own {m:F} and squaring: {m:Y=(F(X))^2}. Find {m:P(Y<=0.09)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>It looks as if something is missing, but nothing is. First undo the square.</li><li>You now need the probability that {m:F(X)} is at most some number. Undo {m:F} with its inverse, then remember what {m:F} means.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.09">That is {m:P(F(X)<=0.09)}. There is a square to undo first.</li>
+        <li data-if="0.0081">That squares 0.09. To undo the square, take the square root.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:F(X)} is never negative, so {m:(F(X))^2<=0.09} means that {m:F(X)<=0.3}.</p>
+        <p>{m:F} is increasing, so this is {m:X<=F^(-1)(0.3)}. The probability that {m:X} is at most some number is {m:F} of that number, and {m:F(F^(-1)(0.3))=0.3}. So the answer is 0.3.</p>
+        <p>The distribution of {m:X} never mattered. For every such {m:X}, and every number {m:y} from 0 to 1, {m:P(F(X)<=y)=y}: the variable {m:F(X)} is equally likely to be anywhere from 0 to 1.</p>
+        <p>Run it backwards and you have the reason why the Flip it method works. Start with a random number that is equally likely to be anywhere from 0 to 1, put it into {m:F^(-1)}, and you get a value with any distribution you like. Computers make random values this way.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

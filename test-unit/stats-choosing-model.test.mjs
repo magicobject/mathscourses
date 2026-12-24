@@ -18,6 +18,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { matches } from '../public/js/book-answer.mjs';
 import { AT_LEAST_NINE, FIGURES, OXFORD_NOVEMBER_CLASSES, PRINTED_DICE_COUNTS } from '../src/book/stats/figures/choosing-model.mjs';
+import { isInPushIt } from './support/further-push-it.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const PAGES = join(ROOT, 'src', 'pages', 'courses', 'a-level-statistics');
@@ -311,10 +312,12 @@ const TYPED = [
   { find: 'between 56 and 65 grams', work: normalProb(60, 9, { lower: 56, upper: 65 }), wrongs: { 0.0912: () => Phi((56 - 60) / 3), 0.382: () => normalProb(60, 81, { lower: 56, upper: 65 }).value } },
 ];
 
+// the optional "Push it!" questions have their own table, in stats-push-it.test.mjs: the table here is for the taught questions
+const taught = typed.filter((question) => !isInPushIt(SOURCE, question.block));
 test('every typed question is in the table above, once (a new question cannot slip past these checks)', () => {
-  const covered = TYPED.map((entry) => findQuestion(entry.find, typed));
+  const covered = TYPED.map((entry) => findQuestion(entry.find, taught));
   assert.equal(new Set(covered).size, TYPED.length, 'two table entries find the same question');
-  assert.deepEqual(typed.filter((question) => !covered.includes(question)).map((question) => plain(question.text).slice(0, 80)), []);
+  assert.deepEqual(taught.filter((question) => !covered.includes(question)).map((question) => plain(question.text).slice(0, 80)), []);
 });
 
 test('every key is the answer worked out here, written to exactly the accuracy its question states', () => {

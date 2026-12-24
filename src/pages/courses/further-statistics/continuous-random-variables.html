@@ -759,6 +759,40 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-type="mc">
+      <p class="qtext">{m:f(x)=frac(1, 2 sqrt(x))} for {m:0<x<=1}, and {m:f(x)=0} for every other {m:x}. Close to {m:x=0} the graph rises without limit. Which statement is right?</p>
+      <ul class="options">
+        <li data-correct>It is a density: the area from {m:a} to 1 is {m:1-sqrt(a)}, which gets as close to 1 as you like as {m:a} gets close to 0.</li>
+        <li data-why="A height can be more than 1. A density that is 5 everywhere from 0 to 0.2, and 0 elsewhere, has area 1.">It is not a density, because {m:f(x)} is more than 1 for some values of {m:x}.</li>
+        <li data-why="The graph is very high only over a very narrow strip. Find the area from a small number up to 1 and see what happens.">It is not a density, because {m:f(x)} has no greatest value, so the area cannot be found.</li>
+      </ul>
+      <ol class="ladder"><li>A probability is an area, not a height. Which two rules must a density follow?</li><li>Integrate from {m:a} to 1, where {m:a} is a small positive number. Then let {m:a} get smaller.</li></ol>
+      <div class="solution">
+        <p>{m:f(x)} is never negative. For the area, {m:int(a, 1) f(x) dx=1-sqrt(a)}, because {m:sqrt(x)} differentiates to {m:frac(1, 2 sqrt(x))}.</p>
+        <p>For {m:a=0.01} the area is 0.9, and for {m:a=0.0001} it is 0.99. It tends to 1.</p>
+        <p>So the right statement is: It is a density: the area from {m:a} to 1 is {m:1-sqrt(a)}, which gets as close to 1 as you like as {m:a} gets close to 0. A tall graph can still have a small area, if the tall part is narrow enough.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="0.19" data-mode="value">
+      <p class="qtext">From {m:x=0} to {m:x=10} the graph of a density is one straight line. It can slope up, slope down or be flat, and the density is 0 everywhere else. Find the greatest possible value of {m:P(X<1)}. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>To make {m:P(X<1)} large, the line should start high at {m:x=0} and slope down. What stops it from being as steep as you like?</li><li>The area under the line is 1, and the line must not go below 0 at {m:x=10}. Use both facts to find the greatest height at {m:x=0}.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.1">That is for a flat line. A line that slopes down puts more area below {m:x=1}.</li>
+        <li data-if="0.2">That is the greatest height at {m:x=0}. The line falls between 0 and 1, so the area there is a little less than a rectangle of that height.</li>
+      </ul>
+      <div class="solution">
+        <p>Let the height be {m:k} at {m:x=0} and {m:h} at {m:x=10}. The shape is a trapezium of area 1, so {m:frac(10(k+h), 2)=1} and {m:k+h=0.2}.</p>
+        <p>The line is not negative at either end, so {m:h>=0}. That means {m:k<=0.2}.</p>
+        <p>The height at {m:x=1} is {m:0.9k+0.1h}, so {m:P(X<1)=frac(k+0.9k+0.1h, 2)=0.95k+0.05h}. Put {m:h=0.2-k}: this is {m:0.01+0.9k}, which grows as {m:k} grows.</p>
+        <p>So take {m:k=0.2} and {m:h=0}: the greatest value is {m:0.01+0.18=0.19}. The rule that a density is never negative is what sets the limit.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

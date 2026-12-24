@@ -977,6 +977,32 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="0.0547" data-mode="value">
+      <p class="qtext">Ten values are taken at random, independently, from a normal distribution. Nobody tells you its mean or its standard deviation. Find the probability that at least 8 of the ten values are above the mean of the distribution, to 4 decimal places. Type the number only.</p>
+      <ol class="ladder"><li>Do not standardise. For one value, what is the probability that it is above the mean?</li><li>Each value is either above the mean or not. Choose a model for the number that are above.</li></ol>
+      <ul class="wrong">
+        <li data-if="0.0439">That is the probability of exactly 8. &ldquo;At least 8&rdquo; includes 9 and 10.</li>
+        <li data-if="0.0107">That is the probability of more than 8. &ldquo;At least 8&rdquo; includes 8.</li>
+        <li data-if="0.9453">That is the probability of at most 7. Take it away from 1.</li>
+      </ul>
+      <div class="solution"><p>A normal distribution is symmetrical about its mean, so each value is above the mean with probability 0.5, whatever the mean and standard deviation are.</p><p>The values are independent, so the number above the mean is {m:X sim B(10, 0.5)}. Then {m:P(X>=8)=1-P(X<=7)=1-0.945313=0.054687}, which is 0.0547.</p><p>The missing numbers never mattered. The same answer holds for any continuous distribution that is symmetrical about its mean.</p></div>
+    </div>
+    <div class="q" data-answers="0.169" data-mode="value">
+      <p class="qtext">A computer picks three digits from 0 to 9 at random, independently, with each digit equally likely. Find the probability that the largest of the three is 7. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>&ldquo;The largest is at most 7&rdquo; means that all three digits are at most 7.</li><li>Find the probability that the largest is at most 7. Which of those results do you not want?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.512">That is the probability that the largest is at most 7. It includes results with no 7 at all.</li>
+        <li data-if="0.271">That is the probability of at least one 7. Some of those results also have an 8 or a 9.</li>
+        <li data-if="0.1">One digit is 7 with probability 0.1, but the largest of three is not equally likely to be each digit.</li>
+      </ul>
+      <div class="solution"><p>The largest is at most 7 when all three digits are from 0 to 7: the probability is {m:0.8^3=0.512}.</p><p>The largest is at most 6 when all three are from 0 to 6: the probability is {m:0.7^3=0.343}.</p><p>The largest is exactly 7 when it is at most 7 but not at most 6: {m:0.512-0.343=0.169}.</p><p>One digit is uniform, but the largest of three is not. The same working gives {m:1-0.9^3=0.271} for a largest digit of 9, and only 0.001 for 0.</p></div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>

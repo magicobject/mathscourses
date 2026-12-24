@@ -12,6 +12,7 @@ import { FIGURES } from '../src/book/fstats/figures/chi-squared-contingency.mjs'
 import { TOPIC_EXTRAS } from '../src/book/fstats/topics/chi-squared-contingency.mjs';
 import { GLOSSARY_ENTRIES } from '../src/book/fstats/glossary/chi-squared-contingency.mjs';
 import { roundedWrongForms } from './support/rounded-wrong-forms.mjs';
+import { isInPushIt } from './support/further-push-it.mjs';
 
 const page = readFileSync(join(import.meta.dirname, '..', 'src', 'pages', 'courses', 'further-statistics', 'chi-squared-contingency.html'), 'utf8');
 
@@ -127,10 +128,12 @@ const CASES = [
   { q: 'Hence find the contribution', keys: [sf(contributionsOf(DOGS)[0][0])], wrongs: [sf(contributionsOf(DOGS, { divideByObserved: true })[0][0])], figures: 3 },
 ];
 
+// the optional "Push it!" questions have their own table, in fstats-push-it.test.mjs: the table here is for the taught questions
+const taught = typed.filter((q) => !isInPushIt(page, q.block));
 test('every typed-answer question on the page has a recomputed case, and every case is on the page', () => {
-  assert.equal(CASES.length, typed.length, `${typed.length} typed questions on the page`);
+  assert.equal(CASES.length, taught.length, `${taught.length} typed questions on the page`);
   for (const testCase of CASES) {
-    const matches = typed.filter((q) => q.text.includes(testCase.q));
+    const matches = taught.filter((q) => q.text.includes(testCase.q));
     assert.equal(matches.length, 1, `"${testCase.q}" should match exactly one typed question, matched ${matches.length}`);
   }
 });

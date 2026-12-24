@@ -929,6 +929,40 @@
   </div>
 </section>
 
+<section class="ckw">
+  <div class="wrap narrow">
+    <h2>Push it!</h2>
+    <div class="q" data-answers="2" data-mode="value">
+      <p class="qtext">Two independent investments have the same mean return. Their returns have variances 3 and 6. You put a fraction {m:a} of your money in the first and the rest in the second. Find the smallest possible variance of your return. Give the exact value. Type the number only.</p>
+      <ol class="ladder"><li>Write your return as {m:aX+(1-a)Y}. The mean is the same whatever {m:a} is. What is the variance?</li><li>The variance is a quadratic in {m:a}. Complete the square, or differentiate.</li></ol>
+      <ul class="wrong">
+        <li data-if="3">That is the variance if you put everything in the safer one. A little of the riskier one makes the variance smaller still.</li>
+        <li data-if="2.25">That is for equal shares. A larger share in the safer one does better.</li>
+      </ul>
+      <div class="solution">
+        <p>{m:Var(aX+(1-a)Y)=3a^2+6(1-a)^2}, which multiplies out to {m:9a^2-12a+6}.</p>
+        <p>Complete the square: {m:9(a-frac(2, 3))^2+2}. The square is never negative, so the least variance is 2, when {m:a=frac(2, 3)}.</p>
+        <p>That is smaller than 3 and smaller than 6: the mixture is safer than either of its parts. It works because the two are independent, so a bad result in one is often balanced by the other.</p>
+        <p>The best shares are {m:frac(2, 3)} and {m:frac(1, 3)}, in the ratio {m:frac(1, 3)} to {m:frac(1, 6)}: one over each variance.</p>
+      </div>
+    </div>
+    <div class="q" data-answers="1" data-mode="value">
+      <p class="qtext">At a party 50 people leave their hats at the door. The hats are mixed up and handed back at random, one to each person. Find the mean number of people who get their own hat. Type the number only.</p>
+      <ol class="ladder"><li>The full distribution is very hard to find. Can you write the number of people who get their own hat as a sum of 50 much smaller random variables?</li><li>Give each person a variable that is 1 if they get their own hat and 0 if they do not. What is the mean of each one? Does adding means need independence?</li></ol>
+      <ul class="wrong">
+        <li data-if="0.02">That is the mean for one person: the probability that he or she gets the right hat. There are 50 people to add up.</li>
+        <li data-if="25">Each person gets the right hat with probability {m:frac(1, 50)}, not {m:frac(1, 2)}.</li>
+      </ul>
+      <div class="solution">
+        <p>Let {m:X_1} be 1 if the first person gets the right hat and 0 if not, and so on for all 50 people. The number who get their own hat is {m:X_1+X_2+"..."+X_50}.</p>
+        <p>Each person is equally likely to be given any of the 50 hats, so each of these variables has mean {m:frac(1, 50)}.</p>
+        <p>Means add for any variables, so the mean is {m:50*frac(1, 50)=1}. With 5 people or 5 million the answer is the same.</p>
+        <p>The variables are not independent. If 49 people have their own hats, so has the last. The rule for means does not need independence, and that is what makes this work. The rule for variances does.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap narrow">
     <h2>I can&hellip;</h2>
