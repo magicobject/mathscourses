@@ -80,12 +80,12 @@ const isWideCheckPage = (page) => SERIES_AND_COMPLEX_PAGES.includes(page) || CLA
 // Wide-check pages where the main-expression check does not fit, and why. The sum and matrix checks still run there.
 const EXPRESSION_CHECK_DOES_NOT_FIT = new Map([
   [
-    'maclaurin',
-    "nearly every question gives its own function and asks for f''(0), f'''(0) or y''(0), so the first expression after the verb is that notation, not data",
-  ],
-  [
     'series-solutions-de',
     "nearly every question gives its own equation and asks for y''(0), y'''(0) or y''''(0), so the first expression after the verb is that notation, not data",
+  ],
+  [
+    'maclaurin',
+    "nearly every question gives its own function and asks for f''(0), f'''(0) or y''(0), so the first expression after the verb is that notation, not data",
   ],
 ]);
 
