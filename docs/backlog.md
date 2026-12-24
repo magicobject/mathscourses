@@ -250,6 +250,8 @@ Design an amazing, really engaging KS1 course (Years 1 and 2, ages 5 to 7) for t
 
 ## Idea: review the maths syllabuses outside England (owner, 7 Dec 2026)
 
+**Decision (24 Dec 2026): only the Irish Republic is being considered for now, and no mapping page is needed.** The review is in [ireland-syllabus-review.md](ireland-syllabus-review.md). Scotland, Wales, Northern Ireland and the Welsh-language question below are parked.
+
 Every course here follows England's National Curriculum (KS1 to KS3) and the English exam boards (GCSE, A level). Review what that leaves out for learners elsewhere in the UK, and recommend what, if anything, to add.
 
 - **Scotland:** Curriculum for Excellence (Early to Fourth levels) and SQA National 5, Higher and Advanced Higher. Different stages, names and content order; National 5 and Higher do not map one-to-one onto GCSE and A level. Recommend: a mapping page, tagged topics, or a separate route.
