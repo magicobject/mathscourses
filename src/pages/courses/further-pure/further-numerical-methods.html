@@ -524,7 +524,7 @@
       <ol class="steps">
         <li>Step 1 ({m:x_0=0}, {m:y_0=1}): {m:k_1=0.1(0+1)=0.1000} and {m:k_2=0.1(0.1+1.1000)=0.1200}. So {m:y_1=1+frac(1, 2)(0.1000+0.1200)=1.1100}.</li>
         <li>Step 2 ({m:x_1=0.1}, {m:y_1=1.1100}): {m:k_1=0.1(0.1+1.1100)=0.1210} and {m:k_2=0.1(0.2+1.2310)=0.1431}. So {m:y_2=1.1100+frac(1, 2)(0.1210+0.1431)=1.24205}, to 5 decimal places.</li>
-        <li>The exact solution is {m:y=2e^x-x-1}, so {m:y(0.2)=1.2428}. Euler&rsquo;s method with the same {m:h} gives {m:1.2200}. The improved method is out by {m:-0.0008}, against {m:-0.0228} for Euler&rsquo;s method.</li>
+        <li>The exact solution is {m:y=2e^x-x-1}, so {m:y(0.2)=1.2428}. Euler&rsquo;s method with the same {m:h} gives {m:1.2200}. The averaging form is out by {m:-0.0008}, against {m:-0.0228} for Euler&rsquo;s method.</li>
       </ol>
     </div>
     <div class="worked">
@@ -542,7 +542,7 @@
       <ol class="steps">
         <li>{m:k_1=0.25y} and {m:k_2=0.25(y+0.25y)=0.3125y}, so each step gives {m:y_(r+1)=y+frac(1, 2)(0.25y+0.3125y)=1.28125y}.</li>
         <li>Four steps take {m:x} from 0 to 1, so {m:y(1)} is about {m:1.28125^4=2.6949}.</li>
-        <li>The exact value is {m:e=2.7183}. Euler&rsquo;s method with the same {m:h} gives {m:1.25^4=2.4414}. The improved method is much closer.</li>
+        <li>The exact value is {m:e=2.7183}. Euler&rsquo;s method with the same {m:h} gives {m:1.25^4=2.4414}. The averaging form is much closer.</li>
       </ol>
     </div>
     <div class="worked">
@@ -550,7 +550,7 @@
       <p>Use one step of the improved Euler method (averaging form) with {m:h=0.5} to estimate {m:y(0.5)}, where {m:frac(dy, dx)=6x} and {m:y=1} when {m:x=0}.</p>
       <ol class="steps">
         <li>{m:k_1=0.5*0=0.00} and {m:k_2=0.5(6*0.5)=1.50}. So {m:y_1=1+frac(1, 2)(0+1.5)=1.75}.</li>
-        <li>The exact solution is {m:y=3x^2+1}, and {m:y(0.5)=1.75}: the answer is exact. When the gradient depends only on {m:x}, the improved Euler step is {m:frac(h, 2)(f(x_r)+f(x_(r+1)))}, which is the trapezium rule, and the trapezium rule is exact for a straight line.</li>
+        <li>The exact solution is {m:y=3x^2+1}, and {m:y(0.5)=1.75}: the answer is exact. When the gradient depends only on {m:x}, a step of the averaging form is {m:frac(h, 2)(f(x_r)+f(x_(r+1)))}, which is the trapezium rule, and the trapezium rule is exact for a straight line.</li>
       </ol>
     </div>
     <div class="worked faded">
@@ -578,7 +578,7 @@
         <li>So {m:y(0.6)} is about {m:1.7216}. The exact solution is {m:y=x^2+2x+2-e^x}, which gives {m:1.7379}. Three steps of Euler&rsquo;s method give {m:1.6864}, so the error has fallen from {m:-0.0515} to {m:-0.0163}.</li>
       </ol>
     </div>
-    <p>Lesson 5 shows where this formula comes from: it is the central difference, rearranged.</p>
+    <p>Lesson 5 shows where this formula comes from: it is the central difference, rearranged. To practise AQA&rsquo;s form, go to &ldquo;Check your knowledge: more practice on earlier sections&rdquo;, near the end of the page.</p>
   </div>
 </section>
 
@@ -589,7 +589,7 @@
     <div class="q" data-answers="1.22" data-mode="value">
       <p class="qtext">{m:frac(dy, dx)=2y} with {m:y=1} when {m:x=0}. Use the improved Euler method (averaging form) with {m:h=0.1} to find {m:y_1}. Type only the number.</p>
       <ol class="ladder"><li>{m:k_1=0.1f(0, 1)=0.2}.</li><li>The tangent ends at {m:y=1.2}, so {m:k_2=0.1f(0.1, 1.2)}.</li></ol>
-      <ul class="wrong"><li data-if="1.44">You added {m:k_1} and {m:k_2} without the half. The step is the average, {m:frac(1, 2)(0.2+0.24)=0.22}, so {m:y_1=1.22}, not {m:1+0.44=1.44}.</li><li data-if="1.2">You stopped after {m:k_1}, which is an ordinary Euler step. The improved method also needs {m:k_2=0.24}, and {m:y_1=1+frac(1, 2)(0.2+0.24)=1.22}.</li></ul>
+      <ul class="wrong"><li data-if="1.44">You added {m:k_1} and {m:k_2} without the half. The step is the average, {m:frac(1, 2)(0.2+0.24)=0.22}, so {m:y_1=1.22}, not {m:1+0.44=1.44}.</li><li data-if="1.2">You stopped after {m:k_1}, which is an ordinary Euler step. The averaging form also needs {m:k_2=0.24}, and {m:y_1=1+frac(1, 2)(0.2+0.24)=1.22}.</li></ul>
       <div class="solution"><p>{m:k_1=0.2}, {m:k_2=0.1*2*1.2=0.24}, so {m:y_1=1+frac(1, 2)(0.2+0.24)=1.22}.</p></div>
     </div>
     <div class="q" data-answers="1.24" data-mode="value">
@@ -607,7 +607,7 @@
     <div class="q" data-answers="1.0181" data-mode="value">
       <p class="qtext">{m:frac(dy, dx)=x-y^2} with {m:y=1} when {m:x=1}. Use the improved Euler method (averaging form) with {m:h=0.1} to estimate {m:y(1.2)}, to 4 decimal places.</p>
       <ol class="ladder"><li>Two steps take {m:x} from 1 to 1.2. Keep every digit your calculator gives.</li><li>{m:k_1=0.1(1-1)=0}, so the first tangent ends at {m:y=1}.</li></ol>
-      <ul class="wrong"><li data-if="1.0100">You used Euler&rsquo;s method, with one gradient per step. That gives 1.0100. The improved method averages two gradients and gives 1.0181.</li></ul>
+      <ul class="wrong"><li data-if="1.0100">You used Euler&rsquo;s method, with one gradient per step. That gives 1.0100. The averaging form uses two gradients and gives 1.0181.</li></ul>
       <div class="solution"><p>Step 1: {m:k_1=0.0000} and {m:k_2=0.0100}, so {m:y_1=1.0050}. Step 2: {m:k_1=0.0090} and {m:k_2=0.0172}, so {m:y_2=1.0181}.</p></div>
     </div>
     <div class="q" data-answers="6.5" data-mode="value">
@@ -622,7 +622,7 @@
     <div class="q" data-answers="2" data-mode="value">
       <p class="qtext">How many times is the gradient function {m:f(x, y)} used in one step of the improved Euler method (averaging form)? Type only the number.</p>
       <ol class="ladder"><li>One use gives {m:k_1}.</li><li>What gives {m:k_2}?</li></ol>
-      <ul class="wrong"><li data-if="1">That is Euler&rsquo;s method. The improved method needs a gradient at the start of the step for {m:k_1}, and another at the end of the tangent for {m:k_2}, so it uses {m:f} twice.</li></ul>
+      <ul class="wrong"><li data-if="1">That is Euler&rsquo;s method. The averaging form needs a gradient at the start of the step for {m:k_1}, and another at the end of the tangent for {m:k_2}, so it uses {m:f} twice.</li></ul>
       <div class="solution"><p>{m:k_1} uses {m:f(x_r, y_r)} and {m:k_2} uses {m:f(x_r+h, y_r+k_1)}, so {m:f} is used twice per step.</p></div>
     </div>
     <div class="q" data-type="mc">
@@ -954,7 +954,7 @@
       <p class="qtext"><b>Cleo says:</b> For {m:frac(dy, dx)=x+2y} with {m:y=1} when {m:x=0} and {m:h=0.1}, Euler&rsquo;s method gives {m:y_1=1+0.1(0.1+2)=1.21}. What went wrong?</p>
       <ul class="options">
         <li data-correct>She used the x at the end of the step</li>
-        <li data-why="The improved method is usually more accurate but it is not always better, and the question asks for Euler&rsquo;s method. The fault is in the x value used in the gradient, which should be the one at the start of the step.">She should have used the improved method, which is always better</li>
+        <li data-why="Both improved methods are usually more accurate, but not always, and the question asks for Euler&rsquo;s method. The fault is in the x value used in the gradient, which should be the one at the start of the step.">She should have used an improved Euler method, which is always better</li>
         <li data-why="The value of y at the end of the step is not known until the step is taken. The gradient uses the values at the start, which are x equal to 0 and y equal to 1.">She should have used y = 1.2 in the gradient as well</li>
       </ul>
       <ol class="ladder"><li>Which point is the step taken from?</li><li>Euler&rsquo;s method uses the gradient at the start of the step.</li></ol>
@@ -995,14 +995,14 @@
       <ul class="wrong"><li data-if="0.5871">You gave every middle ordinate the weight 2, which is the trapezium pattern. Simpson&rsquo;s rule weights {m:x=0.5} and {m:x=1.5} by 4. That gives 0.8818, not 0.5871.</li></ul>
       <div class="solution"><p>The ordinates are {m:1.0000}, {m:0.7788}, {m:0.3679}, {m:0.1054}, {m:0.0183}. The first and last add to {m:1.0000+0.0183=1.0183}. The odd-numbered ordinates give {m:4(0.7788+0.1054)=3.5368} and the even-numbered one in the middle gives {m:2*0.3679=0.7358}. The bracket is {m:1.0183+3.5368+0.7358=5.2909}, so {m:S=frac(0.5, 3)*5.2909=0.8818}.</p></div>
     </div>
-    <div class="q" data-answers="-0.468" data-mode="value">
-      <p class="qtext">{m:frac(dy, dx)=2y} with {m:y=1} when {m:x=0} has the exact solution {m:y=e^(2x)}. Use Euler&rsquo;s method with {m:h=0.25} to estimate {m:y(0.5)}, then find the error of the estimate, with its sign, to 3 decimal places.</p>
-      <ol class="ladder"><li>Each step multiplies {m:y} by {m:1+2*0.25=1.5}, so the estimate is {m:1.5^2=2.25}.</li><li>The error is the estimate minus the exact value. The exact value is {m:e}.</li></ol>
+    <div class="q" data-answers="-0.132" data-mode="value">
+      <p class="qtext">{m:frac(dy, dx)=2y} with {m:y=1} when {m:x=0} has the exact solution {m:y=e^(2x)}. Use Euler&rsquo;s method with {m:h=0.15} to estimate {m:y(0.3)}, then find the error of the estimate, with its sign, to 3 decimal places.</p>
+      <ol class="ladder"><li>Each step multiplies {m:y} by {m:1+2*0.15=1.3}, so the estimate is {m:1.3^2=1.69}.</li><li>The error is the estimate minus the exact value. The exact value is {m:e^(0.6)}.</li></ol>
       <ul class="wrong">
-        <li data-if="2.718">You gave the exact value, {m:e=2.718}. The error is the estimate minus the exact value, {m:2.25-2.718=-0.468}.</li>
-        <li data-if="0.468">You found the exact value minus the estimate, {m:2.718-2.25=0.468}. The error is the estimate minus the exact value, so it is negative: the estimate is too small.</li>
+        <li data-if="1.822">You gave the exact value, {m:e^(0.6)=1.822}. The error is the estimate minus the exact value, {m:1.69-1.822=-0.132}.</li>
+        <li data-if="0.132">You found the exact value minus the estimate, {m:1.822-1.69=0.132}. The error is the estimate minus the exact value, so it is negative: the estimate is too small.</li>
       </ul>
-      <div class="solution"><p>{m:y_1=1+0.25*2=1.5} and {m:y_2=1.5+0.25*3=2.25}. The exact value is {m:e=2.7183}, so the error is {m:2.25-2.7183=-0.468}.</p></div>
+      <div class="solution"><p>{m:y_1=1+0.15*2=1.3} and {m:y_2=1.3+0.15*2.6=1.69}. The exact value is {m:e^(0.6)=1.8221}, so the error is {m:1.69-1.8221=-0.132}.</p></div>
     </div>
     <div class="q" data-answers="41" data-mode="value">
       <p class="qtext">The trapezium rule is used with strips of width {m:0.05} on an interval from 1 to 3. How many ordinates are needed? Type only the number.</p>
@@ -1019,7 +1019,7 @@
     <div class="q" data-answers="1.875" data-mode="value">
       <p class="qtext">{m:frac(dy, dx)=2x+y} with {m:y=1} when {m:x=0}. Use one step of the improved Euler method (averaging form) with {m:h=0.5} to find {m:y_1}. Type only the number.</p>
       <ol class="ladder"><li>{m:k_1=0.5f(0, 1)=0.5}, so the tangent ends at {m:y=1.5}.</li><li>{m:k_2=0.5f(0.5, 1.5)=0.5*2.5}.</li></ol>
-      <ul class="wrong"><li data-if="1.5">You used Euler&rsquo;s method: {m:y_1=1+k_1=1.5}. The improved method averages {m:k_1=0.5} and {m:k_2=1.25}, so {m:y_1=1+0.875=1.875}.</li></ul>
+      <ul class="wrong"><li data-if="1.5">You used Euler&rsquo;s method: {m:y_1=1+k_1=1.5}. The averaging form takes the mean of {m:k_1=0.5} and {m:k_2=1.25}, so {m:y_1=1+0.875=1.875}.</li></ul>
       <div class="solution"><p>{m:k_1=0.5}, {m:k_2=0.5(1+1.5)=1.25}, so {m:y_1=1+frac(1, 2)(0.5+1.25)=1.875}.</p></div>
     </div>
     <div class="q" data-answers="18" data-mode="value">
@@ -1095,7 +1095,7 @@
     <div class="q" data-answers="1.2783" data-mode="value" data-marks="3">
       <p class="qtext"><b>(b)</b> [3 marks] Use the improved Euler method (averaging form) with the same step to estimate {m:y(0.5)}, to 4 decimal places.</p>
       <ol class="ladder"><li>First step: {m:k_1=0}, {m:k_2=0.25f(0.25, 1)=0.125}, so {m:y_1=1.0625}.</li><li>Second step: use {m:x=0.25} and {m:y=1.0625} for {m:k_1}.</li></ol>
-      <ul class="wrong"><li data-if="1.1250">You used Euler&rsquo;s method again, which gives 1.1250. The improved method averages two rises in each step and gives 1.2783.</li></ul>
+      <ul class="wrong"><li data-if="1.1250">You used Euler&rsquo;s method again, which gives 1.1250. The averaging form uses two rises in each step and gives 1.2783.</li></ul>
       <div class="solution"><p>Step 1: {m:k_1=0} and {m:k_2=0.125}, so {m:y_1=1.0625}. Step 2: the gradient at the start is {m:2*0.25*1.0625=0.5313}, so {m:k_1=0.25*0.5313=0.1328}. The tangent ends at {m:y=1.0625+0.1328=1.1953}, where the gradient is {m:2*0.5*1.1953=1.1953}, so {m:k_2=0.25*1.1953=0.2988}. The average rise is {m:frac(1, 2)(0.1328+0.2988)=0.2158}, so {m:y_2=1.0625+0.2158=1.2783}.</p><ul class="markscheme"><li><b>M1</b> for the first step: {m:k_1=0}, {m:k_2=0.125}, {m:y_1=1.0625}</li><li><b>M1</b> for the second step using {m:x=0.25} and {m:y_1}</li><li><b>A1</b> for 1.2783</li></ul></div>
     </div>
     <div class="q" data-type="show" data-marks="3">
@@ -1107,7 +1107,7 @@
       </div>
     </div>
     <div class="q" data-answers="-0.0057" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(d)</b> [2 marks] Find the error of the improved Euler estimate from part (b), with its sign, to 4 decimal places.</p>
+      <p class="qtext"><b>(d)</b> [2 marks] Find the error of your estimate from part (b), with its sign, to 4 decimal places.</p>
       <ol class="ladder"><li>The exact value is {m:e^(0.25)=1.2840}.</li><li>The error is the estimate minus the exact value. Keep every digit of your estimate.</li></ol>
       <ul class="wrong">
         <li data-if="-0.1590">You used the Euler estimate {m:1.125} from part (a), which gives {m:1.125-1.2840=-0.1590}. The question asks about the estimate in part (b), {m:1.2783}, and {m:1.2783-1.2840=-0.0057}.</li>

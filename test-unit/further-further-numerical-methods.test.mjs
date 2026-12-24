@@ -182,7 +182,7 @@ check(53, 'Find the third', 21 / 2 - (3.5 + 4.5), { 13: 21 - (3.5 + 4.5) });
 check(54, 'Find {m:k_2}', 2 * (2.5 - 1) - 1, { 0.5: 2.5 - 1 - 1 });
 // mixed review
 check(61, 'e^(-x^2)', simpson(ordinates(gaussian, 0, 2, 4), 0.5), { 0.5871: (0.5 / 3) * (1 + gaussian(2) + 2 * (gaussian(0.5) + gaussian(1) + gaussian(1.5))) }, shownSimpson(gaussian, 0, 2, 4));
-check(62, 'find the error', euler((x, y) => 2 * y, 0, 1, 0.25, 2)[2] - Math.exp(1), { 2.718: Math.exp(1), 0.468: Math.exp(1) - 2.25 });
+check(62, 'find the error', euler((x, y) => 2 * y, 0, 1, 0.15, 2)[2] - Math.exp(0.6), { 1.822: Math.exp(0.6), 0.132: Math.exp(0.6) - 1.69 });
 check(63, 'How many ordinates are needed', (3 - 1) / 0.05 + 1, { 40: (3 - 1) / 0.05 });
 check(64, 'second difference', (4.5 - 2 * 4 + 3.6) / 0.01, { 1: (4.5 - 8 + 3.6) / 0.1, 410: (4.5 - 4 + 3.6) / 0.01 });
 check(65, 'one step', improvedEuler((x, y) => 2 * x + y, 0, 1, 0.5, 1)[1], { 1.5: 1 + 0.5 * (0 + 1) });
