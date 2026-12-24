@@ -14,6 +14,11 @@ export function buildManifest(fileNames) {
   return manifest;
 }
 
+/** The pages among the file paths under public/ (nested folders included), with forward slashes, in a stable order. */
+export function htmlPagePaths(relativePaths) {
+  return relativePaths.map((p) => p.replaceAll('\\', '/')).filter((p) => p.endsWith('.html')).sort();
+}
+
 /** Units (from the pages) that have no recording yet, in course order. */
 export function missingUnits(units, manifest) {
   return units.filter((u) => !manifest[u.hash]);

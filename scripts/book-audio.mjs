@@ -9,7 +9,7 @@ import { spawnSync } from 'node:child_process';
 import { dirname, extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from '@playwright/test';
-import { buildManifest, missingUnits, orphanClips, scriptSheet, unitForRecording, engineCommand, reviewPage } from './book-audio-lib.mjs';
+import { buildManifest, htmlPagePaths, missingUnits, orphanClips, scriptSheet, unitForRecording, engineCommand, reviewPage } from './book-audio-lib.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const PUBLIC = join(ROOT, 'public');
@@ -37,6 +37,7 @@ const ALL_BOOKS = ['gcse', 'ks2', 'ks3', 'ks1'];
 const bookFilter = (process.argv.find((a) => a.startsWith('--books=')) ?? '').slice(8).split(',').filter(Boolean);
 for (const b of bookFilter) if (!ALL_BOOKS.includes(b)) throw new Error(`unknown book ${b}`);
 const BOOKS = bookFilter.length ? bookFilter : ALL_BOOKS;
+const PARALLEL_PAGES = 4;
 function bookPages() {
   const pages = BOOKS.flatMap((book) => readdirSync(join(PUBLIC, 'courses', book))
     .filter((f) => f.endsWith('.html') && (!pageFilter.length || pageFilter.includes(f.replace(/\.html$/, ''))))
@@ -45,28 +46,50 @@ function bookPages() {
   return pages;
 }
 
+// The sentences on the recorded books' top-level pages: what gets recorded.
 async function collectUnits() {
+  const pages = bookPages();
+  const found = await unitsOnPages(pages.map(({ book, name }) => `courses/${book}/${name}`));
+  const seen = new Map();
+  found.forEach((units, i) => {
+    const { book } = pages[i];
+    for (const u of units) {
+      if (!seen.has(u.hash)) seen.set(u.hash, { ...u, books: [] });
+      const books = seen.get(u.hash).books;
+      if (!books.includes(book)) books.push(book);
+    }
+  });
+  return [...seen.values()];
+}
+
+// The sentences on every built page of the site, in any folder. A clip is only out of date when none of these says
+// its sentence: keys, lesson plans and courses without recordings of their own can play a clip too.
+async function collectUnitsFromWholeSite() {
+  const pages = htmlPagePaths(readdirSync(PUBLIC, { recursive: true }));
+  return (await unitsOnPages(pages)).flat();
+}
+
+// For each path under public/, the sentences on that page, in the same order as the paths.
+async function unitsOnPages(paths) {
   const server = await serve();
   const base = `http://127.0.0.1:${server.address().port}`;
-  const pages = bookPages();
   const browser = await chromium.launch();
-  const seen = new Map();
+  const found = new Array(paths.length);
+  let next = 0;
   try {
-    const page = await browser.newPage();
-    for (const { book, name } of pages) {
-      await page.goto(`${base}/courses/${book}/${name}`);
-      const units = await page.evaluate(async () => (await import('/js/book-audio.mjs')).speechUnits(document));
-      for (const u of units) {
-        if (!seen.has(u.hash)) seen.set(u.hash, { ...u, books: [] });
-        const books = seen.get(u.hash).books;
-        if (!books.includes(book)) books.push(book);
+    await Promise.all(Array.from({ length: PARALLEL_PAGES }, async () => {
+      const page = await browser.newPage();
+      while (next < paths.length) {
+        const i = next++;
+        await page.goto(`${base}/${paths[i]}`);
+        found[i] = await page.evaluate(async () => (await import('/js/book-audio.mjs')).speechUnits(document));
       }
-    }
+    }));
   } finally {
     await browser.close();
     server.close();
   }
-  return [...seen.values()];
+  return found;
 }
 
 // Every Listen sentence on every page (not de-duplicated), with the words as written beside the words the voice is given.
@@ -117,8 +140,10 @@ if (command === 'status') {
   const missing = missingUnits(units, manifest);
   const chars = missing.reduce((n, u) => n + u.text.length, 0);
   console.log(`${units.length} sentences are read by Listen buttons; ${units.length - missing.length} have a recording, ${missing.length} do not (${chars} characters).`);
-  const orphans = orphanClips(units, manifest);
-  if (orphans.length) console.log(`${orphans.length} recording(s) no longer match any text (the sentence changed): ${orphans.join(', ')}`);
+  if (!pageFilter.length && !bookFilter.length) {
+    const orphans = orphanClips(await collectUnitsFromWholeSite(), manifest);
+    if (orphans.length) console.log(`${orphans.length} recording(s) no longer match any text (the sentence changed): npm run book:audio -- prune removes them.`);
+  }
 } else if (command === 'todo') {
   const units = await collectUnits();
   const manifest = buildManifest(clipFiles());
@@ -174,7 +199,10 @@ if (command === 'status') {
 } else if (command === 'prune') {
   // Delete recordings whose sentence no longer exists (it was edited or removed). Needs every page, so no --pages.
   if (pageFilter.length || bookFilter.length) throw new Error('prune looks at every course: run it without --pages or --books');
-  const units = await collectUnits();
+  // Built pages are not in git, so build first: a missing or old page would make its clips look unused.
+  const build = spawnSync(process.execPath, [join(ROOT, 'scripts', 'build.mjs')], { cwd: ROOT, stdio: 'inherit' });
+  if (build.status !== 0) throw new Error('the build failed, so nothing was deleted');
+  const units = await collectUnitsFromWholeSite();
   const manifest = buildManifest(clipFiles());
   const orphans = orphanClips(units, manifest);
   for (const hash of orphans) unlinkSync(join(CLIPS, manifest[hash]));
@@ -185,14 +213,14 @@ if (command === 'status') {
 } else {
   console.log(`npm run book:audio -- <command>
 
-  status      how many Listen sentences have a recording, and which recordings are out of date
+  status      how many Listen sentences have a recording, and how many recordings are out of date
   todo        write audio-work/script.txt: the numbered sentences that still need recording (--all: every sentence)
   review      write audio-work/review.html: every sentence as written beside what the voice is given, differences marked
   make [n]    make recordings with a speech engine. Set WM_TTS_CMD to the engine command, which reads the
               sentence on standard input and writes {out}; set WM_TTS_EXT (wav, mp3, m4a, ogg).
               Example:  WM_TTS_CMD='piper --model voice.onnx --output_file {out}'  WM_TTS_EXT=wav
   import dir  copy recordings named by script number (001.mp3, 002.mp3 ...) into the course
-  prune       delete recordings whose sentence was edited or removed (whole course only)
+  prune       build the site, then delete recordings whose sentence is on no page (no --pages or --books)
   manifest    rebuild public/audio/book/manifest.json from the files there
   Add --pages=place-value,shapes-angles to status, todo or make to work on just those pages, and --books=ks1 for one course.
   Many sentences at once with Piper: python scripts/piper-batch.py --voice <voice.onnx> (reads audio-work/script.json).

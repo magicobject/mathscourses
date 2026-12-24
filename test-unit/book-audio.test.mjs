@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { hashText, clipFor } from '../public/js/book-audio.mjs';
-import { buildManifest, missingUnits, orphanClips, scriptSheet, unitForRecording, engineCommand } from '../scripts/book-audio-lib.mjs';
+import { buildManifest, htmlPagePaths, missingUnits, orphanClips, scriptSheet, unitForRecording, engineCommand } from '../scripts/book-audio-lib.mjs';
 
 test('the hash is 16 hex characters, stable, and changes with any edit to the text', () => {
   const h = hashText('What is 3 plus 4?');
@@ -31,6 +31,13 @@ test('manifest, missing and orphan lists', () => {
   const units = [{ hash: a, text: 'a' }, { hash: b, text: 'b' }];
   assert.deepEqual(missingUnits(units, manifest).map((u) => u.hash), [b]);
   assert.deepEqual(orphanClips(units, manifest), [gone]);
+});
+
+test('prune looks at pages in every folder, not just the top of each course', () => {
+  assert.deepEqual(
+    htmlPagePaths(['courses\\gcse\\key\\number.html', 'courses/ks2/index.html', 'university/index.html', 'audio/book/manifest.json']),
+    ['courses/gcse/key/number.html', 'courses/ks2/index.html', 'university/index.html'],
+  );
 });
 
 test('imported recordings are matched to the numbered script', () => {
