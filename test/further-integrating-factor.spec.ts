@@ -146,7 +146,7 @@ test.describe('the maths is drawn and the page is navigable', () => {
 
   test('the topics it builds on are linked and open', async ({ page }) => {
     await page.goto(PAGE_PATH);
-    for (const [href, path] of [['../a-level/differential-equations.html', '/courses/a-level/differential-equations.html'], ['../a-level/differentiation-rules.html', '/courses/a-level/differentiation-rules.html']]) {
+    for (const [href, path] of [['../a-level/differential-equations.html', '/courses/a-level/differential-equations.html'], ['../a-level/differentiation-rules.html', '/courses/a-level/differentiation-rules.html'], ['../a-level/integration-parts.html', '/courses/a-level/integration-parts.html']]) {
       await expect(page.locator(`a[href="${href}"]`).first()).toBeVisible();
       expect((await page.request.get(path)).ok(), path).toBe(true);
     }

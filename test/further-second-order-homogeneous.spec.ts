@@ -110,7 +110,7 @@ test.describe('the Second-order equations page marks answers as it promises', ()
     await faded.getByRole('button', { name: 'Check' }).click();
     await expect(blanks.nth(0)).toHaveClass(/blank-right/);
     await expect(blanks.nth(1)).toHaveClass(/blank-wrong/);
-    await blanks.nth(1).fill('5');
+    await blanks.nth(1).fill('-5');
     await faded.getByRole('button', { name: 'Check' }).click();
     await expect(blanks.nth(1)).toHaveClass(/blank-right/);
     await expect(faded.locator('details.check-line')).toHaveAttribute('open', '');
