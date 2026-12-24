@@ -55,6 +55,20 @@ export const BIG_IDEAS_DOORS = {
 };
 
 /**
+ * "True or legend?": famous maths stories to judge, not one of the idea pages. Its cards are in legends.mjs, and
+ * scripts/build-big-ideas-legends.mjs puts them on the built page.
+ */
+export const BIG_IDEAS_LEGENDS = {
+  id: 'true-or-legend',
+  extraCss: ['css/big-ideas.css'],
+  title: 'True or Legend? Famous Maths Stories | Maths Courses',
+  description: 'Did Einstein fail maths? Did Archimedes leap from a bath? Decide which famous maths stories happened, then check, with the source for each.',
+  navLabel: 'True or legend?',
+  titleContains: 'True or Legend',
+  headingPattern: 'True or legend',
+};
+
+/**
  * The pages of the strand, each at /big-ideas/<id>.html. `flatName` is the address the page had before the strand got
  * its own folder (4 Dec 2026 to 21 Dec 2026): it is kept only to redirect from it.
  */
