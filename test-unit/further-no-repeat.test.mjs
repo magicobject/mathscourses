@@ -55,6 +55,11 @@ const CLARITY_BATCH_PAGES = [
   'partial-fractions-quadratic',
   'polar-coordinates',
   'polar-area',
+  'groups',
+  'subgroups-isomorphism',
+  'divisibility-euclid',
+  'modular-arithmetic',
+  'combinatorics',
 ];
 
 const PAGES = [...MATRIX_PAGES, ...SERIES_AND_COMPLEX_PAGES, ...CLARITY_BATCH_PAGES];
@@ -190,6 +195,18 @@ const ALLOWED_REUSE = [
     reused: 'theta=0',
     question: 'Find the area of the part of the loop between {m:theta=0} and {m:theta=frac(pi, 6)}',
     reason: 'theta = 0 is only the lower limit; the lemniscate r^2 = 8cos(2theta) and the limit pi/6 are new data',
+  },
+  {
+    page: 'subgroups-isomorphism',
+    reused: 'mat(1, x; 0, 1)',
+    question: 'The inverse of {m:mat(1, 6; 0, 1)} is {m:mat(1, x; 0, 1)}',
+    reason: 'it is the general matrix of the group, named so that the question can be asked; the matrix to invert has a 6, which the page does not work',
+  },
+  {
+    page: 'modular-arithmetic',
+    reused: 'x=1~"(mod 3)"',
+    question: 'satisfies both congruences in part (a) and also {m:x=1~"(mod 3)"}',
+    reason: 'the worked example joins x = 1 (mod 3) to other moduli; the exam part joins it to the answer of its own part (a), so the working and the answer are new',
   },
 ];
 

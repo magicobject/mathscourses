@@ -18,8 +18,8 @@
     {prereqs}
     <div class="key"><p>This page builds on A-level <a href="../a-level/proof-methods.html">Proof</a>. You need to write a short proof of a statement about whole numbers, to write an even number as {m:2n} and an odd number as {m:2n+1}, and to find the factors, multiples and prime factors of a number. The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-divisibility-and-the-division-algorith">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
-    <p><b>Which exam boards need this?</b> Two of the Further Maths boards include it, as part of a pure option: Edexcel in Further Pure 2 and OCR A in Additional Pure. They set the Euclidean algorithm, writing the HCF as a combination, equations in whole numbers and short proofs about divisibility. The next topic, congruences, goes with it. Check your own specification for which results you may quote and which you must prove.</p>
-    <p><b>Names.</b> The letters {m:a} and {m:b} are always the two whole numbers, {m:d} is their HCF, and {m:k} is any common divisor of them, not necessarily the highest. In a division line {m:a=b q+r}, {m:q} is the quotient and {m:r} the remainder, and in a chain of lines the remainders are {m:r_1}, {m:r_2} and so on. The letters {m:x} and {m:y} are the whole numbers in {m:a x+b y}, and {m:c} is the number on the right of {m:a x+b y=c}. In lesson 4, {m:t} is a whole-number parameter. The letter {m:n} is a whole number, and {m:n_1} and {m:n_2} are two of them.</p>
+    <p><b>Which exam boards need this?</b> Two of the Further Maths boards include it, as part of a pure option: Edexcel in Further Pure 2 and OCR A in Additional Pure. They list the division algorithm, the Euclidean algorithm and Bezout&rsquo;s identity, which writes the HCF as a combination of the two numbers. This page also covers equations in whole numbers (lesson 4), which use the same steps: check your own specification for those. The next topic, congruences, goes with it. Check your own specification for which results you may quote and which you must prove.</p>
+    <p><b>Names.</b> The letters {m:a} and {m:b} are always the two whole numbers, {m:d} is their HCF, and {m:k} is any common divisor of them, not necessarily the highest. (When a divisor is a common divisor of {m:frac(a, d)} and {m:frac(b, d)} it is {m:e}.) In a division line {m:a=b q+r}, {m:q} is the quotient and {m:r} the remainder, and in a chain of lines the remainders are {m:r_1}, {m:r_2} and so on. The letters {m:x} and {m:y} are the whole numbers in {m:a x+b y}, and {m:c} is the number on the right of {m:a x+b y=c}. In lesson 4, {m:t} is a whole-number parameter, and exam question 2 uses {m:s} for a second one. Where {m:c} has to be a multiple of a number to be found, that number is {m:m}. The letter {m:n} is a whole number, and {m:n_1} and {m:n_2} are two of them.</p>
     <p><b>Calculator or by hand?</b> Everything here is done by hand, because the lines of working are the answer. A calculator is useful to check a division, and to check that a combination such as {m:a x+b y} really equals the HCF. Keep every line of the algorithm in your working, since the Bezout steps need them.</p></div>
   </div>
 </section>
@@ -87,7 +87,7 @@
 <section>
   <div class="wrap narrow">
     <h2>1. Divisibility and the division algorithm</h2>
-    <p>A whole number {m:a} <em>{term:divides|divides}</em> a whole number {m:b} when {m:b=a n} for some whole number {m:n}. Then {m:a} is a factor of {m:b} and {m:b} is a multiple of {m:a}. To test whether one number divides another, divide, and look at the remainder. The <em>{term:division-algorithm|division algorithm}</em> says that this always works in exactly one way: for whole numbers {m:a} and {m:b} with {m:b>0}, there is exactly one quotient {m:q} and exactly one remainder {m:r} with {m:a=b q+r} and {m:0<=r<b}. The remainder is never negative, and always smaller than the number you divide by. The number {m:b} divides {m:a} exactly when {m:r=0}.</p>
+    <p>A whole number {m:a} <em>{term:divides|divides}</em> a whole number {m:b} when {m:b=a n} for some whole number {m:n}. Then {m:a} is a factor of {m:b} and {m:b} is a multiple of {m:a}. To test whether one number divides another, divide, and look at the remainder. For example, {m:47=6*7+5}: seven goes into 47 six times, and 5 is left over. No other whole numbers do this with a remainder from 0 to 6. The <em>{term:division-algorithm|division algorithm}</em> says that this always works in exactly one way: for whole numbers {m:a} and {m:b} with {m:b>0}, there is exactly one quotient {m:q} and exactly one remainder {m:r} with {m:a=b q+r} and {m:0<=r<b}. The remainder is never negative, and always smaller than the number you divide by. The number {m:b} divides {m:a} exactly when {m:r=0}. The section &ldquo;Why it works&rdquo; gives the reason.</p>
     <div class="key">
       <p><b>Key idea:</b> if {m:k} divides {m:a} and {m:k} divides {m:b}, then {m:k} divides {m:a x+b y} for <em>any</em> whole numbers {m:x} and {m:y}, including negative ones. In particular, {m:k} divides {m:a+b} and {m:a-b}. Two numbers are <em>{term:coprime|coprime}</em> when their highest common factor is 1, so that no number bigger than 1 divides both.</p>
     </div>
@@ -117,6 +117,7 @@
         <li>The HCF takes the lower power of each prime that both numbers have: {m:2^3*3^2=72}.</li>
         <li>The LCM takes the higher power of every prime that either has: {m:2^3*3^2*5*7=2520}.</li>
         <li>Check: {m:72*2520=181440} and {m:360*504=181440}. The HCF times the LCM equals the product of the two numbers.</li>
+        <li>This is true for any two numbers. For each prime, the HCF takes the lower power and the LCM takes the higher power, so between them they use both powers. The product of the two numbers also uses both. Here, for the prime 5, the powers are {m:5^1} (in 360) and {m:5^0} (in 504): the LCM has the first and the HCF has the second.</li>
       </ol>
     </div>
     <div class="worked">
@@ -232,7 +233,7 @@
 <section>
   <div class="wrap narrow">
     <h2>2. The Euclidean algorithm</h2>
-    <p>To find the HCF of two big numbers you do not need their prime factors, which are hard to find. Divide the bigger number by the smaller to get a remainder. The HCF of the two numbers is the same as the HCF of the smaller number and that remainder, because anything that divides {m:a} and {m:b} also divides {m:a-b q}. So the problem has become one about smaller numbers. Repeat, and the numbers shrink until a division is exact.</p>
+    <p>To find the HCF of two big numbers you do not need their prime factors, which are hard to find. Divide the bigger number by the smaller to get a remainder. The HCF of the two numbers is the same as the HCF of the smaller number and that remainder, because anything that divides {m:a} and {m:b} also divides {m:a-b q}. For example, {m:39=2*15+9}, so the HCF of 39 and 15 is the HCF of 15 and 9, which is 3. So the problem has become one about smaller numbers. (&ldquo;Why it works&rdquo; gives the reason in full.) Repeat, and the numbers shrink until a division is exact.</p>
     <div class="key">
       <p><b>Key idea:</b> if {m:a=b q+r}, then HCF({m:a}, {m:b}) equals HCF({m:b}, {m:r}). <em>{term:euclids-algorithm|Euclid&rsquo;s algorithm}</em> divides again and again: write {m:a=b q_1+r_1}, then {m:b=r_1 q_2+r_2}, then {m:r_1=r_2 q_3+r_3}, and so on, each line dividing the last divisor by the last remainder. Stop at the first line whose remainder is 0. The HCF is the <b>last non-zero remainder</b>, which is the divisor in that final line. Keep every line: lesson 3 needs them.</p>
     </div>
@@ -284,6 +285,15 @@
       </ol>
     </div>
     <div class="worked">
+      <h3>Worked example: the HCF of three numbers</h3>
+      <p>Find the HCF of 132, 220 and 330.</p>
+      <ol class="steps">
+        <li>Find the HCF of the first two: {m:220=1*132+88}, {m:132=1*88+44} and {m:88=2*44+0}. So HCF(132, 220) is 44.</li>
+        <li>Any number that divides all three divides the first two, so it divides their HCF, 44. So you need the HCF of 44 and the third number, 330.</li>
+        <li>{m:330=7*44+22} and {m:44=2*22+0}. The HCF of all three is 22. Check: {m:132=22*6}, {m:220=22*10} and {m:330=22*15}.</li>
+      </ol>
+    </div>
+    <div class="worked">
       <h3>Worked example: seeing the algorithm as squares</h3>
       <p>Find HCF(56, 24), and show it on a rectangle that is 56 long and 24 wide.</p>
       <ol class="steps">
@@ -328,7 +338,7 @@
     </div>
     <div class="q" data-answers="840" data-mode="value">
       <p class="qtext">Find the lowest common multiple of 168 and 120. Type only the number.</p>
-      <ol class="ladder"><li>Find the HCF first: {m:168=1*120+48}, then {m:120=2*48+24}, then {m:48=2*24+0}.</li><li>The LCM is the product of the numbers divided by the HCF.</li></ol>
+      <ol class="ladder"><li>Find the HCF first. The first line is {m:168=1*120+48}.</li><li>The LCM is the product of the numbers divided by the HCF.</li></ol>
       <ul class="wrong">
         <li data-if="24">You gave the HCF. The LCM is a multiple of both numbers: {m:frac(168*120, 24)=840}, not 24.</li>
         <li data-if="20160">You gave the product {m:168*120=20160}. Divide by the HCF 24 to get the LCM, {m:frac(20160, 24)=840}.</li>
@@ -337,7 +347,7 @@
     </div>
     <div class="q" data-answers="1" data-mode="value">
       <p class="qtext">Euclid&rsquo;s algorithm is used on 85 and 36. Find the last non-zero remainder. Type only the number.</p>
-      <ol class="ladder"><li>{m:85=2*36+13}, then {m:36=2*13+10}.</li><li>Carry on: {m:13=1*10+3}, then {m:10=3*3+1}, then {m:3=3*1+0}.</li></ol>
+      <ol class="ladder"><li>{m:85=2*36+13}, then {m:36=2*13+10}.</li><li>Carry on: {m:13=1*10+3}, then divide 10 by 3, and so on until a remainder is 0.</li></ol>
       <ul class="wrong">
         <li data-if="0">You gave the final remainder. The last line, {m:3=3*1+0}, has remainder 0, which is what tells you to stop. The last <em>non-zero</em> remainder is 1.</li>
         <li data-if="3">You took the remainder two lines before the end. The remainders are 13, 10, 3, 1 and then 0, and the last non-zero one is 1, not 3.</li>
@@ -346,7 +356,7 @@
     </div>
     <div class="q" data-answers="15" data-mode="value">
       <p class="qtext">Find the HCF of the three numbers 90, 150 and 225. Type only the number.</p>
-      <ol class="ladder"><li>The HCF of three numbers is the HCF of the first two, then the HCF of that and the third.</li><li>HCF(90, 150) is 30. Now find HCF(30, 225).</li></ol>
+      <ol class="ladder"><li>The HCF of three numbers is the HCF of the first two, then the HCF of that and the third.</li><li>For the first two, {m:150=1*90+60} and {m:90=1*60+30}. Finish that chain, then use its HCF with 225.</li></ol>
       <ul class="wrong">
         <li data-if="30">You stopped after the first two. HCF(90, 150) is 30, but 30 does not divide 225, so the HCF of all three is 15, not 30.</li>
         <li data-if="75">You found the HCF of 150 and 225, which is 75. That does not divide 90, so the HCF of all three is 15, not 75.</li>
@@ -397,7 +407,7 @@
       <p>Write HCF(252, 105) in the form {m:252x+105y}.</p>
       <ol class="steps">
         <li>The lines are {m:252=2*105+42} and {m:105=2*42+21}, so {m:21=105-2*42} and {m:42=252-2*105}.</li>
-        <li>{m:21=105-2*42=105-2*(252-2*105)}.</li>
+        <li>{m:21=105-2*42=105-2(252-2*105)}.</li>
         <li>Expand the bracket: {m:21=105-2*252+4*105=5*105-2*252}.</li>
         <li>So {m:x=-2} and {m:y=5}. Check: {m:252*(-2)+105*5=-504+525=21}.</li>
       </ol>
@@ -408,7 +418,7 @@
       <ol class="steps">
         <li>The lines are {m:187=2*90+7}, {m:90=12*7+6}, {m:7=1*6+1}. So {m:7=187-2*90}, {m:6=90-12*7} and {m:1=7-6}.</li>
         <li>{m:1=7-6=7-(90-12*7)=13*7-90}.</li>
-        <li>{m:1=13*7-90=13*(187-2*90)-90=13*187-27*90}.</li>
+        <li>{m:1=13*7-90=13(187-2*90)-90=13*187-27*90}.</li>
         <li>So {m:x=13} and {m:y=-27}. Check: {m:13*187=2431} and {m:27*90=2430}, and {m:2431-2430=1}.</li>
       </ol>
     </div>
@@ -418,8 +428,8 @@
       <ol class="steps">
         <li>From the lines of the algorithm in lesson 2: {m:7=28-21}, {m:21=133-4*28}, {m:28=427-3*133}, {m:133=560-427} and {m:427=1547-2*560}.</li>
         <li>{m:7=28-21=28-(133-4*28)=5*28-133}.</li>
-        <li>{m:5*28-133=5*(427-3*133)-133=5*427-16*133}, and then {m:5*427-16*(560-427)=21*427-16*560}.</li>
-        <li>{m:21*427-16*560=21*(1547-2*560)-16*560=21*1547-58*560}.</li>
+        <li>{m:5*28-133=5(427-3*133)-133=5*427-16*133}, and then {m:5*427-16(560-427)=21*427-16*560}.</li>
+        <li>{m:21*427-16*560=21(1547-2*560)-16*560=21*1547-58*560}.</li>
         <li>So {m:x=21} and {m:y=-58}. Check: {m:21*1547=32487}, {m:58*560=32480} and {m:32487-32480=7}.</li>
       </ol>
     </div>
@@ -472,7 +482,7 @@
         <li data-if="-5">You gave a solution of {m:5x=13y+1}, which is correct but out of range: {m:5*(-5)=-25=13*(-2)+1}. Adding 13 gives {m:x=8}, and {m:5*8=40=13*3+1}.</li>
         <li data-if="3">You gave {m:y}. {m:5*8=40=13*3+1}, so {m:y=3}, and the question asks for {m:x=8}.</li>
       </ul>
-      <div class="solution"><p>{m:13=2*5+3}, {m:5=1*3+2}, {m:3=1*2+1}. Working back, {m:1=3-2=3-(5-3)=2*3-5=2*(13-2*5)-5=2*13-5*5}. So {m:x=-5} works, and adding 13 gives {m:x=8}. Check: {m:5*8=40=3*13+1}.</p></div>
+      <div class="solution"><p>{m:13=2*5+3}, {m:5=1*3+2}, {m:3=1*2+1}. Working back, {m:1=3-2=3-(5-3)=2*3-5=2(13-2*5)-5=2*13-5*5}. So {m:x=-5} works, and adding 13 gives {m:x=8}. Check: {m:5*8=40=3*13+1}.</p></div>
     </div>
     <div class="q" data-answers="-37" data-mode="value">
       <p class="qtext">{m:48x+35y=1} has the solution {m:x=-8}, {m:y=11}. Find {m:y} when {m:x=27}. Type only the number.</p>
@@ -485,12 +495,12 @@
     </div>
     <div class="q" data-answers="-2" data-mode="value">
       <p class="qtext">The lines for 17 and 5 give {m:2=17-3*5} and {m:1=5-2*2}. Substitute for 2 and collect terms, writing 1 as a number times 17 plus a number times 5. Find the number multiplying 17. Type only the number.</p>
-      <ol class="ladder"><li>Replace 2 in {m:1=5-2*2} by {m:(17-3*5)}.</li><li>{m:1=5-2*(17-3*5)=5-2*17+6*5}.</li></ol>
+      <ol class="ladder"><li>Replace 2 in {m:1=5-2*2} by {m:(17-3*5)}.</li><li>{m:1=5-2(17-3*5)=5-2*17+6*5}.</li></ol>
       <ul class="wrong">
         <li data-if="2">You lost the minus sign. {m:-2*17} stays negative, so the number multiplying 17 is {m:-2}, not 2.</li>
         <li data-if="7">You gave the number multiplying 5. {m:5+6*5=7*5}, so {m:1=7*5-2*17} and the number multiplying 17 is {m:-2}, not 7.</li>
       </ul>
-      <div class="solution"><p>{m:1=5-2*(17-3*5)=5-2*17+6*5=7*5-2*17}. The number multiplying 17 is {m:-2}.</p></div>
+      <div class="solution"><p>{m:1=5-2(17-3*5)=5-2*17+6*5=7*5-2*17}. The number multiplying 17 is {m:-2}.</p></div>
     </div>
     <div class="q" data-answers="3" data-mode="value">
       <p class="qtext">Find the smallest positive whole number that can be written as {m:15x+24y} with {m:x} and {m:y} whole numbers. Type only the number.</p>
@@ -528,7 +538,7 @@
     <h2>4. Equations in whole numbers</h2>
     <p>An equation {m:a x+b y=c} with whole numbers {m:a}, {m:b} and {m:c} has many solutions if {m:x} and {m:y} can be any numbers, but you often want only {term:linear-diophantine-equation|whole-number solutions}, such as the numbers of two kinds of stamp. Bezout&rsquo;s identity decides at once whether there are any. Every value of {m:a x+b y} is a multiple of {m:d}, the HCF of {m:a} and {m:b}, so {m:c} must be one. If it is, multiply a Bezout solution by {m:frac(c, d)} to get one solution, then add the changes that keep {m:a x+b y} the same, to get all of them.</p>
     <div class="key">
-      <p><b>Key idea:</b> {m:a x+b y=c} has whole-number solutions exactly when {m:d} divides {m:c}. If {m:d} does, and {m:x_1} and {m:y_1} is one solution, then all of them are {m:x=x_1+frac(b, d)t} and {m:y=y_1-frac(a, d)t}, where {m:t} is any whole number. Notice that the coefficient of {m:t} in {m:x} comes from {m:b}, and in {m:y} from {m:a}. To find one solution, take a Bezout pair {m:a x_0+b y_0=d} and multiply both by {m:frac(c, d)}. For positive solutions, choose the values of {m:t} that keep both {m:x} and {m:y} above 0.</p>
+      <p><b>Key idea:</b> {m:a x+b y=c} has whole-number solutions exactly when {m:d} divides {m:c}. If {m:d} does, and {m:x_1} and {m:y_1} is one solution, then all of them are {m:x=x_1+frac(b, d)t} and {m:y=y_1-frac(a, d)t}, where {m:t} is any whole number. The two changes cancel, as in the last worked example of lesson 3, and &ldquo;Why it works&rdquo; shows that there are no other solutions. Notice that the coefficient of {m:t} in {m:x} comes from {m:b}, and in {m:y} from {m:a}. To find one solution, take a Bezout pair {m:a x_0+b y_0=d} and multiply both by {m:frac(c, d)}. For positive solutions, choose the values of {m:t} that keep both {m:x} and {m:y} above 0.</p>
     </div>
     <div class="worked">
       <h3>Worked example: all the solutions</h3>
@@ -552,7 +562,7 @@
       <h3>Worked example: only positive solutions</h3>
       <p>Find all positive whole-number solutions of {m:7x+11y=100}.</p>
       <ol class="steps">
-        <li>{m:11=1*7+4}, {m:7=1*4+3}, {m:4=1*3+1}. So {m:1=4-3=4-(7-4)=2*4-7=2*(11-7)-7=2*11-3*7}.</li>
+        <li>{m:11=1*7+4}, {m:7=1*4+3}, {m:4=1*3+1}. So {m:1=4-3=4-(7-4)=2*4-7=2(11-7)-7=2*11-3*7}.</li>
         <li>That is {m:7*(-3)+11*2=1}. Multiply by 100: {m:x_1=-300} and {m:y_1=200}.</li>
         <li>The HCF is 1, so {m:x=-300+11t} and {m:y=200-7t}.</li>
         <li>{m:x>0} needs {m:11t>300}, so {m:t>=28}. {m:y>0} needs {m:7t<200}, so {m:t<=28}. The only value is {m:t=28}.</li>
@@ -678,7 +688,7 @@
     <p class="aim">Combine two numbers or expressions to prove facts about their HCF, and use Bezout&rsquo;s identity to show when one number divides another.</p>
     <p>Bezout turns a statement about common factors into an equation, which you can use. If you can find whole numbers {m:x} and {m:y} with {m:a x+b y=1}, then any common divisor of {m:a} and {m:b} divides {m:a x+b y=1}, so the only one is 1. That is how you prove that two expressions in {m:n} are coprime for every {m:n}. Euclid&rsquo;s algorithm also works on expressions: the lines are the same, and the remainders are expressions in {m:n}.</p>
     <div class="key">
-      <p><b>Key idea:</b> (1) if {m:a x+b y=1}, then {m:a} and {m:b} are coprime. (2) If HCF({m:a}, {m:b}) is 1 and {m:a} divides {m:b n}, then {m:a} divides {m:n}: write {m:1=a x+b y} and multiply by {m:n}, to get {m:n=a n x+b n y}, in which {m:a} divides both terms. (3) If HCF({m:a}, {m:b}) is {m:d}, then {m:frac(a, d)} and {m:frac(b, d)} are coprime, which is why {m:frac(a, b)} in lowest terms has a numerator and denominator with no common factor. (4) To find the HCF of two expressions, run Euclid&rsquo;s algorithm on them, or find a combination of them that is a number.</p>
+      <p><b>Key idea:</b> if {m:a x+b y=1}, then {m:a} and {m:b} are coprime. To find the HCF of two expressions, find a combination of them that is a number, or run Euclid&rsquo;s algorithm on them.</p>
     </div>
     <div class="worked">
       <h3>Worked example: a combination that is a number</h3>
@@ -691,12 +701,24 @@
     </div>
     <div class="worked">
       <h3>Worked example: Euclid&rsquo;s algorithm on expressions</h3>
-      <p>Find the HCF of {m:2n+1} and {m:3n+2}, for {m:n>=2}.</p>
+      <p>Find the HCF of {m:2n+1} and {m:3n+2}, for {m:n>=2}. (The last line below divides by {m:n} and leaves remainder 1, and a remainder must be smaller than the divisor. That is why {m:n} starts at 2.)</p>
       <ol class="steps">
         <li>{m:3n+2=1(2n+1)+(n+1)}.</li>
         <li>{m:2n+1=1(n+1)+n}.</li>
         <li>{m:n+1=1n+1}. The remainder is 1.</li>
         <li>The last non-zero remainder is 1, so HCF({m:2n+1}, {m:3n+2}) is 1 for every {m:n>=2}. (For {m:n=1} the numbers are 3 and 5, which are coprime as well.)</li>
+      </ol>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> if HCF({m:a}, {m:b}) is 1 and {m:a} divides {m:b n}, then {m:a} divides {m:n}.</p>
+    </div>
+    <div class="worked">
+      <h3>Worked example: dividing out a common factor</h3>
+      <p>Show that if {m:a} divides {m:b n} and HCF({m:a}, {m:b}) is 1, then {m:a} divides {m:n}, and use it to solve: 7 divides {m:4n}, so what can you say about {m:n}?</p>
+      <ol class="steps">
+        <li>By Bezout there are whole numbers {m:x} and {m:y} with {m:a x+b y=1}. Multiply by {m:n}: {m:n=a n x+b n y}.</li>
+        <li>{m:a} divides {m:a n x}, and {m:a} divides {m:b n}, so {m:a} divides {m:b n y}. Hence {m:a} divides the sum, which is {m:n}.</li>
+        <li>For {m:a=7} and {m:b=4}: HCF(7, 4) is 1, so 7 divides {m:n}. For example, {m:n=14} gives {m:4n=56=7*8}.</li>
       </ol>
     </div>
     <div class="worked">
@@ -710,15 +732,6 @@
       </ol>
     </div>
     <div class="worked">
-      <h3>Worked example: dividing out a common factor</h3>
-      <p>Show that if {m:a} divides {m:b n} and HCF({m:a}, {m:b}) is 1, then {m:a} divides {m:n}, and use it to solve: 7 divides {m:4n}, so what can you say about {m:n}?</p>
-      <ol class="steps">
-        <li>By Bezout there are whole numbers {m:x} and {m:y} with {m:a x+b y=1}. Multiply by {m:n}: {m:n=a n x+b n y}.</li>
-        <li>{m:a} divides {m:a n x}, and {m:a} divides {m:b n}, so {m:a} divides {m:b n y}. Hence {m:a} divides the sum, which is {m:n}.</li>
-        <li>For {m:a=7} and {m:b=4}: HCF(7, 4) is 1, so 7 divides {m:n}. For example, {m:n=14} gives {m:4n=56=7*8}.</li>
-      </ol>
-    </div>
-    <div class="worked">
       <h3>Worked example: two coprime divisors</h3>
       <p>A number {m:n} is divisible by 4 and by 9. Show that it is divisible by 36, and show that the same does not hold for 4 and 6.</p>
       <ol class="steps">
@@ -726,6 +739,9 @@
         <li>For 4 and 6 the HCF is 2, not 1. The number 12 is divisible by both, but not by {m:4*6=24}.</li>
         <li>So the rule needs the divisors to be coprime. For other pairs, use the LCM: 12 is the LCM of 4 and 6.</li>
       </ol>
+    </div>
+    <div class="key">
+      <p><b>Key idea:</b> if HCF({m:a}, {m:b}) is {m:d}, then {m:frac(a, d)} and {m:frac(b, d)} are coprime. So when you divide the numerator and denominator of {m:frac(a, b)} by {m:d}, the fraction is in lowest terms.</p>
     </div>
     <div class="worked">
       <h3>Worked example: lowest terms</h3>
@@ -738,13 +754,13 @@
     </div>
     <div class="worked faded">
       <h3>Now you finish it</h3>
-      <p>Find the HCF of {m:3n+4} and {m:4n+5}, for {m:n>=2}.</p>
+      <p>Find the HCF of {m:3n+4} and {m:4n+5}, for every positive whole number {m:n}.</p>
       <ol class="steps">
         <li>{m:4n+5=1(3n+4)+(n+1)}.</li>
-        <li>{m:3n+4=}<span class="blank" data-answers="3">___</span>{m:*(n+1)+1}.</li>
+        <li>{m:3n+4=}<span class="blank" data-answers="3">___</span>{m:(n+1)+1}.</li>
         <li>The last non-zero remainder is <span class="blank" data-answers="1">___</span>, so the HCF is that number.</li>
       </ol>
-      <details class="check-line"><summary>Check my answer</summary><p>{m:3(n+1)=3n+3}, so {m:3n+4=3(n+1)+1}. The remainder is 1, so the HCF of {m:3n+4} and {m:4n+5} is 1 for every {m:n>=2}.</p></details>
+      <details class="check-line"><summary>Check my answer</summary><p>{m:3(n+1)=3n+3}, so {m:3n+4=3(n+1)+1}. The remainder is 1, so the HCF of {m:3n+4} and {m:4n+5} is 1 for every positive whole number {m:n}. (The last divisor is {m:n+1}, which is at least 2, so the remainder 1 is always smaller than it.)</p></details>
     </div>
   </div>
 </section>
@@ -770,14 +786,14 @@
       </ul>
       <div class="solution"><p>{m:12n+9-12n-10=-1}. So any common divisor of {m:4n+3} and {m:6n+5} divides 1, and the two are coprime.</p></div>
     </div>
-    <div class="q" data-answers="3" data-mode="value">
-      <p class="qtext">{m:n} is a positive whole number. Find the largest possible value of the HCF of {m:3n+6} and {m:5n+9}. Type only the number.</p>
-      <ol class="ladder"><li>Find a combination of the two that is a number: {m:5(3n+6)-3(5n+9)}.</li><li>The combination is {m:15n+30-15n-27=3}. So the HCF divides 3.</li></ol>
+    <div class="q" data-answers="6" data-mode="value">
+      <p class="qtext">{m:n} is a positive whole number. Find the largest possible value of the HCF of {m:4n+6} and {m:7n+9}. Type only the number.</p>
+      <ol class="ladder"><li>Find a combination of the two that is a number. To make the {m:n} terms cancel, use {m:7(4n+6)} and {m:4(7n+9)}.</li><li>The HCF divides that number. Then look for an {m:n} that reaches it.</li></ol>
       <ul class="wrong">
-        <li data-if="1">You assumed the numbers are coprime. At {m:n=3} they are 15 and 24, whose HCF is 3, so the largest possible value is 3, not 1.</li>
-        <li data-if="27">You took one number from the combination {m:30-27}. The HCF divides the whole combination, which is 3, so it cannot be 27.</li>
+        <li data-if="1">You assumed the numbers are coprime. At {m:n=3} they are 18 and 30, whose HCF is 6, so the largest possible value is 6, not 1.</li>
+        <li data-if="36">You took one number from the combination {m:42-36}. The HCF divides the whole combination, which is 6, so it cannot be 36.</li>
       </ul>
-      <div class="solution"><p>The HCF divides {m:5(3n+6)-3(5n+9)=3}, so it is 1 or 3. At {m:n=3}, the numbers are 15 and 24, and HCF(15, 24) is 3. So the largest value is 3.</p></div>
+      <div class="solution"><p>{m:7(4n+6)-4(7n+9)=28n+42-28n-36=6}, so the HCF divides 6 and is at most 6. At {m:n=3}, the numbers are 18 and 30, and HCF(18, 30) is 6. So the largest value is 6.</p></div>
     </div>
     <div class="q" data-answers="7" data-mode="value">
       <p class="qtext">7 divides {m:12n}, where {m:n} is a positive whole number. Find the smallest possible value of {m:n}. Type only the number.</p>
@@ -1010,24 +1026,24 @@
       <div class="solution"><p>{m:168=1*126+42} and {m:126=3*42+0}. The last non-zero remainder is 42, so the HCF is 42. Check: 126 does not divide 168.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Ben says:</b> From {m:18=1*14+4} and {m:14=3*4+2}, I get {m:2=14-3*4=14-3*(18-14)=14-3*18-3*14}, so {m:2=-2*14-3*18}. What went wrong?</p>
+      <p class="qtext"><b>Ben says:</b> From {m:18=1*14+4} and {m:14=3*4+2}, I get {m:2=14-3*4=14-3(18-14)=14-3*18-3*14}, so {m:2=-2*14-3*18}. What went wrong?</p>
       <ul class="options">
         <li data-correct>The minus sign applies to the whole bracket, so it gives {m:+3*14}</li>
         <li data-why="The line 18 equals 1 times 14 plus 4 gives 4 equal to 18 minus 14, which is what he used. Writing 14 minus 18 would make the bracket negative.">The bracket should be {m:(14-18)}, because the remainder is 14 minus 18</li>
         <li data-why="Both 14 and 4 appear in the line, and replacing 4 is the right move, since 4 is the remainder from the line above. Replacing 14 would go the wrong way.">He should have replaced 14 first, not 4</li>
       </ul>
-      <ol class="ladder"><li>Expand {m:-3*(18-14)}.</li><li>Check the final answer by working out {m:-2*14-3*18}. Is it 2?</li></ol>
-      <div class="solution"><p>{m:-3*(18-14)=-3*18+3*14}. So {m:2=14-3*18+3*14=4*14-3*18}. Check: {m:4*14-3*18=56-54=2}, while {m:-2*14-3*18=-28-54=-82}.</p></div>
+      <ol class="ladder"><li>Expand {m:-3(18-14)}.</li><li>Check the final answer by working out {m:-2*14-3*18}. Is it 2?</li></ol>
+      <div class="solution"><p>{m:-3(18-14)=-3*18+3*14}. So {m:2=14-3*18+3*14=4*14-3*18}. Check: {m:4*14-3*18=56-54=2}, while {m:-2*14-3*18=-28-54=-82}.</p></div>
     </div>
     <div class="q" data-type="mc">
-      <p class="qtext"><b>Cleo says:</b> {m:6x+9y=20} has solutions, because the HCF of 6 and 9 is 3, and 3 is smaller than 20. What went wrong?</p>
+      <p class="qtext"><b>Cleo says:</b> {m:10x+25y=32} has solutions, because the HCF of 10 and 25 is 5, and 5 is smaller than 32. What went wrong?</p>
       <ul class="options">
-        <li data-correct>The HCF 3 does not divide 20</li>
-        <li data-why="The HCF of 6 and 9 is 3, as she said, since 6 is 2 times 3 and 9 is 3 times 3, and no larger number divides both. The error is in her test.">The HCF of 6 and 9 is 6</li>
-        <li data-why="The size of the HCF compared with the number on the right does not matter. A smaller HCF is no help unless it divides the number, which is the real condition.">The HCF must be bigger than 20</li>
+        <li data-correct>The HCF 5 does not divide 32</li>
+        <li data-why="The HCF of 10 and 25 is 5, as she said, since 10 is 2 times 5 and 25 is 5 times 5, and no larger number divides both. The error is in her test.">The HCF of 10 and 25 is 10</li>
+        <li data-why="The size of the HCF compared with the number on the right does not matter. A smaller HCF is no help unless it divides the number, which is the real condition.">The HCF must be bigger than 32</li>
       </ul>
-      <ol class="ladder"><li>Every value of {m:6x+9y} is a multiple of the HCF.</li><li>Is 20 a multiple of 3?</li></ol>
-      <div class="solution"><p>{m:6x+9y=3(2x+3y)} is a multiple of 3. {m:20=3*6+2} is not, so there is no solution.</p></div>
+      <ol class="ladder"><li>Every value of {m:10x+25y} is a multiple of the HCF.</li><li>Is 32 a multiple of 5?</li></ol>
+      <div class="solution"><p>{m:10x+25y=5(2x+5y)} is a multiple of 5. {m:32=6*5+2} is not, so there is no solution.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext"><b>Dan says:</b> {m:5x+8y=1} has the solution {m:x=-3}, {m:y=2}, so the general solution is {m:x=-3+5t}, {m:y=2-8t}. What went wrong?</p>
@@ -1153,11 +1169,11 @@
       <p class="qtext"><b>(b)</b> [3 marks] Work back through the lines to write 143 as {m:1859x+1573y}. Find {m:x} (the pair that working back through the lines gives). Type only the number.</p>
       <ol class="ladder"><li>{m:143=1573-5*286} and {m:286=1859-1573}.</li><li>Replace 286, and collect the terms in 1859 and in 1573.</li></ol>
       <ul class="wrong">
-        <li data-if="5">You lost a sign. {m:-5*(1859-1573)=-5*1859+5*1573}, so the number multiplying 1859 is {m:-5}, not 5.</li>
-        <li data-if="6">You gave {m:y}. {m:143=1573-5*(1859-1573)=6*1573-5*1859}, so {m:y=6} and {m:x=-5}.</li>
+        <li data-if="5">You lost a sign. {m:-5(1859-1573)=-5*1859+5*1573}, so the number multiplying 1859 is {m:-5}, not 5.</li>
+        <li data-if="6">You gave {m:y}. {m:143=1573-5(1859-1573)=6*1573-5*1859}, so {m:y=6} and {m:x=-5}.</li>
       </ul>
       <div class="solution">
-        <p>{m:143=1573-5*286=1573-5*(1859-1573)=6*1573-5*1859}. So {m:x=-5} and {m:y=6}. Check: {m:6*1573=9438} and {m:5*1859=9295}, and {m:9438-9295=143}.</p>
+        <p>{m:143=1573-5*286=1573-5(1859-1573)=6*1573-5*1859}. So {m:x=-5} and {m:y=6}. Check: {m:6*1573=9438} and {m:5*1859=9295}, and {m:9438-9295=143}.</p>
         <ul class="markscheme"><li><b>M1</b> for {m:143=1573-5*286}</li><li><b>M1</b> for substituting {m:286=1859-1573}</li><li><b>A1</b> for {m:x=-5} and {m:y=6}</li></ul>
       </div>
     </div>
@@ -1187,7 +1203,7 @@
       <p class="qtext"><b>(a)</b> [3 marks] Use Euclid&rsquo;s algorithm on 13 and 8 to show that {m:8*5+13*(-3)=1}. Write your answer on paper, then open the mark scheme.</p>
       <ol class="ladder"><li>Write the lines: {m:13=1*8+5}, then {m:8=1*5+3}, and keep going to a remainder 1.</li><li>Work back from {m:1=3-2}, replacing 2, then 3, then 5.</li></ol>
       <div class="solution">
-        <p>{m:13=1*8+5}, {m:8=1*5+3}, {m:5=1*3+2}, {m:3=1*2+1}. So {m:1=3-2=3-(5-3)=2*3-5=2*(8-5)-5=2*8-3*5=2*8-3*(13-8)=5*8-3*13}. Check: {m:40-39=1}.</p>
+        <p>{m:13=1*8+5}, {m:8=1*5+3}, {m:5=1*3+2}, {m:3=1*2+1}. So {m:1=3-2=3-(5-3)=2*3-5=2(8-5)-5=2*8-3*5=2*8-3(13-8)=5*8-3*13}. Check: {m:40-39=1}.</p>
         <ul class="markscheme"><li><b>M1</b> for the four lines of Euclid&rsquo;s algorithm ending in {m:3=1*2+1}</li><li><b>M1</b> for working back, replacing the remainders in order</li><li><b>A1</b> for {m:1=5*8-3*13}, which is {m:8*5+13*(-3)=1}</li></ul>
       </div>
     </div>
@@ -1199,7 +1215,7 @@
         <li data-if="5">You did not multiply by 200. The solution of {m:8x+13y=1} is {m:x=5}, and for 200 it is {m:x_1=5*200=1000}.</li>
       </ul>
       <div class="solution">
-        <p>{m:8*(5*200)+13*(-3*200)=200}, so {m:x_1=1000} and {m:y_1=-600}.</p>
+        <p>{m:8(5*200)+13*(-3*200)=200}, so {m:x_1=1000} and {m:y_1=-600}.</p>
         <ul class="markscheme"><li><b>M1</b> for multiplying by 200</li><li><b>A1</b> for {m:x_1=1000} and {m:y_1=-600}</li></ul>
       </div>
     </div>
@@ -1216,8 +1232,8 @@
       </div>
     </div>
     <div class="q" data-type="show" data-marks="2">
-      <p class="qtext"><b>(d)</b> [2 marks] Show that {m:x=12} and {m:y=8} is the only solution in positive whole numbers. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Write the general solution through {m:(12, 8)}: {m:x=12+13s} and {m:y=8-8s}.</li><li>Which whole numbers {m:s} keep both {m:x>0} and {m:y>0}?</li></ol>
+      <p class="qtext"><b>(d)</b> [2 marks] Show that the solution you found in part (c) is the only one in positive whole numbers. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Find the {m:y} that goes with your {m:x}. Then write the general solution from that pair: {m:x} changes by {m:13s} and {m:y} by {m:-8s}.</li><li>Which whole numbers {m:s} keep both {m:x>0} and {m:y>0}?</li></ol>
       <div class="solution">
         <p>{m:8*12+13*8=96+104=200}. The general solution is {m:x=12+13s} and {m:y=8-8s}. {m:y>0} needs {m:s<1}, and {m:x>0} needs {m:13s>-12}, so {m:s>=0} for a whole number {m:s}. So {m:s=0}, and the only solution is {m:x=12}, {m:y=8}.</p>
         <ul class="markscheme"><li><b>M1</b> for the general solution {m:x=12+13s} and {m:y=8-8s}</li><li><b>A1</b> for {m:s<1} and {m:s>=0}, so {m:s=0}</li></ul>
@@ -1258,15 +1274,15 @@
       </div>
     </div>
     <div class="q" data-type="show" data-marks="2">
-      <p class="qtext"><b>(d)</b> [2 marks] Use proof by contradiction to show that there are no whole numbers {m:x} and {m:y} with {m:14x+21y=100}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Assume that there are such whole numbers {m:x} and {m:y}.</li><li>Take out a common factor from {m:14x+21y}.</li></ol>
+      <p class="qtext"><b>(d)</b> [2 marks] Assume that there are whole numbers {m:x} and {m:y} with {m:14x+21y=100}, and show that this leads to something false. What does that prove? Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Take out a common factor from {m:14x+21y}.</li><li>What would that factor have to divide? Does it?</li></ol>
       <div class="solution">
-        <p>Assume {m:14x+21y=100} for whole numbers {m:x} and {m:y}. Then {m:7(2x+3y)=100}, so 7 divides 100. But {m:100=14*7+2}, so it does not. This is a contradiction, so there are no such {m:x} and {m:y}.</p>
+        <p>Assume {m:14x+21y=100} for whole numbers {m:x} and {m:y}. Then {m:7(2x+3y)=100}, so 7 divides 100. But {m:100=14*7+2}, so it does not. The assumption led to something false, so it is wrong: there are no such {m:x} and {m:y}. (This kind of argument is called proof by contradiction.)</p>
         <ul class="markscheme"><li><b>M1</b> for assuming a solution, and {m:14x+21y=7(2x+3y)}</li><li><b>A1</b> for 7 dividing 100, which is false, and the conclusion</li></ul>
       </div>
     </div>
     <h3>Question 4 (10 marks)</h3>
-    <p>The numbers 231 and 84 give a matrix as follows. Use their HCF {m:d}, and whole numbers {m:x} and {m:y} with {m:231x+84y=d}, to form a matrix {m:M}. Its first row is {m:x} and {m:y}, and its second row is {m:-frac(84, d)} and {m:frac(231, d)}.</p>
+    <p>This question is about the numbers 231 and 84, and their HCF {m:d}.</p>
     <div class="q" data-answers="21" data-mode="value" data-marks="2">
       <p class="qtext"><b>(a)</b> [2 marks] Use Euclid&rsquo;s algorithm to find {m:d}. Type only the number.</p>
       <ol class="ladder"><li>{m:231=2*84+63}.</li><li>Divide 84 by 63, and continue.</li></ol>
@@ -1290,28 +1306,25 @@
         <ul class="markscheme"><li><b>M1</b> for {m:21=84-63}</li><li><b>M1</b> for substituting {m:63=231-2*84}</li><li><b>A1</b> for {m:x=-1} and {m:y=3}</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="1" data-mode="value" data-marks="3">
-      <p class="qtext"><b>(c)</b> [3 marks] With {m:x=-1} and {m:y=3}, the matrix is {m:M=mat(-1, 3; -4, 11)}. Find its determinant. Type only the number.</p>
-      <ol class="ladder"><li>For a matrix with first row {m:u} and {m:v} and second row {m:w} and {m:z}, the determinant is {m:u z-v w}.</li><li>Here {m:u z=-1*11} and {m:v w=3*(-4)}.</li></ol>
+    <div class="q" data-answers="3" data-mode="value" data-marks="3">
+      <p class="qtext"><b>(c)</b> [3 marks] Find the whole-number solution of {m:231x+84y=105} that has the smallest positive value of {m:x}. Type that value of {m:x}.</p>
+      <ol class="ladder"><li>{m:105=5*21}, so multiply your pair from part (b) by 5 to get one solution.</li><li>Then write the general solution. The step in {m:x} is {m:frac(84, 21)}.</li></ol>
       <ul class="wrong">
-        <li data-if="-23">You added instead of subtracting the second product. {m:v w=-12}, so {m:u z-v w=-11+12=1}, not {m:-11-12=-23}.</li>
-        <li data-if="-1">You gave the entry {m:u=-1}. The determinant is {m:u z-v w=-11-(-12)=1}.</li>
+        <li data-if="-5">You gave the {m:x} of the first solution, {m:-1*5=-5}. That is not positive. Adding steps of 4 gives {m:x=-1} and then {m:x=3}.</li>
+        <li data-if="-7">You gave {m:y}. The solution is {m:x=3} and {m:y=-7}, and the question asks for {m:x}.</li>
+        <li data-if="6">You used 11 as the step in {m:x}. The step in {m:x} comes from the 84: it is {m:frac(84, 21)=4}, so {m:x=-5+4t}, which gives {m:x=3}, not {m:-5+11=6}.</li>
       </ul>
       <div class="solution">
-        <p>The determinant is {m:(-1)*11-3*(-4)=-11+12=1}. This is the Bezout equation divided by 21: {m:frac(231x+84y, 21)=1}.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:u z-v w}</li><li><b>M1</b> for {m:(-1)*11-3*(-4)}</li><li><b>A1</b> for 1</li></ul>
+        <p>From part (b), {m:231*(-1)+84*3=21}. Multiply by 5: {m:x_1=-5} and {m:y_1=15}. The steps are {m:frac(84, 21)=4} and {m:frac(231, 21)=11}, so {m:x=-5+4t} and {m:y=15-11t}. The values of {m:x} are {m:-5}, {m:-1}, 3, 7 and so on. The smallest positive one is 3, at {m:t=2}, with {m:y=-7}. Check: {m:231*3-84*7=693-588=105}.</p>
+        <ul class="markscheme"><li><b>M1</b> for multiplying the pair by 5</li><li><b>M1</b> for {m:x=-5+4t}</li><li><b>A1</b> for {m:x=3}</li></ul>
       </div>
     </div>
-    <div class="q" data-answers="11" data-mode="value" data-marks="2">
-      <p class="qtext"><b>(d)</b> [2 marks] Since {m:det M=1}, the inverse of {m:M} has whole-number entries. Find the entry in its first row and first column. Type only the number.</p>
-      <ol class="ladder"><li>For a matrix with first row {m:u} and {m:v} and second row {m:w} and {m:z}, the inverse is {m:frac(1, u z-v w)} times the matrix with first row {m:z} and {m:-v}, and second row {m:-w} and {m:u}.</li><li>The first row, first column entry is {m:z}, divided by the determinant.</li></ol>
-      <ul class="wrong">
-        <li data-if="-1">You used the entry of {m:M} itself. The inverse swaps the leading diagonal, so the entry is {m:z=11}, not {m:u=-1}.</li>
-        <li data-if="-11">You changed the sign. Only {m:v} and {m:w} change sign. The entry {m:z=11} keeps its sign, so it is 11, not {m:-11}.</li>
-      </ul>
+    <div class="q" data-type="show" data-marks="2">
+      <p class="qtext"><b>(d)</b> [2 marks] Write {m:frac(231, 84)} in lowest terms. Use part (b) to show that the numerator and denominator of your fraction are coprime. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Divide 231 and 84 by {m:d}.</li><li>Divide every term of your equation from part (b) by {m:d}. What does the new equation tell you?</li></ol>
       <div class="solution">
-        <p>{m:M^(-1)=mat(11, -3; 4, -1)}. The first row, first column entry is 11.</p>
-        <ul class="markscheme"><li><b>M1</b> for swapping the leading diagonal and changing the signs of the other two entries</li><li><b>A1</b> for 11</li></ul>
+        <p>{m:frac(231, 84)=frac(231/21, 84/21)=frac(11, 4)}. Divide {m:231*(-1)+84*3=21} by 21 to get {m:11*(-1)+4*3=1}. Any common divisor of 11 and 4 divides 1, so 11 and 4 are coprime.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:frac(11, 4)}</li><li><b>B1</b> for {m:11*(-1)+4*3=1}, so any common divisor of 11 and 4 divides 1</li></ul>
       </div>
     </div>
   </div>

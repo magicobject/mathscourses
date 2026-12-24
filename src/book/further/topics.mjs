@@ -105,7 +105,7 @@ export const TOPICS = [
   t('vector-product-applications', 'More vector products', 'vectors', 3, ['vector-product'], 'Finding the volume of a tetrahedron or parallelepiped with a triple product', ['edexcel-fp1', 'ocr-additional']),
   t('further-loci-transformations', 'Further complex loci and transformations', 'complex', 3, ['complex-loci', 'complex-exponential-form'], 'Mapping the z-plane into the w-plane, and finding what a locus turns into', ['edexcel-fp2']),
   t('groups', 'Groups', 'options', 3, ['matrices-arithmetic'], 'Checking the four group rules, and seeing the same structure in symmetries, matrices and clock arithmetic', ['aqa-discrete', 'edexcel-fp2', 'ocr-additional', 'mei-extra']),
-  t('subgroups-isomorphism', 'Subgroups, Lagrange and isomorphism', 'options', 3, ['groups'], 'Finding groups inside groups, and deciding when two groups are really the same', ['aqa-discrete', 'edexcel-fp2', 'ocr-additional', 'mei-extra']),
+  t('subgroups-isomorphism', 'Subgroups, Lagrange and isomorphism', 'options', 3, ['groups', 'al:exponentials-logs'], 'Finding groups inside groups, and deciding when two groups are really the same', ['aqa-discrete', 'edexcel-fp2', 'ocr-additional', 'mei-extra']),
   t('divisibility-euclid', 'Divisibility', 'options', 3, ['al:proof-methods'], 'Finding the highest common factor with Euclid\'s algorithm, and writing it as a combination of the two numbers', ['edexcel-fp2', 'ocr-additional']),
   t('modular-arithmetic', 'Congruences', 'options', 3, ['divisibility-euclid'], 'Doing arithmetic with remainders, and solving equations in it', ['edexcel-fp2', 'ocr-additional']),
   t('combinatorics', 'Counting', 'options', 3, ['al:binomial-positive'], 'Counting arrangements and selections without listing them', ['edexcel-fp2']),
