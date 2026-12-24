@@ -2,7 +2,7 @@
 <section class="hero book-hero">
   <div class="wrap" style="grid-template-columns:1fr;">
     <div>
-      <span class="eyebrow">Algebra &middot; Part 3</span>
+      <span class="eyebrow">Algebra, series and graphs &middot; Part 3</span>
       <h1>Focus, directrix and eccentricity</h1>
       <p class="lead">You have met the parabola, the ellipse and the hyperbola as curves with standard equations. There is a second way to describe all three at once, by {term:focus-directrix-rule|a rule about distances}. Fix a point <b>S</b>, the <b>{term:conic-focus|focus}</b>, and a straight line, the <b>{term:conic-directrix|directrix}</b>. Then take every point <b>P</b> whose distance from the focus is a fixed multiple <b>e</b> of its distance from the directrix: {m:PS=e PM}. The number {m:e} is the <b>{term:eccentricity|eccentricity}</b>. If {m:e=1} you get a parabola, if {m:e} is less than 1 an ellipse, and if {m:e} is more than 1 a hyperbola. This page shows you how to turn the rule into an equation, how to read the focus, the directrix and {m:e} from an equation, and how to find {term:conic-tangent|the tangent} and {term:conic-normal|the normal} at a point of each conic. It ends with chords, tangents that meet, and loci.</p>
       <p class="where-use"><b>Where you will use this:</b> in exam questions on the parabola and the rectangular hyperbola that ask for a tangent, a normal, a chord or a {term:locus|locus}, and in mechanics, where a satellite&rsquo;s path is a conic with the planet at a focus.</p>
@@ -18,7 +18,7 @@
     {prereqs}
     <div class="key"><p>This page builds on the topic <a href="conics.html">Conic sections</a> (the standard equations of the parabola, ellipse and hyperbola, and the parametric forms of the parabola and the rectangular hyperbola) and on the A-level topic <a href="../a-level/differentiation-implicit-param.html">Implicit and parametric differentiation</a> (finding {m:frac(dy, dx)} when {m:x} and {m:y} are tied together by an equation, or both depend on a parameter). The warm-up shows you where to look if you have forgotten any of it.</p></div>
     <div class="key"><p><b>Before you start.</b> <a href="#s-1-the-focus-directrix-rule-and-the-parab">Skip to the lesson</a> if you are confident with the warm-up topics.</p>
-    <p><b>Which exam boards need this?</b> Further Maths specifications generally include the focus and directrix of a parabola, and finding tangents and normals to a parabola and a rectangular hyperbola. Some also include the eccentricity of an ellipse and a hyperbola. Boards differ over which conics they set and which formulas are given, so check your own specification for what is given and what you must learn.</p>
+    <p><b>Which exam boards need this?</b> This topic is in Edexcel&rsquo;s Further Pure 1 option only (the AS part has only the parabola and the rectangular hyperbola). It is not on the AQA, OCR or MEI courses. If you take the Edexcel option, check your specification for which formulas you must learn.</p>
     <p><b>Names.</b> {m:S} is the focus, and {m:S'} is the second focus of an ellipse or hyperbola. {m:P} is a point on the conic, and {m:M} is the point of the directrix nearest to {m:P}, so {m:PM} is perpendicular to the directrix. {m:e} is the eccentricity and never means anything else on this page. The letters {m:a} and {m:b} are the positive numbers in the standard equations: for the parabola {m:y^2=4a x} the number {m:a} is the distance from the vertex to the focus, and for an ellipse or hyperbola {m:a} and {m:b} are the distances from the centre that set the size. The letter {m:c} is only used in {m:x y=c^2}. The letters {m:t}, {m:t_1} and {m:t_2} are parameters of a point, and {m:theta} is the angle parameter of an ellipse. {m:T} and {m:N} are the points where a tangent and a normal meet the {m:x}-axis, and {m:R} is the point where two tangents meet.</p>
     <p><b>Calculator or by hand?</b> Everything is done by hand and the answers are exact. The numbers have been chosen so that distances come out whole or as fractions. A calculator is only for checking.</p></div>
   </div>
@@ -134,7 +134,7 @@
       <p>Find the focus and directrix of {m:y^2=28x}, and of {m:y^2=-36x}.</p>
       <ol class="steps">
         <li>Compare {m:y^2=28x} with {m:y^2=4a x}. {m:4a=28}, so {m:a=7}. The focus is {m:S(7, 0)} and the directrix is {m:x=-7}.</li>
-        <li>For {m:y^2=-36x}, {m:4a=-36}, so {m:a=-9}. The parabola opens to the left. The focus is {m:(-9, 0)} and the directrix is {m:x=9}.</li>
+        <li>{m:y^2=-36x} is the parabola {m:y^2=36x} reflected in the {m:y}-axis, so it opens to the left. Keep {m:a} positive, because it is a distance: {m:4a=36}, so {m:a=9}. The reflection swaps the sides, so the focus is {m:(-9, 0)} and the directrix is {m:x=9}. In letters, {m:y^2=-4a x} has focus {m:(-a, 0)} and directrix {m:x=a}.</li>
       </ol>
     </div>
     <figure class="figure-lg">{fig:conics-focus-directrix-parabola}<figcaption>The parabola {m:y^2=28x}. The focus is {m:S(7, 0)} and the directrix is {m:x=-7}. The point {m:P(7, 14)} is 14 from {m:S} and 14 from the directrix, so {m:PS=PM}.</figcaption></figure>
@@ -216,12 +216,12 @@
     </div>
     <div class="q" data-answers="-14" data-mode="value">
       <p class="qtext">Find the {m:x}-coordinate of the focus of the parabola {m:y^2=-56x}. Type only the number.</p>
-      <ol class="ladder"><li>{m:4a=-56}, so {m:a} is negative.</li><li>A negative {m:a} means the parabola opens to the left.</li></ol>
+      <ol class="ladder"><li>The minus sign means that the parabola opens to the left, so the focus is to the left of the vertex.</li><li>{m:4a=56} gives the distance {m:a} from the vertex to the focus.</li></ol>
       <ul class="wrong">
         <li data-if="14">The sign is lost. The parabola opens to the left, so its focus is to the left of the origin, at {m:x=-14}.</li>
-        <li data-if="-28">You halved 56. {m:4a=-56} gives {m:a=-14}, not {m:-28}.</li>
+        <li data-if="-28">You halved 56. {m:4a=56} gives {m:a=14}, so the focus is at {m:x=-14}, not {m:-28}.</li>
       </ul>
-      <div class="solution"><p>{m:4a=-56}, so {m:a=-14}. The focus is {m:(-14, 0)}.</p></div>
+      <div class="solution"><p>{m:y^2=-56x} is {m:y^2=-4a x} with {m:4a=56}, so {m:a=14}. The parabola opens to the left, so the focus is {m:(-14, 0)}.</p></div>
     </div>
     <div class="q" data-answers="18" data-mode="value">
       <p class="qtext">A parabola has focus {m:S(8, 0)} and directrix {m:x=-8}. The point {m:P(x, 24)} is on it, with {m:x>0}. Find {m:x}. Type only the number.</p>
@@ -276,9 +276,20 @@
 <section>
   <div class="wrap narrow">
     <h2>2. The ellipse and the hyperbola</h2>
-    <p>For {m:e} not equal to 1 the same rule {m:PS=e PM} gives a conic with a centre, {term:foci-and-directrices|two foci and two directrices}. Take the focus {m:S(a e, 0)} and the directrix {m:x=frac(a, e)}. The letters {m:a} and {m:e} are chosen so that the algebra comes out in the standard form. Here {m:a} is the semi-axis of the ellipse or hyperbola, not the {m:a} of {m:y^2=4a x}.</p>
+    <p>For {m:e} not equal to 1 the same rule {m:PS=e PM} gives a conic with a centre, {term:foci-and-directrices|two foci and two directrices}. Start with one in numbers.</p>
+    <div class="worked">
+      <h3>Worked example: the rule with {m:e=frac(1, 2)}, in numbers</h3>
+      <p>The focus is {m:S(2, 0)}, the directrix is {m:x=8} and {m:e=frac(1, 2)}. Find the equation of the curve.</p>
+      <ol class="steps">
+        <li>{m:PS=frac(1, 2)PM}, so {m:PS^2=frac(1, 4)PM^2}: {m:(x-2)^2+y^2=frac(1, 4)(8-x)^2}.</li>
+        <li>Expand: {m:x^2-4x+4+y^2=16-4x+frac(x^2, 4)}. The terms {m:-4x} cancel.</li>
+        <li>{m:frac(3, 4)x^2+y^2=12}. Divide by 12: {m:frac(x^2, 16)+frac(y^2, 12)=1}. This is an ellipse with {m:a=4}.</li>
+        <li>Now look at the numbers. The focus is at {m:4*frac(1, 2)=2}, which is {m:a e}. The directrix is at {m:frac(4, 1/2)=8}, which is {m:frac(a, e)}.</li>
+      </ol>
+    </div>
+    <p>So for any {m:a} and {m:e}, take the focus {m:S(a e, 0)} and the directrix {m:x=frac(a, e)}. With these the terms in {m:x} cancel, as they did in the example, and the equation comes out in the standard form. Here {m:a} is the semi-axis of the ellipse or hyperbola, not the {m:a} of {m:y^2=4a x}.</p>
     <div class="key">
-      <p><b>Key idea:</b> for the <b>ellipse</b> {m:frac(x^2, a^2)+frac(y^2, b^2)=1} with {m:a>b}, the eccentricity {m:e} is between 0 and 1 and {m:b^2=a^2(1-e^2)}. For the <b>hyperbola</b> {m:frac(x^2, a^2)-frac(y^2, b^2)=1}, {m:e>1} and {m:b^2=a^2(e^2-1)}. Both have two foci {m:(plusminus a e, 0)} and two directrices {m:x=plusminus frac(a, e)}. If an ellipse is taller than it is wide ({m:b>a}), swap the roles: {m:a^2=b^2(1-e^2)}, the foci are {m:(0, plusminus b e)} and the directrices are {m:y=plusminus frac(b, e)}. The larger denominator belongs to the longer axis.</p>
+      <p><b>Key idea:</b> for the <b>ellipse</b> {m:frac(x^2, a^2)+frac(y^2, b^2)=1} with {m:a>b}, the eccentricity {m:e} is between 0 and 1 and {m:b^2=a^2(1-e^2)}. For the <b>hyperbola</b> {m:frac(x^2, a^2)-frac(y^2, b^2)=1}, {m:e>1} and {m:b^2=a^2(e^2-1)}: the steps are the same as for the ellipse, but {m:e^2-1} is the positive number, so it is the one to divide by (you do this yourself in the first question of the prove-it set). Both have two foci {m:(plusminus a e, 0)} and two directrices {m:x=plusminus frac(a, e)}. If an ellipse is taller than it is wide ({m:b>a}), swap the roles: {m:a^2=b^2(1-e^2)}, the foci are {m:(0, plusminus b e)} and the directrices are {m:y=plusminus frac(b, e)}. The larger denominator belongs to the longer axis.</p>
     </div>
     <div class="worked">
       <h3>Worked example: where the ellipse equation comes from</h3>
@@ -353,7 +364,9 @@
       <ol class="steps">
         <li>The foci are {m:S(5, 0)} and {m:S'(-5, 0)}. {m:PS=frac(144, 13)}.</li>
         <li>{m:PS'=sqrt(10^2+(frac(144, 13))^2)=sqrt(frac(16900+20736, 169))=frac(194, 13)}.</li>
-        <li>{m:PS+PS'=frac(144+194, 13)=frac(338, 13)=26}. This is {m:2a}, and it is the same at every point of the ellipse.</li>
+        <li>{m:PS+PS'=frac(144+194, 13)=frac(338, 13)=26}. This is {m:2a}.</li>
+        <li>It is {m:2a} at every point of the ellipse. Each focus has its own directrix, so {m:PS=e PM} and {m:PS'=e PM'}, where {m:M'} is on the left-hand directrix. {m:PM+PM'} is the distance between the two directrices, which is {m:frac(2a, e)} wherever {m:P} is. So {m:PS+PS'=e*frac(2a, e)=2a}.</li>
+        <li>Check with the numbers: {m:PM=frac(144, 5)} and {m:PM'=frac(169, 5)+5=frac(194, 5)}. They add up to {m:frac(338, 5)}, and {m:frac(5, 13)*frac(338, 5)=26}.</li>
       </ol>
     </div>
     <div class="worked faded">
@@ -460,7 +473,7 @@
         <li data-why="This is the rule for an ellipse, where e is less than 1. For a hyperbola e is greater than 1, so this would make b squared negative.">{m:b^2=a^2(1-e^2)}</li>
         <li data-why="Here the square is in the wrong place. The eccentricity is squared first, and then one is taken away, so the bracket is e squared minus one.">{m:b^2=a^2(e-1)^2}</li>
       </ul>
-      <ol class="ladder"><li>For a hyperbola {m:e>1}, so {m:b^2} must still be positive.</li><li>Test with {m:a=5} and {m:b=12}: the foci are at distance 13 from the centre.</li></ol>
+      <ol class="ladder"><li>For a hyperbola {m:e>1}, so {m:b^2} must still be positive.</li><li>Test with the worked example, where {m:a^2=36} and {m:b^2=64} gave {m:e=frac(5, 3)}.</li></ol>
       <div class="solution"><p>The derivation is the ellipse one with {m:1-e^2} negative: {m:y^2=a^2(e^2-1)} appears with a minus sign, so {m:b^2=a^2(e^2-1)}.</p></div>
     </div>
   </div>
@@ -488,6 +501,15 @@
         <li>The gradient is {m:frac(1, t)}, so the tangent is {m:y-2a t=frac(1, t)(x-a t^2)}.</li>
         <li>Multiply by {m:t}: {m:t y-2a t^2=x-a t^2}.</li>
         <li>So {m:t y=x+a t^2}.</li>
+      </ol>
+    </div>
+    <div class="worked">
+      <h3>Worked example: the normal at a general point</h3>
+      <p>Show that the normal to {m:y^2=4a x} at {m:(a t^2, 2a t)} is {m:y+t x=2a t+a t^3}.</p>
+      <ol class="steps">
+        <li>The tangent has gradient {m:frac(1, t)}. The normal is perpendicular to it, so its gradient is {m:-t}.</li>
+        <li>The line through the point with that gradient is {m:y-2a t=-t(x-a t^2)}.</li>
+        <li>Expand: {m:y-2a t=-t x+a t^3}. So {m:y+t x=2a t+a t^3}.</li>
       </ol>
     </div>
     <div class="worked">
@@ -642,7 +664,7 @@
     <h2>4. Tangents and normals to the other conics</h2>
     <p>The same two steps work for every conic: find the gradient at the point, then write the line through the point with that gradient (and, for the normal, the perpendicular gradient). For an ellipse or a hyperbola given by an equation in {m:x} and {m:y}, the gradient comes from implicit differentiation. For a rectangular hyperbola, the point {m:(c t, frac(c, t))} makes it quicker.</p>
     <div class="key">
-      <p><b>Key idea:</b> at the point {m:(x_1, y_1)} (with {m:y_1} not equal to 0), the ellipse {m:frac(x^2, a^2)+frac(y^2, b^2)=1} has gradient {m:-frac(b^2 x_1, a^2 y_1)} and tangent {m:frac(x x_1, a^2)+frac(y y_1, b^2)=1}. The hyperbola {m:frac(x^2, a^2)-frac(y^2, b^2)=1} has gradient {m:frac(b^2 x_1, a^2 y_1)} and tangent {m:frac(x x_1, a^2)-frac(y y_1, b^2)=1}. For the ellipse in parametric form, {m:(a cos theta, b sin theta)} has gradient {m:-frac(b cos theta, a sin theta)}. For {m:x y=c^2} at {m:(c t, frac(c, t))}, the gradient is {m:-frac(1, t^2)}, the tangent is {m:x+t^2 y=2c t} and the normal is {m:t^3 x-t y=c(t^4-1)}. In every case the normal has the negative reciprocal gradient.</p>
+      <p><b>Key idea:</b> at the point {m:(x_1, y_1)} (with {m:y_1} not equal to 0), the ellipse {m:frac(x^2, a^2)+frac(y^2, b^2)=1} has gradient {m:-frac(b^2 x_1, a^2 y_1)} and tangent {m:frac(x x_1, a^2)+frac(y y_1, b^2)=1}. The hyperbola {m:frac(x^2, a^2)-frac(y^2, b^2)=1} has gradient {m:frac(b^2 x_1, a^2 y_1)} and tangent {m:frac(x x_1, a^2)-frac(y y_1, b^2)=1}. For the ellipse in parametric form, {m:(a cos theta, b sin theta)} has gradient {m:-frac(b cos theta, a sin theta)}. For {m:x y=c^2} at {m:(c t, frac(c, t))}, the gradient is {m:-frac(1, t^2)}, the tangent is {m:x+t^2 y=2c t} and the normal is {m:t^3 x-t y=c(t^4-1)} (the examples below show where these come from). In every case the normal has the negative reciprocal gradient.</p>
     </div>
     <div class="worked">
       <h3>Worked example: an ellipse, by implicit differentiation</h3>
@@ -662,6 +684,7 @@
         <li>Multiply by {m:a^2 y_1}: {m:a^2 y_1(y-y_1)=-b^2 x_1(x-x_1)}, so {m:b^2 x_1 x+a^2 y_1 y=b^2 x_1^2+a^2 y_1^2}.</li>
         <li>The point is on the ellipse, so {m:frac(x_1^2, a^2)+frac(y_1^2, b^2)=1}, which gives {m:b^2 x_1^2+a^2 y_1^2=a^2 b^2}. Divide by {m:a^2 b^2}.</li>
         <li>The result is {m:frac(x x_1, a^2)+frac(y y_1, b^2)=1}. For {m:(4, 1)} on {m:frac(x^2, 20)+frac(y^2, 5)=1} it gives {m:frac(4x, 20)+frac(y, 5)=1}, which is {m:x+y=5}, as before.</li>
+        <li>The hyperbola works in the same way. Its {m:y^2} term has a minus sign, so every term with {m:b^2} under it changes sign, and the tangent is {m:frac(x x_1, a^2)-frac(y y_1, b^2)=1}.</li>
       </ol>
     </div>
     <div class="worked">
@@ -708,6 +731,7 @@
         <li>The gradient is {m:-frac(1, t^2)}, so the tangent is {m:y-frac(c, t)=-frac(1, t^2)(x-c t)}.</li>
         <li>Multiply by {m:t^2}: {m:t^2 y-c t=-x+c t}.</li>
         <li>So {m:x+t^2 y=2c t}.</li>
+        <li>For the normal, the gradient is {m:t^2}, so it is {m:y-frac(c, t)=t^2(x-c t)}. Multiply by {m:t} and collect the terms in {m:x} and {m:y} on one side to get the form in the Key idea.</li>
       </ol>
     </div>
     <div class="worked faded">
@@ -983,14 +1007,14 @@
       </ul>
       <div class="solution"><p>{m:a^2=9*25=225}, so {m:a=15}. {m:b^2=225(1-frac(9, 25))=144}, so {m:b=12}.</p></div>
     </div>
-    <div class="q" data-answers="100" data-mode="value">
-      <p class="qtext">On {m:y^2=36x}, a focal chord has ends with {m:t=3} and {m:t=-frac(1, 3)}. Find its length. Type only the number.</p>
-      <ol class="ladder"><li>The distance from each end to the focus is its {m:x}-coordinate plus {m:a}.</li><li>{m:a=9}. The ends have {m:x=a t^2}.</li></ol>
+    <div class="q" data-answers="200" data-mode="value">
+      <p class="qtext">On {m:y^2=72x}, a focal chord has ends with {m:t=3} and {m:t=-frac(1, 3)}. Find its length. Type only the number.</p>
+      <ol class="ladder"><li>The distance from each end to the focus is its {m:x}-coordinate plus {m:a}.</li><li>{m:a=18}. The ends have {m:x=a t^2}.</li></ol>
       <ul class="wrong">
-        <li data-if="90">That is only {m:PS=81+9=90}, the distance from the end with {m:t=3} to the focus. Add {m:Q S=1+9=10}: the length is 100.</li>
-        <li data-if="36">That is the latus rectum, {m:4a=36}. This chord is not at right angles to the axis. Its length is {m:PS+Q S=90+10=100}.</li>
+        <li data-if="180">That is only {m:PS=162+18=180}, the distance from the end with {m:t=3} to the focus. Add {m:Q S=2+18=20}: the length is 200.</li>
+        <li data-if="72">That is the latus rectum, {m:4a=72}. This chord is not at right angles to the axis. Its length is {m:PS+Q S=180+20=200}.</li>
       </ul>
-      <div class="solution"><p>{m:PS=a t^2+a=81+9=90} and {m:Q S=frac(9, 9)+9=10}. The length is {m:90+10=100}.</p></div>
+      <div class="solution"><p>{m:PS=a t^2+a=162+18=180} and {m:Q S=frac(18, 9)+18=20}. The length is {m:180+20=200}.</p></div>
     </div>
     <div class="q" data-type="mc">
       <p class="qtext">The tangents at the two ends of a focal chord of a parabola:</p>
@@ -1028,27 +1052,27 @@
       </div>
     </div>
     <div class="q" data-type="show" data-marks="4">
-      <p class="qtext">[4 marks] Show that the normal to {m:y^2=4a x} at the point {m:(a t^2, 2a t)}, with {m:t} not equal to 0, is {m:y+t x=2a t+a t^3}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Find {m:frac(dy, dx)} from {m:frac(dx, dt)} and {m:frac(dy, dt)}.</li><li>The gradient of the normal is the negative reciprocal.</li></ol>
+      <p class="qtext">[4 marks] The point {m:P(a t^2, 2a t)}, with {m:t} not equal to 0, is on a parabola with focus {m:S(a, 0)}. The tangent at {m:P} is {m:t y=x+a t^2}. Show that the line through {m:S} at right angles to this tangent meets it on the {m:y}-axis. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>The tangent has gradient {m:frac(1, t)}. Write down the gradient of the line through {m:S}, then its equation.</li><li>Put {m:y} from that line into the equation of the tangent, and collect the terms in {m:x}.</li></ol>
       <div class="solution">
-        <p>{m:frac(dx, dt)=2a t} and {m:frac(dy, dt)=2a}, so {m:frac(dy, dx)=frac(1, t)}. The normal has gradient {m:-t}, so {m:y-2a t=-t(x-a t^2)}, which is {m:y+t x=2a t+a t^3}.</p>
-        <ul class="markscheme"><li><b>M1</b> for {m:frac(dx, dt)=2a t} and {m:frac(dy, dt)=2a}</li><li><b>A1</b> for {m:frac(dy, dx)=frac(1, t)}</li><li><b>M1</b> for the normal gradient {m:-t} and {m:y-2a t=-t(x-a t^2)}</li><li><b>A1</b> for rearranging to {m:y+t x=2a t+a t^3}</li></ul>
+        <p>The line through {m:S} has gradient {m:-t}, so it is {m:y=-t(x-a)}. Put this into the tangent: {m:-t^2(x-a)=x+a t^2}, so {m:-t^2 x+a t^2=x+a t^2}. This gives {m:x(1+t^2)=0}. The bracket {m:1+t^2} is never 0, so {m:x=0}, and the lines meet on the {m:y}-axis, at {m:(0, a t)}.</p>
+        <ul class="markscheme"><li><b>B1</b> for the gradient {m:-t}</li><li><b>M1</b> for the line {m:y=-t(x-a)}</li><li><b>M1</b> for putting it into the tangent to get {m:x(1+t^2)=0}</li><li><b>A1</b> for {m:x=0}, because {m:1+t^2} is not 0, and the conclusion</li></ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="3">
-      <p class="qtext">[3 marks] The tangent to {m:x y=c^2} at {m:(c t, frac(c, t))}, with {m:t>0}, is {m:x+t^2 y=2c t}. Show that the area of the triangle between this tangent and the two axes is {m:2c^2}. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>Put {m:y=0}, then {m:x=0}, to find the two intercepts.</li><li>The triangle is right-angled, with the axes as its two short sides.</li></ol>
+      <p class="qtext">[3 marks] The tangent to {m:x y=c^2} at {m:P(c t, frac(c, t))} is {m:x+t^2 y=2c t}. It meets the {m:x}-axis at {m:A} and the {m:y}-axis at {m:B}. Show that {m:P} is the midpoint of {m:A B}. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Put {m:y=0} to find {m:A}, then {m:x=0} to find {m:B}.</li><li>Each coordinate of the midpoint is half the sum of the two coordinates.</li></ol>
       <div class="solution">
-        <p>With {m:y=0}, {m:x=2c t}. With {m:x=0}, {m:y=frac(2c t, t^2)=frac(2c, t)}. The area is {m:frac(1, 2)*2c t*frac(2c, t)=2c^2}, which does not depend on {m:t}.</p>
-        <ul class="markscheme"><li><b>M1</b> for the intercept {m:x=2c t}</li><li><b>M1</b> for the intercept {m:y=frac(2c, t)}</li><li><b>A1</b> for the area {m:frac(1, 2)*2c t*frac(2c, t)=2c^2}</li></ul>
+        <p>With {m:y=0}, {m:x=2c t}, so {m:A} is {m:(2c t, 0)}. With {m:x=0}, {m:y=frac(2c t, t^2)=frac(2c, t)}, so {m:B} is {m:(0, frac(2c, t))}. The midpoint is {m:(frac(2c t+0, 2), frac(1, 2)*frac(2c, t))=(c t, frac(c, t))}, which is {m:P}.</p>
+        <ul class="markscheme"><li><b>B1</b> for {m:A(2c t, 0)}</li><li><b>B1</b> for {m:B(0, frac(2c, t))}</li><li><b>A1</b> for the midpoint {m:(c t, frac(c, t))}, and saying that it is {m:P}</li></ul>
       </div>
     </div>
     <div class="q" data-type="show" data-marks="3">
-      <p class="qtext">[3 marks] The points {m:P} and {m:Q} of {m:y^2=4a x} have parameters {m:t_1} and {m:t_2}, and {m:P Q} is a focal chord. Show that the tangents at {m:P} and {m:Q} are perpendicular. Write your answer on paper, then open the mark scheme.</p>
-      <ol class="ladder"><li>The gradient of the tangent at {m:t} is {m:frac(1, t)}.</li><li>What is the condition on {m:t_1} and {m:t_2} for a focal chord?</li></ol>
+      <p class="qtext">[3 marks] {m:P} and {m:Q} are the ends of a focal chord of {m:y^2=4a x}, and {m:P} has parameter {m:t}. The straight line through {m:P} and the vertex {m:(0, 0)} meets the directrix {m:x=-a} at {m:K}. Show that {m:Q K} is parallel to the {m:x}-axis. Write your answer on paper, then open the mark scheme.</p>
+      <ol class="ladder"><li>Find the gradient of the line from {m:(0, 0)} to {m:P(a t^2, 2a t)}, then the {m:y}-coordinate of {m:K}.</li><li>What is the parameter of {m:Q}, in terms of {m:t}?</li></ol>
       <div class="solution">
-        <p>The gradients are {m:frac(1, t_1)} and {m:frac(1, t_2)}. For a focal chord {m:t_1 t_2=-1}, so the product of the gradients is {m:frac(1, t_1 t_2)=-1}. Gradients that multiply to {m:-1} belong to perpendicular lines.</p>
-        <ul class="markscheme"><li><b>B1</b> for the gradients {m:frac(1, t_1)} and {m:frac(1, t_2)}</li><li><b>M1</b> for using {m:t_1 t_2=-1} in the product</li><li><b>A1</b> for the product {m:-1} and the conclusion</li></ul>
+        <p>The line through {m:(0, 0)} and {m:P} has gradient {m:frac(2a t, a t^2)=frac(2, t)}, so it is {m:y=frac(2x, t)}. At {m:x=-a}, {m:y=-frac(2a, t)}. The product of the parameters of a focal chord is {m:-1}, so {m:Q} has parameter {m:-frac(1, t)}, and its {m:y}-coordinate is {m:2a(-frac(1, t))=-frac(2a, t)}. {m:K} and {m:Q} have the same {m:y}-coordinate, so {m:Q K} is parallel to the {m:x}-axis.</p>
+        <ul class="markscheme"><li><b>M1</b> for the line {m:y=frac(2x, t)}, and {m:y=-frac(2a, t)} at {m:K}</li><li><b>M1</b> for the parameter {m:-frac(1, t)} of {m:Q}</li><li><b>A1</b> for {m:y=-frac(2a, t)} at {m:Q}, the same as at {m:K}, and the conclusion</li></ul>
       </div>
     </div>
   </div>
@@ -1155,7 +1179,7 @@
         <li data-why="This is twice the right length. The distance from the focus to the point T is a plus a t squared, with no extra factor of two, as the tangent meets the axis at minus a t squared.">{m:2a(1+t^2)}</li>
       </ul>
       <ol class="ladder"><li>{m:T=(-a t^2, 0)}.</li><li>Find the distance from {m:(a, 0)} to {m:(-a t^2, 0)}.</li></ol>
-      <div class="solution"><p>{m:S T=a-(-a t^2)=a+a t^2=a(1+t^2)}. This equals {m:SP}, so the triangle {m:S T P} is isosceles.</p></div>
+      <div class="solution"><p>{m:S T=a-(-a t^2)=a+a t^2=a(1+t^2)}.</p></div>
     </div>
   </div>
 </section>
@@ -1230,10 +1254,10 @@
     </div>
     <div class="q" data-answers="-12" data-mode="value">
       <p class="qtext">A parabola has focus {m:(0, -3)} and directrix {m:y=3}. Its equation is {m:x^2=k y}. Find {m:k}. Type only the number.</p>
-      <ol class="ladder"><li>The focus is below the vertex, so the parabola opens downwards.</li><li>{m:x^2=4a y} with {m:a} negative.</li></ol>
+      <ol class="ladder"><li>The focus is below the vertex, so the parabola opens downwards.</li><li>Use {m:x^2=-4a y}, where {m:a} is the distance from the vertex to the focus.</li></ol>
       <ul class="wrong">
-        <li data-if="12">The sign is lost. The focus is below the vertex, so the parabola opens downwards and {m:k=4a=-12}, not {m:12}.</li>
-        <li data-if="-3">That is the {m:y}-coordinate of the focus. The number {m:k} is {m:4a}, where {m:a=-3}, so {m:k=-12}.</li>
+        <li data-if="12">The sign is lost. The focus is below the vertex, so the parabola opens downwards and {m:k=-4a=-12}, not {m:12}.</li>
+        <li data-if="-3">That is the {m:y}-coordinate of the focus. The number {m:k} is {m:-4a}, where the distance {m:a} is 3, so {m:k=-12}.</li>
       </ul>
       <div class="solution"><p>{m:x^2+(y+3)^2=(y-3)^2} gives {m:x^2=(y-3)^2-(y+3)^2=-12y}.</p></div>
     </div>
@@ -1506,8 +1530,8 @@
     <h2>Why it works</h2>
     <ul class="tick">
       <li><b>Why one rule gives three curves.</b> The rule {m:PS=e PM} compares two distances. When {m:e} is below 1, the focus pulls harder than the directrix and the points stay in a closed loop. When {m:e} is above 1, the directrix wins and the curve opens out in two branches. At {m:e=1} the two distances are equal and the curve escapes, but only barely: the parabola.</li>
-      <li><b>Why the ellipse has {m:PS_1+PS_2=2a}.</b> Each focus has its own directrix, and {m:PS_1=e PM_1} and {m:PS_2=e PM_2}. The two directrices are {m:frac(2a, e)} apart, and {m:PM_1+PM_2} equals that distance, so the sum is {m:e*frac(2a, e)=2a}.</li>
-      <li><b>Why the tangent to a parabola has the form {m:t y=x+a t^2}.</b> The gradient {m:frac(1, t)} comes from the parameter, and the line through the point with that gradient simplifies to it. The tangent meets the axis at {m:-a t^2}, which is as far from the focus as the point is, so the focus, the point and the tangent form an isosceles triangle.</li>
+      <li><b>Why the ellipse has {m:PS+PS'=2a}.</b> Each focus has its own directrix, and {m:PS=e PM} and {m:PS'=e PM'}. The two directrices are {m:frac(2a, e)} apart, and {m:PM+PM'} equals that distance, so the sum is {m:e*frac(2a, e)=2a}.</li>
+      <li><b>Why the tangent to a parabola has the form {m:t y=x+a t^2}.</b> The gradient {m:frac(1, t)} comes from the parameter, and the line through the point with that gradient simplifies to it. The tangent meets the axis at {m:x=-a t^2}, which is as far to the left of the vertex as the point is to the right.</li>
       <li><b>Why the tangents at the ends of a focal chord are perpendicular.</b> Their gradients are {m:frac(1, t_1)} and {m:frac(1, t_2)}, and a focal chord has {m:t_1 t_2=-1}, so the product is {m:-1}.</li>
       <li><b>Why the triangle under {m:x y=c^2} has a fixed area.</b> As the point moves out, one intercept {m:2c t} grows and the other {m:frac(2c, t)} shrinks by the same factor, so the product stays {m:4c^2}.</li>
       <li><b>Why the ellipse and hyperbola tangent formulas look alike.</b> Both come from differentiating {m:frac(x^2, a^2) plusminus frac(y^2, b^2)=1} implicitly. Only the sign in front of {m:frac(y^2, b^2)} changes, and so does the sign in the gradient.</li>

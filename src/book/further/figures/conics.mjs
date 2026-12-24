@@ -23,6 +23,8 @@ export const hyperbolaRightPoint = (u) => [2 * Math.cosh(u), 3 * Math.sinh(u)];
 export const hyperbolaLeftPoint = (u) => [-2 * Math.cosh(u), 3 * Math.sinh(u)];
 export const HYPERBOLA_POINTS = [[2, 0], [-2, 0]];
 export const HYPERBOLA_ASYMPTOTE_SLOPE = 1.5;
+/** A frame of 560 by 480 for 14 units by 12 units: 40 pixels to a unit both ways, so the gradient 3/2 looks like 3/2. */
+export const HYPERBOLA_FRAME = { width: 640, height: 560, left: 40, right: 40, top: 40, bottom: 40 };
 
 /** The parabola y^2 = 8x as (2 t^2, 4 t). */
 export const parabolaPoint = (t) => [2 * t * t, 4 * t];
@@ -60,20 +62,20 @@ export const FIGURES = {
   },
   // ---- lesson 1: a hyperbola with its asymptotes ----
   'conics-hyperbola': () => {
-    const graph = plane({ xmin: -6, xmax: 6, ymin: -6, ymax: 6, xstep: 1, ystep: 1, ...bare });
-    const largestParameter = 1.44;
+    const graph = plane({ xmin: -7, xmax: 7, ymin: -6, ymax: 6, xstep: 1, ystep: 1, ...HYPERBOLA_FRAME, ...bare });
+    const largestParameter = Math.asinh(2); // where the curve reaches y = 6
     graph.parametric((u) => hyperbolaRightPoint(u)[0], (u) => hyperbolaRightPoint(u)[1], -largestParameter, largestParameter);
     graph.parametric((u) => hyperbolaLeftPoint(u)[0], (u) => hyperbolaLeftPoint(u)[1], -largestParameter, largestParameter);
     graph.straight(HYPERBOLA_ASYMPTOTE_SLOPE, 0, { cls: 'guide' });
     graph.straight(-HYPERBOLA_ASYMPTOTE_SLOPE, 0, { cls: 'guide' });
     graph.point(2, 0, { label: '(2, 0)', dx: 12, dy: -14 });
     graph.point(-2, 0, { label: '(-2, 0)', dx: -12, dy: -14, anchor: 'end' });
-    graph.text(3.0, 5.1, 'y = 3x/2', { anchor: 'end' });
-    graph.text(-3.0, 5.1, 'y = -3x/2', { anchor: 'start' });
+    graph.text(-3.0, -5.6, 'y = 3x/2', { anchor: 'start' });
+    graph.text(3.0, -5.6, 'y = -3x/2', { anchor: 'end' });
     return graph.svg({
       id: 'conics-hyperbola',
       title: 'The hyperbola x squared over 4 minus y squared over 9 equals 1, with its two vertices and its two asymptotes',
-      desc: 'A graph with x from minus 6 to 6 and y from minus 6 to 6. A curve in two separate pieces: one branch opens to the right from the dot at 2, 0 and the other opens to the left from the dot at minus 2, 0. Two dashed straight lines cross at the origin, with gradients 3 over 2 and minus 3 over 2. Each branch bends towards the dashed lines and gets closer and closer to them without touching them. The curve never meets the y-axis.',
+      desc: 'A graph with x from minus 7 to 7 and y from minus 6 to 6, with the same scale on both axes. A curve in two separate pieces: one branch opens to the right from the dot at 2, 0 and the other opens to the left from the dot at minus 2, 0. Two dashed straight lines cross at the origin, with gradients 3 over 2 and minus 3 over 2. Each branch bends towards the dashed lines and gets closer and closer to them without touching them. The curve never meets the y-axis.',
     });
   },
   // ---- lesson 1: a parabola ----

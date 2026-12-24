@@ -55,6 +55,11 @@ const CLARITY_BATCH_PAGES = [
   'partial-fractions-quadratic',
   'polar-coordinates',
   'polar-area',
+  'rational-inequalities',
+  'rational-graphs',
+  'graphs-modulus-reciprocal',
+  'conics',
+  'conics-focus-directrix',
 ];
 
 const PAGES = [...MATRIX_PAGES, ...SERIES_AND_COMPLEX_PAGES, ...CLARITY_BATCH_PAGES];

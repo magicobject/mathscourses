@@ -323,7 +323,7 @@ const heightAtCentre = (focusX, e, directrixX) => {
   return { a: rightVertex, b: locusHeight([focusX, 0], directrixX, e, centre) };
 };
 number('(9, 0)', () => heightAtCentre(9, 3 / 5, 25).b, { 144: () => heightAtCentre(9, 3 / 5, 25).b ** 2, 15: () => heightAtCentre(9, 3 / 5, 25).a }, HEADINGS.chords);
-number('y^2=36x}, a focal chord', () => { const other = focalPartner(9, 3); assert.ok(close(other, -1 / 3, 1e-9)); return hypot(...[0, 1].map((i) => parabolaAt(9)(3)[i] - parabolaAt(9)(other)[i])); }, { 90: () => hypot(parabolaAt(9)(3)[0] - 9, parabolaAt(9)(3)[1]), 36: () => parabolaFocusOf(parabolaF(36)).k }, HEADINGS.chords);
+number('y^2=72x}, a focal chord', () => { const other = focalPartner(18, 3); assert.ok(close(other, -1 / 3, 1e-9)); return hypot(...[0, 1].map((i) => parabolaAt(18)(3)[i] - parabolaAt(18)(other)[i])); }, { 180: () => hypot(parabolaAt(18)(3)[0] - 18, parabolaAt(18)(3)[1]), 72: () => parabolaFocusOf(parabolaF(72)).k }, HEADINGS.chords);
 // flip it
 number('gradient {m:frac(1, 5)}', () => { const t = bisect((u) => gradientParametric(parabolaAt(10), u) - 1 / 5, 0.5, 100); return parabolaAt(10)(t)[1]; }, { 50: () => 10 * 5, 5: () => bisect((u) => gradientParametric(parabolaAt(10), u) - 1 / 5, 0.5, 100) }, HEADINGS.flip);
 number('y=2x+7', () => bisect((a) => { const { A, B, C } = quadraticOf((x) => (2 * x + 7) ** 2 - 4 * a * x); return B * B - 4 * A * C; }, 1, 100), { 7: () => 7, 28: () => 7 / (1 / 4) }, HEADINGS.flip);
@@ -471,6 +471,10 @@ test('every worked example is true, tested with numbers', () => {
   for (const a of [2, 3.5]) assert.ok(locusPoints([a, 0], -a, 1, [0.3, 1, 4, 9]).every((point) => onCurve(parabolaF(4 * a), point, 1e-7)), 'PS = PM gives y^2 = 4 a x');
   for (const [a, e] of [[5, 0.6], [4, 0.25]]) assert.ok(locusPoints([a * e, 0], a / e, e, [-a * 0.9, -a * 0.3, 0, a * 0.5, a * 0.95]).every((point) => onCurve(ellipseF(a * a, a * a * (1 - e * e)), point, 1e-7)), 'the ellipse');
   for (const [a, e] of [[3, 1.4], [2, 2.5]]) assert.ok(locusPoints([a * e, 0], a / e, e, [a * 1.1, a * 1.7, a * 3, -a * 1.5, -a * 4]).every((point) => onCurve(hyperbolaF(a * a, a * a * (e * e - 1)), point, 1e-7)), 'the hyperbola');
+  // lesson 2, the rule in numbers: focus (2, 0), directrix x = 8, e = 1/2 gives x^2/16 + y^2/12 = 1
+  assert.ok(locusPoints([2, 0], 8, 1 / 2, [-3.5, -1, 0, 2, 3.9]).every((point) => onCurve(ellipseF(16, 12), point, 1e-7)));
+  // lesson 2, the sum of the distances: P(5, 144/13) on x^2/169 + y^2/144 = 1, and the two directrices x = +-169/5
+  assert.ok(close((5 / 13) * (169 / 5 - 5 + (169 / 5 + 5)), 26) && close(hypot(0, 144 / 13) + hypot(10, 144 / 13), 26));
   // lesson 1
   assert.ok(close(hypot(28 - 7, 28), 28 + 7) && !close(hypot(7 - 7, 10), 7 - -7), 'P(28, 28) is on the conic and Q(7, 10) is not');
   assert.ok(close(hypot(6, 8) / 15, 2 / 3) && kindOfEccentricity(hypot(6, 8) / 15) === 'ellipse');
@@ -599,11 +603,31 @@ test('every wrong option explains why it is wrong without giving away the right 
 test('the show-that parts are true: tested with numbers', () => {
   // prove it 1: the locus of PS = e PM for e > 1 is x^2/a^2 - y^2/(a^2 (e^2 - 1)) = 1
   for (const [a, e] of [[1, 1.2], [2, 3], [3.5, 1.6]]) assert.ok(locusPoints([a * e, 0], a / e, e, [a * 1.2, a * 2, -a * 1.5, -a * 3]).every((found) => onCurve(hyperbolaF(a * a, a * a * (e * e - 1)), found, 1e-7)), `hyperbola ${a}, ${e}`);
-  // prove it 2: the normal y + t x = 2 a t + a t^3
+  // lesson 3: the normal y + t x = 2 a t + a t^3
   for (const [a, t] of [[1, 2], [2.5, -0.7], [0.4, 3]]) assert.ok(isLineWith((x, y) => y + t * x - 2 * a * t - a * t ** 3, parabolaAt(a)(t), normalGradientOf(gradientParametric(parabolaAt(a), t))));
-  // prove it 3: the triangle under x y = c^2 has area 2 c^2
+  // prove it 2: the line through S at right angles to the tangent meets it at (0, a t)
+  for (const [a, t] of [[1, 2], [2.5, -0.7], [0.4, 3]]) {
+    const tangent = tangentOfParabola(a, t);
+    const foot = [0, a * t];
+    assert.ok(isLineWith((x, y) => t * y - x - a * t * t, foot, gradientParametric(parabolaAt(a), t)), 'the foot is on the tangent');
+    assert.ok(close((foot[1] - 0) / (foot[0] - a), normalGradientOf(gradientParametric(parabolaAt(a), t)), 1e-6), 'and S to the foot is at right angles to it');
+    assert.ok(close(xInterceptOf(tangent), -a * t * t, 1e-6));
+  }
+  // prove it 3: P is the midpoint of the part of its tangent between the axes
+  for (const c of [1, 2.5, 8]) for (const t of [0.5, 1, 3]) {
+    const [pointX, pointY] = [c * t, c / t];
+    const slope = -pointY / pointX; // the gradient of x y = c^2 is -y/x
+    const [onXAxis, onYAxis] = [[pointX - pointY / slope, 0], [0, pointY - slope * pointX]];
+    assert.ok(midpointOf(onXAxis, onYAxis).every((value, index) => close(value, [pointX, pointY][index], 1e-9)));
+  }
+  // lesson 4: the triangle under x y = c^2 has area 2 c^2
   for (const c of [1, 2.5, 8]) for (const t of [0.5, 1, 3]) assert.ok(close(triangleArea(c, t), 2 * c * c, 1e-6));
-  // prove it 4: the tangents at the ends of a focal chord are perpendicular
+  // prove it 4: K, where P O meets the directrix, is level with the other end Q of the focal chord
+  for (const [a, t] of [[1, 2], [3, -0.4], [0.5, 6]]) {
+    const [pointX, pointY] = parabolaAt(a)(t);
+    assert.ok(close((pointY / pointX) * -a, parabolaAt(a)(focalPartner(a, t))[1], 1e-6));
+  }
+  // lesson 5: the tangents at the ends of a focal chord are perpendicular
   for (const [a, t] of [[1, 2], [3, -0.4], [0.5, 6]]) assert.ok(close(gradientParametric(parabolaAt(a), t) * gradientParametric(parabolaAt(a), focalPartner(a, t)), -1, 1e-6));
   // exam 1(d): S is the midpoint of T N
   const focus = parabolaFocusOf(parabolaF(36)).focus;
